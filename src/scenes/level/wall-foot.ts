@@ -10,7 +10,7 @@
 // time and not read from that file: the floors' keeper lets no code of src/ but the solids' painter name the
 // walls' file (tests/world/floors/walls.test.ts, "no code of src/ names the wall's painter"). The two are held
 // to one word by tests/scenes/level/wall-foot.test.ts, which reads the floors' own. A word, no number.
-import { MAP_WALL } from './kinds';
+import { BARRIER, MAP_WALL } from './kinds';
 import type { DrawItem } from './kinds';
 
 /** The form of a map wall's second item, its foot: the floors' word. */
@@ -20,3 +20,25 @@ export const WALL_FOOT_FORM = 'foot';
 export function isWallFoot(it: Pick<DrawItem, 'kind' | 'look' | 'form'>): boolean {
   return it.kind === 'solid' && it.look === MAP_WALL && it.form === WALL_FOOT_FORM;
 }
+
+// THE FOOT OF A RAISED BARRIER (the lead's mail of Dec 5, 2026, 9:03 AM MT, (4): the band under Castellan
+// Vane's pike row "lies flat under every body"; the floors' builder's question of 9:05 AM MT, and the
+// scene's answer of 9:14 AM MT): R116's habit, one way and no second. A live barrier is listed ONCE MORE,
+// the same item with the form of a foot, after the ground and before the danger marks, where a painter of
+// its own answers for (solid, barrier, foot); it is laid by that painter and by nothing else. With no such
+// painter the list holds no such item, and nothing of the picture moves.
+/** The form of a raised barrier's second item, its foot: the one word of a foot (WALL_FOOT_FORM). */
+export const BARRIER_FOOT_FORM = WALL_FOOT_FORM;
+
+/** Whether an item is the foot of a raised barrier: the barrier's item listed once more, under the danger marks. */
+export function isBarrierFoot(it: Pick<DrawItem, 'kind' | 'look' | 'form'>): boolean {
+  return it.kind === 'solid' && it.look === BARRIER && it.form === BARRIER_FOOT_FORM;
+}
+
+/**
+ * DrawItem.state of a live barrier while the rules say the knight passes it (src/sim/contract/types.ts,
+ * Barrier.passing holding RIDER_PASSING; game-plan/ENEMIES-lords.md l.87: the segment "non-solid to the
+ * rider who stood in it as it locked until he leaves it once"). The word is the floors' builder's pick
+ * (9:05 AM MT), taken by the scene; a word, no number.
+ */
+export const BARRIER_PASSING = 'passing';

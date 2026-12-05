@@ -11,7 +11,7 @@ import { join, resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
-import { composedPicture, itemAddress, itemOf, ITEM_IDS, ITEMS_AT } from '../../src/ui/item-art';
+import { composedPicture, itemAddress, itemOf, ITEM_IDS, ITEMS_AT, SUPPLY_IDS } from '../../src/ui/item-art';
 import { addressesOf, heldIn, readRegister } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import type { Kit, KitIo } from '../../src/ui/paint';
@@ -42,7 +42,9 @@ describe('an item\'s picture: the file a layout\'s name stands for', () => {
       expect(itemOf(composedPicture(id)), id).toBe(id);
       expect(existsSync(resolve(ROOT, SITE, itemAddress(id))), itemAddress(id)).toBe(true);
     }
-    const files = readdirSync(resolve(ROOT, SITE, ITEMS_AT)).filter((name) => name.endsWith('.webp')).map((name) => `${ITEMS_AT}${name}`).sort();
+    // The two cards that are no item's have their pictures in the folder too (O1456; tests/ui/supplies-art.test.ts holds them).
+    const supplies = new Set([...SUPPLY_IDS].map(itemAddress));
+    const files = readdirSync(resolve(ROOT, SITE, ITEMS_AT)).filter((name) => name.endsWith('.webp')).map((name) => `${ITEMS_AT}${name}`).filter((address) => !supplies.has(address)).sort();
     expect(files).toEqual(IDS.map(itemAddress).sort());
   });
 
@@ -64,7 +66,7 @@ describe('an item\'s picture: the file a layout\'s name stands for', () => {
         const go = (el: unknown): void => {
           if (typeof el !== 'object' || el === null) return;
           const row = el as { picture?: unknown; fit?: unknown };
-          if (typeof row.picture === 'string' && itemOf(row.picture) !== null) { places += 1; fits.add(String(row.fit)); }
+          if (typeof row.picture === 'string' && ITEM_IDS.has(itemOf(row.picture) ?? '')) { places += 1; fits.add(String(row.fit)); }
           for (const value of Object.values(el)) go(value);
         };
         go(JSON.parse(readFileSync(path, 'utf8')));

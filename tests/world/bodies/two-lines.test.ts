@@ -25,8 +25,9 @@ import { flashNameOf, withWord } from './made';
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 const TWO = [
-  { id: 'enemy_la1_brigand_crossbowman', part: 'body-la1-brigand-crossbowman', name: 'Brigand Crossbowman', role: 'Skirmisher', className: 'Light', card: 'Single Bolt, Skirmisher' },
-  { id: 'enemy_la1_warhorn_herald', part: 'body-la1-warhorn-herald', name: 'Warhorn Herald', role: 'War Banner', className: 'Medium', card: 'Rally, War Banner' },
+  // `elite`: the part of his elite where one is painted (the bodies' builder's; held by tests/world/bodies/keys.test.ts), else ''
+  { id: 'enemy_la1_brigand_crossbowman', part: 'body-la1-brigand-crossbowman', elite: 'body-la1-brigand-crossbowman-elite', name: 'Brigand Crossbowman', role: 'Skirmisher', className: 'Light', card: 'Single Bolt, Skirmisher' },
+  { id: 'enemy_la1_warhorn_herald', part: 'body-la1-warhorn-herald', elite: '', name: 'Warhorn Herald', role: 'War Banner', className: 'Medium', card: 'Rally, War Banner' },
 ] as const;
 
 /** The lead's own word for a weak tell (Dec 5, 2026, 2:15 AM MT: "a tell that passes in 4 steps is weak whatever is painted"): the test's, no number of the game. */
@@ -48,9 +49,10 @@ const item = (look: string, over: Record<string, unknown> = {}): WorldItem =>
 
 for (const B of TWO) {
   describe(`the ${B.name}'s line of the register`, () => {
-    it('is named for the pack of his land, as a regular, on his own part', () => {
-      expect(PAINTED.filter((b) => b.id === B.id)).toEqual([{ id: B.id, pack: 'la1', part: B.part, forms: ['regular'] }]);
-      expect(bodyLines().filter((l) => l.look === B.id).map((l) => [l.pack, l.form])).toEqual([['la1', 'regular']]);
+    it('is named for the pack of his land, in the three forms a regular comes in, on his own part, and his elite on its own', () => {
+      const elite = B.elite ? [{ id: B.id, pack: 'la1', part: B.elite, forms: ['elite'], elite: true }] : [];
+      expect(PAINTED.filter((b) => b.id === B.id)).toEqual([{ id: B.id, pack: 'la1', part: B.part, forms: ['regular', 'event', 'helper'] }, ...elite]);
+      expect(bodyLines().filter((l) => l.look === B.id).map((l) => [l.pack, l.form])).toEqual([['la1', 'regular'], ['la1', 'event'], ['la1', 'helper'], ...elite.map(() => ['la1', 'elite'])]);
     });
 
     it('stands on the part his painter names for that look, that form and that pack', () => {

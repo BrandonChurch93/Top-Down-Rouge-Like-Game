@@ -417,18 +417,21 @@ describe('installEffects', () => {
     const outline = `${PACK}|warning|${RALLY_LOOK}|${ANY}`;
     // and after it the one line of the pennant of a body the Rally stands on (pennant.test.ts), the last of all
     const pennant = `${PACK}|${STATUS_KIND}|${RALLIED_LOOK}|${ANY}`;
-    const tail = rings.length + marks.length + 1 + 1 + 1;
+    // and after it the one line of an enemy's shot in flight (shots.test.ts), the last of all
+    const shot = `${PACK}|shot|${ANY}|${ANY}`;
+    const tail = rings.length + marks.length + 1 + 1 + 1 + 1;
     const weapons = lines.slice(DEATH_AND_HIT_LINES, -1 - tail);
     expect(weapons.length).toBeGreaterThan(0);
     expect(weapons.every((l) => l.startsWith(`${PACK}|shape|`) && l.endsWith(`|${ANY}`))).toBe(true);
     // and the scene's line from the knight to a hit, which stood for the weapons, is laid no more
     expect(lines.at(-1 - tail)).toBe(`${PACK}|trace|${ANY}|${ANY}`);
-    // then the field's small lights, the marks of a body, the swing, and last the Banner's outline
-    expect(lines.slice(-tail, -marks.length - 3)).toEqual(rings);
-    expect(lines.slice(-marks.length - 3, -3)).toEqual(marks);
-    expect(lines.at(-3)).toBe(swing);
-    expect(lines.at(-2)).toBe(outline);
-    expect(lines.at(-1)).toBe(pennant);
+    // then the field's small lights, the marks of a body, the swing, the Banner's outline, its pennant, and last the shot
+    expect(lines.slice(-tail, -marks.length - 4)).toEqual(rings);
+    expect(lines.slice(-marks.length - 4, -4)).toEqual(marks);
+    expect(lines.at(-4)).toBe(swing);
+    expect(lines.at(-3)).toBe(outline);
+    expect(lines.at(-2)).toBe(pennant);
+    expect(lines.at(-1)).toBe(shot);
     expect(installEffects()).toBe(n);
     expect(installEffects()).toBe(n);
     // under Node no pack is entered: the scene keeps its stand-ins

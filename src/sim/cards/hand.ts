@@ -140,6 +140,22 @@ export function dealHand(state: State, stream: Stream, handNo: number): Deal {
   return { items, guaranteed, arrived };
 }
 
+/**
+ * What a pick of an item does to the build, and nothing else: one rank more on the slot that carries it, or a
+ * new slot of its kind at the first rank. It asks nothing of legality (grant does, before it) and calls no
+ * module: it is the one saying of this step, for grant (index.ts) on the state and for the door (told.ts) on a
+ * copy.
+ */
+export function place(state: State, item: DataId): void {
+  const slot = slotOf(state, item);
+  if (slot) {
+    slot.rank += 1;
+    return;
+  }
+  const row = kindOf(item) === 'weapon' ? state.build.weapons : state.build.relics;
+  row.push({ item, rank: 1, form: 'base', since: state.clock.tick, own: {} });
+}
+
 /** A card of an item against the build as it stands: the exact rank change. */
 export function itemCard(state: State, item: DataId, held: boolean, guaranteed: boolean): HandCard {
   const slot = slotOf(state, item);

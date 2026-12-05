@@ -1,0 +1,522 @@
+{
+  "part": "body-la1-powder-badger",
+  "pack": "la1",
+  "size": {
+    "px": 512,
+    "L": 1.85,
+    "pick": "game-plan/BALANCE-feel.md l.241: Boss, drawn length 1.85 L, and no setting holds it; 512 px is the height this part gives the Powder-Badger as he stands on the approved sheet EN4 (EN4-3, the top of the keg frame to the boots), to which cut-keys.py scales every key. tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    700,
+    900
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-4",
+      "file": "keys/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "rest-1",
+      "file": "keys/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-2",
+      "file": "keys/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-3",
+      "file": "keys/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "open-1",
+      "file": "keys/open-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "entry-1",
+      "file": "keys/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-2",
+      "file": "keys/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-3",
+      "file": "keys/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-4",
+      "file": "keys/entry-4.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flinch-1",
+      "file": "keys/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flinch-2",
+      "file": "keys/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flinch-3",
+      "file": "keys/flinch-3.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "lob-tell-1",
+      "file": "keys/lob-tell-1.png",
+      "from": "original/t1_lobtell.png"
+    },
+    {
+      "name": "lob-tell-2",
+      "file": "keys/lob-tell-2.png",
+      "from": "original/t1_lobtell.png"
+    },
+    {
+      "name": "lob-tell-3",
+      "file": "keys/lob-tell-3.png",
+      "from": "original/t1_lobtell.png"
+    },
+    {
+      "name": "lob-strike-1",
+      "file": "keys/lob-strike-1.png",
+      "from": "original/t1_lobtell.png"
+    },
+    {
+      "name": "lob-rec-1",
+      "file": "keys/lob-rec-1.png",
+      "from": "original/t1_lobrec.png"
+    },
+    {
+      "name": "lob-rec-2",
+      "file": "keys/lob-rec-2.png",
+      "from": "original/t1_lobrec.png"
+    },
+    {
+      "name": "hold-1",
+      "file": "keys/hold-1.png",
+      "from": "original/t1_lobrec.png"
+    },
+    {
+      "name": "hold-2",
+      "file": "keys/hold-2.png",
+      "from": "original/t1_lobrec.png"
+    },
+    {
+      "name": "roll-tell-1",
+      "file": "keys/roll-tell-1.png",
+      "from": "original/t2_roll.png"
+    },
+    {
+      "name": "roll-tell-2",
+      "file": "keys/roll-tell-2.png",
+      "from": "original/t2_roll.png"
+    },
+    {
+      "name": "roll-tell-3",
+      "file": "keys/roll-tell-3.png",
+      "from": "original/t2_roll.png"
+    },
+    {
+      "name": "roll-strike-1",
+      "file": "keys/roll-strike-1.png",
+      "from": "original/t2_roll.png"
+    },
+    {
+      "name": "watch-1",
+      "file": "keys/watch-1.png",
+      "from": "original/t1_rollrec.png"
+    },
+    {
+      "name": "clap-1",
+      "file": "keys/clap-1.png",
+      "from": "original/t1_rollrec.png"
+    },
+    {
+      "name": "hold-3",
+      "file": "keys/hold-3.png",
+      "from": "original/t1_rollrec.png"
+    },
+    {
+      "name": "soot-1",
+      "file": "keys/soot-1.png",
+      "from": "original/t1_rollrec.png"
+    },
+    {
+      "name": "ring-tell-1",
+      "file": "keys/ring-tell-1.png",
+      "from": "original/t1_ring.png"
+    },
+    {
+      "name": "ring-tell-2",
+      "file": "keys/ring-tell-2.png",
+      "from": "original/t1_ring.png"
+    },
+    {
+      "name": "ring-tell-3",
+      "file": "keys/ring-tell-3.png",
+      "from": "original/t1_ring.png"
+    },
+    {
+      "name": "cough-1",
+      "file": "keys/cough-1.png",
+      "from": "original/t1_ring.png"
+    },
+    {
+      "name": "blast-1",
+      "file": "keys/blast-1.png",
+      "from": "original/t1_blast.png"
+    },
+    {
+      "name": "blast-2",
+      "file": "keys/blast-2.png",
+      "from": "original/t1_blast.png"
+    },
+    {
+      "name": "blast-3",
+      "file": "keys/blast-3.png",
+      "from": "original/t1_blast.png"
+    },
+    {
+      "name": "blast-4",
+      "file": "keys/blast-4.png",
+      "from": "original/t1_blast.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-4",
+      "file": "edge/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-rest-1",
+      "file": "edge/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-2",
+      "file": "edge/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-3",
+      "file": "edge/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-open-1",
+      "file": "edge/open-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-entry-1",
+      "file": "edge/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-2",
+      "file": "edge/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-3",
+      "file": "edge/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-4",
+      "file": "edge/entry-4.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-flinch-1",
+      "file": "edge/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-flinch-2",
+      "file": "edge/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-flinch-3",
+      "file": "edge/flinch-3.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-lob-tell-1",
+      "file": "edge/lob-tell-1.png",
+      "from": "original/t1_lobtell.png"
+    },
+    {
+      "name": "edge-lob-tell-2",
+      "file": "edge/lob-tell-2.png",
+      "from": "original/t1_lobtell.png"
+    },
+    {
+      "name": "edge-lob-tell-3",
+      "file": "edge/lob-tell-3.png",
+      "from": "original/t1_lobtell.png"
+    },
+    {
+      "name": "edge-lob-strike-1",
+      "file": "edge/lob-strike-1.png",
+      "from": "original/t1_lobtell.png"
+    },
+    {
+      "name": "edge-lob-rec-1",
+      "file": "edge/lob-rec-1.png",
+      "from": "original/t1_lobrec.png"
+    },
+    {
+      "name": "edge-lob-rec-2",
+      "file": "edge/lob-rec-2.png",
+      "from": "original/t1_lobrec.png"
+    },
+    {
+      "name": "edge-hold-1",
+      "file": "edge/hold-1.png",
+      "from": "original/t1_lobrec.png"
+    },
+    {
+      "name": "edge-hold-2",
+      "file": "edge/hold-2.png",
+      "from": "original/t1_lobrec.png"
+    },
+    {
+      "name": "edge-roll-tell-1",
+      "file": "edge/roll-tell-1.png",
+      "from": "original/t2_roll.png"
+    },
+    {
+      "name": "edge-roll-tell-2",
+      "file": "edge/roll-tell-2.png",
+      "from": "original/t2_roll.png"
+    },
+    {
+      "name": "edge-roll-tell-3",
+      "file": "edge/roll-tell-3.png",
+      "from": "original/t2_roll.png"
+    },
+    {
+      "name": "edge-roll-strike-1",
+      "file": "edge/roll-strike-1.png",
+      "from": "original/t2_roll.png"
+    },
+    {
+      "name": "edge-watch-1",
+      "file": "edge/watch-1.png",
+      "from": "original/t1_rollrec.png"
+    },
+    {
+      "name": "edge-clap-1",
+      "file": "edge/clap-1.png",
+      "from": "original/t1_rollrec.png"
+    },
+    {
+      "name": "edge-hold-3",
+      "file": "edge/hold-3.png",
+      "from": "original/t1_rollrec.png"
+    },
+    {
+      "name": "edge-soot-1",
+      "file": "edge/soot-1.png",
+      "from": "original/t1_rollrec.png"
+    },
+    {
+      "name": "edge-ring-tell-1",
+      "file": "edge/ring-tell-1.png",
+      "from": "original/t1_ring.png"
+    },
+    {
+      "name": "edge-ring-tell-2",
+      "file": "edge/ring-tell-2.png",
+      "from": "original/t1_ring.png"
+    },
+    {
+      "name": "edge-ring-tell-3",
+      "file": "edge/ring-tell-3.png",
+      "from": "original/t1_ring.png"
+    },
+    {
+      "name": "edge-cough-1",
+      "file": "edge/cough-1.png",
+      "from": "original/t1_ring.png"
+    },
+    {
+      "name": "edge-blast-1",
+      "file": "edge/blast-1.png",
+      "from": "original/t1_blast.png"
+    },
+    {
+      "name": "edge-blast-2",
+      "file": "edge/blast-2.png",
+      "from": "original/t1_blast.png"
+    },
+    {
+      "name": "edge-blast-3",
+      "file": "edge/blast-3.png",
+      "from": "original/t1_blast.png"
+    },
+    {
+      "name": "edge-blast-4",
+      "file": "edge/blast-4.png",
+      "from": "original/t1_blast.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_powder_badger",
+      "form": "boss",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4"
+        ],
+        "rest": [
+          "rest-1",
+          "rest-2",
+          "rest-3"
+        ],
+        "open": [
+          "open-1"
+        ],
+        "entry": [
+          "entry-1",
+          "entry-2",
+          "entry-3",
+          "entry-4"
+        ],
+        "flinch": [
+          "flinch-1",
+          "flinch-2",
+          "flinch-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ],
+        "lob-tell": [
+          "lob-tell-1",
+          "lob-tell-2",
+          "lob-tell-3"
+        ],
+        "lob-strike": [
+          "lob-strike-1"
+        ],
+        "lob-rec": [
+          "lob-rec-1",
+          "lob-rec-2"
+        ],
+        "hold": [
+          "hold-1",
+          "hold-2",
+          "hold-3"
+        ],
+        "roll-tell": [
+          "roll-tell-1",
+          "roll-tell-2",
+          "roll-tell-3"
+        ],
+        "roll-strike": [
+          "roll-strike-1"
+        ],
+        "watch": [
+          "watch-1"
+        ],
+        "clap": [
+          "clap-1"
+        ],
+        "soot": [
+          "soot-1"
+        ],
+        "ring-tell": [
+          "ring-tell-1",
+          "ring-tell-2",
+          "ring-tell-3"
+        ],
+        "cough": [
+          "cough-1"
+        ],
+        "blast": [
+          "blast-1",
+          "blast-2",
+          "blast-3",
+          "blast-4"
+        ]
+      }
+    }
+  ]
+}

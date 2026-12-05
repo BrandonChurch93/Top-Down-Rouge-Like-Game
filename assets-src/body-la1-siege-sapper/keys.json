@@ -1,0 +1,47 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-5; it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. reference.heightPx: the height of EN1-5's paint on the approved sheet by the cutter's own rule (passed-in/EN1-5-crop-alpha.png; rows that hold more than one pixel over the cutter's alpha), the fuse's spark with it, as the cutter measures the 'cal' figure of each sheet. THE STRIKE AND THE RECOVERY (the Lit Fuse's blast, game-plan/ENEMIES-behaviours.md l.284 to l.286) are not here: they are painted once the scene's item of the blast stands (the lead's word of Dec 5, 2026, 8:24 AM MT).",
+ "reference": {
+  "key": "EN1-5",
+  "heightPx": 417
+ },
+ "canvas": {
+  "width": 768,
+  "height": 640,
+  "footX": 384,
+  "footY": 600
+ },
+ "sheets": {
+  "t2_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  "t1_idlehit.png": [
+   "cal",
+   "idle-1",
+   "idle-2",
+   "hit-1",
+   "hit-2"
+  ],
+  "t1_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3"
+  ],
+  "t2_windup.png": [
+   "cal",
+   "windup-1",
+   "windup-2",
+   "windup-3"
+  ],
+  "t1_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3"
+  ]
+ }
+}

@@ -181,6 +181,18 @@ export function keyTopL(part: PartName, key: string): number | undefined {
   return topOf(corners, keyMotion(key, counts.get(placeOf(key).clip)!, eliteOf(counts)));
 }
 
+/**
+ * The highest any key of a part stands with BOTH of the plan's limits whole, in L above its ground point: the
+ * top of a body whose painter shows a key outside its own clip (./badger.ts: the entry's grin in a recovery, a
+ * rest key in another), so that the motion `keyMotion` gives a key by its clip's name is not what the key is
+ * drawn with. Never under `partTopL`.
+ */
+export function partWholeTopL(part: PartName): number {
+  let top = 0;
+  for (const corners of Object.values(partReach(part).keys)) top = Math.max(top, topOf(corners, [{ up: 1, lean: 1 }]));
+  return top;
+}
+
 /** The one number of a part: its highest drawn top over every key and every pose, in L above its ground point. */
 export function partTopL(part: PartName): number {
   const reach = partReach(part), counts = countsOf(reach), elite = eliteOf(counts);

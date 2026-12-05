@@ -1,0 +1,236 @@
+gust sheet: LA1 wide: strike 15: 1278 px of litter, 0.58 to 0.88 L from the banner's foot (0.30 L deep), 7 things, the broadest 0.30 L, 0.26 of the round holds litter, longest bare stretch 1.69 L, 0 px beyond the wall, litter (176, 155, 115) on floor (148, 126, 53), contrast 1.47
+gust sheet: LA1 wide: strike 35: 4446 px of litter, 1.76 to 2.08 L from the banner's foot (0.32 L deep), 23 things, the broadest 0.33 L, 0.41 of the round holds litter, longest bare stretch 0.62 L, 0 px beyond the wall, litter (181, 159, 116) on floor (148, 127, 54), contrast 1.52
+gust sheet: LA1 wide: strike 55: 6890 px of litter, 2.94 to 3.27 L from the banner's foot (0.32 L deep), 37 things, the broadest 0.36 L, 0.42 of the round holds litter, longest bare stretch 1.41 L, 0 px beyond the wall, litter (181, 160, 114) on floor (147, 129, 49), contrast 1.52
+gust sheet: LA1 wide: strike 75: 8893 px of litter, 4.13 to 4.47 L from the banner's foot (0.33 L deep), 55 things, the broadest 0.34 L, 0.44 of the round holds litter, longest bare stretch 0.94 L, 0 px beyond the wall, litter (177, 158, 110) on floor (139, 126, 46), contrast 1.55
+gust sheet: LA1 wide: strike 95: 7468 px of litter, 5.34 to 5.66 L from the banner's foot (0.32 L deep), 40 things, the broadest 0.35 L, 0.24 of the round holds litter, longest bare stretch 16.19 L, 0 px beyond the wall, litter (175, 157, 110) on floor (142, 128, 49), contrast 1.49
+gust sheet: LA1 wide: strike 100: 7425 px of litter, 5.63 to 5.95 L from the banner's foot (0.32 L deep), 36 things, the broadest 0.35 L, 0.23 of the round holds litter, longest bare stretch 19.27 L, 0 px beyond the wall, litter (177, 158, 112) on floor (138, 125, 46), contrast 1.58
+gust sheet: LA1 wide: tell 20: 237 px of litter, 5 things, 0.61 to 0.82 L from the banner's foot, contrast 1.53
+gust sheet: LA1 wide: tell 50: 453 px of litter, 9 things, 0.62 to 0.90 L from the banner's foot, contrast 1.62
+gust sheet: LA1 wide: tell 80: 407 px of litter, 7 things, 0.61 to 0.93 L from the banner's foot, contrast 1.67
+gust sheet: LA1 wide: tell alone: 456 px, 5 things, 0.07 to 0.31 L
+gust sheet: LA1 wide: no guards, 55: 6890 px against 6890 px with guards; window on the rider, 75: 7509 px
+gust sheet: LA1 wide: the stand-in: 1.77 L by 2.26 L
+gust sheet: LA1 wide: differ: live-15 and live-35: 5844 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and live-55: 8203 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and live-75: 10206 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and live-95: 9015 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and live-100: 8804 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and today-55: 1313 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and bare-55: 18274 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and tell-today: 11448 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and tell-alone: 28725 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and near-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and near-today-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and tell-20: 11627 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and tell-50: 11778 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-15 and tell-80: 11785 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and live-55: 11421 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and live-75: 13424 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and live-95: 12233 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and live-100: 12022 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and today-55: 4531 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and bare-55: 21388 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and tell-today: 14562 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and tell-alone: 32155 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and near-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and near-today-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and tell-20: 14816 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and tell-50: 15026 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-35 and tell-80: 14981 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and live-75: 15783 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and live-95: 14592 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and live-100: 14381 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and today-55: 6890 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and bare-55: 10135 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and tell-today: 16961 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and tell-alone: 34648 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and near-75: 2072113 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and near-today-75: 2072113 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and tell-20: 17215 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and tell-50: 17425 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-55 and tell-80: 17380 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and live-95: 16595 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and live-100: 16384 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and today-55: 8893 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and bare-55: 25854 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and tell-today: 19028 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and tell-alone: 36715 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and near-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and near-today-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and tell-20: 19282 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and tell-50: 19492 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-75 and tell-80: 19447 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-95 and live-100: 15148 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-95 and today-55: 7702 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-95 and bare-55: 24663 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-95 and tell-today: 17837 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-95 and tell-alone: 35524 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-95 and near-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-95 and near-today-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-95 and tell-20: 18091 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-95 and tell-50: 18301 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-95 and tell-80: 18256 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-100 and today-55: 7491 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-100 and bare-55: 24452 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-100 and tell-today: 17626 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-100 and tell-alone: 35313 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-100 and near-75: 2072113 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-100 and near-today-75: 2072113 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-100 and tell-20: 17880 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-100 and tell-50: 18090 of 2073600 px differ
+gust sheet: LA1 wide: differ: live-100 and tell-80: 18045 of 2073600 px differ
+gust sheet: LA1 wide: differ: today-55 and bare-55: 16961 of 2073600 px differ
+gust sheet: LA1 wide: differ: today-55 and tell-today: 10135 of 2073600 px differ
+gust sheet: LA1 wide: differ: today-55 and tell-alone: 27822 of 2073600 px differ
+gust sheet: LA1 wide: differ: today-55 and near-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: today-55 and near-today-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: today-55 and tell-20: 10389 of 2073600 px differ
+gust sheet: LA1 wide: differ: today-55 and tell-50: 10599 of 2073600 px differ
+gust sheet: LA1 wide: differ: today-55 and tell-80: 10554 of 2073600 px differ
+gust sheet: LA1 wide: differ: bare-55 and tell-today: 6890 of 2073600 px differ
+gust sheet: LA1 wide: differ: bare-55 and tell-alone: 24650 of 2073600 px differ
+gust sheet: LA1 wide: differ: bare-55 and near-75: 2072113 of 2073600 px differ
+gust sheet: LA1 wide: differ: bare-55 and near-today-75: 2072113 of 2073600 px differ
+gust sheet: LA1 wide: differ: bare-55 and tell-20: 7144 of 2073600 px differ
+gust sheet: LA1 wide: differ: bare-55 and tell-50: 7354 of 2073600 px differ
+gust sheet: LA1 wide: differ: bare-55 and tell-80: 7309 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-today and tell-alone: 17760 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-today and near-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-today and near-today-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-today and tell-20: 254 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-today and tell-50: 464 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-today and tell-80: 419 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-alone and near-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-alone and near-today-75: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-alone and tell-20: 17912 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-alone and tell-50: 18090 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-alone and tell-80: 18054 of 2073600 px differ
+gust sheet: LA1 wide: differ: near-75 and near-today-75: 7510 of 2073600 px differ
+gust sheet: LA1 wide: differ: near-75 and tell-20: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: near-75 and tell-50: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: near-75 and tell-80: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: near-today-75 and tell-20: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: near-today-75 and tell-50: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: near-today-75 and tell-80: 2072112 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-20 and tell-50: 686 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-20 and tell-80: 671 of 2073600 px differ
+gust sheet: LA1 wide: differ: tell-50 and tell-80: 842 of 2073600 px differ
+gust sheet: LA1 wide: wrote the wide sheet, 2812 x 2210, 1929137 B
+gust sheet: LA1 phoneUpright: strike 15: 1855 px of litter, 0.59 to 0.88 L from the banner's foot (0.29 L deep), 7 things, the broadest 0.30 L, 0.27 of the round holds litter, longest bare stretch 1.69 L, 0 px beyond the wall, litter (176, 155, 115) on floor (148, 126, 53), contrast 1.47
+gust sheet: LA1 phoneUpright: strike 35: 6473 px of litter, 1.76 to 2.08 L from the banner's foot (0.32 L deep), 23 things, the broadest 0.31 L, 0.42 of the round holds litter, longest bare stretch 0.61 L, 0 px beyond the wall, litter (181, 159, 116) on floor (148, 127, 54), contrast 1.52
+gust sheet: LA1 phoneUpright: strike 55: 10023 px of litter, 2.94 to 3.27 L from the banner's foot (0.32 L deep), 37 things, the broadest 0.36 L, 0.42 of the round holds litter, longest bare stretch 1.41 L, 0 px beyond the wall, litter (181, 160, 114) on floor (146, 128, 49), contrast 1.53
+gust sheet: LA1 phoneUpright: strike 75: 12932 px of litter, 4.13 to 4.47 L from the banner's foot (0.33 L deep), 55 things, the broadest 0.34 L, 0.44 of the round holds litter, longest bare stretch 0.94 L, 0 px beyond the wall, litter (177, 158, 110) on floor (139, 126, 46), contrast 1.55
+gust sheet: LA1 phoneUpright: strike 95: 10838 px of litter, 5.34 to 5.66 L from the banner's foot (0.32 L deep), 40 things, the broadest 0.35 L, 0.24 of the round holds litter, longest bare stretch 16.18 L, 0 px beyond the wall, litter (175, 157, 110) on floor (142, 128, 50), contrast 1.49
+gust sheet: LA1 phoneUpright: strike 100: 10750 px of litter, 5.63 to 5.95 L from the banner's foot (0.32 L deep), 39 things, the broadest 0.34 L, 0.23 of the round holds litter, longest bare stretch 19.27 L, 0 px beyond the wall, litter (177, 158, 112) on floor (138, 125, 46), contrast 1.59
+gust sheet: LA1 phoneUpright: tell 20: 340 px of litter, 5 things, 0.60 to 0.82 L from the banner's foot, contrast 1.54
+gust sheet: LA1 phoneUpright: tell 50: 648 px of litter, 9 things, 0.62 to 0.90 L from the banner's foot, contrast 1.61
+gust sheet: LA1 phoneUpright: tell 80: 595 px of litter, 7 things, 0.61 to 0.93 L from the banner's foot, contrast 1.67
+gust sheet: LA1 phoneUpright: tell alone: 667 px, 4 things, 0.07 to 0.31 L
+gust sheet: LA1 phoneUpright: no guards, 55: 10023 px against 10023 px with guards; window on the rider, 75: 9478 px
+gust sheet: LA1 phoneUpright: the stand-in: 1.78 L by 2.26 L
+gust sheet: LA1 phoneUpright: differ: live-15 and live-35: 8486 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and live-55: 11918 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and live-75: 14825 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and live-95: 13058 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and live-100: 12749 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and today-55: 1893 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and bare-55: 26553 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and tell-today: 16624 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and tell-alone: 41746 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and near-75: 3011341 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and near-today-75: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and tell-20: 16880 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and tell-50: 17090 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-15 and tell-80: 17115 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and live-55: 16618 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and live-75: 19525 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and live-95: 17758 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and live-100: 17449 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and today-55: 6593 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and bare-55: 31103 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and tell-today: 21174 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and tell-alone: 46751 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and near-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and near-today-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and tell-20: 21534 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and tell-50: 21833 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-35 and tell-80: 21791 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and live-75: 22957 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and live-95: 21190 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and live-100: 20881 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and today-55: 10025 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and bare-55: 14732 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and tell-today: 24660 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and tell-alone: 50367 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and near-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and near-today-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and tell-20: 25020 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and tell-50: 25319 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-55 and tell-80: 25277 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and live-95: 24097 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and live-100: 23788 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and today-55: 12932 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and bare-55: 37592 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and tell-today: 27663 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and tell-alone: 53370 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and near-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and near-today-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and tell-20: 28023 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and tell-50: 28322 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-75 and tell-80: 28280 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-95 and live-100: 21961 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-95 and today-55: 11165 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-95 and bare-55: 35825 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-95 and tell-today: 25896 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-95 and tell-alone: 51603 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-95 and near-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-95 and near-today-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-95 and tell-20: 26256 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-95 and tell-50: 26555 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-95 and tell-80: 26513 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-100 and today-55: 10856 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-100 and bare-55: 35516 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-100 and tell-today: 25587 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-100 and tell-alone: 51294 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-100 and near-75: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-100 and near-today-75: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-100 and tell-20: 25947 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-100 and tell-50: 26246 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: live-100 and tell-80: 26204 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: today-55 and bare-55: 24660 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: today-55 and tell-today: 14731 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: today-55 and tell-alone: 40438 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: today-55 and near-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: today-55 and near-today-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: today-55 and tell-20: 15091 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: today-55 and tell-50: 15390 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: today-55 and tell-80: 15348 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: bare-55 and tell-today: 10025 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: bare-55 and tell-alone: 35846 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: bare-55 and near-75: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: bare-55 and near-today-75: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: bare-55 and tell-20: 10385 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: bare-55 and tell-50: 10684 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: bare-55 and tell-80: 10642 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-today and tell-alone: 25821 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-today and near-75: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-today and near-today-75: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-today and tell-20: 360 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-today and tell-50: 659 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-today and tell-80: 617 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-alone and near-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-alone and near-today-75: 3011342 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-alone and tell-20: 26037 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-alone and tell-50: 26295 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-alone and tell-80: 26243 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: near-75 and near-today-75: 9478 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: near-75 and tell-20: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: near-75 and tell-50: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: near-75 and tell-80: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: near-today-75 and tell-20: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: near-today-75 and tell-50: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: near-today-75 and tell-80: 3011343 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-20 and tell-50: 970 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-20 and tell-80: 973 of 3013524 px differ
+gust sheet: LA1 phoneUpright: differ: tell-50 and tell-80: 1221 of 3013524 px differ
+gust sheet: LA1 phoneUpright: wrote the upright phone sheet, 3094 x 2969, 2484679 B

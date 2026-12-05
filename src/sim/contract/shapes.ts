@@ -5,7 +5,8 @@
 //
 // Pure functions; no rule reads the machine; the only maths is src/core/math.ts.
 import { hypot } from '../../core/math';
-import type { AnyShape, BoxShape, HazardShape, HoledShape } from './types';
+import type { Ctx } from './modules';
+import type { AnyShape, BoxShape, HazardShape, HoledShape, State, WeaponShape } from './types';
 
 /** A shape with a hole: the whole shape and the box cut out of it (shapeBox of state.ts makes the box). */
 export function shapeHoled(of: AnyShape, hole: BoxShape): HoledShape {
@@ -67,4 +68,20 @@ export function touchesHoled(shape: HoledShape, x: number, y: number, r: number,
  */
 export function wholeOf(shape: HazardShape): AnyShape {
   return shape.kind === 'holed' ? shape.of : shape;
+}
+
+/**
+ * THE READER OF A WEAPON'S SHAPE (the mapper's row O580; the lead's ruling of Dec 5, 2026, 4:39 AM MT;
+ * modules.ts, WeaponsModule.shapeHits): is this shape of state.shapes a box of a rider's weapon that hits,
+ * as it stands in the list? The one way to the weapons' answer for a rule that is not the weapons', so that
+ * no rule keeps guesses of its own about which shape is a picture, and no module imports another.
+ * PICK (game-plan/ENEMIES-behaviours.md l.597, "a swept rider weapon hitbox", names the box and no way to
+ * know one where the weapons say nothing): with no door filled (the stubs, a test's weapons) the answer is
+ * the word of WeaponShape.phase, "'live' while it hits": a live shape hits, one in its tell or armed does
+ * not. The weapons' builder's pick was true for every shape; this one never lets a shape in its tell pop a
+ * copy. To undo: the right side of the `??`, one line.
+ * It reads the shape and asks the door; it writes nothing.
+ */
+export function shapeHits(state: State, ctx: Ctx, shape: WeaponShape): boolean {
+  return ctx.modules.weapons.shapeHits?.(state, shape) ?? shape.phase === 'live';
 }

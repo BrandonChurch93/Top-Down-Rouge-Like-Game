@@ -44,8 +44,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const MEASURED = 'MEASURED';
 export const FORECAST = 'FORECAST';
 export const UNKNOWN = 'UNKNOWN';
-/** The kinds of a land's bodies, each with the form its look carries in a pack (the lord: none yet). */
-export const KINDS = { regular: 'regular', eliteForm: 'elite', namedElite: 'namedElite', giant: 'giant', boss: 'boss', lord: 'lord' };
+/**
+ * The kinds of a land's bodies, each with the form its look carries in a pack. The lord's look carries the form
+ * of a boss (the sheets' builder's mail of Dec 5, 2026, 9:26 AM MT: Castellan Vane's row reads `boss`; "the lord
+ * is then found by his look, as the Siege-Breaker Ogre is"): his look's name is his own, so no boss is taken for him.
+ */
+export const KINDS = { regular: 'regular', eliteForm: 'elite', namedElite: 'namedElite', giant: 'giant', boss: 'boss', lord: 'boss' };
 /** The kinds that are a pack of their own, loaded with a level. */
 export const BY_LEVEL = ['giant', 'boss', 'lord'];
 /** The kind a kind is forecast from where a pack holds none of its own. */

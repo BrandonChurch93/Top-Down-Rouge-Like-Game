@@ -47,6 +47,26 @@ function tick(f: Fire): void {
       f.own['couchHeading'] = couch.heading;
     }
   }
+  // For the scene (the lead's mails of Dec 5, 2026, 5:46 AM, 6:08 AM and 6:50 AM MT, O1493; contract 3, W1,
+  // WeaponShape.phase, "'armed' while it waits"): while the Charge is couched, the lane the couched thrust will
+  // be, as it lies from the knight on this tick, a shape of its own from the tick the couch filled (the tick
+  // of the beat `couched`) to the tick the couch ends. No rule reads the shapes' list: no hit moves by it.
+  // PICK (WPN l.1099, "couched after f_unbroken_couch_s straight"; l.193): "couched" is the clock the beat
+  // `couched` tells, which a couched thrust starts again, not the shield's ride clock (rideClock): the shape
+  // is not said on the tick the couched thrust starts (its tell stands from that tick). To undo: read `ready`.
+  // PICK (src/sim/contract/types.ts, WeaponShape, "`until`: the last tick it is live"; the plan has no line):
+  // the couch's end is not known ahead, so `until` is the tick it is said on, as a shot in flight says it.
+  const couchedFrom = ownNumber(f.own, 'couchFrom', -1);
+  const couchTicks = f.ctx.ticks(row(f, 'couch_s'));
+  if (couchedFrom >= 0 && f.now - couchedFrom >= couchTicks) {
+    const since = couchedFrom + couchTicks;
+    const reach = sized(f, row(f, 'couch_length_L'));
+    show(
+      f, `couched@${since}`,
+      { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + r.facing * reach, y1: r.pos.y, r: sized(f, num('w_lance_lane_width_L')) / 2 },
+      { from: since, until: f.now, phase: 'armed' },
+    );
+  }
   const startAt = ownNumber(f.own, 'startAt', -1);
   if (startAt < 0) return;
   // PICK (WPN l.1099, "keeps from the Lance"): what the fusion's row does not set is the Lance's: its three

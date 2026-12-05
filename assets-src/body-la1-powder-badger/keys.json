@@ -1,0 +1,107 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Powder-Badger of EN4 (EN4-3); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose boots the script cannot read alone (a keg on the ground beside them), the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the boots where a pose does not stand on it. 'steady' names the clips whose keys keep one upper body and differ in the legs alone (the walk): cut-keys.py stands their upper body where it stands over the boots on the mean of the clip's own keys. Every key is whole: the frame of kegs, the match and the apron are baked in.",
+ "reference": {
+  "key": "EN4-3 Powder-Badger",
+  "heightPx": 512
+ },
+ "canvas": {
+  "width": 1400,
+  "height": 1000,
+  "footX": 700,
+  "footY": 900
+ },
+ "sheets": {
+  "t1_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  "t1_rest.png": [
+   "cal",
+   "rest-1",
+   "rest-2",
+   "rest-3",
+   "open-1"
+  ],
+  "t1_entry.png": [
+   "cal",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "entry-4"
+  ],
+  "t1_flinch.png": [
+   "cal",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "death-1"
+  ],
+  "t1_death.png": [
+   "cal",
+   "death-2",
+   "death-3"
+  ],
+  "t1_lobtell.png": [
+   "cal",
+   "lob-tell-1",
+   "lob-tell-2",
+   "lob-tell-3",
+   "lob-strike-1"
+  ],
+  "t1_lobrec.png": [
+   "cal",
+   "lob-rec-1",
+   "lob-rec-2",
+   "hold-1",
+   "hold-2"
+  ],
+  "t2_roll.png": [
+   "cal",
+   "roll-tell-1",
+   "roll-tell-2",
+   "roll-tell-3",
+   "roll-strike-1"
+  ],
+  "t1_rollrec.png": [
+   "cal",
+   "watch-1",
+   "clap-1",
+   "hold-3",
+   "soot-1"
+  ],
+  "t1_ring.png": [
+   "cal",
+   "ring-tell-1",
+   "ring-tell-2",
+   "ring-tell-3",
+   "cough-1"
+  ],
+  "t1_blast.png": [
+   "cal",
+   "blast-1",
+   "blast-2",
+   "blast-3",
+   "blast-4"
+  ]
+ },
+ "steady": [
+  "move"
+ ],
+ "stance": {
+  "roll-tell-1": [
+   314,
+   530
+  ],
+  "roll-tell-2": [
+   682,
+   870
+  ],
+  "roll-tell-3": [
+   1009,
+   1200
+  ]
+ }
+}

@@ -13,7 +13,7 @@ import { proseNumber } from '../../../src/data/index';
 import { hostOf } from '../../../src/sim/enemies/index';
 import { BRACKET, formation, formationInPlay, formationMeasures, gridPart, inPattern, parallelLancers } from '../../../src/sim/enemies/formation';
 import { ruleCap } from '../../../src/sim/enemies/landrule';
-import { rulesAim } from '../../../src/sim/enemies/rules';
+import { rulesAim, rulesEnded } from '../../../src/sim/enemies/rules';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
 
@@ -87,6 +87,23 @@ function tell(bed: Bed, e: Enemy): Hazard {
     shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.radius }, liveAt: never, endAt: never, once: true, raw: 0, own: {}, tellAt: bed.state.clock.tick,
   });
 }
+
+/** One tick of the rule's own, as the module calls it once a tick before any body thinks (LandRule.tick). */
+function ruleTick(bed: Bed): void {
+  bed.state.clock.tick += 1;
+  formation.tick!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx));
+}
+
+/** A Ram the rule gave an axis and the boss told on the same tick, seen by the rule on the next: its tell's hazard. */
+function told(bed: Bed, e: Enemy): Hazard {
+  expect(aim(bed, e)).not.toBe(plainOf(bed, e));
+  const h = tell(bed, e);
+  ruleTick(bed);
+  return h;
+}
+
+/** The end of a giant's attack as the boss says it (src/sim/boss/index.ts, ruleEnded): where the feet stand. */
+const endOf = (e: Enemy, card = RAM): { at: Vec; dir: Vec; card: string; blocked: boolean } => ({ at: { x: e.pos.x, y: e.pos.y }, dir: { x: -1, y: 0 }, card, blocked: false });
 
 /** A place on the row of the rider, in the middle of the Giant Ram's range, a share of the rule's sideways bound off it. */
 function onRow(share = 0.5): Vec {
@@ -203,13 +220,133 @@ describe('Geometric Formation on the giants of LA8: the giant\'s Ram in the rule
     expect(formationInPlay(bed.state)).toBe(0);
   });
 
-  it('the pattern is over when the card\'s hazard is spent (l.605, "each through the end of its pattern")', () => {
+  it('the pattern stands while the Ram travels: its hazard gone and no end said, it is one place of the cap still (l.605, "each announced or travelling axis Bolt or Ram, each through the end of its pattern")', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    const h = told(bed, e);
+    h.phase = 'spent';
+    expect(inPattern(bed.state, e)).toBe(true);
+    expect(formationInPlay(bed.state)).toBe(1);
+  });
+
+  it('the pattern stands with its hazard off the list too', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    const h = told(bed, e);
+    bed.state.hazards = bed.state.hazards.filter((o) => o !== h);
+    expect(inPattern(bed.state, e)).toBe(true);
+  });
+
+  it('the pattern is over when the boss says the attack ended (LandRule.ended; l.605, "through the end of its pattern")', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    const h = told(bed, e);
+    h.phase = 'spent';
+    formation.ended!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, endOf(e));
+    expect(inPattern(bed.state, e)).toBe(false);
+    expect(formationInPlay(bed.state)).toBe(0);
+  });
+
+  it('the module\'s list of rules hands the giant\'s end to the rule (rules.ts, rulesEnded)', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    const h = told(bed, e);
+    h.phase = 'spent';
+    expect(inPattern(bed.state, e)).toBe(true);
+    rulesEnded(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, endOf(e));
+    expect(inPattern(bed.state, e)).toBe(false);
+  });
+
+  it('an end said while the card\'s hazard still stands does not end what the hazard shows (ruleland.ts, giantInCard)', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    told(bed, e);
+    formation.ended!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, endOf(e));
+    expect(inPattern(bed.state, e)).toBe(true);
+  });
+
+  it('an axis given whose card did not begin counts for nothing on the ticks after it either', () => {
     const bed = bedOn();
     const e = giant(bed, LANCER, onRow());
     aim(bed, e);
+    for (let i = 0; i < 3; i++) {
+      ruleTick(bed);
+      expect(inPattern(bed.state, e)).toBe(false);
+    }
+  });
+
+  it('a card told on a later tick than the axis was given is no pattern left open: its hazard gone, it counts for nothing', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    aim(bed, e);
+    ruleTick(bed);
     const h = tell(bed, e);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(true);
     h.phase = 'spent';
     expect(inPattern(bed.state, e)).toBe(false);
+  });
+
+  it('a giant whose Ram travels, its hazard gone, bars a Ram across its lane (l.605, "No second crossing direction")', () => {
+    const bed = bedOn();
+    expect(ruleCap(bed.state, bed.ctx, CAP)).toBeGreaterThan(1);
+    const at = onRow();
+    const first = giant(bed, LANCER, at);
+    told(bed, first).phase = 'spent';
+    const e = giant(bed, LANCER, { x: at.y, y: at.x });
+    const plain = plainOf(bed, e);
+    expect(aim(bed, e, RAM, plain)).toBe(plain);
+  });
+
+  it('once its end is said, a Ram across the old lane takes its axis', () => {
+    const bed = bedOn();
+    const at = onRow();
+    const first = giant(bed, LANCER, at);
+    told(bed, first).phase = 'spent';
+    formation.ended!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), first, endOf(first));
+    const e = giant(bed, LANCER, { x: at.y, y: at.x });
+    expect(aim(bed, e)).toEqual({ x: 0, y: -1 });
+  });
+
+  it('a giant asked anew with no hazard of its own standing and no end said is answered: the old pattern is closed (an attack cut short says no end)', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    told(bed, e).phase = 'spent';
+    ruleTick(bed);
+    expect(aim(bed, e)).toEqual({ x: -1, y: 0 });
+    expect(inPattern(bed.state, e)).toBe(false);
+  });
+
+  it('a giant that is gone holds no pattern', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    told(bed, e).phase = 'spent';
+    e.gone = true;
+    expect(inPattern(bed.state, e)).toBe(false);
+  });
+
+  it('an end said of a giant with no part of the grid writes nothing in its bag', () => {
+    const bed = bedOn();
+    const e = giant(bed, ACOLYTE, onRow());
+    formation.ended!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, endOf(e, HOOK));
+    expect(e.ai).toEqual({});
+  });
+
+  it('an end said of a giant the rule gave no axis writes nothing in its bag', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    formation.ended!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, endOf(e));
+    expect(e.ai).toEqual({});
+  });
+
+  it('on a level of another land an end said writes nothing', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    told(bed, e).phase = 'spent';
+    const before = JSON.stringify(e.ai);
+    bed.state.meta.level = { ...bed.state.meta.level, land: HOUND_LAND };
+    formation.ended!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, endOf(e));
+    expect(JSON.stringify(e.ai)).toBe(before);
   });
 
   it('a hazard of the giant\'s that was told before the axis was given is no pattern of the rule', () => {

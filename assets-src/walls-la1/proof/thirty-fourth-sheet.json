@@ -1,0 +1,154 @@
+{
+  "made": "python3 assets-src/walls-la1/proof34.py",
+  "tree": "a9ae7babd42c917bec55a8cf41cbaac910784671",
+  "take": {
+    "file": "original/fallen_heaps_t1.png",
+    "sha256": "a5bc876ef098b22519992ac3fec6a72303545f203d763bd393fb8b173133a3c0",
+    "bytes": 589345,
+    "size": [
+      1672,
+      941
+    ],
+    "shown_at": 0.6579
+  },
+  "greens": {
+    "a pale green": [
+      150,
+      160,
+      78
+    ],
+    "a dark green": [
+      62,
+      84,
+      44
+    ]
+  },
+  "frames": {
+    "block_whole": {
+      "file": "block_whole.png",
+      "from": "original/fallen_chunk_t1.png",
+      "lies": "stands",
+      "size_px": [
+        99,
+        89
+      ],
+      "anchor_px": [
+        49.264,
+        59.374
+      ],
+      "painted_px": 5575,
+      "painted_box_px": [
+        0,
+        0,
+        99,
+        89
+      ],
+      "bytes_as_rgba": 35244
+    },
+    "block_cracked": {
+      "file": "block_cracked.png",
+      "from": "original/fallen_chunk_t1.png",
+      "lies": "stands",
+      "size_px": [
+        99,
+        89
+      ],
+      "anchor_px": [
+        49.264,
+        59.241
+      ],
+      "painted_px": 5573,
+      "painted_box_px": [
+        0,
+        0,
+        99,
+        89
+      ],
+      "bytes_as_rgba": 35244
+    },
+    "block_heap_chunks": {
+      "file": "block_heap_chunks.png",
+      "from": "original/fallen_heaps_t1.png",
+      "lies": "flat",
+      "size_px": [
+        100,
+        46
+      ],
+      "anchor_px": [
+        49.904,
+        23.16
+      ],
+      "painted_px": 3043,
+      "painted_box_px": [
+        0,
+        0,
+        100,
+        46
+      ],
+      "bytes_as_rgba": 18400
+    },
+    "block_heap_stones": {
+      "file": "block_heap_stones.png",
+      "from": "original/fallen_heaps_t1.png",
+      "lies": "flat",
+      "size_px": [
+        101,
+        35
+      ],
+      "anchor_px": [
+        50.288,
+        17.274
+      ],
+      "painted_px": 1981,
+      "painted_box_px": [
+        0,
+        0,
+        101,
+        35
+      ],
+      "bytes_as_rgba": 14140
+    },
+    "block_heap_grit": {
+      "file": "block_heap_grit.png",
+      "from": "original/fallen_heaps_t1.png",
+      "lies": "flat",
+      "size_px": [
+        94,
+        27
+      ],
+      "anchor_px": [
+        46.961,
+        13.692
+      ],
+      "painted_px": 1495,
+      "painted_box_px": [
+        0,
+        0,
+        94,
+        27
+      ],
+      "bytes_as_rgba": 10152
+    }
+  },
+  "pages": [
+    {
+      "file": "Dusk Knight - Working - The fallen block's five pictures of land 1's pack with take 12 the three heaps, by script, the tree holds main 1fe21cdc - thirty-fourth sheet - 1266x4223.jpg",
+      "bytes": 1110422,
+      "quality": 92,
+      "size": [
+        1266,
+        4223
+      ]
+    }
+  ],
+  "fault": "(1) DOES NOT MATCH: a single stone of a heap is about one and a half times a brick of the chunk (the take painted them so beside its own chunk), and paler than the chunk's shaded faces even after the cast. (2) FLICKER OR POP: the cracked block is the take's second painting of the chunk, not the first with a crack laid into it: px differ all over the frame, so the whole chunk shifts a little at the step it cracks; from the block to the first heap the picture changes whole in one tick (the fall and the dust are not mine). (3) EMPTY OR UNFINISHED: the stones of the second and third heap lie evenly apart, set out rather than fallen. (4) ONE THING READS AS ANOTHER: each heap sits on a wide oval of brown earth that will read as a dug patch on grass and as a stain on paving. (5) VISIBLE SEAM OR EDGE: the earth's patch ends in a clean oval line. (6) NOT SHOWN: nothing here is laid by the game: no floor, no shadow, no mark over it; the cracked block is in no still of the game yet, since the scene hands the painter no word for the lane (a need, asked).",
+  "the_crack": {
+    "px_that_differ": 6403,
+    "their_box_px": [
+      0,
+      0,
+      99,
+      89
+    ]
+  }
+}

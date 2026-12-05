@@ -1,0 +1,370 @@
+// THE RAISED SOLIDS OF LAND 1 (src/world/floors/raised.ts; look.ts, RAISED, PIKE_ROW, FALLEN_BLOCK). The lead's
+// rulings of Dec 5, 2026, 9:02 AM MT:
+//  - THE PIKE ROW (Castellan Vane's Pike Wall; the pikes' pictures are the knights' painter's part, the laying by
+//    code is the floors'): "clumps side by side on the row's spine one row deep, the gap bare; the band as a flat
+//    layer under every body from rise-1's first tick to the sinking's last, fading in over rise-1's three ticks
+//    and out over the sinking's last three; the sinking played before the end or after an early end"; "the clumps
+//    whose foot lies inside the rider's footprint are not laid while that segment is non-solid to him, and rise
+//    by the rise's keys once he has left it".
+//  - THE FALLEN BLOCK (the Battlement Gargoyle's; game-plan/boss-cards/LA1-borderland-keep.md l.121 to l.125):
+//    "the five pictures in land 1's pack, whole on landing, cracked from the step a lane ends at it, then chunks,
+//    stones and grit as its life runs out, the contact shadow as every solid of your painter".
+// THE ITEM'S WORDS, agreed with the scene's builder (its mail of Dec 5, 2026, stamped 9:14 AM MT): a live barrier
+// is (solid, barrier), `x2`, `y2` its half spine (0, 0: round), `since`, `until`; listed ONCE MORE with the form
+// `foot` under every body (R116's habit); `state: 'passing'` and `hole` while the rider stands in it, then
+// `stateSince` and the hole kept; a gone one with `brokenAt`, `t` and `state` 'shattered' or 'spent'. The scene of
+// this tree lists none of it yet (its T48): the items here are the test's own, made by those words.
+// The pikes' part is not on this tree (agent/body-vane, the knights' painter's): its frames here are the test's
+// own, at the sizes his part.json and keys/index.json name (STATED from reading 57b5e080; where his part stands
+// on the tree, the last test reads it).
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { blankItem } from '../../../src/scenes/level/kinds';
+import { lookFor } from '../../../src/world/index';
+import { PIKE_SINK_TICKS as SINK_FROM_INDEX } from '../../../src/world/floors/index';
+import { FALLEN_BLOCK, PIKE_ROW, RAISED, SOLID_SHADOW } from '../../../src/world/floors/look';
+import { PIKE_SINK_TICKS, paintRaised, paintRaisedFoot, registerRaised, unregisterRaised } from '../../../src/world/floors/raised';
+import { WALLS_PART } from '../../../src/world/floors/walls';
+import { drop, hold } from '../../../src/world/sheets/pack';
+import { READ_MS } from './limits';
+import { partPack } from './walled';
+
+const ROOT = join(import.meta.dirname, '..', '..', '..');
+const KEY = PIKE_ROW.keyTicks;
+const pike = (frame: string): string => `${PIKE_ROW.part}/${frame}`;
+const block = (frame: string): string => `${FALLEN_BLOCK.part}/${frame}`;
+
+interface Laid { kind: 'picture' | 'shape'; what: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; ax: number; ay: number }
+
+/** A sink that writes down what is laid, at the moment `now` (ticks of the rules). */
+function sinkOf(laid: Laid[], now: number): WorldSink {
+  return {
+    add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, _colour: number, alpha: number) => { laid.push({ kind: 'shape', what: shape, x, y, sx, sy, rot, alpha, ax: 0.5, ay: 0.5 }); },
+    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, alpha: number, ax = 0.5, ay = 0.5) => { laid.push({ kind: 'picture', what: frame, x, y, sx, sy, rot, alpha, ax, ay }); },
+    now,
+  } as unknown as WorldSink;
+}
+
+/** The pikes' frames as the test's own pack: the canvas, the anchor and the size of the knights' painter's part. */
+const CANVAS = { w: 187, h: 502, ax: 91, ay: 361, pxPerL: 324 / 1.17 };
+function pikesPack(): { packer: number; pack: string; frames: Record<string, object> } {
+  const frames: Record<string, object> = {};
+  for (const name of [...PIKE_ROW.rise, PIKE_ROW.stand, ...PIKE_ROW.band]) {
+    frames[pike(name)] = { sheet: 0, x: 0, y: 0, w: CANVAS.w, h: CANVAS.h, wL: CANVAS.w / CANVAS.pxPerL, hL: CANVAS.h / CANVAS.pxPerL, ax: CANVAS.ax / CANVAS.w, ay: CANVAS.ay / CANVAS.h, from: ['test'] };
+  }
+  return { packer: 1, pack: 'pikes-test', frames };
+}
+
+type More = Partial<Pick<WorldItem, 'since' | 'until' | 'state' | 'stateSince' | 'brokenAt' | 't' | 'hole' | 'form'>> & { lanedAt?: number };
+
+/** A raised barrier's item: its middle, its radius, its half spine (0, 0: round), and what the scene's words add. */
+function raised(x: number, y: number, r: number, hx: number, hy: number, more: More = {}): WorldItem {
+  return Object.freeze({ ...blankItem(), kind: 'solid', look: RAISED.look, id: 7, x, y, size: r, x2: hx, y2: hy, ...more }) as unknown as WorldItem;
+}
+
+/** What a painter lays for an item at `now`, with the pikes' frames and the walls' part's frames held (or neither). */
+function laidFor(painter: typeof paintRaised, item: WorldItem, now: number, packs = true): Laid[] {
+  const laid: Laid[] = [];
+  const held = packs ? [pikesPack(), partPack()] : [];
+  for (const p of held) hold(p as never);
+  try { painter(item, sinkOf(laid, now)); } finally { for (const p of held) drop(p as never); }
+  return laid;
+}
+
+const pictures = (laid: Laid[]): Laid[] => laid.filter((l) => l.kind === 'picture');
+const frameOf = (l: Laid): string => l.what.slice(l.what.indexOf('/') + 1);
+
+// A row of the Pike Wall's own length, across the screen: its half spine and its radius are the test's own
+// (the rules' are read by no test of the floors; any length does).
+const ROW = { x: 2, y: -1, r: 0.25, hx: 3.225, hy: 0 };
+const LEN = 2 * (Math.hypot(ROW.hx, ROW.hy) + ROW.r);
+const COUNT = Math.ceil(LEN / PIKE_ROW.pitchL - 1e-9);
+
+describe('the pike row of land 1: clumps side by side on the row\'s spine, one row deep', () => {
+  it('lays the length over the pitch rounded UP, spread evenly from end to end, each clump upright at the pack\'s size on its foot anchor', () => {
+    const laid = laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy), 100);
+    const clumps = pictures(laid);
+    expect(laid.length).toBe(clumps.length);
+    expect(clumps.length).toBe(COUNT);
+    expect(COUNT).toBeGreaterThan(2);
+    const step = LEN / COUNT;
+    expect(step).toBeLessThanOrEqual(PIKE_ROW.pitchL + 1e-9);
+    clumps.forEach((c, i) => {
+      expect(c.what).toBe(pike(PIKE_ROW.stand));
+      expect(c.x).toBeCloseTo(ROW.x - LEN / 2 + (i + 0.5) * step, 9);
+      expect(c.y).toBeCloseTo(ROW.y, 9);
+      expect([c.sx, c.sy, c.rot, c.alpha]).toEqual([CANVAS.w / CANVAS.pxPerL, CANVAS.h / CANVAS.pxPerL, 0, 1]);
+      expect([c.ax, c.ay]).toEqual([CANVAS.ax / CANVAS.w, CANVAS.ay / CANVAS.h]);
+    });
+  });
+
+  it('follows a spine that runs any way, each clump upright, the higher on the screen laid first', () => {
+    const hx = 1.2, hy = -1.6;
+    const clumps = pictures(laidFor(paintRaised, raised(0, 0, 0.25, hx, hy), 100));
+    const len = 2 * (Math.hypot(hx, hy) + 0.25);
+    expect(clumps.length).toBe(Math.ceil(len / PIKE_ROW.pitchL - 1e-9));
+    for (const c of clumps) {
+      expect(c.rot).toBe(0);
+      // on the spine's line: no share across it
+      expect(Math.abs(c.x * hy - c.y * hx) / Math.hypot(hx, hy)).toBeLessThan(1e-9);
+      expect(Math.hypot(c.x, c.y)).toBeLessThanOrEqual(len / 2);
+    }
+    for (let i = 1; i < clumps.length; i++) expect(clumps[i]!.y).toBeGreaterThan(clumps[i - 1]!.y);
+  });
+
+  it('rises by the rise\'s keys, each for the part\'s ticks a key from the tick the row came, then stands; a row with no such tick stands whole', () => {
+    const since = 40;
+    const keys = (now: number, more: More = { since, until: since + 600 }): string[] => [...new Set(pictures(laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, more), now)).map(frameOf))];
+    PIKE_ROW.rise.forEach((key, k) => {
+      for (let tick = 0; tick < KEY; tick++) expect(keys(since + k * KEY + tick), `tick ${k * KEY + tick}`).toEqual([key]);
+      expect(keys(since + k * KEY + KEY - 0.01)).toEqual([key]);
+    });
+    expect(keys(since + PIKE_ROW.rise.length * KEY)).toEqual([PIKE_ROW.stand]);
+    expect(keys(since + 300)).toEqual([PIKE_ROW.stand]);
+    expect(keys(since + 1, { until: since + 600 })).toEqual([PIKE_ROW.stand]);
+  });
+
+  it('sinks over the last ticks before its end, the rise\'s keys last to first, and is gone at its end', () => {
+    const since = 40, until = 400;
+    const keys = (now: number): string[] => [...new Set(pictures(laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { since, until }), now)).map(frameOf))];
+    expect(PIKE_SINK_TICKS).toBe(PIKE_ROW.rise.length * KEY);
+    expect(SINK_FROM_INDEX).toBe(PIKE_SINK_TICKS);
+    expect(keys(until - PIKE_SINK_TICKS - 0.01)).toEqual([PIKE_ROW.stand]);
+    const down = [...PIKE_ROW.rise].reverse();
+    down.forEach((key, k) => {
+      for (let tick = 0; tick < KEY; tick++) expect(keys(until - PIKE_SINK_TICKS + k * KEY + tick), `tick ${k * KEY + tick} of the sinking`).toEqual([key]);
+    });
+    expect(keys(until)).toEqual([]);
+    expect(keys(until + 5)).toEqual([]);
+    // A row whose life is shorter than a rise and a sinking: the lower key of the two, never one above the other's.
+    const short = (now: number): string[] => [...new Set(pictures(laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { since: 0, until: 4 * KEY }), now)).map(frameOf))];
+    expect(short(0)).toEqual([PIKE_ROW.rise[0]]);
+    expect(short(KEY)).toEqual([PIKE_ROW.rise[1]]);
+    expect(short(2 * KEY)).toEqual([PIKE_ROW.rise[1]]);
+    expect(short(3 * KEY)).toEqual([PIKE_ROW.rise[0]]);
+  });
+
+  it('lays the band in the foot\'s slot alone: a flat piece under each clump, band 1, 2, 3 in turn, fading in over the first key and out over the sinking\'s last', () => {
+    const since = 40, until = 400;
+    const item = (form: string, more: More = {}): WorldItem => raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { since, until, form, ...more });
+    const standing = laidFor(paintRaised, item(''), 200);
+    expect(standing.map(frameOf).filter((n) => (PIKE_ROW.band as readonly string[]).includes(n))).toEqual([]);
+    const foot = laidFor(paintRaisedFoot, item(RAISED.foot), 200);
+    expect(foot.length).toBe(COUNT);
+    const clumps = pictures(standing);
+    foot.forEach((b, i) => {
+      expect(b.kind).toBe('picture');
+      expect(frameOf(b)).toBe(PIKE_ROW.band[i % PIKE_ROW.band.length]);
+      expect([b.x, b.y]).toEqual([clumps[i]!.x, clumps[i]!.y]);
+      expect([b.rot, b.alpha]).toEqual([0, 1]);
+    });
+    const alpha = (now: number, more: More = {}): number[] => [...new Set(laidFor(paintRaisedFoot, item(RAISED.foot, more), now).map((l) => l.alpha))];
+    // In with rise-1's first tick, whole when rise-1 ends.
+    expect(alpha(since - 1)).toEqual([]);
+    expect(alpha(since + KEY / 3)[0]).toBeCloseTo(1 / 3, 9);
+    expect(alpha(since + KEY)).toEqual([1]);
+    // Out over the sinking's last key; none at the end.
+    expect(alpha(until - KEY)).toEqual([1]);
+    expect(alpha(until - KEY / 3)[0]).toBeCloseTo(1 / 3, 9);
+    expect(alpha(until)).toEqual([]);
+    // A row with no tick of its coming: whole.
+    expect(alpha(since + 1, { since: undefined })).toEqual([1]);
+    // The scene hands the foot's item to the foot's painter alone; the standing painter handed it lays no clump twice.
+    expect(laidFor(paintRaised, item(RAISED.foot), 200)).toEqual([]);
+  });
+
+  it('lays no clump and no band in the rider\'s footprint while he passes, and raises them by the keys once he has left it', () => {
+    const since = 40, until = 400;
+    const size = 0.3;
+    const hole = { x: ROW.x + 0.4, y: ROW.y, x2: ROW.x + 0.4, y2: ROW.y, size, size2: size, angle: 0 };
+    const all = pictures(laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { since, until }), 200));
+    const step = LEN / COUNT;
+    // A clump's foot: its stretch of the spine, half a step either way, the row's radius across.
+    const inHole = (c: Laid): boolean => Math.abs(c.x - hole.x) <= hole.size2 + step / 2 && Math.abs(c.y - hole.y) <= hole.size + ROW.r;
+    const off = all.filter(inHole);
+    expect(off.length).toBeGreaterThan(0);
+    expect(off.length).toBeLessThan(all.length);
+    const passing = { since, until, state: 'passing', hole };
+    const stood = pictures(laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, passing), 200));
+    expect(stood.map((c) => c.x)).toEqual(all.filter((c) => !inHole(c)).map((c) => c.x));
+    for (const c of stood) expect(frameOf(c)).toBe(PIKE_ROW.stand);
+    const bands = laidFor(paintRaisedFoot, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { ...passing, form: RAISED.foot }), 200);
+    expect(bands.map((c) => c.x)).toEqual(stood.map((c) => c.x));
+    // He has left it at tick 210: the hole kept as it last stood, the clumps in it rise from that tick.
+    const left = { since, until, stateSince: 210, hole };
+    PIKE_ROW.rise.forEach((key, k) => {
+      const now = 210 + k * KEY;
+      const laid = pictures(laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, left), now));
+      expect(laid.length).toBe(all.length);
+      for (const c of laid) expect(frameOf(c), `tick ${k * KEY}`).toBe(inHole(c) ? key : PIKE_ROW.stand);
+    });
+    const after = pictures(laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, left), 210 + PIKE_SINK_TICKS));
+    expect(after.map(frameOf)).toEqual(all.map(() => PIKE_ROW.stand));
+    // Their band comes with them, fading in over the first key.
+    const bandsAfter = laidFor(paintRaisedFoot, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { ...left, form: RAISED.foot }), 210 + KEY / 3);
+    expect(bandsAfter.length).toBe(all.length);
+    for (const b of bandsAfter) expect(b.alpha).toBeCloseTo(inHole(b) ? 1 / 3 : 1, 9);
+  });
+
+  it('plays the sinking after an early end from the tick it went, band and all, and lays nothing of a row that ended at its own time', () => {
+    const gone = (state: string, now: number): Laid[] => laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { brokenAt: 300, t: 0.1, state }), now);
+    const down = [...PIKE_ROW.rise].reverse();
+    down.forEach((key, k) => {
+      const laid = gone('shattered', 300 + k * KEY);
+      const bands = laid.slice(0, COUNT), clumps = laid.slice(COUNT);
+      expect(laid.length).toBe(2 * COUNT);
+      // every band lies under every clump
+      for (const b of bands) expect((PIKE_ROW.band as readonly string[]).includes(frameOf(b))).toBe(true);
+      for (const c of clumps) expect(frameOf(c)).toBe(key);
+      for (const b of bands) expect(b.alpha).toBe(1);
+    });
+    const last = gone('shattered', 300 + PIKE_SINK_TICKS - KEY / 3).slice(0, COUNT);
+    for (const b of last) expect(b.alpha).toBeCloseTo(1 / 3, 9);
+    expect(gone('shattered', 300 + PIKE_SINK_TICKS)).toEqual([]);
+    expect(gone('spent', 300)).toEqual([]);
+    expect(gone('spent', 303)).toEqual([]);
+  });
+
+  it('leaves no row unseen where the pack holds none of the pikes\' frames: a plain flat row by shapes over the solid, and no band', () => {
+    const item = raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { since: 0, until: 400 });
+    const laid = laidFor(paintRaised, item, 200, false);
+    expect(laid.length).toBeGreaterThan(0);
+    for (const l of laid) expect(l.kind).toBe('shape');
+    const widest = laid.reduce((a, l) => (l.sx > a.sx ? l : a));
+    expect([widest.x, widest.y]).toEqual([ROW.x, ROW.y]);
+    expect(widest.sx).toBeCloseTo(LEN, 9);
+    expect(widest.sy).toBeCloseTo(2 * ROW.r, 9);
+    expect(laidFor(paintRaisedFoot, { ...item, form: RAISED.foot } as WorldItem, 200, false)).toEqual([]);
+    // Gone, it leaves nothing behind.
+    expect(laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { brokenAt: 300, t: 0.1, state: 'shattered' }), 301, false)).toEqual([]);
+  });
+
+  it('takes its step from the knights\' painter\'s part: the clump\'s pitch on his canvas, at his part\'s size', { timeout: READ_MS }, () => {
+    const pitch = PIKE_ROW.pitch;
+    expect(PIKE_ROW.pitchL).toBeCloseTo(pitch.px * pitch.sizeL / pitch.sizePx, 12);
+    // The bar runs off both sides of a clump: a step is narrower than the canvas.
+    expect(pitch.px).toBeLessThan(CANVAS.w);
+    const dir = join(ROOT, 'assets-src', PIKE_ROW.part);
+    if (!existsSync(join(dir, 'part.json'))) return;       // his part is not on this tree yet: the figures above are STATED
+    const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { size: { px: number; L?: number }; frames: { name: string }[] };
+    const keys = JSON.parse(readFileSync(join(dir, 'keys', 'index.json'), 'utf8')) as { clumpPitchPx: number };
+    expect(keys.clumpPitchPx).toBe(pitch.px);
+    expect(part.size.px).toBe(pitch.sizePx);
+    if (part.size.L !== undefined) expect(part.size.L).toBe(pitch.sizeL);
+    const names = part.frames.map((f) => f.name);
+    for (const n of [...PIKE_ROW.rise, PIKE_ROW.stand, ...PIKE_ROW.band]) expect(names, n).toContain(n);
+  });
+});
+
+describe('the fallen block of land 1: one chunk that fell, whole, cracked, then chunks, stones and grit', () => {
+  const R = 0.5;
+  const at = { x: -3, y: 4 };
+  const size = (name: string): { wL: number; hL: number; ax: number; ay: number } => (partPack().frames[block(name)] as { wL: number; hL: number; ax: number; ay: number });
+
+  it('stands whole on the contact shadow of every solid, at the pack\'s size, its ground pivot on the place the rules hold', { timeout: READ_MS }, () => {
+    const laid = laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500 }), 100);
+    const pics = pictures(laid);
+    expect(pics.length).toBe(1);
+    const f = size(FALLEN_BLOCK.whole);
+    expect(f, 'the walls\' part holds the block').toBeDefined();
+    expect(pics[0]!.what).toBe(block(FALLEN_BLOCK.whole));
+    expect([pics[0]!.x, pics[0]!.y, pics[0]!.sx, pics[0]!.sy, pics[0]!.rot, pics[0]!.alpha, pics[0]!.ax, pics[0]!.ay]).toEqual([at.x, at.y, f.wL, f.hL, 0, 1, f.ax, f.ay]);
+    // The shadow lies under it: laid first, about the place, as wide as the solids' (look.ts, SOLID_SHADOW).
+    const shadow = laid.slice(0, laid.indexOf(pics[0]!));
+    expect(shadow.length).toBeGreaterThan(0);
+    for (const s of shadow) {
+      expect(s.kind).toBe('shape');
+      expect([s.x, s.y]).toEqual([at.x, at.y]);
+      expect(s.sx).toBeLessThanOrEqual(R * SOLID_SHADOW.wide + 1e-9);
+    }
+    expect(Math.max(...shadow.map((s) => s.sx))).toBeCloseTo(R * SOLID_SHADOW.wide, 9);
+    // It has no foot of its own under the bodies.
+    expect(laidFor(paintRaisedFoot, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500, form: RAISED.foot }), 100)).toEqual([]);
+  });
+
+  it('is cracked from the step a lane ends at it, the same chunk at the same place and size', { timeout: READ_MS }, () => {
+    const show = (now: number, lanedAt?: number): string[] => pictures(laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500, ...(lanedAt === undefined ? {} : { lanedAt }) }), now)).map(frameOf);
+    expect(show(100)).toEqual([FALLEN_BLOCK.whole]);
+    expect(show(100, 120)).toEqual([FALLEN_BLOCK.whole]);
+    expect(show(120, 120)).toEqual([FALLEN_BLOCK.cracked]);
+    expect(show(300, 120)).toEqual([FALLEN_BLOCK.cracked]);
+    const whole = size(FALLEN_BLOCK.whole), cracked = size(FALLEN_BLOCK.cracked);
+    const ppl = partPack().pxPerL;
+    // No jump when it cracks: the two pictures' sizes and pivots agree to a px of the pack.
+    expect(Math.abs(whole.wL - cracked.wL) * ppl).toBeLessThanOrEqual(1);
+    expect(Math.abs(whole.hL - cracked.hL) * ppl).toBeLessThanOrEqual(1);
+    expect(Math.abs(whole.ax * whole.wL - cracked.ax * cracked.wL) * ppl).toBeLessThanOrEqual(1);
+    expect(Math.abs(whole.ay * whole.hL - cracked.ay * cracked.hL) * ppl).toBeLessThanOrEqual(1);
+  });
+
+  it('gone, lies flat with no shadow: shattered as chunks, then stones, then grit; spent or taken as stones, then grit; and fades at the end', { timeout: READ_MS }, () => {
+    const gone = (state: string, t: number): Laid[] => laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { brokenAt: 300, t, state }), 300 + t * 30);
+    const [chunks, stones, grit] = FALLEN_BLOCK.heaps;
+    const seen: Record<string, string[]> = { shattered: [], spent: [], taken: [] };
+    for (const state of Object.keys(seen)) {
+      let before = 2;
+      for (let i = 0; i < 100; i++) {
+        const laid = gone(state, i / 100);
+        expect(laid.length, `${state} at ${i / 100}`).toBe(1);
+        const l = laid[0]!;
+        expect(l.kind).toBe('picture');
+        const f = size(frameOf(l));
+        expect([l.x, l.y, l.sx, l.sy, l.rot, l.ax, l.ay]).toEqual([at.x, at.y, f.wL, f.hL, 0, f.ax, f.ay]);
+        if (seen[state]!.at(-1) !== frameOf(l)) seen[state]!.push(frameOf(l));
+        // whole until the look's `fadeFrom`, then down and never up
+        if (i / 100 <= FALLEN_BLOCK.fadeFrom) expect(l.alpha).toBe(1);
+        expect(l.alpha).toBeLessThanOrEqual(before);
+        expect(l.alpha).toBeGreaterThan(0);
+        before = l.alpha;
+      }
+      expect(before).toBeLessThan(0.2);
+      expect(gone(state, 1)).toEqual([]);
+    }
+    expect(seen.shattered).toEqual([chunks, stones, grit]);
+    expect(seen.spent).toEqual([stones, grit]);
+    expect(seen.taken).toEqual([stones, grit]);
+  });
+
+  it('leaves no block unseen where the pack holds none of its pictures: a plain round by shapes over the solid', () => {
+    const laid = laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500 }), 100, false);
+    expect(laid.length).toBeGreaterThan(0);
+    for (const l of laid) expect([l.kind, l.what, l.x, l.y]).toEqual(['shape', 'disc', at.x, at.y]);
+    expect(Math.max(...laid.map((l) => l.sx))).toBeCloseTo(R, 9);
+  });
+
+  it('is five pictures of the walls\' part, the two blocks from the chunk\'s take and the three heaps from the heaps\' own', { timeout: READ_MS }, () => {
+    expect(FALLEN_BLOCK.part).toBe(WALLS_PART);
+    const dir = join(ROOT, 'assets-src', WALLS_PART);
+    const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { frames: { name: string; from: string; lies?: string; top?: number[] }[] };
+    const mine = part.frames.filter((f) => f.name.startsWith('block_'));
+    expect(mine.map((f) => f.name).sort()).toEqual([FALLEN_BLOCK.whole, FALLEN_BLOCK.cracked, ...FALLEN_BLOCK.heaps].sort());
+    for (const f of mine) {
+      const heap = (FALLEN_BLOCK.heaps as readonly string[]).includes(f.name);
+      expect(f.lies, f.name).toBe(heap ? 'flat' : 'stands');
+      expect(Array.isArray(f.top), f.name).toBe(!heap);
+      expect(f.from, f.name).toBe(heap ? 'original/fallen_heaps_t1.png' : 'original/fallen_chunk_t1.png');
+    }
+    // A heap is no wider than the block's solid by more than a tenth, and lower than half the block.
+    const whole = size(FALLEN_BLOCK.whole);
+    for (const h of FALLEN_BLOCK.heaps) {
+      expect(size(h).wL, h).toBeLessThanOrEqual(whole.wL * 1.1);
+      expect(size(h).hL, h).toBeLessThanOrEqual(whole.hL * 0.55);
+    }
+  });
+});
+
+describe('the painters of a raised solid are named for the scene\'s look, standing and under the bodies', () => {
+  it('answers for (solid, barrier) in every form and for its foot, and for no other solid', () => {
+    expect(lookFor('solid', RAISED.look, '')).toBeNull();
+    registerRaised();
+    try {
+      expect(lookFor('solid', RAISED.look, '')).toBe(paintRaised);
+      expect(lookFor('solid', RAISED.look, RAISED.foot)).toBe(paintRaisedFoot);
+      expect(lookFor('solid', 'small', '')).toBeNull();
+    } finally { unregisterRaised(); }
+    expect(lookFor('solid', RAISED.look, '')).toBeNull();
+    expect(lookFor('solid', RAISED.look, RAISED.foot)).toBeNull();
+  });
+});

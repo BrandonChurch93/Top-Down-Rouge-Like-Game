@@ -1,0 +1,310 @@
+{
+ "source": "original/t1_badger_keg.png",
+ "size": [
+  1536,
+  1024
+ ],
+ "alphaFloor": 12,
+ "hazePx": 138153,
+ "pieces": {
+  "roll-1": {
+   "box": [
+    54,
+    61,
+    330,
+    340
+   ],
+   "size": [
+    276,
+    279
+   ],
+   "paintedPx": 46569,
+   "alpha": [
+    12,
+    254
+   ],
+   "wholePx": 43594,
+   "barrelPx": 183,
+   "heightPx": 274,
+   "ember": {
+    "fromMiddlePx": [
+     13.3,
+     -11.7
+    ],
+    "px": 15
+   }
+  },
+  "roll-2": {
+   "box": [
+    439,
+    61,
+    715,
+    340
+   ],
+   "size": [
+    276,
+    279
+   ],
+   "paintedPx": 47488,
+   "alpha": [
+    12,
+    253
+   ],
+   "wholePx": 43944,
+   "barrelPx": 184,
+   "heightPx": 275,
+   "ember": {
+    "fromMiddlePx": [
+     124.4,
+     16.9
+    ],
+    "px": 12
+   }
+  },
+  "roll-3": {
+   "box": [
+    822,
+    61,
+    1098,
+    340
+   ],
+   "size": [
+    276,
+    279
+   ],
+   "paintedPx": 46397,
+   "alpha": [
+    12,
+    254
+   ],
+   "wholePx": 43384,
+   "barrelPx": 183,
+   "heightPx": 274
+  },
+  "roll-4": {
+   "box": [
+    1206,
+    61,
+    1482,
+    340
+   ],
+   "size": [
+    276,
+    279
+   ],
+   "paintedPx": 47223,
+   "alpha": [
+    12,
+    254
+   ],
+   "wholePx": 43413,
+   "barrelPx": 181,
+   "heightPx": 275,
+   "ember": {
+    "fromMiddlePx": [
+     -127.7,
+     16.7
+    ],
+    "px": 11
+   }
+  },
+  "tumble": {
+   "box": [
+    70,
+    591,
+    307,
+    865
+   ],
+   "size": [
+    237,
+    274
+   ],
+   "paintedPx": 47563,
+   "alpha": [
+    12,
+    253
+   ],
+   "wholePx": 43262,
+   "ember": {
+    "fromMiddlePx": [
+     -85.7,
+     -102.0
+    ],
+    "px": 10
+   }
+  },
+  "puff-1": {
+   "box": [
+    468,
+    621,
+    687,
+    839
+   ],
+   "size": [
+    219,
+    218
+   ],
+   "paintedPx": 36336,
+   "alpha": [
+    12,
+    253
+   ],
+   "wholePx": 28794
+  },
+  "puff-2": {
+   "box": [
+    796,
+    572,
+    1103,
+    903
+   ],
+   "size": [
+    307,
+    331
+   ],
+   "paintedPx": 63907,
+   "alpha": [
+    12,
+    253
+   ],
+   "wholePx": 42778
+  },
+  "burst": {
+   "box": [
+    1162,
+    546,
+    1519,
+    944
+   ],
+   "size": [
+    357,
+    398
+   ],
+   "paintedPx": 58993,
+   "alpha": [
+    12,
+    253
+   ],
+   "wholePx": 32874
+  }
+ },
+ "splinters": {
+  "of": "burst",
+  "joinPx": 3,
+  "minPx": 900,
+  "found": 19,
+  "kept": 10,
+  "pieces": {
+   "splinter-1": {
+    "size": [
+     164,
+     132
+    ],
+    "paintedPx": 14297,
+    "off": [
+     55.5,
+     -128.0
+    ]
+   },
+   "splinter-2": {
+    "size": [
+     120,
+     119
+    ],
+    "paintedPx": 6673,
+    "off": [
+     -72.5,
+     -102.5
+    ]
+   },
+   "splinter-3": {
+    "size": [
+     97,
+     121
+    ],
+    "paintedPx": 6377,
+    "off": [
+     66.0,
+     122.5
+    ]
+   },
+   "splinter-4": {
+    "size": [
+     130,
+     79
+    ],
+    "paintedPx": 5559,
+    "off": [
+     -93.5,
+     71.5
+    ]
+   },
+   "splinter-5": {
+    "size": [
+     100,
+     119
+    ],
+    "paintedPx": 5379,
+    "off": [
+     110.5,
+     74.5
+    ]
+   },
+   "splinter-6": {
+    "size": [
+     83,
+     99
+    ],
+    "paintedPx": 4829,
+    "off": [
+     137.0,
+     -10.5
+    ]
+   },
+   "splinter-7": {
+    "size": [
+     108,
+     85
+    ],
+    "paintedPx": 4000,
+    "off": [
+     -49.5,
+     131.5
+    ]
+   },
+   "splinter-8": {
+    "size": [
+     90,
+     93
+    ],
+    "paintedPx": 3705,
+    "off": [
+     -133.5,
+     -25.5
+    ]
+   },
+   "splinter-9": {
+    "size": [
+     69,
+     75
+    ],
+    "paintedPx": 3163,
+    "off": [
+     -82.0,
+     2.5
+    ]
+   },
+   "splinter-10": {
+    "size": [
+     46,
+     54
+    ],
+    "paintedPx": 1417,
+    "off": [
+     -5.5,
+     157.0
+    ]
+   }
+  }
+ }
+}

@@ -64,6 +64,15 @@ function sweep(B: (typeof PAINTED)[number], form: string, flags = 0, more: Recor
   const seen: Seen = { own: -Infinity, ownAt: '', all: -Infinity, lineFrom: -Infinity, ice: -Infinity };
   const look = (now: number, moment: Record<string, unknown>, what: string): void => {
     for (const facing of [1, -1]) {
+      const laid = (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax = 0.5, ay = 0.5) => {
+        if (frame === SHADOW_FRAME) return;
+        const r = rise(sx, sy, rot, ax, ay, y);
+        seen.all = Math.max(seen.all, r);
+        const off = Math.hypot(x, y);
+        const own = off > 0 ? r - (off - dark) : r;
+        if (off > 0) seen.lineFrom = Math.max(seen.lineFrom, own);
+        if (own > seen.own) { seen.own = own; seen.ownAt = `${frame} ${what} tick ${now}`; }
+      };
       const sink = {
         now,
         add: (shape: string, _x: number, y: number, sx: number, sy: number, rot: number) => {
@@ -71,15 +80,11 @@ function sweep(B: (typeof PAINTED)[number], form: string, flags = 0, more: Recor
           const pts = shape === 'tri' ? [[sx / 2, 0], [-sx / 2, -sy / 2], [-sx / 2, sy / 2]] : [[-sx / 2, -sy / 2], [sx / 2, -sy / 2], [-sx / 2, sy / 2], [sx / 2, sy / 2]];
           for (const [lx, ly] of pts) seen.ice = Math.max(seen.ice, -(y + lx! * Math.sin(rot) + ly! * Math.cos(rot)));
         },
-        picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax = 0.5, ay = 0.5) => {
-          if (frame === SHADOW_FRAME) return;
-          const r = rise(sx, sy, rot, ax, ay, y);
-          seen.all = Math.max(seen.all, r);
-          const off = Math.hypot(x, y);
-          const own = off > 0 ? r - (off - dark) : r;
-          if (off > 0) seen.lineFrom = Math.max(seen.lineFrom, own);
-          if (own > seen.own) { seen.own = own; seen.ownAt = `${frame} ${what} tick ${now}`; }
-        },
+        picture: laid,
+        // a flash made at the draw (regular.ts, `one`: the plain frame's shape by the plain frame's own box, size
+        // and anchor): a body with no stored head flash lays its rim's and its ring's lines by this word alone,
+        // so a sink without it would see no line of such an elite (found on the elite Brigand Crossbowman, Dec 5, 2026)
+        shapeOf: laid,
         ...more,
       } as unknown as WorldSink;
       paint(item(B.id, form, { facing, flags, ...moment }), sink);

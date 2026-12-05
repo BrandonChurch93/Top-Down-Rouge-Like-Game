@@ -1,0 +1,160 @@
+// The raised solids that are gone (kinds.ts, BARRIER; the floors' painter's ask of Dec 5, 2026, 5:00 AM and
+// 5:20 AM MT: the Gargoyle's fallen block's end listed with `brokenAt`, `t` and `state`, the word
+// `shattered` or `spent`; game-plan/boss-cards/LA1-borderland-keep.md l.121, l.122 and l.124: the block
+// "stays on the floor as a solid stone for `skylord.block_life_s`", a dive that ends against it "crashes
+// into it, the block shatters", "a shattered block's pieces do no harm"). A barrier that is gone stays on
+// the scene's list for a short named time with the tick it went and the word of how, as a prop that broke
+// stays (broken-props.ts), so that a painter's end frames have an item to be drawn from.
+//
+// The field takes a barrier out of state.field.barriers at its `until` or when its owner lowers it early
+// (src/sim/contract/types.ts, Barrier: "the field takes it off in step 15 of the first tick at or past this
+// one; field.lower ends it early") and no event names either. So the scene keeps the barriers of the tick
+// before and reads one that is in the list no longer as gone: see the PICKS below, and the need they stand
+// for. Everything here moves in ticks of the rules: the same run gives the same list at any picture rate.
+import { RIDER_PASSING } from '../../sim/contract/index';
+import type { Barrier, State } from '../../sim/contract/index';
+import { CLEARED_SHOW_TICKS } from './standin-style';
+
+/**
+ * How long a barrier that is gone stays on the scene's list, in ticks of the rules.
+ * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.122 and l.125 name the burst into chunks and no
+ * length of it; the floors' painter's ask names "the plan's fade" and the plan holds none for a block):
+ * the one length the build has for a solid leaving the picture, the cleared solid's show. To undo: this line.
+ */
+export const BARRIER_GONE_TICKS = CLEARED_SHOW_TICKS;
+
+/** How a barrier went (DrawItem.state on its last listing). */
+export const BARRIER_END = { shattered: 'shattered', spent: 'spent' } as const;
+export type BarrierEnd = (typeof BARRIER_END)[keyof typeof BARRIER_END];
+
+/** A barrier that is gone, as it stood in the last tick the state held it. */
+export interface GoneBarrier {
+  id: number;
+  /** The tick it went: the first tick the state's list held it no more. */
+  at: number;
+  /** Its shape as a solid's item says it (model.ts, solidItem): the middle, the radius, a capsule's half spine or 0, 0. */
+  x: number;
+  y: number;
+  r: number;
+  hx: number;
+  hy: number;
+  state: BarrierEnd;
+}
+
+/** The knight's passing of a barrier: his place at the last tick he passed it, and the first tick he passed it no longer. */
+export interface Passed { x: number; y: number; leftAt: number | undefined }
+
+/** Whether the rules say the knight passes the barrier now (src/sim/contract/types.ts, Barrier.passing, RIDER_PASSING). */
+export function passesRider(b: Barrier): boolean {
+  return b.passing !== undefined && b.passing.includes(RIDER_PASSING);
+}
+
+interface Stood { id: number; x: number; y: number; r: number; hx: number; hy: number; until: number }
+
+/**
+ * The scene's memory of the raised solids: who stood at the tick before, who went and is still listed.
+ * PICK (src/sim/contract/types.ts, Field.barriers, and events.ts: a barrier that is taken off is dropped
+ * from the list and no event names it): a barrier the list held at the tick before and holds no more went
+ * in this tick. It is read from two ticks that follow each other only; over a jump of the state nothing is
+ * taken as gone.
+ * PICK (the same: the rules say no word of HOW it went): one that went at or past its own `until` ran out
+ * its life, `spent`; one that went before it was ended early by its owner, `shattered` (the Gargoyle's
+ * crash is the one early end of a block the plan names, l.122). The reading holds for every barrier, a
+ * lord's pike rows and a Sand Ridge among them, whose painters may read the word or not.
+ * A need of the rules' contract: the end's own word (an event with the barrier's id and how it went, or
+ * the barrier kept in the list with the tick and the word); with it both readings go.
+ */
+export class GoneBarriers {
+  private readonly stood = new Map<number, Stood>();
+  private stoodAt = -1;
+  /** The barriers that went and are still listed, the oldest first. */
+  readonly gone: GoneBarrier[] = [];
+  /** The tick each standing barrier was first seen at, where the scene saw it come (raisedAt). */
+  private readonly raised = new Map<number, number>();
+  /** The knight's passing of each standing barrier he stood in (passedOf). */
+  private readonly passed = new Map<number, Passed>();
+
+  /**
+   * The knight's passing of the standing barrier `id`, as the scene saw it (wall-foot.ts, BARRIER_PASSING;
+   * game-plan/ENEMIES-lords.md l.87): where he stood at the last tick the rules said he passes it
+   * (Barrier.passing holding RIDER_PASSING), and the first tick they said it no longer (`leftAt`, undefined
+   * while he passes). Undefined for a barrier the scene never saw him pass. Kept until the barrier ends.
+   */
+  passedOf(id: number): Readonly<Passed> | undefined {
+    return this.passed.get(id);
+  }
+
+  /**
+   * The tick the barrier `id` was RAISED (the lead's ruling of Dec 5, 2026, 8:29 AM MT: "THE ITEM OF A RAISED
+   * BARRIER carries the tick it was raised and the tick it ends").
+   * PICK (src/sim/contract/types.ts, Barrier, holds its `until` and no tick of its raise, and no event names
+   * a raise): the first tick the state's list held it, where the scene saw the tick before and the list
+   * held it not. Undefined on a barrier the scene never saw come (a state shown by hand, a jump of the
+   * state): no tick is made up. A need of the rules' contract: the tick on the barrier; with it this goes.
+   */
+  raisedAt(id: number): number | undefined {
+    return this.raised.get(id);
+  }
+
+  reset(): void {
+    this.raised.clear();
+    this.passed.clear();
+    this.stood.clear();
+    this.stoodAt = -1;
+    this.gone.length = 0;
+  }
+
+  /** After each tick of the rules. */
+  tick(state: State): void {
+    const now = state.clock.tick;
+    const barriers: readonly Barrier[] | undefined = state.field.barriers;
+    // The ones whose time is spent leave the list.
+    let kept = 0;
+    for (const b of this.gone) if (now - b.at < BARRIER_GONE_TICKS && now >= b.at) this.gone[kept++] = b;
+    this.gone.length = kept;
+    if (this.stoodAt === now - 1) {
+      for (const [id, was] of this.stood) {
+        let stands = false;
+        if (barriers !== undefined) for (const b of barriers) if (b.id === id) { stands = true; break; }
+        if (!stands) this.gone.push({ id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state: now >= was.until ? BARRIER_END.spent : BARRIER_END.shattered });
+      }
+    }
+    // The ones that came in this tick: not held at the tick before, which the scene saw. One that stands keeps its tick.
+    const follows = this.stoodAt === now - 1;
+    if (this.raised.size > 0) {
+      for (const id of this.raised.keys()) {
+        let stands = false;
+        if (barriers !== undefined) for (const b of barriers) if (b.id === id) { stands = true; break; }
+        if (!stands) this.raised.delete(id);
+      }
+    }
+    if (follows && barriers !== undefined) for (const b of barriers) if (!this.stood.has(b.id) && !this.raised.has(b.id)) this.raised.set(b.id, now);
+    // The knight's passing: where he stands while the rules say he passes, and the tick they say it no longer.
+    if (this.passed.size > 0) {
+      for (const id of this.passed.keys()) {
+        let stands = false;
+        if (barriers !== undefined) for (const b of barriers) if (b.id === id) { stands = true; break; }
+        if (!stands) this.passed.delete(id);
+      }
+    }
+    if (barriers !== undefined) {
+      for (const b of barriers) {
+        const was = this.passed.get(b.id);
+        if (passesRider(b)) {
+          const at = state.rider.pos;
+          if (was === undefined) this.passed.set(b.id, { x: at.x, y: at.y, leftAt: undefined });
+          else { was.x = at.x; was.y = at.y; was.leftAt = undefined; }
+        } else if (was !== undefined && was.leftAt === undefined) was.leftAt = now;
+      }
+    }
+    if (this.stood.size > 0) this.stood.clear();
+    if (barriers !== undefined) {
+      for (const b of barriers) {
+        const sh = b.shape;
+        const capsule = sh.kind === 'capsule';
+        this.stood.set(b.id, { id: b.id, x: sh.x, y: sh.y, r: sh.r, hx: capsule ? sh.hx : 0, hy: capsule ? sh.hy : 0, until: b.until });
+      }
+    }
+    this.stoodAt = now;
+  }
+}

@@ -2,14 +2,20 @@
 // the gate of src/scenes/level/wash.ts run against counted pixels that follow the two tests of the graphics
 // card as WebGL says them, and the view's turns of the gate about the wash parts of the demo scene. Nothing
 // here draws: what the graphics card itself makes of the gate is measured in the still of dev/wash-still.mjs.
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Container } from 'pixi.js';
 import { settingNumber } from '../../../src/data/index';
 import { addHazard, ticksOf } from '../../../src/sim/contract/index';
-import { GROUND_SHAPE_LOOKS, isGroundShape, riderRadius } from '../../../src/scenes/level/kinds';
+import type { HazardMark, State } from '../../../src/sim/contract/index';
+import { GROUND_SHAPE_LOOKS, MARK_PATCH, isGroundShape, riderRadius } from '../../../src/scenes/level/kinds';
+import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { rowOf } from '../../../src/scenes/level/table';
+import { layItem, rowOf } from '../../../src/scenes/level/table';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { ANY, register, unregister } from '../../../src/world/index';
+import type { WorldPainter } from '../../../src/contracts/world';
+import { StoodPictures, standsWhole } from '../../../src/scenes/level/stood-cut';
 import { WashGate, WASH_TURN, washDepth } from '../../../src/scenes/level/wash';
 import type { WashGl } from '../../../src/scenes/level/wash';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
@@ -28,6 +34,10 @@ beforeAll(async () => {
 });
 
 const CAP = settingNumber('mark_overlap_wash_cap');
+/** A colour of the test painter's parts: no colour of the game. */
+const WHITE = 0xffffff;
+/** The limit of a test of the casts, in milliseconds: it reads no pack and rides no loop (a named number of its own). */
+const TEST_MS = 60_000;
 
 /** The words of WebGL the gate uses, each a number of its own: the gate reads them from what it is handed. */
 let word = 0;
@@ -250,25 +260,51 @@ describe('the count of the washes of the danger marks (R28)', () => {
 });
 
 describe('the view\'s turns of the wash\'s gate (R28)', () => {
-  /** What the table lays for the demo scene through a sink that counts: each part, and whether it is a wash and of which thing. */
+  /**
+   * What the table lays for the demo scene through a sink that counts: each part, and whether it is a wash
+   * and of which thing. A mark's line is laid as the view lays it: less what the standing solids laid
+   * before it (src/scenes/level/stood-cut.ts; the lead's ruling of Dec 5, 2026, 7:43 AM MT), with the
+   * screen's two lengths of the window, which the cut's measures are summed from.
+   */
   function expected(name: string): { wash: boolean; item: number }[] {
+    return laidFor(name, () => {}).parts;
+  }
+
+  /** The same for the demo scene after `prepare` has made its state, and the list the parts were laid from. */
+  function laidFor(name: string, prepare: (state: State) => void, lay: (item: DrawItem, sink: PictureSink) => void = (item, sink) => rowOf(item.kind).parts(item, sink)): { parts: { wash: boolean; item: number }[]; list: DrawItem[] } {
     const dev = demoScene(aspectOf(name));
+    prepare(dev.state);
     const model = new SceneModel();
     model.tick(dev.state, dev.events);
+    // The window's point and pixel in L, read from a picture of the view's own.
+    const size = windowPx(name);
+    const probe = new viewModule.LevelView();
+    probe.resize(size.width, size.height);
+    probe.tick(dev.state, dev.events);
+    probe.draw(dev.state, 0.5);
+    const lengths = { pointL: probe.pointL(), pixelL: probe.pixelL() };
+    probe.destroy();
+    const stood = new StoodPictures();
     const out: { wash: boolean; item: number }[] = [];
     const list = copy(model.list(dev.state, 0.5));
     list.forEach((item, i) => {
       const rec = recorder();
       const washed: boolean[] = [];
       const add = rec.sink.add;
-      rowOf(item.kind).parts(item, {
+      const sink = {
         ...rec.sink,
-        add: (...a) => { washed.push(false); add(...a); },
-        wash: (...a) => { washed.push(true); add(...a); },
-      });
+        ...lengths,
+        add: (...a: Parameters<typeof add>) => { washed.push(false); add(...a); },
+        wash: (...a: Parameters<typeof add>) => { washed.push(true); add(...a); },
+      };
+      lay(item, item.line === true ? stood.lineSink(sink) : sink);
+      if (standsWhole(item)) {
+        stood.begin();
+        for (const p of rec.parts) stood.shape(p.shape, p.x, p.y, p.sx, p.sy, p.rot, p.alpha);
+      }
       rec.parts.forEach((p, k) => { if (p.sx !== 0 && p.sy !== 0 && p.alpha > 0) out.push({ wash: washed[k]!, item: i }); });
     });
-    return out;
+    return { parts: out, list };
   }
 
   /** A stand-in for PixiJS's renderer: the pixels' WebGL, and what the view asks of the renderer about the gate. */
@@ -445,5 +481,138 @@ describe('the view\'s turns of the wash\'s gate (R28)', () => {
     scene.reset();
     expect(turns().length).toBe(0);
     scene.destroy();
+  });
+
+  // THE PATCHES OF ONE CAST ARE ONE WASH AT THE GATE (the marks' painter's ask of Dec 5, 2026, 8:50 AM MT, on
+  // the lead's word of 5:37 AM MT that the join of two patches rides T48 with the patch's one field; kinds.ts,
+  // DrawItem.cast): the items of a picture that carry the SAME `cast` array are laid under ONE mark's number,
+  // so that where two patches' washes lap (a seam) the wash lies and counts once (wash.ts), and a cast counts
+  // once against mark_overlap_wash_cap, "as one hazard should". Two casts are two marks.
+  describe('the patches of one cast are one wash', () => {
+    /** The made patches, in the knight's radii and in ticks: the test's own, no number of the game. */
+    const AT = { r: 2, step: 3, span: 30 } as const;
+    /** How many patches a made cast holds, and how many casts are made. */
+    const OF_A_CAST = 2;
+    const CASTS = 2;
+
+    /** The demo state with no hazard but `CASTS` casts of `OF_A_CAST` live patches each, every disc over the knight. */
+    function casts(state: State): void {
+      state.hazards = [];
+      const tick = state.clock.tick;
+      const { x, y } = state.rider.pos;
+      const r = settingNumber('rider_body_radius_L');
+      for (let c = 0; c < CASTS; c++) {
+        let cast: number | undefined;
+        for (let i = 0; i < OF_A_CAST; i++) {
+          const shape = { kind: 'circle' as const, x: x + (c * OF_A_CAST + i) * (r / AT.step), y, r: r * AT.r };
+          const h = addHazard(state, {
+            ownerId: -1, owner: 'enemies', attack: 'a patch of the test', class: 'Hit', phase: 'live',
+            shape, liveAt: tick, endAt: tick + AT.span, once: false, own: {}, tellAt: tick - AT.span,
+            mark: { kind: MARK_PATCH as HazardMark['kind'], shape: { ...shape }, from: tick - AT.span },
+          });
+          // "A hazard id of the cast serves" (types.ts, Hazard.group): the first one's.
+          if (cast === undefined) cast = h.id;
+          h.group = cast;
+        }
+      }
+    }
+
+    /**
+     * A painter of the test's for every danger mark, as the marks' painter is for a patch (the scene's own
+     * stand-in lays a wash in a tell alone, table.ts): a live mark's disc as a wash, its line as a plain part.
+     */
+    const washes: WorldPainter = (it, sink) => {
+      if (it.line === true) sink.add('disc', it.x, it.y, it.size, it.size, 0, WHITE, 1);
+      else (sink.wash ?? sink.add)('discBig', it.x, it.y, it.size, it.size, 0, WHITE, 1);
+    };
+    /** The item laid as the view lays it: by the painter that answers for it (table.ts, layItem). */
+    const viewLay = (item: DrawItem, sink: PictureSink): void => { layItem(item, sink); };
+    beforeEach(() => register('hazard', ANY, ANY, washes));
+    afterEach(() => unregister('hazard', ANY, ANY));
+
+    it('lays every wash part of a cast at one depth with no turn of the gate between two patches of it, and two casts at two depths', () => {
+      for (const name of PHASE_1_WINDOWS) {
+        const want = laidFor(name, casts, viewLay);
+        // The made picture holds the casts, each on more than one item with a wash, or nothing is proved.
+        const castOf = (i: number): DrawItem['cast'] => want.list[i]!.cast;
+        const washed = want.parts.filter((p) => p.wash);
+        const arrays = new Set(washed.map((p) => castOf(p.item)));
+        expect(arrays.has(undefined)).toBe(false);
+        expect(arrays.size).toBe(CASTS);
+        for (const a of arrays) expect(new Set(washed.filter((p) => castOf(p.item) === a).map((p) => p.item)).size).toBe(OF_A_CAST);
+
+        const dev = demoScene(aspectOf(name));
+        casts(dev.state);
+        const size = windowPx(name);
+        const scene = new viewModule.LevelView();
+        scene.resize(size.width, size.height);
+        scene.tick(dev.state, dev.events);
+        for (let round = 0; round < 2; round++) {
+          scene.draw(dev.state, 0.5);
+          const px = new Pixels(1);
+          const got = drawn(scene, px, renderer(px, false));
+          expect(got.length).toBe(want.parts.length);
+          // One depth a cast, another for another cast.
+          const depthOf = new Map<DrawItem['cast'], number>();
+          got.forEach((g, i) => {
+            const w = want.parts[i]!;
+            if (!w.wash) return;
+            expect(g.open).toBe(true);
+            const a = castOf(w.item);
+            if (!depthOf.has(a)) depthOf.set(a, g.depth);
+            expect(g.depth, `a wash part of the item ${w.item}`).toBe(depthOf.get(a));
+          });
+          expect(new Set(depthOf.values()).size).toBe(CASTS);
+          // On a pixel under every part: of the washes, the FIRST part of each cast alone is laid (a cast
+          // counts once against the cap, and its second patch lays nothing where its first lies).
+          expect(CASTS).toBeLessThanOrEqual(CAP);
+          const first = new Map<DrawItem['cast'], number>();
+          want.parts.forEach((w, i) => { if (w.wash && !first.has(castOf(w.item))) first.set(castOf(w.item), i); });
+          expect(got.map((g) => g.laid)).toEqual(want.parts.map((w, i) => !w.wash || first.get(castOf(w.item)) === i));
+          // No turn of the gate stands between two wash parts of one cast that follow each other.
+          const kids = ((scene.root.children[0] as Container).children as Container[]).filter((c) => c.visible);
+          let k = -1;
+          let before: { wash: boolean; item: number } | undefined;
+          let turned = false;
+          for (const c of kids) {
+            if (c.label === WASH_TURN) { turned = true; continue; }
+            // The ground looks' layer holds no wash of a patch here: its parts are passed by, one for one.
+            const n = c.label === viewModule.GROUND_LAYER ? (c.children as Container[]).filter((g) => g.visible).length : 1;
+            for (let j = 0; j < n; j++) {
+              k++;
+              const w = want.parts[k]!;
+              if (before?.wash && w.wash && castOf(before.item) === castOf(w.item)) expect(turned, `a turn before the part ${k}`).toBe(false);
+              before = w;
+              turned = false;
+            }
+          }
+          expect(k).toBe(want.parts.length - 1);
+        }
+        scene.destroy();
+      }
+    }, TEST_MS);
+
+    it('the red control: the same patches with no cast (each its own group) are a mark each, as before', () => {
+      const name = PHASE_1_WINDOWS[0];
+      const loose = (state: State): void => { casts(state); for (const h of state.hazards) h.group = h.id; };
+      const want = laidFor(name, loose, viewLay);
+      const washed = want.parts.filter((p) => p.wash);
+      for (const p of washed) expect(want.list[p.item]!.cast).toBeUndefined();
+      const marks = new Set(washed.map((p) => p.item));
+      expect(marks.size).toBe(CASTS * OF_A_CAST);
+      const dev = demoScene(aspectOf(name));
+      loose(dev.state);
+      const size = windowPx(name);
+      const scene = new viewModule.LevelView();
+      scene.resize(size.width, size.height);
+      scene.tick(dev.state, dev.events);
+      scene.draw(dev.state, 0.5);
+      const px = new Pixels(1);
+      const got = drawn(scene, px, renderer(px, false));
+      const depths = new Map<number, number>();
+      got.forEach((g, i) => { const w = want.parts[i]!; if (w.wash && !depths.has(w.item)) depths.set(w.item, g.depth); });
+      expect(new Set(depths.values()).size).toBe(marks.size);
+      scene.destroy();
+    }, TEST_MS);
   });
 });

@@ -30,6 +30,7 @@ import type { StatusFacts, StatusLook } from './status';
 import { SWING_KIND, hookSwing } from './swing';
 import type { HookLook, SwingFacts } from './swing';
 import { RALLY_LOOK, rallyAura } from './banner';
+import { shotPainter } from './shots';
 import { unbrokenWave } from './unbroken';
 import { shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
@@ -336,7 +337,7 @@ export function mutationLines(book: FrameBook): ShapeLine[] {
  * stands still, `status_freeze_s`, by name: the stars over it go round once while it lasts.
  */
 export function statusFacts(): StatusFacts {
-  return { iconL: proseNumber('status_icon_L'), iconMinPt: settingNumber('status_icon_min_pt'), beatTicks: ticksOf(settingNumber('status_freeze_s')), waveRadiusL: settingNumber(BULWARK_PART_SETTING), untargetableShare: settingNumber('edge_contour_alpha_pct') / PER_CENT };
+  return { iconL: proseNumber('status_icon_L'), iconMinPt: settingNumber('status_icon_min_pt'), beatTicks: ticksOf(settingNumber('status_freeze_s')), waveRadiusL: settingNumber(BULWARK_PART_SETTING), bigRadiusL: Math.min(settingNumber('enemy_giant_body_radius_L'), settingNumber('enemy_boss_body_radius_L')), untargetableShare: settingNumber('edge_contour_alpha_pct') / PER_CENT };
 }
 /** The elite Banner's card: the refresh's pulse is its alone (game-plan/ENEMIES-behaviours.md l.428, l.430). */
 export const MARCH_CARD: BehaviourAttackCard = 'Marching Rally, elite War Banner';
@@ -429,7 +430,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // The pennant of a body the Rally stands on (status.ts; RULED 5 and 6 of the same mail). The look is the
   // scene's when it lists it; on a tree before it no item carries this look and the line answers nothing.
   paint(PACK, STATUS_KIND as WorldKind, RALLIED_LOOK, any, rallyPennant(pennantFacts()));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1;
+  // An enemy's shot in flight (shots.ts; the lead's ruling of Dec 5, 2026, 6:15 AM MT: "YES, build arrowed ...
+  // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
+  // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
+  paint(PACK, 'shot', any, any, shotPainter(frameInfo));
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
 }
 
 export { PART };

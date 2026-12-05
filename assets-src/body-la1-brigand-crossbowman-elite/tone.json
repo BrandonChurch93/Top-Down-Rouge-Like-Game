@@ -1,0 +1,6 @@
+{
+ "note": "THE TONE STEP of this elite's recipe (the lead's word of Dec 5, 2026, 8:24 AM MT: `all 31 keys toned toward EN11-2 at the cut with your figures (L star power 0.7632, chroma times 1.4202), as ONE step of the recipe written in RECIPE.md so that a later take is toned the same way`). tone.py reads the two figures here and tones every key of keys/ after the cut; make.py runs it (own.json, `afterShared`). The figures are a picture's own, found by tone-proof.py on Dec 5, 2026, 8:10 AM MT on the 31 keys as cut (the pooled mean L* and chroma of their paint brought to the approved rim form's), and no number of the game. They stand as they are for a later take: they are not found again.",
+ "toward": "EN11-2",
+ "power": 0.7632,
+ "gain": 1.4202
+}

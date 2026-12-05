@@ -90,11 +90,18 @@ function put(bed: Bed, name: string, form: 'regular' | 'helper', row = 0): Enemy
 /** A hound of the fight: the land's Gloam Hound, born a helper as the boss bears it. */
 const hound = (bed: Bed, row = 0): Enemy => put(bed, HOUND, 'helper', row);
 
-/** Before a tick of a body that stands: its zero speed while the coming tick is of its grace, held from the first tick after. */
+/**
+ * Before a tick of a body that stands: its zero speed until its copy stands whole (through its grace, and
+ * after it while it has none or the outline threads in), held from then on. A body held sooner is shown no
+ * copy, and an outline does not thread in while its body is held (BALANCE-build.md l.94, LR80;
+ * glamour.hold.test.ts): so a body with no copy to come stands at its zero speed, and is never held.
+ */
 function brace(bed: Bed, e: Enemy): void {
   const next = bed.state.clock.tick + 1;
   if (e.onScreenTick < 0 || next < e.onScreenTick + graceTicks(bed)) e.slowMult = 0;
   else if (e.slowMult === 0) {
+    const h = copyOf(bed.state, e);
+    if (!h || !formed(bed.state, h)) return;
     e.slowMult = 1;
     e.stunUntil = Number.MAX_SAFE_INTEGER;
   }

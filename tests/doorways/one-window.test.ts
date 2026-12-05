@@ -208,7 +208,8 @@ describe('a picture of one window is counted with its window alone', () => {
       const out = m.rows.filter((r) => words.has(r.file) && ![words.get(r.file)].flat().includes(windows!.counted));
       for (const r of out) expect(text, r.file).toContain(`# ${OTHER_WINDOW}\t${r.file}\t`);
       // The sums hold the rows without the word and the counted window's, and no other.
-      expect(m.groups.reduce((n, g) => n + g.bytes, 0)).toBe(m.rows.filter((r) => !out.includes(r)).reduce((n, r) => n + (r.bytes ?? 0), 0));
+      // (A land's sum is its whole; what the peak counts of it, its heaviest level, stands beside: tests/doorways/level-row.test.ts.)
+      expect(m.groups.reduce((n, g) => n + (g.whole ?? g.bytes), 0)).toBe(m.rows.filter((r) => !out.includes(r)).reduce((n, r) => n + (r.bytes ?? 0), 0));
     }
     expect(text.split('\n').filter((l) => l !== '' && !l.startsWith('#')).length - 1).toBe(m.rows.length);
   }, READ_MS);

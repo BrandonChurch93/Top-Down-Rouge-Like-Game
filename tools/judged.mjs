@@ -34,7 +34,7 @@ import { args, at, mt, readJson } from './lib.mjs';
 import { ensureBuilt, launch, serveDist } from './browser.mjs';
 import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { CONFIG, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
-import { JUDGED_DIR, checkFile, differenceWords, openRules } from './lib/replay-run.mjs';
+import { JUDGED_DIR, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
 import { endScreen, firstMomentOf, keptAlive, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
@@ -672,8 +672,22 @@ async function check() {
   return faults.length === 0 ? 0 : 1;
 }
 
+/** The command's words: the ones that take a value, and the one that is said alone. */
+export const WORDS = { set: 'value', trial: 'value', seed: 'value', tries: 'value', check: 'alone' };
+/** The words that go with `--check`: it alone (a check reads the repo's own config and replays, no trial's). */
+const CHECK_WORDS = { check: WORDS.check };
+
+/** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
-  if (a.check !== undefined) return check();
+  // Before anything is ridden, read or written: a word that is not the command's is refused (tools/lib/
+  // replay-run.mjs, knownWords). A mistyped `--trial` was once nothing said, and the set went into the repo.
+  knownWords(a, WORDS, { tool: 'node tools/judged.mjs', head: 'tools/judged.mjs' });
+  if (a.check !== undefined && a.set !== undefined) throw new Error('Say --set or --check, not both: a set rides and writes, a check reads.');
+  if (a.check !== undefined) {
+    const more = Object.keys(a).filter((word) => word !== '_' && !Object.hasOwn(CHECK_WORDS, word));
+    if (more.length) throw new Error(`--check takes no other word, and --${more.join(', --')} was given: it reads the views of the config and the replays of the repo as they stand.`);
+    return check();
+  }
   if (typeof a.set === 'string') return set(a);
   throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>]|all [--trial <dir>] [--seed N] [--tries N] | --check   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
 }

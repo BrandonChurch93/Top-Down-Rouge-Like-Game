@@ -1,0 +1,335 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right); 'unused' is a figure of a kept sheet that is no key. `layers`: the two layers of the run (the boar under, the rider with the chest over), read by cut-keys.py, which says in its head what each word is for. The search's numbers are the script's own reach in px of the canvas and shares of a figure, no number of the game.",
+ "reference": {
+  "key": "EN5-3 Fox Plunder-Rider",
+  "file": "passed-in/EN5-3-fox-plunder-rider-cut.png",
+  "heightPx": 521
+ },
+ "canvas": {
+  "width": 1200,
+  "height": 1000,
+  "footX": 600,
+  "footY": 900
+ },
+ "layers": {
+  "under": {
+   "sheet": "t1_boar.png",
+   "clip": "move",
+   "figures": [
+    "move-1",
+    "move-3",
+    "move-5",
+    "move-7",
+    "unused"
+   ],
+   "planted": [
+    "move-3",
+    "move-7"
+   ],
+   "between": {
+    "sheet": "t1_between.png",
+    "figures": [
+     "move-2",
+     "move-4",
+     "move-6",
+     "move-8"
+    ],
+    "factorOfBoar": [
+     0.82,
+     1.0,
+     0.02
+    ]
+   }
+  },
+  "over": {
+   "sheet": "t1_rider.png",
+   "clipPrefix": "rider",
+   "figures": [
+    "beside-ride-low",
+    "beside-ride-high",
+    "rider-rest-1",
+    "rider-rest-2",
+    "unused"
+   ],
+   "coinsAtMost": 3,
+   "factorOfRider": [
+    0.86,
+    1.06,
+    0.02
+   ],
+   "more": [
+    {
+     "sheet": "t1_sack.png",
+     "figures": [
+      "rider-caltrop-tell-1",
+      "rider-caltrop-tell-2",
+      "rider-caltrop-tell-3",
+      "rider-caltrop-strike-1",
+      "rider-caltrop-recovery-1"
+     ]
+    },
+    {
+     "sheet": "t1_knife.png",
+     "figures": [
+      "rider-knife-tell-1",
+      "beside-knife-tell-2",
+      "beside-knife-tell-3",
+      "rider-knife-strike-1",
+      "rider-knife-recovery-1"
+     ]
+    },
+    {
+     "sheet": "t1_recover.png",
+     "figures": [
+      "rider-caltrop-recovery-2",
+      "rider-caltrop-recovery-3",
+      "rider-knife-recovery-2",
+      "rider-knife-recovery-3",
+      "unused"
+     ]
+    },
+    {
+     "sheet": "t1_oneknife.png",
+     "figures": [
+      "unused",
+      "beside-one-tell-2",
+      "beside-one-tell-3",
+      "unused",
+      "unused"
+     ]
+    },
+    {
+     "sheet": "t1_threeknives.png",
+     "figures": [
+      "unused",
+      "rider-knife-tell-2",
+      "rider-knife-tell-3",
+      "unused",
+      "unused"
+     ]
+    },
+    {
+     "sheet": "t1_ride.png",
+     "figures": [
+      "unused",
+      "unused",
+      "rider-ride-1",
+      "rider-ride-2",
+      "unused"
+     ]
+    }
+   ],
+   "looseBeside": {
+    "rider-caltrop-strike-1": 10
+   },
+   "ridePlay": [
+    1,
+    2
+   ]
+  },
+  "wholeGallop": {
+   "sheet": "t4_move.png",
+   "figures": [
+    "move-1",
+    "move-3",
+    "move-5",
+    "move-7",
+    "unused"
+   ]
+  },
+  "riderFollows": 0.25,
+  "sameWithin": 0.03,
+  "search": {
+   "reach": 120,
+   "reachNear": 40,
+   "step": 4,
+   "riderFactor": [
+    0.76,
+    0.94,
+    0.03
+   ],
+   "riderShare": 0.4,
+   "boarFactor": [
+    1.18,
+    1.36,
+    0.03
+   ],
+   "headRegion": [
+    0.6,
+    0.5,
+    1.0,
+    0.85
+   ],
+   "trunkShare": 0.5,
+   "chestRegion": [
+    0.05,
+    0.05,
+    0.45,
+    0.6
+   ]
+  },
+  "baked": {
+   "passedIn": "passed-in/whole-five.json",
+   "factorOfPassedIn": [
+    0.9,
+    1.1,
+    0.01
+   ],
+   "overRegion": [
+    0.0,
+    0.5,
+    0.8,
+    1.0
+   ],
+   "sheets": [
+    {
+     "sheet": "t1_gore.png",
+     "figures": [
+      "yardstick",
+      "gore-tell-1",
+      "gore-tell-2",
+      "gore-tell-3",
+      "gore-strike-1"
+     ],
+     "inTheAir": [
+      "gore-strike-1"
+     ]
+    },
+    {
+     "sheet": "t1_gorehit.png",
+     "figures": [
+      "yardstick",
+      "gore-strike-2",
+      "gore-recovery-1",
+      "gore-recovery-2",
+      "gore-recovery-3"
+     ]
+    },
+    {
+     "sheet": "t1_shy.png",
+     "figures": [
+      "yardstick",
+      "headoff-1",
+      "headoff-2",
+      "headoff-3",
+      "headoff-4"
+     ],
+     "over": {
+      "headoff-2": "headoff-1"
+     }
+    },
+    {
+     "sheet": "t1_open.png",
+     "figures": [
+      "yardstick",
+      "unused",
+      "unused",
+      "flinch-1",
+      "flinch-2"
+     ],
+     "over": {
+      "flinch-1": "yardstick",
+      "flinch-2": "yardstick"
+     }
+    },
+    {
+     "sheet": "t1_breath.png",
+     "passedIn": "passed-in/open-five.json",
+     "figures": [
+      "yardstick",
+      "unused",
+      "unused",
+      "unused",
+      "open-2"
+     ],
+     "over": {
+      "open-2": "yardstick"
+     },
+     "yardstickAlso": "open-1",
+     "planted": [
+      "open-1",
+      "open-2"
+     ]
+    },
+    {
+     "sheet": "t1_enter.png",
+     "figures": [
+      "yardstick",
+      "entry-1",
+      "entry-2",
+      "entry-3",
+      "entry-4"
+     ],
+     "inTheAir": [
+      "entry-1"
+     ]
+    },
+    {
+     "sheet": "t1_flee.png",
+     "figures": [
+      "yardstick",
+      "flinch-3",
+      "escape-1",
+      "escape-2",
+      "escape-3"
+     ],
+     "over": {
+      "flinch-3": "yardstick",
+      "escape-1": "yardstick",
+      "escape-3": "escape-2"
+     },
+     "inTheAir": [
+      "escape-2"
+     ]
+    },
+    {
+     "sheet": "t1_fall.png",
+     "figures": [
+      "yardstick",
+      "death-1",
+      "death-2",
+      "death-3",
+      "death-4"
+     ],
+     "over": {
+      "death-4": "death-3"
+     }
+    }
+   ],
+   "looseAtMost": {
+    "headoff-3": 6,
+    "entry-1": 6,
+    "flinch-3": 5,
+    "death-2": 7,
+    "death-3": 16
+   },
+   "looseAtMostHow": "A key not named here may hold the run's three coins at most (over.coinsAtMost). The card asks a spray in these: headoff-3 `coins flying` (six asked), entry-1 `a spray of coins` (six asked), flinch-3 `a coin spurt` (five asked), death-2 `the fox tumbles off` (the fox and the chest are loose of the boar, five coins asked), death-3 `the chest bursts open` (ten coins asked, the two crowns, the goblet, the lid and the planks: sixteen pieces is the take's own count).",
+   "inTheAirAs": "move-5"
+  }
+ },
+ "ruler": {
+  "key": "rider-ride-1",
+  "breadthPx": 123,
+  "breadthRead": "the hamper's wooden face in the first riding key, from its left edge to where the cloak covers it, marked by hand on the canvas at 300 percent (columns 425 to 548)",
+  "cuts": {
+   "face": [
+    428,
+    478,
+    546,
+    552
+   ],
+   "left": [
+    424,
+    470,
+    505,
+    556
+   ]
+  }
+ },
+ "rescale": {
+  "gore-tell-3": 0.928,
+  "rider-rest-2": 0.95,
+  "rider-knife-tell-1": 1.045
+ },
+ "rescaleSay": "THE RULER'S RESCALE (ruler.py; the lead's ruling of Dec 5, 2026, 5:45 AM MT: `a key more than 3 percent off the first riding key's is rescaled at the cut`). The ruler is coarse (ruler.py says how), so a key is rescaled only where TWO measures say it is off on the same side: gore-tell-3, a baked key: both cuts of the ruler (1.070 and 1.085 before the rescale), by one over their mean. rider-rest-2 and rider-knife-tell-1, rider's keys: the ruler's mean (1.062; 0.955) and the cut's own fit of the chest (keys/fit-<sheet>.json, `eachFactor`: the figure drawn at 1.043; 0.960 of its sheet's middle), by one over the mean of the two, to the half percent. A rider's key is rescaled about the middle of its lowest line, a baked key keeps its ground line and its middle column. Keys the ruler names and ONE measure alone calls off (rider-caltrop-recovery-2 and -3, rider-knife-tell-2, headoff-2) are NOT rescaled. The cut reads this; ruler.py --check stops if a key named here is still off."
+}

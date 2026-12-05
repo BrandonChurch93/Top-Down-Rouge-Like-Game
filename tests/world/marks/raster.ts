@@ -65,6 +65,34 @@ export function reader(parts: readonly Part[]): (x: number, y: number) => number
   };
 }
 
+/**
+ * Points round a part's rim: a disc's (an ellipse where its two sizes differ, turned as it is) or a box's
+ * (as long and as thick as its two sizes say). For a test that asks how far apart two things lie or how long
+ * and how broad a thing is, by the shapes as they are laid.
+ */
+export function outline(p: Part, n = 48): { x: number; y: number }[] {
+  const c = Math.cos(p.rot);
+  const s = Math.sin(p.rot);
+  const out: { x: number; y: number }[] = [];
+  for (let k = 0; k < n; k++) {
+    let u: number;
+    let v: number;
+    if (p.shape === 'disc' || p.shape === 'discBig') {
+      const t = (k / n) * Math.PI * 2;
+      u = Math.cos(t) * p.sx;
+      v = Math.sin(t) * p.sy;
+    } else if (p.shape === 'box') {
+      // Round the four sides, a quarter of the points to a side.
+      const side = Math.floor((k * 4) / n);
+      const q = ((k * 4) / n - side) - 0.5;
+      u = (side === 0 ? q : side === 1 ? 0.5 : side === 2 ? -q : -0.5) * p.sx;
+      v = (side === 0 ? -0.5 : side === 1 ? q : side === 2 ? 0.5 : -q) * p.sy;
+    } else throw new Error(`the test reads no rim of "${p.shape}"`);
+    out.push({ x: p.x + u * c - v * s, y: p.y + u * s + v * c });
+  }
+  return out;
+}
+
 export function count(parts: readonly Part[], x: number, y: number): number {
   let n = 0;
   for (const p of parts) if (inPart(p, x, y)) n++;

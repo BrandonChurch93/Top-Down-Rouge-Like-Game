@@ -1,0 +1,62 @@
+{
+ "wide": {
+  "tick": 14545,
+  "width": 1920,
+  "height": 1080,
+  "main": "739c642a",
+  "pictures": {
+   "on": 1205,
+   "reduced": 1205,
+   "off": 1157
+  },
+  "parts": [
+   {
+    "what": "deaths",
+    "box": [
+     316,
+     579,
+     616,
+     799
+    ],
+    "inBox": 36,
+    "ofTheHalfSecond": 86,
+    "unlikePx": {
+     "on|reduced": 29623,
+     "on|off": 29948,
+     "reduced|off": 29359
+    },
+    "beforeOff|on": 10056,
+    "beforeOff|off": 22236,
+    "added": {
+     "on": {
+      "sum": 2085991,
+      "brightest": 255,
+      "px": 29852
+     },
+     "reduced": {
+      "sum": 813897,
+      "brightest": 151,
+      "px": 22783
+     },
+     "off": {
+      "sum": 0,
+      "brightest": 0,
+      "px": 0
+     }
+    },
+    "brightest": {
+     "on": 255,
+     "reduced": 255,
+     "off": 255
+    },
+    "addedBeforeOff": {
+     "sum": 918924,
+     "brightest": 230,
+     "px": 22147
+    }
+   }
+  ],
+  "sheet": "assets-src/fx-steel/proof/Dusk Knight - O234 Steel death and hit under flashing on reduced off - wide tick 14545 - main 739c642a - 3700x968.png",
+  "bytes": 558883
+ }
+}

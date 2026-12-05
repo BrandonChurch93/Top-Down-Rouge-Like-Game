@@ -15,8 +15,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldShape, WorldSink } from '../../../src/contracts/world';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { settingNumber } from '../../../src/data/index';
-import { FLAG } from '../../../src/world/index';
-import { PAINTED, bodyLines, installBodies } from '../../../src/world/bodies/index';
+import { ANY, FLAG, lookFor, register, unregister } from '../../../src/world/index';
+import { PAINTED, STATUS_FORM, bodyLines, installBodies } from '../../../src/world/bodies/index';
 import { THAW_OF_DEATH, eliteClipTable, heavyClipTable, iceBlock, regularClipTable, thawTimes } from '../../../src/world/bodies/plan';
 import { GLASS, ICE, THAW, THAWED_ITEM, icedBox, layGlass, layThaw, thawMarkOf, thawStands } from '../../../src/world/bodies/ice';
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
@@ -293,13 +293,31 @@ describe('the thaw\'s item of the scene (`status`, `thawed`): a living body, dra
 
   it('is named with the bodies\' painters, once a pack, with the register\'s own book', () => {
     expect(THAWED_ITEM).toEqual({ kind: 'status', look: 'thawed', form: '' });
+    // named for EVERY form (the scene's ask of Dec 5, 2026, 8:30 AM MT: a status item says its body's form
+    // from the scene's next rev on, so that a mark can be laid at a big form's heels): the form '' as before
+    // and a body's form find the one painter
+    expect(STATUS_FORM).toBe(ANY);
     const named: { pack: string; kind: string; look: string; form: string; painter: (i: WorldItem, s: WorldSink) => void }[] = [];
     installBodies({ paint: (pack, kind, look, form, painter) => { named.push({ pack, kind, look, form, painter }); }, frameInfo: withIce });
-    const thawed = named.filter((n) => n.kind === THAWED_ITEM.kind && n.look === THAWED_ITEM.look && n.form === THAWED_ITEM.form);
+    const thawed = named.filter((n) => n.kind === THAWED_ITEM.kind && n.look === THAWED_ITEM.look && n.form === STATUS_FORM);
     expect(thawed.map((n) => n.pack).sort()).toEqual([...new Set(bodyLines().map((l) => l.pack))].sort());
     const s = sink(40);
     thawed[0]!.painter(mark({ id: 5, size: 0.5 }), s.sink);
     expect(s.pics.map((p) => p.frame).sort()).toEqual([CHUNK, CHUNK, HEAP]);
+  });
+
+  it('reaches its painter, and the ice its own, by the form \'\' and by a body\'s form alike', () => {
+    const lines: [WorldItem['kind'], string, string][] = [];
+    installBodies({ paint: (_pack, kind, look, form, painter) => { register(kind, look, form, painter); lines.push([kind, look, form]); }, frameInfo: withIce });
+    try {
+      for (const look of [THAWED_ITEM.look, 'frozen']) {
+        const plain = lookFor(THAWED_ITEM.kind, look, '');
+        expect(plain, look).not.toBeNull();
+        for (const form of ['regular', 'elite', 'giant', 'helper']) expect(lookFor(THAWED_ITEM.kind, look, form), `${look} ${form}`).toBe(plain);
+      }
+    } finally {
+      for (const l of lines) unregister(...l);
+    }
   });
 
   it('A BODY THAT LIVES THROUGH A HOLD\'S END IS DRAWN FREE AND WHOLE, NOT HELD AND NOT DEAD: its own pictures as a free body\'s, no wash, no ice of the hold; the thaw lays nothing of a body', () => {

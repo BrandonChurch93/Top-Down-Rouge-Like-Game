@@ -9,7 +9,7 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstHit, firstRideStart, hashState, killKind, moveRound,
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, blastStrays, buildData, buildModules, createSim, firstHit, firstRideStart, hashState, killKind, moveRound,
   resumeSim, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
@@ -305,6 +305,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
     if (d.tick < leftAt || d.tick > state.clock.tick) faults.push(`state.departed holds enemy ${d.enemyId} that left at tick ${d.tick}, out of its two ticks or out of order`);
     else leftAt = d.tick;
     if (state.enemies.some((e) => e.id === d.enemyId && !e.gone)) faults.push(`state.departed holds enemy ${d.enemyId}, which is still on the field`);
+    // T48, Departure.blast: the leaving's tick, then the strike's end, then the recovery's.
+    if (blastStrays(d)) faults.push(`state.departed holds enemy ${d.enemyId} (${d.body}) that left at tick ${d.tick} with a blast whose strike ends at ${d.blast!.strikeUntil} and whose recovery ends at ${d.blast!.recoverUntil}: out of their order`);
   }
 
   // The counts.
