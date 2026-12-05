@@ -19,18 +19,23 @@ AFTER=${2:-60}
 OUT=out/work/rider/corner
 mkdir -p $OUT
 view() { npm run view -- --replay $1 --tick $2 --window $3 ${5:+--interface off} --out $OUT/$4 | grep -E "still|PASS|FAIL"; }
+# PHASE=rides makes the rides alone, PHASE=stills the stills alone from rides already there (so the rides can be made on
+# the tree that holds the tool and the stills on a tree of main alone: the rules of both are the same files); default both.
+PHASE=${PHASE:-both}
+ride() { [ "$PHASE" = stills ] || node src/world/rider/dev/wall-ride.mjs --level $LEVEL --window $1 --steer "$2" --after $AFTER --out $OUT/$3.json; }
+shot() { [ "$PHASE" = rides ] || view "$@"; }
 for w in ${WINDOWS:-wide ipad phoneUpright phoneSideways}; do
-  node src/world/rider/dev/wall-ride.mjs --level $LEVEL --window $w --steer "0,-1;-1,0" --after $AFTER --out $OUT/$w.json
+  ride $w "0,-1;-1,0" $w
   s=$(node -p "require('./$OUT/$w.facts.json').steps")
   p=$(node -p "require('./$OUT/$w.facts.json').promptStep")
-  view $OUT/$w.json $s $w view-$w
-  view $OUT/$w.json $s $w view-$w-off off
-  view $OUT/$w.json $p $w prompt-$w
-  view $OUT/$w.json $p $w prompt-$w-off off
-  node src/world/rider/dev/wall-ride.mjs --level $LEVEL --window $w --steer none --after $AFTER --out $OUT/open-$w.json
+  shot $OUT/$w.json $s $w view-$w
+  shot $OUT/$w.json $s $w view-$w-off off
+  shot $OUT/$w.json $p $w prompt-$w
+  shot $OUT/$w.json $p $w prompt-$w-off off
+  ride $w none open-$w
   p=$(node -p "require('./$OUT/open-$w.facts.json').promptStep")
   e=$(node -p "2*require('./$OUT/open-$w.facts.json').hz")
-  view $OUT/open-$w.json $p $w open-$w
-  view $OUT/open-$w.json $p $w open-$w-off off
-  view $OUT/open-$w.json $e $w stand-$w-off off
+  shot $OUT/open-$w.json $p $w open-$w
+  shot $OUT/open-$w.json $p $w open-$w-off off
+  shot $OUT/open-$w.json $e $w stand-$w-off off
 done
