@@ -137,10 +137,15 @@ describe('an elite alive at a warning, on the real modules', () => {
     expect(ordinary()).toBeGreaterThan(0);
     // The warning is due: the boss module takes it on this step.
     state.due.bossWarning = 0;
-    // Where he stands as the warning's step begins: the place the event names (contract 3, eliteWithdrawn.pos).
-    const stood = { x: elite.pos.x, y: elite.pos.y };
     const first = ride.step();
     const tick0 = state.clock.tick;
+    // Where he stood when he was taken off: the place the event names (contract 3, E13, eliteWithdrawn.pos:
+    // "where it stood, as enemyKilled has it"). Read off his row AFTER the warning's step, not before it: the
+    // enemies move before the withdrawal in a step, so an elite who walks on that tick is taken off a stride
+    // on (the enemies' builder's finding of Dec 5, 2026, 2:15 AM MT, on its pack mend, where this ride's
+    // Captain walks there; on main he stands in a tell and the two places are one). The row taken off is not
+    // moved again, which the copy's check below and the hold of his health lean on.
+    const stood = { x: elite.pos.x, y: elite.pos.y };
     expect(first.some((e) => e.type === 'bossWarning')).toBe(true);
     const gone = first.filter((e) => e.type === 'eliteWithdrawn');
     expect(gone).toEqual([{ type: 'eliteWithdrawn', id, body: elite.body, hp, pos: stood, tick: tick0 }]);
@@ -191,9 +196,10 @@ describe('an elite alive at a warning, on the real modules', () => {
     const hp = elite.hp;
     const last = sim.data.level(state.meta.start.level).fights.findIndex((f) => f.last);
     state.due.bossWarning = last;
-    const stood = { x: elite.pos.x, y: elite.pos.y };
     const first = ride.step();
     const tick0 = state.clock.tick;
+    // Where he stood when he was taken off, read after the step (as in the test above).
+    const stood = { x: elite.pos.x, y: elite.pos.y };
     expect(first.filter((e) => e.type === 'eliteWithdrawn')).toEqual([{ type: 'eliteWithdrawn', id: elite.id, body: elite.body, hp, pos: stood, tick: tick0 }]);
     const off = enemyById(state, elite.id);
     expect(off === undefined || off.gone).toBe(true);
