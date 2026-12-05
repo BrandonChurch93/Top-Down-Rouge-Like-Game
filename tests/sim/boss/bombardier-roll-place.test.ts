@@ -47,7 +47,7 @@ const near = (got: Vec, want: Vec) => {
 };
 /** The keg's place as the bag says it: the front's point and the heading. */
 const keg = (f: F): { point: Vec; heading: number } => {
-  const roll = own(f).roll as unknown as { fx: number; fy: number; heading: number };
+  const roll = own(f).roll;
   return { point: { x: roll.fx, y: roll.fy }, heading: roll.heading };
 };
 /** The lane's own heading, from its two ends as the bag holds them. */
