@@ -1336,3 +1336,10 @@ HOW THEY ARE CUT: `PYTHONDONTWRITEBYTECODE=1 python3 assets-src/ui-kit/portraits
 THE ROWS, 19, bound in `binds.json` (kind piece, status `not approved`, each with its `take`): `picture.mount_<stem>` and `portrait.knight`, `portrait.mount_<stem>` (with `head`), the stems the layouts' (destrier, giant_boar, war_wolf, aurochs, sabre_cat, war_bear, wingless_drake, ninth, gryphon). NO ROW `picture.knight`: the Loadout's plinth has the kit's `art.title.rider`, the same picture; a second row would ship it twice. They are offered ahead of the layouts by the picture an element lays (`pipeline/art/ui_kit.mjs` `PLACED`, `placedAt`), not by a note; the bodies for the Stable alone, so every row is held with the menus.
 
 To undo: drop the 19 rows of `binds.json`, `PLACED` to an empty table, and run `--take`; the folder `portraits/` and the nine copies then stand unused.
+
+## KIT 39b: TWO KEPT ORIGINALS SAY WHY THEY CARRY NO BLOCK (the marks tool's four faults on the main of T47, 1fe21cdc)
+
+`npm run marks` on the landed main of T47 faults two kept originals of the kit, each "a kept original with no block and no line that says why" (SIGNS B, MEASURED 9:58 AM MT, Dec 5, 2026, alone, exit 1; on 5c604899 the same command was exit 0). Both are byte copies of the planning record's cuts, taken by `node pipeline/art/ui_kit.mjs --take`; neither is a tool's file of this build. MEASURED on each file: no `caBX` chunk.
+
+- `original/redraw/icon.stepper.png`: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, `references/kit/parts/redraw/icon.stepper.png`, not a tool's file of this build). It ships as `kit/icon.step_left.png` and, mirrored by `pieces/make.py`, as `kit/icon.step_right.png` (KIT 12).
+- `original/redraw/plate.level.plate_h145.png`: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, `references/kit/parts/redraw/plate.level.plate_h145.png`, not a tool's file of this build). It ships as `kit/plate.level.png` (KIT 32, `LARGER_CUT`).
