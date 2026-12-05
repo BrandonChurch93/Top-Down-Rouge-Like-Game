@@ -1,6 +1,7 @@
 // Made events of the rules for the sound's tests: for a trigger of today and a key, the events that carry it.
 // The ids, the amounts and the ticks here are the test's own; no number of the game is among them.
 import { dataTable, settingNumbers } from '../../src/data/index';
+import { BARRIER_ENDS } from '../../src/sim/index';
 import type { DamageClass, EndRoute, EnemyForm, RunStart, SimEvent } from '../../src/sim/index';
 import { mutationId } from '../../src/sim/weapons/frame';
 import { ANY, KEY_JOIN, landOf } from '../../src/sound/index';
@@ -32,6 +33,7 @@ const EVERY_EVENT: Record<SimEvent['type'], true> = {
   attackBeat: true, enemyBeat: true, hazardEnded: true, bossBeat: true, lordPhase: true, lordKilled: true, bossEscaped: true,
   ringChanged: true, ringFell: true, weaponFired: true, statusLaid: true, riderMoved: true, riderTurned: true, riderBumped: true,
   propBroken: true, itemDropped: true, freezeEnded: true, auraEnded: true, landRuleMet: true, eventNotHeld: true,
+  barrierEnded: true,
 };
 export const EVENT_NAMES = Object.keys(EVERY_EVENT) as SimEvent['type'][];
 
@@ -170,5 +172,8 @@ export function theRest(): SimEvent[] {
     { type: 'landRuleMet', land: AMOUNT, tick: TICK },
     // A ring's fall starts no cue: it is the end of the loops a ring holds (src/sound/ends.json).
     { type: 'ringFell', fight: FIGHT_NO, tick: TICK },
+    // A barrier's end starts no cue today, by any of its ways: no line of the data hangs on it (the contract's
+    // builder asked the row at 11:27 AM, Dec 5; the lead's yes of 11:11 AM to the scene's need of the word).
+    ...BARRIER_ENDS.map((how): SimEvent => ({ type: 'barrierEnded', id: BODY_NO, how, pos: AT, tick: TICK })),
   ];
 }

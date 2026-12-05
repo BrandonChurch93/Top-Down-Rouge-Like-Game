@@ -163,6 +163,15 @@ export interface RunStart {
    */
   view: ViewSize;
   /**
+   * The zoom this ride's field starts at, in the place of the setting `field_zoom_start` (the lead's order
+   * of Dec 5, 2026, 1:06 PM MT, (2): the working copy lets Brandon pick the start by playing). Absent in a
+   * ride that gives none: the setting stands. Given: a row of the setting `field_zoom_start_choices`, else
+   * makeState throws; read by fieldZoomStart(start, data) of state.ts alone. It stands for the whole ride
+   * and has no input. The start is hashed whole, so a ride that gave a row says so by its hash; a ride that
+   * gave none says the setting's value by its view.
+   */
+  fieldZoomStart?: number;
+  /**
    * Ruling O10: the riders' "model's way" (a hit waived by a draw, behind a switch of bots/). Off by default,
    * never on in a run started from a screen; a run that uses it says so here and so in its replay file.
    */
@@ -877,9 +886,13 @@ export type HazardShape = AnyShape | HoledShape;
  * writes it on no hazard of its own choosing and reads no card to find one"):
  *  - 'patch': lingering ground, printed as a disc. The word says the footprint and nothing of how it
  *    lands: a patch that lands once (`once` true: a pool, a bile), one that stays and lands again
- *    (Hazard.again) and one that never lands (effect 'slow') all carry it. The patches of one cast share
- *    Hazard.group, and the scene hands a painter the cast's discs together (src/contracts/world.ts,
- *    WorldItem.cast); a patch that is its cast alone leaves `group` absent.
+ *    (Hazard.again) and one that never lands (effect 'slow') all carry it. Patches that are ONE hit share
+ *    Hazard.group, and the scene hands a painter those discs together (src/contracts/world.ts,
+ *    WorldItem.cast). `group` is the hit's word and no word of the picture: patches of one cast that each
+ *    land by themselves name NO group (the elites' builder's line of Dec 5, 2026, 11:48 AM MT: the Troll
+ *    Bile Pools of one wake, each pool its own Graze, ENEMIES-elites.md l.177; one number would graze once
+ *    for two pools), and each is a lone disc to the scene, as a patch that is its cast alone is. A word
+ *    that joins such a cast's discs for a painter is not cut: a need, when a painter asks it.
  *  - 'fuse': the Great Barrel's Landing ring (ENEMIES-bosses.md l.409), a round mark whose tell a painter
  *    shows as three fuses burning down.
  * Nobody writes either word in this cut: each is written by its hazard's maker, in the maker's own rev,
@@ -1106,6 +1119,19 @@ export interface Hazard {
    */
   prev?: Vec;
   /**
+   * T49 (the lead's yes of Dec 5, 2026, 11:11 AM MT; the effects' painter's ask by the mapper's row O1398):
+   * a travelling shot's mouth, the place it left its maker, in L. Its maker writes it ONCE, on the tick of
+   * the release, and never moves it. Absent on a shot whose maker does not write it yet: the scene then
+   * reads the place it first saw the shot come from.
+   */
+  mouth?: Vec;
+  /**
+   * T49 (the same): the length of the way behind a travelling shot, in L, from its mouth along the path it
+   * flew (not the straight line, where it turns): nought at the release, and its maker adds each tick's step
+   * on the tick it lays the shot again. Never under nought (shotStrays of state.ts). Absent as `mouth` is.
+   */
+  flown?: number;
+  /**
    * H10 (BALANCE.md l.325): the gap of the ring event's ring: the direction of the gap's middle from the
    * ring's centre, in radians as a sector's `dir`, and the gap's length along the ring in L. The director
    * writes both on the hazard.
@@ -1328,7 +1354,48 @@ export interface Barrier extends Solid {
   passUntilClear?: boolean;
   passing?: number[];
   stopsShots?: boolean;
+  /**
+   * T49: WHAT it is, a word of BARRIER_WHATS, said by its maker in the ask (BarrierAsk.what) and copied by
+   * the field. Absent: unsaid, and the barrier is drawn as before the word.
+   */
+  what?: BarrierWhat;
+  /**
+   * T49: the tick it was raised, written by the field at the raise and never moved. Absent on a barrier of
+   * a field that does not write it yet: a reader then knows no tick of its raise and makes none up.
+   */
+  from?: Tick;
 }
+
+/**
+ * T49 (the lead's yes of Dec 5, 2026, 11:11 AM MT, on the scene's ask of 8:41 AM MT: "ONE optional word on
+ * Barrier saying WHAT it is"; the names as the makers gave them, 11:14 to 11:18 AM MT): what a raised solid
+ * is, for the scene (it hands the word on as the item's `what`, src/contracts/world.ts) and the painters. A closed list, so that tsc
+ * holds the names: 'ridge', the Sand Ridge (ENEMIES-behaviours.md l.510; the enemies' and the elites');
+ * 'block', the Skylord's fallen block (ENEMIES-bosses.md l.444); 'bramble', the Bramble Cutoff of the
+ * Runner's land (boss-cards/LA2-blackwood-weald.md l.166 to l.168); 'stake', 'mirror', the Marksman's lands'
+ * (marksman-la2, marksman-la4); 'disk', the sinkhole's, 'stone', the standing stone, 'drum' (breaker-la3,
+ * breaker-la7, breaker-la8); 'cluster', the Bombardier's land's spikes (bombardier-la5); 'pikes', a lord's
+ * solid prop (ENEMIES-lords.md l.87). A new thing a module raises gets its word here first.
+ */
+export const BARRIER_WHATS = ['ridge', 'block', 'bramble', 'stake', 'mirror', 'disk', 'stone', 'drum', 'cluster', 'pikes'] as const;
+export type BarrierWhat = (typeof BARRIER_WHATS)[number];
+
+/**
+ * T49: how a barrier ended, the word of the event barrierEnded (events.ts). 'spent': the field took it off
+ * at its `until` (step 15). 'lowered': its owner had it taken off before that (field.lower, with no word).
+ * 'shattered': its owner had it taken off and says it broke (field.lower with the word: game-plan/
+ * boss-cards/LA1-borderland-keep.md l.122, a dive that ends against the block "crashes into it, the block
+ * shatters").
+ * PICK (the plan words one early end, l.122, and no word for a barrier its owner simply takes away; the
+ * floors' builder's note of Dec 5, 2026, 11:18 AM MT: a block a signature takes is drawn as spent, a block
+ * a dive ends against as shattered, and the two are both early): two words for an early end, 'lowered'
+ * where the owner says nothing and 'shattered' where it says so; what each looks like is the scene's.
+ * To undo: the third word here and the fourth word of field.lower.
+ */
+export const BARRIER_ENDS = ['spent', 'lowered', 'shattered'] as const;
+export type BarrierEndHow = (typeof BARRIER_ENDS)[number];
+/** T49: the words an owner may say at field.lower: every way of ending but the field's own, 'spent'. */
+export type BarrierLowerHow = Exclude<BarrierEndHow, 'spent'>;
 
 /** Contract 3 (S1): the knight in Barrier.passing. No enemy has this id (ids rise from 1). */
 export const RIDER_PASSING = 0;
@@ -1448,6 +1515,19 @@ export interface BossFigure {
 }
 
 /** A boss fight. Null outside one. The boss's body is an Enemy of state.enemies (owner 'boss'). */
+/**
+ * T49, BossFight.entryMarks: the points of a call's entry marks, in L, in the order the helpers take them,
+ * and the call's ticks as a hazard has them: `from` the tick its tell starts, `liveAt` the tick the tell
+ * ends, `endAt` the tick the marks are over. A call with no strike of its own (a role's: the helpers step
+ * in as the tell ends) has `endAt` equal to `liveAt`. The three never run backwards (entryMarksStray).
+ */
+export interface EntryMarks {
+  marks: Vec[];
+  from: Tick;
+  liveAt: Tick;
+  endAt: Tick;
+}
+
 export interface BossFight {
   /** The index of the fight in the level's list, and whether it is the level's last. */
   fight: number;
@@ -1485,6 +1565,14 @@ export interface BossFight {
    * list, the key alone (the lead's yes of Dec 3, 2026, 8:33 PM MT; OWED O722).
    */
   stronger?: true;
+  /**
+   * T49 (the lead's yes of Dec 5, 2026, 11:11 AM MT, on the scene's line of 8:30 AM MT: it read the marks of
+   * a call from the boss module's own bag, "a need of a contract word"): the entry marks of a call on the
+   * ring's wall (ENEMIES-bosses.md l.490, l.628), written by the boss module on the tick the call's tell
+   * starts and taken off (the key deleted) once the marks are over. Absent: no call is told; never empty.
+   * Read it with entryMarksOf(fight) of state.ts. The marks hurt nobody: helpers enter there.
+   */
+  entryMarks?: EntryMarks;
   /**
    * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the
    * enemies' ask; game-plan/ENEMIES-bosses.md l.67, "At 1.0 s into the warning every ordinary enemy on the
@@ -1697,8 +1785,10 @@ export interface State {
   /**
    * The logical camera rectangle, in L (work/CAMERA.md): the centre x, y and the sides w, h of the rectangle
    * really shown, which every reader of the view reads. `base` is the window at 1.00x with its top HUD strip,
-   * written by the loop from the start and from the input `view`. `zoom` is 1 outside a ring fight (ZOOM_NONE);
-   * w = base.w x zoom and h = base.h x zoom. The rider's step 5 writes x, y, w, h and zoom on every tick; the
+   * written by the loop from the start and from the input `view`. `zoom` is 1 where the window itself is
+   * shown (ZOOM_NONE), over 1 where a ring fight widens the view, and under 1 where the field is shown
+   * closer (the field zoom: tick 0 stands at fieldZoomStart of state.ts, the rule that widens it is the
+   * rider's); w = base.w x zoom and h = base.h x zoom. The rider's step 5 writes x, y, w, h and zoom on every tick; the
    * loop writes w and h too, from the base and the zoom that stands, whenever it writes the base, so they
    * are never stale. A reader that wants the window and not the zoom (a weapon's radial cap) reads `base`.
    * R82: `base.hudOver` is the HUD's parts over the field at 1.00x (HudRect), the key absent where there is

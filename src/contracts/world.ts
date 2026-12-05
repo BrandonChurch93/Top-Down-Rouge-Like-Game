@@ -132,7 +132,8 @@ export interface WorldItem {
    * The row inside the kind. enemy: the body's id of the data (`enemy_la1_boar_raider`). hazard:
    * `<shape>.<class>` (`circle.Heavy`). warning: the shape of an event's mark (circle, capsule, sector, ring),
    * or `entry` for an entry mark of a boss's call, where one of the called comes in (kit/REQUESTS.md R27). gem: its tier. coin: coin, pouch, purse. pickup:
-   * food, horn, keg, phial. prop: standard, food. solid: its size class. ring, spark: the cause. burst: the
+   * food, horn, keg, phial. prop: standard, food. solid: its size class, or `barrier` for a raised solid
+   * (see `lanedAt`). ring, spark: the cause. burst: the
    * id of the data of the body that died (as enemy). ground: the code of the land the level lies in (`LA1`
    * to `LA8`), '' where no level stands behind it. health: the id of the data of the body it is the mark of
    * (as enemy). rider, arena, arenaWall, chest, shot, trace, number: ''.
@@ -148,8 +149,11 @@ export interface WorldItem {
    * enemy: its form (regular, elite, namedElite, giant, boss, helper, event). burst: the form of the body
    * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead; arenaWall: as the
    * `arena` item of the same picture (see `gates`). chest: its source
-   * (elite, boss, war). health: the form of the body it is the mark of. rider: a word of RiderItemForm, ''
-   * on the knight's own item and `safetyRing` on the ring of his safety. Else '' or a damage class.
+   * (elite, boss, war). health: the form of the body it is the mark of. status: the form of the body it
+   * stands on (the lead's ruling of Dec 5, 2026, 7:43 AM MT), but the ice of a frozen body, which says ''
+   * while the bodies' painter names its ice for that form alone. rider: a word of RiderItemForm, ''
+   * on the knight's own item and `safetyRing` on the ring of his safety. solid, the look `barrier`: '',
+   * `foot` or `falling` (see `lanedAt`). Else '' or a damage class.
    */
   readonly form: string;
   /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */
@@ -216,6 +220,52 @@ export interface WorldItem {
    */
   readonly brokenAt?: number | undefined;
   /**
+   * A RAISED SOLID (kind solid, look `barrier`: a barrier of the field, src/sim/contract/types.ts, Barrier;
+   * the scene's builder's sentence of Dec 5, 2026, 11:42 AM MT, written as sent; its rows of 11:39 AM MT on
+   * the lead's yes of 11:19 AM MT to the floors' builder and its ruling of 9:29 AM MT, (5)). Always: `id`
+   * the barrier's (the falling one: its hazard's), `x`, `y` its middle, `size` its radius, `x2`, `y2` its
+   * half spine (0, 0: round). It is listed as FOUR things, told apart by `form`, `state` and `brokenAt`:
+   * (A) STANDING: `form` '', among the bodies by its ground anchor; it gives way as a standing solid.
+   * `until` Barrier.until, always. `since` the tick it was raised (Barrier.from where the field writes it;
+   * until then the tick the scene saw it come, absent where it did not). `state` 'passing' while
+   * Barrier.passing holds the knight, with `hole` a square about his drawn place (`x`, `y` and `x2`, `y2`
+   * his place, `size` and `size2` his radius, `angle` 0); after he left: no `state`, `stateSince` the tick
+   * he left and `hole` as it last stood, until the barrier ends; all three absent where he never passed it.
+   * `brokenAt` absent, `t` 0.
+   * (B) ITS FOOT: the same item once more with `form` 'foot', after the ground and before every danger
+   * mark, ONLY where a painter answers for (solid, barrier, foot) that is not the look's own. The words of
+   * (A).
+   * (C) GONE: `form` '', flat under every mark and body, ONLY where a painter answers for the look, for a
+   * named time of the scene's from the tick it went. `brokenAt` that tick, `t` the share of that time that
+   * is spent (0, towards 1), `state` 'shattered' where the rules say it broke (the event barrierEnded with
+   * `how` 'shattered', src/sim/contract/events.ts; until the field sends it, the scene's own reading: it
+   * ended before its time, a Skylord's block by its fight's word) and 'spent' on every other end. `since`,
+   * `until`, `stateSince` and `hole` absent.
+   * BUT A ROW (a barrier with a spine: `x2`, `y2` not 0, 0) that ended before its time SINKS WHERE IT
+   * STOOD (the scene's builder's words of Dec 5, 2026, 12:02 PM MT, as sent): its kept item is listed as
+   * (A) is, `form` '', among the bodies by its ground anchor in the place of the order it stood in, ONLY
+   * where a painter answers for the look, from the tick it went for the ticks of the sinking (a named
+   * count: the floors' PIKE_SINK_TICKS once it is on main; until then the scene's show of a gone barrier)
+   * and no longer. `brokenAt` that tick, `state` 'shattered', `t` the share of the sinking that is spent
+   * (0, towards 1). It gives way to nothing (the scene's own item says no `gives`: src/scenes/level/
+   * kinds.ts; this item has no such word) and no foot (B) is listed for it. `since`, `until`, `stateSince`
+   * and `hole` absent. A round block that shattered and every barrier whose time ran out lie flat as (C)
+   * says. Until the field sends barrierEnded every row that left the field's list before its `until`
+   * sinks so; with `how` told, 'shattered' sinks and 'lowered' is drawn as spent.
+   * (D) FALLING (the block of a Block Drop, from the strike's first tick to the tick it lands): `form`
+   * 'falling' AND `state` 'falling', over every body and the shots, ONLY where a painter answers for
+   * (solid, barrier, falling) that is not the look's own. `stateSince` the strike's first tick, `until` the
+   * tick it lands, `t` the share of the fall that is spent (0, towards 1). `brokenAt`, `since`, `hole` and
+   * `lanedAt` absent.
+   * `lanedAt`: on a block of the Skylord, in (A), (B) and (C), the first tick a lane ended at it, the same
+   * tick while it lies and once it is gone; absent while no lane has, and on every other thing.
+   * `what`: the rules' word of what the barrier is (Barrier.what, a word of BARRIER_WHATS), on each of the
+   * four where its maker said one; absent where none was said, and on every other thing. A field of its
+   * own and not the form (the scene's pick of 11:42 AM MT: the foot and the fall hold the form).
+   */
+  readonly lanedAt?: number | undefined;
+  readonly what?: string | undefined;
+  /**
    * kinds hazard, warning and shot (kit/REQUESTS.md R29): the rules' two ticks of the mark, `liveAt` the tick
    * its tell ends and it is live from (Hazard.liveAt), `endAt` the tick it ends (Hazard.endAt). A live
    * mark's age at a picture is `sink.now - liveAt`, and the share of its live time that is spent is that over
@@ -250,6 +300,8 @@ export interface WorldItem {
    * length `until` - `stateSince`. On the look `thaw` (listed from the first tick 'frozen' is gone from
    * `shown` on a body still listed): `stateSince` that tick and no `until`. No `state` and no `card` on
    * any status item; `stateSince` and `until` are absent on every other look of status.
+   * On a raised solid (kind solid, the look `barrier`): `state` 'passing', 'shattered', 'spent' or
+   * 'falling', with `stateSince` and `until` as the sentence at `lanedAt` says them for each listing.
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
@@ -518,6 +570,18 @@ export interface WorldItem {
    */
   readonly gates?: readonly { readonly dir: number; readonly open: boolean }[] | undefined;
   /**
+   * kind shot (the lead's yes of Dec 5, 2026, 11:11 AM MT; the effects' painter's ask by the mapper's row
+   * O1398): the bow's mouth, the place the missile left its maker, in L. With it `angle` says the
+   * missile's way (in radians as a sector's `dir`; the way of its last step where it stands for a tick) and
+   * `flown` the length of the way behind its head in this picture, in L, along the path it flew. The scene
+   * fills both from the rules' own words where the missile's maker writes them (src/sim/contract/types.ts,
+   * Hazard.mouth and Hazard.flown), and until then from the place it first saw the missile come from and
+   * the steps it saw. Undefined, both, on a missile the scene has seen at no tick yet (a state shown by
+   * hand) and on every other kind. A reader reads the place and never writes it.
+   */
+  readonly from?: { readonly x: number; readonly y: number } | undefined;
+  readonly flown?: number | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
@@ -783,6 +847,17 @@ export interface WorldPainter {
    * listed says nothing.
    */
   readonly dimInMark?: true;
+  /**
+   * True on the painter of a standing thing whose picture stays WHOLE OVER FOES (the lead's yes of Dec 5,
+   * 2026, 11:11 AM MT, on the scene's ask of 9:26 AM MT: one word on the painter, beside `dimInMark`; the
+   * lead's rulings of 9:29 and 11:22 AM MT: foes only, "the block never thins over a foe; it thins for a
+   * danger mark under it and for the knight behind it"): the scene thins no part of what this painter lays
+   * for a living body of the kind enemy hidden behind it; a danger mark under it and the knight behind it
+   * thin it as any solid. The painter of the thing sets it; the scene reads it off the answer of
+   * `lookFor`. Absent: the picture gives way to a foe as the scene's rule has it. A stand-in (no painter)
+   * never says it. It is never false: a picture that gives way says nothing.
+   */
+  readonly wholeOverFoes?: true;
 }
 
 /**

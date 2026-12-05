@@ -9,7 +9,7 @@
 import type {
   BossModule, CardsModule, ChestsModule, Ctx, DirectorModule, EnemiesModule, FieldModule, Modules, RiderModule, WeaponsModule,
 } from './modules';
-import { addEnemy, enemyById, takeId } from './state';
+import { addEnemy, barrierEnd, enemyById, takeId } from './state';
 import { solidGap } from './solids';
 import { PROP_CLASSES } from './types';
 import type { Barrier, EndRoute, RunPhase, Solid, State } from './types';
@@ -67,9 +67,12 @@ export const stubField: FieldModule = {
   },
   collect: nothing,
   /** Contract 3 (S1): a barrier is taken off at its `until`. */
-  cleanUp(state) {
+  cleanUp(state, ctx) {
     const barriers = state.field.barriers;
-    if (barriers !== undefined && barriers.some((b) => b.until <= state.clock.tick)) state.field.barriers = barriers.filter((b) => b.until > state.clock.tick);
+    if (barriers === undefined || !barriers.some((b) => b.until <= state.clock.tick)) return;
+    // T49: each one taken off is told once, as spent.
+    for (const b of barriers) if (b.until <= state.clock.tick) ctx.emit(barrierEnd(b, 'spent'));
+    state.field.barriers = barriers.filter((b) => b.until > state.clock.tick);
   },
   drop: nothing,
   place: nothing,
@@ -83,16 +86,21 @@ export const stubField: FieldModule = {
     const laid = state.field.own[STUB_BARRIERS];
     const id = (typeof laid === 'number' ? laid : 0) + 1;
     state.field.own[STUB_BARRIERS] = id;
-    const barrier: Barrier = { id, class: 'barrier', shape: { ...ask.shape }, until: ask.until, owner: ask.owner };
+    // T49: the tick of the raise, and the maker's word of what it is where the ask says one.
+    const barrier: Barrier = { id, class: 'barrier', shape: { ...ask.shape }, until: ask.until, owner: ask.owner, from: state.clock.tick };
     if (ask.ownerId !== undefined) barrier.ownerId = ask.ownerId;
     if (ask.passUntilClear !== undefined) barrier.passUntilClear = ask.passUntilClear;
     if (ask.stopsShots !== undefined) barrier.stopsShots = ask.stopsShots;
+    if (ask.what !== undefined) barrier.what = ask.what;
     (state.field.barriers ??= []).push(barrier);
     return id;
   },
-  lower(state, _ctx, id) {
+  lower(state, ctx, id, how) {
     const barriers = state.field.barriers ?? [];
-    if (!barriers.some((b) => b.id === id)) return false;
+    const lowered = barriers.find((b) => b.id === id);
+    if (lowered === undefined) return false;
+    // T49: the one taken off is told once, as lowered or by its owner's own word.
+    ctx.emit(barrierEnd(lowered, how ?? 'lowered'));
     state.field.barriers = barriers.filter((b) => b.id !== id);
     return true;
   },
