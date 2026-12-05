@@ -419,6 +419,20 @@ describe('the seat: what the painter draws', () => {
     }
   });
 
+  it('a word that stands on a thing drawn over a plate (a panel over a covered button) is not the plate\'s: with its icon it is one group as today, with none it is laid as today', () => {
+    const panel: Item = { kind: 'rect', rect: { x: BOX.x + 200, y: BOX.y - 50, width: 300, height: 300 }, fill: INK, stroke: null, strokeW: 0, radius: 0, alpha: 1 };
+    const over: Rect = { x: BOX.x + 220, y: BOX.y + 10, width: 260, height: 40 };
+    const OVER = 'made over';
+    const overWord = (icon: Beside | null): Item => ({ ...(word(icon, { rect: over }) as Item & { kind: 'text' }), text: OVER });
+    for (const icon of [beside(), null]) {
+      const painter = shown(MADE, [plate(), word(), panel, overWord(icon)]);
+      // The button under the panel keeps its seat; the panel's word has none and is not moved for the button's.
+      expect(labels(painter).filter((label) => label === SEAT || label === RULE)).toEqual([SEAT, RULE]);
+      expect(rooms[rooms.length - 1]).toEqual(icon === null ? over : wordsRoom(over, { width: iconWidth(MADE, piece(ICON), ICON_H), height: ICON_H, gap: GAP, side: 'left' }));
+      painter.destroy();
+    }
+  });
+
   it('a word with no icon on a plate of the seat\'s has no socket and no rule', () => {
     const painter = shown(MADE, [plate(), word(null)]);
     expect(labels(painter)).toEqual([PLATE, TEXT]);
