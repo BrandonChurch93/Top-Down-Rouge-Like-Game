@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, FUSE, GLOW_STEPS, GOING, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
 import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
@@ -237,14 +237,17 @@ function formOf(it: WorldItem, card: Card): Form {
 /**
  * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
  * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
+ * `shade`: the falling block's shadow (shadeOf), laid on the wash and under the front and the edges.
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const p = live ? 1 : t < 0 ? 0 : t > 1 ? 1 : t;
   // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
   const under = n.outsetL - w.dark - w.pale / 2;
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
+  // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
+  if (shade) blockShade(card, shade, sink);
   front(card, p, live, sink, n, w, under);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
@@ -386,6 +389,42 @@ function fusesOf(it: WorldItem, card: Card, sink: WorldSink): Fuses | null {
   if (liveAt !== undefined && Number.isFinite(liveAt) && sink.now !== undefined) left = (liveAt - sink.now) / of.ticks;
   else left = of.count * (1 - (it.t > 0 ? (it.t < 1 ? it.t : 1) : 0));
   return { count: of.count, left: left > 0 ? left : 0 };
+}
+
+/** The falling block's shadow at a moment: how broad (its radius), how dark its heart, how soft its rim, its colour. */
+export interface Shade { readonly r: number; readonly heart: number; readonly featherL: number; readonly colour: number }
+
+/**
+ * THE FALLING BLOCK'S SHADOW (card S2, game-plan/ENEMIES-bosses.md l.442: "the block's shadow grows inside
+ * it as the fill closes"; numbers.ts, DROP, PICK 49 and 50): the shade a whole round mark wears whose item
+ * says the word of the block; null for every other item, where the data names no block and where the mark
+ * has no size. Over the tell it grows from a share of the block's footprint to the footprint and darkens
+ * from a share of the contact shadow's strength to that strength, each straight with the tell's share `t`
+ * (the same share the mark's front closes by: it reads no clock); in the strike it is whole. Never broader
+ * than the mark. Never a throw.
+ */
+function shadeOf(it: WorldItem, card: Card): Shade | null {
+  if (it.mark !== DROP.word || card.kind !== 'round' || card.hole > 0 || !(card.r > 0)) return null;
+  const of = dropCard();
+  if (!of) return null;
+  const p = it.form === 'live' ? 1 : it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
+  const whole = of.blockR < card.r ? of.blockR : card.r;
+  const r = whole * (DROP.from + (1 - DROP.from) * p);
+  return { r, heart: of.full * (DROP.faintFrom + (1 - DROP.faintFrom) * p), featherL: of.featherL < r / 2 ? of.featherL : r / 2, colour: of.colour };
+}
+
+/**
+ * The shade laid: a round shade about the mark's middle, its rim soft: `steps` discs of one strength, one
+ * in another over the feather, all of them one on another the heart's strength. Discs alone: a shade that
+ * grows asks no new shape of the sink from frame to frame.
+ */
+function blockShade(card: Card, shade: Shade, sink: WorldSink): void {
+  const steps = DROP.steps;
+  const each = 1 - Math.pow(1 - shade.heart, 1 / steps);
+  for (let i = 0; i < steps; i++) {
+    const ri = shade.r - (steps > 1 ? (shade.featherL * i) / (steps - 1) : 0);
+    sink.add('disc', card.x, card.y, ri, ri, 0, shade.colour, each);
+  }
 }
 
 /**
@@ -888,7 +927,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const about = cast ? middleOf(cast.discs) : null;
   const paint = (into: WorldSink): void => {
     if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink));
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {

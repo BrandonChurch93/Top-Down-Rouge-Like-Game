@@ -520,6 +520,54 @@ export function fuseCard(): { count: number; ticks: number } | null {
   return fuseRead;
 }
 
+// THE FALLING BLOCK'S SHADOW (card S2, game-plan/ENEMIES-bosses.md l.442: "Landing ring of radius 1.6 L at the
+// rider's position; the block's shadow grows inside it as the fill closes, 1.0 s"; l.444 "the block lands.
+// Heavy. The block stays where it fell as a solid obstacle 1 L across"; game-plan/boss-cards/
+// LA1-borderland-keep.md l.116 "Landing ring FX6-6 with the block's shadow growing inside it"). The tell of
+// a whole round mark whose item says the word `word` in `mark` wears it: a round shade about the mark's
+// middle that grows to the ground the block will stand solid on. `card`: the kit card whose `Strike.across_L` is the block's breadth,
+// read by the name the role reads (src/sim/boss/skylord.ts, `drop.blockR`).
+// THE SHADE IS THE GAME'S CONTACT SHADOW (game-plan/BALANCE-feel.md l.216: "Contact shadow: neutral sRGB
+// `#101112` ... opacity up to 35%, feathering to zero over `0.052 L`"): its colour, its most strength and
+// its feather by the data's names (`contact_shadow_rgb`, `contact_shadow_alpha_pct`,
+// `contact_shadow_feather_L`), so that the block's shadow and a body's are one shadow.
+// PICK 49 (no line of the plan gives the shadow's first size, its first strength, or its shape):
+//   ROUND, not the flat ellipse of a body's contact shadow: the ground is not foreshortened (the Landing
+//     ring itself is a circle), and the shade at the tell's end is the ground the block stands solid on
+//     ("a solid obstacle 1 L across"), so it tells no lie about where the rider can not ride.
+//   `from`: the shadow's breadth at the tell's first frame, a share of the block's.
+//   `faintFrom`: the strength of its heart at the tell's first frame, a share of the contact shadow's.
+//   `steps`: the discs it is, one in another over the feather, each of one strength: its soft rim.
+// PICK 50 (where the shade lies among the mark's parts; no line of the plan says): ON THE WASH AND UNDER
+//   EVERY LINE of the mark: after the wash, before the front, the fuse marks and both edges. So it is in
+//   the approved pictures of the airdrop ring (references/approved, FX6-6_m2, FX6-6_m3, FX6-7_m2: a dark
+//   blot on the wash at the ring's middle, the ring's lines whole over it), and a shadow falls on what lies
+//   on the ground. Laid under the wash instead, the wash hides it (the first stills of the dev sheet: its
+//   heart 1.23:1 to 1.29:1 against the wash about it, a tool's figure off stills, STATED; the approved
+//   pictures' blot about 2.1:1 to 2.7:1, the same). No line of the mark is shaded: the front, the fuse
+//   marks, the dark and the pale edge lie over it whole (BUILD-56 "the mark itself is never dimmed" is held
+//   for every line; the wash's tint under the block is shaded, as approved: a question to the lead).
+// To undo: these words and the block of paint.ts that reads them.
+export const DROP = { word: 'block', card: 'S2', from: 0.3, faintFrom: 0.5, steps: 4 } as const;
+/** What the data says of the falling block and its shade; null where it names none (never a throw). */
+export interface DropRead { readonly blockR: number; readonly colour: number; readonly full: number; readonly featherL: number }
+let dropRead: DropRead | null | undefined;
+export function dropCard(): DropRead | null {
+  if (dropRead !== undefined) return dropRead;
+  try {
+    const blockR = kitNumber(DROP.card, 'Strike', 'across_L') / 2;
+    const word = settingWord('contact_shadow_rgb');
+    const full = settingNumber('contact_shadow_alpha_pct') / 100;
+    const featherL = settingNumber('contact_shadow_feather_L');
+    dropRead = blockR > 0 && /^#[0-9A-Fa-f]{6}$/.test(word) && full > 0 && full <= 1 && featherL >= 0
+      ? { blockR, colour: parseInt(word.slice(1), 16), full, featherL }
+      : null;
+  } catch {
+    dropRead = null;
+  }
+  return dropRead;
+}
+
 // PICK (mark_paint.py, fixture FX9-4, "for a in (8, 128, 248): s.arc(.35, a, a + 70, 18)"): a neutral
 // circle is three arcs of 70 degrees, a third of a turn apart, 18 px wide at the plate's scale, which is
 // three widths of the dark edge (6 px there); a cue's arcs start 8 degrees on.

@@ -12,6 +12,7 @@ import { slabBoard, slabCard } from './slabs';
 import { layPatches, patchCard, patchRow } from './patch-lay';
 import { barrelCard, layBarrel } from './barrel-lay';
 import { layTrail } from './trail-lay';
+import { blockCard, layBlock } from './block-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -51,6 +52,14 @@ export function placeBoar(state: State, x: number, y: number): Enemy {
  */
 const BARREL = { right: 0.4, up: 0.55, bodies: [-1 / 8, 1 / 12, 1 / 4, 11 / 20], out: 1.12 } as const;
 
+/**
+ * The lay `block`, the page's own and no number of the game: how far the ring's middle lies from the window's
+ * middle, in its radius, to the left in a wide window and up in an upright one (the rider rides out the
+ * other way, and the view stays where it is); and the bearings of the pack's bodies on its rim, in turns
+ * from 3 o'clock clockwise on the screen, with how far from its middle their feet stand, in its radius.
+ */
+const BLOCK = { aside: 0.9, bodies: [3 / 8, 5 / 8], out: 1, inside: [1 / 8], in: 0.45 } as const;
+
 export interface Asked {
   /** The land whose floor is shown, by its code. */
   land: string;
@@ -73,7 +82,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -114,6 +123,20 @@ export interface Asked {
   on?: boolean;
   /** Of the lay `trail` alone: the Runner's stand-in is gone: the floor and the ring alone. */
   nobody?: boolean;
+  /**
+   * Of the lay `block` alone (dev/block-lay.ts: the Block Drop's ring about the place the rider stood on when
+   * it locked; the rider rides out of it at his own speed): the share of the tell that is run at the still
+   * (0 where left out); `first` as above; `stays`: the rider stands where the ring locked on him; `aloft`:
+   * the Skylord's stand-in hovers over the ring's middle. `word` as above. Bodies asked: three of the pack's,
+   * two on the rim and one inside. Marks `none`: the rider (and the stand-in) with no ring.
+   */
+  share?: number;
+  stays?: boolean;
+  aloft?: boolean;
+  /** Of the lay `block` alone, read by the page and not the state (dev/block-under.ts): the shadow is laid under the wash, a sheet's alone. */
+  under?: boolean;
+  /** Of the lay `block` alone, read by the page and not the state: the shadow at the sheet's offer of a deeper strength (dev/block-under.ts, OFFER). */
+  deeper?: boolean;
 }
 
 /** What `packState` builds: the state, the tick of the still, and the middle of each pack on the ground. */
@@ -235,6 +258,21 @@ export function packState(asked: Asked, aspect: number): PackState {
       for (const turn of BARREL.bodies) hold(placeHound(state, spot.x + Math.cos(turn * Math.PI * 2) * card.radiusL * BARREL.out, spot.y + Math.sin(turn * Math.PI * 2) * card.radiusL * BARREL.out));
     }
     return { state, tick, at: [spot] };
+  } else if (asked.lay === 'block') {
+    const card = blockCard();
+    const wide = v.w >= v.h;
+    const spot = asked.place ?? (wide ? { x: -card.radiusL * BLOCK.aside, y: 0 } : { x: 0, y: -card.radiusL * BLOCK.aside });
+    const laid = layBlock(state, card, {
+      spot, tick, live: asked.marks === 'live', share: asked.share ?? 0, first: asked.first === true, word: asked.word !== false,
+      stays: asked.stays === true, way: wide ? { x: 1, y: 0 } : { x: 0, y: 1 }, aloft: asked.aloft === true,
+    }, asked.marks !== 'none');
+    if (asked.pack !== 'none') {
+      const turn = Math.PI * 2;
+      for (const b of BLOCK.bodies) hold(placeHound(state, spot.x + Math.cos(b * turn) * card.radiusL * BLOCK.out, spot.y + Math.sin(b * turn) * card.radiusL * BLOCK.out));
+      for (const b of BLOCK.inside) hold(placeHound(state, spot.x + Math.cos(b * turn) * card.radiusL * BLOCK.in, spot.y + Math.sin(b * turn) * card.radiusL * BLOCK.in));
+    }
+    // The ring's middle, then the rider's place: the sheet reads the picture there.
+    return { state, tick, at: [spot, laid.rider] };
   } else if (asked.lay === 'trail') {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.

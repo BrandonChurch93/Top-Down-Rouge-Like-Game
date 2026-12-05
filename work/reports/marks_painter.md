@@ -3,6 +3,88 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, the falling block's growing shadow: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 6:44 AM MT)
+
+The order (the lead, 3:56 AM MT, point 3): "the falling block's growing shadow (level 4)", next in the
+player's order after the Fox's dust trail. Built on e7444cb5 (which holds main 5c604899, T46).
+
+**WHAT IS BUILT.** `shadeOf` and `blockShade` of `src/world/marks/paint.ts`, `DROP` and `dropCard()` of
+numbers.ts. On the tell of a WHOLE ROUND danger mark whose item says the word `block` (`DROP.word`): a
+round soft shade about the ring's middle, in the game's contact shadow's colour, strength and feather BY
+THE DATA'S NAMES (`contact_shadow_rgb`, `contact_shadow_alpha_pct`, `contact_shadow_feather_L`). It grows
+straight with the tell's own share from `DROP.from` of the block's footprint to the footprint (card S2,
+Strike, `across_L`, by `kitNumber`) and darkens from `DROP.faintFrom` of that strength to the whole of it;
+in the strike it lies whole. Discs alone, `DROP.steps` of them, one in another over the feather: no new
+shape is asked of the sink as it grows. It lies ON THE WASH AND UNDER EVERY LINE of the mark (the front,
+the fuse marks, both edges, the pale line above the bodies are the mark's own, part for part: tests). It
+reads no clock; a ring, a lane, a wedge with the word are painted as with none; a name the data lacks or a
+share that is no number lays nothing and throws nothing. It reaches the painter from NO builder: no item
+carries the word (question d).
+
+**RED FIRST, and every edit of a test after its red.** 6:20 AM MT: `tests/world/marks/block.test.ts`, 12
+tests, on a stub that lays nothing: 6 failed, 6 passed. 6:22 AM: the shade built UNDER the wash, 12
+passed. Then the first stills: under the wash the shade is nearly hidden (1.23:1 to 1.29:1), and the
+approved pictures (FX6-6_m2, FX6-6_m3, FX6-7_m2) draw the blot ON the wash. EDITS OF THE TESTS AFTER THE
+RED: the first test ("under the mark") and the strike's test were REWRITTEN to ask "on the wash and under
+all else"; run red on the then painter at 6:28 AM (2 failed, 10 passed), the painter mended, 12 passed.
+No other test was touched.
+
+**PICKS.** PICK 49 (numbers.ts, `DROP`): round (not the contact shadow's flat ellipse), the first size
+0.3 of the block, the first strength 0.5 of the contact shadow's, four steps of the soft rim: no line of
+the plan gives one. PICK 50: on the wash and under every line, after references/approved FX6-6_m2,
+FX6-6_m3, FX6-7_m2. Each worded there with its undo.
+
+**THE SHEETS** (assets-src/marks/proof/, made 6:41 AM MT and made again at 6:45 AM MT for one cited line, by `src/world/marks/dev/block-still.mjs` then
+`block-sheet.py`, from the working tree over e7444cb5; the stills made ALONE, drawn in software):
+`Dusk Knight - Marks falling block shadow wide on main 5c604899 - 2920x2221.png` (2,339,177 B) and
+`Dusk Knight - Marks falling block shadow phone upright on main 5c604899 - 2872x2336.png` (2,971,577 B);
+the tool's lines in `block-sheet-read.txt`. Each: twelve stills at 100 percent (the lock, a quarter,
+half, three quarters, the last frames, the strike; today with no word; under the wash; the offer; a
+rider who stays; a STAND-IN aloft; three bodies of the pack), twelve places at 300 percent, the order,
+the plan's words, the approved picture's cut, what is built, what the page lays by hand, the tool's
+figures, my faults. MEASURED BY THE TOOL BEFORE IT WRITES A SHEET: all 27 stills of a window differ, each
+from each (351 pairs), and the shade grows from still to still; it refuses a sheet of 3,000,000 B or more
+(the first phone sheet, 3,158,050 B, was refused: one still dropped and the cuts made smaller).
+
+**THE TOOL'S FIGURES (off stills: STATED, no test holds them).** Wide: the shade 0.47, 0.65, 0.82, 0.97
+L across at 1.27, 1.33, 1.41, 1.47:1 (a quarter, half, three quarters, the last frames), the strike 1.00
+L at 1.48:1; under the wash 1.23:1 half run and 1.29:1 at the last; THE OFFER (1.8 times the strength)
+1.57, 1.71, 2.04:1. Upright phone: 0.65 L at 1.29:1 half run, 0.96 L at 1.41:1 at the last, the strike
+1.43:1; the offer 1.61 and 1.88:1; a quarter run its heart is under the rider's own picture. A rider who
+stays shows 0.71 to 0.72 of the shade; the stand-in aloft 0.74 to 0.80. The approved blot, roughly,
+2.55:1. In the strike's stills the shade lies 0.12 to 0.13 L aside of the place the page names, with the
+whole picture: the scene shakes the picture at a boss's strike (src/scenes/level/model.ts l.851 of this
+tree, READ in the code, not measured by turning it off).
+
+**WHAT A FRESH EYE WOULD FAULT** (src/world/marks/dev/block-faults.txt, on the sheets whole): B1 hard to
+see at the plan's 35 percent; B2 under a body aloft that is drawn standing on the ring's middle it reads
+as that body's own shadow (the approved picture lifts the Skylord clear of the blot: the scene's and the
+bodies'); B3 hidden by the rider at the lock, and for the first quarter where he leaves down the screen;
+B4 a clean disc says shadow or hole, nothing says stone block (the approved blot is ragged); B5 it pops
+in at the lock and out with the mark; B6 at the first frames the front's small circle and the shade are
+nearly of one size; B7 nothing says height.
+
+**MEASURED, each alone, on the working tree that became this rev:** `npx tsc --noEmit` exit 0 (6:42 AM
+MT); `npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`
+38 files, 1,228 passed, 0 failed, 0 skipped (6:43 AM MT; 13 more than the trail's 1,215: the 12 of
+block.test.ts and the one line of limits.test.ts for the new file). NOT RUN: the whole `npm test`, the
+build, the dev ride (the paint is reached by no item of a ride: no word is handed).
+
+**READ OUTSIDE MY CHECKOUT.** The three approved pictures, each by `git show HEAD:<path>` to /tmp (never
+checked out, not committed); one call answered 503 and was asked once more.
+
+**A FAULT OF MINE.** My mail of about 6:27 AM MT (the neutral ring's three arcs) was stamped "6:30 AM MT"
+without a read of the clock: the stamp ran about three minutes ahead. The clock is read before this one.
+
+**QUESTIONS, each with my pick (I build on none before the lead's look).** (a) Strength: the plan's 35
+percent as built, or the offer (63 percent)? My pick: the offer. (b) On the wash (built) or under it? My
+pick: on the wash. (c) Round or the contact shadow's flat ellipse? My pick: round. (d) The word: `block`
+as the item's `mark` word of the S2 ring, the contract's and the scene's. (e) The Bombardier's Keg Lob
+(game-plan/ENEMIES-bosses.md l.375: three Landing rings, "Each fill closes inward as the keg's shadow grows in the
+ring, over 1.0 s") is met at level 3, before the block, and was not on the 3:56 AM list. My pick: mine,
+the same shade under a word of its own with the keg's size by the card's name, red first, a sheet.
+(f) NOT MINE: a body aloft is drawn standing on the ring's middle; the approved picture lifts it.
+
 ## LAND 1, the Fox's dust trail: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 6:14 AM MT)
 
 The order (the lead, 5:37 AM MT): "NEXT, YES: the Fox's dust trail, red first, a sheet to me." Sha of the

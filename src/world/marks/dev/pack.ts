@@ -28,6 +28,7 @@ import { lineGame, linesSeen } from './line-game';
 import type { LineShow } from './line-game';
 import { castOver, stripesOffered } from './patch-cast';
 import { trailOver, trailsHanded } from './trail-hand';
+import { shadeDeeper, shadeUnder, shadesTurned } from './block-under';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -59,6 +60,10 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The patches' cast by hand and the sheet's offer of stripes (dev/patch-cast.ts): asked of the lay `patch` alone.
   if (asked.lay === 'patch' && asked.cast) castOver(state);
   stripesOffered(asked.lay === 'patch' && asked.offer === true);
+  // The block's shadow under the wash, a sheet's alone (dev/block-under.ts): asked of the lay `block` with `under`,
+  // and of that lay alone (one view stands on a mark's line at a time: dev/own-mark.ts).
+  if (asked.lay === 'block') shadeUnder(asked.under === true);
+  shadeDeeper(asked.lay === 'block' && asked.deeper === true);
   // The Fox's dust trail by hand (dev/trail-hand.ts): asked of the lay `trail` alone, and not with `word` false.
   trailOver(asked.lay === 'trail' && asked.word !== false ? state : null);
   const v = state.view;
@@ -119,6 +124,8 @@ const packDev = {
   },
   /** How many dust trails the page handed the painter since it began (dev/trail-hand.ts). */
   trailsHanded,
+  /** How many marks the page laid with the block's shadow under the wash since it began (dev/block-under.ts). */
+  shadesTurned,
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,
   /** `n` pictures drawn, each to its end on the card; the draws and the indices of the last one. */
