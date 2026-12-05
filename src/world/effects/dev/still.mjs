@@ -968,6 +968,72 @@ try {
       await w.context.close();
     }
   }
+  // THE RUNNER'S KNIVES ON THEIR LEG AND THE CAMP LOOTER'S STRAY COINS, TWO DRAFTS FOR A SHEET EACH, NOTHING OF THEM IN THE GAME (the lead,
+  // Dec 5, 2026, 2:30 PM and 2:40 PM MT; dev/strays.ts; dev.ts, kegsHere: `legs`, `coins`, `trails`, `gold`). --strays 450 makes the stills
+  // of that tick; --strayspart leg | coins makes one of the two alone. Nothing of the rules' state is written.
+  if (typeof a.strays === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.strays.split(',').map(Number).sort((x, y) => x - y);
+    const by = 'the dev page: stand-ins shown to the scene in a copy of the state (tell lanes of kit card R2, coins of the field); each draft laid by dev/strays.ts on a stand-in item of the scene; nothing of the rules\' state is written';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(() => window.effectsDev.kegsAs('game'));
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const halfW = w.width / got.pxPerL / 2, halfH = w.height / got.pxPerL / 2, tall = w.height > w.width;
+        const at = (fx, fy) => ({ dx: fx * halfW, dy: fy * halfH });
+        const shoot = async (what, opts) => {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.kegsHere(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts]);
+          const file = save(`strays-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        if (a.strayspart !== 'coins') {
+          // THE LEG: the root, the aim into the window's long side; the Fox fled straight away (`straight`) or a radian off it (`turned`)
+          const aim = tall ? Math.PI / 2 : 0;
+          const root = tall ? at(0, -0.15) : at(-0.15, 0);
+          for (const [word, flee] of [['straight', 0], ['turned', -1]]) {
+            for (const share of [0.2, 0.5, 0.8, 1]) {
+              // the lanes alone at this share (their fill is of the tick): what the knives' own pixels are cut against
+              await shoot(`leg-${word}-s${share}-lanes`, { legs: [{ root, aim, flee, share }], kegs: false });
+              for (const look of word === 'straight' ? ['both', 'pieces', 'streak'] : ['both']) await shoot(`leg-${word}-s${share}-${look}`, { legs: [{ root, aim, flee, share, look }] });
+            }
+          }
+        }
+        if (a.strayspart !== 'leg') {
+          // THE COIN'S LIFE: two ids, ten shares each, he ran to the right
+          const shares = [0, 0.1, 0.2, 0.28, 0.37, 0.46, 0.6, 0.72, 0.86, 0.95];
+          const life = [];
+          [7, 8].forEach((id, r) => shares.forEach((share, i) => life.push({ ...(tall ? at(r ? 0.55 : -0.35, -0.8 + 0.17 * i) : at(-0.8 + 0.17 * i, r ? 0.35 : -0.35)), way: 0, share, id })));
+          await shoot('coins-life-none', { coins: life, kegs: false });
+          await shoot('coins-life', { coins: life });
+          // FOUR TRAILS on four ways, the burst just spent (four coins each) and half spent (two)
+          const heads = tall ? [at(0.7, -0.7), at(-0.7, -0.3), at(-0.3, 0.75), at(0.45, 0.2)] : [at(0.75, -0.55), at(-0.75, -0.1), at(-0.2, 0.75), at(0.4, 0.1)];
+          const ways = [0, Math.PI, (3 * Math.PI) / 4, -Math.PI / 2];
+          for (const spent of [1, 0.5]) {
+            const trails = heads.map((h, i) => ({ ...h, way: ways[i], spent, id: 100 * (i + 1) }));
+            await shoot(`coins-trail-${spent}-none`, { trails, kegs: false });
+            await shoot(`coins-trail-${spent}`, { trails });
+          }
+          // A STRAY COIN LYING BESIDE THE RULES' OWN COIN (land 1's pickup, drawn by the scene's own painter)
+          const golds = tall ? [at(-0.5, 0.12), at(0.1, 0.12), at(-0.2, 0.2)] : [at(-0.45, 0.05), at(-0.2, 0.05), at(0.3, 0.05)];
+          const coins = golds.map((g, i) => ({ dx: g.dx + 0.9, dy: g.dy, way: 0, share: 0.6, id: 21 + i }));
+          await shoot('coins-gold-none', { coins, kegs: false });
+          await shoot('coins-gold-alone', { gold: golds });
+          await shoot('coins-gold', { gold: golds, coins });
+        }
+        await w.page.evaluate(() => window.effectsDev.kegsHere(null));
+      }
+      writeFileSync(`${OUT}/strays-${name}.json`, JSON.stringify(facts));
+      await w.page.evaluate(() => window.effectsDev.kegsAs('draft'));
+      await w.context.close();
+    }
+  }
   // THE KEGS OF A REAL FIGHT, THE KEGS' SHEET 2, NOTHING OF THEM IN THE GAME (the lead's ruling of Dec 5, 2026, 8:21 AM MT and his word of
   // 8:25 AM MT: the Powder-Badger is called on land 1's level 5, first fight; dev.ts, watchKegs, kegsRide; dev/kegs.ts, draft 2).
   // --kegsride scan:<to> rides to that tick and writes every ring and rolling keg the page saw of his bag (kegsride-scan-<window>.json);
