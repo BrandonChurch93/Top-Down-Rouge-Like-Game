@@ -446,6 +446,8 @@ describe('Flashing (rule 11)', () => {
         expect(s.flashes.filter((f) => f >= peak.first).length).toBe(count === LEAST ? 0 : Math.ceil(peak.steps / ticksOf(rowS(ROW.lock))));
         expect(worstSecond(s)).toBe(byHand(s.flashes));
         expect(worstSecond(s)).toBeLessThanOrEqual(HANDED.flashesMost);
+        // By the rows as they read today the measure leaves no flash out.
+        expect(s.leftOut).toBe(0);
         // The wheel of rays stands on the peak of the greatest count alone.
         expect(s.rays).toBe(count === MOST);
       }
@@ -456,6 +458,7 @@ describe('Flashing (rule 11)', () => {
         const s = plain(count, { ...ask, flashing: false });
         expect(s.flashes).toEqual([]);
         expect(worstSecond(s)).toBe(0);
+        expect(s.leftOut).toBe(0);
         expect(s.rays).toBe(false);
         // Nothing else of the show moves by it: the moments are the same and only the lights differ.
         expect({ ...s, flashes: [], rays: false }).toEqual({ ...plain(count, ask), flashes: [], rays: false });
@@ -463,7 +466,7 @@ describe('Flashing (rule 11)', () => {
     });
   }
 
-  it('rows that would flash faster than the measure allows: the flash that would be one too many is left out', () => {
+  it('rows that would flash faster than the measure allows: the flash that would be one too many is left out, and the schedule says how many', () => {
     // The test's own rows: a lock one step long, so the locks and the beats fall on steps in a row.
     const fast: ShowData = { ...DATA, lengthS: (cue) => (cue.key === LOCK.key ? stepSeconds() : DATA.lengthS(cue)) };
     expect(MOST).toBeGreaterThan(HANDED.flashesMost);
@@ -475,6 +478,16 @@ describe('Flashing (rule 11)', () => {
       // The first of them stand; each one left out would have made a second hold one too many.
       expect(s.flashes.slice(0, HANDED.flashesMost)).toEqual(all.slice(0, HANDED.flashesMost));
       for (const f of s.flashes) expect(all.includes(f)).toBe(true);
+      // A flash left out is never silent (the lead's word of Dec 5, 2026, 11:29 AM MT): the schedule counts them.
+      expect(s.leftOut).toBe(all.length - s.flashes.length);
+      expect(s.leftOut).toBeGreaterThan(0);
+      // Cut short, it counts those of the steps it still holds.
+      for (const at of [s.flashes[HANDED.flashesMost]!, s.steps - 1]) {
+        const cut = chestShow({ ...PLAIN, places: MOST, ...ask, skipAt: at }, fast);
+        expect(cut.leftOut).toBe(all.filter((f) => f < at).length - cut.flashes.length);
+      }
+      // Where Flashing is not on, no light flashes and none is left out by the measure.
+      expect(chestShow({ ...PLAIN, places: MOST, ...ask, flashing: false }, fast).leftOut).toBe(0);
       for (const out of all.filter((f) => !s.flashes.includes(f))) {
         expect(byHand([...s.flashes.filter((f) => f < out), out])).toBeGreaterThan(HANDED.flashesMost);
       }
@@ -484,7 +497,7 @@ describe('Flashing (rule 11)', () => {
     expect(worstSecond(fewer)).toBe(HANDED.flashesMost - 1);
   });
 
-  it('every schedule there is, with Flashing on: none holds more than the most in any one second', () => {
+  it('every schedule there is, with Flashing on: none holds more than the most in any one second, and none leaves a flash out by today\'s rows', () => {
     let read = 0;
     let worst = 0;
     for (const places of COUNTS) for (const ready of [false, true]) for (const chosen of ['none', 'change', 'notNow'] as const) {
@@ -497,6 +510,9 @@ describe('Flashing (rule 11)', () => {
         for (const s of forms) {
           expect(worstSecond(s)).toBeLessThanOrEqual(HANDED.flashesMost);
           expect(worstSecond(s)).toBe(byHand(s.flashes));
+          // THE NUMBER HELD AT 0 (the lead's word of 11:29 AM MT): a row's length changed later so that the measure
+          // leaves a flash out turns this red, and a person decides, not the code.
+          expect(s.leftOut).toBe(0);
           worst = Math.max(worst, worstSecond(s));
           read += 1;
         }

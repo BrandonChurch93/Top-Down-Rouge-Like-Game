@@ -90,6 +90,8 @@ export interface Show {
   gold: { first: number | null; whole: number | null };
   /** The steps a light flashes on. */
   flashes: number[];
+  /** How many flashes the measure left out of the steps above (rule 11); 0 by the rows as they read today. */
+  leftOut: number;
   /** Whether the wheel of rays stands on the peak. */
   rays: boolean;
   /** A part cut short: the step, what the app sends on it, and the cues still sounding there, which fade. */
@@ -236,7 +238,7 @@ export function chestShow(ask: Ask, data: ShowData): Show {
   const decision = (how: Show['then']['by']): Show['then'] => (ask.ready && ask.chosen === 'none' ? { by: how, shows: 'choice', cues: [READY], arm: null } : summary(how));
   /** The gold where nothing counts: whole wherever it is drawn, and not drawn before a choice (rule 6). */
   const still: Show['gold'] = ask.ready && ask.chosen === 'none' ? { first: null, whole: null } : { first: null, whole: 0 };
-  const none = { moments: [], steps: 0, gold: still, flashes: [], rays: false, cut: null };
+  const none = { moments: [], steps: 0, gold: still, flashes: [], leftOut: 0, rays: false, cut: null };
 
   // Rule 9, Quick Chests: no moving moment, no peak and no reveal; the rules stand at their decision already,
   // so nothing is sent to them. R004 sounds once a chest, on the step of `chestOpened`, beside R005 or R021,
@@ -255,7 +257,7 @@ export function chestShow(ask: Ask, data: ShowData): Show {
   const flashes = lights(ask, data, moments, at);
   // The wheel of rays stands on the peak of the greatest count alone, and turns; it does not flash (rule 11).
   const rays = (m: Moment[]): boolean => ask.flashing && at === data.counts.length - 1 && m.some((x) => x.name === 'peak');
-  const whole: Show = { moments, steps, gold, flashes, rays: rays(moments), cut: null, then: decision(by) };
+  const whole: Show = { moments, steps, gold, flashes, leftOut: 0, rays: rays(moments), cut: null, then: decision(by) };
 
   /** The moving part cut on a step: what stood before it, the gold whole at once, no end of a count cut (rule 8). */
   const cutOn = (step: number, cues: Cue[]): Show => {
@@ -265,6 +267,7 @@ export function chestShow(ask: Ask, data: ShowData): Show {
       steps: step,
       gold: { first: gold.first !== null && gold.first < step ? gold.first : null, whole: gold.whole === null ? null : Math.min(step, gold.whole) },
       flashes: flashes.filter((f) => f < step),
+      leftOut: 0,
       rays: rays(begun),
       cut: { at: step, cues, fades: sounding(moments, step, data) },
       then: decision(by),
