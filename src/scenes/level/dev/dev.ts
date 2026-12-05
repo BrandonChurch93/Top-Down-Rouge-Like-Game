@@ -17,7 +17,7 @@ import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim } from '../view';
 import type { LevelView } from '../view';
 import { install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
-import { MAP_WALL, shotLiftL } from '../kinds';
+import { MAP_GATE, MAP_WALL, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
 import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
 import type { DrawItem } from '../kinds';
@@ -722,6 +722,61 @@ function loadShot(row: string): Record<string, number> {
   return { hazard: shot.id, groundX: sx(at.x), groundY: sy(at.y), drawnY: sy(at.y - shotLiftL()), radiusPx: at.r * px, liftPx: shotLiftL() * px };
 }
 /**
+ * The demo state as a walled field with ONE gate in its upper wall and a gold-carrying body in the gate's
+ * opening, running out (O1082; gate-leaving.ts): `steps` 0, the tick before the escape beat, the body alive
+ * where the rules had it; `steps` n >= 1, the beat as the rules send it (the body out of the list on that
+ * tick; plunderer.ts, escapes) and n - 1 ticks more. It is no ride of the rules: the wall stands a quarter
+ * of the view's height over the middle and the gate a sixth of its width right of it, the page's own shares,
+ * no number of the game; the gate is laid as the field lays one (a capsule whose flat inner face lies on the
+ * bound's line; its width and its depth are the plan's). Gives, in px of the canvas, the line, the gate and
+ * the place the body stood at on the tick before the beat.
+ */
+function loadGateLeaving(row: string, steps: number): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const half = settingNumber('courtyard_size_L') / 2;
+  const depth = settingNumber('camera_wall_overscan_L') / 2;
+  const gateHalf = settingNumber('escape_gate_width_L') / 2 + depth;
+  const run = settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s');
+  const y0 = v.y - v.h * GATE_AT.wallUp;
+  const gx = v.x + v.w * GATE_AT.right;
+  const b = { x0: v.x - half, x1: v.x + half, y0, y1: y0 + half * 2 };
+  state.field.bounds = b;
+  state.field.solids = [{ id: GATE_AT.id, class: MAP_GATE, shape: { kind: 'capsule', x: gx, y: y0 - depth, hx: gateHalf, hy: 0, r: depth } }];
+  const on = (q: { x: number; y: number }): boolean => q.x >= b.x0 && q.x <= b.x1 && q.y >= b.y0 && q.y <= b.y1;
+  const e = state.enemies.find((o) => o.carriesGold && o.form === 'regular')!;
+  state.enemies = state.enemies.filter((o) => o === e || (on(o.pos) && Math.hypot(o.pos.x - gx, o.pos.y - y0) > gateHalf * GATE_AT.clear));
+  state.field.props = state.field.props.filter((q) => on(q.pos));
+  state.field.chests = state.field.chests.filter((q) => on(q.pos));
+  state.field.gems = state.field.gems.filter((q) => on(q.pos));
+  state.field.coins = state.field.coins.filter((q) => on(q.pos));
+  state.field.pickups = state.field.pickups.filter((q) => on(q.pos));
+  state.hazards = state.hazards.filter((h) => !('y' in h.shape) || h.shape.y > y0 + gateHalf * GATE_AT.clear);
+  e.pos = { x: gx, y: y0 + e.radius * GATE_AT.inside };
+  e.prev = { ...e.pos };
+  e.vel = { x: 0, y: -run };
+  state.clock.tick++;
+  scene.tick(state, []);
+  for (let i = 1; i <= steps; i++) {
+    state.clock.tick++;
+    if (i === 1) {
+      state.enemies = state.enemies.filter((o) => o !== e);
+      scene.tick(state, [{ type: 'enemyBeat', tick: state.clock.tick, id: e.id, body: e.body, beat: 'escape' }]);
+    } else scene.tick(state, []);
+  }
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (n: number): number => width / 2 + (n - v.x) * px;
+  const sy = (n: number): number => height / 2 + (n - v.y) * px;
+  return {
+    lineY: sy(y0), gateX: sx(gx), gateHalfPx: gateHalf * px, depthPx: depth * 2 * px, radiusPx: e.radius * px,
+    x: sx(e.pos.x), y: sy(e.pos.y), id: e.id,
+  };
+}
+/** Where the page's gate stands, in shares of the view, and how the body stands in it, in shares of its radius and of the gate's half length: the page's own. */
+const GATE_AT = { wallUp: 1 / 4, right: 1 / 6, inside: 0.25, clear: 1.5, id: -7 } as const;
+
+/**
  * The demo state with a RALLY's ring laid by hand about the demo's named elite, as the elites' Shield-Wall
  * Rally lays it (a hazard with the effect none, a whole circle; game-plan/ENEMIES-elites.md l.43), in its tell
  * or live, and a danger's tell that lies over its edge. `word`: the hazard prints the contract's neutral
@@ -1249,6 +1304,7 @@ const sceneDev = {
   loadBarriers,
   loadShot,
   loadAura,
+  loadGateLeaving,
   enterWorld,
   loadGroundCap,
   /** R88: the dim of the listed looks inside a mark, on (the game's) or off (view.ts, setInMarkDim), and what it did in the last picture. */
