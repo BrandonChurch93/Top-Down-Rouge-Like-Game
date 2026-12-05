@@ -1,0 +1,78 @@
+{
+ "asked": {
+  "files": {
+   "t1_rider.png": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "t1_oneknife.png": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372"
+  },
+  "search": {
+   "reach": 120,
+   "reachNear": 40,
+   "step": 4,
+   "riderFactor": [
+    0.76,
+    0.94,
+    0.03
+   ],
+   "riderShare": 0.4,
+   "boarFactor": [
+    1.18,
+    1.36,
+    0.03
+   ],
+   "headRegion": [
+    0.6,
+    0.5,
+    1.0,
+    0.85
+   ],
+   "trunkShare": 0.5,
+   "chestRegion": [
+    0.05,
+    0.05,
+    0.45,
+    0.6
+   ]
+  },
+  "factorOfRider": [
+   0.86,
+   1.06,
+   0.02
+  ],
+  "riderFactor": 0.85
+ },
+ "factor": 0.816,
+ "eachFactor": [
+  0.833,
+  0.799,
+  0.799,
+  0.833,
+  0.816
+ ],
+ "chest": {
+  "0": [
+   2,
+   2,
+   38.576
+  ],
+  "1": [
+   -4,
+   5,
+   50.186
+  ],
+  "2": [
+   0,
+   -93,
+   45.47
+  ],
+  "3": [
+   6,
+   2,
+   54.286
+  ],
+  "4": [
+   4,
+   4,
+   47.669
+  ]
+ }
+}

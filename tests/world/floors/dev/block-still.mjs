@@ -31,8 +31,10 @@ const LEVEL = 4;
  * many of them a row holds in each window; the way from the knight to a block he stands beside (a unit), and
  * the gap left between his round and the block's.
  */
-const WAY = { rideTicks: 40, standTicks: 80, stillTicks: 600, oneAt: { x: 2.0, y: 0.15 }, rowStepL: 1.75, rowUnderL: 2.0, rowsApartL: 1.7, perRow: { wide: 6, phoneUpright: 3 }, beside: { x: 0.8, y: 0.6 }, gapL: 0.05, besideStepL: 1.9 };
-const PIECES = ['block_whole', 'block_cracked', 'block_broken', 'heap_chunks', 'heap_stones', 'heap_grit'];
+const WAY = { rideTicks: 40, standTicks: 80, stillTicks: 600, oneAt: { x: 2.0, y: 0.15 }, rowStepL: 1.75, rowUnderL: 2.0, rowsApartL: 1.7, perRow: { wide: 5, phoneUpright: 3 }, beside: { x: 0.8, y: 0.6 }, gapL: 0.05, besideStepL: 1.9 };
+const PIECES = ['block_whole', 'block_cracked', 'heap_chunks', 'heap_stones', 'heap_grit'];
+/** ONCE, the block inside a fight's marks (stand-ins of the page): how long the lane that ends at it is, how far under it the ring band's middle lies, the ticks of the tell before and after the still. */
+const MARKS = { laneL: 7, ringFromL: 3.2, tellTicks: 30 };
 
 function pack(extra) {
   const r = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), ...extra], { cwd: ROOT, encoding: 'utf8' });
@@ -89,21 +91,24 @@ try {
     const near = await page.evaluate(() => window.blockDev.solidsNear(14));
     console.log(`block still: ${name}: ${started.level}, seed ${seed}, kept alive ${started.keptAlive}; the knight stands at ${rider.x.toFixed(2)}, ${rider.y.toFixed(2)} at ${rider.clockS.toFixed(2)} s (tick ${rider.tick}), waited ${waited}; a painter for (solid, barrier) before the page's: ${door.before}; the block's radius ${door.blockR}; the level's solids within 14 L: ${near.length}`);
     const more = { window: name, width, height, seed, level: started.level, keptAlive: started.keptAlive, rider, door, waitedTicks: waited, solidsNear: near };
-    const still = async (state, lay, shadow = true) => {
-      const laid = await page.evaluate(([l, sh]) => window.blockDev.blocks(l, sh), [lay, shadow]);
+    const still = async (state, lay, shadow = true, marks = undefined) => {
+      const laid = await page.evaluate(([l, sh, m]) => window.blockDev.blocks(l, sh, m ?? undefined), [lay, shadow, marks ?? null]);
       const view = await page.evaluate(() => window.blockDev.viewNow());
       const url = await page.evaluate(() => window.blockDev.png(1));
       const counts = await page.evaluate(() => window.blockDev.show(1));
       const file = `${OUT}/${name}-${state}.png`;
       writeFileSync(at(file), pngBytes(url));
-      facts.push({ file, state, view, counts, lay, shadow, laid, ...more });
+      facts.push({ file, state, view, counts, lay, shadow, laid, ...(marks ? { marks } : {}), ...more });
       console.log(`block still: ${name}-${state}  items ${counts.items}, block pictures ${counts.blockPictures}, stand-ins ${counts.standIns.length}, px/L ${view.pxPerL.toFixed(3)}`);
     };
     const one = { x: rider.x + WAY.oneAt.x, y: rider.y + WAY.oneAt.y };
     await still('bare', []);
     for (const piece of PIECES) await still(piece, [{ ...one, show: piece }]);
     await still('block_whole-noshadow', [{ ...one, show: 'block_whole' }], false);
-    // The six pieces in rows under the knight.
+    // ONCE inside a fight's marks: a lane that ends at the block (so it wears its crack) and a ring band over it; and the marks alone.
+    await still('marks-bare', [], true, { at: one, ...MARKS });
+    await still('marks-block', [{ ...one, show: 'block_cracked' }], true, { at: one, ...MARKS });
+    // The pieces in rows under the knight.
     const per = WAY.perRow[name] ?? 3;
     const row = PIECES.map((show, i) => ({ x: rider.x + ((i % per) - (per - 1) / 2) * WAY.rowStepL, y: rider.y + WAY.rowUnderL + Math.floor(i / per) * WAY.rowsApartL, show }));
     await still('row', row);
@@ -120,7 +125,7 @@ try {
     await context.close();
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/block-still.mjs ${process.argv.slice(2).join(' ')}`, tree, browser: version, drawing, alpha: 1, seed, level: LEVEL, way: WAY, pieces: PIECES, facts }, null, 1));
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/block-still.mjs ${process.argv.slice(2).join(' ')}`, tree, browser: version, drawing, alpha: 1, seed, level: LEVEL, way: WAY, marks: MARKS, pieces: PIECES, facts }, null, 1));
   console.log(`block still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
   failed = true;
