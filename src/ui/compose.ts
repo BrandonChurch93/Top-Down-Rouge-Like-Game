@@ -420,6 +420,34 @@ function faceOf(part: string, role: string | undefined, state: string | undefine
   return FACE.dark;
 }
 
+/** How a carried layout names a picture that stands in for a piece the kit did not hold when it was composed: its file's name begins so. */
+const STAND_IN_PICTURE = 'standin_';
+
+/**
+ * The part of the kit a layout's picture stands in for, or undefined. The carried layouts are byte copies of the
+ * planning's (src/ui/layouts/MANIFEST.json) and name, where the kit had no piece, a picture of the composing's
+ * own cache: `standin_<name>` with the note "STAND-IN: standin_<name> ... until the kit has ..." (the chest seen
+ * from the front, closed and open, on the chest's screens and the lesson's captions). No such file is in the
+ * site. Once the kit's register holds a part of that name, with dots for its underscores (`cut`; the kit's tool
+ * offers it by the same note, pipeline/art/ui_kit.mjs OFFERED), the element is that part: the painter lays the
+ * piece whole and centred in the layout's own box (src/ui/kit-register.ts `lay`: "as large as the box holds"),
+ * so NO BOX GROWS. Where the kit has not cut it nothing changes: the picture names no item and is not drawn.
+ * PICK (research/round7/compose/layouts/chest/chest_lands_computer.json l.1124 to l.1134, the element "chest,
+ * closed", which the plan settles as a picture and a note, not as a part; the lead's order of Dec 5, 2026, 5:21
+ * AM MT, with the screens' builder's and the kit's builder's yes of 5:40 and 5:41 AM MT): the reading easiest to
+ * undo, since no layout is edited. To undo: drop this function and the two places that read it; or, when the
+ * planning's layouts name the part themselves (`"part"`), this reads nothing and may go.
+ */
+export function standInPart(picture: string | undefined, cut: ComposeOptions['cut']): string | undefined {
+  if (picture === undefined || cut === undefined) return undefined;
+  const file = picture.slice(picture.lastIndexOf('/') + 1);
+  const dot = file.lastIndexOf('.');
+  const stem = dot < 0 ? file : file.slice(0, dot);
+  if (!stem.startsWith(STAND_IN_PICTURE)) return undefined;
+  const part = stem.slice(STAND_IN_PICTURE.length).replaceAll('_', '.');
+  return part.length > 0 && cut(part) ? part : undefined;
+}
+
 /** How light a colour is, 0 to 1 (the luma of ITU-R BT.601: the mathematics of a picture, not a number of the game). */
 function luma(p: Paint): number {
   const r = (p.color >> HEX) & BYTE;
@@ -911,7 +939,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       // The treatment that ink is the colour of, by its name: the dead label's own, or the one a dead control hands its label.
       const inkOf = off ? deadLabel(state) : labelled ? above.label : null;
       // A stepper that names no part is the stepper's plate (STEPPER_PLATE).
-      const named = el.part ?? (el.role === 'stepper' ? STEPPER_PLATE : undefined);
+      // A picture that stands in for a piece the kit has cut is that piece (`standInPart`).
+      const stoodIn = el.part === undefined ? standInPart(el.picture, options.cut) : undefined;
+      const named = el.part ?? stoodIn ?? (el.role === 'stepper' ? STEPPER_PLATE : undefined);
       const part = isOff(el) && named !== undefined ? DEAD_PLATE[named] ?? named : named;
       // A plate painted dead is whole; any other part in a dead state is dim (the STAND-IN of the state's grey).
       // Where the kit has the part's picture the painter lays the state's own look on it (src/ui/paint.ts, THE
@@ -926,7 +956,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       let art: Art | null = null;
       const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
       own = piece;
-      if (part !== undefined) {
+      if (stoodIn !== undefined) {
+        // The piece alone, with no stand-in face and no rim under it: a clear face holds its place until the kit
+        // holds the picture (as an item's picture at a file's top level does, below), so nothing is drawn there
+        // meanwhile, as nothing was before.
+        fill = { ...FACE.dark, alpha: 0 };
+      } else if (part !== undefined) {
         fill = faceOf(part, el.role, state);
         plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !part.startsWith('bar') && !part.startsWith('pips'));
         stroke ??= FACE.rim;
