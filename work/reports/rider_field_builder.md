@@ -2,6 +2,28 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 7:49 AM MT: B DOOR 1, the whole run on 716c2563 (a report-only commit over the measured sha)
+
+MEASURED, whole run ALONE in a second clone (dk-run, detached at
+716c2563d611975183de7f09d35d822c69afdcb9 = 010f904c with main 5c604899, T46, + the one commit B DOOR 1;
+nothing beside it on the machine but file reads; `nice -n 15 npm test`, then `npm run build`), 6:44:40 to
+7:49:09 AM MT:
+- `npm test`: exit 0. Test Files 1,234 passed (1,234); Tests 20,360 passed, 0 failed, 8 expected fail,
+  80 skipped, 17 todo (20,465); 3,841.92 s. tsc --noEmit exit 0 (inside npm test); the plan-values check passed.
+- `npm run build`: exit 0.
+- tests/world/kit/ui_kit.icon.test.ts did not red. Free disk after it: 1.9 GB of 25 (dist removed).
+Against main's own whole run (1,231 files; 20,344 passed; 6 expected fail; 79 skipped): +3 files, +16 passed,
++2 expected fail, +1 skipped, which is B PEN 1 (one file) and B DOOR 1 (two files: 7 passed, 2 expected fail)
+together; STATED, by subtraction, not by a run of each alone.
+This commit moves this report alone: no src, no test, no data since the measured sha.
+
+TOLD by the enemies' builder at 6:49 and 7:07 AM MT (not built; for T48): with "heavy pushes light" in the
+crowd's walk (its sha 7d691d11 on agent/enemies-pack) tests/sim/rider/ridge-ride.test.ts reds 2 of 2 at l.234
+(`ended` null: a Sandstone Golem comes to stand on the knight's very place). STATED (read, not run): a Heavy
+is no solid to the reader (stand.ts, 'heavy'); the likely cause is the PICK of way-out.ts strideAt (a Heavy
+his circle overlaps slows the probe whichever way it rides; his own step, index.ts throughBodies, slows him
+only riding into it and not at all from its very centre). To be measured on that sha now the machine is free.
+
 ## Dec 5, 2026, 6:43 AM MT: B DOOR 1, O447's last limit measured (a narrow door; tests only, the probe not changed; for T48)
 
 Branch `agent/rider-field-door`, cut from `agent/rider-field-pen` 010f904c360de2d5d2391f5d07eb6fcc691492be
