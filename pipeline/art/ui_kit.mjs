@@ -111,6 +111,40 @@ export const STOOD_FOR = {
   'PLACEHOLDER Defeat background: the knight here': 'art.defeat.knight',
 };
 /**
+ * KIT 29, PARTS DRAWN FOR AN ELEMENT'S ROLE (the lead's question of Dec 4, 2026, 11:03 PM MT, (B): the probe of
+ * T44 found that Settings, Sound draws a name and a value and no slider, track or switch). A carried layout asks
+ * a slider and a toggle by `role` alone, with no `part` (settings/group_sound_computer.json: `"role": "slider",
+ * "value": 1`; `"role": "toggle", "on": true`), and the record's composer draws each from parts by its own rule
+ * (research/round7/compose/compose.py l.1307 to l.1319): the toggle is `toggle.track` in its state on or off, by
+ * whether the element's `on` is true, with `knob.round` on it; the slider is `slider.track` where the record's
+ * parts hold it as a plate (they do: research/round7/compose/parts/parts.json), the gold fill by code
+ * (`bar.fill.gold`) and `knob.round`. research/round7/compose/look/settings/RULES.md l.193 to l.194 says the
+ * same: "The on switch and its knob | `toggle.track.on`, `knob.round`", "The slider's track | `slider.track`".
+ * So an element of such a role that names no part asks the role's part, on every screen: a row of states in
+ * EVERY state `states` names, whichever a carried moment shows, because a press turns it. `field` is the
+ * element's field the composer reads the state from, `states` what it reads for the field true and not true.
+ * The knob is BUILT's (below); the stepper names its parts there too.
+ *
+ * KIT 30, THE SLIDER'S TRACK IS THE GROOVE, A MARKED DEPARTURE FROM THE RECORD. The record's `slider.track` is a
+ * bright gold plate, and the gold fill laid on it does not read (the second screens helper's sheet of both
+ * tracks). The lead ruled on that sheet, Dec 4, 2026, 11:48 PM MT: "RULED: B, bar.groove.track, with the fill laid
+ * in the groove's well as the bars' fills are (compose's own well) ... The switch stays as it is. ... This departs
+ * from the record (compose.py l.1307 to l.1319), so it goes to Brandon once ... his word replaces it." So the
+ * role asks `bar.groove.track`, which is held as Settings is held (over a ride too) with its well's picture; and
+ * `slider.track`, asked by nothing now, is no row of the register and no file of the pack. Its redrawn picture
+ * and its row of the record (kit.json) stay, so that Brandon's word can put it back by one word here.
+ */
+export const ROLED = {
+  slider: { part: 'bar.groove.track', by: 'a marked departure from the record (research/round7/compose/compose.py l.1312 to l.1319; research/round7/compose/look/settings/RULES.md l.194, which name slider.track): the lead\'s ruling of Dec 4, 2026, 11:48 PM MT, "B, bar.groove.track, with the fill laid in the groove\'s well as the bars\' fills are"; it goes to Brandon once and his word replaces it' },
+  toggle: { part: 'toggle.track', field: 'on', states: { true: 'on', false: 'off' }, by: 'research/round7/compose/compose.py l.1307 to l.1311; research/round7/compose/look/settings/RULES.md l.193' },
+};
+/** The role's part an element asks by its role alone (ROLED), with the states it is asked in; null where it asks none so. */
+export function roledOf(e) {
+  if (e.part !== undefined || typeof e.role !== 'string' || !Object.hasOwn(ROLED, e.role)) return null;
+  const r = ROLED[e.role];
+  return { part: r.part, states: r.states ? Object.values(r.states) : [undefined] };
+}
+/**
  * Names taken ahead of the carried layouts that will name them (KIT 21): a picture the screens' agent holds a
  * moment back for until a kit holds it, so the layout cannot come first. Each name with the layout of the
  * planning record that names it as an icon; the take reads that layout from git and stops where it does not
@@ -537,6 +571,8 @@ export function asksOf(root = ROOT) {
     if (!a.screens.includes(screen)) a.screens.push(screen);
     asks.set(name, a);
   };
+  /** An element that asks a part by its role alone (ROLED): the role's part, in every state named for it. */
+  const roled = (e, screen) => { const r = roledOf(e); if (r) for (const state of r.states) add(r.part, 'part', state, screen); };
   /** The screens whose layouts hold the stand-in of an offered name (OFFERED): read from the notes. */
   const waits = new Map(Object.keys(OFFERED).map((name) => [name, []]));
   const standIn = (e, screen) => {
@@ -550,6 +586,7 @@ export function asksOf(root = ROOT) {
         standIn(e, screen);
         if (typeof e.part === 'string') add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
         else if (typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name)) add(STOOD_FOR[e.name], 'part', undefined, screen);
+        roled(e, screen);
         if (typeof e.icon === 'string') icon(e, screen);
         for (const c of e.children ?? []) walk(c);
       };
@@ -580,6 +617,7 @@ export function asksOf(root = ROOT) {
     for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
       const walk = (e) => {
         standIn(e, screen);
+        roled(e, screen);
         if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
         else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
         else if (typeof e.part === 'string' && held.has(e.part)) asks.get(e.part).bare = true;
@@ -840,7 +878,9 @@ export function holdsOf(root, parts) {
         // A placeholder that stands for a part (STOOD_FOR) holds that part's picture where it stands, as the part will.
         const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name) ? STOOD_FOR[e.name] : e.part;
         // An icon named by a path into the record's part pictures holds that part's picture (iconName), as asksOf reads it.
-        for (const [name, state] of [[stood, e.state], [typeof e.icon === 'string' ? iconName(e.icon, ids) : undefined, undefined]]) {
+        // An element that asks a part by its role alone (ROLED) holds the role's part's pictures, every state's.
+        const byRole = roledOf(e);
+        for (const [name, state] of [[stood, e.state], [typeof e.icon === 'string' ? iconName(e.icon, ids) : undefined, undefined], ...(byRole ? byRole.states.map((st) => [byRole.part, st]) : [])]) {
           if (typeof name !== 'string' || !parts[name]) continue;
           const to = typeof state === 'string' ? parts[name].states?.[state] : undefined;
           const row = to && parts[to] ? parts[to] : parts[name];
