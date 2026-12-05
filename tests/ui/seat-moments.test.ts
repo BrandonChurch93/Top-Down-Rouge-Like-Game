@@ -196,7 +196,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     const of = seatOf(register)!;
     const RULE = `${of.part}:rule`;
     const faults: string[] = [];
-    const count = { files: 0, plates: 0, lines: 0, moved: 0, smaller: 0, smallerToday: 0, under: 0 };
+    const count = { files: 0, plates: 0, lines: 0, moved: 0, smaller: 0, smallerToday: 0, under: 0, led: 0, parted: 0 };
     const windows = new Set<string>();
     const smaller: string[] = [];
     let least = 1;
@@ -265,6 +265,17 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
           if (line === undefined) { faults.push(`${who}: the line "${other.text}" is not drawn`); return; }
           if (line.x < laid.from - WHOLE_PX) faults.push(`${who}: the line "${other.text}" starts at ${line.x}, on the socket or the rule (${laid.from})`);
           if (line.x + line.width > right(on) + WHOLE_PX) faults.push(`${who}: the line "${other.text}" ends outside its plate`);
+          // The line goes with its word: the two stand over one another as the layout lays them (each is placed on a whole px).
+          // The one of the two that is moved less went as far as its own room lets it, or it is a fault.
+          const apartToday = other.rect.x + other.rect.width / 2 - (item.rect.x + item.rect.width / 2);
+          const apart = line.x + line.width / 2 - (box.x + box.width / 2);
+          const lineOwn = other.rect.x + (other.rect.width - line.width) / 2;
+          if (Math.abs(box.x - own) > WHOLE_PX || Math.abs(line.x - lineOwn) > WHOLE_PX) count.led += 1;
+          if (Math.abs(apart - apartToday) > WHOLE_PX + FINE) {
+            const [less, room] = line.x - lineOwn < box.x - own ? [{ x: line.x, width: line.width }, other.rect] : [box, item.rect];
+            if (Math.abs(less.x + less.width - right(room)) <= WHOLE_PX) count.parted += 1;
+            else faults.push(`${who}: the line "${other.text}" stands ${apart.toFixed(1)} px from its word's middle, ${apartToday.toFixed(1)} as laid, and the one moved less has room left`);
+          }
         });
         // Nothing else of the plate (a picture, a badge, a mark drawn between the plate and its word) lies under the socket or the rule.
         items.forEach((other, i) => {
@@ -274,7 +285,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
       }
       painter.destroy();
     }
-    console.log(`the seat (${whose}): ${walked.length} files of ${[...windows].sort().join(', ')}; ${count.plates} buttons seated in ${count.files} files, ${count.lines} lines under a word; ${count.moved} words moved from their own middle, ${count.smaller} words made smaller by the seat (the least to ${least.toFixed(3)} of its size today), ${count.smallerToday} already made smaller today; ${faults.length} faults`);
+    console.log(`the seat (${whose}): ${walked.length} files of ${[...windows].sort().join(', ')}; ${count.plates} buttons seated in ${count.files} files, ${count.lines} lines under a word, ${count.led} of them moved with their word by the rule, ${count.parted} of those parted from it at their own room's end; ${count.moved} words moved from their own middle, ${count.smaller} words made smaller by the seat (the least to ${least.toFixed(3)} of its size today), ${count.smallerToday} already made smaller today; ${faults.length} faults`);
     for (const line of smaller) console.log(`the seat: SMALLER ${line}`);
     for (const line of faults.slice(0, 40)) console.log(`the seat: FAULT ${line}`);
     expect(windows.size).toBe(4);

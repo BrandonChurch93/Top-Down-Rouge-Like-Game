@@ -23,7 +23,7 @@ import { groupOf, iconWidth, wordsRoom, type IconRoom } from '../../src/ui/besid
 import type { Beside, Item } from '../../src/ui/compose';
 import { addressOf, readRegister, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
-import { HAIR_PX, iconIn, seatIn, seatOf, wordFrom } from '../../src/ui/seat';
+import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom } from '../../src/ui/seat';
 import type { Rect } from '../../src/ui/window-rule';
 
 const PLATE = 'made.plate';
@@ -174,6 +174,38 @@ describe('the seat: where it, its rule and the word stand on a plate', () => {
     // Wider than the room after the rule: it starts where it may and hangs out at its far end, never over the rule.
     near(wordFrom(room, from, 500, 'center'), from);
     near(wordFrom(room, from, 500, 'right'), from);
+  });
+
+  it('the line under a word goes with its word: moved as far as the word was (`lead`), so the two stand over one another as the layout lays them', () => {
+    const room: Rect = { x: 100, y: 100, width: 600, height: 30 };
+    const from = 220;
+    // Clear of the rule on its own room (it starts at 300); its word was pushed 40 to the right: so is the line.
+    near(lineFrom(room, from, 200, 'center', 40), 340);
+    near(lineFrom(room, from, 200, 'left', 150), 250);
+    near(lineFrom(room, from, 200, 'right', 0), 500);
+  });
+
+  it('a line whose word was not moved is laid as a word is, by every align', () => {
+    const room: Rect = { x: 100, y: 100, width: 600, height: 30 };
+    for (const align of ['left', 'center', 'right'] as const) for (const width of [100, 200, 420, 500]) for (const from of [90, 220]) near(lineFrom(room, from, width, align, 0), wordFrom(room, from, width, align), `${align} ${width} ${from}`);
+  });
+
+  it('a line goes with its word no further than its own room lets it: it ends at its room\'s end, never outside', () => {
+    const room: Rect = { x: 100, y: 100, width: 600, height: 30 };
+    const from = 220;
+    // Moved 300 it would end at 800, past its room's end at 700: it ends there.
+    near(lineFrom(room, from, 200, 'center', 300), 500);
+    near(lineFrom(room, from, 200, 'left', 1000), 500);
+    near(lineFrom(room, from, 200, 'right', 1), 500);
+  });
+
+  it('a line that, moved with its word, would still stand on the rule, or is wider than the room after it, is laid as a word is', () => {
+    const room: Rect = { x: 100, y: 100, width: 600, height: 30 };
+    const from = 220;
+    // Moved 40 it would start at 140, before the rule's end.
+    near(lineFrom(room, from, 200, 'left', 40), wordFrom(room, from, 200, 'left'));
+    // 500 wide in a room of 480 after the rule: it starts where it may and hangs out at its far end.
+    for (const align of ['left', 'center', 'right'] as const) near(lineFrom(room, from, 500, align, 60), from, align);
   });
 });
 
@@ -421,6 +453,26 @@ describe('the seat: what the painter draws', () => {
     expect(text.x).toBe(Math.round(below.x + (below.width - SIZE.width) / 2));
     expect(text.y).toBe(Math.round(below.y + (below.height - SIZE.height) / 2));
     painter.destroy();
+  });
+
+  it('the line under a word that the rule pushed goes with it: moved as far as its word, wherever it stands in the list', () => {
+    // The word's own room is the plate's left part: centred there it would start before the rule's end, and it is pushed right. The line's room is the whole plate: it is clear of the rule where it lies.
+    const left: Rect = { ...upper, width: 260 };
+    const { from } = seated();
+    const own = left.x + (left.width - SIZE.width) / 2;
+    const lead = wordFrom(left, from, SIZE.width, 'center') - own;
+    expect(own).toBeLessThan(from);
+    expect(lead).toBeGreaterThan(1);
+    for (const first of [true, false]) {
+      const pair = [word(beside(), { rect: left }), lower(below)];
+      const painter = shown(MADE, [plate(), ...(first ? pair : pair.reverse())]);
+      const text = kids(painter).find((kid) => kid.label === UNDER)!;
+      expect(text.x, String(first)).toBe(Math.round(below.x + (below.width - SIZE.width) / 2 + lead));
+      expect(text.x, String(first)).toBe(Math.round(lineFrom(below, from, SIZE.width, 'center', lead)));
+      // The word itself is drawn once, where the rule pushed it.
+      expect(kids(painter).filter((kid) => kid.label === TEXT).map((kid) => kid.x), String(first)).toEqual([Math.round(own + lead)]);
+      painter.destroy();
+    }
   });
 
   it('the line under the word that would stand on the socket or the rule lies after the rule, by every align, wherever it stands in the list', () => {
