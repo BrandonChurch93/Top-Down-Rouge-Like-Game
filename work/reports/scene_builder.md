@@ -107,8 +107,12 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 - THE ENEMY'S TURN by the plan's line (`enemy_mirror_deadzone_share`, `enemy_mirror_hold_s`; the side locked
   through a wind-up and its strike, a PICK at bodies.ts l.116). MEASURED on the stored ride: turns 26,921
   before, 29,186 after; turns inside a wind-up or a strike 112 before, 0 after. THE QUESTION HELD, with my
-  pick: should the lock hold through the recovery too? MY PICK: YES; NOT built (the plan's line names the
-  wind-up and the strike). The data's `enemy_turn_hold_s` is read by no line of the scene after this lands.
+  pick (MENDED at 3:27 AM: this line and my 3:13 AM mail first misnamed it as "the lock through the recovery
+  too", which was never asked and which the plan's line forbids: "then allow it in recovery or movement"):
+  18 wind-ups of the measured ride begin with the body turned against its aim; on a wind-up's FIRST step,
+  shall the side be taken from the aim (`act.dir`) where it leans past the dead share, the hold not waited
+  for, and locked from there? MY PICK: YES; NOT built in this sha (the ruling of Dec 4, 11:03 PM gives the
+  first step to the ordinary rule); built in the T47 sha on my pick unless the lead says no. The data's `enemy_turn_hold_s` is read by no line of the scene after this lands.
 - THE BOX'S ENDS (O1347; laid-box.ts `GrownBoxes`, two PICKs): a mark's maker is answered the box about every
   picture laid for it since its mark first stood. Words of the view: `LevelView.laidBox(id)`,
   `LevelView.markLine`. `MARK_LINE_LISTED` stays false (kinds.ts l.240): the marks' painter says at 2:27 AM
