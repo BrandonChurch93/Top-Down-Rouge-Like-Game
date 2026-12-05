@@ -803,8 +803,10 @@ export interface RingLine { rect: Rect; radius: number; width: number }
 export function ringLines(focus: Rect, width: number): { gold: RingLine; dark: RingLine & { color: number } } {
   const grown = (by: number): Rect => ({ x: focus.x - by, y: focus.y - by, width: focus.width + by * 2, height: focus.height + by * 2 });
   const gold: RingLine = { rect: grown(width), radius: width * 2, width };
-  // RED: named, nothing built.
-  return { gold, dark: { rect: gold.rect, radius: gold.radius, width: 0, color: 0 } };
+  const line = (width * styles.focus_ring.dark_w) / styles.focus_ring.gold_w;
+  // The dark line's middle: past the gold's outer half and its own inner half.
+  const past = width / 2 + line / 2;
+  return { gold, dark: { rect: grown(width + past), radius: gold.radius + past, width: line, color: parsePaint(styles.focus_ring.dark)!.color } };
 }
 
 export class ScreenPainter {
