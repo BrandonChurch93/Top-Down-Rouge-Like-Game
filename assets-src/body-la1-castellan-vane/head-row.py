@@ -16,6 +16,15 @@ The outlines of the heads to take off (OLD: the head with its beard, and the mid
 on a grid of the key's pixels; they are PICKS and only say what is cut away. The walk's outlines are rest-row.py's.
 `at` is a PICK: the third take of the rest laid the walk's head at 0.90 and the tool painted it to 1.04 of the
 walk's middle, near the bound's upper edge; these rows lay it a little smaller still.
+
+PHASE II (the lead's word of Dec 5, 2026, 1:04 PM MT: `then Phase IIs three on one row and one sheet, its bound its
+OWN walks middle 21.7 (20.6 to 22.8) since it wears the open helm`). Its row holds Phase II's walk key and the three
+keys; the row's factor is smaller (ROW_F) because the banner held high is taller than the row at rest-row.py's F.
+The lunge's first tell key held a head too LARGE and bowed like the walk's: the walk's helmed head is laid on, as in
+Phase III. The banner's two keys held heads too SMALL, one looking ahead and one thrown back in a shout: laying the
+walk's bowed, shut-mouthed head on those would lose the look and the shout, so a figure named `own` is the key with
+ITS OWN head cut out by its outline (OLD), made larger by code about a point at the neck (`foot`) and laid back over
+the smaller one. That is my PICK of a road inside the lead's word, said in the hand-in.
 """
 import hashlib, importlib.util, io, json, os, subprocess, sys
 from PIL import Image, ImageChops
@@ -38,19 +47,52 @@ OLD = {
                         # take painted the head out to that ring (original/t1_p3recopenhead.png, thrown)
                         'outline': [(969, 594), (961, 576), (961, 554), (968, 535), (982, 523), (1002, 516), (1022, 517), (1038, 526), (1050, 539), (1057, 555), (1061, 570),
                                     (1059, 582), (1062, 596), (1063, 611), (1056, 624), (1040, 626), (1028, 618), (1016, 608), (1004, 602), (990, 598), (980, 596)]},
+    # Phase II, the open helm with its tuft
+    'p2-v2-tell-1': {'blob': '7aa2c3f399a9beefb4ccf8a0f780e73e067dfcc7', 'ear': (1026, 539),
+                     'outline': [(998, 563), (995, 535), (1000, 510), (996, 499), (978, 491), (978, 456), (990, 436), (1035, 442), (1052, 460), (1064, 478), (1076, 494),
+                                 (1086, 512), (1092, 528), (1098, 542), (1094, 552), (1097, 566), (1093, 582), (1088, 596), (1076, 607), (1058, 609), (1044, 602),
+                                 (1032, 589), (1022, 580), (1010, 571)]},
+    'p2-v6-tell-2': {'blob': '67c1c2f134b7cfde85e46d3fd43a90ae3eddc532', 'foot': (975, 606),
+                     'outline': [(938, 598), (930, 582), (919, 566), (921, 546), (930, 531), (948, 526), (962, 528), (975, 530), (990, 538), (1003, 551), (1009, 566),
+                                 (1011, 580), (1009, 594), (1003, 606), (990, 614), (976, 612), (962, 608), (950, 604)]},
+    'p2-v6-strike-1': {'blob': '7212d59eb278e77a71545fe0ac8abee16fd5829d', 'foot': (965, 578),
+                       'outline': [(908, 572), (900, 560), (903, 538), (912, 522), (930, 514), (940, 504), (956, 496), (975, 494), (994, 498), (1004, 508), (1009, 522),
+                                   (1010, 540), (1013, 558), (1011, 572), (1002, 584), (988, 590), (972, 588), (956, 582), (940, 582), (922, 580)]},
 }
-ROWS = {        # PICK: `at`, the laid head's size over the walk's
+# PICKS, read by eye on the same grid: Phase II's walk heads (the helm, its tuft, the face and the beard) and the middle of the helm's ear ring
+HEADS = dict(RR.HEADS, **{
+    'p2-move-1': {'ear': (1085, 633), 'outline': [(1063, 652), (1061, 626), (1066, 605), (1073, 597), (1057, 590), (1060, 570), (1078, 559), (1099, 562), (1110, 573),
+                                                  (1122, 588), (1130, 604), (1138, 622), (1147, 640), (1143, 648), (1146, 658), (1141, 670), (1137, 682), (1130, 694),
+                                                  (1118, 700), (1108, 694), (1098, 684), (1092, 676), (1080, 666), (1068, 658)]},
+    'p2-move-2': {'ear': (1054, 622), 'outline': [(1033, 644), (1030, 620), (1034, 600), (1041, 589), (1027, 580), (1030, 561), (1046, 551), (1067, 553), (1078, 565),
+                                                  (1090, 578), (1098, 592), (1106, 608), (1112, 622), (1116, 630), (1111, 638), (1113, 648), (1109, 662), (1105, 674),
+                                                  (1099, 686), (1088, 693), (1074, 686), (1066, 676), (1058, 666), (1046, 658), (1038, 650)]},
+})
+ROW_F = {'p2-heads': 0.68, 'p2-strike-2nd': 0.68}                              # PICK: the keys' factor on a row that rest-row.py's F does not fit
+# the old head is taken off WHOLE, also under the laid one: a helm's outline is looser than hair's, and the old helm showed through inside it
+WHOLE_OFF = {'p2-heads', 'p2-tell-2nd'}
+ROW_LIKE = {'p2-heads': 'passed-in/p2-four.json', 'p2-tell-2nd': 'passed-in/p2-four.json', 'p2-strike-2nd': 'passed-in/p2-four.json'}       # Phase II's row of rows.py: the approved picture and his box in it
+ROWS = {        # PICK: `at`, the laid head's size over the walk's; of an `own` head, its size over what it was
     'p3-thrust-tell': [('key', 'p3-move-1'), ('laid', 'p3-v2-tell-1', 'p3-move-1', 0.87), ('laid', 'p3-v2-tell-2', 'p3-move-2', 0.87), ('key', 'p3-v2-tell-3')],
     # the thrust's open recovery, asked twice in one take (the head of each walk key laid on), as the rest's third row did: the better of the two is the key
     'p3-thrust-recopen': [('key', 'p3-move-1'), ('laid', 'p3-v2-recopen-1', 'p3-move-1', 0.87), ('laid', 'p3-v2-recopen-1', 'p3-move-2', 0.87), ('key', 'p3-move-2')],
     'p3-thrust-recopen-2': [('key', 'p3-move-1'), ('laid', 'p3-v2-recopen-1', 'p3-move-1', 0.87), ('laid', 'p3-v2-recopen-1', 'p3-move-2', 0.87), ('key', 'p3-move-2')],
     # the second take came a hair over the bound from 0.87 (the tool broadens a laid head by a share that changes from take to take): two smaller sizes in one row
     'p3-thrust-recopen-3': [('key', 'p3-move-1'), ('laid', 'p3-v2-recopen-1', 'p3-move-1', 0.83), ('laid', 'p3-v2-recopen-1', 'p3-move-2', 0.80), ('key', 'p3-move-2')],
+    # Phase II's three: the walk's head laid on the lunge's first tell key; the banner's two keys with their own heads made larger (0.97 of the walk's middle
+    # by the boxes of heads.json: 17.6 px and 19.1 px of the game against 21.7)
+    'p2-heads': [('key', 'p2-move-1'), ('laid', 'p2-v2-tell-1', 'p2-move-1', 0.85), ('own', 'p2-v6-tell-2', 1.19), ('own', 'p2-v6-strike-1', 1.10)],
+    # the first take KEPT the size of each laid head (with the old head taken off whole there is no ring to paint out to), so the lunge's tell came 0.85 of the
+    # walk's: it is asked again alone, twice in one take, the walk's head laid on at the walk's own size and a hair under
+    'p2-tell-2nd': [('key', 'p2-move-1'), ('laid', 'p2-v2-tell-1', 'p2-move-1', 1.0), ('laid', 'p2-v2-tell-1', 'p2-move-2', 0.97), ('key', 'p2-move-2')],
+    # the banner's strike came from the first take at the bound's lower edge (its own head made 1.10 times larger and kept so: 20.8 px by the old box carried,
+    # under 20.6 by my eye on the new key): asked again alone, twice in one take, its own head made larger toward the walk's middle
+    'p2-strike-2nd': [('key', 'p2-move-1'), ('own', 'p2-v6-strike-1', 1.15), ('own', 'p2-v6-strike-1', 1.12), ('key', 'p2-move-2')],
 }
 LIKE = RR.LIKE
 
 
-def laid(body, old, walk, head, f):
+def laid(body, old, walk, head, f, whole=False):
     """The key `body` with its own head (`old`) taken off and the walk key's head laid on, ear on ear, f times its size."""
     dx, dy = old['ear'][0] - head['ear'][0], old['ear'][1] - head['ear'][1]
     ex, ey = head['ear'][0], max(y for _, y in head['outline'])        # held still: the ear across, the beard's tip up and down
@@ -58,7 +100,9 @@ def laid(body, old, walk, head, f):
     small.paste(walk.resize((round(walk.width * f), round(walk.height * f)), Image.LANCZOS), (round(ex - ex * f), round(ey - ey * f)))
     pts = [(ex + (x - ex) * f, ey + (y - ey) * f) for x, y in head['outline']]
     new = RR.outline_mask(body.size, pts, (dx, dy))
-    off = ImageChops.subtract(RR.outline_mask(body.size, old['outline']), new)       # the old head where the new one does not lie
+    off = RR.outline_mask(body.size, old['outline'])
+    if not whole:
+        off = ImageChops.subtract(off, new)       # the old head where the new one does not lie
     out = body.copy()
     out.putalpha(ImageChops.multiply(body.getchannel('A'), ImageChops.invert(off)))
     moved = Image.new('RGBA', body.size, (0, 0, 0, 0)); moved.paste(small, (dx, dy))
@@ -67,11 +111,24 @@ def laid(body, old, walk, head, f):
     return out
 
 
+def grown(body, old, f):
+    """The key `body` with its own head (inside `old`'s outline) made f times its size about `old`'s foot and laid back over the smaller one."""
+    fx, fy = old['foot']
+    head = body.copy()
+    head.putalpha(ImageChops.multiply(body.getchannel('A'), RR.outline_mask(body.size, old['outline'])))
+    big = Image.new('RGBA', body.size, (0, 0, 0, 0))
+    big.paste(head.resize((round(body.width * f), round(body.height * f)), Image.LANCZOS), (round(fx - fx * f), round(fy - fy * f)))
+    out = body.copy()
+    out.alpha_composite(big)
+    return out
+
+
 def main(name):
     spec_k = json.load(open(os.path.join(HERE, 'keys.json')))
     body = spec_k['reference']['approvedBody']
     k = spec_k['reference']['heightPx'] / (body['bottom'] - body['top'])
-    like = json.load(open(os.path.join(HERE, LIKE)))
+    like = json.load(open(os.path.join(HERE, ROW_LIKE.get(name, LIKE))))
+    F = ROW_F.get(name, RR.F)
     key = lambda n: Image.open(os.path.join(HERE, 'keys', n + '.png')).convert('RGBA')
     sha = lambda raw: hashlib.sha256(raw).hexdigest()
     pics, src = [], []
@@ -79,15 +136,20 @@ def main(name):
         if fig[0] == 'key':
             raw = open(os.path.join(HERE, 'keys', fig[1] + '.png'), 'rb').read()
             pics.append(Image.open(io.BytesIO(raw)).convert('RGBA')); src.append({'key': fig[1], 'sha256': sha(raw)})
+        elif fig[0] == 'own':
+            _, n, at = fig
+            raw = subprocess.run(['git', 'cat-file', 'blob', OLD[n]['blob']], cwd=ROOT, capture_output=True, check=True).stdout
+            pics.append(grown(Image.open(io.BytesIO(raw)).convert('RGBA'), OLD[n], at))
+            src.append({'key': n, 'blob': OLD[n]['blob'], 'sha256': sha(raw), 'ownHeadGrownTo': at})
         else:
             _, n, walk, at = fig
             raw = subprocess.run(['git', 'cat-file', 'blob', OLD[n]['blob']], cwd=ROOT, capture_output=True, check=True).stdout
-            pics.append(laid(Image.open(io.BytesIO(raw)).convert('RGBA'), OLD[n], key(walk), RR.HEADS[walk], at))
+            pics.append(laid(Image.open(io.BytesIO(raw)).convert('RGBA'), OLD[n], key(walk), HEADS[walk], at, name in WHOLE_OFF))
             src.append({'key': n, 'blob': OLD[n]['blob'], 'sha256': sha(raw), 'headLaidFrom': walk, 'headLaidAt': at})
     figs = []
     for p in pics:
         t = RR.trimmed(p)
-        figs.append(t.resize((round(t.width * RR.F), round(t.height * RR.F)), Image.LANCZOS))
+        figs.append(t.resize((round(t.width * F), round(t.height * F)), Image.LANCZOS))
     gap = (RR.SHEET[0] - sum(f.width for f in figs)) / (len(figs) + 1)
     ground = round(RR.SHEET[1] * RR.GROUND)
     if gap < 40 or max(f.height for f in figs) > ground - 20:
@@ -99,10 +161,10 @@ def main(name):
     path = os.path.join(HERE, 'passed-in', name + '.png')
     sheet.save(path, optimize=True)
     json.dump({'file': f'passed-in/{name}.png', 'from': like['from'], 'figure': like['figure'], 'approvedBox': like['approvedBox'],
-               'scale': k * RR.F, 'boxes': boxes, 'keysFactor': RR.F, 'figures': src, 'sha256': sha(open(path, 'rb').read()),
+               'scale': k * F, 'boxes': boxes, 'keysFactor': F, 'figures': src, 'sha256': sha(open(path, 'rb').read()),
                'say': 'made by head-row.py from his cut keys; `scale` is the canvas\'s factor over the approved picture times keysFactor'},
               open(os.path.join(HERE, 'passed-in', name + '.json'), 'w'), indent=1)
-    print('written', path, boxes, 'gap', round(gap, 1), 'scale', round(k * RR.F, 5))
+    print('written', path, boxes, 'gap', round(gap, 1), 'scale', round(k * F, 5))
 
 
 if __name__ == '__main__':

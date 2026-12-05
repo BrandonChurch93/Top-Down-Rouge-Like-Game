@@ -150,14 +150,39 @@
     "p2-v3-rec-2"
    ]
   },
+  "t1_p2heads.png": {
+   "row": "passed-in/p2-heads.json",
+   "figures": [
+    "yardstick",
+    "unused",
+    "p2-v6-tell-2",
+    "unused"
+   ],
+   "sizeOf": [
+    "p2-v6-tell-2"
+   ],
+   "say": "THE HEADS OF PHASE II'S THREE ASKED ANEW (the lead's word of Dec 5, 2026, 1:04 PM MT; head-row.py, `p2-heads`): the row is his own keys. Figure 3 is the banner's second tell key as it was cut with its OWN head made larger by code (the walk's bowed, shut-mouthed head would lose its look ahead); it is cut by the size read on its own body (`sizeOf`). Figure 2 was the lunge's first tell key with the walk's helmed head laid on at 0.85: the tool kept that size, so the head came 0.85 of the walk's, under the bound; it is not used, and that key is cut from t2_p2heads.png. Figure 4 was the banner's strike with its own head made 1.10 times larger: it came at the bound's lower edge; it is not used, and that key is cut from t3_p2heads.png."
+  },
+  "t3_p2heads.png": {
+   "row": "passed-in/p2-strike-2nd.json",
+   "figures": [
+    "yardstick",
+    "p2-v6-strike-1",
+    "unused",
+    "unused"
+   ],
+   "sizeOf": "p2-v6-strike-1",
+   "say": "THE HEAD OF THE BANNER'S STRIKE ASKED A SECOND TIME (head-row.py, `p2-strike-2nd`): the row is his own keys, the walk's two at the ends and the banner's strike twice between them as it was cut, its OWN head made larger by code (1.15 times in figure 2, 1.12 in figure 3). Figure 2 is the key, cut by the size read on its own body (`sizeOf`); figure 3 is not used."
+  },
   "t1_p2banner.png": {
    "row": "passed-in/p2-four.json",
    "figures": [
     "yardstick",
-    "p2-v6-tell-2",
-    "p2-v6-strike-1",
+    "unused",
+    "unused",
     "p2-v6-rec-1"
-   ]
+   ],
+   "say": "its second and third figures were p2-v6-tell-2 and p2-v6-strike-1 until Dec 5, 2026: those keys are cut from t1_p2heads.png now (their heads asked anew); the figures are not used any more"
   },
   "t1_p2bannertell.png": {
    "row": "passed-in/p2-four.json",
@@ -168,14 +193,26 @@
     "p2-v6-tell-4"
    ]
   },
+  "t2_p2heads.png": {
+   "row": "passed-in/p2-tell-2nd.json",
+   "figures": [
+    "yardstick",
+    "p2-v2-tell-1",
+    "unused",
+    "unused"
+   ],
+   "sizeOf": "p2-v2-tell-1",
+   "say": "THE HEAD OF THE LUNGE'S FIRST TELL KEY ASKED A SECOND TIME (head-row.py, `p2-tell-2nd`): the row is his own keys, the walk's two at the ends and the tell's first key twice between them as it was cut, the walk's helmed head laid on by code at the walk's own size (figure 2) and a hair under (figure 3). Figure 2 is the key, cut by the size read on its own body (`sizeOf`); figure 3 came as good and is not used."
+  },
   "t1_p2thrusttell.png": {
    "row": "passed-in/p2-four.json",
    "figures": [
     "yardstick",
-    "p2-v2-tell-1",
+    "unused",
     "p2-v2-tell-3",
     "p2-v2-strike-1"
-   ]
+   ],
+   "say": "its second figure was p2-v2-tell-1 until Dec 5, 2026: that key is cut from t2_p2heads.png now (its head asked anew); the figure is not used any more"
   },
   "t1_p2thrust.png": {
    "row": "passed-in/p2-four.json",
