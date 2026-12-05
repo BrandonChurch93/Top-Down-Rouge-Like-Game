@@ -23,6 +23,9 @@
 // - The fallen block as a solid (l.444): a barrier of the field (field.raise of CONTRACT 3), from the tick
 //   it lies to the tick it crumbles away, taken off where a signature shatters or takes it. The blocks stand
 //   in this role's bag too (`blocks`: where, how wide, until when, the barrier's id).
+// - For the block's picture (the scene's; no rule reads them): the first tick a lane ended at a block
+//   (`Block.lanedAt`), and every block that went off the floor with the tick and the kind of its end (the
+//   bag's `gone`: `shattered`, `spent`, `taken`).
 // - The second lane of the Cross Swoop as a preview (l.465, `mark_state` = `preview`). Its hazard stands in
 //   the phase `tell` from the first moment; it says the contract's `mark.preview` (H7) until its fill starts,
 //   and `mark_state` in its own bag beside it.
@@ -244,8 +247,25 @@ export type Lane = { x0: number; y0: number; x1: number; y1: number; length: num
  * A land's block that is longer than it is across (the kit's `drop.logL`) says `hx`, `hy` too: from its middle
  * to the middle of one of its round ends. A round block says neither. `solid` is the field's id of the
  * barrier that makes it a solid (field.raise of CONTRACT 3); absent where the field has no such call.
+ * `lanedAt` is the first tick a lane ended at it (`holdBlock`); absent while none has.
  */
-export type Block = { id: number; x: number; y: number; r: number; until: Tick; hx?: number; hy?: number; solid?: number; part?: number };
+export type Block = { id: number; x: number; y: number; r: number; until: Tick; hx?: number; hy?: number; solid?: number; part?: number; lanedAt?: Tick };
+
+/**
+ * How a fallen block went off the floor, for its picture: `shattered`, a dive ended against it
+ * (SkylordSeams.crashed; LA1-borderland-keep.md l.122 "It crashes into it, the block shatters") or a weapon
+ * broke it (SkylordSeams.struck, `breaks`; LA6-ashen-citadel.md l.107 "The cracked slab breaks"); `spent`,
+ * its life ran out (l.444 "for 6.0 s"); `taken`, its signature took it off the floor before an attack
+ * (SkylordSeams.before, `take`).
+ */
+export type BlockEnd = 'shattered' | 'spent' | 'taken';
+
+/**
+ * A block that is off the floor, as the bag keeps it for the scene (`SkylordOwn.gone`): its number, where it
+ * lay and how wide (`hx`, `hy` of a long block), the first tick a lane ended at it (`lanedAt`, absent where
+ * none did), the tick it went (`at`) and how (`ended`).
+ */
+export type GoneBlock = { id: number; x: number; y: number; r: number; hx?: number; hy?: number; lanedAt?: Tick; at: Tick; ended: BlockEnd };
 
 /**
  * The word of a fallen block's body, as a part of the Skylord (role.ts, partName): the target a signature
@@ -268,11 +288,27 @@ function raiseBlock(state: State, ctx: Ctx, body: Enemy, block: Block, until: Ti
   else block.solid = id;
 }
 
-/** The blocks of the bag that stay; the solid of each that goes is taken off the field, and its target with it. */
-function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[] }, stays: (block: Block) => boolean): void {
+/**
+ * The blocks of the bag that stay; the solid of each that goes is taken off the field, and its target with
+ * it. Each that goes is written to the bag's `gone` on this tick, with how it ended, for its picture (the
+ * floors' ask of Dec 5, 2026, 5:20 AM MT, by the lead's ruling 4 of 5:15 AM MT on WALLS 10).
+ * PICK (ENEMIES-bosses.md l.444 "stays where it fell as a solid obstacle 1 L across for 6.0 s" and
+ * LA1-borderland-keep.md l.122 "the block shatters" name no time a block's end is shown): `gone` keeps every
+ * block that went for the fight's length, in the order they went, so the scene reads the tick of each end at
+ * whatever pace it draws and no time of the art's is typed here. To undo: drop the entries older than the
+ * time the art names.
+ */
+function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[]; gone?: GoneBlock[] }, stays: (block: Block) => boolean, ended: BlockEnd): void {
   if (own.blocks.every(stays)) return;
   for (const block of own.blocks) {
     if (stays(block)) continue;
+    const went: GoneBlock = { id: block.id, x: block.x, y: block.y, r: block.r, at: state.clock.tick, ended };
+    if (block.hx !== undefined && block.hy !== undefined) {
+      went.hx = block.hx;
+      went.hy = block.hy;
+    }
+    if (block.lanedAt !== undefined) went.lanedAt = block.lanedAt;
+    (own.gone ??= []).push(went);
     if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
     // Its target goes with it, with no kill and no reward.
     const part = block.part === undefined ? undefined : enemyById(state, block.part);
@@ -285,10 +321,15 @@ function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[] }, stays: (bl
  * A block a lane ends at lies until that dive has ended (SkylordSeams.lane): its solid with it. The field
  * alone writes a barrier, so the block's solid is taken off and laid again to the dive's end; the block's own
  * `until` stands, and a block whose lane is given up crumbles as it would have (`keepBlocks`).
+ * The block keeps the first tick a lane ended at it (`lanedAt`), for its picture (LA1-borderland-keep.md
+ * l.121 "a Swoop lane drawn through a fallen block ends at the block"): written once, at that lane's lock,
+ * and it stands though the lane is given up (a Rise again).
  */
 function holdBlock(state: State, ctx: Ctx, body: Enemy, own: { blocks: Block[] }, id: number, until: Tick): void {
   const block = id < 0 ? undefined : own.blocks.find((b) => b.id === id);
-  if (!block || block.until >= until) return;
+  if (!block) return;
+  if (block.lanedAt === undefined) block.lanedAt = state.clock.tick;
+  if (block.until >= until) return;
   if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
   raiseBlock(state, ctx, body, block, until);
 }
@@ -418,6 +459,11 @@ export type SkylordOwn = LoopOwn & BeatsOwn & {
   /** The fallen blocks, and how many have fallen in this fight (the next one's number). */
   blocks: Block[];
   fallen: number;
+  /**
+   * The blocks of this fight that are off the floor, in the order they went, each with the tick and the
+   * kind of its end (`keepBlocks`); absent while none has gone. For the scene alone: no rule reads it.
+   */
+  gone?: GoneBlock[];
   /** The roll of the block of the Block Drop under way, or of the one that rolls now; null: none. */
   roll: Roll | null;
   /** How the long block of the Block Drop under way, or of the last one, lies (`Block.hx`, `hy`); null: round. */
@@ -1103,7 +1149,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     // The land's signature may put a stand before the attack, once, or take a block off the floor.
     const before = own.asked ? null : seamsFor(state)?.before?.(state, ctx, fight, body, attack) ?? null;
     if (before && 'take' in before) {
-      keepBlocks(state, ctx, own, (b) => b.id !== before.take);
+      keepBlocks(state, ctx, own, (b) => b.id !== before.take, 'taken');
     } else if (before) {
       own.asked = true;
       bt.cut(state, ctx, fight, body);
@@ -1129,7 +1175,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const block = own.blocks.find((b) => b.id === own.stop);
     const crash = block ? seamsFor(state)?.crashed?.(state, ctx, fight, body, own.lane, block) ?? null : null;
     if (block && crash) {
-      keepBlocks(state, ctx, own, (b) => b.id !== block.id);
+      keepBlocks(state, ctx, own, (b) => b.id !== block.id, 'shattered');
       at = crash.at;
       openS = crash.openS;
     }
@@ -1534,7 +1580,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         // A block crumbles away when its time is over (skylord.block_life_s); a block a lane under way ends at
         // lies until that dive has ended (SkylordSeams.lane).
         const lies = (b: Block): boolean => tick < b.until || b.id === own.stop || b.id === own.secondStop;
-        keepBlocks(state, ctx, own, lies);
+        keepBlocks(state, ctx, own, lies, 'spent');
         // The land's block that rolls rolls on its own clock, a held tick too.
         rollOn(state, ctx, fight, body);
         // A Freeze holds its flight, its rest, its perch and its opening, and no tell and no dive (LR67).
@@ -1613,7 +1659,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       if (isTick(hit)) return;
       const struck = seamsFor(state)?.struck?.(state, ctx, fight, mine, block, dealt) ?? null;
       if (!struck) return;
-      if (struck.breaks) keepBlocks(state, ctx, own, (b) => b.id !== block.id);
+      if (struck.breaks) keepBlocks(state, ctx, own, (b) => b.id !== block.id, 'shattered');
       if (struck.openS === null || own.phase === 'beat') return;
       // "dropping it onto the basalt floor in a ... open grounded stagger" (LA6 l.107): it drops where it
       // hovers. A dive under way is flown out first: the stand is played at the loop's next joint.
