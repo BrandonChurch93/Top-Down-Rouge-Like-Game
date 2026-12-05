@@ -272,3 +272,62 @@ export const RING_GATE = {
   bars: { count: 7, share: 0.3, railL: 0.07 },
   leaf: { share: 0.86, turn: 1.25, thickL: 0.18, coreShare: 0.4 },
 } as const;
+
+/**
+ * THE WALL OF A BOSS'S RING, LAND 1 (ring-wall.ts; the pieces by assets-src/walls-la1/ring.py). The plan:
+ * "Above the band a low wall of the land's own material rises in 0.5 s at the end of the warning: Borderland
+ * Keep, sharpened stakes and torn blue banners" (game-plan/ENEMIES-bosses.md l.83); "When the boss dies the
+ * wall breaks apart ... and the band fades" (l.86); a Runner's gates l.540, l.542. A WORKING look: the
+ * twenty-eighth sheet's, by the lead's word of Dec 5, 2026, 4:59 AM MT ("B's BANNERS, AND THE PICKET UNEVEN IN
+ * HEIGHT ALONE, NO LEAN ... four of the five"). Every value a PICK of that sheet or of this build, a look the
+ * plan does not name:
+ *  - `part`: the part of the land's pack that holds its pictures, the map wall's own (walls.ts, WALLS_PART; a test
+ *    holds the two alike), named here so that no file but the solids' painter names the map wall's painter's.
+ *  - `stakes`, `blues`: how many stakes and blue banners the part holds (takes 7 and 10 of the walls).
+ *  - `footInBand`, `tipInBand`: where a foot stands in the band on the upper half and at the sides, and where
+ *    a tip lies in it at the lowest point, as shares of the band from the solid edge: the wall stands in the
+ *    band and no px of it lies inside the solid edge (the lead's ruling of 4:39 AM MT, "wall under every
+ *    body": it hides no floor of the ring).
+ *  - `pitchShare`: how far two feet stand apart, as a share of a stake's width; `fine`: the places a turn the
+ *    foot line is measured in.
+ *  - `sinkL`: THE UNEVEN PICKET, PICK of the build (the lead, 4:59 AM MT: "the sizes drawn in closer, between
+ *    0.92 and 1.06 of the picture's own ...; if a whole-pixel sink of the foot ... gives the uneven tips with
+ *    no scaling at all, that is better still and yours to choose"): the sink is chosen. No stake is scaled or
+ *    turned; each stands a whole number of device px down the screen from the neat line, at most `sinkL`: the
+ *    spread of 0.92 to 1.06 of a stake as painted (0.14 of its height), as a length.
+ *  - `bannerAt`: where the banners hang, in turns from the ring's right, down the screen first: to each side
+ *    of the lowest and of the highest point; `bannerInBand`: how near the solid edge a banner of the upper
+ *    half may hang, a share of the band.
+ *  - `shade`: the shade at a stake's foot, a flat dark disc: its colour, its strength, half its width and half
+ *    its depth as shares of a stake's width.
+ *  - `gateGap`: how far past a gate's post the stakes begin, as a share of a stake's width.
+ *  - `rise`: THE RISE over the item's share (the scene's, over the plan's `boss_arena_wall_rises_s`): each
+ *    stake grows from its foot to its whole height over `each` of the share, eased out, the highest point of
+ *    the ring first and the lowest last (the far side stands before the near one); a banner unrolls from its
+ *    spar over `banner` of the share once its stakes are half up.
+ *  - `fall`: THE BREAK over the item's share (the scene's, over the plan's `boss_arena_band_fades_s`): each
+ *    stake breaks at a moment of its own before `by` of the share and a picture of a broken stake lies at its
+ *    foot from then; the banners fade out by `by`; what lies and the gates fade from `fadeFrom` to nothing at
+ *    the share's end.
+ */
+export const RING_WALL = {
+  part: 'walls-la1',
+  frames: {
+    stake: 'ring_stake_', blue: 'ring_blue_',
+    barred: 'ring_gate_barred', openLeft: 'ring_gate_open_left', openRight: 'ring_gate_open_right',
+    broken: ['ring_broken_lying', 'ring_broken_stump', 'ring_broken_loose'],
+  },
+  stakes: 12,
+  blues: 4,
+  footInBand: 0.5,
+  tipInBand: 0.2,
+  pitchShare: 0.9,
+  fine: 1440,
+  sinkL: 0.11,
+  bannerAt: [0.25 - 0.125, 0.25 - 0.068, 0.25 + 0.068, 0.25 + 0.125, 0.75 - 0.125, 0.75 - 0.068, 0.75 + 0.068, 0.75 + 0.125],
+  bannerInBand: 0.05,
+  shade: { colour: 0x141008, alpha: 0.3, wide: 0.75, deep: 0.3 },
+  gateGap: 0.2,
+  rise: { each: 0.4, banner: 0.25 },
+  fall: { by: 0.4, fadeFrom: 0.5 },
+} as const;

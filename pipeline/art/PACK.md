@@ -114,6 +114,7 @@ Same bytes on every run: no clock, no random number, a fixed order (by size, the
 | `sources{}` | every file the pack read (manifests and pictures) with its sha256 |
 | `originals{}` | the mark: every original a frame was made from, by its path in the repo, with its sha256. From a sheet's frames to their `from` to this line, each shipped file is traced to its marked original. |
 | `memoryBytes` | the sheets once loaded, 4 bytes a pixel: a line for the ledger of picture memory (game-plan/STORES.md l.175) |
+| `sheets[].group`, `groups{}` | THE GROUPS (below): a sheet's group by name, absent on a sheet of the pack's base; and by the group's name its `parts`, its `sheets` (their places in `sheets[]`) and its `memoryBytes`. `memoryBytes` of the pack is still the whole: the base and every group. Absent on a pack with no group (the shared pack). |
 
 ## In the game
 
@@ -136,6 +137,30 @@ The scene does not call `enter` (the scene builder's ruling 8 of 1:06 AM MT): wh
 What a painter owes (ruling 7 as corrected at 1:18 AM MT): the body, its shadow, its form mark and the flash. The scene keeps over a painted body the slow ring, the status marks, the health mark and the going's cue. The sink's 11th word `add` (SEAM 2, 1af14e7a) lays a picture additive; `lay` does not pass it, a painter that needs it calls `sink.picture`.
 
 The pack reads `assets-src/` and writes only under `public/assets/` (or `--out`). It never writes in a part's folder and never saves the tool's file again: it reads only the files a manifest names, and a packed sheet is a new file.
+
+## The groups: a level loads its own bodies
+
+The lead's rulings of Dec 5, 2026, 2:05 and 3:51 AM MT: "a part's group on sheets of its own, ONE pack.json a land, a level loading its own groups, the same level again loading nothing and the slowing re-ask", and the fetch ahead. Why: a land with every body painted is over the plan's 300 MB as one pack (FORECAST in work/reports/sheets_builder.md), and a level shows a share of its land's bodies.
+
+| What | How | Where |
+| --- | --- | --- |
+| A group | a part all of whose looks are bodies of the field (the kind `enemy`; a look held back counts) is a group of its own, by the part's name. Every other part (the floor, the walls, the props) is the pack's base. The shared pack has no group. PICK: every body a group of its own. | `groupOf` of `pipeline/art/pack.mjs` |
+| The lay | the base is laid first, as before; then each group on sheets of its own, the groups by name. No frame of a group shares a sheet with the base or with another group. A painter's line still says `pack: 'la1'`; a frame's name does not change. | `buildAll` |
+| What a level shows | read from the made data: the roster's regulars first met on that level or an earlier one; the body of each elite slot of the level, a named one in every form and a regular one as `elite`; the level's fights by their card, and the lord where a fight is his. | `needsOf`, `groupsOf` of `src/world/sheets/levels.ts` |
+| A body's form | the list names a body by three words: the look, the form, and the picture of its Bestiary entry (`Need` of `levels.ts`; the picture is the one the scene hands a painter, `picture` of src/contracts/world.ts). A regular's TOUGHER FORM (the lead's line of Dec 5, 2026, 4:20 AM MT; game-plan/GAME-PLAN-systems.md l.453) is the form `regular` in the picture 2, on a level from the setting `tier2_from_level` on. Its painter makes it a part of its own, so a group of its own, whose look in `part.json` says `"picture": 2`; the pack carries the word. From that level on the level loads the tougher form's group and not the plain one's; where none is painted it loads the plain one's, which the painter draws. None is painted today. | `needsOf`, `pictured`; `picture` of a row of `looks` |
+| A line's group | the row of the pack's `looks` with the line's kind, look and form names the part, the part its group; a form the pack names no row for (`event`, `helper`) wears the look's `regular` row. | `groupOfLine` of `src/world/sheets/pack.ts` |
+| The load | `enter('LA1.1')` of the door loads the base and that level's groups together. A sheet of the base that does not come fails the land, as before. `enter('LA1')`, the land's code alone, loads the land whole (a dev page, a measure). | `loadPack(pack, base, mipmaps, pick)` of `src/world/sheets/load.ts`; `enter(pack, base, mipmaps, level)` |
+| The same level again | asks for no file and makes no texture: what stands is what the level names. A land that stands and is entered for another level keeps what both show, lets go what the new one does not, loads what it adds. | `bring` of `src/world/index.ts` |
+| A frame of a group that does not stand | is not known: `frame(name)` and `frameInfo(name)` answer null, its lines are out of the register, the scene lays its stand-in. | `hold(json, groups)`, `holdGroup`, `dropGroup` |
+| A body the list did not name | (a rule that births a body of no roster row, slot or fight of that level) is asked for at its first sight: the first `lookFor` that finds its line waiting loads its group. The stand-in shows until the sheet is decoded. Each such asking is kept in `askedLate()`. A KNOWN GAP: that sheet goes to the card in the picture that first draws it, not before the land's first step. | `sight` |
+| A group that does not come | is no failed land: `enter` answers true, `missing(level)` is empty, `faults()` names it (`la1/<group>: why`), its bodies are stand-ins. It is asked again on a slowing clock: after `ASK_AGAIN_AFTER` askings of `lookFor` that found its line waiting, then after twice as many each time it fails again. src/ holds no clock, so the clock is the sight of the body. Never every picture. | `ask`, `ASK_AGAIN_AFTER` |
+| The level ahead | `door.ahead(level)`, called by the app once when `level` is entered: the files of the groups the next level of the same land adds are asked of the net and dropped, so the browser's own store holds them. Nothing is decoded and no texture is made; the decode stays at that level's `enter`. Nothing after a land's last level. STATED, not measured on a host: whether the later load is served from that store is the host's cache headers'. | `fetchAhead` of `load.ts` |
+
+What each level loads is kept in `pipeline/art/LEVELS.tsv` (a row a level: the bytes by the ledger's own count, the base, the groups, the land whole, the groups' names), made by `node pipeline/art/dev/levels.mjs --write` after `npm run art`; tests/world/sheets/groups.test.ts holds the file to the packs on disk and the made data. The game reads none of it: it is for the ledger and the played check.
+
+NOT DONE: a painter's line is named by kind, look and form, with no picture, so the door finds ONE group for a line (`groupOfLine`: the first row of that look and form). When the first tougher form is painted its painter's line needs the picture in its name, or the two groups of one look stand and fall together: the bodies' builder's word.
+
+NOT DONE: the app leaves a level before it enters the next (`WorldBoot.begin` of src/app/world.ts), so between two levels of one land the base and the shared groups are decoded again, as before the groups; `bring` keeps them where the app enters the next level without leaving.
 
 ## The device's largest picture
 

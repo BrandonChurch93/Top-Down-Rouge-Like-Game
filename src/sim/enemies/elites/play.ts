@@ -583,6 +583,11 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     // shape that is told, asked its way out and hurts is that same box (./cards.ts `lane`; row O785: the
     // stand-in has ended). A shot has no lane: it prints the ground its disk sweeps, the shape of its tell.
     ...(printed ? { mark: { kind: printed, shape: laid.line ? rect(laid.line) : { ...laid.shape }, from: tick } } : {}),
+    // R71 (../../contract/types.ts, NEUTRAL_MARK_KINDS: "a neutral kind stands only on a hazard that has an
+    // effect"; "the maker of a hazard with an effect writes `mark` with one of these words and the shape that
+    // is drawn"): a mark that never hurts whose card names its look (./cards.ts `Mark.neutral`) prints that
+    // word with its own shape, from the tick its tell began. One with no word is laid as before, with no mark.
+    ...(m.cls === null && m.neutral ? { mark: { kind: m.neutral, shape: { ...laid.shape }, from: tick } } : {}),
   });
   // CONTRACT 3, H2: the marks of one cast that share one hit carry one number, "a hazard id of the cast": the
   // id of the first of them that still stands, and its own id for the first. This hand keeps its own count of
@@ -941,6 +946,11 @@ function refresh(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): v
   const live = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
   if (live.length === 0) return;
   host.link(e, live, bag.rallyUntil, false);
+  // The contract's Enemy.rallyRefreshedAt (R130; types.ts: "the tick on which a rally's refresh last passed over
+  // this linked body ... Written by the body's owner alone ..., on the tick of the refresh"; the lead's order of
+  // Dec 4, 2026, 11:03 PM MT; the enemies' builder's line of Dec 5, 1:25 AM MT): on EVERY living link of this
+  // rally, its boost used or not. Host.unlink takes it off beside rallyUntil (../index.ts): no line here.
+  for (const o of live) o.rallyRefreshedAt = state.clock.tick;
   // CONTRACT 3, V2: 'cadence', "once a cast, on the tick of its refresh pulse (l.554)" (events.ts, ENEMY_BEATS;
   // SOUND.md l.577: "every 1.50 s while the rally holds"): sent when the pulse finds a link to refresh.
   ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'cadence' });

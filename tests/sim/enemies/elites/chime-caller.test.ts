@@ -82,6 +82,49 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
     held.bed.step();
     expect(held.bed.links.length).toBe(2);
   });
+  // The contract's Enemy.rallyRefreshedAt (R130; src/sim/contract/types.ts: "the tick on which a rally's refresh
+  // last passed over this linked body ... Written by the body's owner alone ... on the tick of the refresh, on
+  // each live body linked ...; the tick is written on EVERY live link ..., used or not"; the lead's order of
+  // Dec 4, 2026, 11:03 PM MT: "Your play.ts ... holds a refresh of its own (a named elite's rally by host.link):
+  // write the word there too, red first").
+  it('the Cadence\'s pulse writes the tick of the refresh on every living body it linked, used or not, and on no other (l.554; R130)', () => {
+    const heading = 'Harmonic Cadence, Chime Caller';
+    const n = (key: string): number => eliteNumber(heading, key);
+    const lay = (): { bed: EliteBed; pulse: number; kept: Enemy; other: Enemy; lost: Enemy; far: Enemy } => {
+      const bed = makeEliteBed('Chime Caller');
+      bed.rider(n('reach_L'), 0);
+      const kept = bed.regular(half(n('reach_L')), 0);
+      const other = bed.regular(0, half(n('reach_L')));
+      const lost = bed.regular(-half(n('reach_L')), 0);
+      const seen = runOut(bed, start(bed, heading));
+      expect(bed.links[0]!.targets.length).toBe([kept, other, lost].length);
+      // A body the rally never linked: it comes after the link was laid.
+      const far = bed.regular(0, -half(n('reach_L')));
+      // One of the three falls before the pulse.
+      lost.gone = true;
+      return { bed, pulse: seen.laid[0]!.liveAt + bed.ctx.ticks(n('refresh_s')), kept, other, lost, far };
+    };
+    const { bed, pulse, kept, other, lost, far } = lay();
+    // Before the pulse no body says a refresh: the link itself is none.
+    bed.step(pulse - bed.state.clock.tick - 1);
+    for (const o of [kept, other, lost, far]) expect(o.rallyRefreshedAt).toBeUndefined();
+    bed.step();
+    expect(bed.state.clock.tick).toBe(pulse);
+    // Every living linked body, whether its boost was used or not (the hand asks nothing of it), says this tick.
+    expect(kept.rallyRefreshedAt).toBe(pulse);
+    expect(other.rallyRefreshedAt).toBe(pulse);
+    // The fallen one and the one never linked say none.
+    expect(lost.rallyRefreshedAt).toBeUndefined();
+    expect(far.rallyRefreshedAt).toBeUndefined();
+    // One pulse only: the tick stands as it was written for as long again.
+    bed.step(bed.ctx.ticks(n('refresh_s')));
+    expect(kept.rallyRefreshedAt).toBe(pulse);
+    // A Caller that leaves before its pulse writes none.
+    const gone = lay();
+    gone.bed.leave();
+    gone.bed.step(gone.pulse - gone.bed.state.clock.tick);
+    for (const o of [gone.kept, gone.other, gone.lost, gone.far]) expect(o.rallyRefreshedAt).toBeUndefined();
+  });
 });
 
 // The planted Chime-Staff (ENEMIES-elites.md l.540 to l.547; contract 3A3, a part of the enemies' own;

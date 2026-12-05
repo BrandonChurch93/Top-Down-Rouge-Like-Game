@@ -37,6 +37,8 @@
 //   --out out/work/x                another folder under out/ for what it writes
 //   --pack committed                no pack is made of assets-src/: the page enters the packs the tree holds
 //                                      (public/assets/, the sheets' painter's, as the game itself enters them)
+//   --pack kept                     no pack is made: the one this tool made before in <out>/pack/ is entered again
+//                                      (a second moment of one body; the tool does not see whether assets-src/ moved since)
 //   --src out/work/x/src            the packs are made of that folder in place of assets-src/ (a folder under out/
 //                                      that holds the parts of assets-src/ and further parts not in the tree: a
 //                                      FIRST LOOK of a body no key is cut of, as a part of one frame)
@@ -125,7 +127,9 @@ const PACK_DIR = COMMITTED ? 'public/assets' : `${OUT}/pack`;
 const SRC = typeof a.src === 'string' ? a.src : 'assets-src';
 const MORE = typeof a.packs === 'string' ? a.packs.split(',').filter(Boolean) : [];
 const PACKER = 'pipeline/art/pack.mjs';
-const packed = COMMITTED ? { status: 0, stdout: 'pack: the committed packs of public/assets/ are entered; none is made\n', stderr: '' } : spawnSync(process.execPath, [at(PACKER), '--src', SRC, '--out', `${OUT}/pack`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+const KEPT = a.pack === 'kept';
+if (KEPT && !existsSync(at(`${OUT}/pack/la1/pack.json`))) { console.error(`big still: --pack kept: no pack stands in ${OUT}/pack`); process.exit(1); }
+const packed = COMMITTED ? { status: 0, stdout: 'pack: the committed packs of public/assets/ are entered; none is made\n', stderr: '' } : KEPT ? { status: 0, stdout: `pack: the pack made before in ${OUT}/pack is entered again; none is made\n`, stderr: '' } : spawnSync(process.execPath, [at(PACKER), '--src', SRC, '--out', `${OUT}/pack`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 process.stdout.write(packed.stdout);
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
 
