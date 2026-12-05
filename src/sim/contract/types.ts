@@ -877,9 +877,13 @@ export type HazardShape = AnyShape | HoledShape;
  * writes it on no hazard of its own choosing and reads no card to find one"):
  *  - 'patch': lingering ground, printed as a disc. The word says the footprint and nothing of how it
  *    lands: a patch that lands once (`once` true: a pool, a bile), one that stays and lands again
- *    (Hazard.again) and one that never lands (effect 'slow') all carry it. The patches of one cast share
- *    Hazard.group, and the scene hands a painter the cast's discs together (src/contracts/world.ts,
- *    WorldItem.cast); a patch that is its cast alone leaves `group` absent.
+ *    (Hazard.again) and one that never lands (effect 'slow') all carry it. Patches that are ONE hit share
+ *    Hazard.group, and the scene hands a painter those discs together (src/contracts/world.ts,
+ *    WorldItem.cast). `group` is the hit's word and no word of the picture: patches of one cast that each
+ *    land by themselves name NO group (the elites' builder's line of Dec 5, 2026, 11:48 AM MT: the Troll
+ *    Bile Pools of one wake, each pool its own Graze, ENEMIES-elites.md l.177; one number would graze once
+ *    for two pools), and each is a lone disc to the scene, as a patch that is its cast alone is. A word
+ *    that joins such a cast's discs for a painter is not cut: a need, when a painter asks it.
  *  - 'fuse': the Great Barrel's Landing ring (ENEMIES-bosses.md l.409), a round mark whose tell a painter
  *    shows as three fuses burning down.
  * Nobody writes either word in this cut: each is written by its hazard's maker, in the maker's own rev,
