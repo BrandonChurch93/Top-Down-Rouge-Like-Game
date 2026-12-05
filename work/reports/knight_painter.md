@@ -1,5 +1,18 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, 5:06 PM MT: FROST 4, RANK 1 LOOKED AT AGAIN ON THE DARK EDGE ALONE (the lead's mails of 3:53 PM and 5:04 PM: `Look at rank 1 again at edge strength 0 on the union and say whether the spikes come back`)
+
+Start: 5:02 PM MT. Written at 5:06 PM MT; about 4 working minutes. Takes: none (the frost's takes stay 2). No frame changed; `src/data/MANIFEST.json` does not move against 8ee8fb31. No whole run of this sha. SAID TRULY: looked at on MY OWN tree's pack at strength 0, not on the union's head (the union is the bodies' builder's and is not yet a sha I hold).
+
+- THE ANSWER: THE SPIKES DO NOT COME BACK. LOOKED AT: the halt's head of the wide screen, the iPad and the upright phone at 800 percent, with and without the frost, and the sheet whole at its own size. The cap reads as before: a pale blue cap with the dark nostril, its border round under the dark edge.
+- WHY, by the frame: a spike of the cut frame (52 by 65 px of the key at 337 px a L) is about one pixel of a window, and the spikes lie against the horse's white blaze, pale on pale. STATED by eye, not measured.
+- MEASURED on the stills (`frost-proof.py`, the same script and guard as FROST 3), the halt at step 90 in every window, the pale line whole (32c0616d) against the dark edge alone: wide 95 to 111 px in 11 by 15; upright phone 138 to 158 in 14 by 18; iPad 136 to 162 in 14 by 17; sideways phone 142 to 163 in 14 by 18. The cap gains 16 to 26 px of its own rim that the pale line had lain over; no box grows. The other states are not set against each other (a ride on other frames takes its stills at other steps).
+- THE SHEET, made again: `assets-src/mount-destrier/proof/Dusk Knight - The Destrier, frost rank 1 in the game, cut frames, the rank said by the proof page - 1874x1763.jpg` (1,168,607 B, JPEG quality 92; the sheet of 1874x1663 is gone with it). Its head says THE DARK EDGE ALONE; its foot says the answer and that the white line in the gallop's stills is the outline of the hurt (that still is taken in the safety after the hit), kept as built. The pairs are proved to differ by the script before the sheet is written, the size and the place measured on the stills.
+- WHAT A FRESH EYE WOULD FAULT (kinds of `kit/FAULTS.md`), unchanged: one thing reads as another (a pale cap that can be taken for a white muzzle); does not match the approved picture (MU6-1's spikes past the nose). NOT OFFERED: spikes drawn larger than MU6-1's so that they read; it would leave the approved picture, and the breath carries the read (ruled 1:01 PM).
+- THE LEAD'S RULING OF 5:04 PM ON LEGS 1, kept here: the ruled edge stays; cure 1 and cure 2 are not built; the legs' weight is named for the look sample of Phase 3, mine to carry there, with one question before any bake (whether the judge reads a dark limb's own paint as its band where the edge's inner half is gone); a change of the judge is a rev of its own, red first. The lever stays off and unnamed.
+- RAN: the quick list: 17 files, 208 passed, 0 failed, 0 skipped; `npx tsc --noEmit` 0. No build, no whole run.
+- NOT DONE: the frost's ranks 2 and 3 (next).
+
 ## Dec 4, 2026, 5:01 PM MT: LEGS 1, THE DESTRIER'S LEGS AS A SHEET: THE RULED DARK EDGE BESIDE TWO CURES BY THE BAKE'S SCRIPT (the lead's mail of 4:19 PM, point 4: `THE LEGS, as a sheet, nothing built, no take, no frame repainted`)
 
 Start: 4:27 PM MT. Written at 5:01 PM MT; about 34 working minutes. Takes: none. NOTHING BUILT: no frame, key, `part.json`, rig or code of the game changed; `src/data/MANIFEST.json` does not move against 8ee8fb31. No whole run of this sha.
