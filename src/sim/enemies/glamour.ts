@@ -338,7 +338,8 @@ const NO_SHAPES: readonly WeaponShape[] = [];
  * PICK (the map's row O580, open since the rule's first rev: no word of the contract tells a rule of a
  * weapon's sweep, and the copy is no body a weapon aims at): the rule READS that list and writes nothing to
  * it, so "the copy does not absorb or deflect a weapon" (l.597) holds by itself; a shape in phase 'live'
- * is a hitbox, one in its tell or armed is none; a mutation line's shape is the knight's weapon too. The
+ * is a hitbox, one in its tell or armed is none, and a flight that hits nothing is none
+ * (GLAMOUR_FLIGHT_NO_HIT); a mutation line's shape is the knight's weapon too. The
  * contract's comment says no rule reads the list: the sentence is the contract builder's (mailed Dec 5,
  * 2026, 3:11 AM MT). To undo: the one call of this in `look`.
  * PICK (the enemies' step stands before the weapons', src/sim/contract/modules.ts, step 6 and step 7): the
@@ -359,7 +360,10 @@ const NO_SHAPES: readonly WeaponShape[] = [];
 export const GLAMOUR_FLIGHT_NO_HIT: readonly string[] = ['storm_falcons'];
 
 function weaponTouched(state: State, at: Vec, r: number): boolean {
-  for (const sh of state.shapes ?? NO_SHAPES) if (sh.phase === 'live' && shapeTouches(sh.shape, at, r)) return true;
+  for (const sh of state.shapes ?? NO_SHAPES) {
+    if (sh.phase !== 'live' || (sh.flight === true && GLAMOUR_FLIGHT_NO_HIT.includes(sh.weapon))) continue;
+    if (shapeTouches(sh.shape, at, r)) return true;
+  }
   return false;
 }
 
