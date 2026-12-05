@@ -112,7 +112,7 @@ def main():
         if f.startswith(STEM):
             os.remove(os.path.join(PROOF, f))
     sheet = S.legend(P.under([top, P.beside(cells)], gap=P.GAP // 2), "ICE OF A FREEZE OVER A DANGER MARK: the tick on which the most held bodies turn on the stored rides, before and after, wide window", lines)
-    file = f'{STEM}, wide at 100 percent - {sheet.width}x{sheet.height}.jpg'
+    file = f'{STEM}, wide at 100 percent, {S.main_of()} - {sheet.width}x{sheet.height}.jpg'
     size = S.write(sheet, os.path.join(PROOF, file))
     print(f'{file}  {size} bytes')
     M['pair'] = {'sheet': file, 'stills': [{k: s[k] for k in ('what', 'tick', 'steps', 'held', 'sha256')} for s in T['stills']], 'differPx': {'window': whole, 'partShown': area, 'bodies': pairs[2:]}, 'window': T['window'], 'browser': T['browser'], 'drawing': T['drawing'], 'sheetTree': S.tree()}
