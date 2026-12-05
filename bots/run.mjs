@@ -149,14 +149,12 @@ try {
       } catch {
         committed = null;
       }
-      const diff = committed === null ? null : bots.tableDifference(result.text, committed);
-      if (committed === null) {
-        pass = false;
-        said += `; there is no committed table ${table} to compare with`;
-      } else if (diff) {
-        pass = false;
-        said += `; the table differs from ${table} at line ${diff.line}, commits apart: made "${diff.made.slice(0, 200)}" against committed "${diff.committed.slice(0, 200)}"`;
-      } else said += `; the table equals ${table}, commits apart${bots.elitesApart(result.text, committed) ? ' and the section of the elites apart, which the committed table was made before' : ''}`;
+      // Every differing line is printed, one a line, before the last line; the last line (the one the gate
+      // reads) names which lines, and whether it is the data set alone (bots/command.ts, tableCheck).
+      const checked = bots.tableCheck(result.text, committed, table);
+      if (!checked.pass) pass = false;
+      said += `; ${checked.said}`;
+      for (const line of checked.detail) process.stdout.write(`${line}\n`);
     } else said += `; the table was not compared (no --check)`;
     if (sound !== null) {
       said += `; ${sound.last}`;
