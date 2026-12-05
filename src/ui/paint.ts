@@ -1424,20 +1424,21 @@ export class ScreenPainter {
   }
 
   /**
-   * The seat a word stands by: the register's seat laid on the word's plate (the last plate of the seat's drawn
-   * before the word whose box holds the word's middle), or null: no seat in the register, no such plate, or a
-   * seat the layout itself lays in that plate.
+   * The seat a word stands by: the register's seat laid on the word's plate (the last thing drawn before the
+   * word whose box holds the word's middle, where that is a plate of the seat's), or null: no seat in the
+   * register, the word stands on no such plate, or a seat the layout itself lays in that plate.
    */
   private seatUnder(item: Item & { kind: 'text' }, items: readonly Item[], at: number): { of: SeatOf; plate: Item; laid: Seated } | null {
     const of = seatOf(this.kit.register);
     if (of === null) return null;
     const holds = (rect: Rect, inner: Rect): boolean => { const x = inner.x + inner.width / 2, y = inner.y + inner.height / 2; return x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height; };
-    let plate: Item | null = null;
+    // What the word stands on: the last thing drawn before it that holds its middle. A panel drawn over a covered button is not the button's plate.
+    let plate: Exclude<Item, { kind: 'text' }> | null = null;
     for (let i = at - 1; i >= 0 && plate === null; i -= 1) {
       const one = items[i]!;
-      if (one.kind !== 'text' && one.piece !== undefined && of.seat.on.includes(one.piece.part) && holds(one.rect, item.rect)) plate = one;
+      if (one.kind !== 'text' && holds(one.rect, item.rect)) plate = one;
     }
-    if (plate === null) return null;
+    if (plate === null || plate.piece === undefined || !of.seat.on.includes(plate.piece.part)) return null;
     const on = plate.rect;
     if (items.some((one) => one.kind !== 'text' && one.piece?.part === of.part && holds(on, one.rect))) return null;
     return { of, plate, laid: seatIn(on, of, HAIR_PX) };
@@ -1477,7 +1478,7 @@ export class ScreenPainter {
    * A word and its icon on a plate with a seat (src/ui/seat.ts; the lead's ruling of Dec 5, 2026, 8:58 AM MT):
    * the socket at the plate's left end, the icon in it, the rule after it, the word after the rule, in that
    * order, the socket and the rule at the icon's strength. `at`: the word's place among `items`; its plate is
-   * the last plate of the seat's drawn before it whose box holds the word's middle. Null, and the two are drawn
+   * the last thing drawn before it whose box holds the word's middle, where that is a plate of the seat's. Null, and the two are drawn
    * as one group (`beside`): the register holds no seat; the icon is not at the left of its word; the word
    * stands on no such plate; the layout itself lays a seat in that plate (so nothing is drawn twice the day the
    * planning lays it); the socket's picture is not loaded (the kit is asked for it); the rule's paint cannot be
@@ -1491,7 +1492,8 @@ export class ScreenPainter {
     const plain = fade === null ? parsePaint(of.seat.rule_fill) : null;
     if (fade === null && plain === null) return null;
     const box = (rect: Rect, piece: Piece, ink?: Paint): Item & { kind: 'rect' } => ({ kind: 'rect', rect, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece, ...(ink !== undefined ? { ink } : {}) });
-    const socket = this.painted(box(laid.seat, { ...icon.piece, part: of.part }));
+    // The socket is the seat's own part in no state: an icon's state is the icon's.
+    const socket = this.painted(box(laid.seat, { part: of.part, pt: icon.piece.pt, ...(icon.piece.unit !== undefined ? { unit: icon.piece.unit } : {}) }));
     if (socket === null) return null;
     const inSeat = box(iconIn(laid.seat, of.seat.icon, iconWidth(this.kit.register, icon.piece, 1)), icon.piece, icon.ink);
     const drawn = this.painted(inSeat) ?? [this.stroked(inSeat, undefined)?.drawn ?? standIn(inSeat, icon)];
