@@ -48,13 +48,15 @@ export const LORDS: readonly { readonly id: string; readonly pack: string; reado
 export const LORD_FORM = 'boss';
 
 /**
- * THE STEPS HIS ITEM DOES NOT TIME TODAY, and the key of his phase he is held in through each. The rules write
- * no `act` on a lord's body (src/sim/boss/lords/ writes none; the boss module does, src/sim/boss/index.ts), so
- * the scene's item says his step (`state`, the fight's pose) and his phase (`picture`) and neither the card
- * nor the step's first and last tick. Asked of the lead for kit/REQUESTS.md, Dec 5, 2026, 9:14 AM MT.
- * PICK (the lead's YES of 9:15 AM MT: "read the fields; where absent, hold the phase's guard key"): he stands
- * in his guard, so that he is drawn; his attacks' keys show from the day the item says the card and the ticks.
- * tests/world/bodies/lord.test.ts holds this list and goes red on that day.
+ * THE KEY OF HIS PHASE HE IS HELD IN through a step whose item does not say the card or the step's two ticks.
+ * The rules write `act` on a lord's body since the lords' builder's agent/lords-act 487ace88 (Dec 5, 2026,
+ * 10:10 AM MT; src/sim/boss/lords/frame.ts, showsAct: state, since, until, card, dir, from the warning's first
+ * tick to his last), and the scene's item carries them (`stateSince`, `until`, `card`; `state` is the fight's
+ * pose): his tells, strikes and recoveries play their cards' keys by those ticks (lordPoseAt).
+ * PICK (the lead's YES of 9:15 AM MT: "read the fields; where absent, hold the phase's guard key"): an item
+ * that says a step without them (a scene that does not hand them, a card his part holds no set of) shows him
+ * in his guard, so that he is never undrawn. tests/world/bodies/lord.test.ts holds this list and, by the real
+ * rules of his level, that his body's act is there.
  */
 export const HELD_WITHOUT_ACT = { tell: 'guard', strike: 'guard', recovery: 'guard' } as const;
 
@@ -149,7 +151,7 @@ export interface LordMoment {
   readonly state?: string | undefined;
   /** His phase, from 1 (the item's `picture`: absent = the first). */
   readonly phase: number;
-  /** The first and the last tick of the step, and the card under way: absent today (HELD_WITHOUT_ACT). */
+  /** The first and the last tick of the step, and the card under way (the rules' body.act); absent: HELD_WITHOUT_ACT. */
   readonly stateSince?: number | undefined;
   readonly until?: number | undefined;
   readonly card?: string | undefined;
