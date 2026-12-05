@@ -10,11 +10,14 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, STRIP, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
+import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
-import { allOf, boxHole, cutSink, holeOf, lessOf, sideLines, sidesOf, type Cutter } from './hole';
+import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
+import { gust } from './gust';
+import { trail } from './trail';
 import { wallsOf } from './wall-cut';
 import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
@@ -236,17 +239,449 @@ function formOf(it: WorldItem, card: Card): Form {
 /**
  * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
  * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
+ * `shade`: the falling block's shadow (shadeOf), laid on the wash and under the front and the edges.
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const p = live ? 1 : t < 0 ? 0 : t > 1 ? 1 : t;
   // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
   const under = n.outsetL - w.dark - w.pale / 2;
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
+  // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
+  if (shade) blockShade(card, shade, sink);
   front(card, p, live, sink, n, w, under);
+  if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+/** The fuse marks of a tell: how many the card counts, and how many of them are left to burn (0 to `count`, a share of one among them). */
+export interface Fuses { readonly count: number; readonly left: number }
+
+/**
+ * THE FUSE MARKS on a round mark's rim (card Bo4, game-plan/ENEMIES-bosses.md l.409: "three fuse marks on
+ * its rim burn down one after another, 0.8 s each, so the rider can count"; numbers.ts, FUSE, PICK 39 to 46,
+ * and the lead's four mends of Dec 5, 2026, 5:11 AM MT). One arc inside the rim parted into `count` equal
+ * marks with bare rim between them, the first gap about 12 o'clock. A mark that stands is a CORD: a pale
+ * line twice the rim's pale line broad, slanted dark stitches across it, in a dark surround that is whole
+ * along it and round at its two ends. Where it is burnt it leaves its ASH: a line a third as broad at half
+ * strength, laid once (pieces of a circle end to end and a half disc at its end, no part over another). Where it
+ * burns: a pale BEAD in its dark surround, and behind it, over the ash, a short pale flare that tapers to
+ * a point. The last mark clockwise burns first, each from its far end back to its near end.
+ * Laid after the front and before the two edges, as the plan orders a mark's paint (GAME-PLAN-settings.md
+ * l.137: "wash, fill, surround, pale lines, dark edge, pale edge"): the ash first, then every dark part
+ * of the cords, their pale, their stitches, and the bead with its flare last.
+ */
+function fuseMarks(card: Extract<Card, { kind: 'round' }>, fuses: Fuses, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+  const { count } = fuses;
+  const cord = w.pale * FUSE.cordOfPale;
+  const all = cord + w.surround * 2;
+  const bead = Math.max(FUSE.beadMinL, cord * FUSE.beadOfCord) / 2;
+  // The line's middle: the set length inside the painted outline, and no nearer than keeps the bead and its
+  // surround clear of the pale edge.
+  const at = card.r + n.outsetL - Math.max(FUSE.insetL, w.dark + w.pale + w.surround + bead);
+  const each = TURN / count;
+  const span = each - FUSE.gapDeg * RAD;
+  // A mark runs from the middle of its near cap to the middle of its far cap: the caps' tips are its ends.
+  const capA = all / 2 / at;
+  const run = span - capA * 2;
+  // A ring too small to hold marks longer than a bead wears none.
+  if (!(count > 0) || !(at > bead + w.surround) || !(run * at > bead * 2)) return;
+  const dark = layer(sink, n.edge, 1);
+  const pale = layer(sink, n.palette.bright, 1);
+  const faint = layer(sink, n.edge, FUSE.ashStrength);
+  const left = fuses.left > 0 ? (fuses.left < count ? fuses.left : count) : 0;
+  const from = (k: number): number => -HALF + each * k + (each - span) / 2 + capA;
+  /** The share of the mark `k` that is not yet burnt. */
+  const stands = (k: number): number => (left - k > 0 ? (left - k < 1 ? left - k : 1) : 0);
+  const px = (a: number): number => card.x + Math.cos(a) * at;
+  const py = (a: number): number => card.y + Math.sin(a) * at;
+  /**
+   * The marks' line of the breadth `b`, so long an angle (`len`) from the angle `a` on, clockwise (`way` 1)
+   * or back against the clock (-1): pieces of the circle, true to it, none over another. A piece is asked
+   * of the scene with its own two numbers and the scene keeps a shape for every such pair (view.ts,
+   * `dynamicShape`), so a line that grows shorter every frame must not ask a new one each time: the pieces
+   * are the mark's run halved again and again (numbers.ts, FUSE.halvings), the same few at every moment.
+   * What they leave is shorter than the least of them and lies at the line's far end from `a`: under the bead.
+   */
+  const pieces = (lay: Lay, a: number, len: number, way: 1 | -1, b: number): void => {
+    let gone = 0;
+    for (let j = 0, size = run; j <= FUSE.halvings; j++, size /= 2) {
+      if (len - gone < size) continue;
+      lay('sector', card.x, card.y, at + b / 2, at + b / 2, a + way * (gone + size / 2), size / 2, (at - b / 2) / (at + b / 2));
+      gone += size;
+    }
+  };
+  // The ash: where a mark is burnt, from its burning end (under the bead) or its near cap to its far cap.
+  const ash = all * FUSE.ashOfCord;
+  if (ash > 0) {
+    for (let k = 0; k < count; k++) {
+      const s = stands(k);
+      if (s >= 1) continue;
+      const a0 = from(k);
+      const a1 = from(k) + run;
+      pieces(faint, a1, run * (1 - s), -1, ash);
+      faint('sector', px(a1), py(a1), ash / 2, ash / 2, a1 + HALF, HALF, 0);
+      // A mark burnt out: its ash is round at its near end too.
+      if (!(s > 0)) faint('sector', px(a0), py(a0), ash / 2, ash / 2, a0 - HALF, HALF, 0);
+    }
+  }
+  // The cords' dark: the surround whole along each, round at its ends.
+  for (let k = 0; k < count; k++) {
+    const s = stands(k);
+    if (!(s > 0)) continue;
+    pieces(dark, from(k), run * s, 1, all);
+    dark('disc', px(from(k)), py(from(k)), all / 2, all / 2, 0);
+    if (s >= 1) dark('disc', px(from(k) + run), py(from(k) + run), all / 2, all / 2, 0);
+  }
+  // Their pale, and the stitches across it: counted from the near end, so none moves while the mark burns.
+  const slant = FUSE.stitchDeg * RAD;
+  const step = cord * FUSE.stitchStep;
+  const stitch = cord * FUSE.stitchOfCord;
+  const long = Math.sin(slant) > 0 ? (cord + w.surround) / Math.sin(slant) : 0;
+  // How far a stitch reaches along the cord from its own middle: a whole mark's last one ends before the cap.
+  const reach = (long * Math.abs(Math.cos(slant)) + stitch * Math.sin(slant)) / 2;
+  for (let k = 0; k < count; k++) {
+    const s = stands(k);
+    if (!(s > 0)) continue;
+    pieces(pale, from(k), run * s, 1, cord);
+    pale('disc', px(from(k)), py(from(k)), cord / 2, cord / 2, 0);
+    if (s >= 1) pale('disc', px(from(k) + run), py(from(k) + run), cord / 2, cord / 2, 0);
+    if (!(step > 0) || !(stitch > 0) || !(long > 0)) continue;
+    const upTo = s >= 1 ? run * at - reach : run * s * at;
+    for (let d = Math.max(step / 2, reach); d <= upTo; d += step) {
+      const a = from(k) + d / at;
+      dark('box', px(a), py(a), long, stitch, a + HALF + slant);
+    }
+  }
+  // The bead where a mark burns, and its flare behind it: over the ash, no farther than the mark's far cap.
+  for (let k = 0; k < count; k++) {
+    const s = stands(k);
+    if (!(s > 0) || !(s < 1)) continue;
+    const a = from(k) + run * s;
+    const tail = Math.min(bead * 2 * FUSE.flareOfBead, run * (1 - s) * at + all / 2);
+    // The flare: discs that grow smaller the farther from the bead, each a quarter of the cord on from the last.
+    const pieces = Math.max(1, Math.ceil((tail * 4) / cord));
+    const flare: [number, number][] = [];
+    for (let i = 1; i <= pieces; i++) {
+      const r = (cord / 2) * (1 - i / (pieces + 1));
+      const d = (tail * i) / pieces - r;
+      if (d > 0 && r > 0) flare.push([a + d / at, r]);
+    }
+    dark('disc', px(a), py(a), bead + w.surround, bead + w.surround, 0);
+    for (const [b, r] of flare) dark('disc', px(b), py(b), r + w.surround, r + w.surround, 0);
+    for (const [b, r] of flare) pale('disc', px(b), py(b), r, r, 0);
+    pale('disc', px(a), py(a), bead, bead, 0);
+  }
+}
+
+/**
+ * The fuse marks an item wears: those of the card, on the tell of a whole round mark with the word of the
+ * fuse (numbers.ts, FUSE.word); null for every other item and where the data names no such card. How many
+ * are left is counted back from the tick the mark goes live on (PICK 41); with no clock, the tell's own
+ * share parted evenly among them. Never a throw.
+ */
+function fusesOf(it: WorldItem, card: Card, sink: WorldSink): Fuses | null {
+  if (it.mark !== FUSE.word || it.form === 'live' || card.kind !== 'round' || card.hole > 0) return null;
+  const of = fuseCard();
+  if (!of) return null;
+  const { liveAt } = it;
+  let left: number;
+  if (liveAt !== undefined && Number.isFinite(liveAt) && sink.now !== undefined) left = (liveAt - sink.now) / of.ticks;
+  else left = of.count * (1 - (it.t > 0 ? (it.t < 1 ? it.t : 1) : 0));
+  return { count: of.count, left: left > 0 ? left : 0 };
+}
+
+/** The falling block's shadow at a moment: how broad (its radius), how dark its heart, how soft its rim and in how many discs, its colour. */
+export interface Shade { readonly r: number; readonly heart: number; readonly featherL: number; readonly steps: number; readonly colour: number }
+
+/**
+ * THE FALLING BLOCK'S SHADOW (card S2, game-plan/ENEMIES-bosses.md l.442: "the block's shadow grows inside
+ * it as the fill closes"; numbers.ts, DROP, PICK 49 and 50): the shade a whole round mark wears whose item
+ * says the word of the block; null for every other item, where the data names no block and where the mark
+ * has no size. Over the tell it grows from a share of the block's footprint to the footprint, darkens from
+ * a share of the block's own strength to that strength (the lead's ruling, DROP.deeper), and its rim
+ * firms from a soft one to the contact shadow's feather (DROP.softFrom: a thing nearing the ground), each
+ * straight with the tell's share `t` (the same share the mark's front closes by: it reads no clock); in the
+ * strike it is whole and its rim the last frame's. Never broader than the mark, its rim never more than
+ * its own radius. Never a throw.
+ */
+function shadeOf(it: WorldItem, card: Card): Shade | null {
+  if (it.mark !== DROP.word || card.kind !== 'round' || card.hole > 0 || !(card.r > 0)) return null;
+  const of = dropCard();
+  if (!of) return null;
+  const p = it.form === 'live' ? 1 : it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
+  const whole = of.blockR < card.r ? of.blockR : card.r;
+  const r = whole * (DROP.from + (1 - DROP.from) * p);
+  const soft = DROP.softFrom + (1 - DROP.softFrom) * p;
+  const feather = of.featherL * soft;
+  // As many more discs as the rim is wider: no step of it coarser than at the tell's end.
+  return { r, heart: of.full * (DROP.faintFrom + (1 - DROP.faintFrom) * p), featherL: feather < r ? feather : r, steps: 1 + Math.ceil((DROP.steps - 1) * soft - 1e-9), colour: of.colour };
+}
+
+/**
+ * The shade laid: a round shade about the mark's middle, its rim soft: `steps` discs of one strength, one
+ * in another over the feather, all of them one on another the heart's strength. Discs alone: a shade that
+ * grows asks no new shape of the sink from frame to frame.
+ */
+function blockShade(card: Card, shade: Shade, sink: WorldSink): void {
+  const steps = shade.steps;
+  const each = 1 - Math.pow(1 - shade.heart, 1 / steps);
+  for (let i = 0; i < steps; i++) {
+    const ri = shade.r - (steps > 1 ? (shade.featherL * i) / (steps - 1) : 0);
+    if (ri > 0) sink.add('disc', card.x, card.y, ri, ri, 0, shade.colour, each);
+  }
+}
+
+/**
+ * THE STRIPED LINGERING PATCH (FX8-4): a round mark that stays and hurts while it stays (caltrops, pools,
+ * clouds: game-plan/ENEMIES-bosses.md l.158, l.338 "stay as sharp ground for 3.0 s, drawn as a striped mark").
+ * ENEMIES-behaviours.md l.55: "the separate pale rim arc drains; the outline and stripes hold ... Keep every
+ * harmful stripe and fixed rim to the last harmful frame ... The draining arc is not a shrinking hit area."
+ * The grown footprint and its wash at the strike's strength; stripes of `Core stroke` with plain gaps and
+ * never a whole fill; one pale arc in its dark surround, a set length inside the painted outline, whole when
+ * the patch is laid and drained from its far end back to 12 o'clock as the live time is spent (the fixture
+ * of research/round6/tools/mark_paint.py, l.325 to l.329; numbers.ts, PATCH); the two edges of every danger
+ * mark. The order is the plan's (GAME-PLAN-settings.md l.137): wash, fill, surround, pale lines, dark edge,
+ * pale edge.
+ * `spent`: the share of the live time gone, 0 to 1. `tol`: how far a stripe's round end may lie off its
+ * circle, in L. `accent`: the strike's first frame, as `paintDanger` has it.
+ * Each stripe is one box between the places where its farther side meets the rim, and at each end a
+ * triangle with a right corner out to where its nearer side meets it, with the piece between that
+ * triangle and the rim's arc (`segment`): the pieces lie side by side and none over another (a translucent
+ * piece laid twice is darker). The stripes end under the pale edge, `tol` to either side of its middle,
+ * as every translucent part of a mark ends under it.
+ */
+export function paintPatch(card: Extract<Card, { kind: 'round' }>, spent: number, sink: WorldSink, accent = false, tol = 0, about: { readonly x: number; readonly y: number } | null = null): void {
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
+  const under = n.outsetL - w.dark - w.pale / 2;
+  fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb), card, under);
+  // The stripes: lines of one lattice of the ground (numbers.ts, PICK 35), `d` a stripe's place across them
+  // from the patch's middle.
+  const run = Math.hypot(PATCH.runX, PATCH.runY);
+  const ux = PATCH.runX / run;
+  const uy = PATCH.runY / run;
+  const pitch = (PATCH.stepL * Math.abs(PATCH.runY)) / run;
+  const wide = Math.min(Math.max(n.darkL, n.darkPt * w.point) * PATCH.lineOfDark, pitch / 2);
+  const rim = card.r + under + tol;
+  if (rim > 0 && pitch > 0 && wide > 0) {
+    const core = layer(sink, n.palette.core, n.stripeStrength);
+    const rot = Math.atan2(uy, ux);
+    const mid = card.x * -uy + card.y * ux;
+    const first = Math.ceil((mid - rim - wide / 2) / pitch - 0.5);
+    const last = Math.floor((mid + rim + wide / 2) / pitch - 0.5);
+    // A place of the patch by its length along the stripes and across them, from the patch's middle.
+    const px = (along: number, across: number): number => card.x + ux * along - uy * across;
+    const py = (along: number, across: number): number => card.y + uy * along + ux * across;
+    for (let k = first; k <= last; k++) {
+      const d = (k + 0.5) * pitch - mid;
+      // The stripe's two sides: the one nearer the patch's middle and the one farther from it.
+      const [near, far] = Math.abs(d - wide / 2) <= Math.abs(d + wide / 2) ? [d - wide / 2, d + wide / 2] : [d + wide / 2, d - wide / 2];
+      if (!(Math.abs(near) < rim)) continue;
+      const reach = Math.sqrt(rim * rim - near * near);
+      if (!(Math.abs(far) < rim)) {
+        // Only its nearer side lies in the patch: the piece between that side and the rim.
+        segment(core, card.x, card.y, rim, px(-reach, near), py(-reach, near), px(reach, near), py(reach, near), tol * 2);
+        continue;
+      }
+      const inner = Math.sqrt(rim * rim - far * far);
+      core('box', px(0, d), py(0, d), inner * 2, wide, rot);
+      for (const end of [-1, 1] as const) {
+        const ax = px(inner * end, far);
+        const ay = py(inner * end, far);
+        const bx = px(reach * end, near);
+        const by = py(reach * end, near);
+        right(core, px(inner * end, near), py(inner * end, near), ax, ay, bx, by, 0);
+        segment(core, card.x, card.y, rim, ax, ay, bx, by, tol * 2);
+      }
+    }
+  }
+  // The draining arc: its pale line's outer side a set length inside the painted outline, clear of the edges.
+  const left = 1 - (spent > 0 ? (spent < 1 ? spent : 1) : 0);
+  const line = w.pale;
+  const at = card.r + n.outsetL - Math.max(PATCH.arcInsetL, w.dark + w.pale + w.surround) - line / 2;
+  if (left > 0 && at > 0 && about) {
+    // A patch of a cast: its line stands where the hand of a clock about the cast's middle has not yet
+    // come, from 12 o'clock clockwise; the sink it is laid through keeps this patch's share of the field.
+    const cap = w.surround / at;
+    const runs = left < 1 ? wipeRuns(card.x, card.y, at, about.x, about.y, TURN * left) : [[-HALF, -HALF + TURN, 0] as const];
+    for (const [from, to, capped] of runs) arcLine(layer(sink, n.edge, 1), card.x, card.y, at, from - cap * capped, to + cap * capped, line + w.surround * 2);
+    for (const [from, to] of runs) arcLine(layer(sink, n.palette.bright, 1), card.x, card.y, at, from, to, line);
+  } else if (left > 0 && at > 0) {
+    // From 12 o'clock clockwise on the screen (y down). The surround runs round the line's two ends.
+    const from = -HALF;
+    const to = from + TURN * left;
+    const cap = left < 1 ? w.surround / at : 0;
+    arcLine(layer(sink, n.edge, 1), card.x, card.y, at, from - cap, to + cap, line + w.surround * 2);
+    arcLine(layer(sink, n.palette.bright, 1), card.x, card.y, at, from, to, line);
+  }
+  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+// A piece between a chord and its arc is parted no deeper than this (each step leaves a quarter of the height).
+const SEGMENT_DEEP = 4;
+
+/**
+ * The piece of a disc between a chord (from a to b, both on the circle about x, y of the radius r) and its
+ * arc, where it is the lesser piece: a triangle with two equal sides, its point on the arc's middle, and
+ * the two pieces left beside it in the same way, until what is left stands no higher than `off` over its
+ * chord. What is left is not laid: it lies within `off` of the circle.
+ */
+function segment(lay: Lay, x: number, y: number, r: number, ax: number, ay: number, bx: number, by: number, off: number, deep = 0): void {
+  const mx = (ax + bx) / 2;
+  const my = (ay + by) / 2;
+  const from = Math.hypot(mx - x, my - y);
+  if (!(from > 0) || !(r - from > off) || deep >= SEGMENT_DEEP) return;
+  const px = x + ((mx - x) / from) * r;
+  const py = y + ((my - y) / from) * r;
+  equalSided(lay, px, py, ax, ay, bx, by);
+  segment(lay, x, y, r, ax, ay, px, py, off, deep + 1);
+  segment(lay, x, y, r, px, py, bx, by, off, deep + 1);
+}
+
+// The places of a circle a wipe is asked at, and the halvings that find where it ends between two of them.
+const WIPE_PLACES = 720;
+const WIPE_HALVINGS = 24;
+
+/**
+ * The pieces of the circle about x, y of the radius `r` that a clock's hand about mx, my has not yet come
+ * to: the places whose bearing about that middle, from 12 o'clock clockwise on the screen (y down), is less
+ * than `upTo`. Each as its two ways on the circle (growing clockwise, the first from -HALF on) and 1: both
+ * its ends are ends of the line (the surround runs round them). None where no place of the circle is left.
+ */
+function wipeRuns(x: number, y: number, r: number, mx: number, my: number, upTo: number): (readonly [number, number, number])[] {
+  const left = (a: number): boolean => {
+    const b = Math.atan2(x + Math.cos(a) * r - mx, -(y + Math.sin(a) * r - my));
+    return (b < 0 ? b + TURN : b) < upTo;
+  };
+  /** Between a place that is left and one that is not: the way where the line ends. */
+  const end = (yes: number, no: number): number => {
+    for (let i = 0; i < WIPE_HALVINGS; i++) {
+      const mid = (yes + no) / 2;
+      if (left(mid)) yes = mid; else no = mid;
+    }
+    return yes;
+  };
+  const step = TURN / WIPE_PLACES;
+  const at = (k: number): number => -HALF + k * step;
+  let first = -1;
+  for (let k = 0; k < WIPE_PLACES && first < 0; k++) if (!left(at(k))) first = k;
+  // Every place asked is left: the whole circle (a hand that has not started, or a middle far off).
+  if (first < 0) return [[-HALF, -HALF + TURN, 0]];
+  const runs: (readonly [number, number, number])[] = [];
+  let from = Number.NaN;
+  for (let i = 1; i <= WIPE_PLACES; i++) {
+    const k = first + i;
+    const now = left(at(k));
+    const was = left(at(k - 1));
+    if (now && !was) from = end(at(k), at(k - 1));
+    else if (!now && was) runs.push([from, end(at(k - 1), at(k)), 1]);
+  }
+  return runs;
+}
+
+/** A disc of a cast: a patch's card, not grown. */
+interface Disc { readonly x: number; readonly y: number; readonly r: number }
+// Two discs are one where their middles and radii differ by less than this, in L.
+const ONE_DISC = 1e-6;
+
+/**
+ * THE CAST OF A PATCH (the lead's ruling of Dec 5, 2026, 4:22 AM MT: "ONE outline about the union of the
+ * cast's discs, the wash laid ONCE over the union (an overlap no darker than the rest) ... The scene hands
+ * each patch the discs of its cast"; the field as the scene's builder said yes to it, 4:27 AM MT: `cast`,
+ * the card's discs of every live patch of the item's group, its own among them, the same list on each).
+ * The contract's item does not carry the word yet (src/contracts/world.ts is the contract's builder's), so
+ * it is read here as a thing that may not be there, and nothing of it is kept.
+ * Null where there is none of two discs or more, where a disc of it is no disc, or where the patch's own
+ * is not among them: the patch is then painted alone, as before.
+ */
+function castOf(it: WorldItem, card: Extract<Card, { kind: 'round' }>): { discs: Disc[]; own: number } | null {
+  const said: unknown = (it as { cast?: unknown }).cast;
+  if (!Array.isArray(said) || said.length < 2) return null;
+  const discs: Disc[] = [];
+  let own = -1;
+  for (const d of said as unknown[]) {
+    if (typeof d !== 'object' || d === null) return null;
+    const { x, y, r } = d as { x?: unknown; y?: unknown; r?: unknown };
+    if (typeof x !== 'number' || typeof y !== 'number' || typeof r !== 'number' || !Number.isFinite(x) || !Number.isFinite(y) || !(r > 0) || !Number.isFinite(r)) return null;
+    if (own < 0 && Math.abs(x - card.x) < ONE_DISC && Math.abs(y - card.y) < ONE_DISC && Math.abs(r - card.r) < ONE_DISC) own = discs.length;
+    discs.push({ x, y, r });
+  }
+  return own < 0 ? null : { discs, own };
+}
+
+/**
+ * A patch's share of its cast's field, as what cuts the rest of it away. PICK 37 (the lead's ruling of Dec
+ * 5, 2026, 4:22 AM MT says what is seen, "ONE outline about the union", not how four items lay it; card M3,
+ * game-plan/ENEMIES-bosses.md l.336, four rings "1.4 L apart"): each item lays a share. To undo: `shareOf`
+ * answers no cut and each patch is painted whole. The field is the union of the
+ * painted discs; it is parted among them by the straight lines on which two painted outlines cross (a
+ * place is the disc's whose painted outline it lies deepest in, by the square of the length), so the
+ * shares touch, none lies over another, and together they are the union: what each patch lays inside its
+ * share is laid once, and the two edges that are left are the union's outline. A straight cut is true.
+ * `grown`: how far a disc is painted beyond its card. Null: the whole patch lies in another's share.
+ */
+function shareOf(cast: { discs: readonly Disc[]; own: number }, grown: number): Cutter[] | null {
+  const me = cast.discs[cast.own]!;
+  const mine = me.r + grown;
+  const out: Cutter[] = [];
+  for (let j = 0; j < cast.discs.length; j++) {
+    if (j === cast.own) continue;
+    const d = cast.discs[j]!;
+    const theirs = d.r + grown;
+    const dx = d.x - me.x;
+    const dy = d.y - me.y;
+    const apart = Math.hypot(dx, dy);
+    if (apart < ONE_DISC) {
+      // One middle: the greater has it all; of two that are one disc, the first of the list.
+      if (theirs > mine + ONE_DISC || (Math.abs(theirs - mine) <= ONE_DISC && j < cast.own)) return null;
+      continue;
+    }
+    // Their painted outlines do not meet: nothing of this patch is the other's.
+    if (apart >= mine + theirs) continue;
+    // The other's: where 2 p.d is more than this (the line through the two places the outlines cross).
+    const k = d.x * d.x + d.y * d.y - me.x * me.x - me.y * me.y - theirs * theirs + mine * mine;
+    out.push(lessOf([[-dx, -dy, -k / 2]]));
+  }
+  return out;
+}
+
+/**
+ * The middle of a cast, about which its one arc drains. PICK 38 (the same ruling: "ONE arc for the cast,
+ * along the union's outline inside it"; it names no middle and no way of draining; the fixture's arc,
+ * research/round6/tools/mark_paint.py l.329, drains about its one disc's middle from 12 o'clock): the mean
+ * of the discs' middles, and the line wiped as by a clock's hand about it (`wipeRuns`), which for one disc
+ * is the fixture's own. The line's length does not drain evenly so. To undo: drain it by its length.
+ */
+function middleOf(discs: readonly Disc[]): { x: number; y: number } {
+  let x = 0;
+  let y = 0;
+  for (const d of discs) { x += d.x; y += d.y; }
+  return { x: x / discs.length, y: y / discs.length };
+}
+
+/**
+ * Whether an item is a striped patch: a whole round mark in its strike that carries the word of lingering
+ * ground (numbers.ts, PATCH.word). Its tell is the mark's own (card M3, ENEMIES-bosses.md l.336: "four
+ * Landing rings (FX6-7, way B)"), and a ring, a cone and a lane are never one.
+ */
+function patchOf(it: WorldItem, card: Card): card is Extract<Card, { kind: 'round' }> {
+  return it.mark === PATCH.word && it.form === 'live' && card.kind === 'round' && !(card.hole > 0);
+}
+
+/**
+ * The share of a live mark's time that is spent (src/contracts/world.ts, WorldItem.liveAt: "the share of its
+ * live time that is spent is that over `endAt - liveAt`"). PICK (no line says what a patch wears where its
+ * item or its sink says no clock): 0, the arc whole, so a patch never tells less time than is left.
+ */
+function spentOf(it: WorldItem, sink: WorldSink): number {
+  const { liveAt, endAt } = it;
+  if (liveAt === undefined || endAt === undefined || sink.now === undefined || !(endAt > liveAt)) return 0;
+  const spent = (sink.now - liveAt) / (endAt - liveAt);
+  return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
 function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number): void {
@@ -490,12 +925,24 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const tol = w.pale * STRIP.rimOff;
   const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol);
   if (!walls) return;
-  if (all.length === 0) {
-    paintDanger(card, it.t, it.form === 'live', sink, strikesNow(it, sink));
+  // A striped patch is cut as every mark is, by the same sink; a patch of a cast lays its share of the
+  // cast's field alone, and its arc drains about the cast's middle.
+  const patch = patchOf(it, card);
+  const cast = patch ? castOf(it, card) : null;
+  const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
+  if (!share) return;
+  const about = cast ? middleOf(cast.discs) : null;
+  const paint = (into: WorldSink): void => {
+    if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card));
+  };
+  const cuts = share.length > 0 ? [...all, ...share] : all;
+  if (cuts.length === 0) {
+    paint(sink);
     return;
   }
   const lap = lapOf(sink);
-  paintDanger(card, it.t, it.form === 'live', cutSink(sink, allOf(all), tol, lap, lap * STRIP.lapMost), strikesNow(it, sink));
+  paint(cutSink(sink, allOf(cuts), tol, lap, lap * STRIP.lapMost));
   if (hole) sideLines(layer(walls.length > 0 ? cutSink(sink, allOf(walls), tol, lap, lap * STRIP.lapMost) : sink, STRIP.line, 1), hole, card, n.outsetL, w.pale);
 }
 
@@ -539,10 +986,14 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
   const tol = w.pale * STRIP.rimOff;
   const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol);
   if (!walls) return;
+  // The line of a patch of a cast is the field's: its share of the union's outline alone (dangerOf).
+  const cast = patchOf(it, card) ? castOf(it, card) : null;
+  const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
+  if (!share) return;
   const lap = lapOf(sink);
   // What cuts the mark under the bodies cuts its line, in the same order; the maker's box after them.
   const less = (cutters: Cutter[]): WorldSink => {
-    const by = box ? [...cutters, box] : cutters;
+    const by = box || share.length > 0 ? [...cutters, ...share, ...(box ? [box] : [])] : cutters;
     return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost) : sink;
   };
   stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
@@ -579,6 +1030,16 @@ export function warning(it: WorldItem, sink: WorldSink): void {
   // this row that carries the word all the same lays nothing, so no warning is ever painted whole above the
   // bodies. To undo: take this line out, and the one test of line.test.ts that names it.
   if (it.line) return;
+  // The Fox's dust trail (trail.ts): no mark with a card, and nothing of a danger mark's.
+  if (it.look === TRAIL.look) {
+    trail(it, sink);
+    return;
+  }
+  // The Rallying Roar's gust (gust.ts): litter in motion, no mark with a card.
+  if (it.look === GUST.look) {
+    gust(it, sink);
+    return;
+  }
   if (it.look === ENTRY_LOOK || it.look === SOLID_LOOK || it.look === NEUTRAL_LOOK) {
     // A mark that hurts nobody is cut by its hole and by the walls as every mark is, and carries no line: the
     // strip's line says where the safe ground begins in a mark that hurts, and here nothing hurts.
@@ -586,11 +1047,13 @@ export function warning(it: WorldItem, sink: WorldSink): void {
     const card = entry ? null : cardFor(it);
     const n = numbersFor(sink);
     const tol = widths(n, sink.pointL, false, sink.pixelL).pale * STRIP.rimOff;
-    const { walls, all } = cutsOf(it, !card || card.kind !== 'lane', n, tol);
+    // An entry mark drawn inward of its item's place is cut by the ring and by the walls' bodies alone: the
+    // walls' shadow is told from the item's own place (wall-cut.ts, wedges), which is not the drawing's.
+    const { walls, all } = cutsOf(it, card ? card.kind !== 'lane' : !ringNamed(it), n, tol);
     if (!walls) return;
     const into = all.length > 0 ? cutSink(sink, allOf(all), tol, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink;
     if (!card) {
-      entryMark(it, into);
+      entryMark(it, into, entry && ENTRY_BROAD.inGame);
       return;
     }
     const form = formOf(it, card);
@@ -599,6 +1062,20 @@ export function warning(it: WorldItem, sink: WorldSink): void {
     return;
   }
   dangerOf(it, sink);
+}
+
+/**
+ * The entry mark by hand, with the broad line (`broad`) asked or not, cut by the walls as `warning` cuts it:
+ * for the tests and the dev page, while `ENTRY_BROAD.inGame` is false (numbers.ts, PICK 53: the broad line is
+ * kept, off). Nothing of the game calls it.
+ */
+export function entryByHand(it: WorldItem, sink: WorldSink, broad: boolean): void {
+  if (it.line) return;
+  const n = numbersFor(sink);
+  const tol = widths(n, sink.pointL, false, sink.pixelL).pale * STRIP.rimOff;
+  const { walls, all } = cutsOf(it, !ringNamed(it), n, tol);
+  if (!walls) return;
+  entryMark(it, all.length > 0 ? cutSink(sink, allOf(all), tol, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink, broad);
 }
 
 /** A line of a neutral cue: its graphite outer, and its inner (off-white, or a solid's tan) one dark edge short of every side. */
@@ -762,25 +1239,112 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
   }
 }
 
+/** Where an entry mark is drawn, how far its outer lip is from its middle, and how it is turned. */
+export interface EntryDrawn { readonly x: number; readonly y: number; readonly r: number; readonly angle: number }
+
+/** The breadth of an entry mark's line: the neutral cue's, or the broad one by its rule (numbers.ts, ENTRY_BROAD). */
+function entryLine(w: Widths, broad: boolean): number {
+  return broad ? (w.dark * 2 + w.pale * ENTRY_BROAD.pale) / ENTRY_BROAD.left : w.dark * CUE.widthInDarks;
+}
+
+/** Whether an entry mark's item names the ring: its wall more than nought, its middle a place other than the item's. */
+function ringNamed(it: WorldItem): boolean {
+  if (!(it.size2 > 0) || !Number.isFinite(it.size2)) return false;
+  const far = Math.hypot(it.x2 - it.x, it.y2 - it.y);
+  return Number.isFinite(far) && far > 0;
+}
+
+/**
+ * WHERE AN ENTRY MARK IS DRAWN (the lead's ruling of Dec 5, 2026, 7:36 AM MT; numbers.ts, PICK 53). The
+ * rules' mark stays on the ring wall: the item's `x`, `y`. Where the item names the ring (`x2`, `y2` its
+ * middle, `size2` its wall) the DRAWING's middle lies one of its own drawn radii from that point toward the
+ * ring's middle, so that the circle stands whole inside the wall and its outer lip touches the wall at the
+ * rules' point; and it is turned so that its first arc's middle faces the ring's middle (a GAP then lies at
+ * the wall, where the helper steps in), the item's `angle` on from there. The drawn radius is the item's
+ * `size` and the line's breadth: `r`.
+ * An item that names no ring is drawn on its own place, turned by its own angle: every mark of today.
+ * It never throws.
+ */
+export function entryDrawn(it: WorldItem, sink: WorldSink, broad = false): EntryDrawn {
+  const r = it.size + entryLine(widths(numbersFor(sink), sink.pointL, false, sink.pixelL), broad);
+  const angle = Number.isFinite(it.angle) ? it.angle : 0;
+  if (!ringNamed(it) || !Number.isFinite(r)) return { x: it.x, y: it.y, r, angle };
+  const dx = it.x2 - it.x;
+  const dy = it.y2 - it.y;
+  const far = Math.hypot(dx, dy);
+  // Never past the ring's middle (a ring smaller than the mark: no ring of the game).
+  const by = Math.min(r, far);
+  // The bearing of the first arc's middle on a mark that is not turned.
+  const first = (CUE.firstDeg * RAD) + (CUE.arcDeg * RAD) / 2;
+  return { x: it.x + (dx / far) * by, y: it.y + (dy / far) * by, r, angle: Math.atan2(dy, dx) - first + angle };
+}
+
 /**
  * A neutral cue on a circle (GAME-PLAN-settings.md l.119 and l.120): arcs that never close, each with a
  * graphite outer and an off-white inner; no wash, no front, no countdown. It is not grown (l.138).
  */
-function entryMark(it: WorldItem, sink: WorldSink): void {
+function entryMark(it: WorldItem, sink: WorldSink, broad: boolean): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, false, sink.pixelL);
-  const wide = w.dark * CUE.widthInDarks;
+  const wide = entryLine(w, broad);
   const r = it.size + wide / 2;
+  // Drawn inward of the rules' point and turned in where the item names the ring (entryDrawn).
+  const at = entryDrawn(it, sink, broad);
   const outer = layer(sink, NEUTRAL.outer, 1);
   const inner = layer(sink, NEUTRAL.inner, 1);
   const half = (CUE.arcDeg * RAD) / 2;
   // The inner line stops short of the arc's two ends by the outer's width.
   const short = w.dark / r;
+  // The mark is turned in place by the item's angle (ENEMIES-lords.md l.119: "The arcs turn slowly in
+  // place"); an angle that is no number is nought, the fixture's bearings, and the scene hands nought today.
+  const turned = at.angle;
+  const thin = wide - w.dark * 2;
   for (let i = 0; i < CUE.arcs; i++) {
-    const mid = CUE.firstDeg * RAD + (TURN * i) / CUE.arcs + half;
-    arcLine(outer, it.x, it.y, r, mid - half, mid + half, wide);
-    arcLine(inner, it.x, it.y, r, mid - half + short, mid + half - short, wide - w.dark * 2);
+    const mid = turned + CUE.firstDeg * RAD + (TURN * i) / CUE.arcs + half;
+    arcLine(outer, at.x, at.y, r, mid - half, mid + half, wide);
+    arcLine(inner, at.x, at.y, r, mid - half + short, mid + half - short, thin);
   }
+}
+
+/**
+ * THE GAPS OF A RING'S BAND: the clear way of each UNBARRED gate (kit/REQUESTS.md R115, ruled yes Dec 4,
+ * 2026, 1:19 PM MT: "The scene hands `fight.ring.gates` to a painter of `src/world/`; the band is not drawn
+ * between the jambs of an unbarred gate"), each as what cuts the band there.
+ * The scene's word (its rev for T48, kinds.ts, DrawItem.gates: the rules' own list, BossRing.gates, each
+ * `{ dir, open }`: the angle of the gate's middle from the ring's middle, and whether it is unbarred). The
+ * contract's item does not carry it yet, so it is read as a thing that may not be there and nothing of it
+ * is kept.
+ * PICK 55 (R115 names the jambs and no width; src/sim/contract/types.ts, BossRing.gates: "A gate's width is
+ * a named number of the data, not a field", and the data holds none yet): THE JAMBS ARE THE FLOORS'
+ * BUILDER'S, who paints the gate over this band (src/world/floors/ring-gate.ts: "The two jambs are straight
+ * and parallel, so the clear way is the pick at every depth of the wall"; src/world/floors/look.ts,
+ * RING_GATE.widthL: his pick under the one name `runner_ring_gate_width_L`). The gap is a straight slot of
+ * that width along the gate's own line from the ring's middle, through the band and one band's width past
+ * each of its faces (the edges' own lines lie inside the band), on the gate's side of the ring alone. So
+ * the band ends where his posts stand, whatever the width becomes. To undo: this function answers no gap.
+ * A list that is none, a gate that is no thing, a way that is no number, an `open` that is not `true`, a
+ * ring no wider than a gate: no gap, the band whole there (more is drawn, never a picture lost). It never
+ * throws.
+ */
+function gapsOf(it: WorldItem, r: number, bandL: number): Cutter[] {
+  const said: unknown = (it as { gates?: unknown }).gates;
+  if (!Array.isArray(said) || said.length === 0) return [];
+  const half = RING_GATE.widthL / 2;
+  if (!(half > 0) || !(r > half) || !(bandL > 0)) return [];
+  // Where the jambs meet the wall's inner face, along the gate's line; the slot from a band's width inside that.
+  const from = Math.max(0, Math.sqrt(r * r - half * half) - bandL);
+  const to = r + bandL * 2;
+  const out: Cutter[] = [];
+  for (const g of said as unknown[]) {
+    if (typeof g !== 'object' || g === null) continue;
+    const { dir, open } = g as { dir?: unknown; open?: unknown };
+    if (open !== true || typeof dir !== 'number' || !Number.isFinite(dir)) continue;
+    const ux = Math.cos(dir);
+    const uy = Math.sin(dir);
+    const mid = (from + to) / 2;
+    out.push(lessOf(sidesOf({ x: it.x + ux * mid, y: it.y + uy * mid, ux, uy, half: (to - from) / 2, wide: half })));
+  }
+  return out;
 }
 
 /**
@@ -788,13 +1352,17 @@ function entryMark(it: WorldItem, sink: WorldSink): void {
  * its dark and pale edges lie on the material alone and nothing is filled inside the ring. In the boss's
  * warning it is faint, at the plan's share of its strength (ENEMIES-bosses.md l.78), where the scene and the
  * rules place it; locked, it grows to its whole strength as the wall rises (`t`); when the boss is dead it
- * fades (`t`).
+ * fades (`t`). Between the jambs of an unbarred gate it is not drawn (R115; `gapsOf`): in every state alike.
  */
-export function arena(it: WorldItem, sink: WorldSink): void {
+export function arena(it: WorldItem, whole: WorldSink): void {
   const r = it.size;
   if (!(r > 0)) return;
-  const n = numbersFor(sink);
-  const w = widths(n, sink.pointL, false, sink.pixelL);
+  const n = numbersFor(whole);
+  const w = widths(n, whole.pointL, false, whole.pixelL);
+  // The gaps of its unbarred gates: every part of the band is laid less those, cut as a mark is cut by a wall.
+  const gaps = gapsOf(it, r, n.arenaBandL);
+  const lap = lapOf(whole);
+  const sink = gaps.length > 0 ? cutSink(whole, allOf(gaps), w.pale * STRIP.rimOff, lap, lap * STRIP.lapMost) : whole;
   const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
   const dead = it.form === 'dead';
   const locked = (it.flags & FLAG_SET) !== 0 && !dead;

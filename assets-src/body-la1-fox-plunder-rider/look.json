@@ -1,0 +1,494 @@
+{
+ "name": "Fox Plunder-Rider",
+ "id": "enemy_la1_fox_plunder_rider",
+ "approved": "passed-in/EN5-3-fox-plunder-rider-cut.png",
+ "className": "Boss",
+ "takes": {
+  "move": {
+   "file": "original/t4_move.png",
+   "figures": [
+    "move-1",
+    "move-2",
+    "move-3",
+    "move-4",
+    "spare"
+   ],
+   "cal": "move-1",
+   "onGround": [
+    "move-2",
+    "move-4"
+   ],
+   "label": "The gallop, the kept take (original/t4_move.png, the fourth of four): gathered (the scale figure, the key nearest the approved pose), hind push, stretched flight, fore landing, and a second fore landing kept as a spare"
+  },
+  "rest": {
+   "file": "original/t1_rest.png",
+   "figures": [
+    "cal",
+    "rest-2",
+    "rest-3",
+    "open-1"
+   ],
+   "onGround": [
+    "open-1"
+   ],
+   "label": "Rest and the opening pose, the kept take (original/t1_rest.png, one made): the reference pose, then glancing back, adjusting the chest, halted and blowing",
+   "cal": "cal"
+  }
+ },
+ "referenceLiftFrom": "move",
+ "asReference": [
+  "rest-2",
+  "rest-3"
+ ],
+ "grid": [
+  [
+   "approved",
+   "knight",
+   "move-1"
+  ],
+  [
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  [
+   "rest-2",
+   "rest-3",
+   "open-1"
+  ]
+ ],
+ "pair": [
+  "knight",
+  "move-1"
+ ],
+ "labels": {
+  "approved": "his approved body",
+  "knight": "the knight, drawn by the game",
+  "move-1": "gallop 1, gathered",
+  "move-2": "gallop 2, hind push",
+  "move-3": "gallop 3, stretched",
+  "move-4": "gallop 4, fore landing",
+  "rest-2": "rest, glancing back",
+  "rest-3": "rest, adjusting the chest",
+  "open-1": "opening pose, halted"
+ },
+ "floors": {
+  "wide": {
+   "still": "out/work/bodies-q4/fox/floor-wide",
+   "facts": "out/work/bodies-q4/banner/herald-wide.facts.json",
+   "short": "wide window",
+   "label": "Wide window (1920 by 1080), 100 percent, {per} px a L",
+   "besideL": 1.25,
+   "groundUpL": 2.6
+  },
+  "phoneUpright": {
+   "still": "out/work/bodies-q4/fox/floor-phoneUpright",
+   "facts": "out/work/bodies-q4/banner/herald-phoneUpright.facts.json",
+   "short": "upright phone",
+   "label": "Upright phone (1179 by 2556), 100 percent, {per} px a L",
+   "besideL": -4.6,
+   "groundUpL": 2.6
+  }
+ },
+ "bigLabel": "300 percent, the same pixels: the knight beside gallop 1",
+ "title": "THE FOX PLUNDER-RIDER, FIRST SHEET: the gallop and the rest at the game's size on land 1's painted floor, beside his approved body and beside the knight",
+ "what": "The Fox Plunder-Rider, first sheet, the gallop and the rest at the game's size on land 1's floor beside his approved body and the knight, wide and upright phone at 100 and 300 percent",
+ "takesTitle": "THE FOX PLUNDER-RIDER: the two kept takes whole, at their own size, and his approved body (EN5, the right-hand figure)",
+ "takesWhat": "The Fox Plunder-Rider, the gallop's and the rest's takes whole at their own size with his approved body",
+ "approvedLabel": "His approved body, cut off the approved sheet EN5 by the sheet's own alpha",
+ "allTitle": "THE FOX PLUNDER-RIDER, FIRST SHEET: every figure at 300 percent of the {window}, the same pixels as at the game's size, on land 1's floor beside the knight",
+ "allWhat": "The Fox Plunder-Rider, first sheet, every figure at 300 percent of the {window} on land 1's floor beside the knight",
+ "says": [
+  "WHAT IS SHOWN. The floor and the knight are drawn by the game. The Fox's figures are laid on that still by this sheet's script, at the size the plan gives a Boss (his approved body's height, hooves to the top of the hoard, is the class's drawn length): he is in no pack yet, casts no shadow and nothing of the game moves him. Top row: his approved body, the knight, the first gallop key. Middle row: the other three gallop keys. Bottom row: the two rest keys and the opening pose.",
+  "HOW HE DIFFERS FROM THE KNIGHT. OUTLINE: the knight is a narrow upright shape with a tall plume, a horse's raised neck and one long straight lance; the Fox is a low wide lump with no upright line at all, the boar's head carried down at the front with two pale tusks, and a square chest of gold standing behind the rider as the highest point. He is plainly the larger and the heavier of the two on the floor. COLOUR: the knight is crimson, steel and a bay horse; the Fox is a dark brown boar under a teal cloak with a gold heap. THE ONE SHARED COLOUR is the fox's orange fur and tail, near the knight's cape: it is small, sits low behind and ends in a white tip, and I do not take one rider for the other at either window; a fresh eye should still look at it."
+ ],
+ "foot": [
+  "MY OWN FAULTS, by the kinds of kit/FAULTS.md. (1) Does not match the approved picture: four or five coins tumble behind the chest where the approved body has three; the gallop's take has no exact copy of the approved pose, so its size is set by its gathered key standing as tall as the approved body (an error of a few percent, not measured). (2) Flicker or pop, NOT YET JUDGED: these are stills; the gallop has not been played as a loop. By design only the boar's legs and trunk change through the gallop: the fox, the cloak and the chest hold still, which may read stiff. (3) One thing reads as another: the painted coins behind the chest travel with the body and could be read as gold a player may pick up. (4) Empty or unfinished: no shadow under him here, and no outline or flash pass yet. (5) Blurry: at 100 percent of the wide window the fox's face is a few pixels; he reads by cloak, tail and hoard, not by his face.",
+  "HOW MADE: 5 takes with gpt_image_2_6_flare (transparent ground, one sheet a clip, passed in: his approved body on white and the whole approved sheet EN5); 2 kept (the gallop's fourth, the rest's first), 3 gallops thrown away (first: the boar's build changed from key to key; second: the hind push reared and hid the boar's head; third: the fox, the cloak and the chest came smaller against the boar than in the approved body). MEASURED by this script before it wrote: each kept take holds the figures named; no two figures are equal pixel for pixel; every laid figure read back from the drawn patch stands as tall as its factor says and where it was laid, within 1.5 px."
+ ],
+ "referenceLiftOf": "move-1",
+ "loop": {
+  "gait": "Run",
+  "burstGait": "Sprint",
+  "gaitPick": "PICK, the card's line `a boar at Run with Sprint bursts`, game-plan/boss-cards/LA1-borderland-keep.md l.158, and the regular's rate at that gait, as the giants' painter picks the Walk rate for a boss's walk",
+  "keys": [
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  "riderColumnShare": 0.42,
+  "ticks": 24,
+  "mate": {
+   "name": "Boar Raider",
+   "part": "assets-src/body-la1-boar-raider",
+   "className": "Fodder"
+  },
+  "says_keys": {
+   "move-1": "gathered",
+   "move-2": "hind push",
+   "move-3": "stretched",
+   "move-4": "fore landing"
+  },
+  "title": "THE FOX PLUNDER-RIDER: the gallop as a loop, tick by tick at the game's rate and size on land 1's floor beside a Boar Raider running, wide window and upright phone at 100 percent",
+  "what": "The Fox Plunder-Rider, the gallop as a loop tick by tick at the game's rate and size on land 1's floor beside a Boar Raider, wide and upright phone at 100 percent",
+  "filmWhat": "The Fox Plunder-Rider, the gallop as a loop, 3 s at the game's size and at 300 percent beside the Boar Raider, wide window",
+  "says": "JUDGED ON THE STRIPS AND THE KEYS; the film of 3 s is made and I cannot watch it. Motion that stutters or floats: (1) the body touches the floor's line once a turn, at the fore landing alone; the hind push, which should push off the ground, hangs over the line as it was painted (the measure below). I ran it with that hoof set down instead and did not keep it: the rider then dips 9.4 px for one key in four; (2) at the game's Run he covers less ground in a turn of the loop than his legs reach in the stretched key (the figures below), so the hooves will slip under him; (3) four keys at this rate stand six and five ticks by turns; on a body of this size it may read choppy. Flicker or pop: the four or five coins behind the chest change places from key to key (meant as bouncing, may read as flicker); a dark shaggy tuft shows behind the rump in the gathered key and the fore landing and not in the other two. Does not match the approved picture: more coins than its three. What holds, by my eye: the fox, the cloak and the chest stay on one column and one size through the loop while the legs go round; the hem, the tail and the heap are painted anew in each key, so they are never pixel-still, but their give is small. Empty or unfinished: no shadow, no edge, no squash or lean of the code; the Boar Raider beside him stands in place too.",
+  "plant": "take"
+ },
+ "layers": {
+  "gait": "Run",
+  "burstGait": "Sprint",
+  "gaitPick": "PICK, the card's line `a boar at Run with Sprint bursts`, game-plan/boss-cards/LA1-borderland-keep.md l.158, and the regular's rate at that gait, as the giants' painter picks the Walk rate for a boss's walk",
+  "ticks": 48,
+  "seamRiders": [
+   "rider-ride-1",
+   "rider-knife-tell-3"
+  ],
+  "says_keys": {
+   "move-1": "gathered",
+   "move-2": "hind reach",
+   "move-3": "hind push",
+   "move-4": "hind leaving",
+   "move-5": "stretched",
+   "move-6": "fore touch",
+   "move-7": "fore landing",
+   "move-8": "fore leaving"
+  },
+  "says_riders": {
+   "rider-ride-1": "The first riding key",
+   "rider-ride-2": "The second riding key",
+   "rider-knife-tell-3": "The arm cocked with one broad knife, the held key of Knife Flick's tell"
+  },
+  "title": "THE FOX PLUNDER-RIDER, EIGHT KEYS OF THE BOAR UNDER THE RIDING CLIP: tick by tick at the game's rate, size and motion on land 1's floor, {window} at 100 percent",
+  "what": "The Fox Plunder-Rider, eight boar keys under the riding clip tick by tick in the game's own motion on land 1's floor, {window} at 100 percent",
+  "seamTitle": "THE FOX PLUNDER-RIDER, THE SEAM OVER THE FOUR IN-BETWEEN KEYS: two rider keys over the boar's four new keys at 300 percent of the wide window on land 1's floor",
+  "seamWhat": "The Fox Plunder-Rider, the seam over the four in-between boar keys, two rider keys at 300 percent of the wide window on land 1's floor",
+  "says": "(1) Motion that stutters or floats, THE SLIDE: it is still there by measure, and no smaller under a key than with four keys, because a key stands as long as it did (the rate is the same): a planted hoof slides about one and a half of its own widths under each key (the measure is under the strips). What the eight keys change is the step between poses: no leg jumps half a stride any more. Read from frames a tick apart (I read stills, not motion: STATED): the hind push is where it shows, one key long, the hoof carried forward under it; the fore touch runs three keys and the keys take half of it back. (2) Floats: the gathered key and the hind reach hang 9 px over the line with no shadow under them (the shadow is the code's and is not laid here). (3) The trunk rises and falls on one smooth path now, the rider a quarter of it, so the saddle moves about 6 px under his boot through a turn. (4) Flicker or pop, THE FLAP: the riding clip is still two keys, but two of ONE new sheet (the whole clip asked in one take as five steps of one swing; the two of its figures that lie nearest each other are kept): his outline moves about half as far in the cut as with the two keys before (the measure of both is under the strips), twice a turn. A true in-between did not come: the one asked first came with the hood up and its head well off the two riding keys' heads; the five steps of the second take lie as far from each other by the tool's own redrawing as the swing they were asked to show. (5) Does not match the approved picture: two coins, not three; the reins lie on the boar's neck, not in his fist; both his boots show on the near side.",
+  "seamSays": "(1) Visible seam or edge: none found by eye or by measure at the four in-between keys: no floor between him and the boar, and no dark line of the rider's edge across his middle (his boot and hem keep the dark of their own painting). (2) Parts pass through each other: he rides a quarter of the trunk's rise and fall, so the saddle and its girth move under his boot through a turn; look at the strap behind his knee from key 2 to key 6. (3) Blurry where it should be sharp: the rider's grain is finer than the boar's (he is brought down to 0.85 of his take, the boar up to 1.27). (4) One thing reads as another: the three knives stand like a fan of feathers over the hoard at this size; the tell's own sheet gives them bright steel and room between by the lead's word of 4:54 AM. (5) Does not match the approved picture: his two boots show on the near side.",
+  "shutIn": "the air under his forearm, over the boar's mane",
+  "ride": "rider-ride",
+  "stretched": "move-5",
+  "hoofRowUp": 6,
+  "seamKeys": [
+   "move-2",
+   "move-4",
+   "move-6",
+   "move-8"
+  ],
+  "seamKeysSay": "the boar's four in-between keys",
+  "filmSeconds": 3,
+  "filmOut": "out/work/bodies-q4/fox",
+  "filmWhat": "The Fox Plunder-Rider at the run, eight boar keys under the riding clip, 3 s in the game's own motion on land 1's floor, {window} at 100 percent",
+  "film": {
+   "wide": {
+    "groundDownL": 3.3,
+    "upL": 2.6,
+    "downL": 0.6,
+    "startL": 4.2
+   },
+   "phoneUpright": {
+    "groundDownL": 4.3,
+    "upL": 2.7,
+    "downL": 0.6,
+    "startL": 0.9
+   }
+  },
+  "keysPick": "the table's row Move names {table} keys; eight by the lead's leave of Dec 5, 2026, 4:54 AM MT",
+  "flapBeside": [
+   {
+    "say": "the two riding keys of the sheets before (beside/, no keys of the part now)",
+    "a": "beside/beside-ride-low",
+    "b": "beside/beside-ride-high"
+   }
+  ]
+ },
+ "clips": {
+  "caltrop": {
+   "title": "THE FOX PLUNDER-RIDER, CALTROP SPILL key by key (R1): the rider's layer over the galloping boar on land 1's floor, wide window and upright phone at 100 percent, wide at 300",
+   "what": "The Fox Plunder-Rider, Caltrop Spill key by key, the rider's layer over the galloping boar on land 1's floor, wide and upright phone at 100 percent and wide at 300",
+   "how": "HOW IT IS LAID: the boar's key, the boar's edge, the rider's key, the rider's edge, the rider set by the boar key's saddle mark (layers.json); the keys are cut keys of this part (cut-keys.py), the edges derive.py's; in no pack. The boar gallops on under the clip, so each rider key is shown over a boar key of the loop in turn. No shadow, no squash, no lean. THE CONTACT SHADOW, STATED from the code read in my tree, not run: the big bodies' painter lays the shared shadow at the feet of every big body by its look's share (src/world/bodies/big/painter.ts l.43 to l.46), and the Ogre, a boss, wears `bossShadowShare()` (ogre.ts l.99, plan.ts l.215); the Fox's own laying code is not written yet (the giants' painter, 4:53 AM), so that HE wears it is UNKNOWN until it stands.",
+   "cells": [
+    {
+     "rider": "rider-caltrop-tell-1",
+     "boar": "move-1",
+     "say": "Tell 1: twists back to the sack behind the seat"
+    },
+    {
+     "rider": "rider-caltrop-tell-2",
+     "boar": "move-2",
+     "say": "Tell 2: draws its hooked knife"
+    },
+    {
+     "rider": "rider-caltrop-tell-3",
+     "boar": "move-3",
+     "say": "Tell 3, HELD as the rings fill: the knife at the sack"
+    },
+    {
+     "rider": "rider-caltrop-strike-1",
+     "boar": "move-4",
+     "say": "Strike: the sack slit, the caltrops pouring"
+    },
+    {
+     "rider": "rider-caltrop-recovery-1",
+     "boar": "move-5",
+     "say": "Recovery 1: sheathes the knife"
+    },
+    {
+     "rider": "rider-caltrop-recovery-2",
+     "boar": "move-6",
+     "say": "Recovery 2: looks ahead"
+    },
+    {
+     "rider": "rider-caltrop-recovery-3",
+     "boar": "move-7",
+     "say": "Recovery 3: urges the boar on"
+    }
+   ],
+   "says": "(1) THE SACK, the take the lead ruled (6:15 AM): it hangs BEHIND the seat now, a pale tan bag between his hip and the fox's tail, over the boar's flank, and he reaches back and down to it; the knob at his knee is gone. It is of the rider's layer, so it hangs from him, not from the boar. (2) One thing reads as another, at 100 percent of the wide window: the sack is a pale ball half the size of his head, right beside the tail's white tip: two pale things together, and at a glance the sack can read as part of the tail. The hooked knife is a pale tick at it. In the strike's key the slit is a dark almond in the pale ball: it reads as an opened pod before it reads as a slit sack. (3) THE SPILL: the strike's key holds eight loose dark iron stars falling from the sack behind the boar, in the air, none on the floor's line. At 100 percent they are dark specks over a dark boar and a mottled floor: I do not see them fall. What a player will read of the spill is the caltrops the game lays on the floor. (4) Flicker or pop: the sack is in the first five keys alone: it comes with tell 1 and is gone after recovery 1 (the last two recovery keys are of the sheet before, without it); his hood is up in some keys and down in others; the coins behind the chest are 0 to 2 from key to key. (5) Does not match the approved picture, as at the run: two coins at the most, no reins in his fist, both boots on the near side."
+  },
+  "knife": {
+   "title": "THE FOX PLUNDER-RIDER, KNIFE FLICK key by key (R2): the rider's layer over the galloping boar on land 1's floor, wide window and upright phone at 100 percent, wide at 300",
+   "what": "The Fox Plunder-Rider, Knife Flick key by key, the rider's layer over the galloping boar on land 1's floor, wide and upright phone at 100 percent and wide at 300",
+   "how": "HOW IT IS LAID: the boar's key, the boar's edge, the rider's key, the rider's edge, the rider set by the boar key's saddle mark (layers.json); the keys are cut keys of this part (cut-keys.py), the edges derive.py's; in no pack. The boar gallops on under the clip, so each rider key is shown over a boar key of the loop in turn. No shadow, no squash, no lean. THE CONTACT SHADOW, STATED from the code read in my tree, not run: the big bodies' painter lays the shared shadow at the feet of every big body by its look's share (src/world/bodies/big/painter.ts l.43 to l.46), and the Ogre, a boss, wears `bossShadowShare()` (ogre.ts l.99, plan.ts l.215); the Fox's own laying code is not written yet (the giants' painter, 4:53 AM), so that HE wears it is UNKNOWN until it stands.",
+   "cells": [
+    {
+     "rider": "rider-knife-tell-1",
+     "boar": "move-1",
+     "say": "Tell 1: a hand to the knives at its belt, still looking ahead"
+    },
+    {
+     "rider": "rider-knife-tell-2",
+     "boar": "move-2",
+     "say": "Tell 2: the card's THREE knives drawn and fanned (the take of the lead's ruling, 5:45 AM)"
+    },
+    {
+     "rider": "rider-knife-tell-3",
+     "boar": "move-3",
+     "say": "Tell 3, HELD: the arm cocked with the THREE knives"
+    },
+    {
+     "rider": "rider-knife-strike-1",
+     "boar": "move-4",
+     "say": "Strike: the throw, the hand empty (the knives are the game's bolts)"
+    },
+    {
+     "rider": "rider-knife-recovery-1",
+     "boar": "move-5",
+     "say": "Recovery 1: turns forward"
+    },
+    {
+     "rider": "rider-knife-recovery-2",
+     "boar": "move-6",
+     "say": "Recovery 2: grabs the reins"
+    },
+    {
+     "rider": "rider-knife-recovery-3",
+     "boar": "move-7",
+     "say": "Recovery 3: leans into the run"
+    },
+    {
+     "rider": "beside-one-tell-2",
+     "boar": "move-2",
+     "say": "BESIDE, no key of the part: Tell 2 with ONE broad knife"
+    },
+    {
+     "rider": "beside-one-tell-3",
+     "boar": "move-3",
+     "say": "BESIDE, no key of the part: Tell 3 with ONE broad knife"
+    }
+   ],
+   "steel": [
+    {
+     "key": "rider-knife-tell-2",
+     "overCanvasRow": 395,
+     "leastPx": 2
+    },
+    {
+     "key": "rider-knife-tell-3",
+     "overCanvasRow": 395,
+     "leastPx": 2
+    },
+    {
+     "key": "beside-one-tell-3",
+     "overCanvasRow": 395,
+     "leastPx": 2
+    }
+   ],
+   "says": "(1) THE KNIVES, by the lead's ruling of 6:15 AM: THE THREE STAND. In the wide window at 100 percent, to my eye, tell 2 and tell 3 show three separate bright blades fanned over his raised fist, each with its dark edge and floor between them; the measure under the cells says the same (three pieces, each three px or more thick, tips clear by more than three px). The one broad knife lies beside as the choice not taken. (2) THE TWIST came with them: in tell 2 and tell 3 he is turned round in the saddle, looking back over the chest, the arm cocked behind his head, as the card has it. (3) One thing reads as another: each blade is as long as his head, and three of them fanned are as broad as his head and hood together; at a glance the fan could read as a crest of feathers or a spiked crown over him before it reads as knives. The bright steel is what says `blades`. (4) Flicker or pop between tell 1 and tell 2: tell 1 is of the sheet before (he looks ahead and reaches to his belt, no steel shown); in tell 2 he is already turned with the fan up: the draw itself is not shown. (5) The strike's key shows the arm flung back over the chest with the hand EMPTY: the knives in flight are the game's own (PICK). (6) Flicker or pop: his hood is up in the last recovery key and down in the others; the coins behind the chest are 0 to 2 from key to key. (7) Does not match the approved picture, as at the run: two coins at the most, no reins in his fist, both boots on the near side.",
+   "steelSay": {
+    "rider-knife-tell-2": "three knives fanned, the part's key",
+    "rider-knife-tell-3": "three knives, the arm cocked, the part's key",
+    "beside-one-tell-3": "one broad knife, beside"
+   }
+  },
+  "gore": {
+   "title": "THE FOX PLUNDER-RIDER, WHEEL AND GORE key by key (R3): eight baked keys on land 1's floor, wide window and upright phone at 100 percent, wide at 300",
+   "what": "The Fox Plunder-Rider, Wheel and Gore key by key, eight baked keys on land 1's floor, wide and upright phone at 100 percent and wide at 300",
+   "how": "HOW IT IS LAID: each cell is ONE BAKED KEY, the boar, the fox and the chest in one picture (the lead, 4:27 AM: `every other clip one baked key`), and its dark edge (derive.py) over it; cut keys of this part (cut-keys.py), in no pack. HOW A BAKED KEY IS CUT: its sheet is an edit of passed-in/whole-five.png (the Fox as the game lays him at the run, from this part's own keys), whose figure 1 came back unchanged and is the yardstick: the sheet's ONE factor is that figure laid whole over the passed-in one (MEASURED by the cut, keys/index.json `bakedSheets`: the tool drew figure 1 at 1.00 to 1.03 of the passed-in size in the eight sheets, and the cut makes each sheet smaller by 0.97 to 1.00 for it). A standing key stands with its own lowest paint on the anchor's line; a stretched flight hangs as far over it as the run's stretched key; across, the middle of a key's paint stands on the column of the middle of the run's figure's paint, or the key is laid over the key before it where the boar holds its pose. No squash, no lean. THE CONTACT SHADOW, STATED by the giants' painter (5:46 AM, a read of src/world/bodies/big/layered.ts l.186 and plan.ts l.215, nothing run): the Fox will wear the big bodies' shared contact shadow once, under the boar, by `bossShadowShare()`; his laying code is not written, so no test holds it; no shadow is painted into a key.",
+   "cells": [
+    {
+     "key": "gore-tell-1",
+     "say": "Tell 1: the boar plants its forefeet"
+    },
+    {
+     "key": "gore-tell-2",
+     "say": "Tell 2: wheels round"
+    },
+    {
+     "key": "gore-tell-3",
+     "say": "Tell 3, HELD: head down, tusks forward, the fox clinging"
+    },
+    {
+     "key": "gore-strike-1",
+     "say": "Strike 1: the charge, travelling"
+    },
+    {
+     "key": "gore-strike-2",
+     "say": "Strike 2: the impact, the tusks hooking up"
+    },
+    {
+     "key": "gore-recovery-1",
+     "say": "Recovery 1: the skid"
+    },
+    {
+     "key": "gore-recovery-2",
+     "say": "Recovery 2: staggers"
+    },
+    {
+     "key": "gore-recovery-3",
+     "say": "Recovery 3: comes to a stand, into the opening pose"
+    }
+   ],
+   "says": "(1) One thing reads as another, THE WHEEL: every key faces right, the first as the last. The 180 degrees are the laying code's (it faces a body by its heading); the tell shows the turn by ONE key with the boar's head toward the viewer (tell 2) between a key that pitches forward on planted forefeet (tell 1) and the head-down key. Whether the body is flipped between tell 2 and tell 3 is the giants' painter's code, not written: UNKNOWN; without the flip tell 2 reads as `the boar looks at me` and no turn is seen. (2) Does not match the card: strike 2 is `the tusks at the lane's leading edge`; the key throws the head UP with the snout high, and at 100 percent it reads as a boar squealing, close to the flinch's squeal and to the rear of Head Off; a head rammed forward and low would read as a gore. (3) Motion that floats: strike 1 has all four hooves off the floor and hangs as far over the line as the run's stretched key, by my pick; its own sheet drew it a quarter of a tile higher. (4) Flicker or pop: the fox is thrown forward in tell 1, flat along the neck in tell 3 and strike 1, upright in strike 2: read in order it is one act, but at four keys a second each change is a jump. EVERY BAKED SHEET: (a) HIS SIZE key by key is measured under the cells, by the ruler; where it cannot rule (the hamper turned, thrown clear or hidden) the size is NOT MEASURED and is said so. (b) Flicker or pop between keys: the hood, the heap in the chest and the coins behind it (0 to 3) differ from key to key, as on the run's sheets. (c) Blurry where it should be sharp: a baked key is the tool's figure made larger by 1.33 to 1.41 (the run's boar by 1.27, its rider made smaller, 0.85), so the fox of a baked key is softer than the fox of the run at 300 percent; at 100 percent I do not see it.",
+   "cellWideL": 2.5,
+   "cellAnchorL": 1.25
+  },
+  "headoff": {
+   "title": "THE FOX PLUNDER-RIDER, HEAD OFF key by key (the signature): four baked keys on land 1's floor, wide window and upright phone at 100 percent, wide at 300",
+   "what": "The Fox Plunder-Rider, Head Off key by key, four baked keys on land 1's floor, wide and upright phone at 100 percent and wide at 300",
+   "how": "HOW IT IS LAID: each cell is ONE BAKED KEY, the boar, the fox and the chest in one picture (the lead, 4:27 AM: `every other clip one baked key`), and its dark edge (derive.py) over it; cut keys of this part (cut-keys.py), in no pack. HOW A BAKED KEY IS CUT: its sheet is an edit of passed-in/whole-five.png (the Fox as the game lays him at the run, from this part's own keys), whose figure 1 came back unchanged and is the yardstick: the sheet's ONE factor is that figure laid whole over the passed-in one (MEASURED by the cut, keys/index.json `bakedSheets`: the tool drew figure 1 at 1.00 to 1.03 of the passed-in size in the eight sheets, and the cut makes each sheet smaller by 0.97 to 1.00 for it). A standing key stands with its own lowest paint on the anchor's line; a stretched flight hangs as far over it as the run's stretched key; across, the middle of a key's paint stands on the column of the middle of the run's figure's paint, or the key is laid over the key before it where the boar holds its pose. No squash, no lean. THE CONTACT SHADOW, STATED by the giants' painter (5:46 AM, a read of src/world/bodies/big/layered.ts l.186 and plan.ts l.215, nothing run): the Fox will wear the big bodies' shared contact shadow once, under the boar, by `bossShadowShare()`; his laying code is not written, so no test holds it; no shadow is painted into a key.",
+   "cells": [
+    {
+     "key": "headoff-1",
+     "say": "1: the boar rears, forefeet up"
+    },
+    {
+     "key": "headoff-2",
+     "say": "2: the fox clutches the chest, eyes wide"
+    },
+    {
+     "key": "headoff-3",
+     "say": "3: lands sideways, coins flying"
+    },
+    {
+     "key": "headoff-4",
+     "say": "4: into the opening pose"
+    }
+   ],
+   "says": "(1) Parts pass through each other, key 2: the boar is drawn turned toward the viewer, and the fox's body is gone behind the chest and the boar's neck: of him only the head, laid on the chest, and a strip of cloak are seen, so he reads as a fox's head beside the boar's head, not as a rider clutching his chest; the boar's trunk is narrower than in key 1, so the rear, which should be one held pose over two keys, changes its view between them. (2) One thing reads as another, key 3: `lands sideways` came as the boar's head turned down and toward the viewer on a body that still faces right; at 100 percent it reads as a crouch. (3) The coins: keys 1 and 2 hold three in the air behind the chest, key 3 five flying over it (six asked), key 4 two. They are painted into the keys and none lies on the floor; the rules drop five real coins at the same moment (`fox.headoff.coins`), so a player sees five that stay and five that go with the key. QUESTION under the mail. (4) Does not match the card, key 4: `into the opening pose` asked the ears flat and the look back over the shoulder; the fox sits tall with its ears up and looks ahead. EVERY BAKED SHEET: (a) HIS SIZE key by key is measured under the cells, by the ruler; where it cannot rule (the hamper turned, thrown clear or hidden) the size is NOT MEASURED and is said so. (b) Flicker or pop between keys: the hood, the heap in the chest and the coins behind it (0 to 3) differ from key to key, as on the run's sheets. (c) Blurry where it should be sharp: a baked key is the tool's figure made larger by 1.33 to 1.41 (the run's boar by 1.27, its rider made smaller, 0.85), so the fox of a baked key is softer than the fox of the run at 300 percent; at 100 percent I do not see it."
+  },
+  "open": {
+   "title": "THE FOX PLUNDER-RIDER, THE OPENING POSE (held and breathing) AND THE FLINCH: five baked keys on land 1's floor, wide window and upright phone at 100 percent, wide at 300",
+   "what": "The Fox Plunder-Rider, the opening pose and the flinch, five baked keys on land 1's floor, wide and upright phone at 100 percent and wide at 300",
+   "how": "HOW IT IS LAID: each cell is ONE BAKED KEY, the boar, the fox and the chest in one picture (the lead, 4:27 AM: `every other clip one baked key`), and its dark edge (derive.py) over it; cut keys of this part (cut-keys.py), in no pack. HOW A BAKED KEY IS CUT: its sheet is an edit of passed-in/whole-five.png (the Fox as the game lays him at the run, from this part's own keys), whose figure 1 came back unchanged and is the yardstick: the sheet's ONE factor is that figure laid whole over the passed-in one (MEASURED by the cut, keys/index.json `bakedSheets`: the tool drew figure 1 at 1.00 to 1.03 of the passed-in size in the eight sheets, and the cut makes each sheet smaller by 0.97 to 1.00 for it). A standing key stands with its own lowest paint on the anchor's line; a stretched flight hangs as far over it as the run's stretched key; across, the middle of a key's paint stands on the column of the middle of the run's figure's paint, or the key is laid over the key before it where the boar holds its pose. No squash, no lean. THE CONTACT SHADOW, STATED by the giants' painter (5:46 AM, a read of src/world/bodies/big/layered.ts l.186 and plan.ts l.215, nothing run): the Fox will wear the big bodies' shared contact shadow once, under the boar, by `bossShadowShare()`; his laying code is not written, so no test holds it; no shadow is painted into a key.",
+   "cells": [
+    {
+     "key": "open-1",
+     "say": "Opening pose, breath out: halted, blowing, looks back, ears flat"
+    },
+    {
+     "key": "open-2",
+     "say": "Opening pose, breath in: flanks out (the tail does not flick)"
+    },
+    {
+     "key": "flinch-1",
+     "say": "Flinch 1: the fox ducks"
+    },
+    {
+     "key": "flinch-2",
+     "say": "Flinch 2: the boar squeals"
+    },
+    {
+     "key": "flinch-3",
+     "say": "Flinch 3: a coin spurt"
+    }
+   ],
+   "says": "(1) THE BREATH, the 24th take as it came (the lead, 6:25 AM: both opening keys from that one take, no 25th): the two keys are one pose now: the same head looking back, the same tail, the same boar's mouth; between them the boar's flanks and the fox's chest rise a little. Does not match the card: the card's tail FLICKS at the breath; here the tail does not move at all, and the breath itself is a few pixels at 100 percent: he reads as standing still, alive only by the edge's shimmer of two redrawn keys. The tail flick is a row of the Phase 3 look list. (2) Motion that floats, the flinch: its three keys are baked at the gallop with the boar's legs in the run's gathered key, so for the length of a flinch at the run the legs stand still while he travels. (3) One thing reads as another, flinch 3: the fox sits up with its eyes shut under a spurt of four coins and reads as pleased, not as hit. (4) The spurt's coins are painted into the key, in the air over the chest; the rules drop real coins at a spill (`fox.spill.coins`): as on the Head Off sheet. EVERY BAKED SHEET: (a) HIS SIZE key by key is measured under the cells, by the ruler; where it cannot rule (the hamper turned, thrown clear or hidden) the size is NOT MEASURED and is said so. (b) Flicker or pop between keys: the hood, the heap in the chest and the coins behind it (0 to 3) differ from key to key, as on the run's sheets. (c) Blurry where it should be sharp: a baked key is the tool's figure made larger by 1.33 to 1.41 (the run's boar by 1.27, its rider made smaller, 0.85), so the fox of a baked key is softer than the fox of the run at 300 percent; at 100 percent I do not see it."
+  },
+  "entry": {
+   "title": "THE FOX PLUNDER-RIDER, THE ENTRY key by key: four baked keys on land 1's floor, wide window and upright phone at 100 percent, wide at 300",
+   "what": "The Fox Plunder-Rider, the entry key by key, four baked keys on land 1's floor, wide and upright phone at 100 percent and wide at 300",
+   "how": "HOW IT IS LAID: each cell is ONE BAKED KEY, the boar, the fox and the chest in one picture (the lead, 4:27 AM: `every other clip one baked key`), and its dark edge (derive.py) over it; cut keys of this part (cut-keys.py), in no pack. HOW A BAKED KEY IS CUT: its sheet is an edit of passed-in/whole-five.png (the Fox as the game lays him at the run, from this part's own keys), whose figure 1 came back unchanged and is the yardstick: the sheet's ONE factor is that figure laid whole over the passed-in one (MEASURED by the cut, keys/index.json `bakedSheets`: the tool drew figure 1 at 1.00 to 1.03 of the passed-in size in the eight sheets, and the cut makes each sheet smaller by 0.97 to 1.00 for it). A standing key stands with its own lowest paint on the anchor's line; a stretched flight hangs as far over it as the run's stretched key; across, the middle of a key's paint stands on the column of the middle of the run's figure's paint, or the key is laid over the key before it where the boar holds its pose. No squash, no lean. THE CONTACT SHADOW, STATED by the giants' painter (5:46 AM, a read of src/world/bodies/big/layered.ts l.186 and plan.ts l.215, nothing run): the Fox will wear the big bodies' shared contact shadow once, under the boar, by `bossShadowShare()`; his laying code is not written, so no test holds it; no shadow is painted into a key.",
+   "cells": [
+    {
+     "key": "entry-1",
+     "say": "1: bursts in, a spray of coins"
+    },
+    {
+     "key": "entry-2",
+     "say": "2: the boar skids"
+    },
+    {
+     "key": "entry-3",
+     "say": "3: the fox looks round and grins"
+    },
+    {
+     "key": "entry-4",
+     "say": "4: the boar paws the ground"
+    }
+   ],
+   "says": "(1) One thing reads as another, key 4: `the boar paws the ground` came as a boar standing with its head low; the lifted foreleg is a few pixels at 100 percent and no pawing is read. (2) One thing reads as another, key 2: the skid throws the boar's head up with the mouth open, the same head as the flinch's squeal and the gore's impact: three clips share one silhouette of the head. (3) Key 1 holds six coins in the air over and behind the chest, the card's `spray of coins`; none on the floor. The gate it bursts through is the scene's and is in no key. (4) Motion that floats: key 1 has all four hooves off the floor and hangs over the line as the run's stretched key does, by my pick. EVERY BAKED SHEET: (a) HIS SIZE key by key is measured under the cells, by the ruler; where it cannot rule (the hamper turned, thrown clear or hidden) the size is NOT MEASURED and is said so. (b) Flicker or pop between keys: the hood, the heap in the chest and the coins behind it (0 to 3) differ from key to key, as on the run's sheets. (c) Blurry where it should be sharp: a baked key is the tool's figure made larger by 1.33 to 1.41 (the run's boar by 1.27, its rider made smaller, 0.85), so the fox of a baked key is softer than the fox of the run at 300 percent; at 100 percent I do not see it.",
+   "cellWideL": 2.6,
+   "cellAnchorL": 1.3
+  },
+  "escape": {
+   "title": "THE FOX PLUNDER-RIDER, THE ESCAPE key by key: three baked keys on land 1's floor, wide window and upright phone at 100 percent, wide at 300",
+   "what": "The Fox Plunder-Rider, the escape key by key, three baked keys on land 1's floor, wide and upright phone at 100 percent and wide at 300",
+   "how": "HOW IT IS LAID: each cell is ONE BAKED KEY, the boar, the fox and the chest in one picture (the lead, 4:27 AM: `every other clip one baked key`), and its dark edge (derive.py) over it; cut keys of this part (cut-keys.py), in no pack. HOW A BAKED KEY IS CUT: its sheet is an edit of passed-in/whole-five.png (the Fox as the game lays him at the run, from this part's own keys), whose figure 1 came back unchanged and is the yardstick: the sheet's ONE factor is that figure laid whole over the passed-in one (MEASURED by the cut, keys/index.json `bakedSheets`: the tool drew figure 1 at 1.00 to 1.03 of the passed-in size in the eight sheets, and the cut makes each sheet smaller by 0.97 to 1.00 for it). A standing key stands with its own lowest paint on the anchor's line; a stretched flight hangs as far over it as the run's stretched key; across, the middle of a key's paint stands on the column of the middle of the run's figure's paint, or the key is laid over the key before it where the boar holds its pose. No squash, no lean. THE CONTACT SHADOW, STATED by the giants' painter (5:46 AM, a read of src/world/bodies/big/layered.ts l.186 and plan.ts l.215, nothing run): the Fox will wear the big bodies' shared contact shadow once, under the boar, by `bossShadowShare()`; his laying code is not written, so no test holds it; no shadow is painted into a key.",
+   "cells": [
+    {
+     "key": "escape-1",
+     "say": "1: the fox points at the gate"
+    },
+    {
+     "key": "escape-2",
+     "say": "2: the boar's full Sprint"
+    },
+    {
+     "key": "escape-3",
+     "say": "3: through the gate, waving its tail"
+    }
+   ],
+   "says": "(1) Parts pass through each other, key 3: the raised tail stands ON the chest where its heap is in keys 1 and 2, and the heap is gone behind it; in every other key the tail comes out from under the chest: the tail reads as having passed up through the chest. (2) Flicker or pop: from key 2 to key 3 the fox goes from flat along the boar's neck to upright and turned round, with one hand up; at three keys it is a jump. (3) Motion that floats: keys 2 and 3 are one stretched flight of the boar, all four hooves off the floor, held for two keys' length: the legs do not gallop while he sprints for the gate. The run's own eight boar keys under the rider's layer would gallop; a baked key was the ruling for this clip. (4) The gate is the scene's and is in no key; `through the gate` is the place the clip ends, not a thing painted here. EVERY BAKED SHEET: (a) HIS SIZE key by key is measured under the cells, by the ruler; where it cannot rule (the hamper turned, thrown clear or hidden) the size is NOT MEASURED and is said so. (b) Flicker or pop between keys: the hood, the heap in the chest and the coins behind it (0 to 3) differ from key to key, as on the run's sheets. (c) Blurry where it should be sharp: a baked key is the tool's figure made larger by 1.33 to 1.41 (the run's boar by 1.27, its rider made smaller, 0.85), so the fox of a baked key is softer than the fox of the run at 300 percent; at 100 percent I do not see it.",
+   "cellWideL": 2.5,
+   "cellAnchorL": 1.25
+  },
+  "death": {
+   "title": "THE FOX PLUNDER-RIDER, THE DEATH key by key: four baked keys on land 1's floor, wide window and upright phone at 100 percent, wide at 300",
+   "what": "The Fox Plunder-Rider, the death key by key, four baked keys on land 1's floor, wide and upright phone at 100 percent and wide at 300",
+   "how": "HOW IT IS LAID: each cell is ONE BAKED KEY, the boar, the fox and the chest in one picture (the lead, 4:27 AM: `every other clip one baked key`), and its dark edge (derive.py) over it; cut keys of this part (cut-keys.py), in no pack. HOW A BAKED KEY IS CUT: its sheet is an edit of passed-in/whole-five.png (the Fox as the game lays him at the run, from this part's own keys), whose figure 1 came back unchanged and is the yardstick: the sheet's ONE factor is that figure laid whole over the passed-in one (MEASURED by the cut, keys/index.json `bakedSheets`: the tool drew figure 1 at 1.00 to 1.03 of the passed-in size in the eight sheets, and the cut makes each sheet smaller by 0.97 to 1.00 for it). A standing key stands with its own lowest paint on the anchor's line; a stretched flight hangs as far over it as the run's stretched key; across, the middle of a key's paint stands on the column of the middle of the run's figure's paint, or the key is laid over the key before it where the boar holds its pose. No squash, no lean. THE CONTACT SHADOW, STATED by the giants' painter (5:46 AM, a read of src/world/bodies/big/layered.ts l.186 and plan.ts l.215, nothing run): the Fox will wear the big bodies' shared contact shadow once, under the boar, by `bossShadowShare()`; his laying code is not written, so no test holds it; no shadow is painted into a key.",
+   "cells": [
+    {
+     "key": "death-1",
+     "say": "1: the boar stumbles"
+    },
+    {
+     "key": "death-2",
+     "say": "2: the fox tumbles off"
+    },
+    {
+     "key": "death-3",
+     "say": "3: the chest bursts open"
+    },
+    {
+     "key": "death-4",
+     "say": "4: still; the last coins in the air"
+    }
+   ],
+   "says": "(1) Flicker or pop, THE CHEST: in key 1 it is the run's chest with its heap; in key 2 it is a shut box about half as large, sliding off the rump with no heap; in keys 3 and 4 it is three pieces, two open boxes and a lid, which read as two crates. (2) Flicker or pop, THE FOX: in key 2 he is in the air over the boar's head, in key 3 flat on his back against the boar's belly: about a tile between two keys, with no key of the fall between. (3) Does not match the card: key 4 is `a short spray and a ring of coins, fading`. No ring is painted: coins on the floor inside a key would read as coins to pick up and would go with the key (the lead, 4:17 AM: coins `never lie on the floor's line`). My pick: three last coins in the air over the wreck; they hang there for as long as the key is held: motion that floats. (4) The two crowns and the goblet fly up in key 3 and are gone in key 4. (5) One thing reads as another: the boar of keys 2 to 4 lies on its belly with its head up on its chin rather than on its side; it reads as a boar lying down, and as dead only by the tongue. EVERY BAKED SHEET: (a) HIS SIZE key by key is measured under the cells, by the ruler; where it cannot rule (the hamper turned, thrown clear or hidden) the size is NOT MEASURED and is said so. (b) Flicker or pop between keys: the hood, the heap in the chest and the coins behind it (0 to 3) differ from key to key, as on the run's sheets. (c) Blurry where it should be sharp: a baked key is the tool's figure made larger by 1.33 to 1.41 (the run's boar by 1.27, its rider made smaller, 0.85), so the fox of a baked key is softer than the fox of the run at 300 percent; at 100 percent I do not see it.",
+   "cellWideL": 2.6,
+   "cellAnchorL": 1.35
+  }
+ }
+}
