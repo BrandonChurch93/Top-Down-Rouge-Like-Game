@@ -129,16 +129,24 @@ function counted(): { modules: Modules; asks: { n: number } } {
   };
   return { modules, asks };
 }
-/** A ride of a level on the real loop, steered straight up from its first step; how many steps it took. */
-function ride(level: number, seed: number, modules: Modules): number {
-  const sim = createSim({ ...start, level: levelId({ land: LAND, level }) } as RunStart, seed, 'computer', modules);
+/** What a rider answers to a prompt that stands open, so that the world goes on: the first card, the first choice. */
+function answer(state: State): InputBody[] {
+  const o = state.run.overlay;
+  if (o === null || state.run.gateTick < o.inputFrom) return [];
+  if (o.kind === 'hand') return o.banishAsk !== null ? [{ type: 'cancel' }] : o.cards.length === 0 ? [{ type: 'skip' }] : [{ type: 'pick', position: 0 }];
+  if (o.kind === 'chest') return o.stage === 'choice' ? [{ type: 'prompt', prompt: 'chestChoice', choice: o.choices[0] ?? null }] : [{ type: 'prompt', prompt: 'chestCollect' }];
+  return [{ type: 'prompt', prompt: 'revive', rise: true }];
+}
+/** A ride of a level on the real loop, steered straight up from its first step: its steps, its world ticks and where he ended. */
+function ride(level: number, seed: number, modules: Modules): { steps: number; ticks: number; y: number } {
+  const sim = createSim({ ...start, level: levelId({ land: LAND, level }), keptAlive: true } as RunStart, seed, 'computer', modules);
   const up: InputBody[] = [{ type: 'steer', x: 0, y: -STEER_GRID }];
   let steps = 0;
   while (sim.state.run.end === null && steps < RIDE) {
-    sim.step(steps === 0 ? up : []);
+    sim.step(steps === 0 ? up : answer(sim.state));
     steps += 1;
   }
-  return steps;
+  return { steps, ticks: sim.state.clock.tick, y: sim.state.rider.pos.y };
 }
 
 describe('R125 (1): the builders of a yard\'s walls and pillars are called once a level', () => {
@@ -153,11 +161,13 @@ describe('R125 (1): the builders of a yard\'s walls and pillars are called once 
       const { modules, asks } = counted();
       // When the field is made: the start of the run, before any step.
       expect(built(() => { createSim({ ...start, level: levelId({ land: LAND, level }) } as RunStart, BED_SEEDS[0], 'computer', buildModules()); })).toEqual(ONCE);
-      let steps = 0;
-      const over = built(() => { steps = ride(level, BED_SEEDS[0], modules); });
-      expect(steps).toBeGreaterThan(ticksOf(TO_WALL_S));
+      let rode = { steps: 0, ticks: 0, y: 0 };
+      const over = built(() => { rode = ride(level, BED_SEEDS[0], modules); });
+      // The world went on past his way to the wall, and he stands at the top wall (the state's -y), his edge on its face.
+      expect(rode.ticks).toBeGreaterThan(ticksOf(TO_WALL_S));
+      expect(rode.y).toBe(BODY - HALF);
       // The ride asked the field for its solids more often than it has steps: the count is no empty one.
-      expect(asks.n).toBeGreaterThan(steps);
+      expect(asks.n).toBeGreaterThan(rode.steps);
       expect(over).toEqual(ONCE);
     });
   }
