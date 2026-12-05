@@ -1,5 +1,66 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 34, on main 1fe21cdc (T47 landed), for T49: the rate of an elite's move is read at a body's beat too, so E076 and E077 can hang on the split (Dec 5, 2026; written 1:02 PM MT)
+
+The order. The lead, 7:03 AM MT: "YES to your pick, T48: E076 and E077 hang on enemyBeat body|split in the
+datas table and the word leaves deaf.json in that rev; the datas builder makes the move on a row of the
+mappers, you name the two lines for it when it asks." The lead, 11:19 AM MT: "SOUND 34 (E076 and E077 on the
+enemyBeat split) for T49 with its whole run: as you say."
+
+Commits over the section below (adbb7d37): 37622094 (RED: the seam and the tests), c4f02a79 (GREEN), and this
+report. It holds main 1fe21cdc332245c9fd7e1812825e96689e230025 by the merge of SOUND 33 (738864f8); main had
+not moved at 1:01 PM MT (fetched). src/data/MANIFEST.json does not move. Files of src that move, all mine:
+src/sound/triggers.ts, src/sound/low.ts, src/sound/signals.ts. Of the tests: tests/sound/elite.test.ts.
+
+WHAT IT HOLDS:
+- Why. E076 and E077 are the sounds of an elite Splitter's split (views.eliteMoveSounds.onDeath, "Backlog
+  Brood, elite Splitter on death"). Today they hang on `enemyKilled.body`, and a child of a split carries its
+  parent's body, so a child's fall plays them too (STATED, read; held by no test). The rules say the split
+  itself as `enemyBeat <body>|split`, in the step of the fall and before it (STATED from a probe of 11:20 AM;
+  held by no test of mine).
+- src/sound/triggers.ts: a Signal may carry `form`, the form of the body that said it.
+- src/sound/signals.ts: the signal of a body's beat carries the form of that body, where the sound saw the
+  body come (its memory of bodies); a beat of a body it never saw carries none.
+- src/sound/low.ts: `lowWith(signals, moves, falls)` is the body of `lowOf`; a moment is an elite's by the
+  fall of an elite, as before, or by a beat an elite said. The data's lines of an elite's fall
+  (eliteMoveSounds.onDeath) are asked at either, wherever the data hangs them, and their rate is the plan's
+  rate of an elite's move.
+- tests/sound/elite.test.ts (11 tests, 2 new): a beat's signal carries the form of the body that said it and
+  none for a body unseen; with the lines of the fall made to hang on `enemyBeat <body>|split`, an elite's
+  split plays each at the elite's rate and a body of any other form plays none. The ruling's test of before
+  now reads the event from the line's own trigger, so it stands with the data as it is and after the move.
+- NOTHING SOUNDS OTHERWISE TODAY: no line of the data hangs on a beat of the onDeath list yet. The move of
+  the two lines is the data's builder's, on the main that holds this rev; the word `enemyBeat 2 split`
+  leaves tests/sound/deaf.json by the tool on its sha (SOUND_DEAF_WRITE=1), not by hand.
+
+MEASURED (this machine, niced, one at a time):
+- RED on 37622094, 11:24 AM: tsc 0; tests/sound/elite.test.ts 2 failed, 9 passed of 11 ("expected undefined
+  to be 'elite'"; "expected [] to deeply equal [ 'E076' ]").
+- GREEN on c4f02a79: tsc 0; elite.test.ts 11 passed. The quick list (tests/sound, tests/engine-math.test.ts,
+  tests/no-clock.test.ts): 19 files, 162 passed, 0 failed, 498.51 s (11:24:48 to 11:33:10 AM).
+- THE DEEP FILE on c4f02a79 (SOUND_DEEP=1 tests/sound/deaf.test.ts): 10 passed, 0 failed, 1,230.42 s
+  (11:38:15 to 11:58:47 AM); 64 rides, 14 words on the rides, the list unmoved at 20 words.
+- THE WHOLE RUN on c4f02a79, ALONE (nothing beside it on this machine), 11:58:57 AM to 1:01:38 PM:
+  npm test 1,287 files passed, 0 failed; 21,077 tests passed, 0 failed, 6 expected fail, 91 skipped, 16 todo
+  (21,190), 3,729.33 s, exit 0; npm run build exit 0 ("built in 5.19s"); tsc exit 0.
+- Free disk: 8.6 GB before the whole run, 8.5 GB after it.
+
+NOT RUN: the kept rides (SOUND_KEPT=1): this rev moves no line and not the list (the lead, 11:19 AM: "you ride
+it at each rev of the sounds that moves a line or the list"). The tool of deaf.json: the list does not move
+until the data's move. No ride of a whole level plays E076 or E077 on a split yet: that waits on the data's
+move, and I measure it on its sha.
+
+BESIDE IT, for the contract's builder (T49, not part of this sha): agent/sound-contract-t49 0fab666c, one
+child over its 727df096: tests/sound/events.ts gains the row barrierEnded and a made event of each way of a
+barrier's end; it starts no cue. MEASURED there: tsc 0; red first count.test.ts 1 failed, 13 passed; green
+count + contract3 25 passed, engine + cuts 28 passed. Its whole run is the contract's.
+
+PICKS: none new; 37 stand.
+
+NOT DONE: the data's move of E076 and E077 (the data's builder, T49); B221 (T49, the data's builder, after the
+boss builder's answer); E073 Dead Fuse (the enemies' builder's 8a8c67e9, not a hand-in yet: my two tools ride
+it next); O361 (B247, B668 wait on the scene); O362 beyond the sampled levels.
+
 ## SOUND 33, on main 1fe21cdc (T47 landed), for T48: SOUND 33 as built below, merged, and the sampled levels ridden once more by a knight kept alive (row O362) (Dec 5, 2026; written 11:15 AM MT)
 
 The order. The lead, 9:54 AM MT: "EVERY BUILDER merges this main into its branch now (a merge, never rebase,
