@@ -77,6 +77,12 @@ const BODIES = {
   hound: { part: 'body-la1-giant-gargoyle-hound', elite: false, said: 'Giant Gargoyle Hound' },
   rammer: { part: 'body-la1-giant-battering-rammer', elite: false, said: 'Giant Battering Rammer' },
   houndmaster: { part: 'body-la1-houndmaster', elite: true, said: 'Houndmaster' },
+  jackal: { part: 'body-la4-giant-jackal-raider', elite: false, said: 'Giant Jackal Raider' },
+  skitterer: { part: 'body-la4-giant-sand-skitterer', elite: false, said: 'Giant Sand Skitterer' },
+  golem: { part: 'body-la4-giant-sandstone-golem', elite: false, said: 'Giant Sandstone Golem' },
+  draugr: { part: 'body-la5-giant-frost-draugr', elite: false, said: 'Giant Frost Draugr' },
+  stalker: { part: 'body-la5-giant-snow-stalker', elite: false, said: 'Giant Snow Stalker' },
+  glacialRam: { part: 'body-la5-giant-glacial-ram', elite: false, said: 'Giant Glacial Ram' },
 };
 for (const b of Object.values(BODIES)) { b.look = KEYS[b.part].look; b.top = TOPS[b.part]; b.L = JSON.parse(readFileSync(at(`assets-src/${b.part}/part.json`), 'utf8')).size.L; }
 /**
@@ -90,7 +96,7 @@ const TOP_KEY = Object.fromEntries(Object.entries(BODIES).map(([name, b]) => {
 }));
 /**
  * The moments: the words a row begins with (window-proof.py finds a row by them), the body, and what the rules
- * must say: a tell of the attack the boss module names (src/sim/boss/index.ts, AttackName) in a loop, a tell of
+ * must say: a tell of the attack the boss module names (src/sim/boss/index.ts, AttackName; null: of any) in a loop, a tell of
  * the elite's card of that place among his cards, or the ice.
  */
 const MOMENTS = [
@@ -113,6 +119,13 @@ const MOMENTS = [
   { words: 'Hound hit', body: 'hound', hit: true },
   { words: 'Rammer hit', body: 'rammer', hit: true },
   { words: 'Houndmaster hit', body: 'houndmaster', hit: true },
+  // the giants of lands 4 and 5, each in its own level of its land (--level): a tell of any attack of its fight, and its hit
+  ...[['Jackal', 'jackal'], ['Skitterer', 'skitterer'], ['Golem', 'golem'], ['Draugr', 'draugr'], ['Stalker', 'stalker'], ['Glacial Ram', 'glacialRam']].flatMap(([word, body]) => [
+    { words: `${word} giant tell`, body, attack: null, loop: (n) => true, loopWords: 'any loop' },
+    { words: `${word} giant hit`, body, hit: true },
+    // a hit that lands while the fight rests or walks up: there alone the flinch's own keys show (big.ts, poseAt)
+    { words: `${word} giant flinch`, body, hit: true, phases: ['rest', 'approach'] },
+  ]),
 ].filter((m) => (a.hits !== undefined || !m.hit) && (typeof a.moments !== 'string' || a.moments.split(',').some((w) => m.words.includes(w.trim()))));
 if (MOMENTS.length === 0) { console.error(`window moments: no moment holds one of "${a.moments}"${a.hits === undefined ? ' (the hits are made with --hits)' : ''}`); process.exit(1); }
 /** The words of the player's `flashing` a hit is drawn under, the setting's start first (tools/view.mjs draws under it where no word is given). */
@@ -220,7 +233,7 @@ try {
           if (m.hit) {
             // the step of a hit not guarded, clear of the one before it, the body not held in ice (the ice is another moment's)
             const b = struck.has(e.id) ? blow.get(e.id) : null;
-            if (b && now - b.before > flashClear && !(e.shown ?? []).includes(FROZEN)) times[m.words].push({ ...seenOf(st, e, body, s, strip), said: `${body.said}${body.elite ? ` (enemy ${e.id})` : ''}: the rules sent enemyHit of it, not guarded, at this step (world tick ${now}); ${Number.isFinite(b.before) ? `its hit before stands ${now - b.before} ticks back` : 'its first hit'}, the flash and the rest between two are ${flashClear} ticks; ${r3(hit.get(e.id)?.lost ?? 0)} of its health taken, ${r3(e.hp)} left` });
+            if (b && now - b.before > flashClear && !(e.shown ?? []).includes(FROZEN) && (!m.phases || (own !== null && m.phases.includes(own.phase)))) times[m.words].push({ ...seenOf(st, e, body, s, strip), said: `${body.said}${body.elite ? ` (enemy ${e.id})` : ''}: the rules sent enemyHit of it, not guarded, at this step (world tick ${now}); ${Number.isFinite(b.before) ? `its hit before stands ${now - b.before} ticks back` : 'its first hit'}, the flash and the rest between two are ${flashClear} ticks; ${r3(hit.get(e.id)?.lost ?? 0)} of its health taken, ${r3(e.hp)} left${body.elite || own === null ? '' : `; the fight's phase ${own.phase}`}` });
             continue;
           }
           if (m.frozen) {
@@ -237,7 +250,7 @@ try {
             if (bag && bag.st === (m.hand ?? 'tell') && cardName(m.body, bag.card) === m.card) tell = { until: bag.until, said: `${m.hand ?? 'tell'} of ${m.card} (card ${bag.card})` };
           } else if (own && st.boss.stage === 'fight') {
             loops[m.body] = Math.max(loops[m.body] ?? 0, own.loop ?? 0);
-            if (own.phase === 'tell' && own.attack === m.attack && m.loop(own.loop ?? 0)) tell = { until: own.until, said: `tell of ${m.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
+            if (own.phase === 'tell' && (m.attack === null || own.attack === m.attack) && m.loop(own.loop ?? 0)) tell = { until: own.until, said: `tell of ${own.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
           }
           const key = `${m.words}\n${e.id}`;
           if (tell === null) { tells.delete(key); continue; }
@@ -263,7 +276,7 @@ try {
     const rows = [];
     for (const m of MOMENTS) {
       const t = taken(times[m.words]);
-      if (!t) { console.log(`window moments: ${window}: ${m.words}: NONE in this ride${m.hit ? ' (the rules send no hit of it that stands clear of the one before)' : m.frozen ? ' (the rules never hold it frozen)' : m.attack ? ` (the fight's highest loop: ${loops[m.body] ?? 'no fight'})` : ''}`); continue; }
+      if (!t) { console.log(`window moments: ${window}: ${m.words}: NONE in this ride${m.hit ? ' (the rules send no hit of it that stands clear of the one before)' : m.frozen ? ' (the rules never hold it frozen)' : m.attack !== undefined ? ` (the fight's highest loop: ${loops[m.body] ?? 'no fight'})` : ''}`); continue; }
       console.log(`window moments: ${window}: ${m.words}: step ${t.step}, tick ${t.tick}, time ${t.nth} of ${t.of}: ${t.why}`);
       if (m.hit) for (const flashing of FLASHINGS) rows.push({ moment: `${m.words}, Flashing ${flashing}`, flashing, ...t });
       else rows.push({ moment: m.words, ...t });
