@@ -58,6 +58,8 @@ const GPU = process.argv.includes('--gpu');
 const CHUNK = 1000;
 const AFTER_END = 3;
 const REPLAYS = 'replays';
+/** The reference shapes of the window rule, by family (the plan's, read by name; none typed here). */
+const SHAPES = JSON.parse(readFileSync(at('src', 'data', 'ui', 'rules.json'), 'utf8')).shapes;
 const ENDING = '.json';
 
 const windows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object');
@@ -119,11 +121,12 @@ async function ride(name) {
     const small = smallOf(win, SIDE);
     // First at one pixel a point (as every ride of this command before Dec 5, 2026, 11:43 AM MT); where that is
     // another family's (the iPad's copy), with the window's own points kept (programs-made.mjs `scaleOf`).
+    // The window's family as the game tells it; its pixels of a point are its reference shape's (src/data/ui/rules.json `shapes`, by name).
     const own = await page.evaluate(async () => {
       await window.showcase.ready;
-      const lay = window.showcase.layout();
-      return { family: lay.family, pxPerPt: lay.pxPerUnit / lay.scale };
+      return { family: window.showcase.layout().family };
     });
+    own.pxPerPt = SHAPES[own.family]?.px_per_pt ?? 1;
     const family = await page.evaluate(({ small, own, scales }) => {
       for (const deviceScale of scales) {
         for (const touch of [false, true]) {
