@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 139, HANDED IN (2:37 PM MT, Dec 5, 2026): the lead's eight rows of 2:26 PM MT; LAND 1's fifth cut corrected, a fault of mine; the contract's sha was mailed
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- `agent/phase2-map` 93bcdfa9cd483e46f1810c853b107ae64f94c70c (OWED rev 139, written 2:32 PM, pushed 2:37 PM MT): one commit, `work/OWED.md` alone, over b071b2f3d94fe55389d409c09b8d07ae1bd7032d (the correction of LAND 1's fifth cut, pushed 2:30 PM MT, over 8ababff6, the sha the lead took for T49). No merge, no fetch. Main c2535c667522c30a533a7c697ab913909764f26d by `git ls-remote origin main` at 2:25 PM MT (MEASURED).
+- NOT RUN for rev 139: `npm test`, tsc, the build (the lead: no whole run for a rev of the list alone). The list is written by my script, which ended with exit 0.
+- COUNTS of rev 139 (MEASURED by the script that writes the list): 922 open of 1,671 ids; 1 closed, 8 new, 3 moved to another wait, all three to nothing.
+- BY WAIT (MEASURED, the same script): nothing 352, the lead 233, another owner 192, not owed 63, Brandon 57, UNKNOWN 15, CONTRACT 4 8, the data 2.
+- A FAULT OF MINE, CORRECTED: the fifth cut of `work/LAND1.md` held the Brigand Quarrelmaster as painted, his look being in the pack, and called the reason on his line of the list `WAITING` (`src/world/bodies/big/index.ts`) a stale comment and no rule. MEASURED on main c2535c66, the file read: the list holds his line and the scene draws the stand-in of a body named in it. Corrected at b071b2f3 where the cut named him; the lead's row (2) is O1665.
+- THE LEAD'S MAIL OF 2:26 PM MT laid: rev 138 taken for T49 at 8ababff6 (O1638); O1662 to the apps' builder and O1661 to the second screens' helper, both moved to nothing; O1663 one row; O1635: closed by words and by ancestry alone, seen by me on no still, said on the row.
+- NEW, one row each as the lead orders: O1664 a HUD bar's well made once (PICK: the apps' builder); O1665 the Quarrelmaster drawn as his stand-in at play (giants' painter, T49); O1666 the files asked of the net at a ride's first step (PICK: the apps' builder); O1667 the iPad's programs' check that rode nothing (third screens' helper); O1668 Vane stands up after his death (giants' painter); O1669 the entry chevron on a mark of its own colour (kit's builder); O1670 Vane's two mirrored keys (Phase 3's look list); O1671 the levels of land 1 that raise a barrier, not ridden (put to the lead; PICK: the floors' builder for the pictures).
+- CLOSED: O1660, on the contract's builder's mail of 2:19 PM MT: the sha was mailed to the rider's field's builder at 1:27 PM MT (STATED). MEASURED by me: `agent/contract-t49` is 35cd23093a178fa7da16fbd3c0ea55fcc4e3305d at the remote at 2:23 PM MT; the mailed sha 5cf001b6 is under it; it holds main c2535c66. O1642, the field's zoom's rule, is back to nothing. A fault of mine there: rev 137 laid both from a report written before that mail.
+- LAID besides: on O1653 the knight's painter's mail of 2:25 PM MT (two of its four rows stay there, my pick; the other two are O1670).
+- PICKS in rev 139 (plan line: the lead's order of the list, "A line you cannot place is UNKNOWN, never guessed", and its mail of 2:26 PM MT, "your pick of the owner"): `work/OWED.md` O1664, O1666 (the owner); O1671 (put to the lead, the floors' builder for the pictures); O1662 (the yes read as a fault that waits on nothing); O1653 (two rows stay on it).
+- NOT DONE: section 5's table is not made anew; nothing pushed after the fetch of 1:27 PM MT is read but three heads by `git ls-remote` and two commits' subjects; the prober's, the helper's and the field's rule's builder's measures behind the lead's rows are not read; no ride and no still of mine stands for any of the eight rows.
+
 ## OWED rev 138 AND LAND 1'S FIFTH CUT, HANDED IN (2:23 PM MT, Dec 5, 2026): the lesson's row closed on the capture's still; two new rows; the table of land 1 read on main c2535c66
 
 - `src/data/MANIFEST.json`: NOT MOVED by me.
