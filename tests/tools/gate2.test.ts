@@ -306,6 +306,11 @@ describe('M12, one line a seam', () => {
     expect(out.map((l) => `${l.id} ${l.state}`)).toEqual(['M12.1 PASS', 'M12.2 PASS', 'M12.3 PASS', 'M12.4 PASS', 'M12.5 NOT DUE', 'M12.6 NOT BUILT']);
     expect(out[1].text).toContain('proof tests/saves/door.test.ts');
     expect(out[5].text).toContain('proof none. Owner: the sound');
+    // What each line read of the tests of npm test and of another line of the gate: the gate by records marks by it.
+    expect(out.map((l) => l.reads)).toEqual([
+      { tests: false, lines: [] }, { tests: true, lines: [] }, { tests: false, lines: ['M4'] },
+      { tests: false, lines: [] }, { tests: false, lines: [] }, { tests: false, lines: [] },
+    ]);
   });
   it('goes red with its proof: the command, the other line, the file, the test', () => {
     const out = g.readM12({ ...base, commands: { hostcheck: { shown: 'npm run hostcheck', code: 1 } }, lines: { M4: 'NOT GREEN' }, exists: () => false, tests: [t('a.test.ts', ['M12.2: x'], 'failed')] });

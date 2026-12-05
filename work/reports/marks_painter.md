@@ -48,6 +48,39 @@ on it if the knights painters body is on your tree by then, else say it is the s
   of src the game or a test reads). RUN: tsc and the quick list, below in the mail's figures.
 - NOT WIRED: no builder of the scene lists the gust or the trail.
 
+## THE HAND-IN FOR T48: sheet 6 (the falling block's shade and rim) on main 1fe21cdc, with the four rows of the outside rides' list (Dec 5, 2026, 11:08 AM MT)
+
+- THE SHA is this commit: the child, with the four rows, of 93bc322b (the merge of main
+  1fe21cdc332245c9fd7e1812825e96689e230025, T47 landed, into 33cecdf8). No file of the marks moved in the merge.
+- WHAT IT HOLDS OVER MAIN (all handed in or shown before; nothing new but the rows): the falling block's
+  shadow deeper and its rim (33cecdf8, sheet 6, with its test); the ring's band not drawn between the jambs of
+  an unbarred gate (R115, 81e0aac4, PICK 55); the footprints' test on the two dress words (903453bb); the entry
+  marks inward, turned in, no notch, the broad line kept OFF (b5307bb3, 0941037c); the Great Barrel's fuses and
+  the patch's one field with the two-patch join; the Roar's gust as on its SECOND sheet (3df22434) and the
+  Fox's trail as on its FIRST sheet, both unwired. NOT in it: the land's one dust, the trail drawn out, the
+  lift to two fifths, the gust's hang (agent/world-marks-dense, for T49).
+- THE WHOLE RUN, MEASURED on 93bc322b, ALONE on my machine (beside it: text edits, file reads and three
+  mails; no still, no tsc, no sheet), niced: 9:59:17 to 11:07:18 AM MT, exit 1: 1,299 files, 1,298 passed,
+  1 failed; 21,376 tests: 21,263 passed, 1 failed, 6 expected fail, 90 skipped, 16 todo; 4,068 s. tsc 0 in it.
+  `npm run build` on 93bc322b, alone, 11:07 AM: exit 0. Free disk 3.9 GB before and after. No ENOSPC in
+  the log (the shared disk's two minutes at 10:08 AM did not touch this machine).
+- THE ONE RED, NAMED: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside
+  the players' way, or sets a state by hand, is listed" (1 of 38). T47's new guard wants a row in
+  tests/sim/cards/outside-rides.list.ts for each dev file that sets a state by hand; my four dev lays were
+  never on main and had none: src/world/marks/dev/block-lay.ts (place), entry-lay.ts, gust-lay.ts and
+  trail-lay.ts (boss, place), as the test printed them. They ride nothing and write no replay.
+- THE CURE, by the list's owner's yes (the cards builder, 10:49 AM MT) and the lead's ruling (10:50 AM MT:
+  "you carry the four rows ... yourself, in ONE commit on your own branch over 93bc322b ... Do not stop or
+  restart your whole run for it"): the four rows in his list, each in the path's order with its owner, the
+  sets the test received and its reason; nothing else of the list touched. MEASURED on the child, 11:08 AM:
+  tests/sim/cards/outside-rides.test.ts alone 42 passed, 0 failed (38 and the four rows); tsc exit 0, alone.
+  NOT RUN on the child: the whole npm test and the build (it differs from 93bc322b by the list and this
+  report alone).
+- STORED RIDES: no file that reads a stored ride was red.
+- QUESTIONS, each with my pick, built on: (1) PICK 55: the band's gap at an unbarred gate reads
+  `RING_GATE.widthL` from the floors' numbers, an import across folders: YES. (2) `ENTRY_BROAD.inGame` false
+  stays the ready flag for a faint entry mark: YES. (3) `DROP.softFrom` 2: YES.
+
 ## THE LAND'S DUST LIFTED TO TWO FIFTHS: the bound restated first, then the one figure (Dec 5, 2026, 9:53 AM MT)
 
 The ruling (the lead, 9:35 AM MT, on the sheet of three lifts fb2c30cd): "THE LIFT IS 0.4 (two fifths toward

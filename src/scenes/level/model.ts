@@ -10,7 +10,7 @@ import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
-  ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
+  ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
@@ -37,6 +37,8 @@ import { bodyTopL } from '../../world/bodies/top';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
+/** The kind of the rules' overlay that is the Revive prompt (src/sim/contract/types.ts, ReviveOverlay; exact-rules G1). */
+const OVERLAY_REVIVE: NonNullable<State['run']['overlay']>['kind'] = 'revive';
 /**
  * The marks of an event that carry the bit `reduceMotion` while the option is on: the ones a painter moves.
  * The two rings the model lays itself (the going's cue and the coming's) carry it too, where they are laid:
@@ -81,8 +83,9 @@ interface Effect {
   owner: number;
   overLook: string;
   overForm: EnemyForm | '';
+  /** A number: as above. A spark: the radius of the body it struck, as of the hit's step (0 where the hit had no body). */
   overR: number;
-  /** A burst: the form of the body that died. Else ''. */
+  /** A burst: the form of the body that died. A spark: the form of the body it struck ('' where the hit had no body). Else ''. */
   form: string;
   /** A spark and a burst: the direction of the blow, in radians. Else 0. */
   angle: number;
@@ -339,8 +342,15 @@ export class SceneModel {
    * life runs on by the gate's ticks (stoodFor) and the kept shape's does not.
    */
   private keptAfter(it: DrawItem): number {
+    // The Charge's shield is not kept on (kinds.ts, CHARGE_ARMED): it ends on the first tick the rules list it no more.
+    if (isChargeShield(it)) return 0;
     return isLineFlash(it) ? this.life.burst - 1 : this.shapeKept;
   }
+  /**
+   * The Unbroken Charge's block (kinds.ts, CHARGE_BLOCK): the tick of the rules' last beat `block` of the
+   * fusion, by the marks' own count (stoodBefore), or -1; the rules' own tick of it, its slot and the slot's form.
+   */
+  private chargeBlock = { born: -1, tick: -1, slot: 0, form: '' };
   /** The hazards seen live: one that turns live is new to it. */
   private readonly hazardLive = new Set<number>();
 
@@ -505,6 +515,7 @@ export class SceneModel {
     this.worldTickSeen = -1;
     this.gateAtWorldTick = 0;
     this.stoodBefore = 0;
+    this.chargeBlock.born = -1;
     this.riderHitAt = -1;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
@@ -891,7 +902,19 @@ export class SceneModel {
         if (!byEnemy) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below); of a blast no
         // way from the knight (kinds.ts, NO_BLOW_ANGLE).
-        this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
+        const spark = this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        spark.angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
+        // The spark names the body it struck: its form in `form` and its radius in `size2`, as of this step,
+        // stamped here and never read from the body again (the lead's ruling of Dec 5, 2026, 2:58 AM MT: "the
+        // struck body's FORM and its RADIUS ... as of the event's step, stamped when the item is made, not the
+        // body's id (a spark can outlive its body by a step)"; on a giant the painter lays the glint at the
+        // body's mid height and not a ring about its feet). Its place and its size stay the hit's place and a
+        // loose thing's size. A hit on a body the state no longer holds: no form, no radius, as it was.
+        const struck = enemyById(state, e.id);
+        if (struck) {
+          spark.form = struck.form;
+          spark.overR = struck.radius;
+        }
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         if (!byEnemy) this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
@@ -988,6 +1011,17 @@ export class SceneModel {
         // two names moves with them and types no number. To undo: drop the last argument.
         this.ring('chest', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose * RATIO.chest, false, this.life.burst + this.life.ring);
         break;
+      case 'weaponFired': {
+        // The shield's flash of the Unbroken Charge (kinds.ts, CHARGE_BLOCK): from the tick of the fusion's
+        // beat `block`. No other beat and no other weapon's block is read.
+        if (e.weapon !== CHARGE_LOOK || e.beat !== CHARGE_BLOCK) break;
+        const b = this.chargeBlock;
+        b.born = e.tick + this.stoodBefore;
+        b.tick = e.tick;
+        b.slot = e.slot;
+        b.form = e.form;
+        break;
+      }
       default:
         break;
     }
@@ -1702,6 +1736,22 @@ export class SceneModel {
       }
     }
 
+    // The RAISED solids (kinds.ts, BARRIER; Contract 3, S1; the lead's order of Dec 5, 2026, 3:56 AM MT): each
+    // live barrier of the field, which stands in a list of its own beside the level's solids. A barrier in
+    // the list is live (the field takes it off at its `until`). It stands: laid among the bodies by its
+    // ground anchor, as every solid that stands is.
+    // PICK (BUILD-57, point 9, names "a prop" that gives way to a mark, a body and the knight behind it, and
+    // the giving is worked from a painter's picture, of which a barrier has none yet): a barrier gives way
+    // to nothing. To undo: walk the barriers in decideGives beside the solids.
+    const barriers = state.field.barriers;
+    if (barriers !== undefined) {
+      for (const b of barriers) {
+        const sh = b.shape;
+        const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
+        if (seen(sh.x, sh.y, half + sh.r)) this.stand(b);
+      }
+    }
+
     // The props that broke (R17): each where it stood, for a painter alone, under the ones that stand. The
     // stand-in has no break of its own: its prop is gone at the tick it broke, as it was.
     for (const b of this.brokenProps.broken) {
@@ -2001,6 +2051,16 @@ export class SceneModel {
         it.stateSince = act.since;
         it.until = act.until;
         it.card = act.card;
+        // The aim of its act, in `angle` (asked by the giants' painter on Dec 5, 2026, 4:14 AM MT, on the
+        // lead's word to it of 4:02 AM MT, "the scene hands a boss's aim": the Quarrelmaster's crossbow is a
+        // layer its painter turns at his shoulder). The rules' own way, Enemy.act.dir, and nothing of a
+        // fight's bag: for a boss of a role the fight's frame writes it on every tick from its bag's aim
+        // (src/sim/boss/index.ts, `body.act`), so it stands at rest as in a tell.
+        // PICK (src/contracts/world.ts l.109 to l.115 give an enemy's item no meaning of `angle`, and no line
+        // of the plan names a field for an aim): radians as atan2(y, x) on the state's ground, 0 to the right
+        // and a quarter turn down the screen, as every other item's `angle`; not mirrored by `facing`; a way
+        // of no length, and a body with no act, say 0 as before. The line of the contract is the lead's to lay.
+        if (act.dir.x !== 0 || act.dir.y !== 0) it.angle = Math.atan2(act.dir.y, act.dir.x);
         // The wind-up a stand-in shows by code (kinds.ts, windShare): a regular's and an elite's own act.
         if (WIND_UP_FORMS.includes(e.form)) {
           it.wind = windShare(act.state, act.since, act.until, now + a);
@@ -2038,6 +2098,17 @@ export class SceneModel {
         // lead's mail of Dec 4, 2026, 11:09 AM MT), never the field's status.frozenUntil.
         st.stateSince = this.moments.frozenSinceOf(e.id);
         st.until = e.stunUntil;
+      }
+      // The pennant of a body the War Banner's rally stands on (kinds.ts, STATUS_RALLIED; kit/REQUESTS.md
+      // R131): last of his marks, while the rules' own tick `rallyUntil` is past now, and only where a
+      // painter answers the look (the scene has no stand-in for it).
+      if (e.rallyUntil !== undefined && e.rallyUntil > now && lookFor('status', STATUS_RALLIED, '')) {
+        const st = this.item('status', e.id, x, y, e.radius);
+        st.look = STATUS_RALLIED;
+        st.facing = facing;
+        st.flags = flags;
+        st.until = e.rallyUntil;
+        st.stateSince = e.rallyRefreshedAt;
       }
       // The swing of his close strike (kinds.ts, SWING_FORMS; kit/REQUESTS.md R72): an item of its own, for
       // the ticks his own act is in the strike, after his marks.
@@ -2084,7 +2155,13 @@ export class SceneModel {
     // PICK (no line of the plan orders a body's health mark among the bodies; game-plan/BALANCE-feel.md l.19
     // on makes the knight the first thing read): the marks lie under the knight, so that none hides him.
     // None over a body whose health the large bar at the top shows (kinds.ts, barAtTopShows: BUILD-37, 5).
+    // None at all while the Revive prompt is up (the lead's ruling of Dec 5, 2026, 2:15 AM MT: "NO ENEMY'S
+    // BAR WHILE THE REVIVE PROMPT IS UP ... a Rammer's bar 0.18 L from him reads as his; the bars come back
+    // on the step the prompt closes"): the prompt is the rules' overlay of the kind `revive`, read on every
+    // picture, nothing kept.
+    const barsHidden = state.run.overlay !== null && state.run.overlay.kind === OVERLAY_REVIVE;
     for (const e of bodies) {
+      if (barsHidden) break;
       if (!FORMS_WITH_HEALTH.includes(e.form) || barAtTopShows(state, e.id)) continue;
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
@@ -2310,8 +2387,14 @@ export class SceneModel {
    * kept on for the scene's short time. Every shape is of one layer and no other, so it is listed once.
    */
   private shapes(state: State, now: number, a: number, rx: number, ry: number, layer: ShapeLayer): void {
+    // The flash of the Charge's block (kinds.ts, CHARGE_BLOCK), by the marks' own count as a spark is: it
+    // plays out where the world stands. While it is listed the waiting shield (`armed`) is not.
+    const block = this.chargeBlock;
+    const blockAge = block.born >= 0 ? now + this.stoodBefore + this.stoodFor(state) - block.born : -1;
+    const blocking = blockAge >= 0 && blockAge < this.life.spark;
     for (const sh of state.shapes ?? NO_SHAPES) {
       if (shapeLayer(sh.weapon, sh.shape.kind) !== layer) continue;
+      if (blocking && sh.phase === CHARGE_ARMED && sh.weapon === CHARGE_LOOK && sh.shape.kind === CHARGE_SHIELD_SHAPE) continue;
       const seen = this.shapesSeen.get(sh.id);
       const kept = seen !== undefined && seen.tick === now;
       const it = this.item('shape', sh.id, 0, 0, 0);
@@ -2347,6 +2430,20 @@ export class SceneModel {
       it.keptUntil = seen.tick + this.keptAfter(from);
       // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
+    }
+    if (blocking && shapeLayer(CHARGE_LOOK, CHARGE_SHIELD_SHAPE) === layer) {
+      // An id no shape of the rules bears (theirs count up from 1): under 0, one for each slot.
+      const it = this.item('shape', -1 - block.slot, rx, ry, 0);
+      it.x2 = rx; it.y2 = ry;
+      it.look = CHARGE_LOOK;
+      it.form = block.form;
+      it.value = block.slot;
+      it.shape = CHARGE_SHIELD_SHAPE;
+      it.state = CHARGE_BLOCK;
+      it.stateSince = block.tick;
+      it.angle = state.rider.facing > 0 ? 0 : Math.PI;
+      it.facing = 1;
+      it.t = clamp01((blockAge + a) / this.life.spark);
     }
   }
 
@@ -2545,8 +2642,8 @@ export class SceneModel {
    *    picture alone. PICK (the marks' painter has no case for a seam, and a look added to WARNING_LOOKS
    *    with no case of his is red in his test): the look `neutral` with the shape `capsule`, which he draws
    *    as a neutral lane's broken sides. To undo both: a look of the seam's own when he has its case.
-   *  - A solid prop (pikes) is a solid of the field's list when the field laid it (LordProp.barrier) and is
-   *    drawn there; a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14, not
+   *  - A solid prop (pikes) is a raised solid of the field when the field laid it (LordProp.barrier): it
+   *    stands in state.field.barriers and is drawn from there (list: the raised solids); a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14, not
    *    drawn by the scene: NOT DONE). Neither is laid here.
    *  - Every other prop.
    *    PICK (the order says "the props" and names no rule for a kind the scene has no word for; the
@@ -2611,7 +2708,8 @@ export class SceneModel {
     // The player's word on motion, on the marks a painter moves (the effects' painter's ask of Dec 3, 2026,
     // 2:43 PM MT: "set the bit on every `ring` item while the option is on (also `spark` and `burst`)").
     it.flags = this.reduceMotion && STILLED.includes(fx.kind) ? fx.flags | FLAG.reduceMotion : fx.flags;
-    it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : 0;
+    // A number: how far it starts over its body. A spark: the radius of the body it struck (onEvent, enemyHit).
+    it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : fx.kind === 'spark' ? fx.overR : 0;
     it.form = fx.form;
     it.angle = fx.angle;
     if (fx.line !== undefined) it.state = fx.line;

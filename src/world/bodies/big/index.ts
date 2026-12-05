@@ -3,7 +3,8 @@
 // land 2's three giants: the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant; land 1's
 // second named elite, the Houndmaster; and land 3's three giants: the Giant Bog Drowned, the Giant Marsh Leech and
 // the Giant Mire Troll; and land 4's three giants: the Giant Sand Skitterer, the Giant Jackal Raider and the Giant
-// Sandstone Golem; and land 5's three giants: the Giant Frost Draugr, the Giant Snow Stalker and the Giant Glacial Ram.
+// Sandstone Golem; and land 5's three giants: the Giant Frost Draugr, the Giant Snow Stalker and the Giant Glacial Ram;
+// and the first body painted in layers, land 1's Marksman, the Brigand Quarrelmaster (./layered.ts).
 // Two doors, one list:
 //   BODIES        the lines /root/bodies_builder's `installBodies()` names after its own (src/world/bodies/index.ts);
 //   installBig()  the pack's install line (/root/sheets_builder's): names the same lines, safe to call twice,
@@ -12,6 +13,7 @@
 import { frameInfo, paint } from '../../index';
 import type { BodyLine } from '../index';
 import type { FrameBook } from '../regular';
+import { deathTicks } from './big';
 import { CAPTAIN_PART, captainBody } from './captain';
 import { GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
@@ -20,11 +22,14 @@ import { GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PA
 import { GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
 import { GIANT_GOLEM_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
+import type { LayeredBody } from './layered';
+import { layeredPainter, layeredTopL } from './layered';
 import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
 import { bigPainter } from './painter';
-import { partKeys } from './plan';
+import { codeMotionOfBig, partKeys } from './plan';
 import type { PartName } from './plan';
+import { QUARRELMASTER_PART, quarrelmasterBody } from './quarrelmaster';
 import { partTopL } from './top';
 
 let giant: BigBody | null = null;
@@ -82,6 +87,12 @@ function houndmasterOnce(): EliteBody {
   return houndmaster;
 }
 
+let quarrelmaster: LayeredBody | null = null;
+function quarrelmasterOnce(): LayeredBody {
+  quarrelmaster ??= quarrelmasterBody(QUARRELMASTER_PART);
+  return quarrelmaster;
+}
+
 const GIANT = partKeys(GIANT_BOAR_PART);
 const OGRE = partKeys(OGRE_PART);
 const CAPTAIN = partKeys(CAPTAIN_PART);
@@ -100,6 +111,7 @@ const GOLEM = partKeys(GIANT_GOLEM_PART);
 const DRAUGR = partKeys(GIANT_DRAUGR_PART);
 const STALKER = partKeys(GIANT_STALKER_PART);
 const RAM = partKeys(GIANT_RAM_PART);
+const QUARRELMASTER = partKeys(QUARRELMASTER_PART);
 
 /** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
 export const LINES: readonly BodyLine[] = [
@@ -121,6 +133,7 @@ export const LINES: readonly BodyLine[] = [
   { pack: DRAUGR.pack, look: DRAUGR.look, form: DRAUGR.form, painter: (frames: FrameBook) => bigPainter(draugrOnce(), frames) },
   { pack: STALKER.pack, look: STALKER.look, form: STALKER.form, painter: (frames: FrameBook) => bigPainter(stalkerOnce(), frames) },
   { pack: RAM.pack, look: RAM.look, form: RAM.form, painter: (frames: FrameBook) => bigPainter(ramOnce(), frames) },
+  { pack: QUARRELMASTER.pack, look: QUARRELMASTER.look, form: QUARRELMASTER.form, painter: (frames: FrameBook) => layeredPainter(quarrelmasterOnce(), frames) },
 ];
 
 /** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
@@ -138,6 +151,7 @@ export interface WaitingLine { readonly look: string; readonly form: string; rea
  * for that pack.
  */
 export const WAITING: readonly WaitingLine[] = [
+  { look: QUARRELMASTER.look, form: QUARRELMASTER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
 
@@ -147,26 +161,35 @@ export const BODIES: readonly BodyLine[] = LINES.filter((l) => !waits(l.look, l.
 /** A body's highest drawn top: its look, its form and the number, in L above the item's place (its ground point). */
 export interface BigTop { readonly look: string; readonly form: string; readonly topL: number }
 
-const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }; radiusL: () => number }[] = [
-  { part: GIANT_BOAR_PART, keys: GIANT, radiusL: () => giantOnce().radiusL },
-  { part: OGRE_PART, keys: OGRE, radiusL: () => ogreOnce().radiusL },
-  { part: CAPTAIN_PART, keys: CAPTAIN, radiusL: () => captainOnce().radiusL },
-  { part: GIANT_HOUND_PART, keys: HOUND, radiusL: () => houndOnce().radiusL },
-  { part: GIANT_RAMMER_PART, keys: RAMMER, radiusL: () => rammerOnce().radiusL },
-  { part: GIANT_THRALL_PART, keys: THRALL, radiusL: () => thrallOnce().radiusL },
-  { part: GIANT_WOLF_PART, keys: WOLF, radiusL: () => wolfOnce().radiusL },
-  { part: GIANT_TREANT_PART, keys: TREANT, radiusL: () => treantOnce().radiusL },
-  { part: HOUNDMASTER_PART, keys: HOUNDMASTER, radiusL: () => houndmasterOnce().radiusL },
-  { part: GIANT_DROWNED_PART, keys: DROWNED, radiusL: () => drownedOnce().radiusL },
-  { part: GIANT_LEECH_PART, keys: LEECH, radiusL: () => leechOnce().radiusL },
-  { part: GIANT_TROLL_PART, keys: TROLL, radiusL: () => trollOnce().radiusL },
-  { part: GIANT_SKITTERER_PART, keys: SKITTERER, radiusL: () => skittererOnce().radiusL },
-  { part: GIANT_JACKAL_PART, keys: JACKAL, radiusL: () => jackalOnce().radiusL },
-  { part: GIANT_GOLEM_PART, keys: GOLEM, radiusL: () => golemOnce().radiusL },
-  { part: GIANT_DRAUGR_PART, keys: DRAUGR, radiusL: () => draugrOnce().radiusL },
-  { part: GIANT_STALKER_PART, keys: STALKER, radiusL: () => stalkerOnce().radiusL },
-  { part: GIANT_RAM_PART, keys: RAM, radiusL: () => ramOnce().radiusL },
+/**
+ * `topL`, where a line has one: the top of a body whose keys alone do not say it. A body painted in layers
+ * raises its weapon by code, higher than any of its frames stands as painted (./layered.ts, layeredTopL).
+ */
+const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }; radiusL: () => number; deathTicks: () => number; topL?: () => number }[] = [
+  { part: GIANT_BOAR_PART, keys: GIANT, radiusL: () => giantOnce().radiusL, deathTicks: () => deathTicks(giantOnce().clips) },
+  { part: OGRE_PART, keys: OGRE, radiusL: () => ogreOnce().radiusL, deathTicks: () => deathTicks(ogreOnce().clips) },
+  { part: CAPTAIN_PART, keys: CAPTAIN, radiusL: () => captainOnce().radiusL, deathTicks: () => captainOnce().clips.death.ticks },
+  { part: GIANT_HOUND_PART, keys: HOUND, radiusL: () => houndOnce().radiusL, deathTicks: () => deathTicks(houndOnce().clips) },
+  { part: GIANT_RAMMER_PART, keys: RAMMER, radiusL: () => rammerOnce().radiusL, deathTicks: () => deathTicks(rammerOnce().clips) },
+  { part: GIANT_THRALL_PART, keys: THRALL, radiusL: () => thrallOnce().radiusL, deathTicks: () => deathTicks(thrallOnce().clips) },
+  { part: GIANT_WOLF_PART, keys: WOLF, radiusL: () => wolfOnce().radiusL, deathTicks: () => deathTicks(wolfOnce().clips) },
+  { part: GIANT_TREANT_PART, keys: TREANT, radiusL: () => treantOnce().radiusL, deathTicks: () => deathTicks(treantOnce().clips) },
+  { part: HOUNDMASTER_PART, keys: HOUNDMASTER, radiusL: () => houndmasterOnce().radiusL, deathTicks: () => houndmasterOnce().clips.death.ticks },
+  { part: GIANT_DROWNED_PART, keys: DROWNED, radiusL: () => drownedOnce().radiusL, deathTicks: () => deathTicks(drownedOnce().clips) },
+  { part: GIANT_LEECH_PART, keys: LEECH, radiusL: () => leechOnce().radiusL, deathTicks: () => deathTicks(leechOnce().clips) },
+  { part: GIANT_TROLL_PART, keys: TROLL, radiusL: () => trollOnce().radiusL, deathTicks: () => deathTicks(trollOnce().clips) },
+  { part: GIANT_SKITTERER_PART, keys: SKITTERER, radiusL: () => skittererOnce().radiusL, deathTicks: () => deathTicks(skittererOnce().clips) },
+  { part: GIANT_JACKAL_PART, keys: JACKAL, radiusL: () => jackalOnce().radiusL, deathTicks: () => deathTicks(jackalOnce().clips) },
+  { part: GIANT_GOLEM_PART, keys: GOLEM, radiusL: () => golemOnce().radiusL, deathTicks: () => deathTicks(golemOnce().clips) },
+  { part: GIANT_DRAUGR_PART, keys: DRAUGR, radiusL: () => draugrOnce().radiusL, deathTicks: () => deathTicks(draugrOnce().clips) },
+  { part: GIANT_STALKER_PART, keys: STALKER, radiusL: () => stalkerOnce().radiusL, deathTicks: () => deathTicks(stalkerOnce().clips) },
+  { part: GIANT_RAM_PART, keys: RAM, radiusL: () => ramOnce().radiusL, deathTicks: () => deathTicks(ramOnce().clips) },
+  {
+    part: QUARRELMASTER_PART, keys: QUARRELMASTER, radiusL: () => quarrelmasterOnce().radiusL, deathTicks: () => deathTicks(quarrelmasterOnce().clips),
+    topL: () => layeredTopL(quarrelmasterOnce().layers, partTopL(QUARRELMASTER_PART), codeMotionOfBig().squashShare),
+  },
 ];
+const topOf = (line: (typeof TOP_LINES)[number]): number => (line.topL ? line.topL() : partTopL(line.part));
 
 /**
  * The highest drawn top of each big body, one line a body as BODIES holds them (src/world/bodies/big/top.ts):
@@ -175,7 +198,7 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
  * /root/bodies_builder's `bodyTopL(look, form)` (src/world/bodies/top.ts) reads these lines, so the scene asks
  * one name for every body.
  */
-export const TOPS: readonly BigTop[] = TOP_LINES.filter((line) => !waits(line.keys.look, line.keys.form)).map((line) => ({ look: line.keys.look, form: line.keys.form, get topL(): number { return partTopL(line.part); } }));
+export const TOPS: readonly BigTop[] = TOP_LINES.filter((line) => !waits(line.keys.look, line.keys.form)).map((line) => ({ look: line.keys.look, form: line.keys.form, get topL(): number { return topOf(line); } }));
 
 /**
  * The highest drawn top of a big body, in L above the item's place (the ground point its keys hang on): the same
@@ -188,7 +211,40 @@ export function bigTopL(look: string, form: string, size?: number): number | und
   if (!line || waits(look, form)) return undefined;
   const radius = line.radiusL();
   const scale = size !== undefined && size > 0 && radius > 0 ? size / radius : 1;
-  return partTopL(line.part) * scale;
+  return topOf(line) * scale;
+}
+
+/** The box of a dying big body's picture about its place, in L, at facing 1: each side a length; and the ticks its death is drawn. */
+export interface BigDeathBox { readonly left: number; readonly right: number; readonly up: number; readonly down: number; readonly ticks: number }
+
+/** The first key of a death, as the frames name it (big.ts and elite.ts, `death-<n>`). */
+const FIRST_DEATH_KEY = 'death-1';
+
+/**
+ * The box of a dying big body's own picture (work/OWED.md, O1098; the lead's order of Dec 5, 2026, 3:53 AM MT:
+ * by the form of /root/bodies_builder's `deathBoxL`, src/world/bodies/index.ts, which answers null for the big
+ * bodies): the body's first death key, trimmed to its paint as the pack holds it, about the item's place at
+ * facing 1, at the size the painter draws it. `size`, where given, is the item's size: a body the rules made
+ * larger than its radius of the data is drawn larger by that share (big.ts, elite.ts, layered.ts), and so is
+ * its box. `ticks`: the death as its painter plays it (a giant's and a boss's hitstop and fall, big.ts
+ * `deathTicks`; an elite's death clip).
+ * PICK (the seam's words name "the picture a body is drawn as on the tick of its death"; a giant and a boss hold,
+ * through the hitstop, the pose of the tick they died, whichever it was, and the first death key follows it): the
+ * box is the first death key's, as for the small bodies, so one box answers every death of a body.
+ * NULL for a look and form no big body has, for a body that waits for its pack (WAITING), and while the pack is
+ * not entered or holds no such key. NOT IN THE BOX: an elite's rim and ring, and the contact shadow.
+ * Reads the register's frames and changes nothing.
+ */
+export function bigDeathBoxL(look: string, form: string, size?: number, frames: FrameBook | undefined = frameInfo): BigDeathBox | null {
+  const line = TOP_LINES.find((l) => l.keys.look === look && l.keys.form === form);
+  if (!line || waits(look, form) || !frames) return null;
+  const f = frames(`${line.part}/${FIRST_DEATH_KEY}`);
+  if (!f) return null;
+  const radius = line.radiusL();
+  const scale = size !== undefined && size > 0 && radius > 0 ? size / radius : 1;
+  // the anchor is a share of the frame and may lie off the paint (src/world/sheets/pack.ts, FrameInfo): no side under 0
+  const side = (l: number): number => Math.max(0, l) * scale;
+  return { left: side(f.wL * f.ax), right: side(f.wL * (1 - f.ax)), up: side(f.hL * f.ay), down: side(f.hL * (1 - f.ay)), ticks: line.deathTicks() };
 }
 
 /** Name the big bodies' painters in the register. Answers how many lines were named. */
@@ -201,6 +257,9 @@ export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIAN
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
+export { quarrelmasterBody, QUARRELMASTER_PART } from './quarrelmaster';
+export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt, mouthOf, shoulderOf, layersOf } from './layered';
+export type { LayeredBody, LayeredPart, Layers, Laid, BowLay, BowLayer } from './layered';
 export { namedEliteBody } from './named';
 export type { CardPrefix } from './named';
 export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART } from './flanker';
@@ -210,7 +269,8 @@ export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, e
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';
 export { bigPainter } from './painter';
 export type { BigBody } from './painter';
-export { bigPoseAt, bigMomentOf, deathTicks, attackOf } from './big';
+export { bigPoseAt, bigMomentOf, attackOf } from './big';
+export { deathTicks };
 export type { BigMoment, BigPose, BigClips, BigAttack, BigOwnClip, BigPace } from './big';
 export { drawnTopL, keyMotion, keyTopL, partReach, partTopL } from './top';
 export type { KeyMotion, PartReach } from './top';
