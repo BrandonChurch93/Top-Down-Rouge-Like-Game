@@ -1283,7 +1283,8 @@ function landBoundary(state: State): boolean {
  * The Sand Ridge a card attempts as its last strike ends (l.243, l.254; ENEMIES-behaviours.md l.562): across
  * the locked bearing, its near face `ahead` L forward of the stopped feet or of the strip's far tip. It is
  * warned by a neutral bracket for its tell, a hazard that never hurts and stays after its body; at the
- * tell's end `packRidges` raises the solid. Omitted cleanly when the cap or the placement fails.
+ * tell's end `packRidges` raises the solid. Omitted cleanly when the cap, the placement or the way out fails
+ * (`ridgeSiteOpen`, the last test, asked only of a site that passed the others).
  * The bracket is the contract's solid to be (../../contract/types.ts, Hazard.effect 'solid', 3B: "Its shape
  * is the very footprint of the barrier its maker raises through the field at `liveAt`, and `liveAt` and
  * `endAt` are the ticks that barrier stands from and until ... its maker keeps the hazard to `endAt` for the
@@ -1310,6 +1311,27 @@ function landBoundary(state: State): boolean {
  * cast of several alone), and the body's count of its cards is no hazard's number, so two ridges could
  * share it and be counted one.
  */
+/**
+ * The last test of the lay (ENEMIES-behaviours.md l.562: "Omit it cleanly if the cap, safe-site, route or rest
+ * test fails"; l.564, "at least one complete reachable route stays open through the full 2.00 s solid window";
+ * the lead's order of Dec 5, 2026, 5:45 AM MT: "A site that closes the knight's last way is no legal safe site,
+ * so at the lay it is not seeded: nothing laid, no place of the shared cap claimed, nothing told"): the rider's
+ * way out with the ridge on the ground as it would be warned, a solid to be from its `liveAt` to its `endAt`
+ * (contract 3B), and nothing more laid. The asking is of a hazard that is not laid: it is put on the list for
+ * the call alone, with no number of the state taken for it, and taken off again; the reader writes nothing
+ * and draws no random number (RiderModule.wayOut: "One pure function of the state"). Nothing is told: no
+ * start stands yet, and the ridge that is seeded tells its one end at its tell's end (`ridgeRouteOpen`).
+ * True where no rider's module answers (a bed).
+ */
+function ridgeSiteOpen(state: State, ctx: Ctx, init: Omit<Hazard, 'id'>): boolean {
+  const rider = ctx.modules.rider;
+  if (rider.wayOut === undefined) return true;
+  state.hazards.push({ ...init, id: -1 });
+  const open = rider.wayOut(state, ctx, []) !== null;
+  state.hazards.pop();
+  return open;
+}
+
 function seedRidge(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, ridge: Ridge, lock: Lock): void {
   if (bag.halt !== 0) return;
   if (ruleInPlay(state, RIDGES) >= ruleCap(state, ctx, 'LandRule.SandRidgesCap')) return;
@@ -1340,7 +1362,7 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
   if (!wayOut(tips[0]!, -1) && !wayOut(tips[1]!, 1)) return;
   const at = tick + ridge.tell;
   const packed: Packed = { x: mid.x, y: mid.y, hx, hy, r };
-  const h = addHazard(state, {
+  const init: Omit<Hazard, 'id'> = {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell',
     shape: { kind: 'capsule', x0: tips[0]!.x, y0: tips[0]!.y, x1: tips[1]!.x, y1: tips[1]!.y, r },
     liveAt: at, endAt: at + ridge.solid, once: false, raw: 0, effect: 'solid', tellAt: tick,
@@ -1350,7 +1372,9 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
     // footprint, a copy; it stands on the one hazard from its tell's first tick to its crest's last.
     mark: { kind: 'bracket', shape: { kind: 'capsule', x0: tips[0]!.x, y0: tips[0]!.y, x1: tips[1]!.x, y1: tips[1]!.y, r }, from: tick },
     own: { elite: true, form: 'ridge', harm: false, g: 0, flock: 0, m: { k: 'stand' }, ridge: packed, stays: true, body: e.body, rule: RIDGES },
-  });
+  };
+  if (!ridgeSiteOpen(state, ctx, init)) return;
+  const h = addHazard(state, init);
   ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: RIDGES, class: 'none', beat: 'tell', pos: { x: mid.x, y: mid.y }, liveAt: at });
   // The site rests from the solid's end (l.523). The ridge is the land's rule (own.rule), so its site rests
   // with the module (../frame.ts, Host.rest: the hazard's own footprint as the module's mark, where the land's
