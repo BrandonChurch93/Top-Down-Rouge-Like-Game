@@ -56,7 +56,7 @@ describe('a revive\'s paint on the floor, an item of its own', () => {
         const grounded = list.filter((it) => it.kind === 'shape' && isGroundShape(it.look));
         expect(grounded.length).toBeGreaterThan(0);
         for (const it of grounded) expect(list.indexOf(it)).toBeLessThan(at);
-        for (const kind of UNDER) for (const it of list.filter((i) => i.kind === kind)) expect(list.indexOf(it), kind).toBeLessThan(at);
+        for (const kind of UNDER) for (const it of list.filter((i) => i.kind === kind && i.line !== true)) expect(list.indexOf(it), kind).toBeLessThan(at);
         for (const kind of OVER) {
           const of = list.filter((i) => i.kind === kind);
           for (const it of of) expect(list.indexOf(it), kind).toBeGreaterThan(at);

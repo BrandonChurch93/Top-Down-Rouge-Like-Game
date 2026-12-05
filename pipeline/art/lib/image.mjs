@@ -296,3 +296,75 @@ export function shelves(items, pad, max) {
   }
   return sheets;
 }
+
+/**
+ * One sheet of `width` by at most `max`: every item placed in a free rectangle, the lowest first and then the
+ * leftmost, tallest items first; null where one does not fit. It fills a sheet tighter than shelves do when the
+ * frames of one sheet are of many heights (PACK.md, The lay), which is what a kind's own frames are.
+ */
+function fill(items, pad, width, max) {
+  const order = [...items].sort((a, b) => b.h - a.h || b.w - a.w || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  let free = [{ x: 0, y: 0, w: width, h: max }];
+  const at = new Map();
+  let height = 0;
+  for (const it of order) {
+    const w = it.w + 2 * pad, h = it.h + 2 * pad;
+    let spot = null;
+    for (const f of free) if (f.w >= w && f.h >= h && (!spot || f.y < spot.y || (f.y === spot.y && f.x < spot.x))) spot = f;
+    if (!spot) return null;
+    const x = spot.x, y = spot.y;
+    at.set(it.key, [x + pad, y + pad]);
+    height = Math.max(height, y + h);
+    // what is left of every free rectangle the frame lies in: the strips to its four sides
+    const next = [];
+    for (const f of free) {
+      if (x >= f.x + f.w || x + w <= f.x || y >= f.y + f.h || y + h <= f.y) { next.push(f); continue; }
+      if (x > f.x) next.push({ x: f.x, y: f.y, w: x - f.x, h: f.h });
+      if (x + w < f.x + f.w) next.push({ x: x + w, y: f.y, w: f.x + f.w - x - w, h: f.h });
+      if (y > f.y) next.push({ x: f.x, y: f.y, w: f.w, h: y - f.y });
+      if (y + h < f.y + f.h) next.push({ x: f.x, y: y + h, w: f.w, h: f.y + f.h - y - h });
+    }
+    // a strip that lies whole in another says nothing new (of two alike the first is kept)
+    const inside = (a, b) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
+    free = next.filter((a, i) => !next.some((b, k) => k !== i && inside(a, b) && (k < i || !inside(b, a))));
+  }
+  return { width, height: Math.min(max, Math.ceil(height / 4) * 4), at };
+}
+
+/**
+ * Sheets of at most `max` a side on which what belongs together lies together. `items` are
+ * `{ key, w, h, kind, set }`: the frames of one `set` (a key's own layers: the picture, its edge, its flash)
+ * always lie on ONE sheet, and the sets of one `kind` (a part) follow each other, kind after kind by name and
+ * set after set by name, so that a kind lies on one sheet or on sheets in a row. A sheet takes the sets in that
+ * order for as long as they fit (`fill`), then the next begins; it is then cut to the narrowest width of a
+ * power of two that holds the same frames in fewer pixels. Gives `[{ width, height, at: Map(key -> [x, y]) }]`;
+ * the same frames always land in the same places, whatever the order they were handed in.
+ */
+export function together(items, pad, max) {
+  for (const it of items) if (it.w + 2 * pad > max || it.h + 2 * pad > max) throw new Error(`the frame ${it.key} is ${it.w} by ${it.h}: with its border it is over ${max} a side`);
+  const sets = new Map();
+  for (const it of items) {
+    const id = `${it.kind}\n${it.set}`;
+    if (!sets.has(id)) sets.set(id, { kind: it.kind, set: it.set, items: [] });
+    sets.get(id).items.push(it);
+  }
+  const by = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  let left = [...sets.values()].sort((a, b) => by(a.kind, b.kind) || by(a.set, b.set));
+  const sheets = [];
+  while (left.length) {
+    const one = (n, width = max) => fill(left.slice(0, n).flatMap((s) => s.items), pad, width, max);
+    let count = 1, best = one(1);
+    if (!best) throw new Error(`the frames of ${left[0].set} fit no sheet of ${max} a side together`);
+    const all = one(left.length);
+    if (all) { best = all; count = left.length; }
+    else {
+      // the most sets, in their order, that one sheet holds
+      let over = left.length;
+      while (over - count > 1) { const mid = (count + over) >> 1; const s = one(mid); if (s) { count = mid; best = s; } else over = mid; }
+    }
+    for (let width = max / 2; width >= 64; width /= 2) { const s = one(count, width); if (s && s.width * s.height < best.width * best.height) best = s; }
+    sheets.push(best);
+    left = left.slice(count);
+  }
+  return sheets;
+}

@@ -1,0 +1,309 @@
+{
+  "made": "python3 assets-src/walls-la1/proof19.py lower",
+  "windows": {
+    "wide": {
+      "size": [
+        1920,
+        1080
+      ],
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 232,
+      "rider": {
+        "x": 0,
+        "y": 15.322666666666633
+      },
+      "view": {
+        "x": 0,
+        "y": 12.75,
+        "w": 24,
+        "h": 13.5
+      },
+      "bodies": 8,
+      "pictures_drawn": 220,
+      "sha256": {
+        "before": "b0694f754fe351128173879904b11938dba3c4d1edc3847f4d4dfeebf7b15477",
+        "cut": "c7289b638e1e545821cd975a3a0c8a23a690c57ad4a0c5c7ce6bccae41a7ec6a"
+      },
+      "stills_made": {
+        "before": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view --feet --offer out/work/floors/before --packed",
+        "cut": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view --feet --packed"
+      },
+      "px_that_differ_by_pair": {
+        "before and cut": 6421
+      },
+      "against_as_it_was": {
+        "cut": {
+          "px": 6421,
+          "columns": [
+            877,
+            1042
+          ],
+          "rows": [
+            986,
+            1050
+          ]
+        }
+      },
+      "box_of_all_that_differs": [
+        877,
+        986,
+        1043,
+        1051
+      ],
+      "iron": {
+        "before": {
+          "columns": [
+            880,
+            1039
+          ],
+          "lowest_row": 1034,
+          "rail_rows": [
+            1032,
+            1034
+          ]
+        },
+        "cut": {
+          "columns": [
+            880,
+            1034
+          ],
+          "lowest_row": 1045,
+          "rail_rows": [
+            1042,
+            1045
+          ]
+        }
+      },
+      "iron_lowest_row_lower_px": 11,
+      "rail_read_short_behind_a_weed": {
+        "last": {
+          "px": 5,
+          "green_share": 0.6
+        }
+      },
+      "shown": {
+        "box": [
+          599,
+          820,
+          1319,
+          1080
+        ],
+        "cut": [
+          779,
+          904,
+          1139,
+          1080
+        ]
+      },
+      "all_that_differs_in_the_cut_at_200": true
+    },
+    "phoneUpright": {
+      "size": [
+        1179,
+        2556
+      ],
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 232,
+      "rider": {
+        "x": 0,
+        "y": 15.333333333333298
+      },
+      "view": {
+        "x": 0,
+        "y": 6.248469770056197,
+        "w": 12.22500324030027,
+        "h": 26.503060459887607
+      },
+      "bodies": 11,
+      "pictures_drawn": 212,
+      "sha256": {
+        "before": "38cf07c6575cd8d50df5056f5a5d0d463b517fbebe8dd22e5b5ec7cb944b98d0",
+        "cut": "ba7caa7e014966669bf52f42bfc9eb3cb69d8b6faa697dbac3a88f67b5b536b5"
+      },
+      "stills_made": {
+        "before": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view --feet --offer out/work/floors/before --packed",
+        "cut": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view --feet --packed"
+      },
+      "px_that_differ_by_pair": {
+        "before and cut": 9024
+      },
+      "against_as_it_was": {
+        "cut": {
+          "px": 9024,
+          "columns": [
+            490,
+            688
+          ],
+          "rows": [
+            2442,
+            2519
+          ]
+        }
+      },
+      "box_of_all_that_differs": [
+        490,
+        2442,
+        689,
+        2520
+      ],
+      "iron": {
+        "before": {
+          "columns": [
+            493,
+            684
+          ],
+          "lowest_row": 2501,
+          "rail_rows": [
+            2498,
+            2501
+          ]
+        },
+        "cut": {
+          "columns": [
+            493,
+            682
+          ],
+          "lowest_row": 2514,
+          "rail_rows": [
+            2510,
+            2514
+          ]
+        }
+      },
+      "iron_lowest_row_lower_px": 13,
+      "rail_read_short_behind_a_weed": {
+        "last": {
+          "px": 2,
+          "green_share": 0.6
+        }
+      },
+      "shown": {
+        "box": [
+          228,
+          2296,
+          948,
+          2556
+        ],
+        "cut": [
+          408,
+          2380,
+          768,
+          2556
+        ]
+      },
+      "all_that_differs_in_the_cut_at_200": true
+    }
+  },
+  "files": {
+    "moved": [
+      "make.json",
+      "part.json",
+      "run_low.png",
+      "run_low_1.png",
+      "run_low_2.png",
+      "run_top.png",
+      "run_top_1.png",
+      "run_top_1_foot.png",
+      "run_top_2.png",
+      "run_top_2_foot.png"
+    ],
+    "frames": 44,
+    "frames_added": 0,
+    "part_json_keys_moved": {
+      "run_top_1": [
+        "top"
+      ],
+      "run_top_2": [
+        "top"
+      ],
+      "run_low_1": [
+        "top"
+      ],
+      "run_low_2": [
+        "top"
+      ]
+    },
+    "part_json_else_moved": [],
+    "files_make_py_writes": 52
+  },
+  "make_py": "every file it makes is the tree's, byte for byte",
+  "tree": "fae6343ba7d7c1471fedba84a325f1b7771d1bb6",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "way": {
+    "threshold_rows_src_px": [
+      133,
+      193
+    ],
+    "deep_src_px": 60,
+    "iron_columns_src_px": [
+      2907,
+      3249
+    ],
+    "iron_foot_row_src_px": 192,
+    "iron_at": "the near face",
+    "open_rows_src_px": [
+      60,
+      133
+    ],
+    "sides": [
+      {
+        "side": "left",
+        "columns_src_px": [
+          2907,
+          2931
+        ],
+        "from_columns_src_px": [
+          2859,
+          2907
+        ]
+      },
+      {
+        "side": "right",
+        "columns_src_px": [
+          3225,
+          3249
+        ],
+        "from_columns_src_px": [
+          3249,
+          3297
+        ]
+      }
+    ],
+    "shade": {
+      "deepest_row_src_px": 141,
+      "least_row_src_px": 189,
+      "lost_most": 0.462,
+      "lost_least": 0.069,
+      "stripes": 0
+    }
+  },
+  "joint": {
+    "rows_src_px": [
+      60,
+      193
+    ],
+    "columns_px": 0,
+    "left": {
+      "least_share_of_the_light_beside": 0.835,
+      "columns_px": 0
+    },
+    "right": {
+      "least_share_of_the_light_beside": 0.779,
+      "columns_px": 0
+    },
+    "columns_as_the_run_px": 229,
+    "of_px": 229
+  },
+  "sheet": {
+    "file": "Dusk Knight - Working - The lower gate cut as a way through the wall, as it was beside as it is cut - twenty-first sheet - 1710x3376.jpg",
+    "bytes": 1708719,
+    "quality": 92,
+    "size": [
+      1710,
+      3376
+    ]
+  }
+}

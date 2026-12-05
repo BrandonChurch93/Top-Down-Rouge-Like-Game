@@ -339,7 +339,9 @@ def built_of(folder):
     index = json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))
     sets = json.load(open(part, encoding='utf8'))['looks'][0]['sets']
     return {'keys': len(index['keys']), 'keyNames': sorted(index['keys']), 'sheets': sorted({k['sheet'] for k in index['keys'].values()}),
-            'clips': {c: len(k) for c, k in sets.items()}, 'reference': index['reference'], 'anchor': index['anchor']}
+            'clips': {c: len(k) for c, k in sets.items()}, 'reference': index['reference'], 'anchor': index['anchor'],
+            # a key cut by its own factor on top of its sheet's (cut.json, scale): named only where one stands
+            **({'own': {n: k['own'] for n, k in sorted(index['keys'].items()) if 'own' in k}} if any('own' in k for k in index['keys'].values()) else {})}
 
 
 def takes_made(folder, takes, prompts):
@@ -431,7 +433,8 @@ def recipe(body, plan, prompts, folder):
     a(f"- Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and the only pictures of the folder are the two cuts, the takes booked below (each the bytes of its sha256) and what lies under `proof/`.\n")
     if plan.get('built'):
         b = plan['built']
-        a(f"- `keys/` ({b['keys']} keys, one file each on one canvas, and `index.json`: the sheet, its sha256, the figure's box on it, the sheet's one factor), `edge/` and `flash/` (the outline pair and the hit flash of each key), `part.json` (the frames and the sets the painter asks by clip) and `marks.json` (each made file's original and its sha256): all written by `src/world/bodies/big/dev/build.py` from the kept sheets; `cut.json`, where it stands, holds what the cut needs said of this body. The sheets are scaled so that their first figure, the reference pose, is {b['reference']['px']} px in its {b['reference']['measure']}, the approved painting's own (`{b['reference']['file']}`); the anchor of a key is its {'centre of paint' if b['anchor'] == 'mass' else 'stance'}. The plan's clip `opening` is the part's `open`.")
+        own_words = (' and, on top of it, the own factor of ' + ', '.join(f'`{n}` ({f})' for n, f in b['own'].items()) + ' (`cut.json`, `scale`)') if b.get('own') else ''
+        a(f"- `keys/` ({b['keys']} keys, one file each on one canvas, and `index.json`: the sheet, its sha256, the figure's box on it, the sheet's one factor{own_words}), `edge/` and `flash/` (the outline pair and the hit flash of each key), `part.json` (the frames and the sets the painter asks by clip) and `marks.json` (each made file's original and its sha256): all written by `src/world/bodies/big/dev/build.py` from the kept sheets; `cut.json`, where it stands, holds what the cut needs said of this body. The sheets are scaled so that their first figure, the reference pose, is {b['reference']['px']} px in its {b['reference']['measure']}, the approved painting's own (`{b['reference']['file']}`); the anchor of a key is its {'centre of paint' if b['anchor'] == 'mass' else 'stance'}. The plan's clip `opening` is the part's `open`.")
     if made:
         a("## The takes made\n")
         a("From `takes.json` of this folder (the painter's book) and the files it names, MEASURED by `prepare.py`. Every call: tool `generate_image`, background transparent, the prompt and the pictures passed in as below.\n")

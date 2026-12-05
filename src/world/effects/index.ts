@@ -28,6 +28,7 @@ import { STATUS_KIND, STATUS_LOOKS, statusMark } from './status';
 import type { StatusFacts, StatusLook } from './status';
 import { SWING_KIND, hookSwing } from './swing';
 import type { HookLook, SwingFacts } from './swing';
+import { RALLY_LOOK, rallyAura } from './banner';
 import { shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
 
@@ -408,7 +409,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // it lands as a working picture, under the knight). The kind is a word of the contract from SCENE 29 rev 9
   // on; on a tree before it no item of the kind is listed and the line answers nothing.
   paint(PACK, SWING_KIND as WorldKind, any, any, hookSwing(frameInfo, swingFacts()));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + STATUS_LOOKS.length + 1;
+  // The War Banner's outline (banner.ts; the lead's rulings of Dec 4, 2026, 9:58 PM MT on the sheet of the
+  // mapper's row O36). The look is the scene's from kit/REQUESTS.md R129 on; on a tree before it the Banner's
+  // hazard is listed under the look `neutral`, no item carries this look and the line answers nothing.
+  paint(PACK, 'warning', RALLY_LOOK, any, rallyAura());
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + STATUS_LOOKS.length + 1 + 1;
 }
 
 export { PART };

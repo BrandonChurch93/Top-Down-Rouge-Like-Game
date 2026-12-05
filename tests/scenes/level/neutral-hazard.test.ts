@@ -44,7 +44,7 @@ function lay(b: Bed, shape: Shape, more: Partial<Hazard> = {}): Hazard {
 }
 function itemsOf(b: Bed, h: Hazard, alpha = 0): DrawItem[] {
   b.model.tick(b.state, []);
-  return copy(b.model.list(b.state, alpha)).filter((it) => it.id === h.id && (it.kind === 'hazard' || it.kind === 'shot' || it.kind === 'warning'));
+  return copy(b.model.list(b.state, alpha)).filter((it) => it.id === h.id && it.line !== true && (it.kind === 'hazard' || it.kind === 'shot' || it.kind === 'warning'));
 }
 const partsOf = (it: DrawItem): Part[] => { const rec = recorder(); rowOf(it.kind).parts(it, rec.sink); return rec.parts; };
 /** The four shapes a hazard of the rules has, beside the knight, and a box (a reader of Hazard.shape takes AnyShape). */
@@ -226,7 +226,7 @@ describe('a hazard that is no danger mark, read from its effect too', () => {
     b.model.tick(b.state, []);
     const list = b.model.list(b.state, 0);
     const ids = new Set(all.map((h) => h.id));
-    const drawn = list.filter((it) => (it.kind === 'hazard' || it.kind === 'warning') && ids.has(it.id));
+    const drawn = list.filter((it) => (it.kind === 'hazard' || it.kind === 'warning') && it.line !== true && ids.has(it.id));
     expect(drawn.length).toBe(all.length);
     const neutral = drawn.filter((it) => it.look === WARNING_NEUTRAL);
     expect(neutral.map((it) => it.id)).toEqual([auraLast.id, auraFirst.id]);

@@ -1,0 +1,44 @@
+{
+ "land": "LA8",
+ "window": "wide",
+ "differ": {
+  "tell against live": 492636,
+  "tell against none": 376824,
+  "live against none": 491514
+ },
+ "pxPerL": 80,
+ "side_L": 2.25,
+ "boards": {
+  "gate-aligned": {
+   "box": [
+    224,
+    322,
+    659,
+    758
+   ],
+   "wide_px": 435,
+   "tall_px": 436,
+   "changed_px_tell": 188382,
+   "strike_differs_from_tell_px": 182571,
+   "wider_than_two_sides_px": 75.0
+  },
+  "diagonal": {
+   "box": [
+    1186,
+    248,
+    1771,
+    832
+   ],
+   "wide_px": 585,
+   "tall_px": 584,
+   "changed_px_tell": 188442,
+   "strike_differs_from_tell_px": 202677
+  }
+ },
+ "strike_differs_from_floor_px": 491514,
+ "sheet": {
+  "file": "out/work/marks/pack-slabs/sheet.png",
+  "width": 1175,
+  "height": 1408
+ }
+}

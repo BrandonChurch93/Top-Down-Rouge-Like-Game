@@ -22,16 +22,21 @@
 // picture's and the sound's (the rule sends two words for the sound: the pop's, `pop` below, and the
 // step's, in `start`). The Huntsman of the Glade carries the rule as the named elite he is (l.601,
 // GLAMOUR_NAMED); his cards, and where they ask the rule's `start`, are the second hand's.
+// THE GIANT GLOAM HOUND (R89; l.159, l.601; ENEMIES-bosses.md l.612) carries the rule as the body of a
+// fight (GLAMOUR_GIANTS): the same copy, the same ends, the same start and step, asked by the boss through
+// the contract's seam (EnemiesModule.landRuleStart, landRuleCarry), which the module's door hands on to
+// this file's `start` and `step` in the list of rules. What the rule reads of a giant in place of the
+// enemies' own bag is named at each reading (ruleland.ts, isGiant).
 import { CLOCKWISE, addHazard, isHoled, touchesHoled } from '../contract/index';
 import type { Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Host, Laid, LandRule } from './frame';
-import { bagOf, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
-import { carries, onFloor, ruleCap, ruleInPlay } from './landrule';
+import { bagOf, hasRoom, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
+import { carries, inView, onFloor, ruleCap, ruleInPlay } from './landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
-import { onRuleLand } from './ruleland';
+import { giantInCard, giantName, giantWay, isGiant, onRuleLand } from './ruleland';
 
 const CARD = 'Fae Glamour, LA7 Flanker, Skirmisher and Splitter';
 /** The rule's name, as the plan's table has it (l.514). */
@@ -53,10 +58,45 @@ export const GLAMOUR_CARRIERS: readonly string[] = ['Gloam Hound', "Will-o'-Wisp
  * project one shadowless teal-white outline copy"). One rule and one cap (the lead's word of Dec 4, 2026,
  * 3:23 AM MT, by the second hand's agent's mail): his copy is this file's, his cards the second hand's
  * (elites/play.ts), which asks the rule's `start` where his Glamour Spear-Vault is ready.
- * NOT HERE: the Giant Gloam Hound and the Horse-Thief's named hounds, bodies of a fight (the lords' and the
- * giants' own); no one asked for them.
+ * NOT HERE: the Horse-Thief's named hounds, bodies of a lord's fight; no one asked for them.
  */
 export const GLAMOUR_NAMED: readonly string[] = ['Huntsman of the Glade'];
+
+/**
+ * The giant that carries the rule (ENEMIES-bosses.md l.612, LR74: "These giants carry it: ... Giant Gloam
+ * Hound (Fae Glamour) ... The others carry none"; ENEMIES-behaviours.md l.159, the Giant Cut-in: "If this
+ * body carries a land rule, apply it to this attack as on its regular (LR74), including Fae Glamour for the
+ * Giant Gloam Hound (LR55)"; l.601, "use the same formula, cues, timing, caps and cancellation rules"), by
+ * the name the plan's catalogue shows for the body. Ordered by the lead on Dec 4, 2026, 10:49 PM MT (R89).
+ * A GIANT IS THE BOSS'S BODY, and the rule asks nothing of the enemies' own of it. In their place:
+ *  - IN A CARD (the regular's `st`): a hazard of the boss's that hurts stands for the body (giantInCard).
+ *  - THE GRACE: the frame's one reading (Host.graceOver), which reads the contract's Enemy.onScreenTick and
+ *    finds no held tick in a giant's bag; and the body on screen by the rules' own test of a disk (inView).
+ *    The hold of a boss or a lord and a guard's post (Host.mayStart) are words for the enemies' bodies and
+ *    are not asked of a boss's own.
+ *  - THE WAY AND THE STEP: the contract's clip of a ground body (giantWay), as the module's own way reads.
+ *  - THE PLACE: none. PICK (l.595, "reserve the ordinary attack place"; a boss's body holds no place of the
+ *    land's attack budget, whose book is the enemies' own of their bodies, and its loop is its fight's,
+ *    ENEMIES-bosses.md l.614): the step asks Keep a way out of the shapes laid from the copy's point
+ *    (Host.room, which reads no body) and takes no place. To undo: a place of the book for a boss's body,
+ *    the module's owner's.
+ *  - THE SIDE (l.594, "on the side assigned at spawn"). PICK (a boss's body is assigned none that the
+ *    contract holds): by the body's number, the one side for an even number and the other for an odd one.
+ *    To undo: a word of the contract for the side, read in `beside`.
+ *  - THE FACING (l.594, "If moving direction is zero, use the last facing"): Enemy.facing where its owner
+ *    told it. PICK (types.ts, Enemy.facing: "Absent = not told", and the boss tells none today): a giant
+ *    told no facing is read as turned to the rider. To undo: the `??` in `beside`.
+ *  - THE NOTE. PICK (types.ts, Enemy.ai: "its owner's own"; the module has no bag of its own in the state,
+ *    and the rule's one chance of a life must outlive its copy, l.598): the rule's note stands in the
+ *    giant's bag under the rule's own name, as it does in a regular's, and the rule reads and writes no
+ *    other key of that bag. To undo: a bag of the enemies' in the state, the contract's to add.
+ * NOT BUILT: the turn of the giant's body to the copy at the step's first key (l.596, "turns its full body
+ * toward the copy"): a boss's body's facing is the boss's to write (Enemy.facing: "its owner writes it").
+ * PICK (the seam's four calls are optional, and a module that answers none can never be asked the step):
+ * a giant shows a copy only where the module answers the seam's start (ctx.modules.enemies.landRuleStart),
+ * so that no copy stands that could only end at the giant's first tell. To undo: the test in `tick`.
+ */
+export const GLAMOUR_GIANTS: readonly string[] = ['Giant Gloam Hound'];
 
 /**
  * The name's answer by a body's id, kept by the data it was read from (as bodies.ts keeps its bodies): the
@@ -67,23 +107,41 @@ export const GLAMOUR_NAMED: readonly string[] = ['Huntsman of the Glade'];
 const kept = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
 /** The same for a body that comes as a named elite: its own answer, kept apart from its body's as a regular. */
 const keptNamed = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
+/** The same for a body that comes as a giant of a fight. */
+const keptGiant = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
 
 /**
  * True for a body that can show a copy: one of the rule's three, as a regular or an elite (l.601), or the
  * named elite that carries it (GLAMOUR_NAMED), as a named elite alone. For the three the answer is
  * landrule.carries' own: its test of the owner and the form first, as it makes it, then the name's, kept by
- * the body's id; a named elite's name is read from the roster as that test reads it.
+ * the body's id; a named elite's name is read from the roster as that test reads it. Of the boss's bodies,
+ * the giant that carries it (GLAMOUR_GIANTS), by the name the catalogue shows for its id.
  */
 export function carriesGlamour(ctx: Ctx, e: Enemy): boolean {
-  if (e.owner !== 'enemies') return false;
+  const giant = isGiant(e);
+  if (e.owner !== 'enemies' && !giant) return false;
   const named = e.form === 'namedElite';
-  if (!named && e.form !== 'regular' && e.form !== 'elite') return false;
-  const book = named ? keptNamed : kept;
+  if (!giant && !named && e.form !== 'regular' && e.form !== 'elite') return false;
+  const book = giant ? keptGiant : named ? keptNamed : kept;
   let of = book.get(ctx.data);
   if (!of) book.set(ctx.data, (of = new Map<Enemy['body'], boolean>()));
   let yes = of.get(e.body);
-  if (yes === undefined) of.set(e.body, (yes = named ? GLAMOUR_NAMED.includes(rosterBody(ctx.data, e.body).name) : carries(ctx, e, GLAMOUR_CARRIERS)));
+  if (yes === undefined) {
+    if (giant) yes = GLAMOUR_GIANTS.includes(giantName(ctx, e));
+    else yes = named ? GLAMOUR_NAMED.includes(rosterBody(ctx.data, e.body).name) : carries(ctx, e, GLAMOUR_CARRIERS);
+    of.set(e.body, yes);
+  }
   return yes;
+}
+
+/** True while a card of the body's is under way: the hand's own stage, or for a giant a hazard of the boss's (GLAMOUR_GIANTS). */
+function inCard(state: State, e: Enemy): boolean {
+  return isGiant(e) ? giantInCard(state, e) : keysOf(e).st !== 'move';
+}
+
+/** The share of a straight way the body may go: the host's, or for a giant the contract's clip (GLAMOUR_GIANTS). */
+function wayOf(state: State, host: Host, e: Enemy, dx: number, dy: number): number {
+  return isGiant(e) ? giantWay(state, e, dx, dy) : host.way(e, dx, dy);
 }
 
 /** A measure of the card by its place among the measures of one unit in one field. */
@@ -204,6 +262,8 @@ function clean(state: State, ctx: Ctx, at: Vec, r: number, but: number): boolean
 
 /** Turn a body to a point (the module's facing keys). */
 function face(e: Enemy, to: Vec): void {
+  // A giant's facing is the boss's to write (GLAMOUR_GIANTS, NOT BUILT).
+  if (isGiant(e)) return;
   const len = hypot(to.x - e.pos.x, to.y - e.pos.y);
   if (len === 0) return;
   const k = keysOf(e);
@@ -249,6 +309,9 @@ function pop(state: State, ctx: Ctx, e: Enemy): void {
   drop(state, e, 'pop');
 }
 
+/** The sides a copy may stand on: one to each hand of the body's movement (l.594). A count of sides, no number of the game. */
+const SIDES = ['one', 'other'].length;
+
 /**
  * Where a body's copy would first stand (l.594): "beside the carrier perpendicular to its recent movement,
  * on the side assigned at spawn ... If moving direction is zero, use the last facing".
@@ -256,14 +319,15 @@ function pop(state: State, ctx: Ctx, e: Enemy): void {
  * the module wrote is a quarter turn the way the state's angle grows from the movement, the other side a
  * quarter turn back. To undo: the sign below.
  */
-function beside(e: Enemy): Vec {
-  const k = keysOf(e);
+function beside(state: State, e: Enemy): Vec {
+  const giant = isGiant(e);
   let dx = e.pos.x - e.prev.x;
   let dy = e.pos.y - e.prev.y;
   let len = hypot(dx, dy);
   if (len === 0) {
-    dx = k.fx;
-    dy = k.fy;
+    // The last facing: the hand's keys; a giant's as its owner told it, else to the rider (GLAMOUR_GIANTS).
+    dx = giant ? e.facing?.x ?? state.rider.pos.x - e.pos.x : keysOf(e).fx;
+    dy = giant ? e.facing?.y ?? state.rider.pos.y - e.pos.y : keysOf(e).fy;
     len = hypot(dx, dy);
   }
   if (len === 0) {
@@ -271,7 +335,9 @@ function beside(e: Enemy): Vec {
     dy = 0;
     len = 1;
   }
-  const turn = CLOCKWISE * (k.side < 0 ? -1 : 1);
+  // The side: the module's word of the body's birth; a giant's by its number (GLAMOUR_GIANTS, the PICK).
+  const side = giant ? (e.id % SIDES === 0 ? 1 : -1) : keysOf(e).side < 0 ? -1 : 1;
+  const turn = CLOCKWISE * side;
   const off = copyOffset(e);
   return { x: (-dy / len) * turn * off, y: (dx / len) * turn * off };
 }
@@ -304,7 +370,7 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
   note.seen = tick;
   const hpWas = note.hp;
   note.hp = e.hp;
-  const k = keysOf(e);
+  const busy = inCard(state, e);
   const stage = STAGES[note.st]!;
   if (stage === 'over') return;
   // Whether the body came nearer the rider since the last look (`start`: the wait for the copy's point).
@@ -312,19 +378,22 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
   note.came = far < note.far ? 1 : 0;
   note.far = far;
   if (stage === 'none') {
-    if (k.st !== 'move') note.st = STAGES.indexOf('over');
+    if (busy) note.st = STAGES.indexOf('over');
     return;
   }
   const h = copyOf(state, e);
   if (!h || h.shape.kind !== 'circle') return drop(state, e, 'end');
-  if (stage === 'copy' && k.st !== 'move') return drop(state, e, 'end');
+  if (stage === 'copy' && busy) return drop(state, e, 'end');
+  // "source death" (l.598): a regular leaves the list at its death and the frame spends its hazards; a
+  // giant is its fight's to end, and may stand in the list with no health left.
+  if (e.hp <= 0 && isGiant(e)) return drop(state, e, 'end');
   if (e.hp < hpWas) return pop(state, ctx, e);
   const r = h.shape.r;
   const from = { x: h.shape.x, y: h.shape.y };
   const to = stage === 'copy' ? { x: e.pos.x + note.ox, y: e.pos.y + note.oy } : from;
   const rider = state.rider;
   if (nearest(rider.prev.x - from.x, rider.prev.y - from.y, rider.pos.x - to.x, rider.pos.y - to.y) <= r + ctx.data.number('rider_body_radius_L')) return pop(state, ctx, e);
-  if (host.way({ ...e, pos: from }, to.x - from.x, to.y - from.y) < 1) return drop(state, e, 'end');
+  if (wayOf(state, host, { ...e, pos: from }, to.x - from.x, to.y - from.y) < 1) return drop(state, e, 'end');
   if (!onFloor(state, ctx, to, r) || !wholeInView(state, to, r) || crowded(state, to, r, h.id)) return drop(state, e, 'end');
   h.shape = { kind: 'circle', x: to.x, y: to.y, r };
 }
@@ -342,8 +411,21 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
 function tick(state: State, ctx: Ctx, host: Host): void {
   // The land first (ruleland.ts): on a level of another land nothing is asked of a body.
   if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS)) return;
+  // "At ... source death or exit, drop the outline and release its cap place immediately" (l.598): a body of
+  // the enemies' leaves through the frame, which spends its hazards as it goes; a giant is the boss's to
+  // take off, so a giant's copy (it carries `own.giant`) whose body is gone or no longer in the list is
+  // dropped here.
+  for (const h of state.hazards) {
+    if (h.own['hand'] !== COPY || h.own['giant'] !== true || h.phase === 'spent') continue;
+    const of = state.enemies.find((e) => e.id === h.ownerId);
+    if (of !== undefined && !of.gone) continue;
+    h.own['out'] = 'end';
+    h.phase = 'spent';
+  }
   const all = state.enemies.filter((e) => !e.gone && carriesGlamour(ctx, e));
   if (all.length === 0) return;
+  // A giant is offered a copy only where the module answers the seam (GLAMOUR_GIANTS, the PICK).
+  const seam = ctx.modules.enemies.landRuleStart !== undefined;
   all.sort((a, b) => a.onScreenTick - b.onScreenTick || a.id - b.id);
   for (const e of all) look(state, ctx, host, e);
   const own = ruleCap(state, ctx, 'LandRule.FaeGlamourCap');
@@ -352,19 +434,20 @@ function tick(state: State, ctx: Ctx, host: Host): void {
   for (const e of all) {
     if (ruleInPlay(state, GLAMOUR_RULE) >= cap) return;
     const note = noteOf(e);
-    if (STAGES[note.st] !== 'none' || keysOf(e).st !== 'move' || !host.mayStart(e)) continue;
-    const off = beside(e);
+    if (STAGES[note.st] !== 'none' || inCard(state, e)) continue;
+    if (isGiant(e) ? !seam || e.hp <= 0 || !(host.graceOver?.(e) ?? true) || !inView(state, e.pos, e.radius) : !host.mayStart(e)) continue;
+    const off = beside(state, e);
     const at = { x: e.pos.x + off.x, y: e.pos.y + off.y };
     // "Do not create it on the rider, a solid, another copy or an existing danger edge" (l.594): the solids
     // are asked along the body's own way to the point, as its step would go.
-    if (!clean(state, ctx, at, e.radius, -1) || host.way(e, off.x, off.y) < 1) continue;
+    if (!clean(state, ctx, at, e.radius, -1) || wayOf(state, host, e, off.x, off.y) < 1) continue;
     const never = Number.MAX_SAFE_INTEGER;
     // "Copy has no danger mark or ground shadow" (l.595): a mark that hurts nothing, never live.
     note.hz = addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: GLAMOUR_RULE, class: NEUTRAL_CLASS, phase: 'tell',
       shape: { kind: 'circle', x: at.x, y: at.y, r: e.radius }, liveAt: never, endAt: never, once: false, raw: 0,
       effect: 'none', tellAt: state.clock.tick, card: CARD,
-      own: { hand: COPY, rule: GLAMOUR_RULE, effect: 'none', formedAt: state.clock.tick + ctx.ticks(m.appear) },
+      own: { hand: COPY, rule: GLAMOUR_RULE, effect: 'none', formedAt: state.clock.tick + ctx.ticks(m.appear), ...(isGiant(e) ? { giant: true } : {}) },
     }).id;
     note.st = STAGES.indexOf('copy');
     note.ox = off.x;
@@ -476,7 +559,7 @@ function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readon
   let laid: readonly Laid[] | null = null;
   // The terrain and the view of the point were asked on this tick already, before any body thought (`look`:
   // a copy off the floor, out of view, on another copy or on a warning has ended).
-  const whole = formed(state, h) && host.way(e, at.x - e.pos.x, at.y - e.pos.y) >= 1;
+  const whole = formed(state, h) && wayOf(state, host, e, at.x - e.pos.x, at.y - e.pos.y) >= 1;
   if (whole) laid = readyAt(e, at, ready);
   if (laid === null) {
     // Neither the point nor the feet: no attempt is ready, the copy stays.
@@ -488,14 +571,23 @@ function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readon
     return false;
   }
   const shapes = laid;
-  let asked = false;
-  const taken = takePlace(host, e, () => {
-    asked = true;
-    return shapes;
-  });
-  if (!taken) {
-    if (asked) drop(state, e, 'end');
-    return false;
+  if (isGiant(e)) {
+    // A giant takes no place of the land (GLAMOUR_GIANTS, the PICK): the way out alone, and a refusal is
+    // the point failing by "escape" (l.595): the copy ends and the card is the boss's from the feet.
+    if (!hasRoom(host, null, shapes)) {
+      drop(state, e, 'end');
+      return false;
+    }
+  } else {
+    let asked = false;
+    const taken = takePlace(host, e, () => {
+      asked = true;
+      return shapes;
+    });
+    if (!taken) {
+      if (asked) drop(state, e, 'end');
+      return false;
+    }
   }
   note.st = STAGES.indexOf('step');
   note.left = Math.max(1, ctx.ticks(glamourMeasures().step));
@@ -510,6 +602,14 @@ function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readon
   face(e, at);
   e.vel = { x: 0, y: 0 };
   return true;
+}
+
+/** Move the body along a straight way as far as it may go, and say the share it went: the host's step, or for a giant the contract's clip (GLAMOUR_GIANTS). */
+function stride(state: State, host: Host, e: Enemy, dx: number, dy: number): number {
+  if (!isGiant(e)) return host.step(e, dx, dy);
+  const share = giantWay(state, e, dx, dy);
+  e.pos = { x: e.pos.x + dx * share, y: e.pos.y + dy * share };
+  return share;
 }
 
 /**
@@ -544,7 +644,7 @@ function step(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
   const at = centre(h);
   const dx = (at.x - e.pos.x) / note.left;
   const dy = (at.y - e.pos.y) / note.left;
-  if (host.step(e, dx, dy) < 1) {
+  if (stride(state, host, e, dx, dy) < 1) {
     e.vel = { x: 0, y: 0 };
     drop(state, e, 'end');
     return false;
