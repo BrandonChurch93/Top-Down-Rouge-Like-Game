@@ -23,43 +23,43 @@
      "key": "move-1",
      "plainPx": 56,
      "tougherPx": 56,
-     "pxThatDiffer": 1631
+     "pxThatDiffer": 1634
     },
     {
      "key": "idle-1",
      "plainPx": 56,
      "tougherPx": 57,
-     "pxThatDiffer": 1543
+     "pxThatDiffer": 1572
     },
     {
      "key": "hit-1",
      "plainPx": 59,
      "tougherPx": 60,
-     "pxThatDiffer": 1618
+     "pxThatDiffer": 1659
     },
     {
      "key": "arrival-2",
      "plainPx": 53,
      "tougherPx": 54,
-     "pxThatDiffer": 1485
+     "pxThatDiffer": 1494
     },
     {
      "key": "windup-2",
      "plainPx": 40,
      "tougherPx": 41,
-     "pxThatDiffer": 1285
+     "pxThatDiffer": 1288
     },
     {
      "key": "strike-2",
      "plainPx": 45,
      "tougherPx": 46,
-     "pxThatDiffer": 1390
+     "pxThatDiffer": 1409
     },
     {
      "key": "recovery-2",
      "plainPx": 55,
      "tougherPx": 56,
-     "pxThatDiffer": 1413
+     "pxThatDiffer": 1425
     },
     {
      "key": "death-2",
@@ -80,49 +80,49 @@
      "key": "move-1",
      "plainPx": 56,
      "tougherPx": 56,
-     "pxThatDiffer": 1518
+     "pxThatDiffer": 1533
     },
     {
      "key": "idle-1",
      "plainPx": 56,
      "tougherPx": 57,
-     "pxThatDiffer": 1537
+     "pxThatDiffer": 1550
     },
     {
      "key": "hit-1",
      "plainPx": 59,
      "tougherPx": 60,
-     "pxThatDiffer": 1641
+     "pxThatDiffer": 1648
     },
     {
      "key": "arrival-2",
      "plainPx": 53,
      "tougherPx": 54,
-     "pxThatDiffer": 1438
+     "pxThatDiffer": 1457
     },
     {
      "key": "windup-2",
      "plainPx": 40,
      "tougherPx": 41,
-     "pxThatDiffer": 1286
+     "pxThatDiffer": 1290
     },
     {
      "key": "strike-2",
      "plainPx": 45,
      "tougherPx": 46,
-     "pxThatDiffer": 1382
+     "pxThatDiffer": 1388
     },
     {
      "key": "recovery-2",
      "plainPx": 55,
      "tougherPx": 56,
-     "pxThatDiffer": 1411
+     "pxThatDiffer": 1417
     },
     {
      "key": "death-2",
      "plainPx": 42,
      "tougherPx": 41,
-     "pxThatDiffer": 1241
+     "pxThatDiffer": 1234
     }
    ]
   }
@@ -138,5 +138,5 @@
   "death-2"
  ],
  "file": "Dusk Knight - Brigand Crossbowman tougher form beside the plain form on the palest and the darkest floor - 2082x2640.jpg",
- "bytes": 1550744
+ "bytes": 1563480
 }

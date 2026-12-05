@@ -11,14 +11,14 @@
     609,
     380
    ],
-   "crimsonPx": 238,
+   "crimsonPx": 239,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 184,
+    "withoutTheEntry": 185,
     "laid": 0
    },
-   "edgePxChanged": 184,
+   "edgePxChanged": 185,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "14f30e6038beece685fbc10591b2bf413834cd2cac6b28da07056474989a3eb5"
+   "edgeSha256": "89ae63aa38015da31646b84dac4ce6887cfc111348f826cbc016f6cdb165192d"
   },
   "arrival-2": {
    "box": [
@@ -43,14 +43,14 @@
     632,
     311
    ],
-   "crimsonPx": 222,
+   "crimsonPx": 226,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 173,
+    "withoutTheEntry": 176,
     "laid": 0
    },
-   "edgePxChanged": 173,
+   "edgePxChanged": 176,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "ad7867a2bf7db94f4f78cd3eb6d785eda037707f9316e200d8c5d1a7e373fe10"
+   "edgeSha256": "4545185a1c2e6fd83b3042325513c4bc61d296723a40b6072eef50d585a00d5d"
   },
   "death-1": {
    "box": [
@@ -59,14 +59,14 @@
     626,
     319
    ],
-   "crimsonPx": 214,
+   "crimsonPx": 219,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 162,
+    "withoutTheEntry": 164,
     "laid": 0
    },
-   "edgePxChanged": 162,
+   "edgePxChanged": 164,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "623bee9107f1f49e2fae284da152efb265dcedc0f52ec58704034244fa7ebe15"
+   "edgeSha256": "5f521afb76444ff73f307635cba701d2e171aca3eb77da2a9da66d68d62479d1"
   },
   "death-2": {
    "box": null,
@@ -97,14 +97,14 @@
     577,
     201
    ],
-   "crimsonPx": 257,
+   "crimsonPx": 262,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 159,
+    "withoutTheEntry": 162,
     "laid": 0
    },
-   "edgePxChanged": 159,
+   "edgePxChanged": 162,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "c79e2724f7803a20e1f050e3dba28a191feab1d3136120502e312fa19bf327c8"
+   "edgeSha256": "9a67b8ac363f691371989f07dfb39f69d7936193d5a1cdc813bf092dd7a37e9f"
   },
   "hit-2": {
    "box": [
@@ -113,14 +113,14 @@
     628,
     309
    ],
-   "crimsonPx": 199,
+   "crimsonPx": 204,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 150,
+    "withoutTheEntry": 155,
     "laid": 0
    },
-   "edgePxChanged": 150,
+   "edgePxChanged": 155,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "ace428e37978d250cb4a1ff7e9ae5c89cbcab6bd4a2e00b1eebdd1ab32ff016d"
+   "edgeSha256": "c6e932299e1e11f0df431c7428754301d3c1e514c4ed3fe8cd424a004fe4e062"
   },
   "idle-1": {
    "box": [
@@ -129,14 +129,14 @@
     630,
     310
    ],
-   "crimsonPx": 230,
+   "crimsonPx": 232,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 172,
+    "withoutTheEntry": 174,
     "laid": 0
    },
-   "edgePxChanged": 172,
+   "edgePxChanged": 174,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "2b2fdc4a7b8ef2e3fd7041a13df3493bb47c6521a2906fdb729b8a0f01943700"
+   "edgeSha256": "2b0f287af455424340bf18b67854e7846309a8ab0841660dd30e162364f3c5a9"
   },
   "idle-2": {
    "box": [
@@ -145,14 +145,14 @@
     623,
     285
    ],
-   "crimsonPx": 211,
+   "crimsonPx": 214,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 152,
+    "withoutTheEntry": 154,
     "laid": 0
    },
-   "edgePxChanged": 152,
+   "edgePxChanged": 154,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "f67cdee0efafcf79d094ee0de782fe70e7d31806ac947860d5c329903d604085"
+   "edgeSha256": "ede2c05e4f489519ce5b5be490362823496e5936ee8dd070b1bfb3ee3fde16c8"
   },
   "move-1": {
    "box": [
@@ -161,7 +161,7 @@
     623,
     314
    ],
-   "crimsonPx": 252,
+   "crimsonPx": 254,
    "innerStripOnCrimsonPx": {
     "withoutTheEntry": 175,
     "laid": 0
@@ -193,14 +193,14 @@
     622,
     325
    ],
-   "crimsonPx": 238,
+   "crimsonPx": 239,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 169,
+    "withoutTheEntry": 170,
     "laid": 0
    },
-   "edgePxChanged": 169,
+   "edgePxChanged": 170,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "3f9bd0a8ad7ddc89816e35a392807082fdafba9040ba2b439e1f2242ecf76903"
+   "edgeSha256": "435b53a323d2ac889d304834c1c1c85c2268857e762acf992dc252f08a831ffd"
   },
   "move-4": {
    "box": [
@@ -209,14 +209,14 @@
     614,
     312
    ],
-   "crimsonPx": 221,
+   "crimsonPx": 226,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 152,
+    "withoutTheEntry": 157,
     "laid": 0
    },
-   "edgePxChanged": 152,
+   "edgePxChanged": 157,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "329d39d3a03d7e7b4d134fce9f58863352bd3b4fed1eca15ea16fb8c7e4a869a"
+   "edgeSha256": "3eb11ec4731754c3547bdbeb1d4993c16977fd990505b7cfb00e6e12849f4b32"
   },
   "recovery-1": {
    "box": null,
@@ -247,14 +247,14 @@
     624,
     309
    ],
-   "crimsonPx": 226,
+   "crimsonPx": 229,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 173,
+    "withoutTheEntry": 176,
     "laid": 0
    },
-   "edgePxChanged": 173,
+   "edgePxChanged": 176,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "ee98347b1074bac9004562e49a88d1fd252b7b83282b1bccf3e0c519e0c29929"
+   "edgeSha256": "f2f0cca65066ad8ec06ee74cd16e9e9b6d75e6845acdd98d488f9fbff8b1f847"
   },
   "strike-1": {
    "box": null,
@@ -296,14 +296,14 @@
     611,
     367
    ],
-   "crimsonPx": 221,
+   "crimsonPx": 228,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 173,
+    "withoutTheEntry": 176,
     "laid": 0
    },
-   "edgePxChanged": 173,
+   "edgePxChanged": 176,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "6fe036375273625e1531ac7896ced14a73ed108f4b366d0ef00cae9798f7b6b5"
+   "edgeSha256": "532fd512257908c83a0f76a33c4f577f8da77b34293c9b3b185064b905295aef"
   },
   "windup-2": {
    "box": [
@@ -312,14 +312,14 @@
     611,
     407
    ],
-   "crimsonPx": 228,
+   "crimsonPx": 233,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 171,
+    "withoutTheEntry": 176,
     "laid": 0
    },
-   "edgePxChanged": 171,
+   "edgePxChanged": 176,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "31331c8e187dcfcdcaaf718f68abf339fee3122e6491aea21f88234992ea628b"
+   "edgeSha256": "918c34b941a50392bb024d401213d775af1b1b681e7bad1a0dddba30f7114172"
   },
   "windup-3": {
    "box": [
@@ -328,14 +328,14 @@
     593,
     413
    ],
-   "crimsonPx": 214,
+   "crimsonPx": 220,
    "innerStripOnCrimsonPx": {
-    "withoutTheEntry": 162,
+    "withoutTheEntry": 165,
     "laid": 0
    },
-   "edgePxChanged": 162,
+   "edgePxChanged": 165,
    "changedOutsideTheBoxPx": 0,
-   "edgeSha256": "d12568b2cdd59deb4bd288bd28d45aa2b6c84a334813f4a5484ba583ac711789"
+   "edgeSha256": "f79e9ead1ceccef9756682e69b128c5fb39d21e3dc7e651260626eaf4c13f603"
   }
  }
 }

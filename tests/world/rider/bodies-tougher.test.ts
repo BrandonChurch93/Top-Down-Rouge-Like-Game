@@ -10,7 +10,6 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-// @ts-expect-error a plain .mjs of the pipeline, with no types of its own
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
@@ -28,7 +27,7 @@ interface Look { kind: string; look: string; form: string; sets: Record<string, 
 interface Part { part: string; pack: string; size: { px: number; L: number }; anchor: number[]; frames: Frame[]; looks: Look[] }
 interface Gate { pairGreyPct: number; floorSepPct: number; taller: number; sha256: string; regularSha256: string; passes: boolean }
 interface Gates { lines: { pairGreyPct: number; floorSepPct: number; heightWithin: number }; keys: Record<string, Gate> }
-interface Own { heightWithin: number; shortOfThePairGate: string[]; readBy: string[] }
+interface Own { heightWithin: number }
 const json = <T>(rel: string): T => JSON.parse(readFileSync(join(ROOT, rel), 'utf8')) as T;
 const sha256 = (rel: string): string => createHash('sha256').update(readFileSync(join(ROOT, rel))).digest('hex');
 /** The picture's size and the height of its paint. */
@@ -117,12 +116,9 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
     for (const [key, row] of Object.entries(g.keys)) expect(row.floorSepPct, key).toBeGreaterThanOrEqual(g.lines.floorSepPct);
   });
 
-  it('falls short of the plan\'s first gate on the keys own.json names and on no other, and on none of the sets he is read by', () => {
+  it('clears the plan\'s first gate on every key: it differs from the regular\'s key of the same name', () => {
+    // the lead's ruling of Dec 5, 2026, 10:04 AM MT: "no held list and no judge moved"
     const g = gates();
-    const short = Object.entries(g.keys).filter(([, row]) => row.pairGreyPct < g.lines.pairGreyPct).map(([key]) => key).sort();
-    expect(short).toEqual([...own().shortOfThePairGate].sort());
-    const readBy = new Set(part().looks.flatMap((l) => own().readBy.flatMap((set) => l.sets[set] ?? [])));
-    expect(readBy.size).toBeGreaterThan(0);
-    expect(short.filter((key) => readBy.has(key))).toEqual([]);
+    expect(Object.entries(g.keys).filter(([, row]) => row.pairGreyPct < g.lines.pairGreyPct).map(([key]) => key)).toEqual([]);
   });
 });

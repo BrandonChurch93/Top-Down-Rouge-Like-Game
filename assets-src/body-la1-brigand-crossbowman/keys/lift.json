@@ -1,0 +1,663 @@
+{
+ "made_by": "lift.py --cut",
+ "tool": "research/round6/tools/tougher_check.py",
+ "approved": "EN1-4",
+ "picks": {
+  "STEPS": 100,
+  "PIN_FROM": 4.0,
+  "PIN_TO": 12.0,
+  "KEEP": 3
+ },
+ "approvedL": {
+  "atCutSize": 24.8,
+  "atTheToolsSize": 26.0
+ },
+ "lines": {
+  "pairGreyPct": 34.6,
+  "floorSepPct": 10.0
+ },
+ "curves": {
+  "move": {
+   "0": 0.0,
+   "4": 4.0,
+   "8": 8.2,
+   "12": 12.6,
+   "20": 21.0,
+   "30": 32.0,
+   "40": 43.2,
+   "60": 64.3,
+   "80": 82.9
+  },
+  "idle": {
+   "0": 0.0,
+   "4": 4.0,
+   "8": 9.2,
+   "12": 14.6,
+   "20": 23.9,
+   "30": 35.5,
+   "40": 46.4,
+   "60": 65.6,
+   "80": 82.3
+  },
+  "hit": {
+   "0": 0.0,
+   "4": 4.0,
+   "8": 9.4,
+   "12": 14.8,
+   "20": 24.4,
+   "30": 36.4,
+   "40": 47.2,
+   "60": 66.7,
+   "80": 83.2
+  },
+  "arrival": {
+   "0": 0.0,
+   "4": 4.0,
+   "8": 9.7,
+   "12": 15.5,
+   "20": 24.7,
+   "30": 36.0,
+   "40": 46.8,
+   "60": 66.7,
+   "80": 84.0
+  },
+  "windup": {
+   "0": 0.0,
+   "4": 4.0,
+   "8": 8.4,
+   "12": 12.7,
+   "20": 21.8,
+   "30": 33.8,
+   "40": 44.7,
+   "60": 65.2,
+   "80": 84.0
+  },
+  "strike": {
+   "0": 0.0,
+   "4": 4.0,
+   "8": 9.8,
+   "12": 15.9,
+   "20": 25.1,
+   "30": 36.3,
+   "40": 46.6,
+   "60": 66.6,
+   "80": 83.2
+  },
+  "recovery": {
+   "0": 0.0,
+   "4": 4.0,
+   "8": 10.2,
+   "12": 16.5,
+   "20": 25.7,
+   "30": 36.9,
+   "40": 46.6,
+   "60": 66.7,
+   "80": 84.4
+  },
+  "death": {
+   "0": 0.0,
+   "4": 4.0,
+   "8": 9.5,
+   "12": 14.8,
+   "20": 23.4,
+   "30": 35.2,
+   "40": 44.9,
+   "60": 67.3,
+   "80": 85.1
+  }
+ },
+ "keys": {
+  "move-1": {
+   "clip": "move",
+   "pxMoved": 53459,
+   "quarrelPxKept": 557,
+   "meanL": [
+    23.3,
+    24.7
+   ],
+   "pairGreyPct": [
+    40.5,
+    44.7
+   ],
+   "regularL": [
+    24.5,
+    26.0
+   ],
+   "tougherFloorSepPct": 85.5,
+   "regularFloorSepPct": [
+    83.1,
+    79.3
+   ],
+   "passes": true,
+   "sha256": "4014d24c6e7f89a076e291980badc522707e2d0af5ffefc6a073496b5bd4153a"
+  },
+  "move-2": {
+   "clip": "move",
+   "pxMoved": 48819,
+   "quarrelPxKept": 632,
+   "meanL": [
+    23.6,
+    25.0
+   ],
+   "pairGreyPct": [
+    42.7,
+    46.6
+   ],
+   "regularL": [
+    24.7,
+    26.2
+   ],
+   "tougherFloorSepPct": 83.8,
+   "regularFloorSepPct": [
+    81.9,
+    78.1
+   ],
+   "passes": true,
+   "sha256": "959c6878c4e5faa274f306c118b731b96347b4c0290096104acbe3ec68a38183"
+  },
+  "move-3": {
+   "clip": "move",
+   "pxMoved": 53031,
+   "quarrelPxKept": 503,
+   "meanL": [
+    23.2,
+    24.7
+   ],
+   "pairGreyPct": [
+    37.4,
+    41.5
+   ],
+   "regularL": [
+    24.4,
+    25.8
+   ],
+   "tougherFloorSepPct": 85.4,
+   "regularFloorSepPct": [
+    83.4,
+    80.0
+   ],
+   "passes": true,
+   "sha256": "2c5ae4602b957bc2e70fcd8003d5c0ba05493ce679b065e0415f6d569c087b16"
+  },
+  "move-4": {
+   "clip": "move",
+   "pxMoved": 46980,
+   "quarrelPxKept": 516,
+   "meanL": [
+    23.4,
+    24.8
+   ],
+   "pairGreyPct": [
+    38.2,
+    42.0
+   ],
+   "regularL": [
+    24.5,
+    25.9
+   ],
+   "tougherFloorSepPct": 84.7,
+   "regularFloorSepPct": [
+    82.5,
+    79.5
+   ],
+   "passes": true,
+   "sha256": "f9676ae81b40b95550121daa6abf7283eec656d782b24192bcf61d759a98b07a"
+  },
+  "idle-1": {
+   "clip": "idle",
+   "pxMoved": 53682,
+   "quarrelPxKept": 572,
+   "meanL": [
+    21.5,
+    24.5
+   ],
+   "pairGreyPct": [
+    40.3,
+    46.9
+   ],
+   "regularL": [
+    22.5,
+    25.5
+   ],
+   "tougherFloorSepPct": 86.7,
+   "regularFloorSepPct": [
+    86.3,
+    79.6
+   ],
+   "passes": true,
+   "sha256": "56734ee36ed3ffda44ad570b62b80d978e21fb52605a4675aee2079cefb11db8"
+  },
+  "idle-2": {
+   "clip": "idle",
+   "pxMoved": 54454,
+   "quarrelPxKept": 527,
+   "meanL": [
+    21.5,
+    24.6
+   ],
+   "pairGreyPct": [
+    35.1,
+    41.5
+   ],
+   "regularL": [
+    22.6,
+    25.7
+   ],
+   "tougherFloorSepPct": 85.9,
+   "regularFloorSepPct": [
+    87.2,
+    80.2
+   ],
+   "passes": true,
+   "sha256": "f04e61bcafcc6aa8d912e00514161b4a1f39dbb58ad5ab6e40e28f5a426017e8"
+  },
+  "hit-1": {
+   "clip": "hit",
+   "pxMoved": 58399,
+   "quarrelPxKept": 719,
+   "meanL": [
+    20.9,
+    24.3
+   ],
+   "pairGreyPct": [
+    32.3,
+    42.3
+   ],
+   "regularL": [
+    22.0,
+    25.4
+   ],
+   "tougherFloorSepPct": 87.9,
+   "regularFloorSepPct": [
+    87.7,
+    80.1
+   ],
+   "passes": true,
+   "sha256": "6c74ba2958c7a99b0f184417784395c3214a350e5ce8bb35301e29498c90c1d4"
+  },
+  "hit-2": {
+   "clip": "hit",
+   "pxMoved": 53366,
+   "quarrelPxKept": 452,
+   "meanL": [
+    21.3,
+    24.8
+   ],
+   "pairGreyPct": [
+    40.1,
+    48.8
+   ],
+   "regularL": [
+    22.4,
+    25.9
+   ],
+   "tougherFloorSepPct": 86.0,
+   "regularFloorSepPct": [
+    86.9,
+    78.5
+   ],
+   "passes": true,
+   "sha256": "3d27266975d156688dfc0dc1d9dd86d88d50e76a9161963204651253b34ab884"
+  },
+  "arrival-1": {
+   "clip": "arrival",
+   "pxMoved": 51943,
+   "quarrelPxKept": 847,
+   "meanL": [
+    20.9,
+    24.4
+   ],
+   "pairGreyPct": [
+    35.5,
+    43.0
+   ],
+   "regularL": [
+    21.9,
+    25.3
+   ],
+   "tougherFloorSepPct": 85.4,
+   "regularFloorSepPct": [
+    86.1,
+    79.9
+   ],
+   "passes": true,
+   "sha256": "1ddc86337e6bdfa4ba088a02fdeda6217446e4687c65a6dc30b8f4d4f60934b5"
+  },
+  "arrival-2": {
+   "clip": "arrival",
+   "pxMoved": 50504,
+   "quarrelPxKept": 890,
+   "meanL": [
+    20.6,
+    24.0
+   ],
+   "pairGreyPct": [
+    32.0,
+    40.1
+   ],
+   "regularL": [
+    21.6,
+    25.0
+   ],
+   "tougherFloorSepPct": 85.6,
+   "regularFloorSepPct": [
+    86.9,
+    80.5
+   ],
+   "passes": true,
+   "sha256": "a17b9d001c5365783b7614e44c1024d7dfc6349e4f284e4a0dd32260f8edcf41"
+  },
+  "arrival-3": {
+   "clip": "arrival",
+   "pxMoved": 54764,
+   "quarrelPxKept": 630,
+   "meanL": [
+    21.4,
+    24.9
+   ],
+   "pairGreyPct": [
+    39.0,
+    47.0
+   ],
+   "regularL": [
+    22.3,
+    25.8
+   ],
+   "tougherFloorSepPct": 85.3,
+   "regularFloorSepPct": [
+    85.5,
+    79.5
+   ],
+   "passes": true,
+   "sha256": "0723ed1b2a430b336afd1761a63b6aab7e1411a50513c3d82acfec51bfb737e1"
+  },
+  "windup-1": {
+   "clip": "windup",
+   "pxMoved": 47916,
+   "quarrelPxKept": 641,
+   "meanL": [
+    22.7,
+    24.9
+   ],
+   "pairGreyPct": [
+    34.4,
+    40.3
+   ],
+   "regularL": [
+    23.8,
+    26.0
+   ],
+   "tougherFloorSepPct": 85.3,
+   "regularFloorSepPct": [
+    84.4,
+    78.5
+   ],
+   "passes": true,
+   "sha256": "bdef3a9fce0bac9f14d5ddfc905adecc7b9dd46c69657cc62a7ee8c3d78d03a1"
+  },
+  "windup-2": {
+   "clip": "windup",
+   "pxMoved": 44694,
+   "quarrelPxKept": 644,
+   "meanL": [
+    22.6,
+    24.7
+   ],
+   "pairGreyPct": [
+    30.9,
+    37.2
+   ],
+   "regularL": [
+    23.5,
+    25.7
+   ],
+   "tougherFloorSepPct": 86.3,
+   "regularFloorSepPct": [
+    84.3,
+    79.0
+   ],
+   "passes": true,
+   "sha256": "e745f18503735c843144b8ae534ff1afe32e62a55cad13be5fe985cb6081881b"
+  },
+  "windup-3": {
+   "clip": "windup",
+   "pxMoved": 39100,
+   "quarrelPxKept": 530,
+   "meanL": [
+    22.4,
+    24.5
+   ],
+   "pairGreyPct": [
+    34.4,
+    38.8
+   ],
+   "regularL": [
+    23.2,
+    25.3
+   ],
+   "tougherFloorSepPct": 86.1,
+   "regularFloorSepPct": [
+    84.2,
+    79.4
+   ],
+   "passes": true,
+   "sha256": "12a7ec25da79354f3e1c8ef21730ebb6382f4344b0f49b83fce44a11cd5a0170"
+  },
+  "strike-1": {
+   "clip": "strike",
+   "pxMoved": 48499,
+   "quarrelPxKept": 0,
+   "meanL": [
+    21.3,
+    25.0
+   ],
+   "pairGreyPct": [
+    42.1,
+    50.0
+   ],
+   "regularL": [
+    22.0,
+    25.7
+   ],
+   "tougherFloorSepPct": 84.8,
+   "regularFloorSepPct": [
+    85.6,
+    78.3
+   ],
+   "passes": true,
+   "sha256": "0fe706e3574524277a491b9291831b455c5251cfa7448703530c4ca7befa0725"
+  },
+  "strike-2": {
+   "clip": "strike",
+   "pxMoved": 51126,
+   "quarrelPxKept": 0,
+   "meanL": [
+    20.3,
+    23.8
+   ],
+   "pairGreyPct": [
+    29.9,
+    40.8
+   ],
+   "regularL": [
+    21.0,
+    24.5
+   ],
+   "tougherFloorSepPct": 85.7,
+   "regularFloorSepPct": [
+    87.5,
+    80.9
+   ],
+   "passes": true,
+   "sha256": "f423d754e69ca113abe3ba63ac5b99d61c4bfcd16b78cc3571bc48b0ff171804"
+  },
+  "strike-3": {
+   "clip": "strike",
+   "pxMoved": 47080,
+   "quarrelPxKept": 25,
+   "meanL": [
+    20.9,
+    24.5
+   ],
+   "pairGreyPct": [
+    39.9,
+    47.5
+   ],
+   "regularL": [
+    21.7,
+    25.4
+   ],
+   "tougherFloorSepPct": 85.5,
+   "regularFloorSepPct": [
+    86.1,
+    79.5
+   ],
+   "passes": true,
+   "sha256": "fcc32504910199bc28bcb500863811e76e3fcc8874dcf9368823ca1a0fba77d7"
+  },
+  "recovery-1": {
+   "clip": "recovery",
+   "pxMoved": 46646,
+   "quarrelPxKept": 0,
+   "meanL": [
+    20.2,
+    24.0
+   ],
+   "pairGreyPct": [
+    32.4,
+    39.9
+   ],
+   "regularL": [
+    21.0,
+    24.7
+   ],
+   "tougherFloorSepPct": 83.1,
+   "regularFloorSepPct": [
+    85.4,
+    77.7
+   ],
+   "passes": true,
+   "sha256": "e446d770427504542edf80abb5d5583d53eaadb9ee8828a8f5af8d1ff64d3e07"
+  },
+  "recovery-2": {
+   "clip": "recovery",
+   "pxMoved": 51049,
+   "quarrelPxKept": 48,
+   "meanL": [
+    19.8,
+    23.6
+   ],
+   "pairGreyPct": [
+    29.6,
+    36.8
+   ],
+   "regularL": [
+    20.6,
+    24.4
+   ],
+   "tougherFloorSepPct": 83.9,
+   "regularFloorSepPct": [
+    87.7,
+    81.0
+   ],
+   "passes": true,
+   "sha256": "f76682857897a0410ce885c715fcfe70869f750579b0724e0ef01931215db387"
+  },
+  "recovery-3": {
+   "clip": "recovery",
+   "pxMoved": 52352,
+   "quarrelPxKept": 619,
+   "meanL": [
+    21.1,
+    25.0
+   ],
+   "pairGreyPct": [
+    36.0,
+    45.2
+   ],
+   "regularL": [
+    22.1,
+    26.0
+   ],
+   "tougherFloorSepPct": 84.0,
+   "regularFloorSepPct": [
+    85.8,
+    78.1
+   ],
+   "passes": true,
+   "sha256": "065f3af379f44b1914857b83c998f03638964d5fa238b6fb56d415ec9b2fbea5"
+  },
+  "death-1": {
+   "clip": "death",
+   "pxMoved": 59958,
+   "quarrelPxKept": 752,
+   "meanL": [
+    21.1,
+    24.0
+   ],
+   "pairGreyPct": [
+    36.8,
+    41.6
+   ],
+   "regularL": [
+    22.2,
+    25.1
+   ],
+   "tougherFloorSepPct": 85.3,
+   "regularFloorSepPct": [
+    87.3,
+    81.5
+   ],
+   "passes": true,
+   "sha256": "cd7a488043569c9f282284092ec7569b6d39d61321e6fc1b085bbf75e6828146"
+  },
+  "death-2": {
+   "clip": "death",
+   "pxMoved": 48338,
+   "quarrelPxKept": 129,
+   "meanL": [
+    21.5,
+    24.5
+   ],
+   "pairGreyPct": [
+    34.0,
+    40.7
+   ],
+   "regularL": [
+    22.4,
+    25.4
+   ],
+   "tougherFloorSepPct": 82.9,
+   "regularFloorSepPct": [
+    86.0,
+    79.3
+   ],
+   "passes": true,
+   "sha256": "041df73f84e36bc6d0bde4e4eeb2114bae2bafd68761bdf18981e6f8e37d0c6a"
+  },
+  "death-3": {
+   "clip": "death",
+   "pxMoved": 37583,
+   "quarrelPxKept": 62,
+   "meanL": [
+    22.2,
+    25.3
+   ],
+   "pairGreyPct": [
+    42.0,
+    47.0
+   ],
+   "regularL": [
+    23.4,
+    26.4
+   ],
+   "tougherFloorSepPct": 86.8,
+   "regularFloorSepPct": [
+    86.1,
+    79.9
+   ],
+   "passes": true,
+   "sha256": "47ff436602b83aefa675834b003156c431273b9d572fa3fb191333ba4b1283ec"
+  }
+ }
+}
