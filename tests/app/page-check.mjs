@@ -2158,6 +2158,12 @@ try {
         await context.setOffline(off);
         return run(async (probe) => { try { await fetch(`${location.pathname}?${probe}`, { cache: 'no-store' }); return true; } catch { return false; } }, PROBE);
       };
+      /** The files that are no layouts, by the end of their names: how many and how many bytes of each. */
+      const kindsOf = (list) => {
+        const kinds = {};
+        for (const r of list) { const kind = /\.([a-z0-9]+)(?:\?.*)?$/.exec(r.url)?.[1] ?? 'other'; const at = (kinds[kind] ??= [0, 0]); at[0] += 1; at[1] += r.bytes; }
+        return kinds;
+      };
       const begin = async () => {
         phase = 'start';
         const begun = await run(async (ride) => {
@@ -2170,7 +2176,7 @@ try {
         }, RIDE);
         const came = (await Promise.all(got.splice(0))).filter((r) => r !== null && r.phase === 'start');
         const forms = came.filter((r) => layoutFile.test(r.url));
-        return { begun, files: came.length, bytes: came.reduce((sum, r) => sum + r.bytes, 0), forms: forms.length, formBytes: forms.reduce((sum, r) => sum + r.bytes, 0), table: came.filter((r) => /face-table[^/]*\.js$/.test(r.url)).length };
+        return { begun, files: came.length, bytes: came.reduce((sum, r) => sum + r.bytes, 0), forms: forms.length, formBytes: forms.reduce((sum, r) => sum + r.bytes, 0), table: came.filter((r) => /face-table[^/]*\.js$/.test(r.url)).length, kinds: kindsOf(came.filter((r) => !layoutFile.test(r.url))) };
       };
       /** What stands, drawn: the screen, what is laid, the controls that take a press. */
       const stands = () => run(async () => {
@@ -2215,7 +2221,7 @@ try {
       const p = await open(name);
       const start = await p.begin();
       say(start.begun.riding === true && start.forms > 0 && start.table === 1,
-        `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table (${start.table}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step: ${JSON.stringify(start.begun)}`);
+        `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table (${start.table}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step (the files that are no layouts, [files, bytes] by kind: ${JSON.stringify(start.kinds)}): ${JSON.stringify(start.begun)}`);
       p.phase('ride');
       const reached = await p.cut(true);
       say(reached === false, `${name}: net: the net is cut inside the ride (a file of the site asked by the page comes: ${JSON.stringify(reached)})`);
@@ -2225,7 +2231,8 @@ try {
       say(hand.screen === HAND && hand.laid?.startsWith(`${HAND}/`) === true && cards.length > 0,
         `${name}: net: (1) a level earned with the net cut (${walked.steps} steps): the hand is laid with its cards: ${JSON.stringify({ screen: hand.screen, moment: hand.moment, laid: hand.laid, cards, fault: hand.fault ?? walked.fault })}`);
       // A card picked, Pause, its Settings, the way back, and on: each laid with something to press.
-      const picked = await p.run(() => { const g = window.game; const took = g.pressControl('card:0'); g.advance(2); return { took, screen: g.screen().id }; });
+      // The hand takes no press before its cards have stood their moment (card_input_delay_s, the game's own number).
+      const picked = await p.run(() => { const g = window.game; const deaf = Math.ceil(g.core.data.number('card_input_delay_s') * g.core.data.stepHz); g.advance(deaf + 1); const took = g.pressControl('card:0'); g.advance(2); return { took, deaf, screen: g.screen().id }; });
       const paused = await p.run(() => { const g = window.game; if (g.screen().id === 'level_up') return { fault: 'the hand still stands' }; g.core.press({ type: 'pause' }); g.advance(1); return {}; });
       const pause = await p.stands();
       const toSettings = await p.run(() => window.game.pressControl('run.pause.settings'));
