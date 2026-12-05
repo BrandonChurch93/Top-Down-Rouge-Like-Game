@@ -1,3 +1,40 @@
+## THE SLOTS GO SEE-THROUGH OVER A BIG BODY, at the share 0.4 (the lead's rulings of Dec 5, 12:51 PM and 3:01 PM MT), over O1662. Written 4:59 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves: no sha owed to the sheets' painter.
+
+HOLDS: main c2535c66 by the held child ba34075e; O1662 (480f4b54) by the merge 14d45dd5; the red 5b24b4625f7bd455a7cb78c27e657bccbca5b279; the cure a848e1698e8b445c6b07e752cef1ab8c695a8b0a; then this report. FOR T50 (it holds no main of T49: the stored rides its stills ride are refused on the data of 031e0cc6).
+
+RED FIRST: 5b24b462, tests/app/slots-under.test.ts alone. MEASURED on 14d45dd5's src (the cure stashed): 24 failed of 24. On the cure: 24 passed of 24.
+
+THE CURE: a848e169.
+- src/ui/hud-top.ts: `UNDER_BODY_SHARE` 0.4, the ONE number of the rule; `UNDER_BODY_EASE_STEPS`; `partsUnderBody(state)`: the rows of the HUD on the ground (hudOverGround: the weapons' row, the relics' row, each alone) that the box of a big body meets (form boss or giant, class Lord, the fight's own body; none gone; the box the scene's own: as high as its class is drawn, as wide as high, feet at its place).
+- src/ui/slots-thin.ts (new): `thinUnder(elements, strengths, screen)`: the pieces of such a row at that share of their own strength, on a screen of live play alone ("never under a panel"), every other piece the very one.
+- src/app/slots-under.ts (new): the app's memory of each row's strength, a step of the page a step: down to the share and back up over the ease's steps; under Reduce motion at once; a new ride whole. `core.slotsUnder()` says it.
+- src/app/game.ts: the rows are thinned before the border's markers are laid, so the boss's own marker keeps its strength. The boss's block, the clock and Pause are no pieces of a row.
+- THE TEST'S ONE CHANGE AT THE CURE, said: the red read `thinUnder` as a name of src/ui/hud-top.ts; it is read from src/ui/slots-thin.ts now (hud-top cannot read the screens of live play: src/ui/flow.ts reads hud-top). Nothing else of the test moved.
+- A FIRST CURE THROWN AWAY, said: it moved LIVE_SCREENS out of src/ui/flow.ts into a file of its own; the quick list on it (4:23 to 4:39 PM MT, alone) was RED in 2 files of the prober's, tests/doorways/live-screens.test.ts and heavy-ride.test.ts (1 test each), which read that list from flow.ts's own text. flow.ts is not touched now; that commit was never pushed.
+
+BEFORE AND AFTER, MEASURED (`/tmp/boss/stills.mjs` and `/tmp/boss/ba.py`; the giants' painter's stored rides on the dist of 14d45dd5 and of a848e169; stills by `window.showcase.gamePng()`; sheet `slots-under-before-after--main-c2535c66.png`, 1,270,261 B, mailed, not committed; proof beside it). The script PROVES:
+- wide, step 13596 (boss_bar/bar_runner_running): the stills differ in 62,125 px, 0 of them outside the two rows' boxes; the share that stands, (after - field) / (before - field), median 0.4 in each row.
+- upright phone, step 13218: 62,138 px, 0 outside; median 0.4 in each row.
+- `gamePng({ interface: false })` is the same file before and after in both windows: the field is not touched.
+
+MEASURED on a848e169 (the run alone on this machine, 4:42 to 4:59 PM MT; nothing beside it but reading and files written outside the tree):
+- `npx tsc --noEmit`: 0.
+- `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`: 465 files, 465 passed, 0 failed; 6,846 passed, 0 failed, 2 expected fail, 43 skipped; 989 s. No red file.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT RUN: the whole npm test; the whole page check on this sha.
+- Free space after the run: 6.1 G of 25 G (`df -h`).
+
+PICKS: 1 new. `UNDER_BODY_EASE_STEPS` = 6 (src/ui/hud-top.ts): the ruling says "eased over a few steps of the page" and no count. To undo: that number.
+
+NOT DONE, said as it is:
+- Not ridden on the iPad and the sideways phone on the page (held there by tests/app/slots-under.test.ts in all four windows, under Node).
+- The ease itself is not shown by a still (the two stills stand at the share); it is held by the test's steps.
+- In both stills the box meets BOTH rows, so both are thin: no still shows one row thin and the other whole (the test does).
+- The body's box is the ruling's square about the drawn height. A Runner's ring on the ground reaches past it: where the ring alone lies under a row, the row stays whole.
+- No whole npm test, no whole page check on this sha.
+
 ## O1662: ONE CUE ON A GOING (the gold chevron under the lesson's plate on the iPad at the first boss's lesson), over the held child ba34075e. Written 4:16 PM MT, Dec 5, 2026 (clock read before this line was written).
 
 src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves (src/ui/edge-marker.ts and src/app/game.ts alone): no sha owed to the sheets' painter.
