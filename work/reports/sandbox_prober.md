@@ -2,7 +2,125 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
-## Dec 5, 2026, 2:00 AM MT: T45, the packs' row on the union and the trace of the +26 MB of the played line (join 19f0ea6e)
+## Dec 5, 2026, 4:56 AM MT: T47, the over clause judged by each picture's own clock, and the browser's own pictures left out of the ledger (over main 739c642a)
+
+Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; every run named here ALONE on the
+machine; disk 8.7 GB free of 25. A MB is 10^6 bytes. UNKNOWN in every line: a real iPad, phone or card.
+
+1. THE CLAUSE "the pictures marked over are let go by the kit when the ride begins" no longer hangs on a
+   machine's speed (the lead's rulings of 2:01 and 2:16 AM; Decision 285). RED FIRST, MEASURED 2:33 AM: the
+   lead's iPad figures (19 stood, 0 held, the showing 80,522 ms of the library's 60,000) on the first form of
+   the judging: "expected false to be true". THE MEND, as ruled:
+   - src/app/doorways/picture-memory.mjs, TALLY_SCRIPT: `gone`, of each size the textures given back, each
+     with the ms since the page last bound it. The clock is handed in by the reader (`window.__pictureClock`,
+     CLOCK_DOOR): tests/no-clock.test.ts went red on a clock read in src/ and was right; none is read there.
+   - tests/doorways/over-let-go.mjs (+ .d.mts, .test.ts, 12 tests, each with a named limit of 60,000 ms):
+     a picture given back under half the library's idle time since its last binding is the kit's (PICK: the
+     half, not the whole; the library marks a draw at the frame's start and the card sees the binding later
+     in the frame, and half an idle time is far over a frame of the slowest machine). Red if any is held when
+     the wait ended, red if none can be told, red if none stood.
+   - tests/doorways/picture-memory-check.mjs: the showing whole as before; then the short showing (each
+     screen's first moment first), closing itself at a quarter of the idle time; the line names told of how
+     many; a window where under half are told is a NOTE in the last lines (condition 1).
+   - `--slow <ms>`: a machine made slow, a check of the check (never with --write).
+   MEASURED, the check alone on this tree before the icons' rule, 2:39:07 to 2:54:41 AM (934 s): told 29 of 30
+   wide, 17 of 19 iPad, 14 of 17 upright, 14 of 16 sideways; the showing and the wait 38,647, 56,670, 52,610
+   and 51,846 ms; the short showing 47 of 70, 29 of 76, 34 of 76 and 35 of 78 moments in 15.1 to 15.4 s.
+   MEASURED MADE SLOW (`--slow 1000`, alone 3:05:19 to 3:28:11 AM, 1,372 s): the showings 110,181 ms wide,
+   132,536 iPad, 127,524 upright, 131,303 sideways (twice the idle time and more): the clause GREEN in all
+   four, told 26 of 29, 15 of 17, 12 of 15, 11 of 14; no window under half.
+2. THE HEAVY RIDE'S NOTE under the same slow flag (condition 2: "say whether the played row can be lower by
+   it and by how much at the most"). MEASURED in that run: the rides ended 65,019 ms (wide), 82,464 (iPad),
+   85,942 (upright) and 84,260 (sideways) after the showing before them, all past the idle time. Given back
+   old under the ride (the library's freeing is among these, nothing of it outside them): 0 B wide, 65,536 B
+   iPad (1 texture), 376,832 B upright (5), 393,216 B sideways (5). The highest counts beside the land read
+   the SAME bytes as in the run not made slow (127,945,984; 133,271,808; 139,480,308; 136,498,420): the row
+   did not read lower. AT THE MOST it could have: 0, 0.07, 0.4 and 0.4 MB. On the iPad the most held in all
+   was 254,778,768 B, at the most 254,844,304 B, of the tripwire's 290,000,000.
+   PICKS in the check (said in the mail): the count is called the highest where the ride ended within the
+   idle time OR no count with the old bytes put back stands over it; the tripwire's window is judged a
+   second time on the most it could have held (the count with every old byte put back), so the tripwire
+   cannot read low on a slow machine; a NOTE in the last lines where the row could read low by a tenth of a
+   MB or more.
+3. THE BROWSER'S OWN PICTURES (the lead's ruling of 1:53 AM). THE PROOF, MEASURED by name on the built page
+   of this tree (src and public equal main 739c642a's), four windows, every moment of every screen shown
+   (278 to 280) and 1,200 steps ridden, 2:55:14 to 3:02:40 AM (/tmp/icons46.mjs, not committed), and again by
+   the check's new standing line in every window through the menus, the screens over a ride, the rides and
+   the heavy ride:
+   - apple-touch-icon.png, favicon-16.png, icon-any-192.png, icon-maskable-192.png, icon-maskable-512.png:
+     asked for 0 times by anyone.
+   - favicon-32.png: asked for once as each page loads, by the BROWSER (the request's kind `other`, the
+     browser's word of who began it `other`, no script named; 159 to 193 ms after the load began). No page's
+     script or tag asked for it. It is never on the card.
+   - icon-any-512.png: asked for by the game's script (kind `fetch`): the menus' picture, it stays counted.
+   - On the card at the icons' sizes: the one 192x192 is assets/ui/kit/button.iconbox.png (a kit's file,
+     fetched); the 16x16 and 32x32 are the page's own canvases; no 180x180 was ever held.
+   THE RULE (my wording, LEFT_OUT_WHY): "the browser's own: a picture the page's head or its manifest names
+   and no pack holds; the browser fetches it for itself (the tab, the home screen), never a texture". No
+   file's name is typed: `browsersOwn()` reads index.html (link rel icon, apple-touch-icon) and the manifest
+   it names; a picture named there that a pack holds stays counted. Each left-out file keeps a line
+   (`# left out`) in pipeline/PICTURE-MEMORY.tsv. RED FIRST, MEASURED 3:03 AM: tests/doorways/
+   browsers-own.test.ts, 3 of 4 red on the tree before the rule ("expected [ [ 'base', 'pics/bar.png' ],
+   ...(4) ] to deeply equal ...(1)").
+   WHAT MOVED: the base 112 files 95.1 MB to 106 files 93.6 MB (1,478,208 B less); the peak 289.0 to
+   287.5 MB of 300.
+   A FINDING OF THE RULE: three of the icons' rows had hidden the page's own textures of the same sizes. With
+   the rows gone the wide window's `shown` row reads 26,527,764 B (it was 25,474,068 B: a 512x512, a 32x32 and
+   a 16x16 the page makes itself, 1,053,696 B, had been taken for the icons). The record is written anew.
+   FOR THE KIT'S BUILDER: lines 75 to 81 of the ledger his table names have moved (six are `# left out`
+   lines now).
+4. THE ROW ON THIS TREE, MEASURED alone: tsc 0, build 0; the played check --write 3:54:39 to 4:09:57 AM, exit 0
+   in 918 s, last line "picture-memory: PASS", 81 PASS lines (a --write run), 0 other. Told 29 of 30 wide, 17
+   of 19 iPad, 14 of 17 upright, 13 of 16 sideways; the showing and the wait 38,583, 56,899, 52,006 and
+   52,096 ms; the short showing 48 of 70, 28 of 76, 33 of 76, 34 of 78 moments in 15.0 to 15.3 s. The heavy
+   rides ended 31,522, 48,282, 47,929 and 46,669 ms after the showing before them; 0 B given back old in
+   every window. THE PLAYED ROW DID NOT MOVE: beside the land 127,945,984 B wide, 133,271,808 iPad,
+   139,480,308 upright, 136,498,420 sideways; the iPad held 254,778,768 B in all, the same at the most, of the
+   tripwire's 290,000,000. THE PAGE'S ROW, shown: wide 26,527,764 B (+1,053,696), iPad 28,164,116 (+5,120),
+   upright 10,147,848 (+1,024), sideways 27,518,984 (+5,120); in a ride as before. The ledger made again and
+   --check PASS: 262 pictures and 6 left out, peak 287.5 MB of 300 (base 93.6, kept 13.7, over 21.4, asked
+   35.4, page 1.9, LA1 121.5); played: the iPad with LA1 254.8 MB of 290.
+   The check's head comment (9 lines, no code) was written 5 s after that run had loaded the file; the diff
+   of the file from the run's to the handed is comment lines alone.
+   THROWN AWAY: a first --write run, begun 3:28:38 AM, stopped by me at 3:38:20 AM for T46's child.
+5. THE WHOLE RUN, alone: `nice -n 15 npm test` on f3b839670 (the tree of this sha less this report), 4:10:25 to
+   4:55:12 AM, exit 0 in 2,687 s: 1,202 files passed of 1,202, 0 failed; 19,693 tests passed, 0 failed, 80
+   skipped, 6 expected fail, 15 todo (19,794). No red file; tests/world/kit/ui_kit.icon.test.ts did not time
+   out in this run. Beside it: two mails read and the log's end read once, nothing else. Disk after: 8.7 GB
+   free of 25.
+6. CARRIED FROM THE NIGHT (MEASURED, each alone, in no commit until this one):
+   - (A) the played check on the join 19f0ea6e's tree (b36c46b9), 2:01:35 to 2:15:56 AM: PASS, 861 s, 86 PASS
+     lines, 0 other; the showings 23,634 ms wide, 41,251 iPad, 36,559 upright, 37,058 sideways of 60,000.
+   - The probe of the join in capture mode, keys, 90 s, four windows: no fault, 0 outside requests. Console
+     warnings at the first drawing: 1 in each window ("PixiJS Deprecation Warning: addChild: Only Containers
+     will be allowed to add children in v8.0.0", from the painter's warm-up, src/ui/paint.ts, d9a527bc5; T44
+     had 0); its cure is ordered of the kit's builder by the lead. The probe's last line now counts them by
+     window (/tmp/probe45.mjs, not committed; NOT RUN again since the line was added).
+   - The touch rides on the join's tree: iPad 1024x768, no Pause, the first Level up at 14.2 s, frame gaps
+     median 100 ms, p95 200, longest 400, tap to first picture 697 ms; upright phone 393x852, no Pause,
+     17.0 s, 50/83/233 ms, tap 587 ms; on their own full canvases 7 and 3 stall Pauses (the software card
+     alone, no finding by the ruling of 11:32 PM); page faults 0.
+   - The draw cost on main 739c642a, 2:22:28 to 2:33:41 AM: PASS, 22.88 draw calls a frame (T44 22.88), p95
+     435.70 ms (runs 434.60, 435.70, 436.50; T44 440.60); judged/la1-1-none-seed-20261202-ipad.json, 156
+     bodies at step 42,201; the state equal at step 42,250.
+7. A MEND OF THIS REPORT: the entry below is headed 2:00 AM; the clock read 1:57:25 AM when it was written.
+8. NOT RUN, NOT DONE: `npm run seams` on this tree (the whole run holds its files); the draw cost on
+   this tree (it stays out of the seams and is run on a landed main); the probe since its new last line; no
+   real iPad, phone or card. NOT BUILT: the ledger's reading of the `window` word of the four Title paintings
+   (G3's finding of 4:13 AM; the kit's builder carries the word in pack.json `sheets[]` on agent/world-kit
+   04c5d3c6, KIT 32, STATED by him 4:28 AM): the next sha, red first, over a tree that holds his. The ledger's
+   two files will clash with T46's c9269d2e at the join: they are made anew there (--write and the ledger),
+   never joined by hand.
+9. T46's CHILD (the lead's order of 3:24 AM; branch agent/packs-t46, c9269d2e, one child of the sheets'
+   e4d63802, the two pipeline files alone), MEASURED alone 3:38:42 to 3:53:24 AM: tsc 0, build 0, the played
+   check --write exit 0 in 859 s, 76 PASS lines, 0 other; beside the land wide 127,262,192 B, iPad
+   132,588,016, upright 138,796,516, sideways 135,814,628 (each 683,792 B under T45's row); held in all
+   234.0, 239.3, 245.5, 242.5 MB; the iPad with land 1 (106.7 MB) 239.3 MB of 290; the ledger 265 pictures,
+   peak 273.5 MB of 300. The clause, unmended there: 0 held, the showings 23,098, 42,269, 36,925, 37,683 ms.
+   The Houndmaster: 126 frames on sheets 2 and 3 of la1, 8,751,300 B of frames (the ledger's line: 8.8 MB);
+   as a share of the sheets at the pack's fill of 0.810, 10.8 MB (reckoned, STATED).
+
+## Dec 5, 2026, 1:57 AM MT: T45, the packs' row on the union and the trace of the +26 MB of the played line (join 19f0ea6e)
 
 This commit holds this report and no code; it stands over 3c5d1f74, the sha handed in for T45's join.
 Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; each run alone on the machine; disk
