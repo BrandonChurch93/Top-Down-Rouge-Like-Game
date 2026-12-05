@@ -21,6 +21,7 @@ import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
+import { faultView } from '../ui/fault-plate';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
 import { ringAt } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
@@ -40,6 +41,8 @@ import type { PadLike } from './inputs/gamepad';
 import { frameClock, onePicture } from './frame-clock';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
+import { underCatch } from './ride-fault';
+import type { ReviewDoor } from './review-door';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
@@ -151,8 +154,10 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
  * are held in memory, as `createGame` makes it for the capture's page and the tests.
  * `dev.standIns`: the page rides on stand-ins on purpose (src/app/mode.ts `GameAsk.standIns`, R119 (d)); a
  * press that starts a level then waits for no land.
+ * `dev.review`: the review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026,
+ * 12:07 AM MT), given by the page only where the build was made with its word (src/app/main.ts).
  */
-export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean } = {}): AppGame {
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
@@ -161,13 +166,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const calm = options.window === undefined ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   // The doorways to what only a store build fills in, made once (game-plan/STORES.md section 4; src/app/doorways/index.ts).
   const doors = createDoorways();
-  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages, ...(saves === undefined ? {} : { saves }) });
+  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages, ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }) });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
   // The page's answer goes back to the road: the line "Save code copied." is shown when the copy was made, and only then.
   core.onExport = (code) => {
     const copy = navigator.clipboard?.writeText(code);
     if (copy === undefined) core.exported(false); else void copy.then(() => core.exported(true), () => core.exported(false));
   };
+  // The one action of the plate of a loop that threw in a ride (O1168; BUILD-55 2 (b): "back to the Title. That
+  // Title is a fresh launch's: nothing of the thrown page's state is carried into it").
+  // PICK (no line names how the page comes to a fresh launch's Title): the page is loaded again, at its own
+  // address. Nothing of this page's memory outlives it; the save was halted at the throw and wrote nothing
+  // after it, and the launch opens it as any launch does. Undone by this one line.
+  core.onRelaunch = () => { window.location.reload(); };
   calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
   // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
@@ -193,6 +204,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const painter = new ScreenPainter(kit);
   const root = new Container();
   root.addChild(scene.root, painter.root);
+  /** The composing's key of the plate of a loop that threw. */
+  const RIDE_STOPPED_KEY = 'ride stopped';
   const focus = new Focus();
   const keys = new KeySteer();
   const pad = new PadReader();
@@ -204,6 +217,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let stale = false;
   const controlsNow = (): Composed['controls'] => (stale || composed === null ? [] : composed.controls);
   let composedKey = '';
+  /** What the plate was last painted for (the window, the Text size, the kit's pictures, the device, what is still awaited). */
+  let plateFor = '';
   // The lists that scroll (LEAD-RULINGS.md LR363, LR377): how far each has been moved, in pixels, on the screen
   // that stands; a new screen starts each at its top. The finger or the wheel moves the list under it.
   let scrollAt: Record<string, number> = {};
@@ -269,6 +284,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     void entered.finally(() => pending.delete(entered));
   };
 
+  /**
+   * The layout the stage and the scene were fitted to. In a ride the core holds a window's change through its
+   * rest (LR515 (h)) and lays it steps later (src/app/core.ts `setWindow`, `applyWindow`): the stage is fitted
+   * again where the layout that stands is another than the one fitted (`paint`). Found Dec 5, 2026, 3:13 AM MT
+   * (tests/app/page-check.mjs, the case `turn`: a phone turned inside a ride kept the old canvas).
+   */
+  let fittedFor: ReturnType<Core['layout']> | null = null;
   function fit(): void {
     const win = core.window();
     if (stage) stage.renderer.resize(win.width, win.height);
@@ -278,6 +300,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     canvas.style.height = `${win.height * k}px`;
     // The window's device pixels of one point go with the size: a floor the plan gives in points holds on every device (the scene's interface).
     const lay = core.layout();
+    fittedFor = lay;
     // The field's numbers take their two sizes by the window's family, which the app knows and the scene does not.
     // The fourth argument of the scene's contract (src/contracts/level-scene.ts): absent, the scene draws by its own two sizes.
     scene.resize(win.width, win.height, win.deviceScale, fieldNumbersPt(lay));
@@ -285,8 +308,44 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     stick.setReach(radius * win.deviceScale);
   }
 
+  /** The form of the two plates (the kit's recovery panel) for the window's family and the Text size, when it has come; asked for when it has not. */
+  function plateForm(): LayoutFile | null {
+    const lay = core.layout();
+    const pct = core.store.textSizePct();
+    const file = loadedLayout(PLATE_FORM.id, PLATE_FORM.moment, lay.family, pct);
+    if (file === null) {
+      const load = loadLayout(PLATE_FORM.id, PLATE_FORM.moment, lay.family, pct);
+      pending.add(load);
+      void load.finally(() => pending.delete(load));
+    }
+    return file;
+  }
+
+  /**
+   * The plate of a loop that threw in a ride (O1168; the manager's BUILD-55, point 2 (b): "a plain plate of the
+   * game's own kit over the stilled picture"): laid from the kit's recovery panel alone (src/ui/fault-plate.ts),
+   * and nothing of the screen that stood when the loop threw (src/ui/fault-plate.ts, PICK 6). Nothing of the ride is bound here, and no rule of the game is read:
+   * the road that threw is not walked again.
+   */
+  function layPlate(): void {
+    const lay = core.layout();
+    const pct = core.store.textSizePct();
+    const file = plateForm();
+    // The form has not come (it is asked for where a ride begins, below): the stilled field stands alone, and nothing can be pressed.
+    if (file === null) { stale = true; composed = null; return; }
+    stale = false;
+    const key = JSON.stringify([RIDE_STOPPED_KEY, lay, pct]);
+    if (key === composedKey) return;
+    composedKey = key;
+    composed = compose(faultView(file), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    // The head's width was asked of the widths' table before it had come: the plate is laid again when it has.
+    const late = widthsOwed();
+    if (late !== null && !pending.has(late)) { pending.add(late); void late.finally(() => { pending.delete(late); composedKey = ''; }); }
+  }
+
   /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
   function refresh(): void {
+    if (core.halted()) { layPlate(); return; }
     // The ride was left: the kit is told the menus' time before any menu is composed, and until its pictures
     // have come no menu is laid (the lead's ruling of Dec 3, 2026, 3:30 PM MT, O732: a menu's first frame holds
     // none of the kit's stand-ins; "the menu's first frame waits with the loading look"). The page says it by
@@ -302,6 +361,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // nothing is waited for (the ride's pictures never went).
     const riding = core.state();
     if (riding === null) rideList = null;
+    // A ride is on hand: the form of the plate that stands if its loop throws is asked for now, so that the
+    // plate waits on no file after a fault (O1168). Nothing waits for it here.
+    else plateForm();
     const time = timeOf(kit.register, riding !== null, core.screen().id);
     const coming = time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!))) : world.holds(kit, time);
     if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
@@ -354,6 +416,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return held;
     };
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
+    // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
+    // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.
+    if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
     if (owed) { stale = true; return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
@@ -440,8 +505,34 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     scrollAt = { ...scrollAt, [kept.name]: Math.min(kept.over, Math.max(0, (scrollAt[kept.name] ?? 0) + by * kept.per)) };
   }
 
+  /**
+   * The plate of a loop that threw, painted over the stilled picture: the ride's scene as it was last drawn
+   * (it is not drawn again: the rules' state is not read) and the plate.
+   * PICK (BUILD-55 2 (b) names no case where the stilled picture itself cannot be drawn again, as where the
+   * throw came from the painting): a second throw here is told in the console as the first was, and the plate
+   * is painted alone, without the scene; a third is told and nothing more is tried.
+   * The one action is reached with or without the picture (the keys, the controller and the pointer read the
+   * plate's control from what was composed, not from what was painted).
+   */
+  function paintPlate(): void {
+    if (!stage) return;
+    try {
+      refresh();
+      showScreen();
+    } catch (fault) {
+      console.error(fault);
+      if (!scene.root.visible) return;
+      scene.root.visible = false;
+      composedKey = '';
+      try { refresh(); showScreen(); } catch (again) { console.error(again); }
+    }
+  }
+
   function paint(alpha: number): void {
     if (!stage) return;
+    if (core.halted()) { paintPlate(); return; }
+    // The window the core laid after its rest (a turn inside a ride): the stage and the scene take its size before anything is drawn in it.
+    if (fittedFor !== null && fittedFor !== core.layout()) fit();
     refresh();
     const state = core.state();
     // The run was left: its land's pictures are freed (not those of a land asked for at a press: world.end).
@@ -452,6 +543,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const shown = state !== null && !world.entering();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
+    showScreen();
+  }
+
+  /** The composed screen and the ring of the keys' focus, drawn on the card. */
+  function showScreen(): void {
+    if (!stage) return;
     // The screen that stands is told to the keys' focus whichever device leads (the way back from the view of a land that did not load).
     focus.sees(core.screen());
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
@@ -710,15 +807,56 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // laid on the card, the programs made) lies in that picture, before the ride's clock begins.
     // The player's frame cap (game-plan/GAME-PLAN-settings.md l.42): a frame of the display the pace leaves out
     // does nothing at all, and the clock never hears of it; the fixed step is handed the longer frame after it.
-    if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !core.holding(), {
-      // The controller is read once per step; the accumulator says how many steps this picture runs.
-      step: (frameS) => { steerAll(); return core.frame(frameS); },
-      idle: pollPad,
-      paint,
-      wait: () => { if (stage) finish(stage); },
+    // The frame runs under a catch (O1168; src/app/ride-fault.ts): a throw in a ride is told in the console, the
+    // page is halted, and this loop is not asked again: "the loop stops for good" (the lead, Dec 4, 2026, 9:11 PM MT).
+    const ran = underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
+      if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !core.holding(), {
+        // The controller is read once per step; the accumulator says how many steps this picture runs.
+        step: (frameS) => { steerAll(); return core.frame(frameS); },
+        idle: pollPad,
+        paint,
+        wait: () => { if (stage) finish(stage); },
+      });
     });
-    raf = requestAnimationFrame(loop);
+    if (ran) raf = requestAnimationFrame(loop);
   }
+
+  /** A ride stands and has not ended: a throw of the loop is one "in a ride" (BUILD-55, point 2). */
+  const riding = (): boolean => { const state = core.state(); return state !== null && state.run.end === null; };
+
+  /**
+   * The loop threw in a ride: the page is halted (core.halt: nothing steps, nothing is written), the held
+   * input goes, what was laid goes (nothing of it stands under the plate), and the plate is painted.
+   */
+  function rideStopped(): void {
+    core.halt();
+    if (!core.halted()) return;
+    letGo();
+    composed = null;
+    composedKey = '';
+    plateFor = '';
+    plateWatch();
+    raf = requestAnimationFrame(plateLoop);
+  }
+
+  /**
+   * Under the plate, in the place of the loop that stopped: `plateLoop`, a frame of the display a call. It
+   * steps nothing and draws no picture of the ride.
+   * PICK (BUILD-55 2 (b): the one action is "reached by every input the game takes"; a page is told of a
+   * controller's button by reading the controller, which the loop did): the controller is read here for the
+   * plate's action alone; and the plate is painted again only where what it was painted for has changed (the
+   * window, the Text size, a picture of the kit or a file that has come, the device that leads: the ring of
+   * the focus). Undone by not asking `plateLoop`: the plate then takes the keys and the pointer alone, painted
+   * once.
+   */
+  function plateWatch(): void {
+    try {
+      pollPad();
+      const now = JSON.stringify([core.layout(), core.store.textSizePct(), kit.stamp(), lastDevice, pending.size, composedKey === '']);
+      if (now !== plateFor) { plateFor = now; paintPlate(); }
+    } catch (fault) { console.error(fault); }
+  }
+  const plateLoop = (): void => { if (dead) return; plateWatch(); raf = requestAnimationFrame(plateLoop); };
 
   const ready = (async (): Promise<void> => {
     const win = core.window();

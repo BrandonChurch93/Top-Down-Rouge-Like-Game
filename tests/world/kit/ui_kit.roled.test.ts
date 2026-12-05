@@ -60,8 +60,17 @@ describe('a part drawn for an element\'s role', { timeout: READS_MS }, () => {
         expect(Object.values(r.states!).sort()).toEqual(Object.keys(record[r.part]!.states!).sort());
       } else expect(r.states).toBeUndefined();
     }
-    expect(ROLED!.slider!.part).toBe('slider.track');
+    // KIT 30, A MARKED DEPARTURE FROM THE RECORD (the lead's ruling of Dec 4, 2026, 11:48 PM MT, on the second
+    // screens helper's sheet of both tracks: "RULED: B, bar.groove.track, with the fill laid in the groove's well as
+    // the bars' fills are"): the record's `slider.track` is a bright gold plate on which the gold fill does not
+    // read; the slider's track is the dark groove. The role's `by` names the ruling, and the record's own track is
+    // asked by nothing, so it is no row of the register and no file of the pack.
+    expect(ROLED!.slider!.part).toBe('bar.groove.track');
+    expect(ROLED!.slider!.by).toContain('11:48 PM MT');
+    expect(ROLED!.slider!.by).toContain('departure');
     expect(ROLED!.toggle!.part).toBe('toggle.track');
+    expect(parts['slider.track'], 'the record\'s slider.track, asked by nothing').toBeUndefined();
+    expect([...made.files.keys()].filter((f) => f.includes('slider.track'))).toEqual([]);
   });
 
   it('is asked by every screen whose layouts hold such an element, in every state of its row', () => {
@@ -71,7 +80,8 @@ describe('a part drawn for an element\'s role', { timeout: READS_MS }, () => {
       expect(there.count, `elements of the role ${role} with no part`).toBeGreaterThan(0);
       const a = asks.get(r.part);
       expect(a, `${r.part} is asked`).toBeDefined();
-      expect([...a!.screens].sort()).toEqual(there.screens);
+      // A part asked by its own name elsewhere too (the groove: a bar's track) is asked by those screens as well.
+      for (const screen of there.screens) expect(a!.screens, `${r.part} is asked by ${screen}`).toContain(screen);
       expect([...a!.states].sort()).toEqual(Object.values(r.states ?? {}).sort());
       // What a carried element's field says is one of the words the kit reads a state from.
       for (const word of there.said) expect(Object.keys(r.states ?? {}), `${role}: the field says ${word}`).toContain(word);
@@ -94,7 +104,10 @@ describe('a part drawn for an element\'s role', { timeout: READS_MS }, () => {
         // Settings opens from Pause (OVER_A_RUN), so what it draws stays while a land is loaded.
         if (roled(role).screens.includes('settings')) expect(one.hold).toBe(HOLDS[0]);
       }
-      expect([...(row!.asked_by ?? [])].sort()).toEqual(roled(role).screens);
+      for (const screen of roled(role).screens) expect(row!.asked_by ?? [], `${r.part} is asked by ${screen}`).toContain(screen);
+      // The well's picture of a track is held with its track: the fill is laid in it in a ride too.
+      const well = (row as { well_mask?: string }).well_mask;
+      if (role === 'slider') { expect(typeof well, `${r.part}: the well the slider's fill is laid in`).toBe('string'); expect(made.files.has(well!), `${well} is written`).toBe(true); }
     }
   });
 

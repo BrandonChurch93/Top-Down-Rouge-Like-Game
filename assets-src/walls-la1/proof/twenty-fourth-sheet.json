@@ -1,0 +1,975 @@
+{
+  "made": "python3 assets-src/walls-la1/proof23.py",
+  "pick": {
+    "box": {
+      "wide": {
+        "left_L": 4.7,
+        "down_L": 0.8
+      },
+      "phoneUpright": {
+        "left_L": -2.39,
+        "down_L": 1.4
+      },
+      "w_L": 3.5,
+      "h_L": 3.0,
+      "body_L": 0.9
+    },
+    "cut": {
+      "w": 135,
+      "h": 80
+    },
+    "zoom": 3,
+    "panel": {
+      "w_px": 520,
+      "over_L": 2.9,
+      "under_L": 0.9
+    },
+    "body_box_L": [
+      0.5,
+      0.85,
+      0.35
+    ],
+    "differ": 6,
+    "min_px": 40,
+    "ground_pct": 95
+  },
+  "files": {
+    "ruled": {
+      "px_that_differ_from_the_kept_twins": 0,
+      "px_that_differ_from_the_loud_pieces": 114684,
+      "pick": {
+        "quarter": 0.25,
+        "fine_px": 1.5,
+        "fine_large": 0.5
+      },
+      "at_the_source_of_the_loud_pieces_mean_of_six": {
+        "step": 0.5,
+        "spread": 0.5
+      }
+    },
+    "quarter": {
+      "px_that_differ_from_the_kept_twins": 114657,
+      "px_that_differ_from_the_loud_pieces": 114657,
+      "pick": {
+        "quarter": 0.25,
+        "fine_px": 1.5,
+        "fine_large": 0.5
+      },
+      "at_the_source_of_the_loud_pieces_mean_of_six": {
+        "step": 0.75,
+        "spread": 0.75
+      }
+    },
+    "fine": {
+      "px_that_differ_from_the_kept_twins": 76597,
+      "px_that_differ_from_the_loud_pieces": 114458,
+      "pick": {
+        "quarter": 0.25,
+        "fine_px": 1.5,
+        "fine_large": 0.5
+      },
+      "at_the_source_of_the_loud_pieces_mean_of_six": {
+        "step": 0.943,
+        "spread": 0.78
+      }
+    },
+    "loud": {
+      "px_that_differ_from_the_kept_twins": 114684,
+      "px_that_differ_from_the_loud_pieces": 0,
+      "pick": {
+        "quarter": 0.25,
+        "fine_px": 1.5,
+        "fine_large": 0.5
+      },
+      "at_the_source_of_the_loud_pieces_mean_of_six": {
+        "step": 1.0,
+        "spread": 1.0
+      }
+    }
+  },
+  "windows": {
+    "wide": {
+      "tick": 208,
+      "knight": {
+        "x": 5.7333333333333325,
+        "y": 0
+      },
+      "view": {
+        "x": 5.8333392176417345,
+        "y": -0.5400000000000009,
+        "w": 24,
+        "h": 13.5
+      },
+      "bodies_of_the_rules": 11,
+      "box": [
+        576,
+        647,
+        856,
+        887
+      ],
+      "pairs": {
+        "ruled from quarter": {
+          "px_that_differ_in_the_still": 1398716,
+          "px_that_differ_in_the_box": 47917
+        },
+        "ruled from fine": {
+          "px_that_differ_in_the_still": 1358806,
+          "px_that_differ_in_the_box": 46377
+        },
+        "ruled from loud": {
+          "px_that_differ_in_the_still": 1417638,
+          "px_that_differ_in_the_box": 48683
+        },
+        "quarter from fine": {
+          "px_that_differ_in_the_still": 1391720,
+          "px_that_differ_in_the_box": 47705
+        },
+        "quarter from loud": {
+          "px_that_differ_in_the_still": 1398767,
+          "px_that_differ_in_the_box": 47959
+        },
+        "fine from loud": {
+          "px_that_differ_in_the_still": 1414300,
+          "px_that_differ_in_the_box": 48548
+        }
+      },
+      "ways": {
+        "ruled": {
+          "step": 5.921,
+          "spread": 44.71,
+          "step_a_spread": 0.1324,
+          "px": 67200,
+          "files": {
+            "in the game": {
+              "file": "out/work/floors/pave/still-ruled/walls-wide-bridge-deck-in-the-game.png",
+              "sha256": "c30e80cb9198c98f51f41e80a107ba2d5fecc60cb44925e8af8c32c8d491195b"
+            },
+            "with bodies": {
+              "file": "out/work/floors/pave/still-ruled/walls-wide-bridge-deck-with-bodies.png",
+              "sha256": "13b1b1ee10914adad531f8b30e26b11c47bb648a449380e80f79086ca988dcb6"
+            }
+          },
+          "bodies": [
+            {
+              "body": "enemy_la1_gargoyle_hound",
+              "laid_at_L": [
+                3.633,
+                1.66
+              ],
+              "laid_at_px": [
+                784,
+                716
+              ],
+              "box": [
+                744,
+                648,
+                824,
+                744
+              ],
+              "px": 1578,
+              "drawn_box": [
+                756,
+                683,
+                811,
+                724
+              ],
+              "apart": 35.29,
+              "ground_spread": 9.2,
+              "apart_a_ground_spread": 3.837,
+              "out": 0.795,
+              "paving_of_the_box": 0.657,
+              "paving_under_the_body": 0.745
+            },
+            {
+              "body": "enemy_la1_boar_raider",
+              "laid_at_L": [
+                8.033,
+                1.66
+              ],
+              "laid_at_px": [
+                1136,
+                716
+              ],
+              "box": [
+                1096,
+                648,
+                1176,
+                744
+              ],
+              "px": 1500,
+              "drawn_box": [
+                1115,
+                670,
+                1157,
+                723
+              ],
+              "apart": 36.1,
+              "ground_spread": 8.54,
+              "apart_a_ground_spread": 4.227,
+              "out": 0.885,
+              "paving_of_the_box": 0.607,
+              "paving_under_the_body": 0.747
+            }
+          ],
+          "of_the_loud": {
+            "step": 0.637,
+            "spread": 0.598,
+            "step_a_spread": 1.066
+          }
+        },
+        "quarter": {
+          "step": 7.571,
+          "spread": 59.08,
+          "step_a_spread": 0.1281,
+          "px": 67200,
+          "files": {
+            "in the game": {
+              "file": "out/work/floors/pave/still-quarter/walls-wide-bridge-deck-in-the-game.png",
+              "sha256": "932b65e3b40cc9de92b4ef55dc3186ac22338aa45f93ce4e26c34b50f94a6968"
+            },
+            "with bodies": {
+              "file": "out/work/floors/pave/still-quarter/walls-wide-bridge-deck-with-bodies.png",
+              "sha256": "70c650063898eda4124ff51f6c9c63ebfb9644b5f5b82dacaaddb09a573501ed"
+            }
+          },
+          "bodies": [
+            {
+              "body": "enemy_la1_gargoyle_hound",
+              "laid_at_L": [
+                3.633,
+                1.66
+              ],
+              "laid_at_px": [
+                784,
+                716
+              ],
+              "box": [
+                744,
+                648,
+                824,
+                744
+              ],
+              "px": 1577,
+              "drawn_box": [
+                756,
+                683,
+                811,
+                724
+              ],
+              "apart": 35.08,
+              "ground_spread": 10.53,
+              "apart_a_ground_spread": 3.33,
+              "out": 0.77,
+              "paving_of_the_box": 0.657,
+              "paving_under_the_body": 0.745
+            },
+            {
+              "body": "enemy_la1_boar_raider",
+              "laid_at_L": [
+                8.033,
+                1.66
+              ],
+              "laid_at_px": [
+                1136,
+                716
+              ],
+              "box": [
+                1096,
+                648,
+                1176,
+                744
+              ],
+              "px": 1501,
+              "drawn_box": [
+                1115,
+                670,
+                1157,
+                723
+              ],
+              "apart": 35.74,
+              "ground_spread": 9.55,
+              "apart_a_ground_spread": 3.741,
+              "out": 0.855,
+              "paving_of_the_box": 0.607,
+              "paving_under_the_body": 0.747
+            }
+          ],
+          "of_the_loud": {
+            "step": 0.815,
+            "spread": 0.79,
+            "step_a_spread": 1.031
+          }
+        },
+        "fine": {
+          "step": 8.26,
+          "spread": 54.65,
+          "step_a_spread": 0.1511,
+          "px": 67200,
+          "files": {
+            "in the game": {
+              "file": "out/work/floors/pave/still-fine/walls-wide-bridge-deck-in-the-game.png",
+              "sha256": "020a7c96fc519d728a4dd06f12277215037fad2832987ad6601b5f2cb25b2583"
+            },
+            "with bodies": {
+              "file": "out/work/floors/pave/still-fine/walls-wide-bridge-deck-with-bodies.png",
+              "sha256": "c067f0e08f3c7f8c23b0bf951d80ad94a4cd65184ee62f4ad623cd9fb8475242"
+            }
+          },
+          "bodies": [
+            {
+              "body": "enemy_la1_gargoyle_hound",
+              "laid_at_L": [
+                3.633,
+                1.66
+              ],
+              "laid_at_px": [
+                784,
+                716
+              ],
+              "box": [
+                744,
+                648,
+                824,
+                744
+              ],
+              "px": 1578,
+              "drawn_box": [
+                756,
+                683,
+                811,
+                724
+              ],
+              "apart": 35.37,
+              "ground_spread": 9.88,
+              "apart_a_ground_spread": 3.579,
+              "out": 0.766,
+              "paving_of_the_box": 0.657,
+              "paving_under_the_body": 0.745
+            },
+            {
+              "body": "enemy_la1_boar_raider",
+              "laid_at_L": [
+                8.033,
+                1.66
+              ],
+              "laid_at_px": [
+                1136,
+                716
+              ],
+              "box": [
+                1096,
+                648,
+                1176,
+                744
+              ],
+              "px": 1501,
+              "drawn_box": [
+                1115,
+                670,
+                1157,
+                723
+              ],
+              "apart": 36.19,
+              "ground_spread": 9.06,
+              "apart_a_ground_spread": 3.994,
+              "out": 0.859,
+              "paving_of_the_box": 0.607,
+              "paving_under_the_body": 0.747
+            }
+          ],
+          "of_the_loud": {
+            "step": 0.889,
+            "spread": 0.731,
+            "step_a_spread": 1.217
+          }
+        },
+        "loud": {
+          "step": 9.293,
+          "spread": 74.81,
+          "step_a_spread": 0.1242,
+          "px": 67200,
+          "files": {
+            "in the game": {
+              "file": "out/work/floors/pave/still-loud/walls-wide-bridge-deck-in-the-game.png",
+              "sha256": "da0b9711437725323771a303af7ea7249aae6f587e22beb2a2801a7a55b11ff8"
+            },
+            "with bodies": {
+              "file": "out/work/floors/pave/still-loud/walls-wide-bridge-deck-with-bodies.png",
+              "sha256": "34b5d3ea29eb534a81190537bff092835a89e23418f79458d43ea321d68ca8b2"
+            }
+          },
+          "bodies": [
+            {
+              "body": "enemy_la1_gargoyle_hound",
+              "laid_at_L": [
+                3.633,
+                1.66
+              ],
+              "laid_at_px": [
+                784,
+                716
+              ],
+              "box": [
+                744,
+                648,
+                824,
+                744
+              ],
+              "px": 1575,
+              "drawn_box": [
+                756,
+                683,
+                811,
+                724
+              ],
+              "apart": 34.98,
+              "ground_spread": 12.01,
+              "apart_a_ground_spread": 2.912,
+              "out": 0.728,
+              "paving_of_the_box": 0.657,
+              "paving_under_the_body": 0.745
+            },
+            {
+              "body": "enemy_la1_boar_raider",
+              "laid_at_L": [
+                8.033,
+                1.66
+              ],
+              "laid_at_px": [
+                1136,
+                716
+              ],
+              "box": [
+                1096,
+                648,
+                1176,
+                744
+              ],
+              "px": 1499,
+              "drawn_box": [
+                1115,
+                670,
+                1157,
+                723
+              ],
+              "apart": 35.53,
+              "ground_spread": 10.69,
+              "apart_a_ground_spread": 3.323,
+              "out": 0.782,
+              "paving_of_the_box": 0.607,
+              "paving_under_the_body": 0.746
+            }
+          ],
+          "of_the_loud": {
+            "step": 1.0,
+            "spread": 1.0,
+            "step_a_spread": 1.0
+          }
+        }
+      },
+      "paving_of_the_box": 0.724,
+      "cut": [
+        607,
+        785,
+        742,
+        865
+      ],
+      "paving_of_the_cut": 0.911,
+      "panel": [
+        700,
+        484,
+        1220,
+        788
+      ]
+    },
+    "phoneUpright": {
+      "tick": 208,
+      "knight": {
+        "x": 5.7333333333333325,
+        "y": 0
+      },
+      "view": {
+        "x": 5.8333392176417345,
+        "y": -0.7515302299438034,
+        "w": 12.22500324030027,
+        "h": 26.503060459887607
+      },
+      "bodies_of_the_rules": 10,
+      "box": [
+        810,
+        1485,
+        1148,
+        1774
+      ],
+      "pairs": {
+        "ruled from quarter": {
+          "px_that_differ_in_the_still": 1636873,
+          "px_that_differ_in_the_box": 65715
+        },
+        "ruled from fine": {
+          "px_that_differ_in_the_still": 1588400,
+          "px_that_differ_in_the_box": 63842
+        },
+        "ruled from loud": {
+          "px_that_differ_in_the_still": 1659715,
+          "px_that_differ_in_the_box": 66450
+        },
+        "quarter from fine": {
+          "px_that_differ_in_the_still": 1628355,
+          "px_that_differ_in_the_box": 65449
+        },
+        "quarter from loud": {
+          "px_that_differ_in_the_still": 1636773,
+          "px_that_differ_in_the_box": 65600
+        },
+        "fine from loud": {
+          "px_that_differ_in_the_still": 1655504,
+          "px_that_differ_in_the_box": 66326
+        }
+      },
+      "ways": {
+        "ruled": {
+          "step": 5.271,
+          "spread": 45.89,
+          "step_a_spread": 0.1149,
+          "px": 97682,
+          "files": {
+            "in the game": {
+              "file": "out/work/floors/pave/still-ruled/walls-phoneUpright-bridge-deck-in-the-game.png",
+              "sha256": "d856d2491cc1f1d8d9b300fdd5260e717565e130b2df8040965d13a45d527deb"
+            },
+            "with bodies": {
+              "file": "out/work/floors/pave/still-ruled/walls-phoneUpright-bridge-deck-with-bodies.png",
+              "sha256": "b26f807c230eb89d87ac2c58e2aa131e8b4f6163789cdbb8fc6a102351014988"
+            }
+          },
+          "bodies": [
+            {
+              "body": "enemy_la1_gargoyle_hound",
+              "laid_at_L": [
+                3.633,
+                1.448
+              ],
+              "laid_at_px": [
+                377,
+                1490
+              ],
+              "box": [
+                329,
+                1408,
+                425,
+                1524
+              ],
+              "px": 2305,
+              "drawn_box": [
+                344,
+                1450,
+                409,
+                1500
+              ],
+              "apart": 34.66,
+              "ground_spread": 9.57,
+              "apart_a_ground_spread": 3.623,
+              "out": 0.793,
+              "paving_of_the_box": 0.645,
+              "paving_under_the_body": 0.655
+            },
+            {
+              "body": "enemy_la1_boar_raider",
+              "laid_at_L": [
+                8.033,
+                1.448
+              ],
+              "laid_at_px": [
+                802,
+                1490
+              ],
+              "box": [
+                754,
+                1408,
+                850,
+                1524
+              ],
+              "px": 2159,
+              "drawn_box": [
+                776,
+                1435,
+                827,
+                1498
+              ],
+              "apart": 36.73,
+              "ground_spread": 7.75,
+              "apart_a_ground_spread": 4.74,
+              "out": 0.907,
+              "paving_of_the_box": 0.552,
+              "paving_under_the_body": 0.659
+            }
+          ],
+          "of_the_loud": {
+            "step": 0.616,
+            "spread": 0.589,
+            "step_a_spread": 1.047
+          }
+        },
+        "quarter": {
+          "step": 6.893,
+          "spread": 61.02,
+          "step_a_spread": 0.113,
+          "px": 97682,
+          "files": {
+            "in the game": {
+              "file": "out/work/floors/pave/still-quarter/walls-phoneUpright-bridge-deck-in-the-game.png",
+              "sha256": "9e8923cc32fe351cbc4e2b04f93ccc18eaa3af81a88905ac0f40ed1ca2c78ec4"
+            },
+            "with bodies": {
+              "file": "out/work/floors/pave/still-quarter/walls-phoneUpright-bridge-deck-with-bodies.png",
+              "sha256": "29efd9aed4fa1bd3ebd86b9c546acbafa3f26f2277e493d68b3434342817d99f"
+            }
+          },
+          "bodies": [
+            {
+              "body": "enemy_la1_gargoyle_hound",
+              "laid_at_L": [
+                3.633,
+                1.448
+              ],
+              "laid_at_px": [
+                377,
+                1490
+              ],
+              "box": [
+                329,
+                1408,
+                425,
+                1524
+              ],
+              "px": 2302,
+              "drawn_box": [
+                344,
+                1450,
+                409,
+                1500
+              ],
+              "apart": 34.38,
+              "ground_spread": 11.07,
+              "apart_a_ground_spread": 3.106,
+              "out": 0.762,
+              "paving_of_the_box": 0.645,
+              "paving_under_the_body": 0.654
+            },
+            {
+              "body": "enemy_la1_boar_raider",
+              "laid_at_L": [
+                8.033,
+                1.448
+              ],
+              "laid_at_px": [
+                802,
+                1490
+              ],
+              "box": [
+                754,
+                1408,
+                850,
+                1524
+              ],
+              "px": 2157,
+              "drawn_box": [
+                776,
+                1435,
+                826,
+                1498
+              ],
+              "apart": 36.56,
+              "ground_spread": 8.6,
+              "apart_a_ground_spread": 4.253,
+              "out": 0.868,
+              "paving_of_the_box": 0.552,
+              "paving_under_the_body": 0.659
+            }
+          ],
+          "of_the_loud": {
+            "step": 0.806,
+            "spread": 0.783,
+            "step_a_spread": 1.03
+          }
+        },
+        "fine": {
+          "step": 7.709,
+          "spread": 58.56,
+          "step_a_spread": 0.1316,
+          "px": 97682,
+          "files": {
+            "in the game": {
+              "file": "out/work/floors/pave/still-fine/walls-phoneUpright-bridge-deck-in-the-game.png",
+              "sha256": "d7311ebee657a15add6111c3e1fb40788f17be26711bc7779383f292f645e7f0"
+            },
+            "with bodies": {
+              "file": "out/work/floors/pave/still-fine/walls-phoneUpright-bridge-deck-with-bodies.png",
+              "sha256": "abe7420d07eb250f9c4bd980e0ef91e0806b03c2078be4a4dae686f80f6b55a2"
+            }
+          },
+          "bodies": [
+            {
+              "body": "enemy_la1_gargoyle_hound",
+              "laid_at_L": [
+                3.633,
+                1.448
+              ],
+              "laid_at_px": [
+                377,
+                1490
+              ],
+              "box": [
+                329,
+                1408,
+                425,
+                1524
+              ],
+              "px": 2304,
+              "drawn_box": [
+                344,
+                1450,
+                409,
+                1500
+              ],
+              "apart": 34.79,
+              "ground_spread": 10.45,
+              "apart_a_ground_spread": 3.33,
+              "out": 0.759,
+              "paving_of_the_box": 0.645,
+              "paving_under_the_body": 0.655
+            },
+            {
+              "body": "enemy_la1_boar_raider",
+              "laid_at_L": [
+                8.033,
+                1.448
+              ],
+              "laid_at_px": [
+                802,
+                1490
+              ],
+              "box": [
+                754,
+                1408,
+                850,
+                1524
+              ],
+              "px": 2158,
+              "drawn_box": [
+                776,
+                1435,
+                827,
+                1498
+              ],
+              "apart": 36.86,
+              "ground_spread": 8.16,
+              "apart_a_ground_spread": 4.519,
+              "out": 0.886,
+              "paving_of_the_box": 0.552,
+              "paving_under_the_body": 0.659
+            }
+          ],
+          "of_the_loud": {
+            "step": 0.902,
+            "spread": 0.751,
+            "step_a_spread": 1.2
+          }
+        },
+        "loud": {
+          "step": 8.551,
+          "spread": 77.96,
+          "step_a_spread": 0.1097,
+          "px": 97682,
+          "files": {
+            "in the game": {
+              "file": "out/work/floors/pave/still-loud/walls-phoneUpright-bridge-deck-in-the-game.png",
+              "sha256": "fa12208e4c6f108cfef822c55732fb21a59189f1115f78c9ff5d5e1366df357c"
+            },
+            "with bodies": {
+              "file": "out/work/floors/pave/still-loud/walls-phoneUpright-bridge-deck-with-bodies.png",
+              "sha256": "079a8ed3566a2db6f045589105847a8b42c387b50180890dcc7e660f2a09a6b6"
+            }
+          },
+          "bodies": [
+            {
+              "body": "enemy_la1_gargoyle_hound",
+              "laid_at_L": [
+                3.633,
+                1.448
+              ],
+              "laid_at_px": [
+                377,
+                1490
+              ],
+              "box": [
+                329,
+                1408,
+                425,
+                1524
+              ],
+              "px": 2302,
+              "drawn_box": [
+                344,
+                1450,
+                409,
+                1500
+              ],
+              "apart": 34.15,
+              "ground_spread": 12.74,
+              "apart_a_ground_spread": 2.681,
+              "out": 0.716,
+              "paving_of_the_box": 0.645,
+              "paving_under_the_body": 0.654
+            },
+            {
+              "body": "enemy_la1_boar_raider",
+              "laid_at_L": [
+                8.033,
+                1.448
+              ],
+              "laid_at_px": [
+                802,
+                1490
+              ],
+              "box": [
+                754,
+                1408,
+                850,
+                1524
+              ],
+              "px": 2153,
+              "drawn_box": [
+                776,
+                1435,
+                826,
+                1499
+              ],
+              "apart": 36.52,
+              "ground_spread": 9.57,
+              "apart_a_ground_spread": 3.818,
+              "out": 0.779,
+              "paving_of_the_box": 0.552,
+              "paving_under_the_body": 0.658
+            }
+          ],
+          "of_the_loud": {
+            "step": 1.0,
+            "spread": 1.0,
+            "step_a_spread": 1.0
+          }
+        }
+      },
+      "paving_of_the_box": 0.68,
+      "cut": [
+        828,
+        1500,
+        963,
+        1580
+      ],
+      "paving_of_the_cut": 0.99,
+      "panel": [
+        330,
+        1210,
+        850,
+        1577
+      ]
+    }
+  },
+  "tree": "e31bde93fc1e2031ef018168b005e7a9d3932a0f",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "the_sheet_is_made_on": "e31bde93fc1e2031ef018168b005e7a9d3932a0f",
+  "cost": {
+    "ruled": {
+      "step_of_the_loud": [
+        0.637,
+        0.616
+      ],
+      "spread_of_the_loud": [
+        0.598,
+        0.589
+      ],
+      "out_lost_against_ruled": {
+        "Gargoyle Hound": [
+          0.0,
+          0.0
+        ],
+        "Boar Raider": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "quarter": {
+      "step_of_the_loud": [
+        0.815,
+        0.806
+      ],
+      "spread_of_the_loud": [
+        0.79,
+        0.783
+      ],
+      "out_lost_against_ruled": {
+        "Gargoyle Hound": [
+          0.025,
+          0.031
+        ],
+        "Boar Raider": [
+          0.03,
+          0.039
+        ]
+      }
+    },
+    "fine": {
+      "step_of_the_loud": [
+        0.889,
+        0.902
+      ],
+      "spread_of_the_loud": [
+        0.731,
+        0.751
+      ],
+      "out_lost_against_ruled": {
+        "Gargoyle Hound": [
+          0.029,
+          0.034
+        ],
+        "Boar Raider": [
+          0.026,
+          0.021
+        ]
+      }
+    },
+    "loud": {
+      "step_of_the_loud": [
+        1.0,
+        1.0
+      ],
+      "spread_of_the_loud": [
+        1.0,
+        1.0
+      ],
+      "out_lost_against_ruled": {
+        "Gargoyle Hound": [
+          0.067,
+          0.077
+        ],
+        "Boar Raider": [
+          0.103,
+          0.128
+        ]
+      }
+    }
+  },
+  "sheet": {
+    "file": "Dusk Knight - Working - The Bridge's deck paved four ways with a Hound and a Boar on it, the tree holds main f66c178e - twenty-fourth sheet - 1593x5723.jpg",
+    "bytes": 2849614,
+    "quality": 92,
+    "size": [
+      1593,
+      5723
+    ]
+  }
+}
