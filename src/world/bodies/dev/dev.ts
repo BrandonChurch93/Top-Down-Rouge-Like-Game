@@ -41,6 +41,9 @@ import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { ANY, enter, entered, frame, frameInfo, lookFor, register, unregister } from '../../index';
 import { installField, installMarks } from '../../marks/index';
+import { installEffects } from '../../effects/index';
+import { installRider } from '../../rider/index';
+import { installBig } from '../big/index';
 import { bodyDef } from '../../../sim/enemies/bodies';
 import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt, poseAt } from '../clip';
@@ -297,6 +300,18 @@ function hold(what: readonly ('ice' | 'health' | 'danger')[]): string[] {
 
 /** The game's own painted floor, as the app's `install` names it (src/world/index.ts): for the stills of a proof that stands on the level's floor. */
 function floorOn(): void { paintFloors(); }
+/**
+ * The rest of the game's own door (src/world/index.ts, install): the painters of the effects, of the knight and of
+ * the great bodies, named as the app names them, read and not written here. For a still that must show what the
+ * GAME lays about a body and not the scene's stand-ins (the knight, his weapons on their shapes, the spark of a
+ * hit; the scene's line from the knight to a hit is laid no more once the effects stand: effects/index.ts,
+ * noTrace). Called after load(): the packs stand. Answers how many lines each named and which of the three
+ * things of a hit a painter now answers for.
+ */
+function gameOn(): { effects: number; rider: number; big: number; painted: { rider: boolean; spark: boolean; trace: boolean } } {
+  const effects = installEffects(), rider = installRider(), big = installBig();
+  return { effects, rider, big, painted: { rider: lookFor('rider', '', '') !== null, spark: lookFor('spark', '', '') !== null, trace: lookFor('trace', '', '') !== null } };
+}
 
 /** 'off' takes the bodies' lines out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's; 'bare' the game's with no outline pair. */
 function paint(mode: 'off' | 'on' | 'hook' | 'bare', page: PageHands = {}): void {
@@ -681,7 +696,7 @@ function rideToFrozen(seconds: number, into: number, part?: string, want?: 'regu
  * `aloft`: the hit must fall on a Flier in its flight (flier-hit-still.mjs); `liftL`: how high over its ground
  * point the painter lays the body on that tick; `riderPx`: the knight's ground point in px of the window.
  */
-function rideToHit(seconds: number, part: string, form: 'regular' | 'elite', aloft = false): { tick: number; clockS: number; id: number; look: string; form: string; part: string; px: number; py: number; pxPerL: number; tried: number; state: string | undefined; key: string; liftL: number; riderPx: [number, number] } | null {
+function rideToHit(seconds: number, part: string, form: 'regular' | 'elite', aloft = false, weapon: string | null = null): { tick: number; clockS: number; id: number; look: string; form: string; part: string; px: number; py: number; pxPerL: number; tried: number; state: string | undefined; key: string; liftL: number; riderPx: [number, number]; weapon: string; shotLiftL: number } | null {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
@@ -695,6 +710,8 @@ function rideToHit(seconds: number, part: string, form: 'regular' | 'elite', alo
     const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
     for (const ev of report.events) {
       if (ev.type !== 'enemyHit' || ev.guarded === true) continue;
+      // `weapon`: a hit of that weapon of the knight alone (the event's own word)
+      if (weapon !== null && String(ev.weapon ?? '') !== weapon) continue;
       const e = st.enemies.find((x) => x.id === ev.id);
       if (!e || e.hp <= 0 || e.body !== b.id || e.form !== form || e.stunUntil > now) continue;
       if (!inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
@@ -706,7 +723,7 @@ function rideToHit(seconds: number, part: string, form: 'regular' | 'elite', alo
       // word the scene handed its painter; how high the painter lays it then is its pose's own (clip.ts, flightOf)
       const lift = poseAt(b.body.clips, { id: h.id, state: h.state as 'move' | 'tell' | 'strike' | 'recover' | undefined, until: h.until, card: h.card }, now).lift ?? 0;
       if (aloft && (h.state === 'tell' || h.state === 'strike' || h.state === 'recover' || !(lift > 0))) continue;
-      return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k, tried, state: h.state, key: h.key, liftL: lift * b.body.drawnL, riderPx: [width / 2 + (st.rider.pos.x - v.x) * k, height / 2 + (st.rider.pos.y - v.y) * k] };
+      return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k, tried, state: h.state, key: h.key, liftL: lift * b.body.drawnL, riderPx: [width / 2 + (st.rider.pos.x - v.x) * k, height / 2 + (st.rider.pos.y - v.y) * k], weapon: String(ev.weapon ?? ''), shotLiftL: settingNumber('shot_flight_height_L') };
     }
   }
   return null;
@@ -814,11 +831,11 @@ function zoomOf(v: State['view']): { basePxPerL: number; zoom: number } {
 }
 
 /** Where one body was handed to the painter at the last picture: its place in L and in px from the canvas' corner. */
-function where(id: number): { x: number; y: number; px: number; py: number; pxPerL: number; basePxPerL: number; zoom: number; dead: boolean; facing: number; state: string | undefined; until: number | undefined; card: string | undefined; key: string } | null {
+function where(id: number): { x: number; y: number; px: number; py: number; pxPerL: number; basePxPerL: number; zoom: number; dead: boolean; facing: number; state: string | undefined; until: number | undefined; card: string | undefined; key: string; flash: boolean } | null {
   const h = handed.find((it) => it.id === id);
   if (!h) return null;
   const v = need().state.view, k = Math.max(width / v.w, height / v.h);
-  return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, ...zoomOf(v), dead: h.dead, facing: h.facing, state: h.state, until: h.until, card: h.card, key: h.key };
+  return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, ...zoomOf(v), dead: h.dead, facing: h.facing, state: h.state, until: h.until, card: h.card, key: h.key, flash: h.flash === true };
 }
 
 /**
@@ -1630,7 +1647,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, standIn, where, show, png,
+  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

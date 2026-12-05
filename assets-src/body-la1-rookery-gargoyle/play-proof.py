@@ -94,7 +94,11 @@ def main():
     foot_x = spec['canvas']['footX']
     reach = max(max(foot_x - b['box'][0], b['box'][0] + b['box'][2] - foot_x) for b in index['keys'].values())
     cell_l = 2 * (reach * size['size']['L'] / size['size']['px'] + CLEAR)
-    room = max(cell_l, 2 * size['size']['L'])   # the cut of the floor: no smaller than the cell on either side
+    # the cut of the floor: the page's cell of a Flier grows by the body's kept top (dev.ts, strip: its room over the
+    # feet), so the cut is twice that top and the clear floor too, which covers the cell on every side; PROVED below
+    # on the stills' own size (a floor smaller than its cell leaves the body on the page's flat ground)
+    top_l = json.load(open(os.path.join(HERE, 'top.json')))['topL']
+    room = max(cell_l, 2 * size['size']['L'], 2 * (top_l + CLEAR))
     for w in SHOWN:
         st = floor_stills[w]
         still = Image.open(os.path.join(ROOT, st['file'])).convert('RGB')
@@ -118,6 +122,10 @@ def main():
     if run.returncode != 0:
         sys.exit(f'STOPPED, no sheet written: the page\'s stills failed: {run.stderr[-600:]}')
     play = json.load(open(os.path.join(out, 'PLAY.json')))
+    for st in play['stills']:
+        side = found_at[st['window']]['palest']['sidePx']
+        if st['width'] > side or st['height'] > side:
+            sys.exit(f"STOPPED, no sheet written: {st['window']}: the cell is {st['width']}x{st['height']} px, the floor's cut {side} px a side: the floor does not cover the cell")
     drawn_l = look.plan_length()
     approved = S.trimmed(Image.open(os.path.join(HERE, 'passed-in', f'{REF}-crop-alpha.png')))
     keys_of = json.load(open(os.path.join(HERE, 'part.json')))['looks'][0]['sets']
