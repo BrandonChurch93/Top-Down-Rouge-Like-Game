@@ -347,6 +347,17 @@ const NO_SHAPES: readonly WeaponShape[] = [];
  * A sector is read by the bearing of the circle's centre, as the enemies' hand reads every shape
  * (hand.ts, shapeTouches).
  */
+/**
+ * The weapons whose shape in flight is no hitbox though the list calls it 'live'.
+ * PICK (l.597, "a swept rider weapon hitbox": a shape that hits nothing is none): the Storm Falcons' dive
+ * is written 'live' with `flight` from the tick the bird leaves its circle, and the bird hits nothing
+ * until it lands (src/sim/weapons/storm_falcons.ts, the flight returns before any hit; the weapons'
+ * helper's word, Dec 5, 2026, 3:30 AM MT); landed, the same circle is the strike's own area. A shot in
+ * flight of any other weapon hits along its way and pops the copy. To undo: empty the list, or the day
+ * the weapon writes its flight in another phase.
+ */
+export const GLAMOUR_FLIGHT_NO_HIT: readonly string[] = ['storm_falcons'];
+
 function weaponTouched(state: State, at: Vec, r: number): boolean {
   for (const sh of state.shapes ?? NO_SHAPES) if (sh.phase === 'live' && shapeTouches(sh.shape, at, r)) return true;
   return false;
