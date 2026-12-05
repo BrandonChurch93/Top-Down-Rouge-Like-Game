@@ -73,6 +73,8 @@ import { kitCard, kitCardDurationS, kitCardNumber, kitNumber } from '../../../da
 import { laneTold } from '../../../sim/boss/role';
 import { COIN, LEG_PIECE, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt } from './strays';
 import type { LegLook } from './strays';
+import { greatBurst, greatBurstLife } from './great';
+import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
 import { codeMotionOfRegular, regularClipTable, stepHz } from '../../bodies/plan';
 
@@ -1267,7 +1269,7 @@ const effectsDev = {
    * spent (its ring live while the strike lasts). `rolls`: a rolling keg each, `rolled` L along `way`. `rings`
    * false: no ring; `kegs` false: the rings alone (a still to cut the kegs' pixels by). null: taken off again.
    */
-  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; frames?: { frame: string; dx: number; dy: number }[]; coins?: { dx: number; dy: number; way: number; share: number; id?: number }[]; trails?: { dx: number; dy: number; way: number; spent: number; id?: number }[]; gold?: { dx: number; dy: number }[]; legs?: { root: { dx: number; dy: number }; aim: number; flee: number; share: number; look?: LegLook; lanes?: boolean; knives?: boolean }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
+  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; frames?: { frame: string; dx: number; dy: number }[]; coins?: { dx: number; dy: number; way: number; share: number; id?: number }[]; trails?: { dx: number; dy: number; way: number; spent: number; id?: number }[]; gold?: { dx: number; dy: number }[]; legs?: { root: { dx: number; dy: number }; aim: number; flee: number; share: number; look?: LegLook; lanes?: boolean; knives?: boolean }[]; greats?: { dx: number; dy: number; share: number }[]; bursts?: { dx: number; dy: number; share: number; id?: number; look?: GreatLook; ring?: boolean }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
     if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
     kegged = null;
     if (!opts) return {};
@@ -1406,6 +1408,40 @@ const effectsDev = {
       if (l0.knives !== false) (q.strays ??= new Map()).set(id, (sink: WorldSink) => flickLeg(sink, frameInfo, leg, l0.look ?? 'both'));
       const piece = frameInfo(LEG_PIECE);
       said.push({ what: 'leg', look: l0.look ?? 'both', share: l0.share, legTicks, toReleaseTicks: toRelease, tellTicks: flickTell, strikeTicks: flickStrike, count, fanDeg: kitNumber('R2', 'Tell', 'fan_deg'), wideL, widePx: Math.round(wideL * k * 100) / 100, laneL, lanes, handPx: px(hand.x, hand.y), foxPx: px(fox.x, fox.y), foxRadiusPx: Math.round(settingNumber('enemy_boss_body_radius_L') * k * 100) / 100, legPx: Math.round(Math.hypot(root.x - hand.x, root.y - hand.y) * k * 100) / 100, flee: l0.flee, aim: l0.aim, rootPx: px(root.x, root.y), flightPx: Math.round(leg.flightL * k * 100) / 100, piece: piece ? LEG_PIECE : null, piecePx: piece ? [Math.round(piece.wL * k * 100) / 100, Math.round(piece.hL * k * 100) / 100] : null, knives: legAt(leg).map((d) => ({ groundPx: px(d.x, d.y), middlePx: px(d.x, d.y - leg.flightL), way: d.way, flownPx: Math.round(d.flown * k * 100) / 100 })) });
+    }
+    // THE GREAT BARREL (dev/great.ts, a draft): its ring of kit card Bo4 told as the rules lay it (src/sim/boss/bombardier.ts, startBarrel),
+    // `share` of the tell spent; the burst on one carrier in a ring's middle, `share` of its life spent
+    if (game && ((opts.greats?.length ?? 0) > 0 || (opts.bursts?.length ?? 0) > 0)) {
+      const bo4 = kitCard('Bo4');
+      const greatR = kitCardNumber('Bo4', 'Tell', 'radius_L');
+      const greatTell = ticksOf(settingNumber('bombardier.barrel.tell_s')), greatStrike = Math.max(1, ticksOf(kitCardDurationS('Bo4', 'Strike')));
+      const windUp = ticksOf(kitCardDurationS('Bo4', 'Wind-up'));
+      const greatRing = (x: number, y: number, tellAt: number): void => {
+        const liveAt = tellAt + greatTell;
+        if (opts.rings === false || now >= liveAt + greatStrike) return;
+        q.hazards.push({
+          id: Number.MAX_SAFE_INTEGER - 600 - n++, ownerId: -1, owner: 'boss', attack: bo4.name, class: 'Heavy', phase: now >= liveAt ? 'live' : 'tell',
+          shape: { kind: 'circle', x, y, r: greatR }, tellAt, liveAt, endAt: liveAt + greatStrike, once: true, raw: 0, own: {},
+        });
+      };
+      // the ring alone at a share of its tell: the barrel's own picture is the giants painter's and in no pack yet (the sheet's script lays it)
+      for (const g0 of opts.greats ?? []) {
+        const to = { x: at.x + g0.dx, y: at.y + g0.dy };
+        const spent = Math.round(g0.share * greatTell);
+        greatRing(to.x, to.y, now - spent);
+        said.push({ what: 'great', share: spent / greatTell, tellTicks: greatTell, windUpTicks: windUp, strikeTicks: greatStrike, groundPx: px(to.x, to.y), ringRPx: Math.round(greatR * k * 100) / 100 });
+      }
+      for (const b0 of opts.bursts ?? []) {
+        const to = { x: at.x + b0.dx, y: at.y + b0.dy };
+        const life = greatBurstLife(greatStrike);
+        const ago = Math.round(b0.share * life);
+        if (b0.ring !== false) greatRing(to.x, to.y, now - ago - greatTell);
+        const cid = carrier(to.x, to.y);
+        const own = b0.id ?? cid;
+        const burst = { id: own, at: to, ringL: greatR, ago, strikeTicks: greatStrike, bright: effects().brightness };
+        (q.strays ??= new Map()).set(cid, (sink: WorldSink) => { greatBurst(sink, frameInfo, burst, ringL, b0.look ?? 'great'); });
+        said.push({ what: 'burst', look: b0.look ?? 'great', id: own, agoTicks: ago, lifeTicks: life, strikeTicks: greatStrike, ringPx: px(to.x, to.y), ringRPx: Math.round(greatR * k * 100) / 100, kegRingRPx: Math.round(ringL * k * 100) / 100, ring: b0.ring !== false });
+      }
     }
     // a stand-in food barrel: a prop of the rules' kind `food` at the data's own radius, drawn by the scene's own painter of a prop
     for (const b0 of opts.barrels ?? []) {

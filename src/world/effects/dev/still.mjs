@@ -968,6 +968,58 @@ try {
       await w.context.close();
     }
   }
+  // THE GREAT BARREL'S BURST, A DRAFT FOR A SHEET, NOTHING OF IT IN THE GAME (the lead, Dec 5, 2026, 2:40 PM MT; dev/great.ts; dev.ts,
+  // kegsHere: `greats`, `bursts`). --great 450 makes the stills of that tick. Nothing of the rules' state is written.
+  if (typeof a.great === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.great.split(',').map(Number).sort((x, y) => x - y);
+    const by = 'the dev page: stand-ins shown to the scene in a copy of the state (the ring of kit card Bo4); the burst laid by dev/great.ts on a stand-in item of the scene; nothing of the rules\' state is written';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(() => window.effectsDev.kegsAs('game'));
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const shoot = async (what, opts) => {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.kegsHere(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts]);
+          const file = save(`great-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        // one ring in the window's middle; the knight stands in it (the sheet says so)
+        const mid = { dx: 0, dy: 0 };
+        // THE TELL: the ring alone at the middle of each third and on its last tick (the barrel's key is laid by the sheet's script)
+        for (const share of [0.17, 0.5, 0.83, 0.99]) await shoot(`tell-s${share}`, { greats: [{ ...mid, share }] });
+        // THE BURST'S LIFE in the three looks, each against the ring alone of the same tick (the ring's fill and its end are of the tick)
+        const shares = [0, 0.08, 0.2, 0.4, 0.65, 0.9];
+        for (const share of shares) {
+          await shoot(`life-s${share}-ring`, { bursts: [{ ...mid, share, id: 41 }], kegs: false });
+          for (const look of ['great', 'thrown', 'larger']) await shoot(`life-s${share}-${look}`, { bursts: [{ ...mid, share, id: 41, look }] });
+        }
+        // TWO IDS on one spot at two shares (never the same picture)
+        for (const share of [0.2, 0.65]) await shoot(`same-42-s${share}`, { bursts: [{ ...mid, share, id: 42 }] });
+        // THE PLAYER'S TWO SETTINGS on the strike's first tick and a third into the strike: `flashing` on, reduced and off; Effect brightness 50
+        for (const share of [0, 0.06]) for (const [word, pct] of [['reduced', 100], ['off', 100], ['on', 50]]) {
+          await w.page.evaluate(([b, p, q, f]) => { window.effectsDev.set(b, p, q); window.effectsDev.sceneMotion(false, f === 'on' ? null : f); }, [blood, pct, quality, word]);
+          await shoot(`set-s${share}-${word}-b${pct}`, { bursts: [{ ...mid, share, id: 41 }] });
+        }
+        await w.page.evaluate(([b, p, q]) => { window.effectsDev.set(b, p, q); window.effectsDev.sceneMotion(false, null); }, [blood, brightness, quality]);
+        // A KEG'S BLAST IN A KEG'S OWN RING, the same shares of its own life (the size of the one against the other)
+        for (const share of [0.08, 0.4]) {
+          await shoot(`keg-s${share}-ring`, { blasts: [{ ...mid, share, id: 41 }], kegs: false });
+          await shoot(`keg-s${share}`, { blasts: [{ ...mid, share, id: 41 }] });
+        }
+        await w.page.evaluate(() => window.effectsDev.kegsHere(null));
+      }
+      writeFileSync(`${OUT}/great-${name}.json`, JSON.stringify(facts));
+      await w.page.evaluate(() => window.effectsDev.kegsAs('draft'));
+      await w.context.close();
+    }
+  }
   // THE RUNNER'S KNIVES ON THEIR LEG AND THE CAMP LOOTER'S STRAY COINS, TWO DRAFTS FOR A SHEET EACH, NOTHING OF THEM IN THE GAME (the lead,
   // Dec 5, 2026, 2:30 PM and 2:40 PM MT; dev/strays.ts; dev.ts, kegsHere: `legs`, `coins`, `trails`, `gold`). --strays 450 makes the stills
   // of that tick; --strayspart leg | coins makes one of the two alone. Nothing of the rules' state is written.
