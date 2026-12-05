@@ -769,6 +769,16 @@ export class Faded extends Container {
   }
 }
 
+/**
+ * How the stroke of an outlined word turns its corners: round, so the outline stands half its width out of a
+ * letter at every corner and no further (the lead's order of Dec 5, 2026, 11:40 AM MT: "a round join ... for
+ * every outlined word, not the clock alone").
+ * PICK (no line of game-plan/SCREENS-run.md names the join of an outlined word's stroke; the order offers "a
+ * round join (or a mitre limit that cannot spike)"): round, which no shape of a letter can make stand further
+ * out. Cost: an outline's outer corners are round where the composed record's are square. To undo: this word.
+ */
+export const OUTLINE_JOIN: CanvasLineJoin = 'round';
+
 /** The dots a side of a fading ground's picture: the painter's own fineness, not a number of the game. */
 export const GLOW_SIDE = 256;
 const BYTE_TOP = 0xff;
@@ -1524,7 +1534,9 @@ export class ScreenPainter {
         style: {
           fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: paint.color,
           align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)), letterSpacing: spacing,
-          ...(stroke > 0 ? { stroke: { color: paint.color, width: stroke } } : {}),
+          // The outline's corners are round (O1631): with no join named the canvas joins with a mitre, which at a
+          // sharp corner of a letter stands far out of the outline (the dark spike from the clock's 5 up to the XP bar).
+          ...(stroke > 0 ? { stroke: { color: paint.color, width: stroke, join: OUTLINE_JOIN } } : {}),
           // The canvas is made wider by the shadow's reach, so its soft edge is not cut.
           ...(soft !== null ? { dropShadow: soft, padding: Math.ceil(soft.blur + soft.distance) } : {}),
         },

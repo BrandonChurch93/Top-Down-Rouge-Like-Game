@@ -234,24 +234,33 @@ const must = (css: string): Paint => parsePaint(css)!;
 
 /**
  * A fill of gradients that each fade from a side of the box to nothing within a few px ("linear-gradient(to
- * right, C, C0 Npx)") is an edge, not a ground: one band a side, as deep as the fade, at the mean of the fade
- * (half the colour's strength). Null for every other fill.
+ * right, C, C0 Npx)") is an edge, not a ground: one band a side, as deep as the fade, and in it the fade itself,
+ * the colour's whole strength at the box's side falling to nothing at the band's inner side (O1624, the lead's
+ * order of Dec 5, 2026, 11:40 AM MT: "the fade drawn AS a fade ... no hard inner edge"; before it each band was
+ * one flat colour at the mean of the fade). The bands lie one over another in the corners, as the fill's layers
+ * do on a page. Null for every other fill.
+ * PICK (game-plan/SCREENS-run.md l.943, "a soft danger-red edge vignette"; no line says how the painter is told
+ * it): each band is told as one `wash` of one sweep, which the painter already lays as a fading picture, so the
+ * painter is not moved. To undo: give each band its flat `fill` again.
  */
-export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; fill: Paint }[] | null {
+export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; wash: Wash }[] | null {
   const found = [...css.matchAll(/linear-gradient\(to (right|left|bottom|top),\s*(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}),\s*(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})\s+([\d.]+)px\)/g)];
   if (found.length === 0) return null;
-  const bands: { rect: Rect; fill: Paint }[] = [];
+  const bands: { rect: Rect; wash: Wash }[] = [];
   for (const [, to, from, until, px] of found) {
     const start = parsePaint(from!);
     const end = parsePaint(until!);
     if (start === null || end === null || end.alpha !== 0) return null;
     const deep = Number(px) * scale;
-    const fill = { color: start.color, alpha: start.alpha / 2 };
-    // "to right" starts at the left side, and so on.
-    if (to === 'right') bands.push({ rect: { x: box.x, y: box.y, width: deep, height: box.height }, fill });
-    else if (to === 'left') bands.push({ rect: { x: box.x + box.width - deep, y: box.y, width: deep, height: box.height }, fill });
-    else if (to === 'bottom') bands.push({ rect: { x: box.x, y: box.y, width: box.width, height: deep }, fill });
-    else bands.push({ rect: { x: box.x, y: box.y + box.height - deep, width: box.width, height: deep }, fill });
+    const right = box.x + box.width;
+    const foot = box.y + box.height;
+    // The band, and the line of its fade from the box's side inward. "to right" starts at the left side, and so on.
+    const [rect, line]: [Rect, Pick<Sweep, 'from' | 'to'>] =
+      to === 'right' ? [{ x: box.x, y: box.y, width: deep, height: box.height }, { from: { x: box.x, y: box.y }, to: { x: box.x + deep, y: box.y } }]
+      : to === 'left' ? [{ x: right - deep, y: box.y, width: deep, height: box.height }, { from: { x: right, y: box.y }, to: { x: right - deep, y: box.y } }]
+      : to === 'bottom' ? [{ x: box.x, y: box.y, width: box.width, height: deep }, { from: { x: box.x, y: box.y }, to: { x: box.x, y: box.y + deep } }]
+      : [{ x: box.x, y: foot - deep, width: box.width, height: deep }, { from: { x: box.x, y: foot }, to: { x: box.x, y: foot - deep } }];
+    bands.push({ rect, wash: { layers: [{ ...line, stops: [{ at: 0, paint: start }, { at: 1, paint: end }] }], ground: null } });
   }
   return bands;
 }
@@ -1042,7 +1051,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       // stroke over it. To undo: drop the `stroke === null` and draw the stroke over the wash.
       const wash = glow === null && stroke === null && (shape === 'rect' || shape === 'ellipse') && el.fill !== undefined && el.fill.includes('gradient(') && el.part === undefined && el.picture === undefined && edges === null ? washOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }, shape === 'ellipse') : null;
       if (edges !== null) {
-        for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
+        for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: a, wash: band.wash });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
         // A line is its stroke alone, from its first point to its second where its box stands (lineOf).
         const here = (at: [number, number]): { x: number; y: number } => ({ x: rect.x + (at[0] - bx) * scale, y: rect.y + (at[1] - by) * scale });
