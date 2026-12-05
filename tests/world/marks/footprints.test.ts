@@ -17,12 +17,25 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 // The four neutral families (the contract's R71, NEUTRAL_MARK_KINDS: spark, aura, spot, bracket) stand here
 // from MARKS 15 on, on a base whose contract has them and on one that has not yet (the second half of the
 // type lets a word ahead of the contract stand; the first still asks every kind the contract has).
+// `patch` and `fuse` (the contract builder's mail of Dec 5, 2026, 7:09 AM MT: the words the MAKER of a hazard
+// writes in Hazard.mark.kind, joining DANGER_MARK_KINDS in round T48) stand here ahead of the contract, by
+// the same second half of the type.
 const KINDS: Record<MarkKind, true> & Record<string, true> = {
   none: true, cone: true, lane: true, ring: true, boltLine: true, fissure: true, clamp: true, stampede: true,
   spark: true, aura: true, spot: true, bracket: true,
+  patch: true, fuse: true,
 };
 /** The neutral families: no footprint of the data's attack cards words them; the looks answer for them. */
 const neutralWord = (k: string): boolean => (NEUTRAL_WORDS as readonly string[]).includes(k);
+/**
+ * The maker's two words that DRESS a round danger mark and name no footprint of their own: `patch`, a ring
+ * that lies on as caltrops (card M3), and `fuse`, the Great Barrel's ring with its fuse marks (card Bo4). The
+ * attack cards word the ring under them, never the dress: no term of the data holds either word, so neither
+ * has a shape here and neither is a lane with ends. The test's own list: the painter's words for the two
+ * (numbers.ts, PATCH.word and FUSE.word) arrive with the painter of each.
+ */
+const DRESS_WORDS: readonly string[] = ['patch', 'fuse'];
+const dressWord = (k: string): boolean => DRESS_WORDS.includes(k);
 const kinds = Object.keys(KINDS) as MarkKind[];
 
 /** The ends of each shape the plan words: a rectangle's are square, a line's are round, the others have none. */
@@ -41,7 +54,12 @@ describe('the ends of a lane against the footprints of the data', () => {
   it('every kind but `none` has one shape in the data, and every term with ends has a kind', () => {
     // A neutral family is no danger mark and no attack card words it: its answer is a form of the broken
     // mark (paint.ts, brokenMark; tests/world/marks/looks.test.ts asks each of the four), not a shape here.
-    for (const k of kinds) expect(shapesOf(k), `the kind ${k}`).toHaveLength(k === 'none' || neutralWord(k) ? 0 : 1);
+    for (const k of kinds) expect(shapesOf(k), `the kind ${k}`).toHaveLength(k === 'none' || neutralWord(k) || dressWord(k) ? 0 : 1);
+    // A dress word stands in the list of kinds, and no term of the data words it (else it had a shape of its own).
+    for (const w of DRESS_WORDS) {
+      expect(kinds as string[], `the dress word ${w}`).toContain(w);
+      for (const t of attackCards.terms) expect(kindsOf(t.term) as string[], `the term ${t.term}`).not.toContain(w);
+    }
     for (const w of NEUTRAL_WORDS) expect(kinds as string[], `the neutral family ${w}`).toContain(w);
     for (const t of attackCards.terms) if (ENDS[t.shape] !== 'none') expect(kindsOf(t.term), `the term ${t.term} (${t.shape}) has no kind of Hazard.mark`).not.toHaveLength(0);
   });
