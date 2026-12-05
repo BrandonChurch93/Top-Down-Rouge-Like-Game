@@ -18,6 +18,7 @@ import {
   noteSmite, nums, ownList, ownNumber, push, pushEnd, show, smites,
 } from './frame';
 import type { Books, Control, Fire, HitOptions, Kill } from './frame';
+import { ARC, GLORY, JUMP, PUFF, PUSHED, SPREAD } from './shape_hits';
 
 /** The stage names of each line in stage order: the settings are mutation_<line>_<name> (BLD l.146 to l.163). */
 const LINES: Record<string, [string, string, string]> = {
@@ -361,7 +362,7 @@ function showPulsed(m: M): void {
 
 /** The name, within the Steel line, of the capsule of the body `id` the pulse of the tick `tick` pushed (frame.ts, show). */
 export function pulsedName(tick: number, id: number): string {
-  return `pushed@${tick}#${id}`;
+  return `${PUSHED}@${tick}#${id}`;
 }
 
 interface Piece { [key: string]: Json; x0: number; y0: number; x1: number; y1: number; half: number; until: number; hp: number; burn: number }
@@ -458,7 +459,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
   // "jump radius from last foe"): the arc leaps from the mount, a direct hit from the knight's place, and
   // each jump from the foe it leaves.
   strike(m, 'storm', first, hp!, { from: at });
-  bolt(f, `arc@${m.now}`, at, first.pos);
+  bolt(f, `${ARC}@${m.now}`, at, first.pos);
   if (stage < 3) return;
   const [jumps, jumpRadius, jumpHp] = tuple('storm', 3);
   const visited = [first.id];
@@ -468,7 +469,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
     if (!next) break;
     visited.push(next.id);
     strike(m, 'storm', next, jumpHp!, { from: last.pos });
-    bolt(f, `jump${i}@${m.now}`, last.pos, next.pos);
+    bolt(f, `${JUMP}${i}@${m.now}`, last.pos, next.pos);
     last = next;
   }
 }
@@ -564,7 +565,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
         // PICK (game-plan/BALANCE-build.md l.160 gives the flash a count of bodies and no size): the flash is
         // shown as the body it falls on, a circle at the body's place as wide as the body is to a hit
         // (`hurtRadius`). To undo: a size of the data in `r`.
-        show(f, `glory${i}@${m.now}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m.now, until: m.now });
+        show(f, `${GLORY}${i}@${m.now}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m.now, until: m.now });
       });
     }
   }
@@ -591,7 +592,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
       beat(f, 'fire', at);
       for (const e of open(m, nearestFirst(foes(m.state), at, radius! * m.pw.G), at).slice(0, most)) mark(e);
       // For the scene (contract 3, W1): the puff's circle on its one tick.
-      show(f, `puff@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
+      show(f, `${PUFF}@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
     }
   }
   if (stage >= 3) {
@@ -605,7 +606,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
       beat(f, 'fire', k);
       for (const e of open(m, nearestFirst(foes(m.state), k, spread! * m.pw.G), k).slice(0, most)) mark(e);
       // For the scene (contract 3, W1): the spread's circle about the fallen body, on its one tick.
-      show(f, `spread${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G }, { from: m.now, until: m.now });
+      show(f, `${SPREAD}${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G }, { from: m.now, until: m.now });
     }
   }
 }
