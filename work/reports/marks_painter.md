@@ -3,6 +3,105 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, B2: the fuse marks' SECOND SHEET: cord, ash, bead, caps (Dec 5, 2026, 5:11 to 5:35 AM MT)
+
+For the lead's ruling of 5:11 AM MT on sheet 3 (31df349f): "THE THREE LONG ARCS STAY ... with four mends
+and a SECOND SHEET before any wiring". NOTHING IS WIRED: the word `fuse` still reaches a painter from no
+builder. On the working tree over 31df349f (main 739c642a merged).
+
+**The four mends, each held by a test written before the paint (MEASURED: red, then green).**
+- (i) THE CORD. Pale = twice the rim's pale line (`FUSE.cordOfPale` 2), in a dark surround that is ONE
+  unbroken band along a standing mark. Its middle 0.32 L inside the painted outline (was 0.24; PICK 42: the
+  ruling says "a little further in" and no number). STITCHES KEPT: I looked at the wide window at 100% and
+  they read as a twisted cord there (stills 1 to 4 of the wide sheet): a dark slant of 45 degrees across
+  the pale every two cord's breadths, 0.35 of a cord broad (PICK 43), counted from the mark's near end so
+  that none moves while the mark burns (a test holds that the stitches of a half-burnt mark are the whole
+  mark's). To take the ruling's other way (the breadth alone): `FUSE.stitchStep` 0; the test's "or none".
+- (ii) THE ASH. A third as broad as the standing cord with its surround (PICK 44: the ruling does not say a
+  third of what), the dark edge's colour at half strength, and laid ONCE: pieces of the circle end to end
+  and a half disc at its end, no part over another (a test counts one part at every place of it).
+- (iii) THE BEAD. Pale core two and a half cords across and never under 0.12 L (PICK 45; 0.15 L at the
+  stills' sizes), in its dark surround; behind it, over the ash, a pale flare that tapers to a point one
+  and a half bead's breadths from the bead's middle (PICK 46), in its own dark surround, never past the
+  mark's far cap.
+- (iv) ROUND CAPS at both ends of a cord and of its ash. The gap is still 17 degrees, now from cap's tip to
+  cap's tip (a test reads it off the paint).
+
+**MY SLIP ON THE FIRST SHEET, corrected.** Sheet 3 and its fault B5 said the bead was "6 px across at 100%
+in the wide window and 8 on the phone". It was not: its pale core was 0.12 L across (about 10 px wide, 12
+on the phone). `fuse-sheet.py` had divided the bead's pixels by a span of bearings broader than the bead:
+an average, not a breadth. The tool now walks across the line along the ring's radius, bearing by bearing,
+and finds the burning end by the broadest pale (the bead), not by the end of a run of pale.
+
+**Q3, THE BURN'S SENSE: one way, none to mend.** What stands, stands from 12 o'clock CLOCKWISE; its end
+runs BACK, against the clock, to 12 o'clock. So turn: the lingering patch's arc (`paintPatch`: from -HALF
+to -HALF + TURN x left), the one arc of a cast (`wipeRuns`: the places whose bearing from 12 o'clock
+clockwise is less than TURN x left), and the fuses (the last cord clockwise burns first, each from its far
+end back). A new test holds the patch's arc and the fuses to that one sense at a quarter and at three
+quarters of the time gone (MEASURED). Outside my folders I searched src/ui, src/scenes, src/world and
+src/app for another arc that drains (sector, arc, conic, wipe, cooldown) and found none: the effects'
+banner arcs are fixed segments. STATED by that search; no file outside my folders was run for it.
+
+**A fault of my own first cut of this rev, found before the stills were kept (MEASURED).** I first laid the
+cord and the ash as ONE piece of a circle each, as long as what stands. The scene keeps a shape for every
+pair of numbers a piece of a circle is asked with (`src/scenes/level/view.ts`, `dynamicShape`; it drops
+them all past `DYNAMIC_SHAPES_KEPT`), so a line that grows shorter every frame would make a new shape
+every frame: this is why `arcLine` exists. Red: over 1,571 moments of one tell the marks asked 4,357
+shapes. Mended: the pieces are the mark's run halved again and again (`FUSE.halvings` 8), the same few at
+every moment, at most 3 x 9 + 1 = 28; what the least piece leaves is shorter than the bead's radius and
+lies under the bead (two tests). `arcLine` itself was not usable for the cord: its straight pieces stand
+up to an eighth of the line's breadth outside the circle, and the test of the cord's side caught it.
+
+**Red first, MEASURED.** `tests/world/marks/fuse.test.ts`: 12 tests before, 20 now (limit `READ_LIMIT_MS`).
+5:15 AM MT, before any paint: 11 failed, 7 passed of 18 (the 6 old tests that name a place of the marks
+were rewritten to the cord's geometry first; of the 6 new ones 5 failed; the stitches' test PASSED AT ITS
+RED, by its "or none" branch, since no number of a stitch stood yet: it first tested anything once the
+painter laid stitches). Then the two shape tests red (4,357 against 28) before `pieces`. EDITS OF A TEST
+AFTER ITS RED, each a fault of the test, not of the paint: (1) the place the cord is asked ACROSS was
+taken at a fixed angle and could fall on a stitch: `between()` now finds the middle of the pale between
+two stitches; (2) the ash's "laid once" stopped short of the far cap's middle, where a piece and its half
+disc meet edge to edge and a place on that edge counts both; (3) the ash behind the flare is asked a
+surround and a half past the flare's tip, not at 1.15 flares (0.003 L of room); the breadths read in
+steps of a twentieth of a cord are allowed that step; (4) the sense test reads the patch's arc at its own
+place (`PATCH.arcInsetL`); (5) an unused constant removed (tsc said so).
+
+**The stills and the sheets (STATED: a tool's figures off stills; the tests hold the paint).** 18 stills by
+`node src/world/marks/dev/barrel-still.mjs --lands LA1 --windows wide,phoneUpright`, alone, 5:31 to 5:32
+AM MT, the same nine shots a window as sheet 3. Sheets by `dev/fuse-sheet.py` (commands in
+`assets-src/marks/proof/MADE.txt`), the same frames as sheet 3 (wide: first, 2.5, 1.5, 0.5 left; phone:
+first, 1.5, 0.5), eight places at 300% (one changed: 12 o'clock, an ash's end beside a cord's cap, in
+place of the third mark burning). MEASURED by differ.py: 36 pairs of 9 stills differ, each window. READ
+(`fuse-sheet-read-2.txt`): the line's middle 0.32 L (wide) and 0.31 L (phone) inside the painted outline;
+across the line, wide then phone, px: the cord's pale 5.2 and 6.2 (the rim's pale line 2.2 and 3.0), the
+cord with its surround 9.8 and 11.8, the ash 3.2 and 4.0 (0.33 and 0.34 of the cord), the bead's pale core
+12.0 and 14.0 (0.150 and 0.145 L), the bead with its surround 16.0 and 20.0; the ash laid 0.50 of the way
+from the floor to the cord's dark; the gaps 17.0, 18.2 and 17.5 degrees (the middle one lies between two
+ashes, which end short of a cord's cap: fault C5). The bead reads 179.0 degrees for 1.5 left where the
+paint puts it at 180.0 for exactly 1.5: the dev page draws half a tick after the tick asked (one tick is
+a forty-eighth of a mark); the same degree in every still. The phone sheet's places are 176 x 110 px of
+the still (the wide's 190 x 120) to stay under 3,000,000 B.
+
+**What a fresh eye would fault (my list; on the sheets; `dev/fuse-faults.txt`).** Of sheet 3's list: B1
+mended by cord, stitches and place (what stays is the three separated arcs, RULED); B2 mended; B3 RULED
+yes; B5 mended, its sense RULED; B8 mended. C1 the stitches are 1 to 2 px at 100% and uneven round the
+ring; may shimmer under a moving camera (not shown). C2 late in the tell the faint ash is lost on dark
+ground, so the eye reads one mark and not "three, two gone" (what the ruling asks; named). C3 = B4, stays:
+in the last tenth of a second the fill's head lies ON the marks' line, and reads as a fourth cord in the
+bare places; a little sooner than on sheet 3, the line being 0.08 L further in. C4 the flare is a thorn of
+2 to 3 px at 100%. C5 the gap between two ashes reads 18 degrees, between two cords 17. C6 = B6, stays:
+a body on the burning end hides bead and flare. C7 = B7, stays. C8 EN9-3's fuses are tan with orange
+sparks; these wear the danger palette, by rule.
+
+**RUN, MEASURED, on this tree (5:33 to 5:34 AM MT, each alone, niced).** `npx tsc --noEmit`: exit 0.
+`npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`:
+35 files, 1,165 passed, 0 failed, 0 skipped (1,157 before, and 8 new tests). NOT RUN: the whole
+`npm test`, `npm run build`, any ride (nothing is wired; a sheet for a look, not a hand-in for a train).
+Disk: 4.8 GB free. Takes: 0 made, 0 kept.
+
+**Ruled 5:11 AM MT and not mine to do here.** Q4: the barrel with its three fuse states is the giants'
+painter's picture. Q5: the scene hands `mark = 'fuse'` in T48, the word rides the contract's sha. Owed by
+me in T48 as before: each patch's wash whole through `wash` (seam G1), red first.
+
 ## LAND 1, B: the Great Barrel's three fuse marks, red first, on a dev lay; a sheet to the lead first (Dec 5, 2026, 4:46 to 5:10 AM MT)
 
 For the lead's order of 3:56 AM MT, point 3, and its word of 4:49 AM MT ("NEXT: YES, the Great Barrel's

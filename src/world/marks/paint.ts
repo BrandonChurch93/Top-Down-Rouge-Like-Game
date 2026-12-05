@@ -255,48 +255,118 @@ export interface Fuses { readonly count: number; readonly left: number }
 
 /**
  * THE FUSE MARKS on a round mark's rim (card Bo4, game-plan/ENEMIES-bosses.md l.409: "three fuse marks on
- * its rim burn down one after another, 0.8 s each, so the rider can count"; numbers.ts, FUSE, PICK 39 to 41).
- * One arc inside the rim, where the Landing ring's fixture keeps its rim notch, parted into `count` equal marks
- * with bare rim between them, the first gap about 12 o'clock. Each mark: its dark line whole at every
- * moment (a burnt mark's ash, PICK 40); over it the pale line as far as it is not yet burnt, from its near
- * end clockwise; and where it burns, a pale bead in its dark surround. The last mark clockwise burns first.
+ * its rim burn down one after another, 0.8 s each, so the rider can count"; numbers.ts, FUSE, PICK 39 to 46,
+ * and the lead's four mends of Dec 5, 2026, 5:11 AM MT). One arc inside the rim parted into `count` equal
+ * marks with bare rim between them, the first gap about 12 o'clock. A mark that stands is a CORD: a pale
+ * line twice the rim's pale line broad, slanted dark stitches across it, in a dark surround that is whole
+ * along it and round at its two ends. Where it is burnt it leaves its ASH: a line a third as broad at half
+ * strength, laid once (pieces of a circle end to end and a half disc at its end, no part over another). Where it
+ * burns: a pale BEAD in its dark surround, and behind it, over the ash, a short pale flare that tapers to
+ * a point. The last mark clockwise burns first, each from its far end back to its near end.
  * Laid after the front and before the two edges, as the plan orders a mark's paint (GAME-PLAN-settings.md
- * l.137: "wash, fill, surround, pale lines, dark edge, pale edge"): every dark part first, then the pale.
+ * l.137: "wash, fill, surround, pale lines, dark edge, pale edge"): the ash first, then every dark part
+ * of the cords, their pale, their stitches, and the bead with its flare last.
  */
 function fuseMarks(card: Extract<Card, { kind: 'round' }>, fuses: Fuses, sink: WorldSink, n: PaintNumbers, w: Widths): void {
   const { count } = fuses;
-  const line = w.pale;
-  const bead = Math.max(n.darkL, n.darkPt * w.point) * FUSE.beadOfDark;
+  const cord = w.pale * FUSE.cordOfPale;
+  const all = cord + w.surround * 2;
+  const bead = Math.max(FUSE.beadMinL, cord * FUSE.beadOfCord) / 2;
   // The line's middle: the set length inside the painted outline, and no nearer than keeps the bead and its
   // surround clear of the pale edge.
   const at = card.r + n.outsetL - Math.max(FUSE.insetL, w.dark + w.pale + w.surround + bead);
   const each = TURN / count;
   const span = each - FUSE.gapDeg * RAD;
+  // A mark runs from the middle of its near cap to the middle of its far cap: the caps' tips are its ends.
+  const capA = all / 2 / at;
+  const run = span - capA * 2;
   // A ring too small to hold marks longer than a bead wears none.
-  if (!(count > 0) || !(span > 0) || !(at > bead + w.surround) || !(span * at > bead * 2)) return;
+  if (!(count > 0) || !(at > bead + w.surround) || !(run * at > bead * 2)) return;
   const dark = layer(sink, n.edge, 1);
   const pale = layer(sink, n.palette.bright, 1);
-  const cap = w.surround / at;
+  const faint = layer(sink, n.edge, FUSE.ashStrength);
   const left = fuses.left > 0 ? (fuses.left < count ? fuses.left : count) : 0;
-  const from = (k: number): number => -HALF + each * k + (each - span) / 2;
+  const from = (k: number): number => -HALF + each * k + (each - span) / 2 + capA;
   /** The share of the mark `k` that is not yet burnt. */
   const stands = (k: number): number => (left - k > 0 ? (left - k < 1 ? left - k : 1) : 0);
-  for (let k = 0; k < count; k++) {
-    arcLine(dark, card.x, card.y, at, from(k) - cap, from(k) + span + cap, line + w.surround * 2);
-    const s = stands(k);
-    if (s > 0 && s < 1) {
-      const a = from(k) + span * s;
-      dark('disc', card.x + Math.cos(a) * at, card.y + Math.sin(a) * at, bead + w.surround, bead + w.surround, 0);
+  const px = (a: number): number => card.x + Math.cos(a) * at;
+  const py = (a: number): number => card.y + Math.sin(a) * at;
+  /**
+   * The marks' line of the breadth `b`, so long an angle (`len`) from the angle `a` on, clockwise (`way` 1)
+   * or back against the clock (-1): pieces of the circle, true to it, none over another. A piece is asked
+   * of the scene with its own two numbers and the scene keeps a shape for every such pair (view.ts,
+   * `dynamicShape`), so a line that grows shorter every frame must not ask a new one each time: the pieces
+   * are the mark's run halved again and again (numbers.ts, FUSE.halvings), the same few at every moment.
+   * What they leave is shorter than the least of them and lies at the line's far end from `a`: under the bead.
+   */
+  const pieces = (lay: Lay, a: number, len: number, way: 1 | -1, b: number): void => {
+    let gone = 0;
+    for (let j = 0, size = run; j <= FUSE.halvings; j++, size /= 2) {
+      if (len - gone < size) continue;
+      lay('sector', card.x, card.y, at + b / 2, at + b / 2, a + way * (gone + size / 2), size / 2, (at - b / 2) / (at + b / 2));
+      gone += size;
+    }
+  };
+  // The ash: where a mark is burnt, from its burning end (under the bead) or its near cap to its far cap.
+  const ash = all * FUSE.ashOfCord;
+  if (ash > 0) {
+    for (let k = 0; k < count; k++) {
+      const s = stands(k);
+      if (s >= 1) continue;
+      const a0 = from(k);
+      const a1 = from(k) + run;
+      pieces(faint, a1, run * (1 - s), -1, ash);
+      faint('sector', px(a1), py(a1), ash / 2, ash / 2, a1 + HALF, HALF, 0);
+      // A mark burnt out: its ash is round at its near end too.
+      if (!(s > 0)) faint('sector', px(a0), py(a0), ash / 2, ash / 2, a0 - HALF, HALF, 0);
     }
   }
+  // The cords' dark: the surround whole along each, round at its ends.
   for (let k = 0; k < count; k++) {
     const s = stands(k);
     if (!(s > 0)) continue;
-    arcLine(pale, card.x, card.y, at, from(k), from(k) + span * s, line);
-    if (s < 1) {
-      const a = from(k) + span * s;
-      pale('disc', card.x + Math.cos(a) * at, card.y + Math.sin(a) * at, bead, bead, 0);
+    pieces(dark, from(k), run * s, 1, all);
+    dark('disc', px(from(k)), py(from(k)), all / 2, all / 2, 0);
+    if (s >= 1) dark('disc', px(from(k) + run), py(from(k) + run), all / 2, all / 2, 0);
+  }
+  // Their pale, and the stitches across it: counted from the near end, so none moves while the mark burns.
+  const slant = FUSE.stitchDeg * RAD;
+  const step = cord * FUSE.stitchStep;
+  const stitch = cord * FUSE.stitchOfCord;
+  const long = Math.sin(slant) > 0 ? (cord + w.surround) / Math.sin(slant) : 0;
+  // How far a stitch reaches along the cord from its own middle: a whole mark's last one ends before the cap.
+  const reach = (long * Math.abs(Math.cos(slant)) + stitch * Math.sin(slant)) / 2;
+  for (let k = 0; k < count; k++) {
+    const s = stands(k);
+    if (!(s > 0)) continue;
+    pieces(pale, from(k), run * s, 1, cord);
+    pale('disc', px(from(k)), py(from(k)), cord / 2, cord / 2, 0);
+    if (s >= 1) pale('disc', px(from(k) + run), py(from(k) + run), cord / 2, cord / 2, 0);
+    if (!(step > 0) || !(stitch > 0) || !(long > 0)) continue;
+    const upTo = s >= 1 ? run * at - reach : run * s * at;
+    for (let d = Math.max(step / 2, reach); d <= upTo; d += step) {
+      const a = from(k) + d / at;
+      dark('box', px(a), py(a), long, stitch, a + HALF + slant);
     }
+  }
+  // The bead where a mark burns, and its flare behind it: over the ash, no farther than the mark's far cap.
+  for (let k = 0; k < count; k++) {
+    const s = stands(k);
+    if (!(s > 0) || !(s < 1)) continue;
+    const a = from(k) + run * s;
+    const tail = Math.min(bead * 2 * FUSE.flareOfBead, run * (1 - s) * at + all / 2);
+    // The flare: discs that grow smaller the farther from the bead, each a quarter of the cord on from the last.
+    const pieces = Math.max(1, Math.ceil((tail * 4) / cord));
+    const flare: [number, number][] = [];
+    for (let i = 1; i <= pieces; i++) {
+      const r = (cord / 2) * (1 - i / (pieces + 1));
+      const d = (tail * i) / pieces - r;
+      if (d > 0 && r > 0) flare.push([a + d / at, r]);
+    }
+    dark('disc', px(a), py(a), bead + w.surround, bead + w.surround, 0);
+    for (const [b, r] of flare) dark('disc', px(b), py(b), r + w.surround, r + w.surround, 0);
+    for (const [b, r] of flare) pale('disc', px(b), py(b), r, r, 0);
+    pale('disc', px(a), py(a), bead, bead, 0);
   }
 }
 

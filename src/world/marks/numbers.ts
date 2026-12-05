@@ -385,27 +385,61 @@ export const PATCH = { word: 'patch', runX: 0.78, runY: -1.22, stepL: 0.18, line
 //   `word`: the item's `mark` that says a round mark's tell wears them. MINE UNTIL RULED, as PATCH.word is:
 //     no builder writes it yet, so nothing of the game wears a fuse mark.
 //   `card`: the kit card whose Tell names their count and the time of each.
-//   `insetL`: the middle of their line lies so far inside the painted outline: where the Landing ring's own
-//     fixture keeps its rim notch (mark_paint.py l.290 to l.292, fixture FX6-6: "s.disk(1.35)" and
-//     "s.arc(1.11, 259, 281, p, s.td)", an arc 0.24 inside its card's edge; GAME-PLAN-settings.md l.136:
-//     "What the fixture keeps at a set distance from the shape's edge keeps that distance, in L, from the
-//     painted outline"). Farther in than the patch's arc (PATCH.arcInsetL): on the first stills a burnt
-//     mark's dark line at that place ran into the rim's dark edge as one thick rim (Dec 5, 2026).
-//   `gapDeg`: the bare rim between two marks, in degrees (mark_paint.py l.294, fixture FX6-6, the Landing
-//     ring's three ticks stand 17 degrees apart: "for da in (-17, 0, 17)"); the first gap lies about 12
-//     o'clock. An angle, as the fixtures' are: three long lines, never the short segments of a neutral cue.
-//   `beadOfDark`: the bead's radius as a share of the dark edge's plain width, so that it holds the same
-//     floor in points of the screen: twice the pale line's width across where that line is half the dark edge.
-// PICK 40 (the card says "burn down" and no line says what a burnt mark leaves): the dark surround of a
-// burnt mark stays as its ash, so that the rider counts three at any moment of the tell: the pale ones are
-// the time left, the dark ones the time gone. To undo: lay the surround only as far as the pale line, in
-// `fuseMarks` (paint.ts), and the one test of tests/world/marks/fuse.test.ts that names it.
+//   `insetL`: the middle of their line lies so far inside the painted outline. PICK 42 (the lead's ruling of
+//     Dec 5, 2026, 5:11 AM MT on the first sheet: "set a little further in", with no number): a third again
+//     of where the Landing ring's own fixture keeps its rim notch (mark_paint.py l.290 to l.292, fixture
+//     FX6-6: "s.disk(1.35)" and "s.arc(1.11, 259, 281, p, s.td)", an arc 0.24 inside its card's edge;
+//     GAME-PLAN-settings.md l.136: "What the fixture keeps at a set distance from the shape's edge keeps that
+//     distance, in L, from the painted outline"), where the marks of the first sheet stood and read as the
+//     rim's line laid twice. To undo: 0.24.
+//   `gapDeg`: the bare rim between two marks, from cap's tip to cap's tip, in degrees (mark_paint.py l.294,
+//     fixture FX6-6, the Landing ring's three ticks stand 17 degrees apart: "for da in (-17, 0, 17)"); the
+//     first gap lies about 12 o'clock. An angle, as the fixtures' are: three long lines, never the short
+//     segments of a neutral cue.
+// THE SECOND LOOK (the same ruling: "THE THREE LONG ARCS STAY ... with four mends": "(i) the mark is a CORD,
+// not a line: about twice as broad as the rim's pale line and set a little further in, marked as a cord in a
+// way that reads at 100 percent in the wide window (a twist of slanted stitches if it reads there; the
+// breadth alone if nothing does). Its dark surround stays whole along a mark, so it is never the harmless
+// ring's parted line. (ii) The ash is the faintest thing on the ring: a third as broad, half strength, so
+// the eye counts what is left. (iii) The bead at least 0.12 L across, a pale core in its dark surround, a
+// short pale flare behind it. (iv) Round caps at a mark's ends."):
+//   `cordOfPale`: the cord's pale, in rim's pale lines broad (the ruling's "twice").
+//   `stitchStep`, `stitchOfCord`, `stitchDeg`: the cord's stitches, PICK 43 (the ruling names a twist of
+//     slanted stitches and no measure of one): a dark slant across the cord's pale every so many cord's
+//     breadths along it, so broad a share of the cord's breadth, at so many degrees to the cord's line;
+//     counted from the mark's near end, so that a stitch stays where it is while the mark burns. 0 for
+//     `stitchStep` is the ruling's other way: the breadth alone.
+//   `ashOfCord`, `ashStrength`: a burnt mark's ash: so broad a share of the standing cord with its surround,
+//     at so strong a share of the dark edge's colour (the ruling's "a third as broad, half strength").
+//     PICK 44: the ruling does not say a third of what; of the standing mark's whole breadth, which is what
+//     the eye sets it against. A third of the first sheet's ash would be a quarter narrower.
+//   `beadMinL`: the bead's pale core is no less than this across (the ruling's "at least 0.12 L").
+//   `beadOfCord`: the bead's pale core across, in cord's pales broad. PICK 45 (the ruling names the least;
+//     the first sheet's core was that least, 0.12 L across at the stills' size, and its fault B2 was that
+//     the ash outweighed it): two and a half cords, so that it stands clear of the cord with its surround.
+//   `flareOfBead`: the pale flare behind the bead reaches so many bead's breadths from the bead's middle,
+//     back over the ash, and tapers to a point there. PICK 46 (the ruling: "a short pale flare behind it",
+//     with no length).
+//   `halvings`: a cord that burns and its ash are laid as pieces of the circle whose lengths are the mark's
+//     run halved so many times at most (paint.ts, `fuseMarks`: the scene keeps a shape for each length asked,
+//     so the lengths must be the same few at every moment). What the least piece leaves lies under the bead:
+//     a test holds that the least is shorter than the bead's radius. The paint's own, no number of the game.
+// PICK 40 (the card says "burn down" and no line says what a burnt mark leaves): a burnt mark leaves its ash
+// where it stood, so that the rider counts three at any moment of the tell: the cords are the time left, the
+// ash the time gone. RULED on the first sheet (above): the ash stays, as the faintest thing on the ring. To
+// undo: lay no ash in `fuseMarks` (paint.ts), and the tests of tests/world/marks/fuse.test.ts that name it.
 // PICK 41 (the role's own, src/sim/boss/bombardier.ts of the trial t46, `jarsOfTell`: "each mark's tick is
 // the one it begins to burn on, counted back from the burst ... in a longer tell the first begins that much
 // later"): the marks' time is counted back from the tick the mark goes live on (WorldItem.liveAt less the
 // sink's `now`), so a first loop's longer tell wears them whole until their time begins. Where the item or
 // the sink says no clock, the tell's own share (`t`) is parted evenly among them.
-export const FUSE = { word: 'fuse', card: 'Bo4', insetL: 0.24, gapDeg: 17, beadOfDark: 1 } as const;
+export const FUSE = {
+  word: 'fuse', card: 'Bo4', insetL: 0.32, gapDeg: 17,
+  cordOfPale: 2, stitchStep: 2, stitchOfCord: 0.35, stitchDeg: 45,
+  ashOfCord: 1 / 3, ashStrength: 0.5,
+  beadMinL: 0.12, beadOfCord: 2.5, flareOfBead: 1.5,
+  halvings: 8,
+} as const;
 
 let fuseRead: { count: number; ticks: number } | null | undefined;
 /**
