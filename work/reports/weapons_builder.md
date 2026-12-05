@@ -2,6 +2,48 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Row O1196: a Bleed and a Burn on a Burrower under the soil, the real loop (the elite, the Burn's death, what it shows); row O1174 sent (Dec 4, 2026)
+
+Written at 21:58 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED (MEASURED: `git diff --name-only e72159e3 ac6dbcd1` names one file, tests/sim/weapons/burrower_loop.test.ts).
+
+### The sha
+
+- TESTS, MEASURED: ac6dbcd1d80f3b465eb3e640519d1c802fc91856 (tree 468d4936) = main e72159e37b65f10ae78241cfa8d759b338da1fe3 (T43 landed) + one commit of mine. agent/weapons was an ancestor of that main, so the merge of 21:31 MT was a fast-forward: there is no merge commit, the sha holds main by ancestry. The commit that carries this report is the one over it.
+- No file of src/ moved. One file of tests: tests/sim/weapons/burrower_loop.test.ts (3 tests before, 12 now). The trailer stands once as the last line.
+
+### (2) Row O1196, what stood and what is added
+
+- WHAT STOOD ALREADY (STATED by the file on main; the mapper's row had it as not begun): tests/sim/weapons/burrower_loop.test.ts, 3 tests on the real loop with every real module (the director's first plain Burrower of LA2.5): every tick of a Bleed, and of a Burn, due under the soil lands at basis x share x status_dot_tick_s and lowers the health by that; a Bleed's tick that kills it there is a true death. The weapons' side (frame.ts tickStatuses pays on every body that is not gone, a target or not) and the enemies' overturn (landed) hold it. No mend was owed, so no red commit stands: the tests come on green.
+- ADDED, 9 tests, the same real loop, every number from the data, the settings or the twin ride:
+  - the ELITE of BUILD-55's scope ("the Burrower, regular and elite"), 2 tests: every tick of a Bleed, of a Burn, due under the soil lands on an elite Burrower, as large as the settings make it.
+  - what the body SHOWS, 4 tests (regular and elite, Bleed and Burn): Enemy.shown holds the status on every tick the body is under the soil with the status standing (the two edge ticks, the one it is laid at and the one it ends at, are not asked).
+  - the DEATHS the first kill test did not play, 3 tests: a Burn's tick that kills a regular under the soil; a Bleed's and a Burn's that kill an elite there. Each: enemyKilled told once, on the tick, by the status's weapon, credit true, at the place the body is under the soil; `burning` true for the Burn and not for the Bleed; every gem falls on that tick; a chest it drops lies where it died; it does not come up (off the field, no mark of its own on the ground, no hit after); it pays what the same death above ground pays (deaths, the gems' experience, the chests' sources).
+- THE ELITE IS A MADE CASE, and why (STATED: game-plan/ENEMIES-behaviours.md l.676 to l.695): the plan's table of the elite slots gives a slot to a Swarmer, a Flanker, a Heavy Shieldbearer, a Skirmisher and the two named bodies of a land; none to a Burrower. So no ride of the director brings an elite Burrower (its card, Double Break, l.475, stands all the same). The test puts one, by the enemies' own word (EnemiesModule.spawn, form 'elite', the body's own health, no slot), where the director's first plain Burrower is met. Whether an elite Burrower can reach a field by another road (a boss's or a lord's call) is UNKNOWN to me: not searched.
+- FOUND ON THE WAY, no fault: on this ride the Burn's one cadence falls on the very tick the plain body goes under (tick 3940, the first tick it reads no target), and a Burn laid later joins that cadence (BALANCE-build.md l.86), so no killing Burn laid while it is a target can pay first inside that stretch; the body goes under once in the ride. The kill tests therefore lay the standing status `wait` ticks after the body is met: the least wait under one status tick for which a kill lands under the soil, found by riding (0 for a Bleed), not typed.
+- PICK: none. No number typed: the one of the request (hpMult, the body's own health) and "no slot" are the contract's words, named.
+
+### MEASURED
+
+- `npx tsc --noEmit`: exit 0, on the tree of ac6dbcd1.
+- `npx vitest run tests/sim/weapons/burrower_loop.test.ts`: 12 passed of 12, 41.6 s (its limit is its own 240,000 ms a test).
+- THE TEETH, each a rule turned off in a scratch of frame.ts, run, and taken back by `git checkout` (never committed): tickStatuses passing by a body that is no target: 8 red of 12 (every tick test and every kill test); showStatuses passing by such a body: 4 red of 12 (the four that ask what is shown); addBurn not writing `burning`: 2 red of 12 (the two Burn deaths).
+- `npx vitest run tests/sim/weapons`, 21:50 to 21:57 MT, nothing beside it: 68 files passed of 68, 1,513 tests passed, 1 skipped (blight_curse.real.test.ts, as before), 436.7 s.
+- `node tools/plan-values.mjs --check`: exit 0. `npm run build`: exit 0, 15 s.
+- NOT RUN: the whole `npm test` on this sha. No file of src/ moved since main e72159e3, whose whole run is the lead's (1,125 of 1,125 files, STATED by the lead's mail of 9:30 PM MT). No ride (bots, play proof) was run; no stored ride can move by a test alone.
+- Free space of the disk at the writing: 6.6G.
+
+### (1) Row O1174: the rows of BUILD-53 point 7, sent to the weapons' helper at 21:33 MT
+
+- One mail, five rows (work/manager/BUILD-53.md l.39 to l.43), each a test of the real loop with the control laid by a real weapon: 7a a root of an Iron Snare that ends in mid-travel; 7b a real Burrower under a carried snare and under a jaw of the Maw springs none; 7c weapons.freeze on a Burrower under the soil, and what it shows; 7d a real weapon's push at a share of 0; 7e the weapons' cells of the grid of the controls (D's grid lays them by the contract's fields with stub weapons). The helper took them at 9:34 PM MT, after its rows 6, not for T44's cut (STATED by its mail).
+- The Cinder Hatchet in a rising crest's footprint: built by the helper on the lead's loan (0b6021e3 on agent/helper-rows2, 18 tests, no fault found, STATED by its mail); not mine to build twice.
+
+### NOT DONE
+
+- An elite Burrower that the game itself brings: none exists by the plan's slots; the made case stands for it.
+- The other states that cannot be struck (BUILD-57 point 3: the Marksman's unseen leap and the Skylord out of the view are tests/sim/weapons/unseen_ticks.test.ts; the rest stand as built): nothing new here.
+- The rows 7a to 7e: the helper's, not begun (STATED).
+- Carried from the section below, unchanged: `isBig` reads a thing as big for the aim and the flash's order (the lead's open point); the Holy flash's Smite not shown on its body; the capsule's end against the body's real end on the real loop.
+
 ## No Smite on a part that is a thing (`smites`), and R114: one capsule a body the Steel pulse pushes; on origin/trial/t42 by a merge (Dec 4, 2026)
 
 Written at 17:49 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED by this sha (MEASURED: `git diff --name-only 4948a563 2192021e` names six files, all of src/sim/weapons and tests/sim/weapons; `git diff --name-only a56a0717 2192021e -- src/data/MANIFEST.json` names none). By the lead's orders of 4:00 PM MT (BUILD-57 4 (e), no Smite on the planted staff; R114), his widening of 4:28 PM MT (no Smite on EVERY part that is a thing; "THE WORD ... the default is NO"), his reading of the word at 4:32 PM MT ("That is the ruling as I meant it"), and his mail of 4:56 PM MT ("a hand-in from now on builds on origin/trial/t42 by a merge").
