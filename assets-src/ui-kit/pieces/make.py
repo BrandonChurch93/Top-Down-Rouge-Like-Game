@@ -64,7 +64,7 @@ A piece is bound to its name in binds.json only after the lead has seen its take
 Needs Pillow; a piece with `line_of`, a chest and a part of the divider need numpy (`line_of` and `lid` scipy too). Reads
 no clock and no random number.
 """
-import io, os, sys
+import io, json, os, sys
 from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -75,6 +75,15 @@ SRC = os.path.dirname(HERE)
 # icon.skip 75 x 62, icon.banish 72 x 72 (MEASURED, original/redraw/). The largest an arrow is drawn in the
 # four windows is far below it (19.5 px on the wide window, src/ui/layouts/hud/hud_guide_arrows_off_computer.json).
 ICON = 75
+# A PIECE REDUCED ONCE FROM A TAKE IS MADE AT THE HEIGHT OF ITS WIDEST DRAW (the lead's rulings of Dec 5, 2026,
+# 2:12 AM MT, "no picture under its widest draw", and 2:18 AM MT, (a): "the four icons (resume, restart, quit,
+# close) cut again from their 1254 px takes at their widest draw ...: free and exact"). The height is the
+# measure's, by the piece's name (assets-src/ui-kit/trim/asked.json `recut`, written by
+# pipeline/art/ui_kit.trim.mjs from the game's own composer in every window the game is shown or recorded in);
+# a piece the measure does not name keeps the kit's icon size. What a piece is of its take does not change: the
+# same box, the same share of a square, the same line beside the kit's; only how many px it is made at.
+RECUT = os.path.join(SRC, 'trim', 'asked.json')
+HIGH = {n: r['high'] for n, r in (json.load(open(RECUT, encoding='utf8')).get('recut', {}) if os.path.exists(RECUT) else {}).items()}
 # An alpha this high is whole: the tool's inside is 250 to 254.
 WHOLE = 250
 # A pixel fainter than this is not drawn: the drawn box is cut by it.
@@ -380,13 +389,14 @@ def make(spec):
     a = im.getchannel('A').point(lambda v: 255 if v >= WHOLE else v)
     im.putalpha(a)
     im = im.crop(a.point(lambda v: 255 if v > DRAWN else 0).getbbox())
-    k = ICON / (max(im.size) if spec.get('square') else im.height)
+    high = HIGH.get(spec['name'], ICON)
+    k = high / (max(im.size) if spec.get('square') else im.height)
     if spec.get('line_of'): k *= line(Image.open(os.path.join(SRC, spec['line_of']))) / line(im)
     size = (max(1, round(im.width * k)), max(1, round(im.height * k)))
     im = im.convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')
     if spec.get('square'):
-        clear = Image.new('RGBA', (ICON, ICON), (0, 0, 0, 0))
-        clear.paste(im, ((ICON - im.width) // 2, (ICON - im.height) // 2))
+        clear = Image.new('RGBA', (high, high), (0, 0, 0, 0))
+        clear.paste(im, ((high - im.width) // 2, (high - im.height) // 2))
         im = clear
     out = io.BytesIO()
     im.save(out, 'PNG', optimize=False, compress_level=9)
@@ -403,7 +413,7 @@ def main():
     for name, spec in PIECES.items():
         if spec.get('chest'): CHESTS[spec['take']] = made[name]
     for name, spec in PIECES.items():
-        data, size = make(spec)
+        data, size = make({**spec, 'name': name[:-len('.png')]})
         path = os.path.join(HERE, name)
         if check:
             if not os.path.exists(path) or open(path, 'rb').read() != data:

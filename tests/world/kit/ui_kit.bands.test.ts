@@ -25,7 +25,14 @@ type KitRow = { kind?: string; original?: string; sha256?: string; slice?: Sides
 type Part = { file: string; size: [number, number]; kind: string; slice?: Sides; slice_pt?: number; floor_inset_pt?: number; band_pt?: number[]; band_px?: number[]; band_from?: string; copy_of?: string; states?: Record<string, string> };
 type Band = { of: string; of_sha256: string; size: [number, number]; slice_pt: number; top: number; px: number[] | null; unread?: string[]; band_pt: number[] | null; from: string; ruled?: string };
 
-const made = build(ROOT);
+/**
+ * THE FRAMES AS CUT (KIT 32): a band is read on a frame's picture as the record cut it, and this file holds the
+ * reading, so it reads the kit before any trim. A frame no window draws as large as it is cut ships smaller: its
+ * `band_pt` (pt, as drawn) does not move, its `band_px` is given in the made file's px, to the nearest px
+ * (tests/world/kit/ui_kit.trim.test.ts holds both). The screens' reader is held on the kit as it ships too: `shipped`.
+ */
+const made = build(ROOT, { trim: {} });
+const shipped = build(ROOT);
 const parts = (made.register as { parts: Record<string, Part> }).parts;
 const files = made.files as Map<string, Uint8Array>;
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
@@ -158,9 +165,13 @@ describe('the bands of the frames as drawn (KIT 13, KIT 14)', { timeout: READS_M
     const read = laid.filter(([, p]) => p.band_from === 'picture').map(([name]) => name);
     expect(read.length).toBeGreaterThan(0);
     for (const name of read) expect(frameIn(register, name)?.band, name).toBe(Math.max(...parts[name]!.band_pt!));
+    // The same of the kit as it ships: a trimmed frame's band in pt is the band it had.
+    const ships = shipped.register as unknown as KitRegister;
+    expect(frameIn(ships, ROW)).toBeNull();
+    for (const name of read) expect(frameIn(ships, name)?.band, `${name}, as it ships`).toBe(Math.max(...parts[name]!.band_pt!));
   });
 
-  it('reads the same on the shipped PNG frames: ink right before the reach, and from the reach to the middle of the line nothing as strong as it; a frame not read has a painted middle', () => {
+  it('reads the same on the PNG frames as cut: ink right before the reach, and from the reach to the middle of the line nothing as strong as it; a frame not read has a painted middle', () => {
     const png = frames.filter((n) => parts[n]?.file.endsWith('.png'));
     const read = png.filter((n) => index.rows[n]!.from === 'picture');
     expect(read.length).toBeGreaterThan(0);

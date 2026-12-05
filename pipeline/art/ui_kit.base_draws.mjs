@@ -43,6 +43,8 @@ const STORES = 'game-plan/STORES.md';
 const RULES = 'src/data/ui/rules.json';
 /** The knob the record's composer lays on a slider and on a toggle (compose.py l.1311, l.1319). */
 const KNOB = 'knob.round';
+/** What tests/world/kit/stills.mjs `--as` takes from an element it answers as a part (its `BY_CODE`). */
+const AS_BY_CODE = ['fill', 'stroke', 'stroke_w', 'cut'];
 /** How a draw was measured, the surest first: one of the surer kind is kept before a larger of a less sure. */
 export const HOW = ['composed', 'stand-in', 'role'];
 /** The plan's sentence of the phones' two captures, and of the iPad's (game-plan/STORES.md section 9). */
@@ -81,9 +83,11 @@ function windowsOf(root, W) {
 }
 
 /**
- * @returns {Promise<{ windows: { name: string, kind: string, family: string, pxPerUnit: number }[], draws: Map<string, { judged: Draw | null, all: Draw | null, shown?: [number, number] }> }>}
- * where a Draw is { scale, window, layout, how }: the largest scale of the file in the judged windows, and in all
- * (of the surest kind of measure there is for it, HOW).
+ * @returns {Promise<{ windows: { name: string, kind: string, family: string, pxPerUnit: number, width: number, height: number }[], draws: Map<string, { judged: Draw | null, all: Draw | null, shown?: [number, number] }> }>}
+ * where a Draw is { scale, window, layout, how, rect? }: the largest scale of the file in the judged windows, and in all
+ * (of the surest kind of measure there is for it, HOW); `windows` holds the same for each window by its name,
+ * `rect` is the box of the element that draws it there, in px of the window, where the page gives it a place, and
+ * `places` every layout that gives it a place (its largest there), by the window's name and the layout's.
  */
 export async function drawsOf(root, made) {
   const server = await createServer({ configFile: join(root, 'vite.config.ts'), root, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null, ws: false }, optimizeDeps: { noDiscovery: true, include: [] } });
@@ -101,29 +105,34 @@ export async function drawsOf(root, made) {
     const draws = new Map();
     const sizes = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes;
     let how = HOW[0];
-    const keep = (file, scale, win, layout, shown) => {
+    const keep = (file, scale, win, layout, shown, rect) => {
       if (!(scale > 0)) return;
-      const d = draws.get(file) ?? { judged: null, all: null };
-      const at = { scale, window: win.name, layout, how };
+      const d = draws.get(file) ?? { judged: null, all: null, windows: {} };
+      // (`rect`: the box of the element that draws it, in px of the window, where the page gives it one: a proof finds the picture on a still by it.)
+      const at = { scale, window: win.name, layout, how, ...(rect ? { rect: [rect.x, rect.y, rect.width, rect.height] } : {}) };
       const more = (was) => was === null || HOW.indexOf(how) < HOW.indexOf(was.how) || (how === was.how && scale > was.scale);
       if (win.kind === KINDS[0] && more(d.judged)) d.judged = at;
       if (more(d.all)) d.all = at;
+      if (more(d.windows[win.name] ?? null)) d.windows[win.name] = at;
+      // Every layout that gives it a place, by window: the largest of each.
+      if (rect) { const key = `${win.name}\n${layout}`; const was = (d.places ??= {})[key]; if (was === undefined || scale > was.scale) d.places[key] = at; }
       if (shown) d.shown = [Math.max(d.shown?.[0] ?? 0, shown[0]), Math.max(d.shown?.[1] ?? 0, shown[1])];
       draws.set(file, d);
     };
     /** The scale of a floor's tiles and how far into the file they reach. */
-    const tiled = (address, tiles, win, layout) => {
+    const tiled = (address, tiles, win, layout, rect) => {
       if (tiles.length === 0) return;
       const t = tiles[0];
-      keep(fileOf(address), t.rect.width / t.source.width, win, layout, [Math.max(...tiles.map((x) => x.source.x + x.source.width)), Math.max(...tiles.map((x) => x.source.y + x.source.height))]);
+      keep(fileOf(address), t.rect.width / t.source.width, win, layout, [Math.max(...tiles.map((x) => x.source.x + x.source.width)), Math.max(...tiles.map((x) => x.source.y + x.source.height))], rect);
     };
-    const laid = (piece, rect, win, layout) => {
+    const laid = (piece, rect, win, layout, placed = true) => {
       const l = K.lay(register, piece, rect);
-      if (l.kind === 'slices') keep(fileOf(l.address), l.scale, win, layout);
-      else if (l.kind === 'whole') { const row = register.parts[l.part]; const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size; keep(fileOf(l.address), Math.max(l.width / w, l.height / h), win, layout); }
-      else if (l.kind === 'tiles') tiled(l.address, l.tiles, win, layout);
+      const box = placed ? rect : undefined;
+      if (l.kind === 'slices') keep(fileOf(l.address), l.scale, win, layout, undefined, box);
+      else if (l.kind === 'whole') { const row = register.parts[l.part]; const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size; keep(fileOf(l.address), Math.max(l.width / w, l.height / h), win, layout, undefined, box); }
+      else if (l.kind === 'tiles') tiled(l.address, l.tiles, win, layout, box);
       const floor = K.floorOf(register, piece, rect);
-      if (floor !== null && floor.address !== null) tiled(floor.address, floor.tiles, win, layout);
+      if (floor !== null && floor.address !== null) tiled(floor.address, floor.tiles, win, layout, box);
     };
     const offered = Object.entries(OFFERED);
     for (const d of readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory()).sort((a, b) => (a.name < b.name ? -1 : 1))) {
@@ -136,7 +145,7 @@ export async function drawsOf(root, made) {
           const page = C.compose(file, win.lay, options);
           for (const item of page.items) {
             if (item.kind === 'text') {
-              if (item.icon !== undefined) laid(item.icon.piece, { x: 0, y: 0, width: B.iconWidth(register, item.icon.piece, item.icon.h), height: item.icon.h }, win, layout);
+              if (item.icon !== undefined) laid(item.icon.piece, { x: 0, y: 0, width: B.iconWidth(register, item.icon.piece, item.icon.h), height: item.icon.h }, win, layout, false);
               continue;
             }
             if (item.piece !== undefined) laid(item.piece, item.rect, win, layout);
@@ -148,7 +157,7 @@ export async function drawsOf(root, made) {
           const box = (w, h) => ({ x: 0, y: 0, width: w * k, height: h * k });
           const walk = (e) => {
             how = HOW[1];
-            if (typeof e.note === 'string' && Array.isArray(e.box)) for (const [name, notes] of offered) if (register.parts[name] !== undefined && notes.some((n) => e.note.startsWith(n))) laid({ part: name, pt }, box(e.box[2], e.box[3]), win, layout);
+            if (typeof e.note === 'string' && Array.isArray(e.box)) for (const [name, notes] of offered) if (register.parts[name] !== undefined && notes.some((n) => e.note.startsWith(n))) laid({ part: name, pt }, box(e.box[2], e.box[3]), win, layout, false);
             // A part the record's composer draws for the element's role (ROLED) and its knob.
             how = HOW[2];
             const roled = Array.isArray(e.box) ? roledOf(e) : null;
@@ -156,17 +165,43 @@ export async function drawsOf(root, made) {
               const of = sizes[win.family].sizes[e.role];
               for (const state of roled.states) {
                 const name = state === undefined ? roled.part : register.parts[roled.part]?.states?.[state] ?? roled.part;
-                if (register.parts[name] !== undefined) laid({ part: name, pt }, box(e.box[2], of.groove ?? e.box[3]), win, layout);
+                if (register.parts[name] !== undefined) laid({ part: name, pt }, box(e.box[2], of.groove ?? e.box[3]), win, layout, false);
               }
-              if (of.knob !== undefined && register.parts[KNOB] !== undefined) laid({ part: KNOB, pt }, box(of.knob, of.knob), win, layout);
+              if (of.knob !== undefined && register.parts[KNOB] !== undefined) laid({ part: KNOB, pt }, box(of.knob, of.knob), win, layout, false);
             }
             for (const c of e.children ?? []) walk(c);
           };
           for (const e of file.elements ?? []) walk(e);
+          // WHERE A STAND-IN'S PICTURE WOULD STAND (for a proof alone; no measure reads it): the same layout with
+          // each stand-in of ONE picture answered as that picture, as tests/world/kit/stills.mjs `--as` answers
+          // it (the element's fill and line by code gone, its `part` named), composed again: the place of the
+          // piece is the place the game's painter gives it in that trial.
+          const as = JSON.parse(JSON.stringify(file));
+          const stood = new Set();
+          const answer = (e) => {
+            if (typeof e.note === 'string' && Array.isArray(e.box)) {
+              const of = offered.filter(([name, notes]) => register.parts[name] !== undefined && notes.some((n) => e.note.startsWith(n)));
+              if (of.length === 1) { for (const key of AS_BY_CODE) delete e[key]; e.part = of[0][0]; stood.add(of[0][0]); }
+            }
+            for (const c of e.children ?? []) answer(c);
+          };
+          for (const e of as.elements ?? []) answer(e);
+          if (stood.size > 0) {
+            for (const item of C.compose(as, win.lay, options).items) {
+              if (item.kind === 'text' || item.piece === undefined || !stood.has(item.piece.part)) continue;
+              const l = K.lay(register, item.piece, item.rect);
+              const row = register.parts[item.piece.part];
+              const scale = l.kind === 'slices' ? l.scale : l.kind === 'whole' ? Math.max(l.width / row.size[0], l.height / row.size[1]) : null;
+              const d = draws.get(row.file);
+              if (scale === null || d === undefined) continue;
+              const key = `${win.name}\n${layout}`;
+              if ((d.places ??= {})[key] === undefined || scale > d.places[key].scale) d.places[key] = { scale, window: win.name, layout, how: HOW[1], rect: [item.rect.x, item.rect.y, item.rect.width, item.rect.height] };
+            }
+          }
         }
       }
     }
-    return { windows: windows.map((w) => ({ name: w.name, kind: w.kind, family: w.family, pxPerUnit: w.lay.pxPerUnit })), draws };
+    return { windows: windows.map((w) => ({ name: w.name, kind: w.kind, family: w.family, pxPerUnit: w.lay.pxPerUnit, width: w.spec.width, height: w.spec.height })), draws };
   } finally {
     await server.close();
   }

@@ -427,6 +427,21 @@ function sideOf(root, name) {
 export const NARROW = 'narrow/narrow.json';
 /** What a narrowed row says of itself, after its numbers (the lead's ruling of Dec 4, 2026, 3:05 PM MT, (a)). */
 const NARROWED_SAYS = 'the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original';
+/**
+ * THE PICTURES CUT WIDER THAN ANY WINDOW DRAWS THEM, MADE SMALLER ONCE (the lead's ruling of Dec 5, 2026, 2:12 AM
+ * MT: "TRIM THE 51 TO THEIR WIDEST DRAW ...: no picture under its widest draw of the table (round up so every
+ * slice of binds.json stays a whole px), the slices scaled with it"). The measure and the plan are
+ * pipeline/art/ui_kit.trim.mjs's (assets-src/ui-kit/trim/asked.json); the pictures are made by
+ * assets-src/ui-kit/trim/make.py, whose index this is. The build ships the made file in the place of the file it
+ * was made of, gives the row the made file's size and its cuts in the made file's px, and the row says `trimmed`
+ * with what it was before. Nothing upstream of this step changes: kit.json, the bands, the wells and the narrowed
+ * files stay in the original's px.
+ */
+export const TRIM = 'trim/trim.json';
+/** What a trimmed row says of itself, after its numbers. */
+const TRIMMED_SAYS = 'made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original';
+/** The numbers of a row that are px of its picture: of a trimmed row each is given in the made file's px, and what it was stands under `trimmed.before`. */
+export const TRIM_PX = ['slice', 'caps', 'well', 'well_record', 'band_px', 'run', 'clear_from', 'middle'];
 
 /** The faults of the files that are pictures with a side over the most: each by its file and its size. */
 export function overSide(files, side = SIDE_MOST) {
@@ -447,7 +462,15 @@ export function overSide(files, side = SIDE_MOST) {
 // `unit` and `stud` (KIT 23; release 4 of the record, research/round7/compose/SCHEMA.md l.632, held by one row,
 // bar.boss.dread): the painted run of the plate is one unit of that many px over and over, a stud in each; the
 // record's tool lays the run in whole units, nothing stretched through a stud. The record's own keys, as they stand.
-const CARRIED = [WINDOW_KEY, 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
+/**
+ * A plate the record holds at two heights, by the name the screens ask and the record's row of the larger cut.
+ * The lead's yes of Dec 5, 2026, 2:18 AM MT, (b): "plate.level from the record's h145 cut if the two side by
+ * side are one plate" (one plate: MEASURED by assets-src/ui-kit/proof_trim.py --level, the pair on the trims'
+ * sheet). The level's plate is drawn at up to 1.79 times its own cut of 58 px (trim/asked.json); the larger
+ * cut of 145 px holds that draw with no enlarging. Easy to undo: one line of this table and `--take`.
+ */
+export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
+const CARRIED = [WINDOW_KEY, 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -771,7 +794,23 @@ export function take(root = ROOT, rev = 'origin/main') {
   const rows = {};
   const files = new Map();
   for (const name of [...want].sort()) {
-    const { file, made, ...row } = record[name];
+    // A name the record cuts at two heights (LARGER_CUT) is taken at the larger: that row and its file, under
+    // the name the screens ask; the row says which row of the record it is and what the name's own cut measured.
+    const larger = LARGER_CUT[name];
+    if (larger !== undefined) {
+      if (!record[larger]) throw new Error(`LARGER_CUT: ${name} names ${larger}, no row of the slicing record`);
+      if (want.has(larger)) throw new Error(`LARGER_CUT: ${larger} is a name a screen asks of its own; it cannot stand for ${name} too`);
+      if (record[larger].kind !== record[name].kind) throw new Error(`LARGER_CUT: ${larger} is a ${record[larger].kind}, ${name} a ${record[name].kind}`);
+    }
+    const { file, made, ...row } = record[larger ?? name];
+    if (larger !== undefined) {
+      // The name's own cut stays in the kit, byte for byte, beside the larger: nothing of the record is dropped.
+      const own = record[name].file.slice(record[name].file.indexOf('references/'));
+      if (!own.startsWith(KIT_FILES)) throw new Error(`LARGER_CUT: ${name}'s own file ${own} is no file of the kit`);
+      const ownBytes = recordFile(root, rev, own);
+      files.set(`original/${own.slice(KIT_FILES.length)}`, ownBytes);
+      row.larger_cut = { row: larger, own: { size: record[name].size, caps: record[name].caps, original: `original/${own.slice(KIT_FILES.length)}`, sha256: sha256(ownBytes) } };
+    }
     // A row by code the record's own words call a proposal (the lead's pick of Dec 3, 2026, 11:14 AM MT, of
     // bar.fill.gold: "the register takes the record's row as it stands ..., marked in the register as the
     // record's proposal, not approved"): the words are carried whole, read and not typed.
@@ -1010,8 +1049,32 @@ export function build(root = ROOT, given = {}) {
     if (!ends || ends[0] > n.ends?.[0] || ends[1] > n.ends?.[1]) faults.push(`${name}: its ends are not inside what ${from} keeps pixel for pixel (${again})`);
     return { n, bytes, size, from };
   };
-  /** The size of a row's picture as its file lies in the game: the record's, or the narrowed file's. */
+  /** The size of a row's picture before any trim: the record's, or the narrowed file's. */
   const sizeIn = (name) => { const row = kit.rows[name]; const n = narrow[row.original]; return n && row.turned !== true ? [row.size[0] - n.by, row.size[1]] : own(row); };
+  // The pictures made smaller (TRIM), by the file they ship as. `given.trim` is a test's and the measure's: the build with other rows, or none.
+  const trim = given.trim ?? (existsSync(join(root, SRC, TRIM)) ? readJson(join(root, SRC, TRIM)).rows ?? {} : {});
+  /** Where the bytes of each shipped picture come from, before any trim: the path under the tree (read by pipeline/art/ui_kit.trim.mjs). */
+  const sources = new Map();
+  /** The file a row's picture ships as (the first name of the rows the record gives one original). */
+  const shipsAs = (name) => { const row = kit.rows[name]; return `kit/${ownerOf.get(row.original) ?? name}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`; };
+  /** The size of a row's picture as its file lies in the game: the trimmed file's, else as before any trim. */
+  const sizeOut = (name) => trim[shipsAs(name)]?.size ?? sizeIn(name);
+  /** The trimmed bytes of a shipped file, held to its index and to the bytes it was made of; null where the file is not trimmed. */
+  const trimmedOf = (out, from, bytes) => {
+    const t = trim[out];
+    if (!t) { sources.set(out, from); return null; }
+    sources.set(out, from);
+    const again = `run pipeline/art/ui_kit.trim.mjs and ${SRC}/trim/make.py`;
+    const made = `${SRC}/${t.file}`;
+    const was = sizeOf(bytes, from);
+    if (t.of !== from || t.of_sha256 !== sha256(bytes) || t.from?.[0] !== was[0] || t.from?.[1] !== was[1]) { faults.push(`${out}: ${made} was made of another picture than ${from} as it stands (${SRC}/${TRIM}: ${again})`); return null; }
+    if (!existsSync(join(root, made))) { faults.push(`${out}: its trimmed picture ${made} is not there (${again})`); return null; }
+    const got = readFileSync(join(root, made));
+    if (sha256(got) !== t.sha256) faults.push(`${out}: ${made} is not the file ${SRC}/${TRIM} holds (sha256)`);
+    const size = sizeOf(got, made);
+    if (size[0] !== t.size?.[0] || size[1] !== t.size?.[1] || size[0] > was[0] || size[1] > was[1]) faults.push(`${out}: ${made} is ${size.join(' x ')}, and ${SRC}/${TRIM} says ${t.size?.join(' x ')} made of ${was.join(' x ')}`);
+    return got;
+  };
   /** The band of a frame: its row of the bands' index, held to the picture and the scale it was read on. */
   const bandOf = (name) => {
     const b = bands[name];
@@ -1068,6 +1131,8 @@ export function build(root = ROOT, given = {}) {
     }
     files.set(out, ships);
     wellFiles.set(out, name);
+    // A track with a well's mask is not trimmed, nor its mask (pipeline/art/ui_kit.trim.mjs, `MASKED`).
+    if (trim[out] || trim[shipsAs(name)]) faults.push(`${name}: ${SRC}/${TRIM} trims a track with a well's mask, or the mask: neither is trimmed by the kit`);
     return { file: out, well: w.well, record: w.record_well };
   };
 
@@ -1089,7 +1154,10 @@ export function build(root = ROOT, given = {}) {
       const said = own(row);
       if (size[0] !== said[0] || size[1] !== said[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${said.join(' x ')}${row.turned ? ' (its size, turned back)' : ''}`);
       // A picture baked narrower ships in its original's place; the original stays what it is traced to.
-      files.set(out, narrowOf(name)?.bytes ?? bytes);
+      const narrowed = narrowOf(name);
+      // A picture made smaller (TRIM) ships in the place of the file it was made of: the original, or the narrowed file.
+      if (trim[out] && row.turned === true) faults.push(`${name}: ${SRC}/${TRIM} trims a picture the record marks turned: not trimmed by the kit`);
+      files.set(out, trimmedOf(out, narrowed?.from ?? from, narrowed?.bytes ?? bytes) ?? narrowed?.bytes ?? bytes);
       if (row.take) {
         // A piece made from a kept take: the original is the tool's file as it came, not the piece.
         const takePath = join(root, SRC, row.take);
@@ -1114,7 +1182,7 @@ export function build(root = ROOT, given = {}) {
     // painted upright that the record measured lying down: its `size` there is after a quarter turn, and its
     // caps lie along the picture's height (the first at the top, the second at the bottom). The register says
     // `turned` and gives the file's own box; the painter lays it (kit/REQUESTS.md R61).
-    const [w, h] = sizeIn(name);
+    const [w, h] = sizeOut(name);
     const out = { file: pic.file, size: [w, h], frame: { x: 0, y: 0, w, h }, kind };
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
@@ -1133,6 +1201,23 @@ export function build(root = ROOT, given = {}) {
       out.well = mask.well;
       if (JSON.stringify(mask.well) !== JSON.stringify(mask.record)) out.well_record = mask.record;
       out.well_mask = mask.file;
+    }
+    // A row whose picture is made smaller (TRIM) gives every px of its picture in the made file's px, and says
+    // what it was. (The numbers in pt, `slice_pt` and `band_pt`, are of the drawing and do not move.)
+    const t = trim[pic.file];
+    if (t && row.turned !== true) {
+      const mine = t.rows?.[name];
+      if (!mine) faults.push(`${name}: its picture is trimmed, and ${SRC}/${TRIM} holds no numbers of this row (run pipeline/art/ui_kit.trim.mjs and ${SRC}/trim/make.py)`);
+      else {
+        const before = {};
+        for (const k of TRIM_PX) {
+          if (out[k] === undefined || typeof out[k] === 'string') continue;
+          if (mine[k] === undefined) { faults.push(`${name}: its picture is trimmed, and ${SRC}/${TRIM} holds no ${k} of this row (run pipeline/art/ui_kit.trim.mjs and ${SRC}/trim/make.py)`); continue; }
+          before[k] = out[k];
+          out[k] = mine[k];
+        }
+        out.trimmed = { from: t.from, of: t.of, scale: t.scale, widest: t.widest, before, says: `made of ${t.from.join(' x ')} px at ${t.size.join(' x ')}: ${TRIMMED_SAYS}` };
+      }
     }
     // A row whose file the record holds outside the kit's parts (references/kit/parts/): a draft's or a proof's
     // file, not a part's. The row says so by the record's path, so that Brandon's list can name it (the lead's
@@ -1305,7 +1390,10 @@ export function build(root = ROOT, given = {}) {
   const packOriginals = { ...originals };
   for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const at = sheets.length;
-    sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes), ...(held.holds.has(path) ? { hold: held.holds.get(path) } : {}) });
+    // A picture of one window's family says so on its row of the pack too (WINDOW_KEY): the picture ledger reads the
+    // pack alone (src/app/doorways/picture-memory.mjs), and a window holds its own painting and none of the others'.
+    const windowOf = Object.values(register.parts).find((row) => row.file === path && row[WINDOW_KEY] !== undefined)?.[WINDOW_KEY];
+    sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes), ...(held.holds.has(path) ? { hold: held.holds.get(path) } : {}), ...(windowOf !== undefined ? { [WINDOW_KEY]: windowOf } : {}) });
     if (path === 'kit/register.json') { frames[`${made.part}/whole`] = { sheet: at }; continue; }
     const font = Object.values(kit.fonts ?? {}).find((f) => f.file === path);
     if (font) {
@@ -1325,12 +1413,12 @@ export function build(root = ROOT, given = {}) {
     }
     // The picture of a well: made by assets-src/ui-kit/wells/make.py from its track's picture, which is its original.
     const track = wellFiles.get(path);
-    if (track) { const [w, h] = sizeIn(track); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[track].original}`] }; continue; }
+    if (track) { const [w, h] = sizeOut(track); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[track].original}`] }; continue; }
     // An export of the app's icon: made by assets-src/ui-kit/icon/make.py from the take and the picked original.
     const cut = iconFiles.get(path);
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
-    const [w, h] = sizeIn(name);
+    const [w, h] = sizeOut(name);
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
@@ -1344,7 +1432,7 @@ export function build(root = ROOT, given = {}) {
   files.set('pack.json', Buffer.from(json(pack)));
   let bytes = 0;
   for (const b of files.values()) bytes += b.length;
-  return { register, files, faults, bytes };
+  return { register, files, faults, bytes, sources };
 }
 
 const walk = (dir, under = '') => (existsSync(dir) ? readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), `${under}${n}/`) : [`${under}${n}`])) : []);

@@ -125,6 +125,20 @@ describe('the Title\'s painting, working pictures, each a row of its window\'s f
     expect(new Set(FAMILIES.map((f) => parts[rowName(f)]!.file)).size).toBe(FAMILIES.length);
   });
 
+  it('says the window on the pack\'s row of a painting too: the picture ledger reads pack.json alone, and counts a window\'s painting for that window', () => {
+    // The third screens helper's finding (its mail of Dec 5, 2026, 4:13 AM MT): "pack.json's `sheets[]` rows of the
+    // four paintings carry `hold` and no `window`, and the ledger [...] reads pack.json alone, so made anew it would
+    // count four paintings in the menus". The row of the pack says the word the register's row says, and no other row one.
+    const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; hold?: string; window?: string }[] };
+    const worded = pack.sheets.filter((s) => s.window !== undefined);
+    expect(worded.map((s) => s.file).sort()).toEqual(FAMILIES.map((f) => parts[rowName(f)]!.file).sort());
+    for (const family of FAMILIES) {
+      const sheet = pack.sheets.find((s) => s.file === parts[rowName(family)]!.file)!;
+      expect(sheet.window, family).toBe(family);
+      expect(sheet.hold, family).toBe(parts[rowName(family)]!.hold);
+    }
+  }, READS_MS);
+
   it('holds the default rider as one cut on clear of the approved knight KN1-1, a row of every window, held with the menus', () => {
     const b = binds[RIDER]!, row = parts[RIDER]!;
     expect(b, RIDER).toBeDefined();

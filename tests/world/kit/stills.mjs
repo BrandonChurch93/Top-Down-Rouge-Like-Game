@@ -61,13 +61,24 @@ const TRIAL_AT = process.argv.indexOf('--trial');
 const TRIAL = TRIAL_AT < 0 ? null : JSON.parse(readFileSync(at(process.argv[TRIAL_AT + 1]), 'utf8')).parts;
 const AS_LINE = { layout: 'src/ui/layouts/teach_captions/teach_first_chest_summary_computer.json', element: 'Greatsword picture tile' };
 const BY_CODE = ['fill', 'stroke', 'stroke_w', 'cut'];
-const FLAGS = ['--wordless', '--whole', '--without', '--as', '--line-of', '--trial'];
-const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1));
+// `--window <W>x<H>`: the same moments in ONE window more, of that size and of no name: the page is told no window
+// and lays itself by its own size, as it does for a player (src/app/game.ts: with no window asked it follows the
+// page), at a device scale of 1. It is how a window that is none of the four judged is seen: the film's wide
+// window, the computer's doubled (pipeline/art/ui_kit.base_draws.mjs, `FILM_TIMES`). With `--only-window` the four
+// judged are not drawn again. The still is named by the size: `<moment>_<W>x<H>.png`.
+const WINDOW_AT = process.argv.indexOf('--window');
+const WINDOW = WINDOW_AT < 0 ? null : process.argv[WINDOW_AT + 1].split('x').map(Number);
+const ONLY_WINDOW = process.argv.includes('--only-window');
+// `--out <folder>`: the stills go under that folder of the tree instead (a proof that sets two trees' stills side by side).
+const OUT_AT = process.argv.indexOf('--out');
+const OUT_ASKED = OUT_AT < 0 ? null : process.argv[OUT_AT + 1];
+const FLAGS = ['--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out'];
+const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1) && !(WINDOW !== null && i === WINDOW_AT - 1) && !(OUT_ASKED !== null && i === OUT_AT - 1));
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
 const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
-const windows = windowsOf(config());
-const OUT = AS !== null ? (LINE_OF !== null ? 'out/work/stills/kit-as-line' : 'out/work/stills/kit-as') : WITHOUT !== null ? 'out/work/stills/kit-without' : WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
+const windows = { ...(ONLY_WINDOW ? {} : windowsOf(config())), ...(WINDOW === null ? {} : { [`${WINDOW[0]}x${WINDOW[1]}`]: { width: WINDOW[0], height: WINDOW[1], unnamed: true } }) };
+const OUT = OUT_ASKED !== null ? OUT_ASKED : AS !== null ? (LINE_OF !== null ? 'out/work/stills/kit-as-line' : 'out/work/stills/kit-as') : WITHOUT !== null ? 'out/work/stills/kit-without' : WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
 const FROM_SOURCE = WHOLE !== null || WITHOUT !== null || AS !== null;
 
 // The kit's files, as the register names them: a still is drawn only after the page has been answered for
@@ -195,8 +206,8 @@ const { browser } = await launch();
 let made = 0;
 const missed = [];
 try {
-  for (const [name, { width, height }] of Object.entries(windows)) {
-    const p = await openPage(browser, site.url, { width, height, mode: 'capture', window: name });
+  for (const [name, { width, height, unnamed }] of Object.entries(windows)) {
+    const p = await openPage(browser, site.url, { width, height, mode: 'capture', window: unnamed === true ? null : name });
     if (WORDLESS) await p.page.addInitScript(() => {
       for (const kind of [globalThis.CanvasRenderingContext2D, globalThis.OffscreenCanvasRenderingContext2D]) {
         if (kind === undefined) continue;
@@ -227,7 +238,7 @@ try {
       if (lacking.length > 0) missed.push(`${name}: ${lacking.length} of the kit's ${kitFiles.size} files not answered (${failed.size} failed): ${lacking.slice(0, 5).join(', ')}`);
       else console.log(`stills: ${name}: the kit's ${kitFiles.size} files answered`);
     };
-    await p.page.goto(`${site.url}?mode=capture&window=${encodeURIComponent(name)}&scene=game`, { waitUntil: 'load' });
+    await p.page.goto(unnamed === true ? `${site.url}?mode=capture&scene=game` : `${site.url}?mode=capture&window=${encodeURIComponent(name)}&scene=game`, { waitUntil: 'load' });
     await p.page.evaluate(() => window.showcase.ready);
     const family = (await p.page.evaluate(() => window.showcase.layout())).family;
     // The Text sizes: the size the page opens at (no suffix), then each size the folders hold files for

@@ -54,6 +54,19 @@ const BOSS_SCREEN = 'boss_bar';
 const made = build(ROOT);
 const register = made.register as Register;
 const files = made.files as Map<string, Uint8Array>;
+/**
+ * THE KIT BEFORE ANY TRIM (KIT 32). A picture cut wider than any window draws it ships smaller, and its row says
+ * `trimmed` (pipeline/art/ui_kit.trim.mjs; held by tests/world/kit/ui_kit.trim.test.ts: its size, its cuts, the
+ * file it is made of). The tests here that hold a picture to its original, to its take or to another picture
+ * hold the file the kit shipped before the trim: `asCut` is that file, and the shipped one where no trim is.
+ */
+const untrimmed = build(ROOT, { trim: {} }).files as Map<string, Uint8Array>;
+type Trimmed = { trimmed?: { from: [number, number] } };
+const asCut = (row: { file: string }): Uint8Array | undefined => ((row as Trimmed).trimmed === undefined ? files : untrimmed).get(row.file);
+/** The size a row's picture was cut at: its own, or what its row says it was before the trim. */
+const sizeCut = (row: { size: [number, number] }): [number, number] => (row as Trimmed).trimmed?.from ?? row.size;
+/** The height a piece cut again from its take is made at (assets-src/ui-kit/trim/asked.json, `recut`: its widest draw). */
+const recutHigh = (name: string): number => (JSON.parse(readFileSync(join(ROOT, SRC, 'trim/asked.json'), 'utf8')) as { recut: Record<string, { high: number }> }).recut[name]!.high;
 const codeStates = Object.keys(JSON.parse(readFileSync(join(ROOT, 'src/data/ui/styles.json'), 'utf8')).states).filter((k) => !k.startsWith('_'));
 /** Every screen whose layouts are carried (a folder of src/ui/layouts/). */
 const carried = readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
@@ -173,12 +186,12 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(row.kind, name).toBe('piece');
       expect(row.from, name).toBe(`${SRC}/original/${file}`);
       expect(row.status, name).toBe(taken!.status);
-      const shipped = files.get(row.file);
-      expect(shipped, `${name}: ${row.file} does not ship`).toBeDefined();
-      expect(Buffer.from(shipped!).equals(original), `${name}: the shipped file is not its original byte for byte`).toBe(true);
+      expect(files.get(row.file), `${name}: ${row.file} does not ship`).toBeDefined();
+      const shipped = asCut(row);
+      expect(Buffer.from(shipped!).equals(original), `${name}: the file as cut is not its original byte for byte`).toBe(true);
       const png = decodePng(Buffer.from(shipped!), row.file) as { width: number; height: number };
       expect([png.width, png.height], name).toEqual(taken!.size);
-      expect(row.size, name).toEqual(taken!.size);
+      expect(sizeCut(row), name).toEqual(taken!.size);
       // The lesson stands over a ride: the picture stays loaded while a land is (the hold of a run's screen).
       expect(row.hold, name).toBe(HOLDS[0]);
       // Named by a carried layout of its screen, the row says so as every other; until then it says who waits for it.
@@ -237,11 +250,13 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       // A file of the record outside the kit's parts says so by the record's own path.
       expect(row!.not_a_part, name).toBe(file.startsWith('drafts/') ? taken!.source : undefined);
       // A studded run keeps the record's unit and stud, as they stand.
-      for (const k of ['unit', 'stud', 'run', 'caps', 'clear_from'] as const) expect((row as Record<string, unknown>)[k], `${name}: ${k}`).toEqual((taken as Record<string, unknown>)[k]);
+      // (A trimmed row gives them in its made file's px and says what they were: `trimmed.before`.)
+      const was = ((row as { trimmed?: { before?: Record<string, unknown> } }).trimmed?.before ?? {});
+      for (const k of ['unit', 'stud', 'run', 'caps', 'clear_from'] as const) expect(was[k] ?? (row as Record<string, unknown>)[k], `${name}: ${k}`).toEqual((taken as Record<string, unknown>)[k]);
       expect(row!.from, name).toBe(`${SRC}/original/${file}`);
-      const shipped = files.get(row!.file);
-      expect(shipped, `${name}: ${row!.file} does not ship`).toBeDefined();
-      expect(Buffer.from(shipped!).equals(original), `${name}: the shipped file is not its original byte for byte`).toBe(true);
+      expect(files.get(row!.file), `${name}: ${row!.file} does not ship`).toBeDefined();
+      const shipped = asCut(row!);
+      expect(Buffer.from(shipped!).equals(original), `${name}: the file as cut is not its original byte for byte`).toBe(true);
       const png = decodePng(Buffer.from(shipped!), row!.file) as { width: number; height: number };
       expect([png.width, png.height], name).toEqual(taken!.size);
       // The boss's bar stands over a ride: the picture stays loaded while a land is (the hold of a run's screen).
@@ -357,7 +372,9 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(bytes, `${name}: ${row.file}`).toBeDefined();
       // A piece made from a kept take is no byte copy of it: its own test below holds it to the take.
       // Nor is a picture baked narrower (KIT 27, `narrowed`): tests/world/kit/ui_kit.side.test.ts holds it to its original.
-      if ((row as { take?: string }).take === undefined && (row as { narrowed?: unknown }).narrowed === undefined) expect(register.originals[row.from], `${name}: ${row.from}`).toBe(sha(bytes!));
+      // Nor is a picture made smaller (KIT 32, `trimmed`): the file it is made of is the byte copy, and
+      // tests/world/kit/ui_kit.trim.test.ts holds the made file to it.
+      if ((row as { take?: string }).take === undefined && (row as { narrowed?: unknown }).narrowed === undefined) expect(register.originals[row.from], `${name}: ${row.from}`).toBe(sha(asCut(row)!));
       expect(sha(readFileSync(join(ROOT, row.from))), name).toBe(register.originals[row.from]);
       expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
     }
@@ -513,7 +530,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
       const row = register.parts[name]!;
-      expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, SRC, b.piece!))), name).toBe(true);
+      expect(Buffer.from(asCut(row)!).equals(readFileSync(join(ROOT, SRC, b.piece!))), name).toBe(true);
       expect(row.from, name).toBe(take);
       expect(register.originals[take], name).toBe(kit[name]!.take_sha256);
       expect(pack.frames[`${name}/whole`].from, name).toEqual([take]);
@@ -587,10 +604,11 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(left.copy_of).toBeUndefined();
     // Both are traced to the kit's one arrow; the left one is that file, byte for byte.
     expect(right.from).toBe(left.from);
-    expect(Buffer.from(files.get(left.file)!).equals(readFileSync(join(ROOT, left.from)))).toBe(true);
+    // (Each as cut: where a row says `trimmed`, the file the kit shipped before the trim.)
+    expect(Buffer.from(asCut(left)!).equals(readFileSync(join(ROOT, left.from)))).toBe(true);
     expect((right as { status?: string }).status).toBe((left as { status?: string }).status);
-    const a = decodePng(Buffer.from(files.get(left.file)!), left.file) as { width: number; height: number; data: Uint8Array };
-    const b = decodePng(Buffer.from(files.get(right.file)!), right.file) as { width: number; height: number; data: Uint8Array };
+    const a = decodePng(Buffer.from(asCut(left)!), left.file) as { width: number; height: number; data: Uint8Array };
+    const b = decodePng(Buffer.from(asCut(right)!), right.file) as { width: number; height: number; data: Uint8Array };
     expect([b.width, b.height]).toEqual([a.width, a.height]);
     expect(right.size).toEqual(left.size);
     /** How many px of `q` are not the px of `p` at the mirrored place (`mirror`) or at the same place. */
@@ -611,7 +629,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(weight(b)).toBeLessThan(0);
   });
 
-  it('holds the guide arrow\'s piece to its shape: a square of the kit\'s icon size, pointing up, whole inside, the take\'s share of its box', () => {
+  it('holds the guide arrow\'s piece to its shape: a square as high as its widest draw asks, pointing up, whole inside, the take\'s share of its box', () => {
     const px = (path: string) => decodePng(readFileSync(join(ROOT, SRC, path)), path) as { width: number; height: number; data: Uint8Array };
     const piece = px('pieces/icon.guide_arrow.png');
     const take = px('original/takes/icon_guide_arrow_t1.png');
@@ -621,7 +639,8 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) if (alpha(img, x, y) > 127) { drawn++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
       return { x0, y0, x1, y1, w: x1 - x0 + 1, h: y1 - y0 + 1, drawn };
     };
-    const pauseWide = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows['icon.pause'].size as [number, number])[0];
+    // Cut again from its take at the height of its widest draw (KIT 32: trim/asked.json, `recut`), no longer at the kit's icon size.
+    const pauseWide = recutHigh('icon.guide_arrow');
     expect([piece.width, piece.height]).toEqual([pauseWide, pauseWide]);
     const p = box(piece), t = box(take);
     // It fills the square across and lies in its middle.
@@ -643,13 +662,14 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(alpha(piece, mid, faceY)).toBe(255);
   });
 
-  it('holds the close icon\'s piece to its shape: a square of the kit\'s icon size, the X in its middle with a clear margin, its line the banish\'s', () => {
+  it('holds the close icon\'s piece to its shape: a square as high as its widest draw asks, the X in its middle with a clear margin, its line the banish\'s', () => {
     const px = (path: string) => decodePng(readFileSync(join(ROOT, SRC, path)), path) as { width: number; height: number; data: Uint8Array };
     const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { size: [number, number]; original: string }>;
     const piece = px('pieces/icon.close.png');
     const banish = px(rows['icon.banish']!.original);
     const drawn = (img: { width: number; data: Uint8Array }, x: number, y: number) => img.data[(y * img.width + x) * 4 + 3]! > 127;
-    const side = rows['icon.pause']!.size[0];
+    // Cut again from its take at the height of its widest draw (KIT 32: trim/asked.json, `recut`), no longer at the kit's icon size.
+    const side = recutHigh('icon.close');
     expect([piece.width, piece.height]).toEqual([side, side]);
     let x0 = side, y0 = side, x1 = -1, y1 = -1;
     for (let y = 0; y < side; y++) for (let x = 0; x < side; x++) if (drawn(piece, x, y)) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
