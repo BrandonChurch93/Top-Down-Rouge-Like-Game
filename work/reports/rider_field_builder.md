@@ -2,6 +2,113 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 12:43 PM MT: THE FIELD'S ZOOM, the reading before any build (the lead's order of 12:39 PM MT on Brandon's words of 11:53 AM); nothing built; every line below is STATED (read on ce278665 = main 1fe21cdc + my way out), none measured
+
+Also in this entry, MEASURED: `npm run replay` on trial/t48 98c31bf066807e97d26aa4d96061d89ae910d6db, alone, 11:58:03 AM to
+12:35:10 PM MT, EXIT 0: 10 of 10 stored rides equal at every checkpoint and the end, twice, and at 30, 60, 120
+pictures a second; 50 proof lines pass (mailed 12:36 PM). MY DISK: the first clone's sparse checkout now leaves out
+assets-src but for its JSON files (`!/assets-src/`, `/assets-src/**/*.json` in .git/info/sparse-checkout; tsc 0
+after, MEASURED 12:37 PM); the run clone holds it whole. Free 3.3 GB.
+
+### A. What assumes a zoom of 1 or more in the field
+
+src/sim/rider/index.ts (mine):
+1. camera(), l.301: outside a ring `zoomTo = ZOOM_NONE`, and l.334 starts the ease anew whenever `zoomTo` differs
+   from the one kept. A field value that drifts would start the ease on every tick. THE CURE: the target outside
+   a ring is "the field" (a kind, not a number); the ease's far end is read anew on each tick, its near end kept.
+2. ringFit, l.199 to l.204: `need = max(ZOOM_NONE, ...)` and an unfitted ring's zoom is ZOOM_NONE. With the field
+   never over 1.00, max(field, need) IS need: the sum of pick (3) is today's sum and the table of the windows does
+   not move. Only where the ease starts from, and where the way back ends, change.
+3. init, l.1715 to l.1722: the camera's own zoom and the start's rest place are laid at 1.00 (base.w, base.h); the
+   contract's createState (state.ts l.66) writes ZOOM_NONE. The rider's init already writes the start's centre, so
+   it can write the start's zoom, w and h too: no reader of tick 1 sees a rectangle of 1.00, and the contract's
+   code need not move.
+4. The lead, l.403 to l.411: his speed times camera_lead_s, capped at camera_lead_max_L, in L with no zoom.
+5. The rest place (restOffset) reads the shown w and h: sound at any zoom. The catch-up is a rate a second: sound.
+6. The hold at a wall (heldAtEdge) reads the shown span and the strip times the zoom: sound at any zoom; a
+   narrower rectangle only makes the "wider than the map" middle line rarer. heldFoot has no zoom in it.
+7. The strip: `base.hudTop * zoom` is right under 1 as over it (the HUD keeps its device pixels).
+8. Reduce motion (`still`): steps the zoom at a ring; it knows nothing of a drift.
+9. My nine camera test files and the field's readers (field/index.ts inView, placeProp; solids.ts solidsWindow)
+   read the shown rectangle: the code is sound, the tests' expected rectangles are laid at 1.00 in the field.
+
+The other modules (not mine; by reading):
+- The hash (contract/hash.ts l.104): ZOOM_NONE is hashed as absent, anything else whole. It needs no change; the
+  sentence of types.ts l.1665 ("zoom is 1 outside a ring fight") does. Every ride's hash moves from tick 1.
+- The director (index.ts l.176, l.361 to l.395, l.507, l.516; sweep.ts; file.ts) and the enemies (index.ts l.142,
+  l.165, l.1492; elites/play.ts l.1116): each reads the shown rectangle and the strip times the zoom. No code
+  assumes 1 or more. WHAT MOVES IS THE GAME: at 0.75 a body is born a quarter nearer and is taken away a quarter
+  nearer, so the first minutes come at him in three quarters of the time.
+- The weapons: shapes.ts l.17 reads the window at 1.00 for the radial cap (CAMERA.md rule 1's one exception), so
+  a weapon at full reach strikes past the screen's edge at 0.75; frame.ts l.308 aims only at foes in the shown
+  rectangle; knight_lance.ts l.86 reads the shown edge.
+- The scene: model.ts l.662 takes any change of the rules' zoom over 1e-9 (standin-style.ts l.156) after a tick it
+  stood for a cut, under Reduce motion. The pack is 98.53 px a L and the windows show up to 131 at 0.75.
+- Tests of other owners that name ZOOM_NONE or a zoom of 1 in the field (22 files by `rg`): tests/sim/contract/
+  (state, hud-tray, hud-row, hud-over), tests/sim/integration/ (ring-shown, settle-camera, ring.ts, run-wide,
+  run-wide-block, ring-frame), tests/sim/loop/gate, tests/sim/director/stampede-ring, tests/sim/weapons/
+  iron_bulwark, tests/ui/ (withdraw-cue, hud-top), tests/sim/boss/lords/ (ipad-lord-camera, lord-ride-by-play),
+  tests/scenes/level/ (model, coming, view, going), tests/world/floors/dev/.
+
+### B. The picks I would change, and why
+
+- (3), the ease: as written it stands, with the cure of A1. With boss_camera_fit off, or a ring that does not fit
+  a tall window, the ring's zoom is 1.00 (today's ZOOM_NONE), never the field value.
+- (4), the lead: multiply the lead and its cap by the FIELD value, not by the tick's zoom. By the tick's zoom a
+  ring over the cap (the sideways phone, a lord on the iPad, at 1.25) would get a lead a quarter longer than
+  today's on its blended axis and every ring picture of today would move; by the field value no ring fight moves.
+- (6), the settings, and the order of the landing: TWO STEPS. Step 1: the rule, with field_zoom_start read by
+  name and the rule keeping NO key in the state while the field value is 1.00 from the start. With the start at
+  1.00 the state is today's to the bit, the ten stored rides replay equal and a whole run is green: the rule is
+  proved to move nothing else. Step 2: the start goes to 0.75 in the data alone, in the round that makes the
+  rides anew, and what reds there is only an expected number laid at 1.00 in a test of its owner. My own tests
+  wrap the data's number (the pattern of tests/sim/rider/knight-room.ts) and hold both values in both steps.
+- (7), Reduce motion: the rules drift the same with the option on (0.0042 a second is under any swoop the option
+  names; a step would be the only jump in the field). The scene's cut detector then takes for a cut only a
+  change of more than the field's rate in one tick. The scene builder's file, one number.
+- Named, not changed: (3)'s way back comes IN by up to a third after a fight met before the clock's floor is
+  full (today it comes in from the fight's zoom to 1.00); the other sound choice (a fight lifts the field value
+  to 1.00) costs the close view after the first fight. I build the way back to the field value.
+- Named, not mine: the radial cap past the screen's edge at 0.75 (the weapons' builder's to say).
+
+### C. The tests I would write (tests/sim/rider/field-zoom*.test.ts; red first; one clause, one test)
+
+1. The start, on the four windows: at tick 0 and after the first step the zoom is field_zoom_start, w and h the
+   base's times it, the knight at his rest place.
+2. The clock's floor: the zoom at the hold's end, between, at field_zoom_full_share of the level's length and
+   after, on the wave clock, with no crowd; each expected value worked from the settings by the smooth step.
+3. A boss's fight holds the floor (the wave clock stands).
+4. The crowd: at or under the low count the start value; at or over the high count 1.00, reached in no less than
+   (1 - start) / rate seconds; a body outside the base rectangle is not counted; the same bodies at two zooms
+   give the same count.
+5. It never falls and never passes 1.00 in the field: the crowd taken away, the value stands; every tick of a
+   real ride.
+6. The rate: no tick of a real ride moves it more than the rate times the step.
+7. A ring from a field value: the ease ends at min(need, cap), the table of the windows as today; no tick jumps;
+   the way back ends on the field value to the bit; the upright phone goes to 1.00 and back.
+8. The lead's share of the window is the same at the start value and at 1.00.
+9. A wall at the start value: the wall's inner face stands the overscan inside the edge.
+10. Reduce motion: the drift is the same; the ring's steps as today.
+11. OFF IS TODAY: with the start wrapped to 1.00 a stored ride plays equal at every checkpoint.
+12. My nine camera files: each expected rectangle laid at 1.00 in the field is worked from the field value.
+
+### D. The seams I need
+
+- The lead and the pipeline: the six names in src/data (addendum 031). Until they stand I read them guarded on
+  my side and the rule is off.
+- The contract: the sentence of types.ts l.1665 and hash.ts rule 6; no code, no option.
+- The enemies and the director: no code. Their tests that lay a field ride at a zoom of 1: their owners'.
+- The weapons: the radial cap and the lance's edge at 0.75, theirs to say.
+- The scene: the cut detector's threshold; the sheets: the pack's density test and the look at 131 px a L.
+- The riders and the capture: every stored ride, the table of sixty and the pairs anew, once, at step 2.
+
+### E. The estimate
+
+Step 1 (the rule, off in the data, my tests both ways): 3 hours of build from the main of T48 with the names in
+src/data, then a whole run alone of 65 minutes: a hand-in about 4.5 hours after both stand. Step 2 is the data's
+and each owner's; my part of it (my nine camera files) rides in step 1. In ONE step instead the build is the
+same 3 hours, but my whole run is red in every stored ride's test and in the 22 files of A, named each.
+
 ## Dec 5, 2026, 11:10 AM MT: B HEAVY 1, the hand-in: the whole run on ce278665 with T47's main in it (for T49, with the enemies' 7d691d11, by the lead's ruling of 10:19 AM MT); this commit is report-only over the measured sha
 
 MEASURED sha: agent/rider-field-heavy ce2786651969020b1c0957ee3ab117d943f6e83b = d721105e + the merge of main
