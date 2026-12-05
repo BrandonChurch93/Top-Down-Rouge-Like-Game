@@ -171,7 +171,12 @@ describe('the flock\'s role place on the real loop of the director and the enemi
     // From the step the flock formed in (the events of a step run before its waves) no body of the slot was born.
     expect(arrivalsOf(formed)).toBe(0);
     // l.645: the bodies of the slot that lived when the flock came were not taken off the field by it.
-    for (const id of before) expect(mine(bed.state).some((e) => e.id === id)).toBe(true);
+    // A body that went by a card of its own is no body the flock took: the slot's body here is the land's
+    // Sapper, whose fuse is its script ("living bodies keep their scripts"), and where it comes to the rider
+    // while the flock lives it goes off. Such a one is known by its own tell, come to its strike.
+    const now = bed.state.clock.tick;
+    const wentByItsCard = (id: number): boolean => bed.events.some((ev) => ev.type === 'attackBeat' && ev.id === id && ev.beat === 'tell' && ev.liveAt !== undefined && ev.liveAt <= now);
+    for (const id of before) expect(mine(bed.state).some((e) => e.id === id) || wentByItsCard(id)).toBe(true);
     // The event ended: the slot returns within the minute.
     bed.state.clock.wave = bed.sim.ctx.ticks(m.minute * S_PER_MIN);
     const after = bed.events.length;
