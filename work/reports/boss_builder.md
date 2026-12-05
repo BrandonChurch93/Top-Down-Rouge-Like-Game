@@ -1,24 +1,34 @@
 # J, the bosses (boss_builder): reports, newest on top
 
-## J 53, NOT HANDED IN: the two counts of the lead's order of 8:31 PM MT (O747, O702), one sender of mine (B429, a PICK), and a BLOCKER on a file that is not mine (Dec 4, 2026, 8:57 PM MT)
+## J 53, NOT HANDED IN YET (the whole run waits on the named main): the two counts of the lead's order of 8:31 PM MT (O747, O702), one sender of mine (B429, a PICK) through one call of beats.ts, the sound's owed list lowered by its tool on the lead's leave (Dec 4, 2026, 9:12 PM MT)
 
-agent/boss-39. THE HEAD OF THE CODE IS 3b1b1974bc55e43719ea1f8d29dd4f2c4e9d2e19; this report alone lies above
+agent/boss-39. THE HEAD OF THE CODE IS 71188d90f0669486f7e2b17cd1603b840380db39; this report alone lies above
 it. Built on the cut af162fd8 (through ed2e5990, J 52). NO WHOLE RUN YET: the lead's order is "one sha over
-the landed main of t43 once I name it", and it is not named. THIS HEAD HOLDS ONE RED THAT I DO NOT MEND ON MY
-SIDE: tests/sound/owed.test.ts (the BLOCKER below). src/data/MANIFEST.json not moved (MEASURED: `git diff
---quiet af162fd8 3b1b1974 -- src/data/MANIFEST.json`, exit 0). One file of src/ moved by me: src/sim/boss/index.ts,
-one line of code and its comment: an event more is sent (`bossBeat`), no state of the rules moves.
+the landed main of t43 once I name it", and it is not named. src/data/MANIFEST.json not moved (MEASURED: `git
+diff --quiet af162fd8 HEAD -- src/data/MANIFEST.json`, exit 0). Files outside tests/sim/boss moved against the
+cut (MEASURED: `git diff --name-status af162fd8 HEAD -- src tests/sound`): src/sim/boss/beats.ts (one call
+more, `sayChain`), src/sim/boss/index.ts (one line of code and its comment: an event more is sent,
+`bossBeat`; no state of the rules moves), tests/sound/owed.json (below).
 
-BLOCKER. With the sender of B429 the sound's owed list is three lines behind, and its own test says so:
-"LA1 Siege-Breaker Ogre", "LA1 Giant Gargoyle Hound" and "LA6 Giant Iron Juggernaut", each "B429 ... is asked
-for now. Remove it from tests/sound/owed.json". MEASURED on 3b1b1974, alone, 8:54 to 8:56 PM (/tmp/g72.log):
-`npx vitest run tests/sound tests/sim/integration/contract3-events.test.ts tests/sim/contract/contract3.test.ts`:
-16 files, 15 passed, 1 failed; 159 tests passed, 1 failed. tests/sound/owed.json is the sound's file and not
-mine. I ran the sound's own tool on my tree (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`: it
-took out those three lines and nothing else, and the test then ran 4 passed), and my commit that held the
-file was stopped as a write outside my folders. I put the file back as the cut has it; it is in no commit of
-mine. ASKED OF THE LEAD: who lowers it. MY PICK: I do, by the sound's tool alone, in the same sha, on the
-lead's word; else the sound's builder on this branch's head. Until then no sha of this rev is handed.
+THE BLOCKER OF 8:57 PM IS LIFTED BY THE LEAD'S RULINGS OF 8:58 PM MT:
+(a) tests/sound/owed.json, LOWERED BY ME ON THE LEAD'S LEAVE ("you have my leave for this one write outside
+    your folders"), in 71188d90, by the sound's own tool alone (`SOUND_OWED_WRITE=1 npx vitest run
+    tests/sound/owed.test.ts`). MEASURED, the file's diff (`git diff --numstat`: 0 added, 9 removed): the
+    three entries "LA1 Siege-Breaker Ogre", "LA1 Giant Gargoyle Hound" and "LA6 Giant Iron Juggernaut", each
+    its one line "B429 bossBeat <body>|B429", gone; nothing added, nothing else moved; the same diff the tool
+    gave at 8:47 PM (`diff` against /tmp/j53_owed_fall.diff: none). The Ember Wyrm's B429 stays in the file
+    (l.68). The rev that built the sender (3b1b1974) is one commit below and is red alone by those three
+    lines: it was pushed before the ruling and is not rewritten; 71188d90 is green.
+(b) The 46 lines of a role are J2's (ordered of J2 by the lead); the 4 of a giant wait.
+(c) BUILT: `sayChain(ctx, body)`, exported by src/sim/boss/beats.ts (l.164), names B429 at its one place; the
+    frame calls it (index.ts l.2796); J2's skylord-la6.ts is to call it for the Ember Wyrm. J2 told the
+    call's name at 9:05 PM. RED FIRST 1477926a (beats.test.ts: 2 failed, 26 passed: "expected 'undefined' to
+    be 'function'", and "index.ts types B429, keyed to Ember Wyrm too, a Skylord's"). The reading of
+    beats.test.ts now reads beats.ts too: a word typed in a call beats.ts exports is typed there, the files
+    that call it are the ones that say it, a moment is still typed at one place, and a file that types a
+    moment keyed to a body of another file's is red. MUTANTS, 12 of 12 red (/tmp/mut57.py, /tmp/mut57.log;
+    both files put back): the seven of mut56 on the frame's line; the frame types the word again; the call
+    says nothing; names another moment; says it for every body; says it twice.
 
 What it holds, a thing a line:
 
@@ -78,8 +88,8 @@ What it holds, a thing a line:
   data keys it to and no other. THIS TAKES BACK MY WORD OF J 40 that B429 is "the scene's step": the sound
   hears the rules' events, a run's start and the app's (src/sound/triggers.ts) and nothing of the scene's, so
   a cue keyed to bossBeat sounds only if the boss sends it.
-  The Ember Wyrm's B429 is NOT sent: it is a Skylord, its kit is played by J2's file, and a moment may be
-  named at one place of the folder (beats.test.ts), so J2's file cannot name it beside mine. NOT DONE.
+  The Ember Wyrm's B429 is NOT sent: it is a Skylord, its kit is played by J2's file, which calls
+  `sayChain` of beats.ts for it (ruling (c) above; 71188d90). NOT DONE, J2's.
   MUTANTS, 7 of 7 red (/tmp/mut56.py; index.ts put back): the line out; charges only; no Twin Charge; lunges
   only; every strike; twice a run; no Ram or Wall Breaker.
 - LAND 1'S OTHER 8 AND EVERY BODY'S 6: NOT BUILT, not mine by rule 4. Each happens inside a role's kit or
@@ -88,30 +98,31 @@ What it holds, a thing a line:
   skylord-la1.ts: Stone on Stone's crash, the block's fall, the rest after the Block Drop), B045 (the Dread
   Gargoyle's wing loop, the whole fight), B051 and B052 (warlord-la1.ts, Strike the Standard).
 
-MEASURED on 3b1b1974, alone, 8:49 to 8:54 PM (/tmp/g71.log): `npx vitest run tests/sim/boss`: 211 files, 211
-passed; 3,831 tests passed, 0 failed, 1 expected fail, 10 skipped, 10 todo; 270.44 s. `npx tsc --noEmit` exit 0.
+MEASURED on 71188d90, alone, niced, 9:05 to 9:12 PM (/tmp/g73.log): `npx vitest run tests/sim/boss`: 211 files,
+211 passed; 3,832 tests passed, 0 failed, 1 expected fail, 10 skipped, 10 todo; 273.63 s. `npx vitest run
+tests/sound`: 14 files, 14 passed; 118 tests passed, 0 failed; 116.09 s; it prints "56 lines in 46 cues of 28
+of 72 middle bosses and 6 keyed to every body are asked for by nothing ... By trigger: bossBeat 53,
+attackBeat 3". tests/sim/integration/contract3-events.test.ts and tests/sim/contract/contract3.test.ts: 2
+files, 42 passed. `npx tsc --noEmit` exit 0.
+(Before the lowering, on 3b1b1974, 8:49 to 8:56 PM, /tmp/g71.log and /tmp/g72.log: the boss folder 3,831
+passed; the sound's folder and the two contract files 16 files, 1 failed, owed.test.ts by the three lines.)
 NOT MEASURED: `npm test` whole, `npm run build` (the whole run waits on the named main).
 `node tools/picks.mjs --check`: exit 1, "1953 picks in 406 files" (it was 1,952 on J 52: my one new PICK;
 work/PICKS.md is not mine to write).
 
-PICKS (1 new): src/sim/boss/index.ts l.2789: the cue B429's words, "the body coils, steps or flies"
+PICKS (1 new): src/sim/boss/index.ts l.2790: the cue B429's words, "the body coils, steps or flies"
 (game-plan/sound/cues.tsv l.741), name three things a body does and no tick. Of the three the kit's rules
 hold a tick of this frame for one, "flies": the run of a strike ("a charging run with the club levelled and
 chains flying back", boss-cards/LA1-borderland-keep.md l.31). A step and a coil are poses of the picture
 (l.22, "the chains (sway with each step)"). To undo: take the line out, or say it at a tell's first tick too.
 
-NOT DONE: the whole run and the hand-in (the main is not named; the BLOCKER); the Ember Wyrm's B429; land 1's
-other 8 lines and every body's 6 (J2's files); `it.fails` of escape-gems-ride.test.ts stays until the
-field's mend lands; O1062's new row waits for the Quake as a holed shape; the flag's lattice only on the
-lead's word.
+NOT DONE: the whole run and the hand-in (the main is not named); the Ember Wyrm's B429 (J2's call of
+`sayChain`); the 46 lines of a role (J2's, ordered by the lead) and the 4 of a giant that wait (B247, B613,
+B347, B611); `it.fails` of escape-gems-ride.test.ts stays until the field's mend lands; O1062's new row waits
+for the Quake as a holed shape; the flag's lattice only on the lead's word. O747's open line: that a
+signature's play is whole is not said by the count (LA4.2 Gold-Thief, LA5.3 Draugr Sled-Robber).
 
-QUESTIONS, each with my pick:
-(a) tests/sound/owed.json, three lines behind: who lowers it. MY PICK: I, by the sound's tool alone, in this
-    rev's sha, on the lead's word.
-(b) Land 1's other 8 lines and every body's 6: whose. MY PICK: J2's, in its own files, where each tick is.
-(c) The Ember Wyrm's B429, and so the rule "a moment is named at one place": MY PICK: a role's file says a
-    family's cue through one call that beats.ts exports and the frame's line uses too, so the cue stays
-    named once; I build that call on the lead's word, J2 calls it.
+QUESTIONS: none open; (a), (b), (c) of 8:57 PM ruled by the lead at 8:58 PM MT, as above.
 
 ## J 52: three measures in my test files alone: the pin of the rulings on a gate left shut, made again on the hunt's places and worded as measured; O1153 (the way-out check for a fight whose body is gone); O1061's rest (a Runner's gems on a level's real field in a played escape); ONE FINDING, the field's (Dec 4, 2026, 8:30 PM MT)
 
