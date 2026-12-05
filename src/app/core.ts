@@ -42,6 +42,7 @@ import type { Bindings } from '../ui/binders/remap_keys';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
+import type { ReviewDoor } from './review-door';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
 import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
@@ -85,6 +86,11 @@ export interface CoreOptions {
    * absent in a build with `packs` off.
    */
   packs?: Pick<PackPages, 'runStarts' | 'runEnds'> | null;
+  /**
+   * The review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026, 12:07 AM MT; row
+   * O1357): its rows lie over the road's own. Absent in the plain build, and then the road is the road.
+   */
+  review?: ReviewDoor | null;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
@@ -267,6 +273,8 @@ export interface Core {
   halt(): void;
   /** True from `halt` on. */
   halted(): boolean;
+  /** The review door the core was made with (src/app/review-door.ts); null in the plain build. */
+  readonly review: ReviewDoor | null;
   /**
    * Called where the plate's one action is taken. The page launches anew there (src/app/game.ts): "that Title is
    * a fresh launch's: nothing of the thrown page's state is carried into it". The core opens no screen itself.
@@ -322,6 +330,9 @@ const TEXT_SIZE = 'text_size_pct', FLASHING = 'flashing';
 export function createCore(options: CoreOptions): Core {
   const data = buildData();
   const saves = options.saves ?? null;
+  const review = options.review ?? null;
+  /** The road the screens are walked by: the road's own rows, and over them the review door's where one is given. */
+  const roads: Readonly<Record<string, RoadScreen>> = review === null ? ROADS : { ...ROADS, ...review.roads };
   const savedSettings = saves !== null ? savedStore(saves) : null;
   const store: Store = savedSettings ?? createStore();
   const sounds = new SoundSession();
@@ -539,7 +550,7 @@ export function createCore(options: CoreOptions): Core {
   function titleMoment(): string {
     const plain = returning() ? 'returning_main' : 'first_ride';
     if (troubleNow() === undefined) return plain;
-    const road = ROADS.title!, here = where('title');
+    const road = roads.title!, here = where('title');
     const under = road.moment(seen('title', road, undefined), here);
     return under !== null && here.moments.includes(under) ? under : plain;
   }
@@ -550,7 +561,7 @@ export function createCore(options: CoreOptions): Core {
   function sync(): void {
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
     if (carried(menuView) === troubleNow()) return;
-    const road = ROADS[menu.id]!;
+    const road = roads[menu.id]!;
     const view = seen(menu.id, road, menuView);
     if (!stand(menu.id, road, view, menu.moment)) menuView = view;
   }
@@ -719,7 +730,7 @@ export function createCore(options: CoreOptions): Core {
   /** Go to Main with the Title as its way back (game-plan/SCREENS-menus.md l.576). */
   function toMain(): void {
     trail = [stop('title', titleMoment())];
-    const road = ROADS.main_menu!;
+    const road = roads.main_menu!;
     stand('main_menu', road, seen('main_menu', road, undefined), null);
   }
   function leaveRun(): void {
@@ -746,7 +757,7 @@ export function createCore(options: CoreOptions): Core {
    * Refused, with nothing changed, where the screen is not on the road or this family holds no layout of its moment.
    */
   function openTo(id: string, given: unknown, push: boolean, left: unknown): Taken {
-    const road = ROADS[id];
+    const road = roads[id];
     if (road === undefined) return 'none';
     const from: Stop = { at: { ...menu }, view: left };
     if (!stand(id, road, seen(id, road, given), null)) return 'none';
@@ -766,7 +777,7 @@ export function createCore(options: CoreOptions): Core {
    * holds no Loadout.
    */
   function toLoadout(land: string, level: number): boolean {
-    const road = ROADS.loadout;
+    const road = roads.loadout;
     if (road === undefined) return false;
     const here = where('loadout'), moment = road.moment(seen('loadout', road, { level: levelName(land, level) }), here) ?? road.opensOn ?? null;
     if (moment === null || !here.moments.includes(moment)) return false;
@@ -802,7 +813,7 @@ export function createCore(options: CoreOptions): Core {
    * screen showing is. False, with nothing changed, where this family holds no moment of that mount.
    */
   function reveal(runId: string, mount: string, over: boolean): boolean {
-    const road = ROADS.mount_won;
+    const road = roads.mount_won;
     if (road === undefined) return false;
     const from = { menu, menuView, trail };
     if (over) trail = []; else trail = [...trail, { at: { ...menu }, view: menuView }];
@@ -832,7 +843,7 @@ export function createCore(options: CoreOptions): Core {
       aside = false;
       return 'screen';
     }
-    const road = ROADS[to.at.id];
+    const road = roads[to.at.id];
     menu = to.at;
     menuView = undefined;
     if (road !== undefined) {
@@ -1025,7 +1036,7 @@ export function createCore(options: CoreOptions): Core {
       // Upgrades over the results: Back "returns to the exact opener with new wallet shown" (l.174), so the
       // ended run stays under it, as the paused run under its Settings.
       if (control === 'run.result.upgrades') {
-        const road = ROADS.upgrades;
+        const road = roads.upgrades;
         if (road === undefined) return 'none';
         const from = { menu, menuView, trail };
         trail = [];
@@ -1204,7 +1215,7 @@ export function createCore(options: CoreOptions): Core {
       return [undefined, ...GROOVE_ENDS].some((along) => { const step = pressSetting(view, control, along); return step !== null && step.kind === 'deed' && step.deed.type === SET; });
     }
     if (!readsOnly()) return false;
-    const road = ROADS[menu.id];
+    const road = roads[menu.id];
     if (road === undefined) return false;
     const step = road.press(menuView ?? seen(menu.id, road, undefined), control, where(menu.id));
     if (step === null || step.kind !== 'deed') return false;
@@ -1244,7 +1255,7 @@ export function createCore(options: CoreOptions): Core {
       shown(runId, 'mount');
       return toMap(owedOf(runId));
     }
-    const road = ROADS[menu.id];
+    const road = roads[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
     sync();
     const view = menuView ?? seen(menu.id, road, undefined);
@@ -1494,6 +1505,7 @@ export function createCore(options: CoreOptions): Core {
       facing = undefined;
     },
     halted: () => halted,
+    review,
     onRelaunch: null,
     // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
     // The plate of a loop that threw in a ride stands in the place of every screen, until the page launches anew.
