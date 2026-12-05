@@ -22,6 +22,8 @@
 //   2. the standing pictures the page would paint TWICE (src/app/game.ts `draw`: the kit's count read, what was
 //      asked awaited, and the screen painted again where the count moved): none;
 //   3. the pictures asked of the network in a picture where the ride GOES: none.
+//   4. the loader's own count of late asks (src/ui/paint.ts `Kit.late`, the lead's ruling of 6:32 PM MT), read
+//      where the ride ends: none. Defeat and Victory are not painted here, so the count is the ride's alone.
 // What was counted is printed with its places, and the single pictures the ride showed are printed by name:
 // the narrowest true list is the app's to give, and this is what one ride of it wants.
 //
@@ -100,6 +102,8 @@ describe('the pictures a stored ride fetches after it was told (the played check
     paintedTwice: string[];
     /** The single pictures the ride's screens showed before its end, each once. */
     shown: Set<string>;
+    /** The loader's own count of late asks where the ride ended; null on a loader that counts none. */
+    late: readonly string[] | null;
   }
   const played = new Map<string, Promise<Counted>>();
   /** A ride played once a window, whatever the number of lines that read it. */
@@ -135,11 +139,14 @@ describe('the pictures a stored ride fetches after it was told (the played check
     core.queueInputs(stored.inputs);
     await telling;
     const toldAsked = fetched.slice(atBoot);
-    const out: Counted = { steps: stored.steps, pictures: 0, fileData: stored.dataHash, coreData: core.replay()?.dataHash ?? null, stood: 0, went: 0, over: 0, openings: 0, toldSingles: toldAsked.filter(single).length, toldAll: toldAsked.length, fetchedStanding: [], fetchedGoing: [], paintedTwice: [], shown: new Set() };
+    const out: Counted = { steps: stored.steps, pictures: 0, fileData: stored.dataHash, coreData: core.replay()?.dataHash ?? null, stood: 0, went: 0, over: 0, openings: 0, toldSingles: toldAsked.filter(single).length, toldAll: toldAsked.length, fetchedStanding: [], fetchedGoing: [], paintedTwice: [], shown: new Set(), late: null };
     let open = false;
     for (let step = 0; step < stored.steps && core.state() !== null; step++) {
       if (!core.step()) break;
       const run = core.state()?.run ?? null;
+      out.pictures += 1;
+      // The ride is over: its Defeat or its Victory is of another telling, and is neither painted nor counted here.
+      if (run === null || run.end !== null) { out.over += 1; open = false; continue; }
       const from = fetched.length;
       // The page's own drawing (src/app/game.ts `draw`): the kit's count read, the screen painted, what it asked awaited.
       const stamped = kit.stamp();
@@ -148,8 +155,6 @@ describe('the pictures a stored ride fetches after it was told (the played check
       await kit.asked?.();
       const twice = kit.stamp() !== stamped;
       const place = `${core.screen().id}/${core.screen().moment}, step ${step}`;
-      out.pictures += 1;
-      if (run === null || run.end !== null) { out.over += 1; open = false; continue; }
       for (const item of screen.items) if (item.kind !== 'text' && item.art !== undefined) out.shown.add(item.art.address);
       const stands = run.overlay !== null;
       if (stands && !open) out.openings += 1;
@@ -158,6 +163,7 @@ describe('the pictures a stored ride fetches after it was told (the played check
       for (const address of fetched.slice(from)) (stands ? out.fetchedStanding : out.fetchedGoing).push(`${address} at ${place}`);
       if (stands && twice) out.paintedTwice.push(place);
     }
+    out.late = kit.late === undefined ? null : [...kit.late()];
     painter.destroy();
     return out;
   };
@@ -168,7 +174,7 @@ describe('the pictures a stored ride fetches after it was told (the played check
         it('is of this tree\'s data and is played whole', async () => {
           const c = await ridden(file, window);
           const few = (list: readonly string[]): string => (list.length === 0 ? 'none' : `${list.length} (${list.join('; ')})`);
-          console.log(`ride-list: ${file}, ${window}${CONTROL ? ' (THE CONTROL: the list told by the test, every item\'s picture)' : ''}: data ${c.fileData}, ${c.pictures} pictures of the file's ${c.steps} steps; the telling asked the network for ${c.toldAll} pictures, ${c.toldSingles} of them single; the ride stood in ${c.stood} pictures (${c.openings} openings), went in ${c.went}, was over in ${c.over}; fetched while it stood: ${few(c.fetchedStanding)}; standing pictures painted twice: ${few(c.paintedTwice)}; fetched while it went: ${few(c.fetchedGoing)}; the single pictures its screens showed before its end: ${few([...c.shown].sort())}`);
+          console.log(`ride-list: ${file}, ${window}${CONTROL ? ' (THE CONTROL: the list told by the test, every item\'s picture)' : ''}: data ${c.fileData}, ${c.pictures} pictures of the file's ${c.steps} steps; the telling asked the network for ${c.toldAll} pictures, ${c.toldSingles} of them single; the ride stood in ${c.stood} pictures (${c.openings} openings), went in ${c.went}, was over in ${c.over}; fetched while it stood: ${few(c.fetchedStanding)}; standing pictures painted twice: ${few(c.paintedTwice)}; fetched while it went: ${few(c.fetchedGoing)}; the loader's count of late asks: ${c.late === null ? 'not counted by this loader' : few(c.late)}; the single pictures its screens showed before its end: ${few([...c.shown].sort())}`);
           expect(c.fileData).toBe(c.coreData);
           expect(c.pictures).toBe(c.steps);
           expect(c.openings).toBeGreaterThan(0);
@@ -182,6 +188,9 @@ describe('the pictures a stored ride fetches after it was told (the played check
         }, RIDES_LOOP_MS);
         it('fetches no picture while it goes', async () => {
           expect((await ridden(file, window)).fetchedGoing).toEqual([]);
+        }, RIDES_LOOP_MS);
+        it('the loader counted no late ask', async () => {
+          expect((await ridden(file, window)).late).toEqual([]);
         }, RIDES_LOOP_MS);
       });
     }
