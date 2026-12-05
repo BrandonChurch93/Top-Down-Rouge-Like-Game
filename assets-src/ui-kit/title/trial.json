@@ -1,0 +1,69 @@
+{
+ "note": "The Title's painting, four cuts, WORKING PICTURES, NOT APPROVED, bound in NO row of the game: rows for the kit's trial of the painter alone (tests/world/kit/stills.mjs --trial). Written by title/make.py.",
+ "parts": {
+  "art.title.wide": {
+   "file": "trial/art.title.wide.webp",
+   "size": [
+    1920,
+    1080
+   ],
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 1080
+   },
+   "kind": "piece",
+   "status": "not approved",
+   "from": "assets-src/ui-kit/title/art.title.wide.webp"
+  },
+  "art.title.ipad": {
+   "file": "trial/art.title.ipad.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 2048,
+    "h": 1536
+   },
+   "kind": "piece",
+   "status": "not approved",
+   "from": "assets-src/ui-kit/title/art.title.ipad.webp"
+  },
+  "art.title.upright": {
+   "file": "trial/art.title.upright.webp",
+   "size": [
+    945,
+    2048
+   ],
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 945,
+    "h": 2048
+   },
+   "kind": "piece",
+   "status": "not approved",
+   "from": "assets-src/ui-kit/title/art.title.upright.webp"
+  },
+  "art.title.sideways": {
+   "file": "trial/art.title.sideways.webp",
+   "size": [
+    2048,
+    945
+   ],
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 2048,
+    "h": 945
+   },
+   "kind": "piece",
+   "status": "not approved",
+   "from": "assets-src/ui-kit/title/art.title.sideways.webp"
+  }
+ }
+}
