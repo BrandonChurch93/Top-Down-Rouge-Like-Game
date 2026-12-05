@@ -18,7 +18,7 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 const CAPS: readonly CapName[] = ['cap_phone', 'cap_ipad', 'cap_computer'];
 /** The window's width over its height: the test's own, a wide window and an upright one. */
 const ASPECTS = [16 / 9, 9 / 16];
-const every = (more: Partial<Asked> = {}): Asked => ({ land: 'LA1', pack: 'free', marks: 'live', lay: 'every' as Asked['lay'], cap: 'cap_phone', ...more });
+const every = (more: Partial<Asked> = {}): Asked => ({ land: 'LA1', pack: 'free', marks: 'live', lay: 'every', cap: 'cap_phone', ...more });
 
 describe('the dev page\'s heaviest load of lines: the cap of bodies and a mark of every one', () => {
   for (const cap of CAPS) {

@@ -58,9 +58,12 @@ export interface Asked {
    * outer line and a body on each long side of the strip (addendum 029 rule 7's sheet: pack-places.ts),
    * or the Dawn Archon's slabs of the Marble Sentence and no body: two boards of four, the gate-aligned
    * and the diagonal, as the rules lay them (dev/slabs.ts; the mapper's row O1313). Asked `live`, they
-   * stand at the strike's first tick: the first pair live, the second still told (ENEMIES-lords.md l.700).
+   * stand at the strike's first tick: the first pair live, the second still told (ENEMIES-lords.md l.700),
+   * or the densest pack at the cap with a mark of EVERY body, the land's smallest, each at its maker's
+   * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
+   * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every';
   cap?: CapName;
 }
 
@@ -114,6 +117,20 @@ export function packState(asked: Asked, aspect: number): PackState {
         if (near) cone.ownerId = near.id;
       }
     }
+  } else if (asked.lay === 'every') {
+    // The cap of bodies where the densest pack stands, and of each body one mark: the land's smallest (the
+    // Raking Pair's cone, a Graze as above), laid about its maker's own place as the dense cone is laid
+    // about the pack's middle, and its maker's by the rules' word (Hazard.ownerId). With no body asked the
+    // same marks are laid and nobody made them.
+    const c = at[0]!;
+    if (!asked.cap) throw new Error('The heaviest load of lines is asked with the name of its cap (cap_phone, cap_ipad or cap_computer)');
+    for (const p of densePlaces(c.x, c.y, settingNumber(asked.cap))) {
+      const maker = asked.pack === 'none' ? null : placeBoar(state, p.x, p.y);
+      if (maker) hold(maker);
+      lay({ kind: 'sector', ...denseCone(p.x, p.y) }, 'Graze', 'every cone');
+      const cone = state.hazards[state.hazards.length - 1];
+      if (maker && cone && asked.marks !== 'none') cone.ownerId = maker.id;
+    }
   } else if (asked.lay === 'bar') {
     const c = at[0]!;
     lay({ kind: 'ring', ...packRing(c.x, c.y) }, 'Heavy', 'pack ring');
@@ -163,5 +180,5 @@ export function packState(asked: Asked, aspect: number): PackState {
       }
     }
   }
-  return { state, tick, at: dense || asked.lay === 'bar' || asked.lay === 'holed' ? at.slice(0, 1) : at };
+  return { state, tick, at: dense || asked.lay === 'bar' || asked.lay === 'holed' || asked.lay === 'every' ? at.slice(0, 1) : at };
 }
