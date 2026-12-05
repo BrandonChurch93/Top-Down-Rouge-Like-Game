@@ -497,8 +497,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
-      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cuedOf(scene as NamesCued), cut));
-      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row));
+      // An elite whose going cue the scene draws has no square of the app's either, while the scene names him (O1662).
+      const cued = cuedOf(scene as NamesCued);
+      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cued, cut));
+      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued));
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
