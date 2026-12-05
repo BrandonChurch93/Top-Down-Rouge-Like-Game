@@ -17,7 +17,7 @@ import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim } from '../view';
 import type { LevelView } from '../view';
 import { install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
-import { MAP_WALL } from '../kinds';
+import { MAP_WALL, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
 import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
 import type { DrawItem } from '../kinds';
@@ -693,6 +693,37 @@ function loadBarriers(row: string): Record<string, number> {
   const sy = (n: number): number => height / 2 + (n - v.y) * px;
   return { roundX: sx(round.x), roundY: sy(round.y), roundPx: round.r * px, longX: sx(long.x), longY: sy(long.y), longHalfPx: (long.hx + long.r) * px, longThickPx: long.r * px, barriers: state.field.barriers.length };
 }
+/**
+ * The demo state with one enemy SHOT in flight laid by hand, as a Skirmisher's bolt is (a live capsule spent
+ * by its first hit, from where it was to where it is: model.ts lists it as a missile), flying level toward
+ * the knight from his right, a little above him. Its lengths are the page's own, in the knight's radii, no
+ * number of the game. Gives its ground point, the place its missile is drawn (the plan's flight height up
+ * the screen: kinds.ts, shotLiftL) and its radius, in px, in the picture laid at the tick's start.
+ */
+function loadShot(row: string): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = settingNumber('rider_body_radius_L');
+  const { x, y } = state.rider.pos;
+  const tick = state.clock.tick;
+  const at = { x: x + r * SHOT_AT.away, y: y - r * SHOT_AT.up, r: r * SHOT_AT.round };
+  const shot = addHazard(state, {
+    ownerId: -1, owner: 'enemies', attack: 'a shot of the dev page', class: 'Hit', phase: 'live',
+    // The page's still is laid at the tick's start (png(0)): the missile is drawn where it was, `at`.
+    shape: { kind: 'capsule', x0: at.x, y0: at.y, x1: at.x - r * SHOT_AT.step, y1: at.y, r: at.r },
+    liveAt: tick, endAt: tick + devMarkTicks(), once: true, raw: 1, own: {},
+  });
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (n: number): number => width / 2 + (n - v.x) * px;
+  const sy = (n: number): number => height / 2 + (n - v.y) * px;
+  return { hazard: shot.id, groundX: sx(at.x), groundY: sy(at.y), drawnY: sy(at.y - shotLiftL()), radiusPx: at.r * px, liftPx: shotLiftL() * px };
+}
+/** Where the page's shot lies and how large it is, in the knight's radii: the page's own. */
+const SHOT_AT = { away: 6, up: 3, round: 0.3, step: 1.5 } as const;
+
 /** Where the page's two barriers lie and how large they are, in the knight's radii: the page's own. */
 const BARRIER_AT = { away: 9, up: 5, round: 2, spine: 3, thick: 0.75 } as const;
 
@@ -1179,6 +1210,7 @@ const sceneDev = {
   },
   loadGround,
   loadBarriers,
+  loadShot,
   enterWorld,
   loadGroundCap,
   /** R88: the dim of the listed looks inside a mark, on (the game's) or off (view.ts, setInMarkDim), and what it did in the last picture. */
