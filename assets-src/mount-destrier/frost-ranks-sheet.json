@@ -1,0 +1,15 @@
+{
+ "head": "THE DESTRIER, THE THREE RANKS OF THE FROST IN THE GAME, THE DARK EDGE ALONE: the cut frames laid by the painter in the build's scene. The rank is said by the proof page: the scene does not tell it yet.",
+ "cols": {
+  "halt0": "halt, no frost",
+  "halt1": "halt, rank 1 (Frost Breath)",
+  "halt2": "halt, rank 2 (Rime Horns)",
+  "halt3": "halt, rank 3 (Winter Crown)",
+  "gallop2": "gallop, rank 2",
+  "gallop3": "gallop, rank 3"
+ },
+ "foot": [
+  "What it is: MY OWN RIDES of replays/la1-1-none-seed-0.json on this tree's rules, the same ride four times in each window: without frost, and with the rider's item made to say frost rank 1, 2 and 3 by the proof page. The stills of a state differ by the frost alone: the script stops if a rank's still equals the still without frost or the still of the rank under it, if the pixels that differ do not grow in count with the rank at the halt, or if one differs further from him than the head reaches. One frame a horse key and rank, laid over the horse and its edge and under the mane; it holds the one edge of horse and frost. Rank 1 is cut from take 2 as before (its ten frames byte for byte as they were); rank 2 from take 5 and rank 3 from take 6 (gpt_image_2_6_flare, each passed the approved head MU6-2 or MU6-3 and the take of the rank under it); takes 3 and 4 are set aside (horns, beard and crown about half the approved's size). The horns and the crown stand apart from the muzzle's frost: the build finds them on the take's own head and sets the piece lifted from the take's figure of the ice alone there. The white line in the stills of the gallop is the outline of the hurt (that still is taken in the safety after the hit); it stays as built.",
+  "What a fresh eye would fault, by the kinds of kit/FAULTS.md: ONE THING READS AS ANOTHER: the icicle beard of ranks 2 and 3 reads as a dark tuft under the chin, not as ice: an icicle is thinner than the ruled dark edge, whose inner half lies over it (the fault of the legs, ruled at 5:04 PM MT: the edge stays). The crown of rank 3 reads as a pale spiked cap over the brow; the two ranks are told apart by its width, not by its form. DOES NOT MATCH THE APPROVED PICTURE: MU6-2's horns are about as tall as the eye is far from the nostril and MU6-3's crown taller still (STATED, by eye on the approved pictures); on the takes they are 0.64 and 0.76 of that distance (MEASURED on the takes' own heads by frostcut.py: 195 of 306.9 px and 238 of 313.4 px), and nothing is enlarged. PARTS PASS THROUGH EACH OTHER: at the halt the tips of the horns and of the crown reach the lower edge of the lance's shaft, which is laid over the horse; taller ice would go under it. The crown lies over the near ear (the frame is laid over the horse). In the tick of a hit the frost is whitened with the horse, as every layer of him."
+ ]
+}
