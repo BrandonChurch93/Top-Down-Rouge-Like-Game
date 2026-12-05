@@ -6,6 +6,136 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T49 hand-in: the two cures (O1631, O1624) with main c2535c66 merged in; the whole run; the edge over a real field (Dec 5, 2026, 2:47 PM MT)
+
+ASKED by the lead's mails of 12:22 PM MT ("0b1325de... is TAKEN FOR T49 on these terms: when T48 has landed you
+merge its main, run the whole npm test alone, and mail the hand-in with the merged sha; one still of the edge over
+a REAL field at a boss warning (the four windows, 100 percent)") and 1:19 PM MT (main = c2535c66).
+
+THE SHA THAT WAS RUN: `bc7402acfce3da586647a9e0a4dc080bfa2b9719`, a merge (never a rebase): parents
+`0b1325de4959fa51d30bc1ef2a64b4a7d9d4c1b7` (the two cures) and main `c2535c667522c30a533a7c697ab913909764f26d`.
+The merge was clean (no conflict, no file edited by hand). The head that is handed in adds this file alone.
+
+MEASURED on bc7402ac, tree clean
+- The whole `npm test`, ALONE on this machine, niced, 1:34 PM to 2:46 PM MT: exit 0. plan-values --check OK;
+  tsc --noEmit clean; vitest 1,375 of 1,375 files passed, 0 failed; 22,364 tests passed, 0 failed, 6 expected
+  fail, 101 skipped, 15 todo (22,486); 4,322.55 s. No file red (the reference file the contract builder's machine
+  lacked is here).
+- `npm run build`: exit 0; dist/ 3,720 files, 133,501,120 bytes; 0 paths not relative, 0 outside addresses.
+  (Main's own build as the lead's mail gives it: 3,720 files, 133,500,944 bytes: STATED.)
+- Before the whole run, on the merged tree: tsc exit 0; the 4 test files the cures touch, 58 passed.
+- `node tests/ui/stills/outline-edge-check.mjs` (the two cures on a real canvas in a browser), run again after
+  the whole run since the merge moved src/ui/paint.ts and src/ui/compose.ts: exit 0; 88 glyphs, 192 bands of 48
+  files in the four windows; 0 failed.
+
+THE EDGE OVER A REAL FIELD (a ride, not the capture door's stand-in field)
+- How: the built game at the capture door, `rideAt` of the first level whose fight shows a bar, stepped a step at
+  a time, a card or the first enabled control pressed at each overlay, until the screen is `boss_warning` by the
+  rules' own clock (not set by hand), then 30 steps more; the stage read as a PNG. The four windows, Text size 100.
+- Reached in all four: `boss_warning/warning_boss`, the level's boss at 10:00 of the ride's clock (SIEGE-BREAKER
+  OGRE).
+- LOOKED AT by me at its own size: over grass the edge is the whole red at the window's border and falls to
+  nothing inward; no hard inner side, no flat band, in the four windows. The sheet (the bottom-left corner
+  600 x 400 and the right side's middle 300 x 400 of each window, 100 percent; 2.56 MB) went with the mail; it is
+  not committed. The stills themselves are 5 to 7 MB each and stay on this machine.
+
+THE BLACK LENS at the upright phone's bottom left in the sheet B-edge-2 (the lead's question)
+- It is no rest plate of a stick. It is the gap between the rounded corners of two stand-in tiles of the layout's
+  own field (`field tile 0 1` and `field tile 0 2` of "the field (stand-in ...)" in
+  src/ui/layouts/boss_warning/warning_giant_upright_phone.json, meeting at y 825.5 units = 2,476 px): the same dark
+  cusp stands at each of the four tile seams on both sides (MEASURED by reading the still's dots).
+- It is drawn only where the capture door opens the screen with no ride under it. In a ride the composer leaves
+  the layout's field out (src/ui/compose.ts, `overScene`), and the ride's still of the upright phone shows clean
+  grass there (LOOKED AT).
+
+PICKS: none new (the two of 0b1325de stand as the lead ruled at 12:22 PM).
+
+NOT DONE
+- The pulse of the edge (O1661, mine by the lead's 12:22 PM and 2:26 PM): next, red first, in a child of this.
+  G lent three lines for the flashing's word to reach a binder (1:36 PM MT).
+- The health figure's last digit on the bar's gold end, upright phone: after the pulse; measure first.
+
+### G2 two cures over T48's sha: the outline's spike (O1631) and the boss warning's flat red edge (O1624) (Dec 5, 2026, 12:19 PM MT)
+
+ASKED by the lead's mail of 11:40 AM MT: "TWO CURES ARE YOURS NOW, both of the first ten minutes, ONE child over
+your T48 sha 318280ba, red first each, no new tree". Rows named by the mapper at 11:44 AM: O1631 (A), O1624 (B).
+ONE commit, child of `318280ba2aeb4a40c60416e2739dadea3846adb9`; main not merged in. G was told in one line at
+11:41 AM before I typed (and again, after the first narrow run, of the two tests named below); no objection came.
+
+HOLDS
+- (A) `src/ui/paint.ts`: `OUTLINE_JOIN` (round), named on the stroke of every outlined word (the one Text style
+  of the painter's `copy()`), where no join was named and the canvas joined with a mitre.
+- (B) `src/ui/compose.ts` `edgeBands`: each band is `{ rect, wash }`, one sweep from the box's side inward, the
+  colour's whole strength falling to nothing over the layout's depth; before it was `{ rect, fill }`, one flat
+  colour at half strength. The painter is not moved for (B): it lays a wash as it always has.
+- `tests/ui/edge.test.ts` (rewritten, 3 tests): a band is one fade; the strength the painter makes of it
+  (`washBytes`) read at four depths falls and ends at nothing; every carried layout with such an edge composed in
+  its own window: 192 fades in 48 files (boss_warning 24, teach_captions 24).
+- `tests/ui/outline-join.test.ts` (new): the 7 treatments with a stroked base (cream, gold, grey, outline,
+  outline_gold, red, white) each drawn with the round join.
+- `tests/ui/stills/outline-edge-check.mjs` + `outline-edge.entry.ts` (new): the same on a real canvas in a
+  browser, in the four windows; `node tests/ui/stills/outline-edge-check.mjs`, exit 1 on a failure; its stills go
+  to out/work/outline-edge/ (git-ignored). Not a part of `npm test`.
+- `tests/ui/fit/edge-band.ts` (new), `tests/ui/moved-ground.test.ts`, `tests/ui/rules.test.ts` (one line each):
+  the first narrow run was RED by the cure in these two (3 tests: they walk every fading ground of the carried
+  files and met the 192 new fades). A band is now known by its file's own fill; the rules' printed count is as
+  on T48's run (9,782 in 2,232 files of 37 screens), and a band off its own box would still be astray.
+
+RED FIRST, MEASURED on 318280ba's src (logs /tmp/red-*.log on my machine)
+- `tests/ui/edge.test.ts`: 2 failed of 3. `tests/ui/outline-join.test.ts`: 1 failed of 1 ("cream: expected
+  'miter' to be 'round'").
+- the canvas check: exit 1, 536 lines failed. The "5" of the clock stood out of its own top by 11 px on wide
+  (1.67 strokes; stroke 6.60 px at 55 px), 19 px on the iPad (1.98; 80 px), 14 px on the upright phone (1.85;
+  63 px), 16 px on the sideways phone (1.85; 72 px); the "5" of the health figure 7 px on wide (1.72). Every
+  edge band read [127,127,127,127] at four depths, greatest step 127 (a flat band, a hard inner edge).
+
+GREEN AFTER, MEASURED on this commit's tree
+- the canvas check: exit 0, "88 glyphs, 192 bands of 48 files in the four windows; 0 failed". Furthest out of
+  any digit: 4 to 5 px (0.52 to 0.61 strokes). Edge at four depths: wide [247,181,115,49], innermost dot 0,
+  greatest step 17 (16 px deep); iPad [250,192,122,64], innermost 5, step 12 (22 px); the phones
+  [252,190,128,65], innermost 3, step 8 (33 px).
+- narrow run `nice -n 15 npx vitest run tests/ui tests/app`, alone: 222 of 222 files, 2,782 passed, 0 failed,
+  2 skipped, 584.39 s (12:07 to 12:17 PM). The run before the three tests were mended: 220 of 222, 3 failed.
+- `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0 (dist 3,685 files, 120,005,821 bytes; 120,005,648 before the cures; removed after).
+- NOT RUN: the whole `npm test` (the order: alone, after T48 lands, on its main).
+
+SHEETS (mailed, not committed; made by a script that PROVES each pair differs and exits where it does not)
+- A-outline-{wide,ipad,phoneUpright,phoneSideways}.png: the clock and the health figure, 100 % before | after,
+  then 400 % nearest before and after. PROOF, dots that differ: wide clock 175 of 17,869, health 338 of 18,873;
+  iPad 300 of 37,665, 582 of 33,936; upright phone 211 of 22,932, 548 of 18,718; sideways phone 269 of 30,441,
+  548 of 28,518.
+- B-edge-1.png, B-edge-2.png: the composed picture | before | after at 100 %, the bottom-left corner and the
+  right side's middle, four windows. PROOF: corner 7,875 (wide), 11,395 (iPad), 16,254 and 16,255 (phones) of
+  72,000; side 3,840, 5,280, 7,783, 7,680 of 72,000.
+- LOOKED AT by me at own size: every B tile; the clock's tiles of the four windows; the health figure's of
+  wide, the iPad (100 %) and the two phones. Seen before: the dark spike from the 5 onto the XP bar (wide, iPad, sideways
+  phone) or above the 5 (upright phone), and a flat red frame with a hard inner side. Seen after: no spike,
+  the outline's corners round; the edge full red at the border and gone at the layout's depth, as the composed
+  picture's. The stills are the capture door's: a dark ground stands under them, not a field.
+- SEEN beside, not of these cures and the same before and after: on the upright phone the last 0 of the health
+  figure "112 / 120" lies on the bar's gold end. Not measured; no row known to me.
+
+THE PULSE TODAY, BY READING (not run)
+- game-plan/SCREENS-run.md l.943: "a soft danger-red edge vignette pulsing at most once per second";
+  game-plan/GAME-PLAN-settings.md l.96 names it under Flashing, and Reduce Motion "Removes bright rim flares and vignette pulses".
+- No code of src/ui, src/app, src/scenes or src/world pulses the boss warning's edge: `src/ui/binders/boss_warning.ts`
+  reads neither Flashing nor Reduce Motion, and `flash_vignette_pulse_max_per_s` is read only by
+  src/scenes/level/kinds.ts (`hitFlashMostPerS`, the hit flashes).
+- So the edge stands STEADY for the warning's whole stay: under Reduce Motion steady; with Flashing off steady
+  and still shown; with Flashing on steady too. The pulse is NOT BUILT. I know of no row for it.
+
+PICKS: 2, each marked in its file.
+- src/ui/paint.ts `OUTLINE_JOIN`: round, not a mitre limit (the order offers both). Cost: an outline's outer
+  corners are round where the composed record's are square. Undo: the one word.
+- src/ui/compose.ts `edgeBands`: each band told as one `wash`; the four bands lie over one another in the
+  corners, as the fill's layers do on a page. Undo: the flat `fill` again.
+
+NOT DONE
+- the whole `npm test` alone, on T48's main, after it lands.
+- the pulse (above). The canvas check asks its bound only of an outline with no shift and no shadow (the clock
+  and the health figure: 88 glyphs); the join of the other six stroked treatments is held by the vitest test.
+- MANIFEST.json, CARRY.json, the layouts and src/app not moved.
+
 ### G2 T48, the ONE sha: run on `d69771620b07b46c3d4b14baf2bd3e00e6c04ba1`, the head adds this file only (Dec 5, 2026, 11:19 AM MT)
 
 ASKED by the lead's mails of 9:29 AM and 9:54 AM MT: "ONE sha on this main: G2 4fe4fdb0 with the reveals cure
