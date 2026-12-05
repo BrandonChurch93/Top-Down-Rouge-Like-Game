@@ -614,6 +614,11 @@ export function stepToward(body: Enemy, to: Vec, stride: number): boolean {
 /** No measure of the game: the rounding two bodies that touch may differ by (as the frame's own EDGE). */
 const EDGE = 1 / (1 << 30);
 
+/** True where two places are one, to the rounding two bodies that touch may differ by. */
+export function samePlace(a: Vec, b: Vec): boolean {
+  return dist(a, b) <= EDGE;
+}
+
 /** No measure of the game: how many times a place is put clear of a solid and back inside the wall (freeSpot). */
 const FREE_TRIES = 8;
 

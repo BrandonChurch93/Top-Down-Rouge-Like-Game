@@ -52,7 +52,7 @@ import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, Stat
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideGoal, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideGoal, rideToward, samePlace, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -194,6 +194,21 @@ function gateStand(ring: Ring, r: number, gate: Vec): Vec {
  */
 export function runnerLeaves(g: Footing, ring: Ring, r: number, gate: Vec, from?: Vec): Vec {
   return rideGoal(g, ring, r, gateStand(ring, r, gate), from ?? rideGoal(g, ring, r, { x: ring.x, y: ring.y }));
+}
+
+/**
+ * Is a gate of a Runner's ring shut to a body of radius `r`: true where the place the Runner passes the
+ * wall at there (`runnerLeaves`, as the ring's lock asks it: of a Runner on the ring's open ground) is not
+ * the gate's own place, its point on the wall drawn in by the body. So a gate is shut where it lies beyond
+ * a wall of the map, where a solid stands on its place, and where a room no way leads into holds its place.
+ * PICK (the lead's ruling of Dec 4, 2026, 10:11 PM MT on ENEMIES-bosses.md l.542 names "beyond a wall of
+ * the map, or a solid stands on its place" and no width of the gap a gate is drawn with; the frame's
+ * stand-in, index.ts ringGates, takes half the gap for the Runner's own body radius): a gate is shut where
+ * the Runner would pass the wall anywhere but on the gate's own place, the same reading as the lock's with
+ * that stand-in. To undo: hand the room the drawn gap leaves the body in here, once the data names the width.
+ */
+export function runnerGateShut(g: Footing, ring: Ring, r: number, gate: Vec): boolean {
+  return !samePlace(runnerLeaves(g, ring, r, gate), gateStand(ring, r, gate));
 }
 
 /**
@@ -922,6 +937,15 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * unbars ... and the Runner rides for it". The gates stand at the top and the bottom of the ring (LR277).
    * PICK (l.550 "No opening while it is running for the gate" names no end of an opening under way when the
    * time runs out): the opening closes at once and it rides.
+   * PICK (l.542 "The gate farthest from the knight unbars, an edge marker points to it, and the Runner rides
+   * for it" names no gate that lies beyond a wall of the map or under a solid; the lead's ruling of Dec 4,
+   * 2026, 10:11 PM MT: "where the gate farthest from the knight lies beyond a wall of the map, or a solid
+   * stands on its place (the Bridges 77), THE OTHER GATE UNBARS, the edge marker points to it and the Runner
+   * rides for it ... a body gone at a wall where no gap is drawn reads as a fault of the game, and that
+   * weighs more than the longest last chance"): where the farthest gate is shut on this tick's ground
+   * (`runnerGateShut`) and the other is not, the other unbars; `ring.gates` says the one that did
+   * (`sayFight`). Where both are shut the farthest unbars, as l.542 has it, and the ride ends on the nearest
+   * free place to it. To undo: the one line that takes `other`.
    */
   function toGate(state: State, ctx: Ctx, fight: BossFight): void {
     const own = runnerOwn(fight);
@@ -930,7 +954,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const rider = state.rider.pos;
     // The top of the screen is where y is least.
     const { top, bottom } = runnerGatePoints(ring);
-    own.gate = dist(bottom, rider) > dist(top, rider) ? bottom : top;
+    const farthest = dist(bottom, rider) > dist(top, rider) ? bottom : top;
+    const other = farthest === bottom ? top : bottom;
+    const footing = footingOf(state);
+    const r = kitFor(state, ctx).bodyR;
+    own.gate = runnerGateShut(footing, ring, r, farthest) && !runnerGateShut(footing, ring, r, other) ? other : farthest;
     if (fight.open) setOpen(state, ctx, fight, false, tick);
     own.attack = '';
     own.phase = 'gate';
