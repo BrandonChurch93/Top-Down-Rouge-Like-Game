@@ -190,6 +190,90 @@ export function lineOfShowing(shown) {
   return `steps ${shown.from} to ${shown.to}, screen ${shown.screen}: its words, ${shown.sends} texture${shown.sends === 1 ? '' : 's'} sent, ${megabytes(shown.bytes)}`;
 }
 
+/** The kinds of a console's line that are faults (the browser's own names of them). */
+const SAID_FAULTS = ['warning', 'error'];
+
+/** How many letters of a console's line are told. */
+export const SAID_LETTERS = 240;
+
+/** A note of the card's driver on its own speed, as the browser words it on the page's console. */
+const DRIVER_NOTE = /GL Driver Message \([^)]*\bPerformance\b/;
+
+/** The words by which a card's name tells a software card (the browser's, Mesa's). */
+const SOFTWARE_CARDS = /swiftshader|llvmpipe|softpipe|software/i;
+
+/** True for a line the card's driver says of its own speed (a real card's driver, the drive waiting for each picture's end): no fault of the page. */
+export function driverNote(row) {
+  return DRIVER_NOTE.test(row.text);
+}
+
+/** True where a card's name, as the browser says it, names a software card. */
+export function softwareCard(name) {
+  return typeof name === 'string' && SOFTWARE_CARDS.test(name);
+}
+
+/** Of what the page's console said, the warnings and the errors but the driver's notes on its speed: each a fault (a console that warns hides the next warning). */
+export function said(rows) {
+  return rows.filter((row) => SAID_FAULTS.includes(row.type) && !driverNote(row));
+}
+
+/**
+ * One line that tells a line of the console: its kind, when it was said (the rider's word), the head it was
+ * said under where it had one (`under`: the library says what it warns of there), the start of its text.
+ */
+export function lineOfSaid(row) {
+  const squeezed = (text) => text.replace(/\s+/g, ' ').trim().slice(0, SAID_LETTERS);
+  return `the console, ${row.type}, ${row.when}: ${row.under ? `${squeezed(row.under)} | ` : ''}${squeezed(row.text)}`;
+}
+
+/** How many pictures before one and how many after it are the pictures around it. */
+export const AROUND = 5;
+
+/** The median of a list of numbers: the middle one, the mean of the two middle ones of an even count; 0 of none. */
+export function middle(list) {
+  if (list.length === 0) return 0;
+  const sorted = list.slice().sort((a, b) => a - b);
+  const half = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1 ? sorted[half] : (sorted[half - 1] + sorted[half]) / 2;
+}
+
+/** The times of the pictures around the one at a place of the list: AROUND before it and AROUND after it, never itself. */
+export function aroundOf(times, at) {
+  return [...times.slice(Math.max(0, at - AROUND), at), ...times.slice(at + 1, at + 1 + AROUND)].map((row) => row.ms);
+}
+
+/**
+ * The driven pictures of a ride by screen, in the order of each screen's first picture: how many, their median,
+ * the longest with its step, and the median of the pictures around the longest (of whatever screen). A time on
+ * a card is told and never judged (the lead's word of Dec 5, 2026, 2:47 AM MT).
+ */
+export function timesByScreen(times) {
+  const rows = new Map();
+  times.forEach((row, at) => {
+    const of = rows.get(row.screen) ?? { screen: row.screen, all: [], longest: null, at: -1 };
+    of.all.push(row.ms);
+    if (of.longest === null || row.ms > of.longest.ms) { of.longest = { ms: row.ms, step: row.step }; of.at = at; }
+    rows.set(row.screen, of);
+  });
+  return [...rows.values()].map((of) => ({ screen: of.screen, pictures: of.all.length, median: middle(of.all), longest: of.longest, around: middle(aroundOf(times, of.at)) }));
+}
+
+/** The picture drawn at a step, with the median of the pictures around it; null where none was drawn at it. */
+export function timeAt(times, step) {
+  const at = times.findIndex((row) => row.step === step);
+  return at < 0 ? null : { ...times[at], around: middle(aroundOf(times, at)) };
+}
+
+/** One line that tells a screen's pictures. */
+export function lineOfTimes(row) {
+  return `the pictures of ${row.screen}: ${row.pictures}, median ${row.median} ms; the longest ${row.longest.ms} ms at step ${row.longest.step}, against ${row.around} ms, the median of the pictures around it`;
+}
+
+/** One line that tells the picture of a step against those around it. */
+export function lineOfTimeAt(row) {
+  return `the picture of step ${row.step} (${row.screen}): ${row.ms} ms, against ${row.around} ms, the median of the pictures around it`;
+}
+
 /** The names in a program's texts, each once, in their order. */
 export function wordsOf(texts) {
   const out = [];

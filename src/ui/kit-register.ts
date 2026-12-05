@@ -6,7 +6,7 @@
 // loads nothing and every part is a stand-in. No Pixi here: this file is plain data and sums.
 import styles from '../data/ui/styles.json';
 import { glyphRuns } from './icon-strokes';
-import type { Rect } from './window-rule';
+import { FAMILIES, type Family, type Rect } from './window-rule';
 
 /** How far in from each edge of the picture a cut lies, in the picture's pixels. */
 export interface Sides { left: number; top: number; right: number; bottom: number }
@@ -72,6 +72,14 @@ export interface KitPart {
    * none stay.
    */
   hold?: string;
+  /**
+   * THE ROW'S WORD OF ITS WINDOW (`WINDOW_KEY`; the lead's ruling of Dec 4, 2026, 11:30 PM MT: "a row of the
+   * kit's register may carry the word of a window's family ... such a row is fetched and decoded in that family
+   * alone; a row without the word is as today"): a family of the window rule (src/ui/window-rule.ts `FAMILIES`),
+   * or a list of them where windows share a painting. A loader told its window's family neither fetches nor
+   * decodes a row of another family (`addressesOf`, `heldIn`). The layout of a family names its own row, as before.
+   */
+  window?: Family | readonly Family[];
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -137,6 +145,15 @@ export interface KitRegister {
   /** The screens that ask the time over a ride (`asksOver`), by their ids: the kit's builder's list, written by its tool (pipeline/art/ui_kit.mjs `asksOver`). */
   over_screens?: readonly string[];
 }
+
+/** The key of a row's word of its window (`KitPart.window`). */
+export const WINDOW_KEY = 'window';
+const isFamily = (v: unknown): v is Family => (FAMILIES as readonly unknown[]).includes(v);
+/** Whether a row's word of its window is one the window rule knows: a family, or a list of families with one at least. */
+const isWindowWord = (v: unknown): v is Family | readonly Family[] => isFamily(v) || (Array.isArray(v) && v.length > 0 && v.every(isFamily));
+/** Whether a row is a window's: every row where no family is told, a row without the word in every family, a row with the word in its own alone. */
+const inWindow = (row: KitPart, family: Family | null | undefined): boolean =>
+  family === null || family === undefined || row.window === undefined || (typeof row.window === 'string' ? row.window === family : row.window.includes(family));
 
 /** The register of a tree with no pack: every part is a stand-in and the words keep the stand-in face. */
 export const NO_KIT: KitRegister = { version: 0, fonts: {}, parts: {} };
@@ -229,8 +246,13 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
   const parts: Record<string, KitPart> = {};
   for (const [name, row] of Object.entries(isObject(raw.parts) ? raw.parts : {})) {
     const fault = faultOf(row);
-    if (fault === null) parts[name] = row as KitPart;
-    else faults.push(`${name} ${fault}`);
+    if (fault !== null) { faults.push(`${name} ${fault}`); continue; }
+    const read = row as Record<string, unknown>;
+    if (read[WINDOW_KEY] === undefined || isWindowWord(read[WINDOW_KEY])) { parts[name] = row as KitPart; continue; }
+    // A word that is no family of the window rule: said, and the row is read as a row without the word (drawn in every window, never bare).
+    faults.push(`${name} carries a word of its window that is no family of the window rule (${FAMILIES.join(', ')})`);
+    const { [WINDOW_KEY]: _word, ...rest } = read;
+    parts[name] = rest as unknown as KitPart;
   }
   for (const [name, row] of Object.entries(parts)) {
     for (const [state, to] of Object.entries(row.states ?? {})) if (parts[to] === undefined) faults.push(`${name} names ${to} for ${state}, which is no part of the register`);
@@ -565,9 +587,13 @@ export function inkMatrix(ink: string): number[] {
   return [0, 0, 0, 0, r!, 0, 0, 0, 0, g!, 0, 0, 0, 0, b!, 0, 0, 0, 1, 0];
 }
 
-/** Every address the register's pictures are loaded from, each once: a part's picture and, where it has one, its well's shape. */
-export function addressesOf(register: KitRegister): string[] {
-  return [...new Set(Object.values(register.parts).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])))].sort();
+/**
+ * Every address the register's pictures are loaded from, each once: a part's picture and, where it has one, its
+ * well's shape. Told a window's `family`, the rows of another family are left out (`KitPart.window`); by address:
+ * a picture that a row of this window reads too is named.
+ */
+export function addressesOf(register: KitRegister, family?: Family | null): string[] {
+  return [...new Set(Object.values(register.parts).filter((row) => inWindow(row, family)).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])))].sort();
 }
 
 /**
@@ -589,11 +615,11 @@ const LET_GO: Record<Hold, readonly string[]> = { run: ['menus', 'over'], over: 
  * time lets go read (`LET_GO`). By address: a picture a row that stays reads too stays (a copy of it, a well's
  * shape).
  */
-export function heldIn(register: KitRegister, word: Hold): string[] {
-  const all = addressesOf(register);
+export function heldIn(register: KitRegister, word: Hold, family?: Family | null): string[] {
+  const all = addressesOf(register, family);
   const goes = LET_GO[word];
   if (goes.length === 0) return all;
-  const stays = new Set(Object.values(register.parts).filter((row) => row.hold === undefined || !goes.includes(row.hold)).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])));
+  const stays = new Set(Object.values(register.parts).filter((row) => inWindow(row, family) && (row.hold === undefined || !goes.includes(row.hold))).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])));
   return all.filter((address) => stays.has(address));
 }
 

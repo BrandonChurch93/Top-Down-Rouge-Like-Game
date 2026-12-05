@@ -500,13 +500,16 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // KIT 12: a mirrored piece is one more; its `take` is the kit's own picture (its own test below).
     // The Defeat art's two cuts are two more; their `take` is the picked picture's byte copy (their own test below).
     // KIT 24: the two chests seen from the front and the divider's arm and star are four more, each from a kept take (ui_kit.offered.test.ts).
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
+    // KIT 31: the Title's four paintings, each from a kept take, and its rider, a cut of the approved picture's byte copy (ui_kit.title.test.ts).
+    const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
+    const PICKED = [...CUT, 'art.title.rider'];
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
       const take = `${SRC}/${b.take}`;
       // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit.
-      expect(b.take, name).toMatch(CUT.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
+      expect(b.take, name).toMatch(PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
       const row = register.parts[name]!;
@@ -523,8 +526,9 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
   it('holds the Defeat art as two cuts of the picture Brandon picked, pixel for pixel, registered not approved, asked by the placeholder\'s name', () => {
     const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece: string; take: string; take_from?: string; status: string }>;
     const asks = asksOf(ROOT);
-    // Every name STOOD_FOR gives is one of the two, and each is asked by Defeat alone: by the placeholder's name or by the part itself.
-    expect([...new Set(Object.values(STOOD_FOR))].sort()).toEqual(CUT);
+    // Every name of the Defeat art STOOD_FOR gives is one of the two, and each is asked by Defeat alone: by the placeholder's name or by the part itself.
+    // (The Title's rows are a list of their own, TITLE_STOOD_FOR: tests/world/kit/ui_kit.title.test.ts.)
+    expect([...new Set(Object.values(STOOD_FOR))].filter((n) => n.startsWith('art.defeat.')).sort()).toEqual(CUT);
     const asking = (name: string) => readdirSync(join(ROOT, LAYOUTS, 'defeat')).filter((f) => {
       const hit = (e: { name?: string; part?: string; children?: unknown[] }): boolean => e.part === name || (e.part === undefined && typeof e.name === 'string' && (STOOD_FOR as Record<string, string>)[e.name] === name) || (e.children ?? []).some((c) => hit(c as never));
       return (JSON.parse(readFileSync(join(ROOT, LAYOUTS, 'defeat', f), 'utf8')).elements as never[]).some((e) => hit(e));

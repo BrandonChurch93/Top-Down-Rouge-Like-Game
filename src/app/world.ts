@@ -30,6 +30,14 @@ export interface WorldDoor {
    * Absent on a door that names none (the door before that word): nothing is sent then, as before.
    */
   sheets?(level: string): readonly Texture[];
+  /**
+   * The level that follows the one BEING PLAYED is fetched ahead (the sheets builder's word of Dec 5, 2026,
+   * 3:57 AM MT: "the door itself names what follows it (the same land's next level; nothing after a land's
+   * last) and asks the net for the sheet files of that level's groups that do not stand: a plain fetch into
+   * the browser's own cache, NOT decoded, no texture made, nothing for the card. It returns nothing, never
+   * throws, never rejects, writes no fault"). Absent on a door that fetches nothing ahead.
+   */
+  ahead?(level: string): void;
 }
 /**
  * The renderer's own call that lays a picture on the card now (PixiJS 8: `renderer.texture.initSource` of the
@@ -162,6 +170,23 @@ export class WorldBoot {
   }
 
   /**
+   * THE LEVEL AFTER THE ONE PLAYED IS FETCHED AHEAD (the lead's order of Dec 5, 2026, 3:51 AM MT, for the
+   * level that loads its own bodies): the door's `ahead` is called ONCE a level that begins, when its land has
+   * answered and its sheets went to the card. Nothing waits for it: the word returns nothing, and what it
+   * fetches is decoded and sent to the card at that next level's own `enter` and `sheets`, not here (NO WAIT
+   * INSIDE A RIDE). Nothing on a door without the word. A word that throws all the same stops nothing.
+   * PICK (the order names the call and the settled word names "ONCE a level"; neither names a level that does
+   * not start): a level a pack of which exists and does not stand (`missing`, R119) asks nothing ahead, since
+   * the press asks its land twice and the level is not played. Easiest to undo: the one `refused` line.
+   */
+  private ahead(level: string): void {
+    if (this.door.ahead === undefined) return;
+    const refused = (this.door.missing?.(level).length ?? 0) > 0;
+    if (refused) return;
+    try { this.door.ahead(level); } catch { /* the level's own `enter` asks for what did not come */ }
+  }
+
+  /**
    * A level begins. The same level again (Retry, Restart) keeps its pictures; another level leaves the one
    * before first. The promise answers when the scene may be shown: true painted, false on stand-ins.
    */
@@ -177,6 +202,7 @@ export class WorldBoot {
       this.entered = true;
       // What stands is sent to the card before this answers (`card`): the shared pack's sheets too where the land's do not stand.
       this.send(level);
+      this.ahead(level);
       return painted;
     });
     this.entered = false;
