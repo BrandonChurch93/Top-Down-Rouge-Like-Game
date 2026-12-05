@@ -1,5 +1,64 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, LAND 5'S THREE GIANTS: THE FIRST LOOKS, ONE TAKE EACH, ON THE APPROVED FROSTPEAK PASS; NO KEY IS CUT (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 7:38 PM MT of Dec 4 (2,466 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 6:52 PM MT: "then land 5's three, first looks on the approved picture of their land, one take each, one sheet to me before any key is cut."
+
+### What stands (ca5f3a0cf659f50a7aea29f9a9e032010d419383, with the sheet and this report laid on it)
+
+- Three new folders, each with `make-prompts.py` (the plan in the card's own words), `prepared.json`, `RECIPE.md`, `passed-in/`, `original/t1_look.png` (the tool's file as it came), `original/prompts.json` and `takes.json`. NO `part.json`, NO `keys/`: nothing of land 5 is in a pack or in the game.
+- `assets-src/body-la5-giant-frost-draugr/` (`enemy_la5_giant_frost_draugr`, Swarmer, parent `EN18-1`; `game-plan/boss-cards/LA5-frostpeak-pass.md` l.170 to 182): the plan names 13 takes and 29 keys.
+- `assets-src/body-la5-giant-snow-stalker/` (`enemy_la5_giant_snow_stalker`, Pack Flanker, parent `EN18-2`; l.184 to 196): 14 takes and 35 keys.
+- `assets-src/body-la5-giant-glacial-ram/` (`enemy_la5_giant_glacial_ram`, Telegraphed Charger, parent `EN19-1`; l.198 to 210): 14 takes and 32 keys.
+- TAKES: ONE of each look, made 7:04 to 7:05 PM MT, each with `model: "gpt_image_2_6_flare"` named in the call, transparent, 1:1 asked, and passed the parent cut off its approved sheet, the approved sheet whole and the Giant Boar Raider cut off approved `EN3`. All three KEPT as working pictures. Take count: Frost Draugr 1 made, 1 kept; Snow Stalker 1, 1; Glacial Ram 1, 1. The tripwire of 12 is far.
+- MEASURED on the tool's files: Frost Draugr 1145x1374, outline 942x1284, sha256 `176344190575cd96c143bbc9ab5670cc39e9a1fc5ff7beb5d21845bc036f3f96`; Snow Stalker 1536x1024, outline 1436x904, sha256 `7f84702ca1f8be05be33e299803f4e1d5b753874c30c28412a197c96f8042235`; Glacial Ram 1536x1024, outline 1398x1022, sha256 `6aef4cb675be5b279b83ccad3e38f487de1caa11ff42f2a89985ab7f9c40772a`. No solid pixel on a canvas edge of any; each file's own `caBX` block names `gpt-image-2.6-flare`.
+- Three rows at the END of table Pictures of ASSETS.md.
+
+### The sheet
+
+- `assets-src/body-la5-giant-frost-draugr/proof/Dusk Knight - Work In Progress - Land 5 giants as first looks on the approved Frostpeak Pass, a reference ground, 100 percent and 200 - 1590x3098.jpg` (1,477,593 bytes, JPEG quality 92), by `assets-src/body-la5-giant-frost-draugr/own-ground.py`, with `own-ground-measures.json` beside it.
+- A REFERENCE GROUND, NOT THE GAME'S FLOOR: two cuts of the approved LA5 at its own pixels, open snow (800, 270) 570x220 with the three side by side, and the dark paving (520, 390) 260x220 laid three times with one look each. Land 5's floors are not painted.
+- Each look is brought by one resampling to the class Giant's drawn length, 1.85 L (`game-plan/BALANCE-feel.md` l.240), at the wide window's px a L of land 4's first sheet. Left as taken; right with the dark edge as `build.py` lays it on a key and NO pale line (the lead's ruling of 2:47 PM MT); below each ground every look both ways at 200 percent.
+- The script refuses a cell where the ground with the look and the ground alone do not differ. MEASURED: by more than 15 of 255, open snow 5,394, 5,147 and 6,580 px as taken and 5,708, 5,409 and 6,805 px with the edge; the dark paving 5,354, 5,040 and 6,545 and 5,685, 5,298 and 6,750 px. A label wider than its cell is refused too.
+- THE PAINTER'S ROUGH MEASURE (contour against the ground under it, the tenth part from below / the middle; NOT the bodies' builder's judge): open snow with the dark edge, Frost Draugr 3.21 / 6.04, Snow Stalker 3.08 / 5.57, Glacial Ram 3.29 / 5.92; the dark paving with the dark edge, 2.41 / 4.28, 2.21 / 3.82, 1.97 / 3.94.
+
+### SEEN by me on the sheet (its two halves looked at, at their own size)
+
+- All three are laid with no rim and no shadow and lie flat. How they read on the game's floor of land 5 is UNKNOWN.
+- Giant Frost Draugr: stands tall and reads well on the snow. FAULT: his broadsword lies across both shins, so blade and legs are one tangle at 100 percent, and the blade's pale face is near the snow's lightness; his eyes are hardly seen; on the dark paving his boots sink into the stones.
+- Giant Snow Stalker: nearest to the snow of the three, held by its dark line, charcoal back and pale ruff; the eyes read. FAULT, NOT AS ASKED: the tail streams out behind (asked low and close), so by its longer side the body draws smaller than the other two and reads least like a giant: the fault of the Jackal's first take over again.
+- Giant Glacial Ram: reads best and largest. The horn bands and cuffs came copper-brown, as the approved regular wears them, where the card says iron. It stands whole in the tool's canvas by one pixel at top and bottom: every sheet of it is asked with a wider margin.
+- On the dark paving all three lose their feet by my rough measure (under 2.5 at the tenth part even with the dark edge); on the open snow none does. The Giant Glacial Ram on the dark paving, 1.97, is under the gate of a giant with the dark edge alone (`kit/addenda/027-the-outlines-pale-line.md`, rule 6, read by me at 7:35 PM MT) BY THIS ROUGH MEASURE ON A REFERENCE GROUND: not the judge, not a floor of the game, no rim, no shadow.
+
+### PICKS (built on, unless the lead says no)
+
+- (a) THE GAIT. The LA5 card paints each giant's stride and names no pace by word (l.173 "heavy, lurching dead-march strides", l.187 "silent, spring-loaded flanking lope", l.201 "stiff-legged, heavy-shouldered mountain trot"). PICK: the gait of the giant's kind, from `game-plan/ENEMIES-behaviours.md`: Frost Draugr Walk (l.76), Snow Stalker Run (l.125), rest at Walk, Glacial Ram Walk (l.201). `prepared.json` says that it is a pick.
+- (b) THE OPENING: two keys from the card's one held pose (l.177, l.191, l.205), as on land 4.
+- (c) THE DEATH: three keys from the card's line (l.179, l.193, l.207); the Ram's tell of four keys is asked on two sheets.
+- (d) The Ram's copper bands stay as the approved regular wears them.
+
+### What changed in the code
+
+- `src/world/bodies/big/dev/prepare.py`: a body may name `gait.file` and `gait.pick` (a gait quoted from the plan's behaviours, said as a pick in the plan and the recipe) and `toDraw` (the card's own words that the giant's painting is to be drawn). Every other giant's `make-prompts.py` was run again: no `prepared.json` or `RECIPE.md` moved but land 4's three (below) and the Giant Gargoyle Hound's, which had not been prepared since the ruling of Dec 4 and now carries the status line in place of the withdrawn one (one line of each file). `tests/world/bodies/big/prepared.test.ts`: the new quotes are held against the plan's files like every other, and a gait quoted from another file than the card must be from `game-plan/ENEMIES-behaviours.md` and say that it is a pick.
+- MY FAULT, FOUND NOW AND MENDED: land 4's three RECIPE.md said `the card: "parent art is not a drawn giant"`. Those words stand on the LA2 and LA3 cards, not on LA4's. So did a PICK line of theirs (`this card's "to be drawn independently at boss size, not upscaled"`). Each now quotes its own card's line in both places (`game-plan/boss-cards/LA4-scorched-wastes.md` l.203, l.224, l.245: "Giant 2.5x painting to be drawn separately (never bitmap-scaled)"). RED FIRST: the test that a recipe types those two phrases only where its card holds them was seen red on land 4's old recipes ("body-la4-giant-jackal-raider: the recipe quotes the card: parent art is not a drawn giant"), then green. No picture, key or `part.json` of land 4 moved.
+- THE BASE: origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017, merged (never rebased) into the branch after 301d7eb1, no conflict (the lead's mail of 7:34 PM MT: "From now a hand-in is built on origin/trial/t43 and rides t44"). src/data/MANIFEST.json DOES NOT MOVE against origin/trial/t43.
+- MEASURED on ca5f3a0c: tsc 0; `npx vitest run tests/world/bodies/big`: 18 files, 333 passed, 18 skipped; `npm run -s marks`: PASS, 648 pictures read, 648 named by a row, 0 with no row.
+- THE WHOLE RUN: NOT RUN when this was written. It is started alone on the pushed head after this block; its result stands in the block laid on top of this one. The sheet goes to the lead before it ends, as a picture to be seen; the sha is handed in with the run's result.
+
+### NOT DONE
+
+- No sheet of keys of land 5: none before the lead's word. No second take of any look. Land 5's floor is not painted: the looks are not judged on it.
+- (c) of the mail of 1:52 PM stays where it is. Land 3's two faults stay owed with land 3. Land 4's looks are judged again on land 4's floor when it stands. The thaw's two words on `noteBody`: nothing before the scene's sha is named.
+
+### QUESTIONS, each with my pick
+
+- Q1. A second take of the Snow Stalker's look for the tail (low and close, the coat a shade darker)? MY PICK: YES, one take, before its keys; the Jackal showed that a tail streaming behind costs the body its size on every sheet cut from the look.
+- Q2. A second take of the Frost Draugr's look for the blade (darker, held clear of the legs)? MY PICK: NO; the sheets of keys can be asked with the blade clear of the legs, and the look reads.
+
 ## Dec 4, 2026, A BIG BODY LOOKED AT WITH THE PALE LINE AT STRENGTH 0; MY DEV PAGE ENTERS THE PACKS THAT STAND (branches agent/world-giants and agent/world-giants-outline)
 
 Start: 2:32 AM MT of Dec 3. Written at 7:30 PM MT of Dec 4 (2,458 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
