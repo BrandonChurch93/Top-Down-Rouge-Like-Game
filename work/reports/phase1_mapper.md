@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 130, HANDED IN (10:54 AM MT, Dec 5, 2026): a plain rev over rev 129; the 23 reports of the fetch of 9:53 AM MT and five mails laid; it rides the round after T48
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- `agent/phase2-map` f5574f384ef63c76516b8db102586988fbb1947d (OWED rev 130, written Dec 5, 2026, 10:49 AM MT, pushed 10:54 AM MT): one commit over rev 129 692e832d485d19bcd38082189f075c2c622464a7, `work/OWED.md` alone. It holds main 1fe21cdc332245c9fd7e1812825e96689e230025; no merge, no fetch.
+- NOT RUN for rev 130: `npm test`, tsc, the build (the lead: no whole run for a rev of the list alone). No still, sheet or page looked at. The list is written by my script, which ended with exit 0.
+- COUNTS of rev 130 (MEASURED by the script that writes the list): 890 open of 1,615 ids; 4 closed, 37 new (O1579 to O1615), 5 moved.
+- BY WAIT (MEASURED, the same script): nothing 345, the lead 221, another owner 186, not owed 61, Brandon 57, UNKNOWN 10, CONTRACT 4 8, the data 2.
+- LAID: the 23 reports of other owners that moved by the fetch of 9:53 AM MT, each quoted on its rows; the lead's mails of 10:23, 10:27 and 10:34 AM MT, the scene's builder's of 10:26 AM MT, the riders' builder's of 10:39 AM MT.
+- CLOSED: O1529 (green by its owner's measure on T47's union and join; A FAULT OF MINE: rev 129 laid it open from the enemies' builder's report alone, and my line to its owner said it open); O1547 (answered by the scene's builder; what is left is O1439); O1544 (ruled and built on, by its painter's quote of the lead; the build is O1592); O1515 (the rides recorded anew, landed with T47).
+- MOVED: O1574 to the lead (T48's landing; the word `cutFoot` is three owners in a chain, the reader is the new row O1579); O1546 to nothing (the scene's builder's own, T49); O1523 and O1505 to the lead (handed in for T48, by their owners); O1446 to nothing (ruled and built by the kit's builder, not handed in).
+- THE TITLE'S TWO LOOK ROWS the lead saw on the upright phone: O1614 the fleck above the lettering's first letter (the map names no owner for the Title's lettering: under no owner named, my pick the apps' builder); O1615 the rider that hangs clear of the ground and is drawn coarser (the kit's builder, whose the Title's paintings are).
+- THINGS A PLAYER WOULD SEE, named by the reports, no owner holding them: O1597 the World Map shows no land's picture; O1598 the Resume card's land picture is empty (both found and mailed to the lead by the capture's builder; my pick of owner on each); O1601 the reveals' composed files hold stand-in pieces, whether a player sees one UNKNOWN.
+- PICKS in rev 130 (plan line: the lead's order of the list, "A line you cannot place is UNKNOWN, never guessed", and its mail of 12:48 PM MT, Dec 4, "you build on your pick unless I say no"): `work/OWED.md` O1547 and O1544 closed; the owner on O1597, O1598 and O1614; O1601 under UNKNOWN.
+- NOT DONE: `work/LAND1.md` on the landed tree (O1215); the child of PARTS 5 on the union's sha at T48's cut (O1430).
+
 ## OWED rev 130 in work, NOT a hand-in (10:39 AM MT, Dec 5, 2026): what the lead ruled on rev 129, and what is laid so far
 
 - `src/data/MANIFEST.json`: NOT MOVED by me.
