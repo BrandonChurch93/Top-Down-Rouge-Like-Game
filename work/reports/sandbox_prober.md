@@ -2,6 +2,103 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 8:32 PM MT: the join of t43 (no sha of mine); the row judged in tenths; L2 in its true form, green; the page on the 76.6 MB between the ledger's sum and the played peak
+
+1. THE JOIN OF T43 (the lead's mails of 7:34 and 7:58 PM MT). On the sheets' sha 24523517 (one commit over the
+   cut origin/trial/t43 af162fd8) the page's row was made anew by the played check with --write and the
+   ledger made again: BOTH FILES THE SAME TO THE BYTE as that sha holds them, git shows nothing to commit. So
+   no sha of mine is in the join (the lead's yes, 8:22 PM MT).
+   MEASURED on 24523517, each alone, 8:01:42 to 8:12:47 PM MT: tsc 0; build 0; played check --write exit 0, 51
+   PASS, 0 FAIL, the record written 8:12:31 PM; ledger made and --check PASS; quick list 22 files, 126 tests.
+   The row, bytes, shown / ride: wide 25,473,044 / 1,720,340; iPad 28,157,972 / 1,867,796; upright
+   10,145,800 / 1,769,480; sideways 27,512,840 / 1,835,016 (the seventh run with these bytes).
+   The ledger's peak 290.1 MB of 300: base 136.2, over 21.4, kept 10.5, the page's own 1.9, LA1 120.1; the
+   menus 28.2 (55 files); 256 pictures. RULED 8:22 PM MT: 290.1 is no fault; the ledger's sum judges against
+   300, the iPad's tripwire of 290 judges the PLAYED peak.
+   The two numbers a window (ride begun after the screens; at its start = the played peak / the lowest held,
+   reached once): wide 213.5 / 146.6; iPad 203.6 / 146.3; upright 203.5 / 146.3; sideways 203.6 / 146.3 MB.
+   A ride from the Title: 149.2, 149.0, 148.9, 148.9. Against t42's joined head the start fell by 37.4, 32.3,
+   20.8, 20.8 MB: the freeing at the ride's telling (the third screens' helper's afa2cbe4).
+   NOT MEASURED by me there: the played check without --write, a whole run, the seams. On the bare cut my
+   quick list was green (22 files, 126 tests); a played check there was stopped unfinished at 8:01 PM MT (20
+   PASS, no FAIL until then) and is thrown away.
+
+2. THE ROW JUDGED IN TENTHS OF A MB (RULED 7:14 PM MT, Q2; commit dbe302b3). `PAGE_GRAIN_BYTES` (the last digit
+   the ledger prints) in src/app/doorways/picture-memory.mjs; `overTheRow(measured, row, grain)` in
+   tests/doorways/page-made.mjs; the played check's line judges by it and prints the bytes measured, the
+   bytes of the row and how far apart, a state each, and the mend (--write, the ledger again).
+   PICK (that ruling), marked in page-made.mjs: "in tenths" is the distance, a whole tenth or more over the
+   row, not two rounded numbers compared (rounded, one byte across an edge would still turn it red); only
+   more is a fault, a row that says a tenth or more too much is printed beside.
+   RED FIRST, MEASURED 7:31 PM MT: the two new clauses, 2 failed and 14 passed of 16; green after.
+   MEASURED on the page, alone, 7:44:06 to 7:54:33 PM MT, with a record moved by hand for the proof and put
+   back (never committed): wide shown 1,000 B under the measure PASS; iPad ride 200,000 B under FAIL ("over in
+   ride"); upright shown 150,000 B over PASS, said beside. (A first try, 7:32:53 to 7:43:35 PM, died on a
+   name not imported: my fault, mended, run again.)
+   L4 IS DROPPED FOR GOOD (RULED 7:14 PM MT, Q1).
+
+3. L2 IN ITS TRUE FORM (commit e8b66572, over the merge 2f17f1f2 of 24523517). Three lines a window for the 34
+   pictures marked `over` (29 of their sizes no other picture's): held while the nine screens the kit's
+   register names over a ride stand, each moment shown just before the ride; NONE held once the ride has
+   begun, and that before the library's idle time has passed since the showing began (the kit's letting go,
+   told from the library's by the clock); held again when the screens stand again.
+   RED FIRST, MEASURED 7:12:55 to 7:30:14 PM MT on 4a83eb0d (t42's joined head), alone: exit 1, the middle
+   line red in all four windows: wide 30 textures held at the ride's first count, iPad 19, upright 17,
+   sideways 16; gone only after 81,711 to 128,042 ms.
+   GREEN, MEASURED 8:14:44 to 8:27:32 PM MT over 24523517 (it holds afa2cbe4), alone, built there: exit 0, 68
+   PASS, 0 FAIL; 0 textures at the ride's first count in all four windows, 23,481 to 41,347 ms after the
+   showing began; the row's four lines 0 bytes apart.
+   KNOWN LIMIT: the showing of the nine screens takes 23 to 41 s here; on a machine half as fast the line
+   could not tell the kit from the library, and says so in its red line ("run it again alone").
+   With the nine screens shown before the ride the wide window's first count reads 198.1 MB (peak 213.5).
+   NOT MEASURED on e8b66572: a whole run, the seams: they come with the hand-in for t44, on the main that t43
+   leaves (the lead's order of 8:22 PM MT).
+
+4. THE PAGE ASKED 8:22 PM MT (a proposal, nothing built): the 76.6 MB between the ledger's sum (290.1) and the
+   played peak of the wide window (213.5). Read from out/work/picture-memory/peak.json of the run of 8:14 to
+   8:27 PM MT (the textures held, by size, at each count; a size is given to the ledger's rows that have it).
+   The probe counts the textures and renderbuffers the page makes on the card (every level); it does not
+   count the canvas's own buffers, the pictures unpacked off the card, nor fetched bytes.
+
+   | the ledger's row | sum | wide: at the ride's first count (198.1) | iPad: first count = peak (203.6) | lowest held | verdict |
+   |---|---|---|---|---|---|
+   | LA1 | 120.1 | 120.1, 3 textures | 120.1 | 120.1 | WHOLE. MEASURED. |
+   | base: the common sheet | 20.6 | 20.6 | 20.6 | 20.6 | WHOLE in a ride (not held with the menus). MEASURED. |
+   | base: the kit's rows of run (102 files) | 78.7 | 53.6, 72 textures | 59.1, 81 textures | 3.2 to 3.5, 17 or 18 | IN PART. MEASURED. What every screen's showing drew stands at the start; the library takes it 60 s later; a ride from the Title holds 5.6 to 6.0. The ledger counts the most a long ride could draw. |
+   | base: the single pictures (54 files) | 35.4 | 0.6, 1 texture | 0.6 | 0.6 | NOT HELD but one. MEASURED. Freed at the ride's telling; ruled off the card (6:25 PM). The ledger over-counts for the card by up to 34.8. |
+   | base: other ui (6 files) | 1.5 | 0.1 | 0.1 | 0 | NOT HELD but one. MEASURED. |
+   | over (34 files) | 21.4 | 0 | 0 | 0 | NOT AT ALL in the ride played (L2). MEASURED. The check opens no screen over a ride inside the ride: the probe does not go there. STATED by the third screens' helper on t42's head: after Defeat the iPad holds 9.2 MB more than after a level up. |
+   | kept (the fetched files of menus and over) | 10.5 | not seen | not seen | not seen | NEVER ON THE CARD: bytes of files in the page's own memory. The probe cannot see them; for the card's line the ledger over-counts by all 10.5. MEASURED as a sum of file sizes; where they lie STATED (the kit's keptIo). |
+   | the page's own | 1.9 | 1.7 | 1.9 | 1.7 to 1.9 | WHOLE (the 1.9 is the iPad's; wide makes 1.7). MEASURED. |
+   | of no row: one texture of a size the menus share | 0 | 1.2 | 1.2 | 0 | counted by neither side as a row. MEASURED. |
+
+   The wide window's peak itself (213.5, 15.4 over its first count) stood while the land came in and the kit
+   had not yet freed all it frees: WHICH pictures made the 15.4 is UNKNOWN (the count keeps bytes at its peak,
+   not sizes). The sum of the gap, wide: over 21.4 + kept 10.5 + base and page not held at the peak 44.7.
+   WHAT NEITHER SIDE COUNTS: (a) the canvas's own buffers: 12.6 MB a buffer on the iPad's 2048 by 1536, 8.3 on
+   wide (MEASURED as arithmetic; how many a browser keeps, UNKNOWN; two is usual); (b) the pictures unpacked
+   off the card (every loaded picture's source, and by the ruling of 6:25 PM the singles): whether iOS counts
+   them against the graphics process, UNKNOWN; (c) a real iPad at all: UNKNOWN, every number here is Chrome
+   on a software card.
+   WHAT THE PLAYED RIDE DOES NOT REACH: a level up, a chest, Pause and Settings, Defeat. STATED by the third
+   screens' helper on t42's joined head with the freeing on (its MB are binary: its 112.5 for the land is the
+   ledger's 118.0; converted by me): iPad 200.8 at the first count, 211.4 after a level up, 220.6 after
+   Defeat; upright 227.9 after Defeat. And its finding, not proved: what the library freed once and was
+   drawn again is not freed again, so a long ride climbs.
+   THE ROOM OF A LAND ON THE IPAD, by each reading (the land's own bytes that fit under 300):
+   - by the ledger: 300 - 170.0 beside a land = 130.0 (LA1 at 120.1 has 9.9 left). FORECAST: LA1's heaviest
+     level when whole, 153.0 to 166.1 as sheets, does not fit; 112.9 to 121.4 with the flash at the draw does.
+   - by the played start, MEASURED: beside a land 83.5 (203.6 - 120.1): 216.5 under 300, 206.5 under 290.
+   - by the helper's Defeat number, STATED: beside a land about 102.6: about 197 under 300, 187 under 290;
+     less two canvas buffers, about 172 and 162. LA1's heaviest level as sheets (153.0 to 166.1) would fit
+     under 300 by 6 to 19 MB on that reading, and not under 290 at its upper end.
+   MY PICK OF ONE THING: make the played check ride the heavy moments on the iPad (and the other windows): a
+   level up shown, a chest, Pause and Settings, Defeat, then the ride left; print what stands BESIDE THE LAND
+   at the highest count, and write it into the ledger as a row measured by the played check (as the page's
+   row is), judged against 290 on the iPad. Why this one: the gap is not a fault of the sum but what a ride
+   never holds at once, and only a played ride can say how much that is; the sum stays the ceiling. NOT my
+   pick: taking `kept` or the singles out of the sum by hand (it would move the line by a guess).
+
 ## Dec 4, 2026, 7:11 PM MT: the page's own textures in the ledger's peak; the two numbers of a ride; the forecast mended to the plan's elite slots
 
 Base: the joined head of the round, origin/trial/t42 425af596 (which holds 5e31edd5, the lead's mail of 5:50
