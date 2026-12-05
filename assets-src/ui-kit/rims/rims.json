@@ -1,0 +1,183 @@
+{
+  "note": "Written by `python3 assets-src/ui-kit/rims/make.py`; never by hand. For every track the kit ships with the shape of its well: `rim` (the track with its well cut clear, laid over the fill in the track's place, inside the shape as the fill is, as far along the run as the fill lies) and `shape` (where the two may show: the well grown by `under` px in the two ends, one column all along between them, kept `middle` columns wide). `room` is how far it could be grown under the whole rim. `under` is how far the painter may grow a fill's box toward the well's walls, in the track's px. `of` and `mask` are the shipped track and the shipped shape of its well the two were made of. `none` names the tracks that get neither, and why.",
+  "rows": {
+    "bar.boss.track": {
+      "of": "kit/bar.boss.track.png",
+      "of_sha256": "2fadeb86570a9e98b9993e32ebeb455796af83e9c80eba0c3c6de51293222072",
+      "mask": "kit/bar.boss.track.well.png",
+      "mask_sha256": "9dfeac8c130f22cc2a18928f243bcdd99c176d809809f5c34a3b7c0d22359719",
+      "size": [
+        2048,
+        94
+      ],
+      "room": 14,
+      "under": 2,
+      "middle": 2,
+      "rim": {
+        "file": "rims/bar.boss.track.rim.png",
+        "sha256": "81d74a61b4d8ed925d10aa2427bdbdd2e2ab4b8ffc723297b647dff36b1b6222",
+        "size": [
+          2048,
+          94
+        ]
+      },
+      "shape": {
+        "file": "rims/bar.boss.track.well.under.png",
+        "sha256": "a9af51b72bc661ecb6a8add1b9c56bd08053729fb6332e69fca6ac99a10d095e",
+        "size": [
+          160,
+          94
+        ]
+      }
+    },
+    "bar.escape.track": {
+      "of": "kit/bar.escape.track.png",
+      "of_sha256": "7503236a8aeef024d401a33243a071d0876ef89fd2179f6238f5144a7eb76d0a",
+      "mask": "kit/bar.escape.track.well.png",
+      "mask_sha256": "e4ab143be05bf0304d1d787bd6701cb9a2076dd629bb6d49a0c593275a9700ad",
+      "size": [
+        1271,
+        80
+      ],
+      "room": 6,
+      "under": 2,
+      "middle": 2,
+      "rim": {
+        "file": "rims/bar.escape.track.rim.png",
+        "sha256": "d5a295e98dbbc145d01b11e8c91574d869cfbd1131ae9736888203b1924d120c",
+        "size": [
+          1271,
+          80
+        ]
+      },
+      "shape": {
+        "file": "rims/bar.escape.track.well.under.png",
+        "sha256": "afa2e7454b88b83efc7fdf1102b5fdc141f37bba606ac35d1a79c82142d299a8",
+        "size": [
+          222,
+          80
+        ]
+      }
+    },
+    "bar.groove.track": {
+      "of": "kit/bar.groove.track.png",
+      "of_sha256": "663dd0a6d77e1ea104f817c921232dac5eb911a74faee6523e49a1cc1cdb3d17",
+      "mask": "kit/bar.groove.track.well.png",
+      "mask_sha256": "1be4840413473757518ebbfc49294d70e1839b08140dbf0b57834c3ee8b95604",
+      "size": [
+        1254,
+        73
+      ],
+      "room": 7,
+      "under": 2,
+      "middle": 2,
+      "rim": {
+        "file": "rims/bar.groove.track.rim.png",
+        "sha256": "ddafc25143ab14d78a0f763a61a8fc92d64fc4921d0d87653a07109973b3d5a2",
+        "size": [
+          1254,
+          73
+        ]
+      },
+      "shape": {
+        "file": "rims/bar.groove.track.well.under.png",
+        "sha256": "27df3fbb779bcacda00e07c14c8fb9eae9562b9d904ea08d459a85238a26c0c1",
+        "size": [
+          148,
+          73
+        ]
+      }
+    },
+    "bar.health.track": {
+      "of": "kit/bar.health.track.png",
+      "of_sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
+      "mask": "kit/bar.health.track.well.png",
+      "mask_sha256": "7ffaf1b8a703ae8ba8ba62cb64b120eda290039cab69febf2888da676238b5a6",
+      "size": [
+        943,
+        130
+      ],
+      "room": 9,
+      "under": 2,
+      "middle": 2,
+      "rim": {
+        "file": "rims/bar.health.track.rim.png",
+        "sha256": "13c477f64625460a7335471de81c3b6891154f51f33c17fa32ee79b7322b89c6",
+        "size": [
+          943,
+          130
+        ]
+      },
+      "shape": {
+        "file": "rims/bar.health.track.well.under.png",
+        "sha256": "8bec50265c4294be8950d10099a2c10487d4381fce4b7d032665446a1e3d7fbe",
+        "size": [
+          168,
+          130
+        ]
+      }
+    },
+    "bar.xp.track": {
+      "of": "kit/bar.xp.track.webp",
+      "of_sha256": "8a96ef05bac32fcb490c059867427ce48ea97829c18154118f0c2a8b2c2fa33a",
+      "mask": "kit/bar.xp.track.well.png",
+      "mask_sha256": "078a0767a26f49a568b94b8c75466167cdfea84bbeda0535fb0ba723e0e2fc63",
+      "size": [
+        2048,
+        52
+      ],
+      "room": 6,
+      "under": 2,
+      "middle": 2,
+      "rim": {
+        "file": "rims/bar.xp.track.rim.png",
+        "sha256": "b34e2c9b41b445bcf278e37e188e5e43e5930aade722c070928f2eba1ae32d15",
+        "size": [
+          2048,
+          52
+        ]
+      },
+      "shape": {
+        "file": "rims/bar.xp.track.well.under.png",
+        "sha256": "a9fac62e967f6fb0bf1232097d1bad7a7b44743f7cc60129f12791865fb5e6bd",
+        "size": [
+          146,
+          52
+        ]
+      }
+    },
+    "scroll.track": {
+      "of": "kit/scroll.track.webp",
+      "of_sha256": "661a3e56bd40c03538ce97dbc06d866b8bee930f0492a4ff55066cc2e2f5b748",
+      "mask": "kit/scroll.track.well.png",
+      "mask_sha256": "a464e308ed9ee0470ecbb93d3a9ac620d390cd81cb0468f7b06491cadb53254d",
+      "size": [
+        206,
+        538
+      ],
+      "room": 17,
+      "under": 2,
+      "middle": 2,
+      "turned": true,
+      "rim": {
+        "file": "rims/scroll.track.rim.png",
+        "sha256": "a1702172e067a3a3d491f8d44fa9a2ad6fce24587834c54b6b1280a15076cd03",
+        "size": [
+          206,
+          538
+        ]
+      },
+      "shape": {
+        "file": "rims/scroll.track.well.under.png",
+        "sha256": "84879ac3098b246ace94917fb15c523d21b6ffdf623f0de126fcc71b51d58a38",
+        "size": [
+          206,
+          59
+        ]
+      }
+    }
+  },
+  "none": {
+    "bar.boss.dread": "its well holds px that are not whole: a hollow track, its floor a row of its own; it stays as it is"
+  }
+}

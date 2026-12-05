@@ -19,6 +19,9 @@
 // ring in its ink (the STAND-IN of an icon the kit has not cut).
 // IN ITS TRACK'S WELL (SCHEMA.md l.544): a fill whose item names its track (`well`: the track's piece and rect) is
 // shown only inside the well's own shape, where the register gives the track one (`well_mask`).
+// UNDER ITS TRACK'S RIM (row O1446, the dark row along a fill; kit/REQUESTS.md, Q8's ask of Dec 5, 2026): where
+// the track's row holds a rim (src/ui/kit-register.ts `KitPart.rim`) the fill is drawn in a box grown toward the
+// well's walls and the rim over it, both in the one holder and shown inside the grown shape (`rimOver`).
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
@@ -31,7 +34,7 @@ import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
-import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
 import type { Family, Rect } from './window-rule';
@@ -408,6 +411,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const turned = word !== at;
       // A RIDE LEFT (`RIDE_LEFT_FREES_SINGLES`): the word turns to the menus' from a ride's time.
       const left = RIDE_LEFT_FREES_SINGLES && turned && word === MENUS && at !== null;
+      // THE MENUS TOLD AT THE MENUS, or first (a window that turned to another family): what the family left
+      // held stays until the new family's has come, so the screen that stands is never drawn without its painting.
+      const stays = left || (word === MENUS && (at === null || at === MENUS));
       at = word;
       if (turned) turns += 1;
       if (io === null) { if (turned) spillAll(); return; }
@@ -432,12 +438,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
-      if (!left) await letGo();
+      if (!stays) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
-      // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn.
-      if (left) await letGo();
+      // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
+      if (stays) await letGo();
       // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
       for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
       onCard.clear();
@@ -1127,10 +1133,14 @@ export class ScreenPainter {
       into = row ?? this.root;
       g = null;
     };
-    const add = (item: Item, made: readonly Container[]): void => {
+    const add = (item: Item, made: readonly Container[], rim: Rimmed | null = null): void => {
       g = null;
       const shape = item.kind !== 'text' ? this.wellOver(item) : null;
-      const inWell = shape !== null ? [new Shaped(shape, made)] : made;
+      // Under a rim the fill and the rim are drawn whole and the shape carries the fill's strength: the canvas
+      // multiplies the holder by the shape's alpha, so the two are made clear as one picture (a fill made clear
+      // alone under a whole rim, or each made clear by itself, shows the track's dark row by the share it is clear).
+      if (shape !== null && rim !== null) shape.alpha = item.alpha;
+      const inWell = shape !== null ? [new Shaped(shape, rim !== null ? [...made, rim.over()] : made)] : made;
       const flipped = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
       const drawn = item.kind !== 'text' && item.turn !== undefined ? [turned(item.rect, item.turn, flipped)] : flipped;
       if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
@@ -1147,8 +1157,10 @@ export class ScreenPainter {
       // A ground that fades round a middle: its own picture, made of bytes.
       if (item.kind === 'rect' && item.glow !== undefined) { add(item, [this.glow(item.rect, item.glow, item.alpha)]); continue; }
       if ((item.kind === 'rect' || item.kind === 'ellipse') && item.wash !== undefined) { add(item, [this.glow(item.rect, item.wash, item.alpha)]); continue; }
-      const painted = item.kind === 'rect' ? this.painted(item) : null;
-      if (painted !== null) { add(item, painted); continue; }
+      // A fill under its track's rim is painted whole in its grown box; the rim goes into its holder with it.
+      const rim = item.kind === 'rect' ? this.rimOver(item) : null;
+      const painted = item.kind === 'rect' ? this.painted(rim !== null ? { ...item, rect: rim.rect, alpha: 1 } : item) : null;
+      if (painted !== null) { add(item, painted, rim); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
       const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
       if (stroked !== null) { add(item, [stroked.drawn]); if (stroked.ring) i += 1; continue; }
@@ -1411,16 +1423,49 @@ export class ScreenPainter {
     }
   }
 
-  /** The shape of the well of the track a fill names, laid over the track, or null: no track named, no shape in the register, its picture not loaded. */
+  /**
+   * The shape of the well of the track a fill names, laid over the track, or null: no track named, no shape in
+   * the register, its picture not loaded. A track with a rim has a grown shape, which is the rim's to cover: it
+   * is laid only while the rim's picture is loaded too, else a fill would stand over the track's edge.
+   */
   private wellOver(item: Item): Container | null {
     const track = trackOf(item);
     if (track === undefined) return null;
     const laid = wellShape(this.kit.register, track.piece, track.rect);
     const texture = laid === null ? undefined : this.kit.texture(laid.address);
-    if (laid === null || texture === undefined) return null;
+    const rim = rimOf(this.kit.register, track.piece, track.rect);
+    if (laid === null || texture === undefined || (rim !== null && this.kit.texture(rim.address) === undefined)) return null;
     const shape = pictureOf(laid, texture);
     shape.label = `${laid.part}:well`;
     return shape;
+  }
+
+  /**
+   * A fill under its track's rim (row O1446; src/ui/kit-register.ts `fillUnder`, `rimOf`), or null: no track
+   * named, a track with no rim, an empty fill, or the rim's or the grown shape's picture not loaded (the fill is
+   * then drawn as before). `rect`: the box the fill is painted in. `over`: the rim, made when the fill has been
+   * painted: the track's own laying with the rim's picture, the last thing drawn in the fill's holder; where the
+   * fill ends short of the well's wall the rim is shown no farther than the fill (`Cut`), so both end at the one
+   * place and the track stands alone beyond it.
+   */
+  private rimOver(item: Item): Rimmed | null {
+    const track = trackOf(item);
+    if (track === undefined) return null;
+    const under = fillUnder(this.kit.register, track.piece, track.rect, item.rect);
+    const laid = under === null ? null : rimOf(this.kit.register, track.piece, track.rect);
+    const shape = laid === null ? null : wellShape(this.kit.register, track.piece, track.rect);
+    if (under === null || laid === null || shape === null) return null;
+    const texture = this.kit.texture(laid.address);
+    if (texture === undefined || this.kit.texture(shape.address) === undefined) return null;
+    const whole = sameBox(under.span, boxOf(laid));
+    return {
+      rect: under.rect,
+      over: () => {
+        const rim = pictureOf(laid, texture);
+        rim.label = `${laid.part}:rim`;
+        return whole ? rim : new Cut(under.span, [rim]);
+      },
+    };
   }
 
   /**
@@ -1657,6 +1702,15 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
   }
   return part;
 }
+
+/** A fill under its track's rim, for the painter (`ScreenPainter.rimOver`): the box the fill is painted in, and the rim to lay over it. */
+interface Rimmed { rect: Rect; over(): Container }
+
+/** The box a laid picture covers on the canvas. */
+function boxOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>): Rect {
+  return laid.kind === 'slices' ? { x: laid.x, y: laid.y, width: laid.width * laid.scale, height: laid.height * laid.scale } : { x: laid.x, y: laid.y, width: laid.width, height: laid.height };
+}
+const sameBox = (a: Rect, b: Rect): boolean => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 
 /** The pictures of a part mirrored in its own box: left to right ('h') or top to bottom ('v'). */
 function mirrored(rect: Rect, flip: 'h' | 'v', drawn: readonly Container[]): Container {
