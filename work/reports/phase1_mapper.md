@@ -1,6 +1,6 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
-## LAND1, the fourth cut, HANDED IN (11:02 AM MT, Dec 5, 2026): land 1's stand-ins read on the landed main; and a correction of mine (11:05 AM MT)
+## LAND1, the fourth cut, HANDED IN (11:02 AM MT, Dec 5, 2026): land 1's stand-ins read on the landed main; and a correction of mine
 
 Written 11:04 AM MT, Dec 5, 2026 (clock read).
 
@@ -14,7 +14,7 @@ Written 11:04 AM MT, Dec 5, 2026 (clock read).
 - NEW ON MAIN, read not played: a painted body its level's list did not name shows the stand-in until its own sheets are decoded (`src/world/index.ts`; the pack's 13 groups). Whether a player of land 1 meets it is UNKNOWN.
 - PICKS: 0. QUESTIONS: none.
 - NOT DONE: section 2a (the marks' painter's table) not read again; the kit's register read for the Title's rows alone; lands other than land 1; no eye on any of it.
-- A FAULT OF MINE, corrected by a mail of 11:05 AM MT: the hand-in's last line said that none of the rows that wait on the lead (its mail of 10:56 AM MT) is of the first ten minutes, before I had read them one by one. Read then: O1591 may be (a danger mark's pale line over a standing solid, with the switch on; STATED by the scene's builder on stills of a state laid by hand; a danger mark is first met at the land's first level by the data; whether a solid stands under a mark there is UNKNOWN); O1611 and O1612 are look rows whose meeting within ten minutes is UNKNOWN (I hold no measure of how far a player rides in ten minutes); the other nine are not.
+- A FAULT OF MINE, corrected by a mail sent between 11:02 and 11:04 AM MT (MEASURED: the push before it and the clock read after it; the mail's own head says 11:05 AM MT, a stamp I wrote without reading the clock, a second fault of mine, told to the lead): the hand-in's last line said that none of the rows that wait on the lead (its mail of 10:56 AM MT) is of the first ten minutes, before I had read them one by one. Read then: O1591 may be (a danger mark's pale line over a standing solid, with the switch on; STATED by the scene's builder on stills of a state laid by hand; a danger mark is first met at the land's first level by the data; whether a solid stands under a mark there is UNKNOWN); O1611 and O1612 are look rows whose meeting within ten minutes is UNKNOWN (I hold no measure of how far a player rides in ten minutes); the other nine are not.
 - THE LEAD'S MAIL of 10:56 AM MT (STATED), to be laid in rev 131: rev 130 rides T48 in place of rev 129; O1614 is the apps' builder's for the lettering as built; O1597 and O1598 are the apps' builder's for the laying, the kit's builder named beside the sheets' builder for the pictures.
 - NOT DONE of mine: the child of PARTS 5 on the union's sha at T48's cut (O1430).
 
