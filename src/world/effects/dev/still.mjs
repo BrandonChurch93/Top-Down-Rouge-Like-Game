@@ -116,7 +116,10 @@ async function open(name) {
     await page.evaluate(([w]) => window.effectsDev.want(w), [want]);
     await page.evaluate(([t]) => window.effectsDev.weave(t), [weaveAt]);
     await page.evaluate(([t]) => window.effectsDev.halt(t), [haltAt]);
-    await page.evaluate(([s, f]) => window.effectsDev.startRun('computer', s, f), [seed, field ? field.width / field.height : null]);
+    // --level 1.4: the page's own rider on land 1's level 4, kept alive by the contract's test switch (dev.ts, startRun): not a ride of a stored replay
+    const lvl = typeof a.level === 'string' ? a.level.split('.').map(Number) : null;
+    await page.evaluate(([s, f, l]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined), [seed, field ? field.width / field.height : null, lvl]);
+    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)`;
   }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
@@ -638,6 +641,30 @@ try {
       const seen = await w.page.evaluate(() => window.effectsDev.ralliesSeen());
       writeFileSync(`${OUT}/rallies-${name}.json`, JSON.stringify({ window: name, seed, replay: typeof a.replay === 'string' ? a.replay : null, rodeTo: got.tick, end: got.end, ...seen }, null, 1));
       console.log(`effects still: ${name}: rallies: rode to tick ${got.tick} (${got.end}); ${seen.rallies.length} outlines of the Banner, ${seen.rallies.filter((r) => r.inView).length} in view; the most linked bodies at once ${seen.most.n} at tick ${seen.most.tick}; the most bearers ${seen.most.bearersMost} at tick ${seen.most.bearersAt}`);
+      await w.context.close();
+    }
+  }
+  // --ridden 5210,5222,5240 [--skin circle|octagon]: THE BANNER'S OUTLINE AS THE RIDE LAYS IT (a real War Banner's own hazard), at the end of each tick:
+  // not painted at all (<...>-bare.png), as the game paints it today (<...>-built.png: the marks' plain neutral cue) and by the game's painter of ../banner.ts through the stand-in of
+  // R129's seam (<...>-game.png; dev.ts, ralliesAs). <out>/ridden-<window>.json says each outline standing at each tick (dev.ts, ralliesNow).
+  if (typeof a.ridden === 'string') {
+    const ticks = a.ridden.split(',').map(Number).sort((x, y) => x - y);
+    const skin = a.skin === 'octagon' ? 'octagon' : 'circle';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([at]) => window.effectsDev.rideToTick(at), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const shot = await w.page.evaluate(([sk]) => { window.effectsDev.ralliesAs('none', sk); window.effectsDev.show(1); const bare = window.effectsDev.png(1); window.effectsDev.ralliesAs('built', sk); window.effectsDev.show(1); const built = window.effectsDev.png(1); window.effectsDev.ralliesAs('game', sk); const counts = window.effectsDev.show(1); return { bare, built, game: window.effectsDev.png(1), now: window.effectsDev.ralliesNow(), listed: window.effectsDev.listed('warning'), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [skin]);
+        writeFileSync(`${OUT}/ridden-${name}-t${t}-bare.png`, Buffer.from(shot.bare.split(',')[1], 'base64'));
+        writeFileSync(`${OUT}/ridden-${name}-t${t}-built.png`, Buffer.from(shot.built.split(',')[1], 'base64'));
+        writeFileSync(`${OUT}/ridden-${name}-t${t}-game.png`, Buffer.from(shot.game.split(',')[1], 'base64'));
+        facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, share: 1, skin, files: [`ridden-${name}-t${t}-bare.png`, `ridden-${name}-t${t}-built.png`, `ridden-${name}-t${t}-game.png`], outlines: shot.now, warningsListed: shot.listed, unpainted: shot.unpainted, knight: shot.knight });
+        console.log(`effects still: ridden-${name}-t${t}: ${shot.now.length} outlines of the Banner standing${shot.now.map((o) => ` | id ${o.id} ${o.attack} by ${o.body} ${o.phase} share ${o.share} r ${o.rPx} px about ${o.px},${o.py}`).join('')}`);
+      }
+      writeFileSync(`${OUT}/ridden-${name}.json`, JSON.stringify(facts, null, 1));
       await w.context.close();
     }
   }

@@ -51,6 +51,7 @@ import { views } from '../../../data/index';
 import { NEUTRAL_CLASS } from '../../../sim/enemies/reads';
 import { NEUTRAL_LOOK, warning as marksWarning } from '../../marks/paint';
 import { aura as bannerAura, pennant as bannerPennant, unfolded as bannerUnfolded } from './banner';
+import { RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded as rallyUnfolded } from '../banner';
 import type { BoneWord, PulseWord } from './banner';
 import { enemyAttackNumber } from '../../../data/index';
 import type { RingLook } from '../rings';
@@ -173,7 +174,27 @@ let marked: { tick: number; hazard: MarkCopy; on: boolean } | null = null;
  * hazard today (the plain neutral cue), `aura` the marks' painter with the contract's word `aura` on it.
  */
 const BANNER_ID = Number.MAX_SAFE_INTEGER - 78;
-type BannerAs = 'mine' | 'built' | 'aura';
+/** `game`: the game's own painter (../banner.ts), handed the item as the seam of kit/REQUESTS.md R129 will list it. */
+type BannerAs = 'mine' | 'built' | 'aura' | 'game';
+/**
+ * THE SEAM OF R129 AS A STAND-IN, for the Banner's outlines the RIDE lays (`ralliesAs`): until the scene lists
+ * such a hazard under a look of its own, this page hands the scene's item of it (kind `warning`, look
+ * `neutral`) to the game's painter with the look and the shape word the seam will carry. `built`: left to the
+ * marks' painter, as the game paints it today. `none`: not painted at all (the still a measure is taken against).
+ */
+let ridden: { as: 'game' | 'built' | 'none'; skin: 'circle' | 'octagon' } = { as: 'built', skin: 'circle' };
+const gameRally = rallyAura();
+/** The page's line for the look `neutral`: the Banner's outlines to the painter asked for, every other mark of the look to the marks' painter as before. */
+function routeNeutral(): void {
+  register('warning', NEUTRAL_LOOK, ANY, (it, sink) => {
+    if (it.id === BANNER_ID && bannered && bannered.as === 'mine') bannerAura(it, sink, bannered.skin, bannered.bone);
+    else if (it.id === BANNER_ID && bannered && bannered.as === 'game') gameRally(asSeam(it, bannered.skin), sink);
+    else if (it.id !== BANNER_ID && ridden.as === 'game' && rallyIds.has(it.id)) gameRally(asSeam(it, ridden.skin), sink);
+    else if (it.id !== BANNER_ID && ridden.as === 'none' && rallyIds.has(it.id)) return;
+    else marksWarning(it, sink);
+  });
+}
+function asSeam(it: WorldItem, skin: 'circle' | 'octagon'): WorldItem { return { ...it, look: RALLY_LOOK, shape: skin === 'octagon' ? RALLY_OCTAGON : 'circle' }; }
 let bannered: { tick: number; hazard: MarkCopy; on: boolean; skin: 'circle' | 'octagon'; bone: BoneWord; as: BannerAs } | null = null;
 /** `pennantsHere`: the bodies the page lays the sheet's pennant over, right after each body's own picture; `pulse`: the share of the refresh's pulse gone, -1 for none. */
 let pennants: { ids: number[]; pulse: number; on: boolean; bone: BoneWord; as: PulseWord } | null = null;
@@ -427,9 +448,10 @@ const effectsDev = {
    * and leave); absent: this window's own. One run shown in several windows is played in one field, as the
    * capture's `npm run view` shows one replay in the four windows; the drawing is this window's.
    */
-  startRun(rowName: string, seed: number, fieldAspect?: number): { w: number; h: number } {
+  startRun(rowName: string, seed: number, fieldAspect?: number, at?: { land: number; level: number }): { w: number; h: number } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(rowName)) throw new Error(`There is no cap row "${rowName}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
-    run = createSim({ ...firstRideStart(), view: viewOf(fieldAspect ?? width / height) }, seed, rowName as CapRowName, buildModules());
+    // `at`: another level than the first ride's, with the test's switch `keptAlive` (the contract's, types.ts: a hit lands and is counted, the health never falls under 1), so that the page's own rider reaches the level's later bodies: said in the facts of every still of it
+    run = createSim({ ...firstRideStart(), ...(at ? { level: levelId(at), keptAlive: true } : {}), view: viewOf(fieldAspect ?? width / height) }, seed, rowName as CapRowName, buildModules());
     replayInputs = null;
     scene.reset();
     seen = [];
@@ -662,7 +684,7 @@ const effectsDev = {
     } as unknown as MarkCopy;
     bannered = { tick: now, hazard, on: true, skin, bone, as };
     // the page's line for the look `neutral`: the stand-in to the sheet's painter, every other mark of the look to the marks' painter as before
-    register('warning', NEUTRAL_LOOK, ANY, (it, sink) => { if (it.id === BANNER_ID && bannered && bannered.as === 'mine') bannerAura(it, sink, bannered.skin, bannered.bone); else marksWarning(it, sink); });
+    routeNeutral();
     const v = st.view;
     const k = Math.max(width / v.w, height / v.h);
     const at = (e: { id: number; body: unknown; pos: { x: number; y: number }; radius: number }): { id: number; body: string; px: number; py: number; rPx: number } => ({ id: e.id, body: String(e.body), px: Math.round((width / 2 + (e.pos.x - v.x) * k) * 100) / 100, py: Math.round((height / 2 + (e.pos.y - v.y) * k) * 100) / 100, rPx: Math.round(e.radius * k * 100) / 100 });
@@ -670,7 +692,26 @@ const effectsDev = {
       .sort((p, q) => Math.hypot(p.pos.x - bearer.pos.x, p.pos.y - bearer.pos.y) - Math.hypot(q.pos.x - bearer.pos.x, q.pos.y - bearer.pos.y) || p.id - q.id)
       .slice(0, num('targets'))
       .map((e) => ({ ...at(e), awayL: Math.round(Math.hypot(e.pos.x - bearer.pos.x, e.pos.y - bearer.pos.y) * 100) / 100 }));
-    return { card, skin, as, bone, share, unfolded: Math.round(bannerUnfolded(share, false) * 1000) / 1000, rL: r, rPx: Math.round(r * k * 100) / 100, tellTicks, tellAt, liveAt, bearer: at(bearer), links, pulseTicks: ticksOf(num('strike_s')), refreshAfterTicks: named?.numbers['refreshAfter_s'] !== undefined ? ticksOf(num('refreshAfter_s')) : -1, linkTicks: ticksOf(num('linkDuration_s')) };
+    return { card, skin, as, bone, share, unfolded: Math.round((as === 'game' ? rallyUnfolded(share, false) : bannerUnfolded(share, false)) * 1000) / 1000, rL: r, rPx: Math.round(r * k * 100) / 100, tellTicks, tellAt, liveAt, bearer: at(bearer), links, pulseTicks: ticksOf(num('strike_s')), refreshAfterTicks: named?.numbers['refreshAfter_s'] !== undefined ? ticksOf(num('refreshAfter_s')) : -1, linkTicks: ticksOf(num('linkDuration_s')) };
+  },
+  /**
+   * The Banner's outlines THE RIDE lays, painted by the game's painter through the stand-in of R129's seam
+   * (`game`), or left as the game paints them today (`built`). `skin`: the shape word the seam would carry.
+   */
+  ralliesAs(as: 'game' | 'built' | 'none', skin: 'circle' | 'octagon' = 'circle'): void { ridden = { as, skin }; routeNeutral(); },
+  /** The Banner's outlines of the ride standing in the state now: where, how large, how far through the tell. */
+  ralliesNow(): { id: number; attack: string; by: number; body: string; phase: string; px: number; py: number; rL: number; rPx: number; share: number; unfolded: number; tellAt: number; liveAt: number; endAt: number }[] {
+    const st = need().state, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const out: { id: number; attack: string; by: number; body: string; phase: string; px: number; py: number; rL: number; rPx: number; share: number; unfolded: number; tellAt: number; liveAt: number; endAt: number }[] = [];
+    for (const h of st.hazards) {
+      if ((h as unknown as { own?: { hand?: string } }).own?.hand !== BANNER_HAND || h.shape.kind !== 'circle') continue;
+      const c = h.shape as unknown as { x: number; y: number; r: number };
+      const tellAt = h.tellAt ?? h.liveAt;
+      const share = h.liveAt > tellAt ? Math.min(1, Math.max(0, (st.clock.tick - tellAt) / (h.liveAt - tellAt))) : 1;
+      out.push({ id: h.id, attack: h.attack, by: h.ownerId, body: String(st.enemies.find((e) => e.id === h.ownerId)?.body ?? ''), phase: h.phase, px: Math.round((width / 2 + (c.x - v.x) * k) * 100) / 100, py: Math.round((height / 2 + (c.y - v.y) * k) * 100) / 100, rL: c.r, rPx: Math.round(c.r * k * 100) / 100, share: Math.round(share * 1000) / 1000, unfolded: Math.round(rallyUnfolded(share, h.phase === 'live') * 1000) / 1000, tellAt, liveAt: h.liveAt, endAt: h.endAt });
+    }
+    return out;
   },
   /** The stand-in outline of `bannerHere` shown or not, on its own tick. */
   bannerShown(on: boolean): boolean { if (bannered) bannered.on = on; return bannered !== null && bannered.on; },

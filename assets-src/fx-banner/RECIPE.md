@@ -23,6 +23,28 @@ python3 assets-src/fx-banner/aura_proof.py out/work "<the tree, in words>"
 
 The ticks are the darkest and the palest window of each stored ride with enemies in view (`--floor 300,<the ride's end>,150` of the same tool: the median light of the window every 150 ticks). The stills were made on agent/world-effects at 76a50ba314fb6dce77dfb1c31c81ce0b80c69a38.
 
-## What is not here
+## What is not here (as of the first sheet)
 
-Nothing is built: no painter in `src/world/effects/index.ts`, no look in the scene, no test under `tests/world/effects/`. The seam is asked of the lead as questions on the sheet's last row.
+At the first sheet nothing was built. Since then: see "The outline by the game's painter" below.
+
+
+## The outline by the game's painter (the lead's rulings of Dec 4, 2026, 9:58 PM MT; written 10:29 PM MT, Dec 4, 2026)
+
+- The painter: `src/world/effects/banner.ts` (`rallyAura`, `RALLY_LOOK`, `RALLY_OCTAGON`, `AURA`, `BONE`, `unfolded`), named by `installEffects` of `src/world/effects/index.ts` for the kind `warning` and the look `rally`. Shapes of the scene alone: no picture, no frame, no `part.json`. Until the scene's R129 lists the Banner's hazard under that look the line answers nothing and the game's picture is as before.
+- The tests: `tests/world/effects/banner.test.ts` (written first and committed red at 68d65f06d).
+- The dev page's doors (`src/world/effects/dev/dev.ts`): `startRun(row, seed, fieldAspect, {land, level})` starts another level than the first ride's with the contract's test switch `keptAlive`; `ralliesAs('game' | 'built' | 'none', skin)` hands the ride's own Banner outlines to the game's painter as R129's seam will, leaves them to the marks' painter, or paints none; `ralliesNow()` says the outlines standing; `bannerHere(..., 'game')` lays the stand-in for the game's painter. The stills: `--level 1.4`, `--ridden <ticks>` of `still.mjs`.
+- The sheet: `circle_proof.py` (it stops where a claim fails), its words in `circle_words.json`, its numbers in `proof/circle-measured.json`, seven parts under `proof/`.
+
+```
+node src/world/effects/dev/still.mjs --windows wide --level 1.4 --out out/work/lvl_scan_wide --rallies 45000          # which ticks hold a real outline
+node src/world/effects/dev/still.mjs --windows phoneUpright --level 1.4 --out out/work/lvl_scan_phoneUpright --rallies 12000
+node src/world/effects/dev/still.mjs --windows wide --level 1.4 --out out/work/lvl_real_wide --ridden $(seq -s, 3811 3833),3836,3840,3846,3852,3853
+node src/world/effects/dev/still.mjs --windows phoneUpright --level 1.4 --out out/work/lvl_real_phoneUpright --ridden $(seq -s, 3687 3709),3712,3716,3722,3728,3729
+S=rally:circle:game:warm,march:octagon:game:warm,rally:circle:built:warm
+node src/world/effects/dev/still.mjs --windows wide --replay judged/la1-1-none-seed-20261202-wide.json --out out/work/ban_g_wide --banner 12600,17850 --sets $S --shares 0.1,0.2,0.33,0.5,0.8 --at 2.0,-0.3 --mark sector,0.5,0,0.6
+node src/world/effects/dev/still.mjs --windows phoneUpright --replay judged/la1-1-none-seed-20261202-phone-upright.json --out out/work/ban_g_phoneUpright --banner 7200,13200 --sets $S --shares 0.1,0.2,0.33,0.5,0.8 --at 1.6,-1.2 --mark sector,0.5,0,0.6
+# ban_h_<window>: the same two lines without --mark
+python3 assets-src/fx-banner/circle_proof.py out/work "<the tree, in words>"
+```
+
+The stills were made on agent/world-effects at 4489b40c0 with the dev page's doors of the commit that holds this text. T44's join makes every stored ride anew (the pipeline's DV46), so the ticks of the stored ride of LA1.1 named here will not hold after it; the level-4 run is the page's own and holds while the rules and the data hold.
