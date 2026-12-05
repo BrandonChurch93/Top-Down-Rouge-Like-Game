@@ -45,7 +45,7 @@ describe('Alpha Dire Wolf (ENEMIES-elites.md l.98)', () => {
   // 2026, 5:56 AM MT: "YES, your pick, both 'aura' ... each a broken ring that never hurts" (R71: 'aura', "a
   // broken neutral aura about a body"; ENEMIES-behaviours.md l.784, l.785, a rally's "broken neutral aura").
   // The fang notches are the painter's, by the card.
-  it('Pack Snarl: the howl ring of its tell prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last (l.120, l.124; R71)', () => {
+  it('Pack Snarl: the howl ring of its tell prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, and stands locked through the Strike (l.120, l.124; R71; the lead, 6:15 AM)', () => {
     ringPrintsAura('Pack Snarl, Alpha Dire Wolf');
   });
 });

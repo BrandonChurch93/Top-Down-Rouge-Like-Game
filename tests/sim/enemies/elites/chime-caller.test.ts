@@ -43,7 +43,7 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
   // Caller's shadow under all danger marks for 0.92 s" (l.552). The lead's ruling of Dec 5, 2026, 5:55 AM MT:
   // "with the two auras (LA3 Drowned Toll, LA8 Harmonic Cadence)" (R71: 'aura', "a broken neutral aura about
   // a body"). The octagon is the painter's, by the card; the shape that is drawn by is the ring's own.
-  it('Harmonic Cadence: the ring of its tell prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last (l.552; R71)', () => {
+  it('Harmonic Cadence: the ring of its tell prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, and stands locked through the Strike (l.552; R71; the lead, 6:15 AM)', () => {
     ringPrintsAura('Harmonic Cadence, Chime Caller');
   });
   it('Harmonic Cadence refreshes its links once, on the bodies it linked that live, to the same end; a Caller that left refreshes none (l.554)', () => {

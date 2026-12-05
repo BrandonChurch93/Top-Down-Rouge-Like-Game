@@ -10,7 +10,7 @@ import { expect } from 'vitest';
 import { catalogue, rosters, SOUND_KEY_ANY, SOUND_KEY_JOIN, soundTriggers } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { addEnemy, addHazard, makeFixture } from '../../../../src/sim/contract/index';
-import type { DamageClass, DataId, Enemy, Fixture, Hazard, SimEvent, Vec } from '../../../../src/sim/contract/index';
+import type { DamageClass, DataId, Enemy, Fixture, Hazard, NeutralMarkKind, SimEvent, Vec } from '../../../../src/sim/contract/index';
 import type { CardKeys, Gait, HandSays, Host, Laid } from '../../../../src/sim/enemies/frame';
 import { bagOf, cardsOfElite, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
@@ -437,6 +437,8 @@ export function cued(trigger: 'attackBeat' | 'enemyBeat', parts: string[]): bool
 
 /** A tick no cooldown of a test reaches. */
 export const NEVER = Number.MAX_SAFE_INTEGER;
+/** The contract's word for a rally's ring (R71, NEUTRAL_MARK_KINDS). */
+const AURA: NeutralMarkKind = 'aura';
 
 /** Start a card of the bed's elite by its heading: the other card waits on its cooldown. */
 export function start(bed: EliteBed, heading: string): number {
@@ -537,12 +539,14 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
     if (live.length > 0 && tick < began + ctx.ticks(n(tellKey))) early = true;
     // A slow patch is no mark of a strike: it is live while it slows, and never hurts (CONTRACT 3, H5). Nor is
     // a solid to be: it lies live under its crest while the crest stands, and never hurts (CONTRACT 3B).
-    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow' && h.effect !== 'solid')) neutralLive = true;
+    // Nor is a rally's aura: its locked ring stands live through the card's Strike and never hurts (the lead's
+    // ruling of Dec 5, 2026, 6:15 AM MT; ./looks.ts ringPrintsAura holds its ticks).
+    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow' && h.effect !== 'solid' && h.mark?.kind !== AURA)) neutralLive = true;
     hits.forEach((spot, i) => { if (bed.touched(spot)) hit[i] = true; });
     misses.forEach((spot, i) => { if (bed.touched(spot)) missed[i] = true; });
   });
   expect(early, 'nothing is live inside the tell').toBe(false);
-  expect(neutralLive, 'a neutral mark never turns live').toBe(false);
+  expect(neutralLive, 'a neutral mark never turns live, but an aura in its Strike').toBe(false);
   expect(hit, 'the places the card hurts').toEqual(hits.map(() => true));
   expect(missed, 'the places beside it').toEqual(misses.map(() => false));
   if (hits.length === 0) expect(seen.laid.every((l) => !l.harm), 'a card of no damage lays neutral marks only').toBe(true);

@@ -28,7 +28,7 @@ describe('Coven Mire-Witch (ENEMIES-elites.md l.196)', () => {
   it('Drowned Toll: the circles of its tell print the contract\'s neutral mark `spot`, one a child told, and no other mark does (l.207, l.21; R71)', () => {
     summonPrintsSpots('Drowned Toll, Coven Mire-Witch');
   });
-  it('Drowned Toll: the ring about her raft prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, and no circle of a child does (l.207; R71)', () => {
+  it('Drowned Toll: the ring about her raft prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, stands locked through the Strike, and no circle of a child does (l.207; R71; the lead, 6:15 AM)', () => {
     const { t, ring } = ringPrintsAura('Drowned Toll, Coven Mire-Witch');
     for (const h of t.marks) if (h !== ring) expect(h.mark?.kind).not.toBe(ring.mark!.kind);
   });

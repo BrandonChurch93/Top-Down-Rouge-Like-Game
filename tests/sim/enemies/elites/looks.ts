@@ -4,6 +4,9 @@
 // 5:56 AM MT: "The summons' circles carry the contract's 'spot' ... with the two auras (LA3 Drowned Toll, LA8
 // Harmonic Cadence), as ONE rev of their own, red first"; of the LA2 Pack Snarl's and the LA4 Solar
 // Standard's rings: "YES, your pick, both 'aura' ... red first, one test each".
+// The lead's ruling of 6:15 AM MT: "for a cast of the kind aura the rules hand the mark a live length of the
+// cards Strike (the Rally 0.20 s, 12 steps; each other aura by its own card), so the locked ring stands through
+// the strike; today with live 0 it stands one step".
 // One helper for the tests of the cards, each in its elite's own file: the card is begun on the elites' bed
 // with the rider where its "When" has him (./bed PLAYS, as the card's own test), and the marks of its tell's
 // first tick are handed back. No number is typed: a size is the card's, read by its key.
@@ -11,7 +14,7 @@ import { expect } from 'vitest';
 import { isNeutralMarkKind, neutralMarkStrays } from '../../../../src/sim/contract/index';
 import type { Hazard, NeutralMarkKind } from '../../../../src/sim/contract/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
-import { makeEliteBed, PLAYS, start } from './bed';
+import { half, makeEliteBed, PLAYS, start } from './bed';
 import type { EliteBed } from './bed';
 
 export interface Tell {
@@ -26,12 +29,12 @@ export interface Tell {
   circles(key: string): Hazard[];
 }
 
-/** The card begun on its elite's bed, as its own test begins it. */
-export function tellOf(heading: string): Tell {
+/** The card begun on its elite's bed, as its own test begins it. `takes`: the rider's own module takes the hits of every tick (./bed). */
+export function tellOf(heading: string, takes = false): Tell {
   const play = PLAYS.find((p) => p.heading === heading);
   if (!play) throw new Error(`No play of ${heading}`);
   const n = (key: string): number => eliteNumber(heading, key);
-  const bed = makeEliteBed(heading.slice(heading.indexOf(',') + 1).trim());
+  const bed = makeEliteBed(heading.slice(heading.indexOf(',') + 1).trim(), takes);
   const r = play.rider(n);
   bed.rider(r.x, r.y);
   play.setup?.(bed, n);
@@ -84,15 +87,46 @@ export function summonPrintsSpots(heading: string): Tell {
   return t;
 }
 
-/** A rally's ring about the body (the key names its radius): one, printing 'aura' from the tell's first tick to its last. */
+/**
+ * A rally's ring about the body (the key names its radius): one, printing 'aura' from the tell's first tick to
+ * its last, and then locked through the card's Strike (the lead's ruling of Dec 5, 2026, 6:15 AM MT): the
+ * hazard is live for the Strike's ticks and no longer, the ring where it was laid with the word and the shape
+ * as written, and it hurts nobody: the rider's own module takes every tick's hits with him inside the ring,
+ * and none lands.
+ */
 export function ringPrintsAura(heading: string, key = 'reach_L'): { t: Tell; ring: Hazard } {
   const AURA: NeutralMarkKind = 'aura';
-  const t = tellOf(heading);
+  const t = tellOf(heading, true);
   const rings = t.circles(key);
   expect(rings).toHaveLength(1);
   const ring = rings[0]!;
   expect(ring.shape).toEqual({ kind: 'circle', x: t.bed.e.pos.x, y: t.bed.e.pos.y, r: t.n(key) });
   printsNeutral(ring, AURA, t.tellAt);
   holdsToTellsEnd(t, rings, AURA);
+  // The Strike: the card's own time, read by its key.
+  const strike = t.bed.ctx.ticks(t.n('strike_s'));
+  expect(strike).toBeGreaterThan(0);
+  expect(ring.liveAt - t.tellAt).toBe(t.bed.ctx.ticks(t.n('tell_s')));
+  expect(ring.endAt - ring.liveAt).toBe(strike);
+  const drawn = { ...ring.shape };
+  // He rides into the ring for the Strike: midway between its middle and its rim.
+  if (ring.shape.kind !== 'circle') throw new Error('A ring is a circle');
+  const inside = { x: ring.shape.x + half(ring.shape.r), y: ring.shape.y };
+  t.bed.rider(inside.x, inside.y);
+  for (let i = 0; i < strike; i++) {
+    t.bed.step();
+    const now = t.bed.hazards().find((h) => h.id === ring.id);
+    expect(now, `the ring on the Strike's tick ${i}`).toBeDefined();
+    expect(now).toMatchObject({ phase: 'live', effect: 'none', raw: 0, tellAt: t.tellAt });
+    expect(now!.shape).toEqual(drawn);
+    expect(now!.mark).toEqual({ kind: AURA, shape: drawn, from: t.tellAt });
+    expect(neutralMarkStrays(now!)).toBe(false);
+    expect(t.bed.touched(inside)).toBe(false);
+  }
+  expect(t.bed.state.clock.tick).toBe(ring.endAt - 1);
+  // The tick after the Strike's last: the ring is off the ground.
+  t.bed.step();
+  expect(t.bed.hazards().some((h) => h.id === ring.id)).toBe(false);
+  expect(t.bed.hits).toEqual([]);
   return { t, ring };
 }

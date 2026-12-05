@@ -31,17 +31,19 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
   // "the 3.20 L gold circle" (l.278). The lead's ruling of Dec 5, 2026, 5:56 AM MT: "YES, your pick, both
   // 'aura' ... The Solar Standard's ring lies about her planted staff point and stays when she walks on, so
   // its mark's shape is the zone's own and not her body's: hold that in its test."
-  it('Solar Standard: the ring of its tell prints the contract\'s neutral mark `aura`, and the shape it is drawn by is the zone\'s own: where the staff is planted at the strike, at the zone\'s reach (l.273, l.275, l.278; R71)', () => {
+  it('Solar Standard: the ring of its tell prints the contract\'s neutral mark `aura`, and the shape it is drawn by is the zone\'s own: where the staff is planted at the strike, at the zone\'s reach, locked through the Strike and following nobody (l.273, l.275, l.278; R71; the lead, 6:15 AM)', () => {
     const { t, ring } = ringPrintsAura('Solar Standard, Sun-Priestess');
-    // The tell's last tick is ridden; the next is the strike's first, where the staff is planted.
+    // The Strike is ridden to its end: the staff was planted on its first tick, and the zone stands on.
     const drawn = { ...ring.mark!.shape };
-    expect(t.bed.bag().zone).toBeNull();
-    t.bed.step();
-    expect(t.bed.state.clock.tick).toBe(ring.liveAt);
+    expect(t.bed.state.clock.tick).toBe(ring.endAt);
     const zone = t.bed.bag().zone;
     expect(zone).not.toBeNull();
     expect(drawn).toEqual({ kind: 'circle', x: zone!.x, y: zone!.y, r: zone!.r });
     expect(zone!.r).toBe(t.n('reach_L'));
+    // The ring followed nobody through the Strike (./looks: the shape of every tick is the shape laid), and
+    // the zone it marked outlasts it by the card's own time.
+    expect(zone!.until - ring.liveAt).toBe(t.bed.ctx.ticks(t.n('duration_s')));
+    expect(zone!.until).toBeGreaterThan(ring.endAt);
   });
   it('Sunburst Split-Orb: one shot, then a pair that splits sideways where it stops', () => {
     prove({
