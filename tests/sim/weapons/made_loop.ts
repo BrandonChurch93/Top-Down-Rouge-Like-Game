@@ -87,9 +87,9 @@ export function ofLand(land: number, role: string): Met {
   return { land, code, name: row.name, body: bodyId(data, code, row.name), level: `${code}.${met}` as LevelId };
 }
 
-/** A body of the level's land at a place, by the enemies' own spawn. */
-export function put(m: Made, body: DataId, pos: Vec): Enemy {
-  const e = m.modules.enemies.spawn(m.sim.state, m.sim.ctx, { body, form: 'regular', pos: { x: pos.x, y: pos.y }, hpMult: WHOLE, hp: null, slot: NO_SLOT });
+/** A body of the level's land at a place, by the enemies' own spawn; its health is its own times `hpMult` (SpawnRequest.hpMult). */
+export function put(m: Made, body: DataId, pos: Vec, hpMult: number = WHOLE): Enemy {
+  const e = m.modules.enemies.spawn(m.sim.state, m.sim.ctx, { body, form: 'regular', pos: { x: pos.x, y: pos.y }, hpMult, hp: null, slot: NO_SLOT });
   m.put.push(e);
   return e;
 }
