@@ -2,6 +2,20 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 2:37 AM MT: T46's ONE DATA SHA, handed in: the whole run and what it stood on
+
+MOVES src/data/MANIFEST.json: the data set goes from 0f26f690aa414b238079a1200558ddea38d8d498f8df19a8e9507e328f521504 (main 739c642a, T45) to d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a. It holds DV53, DV54, DV55 (the two blocks below).
+
+- THE WHOLE RUN, MEASURED, ALONE (nothing beside it on my machine but two mails and reads of small files), niced: 1:51:07 to 2:35:15 AM MT on 557780eef464f60a52ad31670f764f155bc96c5e. data:check 0, plan-values 0, touch-wordings 0, tsc 0, build 0, hostcheck PASS. npm test exit 1: 1,200 files, 1,197 passed, 3 failed; 19,781 tests, 19,671 passed, 7 failed, 6 expected fail, 82 skipped, 15 todo; 2,600.40 s. Free disk after it: 9.4 GB of 25.
+- THE THREE RED FILES, each explained:
+  1. tests/ui/words-made.test.ts, 3 tests (la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3, window ipad), l.106: "expected '0f26f690...' to be 'd9acfedf...'": the stored rides carry T45's data set; this sha moves it. T46's JOIN OWES THE NINE RIDES MADE ANEW on d9acfedf (the lead orders them at the cut, its mail of 2:25 AM MT).
+  2. tests/ui/ride-list.test.ts, 3 tests (the same three rides), l.179: the same line, the same cause, the same cure. (The pre-measure of 12:50 AM MT did not hold this file: it came with T45's join.)
+  3. tests/sim/weapons/made_7b_under_ground.test.ts, 1 test, l.139 "expected 1 to be greater than 1": the bed the weapons' helper mended; the mend is in main 739c642a and was not in the tree of the run (see the next line). MEASURED on the hand-in head after the merge of main: this file green.
+- WHAT THE RUN STOOD ON: the head of trial/t45 the lead named, b36c46b9, with `node pipeline/assets-rows.mjs --write` run once (by the lead's order of 1:43 AM MT) and my rows. T45 landed at 2:19 AM MT as main 739c642a with one file more than that order named, tests/sim/weapons/made_7b_under_ground.test.ts. MEASURED by diff: the run's commit against main 739c642a shows my own paths (9 of pipeline/, 12 of src/data/, 2 of tests/data/, this report) and that ONE test file, nothing else (ASSETS.md is byte equal); the hand-in head against the run's commit shows that one test file alone; the hand-in head against main shows my own paths alone. By the lead's yes of 2:25 AM MT no second whole run was made: on the hand-in head I ran tsc (0), data:check (0, d9acfedf) and 75 files (that one file, tests/tools, tests/data, engine-math, no-clock, line-break): 75 passed, 624 tests passed, 1 skipped, 0 failed (2:36 AM MT).
+- NOT RUN on the hand-in head: the whole npm test, the build, hostcheck (run on the tree short of the one test file, as said), the gate, the stored rides' replay on the new data set (the riders' builder's, at the join).
+- Addenda at this merge of main: none new; 029 is the newest (MEASURED by the list of kit/addenda).
+- A whole run thrown away before it: 1:41:28 to 1:50:06 AM MT, on the tree before the ASSETS command (the block below).
+
 ## Dec 5, 2026, about 1:45 AM MT: THE ONE DATA SHA FOR T46: DV53, DV54 and DV55 (the Plunderer's three rows), over T45's join
 
 MOVES src/data/MANIFEST.json: data set d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a (T45's join holds my 9bd68100's 0f26f690...). Settings 1,284 (1,282 before); strings 808. This block was written BEFORE the whole run of the hand-in, so that the handed-in sha holds it; the whole run's counts are in the hand-in mail and in the block above this one when there is one.
