@@ -1,5 +1,31 @@
 # effects_painter: report (newest on top)
 
+## FX 41, NOT YET A HAND-IN: THE STRAY COIN AND THE KNIVES' LEG OUT OF dev/ INTO THE GAME, RED FIRST; THE STRAY COIN'S PLACE IN THE SCENE'S LIST HELD BY AN EXPECTED FAIL (written 3:40 PM MT, Dec 5, 2026)
+
+Start 2:32 AM MT, Dec 3; 3668 working minutes at this writing. Takes: 33 made, all `gpt_image_2_6_flare`; none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+TWO FILES THE GAME LOADS MOVED (`src/world/effects/strays.ts`, new; `src/world/effects/index.ts`): NO WHOLE RUN YET, so this is NOT a hand-in and no sha of it is mailed as one. The whole run is made on the round's head by a merge once main moves (main is c2535c66 still, read at 3:33 PM MT; my T49 hand-in 213eb4c1 is not in it yet).
+
+THE LEAD'S WORDS OF 3:36 PM MT: FX 40 (the Great Barrel) is received and not looked at: NOTHING of it is built into the game before his ruling, no take. On the stray coin: "YES, your pick stands: the scene lists the coin_stray item BEFORE the gems (after the hazards under bodies), so that it lies under gems, coins, pickups, chests and bodies; the cost you name ... is taken ... your test stands as an expected fail until the scene hands the item. Go on with the test and the legs red tests."
+
+WHY THE ASK (READ in `src/scenes/level/model.ts` of main c2535c66): the list is the order of drawing (l.2); gems, coins, pickups and chests are listed at l.2002 to 2014, before the bodies; the scene's effects, every burst among them, at l.2534, after the bodies and the shots. A stray coin listed as any other burst would lie OVER every pickup and gem, and no painter can change the list.
+
+RED FIRST (MEASURED, commit cd4c42fb of this branch, "FX 41 RED"): `npx vitest run tests/world/effects/strays-order.test.ts tests/world/effects/strays.test.ts`: 2 files failed, no test run ("Cannot find module '../../../src/world/effects/strays'").
+
+THE BUILD:
+- `src/world/effects/strays.ts`: the draft's `dev/strays.ts` moved whole (the coin, the leg, their PICKS as on the two sheets), with `STRAY_KIND` (`burst`), `STRAY_LOOKS` (`coin_stray`, `flick_leg`), `strayPainter(look, book, facts)`. `dev/strays.ts` now hands the game's file on to the dev page. THE QUARREL IS A STAND-IN for the Runner's knife, said in the file's head (the lead's ruling 4).
+- `src/world/effects/index.ts`: a line a look on the kind `burst` for the shared pack, before the shot's line (which stays the last); `strayFacts()` (kit card R2, Tell, count; the data's `shot_flight_height_L`); `flickLegTicks()` (the Strike time of kit card R2 by name: RULED 1); `strayCoinDropTicks()` and `strayCoinLifeTicks()` (of the data's `plunderer_burst_s`). No number of the game is typed.
+- The item each painter reads: coin_stray: id, x, y his ground point at the drop, size his radius, angle his way, t the share of its life. flick_leg: id, x, y the hand on the leg's first tick, x2, y2 the root, size the knife's half breadth, t the share of the leg (1 on the release tick). On a tree before the scene's T50 no item carries the looks and the lines answer nothing.
+- NOT BUILT: the chest's point from the bodies builder's `chest.json` (it is on agent/world-bodies-flier d5a584a08, not on main): the coin still leaves at my pick C3 (0.5 of his radius back, 2.4 up; his file says about 0.59 back and 2.2 up of a 0.24 L radius in the run). Owed when his file is on main.
+
+THE TESTS (MEASURED after the build): `npx tsc --noEmit -p .`: no output. `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 27 files, 451 passed, 0 failed, 2 expected fail (the old control of mutations.test.ts and the new one below). No build, no whole run.
+- `tests/world/effects/strays.test.ts`, 17 tests: the lines of index.ts; the leg's ticks, the coins of a burst and the facts by name; a coin never before his feet (five ways, eight ids, ten shares), falls, skips, lies, fades, is discs of the code alone with the dark line under its gold, differs by its id and is the same asked twice; the leg starts in the hand and ends on the root, lays one missile a knife at the flight's height with its shadow and its streak behind it and no other shape, nothing before its first tick or after the release; each look's painter on the scene's item.
+- THE TESTS BITE (MEASURED, four changes of `strays.ts`, each run and undone): the coin thrown forward: 1 failed; the knife at ground height: 1 failed; the leg ending short of the root: 2 failed; the painter's look `pieces` for `both`: 1 failed.
+- `tests/world/effects/strays-order.test.ts`, 4 tests, on the SCENE'S OWN LIST: a Camp Looter the rules put into his Sprint burst (the bed of the Plunderer's own tests, `tests/sim/enemies/handbed.ts`, read, not written), two gems and a coin of the rules laid behind him. (1) the bed is true (he sprints; every list holds the two gems, the coin and his body); (2) AN EXPECTED FAIL, `it.fails`: a list of his burst holds a stray coin. The day the scene lists it this test passes, vitest calls that a failure, and I make it `it`; (3) THE CONTROL: the reading tells a right list from three wrong ones made by hand; (4) no stray coin of any list is listed after the first gem, coin, pickup, chest or body: TRUE OF NO COIN TODAY (no list holds one), it bites from the day (2) turns.
+- `tests/world/effects/steel.test.ts`: the count of the lines on `burst` now holds the two stray looks.
+
+NOT DONE: the whole run and the hand-in (on the round's head); the knife's takes (after the leg is green IN THE GAME: it needs the scene's item); the chest's point from his file; stills of the game's own painters on the scene's items (none listed yet).
+
 ## A DRAFT SHEET BEFORE A BUILD: THE GREAT BARREL'S BURST (card Bo4); THE LEAD'S FIVE RULINGS ON THE LEG AND THE COINS WRITTEN DOWN (written 3:32 PM MT, Dec 5, 2026)
 
 Start 2:32 AM MT, Dec 3; 3660 working minutes at this writing. Takes: 33 made, all `gpt_image_2_6_flare`; NONE NEW (the draft is NO TAKE: the keg's own pieces; fx-keg stands at 2 of 12). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

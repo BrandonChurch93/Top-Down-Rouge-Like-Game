@@ -9,7 +9,7 @@
 import * as world from '../index';
 import * as bodies from '../bodies/index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
-import { behaviourAttackNumber, enemyAttackNumber, kitCardNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { behaviourAttackNumber, enemyAttackNumber, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
 import type { BehaviourAttackCard, EnemyAttackCard } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
@@ -31,6 +31,8 @@ import { SWING_KIND, hookSwing } from './swing';
 import type { HookLook, SwingFacts } from './swing';
 import { RALLY_LOOK, rallyAura } from './banner';
 import { KEGS, KEG_KIND, KEG_LOOKS, kegBlastLife, kegPainter } from './kegs';
+import { STRAY_KIND, STRAY_LOOKS, coinDropTicks, coinLifeTicks, strayPainter } from './strays';
+import type { StrayFacts } from './strays';
 import type { KegFacts } from './kegs';
 import { shotPainter } from './shots';
 import { unbrokenWave } from './unbroken';
@@ -402,6 +404,36 @@ export function kegBlastLifeTicks(): number {
   return kegBlastLife(kegFacts().strikeTicks);
 }
 
+/**
+ * What the leg of the Runner's knives reads by name: how many knives a flick throws (kit card R2, Tell, count), the
+ * height a shot flies at (the data's `shot_flight_height_L`).
+ */
+export function strayFacts(): StrayFacts {
+  return { knives: kitNumber('R2', 'Tell', 'count'), flightL: settingNumber('shot_flight_height_L') };
+}
+
+/**
+ * The ticks the scene lists the leg of the Runner's knives for, the last ticks of the tell (the look `flick_leg`;
+ * its `t` is the share of them that is spent, 1 on the release tick): the Strike time of kit card R2 (the lead's
+ * ruling of Dec 5, 2026, 3:14 PM MT: "the legs length is the cards Strike time, 15 ticks").
+ */
+export function flickLegTicks(): number {
+  return Math.max(1, ticksOf(kitCardDurationS('R2', 'Strike')));
+}
+
+/** The ticks of a Camp Looter's Sprint burst (the data's `plunderer_burst_s`). */
+const looterBurstTicks = (): number => ticksOf(settingNumber('plunderer_burst_s'));
+
+/** The ticks of a Sprint burst (0 its first) on which the scene drops a stray coin (the look `coin_stray`). */
+export function strayCoinDropTicks(): number[] {
+  return coinDropTicks(looterBurstTicks());
+}
+
+/** The ticks the scene lists a stray coin for (its `t` is the share of them that is spent). */
+export function strayCoinLifeTicks(): number {
+  return coinLifeTicks(looterBurstTicks());
+}
+
 /** What the sheets give (src/world/index.ts): read where it stands, so this file builds before and after. */
 interface Sheets {
   paint?(pack: string, kind: WorldKind, look: string, form: string, painter: WorldPainter): void;
@@ -446,6 +478,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and lays nothing, and the rules' own ring and lane stand as the scene draws them. The blast alone reads the
   // player's Effect brightness (kegs.ts, PICK K10); every keg reads the word of `flashing` off the sink itself.
   for (const look of KEG_LOOKS) paint(PACK, KEG_KIND, look, any, kegPainter(look, frameInfo, kegFacts, false, effects) as WorldPainter);
+  // The Camp Looter's stray coins and the leg of the Runner's knives from the hand to the root (strays.ts; the
+  // lead's rulings of Dec 5, 2026, 3:14 PM and 3:36 PM MT). The two looks are the scene's from its T50 on: on a
+  // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares: the
+  // coin is the code's own paint, the knife the shared pack's painted quarrel (a stand-in, said in strays.ts).
+  for (const look of STRAY_LOOKS) paint(PACK, STRAY_KIND, look, any, strayPainter(look, frameInfo, strayFacts) as WorldPainter);
   // The three marks of a body the scene laid by its own code (R62). The kind is a word of the contract from
   // SCENE 29 on; on a tree before it no item of the kind is listed and the lines answer nothing.
   for (const look of STATUS_LOOKS) paint(PACK, STATUS_KIND as WorldKind, look, any, statusPainter(look, frameInfo));
@@ -464,7 +501,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + STRAY_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
 }
 
 export { PART };

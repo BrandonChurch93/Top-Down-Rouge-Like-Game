@@ -62,6 +62,11 @@ function listsOfABurst(): { lists: (readonly DrawItem[])[]; sprinted: boolean } 
 }
 
 const strays = (list: readonly DrawItem[]): number[] => list.flatMap((it0, i) => (it0.kind === STRAY_KIND && it0.look === COIN_STRAY ? [i] : []));
+/** Every stray coin of a list is listed before the first thing it must lie under (true of a list that holds none). */
+function everyStrayUnder(list: readonly Pick<DrawItem, 'kind' | 'look'>[]): boolean {
+  const first = list.findIndex((it0) => (OVER_IT as readonly string[]).includes(it0.kind));
+  return list.every((it0, i) => !(it0.kind === STRAY_KIND && it0.look === COIN_STRAY) || first < 0 || i < first);
+}
 
 describe('a stray coin and the things of the rules', () => {
   it('the bed is true: the rules put the Looter into his Sprint burst, and the scene lists the gems, the coin and his body on every tick of it', () => {
@@ -78,12 +83,16 @@ describe('a stray coin and the things of the rules', () => {
     const { lists } = listsOfABurst();
     expect(lists.some((list) => strays(list).length > 0)).toBe(true);
   });
+  it('THE CONTROL: the reading tells a right list from a wrong one: a stray coin before the gem is under it, one listed with the scene\'s effects after the bodies is over it', () => {
+    const k = (kind: string, look = ''): Pick<DrawItem, 'kind' | 'look'> => ({ kind, look }) as Pick<DrawItem, 'kind' | 'look'>;
+    expect(everyStrayUnder([k('ground'), k('hazard'), k(STRAY_KIND, COIN_STRAY), k('gem'), k('coin'), k('enemy'), k(STRAY_KIND, 'keg_blast')])).toBe(true);
+    expect(everyStrayUnder([k('ground'), k('gem'), k('coin'), k('enemy'), k(STRAY_KIND, COIN_STRAY)])).toBe(false);
+    expect(everyStrayUnder([k('ground'), k('gem'), k(STRAY_KIND, COIN_STRAY), k('enemy')])).toBe(false);
+    expect(everyStrayUnder([k('ground'), k(STRAY_KIND, COIN_STRAY), k('enemy'), k(STRAY_KIND, COIN_STRAY)])).toBe(false);
+  });
   it('no stray coin of any list lies over a gem, a coin, a pickup, a chest or a body: each is listed before the first of them (no list holds one before the scene hands it)', () => {
     const { lists } = listsOfABurst();
-    for (const list of lists) {
-      const first = list.findIndex((it0) => (OVER_IT as readonly string[]).includes(it0.kind));
-      expect(first).toBeGreaterThanOrEqual(0);
-      for (const i of strays(list)) expect(i).toBeLessThan(first);
-    }
+    expect(lists.length).toBeGreaterThan(1);
+    for (const list of lists) expect(everyStrayUnder(list)).toBe(true);
   });
 });
