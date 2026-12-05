@@ -26,6 +26,8 @@ from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'assets-src', 'floor-la1'))
+from stand import stands, STAND  # noqa: E402 (the top of what stands, by column: assets-src/floor-la1/stand.py)
 SETTINGS = json.load(open(os.path.join(ROOT, 'src', 'data', 'settings.json')))
 THINGS_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'things.json')
 
@@ -277,7 +279,9 @@ def build():
         ax = ((bx0 + bx1) / 2 - px0) * factor
         ay = (by1 - py0) * factor - FOOT_UP * BODY_PX
         files[name + '.png'] = png_bytes(out)
-        frames.append({'name': name, 'file': name + '.png', 'anchor': [round(ax, 2), round(ay, 2)], 'from': 'original/' + original})
+        # a whole prop stands in a body's way and a body can stand behind it: the top of what stands, by column
+        # (the lead's ruling of Dec 4, 2026, 3:53 PM MT: "crate, barrel"); its break frames and the loose things say nothing
+        frames.append({'name': name, 'file': name + '.png', 'anchor': [round(ax, 2), round(ay, 2)], 'from': 'original/' + original, **stands(np.asarray(out)[..., 3], clean=True)})
         looks.append({'kind': 'prop', 'look': look, 'form': '*', 'sets': {'still': [name]}})
         facts[name] = {'original': 'original/' + original, 'original_sha256': sha(open(path, 'rb').read()),
                        'body_px_in_the_original': bx1 - bx0, 'scaled_by': round(factor, 6), 'px': [out.width, out.height]}
@@ -396,6 +400,7 @@ def build():
         'pack': 'la1',
         'size': {'px': BODY_PX, 'setting': SETTING, 'times': TIMES},
         'anchor': 'centre',
+        'stand': STAND,
         'frames': frames,
         'looks': looks,
         'made_by': 'assets-src/props-la1/make.py',

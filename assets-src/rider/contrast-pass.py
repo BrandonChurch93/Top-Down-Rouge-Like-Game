@@ -223,6 +223,35 @@ def rig_stamp():
     return hashlib.sha256('\n'.join(lines).encode()).hexdigest()
 
 
+# ---- the marked floor of the windows (contrast-marks.json: the lead's working pick for land 1 alone, not the plan's)
+FLOOR = json.load(open(os.path.join(HERE, 'contrast-marks.json')))['windowsFloor']
+
+
+def under_the_floor(at_the_windows):
+    """The patches whose band, at a window's own pixels, lies under the marked floor: `<window>, <patch>: <band>`."""
+    return [f"{name}, {r['patch']}: the band {r['band']:.2f}, the figure inside the edge {r['bare']:.2f}"
+            for name, w in at_the_windows.items() for r in w['patches'] if r['band'] < FLOOR['value']]
+
+
+def stop_under_the_floor(at_the_windows, result=None):
+    """THE BAKE STOPS HERE when a patch lies under the floor: no proof is written, so the rig baked before this run
+    stands with no proof of its own (tests/world/rider/contrast.test.ts holds the proof to the rig), and the patches
+    go to the lead. What was measured is kept for him under out/ (never committed): out/work/rider/contrast-stopped.json."""
+    low = under_the_floor(at_the_windows)
+    if low:
+        if result is not None:
+            os.makedirs(os.path.join(ROOT, 'out/work/rider'), exist_ok=True)
+            json.dump(result, open(os.path.join(ROOT, 'out/work/rider/contrast-stopped.json'), 'w'), indent=1)
+        sys.exit(f"THE BAKE STOPS: at the windows' own pixels on {FLOOR['land']} {len(low)} patch(es) lie under the marked floor of {FLOOR['value']} "
+                 f"(assets-src/rider/contrast-marks.json). No proof is written. To the lead:\n  " + '\n  '.join(low))
+
+
+# --check <a contrast.json>: the floor's check alone on a proof already written (nothing is measured or written)
+if '--check' in sys.argv:
+    stop_under_the_floor(json.load(open(sys.argv[sys.argv.index('--check') + 1]))['atTheWindows'])
+    print(f"no patch under the marked floor of {FLOOR['value']}")
+    sys.exit(0)
+
 # --cape bare (with --quick only: nothing is written): the measure of the look `bare` of src/world/rider/index.ts
 # (CapeLook), the cape without the rig's edge, on the rig that stands
 BARE = '--cape' in sys.argv and sys.argv[sys.argv.index('--cape') + 1] == 'bare'
@@ -247,7 +276,12 @@ def main():
         return
     ref, floors = plan_floors(pass_px)
     result['atThePlansHeightOnThePlansFloor'] = dict(pxPerL=round(pass_px, 2), floor=ref, patches=measure(floors, pass_px)) if floors else dict(floor=ref, patches=[], why='the picture is not in this clone\'s objects')
-    result['atTheWindows'] = {name: dict(pxPerL=px, patches=[{k: r[k] for k in ('patch', 'worstKey', 'after', 'before', 'passes')} for r in measure(build_floors(px), px)]) for name, px in sorted(set(windows.items()))}
+    # at the windows two numbers a patch (the lead's ruling of Dec 4, 2026, 3:56 PM MT, point 2): `band`, the edge as
+    # the game lays it against the ground (`after`), and `bare`, the figure inside the edge against the same patch of
+    # ground, with no edge and no contact shadow (`before`, as this script always measured it)
+    result['atTheWindows'] = {name: dict(pxPerL=px, patches=[dict({k: r[k] for k in ('patch', 'worstKey', 'after', 'before', 'passes')}, band=r['after'], bare=r['before']) for r in measure(build_floors(px), px)]) for name, px in sorted(set(windows.items()))}
+    result['windowsFloor'] = FLOOR
+    stop_under_the_floor(result['atTheWindows'], result)
     def verdict(rows):
         return dict(patches=len(rows), passing=sum(r['passes'] for r in rows), least=min((r['after'] for r in rows), default=None))
     result['summary'] = dict(
@@ -281,6 +315,9 @@ def main():
     sheet.save(os.path.join(PROOF, name))
     print(name)
     print(json.dumps(result['summary']))
+    print(f"at the windows' own pixels, band / the figure inside the edge (the pass {PASS}, the marked floor {FLOOR['value']} on {FLOOR['land']}):")
+    for wname, w in result['atTheWindows'].items():
+        print(f"  {wname} ({w['pxPerL']} px a L): " + '; '.join(f"{r['patch']} {r['band']:.2f} / {r['bare']:.2f}" for r in w['patches']))
     for r in result['atThePlansHeight']['patches']:
         k = r['keys'][r['worstKey']]
         print(f"  {r['patch']:16s} worst {r['worstKey']:9s} before {r['before']:.2f} after {r['after']:.2f} median {k['median']:.2f} at the pass {k['shareAtPass']:.2f} no ink {k['shareWithNoInkInReach']:.2f} {'pass' if r['passes'] else 'FAIL'}")

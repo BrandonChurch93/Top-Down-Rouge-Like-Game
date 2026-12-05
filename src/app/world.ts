@@ -14,6 +14,12 @@ export interface WorldDoor {
   leave(level: string): void;
   /** One line a failed load; empty where all stands. */
   faults(): readonly string[];
+  /**
+   * The packs the level draws from (the common pack and the land's) that EXIST and do not stand, read after
+   * `enter` has answered: a load that failed. Empty where all stands, and where a pack does not stand because
+   * there is none (its pictures are owed: the plan's stand-ins). Absent on a door that names none.
+   */
+  missing?(level: string): readonly string[];
 }
 export type Install = (base?: string) => WorldDoor;
 
@@ -21,7 +27,23 @@ export type Install = (base?: string) => WorldDoor;
 export const noWorld: Install = () => ({ ready: Promise.resolve(false), enter: () => Promise.resolve(false), leave: () => {}, faults: () => [] });
 
 /** The install of src/world/index.ts where it exports one; none until then, with no edit here when it comes. */
-export const installOfWorld = (): Install => (world as { install?: Install }).install ?? noWorld;
+const installed = (): Install => (world as { install?: Install }).install ?? noWorld;
+/**
+ * The same door with `missing` (R119 (a)), read off what src/world/index.ts gives today: a pack is one that
+ * exists and does not stand where it is not entered and the door has a fault line of it (`<pack>: <why>`; a
+ * pack on no list is never asked for and has none). A door that names its own `missing` keeps it.
+ * PICK (the ruling of Dec 4, 2026, 2:58 PM MT names the rule and no door word): read here from the door's own
+ * exports, with no edit of src/world/; a word `missing` of the door's own replaces this with no edit here.
+ */
+export const installOfWorld = (): Install => (base) => {
+  const door = installed()(base);
+  if (door.missing !== undefined) return door;
+  const { SHARED, packOf, entered } = world as Partial<Pick<typeof world, 'SHARED' | 'packOf' | 'entered'>>;
+  if (SHARED === undefined || packOf === undefined || entered === undefined) return door;
+  const missing = (level: string): readonly string[] =>
+    [...new Set([SHARED, packOf(level)])].filter((pack) => !entered(pack) && door.faults().some((line) => line.startsWith(`${pack}: `)));
+  return { ready: door.ready, enter: (level) => door.enter(level), leave: (level) => door.leave(level), faults: () => door.faults(), missing };
+};
 
 /** The part of a scene that takes the player's graphics quality (the level's view; absent on a scene that has none). */
 export interface TakesQuality { setQuality?(word: string | null): void }
@@ -59,8 +81,9 @@ export interface WorldReport { level: string | null; entering: boolean; painted:
 
 /**
  * The lines of the page's stand-ins list for packs that did not load: one a fault, none where all stands. A
- * failed pack is no fault of the run: the door answers false, the level begins at once on its stand-ins, and
- * the player is told nothing (the plan names no words for it); the fault is named here and in `report().faults`.
+ * pack that exists and did not load starts no level (R119, the lead's ruling of Dec 4, 2026, 2:58 PM MT:
+ * `ask`, and the plate of src/ui/land-refused.ts); under the dev switch that rides on stand-ins on purpose
+ * the level begins on them. Either way the fault is named here and in `report().faults`.
  */
 export function failedPacks(report: WorldReport): { id: string; what: string; endsWhen: string }[] {
   return report.faults.map((fault) => ({ id: 'world.pack', what: `A pack of the painted world did not load, and what it paints is drawn as its stand-in: ${fault}`, endsWhen: 'The pack loads from the built site.' }));
@@ -79,6 +102,8 @@ export class WorldBoot {
   private coming: Promise<void> | null = null;
   /** The land asked for has answered. */
   private entered = false;
+  /** The askings of a press that have not answered yet (R119): while one runs the land is not let go. */
+  private asks = 0;
 
   /** Boot: the one install, once. */
   constructor(install: Install = installOfWorld()) { this.door = install(); }
@@ -104,8 +129,36 @@ export class WorldBoot {
     return mine;
   }
 
-  /** The level ended and no other stands: its pictures are freed. Safe where nothing was entered. */
+  /**
+   * The press that starts a level (R119 (a)): "every pack that level draws from (the common pack and the
+   * land's) must stand. A pack that does not stand is asked once more by the door, with no word. If it still
+   * does not stand the level does not start". True: the level may begin, and its own `begin` loads nothing
+   * again. False: the land is left; another asking asks the door anew, twice again.
+   * A pack that does not stand because there is none is no refusal (R119 (c)): its pictures are owed.
+   */
+  async ask(level: string): Promise<boolean> {
+    const refused = (): boolean => (this.door.missing?.(level).length ?? 0) > 0;
+    this.asks += 1;
+    try {
+      await this.begin(level);
+      if (!refused()) return true;
+      this.drop();
+      await this.begin(level);
+      if (!refused()) return true;
+      this.drop();
+      return false;
+    } finally {
+      this.asks -= 1;
+    }
+  }
+
+  /** The level ended and no other stands: its pictures are freed. Safe where nothing was entered, and nothing while a land is asked for. */
   end(): void {
+    if (this.asks > 0) return;
+    this.drop();
+  }
+
+  private drop(): void {
     if (this.level === null) return;
     this.door.leave(this.level);
     this.level = null;

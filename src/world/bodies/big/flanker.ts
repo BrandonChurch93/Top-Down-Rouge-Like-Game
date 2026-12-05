@@ -1,7 +1,8 @@
 // A giant of the Pack Flanker (game-plan/ENEMIES-bosses.md, the giants' table and card G2): the Giant Gargoyle
 // Hound of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.198 to l.209; the approved picture is EN3's
 // hound, bottom left), the Giant Dire Wolf of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.194 to
-// l.201) and the Giant Marsh Leech of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.196 to l.201). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
+// l.201), the Giant Marsh Leech of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.196 to l.201) and the Giant
+// Jackal Raider of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.222 to l.238). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
@@ -16,6 +17,7 @@ import { bigTimes, codeMotionOfBig, gaitLs, giantGait, giantMovePoseRate, giantS
 export const GIANT_HOUND_PART: PartName = 'body-la1-giant-gargoyle-hound';
 export const GIANT_WOLF_PART: PartName = 'body-la2-giant-dire-wolf';
 export const GIANT_LEECH_PART: PartName = 'body-la3-giant-marsh-leech';
+export const GIANT_JACKAL_PART: PartName = 'body-la4-giant-jackal-raider';
 
 /** The names the boss module gives a giant Pack Flanker's two attacks and the state between two lunges (src/sim/boss/index.ts). */
 const CUT_IN = 'cutin';
@@ -54,6 +56,10 @@ const POUNCE_CROUCH = 'pounce-crouch';
  * under the ruff, second jaw flares with shoulders canted, third teeth close under low forehead. One travel key
  * each: legs stretch, muzzle fixed") paints an impact a lane: a lunge shows its lane's impact as it leaves the
  * ground, then the travel key or keys, each for the same share of the lunge.
+ * A part with a travel key and ONE impact for every lane (the Giant Jackal Raider; its card,
+ * LA4-scorched-wastes.md l.237: "Strike (2 poses per lunge, used three times ...): travel pose, airborne horizontal
+ * lunge down the 2.25 L lane ...; impact pose, twin cross-slash at the leading edge") shows them in the card's own
+ * order in every lunge: the travel key or keys, then the impact.
  */
 function pounceOf(base: BigAttack, impacts: number, travel: number, strikeTicks: number): BigAttack {
   if (travel < 1) return base;
@@ -61,7 +67,7 @@ function pounceOf(base: BigAttack, impacts: number, travel: number, strikeTicks:
   return {
     ...base,
     strike: even(1 + travel, strikeTicks),
-    strikeFrames: Array.from({ length: impacts }, (_, lane) => [`${base.prefix}-strike-${lane + 1}`, ...after]),
+    strikeFrames: impacts === 1 ? [[...after, `${base.prefix}-strike-1`]] : Array.from({ length: impacts }, (_, lane) => [`${base.prefix}-strike-${lane + 1}`, ...after]),
   };
 }
 
