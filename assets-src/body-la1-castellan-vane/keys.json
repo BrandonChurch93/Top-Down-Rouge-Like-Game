@@ -1,5 +1,5 @@
 {
- "note": "Which key stands where on each sheet the picture tool returned (left to right). 'yardstick' is figure 1, the passed-in figure asked unchanged: it sets the sheet's scale and is no key. 'unused' is a pose of a kept sheet that is no key. `row` names what was passed in (rows.py). `approved` names the keys that are the approved picture's own three figures, cut from it and not from a take. `stance` names, for a key whose boots the cut cannot find by itself (a planted butt, a blade on the ground, a cloak's hem), the boots' own first and last column on the sheet; `ground` the ground line's row on the sheet where a key's lowest paint is not its boots. Set names are the giants' painter's (its mail of Dec 5, 2026, 6:19 AM MT): <set>-<n>, the phase in the set's name; entry and death are fixed names.",
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'yardstick' is figure 1, the passed-in figure asked unchanged: it sets the sheet's scale and is no key. 'unused' is a pose of a kept sheet that is no key. `row` names what was passed in (rows.py). `approved` names the keys that are the approved picture's own three figures, cut from it and not from a take. `stance` names, for a key whose boots the cut cannot find by itself (a planted butt, a blade on the ground, a cloak's hem), the boots' own first and last column on the sheet; `ground` the ground line's row on the sheet where a key's lowest paint is not its boots. Set names are the giants' painter's (its mail of Dec 5, 2026, 6:19 AM MT): <set>-<n>, the phase in the set's name; entry and death are fixed names. `sizeOf` names, on a retake of one key whose own cut figure was passed in, the key on whose body the sheet's size is read (cut-keys.py). `thrown` names takes that are no key and why.",
  "reference": {
   "key": "EN6 Castellan Vane, Phase I (the left figure of the approved picture)",
   "heightPx": 609,
@@ -201,8 +201,20 @@
     "yardstick",
     "p3-flinch-1",
     "p3-flinch-2",
-    "p3-rest-1"
-   ]
+    "unused"
+   ],
+   "say": "its fourth figure was the rest (p3-rest-1) until the lead's ruling of Dec 5, 2026, 12:11 PM MT on the strip of his heads; the rest is cut from t5_p3rest.png"
+  },
+  "t5_p3rest.png": {
+   "row": "passed-in/p3-rest-3.json",
+   "figures": [
+    "yardstick",
+    "unused",
+    "p3-rest-1",
+    "unused"
+   ],
+   "sizeOf": "p3-rest-1",
+   "say": "THE RETAKE OF THE REST'S HEAD (the lead's ruling of Dec 5, 2026, 12:11 PM MT; rest-row.py): the row is his own keys, figures 3 and 4 the rest as it was cut with the walk's head laid on by code. The body of figure 3 was passed in and asked unchanged, so the sheet's size is read on it (`sizeOf`), not on figure 1: the body under the new head is the size it was. Figure 4 is the second try of the same key, not taken."
   },
   "t1_p3hooktell.png": {
    "row": "passed-in/p3-four.json",
@@ -344,5 +356,10 @@
    723
   ]
  },
- "ground": {}
+ "ground": {},
+ "thrown": {
+  "say": "Takes of the retake of p3-rest-1 that are no key (the nine thrown before stand in RECIPE.md's table); the files lie in original/ untouched.",
+  "t3_p3rest.png": "the first take (passed-in/p3-rest.png, words alone asked the walk's head): the head came smaller by a part only, still broader than the bound",
+  "t4_p3rest.png": "the second take (passed-in/p3-rest-2.png, the walk's head laid on at its own size): the tool painted it broader again, with a heavy outline, over the bound"
+ }
 }

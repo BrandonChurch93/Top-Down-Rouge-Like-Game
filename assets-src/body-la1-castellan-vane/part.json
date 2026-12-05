@@ -299,7 +299,7 @@
     {
       "name": "p3-rest-1",
       "file": "keys/p3-rest-1.png",
-      "from": "original/t2_p3flinch.png"
+      "from": "original/t5_p3rest.png"
     },
     {
       "name": "p3-v5-tell-1",
@@ -764,7 +764,7 @@
     {
       "name": "edge-p3-rest-1",
       "file": "edge/p3-rest-1.png",
-      "from": "original/t2_p3flinch.png"
+      "from": "original/t5_p3rest.png"
     },
     {
       "name": "edge-p3-v5-tell-1",

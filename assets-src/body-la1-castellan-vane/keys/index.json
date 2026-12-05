@@ -149,6 +149,16 @@
    "boxBroad": 1.1865,
    "row": "passed-in/p3-four.json"
   },
+  "t5_p3rest.png": {
+   "size": 1.025,
+   "agrees": 0.815,
+   "boxTall": 1.0162,
+   "boxBroad": 1.0478,
+   "row": "passed-in/p3-rest-3.json",
+   "sizeOf": "p3-rest-1",
+   "yardstickSize": 0.995,
+   "yardstickAgrees": 0.751
+  },
   "t1_p3hooktell.png": {
    "size": 1.085,
    "agrees": 0.532,
@@ -1271,22 +1281,22 @@
    "stance": 188.5
   },
   "p3-rest-1": {
-   "sheet": "original/t2_p3flinch.png",
-   "sheetSha256": "a96ca9ccd8c453c1057bb2ab0147e152195829c63e2e08581c3caaa62ed50801",
+   "sheet": "original/t5_p3rest.png",
+   "sheetSha256": "9456b2a8b73ad804e5d4f081470210201cef116d34e82189d1a7ce5e059a9d25",
    "sheetBox": [
-    1733,
-    119,
-    2127,
+    1132,
+    124,
+    1521,
     671
    ],
-   "factor": 1.11476,
+   "factor": 1.10865,
    "box": [
-    838,
-    485,
-    439,
-    615
+    837,
+    494,
+    431,
+    606
    ],
-   "stance": 161.5
+   "stance": 163.0
   },
   "p3-v5-tell-1": {
    "sheet": "original/t1_p3hooktell.png",

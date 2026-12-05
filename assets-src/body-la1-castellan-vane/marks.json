@@ -809,16 +809,16 @@
    "sha256": "60df8fc1a135d251d52ec361e98c67c2b45d89a41497c8b36cc512fc1cf0c6eb"
   },
   "assets-src/body-la1-castellan-vane/keys/p3-rest-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t2_p3flinch.png",
-   "sha256": "a96ca9ccd8c453c1057bb2ab0147e152195829c63e2e08581c3caaa62ed50801"
+   "original": "assets-src/body-la1-castellan-vane/original/t5_p3rest.png",
+   "sha256": "9456b2a8b73ad804e5d4f081470210201cef116d34e82189d1a7ce5e059a9d25"
   },
   "assets-src/body-la1-castellan-vane/edge/p3-rest-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t2_p3flinch.png",
-   "sha256": "a96ca9ccd8c453c1057bb2ab0147e152195829c63e2e08581c3caaa62ed50801"
+   "original": "assets-src/body-la1-castellan-vane/original/t5_p3rest.png",
+   "sha256": "9456b2a8b73ad804e5d4f081470210201cef116d34e82189d1a7ce5e059a9d25"
   },
   "assets-src/body-la1-castellan-vane/flash/p3-rest-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t2_p3flinch.png",
-   "sha256": "a96ca9ccd8c453c1057bb2ab0147e152195829c63e2e08581c3caaa62ed50801"
+   "original": "assets-src/body-la1-castellan-vane/original/t5_p3rest.png",
+   "sha256": "9456b2a8b73ad804e5d4f081470210201cef116d34e82189d1a7ce5e059a9d25"
   },
   "assets-src/body-la1-castellan-vane/keys/p3-v2-rec-1.png": {
    "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrust.png",

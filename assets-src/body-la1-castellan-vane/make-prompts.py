@@ -663,6 +663,80 @@ WHOLE['t1_p3thrustmid.png'] = sheet('p3', 4,
     halberd=SHORT3)
 
 
+# THE RETAKE OF PHASE III'S REST (the lead's ruling of Dec 5, 2026, 12:11 PM MT, on the strip of his heads: `his bare head grows by a fifth each time he halts
+# and shrinks as he steps off`; `the heads width within 5 percent of the walks middle (20.5 px) by your own measure, its height within 5 percent of the walks; the
+# body under it not changed in size`; `up to 3 takes for this one key`). The row is HIS OWN KEYS (rest-row.py): the walk's two keys, asked unchanged, and the rest
+# as it was cut, twice; the take paints the rest's head anew at the walk's size and leaves the body. Two figures of the rest in one take: two tries at one key.
+REST_HEAD = ("Image 1 is a sprite sheet on a transparent background that shows the same man four times in one row, all four drawn at one scale: a grizzled old knight, "
+    "bare-headed, with cropped grey hair and a grey beard, in a battered blue-grey steel breastplate trimmed with brass over a long chain-mail shirt with mail sleeves, "
+    "mail leggings, steel knee plates and boots, a short torn dark-blue cloth at his hips, and a torn blue cloth with a white castle tower wrapped round his forward "
+    "upper arm. He wears no helmet and no cloak. In FIGURES 1 AND 2, the two on the left, he trudges to the right, stooped, a short broken halberd held low in both "
+    "hands. In FIGURES 3 AND 4, the two on the right, he stands upright at rest, the short broken halberd in his forward hand.\n\n"
+    "THE FAULT TO MEND: in figures 3 and 4 his HEAD is drawn too large: it is broader than his head in figures 1 and 2, as if it belonged to a bigger man. He is one man, "
+    "and his head must be the same size in all four figures.\n\n"
+    "Redraw this sheet with exactly four figures in one row, each in the place where it stands in image 1, with clear empty space between them.\n\n"
+    "FIGURES 1 AND 2 STAY EXACTLY AS THEY ARE IN IMAGE 1: the same place, the same size, the same pose, nothing changed.\n\n"
+    "FIGURES 3 AND 4 KEEP THEIR BODY EXACTLY AS IT IS IN IMAGE 1: the same place, the shoulders at the same height, the same breastplate, mail, belt, blue cloth, knee "
+    "plates and boots at the same size, the same stance with both boots on the same line, the same arms and hands, the same short broken halberd in the forward hand at "
+    "the same slant, the same blue tower cloth on the forward upper arm. Do not make the body smaller or larger and do not move it. ONLY THE HEAD AND THE NECK of "
+    "figures 3 and 4 are painted anew.\n\n"
+    "THE NEW HEAD of figures 3 and 4 is exactly the head of figures 1 and 2 and exactly as large. Measure the head on figure 1, from the back of his hair to the tip of "
+    "his nose and from the top of his hair to the tip of his beard, and paint the head of figures 3 and 4 to exactly those two measures: not broader and not taller. It "
+    "has the same cropped grey hair lying close to the skull, the same lean lined face seen from the same side view facing right, the same short grey beard, the same "
+    "colours. It sits upright on a short neck inside the mail collar, over the middle of his shoulders. Standing upright he is a tall, heavy man: his shoulders are "
+    "broad and his head is small on them.\n\n"
+    "3. At rest: the head upright, his eyes level to the right, his mouth shut.\n"
+    "4. At rest, the breath out: the very same figure as figure 3, the head tipped down a very little, the chin nearer the collar.\n\n"
+    "Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same battered "
+    "blue steel and brass, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.\n\n"
+    "Fully transparent background. No ground, no floor, no cast shadow, no dust, no sparks, no motion lines, no speed streaks, no swing trail, no glow, no sparkle stars, "
+    "no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.\n\n"
+    "COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glints are amber, orange or gold.")
+TAKES['t3_p3rest.png'] = 'passed-in/p3-rest.png'
+WHOLE['t3_p3rest.png'] = REST_HEAD
+
+
+# THE SECOND TAKE of the rest: the first (t3_p3rest.png) brought the head down by a part only, so the row now CARRIES the size (rest-row.py, p3-rest-2: the walk's
+# head laid on the rest's body by code) and the take is asked to mend the paste, not to measure.
+REST_MEND = ("Image 1 is a sprite sheet on a transparent background that shows the same man four times in one row, all four drawn at one scale: a grizzled old knight, "
+    "bare-headed, with cropped grey hair and a grey beard, in a battered blue-grey steel breastplate trimmed with brass over a long chain-mail shirt with mail sleeves, "
+    "mail leggings, steel knee plates and boots, a short torn dark-blue cloth at his hips, and a torn blue cloth with a white castle tower wrapped round his forward "
+    "upper arm. He wears no helmet and no cloak. In FIGURES 1 AND 2, the two on the left, he trudges to the right, stooped, a short broken halberd held low in both "
+    "hands. In FIGURES 3 AND 4, the two on the right, he stands upright at rest, the short broken halberd in his forward hand.\n\n"
+    "FIGURES 3 AND 4 ARE A ROUGH PASTE-UP: the head of figure 1 has been cut out and laid on the standing body of figure 3, and the head of figure 2 on the standing "
+    "body of figure 4. Each pasted head is exactly the right size and sits in exactly the right place. But the paste is rough: round the head there are cut edges, "
+    "faint leftover bits of an older head, and the neck, the beard's tip and the mail collar do not join cleanly.\n\n"
+    "Redraw this sheet with exactly four figures in one row, each in the place where it stands in image 1, with clear empty space between them.\n\n"
+    "FIGURES 1 AND 2 STAY EXACTLY AS THEY ARE IN IMAGE 1: the same place, the same size, the same pose, nothing changed.\n\n"
+    "FIGURES 3 AND 4: paint each as one clean finished painting of the paste-up. THE HEAD KEEPS EXACTLY THE SIZE AND THE PLACE IT HAS IN IMAGE 1: do not make it "
+    "larger, do not make it broader, do not move it; the top of his hair, the back of his hair, the tip of his nose and the tip of his beard stay where they are in "
+    "image 1. It keeps the same cropped grey hair lying close to the skull, the same lean lined face in side view facing right, the same short grey beard. Mend only "
+    "the join: clean away the cut edges and the leftover bits round the head, so that outside his hair there is only empty transparent background, and paint a short "
+    "neck that sits naturally inside the mail collar. THE BODY STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the shoulders at the same height, the same "
+    "breastplate, mail, belt, blue cloth, knee plates and boots at the same size, the same stance with both boots on the same line, the same arms and hands, the same "
+    "short broken halberd in the forward hand at the same slant, the same blue tower cloth on the forward upper arm. Standing upright he is a tall, heavy man: his "
+    "shoulders are broad and his head is small on them, just as in image 1.\n\n"
+    "Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same battered "
+    "blue steel and brass, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.\n\n"
+    "Fully transparent background. No ground, no floor, no cast shadow, no dust, no sparks, no motion lines, no speed streaks, no swing trail, no glow, no sparkle stars, "
+    "no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.\n\n"
+    "COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glints are amber, orange or gold.")
+TAKES['t4_p3rest.png'] = 'passed-in/p3-rest-2.png'
+WHOLE['t4_p3rest.png'] = REST_MEND
+
+
+# THE THIRD TAKE of the rest, the last the ruling allows: the second (t4_p3rest.png) painted the laid head broader again (a deeper skull behind the ear), so the row
+# lays it smaller (rest-row.py, p3-rest-3) and the words name the skull and the collar.
+_AT = "It keeps the same cropped grey hair"
+assert REST_MEND.count(_AT) == 1
+REST_SNUG = REST_MEND.replace(_AT,
+    "THE BACK OF HIS SKULL lies close behind his ear, exactly as pasted: add no hair and no skull behind it or above it, and do not turn his face toward the viewer. "
+    "Where the paste leaves a gap between the head and the mail collar, it is THE COLLAR that is painted closer and snug round his neck, never the head that is "
+    "painted larger. " + _AT)
+TAKES['t5_p3rest.png'] = 'passed-in/p3-rest-3.png'
+WHOLE['t5_p3rest.png'] = REST_SNUG
+
+
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')
     have = json.load(open(path)) if os.path.exists(path) else {}

@@ -26,6 +26,9 @@ What it does, and nothing else:
                                               halberd's head or a banner's tail in a figure it was asked to leave, and
                                               the box moves with them (four sheets of the first cut parted by 4 to 8
                                               percent between tall and broad);
+     A RETAKE OF ONE KEY whose own cut figure was passed in with its body asked unchanged (keys.json, `sizeOf`;
+     rest-row.py) is cut by the size read on THAT figure, the same fit, so that the body under the new paint is
+     the size it was; figure 1 must still be found, and both sizes are written;
   4. sets each key on one canvas with its lowest paint on the foot's line (or the row keys.json names in `ground`)
      and the middle of its stance on the foot's column: the stance is read on the body alone (the largest piece of
      paint), in the lowest FOOT share of its height; where a planted butt, a blade on the ground or a cloak's hem
@@ -223,6 +226,17 @@ def main():
             print(f'{sheet}: its yardstick is not found (best at {size}, agrees {agrees:.2f}); its box came {tall:.3f} as tall and {broad:.3f} as broad as passed in', file=sys.stderr)
             bad += 1
             continue
+        if sh.get('sizeOf'):        # a retake of ONE key whose own figure was passed in, its body asked unchanged: the size is read on that body
+            at = sh['figures'].index(sh['sizeOf'])
+            ox_, oy_, ow, oh = row['boxes'][at]
+            own = passed_in[row['file']].crop((ox_, oy_, ox_ + ow, oy_ + oh))
+            osize, oagrees, oedge = yard(own, figs[at][1])
+            if oedge or oagrees < YARD_SEEN:
+                print(f'{sheet}: the body of {sh["sizeOf"]} is not found (best at {osize}, agrees {oagrees:.2f})', file=sys.stderr)
+                bad += 1
+                continue
+            yards[sheet].update({'sizeOf': sh['sizeOf'], 'yardstickSize': size, 'yardstickAgrees': round(agrees, 3), 'size': osize, 'agrees': round(oagrees, 3)})
+            size = osize
         over = spec.get('headOver', {}).get(sheet, {}).get('over', 1.0)     # a second measure where the yardstick was redrawn: heads.py
         if over != 1.0:
             yards[sheet]['headOver'] = over
@@ -236,7 +250,8 @@ def main():
     json.dump({'canvas': cv, 'canvasOverApproved': round(k, 5), 'yardsticks': yards, 'keys': index},
               open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
     for sheet, y in yards.items():
-        print(f"{sheet:22s} yardstick {y['size']:.3f} of the passed-in size (agrees {y['agrees']:.2f}); its box {y['boxTall']:.3f} tall, {y['boxBroad']:.3f} broad")
+        what = f"the body of {y['sizeOf']}" if 'sizeOf' in y else 'yardstick'
+        print(f"{sheet:22s} {what} {y['size']:.3f} of the passed-in size (agrees {y['agrees']:.2f}); its box {y['boxTall']:.3f} tall, {y['boxBroad']:.3f} broad")
     print(f'{len(index)} keys written; the yardsticks came at {min(y["size"] for y in yards.values())} to {max(y["size"] for y in yards.values())} of the passed-in size')
     sys.exit(1 if bad else 0)
 
