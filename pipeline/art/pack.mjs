@@ -15,6 +15,7 @@ import { decodePng, encodePng } from './lib/png.mjs';
 import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, together } from './lib/image.mjs';
 import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
 import { ITEMS, buildItems, checkItems, writeItems } from './items.mjs';
+import { PICTURES, buildPictures, checkPictures, writePictures } from './pictures.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** A named number of src/data/settings.json (the made data; the packer types no number of the plan). */
@@ -572,7 +573,11 @@ function main() {
     const it = list !== null ? checkItems() : { faults: [], files: 0, bytes: 0 };
     for (const f of it.faults) console.error(`pack --check: ${f}`);
     if (list !== null) console.log(`pack --check: ${ITEMS.out}: ${it.files} single pictures, ${it.bytes} bytes: ${it.faults.length ? `${it.faults.length} faults` : 'whole'}`);
-    process.exit(r.faults.length || it.faults.length ? 1 : 0);
+    // the menus' pictures (pipeline/art/pictures.mjs): the game's own folder's too
+    const pic = list !== null ? checkPictures() : { faults: [], files: 0, bytes: 0 };
+    for (const f of pic.faults) console.error(`pack --check: ${f}`);
+    if (list !== null) console.log(`pack --check: ${PICTURES.out}: ${pic.files} pictures of the menus, ${pic.bytes} bytes: ${pic.faults.length ? `${pic.faults.length} faults` : 'whole'}`);
+    process.exit(r.faults.length || it.faults.length || pic.faults.length ? 1 : 0);
   }
   if (format === 'webp' && !webpEncoder().ok) { console.error(`pack: ${webpEncoder().why}. The sheets are lossless WebP (PACK.md); --format png writes PNG with Node alone.`); process.exit(2); }
   const r = buildAll({ src, format });
@@ -580,6 +585,8 @@ function main() {
   r.faults.push(...foreign(out, r.packs.keys()));
   const items = list !== null ? buildItems() : null;
   if (items) r.faults.push(...items.faults);
+  const pictures = list !== null ? buildPictures() : null;
+  if (pictures) r.faults.push(...pictures.faults);
   if (r.faults.length) { for (const f of r.faults) console.error(`pack: ${f}`); console.error(`pack: ${r.faults.length} faults; nothing was written`); process.exit(1); }
   writeAll(out, r.packs);
   if (list !== null) writeFileSync(list, listText(r.packs.keys()));
@@ -592,6 +599,10 @@ function main() {
   if (items) {
     writeItems(join(out, ITEMS.folder), items);
     console.log(`pack: ${ITEMS.out}: ${items.facts.length} single pictures of at most ${items.json.maxPx} px, ${items.facts.reduce((n, f) => n + f.bytes, 0)} bytes in files, ${items.json.memoryBytes} bytes of picture memory if all are held at once (${items.json.status})`);
+  }
+  if (pictures) {
+    writePictures(join(out, PICTURES.folder), pictures);
+    console.log(`pack: ${PICTURES.out}: ${pictures.facts.length} pictures of the menus, ${pictures.facts.reduce((n, f) => n + f.bytes, 0)} bytes in files, ${pictures.json.memoryBytes} bytes of picture memory if all are held at once (${pictures.json.sheets[0]?.hold})`);
   }
 }
 

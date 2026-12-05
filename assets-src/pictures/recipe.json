@@ -1,0 +1,39 @@
+{
+ "part": "pictures",
+ "folder": "pictures",
+ "packer": "pictures",
+ "note": "The menus' pictures (OWED O1501 to O1503; the lead's mail of Dec 5, 2026, 9:19 AM MT; the app's builder's lines of 9:25, 9:28 and 9:53 AM MT; the knight's painter's of 9:30 and 9:38 AM MT): single pictures a screen of the menus places by the name its row carries, each at its own size, never scaled. Written by pipeline/art/pictures.mjs inside npm run art; never by hand. `picture` is the file this script reads; `from` the originals it is traced to (tools/marks.mjs); `lossless` true writes every pixel as it is, else `quality` is the WebP quality of an opaque picture.",
+ "pictures": [
+  {
+   "id": "knight",
+   "name": "picture.knight",
+   "what": "the knight on his horse at the halt, for the plinth of the Loadout (the knight's painter's PLINTH 2, agent/rider-plinth c282e236): made by assets-src/rider/plinth/make.py from the keys assets-src/rider/plinth/plinth.json names; this script changes no pixel of it",
+   "picture": "assets-src/rider/plinth/knight-plinth.png",
+   "sha256": "b9c9bcc033380b8408b31a43585ca8b0a06eda01370ed18bff39f0984066fbe0",
+   "made": "assets-src/rider/plinth/plinth.json",
+   "from": [
+    "assets-src/mount-destrier/original/t1_manetail.png",
+    "assets-src/mount-destrier/original/t2_mane.png",
+    "assets-src/mount-destrier/original/t3_halt.png",
+    "assets-src/rider/original/t2_rider.png",
+    "assets-src/rider/original/t3_cape.png"
+   ],
+   "lossless": true,
+   "status": "working pick, not approved"
+  },
+  {
+   "id": "land1",
+   "name": "picture.LA1",
+   "what": "land 1, the Borderland Keep, whole: the approved key picture LA1, for the land's tile and the screens of the menus that show the land; a byte copy of references/approved/, untouched; this script changes no pixel of it but by the lossy file",
+   "picture": "assets-src/pictures/original/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+   "sha256": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0",
+   "copyOf": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+   "from": [
+    "assets-src/pictures/original/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "status": "approved key picture (references/approved/)"
+  }
+ ]
+}

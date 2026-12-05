@@ -19,6 +19,7 @@ Labels: MEASURED (run here, the command beside it), STATED (read in a file named
 | `npm run art -- --check` | writes nothing; exit 0 only when all the lines of "The check" hold |
 | `node pipeline/art/items.mjs --report` | writes nothing; a line an item icon: its size, its bytes, what the rule cleared in its box |
 | `python3 pipeline/art/items_proof.py` | the proof sheet of the item icons as they ship, under `assets-src/items/proof/` (no part of the game) |
+| `node pipeline/art/pictures.mjs --report` | writes nothing; a line a picture of the menus: its name, its size, its bytes in the file and once loaded |
 | `npm run art -- --src <dir> --out <dir>` | other folders (the test part goes to `out/work/pack-test/`) |
 | `npm run art -- --format png` | sheets as PNG by Node alone (no Python); the game loads either |
 | `node pipeline/art/test-part/make.mjs` | draws the test part's PNGs anew by code |
@@ -379,6 +380,23 @@ The word of cost mailed on Dec 3, 2026, 6:45 PM MT named 35,196,544 bytes: that 
 
 What a layout draws (MEASURED over the 10,419 places where a layout of `src/ui/layouts` names an item; `tests/world/sheets/items.test.ts` holds it): the longest side drawn is 351 px on the computer, 430 px on the iPad, 429.7 px on the upright phone, 414 px on the sideways phone; no file that was scaled down is drawn larger than it is. Three files that are as large as their source are drawn above it somewhere: `rune_stones` (315 by 351; 1.20 times), `pyre_nova` (365 by 358; 1.18 times), `fireball` (338 by 356; 1.07 times). The source holds no more pixels.
 
+## The menus' pictures (OWED O1501 to O1503)
+
+Not a pack. A screen of the menus places a whole picture by a name: `public/assets/pictures/<id>.webp`, the name on its row of `sheets[]` in `public/assets/pictures/pack.json` (`name`). Made by `pipeline/art/pictures.mjs` inside `npm run art` from `assets-src/pictures/recipe.json`, never by hand; `npm run art -- --check` holds the folder as it holds the item icons (a file, a row, the recipe or a picture that moves is named).
+
+| Name | File | From | Size | Bytes in the file | Once loaded |
+| --- | --- | --- | --- | --- | --- |
+| `picture.knight` | `knight.webp`, lossless, the alpha whole | the knight's painter's `assets-src/rider/plinth/knight-plinth.png` (his `plinth.json`: cut from five kept originals of the rider and the destrier; a working pick, not approved), untouched | 710 by 501 | 208,128 | 1,422,840 |
+| `picture.LA1` | `land1.webp`, lossy at 90, opaque | approved LA1, a byte copy under `assets-src/pictures/original/` (row in `ASSETS.md`), whole | 1672 by 941 | 671,308 | 6,293,408 |
+
+MEASURED Dec 5, 2026 on main c2535c66 (`npm run art`; `node src/app/doorways/picture-memory.mjs`): each file carries the ledger's word of the menus (`hold`: `menus`), so the ledger counts the two with the menus' files and with no land; the kept bytes of the menus' files go from 12.4 to 13.2 MB and the ledger's peak from 287.0 to 287.9 MB of 300 MB; the iPad's played row stays 249.1 MB of 290 MB. THE FIRST LOAD: unchanged by this folder until a screen asks a name; no code asks one in this rev.
+
+PICK, land 1 lossy at 90 (MEASURED on the file): 671,308 bytes against 2,634,984 lossless (3.9 times smaller); the colour moves by 3.1, 2.1 and 4.9 of 255 in the mean (red, green, blue). The picture memory is the same either way; the 1.96 MB saved are bytes of the fetch and of the ledger's kept files. The knight has alpha, so he is lossless as every frame with alpha is.
+
+Why `land1.webp` and not `la1.webp`: the ledger reads a land's code as a word of a path as that land's sheet (`groupOf`, `src/app/doorways/picture-memory.mjs`); `tests/world/sheets/pictures.test.ts` holds that no file of this folder is named so.
+
+Nothing is cut, scaled or repainted here. A picture of another size is its painter's to make and the recipe's to name.
+
 ## PICKS
 
 | Pick | Rests on |
@@ -397,6 +415,7 @@ What a layout draws (MEASURED over the 10,419 places where a layout of `src/ui/l
 | The source's size: 4 times the wide window (320 px a L) | work/SAMPLE-MAP.md l.216 (D7) |
 | The item icons are single files of at most 432 px, never a sheet | the lead's yes of Dec 3, 2026, 6:48 PM MT (O798, questions 2 and 3); the largest a layout draws: 430 px (`tests/world/sheets/items.test.ts`) |
 | The item icons are lossy WebP of quality 90, method 4, the alpha whole | research/round7/compose/art/artlib.py l.68 (the planning's own cache); `assets-src/items/recipe.json`, `quality.pick` |
+| The menus' pictures are single files at their own size: the knight lossless, land 1 lossy at 90 (opaque; the measure above: on the opaque floor lossy 90 is 4.2 times smaller than lossless and moves the colour by 5 of 255 in the mean) | the lead's order of Dec 5, 2026, 9:19 AM and 11:37 AM MT (O1501 to O1503); `assets-src/pictures/recipe.json` |
 
 ## The test part and the proof
 
