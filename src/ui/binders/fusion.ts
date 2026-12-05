@@ -7,6 +7,7 @@
 // The reveal itself is no state of the rules (exact-rules D7: "Continue from the reveal is visual only"): how
 // far it has come is the app's (RunFacts.reveal), and its two buttons are no inputs of the rules.
 import { weapons } from '../../data/index';
+import { weaponsAfter as rowAfter } from '../../sim/chests/after';
 import type { DataId, State } from '../../sim/contract/index';
 import { bindHud, each, kids, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
@@ -82,20 +83,15 @@ export function momentOf(state: State, ui: RunUiFacts): string | null {
 /** What a slot of the build shows: the id of the weapon and whether it is a fusion. */
 export interface Carried { item: DataId; fused: boolean }
 /**
- * The weapons as they stand once the fusion is made (exact-rules D4, as src/sim/weapons/recipes.ts makes it:
- * "The fused item takes the earlier parent slot; the other slot is emptied"), each by the id its picture is
- * filed under. Where the build does not carry both parents (the fusion is made already), it is the build as it stands.
+ * The weapons as they stand once the fusion is made, each by the id its picture is filed under: the rules' own
+ * row (src/sim/chests/after.ts `weaponsAfter`, the weapons' own making of the change on a copy; exact-rules D4;
+ * the lead's ruling of Dec 5, 2026, 9:46 AM MT: the binder works out no rule). Where the change is not ready (it
+ * is made already), it is the build as it stands.
  */
 export function weaponsAfter(state: State, change: Change): Carried[] {
-  const out: Carried[] = state.build.weapons.map((slot) => ({
+  return rowAfter(state, change.into).map((slot) => ({
     item: slot.form === 'evolved' ? weapons[slot.item]?.armoury['Evolved ID'] ?? slot.item : slot.item, fused: slot.form === 'fusion',
   }));
-  const at = change.from.map((parent) => state.build.weapons.findIndex((slot) => slot.item === parent && slot.form !== 'fusion')).sort((a, b) => a - b);
-  const [first, second] = at;
-  if (first === undefined || second === undefined || first < 0) return out;
-  out[first] = { item: change.into, fused: true };
-  out.splice(second, 1);
-  return out;
 }
 
 const withPicture = (el: LayoutElement, id: DataId): void => { if (el.picture !== undefined) el.picture = el.picture.replace(/[^/]+(?=\.\w+$)/, id); };

@@ -7,7 +7,8 @@ import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
 import type { Hold, Picked } from '../own-words';
-import { fusions, levels, planTable, relics, views, weapons } from '../../data/index';
+import { fusions, levels, relics, views, weapons } from '../../data/index';
+import { factsOf } from '../../sim/weapons/recipes';
 import type { Unlock } from '../../data/index';
 import { hasWords, nameOf } from '../words';
 import { saveA } from './fixtures/account';
@@ -116,18 +117,14 @@ export function armouryMoment(chosen: string): string | null {
   return recipes[0]!.kind === 'fuse' ? SHAPES.fuse : SHAPES.evolve;
 }
 
-const ELEMENT = 'Element';
-const WEAPON = 'Weapon';
-/** The key of a weapon's material (the plan's table of the weapons, GAME-PLAN-systems.md l.142), or null for what has none written. */
+/**
+ * The key of a weapon's material: the element the rules hold for it (src/sim/weapons/recipes.ts `factsOf`, the
+ * weapon table of the systems file; one reader of the rules' own door, as the hand's card reads it: the lead's
+ * word of Dec 5, 2026, 9:54 AM MT), or null for what has none.
+ */
 export function materialKey(id: string): string | null {
-  if (!(id in weapons)) return null;
-  for (const table of planTable('GAME-PLAN-systems').tables) {
-    const [w, e] = [table.header.indexOf(WEAPON), table.header.indexOf(ELEMENT)];
-    if (w < 0 || e < 0) continue;
-    const row = table.rows.find((r) => r[w] === nameOf(id));
-    if (row !== undefined) return `card.element.${row[e]!.toLowerCase()}`;
-  }
-  return null;
+  const element = id in weapons ? factsOf(id)?.element : undefined;
+  return element === undefined ? null : `card.element.${element.toLowerCase()}`;
 }
 const RELIC = /^relic_/;
 /** The key of an entry's words in the detail: the card's own description of it. */

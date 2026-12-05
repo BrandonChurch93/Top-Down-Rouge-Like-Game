@@ -1,6 +1,8 @@
 // The binder of the Level up hand and of its Banish prompt. See src/ui/bind.ts for a binder's shape.
 import { settingNumber } from '../../data/index';
 import { SKIP_FLOOR_XP } from '../../sim/cards/index';
+import { cardTold } from '../../sim/cards/told';
+import type { CardTold } from '../../sim/cards/told';
 import { factsOf } from '../../sim/weapons/recipes';
 import type { HandCard, State } from '../../sim/contract/index';
 import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
@@ -12,6 +14,7 @@ import { nameOf, words } from '../words';
 import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, shownItem } from '../item-art';
 import type { Line } from '../card-lines';
+import { LINES } from './stable';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -70,7 +73,7 @@ const HAIR = 1 / 100;
 /** The head of a card of the file as the file holds it: its name's box and how the name is set, its element's pill where it has one, its rank words' box. */
 interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined }
 
-interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
+interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
 
 /** The foot rule lies under the body (the upright forms), not beside it (the sideways phone's row). */
 function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
@@ -83,12 +86,20 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
   // The heads and the pills' widths, from every card of the file (`all`), copied before a card is bound.
   const heads: HeadSample[] = [];
   const pillWidths: Record<string, number> = {};
+  const tags: Record<string, LayoutElement> = {};
+  let mountFoot: LayoutElement | undefined;
+  let footGap = Infinity;
   for (const card of all) {
     const p = cardParts(card);
     const name = boxOf(p['name']);
     const pill = p['kind'];
     if (name !== undefined) heads.push({ name: [...name], align: p['name']!.align, pill: pill === undefined ? undefined : structuredClone(pill), rankWords: p['rankWords']?.box === undefined ? undefined : [...p['rankWords'].box] as Box });
     if (pill?.text_key !== undefined && pill.box !== undefined) pillWidths[pill.text_key] ??= pill.box[WIDTH]!;
+    for (const tag of p.badges) if (tag.text_key !== undefined && tag.box !== undefined) tags[tag.text_key] ??= structuredClone(tag);
+    const feet = p.feet.filter((el) => el.box !== undefined).sort((a, b) => a.box![Y]! - b.box![Y]!);
+    const own = feet.find((el) => el.text_key === MOUNT_LINE);
+    if (own !== undefined) mountFoot ??= structuredClone(own);
+    feet.forEach((foot, i) => { const over = feet[i - 1]; if (over !== undefined) footGap = Math.min(footGap, foot.box![Y]! - endOf(over)); });
   }
   const parts = cards.flatMap((el) => kids(el));
   let pad = Infinity;
@@ -113,14 +124,14 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
   return {
     heads, pillWidths,
     statHeight: parts.find((k) => / stat \d+$/.test(k.name))?.box?.[HEIGHT], descLines: parts.find((k) => / description$/.test(k.name))?.lines, footLine,
-    pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths,
+    pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths, tags, mountFoot, footGap: Number.isFinite(footGap) ? Math.max(0, footGap) : 0,
     drawn: (el, size) => sizeAt(el, file, size),
     need: (el) => needOf(el, file),
   };
 }
 
 /** A card's lower part as it would stand with its lines set at a share of their size: the body's lines, the foot rule, the foot's words and pictures. */
-interface Lower { lines: LayoutElement[]; rule: number | undefined; foot: { box: Box; lines: number; size: number | undefined } | null; pictures: Box[]; from: number; end: number }
+interface Lower { lines: LayoutElement[]; rule: number | undefined; foot: { box: Box; lines: number; size: number | undefined } | null; /** The mount's line over the partner's, as the file's own line of it is set. */ mount: { box: Box; lines: number; share: number; pattern: LayoutElement } | null; pictures: Box[]; from: number; end: number }
 
 /**
  * The lower part of a card. The sample's lines are the pattern (where they stand, how they are set), the
@@ -130,7 +141,7 @@ interface Lower { lines: LayoutElement[]; rule: number | undefined; foot: { box:
  * the phones, one centred group on the iPad and the computer: research/round7/compose/look/level_up/RULES.md
  * l.95, P2C-56 (b)), so the words never stand on a picture.
  */
-function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: Line[], partner: Line | null, form: CardForm, share: number): Lower {
+function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: Line[], partner: Line | null, mount: Line | null, form: CardForm, share: number): Lower {
   const slots = [...p.body].sort((a, b) => (a.box?.[Y] ?? 0) - (b.box?.[Y] ?? 0));
   const first = boxOf(slots[0]);
   const made: LayoutElement[] = [];
@@ -164,7 +175,7 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
     from = top;
     bodyEnd = y;
   }
-  const out: Lower = { lines: made, rule: undefined, foot: null, pictures: [], from, end: bodyEnd };
+  const out: Lower = { lines: made, rule: undefined, foot: null, mount: null, pictures: [], from, end: bodyEnd };
   const foot = p.feet.find((el) => el.text_key?.startsWith('run.card.partner_'));
   const footBox = boxOf(foot);
   if (partner === null || foot === undefined || footBox === undefined) return out;
@@ -175,6 +186,21 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
   if (rule !== undefined) out.rule = under && made.length > 0 ? Math.max(rule[Y], bodyEnd + form.ruleGap) : rule[Y];
   const top = out.rule === undefined || rule === undefined ? Math.max(firstTop, under ? bodyEnd : firstTop) : out.rule + (firstTop - rule[Y]) * share;
   const [areaX, , areaW] = rule ?? footBox;
+  // The mount's line stands first, as the file's card that holds both lines has them (the stage's line, then the
+  // partner's, the file's own room between them): as wide as the feet's room, as high as the lines its own words
+  // take beside its horseshoe (the faces' widths where they have come, else the stand-in face's share).
+  let at = top;
+  const stageLine = mount === null ? undefined : p.feet.find((el) => el.text_key === MOUNT_LINE) ?? form.mountFoot;
+  if (mount !== null && stageLine !== undefined) {
+    const lineSize = (stageLine.size ?? 0) * share;
+    const horseshoe = stageLine.icon === undefined ? 0 : ((stageLine.icon_h ?? 0) + (stageLine.gap ?? 0)) * share;
+    const one = (form.footLine ?? footBox[HEIGHT]) * share;
+    const need = form.need({ ...stageLine, box: [areaX, at, areaW - horseshoe, one], size: lineSize, text_key: mount.key, vars: mount.vars });
+    const lineTakes = need?.lines ?? linesIn(wide(mount, form.drawn(stageLine, lineSize)), areaW - horseshoe, stageLine.lines ?? 1);
+    const stageH = Math.max(one * lineTakes, need?.height ?? 0);
+    out.mount = { box: [areaX, at, areaW, stageH], lines: lineTakes, share, pattern: stageLine };
+    at += stageH + form.footGap * share;
+  }
   const own = p.pictures.filter((el) => el.name.startsWith(`${foot.name} `));
   const picture = boxOf(own[0] ?? p.pictures[0]);
   const count = picture === undefined ? 0 : Object.keys(partner.vars).length;
@@ -190,14 +216,14 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
   const wordsH = (form.footLine ?? footBox[HEIGHT]) * share * takes;
   const rowH = Math.max(wordsH, picH);
   const left = fromLeft || takes > 1 ? areaX : areaX + (room - Math.min(width, room)) / 2;
-  for (let i = 0; i < count; i++) out.pictures.push([left + i * (picW + gap), top + (rowH - picH) / 2, picW, picH]);
-  out.foot = { box: [left + lead, top + (rowH - wordsH) / 2, areaX + areaW - left - lead, wordsH], lines: takes, size: foot.size === undefined ? undefined : size };
+  for (let i = 0; i < count; i++) out.pictures.push([left + i * (picW + gap), at + (rowH - picH) / 2, picW, picH]);
+  out.foot = { box: [left + lead, at + (rowH - wordsH) / 2, areaX + areaW - left - lead, wordsH], lines: takes, size: foot.size === undefined ? undefined : size };
   // Beside the body (the sideways phone's row) the column that ends lower is the one to fit.
-  if (under || top + rowH > bodyEnd) { out.end = top + rowH; if (!under) out.from = out.rule ?? top; }
+  if (under || at + rowH > bodyEnd) { out.end = at + rowH; if (!under) out.from = out.rule ?? top; }
   return out;
 }
 
-/** The tags over a card: what it is, `New`, `Held`, each as wide as the file draws that tag, one centred row where the sample's row stands. */
+/** The tags over a card: what it is, then what its pick tells, each as wide as the file draws that tag (`tagWidth`), one centred row where the sample's row stands. A tag the file draws with a picture beside its word (the horseshoe of `Mutation`) keeps it. */
 function bindTags(card: LayoutElement, places: LayoutElement[], keys: string[], form: CardForm): void {
   const sorted = places.filter((el) => el.box !== undefined).sort((a, b) => a.box![X]! - b.box![X]!);
   const last = sorted[sorted.length - 1];
@@ -205,7 +231,7 @@ function bindTags(card: LayoutElement, places: LayoutElement[], keys: string[], 
   const [a, b] = sorted;
   const gap = b === undefined ? 0 : Math.max(0, b.box![X]! - a!.box![X]! - a!.box![WIDTH]!);
   const middle = (sorted[0]!.box![X]! + last.box![X]! + last.box![WIDTH]!) / 2;
-  const widths = keys.map((key, i) => form.tagWidths[key] ?? (sorted[i] ?? last).box![WIDTH]!);
+  const widths = keys.map((key, i) => tagWidth(key, sorted[i] ?? last, form));
   let x = middle - (widths.reduce((sum, w) => sum + w, 0) + gap * (keys.length - 1)) / 2;
   const made = keys.map((key, i) => {
     const copy = structuredClone(sorted[i] ?? last);
@@ -214,11 +240,54 @@ function bindTags(card: LayoutElement, places: LayoutElement[], keys: string[], 
     copy.text_key = key;
     delete copy.text;
     delete copy.vars;
+    // The picture beside a tag's word is its own tag's in the file, as high in this place's row as it is in its own.
+    const own = form.tags[key];
     delete copy.icon;
+    delete copy.icon_h;
+    if (own?.icon !== undefined && own.box !== undefined) {
+      copy.icon = own.icon;
+      if (own.icon_h !== undefined) copy.icon_h = own.icon_h * copy.box![HEIGHT]! / own.box[HEIGHT]!;
+      if (own.gap !== undefined) copy.gap = own.gap;
+    }
     x += widths[i]! + gap;
     return copy;
   });
   card.children = [...kids(card).filter((k) => !places.includes(k)), ...made];
+}
+
+/**
+ * How wide a tag is: as the cards of this hand's file draw that tag; else as any card of the file draws it; else
+ * as wide as the place's own tag (the tag of a word the file draws nowhere: `Found`, and `Mutation` or `Evolve
+ * Ready` on a short hand's file, which composes neither).
+ */
+function tagWidth(key: string, place: LayoutElement, form: CardForm): number {
+  return form.tagWidths[key] ?? form.tags[key]?.box?.[WIDTH] ?? place.box![WIDTH]!;
+}
+
+/** The key of the mount's line (game-plan/GAME-PLAN-text.md l.151, "Your mount gains {stage}."). */
+const MOUNT_LINE = 'run.card.mutation_line';
+/** The tags a pick's telling adds (game-plan/GAME-PLAN-text.md l.143, l.144). */
+export const READY_TAG = 'run.card.badge_evolve_ready';
+export const MUTATION_TAG = 'run.card.badge_mutation';
+const NEW_TAG = 'run.card.badge_new';
+/**
+ * The most tags a card bears (game-plan/GAME-PLAN-text.md l.145, "never more than three tags on a card";
+ * research/round7/compose/look/level_up/RULES.md l.60, "three at most"). The plan's own count of a row of the
+ * screen, written once here as `PARTNERS_TOLD` is in src/ui/card-lines.ts; no table of the data carries it.
+ */
+export const MOST_TAGS = 3;
+/**
+ * The tags of a card, never more than `MOST_TAGS`: what it is, `New` (or `Found`), `Mutation`, `Evolve Ready`,
+ * `Held`, in the order the composed rows hold them (`Weapon`, `Mutation`; `Weapon`, `Evolve Ready`, `Held`).
+ * PICK (research/round7/compose/look/level_up/RULES.md l.160, the proposal the plan has not ruled; l.60, "`Held`
+ * stands in the place of `New`"): where a card would bear more, `New` yields first (the rank words under the
+ * name say it: `New`), then `Mutation` (the mount's line at the card's foot says it). What the card is, `Evolve
+ * Ready` and `Held` are said nowhere else on the card and never yield.
+ */
+export function tagsOf(kind: string, fresh: string | null, told: CardTold, held: boolean): string[] {
+  const keys = [kind, ...(fresh === null ? [] : [fresh]), ...(told.mount === null ? [] : [MUTATION_TAG]), ...(told.ready ? [READY_TAG] : []), ...(held ? ['run.card.badge_held'] : [])];
+  for (const yields of [fresh, MUTATION_TAG]) if (keys.length > MOST_TAGS && yields !== null && keys.includes(yields)) keys.splice(keys.indexOf(yields), 1);
+  return keys;
 }
 
 /** The head of an element's key (game-plan/GAME-PLAN-text.md l.761 to l.770, `card.element.steel` and its five fellows). */
@@ -361,27 +430,45 @@ function layPill(card: LayoutElement, p: ReturnType<typeof cardParts>, key: stri
   return { pill, under };
 }
 
-function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found = false): void {
+function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found: boolean, told: CardTold): void {
   const p = cardParts(card);
   card.name = `card ${c.item ?? c.kind}`;
   const lines = bodyLines(c.kind, c.item, c.rank, land);
-  // The feet: the partner line where the plan gives one. The mount's line ("Your mount gains {stage}") is not
-  // told by the rules' state for a card not yet picked: it is taken off, not shown as the sample's.
+  // The feet: the partner line where the plan gives one, and over it the mount's line ("Your mount gains {stage}.",
+  // game-plan/GAME-PLAN-text.md l.151) where the rules' own door says the pick would show a new stage
+  // (src/sim/cards/told.ts `cardTold`; the lead's ruling of Dec 5, 2026, 9:46 AM MT: "the binder works out NO
+  // rule"). The stage's name is the mutations' table's own (src/ui/binders/stable.ts `LINES`), by its text key.
   const partner = partnerLine(c.kind, c.item);
+  const stage = told.mount === null ? undefined : LINES[told.mount.element.toLowerCase()]?.[told.mount.stage - 1];
+  const mount: Line | null = stage === undefined ? null : { key: MOUNT_LINE, vars: { stage: nameOf(stage) } };
   // PICK (research/round7/compose/look/level_up/RULES.md l.70, l.86: a hand gives way by its arrival, the
   // pictures, the padding, the strip, then one choice open, and "a stat line ... is never set smaller"; that
   // composing is not carried into the build, only its files are): where a card's lines end under the room its
   // file gives it, the card's lines are set smaller together until they hold, so nothing leaves the card.
   const room = (card.box?.[HEIGHT] ?? Infinity) - form.pad;
   let share = 1;
-  let lower = layLower(card, p, lines, partner, form, share);
+  let lower = layLower(card, p, lines, partner, mount, form, share);
   for (let pass = 0; pass < FIT_PASSES && lower.end > room + HAIR && room > lower.from; pass++) {
     share *= (room - lower.from) / (lower.end - lower.from);
-    lower = layLower(card, p, lines, partner, form, share);
+    lower = layLower(card, p, lines, partner, mount, form, share);
   }
   card.children = [...kids(card).filter((k) => !p.body.includes(k) && !p.pictures.includes(k)), ...lower.lines];
   const foot = lower.foot === null ? undefined : p.feet.find((el) => el.text_key?.startsWith('run.card.partner_'));
   for (const el of p.feet) if (el !== foot) el.hidden = true;
+  if (lower.mount !== null && mount !== null) {
+    // The file's own line of the stage, in this card: its horseshoe, its setting, this pick's stage.
+    const own = p.feet.find((el) => el.text_key === MOUNT_LINE);
+    const line = own ?? { ...structuredClone(lower.mount.pattern), name: `${card.name} mount line` };
+    if (own === undefined) card.children.push(line);
+    delete line.hidden;
+    delete line.text;
+    line.text_key = mount.key;
+    line.vars = mount.vars;
+    line.box = lower.mount.box;
+    line.lines = Math.max(line.lines ?? 1, lower.mount.lines);
+    if (line.size !== undefined) line.size = lower.mount.pattern.size! * lower.mount.share;
+    if (line.icon_h !== undefined) line.icon_h = lower.mount.pattern.icon_h! * lower.mount.share;
+  }
   if (foot !== undefined && lower.foot !== null && partner !== null) {
     foot.text_key = partner.key;
     foot.vars = partner.vars;
@@ -415,7 +502,9 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   // The loan of a found weapon reads `Found` where a new item reads `New` (game-plan/SCREENS-run.md l.408, "with a
   // `Found` badge"; exact-rules l.69, E2; SEEN: the Round 6 picture UI58-1_m3, `Weapon` then `Found` on the light
   // plate of `New`, and no `New` in the row).
-  bindTags(card, p.badges, [fallback ? 'run.card.fallback_badge' : `run.card.badge_${c.kind}`, ...(c.isNew && !fallback ? [found ? FOUND : 'run.card.badge_new'] : []), ...(c.held ? ['run.card.badge_held'] : [])], form);
+  // What the pick tells: `Mutation` where it would show a new stage of the mount, `Evolve Ready` where it leaves a
+  // weapon ready to evolve that is not ready now, both as the rules' own door says them (`cardTold`).
+  bindTags(card, p.badges, tagsOf(fallback ? 'run.card.fallback_badge' : `run.card.badge_${c.kind}`, c.isNew && !fallback ? found ? FOUND : NEW_TAG : null, told, c.held), form);
 }
 
 /** The head of the name of a fallback card's picture in the composed files (`pickup_heal`, `pickup_gold`). */
@@ -464,7 +553,7 @@ function bindHand(elements: LayoutElement[], { state, file }: BindContext & { st
   const cards = [...each(elements)].filter(isCard);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
-  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c)); });
+  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), cardTold(state, c)); });
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
   if (state.xp.handQueue.length === 0) for (const el of byKey(elements, 'run.card.queue')) el.hidden = true;
@@ -486,7 +575,7 @@ function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { 
   const name = c.item === null ? '' : nameOf(c.item);
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   const card = [...each(elements)].find(isCard);
-  if (card) bindCard(card, c, state.meta.level.land, formOf([card], file, [...each(elements)].filter(isCard)), isLoan(state, c));
+  if (card) bindCard(card, c, state.meta.level.land, formOf([card], file, [...each(elements)].filter(isCard)), isLoan(state, c), cardTold(state, c));
 }
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;
