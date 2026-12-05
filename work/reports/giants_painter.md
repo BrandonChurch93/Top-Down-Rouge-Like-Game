@@ -1,5 +1,53 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, LAND 5: THE SNOW STALKER'S SECOND TAKE OF THE LOOK, KEPT; THE THREE KEPT LOOKS ON ONE SHEET; NO KEY IS CUT (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 8:19 PM MT of Dec 4 (2,507 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 7:43 PM MT: "Q1 RULED YES, your pick: ONE second take of the Stalkers look, tail low and close, the coat a shade darker, before any key of his. Q2 RULED NO, your pick: no second take of the Draugr; his sheets are asked with the blade clear of the legs". And: "after the Stalkers second take you send me ONE sheet of the three looks again (the new Stalker in), then the keys in your order".
+
+### What stands (0e190a9a4f4883bca9b516edd4a1d422942e6c63, with the sheet and this report laid on it)
+
+- THE SNOW STALKER, take 2 of the look: ONE take, `gpt_image_2_6_flare` named in the call, 7:47 PM MT, transparent, 1:1 asked. The tool's file as it came: `assets-src/body-la5-giant-snow-stalker/original/t2_look.png`, 1536x1024, 2,270,457 B, sha256 00d1ee3ce21b93a9ee49d53818ed1e4457e15ad77ebd69fe7805314a5433e293; its outline 1402x987, no paint on a canvas edge (MEASURED). Passed in: the parent's crop of the approved EN18 sheet, the approved EN18 sheet whole, and the Giant Boar's crop of the approved EN3 sheet as the measure of a giant; no rejected picture. KEPT as the look, a working picture. Take 1 stays in `original/` as the first look the lead saw, `kept: false` with its why. Takes of the Stalker: 2 made, 1 kept. The Draugr 1 made, 1 kept; the Ram 1 made, 1 kept.
+- `takes.json`, `prepared.json`, `RECIPE.md`, `original/prompts.json` and `passed-in/` of the Stalker are written again by `make-prompts.py`; MEASURED: the words of take 1 and of take 2 in `original/prompts.json` are the words each was sent with (`lookAsked`). ASSETS.md: the row of take 1 reworded (take 1 of 2, not the look), one row for take 2 at the END of table Pictures.
+- THE WORDS OF THE SHEETS TO COME (no take made of them):
+  - Stalker: every sheet asks the tail low and close unless a pose says where the tail is, the coat dark slate, the eyes painted large and bright enough to be seen from far off.
+  - Draugr (the lead's Q2): every sheet asks the broadsword held CLEAR OF THE LEGS. MEASURED: the look's prompt is unchanged, the 12 sheet prompts changed. If his first sheet of keys still tangles blade and legs, I say so and the look is taken again before more keys.
+  - Ram (the lead's pick (d), the bands stay as the approved picture wears them): every sheet names the bands and the cuffs rust-brown iron, as in image 1, and asks a clear empty margin above the highest spine and below the lowest hoof (the look stands whole in its canvas by one pixel). MEASURED: the look's prompt is unchanged, the 13 sheet prompts changed.
+- `assets-src/body-la5-giant-frost-draugr/own-ground.py kept`: a second mode of the sheet's script. It lays the KEPT look of each on the two cuts of the approved LA5, and a third ground, open snow again, with the Stalker's take 1 beside take 2. The first sheet and its measures stay as committed.
+
+### The sheet (looked at by me, whole in three cuts at its own size)
+
+- `assets-src/body-la5-giant-frost-draugr/proof/Dusk Knight - Work In Progress - Land 5 giants, the kept looks with the Snow Stalker's second take, on the approved Frostpeak Pass, a reference ground, 100 percent and 200 - 1590x4260.jpg`, 1,826,336 B, sha256 0bd1298fadd2ceaae5f8fbd50f9840e70f07d1c931bcd515fc90fabe996ecba5, JPEG quality 92; its measures in `proof/kept-looks-measures.json`. Built on a clean tree (its TREE line names 0e190a9a, no uncommitted file). The script proves, before it writes, that in each cell the ground with the look differs from the ground alone.
+- A REFERENCE GROUND, not the game's floor: land 5's floors are not painted. Working pictures, not approved.
+- SEEN: the Stalker of take 2 is clearly the larger and heavier animal beside take 1 and stands with the Ram as a giant; it is a dark mass on the snow where take 1 was the snow's grey.
+- MY FAULTS OF TAKE 2 (on the sheet): (1) at 100 percent the darker coat swallows the drawing inside it: the mane, the back and the far legs are one dark shape, and the amber eyes are two pixels, hardly seen; the pale ruff and muzzle and the pale paws carry the head and the feet. (2) The tucked tail and the hind legs make one dark clump behind, which at 100 percent can read as a fifth leg. (3) It reaches forward in a long stalking stride, more than it stands on four flat paws as asked. (4) The tool gave 1536x1024 where 1:1 was asked.
+- THE PAINTER'S ROUGH MEASURE (contour against the ground under it, the tenth part from below; NOT the judge of the bodies' builder, and by the lead's word a warning only until land 5's floor is painted): with the dark edge on open snow the Draugr 3.21, the Stalker (take 2) 2.99, the Ram 3.29; on the dark paving 2.41, 2.05, 1.97; on open snow again take 1 3.15, take 2 3.18. The measure says no more of take 2 than of take 1; what take 2 gains is seen, not measured.
+
+### The Giant Sandstone Golem's flinch-1 (the lead's ask of 8:03 PM MT), MEASURED on the tool's file `original/t1_flinch.png`, in its own px
+
+- Height, outline top to bottom at alpha 128: the sheet's first pose (the copy of the kept look, the pose every key of the sheet is scaled by) 629 px; flinch-1 623 px; flinch-2 598 px. In the cut keys (the sheet's factor 0.6233): 392, 389 and 373 px.
+- His chest has NO cut block to measure in either: in the look the chest is behind the scarf and the arm; in flinch-1 the chest is painted as small rounded rubble, stones of about 20 px, where the look's nearest cut blocks (the upper arm) are about 100 px across and flinch-1's shoulder blocks about 65 px.
+- What can be measured across both, read by me on a 50 px grid (within about 8 px): the head across 133 px in the look, 115 px in flinch-1 (0.86); the shield's long side about 383 px against about 334 px (0.87); the planted foot across 230 px against 212 px (0.92). The eyes stand as far apart in both (about 35 px), the straps and rivets are as broad in both.
+- SO: he is not drawn smaller as a whole (his height is within a hundredth), and it is not the pose alone: he is drawn LEANER and of finer stones, his head, shield and foot smaller by about an eighth, his limbs longer. That is more than a twentieth. flinch-2 on the same sheet is the look's build.
+- MY PICK: ONE new take of the flinch sheet, asked with the head, the shield and the cut blocks as large as in image 1 and no rubble; taken only on the lead's yes (his word of 6:52 PM MT: no further take of land 4's three without one line to him first; this is that line). Until then flinch-1 stands as it is.
+
+### Checks, MEASURED on 0e190a9a4f4883bca9b516edd4a1d422942e6c63
+
+- `npm run -s marks`: PASS, 649 pictures read, 649 named by a row of ASSETS.md, 0 with no row.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/world/bodies/big`: 18 files, 333 passed, 18 skipped.
+- `git diff --quiet origin/trial/t43 HEAD -- src/data/MANIFEST.json`: exit 0, the MANIFEST does not move.
+- THE WHOLE RUN of this rev: started alone after this report is pushed; its result comes in the next block. This rev changes no file of `src/` or `tests/`: three `make-prompts.py`, one sheet script, the files they write, ASSETS.md, one tool's file, the proof and this report.
+
+### NOT DONE
+
+- No key of land 5. No `part.json`. Nothing of land 5 in a pack or in the game.
+- Land 5's looks are not judged on the game's floor (not painted).
+- The Golem's flinch sheet is not taken again (waits for the lead's word).
+
 ## Dec 4, 2026, THE WHOLE RUN OF cd471f3d0fa74cb16f22d054d9dda1536842c54c (land 5's first looks, built on origin/trial/t43), handed in for T44
 
 Start: 2:32 AM MT of Dec 3. Written at 8:16 PM MT of Dec 4 (2,504 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
