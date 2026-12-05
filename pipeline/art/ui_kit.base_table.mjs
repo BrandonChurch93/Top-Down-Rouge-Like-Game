@@ -107,7 +107,7 @@ async function table(root = ROOT) {
   for (const [name, row] of Object.entries(parts)) {
     for (const file of [row.file, row.well_mask]) {
       if (!file) continue;
-      const f = of.get(file) ?? { rows: [], hold: row.hold, built: new Set(), awaited: new Set() };
+      const f = of.get(file) ?? { rows: [], hold: row.hold, built: new Set(), awaited: new Set(), from: row.from };
       f.rows.push(name);
       for (const b of row.built_into ?? []) f.built.add(b);
       for (const s of row.awaited_by ?? []) f.awaited.add(s);
@@ -175,12 +175,24 @@ async function table(root = ROOT) {
     r.draw = { ...d.all, px: px(d.all.scale), judged: d.judged === null ? null : px(d.judged.scale), shown: d.shown };
     r.over = r.w - r.draw.px;
     r.cut = r.over > 0 ? r.draw.px * Math.ceil(r.h * d.all.scale - HAIR) * BYTES_A_PIXEL : r.loaded;
+    // The kept original of the file (the row's `from`), where the file is drawn larger than cut: does it hold
+    // the px of the widest draw both ways? An original as high and as wide as that is one the file was made
+    // smaller from; one of the file's own size, or cut narrower from, holds no px more.
+    const from = of.get(r.file)?.from;
+    if (r.over < 0 && typeof from === 'string' && existsSync(join(root, from))) {
+      const [ow, oh] = sizeOf(readFileSync(join(root, from)), from);
+      r.original = { from, w: ow, h: oh, holds: ow >= r.draw.px && oh >= Math.ceil(r.h * d.all.scale - HAIR) };
+    }
+    r.judgedScale = d.judged?.scale ?? null;
+    r.judgedWindow = d.judged?.window ?? null;
   }
   rows.sort((a, b) => (WHEN.concat('none').indexOf(a.first) - WHEN.concat('none').indexOf(b.first)) || (b.loaded - a.loaded) || (a.file < b.file ? -1 : 1));
   return { rows, windows };
 }
 
 const n = (x) => x.toLocaleString('en-US');
+/** The bytes a file would load cut at a scale of its own size. */
+const at = (r, scale) => Math.ceil(r.w * scale - HAIR) * Math.ceil(r.h * scale - HAIR) * BYTES_A_PIXEL;
 const mb = (x) => (x / MB).toFixed(1);
 
 function text(rows, windows) {
@@ -223,6 +235,14 @@ function text(rows, windows) {
   L.push('| File | px | Widest draw | px over | Bytes loaded | At its widest draw | Given back |');
   L.push('|---|---|---:|---:|---:|---:|---:|');
   for (const r of [...wider].sort((a, b) => (b.loaded - b.cut) - (a.loaded - a.cut) || (a.file < b.file ? -1 : 1)).slice(0, TRIMS_SHOWN)) L.push(`| \`${r.file}\` | ${r.w} x ${r.h} | ${r.draw.px} | ${r.over} | ${n(r.loaded)} | ${n(r.cut)} | ${n(r.loaded - r.cut)} |`);
+  L.push('');
+  L.push('## Drawn larger than cut');
+  L.push('');
+  L.push(`The ${tighter.length} files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's \`from\`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more. REASONED, nothing made: every one cut at its widest draw would load ${n(tighter.reduce((s, r) => s + at(r, r.draw.scale), 0) - sum(tighter))} B more than now; each of the ${tighter.filter((r) => r.judgedScale > 1 + HAIR).length} that a judged window draws larger, cut at its widest draw in a judged window, ${n(tighter.filter((r) => r.judgedScale > 1 + HAIR).reduce((s, r) => s + at(r, r.judgedScale) - r.loaded, 0))} B more.`);
+  L.push('');
+  L.push('| File | px | Drawn at, times its cut (window; layout) | In a judged window, times its cut (window) | The kept original | Its px | Holds the px of the widest draw |');
+  L.push('|---|---|---|---|---|---|---|');
+  for (const r of [...tighter].sort((a, b) => b.draw.scale - a.draw.scale || (a.file < b.file ? -1 : 1))) L.push(`| \`${r.file}\` | ${r.w} x ${r.h} | ${r.draw.scale.toFixed(2)} (${r.draw.window}; ${r.draw.layout}${r.draw.how === HOW[0] ? '' : `; ${r.draw.how}`}) | ${r.judgedScale === null ? '' : `${r.judgedScale.toFixed(2)} (${r.judgedWindow})`} | ${r.original ? `\`${r.original.from.slice(SRC.length + 1)}\`` : 'UNKNOWN'} | ${r.original ? `${r.original.w} x ${r.original.h}` : ''} | ${r.original ? (r.original.holds ? 'YES' : 'no') : 'UNKNOWN'} |`);
   L.push('');
   L.push('## Every file');
   L.push('');

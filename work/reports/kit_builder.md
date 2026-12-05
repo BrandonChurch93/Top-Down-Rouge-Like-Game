@@ -2,6 +2,18 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
+
+
+## The base's table: the 55 drawn larger than cut, as a list (2:12 to 2:19 AM MT, Dec 5, 2026)
+
+- THE ASK: the lead, 2:12 AM MT, (2): "THE 55 DRAWN LARGER THAN CUT (41 already in a judged window): NO build yet. Mail me the list by the share it is drawn over its cut (largest first), the window, and whether the kept original holds the px to cut it at its widest draw; with your pick."
+- THE LIST: BASE-TABLE.md, section "Drawn larger than cut", made by the same script and held by its `--check`: every file with the share over its cut in the widest window (and the layout), the share in a judged window, the kept original (the register's `from`) with its px, and whether it holds the px of the widest draw.
+- MEASURED: of the 55, the kept original of 51 is the kit's file at its own size, or one the file is cut narrower from (box.block, button.disabled, bar.xp.track and its well: 30, 35 and 8 px of run): no px more. FOUR hold them: icon.resume, icon.restart, icon.quit, icon.close, each reduced to 75 px high from a take of 1254 x 1254 whose drawn box is 748 x 873, 1018 x 1103, 1052 x 1073 and 936 x 937 px (MEASURED on the takes with pieces/make.py's own `DRAWN`).
+- MEASURED, the shares: 14 files are drawn 1.5 times their cut or more in a JUDGED window (strip.parchment 2.81, plate.note 2.63, bar.groove.track and its well 2.43, icon.coin 2.18, icon.hits_taken 2.04, box.block 1.97, bar.escape.track 1.82, pill.dark.plain.h160 1.77, icon.warning 1.76, pill.pale 1.67, well.art 1.65, floor.parchment 1.51, floor.iron 1.50); 22 are 1.25 times or more; 41 over 1.
+- REASONED, nothing made: all 55 cut at their widest draw would load 60,338,056 B more than now; the 41 at their widest draw in a judged window, 34,889,676 B more. The two floors are most of it (6.3 and 5.9 MB now, laid at their own `px_per_pt` 2 on windows of 3 px a pt: a floor is drawn 1.5 times its cut on a phone by its own row).
+- STATED, from the record's own list (references/kit/parts/kit_parts_measured.tsv, read from git; the files are not carried in the kit): the record holds `redraw/plate.level.plate_h145.png`, 1017 x 145, a larger cut of plate.level (407 x 58, drawn 1.79 times: 104 px high at most), and the earlier, larger cuts of thirteen of the parts before their redraw (bar.groove.track 710 x 207, bar.escape.track 1523 x 227, banner.danger 1478 x 225, pill.dark 1342 x 200, button.gold 2020 x 202, button.iron 1983 x 179, button.small.iron 1473 x 221, header.plate 2078 x 213, timer.flourish 419 x 240, and others): another look, replaced by the redraw.
+- MY PICK: (a) the four icons are cut again from their takes at their widest draw, with the trims' rev: free, exact, no take; (b) plate.level is bound from the record's h145 cut if a look at both side by side shows the same plate; (c) for the rest NO take and no enlarging by the kit (it would make no pixel the card does not make): first ONE sheet at 100 percent of the fourteen in the judged window that draws each largest, so that the softness is seen before it is paid for; a take then only for what the sheet shows soft, on the lead's word; (d) the floors stay as their row lays them.
 
 ## The base's table, one more column: the widest draw of every file (2:04 to 2:11 AM MT, Dec 5, 2026)
 

@@ -59,6 +59,68 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 | `kit/cap.round.webp` | 297 x 304 | 100 | 197 | 361,152 | 40,800 | 320,352 |
 | `kit/cap.bumper.webp` | 436 x 206 | 164 | 272 | 359,264 | 51,168 | 308,096 |
 
+## Drawn larger than cut
+
+The 55 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more. REASONED, nothing made: every one cut at its widest draw would load 60,315,788 B more than now; each of the 41 that a judged window draws larger, cut at its widest draw in a judged window, 34,884,780 B more.
+
+| File | px | Drawn at, times its cut (window; layout) | In a judged window, times its cut (window) | The kept original | Its px | Holds the px of the widest draw |
+|---|---|---|---|---|---|---|
+| `kit/bar.groove.track.png` | 515 x 30 | 4.30 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 2.43 (2048 x 1536) | `original/redraw/bar.groove.track.track.png` | 515 x 30 | no |
+| `kit/bar.groove.track.well.png` | 515 x 30 | 4.30 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 2.43 (2048 x 1536) | `original/redraw/bar.groove.track.track.png` | 515 x 30 | no |
+| `kit/strip.parchment.png` | 771 x 93 | 3.07 (1290 x 2796; evolution/evolution_m4_upright_phone_t150) | 2.81 (1179 x 2556) | `original/redraw/strip.parchment.strip.png` | 771 x 93 | no |
+| `kit/icon.coin.png` | 58 x 42 | 2.90 (3840 x 2160; abandon_confirm/abandon_and_ride_computer_t150) | 2.18 (1179 x 2556) | `original/redraw/icon.coin_stack.png` | 58 x 42 | no |
+| `kit/plate.note.png` | 1066 x 150 | 2.88 (1290 x 2796; import_save/focus_cancel_upright_phone_t150) | 2.63 (1179 x 2556) | `original/redraw/plate.note.plate.png` | 1066 x 150 | no |
+| `kit/icon.hits_taken.png` | 33 x 36 | 2.81 (3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 2.04 (2556 x 1179) | `original/redraw/icon.stat.hits_taken.png` | 33 x 36 | no |
+| `kit/box.block.webp` | 2048 x 229 | 2.61 (3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 1.97 (1179 x 2556) | `original/plate.stat.plate.webp` | 2078 x 229 | no |
+| `kit/pill.dark.plain.png` | 381 x 72 | 2.54 (3840 x 2160; evolution/evolution_m4_computer) | 1.42 (2556 x 1179) | `original/redraw/pill.dark.plain.png` | 381 x 72 | no |
+| `kit/bar.escape.track.png` | 698 x 44 | 2.44 (2752 x 2064; boss_bar/bar_runner_escaping_ipad) | 1.82 (2048 x 1536) | `original/redraw/bar.escape.track.track.png` | 698 x 44 | no |
+| `kit/icon.warning.png` | 99 x 86 | 2.18 (3840 x 2160; resume_panel/boss_note_computer_t150) | 1.76 (2556 x 1179) | `original/redraw/icon.warning.png` | 99 x 86 | no |
+| `kit/bar.boss.dread.floor.png` | 1909 x 38 | 2.00 (3840 x 2160; boss_bar/bar_dread_computer) | 1.26 (2048 x 1536) | `original/drafts/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png` | 1909 x 38 | no |
+| `kit/pill.pale.png` | 206 x 54 | 2.00 (3840 x 2160; banish_confirm/banish_carried_computer_t150) | 1.67 (2556 x 1179) | `original/redraw/pill.pale.pill.png` | 206 x 54 | no |
+| `kit/pill.dark.png` | 302 x 90 | 1.96 (3840 x 2160; buy_confirm/focus_trap_computer) | 1.10 (2556 x 1179) | `original/redraw/pill.dark.pill.png` | 302 x 90 | no |
+| `kit/pill.dark.plain.h160.png` | 847 x 160 | 1.94 (1290 x 2796; fusion/fusion_m4_upright_phone_t125) | 1.77 (1179 x 2556) | `original/redraw/pill.dark.plain_h160.png` | 847 x 160 | no |
+| `kit/well.art.png` | 564 x 540 | 1.83 (3840 x 2160; codex_bestiary/land_filter_selected_computer_t125) | 1.65 (2556 x 1179) | `original/redraw/well.art.normal.png` | 564 x 540 | no |
+| `kit/plate.level.png` | 407 x 58 | 1.79 (3840 x 2160; banish_confirm/banish_carried_computer) | 1.24 (2048 x 1536) | `original/redraw/plate.level.plate.png` | 407 x 58 | no |
+| `kit/bar.escape.track.well.png` | 698 x 44 | 1.73 (3840 x 2160; boss_bar/bar_runner_paused_computer) | 1.09 (2048 x 1536) | `original/redraw/bar.escape.track.track.png` | 698 x 44 | no |
+| `kit/card.frame.default.png` | 1075 x 374 | 1.71 (3840 x 2160; banish_confirm/banish_carried_computer) | 1.28 (2556 x 1179) | `original/redraw/card.frame.default.frame.png` | 1075 x 374 | no |
+| `kit/icon.reroll.png` | 69 x 65 | 1.65 (2752 x 2064; chest/chest_summary_one_ipad) | 1.29 (1179 x 2556) | `original/redraw/icon.reroll.png` | 69 x 65 | no |
+| `kit/floor.parchment.webp` | 1530 x 969 | 1.65 (1290 x 2796; chest/chest_overflow_upright_phone) | 1.51 (2556 x 1179) | `original/floor.parchment.floor.webp` | 1530 x 969 | no |
+| `kit/floor.iron.webp` | 1536 x 1024 | 1.64 (1290 x 2796; abandon_confirm/abandon_and_ride_upright_phone) | 1.50 (2556 x 1179) | `original/floor.iron.floor.webp` | 1536 x 1024 | no |
+| `kit/icon.gate.png` | 66 x 66 | 1.63 (2752 x 2064; boss_bar/bar_runner_escaping_ipad) | 1.21 (2048 x 1536) | `original/redraw/icon.portcullis.png` | 66 x 66 | no |
+| `kit/banner.danger.png` | 715 x 153 | 1.62 (3840 x 2160; boss_warning/warning_boss_computer) | 1.04 (2556 x 1179) | `original/redraw/banner.danger.plate.png` | 715 x 153 | no |
+| `kit/button.disabled.png` | 2048 x 210 | 1.54 (3840 x 2160; title/first_ride_other_tab_not_approved_computer) | 1.23 (1179 x 2556) | `original/redraw/button.disabled.plate.png` | 2083 x 210 | no |
+| `kit/icon.horseshoe.png` | 49 x 51 | 1.53 (3840 x 2160; banish_confirm/banish_carried_computer_t150) | 1.06 (2556 x 1179) | `original/redraw/icon.horseshoe.png` | 49 x 51 | no |
+| `kit/badge.gold.png` | 652 x 72 | 1.50 (3840 x 2160; codex_achievements/one_done_computer_t150) | 1.25 (2556 x 1179) | `original/redraw/badge.gold.png` | 652 x 72 | no |
+| `kit/banner.save.png` | 1337 x 285 | 1.47 (1290 x 2796; main_menu/cannot_save_not_approved_upright_phone_t150) | 1.35 (1179 x 2556) | `original/redraw/banner.save.plate.png` | 1337 x 285 | no |
+| `kit/icon.resume.png` | 64 x 75 | 1.43 (2752 x 2064; controller_lost/ctrl_lost_over_overlay_ipad) | 1.07 (2048 x 1536) | `original/takes/icon_resume_t1.png` | 1254 x 1254 | YES |
+| `kit/timer.flourish.png` | 200 x 99 | 1.41 (3840 x 2160; teach_captions/teach_ride_computer_t150) | 0.88 (1179 x 2556) | `original/redraw/timer.flourish.flourish.png` | 200 x 99 | no |
+| `kit/icon.skip.png` | 75 x 62 | 1.39 (2752 x 2064; chest/chest_lands_ipad) | 1.26 (2556 x 1179) | `original/redraw/icon.skip.png` | 75 x 62 | no |
+| `kit/button.iron.png` | 1500 x 156 | 1.38 (2752 x 2064; abandon_confirm/abandon_and_ride_ipad) | 1.08 (1179 x 2556) | `original/redraw/button.iron.normal.png` | 1500 x 156 | no |
+| `kit/seal.collar.png` | 216 x 137 | 1.33 (3840 x 2160; evolution/evolution_m3_computer) | 1.07 (2556 x 1179) | `original/redraw/seal.collar.collar.png` | 216 x 137 | no |
+| `kit/icon.boss_skull.png` | 99 x 109 | 1.25 (2556 x 1179; defeat/defeat_standard_sideways_phone_t150) | 1.25 (2556 x 1179) | `original/redraw/icon.skull.large.png` | 99 x 109 | no |
+| `kit/header.plate.png` | 1390 x 240 | 1.25 (3840 x 2160; chest/chest_lands_computer) | 1.00 (1179 x 2556) | `original/redraw/header.plate.plate.png` | 1390 x 240 | no |
+| `kit/marker.chest.png` | 156 x 90 | 1.24 (3840 x 2160; hud/hud_chest_arrow_computer) | 1.00 (1179 x 2556) | `original/redraw/marker.chest.plate.png` | 156 x 90 | no |
+| `kit/icon.quit.png` | 74 x 75 | 1.22 (2752 x 2064; controller_lost/ctrl_lost_over_overlay_ipad) | 1.04 (2556 x 1179) | `original/takes/icon_quit_t1.png` | 1254 x 1254 | YES |
+| `kit/icon.restart.png` | 69 x 75 | 1.22 (2752 x 2064; controller_lost/ctrl_lost_over_overlay_ipad) | 1.04 (2556 x 1179) | `original/takes/icon_restart_t1.png` | 1254 x 1254 | YES |
+| `kit/icon.banish.png` | 72 x 72 | 1.19 (2752 x 2064; level_up/hand_fallback_only_ipad) | 1.08 (2556 x 1179) | `original/redraw/icon.banish.png` | 72 x 72 | no |
+| `kit/pill.dark.riveted.png` | 821 x 156 | 1.19 (2752 x 2064; buy_confirm/focus_trap_ipad) | 1.02 (1179 x 2556) | `original/redraw/pill.dark.riveted.png` | 821 x 156 | no |
+| `kit/icon.chevrons.png` | 60 x 44 | 1.16 (2752 x 2064; boss_bar/bar_runner_escaping_ipad) | 0.87 (2048 x 1536) | `original/redraw/mark.chevron.mark.png` | 60 x 44 | no |
+| `kit/icon.close.png` | 75 x 75 | 1.15 (2752 x 2064; banish_confirm/banish_carried_ipad) | 1.04 (2556 x 1179) | `original/takes/icon_close_t2.png` | 1254 x 1254 | YES |
+| `kit/icon.hold.png` | 61 x 75 | 1.15 (2752 x 2064; banish_confirm/banish_carried_ipad) | 1.04 (2556 x 1179) | `original/redraw/icon.hold.png` | 61 x 75 | no |
+| `kit/button.small.iron.png` | 1115 x 192 | 1.12 (2752 x 2064; chest/chest_summary_one_ipad) | 0.88 (1179 x 2556) | `original/redraw/button.small.iron.normal.png` | 1115 x 192 | no |
+| `kit/bar.boss.dread.png` | 1875 x 152 | 1.12 (3840 x 2160; boss_bar/bar_dread_computer) | 0.71 (2556 x 1179) | `original/redraw/bar.boss.dread.png` | 1875 x 152 | no |
+| `kit/bar.boss.dread.well.png` | 1875 x 152 | 1.12 (3840 x 2160; boss_bar/bar_dread_computer) | 0.71 (2556 x 1179) | `original/redraw/bar.boss.dread.png` | 1875 x 152 | no |
+| `kit/icon.pause.png` | 75 x 78 | 1.10 (2752 x 2064; banish_confirm/banish_carried_ipad) | 0.92 (1179 x 2556) | `original/redraw/icon.pause.png` | 75 x 78 | no |
+| `kit/plate.notice.png` | 1391 x 139 | 1.09 (1290 x 2796; boss_bar/bar_runner_got_away_upright_phone) | 1.00 (2556 x 1179) | `original/redraw/plate.notice.frame.png` | 1391 x 139 | no |
+| `kit/plate.lesson.png` | 1189 x 133 | 1.09 (1290 x 2796; resume_panel/boss_note_upright_phone) | 1.00 (2556 x 1179) | `original/redraw/plate.lesson.frame.png` | 1189 x 133 | no |
+| `kit/button.iconbox.pause.png` | 250 x 245 | 1.09 (1290 x 2796; banish_confirm/banish_carried_upright_phone) | 1.00 (1179 x 2556) | `original/redraw/button.iconbox.pause.png` | 250 x 245 | no |
+| `kit/plate.lesson.stud.png` | 18 x 18 | 1.09 (1290 x 2796; resume_panel/boss_note_upright_phone) | 1.00 (2556 x 1179) | `original/redraw/plate.lesson.stud.png` | 18 x 18 | no |
+| `kit/plate.notice.stud.png` | 9 x 9 | 1.09 (1290 x 2796; boss_bar/bar_runner_got_away_upright_phone) | 1.00 (2556 x 1179) | `original/redraw/plate.notice.stud.png` | 9 x 9 | no |
+| `kit/button.gold.png` | 842 x 300 | 1.08 (3840 x 2160; kit_swatch/swatch_computer) | 0.86 (1179 x 2556) | `original/redraw/button.gold.normal.png` | 842 x 300 | no |
+| `kit/section.pill.png` | 800 x 120 | 1.06 (2752 x 2064; abandon_confirm/abandon_and_ride_ipad_t150) | 0.82 (1179 x 2556) | `original/redraw/section.pill.pill.png` | 800 x 120 | no |
+| `kit/bar.xp.track.webp` | 2048 x 52 | 1.04 (3840 x 2160; banish_confirm/banish_carried_computer) | 0.65 (2048 x 1536) | `original/redraw/bar.xp.track.track.webp` | 2056 x 52 | no |
+| `kit/bar.xp.track.well.png` | 2048 x 52 | 1.04 (3840 x 2160; banish_confirm/banish_carried_computer) | 0.65 (2048 x 1536) | `original/redraw/bar.xp.track.track.webp` | 2056 x 52 | no |
+
 ## Every file
 
 | File | px | Bytes loaded | Widest draw, px wide (scale; window; layout) | In the four judged windows alone | px the file has over its widest draw | Live | Opens out of play | From an open Pause | The ride's end | Why held, where no moment of a ride names it |
