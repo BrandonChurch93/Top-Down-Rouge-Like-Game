@@ -17,7 +17,8 @@ HOW IT WAS BUILT: over the head of origin/trial/t45, b36c46b9 (it holds the join
 
 ### A FAULT FOUND IN T45's JOIN AND MAILED AT ONCE (1:39 AM MT): ASSETS.md holds 7 rows twice
 - MEASURED on origin/trial/t45 b36c46b9: `node pipeline/assets-rows.mjs` says "639 table rows; 7 stand more than once, 7 lines too many" (lines 368=578, 385=579, 425=580, 426=581, 427=582, 428=583, 359=584). `.gitattributes` joins ASSETS.md by union, so a row two branches both carry stands twice after every join. tests/data/assets-rows.test.ts is red there (1 failed, 2 passed).
-- The cure is one command on the join: `node pipeline/assets-rows.mjs --write`. ASSETS.md is the lead's since the one lent rev; I did not touch it. MY PICK: the join's script runs the command after its merges.
+- The cure is one command on the join: `node pipeline/assets-rows.mjs --write`. ASSETS.md is the lead's since the one lent rev. THE LEAD'S RULING (1:43 AM MT): the cure rides T45 (the lead runs the command once on the trial's head, commits ASSETS.md alone and lands that, so T45's landed tree is b36c46b9's with that one command run once); I build T46's sha over b36c46b9 with the same command run once (the commit under this one, ASSETS.md alone: 0 lines added, 7 removed, 632 table rows, sha256 86c00730d36c1c9c64a9a30644615926e35cc971df851698ce1a89a336a06ed0), so that my whole run stands on the landed tree; MY PICK YES: from T46 on the lead's cut runs the command after its merges, and tests/data/assets-rows.test.ts in npm test is the guard.
+- A WHOLE RUN THROWN AWAY, both times named: started 1:41:28 AM MT on 6bed5622 (the tree before the cure), stopped by me at 1:50:06 AM MT on the lead's mail, inside npm test (data:check 0, plan-values 0, touch-wordings 0, tsc 0 had ended); no count of it is used.
 
 ### DV53 and DV54 are in this sha as they stand in the block below (c1976a59, ff77e164).
 
