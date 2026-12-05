@@ -38,8 +38,13 @@
 //  - his health is kept whole on every tick, so that no ride ends before its state is reached;
 //  - where a ridge is to stand (the first case and the last), the director brings nobody after the elite: a
 //    regular that follows the knight stands on the bracket at its pack and the ridge crumbles (MEASURED on
-//    this ride with the regulars: a Sand Skitterer on it at tick 306, no crest). The other cases ride with
-//    the level's regulars about them.
+//    this ride with the regulars: a Sand Skitterer on it at tick 306, no crest). The Dire Wolf's snag rides so
+//    too, and holds that no way out was denied on the way to it: with the regulars about him his follow-up
+//    Briar Snags came to the land's free place only because another body's card had been DENIED its way out
+//    two ticks before (the Wolf's circle over the standing knight; the rider field's trace of Dec 5, 2026,
+//    11:11 AM MT), and under the way out that answers a way there (agent/rider-field-heavy ce278665, ruled in
+//    by the lead, 11:15 AM MT) that card began, held the place and no snag was laid before he left. Alone, no
+//    card but his own asks. The other cases ride with the level's regulars about them.
 // The warning is the first fight's of the level, a middle boss's, made due as tests/sim/boss/elites-t0.test.ts
 // makes it due.
 // No number of the game is typed: each is read by its name.
@@ -70,6 +75,10 @@ interface Ride {
   /** The elite: his number and his body. */
   id: number;
   body: DataId;
+  /** The ticks on which a way out was asked of the rider and denied (null), by whichever body's card. */
+  denied: number[];
+  /** The count of ways out asked in the ride, denied or not. */
+  asked: number;
   step(): SimEvent[];
 }
 
@@ -94,8 +103,21 @@ function rideOf(level: LevelId, alone: boolean): Ride | null {
   // The modules are the game's own, one set for every ride: the director is wrapped in a copy of its own.
   const built = buildModules();
   let told = false;
+  const denied: number[] = [];
+  let asked = 0;
+  const wayOut = built.rider.wayOut;
   const modules: Modules = {
     ...built,
+    // The rider's own answer, passed on untouched: the ride only keeps which asks were denied.
+    rider: wayOut === undefined ? built.rider : {
+      ...built.rider,
+      wayOut(state, ctx, laid) {
+        const way = wayOut(state, ctx, laid);
+        asked++;
+        if (way === null) denied.push(state.clock.tick);
+        return way;
+      },
+    },
     director: {
       ...built.director,
       spawn(state, ctx) {
@@ -125,6 +147,8 @@ function rideOf(level: LevelId, alone: boolean): Ride | null {
     state,
     id: -1,
     body: '' as DataId,
+    denied,
+    get asked() { return asked; },
     step() {
       state.rider.hp = state.rider.maxHp;
       return sim.step(inputs()).events;
@@ -218,12 +242,17 @@ const spoken = (ride: Ride, events: SimEvent[]): string[] => events.flatMap((e) 
 /**
  * An elite who withdraws at the warning with a thing of his on the ground: on the warning's first tick he is
  * off the field and nothing of his is left on it, pending or live, with no crest of his; and so on every tick
- * to the lock: nothing of his is laid, nothing is said in his name, nothing of his hurts.
+ * to the lock: nothing of his is laid, nothing is said in his name, nothing of his hurts. `noDenial`: the ride
+ * came to that thing with no way out denied to any card on the way, so the scene leans on no denial.
  */
-function withdrawsClean(name: string, form: string, phase: 'tell' | 'live', alone = false): void {
+function withdrawsClean(name: string, form: string, phase: 'tell' | 'live', alone = false, noDenial = false): void {
   const ride = rideTo(name, alone);
   const stood = until(ride, form, phase, `a ${form} of his in its ${phase}`);
   const before = said(marks(ride));
+  if (noDenial) {
+    expect(ride.asked, 'a way out was asked on the way to it: the rider answers in this ride').toBeGreaterThan(0);
+    expect(ride.denied, 'no way out was denied on the way to it: the scene stands on no denial (the ticks of each denial)').toEqual([]);
+  }
   expect(before, 'the state the warning starts over').toContain(`${form} ${phase} of "${stood.attack}"`);
   const crestsBefore = crests(ride).length;
   if (form === 'ridge') expect(crestsBefore, 'a crest stands under a live ridge and none under a pending one').toBe(phase === 'live' ? 1 : 0);
@@ -255,7 +284,7 @@ describe('the second hand at a middle boss\'s warning and its clearing of the fi
   });
 
   it('a Dire Wolf who withdraws over his live snag: it is gone on that tick (l.103, "clears marks")', () => {
-    withdrawsClean('Alpha Dire Wolf', 'patch', 'live');
+    withdrawsClean('Alpha Dire Wolf', 'patch', 'live', true, true);
   });
 
   it('a Briar Witch who withdraws with her two bolts in flight: they are gone on that tick, no end is told of them and the glyph warned at their crossing goes with them (l.135; l.19)', () => {

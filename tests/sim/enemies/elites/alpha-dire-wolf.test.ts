@@ -3,6 +3,7 @@
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
 import { half, prove } from './bed';
+import { ringPrintsAura } from './looks';
 
 describe('Alpha Dire Wolf (ENEMIES-elites.md l.98)', () => {
   it('Triple Briar Lunge: a lane, then the body travels it', () => {
@@ -38,5 +39,13 @@ describe('Alpha Dire Wolf (ENEMIES-elites.md l.98)', () => {
         expect(bed.links[0]!.until - seen.laid[0]!.liveAt).toBe(bed.cards.find((c) => c.heading === 'Pack Snarl, Alpha Dire Wolf')!.rally!.ticks);
       },
     });
+  });
+  // "No red danger mark. Broken warm-ivory howl ring, radius 3.20 L, pulses outward with jagged fang-notches
+  // for 0.80 s" (l.120); "plus howling ring and ally speed-streak overlay" (l.124). The lead's ruling of Dec 5,
+  // 2026, 5:56 AM MT: "YES, your pick, both 'aura' ... each a broken ring that never hurts" (R71: 'aura', "a
+  // broken neutral aura about a body"; ENEMIES-behaviours.md l.784, l.785, a rally's "broken neutral aura").
+  // The fang notches are the painter's, by the card.
+  it('Pack Snarl: the howl ring of its tell prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, and stands locked through the Strike (l.120, l.124; R71; the lead, 6:15 AM)', () => {
+    ringPrintsAura('Pack Snarl, Alpha Dire Wolf');
   });
 });

@@ -6,6 +6,7 @@ import { isNeutralMarkKind, neutralMarkStrays } from '../../../../src/sim/contra
 import type { NeutralMarkKind } from '../../../../src/sim/contract/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, prove, start } from './bed';
+import { ringPrintsAura } from './looks';
 
 describe('Ironclad Captain (ENEMIES-elites.md l.32)', () => {
   it('Shield-Wall Rally: a neutral ring, then the link on the regulars it reaches', () => {
@@ -59,6 +60,14 @@ describe('Ironclad Captain (ENEMIES-elites.md l.32)', () => {
     const last = bed.hazards().find((h) => h.id === ring.id);
     expect(last?.phase).toBe('tell');
     expect(last?.mark).toEqual({ kind: AURA, shape: last?.shape, from: tellAt });
+  });
+  // The lead's ruling of Dec 5, 2026, 6:15 AM MT: "for a cast of the kind aura the rules hand the mark a live
+  // length of the cards Strike (the Rally 0.20 s, 12 steps; each other aura by its own card), so the locked ring
+  // stands through the strike; today with live 0 it stands one step". The plan: "W3 lifts visor chin and
+  // strikes shield boss once as broken bone-gold aura ring locks at 3.00 L" (l.44); "**Strike**: 0.20 s, zero
+  // direct damage" (l.45).
+  it('Shield-Wall Rally: the locked ring stands through the Strike, live for the card\'s own Strike time and no longer, and hurts nobody inside it (l.44, l.45; R71)', () => {
+    ringPrintsAura('Shield-Wall Rally, Ironclad Captain');
   });
   it('Heavy Cleave: a cone at his feet', () => {
     prove({

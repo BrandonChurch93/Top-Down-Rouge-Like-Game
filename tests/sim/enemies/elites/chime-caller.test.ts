@@ -6,6 +6,7 @@ import { settingNumber } from '../../../../src/data/index';
 import type { DataId, Enemy, EnemyHit, Hazard } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { beatsOf, cued, half, makeEliteBed, momentsOf, NEVER, prove, runOut, start } from './bed';
+import { ringPrintsAura } from './looks';
 import type { EliteBed } from './bed';
 
 describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
@@ -37,6 +38,13 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
         expect(bed.links[0]!.until - seen.laid[0]!.liveAt).toBe(bed.cards.find((c) => c.heading === 'Harmonic Cadence, Chime Caller')!.rally!.ticks);
       },
     });
+  });
+  // "No red danger mark. Crisp geometric octagonal broken bone-gold aura, radius 3.40 L, unfolds from Chime
+  // Caller's shadow under all danger marks for 0.92 s" (l.552). The lead's ruling of Dec 5, 2026, 5:55 AM MT:
+  // "with the two auras (LA3 Drowned Toll, LA8 Harmonic Cadence)" (R71: 'aura', "a broken neutral aura about
+  // a body"). The octagon is the painter's, by the card; the shape that is drawn by is the ring's own.
+  it('Harmonic Cadence: the ring of its tell prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, and stands locked through the Strike (l.552; R71; the lead, 6:15 AM)', () => {
+    ringPrintsAura('Harmonic Cadence, Chime Caller');
   });
   it('Harmonic Cadence refreshes its links once, on the bodies it linked that live, to the same end; a Caller that left refreshes none (l.554)', () => {
     const heading = 'Harmonic Cadence, Chime Caller';
@@ -124,6 +132,75 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
     gone.bed.leave();
     gone.bed.step(gone.pulse - gone.bed.state.clock.tick);
     for (const o of [gone.kept, gone.other, gone.lost, gone.far]) expect(o.rallyRefreshedAt).toBeUndefined();
+  });
+  // LR80 (LEAD-RULINGS.md l.106: "every clock of a body stands while THAT body is held"); the enemies' builder's
+  // finding of Dec 5, 2026, 6:28 AM MT and its like cure of the War Banner's hand ("the refresh lays each live
+  // link to that link's own end"): a link's end is a clock of the LINKED body, which its module moves when that
+  // body is held; the pulse is a clock of the Caller, which `hold` moves. So the pulse restores the boost and
+  // lays "no new links" (l.554): each living link again to the end it has, and a pulse that comes late, after
+  // the end the Caller first laid, still passes over a link that lives by its own end. The module's record of a
+  // link's end is `ai.rallyUntil` (src/sim/enemies/hand.ts, `linked`); the tests move it as a freeze of that
+  // body moves it.
+  describe('Harmonic Cadence: the pulse lays each living link to that link\'s own end (l.554; LR80)', () => {
+    const heading = 'Harmonic Cadence, Chime Caller';
+    const n = (key: string): number => eliteNumber(heading, key);
+    const lay = (): { bed: EliteBed; pulse: number; first: number; kept: Enemy; other: Enemy } => {
+      const bed = makeEliteBed('Chime Caller');
+      bed.rider(n('reach_L'), 0);
+      const kept = bed.regular(half(n('reach_L')), 0);
+      const other = bed.regular(0, half(n('reach_L')));
+      const seen = runOut(bed, start(bed, heading));
+      expect(bed.links.length).toBe(1);
+      expect(bed.links[0]!.targets.length).toBe([kept, other].length);
+      return { bed, pulse: seen.laid[0]!.liveAt + bed.ctx.ticks(n('refresh_s')), first: bed.links[0]!.until, kept, other };
+    };
+
+    it('a linked body whose own end was moved later is laid to that end, and its fellow to its own', () => {
+      const { bed, pulse, first, kept, other } = lay();
+      const later = first + bed.ctx.ticks(n('strike_s'));
+      kept.ai['rallyUntil'] = later;
+      bed.step(pulse - bed.state.clock.tick);
+      expect(bed.state.clock.tick).toBe(pulse);
+      const laid = bed.links.slice(1).map((l) => ({ targets: l.targets, until: l.until })).sort((a, b) => a.until - b.until);
+      expect(laid).toEqual([{ targets: [other.id], until: first }, { targets: [kept.id], until: later }]);
+      expect(kept.ai['rallyUntil']).toBe(later);
+      expect(other.ai['rallyUntil']).toBe(first);
+      expect(kept.rallyRefreshedAt).toBe(pulse);
+      expect(other.rallyRefreshedAt).toBe(pulse);
+    });
+
+    it('a Caller held past the end she first laid sends her pulse, late, to the link that lives still by its own end, and to no other', () => {
+      const { bed, pulse, first, kept, other } = lay();
+      // She is held for the rally's whole length: her pulse comes that much later, after the end she laid.
+      const wait = bed.ctx.ticks(n('duration_s'));
+      const late = pulse + wait;
+      expect(late).toBeGreaterThan(first);
+      // One linked body was held as long itself: its own end stands that much later. The other's has not moved.
+      const later = first + wait;
+      expect(later).toBeGreaterThan(late);
+      kept.ai['rallyUntil'] = later;
+      bed.e.stunUntil = bed.state.clock.tick + 1 + wait;
+      bed.step(late - bed.state.clock.tick - 1);
+      expect(bed.links.length).toBe(1);
+      expect(kept.rallyRefreshedAt).toBeUndefined();
+      bed.step();
+      expect(bed.state.clock.tick).toBe(late);
+      expect(bed.links.slice(1).map((l) => ({ targets: l.targets, until: l.until }))).toEqual([{ targets: [kept.id], until: later }]);
+      expect(kept.rallyRefreshedAt).toBe(late);
+      expect(other.rallyRefreshedAt).toBeUndefined();
+      expect(momentsOf(bed).filter((m) => m.beat === 'cadence').length).toBe(1);
+    });
+
+    it('a pulse that finds every link over lays none and says nothing', () => {
+      const { bed, pulse, first } = lay();
+      const wait = bed.ctx.ticks(n('duration_s'));
+      bed.e.stunUntil = bed.state.clock.tick + 1 + wait;
+      bed.step(pulse + wait - bed.state.clock.tick);
+      expect(bed.state.clock.tick).toBeGreaterThan(first);
+      expect(bed.links.length).toBe(1);
+      expect(momentsOf(bed).filter((m) => m.beat === 'cadence').length).toBe(0);
+      expect(bed.bag().refreshAt).toBe(-1);
+    });
   });
 });
 
