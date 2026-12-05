@@ -92,7 +92,7 @@ put back by `git checkout`).
   wind-up's first step is not the side its aim (`act.dir`) leans to, with the aim outside the dead zone; it then
   holds that side through the wind-up and the strike. The ordinary rule reads the way the body is told, moves or
   stands to the knight, never the aim, and waits out the hold: that is where the 18 come from (STATED, read from
-  the code; not measured apart). The worst of each ride by how far the aim leans sideways: eight are Gargoyle Hounds
+  the code; not measured apart). The worst of each ride by how far the aim leans sideways: seven are Gargoyle Hounds
   on the card "Cut-in, Pack Flanker" (leans 0.11 to 0.83), one is the Giant below; the 20261202 wide ride has none.
 - THE STILL OF THE WORST, MEASURED (`node src/scenes/level/dev/turn-strip.mjs --still --ride
   judged/la1-1-none-seed-20261203-phone-upright.json --window phoneUpright --id 1654 --tick 18640 --name
