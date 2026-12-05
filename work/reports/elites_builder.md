@@ -2,6 +2,169 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 29, O925: every tell of the second hand that hurts begins whole in the window (Dec 4, 2026, 8:52 PM MT), branch agent/elites, code rev 76fd4314fe346e010dfa28bdcf9fff31d981c10d
+
+THE ROW (the mapper's O925; the manager's BUILD-44, point 3, read as the lead's since the seat ended): the cards
+of the second hand against "A tell starts only when the full hurt shape is readable along the rider's reachable
+escape route. ... Attack attempts blocked by walls, obscured by UI, or denied room do not enter wind-up"
+(game-plan/ENEMIES-behaviours.md l.37): "ALL CARDS AND THE CROWD'S: ... all in the end, staged, red first, the
+count by card", "then the rest card by card, each with its count". The Heavy Cleave was bound first (O879 b,
+ELITES 20). This rev binds every tell of the hand that lays a shape that hurts: the first of a card, each later
+act's, each mark that begins a tell of its own while its card is under way, a Troll's pool and spill, the finish
+a rush chains into, and the ring a felled veteran Champion leaves.
+
+WHAT IS HELD NOW (src/sim/enemies/elites/play.ts `shown`; ./cards.ts `whole`):
+- A tell begins only while every shape of it that hurts, as it is painted (the card's shape grown by
+  `mark_paint_outset_L`, BALANCE-feel.md l.189), lies whole inside the rectangle shown (State.view), below the
+  top strip's lower edge (base.hudTop times the zoom) and under no part of the HUD that lies over the field (the
+  contract's `hudOverGround`, R82).
+- A rush, a lash and a strip are read by the rectangle they print (Hazard.mark.shape, BUILD-36), not by the
+  round-ended stand-in inside it alone (`paintedOf`).
+- A first tell that is hidden does not begin: no mark, no wind-up, no place of the land's count taken, and the
+  card is asked again on a later tick (as the Heavy Cleave since ELITES 20).
+- A later tell that is hidden is not laid and nothing of it waits; the card goes on to its end.
+
+THE CHAIN over ELITES 28 0843845ece3b9dc805eda6d19c1d72042dd70faf (which is in trial/t43), red first each stage:
+- 5716d400a99362423e1e71253e7bee4da46f03a5, 51648139221e957cb7a91c5f44a1e6ea0c41559f RED, stage 1:
+  tests/sim/enemies/elites/cards-window.test.ts, every card that lays a shape that hurts on the tick it begins
+  (./bed PLAYS), each with the window's four sides, the paint alone cut, the top strip and a part of the HUD,
+  cut and control. MEASURED 155 failed, 7 passed of 162.
+- 34224d342a5c3850543353e2ce3b3063b1b727d3 code, stage 1: cards.ts `whole` is true for every card with a mark
+  that hurts (it was the Heavy Cleave's alone, a PICK then; that PICK is gone); play.ts `inFull` also keeps clear
+  of the parts of `hudOverGround`. MEASURED 162 of 162.
+- adeb623e6c652f68159be50e28bb416ba72735cc the measure, tests/sim/enemies/elites/measure/cards-window.mjs (a
+  script, no test): it replays kept rides and reads each hazard of the hand on the tick it appears against the
+  window, the strip and the parts. Mended here: a start is `first` only on the tick a TELL of its body's act
+  begins (before, a pool or a splinter laid as a strike ended was counted a first tell: MY FAULT IN THE MEASURE,
+  found by two dig rides; the totals were right, the split first/later was not, and no count of that split is
+  given below); each hidden mark says its form and whether its shape or its printed footprint alone hid it.
+- 217496cb3b9f7ffd92cad729d108c407b915849e RED, stage 2: the same file gains the tells that begin later in a
+  card, found by playing every card of PLAYS in the bed to its end, plain and with the veteran's trim (27 such
+  tells), and Ashen Finality (6 cases). MEASURED 66 failed, 265 passed of 331: the ten unbound late tells, six
+  cases each (Acid Stampede's pools plain and veteran, Belly Belch's veteran spill, Fairy Ring Snare's veteran
+  inward ring, Glacial Cleave's splinters plain and veteran, Sunburst's split plain and veteran, Tri-Orb's
+  veteran Cinder Burst, Twin-Blade's chain into the X-Cleave), and the six of the death ring. The 102 cases of
+  later ACTS passed already (stage 1 asks `inFull` of each act).
+- 5a3e4e322037f5f97e4f89b0faf9359b06c33410 code, stage 2 (play.ts): `shown` taken out of `inFull`;
+  `hiddenLate` in `tend` (the marks of one cast due on one tick with a tell of their own: all or none);
+  `layPools` skips a spot whose painted ring is not shown and asks the next; the chain asks `inFull` of the
+  finish at the choice and again on the tick it locks; `died` skips a ring not shown, before it asks the frame
+  anything. MEASURED 331 of 331. Two older files changed in their SETUP alone, no expectation: module.test.ts
+  and finality-clear.test.ts set their veterans "far" past the bed's window, where a ring is now rightly not
+  laid; they stand in a column inside the window now (six cases were red before that, named in the commit).
+- 88dca0b7587e9783868b9747aa02e3ede9f7aa2c RED, stage 3: the cards that print a rectangle, played on a slant (the
+  rider an eighth of a turn round the body), the window laid between the stand-in's paint and the rectangle's.
+  MEASURED 42 failed, 332 passed of 374 (seven cards, six cases each: Chain-Collar Lash, Triple Briar Lunge,
+  Acid Stampede, Obsidian Lance-Charge, Horn-Toss Fissure, Twin-Blade Rush, Glamour Spear-Vault).
+- 9ed2f1376c50492631d5fe7af591c99f57e12aa8 code, stage 3 (play.ts): `paintedOf`, asked by `inFull` and
+  `hiddenLate`. MEASURED 374 of 374; the quick list (tests/sim/enemies and five files beside) 136 files passed,
+  3,626 tests passed, 1 skipped; tsc 0.
+- 76fd4314fe346e010dfa28bdcf9fff31d981c10d the merge of origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 (0 conflicts); src/data is
+  the cut's, byte for byte (`git diff --quiet HEAD origin/trial/t43 -- src/data`): I move no MANIFEST.
+
+MEASURED, THE WHOLE RUN 37, on 76fd4314fe346e010dfa28bdcf9fff31d981c10d (this rev's code on origin/trial/t43
+af162fd8), alone on my machine (nothing beside it, the tree untouched), niced, 8:12:48 to 8:51:59 PM MT:
+- npm test: exit 1. Files 1,124: 1,121 passed, 3 failed. Tests 18,130: 18,026 passed, 5 failed, 6 expected
+  fail, 78 skipped, 15 todo. Duration 2,324 s. tsc 0 (`npx tsc --noEmit` on this tree before the run, and npm test's own step).
+- The three red files, each one the lead named EXPECTED RED on the bare cut (7:34 PM MT), each for the cause
+  he named: tests/ui/words-made.test.ts (3: the three rides of replays/ carry the old data set: the hash read
+  is not the hash stored), tests/world/sheets/held.test.ts (1) and tests/world/sheets/passed.test.ts (1) (the
+  common pack is not made anew: "mount-destrier/frost-... is named by the manifest and is not in the pack").
+  Nothing else was red. The stored-rides test, the replay proofs and the picture-memory tests, which the lead
+  also named, were NOT red in this run (I did not look into why).
+- npm run build: exit 0.
+- No file of mine is among the red. tests/sim/enemies/elites: no red.
+
+THE COUNT BY CARD, MEASURED. 32 rides each stage, the same 32: LA1 to LA8, level .4 in the windows wide and
+phoneSideways, level .6 in phoneUpright and ipad; seed 20261202; the test rider kept alive (cleave-rides.mjs);
+all 32 end `clear` in every stage. A START is one card of one body on one tick laying marks that hurt; HIDDEN is
+a start with a mark whose paint (or printed footprint) lay outside the window, under the top strip or under a
+part of the HUD on that tick. Stages: PRE = 51648139 (ELITES 28's code and the red test); S1 = 34224d34;
+S2 = 5a3e4e32; S3 = 9ed2f137. All four on the base of ELITES 28 (the bare t42 cut), before the merge of t43; NOT
+MEASURED on the merged tree. Rides differ from stage to stage from the first refused tell on (a card that waits
+moves everything after it), so a card's starts may rise as well as fall.
+
+  card                       starts PRE  S1  S2  S3    hidden PRE  S1  S2  S3
+  Acid Stampede                      46  46  43  43            4   4   0   0
+  Armillary Ring-Volley              28  31  42  45            1   0   0   0
+  Belly Belch                        14  14  13  13            1   1   0   0
+  Cardinal Bastion March             28  40  40  40            0   0   0   0
+  Chain-Collar Lash                  32  32  32  32            0   0   0   0
+  Chain-Snare Orbit                  15  15  12  11            7   0   0   0
+  Crossed Hex-Wands                  31  31  31  31            2   0   0   0
+  Crystal Hail Fan                   61  31  30  30           34   0   0   0
+  Fairy Ring Snare                   49  44  58  56            9   2   0   0
+  Frost-Wake Drag                    12  14  14  14            0   0   0   0
+  Glacial Cleave                     63  47  44  44           19  10   0   0
+  Glamour Spear-Vault                29  32  32  30            3   1   1   0
+  Heavy Cleave                       19  19  19  19            0   0   0   0
+  Horn-Toss Fissure                  14  14  13  13            0   0   0   0
+  Judgement Halberd-Cross            19  27  27  27            7   0   0   0
+  Mire Grasp                         12  12  12  12            0   0   0   0
+  Obsidian Lance-Charge              30  30  31  31            0   0   0   0
+  Resonant Chime-Staff               52  49  49  49           14   0   0   0
+  Sunburst Split-Orb                 55  55  47  47           12  10   0   0
+  Tri-Orb Barrage                    53  44  44  44            4   0   0   0
+  Triple Briar Lunge                 26  26  26  26            0   0   0   0
+  Twin-Blade Rush                    29  28  28  28            0   0   0   0
+  X-Cleave Finish                    23  19  18  18            1   1   0   0
+  ALL                               740 700 705 703          118  29   1   0
+
+  hidden by cause (a start may have more than one): outside the window 56, 16, 0, 0; under the top strip
+  67, 13, 1, 0; under a part of the HUD 7, 2, 0, 0.
+  by window, starts PRE S1 S2 S3 and hidden: phoneSideways 164 142 137 135, hidden 34 10 1 0; wide 176 180 175
+  175, hidden 24 6 0 0; ipad 180 163 178 178, hidden 23 2 0 0; phoneUpright 220 215 215 215, hidden 37 11 0 0.
+  S3 by how the start began (the mended measure): 621 on the first tick of a tell of the body's act; 82 later in
+  a card: Acid Stampede's pools 21, Belly Belch's spill 4, Fairy Ring Snare's later marks 20, Glacial Cleave's
+  splinters 16, Sunburst's splits 17, Tri-Orb 3, X-Cleave (the death ring or the chain) 1. Marks hidden by their
+  printed footprint alone: S2 1, S3 0.
+  What was left after S1 (29), by cause, from the dig and the mended measure: pools 5 (Stampede 4, Belch's
+  spill 1), splinters 10, Sunburst's splits 10, the Countess's veteran ring 2, the X-Cleave 1, the Spear-Vault 1.
+  What was left after S2 (1): the Spear-Vault of LA7.4 in phoneSideways, tick 11034: its stand-in whole in
+  sight and one corner of its printed lane under the top strip. Stage 3 is its mend.
+
+WHAT THIS COSTS, said plainly: nothing here is tuned to a ride and no number is typed. Bound, the hand begins
+fewer cards and lays fewer late marks on small windows, because a shape that does not fit is not begun: the
+Crystal Hail Fan (five lines of the card's whole reach) began 61 times before and 30 after; Glacial Cleave 63
+and 44 (its splinters with it); the Sunburst 55 and 47 and the Acid Stampede 46 and 43 (their splits and
+pools with them: in S3 17 split casts and 21 pool lays; how many of the starts before were splits and pools was
+not measured, the measure's split being wrong then). Whether a card that
+seldom fits a phone held sideways is right is the plan's to say (the card's reach against the window's size);
+I report the count and bind no card looser.
+
+PICKS (`rg -c PICK`, lines that say the word): play.ts 54, cards.ts 25, reads.ts 1 = 80. On ELITES 28's sha
+the same command reads 48, 26, 1 = 75: the "72 (play.ts 45 ...)" written in ELITES 25 to 28 was carried from an
+older count and not counted again; my fault, corrected here. Five are new, all in play.ts, each marked in place
+with its plan line and its undo; one is gone (cards.ts, the Heavy Cleave bound alone); one more line says the
+word without being one ("`inFull` above says each line and its PICKS"):
+- `shown`, the parts (l.37 gives "obscured" no measure): the box round the painted shape against each
+  rectangle of the HUD; a box that only touches one is clear. The box is never less than the shape, so a card
+  may wait though nothing of it is hidden.
+- `hiddenLate` (l.37 says what does not begin and not what becomes of the rest; l.286 "the orb fades
+  harmlessly", l.309 "finishes cleanly without splinters"): a later tell the window hides is as one its own
+  check refused: none of its marks, the card goes on, nothing waits. The marks of one cast due on one tick are
+  one tell: all or none.
+- `layPools` (l.177 "skipped by cap or site checks"): a spot whose painted ring is not shown whole is a spot
+  skipped, and the next spot of the order is asked.
+- the chain's end (l.376 names the pivot into the finish or "otherwise 0.68 s standalone Recovery"): a finish
+  refused on the tick it locks ends the rush in its standalone Recovery, counted from the strike's end.
+- `died` (l.390 "skipped cleanly on arena clear, withdrawal or blocked exit", "a visible ... Dread Champion"):
+  a ring whose paint is not shown whole is skipped as cleanly; it is read whole, not as the walls cut it.
+
+NOT DONE:
+- The nine cards that say no shape at their start (Shield-Wall Rally, Kennel Call, Pack Snarl, Briar Ring
+  Call, Drowned Toll, Solar Standard, Drift Summon, Cinder Muster, Harmonic Cadence): not bound; they wait on
+  the lead (row O1100). What they lay later that hurts (a called body's own card) is that body's hand.
+- Marks that do not hurt (a Sand Ridge's and a patch's warning, `harm: false`) are not bound: l.37 says "hurt
+  shape".
+- The stick: the rules hold no place of it (LR338), so no rule asks it; the contract lacks it (as ELITES 20).
+- A mark that MOVES after its tell began (a shot in flight, a ring that follows) is asked where it is told, on
+  the tick its tell begins; what the window does afterwards as the rider rides on is not asked again. NOT
+  MEASURED: how often a mark leaves the window during its tell.
+- The counts are of 32 rides of one seed with a test rider that cannot die; no ride of a person. The counts
+  were not taken again on the merged tree.
+- The crowd's cards ("AND THE CROWD'S") are not in this hand; this rev binds the second hand alone.
+
 ## ELITES 28, the planted Chime-Staff's four cases of BUILD-57 4 (e), its own class word, and no body to the mount (Dec 4, 2026, 5:42 PM MT), branch agent/elites, code rev f126b93d57a3b807908d2f18ce24d88ddcbdcb44
 
 THE RULINGS (the lead):
