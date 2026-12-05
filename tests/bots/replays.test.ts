@@ -41,6 +41,22 @@ describe('the committed replays', () => {
     expect(line.includes("the model's way")).toBe(replay.start.modelWay === true);
   }, PACK_MS);
 
+  // The lead's order of Dec 5, 2026, 2:24 AM MT: ONE stored ride "holds Pause, the Revive prompt, the rise and the
+  // Defeat after it", "pausing once before its first hand". Read in the files alone: a `pause` before the first
+  // card is picked, the checkpoint of the Revive prompt, the rise answered, and the run's end a death.
+  it('one of them holds a Pause before its first hand, the Revive prompt, the rise and the Defeat after it', () => {
+    const holders = names.filter((name) => {
+      const replay = JSON.parse(fs.readFileSync(path.join(FOLDER, name), 'utf8')) as ReplayFile;
+      const firstPick = replay.inputs.find((input) => input.type === 'pick');
+      const pausedFirst = firstPick !== undefined && replay.inputs.some((input) => input.type === 'pause' && input.tick < firstPick.tick);
+      const prompted = replay.checkpoints.some((c) => c.why === 'revivePrompt');
+      const rise = replay.inputs.find((input) => input.type === 'prompt' && input.prompt === 'revive' && input.rise);
+      // The Defeat after the rise: the run ends in a death at a later call than the rise's answer.
+      return pausedFirst && prompted && rise !== undefined && replay.end?.route === 'death' && replay.steps > rise.tick;
+    });
+    expect(holders.length, 'stored rides that hold Pause, the Revive prompt, the rise and the Defeat after it').toBeGreaterThan(0);
+  }, PACK_MS);
+
   // What a line asks of the player beside the rider's own play (bots/record.ts: the Revive bought, the pauses, the
   // stick let go after the rise), read in the file's own start and inputs.
   it.each(names.map((n) => [n]))('%s: what its line asks more is what the file holds', (name) => {
