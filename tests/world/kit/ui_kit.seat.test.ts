@@ -117,6 +117,14 @@ describe('the words the painter lays the seat of a button\'s icon by', { timeout
     expect(met).toBeGreaterThan(0);
   });
 
+  it('is the one `seat` of the register: no other row carries the word (the record\'s own `seat` of a plate, four numbers of its drawing, is none of the register\'s)', () => {
+    const seated = Object.entries(parts).filter(([, row]) => row.seat !== undefined).map(([name]) => name);
+    expect(seated).toEqual([ROW]);
+    // (The record does hold the word on a plate: the clause holds something.)
+    const record = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as { rows: Record<string, { seat?: unknown }> }).rows;
+    expect(Object.entries(record).filter(([name, row]) => name !== ROW && row.seat !== undefined).length).toBeGreaterThan(0);
+  });
+
   it('faults a seat that is ill-made: a word that is none of a seat, a share that is none, a rule on the seat, a seat past the tip', () => {
     const good = bind.seat!;
     expect(() => seatOf(ROW, good)).not.toThrow();

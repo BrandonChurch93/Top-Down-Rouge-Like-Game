@@ -284,6 +284,45 @@ export const OFFERED = {
   'button.seat': SEATED.flatMap((plate) => SEAT_ICONS.map((icon) => `STAND-IN on \`${plate}\`: the icon \`${icon}\` has no seat at the plate's left end with a rule after it`)),
 };
 /**
+ * THE PICTURES OF THE RIDER'S AND THE MOUNTS' PLACES BEFORE A RIDE (O1502; the lead's ruling of Dec 5, 2026, 9:19
+ * AM MT: "on the Loadout ... the riders tile and the nine mounts tiles hold no picture, in the Stable the mounts
+ * well is an empty purple square ... Cuts of approved pictures as working pictures, no take without my word ...
+ * the binding the apps builders"). The carried layouts lay in these places a picture of the planning's cache that
+ * the game does not hold (`art/cache/<id>.webp`, or its larger copies `_1280`, `_2560`): the BODY whole, to
+ * contain, and in the Loadout's tiles the same body to cover with a `crop` (the head). No layout names a part
+ * there, so these are offered ahead of the layouts as OFFERED's are, and known not by a note but by the picture:
+ * `picture.<id>` stands where an element lays the body whole (no `crop`) and is named as the screens' builder
+ * binds it (his mail of Dec 5, 2026, 9:25 AM MT: "picture.knight (the Loadout's plinth, whole ...); picture.
+ * mount_<stem> ... (the Stable's well and tiles, Mount won, whole)": READ on the layouts, the well is the element
+ * `mount art ...`, a tile `tile ...`; the ride's own figure, `rider on the Destrier`, is none of them);
+ * `portrait.<id>` where an element lays it with a `crop`. The ids are the planning's (research/round7/compose/
+ * art/art_index.json; the layouts' `mount_ninth` is the White Hart). THE RIDER'S BODY has no row here: it is
+ * the kit's `art.title.rider`, the approved KN1-1 alone on clear, which the Loadout's plinth can lay as it is.
+ * THE BODY IS OFFERED FOR THE STABLE ALONE (`on`), not for Mount won, MY PICK: the ruling is of the places a
+ * player meets before his first ride; Mount won is a screen over the ride, so a body offered there would be
+ * held through the ride (the hold `over`) where the screens' builder asked the hold of the menus; and its well
+ * draws a body at 2.3 to 2.5 times its cut on the judged windows (MEASURED by ui_kit.base_draws.mjs with the
+ * place offered: 2.304 to 2.509 on the sideways phone for the seven of a sheet of six), which no cut of a small
+ * figure gives. It stays the stand-in there until a painting of the mount is made.
+ * Each is bound in binds.json, NOT APPROVED; made by assets-src/ui-kit/portraits/make.py.
+ */
+export const PICTURED = /^art\/cache\/([a-z_]+?)(?:_1280|_2560)?\.webp$/;
+const RIDER = 'knight';
+const MOUNTS = ['destrier', 'giant_boar', 'war_wolf', 'aurochs', 'sabre_cat', 'war_bear', 'wingless_drake', 'ninth', 'gryphon'].map((stem) => `mount_${stem}`);
+const STALL = ['mount art ', 'tile '];
+const STABLE = ['stable'];
+export const PLACED = Object.fromEntries([
+  ...MOUNTS.map((id) => [`picture.${id}`, { picture: id, named: STALL, on: STABLE }]),
+  ...[RIDER, ...MOUNTS].map((id) => [`portrait.${id}`, { picture: id, crop: true }]),
+]);
+/** Whether an element of a layout of a screen is the place of a PLACED name (its mark). */
+export function placedAt(e, mark, screen) {
+  if (typeof e.picture !== 'string' || PICTURED.exec(e.picture)?.[1] !== mark.picture) return false;
+  if (mark.on !== undefined && !mark.on.includes(screen)) return false;
+  if (mark.crop === true) return Array.isArray(e.crop);
+  return e.crop === undefined && typeof e.name === 'string' && mark.named.some((n) => e.name.startsWith(n));
+}
+/**
  * THE KIT'S OWN CAPS OVER THE RECORD'S (the lead's yes of Dec 5, 2026, 5:12 AM MT: "THE PILLS: YES, equal caps
  * (44 and 44, 98 and 98), the kit's word over the record's, said in the register, WITH the test that lists every
  * place where a plate of the kit is drawn with no run left"). The record gives the two plain dark pills a short
@@ -594,7 +633,7 @@ export function overSide(files, side = SIDE_MOST) {
  * cut of 145 px holds that draw with no enlarging. Easy to undo: one line of this table and `--take`.
  */
 export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
-const CARRIED = [WINDOW_KEY, 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', 'seat'];
+const CARRIED = [WINDOW_KEY, 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -762,8 +801,10 @@ export function asksOf(root = ROOT) {
   /** An element that asks a part by its role alone (ROLED): the role's part, in every state named for it. */
   const roled = (e, screen) => { const r = roledOf(e); if (r) for (const state of r.states) add(r.part, 'part', state, screen); };
   /** The screens whose layouts hold the stand-in of an offered name (OFFERED): read from the notes. */
-  const waits = new Map(Object.keys(OFFERED).map((name) => [name, []]));
+  const waits = new Map([...Object.keys(OFFERED), ...Object.keys(PLACED)].map((name) => [name, []]));
   const standIn = (e, screen) => {
+    // (PLACED: known by the picture the element lays, not by a note.)
+    for (const [name, mark] of Object.entries(PLACED)) if (placedAt(e, mark, screen) && !waits.get(name).includes(screen)) waits.get(name).push(screen);
     if (typeof e.note !== 'string') return;
     for (const [name, notes] of Object.entries(OFFERED)) if (notes.some((n) => e.note.startsWith(n)) && !waits.get(name).includes(screen)) waits.get(name).push(screen);
   };
@@ -791,7 +832,7 @@ export function asksOf(root = ROOT) {
   // is a ring until the kit's icons are cut"), and the ring stood on every screen outside the order.
   // And the names taken ahead of their carried layouts (AWAITED): a carried layout of any screen that names one as a part asks it.
   // And the names offered ahead of them (OFFERED): the same, and the stand-ins they are offered for are read on every screen.
-  const ahead = new Set([...AHEAD, ...Object.keys(AWAITED), ...Object.keys(OFFERED)]);
+  const ahead = new Set([...AHEAD, ...Object.keys(AWAITED), ...Object.keys(OFFERED), ...Object.keys(PLACED)]);
   const held = new Set(asks.keys());
   const elsewhere = (name, state, screen) => {
     const a = asks.get(name);
@@ -837,9 +878,9 @@ export function asksOf(root = ROOT) {
   }
   // The names offered ahead of the layouts that will name them (OFFERED): awaited by the screens whose layouts
   // hold the stand-in, until a carried layout names the part.
-  for (const name of Object.keys(OFFERED)) {
+  for (const name of [...Object.keys(OFFERED), ...Object.keys(PLACED)]) {
     const a = asks.get(name) ?? { name, what: 'part', states: [], screens: [] };
-    if (a.screens.length === 0 && waits.get(name).length === 0) throw new Error(`OFFERED names ${name}, whose stand-in no carried layout holds and which none names`);
+    if (a.screens.length === 0 && waits.get(name).length === 0) throw new Error(`OFFERED or PLACED names ${name}, whose stand-in no carried layout holds and which none names`);
     a.awaited = waits.get(name).sort();
     asks.set(name, a);
   }
@@ -991,6 +1032,11 @@ export function take(root = ROOT, rev = 'origin/main') {
     if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
     // The words the painter lays a seat by (`seatOf`): its numbers as the bind writes them, the plates as the script names them.
     if (b.seat !== undefined) row.seat = seatOf(bound, b.seat);
+    // The head of a portrait (`head`): its box [x, y, w, h] in px of the piece, as assets-src/ui-kit/portraits/portraits.json reads it on the layouts' crops.
+    if (b.head !== undefined) {
+      if (!Array.isArray(b.head) || b.head.length !== ['x', 'y', 'w', 'h'].length || !b.head.every((n) => Number.isInteger(n) && n >= 0)) throw new Error(`${BINDS}: ${bound} says a head that is no box of whole px`);
+      row.head = b.head;
+    }
     // The word of its window (WINDOW_KEY): one family of the window rule; the row is fetched and decoded in that family alone.
     if (b[WINDOW_KEY] !== undefined) {
       if (!familiesOf(root).includes(b[WINDOW_KEY])) throw new Error(`${BINDS}: ${bound} says the window ${JSON.stringify(b[WINDOW_KEY])}, no family of the window rule (${familiesOf(root).join(', ')})`);
@@ -1286,7 +1332,8 @@ export function build(root = ROOT, given = {}) {
   /** The first name, by the alphabet, of the rows the record gives one original (rows made from a take have their own). */
   const ownerOf = new Map();
   // (A name offered ahead of its layouts, OFFERED, after every other: an offered row never renames a file the kit ships.)
-  const recordFirst = (a, b) => (Number(Object.hasOwn(OFFERED, a)) - Number(Object.hasOwn(OFFERED, b))) || (a < b ? -1 : a > b ? 1 : 0);
+  const offeredAhead = (name) => Number(Object.hasOwn(OFFERED, name) || Object.hasOwn(PLACED, name));
+  const recordFirst = (a, b) => (offeredAhead(a) - offeredAhead(b)) || (a < b ? -1 : a > b ? 1 : 0);
   for (const name of Object.keys(kit.rows).sort(recordFirst)) { const r = kit.rows[name]; if (typeof r.original === 'string' && !r.take && !ownerOf.has(r.original)) ownerOf.set(r.original, name); }
   /** The shipped masks: path to the track's name. */
   const wellFiles = new Map();
@@ -1400,6 +1447,11 @@ export function build(root = ROOT, given = {}) {
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
+    // `seat` is ONE kind in the register, the painter's (a bind's, its words by `seatOf`). The record's own
+    // `seat` of a plate (four numbers of its drawing: button.gold, button.iron, button.warn) is no word of the
+    // register: carried beside the painter's it read as an ill-made seat and the painter's reader dropped the row
+    // (the painter's side, Dec 5, 2026, 9:42 AM MT: every iron and gold plate drawn flat on his branch).
+    if (typeof row.bound === 'string' && row.seat !== undefined) out.seat = row.seat;
     // The kit's own caps (OWN_CAPS): the right cap as short as the left, the run what they leave; the record's said beside them.
     if (kind === 'plate' && OWN_CAPS.includes(name)) {
       const cap = Math.min(...row.caps);
@@ -1570,9 +1622,9 @@ export function build(root = ROOT, given = {}) {
     if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
   }
   // A name offered ahead of its layouts (OFFERED) says who waits for it the same way: the screens that hold its stand-in.
-  for (const name of Object.keys(OFFERED)) {
+  for (const name of [...Object.keys(OFFERED), ...Object.keys(PLACED)]) {
     const row = parts[name];
-    if (!row) { faults.push(`${name}: offered ahead of its layouts (OFFERED), and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`); continue; }
+    if (!row) { faults.push(`${name}: offered ahead of its layouts (OFFERED, PLACED), and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`); continue; }
     if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
   }
   // A row that shares its picture with a row the register does not hold says no `copy_of` (nothing to point at).
