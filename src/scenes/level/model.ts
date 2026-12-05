@@ -12,14 +12,14 @@ import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, Ha
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
-  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
+  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import type { DeadBody } from './bodies';
 import { BodyMoments, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, topOver, turnedBoxOf } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
-import { BARRIER_GONE_TICKS, GoneBarriers } from './gone-barriers';
+import { BARRIER_GONE_TICKS, GoneBarriers, passesRider } from './gone-barriers';
 import { ShotFlights } from './shot-flights';
 import { GateLeavers } from './gate-leaving';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
@@ -34,7 +34,7 @@ import type { GiveWay } from './give-way';
 import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
 import { inPaintedMark, markOutsetL } from './in-mark';
 import { wallCut } from './wall-clip';
-import { WALL_FOOT_FORM } from './wall-foot';
+import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
 import { bodyTopL } from '../../world/bodies/top';
@@ -500,6 +500,8 @@ export class SceneModel {
   private readonly numbers = damageNumbersWord();
   private readonly loose = pickupSize();
   private readonly riderR = riderRadius();
+  /** The knight's place as this picture draws it (list): a raised barrier's item says his footprint by it (solidItem). */
+  private readonly drawnRider = { x: 0, y: 0 };
 
   /**
    * The signals for the sound since the last taking: the drawn props that came into view and the looping ones
@@ -1452,7 +1454,16 @@ export class SceneModel {
           }
         }
         // (b) A living body of which nothing shows beside the solid: the columns its picture lies behind.
-        for (const e of state.enemies) {
+        // NOT THE FALLEN BLOCK (the lead's ruling of Dec 5, 2026, 9:03 AM MT, (3): "it does NOT thin over a
+        // body behind it (it stands lower than a rider and must be seen whole in a crowd), while the pike row
+        // DOES give way"). It still gives way to a danger mark under it (a) and to the knight (c), which the
+        // ruling does not name (BUILD-57, point 9: the mark is never hidden, the knight is never gone).
+        // PICK (src/sim/contract/types.ts, Barrier, says no word of WHAT a barrier is, and the contract
+        // gives a painter no word for it): a RAISED solid with NO spine is the block, as the floors' painter
+        // tells it. To undo: this line. The lasting word is asked of the contract's builder (a word the
+        // look's painter says, as `dimInMark` is said).
+        const wholeInCrowd = row === 1 && sh.kind !== 'capsule';
+        if (!wholeInCrowd) for (const e of state.enemies) {
           if (e.gone || over(e) !== 0) continue;
           const y = e.pos.y;
           if (y >= anchor || !bodyHidden(g, e.pos.x, y, e.radius)) continue;
@@ -1519,6 +1530,20 @@ export class SceneModel {
     if (so.class === BARRIER) {
       it.since = this.goneBarriers.raisedAt(so.id);
       it.until = (so as Barrier).until;
+      // The rider's segment (wall-foot.ts, BARRIER_PASSING; game-plan/ENEMIES-lords.md l.87; the floors'
+      // builder's words of Dec 5, 2026, 9:05 AM MT): while the rules say the knight passes it, the word and
+      // his footprint as a hole, a square about his drawn place, in the hole's own habit; after it, the
+      // tick he left and the hole as it last stood (gone-barriers.ts, passedOf), until the barrier ends.
+      if (passesRider(so as Barrier)) {
+        it.state = BARRIER_PASSING;
+        it.hole = riderHole(this.drawnRider.x, this.drawnRider.y, this.riderR);
+      } else {
+        const passed = this.goneBarriers.passedOf(so.id);
+        if (passed !== undefined && passed.leftAt !== undefined) {
+          it.stateSince = passed.leftAt;
+          it.hole = riderHole(passed.x, passed.y, this.riderR);
+        }
+      }
     }
     // A gate stands in a wall's line: it carries the legal ground as the wall does (kit/REQUESTS.md R106,
     // the floors' painter's ask), so its painter knows which wall it stands in.
@@ -1680,6 +1705,8 @@ export class SceneModel {
     const rider = state.rider;
     const rx = lerp(rider.prev.x, rider.pos.x, a);
     const ry = lerp(rider.prev.y, rider.pos.y, a);
+    this.drawnRider.x = rx;
+    this.drawnRider.y = ry;
     const cam = this.camera;
     if (beforeCut) {
       cam.x = this.cutFrom.x;
@@ -1735,6 +1762,21 @@ export class SceneModel {
     // the ground, as the floor's paint: under a solid that lies flat, a prop, a boss's ring, a lord's props
     // and every splash. To undo: move this one line down.
     if (state.field.bounds !== undefined) this.mapWalls(state.field.bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach, WALL_FOOT_FORM);
+    // The feet of the raised barriers (wall-foot.ts, BARRIER_FOOT_FORM; the lead's mail of Dec 5, 2026, 9:03
+    // AM MT, (4): the band under a pike row "lies flat under every body"): the same habit, each live barrier
+    // the picture reaches listed once more with the foot's form, here, where a painter of its own answers for
+    // the foot. With none the list holds no foot, and the picture is as it was.
+    const fieldBarriers = state.field.barriers;
+    if (fieldBarriers !== undefined && fieldBarriers.length > 0) {
+      const footPainter = lookFor('solid', BARRIER, BARRIER_FOOT_FORM);
+      if (footPainter !== null && footPainter !== lookFor('solid', BARRIER, '')) {
+        for (const b of fieldBarriers) {
+          const sh = b.shape;
+          const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
+          if (seen(sh.x, sh.y, half + sh.r)) this.solidItem(b, undefined).form = BARRIER_FOOT_FORM;
+        }
+      }
+    }
 
     // The solid props near the view (the window the field keeps: src/sim/contract/README.md, "The solids").
     // They do not move: no place between two ticks.
@@ -2123,6 +2165,12 @@ export class SceneModel {
       // Before a body aloft or one that winds up, every solid left: those are the last of the order.
       layUpTo(over(e) !== 0, y);
       if (!seen(x, y, e.radius)) continue;
+      // His status marks that lie on the ground under him (kinds.ts, STATUS_UNDER; the lead's order of Dec 5,
+      // 2026, 9:03 AM MT, (1)): listed right BEFORE him, as many as the facts he carries of them; each is
+      // filled below, when his flags and his facing are known.
+      const underFrom = this.out.length;
+      for (const m of UNDER_MARKS) if (carries(e, m.flag, now)) this.item('status', e.id, x, y, e.radius).look = m.look;
+      const underTo = this.out.length;
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
       it.form = e.form;
@@ -2139,8 +2187,8 @@ export class SceneModel {
       if (FORMS_WITH_HEALTH.includes(e.form)) it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
       const flashed = this.flashAt.get(e.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
-      if (e.stunUntil > now) it.flags |= FLAG.stunned;
-      if (e.slowMult < 1) it.flags |= FLAG.slowed;
+      if (carries(e, FLAG.stunned, now)) it.flags |= FLAG.stunned;
+      if (carries(e, FLAG.slowed, now)) it.flags |= FLAG.slowed;
       if (!e.targetable) it.flags |= FLAG.untargetable;
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
@@ -2179,8 +2227,14 @@ export class SceneModel {
       // The ice of the weapons' Freeze (kinds.ts, STATUS_FROZEN; R78): the rules' own word of what he
       // shows; it stands in the place of the stun's mark, last of his marks, so the ice lies over them.
       const frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
+      for (let k = underFrom; k < underTo; k++) {
+        const st = this.out[k]!;
+        st.facing = facing;
+        st.flags = flags;
+        st.form = e.form;
+      }
       for (const m of STATUS_MARKS) {
-        if ((flags & m.flag) === 0 || (frozen && m.flag === FLAG.stunned)) continue;
+        if ((flags & m.flag) === 0 || (frozen && m.flag === FLAG.stunned) || STATUS_UNDER.includes(m.look)) continue;
         const st = this.item('status', e.id, x, y, e.radius);
         st.look = m.look;
         st.facing = facing;
@@ -3155,6 +3209,29 @@ const EDGE_PASSES: readonly SolidClass[] = [MAP_WALL, MAP_GATE];
 /** True for a mark of the scene's own that is paint on the floor: listed under every body (list). */
 function isFloorPaint(fx: { kind: string; look: string }): boolean {
   return fx.kind === 'ring' && fx.look === RING_REVIVE_FLOOR;
+}
+
+/** The status marks that lie under their body (kinds.ts, STATUS_UNDER), with the bit each stands for. */
+const UNDER_MARKS = STATUS_MARKS.filter((m) => STATUS_UNDER.includes(m.look));
+
+/**
+ * Whether a living body carries the fact a bit of an item's flags stands for, of the two the rules hold as
+ * numbers: slowed (Enemy.slowMult under 1) and stunned (Enemy.stunUntil past now). One reading for the
+ * body's own flags and for the marks listed before it.
+ */
+function carries(e: Enemy, flag: number, now: number): boolean {
+  if (flag === FLAG.slowed) return e.slowMult < 1;
+  if (flag === FLAG.stunned) return e.stunUntil > now;
+  throw new Error(`The scene reads no fact of a body for the bit ${flag}`);
+}
+
+/**
+ * The knight's footprint as a hole of a raised barrier's item (wall-foot.ts, BARRIER_PASSING): a square about
+ * his place, in the hole's own habit (kinds.ts, DrawItem.hole): the two ends of the capsule in it are its
+ * middle, its half width and its half length his radius, its way 0.
+ */
+function riderHole(x: number, y: number, r: number): DrawItem['hole'] {
+  return { x, y, x2: x, y2: y, size: r, size2: r, angle: 0 };
 }
 
 /**

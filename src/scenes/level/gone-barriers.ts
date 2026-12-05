@@ -11,6 +11,7 @@
 // one; field.lower ends it early") and no event names either. So the scene keeps the barriers of the tick
 // before and reads one that is in the list no longer as gone: see the PICKS below, and the need they stand
 // for. Everything here moves in ticks of the rules: the same run gives the same list at any picture rate.
+import { RIDER_PASSING } from '../../sim/contract/index';
 import type { Barrier, State } from '../../sim/contract/index';
 import { CLEARED_SHOW_TICKS } from './standin-style';
 
@@ -40,6 +41,14 @@ export interface GoneBarrier {
   state: BarrierEnd;
 }
 
+/** The knight's passing of a barrier: his place at the last tick he passed it, and the first tick he passed it no longer. */
+export interface Passed { x: number; y: number; leftAt: number | undefined }
+
+/** Whether the rules say the knight passes the barrier now (src/sim/contract/types.ts, Barrier.passing, RIDER_PASSING). */
+export function passesRider(b: Barrier): boolean {
+  return b.passing !== undefined && b.passing.includes(RIDER_PASSING);
+}
+
 interface Stood { id: number; x: number; y: number; r: number; hx: number; hy: number; until: number }
 
 /**
@@ -62,6 +71,18 @@ export class GoneBarriers {
   readonly gone: GoneBarrier[] = [];
   /** The tick each standing barrier was first seen at, where the scene saw it come (raisedAt). */
   private readonly raised = new Map<number, number>();
+  /** The knight's passing of each standing barrier he stood in (passedOf). */
+  private readonly passed = new Map<number, Passed>();
+
+  /**
+   * The knight's passing of the standing barrier `id`, as the scene saw it (wall-foot.ts, BARRIER_PASSING;
+   * game-plan/ENEMIES-lords.md l.87): where he stood at the last tick the rules said he passes it
+   * (Barrier.passing holding RIDER_PASSING), and the first tick they said it no longer (`leftAt`, undefined
+   * while he passes). Undefined for a barrier the scene never saw him pass. Kept until the barrier ends.
+   */
+  passedOf(id: number): Readonly<Passed> | undefined {
+    return this.passed.get(id);
+  }
 
   /**
    * The tick the barrier `id` was RAISED (the lead's ruling of Dec 5, 2026, 8:29 AM MT: "THE ITEM OF A RAISED
@@ -77,6 +98,7 @@ export class GoneBarriers {
 
   reset(): void {
     this.raised.clear();
+    this.passed.clear();
     this.stood.clear();
     this.stoodAt = -1;
     this.gone.length = 0;
@@ -107,6 +129,24 @@ export class GoneBarriers {
       }
     }
     if (follows && barriers !== undefined) for (const b of barriers) if (!this.stood.has(b.id) && !this.raised.has(b.id)) this.raised.set(b.id, now);
+    // The knight's passing: where he stands while the rules say he passes, and the tick they say it no longer.
+    if (this.passed.size > 0) {
+      for (const id of this.passed.keys()) {
+        let stands = false;
+        if (barriers !== undefined) for (const b of barriers) if (b.id === id) { stands = true; break; }
+        if (!stands) this.passed.delete(id);
+      }
+    }
+    if (barriers !== undefined) {
+      for (const b of barriers) {
+        const was = this.passed.get(b.id);
+        if (passesRider(b)) {
+          const at = state.rider.pos;
+          if (was === undefined) this.passed.set(b.id, { x: at.x, y: at.y, leftAt: undefined });
+          else { was.x = at.x; was.y = at.y; was.leftAt = undefined; }
+        } else if (was !== undefined && was.leftAt === undefined) was.leftAt = now;
+      }
+    }
     if (this.stood.size > 0) this.stood.clear();
     if (barriers !== undefined) {
       for (const b of barriers) {

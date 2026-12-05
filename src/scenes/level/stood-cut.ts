@@ -37,6 +37,7 @@ import type { SolidClass } from '../../sim/contract/index';
 import { BARRIER, STANDING_SOLIDS } from './kinds';
 import type { DrawItem } from './kinds';
 import { LINE_SHARE } from './standin-style';
+import { isBarrierFoot } from './wall-foot';
 import { allOf, cutSink, lessOf, sidesOf } from '../../world/marks/hole';
 import type { Cutter, Hole } from '../../world/marks/hole';
 import { STRIP, paintNumbers } from '../../world/marks/numbers';
@@ -54,6 +55,8 @@ export const ROUND_SIDES = 16;
  */
 export function standsWhole(it: DrawItem): boolean {
   if (it.kind !== 'solid' || it.clearedAt !== undefined || it.brokenAt !== undefined) return false;
+  // A raised solid's foot lies flat under the marks (wall-foot.ts, BARRIER_FOOT_FORM): it is no standing thing.
+  if (isBarrierFoot(it)) return false;
   return it.look === BARRIER || STANDING_SOLIDS.includes(it.look as SolidClass);
 }
 

@@ -9,7 +9,7 @@ import type { WorldItem, WorldKind, WorldPainter } from '../../../src/contracts/
 import { SHOWN_STATUSES } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { ELITE_FORMS, FLAG, RING_LOOKS, RING_REVIVE, STATUS_FROZEN, STATUS_LOOKS, STATUS_MARKS, blankItem } from '../../../src/scenes/level/kinds';
+import { ELITE_FORMS, FLAG, RING_LOOKS, RING_REVIVE, STATUS_FROZEN, STATUS_LOOKS, STATUS_MARKS, STATUS_UNDER, blankItem } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND } from '../../../src/scenes/level/lands';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -47,14 +47,21 @@ function shown(window: string): { state: State; model: SceneModel } {
   return { state: dev.state, model };
 }
 
-/** The status items that follow each body's item, with no item of another kind between: by the body's place in the list. */
-function after(list: readonly DrawItem[]): { body: DrawItem; marks: DrawItem[] }[] {
-  const out: { body: DrawItem; marks: DrawItem[] }[] = [];
+/**
+ * The status items about each body's item, with no item of another kind between: `under`, his own that lie
+ * right BEFORE him (a mark on the ground under him: the lead's order of Dec 5, 2026, 9:03 AM MT, (1)), and
+ * `marks`, those and the ones that follow him, in the list's order.
+ */
+function after(list: readonly DrawItem[]): { body: DrawItem; under: DrawItem[]; marks: DrawItem[] }[] {
+  const out: { body: DrawItem; under: DrawItem[]; marks: DrawItem[] }[] = [];
   for (let i = 0; i < list.length; i++) {
-    if (list[i]!.kind !== 'enemy') continue;
-    const marks: DrawItem[] = [];
-    for (let j = i + 1; j < list.length && list[j]!.kind === 'status'; j++) marks.push(list[j]!);
-    out.push({ body: list[i]!, marks });
+    const body = list[i]!;
+    if (body.kind !== 'enemy') continue;
+    const under: DrawItem[] = [];
+    for (let j = i - 1; j >= 0 && list[j]!.kind === 'status' && list[j]!.id === body.id; j--) under.unshift(list[j]!);
+    const marks: DrawItem[] = [...under];
+    for (let j = i + 1; j < list.length && list[j]!.kind === 'status' && list[j]!.id === body.id; j++) marks.push(list[j]!);
+    out.push({ body, under, marks });
   }
   return out;
 }
@@ -80,12 +87,15 @@ describe('the status marks of a body, items of their own (R62)', () => {
       for (const alpha of ALPHAS) {
         const list = copy(model.list(state, alpha));
         const groups = after(list);
-        // No status item anywhere but right after a body: all of the list's are in the groups.
+        // No status item anywhere but right before or right after its body: all of the list's are in the groups.
         expect(groups.reduce((n, g) => n + g.marks.length, 0)).toBe(list.filter((it) => it.kind === 'status').length);
-        for (const { body, marks } of groups) {
+        for (const { body, under, marks } of groups) {
           const e = state.enemies.find((o) => o.id === body.id);
           expect(e, `body ${body.id}`).toBeDefined();
           expect(marks.map((m) => m.look), `body ${body.id} in ${name}`).toEqual(carried(state, e!));
+          // THE SLOWED MARK LIES UNDER ITS BODY (the lead's order of Dec 5, 2026, 9:03 AM MT, (1): "the slowed
+          // item listed UNDER its body, as a mark on the ground"): right before him, and no other mark there.
+          expect(under.map((m) => m.look), `under the body ${body.id} in ${name}`).toEqual(carried(state, e!).filter((look) => STATUS_UNDER.includes(look)));
           for (const m of marks) {
             // Each mark says the body's form (the lead's ruling of Dec 5, 2026, 7:43 AM MT: "the status item says the
             // bodys form word"), but for the ice, whose painter is listed for no form alone (status-form.test.ts).
@@ -100,6 +110,8 @@ describe('the status marks of a body, items of their own (R62)', () => {
       }
       // The demo state holds each fact: none of them is proven on nothing.
       for (const look of STATUS_LOOKS) expect(seen.get(look), `${look} in ${name}`).toBeGreaterThan(0);
+      // And the one that lies under is the slowed ring alone.
+      expect([...STATUS_UNDER]).toEqual(['slowed']);
     }
   });
 

@@ -613,6 +613,16 @@ export const STATUS_MARKS = [
   { look: 'gold', flag: FLAG.carriesGold },
 ] as const;
 /**
+ * The status marks that lie on the ground UNDER their body: listed right before the body's own item and not
+ * after it (the lead's order of Dec 5, 2026, 9:03 AM MT, (1), on the effects painter's O1445: his ring "at
+ * the giants heels is drawn OVER the boots because the status item is listed after its body. ASKED: the
+ * slowed item listed UNDER its body, as a mark on the ground").
+ * PICK (the order names "under its body" and no place among the other bodies): right before its own body,
+ * so it lies under him and under every body before him, and over the bodies behind him, as his own picture
+ * does. To undo: empty this list.
+ */
+export const STATUS_UNDER: readonly string[] = ['slowed'];
+/**
  * The look of the status item of a frozen body (kit/REQUESTS.md R78; the lead's word of Dec 3, 2026, 12:48 PM
  * MT: "list the frozen body's fact for the bodies' painter ... no new word of the contract if what stands
  * can say it"): the row `status` says it. A body whose rules' `Enemy.shown` holds this word (E14,

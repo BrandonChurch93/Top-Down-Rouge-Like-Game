@@ -121,7 +121,7 @@ describe('a raised barrier gives way as the standing solids do (the lead\'s ruli
     }
   }, TEST_MS);
 
-  it('(b) and (a): it gives way to a living body hidden whole behind it and to a danger mark under the part over its foot; a row only in the columns the thing lies behind', () => {
+  it('(b) and (a): a row gives way to a living body hidden whole behind it, only in the columns it lies behind, and a round block to none; both to a danger mark under the part over the foot', () => {
     for (const window of PHASE_1_WINDOWS) {
       for (const long of [false, true]) {
         const b = bed(window, long);
@@ -139,10 +139,17 @@ describe('a raised barrier gives way as the standing solids do (the lead\'s ruli
         expect(drawnHeightL(behind.radius)).toBeLessThan((HIGH - 2) * s.r);
         settle(b);
         let under = underOf(listOf(b));
-        expect(under, `${what}: a body behind it`).toBeDefined();
-        expect(Math.min(...under!), `${what}: a body behind it`).toBe(SHARE);
-        if (long) expect(Math.max(...under!), `${what}: the row's far columns`).toBe(1);
-        else expect(under).toEqual([SHARE]);
+        if (long) {
+          expect(under, `${what}: a body behind it`).toBeDefined();
+          expect(Math.min(...under!), `${what}: a body behind it`).toBe(SHARE);
+          expect(Math.max(...under!), `${what}: the row's far columns`).toBe(1);
+        } else {
+          // THE FALLEN BLOCK (the lead's ruling of Dec 5, 2026, 9:03 AM MT, (3)): "it does NOT thin over a body
+          // behind it (it stands lower than a rider and must be seen whole in a crowd), while the pike row DOES
+          // give way". PICK held here (the rules' Barrier says no word of what it is): a raised solid with no
+          // spine is the block.
+          expect(under, `${what}: a body behind the block`).toBeUndefined();
+        }
         b.state.enemies = [];
         settle(b);
         expect(rows(listOf(b))[0]!.gives, `${what}: whole again`).toBeUndefined();
