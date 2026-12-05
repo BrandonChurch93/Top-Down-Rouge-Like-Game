@@ -6,7 +6,7 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## LANDRULES rev 24: R89, the four land-rule calls answered for the giants of LA7 and LA8 (Dec 5, 2026, 12:49 AM MT)
+## LANDRULES rev 24: R89, the four land-rule calls answered for the giants of LA7 and LA8 (Dec 5, 2026, 12:45 AM MT)
 
 `src/data/MANIFEST.json` not moved by me. This entry stands on agent/land-rules-grace alone (the report's
 lineage); the rev is on agent/land-rules-giants.
@@ -73,7 +73,9 @@ rest; my rule does not expect the tell laid (nothing is counted without a hazard
 next aim clears the note). My pick for the build: fall back to the plain aim first (l.609).
 
 A FAULT OF MINE: I wrote "12:26 AM" in a low line to J without reading the clock; it was about 12:06 AM.
-Set right in a second line to him.
+Set right in a second line to him. And my line to the lead headed "12:45 AM" and my line to the kit's
+builder headed "12:46 AM" were both sent before 12:44:57 AM (the clock read then): the heads ran a minute
+or two ahead of the clock; the times measured inside them were read from the logs and are right.
 
 NEXT, by D's lines of 12:33 AM (the lead's ruling, STATED by D): the Horse-Thief's hounds of land 7 (form
 'helper') get no copy today (`carriesGlamour`), against game-plan/boss-cards/LA7-gloaming-glade.md l.199;
