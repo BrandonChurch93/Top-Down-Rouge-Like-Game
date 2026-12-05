@@ -76,3 +76,14 @@ export function lineOfSend(row: Sent): string;
 export function lineOfAsk(row: Asked): string;
 export function wordsShown(sends: readonly Sent[]): Shown[];
 export function lineOfShowing(shown: Shown): string;
+/** One line of the page's console, as the command kept it. */
+export interface Said {
+  type: string;
+  text: string;
+  when: string;
+  /** The head of the console's group it was said in, where it was said in one. */
+  under?: string;
+}
+export const SAID_LETTERS: number;
+export function said<T extends Said>(rows: readonly T[]): T[];
+export function lineOfSaid(row: Said): string;

@@ -16,6 +16,9 @@
 // 2:05 AM MT: "every layout a ride can show for the window's family and the widths' table are loaded before
 // the ride's first step ... TOLD and NOT JUDGED until the app's cure lands; then judged"): each file is named
 // in a line either way, and `--net=judged` makes each a fault (the cure's own red and green).
+// THE CONSOLE (the lead's order of Dec 5, 2026, 2:18 AM MT: "on the page 0 console warnings at the first
+// drawing"): a warning or an error of the page's console, before the ride, inside it or after it, is a fault
+// and is told with its text.
 //   --ride    a ride of the built page's replays/ by its name without the ending; without it the first of the folder, by name
 //   --window  a judged window of config/showcase.config.json, or `all`; without it the first of the list
 //   --side    the longer side, in pixels, of the small copy of the window the ride is drawn in (which programs
@@ -31,7 +34,7 @@
 import { readdirSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, smallOf, sortOf, wordsShown } from './programs-made.mjs';
+import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown } from './programs-made.mjs';
 
 // The command's own numbers (none of the game's).
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
@@ -68,6 +71,17 @@ async function ride(name) {
   const page = await context.newPage();
   const faults = [];
   page.on('pageerror', (e) => faults.push(String(e.message)));
+  // What the console says, with when: before the ride's first step, inside the ride, after its end.
+  const lines = [];
+  let when = 'before the ride\'s first step';
+  // The library warns in a group: its head says of what, the warning under it is where. The heads are kept open in their order.
+  const heads = [];
+  page.on('console', (m) => {
+    const type = m.type();
+    if (type === 'endGroup') { heads.pop(); return; }
+    lines.push({ type, text: m.text(), when, under: heads.at(-1) });
+    if (type.startsWith('startGroup')) heads.push(m.text().replace(/%c/g, ''));
+  });
   const from = Date.now();
   try {
     await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
@@ -92,6 +106,9 @@ async function ride(name) {
     }, { ride: RIDE, keep: KEEP });
     const want = STEPS === null ? info.steps : Math.min(STEPS, info.steps);
     let now = { step: info.at, ended: false, pictures: 1 };
+    // The console's lines come to the command a turn after the page said them: one turn is waited before the word changes.
+    await page.evaluate(() => new Promise((done) => { setTimeout(done, 0); }));
+    when = 'inside the ride';
     while (now.step < want && !now.ended) {
       const chunk = await page.evaluate(async ({ keep, to, every, afterEnd }) => {
         const seen = window[keep];
@@ -116,6 +133,7 @@ async function ride(name) {
       now = { step: chunk.step, ended: chunk.ended, pictures: now.pictures + chunk.pictures };
       tell(`${name}: step ${now.step} of ${want}, ${now.pictures} pictures, ${Math.round((Date.now() - from) / 1000)} s`);
     }
+    when = 'at the ride\'s end or after it';
     const { list, sends, asks } = await page.evaluate((keep) => ({ list: window[keep].list, sends: window[keep].sends, asks: window[keep].asks }), KEEP);
     const judged = judge(list);
     const files = sortOf(sends.filter((row) => row.kind === FILE));
@@ -125,6 +143,8 @@ async function ride(name) {
     for (const p of judged.before) tell(`${name}: before the ride: ${lineOf(list, list.indexOf(p))}`);
     for (const p of judged.after) tell(`${name}: after the ride's end: ${lineOf(list, list.indexOf(p))}`);
     say(faults.length === 0, `${name}: the page threw nothing${faults.length ? `: ${faults.slice(0, 3).join(' | ')}` : ''}`);
+    for (const row of said(lines)) say(false, `${name}: ${lineOfSaid(row)}`);
+    say(said(lines).length === 0, `${name}: the page's console warned of nothing and told of no error (${lines.length} line${lines.length === 1 ? '' : 's'} said in all)`);
     say(!judged.blind, `${name}: the recorder saw the card: ${judged.before.length} program${judged.before.length === 1 ? '' : 's'} made before the ride's first step${judged.blind ? ' (none: the count below proves nothing)' : ''}`);
     say(now.step >= want, `${name}: the ride was ridden as far as asked (${now.step} of ${want} steps)`);
     // The words of each showing: told, not judged (the lead's ruling of Dec 5, 2026, 1:47 AM MT).

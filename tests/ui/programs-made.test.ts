@@ -9,7 +9,7 @@
 // file (tests/ui/fit/limit-files.ts), none stands on vitest's own.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
-import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, smallOf, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
+import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, said, lineOfSaid, SAID_LETTERS, smallOf, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
 
 /** A stand-in of the card: its three calls answer what they were given, and count. */
 function card(): { scope: Record<string, unknown>; gl: Record<string, (...a: unknown[]) => unknown>; calls: string[] } {
@@ -345,5 +345,30 @@ describe('the words of each showing, told and not judged', () => {
   it('the line of a showing tells its screen, its steps, its sends and its bytes', () => {
     const line = lineOfShowing({ screen: 'b', showing: 2, from: 419, to: 433, sends: 46, bytes: 3 * MEGABYTE });
     for (const part of ['b', '419', '433', '46', megabytes(3 * MEGABYTE)]) expect(line).toContain(part);
+  });
+});
+
+// The lead's order of Dec 5, 2026, 2:18 AM MT: "on the page 0 console warnings at the first drawing, a line of
+// your programs-page-check" (the prober's find: the library warned of a child added to a Sprite by the warm-up).
+describe('what the page\'s console said', () => {
+  it('a warning and an error are faults; a plain line of the console is none', () => {
+    const rows = [{ type: 'log', text: 'a', when: 'before' }, { type: 'warning', text: 'b', when: 'before' }, { type: 'error', text: 'c', when: 'inside' }, { type: 'info', text: 'd', when: 'inside' }];
+    expect(said(rows).map((row) => row.text)).toEqual(['b', 'c']);
+  });
+
+  it('the line of a fault tells its kind, when it was said and the start of its text, its spaces squeezed', () => {
+    const line = lineOfSaid({ type: 'warning', text: 'One  thing\n is  said', when: 'before' });
+    for (const part of ['warning', 'before', 'One thing is said']) expect(line).toContain(part);
+    const long = lineOfSaid({ type: 'warning', text: 'x'.repeat(SAID_LETTERS * 2), when: 'before' });
+    expect(long).toContain('x'.repeat(SAID_LETTERS));
+    expect(long).not.toContain('x'.repeat(SAID_LETTERS + 1));
+  });
+});
+
+describe('a line said under a head of the console', () => {
+  it('the line of a fault said under a head tells the head before its text (the library says what it warns of in the head)', () => {
+    const line = lineOfSaid({ type: 'warning', text: 'at a (b.js:1:2)', when: 'before', under: 'A  Warning: of this' });
+    expect(line.indexOf('A Warning: of this')).toBeGreaterThan(-1);
+    expect(line.indexOf('A Warning: of this')).toBeLessThan(line.indexOf('at a (b.js:1:2)'));
   });
 });

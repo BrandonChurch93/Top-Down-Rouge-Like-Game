@@ -190,6 +190,26 @@ export function lineOfShowing(shown) {
   return `steps ${shown.from} to ${shown.to}, screen ${shown.screen}: its words, ${shown.sends} texture${shown.sends === 1 ? '' : 's'} sent, ${megabytes(shown.bytes)}`;
 }
 
+/** The kinds of a console's line that are faults (the browser's own names of them). */
+const SAID_FAULTS = ['warning', 'error'];
+
+/** How many letters of a console's line are told. */
+export const SAID_LETTERS = 240;
+
+/** Of what the page's console said, the warnings and the errors: each a fault (a console that warns hides the next warning). */
+export function said(rows) {
+  return rows.filter((row) => SAID_FAULTS.includes(row.type));
+}
+
+/**
+ * One line that tells a line of the console: its kind, when it was said (the rider's word), the head it was
+ * said under where it had one (`under`: the library says what it warns of there), the start of its text.
+ */
+export function lineOfSaid(row) {
+  const squeezed = (text) => text.replace(/\s+/g, ' ').trim().slice(0, SAID_LETTERS);
+  return `the console, ${row.type}, ${row.when}: ${row.under ? `${squeezed(row.under)} | ` : ''}${squeezed(row.text)}`;
+}
+
 /** The names in a program's texts, each once, in their order. */
 export function wordsOf(texts) {
   const out = [];

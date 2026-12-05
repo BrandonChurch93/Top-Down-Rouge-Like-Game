@@ -988,9 +988,11 @@ export function warmPicture(): Container {
   };
   const inState = thing();
   inState.filters = [new ColorMatrixFilter(), new BlurFilter({ strength: 1 })];
-  const masked = thing();
+  // The thing and its mask are both children of a holder, as `Shaped` holds them: the library lets a child be
+  // added to a Container alone (a Sprite given one makes it warn of a leave it will take away).
+  const masked = new Container();
   const by = thing();
-  masked.addChild(by);
+  masked.addChild(thing(), by);
   masked.addEffect(new AlphaMask({ mask: by }));
   const shape = new Graphics();
   shape.context.batchMode = 'no-batch';
