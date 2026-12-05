@@ -2,6 +2,107 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## THE RIDE'S LIST of single pictures, with the view's points of 6:56 PM and of 7:34 PM, for T44. On the cut origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017, held by a merge; it holds the helper's late asks 792e69ab (code 5968fed8) by a merge. Dec 4, 2026, 9:04 PM MT
+
+src/data/MANIFEST.json does not move (MEASURED: `git diff --stat origin/trial/t43 HEAD -- src/data/MANIFEST.json` prints nothing).
+
+Ordered by the lead (6:25 PM MT: "a hand whose cards show an item picture not yet held FETCHES it at its first showing ... the app tells a ride with NO list ... RULED: that is a wait inside a ride and it goes. The app tells the ride with its list ... THE LIST: every single picture this ride can show: its hands, its chests, an evolution's reveal, the HUD's slots, Pause. The NARROWEST TRUE list is yours to give, from the data's own pool for this save and this mount, by a door the game has; lay no second copy of a rule of the offers ... NEVER A HOLE ... RED FIRST: the helper writes the played check ... you merge it and turn it green. ONE hand-in from you holds both") and at 6:56 PM MT ("FOR YOUR NEXT REV (with the ride list, not before): (1) the rule under the head at least as wide as the head's words where the kit's piece stretches; if the piece does not stretch, say so and I rule. (2) after BACK the keys' focus returns to the control that was pressed, red first. (3) a page case that opens the view from the Loadout.") and at 7:34 PM MT ("the two keys of DV45 (menu.land.refused_head, menu.land.refused_notice) laid in the place of your literals; RULED on your faults: the rule under the head takes its width from the panels padding, BACK says where it leads, the focus ring must part from the buttons edge at the game size"; corrected at 7:40 PM MT: that ruling was on the HEAD, "the rules width is your own mend, as you have it"; Q1 and Q2 ruled YES).
+
+### 1. The commits, in their order on `agent/screens-ride-list`
+
+- c9bb30859 and fda674d7b: merges of the helper's red check (7c8b5c5c, then the newer 5968fed87dab53e85621b713d47188d639f239db of agent/screens-3-packs: `kit.late()`, tests/ui/paint-late.test.ts, tests/ui/ride-list.test.ts).
+- 897006869: MY RED, tests/app/ride-pictures.test.ts.
+- 88dc2fc57: THE LIST, green.
+- fcebbc6c1: RED of the view's points 1 and 2.
+- 7cdedc131: their green, and the page case of point 3.
+- 6b89c3582: the merge of origin/trial/t43 (af162fd8). b53d44679: the merge of the helper's 792e69ab (its report over 5968fed8).
+- 957bfa442: RED of the keys, of BACK's words and of the ring.
+- 29a7bc71b23a102ef553ad9275cf0961e5d0aef5: their green. THE WHOLE RUN WAS ON THIS TREE.
+- This report's commit on top, the handed sha: it adds this file's entry and nothing else.
+
+RED, MEASURED: on fda674d7b's tree (my src edits stashed), `npx vitest run tests/ui/ride-list.test.ts tests/app/ride-pictures.test.ts`: 2 files failed, 18 failed | 10 passed (28): 12 of the helper's 15, 6 of mine. On fcebbc6c1, `npx vitest run tests/ui/land-refused.test.ts tests/app/land-gate.test.ts`: 12 failed | 62 passed (74): the rule in 11 of the form's 12 files, the focus's rule once. On 957bfa442, `npx vitest run tests/ui/land-refused.test.ts tests/app/focus-ring.test.ts`: 35 failed | 13 passed (48).
+
+### 2. THE LIST: what it is and by which doors
+
+`src/app/ride-list.ts`, `ridePictures(state)`: the addresses, each once and sorted, of
+
+1. every item of the run's pool, read by the cards' own door `poolOf(state)` (src/sim/cards/hand.ts; exact-rules A3 "fixed at Ride": the starter, the weapons open from the first run, the save's bought unlocks, the level's loan, the relics): a hand's card, a HUD's slot, Pause, a found weapon's banner;
+2. the partners a card's foot shows beside its line, by the cards' own door `partnerItems` (src/ui/card-lines.ts): a weapon's relic, and the weapons a relic evolves WHETHER OR NOT THEY ARE IN THE POOL. FOUND by the helper's check: with the pool alone (34 pictures) the played rides still fetched 8 pictures at hands, the found weapons that a relic's card names and shows ("Evolves {a} or {b}"). With the partners the list is 42 and the check is green;
+3. each pool item's evolved form, by `shownItem({ item, form: 'evolved' })` (src/ui/item-art.ts): an evolution's reveal and the slot after it;
+4. each fusion whose parents are all of the pool, by `fusionParents` (src/sim/cards/pool.ts). PICK 1 below.
+
+No rule of the offers is laid: what a hand deals, what a chest gives and when a recipe is ready stay the rules' own. No door of the game gives "every picture this ride can show" in one call; these four are the game's own and are joined, not copied.
+
+MEASURED (tests/app/ride-pictures.test.ts, and the page): a first ride (no unlock bought, no loan) is told 42 of the 54 single pictures; a save with every found weapon bought is told 54. NOT MEASURED: the memory off the card of 42 against 54 (the helper's numbers for 54 stand: about 31 MB unpacked, 3.4 MB packed; 42 of 54 by the count alone would be about 24 MB, STATED, a ratio and no reading).
+
+NEVER A HOLE: untouched; `Kit.ask` (the helper's) fetches a picture asked that is not on the list, and `kit.late()` counts it. The app shows the count as `game.lateAsks()`.
+
+### 3. The telling and the waiting (src/app/world.ts `holds`, `timeOf`; src/app/game.ts)
+
+- `timeOf(register, riding, screen)`: `menus` where no ride stands; `over` on a screen of the register's own `over_screens` (buy_confirm, credits, defeat, mount_won, refund_confirm, remap_keys, settings, upgrades, victory); `run` else.
+- A RIDE'S BEGINNING: `world.holds(kit, 'run', ridePictures(state))` at the ride's start; the promise is waited for with the land (`entering`), BEFORE the ride's first step. PICK 2.
+- INSIDE A RIDE nothing is waited for by a hand, a chest, a reveal, the HUD or Pause: every picture they show is held. MEASURED by the helper's check (below) and on the page.
+- A list that changes inside one page (another save's unlocks, another mount) is told again; the same list is not.
+
+WHAT EACH OF THE FOUR TAKES WITH THE AWAITED FRAME (the order of 12:57 PM MT):
+- DEFEAT, VICTORY, MOUNT WON: the kit is told `over` before the screen's first frame; the picture before (the ride's last) stays and no control takes a press until the kit answers (`world.holding()`), then the screen is laid. What is asked: the register's rows of hold `over`: 34 rows, 34 files, 2,966,637 B on the site, 21,399,720 B unpacked (READ from public/assets/ui/kit/register.json and the files' sizes; width times height times 4). The ride's own pictures stay held (the ride stands behind).
+- SETTINGS OVER A RIDE (from Pause): the same telling, `over`, the same 34 rows, awaited the same way; shut again, `run` with the same list is told and NOT waited for (the ride's pictures never went). PICK 3.
+- SETTINGS FROM THE MENUS: no telling: the time is `menus` and stays.
+- HOW LONG the awaited frame is: UNKNOWN on a phone and on a slow line (not measured). On this machine, MEASURED by the page case `menus`: Defeat stands laid with `held: over`, not holding, and no late ask in the ride.
+
+### 4. The view's three points (6:56 PM MT)
+
+1. THE RULE UNDER THE HEAD. The form's rule is two lines, each a box with a fill (a gradient of the layout, no picture), and a diamond between them, a cut of the kit (`pips`, `diamond filled`). THE LINES STRETCH; THE DIAMOND DOES NOT and is not stretched: it stays as cut, in the middle. `src/ui/land-refused.ts` `ruleUnderHead`: the rule takes what it lacks to the head's words, up to the next unit, half on each side, about its own middle, never past the head's box; each line is longer by that half. MEASURED (tests/ui/land-refused.test.ts, a test a file): the rule was 395 under words of 533.84 (computer), 280 under 419.45 (ipad), 200 under 305.05 (upright phone), 160 under 305.05 (sideways phone); now as wide as the words or wider in 11 files. THE TWELFTH, `unreadable_sideways_phone_t125.json`: the form lays NO rule under its head there, and the view lays none (no form is drawn). Yours to rule if one is wanted there: it is the form's file, the kit builder's.
+2. THE FOCUS AFTER BACK. MEASURED before building: on both doors of today the control pressed is its screen's FIRST stop (RIDE on the Title, RIDE OUT on the Loadout, in the four windows), where the app's rule puts the focus anyway; so the tests of the two doors stood green before any code, and no red could be made on a real door. The red is the rule itself, on a press that is not a first stop (a made sequence on the Loadout's own controls: no screen of the game has such a door today; Retry's own ride would be one where a family held no Loadout). Built: `Focus.press` keeps the last press (the keys' Confirm and the pointer's press tell it), `Focus.sees` is told the screen at every picture; after the view the screen of that press has its focus on the control pressed, and nothing of it is kept after. Tests (tests/app/land-gate.test.ts, 8 new): the rule itself by a key and by a pointer; from the Loadout by the keys in the four windows; by a pointer; from the Title by the back input; TRY AGAIN granted keeps nothing.
+3. THE PAGE CASE FROM THE LOADOUT (`only=refused`, 1c): a profile that has ridden, Main, the map, its land, the Loadout, RIDE OUT by a click: the view, its two controls, no run; BACK by the keys: the Loadout as it stood, the focus on RIDE OUT; RIDE OUT by a key: the view, TRY AGAIN in focus; Escape: the Loadout, the focus on RIDE OUT; no page fault. 4 PASS.
+
+### 4b. The view's points of 7:34 PM MT
+
+4. THE TWO KEYS. `PLATE_WORDS` in src/ui/land-refused.ts is keys only: `menu.land.refused_head`, `menu.land.refused_notice` (DV45, in the cut), `menu.packs.try_again`, `menu.common.back`. No word of the head or of the notice is typed in the view. THE STAND-IN STAYS, AND WHY (a question with my pick, below): I laid the key on the form's own notice first, as ordered, and 5 of the form's 12 files went red: the record's breaker (src/ui/line-break.ts `bySentence`, dk/measure.py by_sentence) starts a marked key's sentences each on a line ONLY where the words do not stand on one line. MEASURED (a scratch test, not kept): the form's notice with the key is ONE line in unreadable_computer, unreadable_ipad, unreadable_sideways_phone and the sideways phone's t125 and t150; two lines in six files; three in unreadable_upright_phone_t150. The second ruling, 3, says "Two sentences, each on its own line where the width holds it". So the view still lays a sentence an element (`noticeRows`), each a piece of THE KEY'S words cut at a sentence's end (no literal), two lines in 11 files and three (2+1) in the upright phone at Text 150. A test of tests/ui/land-refused.test.ts holds that finding (the form's own notice is one line in at least one file). The test of the red 957bfa442 that asked for "the form's own element" is turned back to the sentences in the green commit: said here, it is a test changed after its red.
+5. BACK SAYS WHERE IT LEADS. `BACK_LEADS` (PICK, literals): `BACK TO TITLE` from the Title's RIDE, `BACK TO LOADOUT` from the Loadout's RIDE OUT; from any other screen the table's `BACK`. The app tells the view the screen under it (`core.under().id`, a door the core had). MEASURED: each on one line in its button in the 12 files (tests/ui/land-refused.test.ts); the app's composed view says the right one from each door and not the other's (tests/app/land-gate.test.ts, 1 new, written after the code: a check of the seam, not a red). SEEN on the page's stills (computer, upright phone, the live window from the Loadout): the words stand in the button. THE DATA'S BUILDER has laid the two keys as DV46 (a7b6fc99, `menu.land.refused_back_title`, `menu.land.refused_back_loadout`), which moves the data set and is not in this cut: the literals go on the head the lead names. ITS FACT, carried to the lead by it (8:02 PM MT): the plan never shows the player the word TITLE; MAIN MENU is the plan's word for a button. STATED by me, from my own tests: the Title is a screen of its own and MAIN MENU is a button ON it that leads away to the screen with the level select; BACK from the Title's RIDE leads to the Title. The words are the lead's.
+6. THE RING. `src/app/focus-ring.ts` `ringAt(drawn, pxPerUnit)`: the ring's inner edge stands `focus_ring.offset` (styles.json) window units off the control's drawn edge and is `gold_w` window units wide, both times the window's `pxPerUnit`, no raw pixel. Before: both were raw pixels, so on a large canvas the ring lay on the button's own gold edge. IT CHANGES THE RING OF EVERY FOCUSED CONTROL OF THE GAME, not the view's alone. Tests: tests/app/focus-ring.test.ts (new). SEEN on stills: computer, a dark gap between the button's edge and the ring; upright phone, the same gap, and the ring's outer edge comes close to the panel's inner gold line at the button's sides (named, nothing built). The dark line of 1 between ring and control is the helper 3's, asked by the lead; not in this sha.
+
+NOT TOUCHED: the capture's follower (src/capture, not mine) keeps the Focus's rule by asking this Focus; it never opens the view.
+
+### 5. MEASURED
+
+THE WHOLE RUN, ALONE, on 29a7bc71b (this sha's tree but for this file): begun 7:49:37 PM MT, ended 8:54:19 PM MT (the machine's clock). Beside it on my machine: no test, no build, no page; reads of its own log, of two files and of the clock, and one mail. (A whole run on 7cdedc131 begun 7:08 PM MT was stopped by me at 7:38 PM MT unfinished when the head moved to t43: THROWN AWAY, both times named to the lead.)
+
+- `npm test` (plan-values, tsc, vitest), niced: plan-values equal; tsc passed; Test Files 7 failed | 1120 passed (1127); Tests 11 failed | 17721 passed | 6 expected fail | 77 skipped | 15 todo (17830); 3101.40 s. It ended about 8:41 PM MT, before the disk's minute of 8:42.
+- THE 7 RED FILES, each named:
+  1. tests/ui/words-made.test.ts, 3 of 3: EXPECTED (the lead, 7:34 PM): the three rides of replays/ carry the data set e4a6165a..., the tree's is 51ca9190....
+  2. tests/world/sheets/held.test.ts, 1 of 3, and 3. tests/world/sheets/passed.test.ts, 1 of 3: EXPECTED: 149 lines of "the source ... has changed since the pack; run npm run art" (assets-src/mount-destrier).
+  4. tests/ui/ride-list.test.ts, 3 of 15: THE SAME CAUSE AS words-made AND NOT ON THE LEAD'S LIST (the file was not in the cut): its first test of each ride asks `fileData` to equal the tree's data set, e4a6165a... against 51ca9190.... ITS OTHER 12 ARE GREEN ON THIS TREE: each of the three stored rides was played whole by its inputs (39096, 42154 and 13961 pictures of as many steps), told 42 pictures, and fetched none while it stood, none while it went, painted no standing picture twice, and the loader counted no late ask. On the head before the merge of t43 (7cdedc131, the old data set) the file with tests/ui/paint-late.test.ts was 31 passed, 0 failed (MEASURED then, 238 s).
+  5. to 7. tests/sim/weapons/blight_curse.real.test.ts, cinder_hatchets.real.test.ts, pyre_nova.real.test.ts, 1 each, "its replay": Test timed out in 240000ms (the files took 895 to 907 s in the whole run). NOT MINE (tests/sim). RUN AGAIN ALONE on the same tree, one at a time, 8:54 to 8:58 PM MT: 10 passed | 1 skipped (72.41 s); 4 passed (80.28 s); 4 passed (82.57 s); "its replay" 17 to 21 s each. A time-limit red of the load, not a fault of the tree.
+  NOT RED HERE though named as expected: the stored-rides test, the replay proofs, the picture-memory tests (a stored ride of another data set is refused and not judged there, READ in the log: "REFUSED as a ride of another data set, NOT JUDGED here").
+- `npm run build`: exit 0; dist holds 3655 files, 114,100,467 B; written 8:41:45 PM MT, before the disk's minute.
+- `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- THE PAGE, twelve cases, 568 PASS, 0 FAIL, 13 NOTE: live 40, fresh 3, bar 7, menus 5, map 32, teach 33, fights 140, landrule 180, mouse 50, face 50, refused 26, list 2. THE DISK'S MINUTE (8:42 to 8:43:40 PM MT, the lead's mail of 8:57 PM): live, fresh, bar, menus and map ran across it and passed; RUN AGAIN alone 8:58 to 9:02 PM MT: 40, 3, 7, 5, 32 PASS, 0 FAIL, the same counts. Nothing of mine failed, died or reads oddly.
+- THE COUNT OF LATE ASKS TAKEN: by the helper's measure a ride told with no list counted 34, 29 and 28 late asks in the three stored rides (its report, on 5968fed8); told with the list: none, none, none (this run). On the page (`game.lateAsks()`): none from the ride's first step to its first hand (674 steps), 42 pictures asked before the first step, 0 after.
+
+
+### 6. PICKS (5, marked in the code; the ring's geometry is the lead's ruling, not a pick)
+
+1. `src/app/ride-list.ts` (game-plan/GAME-PLAN-exact-rules.md l.13, A3; l.53, D4): a fusion with a parent outside the pool is not on the list. Easiest to undo: one line (every fusion of the data).
+2. `src/app/world.ts` `holds` (the rulings of 6:25 PM and 12:57 PM MT; game-plan/BALANCE-feel.md l.412): the ride's list is waited for BEFORE the ride, with its land. Easiest to undo: `listing` out of `entering`.
+3. The same comment: `run` told after `over` with the same list (Settings shut over a ride) is not waited for.
+
+4. `src/ui/land-refused.ts` `noticeRows` (the second ruling, 3; the lead's yes of 6:56 PM MT): the notice stays a sentence an element, now of the key's words. QUESTION WITH MY PICK: the lead said the stand-in goes when the data's mark rides; the mark alone gives one line in 5 files (above). My pick: keep the two lines (the ruling's words) until the breaker's rule or the ruling changes. Easiest to undo: one line, `keyed(notice, PLATE_WORDS.notice)`.
+5. `src/ui/land-refused.ts` `BACK_LEADS` (the lead's yes of 7:40 PM MT): two literals until DV46's keys stand on the head.
+
+CARRIED AND NAMED AGAIN: pick 9 of R119 (`standins=ride`) for Phase 5.
+
+### 7. NOT DONE, and what I did not measure
+
+- No timing on a real phone or a slow line: how long the awaited frame of Defeat, Victory, Mount won and Settings is, and how long the ride's first step waits for 42 pictures, are UNKNOWN.
+- The page case `list` plays to the FIRST hand only (674 steps, iPad window). The whole stored rides are the helper's check in Node, on a made loader.
+- Upgrades opened over a result can show a picture outside the ride's list after the ride's end: fetched as today (never a hole), not counted as a wait inside a ride. Not measured.
+- No new sheet of the view. Stills were made by the page case and SEEN (computer, upright phone, the live window from the Loadout): the rule spans the head's words, the notice is two lines, BACK names its place, the ring stands off the edge. Crops only are kept in scratch (the disk).
+- The ring was SEEN on the view's buttons only; no other screen's focused control was looked at after the change. The page's twelve cases pass with it.
+- The page has no door that reads a control's drawn words: BACK's words on the page are SEEN, not measured there; measured in Node on the app's composed view.
+- The upright phone at Text 150 still takes three lines for the notice (named by the lead, nothing built).
+- Then, in the order that stands: O463 with Resume's road, O77, O285, O75; the fault's plate; the other `rotate`s; the CHEST.
+
 ## R119, the second ruling: the view of its own. On the joined head of trial/t42, 5e31edd5. Dec 4, 2026, 6:37 PM MT
 
 Ordered by the lead (6:16 PM MT, RULED: "1. THE PLATE BECOMES A VIEW OF ITS OWN ... the form's own floor, nothing of the screen before drawn under it, no dim layer, the panel in the form's own place ... BACK leads where it leads today, to the screen the press came from. 2. THE HEAD ... on one line: LAND NOT LOADED ... 3. THE NOTICE: This land could not be loaded. Nothing is lost. Two sentences, each on its own line where the width holds it. 4. ... a refusal loses nothing. At every door from which the view can open, by your own list of them, the stored save and a saved run are the same after the refusal as before the press, byte for byte, and after BACK the screen stands as it stood. One test a door. ... 5. FOCUS: when the view opens, TRY AGAIN holds the focus"; 6:26 PM MT, the head's width RULED YES). src/data/MANIFEST.json does not move. No whole run: "the trial's whole test judges" (the lead, 6:16 PM MT).
