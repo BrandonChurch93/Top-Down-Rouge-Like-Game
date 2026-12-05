@@ -3,6 +3,250 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS ICE 7, THE HAND-IN: whose body covers a mark, and the cure's line for a SHEET (Dec 4, 2026, 3:53 PM MT on)
+
+### The hand-in on the cut's head (5:46 PM MT)
+- THE UNION: 71c91e90a7741032a22c5a1b97c72a6460e65169, a merge of origin/trial/t42
+  4948a5630b9fe8a3116990682119e64438316e43 (the next round's cut; it holds main 46ced7fb and ICE 6 525e4ae0)
+  into agent/world-marks-dense afe99252, fetched first, at 4:57 PM MT. Against trial/t42 it differs in 24
+  files, all under src/world/marks/dev/, tests/world/marks/, assets-src/marks/proof/ and this report: NO
+  FILE OF THE GAME. src/data/MANIFEST.json, package.json and package-lock.json do not move. The sha handed
+  in is that union and this report alone over it.
+- ONE WHOLE RUN, ALONE (nothing beside it on this machine; niced), MEASURED on 71c91e90: begun 4:58:46 PM MT;
+  `npm test` ended 5:39:25 PM MT, EXIT 1: plan-values --check passed, tsc no line, vitest 1,092 files:
+  1,087 passed, 5 failed; 17,329 tests: 17,215 passed, 16 failed, 6 expected fail, 77 skipped, 15 todo;
+  2,427 s. `npm run build` EXIT 0 (5:39:41 PM MT): dist/ 3,655 files, 115,477,603 bytes.
+- THE FIVE RED FILES, each named; none reads a file of the marks, and none of the 24 files is read by one:
+  `tests/world/sheets/held.test.ts` (1 failed) and `tests/world/sheets/passed.test.ts` (1 failed): "the
+  source assets-src/fx-frost/... has changed since the pack; run npm run art", and the same of
+  assets-src/fx-pulse and assets-src/mount-destrier (69 lines each): the cut holds those parts' new
+  sources and the pack public/assets/common of before them (last made in 7f227947, on trial/t41).
+  `tests/world/kit/ui_kit.side.test.ts` (1 failed) and `tests/world/kit/ui_kit.test.ts` (1 failed): nine
+  pictures under public/assets/ui/kit/ are over the side (2,074 x 94 and the like) and "not what the
+  sources give now": the cut holds KIT 27's narrow sources (6132407b) and the kit's files of before them.
+  `tests/ui/paint-hold-ride.test.ts` (12 failed): every line names assets/ui/kit/floor.iron.webp, by the
+  kit's register of before KIT 27.
+  MEASURED, to hold the reason: on this tree `npm run art` (EXIT 0) and `npm run kit` (EXIT 0) at 5:42 PM
+  MT changed 13 tracked files under public/assets/ (common's sheet and pack.json, nine kit pictures, the
+  kit's register.json, ui/pack.json); then the five files alone, 5:43 to 5:44 PM MT: 5 files passed, 62
+  passed, 1 expected fail. Those 13 files were put back as the cut has them (`git checkout -- public/assets`)
+  and NOT committed: the packs are the sheets' builder's. So the five are red in the cut by its own
+  pictures, which wait for the round's packs. NOT MEASURED: the other 1,087 files on the packs made anew,
+  and the five files on trial/t42's own tree without my 24 files (said from the diff's file list).
+- Takes 0 made, 0 kept (a code part). Start 2:32 AM MT Dec 3; 2,293 working minutes at 5:46 PM MT Dec 4.
+
+### The cure, begun and NOT in this sha (for the round after the outline's union)
+- THE LEAD'S YES of 4:56 PM MT to my question of 4:54 PM (with the maker's id alone a painter cannot keep
+  "never across the mark's own maker": it is handed one item and the sink, and where the maker's pictures
+  lie only the view knows): one word more on the SINK, `laidBox?(id)`. The contract's names of 4:57 PM MT
+  (R123): on the item `line?: true` (the second listing alone) and `maker?: number`; on the sink
+  `laidBox?(id: number): LaidBox | null`, x0, y0, x1, y1 in L, "the box about every picture the view has
+  laid SO FAR in this picture for the enemy item with that id (the sink's pictures alone, not the coded
+  shadow); null where none was laid; absent = cannot say, and the marks' painter then lays NO line for an
+  item with a maker". What I lay: the pale edge cut by that box with the holed mark's own cut (hole.ts,
+  holedSink), nothing where the mark lies whole inside the box; no maker, the line whole; a maker and
+  null, the line whole.
+- RED FIRST, MEASURED 4:57 PM MT, the test alone and no code: `tests/world/marks/rim-maker.test.ts`, 12
+  tests, 6 failed, 6 passed ("a place inside the box, (1.504, -0.494): expected 1 to be +0"; "expected
+  [ annulus ] to deeply equal []"). The file is kept out of this sha (it is red until the code stands) and
+  is committed with its code in the rev after.
+- THE OUTLINE'S UNION is not in trial/t42 (the giants' report 13ea609a: "the outline's bake on its own
+  branch"), so the one sheet waits for it, as ruled.
+
+### Before the hand-in: the sheet and after (3:53 PM to 4:57 PM MT)
+
+#### After the sheet (4:34 PM MT on)
+- THE LEAD'S RULING of 4:34 PM MT, a working pick that goes to Brandon once and holds nothing: THE PALE
+  LINE ALONE, the mark's own pale edge at its own width, drawn once more above the bodies, their status
+  marks and their ice, under the health marks, the take rings and the knight; NEVER THE WHOLE RIM; NEVER
+  ACROSS THE MARK'S OWN MAKER. The mark itself stays under the bodies (addendum 025, second part, rule 1).
+  R123 (the scene hands the maker's id on a hazard's item) is ordered of the scene's builder; until it
+  stands, the id where my dev page has it and none in the game: "no line at all is laid on a mark's tick
+  where the mark lies whole inside its maker's box". WHEN: red first, over the outline's union; ONE SHEET
+  FIRST on those bodies (the densest pack, the stored ride's two worst ticks, wide and upright phone) before
+  the hand-in. OWED WITH IT: a test of the order in rim-over.ts, and a still where the line crosses a bar.
+  A FAULT THAT STAYS NAMED: under a dense pack the line says where and not which. Order of work: ICE 7's
+  hand-in, R115, this, MARKS 22.
+- `tests/world/marks/rim-over.test.ts` (3e9e1a40): the order held by a test, laid through the register as
+  the scene lays its list. The marks as built, the safety ring, every body, THEN the line, then the health
+  marks and the knight; a line a mark and no more; with no health mark the line right before the knight; a
+  picture that ended before its line leaves nothing to the next; asked no line, the game as built.
+  WRITTEN AFTER THE CODE, so not red first: SHOWN RED at 4:36 PM MT with the health mark's hook taken out
+  of rim-over.ts (1 failed, 3 passed), green with the code as committed (4 passed). MEASURED 4:36 PM MT:
+  `npx tsc --noEmit` no line.
+- Merged main c6df503f (files of record alone) at 4:36 PM MT: 9aaa9d922e0be34c7af27e4b59aa441c601d04c1,
+  which holds trial/t41 19c2c122 too. src/data/MANIFEST.json does not move by my commits.
+- THE LEAD'S ANSWER of 4:45 PM MT to my question of 4:43 PM (a painter is handed one thing at its place in
+  the scene's list, so the line in the game needs the scene to list it): YES, "and it is R123 whole: after
+  the last body's things and before the first health mark the scene lists each mark of the row hazard once
+  more, the same item with the contract's word that says the line and with the maker's id; not listed
+  again: the row warning, a holed mark, a circle that is a shot. You paint that item as the pale edge alone
+  and lay nothing where the mark lies whole inside its maker's box. Until it stands, the dev page's stand-in
+  alone and nothing of the line in the game."
+- THE STILL WHERE THE LINE CROSSES A BAR (owed by the ruling of 4:34 PM). RED FIRST, MEASURED 4:45 PM MT:
+  `tests/world/marks/rim.test.ts` 1 failed, 10 passed ("expected [...] to have a length of 1 but got 2");
+  with the code 11 passed (4:47 PM). `dev/pack-places.ts` (`BAR`, `barPlaces`), `dev/pack-state.ts`
+  (`lay: 'bar'`: the ring, one elite Gargoyle Hound under its painted line, six plain ones along it;
+  PICKS, the still's own), `dev/pack-still.mjs --lay bar`, `dev/cure-sheet.py bar`. Two sheets under
+  `assets-src/marks/proof/` (MADE.txt). MEASURED on the stills: wide, the line stands 32 px from the left
+  side of the health mark's box and 16 px from its right, it changed 0 px of the box, 30 px in the 12 rows
+  above it and 30 px in the 12 rows below; upright phone 39 px and 20 px, 0 px, 35 and 35. So the line
+  passes UNDER a health mark on a drawn picture, no longer STATED by the order alone.
+  A fresh eye's fault on these two (kit/FAULTS.md): VISIBLE SEAM OR EDGE, the line stops dead at the bar's
+  gold frame and starts again under it, with no gap about the bar. MEASURED 4:51 PM MT on this tree: tsc no
+  line; `npx vitest run tests/world/marks tests/scenes/level/standins.test.ts` 20 files passed, 805 passed.
+- A WHOLE RUN THROWN AWAY: begun alone on 9aaa9d92 at 4:37:04 PM MT, stopped by me at 4:42:16 PM MT with no
+  result, when the lead's mail of 4:39 PM MT came ("THE NEXT ROUND'S LIST CLOSES AT 4:55 PM MT ... Hand-ins
+  after 4:55 PM: build on the cut's head once it is pushed (origin/trial/t42), not on main"): a whole run
+  takes about 35 minutes here, so 9aaa9d92 could not stand by 4:55 PM and would not be the sha handed in.
+  No number of that run is said anywhere. ICE 6 (525e4ae0) rides the next round as taken; ICE 7 is handed
+  in on trial/t42's head once it is pushed, with one whole run alone on that union.
+
+The lead's mail of 3:55 PM MT: ICE 6 (525e4ae0) TAKEN for the round after; "One column more, a mark's owner
+told from the other bodies; your next rev"; "THE CURE ... NOT built yet. A SHEET first, nothing built".
+No file of the game is changed by this section: all of it lies under `src/world/marks/dev/` and the tests.
+
+### The column: a mark's own body told from the others
+- RED FIRST, MEASURED 3:53 PM MT: `tests/world/marks/tick-cover.test.ts`, 1 file, 3 failed, 6 passed
+  ("expected undefined to be false", "... to be true"); with the code 9 passed.
+- `dev/tick-cover.ts`: a mark's cover carries `owner` (the body the rules name by Hazard.ownerId is among
+  the bodies listed; only for a hazard whose owner is `enemies`) and `others` (the same count with that
+  body's own pictures and stand-in discs left out). A BOSS'S MARK HAS NO OWNER HERE: its number counts the
+  boss's own body with the rest ("it is among the bodies on 0 of N" in every boss's line).
+- `dev/rides-cover.mjs`: every line says the count with the own body left out; the worst tick is named with
+  the replay's step too (a step in which the world stood shows the tick before it, so a tick is no step).
+
+MEASURED 3:55 to 4:07 PM MT on the tree of this commit before the step was added to the lines (the nine
+stored rides of trial/t41 19c2c122, data set e4a6165a4453, none refused; alpha 128; lattice 0.04 L; four
+runs side by side, niced, no whole run beside them). The numbers of ICE 6 came out the same to the tick.
+
+| what | ticks | all bodies: median | over half | over 9/10 | worst | own body left out: median | over half | over 9/10 | worst |
+|---|---|---|---|---|---|---|---|---|---|
+| THE STRIKE, all nine | 6,485 | 11.9% | 457 (7.0%) | 16 | 94.3% (judged 20261202 wide, tick 37845) | 9.7% | 180 (2.8%) | 0 | 81.9% (same ride, tick 32977) |
+| THE TELL, all nine | 22,241 | 6.2% | 242 (1.1%) | 0 | 65.9% (same ride, tick 37844) | 5.8% | 46 (0.2%) | 0 | 59.8% (same ride, tick 17460) |
+| Crossing Pair's lane, live | 608 | 57.1% | 368 | 16 | 94.3% | 26.4% | 147 | 0 | 81.9% |
+| Crossing Pair's lane, tell | 2,015 | 24.1% | 139 | 0 | 65.9% | 8.1% | 20 | 0 | 56.2% |
+| Heavy Cleave, live | 1,317 | 22.2% | 89 | 0 | 64.3% | 16.5% | 33 | 0 | 59.7% |
+| Heavy Cleave, tell | 7,695 | 16.0% | 103 | 0 | 64.6% | 10.4% | 26 | 0 | 59.8% |
+| Raking Pair's cone, tell | 8 | 22.5% | 0 | 0 | 22.7% | 0.0% | 0 | 0 | 0.0% |
+
+The mark's own body is among the bodies on 1,925 of the 6,485 strike ticks and 9,718 of the 22,241 tell
+ticks. Read plainly: about three in five of the strike ticks over half (277 of 457) and four in five of the
+tell ticks over half (196 of 242) are over half only with the mark's own maker counted; every tick over
+nine tenths is; the Raking Pair's cone is covered by its own Boar Raider and by nothing else. With the own
+body left out a tick over half is still only the Crossing Pair's lane or the Heavy Cleave.
+By ride, strike ticks over half, all bodies then own left out: judged 20261202 wide 153, 80; replays
+none-seed-0 89, 38; judged 20261202 phone-upright 76, 30; phone-sideways 72, 26; iPad 58, 6; judged
+20261203 phone-upright 6, 0; judged 20261203 wide 3, 0; none-seed-3 0, 0; all-seed-0 0, 0.
+UNKNOWN: how much of a boss's mark its own boss covers (not split); the same split at alpha 250.
+
+### The cure's line, for the sheet alone (nothing of the game changed)
+- RED FIRST, MEASURED 3:58 PM MT: `tests/world/marks/rim.test.ts`, 1 file failed ("Cannot find module
+  '../../../src/world/marks/dev/rim'"); with the code 10 passed.
+- `dev/rim.ts`: a danger mark's rim laid a second time, part for part what the mark's painter lays last
+  (held by the test on six marks): `pale`, the pale inner edge alone, and `whole`, the dark outer edge
+  and the pale inner edge. PICK (the order says "at most two widths" and names none; GAME-PLAN-settings.md
+  section 3 names the two edges and no third): the two lines are the mark's own two, no new number.
+- `dev/rim-over.ts`: on a dev page the row `hazard` is painted as built and kept, and the knight's painter
+  first lays the kept rims, then the knight. CHANGED 4:20 PM MT, before any sheet was made: the first
+  health mark of the picture lays them (the knight where there is none). The line lies above every body
+  and its status marks and ice, and UNDER the health marks, a take's rings, the knight and what is listed
+  after him. PICK (the order says "above the bodies" and names no place among what lies over them): right
+  above the last body, so that the line crosses no health mark and never the knight. Not on the sheet: the
+  danger marks of the row `warning`, a holed mark, a circle that is a shot.
+- `dev/install-rim.ts`, `dev/still.mjs --rim pale|whole`: the same over a stored ride's still.
+- `dev/pack.ts`, `dev/pack-still.mjs --lines pale,whole`: the same on the pack's page; a still that asks
+  the line must count one rim a mark laid over the bodies and a still as built none, or the run fails.
+- `dev/pack-places.ts`, `dev/pack-state.ts`: `lay: 'thin'`, four Gargoyle Hounds on the ring and four on
+  the lane, each body's place on the mark's outer line as painted (PICK: the order names three to five and
+  no layout).
+MEASURED 4:08 PM MT: `npx tsc --noEmit` no line; `npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts` 19 files, 19 passed, 799 passed, 0 failed. No whole run on this tree.
+
+### THE CURE'S SHEET (made 4:20 to 4:30 PM MT; mailed to the lead; nothing built into the game)
+Six sheets under `assets-src/marks/proof/`, `Dusk Knight - Marks cure sheet ...` (how each was made:
+MADE.txt there). Three columns on every sheet: AS BUILT | the PALE line | the WHOLE rim. All at 100%; the
+maker's box and a thin pack's bodies are shown once more under their row at 200%.
+- RED FIRST, MEASURED 4:16 PM MT: `tests/world/marks/tick-cover.test.ts` 2 failed, 7 passed (a mark's
+  cover carries `own`, its maker's pictures as laid); with the code 9 passed.
+- `dev/rides-cover.mjs`: a row carries `step` (the capture's `--steps` number: the state after that many
+  steps), the tick's camera, and on a mark its maker's place and pictures and the mark's shape.
+- `dev/cure-sheet.py`: the sheets and the measure; it ends with a fault and writes no sheet where two cuts
+  of a row are one picture. MEASURED: 66 pairs of cuts proved to differ on the six sheets, the fewest by
+  376 px (the pale line on the thin ring, wide).
+- A TICK IS NO STEP (MEASURED at the lane's first live tick): wide ride, tick 37845 = step 38370, tick
+  37844 = step 38369; upright phone's ride, tick 38122 = step 38689, tick 31270 = step 31654.
+
+THE LINE AS DRAWN (MEASURED on the stills: the thin page's ring on the bare floor, the row through its
+middle): pale #FF9EB5, dark #240812. Wide (80 px to the L): the pale line 2 px; the whole rim 7 px (5 dark
+and 2 pale). Upright phone (96.44 px to the L): 3 px; 9 px (6 and 3). Both are the mark's own two edges;
+no number is new.
+
+(1) THE RIDES (the stored ride judged 20261202; the mark is the Crossing Pair's lane, its maker the elite
+Gargoyle Hound; the cover is STATED by the rides' measure, the rest MEASURED on the stills):
+| window, tick | covered, maker counted | maker left out | pale-coloured px of the cut: as built | pale line | whole rim | maker's box | changed by the pale line | by the whole rim |
+|---|---|---|---|---|---|---|---|---|
+| wide, strike 37845 | 94.3% | 76.2% | 7 | 731 | 2,239 | 13,110 px | 444 (3.4%) | 1,364 (10.4%) |
+| wide, tell 37844 | 65.9% | 56.2% | 256 | 1,203 | 1,203 | 12,382 px | 316 (2.6%) | 895 (7.2%) |
+| phone, strike 38122 | 91.4% | 70.6% | 130 | 1,157 | 3,368 | 17,982 px | 654 (3.6%) | 2,006 (11.2%) |
+| phone, tell 31270 | 61.8% | 51.7% | 809 | 2,006 | 2,006 | 17,088 px | 583 (3.4%) | 1,485 (8.7%) |
+The maker's box is STATED (the place its painter lays its pictures, by the rules' state and the scene's
+camera); other bodies stand in that box too, so the count is of the box, not of the maker alone.
+ON THE STRIKE'S FIRST TICK THE MARK IS A SMALL OVAL ABOUT ITS OWN MAKER (the capsule has no length yet:
+both ends at one place, radius 0.047 L by the rules, painted grown by `mark_paint_outset_L`). So the worst
+strike tick is the runner standing on its own mark, and the line runs across the runner twice and across
+its wing. On that tick the dark edge wears the rim's accent: the whole rim is one pale band 7 px (wide) or
+9 px (phone) across the maker.
+The health mark: the line is laid before the first health mark (the code's order). On the wide tell tick
+none of the bar's 379 red px changed with either line; no still here shows a line crossing a bar, so that
+the line passes UNDER a bar is STATED by the order, not proved on a picture.
+
+(2) THE DENSE PACK over the smallest mark (the Raking Pair's cone; 300 Boar Raiders wide, 150 phone):
+| window, row | pale-coloured px: as built | with the pale line | bodies' px under the pale line | under the whole rim |
+|---|---|---|---|---|
+| wide: tell free, live free | 23 | 904 | 0.7% | 2.2% |
+| wide: live held | 0 | 904 | 0.7% | 2.3% |
+| phone: tell free, live free | 15 | 1,314 | 0.9% | 2.9% |
+| phone: live held | 0 | 1,314 | 0.9% | 2.9% |
+With the line, the tell's picture and the strike's under the free pack differ in 714 of 124,956 px (wide)
+and 947 of 144,391 px (phone): the line says where, not which.
+
+(3) THE THIN PACK (four Gargoyle Hounds on the ring's painted line, four on the lane's; the strike):
+a body's pixels under the line, body by body. Wide (a body 1,777 to 1,894 px): the pale line 68 to 137 px
+(3.8% to 7.7%), the whole rim 253 to 374 px (14.0% to 20.9%). Upright phone (2,577 to 2,766 px): 86 to
+197 px (3.3% to 7.6%); 281 to 545 px (10.6% to 21.1%). The tell's sheets were made too and are not
+committed: the same counts body for body (the bodies and the line are the same; only the fill differs).
+
+WHAT A FRESH EYE FAULTS (kinds of kit/FAULTS.md; no picture gets a number):
+- parts pass through each other: both lines cut every body they cross in two. The whole rim hides a strip
+  of a body (a tenth to a fifth of a hound in the thin pack) and the body's own outline is broken where it
+  enters and leaves; the pale line hides little but still draws a stroke through the inside of a silhouette.
+  kit/03-METHOD.md l.33 ("silhouettes are never dimmed and never thinned"): the whole rim thins a silhouette;
+  the pale line does not thin its outer shape but marks its inside.
+- the maker's own picture (the lead's point of 4:11 PM): on the worst strike tick the line is a small loop
+  ON the runner: across its neck and its hindquarters and over its wing; with the whole rim a solid pale
+  band, which reads as a collar or a hoop about the hound, not as ground under it.
+- one thing reads as another: a floor mark's edge drawn over standing bodies reads as a ring in the air
+  (a hoop, a snare, a selection ring), and under a dense pack the tell and the strike read the same.
+- visible seam or edge: the line stops where the knight, a health mark or a weapon's shape lies over it
+  (the strike row: it ends at the knight's blue ring), so a loop is seen with a gap.
+- flicker or pop: UNKNOWN from stills. STATED from the frames: the whole rim turns from dark to all pale
+  for the strike's first tick, a broad pale band popping on over the bodies.
+- does not match the approved picture: addendum 025 rule 1 has a danger mark drawn under the bodies; a
+  part of it is above them here.
+- In the dense pack the pale line is seen but weak among the bodies' own pale outlines (this tree's bodies
+  still wear the standing pale line ruled away at 2:47 PM: UNKNOWN how the pale line reads once it is gone);
+  the whole rim is plainly seen there.
+MY PICK (the lead rules by eye): the pale line, and never across the mark's own maker; a mark whose maker
+stands on it would get the line only above the other bodies. A hazard's item carries no owner today
+(src/contracts/world.ts), so that needs the scene to hand the maker's id: one line for kit/REQUESTS.md if
+ruled so. The whole rim: no.
+NOT DONE: `dev/rim-over.ts`'s order has no test of its own (the stills' counts hold it: a still that asks
+the line counts one rim a mark, or the run fails); no still of a line crossing a health mark; the tell of
+the thin pack not committed; no whole run on this tree (it is no hand-in).
+MEASURED 4:29 PM MT: `npx tsc --noEmit` no line; `npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts` 19 files, 19 passed, 799 passed, 0 failed.
+
 ## MARKS ICE 6: the share of a hurting mark under the bodies in the stored rides, on trial/t41's head (Dec 4, 2026, 2:39 to 3:52 PM MT). HANDED IN: the commit of this report over b2cc36cf1903180f0952033f493eed08f2fc3883 (the measured code)
 
 The landing mail came 2:39 PM MT (main a5415529); the lead's mail of 2:56 PM MT named this round's head,

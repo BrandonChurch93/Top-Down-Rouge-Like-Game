@@ -130,6 +130,15 @@ def scaled(im, factor):
 
 GAPS = {}   # by the edge's file: how many pixels of narrow gap were left open
 
+# A LOOK'S LEVER (assets-src/rider/edgelook.py; the lead's order of Dec 4, 2026, 4:19 PM MT: a sheet, nothing built).
+# Unset, the edge is the ruled one and this file bakes what it always baked. Set, it names a cure of the dark edge,
+# and this script refuses to run in the clone itself: a cure is baked in a thrown-away copy of the tree alone.
+LOOK = os.environ.get('RIDER_EDGE_LOOK', '')
+if LOOK:
+    if os.path.isdir(os.path.join(ROOT, '.git')):
+        raise SystemExit('RIDER_EDGE_LOOK is set in the clone itself: a look is baked in a thrown-away copy alone (assets-src/rider/legs-look.sh)')
+    import edgelook  # noqa: E402
+
 
 def band(s, lo, hi):
     return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
@@ -157,6 +166,8 @@ def edge_of(im, px_per_l, hide=None):
     fine = np.clip(ndimage.uniform_filter(fine, size=wide) * 2 - 0.5, 0, 1)   # one soft change along the edge, no speckle
     cd = cd * (1 - fine) + band(s, 0, inside) * fine
     ci = ci * (1 - fine) + band(s, -outside, 0) * fine
+    if LOOK:                                                              # a look's cure, in a thrown-away copy alone (edgelook.py)
+        cd, dark = edgelook.cure(LOOK, im, m, s, near, fine, band, inside, outside, dark)
     # a narrow gap stays open (game-plan/BALANCE-feel.md l.214: background bracketed by foreground within two
     # pixels of clearance at the reference scale is not filled). Two pixels there are the dark edge's own nominal
     # width by the same line, so the clearance is read from edge_dark_L and no number is typed. Bracketed = what
@@ -622,13 +633,13 @@ def main():
     # frost wears the same edge by the same call, so the rig keeps one outline
     frost_marks = json.load(open(os.path.join(MOUNT, 'frost-marks.json')))
     frost_more, frost_proof = [], dict(
-        note='MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/frostcut.py). MEASURED on the cut frames: per key the middle of the dark paint of the eye and of the nostril on the horse key, the middle of the open hole of the frost frame (in the key\'s px), how far the two lie apart, and how many pixels of the frame laid over the key and its edge differ by more than seamLevels of 255 from the horse and frost under their one edge. changedOutsideTheFrame: pixels of that picture which differ from the key under its own edge and lie outside the frame.',
+        note='MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/frostcut.py). MEASURED on the cut frames: per key the middle of the dark paint of the eye and of the nostril on the horse key, the middle of the open hole of the frost frame (in the key\'s px), how far the two lie apart, and how many pixels of the frame laid over the key and its edge differ by more than seamLevels of 255 from the horse and frost under their one edge. changedOutsideTheFrame: pixels outside the frame at which the key under its own edge (all the painter lays there) differs from that picture by more than seamLevels of 255, reckoned as within the frame; outsideWorstLevels: the most it differs there.',
         holeWithinPx=frost_marks['cut']['holeWithinPx'], seamLevels=frost_marks['cut']['seamLevels'], ranks={})
     shutil.rmtree(os.path.join(MOUNT, 'frost'), ignore_errors=True)
     frost_index = {}
     for rank, about in sorted(frost_marks['cut']['ranks'].items()):
         take = frost_marks['takes'][about['take']]['file']
-        cut_frames, measures, take_box = frostcut.cut_rank(MOUNT, frost_marks, rank, horses, edge_of, horse_px)
+        cut_frames, measures, take_box, apart = frostcut.cut_rank(MOUNT, frost_marks, rank, horses, edge_of, horse_px)
         take_rel = os.path.relpath(os.path.join(MOUNT, take), ROOT).replace(os.sep, '/')
         for name, (frame, flash, anchor) in cut_frames.items():
             save(frame, MOUNT, 'frost', f'{rank}-horse-{name}.png')
@@ -636,7 +647,7 @@ def main():
             frost_more.append((f'frost-{rank}-horse-{name}', f'frost/{rank}-horse-{name}.png', anchor, take))
             frost_more.append((f'flash-frost-{rank}-horse-{name}', f'frost/flash-{rank}-horse-{name}.png', anchor, take))
             frost_index[f'frost-{rank}-horse-{name}'] = dict(sheet=take_rel, box=take_box, scale=round(1 / measures[name]['takePxAKeyPx'], 5), sheetSha256=sha(os.path.join(MOUNT, take)))
-        frost_proof['ranks'][rank] = dict(take=take, takeSha256=sha(os.path.join(MOUNT, take)), keys=measures)
+        frost_proof['ranks'][rank] = dict(take=take, takeSha256=sha(os.path.join(MOUNT, take)), **(dict(apart=apart) if apart else {}), keys=measures)
     with open(os.path.join(MOUNT, 'frost', 'index.json'), 'w') as f:
         json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each frost frame (and its white shape `flash-`): the tool\'s untouched take its frost is cut from, that take\'s sha256, the frost\'s box on the take and how much it was scaled.', keys=frost_index), f, indent=1)
         f.write('\n')

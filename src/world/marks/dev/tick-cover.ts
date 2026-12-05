@@ -36,7 +36,15 @@ export function standBodies(packs: readonly PackJson[]): number {
 }
 
 /** One hurting mark of a tick: the scene's row, its phase, its places on the whole ground and in the view. */
-export interface MarkCover { id: number; phase: string; look: string; mark: string; whole: number; seen: Cover }
+export interface MarkCover {
+  id: number; phase: string; look: string; mark: string; whole: number; seen: Cover;
+  /** Whether the body the rules name as the mark's owner (Hazard.ownerId) is among the bodies listed. */
+  owner: boolean;
+  /** The same count with that body's own pictures left out: what the OTHER bodies cover. `seen` where it is not listed. */
+  others: Cover;
+  /** That body's own pictures as its painter laid them (none where it is not listed): where the maker is drawn. */
+  own: Picture[];
+}
 /** What a tick holds: its marks, the bodies listed, and how many of them no painter answered for. */
 export interface TickCover { marks: MarkCover[]; bodies: number; standIns: number }
 
@@ -54,13 +62,19 @@ export function tickCover(model: SceneModel, state: State, masks: Masks, step: n
   const marks: { id: number; phase: string; look: string; mark: string; parts: ReturnType<typeof bothRecorder>['parts'] }[] = [];
   let listed = 0;
   let standIns = 0;
+  // Which pictures and which round stand-ins each listed body laid, by the body's id (a dead body keeps its own).
+  const laid = new Map<number, { pictures: Set<Picture>; discs: Set<Disc> }>();
   for (const row of rows) {
     const item = row as unknown as WorldItem;
     if (row.kind === 'enemy') {
       listed++;
+      const from = bodies.pictures.length;
       const painter = lookFor('enemy', item.look, item.form);
+      const own = laid.get(item.id) ?? { pictures: new Set<Picture>(), discs: new Set<Disc>() };
       if (painter) painter(item, bodies.sink);
-      else { standIns++; discs.push({ x: item.x, y: item.y, r: item.size }); }
+      else { standIns++; const d = { x: item.x, y: item.y, r: item.size }; discs.push(d); own.discs.add(d); }
+      for (const p of bodies.pictures.slice(from)) own.pictures.add(p);
+      laid.set(item.id, own);
     } else if (row.kind === 'hazard') {
       const painter = lookFor('hazard', item.look, item.form);
       if (!painter) throw new Error(`No painter of the marks answers for the hazard "${item.look}", ${item.form}`);
@@ -73,10 +87,14 @@ export function tickCover(model: SceneModel, state: State, masks: Masks, step: n
   const none: Masks = () => null;
   return {
     bodies: listed, standIns,
-    marks: marks.map((m) => ({
-      id: m.id, phase: m.phase, look: m.look, mark: m.mark,
-      whole: coverOf(m.parts, [], [], none, step).places,
-      seen: coverOf(m.parts, pictures, discs, masks, step, view),
-    })),
+    marks: marks.map((m) => {
+      const seen = coverOf(m.parts, pictures, discs, masks, step, view);
+      const hazard = state.hazards.find((h) => h.id === m.id);
+      const own = hazard && hazard.owner === 'enemies' ? laid.get(hazard.ownerId) : undefined;
+      const others = own
+        ? coverOf(m.parts, pictures.filter((p) => !own.pictures.has(p)), discs.filter((d) => !own.discs.has(d)), masks, step, view)
+        : seen;
+      return { id: m.id, phase: m.phase, look: m.look, mark: m.mark, whole: coverOf(m.parts, [], [], none, step).places, seen, owner: own !== undefined, others, own: own ? [...own.pictures] : [] };
+    }),
   };
 }

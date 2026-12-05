@@ -50,11 +50,19 @@ export function onWideStilts(state: State, e: Enemy): boolean {
   return typeof stilts === 'object' && stilts !== null && !Array.isArray(stilts) && stilts['wide'] === true;
 }
 
-/** How a body stands against the rider's mount (BALANCE-feel.md l.249, l.250). */
+/**
+ * How a body stands against the rider's mount (BALANCE-feel.md l.249, l.250).
+ * A part (EnemyForm 'part': a boss's or an elite's) is no body to the mount, whatever its class word: the
+ * lead's ruling of Dec 4, 2026, 4:08 PM MT, his and not a pick ("standOf answers none for a part (form part),
+ * whatever its class word, as it already does for a boss's parts; no slowing and no slide by a part";
+ * ENEMIES-elites.md l.540, the Chime Caller's planted staff: "non-solid ... `Light` health class ... never
+ * blocks riding"). The word is its health's. A boss's part carries none (src/sim/boss/role.ts, addPart).
+ */
 export type Stand = 'small' | 'heavy' | 'solid' | 'none';
 export function standOf(state: State, e: Enemy): Stand {
   const form: string = e.form;
   const hpClass: string = e.hpClass;
+  if (form === 'part') return 'none';
   if (onWideStilts(state, e)) return 'none';
   if (form === 'giant' || form === 'boss' || hpClass === 'Boss' || hpClass === 'Lord') return 'solid';
   if (form === 'elite' || form === 'namedElite' || hpClass === 'Heavy' || hpClass === 'Elite') return 'heavy';
