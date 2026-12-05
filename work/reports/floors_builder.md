@@ -2,6 +2,18 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 2:53 PM MT, Dec 5: T49, THE FLOORS' HAND-IN: the whole run, alone, on c4ed69c2 (main c2535c66 in it): 1,374 files passed, 0 failed; the build 0.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE SHA THAT WAS MEASURED: c4ed69c25ad88f7b77af5475d2d2c7bb4d78f65a (agent/world-floors; holds main c2535c667522c30a533a7c697ab913909764f26d by the merge 918cb3b8). The hand-in's sha is this block's commit over it: the report alone moves after the run, no code.
+- WHAT T49 HOLDS OF THE FLOORS: the falling block's painter and `lanedAt` on the scene's words (8041524f); the block's lip of earth cut and the heaps' earth cast to the block's stone, by script (473fa349; the thirty-sixth sheet 083da439); the ring's wall by the cut foot (a9053b05; the thirty-eighth sheet 0cccf5cc); the ring's cast gone on main's contract (863bfc3a); the dev page and the drivers of the sheets (de95df19, c4ed69c2).
+- MEASURED, the whole run: `npm run art` first (1:30 to 1:34 PM MT, exit 0), then `nice -n 15 npm test`, ALONE (nothing beside it on my machine), 1:34 PM to 2:51 PM MT: plan-values equal, `tsc --noEmit` 0, vitest: 1,374 files passed of 1,374, 0 failed; 22,371 tests passed, 6 expected fail, 101 skipped, 15 todo (22,493); 4,601.65 s. Then `nice -n 15 npm run build`: exit 0, dist/ holds 3,720 files, 133,503,667 bytes; paths not relative 0; outside addresses that could be loaded 0. NOT RUN: the whole gate.
+- `public/assets/la1/` (la1-0.webp, pack.json) was changed by `npm run art` (my T49 frames of the block are not yet in main's pack: the trial's packer makes the pack) and RESTORED to the tree's own after the build (`git checkout -- public/assets/la1`); nothing of public/assets/ is committed by me. Free disk after: 5.5 GB.
+- A CAST THAT STAYS: `lanedAt` in `src/world/floors/raised.ts` (the contract's T49 word is not on main); it goes when the contract's T49 lands. No frame more for a pack in T49 (the five frames of the block keep their names and their count: no question to the sheets' builder owed); the pack's bytes: his figure of 1:26 PM MT in the block below.
+- TAKES: none in T49. The walls' takes 12 made, 12 kept as working pictures, 0 approved (model gpt_image_2_6_sunburst). PICKS: 8 (`src/world/floors/look.ts` l.369, l.408 to l.411; `assets-src/walls-la1/block.py` l.70, l.81 to l.86, l.93 and l.94).
+- NOT DONE: the thirty-seventh sheet (the block that falls, lies cracked and goes, laid by the game: waits on the lead's sha of the scene's hand-in; the driver is ready and the probe of 1:27 PM MT is in the block below, STATED); the ring's break at the boss's death shown in the game; the iPad and the sideways phone on sheets 36 and 38; the lead's look at sheet 38.
+
 ## 1:30 PM MT, Dec 5: T49 (5): the dev page and the driver made ready for the thirty-seventh sheet (the block that FALLS, laid by the game); a probe on the scene's present T49 branch, not a hand-in; then the whole run.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
