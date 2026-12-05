@@ -9,16 +9,21 @@
 // module, tick by tick. On every tick that holds a held body the scene's own list of that tick is made
 // (src/scenes/level/model.ts, SceneModel) and every held body of it is painted by its own painter (this folder's
 // installBodies, the frames' shapes as the pack's pack.json says them) into a sink that draws nothing and answers
-// `inMark` as the scene's sink does (src/scenes/level/in-mark.ts on the list being laid). A held body's LOOK is
-// what the painter laid: `cluster` where a cluster of the painted ice stands behind it, `plain` where none does
-// (its ice lies over a danger mark: ../ice.ts, iceOverMark). A TURN is a body held on two ticks running whose
-// look is not the same on both.
+// `markOver` and `inMark` as the scene's sink does (src/scenes/level/view.ts, its sink: in-mark.ts, markOver on the
+// danger marks of the list being laid, inMark on the list). A held body's LOOK is what the painter laid: `cluster`
+// where a cluster of the painted ice stands behind it, `plain` where none does (its ice lies over a danger mark:
+// ../ice.ts, iceOverMark, which asks the box where the sink has `markOver`). A TURN is a body held on two ticks
+// running whose look is not the same on both.
 //
 // It says, a ride: its ticks, the ticks with a held body, the most held on one tick, the turns, THE MOST TURNS IN
 // ONE TICK (the tick, how many were held on it, how many turned to plain and how many back, whether a mark was
-// first listed on that tick), and THE FALLBACK'S KNOWN FAULT (the lead, 3:33 PM MT: "where the fallback by inMark
+// first listed on that tick), and beside it THE FALLBACK, the same body on the same tick painted into a sink that
+// has `inMark` alone (the contract's sink of before; ../ice.ts asks 12 places a body): the body ticks on which the
+// two looks differ, each way, and THE FALLBACK'S KNOWN FAULT (the lead, 3:33 PM MT: "where the fallback by inMark
 // gives way near a drawn missile ... named in your hand-in with its count on a ride"): the body ticks whose ice is
-// plain by a drawn missile alone, no mark under it.
+// plain by the fallback for a drawn missile alone, no mark under it. By the box no missile counts (in-mark.ts,
+// markOver: the kind `hazard` alone), and the measure holds it: a held body's look by the box is asked a second
+// time with the missiles out of the list, and a difference stops the script.
 //
 // A ride of another data set is refused by the loop, by name, and is NOT played: it is listed as refused. With
 // --any-data the ride's INPUTS are played on this tree's data set all the same; that is no stored ride (its
@@ -44,7 +49,7 @@ const ts = await openTs();
 try {
   const sim = await ts.load('src/sim/index.ts');
   const { SceneModel } = await ts.load('src/scenes/level/model.ts');
-  const { inMark } = await ts.load('src/scenes/level/in-mark.ts');
+  const { inMark, markOver, hazardsOf } = await ts.load('src/scenes/level/in-mark.ts');
   const bodies = await ts.load('src/world/bodies/index.ts');
   const ice = await ts.load('src/world/bodies/ice.ts');
   const words = await ts.load('src/world/sheets/words.ts');
@@ -71,7 +76,7 @@ try {
   const pixelL = 1 / [...shapes.values()][0].pxPerL;
 
   const data = sim.buildData();
-  const record = { tree: null, dataSet: data.hash, packs, rides: [], refused: [], anyData };
+  const record = { tree: null, dataSet: data.hash, by: 'markOver (a box of the ground), as the scene\'s sink answers; the fallback (inMark alone, places) beside it', packs, rides: [], refused: [], anyData };
   const dirty = execFileSync('git', ['status', '--porcelain', '--', 'src', 'assets-src'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter((l) => l && !l.includes('turn-measures.json')).length;
   record.tree = `TREE: ${execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()}, ${dirty === 0 ? 'no uncommitted file of src/ or assets-src/' : `with ${dirty} uncommitted file(s) of src/ or assets-src/`}`;
 
@@ -91,7 +96,7 @@ try {
       /** id to its look on the tick before (`cluster` or `plain`), for the bodies held then. */
       let before = new Map();
       let hazardsBefore = new Set();
-      const row = { ride, stored, steps: file.steps, ticksWithHeld: 0, heldMost: 0, heldMostTick: -1, heldBodyTicks: 0, plainBodyTicks: 0, turns: 0, turnsToPlain: 0, turnsBack: 0, mostTurns: 0, mostTurnsAt: null, plainByMissileAloneBodyTicks: 0, heldNotPainted: 0, endsAsStored: null };
+      const row = { ride, stored, steps: file.steps, ticksWithHeld: 0, heldMost: 0, heldMostTick: -1, heldBodyTicks: 0, plainBodyTicks: 0, plainByPlacesBodyTicks: 0, plainByBoxNotByPlaces: 0, plainByPlacesNotByBox: 0, turns: 0, turnsToPlain: 0, turnsBack: 0, mostTurns: 0, mostTurnsAt: null, plainByMissileAloneBodyTicks: 0, heldNotPainted: 0, endsAsStored: null };
       for (let played = 0; played < file.steps; played++) {
         const report = run.step(inputs.get(played) ?? []);
         const state = run.state;
@@ -107,18 +112,26 @@ try {
           if (it.kind !== 'enemy' || (it.flags & words.FLAG.stunned) === 0 || it.deadAt !== undefined) continue;
           const painter = painterOf(it);
           if (!painter) { row.heldNotPainted++; continue; }
-          const lookWith = (marks) => {
+          /** The body's look: `box`, the sink has markOver and inMark as the scene's has; else inMark alone (the fallback). */
+          const lookWith = (marks, box) => {
             let cluster = false;
-            painter(it, { now: state.clock.tick, pixelL, pointL: pixelL, add: () => {}, picture: (frame) => { if (CLUSTERS.has(frame)) cluster = true; }, inMark: (x, y) => inMark(marks, x, y) });
+            const hazards = box ? hazardsOf(marks, []) : null;
+            painter(it, { now: state.clock.tick, pixelL, pointL: pixelL, add: () => {}, picture: (frame) => { if (CLUSTERS.has(frame)) cluster = true; }, inMark: (x, y) => inMark(marks, x, y),
+              ...(box ? { markOver: (x0, y0, x1, y1) => markOver(hazards, x0, y0, x1, y1) } : {}) });
             return cluster ? 'cluster' : 'plain';
           };
-          const look = lookWith(list);
+          const look = lookWith(list, true);
+          if (lookWith(marksOnly, true) !== look) throw new Error(`${ride}, tick ${state.clock.tick}, body ${it.id}: by the box a drawn missile changed a held body's look`);
+          const places = lookWith(list, false);
           heldHere++;
           row.heldBodyTicks++;
-          if (look === 'plain') {
-            row.plainBodyTicks++;
-            if (lookWith(marksOnly) === 'cluster') row.plainByMissileAloneBodyTicks++;
+          if (look === 'plain') row.plainBodyTicks++;
+          if (places === 'plain') {
+            row.plainByPlacesBodyTicks++;
+            if (lookWith(marksOnly, false) === 'cluster') row.plainByMissileAloneBodyTicks++;
           }
+          if (look === 'plain' && places === 'cluster') row.plainByBoxNotByPlaces++;
+          if (look === 'cluster' && places === 'plain') row.plainByPlacesNotByBox++;
           now.set(it.id, look);
         }
         if (heldHere > 0) row.ticksWithHeld++;
@@ -145,7 +158,7 @@ try {
       row.endsAsStored = stored && file.checkpoints.length > 0 && run.hash() === file.checkpoints[file.checkpoints.length - 1].hash;
       record.rides.push(row);
       const kind = stored ? 'MEASURED on the stored ride' : 'MEASURED on the ride\'s INPUTS on another data set (NOT the stored ride)';
-      console.log(`${kind} ${ride}: ${row.steps} steps${stored ? `, ends as stored: ${row.endsAsStored}` : ''}; ticks with a held body ${row.ticksWithHeld}; the most held on one tick ${row.heldMost}; held body ticks ${row.heldBodyTicks}, of them plain (over a mark) ${row.plainBodyTicks}, plain by a missile alone ${row.plainByMissileAloneBodyTicks}; turns ${row.turns} (to plain ${row.turnsToPlain}, back ${row.turnsBack}); THE MOST TURNS IN ONE TICK ${row.mostTurns}${row.mostTurnsAt ? ` (tick ${row.mostTurnsAt.tick}: ${row.mostTurnsAt.held} held, ${row.mostTurnsAt.toPlain} to plain, ${row.mostTurnsAt.back} back, marks first listed on it: ${row.mostTurnsAt.marksFirstListedOnThisTick})` : ''}; held bodies no painter of this folder paints: ${row.heldNotPainted}`);
+      console.log(`${kind} ${ride}: ${row.steps} steps${stored ? `, ends as stored: ${row.endsAsStored}` : ''}; ticks with a held body ${row.ticksWithHeld}; the most held on one tick ${row.heldMost}; held body ticks ${row.heldBodyTicks}, of them plain (a mark over its box) ${row.plainBodyTicks}; by the fallback (places) plain ${row.plainByPlacesBodyTicks}, of them by a missile alone ${row.plainByMissileAloneBodyTicks}; plain by the box and not by places ${row.plainByBoxNotByPlaces}, by places and not by the box ${row.plainByPlacesNotByBox}; turns ${row.turns} (to plain ${row.turnsToPlain}, back ${row.turnsBack}); THE MOST TURNS IN ONE TICK ${row.mostTurns}${row.mostTurnsAt ? ` (tick ${row.mostTurnsAt.tick}: ${row.mostTurnsAt.held} held, ${row.mostTurnsAt.toPlain} to plain, ${row.mostTurnsAt.back} back, marks first listed on it: ${row.mostTurnsAt.marksFirstListedOnThisTick})` : ''}; held bodies no painter of this folder paints: ${row.heldNotPainted}`);
     }
   }
   const most = record.rides.reduce((m, r) => (r.mostTurns > (m?.mostTurns ?? -1) ? r : m), null);
