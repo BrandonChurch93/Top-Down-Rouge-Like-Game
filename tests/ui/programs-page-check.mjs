@@ -1,4 +1,4 @@
-// node tests/ui/programs-page-check.mjs [--ride=<name>] [--window=<name>|all] [--side=<px>] [--steps=<n>] [--every=<n>] [--net=told|judged]
+// node tests/ui/programs-page-check.mjs [--ride=<name>|--file=<path>] [--window=<name>|all] [--side=<px>] [--steps=<n>] [--every=<n>] [--net=told|judged]
 // NO WAIT INSIDE A RIDE, the card's programs, BY DISCOVERY (the lead's order of Dec 5, 2026, 12:51 AM MT): on
 // the BUILT PAGE, with the browser's own card, a stored ride is ridden in the driven drive, one picture drawn
 // after every step of the rules, and every program the page asks the card to link is kept with the step it was
@@ -20,6 +20,9 @@
 // drawing"): a warning or an error of the page's console, before the ride, inside it or after it, is a fault
 // and is told with its text.
 //   --ride    a ride of the built page's replays/ by its name without the ending; without it the first of the folder, by name
+//   --file    a ride's file by its path from the tree's root (a judged ride of judged/, which the built page does not
+//             hold: the lead's yes of Dec 5, 2026, 2:24 AM MT, "the fusion by --file= on the judged upright ride");
+//             it is read here and given to the page as the file's object; it goes before --ride
 //   --window  a judged window of config/showcase.config.json, or `all`; without it the first of the list
 //   --side    the longer side, in pixels, of the small copy of the window the ride is drawn in (which programs
 //             are made, which picture files are sent and which files are asked do not hang on the size; the time
@@ -31,7 +34,7 @@
 // It is a command, not a test of `npm test`: that has neither a built page nor a browser. What needs no page
 // (the recorder, the judge, the naming) is tests/ui/programs-made.mjs, held by tests/ui/programs-made.test.ts.
 // Last line: `programs: PASS` or `programs: FAIL`; exit code 0 only on PASS.
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown } from './programs-made.mjs';
@@ -58,7 +61,10 @@ const tell = (text) => console.log(`programs: told  ${text}`);
 ensureBuilt();
 // The rides the built page itself holds.
 const rides = readdirSync(at('dist', REPLAYS)).filter((f) => f.endsWith(ENDING)).map((f) => f.slice(0, -ENDING.length)).sort();
-const RIDE = arg('ride', rides[0]);
+const PATH = arg('file', null);
+const RIDE = PATH ?? arg('ride', rides[0]);
+// The page takes a ride by its name under its own replays/, or as the file's object.
+const GIVEN = PATH === null ? RIDE : JSON.parse(readFileSync(at(PATH), 'utf8'));
 const site = await serveDist();
 const { browser, version } = await launch({});
 tell(`the built page of dist/, ${version ?? 'the machine\'s browser'}; the ride ${RIDE}; a picture every ${EVERY === 1 ? 'step' : `${EVERY} steps`}; the window's small copy ${SIDE} px the longer side`);
@@ -103,7 +109,7 @@ async function ride(name) {
       await window.showcase.renderGame();
       window[keep].look();
       return { steps: replay.steps, at: window.showcase.run().step, layout: window.showcase.layout() };
-    }, { ride: RIDE, keep: KEEP });
+    }, { ride: GIVEN, keep: KEEP });
     const want = STEPS === null ? info.steps : Math.min(STEPS, info.steps);
     let now = { step: info.at, ended: false, pictures: 1 };
     // The console's lines come to the command a turn after the page said them: one turn is waited before the word changes.
