@@ -2,6 +2,57 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## THE STATE AFTER ELITES 34, not a hand-in (Dec 5, 2026, 8:36 AM MT), branch agent/elites, head 06ecd86e63060a5ed8c304e0bf5ee6eafb62c20a
+
+FOR THE ROUND AFTER (T48). No whole run stands on any sha below. Base still main 5c604899 (T46): origin/main had not
+moved when this was written (read 8:35 AM MT), so the merge of the main T47 lands on is NOT DONE.
+
+ON agent/elites (after 36121b72 and the report's 5da759ce):
+- 91bf0a33 red (2 failed, 20 passed), 6db8edbc rule: the elite's Sand Ridge writes 'bracket' in Hazard.mark.kind (the
+  lead's ruling of 7:52 AM).
+- 310231db red (2 failed, 16 passed), f81cb451 rule: Harmonic Cadence's pulse lays each living link to that link's own
+  end (the owner's finding on `rallyUntil`). `bag.rallyUntil` is now read by no rule; PICK: kept, so the bag's shape
+  stands.
+- 2ba98f1a red (6 failed, 2 passed), 5885ae27 rule: THE RIDGE'S TELL'S END. packRidges, after the overlap's recheck,
+  asks RiderModule.wayOut with nothing laid and the ridge read as in its tell; null is the harmless crumble told
+  'cancelled' once; else raised and told 'begun' once. No cast: the contract names both calls.
+- 81f2f8b7 red (4 failed, 8 passed), 06ecd86e rule: THE LAY. seedRidge's last test asks the way out with the ridge on
+  the list for the call alone (no number of the state taken); null lays nothing, claims no place of the cap, rests no
+  site, tells nothing.
+- tests/sim/enemies/elites/ridge-way-out.test.ts (new, 12 cases, both cards): the rider's real wayOut and tellWayOut,
+  the scene of tests/sim/rider/way-out-barrier.test.ts (7); THE SAME ANSWER test needs no file of the enemies'
+  builder: the regulars' ridge (src/sim/enemies/ridges.ts) on its own bed and the elite's on the elite's bed give one
+  answer before the dead end and before its twin.
+- MEASURED on 06ecd86e, 8:25 to 8:28 AM MT: tsc 0; the quick list 144 files, 1 failed, 3,771 passed, 4 failed, 1
+  skipped. The four red are ridge-way-out.test.ts's dead end at the tell's end and at the lay, on both cards: the
+  reader of main 5c604899 answers that a knight nothing threatens is where he is (the barrier's reading is T47's).
+  STATED (a scratch probe, never committed): with src/sim/rider/way-out.ts of agent/rider-field-pen 1ee69b69 in its
+  place, 12 of 12 passed. They are to be measured again on the main T47 lands on; nothing of mine is tuned for them.
+
+ON agent/elites-zone (a side branch from f81cb451; it waits on the enemies' builder's cure of clearAt, hand.ts l.303):
+- c3638e09 red (5 failed, 25 passed in two files), 3095286b rule: the Solar Standard's zone lies on the ground as one
+  neutral hazard (effect 'none', word 'aura', the zone's circle) from the tick its tell's ring is off to the zone's last
+  tick; it ends with her. Condition (1): seedRidge's read of marks skips effect 'none' (ENEMIES-behaviours.md l.562);
+  a mark that slows still refuses the ridge. My own earlier case 'under a mark' changed with it (named in c3638e09).
+  bed.ts: runOut does not wait for the zone's circle; prove asks one neutral circle to the zone's end and nothing else.
+- MEASURED on 3095286b, 8:10 to 8:13 AM MT: tsc 0; the quick list 143 files, 3,767 passed, 1 skipped.
+
+THE STORED RIDES (condition (2), and the bracket's):
+- MEASURED 8:29 to 8:35 AM MT on a scratch join of 06ecd86e and 3095286b (local, never pushed): the three bot rides
+  recorded again on 36121b72's rules replay equal at every checkpoint and at the end (128 of 128, 117 of 117, 48 of 48).
+  So nothing after ELITES 34 moves a checkpoint of those three.
+- MEASURED 8:14 to 8:20 AM MT on 3095286b: the nine stored rides of main each fail at the same first checkpoint with
+  the same played hash as on 36121b72 (the list of the block below), and end with the recorded end hash.
+- STATED by reading: the six judged rides are LA1.1; no card of LA1 is touched after ELITES 34 (the ridge is LA4's, the
+  zone LA5's, the Cadence LA8's). UNKNOWN by a run: their checkpoints past the first that 36121b72 moves.
+
+(d) A CHIME CALLER IN A BOSS FIGHT: NO. It is a rule, not the levels' data: ENEMIES-elites.md l.19, every living elite
+withdraws when a boss's or lord's warning begins, and one that falls due in the fight arrives after waves resume
+(director/index.ts withdrawElites; this hand's `leave`). READ, not run in an LA8 ride.
+
+NOT DONE: the merge of T47's main; the patch words (they wait on the contract builder's handed sha); the join of the
+zone (it waits on the cure of clearAt); whole run 44 and the build.
+
 ## ELITES 34, the summons' circles print 'spot', the four other rings print 'aura', an aura's locked ring stands through its card's Strike (Dec 5, 2026, 7:52 AM MT), branch agent/elites, code rev 36121b72f936f51ceb2a068139657007e5bd176a
 
 FOR T48. Nothing of this rides T47: ELITES 33 for T47 is cd94dd0c455b12ee68e3ac052511bf068bd9bbbe on agent/elites-t47
