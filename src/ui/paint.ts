@@ -100,6 +100,20 @@ export interface Kit {
   ask?(address: string): void;
   /** Settles when every picture asked for so far has come or failed (a still taken after it shows them). */
   asked?(): Promise<void>;
+  /**
+   * THE LATE ASKS (the lead's ruling of Dec 4, 2026, 6:32 PM MT: "a number in your loader of the single
+   * pictures FETCHED between a ride's telling and its end, each still served as today (never a hole); the
+   * played check and any test that plays a ride read it as zero"): the address of every single picture a screen
+   * asked for (`ask`) while the word held was a ride's and the kit neither held it nor had it on its way, in
+   * their order, since the kit was made. Each is fetched and served as before. With a list wide enough it is
+   * empty; a ride told with no list counts every single picture it shows first.
+   * COUNTED: a fetch `ask` begins in a ride, each address once a telling (a picture that failed is not fetched
+   * again at every drawing, so it is counted once). NOT COUNTED: a picture of the register's rows; a picture of
+   * the ride's list, which comes with the telling; a picture asked for outside a ride (the menus, the time
+   * over a ride); a picture the kit holds that the library lays on the card again in the frame it is drawn
+   * (`CARD_FREED_AT_RIDE`: that is no fetch and the kit does not see it). Absent on a kit that loads nothing.
+   */
+  late?(): readonly string[];
 }
 
 /** The word of a ride: the time its list of single pictures is told with. */
@@ -347,12 +361,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
   // The pictures asked for (`Kit.ask`): each is on its way, has come, or failed and waits for the next `hold`.
   const wanted = new Map<string, Promise<void>>();
+  // THE LATE ASKS (`Kit.late`): what a screen asked for inside a ride that the kit neither held nor had on its way.
+  const late: string[] = [];
   const ask = (address: string): void => {
     if (io === null || wanted.has(address)) return;
+    if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
   };
   const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late };
 }
 
 /**
