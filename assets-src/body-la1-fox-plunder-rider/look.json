@@ -102,5 +102,34 @@
   "MY OWN FAULTS, by the kinds of kit/FAULTS.md. (1) Does not match the approved picture: four or five coins tumble behind the chest where the approved body has three; the gallop's take has no exact copy of the approved pose, so its size is set by its gathered key standing as tall as the approved body (an error of a few percent, not measured). (2) Flicker or pop, NOT YET JUDGED: these are stills; the gallop has not been played as a loop. By design only the boar's legs and trunk change through the gallop: the fox, the cloak and the chest hold still, which may read stiff. (3) One thing reads as another: the painted coins behind the chest travel with the body and could be read as gold a player may pick up. (4) Empty or unfinished: no shadow under him here, and no outline or flash pass yet. (5) Blurry: at 100 percent of the wide window the fox's face is a few pixels; he reads by cloak, tail and hoard, not by his face.",
   "HOW MADE: 5 takes with gpt_image_2_6_flare (transparent ground, one sheet a clip, passed in: his approved body on white and the whole approved sheet EN5); 2 kept (the gallop's fourth, the rest's first), 3 gallops thrown away (first: the boar's build changed from key to key; second: the hind push reared and hid the boar's head; third: the fox, the cloak and the chest came smaller against the boar than in the approved body). MEASURED by this script before it wrote: each kept take holds the figures named; no two figures are equal pixel for pixel; every laid figure read back from the drawn patch stands as tall as its factor says and where it was laid, within 1.5 px."
  ],
- "referenceLiftOf": "move-1"
+ "referenceLiftOf": "move-1",
+ "loop": {
+  "gait": "Run",
+  "burstGait": "Sprint",
+  "gaitPick": "PICK, the card's line `a boar at Run with Sprint bursts`, game-plan/boss-cards/LA1-borderland-keep.md l.158, and the regular's rate at that gait, as the giants' painter picks the Walk rate for a boss's walk",
+  "keys": [
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  "riderColumnShare": 0.42,
+  "ticks": 24,
+  "mate": {
+   "name": "Boar Raider",
+   "part": "assets-src/body-la1-boar-raider",
+   "className": "Fodder"
+  },
+  "says_keys": {
+   "move-1": "gathered",
+   "move-2": "hind push",
+   "move-3": "stretched",
+   "move-4": "fore landing"
+  },
+  "title": "THE FOX PLUNDER-RIDER: the gallop as a loop, tick by tick at the game's rate and size on land 1's floor beside a Boar Raider running, wide window and upright phone at 100 percent",
+  "what": "The Fox Plunder-Rider, the gallop as a loop tick by tick at the game's rate and size on land 1's floor beside a Boar Raider, wide and upright phone at 100 percent",
+  "filmWhat": "The Fox Plunder-Rider, the gallop as a loop, 3 s at the game's size and at 300 percent beside the Boar Raider, wide window",
+  "says": "JUDGED ON THE STRIPS AND THE KEYS; the film of 3 s is made and I cannot watch it. Motion that stutters or floats: (1) the body touches the floor's line once a turn, at the fore landing alone; the hind push, which should push off the ground, hangs over the line as it was painted (the measure below). I ran it with that hoof set down instead and did not keep it: the rider then dips 9.4 px for one key in four; (2) at the game's Run he covers less ground in a turn of the loop than his legs reach in the stretched key (the figures below), so the hooves will slip under him; (3) four keys at this rate stand six and five ticks by turns; on a body of this size it may read choppy. Flicker or pop: the four or five coins behind the chest change places from key to key (meant as bouncing, may read as flicker); a dark shaggy tuft shows behind the rump in the gathered key and the fore landing and not in the other two. Does not match the approved picture: more coins than its three. What holds, by my eye: the fox, the cloak and the chest stay on one column and one size through the loop while the legs go round; the hem, the tail and the heap are painted anew in each key, so they are never pixel-still, but their give is small. Empty or unfinished: no shadow, no edge, no squash or lean of the code; the Boar Raider beside him stands in place too.",
+  "plant": "take"
+ }
 }

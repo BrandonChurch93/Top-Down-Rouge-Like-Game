@@ -44,6 +44,13 @@ STATE (Dec 5, 2026, 4:12 AM MT): THE FIRST SHEET ONLY (the rest and the gallop, 
 - `the front half in the air` (t2) reared the boar and hid its head. HELD (t3, t4): the slope said in degrees, `it does not rear`, and the head `in clear sight at the front`.
 - NOT HELD in any take: `exactly two or three coins` (four or five came); figure 1 as an exact copy of the approved pose in the gallop's sheet (t4 gave a gathered key instead).
 
+## The gallop as a loop (FOX 2, Dec 5, 2026, 4:25 AM MT; the lead's order of 4:17 AM)
+
+- `loop-sheet.py` with `look.json`'s `loop`: 24 ticks of the rules a window, the Fox's four keys of `original/t4_move.png` by the code's own rule (`keyAt`) at the row Move's rate at Run (PICK, the card's l.158), beside the regular Boar Raider's cut keys at its roster's gait, on the game's own page of land 1 (wide and upright phone, 100 percent), the four keys at 300 percent with the rider's column and the floor's line, and a film of 3 s under `out/work/` (never committed). No take was made for it.
+- HOW A KEY IS SET DOWN (`loop.plant`): `take` is KEPT, every key over the take's one ground line, so the rider keeps his height (1.5 px of rise and fall at the wide window, MEASURED by the script) and the hind push's hoof hangs 9 px over the line. `own` (each planted key on its own lowest hoof) was RUN and NOT KEPT: the rider then drops 9.4 px for the hind push alone, one key in four.
+- The ground the loop covers, by the data's names, and every measure stand on the sheet and in `proof/loop-sheet-record.json`.
+- The lead's conditions of 4:17 AM, kept for every key from here: three coins at most, hanging in the air behind the chest inside his own picture, never on the floor's line; through the gallop the cloak's hem, the tail and the load do not stand pixel-still.
+
 ## The prompts, whole
 
 ### `original/t1_move.png`
