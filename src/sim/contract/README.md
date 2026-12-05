@@ -1030,3 +1030,11 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Who reads it: the scene, to keep an item at `pos` for the strike and the recovery. The record still leaves `state.departed` after its two ticks: the reader keeps the two ticks it read.
 - A state key, hashed where given: the enemies' rev that writes it moves the rides that hold such a death. Not written by anyone in this cut.
 - Held by `tests/sim/contract/departure-blast.test.ts` (4 tests). Red first: tsc 15 errors, all in that file; vitest 3 of 4 red.
+
+### `cutFoot`, a twelfth number of `WorldSink.picture` (Dec 5, 2026, 10:00 AM MT; the lead's ruling of 9:15 AM MT, `src/contracts/world.ts` lent by name at 9:54 AM MT; the floors' builder's words of 9:59 AM MT, written as sent)
+
+- `picture(frame, x, y, sx, sy, rot, tint, alpha, ax?, ay?, add?, cutFoot?: number)`: the share of the whole frame's height that is not drawn, taken from the frame's own foot, before the mirror and the turn; what is left lies exactly where it lies in the whole frame. 0 or absent: whole. 1 or more: nothing.
+- Who says it: a painter (the floors' first: a stake of the ring's wall rising out of the ground). Who reads it: the sink of the draw, the scene's (`src/scenes/level/view.ts`), which holds it into 0 to 1. A sink that measures, counts or hands a call on may leave it unread: the frame whole, more seen and never less.
+- Not on `add`, `shapeOf` or `wash`; no field of `WorldItem`; no state. NOT BUILT in this cut: no sink reads it and no painter says it; the scene's sink and the floors' painter each in its own rev.
+- Held by `tests/sim/contract/world-cut-foot.test.ts` (3 tests; the form alone). Red first: tsc 16 lines of error, all in that file.
+- `shapeOf` keeps `picture`'s first eleven and not this one (a flash is laid whole): its sentence says so, and the clause of `tests/sim/contract/world-shape-of.test.ts` that held the two lists equal now holds `shapeOf`'s equal to `picture`'s without its last (it was red at tsc with the word, l.69, and is my own test of my own sentence).

@@ -588,15 +588,29 @@ export interface WorldSink {
    * it); absent, the texture's own (`Texture.defaultAnchor`), and the middle where it has none.
    * `add`: true lays it added to what lies under it (a white flash, where a tint can only darken); absent
    * or false, laid over. A frame the register does not hold is not drawn.
+   * `cutFoot` (the lead's ruling of Dec 5, 2026, 9:15 AM MT, lent by name at 9:54 AM MT; the floors'
+   * builder's words of 9:59 AM MT, written as sent): the share of the whole frame's height that is NOT
+   * drawn, taken from the frame's own lower edge (its foot, in the frame's own space: before the mirror and
+   * before the turn, so a negative `sy` or a `rot` changes nothing of which rows go). What is left is drawn
+   * exactly where it lies when the frame is drawn whole: the anchor, `sx`, `sy`, the mirror, the turn, the
+   * tint and the alpha are the whole frame's; nothing is moved, scaled or stretched to fill the cut, and the
+   * cut's edge is a straight line across the frame. 0 or absent: the frame whole, as before this word. 1 or
+   * more: nothing is drawn. A painter says it; it reads no state by it.
+   * The sink holds it into 0 to 1. The sink of the draw reads it (the scene's, src/scenes/level/view.ts). A
+   * sink that measures or counts, or that hands a painter's call on, may leave it unread, and then the frame
+   * is drawn or counted WHOLE, as before: more is seen, never less, and a painter never takes that for a
+   * fault (a measuring sink's box may be larger than the paint, never smaller). To undo: the twelfth number
+   * off; every call that does not say it is as it was.
    */
-  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
+  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean, cutFoot?: number): void;
   /**
    * A frame's SHAPE in one colour, made at the draw (the scene's builder's ask of Dec 4, 2026, 6:50 PM MT,
    * built on its own sink for the flash of a struck body, the lead's order of 1:21 PM MT; the lead's ruling
    * of 6:52 PM MT: the scene's own name and form): the frame's own alpha in the colour `colour` (0xRRGGBB,
    * as `add` and `wash` name it) at the strength `alpha`, laid where and as `picture` lays the frame: the
    * same frame by its name in the register, the same place, size, mirror, turn and anchor, and `add` as
-   * there. The numbers are `picture`'s own in `picture`'s order; where `picture` takes a tint, this takes
+   * there. The numbers are `picture`'s own in `picture`'s order (its first eleven: `cutFoot` is not
+   * among them, a flash is laid whole); where `picture` takes a tint, this takes
    * the one colour every painted px of the frame is laid in, each at its own alpha times `alpha`. Nothing
    * of the frame's own colours is seen. No picture is made of it and none is kept. A frame the register
    * does not hold is not drawn.
