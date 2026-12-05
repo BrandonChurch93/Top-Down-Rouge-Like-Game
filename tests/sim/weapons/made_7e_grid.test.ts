@@ -31,6 +31,10 @@
 // the body put nearer to the standing rider; then the rider riding straight at the place the body was put, or
 // straight away from it, by one steering input), each with its own twin; and a weapon is taken up before a
 // stretch begins where the body leaves its reach inside it. A cell names the bed it was found on.
+// THE LATER RIDES (rev c, Dec 5, 2026): a body that casts from its range (the Summoner) or flies to a place of
+// its own (the Crow flock) is met by a rider who sets out when the arrival's grace ends (arrival_grace_s, the
+// step the stretches are read from) and not on the first step, and then by one who sets out two, three and
+// four graces in: the last beds tried.
 // A PUSH ON ITS OWN POINT: a body that stands on the very point its push comes from is pushed no way (a PICK,
 // ruled as built: see the clause). Where a weapon's push finds the body there on every bed that reaches the
 // stretch, that is the cell, and it reads that none is laid; a bed on which a push is laid is taken first.
@@ -77,9 +81,10 @@ const A_TICK = 1;
  * A BED OF A RIDE, the test's own and no number of the game: the share of the view's width the body is put
  * before the rider (`near`: 4 is a quarter), and what the rider does (`way`): he stands, he rides straight at
  * the place the body was put from the first step on, or he rides straight away from it (one steering input at
- * full tilt, as the page logs it).
+ * full tilt, as the page logs it), on the first step or `late` arrival graces after it (arrival_grace_s: one
+ * grace in is the step from which a twin's stretches are read).
  */
-interface Bed { near: number; way: number }
+interface Bed { near: number; way: number; late?: number }
 const STANDS = 0;
 const AT_IT = 1;
 const AWAY = -1;
@@ -90,11 +95,20 @@ const HOME: Bed = { near: QUARTER, way: STANDS };
  * knight does not reach a body that keeps its range, nor one that flies off), the same behaviour is ridden
  * again, each bed with a twin of its own, and the stretch of the same state there is tried, in this order: the
  * body put an eighth, a sixteenth and a thirty-second of the view before the standing rider; then the rider
- * riding at it, then away from it, from each of the four places. A cell names the bed it was found on.
+ * riding at it, then away from it, from each of the four places; then the same rides begun when the arrival's
+ * grace ends; last, from the grid's own place, the rides begun two, three and four graces in. A cell names the
+ * bed it was found on.
  */
+/** How many arrival graces in a later ride sets out, after the one that sets out at the grace's end: the test's own. */
+const LATER: number[] = [TWICE, TWICE + A_TICK, TWICE * TWICE];
 const NEARS: number[] = [QUARTER, QUARTER * TWICE, QUARTER * TWICE * TWICE, QUARTER * TWICE * TWICE * TWICE];
-const BEDS: Bed[] = [HOME, ...NEARS.slice(A_TICK).map((near) => ({ near, way: STANDS })), ...[AT_IT, AWAY].flatMap((way) => NEARS.map((near) => ({ near, way })))];
-const bedName = (b: Bed): string => `${b.near === QUARTER ? '' : `the body put 1/${b.near} of the view before the rider`}${b.near !== QUARTER && b.way !== STANDS ? ', ' : ''}${b.way === AT_IT ? 'the rider riding at it' : b.way === AWAY ? 'the rider riding away from it' : ''}`;
+const BEDS: Bed[] = [
+  HOME, ...NEARS.slice(A_TICK).map((near) => ({ near, way: STANDS })),
+  ...[AT_IT, AWAY].flatMap((way) => NEARS.map((near) => ({ near, way }))),
+  ...[AT_IT, AWAY].flatMap((way) => NEARS.map((near): Bed => ({ near, way, late: A_TICK }))),
+  ...LATER.flatMap((late) => [AT_IT, AWAY].map((way): Bed => ({ near: QUARTER, way, late }))),
+];
+const bedName = (b: Bed): string => `${b.near === QUARTER ? '' : `the body put 1/${b.near} of the view before the rider`}${b.near !== QUARTER && b.way !== STANDS ? ', ' : ''}${b.way === AT_IT ? 'the rider riding at it' : b.way === AWAY ? 'the rider riding away from it' : ''}${b.late === undefined ? '' : b.late === A_TICK ? ' from the grace\'s end' : ` from ${b.late} graces in`}`;
 
 /** The behaviour whose warning and band are its flock's, not a body's (the Crow Sweep): a name of the data. */
 const FLOCK = 'Swarmer (event)';
@@ -219,6 +233,8 @@ function ride(b: Behaviour, lay: Lay | null, at: number, end: number | null, ste
   };
   const flies = bodyDef(m.sim.data, b.body, 'regular').flies;
   const most = steps ?? ctx.ticks(RIDE_S);
+  /** The step on which a rider who rides sets out. */
+  const sets = (bed.late ?? NONE) * out.graceN;
   let was: Vec = { x: e.pos.x, y: e.pos.y };
   let over = false;
   try {
@@ -231,7 +247,7 @@ function ride(b: Behaviour, lay: Lay | null, at: number, end: number | null, ste
         waved: ((m.slot?.own['waveIds'] ?? []) as number[]).includes(e.id),
         burned: ((m.slot?.own['rings'] ?? []) as unknown as { fire: boolean; hit: number[] }[]).some((r) => r.fire && r.hit.includes(e.id)),
       };
-      const events = step(m, i === NONE ? steer : []);
+      const events = step(m, i === sets ? steer : []);
       const act = e.act?.state ?? 'move';
       const moved = e.pos.x !== was.x || e.pos.y !== was.y;
       const states: StateName[] = [];
@@ -466,7 +482,7 @@ for (const land of LANDS) {
 const OTHER_STRETCHES = new Map<string, Stretch[]>();
 function onBed(s: Stretch, bed: Bed): Stretch | undefined {
   if (bed === HOME) return s;
-  const key = `${s.b.role}|${bed.near}|${bed.way}`;
+  const key = `${s.b.role}|${bed.near}|${bed.way}|${bed.late ?? NONE}`;
   let all = OTHER_STRETCHES.get(key);
   if (all === undefined) {
     all = stretchesOf(s.b, bed);
@@ -769,6 +785,11 @@ function faults(cell: Cell): string[] {
         out.push(`after the thaw its clocks are not where they stopped: ${k} steps on its act is '${a.act}', the twin's '${b.act}'`);
         break;
       }
+      // WHERE THE RIDER RIDES (a bed's way), he has ridden on while the body stood frozen: a walk it takes up
+      // after the thaw is by a rider who is elsewhere than the twin's was. There the reading ends where both
+      // walk and their places part: its clocks until then are the twin's, and it stood where it was frozen. The
+      // test's own limit, on the riding beds alone: before a rider who stands the walk is read to the ride's end.
+      if (s.bed.way !== STANDS && a.act === 'move' && b.act === 'move' && !same(a.pos, b.pos)) break;
       if (!same(a.pos, b.pos)) {
         out.push(`after the thaw it does not resume from the same point: ${k} steps on it is ${far(a.pos, b.pos).toFixed(4)} L off the twin`);
         break;
