@@ -29,10 +29,8 @@
 //    rivet lies under the word, read by the boxes (the word's box meets no corner square of the frame). Where
 //    one did not, the head would stand as composed.
 // 5. THE WORDS are the words' table's: the head and the notice by the data's keys (DV45, laid here by the
-//    lead's order of 7:34 PM MT), `TRY AGAIN` by the table's own. No word of the view is typed here but the
-//    two of pick 6.
-// 6. BACK SAYS WHERE IT LEADS (the lead's ruling of 7:34 PM MT; its yes of 7:40 PM MT to the working words):
-//    `BACK_LEADS` below.
+//    lead's order of 7:34 PM MT), `TRY AGAIN` by the table's own. No word of the view is typed here.
+// 6. BACK SAYS WHERE IT LEADS (the lead's ruling of 7:34 PM MT), by the data's keys (DV46): `BACK_LEADS` below.
 import type { LayoutElement, LayoutFile } from './layouts';
 import { frameOf, padOf } from './binders/codex_bestiary';
 import { needOf, over, wordWidth } from './own-words';
@@ -55,14 +53,12 @@ export const PLATE_WORDS = {
   back: 'menu.common.back',
 } as const;
 /**
- * What the way back says, by the screen the press came from: where it leads.
- * PICK (the lead's ruling of Dec 4, 2026, 7:34 PM MT, "BACK says where it leads"; no line of the plan and no key
- * of the words' table gives these words; the lead's yes of 7:40 PM MT: "working words BACK TO TITLE and BACK
- * TO LOADOUT, literals marked PICK until the data's builder lays the keys"). The two doors of today (the
- * Title's RIDE, the Loadout's RIDE OUT). From any other screen the button says the table's own BACK.
- * Easiest to undo: this table.
+ * What the way back says, by the screen the press came from: where it leads (the lead's ruling of Dec 4, 2026,
+ * 7:34 PM MT, "BACK says where it leads"), each by its key of the words' table (the data's DV46). The two doors
+ * of today (the Title's RIDE, the Loadout's RIDE OUT). From any other screen the button says the table's own
+ * BACK.
  */
-export const BACK_LEADS: Readonly<Record<string, string>> = { title: 'BACK TO TITLE', loadout: 'BACK TO LOADOUT' };
+export const BACK_LEADS: Readonly<Record<string, string>> = { title: 'menu.land.refused_back_title', loadout: 'menu.land.refused_back_loadout' };
 
 const X = 0, Y = 1, W = 2, H = 3;
 const HALF = 2;
@@ -187,9 +183,7 @@ export function plateElements(form: LayoutFile, from?: string): LayoutElement[] 
   ruleUnderHead(panel.children!.slice(panel.children!.indexOf(head) + 1).find((el) => el.children !== undefined), head, form);
   keyed(again, PLATE_WORDS.again);
   again.control = TRY_AGAIN;
-  const leads = from === undefined ? undefined : BACK_LEADS[from];
-  if (leads === undefined) keyed(back, PLATE_WORDS.back);
-  else says(back, leads);
+  keyed(back, (from === undefined ? undefined : BACK_LEADS[from]) ?? PLATE_WORDS.back);
   back.control = BACK;
   // The rows of the buttons not laid: the panel is shorter by them,
   const last = rest.at(-1);
