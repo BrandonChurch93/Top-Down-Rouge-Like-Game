@@ -22,9 +22,14 @@
 // rectangle, the ground a shot's disk sweeps). For the window's sides and the strip a box says the same as the
 // shape (both are straight and lie along the axes); for a part of the HUD a box may say hidden where the
 // shape's own corner is clear: `part` is never less than the truth.
-// A START is the marks one body lays for one card on one tick; `first` is a start on the tick its body's act
-// began (Enemy.act.since), the tick the card's own gate is asked; a start that is not `first` is a mark laid
-// later in a card under way. A start is hidden when a mark of it is.
+// A START is the marks one body lays for one card on one tick; `first` is a start on the tick a TELL of its
+// body's act began (Enemy.act: state 'tell', since this tick, the card the marks bear), the tick the card's own
+// gate is asked, of its first act or a later one; a start that is not `first` is a tell begun while the body
+// strikes or recovers (a pool as the strike ends, a split, splinters) or after it fell (`how` says the act's
+// state on that tick, 'none' with no body or no act). A start is hidden when a mark of it is.
+// MENDED Dec 4, 2026: `first` read the act's first tick whatever its state, so a pool or a splinter laid on the
+// tick the body's recovery began was counted `first`; the counts of all starts and of all hidden were never
+// touched by it.
 // Nothing is written but the --out file. No number of the game is typed.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { at } from '../../../../../tools/lib.mjs';
@@ -147,22 +152,36 @@ try {
       const parts = contract.hudOverGround(state);
       for (const h of fresh) {
         seen.add(h.id);
-        const boxes = [boxOf(contract.wholeOf(h.shape)), ...(h.mark?.shape ? [boxOf(contract.wholeOf(h.mark.shape))] : [])];
-        const b = { x0: Math.min(...boxes.map((x) => x.x0)) - outset, y0: Math.min(...boxes.map((x) => x.y0)) - outset, x1: Math.max(...boxes.map((x) => x.x1)) + outset, y1: Math.max(...boxes.map((x) => x.y1)) + outset };
-        const hidden = {
-          out: b.x0 < left || b.x1 > left + v.w || b.y0 < top || b.y1 > top + v.h,
-          strip: strip > 0 && b.y0 < top + strip,
-          part: parts.some((p) => b.x1 > p.x && b.x0 < p.x + p.w && b.y1 > p.y && b.y0 < p.y + p.h),
+        const hiddenOf = (box) => {
+          const b = { x0: box.x0 - outset, y0: box.y0 - outset, x1: box.x1 + outset, y1: box.y1 + outset };
+          return {
+            out: b.x0 < left || b.x1 > left + v.w || b.y0 < top || b.y1 > top + v.h,
+            strip: strip > 0 && b.y0 < top + strip,
+            part: parts.some((p) => b.x1 > p.x && b.x0 < p.x + p.w && b.y1 > p.y && b.y0 < p.y + p.h),
+          };
         };
+        // The shape the hazard is told with, and the footprint it prints where it has one: each alone, so
+        // that a mark hidden by its printed footprint alone is told from one hidden by its shape.
+        const byShape = hiddenOf(boxOf(contract.wholeOf(h.shape)));
+        const byPrint = h.mark?.shape ? hiddenOf(boxOf(contract.wholeOf(h.mark.shape))) : { out: false, strip: false, part: false };
+        const hidden = { out: byShape.out || byPrint.out, strip: byShape.strip || byPrint.strip, part: byShape.part || byPrint.part };
         const by = state.enemies.find((e) => e.id === h.ownerId);
         const key = `${h.ownerId}|${h.card}|${state.clock.tick}`;
         let s = mine.find((x) => x.key === key);
         if (!s) {
-          s = { key, file, window: name, level: replay.start.level, card: h.card, tick: state.clock.tick, first: by?.act?.since === state.clock.tick && by?.act?.card === h.card, marks: 0, zoom: v.zoom, any: false, out: false, strip: false, part: false };
+          s = { key, file, window: name, level: replay.start.level, card: h.card, tick: state.clock.tick, first: by?.act?.state === 'tell' && by.act.since === state.clock.tick && by.act.card === h.card, how: by?.act?.state ?? 'none', marks: 0, zoom: v.zoom, any: false, out: false, strip: false, part: false };
           mine.push(s);
         }
         s.marks++;
         for (const k of ['out', 'strip', 'part']) if (hidden[k]) s[k] = true;
+        // A hidden mark by itself: its form, its shape's kind, how it moves, and what hid it.
+        if (hidden.out || hidden.strip || hidden.part) {
+          (s.hid ??= []).push({
+            id: h.id, form: h.own?.form ?? null, kind: h.shape.kind, moves: h.own?.m?.k ?? null, liveIn: h.liveAt - state.clock.tick,
+            shape: byShape.out || byShape.strip || byShape.part, print: byPrint.out || byPrint.strip || byPrint.part,
+            body: by ? { st: by.ai?.st ?? null, under: (by.pos.y - by.radius) < top + strip, outside: by.pos.x < left || by.pos.x > left + v.w || by.pos.y < top || by.pos.y > top + v.h } : null,
+          });
+        }
         s.any = s.out || s.strip || s.part;
       }
     }
