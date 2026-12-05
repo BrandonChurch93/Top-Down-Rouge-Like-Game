@@ -30,6 +30,7 @@ import { castOver, stripesOffered } from './patch-cast';
 import { trailOver, trailsHanded } from './trail-hand';
 import { entriesHanded, entryOver } from './entry-hand';
 import { gustOver, gustsHanded } from './gust-hand';
+import { gustSettleReachL } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -130,9 +131,13 @@ const packDev = {
   /** How many gusts the page handed the painter since it began (dev/gust-hand.ts). */
   gustsHanded,
   /** The Rallying Roar's times by the data's names, for the clip of its gust: the rules' ticks in a second, and how many its tell and its strike last (dev/gust-lay.ts lays them so). */
-  roarTicks(): { hz: number; tell: number; strike: number } {
+  roarTicks(): { hz: number; tell: number; strike: number; settle: number } {
     const hz = settingNumber('sim_step_hz');
-    return { hz, tell: Math.max(1, Math.round(kitCardNumber('W2', 'Tell', 'time_s') * hz)), strike: Math.max(1, Math.round(kitCardDurationS('W2', 'Strike') * hz)) };
+    const strike = Math.max(1, Math.round(kitCardDurationS('W2', 'Strike') * hz));
+    // The settle (PICK 58): how many ticks the front, carried on by its own last step, takes from the card's reach to gustSettleReachL().
+    const to = kitCardNumber('W2', 'Tell', 'to_L');
+    const settle = Math.ceil(((gustSettleReachL() ?? to) - to) / ((to - kitCardNumber('W2', 'Tell', 'from_L')) / strike) - 1e-9);
+    return { hz, tell: Math.max(1, Math.round(kitCardNumber('W2', 'Tell', 'time_s') * hz)), strike, settle };
   },
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,

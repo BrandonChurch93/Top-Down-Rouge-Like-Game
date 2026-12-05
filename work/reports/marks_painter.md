@@ -3,6 +3,40 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE SETTLE'S SHEET: the strike's last tick and the eleven after it; a sheet and not a hand-in (Dec 5, 2026, 11:51 AM MT)
+
+The lead, 11:29 AM MT: "One thing in the childs sheet: the last strike tick and the eleven after it, a picture
+every two ticks, at 100 percent in the wide window and the upright phone."
+
+- THE SHEETS (assets-src/marks/proof/, main 1fe21cdc in their names): `Dusk Knight - Marks Roar gust settle
+  sheet wide on main 1fe21cdc - 2454x1716.png` (1,338,596 B) and `... upright phone ... - 2689x2014.png`
+  (1,702,225 B); the tool's lines in `settle-sheet-read.txt`. Cells 1 to 5 the ring at a third; 6 to 11 one
+  cut at 100% (cell 7: two ticks after WITHOUT the child); 12 to 16 one spot at 300%.
+- THE TOOLS (dev/, no file of the game reads them): `gust-lay.ts` `past` (so many ticks after the strike's
+  last the front is carried on by its own last step: the scene's piece by hand) and `carry` (a share of that
+  step, a sheet's question); `gust-still.mjs --settle` (the stills) and `--settle --clip [--carry <share>]`;
+  `settle-sheet.py` (refuses a sheet where two stills are one; a still that is one with its floor is not
+  shown); `settle-faults.txt`.
+- MEASURED: the stills set side by side differ, each from each (differ.py, 15 pairs a window). tsc exit 0
+  (11:43 AM MT, alone); the quick list 47 files, 1,371 passed (11:49 AM MT, alone). NOT RUN: the whole npm
+  test, the build.
+- STATED (the tool's figures, read from the drawn stills; wide, the phone alike): the litter's pixels 0, 2,
+  4, 6, 8, 10, 11 ticks after: 12,064, 5,802, 4,119, 2,701, 736, 0, 0 (100, 48, 34, 22, 6, 0, 0 in 100); from
+  its floor 42 levels of 255 on the mean (149 at the most), then 17 (47), 14 (36), 11 (24), 7 (13); nothing
+  farther out than at the strike's last tick (-3.4 px). The stills ten and eleven ticks after are one with
+  their floor, pixel for pixel: in the drawn picture the dust is gone a tick sooner than my probe's parts.
+- WHAT A FRESH EYE WOULD FAULT (settle-faults.txt, S1 to S6): S1 THE ONE THAT COUNTS: the band's own bright
+  dashes are still gone two ticks after the strike's last (cut at the reach, as ruled): the pop is eased,
+  not gone. S2 what is left is faint (17 levels). S3 it is brief (a sixth of a second). S4 a drop and a
+  tail. S5 an after-image more than dust. S6 nothing settles where the front met the ring wall.
+- THE CLIPS (mailed, not committed): the settle at the front's own step (50 pictures: 21 of the strike, 14
+  after, 15 of the floor; 31 unlike: the dust is drawn for 9 ticks) and at a third of it (79 pictures; 49
+  unlike: drawn for 27 ticks), wide 1920x1080 and upright phone 1180x2556.
+- QUESTIONS TO THE LEAD, each with my pick: (1) the carried front's step: a third of its last step (a named
+  share of mine the scene reads), so the dust rests about 0.45 s; no paint changes. (2) S1: the band's own
+  dashes rest where they stood at the strike's last tick and thin as the carried front leaves them (never
+  stronger than they were, none beyond the reach), red first, a child of its own. Neither is built.
+
 ## THE GUST'S DUST SETTLES AFTER THE STRIKE (PICK 58): red first; ONE child that can be left out; nothing wired (Dec 5, 2026, 11:37 AM MT)
 
 THE FAULT (G3 of the third sheet, H4 of the second): at the strike's last tick about 41 in 100 of the drawn

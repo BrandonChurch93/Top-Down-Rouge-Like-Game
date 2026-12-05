@@ -156,9 +156,12 @@ export interface Asked {
    * front at the `share` of its way; `pack` other than 'none': bodies of the pack in the gust's way, the
    * guards; `nobody`: no stand-in; `near`: the window on the rider). `gust`, read by the page and not the
    * state (dev/gust-hand.ts): the gust is handed to the painter; left out: the picture as the game draws
-   * the Roar today.
+   * the Roar today. `past`: so many ticks after the strike's last, the front carried on (the settle by hand,
+   * PICK 58: dev/gust-lay.ts).
    */
   gust?: boolean;
+  past?: number;
+  carry?: number;
 }
 
 /**
@@ -331,7 +334,7 @@ export function packState(asked: Asked, aspect: number): PackState {
     const r = settingNumber('boss_arena_radius_L');
     const rider = { x: ROAR.rider.x * r, y: ROAR.rider.y * r };
     const stand = { x: ROAR.stand.x * r, y: ROAR.stand.y * r };
-    const laid = layRoar(state, { middle: { x: 0, y: 0 }, stand, rider, tick, live: asked.marks === 'live', share: asked.share ?? 0, body: asked.nobody !== true });
+    const laid = layRoar(state, { middle: { x: 0, y: 0 }, stand, rider, tick, live: asked.marks === 'live', share: asked.share ?? 0, body: asked.nobody !== true, past: asked.past, carry: asked.carry });
     const guards: { x: number; y: number }[] = [];
     if (asked.pack !== 'none') {
       // The guards (bodies of the pack, laid by hand: the land's own guards are the roles'), inside the ring.

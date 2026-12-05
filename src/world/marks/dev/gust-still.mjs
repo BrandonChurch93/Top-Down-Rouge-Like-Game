@@ -54,6 +54,22 @@ SHOTS.push(['bare-today-55', { marks: 'live', pack: 'none', share: 0.55 }]);
 SHOTS.push(['near-75', { marks: 'live', pack: 'free', share: 0.75, gust: true, near: true }]);
 SHOTS.push(['near-today-75', { marks: 'live', pack: 'free', share: 0.75, near: true }]);
 
+// THE SETTLE (`--settle`; PICK 58; the lead's word of Dec 5, 2026, 11:29 AM MT: "the last strike tick and the
+// eleven after it, a picture every two ticks"): those shots alone: `settle-NN`, the Roar NN ticks after its
+// strike's last with its front carried on by hand (dev/gust-lay.ts, `past`: the scene's piece is not built),
+// and `floor-NN`, the same tick with nothing handed (the game without the child: the item is listed no more).
+if (a.settle) {
+  SHOTS.length = 0;
+  const AFTER = 11;
+  const ticks = [];
+  for (let n = 0; n < AFTER; n += 2) ticks.push(n);
+  ticks.push(AFTER);
+  for (const n of ticks) {
+    const nn = String(n).padStart(2, '0');
+    SHOTS.push([`settle-${nn}`, { marks: 'live', pack: 'free', share: 1, past: n, gust: true }]);
+    SHOTS.push([`floor-${nn}`, { marks: 'live', pack: 'free', share: 1, past: n }]);
+  }
+}
 // `--toward <share>`: the land's one dust served at another lift toward white, for a sheet alone (dev/toward.mjs).
 // `--only <shot,shot>`: those shots alone.
 const lift = toward(a.toward);
@@ -97,8 +113,36 @@ try {
     if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
     for (const land of lands) {
       if (a.clip) {
-        const { hz, tell, strike } = await page.evaluate(() => window.packDev.roarTicks());
+        const { hz, tell, strike, settle } = await page.evaluate(() => window.packDev.roarTicks());
         const lead = Math.round(hz / 2);
+        if (a.settle) {
+          // THE SETTLE'S CLIP: the strike's last third, then the front carried on by hand a tick at a time
+          // (`--carry <share>`: by that share of its own last step, a sheet's question; else the whole step)
+          // until it is past the settle's reach; `--without`: nothing handed after the strike's last tick
+          // (the game without the child); then a quarter second of the floor.
+          const carry = Number(a.carry) > 0 ? Number(a.carry) : 1;
+          const after = Math.ceil(settle / carry);
+          const still = Math.round(hz / 4);
+          const from = strike - Math.round(strike / 3);
+          const frames = [];
+          for (let k = from; k <= strike; k++) frames.push({ marks: 'live', pack: 'free', share: k / strike, gust: true });
+          for (let n = 1; n <= after + still; n++) frames.push(a.without || n > after ? { marks: 'live', pack: 'free', share: 1, past: n } : { marks: 'live', pack: 'free', share: 1, past: n, carry, gust: true });
+          const file = `${OUT}/settle-clip-${land}-${name}${a.without ? '-without' : carry === 1 ? '' : `-carry-${String(a.carry).replace(/[^0-9]/g, '')}`}.mp4`;
+          const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(hz), '-c:v', 'png', '-i', '-', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0:color=black', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', at(file)], { stdio: ['pipe', 'inherit', 'inherit'] });
+          const done = new Promise((yes, no) => { ff.on('close', (code) => (code === 0 ? yes() : no(new Error(`ffmpeg ended with ${code}`)))); ff.on('error', no); });
+          const shas = new Set();
+          for (const ask of frames) {
+            await page.evaluate((q) => window.packDev.load(q), { land, lay: 'gust', ...ask });
+            const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
+            shas.add(createHash('sha256').update(bytes).digest('hex'));
+            if (!ff.stdin.write(bytes)) await new Promise((yes) => ff.stdin.once('drain', yes));
+          }
+          ff.stdin.end();
+          await done;
+          facts.push({ file, land, window: name, width, height, clip: true, settle: true, hz, strikeTicks: strike, from, settleTicks: settle, carry, without: Boolean(a.without), after, still, frames: frames.length, unlike: shas.size });
+          console.log(`gust settle clip: ${file} ${width}x${height}, ${frames.length} pictures at ${hz} a second (${strike - from + 1} of the strike, ${after} after it${a.without ? ' with nothing handed' : ` with the front carried on by ${carry} of its last step`}, ${still} of the floor), ${shas.size} unlike`);
+          continue;
+        }
         const keep = Number(a.keep) > 0 ? Number(a.keep) : 6;
         const frames = [];
         for (let k = lead; k >= 1; k--) frames.push(['tell', { marks: 'tell', pack: 'free', share: Math.max(0, 1 - k / tell), gust: true }]);
@@ -132,7 +176,7 @@ try {
         const handed = (await page.evaluate(() => window.packDev.gustsHanded())) - before;
         // The page hands the gust at each picture it draws where it is asked, and none where it is not.
         if (ask.gust ? handed === 0 : handed !== 0) throw new Error(`${shot}: the page handed ${handed} gusts`);
-        facts.push({ file, land, window: name, width, height, shot, live: ask.marks === 'live', share: ask.share, gust: ask.gust === true, body: ask.nobody !== true, guards: ask.pack !== 'none', near: ask.near === true, enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, middle: loaded.packs[0], rider: loaded.packs[1], banner: loaded.packs[2], wall: loaded.packs[3], guardsAt: loaded.packs.slice(4), handed, bytes: bytes.length, sha256: sha });
+        facts.push({ file, land, window: name, width, height, shot, live: ask.marks === 'live', share: ask.share, past: ask.past ?? 0, gust: ask.gust === true, body: ask.nobody !== true, guards: ask.pack !== 'none', near: ask.near === true, enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, middle: loaded.packs[0], rider: loaded.packs[1], banner: loaded.packs[2], wall: loaded.packs[3], guardsAt: loaded.packs.slice(4), handed, bytes: bytes.length, sha256: sha });
         console.log(`gust still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards (${handed} handed), ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
