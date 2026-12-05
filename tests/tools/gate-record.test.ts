@@ -209,12 +209,13 @@ describe('the runs a record stands for, as the gate rides them', () => {
   const words = (kind: string, m = all) => runs(kind, m).map((r: { argv: string[], env?: Record<string, string> }) => gate.wordsOf(r));
 
   it('gives the gate\'s own words for each kind, and the files each run writes', () => {
-    const D = gate.PHASE2.deep;
+    const [S, L] = gate.PHASE2.deep;
     expect(words('tests')).toEqual([
       `npm test -- --reporter=default --reporter=json --outputFile.json=${gate.PHASE2.testReport}`,
-      `${D.command} --reporter=default --reporter=json --outputFile.json=${D.report}`,
+      `${S.command} --reporter=default --reporter=json --outputFile.json=${S.report}`,
+      `${L.command} --reporter=default --reporter=json --outputFile.json=${L.report}`,
     ]);
-    expect(runs('tests').map((r: { files: string[] }) => r.files)).toEqual([[gate.PHASE2.testReport], [D.report]]);
+    expect(runs('tests').map((r: { files: string[] }) => r.files)).toEqual([[gate.PHASE2.testReport], [S.report], [L.report]]);
     expect(words('replay')).toEqual(['npm run replay', 'node tools/determinism.mjs --replays-only']);
     expect(words('levels')).toEqual([`npm run levels -- --out ${gate.PHASE2.ride.out}`]);
     expect(words('held')).toEqual([`npm run levels -- --holds status --out ${gate.PHASE2.held.out}`]);
@@ -225,20 +226,29 @@ describe('the runs a record stands for, as the gate rides them', () => {
     expect(runs('programs')[0].files).toEqual([]);
   });
 
-  it('rides the sound\'s deep rides as a step of their own, with the lead\'s words and the variable set', () => {
-    const D = gate.PHASE2.deep;
-    // The lead's order of Dec 5, 2026, 3:19 AM MT, word for word.
-    expect(D.command).toBe('SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts');
-    const [whole, deep] = runs('tests');
+  it('rides the deep rides each as a step of its own, with the lead\'s words and the variable set', () => {
+    const [S, L] = gate.PHASE2.deep;
+    expect(gate.PHASE2.deep).toHaveLength(2);
+    // The lead's orders of Dec 5, 2026, 3:19 AM MT (the sound) and 4:14 AM MT (the lords), word for word.
+    expect(S.command).toBe('SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts');
+    expect(L.command).toBe('LORD_RIDE=all npx vitest run tests/sim/boss/lords/lord-ride-by-play.test.ts');
+    const [whole, sound, lords] = runs('tests');
     expect(whole.env).toBeUndefined();
-    expect(deep.env).toEqual({ SOUND_DEEP: '1' });
-    expect(deep.argv.slice(0, 4)).toEqual(['npx', 'vitest', 'run', D.file]);
-    expect(deep.shown).toContain(D.command);
+    expect(sound.env).toEqual({ SOUND_DEEP: '1' });
+    expect(lords.env).toEqual({ LORD_RIDE: 'all' });
+    expect(sound.argv.slice(0, 4)).toEqual(['npx', 'vitest', 'run', S.file]);
+    expect(lords.argv.slice(0, 4)).toEqual(['npx', 'vitest', 'run', L.file]);
+    expect(sound.shown).toContain(S.command);
+    expect(lords.shown).toContain(L.command);
     // The words of a run say what it was run with: a record made without the variable is by another command.
-    expect(gate.wordsOf(deep).startsWith('SOUND_DEEP=1 npx vitest run ')).toBe(true);
+    for (const D of gate.PHASE2.deep) expect(gate.wordsOf({ argv: D.words, env: D.env })).toBe(D.command);
     expect(gate.wordsOf({ argv: ['npm', 'test'] })).toBe('npm test');
-    // A tree without the file has the whole run alone.
-    expect(words('tests', { scripts, exists: (p: string) => p !== D.file })).toHaveLength(1);
+    // No two steps write one report, and none writes the whole run's.
+    expect(new Set([gate.PHASE2.testReport, ...gate.PHASE2.deep.map((D: { report: string }) => D.report)]).size).toBe(gate.PHASE2.deep.length + 1);
+    // A tree without a step's file rides the others: the whole run alone where it holds neither.
+    expect(words('tests', { scripts, exists: (p: string) => p !== L.file })).toHaveLength(2);
+    expect(words('tests', { scripts, exists: (p: string) => p !== S.file })[1]).toContain(L.command);
+    expect(words('tests', { scripts, exists: (p: string) => p !== S.file && p !== L.file })).toHaveLength(1);
     expect(kindsOf('DEEP')).toEqual(['tests']);
     expect(gate.PHASE_WORDS[2].checks).toContain('(DEEP)');
   });
@@ -258,7 +268,7 @@ describe('the runs a record stands for, as the gate rides them', () => {
   });
 
   it('names the files of a record the gate cannot do without: each run\'s record, and the print where a line is read from it', () => {
-    expect(gate.recordNeeds('tests', runs('tests'))).toEqual([gate.PHASE2.testReport, gate.PHASE2.deep.report, 'print/0.txt']);
+    expect(gate.recordNeeds('tests', runs('tests'))).toEqual([gate.PHASE2.testReport, ...gate.PHASE2.deep.map((D: { report: string }) => D.report), 'print/0.txt']);
     expect(gate.recordNeeds('replay', runs('replay'))).toEqual([gate.PHASE2.replay.record, gate.PHASE2.replay.twice]);
     expect(gate.recordNeeds('levels', runs('levels'))).toEqual([gate.PHASE2.ride.record]);
     expect(gate.recordNeeds('programs', runs('programs'))).toEqual(['print/0.txt']);
@@ -350,41 +360,69 @@ describe('PROGRAMS: no program made inside a ride, by exit code and last line', 
   });
 });
 
-describe('DEEP: the sound\'s deep rides, by exit code and the report of its tests', () => {
-  const D = gate.PHASE2.deep;
-  const test = (status: string, title = 'a ride') => ({ file: D.file, titles: ['the deaf', title], status });
-  const ask = (over: Record<string, unknown>) => g2.readDeep({ built: true, file: D.file, command: D.command, code: 0, seconds: 1140.2, report: D.report, tests: [test('passed'), test('passed', 'another')], fault: null, ...over });
+describe('DEEP: the deep rides, each step by its exit code and the report of its tests', () => {
+  const [S, L] = gate.PHASE2.deep;
+  type Step = { file: string, command: string, report: string, of: string, owner: string };
+  const test = (D: Step, status: string, title = 'a ride') => ({ file: D.file, titles: ['the rides', title], status });
+  const step = (D: Step, over: Record<string, unknown> = {}) => ({ built: true, file: D.file, of: D.of, owner: D.owner, command: D.command, code: 0, seconds: 1140.2, report: D.report, tests: [test(D, 'passed'), test(D, 'passed', 'another')], fault: null, ...over });
+  const absent = (D: Step) => step(D, { built: false, code: null, seconds: null, tests: [] });
+  /** The line with the sound's step changed and the lords' whole. */
+  const ask = (over: Record<string, unknown>, lords = step(L)) => g2.readDeep({ steps: [step(S, over), lords] });
 
-  it('reads NOT BUILT where the test\'s file is not in the tree', () => {
-    const r = ask({ built: false, code: null, tests: [] });
+  it('reads NOT BUILT where no step\'s file is in the tree, and names each file and its owner', () => {
+    const r = g2.readDeep({ steps: [absent(S), absent(L)] });
     expect(r.state).toBe('NOT BUILT');
-    expect(r.text).toContain(D.file);
+    expect(r.text).toContain(S.file);
+    expect(r.text).toContain(L.file);
+    expect(r.text).toContain(S.owner);
+    expect(r.text).toContain(L.owner);
   });
 
-  it('passes on exit code 0 with every test of the report passed, and says the command, the time and the counts', () => {
+  it('never reads PASS while a step\'s file is not in the tree: NOT BUILT for that step by name, with what the others read', () => {
+    const r = g2.readDeep({ steps: [step(S), absent(L)] });
+    expect(r.state).toBe('NOT BUILT');
+    expect(r.text).toContain(`there is no ${L.file} in this tree`);
+    expect(r.text).toContain(`${S.command} exit code 0 (1140.2 s)`);
+    expect(r.text).toContain('2 passed, 0 failed, 0 not run');
+  });
+
+  it('passes on exit code 0 of every step with every test of its report passed, and says each command, time and counts', () => {
     const r = ask({});
     expect(r.state).toBe('PASS');
-    expect(r.text).toContain(`${D.command} exit code 0 (1140.2 s)`);
-    expect(r.text).toContain(`2 tests in ${D.report}: 2 passed, 0 failed, 0 not run`);
+    expect(r.text).toContain(`${S.command} exit code 0 (1140.2 s)`);
+    expect(r.text).toContain(`2 tests in ${S.report}: 2 passed, 0 failed, 0 not run`);
+    expect(r.text).toContain(`${L.command} exit code 0 (1140.2 s)`);
+    expect(r.text).toContain(`2 tests in ${L.report}: 2 passed, 0 failed, 0 not run`);
   });
 
-  it('fails on an exit code other than 0, on a failed test by name, on no report, on a report with no test', () => {
+  it('fails on an exit code other than 0, on a failed test by name, on no report, on a report with no test, of either step', () => {
     expect(ask({ code: 1 }).state).toBe('FAIL');
-    const red = ask({ code: 1, tests: [test('passed'), test('failed', 'the words')] });
+    const red = ask({ code: 1, tests: [test(S, 'passed'), test(S, 'failed', 'the words')] });
     expect(red.state).toBe('FAIL');
-    expect(red.text).toContain('the deaf > the words');
-    expect(red.text).toContain(`Run: ${D.command}`);
-    expect(ask({ code: 0, tests: [test('failed')] }).state).toBe('FAIL');
+    expect(red.text).toContain('the rides > the words');
+    expect(red.text).toContain(`Run: ${S.command}`);
+    expect(red.text).not.toContain(`Run: ${L.command}`);
+    expect(ask({ code: 0, tests: [test(S, 'failed')] }).state).toBe('FAIL');
     expect(ask({ tests: [], fault: 'no report was written' }).text).toContain('no report was written');
     expect(ask({ tests: [], fault: 'no report was written' }).state).toBe('FAIL');
     expect(ask({ tests: [] }).state).toBe('FAIL');
     expect(ask({ code: null }).state).toBe('FAIL');
+    const second = ask({}, step(L, { code: 1, tests: [test(L, 'failed', 'the fourth lord')] }));
+    expect(second.state).toBe('FAIL');
+    expect(second.text).toContain(`Run: ${L.command}`);
+    expect(second.text).toContain('the rides > the fourth lord');
+  });
+
+  it('reads FAIL, not NOT BUILT, where one step is red and the other\'s file is not in the tree', () => {
+    const r = g2.readDeep({ steps: [step(S, { code: 1 }), absent(L)] });
+    expect(r.state).toBe('FAIL');
+    expect(r.text).toContain(`there is no ${L.file} in this tree`);
   });
 
   it('counts a test that did not run and names it, and does not fail by it', () => {
-    const r = ask({ tests: [test('passed'), test('skipped', 'the tenth level')] });
+    const r = ask({ tests: [test(S, 'passed'), test(S, 'skipped', 'the tenth level')] });
     expect(r.state).toBe('PASS');
-    expect(r.text).toContain('1 passed, 0 failed, 1 not run (the deaf > the tenth level)');
+    expect(r.text).toContain('1 passed, 0 failed, 1 not run (the rides > the tenth level)');
   });
 });
 

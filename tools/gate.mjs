@@ -40,8 +40,9 @@
 // INPUTS of tools/playproof.mjs); the level the riders ride is read from the record their run wrote.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { args, at, config, mt } from './lib.mjs';
 import { record } from './browser.mjs';
 import { measureScene } from './measure-scene.mjs';
@@ -49,7 +50,7 @@ import { loadConfig } from './config-env.mjs';
 import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
-import { holdBlobs, layBlobs } from './lib/git-hold.mjs';
+import { entriesOf, gitReadList, holdBlobs, layBlobs, offTheList, tracedReads } from './lib/git-hold.mjs';
 import { RECORD_KINDS, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
@@ -107,11 +108,21 @@ export const PHASE2 = {
   // window. PICK (the lead's mail of Dec 5, 2026, 1:36 AM MT: "`--steps=1000` 14 s"; no file names a probe):
   // the count of steps is the one the mail names, a number of the command's and none of the game's.
   programs: { tool: 'tests/ui/programs-page-check.mjs', words: ['node', 'tests/ui/programs-page-check.mjs', '--window=all'], command: 'node tests/ui/programs-page-check.mjs --window=all', probe: ['node', 'tests/ui/programs-page-check.mjs', '--steps=1000'] },
-  // The sound's deep rides (the lead's order of Dec 5, 2026, 3:19 AM MT: "the gate's rides run
-  // `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts` as a step of their own ... npm test riding the
-  // first level of each land only ... the gate must still ride them"). Ridden after `npm test`, with a report
-  // of every test by name, and held by the record of the tests where one is handed.
-  deep: { file: 'tests/sound/deaf.test.ts', env: { SOUND_DEEP: '1' }, words: ['npx', 'vitest', 'run', 'tests/sound/deaf.test.ts'], command: 'SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts', report: 'out/work/gate/phase-2-deep.json' },
+  // The deep rides: what `npm test` no longer rides whole, each a step of the gate's own after it, with a
+  // report of every test by name, held by the record of the tests where one is handed.
+  // The sound's (the lead's order of Dec 5, 2026, 3:19 AM MT: "the gate's rides run `SOUND_DEEP=1 npx vitest
+  // run tests/sound/deaf.test.ts` as a step of their own ... npm test riding the first level of each land
+  // only ... the gate must still ride them"); the lords' (the lead's order of Dec 5, 2026, 4:14 AM MT: "the
+  // gate's deep step runs LORD_RIDE=all beside SOUND_DEEP=1 (the lords' builder's four whole rides of LA1.10
+  // by play, tests/sim/boss/lords/lord-ride-by-play.test.ts ...)").
+  // PICK (the order of 4:14 AM MT: "beside"; it names no command line): each is a run of vitest of its own,
+  // one after the other and never two at once, under the one line DEEP: each was measured alone by its
+  // builder, and a time limit of a ride holds for a ride that is alone. One run of both files is one line to
+  // change here.
+  deep: /** @type {{ id: string, of: string, owner: string, file: string, env: Record<string, string>, words: string[], command: string, report: string }[]} */ ([
+    { id: 'sound', of: 'the sound\'s rides of the levels beyond the first of each land', owner: 'the sound\'s builder', file: 'tests/sound/deaf.test.ts', env: { SOUND_DEEP: '1' }, words: ['npx', 'vitest', 'run', 'tests/sound/deaf.test.ts'], command: 'SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts', report: 'out/work/gate/phase-2-deep.json' },
+    { id: 'lords', of: 'the lords\' whole rides by play', owner: 'the lords\' builder (L1)', file: 'tests/sim/boss/lords/lord-ride-by-play.test.ts', env: { LORD_RIDE: 'all' }, words: ['npx', 'vitest', 'run', 'tests/sim/boss/lords/lord-ride-by-play.test.ts'], command: 'LORD_RIDE=all npx vitest run tests/sim/boss/lords/lord-ride-by-play.test.ts', report: 'out/work/gate/phase-2-deep-lords.json' },
+  ]),
   markFloor: { words: ['npm', 'run', 'mark-floor', '--', '--check'], command: 'npm run mark-floor -- --check', record: 'out/work/mark-floor/check.json', list: 'src/world/marks/dev/screens.json' },
   /** The measures proved by tests of npm test alone: what each proves, who owns it, whether its evidence is a count. */
   tests: [
@@ -195,9 +206,9 @@ export function recordRuns(kind, m) {
   if (kind === 'tests') {
     const report = (path) => ['--reporter=default', '--reporter=json', `--outputFile.json=${path}`];
     const whole = { argv: ['npm', 'test', '--', ...report(PHASE2.testReport)], shown: 'npm test, with a report of every test by name', files: [PHASE2.testReport] };
-    const D = PHASE2.deep;
-    // The sound's deep rides are a step of their own after the whole run, where the tree holds their file.
-    return m.exists(D.file) ? [whole, { argv: [...D.words, ...report(D.report)], env: D.env, shown: `${D.command}, with a report of every test by name`, files: [D.report] }] : [whole];
+    // The deep rides are steps of their own after the whole run, each where the tree holds its file.
+    const deep = PHASE2.deep.filter((D) => m.exists(D.file)).map((D) => ({ argv: [...D.words, ...report(D.report)], env: D.env, shown: `${D.command}, with a report of every test by name`, files: [D.report] }));
+    return [whole, ...deep];
   }
   if (kind === 'replay') {
     const c = commandFor(m.scripts ?? undefined, 'replay', RULED.replay);
@@ -300,15 +311,17 @@ export function dataHashOf(root = at('.'), dataDir = 'src/data') {
  * The gate calls this in its first minutes, so that M7, hours later, asks nothing of the remote.
  * @param {string} [root] the repo
  * @param {boolean} [fetch] false: nothing is asked of the remote, and what the clone lacks is the fault
- * @returns {{ shown: string, fault: string | null, files: number, bytes: number, missing: number, fetched: number, planFault: string | null }}
+ * @returns {{ shown: string, fault: string | null, files: number, bytes: number, missing: number, fetched: number, planFault: string | null, shas: string[] }}
+ *   shas: the blobs held here, for the check of the list at the gate's end
  */
 export function textCheckLay(root = at('.'), fetch = true) {
   const C = TEXT_CHECK;
   const copy = `${root}/${C.copy}`;
   rmSync(copy, { recursive: true, force: true });
   mkdirSync(copy, { recursive: true });
-  const out = { shown: '', fault: null, files: 0, bytes: 0, missing: 0, fetched: 0, planFault: null };
+  const out = { shown: '', fault: null, files: 0, bytes: 0, missing: 0, fetched: 0, planFault: null, shas: /** @type {string[]} */ ([]) };
   const held = holdBlobs({ root, paths: C.needs, fetch });
+  out.shas = held.entries.map((e) => e.sha);
   out.missing = held.missing;
   out.fetched = held.fetched;
   const said = () => `the copy of the plan's check of record under ${C.copy}: ${out.files} files, ${out.bytes} bytes of ${C.needs.length} named paths of the commit; ${out.missing} of their ${held.asked} blobs were not in this clone, ${out.fetched} fetched by name${out.fault ? `; NOT LAID: ${out.fault}` : ''}`;
@@ -320,6 +333,7 @@ export function textCheckLay(root = at('.'), fetch = true) {
   // The plan's kept report: held, not laid. A report the commit does not hold is no fault here (M7 says so).
   const plan = holdBlobs({ root, paths: [C.report], fetch });
   if (plan.entries.length && plan.fault !== null) out.planFault = plan.fault;
+  out.shas.push(...plan.entries.map((e) => e.sha));
   out.shown = said();
   return out;
 }
@@ -470,6 +484,89 @@ export function rowsNotMet(text) {
     out.push({ row, rider: rider < 0 ? null : cells[rider], lever: lever < 0 ? null : cells[lever], name: `${row}${rider < 0 ? '' : `, rider ${cells[rider]}`}` });
   }
   return out;
+}
+
+/**
+ * The list of what the steps read from git by name (tools/lib/git-hold.mjs, gitReadList), made from the files
+ * its readers take their paths from, and held: each row's files that this clone did not check out are
+ * fetched by name where the clone lacks their blobs.
+ * @param {string} root the repo @param {any} cfg the config
+ * @param {boolean} [fetch] false: nothing is asked of the remote
+ * @returns {Promise<{ row: ReturnType<typeof gitReadList>[number], held: ReturnType<typeof holdBlobs> | null }[]>}
+ *   held: null where the row itself could not be listed (its fault says why)
+ */
+export async function holdGitReads(root, cfg, fetch = true) {
+  let parts = null;
+  try { parts = await import(pathToFileURL(`${root}/${PHASE2.parts.tool}`).href); } catch { parts = null; }
+  let sources = null;
+  try { sources = JSON.parse(readFileSync(`${root}/${cfg.paths.data.replace(/\/$/, '')}/MANIFEST.json`, 'utf8')).sources ?? null; } catch { sources = null; }
+  let checks = null;
+  try {
+    const dir = String(cfg.plan.model).replace(/\/$/, '');
+    checks = readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.py')).sort().map((f) => ({ file: `${dir}/${f}`, text: readFileSync(`${root}/${dir}/${f}`, 'utf8') }));
+  } catch { checks = null; }
+  const out = [];
+  for (const listed of gitReadList({ planCommit: cfg.plan?.commit ?? null, sources, parts, checks, tables: { LEVELS: PHASE2.ride.table, HELD: PHASE2.held.table } })) {
+    // What a text names is a file only where the commit holds it by that very path: the rest is no path.
+    const row = listed.named && !listed.fault ? { ...listed, paths: entriesOf(root, listed.rev, listed.paths).entries.map((e) => e.path).filter((p) => listed.paths.includes(p)) } : listed;
+    const held = row.fault ? null : row.paths.length === 0 ? { entries: [], asked: 0, missing: 0, fetched: 0, fault: null } : holdBlobs({ root, rev: row.rev, paths: row.paths, only: (path) => !existsSync(`${root}/${path}`), fetch });
+    out.push({ row, held });
+  }
+  return out;
+}
+
+/**
+ * The check of the list of the first minutes against a trace of git's calls: which blobs were asked for by
+ * name that the list did not hold and the clone did not check out (tools/lib/git-hold.mjs: tracedReads,
+ * offTheList). Git is asked for names and kinds only, and fetches nothing.
+ * @param {{ root: string, trace: string, held: Set<string> }} m
+ * @returns {{ fault: string | null, calls: number, reads: number, byStdin: number, others: Record<string, number>, heldInTheFirstMinutes: number, offTheList: ReturnType<typeof offTheList> }}
+ */
+export function gitReadsOf(m) {
+  const starts = startLinesOf(m.trace);
+  if (starts === null) return { fault: 'git wrote no trace of its calls', calls: 0, reads: 0, byStdin: 0, others: {}, heldInTheFirstMinutes: m.held.size, offTheList: [] };
+  const t = tracedReads(starts);
+  const env = { ...process.env, GIT_NO_LAZY_FETCH: '1' };
+  delete env.GIT_TRACE2_EVENT;
+  const one = (...p) => { const r = spawnSync('git', p, { cwd: m.root, encoding: 'utf8', env }); return r.status === 0 ? r.stdout.trim() : null; };
+  const off = offTheList({
+    reads: t.reads,
+    shaOf: (object) => one('rev-parse', '--verify', '--quiet', object),
+    held: m.held,
+    // A file this clone checked out, read at the commit it is checked out at: every clone that has the file has its blob.
+    checkedOut: (sha, object) => { const path = object.includes(':') ? object.slice(object.indexOf(':') + 1) : null; return path !== null && existsSync(`${m.root}/${path}`) && one('rev-parse', '--verify', '--quiet', `HEAD:${path}`) === sha; },
+    isBlob: (sha) => { const kind = one('cat-file', '-t', sha); return kind === null ? null : kind === 'blob'; },
+  });
+  return { fault: null, calls: t.calls, reads: t.reads.length, byStdin: t.byStdin, others: t.others, heldInTheFirstMinutes: m.held.size, offTheList: off };
+}
+
+/** How many names a note of the gate's says before it says `...`: the whole list is in the log and the record. A count of words, none of the game's. */
+const NAMED_AT_MOST = 8;
+
+/**
+ * The first event of every call of git in a trace (GIT_TRACE2_EVENT), a line a call, and the event that says
+ * who called it: read piece by piece, for a trace of a gate of hours may be large, and only these lines are
+ * kept. Null where there is no trace.
+ * @param {string} file @returns {string | null}
+ */
+export function startLinesOf(file) {
+  let fd;
+  try { fd = openSync(file, 'r'); } catch { return null; }
+  const kept = [];
+  const piece = Buffer.alloc(1 << 20);
+  let rest = '';
+  try {
+    for (;;) {
+      const n = readSync(fd, piece, 0, piece.length, null);
+      if (n <= 0) break;
+      const lines = (rest + piece.toString('latin1', 0, n)).split('\n');
+      rest = lines.pop() ?? '';
+      for (const l of lines) if (l.includes('"event":"start"') || l.includes('"event":"cmd_ancestry"')) kept.push(l);
+    }
+  } finally { closeSync(fd); }
+  if (rest.includes('"event":"start"') || rest.includes('"event":"cmd_ancestry"')) kept.push(rest);
+  // The pieces were read byte for byte (latin1), so that a piece's edge splits no letter: now as UTF-8.
+  return Buffer.from(kept.join('\n'), 'latin1').toString('utf8');
 }
 
 /**
@@ -859,7 +956,7 @@ export function readPlay(m) {
 
 /** What each phase's gate checks here and what it leaves to kit/PROGRESS.md. */
 export const PHASE_WORDS = {
-  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, HELD, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS), the deep rides of the sound (DEEP), the danger marks against their floors (FLOOR) and the programs made inside a ride (PROGRAMS)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
+  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, HELD, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS), the deep rides of the sound and of the lords (DEEP), the danger marks against their floors (FLOOR) and the programs made inside a ride (PROGRAMS)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
   0: { checks: 'the machine checks (M1, M3, M6, M15)', rest: 'the other lines of the Phase 0 gate (the push, the records, the delivery test, the PSNR, the address) are read in kit/PROGRESS.md, not here' },
   1: { checks: 'the machine checks (M1, M3, M4, M5, M6, M15) and the play proof (PLAY)', rest: 'the other lines of the Phase 1 gate (the first playable run at the live address or the logged question, Play review 1 delivered) are read in kit/PROGRESS.md, not here' },
 };
@@ -944,7 +1041,7 @@ for (const kind of RECORD_KINDS) {
 // out, are fetched by name; and the host's listing of the tree is read for M15. Each is said in a note
 // before the lines (no line of its own: the gate's lines are the plan's), and each line then reads what was
 // got here. (The lead's ruling of Dec 5, 2026, 1:06 AM MT, (a).)
-const first = { m7: null, marks: null, listing: null };
+const first = { m7: null, marks: null, listing: null, reads: /** @type {any[]} */ ([]) };
 {
   const note = (text) => { console.log(`gate: (first minutes, ${mt()}) ${text}`); log.push(`===== first minutes, ${mt()}: ${text}`); };
   if (two) {
@@ -952,12 +1049,32 @@ const first = { m7: null, marks: null, listing: null };
     note(first.m7.shown);
     first.marks = holdBlobs({ root: at('.'), paths: [MARKS.ledger, ...MARKS.roots], only: (path) => !existsSync(at(path)) });
     note(`what ${PHASE2.marks.command} reads from the commit and this clone did not check out: ${first.marks.entries.length} files; ${first.marks.missing} of their ${first.marks.asked} blobs were not in this clone, ${first.marks.fetched} fetched by name${first.marks.fault ? `; NOT HELD: ${first.marks.fault}` : ''}`);
+    // The rest of what a step reads from git by name (tools/lib/git-hold.mjs, gitReadList: how the list is
+    // made): each row's files that this clone did not check out, held now. A file that is not in the commit
+    // is said and is no fault here: the step that reads it says its own.
+    for (const { row, held } of await holdGitReads(at('.'), cfg)) {
+      first.reads.push({ ...row, held });
+      const names = held && held.entries.length ? ` (${held.entries.slice(0, NAMED_AT_MOST).map((e) => e.path).join(', ')}${held.entries.length > NAMED_AT_MOST ? ', ...' : ''})` : '';
+      const notIn = held?.fault && / not in the commit$/.test(held.fault) ? held.fault : null;
+      note(`what ${row.step} reads from commit ${row.rev} by name and this clone did not check out (${row.reader}): ` +
+        (row.fault ? `NOT LISTED: ${row.fault}` : `${held.entries.length} of ${row.paths.length} files${names}; ${held.missing} of their ${held.asked} blobs were not in this clone, ${held.fetched} fetched by name${notIn ? `; ${notIn}` : held.fault ? `; NOT HELD: ${held.fault}` : ''}`));
+    }
   }
   const absent = git('ls-files', '-z').stdout.split('\0').filter(Boolean).filter((path) => !existsSync(at(path))).length;
   if (absent && !a['no-remote']) {
     try { first.listing = remoteSizes(); } catch (e) { first.listing = { fault: String(e.message ?? e).split('\n')[0] }; }
     note(`the host's listing of the tree, for M15: ${first.listing.fault ? `NOT READ: ${first.listing.fault}` : `${first.listing.sizes.size} files of commit ${first.listing.commit}`} (${absent} tracked files are not checked out in this clone)`);
   }
+}
+
+// ---- The check of that list: git's own trace of every call the gate's steps make from here on (a file of
+// out/, a line an event). At the gate's end the blobs asked for by name are read from it (GIT_READS).
+const gitTrace = at(`out/work/gate/phase-${phase}-git-trace.jsonl`);
+if (two) {
+  mkdirSync(dirname(gitTrace), { recursive: true });
+  rmSync(gitTrace, { force: true });
+  process.env.GIT_TRACE2_EVENT = gitTrace;
+  process.env.GIT_TRACE2_EVENT_BRIEF = '1';
 }
 
 // ---- M1: the game builds and every test passes.
@@ -1070,14 +1187,19 @@ let freshNote = '';
     `${count ? `, ${count[1]} tests passed` : ''}${failedTests ? `, ${failedTests[1]} failed` : ''}); at commit ${head}` +
     `${dirty ? `, with ${dirty} uncommitted paths in the working tree (not a clean clone)` : ', working tree clean'}; ` +
     `${configFault ? `the config is not valid: ${configFault}` : approvedNote}; log out/work/gate/phase-${phase}.log`);
-  // The sound's deep rides, the step after `npm test`: a line of its own, said as soon as it is known.
+  // The deep rides, the steps after `npm test`: one line of their own, said as soon as it is known.
   if (two) {
-    const D = PHASE2.deep;
-    const deep = rode.length > 1 ? rode[1] : null;
-    const report = deep ? readRecord(D.report) : null;
     const held = handed.tests && handed.tests.faults.length === 0 ? handed.tests.record : null;
-    const tests = report && !report.fault ? testsOf(report, typeof held?.root === 'string' ? held.root : at('.')) : [];
-    const read = readDeep({ built: deep !== null, file: D.file, command: D.command, code: deep?.code ?? null, seconds: deep?.seconds ?? null, report: D.report, tests, fault: !deep ? null : report?.fault ?? (report ? null : 'no report was written') });
+    const built = PHASE2.deep.filter((D) => existsSync(at(D.file)));
+    const steps = PHASE2.deep.map((D) => {
+      const n = built.indexOf(D);
+      // The runs of the tests are the whole run and then the steps this tree holds, in the list's order.
+      const ran = n < 0 ? null : rode[1 + n] ?? null;
+      const report = ran ? readRecord(D.report) : null;
+      const tests = report && !report.fault ? testsOf(report, typeof held?.root === 'string' ? held.root : at('.')) : [];
+      return { built: n >= 0, file: D.file, of: D.of, owner: D.owner, command: D.command, code: ran?.code ?? null, seconds: ran?.seconds ?? null, report: D.report, tests, fault: !ran ? null : report?.fault ?? (report ? null : 'no report was written') };
+    });
+    const read = readDeep({ steps });
     say('DEEP', read.state, read.text);
   }
 }
@@ -1518,9 +1640,29 @@ if (two) {
   }
 }
 
+// ---- The check of the list of the first minutes, by git's own trace of the steps this gate rode itself: a
+// note, no line (a read off the list is green in a clone that fetches by the way; it is named here so that
+// the list holds it before a clone that fetches nothing is red by it).
+let gitReads = null;
+if (two) {
+  delete process.env.GIT_TRACE2_EVENT;
+  delete process.env.GIT_TRACE2_EVENT_BRIEF;
+  const held = new Set([...(first.m7?.shas ?? []), ...(first.marks?.entries ?? []).map((e) => e.sha), ...first.reads.flatMap((r) => (r.held?.entries ?? []).map((e) => e.sha))]);
+  gitReads = gitReadsOf({ root: at('.'), trace: gitTrace, held });
+  const others = gitReads.fault ? '' : Object.entries(gitReads.others).map(([k, n]) => `${k} ${n}`).join(', ');
+  const text = gitReads.fault ? `NOT READ: ${gitReads.fault} (${`out/work/gate/phase-${phase}-git-trace.jsonl`})`
+    : `the steps this gate rode itself called git ${gitReads.calls} times; ${gitReads.reads} asked git show or git cat-file for an object by name` +
+      `${gitReads.byStdin ? `, ${gitReads.byStdin} gave their objects by stdin` : ''}${others ? `; other calls that can read a blob by the way: ${others}` : ''}; ` +
+      (gitReads.offTheList.length === 0 ? `no blob was read by name that the first minutes did not hold (${gitReads.heldInTheFirstMinutes} blobs) or this clone did not check out`
+        : `OFF THE LIST, ${gitReads.offTheList.length}: ${gitReads.offTheList.slice(0, NAMED_AT_MOST).map((o) => `${o.object} (git ${o.sub}${o.by ? ` by ${o.by}` : ''}, ${o.calls} ${o.calls === 1 ? 'call' : 'calls'}, blob ${o.sha}${o.missing ? ', NOT IN THIS CLONE' : ''})`).join('; ')}${gitReads.offTheList.length > NAMED_AT_MOST ? '; ...' : ''}. ` +
+          'No row of the list of the first minutes holds them (tools/lib/git-hold.mjs, gitReadList): a clone that fetches nothing by the way is red at the step that reads them. Owner: the gate\'s builder (T1)');
+  console.log(`gate: (git reads, ${mt()}) ${text}`);
+  log.push(`===== git reads, ${mt()}: ${text}`, JSON.stringify(gitReads, null, 1));
+}
+
 mkdirSync(at('out/work/gate'), { recursive: true });
 writeFileSync(at(`out/work/gate/phase-${phase}.log`), [`gate, phase ${phase}, ${mt()}`, ...lines.map((l) => `gate: ${l.id} ${l.state} ${l.text}`), '', ...log].join('\n') + '\n');
-writeFileSync(at(`out/work/gate/phase-${phase}.json`), JSON.stringify(record({ made: mt(), phase: Number(phase), ...(phase === '0' ? {} : { dist: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256 } }), lines }), null, 2) + '\n');
+writeFileSync(at(`out/work/gate/phase-${phase}.json`), JSON.stringify(record({ made: mt(), phase: Number(phase), ...(phase === '0' ? {} : { dist: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256 } }), lines, ...(gitReads ? { gitReads } : {}) }), null, 2) + '\n');
 const end = two ? summary2(lines, PHASE_WORDS[phase]) : summary(phase, lines);
 // The last line of phase 2 counts the lines the gate rode or read itself and the lines it held by a record.
 if (two) end.line = `${end.line}; ${countsWords(lines)}`;

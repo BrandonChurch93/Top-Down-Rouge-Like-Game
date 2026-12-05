@@ -1072,28 +1072,35 @@ export function readMarks(m) {
 }
 
 /**
- * The sound's deep rides: `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts`, a step of the gate's own
- * after `npm test` (the lead's order of Dec 5, 2026, 3:19 AM MT: with the sound's rev `npm test` rides the
- * first level of each land only, and "the gate must still ride them").
- * PICK (the same order, which names the step and no line, and no file of the plan names either): it is a line
- * of its own, DEEP, read by the step's exit code and by the report of its tests by name; it reads NOT BUILT
- * where the test's file is not in the tree; it fails on an exit code other than 0, on a failed test, on no
- * report and on a report with no test; a test that did not run is counted and named and fails nothing (the
- * order does not say that none may be skipped).
- * @param {{ built: boolean, file: string, command: string, code: number | null, seconds?: number | null, report: string, tests: { titles: string[], status: string }[], fault?: string | null }} m
+ * The deep rides: the steps of the gate's own after `npm test` (PHASE2.deep of tools/gate.mjs), each a run of
+ * vitest on one file with a variable set, which rides what `npm test` no longer rides whole (the lead's orders
+ * of Dec 5, 2026, 3:19 AM MT, the sound: "the gate must still ride them", and 4:14 AM MT, the lords: "the
+ * gate's deep step runs LORD_RIDE=all beside SOUND_DEEP=1").
+ * PICK (the same orders, which name the steps and no line, and no file of the plan names either): they are one
+ * line of their own, DEEP, each step read by its exit code and by the report of its tests by name; a step
+ * fails on an exit code other than 0, on a failed test, on no report and on a report with no test; a test that
+ * did not run is counted and named and fails nothing (the orders do not say that none may be skipped); a step
+ * whose file is not in the tree is named with its owner and fails nothing, and the line then reads NOT BUILT,
+ * never PASS, as FLOOR does for a land that is not painted yet; a red step reads FAIL whatever the others are.
+ * @param {{ steps: { built: boolean, file: string, of: string, owner: string, command: string, code: number | null, seconds?: number | null, report: string, tests: { titles: string[], status: string }[], fault?: string | null }[] }} m
  */
 export function readDeep(m) {
-  if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no ${m.file} in this tree (the sound's rides of the first level of each land and, with SOUND_DEEP=1, of the levels beyond). Owner: the sound's builder` };
   const name = (t) => t.titles.join(' > ');
-  const passed = m.tests.filter((t) => t.status === 'passed');
-  const failed = m.tests.filter((t) => t.status === 'failed');
-  const notRun = m.tests.filter((t) => t.status !== 'passed' && t.status !== 'failed');
   const named = (list) => (list.length ? ` (${list.map(name).join('; ')})` : '');
-  const said = `${m.command} exit code ${m.code ?? 'none'}${typeof m.seconds === 'number' ? ` (${m.seconds.toFixed(1)} s)` : ''}; ` +
-    (m.fault ? `its report ${m.report}: ${m.fault}` : `${m.tests.length} test${m.tests.length === 1 ? '' : 's'} in ${m.report}: ${passed.length} passed, ${failed.length} failed${named(failed)}, ${notRun.length} not run${named(notRun)}`);
-  const why = m.code !== 0 ? 'the step did not end with exit code 0' : m.fault ? 'the step left no report of its tests' : failed.length ? 'a test of the step failed' : m.tests.length === 0 ? 'the report names no test' : null;
-  if (why) return { state: 'FAIL', text: `${why}: ${said}. Run: ${m.command}` };
-  return { state: 'PASS', text: `the sound's deep rides, a step of their own: ${said}` };
+  const read = m.steps.map((s) => {
+    if (!s.built) return { built: false, why: null, said: `not built: there is no ${s.file} in this tree (${s.of}). Owner: ${s.owner}` };
+    const passed = s.tests.filter((t) => t.status === 'passed');
+    const failed = s.tests.filter((t) => t.status === 'failed');
+    const notRun = s.tests.filter((t) => t.status !== 'passed' && t.status !== 'failed');
+    const said = `${s.command} exit code ${s.code ?? 'none'}${typeof s.seconds === 'number' ? ` (${s.seconds.toFixed(1)} s)` : ''}; ` +
+      (s.fault ? `its report ${s.report}: ${s.fault}` : `${s.tests.length} test${s.tests.length === 1 ? '' : 's'} in ${s.report}: ${passed.length} passed, ${failed.length} failed${named(failed)}, ${notRun.length} not run${named(notRun)}`);
+    const why = s.code !== 0 ? 'the step did not end with exit code 0' : s.fault ? 'the step left no report of its tests' : failed.length ? 'a test of the step failed' : s.tests.length === 0 ? 'the report names no test' : null;
+    return { built: true, why, said: why ? `${why}: ${said}. Run: ${s.command}` : `${s.of}: ${said}` };
+  });
+  const all = read.map((r) => r.said).join('; ');
+  if (read.some((r) => r.why !== null)) return { state: 'FAIL', text: all };
+  if (read.some((r) => !r.built)) return { state: 'NOT BUILT', text: all };
+  return { state: 'PASS', text: `the deep rides, each a step of its own: ${all}` };
 }
 
 /**

@@ -28,18 +28,40 @@ when the gate runs.
 A gate of this phase runs for hours, and a clone that holds no blob it did not check out (sparse, blobless)
 cannot count on the remote in its last one (Dec 5, 2026, 12:46 AM MT, the gate of d45fe8dc: every call was
 answered 407 in the fifth hour, and M7 and MARKS read FAIL by the clone alone). So everything the gate asks
-of the remote or of the host is asked before the build, and said in three notes that open
+of the remote or of the host is asked before the build, and said in notes that open
 `gate: (first minutes, <clock>)`. A note is no line: the lines are the plan's.
 
 | Note | What is done | Which line reads it |
 |---|---|---|
 | the copy of the plan's check of record | the blobs of the five named paths and of the plan's kept report are listed from the commit's trees; those the clone lacks are fetched by name in one call (`git fetch origin --stdin`); the copy is laid under `out/work/gate/m7/` | M7 lays the copy anew from what the clone holds and runs the check; it asks nothing of the remote. A fault of the first minutes is M7's fault, word for word |
 | what `npm run marks` reads from the commit | the blobs of the files of `ASSETS.md`, `assets-src/`, `references/working/`, `public/` and `src/` that are tracked and not checked out are fetched by name | MARKS (`npm run marks` reads them from the commit) |
+| what M3 reads from the plan's commit by name | the sources of the data that are of the plan's commit (`sources` of `src/data/MANIFEST.json`, which the build itself writes) and that this clone did not check out: their blobs at `plan.commit` are fetched by name | M3 (`npm run data`: `pipeline/lib/build.mjs` and `pipeline/tests/helpers.mjs` read them by `git show <plan.commit>:<file>`) |
+| what M2 reads from HEAD by name | the four files `pipeline/parts.mjs` names itself (`METHOD_FILE`, `KIT_PARTS_FILE`, `STAND_INS_FILE`, `SCENE_STAND_INS_FILE`), those not checked out | M2 (`npm run parts -- --check` reads them by `git show HEAD:<file>`) |
+| what LEVELS and HELD read from HEAD by name | the riders' committed tables (`bots/out/levels.md`, `bots/out/held.md`), where not checked out | LEVELS, HELD (the gate itself) |
 | the host's listing of the tree | `gh api` of the commit's tree, walked down where a listing is cut short; with `--no-remote`, or when every tracked file is checked out, it is not asked | M15 |
 
 No call of these fetches anything by the way (`GIT_NO_LAZY_FETCH=1`; `tools/lib/git-hold.mjs`, its tests
 `tests/tools/git-hold.test.ts`). `git archive` is not used: in such a clone it asks the remote for every blob
 of the tree (7,066 MB that night).
+
+### How the list is made, and how it is checked
+
+No path of the list is typed in the gate: each row takes its paths from the file its reader takes them from
+(`gitReadList` of `tools/lib/git-hold.mjs`), so a path a reader adds is on the list with the same commit.
+The case: the rehearsal of the gate on main `739c642a` (Dec 5, 2026, 4:05 AM MT) read M3 FAIL by the clone
+alone, because `pipeline/lib/build.mjs` reads `research/round7/compose/SCHEMA.md` by `git show` of the
+plan's commit and no row held that blob.
+
+And every gate checks its list. From the first minutes on, the gate's steps run with git's own trace on
+(`GIT_TRACE2_EVENT`, written to `out/work/gate/phase-2-git-trace.jsonl`). At its end the gate reads from the
+trace which objects `git show` and `git cat-file` were asked for by name, and says in one note,
+`gate: (git reads, <clock>)`, how many calls there were and, under the words `OFF THE LIST`, each blob read
+by name that no row held and that is not a file this clone checked out, with the call and the blob's name
+(the same is in `gitReads` of `out/work/gate/phase-2.json`). The note is no line and fails nothing: in a
+clone that fetches by the way such a read is green, and it is named there so that the list holds it before a
+clone that fetches nothing is red by it. What the trace does not see: a run held by a record (it was ridden
+elsewhere), a call made with an environment of its own, and a blob read by the way by another call of git
+(`git diff`, `git grep` and the like are counted by name in the note, not read).
 
 ## A gate by records
 
@@ -50,7 +72,7 @@ probe of each and nothing more of it (the lead's ruling of Dec 5, 2026, 1:08 AM 
 
 | Option | The run, word for word | Lines it stands for | The gate's own probe |
 |---|---|---|---|
-| `--tests-record` | `npm test -- --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-tests.json`, then `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-deep.json` | M1's tests, DEEP, M7 to M9, M11, M13, and the seams of M12 whose proof is a test of `npm test` | none (the gate still builds, and rides M2, M3, M5, M6 and the rest) |
+| `--tests-record` | `npm test -- --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-tests.json`, then each deep step the tree holds, one after the other: `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-deep.json`, `LORD_RIDE=all npx vitest run tests/sim/boss/lords/lord-ride-by-play.test.ts --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-deep-lords.json` | M1's tests, DEEP, M7 to M9, M11, M13, and the seams of M12 whose proof is a test of `npm test` | none (the gate still builds, and rides M2, M3, M5, M6 and the rest) |
 | `--replay-record` | `npm run replay`, then `node tools/determinism.mjs --replays-only` | M4, the seam of M12 that reads the line M4, and what JUDGED reads of it | the first committed ride played again, every result held against the record's |
 | `--levels-record` | `npm run levels -- --out out/work/bots/levels.md` | LEVELS, M10, and what M6 reads of it | the first level of each land in the record's first window, each ride held against the record's |
 | `--held-record` | `npm run levels -- --holds status --out out/work/bots/held.md` | HELD | the first weapon on the first level in the first window |
@@ -94,7 +116,7 @@ another seam says so by mail; the reader is a few lines.
 | Line | Owner | What the gate runs or reads | What the owner brings |
 |---|---|---|---|
 | M1 | everyone | `npm run build`, then `npm test` with vitest's JSON report beside the usual print (`out/work/gate/phase-2-tests.json`) | green tests. The report is where M7, M8, M9, M11, M12 and M13 find their tests by name; the tests that did not run are named in the log |
-| DEEP | the sound's builder | while `tests/sound/deaf.test.ts` is in the tree: after `npm test`, runs `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts` with vitest's JSON report (`out/work/gate/phase-2-deep.json`), a step of its own (the lead's order of Dec 5, 2026, 3:19 AM MT: `npm test` rides the first level of each land only, and the gate must still ride the levels beyond; about 19 minutes alone on four cores, the sound's builder's measure, STATED) | exit code 0, a report, at least one test, no failed test. A test that did not run is counted and named and fails nothing. NOT BUILT: the file is not in the tree. Until the sound's rev that reads `SOUND_DEEP` is on main the variable changes nothing and the step rides what `npm test` rode |
+| DEEP | the sound's builder; the lords' builder (L1) | after `npm test`, each deep step whose file is in the tree, one after the other and never two at once, each with vitest's JSON report: `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts` (`out/work/gate/phase-2-deep.json`; the lead's order of Dec 5, 2026, 3:19 AM MT: `npm test` rides the first level of each land only, and the gate must still ride the levels beyond; about 19 minutes alone on four cores, the sound's builder's measure, STATED) and `LORD_RIDE=all npx vitest run tests/sim/boss/lords/lord-ride-by-play.test.ts` (`out/work/gate/phase-2-deep-lords.json`; the lead's order of 4:14 AM MT: the lords' whole rides by play; 696 s alone, the lords' builder's measure, STATED) | every step: exit code 0, a report, at least one test, no failed test. A test that did not run is counted and named and fails nothing. A step whose file is not in the tree is named with its owner and fails nothing, and the line then reads NOT BUILT, never PASS. FAIL beats NOT BUILT. Until the sound's rev that reads `SOUND_DEEP` is on main the variable changes nothing and the step rides what `npm test` rode |
 | M2 | the parts register (R1) | runs `npm run parts -- --check` (while `package.json` has no script: `node pipeline/parts.mjs --check`); reads `parts/PARTS.json` (`paths.parts`) and `out/work/parts/check.json` | the register as a list or `{ parts }`, each part with `id`, `kind`, `unit`, `state` and the field `hash` (a part that names a `file` carries its hash); the record `{ register: { total, byKind }, data: { total, byKind }, missing, extra, gone, badState }`. PASS: exit 0, the register counted here equals `data` in total and by kind, the lists `missing`, `extra` and `badState` empty, no part twice. A part is its kind and its id. A line with `gone: true` is kept by the register's rule 2 (nothing is removed), is counted apart and fails nothing; the record's list `gone` is as long as the lines so marked. The states are counted and shown and fail nothing: a part built by then is built, and passes (the manager, Dec 3, 2026, 1:16 AM MT, BUILD-19, D) |
 | M3 | the lead | as at Phase 0 and 1 | nothing new |
 | M4 | the capture (I), the riders (H1) for the replays | runs `npm run replay` (`--twice --all-rates`) and `npm run determinism`, as at Phase 1 | every committed replay made on the data set of `src/data/MANIFEST.json`; the three rates in the replay record |
