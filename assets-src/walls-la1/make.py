@@ -1717,6 +1717,13 @@ def build():
     assert not set(rail_files) & set(files), sorted(set(rail_files) & set(files))
     files.update(rail_files)
     facts['originals'][rail.TAKE_RAIL] = facts['rail']['sha256']
+    # The wall of a boss's ring (ring.py: three takes, each piece cut by script; the lead's word of Dec 5, 2026,
+    # 4:59 AM MT). The pieces of a ring say neither flat nor stands: no solid of the scene wears them.
+    import ring as ring_wall
+    ring_files, ring_frames, facts['ring'] = ring_wall.build(sys.modules[__name__], ppl)
+    assert not set(ring_files) & set(files), sorted(set(ring_files) & set(files))
+    files.update(ring_files)
+    facts['originals'].update(facts['ring']['sha256'])
 
     part = {
         'part': 'walls-la1',
@@ -1735,7 +1742,7 @@ def build():
             *rail_frames,
         ],
     }
-    part['frames'] = cut_at_face(files, part['frames'], facts)
+    part['frames'] = cut_at_face(files, part['frames'], facts) + ring_frames     # a ring's piece has no face line: it is cut nowhere
     # THE TOP OF WHAT STANDS, BY COLUMN, and the word flat or stands (the lead's ruling of Dec 4, 2026, 3:53 PM MT;
     # the scene's question of 3:55 PM, "the map's edge walls of R116 (the wall over its foot): the same list on
     # the wall's frames", FLOORS' pick yes): a wall's and a rail's piece STANDS, with its list read on the piece
@@ -1744,7 +1751,7 @@ def build():
     part['stand'] = STAND
     for f in part['frames']:
         if any(f['name'].endswith(suffix) for suffix in FOOT.values()): f.update(FLAT)
-        elif f['name'] != RIVER_FRAME: f.update(stands(made_whole(files[f['file']])[..., 3], clean=False))
+        elif f['name'] != RIVER_FRAME and not f['name'].startswith(ring_wall.GAME): f.update(stands(made_whole(files[f['file']])[..., 3], clean=False))
     facts['px_per_L'] = round(ppl, 6)
     facts['sharpest_px_per_L'] = round(ppl_want, 6)
     facts['run_L'] = run_l
