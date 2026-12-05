@@ -3,6 +3,32 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-R: THE THREE RIDES OF replays/ ANEW ON T43'S CUT (Dec 4, 2026, 7:53 PM MT)
+
+The rev: one commit over the bare cut origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017. It holds the three
+files of replays/, replays/README.md and this report; no code moves; src/data/MANIFEST.json does not move. A part of
+t43's join by the lead's word of 7:34 PM.
+
+MEASURED, on the cut's tree, node alone:
+- `node bots/run.mjs --record replays`, 7:34:45 to 7:38:12 PM, exit 0, 3 of 3 recorded (206.4 s, each run played
+  and played again from its file). Data set 51ca9190b72ed0083b78e8dff02190c5e8e7d1b4d1490f01a4f98c28b34143a4 (was
+  e4a6165a...), build af162fd86. No run ends another way than its line said:
+  - la1-1-none-seed-0.json: LA1.1, rider none, seed 0: 42,154 steps, 117 checkpoints, clear at tick 41,466.
+  - la1-1-none-seed-3.json: LA1.1, rider none, seed 3: 13,961 steps, 48 checkpoints, death at tick 13,578.
+  - la1-1-all-seed-0.json: LA1.1, rider all, seed 0: 39,096 steps, 128 checkpoints, clear at tick 38,165.
+  Steps, checkpoints, ends and lengths in characters are those of the records on t42's cut (4948a5630): by these
+  three rides the rules of LA1.1 did not move between the cuts; the files differ by the data set and the build.
+- `node tools/replay.mjs --all-rates`, 7:38:24 to 7:44:50 PM: my three pass (every checkpoint and the end, and
+  30, 60 and 120 pictures a second); the line reads 3 of 9, the six of judged/ REFUSED by the data set (the
+  capture's, expected red until its part of the join).
+- `node tools/determinism.mjs --replays-only`, 7:44:56 to 7:48:19 PM: 3 of 9 equal over two plays, the same six
+  of judged/ refused.
+- `npx vitest run tests/bots/replays.test.ts tests/ui/words-made.test.ts`, 7:48:23 to 7:52:45 PM: 2 of 2 files,
+  7 of 7 tests passed (words-made 3 of 3 in 246.1 s). `npx tsc --noEmit` exit 0.
+
+NOT MEASURED on this rev: the whole npm test and the build (the bare cut is red by the lead's own list until the
+join; the contract builder runs the whole run on the joined head). PICKS: none new.
+
 ## RIDERS-Q: TRIAL/T42 COUNTED (BAR-VIEW FAST AND WHOLE, THE RIDER NONE ON LA1.1), WHERE THE TIME GOES ON LA1.3, THE STAND COUNT, LA7.7 ON THE LANDED RULES (Dec 4, 2026, 5:58 PM MT)
 
 The rev: this commit adds this report alone over trial/t42's head 425af596e6babe54958e0d45224100337bb146eb
