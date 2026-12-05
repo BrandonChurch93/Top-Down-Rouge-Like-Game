@@ -1,0 +1,149 @@
+// The view of a land that did not load (R119; the lead's rulings of Dec 4, 2026, 2:58 PM and 6:16 PM MT).
+// 2:58 PM: "(b) ... TRY AGAIN, and Back to the Title by the back input. TRY AGAIN asks the door again, as
+// often as pressed."
+// 6:16 PM, the second ruling: "1. THE PLATE BECOMES A VIEW OF ITS OWN. The recovery panel stands as the plan
+// itself lays it: game-plan/SCREENS-menus.md l.550 and LR409, a save this build cannot read \"opens a full
+// view before the Title\". So: the form's own floor, nothing of the screen before drawn under it, no dim
+// layer, the panel in the form's own place ... BACK leads where it leads today, to the screen the press came
+// from. 2. THE HEAD, in the plan's own voice and on one line: LAND NOT LOADED ... The seal is the plan's on
+// this panel ... 3. THE NOTICE: This land could not be loaded. Nothing is lost. Two sentences, each on its own
+// line where the width holds it. ... 5. FOCUS: when the view opens, TRY AGAIN holds the focus".
+//
+// No new form is drawn. The view is the kit's own recovery panel (src/ui/layouts/save_notices, the moment
+// `unreadable`: the form's floor, a framed panel with its crest, a head word, a notice whose sentences each
+// start a line, its buttons one under the other), with these words and two of its buttons.
+//
+// PICKS (each stood by the lead's word of 6:06 PM; easiest to undo, each a line here):
+// 1. THE FORM: the recovery panel (the second ruling names it the plan's own).
+// 2. A BUTTON FOR THE WAY BACK: a finger has no back input on this view, so the panel's second button says
+//    BACK (the words' table's own `menu.common.back`) and is the back input.
+// 4. THE THIRD BUTTON of the form is not laid (the view has two actions); the panel is shorter by its row and
+//    stays about its own middle, where the form's panel stands: its crest, head and rule are not moved in it.
+// 3. THE HEAD'S WIDTH: `LAND NOT LOADED` on one line at the form's size is wider than the form's head box in
+//    every window (measured: tests/ui/land-refused.test.ts; the box was cut for `SAVE NOT LOADED`). The head
+//    keeps its size and its one line and takes the width it lacks into the panel's padding, about its own
+//    middle: the ruling made for a head word (the manager, BUILD-32 point 1 (g), Dec 3, 2026, 2:35 PM MT;
+//    src/ui/own-words.ts `reachHead`, whose walk is of panes and does not reach this panel). Its two
+//    conditions hold in every file (the same test): the padding left is not under the rule's least, and no
+//    rivet lies under the word, read by the boxes (the word's box meets no corner square of the frame). Where
+//    one did not, the head would stand as composed.
+// 5. THE WORDS: `TRY AGAIN` and `BACK` are the words' table's own. The head and the notice stand here as the
+//    second ruling wrote them until the table's keys (`menu.land.refused_head`, `menu.land.refused_notice`,
+//    the data builder's) are on this branch.
+import type { LayoutElement, LayoutFile } from './layouts';
+import { frameOf, padOf } from './binders/codex_bestiary';
+import { needOf, over, wordWidth } from './own-words';
+
+/** The screen's id while the plate stands, and its one moment. No layout is carried under this name: the form is `PLATE_FORM`'s. */
+export const LAND_REFUSED = 'land_refused';
+export const PLATE_MOMENT = 'plate';
+/** The kit's form the plate is laid in. */
+export const PLATE_FORM = { id: 'save_notices', moment: 'unreadable' } as const;
+/** The control that asks the door again. */
+export const TRY_AGAIN = 'land.try_again';
+/** The way back, as every screen of the menus names it (src/app/core.ts `BACK`). */
+const BACK = 'back';
+/** The working words (the second ruling, 2 and 3); `again` and `back` are keys of the words' table. */
+export const PLATE_WORDS = {
+  head: 'LAND NOT LOADED',
+  /** The notice's two sentences, in their order. */
+  sentences: ['This land could not be loaded.', 'Nothing is lost.'],
+  again: 'menu.packs.try_again',
+  back: 'menu.common.back',
+} as const;
+
+const X = 0, Y = 1, W = 2, H = 3;
+const HALF = 2;
+/** LEAD-RULINGS.md l.640, LR481 (1): "the frame's band plus a quarter of `S.pad_s`" (src/ui/own-words.ts `reachHead`). */
+const QUARTER = 1 / 4;
+const worded = (el: LayoutElement): boolean => el.text !== undefined || el.text_key !== undefined;
+const isButton = (el: LayoutElement): boolean => el.role !== undefined && el.part !== undefined && worded(el);
+const moved = (el: LayoutElement, by: number): void => { if (el.box !== undefined) el.box = el.box.map((n, i) => (i === Y ? n + by : n)); };
+/** The notice as one line of words. */
+export const PLATE_NOTICE = PLATE_WORDS.sentences.join(' ');
+const says = (el: LayoutElement, text: string): void => { delete el.text_key; delete el.vars; el.text = text; };
+
+/**
+ * The notice as it is laid: "Two sentences, each on its own line where the width holds it" (the second ruling,
+ * 3). The form's notice breaks at a sentence's end only where its words do not stand on one line
+ * (src/ui/line-break.ts, `break: sentence`); "each sentence starts a line" is a mark of a key of the words'
+ * table (the data's `lineBreakRules.sentenceKeys`), which these working words are not yet.
+ * PICK, a stand-in until the notice's key stands in the table with that mark (asked of the data builder by
+ * mail): the notice is laid a sentence an element, in the notice's own box, style and size, one under the
+ * other and together about the box's middle. Each takes the lines its own words need in the box's width
+ * (src/ui/own-words.ts `needOf`): one where the width holds the sentence. Where the table of widths has not
+ * come the sentences share the box evenly (the page lays the screen again when it has: `widthsOwed`).
+ */
+function noticeRows(notice: LayoutElement, form: LayoutFile): LayoutElement[] {
+  const [x, y, w, h] = notice.box as [number, number, number, number];
+  const rows = PLATE_WORDS.sentences.map((sentence, i) => {
+    const el = structuredClone(notice);
+    says(el, sentence);
+    el.name = `${notice.name}, sentence ${i + 1}`;
+    return { el, need: needOf(el, form) };
+  });
+  const known = rows.every((row) => row.need !== null);
+  const heights = rows.map((row) => (known ? row.need!.height : h / rows.length));
+  let top = Math.round((y + (h - heights.reduce((sum, n) => sum + n, 0)) / HALF) * HALF) / HALF;
+  return rows.map(({ el, need }, i) => {
+    el.box = [x, top, w, heights[i]!];
+    if (known) el.lines = need!.lines;
+    top += heights[i]!;
+    return el;
+  });
+}
+
+/**
+ * The head on one line (PICK 3): where its words are wider than its box it takes what lacks, up to the next
+ * unit, half on each side, if the padding left to the panel's edge is not under the rule's least (the frame's
+ * band plus a quarter of `S.pad_s`, never under `S.pad_s`) and the word stands clear of the frame's corners.
+ * Where the table of widths has not come the head stands as composed (the page lays the screen again when it has).
+ */
+function headOnOneLine(head: LayoutElement, panel: LayoutElement, form: LayoutFile): void {
+  const wide = wordWidth(head, form);
+  const frame = frameOf(panel);
+  if (wide === null || frame === null || head.box === undefined || panel.box === undefined || !over(wide, head.box[W]!)) return;
+  const side = Math.ceil(wide - head.box[W]!) / HALF;
+  const left = Math.min(head.box[X]! - side, panel.box[W]! - (head.box[X]! + head.box[W]! + side));
+  const pad = padOf(form);
+  // "No rivet or stud lies under the word" (rulings/LR511.md l.161), read by the boxes: the word's box meets no
+  // corner square of the frame, being beside them (the padding left is a corner's side or more) or between
+  // them top to bottom. (`reachHead` asks the second alone; on the sideways phone the form's own head stands
+  // half a unit into the corners' rows and far beside them.)
+  const clear = left >= frame.corner || (head.box[Y]! >= frame.corner && head.box[Y]! + head.box[H]! <= panel.box[H]! - frame.corner);
+  if (left < Math.max(frame.band + pad * QUARTER, pad) || !clear) return;
+  head.box = [head.box[X]! - side, head.box[Y]!, head.box[W]! + side + side, head.box[H]!];
+}
+
+/**
+ * The view's elements, and nothing else is laid with them: the form's own floor, the panel with its head, the
+ * notice and the two buttons. `form` is the carried file of `PLATE_FORM` for the window's family and Text
+ * size; it is not changed.
+ */
+export function plateElements(form: LayoutFile): LayoutElement[] {
+  const all = structuredClone(form.elements);
+  const floor = all[0];
+  const panel = all.find((el) => el.children !== undefined && el.children.some(worded));
+  const notice = all.find((el) => worded(el) && !isButton(el));
+  const buttons = all.filter(isButton);
+  const [again, back, ...rest] = buttons;
+  if (floor === undefined || floor.bleed !== true || panel === undefined || notice === undefined || again === undefined || back === undefined || panel.box === undefined) throw new Error(`The form "${PLATE_FORM.id}/${PLATE_FORM.moment}" is not a floor and a panel with a head, a notice and two buttons.`);
+  const head = panel.children!.find(worded)!;
+  says(head, PLATE_WORDS.head);
+  headOnOneLine(head, panel, form);
+  again.text_key = PLATE_WORDS.again;
+  again.control = TRY_AGAIN;
+  back.text_key = PLATE_WORDS.back;
+  back.control = BACK;
+  // The rows of the buttons not laid: the panel is shorter by them,
+  const last = rest.at(-1);
+  const freed = last === undefined || last.box === undefined || back.box === undefined ? 0 : last.box[Y]! + last.box[H]! - (back.box[Y]! + back.box[H]!);
+  panel.box = panel.box.map((n, i) => (i === H ? n - freed : n));
+  // and stays about its own middle, on the half unit the composed boxes stand on.
+  const down = Math.round(freed) / HALF;
+  for (const el of [panel, notice, again, back]) moved(el, down);
+  return [floor, panel, ...noticeRows(notice, form), again, back];
+}
+
+/** The view, a screen of its own: the form's file with the view's elements and none of another screen. */
+export const plateView = (form: LayoutFile): LayoutFile => ({ ...form, elements: plateElements(form) });

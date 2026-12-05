@@ -29,6 +29,9 @@ const BODIES = [
   { name: 'Giant Bog Drowned', part: 'body-la3-giant-bog-drowned', look: 'enemy_la3_giant_bog_drowned', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
   { name: 'Giant Marsh Leech', part: 'body-la3-giant-marsh-leech', look: 'enemy_la3_giant_marsh_leech', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
   { name: 'Giant Mire Troll', part: 'body-la3-giant-mire-troll', look: 'enemy_la3_giant_mire_troll', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Sand Skitterer', part: 'body-la4-giant-sand-skitterer', look: 'enemy_la4_giant_sand_skitterer', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Jackal Raider', part: 'body-la4-giant-jackal-raider', look: 'enemy_la4_giant_jackal_raider', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Sandstone Golem', part: 'body-la4-giant-sandstone-golem', look: 'enemy_la4_giant_sandstone_golem', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
 ] as const;
 
 interface Part {

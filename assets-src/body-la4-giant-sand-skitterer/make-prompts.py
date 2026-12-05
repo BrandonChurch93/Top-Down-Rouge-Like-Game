@@ -48,6 +48,11 @@ BODY = {
                  "wing-cases part, no stinger, no tail and no rider. Nothing on it glows. No sand, no dust and no steam are "
                  "painted. Its colours are cobalt blue, blue-black and burnished gold; there is no magenta and no crimson "
                  "anywhere on it. No marks, no signs and no letters on anything."),
+        # the painter's judgement on the reference ground (proof/, the lead's order of Dec 4, 2026, 3:53 PM MT): its dark
+        # legs and antennae are what carries it on its own sand, so no sheet may thin them
+        'whole': ("Its six legs and its two antennae are as thick and as dark as in image 1 in every pose, never thinner, "
+                  "and where the pose allows each leg stands clear of the others; the gold shell plates behind the head "
+                  "carry a few large notches, as in image 1."),
     },
     'pieces': [
         P('move', 'the scuttle, the card\'s gait', [(204, 'Travels at Walk with a rapid, clattering six-legged scuttle straight toward the knight, antennae sweeping ahead')],
@@ -110,7 +115,7 @@ BODY = {
             ('hook-strike-1', "The bite: the head shot forward to its full reach, the two mandibles snapped shut and "
                               "crossed over one another at the very front of the figure, against the empty background, "
                               "the antennae still back.")),
-          pick='one key of the strike, the card\'s own count (`game-plan/ENEMIES-behaviours.md` l.108 gives the regular\'s move three; this card dresses it on one impact pose): a QUESTION to the lead, my pick the card.'),
+          pick='one key of the strike, the card\'s own count (`game-plan/ENEMIES-behaviours.md` l.108 gives the regular\'s move three; this card dresses it on one impact pose): the card, RULED by the lead (Dec 4, 2026, 3:53 PM MT).'),
         P('hook-recovery', 'the recovery of the inherited Giant Hook', [(212, 'Recovery (3 poses across 0.50 s): head overextends forward; mandibles uncross slowly; front legs reset to Walk')],
           B("These three are the recovery after the bite; it is open, and none of the three looks like a wind-up: the "
             "mandibles are never spread wide and the head is never drawn back.",
@@ -119,7 +124,11 @@ BODY = {
             ('hook-recovery-2', "Recovery two: the head lifted a little, the mandibles uncrossed and a little apart, "
                                 "the shell levelling."),
             ('hook-recovery-3', "Recovery three: level again, the front legs stepped back in under the shell to their "
-                                "walking place, the mandibles half open, the antennae forward.")),),
+                                "walking place, the mandibles half open, the antennae forward.")),
+          again={2: "Mind this above all, since the last try got it wrong: the tip of the last figure's antenna was cut off by the "
+                    "right edge of the picture. All four figures stand whole inside the picture, with a clear empty margin "
+                    "between the first figure and the left edge and between the last figure and the right edge; draw the "
+                    "figures a little smaller if that is what it takes."}),
         P('cry-tell', 'the wind-up of Warcry Rally, here Carapace Chitter', [(216, 'Tell (3 poses): rears high onto its four hind legs, cobalt belly exposed; drums its front legs rapidly against its gold-trimmed wing-cases; throws mandibles wide and vibrates its parted shell plates')],
           B("These three are the wind-up of its call; it stands in the same place in all three, reared up on its four hind "
             "legs, and each pose is a clearly different silhouette from the one before.",
