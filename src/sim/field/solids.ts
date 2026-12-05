@@ -156,6 +156,14 @@ function solidOfBridgeCell(ctx: Ctx, seed: number, len: number, i: number): Soli
 const PILLAR_COUNT: SettingName = 'courtyard_pillar_count';
 
 /**
+ * R125 (the lead's row of Dec 4, 2026, 5:38 PM MT): how many times the builders of a walled yard's solids
+ * have run since the module was loaded: the pillars' (courtyardSolids) and the walls' and gates'
+ * (courtyardEdges). A count for a test alone ("the builders of the walls and of the pillars are called once a
+ * level and not again over a ride (a counter)"): no rule and no picture reads it, and no answer hangs on it.
+ */
+export const BUILDS = { pillars: 0, walls: 0 };
+
+/**
  * The pinned pillars of the Walled Courtyard (BALANCE-feel.md l.305, `LR91`: "every Walled Courtyard level
  * places exactly courtyard_pillar_count = 8 pillars using the named Small solid size class ... arranged
  * symmetrically in two diagonal rings measured in L from centre (0, 0)"). Their places are the plan's own
@@ -172,6 +180,7 @@ const PILLAR_COUNT: SettingName = 'courtyard_pillar_count';
  * it (clearSolids).
  */
 function courtyardSolids(ctx: Ctx): Solid[] {
+  BUILDS.pillars += 1;
   const points = courtyardPillars();
   if (points.length !== ctx.data.number(PILLAR_COUNT)) {
     throw new Error(`the plan places ${points.length} pillars in the Courtyard (BALANCE-feel.md l.305) and ${PILLAR_COUNT} is ${ctx.data.number(PILLAR_COUNT)}`);
@@ -285,6 +294,7 @@ function wallsOfMap(state: State, ctx: Ctx, x0: number, y0: number, x1: number, 
     if (touches(s.shape, x0, y0, x1, y1)) out.push(s);
   };
   if (mapShape(state) === WALLED_COURTYARD) {
+    BUILDS.walls += 1;
     const b = bounds as { x0: number; x1: number; y0: number; y1: number };
     const gates = gatesOf(state, ctx);
     const past = r + r;
@@ -358,6 +368,12 @@ export function gatesNear(state: State, ctx: Ctx, pos: Vec, reach: number): Fiel
   }
   return out;
 }
+
+/**
+ * R125: let go of what is kept of the level's solids, so that the next ask builds them anew. For a test that
+ * holds the kept reading against a fresh build. Nothing is kept yet: every ask builds.
+ */
+export function forgetSolids(_state: State): void {}
 
 /** True for a solid that is the map's own edge: a wall or a gate (the contract's classes, types.ts SolidClass). */
 function ofMapEdge(s: Solid): boolean {
