@@ -196,6 +196,8 @@ class Loop implements Sim {
           input.hudOver?.map((p) => ({ part: p.part, x: p.x / VIEW_UNITS_PER_L, y: p.y / VIEW_UNITS_PER_L, w: p.w / VIEW_UNITS_PER_L, h: p.h / VIEW_UNITS_PER_L })),
           // R96: the tray's foot rides the same input, in the same unit; absent is none.
           input.hudTray === undefined ? undefined : input.hudTray / VIEW_UNITS_PER_L,
+          // O592: the row's foot rides the same input, in the same unit; absent is none.
+          input.hudRow === undefined ? undefined : input.hudRow / VIEW_UNITS_PER_L,
         );
         // Contract 2: the window of the solids follows the view at once, under a closed gate too, where no
         // step of the field runs. It draws nothing and moves no body.
