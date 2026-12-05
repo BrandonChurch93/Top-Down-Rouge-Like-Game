@@ -27,7 +27,7 @@ HAND-IN: agent/signs-b b83ad571941b897cb57bcd20ef1b263287aa0da2 (the measured sh
 ### All the Firefox runs of the night (17 that passed section 8; the file moved between them)
 
 - Sections 1 to 8 (the save across page loads, two tabs, Take over, J20, the silent tab, the guard, the hiding): 26 of 26 lines PASS in each of 17 runs, 0 FAIL in any.
-- 9a: 0 LATE of 2,565 takings (3 runs of 500, 8 of 120, 6 of 21).
+- 9a: 0 LATE of 2,685 takings (3 runs of 500, 9 of 120, 5 of 21).
 - 9b: 0 LATE of 52 takings in each of the 14 runs that reached its end.
 
 ### What Firefox does differently (MEASURED), and what the check now says for it
