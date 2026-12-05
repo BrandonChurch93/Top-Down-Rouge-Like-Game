@@ -13,7 +13,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } 
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { NARROW, ROOT, SIDE_MOST, SRC, WELLS, build, overSide, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
+import { NARROW, ROOT, SIDE_MOST, SIDE_NAME, SRC, WELLS, build, overSide, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -55,6 +55,26 @@ describe('the most a side of one picture of the kit may be', { timeout: READS_MS
     // The plan's own ceiling for a sheet stands over it (game-plan/STORES.md l.175, the data's sprite_sheet_side_max_px).
     expect(SIDE_MOST).toBeLessThanOrEqual(settings.sprite_sheet_side_max_px!.value);
     expect(narrow.side, 'the index of the narrowed pictures was made for this side').toBe(SIDE_MOST);
+  });
+
+  // Addendum 028, rule 7 (kit/addenda/028-the-largest-side-of-a-shipped-picture.md): "Until the data's row stands, the
+  // packer and the kit hold the number as a marked constant that names this addendum; once it stands they read it by
+  // name." The row stands on main e72159e3 (src/data/settings.json, shipped_picture_side_max_px).
+  it('is the data\'s setting read by its name, typed in neither script of the kit', () => {
+    const settings = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8')) as Record<string, { kind: string; value: number; unitInValue?: string }>;
+    const row = settings[SIDE_NAME];
+    expect(row, `src/data/settings.json holds no ${SIDE_NAME}`).toBeDefined();
+    expect([row!.kind, row!.unitInValue]).toEqual(['number', 'px']);
+    expect(SIDE_MOST).toBe(row!.value);
+    // Neither script gives the name a number of its own: the line that names the side holds no digit after its `=`.
+    const script = readFileSync(join(ROOT, 'pipeline/art/ui_kit.mjs'), 'utf8');
+    const line = script.split('\n').find((l) => l.startsWith('export const SIDE_MOST ='));
+    expect(line, 'pipeline/art/ui_kit.mjs names SIDE_MOST').toBeDefined();
+    expect(/=\s*\d/.test(line!), line).toBe(false);
+    expect(line).toContain('SIDE_NAME');
+    const baker = readFileSync(join(ROOT, SRC, 'narrow/make.py'), 'utf8');
+    expect(baker, 'the baker reads the same setting by the same name').toContain(SIDE_NAME);
+    expect(/SIDE_MOST = \(\\d\+\)/.test(baker), 'the baker no longer reads a typed number out of the script').toBe(false);
   });
 
   it('the guard names a picture over the side by its file and its size, wide or tall, and passes one of the side', () => {

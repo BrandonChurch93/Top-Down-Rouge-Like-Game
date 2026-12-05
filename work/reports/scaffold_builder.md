@@ -1,5 +1,82 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 9:32 PM MT, Dec 4: HAND-IN, order O882: THE APP'S ICON IS ON ITS ROAD (the page names the kit's pictures; a web manifest of icons alone)
+
+HAND-IN: agent/signs-b 289d579ad1ef684d3f2f30ac24add476a02cd601 (the measured sha; this report is the commit after it and moves no other file). It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 (the landed t43) by a merge. Over that main, 3 paths and this report: index.html, public/manifest.webmanifest (new), tests/page/icon.test.ts (new). src/data/MANIFEST.json NOT moved. No picture of the kit repainted or moved: the eight files of public/assets/ui/icon/ are byte for byte the kit's (the test holds each against assets-src/ui-kit/icon/icon.json by sha256).
+
+### What was built
+
+- index.html l.8 to l.14: the empty icon (`href="data:,"`) is gone; in its place, three lines the plan asks and one for the manifest: `rel="icon" sizes="32x32" href="./assets/ui/icon/favicon-32.png"`, `rel="icon" sizes="16x16" href="./assets/ui/icon/favicon-16.png"`, `rel="apple-touch-icon" sizes="180x180" href="./assets/ui/icon/apple-touch-icon.png"`, `rel="manifest" href="./manifest.webmanifest"`. No `type` attribute (the plan names none). MEASURED: the build keeps each `./assets/...` path as typed (a path that starts at the root is rewritten by the build; I typed the form it writes).
+- public/manifest.webmanifest: `icons` alone, four entries in the plan's order (maskable 512, maskable 192, any 512, any 192), each with `src`, `sizes`, `purpose` and no more. Written by the test's own tool (`PAGE_ICON_WRITE=1 npx vitest run tests/page`), never by hand: sizes and purposes are read from the plan's section, file names from the kit's record.
+- tests/page/icon.test.ts (10 tests, a new folder of mine; time limits named: 60,000 ms for a read, 240,000 ms for the one that bundles): reads what is asked from game-plan/SCREENS-menus.md `### UI9-4: chosen app icon` and which file is which from assets-src/ui-kit/icon/icon.json; bundles the site once into out/work/page-icon/<pid> (removed after) and holds: the source page has exactly the plan's icon lines and no empty icon; every path relative; each file is the kit's picture of the size its line and name say, byte for byte; the built page keeps the lines; the files stand in the built site at their sizes (PNG header read); hostcheck's own readers (loadedPaths, checkSite) find no fault on the built site; the manifest in the built site equals the carried one; the carried one equals what the plan and the record derive; keys `icons` only; entry keys `src`, `sizes`, `purpose`; each purpose and size once; none combined as `any maskable`.
+
+### PICK: a web manifest, yes, of `icons` and nothing more (the order's point 2)
+
+The lines built to, quoted:
+- game-plan/SCREENS-menus.md l.441: "Web app manifest (`manifest.webmanifest`) and browser tabs: separate `purpose` `maskable` (`512x512` and `192x192` opaque `sRGB` PNG, zero transparent pixels, centered 40 percent radius safe circle) and `purpose` `any` (`512x512` and `192x192` `sRGB` PNG) entries, never combined on one entry as `any maskable` ... plus `32x32` and `16x16` PNG favicons and `favicon.ico`".
+- game-plan/SCREENS-menus.md l.438: "plus `180x180` `apple-touch-icon.png` for Safari home-screen bookmarks (PROPOSAL)".
+- game-plan/LEAD-RULINGS.md l.216 (LR159): "separate `purpose` `maskable` and `purpose` `any` web app manifest PNG entries at `512x512` and `192x192` (never combined as `any maskable`, and opaque with zero transparent pixels); `180x180` `apple-touch-icon.png`; and `32x32` and `16x16` PNG favicons plus `favicon.ico`. `SCREENS-menus.md` (`### UI9-4: chosen app icon`) owns this export list".
+- game-plan/STORES.md is SILENT on a web manifest. Its one icon line is l.181 (section 4, seam 14, M12.14): "The icon exists at 1024 px square with no transparency. ... Proved by: the file."
+
+Why yes: the plan names the file (`manifest.webmanifest`) and its entries; an entry of a manifest that does not exist is no entry. WHERE THE PLAN IS SILENT, the field is LEFT OUT: name, short_name, start_url, display, theme_color, background_color, orientation, scope, id, and `type` on an entry. A browser will therefore not offer an install from this manifest (STATED from the browsers' own rule that an install asks a name and a start address; NOT measured); it serves as the list of home-screen pictures and no more. TO UNDO, if the plan is read as silent: the manifest line of index.html, public/manifest.webmanifest, the last describe block of the test and its one built-manifest test.
+
+`favicon.ico` ships at assets/ui/icon/favicon.ico (the kit's) but the page does NOT name it: the order names the 32 and 16 pixel cuts, and a browser asks `/favicon.ico` at a site's root only when the page names no icon. Say the word and it is one line more.
+
+### Measured, all on 289d579ad, alone on this machine (nothing beside), 9:29:31 to 9:31:53 PM MT
+
+- RED first, MEASURED: f9410be38 (the test alone, the page still with the empty icon): 10 of 10 tests failed, 9:17 PM MT. Green on the next rev (fa2d127d6) and on the hand-in.
+- tsc --noEmit: exit 0 (9:29:31 PM start).
+- My folders and the quick list (tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, and beside them tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways): 42 of 42 files passed, 747 tests passed, 1 skipped, 0 failed, 55.02 s, exit 0 (9:29:40 PM start).
+- npm run build: exit 0 (9:30:40 PM start): dist/ holds 3,658 files, 119,267,429 bytes; paths in dist/index.html that are not relative: 0; outside addresses: 0.
+- npm run hostcheck -- --no-build: exit 0: "hostcheck: paths the site loads: 3722 checked, 0 not relative or not in the site"; "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- THE GATE'S READER OF M12.14 (the order's point 3), by the reader's own code alone (ledgerPictures and pictureOf of tools/gate.mjs; readM12, seamsLedger, storeSeams of tools/lib/gate2.mjs), its line: "M12.14 PASS: seam 14 (game-plan/STORES.md l.181: "The icon exists at 1024 px square with no transparency"): proof the picture assets-src/ui-kit/icon/store/app-icon-1024.png: 1024 by 1024 px (the plan's line asks 1024 px square), no alpha channel and no clear colour, 0 pixels that are not opaque, colour space sRGB (the chunk sRGB) ...; the plan asks: the file." SAID PLAINLY: the reader's four words are PASS, FAIL, NOT BUILT and NOT DUE (tools/lib/gate2.mjs l.6); it reads PASS, which is its word for built, and it read PASS on main before my rev too: seam 14 is proved by the 1024 px file, which the kit made, not by the routing. The whole gate was NOT RUN.
+- A real browser (Chromium 159.0.8154.6, headless, dist/ served on this machine): each of the three lines answers 200 and decodes at its named size (32, 16, 180); the manifest answers 200 with keys `icons`; its four pictures answer 200 and decode at 512, 192, 512, 192; answers that are not 200: 0; console errors and warnings: 0; 361 answers.
+- npm run marks: exit 0, "marks: PASS  645 pictures read of this tree (645 named by a row of ASSETS.md, 0 with no row)". The picture ledger (--check): "picture-ledger: PASS".
+- CONTROLS, MEASURED on fa2d127d6 (same three paths, the base one main earlier), 9:18:40 to 9:20:32 PM MT, each a fault put in, the test run, the fault put back; each RED: I1 a path from the root (3 failed); I2 the 32 line names the 16 file (2); I3 a file the kit never made (3, the host check among them); I4 the empty icon kept beside (1); I5 the home-screen line gone (6); I6 the manifest gains a name (2); I7 "any maskable" on one entry (3); I8 an entry gains a type (2); I9 no manifest line (2); I10 a manifest picture gone from public/ (1); I11 the home-screen file replaced by the 32 px bytes (2). NOT run again on the hand-in sha (the three paths are byte-equal there).
+
+### NOT measured, and what stands open
+
+- NOT MEASURED: an iPhone's home screen; any installed browser's own reading of the manifest (headless Chromium did not fetch the manifest by itself; I fetched it); whether a browser offers an install (STATED above: it should not).
+- The whole npm test was NOT RUN: no file outside my folders moved (index.html is the scaffold's; public/manifest.webmanifest and tests/page/ are new and mine), as the order allows.
+- The stored rides: STATED not moved (no path of src/, bots/, replays/, judged/ touched), not measured.
+- Opaqueness and the safe circle of the pictures are held by the kit's own tests, not by mine; mine holds sizes and bytes.
+- kit/PROGRESS.md l.598 (Decision 15: the empty icon, "When the game has an icon of its own it takes this line's place") is now overtaken; kit/ is not mine to edit.
+- Other pages of the tree that keep an empty icon (working pages, not the game's page) were not touched.
+- Disk after the build: 2.5 GB free.
+
+## 3:49 PM MT, Dec 4: HAND-IN for the round after: DELETE SAVE BROUGHT A DELETED PROFILE BACK after a taking whose removals failed; found by running what stood NOT RUN, mended red first
+
+HAND-IN: agent/signs-b 3e5dd274e7fad6e368d6922a40432b94cca83d52 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It holds origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 by a merge (so main a5415529). Over that head, 3 paths: src/app/save/saves.ts, tests/app/save/delete.test.ts (new), tests/app/save/page-check.mjs. The trailer once on each of my 7 commits over the head.
+
+### What it is
+
+The open line of my mails since 10:03 AM: "NOT RUN: a holder-before's name that a taking failed to remove; Delete does not look for it". DECISION (mine; what, why, where): run it, because GAME-PLAN-settings.md l.70 says Delete "clears local profile, active run and receipts" and a save that comes back after a Delete is the one thing a Delete must not do. It was a fault.
+
+- THE FAULT, MEASURED (RED rev f4d5e8dd, tests/app/save/delete.test.ts, 3 of 4 failed): a page holds the claim with a wallet and a ride; a second page takes over while the store answers no removal (the taking swallows that, by its own comment: "A removal that fails leaves a name no page reads; the next taking removes it"); the second page's Delete save answers saved; the NEXT LAUNCH says local "loaded" with the wallet of the holder before. Cause, STATED from saves.ts: Delete cleared this page's own name and the plain name only; a launch whose holder's name holds no account looks for the account under the name of a holder before (addendum 021, rule 7, `accountBefore`), and found the one the taking could not remove. A page that reads beside the deleter showed that wallet too, and its Take over brought it.
+- HOW LIKELY, STATED and not measured in a browser: it needs a removal that fails while writes go through, in a page that lives on (a page cut in mid-taking is healed by the next taking, MEASURED by the older test (e)). A browser's storage does not fail a removal on asking; I know no way to make Chromium do it. So the fault is real in the code and rare in play.
+- THE MEND, 031283c7, src/app/save/saves.ts: the taking's step 4 is now a function, `sweep` (the names of the holders before this page and of them only: a lesser count, or the old build's name of a ride; never this page's own names, never the plain name of the account), and `deleteAll` calls it. PICK in the code (settings l.70 with addendum 021 rule 7): the sweep comes FIRST, while the wiped account still stands under this page's name, so that a removal that fails at the Delete itself leaves "not saved" and a launch that finds the wiped account, not the one before it. The taking does what it did (the same filter, the same order).
+- THE FIVE TESTS (each with the named limit of 240,000 ms): the launch after Delete is a first launch; Delete leaves no name of an account or a ride under whatever holder, the device's settings stay; a page that reads beside the deleter shows a first launch and its Take over brings a new profile; a removal that fails at the Delete itself (not saved, the next launch wallet 0, and that launch removes the name left); on a store that cannot list its keys the launch after Delete is a first launch.
+- SAID PLAINLY: the last of these was GREEN on the red rev (a store that cannot list its keys never finds a name of a holder before), and the fourth was added with the mend, not in the red rev. Both have a control below that makes them red. No expect of an older test was moved.
+- CONTROLS, MEASURED on the mend's files before the merge with 19c2c122, 2:46:15 to 2:49:22 PM MT, tsc 0 under each, tests/app/save run whole under each, each put back: D1 Delete does not sweep: 4 failed (delete.test.ts); D2 the sweep after the own name and the plain name are cleared: 1 failed (the fourth test); D3 the sweep leaves the rides: 2 of delete.test.ts and at least 9 of hiding.test.ts and tabs.test.ts; D4 the sweep leaves the accounts: 4 of delete.test.ts and at least 9 others; D5 the taking gives the sweep no known keys: 2 failed (the fifth test and rule 5's own in hiding.test.ts); D6 the sweep takes this page's own count too: 2 failed (hiding.test.ts).
+- IN A REAL BROWSER: page-check line 11 (90c7d594, 3e5dd274): the check reads the records the first tab kept under its name, lets a second tab take over (MEASURED: the names go), writes those very records back under the first tab's name, as a removal that failed leaves them, then Delete save in the second tab and a launch. THE LIMIT, STATED: the case is laid by the check; the browser was not made to fail a removal. RED CONTROL, MEASURED with D1 in the tree, 2:58:25 to 3:05:06 PM MT: exit 1, 1 FAILED, line 11: 4 names left, the launch says local "loaded"; put back.
+
+### What was measured on 3e5dd274, each alone on the machine
+
+- WHOLE RUN: 3:05:36 to 3:41:29 PM MT, exit 0, 1,048 of 1,048 test files, 16,573 tests passed, 6 expected fail, 78 skipped, 15 todo, 0 failed, 2,141.23 s (log /tmp/whole-V.log, not committed). No red file.
+- tsc exit 0 (on b5c823ba, the commit before; 3e5dd274 changes one line of words in page-check.mjs, which tsc does not read). Quick list on the mend before the merge: 12 of 12 files, 296 passed; NOT run again alone after the merge: the whole run holds every file of it.
+- THE OLDER-BUILD CHECK, Chromium: 3:41:43 to 3:41:59 PM MT, exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN.
+- THE PAGE CHECK, Chromium: 3:42:05 to 3:48:54 PM MT, exit 0, ALL PASS, 39 judged lines, 0 FAIL; 9a 0 LATE of 500, 9b 0 LATE of 52; line 11: 4 records laid, 0 names left after Delete, the launch says local "new", wallet 0.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/, replays/ or judged/ differs from the head). NOT MEASURED by a replay.
+
+### NOT DONE, NOT RUN
+
+- Main moved to c6df503f while the run went (6 files of kit/ and work/: addenda 026 and 028, BUILD-57B, BUILD-58). NOT merged: the lead's mail of 2:56 PM asks for 19c2c122 by a merge.
+- A one-writer page (a browser with no locks or no channel) does not sweep at Delete: it holds no token, and its launch never looks under a holder's name. STATED from the code, no test of it.
+- Delete save pressed in an OLDER build's page: nothing built (the manager, BUILD-55).
+- halt()'s comments still name BUILD-55 point 2 and not addendum 024, which says the same; not changed.
+- The boss roles' builder's mail of 3:46 PM (the roles write Enemy.pose): MEASURED by search, no test of mine and no card of mine reads Enemy.pose; nothing to do.
+- Other browsers than Chromium: NOT COVERED (O511).
+
 ## 1:24 PM MT, Dec 4: THE ONE SHA for the next trial: dbc364e5, the A7 cure and halt() on the trial's head 0592589f AND main 204ce03a; whole run: one red file, the head's own
 
 HAND-IN: agent/signs-b dbc364e5981629f55625f32f600f016a519eb646 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 79bb0625 (the section below: the rev merged with origin/trial/t39 0592589f) with its report, merged with main 204ce03a791ecdf6fc3830205048a1d4bcc484a0, which moved while the first run went (the manager's BUILD-53 to 57, addenda 024 and 025, update 25). It takes 79bb0625's place, so that the handed sha holds no older main. Merge, no rebase, no force; no conflict (kit/REQUESTS.md merged by git itself; I edited no file of kit/); the trailer once on each of my 12 commits over the head and main.
