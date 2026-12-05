@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 130 in work, NOT a hand-in (10:39 AM MT, Dec 5, 2026): what the lead ruled on rev 129, and what is laid so far
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- TAKEN for T48 by the lead's mail of 10:23 AM MT (STATED): rev 129 692e832d485d19bcd38082189f075c2c622464a7 on `agent/phase2-map`; PARTS 5 05fa448f on `agent/parts`. The eleven picks of rev 129 stand, by the same mail.
+- MY QUESTION of rev 129 (who owns the sink's cut foot) is answered by the lead's mails of 10:23 and 10:27 AM MT (STATED): the word is the contract's builder's, on T48's list; its reader in the scene is the scene's builder's, built red first and riding T48; its use is the floors' builder's. Row O1574 stays under the floors' builder and waits on T48; a row for the scene's reader is laid.
+- A FAULT OF MINE in rev 129, told me by the weapons' helper at 10:28 AM MT: row O1529 stood open though its file is green on T47's union and its join by the helper's own measure, which its report held at the fetch of 9:53 AM MT. The row closes in rev 130 with the fault named.
+- IN WORK, not pushed: rev 130 lays the 23 reports of other owners that moved by the fetch of 9:53 AM MT, the lead's mails of 10:23, 10:27 and 10:34 AM MT and the scene's builder's answers of 10:26 AM MT. Sixteen of the 23 reports are read and laid at this writing; the bodies', the effects', the marks', the kit's and the sheets' painters' are not.
+- NOT RUN: `npm test`, tsc, the build (no whole run for a rev of the list alone). No still and no page looked at.
+- OWED BY ME STILL: `work/LAND1.md` on the landed tree (row O1215); the one child of PARTS 5 on the union's sha at T48's cut.
+
 ## OWED rev 129, HANDED IN (10:21 AM MT, Dec 5, 2026): the landing rev of T47 on main 1fe21cdc, with the rows of this morning
 
 - `src/data/MANIFEST.json`: NOT MOVED by me. The landing of T47 moves no file of `src/data/` over 5c604899 (MEASURED by `git diff --name-only 5c604899 1fe21cdc -- src/data`, empty).
