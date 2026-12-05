@@ -296,7 +296,12 @@ export class LevelView implements LevelScene {
   private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']> } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
-    picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false),
+    // The twelfth number, `cutFoot` (cutFootOf below): the contract's word on agent/contract-t48, read here
+    // before it is on main; a call with eleven numbers is as it was.
+    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add = false, cutFoot?: number) => {
+      if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+      else this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false);
+    },
     // A frame's shape in one colour, made at the draw (table.ts, PictureSink.shapeOf; flat-picture.ts).
     shapeOf: (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add, true),
     part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1),
@@ -1217,6 +1222,29 @@ export class LevelView implements LevelScene {
     pic.blendMode = add ? 'add' : 'normal';
     pic.visible = true;
     return pic;
+  }
+
+  /**
+   * A picture less its foot (the contract's builder's sentence of Dec 5, 2026, src/contracts/world.ts,
+   * WorldSink.picture, `cutFoot`, on agent/contract-t48 461e781b; the lead's ruling of 9:15 AM MT): "the share
+   * of the whole frame's height that is NOT drawn, taken from the frame's own lower edge (its foot, in the
+   * frame's own space: before the mirror and before the turn ...). What is left is drawn exactly where it
+   * lies when the frame is drawn whole ... 1 or more: nothing is drawn." Laid as a piece (`piece`): the
+   * frame's rows from its top down to the cut, every column, so nothing is moved, scaled or stretched.
+   * A frame that lies turned in its sheet is laid whole, as a piece of it is ("more is seen, never less").
+   * A wrapper of the scene that hands a painter's call on (table.ts: a solid that gives way, a dimmed
+   * thing) does not say the number yet, and the frame is then whole: the contract's own leave, until the
+   * word is on main.
+   */
+  private cutFootOf(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, cutFoot: number): void {
+    if (cutFoot >= 1 || sx === 0 || sy === 0) return;
+    const texture = frameOf(name);
+    if (!texture || !(texture.height > 0)) return;
+    const h = texture.orig.height;
+    const py = (ay ?? texture.defaultAnchor?.y ?? 0.5) * h;
+    const ky = sy / h;
+    // The rows that stay, on the picture's own ground: from the frame's top to the cut (a mirrored picture runs the other way; `piece` holds the box to the frame).
+    this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, -Infinity, y - py * ky, Infinity, y + (h * (1 - cutFoot) - py) * ky);
   }
 
   /**
