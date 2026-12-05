@@ -2,7 +2,10 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE CARD'S COPY FREED AT A RIDE'S TELLING, BUILT ON ONE SWITCH (Dec 4, 2026, 5:22 PM MT)
+## THE CARD'S COPY FREED AT A RIDE'S TELLING, BUILT ON ONE SWITCH (Dec 4, 2026, written 5:19 PM MT, the runs added 6:08 PM MT)
+
+(The head of this entry first read 5:22 PM MT: it was written at 5:19:31 PM by the machine's clock, a time typed
+before the clock was read. My slip.)
 
 RULED by the lead, 5:04 PM MT: "YES, BUILD THE ONE PICK on origin/trial/t42 4948a563 for the round after, red
 first: at the ride's telling the loader frees the card's copy of the kit's rows of over and of every single
@@ -53,6 +56,22 @@ floor.iron 6 MB and the hand's singles laid again), iPad 16.1 (6.8), wide 13.0 (
 THE AIM OF 189 MB: the first count is under it in all four windows; the ride's peak (after Defeat) is not:
 207.9 to 217.6. What is over it then is the kit's rows of run (50 MB, ruled: stay) and what Level up and Defeat
 lay again.
+
+THE RUNS, MEASURED on my machine, niced:
+- THE WHOLE `npm test` on 5711e22ac (my code and this report on the bare cut 4948a563), ALONE, nothing beside
+  it: 5:19:43 to 5:58:35 PM MT. plan-values passed, tsc 0; 1,091 files, 5 failed, 1,086 passed; 17,318 tests:
+  16 failed, 17,204 passed, 6 expected fail, 77 skipped, 15 todo. The five red files are the five the lead
+  named at 5:50 PM MT as the cut's own pictures (tests/world/sheets/held and passed, tests/world/kit/ui_kit and
+  ui_kit.side, tests/ui/paint-hold-ride, 12 of its 18), and no other.
+- c950397a3 = 5711e22ac + the merge of origin/trial/t42 425af596 (the joined head 5e31edd5 and main's
+  1ef7bfec, three paths of kit/), no conflict; src/data/MANIFEST.json equal to the trial's. On it: tsc 0; the
+  quick list with tests/world/sheets (tests/ui, tests/app, tests/packs, tests/doorways, tests/world/kit,
+  tests/world/sheets and four files), 5:59:09 to 6:06:49 PM MT: 228 files, 228 passed; 2,339 tests: 2,336
+  passed, 1 expected fail, 2 skipped (the five files green on the join); `npm run build` 0, dist 3,655 files,
+  115,472,994 B; hostcheck PASS. NO whole run on the merged head (the lead, 5:50 PM MT: "no second whole run is
+  owed for them"); the join's own code is under the lead's whole test.
+- THE PROOF ABOVE WAS MEASURED ON THE BARE CUT: its register (floor.iron a row of over), its kit's pictures and
+  its stored ride. Not measured again on the joined head in this entry.
 
 ## A MEASURE, NOTHING BUILT: THE CARD'S COPY FREED BY THE LOADER'S OWN HAND AT A RIDE'S TELLING (Dec 4, 2026, 5:02 PM MT)
 
