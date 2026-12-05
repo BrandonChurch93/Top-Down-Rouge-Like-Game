@@ -533,15 +533,21 @@ describe('Lost in the Dust, the stronger form\'s eyes blink at key 3 (game-plan/
     expect(blinks(f, open, end)).toEqual([at]);
   });
 
-  it('the stronger form: not said in the search before key 3 begins', () => {
+  it('the stronger form: not said while the Moth comes down to the cloud, nor in the search before key 3 begins', () => {
     const f = moth(true);
-    const open = opened(f);
+    const cloud = burst(f);
+    swoopDue(f, { x: cloud.x, y: cloud.y });
+    expect(dust(f).lost).toEqual({ cloud: cloud.id });
+    const lost = f.state.clock.tick;
+    until(f, () => f.fight.open, 'the Moth lands and searches');
+    const open = f.state.clock.tick;
+    expect(open).toBeGreaterThan(lost);
     const at = keyTick(f, open, blinkKey());
     until(f, () => f.state.clock.tick === at - 1, 'the tick before key 3');
     expect(f.fight.open).toBe(true);
-    expect(blinks(f, open, at - 1)).toEqual([]);
+    expect(blinks(f, lost, at - 1)).toEqual([]);
     tick(f);
-    expect(blinks(f, open, at)).toEqual([at]);
+    expect(blinks(f, lost, at)).toEqual([at]);
   });
 
   it('the plain form never says it: not in the search, nor anywhere in a loop', () => {
