@@ -1507,6 +1507,52 @@ function zoom(factor: number): { viewW: number; viewH: number; pxPerL: number } 
 }
 let zoomed: State | null = null;
 
+/** The rules' view as it stood before viewAt drew it at another size; null where it stands as the rules gave it. */
+let viewKept: { w: number; h: number; zoom: number } | null = null;
+
+/**
+ * For the sheets of the field's zoom (Brandon's words of Dec 5, 2026, 11:53 AM MT; the lead's order of
+ * 12:39 PM MT; zoom-still.mjs): the view of the run in hand DRAWN `factor` times its own size about its
+ * middle, with the rules' zoom word times the same (work/CAMERA.md: w and h are the base's times the zoom).
+ * It is the page's hand on the state for ONE picture: viewBack() puts the rules' own view back, and the run
+ * is ridden on only after it, so no rule ever reads the forced view. Nothing of the scene is told: the scene
+ * draws state.view (model.ts, cameraAt: a view the model was not ticked with is drawn as it stands).
+ * Gives the scale and where the knight stands in px of the canvas, the clock, how many bodies live and how
+ * many of them stand inside the view drawn, and the regulars nearest the knight (from him, in L).
+ */
+function viewAt(factor: number): { pxPerL: number; x: number; y: number; tick: number; clockS: number; overlay: string; zoomOfRules: number; viewW: number; viewH: number; live: number; shown: number; near: { dx: number; dy: number; r: number; body: string }[] } {
+  const st = need();
+  if (!(factor > 0)) throw new Error(`A zoom is above 0, got ${factor}`);
+  const v = st.view;
+  if (!viewKept) viewKept = { w: v.w, h: v.h, zoom: v.zoom };
+  v.w = viewKept.w * factor;
+  v.h = viewKept.h * factor;
+  v.zoom = viewKept.zoom * factor;
+  const px = Math.max(width / v.w, height / v.h);
+  const me = st.rider.pos;
+  const live = st.enemies.filter((e) => !e.gone);
+  const near = live.filter((e) => e.form === 'regular')
+    .map((e) => ({ dx: e.pos.x - me.x, dy: e.pos.y - me.y, r: e.radius, body: e.body }))
+    .sort((p, q) => Math.hypot(p.dx, p.dy) - Math.hypot(q.dx, q.dy))
+    .slice(0, NEAR_KEPT);
+  return {
+    pxPerL: px, x: width / 2 + (me.x - v.x) * px, y: height / 2 + (me.y - v.y) * px, tick: st.clock.tick, clockS: st.clock.tick / settingNumber('sim_step_hz'),
+    overlay: st.run.overlay ? st.run.overlay.kind : 'none', zoomOfRules: viewKept.zoom, viewW: v.w, viewH: v.h, live: live.length,
+    shown: live.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length, near,
+  };
+}
+/** How many of the nearest regulars viewAt names: the page's own, no number of the game. */
+const NEAR_KEPT = 8;
+
+/** The rules' own view put back after viewAt. */
+function viewBack(): void {
+  if (!viewKept || !shown) return;
+  shown.view.w = viewKept.w;
+  shown.view.h = viewKept.h;
+  shown.view.zoom = viewKept.zoom;
+  viewKept = null;
+}
+
 /**
  * What the floors of the screen come to at the picture last shown: the width of a mark's line and the height
  * and stroke of a digit, in pixels and in points, for marks of the sizes given (in L). The same rows of the
@@ -1554,6 +1600,8 @@ const sceneDev = {
   loadUnderKnight,
   loadBreath,
   loadNumbers,
+  viewAt,
+  viewBack,
   loadWallFoot,
   /** Takes a hazard off the state in hand (point-still.mjs: the same picture with and without its mark). */
   dropHazard(id: number): void {
