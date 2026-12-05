@@ -139,6 +139,18 @@ PIECES = {
     # take ... MEND BY SCRIPT"), NOT APPROVED.
     'divider.arm.png': {'take': 'original/takes/divider_t1.png', 'divider': 'arm'},
     'divider.star.png': {'take': 'original/takes/divider_t1.png', 'divider': 'star'},
+    # KIT 36. The square tick badge, empty (the layouts lay `icon.tick` over it): take 1, a WORKING PICTURE, NOT
+    # APPROVED, cut and laid by the lead's word of Dec 5, 2026, 8:26 AM MT ("YES, cut it and lay it ... It stays a
+    # working picture, NOT APPROVED"). It stands as the tool drew it: its alpha lifted, cut to its drawn box,
+    # reduced nowhere here (the trim's plan reduces a plate once, by its height: pipeline/art/ui_kit.trim.mjs).
+    # A plate: its two caps are its slanted corners with the upright rim (`plate_caps`), the flat middle its run.
+    'badge.iron.png': {'take': 'original/takes/badge_tick_t1.png', 'plate': True},
+    # KIT 36. The round seat of a button's icon: take 1, a WORKING PICTURE, NOT APPROVED (the lead's word of Dec 5,
+    # 2026, 8:26 AM MT: "the seat a kit picture, the rule drawn by the layout as its other gold lines are,
+    # hair-thin as UI5-1 has it; no second take"). The take holds the seat and, right of a clear gap, a rule: the
+    # seat alone is taken (`first_figure`), its alpha lifted, cut to its drawn box and reduced once to the height
+    # the trim's plan gives it (pipeline/art/ui_kit.trim.mjs, `recut`).
+    'button.seat.png': {'take': 'original/takes/icon_seat_t1.png', 'first_figure': True},
 }
 # A pixel more than half there is of the shape: what a row's or a column's width is counted by.
 HALF = 127
@@ -328,6 +340,41 @@ def caps(im):
     return tip, end
 
 
+# A pixel this light is of the gold rim, not of the iron face nor of the rim's dark lines (0 to 255, the
+# picture's own lightness: the face of the take lies under 30, its rim's gold over 120).
+RIM_LIGHT = 90
+# The rim's inner edge lies flat where it is within this many px of its place at the plate's middle.
+FLAT = 2
+
+
+def plate_caps(im):
+    """A cornered plate's caps, read on the piece: the columns at each end before the rim's inner edge lies flat,
+    at the top and at the bottom alike (the slanted corners and the upright rim end there). Between the two the
+    plate is a flat face under a straight rim and over one: its run."""
+    import numpy as np
+    a = np.array(im.convert('RGBA')).astype(int)
+    gold = (a[..., 3] >= WHOLE) & ((a[..., 0] * 299 + a[..., 1] * 587 + a[..., 2] * 114) // 1000 > RIM_LIGHT)
+    h, w = gold.shape
+    rows = np.arange(h)[:, None]
+    top = np.where(gold & (rows < h // 2), rows, -1).max(axis=0)
+    bottom = np.where(gold & (rows >= h // 2), rows, h).min(axis=0)
+    flat = np.flatnonzero((np.abs(top - top[w // 2]) <= FLAT) & (np.abs(bottom - bottom[w // 2]) <= FLAT))
+    runs = np.split(flat, np.flatnonzero(np.diff(flat) > 1) + 1)
+    run = max(runs, key=len)
+    return int(run[0]), int(w - 1 - run[-1])
+
+
+def first_figure(im):
+    """The picture's first figure from the left: all that lies left of its widest stretch of clear columns that
+    has something drawn on both sides of it."""
+    import numpy as np
+    inked = np.flatnonzero((np.array(im.getchannel('A')) > DRAWN).any(axis=0))
+    gaps = np.diff(inked)
+    at = int(np.argmax(gaps))
+    if gaps[at] <= 1: raise SystemExit('pieces: a picture said to hold two figures holds one')
+    return im.crop((0, 0, int(inked[at]) + 1, im.height))
+
+
 def alone(im, box, join):
     """The picture with every pixel made clear that is of no figure lying whole in the box (artlib.py `piece`).
     Painted is an alpha over DRAWN; the painted pixels grown by `join` steps up, down, left and right are the
@@ -372,6 +419,7 @@ def alone(im, box, join):
 def make(spec):
     if spec.get('chest'): return png(CHESTS[spec['take']])
     if spec.get('divider'): return png(divider(spec))
+    if spec.get('plate'): return png(drawn(lifted(Image.open(os.path.join(SRC, spec['take'])))))
     if spec.get('cut'):
         im = Image.open(os.path.join(SRC, spec['take']))
         if spec.get('alone'): im = alone(im.convert('RGBA'), spec['cut'], spec['alone'])
@@ -386,6 +434,7 @@ def make(spec):
         im.save(out, 'PNG', optimize=False, compress_level=9)
         return out.getvalue(), im.size
     for _ in range(spec.get('quarter_turns', 0)): im = im.transpose(Image.ROTATE_90)
+    if spec.get('first_figure'): im = first_figure(im)
     a = im.getchannel('A').point(lambda v: 255 if v >= WHOLE else v)
     im.putalpha(a)
     im = im.crop(a.point(lambda v: 255 if v > DRAWN else 0).getbbox())
@@ -424,6 +473,13 @@ def main():
         if spec.get('chest'): print(f'pieces: {name}: its waist {body(made[name])[0]} px wide, its middle at {body(made[name])[1]} of {size[0]}')
         if name in LID: print(f'pieces: {name}: its lid\'s rim set in iron: {LID[name]}')
         if spec.get('divider') == 'arm': print(f'pieces: {name}: its caps {caps(divider(spec))} px (the tip, the end with the gap)')
+        if spec.get('plate'):
+            read = plate_caps(Image.open(io.BytesIO(data)))
+            print(f'pieces: {name}: its caps {read} px (the left, the right)')
+            # The caps the kit lays it by are written by hand in binds.json: held here to what is read on the piece.
+            said = json.load(open(os.path.join(SRC, 'binds.json'), encoding='utf8'))['rows'].get(name[:-len('.png')], {}).get('caps')
+            if said != list(read):
+                faults += 1; print(f'pieces: {name}: binds.json says its caps are {said}, and the piece reads {list(read)}')
     if check: print(f'pieces: {len(PIECES)} checked, {faults} faults')
     sys.exit(1 if faults else 0)
 

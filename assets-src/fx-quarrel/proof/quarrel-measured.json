@@ -1,0 +1,2032 @@
+{
+ "main": "739c642a",
+ "bodies": "822105f3",
+ "windows": {
+  "wide": {
+   "tick": 11160,
+   "pxPerL": 80,
+   "level": "1.2",
+   "rideAs": "NOT a stored ride: the page's own rider on level 1.2, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "release": {
+    "facing": 1,
+    "key": "strike-1",
+    "tiltRad": 0.1396,
+    "squash": 0.0528,
+    "frontOnTheDrawnBodyPx": [
+     795.0,
+     842.5
+    ],
+    "pointLaidPx": [
+     793.59,
+     842.32
+    ],
+    "offsetPx": [
+     -1.41,
+     -0.18
+    ],
+    "frontForwardL": 0.4295,
+    "frontUpL": 0.3389,
+    "wantedForwardL": 0.3604,
+    "wantedUpL": 0.3753
+   },
+   "flights": {
+    "row": {
+     "way": "row",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       798.46,
+       841.82
+      ],
+      "heightL": 0.3475,
+      "sideL": 0.3445,
+      "shadowPx": 0,
+      "missilePx": 676,
+      "fitFarthestPx": 2.0,
+      "fitFarthestSeenPx": 2.0,
+      "fitWantedPx": 3.2,
+      "box": [
+       668,
+       739,
+       900,
+       972
+      ],
+      "middleOffAcrossPx": 0.18,
+      "aheadOfMiddlePx": 23.04
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 153,
+       "missilePx": 775,
+       "shadow": {
+        "w": 19,
+        "h": 11,
+        "cx": 784.5,
+        "cy": 869.5,
+        "wantW": 17.6,
+        "wantH": 8.8,
+        "offGround": [
+         -0.14,
+         -0.11
+        ]
+       },
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.2,
+       "box": [
+        682,
+        737,
+        898,
+        972
+       ],
+       "middleOffAcrossPx": 0.19,
+       "acrossPx": 18.0,
+       "aheadPx": 23.26,
+       "behindPx": 43.74,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 155,
+       "missilePx": 838,
+       "shadow": {
+        "w": 19,
+        "h": 11,
+        "cx": 920.5,
+        "cy": 869.5,
+        "wantW": 17.6,
+        "wantH": 8.8,
+        "offGround": [
+         -0.14,
+         -0.11
+        ]
+       },
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.2,
+       "box": [
+        818,
+        736,
+        1023,
+        972
+       ],
+       "middleOffAcrossPx": -0.21,
+       "acrossPx": 17.0,
+       "aheadPx": 22.86,
+       "behindPx": 51.14,
+       "heightOverShadowPx": 30.29
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 155,
+       "missilePx": 839,
+       "shadow": {
+        "w": 19,
+        "h": 11,
+        "cx": 1056.5,
+        "cy": 869.5,
+        "wantW": 17.6,
+        "wantH": 8.8,
+        "offGround": [
+         -0.14,
+         -0.11
+        ]
+       },
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.2,
+       "box": [
+        954,
+        736,
+        1159,
+        972
+       ],
+       "middleOffAcrossPx": -0.21,
+       "acrossPx": 17.0,
+       "aheadPx": 22.86,
+       "behindPx": 52.14,
+       "heightOverShadowPx": 30.29
+      }
+     ]
+    },
+    "up": {
+     "way": "up",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       788.2,
+       831.56
+      ],
+      "heightL": 0.3475,
+      "sideL": 0.3445,
+      "shadowPx": 117,
+      "missilePx": 675,
+      "shadow": {
+       "w": 19,
+       "h": 10,
+       "cx": 760.5,
+       "cy": 859.0,
+       "wantW": 17.6,
+       "wantH": 8.8,
+       "offGround": [
+        -0.14,
+        -0.36
+       ]
+      },
+      "fitFarthestPx": 2.0,
+      "fitFarthestSeenPx": 2.0,
+      "fitWantedPx": 3.2,
+      "box": [
+       658,
+       729,
+       890,
+       961
+      ],
+      "middleOffAcrossPx": -0.2,
+      "aheadOfMiddlePx": 23.06
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 119,
+       "missilePx": 764,
+       "shadow": {
+        "w": 16,
+        "h": 11,
+        "cx": 760.0,
+        "cy": 845.5,
+        "wantW": 17.6,
+        "wantH": 8.8,
+        "offGround": [
+         -0.64,
+         -0.11
+        ]
+       },
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.2,
+       "box": [
+        658,
+        713,
+        874,
+        948
+       ],
+       "middleOffAcrossPx": -0.24,
+       "acrossPx": 17.0,
+       "aheadPx": 22.81,
+       "behindPx": 42.19,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 0,
+       "missilePx": 843,
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.2,
+       "box": [
+        658,
+        576,
+        863,
+        812
+       ]
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 0,
+       "missilePx": 837,
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.2,
+       "box": [
+        658,
+        440,
+        863,
+        676
+       ]
+      }
+     ]
+    },
+    "down": {
+     "way": "down",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       788.2,
+       852.07
+      ],
+      "heightL": 0.3475,
+      "sideL": 0.3445,
+      "shadowPx": 157,
+      "missilePx": 676,
+      "shadow": {
+       "w": 19,
+       "h": 10,
+       "cx": 760.5,
+       "cy": 880.0,
+       "wantW": 17.6,
+       "wantH": 8.8,
+       "offGround": [
+        -0.14,
+        0.13
+       ]
+      },
+      "fitFarthestPx": 2.0,
+      "fitFarthestSeenPx": 2.0,
+      "fitWantedPx": 3.2,
+      "box": [
+       658,
+       749,
+       890,
+       982
+      ],
+      "middleOffAcrossPx": -0.3,
+      "aheadOfMiddlePx": 22.43
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 155,
+       "missilePx": 760,
+       "shadow": {
+        "w": 19,
+        "h": 11,
+        "cx": 760.5,
+        "cy": 893.5,
+        "wantW": 17.6,
+        "wantH": 8.8,
+        "offGround": [
+         -0.14,
+         -0.11
+        ]
+       },
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.2,
+       "box": [
+        658,
+        761,
+        874,
+        996
+       ],
+       "middleOffAcrossPx": 0.24,
+       "acrossPx": 17.0,
+       "aheadPx": 23.19,
+       "behindPx": 40.81,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 155,
+       "missilePx": 846,
+       "shadow": {
+        "w": 19,
+        "h": 11,
+        "cx": 760.5,
+        "cy": 1029.5,
+        "wantW": 17.6,
+        "wantH": 8.8,
+        "offGround": [
+         -0.14,
+         -0.11
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.2,
+       "box": [
+        658,
+        896,
+        863,
+        1080
+       ],
+       "middleOffAcrossPx": 0.14,
+       "acrossPx": 18.0,
+       "aheadPx": 23.29,
+       "behindPx": 51.71,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 0,
+       "missilePx": 0
+      }
+     ]
+    }
+   },
+   "glint": [
+    {
+     "tellShare": 0.5,
+     "w3Share": null,
+     "paintedPx": 0,
+     "sightPx": [
+      784.21,
+      840.33
+     ]
+    },
+    {
+     "tellShare": 0.75,
+     "w3Share": null,
+     "paintedPx": 0,
+     "sightPx": [
+      783.22,
+      839.94
+     ]
+    },
+    {
+     "tellShare": 0.85,
+     "w3Share": 0.333,
+     "paintedPx": 126,
+     "sightPx": [
+      783.18,
+      839.71
+     ],
+     "w": 27,
+     "h": 25,
+     "offsetPx": [
+      0.32,
+      -0.21
+     ],
+     "contourP10": 3.93
+    },
+    {
+     "tellShare": 0.97,
+     "w3Share": 1,
+     "paintedPx": 127,
+     "sightPx": [
+      783.13,
+      839.41
+     ],
+     "w": 28,
+     "h": 25,
+     "offsetPx": [
+      -0.13,
+      0.09
+     ],
+     "contourP10": 3.93
+    }
+   ]
+  },
+  "ipad": {
+   "tick": 11100,
+   "pxPerL": 98.53444594169613,
+   "level": "1.2",
+   "rideAs": "NOT a stored ride: the page's own rider on level 1.2, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "release": {
+    "facing": 1,
+    "key": "strike-1",
+    "tiltRad": 0.1396,
+    "squash": 0.0528,
+    "frontOnTheDrawnBodyPx": [
+     982.0,
+     1198.5
+    ],
+    "pointLaidPx": [
+     981.12,
+     1198.25
+    ],
+    "offsetPx": [
+     -0.88,
+     -0.25
+    ],
+    "frontForwardL": 0.4209,
+    "frontUpL": 0.3386,
+    "wantedForwardL": 0.3604,
+    "wantedUpL": 0.3753
+   },
+   "flights": {
+    "row": {
+     "way": "row",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       987.11,
+       1197.62
+      ],
+      "heightL": 0.3475,
+      "sideL": 0.3445,
+      "shadowPx": 213,
+      "missilePx": 1028,
+      "shadow": {
+       "w": 24,
+       "h": 13,
+       "cx": 953.0,
+       "cy": 1231.5,
+       "wantW": 21.68,
+       "wantH": 10.84,
+       "offGround": [
+        -0.17,
+        -0.36
+       ]
+      },
+      "fitFarthestPx": 3.0,
+      "fitFarthestSeenPx": 3.0,
+      "fitWantedPx": 3.94,
+      "box": [
+       827,
+       1071,
+       1113,
+       1357
+      ],
+      "middleOffAcrossPx": -0.12,
+      "aheadOfMiddlePx": 28.39
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 235,
+       "missilePx": 1189,
+       "shadow": {
+        "w": 24,
+        "h": 13,
+        "cx": 970.0,
+        "cy": 1231.5,
+        "wantW": 21.68,
+        "wantH": 10.84,
+        "offGround": [
+         -0.09,
+         -0.36
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.94,
+       "box": [
+        843,
+        1069,
+        1110,
+        1357
+       ],
+       "middleOffAcrossPx": -0.27,
+       "acrossPx": 22.0,
+       "aheadPx": 28.12,
+       "behindPx": 53.88,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 231,
+       "missilePx": 1285,
+       "shadow": {
+        "w": 23,
+        "h": 13,
+        "cx": 1137.5,
+        "cy": 1231.5,
+        "wantW": 21.68,
+        "wantH": 10.84,
+        "offGround": [
+         -0.1,
+         -0.36
+        ]
+       },
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.94,
+       "box": [
+        1011,
+        1068,
+        1263,
+        1357
+       ],
+       "middleOffAcrossPx": 0.08,
+       "acrossPx": 22.0,
+       "aheadPx": 28.9,
+       "behindPx": 63.1,
+       "heightOverShadowPx": 37.08
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 238,
+       "missilePx": 1295,
+       "shadow": {
+        "w": 24,
+        "h": 13,
+        "cx": 1305.0,
+        "cy": 1231.5,
+        "wantW": 21.68,
+        "wantH": 10.84,
+        "offGround": [
+         -0.11,
+         -0.36
+        ]
+       },
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.94,
+       "box": [
+        1178,
+        1068,
+        1431,
+        1357
+       ],
+       "middleOffAcrossPx": 0.08,
+       "acrossPx": 22.0,
+       "aheadPx": 29.39,
+       "behindPx": 67.61,
+       "heightOverShadowPx": 37.08
+      }
+     ]
+    },
+    "up": {
+     "way": "up",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       974.48,
+       1184.99
+      ],
+      "heightL": 0.3475,
+      "sideL": 0.3445,
+      "shadowPx": 179,
+      "missilePx": 1025,
+      "shadow": {
+       "w": 23,
+       "h": 13,
+       "cx": 940.5,
+       "cy": 1219.5,
+       "wantW": 21.68,
+       "wantH": 10.84,
+       "offGround": [
+        -0.03,
+        0.27
+       ]
+      },
+      "fitFarthestPx": 3.0,
+      "fitFarthestSeenPx": 3.0,
+      "fitWantedPx": 3.94,
+      "box": [
+       814,
+       1058,
+       1100,
+       1345
+      ],
+      "middleOffAcrossPx": 0.02,
+      "aheadOfMiddlePx": 29.49
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 0,
+       "missilePx": 1191,
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.94,
+       "box": [
+        814,
+        1040,
+        1080,
+        1328
+       ]
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 0,
+       "missilePx": 1248,
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.94,
+       "box": [
+        814,
+        871,
+        1066,
+        1160
+       ]
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 0,
+       "missilePx": 1334,
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.94,
+       "box": [
+        814,
+        703,
+        1066,
+        993
+       ]
+      }
+     ]
+    },
+    "down": {
+     "way": "down",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       974.48,
+       1210.26
+      ],
+      "heightL": 0.3475,
+      "sideL": 0.3445,
+      "shadowPx": 239,
+      "missilePx": 1014,
+      "shadow": {
+       "w": 23,
+       "h": 13,
+       "cx": 940.5,
+       "cy": 1244.5,
+       "wantW": 21.68,
+       "wantH": 10.84,
+       "offGround": [
+        -0.03,
+        0.01
+       ]
+      },
+      "fitFarthestPx": 3.0,
+      "fitFarthestSeenPx": 3.0,
+      "fitWantedPx": 3.94,
+      "box": [
+       814,
+       1084,
+       1100,
+       1370
+      ],
+      "middleOffAcrossPx": -0.02,
+      "aheadOfMiddlePx": 29.24
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 238,
+       "missilePx": 1180,
+       "shadow": {
+        "w": 23,
+        "h": 13,
+        "cx": 940.5,
+        "cy": 1261.5,
+        "wantW": 21.68,
+        "wantH": 10.84,
+        "offGround": [
+         -0.03,
+         0.08
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.94,
+       "box": [
+        814,
+        1099,
+        1080,
+        1387
+       ],
+       "middleOffAcrossPx": 0.32,
+       "acrossPx": 22.0,
+       "aheadPx": 28.17,
+       "behindPx": 50.83,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2.0,
+       "shadowPx": 230,
+       "missilePx": 1310,
+       "shadow": {
+        "w": 23,
+        "h": 12,
+        "cx": 940.5,
+        "cy": 1429.0,
+        "wantW": 21.68,
+        "wantH": 10.84,
+        "offGround": [
+         -0.03,
+         0.07
+        ]
+       },
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.94,
+       "box": [
+        814,
+        1265,
+        1066,
+        1536
+       ],
+       "middleOffAcrossPx": 0.03,
+       "acrossPx": 22.0,
+       "aheadPx": 29.01,
+       "behindPx": 67.99,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 0,
+       "missilePx": 457,
+       "fitFarthestPx": null,
+       "fitFarthestSeenPx": null,
+       "fitWantedPx": 3.94,
+       "box": [
+        814,
+        1432,
+        1066,
+        1536
+       ]
+      }
+     ]
+    }
+   },
+   "glint": [
+    {
+     "tellShare": 0.5,
+     "w3Share": null,
+     "paintedPx": 0,
+     "sightPx": [
+      969.56,
+      1195.79
+     ]
+    },
+    {
+     "tellShare": 0.75,
+     "w3Share": null,
+     "paintedPx": 0,
+     "sightPx": [
+      968.34,
+      1195.31
+     ]
+    },
+    {
+     "tellShare": 0.85,
+     "w3Share": 0.333,
+     "paintedPx": 190,
+     "sightPx": [
+      968.29,
+      1195.04
+     ],
+     "w": 31,
+     "h": 34,
+     "offsetPx": [
+      0.21,
+      -0.04
+     ],
+     "contourP10": 3.81
+    },
+    {
+     "tellShare": 0.97,
+     "w3Share": 1,
+     "paintedPx": 191,
+     "sightPx": [
+      968.24,
+      1194.65
+     ],
+     "w": 35,
+     "h": 33,
+     "offsetPx": [
+      0.26,
+      -0.15
+     ],
+     "contourP10": 3.95
+    }
+   ]
+  },
+  "phoneSideways": {
+   "tick": 11040,
+   "pxPerL": 96.44169222903547,
+   "level": "1.2",
+   "rideAs": "NOT a stored ride: the page's own rider on level 1.2, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "release": {
+    "facing": -1,
+    "key": "strike-1",
+    "tiltRad": 0.1396,
+    "squash": 0.0528,
+    "frontOnTheDrawnBodyPx": [
+     1484.0,
+     927.0
+    ],
+    "pointLaidPx": [
+     1485.08,
+     926.92
+    ],
+    "offsetPx": [
+     1.08,
+     -0.08
+    ],
+    "frontForwardL": 0.4231,
+    "frontUpL": 0.3403,
+    "wantedForwardL": 0.3604,
+    "wantedUpL": 0.3753
+   },
+   "flights": {
+    "row": {
+     "way": "row",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       1479.21,
+       926.31
+      ],
+      "heightL": 0.3475,
+      "sideL": -0.3445,
+      "shadowPx": 204,
+      "missilePx": 991,
+      "shadow": {
+       "w": 23,
+       "h": 12,
+       "cx": 1512.5,
+       "cy": 960.0,
+       "wantW": 21.22,
+       "wantH": 10.61,
+       "offGround": [
+        0.06,
+        0.18
+       ]
+      },
+      "fitFarthestPx": 2.0,
+      "fitFarthestSeenPx": 2.0,
+      "fitWantedPx": 3.86,
+      "box": [
+       1355,
+       802,
+       1635,
+       1083
+      ],
+      "middleOffAcrossPx": -0.19,
+      "aheadOfMiddlePx": 27.71
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 218,
+       "missilePx": 1128,
+       "shadow": {
+        "w": 23,
+        "h": 12,
+        "cx": 1495.5,
+        "cy": 960.0,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.37,
+         0.18
+        ]
+       },
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        1358,
+        801,
+        1619,
+        1083
+       ],
+       "middleOffAcrossPx": -0.01,
+       "acrossPx": 22.0,
+       "aheadPx": 28.39,
+       "behindPx": 52.61,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 223,
+       "missilePx": 1283,
+       "shadow": {
+        "w": 23,
+        "h": 12,
+        "cx": 1331.5,
+        "cy": 960.0,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.42,
+         0.18
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        1208,
+        799,
+        1455,
+        1083
+       ],
+       "middleOffAcrossPx": 0.17,
+       "acrossPx": 21.0,
+       "aheadPx": 27.42,
+       "behindPx": 66.58,
+       "heightOverShadowPx": 36.83
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 223,
+       "missilePx": 1274,
+       "shadow": {
+        "w": 23,
+        "h": 12,
+        "cx": 1167.5,
+        "cy": 960.0,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.47,
+         0.18
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        1044,
+        799,
+        1291,
+        1083
+       ],
+       "middleOffAcrossPx": 0.17,
+       "acrossPx": 21.0,
+       "aheadPx": 27.47,
+       "behindPx": 62.53,
+       "heightOverShadowPx": 36.83
+      }
+     ]
+    },
+    "up": {
+     "way": "up",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       1491.58,
+       913.94
+      ],
+      "heightL": 0.3475,
+      "sideL": -0.3445,
+      "shadowPx": 176,
+      "missilePx": 987,
+      "shadow": {
+       "w": 22,
+       "h": 13,
+       "cx": 1524.0,
+       "cy": 947.5,
+       "wantW": 21.22,
+       "wantH": 10.61,
+       "offGround": [
+        -0.8,
+        0.05
+       ]
+      },
+      "fitFarthestPx": 3.0,
+      "fitFarthestSeenPx": 3.0,
+      "fitWantedPx": 3.86,
+      "box": [
+       1368,
+       790,
+       1648,
+       1070
+      ],
+      "middleOffAcrossPx": -0.08,
+      "aheadOfMiddlePx": 28.44
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 168,
+       "missilePx": 1163,
+       "shadow": {
+        "w": 19,
+        "h": 12,
+        "cx": 1525.5,
+        "cy": 931.0,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         0.7,
+         0.12
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        1387,
+        772,
+        1648,
+        1054
+       ],
+       "middleOffAcrossPx": -0.32,
+       "acrossPx": 22.0,
+       "aheadPx": 28.06,
+       "behindPx": 50.94,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 0,
+       "missilePx": 1255,
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        1401,
+        606,
+        1648,
+        890
+       ]
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 0,
+       "missilePx": 1246,
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        1401,
+        442,
+        1648,
+        726
+       ]
+      }
+     ]
+    },
+    "down": {
+     "way": "down",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       1491.58,
+       938.67
+      ],
+      "heightL": 0.3475,
+      "sideL": -0.3445,
+      "shadowPx": 223,
+      "missilePx": 983,
+      "shadow": {
+       "w": 23,
+       "h": 12,
+       "cx": 1524.5,
+       "cy": 972.0,
+       "wantW": 21.22,
+       "wantH": 10.61,
+       "offGround": [
+        -0.3,
+        -0.18
+       ]
+      },
+      "fitFarthestPx": 3.0,
+      "fitFarthestSeenPx": 3.0,
+      "fitWantedPx": 3.86,
+      "box": [
+       1368,
+       815,
+       1648,
+       1095
+      ],
+      "middleOffAcrossPx": 0.08,
+      "aheadOfMiddlePx": 28.83
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 223,
+       "missilePx": 1159,
+       "shadow": {
+        "w": 23,
+        "h": 12,
+        "cx": 1524.5,
+        "cy": 989.0,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.3,
+         0.25
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        1387,
+        829,
+        1648,
+        1112
+       ],
+       "middleOffAcrossPx": 0.32,
+       "acrossPx": 22.0,
+       "aheadPx": 28.08,
+       "behindPx": 50.92,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 224,
+       "missilePx": 1250,
+       "shadow": {
+        "w": 23,
+        "h": 13,
+        "cx": 1524.5,
+        "cy": 1152.5,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.3,
+         -0.2
+        ]
+       },
+       "fitFarthestPx": 3.0,
+       "fitFarthestSeenPx": 3.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        1401,
+        992,
+        1648,
+        1179
+       ],
+       "middleOffAcrossPx": -0.2,
+       "acrossPx": 21.0,
+       "aheadPx": 27.45,
+       "behindPx": 62.55,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 0,
+       "missilePx": 0
+      }
+     ]
+    }
+   },
+   "glint": [
+    {
+     "tellShare": 0.5,
+     "w3Share": null,
+     "paintedPx": 0,
+     "sightPx": [
+      1496.39,
+      924.51
+     ]
+    },
+    {
+     "tellShare": 0.75,
+     "w3Share": null,
+     "paintedPx": 0,
+     "sightPx": [
+      1497.58,
+      924.04
+     ]
+    },
+    {
+     "tellShare": 0.85,
+     "w3Share": 0.333,
+     "paintedPx": 183,
+     "sightPx": [
+      1497.63,
+      923.77
+     ],
+     "w": 33,
+     "h": 34,
+     "offsetPx": [
+      -0.13,
+      0.23
+     ],
+     "contourP10": 3.95
+    },
+    {
+     "tellShare": 0.97,
+     "w3Share": 1,
+     "paintedPx": 182,
+     "sightPx": [
+      1497.69,
+      923.4
+     ],
+     "w": 34,
+     "h": 33,
+     "offsetPx": [
+      0.31,
+      0.1
+     ],
+     "contourP10": 3.95
+    }
+   ]
+  },
+  "phoneUpright": {
+   "tick": 11040,
+   "pxPerL": 96.44169222903548,
+   "level": "1.2",
+   "rideAs": "NOT a stored ride: the page's own rider on level 1.2, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "release": {
+    "facing": 1,
+    "key": "strike-1",
+    "tiltRad": 0.1396,
+    "squash": 0.0528,
+    "frontOnTheDrawnBodyPx": [
+     269.0,
+     1018.0
+    ],
+    "pointLaidPx": [
+     267.62,
+     1017.66
+    ],
+    "offsetPx": [
+     -1.38,
+     -0.34
+    ],
+    "frontForwardL": 0.4263,
+    "frontUpL": 0.3376,
+    "wantedForwardL": 0.3604,
+    "wantedUpL": 0.3753
+   },
+   "flights": {
+    "row": {
+     "way": "row",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       273.48,
+       1017.04
+      ],
+      "heightL": 0.3475,
+      "sideL": 0.3445,
+      "shadowPx": 206,
+      "missilePx": 1025,
+      "shadow": {
+       "w": 23,
+       "h": 13,
+       "cx": 240.5,
+       "cy": 1050.5,
+       "wantW": 21.22,
+       "wantH": 10.61,
+       "offGround": [
+        0.24,
+        -0.06
+       ]
+      },
+      "fitFarthestPx": 2.0,
+      "fitFarthestSeenPx": 2.0,
+      "fitWantedPx": 3.86,
+      "box": [
+       116,
+       893,
+       396,
+       1174
+      ],
+      "middleOffAcrossPx": 0.46,
+      "aheadOfMiddlePx": 28.02
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 227,
+       "missilePx": 1139,
+       "shadow": {
+        "w": 23,
+        "h": 13,
+        "cx": 256.5,
+        "cy": 1050.5,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.33,
+         -0.06
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        133,
+        891,
+        394,
+        1174
+       ],
+       "middleOffAcrossPx": 0.27,
+       "acrossPx": 22.0,
+       "aheadPx": 27.69,
+       "behindPx": 52.31,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 228,
+       "missilePx": 1275,
+       "shadow": {
+        "w": 23,
+        "h": 13,
+        "cx": 420.5,
+        "cy": 1050.5,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.28,
+         -0.06
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        297,
+        890,
+        544,
+        1174
+       ],
+       "middleOffAcrossPx": 0.09,
+       "acrossPx": 23.0,
+       "aheadPx": 27.72,
+       "behindPx": 67.28,
+       "heightOverShadowPx": 36.59
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 228,
+       "missilePx": 1262,
+       "shadow": {
+        "w": 23,
+        "h": 13,
+        "cx": 584.5,
+        "cy": 1050.5,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.23,
+         -0.06
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        461,
+        890,
+        708,
+        1174
+       ],
+       "middleOffAcrossPx": 0.09,
+       "acrossPx": 23.0,
+       "aheadPx": 27.77,
+       "behindPx": 62.23,
+       "heightOverShadowPx": 36.59
+      }
+     ]
+    },
+    "up": {
+     "way": "up",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       261.12,
+       1004.68
+      ],
+      "heightL": 0.3475,
+      "sideL": 0.3445,
+      "shadowPx": 157,
+      "missilePx": 1025,
+      "shadow": {
+       "w": 20,
+       "h": 12,
+       "cx": 229.0,
+       "cy": 1038.0,
+       "wantW": 21.22,
+       "wantH": 10.61,
+       "offGround": [
+        1.11,
+        -0.19
+       ]
+      },
+      "fitFarthestPx": 2.0,
+      "fitFarthestSeenPx": 2.0,
+      "fitWantedPx": 3.86,
+      "box": [
+       104,
+       881,
+       384,
+       1161
+      ],
+      "middleOffAcrossPx": 0.38,
+      "aheadOfMiddlePx": 28.18
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 170,
+       "missilePx": 1161,
+       "shadow": {
+        "w": 20,
+        "h": 13,
+        "cx": 227.0,
+        "cy": 1021.5,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.89,
+         -0.12
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        104,
+        862,
+        365,
+        1145
+       ],
+       "middleOffAcrossPx": -0.38,
+       "acrossPx": 22.0,
+       "aheadPx": 27.8,
+       "behindPx": 51.2,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 0,
+       "missilePx": 1286,
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        104,
+        697,
+        351,
+        981
+       ]
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 0,
+       "missilePx": 1273,
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        104,
+        533,
+        351,
+        817
+       ]
+      }
+     ]
+    },
+    "down": {
+     "way": "down",
+     "first": {
+      "travelledL": 0.1282,
+      "drawnWantedPx": [
+       261.12,
+       1029.41
+      ],
+      "heightL": 0.3475,
+      "sideL": 0.3445,
+      "shadowPx": 224,
+      "missilePx": 1024,
+      "shadow": {
+       "w": 23,
+       "h": 12,
+       "cx": 227.5,
+       "cy": 1063.0,
+       "wantW": 21.22,
+       "wantH": 10.61,
+       "offGround": [
+        -0.39,
+        0.08
+       ]
+      },
+      "fitFarthestPx": 2.0,
+      "fitFarthestSeenPx": 2.0,
+      "fitWantedPx": 3.86,
+      "box": [
+       104,
+       905,
+       384,
+       1186
+      ],
+      "middleOffAcrossPx": -0.38,
+      "aheadOfMiddlePx": 28.09
+     },
+     "settled": [
+      {
+       "travelledL": 0.3,
+       "shadowPx": 227,
+       "missilePx": 1158,
+       "shadow": {
+        "w": 23,
+        "h": 13,
+        "cx": 227.5,
+        "cy": 1079.5,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.39,
+         0.01
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        104,
+        920,
+        365,
+        1202
+       ],
+       "middleOffAcrossPx": -0.12,
+       "acrossPx": 21.0,
+       "aheadPx": 27.34,
+       "behindPx": 52.66,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 2,
+       "shadowPx": 228,
+       "missilePx": 1281,
+       "shadow": {
+        "w": 23,
+        "h": 13,
+        "cx": 227.5,
+        "cy": 1243.5,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.39,
+         0.06
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        104,
+        1083,
+        351,
+        1366
+       ],
+       "middleOffAcrossPx": -0.11,
+       "acrossPx": 21.0,
+       "aheadPx": 27.71,
+       "behindPx": 67.29,
+       "heightOverShadowPx": null
+      },
+      {
+       "travelledL": 3.7,
+       "shadowPx": 226,
+       "missilePx": 1275,
+       "shadow": {
+        "w": 23,
+        "h": 13,
+        "cx": 227.5,
+        "cy": 1407.5,
+        "wantW": 21.22,
+        "wantH": 10.61,
+        "offGround": [
+         -0.39,
+         0.11
+        ]
+       },
+       "fitFarthestPx": 2.0,
+       "fitFarthestSeenPx": 2.0,
+       "fitWantedPx": 3.86,
+       "box": [
+        104,
+        1247,
+        351,
+        1530
+       ],
+       "middleOffAcrossPx": 0.39,
+       "acrossPx": 22.0,
+       "aheadPx": 27.76,
+       "behindPx": 64.24,
+       "heightOverShadowPx": null
+      }
+     ]
+    }
+   },
+   "glint": [
+    {
+     "tellShare": 0.5,
+     "w3Share": null,
+     "paintedPx": 0,
+     "sightPx": [
+      256.31,
+      1015.25
+     ]
+    },
+    {
+     "tellShare": 0.75,
+     "w3Share": null,
+     "paintedPx": 0,
+     "sightPx": [
+      255.11,
+      1014.78
+     ]
+    },
+    {
+     "tellShare": 0.85,
+     "w3Share": 0.333,
+     "paintedPx": 183,
+     "sightPx": [
+      255.06,
+      1014.51
+     ],
+     "w": 36,
+     "h": 30,
+     "offsetPx": [
+      -0.06,
+      0.49
+     ],
+     "contourP10": 3.9
+    },
+    {
+     "tellShare": 0.97,
+     "w3Share": 1,
+     "paintedPx": 184,
+     "sightPx": [
+      255.01,
+      1014.14
+     ],
+     "w": 30,
+     "h": 29,
+     "offsetPx": [
+      -0.01,
+      0.36
+     ],
+     "contourP10": 3.62
+    }
+   ]
+  }
+ },
+ "pale": {
+  "wide": {
+   "level": "5.1",
+   "window": "wide",
+   "pxPerL": 80,
+   "tick": 600,
+   "rideAs": "NOT a stored ride: the page's own rider on level 5.1, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "flights": 16,
+   "worstP10": 3.42,
+   "allPass": true,
+   "linesPx": 5,
+   "worstP10Lines": 3.78,
+   "allPassLines": true,
+   "stillShiftPx": [
+    0.04,
+    0.03
+   ],
+   "fitFarthestPx": 3.0,
+   "fitWantedPx": 3.2,
+   "shown": {
+    "way": -1.571,
+    "floorOf255": 173.0,
+    "floorLinear": 0.3967,
+    "p10": 7.99,
+    "median": 7.99,
+    "linesPx": 5,
+    "p10Lines": 7.99,
+    "fitFarthestPx": 2.0,
+    "drawnPx": [
+     1573.13,
+     896.2
+    ],
+    "groundPx": [
+     1573.13,
+     926.6
+    ],
+    "shadowW": null,
+    "shadowH": null
+   },
+   "floorsOf255": [
+    173.0,
+    173.0
+   ]
+  },
+  "ipad": {
+   "level": "5.1",
+   "window": "ipad",
+   "pxPerL": 98.53444594169613,
+   "tick": 600,
+   "rideAs": "NOT a stored ride: the page's own rider on level 5.1, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "flights": 16,
+   "worstP10": 3.42,
+   "allPass": true,
+   "linesPx": 6,
+   "worstP10Lines": 3.42,
+   "allPassLines": true,
+   "stillShiftPx": [
+    -0.0,
+    0.02
+   ],
+   "fitFarthestPx": 3.0,
+   "fitWantedPx": 3.94,
+   "shown": {
+    "way": 3.142,
+    "floorOf255": 199.7,
+    "floorLinear": 0.5588,
+    "p10": 7.42,
+    "median": 10.89,
+    "linesPx": 6,
+    "p10Lines": 7.42,
+    "fitFarthestPx": 2.0,
+    "drawnPx": [
+     1224.07,
+     1282.86
+    ],
+    "groundPx": [
+     1224.07,
+     1320.3
+    ],
+    "shadowW": 24,
+    "shadowH": 13
+   },
+   "floorsOf255": [
+    173.0,
+    199.7
+   ]
+  },
+  "phoneSideways": {
+   "level": "5.1",
+   "window": "phoneSideways",
+   "pxPerL": 96.44169222903547,
+   "tick": 600,
+   "rideAs": "NOT a stored ride: the page's own rider on level 5.1, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "flights": 16,
+   "worstP10": 6.34,
+   "allPass": true,
+   "linesPx": 6,
+   "worstP10Lines": 6.34,
+   "allPassLines": true,
+   "stillShiftPx": [
+    0.01,
+    0.01
+   ],
+   "fitFarthestPx": 3.0,
+   "fitWantedPx": 3.86,
+   "shown": {
+    "way": 0,
+    "floorOf255": 199.7,
+    "floorLinear": 0.5588,
+    "p10": 10.89,
+    "median": 10.89,
+    "linesPx": 6,
+    "p10Lines": 10.89,
+    "fitFarthestPx": 2.0,
+    "drawnPx": [
+     1534.49,
+     714.02
+    ],
+    "groundPx": [
+     1534.49,
+     750.67
+    ],
+    "shadowW": 23,
+    "shadowH": 13
+   },
+   "floorsOf255": [
+    173.0,
+    199.7
+   ]
+  },
+  "phoneUpright": {
+   "level": "5.1",
+   "window": "phoneUpright",
+   "pxPerL": 96.44169222903548,
+   "tick": 600,
+   "rideAs": "NOT a stored ride: the page's own rider on level 5.1, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "flights": 16,
+   "worstP10": 3.42,
+   "allPass": true,
+   "linesPx": 6,
+   "worstP10Lines": 3.42,
+   "allPassLines": true,
+   "stillShiftPx": [
+    0.01,
+    -0.01
+   ],
+   "fitFarthestPx": 3.0,
+   "fitWantedPx": 3.86,
+   "shown": {
+    "way": 0,
+    "floorOf255": 199.7,
+    "floorLinear": 0.5588,
+    "p10": 10.89,
+    "median": 10.89,
+    "linesPx": 6,
+    "p10Lines": 10.89,
+    "fitFarthestPx": 3.0,
+    "drawnPx": [
+     435.14,
+     1992.47
+    ],
+    "groundPx": [
+     435.14,
+     2029.12
+    ],
+    "shadowW": 23,
+    "shadowH": 12
+   },
+   "floorsOf255": [
+    173.0,
+    199.7
+   ]
+  }
+ },
+ "dark": {
+  "wide": {
+   "level": "2.1",
+   "window": "wide",
+   "pxPerL": 80,
+   "tick": 660,
+   "rideAs": "NOT a stored ride: the page's own rider on level 2.1, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "flights": 16,
+   "worstP10": 4.6,
+   "allPass": true,
+   "linesPx": 5,
+   "worstP10Lines": 4.6,
+   "allPassLines": true,
+   "stillShiftPx": [
+    0.03,
+    0.03
+   ],
+   "fitFarthestPx": 3.0,
+   "fitWantedPx": 3.2,
+   "shown": {
+    "way": 0,
+    "floorOf255": 73.0,
+    "floorLinear": 0.0676,
+    "p10": 4.6,
+    "median": 4.6,
+    "linesPx": 5,
+    "p10Lines": 4.6,
+    "fitFarthestPx": 3.0,
+    "drawnPx": [
+     319.08,
+     173.28
+    ],
+    "groundPx": [
+     319.08,
+     203.68
+    ],
+    "shadowW": 19,
+    "shadowH": 10
+   },
+   "floorsOf255": [
+    73.0,
+    73.0
+   ]
+  },
+  "ipad": {
+   "level": "2.1",
+   "window": "ipad",
+   "pxPerL": 98.53444594169613,
+   "tick": 600,
+   "rideAs": "NOT a stored ride: the page's own rider on level 2.1, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "flights": 16,
+   "worstP10": 1.46,
+   "allPass": false,
+   "linesPx": 6,
+   "worstP10Lines": 3.42,
+   "allPassLines": true,
+   "stillShiftPx": [
+    -0.0,
+    0.02
+   ],
+   "fitFarthestPx": 3.0,
+   "fitWantedPx": 3.94,
+   "shown": {
+    "way": 0,
+    "floorOf255": 73.0,
+    "floorLinear": 0.0676,
+    "p10": 2.1,
+    "median": 2.1,
+    "linesPx": 6,
+    "p10Lines": 4.6,
+    "fitFarthestPx": 2.0,
+    "drawnPx": [
+     322.95,
+     269.1
+    ],
+    "groundPx": [
+     322.95,
+     306.54
+    ],
+    "shadowW": 24,
+    "shadowH": 13
+   },
+   "floorsOf255": [
+    73.0,
+    73.0
+   ]
+  },
+  "phoneSideways": {
+   "level": "2.1",
+   "window": "phoneSideways",
+   "pxPerL": 96.44169222903547,
+   "tick": 600,
+   "rideAs": "NOT a stored ride: the page's own rider on level 2.1, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "flights": 16,
+   "worstP10": 1.64,
+   "allPass": false,
+   "linesPx": 6,
+   "worstP10Lines": 3.5,
+   "allPassLines": true,
+   "stillShiftPx": [
+    0.01,
+    0.01
+   ],
+   "fitFarthestPx": 3.0,
+   "fitWantedPx": 3.86,
+   "shown": {
+    "way": 0,
+    "floorOf255": 73.0,
+    "floorLinear": 0.0676,
+    "p10": 2.1,
+    "median": 3.35,
+    "linesPx": 6,
+    "p10Lines": 4.6,
+    "fitFarthestPx": 2.0,
+    "drawnPx": [
+     409.85,
+     195.26
+    ],
+    "groundPx": [
+     409.85,
+     231.91
+    ],
+    "shadowW": 23,
+    "shadowH": 12
+   },
+   "floorsOf255": [
+    73.0,
+    73.0
+   ]
+  },
+  "phoneUpright": {
+   "level": "2.1",
+   "window": "phoneUpright",
+   "pxPerL": 96.44169222903548,
+   "tick": 600,
+   "rideAs": "NOT a stored ride: the page's own rider on level 2.1, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+   "flights": 16,
+   "worstP10": 1.46,
+   "allPass": false,
+   "linesPx": 6,
+   "worstP10Lines": 3.42,
+   "allPassLines": true,
+   "stillShiftPx": [
+    0.21,
+    0.21
+   ],
+   "fitFarthestPx": 3.0,
+   "fitWantedPx": 3.86,
+   "shown": {
+    "way": 0,
+    "floorOf255": 73.0,
+    "floorLinear": 0.0676,
+    "p10": 2.1,
+    "median": 4.6,
+    "linesPx": 6,
+    "p10Lines": 4.6,
+    "fitFarthestPx": 3.0,
+    "drawnPx": [
+     175.76,
+     305.51
+    ],
+    "groundPx": [
+     175.76,
+     342.16
+    ],
+    "shadowW": 24,
+    "shadowH": 13
+   },
+   "floorsOf255": [
+    73.0,
+    73.0
+   ]
+  }
+ }
+}

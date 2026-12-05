@@ -175,6 +175,42 @@
    "file": "game-plan/GAME-PLAN-settings.md",
    "line": 121
   },
+  "lord_gate_key_every_s": {
+   "value": 0.85,
+   "unit": "s",
+   "file": "game-plan/ENEMIES-lords.md",
+   "line": 38
+  },
+  "lord_death_key_every_s": {
+   "value": 0.5,
+   "unit": "s",
+   "file": "game-plan/ENEMIES-lords.md",
+   "line": 43
+  },
+  "lord_recovery_key_2_pct": {
+   "value": 50,
+   "unit": "%",
+   "file": "game-plan/ENEMIES-lords.md",
+   "line": 45
+  },
+  "lord_recovery_key_3_pct": {
+   "value": 90,
+   "unit": "%",
+   "file": "game-plan/ENEMIES-lords.md",
+   "line": 45
+  },
+  "lord_open_key_2_pct": {
+   "value": 55,
+   "unit": "%",
+   "file": "game-plan/ENEMIES-lords.md",
+   "line": 45
+  },
+  "lord_open_guard_pct": {
+   "value": 90,
+   "unit": "%",
+   "file": "game-plan/ENEMIES-lords.md",
+   "line": 45
+  },
   "enemy_contact_shadow_w_L": {
    "value": 0.75,
    "unit": "L",

@@ -1,0 +1,31 @@
+{
+ "sheet": "original/t1_quarrel.png",
+ "sha256": "bcbe823a1b5275d6ff5ee09ba7439c17ee0a5787a2fb7db230872222fb51a843",
+ "sheetSize": [
+  2172,
+  724
+ ],
+ "box": [
+  88,
+  178,
+  2105,
+  540
+ ],
+ "pieceSize": [
+  2017,
+  362
+ ],
+ "lengthPx": 1999,
+ "breadthPx": {
+  "vanes": 331,
+  "shaft": 87,
+  "head": 284
+ },
+ "breadthOfLength": {
+  "vanes": 0.1656,
+  "shaft": 0.0435,
+  "head": 0.1421
+ },
+ "paintPx": 315430,
+ "hazeClearedPx": 18861
+}
