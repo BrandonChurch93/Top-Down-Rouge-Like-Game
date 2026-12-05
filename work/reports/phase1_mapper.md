@@ -1,5 +1,23 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## LAND1, the fourth cut, HANDED IN (11:02 AM MT, Dec 5, 2026): land 1's stand-ins read on the landed main; and a correction of mine (11:05 AM MT)
+
+Written 11:04 AM MT, Dec 5, 2026 (clock read).
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- `agent/phase2-map` fbf2db54754d13fa6e2990645878f900f2fa1c8f (pushed 11:02 AM MT): one commit over OWED rev 130 f5574f384ef63c76516b8db102586988fbb1947d, `work/LAND1.md` alone, 51 lines added on top of the third cut and nothing below moved. Row O1215 of `work/OWED.md`.
+- HOW: every file the earlier cuts name as MEASURED read again on main 1fe21cdc332245c9fd7e1812825e96689e230025 by `git show` on the sha, against `trial/t46` 7df387d3, by a script that checks each quote against its file. No fetch, no ride, no still, no whole run, no `npm test`, no tsc, no build.
+- MEASURED: the la1 pack's looks are the trial's, look for look (28 looks): 11 bodies painted, 11 a stand-in still. Of the 11, two have pictures in `assets-src/` (the regular Battering Rammer and the Brigand Quarrelmaster), both passed by whole in `pipeline/art/held.json`; one has a painter's line in `src/world/` (the Quarrelmaster, painted in layers, no frame of his in the pack).
+- MEASURED: the Title's painting is laid by the game (`src/app/title-art.ts`; 5 frames more in the ui pack; its register rows read status "not approved"); the rider is a stand-in by the lead's word in that file; the lettering is a stand-in still (the layouts are the same blobs, 3365 files).
+- MEASURED: the ring's wall and a Runner's gates have 22 frames more in the la1 pack and a painter's line for a kind of its own, behind the seam: no file of `src/` but `src/world/floors/ring-wall.ts` names the kind. In the game the same as on the trial.
+- MEASURED: an enemy's shot is a stand-in still, with a shadow and a lift; a raised barrier is now a stand-in solid by the scene (O1427 closed, O1439 open); the tougher tier is the same (no file of `src/world/` reads an item's `picture`; O1438 open); `parts/PARTS.json` on main is the trial's blob, one state alone (PARTS 5 mends it in T48).
+- NEW ON MAIN, read not played: a painted body its level's list did not name shows the stand-in until its own sheets are decoded (`src/world/index.ts`; the pack's 13 groups). Whether a player of land 1 meets it is UNKNOWN.
+- PICKS: 0. QUESTIONS: none.
+- NOT DONE: section 2a (the marks' painter's table) not read again; the kit's register read for the Title's rows alone; lands other than land 1; no eye on any of it.
+- A FAULT OF MINE, corrected by a mail of 11:05 AM MT: the hand-in's last line said that none of the rows that wait on the lead (its mail of 10:56 AM MT) is of the first ten minutes, before I had read them one by one. Read then: O1591 may be (a danger mark's pale line over a standing solid, with the switch on; STATED by the scene's builder on stills of a state laid by hand; a danger mark is first met at the land's first level by the data; whether a solid stands under a mark there is UNKNOWN); O1611 and O1612 are look rows whose meeting within ten minutes is UNKNOWN (I hold no measure of how far a player rides in ten minutes); the other nine are not.
+- THE LEAD'S MAIL of 10:56 AM MT (STATED), to be laid in rev 131: rev 130 rides T48 in place of rev 129; O1614 is the apps' builder's for the lettering as built; O1597 and O1598 are the apps' builder's for the laying, the kit's builder named beside the sheets' builder for the pictures.
+- NOT DONE of mine: the child of PARTS 5 on the union's sha at T48's cut (O1430).
+
 ## OWED rev 130, HANDED IN (10:54 AM MT, Dec 5, 2026): a plain rev over rev 129; the 23 reports of the fetch of 9:53 AM MT and five mails laid; it rides the round after T48
 
 - `src/data/MANIFEST.json`: NOT MOVED by me.
