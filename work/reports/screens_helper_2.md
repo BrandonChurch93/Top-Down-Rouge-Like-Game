@@ -6,6 +6,44 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T48, the ONE sha: run on `d69771620b07b46c3d4b14baf2bd3e00e6c04ba1`, the head adds this file only (Dec 5, 2026, 11:19 AM MT)
+
+ASKED by the lead's mails of 9:29 AM and 9:54 AM MT: "ONE sha on this main: G2 4fe4fdb0 with the reveals cure
+575d9cad and the two pick-up pictures of O1456 from the sheets builder, your whole run alone on it".
+
+HOLDS
+- main `1fe21cdc332245c9fd7e1812825e96689e230025` (T47 landed) by the merge `4a70075d`; `14bd1215` takes ASSETS.md as
+  main's (the merge had written three rows twice).
+- the sheets builder's `cfb10198b8ae4ef2777b709ac4c97c458ca867ad` (agent/world-sheets-t48: the two pickup
+  pictures, pack.json, recipe, proof sheet, ASSETS.md rows, its test) by the merge `d6977162`. Its files are
+  the painter's, not mine; I moved none.
+- `4fe4fdb0` as handed at 8:44 AM (the section below).
+- O1456: `f476e9b5` RED, `463f7ee3` GREEN (`supplyOf`, `SUPPLY_KINDS`, `SUPPLY_IDS` in src/ui/item-art.ts; level_up.ts
+  reads them; tests/ui/item-art.test.ts, tests/ui/supplies-art.test.ts).
+- the larger cut (O1567): `d4e46513` RED, `575d9cad` GREEN (`itemOf` in src/ui/item-art.ts; tests/ui/item-art-cut.test.ts,
+  tests/ui/reveal-art.test.ts).
+- O1342 second half: `ddff0efa`, tests/ui/binders/hud-sideways-hand.test.ts, no code moved.
+
+MEASURED on d6977162, the whole `npm test` ALONE on this machine (nothing beside it; I only read its log, the
+clock and the free space while it ran), niced (nice -n 15): start 10:07:53 AM MT, end 11:18:56 AM MT, exit 0.
+- Test Files 1,294 passed of 1,294, 0 failed. Tests 21,473: 21,361 passed, 0 failed, 6 expected fail, 90 skipped,
+  16 todo. Duration 4,248.01 s. plan-values --check and tsc --noEmit are the run's first two steps (exit 0).
+- No line of the log holds ENOSPC or "no space" (a count: 0), so the 10:08 to 10:10 AM empty disk reddened nothing.
+- `npm run build` after it, niced: exit 0 (dist 3,685 files, 120,005,648 bytes; removed after).
+- `node pipeline/assets-rows.mjs`: 671 rows, 0 twice. `git diff --name-only origin/main -- research/ references/
+  game-plan/ prompts/ PLAN.md`: prints nothing. No file of src/ui/layouts, CARRY.json, MANIFEST.json, kit_parts.json,
+  styles.json or assets-src/ui-kit/ differs from main.
+- Free space: 1.6 GB at the run's start, 1.5 GB at the hand-in (no new tree made).
+- STATED, not mine: G3's whole run alone on agent/screens-3-rims 65dd22a44 (10:02 to 11:06 AM) had
+  tests/ui/item-art.test.ts 16 green (its mail of 11:07 AM).
+
+PICKS: 3. Two in src/ui/compose.ts (the inner turn; points, dash and cap by the cast), one in src/ui/item-art.ts
+(`supplyOf`'s names, references/planning ART-INDEX l.107 and l.116). All are of earlier commits; none new since.
+
+NOT DONE: the look round's sheet of revive_prompt and the 125 % sheets were made but not looked at; land_rule_la2
+not looked at. The ride-list's line for the two supply pictures is G's (asked 9:02 AM). The purple PLACEHOLDER boxes
+of the reveal and the World Map's rest on a phone are ordered of the app screens builder (the lead, 9:29 AM).
+
 ### The larger cut of an item's picture (the lead's finding of 9:09 AM MT) and O1456, on the branch, not yet the T48 sha (Dec 5, 2026, 9:25 AM MT)
 
 ASKED by the lead's mail of 9:09 AM MT, point (5): on the iPad and the upright phone the new card's well of
