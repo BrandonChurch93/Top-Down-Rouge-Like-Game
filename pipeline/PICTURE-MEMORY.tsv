@@ -58,8 +58,8 @@ asked	assets/items/stormward_snares.webp	432	432	746496	74874
 asked	assets/items/the_wild_hunt.webp	432	432	746496	55964
 asked	assets/items/thunder_bell.webp	317	383	485644	50316
 asked	assets/items/unbroken_charge.webp	432	432	746496	52530
-LA1	assets/la1/la1-0.webp	2048	2048	16777216	0
-LA1	assets/la1/la1-1.webp	2048	1080	8847360	0
+LA1	assets/la1/la1-0.webp	2048	2024	16580608	0
+LA1	assets/la1/la1-1.webp	2048	1176	9633792	0
 LA1	assets/la1/la1-10.webp	1024	1696	6946816	0
 LA1	assets/la1/la1-11.webp	2048	1320	10813440	0
 LA1	assets/la1/la1-12.webp	2048	1152	9437184	0
@@ -83,6 +83,11 @@ LA5	assets/la5/la5-2.webp	2048	784	6422528	0
 menus	assets/ui/icon/icon-any-512.png	512	512	1048576	454285
 over	assets/ui/kit/art.defeat.knight.png	410	141	231240	113126
 over	assets/ui/kit/art.defeat.knight.sword.png	410	194	318160	156630
+menus	assets/ui/kit/art.title.computer.webp	1920	1080	8294400	354070
+menus	assets/ui/kit/art.title.ipad.webp	2048	1536	12582912	298924
+menus	assets/ui/kit/art.title.rider.png	792	543	1720224	474137
+menus	assets/ui/kit/art.title.sideways_phone.webp	2048	945	7741440	257822
+menus	assets/ui/kit/art.title.upright_phone.webp	945	2048	7741440	197018
 base	assets/ui/kit/badge.gold.png	652	72	187776	0
 menus	assets/ui/kit/badge.iron.png	583	72	167904	37818
 base	assets/ui/kit/banner.danger.png	715	153	437580	0
@@ -90,10 +95,10 @@ base	assets/ui/kit/banner.save.png	1337	285	1524180	0
 base	assets/ui/kit/bar.boss.dread.floor.png	1909	38	290168	0
 base	assets/ui/kit/bar.boss.dread.png	1875	152	1140000	0
 base	assets/ui/kit/bar.boss.dread.well.png	1875	152	1140000	0
-base	assets/ui/kit/bar.boss.notch.webp	192	1054	809472	0
+base	assets/ui/kit/bar.boss.notch.webp	19	104	7904	0
 base	assets/ui/kit/bar.boss.track.png	2048	94	770048	0
 base	assets/ui/kit/bar.boss.track.well.png	2048	94	770048	0
-base	assets/ui/kit/bar.boss.twin.png	22	108	9504	0
+base	assets/ui/kit/bar.boss.twin.png	20	98	7840	0
 base	assets/ui/kit/bar.escape.track.png	698	44	122848	0
 base	assets/ui/kit/bar.escape.track.well.png	698	44	122848	0
 base	assets/ui/kit/bar.groove.track.png	515	30	61800	0
@@ -107,37 +112,37 @@ base	assets/ui/kit/box.block.webp	2048	229	1875968	0
 menus	assets/ui/kit/button.danger.c.t1.webp	1589	300	1906800	280698
 menus	assets/ui/kit/button.danger.png	676	204	551616	175965
 base	assets/ui/kit/button.disabled.png	2048	210	1720320	0
-base	assets/ui/kit/button.disabled.run970.webp	2048	214	1753088	0
+base	assets/ui/kit/button.disabled.run970.webp	1724	180	1241280	0
 menus	assets/ui/kit/button.dock.png	1112	240	1067520	298206
 base	assets/ui/kit/button.gold.png	842	300	1010400	0
 base	assets/ui/kit/button.iconbox.pause.png	250	245	245000	0
-base	assets/ui/kit/button.iconbox.png	192	192	147456	0
+base	assets/ui/kit/button.iconbox.png	176	176	123904	0
 base	assets/ui/kit/button.iron.png	1500	156	936000	0
 menus	assets/ui/kit/button.second2.png	1242	222	1102896	310828
-base	assets/ui/kit/button.small.gold.png	1278	192	981504	0
+base	assets/ui/kit/button.small.gold.png	1146	172	788448	0
 base	assets/ui/kit/button.small.iron.png	1115	192	856320	0
-base	assets/ui/kit/cap.bumper.webp	436	206	359264	0
-base	assets/ui/kit/cap.round.webp	297	304	361152	0
+base	assets/ui/kit/cap.bumper.webp	164	78	51168	0
+base	assets/ui/kit/cap.round.webp	100	102	40800	0
 over	assets/ui/kit/cap.small.webp	386	208	321152	83994
 over	assets/ui/kit/cap.trigger.wide.png	1405	462	2596440	761897
-base	assets/ui/kit/card.frame.dark.png	1160	447	2074080	0
+base	assets/ui/kit/card.frame.dark.png	658	254	668528	0
 base	assets/ui/kit/card.frame.default.png	1075	374	1608200	0
-base	assets/ui/kit/card.frame.evolved.webp	2046	602	4926768	0
-base	assets/ui/kit/card.frame.gold.png	1191	531	2529684	0
-base	assets/ui/kit/chest.front.closed.png	1098	685	3008520	0
-base	assets/ui/kit/chest.front.open.png	1098	906	3979152	0
+base	assets/ui/kit/card.frame.evolved.webp	1297	382	1981816	0
+base	assets/ui/kit/card.frame.gold.png	941	420	1580880	0
+base	assets/ui/kit/chest.front.closed.png	860	537	1847280	0
+base	assets/ui/kit/chest.front.open.png	653	539	1407868	0
 menus	assets/ui/kit/chip.selected.png	655	156	408720	119207
 menus	assets/ui/kit/chip.unselected.png	652	156	406848	125303
-base	assets/ui/kit/divider.arm.png	961	155	595820	0
-base	assets/ui/kit/divider.star.png	143	155	88660	0
-base	assets/ui/kit/divider.webp	1393	211	1175692	0
+base	assets/ui/kit/divider.arm.png	374	60	89760	0
+base	assets/ui/kit/divider.star.png	56	60	13440	0
+base	assets/ui/kit/divider.webp	391	60	93840	0
 menus	assets/ui/kit/field.text.png	969	154	596904	145452
 base	assets/ui/kit/floor.iron.webp	1536	1024	6291456	0
 base	assets/ui/kit/floor.parchment.webp	1530	969	5930280	0
 over	assets/ui/kit/flourish.rule.png	1185	72	341280	48038
 over	assets/ui/kit/frame.page.corners.t2.png	1500	800	4800000	203825
 over	assets/ui/kit/frame.page.rails.t1.png	1499	800	4796800	160073
-base	assets/ui/kit/frame.ready.webp	352	346	487168	0
+base	assets/ui/kit/frame.ready.webp	168	166	111552	0
 over	assets/ui/kit/header.bar.png	1363	216	1177632	293574
 base	assets/ui/kit/header.plate.png	1390	240	1334400	0
 menus	assets/ui/kit/icon.achievement.all_six_ablaze.png	228	228	207936	89717
@@ -149,15 +154,15 @@ menus	assets/ui/kit/icon.achievement.rider_of_every_beast.png	228	228	207936	102
 menus	assets/ui/kit/icon.achievement.slayer_of_hosts.png	228	228	207936	96041
 menus	assets/ui/kit/icon.achievement.unbroken_oath.png	228	228	207936	92144
 menus	assets/ui/kit/icon.achievement.unscathed.png	228	228	207936	97042
-base	assets/ui/kit/icon.back.png	107	72	30816	0
+base	assets/ui/kit/icon.back.png	79	54	17064	0
 base	assets/ui/kit/icon.banish.png	72	72	20736	0
 menus	assets/ui/kit/icon.book.png	141	88	49632	24764
 base	assets/ui/kit/icon.boss_skull.png	99	109	43164	0
 menus	assets/ui/kit/icon.castle.png	45	39	7020	4152
 base	assets/ui/kit/icon.chevrons.png	60	44	10560	0
-base	assets/ui/kit/icon.close.png	75	75	22500	0
+base	assets/ui/kit/icon.close.png	86	86	29584	0
 base	assets/ui/kit/icon.coin.png	58	42	9744	0
-base	assets/ui/kit/icon.controller_lost.png	253	165	166980	0
+base	assets/ui/kit/icon.controller_lost.png	132	87	45936	0
 menus	assets/ui/kit/icon.crossed_swords.png	45	42	7560	4757
 menus	assets/ui/kit/icon.crown.png	36	23	3312	2073
 menus	assets/ui/kit/icon.element.blight.png	186	186	138384	27852
@@ -167,8 +172,8 @@ menus	assets/ui/kit/icon.element.holy.png	186	186	138384	42323
 menus	assets/ui/kit/icon.element.steel.png	186	186	138384	54200
 menus	assets/ui/kit/icon.element.storm.png	186	186	138384	16295
 base	assets/ui/kit/icon.gate.png	66	66	17424	0
-base	assets/ui/kit/icon.gear.png	106	108	45792	0
-base	assets/ui/kit/icon.guide_arrow.png	75	75	22500	0
+base	assets/ui/kit/icon.gear.png	91	92	33488	0
+base	assets/ui/kit/icon.guide_arrow.png	39	39	6084	0
 base	assets/ui/kit/icon.hits_taken.png	33	36	4752	0
 base	assets/ui/kit/icon.hold.png	61	75	18300	0
 menus	assets/ui/kit/icon.horse.gold.png	123	117	57564	23929
@@ -176,14 +181,14 @@ base	assets/ui/kit/icon.horseshoe.png	49	51	9996	0
 menus	assets/ui/kit/icon.land_badge.flame.png	71	72	20448	11680
 menus	assets/ui/kit/icon.land_badge.tower.png	70	72	20160	11527
 menus	assets/ui/kit/icon.laurel_padlock.png	210	77	64680	25323
-base	assets/ui/kit/icon.lesson.mouse.png	78	114	35568	0
-base	assets/ui/kit/icon.lesson.mouse_hold.png	78	114	35568	0
+base	assets/ui/kit/icon.lesson.mouse.png	70	102	28560	0
+base	assets/ui/kit/icon.lesson.mouse_hold.png	70	102	28560	0
 menus	assets/ui/kit/icon.padlock.png	180	232	167040	69190
 base	assets/ui/kit/icon.pause.png	75	78	23400	0
-base	assets/ui/kit/icon.quit.png	74	75	22200	0
+base	assets/ui/kit/icon.quit.png	90	92	33120	0
 base	assets/ui/kit/icon.reroll.png	69	65	17940	0
-base	assets/ui/kit/icon.restart.png	69	75	20700	0
-base	assets/ui/kit/icon.resume.png	64	75	19200	0
+base	assets/ui/kit/icon.restart.png	85	92	31280	0
+base	assets/ui/kit/icon.resume.png	93	108	40176	0
 over	assets/ui/kit/icon.single.card_pair.png	48	45	8640	5648
 over	assets/ui/kit/icon.single.chest.png	48	37	7104	4871
 over	assets/ui/kit/icon.single.winged_heart.png	48	34	6528	3736
@@ -200,21 +205,21 @@ over	assets/ui/kit/icon.stat.level.png	87	102	35496	9253
 over	assets/ui/kit/icon.stat.mount_speed.png	36	36	5184	3497
 over	assets/ui/kit/icon.stat.pickup.png	35	36	5040	2784
 over	assets/ui/kit/icon.stat.xp.png	36	36	5184	3499
-base	assets/ui/kit/icon.step_left.png	55	72	15840	0
-base	assets/ui/kit/icon.step_right.png	55	72	15840	0
+base	assets/ui/kit/icon.step_left.png	51	66	13464	0
+base	assets/ui/kit/icon.step_right.png	51	66	13464	0
 menus	assets/ui/kit/icon.tick.png	73	66	19272	6357
 menus	assets/ui/kit/icon.turn_left.png	76	90	27360	10464
 base	assets/ui/kit/icon.warning.png	99	86	34056	0
-base	assets/ui/kit/key.square.webp	304	298	362368	0
-base	assets/ui/kit/key.wide.webp	924	211	779856	0
-base	assets/ui/kit/knob.round.png	111	111	49284	0
+base	assets/ui/kit/key.square.webp	102	100	40800	0
+base	assets/ui/kit/key.wide.webp	447	102	182376	0
+base	assets/ui/kit/knob.round.png	92	92	33856	0
 base	assets/ui/kit/marker.chest.png	156	90	56160	0
 menus	assets/ui/kit/medallion.element.png	118	120	56640	18435
-base	assets/ui/kit/node.badge.webp	251	255	256020	0
+base	assets/ui/kit/node.badge.webp	101	102	41208	0
 menus	assets/ui/kit/node.cleared.webp	352	353	497024	133364
 menus	assets/ui/kit/node.current.png	176	183	128832	43510
 menus	assets/ui/kit/node.locked.webp	352	352	495616	138440
-base	assets/ui/kit/panel.crest.png	407	113	183964	0
+base	assets/ui/kit/panel.crest.png	350	98	137200	0
 base	assets/ui/kit/panel.frame.webp	1439	917	5278252	0
 menus	assets/ui/kit/panel.gold.png	1283	861	4418652	1625889
 over	assets/ui/kit/panel.parchment.frame.webp	721	720	2076480	55198
@@ -226,23 +231,23 @@ base	assets/ui/kit/pill.dark.plain.png	381	72	109728	0
 base	assets/ui/kit/pill.dark.png	302	90	108720	0
 base	assets/ui/kit/pill.dark.riveted.png	821	156	512304	0
 base	assets/ui/kit/pill.pale.png	206	54	44496	0
-base	assets/ui/kit/pips.diamond.empty.png	60	63	15120	0
-base	assets/ui/kit/pips.diamond.filled.png	60	63	15120	0
+base	assets/ui/kit/pips.diamond.empty.png	58	60	13920	0
+base	assets/ui/kit/pips.diamond.filled.png	58	60	13920	0
 menus	assets/ui/kit/pips.dot.empty.png	61	63	15372	6624
 menus	assets/ui/kit/pips.dot.filled.png	61	63	15372	8069
 over	assets/ui/kit/pips.square.empty.webp	236	239	225616	71826
 over	assets/ui/kit/pips.square.filled.webp	236	238	224672	86626
-base	assets/ui/kit/pips.star.filled.png	256	241	246784	0
+base	assets/ui/kit/pips.star.filled.png	54	51	11016	0
 menus	assets/ui/kit/plaque.land.png	1927	681	5249148	699643
-base	assets/ui/kit/plate.boss_name.png	1809	159	1150524	0
+base	assets/ui/kit/plate.boss_name.png	1674	147	984312	0
 base	assets/ui/kit/plate.lesson.png	1189	133	632548	0
 base	assets/ui/kit/plate.lesson.stud.png	18	18	1296	0
-base	assets/ui/kit/plate.level.png	407	58	94424	0
+base	assets/ui/kit/plate.level.png	732	104	304512	0
 over	assets/ui/kit/plate.name.mount.png	1416	154	872256	174020
 base	assets/ui/kit/plate.note.png	1066	150	639600	0
 base	assets/ui/kit/plate.notice.png	1391	139	773396	0
 base	assets/ui/kit/plate.notice.stud.png	9	9	324	0
-base	assets/ui/kit/plate.row.webp	2040	478	3900480	0
+base	assets/ui/kit/plate.row.webp	748	176	526592	0
 over	assets/ui/kit/plate.wallet.png	585	156	365040	94737
 menus	assets/ui/kit/plinth.webp	1712	414	2835072	873882
 over	assets/ui/kit/ring.medallion.png	411	375	616500	88102
@@ -250,23 +255,23 @@ menus	assets/ui/kit/scroll.thumb.png	36	127	18288	6805
 menus	assets/ui/kit/scroll.track.webp	206	538	443312	108202
 menus	assets/ui/kit/scroll.track.well.png	206	538	443312	1159
 base	assets/ui/kit/seal.collar.png	216	137	118368	0
-base	assets/ui/kit/seal.png	240	240	230400	0
-base	assets/ui/kit/seal.star.pale.png	115	120	55200	0
-base	assets/ui/kit/seal.star.wax.png	115	120	55200	0
+base	assets/ui/kit/seal.png	224	224	200704	0
+base	assets/ui/kit/seal.star.pale.png	69	72	19872	0
+base	assets/ui/kit/seal.star.wax.png	108	112	48384	0
 base	assets/ui/kit/section.pill.png	800	120	384000	0
 over	assets/ui/kit/section.strip.gold.png	864	108	373248	137078
-base	assets/ui/kit/section.strip.iron.webp	2048	214	1753088	0
-base	assets/ui/kit/slot.hud.final.png	440	440	774400	0
-base	assets/ui/kit/slot.hud.png	220	220	193600	0
-base	assets/ui/kit/slot.webp	414	414	685584	0
-base	assets/ui/kit/stepper.plate.webp	2048	236	1933312	0
+base	assets/ui/kit/section.strip.iron.webp	1523	159	968628	0
+base	assets/ui/kit/slot.hud.final.png	144	144	82944	0
+base	assets/ui/kit/slot.hud.png	144	144	82944	0
+base	assets/ui/kit/slot.webp	227	227	206116	0
+base	assets/ui/kit/stepper.plate.webp	1146	132	605088	0
 base	assets/ui/kit/strip.parchment.png	771	93	286812	0
-base	assets/ui/kit/tab.selected.png	677	192	519936	0
-base	assets/ui/kit/tab.unselected.png	671	192	515328	0
+base	assets/ui/kit/tab.selected.png	608	172	418304	0
+base	assets/ui/kit/tab.unselected.png	603	172	414864	0
 menus	assets/ui/kit/tag.new.png	240	87	83520	22826
 base	assets/ui/kit/timer.flourish.png	200	99	79200	0
-base	assets/ui/kit/toggle.track.off.png	273	117	127764	0
-base	assets/ui/kit/toggle.track.on.png	273	117	127764	0
+base	assets/ui/kit/toggle.track.off.png	246	106	104304	0
+base	assets/ui/kit/toggle.track.on.png	246	106	104304	0
 over	assets/ui/kit/tooltip.pointer.webp	239	217	207452	41804
 over	assets/ui/kit/tooltip.webp	759	314	953304	111940
 menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
@@ -279,11 +284,19 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # left out	assets/ui/icon/icon-maskable-192.png	192	192	147456	manifest.webmanifest, icons
 # left out	assets/ui/icon/icon-maskable-512.png	512	512	1048576	manifest.webmanifest, icons
 # left out	6 files	1.5 MB	the browser's own: a picture the page's head or its manifest names and no pack holds; the browser fetches it for itself (the tab, the home screen), never a texture
-# sum	base	107 files	92.9 MB
+# another window's	assets/ui/kit/art.title.computer.webp	1920	1080	8294400	computer
+# another window's	assets/ui/kit/art.title.sideways_phone.webp	2048	945	7741440	sideways_phone
+# another window's	assets/ui/kit/art.title.upright_phone.webp	945	2048	7741440	upright_phone
+# another window's	3 files	23.8 MB	a window loads the pictures of its own family alone (a pack's `window`), so of the pictures that carry the word the sums and the peak count those of the window that stands highest; these rows are another window's and are in no sum; their files' kept bytes are counted (a window that changes its family keeps what it fetched)
+# window	computer	1 files	8.3 MB	in no sum
+# window	ipad	1 files	12.6 MB	counted: the heaviest
+# window	sideways_phone	1 files	7.7 MB	in no sum
+# window	upright_phone	1 files	7.7 MB	in no sum
+# sum	base	107 files	71.1 MB
 # sum	over	34 files	21.4 MB
 # sum	asked	54 files	35.4 MB
-# sum	menus	52 files	27.6 MB
-# sum	LA1	16 files	112.5 MB
+# sum	menus	54 files	41.9 MB
+# sum	LA1	16 files	113.1 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
 # sum	LA4	3 files	24.8 MB
@@ -291,15 +304,15 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# kept	the files of the menus, as fetched	52 files	7.4 MB
+# kept	the files of the menus, as fetched	57 files	8.9 MB
 # kept	the files marked over, as fetched	34 files	3.0 MB
 # kept	the files marked asked, as fetched	54 files	3.4 MB
 # page	the textures the page makes itself, as the played check measured them (pipeline/PICTURE-MEMORY.page.json)	with the menus shown 28.2 MB (ipad)	in a ride 1.9 MB (ipad)
-# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1	277.8 MB	of 300 MB
-# played	what a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 127.3 MB at end_run_confirm/end_run_confirm, ipad 132.6 MB at end_run_confirm/end_run_confirm, phoneUpright 138.8 MB at leave_prompt/leave_prompt, phoneSideways 135.8 MB at end_run_confirm/end_run_confirm	NOT COUNTED: the canvas's own buffers, the browser's (wide 1920 by 1080 px, 8.3 MB a buffer, ipad 2048 by 1536 px, 12.6 MB a buffer, phoneUpright 1179 by 2556 px, 12.1 MB a buffer, phoneSideways 2556 by 1179 px, 12.1 MB a buffer, at 4 bytes a pixel; how many of them the browser holds is UNKNOWN)
-# played	judged: ipad 132.6 MB beside its land, with the heaviest land (LA1, 112.5 MB)	245.1 MB	of the tripwire of 290 MB
+# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1	258.1 MB	of 300 MB
+# played	what a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 105.4 MB at end_run_confirm/end_run_confirm, ipad 110.7 MB at end_run_confirm/end_run_confirm, phoneUpright 116.9 MB at leave_prompt/leave_prompt, phoneSideways 114.0 MB at end_run_confirm/end_run_confirm	NOT COUNTED: the canvas's own buffers, the browser's (wide 1920 by 1080 px, 8.3 MB a buffer, ipad 2048 by 1536 px, 12.6 MB a buffer, phoneUpright 1179 by 2556 px, 12.1 MB a buffer, phoneSideways 2556 by 1179 px, 12.1 MB a buffer, at 4 bytes a pixel; how many of them the browser holds is UNKNOWN)
+# played	judged: ipad 110.7 MB beside its land, with the heaviest land (LA1, 113.1 MB)	223.9 MB	of the tripwire of 290 MB
 # forecast	LA1	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.769 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
-# forecast	LA1	MEASURED	ground	floor-la1, props-la1, walls-la1	103 frames	25.0 MB
+# forecast	LA1	MEASURED	ground	floor-la1, props-la1, walls-la1	125 frames	25.5 MB
 # forecast	LA1	MEASURED	regular	Boar Raider	46 frames	0.4 MB	body-la1-boar-raider
 # forecast	LA1	MEASURED	regular	Gargoyle Hound	46 frames	0.5 MB	body-la1-gargoyle-hound
 # forecast	LA1	MEASURED	regular	Ogre-Knight	54 frames	2.3 MB	body-la1-ogre-knight
@@ -326,20 +339,20 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA1	FORECAST	boss	Battlement Gargoyle	106 frames	8.5 MB	as Siege-Breaker Ogre, at 1.85 L
 # forecast	LA1	FORECAST	boss	Skull-Banner Warchief	106 frames	8.5 MB	as Siege-Breaker Ogre, at 1.85 L
 # forecast	LA1	FORECAST	lord	Castellan Vane	106 frames	12.0 MB	as Siege-Breaker Ogre, at 2.2 L
-# forecast	LA1	FORECAST	whole	the frames 152.9 to 160.1 MB, 86.5 MB of them MEASURED	as sheets 199.0 to 208.4 MB
-# forecast	LA1	FORECAST	the land's own pack	the ground, the regulars, the elite forms and the named elites	as sheets 90.6 to 100.0 MB
-# forecast	LA1	FORECAST	level 1	the land's own pack and Giant Boar Raider, Siege-Breaker Ogre	as sheets 111.0 to 120.4 MB	with the flash made at the draw 104.6 to 112.7 MB
-# forecast	LA1	FORECAST	level 2	the land's own pack and Giant Gargoyle Hound, Brigand Quarrelmaster	as sheets 108.6 to 117.9 MB	with the flash made at the draw 102.2 to 110.2 MB
-# forecast	LA1	FORECAST	level 3	the land's own pack and Siege-Breaker Ogre, Fox Plunder-Rider, Powder-Badger	as sheets 123.6 to 133.0 MB	with the flash made at the draw 117.2 to 125.3 MB
-# forecast	LA1	FORECAST	level 4	the land's own pack and Brigand Quarrelmaster, Giant Battering Rammer, Battlement Gargoyle	as sheets 123.2 to 132.5 MB	with the flash made at the draw 116.8 to 124.8 MB
-# forecast	LA1	FORECAST	level 5	the land's own pack and Powder-Badger, Battlement Gargoyle, Siege-Breaker Ogre	as sheets 123.6 to 133.0 MB	with the flash made at the draw 117.2 to 125.3 MB
-# forecast	LA1	FORECAST	level 6	the land's own pack and Fox Plunder-Rider, Brigand Quarrelmaster, Skull-Banner Warchief	as sheets 123.6 to 133.0 MB	with the flash made at the draw 117.2 to 125.3 MB
-# forecast	LA1	FORECAST	level 7	the land's own pack and Battlement Gargoyle, Fox Plunder-Rider, Powder-Badger	as sheets 123.6 to 133.0 MB	with the flash made at the draw 117.2 to 125.3 MB
-# forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 123.6 to 133.0 MB	with the flash made at the draw 117.2 to 125.3 MB
-# forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 123.6 to 133.0 MB	with the flash made at the draw 117.2 to 125.3 MB
-# forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 128.2 to 137.5 MB	with the flash made at the draw 121.8 to 129.8 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 165.3 MB this ledger counts beside a land	293.5 to 302.8 MB of 300 MB	with the flash made at the draw 287.1 to 295.1 MB of 300 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 132.6 MB the played ride held beside its land (ipad)	260.8 to 270.1 MB of the tripwire of 290 MB	with the flash made at the draw 254.4 to 262.4 MB of the tripwire of 290 MB
+# forecast	LA1	FORECAST	whole	the frames 153.4 to 160.6 MB, 86.9 MB of them MEASURED	as sheets 199.6 to 208.9 MB
+# forecast	LA1	FORECAST	the land's own pack	the ground, the regulars, the elite forms and the named elites	as sheets 91.2 to 100.6 MB
+# forecast	LA1	FORECAST	level 1	the land's own pack and Giant Boar Raider, Siege-Breaker Ogre	as sheets 111.6 to 121.0 MB	with the flash made at the draw 105.2 to 113.3 MB
+# forecast	LA1	FORECAST	level 2	the land's own pack and Giant Gargoyle Hound, Brigand Quarrelmaster	as sheets 109.1 to 118.5 MB	with the flash made at the draw 102.8 to 110.8 MB
+# forecast	LA1	FORECAST	level 3	the land's own pack and Siege-Breaker Ogre, Fox Plunder-Rider, Powder-Badger	as sheets 124.2 to 133.6 MB	with the flash made at the draw 117.8 to 125.9 MB
+# forecast	LA1	FORECAST	level 4	the land's own pack and Brigand Quarrelmaster, Giant Battering Rammer, Battlement Gargoyle	as sheets 123.8 to 133.1 MB	with the flash made at the draw 117.4 to 125.4 MB
+# forecast	LA1	FORECAST	level 5	the land's own pack and Powder-Badger, Battlement Gargoyle, Siege-Breaker Ogre	as sheets 124.2 to 133.6 MB	with the flash made at the draw 117.8 to 125.9 MB
+# forecast	LA1	FORECAST	level 6	the land's own pack and Fox Plunder-Rider, Brigand Quarrelmaster, Skull-Banner Warchief	as sheets 124.2 to 133.6 MB	with the flash made at the draw 117.8 to 125.9 MB
+# forecast	LA1	FORECAST	level 7	the land's own pack and Battlement Gargoyle, Fox Plunder-Rider, Powder-Badger	as sheets 124.2 to 133.6 MB	with the flash made at the draw 117.8 to 125.9 MB
+# forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 124.2 to 133.6 MB	with the flash made at the draw 117.8 to 125.9 MB
+# forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 124.2 to 133.6 MB	with the flash made at the draw 117.8 to 125.9 MB
+# forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 128.8 to 138.1 MB	with the flash made at the draw 122.4 to 130.4 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 145.0 MB this ledger counts beside a land	273.8 to 283.2 MB of 300 MB	with the flash made at the draw 267.4 to 275.5 MB of 300 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 110.7 MB the played ride held beside its land (ipad)	239.5 to 248.9 MB of the tripwire of 290 MB	with the flash made at the draw 233.1 to 241.2 MB of the tripwire of 290 MB
 # forecast	LA4	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.760 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA4	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA4	UNKNOWN	regular	Sand Skitterer	no frames known	in no sum	the pack holds no body of its kind
@@ -380,8 +393,8 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA4	FORECAST	level 8	the land's own pack and Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller
 # forecast	LA4	FORECAST	level 9	the land's own pack and Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals
 # forecast	LA4	FORECAST	level 10	the land's own pack and Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust
-# forecast	LA4	FORECAST	the heaviest level, 4, beside the 165.3 MB this ledger counts beside a land	175.9 MB of 300 MB	with the flash made at the draw 175.9 MB of 300 MB
-# forecast	LA4	FORECAST	the heaviest level, 4, beside the 132.6 MB the played ride held beside its land (ipad)	143.2 MB of the tripwire of 290 MB	with the flash made at the draw 143.2 MB of the tripwire of 290 MB
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 145.0 MB this ledger counts beside a land	155.7 MB of 300 MB	with the flash made at the draw 155.7 MB of 300 MB
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 110.7 MB the played ride held beside its land (ipad)	121.4 MB of the tripwire of 290 MB	with the flash made at the draw 121.4 MB of the tripwire of 290 MB
 # forecast	LA5	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.765 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA5	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA5	UNKNOWN	regular	Frost Draugr	no frames known	in no sum	the pack holds no body of its kind
@@ -422,5 +435,5 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA5	FORECAST	level 8	the land's own pack and Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch
 # forecast	LA5	FORECAST	level 9	the land's own pack and Mammoth Bull, Frostbow Draugr, Icebound Mortarman	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Mammoth Bull, Frostbow Draugr, Icebound Mortarman
 # forecast	LA5	FORECAST	level 10	the land's own pack and Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign
-# forecast	LA5	FORECAST	the heaviest level, 1, beside the 165.3 MB this ledger counts beside a land	174.7 MB of 300 MB	with the flash made at the draw 174.7 MB of 300 MB
-# forecast	LA5	FORECAST	the heaviest level, 1, beside the 132.6 MB the played ride held beside its land (ipad)	142.0 MB of the tripwire of 290 MB	with the flash made at the draw 142.0 MB of the tripwire of 290 MB
+# forecast	LA5	FORECAST	the heaviest level, 1, beside the 145.0 MB this ledger counts beside a land	154.4 MB of 300 MB	with the flash made at the draw 154.4 MB of 300 MB
+# forecast	LA5	FORECAST	the heaviest level, 1, beside the 110.7 MB the played ride held beside its land (ipad)	120.1 MB of the tripwire of 290 MB	with the flash made at the draw 120.1 MB of the tripwire of 290 MB
