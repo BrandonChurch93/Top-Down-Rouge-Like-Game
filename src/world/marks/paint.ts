@@ -10,11 +10,12 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, FUSE, GLOW_STEPS, GOING, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, coneShare, diskShare, flashes, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, FUSE, GLOW_STEPS, GOING, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
 import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
+import { trail } from './trail';
 import { wallsOf } from './wall-cut';
 import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
@@ -983,6 +984,11 @@ export function warning(it: WorldItem, sink: WorldSink): void {
   // this row that carries the word all the same lays nothing, so no warning is ever painted whole above the
   // bodies. To undo: take this line out, and the one test of line.test.ts that names it.
   if (it.line) return;
+  // The Fox's dust trail (trail.ts): no mark with a card, and nothing of a danger mark's.
+  if (it.look === TRAIL.look) {
+    trail(it, sink);
+    return;
+  }
   if (it.look === ENTRY_LOOK || it.look === SOLID_LOOK || it.look === NEUTRAL_LOOK) {
     // A mark that hurts nobody is cut by its hole and by the walls as every mark is, and carries no line: the
     // strip's line says where the safe ground begins in a mark that hurts, and here nothing hurts.

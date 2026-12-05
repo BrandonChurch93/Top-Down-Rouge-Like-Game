@@ -441,6 +441,68 @@ export const FUSE = {
   halvings: 8,
 } as const;
 
+// THE FOX'S DUST TRAIL (game-plan/boss-cards/LA1-borderland-keep.md l.175: "a faint dust trail (neutral, not
+// the danger colour) shows the path the Runner will take for the next `fox.path_preview_s` = 1.5 s, curving
+// along the inside of the ring wall"; l.177 "Plant the horse on the trail and wait"; l.178 "the trail is
+// never a lie"; l.233 "neutral dust trail ... To be drawn": no approved picture and no fixture draws one).
+// Its form is the rulings' of a harmless cue (game-plan/LEAD-RULINGS.md, LR290 (2): "a thing or the trace of
+// a thing: rope, dust ... no closed outline, no point at its origin, no glow and no flat fill, and it
+// touches the body or floor feature that makes it"; LR328 (2): "puffs, flecks ... never a line or band that
+// travels"): separated puffs of dust and loose flecks between them, on the places the Runner will ride,
+// from its body to the path's end. EVERY PUFF LIES STILL ON THE GROUND: where one lies and how it looks is
+// read from its own place alone (trail.ts), so the Runner rides the dust off and nothing slides with it.
+//   `look`: the look of the row `warning` that is the trail; the places come in the item's `path`, nearest
+//     first (the scene lists none yet: every picture of it is a dev lay's until its builder says yes).
+// PICK 47 (no line of the plan gives a size, a spacing or a tone of the dust):
+//   `everyL`: about one whole puff in so much of the path. Half of this is how far from a place the painter
+//     looks for another puff, so two whole puffs are never nearer than half of it.
+//   `puffL`: the most a puff is across, its shade with it: under half the breadth of the game's own puff of
+//     dust (the pack's frame `fx-steel/dust-2`, `wL` 0.98 in public/assets/common/pack.json of main
+//     739c642a), so that a row of them is a trail and no cloud. `smallOfPuff`: a small puff's size in a
+//     whole one's (it wears a lobe fewer). The small ones are a second row that does not ask after the
+//     whole ones: so a small one may lie on a whole one, and none comes or goes late as the trail grows.
+//   `lobes`: the discs a puff is made of; `lobeOfPuff`: a lobe's breadth in the puff's, least and most;
+//     `flat`: how far up and down the screen a lobe lies from the puff's middle, in how far it lies to the
+//     sides: a puff is broader than it is tall, as dust that lies on the ground seen from above the way the
+//     game looks at it (the pack's own puff is 0.98 by 0.68 L);
+//     `steps`, `stepIn` and `stepAlpha`: a lobe is so many discs one in another, the innermost so far in (a
+//     share of the lobe), each of this strength, so that its rim is soft as the game's own dust is.
+//   `lightOfLobe`, `lightUp`, `lightAlpha`: the paler heart of a lobe: its breadth in the lobe's, how far up
+//     the screen from the lobe's middle it lies (a share of the room it has) and its strength.
+//   `asideL`: how far a puff's middle may lie off the path's line. With half a puff it is less than the
+//     rider's body radius (`rider_body_radius_L`, the Head Off's touch: src/sim/boss/runner-la1.ts, shies),
+//     so a rider who stands on dust stands on the trail; the test holds it against the data's name.
+//   `fleckShare`, `fleckL`, `fleckAsideL`, `fleckAlpha`: the share of the places that wear a loose fleck,
+//     the most it is across, how far off the line it may lie and its strength.
+//   `gapMostL`: the longest stretch of the path's own line that may lie bare of dust (a test's bound).
+//   `underLeast`, `underMost`: the share of the path's places that lie under dust: enough to read as a
+//     path, never so much that it is a band (a test's bounds).
+//   `shadeDropL`, `shadeAlpha`: how far down the screen a puff's shade lies under it, and its strength: a
+//     cast shade, not an outline.
+//   `partsMost`: the most parts the plan's whole trail may be (a test's bound on its cost).
+// PICK 48, the three tones (LR328 (8) leaves the litter's colour to the painter "within the land's palette",
+// and names LA1's "road dust and straw"; no table of src/data carries a dust): THE GAME'S OWN DUST, so that
+// the trail and the dust of a blow are one dust. MEASURED Dec 5, 2026, on the pack's frame `fx-steel/dust-2`
+// (public/assets/common/common-0.webp of main 739c642a) over the pixels more than half opaque: `dust` is
+// their mean (185, 159, 128); `shade` the mean of their darkest tenth (159, 135, 109) half way to black:
+// the frame's own darkest is still lighter than LA1's floor, and a cast shade must be darker than the
+// ground it lies on; `light` the mean of their lightest tenth (205, 178, 144) half way to the neutral
+// cue's off-white (`neutral_cue_inner_rgb`): with the frame's own lightest the puffs stood 1.15 to 1.38
+// to 1 against land 1's floor on the first stills (a tool's reading, STATED), and LR290 (3) says a
+// harmless cue stays visible and names 1.5 to 1 as the least it is meant to have. To undo: these words.
+const mixRgb = (a: number, b: number, t: number): number => {
+  const ch = (shift: number): number => Math.round(((a >> shift) & 255) * (1 - t) + ((b >> shift) & 255) * t);
+  return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+};
+export const TRAIL = {
+  look: 'trail',
+  everyL: 0.5, puffL: 0.44, smallOfPuff: 0.65, lobes: 3, lobeOfPuff: [0.5, 0.7], flat: 0.55, steps: 4, stepIn: 0.7, stepAlpha: 0.34,
+  lightOfLobe: 0.7, lightUp: 0.3, lightAlpha: 0.6,
+  asideL: 0.05, fleckShare: 0.22, fleckL: 0.08, fleckAsideL: 0.1, fleckAlpha: 0.5,
+  gapMostL: 1, underLeast: 0.2, underMost: 0.8, shadeDropL: 0.035, shadeAlpha: 0.2, partsMost: 320,
+  dust: 0xb99f80, light: mixRgb(0xcdb290, NEUTRAL.inner, 1 / 2), shade: mixRgb(0x9f876d, 0x000000, 1 / 2),
+} as const;
+
 let fuseRead: { count: number; ticks: number } | null | undefined;
 /**
  * The card's fuse marks: how many, and the ticks each burns (the role's own rounding of the card's seconds,

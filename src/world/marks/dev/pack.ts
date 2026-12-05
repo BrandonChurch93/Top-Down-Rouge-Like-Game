@@ -27,6 +27,7 @@ import type { RimLine } from './rim';
 import { lineGame, linesSeen } from './line-game';
 import type { LineShow } from './line-game';
 import { castOver, stripesOffered } from './patch-cast';
+import { trailOver, trailsHanded } from './trail-hand';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -58,6 +59,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The patches' cast by hand and the sheet's offer of stripes (dev/patch-cast.ts): asked of the lay `patch` alone.
   if (asked.lay === 'patch' && asked.cast) castOver(state);
   stripesOffered(asked.lay === 'patch' && asked.offer === true);
+  // The Fox's dust trail by hand (dev/trail-hand.ts): asked of the lay `trail` alone, and not with `word` false.
+  trailOver(asked.lay === 'trail' && asked.word !== false ? state : null);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -114,6 +117,8 @@ const packDev = {
     const state = shown;
     lineGame(show, (mark) => makerIn(state, mark));
   },
+  /** How many dust trails the page handed the painter since it began (dev/trail-hand.ts). */
+  trailsHanded,
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,
   /** `n` pictures drawn, each to its end on the card; the draws and the indices of the last one. */

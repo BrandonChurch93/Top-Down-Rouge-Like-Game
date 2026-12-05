@@ -11,6 +11,7 @@ import type { CapName } from './pack-places';
 import { slabBoard, slabCard } from './slabs';
 import { layPatches, patchCard, patchRow } from './patch-lay';
 import { barrelCard, layBarrel } from './barrel-lay';
+import { layTrail } from './trail-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -72,7 +73,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -102,6 +103,17 @@ export interface Asked {
    */
   left?: number;
   first?: boolean;
+  /**
+   * Of the lay `trail` alone (dev/trail-lay.ts: the Fox's flight in its locked ring, a stand-in for its body,
+   * and its dust trail as the fight keeps it; no other body and no mark of danger): how many strides of its
+   * Run the Runner has ridden along the trail (0 where left out), and whether the rider is planted on the
+   * trail (the view is then his). `word` false: no trail is handed to the painter: the picture as the game
+   * draws the fight today (the page reads it, not the state: dev/trail-hand.ts).
+   */
+  ridden?: number;
+  on?: boolean;
+  /** Of the lay `trail` alone: the Runner's stand-in is gone: the floor and the ring alone. */
+  nobody?: boolean;
 }
 
 /** What `packState` builds: the state, the tick of the still, and the middle of each pack on the ground. */
@@ -223,6 +235,10 @@ export function packState(asked: Asked, aspect: number): PackState {
       for (const turn of BARREL.bodies) hold(placeHound(state, spot.x + Math.cos(turn * Math.PI * 2) * card.radiusL * BARREL.out, spot.y + Math.sin(turn * Math.PI * 2) * card.radiusL * BARREL.out));
     }
     return { state, tick, at: [spot] };
+  } else if (asked.lay === 'trail') {
+    const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
+    // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.
+    return { state, tick, at: [{ x: laid.runner.pos.x, y: laid.runner.pos.y }, ...laid.trail.map((p) => ({ x: p.x, y: p.y }))] };
   } else if (asked.lay === 'holed') {
     const c = at[0]!;
     const strip = holedStrip(c.x, c.y);
