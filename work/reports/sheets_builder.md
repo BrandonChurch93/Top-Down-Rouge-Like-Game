@@ -12,6 +12,69 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## T46'S PACKS: ONE SHA ON T45'S LANDED MAIN, BOTH FLASH-OUTS, THE HOUNDMASTER, THE CROSSBOWMAN AND THE HERALD IN (the lead's mails of 2:05, 2:12, 2:20, 2:27, 2:34 and 2:54 AM MT, Dec 5)
+
+THE HAND-IN: agent/world-sheets-t46 2f3415340dbb59c5f83f68efdcdc60e3a60aa855, mailed 3:12 AM MT.
+
+MEASURED ON IT: the whole `nice -n 15 npm test`, ALONE (nothing of mine ran beside it but reads of its log and two git fetches with GIT_NO_LAZY_FETCH=1), 2:26:37 to 3:12 AM MT: exit 0; 1,205 files, 1,205 passed, 0 failed; 19,893 tests: 19,793 passed, 0 failed, 6 expected fail, 79 skipped, 15 todo; tsc 0 (the script runs it first). `npm run build` exit 0: dist/ 3,669 files, 122,644,537 B. Disk 1,929 MB free after.
+
+WHAT THE SHA HOLDS (MEASURED by `npm run -s art`, `node src/app/doorways/picture-memory.mjs`, `npm run -s art -- --check`, `node pipeline/art/ui_kit.mjs --check`, `node tools/marks.mjs`):
+- main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (T45 landed), merged with the giants' 45d19a95515be7223ed29ab27657f7a1cc7b5697 (holds the flash-out 41e00ca3 and takes the Houndmaster's row out of WAITING, src/world/bodies/big/index.ts l.140) and the bodies' 1d0173401b615bb5c49a870627bfb2f41174380b (holds the bodies' flash-out 43cc7c3b, BODIES 7 863f81f8 and RIDER 28 035137de). Both merges clean.
+- `pipeline/art/held.json`: the Houndmaster's row is out of `passed`; `passed_note` names the lead's change of his own ruling of Dec 4, 1:14 PM MT (Dec 5, 2:05 AM MT). The regular Rammer's row and the six of la2 and la3 stand.
+- The packs made anew: common 230 frames, 1 sheet, 3,679,428 B in files, 13,860,864 B loaded; la1 1,251 frames, 8 sheets, 22,131,154 B in files, 106,728,592 B loaded (T45: 1,368 frames, 121,506,960 B); la4 206 frames, 2 sheets, 25,165,824 B; la5 192 frames, 2 sheets, 23,232,512 B. `art --check`: 44 parts, 4 packs, 13 sheets, 1,879 frames, whole. The ui kit 204 files whole (not made anew: the kit did not move on this main). marks PASS, 716 pictures.
+- The ledger: peak 273.4 MB of 300 MB, PASS (T45: 289.0). The forecast row of land 1, the heaviest level 10: 288.3 to 297.1 MB of 300 as sheets (282.2 to 289.9 with the flash made at the draw); beside what the iPad's played ride held, 254.8 to 263.7 MB of 290.
+- With the kit's four Title paintings (KIT 31 2357791d, not in this sha; the kit's builder's count of 2:11 AM and mine of 2:05 AM on the 1,159-frame lay agree): 274.8 MB of 300 on that lay; on this lay REASONED 275.1 MB (the land's 0.3 MB more).
+
+THE REGULAR RAMMER'S TWO CONDITIONS (held.json: "until the column Heavy and the giants' line land"), read on this tree:
+1. The column Heavy: YES. src/world/bodies/plan.ts l.162 `HEAVY_CLASS`, l.178 `heavyClipTable()`; the Ogre-Knight plays it (src/world/bodies/index.ts l.19, l.27).
+2. The giants' line: YES for the Giant Battering Rammer (src/world/bodies/big/index.ts l.110, in BODIES and packed). But NO line names the regular: PAINTED (src/world/bodies/index.ts l.22-42) holds no row of `enemy_la1_battering_rammer`, so packed today his 81 frames would be paid for and he would still be a disc. PICK: his row stays in held.json until the bodies' builder hands in his line; then the count after is asked of me first.
+
+LAND 1'S KINDS A PLAYER STILL MEETS AS A STAND-IN DISC ON THIS SHA, BY LEVEL (the rosters by a scratch script of mine over src/data, not committed; the painted lines by src/world/bodies/index.ts l.22-42 and src/world/bodies/big/index.ts l.106-125; STATED by reading, no ride was played level by level):
+
+| Level | Regulars and event bodies | Elites | Fights |
+|---|---|---|---|
+| 1 | none | none | none |
+| 2 | none | elite Ogre-Knight, elite Crossbowman | Brigand Quarrelmaster |
+| 3 | Siege Sapper, Battering Rammer | elite Crossbowman | Fox Plunder-Rider, Powder-Badger |
+| 4 | Siege Sapper, Battering Rammer, Rookery Gargoyle | elite Crossbowman | Brigand Quarrelmaster, Battlement Gargoyle |
+| 5 | the three, and the Carrion Crow-Swarm (event) | elite Crossbowman | Powder-Badger, Battlement Gargoyle |
+| 6 | the four, and the Camp Looter | elite Crossbowman, elite Ogre-Knight | Fox Plunder-Rider, Brigand Quarrelmaster, Skull-Banner Warchief (all three) |
+| 7 | the five | elite Crossbowman, elite Ogre-Knight | Battlement Gargoyle, Fox Plunder-Rider, Powder-Badger (all three) |
+| 8 | the five | elite Crossbowman, elite Ogre-Knight | Skull-Banner Warchief, Brigand Quarrelmaster |
+| 9 | the five | elite Crossbowman, elite Ogre-Knight | Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief (all three) |
+| 10 | the five | elite Ogre-Knight | Skull-Banner Warchief, the lord Castellan Vane |
+
+Painted on this sha: the Boar Raider (regular, event, helper), the Gargoyle Hound (regular, event), the Ogre-Knight, the Brigand Crossbowman and the Warhorn Herald (regular alone, each), the elite Boar Raider and Gargoyle Hound, the Ironclad Captain, the Houndmaster, the Giant Boar Raider, the Siege-Breaker Ogre, the Giant Gargoyle Hound, the Giant Battering Rammer. Level 1 shows no disc. Three kinds are painted in the form `regular` alone (index.ts l.24-27, l.36-38): as an event's body or a boss's helper each is still a disc (the Ogre-Knight as the warlord's guard, src/sim/boss/warlord.ts l.19).
+
+THE PLAYED CHECK ON 2f341534 (`node tests/doorways/picture-memory-check.mjs` on its build, ALONE, 3:12 to 3:27 AM MT; exit 0, 86 lines, every line PASS), MEASURED, in MB:
+
+| window | the page's peak | the lowest held in a ride | the heavy ride in all | beside its land |
+|---|---|---|---|---|
+| wide 1920x1080 | 228.6 | 227.7 | 233.9 | 127.2 (127,159,552 B) |
+| iPad 2048x1536 | 234.0 | 227.9 | 239.2 | 132.5 (132,485,376 B) |
+| upright phone 1179x2556 | 231.0 | 227.8 | 245.4 | 138.7 (138,693,876 B) |
+| sideways phone 2556x1179 | 230.8 | 227.8 | 242.4 | 135.7 (135,711,988 B) |
+
+Against the two limits: the ledger's sum 273.4 MB of 300; the iPad's played peak 239.2 MB of 290 (T45: 254.8). The highest window is the upright phone, 245.4. Each window holds 786,432 B less beside its land than the row of pipeline/PICTURE-MEMORY.page.json says (the prober's `--write` owns that file; I did not write it).
+
+THE CHILD OF T46'S UNION (the lead's orders of 2:34 and 3:24 AM MT): agent/world-sheets-t46-join e4d63802eba8ee6df4e192673fca040d22b220e6, one child of trial/t46 7df387d3a573f131ad1c649fbabc48c720e5b5c9, 7 files, mailed 3:35 AM MT to the lead and to the prober.
+- Land 1 anew with the floors' 14 pictures of 2638de4a (la1-4.webp, la1-5.webp, pack.json): 1,251 frames, 8 sheets, 22,146,232 B in files, 106,728,592 B loaded. Common, la4, la5, items, packs.json and held.json did not move against the union (the tool laid them to the byte).
+- The kit by `npm run -s kit` (KIT 30 b59a9b46 and the second screens helper's 78eb8aaf in the union): 205 parts on 198 pictures, 203 files, 27,904,906 B; `public/assets/ui/kit/slider.track.png` leaves.
+- The ledger: 265 pictures, peak 273.5 MB of 300, PASS; forecast level 10: 288.4 to 297.2 MB of 300.
+- MEASURED on it: tsc 0; art --check whole; ui kit --check whole; marks PASS 716 pictures; `npx vitest run tests/world/sheets tests/world/floors tests/world/bodies tests/doorways` 81 files, 81 passed, 0 failed, 1,153 tests: 1,121 passed, 32 skipped; tests/scenes/level/forms-held.test.ts and marks-held.test.ts 2 files, 11 passed. NOT RUN on it: the whole npm test, the build, the played check (the contract's builder and the prober, by the lead's order). Disk 1,848 MB free.
+
+BEFORE THE HAND-IN, WHAT WAS FOUND:
+- With the Houndmaster packed and his row still in WAITING (src/world/bodies/big/index.ts l.140) tests/world/bodies/big/top.test.ts l.431-433 was red: he would have cost his frames and been drawn as a disc. The giants' painter took the row out in 45d19a95 at my asking (2:10 AM, 2:16 AM); with it tests/world/bodies/big is 20 files green.
+- My sparse checkout leaves assets-src/*/proof/ out, and tests of the bodies read small files there (json, tsv, md, txt, and one sheet named by assets-src/body-ice/proof/turn-measures.json). On a tree of mine those tests are red for a missing file until the files are laid in from HEAD (`git show HEAD:<f> > <f>`; 160 files on the union). Nothing of it is committed; a red of that kind is mine and no fault of the tree.
+- KIT 31 2357791d (the Title's four paintings; not in T46): against KIT 29 on the 1,159-frame lay the menus go from 54 files, 27,687,128 B loaded to 57 files, 65,643,944 B; the fetched bytes from 7,371,263 to 8,937,538; the base from 112 files, 94,286,764 B to 113 files, 94,389,404 B; the ledger's peak from 273.1 to 274.8 MB (MEASURED in a scratch tree at 2:05 AM, restored).
+- A SLIP OF MINE: in the entry below three times were written ahead of the clock at 1:59 AM (mended in 5722a267). Every time in this entry was read by `TZ=America/Boise date` before it was written.
+
+RULED AT 2:05 AM MT, FOR T47: the level that loads its own bodies is BUILT on T46's landed main, with four conditions: (1) before the build, two measures mailed: land 1's heaviest level by the by-body lay against the whole, and the draw's batches and the time of a picture at the stored rides' heaviest crowd tick, by-body sheets against one lay, four windows, three runs (if worse than the spread, the regulars go in ONE pack and the big bodies by the body); (2) the next level's packs are fetched, not decoded, while the present level is played; (3) a pack that does not come is the stand-in and is asked again on a slowing clock; (4) the same level again loads nothing anew.
+
+NOT DONE: the two measures of (B); the seven tell sheets on T46's landed main; the first load measured again on the union (the common sheet is 3,679,428 B, T45's 3,833,095).
+
+Written 3:36 AM MT, Dec 5.
+
 ## BEFORE T46'S CUT: THE PACKS FORECAST, THE BODIES' THREE COUNTS, AND THE PLAN OF A LEVEL THAT LOADS ITS OWN BODIES (the lead's mails of 11:35 PM Dec 4 and 1:33, 1:36, 1:38 AM MT, Dec 5; written 1:59 AM MT; no rev: scratch packs on agent/world-sheets-t45 646f04a8, the tree restored after each and `npm run -s art -- --check` whole, exit 0)
 
 THE SCRATCH PACKS, MEASURED 1:26 to 1:51 AM MT (`npm run -s art` and `node src/app/doorways/picture-memory.mjs` in the working tree of 646f04a8, the 2048 lay; part.json laid in from the named shas; the Houndmaster's row out of `pipeline/art/held.json`; the prober's page.json of 3c5d1f74; nothing committed):
