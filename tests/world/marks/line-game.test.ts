@@ -130,6 +130,27 @@ describe('the dev page\'s views of the game\'s own line (R123, the strip owed by
     expect(got.pictures).toEqual([OTHER]);
   });
 
+  it('a world that stands is drawn again with the same `now` (a still): each picture shows the box once, and is bare of the maker', () => {
+    lineGame('box', makerOf);
+    const got = sinkOf();
+    lay(LIST, got.sink);
+    lay(LIST, got.sink);
+    expect(got.parts.filter((p) => p.colour === BOX_COLOUR).length).toBe(2);
+    lineGame('bare', makerOf);
+    const again = sinkOf();
+    lay(LIST, again.sink);
+    lay(LIST, again.sink);
+    expect(again.pictures).toEqual([OTHER, OTHER]);
+  });
+
+  it('`bare`: a body that made a mark in the picture before, and none in this one, is laid whole', () => {
+    lineGame('bare', makerOf);
+    const got = sinkOf();
+    lay(LIST, got.sink);
+    lay([FREE, body(MAKER), body(OTHER), FREE_LINE], got.sink);
+    expect(got.pictures).toEqual([OTHER, MAKER, OTHER]);
+  });
+
   it('a throw of the page never stops the picture: a maker\'s word that throws is nobody\'s', () => {
     lineGame('bare', () => { throw new Error('the page cannot say'); });
     const got = sinkOf();
