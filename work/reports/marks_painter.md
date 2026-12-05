@@ -3,6 +3,25 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## FOR T48: the footprints' test reads the painter's two dress words; the two-patch join asked of the scene (Dec 5, 2026, 8:49 AM MT)
+
+- `tests/world/marks/footprints.test.ts`: `DRESS_WORDS` is `[PATCH.word, FUSE.word]` (it typed the two words
+  itself), and a test of its own holds that the painter listens for the maker's two words (`patch`, `fuse`,
+  two and not one). The first test is split in two with it (3 tests before, 5 now). NOT red first: it was
+  green at once, because the painter's words are the maker's today; it turns red if either drifts.
+  MEASURED: the file alone, 5 passed (8:48 AM MT); `npx tsc --noEmit` alone, exit 0 (8:49 AM MT).
+- THE TWO-PATCH JOIN (the lead, 5:37 AM MT: it rides T48 with the patch's one field). READ on the scene's
+  agent/scene-t48 861a9846 (nothing built on it): `DrawItem.cast` and `MARK_PATCH` are there (model.ts
+  l.2742 to l.2746, kinds.ts l.239 to l.289 of that tree), but view.ts `washMark()` (l.818) gives each item
+  of the list a wash number of its own and reads `cast` nowhere: two patches of one cast are two marks at
+  the gate, so the pixel where my shares lap is washed twice (fault G1 of the field's sheet). ASKED of the
+  scene's builder (my mail, sent at about 8:47 AM MT; I stamped it 8:50 AM without reading the clock: a
+  wrong stamp, mine): one number for the items that carry the same `cast` array; wash.ts's own rule then
+  lays the lap once. MY PICK, built on: the painter keeps each patch's SHARE of the wash (not whole discs),
+  so on a view that does not unite the worst is a hairline and never a dark lens, and the two revs may land
+  in either order. No line of the painter changes for the join. The proof (a cast of four at 300 percent,
+  the join read from the drawn picture) waits for the scene's rev.
+
 ## THE ENTRY MARK: THE NOTCH TAKEN OUT, THE BROAD LINE KEPT AND OFF; red first; rides T48 (Dec 5, 2026, 8:45 AM MT)
 
 The ruling (the lead, 8:19 AM MT, on sheet 9, 0941037c): "(a) YES your pick, cell 8 and 12: INWARD, TURNED IN,
