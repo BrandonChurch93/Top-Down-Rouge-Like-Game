@@ -5021,6 +5021,39 @@
     ],
     "status": "PROPOSAL (SCREENS-menus, Ending)"
   },
+  "menu.fault.back_title": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The button of the way back on the plate shown when the loop throws in a ride (the view of `menu.fault.head`); it leads to the title screen; one line. A key of its own beside `menu.land.refused_back_title`, so that the words of the one can change without the other",
+    "line": 8,
+    "pick": "PICK: the words of the way back on the plate shown when the loop throws in a ride, where it leads to the title screen (the same words as menu.land.refused_back_title, under a key of its own so that Brandon's word can turn the one apart from the other). No line of the plan gives these words. They are the screens' builder's, by the lead's order to it of Dec 4, 2026, 9:11 PM MT (the plate when the loop throws in a ride, BUILD-55 point 2 (c)), as the screens' builder's mail of Dec 4, 2026, 10:39 PM MT carries it: \"They enter the data as marked picks by the pipeline builder, as BACK TO TITLE did in DV46\". Working words until Brandon's word; the key's name is the screens' builder's pick",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.fault.head": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Head of the plate shown when the loop throws in a ride (the view of `menu.fault.notice`); one line",
+    "line": 6,
+    "pick": "PICK: the head of the plate shown when the loop throws in a ride. No line of the plan gives these words. They are the screens' builder's, by the lead's order to it of Dec 4, 2026, 9:11 PM MT (the plate when the loop throws in a ride, BUILD-55 point 2 (c)), as the screens' builder's mail of Dec 4, 2026, 10:39 PM MT carries it: \"They enter the data as marked picks by the pipeline builder, as BACK TO TITLE did in DV46\". Working words until Brandon's word; the key's name is the screens' builder's pick",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.fault.notice": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Notice under `menu.fault.head` on the same plate; one sentence",
+    "line": 7,
+    "pick": "PICK: the notice of the plate shown when the loop throws in a ride. No line of the plan gives these words. They are the screens' builder's, by the lead's order to it of Dec 4, 2026, 9:11 PM MT (the plate when the loop throws in a ride, BUILD-55 point 2 (c)), as the screens' builder's mail of Dec 4, 2026, 10:39 PM MT carries it: \"They enter the data as marked picks by the pipeline builder, as BACK TO TITLE did in DV46\". Working words until Brandon's word; the key's name is the screens' builder's pick",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.glyph.arrows": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Arrow keys glyph",
@@ -5388,6 +5421,28 @@
       "11a. World map and land view (UI12-1, UI12-2)"
     ],
     "status": "PROPOSAL (LR14; drawn `BEST TIME 8:21` is MEASURED, retired)"
+  },
+  "menu.land.refused_back_loadout": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The button of the way back on the full view of a land that did not load (the view of `menu.land.refused_head`), when the press that asked for the land came from the loadout (`menu.loadout.title`); one line",
+    "line": 5,
+    "pick": "PICK: the words of the way back on the full view of a land that did not load, where it leads to the loadout. No line of the plan gives these words (the plan's own word of the way back, menu.common.back, is BACK, and names no place). They are the screens' builder's, ruled by the lead: its yes of Dec 4, 2026, 7:40 PM MT to the screens' builder (\"BACK on the view of a land not loaded says where it leads\", as the screens' builder's mail of 7:42 PM MT carries it) and its mail of 8:03 PM MT to the data's builder (\"My yes of 7:40 PM to the screens app builder is the ruling: they are working words until Brandons word\"); the key's name is the screens' builder's pick. To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.land.refused_back_title": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The button of the way back on the full view of a land that did not load (the view of `menu.land.refused_head`), when the press that asked for the land came from the title screen; one line",
+    "line": 4,
+    "pick": "PICK: the words of the way back on the full view of a land that did not load, where it leads to the title screen. No line of the plan gives these words (the plan's own word of the way back, menu.common.back, is BACK, and names no place). They are the screens' builder's, ruled by the lead: its yes of Dec 4, 2026, 7:40 PM MT to the screens' builder (\"BACK on the view of a land not loaded says where it leads\", as the screens' builder's mail of 7:42 PM MT carries it) and its mail of 8:03 PM MT to the data's builder (\"My yes of 7:40 PM to the screens app builder is the ruling: they are working words until Brandons word\"); the key's name is the screens' builder's pick. To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
   },
   "menu.land.refused_head": {
     "file": "pipeline/words.picks.tsv",

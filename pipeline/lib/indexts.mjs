@@ -229,6 +229,8 @@ export interface RoleCaps { lessonRegularRoles: number; ordinaryBlockRoles: numb
 export interface CardOverride { body: string; land: string; shown: string; attack: string; kitCard: string; name: string; value: { raw: string; kind: 'number'; value: number; unitInValue?: string } | { raw: string; kind: 'word'; value: string }; isSetting: boolean; inPlaceOfSetting: boolean }
 /** The charge a single purchase gives: the setting's name and its number. */
 export interface SingleCharge { chargeSetting: string; charges: number }
+/** What the stronger Runner's own card spills as it recovers: the names of the settings (a spill's word each); same when it is the kit health spill, the Runner's event when the card names a spill of its own. */
+export interface RunnerStrongerSpill { same: boolean; event?: string; attack?: string; settings: { pouches?: SettingName; coins?: SettingName } }
 export interface RunnerLand { boss: string; runner: string; unreachable_max_s: number; spill: { pouches: number; coins: number }; events: Record<string, { pouches?: number; coins?: number }> }
 /** The two sentences of a Bestiary entry: the body by the catalogue's id, its shown name, land and kind, and which of the plan's three places holds the words (rosters, lords or text). */
 export interface BestiaryEntryWords { id: string; name: string; land: string; kind: string; from: 'rosters' | 'lords' | 'text'; lore: string; healthCaps?: string }
@@ -269,6 +271,10 @@ export interface FieldNumberSize { role: string; growsWithTextSize: boolean; siz
 export type RosterChildBody =${union([...views.rosterChildren.order])};
 /** The child of a roster body: the land's number, the child's name as the body's line writes it, how many, and the words read (twistWords: the Land twist's, where it says so too). */
 export interface RosterChild { land: number; body: RosterChildBody; child: string; count: number; words: string; twistWords: string | null }
+/** A roster body that raises bodies by the card Raise (views.rosterRaises). */
+export type RosterRaiseBody =${union([...views.rosterRaises.order])};
+/** What a land's Summoner raises in one cast: the swarm body of its own land (raised), how many (count; named when it is the count the card gives where the roster names it) and the words of its own roster line. */
+export interface RosterRaise { land: number; body: RosterRaiseBody; raised: string; count: number; named: boolean; words: string }
 /** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
 export type LandRuleTargetName =${union([...views.landRuleTargets.order])};
 /** A span of the plan, as written: a share in percent (65 is 65%), a count a minute; of, the words of what is counted (null where the cell gives the span alone). */
@@ -340,6 +346,7 @@ export interface Views {
   eliteTrimNumbers: { order: string[]; names: string[]; elites: Record<string, EliteTrimMeasures> };
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
   runnerLands: { role: string; names: string[]; spillWords: string[]; order: string[]; byLand: Record<string, RunnerLand> };
+  runnerStrongerSpill: { card: string; field: string; order: string[]; byLand: Record<string, RunnerStrongerSpill> };
   picks: { order: string[]; values: Record<string, PickValue> };
   bossSignatures: { order: string[]; bosses: Record<string, BossSignature> };
   roleCaps: RoleCaps;
@@ -356,6 +363,7 @@ export interface Views {
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
+  rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
   /** The two lists the line rule of the composed screens holds: the little words a line does not end on, and the text keys whose words start each sentence on a line. */
   lineBreakRules: { little: string[]; sentenceKeys: TextKey[] };
   /** The minute pattern inside a level (game-plan/ENEMIES-behaviours.md): rows, the table cell by cell as written; runs, the rows of each column as its reader walks them (see minuteRows). */
@@ -524,6 +532,12 @@ export function singleCharge(id: string): SingleCharge {
 /** What the Runner of a land spills and how long it can be out of reach, by the land's code (LA1 to LA8). Throws for a land the plan holds no Runner of. */
 export function runnerLand(land: string): RunnerLand {
   const e = (views.runnerLands.byLand as Record<string, RunnerLand | undefined>)[land];
+  if (e === undefined) throw new Error('the plan holds no Runner of the land ' + land);
+  return e;
+}
+/** What the stronger Runner's own card spills as it recovers, by the land's code (LA1 to LA8): the names of the settings, no number. Throws for a land the plan holds no Runner of. */
+export function runnerStrongerSpill(land: string): RunnerStrongerSpill {
+  const e = (views.runnerStrongerSpill.byLand as Record<string, RunnerStrongerSpill | undefined>)[land];
   if (e === undefined) throw new Error('the plan holds no Runner of the land ' + land);
   return e;
 }
@@ -700,6 +714,10 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
 /** The child a body of the rosters leaves when it dies, as the body's own lines name it; null where its lines name none. */
 export function rosterChild(body: string): RosterChild | null {
   return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
+}
+/** What a roster Summoner raises in one cast, by the body's name as the rosters write it: the swarm body of its land and how many, as its own roster line names them; null for a body that raises none by the card Raise. */
+export function rosterRaise(body: string): RosterRaise | null {
+  return (views.rosterRaises.bodies as Record<string, RosterRaise | undefined>)[body] ?? null;
 }
 /** What the plan's table of the land rules gives beside a rule's cap: its shares and its visible starts a minute; throws on a name the table does not hold. */
 export function landRuleTarget(rule: LandRuleTargetName): LandRuleTarget {

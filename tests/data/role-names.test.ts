@@ -1,0 +1,78 @@
+// Names the plan gives in code marks in the words of a role, a land rule or the animation set, that no table of
+// settings holds: each stands in the data under the plan's own name, read from the plan's line that bears it,
+// so that the hands of the enemies ask for them by name and no longer by place (src/sim/enemies/glamour.ts
+// l.97, formation.ts l.69: "To undo: ... when the data names it"). No value of the game is typed here: a value is held to the figures of the words it was
+// read from, and to another line of the plan where the plan says the same thing twice.
+import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { landRuleAttackNumber, settingNumber, settings, views } from '../../src/data';
+import type { LandRuleAttackCard, LandRuleAttackMeasure, SettingName } from '../../src/data';
+import settingsProvenance from '../../src/data/provenance/settings.json';
+import viewsProvenance from '../../src/data/provenance/views.json';
+
+type NameProv = { field: string; read: string; file: string; line: number };
+const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; words: string; nameIsAPick?: string; nameIsThePlans?: string } | undefined>;
+const vprov = viewsProvenance as unknown as {
+  landRuleAttacks: { cards: Record<string, { names: Record<string, NameProv> } | undefined> };
+};
+const figures = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+const planLine = (file: string, line: number) => fs.readFileSync(path.join(process.cwd(), file), 'utf8').split('\n')[line - 1]!;
+const marked = (name: string) => '`' + name + '`';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
+/** A setting under the plan's own name: a number, on the plan's words that bear the name in code marks. */
+function holdsPlansName(name: SettingName): void {
+  const p = prov[name];
+  expect(p, `${name} is no setting of the data`).toBeDefined();
+  expect(settings[name].kind, name).toBe('number');
+  expect(p!.words, name).toContain(marked(name));
+  expect(figures(p!.words.slice(p!.words.indexOf(marked(name)))), name).toContain(settingNumber(name));
+  expect(planLine(p!.file, p!.line), name).toContain(p!.words);
+  expect(p!.nameIsAPick, name).toBeUndefined();
+  expect(p!.nameIsThePlans, name).toBeTruthy();
+}
+
+describe('the measures a land rule\'s card names in code marks', () => {
+  // The plan's own names on the cards of the land rules: each is a key of the card in views.landRuleAttacks,
+  // read by the plan's words that bear the name.
+  const named = views.landRuleAttacks.order.flatMap((card) => Object.entries(vprov.landRuleAttacks.cards[card]!.names)
+    .map(([key, p]) => ({ card, key, p, name: /`([A-Za-z.]+)` \(/.exec(p.read)?.[1] })).filter((k) => k.name !== undefined));
+
+  it('reads each by its name on the card\'s own line', () => {
+    const names = named.map((k) => k.name!);
+    for (const want of ['GlamourOffset', 'GlamourClearance', 'GlamourAppear', 'GlamourStep', 'GlamourDissolve']) expect(names, want).toContain(want);
+    for (const { card, key, p, name } of named) {
+      const words = planLine(p.file, p.line), at = words.indexOf(marked(name!));
+      expect(at, `${card} ${key}`).toBeGreaterThanOrEqual(0);
+      expect(figures(words.slice(at))[0], `${card} ${key}`).toBe(landRuleAttackNumber(card as LandRuleAttackCard, key as LandRuleAttackMeasure));
+    }
+  }, READS_MADE_DATA_MS);
+
+  it('names the release of a file of the Geometric Formation twice in the plan, and the two agree', () => {
+    const name = 'column_release_L' as SettingName;
+    holdsPlansName(name);
+    const cards = views.landRuleAttacks.order.filter((card) => Object.hasOwn(views.landRuleAttacks.cards[card].numbers, 'release_L'));
+    expect(cards.length).toBe(1);
+    expect(landRuleAttackNumber(cards[0]!, 'release_L' as LandRuleAttackMeasure)).toBe(settingNumber(name));
+    // the card's line is another line of the plan than the setting's
+    expect(vprov.landRuleAttacks.cards[cards[0]!]!.names['release_L']!.line).not.toBe(prov[name]!.line);
+  }, READS_MADE_DATA_MS);
+});
+
+describe('an enemy\'s mirror', () => {
+  const dead = 'enemy_mirror_deadzone_share' as SettingName, hold = 'enemy_mirror_hold_s' as SettingName;
+  it('has its dead zone and its hold under the plan\'s own names, on one line of the animation set', () => {
+    holdsPlansName(dead);
+    holdsPlansName(hold);
+    expect(prov[dead]!.file).toBe(prov[hold]!.file);
+    expect(prov[dead]!.line).toBe(prov[hold]!.line);
+    expect(settingNumber(dead)).toBeGreaterThan(0);
+    expect(settingNumber(dead)).toBeLessThan(1);
+    expect(settings[hold].unitInValue).toBe(hold.slice(hold.lastIndexOf('_') + 1));
+    expect(settingNumber(hold)).toBeGreaterThan(0);
+  }, READS_MADE_DATA_MS);
+});
