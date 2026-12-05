@@ -1,7 +1,7 @@
 // The Bestiary's binder: tiles open or dark by the bodies met, the header's count, the slain tally of the page.
 // Every expectation is read from the data, the fixture or the layout as carried.
 import '../fit/limit-files';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { NO_VALUE, count, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { rosters } from '../../../src/data/index';
@@ -16,7 +16,8 @@ import { judge } from '../fit/measure';
 import { patience } from '../fit/patience';
 import owed from './codex_owed.json';
 import band from './codex_band.json';
-import { COMMITTED, frameIn, type KitRegister } from '../../../src/ui/kit-register';
+import { COMMITTED, frameIn, readRegister, type KitPart, type KitRegister } from '../../../src/ui/kit-register';
+import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
 import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, familyOf, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
@@ -33,6 +34,13 @@ const SCREEN = 'codex_bestiary';
 /** LEAD-RULINGS.md l.640, LR481 (1): "a quarter of `S.pad_s`": the pad is this many of that part. */
 const PARTS_OF_PAD = 4;
 const files = everyFile(SCREEN);
+/** The limit of a clause that reads the kit's carried files (a named number of the test's own patience, none of the game's). */
+const READS_MS = 120_000;
+/**
+ * A band measured in px of a frame's picture (codex_band.json: left, top, right, bottom), in pt as drawn: each
+ * reach times the row's `slice_pt` over its top slice (the lead's ruling of Dec 3, 2026, 3:44 PM MT, point (a)).
+ */
+const bandAsDrawn = (row: KitPart, px: readonly number[]): number[] => px.map((n) => (n * row.slice_pt!) / row.slice!.top);
 /** The bodies the lists composed a page for, each with its moment: read from the files. */
 const DETAILS: Record<string, string> = Object.fromEntries(Object.values(PAGES).map((moment) => [entryIn(fileOf(SCREEN, moment).elements)!, moment]));
 const TABS = ['menu.codex.tab_armoury', 'menu.codex.tab_bestiary', 'menu.codex.tab_achievements'];
@@ -338,7 +346,7 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     const [X, Y, W, H] = [0, 1, 2, 3] as const;
     const HALVES = 2;
     const reach = band.reach_px as Record<string, number[]>;
-    const named4 = (part: string): number[] => { const row = COMMITTED.parts[part]!; return reach[part]!.map((px) => (px * row.slice_pt!) / row.slice!.top); };
+    const named4 = (part: string): number[] => bandAsDrawn(COMMITTED.parts[part]!, reach[part]!);
     const REGISTER: KitRegister = { ...COMMITTED, parts: { ...COMMITTED.parts, ...Object.fromEntries(Object.keys(reach).map((part) => [part, { ...COMMITTED.parts[part]!, band_pt: named4(part) }])) } };
     const drawn = (panel: LayoutElement): ReturnType<typeof frameOf> => (panel.part === undefined ? null : frameIn(REGISTER, panel.part, panel.slice_pt));
     // The register on main names the band: it is the one measured here, and this file's own is no more needed.
@@ -475,3 +483,60 @@ describe('the road\'s Back on the Bestiary (G, Dec 3, 2:23 AM: Back comes to the
   });
 });
 
+describe('the band of a frame whose picture the kit made smaller (KIT 32, `trimmed`)', { timeout: READS_MS }, () => {
+  // The kit's builder's ask of Dec 5, 2026, 4:34 AM MT, laid as a row by the lead at 5:05 AM MT: codex_band.json
+  // holds the band in px of the picture AS CUT; a row that says `trimmed` gives its slices in the made file's px
+  // and the cut ones under `trimmed.before`. The register is the one the kit's script gives now (what
+  // public/assets/ui/kit/register.json holds once a join makes the pack anew), through the screens' reader.
+  const script = kitScript as unknown as { ROOT: string; build(root: string): { register: unknown; faults: string[] } };
+  const reach = band.reach_px as Record<string, number[]>;
+  let REAL: KitRegister;
+  let FAULTS: string[];
+  const frames = (): [string, KitPart][] => Object.entries(REAL.parts).filter(([, row]) => row.kind === 'frame' && row.slice !== undefined && row.slice_pt !== undefined);
+  const smaller = (): [string, KitPart][] => frames().filter(([, row]) => row.trimmed?.before?.slice !== undefined);
+
+  beforeAll(() => {
+    const made = script.build(script.ROOT);
+    expect(made.faults).toEqual([]);
+    ({ register: REAL, faults: FAULTS } = readRegister(made.register));
+  }, READS_MS);
+
+  it('a reach as deep as the top slice of the picture as cut is the row\'s `slice_pt` as drawn, on every frame the kit made smaller and on every frame it left as cut', () => {
+    expect(FAULTS).toEqual([]);
+    expect(smaller().length).toBeGreaterThan(0);
+    const faults: string[] = [];
+    for (const [name, row] of frames()) {
+      // The slice of the picture as cut is the row's own where the kit left the picture, else the one it says it had.
+      const cut = row.trimmed?.before?.slice ?? row.slice!;
+      const [got] = bandAsDrawn(row, [cut.top]);
+      if (Math.abs(got! - row.slice_pt!) > 1e-9) faults.push(`${name}: a reach of its whole top slice as cut (${cut.top} px) is read as ${got} pt, its slice_pt is ${row.slice_pt}`);
+    }
+    expect(faults).toEqual([]);
+  });
+
+  it('the measured frame made smaller as the kit makes its smallest names the four it names as cut, and those are its row\'s own `band_pt`', () => {
+    const sides = ['left', 'top', 'right', 'bottom'] as const;
+    // The kit's own deepest trim of a frame: its scale, by which the measured frame is made smaller here as the kit does it (each slice by itself, rounded up to a whole px).
+    const scale = Math.min(...smaller().map(([, row]) => row.slice!.top / row.trimmed!.before!.slice!.top));
+    expect(scale).toBeLessThan(1);
+    for (const part of Object.keys(reach)) {
+      const row = REAL.parts[part]!;
+      const cut = row.trimmed?.before?.slice ?? row.slice!;
+      const made: KitPart = {
+        ...row,
+        size: [Math.ceil(row.size[0] * scale), Math.ceil(row.size[1] * scale)],
+        slice: Object.fromEntries(sides.map((side) => [side, Math.ceil(cut[side] * scale)])) as unknown as NonNullable<KitPart['slice']>,
+        trimmed: { from: row.trimmed?.from ?? row.size, before: { slice: cut } },
+      };
+      const asCut: KitPart = { ...row, slice: cut };
+      delete asCut.trimmed;
+      const named = bandAsDrawn(asCut, reach[part]!);
+      expect(bandAsDrawn(made, reach[part]!), part).toEqual(named);
+      expect(bandAsDrawn(row, reach[part]!), part).toEqual(named);
+      // The register names the band on the row: it is the one measured (to a hundredth of a pt, as the row is written).
+      const told = row.band_pt;
+      expect(Array.isArray(told), part).toBe(true);
+      (told as number[]).forEach((pt, i) => expect(pt, `${part} ${sides[i]}`).toBeCloseTo(named[i]!, 1));
+    }
+  });
+});

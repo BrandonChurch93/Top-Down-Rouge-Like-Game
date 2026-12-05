@@ -42,6 +42,13 @@ export interface KitPart {
   inner_shadow_pt?: number;
   /** How far a frame's band reaches in from its edge, in pt as drawn at its `slice_pt`: one number, or one a side (the record's key, research/round7/compose/dk/widgets.py l.2568, `ROW_BAND_PT`). No row of the committed register names it yet. */
   band_pt?: number | number[];
+  /**
+   * KIT 32 (pipeline/art/ui_kit.mjs, `TRIM`): the row's picture was made smaller once, to the largest size any
+   * window draws it at. `size` and every px of the row (`slice`, `caps`, `well` and the rest) are then of the made
+   * file, which is what the painter lays; `from` is the size of the picture as cut and `before` holds the px the
+   * row gave on it. The numbers in pt (`slice_pt`, `band_pt`) are of the drawing and do not move.
+   */
+  trimmed?: { from?: [number, number]; before?: { slice?: Sides; caps?: [number, number]; well?: [number, number, number, number] } };
   floor_fill?: string;
   px_per_pt?: number;
   middle?: string;
