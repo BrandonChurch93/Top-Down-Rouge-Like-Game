@@ -108,9 +108,13 @@ def sheet(main_sha, tree):
     moments = words['moments']
     record = dict(main=main_sha, tree=tree, windows={})
     cells = {}
+    seeds = set()
     for win, step in moments.items():
         facts = json.load(open(os.path.join(OUT, f'herald-{win}.facts.json')))
         if not facts.get('secondRideEqual'): stop(f'{win}: the ride was not made twice')
+        ride = json.load(open(os.path.join(OUT, f'herald-{win}.json')))
+        if ride['seed'] != facts['seed']: stop(f'{win}: the ride and its facts name two seeds')
+        seeds.add(ride['seed'])
         m = next((x for x in facts['moments'] if x['step'] == step and x['which'] == 'herald'), None)
         if m is None: stop(f'{win}: the ride holds no moment of step {step}')
         stills = {}
@@ -147,7 +151,9 @@ def sheet(main_sha, tree):
     probe = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     text_w = wide - 2 * M - key.width - GAP
     intro = [l for para in words['intro'] for l in LS.wrap(probe, para, f_b, text_w) + ['']]
-    foot = [l for para in words['foot'] + [f'{tree}', LS.STATUS] for l in LS.wrap(probe, para, f_s, wide - 2 * M)]
+    if len(seeds) != 1: stop(f'the rides are of {len(seeds)} seeds')
+    record['seed'] = seeds.pop()                              # the seed is the ride file's own word, never typed
+    foot = [l for para in [w.replace('{seed}', str(record['seed'])) for w in words['foot']] + [f'{tree}', LS.STATUS] for l in LS.wrap(probe, para, f_s, wide - 2 * M)]
     title = LS.wrap(probe, words['title'], f_t, wide - 2 * M)
     top_h = max(key.height + 30, len(intro) * 24)
     rows = [(win, z) for win in moments for z in (1, BIG)]
