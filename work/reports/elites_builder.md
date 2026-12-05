@@ -2,6 +2,25 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ON THE RIDES HEAD trial/t49-rides f9ef8c6b9f0766d6d649ce8a1c496adca9d84201, a measure, not a hand-in (Dec 5, 2026, 2:09 PM MT)
+
+The lead's word of 2:00 PM MT: the head stands and holds ELITES 37 9003a4bd; mine is my folder's tests on it, alone,
+tsc first. MEASURED 2:04 to 2:08 PM MT, alone, the tree at f9ef8c6b (detached, then back; nothing written on it):
+- tsc --noEmit exit 0.
+- tests/sim/enemies/elites: 46 files, 1,264 passed, 1 skipped, 0 failed (24.25 s): the count of my own head.
+- the quick list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock):
+  217 files, 4,292 passed, 1 skipped, 0 failed (177.06 s).
+The patch word and the aura through its Strike behave on it as on my own head, AS FAR AS THEIR TESTS HOLD THEM: the
+patch word in patches, bile-belly-troll and field-cleared (the real loop: the Troll's pool and the Wolf's snag); the
+aura's ring through its Strike in ironclad-captain, alpha-dire-wolf, coven-mire-witch, obsidian-scarab-guard,
+sun-priestess and chime-caller; all green. NOT MEASURED on it: the stored rides (the data set moved to DV64, they
+are not recorded anew yet), the whole npm test, the build.
+
+WHOLE RUN 46, THROWN AWAY: on 3a3fde60 (ELITES 37 with main c2535c66, T48, merged: tsc 0 and the quick list 206
+files, 4,230 passed, 1 skipped, 0 failed at 1:22 PM MT), alone, begun 1:22:51 PM, stopped by me at 2:03:59 PM MT for
+the measure above (npm test exit 143, my kill). No count of it is used. So NO whole run stands on 3a3fde60; whole
+run 45 on ff3d30ae's code (main 1fe21cdc) is the last that stands.
+
 ## ELITES 37, the patch word, the child after ELITES 36 for T49 (Dec 5, 2026, 1:12 PM MT), branch agent/elites-patch (also agent/elites), code rev ff3d30ae78933fe7007a1d919a2a0aeb074ea805
 
 ONE sha over ELITES 36 (43177d56): the merge of the contract's 461e781b (ec9e887f), the red (6ae64554), the rule
