@@ -58,7 +58,8 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
   describe('Solar Standard: the planted zone lies on the ground as a neutral aura for its time (l.275, l.277, l.278)', () => {
     const heading = 'Solar Standard, Sun-Priestess';
     const AURA: NeutralMarkKind = 'aura';
-    const auras = (t: Tell): Hazard[] => t.bed.hazards().filter((h) => h.card === heading && h.mark?.kind === AURA);
+    /** The card's auras that lie on the ground: a hazard that is spent is off it (the module's pass takes it from the list). */
+    const auras = (t: Tell): Hazard[] => t.bed.hazards().filter((h) => h.phase !== 'spent' && h.card === heading && h.mark?.kind === AURA);
     /** The card begun and ridden to the tick its ring ends: the first tick of the zone's own hazard. */
     const plant = (takes = false): { t: Tell; ring: Hazard; until: number } => {
       const t = tellOf(heading, takes);
