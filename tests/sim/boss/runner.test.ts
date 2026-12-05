@@ -1542,3 +1542,16 @@ describe('the Runner\'s moments (game-plan/sound/cues.tsv; SOUND.md l.169)', () 
   // (the lead's standing order: an unnamed number stays off behind a test marked todo).
   it.todo('the escape bar ticks "faster as the bar empties" (game-plan/sound/cues.tsv, the Runner\'s escape bar): the plan names no rate');
 });
+
+// The time out of reach (ENEMIES-bosses.md, LR63): every land's Runner has a setting of its own for it, and
+// the data's view runnerLand names the Runner's word the setting opens with. Two cards (the Hart's, LA2 l.172,
+// and the Smuggler's, LA3 l.173: "unreachable time is zero (LR63)") write no name in their own words; the
+// data names both all the same (`hart.unreachable_max_s`, `smuggler.unreachable_max_s`), and the kit reads
+// every land's by its name.
+describe('the Runner\'s time out of reach, land by land (LR63)', () => {
+  it.each(levels.map((l) => l.number))('in land %i the kit holds the land\'s own unreachable_max_s, read by the name of the data\'s view runnerLand', (land) => {
+    const f = roleFixture(runner, 'Runner', true, land);
+    const name = `${runnerLand(`LA${land}`).runner}.unreachable_max_s` as Parameters<typeof f.data.number>[0];
+    expect(f.kit.unreachableMaxS).toBe(f.data.number(name));
+  });
+});
