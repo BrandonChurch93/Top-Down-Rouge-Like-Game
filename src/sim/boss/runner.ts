@@ -268,14 +268,23 @@ export function runnerGateShut(g: Footing, ring: Ring, r: number, gate: Vec): bo
  * rides for open (B6 (b)), and the ticks left before it leaves (B5, `escapeLeft`).
  */
 function sayFight(ctx: Ctx, fight: BossFight, own: { gate: { x: number; y: number } | null; lived: number }, escapeS: number): void {
-  const ring = fight.ring;
-  if (ring) {
-    const open = own.gate === null ? null : own.gate.y < ring.y ? 'top' : 'bottom';
-    const gates = runnerGates(open);
-    const now = ring.gates;
-    if (!now || now.length !== gates.length || now.some((g, k) => g.dir !== gates[k]!.dir || g.open !== gates[k]!.open)) ring.gates = gates;
-  }
+  sayGates(fight, own.gate);
   fight.escapeLeft = Math.max(0, ctx.ticks(escapeS) - own.lived);
+}
+
+/**
+ * The ring's two gates as they stand now (B6 (b)): both barred, or the one it rides for open. Said on the
+ * tick its body stands in the ring too, which is the tick of the lock (`begin`): the wall that rises is the
+ * wall of l.540, "drawn as barred gaps", so its gaps are its own from its first tick and not from the first
+ * tick of the loop (the lead's row of Dec 5, 2026, 1:19 PM MT; tests/sim/boss/runner-gates-from-lock.test.ts).
+ */
+function sayGates(fight: BossFight, gate: { x: number; y: number } | null): void {
+  const ring = fight.ring;
+  if (!ring) return;
+  const open = gate === null ? null : gate.y < ring.y ? 'top' : 'bottom';
+  const gates = runnerGates(open);
+  const now = ring.gates;
+  if (!now || now.length !== gates.length || now.some((g, k) => g.dir !== gates[k]!.dir || g.open !== gates[k]!.open)) ring.gates = gates;
 }
 
 /**
@@ -1331,6 +1340,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         landing: null,
         ...beatsOwn(),
       });
+      // The wall rises with its two gates in it: both barred, from the tick of the lock.
+      sayGates(fight, null);
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
