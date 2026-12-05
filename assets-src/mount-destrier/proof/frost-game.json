@@ -9,11 +9,11 @@
    "height": 1080,
    "pxPerL": 80,
    "replay": "replays/la1-1-none-seed-0.json",
-   "treeData": "716636919da324aa5fad9195418debdb4b24f0d083d14a7c7cfcdaac1753dda5",
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
    "states": {
     "halt": {
      "step": 90,
-     "pixelsThatDiffer": 95,
+     "pixelsThatDiffer": 111,
      "boxPx": [
       11,
       15
@@ -26,66 +26,66 @@
      ],
      "middleFromRiderL": [
       0.41,
-      -0.683
+      -0.678
      ],
      "furthestFromRiderL": 0.877
     },
     "gallop": {
-     "step": 7021,
-     "pixelsThatDiffer": 104,
+     "step": 4726,
+     "pixelsThatDiffer": 185,
      "boxPx": [
-      11,
+      17,
+      20
+     ],
+     "box": [
+      913,
+      541,
+      930,
+      561
+     ],
+     "middleFromRiderL": [
+      -0.519,
+      -0.628
+     ],
+     "furthestFromRiderL": 0.942
+    },
+    "hit": {
+     "step": 4686,
+     "pixelsThatDiffer": 94,
+     "boxPx": [
+      15,
+      21
+     ],
+     "box": [
+      1003,
+      542,
+      1018,
+      563
+     ],
+     "middleFromRiderL": [
+      0.579,
+      -0.3
+     ],
+     "furthestFromRiderL": 0.743
+    },
+    "down": {
+     "step": 8192,
+     "pixelsThatDiffer": 43,
+     "boxPx": [
+      9,
       14
      ],
      "box": [
-      989,
-      553,
-      1000,
-      567
+      941,
+      495,
+      950,
+      509
      ],
      "middleFromRiderL": [
-      0.46,
-      -0.514
+      -0.202,
+      -1.037
      ],
-     "furthestFromRiderL": 0.776
-    },
-    "hit": {
-     "step": 6981,
-     "pixelsThatDiffer": 128,
-     "boxPx": [
-      19,
-      22
-     ],
-     "box": [
-      1006,
-      560,
-      1025,
-      582
-     ],
-     "middleFromRiderL": [
-      0.62,
-      -0.338
-     ],
-     "furthestFromRiderL": 0.823
-    },
-    "down": {
-     "step": 7519,
-     "pixelsThatDiffer": 32,
-     "boxPx": [
-      9,
-      13
-     ],
-     "box": [
-      963,
-      500,
-      972,
-      513
-     ],
-     "middleFromRiderL": [
-      0.101,
-      -0.986
-     ],
-     "furthestFromRiderL": 1.043
+     "furthestFromRiderL": 1.118
     }
    }
   },
@@ -95,11 +95,11 @@
    "height": 2556,
    "pxPerL": 96.44169222903548,
    "replay": "replays/la1-1-none-seed-0.json",
-   "treeData": "716636919da324aa5fad9195418debdb4b24f0d083d14a7c7cfcdaac1753dda5",
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
    "states": {
     "halt": {
      "step": 90,
-     "pixelsThatDiffer": 138,
+     "pixelsThatDiffer": 158,
      "boxPx": [
       14,
       18
@@ -112,13 +112,13 @@
      ],
      "middleFromRiderL": [
       0.409,
-      -0.677
+      -0.674
      ],
      "furthestFromRiderL": 0.875
     },
     "gallop": {
      "step": 601,
-     "pixelsThatDiffer": 206,
+     "pixelsThatDiffer": 220,
      "boxPx": [
       21,
       23
@@ -130,14 +130,14 @@
       1178
      ],
      "middleFromRiderL": [
-      0.537,
+      0.536,
       -0.386
      ],
      "furthestFromRiderL": 0.776
     },
     "hit": {
      "step": 561,
-     "pixelsThatDiffer": 182,
+     "pixelsThatDiffer": 183,
      "boxPx": [
       21,
       28
@@ -155,8 +155,8 @@
      "furthestFromRiderL": 1.021
     },
     "down": {
-     "step": 6868,
-     "pixelsThatDiffer": 56,
+     "step": 6589,
+     "pixelsThatDiffer": 59,
      "boxPx": [
       12,
       16
@@ -168,8 +168,8 @@
       1106
      ],
      "middleFromRiderL": [
-      -0.048,
-      -1.102
+      -0.047,
+      -1.098
      ],
      "furthestFromRiderL": 1.158
     }
@@ -181,11 +181,11 @@
    "height": 1536,
    "pxPerL": 98.53444594169613,
    "replay": "replays/la1-1-none-seed-0.json",
-   "treeData": "716636919da324aa5fad9195418debdb4b24f0d083d14a7c7cfcdaac1753dda5",
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
    "states": {
     "halt": {
      "step": 90,
-     "pixelsThatDiffer": 136,
+     "pixelsThatDiffer": 162,
      "boxPx": [
       14,
       17
@@ -197,14 +197,14 @@
       772
      ],
      "middleFromRiderL": [
-      0.41,
-      -0.681
+      0.411,
+      -0.677
      ],
      "furthestFromRiderL": 0.883
     },
     "gallop": {
      "step": 306,
-     "pixelsThatDiffer": 157,
+     "pixelsThatDiffer": 171,
      "boxPx": [
       14,
       18
@@ -216,14 +216,14 @@
       762
      ],
      "middleFromRiderL": [
-      0.433,
-      -0.584
+      0.432,
+      -0.582
      ],
      "furthestFromRiderL": 0.811
     },
     "hit": {
      "step": 266,
-     "pixelsThatDiffer": 143,
+     "pixelsThatDiffer": 146,
      "boxPx": [
       19,
       26
@@ -235,29 +235,29 @@
       801
      ],
      "middleFromRiderL": [
-      0.506,
-      -0.647
+      0.505,
+      -0.648
      ],
      "furthestFromRiderL": 0.944
     },
     "down": {
-     "step": 5441,
-     "pixelsThatDiffer": 59,
+     "step": 6658,
+     "pixelsThatDiffer": 53,
      "boxPx": [
       11,
       17
      ],
      "box": [
-      1058,
-      717,
-      1069,
-      734
+      1057,
+      718,
+      1068,
+      735
      ],
      "middleFromRiderL": [
-      0.412,
-      -1.082
+      0.398,
+      -1.075
      ],
-     "furthestFromRiderL": 1.201
+     "furthestFromRiderL": 1.192
     }
    }
   },
@@ -267,11 +267,11 @@
    "height": 1179,
    "pxPerL": 96.44169222903547,
    "replay": "replays/la1-1-none-seed-0.json",
-   "treeData": "716636919da324aa5fad9195418debdb4b24f0d083d14a7c7cfcdaac1753dda5",
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
    "states": {
     "halt": {
      "step": 90,
-     "pixelsThatDiffer": 142,
+     "pixelsThatDiffer": 163,
      "boxPx": [
       14,
       18
@@ -283,14 +283,14 @@
       581
      ],
      "middleFromRiderL": [
-      0.409,
-      -0.68
+      0.411,
+      -0.678
      ],
      "furthestFromRiderL": 0.881
     },
     "gallop": {
      "step": 562,
-     "pixelsThatDiffer": 182,
+     "pixelsThatDiffer": 184,
      "boxPx": [
       22,
       27
@@ -327,7 +327,7 @@
      "furthestFromRiderL": 0.771
     },
     "down": {
-     "step": 8305,
+     "step": 8485,
      "pixelsThatDiffer": 53,
      "boxPx": [
       11,
@@ -349,8 +349,8 @@
   }
  },
  "sheet": {
-  "file": "proof/Dusk Knight - The Destrier, frost rank 1 in the game, cut frames, the rank said by the proof page - 1874x1663.jpg",
-  "bytes": 1087348,
+  "file": "proof/Dusk Knight - The Destrier, frost rank 1 in the game, cut frames, the rank said by the proof page - 1874x1763.jpg",
+  "bytes": 1168607,
   "jpegQuality": 92
  }
 }
