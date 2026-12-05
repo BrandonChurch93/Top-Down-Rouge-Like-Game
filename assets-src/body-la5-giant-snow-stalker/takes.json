@@ -1,0 +1,20 @@
+[
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT as the look from Dec 4, 2026, 7:47 PM MT: its tail streams out behind where it was asked low and close, so the body is drawn smaller than the other two giants of its land, and its coat is near the snow's lightness (the painter's own fault list on the sheet of 7:38 PM MT); the lead ruled at 7:43 PM MT ONE second take, the tail low and close, the coat a shade darker, before any key of his. A sheet copies its look, so the look is taken again. It stays in original/ as the first look the lead saw, on the first sheet of proof/. AS BOOKED: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, standing in the low prowl the card names, the mane, the pale ruff and the frost-caked paws on it. NOT as asked: the tail streams out behind where it was asked low and close. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_look",
+  "piece": "look",
+  "take": 2,
+  "at": "Dec 4, 2026, 7:47 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the look, a working picture: the ONE second take the lead ruled. The tail hangs down and curls in against the hind legs, nothing reaches out behind the rump, and the body from muzzle to rump fills the picture; the coat is dark slate grey with a charcoal back and mane, a pale ruff and muzzle; the paws oversized, pale with frost, dark-clawed; the fangs and both amber eyes read. SEEN: it reaches forward in a long low stalk, the near forepaw far out in front, more a stalking stride than a stand on four flat paws. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+ }
+]

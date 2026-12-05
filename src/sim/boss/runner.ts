@@ -179,13 +179,21 @@ function gateStand(ring: Ring, r: number, gate: Vec): Vec {
 /**
  * Where a Runner of radius `r` passes the ring's wall at a gate (l.542, l.543): the place its ride for the
  * gate heads for and is through on. `gate` is the gate's point on the wall (`runnerGatePoints`); `from`,
- * where the body stands: with it a place that body cannot come to is passed over for the nearest it can.
+ * where the body stands: a place that body cannot come to is passed over for the nearest it can.
  * On a ground with no prop and no wall of a map it is the gate's point drawn in by `r`; else the nearest
- * free place to that (role.ts, `rideGoal`, `freeSpot`). The ride itself heads for this place by the same
- * reckoning (`rideToward` calls `rideGoal`), so a lock that keeps this place free keeps the gate open.
+ * free place to that which the body can come to (role.ts, `rideGoal`, `freeSpot`, `reachOf`). The ride
+ * itself heads for this place by the same reckoning (`rideToward` calls `rideGoal`), so a lock that keeps
+ * this place on the gate's own keeps the gate open.
+ * PICK (work/manager/BUILD-57.md l.10 "A RUNNER'S RING IS NOT LOCKED WHERE A SOLID MAKES THE RUNNER LEAVE
+ * OUTSIDE THE DRAWN GAP OF A GATE" names no place the Runner stands on when the lock asks): with no `from`
+ * the body is taken to stand at the ring's middle, on the nearest free place to it, so the word is of a
+ * Runner on the ring's open ground. MEASURED before it (tests/sim/boss/runner-gap-hunt.test.ts, ABOUT THE
+ * GATE, red first): with no `from` a place that is clear was taken for one the Runner can come to, the
+ * lock took a gate for open in the room over the middle of a long prop along the wall, and the Runner
+ * passed the wall beside the prop, outside the gap. To undo: hand `from` on to rideGoal as it comes.
  */
 export function runnerLeaves(g: Footing, ring: Ring, r: number, gate: Vec, from?: Vec): Vec {
-  return rideGoal(g, ring, r, gateStand(ring, r, gate), from);
+  return rideGoal(g, ring, r, gateStand(ring, r, gate), from ?? rideGoal(g, ring, r, { x: ring.x, y: ring.y }));
 }
 
 /**

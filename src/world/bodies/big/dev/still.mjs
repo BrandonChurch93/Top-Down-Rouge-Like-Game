@@ -54,6 +54,7 @@ import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../../tools/browser.mjs';
 import { openTs } from '../../../../../tools/load-ts.mjs';
+import { standingPacks } from './standing.mjs';
 
 const a = args();
 const cfg = config();
@@ -175,7 +176,9 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bigDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the big bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-    const loaded = await page.evaluate(([b, more]) => window.bigDev.load(b, more), [PACK_URL, MORE]);
+    // the packs that stand in the folder the page is given: a land the packer passes by has none, and the page names it
+    const loaded = await page.evaluate(([b, more, standing]) => window.bigDev.load(b, more, standing), [PACK_URL, MORE, standingPacks(at(PACK_DIR))]);
+    if (loaded.absent.length) console.log(`big still: packs of big bodies that do not stand in ${PACK_DIR} and are not entered: ${loaded.absent.join(', ')}`);
     const info = await page.evaluate(([f]) => window.showcase.loadReplay(f), [file]);
     // the fight asked: step to its warning (a fight stands, its number is the one asked)
     let seen = -1;
