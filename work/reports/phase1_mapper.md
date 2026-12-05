@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 129, IN WORK, NOT A HAND-IN (9:03 AM MT, Dec 5, 2026): two mails more laid; still waiting on T47's landing
+
+- Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote (MEASURED by the same call; not fetched).
+- LAID SINCE THE 8:37 AM BLOCK, in the working files: the weapons' helper's mail of 8:52 AM MT on O1451 (both halves answered by its builder; the row stays for what the mail names still open; MEASURED by me: its rev d f3a2399a is under main 5c604899) and the knight's painter's mail of 8:58 AM MT (Castellan Vane and his pikes, ten faults for Phase 3's look list, one new row, O1565: a PICK of mine that it is one row).
+- Counts of the last green run of the working chain (MEASURED by the script, NOT a pushed rev): 875 open of 1,565 ids; 7 closed, 62 new, 33 moved.
+- NOT DONE: as the 7:48 AM block has it.
+
 ## OWED rev 129, IN WORK, NOT A HAND-IN (8:37 AM MT, Dec 5, 2026): still waiting on T47's landing; nothing new laid
 
 - Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote (MEASURED by the same call; not fetched), as at the 8:10 AM block.
