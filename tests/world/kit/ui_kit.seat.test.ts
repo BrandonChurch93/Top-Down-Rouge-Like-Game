@@ -173,7 +173,7 @@ describe('the words the painter lays the seat of a button\'s icon by', { timeout
     }
     const piece = parts[ROW]!.size;
     const shape = piece[1] / piece[0];
-    const reach = num(seat, 'rule_in') + num(seat, 'rule_edge_thick') / 2 + num(seat, 'gap');
+    const reach = num(seat, 'rule_in') + num(seat, 'rule_thick') / 2 + num(seat, 'gap');
     let places = 0;
     let grown = 0;
     const walk = (e: Element, where: string): void => {
@@ -213,7 +213,7 @@ describe('the words the painter lays the seat of a button\'s icon by', { timeout
     expect(() => seatOf(ROW, { ...good, other: 1 })).toThrow(/no word of a seat/);
     for (const word of SEAT_SHARES as string[]) expect(() => seatOf(ROW, { ...good, [word]: 0 }), word).toThrow();
     for (const word of PAINTS) expect(() => seatOf(ROW, { ...good, [word]: '' }), word).toThrow();
-    expect(() => seatOf(ROW, { ...good, rule_edge_thick: num(good, 'rule_thick') })).toThrow(/edge/);
+    expect(() => seatOf(ROW, { ...good, rule_edge_thick: num(good, 'rule_thick') })).toThrow(/no wider than the rule/);
     expect(() => seatOf(ROW, { ...good, rule_in: num(good, 'in') })).toThrow(/not after it/);
     expect(() => seatOf(ROW, { ...good, in: num(good, 'across') / 2 })).toThrow(/tip/);
     expect(() => seatOf(ROW, [])).toThrow();

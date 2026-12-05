@@ -233,22 +233,38 @@ const SEAT_ICONS = ['icon.crossed_swords', 'icon.castle'];
  * with NO note on 1,200 more buttons, and a seat there is astray: a plate of `on` AND an icon of `icons` is the
  * notes' set), and holds the words to their kinds and to their order along the plate: the seat inside the plate
  * from its tip, the rule after the seat.
+ *
+ * KIT 41 (the third screens helper's ask of Dec 5, 2026, 10:28 AM MT, of what the lead saw on the wide window's
+ * one-line plate): `across_least`, the seat's least width as a share of the plate's drawn WIDTH (UI5-1 paints one
+ * socket down a column of plates of two heights), by which a seat GROWS (`seatGrows`); `rule_edge`, a paint laid
+ * under the rule, `rule_edge_thick` of the plate's height wide, so that the gold rule is read on a gold plate.
  */
-export const SEAT_SHARES = ['across', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'gap'];
+export const SEAT_SHARES = ['across', 'across_least', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'rule_edge_thick', 'gap'];
 export const SEAT_PAINT = 'rule_fill';
+export const SEAT_EDGE = 'rule_edge';
+/**
+ * How much a seat grows on a plate drawn `wide` by `high`: 1, or the share that makes the socket `across_least` of
+ * the plate's width where that is more than `across` of its height. EVERY LENGTH OF THE SEAT ALONG THE PLATE is
+ * laid by it from the plate's left tip (`across`, `in`, `rule_in`, `rule_thick`, `rule_edge_thick`, `gap`: each
+ * times the plate's height times this share); `rule_tall` is not: the rule's height is the plate's.
+ */
+export function seatGrows(seat, wide, high) {
+  return Math.max(1, (seat.across_least * wide) / (seat.across * high));
+}
 export const SEAT_ON = 'on';
 export const SEAT_FOR = 'icons';
 export function seatOf(name, seat) {
   const fault = (why) => new Error(`${BINDS}: ${name}: its seat ${why}`);
   if (seat === null || typeof seat !== 'object' || Array.isArray(seat)) throw fault('is no row of words');
-  const known = [...SEAT_SHARES, SEAT_PAINT];
+  const known = [...SEAT_SHARES, SEAT_PAINT, SEAT_EDGE];
   for (const word of Object.keys(seat)) if (!known.includes(word)) throw fault(`says ${word}, no word of a seat (${known.join(', ')})`);
   for (const word of SEAT_SHARES) if (!(typeof seat[word] === 'number' && seat[word] > 0 && Number.isFinite(seat[word]))) throw fault(`gives no ${word} that is a share over nothing`);
-  if (!(typeof seat[SEAT_PAINT] === 'string' && seat[SEAT_PAINT].length > 0)) throw fault(`gives no ${SEAT_PAINT}`);
+  for (const word of [SEAT_PAINT, SEAT_EDGE]) if (!(typeof seat[word] === 'string' && seat[word].length > 0)) throw fault(`gives no ${word}`);
   // Along the plate from its left tip: the seat whole inside the plate, the rule clear of the seat; the icon inside the seat; the rule no taller than the plate.
   if (!(seat.in - seat.across / 2 > 0)) throw fault('reaches left of the plate\'s tip');
-  if (!(seat.rule_in - seat.rule_thick / 2 > seat.in + seat.across / 2)) throw fault('has its rule on the seat, not after it');
-  if (!(seat.icon < 1 && seat.across < 1 && seat.rule_tall < 1)) throw fault('is larger than what holds it (the icon in the seat; the seat and the rule in the plate\'s height)');
+  if (!(seat.rule_edge_thick > seat.rule_thick)) throw fault('has a rule whose edge is no wider than the rule');
+  if (!(seat.rule_in - seat.rule_edge_thick / 2 > seat.in + seat.across / 2)) throw fault('has its rule on the seat, not after it');
+  if (!(seat.icon < 1 && seat.across < 1 && seat.rule_tall < 1 && seat.across_least < 1)) throw fault('is larger than what holds it (the icon in the seat; the seat and the rule in the plate\'s height; the seat in the plate\'s width)');
   return { [SEAT_ON]: [...SEATED], [SEAT_FOR]: [...SEAT_ICONS].sort(), ...seat };
 }
 /**

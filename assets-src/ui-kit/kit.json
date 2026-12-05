@@ -3353,12 +3353,15 @@
           "icon.crossed_swords"
         ],
         "across": 0.47,
+        "across_least": 0.076,
         "in": 0.65,
         "icon": 0.58,
         "rule_in": 1.08,
         "rule_tall": 0.59,
         "rule_thick": 0.024,
         "rule_fill": "linear-gradient(#0000,#b58a2e,#0000)",
+        "rule_edge": "linear-gradient(#0000,#261d14,#0000)",
+        "rule_edge_thick": 0.054,
         "gap": 0.17
       },
       "original": "pieces/button.seat.png",
