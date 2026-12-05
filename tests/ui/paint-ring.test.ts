@@ -46,7 +46,14 @@ describe('the two lines of the focus ring (ringLines)', () => {
       const { gold } = paint.ringLines(FOCUS, width);
       expect(gold.width).toBe(width);
       expect(gold.rect).toEqual({ x: FOCUS.x - width, y: FOCUS.y - width, width: FOCUS.width + width * 2, height: FOCUS.height + width * 2 });
-      expect(gold.radius).toBe(width * 2);
+    }
+  });
+
+  it('turns the gold line\'s corner as the kit\'s ring does: its outer edge round by the style\'s radius, offset and gold_w, in the units of the width given', () => {
+    for (const width of WIDTHS) {
+      const { gold } = paint.ringLines(FOCUS, width);
+      const unit = width / styles.focus_ring.gold_w;
+      expect(gold.radius + gold.width / 2).toBeCloseTo((styles.focus_ring.radius + styles.focus_ring.offset + styles.focus_ring.gold_w) * unit, NEAR);
     }
   });
 
