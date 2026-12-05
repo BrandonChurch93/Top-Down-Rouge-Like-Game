@@ -2,6 +2,21 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 2:46 AM MT: DV56, the guard of the reads by place (tests alone; no move of src/data)
+
+DOES NOT MOVE src/data/MANIFEST.json: the data set stays d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a (MEASURED: `npm run data` 0 settings differ, 203 node tests pass; data:check 0). On top of T46's one data sha c688b97e, which holds main 739c642a; no merge added.
+
+- THE RULING (the lead, 2:38 AM MT): the lords' about 184 `measure(card, field, unit, nth)` reads by place STAY through the closing gate; names by card are a row of Phase 3. Owed back: whether a test of mine turns red today when a later DV moves a card's measures under such a read. MEASURED by reading tests/data and pipeline/tests: NONE stood (the lords' builder's own tests/sim/boss/lords/numbers.test.ts reads measures again off the plan's words, STATED by its header; how many of the 184 calls it holds is UNKNOWN, not counted). So the guard is built, as ordered.
+- WHAT IS BUILT, three files and a section of pipeline/README.md:
+  1. pipeline/measure-places.mjs: `placesOf`, `placesText`, `readPlaces`, `movedPlaces`; run alone it lists what moved and ends with 1; `--write` makes the carried file anew.
+  2. pipeline/MEASURE-PLACES.tsv, made by the script, never by hand: 747 rows of 161 cards (every field of every card of src/data/enemy-cards.json that has a measure; 166 cards in the data, 5 hold no measure), columns plan_file, card, field, measures (the data's order, each number with its unit). 69,151 B.
+  3. tests/data/measure-places.test.ts, 12 tests, each with the named limit of 60,000 ms: the file is there and reads back to its own text; the data equals it (the red names the plan's file, the card, the field, the unit and a kind); every card with a measure has its rows, the lords' cards among them; a moved row made in a copy of a lord's card (found by its shape, no number typed) is named for each kind: `place` (two measures of one unit change places), `count` (a measure more, a measure fewer, a measure under another unit), `value` (a number changed in its own place, said as landing where it did), `between` (only the order between two units), `gone`, `new`; the file is read strictly (header, columns, a second row, a measure with no unit).
+- WHICH READS IT GUARDS (MEASURED by search of src for `.measures`): src/sim/boss/lords/numbers.ts `measure` (184 lines of src/sim/boss/lords/ hold `measure(`, the one that makes it among them), src/sim/enemies/bodies.ts `measure` (9 calls in src/sim/enemies/), src/sim/director/sweep.ts l.61 (the first length of a Strike), src/sim/director/file.ts l.22 (the lengths of a When). NOT in it: src/sim/boss/role.ts `cardMeasure` (a kit card's one measure of a unit): it stops by name when the field holds none or several, so a moved place cannot pass it.
+- RED FIRST: 2:41:39 AM MT, tests/data/measure-places.test.ts 3 failed, 9 passed (the carried file not there); after `--write`: 12 passed.
+- MEASURED after it: tsc 0; the quick list (tests/tools, tests/data, engine-math, no-clock, line-break) 75 files passed, 632 tests passed, 1 skipped, 0 failed (2:43 AM MT).
+- NOT RUN: the whole npm test, the build, hostcheck on this rev (it touches no file of src/; its files are pipeline/measure-places.mjs, pipeline/MEASURE-PLACES.tsv, pipeline/README.md, tests/data/measure-places.test.ts and this report).
+- WHAT IT DOES NOT DO: it does not say that a read lands on the RIGHT number today (the lords' own tests against the plan's words do, as far as they reach); it says that nothing moved since the file was made, 2:42 AM MT, Dec 5, on data set d9acfedf.
+
 ## Dec 5, 2026, 2:37 AM MT: T46's ONE DATA SHA, handed in: the whole run and what it stood on
 
 MOVES src/data/MANIFEST.json: the data set goes from 0f26f690aa414b238079a1200558ddea38d8d498f8df19a8e9507e328f521504 (main 739c642a, T45) to d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a. It holds DV53, DV54, DV55 (the two blocks below).
