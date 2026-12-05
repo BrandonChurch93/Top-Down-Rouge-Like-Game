@@ -2,7 +2,7 @@
 
 Kept by bodies_builder (Q3; the lead's order of Dec 5, 2026, 3:44 AM MT, row O1162: "bodies_builder ... the Rookery Gargoyle and the Battlement Gargoyle"). Newest take last within its piece. Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
-STATE (Dec 5, 2026, 1:13 PM MT): THE LOOK ONLY, ONE TAKE, at the game's size on land 1's painted floor beside EN5-1, to the lead before any sheet of keys (his order: "the look in ONE take at the game's size on land 1's floor beside its approved picture and TO ME before any sheet of keys"). No key cut, no part, in no pack, no line of code.
+STATE (Dec 5, 2026, 1:59 PM MT): THE LOOK (take 1), THE REFERENCE WITHOUT THE BLOCK (take 2) AND THE BLOCK ALONE (take 4; take 3 not kept), on the lead's ruling of Dec 5, 2026, 1:52 PM MT. No key cut, no part, in no pack, no line of code.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -19,13 +19,16 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - Passed in, in this order: (1) `passed-in/EN5-1-crop.png` (680x829; the paint is 632x781: the Gargoyle cut off the approved sheet by the sheet's own alpha with the 28 loose pieces of rubble under its block laid back, on white with a margin; by `cut-approved.py`; a crop of an approved picture, not a made one); (2) the approved sheet EN5 (git blob `7bac9d2f6652796691093d3d663d726818642a08`). Nothing else; no rejected direction; no working picture.
 - The prompt, whole: `original/prompts.json`.
 
-## Takes: 1 made (the look). No piece is at 12 takes.
+## Takes: 4 made, 3 kept (the look, the reference without the block, the block alone); 12 left of the lead's 16. No piece is at 12 takes.
 
-The lead's word for it: the order of Dec 5, 2026, 3:44 AM MT (one take of the look a body). No word yet on how many takes this boss may have: asked with the look.
+The lead's word for them: the order of Dec 5, 2026, 3:44 AM MT (one take of the look a body); his ruling of Dec 5, 2026, 1:52 PM MT ("TAKES: 16 for this boss, the look is the first"; "one take for the gargoyle without his block as the reference of every key sheet, one take for the block alone").
 
 | File under `original/` | What | Take | Size, bytes | sha256 of the tool's file | State |
 |---|---|---|---|---|---|
 | `t1_look.png` | the look: the approved pose, then three keys of the hover's wingbeat (spread, downbeat, recover) | 1 | 2019x779, 1,511,367; Dec 5, 2026, 1:09 PM MT | `edb8bbbd057a56a1253b98c076ea07b8334f8f4f352980360b5908b250bd4872` | THE LOOK, NOT A KEY SHEET. Looked at whole at its full size on white in two halves: four figures of one gargoyle carrying its block; no letter, no number, no brand, no other game's art, no real person. Colour: see below. |
+| `t2_ref.png` | THE REFERENCE OF EVERY KEY SHEET: the gargoyle of EN5-1 without his block, the hind talons curled closed and empty; one figure | 2 | 1254x1254, 1,553,472; Dec 5, 2026, 1:57 PM MT | `1f296faa96ad295ee7561099bab11637aac26a5a890188e7b7bd51f5a53272bb` | KEPT as the reference (no key is cut from it). Looked at whole at its full size: one gargoyle, one wing seen (the far wing hidden, as approved), the whole tail with its barb, both hind feet whole with the claws hooked down; no block, no rubble; no letter, no number, no crimson. Faults: the thumb-spike stands a little taller and the moss is a little greener than approved. |
+| `not-kept/t3_block.png` | the block alone, asked from the whole figure EN5-1 | 3 | 1254x1254, 1,118,510; Dec 5, 2026, 1:57 PM MT | `4195ab2b61a6440e2cf2b4f5e27c385c24e69874f715987094d9cd838b0571c5` | NOT KEPT: not the approved block (no crenellation on its top edge, the stones a third larger, taller than wide where the approved is as wide as tall). The whole figure passed in leaves the block too small for the tool to read. |
+| `t4_block.png` | THE BLOCK ALONE, asked from `passed-in/EN5-1-block-crop.png` (the foot and the block of EN5-1, cut by `cut-block.py`, enlarged three times): the talons taken away, the stones they hid painted in | 4 | 1254x1254, 951,308; Dec 5, 2026, 1:59 PM MT | `d215eb9817b9f69ad7b1febda21253616aaf2e920a0ed5fb5f1bc6c5cb313629` | KEPT, not yet cut. Looked at whole at its full size: the crenellated chunk of EN5-1 at its tilt, the wedge under it, nothing holding it, no rubble; no letter, no number, no crimson. Faults: the stones are a little larger and fewer than approved and the outline heavier (it was asked from an enlarged crop); its size in the game is set by script to the approved share (below), not by this picture. |
 
 ## The look sheet
 
@@ -41,3 +44,12 @@ COLOUR, MEASURED on the paint (alpha over 200), mean red, green, blue; mean lumi
 4. Figure 1 was asked as an unchanged copy of EN5-1 and is not one: it stands a little taller for its width (447x589 against 632x781: 195 px tall at the wide window where the approved stands 183).
 5. The block turns a little from figure to figure and its rubble falls in another pattern each time (as asked: "a few small chips"); in a loop the rubble would flicker. The rubble is better laid by code or left off the keys.
 6. At the game's size on the darkest place of the floor (the grass) the moss and the stone sit close to the ground's own green-grey: the body is carried by its dark outline and its ochre flecks. NOT MEASURED (the outline judge reads cut keys, and none is cut).
+
+## The lead's ruling of Dec 5, 2026, 1:52 PM MT, and what is built on it
+
+- SIZE 1.85 L along the width, wing tip to beak: YES. THE BLOCK keeps the approved proportion of EN5-1, measured by script: `python3 assets-src/body-la1-battlement-gargoyle/cut-block.py` writes `passed-in/EN5-1-block.json`, MEASURED on the approved figure: the block is 216 px wide and 203 px tall where the figure is 632 px wide (0.3418 of the figure's width; 0.94 as tall as wide). The mismatch with the floor's fallen block is not the painter's (a row of the Phase 3 look list, the lead's).
+- KEYS: whole keys with the wings in, THE BLOCK PAINTED APART (`game-plan/boss-cards/LA1-borderland-keep.md` l.106): ONE block picture (`original/t4_block.png`), laid by the painter under the body at each key's own grip point; the keys painted with the hind claws curled to grip and no block, no rubble (`original/t2_ref.png` is passed in to every key sheet). The rubble under the block: left off.
+- THE OUT: if the first key sheet shows at 100 and 300 percent that the claws cannot be made to hold a laid block, that sheet goes to the lead and he rules again.
+- PICTURE MEMORY: cut and measure by the ledger before packing, the figures to the lead first; the room is measured anew on T49's pack (the border round a frame goes from 4 px to 2).
+- TAKES: 16 for this boss, the look the first; the far wing hidden in EVERY key, the tail seen in every key, the hover of four states that differ (each wing place named in the prompt); the look is not retaken.
+- NO KEY IS CUT YET.
