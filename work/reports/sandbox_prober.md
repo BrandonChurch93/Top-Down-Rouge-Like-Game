@@ -2,6 +2,71 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 7:02 AM MT: the played check judges the land by the level (the sheets' packs of T47), the window child on main 5c604899, and the draw cost of main 5c604899
+
+Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; every run named here ALONE on the machine
+(beside each: its own log read, and this text written; nothing else). Disk 8.5 GB free of 25. A MB is 10^6 bytes.
+
+1. PACKS WINDOW ON MAIN (agent/packs-t47w a124ce1ed1753322378aecfd9740f2e95d37aefc = fbb2cb42 + main 5c604899 by a
+   merge; TAKEN for T47 at 6:31 AM in the place of fc9b85f0 and fbb2cb42).
+   - The merge moved nothing under src/app/doorways and tests/doorways (MEASURED: git diff fbb2cb42 of the two
+     folders is empty). Conflicts: the two ledger files alone, both made anew by the played check --write and
+     the ledger tool.
+   - MEASURED 6:13:22 to 6:29:33 AM: tsc 0, build 0; played check --write exit 0 in 954 s, 0 FAIL lines; ledger
+     --check PASS; quick list 27 files, 170 tests, 0 failed.
+   - Ledger: 259 pictures + 6 left out (1.5 MB); peak 272.0 MB of 300 (LA1 106.7 MB); iPad played 132.6 MB beside
+     the land, 239.3 of the tripwire of 290.
+   - A first try of 6:12:42 to 6:13:22 AM was killed and thrown away: the ledger's table was main's stale one
+     (the icons as rows); the tool is run before the check since.
+2. THE LEVEL (agent/packs-t47-level 0f33fe4e03a287aba62e287d97a671458354b8ef; measured tree 4b854e97, commit
+   e1cd3b22; the head's merge of the sheets' 7cc8ec13 moved no file).
+   - WHY: the sheets' packs of T47 (36921b45) cut land 1 into 16 sheets, a base of 3 and 13 groups of bodies,
+     and a level loads the base and its own groups (pipeline/art/LEVELS.tsv; pack.json `group` a sheet). The
+     played check held the land WHOLE by its files' sizes and said no by design (the sheets builder's word of
+     5:15 AM; the lead's yes to the mend at 6:08 AM).
+   - RED FIRST, MEASURED 6:30 to 6:32 AM: tests/doorways/level-held.test.ts red ("Cannot find module
+     './level-held.mjs'"); the unmended check on the merge, wide: FAIL "the land's sheets are released when the
+     run is left (... of the land's own 16 sizes 10 textures held in the run and 0 after, 77.0 MB ...)" and FAIL
+     "the next ride loads the land again and holds no second copy (10 textures ...)".
+   - THE MEND: tests/doorways/level-held.mjs (`levelsOf` reads the table by its header's names; `levelFiles`
+     gives the level's files, the rest, the groups and the table's bytes); tests/doorways/picture-memory-check.mjs
+     takes the land's files of a ride from it and adds two lines a window: the level's files weigh in the ledger
+     what the table says, and none of the land's other sheets is held in the run or in the next. In a tree
+     without the table or without groups a level loads its land whole and every line reads as before. No number
+     of the game is typed; no expect of another agent's test moved.
+   - MEASURED 6:33:00 to 6:48:46 AM: tsc 0, build 0; played check --write exit 0 in 932 s, 90 PASS lines, 0
+     FAIL; ledger --check PASS; quick list 28 files, 176 tests, 0 failed.
+   - All four windows alike: level LA1.1 loads 10 of 16 files, 77,036,688 B (the table's, to the byte), the base
+     and 7 groups; of the other 6 files (35.5 MB) 0 textures held in the run and in the next; 10 held in the run,
+     0 after leaving, 10 in the next ride, no second copy. Beside the land: wide 127.3, ipad 132.6, upright
+     phone 138.8, sideways phone 135.8 MB.
+   - Ledger: 269 pictures + 6 left out; peak 277.8 MB of 300, the land WHOLE (LA1 112.5 MB) until the lead
+     rules O1391's wording; iPad played 132.6 + 112.5 = 245.1 of the tripwire of 290. STATED, not measured: a
+     ride of LA1.1 holds 35.5 MB less than the whole land, and the heaviest level (LA1.5, LA1.10: 84,602,000 B by
+     the table) 27.9 MB less.
+   - KNOWN LIMITS: the check rides LA1.1 alone, so the other levels' rows of the table are held by the sheets'
+     own test (tests/world/sheets/groups.test.ts), not by a played ride; a body off a level's list is asked at
+     first sight and adds its group (STATED by the sheets builder: count 0 on the six judged LA1.1 rides), which
+     the check would show as a held texture of "the land's sheets that are not the level's" and say no.
+   - NOT RUN on 0f33fe4e: npm test, npm run seams, the draw cost, a real device.
+3. THE DRAW COST OF MAIN 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed; the packs moved: LA1 8 sheets).
+   - MEASURED 6:50:17 to 7:01:42 AM, ALONE (tsc 0, build 0 on the checked-out main first): `node
+     tests/doorways/draw-cost-check.mjs` PASS.
+
+   | main | ride, window | draw calls a frame | the frame at the 95th of 100 (3 runs, the middle) | bodies |
+   |---|---|---|---|---|
+   | 5c604899 (T46) | judged/la1-1-none-seed-20261202-ipad.json, steps 42,151 to 42,250, ipad 2048x1536 | 22.88 (median 24, 16 to 28; drawElements 2,288 over the 100) | 466.50 ms (466.50, 483.80, 454.90) | 153 to 156 |
+   | 739c642a (T45) | the same | 22.88 | 435.70 ms (434.60, 435.70, 436.50) | 156 |
+   | f66c178e (T44) | the same | 22.88 | 440.60 ms (440.60, 449.70, 426.00) | 153 to 156 |
+
+   - The draw calls are the same to the hundredth. The frame's time is 7.1 in a hundred slower than T45's main
+     (466.50 over 435.70), inside the rule's tenth (addendum 028, rule 4), and above every run of the two mains
+     before (426.00 to 449.70 ms). UNKNOWN whether that is the tree or the machine: it is one measure of three
+     runs on a software card; the step's own time at the 95th is 4.10 to 4.50 ms, so what moved is the
+     drawing. The state is equal to the rules played under Node at step 42,250 in each run. Nine stored rides
+     read; one is the iPad window's own.
+   - NOT RUN: the draw cost on 0f33fe4e (the T47 packs); it is run on T47's main when it lands.
+
 ## Dec 5, 2026, 6:07 AM MT: a picture of one window is counted with its window alone (the pack's word `window`; child of T47 fc9b85f0)
 
 Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; the runs named here ALONE on the machine
