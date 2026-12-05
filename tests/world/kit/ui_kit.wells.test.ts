@@ -26,6 +26,11 @@ const register = made.register as { parts: Record<string, Part>; by_code: Record
 const parts = register.parts;
 const byCode = register.by_code;
 const files = made.files as Map<string, Uint8Array>;
+/** The kit before any trim (KIT 32): the file a row that says `trimmed` is made of, and the numbers it had
+ * (tests/world/kit/ui_kit.trim.test.ts holds the made file and its row to them). */
+const untrimmed = build(ROOT, { trim: {} }).files as Map<string, Uint8Array>;
+type Trimmed = { trimmed?: { before: { caps?: [number, number] } } };
+const asCut = (row: Part): Uint8Array => ((row as Trimmed).trimmed === undefined ? files : untrimmed).get(row.file)!;
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
 const index = JSON.parse(readFileSync(join(ROOT, SRC, WELLS), 'utf8')) as { measure: { file: string; blob: string; lines: [number, number]; sha256: string; method: string; lift: number }; rows: Record<string, Well> };
 /** The mask of a track baked narrower (KIT 27), cut with it: the row of the narrowed pictures' index; none where the track is not narrowed. */
@@ -338,7 +343,8 @@ describe('the knob, taken for the painter (KIT 6 rev 4)', { timeout: READS_MS },
     // KIT 12: the stepper's plate and its two arrows; the list writes an icon by its words (BUILT_AS).
     for (const name of ['stepper.plate', 'icon.step_left', 'icon.step_right']) expect(BUILT, name).toContain(name);
     expect(parts['stepper.plate']!.kind).toBe('plate');
-    expect(parts['stepper.plate']!.caps).toEqual(kit['stepper.plate']!.caps);
+    // (Its caps as cut: the plate is trimmed, and its row says what they were.)
+    expect((parts['stepper.plate'] as Trimmed).trimmed?.before.caps ?? parts['stepper.plate']!.caps).toEqual(kit['stepper.plate']!.caps);
     expect(parts['stepper.plate']!.built_into).toEqual(['Stepper']);
     expect(parts['icon.step_left']!.built_into).toContain('Stepper');
     expect(parts['icon.step_right']!.built_into).toContain('Stepper');
@@ -353,7 +359,8 @@ describe('the knob, taken for the painter (KIT 6 rev 4)', { timeout: READS_MS },
       expect(register.lacking.filter((l) => l.name === name), name).toEqual([]);
       // A byte copy of the kit's own file; a piece made from it (the mirrored arrow, `take`) is held by its own test.
       // (Nor a picture baked narrower, KIT 27: tests/world/kit/ui_kit.side.test.ts holds it to its original.)
-      if ((row as { take?: string }).take === undefined && (row as { narrowed?: unknown }).narrowed === undefined) expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
+      // (Nor a picture made smaller, KIT 32: the file it is made of is the byte copy.)
+      if ((row as { take?: string }).take === undefined && (row as { narrowed?: unknown }).narrowed === undefined) expect(Buffer.from(asCut(row)).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
       expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
     }
     // No other row says it is built into a thing.

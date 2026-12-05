@@ -1,0 +1,177 @@
+{
+ "canvas": {
+  "width": 1400,
+  "height": 1000,
+  "footX": 700,
+  "footY": 900
+ },
+ "body": {
+  "sheet": "original/t1_body.png",
+  "sheetSha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea",
+  "sheetBox": [
+   986,
+   47,
+   1633,
+   894
+  ],
+  "factor": 0.60449,
+  "box": [
+   495,
+   388,
+   391,
+   512
+  ],
+  "tallerThanScaleFigure": 1.0
+ },
+ "bow": {
+  "sheet": "original/t1_arms.png",
+  "sheetSha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3",
+  "sheetBox": [
+   942,
+   195,
+   1672,
+   539
+  ],
+  "factor": 0.58182,
+  "box": [
+   530,
+   422,
+   425,
+   200
+  ],
+  "matchOffRms": 67.1,
+  "matchAtInScaleFigure": [
+   86,
+   59
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capPixels": 6822,
+  "lineFrom": [
+   826.7,
+   523.8
+  ],
+  "mouth": [
+   950.7,
+   508.7
+  ]
+ },
+ "bowUp": {
+  "sheet": "original/t2_aim_up.png",
+  "sheetSha256": "0a0671989ee27abda2da974a57da412da14530f06f095729deed2d2639cd6c6c",
+  "sheetBox": [
+   1174,
+   109,
+   1656,
+   548
+  ],
+  "factor": 0.82581,
+  "box": [
+   496,
+   237,
+   398,
+   363
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capMiddle": [
+   584.7,
+   480.1
+  ],
+  "capPixels": 3160,
+  "matchOffRms": 59.1,
+  "matchAtInWholeMan": [
+   -1,
+   1
+  ],
+  "lineFrom": [
+   803.2,
+   330.3
+  ],
+  "mouth": [
+   867.6,
+   264.3
+  ],
+  "wholeManTallerThanScaleFigureByBow": 1.2968,
+  "touchesTheSheetsEdge": false
+ },
+ "bowDown": {
+  "sheet": "original/t2_aim_down.png",
+  "sheetSha256": "29ec9f7cbb047ed46781ecae53f788e44c02b9a3f44018a4bd9f5e3032100fde",
+  "sheetBox": [
+   1228,
+   295,
+   1639,
+   684
+  ],
+  "factor": 0.81529,
+  "box": [
+   552,
+   455,
+   335,
+   317
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capMiddle": [
+   614.9,
+   498.3
+  ],
+  "capPixels": 3454,
+  "matchOffRms": 69.6,
+  "matchAtInWholeMan": [
+   60,
+   53
+  ],
+  "lineFrom": [
+   794.1,
+   675.1
+  ],
+  "mouth": [
+   869.1,
+   725.7
+  ],
+  "wholeManTallerThanScaleFigureByBow": 0.9538,
+  "touchesTheSheetsEdge": false
+ },
+ "crank": {
+  "handlePixels": 2045,
+  "shaftDeg": -19.2,
+  "frames": {
+   "bow-1": {
+    "file": "layers/bow.png",
+    "across": 1,
+    "differs": 0
+   },
+   "bow-2": {
+    "file": "layers/bow-2.png",
+    "across": 0.5,
+    "differs": 2665
+   },
+   "bow-3": {
+    "file": "layers/bow-3.png",
+    "across": -0.5,
+    "differs": 2830
+   },
+   "bow-4": {
+    "file": "layers/bow-4.png",
+    "across": -1,
+    "differs": 3315
+   }
+  },
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
+ }
+}
