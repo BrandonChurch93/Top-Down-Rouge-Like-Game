@@ -1068,6 +1068,25 @@ export function readMarks(m) {
 }
 
 /**
+ * No program is made inside a ride: the third screens helper's guard, on the built page in a browser, in
+ * every judged window (tests/ui/programs-page-check.mjs; the lead's mails of Dec 5, 2026, 1:36 and 1:43 AM
+ * MT: "the closing gate carries it as one line ... red closes no phase").
+ * PICK (the same mails; no file of the plan names the line): it is read by its exit code and its last line
+ * alone, `programs: PASS` or `programs: FAIL`, as the command's head says it ends; it reads NOT BUILT where
+ * the command's file is not in the tree; an exit code and a last line that do not agree read FAIL.
+ * @param {{ built: boolean, tool: string, command: string, code: number | null, lastLine: string, seconds?: number | null }} m
+ */
+export function readPrograms(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no ${m.tool} in this tree (the guard of the programs the page asks the card to link inside a ride). Owner: the screens' third helper` };
+  const said = `${m.command} exit code ${m.code ?? 'none'}${typeof m.seconds === 'number' ? ` (${m.seconds.toFixed(1)} s)` : ''}; its last line: ${m.lastLine || 'no line'}`;
+  const pass = m.code === 0 && m.lastLine === 'programs: PASS';
+  if (pass) return { state: 'PASS', text: `no program was made inside a ride, in every judged window, on the built page: ${said}` };
+  const why = m.lastLine === 'programs: FAIL' && m.code !== 0 ? 'the guard reads FAIL: its own lines name each program and the step it was made at'
+    : m.code === 0 ? 'the exit code is 0 and the last line is not `programs: PASS`' : 'the command did not end with a line of its own';
+  return { state: 'FAIL', text: `${why}: ${said}. Run: ${m.command}` };
+}
+
+/**
  * The danger marks against their floors: the plan's contrast screen (game-plan/GAME-PLAN-settings.md, `Paint
  * dimensions and checks`), measured by tools/mark-floor.mjs on the pairs of stills of the marks' painter's list.
  * PICKS (R37 of kit/REQUESTS.md, the lead's order of Dec 3, 2026, 4:31 AM MT: "the same measure in Node as a

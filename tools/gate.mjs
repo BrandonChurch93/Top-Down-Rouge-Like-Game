@@ -21,6 +21,15 @@
 //   --play-record FILE   PLAY reads this record of the play proof in place of the clone's own: a record played
 //               on another machine, handed over as a file. Its dist sum must equal the fresh build's; its
 //               stills are said as kept where it was played and are not looked for here.
+//   --tests-record FILE  --replay-record FILE  --levels-record FILE  --held-record FILE  --programs-record FILE
+//               (phase 2) the gate holds the lines of that run by a record made elsewhere on the same tree by
+//               `node tools/gate-record.mjs <kind> --maker <name>`, and rides only a probe of it. A record of
+//               another tree, another data set, a dirty tree, another command or an exit other than 0 makes
+//               its lines FAIL and nothing is ridden in its place; a record not handed means the gate rides
+//               that run itself. M5 is always the gate's own. The last line counts the lines ridden here and
+//               the lines held by a record. tools/lib/gate-record.mjs; tools/GATE-2.md, "A gate by records".
+//               A gate by records closes no phase until it has once been proved equal to a whole-length gate
+//               of the same tree: `node tools/gate-record.mjs equal <whole phase-2.json> <by records phase-2.json>`.
 //
 // A line reads PASS, FAIL, NOT CHECKED (M1: this clone could not check the approved pictures), NOT GREEN
 // (nothing is proven yet: no committed replay, no record of this build), and in phase 2 also NOT BUILT (the
@@ -32,6 +41,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { args, at, config, mt } from './lib.mjs';
 import { record } from './browser.mjs';
 import { measureScene } from './measure-scene.mjs';
@@ -40,12 +50,13 @@ import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { holdBlobs, layBlobs } from './lib/git-hold.mjs';
+import { RECORD_KINDS, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
   CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, keysIn, levelsOfData, packTests, printedBy, readGroundMarks, readHeld, readJudged, readLands, screenViews,
-  readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, walkList,
+  readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readPrograms, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, walkList,
   testsOf, testsOfMeasure, withMore,
 } from './lib/gate2.mjs';
 
@@ -64,6 +75,8 @@ export const playCommand = (phase) => `node tools/playproof.mjs --gate ${phase}`
  */
 export const PHASE2 = {
   testReport: 'out/work/gate/phase-2-tests.json',
+  // The records of the stored rides played again (tools/replay.mjs) and played twice (tools/determinism.mjs).
+  replay: { record: 'out/work/replay/replay.json', twice: 'out/work/determinism/replays.json' },
   parts: { script: 'parts', words: ['node', 'pipeline/parts.mjs'], tool: 'pipeline/parts.mjs', record: 'out/work/parts/check.json' },
   // The riders' ride of every level: `npm run levels`, bots/levels.mjs (the manager's answer of Dec 3, 2026, 1:16 AM MT, BUILD-19, 2: the ride
   // has a name of its own, since `probe` is the measurement page of kit/05-ARCHITECTURE.md l.136; the riders' mail of 1:46 AM MT). Its table is
@@ -89,6 +102,11 @@ export const PHASE2 = {
   views: { tool: 'tools/views.mjs', out: 'out/work/views', record: 'views.json' },
   marks: { script: 'marks', command: 'npm run marks', record: 'out/work/marks/marks.json' },
   // The danger marks against their floors: the plan's contrast screen on the stills of the marks' painter's list (R37).
+  // The third screens helper's guard (tests/ui/programs-page-check.mjs): no program made inside a ride, on the
+  // built page, every judged window. The probe is the same command over the ride's first steps in the first
+  // window. PICK (the lead's mail of Dec 5, 2026, 1:36 AM MT: "`--steps=1000` 14 s"; no file names a probe):
+  // the count of steps is the one the mail names, a number of the command's and none of the game's.
+  programs: { tool: 'tests/ui/programs-page-check.mjs', words: ['node', 'tests/ui/programs-page-check.mjs', '--window=all'], command: 'node tests/ui/programs-page-check.mjs --window=all', probe: ['node', 'tests/ui/programs-page-check.mjs', '--steps=1000'] },
   markFloor: { words: ['npm', 'run', 'mark-floor', '--', '--check'], command: 'npm run mark-floor -- --check', record: 'out/work/mark-floor/check.json', list: 'src/world/marks/dev/screens.json' },
   /** The measures proved by tests of npm test alone: what each proves, who owns it, whether its evidence is a count. */
   tests: [
@@ -158,6 +176,103 @@ function rideCommand(R, words, m) {
   const tail = [...words, '--out', R.out];
   if (typeof script === 'string' && script.includes(R.own)) return { argv: ['npm', 'run', R.script, '--', ...tail], shown: `npm run ${R.script} -- ${tail.join(' ')}`, script: true };
   return { argv: ['node', R.own, ...tail], shown: `node ${R.own} ${tail.join(' ')}`, script: false };
+}
+
+/**
+ * The four runs a record may stand for (tools/lib/gate-record.mjs), each as the gate itself rides it: the
+ * words to run, the words to show, and the files the run writes that the gate then reads. One source for the
+ * gate and for the maker of a record (tools/gate-record.mjs), so that a record's command is the gate's word
+ * for word. Null where the tree has no such run yet.
+ * @param {string} kind @param {{ scripts: Record<string, string> | null, exists: (path: string) => boolean }} m
+ * @returns {{ argv: string[], shown: string, files: string[] }[] | null}
+ */
+export function recordRuns(kind, m) {
+  if (kind === 'tests') {
+    return [{ argv: ['npm', 'test', '--', '--reporter=default', '--reporter=json', `--outputFile.json=${PHASE2.testReport}`], shown: 'npm test, with a report of every test by name', files: [PHASE2.testReport] }];
+  }
+  if (kind === 'replay') {
+    const c = commandFor(m.scripts ?? undefined, 'replay', RULED.replay);
+    const words = ['node', 'tools/determinism.mjs', '--replays-only'];
+    return [{ argv: c.argv, shown: c.shown, files: [PHASE2.replay.record] }, { argv: words, shown: words.join(' '), files: [PHASE2.replay.twice] }];
+  }
+  if (kind === 'levels' || kind === 'held') {
+    const R = kind === 'levels' ? PHASE2.ride : PHASE2.held;
+    const own = kind === 'levels' ? m.exists(R.own) : m.exists(R.own) && m.exists(PHASE2.held.maker);
+    const c = kind === 'levels' ? levelsCommand({ scripts: m.scripts, own }) : heldCommand({ scripts: m.scripts, own });
+    return c ? [{ argv: c.argv, shown: c.shown, files: [R.record, R.out] }] : null;
+  }
+  if (kind === 'programs') return m.exists(PHASE2.programs.tool) ? [{ argv: PHASE2.programs.words, shown: PHASE2.programs.command, files: [] }] : null;
+  return null;
+}
+
+/** The name, in a record, of what a command printed (both streams, colours removed). @param {number} i */
+export const printFile = (i) => `print/${i}.txt`;
+
+/** The files of a record the gate cannot do without: the run's records, and for the tests what they printed. */
+export function recordNeeds(kind, runs) {
+  const first = runs.flatMap((r) => r.files.slice(0, 1));
+  return kind === 'tests' || kind === 'programs' ? [...first, printFile(0)] : first;
+}
+
+/** The kinds of record whose run reads the built page: their maker builds first, as the gate does. */
+export const RECORDS_OF_THE_BUILT_PAGE = ['tests', 'programs'];
+
+/** Where the gate's own probe of a record writes. @param {string} kind */
+export const probeOut = (kind) => `out/work/gate/probe-${kind}.${kind === 'replay' ? 'json' : 'md'}`;
+
+/**
+ * The gate's own probe of a handed record, at the place of the ride: a small part of the same run, ridden
+ * here and held against the record (tools/lib/gate-record.mjs: probeReplay, probeRides, probeLast). Null for
+ * the tests, which no part of stands for (the gate's M1 still builds, and M2, M3, M5, M6 and the rest ride).
+ * PICK (the lead's ruling of Dec 5, 2026, 1:08 AM MT: "a probe of each ridden record"; it names no size):
+ * the stored rides: the first committed one, with the gate's own words; the levels: the first level of each
+ * land in the record's first window; the second table: its first weapon on its first level in its first
+ * window; the programs: the command's short ride. Each is minutes, where the whole is hours.
+ * @param {string} kind
+ * @param {{ scripts: Record<string, string> | null, record: any, replays?: string[], firstLevels?: string[] }} m
+ *   record: the run's own record out of the handed one (levels.json, held.json); replays: the committed
+ *   replays; firstLevels: the first level of each land of the data
+ * @returns {{ argv: string[], shown: string, reads: string | null } | null}
+ */
+export function probeCommand(kind, m) {
+  const plain = (argv, reads) => ({ argv, shown: argv.join(' '), reads });
+  if (kind === 'replay') {
+    const file = m.replays?.[0];
+    if (!file) return null;
+    const c = commandFor(m.scripts ?? undefined, 'replay', RULED.replay, ['--json', probeOut(kind), file]);
+    return { argv: c.argv, shown: c.shown, reads: probeOut(kind) };
+  }
+  if (kind === 'levels') {
+    const window = m.record?.rides?.[0]?.window;
+    if (!window || !m.firstLevels?.length) return null;
+    return plain(['node', PHASE2.ride.own, '--levels', m.firstLevels.join(','), '--windows', window, '--out', probeOut(kind)], PHASE2.ride.record.replace(/\.json$/, '-part.json'));
+  }
+  if (kind === 'held') {
+    const [weapon, level, window] = [m.record?.weapons?.[0], m.record?.levels?.[0], m.record?.windows?.[0]];
+    if (!weapon || !level || !window) return null;
+    return plain(['node', PHASE2.held.own, '--holds', weapon, '--levels', level, '--windows', window, '--out', probeOut(kind)], PHASE2.held.record.replace(/\.json$/, '-part.json'));
+  }
+  if (kind === 'programs') return plain(PHASE2.programs.probe, null);
+  return null;
+}
+
+/**
+ * M15's state. The sizes of the files a sparse clone does not hold are read from the host's listing: where
+ * that listing could not be read the line is FAIL, since the largest file was then not looked for among
+ * them, unless the gate was told not to ask (--no-remote), which the line says in its own words (the lead's
+ * ruling of Dec 5, 2026, 2:05 AM MT: "FAIL where the host's listing could not be read, unless --no-remote
+ * was given").
+ * @param {{ limitOk: boolean, over: number, hits: number, present: number, absent: number, noRemote: boolean, listingFault: string | null }} m
+ */
+export function m15State(m) {
+  if (!m.limitOk || m.over > 0 || m.hits > 0 || m.present <= 0) return 'FAIL';
+  if (m.absent > 0 && !m.noRemote && m.listingFault) return 'FAIL';
+  return 'PASS';
+}
+
+/** The data set's hash of a tree, from its manifest (the hash every record of a ride carries as dataHash). */
+export function dataHashOf(root = at('.'), dataDir = 'src/data') {
+  try { return JSON.parse(readFileSync(`${root}/${dataDir}/MANIFEST.json`, 'utf8')).dataSetHash ?? null; } catch { return null; }
 }
 
 /**
@@ -728,7 +843,7 @@ export function readPlay(m) {
 
 /** What each phase's gate checks here and what it leaves to kit/PROGRESS.md. */
 export const PHASE_WORDS = {
-  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, HELD, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS) and the danger marks against their floors (FLOOR)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
+  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, HELD, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS), the danger marks against their floors (FLOOR) and the programs made inside a ride (PROGRAMS)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
   0: { checks: 'the machine checks (M1, M3, M6, M15)', rest: 'the other lines of the Phase 0 gate (the push, the records, the delivery test, the PSNR, the address) are read in kit/PROGRESS.md, not here' },
   1: { checks: 'the machine checks (M1, M3, M4, M5, M6, M15) and the play proof (PLAY)', rest: 'the other lines of the Phase 1 gate (the first playable run at the live address or the logged question, Play review 1 delivered) are read in kit/PROGRESS.md, not here' },
 };
@@ -769,12 +884,42 @@ if (!PHASES.includes(phase)) {
 const cfg = config();
 const lines = [];
 const log = [];
-const say = (id, state, text) => { const l = `gate: ${id.padEnd(phase === '0' ? 3 : phase === '1' ? 4 : 6)} ${state.padEnd(14)} ${text}`; lines.push({ id, state, text }); console.log(l); };
+// The records handed to this gate, by kind (phase 2; tools/lib/gate-record.mjs): a line a record stands for
+// says so after its own words, and reads FAIL where the record does not stand or the gate's probe differs.
+const handed = {};
+const say = (id, state, text) => {
+  const m = markLine({ id, state, text }, handed);
+  // PLAY is never ridden by a gate: where its record was handed, the line is counted with the held ones.
+  if (id === 'PLAY' && typeof a['play-record'] === 'string') m.held = ['play'];
+  lines.push(m.held.length ? m : { id: m.id, state: m.state, text: m.text });
+  console.log(`gate: ${id.padEnd(phase === '0' ? 3 : phase === '1' ? 4 : 6)} ${m.state.padEnd(14)} ${m.text}`);
+};
 const two = phase === '2';
 const riding = phase === '1' || two;
 // What a later line of phase 2 reads of an earlier one.
 const p2 = { tests: [], testOut: '', m4: null, passes: null, seen: [], ride: null, scripts: null };
 const git = (...p) => spawnSync('git', p, { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, GIT_NO_LAZY_FETCH: '1' } });
+
+// ---- The records handed to this gate (phase 2): each is read now, held by its tree, and said in a note.
+const scriptsNow = JSON.parse(readFileSync(at('package.json'), 'utf8')).scripts ?? null;
+const runsOf = (kind) => recordRuns(kind, { scripts: scriptsNow, exists: (p) => existsSync(at(p)) });
+for (const kind of RECORD_KINDS) {
+  const flag = a[`${kind}-record`];
+  if (flag === undefined) continue;
+  if (!two) { console.error(`gate: FAIL. --${kind}-record is the Phase 2 gate's: phase ${phase} holds no line by a record.`); return 1; }
+  const none = { record: null, held: null, files: new Map(), probe: null };
+  const runs = runsOf(kind);
+  if (flag === true) handed[kind] = { ...none, faults: [`--${kind}-record names no file: it takes the path of a record made by node tools/gate-record.mjs ${kind}`] };
+  else if (!runs) handed[kind] = { ...none, held: { kind, path: String(flag), maker: '', made: '', sha256: '' }, faults: [`this tree has no run of the kind "${kind}" for a record to stand for`] };
+  else {
+    const text = existsSync(at(String(flag))) ? readFileSync(at(String(flag)), 'utf8') : null;
+    handed[kind] = { ...readHanded({ kind, path: String(flag), text, tree: git('rev-parse', 'HEAD^{tree}').stdout.trim(), dataHash: dataHashOf(at('.'), cfg.paths.data), commands: runs.map((r) => r.argv.join(' ')), files: recordNeeds(kind, runs) }), probe: null };
+  }
+  const h = handed[kind];
+  const note = `(records, ${mt()}) --${kind}-record ${flag === true ? '' : flag}: ${h.faults.length ? `DOES NOT STAND: ${h.faults.join('; ')}. The lines it was handed for read FAIL, and the gate rides nothing in its place` : `stands for this tree. ${heldWords(h.held)}`}`;
+  console.log(`gate: ${note}`);
+  log.push(`===== ${note}`);
+}
 
 // ---- The gate's first minutes: everything it asks of the remote and of the host, asked now.
 // A gate of phase 2 runs for hours and cannot count on the remote in its last one (Dec 5, 2026, 12:46 AM
@@ -808,6 +953,46 @@ function runWords(shown, argv) {
   return { code: r.status, seconds, out: ((r.stdout ?? '') + (r.stderr ?? '')).replace(/\u001b\[[0-9;]*m/g, ''), stdout: (r.stdout ?? '').replace(/\u001b\[[0-9;]*m/g, ''), stderr: (r.stderr ?? '').replace(/\u001b\[[0-9;]*m/g, '') };
 }
 const run = (script) => runWords(`npm run ${script}`, ['npm', 'run', script]);
+/**
+ * One of the runs a record may stand for: ridden here, as ever, where no record was handed; else laid from
+ * its record (the run's files to their own places, each command's exit code, time and print as the record
+ * holds them) and nothing ridden. A record that does not stand lays nothing and rides nothing: the readers
+ * then find no record of the run, and the line says first why.
+ */
+function rideOrHold(kind, runs) {
+  for (const f of runs.flatMap((r) => r.files)) rmSync(at(f), { force: true });
+  const h = handed[kind];
+  if (!h) return runs.map((r) => { const ran = runWords(r.shown, r.argv); return { ...ran, lastLine: lastLineOf(ran.stdout, ran.stderr) }; });
+  if (h.faults.length) {
+    log.push(`===== ${runs.map((r) => r.shown).join('; ')}: NOT RIDDEN, ${mt()}: the record handed for it does not stand`);
+    return runs.map(() => ({ code: null, seconds: 0, out: '', stdout: '', stderr: '', lastLine: '' }));
+  }
+  for (const f of runs.flatMap((r) => r.files)) {
+    const bytes = h.files.get(f);
+    if (!bytes) continue;
+    mkdirSync(dirname(at(f)), { recursive: true });
+    writeFileSync(at(f), bytes);
+  }
+  return runs.map((r, i) => {
+    const c = h.record.commands[i];
+    const out = h.files.get(printFile(i))?.toString('utf8') ?? '';
+    log.push(`===== ${r.shown}: HELD BY A RECORD, not ridden here: exit code ${c.code}, ${Number(c.seconds).toFixed(2)} s, ${c.began} to ${c.ended}, by ${h.held.maker}`, out);
+    return { code: c.code, seconds: Number(c.seconds), out, stdout: out, stderr: '', lastLine: String(c.lastLine ?? '') };
+  });
+}
+/** The gate's own probe of a record that stands, ridden at the place of the run it stands for. */
+function probe(kind, m, differ) {
+  const h = handed[kind];
+  if (!h || h.faults.length) return;
+  const c = probeCommand(kind, { scripts: scriptsNow, ...m });
+  if (!c) { h.probe = { shown: 'no probe', faults: ['the record names nothing the gate could ride again'], text: '' }; return; }
+  if (c.reads) rmSync(at(c.reads), { force: true });
+  const r = runWords(`the probe of the record: ${c.shown}`, c.argv);
+  const faults = differ(r, c.reads ? readRecord(c.reads) : null);
+  if (r.code !== 0 && faults.length === 0) faults.push(`the probe ended with exit code ${r.code ?? 'none'}`);
+  h.probe = { shown: c.shown, faults, text: `${c.shown}, exit code ${r.code} (${r.seconds.toFixed(1)} s), equal to the record in all it rode again` };
+  log.push(`===== the probe of --${kind}-record, ${mt()}: ${faults.length ? `DIFFERS: ${faults.join('; ')}` : 'equal'}`);
+}
 /** Whether this tree holds a commit (it is HEAD or behind it); null where the clone does not know the commit. */
 function holdsCommit(commit) {
   if (typeof commit !== 'string' || !/^[0-9a-f]{7,40}$/.test(commit)) return null;
@@ -828,8 +1013,8 @@ let freshNote = '';
   if (build.code === 0) { try { fresh = distSum(); } catch (e) { freshNote = String(e.message ?? e); } } else freshNote = `npm run build exit code ${build.code}`;
   // In phase 2 the same `npm test` also writes vitest's JSON report, from which the measures proved by tests
   // are read by name (M7 to M13). The default reporter still prints what it prints.
-  if (two) rmSync(at(PHASE2.testReport), { force: true });
-  const test = two ? runWords('npm test, with a report of every test by name', ['npm', 'test', '--', '--reporter=default', '--reporter=json', `--outputFile.json=${PHASE2.testReport}`]) : run('test');
+  // Where a record of the tests was handed (--tests-record) and stands, its report and its print are read here.
+  const test = two ? rideOrHold('tests', runsOf('tests'))[0] : run('test');
   if (two) {
     const report = readRecord(PHASE2.testReport);
     p2.tests = report && !report.fault ? testsOf(report, at('.')) : [];
@@ -904,16 +1089,12 @@ if (riding) {
     let replay = null;
     let determinism = null;
     if (files.length) {
-      const replayRecord = 'out/work/replay/replay.json';
-      const twiceRecord = 'out/work/determinism/replays.json';
-      // The records are read only as these two runs wrote them: an older one is removed first.
-      for (const f of [replayRecord, twiceRecord]) rmSync(at(f), { force: true });
-      const c = commandFor(scripts, 'replay', RULED.replay);
-      const r = runWords(c.shown, c.argv);
-      replay = { shown: c.shown, code: r.code, record: readRecord(replayRecord) };
-      const words = ['node', 'tools/determinism.mjs', '--replays-only'];
-      const d = runWords(words.join(' '), words);
-      determinism = { shown: words.join(' '), code: d.code, record: readRecord(twiceRecord) };
+      // The records are read only as these two runs wrote them: an older one is removed first (rideOrHold).
+      const runs = recordRuns('replay', { scripts, exists: (p) => existsSync(at(p)) });
+      const [r, d] = rideOrHold('replay', runs);
+      replay = { shown: runs[0].shown, code: r.code, record: readRecord(PHASE2.replay.record) };
+      determinism = { shown: runs[1].shown, code: d.code, record: readRecord(PHASE2.replay.twice) };
+      probe('replay', { replays: files }, (_, again) => probeReplay(replay.record, again, files[0]));
     }
     const read = readM4({ files, replay, determinism });
     p2.m4 = read.state;
@@ -931,15 +1112,19 @@ if (riding) {
   // twice. No line reads another thing for it. Easy to undo: this block stood after M5.
   if (two) {
     const R = PHASE2.ride;
-    const c = levelsCommand({ scripts, own: existsSync(at(R.own)) });
-    const built = c !== null;
+    const runs = recordRuns('levels', { scripts, exists: (p) => existsSync(at(p)) });
+    const built = runs !== null;
     let command = null;
-    if (c) {
-      for (const f of [R.record, R.out]) rmSync(at(f), { force: true });
-      const r = runWords(c.shown, c.argv);
-      command = { shown: c.shown, code: r.code };
+    if (runs) {
+      const [r] = rideOrHold('levels', runs);
+      command = { shown: runs[0].shown, code: r.code };
     }
     const rec = built ? readRecord(R.record) : null;
+    if (built) {
+      const lands = readRecord(PHASE2.levels)?.lands;
+      const firstLevels = (Array.isArray(lands) ? lands : []).filter((l) => Array.isArray(l?.levels) && l.levels.length).map((l) => `${l.code}.${l.levels[0].level}`);
+      probe('levels', { record: rec, firstLevels }, (_, again) => probeRides(rec?.rides, again?.rides));
+    }
     p2.ride = { built, command, record: rec };
     if (rec && !rec.fault) p2.seen.push(...capsSeen(rec, R.record));
   }
@@ -947,14 +1132,14 @@ if (riding) {
   // ---- The riders' second table (phase 2) is ridden here, beside the ride of the levels; its line stands with the blockout proof.
   if (two) {
     const H = PHASE2.held;
-    const c = heldCommand({ scripts, own: existsSync(at(H.own)) && existsSync(at(H.maker)) });
+    const runs = recordRuns('held', { scripts, exists: (p) => existsSync(at(p)) });
     let command = null;
-    if (c) {
-      for (const f of [H.record, H.out]) rmSync(at(f), { force: true });
-      const r = runWords(c.shown, c.argv);
-      command = { shown: c.shown, code: r.code };
+    if (runs) {
+      const [r] = rideOrHold('held', runs);
+      command = { shown: runs[0].shown, code: r.code };
     }
-    p2.held = { built: c !== null, command, record: c ? readRecord(H.record) : null };
+    p2.held = { built: runs !== null, command, record: runs ? readRecord(H.record) : null };
+    if (runs) probe('held', { record: p2.held.record }, (_, again) => probeRides(p2.held.record?.rides, again?.rides));
   }
 
   // ---- M5: the riders rode what the phase names to an end, the table equals the committed one, each replay plays again.
@@ -1133,12 +1318,12 @@ if (two) {
     }
   }
   const mb = (b) => (b / 1024 / 1024).toFixed(3);
-  const ok = Number.isFinite(limitMb) && over.length === 0 && hits.length === 0 && present > 0;
+  const state15 = m15State({ limitOk: Number.isFinite(limitMb), over: over.length, hits: hits.length, present, absent, noRemote: Boolean(a['no-remote']), listingFault: remote?.fault ?? null });
   log.push(`===== M15, ${mt()}`, JSON.stringify({ limitMb, tracked: tracked.length, present, absent, searched, skippedBinary, largest, over, hits, remote: remote ? (remote.fault ? remote : { commit: remote.commit, files: remote.sizes.size, missing: remote.missing }) : null }, null, 2));
-  say('M15', ok ? 'PASS' : 'FAIL',
+  say('M15', state15,
     `largest tracked file ${largest.path} at ${mb(largest.bytes)} MiB against repo.maxFileMb ${limitMb}${over.length ? `; ${over.length} at or over the limit: ${over.slice(0, 5).join(', ')}` : ''}` +
     `; ${present} of ${tracked.length} tracked files are checked out and were sized` +
-    `${absent ? ` (${absent} are not checked out in this sparse clone: ${remote && !remote.fault ? `the sizes of ${remote.sizes.size} files of commit ${remote.commit} were read from the host's tree listing, ${remote.missing} of the tracked files are not in it` : `their sizes are NOT MEASURED here${remote?.fault ? ` (the host's listing could not be read: ${remote.fault})` : ''}`})` : ''}` +
+    `${absent ? ` (${absent} are not checked out in this sparse clone: ${remote && !remote.fault ? `the sizes of ${remote.sizes.size} files of commit ${remote.commit} were read from the host's tree listing, ${remote.missing} of the tracked files are not in it` : `their sizes are NOT MEASURED here${remote?.fault ? ` (the host's listing could not be read: ${remote.fault}; that is red here: with --no-remote the gate does not ask and says so)` : a['no-remote'] ? ' (--no-remote was given: the host was not asked)' : ''}`})` : ''}` +
     `; search for keys and passwords in ${searched} text files (${skippedBinary} pictures, sounds and other binary files not searched${absent ? `; the ${absent} files not checked out are NOT SEARCHED here` : ''}): ${hits.length} found` +
     `${hits.length ? `: ${hits.slice(0, 8).map((h) => `${h.path}:${h.line} (${h.what})`).join(', ')}` : ''}`);
 }
@@ -1187,11 +1372,13 @@ if (two) {
   const head = git('rev-parse', 'HEAD').stdout.trim();
   const exists = (p) => existsSync(at(p));
   const data = levelsOfData(readRecord(P.levels));
+  // A record that stands is held by its tree: its rides are of this tree, whichever commit of that tree made them.
+  const headOf = (kind) => (handed[kind] && handed[kind].faults.length === 0 && typeof handed[kind].record?.commit === 'string' ? handed[kind].record.commit : head);
   // (a) The ride of the levels: every level of the data to its own end, by the record of this run and the committed table.
   {
     const R = P.ride;
     const shown = git('show', `HEAD:${R.table}`);
-    const read = readLevels({ built: p2.ride?.built === true, command: p2.ride?.command ?? null, path: R.record, record: p2.ride?.record ?? null, levels: data.levels, head, tablePath: R.table, table: shown.status === 0 ? shown.stdout : null });
+    const read = readLevels({ built: p2.ride?.built === true, command: p2.ride?.command ?? null, path: R.record, record: p2.ride?.record ?? null, levels: data.levels, head: headOf('levels'), tablePath: R.table, table: shown.status === 0 ? shown.stdout : null });
     log.push(`===== LEVELS, ${mt()}`, JSON.stringify(p2.ride?.record ?? null, null, 1));
     say('LEVELS', read.state, read.text);
   }
@@ -1199,7 +1386,7 @@ if (two) {
   {
     const H = P.held;
     const shown = git('cat-file', '-e', `HEAD:${H.table}`);
-    const read = readHeld({ built: p2.held?.built === true, command: p2.held?.command ?? null, path: H.record, record: p2.held?.record ?? null, head, tablePath: H.table, table: shown.status === 0 ? H.table : null });
+    const read = readHeld({ built: p2.held?.built === true, command: p2.held?.command ?? null, path: H.record, record: p2.held?.record ?? null, head: headOf('held'), tablePath: H.table, table: shown.status === 0 ? H.table : null });
     log.push(`===== HELD, ${mt()}`, JSON.stringify(p2.held?.record ? { ...p2.held.record, states: undefined, rides: (p2.held.record.rides ?? []).map((r) => ({ ...r, held: undefined })) } : null, null, 1));
     say('HELD', read.state, read.text);
   }
@@ -1276,12 +1463,24 @@ if (two) {
     const read = readMarkFloor({ built, list: F.list, code: ran?.code ?? null, path: F.record, record: built ? readRecord(F.record) : null, command: F.command });
     say('FLOOR', read.state, read.text);
   }
+  // No program made inside a ride: the third screens helper's guard, on the built page, every judged window.
+  {
+    const G = P.programs;
+    const runs = recordRuns('programs', { scripts: scriptsNow, exists });
+    const ran = runs ? rideOrHold('programs', runs)[0] : null;
+    const lastLine = ran?.lastLine ?? '';
+    if (runs) probe('programs', {}, (again) => probeLast({ code: ran.code, lastLine }, { code: again.code, lastLine: lastLineOf(again.stdout, again.stderr) }));
+    const read = readPrograms({ built: runs !== null, tool: G.tool, command: G.command, code: ran?.code ?? null, lastLine, seconds: ran?.seconds ?? null });
+    say('PROGRAMS', read.state, read.text);
+  }
 }
 
 mkdirSync(at('out/work/gate'), { recursive: true });
 writeFileSync(at(`out/work/gate/phase-${phase}.log`), [`gate, phase ${phase}, ${mt()}`, ...lines.map((l) => `gate: ${l.id} ${l.state} ${l.text}`), '', ...log].join('\n') + '\n');
 writeFileSync(at(`out/work/gate/phase-${phase}.json`), JSON.stringify(record({ made: mt(), phase: Number(phase), ...(phase === '0' ? {} : { dist: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256 } }), lines }), null, 2) + '\n');
 const end = two ? summary2(lines, PHASE_WORDS[phase]) : summary(phase, lines);
+// The last line of phase 2 counts the lines the gate rode or read itself and the lines it held by a record.
+if (two) end.line = `${end.line}; ${countsWords(lines)}`;
 console.log(end.line);
 return end.code;
 }
