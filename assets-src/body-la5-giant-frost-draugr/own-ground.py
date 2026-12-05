@@ -107,8 +107,11 @@ def main():
         for j, kind in enumerate(('as taken', 'with the dark edge')):
             for k, l in enumerate(looks):
                 x = PAD + k * (cw * ZOOM + PAD)
-                dr.text((x, y), l['name'], font=font, fill=S.TITLE)
-                dr.text((x, y + label), f'on {what}, {kind}, {ZOOM * 100} percent', font=font, fill=S.TITLE)
+                # a label wider than its cell would run into its neighbour's: refused, not drawn
+                for row, words in enumerate((l['name'], f'{what}: {kind}')):
+                    if dr.textlength(words, font=font) > cw * ZOOM:
+                        sys.exit(f'the label {words!r} is wider than its cell of {cw * ZOOM} px')
+                    dr.text((x, y + row * label), words, font=font, fill=S.TITLE)
                 mid = round(step * (k + 0.5))
                 x0 = min(max(0, mid - cw // 2), ground.width - cw)
                 cell = pair[j][0].crop((x0, FEET_Y - CELL_UP, x0 + cw, FEET_Y + CELL_DOWN))
