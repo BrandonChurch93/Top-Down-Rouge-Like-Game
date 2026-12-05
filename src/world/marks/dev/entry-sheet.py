@@ -9,11 +9,11 @@ FIRST").
 `<stills>` holds entry-still.mjs's files and its FACTS.json. `<file>` is the painter's own list of faults, a
 line each, written on the sheet.
 
-The sheet: each call's ring whole at HALF size (for the lay alone: where the marks stand); at the page's own
+The sheet: each call's ring whole at two fifths of its size (for the lay alone: where the marks stand); at the page's own
 size (100%) one mark of the Call to Arms as the game draws the call today, by hand plain, with the notch, the
 notch turned in and out, and at the strike under a helper; the same mark at 300%, each pixel three across;
 every mark of the ring at 300% with the notch not turned and turned in; the Rookery Call's the same way;
-the whole window standing on the rider, as the game's camera does, at a third;
+the whole window standing on the rider, as the game's camera does, at three tenths;
 beside them the order, the plan's words, what is built and the measure. One window to a sheet.
 
 The measure, every line read from the drawn stills (the lead's rule of Dec 3, 2026, 11:33 PM MT), a tool's
@@ -61,9 +61,9 @@ CUT_L = (3.0, 2.2)
 SPOT_L = 1.3
 # The ring whole: at this share of the page's size, so far beyond the ring wall, in L. The window on the rider:
 # the whole window at this share.
-WHOLE = 0.5
+WHOLE = 0.4
 BEYOND_L = 0.75
-NEAR_VIEW = 1 / 3
+NEAR_VIEW = 0.3
 INK = (232, 232, 228)
 PAPER = (26, 26, 28)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -321,8 +321,13 @@ def main(argv):
         (cut_of("arms-live-in", pa, spot, spot).resize((cell, cell), Image.NEAREST), f"300%: the strike, a helper on it ({a['hid'][ka]:.2f} of the mark shows)"),
     ]))
     others = [k for k in range(a["marks"]) if k != ka]
-    rows.append(("300", [(cut_of("arms-notch", a["places"][k], spot, spot).resize((cell, cell), Image.NEAREST), f"300%: mark {k + 1}, the notch not turned") for k in others]
-                 + [(cut_of("arms-in", a["places"][k], spot, spot).resize((cell, cell), Image.NEAREST), f"300%: mark {k + 1}, THE OFFER, turned IN") for k in others]))
+
+    def cut_by(p):
+        """Said of a mark the window's side cuts: the place at 300% is then moved into the window."""
+        return " (CUT BY THE WINDOW'S SIDE)" if min(p[0], p[1], w - 1 - p[0], h - 1 - p[1]) < spot / 2 else ""
+
+    rows.append(("300", [(cut_of("arms-notch", a["places"][k], spot, spot).resize((cell, cell), Image.NEAREST), f"300%: mark {k + 1}, the notch not turned{cut_by(a['places'][k])}") for k in others]
+                 + [(cut_of("arms-in", a["places"][k], spot, spot).resize((cell, cell), Image.NEAREST), f"300%: mark {k + 1}, THE OFFER, turned IN{cut_by(a['places'][k])}") for k in others]))
     rows.append(("100", [
         (cut_of("rook-today", pr, cw, ch), "ROOKERY CALL, TODAY: half the tell run; no mark is drawn"),
         (cut_of("rook-plain", pr, cw, ch), f"BY HAND, plain: mark {kr + 1} of {r['marks']}"),

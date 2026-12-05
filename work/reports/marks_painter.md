@@ -3,6 +3,94 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, the entry marks of Call to Arms and Rookery Call: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 7:19 AM MT)
+
+The order (the lead, 3:56 AM MT, point 3): "the entry marks of Call to Arms and Rookery Call", next in the
+player's order after the falling block. Built on db1fcd15 (which holds main 5c604899, T46); commits
+683bdd22 (the painter, the test, the dev lay), f77c685a (the merge of 64d6fafc, below) and this one.
+
+**WHAT IS BUILT.** `entryMark` and `entryNotched` of `src/world/marks/paint.ts`, `NOTCH` of numbers.ts
+(PICK 51). The entry mark is in the game since MARKS 6 (three whole arcs, graphite with a pale line, no
+fill, no countdown; the look `entry`, which the scene hands for a giant's Warcry Rally). NEW:
+(1) THE NOTCH, LR162's "hollow lip notch" (game-plan/LEAD-RULINGS.md l.219; settings l.186 "a hollow arrival
+notch"): a V cut into the OUTER lip of ONE arc (`NOTCH.arc`) at its middle, `NOTCH.mouth` of the arc's turn
+broad and `NOTCH.deep` of the line's width deep, both the round-6 fixture's polygon as shares of the
+mark's own line (research/round6/tools/mark_paint.py l.375, l.376: "Cut an arrival notch into the outer lip
+of one arc, not a fourth arc"). The graphite runs whole under the notch in `NOTCH.steps` stairs; the pale
+line keeps the dark edge's width from the notch's sides, dips under them and parts under the tip (where
+less than `NOTCH.least` of a dark edge would be left of it). Boxes alone: no new shape is asked of the sink.
+(2) THE TURN: the mark is turned about its middle by the item's `angle` (no number: nought). The scene's
+`item()` hands nought, so nothing of today turns.
+**NOTHING IS WIRED, AND THE GAME'S PICTURE IS NOT MOVED**: the game's row (`warning`) wears the notch only
+on `NOTCH.inGame`, FALSE until the lead has looked; a test holds that the game's row lays the three whole
+arcs till then. `entryNotched` is called by the test and the dev page alone.
+
+**RED FIRST, and every edit of a test after its red.** 6:53 AM MT: `tests/world/marks/entry.test.ts`, 8
+tests, before the paint: 5 failed, 3 passed. EDITS OF THE TEST AFTER THE RED, all said: (a) its helpers
+read the inner lip with one margin (`IN` 0.04 of the width); `arcLine` lays tangent boxes that leave
+slivers at the inner lip up to an eighth of the width, so the one margin became two (`LIP_IN` 0.02, `IN`
+0.15) and `top()` reads `inPart`; (b) "the notch is the entry mark's alone" first compared boxes; it was
+rewritten to count the pale runs round the mark (3 on a plain neutral circle, 4 on the entry mark);
+(c) `NOTCH.steps` 6 to 7 (a stair at the tip); (d) a NINTH test for `NOTCH.inGame` (the game's row whole
+till the word, turned by the angle all the same), and the no-throw test also runs the game's row;
+(e) AFTER THE FIRST STILLS the notched arc read as two dashes with a dark bar between (the pale stopped a
+dark edge short of the mouth): the test "the graphite edge runs round the notch" was rewritten to ask that
+the pale dips under the notch's sides, shown RED by `NOTCH.least` at 99 (1 failed, "the pale under the
+side") and green at 1/4. 7:04 AM and 7:11 AM: 9 passed of 9.
+
+**THE DEV LAY (src/world/marks/dev/, no file of the game reads it).** `entry-lay.ts`: each call as its
+role lays it (the ring `boss_arena_radius_L` at the origin; the marks evenly round the wall, a mark nearer
+the rider than the card's clearance left out; kept in the role's bag `fight.own[warlord|skylord].marks`;
+the Rookery Call's Shockwave ring a boss hazard in its tell); the boss a STAND-IN of land 1's pack (the
+Giant Boar Raider for the Skull-Banner Warchief, the Giant Gargoyle Hound for the Battlement Gargoyle).
+`entry-hand.ts`: after the arena's painter hands one `warning` of the look `entry` a mark, the size the
+rider's body radius by name, as the scene's wallMarks makes a giant's; `plain`, `notch`, and THE OFFER,
+a sheet's alone: `in` (each mark turned so that its notch faces the ring's middle) and `out`.
+`own-arena.ts`: one view on the arena's line at a time (trail-hand.ts now uses it). `entry-still.mjs`
+(44 stills and FACTS.json), `entry-sheet.py` (the measure and the sheet), `entry-faults.txt`.
+
+**THE FINDING (STATED: the stills of a dev page and the reading of the scene; no test holds it).** The
+scene's `wallMarks` (src/scenes/level/model.ts l.2361 on this tree) reads the boss module's flat bag
+(`marks`, `attack` 'warcry', `hazard`): a giant's. The Warlord's and the Skylord's marks lie under their
+roles' keys, which it does not read. The sheet's tool found the still with the marks in the role's bag and
+the still with none ONE PICTURE, pixel for pixel, for both calls in both windows: TODAY THE GAME DRAWS NO
+ENTRY MARK OF CALL TO ARMS (level 6) NOR OF ROOKERY CALL (level 4). Asked of the lead for kit/REQUESTS.md.
+
+**THE SHEETS** (assets-src/marks/proof/, made 7:17 AM MT; the figures are a tool's off the stills, STATED):
+`Dusk Knight - Marks entry marks wide on main 5c604899 - 2728x2191.png` (1,867,071 B) and
+`... phone upright on main 5c604899 - 2986x2647.png` (2,373,214 B); `entry-sheet-read.txt` holds every
+line the tool read. MEASURED by the tool: 49 pairs of stills a window unlike, each from each; in the wide window a mark is
+1.06 to 1.09 L across, its middle within 0.02 L of the page's place (0.21 L where the upright phone's side
+cuts it) and 0.33 to 0.55 of a plain mark's pixels lie beyond the ring wall (0.20 to 0.56 on the phone); the notch is 45 to 67 px in the
+wide window (89 to 96 on the phone) in a box of at most 29 by 35 px (41 by 33), at 41 to 44 degrees from
+the mark's middle on every mark when not turned; turned IN within 2 degrees of the ring's middle, OUT
+within 1 of the opposite way; under a helper 0.82 to 0.98 of a mark shows; with the window on the rider
+3 of 4 marks lie whole in it (Call to Arms, both windows), 2 of 3 (Rookery Call, wide), 3 of 3 (phone).
+
+**WHAT A FRESH EYE WOULD FAULT** (no number: rule 6; the whole list is `dev/entry-faults.txt` and on the
+sheets): E1 the mark half over the arena's band of its own colours, lost in it; E2 the notch parts the pale
+and at 100% the notched arc reads as two dashes, a fourth arc; E3 not turned the notch stands at one
+bearing on every mark; E4 but for the notch it is the plain neutral circle; E5 small and brief; E6 a mark
+off the window; E7 it stands and goes at once, nobody hands the turn; E8 the mark under the helper;
+E9 the game draws none of it today.
+
+**PICK 51** (numbers.ts, `NOTCH`): the notch's mouth and depth as shares of the mark's own line from the
+fixture (research/round6/tools/mark_paint.py l.375, l.376), the arc that wears it, the stairs, the least of
+the pale under a side, `inGame` false. Marked there with LR162 l.219, LR328 (10) l.415, settings l.186.
+
+**FOR THE CONTRACT'S BUILDER (7:09 AM MT), a branch of its own.** `patch` and `fuse` join
+DANGER_MARK_KINDS in T48. `agent/world-marks-kinds` 64d6fafc3294f7ec31c5c84b5e88b877c6ee0377, cut from main
+5c604899, ONE file: tests/world/marks/footprints.test.ts (KINDS gains the two; they are the test's
+DRESS_WORDS: no shape of the data asked, and no term of the data names either). MEASURED alone on main as
+it is: tsc exit 0, tests/world/marks 28 files 1,066 passed; with a stand-in of the contract's change laid
+by hand and not committed: the old test tsc exit 1 (one error, l.20), the new one tsc exit 0 and 28 files
+1,066 passed; the KINDS line alone, without the dress words, red at "the kind patch". Merged into this
+branch (f77c685a). OWED in my T48 hand-in: the test's list tied to PATCH.word and FUSE.word.
+
+**NOT RUN**: the whole `npm test`, `npm run build`, a ride of the game (nothing is wired). **NOT BUILT**:
+the notch in the game, the turn handed by anyone, the lords' spawn marks' hand (the scene's), a broader
+line for the entry mark, a gap of the band under a mark, the Roar's gust (next).
+
 ## LAND 1, the falling block's growing shadow: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 6:44 AM MT)
 
 The order (the lead, 3:56 AM MT, point 3): "the falling block's growing shadow (level 4)", next in the
