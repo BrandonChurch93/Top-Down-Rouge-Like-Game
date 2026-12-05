@@ -6,6 +6,73 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### K4 (O1280, fault 8): the land's rule notice paints nothing of its file's stand-in field over a live ride (Dec 5, 2026, 5:28 AM MT)
+
+ORDERED by the lead's ruling of Dec 5, 4:22 AM MT: "(8) AT ONCE as its own small rev, the binder alone, RED FIRST
+by a page case (a ride on and the notice up: no loose stand-in piece of the notice's file is drawn; and with no
+ride on, the pieces stand as before)".
+
+WHAT IT HOLDS (three commits and one merge over the report's 5240272f):
+- `54b30d80` RED: `tests/ui/binders/land-rule-field.test.ts`, new, mine. Two cases. (1) THE PAGE, through the
+  app's own core in each of the showcase's four windows: the screen opened with no ride on composes as the carried
+  file does; then a real ride of the first ruled land's first level (the data's, no number typed) is stepped
+  until the notice stands, and what the page composes (`composed(core)`, tests/app/helpers.ts) must equal the
+  composing of the same file with no loose piece in it. MEASURED red before the cure: wide, 194 items against 44.
+  (2) EVERY FILE of the notice (84: 7 lands, 4 families, 3 Text sizes), a ride on its land: each loose piece is
+  hidden, the rest is as the binder lays the file without them; with no ride the binder changes nothing.
+  MEASURED red: 259 loose pieces not hidden in the first file.
+- `701f023a` THE CURE, `src/ui/binders/land_rules.ts` alone: `looseOfField(el)` (a piece of the file's top with
+  `bleed`, no `pin`, no `dim`) and, with a ride on, `hidden = true` on each. PICK marked in the code with its
+  lines (SCREENS-run.md l.1004 to l.1027; research/round7/compose/SCHEMA.md l.34). With `state === null` the
+  binder returns as before. The same commit mends the red test's second case: it asked that NO other piece be
+  hidden, and the HUD's binder hides pieces of its own on a ride; it now asks that the rest equal the binder's
+  laying of the file without the loose pieces. OWNED UP: that clause of my red test was wrong, not the code.
+- `10918445` the merge of the joined head of trial t46 `7e959ab6802eceb2bc1645ef1c90c078322a1de7` (the lead's
+  mail of 4:14 AM MT: "Build on it"). It holds main 739c642a. A first merge of the trial's own merge commit
+  98fa2d80 (same tree by name) was made by mistake, never pushed, and undone before this one.
+- `19c3e549` the test reads the files by my own lister (`carried`, tests/ui/binders/g2-kit.ts) and no longer by
+  the third helper's `everyFile`: `tests/ui/limits3.test.ts` counts every file that imports its helpers among
+  the third helper's and asks `fit/limit-files` first; mine rides the loop and imports `fit/limit-loop` first.
+
+WHAT IS LOOSE, COUNTED (MEASURED by a scratch read of the 84 files, STATED until a test holds a count; the
+test holds only "more than none" a file): 19,884 loose pieces: 9,324 ellipses, 9,180 pictures, 1,140 lines by
+points, 240 rects. The 2,646 kept pieces all carry a `pin`.
+
+MEASURED (all niced, nothing else running on the machine beside each):
+- WHOLE RUN 1, `npm test` on `10918445`, ALONE, 4:31:30 to 5:25:42 AM MT (vitest 3,233.92 s): plan-values exit 0,
+  tsc exit 0, vitest 1,232 files: 1,230 passed, 2 failed; 20,429 tests: 20,324 passed, 3 failed, 6 expected
+  fail, 79 skipped, 17 todo. THE THREE: (a) `tests/ui/limits3.test.ts` "is taken by the first import of every
+  test file of G3": MINE, my new test's import of the third helper's lister; cured by `19c3e549`. (b), (c)
+  `tests/sim/weapons/made_7e_grid.test.ts`, the Camp Looter's Freeze by frost_horn (step 28) and by
+  frostfire_maelstrom (step 170): THE JOIN'S, known and traced by the lead (mail of 4:49 AM MT: cured in the
+  new cut of T46); my rev moves no file of src/sim, src/data or tests/sim. Free disk at its start 2.8 GB.
+- NO SECOND WHOLE RUN was made on `19c3e549` or on this sha (said plainly). After `19c3e549`, alone:
+  `tests/ui/binders/land-rule-field.test.ts`, `tests/ui/limits3.test.ts`, `tests/ui/limits.test.ts`,
+  `tests/ui/binders/land_rules.test.ts`: 4 files, 15 tests passed, 0 failed, 0 skipped; `tsc --noEmit` exit 0;
+  `plan-values --check` exit 0; `npm run build` exit 0.
+- Before the merge, on `701f023a`: the new file, `tests/ui/binders/land_rules.test.ts` and G's
+  `tests/app/land-rule-ride.test.ts` (no expect of either moved): 3 files, 11 passed.
+- BUILD-27: `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints
+  nothing. `git diff --name-only 7e959ab6 HEAD`: land_rules.ts, the new test, this file. No layout, CARRY.json,
+  MANIFEST.json, register or pack is moved, so the sheets' painter is owed nothing.
+
+THE STILLS (the built page of `701f023a`, which holds main 739c642a; `window.game.draw({ alpha: 1 })` two ticks
+after the meeting, the same ticks as the before set of the O1280 sheet): 16 after stills (LA4.1, LA5.1, LA7.1,
+LA8.1, four windows). Four sheets, before beside after at 100 percent, made by a script that PROVES each pair
+differs before laying it (36,909 to 94,018 px differ a pair): sent with the mail, not committed, each under
+3 MB: "Dusk Knight - land rule notice of land <4|5|7|8> over a live ride, before and after K4, four windows at
+100 percent, on main 739c642a.jpg". LOOKED AT by me (land 4): the fixed shadows, the red bar under the rider
+and the ground marks are gone; the field, the bodies and the numbers are the world's own in both.
+
+NOT DONE: lands 2, 3 and 6 are not drawn over a live ride (the test's page case rides the first ruled land in
+each window; its second case holds all seven lands' files by the binder). K5 (the results' mutation row), then
+K2, K1, K3 on a merge of the third helper's 6ac870c6, as ordered.
+
+NOTE, not a fault I can judge: with the stand-in gone no mount health bar is drawn under the rider while the
+notice is up; that is what the plain HUD does over a ride too (its files hold the bar in the field's group,
+which the composer leaves out over a run: STATED by my read of the files). Whether the world owes one is the
+field's question.
+
 ### O1280: the sheet of the turned pieces of the carried layouts (Dec 5, 2026, 4:19 AM MT)
 
 ASKED by the lead's mail of 3:53 AM MT, point (2), on Decision 270 (a): find every turned piece of the carried
