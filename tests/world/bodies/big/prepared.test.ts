@@ -39,7 +39,7 @@ interface Made {
   passedIn: string[]; prompt: string; w: number; h: number; bytes: number; sha256: string; kept: boolean; why: string;
 }
 /** A later take of a piece: the first take's prompt with a last paragraph that says what the take before got wrong. */
-interface Again { file: string; piece: string; take: number; adds: string }
+interface Again { file: string; piece: string; take: number; adds: string; reworded?: string }
 /** What build.py cut of the kept takes. */
 interface Built { keys: number; keyNames: string[]; sheets: string[]; clips: Record<string, number>; reference: { file: string; measure: string; px: number }; anchor: string }
 interface Plan {
@@ -207,7 +207,13 @@ describe('the giants prepared up to the take', () => {
         expect(first, `${folder} ${a.file}: a planned piece`).toBeDefined();
         expect(a.file, folder).toBe(`t${a.take}_${first!.file.replace(/^t1_/, '')}`);
         expect(a.take, folder).toBeGreaterThan(1);
-        expect(prompts[a.file]!.startsWith(prompts[first!.file]!), `${folder} ${a.file}: the first take's words`).toBe(true);
+        // a look alone may be asked again in other words than its first take's, and then it names the ruling that
+        // changed them; a sheet never is
+        if (a.reworded !== undefined) {
+          expect(a.piece, `${folder} ${a.file}: only a look is asked in new words`).toBe('look');
+          expect(a.reworded.length, `${folder} ${a.file}: the ruling named`).toBeGreaterThan(20);
+          expect(prompts[a.file]!.startsWith(prompts[first!.file]!), `${folder} ${a.file}: new words in truth`).toBe(false);
+        } else expect(prompts[a.file]!.startsWith(prompts[first!.file]!), `${folder} ${a.file}: the first take's words`).toBe(true);
         expect(prompts[a.file]!.endsWith(a.adds), `${folder} ${a.file}: and its own last paragraph`).toBe(true);
         expect(a.adds.length, `${folder} ${a.file}`).toBeGreaterThan(20);
       }

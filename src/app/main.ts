@@ -39,7 +39,7 @@ async function startGame(canvas: HTMLCanvasElement, address: Address, ask: GameA
     saves = createSaves({ door: store !== null ? webDoor(store, `${config.slug}.`) : refused, ...(tabs === null ? {} : { tabs }) });
     await saves.open();
   }
-  const game = createAppGame({ canvas, drive: ask.drive, ...(address.window !== null ? { window: address.window } : {}) }, saves);
+  const game = createAppGame({ canvas, drive: ask.drive, ...(address.window !== null ? { window: address.window } : {}) }, saves, { standIns: ask.standIns === true });
   const page = window as unknown as { game: AppGame; showcase: unknown };
   page.game = game;
   let drawn = 0;

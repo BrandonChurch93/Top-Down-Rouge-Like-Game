@@ -6,6 +6,8 @@ Run: python3 assets-src/body-la1-battering-rammer/derive.py
   edge/<key>.png   the dark edge and the ivory companion just inward of it (LR323; game-plan/BALANCE-feel.md,
                    Mounted rider edge and contact shadow, and Enemy body edge and contact shadow), as one clear
                    frame of the key's own canvas, so the code lays it over the key with the same anchor.
+                   The pale line is laid at the data's strength (src/data/settings.json, edge_ivory_strength,
+                   0 to 1): its share of a pixel is multiplied by it; the dark edge does not move.
   flash/<key>.png  the key's own shape in white (its alpha, nothing else), for the hit flash.
 
 No number is typed here: the widths, the colours and the contour's alpha are read from
@@ -44,6 +46,16 @@ def value(name):
 def rgb(name):
     h = value(name).lstrip('#')
     return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def strength():
+    """The standing pale line's strength, 0 to 1 (the lead's ruling of Dec 4, 2026, 2:47 PM MT): the data's setting
+    edge_ivory_strength, read by name. The pale band's share of a pixel is multiplied by it and nothing else moves:
+    at 1 a frame is the frame as it was, at 0 no pale pixel is laid and the painting shows up to the dark edge."""
+    held = json.load(open(os.path.join(ROOT, 'src/data/settings.json'))).get('edge_ivory_strength')
+    if held is None:
+        raise SystemExit('src/data/settings.json holds no edge_ivory_strength: the pale line cannot be laid')
+    return held['value']
 
 
 def band(s, lo, hi):
@@ -93,6 +105,7 @@ def main():
     if outside > value('edge_dark_outside_max_L') * PX_PER_L + 1e-9:
         raise SystemExit('the dark edge would stand further outside than the plan allows')
     ivory = value('edge_ivory_L') * PX_PER_L
+    pale_share = strength()
     level = value('edge_contour_alpha_pct') / 100 * 255
     clearance = value('edge_dark_L') * PX_PER_L
     open_px = 0
@@ -112,7 +125,7 @@ def main():
         whole = m | pins
         # the signed distance to the contour in pixels: above 0 inside the paint
         s = np.where(whole, ndimage.distance_transform_edt(whole) - 0.5, -(ndimage.distance_transform_edt(~whole) - 0.5))
-        cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory)
+        cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory) * pale_share
         open_px += int((gaps & (cd > 0)).sum())
         # a narrow gap stays open, and a pinhole is never filled by a strip that reaches it from another contour
         cd = np.where(gaps | pins, 0, cd)
@@ -132,7 +145,7 @@ def main():
         fl[fl[..., 3] == 0] = 0
         Image.fromarray(fl, 'RGBA').save(os.path.join(HERE, 'flash', name + '.png'), optimize=True)
     trail(names)
-    print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L; narrow gaps left open: {open_px} px of the outer strip, clearance {clearance:.2f} px; pinholes with no pair round them: {pin_count})')
+    print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L, the pale line at strength {pale_share}; narrow gaps left open: {open_px} px of the outer strip, clearance {clearance:.2f} px; pinholes with no pair round them: {pin_count})')
 
 
 def trail(names):
