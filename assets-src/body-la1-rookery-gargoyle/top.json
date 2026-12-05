@@ -1,0 +1,8 @@
+{
+ "part": "body-la1-rookery-gargoyle",
+ "topL": 1.4599,
+ "at": "body-la1-rookery-gargoyle/edge-move-1 move tick 4.75",
+ "posesL": 1.4599,
+ "framesL": 0.7091,
+ "made": "BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts, from public/assets/la1/pack.json (npm run art) and the painter's poses; never typed by hand"
+}
