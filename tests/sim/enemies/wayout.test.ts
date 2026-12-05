@@ -19,7 +19,7 @@ import { routeProbeStepS } from '../../../src/sim/enemies/plan';
 import { num } from '../../../src/sim/enemies/reads';
 import { hazardsOf, makeBed } from './driver';
 import type { Bed } from './driver';
-import { makeHandBed } from './handbed';
+import { makeHandBed, spendBurst } from './handbed';
 import type { HandBed } from './handbed';
 
 interface Ask { tick: number; laid: Laid[]; stage: unknown; hazards: number }
@@ -391,7 +391,13 @@ const wraith = body('LA4', 'Sand Wraith', () => ORIGIN, () => ({ x: num('Shell S
 const weaver = body('LA7', 'Ring-Weaver', () => ORIGIN, (h) => ({ x: mid(h), y: 0 }));
 const gargoyle = body('LA1', 'Rookery Gargoyle', () => ORIGIN, (h) => ({ x: mid(h), y: 0 }));
 const creeper = body('LA2', 'Root Creeper', () => ORIGIN, (h) => ({ x: (num(h, 'digFrom_L') + num(h, 'digTo_L')) / 2, y: 0 }));
-const looter = body('LA1', 'Camp Looter', () => ORIGIN, (h) => ({ x: 0 - num(h, 'range_L') / 2, y: 0 }));
+const runner = body('LA1', 'Camp Looter', () => ORIGIN, (h) => ({ x: 0 - num(h, 'range_L') / 2, y: 0 }));
+/** The Plunderer for its kick: its burst spent, since a body in a Sprint burst kicks at no one (l.492). */
+const looter = (form: EnemyForm) => (bed: HandBed, heading: string): Enemy => {
+  const e = runner(form)(bed, heading);
+  spendBurst(bed, e);
+  return e;
+};
 
 const SCENES: readonly Scene[] = [
   { heading: 'Single Bolt, Skirmisher', form: 'regular', lay: shooter('regular'), asks: 1, shape: 'within' },

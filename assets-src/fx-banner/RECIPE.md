@@ -1,0 +1,52 @@
+# Recipe: the War Banner's aura, pennant and refresh pulse (`fx-banner`)
+
+Kept by effects_painter (Q7). The row O36 of the mapper's list, ordered by the lead on Dec 4, 2026, 9:11 PM MT: "FIRST A SHEET, NOTHING BUILT INTO THE GAME".
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## What is here
+
+- NO TAKE and NO PIECE: nothing of this part was made by a picture model, nothing of it is in a pack (`part.json` is absent on purpose: `npm run art` takes nothing from this folder).
+- `aura_proof.py`: makes the sheet from stills of the dev page and lays nothing itself. It PROVES that the stills of every row differ each from each and MEASURES on the drawn stills the outline's middle against the stand-in bearer's drawn place, its radius against the card's reach (`range_L` of `src/data/views.json`, by name), how far a raised end climbs past the footprint, what of it shows under the danger mark, its light against the floor, and the pennant's and the pulse's painted size. It stops where a claim does not hold.
+- `aura_words.json`: the sheet's words (what was asked and how it is drawn; my own list of faults and my pick; the seam, as questions).
+- `proof/`: the sheet in five parts and `aura-measured.json` (every row's numbers).
+- The painters of the sheet: `src/world/effects/dev/banner.ts` (PICKS B1 to B9, each with the plan's line), a file of the dev page alone: `src/world/effects/index.ts` does not name it and the game loads none of it. The doors of the dev page: `bannerHere`, `bannerShown`, `pennantsHere`, `pennantsShown` and the scan `ralliesSeen` of `src/world/effects/dev/dev.ts`; the stills: `--banner` and `--rallies` of `src/world/effects/dev/still.mjs`.
+
+## How the sheet is made again
+
+```
+S=rally:circle:mine:warm,march:octagon:mine:warm,rally:circle:built:warm,rally:circle:aura:warm,rally:circle:mine:plain,rally:circle:mine:gold
+node src/world/effects/dev/still.mjs --windows wide --replay judged/la1-1-none-seed-20261202-wide.json --out out/work/ban_a_wide --banner 12600,17850 --sets $S --shares 0.1,0.2,0.33,0.8 --at 2.0,-0.3 --mark sector,0.5,0,0.6 --pulse 2,5,9
+node src/world/effects/dev/still.mjs --windows phoneUpright --replay judged/la1-1-none-seed-20261202-phone-upright.json --out out/work/ban_a_phoneUpright --banner 7200,13200 --sets $S --shares 0.1,0.2,0.33,0.8 --at 1.6,-1.2 --mark sector,0.5,0,0.6 --pulse 2,5,9
+python3 assets-src/fx-banner/aura_proof.py out/work "<the tree, in words>"
+```
+
+The ticks are the darkest and the palest window of each stored ride with enemies in view (`--floor 300,<the ride's end>,150` of the same tool: the median light of the window every 150 ticks). The stills were made on agent/world-effects at 76a50ba314fb6dce77dfb1c31c81ce0b80c69a38.
+
+## What is not here (as of the first sheet)
+
+At the first sheet nothing was built. Since then: see "The outline by the game's painter" below.
+
+
+## The outline by the game's painter (the lead's rulings of Dec 4, 2026, 9:58 PM MT; written 10:29 PM MT, Dec 4, 2026)
+
+- The painter: `src/world/effects/banner.ts` (`rallyAura`, `RALLY_LOOK`, `RALLY_OCTAGON`, `AURA`, `BONE`, `unfolded`), named by `installEffects` of `src/world/effects/index.ts` for the kind `warning` and the look `rally`. Shapes of the scene alone: no picture, no frame, no `part.json`. Until the scene's R129 lists the Banner's hazard under that look the line answers nothing and the game's picture is as before.
+- The tests: `tests/world/effects/banner.test.ts` (written first and committed red at 68d65f06d).
+- The dev page's doors (`src/world/effects/dev/dev.ts`): `startRun(row, seed, fieldAspect, {land, level})` starts another level than the first ride's with the contract's test switch `keptAlive`; `ralliesAs('game' | 'built' | 'none', skin)` hands the ride's own Banner outlines to the game's painter as R129's seam will, leaves them to the marks' painter, or paints none; `ralliesNow()` says the outlines standing; `bannerHere(..., 'game')` lays the stand-in for the game's painter. The stills: `--level 1.4`, `--ridden <ticks>` of `still.mjs`.
+- The sheet: `circle_proof.py` (it stops where a claim fails), its words in `circle_words.json`, its numbers in `proof/circle-measured.json`, seven parts under `proof/`.
+
+```
+node src/world/effects/dev/still.mjs --windows wide --level 1.4 --out out/work/lvl_scan_wide --rallies 45000          # which ticks hold a real outline
+node src/world/effects/dev/still.mjs --windows phoneUpright --level 1.4 --out out/work/lvl_scan_phoneUpright --rallies 12000
+node src/world/effects/dev/still.mjs --windows wide --level 1.4 --out out/work/lvl_real_wide --ridden $(seq -s, 3811 3833),3836,3840,3846,3852,3853
+node src/world/effects/dev/still.mjs --windows phoneUpright --level 1.4 --out out/work/lvl_real_phoneUpright --ridden $(seq -s, 3687 3709),3712,3716,3722,3728,3729
+S=rally:circle:game:warm,march:octagon:game:warm,rally:circle:built:warm
+node src/world/effects/dev/still.mjs --windows wide --replay judged/la1-1-none-seed-20261202-wide.json --out out/work/ban_g_wide --banner 12600,17850 --sets $S --shares 0.1,0.2,0.33,0.5,0.8 --at 2.0,-0.3 --mark sector,0.5,0,0.6
+node src/world/effects/dev/still.mjs --windows phoneUpright --replay judged/la1-1-none-seed-20261202-phone-upright.json --out out/work/ban_g_phoneUpright --banner 7200,13200 --sets $S --shares 0.1,0.2,0.33,0.5,0.8 --at 1.6,-1.2 --mark sector,0.5,0,0.6
+# ban_h_<window>: the same two lines without --mark
+python3 assets-src/fx-banner/circle_proof.py out/work "<the tree, in words>"
+```
+
+The stills were made on agent/world-effects at 4489b40c0 with the dev page's doors of the commit that holds this text. T44's join makes every stored ride anew (the pipeline's DV46), so the ticks of the stored ride of LA1.1 named here will not hold after it; the level-4 run is the page's own and holds while the rules and the data hold.
+
+MADE AGAIN on Dec 5, 2026, 12:22 AM MT on agent/world-effects 0e1ddb8d6 (main f66c178e, T44 landed, by a merge; `npm run art` first): the seven parts whose names end "on main f66c178e" replace the seven of 4489b40c0. The same commands; the ticks named above held (the real outlines begin at the same ticks; the stored rides of LA1.1, made anew by T44, play to those ticks). `circle_proof.py` changed in one thing: a moment at which nothing of the outline shows beside or under the mark gives a still equal to the mark's alone; the script now proves that case on the stills and says it in the cell (NEAR, 30 px) where it stopped before.

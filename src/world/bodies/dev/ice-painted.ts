@@ -70,6 +70,18 @@ export const HELD_ICE = {
    */
   glass: { seeBehind: 0.5, seePane: 0.36, seeBefore: 0.56, wide: 1 },
 } as const;
+/**
+ * TAKE 3 (the lead's yes of Dec 4, 2026, 4:12 PM MT: "one take of the clusters ... three separate upright clusters
+ * of pale ice, taller than broad, open at the middle, foot broad ... the kept take beside the two pieces of today
+ * on a sheet before anything is cut"): assets-src/body-ice/original/t3_ice.png, three clusters and nothing else.
+ * NOTHING IS CUT: the page reads the take as it came and lets its three pieces stand for the three clusters of the
+ * game's own lay (dev.ts, IceLever.take), by their own shapes; the game's lay itself (../ice.ts, GLASS) is untouched.
+ */
+export const TAKE3 = {
+  take: '/assets-src/body-ice/original/t3_ice.png',
+  /** Its pieces from the left: three upright clusters to stand behind a body. */
+  pieces: 3,
+} as const;
 /** The two lays of the second take: as first laid (`held`), and the quieter one (`glass`). */
 export type HeldLay = 'held' | 'glass';
 
@@ -77,14 +89,15 @@ export type HeldLay = 'held' | 'glass';
 type Piece = { name: string; texture: Texture; w: number; h: number };
 const PIECES: Piece[] = [];
 const HELD: Piece[] = [];
+const CLUSTERS: Piece[] = [];
 export const pieceName = (n: number, take = 1): string => (take === 1 ? `ice-take/${n}` : `ice-take${take}/${n}`);
 export function pieceTexture(name: string): Texture | null {
-  return PIECES.find((p) => p.name === name)?.texture ?? HELD.find((p) => p.name === name)?.texture ?? null;
+  return PIECES.find((p) => p.name === name)?.texture ?? HELD.find((p) => p.name === name)?.texture ?? CLUSTERS.find((p) => p.name === name)?.texture ?? null;
 }
 
 /** Reads the take and parts it by its empty columns, each piece closed to its own rows. Says each piece's box on the take. */
-export async function loadPaintedIce(take: 1 | 2 = 1): Promise<{ take: string; width: number; height: number; boxes: number[][] }> {
-  const of = take === 1 ? PAINTED_ICE : HELD_ICE, into = take === 1 ? PIECES : HELD;
+export async function loadPaintedIce(take: 1 | 2 | 3 = 1): Promise<{ take: string; width: number; height: number; boxes: number[][] }> {
+  const of = take === 1 ? PAINTED_ICE : take === 2 ? HELD_ICE : TAKE3, into = take === 1 ? PIECES : take === 2 ? HELD : CLUSTERS;
   const img = new Image();
   img.src = of.take;
   await img.decode();
@@ -113,6 +126,14 @@ export async function loadPaintedIce(take: 1 | 2 = 1): Promise<{ take: string; w
     boxes.push([x0, y0, x1 - x0, y1 - y0]);
   });
   return { take: of.take, width: c.width, height: c.height, boxes };
+}
+
+/** The third take's piece of that place from the left, as read (loadPaintedIce(3)): its name for the page's sink and its size on the take, in px. */
+export function takeCluster(n: number): { name: string; w: number; h: number } {
+  if (CLUSTERS.length !== TAKE3.pieces) throw new Error('the third take of the painted ice is not read yet (loadPaintedIce(3))');
+  const p = CLUSTERS[n];
+  if (p === undefined) throw new Error(`the third take holds ${TAKE3.pieces} clusters, the ${n + 1}th was asked`);
+  return { name: p.name, w: p.w, h: p.h };
 }
 
 /**

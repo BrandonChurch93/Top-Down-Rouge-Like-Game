@@ -617,6 +617,40 @@ describe('Holy', () => {
     expect(flash[1]!.amount).toBeCloseTo(hp! * pw.P);
   });
 
+  // frame.ts, showStatuses, PICK (BALANCE-build.md l.89, "Flag of this hit, not a debuff"): `smite` is shown
+  // on the tick a hit on the body took the Smite bonus, and on that tick only. The flash's hit takes it as a
+  // weapon's does, so the body shows it as under a weapon's.
+  it('stage 3: a big body the flash strikes with Smite shows `smite` on the tick of that strike, as on every tick a hit on it took Smite and on no other; a plain body the flash strikes shows none', () => {
+    const [period] = tuple('mutation_holy_radiant_glory');
+    const fx = line('holy', 3);
+    const far = fx.state.view.h / 2 - settingNumber('aim_view_margin_L');
+    const elite = still(fx, 0, far, 'elite');
+    const plain = still(fx, 0, -far);
+    const flashed: number[] = [];
+    const byAWeapon: number[] = [];
+    const shown: number[] = [];
+    const plainFlashed: number[] = [];
+    const plainShown: number[] = [];
+    const span = fx.ctx.ticks(period!) + 1;
+    for (let i = 0; i < span; i++) {
+      const before = fx.hits.length;
+      const tick = fx.state.clock.tick;
+      run(fx, 1);
+      const now = fx.hits.slice(before);
+      if (now.some((h) => h.enemyId === elite.id && h.smite === true && h.weapon === mutationId('holy'))) flashed.push(tick);
+      if (now.some((h) => h.enemyId === elite.id && h.smite === true && h.weapon !== mutationId('holy'))) byAWeapon.push(tick);
+      if (now.some((h) => h.enemyId === plain.id && h.weapon === mutationId('holy'))) plainFlashed.push(tick);
+      if (elite.shown?.includes('smite')) shown.push(tick);
+      if (plain.shown?.includes('smite')) plainShown.push(tick);
+    }
+    expect(flashed.length).toBeGreaterThan(0);
+    expect(plainFlashed.length).toBeGreaterThan(0);
+    // The teeth: on the tick of the flash no weapon's hit took Smite on the body, so what is shown there is the flash's.
+    expect(flashed.filter((tick) => byAWeapon.includes(tick))).toEqual([]);
+    expect(shown).toEqual([...new Set([...flashed, ...byAWeapon])].sort((a, b) => a - b));
+    expect(plainShown).toEqual([]);
+  });
+
   // The lead's ruling of Dec 4, 2026, 4:28 PM MT: no Smite on a part that is a thing, "FOR EVERY SUCH PART
   // (the staff an elite plants, the Warchief's standard, the slab of land 6, the clapper of land 3)". A part
   // takes Smite only as a body of the fight's one bar (frame.ts, `smites`), where it is its boss.

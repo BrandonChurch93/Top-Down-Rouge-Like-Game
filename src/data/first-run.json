@@ -273,6 +273,7 @@
       "boss_slot_mult",
       "burrower_soil_travel_s",
       "contact_damage_interval_s",
+      "crow_sweep_pose_rate_per_s",
       "despawn_far_delay_s",
       "despawn_far_margin_L",
       "elite_version_hp_by_class",
@@ -302,6 +303,7 @@
       "safety_after_hit_s",
       "spawn_ring_margin_L",
       "splitter_children",
+      "steel_blood_fade_s",
       "strong_boss_mult",
       "summoner_live_adds",
       "summoner_raise_count",
@@ -5409,7 +5411,9 @@
                 }
               ],
               "raw": "1.40 L wide, straight from entry edge to the opposite camera boundary sampled at lock. `crow_sweep_travel_rate` is 8.00 L per 1.15 s regardless of viewport; crossing time is the locked distance divided by that speed. Front band depth 0.45 L; it slides inside the printed lane and deals Graze. S1 wingbeats burst out; S2 flat wing silhouette stretched along travel; S3 upsweep; loop S1 to S3 across the crossing at `crow_sweep_pose_rate_per_s` 11 painted frames/s.",
-              "settings": []
+              "settings": [
+                "crow_sweep_pose_rate_per_s"
+              ]
             },
             "Tell": {
               "measures": [],

@@ -225,7 +225,7 @@ describe('the kit at the three times, and the single pictures asked for', () => 
       expect(log.length).toBe(inRide);
     });
 
-    it('a picture asked for in a ride that is not of its list is loaded all the same (a screen is not left bare), and kept until the next ride is told', async () => {
+    it('a picture asked for in a ride that is not of its list is loaded all the same (a screen is not left bare), and kept until the ride is left', async () => {
       const log: string[] = [];
       const kit = paint.kitOf(MADE_UP, ioOf(log));
       await kit.ready;
@@ -236,18 +236,21 @@ describe('the kit at the three times, and the single pictures asked for', () => 
       expect(since(log, from, 'load')).toEqual([ONE]);
       expect(kit.texture(ONE)).toBeDefined();
 
-      // Over the ride and in the menus what was asked for stays, and what a screen asks there is loaded.
+      // Over the ride what was asked for stays; the ride left, it goes with the ride's list (tests/ui/paint-left.test.ts), and what a screen of the menus asks is loaded.
       from = log.length;
       await kit.hold!(OVER);
+      expect(since(log, from, 'unload').filter((address) => [ONE, TWO, THREE].includes(address))).toEqual([]);
+      for (const address of [ONE, TWO]) expect(kit.texture(address), address).toBeDefined();
       await kit.hold!(MENUS);
       kit.ask!(THREE);
       await kit.asked!();
-      expect(since(log, from, 'unload').filter((address) => [ONE, TWO, THREE].includes(address))).toEqual([]);
-      for (const address of [ONE, TWO, THREE]) expect(kit.texture(address), address).toBeDefined();
+      expect(since(log, from, 'unload').filter((address) => [ONE, TWO, THREE].includes(address))).toEqual([ONE, TWO].sort());
+      expect(kit.texture(THREE)).toBeDefined();
 
       from = log.length;
       await kit.hold!(RUN, [TWO]);
-      expect(since(log, from, 'unload').filter((address) => [ONE, TWO, THREE].includes(address))).toEqual([ONE, THREE].sort());
+      expect(since(log, from, 'unload').filter((address) => [ONE, TWO, THREE].includes(address))).toEqual([THREE]);
+      expect(since(log, from, 'load')).toEqual([TWO]);
       expect(kit.texture(TWO)).toBeDefined();
     });
 
