@@ -1,0 +1,8 @@
+{
+ "part": "body-la1-siege-sapper",
+ "topL": 0.7851,
+ "at": "body-la1-siege-sapper/arrival-1 arrival tick 0",
+ "posesL": 0.7851,
+ "framesL": 0.7319,
+ "made": "BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts, from public/assets/la1/pack.json (npm run art) and the painter's poses; never typed by hand"
+}

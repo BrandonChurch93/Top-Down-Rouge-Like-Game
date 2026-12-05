@@ -457,6 +457,9 @@ export function withdrawCues(form: LayoutElement, state: State, lay: WindowLayou
  */
 export const inDrawOrder = (danger: readonly LayoutElement[], gold: readonly LayoutElement[]): LayoutElement[] => [...gold, ...danger];
 
+/** The pins of a piece that stands at the window's foot (src/ui/window-rule.ts `PINS`). */
+export const FOOT_PINS: readonly Pin[] = ['span_bottom', 'bottom', 'bottom_left', 'bottom_right'];
+
 /**
  * A marker stands on no part of the HUD: one whose box would lie over a piece pinned to the window's top (the
  * build's slots, the boss's block, the row) goes under that piece instead, by the inset the plan keeps under
@@ -464,6 +467,14 @@ export const inDrawOrder = (danger: readonly LayoutElement[], gold: readonly Lay
  * marker stands on no HUD part and goes under the part instead (beside the boss's block on the three wide
  * shapes, under it on the upright phone)"; game-plan/SCREENS-run.md l.277 and l.1296 keep the chest's arrow
  * under the boss's bar and clear of Pause. `hud` is the screen's own elements as they are shown.
+ * AT THE FOOT TOO (the lead's ruling of Dec 5, 2026, 10:43 AM MT, on the first boss's lesson, which its files pin
+ * to the foot on the sideways phone, the iPad and the computer: research/round7/compose/look/teach_captions/
+ * RULES.md l.59 to l.68, P2C-101 (a)): "a marker whose box would lie over a part pinned to the window's foot goes
+ * OVER that part, to the field's side, by the same inset the plan keeps under the top strip"; the part does not
+ * move (its place is composed).
+ * PICK (game-plan/BALANCE-feel.md l.405 names an inset under the top strip and from the left, right and bottom
+ * edges, and none over a part of the foot): the inset over a foot part is `edge_marker_inset_below_top_hud_L`,
+ * read by name, as the lead ruled it.
  */
 export function clearOfHud(markers: LayoutElement[], hud: readonly LayoutElement[], lay: WindowLayout, view: State['view']): LayoutElement[] {
   type Box = [number, number, number, number];
@@ -471,7 +482,9 @@ export function clearOfHud(markers: LayoutElement[], hud: readonly LayoutElement
     const [x, y, width, height] = (el.box ?? [0, 0, 0, 0]) as Box;
     return pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
   };
-  const parts = hud.filter((el) => el.hidden !== true && el.box !== undefined && el.pin !== undefined && TOP_PINS.includes(el.pin as Pin)).map(rectOf);
+  const shown = (pins: readonly Pin[]): ReturnType<typeof rectOf>[] => hud.filter((el) => el.hidden !== true && el.box !== undefined && el.pin !== undefined && pins.includes(el.pin as Pin)).map(rectOf);
+  const parts = shown(TOP_PINS);
+  const feet = shown(FOOT_PINS);
   // The inset under a part, in the window: the plan's L on the ground as the view shows it.
   const under = (proseNumber('edge_marker_inset_below_top_hud_L') / view.h) * lay.heightPx;
   return markers.map((marker) => {
@@ -482,6 +495,14 @@ export function clearOfHud(markers: LayoutElement[], hud: readonly LayoutElement
       const over = parts.filter((p) => rect.x < p.x + p.width && p.x < rect.x + rect.width && rect.y < p.y + p.height && p.y < rect.y + rect.height);
       if (over.length === 0) break;
       const top = Math.max(...over.map((p) => p.y + p.height)) + under;
+      moved += top - rect.y;
+      rect = { ...rect, y: top };
+    }
+    // Each pass goes over every part of the foot the box lies over; the same ending.
+    for (let pass = 0; pass <= feet.length; pass++) {
+      const over = feet.filter((p) => rect.x < p.x + p.width && p.x < rect.x + rect.width && rect.y < p.y + p.height && p.y < rect.y + rect.height);
+      if (over.length === 0) break;
+      const top = Math.min(...over.map((p) => p.y)) - under - rect.height;
       moved += top - rect.y;
       rect = { ...rect, y: top };
     }

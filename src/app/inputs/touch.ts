@@ -26,12 +26,25 @@ export class TouchStick {
   }
   move(x: number, y: number): void { this.at = { x, y }; }
   end(): void { this.pointer = null; this.origin = null; }
+  /** The lean of a finger this far from the stick's middle: shares of a full lean, times the sensitivity. */
+  private lean(dx: number, dy: number): { x: number; y: number; len: number } {
+    const x = (dx / this.reachPx) * settingNumber('touch_stick_sensitivity');
+    const y = (dy / this.reachPx) * settingNumber('touch_stick_sensitivity');
+    return { x, y, len: Math.sqrt(x * x + y * y) };
+  }
+  /**
+   * A finger this far from where it landed is inside the stick's dead zone: the stick steers nothing there, and
+   * a finger on a control of a list has not left its tap (src/app/inputs/tap.ts). One reading for both.
+   */
+  rests(dx: number, dy: number): boolean {
+    return this.lean(dx, dy).len < settingNumber('touch_stick_deadzone');
+  }
   steer(): { x: number; y: number } {
     if (this.origin === null) return { x: 0, y: 0 };
-    let x = ((this.at.x - this.origin.x) / this.reachPx) * settingNumber('touch_stick_sensitivity');
-    let y = ((this.at.y - this.origin.y) / this.reachPx) * settingNumber('touch_stick_sensitivity');
-    const len = Math.sqrt(x * x + y * y);
-    if (len < settingNumber('touch_stick_deadzone')) return { x: 0, y: 0 };
+    if (this.rests(this.at.x - this.origin.x, this.at.y - this.origin.y)) return { x: 0, y: 0 };
+    const lean = this.lean(this.at.x - this.origin.x, this.at.y - this.origin.y);
+    const len = lean.len;
+    let { x, y } = lean;
     if (len > 1) { x /= len; y /= len; }
     return { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) };
   }

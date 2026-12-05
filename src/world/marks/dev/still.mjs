@@ -1,6 +1,6 @@
 // The proof stills and clips of the marks (Q6), from the game's own page with the painters registered.
 //   node src/world/marks/dev/still.mjs --replay <file> --steps 5850,7400 [--window wide|ipad|phoneUpright|phoneSideways|all]
-//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look | --crimson-edge | --swept | --word <w> | --hole <look>] [--interface off] [--out <dir>]
+//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look | --crimson-edge | --swept | --word <w> | --hole <look> | --line <show>] [--interface off] [--out <dir>]
 // The page is the game's page (index.html), served by the pinned Vite from the source. Since T29 the app
 // itself calls the world's door at boot (kit/REQUESTS.md R8): it names the marks' painters and loads the packs.
 //   --painted      nothing is put there: the game's own page, the marks on the painted floor with the
@@ -17,6 +17,10 @@
 //                  neutral family <w> (spark, aura, spot, bracket), with [--size <L>] its radius, [--box
 //                  <long>x<thick>] [--turn <deg>] a box in its place, [--as solid] the tan, [--t <share>],
 //                  [--shift <dx>x<dy>] the mark that far (L) from its place.
+//   --line <show>  install-line.ts: the game's own page with the game's own pale line (the second item of a
+//                  danger mark, R123) shown the page's way: off (no line), whole (as if nobody made the
+//                  mark), box (the maker's box as the view says it, in the page's green), bare (no line and
+//                  none of the maker's pictures). With --painted beside none: the picture as built is --painted.
 //   --hole <look>  install-hole.ts: the game's own page, every hazard whose look begins with <look> painted as
 //                  the plan's holed mark (R81): [--ring <inner>x<outer>] a ring of those radii (L) about its
 //                  place, [--gap <deg>] half the arc of its gap at [--bearing <deg>], [--strip <from>x<to>] the
@@ -61,16 +65,18 @@ const wordAsk = word === null ? {} : Object.fromEntries(['word', 'size', 'box', 
 const rimLine = typeof a.rim === 'string' ? a.rim : null;
 /** --rim-show nomaker|box|bare: beside --rim (dev/install-rim.ts): the line as if nobody made the mark, the maker's box, the picture bare of the maker. */
 const rimShow = rimLine !== null && typeof a['rim-show'] === 'string' ? a['rim-show'] : null;
+/** --line off|whole|box|bare: the game's own page with the game's own pale line shown the page's way (dev/install-line.ts): for the strip once the scene lists the second item (R123). */
+const lineShow = typeof a.line === 'string' ? a.line : null;
 const hole = typeof a.hole === 'string' ? a.hole : null;
 /** What --hole asks of install-hole.ts, written on the page before that file. */
 const holeAsk = hole === null ? {} : { look: hole, ...Object.fromEntries(['ring', 'gap', 'bearing', 'strip', 'way', 't'].filter((k) => typeof a[k] === 'string').map((k) => [k, String(a[k])])), ...(a.whole !== undefined ? { whole: 'yes' } : {}) };
 const DEV = '/src/world/marks/dev';
 /** The module put before the app's, or none. */
-const put = standIns ? `${DEV}/install-standins.ts` : bare ? `${DEV}/install-bare.ts` : planLook ? `${DEV}/install-plan.ts` : crimson ? `${DEV}/install-crimson.ts` : swept ? `${DEV}/install-swept.ts` : rimLine !== null ? `${DEV}/install-rim.ts` : hole !== null ? `${DEV}/install-hole.ts` : word !== null ? `${DEV}/install-word.ts` : null;
+const put = standIns ? `${DEV}/install-standins.ts` : bare ? `${DEV}/install-bare.ts` : planLook ? `${DEV}/install-plan.ts` : crimson ? `${DEV}/install-crimson.ts` : swept ? `${DEV}/install-swept.ts` : rimLine !== null ? `${DEV}/install-rim.ts` : lineShow !== null ? `${DEV}/install-line.ts` : hole !== null ? `${DEV}/install-hole.ts` : word !== null ? `${DEV}/install-word.ts` : null;
 /** The packs are held back where the ground is to be the stand-in: no word, and --stand-ins. */
-const held = !(painted || bare || planLook || crimson || swept || word !== null || hole !== null || rimLine !== null);
+const held = !(painted || bare || planLook || crimson || swept || word !== null || hole !== null || rimLine !== null || lineShow !== null);
 const PACKS = JSON.parse(readFileSync(at('src/world/sheets/packs.json'), 'utf8')).packs;
-const look = standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : swept ? '-swept' : rimLine !== null ? `-rim-${rimLine}${rimShow === null ? '' : `-${rimShow}`}` : hole !== null ? `-hole-${a.whole !== undefined ? 'whole' : 'cut'}${typeof a.t === 'string' ? `-t-${a.t}` : ''}` : word !== null ? `-${Object.entries(wordAsk).map(([k, v]) => `${k}-${v}`).join('-')}` : painted ? '-painted' : '';
+const look = standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : swept ? '-swept' : rimLine !== null ? `-rim-${rimLine}${rimShow === null ? '' : `-${rimShow}`}` : lineShow !== null ? `-line-${lineShow}` : hole !== null ? `-hole-${a.whole !== undefined ? 'whole' : 'cut'}${typeof a.t === 'string' ? `-t-${a.t}` : ''}` : word !== null ? `-${Object.entries(wordAsk).map(([k, v]) => `${k}-${v}`).join('-')}` : painted ? '-painted' : '';
 
 const rules = await openRules();
 let code = 1;
@@ -103,7 +109,7 @@ try {
       transformIndexHtml: {
         order: 'pre',
         handler: (html) => (put === null ? html : html.replace('<script type="module" src="/src/app/main.ts">',
-          `${word === null ? '' : `<script>window.marksWord = ${JSON.stringify(wordAsk)};</script>\n    `}${hole === null ? '' : `<script>window.marksHole = ${JSON.stringify(holeAsk)};</script>\n    `}${rimLine === null ? '' : `<script>window.marksRim = ${JSON.stringify(rimLine)};${rimShow === null ? '' : ` window.marksRimShow = ${JSON.stringify(rimShow)};`}</script>\n    `}<script type="module" src="${put}"></script>\n    <script type="module" src="/src/app/main.ts">`)),
+          `${word === null ? '' : `<script>window.marksWord = ${JSON.stringify(wordAsk)};</script>\n    `}${hole === null ? '' : `<script>window.marksHole = ${JSON.stringify(holeAsk)};</script>\n    `}${lineShow === null ? '' : `<script>window.marksLine = ${JSON.stringify(lineShow)};</script>\n    `}${rimLine === null ? '' : `<script>window.marksRim = ${JSON.stringify(rimLine)};${rimShow === null ? '' : ` window.marksRimShow = ${JSON.stringify(rimShow)};`}</script>\n    `}<script type="module" src="${put}"></script>\n    <script type="module" src="/src/app/main.ts">`)),
       },
     }],
   });

@@ -3,6 +3,7 @@
 // the address a screen's layout names as `art/cache/<id>.webp` (the binding is the screens' own rev)"). The ids
 // are the data's own; no list of them is typed here.
 import { fusions, relics, weapons } from '../data/index';
+import type { HandCard } from '../sim/contract/index';
 import type { LayoutElement } from './layouts';
 
 /** The folder a layout names an item's picture in (research/round7/compose/SCHEMA.md l.227: "give them as `picture`"). */
@@ -22,14 +23,44 @@ export const ITEM_IDS: ReadonlySet<string> = new Set([
   ...Object.keys(relics.items),
 ]);
 
+/**
+ * The cards that are no item's (src/sim/contract/types.ts, `HandCard.kind`; game-plan/SCREENS-run.md l.1037, LR24:
+ * "slot 3 fills with `Heal` ... slots 2 and 3 fill with `Heal` and `Gold`"), in the order a hand deals them.
+ */
+export const SUPPLY_KINDS = ['heal', 'gold'] as const satisfies readonly HandCard['kind'][];
+/** The head of the name the composed files give such a card's picture (`pickup_heal`, `pickup_gold`: SEEN in src/ui/layouts/level_up). */
+const SUPPLY_HEAD = 'pickup_';
+/**
+ * The name of such a card's picture. PICK (research/round7/compose/art/ART-INDEX.md l.107, l.116: "ids of mine
+ * where the catalogue has none (... `pickup_gold`, `pickup_heal` ...)"; no file of the plan names them): the
+ * composed files' own names are kept, so a file of the site stands for the name a layout gives, as an item's does.
+ */
+export const supplyOf = (kind: (typeof SUPPLY_KINDS)[number]): string => `${SUPPLY_HEAD}${kind}`;
+/** The pictures of the cards that are no item's: single files beside the items', none of them an item's. */
+export const SUPPLY_IDS: ReadonlySet<string> = new Set(SUPPLY_KINDS.map(supplyOf));
+
+/**
+ * The tail of a larger cut of a picture: where a box asks more than the first cut holds, the composing names the
+ * same piece by its cut's side (research/round7/compose/dk/art.py l.39: "f'{pid}.webp') if max_px == 640 else
+ * ... f'{pid}_{max_px}.webp'"). The site keeps one file an item (pipeline/art/PACK.md, "The single pictures"),
+ * so every cut of an item is that item's one file.
+ */
+const CUT = /_\d+$/;
+
 /** The address of an item's picture in the site. */
 export const itemAddress = (id: string): string => `${ITEMS_AT}${id}${KIND}`;
 
-/** The item a layout's picture names, or null where it names no item (a body, a look, a land: not single files). */
+/**
+ * The single picture a layout's picture names (an item's, or that of a card that is no item's: O1456), or null
+ * where it names none (a body, a look, a land: not single files).
+ */
 export function itemOf(picture: string): string | null {
   if (!picture.startsWith(COMPOSED_AT) || !picture.endsWith(KIND)) return null;
-  const id = picture.slice(COMPOSED_AT.length, picture.length - KIND.length);
-  return ITEM_IDS.has(id) ? id : null;
+  const stem = picture.slice(COMPOSED_AT.length, picture.length - KIND.length);
+  const single = (id: string): boolean => ITEM_IDS.has(id) || SUPPLY_IDS.has(id);
+  if (single(stem)) return stem;
+  const id = stem.replace(CUT, '');
+  return id !== stem && single(id) ? id : null;
 }
 
 /** The picture a layout names for an item. */

@@ -1,0 +1,159 @@
+{
+ "note": "Written by tone.py at each make: the figures of tone.json and, key by key, the sha256 of the key as cut and as toned. `measure`: the pooled measure of the paint of all keys as cut and as toned (tone.py, THE MEASURE; the edge frames are not in it). `crimsonKeptPx`: the pixels of paint left as cut (the quarrel with its dark edge); `heldAsCutPx`: paint outside it left as cut because the two figures would have brought it into the danger colour's window; `dangerNewPx`: paint outside the quarrel that stands in that window toned and did not as cut (the script stops on one).",
+ "toward": "EN11-2",
+ "power": 0.7632,
+ "gain": 1.4202,
+ "measure": {
+  "cut": {
+   "pixels": 921845,
+   "luminance": 82.8,
+   "L": 35.4,
+   "chroma": 22.6,
+   "rgb": [
+    97.9,
+    80.0,
+    57.2
+   ]
+  },
+  "toned": {
+   "pixels": 921845,
+   "luminance": 102.7,
+   "L": 44.5,
+   "chroma": 31.6,
+   "rgb": [
+    123.7,
+    99.3,
+    65.0
+   ]
+  }
+ },
+ "crimsonKeptPx": 9228,
+ "heldAsCutPx": 1426,
+ "dangerNewPx": 0,
+ "keys": {
+  "arrival-1": {
+   "cut": "109c127d311b801aadf484138c8b53cc7c6d5d8fa52208e5e88fa772b5c55e12",
+   "toned": "bba1105e0e0ebf66e48417408fa7370f1b3e38b4c2880f0c358974f1b8c40db3"
+  },
+  "arrival-2": {
+   "cut": "5ed8a165de51030a6263664ac95de504513c547676d9dd2e193e22e03dc966b2",
+   "toned": "8f6f46d4c4559477c961b39992d64413c55064161068971f26c377cfc4284282"
+  },
+  "arrival-3": {
+   "cut": "30eca70ad3884c04ecb9cd81b81f24816c1836fa3d9de076b05a6b519f8db0c7",
+   "toned": "b8ab1c355cbefc4f097d8db8b6ac427eb2e2b86073e2af449019a859c704481b"
+  },
+  "arrival-4": {
+   "cut": "dfbd5ccbd11d8636dd7f01cf90d8ec8efde1f076fef18775a2cc5dda0b3787ff",
+   "toned": "5a4139fb2e28cc7f3ff4fca4fb67ea7a3f97acc903f537e30f9af80d305bd00a"
+  },
+  "death-1": {
+   "cut": "db4911bf2145bfe13b3aa2205971bf2186f0a28f97ccdaff70e4016f9821297e",
+   "toned": "ba5c639daa3ea98a3aa822e5dba3a0458326630826b3f09291c6c433c9ef5c02"
+  },
+  "death-2": {
+   "cut": "6206227d0a92285bc68f22a6e69bca7873994cc06dcf369430e881e6d6d92328",
+   "toned": "e4ae981d0c25c035629c9e420d797a0f89753e20f81b2877f5abdb82138be0a4"
+  },
+  "death-3": {
+   "cut": "5cf1ff3613ce1f4740df9f18cea0243cc35fce21656bc9955791a4e34e9ce72f",
+   "toned": "30bfb01e42068f1179492a1596ad1be145fe7d8fdf79b7d0a07d741d2ea4f663"
+  },
+  "death-4": {
+   "cut": "9da09325c8d4ce4bc00c9b528a5f7d69c0228084d96241e058a2a103a201c71d",
+   "toned": "448dbee464ba74997483943f133a16c8548578a76d4be1a4f5671c599a8a079e"
+  },
+  "hit-1": {
+   "cut": "1efa1f4c2043b0da3f45545b9bfd7a5d30040d0ca49a3801cb63c165e543ea22",
+   "toned": "edd657a2cf666c84983ccf42e1f61b3e58e247176509383845e1be6db6b4ceca"
+  },
+  "hit-2": {
+   "cut": "e5b98e36417f8c8457b490950f7b2df9284f38cadc446fd1418653c6c46e7a50",
+   "toned": "b77fa229a1e567cc65560998cbbabc12e7e116a5bc8913657f5314655f374d49"
+  },
+  "hit-3": {
+   "cut": "9d2694af98e0af82767918806b00149f0022b962ae459772ca289aafade40a92",
+   "toned": "0826c1d0d614f249df45b3ab7a4b824e69ae1170f1326ac21e7c8af9b49a40f3"
+  },
+  "idle-1": {
+   "cut": "c8ed3ba83acdfed9975a4d382169446523a42ee8bc94b4665cc63f86f80bdf4f",
+   "toned": "08fb63b7d0fb27bd8561534c2cc55ee4680f7209f885344332ea29beae0e9d26"
+  },
+  "idle-2": {
+   "cut": "7a9be6ea7b8b3aea76834ce85c7fb156bddc7540afccfef92e2abad685f47042",
+   "toned": "1a7230f8abbdb8be7836cbf20f32f210e0305bccb844d7ce209495ebc62b3c6e"
+  },
+  "idle-3": {
+   "cut": "99a7c2c0fc07e68d19d541e0134f22f55319447e46dc58571edde2fac0f6b50e",
+   "toned": "5f0465b69d75e3e5b76eaba962091104ece9499807cbd44e080f8afce5284661"
+  },
+  "move-1": {
+   "cut": "1f2f4e779e70e9d6d33793b0946534c4b771699091f18748d4bd4cc546507f8c",
+   "toned": "814e2a07b6c485e52945cd57ca3d06288bdc908a583d466e2cf5f0b35b0960c0"
+  },
+  "move-2": {
+   "cut": "1fdd56a97a6ed35dc3b930ff21cf0a7b333da019bf0c659e3453e642fc9e6935",
+   "toned": "486c03a181b0d1a9ff36fddc36d6914adfaedb6091f59c357c0ac44d761ce9c6"
+  },
+  "move-3": {
+   "cut": "35ff66fc4e56707da00eb5bba013d1b1c33cbf64dbbaba006eaef5ac10f239be",
+   "toned": "ebceed0bb911f402d3eabcc10f325c062ab450a61f0e1e79e549e166c4c27299"
+  },
+  "move-4": {
+   "cut": "a332805cfa346b151fc5f1fd8c6a89bdbac5ac46e8c80126c356cb54f9bbfda5",
+   "toned": "4c4f59a8c651d5bdbfbe2d7dfea88f12bea6cf43af8913e1286d2bbbd5d2d2c5"
+  },
+  "move-5": {
+   "cut": "4d881ea1a0c2c54dfc25e1c5a56af1fb7b362d5fcd5377bb7a581a3056159e11",
+   "toned": "145426a3bab3851b3308a140bc8bb6df3eb8f61d8543735ea177e3650866b4dc"
+  },
+  "move-6": {
+   "cut": "eaa6859686f8bb483b3416a8a42a7b7e937ad923fe30f1f3ca7804dbe704e178",
+   "toned": "92f2c261166b536661bbd36409fe6aeddf9448cd2677ebf34ef9a4ac3d5a3b8b"
+  },
+  "recovery-1": {
+   "cut": "9fe7412087d332da17e68c31f9cf98d1e6fce172a9f4f4157e8aebeb8ab0bb3f",
+   "toned": "650cc3abaeaa8638f05394002a1bee784ffbe3fd89926c8c8817332aa5e0699d"
+  },
+  "recovery-2": {
+   "cut": "4b9284d2138519ee4275f6e63511b20af217f886292853c995c5c90413248e71",
+   "toned": "f650f05d13f0671f1d6c350d6de1ff17e0bb152ec91876a6a206881f5e8e4e1a"
+  },
+  "recovery-3": {
+   "cut": "edc60cffae0e369afc30992c8e30211cb1d992ff58f911efe8f4cbc29c94235c",
+   "toned": "3a4248c3386d2ed55f6a86d8bf2f6ba58723f439052db5808084301eff90b8c1"
+  },
+  "strike-1": {
+   "cut": "977262aba082a6d06a4f0661f4472c24a73862534eee83282f1278a5ed58db12",
+   "toned": "71db4b609e1304631f12624510b7593dd598b19207c1cae3647f059e206e2758"
+  },
+  "strike-2": {
+   "cut": "dbcd2022d00bc0b1d4a9be04668569c7de0c6ba77988e6645db4fbc0306747f0",
+   "toned": "c90e7db9cf1437c1d4d523c00c4c4912ed009ffe82ead315f2b846d77b252ee6"
+  },
+  "strike-3": {
+   "cut": "9fe7bba706efecfba078ee522b33c62b804feace88a065893c13ac8d6d56406f",
+   "toned": "f1a7c81dac75e88eecd0d42022a73573655150c03c0af54265b27ad4b2d20027"
+  },
+  "strike-4": {
+   "cut": "3bd26adabf042e73d3bdefaf6e6519dfad44f105b4d7faf49a118e9a8fe73e01",
+   "toned": "010437f8e1db312250d0c351944dbec4132bfd760e2ddff6e0e2931f96bdc938"
+  },
+  "windup-1": {
+   "cut": "4c9498eeafc4cd9e042cbfef313ba43775ea31da22e0b9086ca3e6971eb5afc9",
+   "toned": "2d0012fb1e0b41a42ae9a332be65c99f40f106dc6a00f9bb8cb44e690541a728"
+  },
+  "windup-2": {
+   "cut": "f1bd0b6d6c60d3fce3488ef034b8ee9a7ad3e64ce1ba1255f40bc410d0be4786",
+   "toned": "08f05ef9bb9153fbe016d03727bb21cd847964ef3200560f43bb7c0d7eb01131"
+  },
+  "windup-3": {
+   "cut": "a1c0e499a81145c4eaf430de55c5792585c698201b7e8c3728f50d4092e989a5",
+   "toned": "952c0b6e81f50cf6e700b521cf8a87cd45c50258946ee460f3b11cb07b11289c"
+  },
+  "windup-4": {
+   "cut": "114df87bb16fb053a4d96aa477a593029bff7c05c100ed12b10c14a898543878",
+   "toned": "9d47bed22d705bc7a268b6aa80c8ea61a3d1d3b4710cb8b3a467986d7efe526d"
+  }
+ }
+}

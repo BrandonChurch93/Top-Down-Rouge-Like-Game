@@ -1,0 +1,515 @@
+{
+ "tree": "TREE: 381901fec6c2f7a2a971071445aa6b3226f89750, with 2 uncommitted file(s) of src/ or assets-src/",
+ "main": "main 739c642a",
+ "every": 3,
+ "stepHz": 60,
+ "browser": "159.0.8154.6",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "planPx": 108.0,
+   "approvedPx": 108,
+   "footPx": 130.68,
+   "floor": {
+    "palest": {
+     "atPx": [
+      1680,
+      864
+     ],
+     "sidePx": 191,
+     "luminance": 0.2586502488482935
+    },
+    "darkest": {
+     "atPx": [
+      1296,
+      720
+     ],
+     "sidePx": 191,
+     "luminance": 0.19708927024822867
+    }
+   },
+   "stills": [
+    {
+     "clip": "arrival",
+     "tick": 0,
+     "key": "arrival-1",
+     "heightPx": 122,
+     "widthPx": 112,
+     "pixels": 10110
+    },
+    {
+     "clip": "arrival",
+     "tick": 3,
+     "key": "arrival-1",
+     "heightPx": 120,
+     "widthPx": 112,
+     "pixels": 10004
+    },
+    {
+     "clip": "arrival",
+     "tick": 6,
+     "key": "arrival-2",
+     "heightPx": 117,
+     "widthPx": 114,
+     "pixels": 10081
+    },
+    {
+     "clip": "arrival",
+     "tick": 9,
+     "key": "arrival-2",
+     "heightPx": 114,
+     "widthPx": 114,
+     "pixels": 9869
+    },
+    {
+     "clip": "arrival",
+     "tick": 12,
+     "key": "arrival-3",
+     "heightPx": 110,
+     "widthPx": 118,
+     "pixels": 9657
+    },
+    {
+     "clip": "arrival",
+     "tick": 15,
+     "key": "arrival-3",
+     "heightPx": 109,
+     "widthPx": 118,
+     "pixels": 9564
+    },
+    {
+     "clip": "arrival",
+     "tick": 18,
+     "key": "arrival-4",
+     "heightPx": 110,
+     "widthPx": 117,
+     "pixels": 9654
+    },
+    {
+     "clip": "arrival",
+     "tick": 21,
+     "key": "arrival-4",
+     "heightPx": 111,
+     "widthPx": 117,
+     "pixels": 9694
+    },
+    {
+     "clip": "idle",
+     "tick": 0,
+     "key": "idle-1",
+     "heightPx": 115,
+     "widthPx": 111,
+     "pixels": 9821
+    },
+    {
+     "clip": "idle",
+     "tick": 3,
+     "key": "idle-1",
+     "heightPx": 116,
+     "widthPx": 111,
+     "pixels": 9931
+    },
+    {
+     "clip": "idle",
+     "tick": 6,
+     "key": "idle-1",
+     "heightPx": 118,
+     "widthPx": 111,
+     "pixels": 10033
+    },
+    {
+     "clip": "idle",
+     "tick": 9,
+     "key": "idle-1",
+     "heightPx": 119,
+     "widthPx": 111,
+     "pixels": 10113
+    },
+    {
+     "clip": "idle",
+     "tick": 12,
+     "key": "idle-1",
+     "heightPx": 119,
+     "widthPx": 111,
+     "pixels": 10167
+    },
+    {
+     "clip": "idle",
+     "tick": 15,
+     "key": "idle-1",
+     "heightPx": 120,
+     "widthPx": 111,
+     "pixels": 10181
+    },
+    {
+     "clip": "idle",
+     "tick": 18,
+     "key": "idle-1",
+     "heightPx": 119,
+     "widthPx": 111,
+     "pixels": 10167
+    },
+    {
+     "clip": "idle",
+     "tick": 21,
+     "key": "idle-2",
+     "heightPx": 115,
+     "widthPx": 109,
+     "pixels": 9725
+    },
+    {
+     "clip": "idle",
+     "tick": 24,
+     "key": "idle-2",
+     "heightPx": 114,
+     "widthPx": 109,
+     "pixels": 9641
+    },
+    {
+     "clip": "idle",
+     "tick": 27,
+     "key": "idle-2",
+     "heightPx": 113,
+     "widthPx": 109,
+     "pixels": 9555
+    },
+    {
+     "clip": "idle",
+     "tick": 30,
+     "key": "idle-2",
+     "heightPx": 112,
+     "widthPx": 109,
+     "pixels": 9439
+    },
+    {
+     "clip": "idle",
+     "tick": 33,
+     "key": "idle-2",
+     "heightPx": 111,
+     "widthPx": 109,
+     "pixels": 9335
+    },
+    {
+     "clip": "idle",
+     "tick": 36,
+     "key": "idle-2",
+     "heightPx": 109,
+     "widthPx": 109,
+     "pixels": 9236
+    },
+    {
+     "clip": "idle",
+     "tick": 39,
+     "key": "idle-2",
+     "heightPx": 108,
+     "widthPx": 109,
+     "pixels": 9154
+    },
+    {
+     "clip": "idle",
+     "tick": 42,
+     "key": "idle-3",
+     "heightPx": 107,
+     "widthPx": 108,
+     "pixels": 8906
+    },
+    {
+     "clip": "idle",
+     "tick": 45,
+     "key": "idle-3",
+     "heightPx": 107,
+     "widthPx": 108,
+     "pixels": 8899
+    },
+    {
+     "clip": "idle",
+     "tick": 48,
+     "key": "idle-3",
+     "heightPx": 107,
+     "widthPx": 108,
+     "pixels": 8931
+    },
+    {
+     "clip": "idle",
+     "tick": 51,
+     "key": "idle-3",
+     "heightPx": 109,
+     "widthPx": 108,
+     "pixels": 9014
+    },
+    {
+     "clip": "idle",
+     "tick": 54,
+     "key": "idle-3",
+     "heightPx": 111,
+     "widthPx": 108,
+     "pixels": 9126
+    },
+    {
+     "clip": "idle",
+     "tick": 57,
+     "key": "idle-3",
+     "heightPx": 113,
+     "widthPx": 108,
+     "pixels": 9239
+    }
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "planPx": 130.2,
+   "approvedPx": 130,
+   "footPx": 157.53750425612947,
+   "floor": {
+    "palest": {
+     "atPx": [
+      171,
+      2280
+     ],
+     "sidePx": 229,
+     "luminance": 0.2615569821120126
+    },
+    "darkest": {
+     "atPx": [
+      684,
+      2280
+     ],
+     "sidePx": 229,
+     "luminance": 0.1965664397373021
+    }
+   },
+   "stills": [
+    {
+     "clip": "arrival",
+     "tick": 0,
+     "key": "arrival-1",
+     "heightPx": 147,
+     "widthPx": 134,
+     "pixels": 14362
+    },
+    {
+     "clip": "arrival",
+     "tick": 3,
+     "key": "arrival-1",
+     "heightPx": 145,
+     "widthPx": 134,
+     "pixels": 14211
+    },
+    {
+     "clip": "arrival",
+     "tick": 6,
+     "key": "arrival-2",
+     "heightPx": 140,
+     "widthPx": 137,
+     "pixels": 14332
+    },
+    {
+     "clip": "arrival",
+     "tick": 9,
+     "key": "arrival-2",
+     "heightPx": 137,
+     "widthPx": 137,
+     "pixels": 14035
+    },
+    {
+     "clip": "arrival",
+     "tick": 12,
+     "key": "arrival-3",
+     "heightPx": 132,
+     "widthPx": 142,
+     "pixels": 13720
+    },
+    {
+     "clip": "arrival",
+     "tick": 15,
+     "key": "arrival-3",
+     "heightPx": 131,
+     "widthPx": 142,
+     "pixels": 13601
+    },
+    {
+     "clip": "arrival",
+     "tick": 18,
+     "key": "arrival-4",
+     "heightPx": 133,
+     "widthPx": 140,
+     "pixels": 13714
+    },
+    {
+     "clip": "arrival",
+     "tick": 21,
+     "key": "arrival-4",
+     "heightPx": 133,
+     "widthPx": 140,
+     "pixels": 13778
+    },
+    {
+     "clip": "idle",
+     "tick": 0,
+     "key": "idle-1",
+     "heightPx": 138,
+     "widthPx": 132,
+     "pixels": 13950
+    },
+    {
+     "clip": "idle",
+     "tick": 3,
+     "key": "idle-1",
+     "heightPx": 140,
+     "widthPx": 132,
+     "pixels": 14102
+    },
+    {
+     "clip": "idle",
+     "tick": 6,
+     "key": "idle-1",
+     "heightPx": 141,
+     "widthPx": 132,
+     "pixels": 14248
+    },
+    {
+     "clip": "idle",
+     "tick": 9,
+     "key": "idle-1",
+     "heightPx": 143,
+     "widthPx": 132,
+     "pixels": 14373
+    },
+    {
+     "clip": "idle",
+     "tick": 12,
+     "key": "idle-1",
+     "heightPx": 143,
+     "widthPx": 132,
+     "pixels": 14434
+    },
+    {
+     "clip": "idle",
+     "tick": 15,
+     "key": "idle-1",
+     "heightPx": 144,
+     "widthPx": 132,
+     "pixels": 14465
+    },
+    {
+     "clip": "idle",
+     "tick": 18,
+     "key": "idle-1",
+     "heightPx": 143,
+     "widthPx": 132,
+     "pixels": 14434
+    },
+    {
+     "clip": "idle",
+     "tick": 21,
+     "key": "idle-2",
+     "heightPx": 139,
+     "widthPx": 131,
+     "pixels": 13810
+    },
+    {
+     "clip": "idle",
+     "tick": 24,
+     "key": "idle-2",
+     "heightPx": 137,
+     "widthPx": 131,
+     "pixels": 13696
+    },
+    {
+     "clip": "idle",
+     "tick": 27,
+     "key": "idle-2",
+     "heightPx": 136,
+     "widthPx": 131,
+     "pixels": 13566
+    },
+    {
+     "clip": "idle",
+     "tick": 30,
+     "key": "idle-2",
+     "heightPx": 134,
+     "widthPx": 131,
+     "pixels": 13393
+    },
+    {
+     "clip": "idle",
+     "tick": 33,
+     "key": "idle-2",
+     "heightPx": 133,
+     "widthPx": 131,
+     "pixels": 13255
+    },
+    {
+     "clip": "idle",
+     "tick": 36,
+     "key": "idle-2",
+     "heightPx": 131,
+     "widthPx": 131,
+     "pixels": 13111
+    },
+    {
+     "clip": "idle",
+     "tick": 39,
+     "key": "idle-2",
+     "heightPx": 130,
+     "widthPx": 131,
+     "pixels": 12998
+    },
+    {
+     "clip": "idle",
+     "tick": 42,
+     "key": "idle-3",
+     "heightPx": 129,
+     "widthPx": 129,
+     "pixels": 12634
+    },
+    {
+     "clip": "idle",
+     "tick": 45,
+     "key": "idle-3",
+     "heightPx": 128,
+     "widthPx": 129,
+     "pixels": 12611
+    },
+    {
+     "clip": "idle",
+     "tick": 48,
+     "key": "idle-3",
+     "heightPx": 129,
+     "widthPx": 129,
+     "pixels": 12671
+    },
+    {
+     "clip": "idle",
+     "tick": 51,
+     "key": "idle-3",
+     "heightPx": 131,
+     "widthPx": 129,
+     "pixels": 12781
+    },
+    {
+     "clip": "idle",
+     "tick": 54,
+     "key": "idle-3",
+     "heightPx": 133,
+     "widthPx": 129,
+     "pixels": 12942
+    },
+    {
+     "clip": "idle",
+     "tick": 57,
+     "key": "idle-3",
+     "heightPx": 135,
+     "widthPx": 129,
+     "pixels": 13096
+    }
+   ]
+  }
+ },
+ "sheet": {
+  "name": "Dusk Knight - Ogre-Knight elite, its own idle of 3 keys and arrival of 4, with the rim beside the approved EN11-1 on land 1's painted floor, wide and upright phone at 100 and 300 percent (main 739c642a) - 1786x3968.jpg",
+  "bytes": 1948640
+ }
+}

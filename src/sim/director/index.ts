@@ -4,8 +4,8 @@
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { NOT_HELD_WHYS, addHazard, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround } from '../contract/index';
-import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, State, Vec } from '../contract/index';
-import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, taughtBodies } from './plan-of-level';
+import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, SimData, State, Vec } from '../contract/index';
+import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, landBodyOfRole, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, roleOfBody, taughtBodies } from './plan-of-level';
 import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
 import { FILE_KEY, fileBearing, fileBody, fileGapL, fileHead, fileMost, filePlace } from './file';
 import { FILE_CAP, askFile, fileBudgeted, filePlaceEveryS, newFileBook, openFilePlaces, readFileAnswers } from './file-budget';
@@ -639,6 +639,81 @@ export function eventBody(kind: (typeof EVENT_KINDS)[number], taught: WaveBody[]
     return two[draw(two.length)]!;
   }
   return light ?? medium ?? first;
+}
+
+/** What brings a body to a level (levelBodies), in the order the causes are asked. */
+export const LEVEL_BODY_CAUSES = ['wave', 'elite', 'event', 'gold', 'raise', 'split'] as const;
+export type LevelBodyCause = (typeof LEVEL_BODY_CAUSES)[number];
+
+/** A body a level can bear: the catalogue's id and the form it is born in, what brings it, and the body that bears it. */
+export interface LevelBody {
+  body: DataId;
+  form: EnemyForm;
+  /** The first of the causes that brings it: the waves, an elite slot, an event, the gold runner, a Summoner's raise, a Splitter's Split. */
+  by: LevelBodyCause;
+  /** For a raise and a split, the body that bears it; null else. */
+  of: DataId | null;
+}
+
+/** The role that raises, the role it raises, and the role that splits (ENEMIES-behaviours.md l.366, l.340). */
+const RAISER_ROLE = 'Summoner';
+const RAISED_ROLE = 'Swarmer';
+const SPLITTER_ROLE = 'Splitter';
+/** The forms whose body plays its role's own cards (the enemies' tierOf): a named elite plays its own. */
+const ROLE_FORMS: readonly EnemyForm[] = ['regular', 'event', 'helper', 'elite'];
+
+/**
+ * Every body a level can bear, with what those bear in turn (the lead's order O1421 of Dec 5, 2026; the
+ * shape settled with the sheets' builder, 7:08 AM MT): each (body, form) once, in a fixed order, by the data
+ * alone, before a State is. What this module sends: the taught bodies of the waves, the elite slots, the
+ * events' bodies by every outcome of their draw (the sweep's flock in the stampede's place where the level
+ * has met it), the gold runner. What those bear, followed to its end: a Summoner's raise is the swarm body
+ * of its land (l.366, "local Fodder swarm bodies"), a Splitter's children are its own body (l.340), each
+ * born as a regular (the enemies' spawnChild).
+ * NOT HELD: the level's boss, giant or lord, their helpers and what their cards bear (levels.json's fights
+ * and the boss's folders), what a named elite's card bears (the elites' folder: a summon's child, a planted
+ * part), and a land rule's own. A body the level's cap or its clock never lets in is held all the same: the
+ * word says what can come, not what does.
+ * PICK (O1421 names "every body a level can bear" and no reading of a body one cause brings in two forms or
+ * two causes bring in one): the key is (body, form), and `by` is the first cause in the order above. To undo:
+ * `add`.
+ */
+export function levelBodies(data: SimData, level: LevelData): LevelBody[] {
+  const out: LevelBody[] = [];
+  const add = (body: DataId, form: EnemyForm, by: LevelBodyCause, of: DataId | null): void => {
+    if (!out.some((b) => b.body === body && b.form === form)) out.push({ body, form, by, of });
+  };
+  const taught = taughtBodies(data, level);
+  for (const b of taught) add(b.id, 'regular', 'wave', null);
+  for (const slot of eliteSlots(data, level)) add(slot.body, slot.form, 'elite', null);
+  const sweep = sweepBody(data, level);
+  if (sweep !== null) add(sweep.id, 'event', 'event', null);
+  if (taught.length > 0) {
+    for (const kind of EVENT_KINDS) {
+      // The stampede's turn is the sweep's on a level that has met the flock (runEvents).
+      if (kind === 'stampede' && sweep !== null) continue;
+      // Every outcome of the kind's draw: the draw names its own count.
+      let outcomes = 1;
+      for (let k = 0; k < outcomes; k++) {
+        const body = eventBody(kind, taught, (n) => {
+          if (n > outcomes) outcomes = n;
+          return k < n ? k : n - 1;
+        });
+        add(body.id, 'event', 'event', null);
+      }
+    }
+  }
+  const runner = goldRunner(data, level);
+  if (runner !== null && taught.some((b) => b.id === runner.id)) add(runner.id, 'regular', 'gold', null);
+  const raised = landBodyOfRole(data, level, RAISED_ROLE);
+  for (let i = 0; i < out.length; i++) {
+    const { body, form } = out[i]!;
+    if (!ROLE_FORMS.includes(form)) continue;
+    const role = roleOfBody(data, level, body);
+    if (role === RAISER_ROLE && raised !== null) add(raised, 'regular', 'raise', body);
+    if (role === SPLITTER_ROLE) add(body, 'regular', 'split', body);
+  }
+  return out;
 }
 
 /**

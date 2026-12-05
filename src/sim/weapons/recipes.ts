@@ -2,7 +2,7 @@
 // of the pool, the fusions whose parents are carried, and the mount's mutation stage by element
 // (BALANCE-build.md l.138). The stage is kept and announced here; the stage EFFECTS are in mutation.ts.
 import { catalogue, firstRun, fusions, proseNumber, settings, weapons as weaponRows } from '../../data/index';
-import type { Ctx, DataId, Recipe, Slot, State } from '../contract/index';
+import type { Build, Ctx, DataId, Recipe, SimEventBody, Slot, State, Tick } from '../contract/index';
 import { num } from './frame';
 
 interface WeaponFacts { relic: DataId; element: string; evolvedId: DataId }
@@ -34,27 +34,44 @@ export function factsOf(weapon: DataId): WeaponFacts | undefined {
   return weaponFacts()[weapon];
 }
 
-const carried = (state: State, item: DataId): Slot | undefined => state.build.weapons.find((s) => s.item === item);
+const carried = (build: Build, item: DataId): Slot | undefined => build.weapons.find((s) => s.item === item);
 
-/** For the chests: the recipes ready now. Evolutions in the catalogue's weapon order, then fusions in its fusion order (D3). */
-export function readyRecipes(state: State, _ctx: Ctx): Recipe[] {
+/**
+ * THE PURE FORMS (the lead's ask of Dec 5, 2026, 9:46 AM MT, for the cards' read-only door): `readyIn`,
+ * `mutationAfter` and `recipeAfter` take a build (and the tick, where a fusion's slot is stamped with it) and
+ * give the build after and the events in their order; they write nothing they were given and emit nothing.
+ * The emitting forms below (`readyRecipes`, `updateMutation`, `applyRecipe`) are made of the same cores
+ * (`reachStages`, `makeRecipe`), which write the build they are handed in place and return the events: the
+ * emitting form hands them the state's own build, so no slot of a ride is a new object, and emits what they
+ * return in the same order; a pure form hands them its own copy. What is not the build's stays with the
+ * emitting form: an event's tick (ctx.emit stamps it) and stats.firstEvolutionTick.
+ */
+export interface BuildAfter { build: Build; events: SimEventBody[] }
+
+/** The recipes ready in a build. Evolutions in the catalogue's weapon order, then fusions in its fusion order (D3). */
+export function readyIn(build: Build): Recipe[] {
   const cap = num('rank_cap');
   const out: Recipe[] = [];
   for (const id of catalogue['Armoury and build IDs']!.order) {
-    const slot = carried(state, id);
+    const slot = carried(build, id);
     const f = factsOf(id);
     if (!slot || !f || slot.form !== 'base' || slot.rank < cap) continue;
-    if (!state.build.relics.some((r) => r.item === f.relic && r.rank >= 1)) continue;
+    if (!build.relics.some((r) => r.item === f.relic && r.rank >= 1)) continue;
     out.push({ into: f.evolvedId, kind: 'evolve', from: [id, f.relic] });
   }
   for (const id of catalogue['Armoury and build IDs (Fusion ID)']!.order) {
     const parents = fusions[id]?.parents ?? [];
     // Both parents carried at the cap; an evolved parent counts (D3).
-    if (parents.length > 0 && parents.every((p) => { const s = carried(state, p); return s !== undefined && s.form !== 'fusion' && s.rank >= cap; })) {
+    if (parents.length > 0 && parents.every((p) => { const s = carried(build, p); return s !== undefined && s.form !== 'fusion' && s.rank >= cap; })) {
       out.push({ into: id, kind: 'fuse', from: [...parents] });
     }
   }
   return out;
+}
+
+/** For the chests: the recipes ready now (readyIn of the state's build). */
+export function readyRecipes(state: State, _ctx: Ctx): Recipe[] {
+  return readyIn(state.build);
 }
 
 /**
@@ -67,14 +84,15 @@ const stageRanked = () => proseNumber('mutation_ranked_stage');
 const stageFinal = () => proseNumber('mutation_final_stage');
 const stageTwoRank = () => proseNumber('mutation_ranked_stage_rank');
 
-/** The mutation stage each element has reached (BLD l.138): 1 carried, 2 at rank 3, 3 evolved or fused. Never falls. */
-export function updateMutation(state: State, ctx: Ctx): void {
+/** The core of the stages: raises them in the build handed to it, in place, and returns what is to be told, in order. */
+function reachStages(build: Build): SimEventBody[] {
+  const events: SimEventBody[] = [];
   const reach = (element: string, stage: number) => {
-    if ((state.build.mutation[element] ?? 0) >= stage) return;
-    state.build.mutation[element] = stage;
-    ctx.emit({ type: 'mutationStage', element, stage });
+    if ((build.mutation[element] ?? 0) >= stage) return;
+    build.mutation[element] = stage;
+    events.push({ type: 'mutationStage', element, stage });
   };
-  for (const slot of state.build.weapons) {
+  for (const slot of build.weapons) {
     const parents = slot.form === 'fusion' ? fusions[slot.item]?.parents ?? [] : [slot.item];
     for (const p of parents) {
       const f = factsOf(p);
@@ -82,27 +100,53 @@ export function updateMutation(state: State, ctx: Ctx): void {
       reach(f.element, slot.form !== 'base' ? stageFinal() : slot.rank >= stageTwoRank() ? stageRanked() : stageCarried());
     }
   }
+  return events;
 }
 
-/** For the chests: make a ready recipe. The caller (index.ts) rebuilds after it. */
-export function applyRecipe(state: State, ctx: Ctx, recipe: Recipe): void {
-  const ready = readyRecipes(state, ctx).find((r) => r.into === recipe.into && r.kind === recipe.kind);
+/** The pure form of updateMutation: the build with the stages its weapons have reached, and the stages to tell. The build given is not written. */
+export function mutationAfter(build: Build): BuildAfter {
+  const after = structuredClone(build);
+  return { build: after, events: reachStages(after) };
+}
+
+/** The mutation stage each element has reached (BLD l.138): 1 carried, 2 at rank 3, 3 evolved or fused. Never falls. */
+export function updateMutation(state: State, ctx: Ctx): void {
+  for (const event of reachStages(state.build)) ctx.emit(event);
+}
+
+/** The core of a recipe: makes a ready recipe in the build handed to it, in place, and returns what is to be told. `now` is the tick a fusion's slot joins on. */
+function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
+  const ready = readyIn(build).find((r) => r.into === recipe.into && r.kind === recipe.kind);
   if (!ready) throw new Error(`The recipe ${recipe.into} is not ready`);
   if (ready.kind === 'evolve') {
     // The weapon is replaced in its own slot; the relic stays in its slot at its rank (D4). The slot keeps
     // the base weapon's id (exact-rules A1: its identity stays attached) with form 'evolved'.
-    carried(state, ready.from[0]!)!.form = 'evolved';
-    ctx.emit({ type: 'evolved', item: ready.from[0]!, into: ready.into });
-  } else {
-    // The fused item takes the earlier parent slot; the other slot is emptied (D4).
-    const at = ready.from.map((p) => state.build.weapons.findIndex((s) => s.item === p)).sort((a, b) => a - b);
-    const keep = state.build.weapons[at[0]!]!;
-    state.build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: state.clock.tick, own: {} };
-    state.build.weapons.splice(at[1]!, 1);
-    // Both identities close for this run (D4). build.closed is the cards' list; a fusion is made only here,
-    // so the two ids are added here.
-    for (const p of ready.from) if (!state.build.closed.includes(p)) state.build.closed.push(p);
-    ctx.emit({ type: 'fused', parents: [...ready.from], into: ready.into });
+    carried(build, ready.from[0]!)!.form = 'evolved';
+    return [{ type: 'evolved', item: ready.from[0]!, into: ready.into }];
   }
+  // The fused item takes the earlier parent slot; the other slot is emptied (D4).
+  const at = ready.from.map((p) => build.weapons.findIndex((s) => s.item === p)).sort((a, b) => a - b);
+  const keep = build.weapons[at[0]!]!;
+  build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own: {} };
+  build.weapons.splice(at[1]!, 1);
+  // Both identities close for this run (D4). build.closed is the cards' list; a fusion is made only here,
+  // so the two ids are added here.
+  for (const p of ready.from) if (!build.closed.includes(p)) build.closed.push(p);
+  return [{ type: 'fused', parents: [...ready.from], into: ready.into }];
+}
+
+/**
+ * The pure form of applyRecipe: the build with a ready recipe made on the tick `now`, and what is to be told.
+ * The build given is not written; a recipe that is not ready is refused in applyRecipe's words. As with
+ * applyRecipe, the stats and the stages are the caller's: `mutationAfter` of the build it gives is the stages.
+ */
+export function recipeAfter(build: Build, now: Tick, recipe: Recipe): BuildAfter {
+  const after = structuredClone(build);
+  return { build: after, events: makeRecipe(after, now, recipe) };
+}
+
+/** For the chests: make a ready recipe. The caller (index.ts) rebuilds after it. */
+export function applyRecipe(state: State, ctx: Ctx, recipe: Recipe): void {
+  for (const event of makeRecipe(state.build, state.clock.tick, recipe)) ctx.emit(event);
   if (state.stats.firstEvolutionTick < 0) state.stats.firstEvolutionTick = state.clock.tick;
 }

@@ -362,7 +362,9 @@ describe('the Skylord of the lands (game-plan/sound/cues.tsv; l.227, cards S1 to
     // And none in its loop.
     expect(ticksOf(play(f, park(f), () => loops(f) > 0), word)).toEqual([]);
   });
-  it.todo('the frame calls a role\'s `entry` on every tick of the entry (index.ts, asked of the boss builder): until then no moment of an entry key is said in a fight');
+  // In a fight the frame calls a role's `entry` on every tick of the entry (index.ts, the boss builder's
+  // 2cd8a1a0, on main since T47): tests/sim/boss/entry-call.test.ts holds it on the real loop, with a moment
+  // of an entry key said through the frame. The todo that stood here for it is met and gone.
 
   it.each(withWord(DRUM, false))('land %i, "the drum rolls along its 3.0 L lane after it lands": said once a Block Drop whose drum rolls, on the tick the roll begins, the first of the rest that follows', (land) => {
     const f = inLand(land);

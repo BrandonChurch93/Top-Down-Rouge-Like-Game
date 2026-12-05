@@ -149,7 +149,8 @@ describe('the pictures a ride\'s screens ask', () => {
   const readersOf = (register: KitRegister): Map<string, string[]> => {
     const readers = new Map<string, string[]>();
     for (const [name, row] of Object.entries(register.parts)) {
-      for (const file of row.well_mask !== undefined ? [row.file, row.well_mask] : [row.file]) {
+      // A row's pictures: its own, its well's shape, and its rim and the shape grown under it (row O1446).
+      for (const file of [row.file, row.well_mask, row.rim, row.well_under]) {
         if (file === undefined) continue;
         readers.set(addressOf(file), [...(readers.get(addressOf(file)) ?? []), name]);
       }

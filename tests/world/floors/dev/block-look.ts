@@ -1,4 +1,5 @@
-// THE BATTLEMENT GARGOYLE'S FALLEN BLOCK OF LAND 1, A WORKING LOOK FOR ONE SHEET (the lead's mail of Dec 5, 2026,
+// THE BATTLEMENT GARGOYLE'S FALLEN BLOCK OF LAND 1, A WORKING LOOK FOR ITS SHEETS (the twenty-ninth, and by the
+// lead's word of 5:15 AM MT the thirty-first: one chunk that fell, whole and cracked). The lead's mail of Dec 5, 2026,
 // 3:59 AM MT: "ITS PAINTED LOOK IS YOURS: a block of the keep's own stone, fallen from the battlement, in the
 // family of your wall pieces; a sheet to me first on land 1's floor"). NOT IN THE GAME: no file of src/ names
 // this one, it is in no register and in no pack the game loads; the dev page block.ts alone calls it, with a
@@ -26,7 +27,7 @@ export const BLOCK = {
   /** The part of the working pictures (assets-src/walls-la1/block.py writes it under out/). */
   part: 'block-la1',
   /** The blocks that stand, and the heaps of one shattered, as the cut names them. */
-  blocks: ['block_whole', 'block_cracked', 'block_broken'],
+  blocks: ['block_whole', 'block_cracked'],
   heaps: ['heap_chunks', 'heap_stones', 'heap_grit'],
 } as const;
 

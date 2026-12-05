@@ -54,9 +54,33 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /**
+ * What every step of the gate, and every run a record stands for, is ridden with: git fetches nothing by the
+ * way, so that a ride reads the clone as it stands (what a step reads by name is held in the first minutes,
+ * tools/lib/git-hold.mjs) and no ride waits on the host in its fifth hour.
+ * PICK (the lead's ruling of Dec 5, 2026, 1:11 AM MT has the gate ride with the word, and until now its
+ * launcher had to export it: the closing gate on main 5c604899 so read M1 FAIL at 7:22 AM MT by nine tests
+ * that every whole run without the word had passed): the gate and the maker of a record set the word
+ * themselves, whatever the caller exports, and a record says it. To undo: empty this list.
+ */
+export const RIDDEN_WITH = Object.freeze({ GIT_NO_LAZY_FETCH: '1' });
+
+/**
+ * The environment of a ride: the caller's, without colours, a run's own variable, and what every ride is
+ * ridden with last, so that nothing takes it off.
+ * @param {Record<string, string | undefined>} base @param {Record<string, string>} [own]
+ */
+export const rideEnvOf = (base, own = {}) => ({ ...base, NO_COLOR: '1', FORCE_COLOR: '0', ...own, ...RIDDEN_WITH });
+
+/** What a run was ridden with, in words. @param {unknown} ridden */
+export function riddenWithWords(ridden) {
+  const said = Object.entries(ridden && typeof ridden === 'object' ? ridden : {});
+  return said.length ? said.map(([k, v]) => `${k}=${v}`).join(' ') : 'nothing';
+}
+
+/**
  * A record, as its maker writes it.
  * @param {{
- *   kind: string, maker: string, commit: string, tree: string, dirty: boolean, dataHash: string, node: string, made: string, root?: string,
+ *   kind: string, maker: string, commit: string, tree: string, dirty: boolean, dataHash: string, node: string, made: string, root?: string, riddenWith?: Record<string, string>,
  *   commands: { words: string, code: number | null, lastLine: string, seconds: number, began: string, ended: string }[],
  *   files: { path: string, bytes: Uint8Array }[],
  * }} m
@@ -74,6 +98,8 @@ export function makeRecord(m) {
     tree: m.tree,
     dirty: m.dirty,
     dataHash: m.dataHash,
+    // What every run of the record was ridden with (RIDDEN_WITH): the gate holds it.
+    riddenWith: m.riddenWith ?? null,
     commands: m.commands.map((c) => ({ words: c.words, code: c.code, lastLine: c.lastLine, seconds: c.seconds, began: c.began, ended: c.ended })),
     files: m.files.map((f) => ({ path: f.path, bytes: f.bytes.length, sha256: sha256(f.bytes), gzip: gzipSync(f.bytes, { level: 9 }).toString('base64') })),
   };
@@ -121,6 +147,7 @@ export function readHanded(m) {
   if (r.tree !== m.tree) faults.push(`the record is of tree ${r.tree ?? 'not said'} (commit ${r.commit ?? 'not said'}), and this tree is ${m.tree}`);
   if (r.dataHash !== m.dataHash) faults.push(`the record is of the data set ${r.dataHash ?? 'not said'}, and this tree's is ${m.dataHash ?? 'not read'}`);
   if (r.dirty !== false) faults.push('the record was made on a tree with uncommitted changes');
+  if (Object.entries(RIDDEN_WITH).some(([k, v]) => r.riddenWith?.[k] !== v)) faults.push(`the record's runs were not ridden with ${riddenWithWords(RIDDEN_WITH)}, as the gate's own are (the record says: ${riddenWithWords(r.riddenWith)})`);
   const commands = Array.isArray(r.commands) ? r.commands : [];
   if (commands.length !== m.commands.length) faults.push(`the record holds ${count(commands.length, 'command')}, and the gate runs ${m.commands.length}`);
   else {

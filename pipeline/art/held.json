@@ -1,15 +1,15 @@
 {
   "note": "Frames held back from the packs by `npm run art` (pipeline/art/pack.mjs, heldOf). The part's own files stay as its painter left them; the scene lays its stand-in for a look that would show a held frame. A row leaves this file when its painter's new frames are handed in. Empty today: the gems of props-la1 stood here from WORLD 3's first packing (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, ruling 2) until the floors' 0a2fa363 brought them retaken to PA3.",
   "held": [],
-  "passed_note": "Parts passed by whole by `npm run art` (pipeline/art/pack.mjs, passedOf): the folder keeps its part.json as its painter wrote it and no pack takes a frame of it. A row leaves this file on the lead's word. The Houndmaster's row (the lead's ruling of Dec 4, 2026, 1:14 PM MT: he waits one round) left on the lead's change of that ruling of his own, Dec 5, 2026, 2:05 AM MT: he is packed in T46, in a sha that holds the bodies' flash-out and the giants' (43cc7c3b, 41e00ca3).",
+  "passed_note": "Parts passed by whole by `npm run art` (pipeline/art/pack.mjs, passedOf): the folder keeps its part.json as its painter wrote it and no pack takes a frame of it. A row leaves this file on the lead's word. The Houndmaster's row (the lead's ruling of Dec 4, 2026, 1:14 PM MT: he waits one round) left on the lead's change of that ruling of his own, Dec 5, 2026, 2:05 AM MT: he is packed in T46, in a sha that holds the bodies' flash-out and the giants' (43cc7c3b, 41e00ca3). The regular Battering Rammer's row (the lead's mail of Dec 4, 2026, 12:57 PM MT) and the Brigand Quarrelmaster's (his mails of Dec 5, 6:31 and 6:39 AM MT) left on the lead's ruling of Dec 5, 2026, 9:17 AM MT (PICK 1), said again at 9:54 AM MT: both are packed in T48 with Castellan Vane and his pike wall, in a sha that holds the prober's row of the ledger by a land's heaviest level (e8272a70) and the giants' Q3B (35c75fac: the Rammer's 27 flash frames have left his part). In the same sha the elite Ogre-Knight, the elite Brigand Crossbowman and the Siege Sapper are packed too (the sheets' builder's pick of Dec 5, 2026, 10:19 AM MT, mailed to the lead): the bodies' builder's lines of them (Q3 ac50f646, the Sapper's 07e3dc2f) ride T48 and tests/world/bodies/top.test.ts holds each line's kept top to the packed frames, MEASURED red in 11 tests with the three passed by. The Powder-Badger and the Fox Plunder-Rider, whose lines no test holds to a pack yet, are passed by.",
   "passed": [
     {
-      "part": "body-la1-battering-rammer",
-      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: the regular Rammer is NOT packed until the column Heavy and the giants' line land"
+      "part": "body-la1-fox-plunder-rider",
+      "why": "the sheets' builder's pick of Dec 5, 2026, 10:10 AM MT, mailed to the lead: the Fox Plunder-Rider's part (the knight's painter's agent/knight-t48 8b939f41, FOX 7) comes to T48 beside the lead's ruling of 9:17, 9:54 and 10:04 AM MT that T48 packs three (Castellan Vane with his pike wall, the regular Rammer, the Brigand Quarrelmaster); passed by in T48 and packed on the lead's word"
     },
     {
-      "part": "body-la1-brigand-quarrelmaster",
-      "why": "the lead's mails of Dec 5, 2026, 6:31 and 6:39 AM MT: the Brigand Quarrelmaster's sources (the giants' painter's Q3B 606c737d) are passed by in T47 and packed in T48"
+      "part": "body-la1-powder-badger",
+      "why": "the sheets' builder's pick of Dec 5, 2026, 10:01 AM MT, mailed to the lead: the Powder-Badger's part (the giants' painter's Q3B ad61b493 with 35c75fac) comes to T48 after the lead's ruling of 9:17 and 9:54 AM MT that T48 packs three (Castellan Vane with his pike wall, the regular Rammer, the Brigand Quarrelmaster); he is passed by in T48 and packed on the lead's word, with the ledger's figures first"
     },
     {
       "part": "body-la2-giant-barkskin-treant",
