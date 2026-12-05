@@ -2,6 +2,193 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 11:33 PM MT: the ONE sha for T45: the played row and the heavy ride, on the main of t43; the cost of the drawing before the packs ride (O1252), today's row
+
+Code rev c413a0df (agent/packs): df56ef8e (the played row) merged with main e72159e3 (the main t43 leaves) as
+93d165c3, one commit over it (7d88ffc9: the draw cost; two PICK words in comment lines of the played check),
+and the merge of main aad6367d (update 27: eight files of kit/ and work/lead/, words only, no line of src).
+This report's commit stands over it and holds no code.
+src/data/MANIFEST.json NOT MOVED (the same as main's). Against main the sha differs in 20 files, all mine:
+src/app/doorways/picture-memory.mjs, picture-forecast.mjs (and their .d.mts), tests/doorways/ (heavy-ride,
+draw-cost, page-made, picture-memory-check and their tests), pipeline/PICTURE-MEMORY.page.json and .tsv, and
+this report. The tenths and L2 in its true form (ac24842a) are on main by t43 already.
+
+1. THE PLAYED ROW (RULED 8:33 PM MT: "the played check rides the heavy moments (a level up, a chest, Pause and
+   Settings, Defeat) in each of the four windows and writes what stands BESIDE THE LAND at its highest count
+   into the ledger as a measured row, as the row of the page is, judged against 290 MB on the iPad; the sum
+   stays the ceiling and nothing is taken out of it by hand").
+   WHAT IT IS. tests/doorways/heavy-ride.mjs: a ride with the knight kept alive (`core.rideAt(level, true)`),
+   stepped a second at a time and never waited for, counted at its first frame, every 10 seconds of live play,
+   at every hand of a level up, at the chest, on Pause, on Settings and each of its six groups, back, on the
+   road out (Pause, the leave prompt, the end-run confirm) and on Defeat. `besideTheLand` takes the land's own
+   sheets out of each count as far as they are held at that count and names the highest.
+   The played check rides it last on its second page of each window, right after the screens were shown
+   again (the heaviest start the check has), and prints three lines a window. With --write the four windows
+   go into pipeline/PICTURE-MEMORY.page.json under `played` (and `played_what`), and the ledger carries two
+   lines `# played` after `# peak`; without --write a window that holds a tenth of a MB or more over its row
+   is red, as the page's row (the mend is --write and the ledger again, never a hand's edit).
+   The ledger (src/app/doorways/picture-memory.mjs, `playedJudged`): the iPad's bytes beside the land plus
+   the ledger's heaviest land, against the tripwire. `--check` is red with no row, with no window `ipad` in
+   it, and at or over the tripwire. The sum (290.1 of 300) is untouched: nothing is taken out of it.
+   THE CANVAS BUFFERS ARE NAMED AS NOT COUNTED, in the row's `played_what`, in the ledger's line and in the
+   check's line of each window: they are the browser's, no count of the page's textures sees them. Their
+   size, one buffer: wide 1920x1080, 8.3 MB; iPad 2048x1536, 12.6 MB; upright 1179x2556 and sideways
+   2556x1179, 12.1 MB each.
+   THE TRIPWIRE is TYPED: `TRIPWIRE = { window: 'ipad', mb: 290 }` in picture-memory.mjs, with the lead's three
+   mails quoted over it (6:25, 8:22 and 8:33 PM MT). No file of the plan and no row of src/data names it.
+   QUESTION 1 below.
+   RED FIRST, MEASURED 8:49 PM MT: the test of the tree's row, 1 failed and 22 passed of 23 (three files);
+   `picture-memory.mjs --check` FAIL ("holds no row `played`"). The forecast's line red first at 9:21:09 PM
+   MT (1 failed, 10 passed), green after.
+   THE ROW, MEASURED (bytes beside the land; where; held in all), three runs with the same bytes (--write
+   8:51:41 to 9:06:15 PM MT; without --write 9:06:36 to 9:20:56 PM; in the seams on the union 9:43 to 10:00 PM):
+     wide           103,466,728  defeat/defeat_standard             223.6 MB in all
+     iPad           107,480,504  settings/save_from_pause           227.6 MB in all
+     phone upright  111,919,092  leave_prompt/leave_prompt          232.0 MB in all
+     phone sideways 108,783,084  end_run_confirm/end_run_confirm    228.9 MB in all
+   The land LA1, 120.1 MB, is held whole at every count, Defeat too (the rule of 4:23 PM MT stands in the
+   count). The iPad by moment, MB beside the land: the going ride 97.6, a level up 99.2, a chest 102.9, Pause
+   101.5, Settings 107.5, the leave prompt 105.4, the end-run confirm 106.0, Defeat 102.2. 33 to 37 counts
+   and 7,324 to 7,444 steps a window; the six groups of Settings each time.
+   JUDGED: iPad 107.5 + LA1 120.1 = 227.6 MB of the tripwire of 290 MB. The ledger's peak 290.1 MB of 300 as
+   before (base 136.2, kept 10.5, over 21.4, the page's own 1.9, LA1 120.1). The page's rows did not move
+   by a byte (wide 25,473,044 / 1,720,340; iPad 28,157,972 / 1,867,796; upright 10,145,800 / 1,769,480;
+   sideways 27,512,840 / 1,835,016).
+   THE SECONDS IT ADDS TO THE STEP OF THE SEAMS, MEASURED by the ride's own clock: 16.8 + 26.0 + 27.4 + 25.7 =
+   95.9 s (the --write run), 96.4 s (the second), 93.7 s (in the seams on the union). The played check went
+   from about 12 min 48 s to 14 min 11 to 20 s; the seams whole: 1,002.7 s on df56ef8e, 1,001.2 s on the
+   union. UNDER FIVE MINUTES, so it rides the played check where the seams run it. IT IS NOT IN npm test (the
+   played check never was): a whole run does not ride it.
+   PICKS of it (marked): the place of the ride in the check (right after the second showing, the heaviest
+   start); a ride that outlasted the canvas library's idle time since that showing (60,000 ms, read from the
+   library by name) is not written by --write and is a NOTE without it, since the library may have lowered
+   its count (the four rides ended 29.9 to 46.0 s after it). Not picks, the check's own patience: a count
+   every 10 s of live play, the ride given up after twice the app's limit of a hand without a chest.
+   THE FORECAST (src/app/doorways/picture-forecast.mjs) got one line more a land with the played number in it;
+   it judges nothing. LA1's heaviest level (10) with the iPad's 107.5 MB beside: 260.4 to 273.6 MB as sheets,
+   220.4 to 228.8 MB with the flash made at the draw, of 290. A sum, not a measure.
+
+2. THE COST OF THE DRAWING BEFORE THE PACKS RIDE (the lead's naming of 9:30 PM MT, row O1252; addendum 028,
+   rule 4: "the draw calls a frame and the frame's time at the 95th of 100 on the iPad's window in the densest
+   stored ride, beside today's. Worse by more than a tenth: the numbers come to the lead and no pack lands.").
+   `node tests/doorways/draw-cost-check.mjs` (a command, in no list of the seams and not in npm test; about
+   11 minutes). Every committed ride (replays/ and judged/, nine) is played once under Node and its step
+   with the most bodies found (`state.enemies.length`, as the views' tool counts the fullest field). On the
+   built page, at the iPad's window, in the driven drive, with a count laid under the page before its own
+   scripts (every WebGL call that draws): the ride is loaded, taken with no picture to 20 pictures before
+   the hundred, then stepped and drawn one picture a step. A frame is its step of the rules and the game's
+   own draw(), which returns when the card has drawn it. After the hundred the page's state is held against
+   the rules played under Node to the same step. `--beside <folder>` measures a second built site in turn
+   with dist/ and judges it by the rule's tenth (exit 1 and the fault by name); `--any-window`, `--ride`,
+   `--runs`, `--gpu`.
+   RED FIRST, MEASURED 10:00:16 PM MT: 7 failed of 7 (tests/doorways/draw-cost.test.ts on the bare names);
+   the clause of the window's own rides red at 10:11:51 PM (1 failed, 7 passed); 8 of 8 green after.
+   TODAY'S ROW, MEASURED alone on the build of 93d165c3 (main e72159e3's packs: uncut, one common sheet and
+   three of LA1), 10:12:33 to 10:23:21 PM MT, exit 0. Headless Chrome 159.0.8154.6, SOFTWARE drawing
+   (SwiftShader), 4 CPUs, 2048 by 1536 px:
+     the ride: judged/la1-1-none-seed-20261202-ipad.json, the one stored ride recorded in the iPad's shape;
+     156 bodies at step 42,201 of 46,521; the hundred are steps 42,151 to 42,250 (153 to 156 bodies).
+     DRAW CALLS A FRAME: mean 22.88, median 24, 16 to 28; 2,288 over the hundred, all drawElements; the SAME
+     in each of three runs.
+     THE FRAME'S TIME AT THE 95TH OF 100: 427.3 ms, the middle of 425.3, 446.1, 427.3 (means 387.3, 392.3,
+     383.0 ms). Of it the step of the rules is 3.2 to 4.2 ms at its 95th; the rest is the drawing.
+     The page's state equal to the rules' at step 42,250 in each run.
+   BESIDE IT, MEASURED alone 10:00:35 to 10:11:28 PM MT (the same code before the pick of the window's own
+   rides): the densest of all nine, judged/la1-1-none-seed-20261202-phone-upright.json (161 bodies at step
+   39,033), a ride of the upright phone's field drawn in the iPad's window: 24.48 draw calls a frame (20 to
+   31; the same in three runs), the 95th 492.5 ms (483.4, 492.5, 493.0).
+   The nine, bodies at their fullest step: replays/ all-seed-0 123, none-seed-0 141, none-seed-3 54;
+   judged/ ipad 156, phone-sideways 148, phone-upright 161, wide 130, 20261203-phone-upright 116,
+   20261205-wide 118.
+   WHAT THESE NUMBERS ARE AND ARE NOT. The draw calls are exact and the same on every machine that draws the
+   same pictures: they are the number a cut into more sheets moves. The time is this sandbox's software
+   card, not an iPad's: it says nothing of the iPad's frame (UNKNOWN: no iPad measured it), and three runs
+   lay 4.9 in a hundred apart, so a tenth is judged on this machine with half of it as noise.
+   PICKS (marked): the rule's numbers and window typed as named constants (`RULE`: the 95th of 100, a tenth,
+   `ipad`), since no file of the plan or of the data holds them; the densest ride is the densest of those
+   recorded in the window's own shape (a ride of another window's field is drawn with that window's edges);
+   the driven drive, three runs a site in turn, the middle 95th judged.
+   NOT DONE: the cut packs' own number. No cut pack stands on main or on a branch I know; when the sheets'
+   builder names its build, the row is one command: `node tests/doorways/draw-cost-check.mjs --beside
+   <its dist>`. T44 makes the stored rides anew (DV46), so today's row is measured again beside it then; the
+   check finds the densest step itself.
+
+3. MEASURED on the sha, each alone on this machine (nothing beside but text):
+   On df56ef8e: the seams 9:25:12 to 9:41:56 PM MT, 7 of 7, 1,002.7 s.
+   On the union 93d165c3: tsc 0 (9:42 PM); quick list 23 files, 137 tests; build 0 (9:43:09 PM); the seams
+   9:43:16 to 9:59:57 PM MT, 7 of 7 passed, 0 failed, 0 not built, 1,001.2 s (the played check 851.4 s, exit
+   0, the played row and the page's row each 0 bytes apart; the stand-in check 82.3 s); ledger --check PASS.
+   On 7d88ffc9 (93d165c3 and four new files under tests/doorways, two comment lines of the played check;
+   no seam reads the new files): tsc 0; quick list 24 files, 145 tests passed; ledger --check PASS.
+   THE WHOLE RUN, `nice -n 15 npm test`, alone: on c413a0df, 10:55:05 to 11:32:29 PM MT, exit 0:
+   1,127 files passed of 1,127; 17,683 tests passed, 0 failed, 6 expected fail, 77 skipped, 15 todo (17,781);
+   2,234.28 s by vitest's clock. No red file. Beside it on this machine: text written and the log polled,
+   nothing else. THROWN AWAY, not a fault: a whole run begun on 7d88ffc9 at 10:24:43 PM MT was stopped by me
+   at 10:30:28 PM for the join of T44 (points 5 and 6); nothing of it is counted.
+   The build on c413a0df: exit 0 (10:54 PM). The seams were NOT run again on 7d88ffc9 or c413a0df: they stand
+   measured on 93d165c3, and what came after is four files no seam reads, two comment lines and words.
+   The disk: 9.4 GB free of 25 before the whole run and after it (df); gc off in the clone.
+
+4. NOT DONE, said: L5 (the round after, not in this sha): its draft ran green once on df56ef8e (79 PASS, about
+   25 s more than the stand-in check's 1 min 54 s), was not committed; it still owes its red-first run on a
+   build without afa2cbe4 and one line's wording. The helper's numbers by kind in the forecast (not ruled).
+   A count of the unpacked pictures off the card (needs a word from the kit). Level rows for the packs of a
+   boss, a giant, a lord (when the sheets' builder names them).
+
+5. THE JOIN OF T44, MEASURED alone on the union head a3d67a98 (it holds the sheets' builder's packs
+   38f7b427), 10:30:59 to 10:41:44 PM MT: tsc 0, build 0, `picture-memory-check.mjs --write` (main's, without
+   the heavy ride) 10:31:22 to 10:41:43 PM exit 0, the ledger made anew and --check PASS, `git status` empty:
+   NOT A BYTE of pipeline/PICTURE-MEMORY.page.json or .tsv differs from what that head holds. The page's rows
+   as before (wide 25,473,044 / 1,720,340; iPad 28,157,972 / 1,867,796; upright 10,145,800 / 1,769,480;
+   sideways 27,512,840 / 1,835,016). The ledger there: land 1 peak 289.9 MB of 300 (the menus 54 pictures,
+   27.7 MB, the kit's node.open.webp gone). Mailed 10:53 PM MT, one line, no sha. NOT MEASURED there: the
+   played peak beside the land (that check is in this sha, not in that head).
+
+6. THE PROBE OF T44's HEAD a3d67a98 (the lead's ask of 10:29 PM MT), mailed 10:54 PM MT. Nothing built; the
+   scripts and 106 stills stand under /tmp on this machine and are not committed. The built page in headless
+   Chrome 159.0.8154.6 on the software card, alone, the four windows: in the capture address (the game's doors
+   press the Ride, the keys steer small circles, 90 s ridden a window, stills at 1, 2, 4, 7, 10, 15, 20, 30,
+   40, 50, 60, 75, 90 s and at each hand, then Pause and the Settings over it), and at the plain address in
+   each device's own shape (wide 1920x1080 at 1; iPad 1024x768 at 2; phones 393x852 and 852x393 at 3) with a
+   real click or tap on the Ride.
+   FAULTS, as a fresh eye meets them (all MEASURED by still or by trace unless said):
+   a. The ride pauses itself in this browser on the three touch shapes: the ride stands 1.5 to 1.7 s after
+      the tap, then Pause opens 0.3 to 3 s later (iPad at step 38, phone sideways at step 2) with no blur and
+      no hidden event. The cause: frame gaps of 350 to 1,200 ms on the software card meet the plan's stall
+      rule (`frameStallPauseS`, core.ts: "A stalled frame is a focus lost"). The Pause gives no word why.
+      UNKNOWN on a real card. A 2 s screenshot does the same on wide. On wide the live ride ran 24.6 steps a
+      second of 60 (the software card; the plan's six steps a frame at most).
+   b. Settings > Sound, all four windows: a name and a value (100%, 80%, On) and no slider, track or switch;
+      on the upright phone each volume row is a tall box with its lower half empty. The controls exist
+      (`setting:audio_master_pct`, `_music_pct`, `_sfx_pct`, `_mute_background`). UNKNOWN whether owed art.
+   c. The Title, all four: the plain words "ART OWED: Title painting" on a flat purple ground; on the iPad
+      the RIDE (x 48 to 960 of 2048) is off the axis of the centred title.
+   d. The level up, all four: each card says "New" twice (the tag, and under the name); "Evolves Censer"
+      beside "Evolves with Gilded Spurs"; Troll's Heart's four lines stand tight to the card's edge on both
+      phones (not cut).
+   e. Under a hand the HUD's level seal loses its star (wide, iPad, upright phone); on the sideways phone the
+      hand and Pause drop the HUD and leave a red bar "90 / 100" with no label.
+   f. A struck enemy is drawn as a whole white body for the flash (2 of 18 wide stills). No standing pale
+      line: every body enlarged has a dark edge.
+   g. Low: by 40 to 60 s the horde packs into one tight block of about 24 bodies; gold 0 after 44 to 53 kills
+      in three windows (3 at 87 s on wide). UNKNOWN whether as the rules mean (the circles were mine).
+   GOOD, MEASURED: page faults 0 and outside requests 0 in every window and run. The plain address to the
+   Title 0.84 to 1.28 s. The first launch goes Title, Ride, "Hold to ride", HUD with no screen between. 90 s
+   a window: levels 3 to 4, hands, Pause, Settings all open. A hand refuses a press for some steps after it
+   opens (upright phone 14 presses, the others 1): read as the guard, not a fault (my reading, not checked
+   against the plan's line).
+   A FAULT OF THE PROBE ITSELF, kept so it is not made again: a touch window opened at its full pixel size
+   with a scale of 1 (2556x1179 at 1) is no phone to the live page (it lays the iPad's layout in the
+   middle); the live page is probed in the device's own shape (852x393 at 3).
+   NOT MEASURED: sound, a real GPU, a real phone or iPad, Defeat and Victory, the menus after the first run.
+
+7. FOR THE UNION WITH T44, said before it bites: T44's packs moved pipeline/PICTURE-MEMORY.tsv (the menus 54
+   pictures, the peak 289.9 MB) and this sha moved it too (the two lines `# played`, the peak 290.1 MB on
+   t43's packs). On the union the file is made anew, never mended by hand: `picture-memory-check.mjs --write`
+   and the ledger again, on the main T44 leaves once it is named. The stored rides made anew by T44 (DV46)
+   move the heavy ride's steps and may move the played row's bytes: measured then, not now.
+
+
 ## Dec 4, 2026, 8:32 PM MT: the join of t43 (no sha of mine); the row judged in tenths; L2 in its true form, green; the page on the 76.6 MB between the ledger's sum and the played peak
 
 1. THE JOIN OF T43 (the lead's mails of 7:34 and 7:58 PM MT). On the sheets' sha 24523517 (one commit over the
