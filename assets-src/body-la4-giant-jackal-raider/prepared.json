@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "BUILT: 16 takes made, 38 keys cut of 38 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la4_giant_jackal_raider",
  "name": "Giant Jackal Raider",
  "land": 4,
@@ -51,18 +51,18 @@
  "drawn": false,
  "look": {
   "file": "passed-in/look-giant-jackal-raider-crop.png",
-  "of": "original/t1_look.png",
-  "ofSha256": "4feab5f328dd599c6edd0a8f6ac52e6f55d3fc577d31bf73319a07cb6b4a006e",
+  "of": "original/t2_look.png",
+  "ofSha256": "6ad835d24e91115339877b3299f32dc92057dfd7f3e7335a708ba086e67e58c3",
   "box": [
-   34,
-   25,
-   1530,
-   1013
+   258,
+   9,
+   1074,
+   1244
   ],
-  "w": 1544,
-  "h": 1036,
-  "bytes": 1476271,
-  "sha256": "33ad562929fe292dafd666f4c2cd27ff34eb31ecee396b8d88e26537c2c7c8d7",
+  "w": 864,
+  "h": 1283,
+  "bytes": 1168901,
+  "sha256": "45c959ef7ae831e3a46af9c958f4180b974a9c29fb5d306606c979ce77873dd6",
   "margin": 24,
   "paintOnEdge": {
    "left": 0,
@@ -473,7 +473,7 @@
      "quote": "Strike (2 poses across 0.30 s): travel pose, drives off hind legs stretched flat mid-lunge; impact pose, tears both scimitars outward in a wide cross-slash at the leading edge as damage starts"
     }
    ],
-   "pick": "two keys, the card's own count (`game-plan/ENEMIES-behaviours.md` l.157 gives the regular's move three; this card dresses it on a travel pose and an impact pose): a QUESTION to the lead, my pick the card.",
+   "pick": "two keys, the card's own count (`game-plan/ENEMIES-behaviours.md` l.157 gives the regular's move three; this card dresses it on a travel pose and an impact pose): the card, RULED by the lead (Dec 4, 2026, 3:53 PM MT).",
    "tool": "generate_image",
    "model": "gpt_image_2_6_flare",
    "background": "transparent"
@@ -642,6 +642,98 @@
    "background": "transparent"
   }
  ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try stood hunched and low, with its tail and its blades stretched out to the sides, so that it was wider than it was tall, and its blades were thin and pale. This figure stands upright and is clearly TALLER than it is wide; its tail is up, close behind its back; its two blades are broad and dark.",
+   "reworded": "the lead's ruling of Dec 4, 2026, 3:53 PM and 4:00 PM MT: his keys are asked more upright, tail high and close, the blades broad in deep shaded bronze with one bright edge, the war paint a broad band of deep indigo; a sheet copies its look, so the look is asked in the words every sheet now carries"
+  }
+ ],
+ "built": {
+  "keys": 38,
+  "keyNames": [
+   "cutin-recovery-1",
+   "cutin-recovery-2",
+   "cutin-recovery-3",
+   "cutin-strike-1",
+   "cutin-strike-2",
+   "cutin-tell-1",
+   "cutin-tell-2",
+   "cutin-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4",
+   "death-5",
+   "death-6",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "pace-1",
+   "pace-2",
+   "pace-3",
+   "pounce-crouch-1",
+   "pounce-recovery-1",
+   "pounce-recovery-2",
+   "pounce-recovery-3",
+   "pounce-strike-1",
+   "pounce-tell-1",
+   "pounce-tell-2",
+   "pounce-tell-3",
+   "pounce-travel-1",
+   "rest-1",
+   "rest-2"
+  ],
+  "sheets": [
+   "original/t1_cutinrecovery.png",
+   "original/t1_cutinstrike.png",
+   "original/t1_cutintell.png",
+   "original/t1_deatha.png",
+   "original/t1_deathb.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_pace.png",
+   "original/t1_pouncerecovery.png",
+   "original/t1_pouncestrike.png",
+   "original/t1_pouncetell.png",
+   "original/t1_rest.png"
+  ],
+  "clips": {
+   "move": 3,
+   "pace": 3,
+   "entry": 3,
+   "rest": 2,
+   "open": 2,
+   "flinch": 2,
+   "cutin-tell": 3,
+   "cutin-strike": 2,
+   "cutin-recovery": 3,
+   "pounce-tell": 3,
+   "pounce-travel": 1,
+   "pounce-strike": 1,
+   "pounce-crouch": 1,
+   "pounce-recovery": 3,
+   "death": 6
+  },
+  "reference": {
+   "file": "passed-in/look-giant-jackal-raider-crop.png",
+   "measure": "height",
+   "px": 565,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "feet"
+ },
  "made": [
   {
    "file": "t1_look",
@@ -664,8 +756,354 @@
    "h": 1024,
    "bytes": 2359022,
    "sha256": "4feab5f328dd599c6edd0a8f6ac52e6f55d3fc577d31bf73319a07cb6b4a006e",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 4, 2026, 4:05 PM MT: the lead ruled (3:53 PM MT) that he reads as a raider beside the Boar and that his keys are asked more upright, tail high and close; a sheet copies its look, so the look is taken again. It stays in original/ as the first look the lead saw, on the sheets of proof/. AS BOOKED: KEPT as the first look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; the scimitars heavier and notched. FAULT: the card's band of cracked war paint across the snout is not to be seen. The inside of the mouth and of the ear is pink, as the regular's is. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN16-2-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1436793,
+   "sha256": "6ad835d24e91115339877b3299f32dc92057dfd7f3e7335a708ba086e67e58c3",
    "kept": true,
-   "why": "KEPT as the first look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; the scimitars heavier and notched. FAULT: the card's band of cracked war paint across the snout is not to be seen. The inside of the mouth and of the ear is pink, as the regular's is. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+   "why": "KEPT as the look, a working picture: upright and taller than wide, the tail high and close behind the back, the two blades broad in dark shaded bronze with a bright notched edge, a dark indigo band across the top of the snout. The first of the two takes the lead allowed for his height. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2032,
+   "h": 774,
+   "bytes": 1418067,
+   "sha256": "3cc6900f259af51b9f4afccee8b129ee0003dbe391344a40e652f92293185b02",
+   "kept": true,
+   "why": "KEPT: three keys of the bound, the card's low run: gathered, stretched long and level with the tail out behind, the landing. Lower than the look, as the card's run asks. MEASURED: the tool gave 2032x774 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:07 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pace",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2007134,
+   "sha256": "31e53be775a21b93b338cd61dc2abb8efad6003366c5f77fd9780929638328e2",
+   "kept": true,
+   "why": "KEPT: three keys of the walk, upright and tall, the tail high and close in all three, the blades held as in the look. (A first call of this sheet at 4:05 PM MT ended in an error of the service and gave no file: no take.) MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 1952,
+   "h": 806,
+   "bytes": 1398372,
+   "sha256": "9de26f485a414bf1acc2e21097362b39abb563e6c2ab5030fd5babcdd7180f1c",
+   "kept": true,
+   "why": "KEPT: the low leap with the blades swept back; on all fours with the blades flat on the ground; sprung upright with the jaws open and the blades low to its sides. MEASURED: the tool gave 1952x806 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1735077,
+   "sha256": "168b3cf9bf1d84e81e19bbc8fd7096c95ca0eafbeeb15ed2fb2b8be560a1c2f1",
+   "kept": true,
+   "why": "KEPT: upright, one blade low and forward and one cocked back over the shoulder; the same rolled onto the toes with the head pushed forward. The tail high and close in both. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1479679,
+   "sha256": "34bebf99c6d89b7f2f1da90857dd73c0ee037441a8d83bd82562084ac68b2dd4",
+   "kept": true,
+   "why": "KEPT: sat back on its haunches with both blade tips on the ground and the tongue out; the same with the head hung, the ears flat and the tail slack on the ground. Reads as spent and open. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1728899,
+   "sha256": "fa4a0eeebc9e2fe9f7424b9f33590fe40c8c321ae7ed45156da948a6d74ad2f9",
+   "kept": true,
+   "why": "KEPT: the head thrown back in a yelp with the front blade jerked wide; then braced low on both feet. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutintell",
+   "w": 2138,
+   "h": 735,
+   "bytes": 1773437,
+   "sha256": "9801a8390e88e3e17a0a83f58c93a33e576342296ed549b05253b6d4a4ac7e28",
+   "kept": true,
+   "why": "KEPT: the foot planted; the hips dropped with the tail pulled straight; held low with the two blades crossed beneath the chin. The crossed blades are the tell, and they read dark and broad. MEASURED: the tool gave 2138x735 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutinstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1694509,
+   "sha256": "6d67aad6b665e6b5cf570d5d0bfac8f5b0ddccbec471a14ef6ece0302a9c653e",
+   "kept": true,
+   "why": "KEPT: the travel stretched flat with the blades ahead; the impact with both blades flung wide to either side. Two keys, the card's count. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutinrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1819140,
+   "sha256": "8a6c201b30fa96b0668d497eecbdc63f2f45f483957835dc4c0873ccd1c54ce3",
+   "kept": true,
+   "why": "KEPT: the feet skidded apart with the blades wide and low; the blades hanging at its sides; upright with the head turned back over the shoulder. The blades are never crossed. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetell",
+   "w": 2138,
+   "h": 735,
+   "bytes": 1551147,
+   "sha256": "475a1e9228d46c0f139ef7921f3eabc135bc591369be349852c97146a9e70be0",
+   "kept": true,
+   "why": "KEPT: the belly dropped low; the haunches lifted with the claws dug in; the blades swept back along the ribs. Lower than any other wind-up. MEASURED: the tool gave 2138x735 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncestrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1556028,
+   "sha256": "6449a21990088c849406b0db8a8c2a808a9c1f6efd7f2342fb2425c5768dfb3b",
+   "kept": true,
+   "why": "KEPT: the travel in the air with the blades trailing; the impact with both blades swung forward before the muzzle; the low landing crouch with the head turned. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncerecovery",
+   "w": 1946,
+   "h": 808,
+   "bytes": 1533863,
+   "sha256": "30dc05a0541020f103bfc86714fa7b0dd22a84499e352239d98566de31891b8d",
+   "kept": true,
+   "why": "KEPT: the skid, leaning back with the arms flung out; standing with both blades hanging to the ground; sunk on its haunches, panting. MEASURED: the tool gave 1946x808 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_deatha",
+   "piece": "death-a",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_deatha",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1683722,
+   "sha256": "0c7613d30311877e674280ffb533d94c2eed9fec938a2b05bd7f12f2d05da37a",
+   "kept": true,
+   "why": "KEPT: struck with the head thrown back; the blades fallen flat and the hands open; onto both palms with the head hung. FAULT: in the struck key the near hand is open and one blade alone is in sight, where both were asked still in its hands; taken for a key held a little over a tenth of a second. MEASURED: the tool gave 2172x724 where 16:9 was asked; 7 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_deathb",
+   "piece": "death-b",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:05 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_deathb",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1160074,
+   "sha256": "8331103e05f80407d7542081fc223fe6729f71ec2b2a1f32874ab26d083a0c01",
+   "kept": true,
+   "why": "KEPT: sunk on knees and forearms under the wrap; rolled low on its side; the same flatter and smaller. The two blades lie flat beside it in all three. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

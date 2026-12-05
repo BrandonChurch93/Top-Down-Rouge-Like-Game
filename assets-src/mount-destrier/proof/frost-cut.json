@@ -34,11 +34,11 @@
       50,
       64
      ],
-     "framePixels": 1198,
+     "framePixels": 1394,
      "changedOutsideTheFrame": 0,
      "horsesEdgeKept": 22,
      "seamPixels": 0,
-     "seamWorstLevels": 0.67
+     "seamWorstLevels": 0.6
     },
     "gallop-2": {
      "eye": [
@@ -67,11 +67,11 @@
       49,
       62
      ],
-     "framePixels": 1150,
+     "framePixels": 1328,
      "changedOutsideTheFrame": 0,
      "horsesEdgeKept": 12,
      "seamPixels": 0,
-     "seamWorstLevels": 0.49
+     "seamWorstLevels": 0.58
     },
     "gallop-3": {
      "eye": [
@@ -100,11 +100,11 @@
       49,
       61
      ],
-     "framePixels": 1054,
+     "framePixels": 1276,
      "changedOutsideTheFrame": 0,
      "horsesEdgeKept": 19,
      "seamPixels": 0,
-     "seamWorstLevels": 0.53
+     "seamWorstLevels": 0.5
     },
     "gallop-4": {
      "eye": [
@@ -133,11 +133,11 @@
       51,
       65
      ],
-     "framePixels": 1321,
+     "framePixels": 1497,
      "changedOutsideTheFrame": 0,
      "horsesEdgeKept": 25,
      "seamPixels": 0,
-     "seamWorstLevels": 0.84
+     "seamWorstLevels": 0.99
     },
     "gallop-5": {
      "eye": [
@@ -166,11 +166,11 @@
       52,
       66
      ],
-     "framePixels": 1339,
+     "framePixels": 1542,
      "changedOutsideTheFrame": 0,
      "horsesEdgeKept": 18,
      "seamPixels": 0,
-     "seamWorstLevels": 0.62
+     "seamWorstLevels": 1.19
     },
     "gallop-6": {
      "eye": [
@@ -199,7 +199,7 @@
       51,
       65
      ],
-     "framePixels": 1261,
+     "framePixels": 1478,
      "changedOutsideTheFrame": 0,
      "horsesEdgeKept": 17,
      "seamPixels": 1,
@@ -232,11 +232,11 @@
       52,
       65
      ],
-     "framePixels": 1254,
+     "framePixels": 1501,
      "changedOutsideTheFrame": 0,
      "horsesEdgeKept": 8,
      "seamPixels": 0,
-     "seamWorstLevels": 0.8
+     "seamWorstLevels": 0.82
     },
     "halt-2": {
      "eye": [
@@ -265,11 +265,11 @@
       49,
       62
      ],
-     "framePixels": 1094,
+     "framePixels": 1312,
      "changedOutsideTheFrame": 0,
      "horsesEdgeKept": 7,
      "seamPixels": 0,
-     "seamWorstLevels": 0.5
+     "seamWorstLevels": 0.59
     },
     "rear-1": {
      "eye": [
@@ -296,13 +296,13 @@
      ],
      "frame": [
       56,
-      62
+      63
      ],
-     "framePixels": 1531,
+     "framePixels": 1768,
      "changedOutsideTheFrame": 0,
      "horsesEdgeKept": 13,
      "seamPixels": 0,
-     "seamWorstLevels": 0.64
+     "seamWorstLevels": 0.76
     },
     "rear-2": {
      "eye": [
@@ -328,13 +328,13 @@
       46
      ],
      "frame": [
-      62,
-      57
+      63,
+      54
      ],
-     "framePixels": 1446,
+     "framePixels": 1568,
      "changedOutsideTheFrame": 0,
      "horsesEdgeKept": 13,
-     "seamPixels": 3,
+     "seamPixels": 2,
      "seamWorstLevels": 8.79
     }
    }
@@ -343,6 +343,6 @@
  "madeFrom": {
   "what": "the horse keys, their edges and the frost frames, each path with its sha256, a line a file, sorted",
   "files": 40,
-  "sha256": "233de72fae65f54e3033aa0d78c1e8a0076818c85b6f45cad2482a30925d04a0"
+  "sha256": "e156e98eb405b452638e8c6e4fb522d747be05f85f5c3a40271e0daec50dbe75"
  }
 }

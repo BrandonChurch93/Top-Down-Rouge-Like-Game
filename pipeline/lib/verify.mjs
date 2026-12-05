@@ -37,7 +37,13 @@ export function verifyData(dataDir, root, overridesFile) {
     if (p.source === 'prose') {
       // a setting the plan states only in its words: the line must hold the words, and the words the value's own text
       const number = typeof s.raw === 'string' ? s.raw.split(' ')[0] : null;
+      const o = overrides.get(name);
       if (text === undefined || !p.words || !text.includes(p.words)) differ.push({ name, why: `${p.file}:${p.line} does not hold the plan's words the setting was read from` });
+      else if (o) {
+        // it has a line of the overrides: the words hold the plan's value the line was written against, and the data the new one
+        if (o.file !== p.file || o.line !== p.line || !p.words.includes(o.plan)) differ.push({ name, why: `the override was written against ${o.file}:${o.line} = ${o.plan}; the plan's words there do not hold that` });
+        else if (s.raw !== o.next || s.overridden !== true) differ.push({ name, why: `the data holds ${s.raw}, the override says ${o.next}` });
+      } else if (s.overridden) differ.push({ name, why: 'the data holds a changed value of the plan\'s words and the overrides have no line for it' });
       else if (s.kind === 'colour') {
         // a colour of the plan's words: the words hold it as the plan writes it
         if (typeof s.raw !== 'string' || s.value !== s.raw || !p.words.includes(s.raw)) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the colour ${JSON.stringify(s.raw)}` });

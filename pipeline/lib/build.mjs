@@ -41,6 +41,7 @@ import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
 import { readLawful, checkLawful } from './lawful.mjs';
+import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -120,6 +121,12 @@ export function buildData(root, opt = {}) {
   const proseSettings = readProseSettings(new Map(mds.map((m) => [m.path, m.md])), planDir, settings, { path: proseWhere, text: fs.readFileSync(path.join(root, proseWhere), 'utf8') });
   Object.assign(settings, proseSettings.values);
   Object.assign(settingsProv, proseSettings.provenance);
+  // A line of the overrides that names one of them is laid now, as a line of a setting the plan names is: against
+  // the file and line the setting was read from and the value as the plan's words write it (figures, or the word
+  // where the plan writes the number as a word). The provenance keeps the plan's words and the line's record.
+  const overProse = proseOverrides.filter((o) => Object.hasOwn(proseSettings.values, o.setting));
+  applyOverrides(settings, settingsProv, overProse, overridesName);
+  for (const o of overProse) proseOverrides.splice(proseOverrides.indexOf(o), 1);
 
   // The settings an addendum of the kit lays (the plan asks for them and gives no number): one place for all of them,
   // pipeline/addenda.where.tsv. An addendum that is read is a source of the manifest beside the plan's files.
@@ -686,6 +693,11 @@ export function buildData(root, opt = {}) {
     return r;
   })();
 
+  // The numbers of the kit cards a ruling holds (pipeline/LAWFUL.cards.tsv): no setting, and no line of the
+  // overrides reaches them, so the plan's own value is held and a change of the plan that breaks a rule stops here.
+  const lawfulCardsName = 'pipeline/LAWFUL.cards.tsv';
+  const lawfulCardRows = checkLawfulCards(kitCards.values, views.values.kitNumbers, readLawfulCards(fs.readFileSync(path.join(root, lawfulCardsName), 'utf8'), lawfulCardsName), lawfulCardsName);
+
   // What fires each sound cue: the plan's cue rows and its own map of which thing uses which sound, read by the
   // sound owner's rules, with the names of the events from pipeline/sound-triggers.where.tsv.
   const soundWhere = 'pipeline/sound-triggers.where.tsv', coveragePath = `${soundDir}/coverage.tsv`;
@@ -877,5 +889,5 @@ export function buildData(root, opt = {}) {
   counts.roleCaps = roleCaps.counts;
   counts.touchStickPlace = touchStickPlace.counts;
   counts.hitFlashMost = hitFlashMost.counts;
-  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
+  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, lawfulCards: { path: lawfulCardsName, rows: lawfulCardRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }
