@@ -2,7 +2,7 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 112 files, 59,899,260 B (59.9 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 124 files, 63,142,612 B (63.1 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
@@ -10,7 +10,7 @@ THE BASE OF THE KIT: 112 files, 59,899,260 B (59.9 MB): every picture of the pac
 | OPENS OUT OF PLAY: in one step, the ride standing still under it | 62 | 45,597,164 | 45.6 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
-| OUTSIDE A RIDE ALONE: no moment of a ride names it | 6 | 1,478,208 | 1.5 |
+| OUTSIDE A RIDE ALONE: no moment of a ride names it | 18 | 4,721,560 | 4.7 |
 
 OF WHAT OPENS OUT OF PLAY, named by the chest's three alone (evolve_fuse_choice, evolution, fusion), which open only from a chest that already stands: 5 files, 4,410,920 B (4.4 MB).
 
@@ -32,7 +32,7 @@ The widest draw of a file is its own width times the largest scale it is drawn a
 
 CUT WIDER THAN ANY USE: 18 files, 14,556,848 B loaded (14.6 MB). REASONED from the measure, nothing cut: each at its widest draw would load 13,013,216 B, 1,543,632 B less (1.5 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 49 files.
 
-DRAWN LARGER THAN CUT in some window: 49 files; in a judged window: 31. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 6.
+DRAWN LARGER THAN CUT in some window: 49 files; in a judged window: 31. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 18.
 
 The largest free trims, by the bytes a cut to the widest draw would give back:
 
@@ -224,8 +224,20 @@ The 49 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/icon.hits_taken.png` | 33 x 36 | 4,752 | 93 (2.806; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 68 | -60 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm |  |  |
 | `kit/button.disabled.run970.webp` | 1724 x 180 | 1,241,280 | 1724 (1.000; 3840 x 2160; save_notices/other_tab_computer) | 862 | 0 |  |  | save_notices, settings |  |  |
 | `icon/icon-maskable-512.png` | 512 x 512 | 1,048,576 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/bar.boss.track.rim.png` | 2048 x 94 | 770,048 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/bar.health.track.rim.png` | 943 x 130 | 490,360 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/scroll.track.rim.png` | 206 x 538 | 443,312 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/bar.xp.track.rim.png` | 2048 x 52 | 425,984 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/bar.escape.track.rim.png` | 1271 x 80 | 406,720 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/bar.groove.track.rim.png` | 1254 x 73 | 366,168 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
 | `icon/icon-any-192.png` | 192 x 192 | 147,456 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
 | `icon/icon-maskable-192.png` | 192 x 192 | 147,456 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
 | `icon/apple-touch-icon.png` | 180 x 180 | 129,600 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/bar.health.track.well.under.png` | 168 x 130 | 87,360 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/bar.escape.track.well.under.png` | 222 x 80 | 71,040 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/bar.boss.track.well.under.png` | 160 x 94 | 60,160 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/scroll.track.well.under.png` | 206 x 59 | 48,616 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/bar.groove.track.well.under.png` | 148 x 73 | 43,216 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
+| `kit/bar.xp.track.well.under.png` | 146 x 52 | 30,368 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
 | `icon/favicon-32.png` | 32 x 32 | 4,096 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |
 | `icon/favicon-16.png` | 16 x 16 | 1,024 | not drawn by the page |  |  |  |  |  |  | no row of the register and no hold: an export of the app's icon, which the page does not draw |

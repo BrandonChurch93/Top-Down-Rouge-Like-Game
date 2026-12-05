@@ -20,7 +20,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { REDRAWN, REDRAWN_STATUS, ROOT, SRC, TRIM_PX, build, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
+import { REDRAWN, REDRAWN_STATUS, ROOT, SRC, TRIM_PX, build, sizeOf, withoutRim } from '../../../pipeline/art/ui_kit.mjs';
 import { REDRAW } from '../../../pipeline/art/ui_kit.trim.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
@@ -164,7 +164,8 @@ describe('the five pictures a judged window draws larger than they were cut, pai
       const before = bare.register.parts[name]!;
       // A row whose picture is not painted again is the row it was, whole, and ships the file it shipped.
       if (!FIVE.includes(name)) {
-        expect(row, `${name} is not painted again`).toEqual(before);
+        // (but for the words of its rim: the build without the five holds no rims, a rim being made of the track as shipped)
+        expect(withoutRim(row), `${name} is not painted again`).toEqual(before);
         expect(Buffer.from(made.files.get(row.file)!).equals(Buffer.from(bare.files.get(row.file)!)), `${name}: ${row.file} ships as before`).toBe(true);
         continue;
       }
@@ -172,7 +173,7 @@ describe('the five pictures a judged window draws larger than they were cut, pai
       // But for its px, its take and its status, the row it was: its kind, a number in pt, who asks it, when it is held.
       const MOVED = ['size', 'frame', 'redrawn', 'status', 'take', 'from', ...(TRIM_PX as string[])];
       const rest = (r: Part): Record<string, unknown> => Object.fromEntries(Object.entries(r).filter(([k]) => !MOVED.includes(k)));
-      expect(rest(row), `${name}: but for its px, its take and its status, the row it was`).toEqual(rest(before));
+      expect(rest(withoutRim(row) as Part), `${name}: but for its px, its take and its status (and its rim's words: see above), the row it was`).toEqual(rest(before));
       expect(row.trimmed, `${name} is no trimmed picture`).toBeUndefined();
       for (const k of TRIM_PX as string[]) {
         const was = (before as unknown as Record<string, unknown>)[k];

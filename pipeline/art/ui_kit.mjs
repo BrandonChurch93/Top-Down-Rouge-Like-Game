@@ -407,6 +407,36 @@ const MADE = 'made/part.json';
 export const WELLS = 'wells/wells.json';
 export const WELL_FILE = (name) => `kit/${name}.well.png`;
 /**
+ * The rims (row O1446 of the list of what is owed; the lead's rulings of Dec 5, 2026, 7:36 AM MT, "make the rim
+ * picture in the same child", and of 7:48 AM MT, "bar.boss.dread stays as it is; no tile for the floor"). A fill
+ * laid over its track and shown inside the shape of the well leaves a dark row along its edge: where the well
+ * meets the rim a px of the screen holds a part of each, and under the part the fill does not cover lies the
+ * track's dark floor. With the fill grown beneath a rim laid over it nothing dark is left. For every track with a `well_mask`
+ * that has room for it, two pictures made by assets-src/ui-kit/rims/make.py of the track and the shape AS THIS
+ * BUILD SHIPS THEM, and three words on the row:
+ *   `rim`         kit/<name>.rim.png: the track with its well cut clear, the track's size; laid as the track is,
+ *                 in the track's place, OVER the fill and in the fill's own holder, so that it shows only
+ *                 inside the shape, and no farther along the run than the fill lies. The track stays under.
+ *   `well_under`  kit/<name>.well.under.png: where the two may show, white and whole, the well grown beneath
+ *                 the rim; the track's two ends px for px and a short run of one column between them, so it is
+ *                 laid in the track's own slices as `well_mask` is (never whole on the track's box).
+ *   `under`       how far the painter grows a fill's box toward the well's walls, in the track's px.
+ * What was measured before this was picked stands in the script's head and in the kit's test of the rims.
+ * Nothing of the screens reads the words yet (src/ui/kit-register.ts, `addressesOf`, loads `file` and
+ * `well_mask`): a bar is drawn as it was until the painter's side swaps; then `well_mask` leaves these rows.
+ * A track with neither says nothing; the index says why.
+ */
+export const RIMS = 'rims/rims.json';
+/** The two pictures of a rim: the word of the register's row, the word of the index's row, the file. */
+export const RIM_FILES = [
+  ['rim', 'rim', (name) => `kit/${name}.rim.png`],
+  ['well_under', 'shape', (name) => `kit/${name}.well.under.png`],
+];
+/** Every picture a row of the register holds: its own, the shape of its well, and the two of its rim. */
+export const picturesOf = (row) => [row.file, row.well_mask, ...RIM_FILES.map(([word]) => row[word])];
+/** A row without the words of its rim: what it is in a build given other pictures than the kit ships, which holds no rims. */
+export const withoutRim = (row) => Object.fromEntries(Object.entries(row).filter(([word]) => word !== 'under' && !RIM_FILES.some(([w]) => w === word)));
+/**
  * The bands of the frames (KIT 13; the lead's order of Dec 3, 2026, 3:35 PM MT, and its ruling of 3:44 PM MT, on
  * the third screens agent's question: "THE BAND IS AS DRAWN ... band_pt is a list of four numbers in pt in the
  * order left, top, right, bottom"). How far a frame's painted band reaches in from its edge, read on the frame's
@@ -1008,7 +1038,7 @@ export function holdsOf(root, parts) {
           // size (src/ui/kit-register.ts l.659, `floorOf`). The floor is held as its frame is (the third
           // screens agent's fault of Dec 4, 2026, 3:10 PM MT: floor.iron was let go, and Level up draws it).
           const floor = name === stood && row.kind === 'frame' && row.fixed !== true && e.floor !== false ? parts[typeof e.floor === 'string' ? e.floor : row.floor] : undefined;
-          for (const file of [row.file, row.well_mask, floor?.file]) {
+          for (const file of [...picturesOf(row), floor?.file]) {
             if (!file) continue;
             const list = askedBy.get(file) ?? [];
             if (!list.includes(screen)) list.push(screen);
@@ -1026,13 +1056,13 @@ export function holdsOf(root, parts) {
     for (const screen of row.awaited_by ?? []) {
       if (!runScreens.has(screen) && !menuScreens.has(screen)) { faults.push(`${name} is awaited by ${screen}, a screen of neither half of the data`); continue; }
       // (And the mask of its well, where it is a track: the two are laid together.)
-      for (const file of [row.file, row.well_mask]) if (file && (runScreens.has(screen) || (over.has(screen) && over.get(screen) === null))) (standing(screen) === 'ride' ? inRun : overLand).add(file);
+      for (const file of picturesOf(row)) if (file && (runScreens.has(screen) || (over.has(screen) && over.get(screen) === null))) (standing(screen) === 'ride' ? inRun : overLand).add(file);
     }
   }
   const holds = new Map();
   for (const row of Object.values(parts)) {
     const built = (row.built_into ?? []).length > 0;
-    for (const file of [row.file, row.well_mask]) {
+    for (const file of picturesOf(row)) {
       if (!file) continue;
       // The stronger word wins a file, in the order of HOLDS.
       const word = built || inRun.has(file) ? HOLDS[0] : overLand.has(file) ? HOLDS[1] : HOLDS[2];
@@ -1093,6 +1123,44 @@ export function build(root = ROOT, given = {}) {
   const redrawn = given.redrawn ?? (existsSync(join(root, SRC, REDRAWN)) ? readJson(join(root, SRC, REDRAWN)).rows ?? {} : {});
   /** The size of a row's picture as its file lies in the game: the trimmed or the redrawn file's, else as before any trim. */
   const sizeOut = (name) => trim[shipsAs(name)]?.size ?? redrawn[shipsAs(name)]?.size ?? sizeIn(name);
+  // The rims (RIMS), by their track. `given.rims` is the rims' own script's and a test's: the build with other rows, or none.
+  // A build that is given other pictures than the kit ships (`narrow`, `trim`, `redrawn`: a measure's, a test's) is one
+  // with no rims: a rim is made of the track as the kit ships it, and of no other.
+  const asShipped = given.narrow === undefined && given.trim === undefined && given.redrawn === undefined;
+  const ownRims = given.rims === undefined && asShipped;
+  const rimsIndex = ownRims && existsSync(join(root, SRC, RIMS)) ? readJson(join(root, SRC, RIMS)) : {};
+  const rims = given.rims ?? rimsIndex.rows ?? {};
+  const rimless = rimsIndex.none ?? {};
+  /** The shipped pictures of the rims: path to the track's name, the word and the picture's size. */
+  const rimFiles = new Map();
+  /** The two pictures of a track's rim, shipped beside it and held to the track and the shape they were made of; null where the track has none. */
+  const rimOf = (name, file, mask) => {
+    const r = rims[name];
+    const again = `run ${SRC}/rims/make.py`;
+    if (!r) {
+      if (ownRims && typeof rimless[name] !== 'string') faults.push(`${name}: a track with the shape of a well, and ${SRC}/${RIMS} holds neither its rim nor why it has none (${again})`);
+      return null;
+    }
+    if (r.of !== file || r.of_sha256 !== sha256(files.get(file)) || r.mask !== mask || r.mask_sha256 !== sha256(files.get(mask))) { faults.push(`${name}: its rim was made of another picture or another shape than the kit ships now (${SRC}/${RIMS}: ${again})`); return null; }
+    if (!(Number.isInteger(r.under) && r.under > 0)) { faults.push(`${name}: ${SRC}/${RIMS} gives no room under its rim (${again})`); return null; }
+    const [w, h] = sizeOf(files.get(file), file);
+    const out = { under: r.under };
+    for (const [word, key, pathOf] of RIM_FILES) {
+      const from = `${SRC}/${r[key]?.file}`;
+      if (!r[key] || !existsSync(join(root, from))) { faults.push(`${name}: the picture ${from} is not there (${again})`); return null; }
+      const bytes = readFileSync(join(root, from));
+      if (sha256(bytes) !== r[key].sha256) faults.push(`${name}: ${from} is not the file ${SRC}/${RIMS} holds (sha256)`);
+      const size = sizeOf(bytes, from);
+      // The rim is the track's size; the shape is narrower along the run and as tall as the track across it.
+      const fits = key === 'shape' ? (r.turned === true ? size[0] === w && size[1] <= h : size[1] === h && size[0] <= w) : size[0] === w && size[1] === h;
+      if (!fits) faults.push(`${name}: ${from} is ${size.join(' x ')}, its track ${w} x ${h}`);
+      const path = pathOf(name);
+      files.set(path, bytes);
+      rimFiles.set(path, { track: name, word, size });
+      out[word] = path;
+    }
+    return out;
+  };
   /** The redrawn bytes of a shipped file, held to its index, to the record's file it stands for and to its take; null where the file is not redrawn. */
   const redrawnOf = (out, from, bytes) => {
     const r = redrawn[out];
@@ -1284,6 +1352,10 @@ export function build(root = ROOT, given = {}) {
       out.well = mask.well;
       if (JSON.stringify(mask.well) !== JSON.stringify(mask.record)) out.well_record = mask.record;
       out.well_mask = mask.file;
+      // The rim and the narrow shape (RIMS) ride beside the two; nothing of the screens reads them yet.
+      const rim = rimOf(name, pic.file, mask.file);
+      if (rim) for (const [word] of RIM_FILES) out[word] = rim[word];
+      if (rim) out.under = rim.under;
     }
     // A row whose picture is made smaller (TRIM) gives every px of its picture in the made file's px, and says
     // what it was. (The numbers in pt, `slice_pt` and `band_pt`, are of the drawing and do not move.)
@@ -1527,6 +1599,9 @@ export function build(root = ROOT, given = {}) {
     const track = wellFiles.get(path);
     // (The mask of a track painted again larger, REDRAWN, is read on the made picture: traced as that picture is.)
     if (track) { const [w, h] = sizeOut(track); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(`kit/${track}${path.slice(path.lastIndexOf('.'))}`, track) ?? [`${SRC}/${kit.rows[track].original}`] }; continue; }
+    // A picture of a rim: made by assets-src/ui-kit/rims/make.py from its track's picture and the shape of its well: traced as the track is.
+    const rim = rimFiles.get(path);
+    if (rim) { const [w, h] = rim.size; frames[`${path.slice('kit/'.length, path.lastIndexOf('.'))}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(shipsAs(rim.track), rim.track) ?? [`${SRC}/${kit.rows[rim.track].original}`] }; continue; }
     // An export of the app's icon: made by assets-src/ui-kit/icon/make.py from the take and the picked original.
     const cut = iconFiles.get(path);
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
