@@ -1,5 +1,5 @@
 {
-  "note": "Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file's px. `recut`: the pieces made again from their takes, each with the height of its widest draw. `redrawn`: the pictures painted again larger, by the file each ships as: the kept take it is made of (`take`), the record's picture it stands for (`of`, `from`), the largest scale a judged window draws that picture at and where (`scale`, `widest`), the record's cut lines and where each comes to lie, the made size, and the numbers of each row in the made file's px. Read by assets-src/ui-kit/trim/make.py, assets-src/ui-kit/pieces/make.py and assets-src/ui-kit/redrawn/make.py.",
+  "note": "Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut, and the pictures outside the base that BESIDE_THE_BASE names (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file's px. `recut`: the pieces made again from their takes, each with the height of its widest draw. `redrawn`: the pictures painted again larger, by the file each ships as: the kept take it is made of (`take`), the record's picture it stands for (`of`, `from`), the largest scale a judged window draws that picture at and where (`scale`, `widest`), the record's cut lines and where each comes to lie, the made size, and the numbers of each row in the made file's px. Read by assets-src/ui-kit/trim/make.py, assets-src/ui-kit/pieces/make.py and assets-src/ui-kit/redrawn/make.py.",
   "windows": [
     "1920 x 1080",
     "2048 x 1536",
@@ -10,6 +10,15 @@
     "3840 x 2160"
   ],
   "recut": {
+    "button.seat": {
+      "high": 236,
+      "scale": 1,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "abandon_confirm/abandon_computer",
+        "how": "stand-in"
+      }
+    },
     "icon.close": {
       "high": 86,
       "scale": 1,
@@ -327,6 +336,67 @@
     }
   },
   "rows": {
+    "kit/badge.iron.png": {
+      "of": "assets-src/ui-kit/pieces/badge.iron.png",
+      "of_sha256": "f2fd546ef0727b1b446512405639e02aa2a2eb7a47ded69f813bacf48797c0c7",
+      "from": [
+        1151,
+        1061
+      ],
+      "scale": 0.06786050895381715,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "stable/earned_mount_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          215,
+          15
+        ],
+        [
+          936,
+          64
+        ],
+        [
+          1151,
+          79
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          1061,
+          72
+        ]
+      ],
+      "size": [
+        79,
+        72
+      ],
+      "rows": {
+        "badge": {
+          "caps": [
+            15,
+            15
+          ]
+        },
+        "badge.iron": {
+          "caps": [
+            15,
+            15
+          ]
+        }
+      }
+    },
     "kit/bar.boss.notch.webp": {
       "of": "assets-src/ui-kit/original/bar.boss.notch.notch.webp",
       "of_sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",

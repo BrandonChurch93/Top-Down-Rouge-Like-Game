@@ -30,7 +30,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { RIMS, RIM_FILES, ROOT, SRC, build, picturesOf, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
+import { MASK_BESIDE_RIM, RIMS, RIM_FILES, ROOT, SRC, build, picturesOf, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the pack or decodes pictures: the suite names a limit of its own, not the runner's
  * (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes
@@ -50,8 +50,14 @@ const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) a
 /** The two pictures of a rim: the word of the register's row, the word of the index's row, the file. */
 const PICTURES = RIM_FILES as unknown as [string, 'rim' | 'shape', (name: string) => string][];
 const sha256 = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
-/** The tracks: every row of the register with the shape of a well, read from the register and not from the index. */
-const tracks = Object.entries(parts).filter(([, r]) => typeof r.well_mask === 'string' && r.copy_of === undefined).map(([name]) => name).sort();
+/**
+ * The kit built with no rims: what the rims' own script reads (assets-src/ui-kit/rims/make.py). Every track says
+ * the shape of its well there (`well_mask`), whether or not that shape still ships beside a rim (MASK_BESIDE_RIM).
+ */
+const rimless = build(ROOT, { rims: {} }) as { register: object; files: Map<string, Uint8Array>; faults: string[] };
+const shapes = (rimless.register as { parts: Record<string, Row> }).parts;
+/** The tracks: every row with the shape of a well, read from that register and not from the index. */
+const tracks = Object.entries(shapes).filter(([, r]) => typeof r.well_mask === 'string' && r.copy_of === undefined).map(([name]) => name).sort();
 const rimmed = tracks.filter((name) => typeof parts[name]!.rim === 'string');
 
 const WHOLE = 255;
@@ -63,7 +69,7 @@ function lying(img: Picture, turned: boolean): Picture {
   for (let y = 0; y < img.height; y += 1) for (let x = 0; x < img.width; x += 1) out.set(img.data.subarray((y * img.width + x) * 4, (y * img.width + x) * 4 + 4), (x * img.height + y) * 4);
   return { width: img.height, height: img.width, data: out };
 }
-const png = (path: string, turned: boolean): Picture => lying(decodePng(Buffer.from(files.get(path)!), path) as Picture, turned);
+const png = (path: string, turned: boolean, from = files): Picture => lying(decodePng(Buffer.from(from.get(path)!), path) as Picture, turned);
 /** Where a picture is whole (its alpha), as a grid of 0 and 1. */
 const wholeOf = (img: Picture): Uint8Array => { const out = new Uint8Array(img.width * img.height); for (let i = 0; i < out.length; i += 1) out[i] = img.data[i * 4 + 3] === WHOLE ? 1 : 0; return out; };
 /** A grid grown by one px, slanted neighbours with the straight ones; nothing grows past the picture. */
@@ -96,7 +102,7 @@ function picturesFor(name: string) {
   const turned = row.turned === true;
   const rim = png(row.rim!, turned);
   const narrow = png(row.well_under!, turned);
-  const mask = png(row.well_mask!, turned);
+  const mask = png(shapes[name]!.well_mask!, turned, rimless.files);
   const well = wholeOf(mask);
   return { row, turned, rim, narrow, mask, well, w: rim.width, h: rim.height, shape: widened(narrow, rim.width, row.caps!) };
 }
@@ -119,8 +125,11 @@ describe('the rims: the two pictures of a track with the shape of a well', { tim
       // Made of the track and of the shape the kit ships now, and of no other.
       expect(mine.of, name).toBe(row.file);
       expect(mine.of_sha256, name).toBe(sha256(files.get(row.file)!));
-      expect(mine.mask, name).toBe(row.well_mask);
-      expect(mine.mask_sha256, name).toBe(sha256(files.get(row.well_mask!)!));
+      expect(mine.mask, name).toBe(shapes[name]!.well_mask);
+      expect(mine.mask_sha256, name).toBe(sha256(rimless.files.get(shapes[name]!.well_mask!)!));
+      // The shape of today rides beside the rim while the painter's side reads it, and not after (MASK_BESIDE_RIM).
+      expect(row.well_mask, name).toBe(MASK_BESIDE_RIM ? shapes[name]!.well_mask : undefined);
+      expect(files.has(shapes[name]!.well_mask!), name).toBe(MASK_BESIDE_RIM);
       expect(row.under, name).toBe(mine.under);
       expect(mine.under, name).toBeGreaterThanOrEqual(1);
       expect(mine.under, name).toBeLessThanOrEqual(mine.room);
@@ -158,6 +167,35 @@ describe('the rims: the two pictures of a track with the shape of a well', { tim
       }
       expect(rows[name]!.under, name).toBeUndefined();
     }
+  });
+
+  it('once the painter has swapped, the shape of today leaves a row that has a rim, and its file the pack; a row without a rim keeps its own', () => {
+    expect(rimless.faults).toEqual([]);
+    const after = build(ROOT, { maskBeside: false }) as { register: object; files: Map<string, Uint8Array>; faults: string[] };
+    const beside = build(ROOT, { maskBeside: true }) as { register: object; files: Map<string, Uint8Array>; faults: string[] };
+    expect(after.faults).toEqual([]);
+    expect(beside.faults).toEqual([]);
+    const [rowsAfter, rowsBeside] = [(after.register as { parts: Record<string, Row> }).parts, (beside.register as { parts: Record<string, Row> }).parts];
+    const gone: string[] = [];
+    for (const name of tracks) {
+      const shape = shapes[name]!.well_mask!;
+      expect(rowsBeside[name]!.well_mask, name).toBe(shape);
+      expect(beside.files.has(shape), shape).toBe(true);
+      if (rimmed.includes(name)) {
+        expect(rowsAfter[name]!.well_mask, name).toBeUndefined();
+        expect(after.files.has(shape), shape).toBe(false);
+        expect(rowsAfter[name]!.rim, name).toBe(rowsBeside[name]!.rim);
+        expect(rowsAfter[name]!.well_under, name).toBe(rowsBeside[name]!.well_under);
+        gone.push(shape);
+      } else {
+        expect(rowsAfter[name]!.well_mask, name).toBe(shape);
+        expect(after.files.has(shape), shape).toBe(true);
+      }
+    }
+    // Nothing else leaves, and no frame of the pack names a file that left.
+    expect([...beside.files.keys()].filter((f) => !after.files.has(f)).sort()).toEqual(gone.sort());
+    const frames = (JSON.parse(Buffer.from(after.files.get('pack.json')!).toString('utf8')) as { frames: Record<string, unknown> }).frames;
+    for (const name of rimmed) expect(frames[`${name}.well/whole`], name).toBeUndefined();
   });
 
   it('a picture of a rim is held as its track is held, and the pack traces it to what its track is traced to', () => {

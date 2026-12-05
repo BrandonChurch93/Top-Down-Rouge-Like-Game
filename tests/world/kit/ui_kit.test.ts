@@ -527,9 +527,11 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // The Defeat art's two cuts are two more; their `take` is the picked picture's byte copy (their own test below).
     // KIT 24: the two chests seen from the front and the divider's arm and star are four more, each from a kept take (ui_kit.offered.test.ts).
     // KIT 31: the Title's four paintings, each from a kept take, and its rider, a cut of the approved picture's byte copy (ui_kit.title.test.ts).
+    // KIT 36: the square tick badge is one more, in the place of the record's row of `badge`'s state `iron` (ui_kit.badge.test.ts).
+    // KIT 36: the round seat of a button's icon is one more, offered ahead of the layouts (ui_kit.offered.test.ts).
     const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
     const PICKED = [...CUT, 'art.title.rider'];
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {

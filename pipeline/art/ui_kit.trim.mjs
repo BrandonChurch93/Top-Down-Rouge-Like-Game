@@ -62,7 +62,11 @@ const HAIR = 1e-6;
 /** A box of the page is compared to this many places of a px. */
 const BOX_PLACES = 4;
 /** The pieces made from a take by one reduction (assets-src/ui-kit/pieces/make.py, its last branch): made again at their widest draw. */
-export const RECUT = ['icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume'];
+export const RECUT = ['button.seat', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume'];
+// (KIT 36, `button.seat`, the round seat of a button's icon: offered ahead of the layouts, ui_kit.mjs `OFFERED`.
+// Until a layout lays it the measure lays it in its stand-in's own box, a button's whole box
+// (ui_kit.base_draws.mjs, HOW `stand-in`), so it is made as high as the tallest of those buttons is drawn: no
+// window can draw it under its cut. From the day a layout lays it, it is made at its own widest draw.)
 /**
  * The pictures painted again larger, each with its kept take (the tool's file, untouched, under original/takes/;
  * the words of each call, the model and the measures of each take: assets-src/ui-kit/RECIPE.md, KIT 34).
@@ -91,7 +95,15 @@ const MASKED = 'a track with a well\'s mask: its well was ruled pixel by pixel, 
  * table then goes; a request for kit/REQUESTS.md is with the lead).
  */
 export const MEASURED_AS_CUT = { 'kit/panel.frame.webp': 'a test of the screens holds its band in px of the picture as cut (tests/ui/binders/codex_band.json): it stays as it is until that test reads the row\'s own px' };
-const NOTE = 'Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file\'s px. `recut`: the pieces made again from their takes, each with the height of its widest draw. `redrawn`: the pictures painted again larger, by the file each ships as: the kept take it is made of (`take`), the record\'s picture it stands for (`of`, `from`), the largest scale a judged window draws that picture at and where (`scale`, `widest`), the record\'s cut lines and where each comes to lie, the made size, and the numbers of each row in the made file\'s px. Read by assets-src/ui-kit/trim/make.py, assets-src/ui-kit/pieces/make.py and assets-src/ui-kit/redrawn/make.py.';
+/**
+ * A PICTURE OUTSIDE THE BASE THAT IS TRIMMED BY THE SAME PLAN (KIT 36): the square tick badge is a plate made of
+ * its take as the tool drew it, 1151 by 1061 px (assets-src/ui-kit/pieces/make.py), held with the menus, and the
+ * page draws it no taller than a small part of that. Shipped whole it would be loaded at more than four megabytes
+ * and laid many times smaller than it is cut; it is reduced once, by the plan of a plate (its height a whole px,
+ * each cap and its run made by itself), to its widest draw of every window.
+ */
+export const BESIDE_THE_BASE = ['kit/badge.iron.png'];
+const NOTE = 'Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut, and the pictures outside the base that BESIDE_THE_BASE names (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file\'s px. `recut`: the pieces made again from their takes, each with the height of its widest draw. `redrawn`: the pictures painted again larger, by the file each ships as: the kept take it is made of (`take`), the record\'s picture it stands for (`of`, `from`), the largest scale a judged window draws that picture at and where (`scale`, `widest`), the record\'s cut lines and where each comes to lie, the made size, and the numbers of each row in the made file\'s px. Read by assets-src/ui-kit/trim/make.py, assets-src/ui-kit/pieces/make.py and assets-src/ui-kit/redrawn/make.py.';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const whole = (v) => Math.max(1, Math.ceil(v - HAIR));
@@ -205,7 +217,7 @@ export async function planOfKit(root = ROOT) {
   const rows = {};
   const left = [];
   for (const [file, f] of [...of].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    if (f.hold !== BASE || recutFiles.has(file) || maskOf.has(file) || Object.hasOwn(redrawn, file)) continue;
+    if ((f.hold !== BASE && !BESIDE_THE_BASE.includes(file)) || recutFiles.has(file) || maskOf.has(file) || Object.hasOwn(redrawn, file)) continue;
     const d = draws.get(file);
     if (!d) continue;
     const scale = d.all.scale;
