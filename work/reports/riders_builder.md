@@ -3,7 +3,7 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
-## AT T43'S CUT: THE GATE HUNT, R125'S CUT CASE, THE LONG RIDES, LA1.8 (Dec 4, 2026, 8:31 PM MT)
+## AT T43'S CUT: THE GATE HUNT, R125'S CUT CASE, THE LONG RIDES, LA1.8 (Dec 4, 2026, 8:29 PM MT)
 
 No code. All of it MEASURED on the bare cut origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 by scratch
 files that are not committed (a copy of the cut's tree in memory; the probes of out/work/), niced, one thing at a
