@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES 32, R130: the Chime Caller's Cadence writes the contract's Enemy.rallyRefreshedAt on the tick of its pulse (Dec 5, 2026, 3:11 AM MT), branch agent/elites, code rev 85e245a644f7a01888c7d69ff18578e68b62c79d
+## ELITES 32, R130: the Chime Caller's Cadence writes the contract's Enemy.rallyRefreshedAt on the tick of its pulse (Dec 5, 2026, 3:10 AM MT), branch agent/elites, code rev 85e245a644f7a01888c7d69ff18578e68b62c79d
 
 THE ORDER (the lead, Dec 4, 2026, 11:03 PM MT): "the contract has a new word, Enemy.rallyRefreshedAt ... Your play.ts
 l.904 to l.907 holds a refresh of its own (a named elites rally by host.link): write the word there too, red first,
