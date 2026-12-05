@@ -17,6 +17,16 @@
 // rules' ticks in a second: the whole tell from its first tick to its last, then the strike's first tick
 // held for the card's strike (a crossing's: a quarter second), with the bodies. THE BODIES STAND STILL in
 // it: every picture is the lay at one tick of the rules, only the lane's clock runs. No film is committed.
+// THE SECOND SHEET'S STILLS (`--looks`; the lead's ruling of Dec 5, 2026, 12:43 PM MT: "the second sheet lays
+// BOTH beside one another at the game size, on the Charge lane and in the train ... Also ... the Charge lane with
+// the filled pair OVER a faint swept wash ... as a third column"), to out/work/marks/chevron2/ where no `--out`
+// is given: for a Charge lane the looks `open`, `filled`, `swept` of the lane's two, for a Stampede lane the
+// looks `open`, `filled` of the train, each asked of the page by its name (dev/chevron-hand.ts):
+//   floor                 as above
+//   <look>-NN             the tell NN hundredths run in that look, no body on it
+//   today-NN              the same tick as the game draws the lane today
+//   bodies-<look>-NN, bodies-today-NN   with the bodies, at the tell's first tick (a Charge lane's) and its half
+// With `--clip --look <look>` the film is of that look: clip-<land>-<window>-<lane>-<look>.mp4.
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The PNGs go to out/work/marks/chevron/ (git ignores it), with FACTS.json beside them: for each still the
 // window, the pixels to one L, the places on the screen of the lane's middle, its first end, the rider and
@@ -35,7 +45,11 @@ const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`chevron still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 const lands = typeof a.lands === 'string' ? a.lands.split(',') : ['LA1'];
 const lanes = typeof a.lanes === 'string' ? a.lanes.split(',') : ['charge', 'stampede'];
-const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/chevron';
+const OUT = typeof a.out === 'string' ? a.out : a.looks ? 'out/work/marks/chevron2' : 'out/work/marks/chevron';
+// The second sheet's looks of each lane, and the name the page is asked each by (dev/chevron-hand.ts, chevronWordOf).
+const LOOKS = { charge: { open: 'two.open', filled: 'two.filled', swept: 'two.swept' }, stampede: { open: 'train.open', filled: 'train.filled' } };
+// The shares at which the second sheet's looks are shot with the bodies: a Charge lane's maker stands on its first end.
+const WITH_BODIES = { charge: [0, 50], stampede: [50] };
 const PAGE = '/src/world/marks/dev/pack.html';
 // The shares of the tell: the fixture's three moments (references/prompts/mark_paint.py, STEPS) and the two between.
 const SHARES = [0, 25, 50, 75, 90, 100];
@@ -49,6 +63,20 @@ for (const pc of SHARES) {
 }
 SHOTS.push(['live-a', { marks: 'live', pack: 'none' }]);
 SHOTS.push(['live-b', { marks: 'live', pack: 'none', word: false }]);
+/** The second sheet's shots of a lane. */
+function looksShots(lane) {
+  const shots = [['floor', { marks: 'none', pack: 'none' }]];
+  const nn = (pc) => String(pc).padStart(2, '0');
+  for (const pc of SHARES) {
+    for (const [look, name] of Object.entries(LOOKS[lane])) shots.push([`${look}-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, chevrons: name }]);
+    shots.push([`today-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, word: false }]);
+  }
+  for (const pc of WITH_BODIES[lane]) {
+    for (const [look, name] of Object.entries(LOOKS[lane])) shots.push([`bodies-${look}-${nn(pc)}`, { marks: 'tell', pack: 'free', share: pc / 100, chevrons: name }]);
+    shots.push([`bodies-today-${nn(pc)}`, { marks: 'tell', pack: 'free', share: pc / 100, word: false }]);
+  }
+  return shots;
+}
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -88,11 +116,12 @@ try {
         const { hz, tell, strike } = await page.evaluate((q) => window.packDev.laneTicks(q), lane);
         if (a.clip) {
           const held = lane === 'stampede' ? Math.round(hz / 4) : strike;
-          const word = a.without ? { word: false } : {};
+          if (typeof a.look === 'string' && !LOOKS[lane][a.look]) throw new Error(`${lane}: there is no look "${a.look}"`);
+          const word = a.without ? { word: false } : typeof a.look === 'string' ? { chevrons: LOOKS[lane][a.look] } : {};
           const frames = [];
           for (let k = 0; k <= tell; k++) frames.push({ marks: 'tell', pack: 'free', share: k / tell, ...word });
           for (let k = 0; k < held; k++) frames.push({ marks: 'live', pack: 'free', ...word });
-          const file = `${OUT}/clip-${land}-${name}-${lane}${a.without ? '-today' : ''}.mp4`;
+          const file = `${OUT}/clip-${land}-${name}-${lane}${a.without ? '-today' : typeof a.look === 'string' ? `-${a.look}` : ''}.mp4`;
           // An even picture for the film's coding: a column or a row of the floor's edge is repeated where the window is odd.
           const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(hz), '-c:v', 'png', '-i', '-', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0:color=black', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', at(file)], { stdio: ['pipe', 'inherit', 'inherit'] });
           const done = new Promise((yes, no) => { ff.on('close', (code) => (code === 0 ? yes() : no(new Error(`ffmpeg ended with ${code}`)))); ff.on('error', no); });
@@ -109,7 +138,7 @@ try {
           console.log(`chevron clip: ${file} ${width}x${height}, ${frames.length} pictures at ${hz} a second (${tell + 1} of the tell, ${held} of the strike's first tick), ${shas.size} unlike`);
           continue;
         }
-        for (const [shot, ask] of SHOTS) {
+        for (const [shot, ask] of a.looks ? looksShots(lane) : SHOTS) {
           const before = await page.evaluate(() => window.packDev.chevronsHanded());
           const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'lane', lane, ...ask });
           const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
@@ -120,7 +149,7 @@ try {
           // The page hands the word at each picture of a tell it draws where it is asked, and never elsewhere.
           const wanted = ask.marks === 'tell' && ask.word !== false;
           if (wanted ? handed === 0 : handed !== 0) throw new Error(`${lane} ${shot}: the page handed ${handed} lanes with the word`);
-          facts.push({ file, land, window: name, width, height, lane, shot, marks: ask.marks, share: ask.share ?? 0, hz, tellTicks: tell, word: ask.word !== false, bodies: ask.pack !== 'none', enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, middle: loaded.packs[0], from: loaded.packs[1], rider: loaded.packs[2], bodiesAt: loaded.packs.slice(3), handed, bytes: bytes.length, sha256: sha });
+          facts.push({ file, land, window: name, width, height, lane, shot, marks: ask.marks, share: ask.share ?? 0, hz, tellTicks: tell, word: ask.word !== false, ...(ask.chevrons ? { look: ask.chevrons } : {}), bodies: ask.pack !== 'none', enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, middle: loaded.packs[0], from: loaded.packs[1], rider: loaded.packs[2], bodiesAt: loaded.packs.slice(3), handed, bytes: bytes.length, sha256: sha });
           console.log(`chevron still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards (${handed} handed), ${bytes.length} bytes, sha256 ${sha}`);
         }
       }
@@ -131,7 +160,7 @@ try {
     if (errors.length) { failed = true; console.error(`chevron still: errors of the page: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/${a.clip ? (a.without ? 'CLIP-FACTS-today' : 'CLIP-FACTS') : 'FACTS'}.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/${a.clip ? (a.without ? 'CLIP-FACTS-today' : typeof a.look === 'string' ? `CLIP-FACTS-${a.look}` : 'CLIP-FACTS') : 'FACTS'}.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
   console.log(`chevron still: browser ${version}, drawn in ${drawing}; ${facts.length} stills in ${OUT}/`);
 } catch (e) {
   failed = true;
