@@ -1,0 +1,5047 @@
+{
+ "tree": "TREE: 92704867cc59e8e7435f377a858c14a8f4fb1adb, no uncommitted file of src/ or assets-src/",
+ "marksTree": "e85c4596a99ffab226aae7244aeb7173a2d5d81f",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "lays": {
+  "cut": {
+   "a": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 667,
+     "shown": 22,
+     "hidden": 9,
+     "both": 174,
+     "heldOnly": 26,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 667,
+     "keptFree": 3.3,
+     "wholeSeenHeld": 200,
+     "keptHeld": 0.8
+    },
+    "LA2 wide tell": {
+     "patches": 29,
+     "seenFree": 689,
+     "shown": 24,
+     "hidden": 5,
+     "both": 184,
+     "heldOnly": 13,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 689,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 197,
+     "keptHeld": 0.7
+    },
+    "LA5 wide live": {
+     "patches": 34,
+     "seenFree": 697,
+     "shown": 23,
+     "hidden": 11,
+     "both": 206,
+     "heldOnly": 25,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 697,
+     "keptFree": 3.4,
+     "wholeSeenHeld": 231,
+     "keptHeld": 0.8
+    },
+    "LA2 wide live": {
+     "patches": 31,
+     "seenFree": 724,
+     "shown": 28,
+     "hidden": 3,
+     "both": 216,
+     "heldOnly": 15,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 724,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 231,
+     "keptHeld": 0.7
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 32,
+     "seenFree": 986,
+     "shown": 25,
+     "hidden": 7,
+     "both": 284,
+     "heldOnly": 30,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 986,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 314,
+     "keptHeld": 0.8
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 43,
+     "seenFree": 1008,
+     "shown": 24,
+     "hidden": 19,
+     "both": 261,
+     "heldOnly": 33,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1008,
+     "keptFree": 3.2,
+     "wholeSeenHeld": 294,
+     "keptHeld": 0.7
+    },
+    "LA5 phoneUpright live": {
+     "patches": 34,
+     "seenFree": 1029,
+     "shown": 25,
+     "hidden": 9,
+     "both": 320,
+     "heldOnly": 31,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1029,
+     "keptFree": 3.6,
+     "wholeSeenHeld": 351,
+     "keptHeld": 0.8
+    },
+    "LA2 phoneUpright live": {
+     "patches": 49,
+     "seenFree": 1056,
+     "shown": 28,
+     "hidden": 21,
+     "both": 289,
+     "heldOnly": 43,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1056,
+     "keptFree": 3.2,
+     "wholeSeenHeld": 332,
+     "keptHeld": 0.7
+    }
+   },
+   "packs": [
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 86.7,
+     "thinned": 11.6,
+     "noMark": 1.8,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 341,
+      "leastFree": 367
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 124,
+       "toldUnderFree": 84,
+       "underHeld": 135,
+       "toldUnderHeld": 94,
+       "longestFree": 25,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 88,
+       "toldUnderFree": 82,
+       "underHeld": 111,
+       "toldUnderHeld": 104,
+       "longestFree": 4,
+       "longestHeld": 5
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 555,
+       "underNothing": 498,
+       "underIceTold": 52,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 89.4,
+     "thinned": 9.6,
+     "noMark": 1.0,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 72,
+      "leastFree": 114
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 184,
+       "toldUnderFree": 145,
+       "underHeld": 214,
+       "toldUnderHeld": 163,
+       "longestFree": 12,
+       "longestHeld": 17
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9933035714285714,
+      "edge": {
+       "px": 428,
+       "underNothing": 367,
+       "underIceTold": 56,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 84.0,
+     "thinned": 13.4,
+     "noMark": 2.6,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 372,
+      "leastFree": 427
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 121,
+       "toldUnderFree": 78,
+       "underHeld": 132,
+       "toldUnderHeld": 89,
+       "longestFree": 27,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 84,
+       "toldUnderFree": 75,
+       "underHeld": 111,
+       "toldUnderHeld": 101,
+       "longestFree": 5,
+       "longestHeld": 7
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 574,
+       "underNothing": 503,
+       "underIceTold": 58,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 87.1,
+     "thinned": 11.2,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 73,
+      "leastFree": 122
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 162,
+       "toldUnderFree": 117,
+       "underHeld": 210,
+       "toldUnderHeld": 140,
+       "longestFree": 14,
+       "longestHeld": 18
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9940872135994088,
+      "edge": {
+       "px": 442,
+       "underNothing": 370,
+       "underIceTold": 59,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 86.7,
+     "thinned": 11.7,
+     "noMark": 1.6,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 341,
+      "leastFree": 367
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 124,
+       "toldUnderFree": 84,
+       "underHeld": 135,
+       "toldUnderHeld": 94,
+       "longestFree": 25,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 88,
+       "toldUnderFree": 82,
+       "underHeld": 111,
+       "toldUnderHeld": 104,
+       "longestFree": 4,
+       "longestHeld": 5
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 555,
+       "underNothing": 498,
+       "underIceTold": 52,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 89.4,
+     "thinned": 9.7,
+     "noMark": 0.9,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 72,
+      "leastFree": 114
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 184,
+       "toldUnderFree": 145,
+       "underHeld": 214,
+       "toldUnderHeld": 163,
+       "longestFree": 12,
+       "longestHeld": 17
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9954268292682927,
+      "edge": {
+       "px": 428,
+       "underNothing": 367,
+       "underIceTold": 56,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 84.0,
+     "thinned": 13.5,
+     "noMark": 2.5,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 372,
+      "leastFree": 427
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 121,
+       "toldUnderFree": 78,
+       "underHeld": 132,
+       "toldUnderHeld": 89,
+       "longestFree": 27,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 84,
+       "toldUnderFree": 75,
+       "underHeld": 111,
+       "toldUnderHeld": 101,
+       "longestFree": 5,
+       "longestHeld": 7
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 574,
+       "underNothing": 503,
+       "underIceTold": 58,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 87.1,
+     "thinned": 11.2,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 73,
+      "leastFree": 122
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 162,
+       "toldUnderFree": 117,
+       "underHeld": 210,
+       "toldUnderHeld": 140,
+       "longestFree": 14,
+       "longestHeld": 18
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9963045084996305,
+      "edge": {
+       "px": 442,
+       "underNothing": 370,
+       "underIceTold": 59,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 87.5,
+     "thinned": 10.7,
+     "noMark": 1.8,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 482,
+      "leastFree": 560
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 159,
+       "toldUnderFree": 106,
+       "underHeld": 176,
+       "toldUnderHeld": 112,
+       "longestFree": 27,
+       "longestHeld": 32
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 95,
+       "toldUnderFree": 89,
+       "underHeld": 115,
+       "toldUnderHeld": 109,
+       "longestFree": 2,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9907692307692307,
+      "edge": {
+       "px": 659,
+       "underNothing": 613,
+       "underIceTold": 46,
+       "underIceLost": 0
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 88.8,
+     "thinned": 10.2,
+     "noMark": 1.0,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 93,
+      "leastFree": 153
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 215,
+       "toldUnderFree": 157,
+       "underHeld": 247,
+       "toldUnderHeld": 172,
+       "longestFree": 16,
+       "longestHeld": 22
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9929309407286568,
+      "edge": {
+       "px": 522,
+       "underNothing": 445,
+       "underIceTold": 66,
+       "underIceLost": 11
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 84.9,
+     "thinned": 12.5,
+     "noMark": 2.7,
+     "times": 1.36,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 540,
+      "leastFree": 646
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 155,
+       "toldUnderFree": 89,
+       "underHeld": 174,
+       "toldUnderHeld": 105,
+       "longestFree": 33,
+       "longestHeld": 33
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 88,
+       "toldUnderFree": 80,
+       "underHeld": 116,
+       "toldUnderHeld": 107,
+       "longestFree": 4,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9836065573770492,
+      "edge": {
+       "px": 685,
+       "underNothing": 619,
+       "underIceTold": 60,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 86.4,
+     "thinned": 11.8,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 93,
+      "leastFree": 160
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 191,
+       "toldUnderFree": 129,
+       "underHeld": 240,
+       "toldUnderHeld": 150,
+       "longestFree": 16,
+       "longestHeld": 23
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9939024390243902,
+      "edge": {
+       "px": 537,
+       "underNothing": 453,
+       "underIceTold": 65,
+       "underIceLost": 19
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 87.5,
+     "thinned": 10.9,
+     "noMark": 1.6,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 482,
+      "leastFree": 560
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 159,
+       "toldUnderFree": 106,
+       "underHeld": 176,
+       "toldUnderHeld": 112,
+       "longestFree": 27,
+       "longestHeld": 32
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 95,
+       "toldUnderFree": 89,
+       "underHeld": 115,
+       "toldUnderHeld": 109,
+       "longestFree": 2,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9937205651491365,
+      "edge": {
+       "px": 659,
+       "underNothing": 613,
+       "underIceTold": 46,
+       "underIceLost": 0
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 88.8,
+     "thinned": 10.2,
+     "noMark": 0.9,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 93,
+      "leastFree": 153
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 215,
+       "toldUnderFree": 157,
+       "underHeld": 247,
+       "toldUnderHeld": 172,
+       "longestFree": 16,
+       "longestHeld": 22
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9934747145187602,
+      "edge": {
+       "px": 522,
+       "underNothing": 445,
+       "underIceTold": 66,
+       "underIceLost": 11
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 84.9,
+     "thinned": 12.6,
+     "noMark": 2.6,
+     "times": 1.36,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 540,
+      "leastFree": 646
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 155,
+       "toldUnderFree": 89,
+       "underHeld": 174,
+       "toldUnderHeld": 105,
+       "longestFree": 33,
+       "longestHeld": 33
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 88,
+       "toldUnderFree": 80,
+       "underHeld": 116,
+       "toldUnderHeld": 107,
+       "longestFree": 4,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9836065573770492,
+      "edge": {
+       "px": 685,
+       "underNothing": 619,
+       "underIceTold": 60,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 86.4,
+     "thinned": 11.9,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 93,
+      "leastFree": 160
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 191,
+       "toldUnderFree": 129,
+       "underHeld": 240,
+       "toldUnderHeld": 150,
+       "longestFree": 16,
+       "longestHeld": 23
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9946695095948828,
+      "edge": {
+       "px": 537,
+       "underNothing": 453,
+       "underIceTold": 65,
+       "underIceLost": 19
+      }
+     }
+    }
+   ],
+   "loud": [
+    {
+     "row": "five",
+     "window": "wide",
+     "floor": "palest",
+     "pixels": 8199,
+     "mean": 32.051473048553355,
+     "p95": 48.825030846130396
+    },
+    {
+     "row": "hound",
+     "window": "wide",
+     "floor": "palest",
+     "pixels": 8770,
+     "mean": 31.422641451613877,
+     "p95": 48.861477044421505
+    },
+    {
+     "row": "five",
+     "window": "wide",
+     "floor": "darkest",
+     "pixels": 8213,
+     "mean": 32.518047673727345,
+     "p95": 49.10259014203774
+    },
+    {
+     "row": "hound",
+     "window": "wide",
+     "floor": "darkest",
+     "pixels": 8780,
+     "mean": 32.21543439816011,
+     "p95": 49.69740873791519
+    },
+    {
+     "row": "five",
+     "window": "phoneUpright",
+     "floor": "palest",
+     "pixels": 11938,
+     "mean": 31.99123197064989,
+     "p95": 48.5080127989366
+    },
+    {
+     "row": "hound",
+     "window": "phoneUpright",
+     "floor": "palest",
+     "pixels": 12765,
+     "mean": 31.76882225706388,
+     "p95": 48.89740135344342
+    },
+    {
+     "row": "five",
+     "window": "phoneUpright",
+     "floor": "darkest",
+     "pixels": 11952,
+     "mean": 32.34132527967266,
+     "p95": 48.755156920175374
+    },
+    {
+     "row": "hound",
+     "window": "phoneUpright",
+     "floor": "darkest",
+     "pixels": 12787,
+     "mean": 31.994289679944465,
+     "p95": 49.06930368689733
+    }
+   ]
+  },
+  "tall": {
+   "a": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 667,
+     "shown": 26,
+     "hidden": 5,
+     "both": 209,
+     "heldOnly": 23,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 667,
+     "keptFree": 3.3,
+     "wholeSeenHeld": 232,
+     "keptHeld": 0.8
+    },
+    "LA2 wide tell": {
+     "patches": 29,
+     "seenFree": 689,
+     "shown": 26,
+     "hidden": 3,
+     "both": 224,
+     "heldOnly": 19,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 689,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 243,
+     "keptHeld": 0.8
+    },
+    "LA5 wide live": {
+     "patches": 34,
+     "seenFree": 697,
+     "shown": 28,
+     "hidden": 6,
+     "both": 230,
+     "heldOnly": 25,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 697,
+     "keptFree": 3.4,
+     "wholeSeenHeld": 255,
+     "keptHeld": 0.9
+    },
+    "LA2 wide live": {
+     "patches": 31,
+     "seenFree": 724,
+     "shown": 27,
+     "hidden": 4,
+     "both": 249,
+     "heldOnly": 18,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 724,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 267,
+     "keptHeld": 0.8
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 32,
+     "seenFree": 986,
+     "shown": 27,
+     "hidden": 5,
+     "both": 322,
+     "heldOnly": 36,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 986,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 358,
+     "keptHeld": 0.9
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 43,
+     "seenFree": 1008,
+     "shown": 25,
+     "hidden": 18,
+     "both": 322,
+     "heldOnly": 41,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1008,
+     "keptFree": 3.2,
+     "wholeSeenHeld": 363,
+     "keptHeld": 0.8
+    },
+    "LA5 phoneUpright live": {
+     "patches": 34,
+     "seenFree": 1029,
+     "shown": 29,
+     "hidden": 5,
+     "both": 350,
+     "heldOnly": 35,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1029,
+     "keptFree": 3.6,
+     "wholeSeenHeld": 385,
+     "keptHeld": 0.9
+    },
+    "LA2 phoneUpright live": {
+     "patches": 49,
+     "seenFree": 1056,
+     "shown": 25,
+     "hidden": 24,
+     "both": 352,
+     "heldOnly": 47,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1056,
+     "keptFree": 3.2,
+     "wholeSeenHeld": 399,
+     "keptHeld": 0.8
+    }
+   },
+   "packs": [
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 86.7,
+     "thinned": 11.6,
+     "noMark": 1.8,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 341,
+      "leastFree": 367
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 124,
+       "toldUnderFree": 84,
+       "underHeld": 135,
+       "toldUnderHeld": 94,
+       "longestFree": 25,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 88,
+       "toldUnderFree": 82,
+       "underHeld": 111,
+       "toldUnderHeld": 104,
+       "longestFree": 4,
+       "longestHeld": 5
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 555,
+       "underNothing": 498,
+       "underIceTold": 52,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 89.4,
+     "thinned": 9.6,
+     "noMark": 1.0,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 72,
+      "leastFree": 114
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 184,
+       "toldUnderFree": 145,
+       "underHeld": 214,
+       "toldUnderHeld": 163,
+       "longestFree": 12,
+       "longestHeld": 17
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9933035714285714,
+      "edge": {
+       "px": 428,
+       "underNothing": 367,
+       "underIceTold": 56,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 84.0,
+     "thinned": 13.4,
+     "noMark": 2.6,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 372,
+      "leastFree": 427
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 121,
+       "toldUnderFree": 78,
+       "underHeld": 132,
+       "toldUnderHeld": 89,
+       "longestFree": 27,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 84,
+       "toldUnderFree": 75,
+       "underHeld": 111,
+       "toldUnderHeld": 101,
+       "longestFree": 5,
+       "longestHeld": 7
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 574,
+       "underNothing": 503,
+       "underIceTold": 58,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 87.1,
+     "thinned": 11.2,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 73,
+      "leastFree": 122
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 162,
+       "toldUnderFree": 117,
+       "underHeld": 210,
+       "toldUnderHeld": 140,
+       "longestFree": 14,
+       "longestHeld": 18
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9940872135994088,
+      "edge": {
+       "px": 442,
+       "underNothing": 370,
+       "underIceTold": 59,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 86.7,
+     "thinned": 11.7,
+     "noMark": 1.6,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 341,
+      "leastFree": 367
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 124,
+       "toldUnderFree": 84,
+       "underHeld": 135,
+       "toldUnderHeld": 94,
+       "longestFree": 25,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 88,
+       "toldUnderFree": 82,
+       "underHeld": 111,
+       "toldUnderHeld": 104,
+       "longestFree": 4,
+       "longestHeld": 5
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 555,
+       "underNothing": 498,
+       "underIceTold": 52,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 89.4,
+     "thinned": 9.7,
+     "noMark": 0.9,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 72,
+      "leastFree": 114
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 184,
+       "toldUnderFree": 145,
+       "underHeld": 214,
+       "toldUnderHeld": 163,
+       "longestFree": 12,
+       "longestHeld": 17
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9954268292682927,
+      "edge": {
+       "px": 428,
+       "underNothing": 367,
+       "underIceTold": 56,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 84.0,
+     "thinned": 13.5,
+     "noMark": 2.5,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 372,
+      "leastFree": 427
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 121,
+       "toldUnderFree": 78,
+       "underHeld": 132,
+       "toldUnderHeld": 89,
+       "longestFree": 27,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 84,
+       "toldUnderFree": 75,
+       "underHeld": 111,
+       "toldUnderHeld": 101,
+       "longestFree": 5,
+       "longestHeld": 7
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 574,
+       "underNothing": 503,
+       "underIceTold": 58,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 87.1,
+     "thinned": 11.2,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 73,
+      "leastFree": 122
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 162,
+       "toldUnderFree": 117,
+       "underHeld": 210,
+       "toldUnderHeld": 140,
+       "longestFree": 14,
+       "longestHeld": 18
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9963045084996305,
+      "edge": {
+       "px": 442,
+       "underNothing": 370,
+       "underIceTold": 59,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 87.5,
+     "thinned": 10.7,
+     "noMark": 1.8,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 482,
+      "leastFree": 560
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 159,
+       "toldUnderFree": 106,
+       "underHeld": 176,
+       "toldUnderHeld": 112,
+       "longestFree": 27,
+       "longestHeld": 32
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 95,
+       "toldUnderFree": 89,
+       "underHeld": 115,
+       "toldUnderHeld": 109,
+       "longestFree": 2,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9907692307692307,
+      "edge": {
+       "px": 659,
+       "underNothing": 613,
+       "underIceTold": 46,
+       "underIceLost": 0
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 88.8,
+     "thinned": 10.2,
+     "noMark": 1.0,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 93,
+      "leastFree": 153
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 215,
+       "toldUnderFree": 157,
+       "underHeld": 247,
+       "toldUnderHeld": 172,
+       "longestFree": 16,
+       "longestHeld": 22
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9929309407286568,
+      "edge": {
+       "px": 522,
+       "underNothing": 445,
+       "underIceTold": 66,
+       "underIceLost": 11
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 84.9,
+     "thinned": 12.5,
+     "noMark": 2.7,
+     "times": 1.36,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 540,
+      "leastFree": 646
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 155,
+       "toldUnderFree": 89,
+       "underHeld": 174,
+       "toldUnderHeld": 105,
+       "longestFree": 33,
+       "longestHeld": 33
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 88,
+       "toldUnderFree": 80,
+       "underHeld": 116,
+       "toldUnderHeld": 107,
+       "longestFree": 4,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9836065573770492,
+      "edge": {
+       "px": 685,
+       "underNothing": 619,
+       "underIceTold": 60,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 86.4,
+     "thinned": 11.8,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 93,
+      "leastFree": 160
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 191,
+       "toldUnderFree": 129,
+       "underHeld": 240,
+       "toldUnderHeld": 150,
+       "longestFree": 16,
+       "longestHeld": 23
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9939024390243902,
+      "edge": {
+       "px": 537,
+       "underNothing": 453,
+       "underIceTold": 65,
+       "underIceLost": 19
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 87.5,
+     "thinned": 10.9,
+     "noMark": 1.6,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 482,
+      "leastFree": 560
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 159,
+       "toldUnderFree": 106,
+       "underHeld": 176,
+       "toldUnderHeld": 112,
+       "longestFree": 27,
+       "longestHeld": 32
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 95,
+       "toldUnderFree": 89,
+       "underHeld": 115,
+       "toldUnderHeld": 109,
+       "longestFree": 2,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9937205651491365,
+      "edge": {
+       "px": 659,
+       "underNothing": 613,
+       "underIceTold": 46,
+       "underIceLost": 0
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 88.8,
+     "thinned": 10.2,
+     "noMark": 0.9,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 93,
+      "leastFree": 153
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 215,
+       "toldUnderFree": 157,
+       "underHeld": 247,
+       "toldUnderHeld": 172,
+       "longestFree": 16,
+       "longestHeld": 22
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9934747145187602,
+      "edge": {
+       "px": 522,
+       "underNothing": 445,
+       "underIceTold": 66,
+       "underIceLost": 11
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 84.9,
+     "thinned": 12.6,
+     "noMark": 2.6,
+     "times": 1.36,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 540,
+      "leastFree": 646
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 155,
+       "toldUnderFree": 89,
+       "underHeld": 174,
+       "toldUnderHeld": 105,
+       "longestFree": 33,
+       "longestHeld": 33
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 88,
+       "toldUnderFree": 80,
+       "underHeld": 116,
+       "toldUnderHeld": 107,
+       "longestFree": 4,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9836065573770492,
+      "edge": {
+       "px": 685,
+       "underNothing": 619,
+       "underIceTold": 60,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 86.4,
+     "thinned": 11.9,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 93,
+      "leastFree": 160
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 191,
+       "toldUnderFree": 129,
+       "underHeld": 240,
+       "toldUnderHeld": 150,
+       "longestFree": 16,
+       "longestHeld": 23
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9946695095948828,
+      "edge": {
+       "px": 537,
+       "underNothing": 453,
+       "underIceTold": 65,
+       "underIceLost": 19
+      }
+     }
+    }
+   ],
+   "loud": [
+    {
+     "row": "five",
+     "window": "wide",
+     "floor": "palest",
+     "pixels": 9199,
+     "mean": 31.65049826362071,
+     "p95": 48.505834863956224
+    },
+    {
+     "row": "hound",
+     "window": "wide",
+     "floor": "palest",
+     "pixels": 9590,
+     "mean": 31.2019939826315,
+     "p95": 48.505834863956224
+    },
+    {
+     "row": "five",
+     "window": "wide",
+     "floor": "darkest",
+     "pixels": 9221,
+     "mean": 32.21292700212427,
+     "p95": 48.69478173000735
+    },
+    {
+     "row": "hound",
+     "window": "wide",
+     "floor": "darkest",
+     "pixels": 9603,
+     "mean": 32.04105615542078,
+     "p95": 49.01138177843239
+    },
+    {
+     "row": "five",
+     "window": "phoneUpright",
+     "floor": "palest",
+     "pixels": 13379,
+     "mean": 31.78348887630029,
+     "p95": 48.15638826155024
+    },
+    {
+     "row": "hound",
+     "window": "phoneUpright",
+     "floor": "palest",
+     "pixels": 13959,
+     "mean": 31.58742002342165,
+     "p95": 48.49709869816673
+    },
+    {
+     "row": "five",
+     "window": "phoneUpright",
+     "floor": "darkest",
+     "pixels": 13421,
+     "mean": 32.044508890507565,
+     "p95": 48.231386000447564
+    },
+    {
+     "row": "hound",
+     "window": "phoneUpright",
+     "floor": "darkest",
+     "pixels": 13988,
+     "mean": 31.822303071423537,
+     "p95": 48.683466323393155
+    }
+   ]
+  },
+  "half": {
+   "a": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 667,
+     "shown": 23,
+     "hidden": 8,
+     "both": 181,
+     "heldOnly": 28,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 667,
+     "keptFree": 3.3,
+     "wholeSeenHeld": 209,
+     "keptHeld": 0.8
+    },
+    "LA2 wide tell": {
+     "patches": 29,
+     "seenFree": 689,
+     "shown": 24,
+     "hidden": 5,
+     "both": 185,
+     "heldOnly": 16,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 689,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 201,
+     "keptHeld": 0.8
+    },
+    "LA5 wide live": {
+     "patches": 34,
+     "seenFree": 697,
+     "shown": 24,
+     "hidden": 10,
+     "both": 214,
+     "heldOnly": 27,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 697,
+     "keptFree": 3.4,
+     "wholeSeenHeld": 241,
+     "keptHeld": 0.8
+    },
+    "LA2 wide live": {
+     "patches": 31,
+     "seenFree": 724,
+     "shown": 28,
+     "hidden": 3,
+     "both": 218,
+     "heldOnly": 25,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 724,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 243,
+     "keptHeld": 0.7
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 32,
+     "seenFree": 986,
+     "shown": 25,
+     "hidden": 7,
+     "both": 294,
+     "heldOnly": 34,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 986,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 328,
+     "keptHeld": 0.8
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 43,
+     "seenFree": 1008,
+     "shown": 26,
+     "hidden": 17,
+     "both": 270,
+     "heldOnly": 35,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1008,
+     "keptFree": 3.2,
+     "wholeSeenHeld": 305,
+     "keptHeld": 0.7
+    },
+    "LA5 phoneUpright live": {
+     "patches": 34,
+     "seenFree": 1029,
+     "shown": 27,
+     "hidden": 7,
+     "both": 333,
+     "heldOnly": 35,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1029,
+     "keptFree": 3.6,
+     "wholeSeenHeld": 368,
+     "keptHeld": 0.8
+    },
+    "LA2 phoneUpright live": {
+     "patches": 49,
+     "seenFree": 1056,
+     "shown": 32,
+     "hidden": 17,
+     "both": 300,
+     "heldOnly": 47,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1056,
+     "keptFree": 3.2,
+     "wholeSeenHeld": 347,
+     "keptHeld": 0.7
+    }
+   },
+   "packs": [
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 86.7,
+     "thinned": 11.6,
+     "noMark": 1.7,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 341,
+      "leastFree": 367
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 124,
+       "toldUnderFree": 84,
+       "underHeld": 135,
+       "toldUnderHeld": 94,
+       "longestFree": 25,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 88,
+       "toldUnderFree": 82,
+       "underHeld": 111,
+       "toldUnderHeld": 104,
+       "longestFree": 4,
+       "longestHeld": 5
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 555,
+       "underNothing": 498,
+       "underIceTold": 52,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 89.4,
+     "thinned": 9.6,
+     "noMark": 1.0,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 72,
+      "leastFree": 114
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 184,
+       "toldUnderFree": 145,
+       "underHeld": 214,
+       "toldUnderHeld": 163,
+       "longestFree": 12,
+       "longestHeld": 17
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9933035714285714,
+      "edge": {
+       "px": 428,
+       "underNothing": 367,
+       "underIceTold": 55,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 84.0,
+     "thinned": 13.4,
+     "noMark": 2.6,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 372,
+      "leastFree": 427
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 121,
+       "toldUnderFree": 78,
+       "underHeld": 132,
+       "toldUnderHeld": 89,
+       "longestFree": 27,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 84,
+       "toldUnderFree": 75,
+       "underHeld": 111,
+       "toldUnderHeld": 101,
+       "longestFree": 5,
+       "longestHeld": 7
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 574,
+       "underNothing": 503,
+       "underIceTold": 58,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 87.1,
+     "thinned": 11.2,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 74,
+      "leastFree": 122
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 162,
+       "toldUnderFree": 117,
+       "underHeld": 210,
+       "toldUnderHeld": 139,
+       "longestFree": 14,
+       "longestHeld": 18
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9940872135994088,
+      "edge": {
+       "px": 442,
+       "underNothing": 370,
+       "underIceTold": 59,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 86.7,
+     "thinned": 11.7,
+     "noMark": 1.6,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 341,
+      "leastFree": 367
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 124,
+       "toldUnderFree": 84,
+       "underHeld": 135,
+       "toldUnderHeld": 94,
+       "longestFree": 25,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 88,
+       "toldUnderFree": 82,
+       "underHeld": 111,
+       "toldUnderHeld": 104,
+       "longestFree": 4,
+       "longestHeld": 5
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 555,
+       "underNothing": 498,
+       "underIceTold": 52,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 89.4,
+     "thinned": 9.7,
+     "noMark": 0.9,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 72,
+      "leastFree": 114
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 184,
+       "toldUnderFree": 145,
+       "underHeld": 214,
+       "toldUnderHeld": 163,
+       "longestFree": 12,
+       "longestHeld": 17
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9954268292682927,
+      "edge": {
+       "px": 428,
+       "underNothing": 367,
+       "underIceTold": 55,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 84.0,
+     "thinned": 13.5,
+     "noMark": 2.5,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 372,
+      "leastFree": 427
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 121,
+       "toldUnderFree": 78,
+       "underHeld": 132,
+       "toldUnderHeld": 89,
+       "longestFree": 27,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 84,
+       "toldUnderFree": 75,
+       "underHeld": 111,
+       "toldUnderHeld": 101,
+       "longestFree": 5,
+       "longestHeld": 7
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 574,
+       "underNothing": 503,
+       "underIceTold": 58,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 87.1,
+     "thinned": 11.2,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 74,
+      "leastFree": 122
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 162,
+       "toldUnderFree": 117,
+       "underHeld": 210,
+       "toldUnderHeld": 139,
+       "longestFree": 14,
+       "longestHeld": 18
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9963045084996305,
+      "edge": {
+       "px": 442,
+       "underNothing": 370,
+       "underIceTold": 59,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 87.5,
+     "thinned": 10.7,
+     "noMark": 1.8,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 482,
+      "leastFree": 560
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 159,
+       "toldUnderFree": 106,
+       "underHeld": 176,
+       "toldUnderHeld": 112,
+       "longestFree": 27,
+       "longestHeld": 32
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 95,
+       "toldUnderFree": 89,
+       "underHeld": 115,
+       "toldUnderHeld": 111,
+       "longestFree": 2,
+       "longestHeld": 2
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9907692307692307,
+      "edge": {
+       "px": 659,
+       "underNothing": 613,
+       "underIceTold": 46,
+       "underIceLost": 0
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 88.8,
+     "thinned": 10.2,
+     "noMark": 1.0,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 94,
+      "leastFree": 153
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 215,
+       "toldUnderFree": 157,
+       "underHeld": 247,
+       "toldUnderHeld": 173,
+       "longestFree": 16,
+       "longestHeld": 21
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9929309407286568,
+      "edge": {
+       "px": 522,
+       "underNothing": 445,
+       "underIceTold": 66,
+       "underIceLost": 11
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 84.9,
+     "thinned": 12.5,
+     "noMark": 2.6,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 540,
+      "leastFree": 646
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 155,
+       "toldUnderFree": 89,
+       "underHeld": 174,
+       "toldUnderHeld": 105,
+       "longestFree": 33,
+       "longestHeld": 33
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 88,
+       "toldUnderFree": 80,
+       "underHeld": 116,
+       "toldUnderHeld": 107,
+       "longestFree": 4,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9836065573770492,
+      "edge": {
+       "px": 685,
+       "underNothing": 619,
+       "underIceTold": 60,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 86.4,
+     "thinned": 11.8,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 94,
+      "leastFree": 160
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 191,
+       "toldUnderFree": 129,
+       "underHeld": 240,
+       "toldUnderHeld": 151,
+       "longestFree": 16,
+       "longestHeld": 23
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9939024390243902,
+      "edge": {
+       "px": 537,
+       "underNothing": 453,
+       "underIceTold": 64,
+       "underIceLost": 20
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 87.5,
+     "thinned": 10.9,
+     "noMark": 1.6,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 482,
+      "leastFree": 560
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 159,
+       "toldUnderFree": 106,
+       "underHeld": 176,
+       "toldUnderHeld": 112,
+       "longestFree": 27,
+       "longestHeld": 32
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 95,
+       "toldUnderFree": 89,
+       "underHeld": 115,
+       "toldUnderHeld": 111,
+       "longestFree": 2,
+       "longestHeld": 2
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9937205651491365,
+      "edge": {
+       "px": 659,
+       "underNothing": 613,
+       "underIceTold": 46,
+       "underIceLost": 0
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 88.8,
+     "thinned": 10.2,
+     "noMark": 0.9,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 94,
+      "leastFree": 153
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 215,
+       "toldUnderFree": 157,
+       "underHeld": 247,
+       "toldUnderHeld": 173,
+       "longestFree": 16,
+       "longestHeld": 21
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9934747145187602,
+      "edge": {
+       "px": 522,
+       "underNothing": 445,
+       "underIceTold": 66,
+       "underIceLost": 11
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 84.9,
+     "thinned": 12.6,
+     "noMark": 2.5,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 540,
+      "leastFree": 646
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 155,
+       "toldUnderFree": 89,
+       "underHeld": 174,
+       "toldUnderHeld": 105,
+       "longestFree": 33,
+       "longestHeld": 33
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 88,
+       "toldUnderFree": 80,
+       "underHeld": 116,
+       "toldUnderHeld": 107,
+       "longestFree": 4,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9836065573770492,
+      "edge": {
+       "px": 685,
+       "underNothing": 619,
+       "underIceTold": 60,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 86.4,
+     "thinned": 11.9,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 94,
+      "leastFree": 160
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 191,
+       "toldUnderFree": 129,
+       "underHeld": 240,
+       "toldUnderHeld": 151,
+       "longestFree": 16,
+       "longestHeld": 23
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9946695095948828,
+      "edge": {
+       "px": 537,
+       "underNothing": 453,
+       "underIceTold": 64,
+       "underIceLost": 20
+      }
+     }
+    }
+   ],
+   "loud": [
+    {
+     "row": "five",
+     "window": "wide",
+     "floor": "palest",
+     "pixels": 8175,
+     "mean": 23.8698702009184,
+     "p95": 44.12681551418945
+    },
+    {
+     "row": "hound",
+     "window": "wide",
+     "floor": "palest",
+     "pixels": 8751,
+     "mean": 24.239811861883272,
+     "p95": 44.839307544787594
+    },
+    {
+     "row": "five",
+     "window": "wide",
+     "floor": "darkest",
+     "pixels": 8191,
+     "mean": 24.341889116163788,
+     "p95": 44.63474278359252
+    },
+    {
+     "row": "hound",
+     "window": "wide",
+     "floor": "darkest",
+     "pixels": 8762,
+     "mean": 25.03691687994004,
+     "p95": 46.22699358003773
+    },
+    {
+     "row": "five",
+     "window": "phoneUpright",
+     "floor": "palest",
+     "pixels": 11883,
+     "mean": 23.817792854908024,
+     "p95": 43.95530299518438
+    },
+    {
+     "row": "hound",
+     "window": "phoneUpright",
+     "floor": "palest",
+     "pixels": 12723,
+     "mean": 24.585871257834956,
+     "p95": 45.37722131544827
+    },
+    {
+     "row": "five",
+     "window": "phoneUpright",
+     "floor": "darkest",
+     "pixels": 11900,
+     "mean": 24.171898377538362,
+     "p95": 44.324972917719094
+    },
+    {
+     "row": "hound",
+     "window": "phoneUpright",
+     "floor": "darkest",
+     "pixels": 12747,
+     "mean": 24.820066478982675,
+     "p95": 45.46802335420398
+    }
+   ]
+  },
+  "both": {
+   "a": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 667,
+     "shown": 26,
+     "hidden": 5,
+     "both": 209,
+     "heldOnly": 26,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 667,
+     "keptFree": 3.3,
+     "wholeSeenHeld": 235,
+     "keptHeld": 0.9
+    },
+    "LA2 wide tell": {
+     "patches": 29,
+     "seenFree": 689,
+     "shown": 26,
+     "hidden": 3,
+     "both": 227,
+     "heldOnly": 20,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 689,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 247,
+     "keptHeld": 0.8
+    },
+    "LA5 wide live": {
+     "patches": 34,
+     "seenFree": 697,
+     "shown": 29,
+     "hidden": 5,
+     "both": 234,
+     "heldOnly": 28,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 697,
+     "keptFree": 3.4,
+     "wholeSeenHeld": 262,
+     "keptHeld": 0.9
+    },
+    "LA2 wide live": {
+     "patches": 31,
+     "seenFree": 724,
+     "shown": 27,
+     "hidden": 4,
+     "both": 255,
+     "heldOnly": 20,
+     "holds": false,
+     "markPx": 12823,
+     "wholeSeenFree": 724,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 275,
+     "keptHeld": 0.8
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 32,
+     "seenFree": 986,
+     "shown": 27,
+     "hidden": 5,
+     "both": 330,
+     "heldOnly": 37,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 986,
+     "keptFree": 3.5,
+     "wholeSeenHeld": 367,
+     "keptHeld": 0.9
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 43,
+     "seenFree": 1008,
+     "shown": 25,
+     "hidden": 18,
+     "both": 328,
+     "heldOnly": 42,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1008,
+     "keptFree": 3.2,
+     "wholeSeenHeld": 370,
+     "keptHeld": 0.8
+    },
+    "LA5 phoneUpright live": {
+     "patches": 34,
+     "seenFree": 1029,
+     "shown": 30,
+     "hidden": 4,
+     "both": 362,
+     "heldOnly": 36,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1029,
+     "keptFree": 3.6,
+     "wholeSeenHeld": 398,
+     "keptHeld": 0.9
+    },
+    "LA2 phoneUpright live": {
+     "patches": 49,
+     "seenFree": 1056,
+     "shown": 26,
+     "hidden": 23,
+     "both": 357,
+     "heldOnly": 51,
+     "holds": false,
+     "markPx": 18634,
+     "wholeSeenFree": 1056,
+     "keptFree": 3.2,
+     "wholeSeenHeld": 408,
+     "keptHeld": 0.8
+    }
+   },
+   "packs": [
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 86.7,
+     "thinned": 11.6,
+     "noMark": 1.7,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 341,
+      "leastFree": 367
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 124,
+       "toldUnderFree": 84,
+       "underHeld": 135,
+       "toldUnderHeld": 94,
+       "longestFree": 25,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 88,
+       "toldUnderFree": 82,
+       "underHeld": 111,
+       "toldUnderHeld": 104,
+       "longestFree": 4,
+       "longestHeld": 5
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 555,
+       "underNothing": 498,
+       "underIceTold": 52,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 89.4,
+     "thinned": 9.6,
+     "noMark": 1.0,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 72,
+      "leastFree": 114
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 184,
+       "toldUnderFree": 145,
+       "underHeld": 214,
+       "toldUnderHeld": 163,
+       "longestFree": 12,
+       "longestHeld": 17
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9933035714285714,
+      "edge": {
+       "px": 428,
+       "underNothing": 367,
+       "underIceTold": 55,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 84.0,
+     "thinned": 13.4,
+     "noMark": 2.6,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 372,
+      "leastFree": 427
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 121,
+       "toldUnderFree": 78,
+       "underHeld": 132,
+       "toldUnderHeld": 89,
+       "longestFree": 27,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 84,
+       "toldUnderFree": 75,
+       "underHeld": 111,
+       "toldUnderHeld": 101,
+       "longestFree": 5,
+       "longestHeld": 7
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 574,
+       "underNothing": 503,
+       "underIceTold": 58,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "tell",
+     "asBuilt": 87.1,
+     "thinned": 11.2,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 74,
+      "leastFree": 122
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 162,
+       "toldUnderFree": 117,
+       "underHeld": 210,
+       "toldUnderHeld": 139,
+       "longestFree": 14,
+       "longestHeld": 18
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9940872135994088,
+      "edge": {
+       "px": 442,
+       "underNothing": 370,
+       "underIceTold": 59,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 86.7,
+     "thinned": 11.7,
+     "noMark": 1.6,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 341,
+      "leastFree": 367
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 124,
+       "toldUnderFree": 84,
+       "underHeld": 135,
+       "toldUnderHeld": 94,
+       "longestFree": 25,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 88,
+       "toldUnderFree": 82,
+       "underHeld": 111,
+       "toldUnderHeld": 104,
+       "longestFree": 4,
+       "longestHeld": 5
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 555,
+       "underNothing": 498,
+       "underIceTold": 52,
+       "underIceLost": 5
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 89.4,
+     "thinned": 9.7,
+     "noMark": 0.9,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 72,
+      "leastFree": 114
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 184,
+       "toldUnderFree": 145,
+       "underHeld": 214,
+       "toldUnderHeld": 163,
+       "longestFree": 12,
+       "longestHeld": 17
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9954268292682927,
+      "edge": {
+       "px": 428,
+       "underNothing": 367,
+       "underIceTold": 55,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 84.0,
+     "thinned": 13.5,
+     "noMark": 2.5,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 372,
+      "leastFree": 427
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 918,
+       "underFree": 121,
+       "toldUnderFree": 78,
+       "underHeld": 132,
+       "toldUnderHeld": 89,
+       "longestFree": 27,
+       "longestHeld": 26
+      },
+      {
+       "hole": true,
+       "places": 230,
+       "underFree": 84,
+       "toldUnderFree": 75,
+       "underHeld": 111,
+       "toldUnderHeld": 101,
+       "longestFree": 5,
+       "longestHeld": 7
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9714285714285714,
+      "edge": {
+       "px": 574,
+       "underNothing": 503,
+       "underIceTold": 58,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "wide",
+     "marks": "live",
+     "asBuilt": 87.1,
+     "thinned": 11.2,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 74,
+      "leastFree": 122
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 950,
+       "underFree": 162,
+       "toldUnderFree": 117,
+       "underHeld": 210,
+       "toldUnderHeld": 139,
+       "longestFree": 14,
+       "longestHeld": 18
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9963045084996305,
+      "edge": {
+       "px": 442,
+       "underNothing": 370,
+       "underIceTold": 59,
+       "underIceLost": 13
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 87.5,
+     "thinned": 10.7,
+     "noMark": 1.8,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 482,
+      "leastFree": 560
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 159,
+       "toldUnderFree": 106,
+       "underHeld": 176,
+       "toldUnderHeld": 112,
+       "longestFree": 27,
+       "longestHeld": 32
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 95,
+       "toldUnderFree": 89,
+       "underHeld": 115,
+       "toldUnderHeld": 111,
+       "longestFree": 2,
+       "longestHeld": 2
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9907692307692307,
+      "edge": {
+       "px": 659,
+       "underNothing": 613,
+       "underIceTold": 46,
+       "underIceLost": 0
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 88.8,
+     "thinned": 10.2,
+     "noMark": 1.0,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 94,
+      "leastFree": 153
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 215,
+       "toldUnderFree": 157,
+       "underHeld": 247,
+       "toldUnderHeld": 173,
+       "longestFree": 16,
+       "longestHeld": 21
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9929309407286568,
+      "edge": {
+       "px": 522,
+       "underNothing": 445,
+       "underIceTold": 66,
+       "underIceLost": 11
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 84.9,
+     "thinned": 12.5,
+     "noMark": 2.6,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 540,
+      "leastFree": 646
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 155,
+       "toldUnderFree": 89,
+       "underHeld": 174,
+       "toldUnderHeld": 105,
+       "longestFree": 33,
+       "longestHeld": 33
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 88,
+       "toldUnderFree": 80,
+       "underHeld": 116,
+       "toldUnderHeld": 107,
+       "longestFree": 4,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9836065573770492,
+      "edge": {
+       "px": 685,
+       "underNothing": 619,
+       "underIceTold": 60,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "tell",
+     "asBuilt": 86.4,
+     "thinned": 11.8,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 94,
+      "leastFree": 160
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 191,
+       "toldUnderFree": 129,
+       "underHeld": 240,
+       "toldUnderHeld": 151,
+       "longestFree": 16,
+       "longestHeld": 23
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9939024390243902,
+      "edge": {
+       "px": 537,
+       "underNothing": 453,
+       "underIceTold": 64,
+       "underIceLost": 20
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 87.5,
+     "thinned": 10.9,
+     "noMark": 1.6,
+     "times": 1.24,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 482,
+      "leastFree": 560
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 159,
+       "toldUnderFree": 106,
+       "underHeld": 176,
+       "toldUnderHeld": 112,
+       "longestFree": 27,
+       "longestHeld": 32
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 95,
+       "toldUnderFree": 89,
+       "underHeld": 115,
+       "toldUnderHeld": 111,
+       "longestFree": 2,
+       "longestHeld": 2
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9937205651491365,
+      "edge": {
+       "px": 659,
+       "underNothing": 613,
+       "underIceTold": 46,
+       "underIceLost": 0
+      }
+     }
+    },
+    {
+     "land": "LA5",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 88.8,
+     "thinned": 10.2,
+     "noMark": 0.9,
+     "times": 1.22,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 94,
+      "leastFree": 153
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 215,
+       "toldUnderFree": 157,
+       "underHeld": 247,
+       "toldUnderHeld": 173,
+       "longestFree": 16,
+       "longestHeld": 21
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9934747145187602,
+      "edge": {
+       "px": 522,
+       "underNothing": 445,
+       "underIceTold": 66,
+       "underIceLost": 11
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "ring",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 84.9,
+     "thinned": 12.6,
+     "noMark": 2.5,
+     "times": 1.35,
+     "b": {
+      "gaps": 23,
+      "showFree": 23,
+      "showHeld": 23,
+      "showNone": 0,
+      "leastHeld": 540,
+      "leastFree": 646
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 1110,
+       "underFree": 155,
+       "toldUnderFree": 89,
+       "underHeld": 174,
+       "toldUnderHeld": 105,
+       "longestFree": 33,
+       "longestHeld": 33
+      },
+      {
+       "hole": true,
+       "places": 276,
+       "underFree": 88,
+       "toldUnderFree": 80,
+       "underHeld": 116,
+       "toldUnderHeld": 107,
+       "longestFree": 4,
+       "longestHeld": 4
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 11,
+      "gapsShowingHeld": 11,
+      "leastKept": 0.9836065573770492,
+      "edge": {
+       "px": 685,
+       "underNothing": 619,
+       "underIceTold": 60,
+       "underIceLost": 6
+      }
+     }
+    },
+    {
+     "land": "LA2",
+     "pack": "lane",
+     "window": "phoneUpright",
+     "marks": "live",
+     "asBuilt": 86.4,
+     "thinned": 11.9,
+     "noMark": 1.7,
+     "times": 1.33,
+     "b": {
+      "gaps": 23,
+      "showFree": 21,
+      "showHeld": 21,
+      "showNone": 0,
+      "leastHeld": 94,
+      "leastFree": 160
+     },
+     "c": [
+      {
+       "hole": false,
+       "places": 938,
+       "underFree": 191,
+       "toldUnderFree": 129,
+       "underHeld": 240,
+       "toldUnderHeld": 151,
+       "longestFree": 16,
+       "longestHeld": 23
+      }
+     ],
+     "own": {
+      "gapsShowingFree": 10,
+      "gapsShowingHeld": 10,
+      "leastKept": 0.9946695095948828,
+      "edge": {
+       "px": 537,
+       "underNothing": 453,
+       "underIceTold": 64,
+       "underIceLost": 20
+      }
+     }
+    }
+   ],
+   "loud": [
+    {
+     "row": "five",
+     "window": "wide",
+     "floor": "palest",
+     "pixels": 9183,
+     "mean": 24.34363289384686,
+     "p95": 43.46665384440301
+    },
+    {
+     "row": "hound",
+     "window": "wide",
+     "floor": "palest",
+     "pixels": 9572,
+     "mean": 24.63570098567773,
+     "p95": 44.11944724675846
+    },
+    {
+     "row": "five",
+     "window": "wide",
+     "floor": "darkest",
+     "pixels": 9203,
+     "mean": 24.92588129568504,
+     "p95": 43.674300576904905
+    },
+    {
+     "row": "hound",
+     "window": "wide",
+     "floor": "darkest",
+     "pixels": 9587,
+     "mean": 25.477724031113137,
+     "p95": 45.12584047011875
+    },
+    {
+     "row": "five",
+     "window": "phoneUpright",
+     "floor": "palest",
+     "pixels": 13332,
+     "mean": 24.482679352664647,
+     "p95": 43.166755526309345
+    },
+    {
+     "row": "hound",
+     "window": "phoneUpright",
+     "floor": "palest",
+     "pixels": 13922,
+     "mean": 25.014298317850248,
+     "p95": 44.458716731907
+    },
+    {
+     "row": "five",
+     "window": "phoneUpright",
+     "floor": "darkest",
+     "pixels": 13376,
+     "mean": 24.763202356039983,
+     "p95": 43.156777302957885
+    },
+    {
+     "row": "hound",
+     "window": "phoneUpright",
+     "floor": "darkest",
+     "pixels": 13954,
+     "mean": 25.25808320976566,
+     "p95": 44.474087653318506
+    }
+   ]
+  }
+ },
+ "check": {
+  "near": 8,
+  "stills": [
+   {
+    "land": "LA5",
+    "window": "wide",
+    "marks": "tell",
+    "px": 2073600,
+    "differ": 88294,
+    "differNear": 0,
+    "most": 3
+   },
+   {
+    "land": "LA5",
+    "window": "wide",
+    "marks": "live",
+    "px": 2073600,
+    "differ": 88301,
+    "differNear": 0,
+    "most": 3
+   },
+   {
+    "land": "LA5",
+    "window": "wide",
+    "marks": "none",
+    "px": 2073600,
+    "differ": 88308,
+    "differNear": 0,
+    "most": 3
+   },
+   {
+    "land": "LA2",
+    "window": "wide",
+    "marks": "tell",
+    "px": 2073600,
+    "differ": 88620,
+    "differNear": 0,
+    "most": 3
+   },
+   {
+    "land": "LA2",
+    "window": "wide",
+    "marks": "live",
+    "px": 2073600,
+    "differ": 88618,
+    "differNear": 0,
+    "most": 3
+   },
+   {
+    "land": "LA2",
+    "window": "wide",
+    "marks": "none",
+    "px": 2073600,
+    "differ": 88631,
+    "differNear": 0,
+    "most": 3
+   },
+   {
+    "land": "LA5",
+    "window": "phoneUpright",
+    "marks": "tell",
+    "px": 3013524,
+    "differ": 66135,
+    "differNear": 1,
+    "most": 9
+   },
+   {
+    "land": "LA5",
+    "window": "phoneUpright",
+    "marks": "live",
+    "px": 3013524,
+    "differ": 66147,
+    "differNear": 1,
+    "most": 9
+   },
+   {
+    "land": "LA5",
+    "window": "phoneUpright",
+    "marks": "none",
+    "px": 3013524,
+    "differ": 66188,
+    "differNear": 1,
+    "most": 9
+   },
+   {
+    "land": "LA2",
+    "window": "phoneUpright",
+    "marks": "tell",
+    "px": 3013524,
+    "differ": 66365,
+    "differNear": 1,
+    "most": 9
+   },
+   {
+    "land": "LA2",
+    "window": "phoneUpright",
+    "marks": "live",
+    "px": 3013524,
+    "differ": 66364,
+    "differNear": 1,
+    "most": 9
+   },
+   {
+    "land": "LA2",
+    "window": "phoneUpright",
+    "marks": "none",
+    "px": 3013524,
+    "differ": 66359,
+    "differNear": 1,
+    "most": 9
+   }
+  ]
+ },
+ "gameOwn": {
+  "a": {
+   "LA5 wide tell": {
+    "patches": 31,
+    "seenFree": 667,
+    "shown": 23,
+    "hidden": 8,
+    "both": 177,
+    "heldOnly": 24,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 667,
+    "keptFree": 3.3,
+    "wholeSeenHeld": 201,
+    "keptHeld": 0.8
+   },
+   "LA2 wide tell": {
+    "patches": 29,
+    "seenFree": 689,
+    "shown": 22,
+    "hidden": 7,
+    "both": 180,
+    "heldOnly": 14,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 689,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 194,
+    "keptHeld": 0.7
+   },
+   "LA5 wide live": {
+    "patches": 34,
+    "seenFree": 697,
+    "shown": 23,
+    "hidden": 11,
+    "both": 206,
+    "heldOnly": 23,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 697,
+    "keptFree": 3.4,
+    "wholeSeenHeld": 229,
+    "keptHeld": 0.8
+   },
+   "LA2 wide live": {
+    "patches": 31,
+    "seenFree": 724,
+    "shown": 28,
+    "hidden": 3,
+    "both": 216,
+    "heldOnly": 20,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 724,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 236,
+    "keptHeld": 0.7
+   },
+   "LA5 phoneUpright tell": {
+    "patches": 32,
+    "seenFree": 986,
+    "shown": 24,
+    "hidden": 8,
+    "both": 287,
+    "heldOnly": 28,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 986,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 315,
+    "keptHeld": 0.8
+   },
+   "LA2 phoneUpright tell": {
+    "patches": 43,
+    "seenFree": 1008,
+    "shown": 24,
+    "hidden": 19,
+    "both": 263,
+    "heldOnly": 34,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1008,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 297,
+    "keptHeld": 0.7
+   },
+   "LA5 phoneUpright live": {
+    "patches": 34,
+    "seenFree": 1029,
+    "shown": 25,
+    "hidden": 9,
+    "both": 318,
+    "heldOnly": 28,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1029,
+    "keptFree": 3.6,
+    "wholeSeenHeld": 346,
+    "keptHeld": 0.8
+   },
+   "LA2 phoneUpright live": {
+    "patches": 49,
+    "seenFree": 1056,
+    "shown": 31,
+    "hidden": 18,
+    "both": 298,
+    "heldOnly": 41,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1056,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 339,
+    "keptHeld": 0.7
+   }
+  }
+ },
+ "checkJudge": {
+  "casesApart": [
+   "LA5 wide tell",
+   "LA2 wide tell",
+   "LA5 phoneUpright tell",
+   "LA2 phoneUpright live"
+  ],
+  "gameHidden": 83,
+  "pageHidden": 84,
+  "patches": 283
+ },
+ "probes": {
+  "bare": {
+   "LA5 wide tell": {
+    "patches": 31,
+    "seenFree": 667,
+    "shown": 31,
+    "hidden": 0,
+    "both": 494,
+    "heldOnly": 186,
+    "holds": true,
+    "markPx": 12823,
+    "wholeSeenFree": 667,
+    "keptFree": 3.3,
+    "wholeSeenHeld": 680,
+    "keptHeld": 3.3
+   },
+   "LA2 wide tell": {
+    "patches": 29,
+    "seenFree": 689,
+    "shown": 29,
+    "hidden": 0,
+    "both": 513,
+    "heldOnly": 195,
+    "holds": true,
+    "markPx": 12823,
+    "wholeSeenFree": 689,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 708,
+    "keptHeld": 3.5
+   },
+   "LA5 wide live": {
+    "patches": 34,
+    "seenFree": 697,
+    "shown": 34,
+    "hidden": 0,
+    "both": 514,
+    "heldOnly": 187,
+    "holds": true,
+    "markPx": 12823,
+    "wholeSeenFree": 697,
+    "keptFree": 3.4,
+    "wholeSeenHeld": 701,
+    "keptHeld": 3.3
+   },
+   "LA2 wide live": {
+    "patches": 31,
+    "seenFree": 724,
+    "shown": 31,
+    "hidden": 0,
+    "both": 534,
+    "heldOnly": 206,
+    "holds": true,
+    "markPx": 12823,
+    "wholeSeenFree": 724,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 740,
+    "keptHeld": 3.4
+   },
+   "LA5 phoneUpright tell": {
+    "patches": 32,
+    "seenFree": 986,
+    "shown": 30,
+    "hidden": 2,
+    "both": 731,
+    "heldOnly": 251,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 986,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 982,
+    "keptHeld": 3.5
+   },
+   "LA2 phoneUpright tell": {
+    "patches": 43,
+    "seenFree": 1008,
+    "shown": 41,
+    "hidden": 2,
+    "both": 748,
+    "heldOnly": 269,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1008,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 1017,
+    "keptHeld": 3.3
+   },
+   "LA5 phoneUpright live": {
+    "patches": 34,
+    "seenFree": 1029,
+    "shown": 33,
+    "hidden": 1,
+    "both": 767,
+    "heldOnly": 270,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1029,
+    "keptFree": 3.6,
+    "wholeSeenHeld": 1037,
+    "keptHeld": 3.4
+   },
+   "LA2 phoneUpright live": {
+    "patches": 49,
+    "seenFree": 1056,
+    "shown": 47,
+    "hidden": 2,
+    "both": 791,
+    "heldOnly": 270,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1056,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 1061,
+    "keptHeld": 3.3
+   }
+  },
+  "wash": {
+   "LA5 wide tell": {
+    "patches": 31,
+    "seenFree": 667,
+    "shown": 31,
+    "hidden": 0,
+    "both": 471,
+    "heldOnly": 153,
+    "holds": true,
+    "markPx": 12823,
+    "wholeSeenFree": 667,
+    "keptFree": 3.3,
+    "wholeSeenHeld": 624,
+    "keptHeld": 3.1
+   },
+   "LA2 wide tell": {
+    "patches": 29,
+    "seenFree": 689,
+    "shown": 29,
+    "hidden": 0,
+    "both": 495,
+    "heldOnly": 164,
+    "holds": true,
+    "markPx": 12823,
+    "wholeSeenFree": 689,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 659,
+    "keptHeld": 3.3
+   },
+   "LA5 wide live": {
+    "patches": 34,
+    "seenFree": 697,
+    "shown": 34,
+    "hidden": 0,
+    "both": 499,
+    "heldOnly": 160,
+    "holds": true,
+    "markPx": 12823,
+    "wholeSeenFree": 697,
+    "keptFree": 3.4,
+    "wholeSeenHeld": 659,
+    "keptHeld": 3.1
+   },
+   "LA2 wide live": {
+    "patches": 31,
+    "seenFree": 724,
+    "shown": 31,
+    "hidden": 0,
+    "both": 515,
+    "heldOnly": 165,
+    "holds": true,
+    "markPx": 12823,
+    "wholeSeenFree": 724,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 680,
+    "keptHeld": 3.2
+   },
+   "LA5 phoneUpright tell": {
+    "patches": 32,
+    "seenFree": 986,
+    "shown": 30,
+    "hidden": 2,
+    "both": 701,
+    "heldOnly": 208,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 986,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 909,
+    "keptHeld": 3.3
+   },
+   "LA2 phoneUpright tell": {
+    "patches": 43,
+    "seenFree": 1008,
+    "shown": 41,
+    "hidden": 2,
+    "both": 717,
+    "heldOnly": 223,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1008,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 940,
+    "keptHeld": 3.1
+   },
+   "LA5 phoneUpright live": {
+    "patches": 34,
+    "seenFree": 1029,
+    "shown": 33,
+    "hidden": 1,
+    "both": 736,
+    "heldOnly": 218,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1029,
+    "keptFree": 3.6,
+    "wholeSeenHeld": 954,
+    "keptHeld": 3.3
+   },
+   "LA2 phoneUpright live": {
+    "patches": 49,
+    "seenFree": 1056,
+    "shown": 47,
+    "hidden": 2,
+    "both": 747,
+    "heldOnly": 232,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1056,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 979,
+    "keptHeld": 3.1
+   }
+  },
+  "norow": {
+   "LA5 wide tell": {
+    "patches": 31,
+    "seenFree": 667,
+    "shown": 22,
+    "hidden": 9,
+    "both": 186,
+    "heldOnly": 33,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 667,
+    "keptFree": 3.3,
+    "wholeSeenHeld": 219,
+    "keptHeld": 0.9
+   },
+   "LA2 wide tell": {
+    "patches": 29,
+    "seenFree": 689,
+    "shown": 24,
+    "hidden": 5,
+    "both": 202,
+    "heldOnly": 23,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 689,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 225,
+    "keptHeld": 0.8
+   },
+   "LA5 wide live": {
+    "patches": 34,
+    "seenFree": 697,
+    "shown": 23,
+    "hidden": 11,
+    "both": 218,
+    "heldOnly": 31,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 697,
+    "keptFree": 3.4,
+    "wholeSeenHeld": 249,
+    "keptHeld": 0.9
+   },
+   "LA2 wide live": {
+    "patches": 31,
+    "seenFree": 724,
+    "shown": 30,
+    "hidden": 1,
+    "both": 237,
+    "heldOnly": 28,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 724,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 265,
+    "keptHeld": 0.8
+   },
+   "LA5 phoneUpright tell": {
+    "patches": 32,
+    "seenFree": 986,
+    "shown": 25,
+    "hidden": 7,
+    "both": 305,
+    "heldOnly": 37,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 986,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 342,
+    "keptHeld": 0.9
+   },
+   "LA2 phoneUpright tell": {
+    "patches": 43,
+    "seenFree": 1008,
+    "shown": 29,
+    "hidden": 14,
+    "both": 289,
+    "heldOnly": 40,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1008,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 329,
+    "keptHeld": 0.8
+   },
+   "LA5 phoneUpright live": {
+    "patches": 34,
+    "seenFree": 1029,
+    "shown": 27,
+    "hidden": 7,
+    "both": 345,
+    "heldOnly": 38,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1029,
+    "keptFree": 3.6,
+    "wholeSeenHeld": 383,
+    "keptHeld": 0.9
+   },
+   "LA2 phoneUpright live": {
+    "patches": 49,
+    "seenFree": 1056,
+    "shown": 35,
+    "hidden": 14,
+    "both": 321,
+    "heldOnly": 51,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1056,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 372,
+    "keptHeld": 0.8
+   }
+  },
+  "nopane": {
+   "LA5 wide tell": {
+    "patches": 31,
+    "seenFree": 667,
+    "shown": 23,
+    "hidden": 8,
+    "both": 192,
+    "heldOnly": 28,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 667,
+    "keptFree": 3.3,
+    "wholeSeenHeld": 220,
+    "keptHeld": 0.8
+   },
+   "LA2 wide tell": {
+    "patches": 29,
+    "seenFree": 689,
+    "shown": 27,
+    "hidden": 2,
+    "both": 206,
+    "heldOnly": 18,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 689,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 224,
+    "keptHeld": 0.8
+   },
+   "LA5 wide live": {
+    "patches": 34,
+    "seenFree": 697,
+    "shown": 24,
+    "hidden": 10,
+    "both": 224,
+    "heldOnly": 29,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 697,
+    "keptFree": 3.4,
+    "wholeSeenHeld": 253,
+    "keptHeld": 0.9
+   },
+   "LA2 wide live": {
+    "patches": 31,
+    "seenFree": 724,
+    "shown": 29,
+    "hidden": 2,
+    "both": 236,
+    "heldOnly": 19,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 724,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 255,
+    "keptHeld": 0.8
+   },
+   "LA5 phoneUpright tell": {
+    "patches": 32,
+    "seenFree": 986,
+    "shown": 25,
+    "hidden": 7,
+    "both": 297,
+    "heldOnly": 37,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 986,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 334,
+    "keptHeld": 0.9
+   },
+   "LA2 phoneUpright tell": {
+    "patches": 43,
+    "seenFree": 1008,
+    "shown": 26,
+    "hidden": 17,
+    "both": 291,
+    "heldOnly": 39,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1008,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 330,
+    "keptHeld": 0.8
+   },
+   "LA5 phoneUpright live": {
+    "patches": 34,
+    "seenFree": 1029,
+    "shown": 25,
+    "hidden": 9,
+    "both": 335,
+    "heldOnly": 38,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1029,
+    "keptFree": 3.6,
+    "wholeSeenHeld": 373,
+    "keptHeld": 0.9
+   },
+   "LA2 phoneUpright live": {
+    "patches": 49,
+    "seenFree": 1056,
+    "shown": 30,
+    "hidden": 19,
+    "both": 319,
+    "heldOnly": 50,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1056,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 369,
+    "keptHeld": 0.7
+   }
+  },
+  "nocluster": {
+   "LA5 wide tell": {
+    "patches": 31,
+    "seenFree": 667,
+    "shown": 31,
+    "hidden": 0,
+    "both": 441,
+    "heldOnly": 132,
+    "holds": true,
+    "markPx": 12823,
+    "wholeSeenFree": 667,
+    "keptFree": 3.3,
+    "wholeSeenHeld": 573,
+    "keptHeld": 2.7
+   },
+   "LA2 wide tell": {
+    "patches": 29,
+    "seenFree": 689,
+    "shown": 28,
+    "hidden": 1,
+    "both": 453,
+    "heldOnly": 132,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 689,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 585,
+    "keptHeld": 2.9
+   },
+   "LA5 wide live": {
+    "patches": 34,
+    "seenFree": 697,
+    "shown": 33,
+    "hidden": 1,
+    "both": 465,
+    "heldOnly": 137,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 697,
+    "keptFree": 3.4,
+    "wholeSeenHeld": 602,
+    "keptHeld": 2.7
+   },
+   "LA2 wide live": {
+    "patches": 31,
+    "seenFree": 724,
+    "shown": 29,
+    "hidden": 2,
+    "both": 480,
+    "heldOnly": 140,
+    "holds": false,
+    "markPx": 12823,
+    "wholeSeenFree": 724,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 620,
+    "keptHeld": 2.8
+   },
+   "LA5 phoneUpright tell": {
+    "patches": 32,
+    "seenFree": 986,
+    "shown": 29,
+    "hidden": 3,
+    "both": 664,
+    "heldOnly": 182,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 986,
+    "keptFree": 3.5,
+    "wholeSeenHeld": 846,
+    "keptHeld": 2.9
+   },
+   "LA2 phoneUpright tell": {
+    "patches": 43,
+    "seenFree": 1008,
+    "shown": 37,
+    "hidden": 6,
+    "both": 669,
+    "heldOnly": 193,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1008,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 862,
+    "keptHeld": 2.8
+   },
+   "LA5 phoneUpright live": {
+    "patches": 34,
+    "seenFree": 1029,
+    "shown": 32,
+    "hidden": 2,
+    "both": 698,
+    "heldOnly": 186,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1029,
+    "keptFree": 3.6,
+    "wholeSeenHeld": 884,
+    "keptHeld": 2.9
+   },
+   "LA2 phoneUpright live": {
+    "patches": 49,
+    "seenFree": 1056,
+    "shown": 41,
+    "hidden": 8,
+    "both": 695,
+    "heldOnly": 206,
+    "holds": false,
+    "markPx": 18634,
+    "wholeSeenFree": 1056,
+    "keptFree": 3.2,
+    "wholeSeenHeld": 901,
+    "keptHeld": 2.8
+   }
+  }
+ },
+ "tall": {
+  "five wide": [
+   {
+    "id": 0,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 1,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 2,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 3,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 4,
+    "piece": "cluster-1",
+    "highL": 0.7530428735999999,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6452871510868088,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 0,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 1,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 2,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 3,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 4,
+    "piece": "cluster-1",
+    "highL": 0.7530428735999999,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6452871510868088,
+    "pressed": true,
+    "px": 80
+   }
+  ],
+  "hound wide": [
+   {
+    "id": 0,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 1,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 2,
+    "piece": "cluster-3",
+    "highL": 0.580564032,
+    "wideL": 0.6328420119667015,
+    "boxWL": 0.7986888,
+    "boxHL": 0.46819679999999997,
+    "cutHighL": 0.580564032,
+    "pressed": false,
+    "px": 80
+   },
+   {
+    "id": 3,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 4,
+    "piece": "cluster-1",
+    "highL": 0.7530428735999999,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6452871510868088,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 0,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 1,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 2,
+    "piece": "cluster-3",
+    "highL": 0.580564032,
+    "wideL": 0.6328420119667015,
+    "boxWL": 0.7986888,
+    "boxHL": 0.46819679999999997,
+    "cutHighL": 0.580564032,
+    "pressed": false,
+    "px": 80
+   },
+   {
+    "id": 3,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 80
+   },
+   {
+    "id": 4,
+    "piece": "cluster-1",
+    "highL": 0.7530428735999999,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6452871510868088,
+    "pressed": true,
+    "px": 80
+   }
+  ],
+  "five phoneUpright": [
+   {
+    "id": 0,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 1,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 2,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 3,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 4,
+    "piece": "cluster-1",
+    "highL": 0.7530428735999999,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6452871510868088,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 0,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 1,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 2,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 3,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 4,
+    "piece": "cluster-1",
+    "highL": 0.7530428735999999,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6452871510868088,
+    "pressed": true,
+    "px": 96.44169222903548
+   }
+  ],
+  "hound phoneUpright": [
+   {
+    "id": 0,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 1,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 2,
+    "piece": "cluster-3",
+    "highL": 0.580564032,
+    "wideL": 0.6328420119667015,
+    "boxWL": 0.7986888,
+    "boxHL": 0.46819679999999997,
+    "cutHighL": 0.580564032,
+    "pressed": false,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 3,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 4,
+    "piece": "cluster-1",
+    "highL": 0.7530428735999999,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6452871510868088,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 0,
+    "piece": "cluster-1",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6864756926455413,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 1,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 2,
+    "piece": "cluster-3",
+    "highL": 0.580564032,
+    "wideL": 0.6328420119667015,
+    "boxWL": 0.7986888,
+    "boxHL": 0.46819679999999997,
+    "cutHighL": 0.580564032,
+    "pressed": false,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 3,
+    "piece": "cluster-2",
+    "highL": 0.80110944,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6500186353226092,
+    "pressed": true,
+    "px": 96.44169222903548
+   },
+   {
+    "id": 4,
+    "piece": "cluster-1",
+    "highL": 0.7530428735999999,
+    "wideL": 0.4864788,
+    "boxWL": 0.4864788,
+    "boxHL": 0.646056,
+    "cutHighL": 0.6452871510868088,
+    "pressed": true,
+    "px": 96.44169222903548
+   }
+  ]
+ },
+ "pairs": 108,
+ "pairsLeastPx": 3010,
+ "same": [
+  {
+   "row": "wide, 80.00 px a L: the pack of 12 Gargoyle Hounds held over the ring in its tell, on the palest floor as drawn (LA5)",
+   "a": "cut",
+   "b": "tall"
+  },
+  {
+   "row": "wide, 80.00 px a L: the pack of 12 Gargoyle Hounds held over the ring in its tell, on the palest floor as drawn (LA5)",
+   "a": "half",
+   "b": "both"
+  },
+  {
+   "row": "wide, 80.00 px a L: the pack of 12 Gargoyle Hounds held over the lane in its tell, on the palest floor as drawn (LA5)",
+   "a": "cut",
+   "b": "tall"
+  },
+  {
+   "row": "wide, 80.00 px a L: the pack of 12 Gargoyle Hounds held over the lane in its tell, on the palest floor as drawn (LA5)",
+   "a": "half",
+   "b": "both"
+  },
+  {
+   "row": "wide, 80.00 px a L: the pack of 12 Gargoyle Hounds held over the ring in its tell, on the darkest floor as drawn (LA2)",
+   "a": "cut",
+   "b": "tall"
+  },
+  {
+   "row": "wide, 80.00 px a L: the pack of 12 Gargoyle Hounds held over the ring in its tell, on the darkest floor as drawn (LA2)",
+   "a": "half",
+   "b": "both"
+  },
+  {
+   "row": "wide, 80.00 px a L: the pack of 12 Gargoyle Hounds held over the lane in its tell, on the darkest floor as drawn (LA2)",
+   "a": "cut",
+   "b": "tall"
+  },
+  {
+   "row": "wide, 80.00 px a L: the pack of 12 Gargoyle Hounds held over the lane in its tell, on the darkest floor as drawn (LA2)",
+   "a": "half",
+   "b": "both"
+  },
+  {
+   "row": "upright phone, 96.44 px a L: the pack of 12 Gargoyle Hounds held over the ring in its tell, on the palest floor as drawn (LA5)",
+   "a": "cut",
+   "b": "tall"
+  },
+  {
+   "row": "upright phone, 96.44 px a L: the pack of 12 Gargoyle Hounds held over the ring in its tell, on the palest floor as drawn (LA5)",
+   "a": "half",
+   "b": "both"
+  },
+  {
+   "row": "upright phone, 96.44 px a L: the pack of 12 Gargoyle Hounds held over the lane in its tell, on the palest floor as drawn (LA5)",
+   "a": "cut",
+   "b": "tall"
+  },
+  {
+   "row": "upright phone, 96.44 px a L: the pack of 12 Gargoyle Hounds held over the lane in its tell, on the palest floor as drawn (LA5)",
+   "a": "half",
+   "b": "both"
+  },
+  {
+   "row": "upright phone, 96.44 px a L: the pack of 12 Gargoyle Hounds held over the ring in its tell, on the darkest floor as drawn (LA2)",
+   "a": "cut",
+   "b": "tall"
+  },
+  {
+   "row": "upright phone, 96.44 px a L: the pack of 12 Gargoyle Hounds held over the ring in its tell, on the darkest floor as drawn (LA2)",
+   "a": "half",
+   "b": "both"
+  },
+  {
+   "row": "upright phone, 96.44 px a L: the pack of 12 Gargoyle Hounds held over the lane in its tell, on the darkest floor as drawn (LA2)",
+   "a": "cut",
+   "b": "tall"
+  },
+  {
+   "row": "upright phone, 96.44 px a L: the pack of 12 Gargoyle Hounds held over the lane in its tell, on the darkest floor as drawn (LA2)",
+   "a": "half",
+   "b": "both"
+  }
+ ],
+ "sheets": [
+  "Dusk Knight - Ice of a Freeze, four lays of the cut (as cut, the tall cluster, the wash at half, both), part 1 of 5, wide, the lays and more at 100 percent - 2274x4416.jpg",
+  "Dusk Knight - Ice of a Freeze, four lays of the cut (as cut, the tall cluster, the wash at half, both), part 2 of 5, wide, test (a) at 100 percent - 2274x2050.jpg",
+  "Dusk Knight - Ice of a Freeze, four lays of the cut (as cut, the tall cluster, the wash at half, both), part 3 of 5, upright phone, the lays at 100 percent - 2198x3830.jpg",
+  "Dusk Knight - Ice of a Freeze, four lays of the cut (as cut, the tall cluster, the wash at half, both), part 4 of 5, upright phone, test (a) at 100 percent - 2682x2412.jpg",
+  "Dusk Knight - Ice of a Freeze, four lays of the cut (as cut, the tall cluster, the wash at half, both), part 5 of 5, upright phone, test (a) at 100 percent - 2682x2412.jpg"
+ ],
+ "faults": [
+  "AS CUT: one thing reads as another (five held Boar Raiders read as five pale grey statues, and the Gargoyle Hound among them as one more of the same kind); empty or unfinished area (the ice is a low heap at the foot and a short tip at one shoulder: at 100 percent the hold is told by the body's paleness, not by ice); does not match the approved picture (FX4-7 keeps the figure's own colours inside the ice).",
+  "THE TALL CLUSTER: the ice is now seen at once, as blades over each head, and no blade leaves its body's box or joins the next body's; flat or plastic material (behind a Boar Raider the blades are the cut's two upright clusters pressed narrow: thin, and so see-through on the palest grass that they read as a pale ghost of a crystal, not as a mass of ice); one thing reads as another (the bodies are still pale statues, two kinds as one); the same two blades stand behind every Boar Raider (a mirror and three heights are all that part them).",
+  "THE WASH AT HALF: the Boar Raider's browns and the Gargoyle Hound's grey are seen and the two kinds are told apart; one thing reads as another (with the body in its own colours and so little ice at the foot, a held body can be taken for a free one with a pale film on it: the hold is told weaker than as cut); the loudness falls by a quarter.",
+  "BOTH: the nearest to bodies standing in ice, each kind in its own colours; flat or plastic material (the blades thin and faint on the palest place, as in the tall cluster; on the darkest place they read well); the sameness of the blades from body to body; does not match the approved picture (FX4-7's ice wraps its figure in one mass with facets before it; here the ice is behind the head and at the feet, and the body's middle is bare of it)."
+ ]
+}

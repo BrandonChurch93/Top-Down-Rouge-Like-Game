@@ -56,9 +56,47 @@
 //   names the page that woke. The account's record keeps its one name under the same guard (rule 10).
 //   Both are shown by test, each in a test named NOT STOPPED (tests/app/save/hiding.test.ts), the account's
 //   with its measure: what a launch shows after none, one, or more account writes of the newer page.
+//   (The account's half of that line is mended below; the token's own write stays, with its measure.)
+//
+// The account's own name (kit/addenda/021-the-account-at-a-taking.md; it replaces rule 10 of addendum 015).
+// - Rule 1: the account's record stands under `account.<token>`, as the ride's under `run.<token>`, and no
+//   page reads an account under any name but the one the store's `claim` key names. A write of the account
+//   that an old tab makes after the taking lands on a name no page reads (rule 5).
+// - Rule 2, the order of a taking (`seize`): the wait, the account brought whole as one record, the ride of
+//   the brought account, the token, the removals. Cut after the account or the ride, the store still names
+//   the holder before, whose names stand; cut after the token, both copies stand under the name it names.
+// - Rule 3, the wait (`shown`): a page that lets the claim go, or finds it lost, says on the line the count
+//   of its last write of the account, with its token (`WROTE`). The taker waits until its own store shows
+//   that count under that name, on its own count of `take_over_reply_s` begun when the claim came.
+//   PICK (rule 3: "How the old tab tells its number is the Builder's"): the line, since the store is what
+//   lags. A page that wrote no account says so, and nothing is waited for.
+//   PICK (rule 3: "The taker waits only where a number was said or a page can still say one"): a page can
+//   still say one while the browser says the page the token names is alive (./claim, `lives`). Where no time
+//   is handed in (./numbers) nothing is waited for, as a Take over then takes nothing either.
+//   The taker looks at its store again on every turn of the page (a timer of no length): no number is made.
+// - Rule 4, what is lost: at that count's end, and from a tab that is silent, crashed or frozen, a change of
+//   the old tab that the taker's store did not show is lost, whole: the account is one record.
+// - Rule 7, the old name. A record under the plain name `account` is of an older build: where the store
+//   holds no account under a token name of a holder before, it is brought over as that holder's. Once the
+//   token is written the plain name is given a record that is no account (`MOVED`). An older build reads it
+//   as local data it may not read and writes nothing over it (H9), and it names no ride, so that page's
+//   own taking brings the ride over instead of dropping it (its `rideNamed`: "does not say"). This build
+//   never brings from the plain name where a token name of a holder before holds an account, so whatever
+//   an older page writes there afterwards changes nothing.
+//   PICK (rule 1 and rule 7 together): a page that reads only, beside a holder whose own name holds no
+//   account while the store holds none under any token name, shows the plain name's: that holder is an
+//   older build's page, and the plain name is where it writes. Where the store does hold one under a token
+//   name (that older page took the claim from a page of this build), it shows the account a taking would
+//   bring, and no first launch (`accountShown`; the lead's ruling of 9:01 AM MT, Dec 4).
+// - With no claim between pages (one writer: rule 10 there, rule 11 of addendum 015) the name is `account`
+//   alone, as it was.
+// - NOT STOPPED (rule 9): the token's own write, above. With the account under a token name it costs this:
+//   the store names the page that woke, a launch shows the wallet and the ride as that page brought them
+//   (one holder's, whole), and every change the newer page made since is lost. Shown by test with its measure.
 import type { State } from '../../sim/contract/index';
 import { accountFault, landCode, newAccount, pendingMoved, previewOf, readAccount, ridesBegun } from './account';
-import type { TabLine, WriterClaim } from './claim';
+import { pageTimer } from './claim';
+import type { PageTimer, TabLine, WriterClaim } from './claim';
 import type { Account, Preview, Receipt } from './account';
 import type { SaveDoor } from './doorway';
 import { exportCode, encodeCode, readCode } from './export-code';
@@ -201,6 +239,17 @@ export interface Saves {
   stopTakeOver(): void;
   /** Hear when the profile goes to another page. */
   onClaim(listener: (event: ClaimEvent) => void | Promise<void>): void;
+  /**
+   * The page's loop has thrown (the manager's BUILD-55, point 2, 9:44 AM MT, Dec 4, 2026: "From the throw
+   * on, that page changes no record of the ride and none of the account"; game-plan/
+   * GAME-PLAN-exact-rules.md l.121, H2: "An interrupted write keeps the last valid commit"). From this call
+   * on, each door of this page that writes the ride or the account answers saved false, writes nothing and
+   * leaves memory as it stood. Asked by another page, this page lets go of its claim as any page does
+   * (addendum 021, rule 3: it says the count of its last write of the account), and nothing handed after
+   * this call is written on the way: the checkpoint its listener gives is refused as every other. At a
+   * close nothing is asked of it: the browser frees the claim.
+   */
+  halt(): void;
 }
 
 export interface SavesOptions {
@@ -211,7 +260,12 @@ export interface SavesOptions {
    * The claim the pages of one profile share and the line between them (H6; ./claim's `pageTabs`). Left out
    * where a profile has one page only (a store build: game-plan/STORES.md l.934, "an app has no second tab").
    */
-  tabs?: { claim: WriterClaim; line: TabLine };
+  tabs?: {
+    claim: WriterClaim;
+    line: TabLine;
+    /** The page's own timer, for the wait of a taking (addendum 021, rule 3); the browser's when left out. */
+    timer?: PageTimer;
+  };
 }
 
 const KEY = { account: 'account', run: 'run', device: 'device', probe: 'probe', claim: 'claim' } as const;
@@ -232,6 +286,30 @@ function countOf(token: string | null): number | null {
  * ride's key alone.
  */
 const rideName = (token: string | null): string => (token === null || !token.includes(TOKEN_MARK) ? KEY.run : KEY.run + NAME_MARK + token);
+/**
+ * The name a holder keeps the account under (addendum 021, rule 1): the account's key and the holder's
+ * token. With no token (one writer), and for a token of a build older than addendum 015, the key alone.
+ */
+const accountName = (token: string | null): string => (token === null || !token.includes(TOKEN_MARK) ? KEY.account : KEY.account + NAME_MARK + token);
+/** The page a token names (./claim, `self`); empty where it names none. */
+const pageOf = (token: string): string => (token.includes(TOKEN_MARK) ? token.slice(token.indexOf(TOKEN_MARK) + TOKEN_MARK.length) : '');
+/** The token in a name of a thing kept under a token; null for the plain name and for every other name. */
+const tokenIn = (name: string, key: string): string | null => (name.startsWith(key + NAME_MARK) ? name.slice(key.length + NAME_MARK.length) : null);
+/**
+ * What a page says on the line as it lets the claim go or finds it lost (addendum 021, rule 3): this word,
+ * its token and the count of its last write of the account (nothing after the token: it wrote none).
+ */
+const WROTE = 'wrote';
+/** What a taker says on the line with the token of the holder before it, when it heard no count of it: a page that said one says it again. */
+const TELL = 'tell';
+const WORD_MARK = ' ';
+/** The page's next turn: a timer of no length. */
+const NEXT_TURN = 0;
+/**
+ * What the plain name holds once the account stands under a token name (addendum 021, rule 7): a whole
+ * record that is no account and names no ride.
+ */
+const MOVED = canonical('account under its holder\'s name');
 /** What a page says on the line to ask the page that writes to checkpoint and let go. */
 const ASK = 'release';
 
@@ -281,7 +359,122 @@ export function createSaves(options: SavesOptions): Saves {
     write: async (key, text) => { await owns(); await door.write(key, text); },
     remove: async (key) => { await owns(); await door.remove(key); },
   };
-  const accountSlot = slot(guarded, KEY.account);
+  /**
+   * The account's record under this page's own name (addendum 021, rule 1), through the guarded doorway. A
+   * page of a shared profile that holds no token has no name to write: the guard refuses it first.
+   */
+  function ownAccount(): Slot {
+    if (tabs !== undefined && token === null) throw new Error('This page holds no claim on the profile.');
+    return slot(guarded, accountName(token));
+  }
+  /** What the line said of each holder's last write of the account (rule 3), by its token; null: it wrote none. */
+  const said = new Map<string, number | null>();
+  /** Whoever waits for a word of the line or for the end of a count. */
+  let stir: (() => void) | null = null;
+
+  /** What this page last said of its own last write of the account, and under which token. */
+  let lastSaid: { of: string; word: string } | null = null;
+
+  /** Say the count of this page's last write of the account, as it lets the claim go or finds it lost (rule 3). */
+  function sayWrote(): void {
+    if (tabs === undefined || token === null) return;
+    lastSaid = { of: token, word: [WROTE, token, accountKept === null ? '' : String(accountKept.count)].join(WORD_MARK) };
+    tabs.line.say(lastSaid.word);
+  }
+
+  /** Every token under which the store keeps an account, in the store's order; none where the store cannot list its keys. */
+  async function accountTokens(): Promise<string[]> {
+    const found = new Set<string>();
+    for (const key of (await door.names?.()) ?? []) {
+      const name = nameOfKey(key);
+      const of = name === null ? null : tokenIn(name, KEY.account);
+      if (of !== null) found.add(of);
+    }
+    return [...found];
+  }
+
+  /** What a name holds of an account: its newest whole record and the texts of its places; the plain name's `MOVED` is nothing. */
+  async function accountUnder(name: string): Promise<{ kept: Kept | null; torn: Placed[] }> {
+    const places = await placesOf(door, name);
+    let kept: Kept | null = null;
+    for (const at of places) if (at.kept !== null && (kept === null || at.kept.count > kept.count)) kept = at.kept;
+    if (tabs !== undefined && name === KEY.account && kept !== null && kept.body === MOVED) return { kept: null, torn: [] };
+    return { kept, torn: places.filter((at) => at.kept === null) };
+  }
+
+  /**
+   * The account a page shows (addendum 021, rule 1): the one under the name the store's token names. This
+   * page's own name where it holds the claim. Beside another holder whose name holds nothing (an older
+   * build's page: it writes no account under its token's name): the account a taking by this page would
+   * bring (`accountBefore`), so that a page that reads shows what its Take over gives, and no first launch
+   * while the store holds an account. Nothing is written here.
+   * PICK (kit/addenda/021-the-account-at-a-taking.md, rule 1, names the account "that counts" by the
+   * store's token alone and has no line on a holder whose name holds none; the lead's ruling of 9:01 AM MT,
+   * Dec 4, on A7 of tests/app/save/old-build-check.mjs): the taking's own choice, by the taking's own code.
+   */
+  async function accountShown(holder: string | null): Promise<{ kept: Kept | null; torn: boolean }> {
+    const at = await accountUnder(accountName(holder));
+    const none = at.kept === null && at.torn.length === 0;
+    if (!none || tabs === undefined || holder === token || accountName(holder) === KEY.account) return { kept: at.kept, torn: at.torn.length > 0 };
+    const would = await accountBefore(holder, takingCount(holder));
+    return { kept: would.kept, torn: would.torn.length > 0 };
+  }
+
+  /**
+   * The wait of a taking (addendum 021, rule 3): until this page's own store shows the count the holder
+   * before said of its last write of the account, or that holder said it wrote none, or no page can still
+   * say one, or the count of `take_over_reply_s` is up. The count is begun here, when the claim has come and
+   * there is something to wait for: a launch with no holder alive asks no timer.
+   */
+  async function shown(before: string | null): Promise<void> {
+    const replyS = rules.takeOverReplyS;
+    if (tabs === undefined || before === null || replyS === null) return;
+    const page = pageOf(before);
+    if (page === '') return;
+    let up = false;
+    let stopCount: (() => void) | null = null;
+    try {
+      for (;;) {
+        const count = said.get(before);
+        if (count === null) return;
+        if (count !== undefined) {
+          const at = await accountUnder(accountName(before));
+          if (at.kept !== null && at.kept.count >= count) return;
+        } else {
+          // No number yet: a page can still say one while the browser says it is alive, and it is not this page.
+          let alive = false;
+          try {
+            alive = page !== (await tabs.claim.self()) && (await tabs.claim.lives(page));
+          } catch {
+            alive = false;
+          }
+          if (!alive && said.get(before) === undefined) return;
+        }
+        if (up) return;
+        if (stopCount === null) {
+          // A page that said its count before this page listened says it again.
+          if (count === undefined) tabs.line.say([TELL, before].join(WORD_MARK));
+          stopCount = (tabs.timer ?? pageTimer)(replyS, () => {
+            up = true;
+            stir?.();
+          });
+        }
+        // A number said and not yet shown: the store is looked at again on the page's next turn.
+        const looks = said.get(before) !== undefined;
+        await new Promise<void>((wake) => {
+          const stopLook = looks ? (tabs.timer ?? pageTimer)(NEXT_TURN, wake) : null;
+          stir = () => {
+            stopLook?.();
+            wake();
+          };
+        });
+        stir = null;
+      }
+    } finally {
+      stir = null;
+      stopCount?.();
+    }
+  }
   /**
    * The ride's record under this page's own name (addendum 015, rule 2: "to a name that carries its
    * writer's own token, and to no other name"), through a doorway. A page of a shared profile that holds no
@@ -313,10 +506,9 @@ export function createSaves(options: SavesOptions): Saves {
     return { kept, torn, strays };
   }
 
-  /** The ride the account's record in the store names; null when it names none; undefined when that record does not say. */
-  async function rideNamed(): Promise<string | null | undefined> {
-    const found = await slot(door, KEY.account).read();
-    if (found.kept === null) return found.torn ? undefined : null;
+  /** The ride an account's record names; null when it names none (or there is no record); undefined when the record does not say. */
+  function rideNamed(found: { kept: Kept | null; torn: Placed[] }): string | null | undefined {
+    if (found.kept === null) return found.torn.length > 0 ? undefined : null;
     const wrapper = parseJson(found.kept.body);
     if (!isObject(wrapper)) return undefined;
     const ride = wrapper['active_run'];
@@ -324,56 +516,141 @@ export function createSaves(options: SavesOptions): Saves {
   }
 
   /**
-   * The taking (addendum 015, rules 3 to 5; addendum 012, rule 5: "writes the new token"): the browser's
-   * claim was just given to this page. The last successful save of the holder before is brought under this
-   * page's own name, then the token is written, then the names of the holders before are removed. False,
-   * and no token written, when the browser says the claim is not this page's, or the store names another
-   * holder than the one this taking began with. `brought`: the record this page's name then holds.
+   * The account a taking brings (addendum 021, rules 2 and 7), and the token it stood under (null: the
+   * plain name). The holder before's own name first. Where that holds nothing: the name of the holder
+   * with the highest count before this page's (an older build's page held the claim in between and left it
+   * standing). The plain name only where the store holds no account under a token name of a holder before.
    */
-  async function seize(): Promise<{ brought: Kept | null } | null> {
+  async function accountBefore(before: string | null, count: number): Promise<{ kept: Kept | null; torn: Placed[]; under: string | null }> {
+    const first = await accountUnder(accountName(before));
+    if (first.kept !== null || first.torn.length > 0) return { ...first, under: before };
+    // Of the holders before with the highest count (a taking cut short leaves a name with the count of the
+    // taking that followed it), the name that was written most often: the cut one holds the copy alone.
+    let best: { kept: Kept | null; torn: Placed[]; under: string; count: number } | null = null;
+    for (const of of await accountTokens()) {
+      const at = countOf(of);
+      if (at === null || at >= count || of === before || (best !== null && at < best.count)) continue;
+      const found = await accountUnder(accountName(of));
+      if (found.kept === null && found.torn.length === 0) continue;
+      if (best === null || at > best.count || (found.kept !== null && (best.kept === null || found.kept.count > best.kept.count))) best = { ...found, under: of, count: at };
+    }
+    if (best !== null) return { kept: best.kept, torn: best.torn, under: best.under };
+    if (accountName(before) === KEY.account) return { ...first, under: before };
+    return { ...(await accountUnder(KEY.account)), under: null };
+  }
+
+  /**
+   * Whether the profile the store names now is another than the one this page last knew it to hold (H7,
+   * l.131: "If shared progress changed while blocked"): the account's record, or the record of the ride
+   * that account names. Read as a launch reads them; nothing is written.
+   * PICK (exact-rules l.131, H7, names no way to tell "changed"): by the body of each record, letter for
+   * letter, and not by its count: a taking gives a record another count and the same body.
+   */
+  async function movedSince(): Promise<boolean> {
+    const holder = await door.read(KEY.claim);
+    const found = await accountShown(holder);
+    if ((found.kept === null ? null : found.kept.body) !== (accountKept === null ? null : accountKept.body)) return true;
+    // PICK (exact-rules l.131, H7, with addendum 015, rule 8): the ride that account names, as a taking
+    // asks for it (`seize`): a record of another ride that lies beside it is no change of the profile.
+    const ride = await rideUnder(rideName(holder), rideNamed({ kept: found.kept, torn: [] }) ?? null);
+    return (ride.kept === null ? null : ride.kept.body) !== (runKept === null ? null : runKept.body);
+  }
+
+  /** The count of this page's token at a taking from `before`: one more than the highest it knows. */
+  const takingCount = (before: string | null): number => Math.max(countOf(before) ?? -1, counted) + 1;
+
+  /**
+   * The taking (addendum 015, rules 3 to 5; addendum 021, rules 1 to 3 and 7; addendum 012, rule 5: "writes
+   * the new token"): the browser's claim was just given to this page. First the wait for the holder
+   * before's last write of the account. Then the account is brought under this page's own name, whole and
+   * as one record; then the ride that account names; then the token is written; then the names of the
+   * holders before are removed. False, and no token written, when the browser says the claim is not this
+   * page's, or the store names another holder than the one this taking began with. `brought`, `account`:
+   * the ride's and the account's record this page's name then holds.
+   */
+  async function seize(): Promise<{ brought: Kept | null; account: Kept | null } | null> {
     const claim = tabs!.claim;
     if (!(await claim.holds())) return null;
     const before = await door.read(KEY.claim);
-    const count = Math.max(countOf(before) ?? -1, counted) + 1;
+    const count = takingCount(before);
     const mine = String(count) + TOKEN_MARK + (await claim.self());
-    // 1. The last successful save, under this page's name (rule 4). Of the ride the account names; where the
-    // account's record does not say which, the newest whole record there is. A text that does not read
-    // whole goes with it when no record does: the ride that cannot be read stays the player's to discard (H9).
-    const named = await rideNamed();
+    // 0. The wait (addendum 021, rule 3).
+    await shown(before);
+    // 1. The account, under this page's name (addendum 021, rule 2: "whole and as one record"). A text that
+    // does not read whole goes with it when no record does: it stays the player's to reset (H9).
+    const last = await accountBefore(before, count);
+    const ownA = slot(door, accountName(mine));
+    let account: Kept | null = (await ownA.read()).kept;
+    if (last.kept !== null) account = await ownA.write(last.kept.body, account);
+    else if (account === null) for (const [i, at] of last.torn.entries()) await door.write(keysOf(accountName(mine))[i]!, at.text);
+    // 2. The last successful save of the ride, under this page's name (addendum 015, rule 4). Of the ride
+    // the brought account names; where that record does not say which, the newest whole record there is.
+    // A text that does not read whole goes with it when no record does: the ride that cannot be read stays
+    // the player's to discard (H9). It is looked for under the name of the holder before: a page of an
+    // older build that held the claim in between brought the ride under its own name and left the account.
+    const named = rideNamed(last);
     const own = slot(door, rideName(mine));
     let brought: Kept | null = (await own.read()).kept;
     if (named !== null) {
-      const last = await rideUnder(rideName(before), named ?? null);
-      if (last.kept !== null) brought = await own.write(last.kept.body, brought);
-      else if (brought === null) for (const [i, at] of last.torn.entries()) await door.write(keysOf(rideName(mine))[i]!, at.text);
+      const ride = await rideUnder(rideName(before), named ?? null);
+      if (ride.kept !== null) brought = await own.write(ride.kept.body, brought);
+      else if (brought === null) for (const [i, at] of ride.torn.entries()) await door.write(keysOf(rideName(mine))[i]!, at.text);
     }
-    // 2. The token. It is the one write of a taking that names this page to every other, and it can wait:
+    // 3. The token. It is the one write of a taking that names this page to every other, and it can wait:
     // the browser is asked again, and the store must still name the holder this taking began with.
     if (!(await claim.holds())) return null;
     if ((await door.read(KEY.claim)) !== before) return null;
     await door.write(KEY.claim, mine);
     token = mine;
     counted = count;
-    // 3. The names of the holders before this page (rule 5), and of them only: a lesser count, or the old
-    // build's name. A removal that fails leaves a name no page reads; the next taking removes it.
+    // 4. The names of the holders before this page (addendum 015, rule 5; addendum 021, rule 1), and of
+    // them only (`sweep`). A removal that fails leaves a name no page reads while this page's name holds
+    // the account; the next taking removes it, and so does Delete save. Last, the plain name of the
+    // account is given the record that is no account (rule 7).
     try {
-      const keys = (await door.names?.()) ?? [...keysOf(rideName(before)), ...keysOf(KEY.run)];
-      const gone = keys.filter((key) => {
-        const name = nameOfKey(key);
-        if (name === null || name === rideName(mine)) return false;
-        if (name === KEY.run) return true;
-        if (!name.startsWith(KEY.run + NAME_MARK)) return false;
-        const of = countOf(name.slice(KEY.run.length + NAME_MARK.length));
-        return of !== null && of < count;
-      });
-      if (gone.length > 0) {
-        await owns();
-        for (const key of gone) await door.remove(key);
-      }
+      await sweep([...keysOf(rideName(before)), ...keysOf(KEY.run), ...keysOf(accountName(before)), ...keysOf(accountName(last.under))]);
+      await move();
     } catch (e) {
       if (e instanceof ClaimLost) lose();
     }
-    return { brought };
+    return { brought, account };
+  }
+
+  /**
+   * Remove the names of the holders before this page, and of them only (addendum 015, rule 5; addendum
+   * 021, rule 1): a ride or an account under a token of a lesser count than this page's, or the old
+   * build's name of a ride. Never this page's own names, never the plain name of the account. `known`:
+   * the keys to try where the store cannot list its own.
+   */
+  async function sweep(known: string[]): Promise<void> {
+    const keys = (await door.names?.()) ?? known;
+    const lesser = (of: string | null): boolean => {
+      const at = of === null ? null : countOf(of);
+      return at !== null && at < counted;
+    };
+    const gone = [...new Set(keys)].filter((key) => {
+      const name = nameOfKey(key);
+      if (name === null || name === rideName(token) || name === accountName(token) || name === KEY.account) return false;
+      if (name === KEY.run) return true;
+      return lesser(tokenIn(name, KEY.run)) || lesser(tokenIn(name, KEY.account));
+    });
+    if (gone.length === 0) return;
+    await owns();
+    for (const key of gone) await door.remove(key);
+  }
+
+  /**
+   * The plain name of the account holds the record that is no account (addendum 021, rule 7), and nothing
+   * else: written where the name holds anything else, or where an account stands under this page's name.
+   */
+  async function move(): Promise<void> {
+    const places = await placesOf(door, KEY.account);
+    if (places.length === [MOVED].length && places[0]!.kept?.body === MOVED) return;
+    if (places.length === 0 && (await accountUnder(accountName(token))).kept === null) return;
+    const newest = places.reduce<Kept | null>((best, at) => (at.kept !== null && (best === null || at.kept.count > best.count) ? at.kept : best), null);
+    await owns();
+    const kept = await slot(door, KEY.account).write(MOVED, newest);
+    for (const at of await placesOf(door, KEY.account)) if (at.kept === null || at.kept.count !== kept.count) await door.remove(at.key);
   }
 
   let status = 'saved' as SaveStatus;
@@ -413,9 +690,23 @@ export function createSaves(options: SavesOptions): Saves {
   /** This page reads and does not change: another page writes the profile. */
   const readsOnly = (): boolean => status === 'elsewhere';
 
+  /**
+   * The page's loop has thrown (`halt`). From then on no door of this page hands the store anything: each
+   * answers as it answers a page that reads only, before memory is touched.
+   * PICK (the manager's BUILD-55, point 2, names "the throw" and no write that was on its way at it;
+   * exact-rules l.121, H2: "Save a whole consistent update"): a write handed BEFORE the call is finished. It
+   * is a whole state of before the throw, and memory cannot move after the call, so what the queue still
+   * commits is that state and no other.
+   */
+  let halted = false;
+  /** No write is taken from this page: it reads only, or its loop has thrown. */
+  const refuses = (): boolean => readsOnly() || halted;
+
   /** The profile is another page's from here on: nothing more is written, and the store is read again. */
   function lose(): void {
     if (status === 'elsewhere') return;
+    // The count of this page's last write of the account, for the page that took the claim (addendum 021, rule 3).
+    sayWrote();
     status = 'elsewhere';
     token = null;
     tabs?.claim.release();
@@ -433,8 +724,10 @@ export function createSaves(options: SavesOptions): Saves {
     if (held || readsOnly()) return false;
     if (!accountDirty) return true;
     const body = accountBody();
+    let first = false;
     try {
-      const now = await accountSlot.read();
+      const mine = ownAccount();
+      const now = await mine.read();
       const expected = accountKept === null ? null : accountKept.count;
       if (now.kept !== null && now.kept.count !== expected) {
         // The store moved under this page. If it is this page's own last write, take it; else another writer has the profile.
@@ -444,10 +737,13 @@ export function createSaves(options: SavesOptions): Saves {
         }
         accountKept = now.kept;
       } else {
-        accountKept = await accountSlot.write(body, now.kept === null ? null : accountKept);
+        first = now.kept === null;
+        accountKept = await mine.write(body, now.kept === null ? null : accountKept);
         wrote = true;
       }
       if (body === accountBody()) accountDirty = false;
+      // The first account under a token name: the plain name says so from here on (addendum 021, rule 7).
+      if (first && tabs !== undefined) await move();
       return true;
     } catch (e) {
       failed(e);
@@ -601,7 +897,9 @@ export function createSaves(options: SavesOptions): Saves {
       // A device's settings that do not read are the plan's defaults again: nothing earned rides on them.
       if (isObject(deviceRead) && settingsFault(deviceRead, false) === null) device = { ...device, ...(deviceRead as Record<string, SettingValue>) };
 
-      const found = await accountSlot.read();
+      // The account that counts (addendum 021, rule 1): the one under the name of the holder the store names.
+      const holder = tabs === undefined ? null : await door.read(KEY.claim);
+      const found = await accountShown(holder);
       accountKept = found.kept;
       if (found.kept === null) {
         local = found.torn ? 'invalid' : 'new';
@@ -624,7 +922,6 @@ export function createSaves(options: SavesOptions): Saves {
       held = local === 'invalid' || local === 'newer';
 
       // The ride that counts (addendum 015, rule 5): the one under the name of the holder the store names.
-      const holder = tabs === undefined ? null : await door.read(KEY.claim);
       const ride = await rideUnder(rideName(holder), held ? null : activeRun);
       runKept = ride.kept;
       if (!held) {
@@ -665,6 +962,8 @@ export function createSaves(options: SavesOptions): Saves {
       if (token === null) return;
       const done = await commitAll();
       if (token === null) return;
+      // Addendum 021, rule 3: "The old tab, as it lets go, says the number of its last write of the account."
+      sayWrote();
       status = 'elsewhere';
       token = null;
       // PICK (H6 names no case of an old tab that cannot save when asked; H7, l.131: "offer export of
@@ -677,6 +976,14 @@ export function createSaves(options: SavesOptions): Saves {
 
   tabs?.line.hear((word) => {
     if (word === ASK && token !== null) void handOver();
+    // A holder's last write of the account, by its token (addendum 021, rule 3).
+    const [what, of, count, ...more] = word.split(WORD_MARK);
+    if (what === TELL && count === undefined && token === null && lastSaid !== null && lastSaid.of === of) tabs.line.say(lastSaid.word);
+    if (what !== WROTE || of === undefined || count === undefined || more.length > 0) return;
+    const at = count === '' ? null : countOf(count);
+    if (count !== '' && at === null) return;
+    said.set(of, at);
+    stir?.();
   });
 
   // The claim was taken from this page (addendum 012, rule 5: "The old tab has then lost its claim: when it
@@ -724,7 +1031,7 @@ export function createSaves(options: SavesOptions): Saves {
   }
 
   function changeAccount(change: (draft: Account) => void): Promise<Saved> {
-    if (readsOnly()) return Promise.resolve({ saved: false });
+    if (refuses()) return Promise.resolve({ saved: false });
     const draft = copy(account);
     change(draft);
     // The wallet stops at its bound: gold past it is not added (exact-rules l.137, H10).
@@ -751,7 +1058,9 @@ export function createSaves(options: SavesOptions): Saves {
     setSetting(name, value) {
       const rule = ruleOf(name);
       if (!rule.allows(value)) throw new Error(`The setting ${name} may not hold ${JSON.stringify(value)}.`);
-      if (readsOnly()) return Promise.resolve({ saved: false });
+      // After a fault of the loop the device's settings are not written either (the lead, 9:56 AM MT, Dec 4:
+      // "NOTHING IS WRITTEN AFTER THE FAULT"): a press that reached a stilled screen changes nothing.
+      if (refuses()) return Promise.resolve({ saved: false });
       if (rule.portable) return changeAccount((draft) => { draft.settings[name] = value; });
       device = { ...device, [name]: value };
       devicePending = true;
@@ -768,7 +1077,7 @@ export function createSaves(options: SavesOptions): Saves {
       const begun = ridesBegun(account);
       const runId = runIdOf(begun, state.meta.seed);
       // A page that reads only begins no ride of the profile (H6: "starting ... is disabled there").
-      if (readsOnly()) return Promise.resolve({ saved: false, runId });
+      if (refuses()) return Promise.resolve({ saved: false, runId });
       // The land last ridden (account.ts, `last_land`): written with the ride's count, in the same commit.
       account = { ...account, rides: begun + 1, last_land: landCode(state.meta.level.land) ?? account.last_land };
       activeRun = runId;
@@ -780,14 +1089,14 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     checkpoint(state, why) {
-      if (activeRun === null || readsOnly()) return Promise.resolve({ saved: false });
+      if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
       // The text is made now: the state given may move on before a slow store answers.
       runPending = runBody(activeRun, why, state, rules);
       return queued(commitAll);
     },
 
     leave(state, why) {
-      if (activeRun === null || readsOnly()) return Promise.resolve({ saved: false });
+      if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
       const body = runBody(activeRun, why, state, rules);
       // Told twice (by the document and by the window) with the same state: the store has it, or a hiding
       // of this task is handing it over. (The same text waiting in the queue for the browser's answer is
@@ -826,7 +1135,7 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     discardRun() {
-      if (readsOnly()) return Promise.resolve({ saved: false });
+      if (refuses()) return Promise.resolve({ saved: false });
       activeRun = null;
       run = { kind: 'none' };
       accountDirty = true;
@@ -845,7 +1154,7 @@ export function createSaves(options: SavesOptions): Saves {
       const receipt: Receipt = { run_id: runId, level: end.level, route: end.route, gold, mount_used_id: end.mountUsedId, mount_awarded_id: end.mountAwardedId ?? '', end: copy(end.end) };
       // A page that reads only pays nothing (H6: "including a second settlement"): the receipt answered is
       // not kept, the wallet does not move, and `paid` is false.
-      if (readsOnly()) return Promise.resolve({ saved: false, receipt, paid: false });
+      if (refuses()) return Promise.resolve({ saved: false, receipt, paid: false });
       draft.gold += gold;
       draft.receipts[runId] = receipt;
       end.also?.(draft, receipt);
@@ -874,7 +1183,7 @@ export function createSaves(options: SavesOptions): Saves {
 
     confirmImport(code) {
       const read = readCode(code, rules);
-      if (!read.ok || readsOnly()) return Promise.resolve({ saved: false, ok: false });
+      if (!read.ok || refuses()) return Promise.resolve({ saved: false, ok: false });
       // PICK (exact-rules l.135, H9: local data this build may not read "is not auto-replaced"): the player's
       // Confirm of an import is a replacement on purpose, as the explicit reset is, and takes its place.
       replaceProfile(read.account);
@@ -884,14 +1193,23 @@ export function createSaves(options: SavesOptions): Saves {
     deleteAll() {
       // PICK (exact-rules l.133, H8: Delete "clears the local profile, active ride and receipts";
       // GAME-PLAN-settings.md l.22: device-local settings belong to the device): the device's settings stay.
-      if (readsOnly()) return Promise.resolve({ saved: false });
+      if (refuses()) return Promise.resolve({ saved: false });
       replaceProfile(newAccount(rules));
       return queued(async () => {
         const done = await commitAll();
         if (!done.saved) return done;
         // The wiped account was the commit; with its record gone too, the next launch is a first launch.
         try {
-          await accountSlot.clear();
+          // PICK (GAME-PLAN-settings.md l.70: Delete "clears local profile, active run and receipts";
+          // addendum 021, rule 7, has a launch look for the account under the name of a holder before
+          // where its holder's own name holds none): a name of a holder before that a taking could not
+          // remove goes with the Delete, or the launch after it brings the deleted profile back. FIRST,
+          // while the wiped account still stands under this page's name: if a removal fails here, Delete
+          // answers "not saved" and the next launch finds the wiped account, not the one before it.
+          if (token !== null) await sweep([]);
+          await ownAccount().clear();
+          // With no account under a token name the plain name says nothing either (addendum 021, rule 7).
+          if (accountName(token) !== KEY.account) await slot(guarded, KEY.account).clear();
           accountKept = null;
           local = 'new';
           return done;
@@ -903,19 +1221,19 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     reset() {
-      if (readsOnly()) return Promise.resolve({ saved: false });
+      if (refuses()) return Promise.resolve({ saved: false });
       replaceProfile(newAccount(rules));
       return queued(commitAll);
     },
 
     retry() {
       return queued(async () => {
-        if (readsOnly()) return { saved: false };
+        if (refuses()) return { saved: false };
         if (local === 'unreachable') {
           // The store could not be read at launch. If it now answers and holds a profile, that profile is not
           // overwritten by the ride in memory (H7): the caller offers the export or opens the stored profile again.
           try {
-            const found = await accountSlot.read();
+            const found = await accountShown(tabs === undefined ? null : await door.read(KEY.claim));
             if (found.kept !== null || found.torn) return { saved: false };
           } catch {
             return { saved: false };
@@ -932,14 +1250,27 @@ export function createSaves(options: SavesOptions): Saves {
             // export of temporary progress"): without the claim the banner stays.
             if (!(await tabs.claim.take())) return { saved: false };
             try {
+              // "If shared progress changed while blocked, do not overwrite it automatically" (H7, l.131):
+              // under the browser's claim and before anything is written, the store is compared with what
+              // this page last knew it to hold. Where it moved, nothing is written and the claim is let go:
+              // memory and its export stay under the banner, and a launch returns to the stored profile.
+              // PICK (exact-rules l.131, H7: "offer export of temporary progress or return to the existing
+              // saved profile"): the answer is the one of a store still shut, saved false; the offers are
+              // the banner's own, and `open()` is the return.
+              if (await movedSince()) {
+                tabs.claim.release();
+                return { saved: false };
+              }
               const taken = await seize();
               if (taken === null) {
                 token = null;
                 tabs.claim.release();
                 return { saved: false };
               }
-              // What the store held of the ride stands under this page's name now: memory's ride is written after it.
+              // What the store held stands under this page's name now, the account and the ride: memory's
+              // are written after them, each on the record the taking brought.
               runKept = taken.brought;
+              accountKept = taken.account;
             } catch {
               token = null;
               tabs.claim.release();
@@ -965,6 +1296,10 @@ export function createSaves(options: SavesOptions): Saves {
 
     onClaim(listener) {
       listeners.push(listener);
+    },
+
+    halt() {
+      halted = true;
     },
   };
 }

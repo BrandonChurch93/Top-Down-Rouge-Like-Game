@@ -504,8 +504,36 @@ export function isBig(e: Enemy): boolean {
   return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss' || e.form === 'part';
 }
 
-/** A body killed by a hit or a mark of this module, in this tick's fire: the mount's mutations read them. */
-export interface Kill { [key: string]: Json; id: number; x: number; y: number; rotted: boolean }
+/**
+ * Whether a hit flagged Smite takes the bonus on this body (BALANCE-build.md l.89; the table's l.98 to l.106).
+ * The lead's ruling of Dec 4, 2026, 4:28 PM MT (it widens his order of 4:00 PM MT, BUILD-57 4 (e), and changes
+ * his own ruling of 2:03 PM MT for Smite alone): "SMITE ON A PART THAT IS A THING, RULED NOW AND FOR EVERY
+ * SUCH PART (the staff an elite plants, the Warchief's standard, the slab of land 6, the clapper of land 3):
+ * NO SMITE. The plan, BALANCE-build.md l.89: 'Elites, giants, bosses and lords all qualify. An ordinary helper
+ * does not inherit its caller's class'; a part that is a thing is of none of the four classes and inherits
+ * none ... THE WORD: a part says for itself whether it takes Smite, and the default is NO, so nothing is
+ * written where a part is made." A hit flagged Smite lands plain on it: no bonus, no flag on the hit, nothing
+ * shown.
+ * PICK (the ruling names no word; the contract is frozen): the word that stands already for the holds
+ * (`ofTheBar`, the lead's yes of Dec 4, 2026, 1:22 PM MT). A part takes Smite only as a body of the fight's
+ * one bar (the contract's B10, BossFight.enemyIds: the Hammer Warden's second body), where it is its boss;
+ * every other part is a thing and takes none, whatever class word it carries and whoever owns it. Nothing is
+ * written where a part is made. To undo: a word of the contract's on Enemy, read here alone.
+ * Every other form is as it was (`isBig`). `isBig` stands for its other readers (the aim of the weapons that
+ * take the big first, the shares of a hold): no order moves them.
+ */
+export function smites(state: State | undefined, e: Enemy): boolean {
+  if (e.form === 'part') return ofTheBar(state, e);
+  return isBig(e);
+}
+
+/**
+ * A kill effect of a hit or a mark of this module, in this tick's fire: the mount's mutations read them. One
+ * for a body killed; for a boss or a giant one for each health step (killEffects). `died` is true on the one
+ * record that is the body's own death, the last of its steps, and false on a step it lived through (a
+ * kill-equivalent proc: BALANCE-build.md l.163 keeps the Blightborn spread from those).
+ */
+export interface Kill { [key: string]: Json; id: number; x: number; y: number; rotted: boolean; died: boolean }
 
 // Filled and emptied inside one call of fire (index.ts takes it at the start and the mutations at the end):
 // nothing of it lives from one tick to the next.
@@ -551,13 +579,36 @@ export function bossSteps(e: Enemy, hp: number = e.hp): number {
 }
 
 /**
+ * The contract's B10 (src/sim/contract/types.ts, BossFight.enemyIds: "every body that shares the fight's one
+ * bar"; written by the boss's frame, src/sim/boss/index.ts, shareBar): true for a part that is a body of the
+ * fight's one bar (the Hammer Warden's second body). Every other part is a THING with a bar of its own: the
+ * planted Chime-Staff, the Warchief's standard, the Ember Wyrm's slab, the Bell Captain's clapper.
+ * PICK (the lead's order of Dec 4, 2026, 12:57 PM MT, "a word that stands already if one does (your pick)";
+ * his yes of 1:22 PM MT; the plan has no word for it: game-plan/BALANCE-build.md l.98 to l.106 has no row
+ * for a part): this word. To undo: a word of the contract's on Enemy, read here alone.
+ */
+function ofTheBar(state: State | undefined, e: { form: Enemy['form']; id?: number }): boolean {
+  return e.form === 'part' && e.id !== undefined && state?.boss?.enemyIds?.includes(e.id) === true;
+}
+
+/** A part that is a thing and no body of its own (ofTheBar): no hold is ever laid on it. */
+function thing(state: State, e: Enemy): boolean {
+  return e.form === 'part' && !ofTheBar(state, e);
+}
+
+/**
  * True for a body whose kill effects go by health steps: a boss, and a giant as a boss (ENEMIES-bosses.md
  * l.601, "They run every boss rule of section 1", and l.175 stands in section 1; the lead's ruling of Dec 2,
  * 2026, 8:05 PM MT): a body the boss module owns whose form is 'boss' or 'giant'. A body, or its record in
  * state.departed.
+ * A PART PAYS NO KILL EFFECT BY A BAR OF ITS OWN (the lead's order of Dec 4, 2026, 1:01 PM MT; l.175, "each
+ * time the boss loses another 4 percent of its health": the boss's health and no other bar): a part is
+ * counted by steps only where the state is given and says it is of the fight's one bar (ofTheBar), whose
+ * health it carries; its steps are then that bar's.
  */
-export function stepped(e: Pick<Enemy, 'form' | 'owner'>): boolean {
-  return e.owner === 'boss' && (e.form === 'boss' || e.form === 'giant' || e.form === 'part');
+export function stepped(e: Pick<Enemy, 'form' | 'owner'> & { id?: number }, state?: State): boolean {
+  if (e.owner !== 'boss') return false;
+  return e.form === 'boss' || e.form === 'giant' || ofTheBar(state, e);
 }
 
 /**
@@ -565,13 +616,15 @@ export function stepped(e: Pick<Enemy, 'form' | 'owner'>): boolean {
  * or a giant (stepped) one for each step its health went past since `before` (its death is the last of
  * those steps, not one more).
  */
-export function killEffects(e: Enemy, before: number, killed: boolean): number {
-  if (!stepped(e)) return killed ? 1 : 0;
+export function killEffects(e: Enemy, before: number, killed: boolean, state?: State): number {
+  if (!stepped(e, state)) return killed ? 1 : 0;
   return bossSteps(e) - bossSteps(e, before);
 }
 
-function noteKills(e: Enemy, rotted: boolean, before: number, killed: boolean): void {
-  for (let n = killEffects(e, before, killed); n > 0; n--) kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted });
+function noteKills(state: State, e: Enemy, rotted: boolean, before: number, killed: boolean): void {
+  // The death is the last of the effects this loss of health set off (killEffects): the last one noted.
+  const last = kills.length + killEffects(e, before, killed, state);
+  while (kills.length < last) kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted, died: killed && kills.length + 1 === last });
 }
 
 export function credit(state: State, weapon: DataId, dealt: number): void {
@@ -592,7 +645,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
   if (!options.plain) {
     crit = f.ctx.stream('crit').next() * PERCENT < f.d.critChancePct;
     if (crit) amount *= num('crit_damage_mult');
-    smote = options.smite === true && isBig(e);
+    smote = options.smite === true && smites(f.state, e);
     if (smote) amount *= 1 + num('status_smite_bonus');
   }
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };
@@ -605,7 +658,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
     const before = e.hp;
     const result = f.ctx.modules.enemies.damage(f.state, f.ctx, sent);
     credit(f.state, f.id, result.dealt);
-    noteKills(e, rotted, before, result.killed);
+    noteKills(f.state, e, rotted, before, result.killed);
     return { dealt: result.dealt, killed: result.killed, basis, amount, crit };
   }
   const result = deal(f.state, f.ctx, e, sent, takeShock(f.state, e));
@@ -677,7 +730,7 @@ export function deal(state: State, ctx: Ctx, e: Enemy, sent: EnemyHit, charge: C
       books.paid(own, result.dealt);
     }
   }
-  noteKills(e, rotted, before, result.killed);
+  noteKills(state, e, rotted, before, result.killed);
   return result;
 }
 
@@ -693,7 +746,7 @@ export function send(f: Fire, e: Enemy, amount: number): HitResult {
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit: false, ...guardFacts(f.state, { from: null }) };
   const result = f.ctx.modules.enemies.damage(f.state, f.ctx, sent);
   credit(f.state, f.id, result.dealt);
-  noteKills(e, rotted, before, result.killed);
+  noteKills(f.state, e, rotted, before, result.killed);
   return { dealt: result.dealt, killed: result.killed, basis: amount, amount, crit: false };
 }
 
@@ -781,9 +834,13 @@ let smitten: number[] = [];
 /**
  * Bleed: `stacks` entries, each with its own timer. At the full count the stack earliest to expire is
  * replaced, ties the oldest. A new entry first ticks after status_dot_tick_s and ticks at its expiry.
+ * No Bleed is laid on a body that is not targetable (the lead's ruling of Dec 4, 2026, 12:34 PM MT, with
+ * the manager's BUILD-57 point 5): the hit that crosses a lord's gate, and every hit after it that deals
+ * nothing, lays nothing through the break. A Bleed that stands when the body stops being a target is kept
+ * and pays on (BUILD-55 point 5): only the laying is refused.
  */
 export function addBleed(f: Fire, e: Enemy, basis: number, seconds: number, stacks = 1): void {
-  if (!alive(e)) return;
+  if (!alive(e) || !e.targetable) return;
   const s = bag(e);
   if (!s.bleed?.some((d) => d.until > f.now)) laid(f, e, 'bleed');
   const list = (s.bleed ??= []);
@@ -823,9 +880,10 @@ function burnBefore(a: BurnShot, b: BurnShot): boolean {
  * held: one that an other outlasts (or ends with) and pays before.
  * PICK (BALANCE-build.md l.86, "then older source", and the ruling's "then the older"): the older is the
  * Burn laid first; a source that lays its own strength again renews its Burn's timer and keeps its age.
+ * No Burn is laid on a body that is not targetable, as no Bleed is (addBleed).
  */
 export function addBurn(f: Fire, e: Enemy, basis: number): void {
-  if (!alive(e)) return;
+  if (!alive(e) || !e.targetable) return;
   const s = bag(e);
   const shot: BurnShot = { until: f.now + f.ctx.ticks(num('status_burn_s')), basis, weapon: f.id, born: f.now };
   if (!s.burn?.shots.some((x) => x.until > f.now)) laid(f, e, 'burn');
@@ -929,7 +987,8 @@ export type Clock = Pick<Fire, 'now' | 'ctx' | 'state'> & { id?: DataId };
  * from it: it takes the speed loss `hardSlow` for `hardSlowS` seconds, the strongest slow standing.
  */
 export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number, hardSlowS: number): void {
-  if (!alive(e)) return;
+  // No hold is laid on a part that is a thing (the lead's order of Dec 4, 2026, 12:57 PM MT; `thing`).
+  if (!alive(e) || thing(c.state, e)) return;
   const s = bag(e);
   if (hardBody(e)) {
     slow(c, e, hardSlow, c.now + c.ctx.ticks(hardSlowS));
@@ -961,7 +1020,8 @@ function committed(state: State, e: Enemy): boolean {
  * resisted length, and the immunity all the same.
  */
 export function freeze(f: Clock, e: Enemy, control?: Control): void {
-  if (!alive(e)) return;
+  // No hold is laid on a part that is a thing (the lead's order of Dec 4, 2026, 12:57 PM MT; `thing`).
+  if (!alive(e) || thing(f.state, e)) return;
   const s = bag(e);
   if ((s.frozenUntil ?? 0) > f.now || (s.freezeImmuneUntil ?? 0) > f.now) return;
   const length = Math.min(num('status_freeze_s') * (control?.share ?? 1), control?.freezeMaxS ?? Number.POSITIVE_INFINITY);
@@ -988,7 +1048,10 @@ export function frozen(f: Clock, e: Enemy): boolean {
 
 /** Chill: stacks with their own timers; at status_chill_stacks_to_freeze they are consumed by a Freeze. */
 export function addChill(f: Fire, e: Enemy, stacks = 1, control?: Control): void {
-  if (!alive(e)) return;
+  // PICK (the lead's order of Dec 4, 2026, 12:57 PM MT, point (ii), asked of me; game-plan/BALANCE-build.md
+  // l.98 to l.106 has no row for a part that is a thing; l.87, Chill is a slow by its stacks and the road to
+  // a Freeze): no Chill is laid on a thing. To undo: this one condition.
+  if (!alive(e) || thing(f.state, e)) return;
   const s = bag(e);
   if ((s.frozenUntil ?? 0) > f.now) return;
   const list = (s.chill ??= []);
@@ -1031,7 +1094,8 @@ export function slow(f: Clock, e: Enemy, loss: number, until: Tick): void {
  * The contract's revision 1 (SharedStatus.rootUntil): the root is written as slowMult 0 while it lasts.
  */
 export function root(f: Fire, e: Enemy, seconds: number): void {
-  if (!alive(e)) return;
+  // No hold is laid on a part that is a thing (the lead's order of Dec 4, 2026, 12:57 PM MT; `thing`).
+  if (!alive(e) || thing(f.state, e)) return;
   const share = num('elite_push_root_share');
   if (hardBody(e)) {
     slow(f, e, num('hard_body_control_slow'), f.now + f.ctx.ticks(seconds * share));
@@ -1053,24 +1117,35 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
  * the class share here; without it this module cannot see a pose and takes the class ceiling.
  * The contract's revision 1 (SharedStatus.push): the asked displacement is left in
  * enemy.status.push {x, y, tick} for the body's owner to apply and clear in its next move.
+ * It answers whether the body is one this push moves: true when a push of this tick stands on it after the
+ * call (this one, or a longer one of the same tick), false when the rule asks nothing of the body.
  */
-export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
-  if (!alive(e) || hardBody(e) || distance === 0) return;
+export function push(f: Fire, e: Enemy, from: Vec, distance: number): boolean {
+  // Nor is a part that is a thing pushed (the lead's order of Dec 4, 2026, 12:57 PM MT; BLD l.112, "Push never
+  // ... moves a scripted object").
+  if (!alive(e) || hardBody(e) || thing(f.state, e) || distance === 0) return false;
   // The call is the contract's (EnemiesModule.pushShare; the lead's ruling of Dec 2, 2026, 8:01 PM MT).
   // Contract 2: the place the push comes from goes with it, for a card that splits the share by side.
   const share = f.ctx.modules.enemies.pushShare?.(f.state, f.ctx, e, { x: from.x, y: from.y }) ?? (isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
-  if (share <= 0) return;
+  if (share <= 0) return false;
   const cap = num('control_push_cap_L');
   const d = Math.max(-cap, Math.min(cap, distance * share));
   const dx = e.pos.x - from.x;
   const dy = e.pos.y - from.y;
   const len = hypot(dx, dy);
-  if (len === 0) return;
+  if (len === 0) return false;
   const s = bag(e);
   const asked = { x: (dx / len) * d, y: (dy / len) * d, tick: f.now };
-  // Same tick: the longest request stands (BLD l.112).
-  if (s.push && s.push.tick === f.now && hypot(s.push.x, s.push.y) >= Math.abs(d)) return;
+  // Same tick: the longest request stands (BLD l.112). The body is pushed on this tick either way.
+  if (s.push && s.push.tick === f.now && hypot(s.push.x, s.push.y) >= Math.abs(d)) return true;
   s.push = asked;
+  return true;
+}
+
+/** The push that stands on a body on this tick (SharedStatus.push), or none: for a rule that shows it. */
+export function pushed(f: Pick<Fire, 'now'>, e: Enemy): Vec | undefined {
+  const asked = bag(e).push;
+  return asked && asked.tick === f.now ? { x: asked.x, y: asked.y } : undefined;
 }
 
 /**
@@ -1119,8 +1194,11 @@ export function tickStatuses(state: State, ctx: Ctx): void {
           d.next += every;
         }
       }
-      s.bleed = s.bleed.filter((d) => d.until > now);
-      if (s.bleed.length === 0) delete s.bleed;
+      // A tick's own damage may have crossed a lord's gate, which ended them all (endDots): then none is left.
+      if (s.bleed) {
+        s.bleed = s.bleed.filter((d) => d.until > now);
+        if (s.bleed.length === 0) delete s.bleed;
+      }
     }
     if (s.burn && !e.gone && e.hp > 0) {
       const burn = s.burn;
@@ -1158,6 +1236,27 @@ export function tickStatuses(state: State, ctx: Ctx): void {
     const loss = Math.max(chill, s.slow?.loss ?? 0, s.rootUntil !== undefined ? 1 : 0);
     e.slowMult = Math.max(0, 1 - loss);
   }
+}
+
+/**
+ * The contract's row R111 (WeaponsModule.endDots; the manager's BUILD-57 point 5; ENEMIES-lords.md l.38,
+ * "cancel every ... old-phase damage over time on the lord"): the Bleed and the Burn that stand on the body
+ * end now. Nothing else of the bag is touched (no Chill, no Freeze, no Rot, no Shock, no root, no slow), no
+ * event is sent and no tick is paid.
+ * It is called from inside the damage of a hit, which may be a tick of tickStatuses on this very body: the
+ * lists are emptied in place first, so that the loop that stands over them ends there, and then taken off.
+ */
+export function endDots(e: Enemy): void {
+  const s = bag(e);
+  if (s.bleed) {
+    s.bleed.length = 0;
+    delete s.bleed;
+  }
+  if (s.burn) {
+    s.burn.shots.length = 0;
+    delete s.burn;
+  }
+  delete s.burning;
 }
 
 /** Before the weapons tick: no hit has taken the Smite bonus yet. */

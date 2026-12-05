@@ -58,16 +58,30 @@ function mayArm(state: State, ctx: Ctx, e: Enemy): boolean {
  * PICK (ENEMIES-behaviours.md l.283, "0.12 s inside radius 1.35 L, Heavy to rider and enemies"; "S1 ... on the
  * exact impact frame"): the rider is hurt through the hazard for the strike's whole time; the other bodies
  * are tested once, on the impact tick, each by its own hurt circle.
+ * A body the boss owns (O192; l.283 and l.294, "rider and enemies"; l.305, "Heavy to enemies only") takes the
+ * same zone's raw damage through the boss's own door, as a hit no weapon of the rider dealt (contract 3,
+ * H13; EnemyHit.source 'enemy'): its health, its bar, its opening and its death are the boss's to tell.
+ * PICK (the cards name no body of the boss's a blast passes; l.462 has "ordinary hits miss" of a body that
+ * is not targetable): a body of the boss's that is not targetable takes none. To undo: `struck`'s last word.
  */
-function blastBodies(state: State, host: Host, centre: Vec, by: Enemy | null, but: number, zones: readonly { r: number; cls: DamageClass }[]): void {
+function blastBodies(state: State, ctx: Ctx, host: Host, centre: Vec, by: Enemy | null, but: number, zones: readonly { r: number; cls: DamageClass }[]): void {
   const tick = state.clock.tick;
   const outer = zones[zones.length - 1]!;
+  // "Heavy in core or Hit in outer area, never both" (l.294): the innermost zone a body reaches.
+  const zoneOf = (o: Enemy): { r: number; cls: DamageClass } => zones.find((z) => dist(o.pos, centre) <= z.r + o.hurtRadius)!;
+  // The boss's bodies in the disk, listed before any body is hurt: a hit may end one and move the list.
+  const struck = state.enemies.filter((o) => o.owner === 'boss' && !o.gone && o.hp > 0 && o.id !== but && dist(o.pos, centre) <= outer.r + o.hurtRadius && o.targetable);
   for (const o of bodiesIn(state, centre, outer.r, but)) {
-    // "Heavy in core or Hit in outer area, never both" (l.294): the innermost zone the body reaches.
-    const zone = zones.find((z) => dist(o.pos, centre) <= z.r + o.hurtRadius)!;
+    const zone = zoneOf(o);
     // A Sapper this blast kills pops in its turn after the chain's delay (l.302): its hand reads the tick.
     if (o.role === ROLE) playOf(o).blastAt = tick;
-    host.hurt(o, zone.cls, by);
+    // R113: the blow comes from the blast's middle, also where no body is left to have dealt it (a Dead Fuse).
+    host.hurt(o, zone.cls, by, centre);
+  }
+  for (const o of struck) {
+    if (o.gone || o.hp <= 0) continue;
+    // R113 (EnemyHit.from): the request names the blast's middle, a place of its own, for the boss to copy to its event.
+    ctx.modules.boss.damage(state, ctx, o, { enemyId: o.id, amount: host.raw(zoneOf(o).cls), weapon: null, source: 'enemy', crit: false, from: { x: centre.x, y: centre.y } });
   }
 }
 
@@ -117,7 +131,7 @@ export const sapper: Hand = {
     return e.role === ROLE && tierOf(e) !== null;
   },
 
-  tick(state: State, _ctx: Ctx, host: Host): void {
+  tick(state: State, ctx: Ctx, host: Host): void {
     const tick = state.clock.tick;
     const left = new Map<number, number>();
     for (const h of state.hazards) {
@@ -131,7 +145,7 @@ export const sapper: Hand = {
       if (h.own['hand'] === BLAST && h.phase === 'live' && (left.get(h.own['group'] as number) ?? 0) < (h.own['zones'] as number)) h.phase = 'spent';
       // A Dead Fuse that waits its link's delay goes off on its tick (l.302, l.305): enemies only.
       if (h.own['hand'] === DEAD_FUSE && h.phase !== 'spent' && h.own['at'] === tick && h.own['waits'] === true && h.shape.kind === 'circle') {
-        blastBodies(state, host, { x: h.shape.x, y: h.shape.y }, null, h.ownerId, [{ r: h.shape.r, cls: h.class }]);
+        blastBodies(state, ctx, host, { x: h.shape.x, y: h.shape.y }, null, h.ownerId, [{ r: h.shape.r, cls: h.class }]);
       }
     }
   },
@@ -148,7 +162,7 @@ export const sapper: Hand = {
       const zones = isElite(e) ? [{ r: num(heading, 'coreRadius_L'), cls: classes[0]! }, { r, cls: classes[1]! }] : [{ r, cls: classes[0]! }];
       k.st = 'strike';
       k.hz = -1;
-      blastBodies(state, host, e.pos, e, e.id, zones);
+      blastBodies(state, ctx, host, e.pos, e, e.id, zones);
       // The land rules of the list: a live blast's centre and the bearing the fuse was lit on (never a Dead
       // Fuse: that is `died` below), before the body leaves, so that the place it holds may pass on.
       host.ended?.(e, { at: { x: e.pos.x, y: e.pos.y }, dir: { x: k.fx, y: k.fy }, card: heading, blocked: false });
@@ -205,7 +219,7 @@ export const sapper: Hand = {
       effect: 'none',
       own: { hand: DEAD_FUSE, stays: true, effect: 'none', at, waits: link },
     });
-    if (!link) blastBodies(state, host, e.pos, null, e.id, [{ r, cls }]);
+    if (!link) blastBodies(state, ctx, host, e.pos, null, e.id, [{ r, cls }]);
   },
 
   /** The body leaves: a ring whose blast never came goes with it; a blast that is live, and a pop, stay. */

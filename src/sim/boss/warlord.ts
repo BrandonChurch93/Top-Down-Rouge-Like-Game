@@ -47,7 +47,7 @@ import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, seamsOf } from './role';
+import { addPart, fadePart, isTick, seamsOf } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
@@ -165,7 +165,8 @@ export interface WarlordSeams extends BeatSeams {
    */
   clapper?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { at: Vec; radiusL: number; takes: boolean } | null;
   /**
-   * A weapon of the rider's struck the clapper while it was a target: once for a tick's hits. True when the
+   * A weapon of the rider's struck the clapper while it was a target: once for a tick's hits. A tick of a
+   * status the weapon laid is no hit and is not told (BUILD-57 point 4). True when the
    * hit counts: it is no target again before the next tick's `clapper` says so.
    */
   rung?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
@@ -218,6 +219,16 @@ export interface WarlordKit extends RoleKit {
 }
 
 const cache = new WeakMap<SimData, Map<number, WarlordKit>>();
+
+/**
+ * A share of the data held as a share: no less than nothing and no more than the whole; no number is held
+ * as nothing. A share the plan holds reads as it is, bit for bit. The lead's order of Dec 4, 2026, 2:02 PM
+ * MT ("where the code would still ... pass a body's full health on a value the data lets through, the code
+ * holds it").
+ */
+function heldShare(share: number): number {
+  return share > 0 ? Math.min(1, share) : 0;
+}
 
 /** The Warlord's kit in a land (the rest between attacks is the land's: boss_rest_by_land_s). */
 export function warlordKit(data: SimData, land: number): WarlordKit {
@@ -383,7 +394,7 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
    * fight's start; null for the kit's Warlord.
    */
   place: { x: number; y: number } | null;
-  /** The walk to the place before the loop: the strides it has taken toward it, in L, whether or not the ground gave way. */
+  /** The walk to the place before the loop, and the step back after a Reave: the strides it has taken toward its end, in L, whether or not the ground gave way. */
   walked: number;
   /** Where it walks in this phase. */
   goal: { x: number; y: number };
@@ -951,6 +962,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
             ? { x: body.pos.x + ((own.banner.x - body.pos.x) / away) * back, y: body.pos.y + ((own.banner.y - body.pos.y) / away) * back }
             : { x: body.pos.x, y: body.pos.y };
           own.phase = 'back';
+          own.walked = 0;
           own.from = tick;
           own.until = tick;
           return;
@@ -1026,7 +1038,17 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   function tend(state: State, ctx: Ctx, fight: BossFight, body: Enemy, place: boolean): void {
     const own = warlordOwn(fight);
     const seams = seamsFor(state);
-    const spec = seams?.standard?.(state, ctx, fight, body) ?? null;
+    const asked = seams?.standard?.(state, ctx, fight, body) ?? null;
+    /**
+     * HELD, whatever the data says of the bar (the lead's order of Dec 4, 2026, 2:02 PM MT: at a
+     * `warchief.standard_topple_share` of nothing or under the standard entered with no health and never
+     * toppled): no body of no health enters the field.
+     * PICK (LA1 l.148 "a target with its own small bar", l.149 "when the standard has taken ... of the
+     * boss's health in damage" name a bar that holds health; none is named for a bar of nothing, of less
+     * or of no number): such a standard is no target and has no body, as in a land with no standard; the
+     * banner is planted and the loop goes on as the kit has them.
+     */
+    const spec = asked !== null && asked.full > 0 ? asked : null;
     let part = own.standard < 0 ? undefined : enemyById(state, own.standard);
     if (!spec) {
       if (part) fadePart(state, ctx, part);
@@ -1163,7 +1185,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * when none of them stands. `takenMult` (l.477 "Guards inside 3 L of the planted banner glow at the rim and
    * take less damage"; l.483 "The guards' glow fades while it leans"): what is left of a hit when the share
    * `warlord.banner_guard_share` is taken off it; taken off the guard when it does not glow. With `off`
-   * (the Warlord died) both are taken off.
+   * (the Warlord died) both are taken off. The share is held as a share (heldShare): what is left of a hit
+   * is never under nothing and never over the whole, whatever the data says.
    */
   function writeGuards(state: State, ctx: Ctx, fight: BossFight, off: boolean): void {
     const kit = kitFor(state, ctx);
@@ -1180,7 +1203,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       }
       if (hold > tick) e.holdAttackUntil = hold;
       else if (e.holdAttackUntil !== undefined) delete e.holdAttackUntil;
-      if (glows && !own.noGlow.includes(g.id) && dist(e.pos, own.banner) <= kit.bannerL!) e.takenMult = 1 - kit.bannerGuardShare;
+      if (glows && !own.noGlow.includes(g.id) && dist(e.pos, own.banner) <= kit.bannerL!) e.takenMult = 1 - heldShare(kit.bannerGuardShare);
       else if (e.takenMult !== undefined) delete e.takenMult;
     }
   }
@@ -1237,9 +1260,19 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       }
       // The solid props stop its body (GAME-PLAN-systems.md l.449): it walks round them to its place, and
       // stands at the nearest free place to it where a prop holds the place itself (role.ts, footing).
-      case 'back':
-        if (rideToward(footingOf(state), fight.ring!, body, own.goal, stride, own.round)) after(state, ctx, fight, body);
+      // PICK (ENEMIES-bosses.md l.513 "It then steps back 1.5 L toward the banner" names a step and no walk
+      // round a prop that stands on it): what follows comes where it stands once the strides it took toward
+      // the step's end, whether or not the ground gave way to them, add up to the card's step and one stride
+      // more (so a step no prop holds ends by its own arrival, on the tick it always did). A prop by
+      // the ring's wall whose pocket the step's end lies in, or beyond, held the step, and the fight with
+      // it, for ever (tests/sim/boss/walk-wall-prop.test.ts). A Freeze holds the step (LR67) and counts no
+      // stride. To undo: the two lines of `walked`.
+      case 'back': {
+        const on = rideToward(footingOf(state), fight.ring!, body, own.goal, stride, own.round);
+        own.walked += stride;
+        if (on || own.walked >= kit.reave.backL + stride) after(state, ctx, fight, body);
         break;
+      }
       // Addendum 014, rule 5: the walk to the standard's place, "the way the role already walks to a place:
       // round a solid that stands in its way (`warlord.ts`, the phase `back`)", at Slow; "Its loop starts on
       // the tick it stands on the place".
@@ -1256,7 +1289,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         break;
       }
       case 'toBanner':
-        if (rideToward(footingOf(state), fight.ring!, body, own.goal, (kit.runLs * body.slowMult) / ctx.data.stepHz, own.round)) {
+        if (rideToward(footingOf(state), fight.ring!, body, own.goal, (kit.runLs * body.slowMult) / ctx.data.stepHz, own.round, true)) {
           // At the standard: it heaves the pole upright with its back to the rider, open.
           own.aim = angleTo(state.rider.pos, body.pos, own.aim);
           phase(state, ctx, own, 'raise', own.raiseS);
@@ -1438,20 +1471,36 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       writeGuards(state, ctx, fight, false);
     },
 
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
+    },
+
     /**
      * A hit on the Warlord's own body goes to its signature's `hit` (beat.ts). A hit on its standard (a
      * part of it, role.ts) is read off the standard's health, here and on every tick (`tend`): the frame
      * that hands a part's hits here has it topple on the hit's own tick, and with a frame that does not it
      * topples on the tick after. No hit is counted twice: the health is the one count.
      */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const own = warlordOwn(fight);
       if (own.phase === 'start') return;
       const mine = enemyById(state, fight.enemyId);
       if (!mine || mine.gone) return;
-      if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
+      if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt, hit);
+      // The standard sums damage, a tick's as a weapon's (BUILD-57 point 4 (b): "STANDS AS BUILT where a
+      // card sums damage").
       if (body.id === own.standard) tend(state, ctx, fight, mine, false);
-      if (body.id === own.clapper) ringClapper(state, ctx, fight, mine);
+      if (body.id !== own.clapper) return;
+      // BUILD-57 point 4, "A TICK IS DAMAGE AND NEVER A HIT. Where a card counts hits, or asks for a hit
+      // made from a place, a status tick is none" (F2 and F3: the Bell Captain's clapper, LA3 l.142 "hit
+      // its clapper from inside its circle with any weapon", l.143 "A hit cannot count remotely"): a tick
+      // of a status rings nothing, in this window or a later one; the bar is whole again all the same.
+      if (isTick(hit)) {
+        if (!body.gone) body.hp = own.clapperHp;
+        return;
+      }
+      ringClapper(state, ctx, fight, mine);
     },
 
     /** The Warlord dies: its standard goes with it, with no kill and no reward. */

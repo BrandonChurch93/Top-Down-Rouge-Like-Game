@@ -30,6 +30,7 @@
 // PICK (ENEMIES-lords.md l.43 "Clear every attack in flight and its mark" at a Rise again; the event has one `hit`):
 // at a Rise again's rest every mark ends as not hit, the one that felled him too: the rider's own step
 // spends his marks at his death, and `riderHit` has said the blow. To undo: drop `cancelled` in `sayMarks`.
+import { wholeOf } from '../../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, Hazard, State, Tick, Vec } from '../../contract/index';
 import type { AttackBeat } from '../../contract/index';
 import { cos, sin } from '../../../core/math';
@@ -97,7 +98,7 @@ export function sayMarks(state: State, ctx: Ctx, body: { id: number; body: DataI
     ctx.emit({ type: 'hazardEnded', attack: m.attack, hit: !cancelled && m.phase === 'gone', id: body.id, body: body.body });
   }
   const say = (h: Hazard, beat: AttackBeat): void => {
-    ctx.emit({ type: 'attackBeat', id: body.id, hazard: h.id, body: body.body, attack: h.attack, class: h.class, beat, pos: placeOf(h.shape) });
+    ctx.emit({ type: 'attackBeat', id: body.id, hazard: h.id, body: body.body, attack: h.attack, class: h.class, beat, pos: placeOf(wholeOf(h.shape)) });
   };
   for (const m of now) {
     if (m.phase === 'gone') continue;

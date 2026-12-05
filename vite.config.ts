@@ -55,6 +55,7 @@ export default defineConfig({
   // Relative paths: the built site plays from any folder (game-plan/STORES.md, section 4, the first line).
   base: './',
   plugins: [showcaseConfig()],
+  resolve: { preserveSymlinks: true },
   build: {
     target: 'es2022',
     outDir: 'dist',

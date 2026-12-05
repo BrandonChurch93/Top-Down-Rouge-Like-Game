@@ -19,6 +19,7 @@
     "assets-src/ui-kit/original/cap.round.cap.webp": "0f5f5b9a14d9021436a3c4c7a8903830ac44eac00e91791707b17a1a5a3ade1f",
     "assets-src/ui-kit/original/cap.small.cap.webp": "e3d30b5a69eaf1b63c1d572afd16a9deeb1ac44cb74ecfb549bcaf8cd8224582",
     "assets-src/ui-kit/original/divider.divider.webp": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
+    "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png": "f86a5b9fca1a400f9a90e6ef20887e5f9120aa82dcd6030de0b3832d4360e895",
     "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Panel Gold Take C Card Cleaned Cut - 1283x861.png": "37c61a7a0c4bb4d0fd98398eb7d4920b2219d0176475980d2d6efa20a8ac03d5",
     "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75",
     "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png": "a401400f05c6ec3ed3abe833d1bf383a764991138be49b53b55ef8a41c47d74c",
@@ -43,7 +44,10 @@
     "assets-src/ui-kit/original/redraw/badge.iron.png": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a",
     "assets-src/ui-kit/original/redraw/banner.danger.plate.png": "9e600d4f3352dd37c7b22c856a5d748f33d67677b9a41f20a4da7e1b5ffce131",
     "assets-src/ui-kit/original/redraw/banner.save.plate.png": "ab3f3ccfa1d2c8a3f2c23a4fa325fc2a7be129781e47d3953623a30e531ba5e0",
+    "assets-src/ui-kit/original/redraw/bar.boss.dread.png": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
     "assets-src/ui-kit/original/redraw/bar.boss.track.track.png": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
+    "assets-src/ui-kit/original/redraw/bar.boss.twin.pin.png": "beab44c4619b9c280be50f23ecbc4fdae37950224a04d93e77c57f7f5f44a0e4",
+    "assets-src/ui-kit/original/redraw/bar.escape.track.track.png": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
     "assets-src/ui-kit/original/redraw/bar.groove.track.track.png": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
     "assets-src/ui-kit/original/redraw/bar.health.track.track.png": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
     "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp": "bd7dffdb39d529597a51cd6c31712e03c5b5c611ae2e1d4b55e239061cb9ee03",
@@ -101,11 +105,14 @@
     "assets-src/ui-kit/original/redraw/icon.land_badge.flame.png": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
     "assets-src/ui-kit/original/redraw/icon.land_badge.tower.png": "df9a12c3c98bac4c4d8371805c53f6a71130ee121157cbb96666f596faa11380",
     "assets-src/ui-kit/original/redraw/icon.laurel_padlock.png": "dfc516c3f0c3ac07fbbb081137d4d2c567392be8eaaae86b90325502ac7a15a9",
+    "assets-src/ui-kit/original/redraw/icon.lesson.mouse.lit.png": "f8005884fd9a6f9f0f6bc5874713602f7ab8b6078f1a1fd310f94a7a89091482",
+    "assets-src/ui-kit/original/redraw/icon.lesson.mouse.unlit.png": "ef7e402a66f07d347063fc9bd73bafaa890fd556eca751e78a524f81c88e2a55",
     "assets-src/ui-kit/original/redraw/icon.level_star.png": "11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9",
     "assets-src/ui-kit/original/redraw/icon.menu.castle.png": "6fdb837cae2abd5283a38c158d5e9dd4c1f5498e33d9e88e3544c6975d92b1f1",
     "assets-src/ui-kit/original/redraw/icon.menu.crossed_swords.png": "dc0b5642311b4d06568162ef4f46df32db32f3884a98098e22fcf4a6997f4634",
     "assets-src/ui-kit/original/redraw/icon.padlock.png": "b9662a1c49b64b9fc38e049a7240145225954c8dbcaead708262c6134f377b42",
     "assets-src/ui-kit/original/redraw/icon.pause.png": "20fe3f7b80728e64abc42b69bb2cb3920f610c553fa0959203a438907a8e382d",
+    "assets-src/ui-kit/original/redraw/icon.portcullis.png": "92ee8c770ade95cc9456ab8eb8f4d2eb418b22f9b614fb51bdae0009c88b792d",
     "assets-src/ui-kit/original/redraw/icon.reroll.png": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
     "assets-src/ui-kit/original/redraw/icon.single.card_pair.png": "84b76e852fa6c8e8ef6ab1443c20ac23f3482674ed48f2ae0bcbdebf9bad3991",
     "assets-src/ui-kit/original/redraw/icon.single.chest.png": "d6df4efc15d3012fd51ed8d77ea66df255ad19239af07f0b9e085070ca115f4e",
@@ -128,6 +135,7 @@
     "assets-src/ui-kit/original/redraw/icon.turn.png": "495df43b07a191efd3e9b56126a496c5bc5cceac30c9e078363869162a484ea6",
     "assets-src/ui-kit/original/redraw/icon.warning.png": "dcddfc1aef954613cb7ceebf98d632869ae4a67f2e1bbb41bf39e5c187e32615",
     "assets-src/ui-kit/original/redraw/knob.round.knob.png": "262794c424271aa4a0d549268e95a9bb69149095db8ad79af4aa478a473c6659",
+    "assets-src/ui-kit/original/redraw/mark.chevron.mark.png": "e8fb521b5e3a9cd3713fc549d354a6d93a505bc220c52c8e31d3bb84407a6219",
     "assets-src/ui-kit/original/redraw/marker.chest.plate.png": "f18d574f0280dafeb1c2c1ece51072a2b82b5bab6aada84c82cf639127c001a6",
     "assets-src/ui-kit/original/redraw/medallion.element.medallion.png": "574f5948b8803e71be8853c539a06f635707ead38e79941388e14050f1ae35c5",
     "assets-src/ui-kit/original/redraw/node.current.node.png": "5ccc62504e97f66f02afca1c4fd19bc934e261dea6e9c7fb84f15f50b1d68a03",
@@ -178,6 +186,9 @@
     "assets-src/ui-kit/original/slot.slot.webp": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d",
     "assets-src/ui-kit/original/stepper.plate.plate.webp": "aabca1620604f6f91e14cb9f9abc5146c66e505fc798b83e6f22d6df516f7b93",
     "assets-src/ui-kit/original/takes/app_icon_t1.png": "60b53da08592fa4e320a5dedd572aedb34b0aefc27feea8f98234ad9c6234cf2",
+    "assets-src/ui-kit/original/takes/chest_closed_t1.png": "8d5c53f69f5b2d4c3447ddb015367811d6a3f7db127e075fc8aaee58e5abc01f",
+    "assets-src/ui-kit/original/takes/chest_open_t1.png": "4bc8f3fa57e6279f6396dcfaa77aba6f150bbbd0f1e2ec2088ebda3e27a473d9",
+    "assets-src/ui-kit/original/takes/divider_t1.png": "dec9cde8c7a0d159237bba2bc994d3d4b46796966ceddbfe4d95b2f960fc2dbb",
     "assets-src/ui-kit/original/takes/icon_close_t2.png": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
     "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
     "assets-src/ui-kit/original/takes/icon_quit_t1.png": "022ba8b2958141c4f1f6a13c81f12df9bbac4ba8d7f74231e66400cc469491d3",
@@ -241,7 +252,7 @@
       "asked_by": [
         "defeat"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "art.defeat.knight.sword": {
       "file": "kit/art.defeat.knight.sword.png",
@@ -263,7 +274,7 @@
       "asked_by": [
         "defeat"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "badge": {
       "file": "kit/badge.iron.png",
@@ -422,6 +433,69 @@
       ],
       "hold": "run"
     },
+    "bar.boss.dread": {
+      "file": "kit/bar.boss.dread.png",
+      "size": [
+        1875,
+        152
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1875,
+        "h": 152
+      },
+      "kind": "plate",
+      "caps": [
+        169,
+        170
+      ],
+      "run": 1536,
+      "unit": 256,
+      "stud": [
+        115,
+        140
+      ],
+      "well": [
+        88,
+        42,
+        88,
+        42
+      ],
+      "clear_from": [
+        169,
+        170
+      ],
+      "status": "not judged",
+      "well_mask": "kit/bar.boss.dread.well.png",
+      "from": "assets-src/ui-kit/original/redraw/bar.boss.dread.png",
+      "asked_by": [
+        "boss_bar"
+      ],
+      "hold": "run"
+    },
+    "bar.boss.dread.floor": {
+      "file": "kit/bar.boss.dread.floor.png",
+      "size": [
+        1909,
+        38
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1909,
+        "h": 38
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "kit_kind": "stretch",
+      "not_a_part": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png",
+      "from": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png",
+      "asked_by": [
+        "boss_bar"
+      ],
+      "hold": "run"
+    },
     "bar.boss.notch": {
       "file": "kit/bar.boss.notch.webp",
       "size": [
@@ -445,13 +519,13 @@
     "bar.boss.track": {
       "file": "kit/bar.boss.track.png",
       "size": [
-        2074,
+        2048,
         94
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 2074,
+        "w": 2048,
         "h": 94
       },
       "kind": "plate",
@@ -459,11 +533,11 @@
         79,
         79
       ],
-      "run": 1916,
+      "run": 1890,
       "way": 3,
       "well": [
         41,
-        15,
+        16,
         42,
         17
       ],
@@ -472,11 +546,83 @@
         47
       ],
       "status": "not judged",
+      "narrowed": {
+        "from": [
+          2074,
+          94
+        ],
+        "by": 26,
+        "original": "assets-src/ui-kit/original/redraw/bar.boss.track.track.png",
+        "says": "narrowed by 26 px of 2074 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
+      "well_record": [
+        41,
+        15,
+        42,
+        17
+      ],
       "well_mask": "kit/bar.boss.track.well.png",
       "from": "assets-src/ui-kit/original/redraw/bar.boss.track.track.png",
       "asked_by": [
         "hud",
         "defeat"
+      ],
+      "hold": "run"
+    },
+    "bar.boss.twin": {
+      "file": "kit/bar.boss.twin.png",
+      "size": [
+        22,
+        108
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 22,
+        "h": 108
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/bar.boss.twin.pin.png",
+      "asked_by": [
+        "boss_bar"
+      ],
+      "hold": "run"
+    },
+    "bar.escape.track": {
+      "file": "kit/bar.escape.track.png",
+      "size": [
+        698,
+        44
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 698,
+        "h": 44
+      },
+      "kind": "plate",
+      "caps": [
+        60,
+        60
+      ],
+      "run": 578,
+      "way": 3,
+      "well": [
+        13,
+        7,
+        13,
+        7
+      ],
+      "clear_from": [
+        16,
+        16
+      ],
+      "status": "not judged",
+      "well_mask": "kit/bar.escape.track.well.png",
+      "from": "assets-src/ui-kit/original/redraw/bar.escape.track.track.png",
+      "asked_by": [
+        "boss_bar"
       ],
       "hold": "run"
     },
@@ -560,13 +706,13 @@
     "bar.xp.track": {
       "file": "kit/bar.xp.track.webp",
       "size": [
-        2056,
+        2048,
         52
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 2056,
+        "w": 2048,
         "h": 52
       },
       "kind": "plate",
@@ -574,19 +720,28 @@
         72,
         72
       ],
-      "run": 1912,
+      "run": 1904,
       "way": 3,
       "well": [
         28,
         9,
         29,
-        11
+        12
       ],
       "clear_from": [
         31,
         30
       ],
       "status": "not judged",
+      "narrowed": {
+        "from": [
+          2056,
+          52
+        ],
+        "by": 8,
+        "original": "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp",
+        "says": "narrowed by 8 px of 2056 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "well_record": [
         9,
         9,
@@ -626,13 +781,13 @@
     "box.block": {
       "file": "kit/box.block.webp",
       "size": [
-        2078,
+        2048,
         229
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 2078,
+        "w": 2048,
         "h": 229
       },
       "kind": "frame",
@@ -647,9 +802,18 @@
       "floor_fill": "#23201f",
       "inner_shadow_pt": 0,
       "run": [
-        1998,
+        1968,
         149
       ],
+      "narrowed": {
+        "from": [
+          2078,
+          229
+        ],
+        "by": 30,
+        "original": "assets-src/ui-kit/original/plate.stat.plate.webp",
+        "says": "narrowed by 30 px of 2078 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/plate.stat.plate.webp",
       "asked_by": [
         "victory",
@@ -718,13 +882,13 @@
     "button.disabled": {
       "file": "kit/button.disabled.png",
       "size": [
-        2083,
+        2048,
         210
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 2083,
+        "w": 2048,
         "h": 210
       },
       "kind": "plate",
@@ -733,12 +897,21 @@
         44
       ],
       "painted_as": "disabled",
-      "run": 1995,
+      "run": 1960,
       "clear_from": [
         28,
         28
       ],
       "status": "fault",
+      "narrowed": {
+        "from": [
+          2083,
+          210
+        ],
+        "by": 35,
+        "original": "assets-src/ui-kit/original/redraw/button.disabled.plate.png",
+        "says": "narrowed by 35 px of 2083 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/button.disabled.plate.png",
       "asked_by": [
         "level_up"
@@ -748,13 +921,13 @@
     "button.disabled.run970": {
       "file": "kit/button.disabled.run970.webp",
       "size": [
-        2080,
+        2048,
         214
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 2080,
+        "w": 2048,
         "h": 214
       },
       "kind": "plate",
@@ -763,12 +936,21 @@
         178
       ],
       "painted_as": "disabled",
-      "run": 1724,
+      "run": 1692,
       "clear_from": [
         29,
         29
       ],
       "status": "not judged",
+      "narrowed": {
+        "from": [
+          2080,
+          214
+        ],
+        "by": 32,
+        "original": "assets-src/ui-kit/original/redraw/button.disabled.run970_t2.webp",
+        "says": "narrowed by 32 px of 2080 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/button.disabled.run970_t2.webp",
       "asked_by": [
         "save_notices",
@@ -1193,7 +1375,7 @@
       "asked_by": [
         "remap_keys"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "cap.trigger.wide": {
       "file": "kit/cap.trigger.wide.png",
@@ -1223,7 +1405,7 @@
         "stable",
         "store"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "card.frame.dark": {
       "file": "kit/card.frame.dark.png",
@@ -1414,6 +1596,53 @@
       ],
       "hold": "run"
     },
+    "chest.front.closed": {
+      "file": "kit/chest.front.closed.png",
+      "size": [
+        1098,
+        685
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1098,
+        "h": 685
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 24. The chest seen from the front, closed: a WORKING LOOK, NOT APPROVED, OFFERED to Brandon (the lead's words of Dec 4, 2026, 7:47 and 7:57 AM MT: \"KEEP take 1 as the working look\"; \"KEEP open take 1 as a working look. No second take now. Its row says OFFERED to Brandon, not approved\"). The kit holds no chest seen from the front and the record no row of one; the carried layouts name a file that is not there (art/cache/standin_chest_front_closed.webp, `STAND-IN ... until the kit has a front-view chest`), so the game draws no chest. Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call). The piece is made from the take by pieces/make.py, with the open chest: ITS ALPHA IS LIFTED BY THE SCRIPT (the tool leaves the inside at an alpha of 250 to 254; every pixel that near whole is made whole), it is cut to its drawn box, and the two are brought to one body: the take whose body is the wider is reduced once, whole, so that the two waists are one width (and its alpha lifted once more), and each is laid on a clear canvas of one width, its body in the middle, its foot on the canvas's foot; the open one is the taller by its lid. No pixel is repainted. The faults Brandon may see: a painted look of the tool's, not the hand of the Round 5 painting; the keyhole plate is a sunburst of the tool's own. Offered ahead of the layouts (ui_kit.mjs, OFFERED): no layout names it yet; the boxes are the planning's layouts and the screens' agent's to lay.",
+      "take": "original/takes/chest_closed_t1.png",
+      "from": "assets-src/ui-kit/original/takes/chest_closed_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "chest"
+      ],
+      "hold": "run"
+    },
+    "chest.front.open": {
+      "file": "kit/chest.front.open.png",
+      "size": [
+        1098,
+        906
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1098,
+        "h": 906
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 24. The chest seen from the front, open: a WORKING LOOK, NOT APPROVED, OFFERED to Brandon (the lead's words of Dec 4, 2026, 7:47 and 7:57 AM MT: \"KEEP take 1 as the working look\"; \"KEEP open take 1 as a working look. No second take now. Its row says OFFERED to Brandon, not approved\"). The kit holds no chest seen from the front and the record no row of one; the carried layouts name a file that is not there (art/cache/standin_chest_front_open.webp, `STAND-IN ... until the kit has a front-view chest`), so the game draws no chest. Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call). The piece is made from the take by pieces/make.py, with the closed chest: ITS ALPHA IS LIFTED BY THE SCRIPT (the tool leaves the inside at an alpha of 250 to 254; every pixel that near whole is made whole), it is cut to its drawn box, and the two are brought to one body: the take whose body is the wider is reduced once, whole, so that the two waists are one width (and its alpha lifted once more), and each is laid on a clear canvas of one width, its body in the middle, its foot on the canvas's foot; the open one is the taller by its lid. No pixel is repainted but for the lid's rim: THE FAULT the lead named (7:57 AM MT), the open lid rimmed in gold all round where the closed take's lid is banded in iron, IS MENDED BY THE SCRIPT (pieces/make.py, iron_lid; the manager's BUILD-53, point 11 (a), by the lead's mail of 8:47 AM MT: \"an edit of the take, or by script: your way\"): the colour of the lid's rim, of its corner blocks, its clasp and its hinge blocks is set to the iron of the chest's own body, tone for tone; no alpha, no shape and no pixel under the lid's neck is touched, no rivet is painted on the rim, and no take was made for it. What is left of the fault: the rim is iron with no rivets, where the closed lid's bands are riveted. Offered ahead of the layouts (ui_kit.mjs, OFFERED): no layout names it yet; the boxes are the planning's layouts and the screens' agent's to lay.",
+      "take": "original/takes/chest_open_t1.png",
+      "from": "assets-src/ui-kit/original/takes/chest_open_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "chest",
+        "teach_captions"
+      ],
+      "hold": "run"
+    },
     "chip": {
       "file": "kit/chip.unselected.png",
       "size": [
@@ -1521,6 +1750,60 @@
       ],
       "hold": "run"
     },
+    "divider.arm": {
+      "file": "kit/divider.arm.png",
+      "size": [
+        961,
+        155
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 961,
+        "h": 155
+      },
+      "kind": "plate",
+      "caps": [
+        6,
+        17
+      ],
+      "status": "not approved",
+      "bound": "KIT 24. The pointed divider's arm: a WORKING LOOK, NOT APPROVED (the lead's words of Dec 4, 2026, 7:47 AM MT: \"KEEP take 1, no second take ... MEND BY SCRIPT, no take: offer the whole divider as three parts in one box, the star at the box's height, each arm laid ALONG to the box's end at the thickness the box's height gives it, so the rule fills its box's width and never stands taller than it ... divider.arm as its own piece: yes\"; and of 7:57 AM MT: \"the arm a plate, the star a piece, the whole laid arm, star, arm mirrored in the rule's box by the layout; no new kind\"). The kit's first divider stands with the status `fault` and the carried layouts of the chest, of the lessons and of the boss's warning hold a stand-in for the redrawn one (`STAND-IN: divider ...`). Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call) holds an arm, the star and an arm. The piece is made from the take by pieces/make.py: the left arm's columns and the clear columns up to the star (the gap the take leaves there is the arm's own, so the boxes abut), on the take's whole drawn rows, so that it is as high a picture as the star; pixel for pixel but for the alpha, LIFTED BY THE SCRIPT (250 to 254 made whole); nothing scaled. A PLATE: its height fills the box, the caps keep their shape and the taper between is laid along. `caps` are read on the piece and held to it by a test (the pointed tip; the notched end with the gap). The right arm is this piece mirrored by the layout (`flip`); no second picture is made. Offered ahead of the layouts (ui_kit.mjs, OFFERED): no layout names it yet; the three boxes of a rule are the screens' agent's to lay.",
+      "take": "original/takes/divider_t1.png",
+      "from": "assets-src/ui-kit/original/takes/divider_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "boss_warning",
+        "chest",
+        "teach_captions"
+      ],
+      "hold": "run"
+    },
+    "divider.star": {
+      "file": "kit/divider.star.png",
+      "size": [
+        143,
+        155
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 143,
+        "h": 155
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 24. The pointed divider's star: a WORKING LOOK, NOT APPROVED (the lead's words of Dec 4, 2026, 7:47 AM MT: \"KEEP take 1, no second take ... MEND BY SCRIPT, no take: offer the whole divider as three parts in one box, the star at the box's height, each arm laid ALONG to the box's end at the thickness the box's height gives it, so the rule fills its box's width and never stands taller than it ... divider.arm as its own piece: yes\"; and of 7:57 AM MT: \"the arm a plate, the star a piece, the whole laid arm, star, arm mirrored in the rule's box by the layout; no new kind\"). The kit's first divider stands with the status `fault` and the carried layouts of the chest, of the lessons and of the boss's warning hold a stand-in for the redrawn one (`STAND-IN: divider ...`). Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call) holds an arm, the star and an arm. The piece is made from the take by pieces/make.py: the star's columns on the take's whole drawn rows, as it stands; pixel for pixel but for the alpha, LIFTED BY THE SCRIPT (250 to 254 made whole); nothing scaled. Offered ahead of the layouts (ui_kit.mjs, OFFERED): no layout names it yet; the three boxes of a rule are the screens' agent's to lay.",
+      "take": "original/takes/divider_t1.png",
+      "from": "assets-src/ui-kit/original/takes/divider_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "boss_warning",
+        "chest",
+        "teach_captions"
+      ],
+      "hold": "run"
+    },
     "field.text": {
       "file": "kit/field.text.png",
       "size": [
@@ -1622,7 +1905,7 @@
       "asked_by": [
         "credits"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "frame.page.corners.t2": {
       "file": "kit/frame.page.corners.t2.png",
@@ -1643,7 +1926,7 @@
         "campaign_ending",
         "mount_won"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "frame.page.rails.t1": {
       "file": "kit/frame.page.rails.t1.png",
@@ -1664,7 +1947,7 @@
         "campaign_ending",
         "mount_won"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "frame.ready": {
       "file": "kit/frame.ready.webp",
@@ -1725,7 +2008,7 @@
         "upgrades",
         "world_map"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "header.plate": {
       "file": "kit/header.plate.png",
@@ -2096,6 +2379,26 @@
       ],
       "hold": "menus"
     },
+    "icon.chevrons": {
+      "file": "kit/icon.chevrons.png",
+      "size": [
+        60,
+        44
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 60,
+        "h": 44
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/mark.chevron.mark.png",
+      "asked_by": [
+        "boss_bar"
+      ],
+      "hold": "run"
+    },
     "icon.close": {
       "file": "kit/icon.close.png",
       "size": [
@@ -2351,6 +2654,26 @@
       ],
       "hold": "menus"
     },
+    "icon.gate": {
+      "file": "kit/icon.gate.png",
+      "size": [
+        66,
+        66
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 66,
+        "h": 66
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.portcullis.png",
+      "asked_by": [
+        "boss_bar"
+      ],
+      "hold": "run"
+    },
     "icon.gear": {
       "file": "kit/icon.gear.png",
       "size": [
@@ -2603,6 +2926,46 @@
       ],
       "hold": "menus"
     },
+    "icon.lesson.mouse": {
+      "file": "kit/icon.lesson.mouse.png",
+      "size": [
+        78,
+        114
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 114
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.lesson.mouse.unlit.png",
+      "asked_by": [
+        "teach_captions"
+      ],
+      "hold": "run"
+    },
+    "icon.lesson.mouse_hold": {
+      "file": "kit/icon.lesson.mouse_hold.png",
+      "size": [
+        78,
+        114
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 114
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.lesson.mouse.lit.png",
+      "asked_by": [
+        "teach_captions"
+      ],
+      "hold": "run"
+    },
     "icon.padlock": {
       "file": "kit/icon.padlock.png",
       "size": [
@@ -2818,7 +3181,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.single.chest": {
       "file": "kit/icon.single.chest.png",
@@ -2840,7 +3203,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.single.winged_heart": {
       "file": "kit/icon.single.winged_heart.png",
@@ -2862,7 +3225,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.skip": {
       "file": "kit/icon.skip.png",
@@ -2931,7 +3294,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.armour": {
       "file": "kit/icon.stat.armour.png",
@@ -2953,7 +3316,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.attack_speed": {
       "file": "kit/icon.stat.attack_speed.png",
@@ -2975,7 +3338,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.damage": {
       "file": "kit/icon.stat.damage.png",
@@ -2997,7 +3360,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.gold": {
       "file": "kit/icon.stat.gold.png",
@@ -3019,7 +3382,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.healing": {
       "file": "kit/icon.stat.healing.png",
@@ -3041,7 +3404,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.health": {
       "file": "kit/icon.stat.health.png",
@@ -3063,7 +3426,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.hourglass": {
       "file": "kit/icon.stat.hourglass.png",
@@ -3084,7 +3447,7 @@
         "victory",
         "defeat"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.level": {
       "file": "kit/icon.stat.level.png",
@@ -3105,7 +3468,7 @@
         "victory",
         "defeat"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.mount_speed": {
       "file": "kit/icon.stat.mount_speed.png",
@@ -3127,7 +3490,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.pickup": {
       "file": "kit/icon.stat.pickup.png",
@@ -3149,7 +3512,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.xp": {
       "file": "kit/icon.stat.xp.png",
@@ -3171,7 +3534,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.step_left": {
       "file": "kit/icon.step_left.png",
@@ -3719,7 +4082,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "panel.parchment.ornament": {
       "file": "kit/panel.parchment.ornament.png",
@@ -3741,7 +4104,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "path.dash": {
       "file": "kit/path.dash.travelled.png",
@@ -3802,7 +4165,7 @@
       "asked_by": [
         "victory"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "pill.dark": {
       "file": "kit/pill.dark.png",
@@ -4075,7 +4438,7 @@
       "kind": "piece",
       "status": "passed",
       "from": "assets-src/ui-kit/original/pips.square_empty.webp",
-      "hold": "run"
+      "hold": "over"
     },
     "pips.square.filled": {
       "file": "kit/pips.square.filled.webp",
@@ -4092,7 +4455,7 @@
       "kind": "piece",
       "status": "passed",
       "from": "assets-src/ui-kit/original/pips.square_filled.webp",
-      "hold": "run"
+      "hold": "over"
     },
     "pips.star.filled": {
       "file": "kit/pips.star.filled.png",
@@ -4294,7 +4657,7 @@
         "mount_won",
         "stable"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "plate.note": {
       "file": "kit/plate.note.png",
@@ -4353,6 +4716,7 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/plate.notice.frame.png",
       "asked_by": [
+        "boss_bar",
         "codex_armoury",
         "found_banner",
         "land_rules",
@@ -4376,6 +4740,7 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/plate.notice.stud.png",
       "asked_by": [
+        "boss_bar",
         "codex_armoury",
         "found_banner",
         "land_rules",
@@ -4420,13 +4785,13 @@
     "plate.stat": {
       "file": "kit/box.block.webp",
       "size": [
-        2078,
+        2048,
         229
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 2078,
+        "w": 2048,
         "h": 229
       },
       "kind": "plate",
@@ -4434,12 +4799,21 @@
         54,
         54
       ],
-      "run": 1970,
+      "run": 1940,
       "clear_from": [
         24,
         22
       ],
       "status": "passed",
+      "narrowed": {
+        "from": [
+          2078,
+          229
+        ],
+        "by": 30,
+        "original": "assets-src/ui-kit/original/plate.stat.plate.webp",
+        "says": "narrowed by 30 px of 2078 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/plate.stat.plate.webp",
       "copy_of": "box.block",
       "asked_by": [
@@ -4492,7 +4866,7 @@
         "upgrades",
         "world_map"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "plinth": {
       "file": "kit/plinth.webp",
@@ -4537,7 +4911,7 @@
         "buy_confirm",
         "store"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "scroll.thumb": {
       "file": "kit/scroll.thumb.png",
@@ -4735,13 +5109,13 @@
     "section.strip": {
       "file": "kit/section.strip.iron.webp",
       "size": [
-        2078,
+        2048,
         214
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 2078,
+        "w": 2048,
         "h": 214
       },
       "kind": "plate",
@@ -4749,13 +5123,22 @@
         165,
         165
       ],
-      "run": 1748,
+      "run": 1718,
       "way": 1,
       "clear_from": [
         108,
         107
       ],
       "status": "not judged",
+      "narrowed": {
+        "from": [
+          2078,
+          214
+        ],
+        "by": 30,
+        "original": "assets-src/ui-kit/original/section.strip.iron.webp",
+        "says": "narrowed by 30 px of 2078 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "states": {
         "gold": "section.strip.gold",
@@ -4794,18 +5177,18 @@
       ],
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png",
-      "hold": "run"
+      "hold": "over"
     },
     "section.strip.iron": {
       "file": "kit/section.strip.iron.webp",
       "size": [
-        2078,
+        2048,
         214
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 2078,
+        "w": 2048,
         "h": 214
       },
       "kind": "plate",
@@ -4813,13 +5196,22 @@
         165,
         165
       ],
-      "run": 1748,
+      "run": 1718,
       "way": 1,
       "clear_from": [
         108,
         107
       ],
       "status": "not judged",
+      "narrowed": {
+        "from": [
+          2078,
+          214
+        ],
+        "by": 30,
+        "original": "assets-src/ui-kit/original/section.strip.iron.webp",
+        "says": "narrowed by 30 px of 2078 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "hold": "run"
     },
@@ -4892,13 +5284,13 @@
     "stepper.plate": {
       "file": "kit/stepper.plate.webp",
       "size": [
-        2080,
+        2048,
         236
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 2080,
+        "w": 2048,
         "h": 236
       },
       "kind": "plate",
@@ -4906,12 +5298,21 @@
         57,
         57
       ],
-      "run": 1966,
+      "run": 1934,
       "clear_from": [
         24,
         22
       ],
       "status": "passed",
+      "narrowed": {
+        "from": [
+          2080,
+          236
+        ],
+        "by": 32,
+        "original": "assets-src/ui-kit/original/stepper.plate.plate.webp",
+        "says": "narrowed by 32 px of 2080 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/stepper.plate.plate.webp",
       "asked_by": [],
       "built_into": [
@@ -5150,7 +5551,7 @@
         "resume_panel",
         "settings"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "tooltip.pointer": {
       "file": "kit/tooltip.pointer.webp",
@@ -5172,7 +5573,7 @@
         "resume_panel",
         "settings"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "well.art": {
       "file": "kit/well.art.png",
@@ -5231,6 +5632,115 @@
         "loadout",
         "outfitter",
         "stable"
+      ],
+      "hold": "menus"
+    },
+    "well.art.field": {
+      "file": "kit/well.art.png",
+      "size": [
+        564,
+        540
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 564,
+        "h": 540
+      },
+      "kind": "frame",
+      "slice": {
+        "left": 30,
+        "top": 37,
+        "right": 30,
+        "bottom": 37
+      },
+      "slice_pt": 6,
+      "middle": "own",
+      "status": "not approved",
+      "bound": "KIT 24. The picture's field as nine slices: the kit's own redrawn well.art (references/kit/parts/redraw/well.art.normal.png, one fixed shape, not judged), the same file, laid as a FRAME WITH ITS OWN CENTRE, NOT APPROVED as such (the lead's word of Dec 4, 2026, 7:47 AM MT, on the sheet he saw: \"THE FIELD AS NINE SLICES: YES, the row well.art.field, a frame with a filled centre, the rim as thick as the layout's line\"). Nothing is generated and no pixel is made: the picture ships once, under `well.art`, and this row says whose it is (`copy_of`). The carried layouts of the chest and of the lessons draw the field by code (`STAND-IN: well.art ... until well.art is painted as a nine-slice`). `slice` is read on the picture and held to it by a test: each slice holds its cut corner, as far as the rim's inner line does not yet run straight. `slice_pt` 6 is a PICK: the top slice (37 px) drawn 6 units high draws the rim (12 px at the sides, 14 and 15 px at the foot and the top, MEASURED) about 2 units thick, the line by code of the wide window's tile at the plain size of the words (src/ui/layouts/teach_captions/teach_first_chest_summary_computer.json, element `Greatsword picture tile`, `stroke_w` 2.0), held by the same test to half a unit. The layouts' lines differ by window and by the size of the words (1.0 to 3.0, READ): a layout whose line is another gives the element its own `slice_pt`, about three times its line (src/ui/kit-register.ts, `piece.slice_pt ?? row.slice_pt`). Its states are rows of their own, `well.art.field.chosen` and `well.art.field.locked`, cut and drawn as this one. Offered ahead of the layouts (ui_kit.mjs, OFFERED): the chest's and the lessons' tile by code, and the low tile by code of the menus (`STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice`).",
+      "from": "assets-src/ui-kit/original/redraw/well.art.normal.png",
+      "copy_of": "well.art",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "chest",
+        "codex_bestiary",
+        "loadout",
+        "outfitter",
+        "store",
+        "teach_captions"
+      ],
+      "hold": "run"
+    },
+    "well.art.field.chosen": {
+      "file": "kit/well.art.chosen.png",
+      "size": [
+        564,
+        540
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 564,
+        "h": 540
+      },
+      "kind": "frame",
+      "slice": {
+        "left": 30,
+        "top": 37,
+        "right": 30,
+        "bottom": 37
+      },
+      "slice_pt": 6,
+      "middle": "own",
+      "status": "not approved",
+      "bound": "KIT 24. The chosen state of the picture's field as nine slices (the lead's word of Dec 4, 2026, 7:47 AM MT: \"The states of the field (chosen, locked) after it\"): the kit's own redrawn well.art.chosen (references/kit/parts/redraw/well.art.chosen.png, one fixed shape, not judged), the same file, laid as a FRAME WITH ITS OWN CENTRE: the rim gold, the ground the field's. The carried layouts draw it by code (`STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code`). The glow stays the layout's (the styles' effect): the picture holds the rim and the ground only. Nothing is generated and no pixel is made: the picture ships once, under the kit's own tile, and this row says whose it is (`copy_of`). `slice` and `slice_pt` are the field's own (30, 37, 30, 37 at 6: the three redrawn tiles are one shape, the rim's inner line and the cut corners MEASURED at the same px on each, held by a test), so a tile that changes its state does not move its rim. Named as the kit names its tiles (`well.art`, `well.art.chosen`, `well.art.locked`: a name each, no `state` of the layout): a layout's `state: locked` on `well.art.field` is still the styles' own (a filter and the padlock by code, src/data/ui/styles.json `states`), another thing than this picture. NOT APPROVED as a frame (the picture itself is the kit's, not judged). Offered ahead of the layouts (ui_kit.mjs, OFFERED).",
+      "from": "assets-src/ui-kit/original/redraw/well.art.chosen.png",
+      "copy_of": "well.art.chosen",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "loadout",
+        "outfitter",
+        "store"
+      ],
+      "hold": "menus"
+    },
+    "well.art.field.locked": {
+      "file": "kit/well.art.locked.png",
+      "size": [
+        564,
+        540
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 564,
+        "h": 540
+      },
+      "kind": "frame",
+      "slice": {
+        "left": 30,
+        "top": 37,
+        "right": 30,
+        "bottom": 37
+      },
+      "slice_pt": 6,
+      "middle": "own",
+      "status": "not approved",
+      "bound": "KIT 24. The locked state of the picture's field as nine slices (the lead's word of Dec 4, 2026, 7:47 AM MT: \"The states of the field (chosen, locked) after it\"): the kit's own redrawn well.art.locked (references/kit/parts/redraw/well.art.locked.png, one fixed shape, not judged), the same file, laid as a FRAME WITH ITS OWN CENTRE: the rim iron, the ground darker than the field's. The carried layouts stand in for it on a tile whose rim is drawn by code (`STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape)`). The padlock stays the layout's (`icon.padlock`, laid by code): the picture holds the rim and the ground only. A tile both chosen and locked has no picture of the kit and none is offered here. Nothing is generated and no pixel is made: the picture ships once, under the kit's own tile, and this row says whose it is (`copy_of`). `slice` and `slice_pt` are the field's own (30, 37, 30, 37 at 6: the three redrawn tiles are one shape, the rim's inner line and the cut corners MEASURED at the same px on each, held by a test), so a tile that changes its state does not move its rim. Named as the kit names its tiles (`well.art`, `well.art.chosen`, `well.art.locked`: a name each, no `state` of the layout): a layout's `state: locked` on `well.art.field` is still the styles' own (a filter and the padlock by code, src/data/ui/styles.json `states`), another thing than this picture. NOT APPROVED as a frame (the picture itself is the kit's, not judged). Offered ahead of the layouts (ui_kit.mjs, OFFERED).",
+      "from": "assets-src/ui-kit/original/redraw/well.art.locked.png",
+      "copy_of": "well.art.locked",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "codex_bestiary",
+        "loadout",
+        "outfitter",
+        "store"
       ],
       "hold": "menus"
     },
@@ -5314,6 +5824,15 @@
       "flat": true,
       "gloss_strength": 0
     },
+    "bar.fill.steel": {
+      "kind": "ramp",
+      "top": "#AEB6BD",
+      "bottom": "#6F7880",
+      "gloss": "#AEB6BD",
+      "gloss_strength": 0,
+      "proposal": "by code, added on Dec 2, 2026, 4:49 AM MT (PROPOSAL of Project Planner, 3:05 AM MT, Dec 2, 2026: a ramp so the tool cuts the steel to the well of its track, \"well\": true, as it cuts the other fills). Colours: PROPOSAL: the two the Boss writer draws by code today (screens/boss_bar.py, INK steel: linear-gradient(#aeb6bd, #6f7880)), top to bottom, no gloss. No steel fill is MEASURED on a painting, and the kit holds no steel fill piece to bind (the names under references/kit/ on main at 4dae2c7e)",
+      "status": "not judged"
+    },
     "button.tool.spent": {
       "kind": "dashed",
       "stroke": "#D5D3CE",
@@ -5371,5 +5890,16 @@
       "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13"
     }
   },
-  "lacking": []
+  "lacking": [],
+  "over_screens": [
+    "buy_confirm",
+    "credits",
+    "defeat",
+    "mount_won",
+    "refund_confirm",
+    "remap_keys",
+    "settings",
+    "upgrades",
+    "victory"
+  ]
 }

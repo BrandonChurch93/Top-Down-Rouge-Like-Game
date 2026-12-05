@@ -15,7 +15,7 @@ import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State
 import {
   addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
-  nums, ownList, ownNumber, push, show,
+  nums, ownList, ownNumber, push, pushed, show, smites,
 } from './frame';
 import type { Books, Control, Fire, HitOptions, Kill } from './frame';
 
@@ -94,6 +94,8 @@ interface M {
   hurt: boolean;
   /** The walls that stand, taken once a tick by the first effect that asks (`wallsOf`). */
   walls?: readonly Solid[];
+  /** The Steel line's pulse of this tick, if one went off: where it went off and the bodies it pushed (`showPulsed`). */
+  pulse?: { f: Fire; at: Vec; bodies: Enemy[] };
 }
 
 /**
@@ -195,7 +197,7 @@ function record(m: Ledgers, own: JsonObject, dealt: number): void {
  */
 function strike(m: M, line: string, e: Enemy, hp: number, guard: Pick<HitOptions, 'from' | 'area'>, smite = false): void {
   let amount = hp * m.pw.P;
-  const smote = smite && isBig(e);
+  const smote = smite && smites(m.state, e);
   if (smote) amount *= 1 + num('status_smite_bonus');
   if (amount <= 0) return;
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: mutationId(line), crit: false, ...guardFacts(m.state, guard) };
@@ -314,8 +316,35 @@ function steel(m: M, stage: number, own: JsonObject): void {
       const at = m.state.rider.pos;
       beat(f, 'fire', at);
       show(f, `pulse@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
-      for (const e of foes(m.state)) if (inCircle(e, at.x, at.y, radius! * m.pw.G) && !cut(m, at.x, at.y, e)) push(f, e, at, pushOf(m, e, pushL!));
+      const bodies: Enemy[] = [];
+      for (const e of foes(m.state)) {
+        if (inCircle(e, at.x, at.y, radius! * m.pw.G) && !cut(m, at.x, at.y, e) && push(f, e, at, pushOf(m, e, pushL!))) bodies.push(e);
+      }
+      m.pulse = { f, at: { x: at.x, y: at.y }, bodies };
     }
+  }
+}
+
+/**
+ * R114 (the lead's order of Dec 4, 2026, 4:00 PM MT): "on a pulse's tick (the Steel line's pulse) the rules
+ * list one capsule a pushed body, weapon mutation_steel: x0,y0 the knight's place; x1,y1 the body's place
+ * after its push; r the body's radius; from = until = that tick. A body the rule does not push gets none."
+ * It is said when every line is through, so that the push read is the one that stands on the body.
+ * PICK (the order's "the body's place after its push"; BALANCE-build.md l.112, "Simultaneous requests use the
+ * longest"; SharedStatus.push, the owner applies it "in its next move"): the place is the body's place on
+ * this tick plus the push that stands on it when the lines are through. The body's owner moves it in its next
+ * move, and a wall or a crowd may stop it short of that place: the weapons do not see that move. To undo:
+ * one line here.
+ * PICK (the order's "the body's radius"; the contract gives a body two, types.ts l.637): `radius`, the body's
+ * size on the ground ("for crowding and contact"), not `hurtRadius`. To undo: one word here.
+ */
+function showPulsed(m: M): void {
+  if (!m.pulse) return;
+  const { f, at, bodies } = m.pulse;
+  for (const e of bodies) {
+    const asked = pushed(f, e);
+    if (!asked) continue;
+    show(f, `pushed@${m.now}#${e.id}`, { kind: 'capsule', x0: at.x, y0: at.y, x1: e.pos.x + asked.x, y1: e.pos.y + asked.y, r: e.radius }, { from: m.now, until: m.now });
   }
 }
 
@@ -552,7 +581,10 @@ function blight(m: M, stage: number, own: JsonObject): void {
   if (stage >= 3) {
     const [range, spread, most, rearm] = tuple('blight', 3);
     for (const k of m.kills) {
-      if (!k.rotted || dist(k, at) > range! * m.pw.G || m.now < ownNumber(own, 'spreadAt', m.now)) continue;
+      // A true death alone (BALANCE-build.md l.163, "On death of a truly Rotted enemy", "No direct burst or
+      // kill-equivalent proc"; the manager's BUILD-53 point 9): a health step a boss or a giant lives through
+      // is a kill effect and no death, and spreads nothing; its own death spreads as any body's.
+      if (!k.died || !k.rotted || dist(k, at) > range! * m.pw.G || m.now < ownNumber(own, 'spreadAt', m.now)) continue;
       own['spreadAt'] = m.now + m.ctx.ticks(rearm!);
       beat(f, 'fire', k);
       for (const e of open(m, nearestFirst(foes(m.state), k, spread! * m.pw.G), k).slice(0, most)) mark(e);
@@ -585,4 +617,5 @@ export function tickMutations(state: State, ctx: Ctx): void {
     const stage = stageOf(state, line);
     if (stage > 0) EFFECTS[line]!(m, stage, keeper(state, `mutation_${line}`));
   }
+  showPulsed(m);
 }

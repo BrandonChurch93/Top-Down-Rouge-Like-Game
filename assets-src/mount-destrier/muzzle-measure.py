@@ -8,7 +8,9 @@ the gallop, the halt and the turn (px from the anchor, at the cut's own size)`).
 Reads the mount's play pictures (part.json's horse keys, each laid by the painter with its anchor on the rider's
 place and never turned: src/world/rider/index.ts lays `horse-<key>` at [0, 0], rot 0, its width times the
 facing) and src/world/rider/rig.json (the poll of each key). Writes proof/muzzle.json and a sheet of the keys
-with the marks beside the heads of MU6-1 to MU6-3. Changes no picture and nothing of the game.
+with the marks beside the heads of MU6-1 to MU6-3. Changes no picture and nothing of the game. The rig names the same point for the painter's reader
+(states[key].muzzle, cut by assets-src/rider/build-rig.py with the same marks): this script stops with NOT PROVEN
+where the rig's point is not the one measured here.
 
 How: on the gallop's and the halt's keys the head is the paint (alpha over half) within HEAD_L of the key's poll;
 that leaves out a fore hoof thrown forward under the head (gallop-3). On the two rearing keys the neck stands
@@ -27,9 +29,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
-HEAD_L = 0.40        # L round the poll that holds the head and no hoof (the head, poll to nose, is 0.27 to 0.34 L)
-REAR_ROWS_L = (-0.12, 0.15)   # L above and below the poll: the rows of the head on a rearing key
-FRONT_COLS = 4       # px of the key: the foremost columns of the head that are the nose's front
+# where the head is looked for: the painter's marks, the same the rig's own `muzzle` is cut by (rig-marks.json, `muzzle`)
+LOOK = json.load(open(os.path.join(HERE, '..', 'rider', 'rig-marks.json')))['muzzle']
+HEAD_L, REAR_ROWS_L, FRONT_COLS = LOOK['headL'], LOOK['rearRowsL'], LOOK['frontCols']
 MOST, QUALITY = 3_000_000, 92
 STATUS = ("Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store "
           "or given a copyright line before Brandon's word in writing.")
@@ -65,6 +67,12 @@ def muzzle(key):
 
 
 found = {k: muzzle(k) for _, ks in CLIPS for k in ks}
+# the rig's named point (src/world/rider/rig.json, states[key].muzzle, by assets-src/rider/build-rig.py) is this measure
+for k, (_, _, r) in found.items():
+    named = rig['states'][k].get('muzzle')
+    if named is None or max(abs(named[0] * px - (r['pictureXY'][0] - r['anchor'][0])), abs(named[1] * px - (r['pictureXY'][1] - r['anchor'][1]))) > 0.05:
+        raise SystemExit(f'NOT PROVEN: the rig names {named} for {k}, measured {r["fromAnchorPx"]} px')
+    r['rigMuzzleL'] = named
 rows = [found[k][2] for _, ks in CLIPS for k in ks]
 span = lambda ks, i: [min(found[k][2]['fromAnchorPx'][i] for k in ks), max(found[k][2]['fromAnchorPx'][i] for k in ks)]
 jolt = lambda ks: max(float(np.hypot(found[a][2]['fromAnchorPx'][0] - found[b][2]['fromAnchorPx'][0],

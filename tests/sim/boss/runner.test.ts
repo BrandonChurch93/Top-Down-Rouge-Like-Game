@@ -2,7 +2,13 @@
 // Knife Flick, R3 Wheel and Gore, R4 Cart Fishtail, and the run, the escape and the gold that hold them. Every
 // expected number is read from the data (the settings `runner.*` and `fox.*`, the kit cards' named measures
 // and words), never from the role's own kit.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { solidCircle, solidGap } from '../../../src/sim/contract/index';
@@ -949,6 +955,87 @@ describe('the Runner\'s gold (l.544, l.545)', () => {
     lose(f, 2);
     expect(f.calls.placed).toHaveLength(n(f, 'fox.spill.pouches') + n(f, 'fox.spill.coins'));
     expect(own(f).spilt).toBe(n(f, 'runner.trail_gold_cap'));
+  });
+});
+
+describe('the Runner\'s gold on a share the plan does not hold (the lead\'s order of Dec 4, 2026, 2:02 PM MT)', () => {
+  /**
+   * The most turns the spill's count may take in one hit before the test calls it endless: a limit of the
+   * test, far above the turns of any spill the cap leaves room for. No number of the game.
+   */
+  const TURNS = 100_000;
+  /** The fixture's data with the test's own share under the spill's name: the condition the test sets. */
+  function shared(f: F, value: number): void {
+    const real = f.ctx.data;
+    (f.ctx as { data: typeof real }).data = { ...real, number: (asked) => (asked === 'runner.spill_every_share' ? value : real.number(asked)) };
+  }
+  /** The bag's count of spills behind a counter of its writes: the test's own bound on a loop that would not end. */
+  function counted(f: F): { turns: number } {
+    const seen = { turns: 0 };
+    const bag = own(f) as unknown as Record<string, unknown>;
+    let spills = own(f).spills;
+    Object.defineProperty(bag, 'spills', {
+      enumerable: true, configurable: true,
+      get: () => spills,
+      set: (v: number) => {
+        seen.turns += 1;
+        if (seen.turns > TURNS) throw new Error(`the spill's count took more than ${TURNS} turns in one hit`);
+        spills = v;
+      },
+    });
+    return seen;
+  }
+
+  it.each([['0', 0], ['1e-9', 1e-9], ['no number (NaN)', Number.NaN]])('a share of %s: the count of one hit ends by its own bound, the gold stays in runner.trail_gold_cap, and the bag can be saved', (_name, share) => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    shared(f, share);
+    const seen = counted(f);
+    // One hit that takes all but a part of its health.
+    f.body.hp = HEALTH / TURNS;
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+    const placed = f.calls.placed as { gold: number }[];
+    const cap = n(f, 'runner.trail_gold_cap');
+    const one = n(f, 'fox.spill.pouches') * n(f, 'pouch') + n(f, 'fox.spill.coins') * n(f, 'coin');
+    expect(one).toBeGreaterThan(0);
+    expect(placed.reduce((sum, t) => sum + t.gold, 0)).toBeLessThanOrEqual(cap);
+    expect(own(f).spilt).toBeLessThanOrEqual(cap);
+    // A share that names a whole count of parts pays every spill the cap has room for and no more turns
+    // than that and one; a share that names none (0, no number) spills nothing.
+    if (Number.isFinite(Math.round(1 / share))) {
+      expect(placed).toHaveLength(Math.floor(cap / one) * (n(f, 'fox.spill.pouches') + n(f, 'fox.spill.coins')));
+      expect(seen.turns).toBeLessThanOrEqual(Math.floor(cap / one) + 1);
+    } else {
+      expect(placed).toHaveLength(0);
+      expect(seen.turns).toBe(0);
+    }
+    expect(Number.isFinite(own(f).spills)).toBe(true);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+    // A second hit on the same health takes no turn that pays.
+    const before = placed.length;
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+    expect(placed).toHaveLength(before);
+  });
+
+  it('at the plan\'s own share nothing moves: a hit past the cap counts its parts as it did, one by one or at once', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    const one = n(f, 'fox.spill.pouches') * n(f, 'pouch') + n(f, 'fox.spill.coins') * n(f, 'coin');
+    const parts = Math.round(1 / n(f, 'runner.spill_every_share'));
+    own(f).spilt = n(f, 'runner.trail_gold_cap') - one + n(f, 'coin');
+    for (let k = 1; k <= parts; k++) {
+      f.body.hp = HEALTH - (HEALTH * k * n(f, 'runner.spill_every_share'));
+      f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+      expect(own(f).spills).toBe(k);
+    }
+    expect(f.calls.placed).toHaveLength(0);
+    const g = fixture();
+    reach(g, 'caltrop');
+    own(g).spilt = n(g, 'runner.trail_gold_cap') - one + n(g, 'coin');
+    g.body.hp = HEALTH / TURNS;
+    g.role.hit!(g.state, g.ctx, g.fight, g.body, 0);
+    expect(own(g).spills).toBe(parts - 1);
+    expect(g.calls.placed).toHaveLength(0);
   });
 });
 

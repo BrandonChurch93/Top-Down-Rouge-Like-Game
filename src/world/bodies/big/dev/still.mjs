@@ -29,9 +29,21 @@
 //                                      first one stands in the level; the moment is its state of the rules, its
 //                                      card's name and the share (`--moment tell:Heavy Cleave:0.9`; `move::0` the
 //                                      step it is first there, its arrival)
+//   --beside id:dx:dy,id:dx:dy      further big bodies drawn beside the fight's body in its stills, each by its own
+//                                      painter through the scene's sink, `dx`, `dy` L from the fight's body, standing in
+//                                      their rest (`--beside-state` another state): bodies the rules do not place there
+//                                      a named elite beside takes `id:dx:dy:state:card:share`: `rest`, `move`, or `tell`,
+//                                      `strike`, `recover` of the card at that place among his cards, held at that share
 //   --out out/work/x                another folder under out/ for what it writes
 //   --pack committed                no pack is made of assets-src/: the page enters the packs the tree holds
 //                                      (public/assets/, the sheets' painter's, as the game itself enters them)
+//   --src out/work/x/src            the packs are made of that folder in place of assets-src/ (a folder under out/
+//                                      that holds the parts of assets-src/ and further parts not in the tree: a
+//                                      FIRST LOOK of a body no key is cut of, as a part of one frame)
+//   --packs la4                     further packs the page enters beside the bodies' own (a pack of `--src`). A
+//                                      look of such a pack that no code names is drawn beside by `--beside id:dx:dy:look`:
+//                                      by the plain painter the game's door stands for a packed look (src/world/index.ts,
+//                                      `stand`; src/world/sheets/pack.ts, `lookPainter`), one frame, no rim, no shadow
 // The page is served by the pinned Vite from the source, with the repo's own config and no build: nothing here
 // is in dist/. The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs
 // has it. Everything goes to out/work/giants/ (git ignores it), with FACTS.json: each file's sha256 and what it holds.
@@ -93,6 +105,8 @@ const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const leadS = typeof a.lead === 'string' ? Number(a.lead) : 1;
 const probeS = typeof a.probe === 'string' ? Number(a.probe) : 0;
 const ELITE = typeof a.elite === 'string' ? a.elite : '';
+/** `--beside`: the bodies drawn beside the fight's body, with where and in which state. */
+const BESIDE = typeof a.beside === 'string' ? a.beside.split(',').map((b) => { const [look, dx, dy, state, card, share] = b.split(':'); return { look, dx: Number(dx), dy: Number(dy ?? 0), state: state || (typeof a['beside-state'] === 'string' ? a['beside-state'] : 'rest'), card: Number(card ?? 0), share: Number(share ?? 0) }; }) : [];
 /** The page's call that says the body's moment: the fight's, or the picked elite's in the same words. */
 const SAYS = ELITE ? 'elite' : 'fight';
 /** The name of what this run writes: the fight's number, or the elite's moment. */
@@ -106,8 +120,11 @@ const PER_ROW = 8;
 const COMMITTED = a.pack === 'committed';
 const PACK_URL = COMMITTED ? '/assets/' : `/${OUT}/pack/`;
 const PACK_DIR = COMMITTED ? 'public/assets' : `${OUT}/pack`;
+/** `--src`: the folder the packs are made of; `--packs`: further packs the page enters. */
+const SRC = typeof a.src === 'string' ? a.src : 'assets-src';
+const MORE = typeof a.packs === 'string' ? a.packs.split(',').filter(Boolean) : [];
 const PACKER = 'pipeline/art/pack.mjs';
-const packed = COMMITTED ? { status: 0, stdout: 'pack: the committed packs of public/assets/ are entered; none is made\n', stderr: '' } : spawnSync(process.execPath, [at(PACKER), '--src', 'assets-src', '--out', `${OUT}/pack`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+const packed = COMMITTED ? { status: 0, stdout: 'pack: the committed packs of public/assets/ are entered; none is made\n', stderr: '' } : spawnSync(process.execPath, [at(PACKER), '--src', SRC, '--out', `${OUT}/pack`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 process.stdout.write(packed.stdout);
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
 
@@ -158,7 +175,7 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bigDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the big bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-    const loaded = await page.evaluate(([b]) => window.bigDev.load(b), [PACK_URL]);
+    const loaded = await page.evaluate(([b, more]) => window.bigDev.load(b, more), [PACK_URL, MORE]);
     const info = await page.evaluate(([f]) => window.showcase.loadReplay(f), [file]);
     // the fight asked: step to its warning (a fight stands, its number is the one asked)
     let seen = -1;
@@ -200,7 +217,7 @@ try {
           const b = await until(page, info.steps, new Function('f', `return ${inPhase}`));
           if (b === null || !b.body) break;
           const part = (await page.evaluate(([id]) => window.bigDev.pick(id), [b.body.id])).part;
-          const L = JSON.parse(readFileSync(at(`assets-src/${part}/part.json`), 'utf8')).size.L;
+          const L = JSON.parse(readFileSync(at(`${SRC}/${part}/part.json`), 'utf8')).size.L;
           const g = await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${b.tick + Math.floor((b.until - b.tick) * Number(M_SHARE ?? 0.5))}`));
           if (g === null || !g.body) break;
           const misses = names.filter((n) => !insideOf(g, L, cfg.windows[n].width, cfg.windows[n].height, TOP[n]));
@@ -239,6 +256,7 @@ try {
     await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${on}`));
     const got = await page.evaluate(([says]) => ({ ...window.bigDev[says](), run: window.showcase.run() }), [SAYS]);
     const pxPerL = Math.max(width / got.view.w, height / got.view.h);
+    if (BESIDE.length) console.log(`big still: ${name}: drawn beside the fight's body by the page, not placed by the rules: ${(await page.evaluate(([l]) => window.bigDev.beside(l), [BESIDE])).join(', ')}`);
     for (const mode of ['off', 'item', 'rules']) {
       const url = await page.evaluate(async ([m]) => { window.bigDev.says(m); return window.showcase.gamePng({ alpha: 1 }); }, [mode]);
       const out = `${OUT}/${TAG}-${name}-${mode}.png`;
@@ -280,6 +298,7 @@ try {
     if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }
     console.log(`big still: ${name}: installBodies named ${loaded.named}, installBig ${loaded.big}, packs entered ${loaded.entered.join(', ')}; the painter of ${giant.id} was asked ${got.asked} times before the stills; requests to another site: ${outside.length}; steps a second ${hz}`);
     if (loaded.big < 1 || loaded.entered.length < 2) { failed = true; console.error(`big still: ${name}: the painter or a pack did not stand`); }
+    if (MORE.some((n) => !loaded.entered.includes(n))) { failed = true; console.error(`big still: ${name}: a pack named by --packs was not entered: ${MORE.filter((n) => !loaded.entered.includes(n)).join(', ')}`); }
     if (outside.length) failed = true;
     await context.close();
   }

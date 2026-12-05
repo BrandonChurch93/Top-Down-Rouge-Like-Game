@@ -1,6 +1,6 @@
 // The binder of Buy confirm: the prompt over the Store, the Loadout and the forge. Every expectation is read
 // from the data or from the layouts as carried.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BUILT, CANCEL, CONFIRM, bind, capsOf, momentOf, newSaveView, overOn, ownOf, priceOf, screens, show, showPrompt, split, thingOf } from '../../../src/ui/binders/buy_confirm';
 import type { BuyView } from '../../../src/ui/binders/buy_confirm';
 import { shownOn, tilesOf as loadoutTiles } from '../../../src/ui/binders/loadout';
@@ -11,13 +11,16 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, carried, forgeOn, laid, plain, said, sayings, storeOn, uncontrolled } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, forgeOn, laid, plain, said, sayings, storeOn, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import * as road from '../../../src/ui/binders/buy_confirm';
 import { FOUND_TAB, LORD_TAB, newSaveView as newStore } from '../../../src/ui/binders/store';
 import { newSaveView as newForge, rankOf } from '../../../src/ui/binders/upgrades';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { DEED, INTO } from '../../../src/ui/binders/g2/deeds';
-import { pressable, unanswered } from './g2-kit';
+import { artOn, artsTold, pressable, unanswered } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 /** The planning's files: the build's own moments (BUILT in the name) are read apart, from where they are laid. */
 const FILES = carried('buy_confirm').filter((f) => !f.moment.endsWith(BUILT));
@@ -44,6 +47,16 @@ const live = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)]
 const fileOf = (moment: string, family: string, size: string): LayoutFile => FILES.find((f) => f.moment === moment && f.family === family && f.size === size)!.file;
 
 describe('the binder of Buy confirm', () => {
+  it('the thing bought is shown: a whole picture of an item that is an element of its own, in no panel, is told to the painter by the item\'s file, in every file as bound', () => {
+    let places = [].length;
+    for (const of of [...FILES, ...LAID]) {
+      const alone = shown(of.file, viewOn(of.file.elements)).filter((el) => el.hidden !== true && artOn(el) !== null);
+      expect(artsTold(of.file, alone), of.name).toEqual(alone.map(artOn));
+      places += alone.length;
+    }
+    // A weapon bought shows one in every family and Text size.
+    expect(places).toBeGreaterThanOrEqual(FAMILIES.length * TEXT_SIZES.length);
+  });
   it('is found by its file; every composed file, in each family and text size, is the binder\'s showing of the purchase read off it', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     for (const moment of MOMENTS) for (const family of FAMILIES) for (const size of TEXT_SIZES) expect(FILES.some((f) => f.moment === moment && f.family === family && f.size === size), `${moment} ${family} ${size}`).toBe(true);

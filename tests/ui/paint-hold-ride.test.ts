@@ -1,6 +1,8 @@
 // A ride walked for the pictures its screens ask (KIT 7: `hold` on the register's rows; src/ui/paint.ts
 // `Kit.hold`): in a ride the kit lets go the pictures only rows of hold "menus" read, and a part that asks one
-// is drawn as its stand-in. So no screen that stands while a ride is on hand may ask one. The walk is the app's
+// is drawn as its stand-in. So no screen that stands while a ride is on hand may ask one. Since Dec 4, 2026 a
+// ride lets go the pictures of hold "over" too, and a screen the register lists in `over_screens` is shown
+// only after the time over a ride was told and awaited: such a screen may ask those, a ride's own may not. The walk is the app's
 // own: a ride begun, paused, brought to a hand, to a chest with a fusion ready, to its fall and to its Clear (with
 // a full purse), and from each of those every live control pressed, as far as the ride stays on hand (the
 // Settings over a pause, the Upgrades over a result, the prompts). Each screen is composed as the page composes it and drawn by the painter on a kit that notes every
@@ -8,6 +10,7 @@
 // `LIVE_SCREENS`) the walk did not come to is drawn from each of its carried moments instead, with no ride.
 //
 // The register is the committed one. `DK_KIT_REGISTER=<file>` measures another (a kit that is not on main yet).
+import './fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { BACK } from '../../src/app/core';
@@ -22,7 +25,7 @@ import { screens as wonScreens } from '../../src/ui/binders/mount_won';
 import { screens as noticeScreens } from '../../src/ui/binders/save_notices';
 import { LIVE_SCREENS } from '../../src/ui/flow';
 import { ITEMS_AT } from '../../src/ui/item-art';
-import { addressOf, addressesOf, COMMITTED, heldIn, readRegister, type Hold, type KitRegister } from '../../src/ui/kit-register';
+import { addressOf, addressesOf, asksOver, COMMITTED, heldIn, readRegister, type Hold, type KitRegister } from '../../src/ui/kit-register';
 import type { Item } from '../../src/ui/compose';
 import { layoutMoments } from '../../src/ui/layouts';
 import type { Kit } from '../../src/ui/paint';
@@ -33,7 +36,7 @@ import { FUSE, chestModules, fallingModules } from './binders/run_screens_helper
 import { patience } from './fit/patience';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
-const [RUN, MENUS]: Hold[] = ['run', 'menus'];
+const [RUN, OVER_A_RIDE, MENUS]: Hold[] = ['run', 'over', 'menus'];
 const OTHER = process.env.DK_KIT_REGISTER;
 const REGISTER: KitRegister = OTHER === undefined ? COMMITTED : readRegister(JSON.parse(readFileSync(OTHER, 'utf8'))).register;
 /** The mount won and the save's notices, by their binders' own names. */
@@ -169,6 +172,9 @@ describe('the pictures a ride\'s screens ask', () => {
    */
   const walked = async (window: string, register: KitRegister, rides: readonly Ride[], shows: (id: string) => boolean = (id) => LIVE_SCREENS.includes(id)): Promise<Walked> => {
     const inRide = new Set(heldIn(register, RUN));
+    // A screen the register names as asking the time over a ride (`over_screens`, the kit's builder's list) is
+    // shown after that time was told and awaited (the screens' builder's call): what it may ask is what that time holds.
+    const overRide = new Set(heldIn(register, OVER_A_RIDE));
     const asked = new Set<string>();
     const kit: Kit = {
       register,
@@ -196,7 +202,7 @@ describe('the pictures a ride\'s screens ask', () => {
         // after it (src/ui/paint.ts, `Kit.ask`; tests/ui/item-art.test.ts). Counted apart, never a miss.
         if (address.startsWith(ITEMS_AT)) { out.items.add(address); continue; }
         out.pictures.add(address);
-        if (!inRide.has(address)) misses.add(`${place}: ${address} (${readersOf(register).get(address)?.join(', ') ?? ''})`);
+        if (!(asksOver(register, core.screen().id) ? overRide : inRide).has(address)) misses.add(`${place}: ${address} (${readersOf(register).get(address)?.join(', ') ?? ''})`);
       }
       return [...new Set(made.controls.filter((c) => c.enabled).map((c) => c.id))];
     };

@@ -11,7 +11,7 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
-import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
+import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
@@ -207,7 +207,7 @@ export interface LordCard {
    * validated route during the harmless pivot"): true when the rider has it. `tellS`: the seconds of the tell
    * now; `held`: the marks a card before left live. The card answers by the same check (wayOut, ridesOn).
    */
-  orElse?(c: CardCtx, tellS: number, held: AnyShape[]): boolean;
+  orElse?(c: CardCtx, tellS: number, held: HazardShape[]): boolean;
   /** The strike ended (its hazards are spent by the frame). */
   after?(c: CardCtx): void;
   /** The recovery ended. */
@@ -519,9 +519,18 @@ export function sinkProps(c: CardCtx, goes: (prop: LordProp) => boolean): number
   return sank;
 }
 
-/** How many helpers of his live. */
+/**
+ * How many helpers of his live: the state's bodies of form 'helper', as the role bosses count theirs
+ * (src/sim/boss/index.ts, liveHelpers). "Per-phase live caps below include any helper subspawn, but never
+ * ordinary waves" (l.41): a helper's child is born a helper by the enemies' module (ENEMIES-behaviours.md
+ * l.699, "including anything those helpers spawn") and the lord did not call it, so his own list does not
+ * know it until his next step (tendHelpers); the state does. One fight stands at a time, so every helper of
+ * the state is of this lord's fight.
+ */
 export function helpersAlive(c: CardCtx): number {
-  return c.own.helpers.length;
+  let live = 0;
+  for (const e of c.state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
+  return live;
 }
 
 /**
@@ -543,7 +552,7 @@ export function callHelpers(c: CardCtx, places: Vec[]): void {
   const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
   let called = 0;
   for (const pos of places) {
-    if (own.helpers.length >= helpers.cap) break;
+    if (helpersAlive(c) >= helpers.cap) break;
     const e = ctx.modules.enemies.spawn(state, ctx, { body: bodyId, form: 'helper', pos: { ...pos }, hpMult, hp: null, slot: -1 });
     // "Outside that window helpers never attack, deal contact damage or block the rider's escape" (l.41).
     e.contact = false;
@@ -745,6 +754,9 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     enemyId: body.id,
     stage: 'warning',
     warningUntil: own.until,
+    // The contract's key (BossFight.clearAt; ENEMIES-lords.md l.26, "At 1.0 s into the warning, apply the
+    // shared field clearing"): the tick the bag clears the field on, told here once and never moved.
+    clearAt: own.clearAt,
     ring,
     open: false,
     openUntil: 0,
@@ -888,7 +900,7 @@ export function blocks(c: CardCtx): readonly Solid[] {
 }
 
 /** Room to answer (l.30) for the marks of a card: see the note above `blocks`. What it found is kept in own.way. */
-export function wayOut(c: CardCtx, shapes: AnyShape[], tellS: number, refuge?: (p: Vec) => boolean, places: Vec[] = []): boolean {
+export function wayOut(c: CardCtx, shapes: HazardShape[], tellS: number, refuge?: (p: Vec) => boolean, places: Vec[] = []): boolean {
   const way = wayOutOf(c, shapes, tellS, refuge, places);
   c.own.way = way;
   return way !== null;
@@ -906,7 +918,7 @@ export type LordWay = {
  * The measure of the way-out check for a knight at `rider` with so many ticks and so much floor to ride:
  * how far a place that counts may lie, which places count against the marks, and which he reaches.
  */
-function rideOf(c: CardCtx, rider: Vec, rideTicks: number, ride: number, shapes: AnyShape[], refuge: ((p: Vec) => boolean) | undefined): { reach: number; counts: (p: Vec) => boolean; reached: (p: Vec) => boolean } {
+function rideOf(c: CardCtx, rider: Vec, rideTicks: number, ride: number, shapes: HazardShape[], refuge: ((p: Vec) => boolean) | undefined): { reach: number; counts: (p: Vec) => boolean; reached: (p: Vec) => boolean } {
   const ring = c.fight.ring!;
   const fromSolid = c.kit.wayOutClearL / 2;
   const fromDamage = c.kit.safeGapL / 2;
@@ -938,13 +950,13 @@ function rideOf(c: CardCtx, rider: Vec, rideTicks: number, ride: number, shapes:
  * is the distance between the two middles, so that is what he must be able to ride: the half disk the first
  * ride is given (rideOf, `reach`) is not given a second time.
  */
-export function ridesOn(c: CardCtx, from: Vec, to: Vec, shapes: AnyShape[], seconds: number): boolean {
+export function ridesOn(c: CardCtx, from: Vec, to: Vec, shapes: HazardShape[], seconds: number): boolean {
   const s = Math.max(0, seconds);
   const { counts, reached } = rideOf(c, from, c.ctx.ticks(s), s * c.kit.rideLs, shapes, undefined);
   return dist(to, from) <= s * c.kit.rideLs + EDGE && counts(to) && reached(to);
 }
 
-function wayOutOf(c: CardCtx, shapes: AnyShape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
+function wayOutOf(c: CardCtx, shapes: HazardShape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
   const { state, ctx, body } = c;
   const riderR = ctx.data.number('rider_body_radius_L');
   const stride = c.kit.rideLs / ctx.data.stepHz;
@@ -1051,6 +1063,18 @@ export function answerable(c: CardCtx, card: LordCard): boolean {
 export function shield(c: CardCtx, on: boolean): void {
   c.own.shielded = on;
   if (c.own.step !== 'break' && c.own.step !== 'dying') c.body.targetable = !on;
+}
+
+/**
+ * For a card: while it is on, the knight's health does not mend by time (the contract's R110,
+ * `BossFight.regenHeld`, a presence: `true` or absent; the rider reads it in rider.regen through
+ * isRegenHeld). The card that asks says on and off itself, tick by tick; the frame takes the key away
+ * with the card at a gate and at the death (cancel) and at a Rise again (restLord), so that it never
+ * outlives the wait that wrote it. Nothing of the knight is touched here.
+ */
+export function holdMend(c: CardCtx, on: boolean): void {
+  if (on) c.fight.regenHeld = true;
+  else delete c.fight.regenHeld;
 }
 
 /** "Take a harmless plain recovery" (l.30): the plain fallback's own recovery, with no tell and no strike before it. */
@@ -1357,6 +1381,20 @@ function closeWindow(c: CardCtx): void {
 /** Each tick: a helper that died or whose life ran out leaves the list; in the window one is let go. */
 function tendHelpers(c: CardCtx): void {
   const { state, ctx, own, kit } = c;
+  // A helper's child is a helper of this fight (l.41, "include any helper subspawn"; ENEMIES-behaviours.md
+  // l.699): the lord takes it into his list on his first step after its birth, so that it is held, removed
+  // and counted as the helpers he called.
+  // PICK (l.41 names the rules of "helpers" and none apart for a child: "Remove at lord_helper_lifetime_s =
+  // 9.0 s after emergence", "Outside that window helpers never attack, deal contact damage"): the child's
+  // life runs from its own emergence (Enemy.spawnTick), it deals no contact damage and it is held as a
+  // called helper is; it stands behind the called helpers in the order of the reservation. As the data
+  // stands no helper of a lord bears a child. To undo: this loop.
+  for (const e of state.enemies) {
+    if (e.form !== 'helper' || e.gone || own.helpers.some((h) => h.id === e.id)) continue;
+    own.helpers.push({ id: e.id, born: e.spawnTick });
+    e.contact = false;
+    holdHelper(c, e);
+  }
   if (own.helpers.length === 0) return;
   const tick = state.clock.tick;
   const life = ctx.ticks(kit.helperLifeS);
@@ -1405,6 +1443,9 @@ function cancel(c: CardCtx, helpersSay: boolean): void {
   own.mem = {};
   own.card = '';
   own.fallback = false;
+  // A card's hold on the knight's mending goes with its card ("at every end of the fight", the lead's mail
+  // of Dec 4, 2026, 12:24 PM MT; holdMend).
+  holdMend(c, false);
   if (fight.open) setOpen(state, ctx, fight, false, state.clock.tick);
   body.vel.x = 0;
   body.vel.y = 0;
@@ -1422,6 +1463,15 @@ function gate(c: CardCtx): void {
   own.breakFrom = { x: body.pos.x, y: body.pos.y };
   // "During lord_phase_break_s = 2.0 s the lord is unhittable and harmless" (l.38).
   body.targetable = false;
+  // "cancel every ... old-phase damage over time on the lord" (l.38; BUILD-57, question 4, in Brandon's
+  // place: "Bleed and Burn end on the lord at each gate"). The two stand in the weapons' own status bag, so
+  // the weapons end them (the contract's R111, WeaponsModule.endDots; absent = nothing ends). Called here,
+  // inside the hit that reached the gate and after he is no target, so that what the weapons lay on a body
+  // that is no target (nothing, by their own rule) is not of the old phase either.
+  // PICK (l.38 names the gate; l.43's lines of the death and of a Rise again name no damage over time; said
+  // to the weapons' builder on Dec 4, 2026, 12:24 PM MT): called at a gate alone. To undo: the same line in
+  // `die` and in `restLord`.
+  ctx.modules.weapons.endDots?.(state, ctx, body.id);
   owe(state, ctx, own, { type: 'lordPhase', tick, fight: c.fight.fight, card: c.fight.card, phase: own.phase });
   moment(ctx, body, 'gateReached');
 }
@@ -1636,7 +1686,13 @@ function moveLord(state: State, ctx: Ctx): void {
  * marks go with it (src/sim/contract/modules.ts, EnemyHit: "whoever lands the hit (enemies.damage,
  * boss.damage) copies it to the event enemyHit"): `smite` where Smite acted on the hit (contract 2) and
  * `shockSpent` where it spent a Shock that stood on the body (contract 3A2). Each key is absent when it is
- * not true, as the contract has it ("Absent when no Shock was spent: never false").
+ * not true, as the contract has it ("Absent when no Shock was spent: never false"). And `source` (contract 3,
+ * H13; EnemyHit.weapon: a hit no weapon of the rider dealt "says `source: 'enemy'` ... the event enemyHit then
+ * carries `source: 'enemy'` too"): copied where the request says it, absent otherwise. And `from` (R113; the
+ * contract's README, "The place a foe's blow came from": "on a hit that says `source: 'enemy'` alone ... a
+ * place of the event's own, never the request's object. Absent when the hit has no place of its own, and on
+ * every hit whose source is not an enemy, whatever its request holds"): a foe's blow that names its place has
+ * it copied into a place of the event's own; the knight's hit says none, so no event of his moves.
  */
 function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
   if (dealt <= 0) return;
@@ -1644,6 +1700,8 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
     type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y },
     ...(hit.smite === true ? { smite: true } : {}),
     ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
+    ...(hit.source === 'enemy' ? { source: 'enemy' as const } : {}),
+    ...(hit.source === 'enemy' && hit.from !== undefined ? { from: { x: hit.from.x, y: hit.from.y } } : {}),
   });
 }
 
@@ -1716,6 +1774,9 @@ function restLord(state: State, ctx: Ctx, seconds: number): void {
   own.mem = {};
   // "Clear every attack in flight and its mark" (l.43): a card's shield goes with its card, and he is hittable in the rest.
   if (own.shielded) shield(c, false);
+  // And a card's hold on the knight's mending (holdMend): "taken away ... at a Rise again" (the lead's mail
+  // of Dec 4, 2026, 12:24 PM MT), by this call and not a tick later.
+  holdMend(c, false);
   if (fight.open) setOpen(state, ctx, fight, false, tick);
   own.step = 'rest';
   own.from = tick;

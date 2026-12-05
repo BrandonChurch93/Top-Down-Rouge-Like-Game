@@ -1,25 +1,29 @@
 // What the painted bodies read of the plan, every number by its name in src/data/ (or, for the few that
 // src/data/ does not name, in plan-lines.json, made from game-plan/ by plan-lines.mjs). Nothing is typed.
 import {
-  catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, settingWord, settings, views,
+  attackCardsOf, catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, settingWord, settings, views,
 } from '../../data/index';
-import type { EnemyAttackCard, PlanFileTable, SettingName } from '../../data/index';
+import type { BehaviourAttackCard, EnemyAttackCard, PlanFileTable, SettingName } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
-import type { CapRowName } from '../../sim/contract/types';
 import planLinesJson from './plan-lines.json';
 
 type LineName = keyof typeof planLinesJson.values;
 /**
- * The lines the data names since DV16 (d79eb59, on main with T26): the code reads these from src/data by the
- * same names. plan-lines.json keeps them for the scripts that make the outline pair and the head's layer
- * (assets-src/<part>/derive.py, crest.py, which read no TypeScript); tests/world/bodies/painter.test.ts fails
- * where the two part.
+ * The lines the data names: the first eighteen since DV16 (d79eb59, on main with T26), the rim's six, the
+ * ring's five and the ice's colour since DV31 (on main with T38; O173): every line of plan-lines.json, so the
+ * code reads each from src/data by the same name. plan-lines.json keeps them for the scripts that make the
+ * outline pair and the head's layer (assets-src/<part>/derive.py, crest.py, which read no TypeScript);
+ * tests/world/bodies/painter.test.ts fails where the two part, and where a line stands in one alone.
  */
 export const LINES_IN_DATA = [
   'tell_keys_min', 'tell_key_every_s', 'tell_last_key_share', 'hold_still_max_s', 'hold_shift_min_px',
   'edge_dark_rgb', 'edge_dark_L', 'edge_dark_inside_L', 'edge_dark_outside_max_L', 'edge_contour_alpha_pct',
   'edge_ivory_rgb', 'edge_ivory_L', 'contact_shadow_rgb', 'contact_shadow_w_L', 'contact_shadow_h_L',
   'contact_shadow_alpha_pct', 'contact_shadow_feather_L', 'enemy_contact_shadow_w_L',
+  'elite_rim_gold_px', 'elite_rim_gold_rgb', 'elite_rim_dark_px', 'elite_rim_dark_rgb',
+  'elite_rim_proof_desktop_px', 'elite_rim_proof_phone_px',
+  'veteran_ring_light_px', 'veteran_ring_light_rgb', 'veteran_ring_dark_px', 'veteran_ring_dark_rgb',
+  'veteran_ring_phone_width_px', 'ice_rgb',
 ] as const satisfies readonly (LineName & SettingName)[];
 /**
  * Whether src/data holds a line under its own name (O173): then the code reads it there, with no edit of this
@@ -154,6 +158,46 @@ export function eliteClipTable(): RegularClips {
   return eliteClips;
 }
 
+/** The size table's row and the clip table's column of a heavy body (BALANCE-feel.md l.238; ENEMIES-behaviours.md l.622). */
+export const HEAVY_CLASS = 'Heavy';
+
+/**
+ * A clip table as a painter plays it: a regular's, an elite's or a heavy body's. The Heavy column writes a
+ * pose rate for two gaits only, so a rate may be absent; `clipsOf` (clip.ts) refuses a body whose gait has none.
+ */
+export interface ClipTable extends Omit<RegularClips, 'movePoseRate'> { movePoseRate: Partial<Record<Gait, number>> }
+
+/**
+ * The clip table of a heavy regular (game-plan/ENEMIES-behaviours.md l.622 to l.629, the column `Heavy (1.4x
+ * moves use planted weight)`), read from the table whole: `6 frames, 8 frames/s at Slow, 10 at Walk` of the
+ * walk, `2 at 2 frames/s` of the idle, `3 over arrival_grace_s`, `3 / 3 / 3 from its own card` of wind-up,
+ * strike and recovery, `3 over 0.16 s` of the hit and `4 over 0.40 s` of the death.
+ * The column writes no rate for Run or Sprint: none is given here, and none is made up.
+ */
+let heavyClips: ClipTable | null = null;
+export function heavyClipTable(): ClipTable {
+  if (heavyClips) return heavyClips;
+  const t = table('ENEMIES-behaviours', ['Clip', 'Regular', 'Elite', 'Flier']);
+  const column = t.header.filter((h) => h.startsWith(HEAVY_CLASS));
+  if (column.length !== 1) throw new Error(`The plan's clip table holds ${column.length} columns that begin with ${HEAVY_CLASS}; one is read`);
+  const of = (row: string) => cell(t, row, column[0]!);
+  const [moveKeys, slow, walk] = numbers(of('Move'), /^(\d+) frames, (\d+) frames\/s at Slow, (\d+) at Walk\./, 'the walk keys of a heavy body and the pose rates of its gaits');
+  const [idleKeys, idlePoseRate] = numbers(of('Idle'), /^(\d+) at (\d+) frames\/s/, 'the idle poses of a heavy body and their rate');
+  const [arrivalKeys] = numbers(of('Arrival'), /^(\d+) over `arrival_grace_s`/, 'the count of arrival keys of a heavy body');
+  const [tellKeys, strikeKeys, recoveryKeys] = numbers(of('Wind-up'), /^(\d+) \/ (\d+) \/ (\d+) from its own card/, 'the keys of wind-up, strike and recovery of a heavy body');
+  const [hitKeys, hitS] = numbers(of('Hit'), /^(\d+) over ([\d.]+) s/, 'the hit keys of a heavy body and their time');
+  const [deathKeys, deathS] = numbers(of('Death'), /^(\d+) over ([\d.]+) s/, 'the death keys of a heavy body and their time');
+  heavyClips = {
+    moveKeys: moveKeys!,
+    movePoseRate: { Slow: slow!, Walk: walk! },
+    idleKeys: idleKeys!, idlePoseRate: idlePoseRate!,
+    arrivalKeys: arrivalKeys!, arrivalS: settingNumber('arrival_grace_s'),
+    tellKeys: tellKeys!, strikeKeys: strikeKeys!, recoveryKeys: recoveryKeys!,
+    hitKeys: hitKeys!, hitS: hitS!, deathKeys: deathKeys!, deathS: deathS!,
+  };
+  return heavyClips;
+}
+
 /** What code drives on a regular (ENEMIES-animation.md, section 3, the row Regular; sections 4 and 5; BALANCE-feel.md). */
 export interface CodeMotion {
   /** enemy_squash_height_share, as a share of the height. */
@@ -226,21 +270,41 @@ export function hitLookOf(flashing: string | undefined): 'white' | 'tint' | 'non
   return flashing === FLASHING_OFF ? 'none' : flashing === FLASHING_REDUCED ? 'tint' : 'white';
 }
 
+/** The white of the hit's shape as `on` lays it: the shape's own picture, no tint (regular.ts, WHITE). Not a number of the game. */
+const HIT_SHAPE_RGB = 0xffffff;
+
 /**
- * The tint of a hit under `reduced`: the body's own shape (its `flash-` frame) laid over it, not added, in
- * `rgb` at `alpha`, for `ticks` from the hit (`reduce_motion_HitFlash_tint_s`, read here alone; the scene's
- * flag stands `HitFlash_s` from the hit and times nothing of the tint). The plan gives the tint its time and
- * no colour and no strength.
- * PICK (GAME-PLAN-settings.md l.97, `a gentle ... opacity tint with no bright pulse`; BALANCE-feel.md l.214
- * and l.216): the colour is the body's own dark edge (`edge_dark_rgb`), so that nothing on the body grows
- * brighter, and the opacity is the one the plan gives the dark it lays under every body, the contact shadow's
- * (`contact_shadow_alpha_pct`). One place for all painted bodies: the giants' painter reads this too.
+ * PICKS of the hit's look: shares, none a number of the plan (as the ice's look values, ice.ts, ICE).
+ * A name of its own for each (the manager's BUILD-49, 35, 4 (b)): no look value of the hit reads a line of the
+ * plan that stands for another thing, so the contact shadow never moves with the hit's tint, nor the tint
+ * with the shadow (tests/world/bodies/hit-look.test.ts holds the two apart).
+ */
+export const HIT_LOOK = {
+  /**
+   * The opacity of the body's white shape under Flashing `reduced`, as a share of on's (on lays it whole).
+   * RULED (BUILD-47, BUILD-49; the lead's mails of Dec 4, 2026, 6:12 to 6:26 AM MT; GAME-PLAN-settings.md
+   * l.36): about a third of on's, never above half, told from no hit at the game's size with no pair beside
+   * it. PICK of the number, taken by the lead: a little over a third; at 100 percent the pale wash is told
+   * from no hit and the body's drawing stays readable through it (the measures: reduced-hit.test.ts).
+   */
+  reducedAlpha: 0.35,
+};
+
+/**
+ * The hit under `reduced`: a CAPPED PULSE. The body's own shape (its `flash-` frame) laid over it, not added,
+ * in `rgb` at `alpha`, for `ticks` from the hit (`reduce_motion_HitFlash_tint_s`, read here alone; the scene's
+ * flag stands `HitFlash_s` from the hit and times nothing of this).
+ * RULED (the manager's BUILD-47 and BUILD-49; GAME-PLAN-settings.md l.36, `reduced caps luminance pulses and
+ * drops bright strike flares`): under reduced the pulse is capped, not gone: on's own colour at a capped
+ * opacity, never a white-out, no rim flare. Under Reduce Motion (l.97, `a gentle 0.05 s opacity tint with
+ * no bright pulse`) the same capped shape stands for its time: a tint in a pale colour lightens what it lies
+ * on, and at a third of on's it is gentle. The dark tint that stood here before moved a body by 13 to 16 of
+ * 255 toward the dark and was told from no hit only with the two side by side.
+ * The strength is the hit's own look value (HIT_LOOK.reducedAlpha) and nothing else's.
+ * One place for all painted bodies: the giants' painters read this too.
  */
 export function reducedHitTint(): { rgb: number; alpha: number; ticks: number } {
-  return {
-    rgb: lineColour('edge_dark_rgb'), alpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT,
-    ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')),
-  };
+  return { rgb: HIT_SHAPE_RGB, alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) };
 }
 
 /** The class of an elite in the plan's table of classes (BALANCE-feel.md, the row Elite). */
@@ -269,51 +333,28 @@ export function eliteRim(): EliteRim {
  * The veteran ring (LR202, game-plan/LEAD-RULINGS.md l.259): outside the elite rim, a light line and a dark
  * line outside it, each as a length in L; `fromLevel`: the level of a land from which an elite is a veteran
  * (game-plan/ENEMIES-animation.md l.32).
- * PICK (LR202 gives the two lines `in device px on the upright phone`, on other screens times the screen's
- * width over that phone's, rounded up to whole device px; LR175, l.232, measures a body of the Elite's length
- * at 130 px on that phone): where the sink gives no length of a device pixel, a line's px stand for the
- * length they are on that phone, as the elite rim's do on its proof. Where it does (`sink.pixelL`, R11), each
- * line is its stated count of whole device px (`lightPx`, `darkPx`), which is the plan's count on the upright
- * phone and its least on every screen (`never under 2 px light and 1 px dark`); where the sink gives the
- * window's width in device px too (`sink.widthPx`, R47), each line is the plan's more px of a wider screen
- * (`ringPxAt`).
+ * THE WIDTHS (the manager's ruling of Dec 4, 2026, work/manager/BUILD-46.md, 12 (b), on LR202, l.259): `The
+ * veteran's ring takes the rim's own widths, band for band: 2 px light and 1 px dark in device px in all four
+ * windows at zoom 1.00, and as the rim's at every other zoom.` So the ring's two lines are the plan's own px
+ * (`veteran_ring_light_px`, `veteran_ring_dark_px`: the count on the upright phone, which is the line's floor,
+ * `never under 2 px light and 1 px dark`) in every window: where the sink gives the length of a device pixel
+ * (`sink.pixelL`, R11) each line is that count of whole device px, as the rim's are. The letter's sum (`on
+ * other screens multiply by screen width over 1179 and round up`) is built nowhere since that ruling; the
+ * plan's line of the phone's width (`veteran_ring_phone_width_px`) is read by the proofs alone, which draw
+ * the letter's ring beside the built one by the proof page's hand.
+ * PICK (LR175, l.232, measures a body of the Elite's length at 130 px on that phone): where the sink gives no
+ * length of a device pixel, a line's px stand for the length they are on that phone, as the elite rim's do on
+ * its proof.
  */
-export interface VeteranRing { lightRgb: number; lightL: number; lightPx: number; darkRgb: number; darkL: number; darkPx: number; phoneWidthPx: number; fromLevel: number }
+export interface VeteranRing { lightRgb: number; lightL: number; lightPx: number; darkRgb: number; darkL: number; darkPx: number; fromLevel: number }
 export function veteranRing(): VeteranRing {
   const pxPerL = lineNumber('elite_rim_proof_phone_px') / drawnLengthL(ELITE_CLASS);
   return {
     lightRgb: lineColour('veteran_ring_light_rgb'), lightL: lineNumber('veteran_ring_light_px') / pxPerL, lightPx: lineNumber('veteran_ring_light_px'),
     darkRgb: lineColour('veteran_ring_dark_rgb'), darkL: lineNumber('veteran_ring_dark_px') / pxPerL, darkPx: lineNumber('veteran_ring_dark_px'),
-    phoneWidthPx: lineNumber('veteran_ring_phone_width_px'),
     // the data's own name (settings, `elite_veteran_from_level`; ENEMIES-animation.md l.32 is its line): O173
     fromLevel: settingNumber('elite_veteran_from_level'),
   };
-}
-
-/**
- * A line of the veteran ring in whole device px in a window `widthPx` device px wide (LR202, l.259: `on other
- * screens multiply by screen width over 1179 and round up to a whole device px, never under 2 px light and 1
- * px dark`): the line's px on the upright phone times the window's width over that phone's, rounded up, and
- * never under its px on that phone. `widthPx` 0 (a sink that gives no width, R47): the phone's own count.
- */
-export function ringPxAt(phonePx: number, widthPx: number, phoneWidthPx: number): number {
-  return widthPx > 0 ? Math.max(phonePx, Math.ceil((phonePx * widthPx) / phoneWidthPx)) : phonePx;
-}
-
-/** The cap row of a phone, as the rules name it (src/sim/contract/types.ts l.42; src/core/window.ts l.30). A word, not a number. */
-export const PHONE_ROW: CapRowName = 'phone';
-
-/**
- * The width of the screen by which the veteran ring's lines scale (`ringPxAt`), from the window drawn:
- * its width, but on a phone held sideways its shorter side, which is that phone's width held upright.
- * The manager's ruling of Dec 3, 2026 (BUILD-31, item 8 (a)), on LR202 (game-plan/LEAD-RULINGS.md l.259: the
- * ring is given `in device px on the upright phone` and scaled `on other screens`): `a turned phone is the
- * same screen`, so it wears the upright phone's two lines; the computer and the iPad keep the letter's.
- * `capRow` is the window's row of LR515 (src/core/window.ts l.30); where no height or no row is handed (a sink
- * that gives the width alone), the width stands, as before the ruling.
- */
-export function ringScreenWidthPx(widthPx: number, heightPx = 0, capRow?: string): number {
-  return capRow === PHONE_ROW && heightPx > 0 && heightPx < widthPx ? heightPx : widthPx;
 }
 
 /** The drawn length in L of a class (BALANCE-feel.md, Enemy body and hurt circles per class). */
@@ -331,7 +372,30 @@ export function drawnLengthL(className: string): number {
  * PICK (game-plan/ENEMIES-behaviours.md l.88, l.137): the elite's card stands first, so it is the one a body
  * plays where the rules name no card; the regular's stay, found by their names.
  */
-export interface BodyOfPlan { id: string; name: string; role: string; className: string; gait: Gait; cards: EnemyAttackCard[] }
+export interface BodyOfPlan {
+  id: string; name: string; role: string;
+  /** Its health class (ENEMIES-rosters.md, Stats). */
+  className: string;
+  gait: Gait;
+  /** The headings of its role's cards as the plan writes them (ENEMIES-behaviours.md). */
+  cards: string[];
+  /** Its roster Size as the plan writes it (`1x`, `1.4x`). */
+  size: string;
+  /** Its Size is the Heavy row's size tier: it plays the Heavy column of the clip table. */
+  heavy: boolean;
+  /**
+   * Its row of the size table (BALANCE-feel.md l.233 to l.242) as a regular: `a regular's row is chosen by its
+   * roster Size, not by its health class: a Size: 1.4x regular uses the Heavy row whatever its health class;
+   * among Size: 1x regulars the health class picks Fodder, Light or Medium` (l.244, LR200).
+   */
+  drawnClass: string;
+}
+
+/** The size tier of the Heavy row (BALANCE-feel.md l.238), as the roster writes a body's Size. */
+function heavyTier(): string {
+  return cell(table('BALANCE-feel', ['Enemy class', 'Size tier', 'Drawn length (L)']), HEAVY_CLASS, 'Size tier');
+}
+
 export function bodyOfPlan(id: string, elite = false): BodyOfPlan {
   for (const group of Object.values(catalogue)) {
     const item = group.items[id];
@@ -341,25 +405,86 @@ export function bodyOfPlan(id: string, elite = false): BodyOfPlan {
     const role = body?.fields['Behaviour']?.raw;
     const classes = body?.fields['Stats']?.classes;
     const className = classes?.['health']?.class;
-    const gait = GAITS.find((g) => g === classes?.['speed']?.class);
-    if (!body || !role || !className || !gait) break;
-    const own = views.enemyAttacks.order.filter((h) => h.endsWith(`, ${role}`) && !h.endsWith(`, elite ${role}`));
-    const cards = elite ? [...views.enemyAttacks.order.filter((h) => h.endsWith(`, elite ${role}`)), ...own] : own;
-    return { id, name: body.name, role, className, gait, cards };
+    // the roster writes a body's pace under `speed`, and under `gait` where a card moves it by its own
+    // distance and time (the Battering Rammer: `Walk gait (Ram uses card travel distance and time)`): O1143
+    const pace = classes?.['speed']?.class ?? classes?.['gait']?.class;
+    const gait = GAITS.find((g) => g === pace);
+    const size = body?.fields['Size']?.raw;
+    if (!body || !role || !className || !gait || !size) break;
+    // the roster's Size may carry a note after the tier (`1x per flock unit`): its first word is the tier
+    const heavy = size.split(' ')[0] === heavyTier();
+    // every behaviour's cards are the data's attack cards of the set `behaviours` (DV15), in the plan's order;
+    // the view enemyAttacks names six of them measure by measure, and the rules read the others here too
+    const all = attackCardsOf(BEHAVIOURS).map((c) => c.card);
+    const own = all.filter((h) => h.endsWith(`, ${role}`) && !h.endsWith(`, elite ${role}`));
+    const cards = elite ? [...all.filter((h) => h.endsWith(`, elite ${role}`)), ...own] : own;
+    return { id, name: body.name, role, className, gait, cards, size, heavy, drawnClass: heavy ? HEAVY_CLASS : className };
   }
   throw new Error(`The data holds no roster body with a role, a class and a gait for the id "${id}"`);
 }
 
-/** The three times of a card in whole ticks, as the rules count them (LR86: ticksOf). */
-export interface CardTicks { card: EnemyAttackCard; tellS: number; strikeS: number; recoveryS: number; tell: number; strike: number; recovery: number }
-export function cardTicks(card: EnemyAttackCard): CardTicks {
-  const tellS = enemyAttackNumber(card, 'tell_s'), strikeS = enemyAttackNumber(card, 'strike_s'), recoveryS = enemyAttackNumber(card, 'recovery_s');
+/** The set of the data's attack cards that holds the behaviours' cards (src/sim/enemies/bodies.ts reads the same). */
+const BEHAVIOURS = 'behaviours';
+
+/**
+ * The three times of a card in whole ticks, as the rules count them (LR86: ticksOf). A card the view
+ * enemyAttacks names is read there by the measure's name; every other card of a behaviour from the data's
+ * view behaviourAttacks (DV16, the rules' second view) and, where that names none, from the data's attack
+ * cards (DV15: `tell_s`, `strike_s`, `recovery_s`). A card that gives all three nowhere throws: its body's
+ * clips cannot be timed by it (a brood on a death, a land's rule), and no time is made up.
+ */
+const CARD_TIMES = ['tell_s', 'strike_s', 'recovery_s'] as const;
+export interface CardTicks { card: string; tellS: number; strikeS: number; recoveryS: number; tell: number; strike: number; recovery: number }
+export function cardTicks(card: string): CardTicks {
+  let tellS: number | undefined, strikeS: number | undefined, recoveryS: number | undefined;
+  if (Object.hasOwn(views.enemyAttacks.cards, card)) {
+    const named = card as EnemyAttackCard;
+    tellS = enemyAttackNumber(named, 'tell_s'); strikeS = enemyAttackNumber(named, 'strike_s'); recoveryS = enemyAttackNumber(named, 'recovery_s');
+  } else {
+    // the rules' second view (src/sim/enemies/reads.ts asks enemyAttacks, then behaviourAttacks, DV16): it
+    // holds a time the attack cards' table leaves unclear (the Single Bolt's strike, the Rally's tell and strike)
+    const seen: Partial<Record<(typeof CARD_TIMES)[number], number>> | undefined = Object.hasOwn(views.behaviourAttacks.cards, card) ? views.behaviourAttacks.cards[card as BehaviourAttackCard].numbers : undefined;
+    const c = attackCardsOf(BEHAVIOURS).find((x) => x.card === card);
+    if (!seen && !c) throw new Error(`The data holds no attack card "${card}" of the behaviours`);
+    tellS = seen?.tell_s ?? c?.tell_s; strikeS = seen?.strike_s ?? c?.strike_s; recoveryS = seen?.recovery_s ?? c?.recovery_s;
+  }
+  if (tellS === undefined || strikeS === undefined || recoveryS === undefined) throw new Error(`The card "${card}" does not give a tell, a strike and a recovery in seconds`);
   return { card, tellS, strikeS, recoveryS, tell: ticksOf(tellS), strike: ticksOf(strikeS), recovery: ticksOf(recoveryS) };
+}
+
+/** A card's cooldown in seconds, from where its times are read (`cardTicks`): the dev page spaces its attacks by it. */
+export function cardCooldownS(card: string): number {
+  const v = Object.hasOwn(views.enemyAttacks.cards, card) ? enemyAttackNumber(card as EnemyAttackCard, 'cooldown_s') : attackCardsOf(BEHAVIOURS).find((x) => x.card === card)?.cooldown_s;
+  if (v === undefined) throw new Error(`The card "${card}" gives no cooldown in seconds`);
+  return v;
 }
 
 /** The step rate of the rules, ticks a second. */
 export function stepHz(): number {
   return settingNumber('sim_step_hz');
+}
+
+/**
+ * THE THAW'S TWO TIMES, in whole ticks (the manager's BUILD-56 point 1: "THE ICE NEVER LEAVES A LIVING BODY IN
+ * ONE FRAME: IT BREAKS AND FALLS AWAY"; the plan is silent on how the ice leaves and gives the thaw no time).
+ * PICK 1 (BUILD-56 point 1 (c): the thaw is "the lesser of the two in every measure, smaller, weaker and
+ * shorter" than a death): the break and the fall last THAW_OF_DEATH of the SHORTEST death of the plan's clip
+ * table, a regular's (game-plan/ENEMIES-behaviours.md l.629, `3 over 0.30 s`), so that a thaw is over before
+ * any death of the table is.
+ * PICK 2 (BUILD-56 point 1 (d): "Under Reduce Motion the ice fades plainly and no piece flies, as the table's
+ * own rows do with their 0.15 s and 0.20 s opacity fades (GAME-PLAN-settings.md l.98, l.100, l.101, l.104)"):
+ * the plain fade lasts the one of those fades the plan names, `mark_preview_close_s` (GAME-PLAN-settings.md
+ * l.103, `fade in over the same 0.15 s`).
+ * `ticks`: the thaw's whole life, the longer of the two: for so long the scene lists the thaw's item.
+ */
+export const THAW_OF_DEATH = 0.8;
+export interface ThawTimes { breakTicks: number; fadeTicks: number; ticks: number }
+let thawTimesOf: ThawTimes | null = null;
+export function thawTimes(): ThawTimes {
+  if (thawTimesOf) return thawTimesOf;
+  const breakTicks = ticksOf(regularClipTable().deathS * THAW_OF_DEATH), fadeTicks = ticksOf(settingNumber('mark_preview_close_s'));
+  thawTimesOf = { breakTicks, fadeTicks, ticks: Math.max(breakTicks, fadeTicks) };
+  return thawTimesOf;
 }
 
 /**

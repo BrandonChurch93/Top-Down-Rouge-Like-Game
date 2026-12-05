@@ -5,7 +5,7 @@
 // file's word in their bags: the test writes the word, as the side that sends a file does at a body's birth.
 // The last scene plays the two sides together: the real director sends a file (src/sim/director/file.ts)
 // and the rule marches it.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { CLOCKWISE, solidCircle } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, Hazard, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { SOUND_KEY_JOIN, enemyCards, levels, soundCueIsLoop, soundEndLines, soundTriggerLines, soundTriggers } from '../../../src/data/index';
@@ -20,6 +20,17 @@ import { onRuleLand } from '../../../src/sim/enemies/ruleland';
 import { makeBed as wavesBed } from '../director/driver';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 160 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
 const LAND = 'LA8';
@@ -787,6 +798,28 @@ describe('Geometric Formation: the Acolytes\' file', () => {
     expect(last.onScreenTick).toBeGreaterThan(first.onScreenTick);
     // Spent by the rule's look on the tick the last body's grace is over.
     expect(bed.state.clock.tick).toBe(last.onScreenTick + graceTicks(bed));
+    expect(h.own['out']).toBe('faded');
+    for (const e of all) expect(marchingIn(e)).toBe(1);
+  });
+
+  it('holds the bracket through the ticks a body of the file is held inside its grace (l.606; the manager\'s BUILD-57, point 10 (c))', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    const last = all[all.length - 1]!;
+    bed.step(2);
+    const h = bracketOf(bed.state, 1)!;
+    expect(h).toBeDefined();
+    for (const e of all) expect(e.onScreenTick).toBe(last.onScreenTick);
+    // A Freeze as the weapons write it (Enemy.stunUntil), laid on one body inside the file's grace: a tick
+    // the body is held is no tick of its grace, and the frame's one reading (Host.graceOver) is the rule's.
+    const held = graceTicks(bed);
+    last.stunUntil = bed.state.clock.tick + 1 + held;
+    const limit = bed.ctx.data.stepHz * bed.ctx.data.stepHz;
+    let i = 0;
+    for (; i < limit && h.phase !== 'spent'; i++) bed.step(1);
+    expect(i).toBeLessThan(limit);
+    // Spent by the rule's look on the tick the held body's grace is over: as many ticks late as it was held.
+    expect(bed.state.clock.tick).toBe(last.onScreenTick + graceTicks(bed) + held);
     expect(h.own['out']).toBe('faded');
     for (const e of all) expect(marchingIn(e)).toBe(1);
   });

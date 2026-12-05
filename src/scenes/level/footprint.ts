@@ -2,7 +2,8 @@
 // hazards are ground, which are missiles, and the lane of a run with the part behind the body cleared.
 // Pure: the state's hazard and the tick, nothing kept, no clock.
 import { atan2, cos, sin } from '../../core/math';
-import type { AnyShape, Hazard, HazardMark } from '../../sim/contract/index';
+import { wholeOf } from '../../sim/contract/index';
+import type { Hazard, HazardMark, HazardShape } from '../../sim/contract/index';
 
 /**
  * A lane as an item carries it: two ends on its middle line and its half width (a capsule's three), and for
@@ -51,6 +52,8 @@ export function printedOf(h: Hazard): HazardMark | null {
  * and strike picture show, and nothing of it is listed at all. A missile in flight carries no mark. So
  * ruled by the lead on Dec 3, 2026, 12:10 PM MT: "a hazard of mark kind none is listed as nothing at all, a
  * missile neither".
+ * A shape with a hole (HazardShape) is no missile, whatever its whole: a hole is cut out of ground (the
+ * plan's one hole is a strip of floor, LA7-gloaming-glade.md l.53), so it is listed on the ground.
  */
 export function isShot(h: Hazard): boolean {
   if (h.phase !== 'live' || !h.once || h.shape.kind !== 'capsule') return false;
@@ -93,8 +96,12 @@ export function isGround(h: Hazard, now: number): boolean {
  * names no mark for a point): the row is laid, with no size, and not left out, so that a painter who has a
  * mark for a point finds it; the marks' painter lays the plan's outset about it (`mark_paint_outset_L`), as
  * about every mark, and the stand-in lays nothing. To undo: skip it in model.ts.
+ * A shape with a hole (HazardShape) is read as its whole, the hole filled (the contract's wholeOf; the
+ * contract owner's mail of Dec 4, 2026, 1:55 AM MT: "a centre, a lane, a cull fills"): a lane is where the
+ * shape lies, and its hole is no part of that question.
  */
-export function laneOf(s: AnyShape): Lane | null {
+export function laneOf(shape: HazardShape): Lane | null {
+  const s = wholeOf(shape);
   if (s.kind === 'capsule') return { x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, r: s.r, half: 0, way: 0 };
   if (s.kind !== 'box') return null;
   const half = Math.hypot(s.hx, s.hy);
@@ -136,8 +143,11 @@ export interface BodyCircle { x: number; y: number; r: number }
  * PICK (the ruling says nothing of a body that stands off its lane: a lord beside the herd he sends): a
  * body whose circle does not touch the lane's band, or lies past either of its ends, cannot be crossed by a
  * cut of it and is not read. To undo: drop the test of `onLane`.
+ * A shape that hurts with a hole in it (HazardShape) is read as its whole (wholeOf): its hindmost point is
+ * the whole's, so no more of the lane is cleared than with no hole.
  */
-export function keptLane(lane: Lane, hurt: AnyShape, body: BodyCircle | null = null): Lane {
+export function keptLane(lane: Lane, hurts: HazardShape, body: BodyCircle | null = null): Lane {
+  const hurt = wholeOf(hurts);
   const dx = lane.x1 - lane.x0;
   const dy = lane.y1 - lane.y0;
   const len = Math.hypot(dx, dy);

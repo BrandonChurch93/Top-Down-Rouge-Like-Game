@@ -1,14 +1,18 @@
 // The fit between the scene's kind `shape` (kit/REQUESTS.md R24) and the weapons' painters: each weapon's
 // line is named by its id of the data, answers the geometry its rules lay and no other, and turns the scene's
 // item into the item its painter reads.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { curseLifeTicks, shapeFacts, weaponLines } from '../../../src/world/effects/index';
+import { curseLifeTicks, installEffects, mutationLines, shapeFacts, weaponLines } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
-import { AFTER, TELL, lightLeft, shapeLines } from '../../../src/world/effects/weapons';
+import { AFTER, DIM_IN_MARK, TELL, lightLeft, listed, shapeLines } from '../../../src/world/effects/weapons';
 import type { ShapePainters } from '../../../src/world/effects/weapons';
+
+// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
+const OWN_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'base', t: 0, value: 0, flags: 0, ...over } as WorldItem);
 type Seen = { who: string; item: WorldItem; brightness: number };
@@ -188,5 +192,49 @@ describe('the Fireball', () => {
   });
   it('after the rules let it go the blast is at its end', () => {
     expect(lay('fireball', { ...one, state: 'live', endAt: 141, t: 1 }, 143)[0]!.item.t).toBe(1);
+  });
+});
+
+describe('R88: the looks that are held down inside a danger mark say so on their painter (src/contracts/world.ts, WorldPainter.dimInMark)', () => {
+  const none: FrameBook = () => null;
+  /** What installEffects names, as the register is given it: kind|look -> the painter. */
+  const named = (): Map<string, WorldPainter> => {
+    const out = new Map<string, WorldPainter>();
+    installEffects({ paint: (_pack, kind, look, _form, painter) => { out.set(`${kind}|${look}`, painter); }, frameInfo: none, ANY: '*' });
+    return out;
+  };
+  it('the plan\'s list (game-plan/BALANCE-weapons.md l.1206: "must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight\'s Lance (Sunderlance line and burst), Fireball, ... Frost Horn, Iron Bulwark, Thunder Bell, ... Censer"): the seven looks of it this folder paints, the Lance\'s two pictures under its one look', () => {
+    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer']);
+    for (const l of weaponLines(none)) expect(l.painter.dimInMark, l.look).toBe(DIM_IN_MARK.includes(l.look) ? true : undefined);
+    // the weapons of the opening that the plan's line does not name are drawn as they are
+    for (const look of ['spiked_flail', 'longbow', 'blight_curse']) expect('dimInMark' in weaponLines(none).find((l) => l.look === look)!.painter, look).toBe(false);
+  });
+  it('the manager\'s BUILD-56 ("Inside a danger mark and round a drawn enemy shot the field effects of a mutation line draw at effect_in_mark_alpha"): every mutation line\'s shapes', () => {
+    const lines = mutationLines(none);
+    expect(lines.length).toBe(6);
+    for (const l of lines) expect(l.painter.dimInMark, l.look).toBe(true);
+  });
+  it('the word reaches the register on the very painter it is given, on the kind `shape` alone: a death, a spark, a ring, a mark of a body, a swing and the trace say nothing', () => {
+    const got = named();
+    let shapes = 0;
+    for (const [key, painter] of got) {
+      const [kind, look] = key.split('|') as [string, string];
+      if (kind === 'shape') { shapes++; expect(painter.dimInMark, key).toBe(DIM_IN_MARK.includes(look) || look.startsWith('mutation_') ? true : undefined); }
+      else expect('dimInMark' in painter, key).toBe(false);
+    }
+    expect(shapes).toBe(weaponLines(none).length + mutationLines(none).length);
+  });
+  it('`listed` says the word and changes nothing the painter lays; nothing of this folder dims a picture by the word (the scene\'s sink does, to the pixel: the lead, Dec 4, 2026, 4:46 AM MT)', () => {
+    const laid: unknown[][] = [];
+    const sink = { now: 4, add: () => undefined, picture: (...a: unknown[]) => { laid.push(a); } } as unknown as WorldSink;
+    const plain: WorldPainter = (it0, s) => s.picture('a/b', it0.x, it0.y, 1, 1, 0, 0xffffff, 0.8);
+    plain(item({ x: 2, y: 3 }), sink);
+    const said = listed((it0, s) => s.picture('a/b', it0.x, it0.y, 1, 1, 0, 0xffffff, 0.8));
+    expect(said.dimInMark).toBe(true);
+    said(item({ x: 2, y: 3 }), sink);
+    expect(laid[1]).toEqual(laid[0]);
+    // inside a mark or out of it the painter lays the same: it asks the sink nothing
+    said(item({ x: 2, y: 3 }), { ...sink, inMark: () => true } as unknown as WorldSink);
+    expect(laid[2]).toEqual(laid[0]);
   });
 });

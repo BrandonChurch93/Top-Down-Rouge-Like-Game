@@ -1,7 +1,7 @@
 // What the fight shows to the scene (CONTRACT 3: BossFight.role B7, BossFight.pose B11, BossFight.ringShown
 // B12, Enemy.act E15, Hazard.card H8; kit/REQUESTS.md, R19; the lead's order of Dec 3, 2026, 4:03 AM MT).
 // Every expected number is read from the settings.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { attackCardHas, kitCards, levels } from '../../../src/data/index';
 import { boss, FRAME } from '../../../src/sim/boss/index';
 import { ownOf } from '../../../src/sim/boss/role';
@@ -11,6 +11,14 @@ import type { EnemyAct } from '../../../src/sim/contract/index';
 import { bossBody, bossFixture, enter, events, own, planNumber, tick, until, untilPhase, warn } from './helpers';
 import type { BossFixture } from './helpers';
 import { fightOf } from './role-helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** The state of an act a phase of the frame's own loop reads as. */
 function stateOf(phase: string): EnemyAct['state'] {

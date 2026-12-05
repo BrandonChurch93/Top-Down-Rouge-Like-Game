@@ -2,6 +2,7 @@
 // l.135, `pad`): the strip GOLD of the Victory and the Defeat holds its word clear of the strip's rivets (Q8's
 // sight, the lead's mail of Dec 3, 2026, 8:18 AM MT). Over every carried file: a word of an element with a
 // `pad` lies inside the element's box less that room.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';

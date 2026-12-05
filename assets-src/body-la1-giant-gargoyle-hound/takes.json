@@ -1,0 +1,128 @@
+[
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:50 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: figure 1 is the approved pose again (cut as move-3), figure 2 gathered, figure 3 the launch, figure 4 the landing; the stone, the moss, the two wings, the collar and the chain of about seven links are the approved painting's in all four. The approved sheet was passed as a copy of the same pixels (every pixel compared), not the blob's own bytes. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pace",
+  "piece": "pace",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: three steps of a low prowl, the legs changing under a level back, the wings folded. MEASURED: the tool gave 2134x737 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the leap stretched level, the landing low on the forelegs, the snarl with both wings raised and the tail up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: crouched, the tongue out panting, the wings lifted; the three differ little, as a rest should. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: sat back on its haunches, the wings drooped to the ground, the tongue out, the chain hanging slack, as the card's line says. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: the snout of the last figure (flinch-3) is cut by the right edge of the picture, 23 solid pixels on it; a key stands whole inside the canvas. The poses themselves held: flattened, the head turned aside with the chain flung out, risen again. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; 23 solid pixels on a canvas edge."
+ },
+ {
+  "file": "t1_cutintell",
+  "piece": "cutin-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: three steps down into the coil, each lower than the last, the head level. MEASURED: the tool gave 2135x737 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinstrike",
+  "piece": "cutin-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the launch off the hind legs, the travel at full stretch with the forelegs reaching, the arrival on the forepaws. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinrecovery",
+  "piece": "cutin-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the skid, the turn with the tail curled and the head swung round, the crouch. MEASURED: the tool gave 2056x765 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncetell",
+  "piece": "pounce-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the wings raised in all three, so the chain's tell is not the single lunge's; the last with the chain swung out. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncestrike",
+  "piece": "pounce-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the travel with the wings spread and the muzzle level, the impact with the jaws wide and the claws down. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncerecovery",
+  "piece": "pounce-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the skid, the stand with the head low, the tongue out. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the forelegs buckling, down on the ground with the eyes dark, a heap of mossy stones in the hound's outline with the collar among them. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_flinch",
+  "piece": "flinch",
+  "take": 2,
+  "at": "Dec 4, 2026, 8:01 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: flattened with the eyes shut, the head turned aside with the chain flung out, risen again; every figure whole inside the picture. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ }
+]

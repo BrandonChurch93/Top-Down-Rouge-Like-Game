@@ -10,7 +10,10 @@ import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgra
 import type { ForgeView } from '../../../src/ui/binders/upgrades';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { compose } from '../../../src/ui/compose';
+import type { Composed } from '../../../src/ui/compose';
+import { itemAddress, itemOf as itemArt } from '../../../src/ui/item-art';
 import { layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
+import type { Rect } from '../../../src/ui/window-rule';
 import { nameOf, words } from '../../../src/ui/words';
 import { TIMES_OVER } from '../fit/patience';
 
@@ -29,8 +32,8 @@ export const G2_WALK_TOOK_MS = {
   /** settings: the forced Screen shake row on every file that has a sibling. */
   shakeForcedRow: 1_676,
 } as const;
-/** The time limit of a walk, in ms, for the last argument of its `it`: its measured time, as many times over as tests/ui/fit/patience.ts gives its own. */
-export const g2Patience = (walk: keyof typeof G2_WALK_TOOK_MS): number => G2_WALK_TOOK_MS[walk] * TIMES_OVER;
+/** The time limit of a walk, in ms, for the last argument of its `it`: its measured time, as many times over as tests/ui/fit/patience.ts gives its own, and never under the limit of a test that reads files (G2_READS_FILES_MS below). */
+export const g2Patience = (walk: keyof typeof G2_WALK_TOOK_MS): number => Math.max(G2_READS_FILES_MS, G2_WALK_TOOK_MS[walk] * TIMES_OVER);
 
 /**
  * The time limit, in ms, of a test that reads a carried or a laid file from the disk and no more (the lead's rule
@@ -107,13 +110,27 @@ export function storeOn(elements: LayoutElement[]): StoreView {
   };
 }
 
-/** The ids of the controls that take a press when a file's elements are composed in the window of its family. */
-export function pressable(file: LayoutFile, elements: LayoutElement[] = file.elements): string[] {
+/** A file's elements composed in the window of its family, at the family's reference size. */
+export function composedOf(file: LayoutFile, elements: LayoutElement[] = file.elements): Composed {
   const ref = referenceSize(file.shape);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: file.shape !== FAMILIES[0], insets: referenceInsets(file.shape) };
-  const made = compose({ ...file, elements }, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale });
-  return [...new Set(made.controls.filter((c) => c.enabled).map((c) => c.id))];
+  return compose({ ...file, elements }, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale });
 }
+/** The ids of the controls that take a press when a file's elements are composed in the window of its family. */
+export function pressable(file: LayoutFile, elements: LayoutElement[] = file.elements): string[] {
+  return [...new Set(composedOf(file, elements).controls.filter((c) => c.enabled).map((c) => c.id))];
+}
+/** The schema's word for a picture drawn whole in its box (src/ui/layouts/SCHEMA.md l.95). */
+const WHOLE = 'contain';
+/** The file of the item an element is the whole picture of (src/ui/item-art.ts), or null: a picture of no item, or one cut. */
+export const artOn = (el: LayoutElement): string | null => {
+  const id = el.picture !== undefined && el.fit === WHOLE && el.crop === undefined ? itemArt(el.picture) : null;
+  return id === null ? null : itemAddress(id);
+};
+/** The files of the items' pictures the composer tells the painter for a file's elements, in their order. */
+export const artsTold = (file: LayoutFile, elements: LayoutElement[] = file.elements): string[] => composedOf(file, elements).items.flatMap((item) => (item.kind === 'rect' && item.art !== undefined ? [item.art.address] : []));
+/** Two boxes share ground; an edge met is none. */
+export const laps = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 /** The live controls of a shown file that a reducer does not take and a DEAD list does not name. */
 export function unanswered(controls: readonly string[], press: (control: string) => unknown, dead: Readonly<Record<string, string>>): string[] {
   return controls.filter((id) => press(id) === null && dead[id] === undefined);

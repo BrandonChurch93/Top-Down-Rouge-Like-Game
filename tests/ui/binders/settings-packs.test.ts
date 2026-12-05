@@ -4,7 +4,7 @@
 // its state), and the Settings binder binds the rest. This walks every state of the row through the seam, on
 // every family and Text size, and hands each file to the Settings binder as the frame would.
 import { readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { RESTORE_ROW_TEXT } from '../../../src/packs/pages';
 import { bindSettings, SETTINGS_MOMENT, settingsMoment } from '../../../src/packs/settings';
 import type { SettingsRowState } from '../../../src/packs/settings';
@@ -19,7 +19,10 @@ import { loadLayout } from '../../../src/ui/layouts';
 import { flagWords } from '../../../src/ui/settings-rows';
 import { textScales } from '../../../src/ui/window-rule';
 import type { Family } from '../../../src/ui/window-rule';
-import { FAMILIES } from './g2-kit';
+import { FAMILIES, G2_READS_FILES_MS } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const PER_CENT = 100; // a unit, not a number of the game
 const SIZES = textScales().map((scale) => Math.round(scale * PER_CENT));

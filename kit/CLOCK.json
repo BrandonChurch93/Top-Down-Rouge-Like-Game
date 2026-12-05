@@ -16,8 +16,8 @@
     "check": "not reached",
     "runningFor": null
   },
-  "lastTickAt": "2026-12-04T11:51:22.089Z",
-  "lastStatusAt": "2026-12-04T11:12:02.345Z",
+  "lastTickAt": "2026-12-04T23:58:10.369Z",
+  "lastStatusAt": "2026-12-04T23:58:10.369Z",
   "log": [
     {
       "at": "2026-12-02T23:58:28.374Z",
@@ -368,6 +368,121 @@
       "at": "2026-12-04T11:47:12.931Z",
       "atMT": "Dec 4, 2026, 4:47 AM MT",
       "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T12:11:31.035Z",
+      "atMT": "Dec 4, 2026, 5:11 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T12:46:49.452Z",
+      "atMT": "Dec 4, 2026, 5:46 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T13:19:20.999Z",
+      "atMT": "Dec 4, 2026, 6:19 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T13:46:43.699Z",
+      "atMT": "Dec 4, 2026, 6:46 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T14:30:13.030Z",
+      "atMT": "Dec 4, 2026, 7:30 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T15:17:12.136Z",
+      "atMT": "Dec 4, 2026, 8:17 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T15:30:06.195Z",
+      "atMT": "Dec 4, 2026, 8:30 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T16:03:07.840Z",
+      "atMT": "Dec 4, 2026, 9:03 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T16:47:09.727Z",
+      "atMT": "Dec 4, 2026, 9:47 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T17:31:10.966Z",
+      "atMT": "Dec 4, 2026, 10:31 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T18:16:39.585Z",
+      "atMT": "Dec 4, 2026, 11:16 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T18:33:56.453Z",
+      "atMT": "Dec 4, 2026, 11:33 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T19:47:39.926Z",
+      "atMT": "Dec 4, 2026, 12:47 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T19:49:53.265Z",
+      "atMT": "Dec 4, 2026, 12:49 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T20:28:51.564Z",
+      "atMT": "Dec 4, 2026, 1:28 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T20:46:56.363Z",
+      "atMT": "Dec 4, 2026, 1:46 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T20:55:15.359Z",
+      "atMT": "Dec 4, 2026, 1:55 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T22:02:00.968Z",
+      "atMT": "Dec 4, 2026, 3:02 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T22:17:23.677Z",
+      "atMT": "Dec 4, 2026, 3:17 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T22:38:40.664Z",
+      "atMT": "Dec 4, 2026, 3:38 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T23:20:21.525Z",
+      "atMT": "Dec 4, 2026, 4:20 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T23:46:28.525Z",
+      "atMT": "Dec 4, 2026, 4:46 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T23:58:10.369Z",
+      "atMT": "Dec 4, 2026, 4:58 PM MT",
+      "what": "status delivered"
     }
   ],
   "build": {
@@ -375,7 +490,7 @@
     "phaseHours": {
       "0": 1.0954544444444445,
       "1": 4.044421388888889,
-      "2": 20.791213333333328
+      "2": 29.21035166666666
     },
     "note": "Build time per phase, a measurement only: build work has no hour cap (HOUSE-RULES 3)."
   }

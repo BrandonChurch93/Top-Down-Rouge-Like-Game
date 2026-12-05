@@ -12,9 +12,9 @@
 import { sin } from '../../../core/math';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf } from './cards';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, shield, spend } from './frame';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, holdMend, laid, lay, layLane, printLane, shield, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
-import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
+import { TURN, along, bearing, boxRound, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, steerOf } from './late';
 import { PLACE, measure } from './numbers';
 import type { LordKit, LordSection } from './numbers';
@@ -281,7 +281,7 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
   const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
   const liveS = measure(heading, 'Strike', 's', PLACE.SECOND);
   /** A ridge from the corner: the joint is whole (l.436 "it never becomes a gap"), its far end inside its length. */
-  const arm = (c: CardCtx, corner: Vec, dir: number): Shape => {
+  const arm = (c: CardCtx, corner: Vec, dir: number): Shape & { kind: 'capsule' } => {
     const r = wide / 2;
     const reach = Math.min(long, toWall(c.fight.ring!, corner, dir));
     const end = along(corner, dir, Math.max(0, reach - r));
@@ -299,16 +299,26 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
       // PICK (l.430 names one arm's direction and not the other's side): the other arm turns to the side of
       // the first that the ring's middle is on, where it runs its whole length; the other side is tried next.
       const inward = bearing(corner, ring);
-      const placements: Shape[][] = [];
+      const ways: [number, number][] = [];
       // "toward the gate or its nearest legal quarter-turn": the gate's direction, a quarter-turn to either
       // side of it, then straight away from it.
       for (const turn of [0, 1, -1, 2]) {
         const first = gate + turn * QUARTER;
         const toMiddle = sin(wrap(inward - first)) < 0 ? -1 : 1;
-        for (const s of [toMiddle, -toMiddle]) placements.push([arm(c, corner, first), arm(c, corner, first + s * QUARTER)]);
+        for (const s of [toMiddle, -toMiddle]) ways.push([first, first + s * QUARTER]);
       }
+      const placements = ways.map((pair) => pair.map((dir) => arm(c, corner, dir)));
+      const picked = firstLegal(c, strikeAt, placements);
       const of = c.ctx.ticks(strikeS);
-      for (const s of placements[firstLegal(c, strikeAt, placements)]!) lay(c, this, s, strikeAt, of);
+      placements[picked]!.forEach((s, i) => {
+        // "Tell: Two joined Bolt lines forming an elbow" (l.431): each arm's rectangle is its mark, a bolt
+        // line's (frame.ts, printLane).
+        // PICK (l.436, "it never becomes a gap": the arm is whole at the corner, so it is no lane drawn in at
+        // both ends, and no line says whose rectangle the corner's round end rides in): the least box along
+        // the arm that holds it whole (geometry.ts, boxRound), from half a width behind the corner, where
+        // the other arm's box lies too, to the arm's far end. To undo: `laneBox` from the corner.
+        printLane(c, lay(c, this, s, strikeAt, of), 'boltLine', boxRound(corner, ways[picked]![i]!, wide, [s]));
+      });
       return of;
     },
     strike(c, t, of) {
@@ -448,6 +458,19 @@ function crownOfRime(code: string, heading: string): LordCard {
  */
 export const F3_WAIT_SHIELDS: boolean = true;
 
+/**
+ * F3's wait and the knight's health. THE RULING (the manager's mail BUILD-57, Dec 4, 2026, 12:10 PM MT, in
+ * Brandon's place; the lead's mails of 12:17 and 12:24 PM MT): "IN F3'S WAIT THE KNIGHT'S HEALTH DOES NOT MEND
+ * BY TIME, from the end of F3's strike until the tick he stands inside. Nothing else of his changes." "One
+ * switch, on." The lords say it by the contract's word (R110, BossFight.regenHeld; frame.ts, holdMend) and the
+ * rider reads it in rider.regen. It follows the wait and not the shield: with F3_WAIT_SHIELDS off he still
+ * waits, and the health still does not mend. Off: the key is never written.
+ * PICK (the lead's mail of 12:30 PM MT, taken there): what else grows by time in the wait goes on, a spent
+ * shield charge of the Iron Bulwark, the Unbroken Charge's block clock and the armed snares; the ruling
+ * names health alone. To undo: the same key read in the weapons' block clocks.
+ */
+export const F3_WAIT_HOLDS_MEND: boolean = true;
+
 export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
   const rim = measure(h['F3']!, 'Tell', 'L', PLACE.FIRST);
@@ -486,6 +509,10 @@ export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord 
       // drops it at a Rise again and at the next tell; here it falls on the tick the rider stands inside.
       const waits = F3_WAIT_SHIELDS && past && ring.r > rim;
       if (waits !== own.shielded) shield(c, waits);
+      // The knight's health does not mend by time for as long as the wait stands (the ruling above
+      // F3_WAIT_HOLDS_MEND): written from the end of F3's strike while he is outside, taken away on the tick
+      // he stands inside. The frame takes it away at a gate, at the death and at a Rise again.
+      holdMend(c, F3_WAIT_HOLDS_MEND && past && ring.r > rim);
       if (c.own.phase < rimPhase || ring.r <= rim || c.own.step === 'dying') return;
       // F3 has not had its turn yet in the break before it, and has it now in its own tell and strike.
       if (c.own.phase === rimPhase && (c.own.step === 'break' || under)) return;

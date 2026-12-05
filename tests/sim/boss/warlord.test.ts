@@ -2,10 +2,16 @@
 // Rallying Roar, W3 Scimitar Reave, W4 Muster Line, and the loop that holds them. Every expected number is
 // read from the data (the settings `warlord.*`, the kit cards' named measures and words), never from the
 // role's own kit.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
-import type { AnyShape, Shape, Vec } from '../../../src/sim/contract/index';
+import type { HazardShape, Shape, Vec } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { NEAR, at, events, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
@@ -359,7 +365,7 @@ describe('card W4, Muster Line (the stronger form; l.519 to l.528)', () => {
     expect(own(f).hazards).toHaveLength(2);
     return own(f).hazards.map((id) => hazardById(f, id));
   }
-  const hurts = (hs: { shape: AnyShape }[], p: Vec) => hs.some((h) => inside(h.shape, p));
+  const hurts = (hs: { shape: HazardShape }[], p: Vec) => hs.some((h) => inside(h.shape, p));
   const gapL = () => kitCardNumber('W4', 'Tell', 'wide_L');
   const deepL = () => kitCardNumber('W4', 'Tell', 'deep_L');
 
@@ -639,6 +645,25 @@ describe('the Warlord\'s loop (l.481, l.483)', () => {
     tick(f);
     expect(own(f).phase).toBe('rest');
     expect(f.body.pos).toEqual(stood);
+  });
+
+  it.each<[string, (share: number) => number, number]>([
+    ['over 1', (share) => 1 + share, 0],
+    ['under 0', (share) => -share, 1],
+    ['no number (NaN)', () => Number.NaN, 1],
+  ])('warlord.banner_guard_share of %s (the lead\'s order of Dec 4, 2026, 2:02 PM MT): what is left of a hit on a guard at the banner is a share of it, never under nothing and never over the whole', (_name, of, left) => {
+    const f = fixture();
+    const real = f.ctx.data;
+    const share = of(n(f, 'warlord.banner_guard_share'));
+    (f.ctx as { data: typeof real }).data = { ...real, number: (asked) => (asked === 'warlord.banner_guard_share' ? share : real.number(asked)) };
+    until(f, () => own(f).guards.length > 1, 'the first guards');
+    const o = own(f);
+    expect(o.planted).toBe(true);
+    const near = f.state.enemies.find((e) => e.id === o.guards[0]!.id)!;
+    near.pos = { x: o.banner.x + n(f, 'warlord.banner_radius_L') / 2, y: o.banner.y };
+    tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(near.takenMult ?? 1).toBe(left);
   });
 
   it('guards inside warlord.banner_radius_L of the planted banner take the damage less warlord.banner_guard_share; a guard farther off, and every guard in the Warlord\'s opening, takes it whole (l.477, l.483; Enemy.takenMult)', () => {

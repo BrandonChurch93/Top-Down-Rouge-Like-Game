@@ -8,11 +8,17 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { BUILT, BUILT_AS, BUILT_LIST, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '../../../pipeline/art/ui_kit.mjs';
+import { BUILT, BUILT_AS, BUILT_LIST, NARROW, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '../../../pipeline/art/ui_kit.mjs';
+
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
 
 type KitRow = { kind?: string; caps?: [number, number]; well?: number[]; original?: string; sha256?: string; turned?: boolean; size?: [number, number]; proposal?: string; status?: string };
 type Part = { file: string; size: [number, number]; kind: string; caps?: [number, number]; turned?: boolean; well?: number[]; well_record?: number[]; well_mask?: string; from: string; asked_by?: string[]; built_into?: string[] };
-type Well = { file: string; sha256: string; size: [number, number]; of: string; of_sha256: string; record_well: number[]; well: number[]; turned?: boolean; dropped_px: number; closed_px: number };
+type Well = { file: string; sha256: string; size: [number, number]; of: string; of_sha256: string; record_well: number[]; well: number[]; turned?: boolean; dropped_px: number; closed_px: number; cut_px: number };
 
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const made = build(ROOT);
@@ -22,10 +28,15 @@ const byCode = register.by_code;
 const files = made.files as Map<string, Uint8Array>;
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
 const index = JSON.parse(readFileSync(join(ROOT, SRC, WELLS), 'utf8')) as { measure: { file: string; blob: string; lines: [number, number]; sha256: string; method: string; lift: number }; rows: Record<string, Well> };
+/** The mask of a track baked narrower (KIT 27), cut with it: the row of the narrowed pictures' index; none where the track is not narrowed. */
+const narrowRows = JSON.parse(readFileSync(join(ROOT, SRC, NARROW), 'utf8')).rows as Record<string, { masks?: Record<string, { file: string; sha256: string; of: string; of_sha256: string }> }>;
+const cutMask = (name: string) => narrowRows[(kit[name] as { original?: string }).original ?? '']?.masks?.[name];
 const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; sha256: string }[]; frames: Record<string, { sheet: number; w?: number; h?: number; from?: string[] }>; originals: Record<string, string> };
 
 /** The tracks: the rows of the record that have two ends, a run and a well, and a picture. Read from kit.json, not from the index. */
 const tracks = Object.entries(kit).filter(([, r]) => r.kind === 'plate' && Array.isArray(r.caps) && Array.isArray(r.well) && typeof r.original === 'string').map(([name]) => name).sort();
+/** The tracks a short outermost row is cut from (make.py's SHORT_ROW; KIT 21 the XP track's last row, KIT 22 the boss track's first): of no other is a row cut. */
+const CUT = ['bar.xp.track', 'bar.boss.track'];
 
 /** The mask of a track, decoded: where it is whole, and its bounds as px in from the left, the top, the right and the bottom of the file. */
 function maskOf(name: string) {
@@ -83,7 +94,19 @@ function holesOneDeep(m: { rows: boolean[][] }): [number, number, number][] {
   return out;
 }
 
-describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
+/**
+ * How far the outermost rows of a lying mask stand in from the row next toward the middle, at each end, in px:
+ * `first` of the topmost row of the well, `last` of the bottommost.
+ */
+function stepsOf(m: { rows: boolean[][] }): { first: { left: number; right: number }; last: { left: number; right: number }; top: number; bottom: number } {
+  let top = 0, bottom = m.rows.length - 1;
+  while (!m.rows[top]!.some(Boolean)) top++;
+  while (!m.rows[bottom]!.some(Boolean)) bottom--;
+  const step = (outer: boolean[], inner: boolean[]) => ({ left: outer.indexOf(true) - inner.indexOf(true), right: inner.lastIndexOf(true) - outer.lastIndexOf(true) });
+  return { first: step(m.rows[top]!, m.rows[top + 1]!), last: step(m.rows[bottom]!, m.rows[bottom - 1]!), top, bottom };
+}
+
+describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: READS_MS }, () => {
   it('makes a mask for every track of the record that has two ends, a run and a well, and for nothing else', () => {
     expect(tracks.length).toBeGreaterThan(0);
     expect(Object.keys(index.rows).sort()).toEqual(tracks);
@@ -100,8 +123,12 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
       expect(row.well_mask, name).toBe(`kit/${name}.well.png`);
       const bytes = files.get(row.well_mask!)!;
       expect(bytes, name).toBeDefined();
-      expect(sha(bytes), name).toBe(w.sha256);
-      expect(Buffer.from(bytes).equals(readFileSync(join(ROOT, SRC, w.file))), name).toBe(true);
+      // A track baked narrower (KIT 27) lays its mask cut by the same px: the file of the narrowed pictures' index,
+      // made of this one (tests/world/kit/ui_kit.side.test.ts holds the cut).
+      const cut = cutMask(name);
+      expect(sha(bytes), name).toBe(cut ? cut.sha256 : w.sha256);
+      expect(Buffer.from(bytes).equals(readFileSync(join(ROOT, SRC, cut ? cut.file : w.file))), name).toBe(true);
+      if (cut) { expect(cut.of, name).toBe(w.file); expect(cut.of_sha256, name).toBe(w.sha256); }
       // Read on the picture the row ships: the same file, by its sha256.
       expect(`${SRC}/${w.of}`, name).toBe(row.from);
       expect(w.of_sha256, name).toBe(kit[name]!.sha256);
@@ -137,12 +164,13 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
       expect(m.inset, name).toEqual(onFile(row.well!, row.turned === true));
       expect(row.well, name).toEqual(index.rows[name]!.well);
       expect(index.rows[name]!.record_well, name).toEqual(kit[name]!.well);
-      if (row.well_record === undefined) { expect(row.well, name).toEqual(kit[name]!.well); expect(index.rows[name]!.dropped_px, name).toBe(0); continue; }
+      if (row.well_record === undefined) { expect(row.well, name).toEqual(kit[name]!.well); expect(index.rows[name]!.dropped_px, name).toBe(0); expect(index.rows[name]!.cut_px, name).toBe(0); continue; }
       moved++;
       expect(row.well_record, name).toEqual(kit[name]!.well);
       expect(row.well, name).not.toEqual(row.well_record);
       for (let i = 0; i < 4; i++) expect(row.well![i]!, `${name} side ${i}`).toBeGreaterThanOrEqual(row.well_record[i]!);
-      expect(index.rows[name]!.dropped_px, name).toBeGreaterThan(0);
+      // The bounds move where px of the measure's well were left out: islands dropped, or a short outermost row cut (KIT 21, KIT 22).
+      expect(index.rows[name]!.dropped_px + index.rows[name]!.cut_px, name).toBeGreaterThan(0);
     }
     // The finding of the screens' painter (G3, Dec 3, 2026, 11:14 AM MT): the record's well of bar.xp.track
     // reaches left over the stud of its tip. That one is moved; where the floor begins at the middle row is
@@ -201,6 +229,50 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
     expect(index.rows['bar.groove.track']!.closed_px).toBeGreaterThan(0);
   });
 
+  // KIT 21 (the lead's yes of Dec 4, 2026, 4:46 AM MT, row O1019 of the list of what is owed: "the short last row
+  // cut from the mask by code, red first"; the finding of KIT 20's sheet: at a whole bar the fill's last row ended
+  // short of the row over it at both ends, a step in the fill's lower edge).
+  it('cuts the short last row of the XP track\'s well: the mask\'s last row steps in from the row before it, at each end, no farther than its first row steps in from the row after it', () => {
+    const xp = lyingOf('bar.xp.track');
+    const steps = stepsOf(xp);
+    expect(steps.last.left, 'the last row, at its left end').toBeLessThanOrEqual(steps.first.left);
+    expect(steps.last.right, 'the last row, at its right end').toBeLessThanOrEqual(steps.first.right);
+    // The index says how many px were cut, and of no other track is a row cut (what was not proposed stays as drawn).
+    expect(index.rows['bar.xp.track']!.cut_px).toBeGreaterThan(0);
+    for (const name of tracks) if (!CUT.includes(name)) expect(index.rows[name]!.cut_px, name).toBe(0);
+    // The row that is left is the measure's: the mask ends one row higher, and the row's `well` says so beside the record's.
+    expect(parts['bar.xp.track']!.well![3]!).toBeGreaterThan(parts['bar.xp.track']!.well_record![3]!);
+    // Red control: the last row made shorter at both ends by one px more than the first row's steps is found.
+    const row = xp.rows[steps.bottom]!;
+    const from = row.indexOf(true), to = row.lastIndexOf(true);
+    for (let x = from; x <= from + steps.first.left; x++) row[x] = false;
+    for (let x = to; x >= to - steps.first.right; x--) row[x] = false;
+    const worse = stepsOf(xp);
+    expect(worse.last.left).toBeGreaterThan(worse.first.left);
+    expect(worse.last.right).toBeGreaterThan(worse.first.right);
+  });
+
+  // KIT 22 (the lead's ruling of Dec 4, 2026, 5:33 AM MT: "the first row of 4 px in bar.boss.track's mask (row 15,
+  // x 66 to 69) is cut by the same SHORT_ROW rule, red first; bar.health.track stays as drawn (6 and 7 px is a
+  // row, not a stub)").
+  it('cuts the stub that is the first row of the boss track\'s well: the mask\'s first row steps in from the row after it, both ends together, no farther than its last row steps in from the row before it; the health track\'s first row stays as drawn', () => {
+    const boss = lyingOf('bar.boss.track');
+    const steps = stepsOf(boss);
+    expect(steps.first.left + steps.first.right, 'the first row, both ends together').toBeLessThanOrEqual(steps.last.left + steps.last.right);
+    expect(index.rows['bar.boss.track']!.cut_px).toBeGreaterThan(0);
+    // The row that is left is the measure's: the mask begins one row lower, and the row's `well` says so beside the record's.
+    expect(parts['bar.boss.track']!.well![1]!).toBeGreaterThan(parts['bar.boss.track']!.well_record![1]!);
+    // The health track is not named: nothing of it is cut, and its mask begins on the row the record's measure begins on.
+    expect(index.rows['bar.health.track']!.cut_px).toBe(0);
+    expect(index.rows['bar.health.track']!.well[1]).toBe(index.rows['bar.health.track']!.record_well[1]);
+    // Red control: a first row left as a stub at one end (its px but the first few taken out) is found.
+    const row = boss.rows[steps.top]!;
+    const from = row.indexOf(true), to = row.lastIndexOf(true);
+    for (let x = from + steps.last.left + steps.last.right + 1; x <= to; x++) row[x] = false;
+    const worse = stepsOf(boss);
+    expect(worse.first.left + worse.first.right).toBeGreaterThan(worse.last.left + worse.last.right);
+  });
+
   it('keeps a thing of the track that stands in its well out of the mask: a hole deeper than a row is not closed (the stud in bar.health.track\'s well)', () => {
     const m = lyingOf('bar.health.track');
     // The rows that are open in more than one run, and the px between their runs.
@@ -237,7 +309,7 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
       const frame = pack.frames[`${name}.well/whole`]!;
       expect(frame, name).toBeDefined();
       expect(pack.sheets[frame.sheet]!.file, name).toBe(WELL_FILE(name));
-      expect(pack.sheets[frame.sheet]!.sha256, name).toBe(index.rows[name]!.sha256);
+      expect(pack.sheets[frame.sheet]!.sha256, name).toBe(cutMask(name)?.sha256 ?? index.rows[name]!.sha256);
       expect([frame.w, frame.h], name).toEqual(parts[name]!.size);
       expect(frame.from, name).toEqual([parts[name]!.from]);
       expect(pack.originals[parts[name]!.from], name).toBe(kit[name]!.sha256);
@@ -258,7 +330,7 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
   });
 });
 
-describe('the knob, taken for the painter (KIT 6 rev 4)', () => {
+describe('the knob, taken for the painter (KIT 6 rev 4)', { timeout: READS_MS }, () => {
   it('lays every name the plan\'s part list builds a thing from, with the things read from the list', () => {
     expect(BUILT).toContain('knob.round');
     const list = JSON.parse(readFileSync(join(ROOT, BUILT_LIST), 'utf8')).built_from_parts as { built_from: string; thing: string }[];
@@ -280,7 +352,8 @@ describe('the knob, taken for the painter (KIT 6 rev 4)', () => {
       expect(row.asked_by, name).toEqual(asks.get(name)!.screens);
       expect(register.lacking.filter((l) => l.name === name), name).toEqual([]);
       // A byte copy of the kit's own file; a piece made from it (the mirrored arrow, `take`) is held by its own test.
-      if ((row as { take?: string }).take === undefined) expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
+      // (Nor a picture baked narrower, KIT 27: tests/world/kit/ui_kit.side.test.ts holds it to its original.)
+      if ((row as { take?: string }).take === undefined && (row as { narrowed?: unknown }).narrowed === undefined) expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
       expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
     }
     // No other row says it is built into a thing.
@@ -288,7 +361,7 @@ describe('the knob, taken for the painter (KIT 6 rev 4)', () => {
   });
 });
 
-describe('a row by code the record calls a proposal (the lead\'s pick of Dec 3, 2026, 11:14 AM MT)', () => {
+describe('a row by code the record calls a proposal (the lead\'s pick of Dec 3, 2026, 11:14 AM MT)', { timeout: READS_MS }, () => {
   it('carries the record\'s own words and the record\'s own word of how far it is judged; the gold fill is one', () => {
     const gold = byCode['bar.fill.gold']!;
     expect(gold, 'bar.fill.gold').toBeDefined();

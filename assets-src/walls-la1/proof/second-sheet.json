@@ -1,0 +1,585 @@
+{
+  "tree": "06f7e792c59e6430e16b42df123b84df61a2512d",
+  "tree_before": "06f7e792c59e6430e16b42df123b84df61a2512d",
+  "made": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "la1": {
+    "stone": {
+      "hue": 28.0,
+      "sat": 0.331,
+      "share": 0.413,
+      "light": 0.631
+    },
+    "moss": {
+      "hue": 54.34,
+      "sat": 0.712,
+      "share": 0.278
+    }
+  },
+  "windows": {
+    "wide": {
+      "size": [
+        1920,
+        1080
+      ],
+      "before_sha256": "d3e86e24d5a0de6a341914dfdfa4bde3e71795aa149bfca6168045b805c3d90f",
+      "after_sha256": "aafb7ae8edcd1189e6877a2d419592d7dc98048d973bcda178e9e2eea8e72450",
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 335,
+      "rider": {
+        "x": -14.599214594157564,
+        "y": -15.432858356856674
+      },
+      "drawn_at_alpha": 1,
+      "walls_handed_to_the_painter": 2,
+      "walls_that_carried_the_legal_ground": 2,
+      "equal_pixel_for_pixel": false,
+      "pixels_that_differ_share": 0.347,
+      "face_row_px": 328,
+      "face_col_px": 117,
+      "face_row_before_px": 327,
+      "face_col_before_px": 117,
+      "stand_in_face_row_px": 328,
+      "stand_in_face_col_px": 118,
+      "face_row_summed_px": 327.5,
+      "face_col_summed_px": 120,
+      "stand_in_pixel_by_pixel": {
+        "first_floor_column_and_how_often": {
+          "118": 9,
+          "119": 7
+        },
+        "first_floor_row_and_how_often": {
+          "328": 26,
+          "329": 16
+        }
+      },
+      "wall_depth_before_L": 1.113,
+      "measure": {
+        "px_per_L": 80,
+        "face_row_px": 328,
+        "face_row_laid_px": 327.5,
+        "face_col_px": 117,
+        "face_col_laid_px": 120,
+        "merlon_top_row_px": 238,
+        "wall_depth_L": 1.125,
+        "left_wall_from_col_px": 34,
+        "left_wall_wide_L": 1.038,
+        "tower_top_row_px": 194,
+        "tower_tall_L": 1.675,
+        "strip_lower_row_px": 207.5,
+        "top_row_lower_px": 137,
+        "clear_band_L": 1.506,
+        "tower_over_strip_lower_side_L": 0.169,
+        "wall_share_of_clear_band": 0.747,
+        "rule6_depth_L": 5.59375,
+        "rule6_shown_L": 4.09375
+      },
+      "colours": {
+        "before": {
+          "stone": {
+            "hue": 31.875,
+            "sat": 0.433,
+            "share": 0.602,
+            "light": 0.596
+          },
+          "moss": {
+            "hue": 44.444,
+            "sat": 0.79,
+            "share": 0.207
+          }
+        },
+        "after": {
+          "stone": {
+            "hue": 30.0,
+            "sat": 0.355,
+            "share": 0.671,
+            "light": 0.576
+          },
+          "moss": {
+            "hue": 55.0,
+            "sat": 0.753,
+            "share": 0.156
+          }
+        }
+      },
+      "merlons": {
+        "rows_read_px": [
+          238,
+          247
+        ],
+        "before": {
+          "begin_px": [
+            248,
+            344,
+            441,
+            536,
+            632,
+            729,
+            825,
+            919,
+            1015,
+            1111,
+            1208,
+            1305,
+            1402,
+            1496,
+            1593,
+            1690,
+            1786,
+            1880
+          ],
+          "steps_L": [
+            1.2,
+            1.212,
+            1.188,
+            1.2,
+            1.212,
+            1.2,
+            1.175,
+            1.2,
+            1.2,
+            1.212,
+            1.212,
+            1.212,
+            1.175,
+            1.212,
+            1.212,
+            1.2,
+            1.175
+          ]
+        },
+        "after": {
+          "begin_px": [
+            248,
+            344,
+            431,
+            535,
+            729,
+            825,
+            919,
+            1015,
+            1111,
+            1209,
+            1400,
+            1495,
+            1592,
+            1689,
+            1785
+          ],
+          "steps_L": [
+            1.2,
+            1.087,
+            1.3,
+            2.425,
+            1.2,
+            1.175,
+            1.2,
+            1.2,
+            1.225,
+            2.388,
+            1.188,
+            1.212,
+            1.212,
+            1.2
+          ]
+        }
+      },
+      "tower_walk": {
+        "box_px": [
+          34,
+          304,
+          117,
+          328
+        ],
+        "tall_L": 0.3,
+        "pixels_that_differ_share": 1.0
+      },
+      "ground_past": {
+        "near_box_px": [
+          237,
+          190,
+          1912,
+          234
+        ],
+        "far_box_px": [
+          237,
+          88,
+          1912,
+          168
+        ],
+        "field_box_px": [
+          237,
+          408,
+          1912,
+          568
+        ],
+        "before": {
+          "near": 84.35,
+          "far": 83.9,
+          "field": 123.61
+        },
+        "after": {
+          "near": 66.05,
+          "far": 49.24,
+          "field": 123.61
+        }
+      }
+    },
+    "phoneUpright": {
+      "size": [
+        1179,
+        2556
+      ],
+      "before_sha256": "cd4b2753071a8ba3ca605b8504182fe240c0a634a92edd2295e0a0f09ea20e82",
+      "after_sha256": "7b39c8d61c68d8b735c6e13cc22e5a666161e0aec817a1880a149ac0d1955f97",
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 335,
+      "rider": {
+        "x": -14.578644212980576,
+        "y": -15.415698544094814
+      },
+      "drawn_at_alpha": 1,
+      "walls_handed_to_the_painter": 2,
+      "walls_that_carried_the_legal_ground": 2,
+      "equal_pixel_for_pixel": false,
+      "pixels_that_differ_share": 0.3697,
+      "face_row_px": 719,
+      "face_col_px": 145,
+      "face_row_before_px": 719,
+      "face_col_before_px": 145,
+      "stand_in_face_row_px": 719,
+      "stand_in_face_col_px": 145,
+      "face_row_summed_px": 719.16,
+      "face_col_summed_px": 144.66,
+      "stand_in_pixel_by_pixel": {
+        "first_floor_column_and_how_often": {
+          "145": 36
+        },
+        "first_floor_row_and_how_often": {
+          "719": 19
+        }
+      },
+      "wall_depth_before_L": 1.12,
+      "measure": {
+        "px_per_L": 96.44169222903548,
+        "face_row_px": 719,
+        "face_row_laid_px": 719.1625383435533,
+        "face_col_px": 145,
+        "face_col_laid_px": 144.66253834355322,
+        "merlon_top_row_px": 611,
+        "wall_depth_L": 1.12,
+        "left_wall_from_col_px": 43,
+        "left_wall_wide_L": 1.058,
+        "tower_top_row_px": 558,
+        "tower_tall_L": 1.669,
+        "strip_lower_row_px": 574.5,
+        "top_row_lower_px": 378,
+        "clear_band_L": 1.498,
+        "tower_over_strip_lower_side_L": 0.171,
+        "wall_share_of_clear_band": 0.747,
+        "rule6_depth_L": 8.956967227779902,
+        "rule6_shown_L": 7.456967227779902
+      },
+      "colours": {
+        "before": {
+          "stone": {
+            "hue": 31.837,
+            "sat": 0.432,
+            "share": 0.588,
+            "light": 0.6
+          },
+          "moss": {
+            "hue": 44.737,
+            "sat": 0.801,
+            "share": 0.216
+          }
+        },
+        "after": {
+          "stone": {
+            "hue": 30.0,
+            "sat": 0.354,
+            "share": 0.663,
+            "light": 0.58
+          },
+          "moss": {
+            "hue": 55.385,
+            "sat": 0.765,
+            "share": 0.168
+          }
+        }
+      },
+      "merlons": {
+        "rows_read_px": [
+          611,
+          623
+        ],
+        "before": {
+          "begin_px": [
+            300,
+            416,
+            531,
+            648,
+            763,
+            880,
+            995,
+            1110
+          ],
+          "steps_L": [
+            1.203,
+            1.192,
+            1.213,
+            1.192,
+            1.213,
+            1.192,
+            1.192
+          ]
+        },
+        "after": {
+          "begin_px": [
+            300,
+            416,
+            521,
+            648,
+            880,
+            996,
+            1110
+          ],
+          "steps_L": [
+            1.203,
+            1.089,
+            1.317,
+            2.406,
+            1.203,
+            1.182
+          ]
+        }
+      },
+      "tower_walk": {
+        "box_px": [
+          43,
+          691,
+          145,
+          719
+        ],
+        "tall_L": 0.29,
+        "pixels_that_differ_share": 1.0
+      },
+      "ground_past": {
+        "near_box_px": [
+          289,
+          554,
+          1171,
+          607
+        ],
+        "far_box_px": [
+          289,
+          429,
+          1171,
+          526
+        ],
+        "field_box_px": [
+          289,
+          815,
+          1171,
+          1008
+        ],
+        "before": {
+          "near": 84.03,
+          "far": 83.1,
+          "field": 119.82
+        },
+        "after": {
+          "near": 66.23,
+          "far": 48.86,
+          "field": 119.82
+        }
+      }
+    }
+  },
+  "joins": {
+    "run_top": [
+      {
+        "join_after_piece": 0,
+        "from_px": 1184,
+        "to_px": 1218,
+        "rows_read": 90,
+        "step": 1.017,
+        "rank": 1703,
+        "of": 3545
+      },
+      {
+        "join_after_piece": 1,
+        "from_px": 2367,
+        "to_px": 2380,
+        "rows_read": 89,
+        "step": 1.05,
+        "rank": 1571,
+        "of": 3545
+      },
+      {
+        "join_after_piece": 2,
+        "from_px": 2,
+        "to_px": 11,
+        "rows_read": 91,
+        "step": 0.86,
+        "rank": 2433,
+        "of": 3545
+      }
+    ],
+    "run_top_greatest_step_of_the_run": 2.883,
+    "run_left": [
+      {
+        "join_after_piece": 0,
+        "from_px": 1207,
+        "to_px": 1236,
+        "rows_read": 97,
+        "step": 0.867,
+        "rank": 2263,
+        "of": 3545
+      },
+      {
+        "join_after_piece": 1,
+        "from_px": 2437,
+        "to_px": 2452,
+        "rows_read": 90,
+        "step": 0.959,
+        "rank": 1933,
+        "of": 3545
+      },
+      {
+        "join_after_piece": 2,
+        "from_px": 13,
+        "to_px": 45,
+        "rows_read": 100,
+        "step": 0.582,
+        "rank": 3341,
+        "of": 3545
+      }
+    ],
+    "run_left_greatest_step_of_the_run": 5.86
+  },
+  "pieces": {
+    "run_top": {
+      "px": [
+        3547,
+        112
+      ],
+      "toward_la1": {
+        "stone": {
+          "hue_was": 31.43,
+          "sat_was": 0.417,
+          "hue_turned": -3.43,
+          "sat_scaled": 0.792,
+          "hue_is": 28.64,
+          "sat_is": 0.338
+        },
+        "moss": {
+          "hue_was": 44.8,
+          "sat_was": 0.806,
+          "hue_turned": 9.54,
+          "sat_scaled": 0.883,
+          "hue_is": 54.81,
+          "sat_is": 0.747
+        }
+      }
+    },
+    "run_left": {
+      "px": [
+        104,
+        3547
+      ],
+      "toward_la1": {
+        "stone": {
+          "hue_was": 30.0,
+          "sat_was": 0.382,
+          "hue_turned": -2.0,
+          "sat_scaled": 0.867,
+          "hue_is": 28.8,
+          "sat_is": 0.345
+        },
+        "moss": {
+          "hue_was": 43.5,
+          "sat_was": 0.76,
+          "hue_turned": 10.84,
+          "sat_scaled": 0.936,
+          "hue_is": 54.34,
+          "sat_is": 0.733
+        }
+      }
+    },
+    "corner_ul": {
+      "px": [
+        123,
+        165
+      ],
+      "toward_la1": {
+        "stone": {
+          "hue_was": 31.34,
+          "sat_was": 0.435,
+          "hue_turned": -3.34,
+          "sat_scaled": 0.76,
+          "hue_is": 28.62,
+          "sat_is": 0.337
+        },
+        "moss": {
+          "hue_was": 44.57,
+          "sat_was": 0.831,
+          "hue_turned": 9.77,
+          "sat_scaled": 0.857,
+          "hue_is": 54.94,
+          "sat_is": 0.744
+        }
+      }
+    },
+    "corner_ur": {
+      "px": [
+        123,
+        164
+      ],
+      "toward_la1": {
+        "stone": {
+          "hue_was": 30.94,
+          "sat_was": 0.425,
+          "hue_turned": -2.94,
+          "sat_scaled": 0.778,
+          "hue_is": 28.5,
+          "sat_is": 0.338
+        },
+        "moss": {
+          "hue_was": 45.18,
+          "sat_was": 0.845,
+          "hue_turned": 9.16,
+          "sat_scaled": 0.842,
+          "hue_is": 54.97,
+          "sat_is": 0.745
+        }
+      }
+    }
+  },
+  "dropped": {
+    "merlons": 30,
+    "taken": [
+      5,
+      12,
+      18,
+      20,
+      29
+    ],
+    "low_course_rows": [
+      32,
+      65
+    ]
+  },
+  "sheet": {
+    "file": "Dusk Knight - map wall second sheet - 3000x3179.jpg",
+    "bytes": 2846084,
+    "quality": 92,
+    "size": [
+      3000,
+      3179
+    ]
+  }
+}

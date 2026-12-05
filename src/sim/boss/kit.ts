@@ -67,6 +67,10 @@ export interface Kit {
   reviveRestS: number;
   /** Walk, in L a second, and the leading edge of a travelling body. */
   walkLs: number;
+  /** The gaits a giant can go at, each in L a second: `speed_slow`, `speed_walk`, `speed_run` of the riding speed. */
+  gaitLs: Record<Gait, number>;
+  /** Each giant's gait: the speed class of its regular (giantGait). */
+  giantGait: Record<GiantOf, Gait>;
   /** A ground body's feelers (BALANCE-feel.md l.331): how far ahead they run, in L, and how many they are. */
   feelerAheadL: number;
   feelerRays: number;
@@ -107,6 +111,11 @@ export interface Kit {
      * from the half behind the giant only.
      */
     bulwark: AttackTimes & { withinL: number; innerL: number; outerL: number; bandL: number; gap: number };
+    /**
+     * The Giant Heavy's guard, the Heavy Shieldbearer's made large (ENEMIES-behaviours.md l.163; ENEMIES-bosses.md
+     * l.612, LR74): half the arc of its front in radians, and the share of a direct frontal hit it lets through.
+     */
+    guard: { half: number; mult: number };
   };
   breaker: {
     entryS: number;
@@ -316,6 +325,17 @@ export function kitOf(data: SimData, land: number): Kit {
     firstLoopExtraTellS: n('boss_first_loop_extra_tell_s'),
     reviveRestS: n('revive_boss_rest_s'),
     walkLs: n('speed_walk') * n('knight_ride_speed_L_s'),
+    gaitLs: {
+      slow: n('speed_slow') * n('knight_ride_speed_L_s'),
+      walk: n('speed_walk') * n('knight_ride_speed_L_s'),
+      run: n('speed_run') * n('knight_ride_speed_L_s'),
+    },
+    giantGait: {
+      Swarmer: giantGait(data, 'Swarmer'),
+      'Pack Flanker': giantGait(data, 'Pack Flanker'),
+      Charger: giantGait(data, 'Charger'),
+      Heavy: giantGait(data, 'Heavy'),
+    },
     feelerAheadL: proseNumber('ground_enemy_feeler_ahead_L'),
     feelerRays: proseNumber('ground_enemy_feeler_rays'),
     leadingEdgeL: n('boss_leading_edge_L'),
@@ -352,6 +372,11 @@ export function kitOf(data: SimData, land: number): Kit {
       wallbreaker: giantWallBreaker(ram),
       shove: giantShove(),
       bulwark: giantBulwark(),
+      // PICK (ENEMIES-behaviours.md l.163 gives the regular an arc of 100 degrees and its tougher tier one of
+      // 120; ENEMIES-bosses.md l.612, LR74, makes the giant of the regular and names no tier of it;
+      // game-plan/boss-cards/LA4-scorched-wastes.md l.246 writes 100 degrees on the Golem's own card): every
+      // giant made of the Heavy carries the plain arc, on every level. To undo: read the tier's name here.
+      guard: { half: rad(proseNumber('heavy_shieldbearer_GuardArc_deg')) / 2, mult: proseNumber('GuardMultiplier') },
     },
     breaker: {
       entryS: proseNumber('boss_entry_s'),
@@ -465,6 +490,39 @@ export function bodyIdOf(data: SimData, land: number, name: string): DataId {
  */
 export const GIANTS = ['Swarmer', 'Pack Flanker', 'Charger', 'Heavy'] as const;
 export type GiantOf = (typeof GIANTS)[number];
+
+/** A gait a giant goes at: the plan's Slow, Walk and Run (`speed_slow`, `speed_walk`, `speed_run`). */
+export type Gait = 'slow' | 'walk' | 'run';
+const GIANT_GAIT_WORDS: readonly Gait[] = ['slow', 'walk', 'run'];
+
+/**
+ * The regular each giant is made of, by its behaviour's whole name as BALANCE.md's table of the behaviours
+ * and the rosters write it (ENEMIES-bosses.md l.604: "its Swarmer, its Pack Flanker, and its Telegraphed
+ * Charger if it has one, otherwise its Heavy Shieldbearer"). Names of the plan, no number.
+ */
+const GIANT_REGULAR: Record<GiantOf, string> = {
+  Swarmer: 'Swarmer', 'Pack Flanker': 'Pack Flanker', Charger: 'Telegraphed Charger', Heavy: 'Heavy Shieldbearer',
+};
+
+/**
+ * The gait of a giant: the speed class of its regular (the manager's BUILD-53, item 1, Dec 4, 2026, 8:25 AM
+ * MT: "EVERY GIANT GOES AT THE SPEED CLASS OF ITS REGULAR (LR74; game-plan/ENEMIES-bosses.md l.612;
+ * game-plan/BALANCE.md l.186 to l.189: Swarmer Walk 2.4, Pack Flanker Run 3.2, Heavy Shieldbearer Slow 1.8,
+ * Charger Walk 2.4)"; it stands over the lead's rulings of 5:42 and 7:17 AM MT of that day, which read the
+ * gait from the card's own line of body and gait). Read from the data's copy of that table, its columns
+ * Behaviour and Speed: the first word of the regular's Speed ("Walk 2.4; Ram travel per its card ..., not a
+ * gait" is Walk). Nothing is typed here, and a class this file holds no gait for throws.
+ */
+export function giantGait(data: SimData, giant: GiantOf): Gait {
+  const table = data.tables.firstRun['enemies']?.tables.find((t) => t.header.includes('Behaviour') && t.header.includes('Speed'));
+  if (!table) throw new Error('The data holds no table of the behaviours with a Speed (BALANCE.md l.184)');
+  const regular = GIANT_REGULAR[giant];
+  const speed = table.rows.find((r) => r['Behaviour']?.raw === regular)?.['Speed']?.raw;
+  const word = speed?.match(/^[A-Za-z]+/)?.[0].toLowerCase();
+  const gait = GIANT_GAIT_WORDS.find((g) => g === word);
+  if (gait === undefined) throw new Error(`The table of the behaviours gives the ${regular} no gait a giant goes at: "${speed ?? ''}"`);
+  return gait;
+}
 
 /** Which giant a row of a level names: the first of its roles that is built; null where none is. */
 export function giantOf(row: { giantOf?: string[] }): GiantOf | null {

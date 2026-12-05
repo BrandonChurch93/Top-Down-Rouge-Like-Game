@@ -1,4 +1,51 @@
 {
   "note": "Frames held back from the packs by `npm run art` (pipeline/art/pack.mjs, heldOf). The part's own files stay as its painter left them; the scene lays its stand-in for a look that would show a held frame. A row leaves this file when its painter's new frames are handed in. Empty today: the gems of props-la1 stood here from WORLD 3's first packing (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, ruling 2) until the floors' 0a2fa363 brought them retaken to PA3.",
-  "held": []
+  "held": [],
+  "passed_note": "Parts passed by whole by `npm run art` (pipeline/art/pack.mjs, passedOf): the folder keeps its part.json as its painter wrote it and no pack takes a frame of it. A row leaves this file on the lead's word.",
+  "passed": [
+    {
+      "part": "body-la1-battering-rammer",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: the regular Rammer is NOT packed until the column Heavy and the giants' line land"
+    },
+    {
+      "part": "body-la1-houndmaster",
+      "why": "the lead's ruling of Dec 4, 2026, 1:14 PM MT: the Houndmaster waits one round; with him packed the iPad's played peak is 296.3 MB, over the 290 MB nothing packed may lift it past; he is packed in the round in which the menus' pictures are let go at a land's load, with the measure before and after"
+    },
+    {
+      "part": "body-la2-giant-barkskin-treant",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la2-giant-briar-thrall",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la2-giant-dire-wolf",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la3-giant-bog-drowned",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la3-giant-marsh-leech",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la3-giant-mire-troll",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la4-giant-jackal-raider",
+      "why": "land 4 is not packed: no la4 pack stands on the game's list until the lead names land 4 for a pack (as la2 and la3, the lead's mail of Dec 4, 2026, 12:57 PM MT; the giants' painter's pick of 4:45 PM MT)"
+    },
+    {
+      "part": "body-la4-giant-sand-skitterer",
+      "why": "land 4 is not packed: no la4 pack stands on the game's list until the lead names land 4 for a pack (as la2 and la3, the lead's mail of Dec 4, 2026, 12:57 PM MT; the giants' painter's pick of 4:45 PM MT)"
+    },
+    {
+      "part": "body-la4-giant-sandstone-golem",
+      "why": "land 4 is not packed: no la4 pack stands on the game's list until the lead names land 4 for a pack (as la2 and la3, the lead's mail of Dec 4, 2026, 12:57 PM MT; the giants' painter's pick of 4:45 PM MT)"
+    }
+  ]
 }

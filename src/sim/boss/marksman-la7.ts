@@ -54,12 +54,12 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
+// The card's four numbers with no name of the plan's are the data's since DV31 (main): `courtier.arch_mouth_L`
+// ("within 0.5 L of its centre"), `courtier.arch_pass_s` ("0.25 s later"), `courtier.arch_exit_behind_L`
+// ("1.0 L behind her") and `courtier.arch_wilt_s` ("wilts shut ... (0.25 s"). They are read as every other
+// number is: a data set that names one of them not is refused by the data's own word, and no stand-in is typed.
+//
 // WAITS:
-// - The data (DV31, the data's agent: origin/agent/data-views, for t38): the card writes four numbers with
-//   no name, asked for as `courtier.arch_mouth_L` ("within 0.5 L of its centre"), `courtier.arch_pass_s`
-//   ("0.25 s later"), `courtier.arch_exit_behind_L` ("1.0 L behind her") and `courtier.arch_wilt_s` ("wilts
-//   shut ... (0.25 s"). They are read `namedOrNull`: while the data holds one of them not, THE WHOLE CARD IS
-//   OFF and the kit's plain leap is played (no stand-in is typed).
 // - The rider's door (O885): read guarded. Where the rider has no `carry` the knight who rides into the
 //   mouth is moved by nobody and the near arch wilts shut in front of him (modules.ts, carryFree's own
 //   words: "an asker that gets `undefined` moves nobody (the card's arch wilts)").
@@ -73,7 +73,7 @@ import { sayBeat, sayMoment } from './beats';
 import { inShape } from './lords/geometry';
 import { marksmanKit, marksmanOwn } from './marksman';
 import type { Leap, MarksmanSeams } from './marksman';
-import { laySignOwn, namedOrNull, signOwn } from './role';
+import { laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -183,7 +183,7 @@ export function archesOf(state: State, ctx: Ctx, fight: BossFight, body: Enemy):
   const near = { x: own.x0, y: own.y0 };
   const far = { x: own.x1, y: own.y1 };
   const n = numbersOf(ctx);
-  const exit = own.arch === 'wilts' || n === null ? null
+  const exit = own.arch === 'wilts' ? null
     : own.arch === 'passes' ? { x: own.tx, y: own.ty }
       : placeOf(state, ctx, body, n, own, own.arch === 'stands' ? body.pos : far);
   const what = own.arch === 'grows' && marksmanOwn(fight).phase === 'strike' ? 'travels' : own.arch;
@@ -234,17 +234,15 @@ function placeOf(state: State, ctx: Ctx, body: Enemy, n: Numbers, own: FollowOwn
   return null;
 }
 
-/** The card's numbers; null while the data names one of the four not. */
-function numbersOf(ctx: Ctx): Numbers | null {
-  const mouthL = namedOrNull(ctx.data, MOUTH);
-  const passS = namedOrNull(ctx.data, PASS);
-  const behindL = namedOrNull(ctx.data, BEHIND);
-  const wiltS = namedOrNull(ctx.data, WILT_S);
-  if (mouthL === null || passS === null || behindL === null || wiltS === null) return null;
+/** The card's numbers, each by its name in the data. */
+function numbersOf(ctx: Ctx): Numbers {
   return {
     openS: ctx.data.number('courtier.arch_open_s'),
     graceS: ctx.data.number('courtier.arch_arrival_grace_s'),
-    mouthL, passS, behindL, wiltS,
+    mouthL: ctx.data.number(MOUTH),
+    passS: ctx.data.number(PASS),
+    behindL: ctx.data.number(BEHIND),
+    wiltS: ctx.data.number(WILT_S),
   };
 }
 
@@ -324,7 +322,6 @@ function wilt(state: State, ctx: Ctx, body: Enemy, own: FollowOwn, n: Numbers): 
 function forming(state: State, ctx: Ctx, fight: BossFight, body: Enemy, leap: Leap): Unseen | null {
   const own = followOwn(fight);
   const n = numbersOf(ctx);
-  if (n === null) return null;
   own.arch = '';
   const length = hypot(leap.to.x - leap.from.x, leap.to.y - leap.from.y);
   if (length <= 0) {
@@ -397,10 +394,6 @@ function watch(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
   }
   if (own.arch === '') return;
   const n = numbersOf(ctx);
-  if (n === null) {
-    own.arch = '';
-    return;
-  }
   if (own.arch === 'grows') {
     const falls = hers.attack === 'fallback' && (hers.phase === 'tell' || hers.phase === 'strike');
     // A Fall Back broken off (a Rise again, marksman.ts `rest`): nobody comes out of the far arch.

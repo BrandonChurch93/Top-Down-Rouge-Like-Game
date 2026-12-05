@@ -21,6 +21,7 @@ import { SOLIDS, SOLIDS_PACK, leftOf, registerSolids, turnBetween, unregisterSol
 import solids from '../../../src/world/floors/solids.json';
 import things from '../../../src/world/floors/things.json';
 import { drop, hold } from '../../../src/world/sheets/pack';
+import { READ_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const SRC = join(ROOT, 'assets-src', 'floor-la1');
@@ -56,7 +57,7 @@ const MADE = [...solids.solids, ...solids.waiting];
 const WAITING: readonly { frame: string; class: string }[] = solids.waiting;
 
 describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
-  it('give every class of the rules a picture, in the land\'s pack, and no other class', () => {
+  it('give every class of the rules a picture, in the land\'s pack, and no other class', { timeout: READ_MS }, () => {
     expect(SOLIDS_PACK).toBe(PACK);
     // every class of the rules is painted or owed, and the two together are the rules' classes and no more
     for (const c of CLASSES) expect(PAINTED.includes(c) || OWED.includes(c), c).toBe(true);
@@ -72,7 +73,7 @@ describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
     expect(SOLIDS.filter((s) => s.class === 'long').length).toBeGreaterThan(2);
   });
 
-  it('trace every frame to the tool\'s own file, untouched, and hold it at the floor\'s own pixels a L', () => {
+  it('trace every frame to the tool\'s own file, untouched, and hold it at the floor\'s own pixels a L', { timeout: READ_MS }, () => {
     expect(solids.pxPerL).toBe(meta.pxPerL);
     for (const s of MADE) {
       const name = s.frame.split('/')[1]!;
@@ -90,7 +91,7 @@ describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
     }
   });
 
-  it('paint each body to the size of the rules, read by name, with the ground pivot inside the paint', () => {
+  it('paint each body to the size of the rules, read by name, with the ground pivot inside the paint', { timeout: READ_MS }, () => {
     for (const s of MADE) {
       expect(s.bodyL, s.frame).toBeCloseTo(BODY_L[s.class]!, 9);
       const f = part.frames.find((x) => x.name === s.frame.split('/')[1])!;
@@ -126,7 +127,7 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
   const walls = SOLIDS.filter((s) => s.class === 'long');
   const ways = walls.flatMap((row) => [{ row, mirror: false, angle: row.angleDeg! * DEG }, { row, mirror: true, angle: HALF_TURN - row.angleDeg! * DEG }]);
 
-  it('is found by the scene for every painted class once registered, and not before; an owed class has no painter before or after', () => {
+  it('is found by the scene for every painted class once registered, and not before; an owed class has no painter before or after', { timeout: READ_MS }, () => {
     for (const c of SOLID_CLASSES) expect(lookFor('solid', c, '')).toBeNull();
     for (const c of OWED) expect(lookFor('solid', c, ''), c).toBeNull();
     registerSolids();
@@ -139,7 +140,7 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
     for (const c of OWED) expect(lookFor('solid', c, ''), c).toBeNull();
   });
 
-  it('lays the plan\'s shadow, then one picture at the pack\'s size with its pivot on the solid\'s place; the same solid, the same picture', () => {
+  it('lays the plan\'s shadow, then one picture at the pack\'s size with its pivot on the solid\'s place; the same solid, the same picture', { timeout: SUMS_MS }, () => {
     hold(json as never); registerSolids();
     try {
       for (const c of ['small', 'medium']) {
@@ -169,7 +170,7 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
     } finally { unregisterSolids(); drop(json as never); }
   });
 
-  it('lays a wall the way its spine runs, whatever the way: the painted way and the turn left give the spine\'s own angle', () => {
+  it('lays a wall the way its spine runs, whatever the way: the painted way and the turn left give the spine\'s own angle', { timeout: SUMS_MS }, () => {
     hold(json as never); registerSolids();
     try {
       let most = 0;
@@ -195,7 +196,7 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
     } finally { unregisterSolids(); drop(json as never); }
   });
 
-  it('a solid that a lord\'s lock cleared sinks to its foot and fades by the share the scene hands, and is then not drawn (addendum 009)', () => {
+  it('a solid that a lord\'s lock cleared sinks to its foot and fades by the share the scene hands, and is then not drawn (addendum 009)', { timeout: SUMS_MS }, () => {
     hold(json as never); registerSolids();
     try {
       // the painted classes: an owed class has no painter of this part to leave by

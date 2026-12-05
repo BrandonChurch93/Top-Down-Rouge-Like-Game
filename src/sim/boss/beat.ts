@@ -15,8 +15,8 @@
 //
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, State, Tick, Vec } from '../contract/index';
-import { dist, flownPart, footingOf, freeSpot, holdInRing, leadingBand, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
+import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, EnemyHit, State, Tick, Vec } from '../contract/index';
+import { dist, flownPart, footingOf, freeSpot, holdInRing, isTick, leadingBand, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
@@ -193,8 +193,10 @@ export interface Ground {
    * laneTold), the signature's to give as every mark is; it is told and checked so, and in its life it hurts
    * only where it is on the tick (ENEMIES-bosses.md l.155, l.156). `lifeS` is the time it takes the lane.
    * It is no ground that stays: no lingering clock is laid on it.
+   * A list (SIGNS A, the Ricochet's two shards, LA5-frostpeak-pass.md l.55): one Travel for each of the
+   * LAST marks, in their order; a Travel more than there are marks is none.
    */
-  travels?: Travel;
+  travels?: Travel | readonly Travel[];
 }
 
 /**
@@ -306,10 +308,10 @@ export type Interlude = {
   /** True while a beat holds the body on the ground (Beat.ground), and through the stand it ends in. */
   ground: boolean;
   /**
-   * While the body is under (Beat.under): where it comes up, and whether its touch hurt before it went
-   * under. Null: it is above.
+   * While the body is under (Beat.under): where it comes up, whether its touch hurt before it went under,
+   * and what its body said of where it was (Enemy.pose) where it said a thing. Null: it is above.
    */
-  under: { x: number; y: number; contact: boolean } | null;
+  under: { x: number; y: number; contact: boolean; pose?: NonNullable<Enemy['pose']> } | null;
 };
 
 /** The part of a role's bag the beats keep. */
@@ -450,6 +452,9 @@ export function beats(host: BeatHost) {
     if (!body || body.gone) return;
     body.targetable = true;
     body.contact = under.contact;
+    // It says again what it said before it went under (a body that said nothing says nothing).
+    if (under.pose === undefined) delete body.pose;
+    else body.pose = under.pose;
   }
 
   /** A beat begins: its marks lock. */
@@ -458,10 +463,14 @@ export function beats(host: BeatHost) {
     // A beat that takes the place of one under way, in its tell under the ground: the body is up first.
     if (own.inter) surface(state, fight, own.inter);
     const body = beat.under ? enemyById(state, fight.enemyId) : undefined;
-    const under = beat.under && body ? { x: beat.under.toward.x + 0, y: beat.under.toward.y + 0, contact: body.contact } : null;
+    const under: Interlude['under'] = beat.under && body ? { x: beat.under.toward.x + 0, y: beat.under.toward.y + 0, contact: body.contact } : null;
     if (under && body) {
+      if (body.pose !== undefined) under.pose = body.pose;
       body.targetable = false;
       body.contact = false;
+      // Under the ground its body says so (CONTRACT 3, E3, `Enemy.pose` 'under', written by the body's
+      // owner; the lead's order of Dec 4, 2026, 2:01 PM MT), from this tick to the tick it comes up.
+      body.pose = 'under';
     }
     // A beat that takes the place of one that held the body on the ground holds it there.
     const ground = beat.ground === true || own.inter?.ground === true;
@@ -654,6 +663,12 @@ export function beats(host: BeatHost) {
     return true;
   }
 
+  /** A ground's ways as a list: one way alone is a list of one, none is an empty list. */
+  function waysOf(travels: Ground['travels']): readonly Travel[] {
+    if (travels === undefined) return [];
+    return 'from' in travels ? [travels] : travels;
+  }
+
   /** Ground is laid beside the loop: its hazards' ids and clock, or null when none is laid. */
   function layGround(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground): { ids: number[]; liveAt: Tick; endAt: Tick } | null {
     const own = host.bag(fight);
@@ -677,20 +692,42 @@ export function beats(host: BeatHost) {
       liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
     }));
     // Ground that stays is lingering ground: its patches share one clock (ENEMIES-bosses.md l.158).
-    // The mark that travels (Ground.travels): the last. It is no ground that stays.
-    const way = ground.travels;
-    const goer = way ? laid[laid.length - 1]! : null;
-    const travel = way ? { x0: way.from.x + 0, y0: way.from.y + 0, x1: way.to.x + 0, y1: way.to.y + 0, length: dist(way.from, way.to), wideL: way.wideL, shot: way.as === 'shot' } : null;
-    if (!ground.once) lingering(ctx, laid.filter((h) => h !== goer));
-    if (ground.shared === true) for (const h of laid) if (ground.once || h === goer) h.group = laid[0]!.id;
-    if (ground.mark !== undefined) for (const h of laid) h.mark = { kind: ground.mark, shape: { ...h.shape }, from: tick };
-    for (const h of laid) own.ground.push(h === goer && travel ? { id: h.id, liveAt, endAt, travel } : { id: h.id, liveAt, endAt });
+    // The marks that travel (Ground.travels): the last, one for each way given. They are no ground that stays.
+    const ways = waysOf(ground.travels).slice(0, laid.length);
+    const first = laid.length - ways.length;
+    const travelOf = (nth: number) => {
+      const way = nth >= first ? ways[nth - first] : undefined;
+      return way ? { x0: way.from.x + 0, y0: way.from.y + 0, x1: way.to.x + 0, y1: way.to.y + 0, length: dist(way.from, way.to), wideL: way.wideL, shot: way.as === 'shot' } : null;
+    };
+    if (!ground.once) lingering(ctx, laid.slice(0, first));
+    if (ground.shared === true) laid.forEach((h, nth) => {
+      if (ground.once || nth >= first) h.group = laid[0]!.id;
+    });
+    // The print is the mark as the signature gave it (the hazard was laid with that shape on this tick).
+    const kind = ground.mark;
+    if (kind !== undefined) laid.forEach((h, nth) => {
+      h.mark = { kind, shape: { ...ground.marks[nth]! }, from: tick };
+    });
+    laid.forEach((h, nth) => {
+      const travel = travelOf(nth);
+      own.ground.push(travel ? { id: h.id, liveAt, endAt, travel } : { id: h.id, liveAt, endAt });
+    });
     return { ids: laid.map((h) => h.id), liveAt, endAt };
   }
 
   return {
     stand,
     cut: host.cut,
+
+    /**
+     * True while a beat holds the body under (Beat.under; LA4-scorched-wastes.md l.187 "invulnerable while
+     * submerged"): what a role answers to Role.shut. It reads the bag and writes nothing; with no bag yet
+     * (before the fight's begin) it is false.
+     */
+    shut(fight: BossFight): boolean {
+      const own = host.bag(fight) as (LoopOwn & BeatsOwn) | undefined;
+      return own?.inter?.under != null;
+    },
 
     /** First thing on a tick: the signature's own clock, and the ground's. */
     pre(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
@@ -735,7 +772,7 @@ export function beats(host: BeatHost) {
       if (it.part === 'come') {
         const round = host.round?.(fight);
         const stride = host.stride(state, ctx, fight, body);
-        if (it.to && !(round ? rideToward(footingOf(state), fight.ring, body, it.to, stride, round) : stepToward(body, it.to, stride))) return;
+        if (it.to && !(round ? rideToward(footingOf(state), fight.ring, body, it.to, stride, round, true) : stepToward(body, it.to, stride))) return;
         settle(state, ctx, fight, body, it);
         return;
       }
@@ -797,9 +834,17 @@ export function beats(host: BeatHost) {
     },
 
     /** A hit on the role's own body that left it alive. */
-    hit(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): void {
+    hit(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number, hit?: EnemyHit): void {
       const seam = host.seams(state)?.hit;
       if (!seam) return;
+      /**
+       * PICK (BUILD-57 point 4, "Where a card counts hits, or asks for a hit made from a place, a status
+       * tick is none", is headed THE PARTS and names no body): a tick of a status on the boss's own body
+       * is told to no signature's `hit` either. Every signature that answers one reads where the rider
+       * stands as it lands, and a tick lands wherever he is. The health it took is the signature's by its
+       * `beat`, asked at every joint.
+       */
+      if (isTick(hit)) return;
       const own = host.bag(fight);
       const answer = seam(state, ctx, fight, body, dealt, nowOf(own));
       if (!answer) return;

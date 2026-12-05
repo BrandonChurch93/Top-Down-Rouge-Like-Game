@@ -81,7 +81,9 @@ describe('the keys of the knight on the Destrier', () => {
           expect(recipe).toContain(theirs.sha256);
           continue;
         }
-        const key = index[f.name.replace(/^(edge|flash|rim)-/, '')]!;
+        // a frame of the frost on the horse's nose is cut from its own take (assets-src/mount-destrier/frostcut.py)
+        const own = f.file.startsWith('frost/') ? (JSON.parse(readFileSync(join(folder(m.part), 'frost', 'index.json'), 'utf8')) as { keys: typeof index }).keys : index;
+        const key = own[f.name.replace(/^(edge|flash|rim)-/, '')]!;
         expect(join(ROOT, key.sheet)).toBe(join(folder(m.part), f.from));
         expect(sha(join(folder(m.part), f.from)), f.from).toBe(key.sheetSha256);
         expect(recipe).toContain(key.sheetSha256);

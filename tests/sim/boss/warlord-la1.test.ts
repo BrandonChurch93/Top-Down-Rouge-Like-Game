@@ -5,12 +5,18 @@
 // The standard is a body of the fight, a part of the Warchief (src/sim/boss/role.ts, addPart). A hit on it
 // comes here as the frame deals a part's hit (the mapper's B15): the body's health is lowered, the body is
 // never removed, and the role is told through `hit`.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { kitCardNumber } from '../../../src/data/index';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
 import { PART_FORM, isPart, partName } from '../../../src/sim/boss/role';
 import { STANDARD, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
-import { isBig, stepped } from '../../../src/sim/weapons/frame';
+import { isBig, killEffects, stepped } from '../../../src/sim/weapons/frame';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { standardOwn, strikeTheStandard, STRIKE_THE_STANDARD_KEY } from '../../../src/sim/boss/warlord-la1';
 import { at, events, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
@@ -157,18 +163,54 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
       expect(part.form).toBe('part');
       expect(events(f, 'enemySpawned')).toMatchObject([{ type: 'enemySpawned', id: part.id, form: 'part' }]);
       // "A reader that sorts by form treats a part as the boss's: aimed at and hit like the boss". The
-      // weapons' two readers a test can call say of it what they say of the Warchief (src/sim/weapons/frame.ts):
-      // big (Smite, the aim of the weapons that take the big first) and stepped (the kill effects by the
-      // steps of its health). A body of the boss's with the form of an event is neither.
+      // weapons' reader a test can call says of it what it says of the Warchief (src/sim/weapons/frame.ts):
+      // big (Smite, the aim of the weapons that take the big first). A body of the boss's with the form of
+      // an event is not.
+      // NOT stepped: the kill effects go by the steps of the BOSS's health (ENEMIES-bosses.md l.175), and
+      // the standard's bar is its own, no share of the Warchief's. RULED by the lead, Dec 4, 2026, 1:01 PM
+      // MT: "A PART PAYS NO KILL EFFECT BY A BAR OF ITS OWN". This expect was `true` until the weapons'
+      // mend of that ruling; moved with the rule, with the state and without.
       expect(isBig(f.body)).toBe(true);
       expect(stepped(f.body)).toBe(true);
+      expect(stepped(f.body, f.state)).toBe(true);
       expect(isBig(part)).toBe(true);
-      expect(stepped(part)).toBe(true);
+      expect(stepped(part)).toBe(false);
+      expect(stepped(part, f.state)).toBe(false);
+      // The standard shares no bar: the fight names no body beside the Warchief's.
+      expect(f.fight.enemyIds).toBeUndefined();
       expect(isBig({ ...part, form: 'event' })).toBe(false);
       expect(stepped({ ...part, form: 'event' })).toBe(false);
       // It is still no body the mount stands against and no helper of a cap.
       expect(part.hpClass).toBe('');
       expect(part.form).not.toBe('helper');
+    }
+  });
+
+  it('the standard pays no kill effect by a bar of its own (the lead\'s ruling of Dec 4, 2026, 1:01 PM MT, on ENEMIES-bosses.md l.175: the effects of a kill go by the boss\'s health; the standard\'s does not come off the boss\'s bar): struck alone through one whole raise, in many hits or in one, the weapons\' count of kill effects is none', () => {
+    // RED FIRST on a scratch, before the weapons' mend (MEASURED Dec 4, 2026, 1:10 PM MT, on 8d7e6e2a's
+    // tree): one topple of the standard in one hit paid 25 by this count, as many as a whole boss.
+    for (const hits of [1, 7, 40]) {
+      const f = chief();
+      untilPhase(f, 'tell', 'call');
+      const part = standard(f);
+      const boss = f.body.hp;
+      expect(part.hp).toBe(full(f));
+      let paid = 0;
+      for (let k = 0; k < hits; k += 1) {
+        const before = part.hp;
+        part.hp = Math.max(0, before - full(f) / hits);
+        // The weapons' own count, read after the damage (src/sim/weapons/frame.ts, killEffects), with the
+        // state as the weapons call it and without: the standard is never killed, its body stands for
+        // the whole fight.
+        paid += killEffects(part, before, false, f.state) + killEffects(part, before, false);
+        tick(f);
+      }
+      part.hp = 0;
+      tick(f);
+      expect(own(f).toppled, `${hits} hits`).toBe(true);
+      // The boss's own bar never moved: no step of it was passed.
+      expect(f.body.hp).toBe(boss);
+      expect(paid, `${hits} hits: kill effects off the standard's own bar`).toBe(0);
     }
   });
 
@@ -282,6 +324,29 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
     tick(f);
     expect(own(f).planted).toBe(true);
     expect(standard(f).targetable).toBe(true);
+  });
+});
+
+describe('Strike the Standard on a share the plan does not hold (the lead\'s order of Dec 4, 2026, 2:02 PM MT)', () => {
+  it.each<[string, (share: number) => number]>([
+    ['0', () => 0],
+    ['under 0', (share) => -share],
+    ['no number (NaN)', () => Number.NaN],
+  ])('warchief.standard_topple_share of %s: no body of no health enters the field; the standard is no target, through a whole loop', (_name, of) => {
+    const f = chief();
+    renamed(f, 'warchief.standard_topple_share', of(n(f, 'warchief.standard_topple_share')));
+    let planted = 0;
+    while (own(f).loop < 1) {
+      tick(f);
+      if (own(f).planted) planted += 1;
+      for (const e of f.state.enemies) expect(e.maxHp > 0, `tick ${f.state.clock.tick}: a body of ${e.maxHp} health`).toBe(true);
+      expect(own(f).standard).toBe(-1);
+      expect(own(f).toppled).toBe(false);
+    }
+    // The banner itself was planted as the kit plants it: the role's loop goes on with no bar.
+    expect(planted).toBeGreaterThan(0);
+    expect(own(f).standardCaught).toBe(0);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
   });
 });
 

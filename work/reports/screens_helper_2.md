@@ -6,6 +6,195 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### MEDALLION 1 (Dec 4, 2026, 4:16 PM MT): the Store's medallion and the Buy prompt's thing were empty; O469's condition held by a test
+
+For the round after t41 (the lead's mails of 2:39, 2:56, 3:20 and 3:27 PM MT). The code is
+`01b6161c889189d9962b641397057b8e093d10a6`; the head handed in adds this report alone. It holds trial/t41
+`19c2c122991fa47588853dd9fd7093ef282a8f51` by the merge a54a4709 (so it holds main; before that merge my branch
+stood on main cf7bb432, which is ahead of the main t41 holds by kit/addenda/026, 028, README.md and
+work/manager/BUILD-57B.md, BUILD-58.md: no code). `src/data/MANIFEST.json` does not move. Over 19c2c122 the
+paths are those five of main, `src/ui/compose.ts`, four files of `tests/ui/binders/` (g2-kit.ts,
+store.test.ts, buy_confirm.test.ts, main_menu.test.ts) and this report.
+
+**The fault, seen by a player (MEASURED by looking at the build of main cf7bb432 with the packs, bound live, in
+the four windows at 100%):** on the Store's weapons tab the medallion beside the stock was an empty ring: no
+picture of the weapon picked (Greatsword, Knight's Lance), though its tile showed the picture and
+`assets/items/<id>.webp` answered 200. The same empty place in the Buy prompt (the thing bought, and the
+medallion under the dim). Cause: `src/ui/compose.ts` drew an item's picture only for a child of a panel
+(`el.picture !== undefined && !top`); in the carried layouts the Store's `preview art <id>` and the Buy
+prompt's `thing art` are elements of their own at the file's top level. My binder set the right picture all
+along (store.test.ts held that); nothing told the painter.
+
+**Red first:** 1ea56f25 holds two tests red by intent (store.test.ts, buy_confirm.test.ts: "a whole picture of
+an item that is an element of its own, in no panel, is told to the painter by the item's file, in every file as
+bound"; MEASURED red there: `expected [] to deeply equal [ 'assets/items/pyre_nova.webp' ]`). **The mend:**
+01b6161c, one clause of `src/ui/compose.ts`, a file of G's, with G's yes (mail of 3:29 PM MT, G's clock): a
+top-level picture whose name is an item's, `contain` and uncropped, carries its `art` on a clear face (no
+stand-in plate); every other top-level picture is not drawn, as before (the Title painting, the rider layer).
+G's R118 touches the same file elsewhere (the icon's `turn`); G mends the merge if they meet.
+
+**Seen after (MEASURED by looking, build of 01b6161c with the packs, the four windows at 100%):** the
+Greatsword and the Knight's Lance stand in the medallion; the lance stands in the Buy prompt's box. The looks'
+tabs are as before: their things have no file among the 54 of `assets/items/`, so their plinth is bare (art
+owed, O78 and the knight's painter).
+
+**O469: closed as NOT OWED, by the lead's ruling of Dec 4, 2026, 3:27 PM MT** ("the lap stands", the lock
+notice over the rider's box on the upright phone), on its condition, now held by a test: main_menu.test.ts,
+"at no Text size, in no family and under no banner, does the notice lie over a control or over words: what it
+laps is art", over every carried and laid file of Main with a lock tip (each door, four families, three Text
+sizes), with its red control (the same notice at its door's place does lap a control and the door's word).
+MEASURED green as the files stand: no file changed for it. **O76: ruled by the same mail** (the art of a
+turned figure is owed by the knight's painter; nothing owed by me now).
+
+**MEASURED on 01b6161c, alone on the machine (nothing beside it), niced:** `npx tsc --noEmit -p .` printed
+nothing. The quick list (tests/ui, tests/app, tests/tools, tests/packs, tests/world/kit, engine-math,
+no-clock), 3:31 to 3:37 PM MT: 216 files, 216 passed; 2,476 tests: 2,473 passed, 0 failed, 1 expected fail,
+2 skipped. `npm run build` exit 0; `node tools/hostcheck.mjs` PASS. The whole `npm test`, 3:39 to 4:15 PM MT
+(2,135.74 s), exit 0: 1,047 files, 1,047 passed, no red file; 16,670 tests: 16,572 passed, 0 failed, 6
+expected fail, 77 skipped, 15 todo. `git diff --name-only origin/main -- research/ references/ game-plan/
+prompts/ PLAN.md` prints nothing. No layout, kit part, style or kit source touched: no register owed.
+
+**PICKS: 1.** `src/ui/compose.ts` (the clause of `el.picture`): the place holds a face of no strength while
+the kit loads the file, so nothing stands there meanwhile, as before the mend (the layouts give a top-level
+picture no plate; SCHEMA.md l.95 says only how the picture lies in its box). To undo: give it the plate of a
+child's picture.
+
+**NOT DONE, and what else the look found (MEASURED by looking at the build of main, 100%; not faults of this
+rev):** the Title painting, the rider and the looks' pictures are stand-ins (art owed); the plinth's turn
+arrows show as owed by O76. Not looked at: Text size 125% and 150% live, the Loadout and the Outfitter live
+(reached only past a level's start), and why 13 carried files of the Loadout tell the painter none of the
+four starter weapons' tile pictures when composed whole (UNKNOWN: a list scrolled out of its window, or a
+fault; mine to read next). My two stamps "3:24 PM" (mail to the lead) and "3:36 PM" (mail to the mapper)
+were typed, not read: the machine's clock read 3:23 PM just after the first.
+
+### LIMITS 1, the final for the larger trial (Dec 4, 2026, 10:35 AM MT): main c4e49921 merged, the gates' landing
+
+`40fa602d0011f97d2d5961a695f66a9fa554c85c` = ccdb32ad with the landed main c4e49921 (the lead's mail of 10:30 AM
+MT). Over main it holds 24 paths: my 23 test files of LIMITS 1 and this report. No file the game loads, no
+stored ride, no layout, no `src/data/MANIFEST.json`. MEASURED on `40fa602d`, alone, niced: `npx tsc --noEmit
+-p .` printed nothing; the quick list, 10:31 to 10:35 AM MT: 194 files, 194 passed; 2,279 tests: 2,276 passed,
+0 failed, 1 expected fail, 2 skipped. No whole run on this union (not asked of this rev by that mail); the
+whole runs of the same 23 files stand on 9a934efe (main 20f1bbd5) and on the scratch 4d9efc6f, in the section
+"LIMITS 1" below. Handed in by mail as the sha of this section's commit, in 5163841a's place.
+
+### MAIN 878347f4 merged, the walls' landing (Dec 4, 2026, 7:22 AM MT): no file of mine changed, no new rev
+
+`451ca425c4cd3975c9f56726d27ecfcc6a270117` = 72b109c4 with the landed main 878347f4 (the lead's mail of 7:17 AM
+MT). Over main it holds my 23 test files of LIMITS 1 and this report, no other path. MEASURED on `451ca425`,
+alone, niced: `npx tsc --noEmit -p .` printed nothing; the quick list, 7:18 to 7:22 AM MT: 194 files, 194
+passed; 2,279 tests: 2,276 passed, 0 failed, 1 expected fail, 2 skipped. No whole run on this union (not asked:
+t39's hand-in is the merge of the gates-landed main with tsc and the quick list, the lead's point 4).
+Point 10 of that mail answered 7:18 AM MT: none (no picture made, cut, packed or carried by me; 78b3b5b8 is
+not an ancestor of my head).
+
+### O549 done, O79's look with the packs (Dec 4, 2026, 5:51 AM MT): no new rev
+
+Asked by the lead's mail of 5:48 AM MT on the map's rev 56 (c2684786). Nothing built; the report alone moves.
+LIMITS 1 `5163841a` stays as taken for t39 and no rev takes its place.
+
+O549 (STORE FORMS 1, SEAL ROW 1, BUY LOOKS 1, OUTFITTER LORD 1, STABLE STEPPER 1): DONE, on main; it waits on
+nothing. MEASURED on `9a934efe` (main 20f1bbd5 with my test files alone; the row's paths are the same on
+`origin/trial/tw` bc913752 and on `origin/main` 94be93b7 by `git diff --quiet`):
+- f4356525, 23fabd29, 6f65b0f3, bea2f479, 51f59bae, 4d28a3e3, 06a1e485: each an ancestor of `origin/main`.
+- The row's three reds are green in my whole run of 4:13 to 4:37 AM MT: `tests/ui/carry.test.ts` 8 passed, 2
+  skipped (the two that read `research/`, not checked out in my sparse clone); `tests/ui/carry-screen.test.ts`
+  5 of 5; `tests/ui/composed-paths.test.ts` 3 of 3; `store.test.ts` 16, `buy_confirm.test.ts` 14,
+  `outfitter.test.ts` 35, `stable.test.ts` 29, all passed.
+- The build's composed files of the four screens (store 180, buy_confirm 48, outfitter 21, stable 48: 297)
+  are each equal to the byte to their carried copies in `src/ui/layouts/` (`cmp`, none differs).
+- The map's UNKNOWN: `src/app/roads.ts` l.82 hands the Store its moments (`store.momentOf(view,
+  where.moments)`); l.77, 81, 83, 85 do so for Main, the Outfitter, the Stable and Buy confirm (read, G's file).
+- No file of the 24 of Main names the seal by a path (search of `src/ui/layouts/main_menu`: 0).
+- LIMITS 1 does not hold the row: it adds the time limit's line to those tests and nothing else.
+The finding stands: `dyes_item_achievement_locked_not_approved_sideways_phone_t150` holds no preview.
+
+O79, the one look on a build WITH the packs (the lead's mail of 4:46 AM MT): MEASURED by looking, the app built
+from `5163841a`, `dist/assets` holding the packs `ui`, `items`, `common`, `la1`: the kit's art draws; on the
+iPad at 150% the World map's fourth column of plaques is cut by the window's right edge beside its scroll bar
+(a map that pans), and on the sideways phone at 150% the Stable's bar is the top edge of the mutation panel's
+metal frame, cut by the list's window (a list that scrolls): both as composed, the pick stands. Still
+stand-in boxes there: the lands' pictures on the map and the mount in the Stable's stall.
+
+### LIMITS 1 (Dec 4, 2026, 2:01 AM MT): every test file of the G2 screens sets a named time limit; for t39
+
+`8ded3bf0708af9530616eb7823dd0b8864e494b1` = O83 rev 2 (e79c5db9, the section below) + two commits, tests alone:
+- `8ac8f75ba`, red first: `tests/ui/binders/g2-limits.test.ts`, two tests. (a) every `*.test.ts` of
+  `tests/ui/binders` that reads `./g2-kit` holds the line `vi.setConfig({ testTimeout: G2_READS_FILES_MS });`;
+  (b) no `g2Patience(walk)` is under `G2_READS_FILES_MS`. MEASURED at that commit: 2 of 2 red.
+- `8ded3bf07`, the sweep: that line under the imports of 21 files (`tests/ui/binders/` buy_confirm, data-tables,
+  g2-road, g2-turn, g2-view, land_view-road, loadout-road, main_menu, mount_won, outfitter, refund_confirm,
+  remap_keys, settings-packs, settings, stable, store, teach-ride-devices, title, upgrades, world_map, and
+  `tests/ui/composed-paths.test.ts`); `g2Patience` in `tests/ui/binders/g2-kit.ts` is now the larger of the
+  walk's measured time eight times over and `G2_READS_FILES_MS`. No expect moved; no file of another owner
+  touched (`land_view.test.ts`, `loadout.test.ts`, G's and G3's tests stand as they were).
+
+The lead's rule 1 (mail of 1:22 AM MT): "at least 240,000 for a test that rides the real loop, at least 60,000
+for one that reads a pack, a carried file or decodes pictures; none stands on vitest's own 5,000". MEASURED by
+a search of the 21 files: none steps the loop (what they take of `src/sim` is `buildData`, `firstRideStart` and
+`levelId` of `src/sim/contract/index`), so each takes the 60,000 ms name, and none stands on vitest's own.
+
+MEASURED on `8ded3bf0` (it holds the landed main 43ae4af6; main is f7132890 now, three files of kit/addenda
+over it, not merged here):
+- `npx tsc --noEmit -p .` printed nothing.
+- The quick list, 1:32 to 1:36 AM MT, niced, alone: 183 files, 183 passed; 2,181 tests: 2,179 passed, 0 failed,
+  2 skipped.
+- Whole `npm test`, 1:36 to 1:59 AM MT, niced, ALONE (nothing beside it on my machine): exit 0; 809 files, 809
+  passed; 12,171 tests: 12,110 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo; 1,387.74 s.
+- `npm run build` exit 0; `node tools/hostcheck.mjs` PASS.
+- `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
+- `src/data/MANIFEST.json` not moved. No layout, kit or style file touched: nothing for the sheets' painter.
+
+THE UNION FOUND A FAULT OF MINE, mended (2:41 AM MT). The test of `8ac8f75ba` found its files by what they
+import; on the scratch union with `origin/trial/t38` (aeaaa6a4) it held G3's
+`tests/ui/binders/teach_captions.test.ts`, which takes `laid` of g2-kit.ts and names its limits its own way
+(`CARRIED_FILES_LIMIT_MS`): MEASURED 1 of 2 red there (scratch `3922dd7b`). Mend, `0d9ba3f40908656a9a989e52a5f92f5a32788f11`:
+the test names the G2 files one by one (22, `tests/ui/composed-paths.test.ts` among them) and holds no other
+owner's file. MEASURED: green on my tree; with the line cut from `store.test.ts` it is red by that name (put back).
+
+MEASURED on the scratch union `4d9efc6f` (`origin/trial/t38` aeaaa6a4 with 0d9ba3f4; never pushed, never handed
+in): `npx tsc --noEmit -p .` printed nothing; whole `npm test`, 2:16 to 2:40 AM MT, niced, ALONE: exit 0; 866
+files, 866 passed; 12,935 tests: 12,869 passed, 0 failed, 6 expected fail, 51 skipped, 9 todo; 1,472.74 s.
+
+ON THE LANDED MAIN (4:38 AM MT). T38 landed as main 20f1bbd5 (the lead's mail of 4:10 AM MT; O83 rev 2 e79c5db9
+is in it). Merged into the branch: `9a934efebaaa20da5db64de9e7f95f7d241682e5` (parents e4f5ff3a and 20f1bbd5).
+Over main it holds 23 test files of mine and this report, no other path. MEASURED on `9a934efe`, each alone:
+- `npx tsc --noEmit -p .` printed nothing.
+- The quick list, 4:09 to 4:13 AM MT, niced: 193 files, 193 passed; 2,267 tests: 2,264 passed, 0 failed, 1
+  expected fail, 2 skipped.
+- Whole `npm test`, 4:13 to 4:37 AM MT, niced, ALONE: exit 0; 866 files, 866 passed; 12,935 tests: 12,869
+  passed, 0 failed, 6 expected fail, 51 skipped, 9 todo; 1,433.24 s. `tests/world/kit/ui_kit.icon.test.ts`
+  (the lead's point 9) did not red.
+- `npm run build` exit 0 on a real `node_modules` folder; `node tools/hostcheck.mjs` PASS.
+- `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
+Main moved on to cdde0066 while this ran (three files of `work/manager/`, BUILD-43 to 45): not merged here.
+
+Handed in to the lead for t39 by mail, by the sha of this section's commit.
+
+### O83 rev 2 (Dec 4, 2026, 1:30 AM MT): the landed main 43ae4af6 merged, a named time limit for O83's three tests; handed in for t38
+
+`e79c5db9346febd2473e45f7e712029dbca772d8` = O83 rev 1 (7bb9ba38, the section below) + the merge of the landed
+main 43ae4af6 (`8b528265`, the lead's mail of 1:22 AM MT: T37 landed as it stood) + one commit: the three tests
+of `tests/ui/binders/teach-ride-devices.test.ts` take a named limit of their own, `G2_READS_FILES_MS` (60,000
+ms; `tests/ui/binders/g2-kit.ts`), by the lead's rule 1 of that mail ("at least 60,000 for one that reads a
+pack, a carried file or decodes pictures; none stands on vitest's own"). No other line.
+
+MEASURED, each named for its tree (the lead's mail of 11:29 PM MT, point 3):
+- The scratch union `9c982af3` (`trial/t37` 8bfbdb14 with a14d46c7; never pushed), whole `npm test`, 11:30 to
+  11:53 PM MT, niced, alone: exit 0; 808 files, 808 passed; 12,169 tests: 12,108 passed, 0 failed, 1 expected
+  fail, 51 skipped, 9 todo.
+- `e79c5db9`: `npx tsc --noEmit -p .` printed nothing; the quick list (`tests/ui tests/app tests/tools
+  tests/packs tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts`), alone: 182 files, 182 passed;
+  2,179 tests: 2,177 passed, 0 failed, 2 skipped. The same counts on `8b528265`.
+- No whole `npm test` on the landed merge: my paths over main touch no file the landing made anew.
+
+Mailed to the lead and to G 1:30 AM MT. G3's road to the two moments: `agent/screens-3` 504581f9 (`rideMoment`,
+`builtRide`; STATED by its mail of 12:26 AM MT). `git config gc.auto 0` set in my clone (the lead's rule 3).
+
+NOT DONE (next rev, t39): my older tests still stand on vitest's own limit or on `g2Patience` (a measured time
+eight times over, under the rule's floor of 60,000 ms); the sweep to the floors of rule 1.
+
+---
+
 ### O83 (Dec 3, 2026, 10:32 PM MT): Hold to ride with the keys' caps and the controller's stick on the families the planning's list leaves out; for t38
 
 Commits: `77a3bdd6c` (the test, red: 3 of 3, nothing laid), `7350672aba777c6403860e2c62dbd34df41e77ab` (the

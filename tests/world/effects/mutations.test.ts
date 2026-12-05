@@ -2,7 +2,7 @@
 // sector, the steel line's pulse on its circle. Each is a function of its item and of the sink's `now`; the
 // trail also of what it laid before in the same picture, so that its stamps hold the ground's cap as one.
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
@@ -13,6 +13,11 @@ import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel
 import trailPart from '../../../assets-src/fx-trail/part.json';
 import trailPieces from '../../../assets-src/fx-trail/pieces/index.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+
+// Every test of this file reads a carried file, the pack's register or the data: its time limit is a named number of its own (the lead's
+// rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
+const CARRIED_FILE_MS = 60_000;
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; add: boolean; ax: number; ay: number };
 /** A sink that keeps what is laid in it, for as many pictures as it is given. */
@@ -363,6 +368,30 @@ describe('the breath and the pulse, shapes of one tick', () => {
     expect(seen[0]!.item.size).toBeCloseTo(3 * FLASH.pulseFrom, 12);
     for (let i = 1; i < seen.length; i++) { expect(seen[i]!.item.size).toBeGreaterThan(seen[i - 1]!.item.size); expect(seen[i]!.item.size).toBeLessThanOrEqual(3); }
     expect(seen.at(-1)!.item.t).toBeCloseTo((facts.flashLifeTicks - 1) / facts.flashLifeTicks, 12);
+  });
+  it('R94 (the lead, Dec 4, 2026, 11:09 AM MT: "the wave\'s last quarter never drawn (the scene keeps 6 ticks, you count 8): mend with keptUntil"): on an item that names `keptUntil` the share of life is read from the ITEM, `sink.now` less `endAt` over `keptUntil` less `endAt`, 0 at `endAt` and 1 at `keptUntil`, whatever length the scene keeps; the last tick it is listed is drawn at the whole', () => {
+    for (const kept of [3, 6, 11]) {
+      const seen: Seen[] = [];
+      const p = pulseOf(spy(seen), facts);
+      const c = item({ look: MUTATION_STEEL, shape: 'circle', size: 3, stateSince: 50, until: 50, t: 1 });
+      run(p, c, 50);                                                                        // the tick it is laid: in the rules' list, no `endAt`
+      for (let now = 51; now <= 50 + kept + 2; now++) run(p, { ...c, endAt: 50, keptUntil: 50 + kept } as WorldItem, now);
+      expect(seen.map((x) => x.item.t)).toEqual(Array.from({ length: kept + 1 }, (_, i) => i / kept));
+      expect(seen.at(-1)!.item.size).toBeCloseTo(3, 12);                                    // the front at the rules' radius on the last tick listed
+      const b: Seen[] = [];
+      const g = breathOf(spy(b), facts);
+      const sector = item({ look: MUTATION_FROST, shape: 'sector', size: 2, arc: 0.4, angle: 1, stateSince: 50, until: 50, t: 1 });
+      for (let now = 50; now <= 50 + kept + 2; now++) run(g, { ...sector, ...(now > 50 ? { endAt: 50, keptUntil: 50 + kept } : {}) } as WorldItem, now);
+      expect(b.map((x) => x.item.t)).toEqual(Array.from({ length: kept + 1 }, (_, i) => i / kept));
+    }
+    // a kept time of no length is spent whole (src/contracts/world.ts, keptUntil: "a reader divides by nothing")
+    const seen: Seen[] = [];
+    run(pulseOf(spy(seen), facts), item({ look: MUTATION_STEEL, shape: 'circle', size: 3, stateSince: 50, until: 50, endAt: 50, keptUntil: 50, t: 1 }), 50);
+    expect(seen.map((x) => x.item.t)).toEqual([1]);
+    // without `keptUntil` (a scene that names none): as before, over the shortest hit's time
+    const old: Seen[] = [];
+    for (let now = 51; now <= 60; now++) run(pulseOf(spy(old), facts), item({ look: MUTATION_STEEL, shape: 'circle', size: 3, stateSince: 50, until: 50, endAt: 50, t: 1 }), now);
+    expect(old.length).toBe(facts.flashLifeTicks - 1);
   });
   it('with no life to count over, or no tick it was laid at, nothing is shown', () => {
     const seen: Seen[] = [];

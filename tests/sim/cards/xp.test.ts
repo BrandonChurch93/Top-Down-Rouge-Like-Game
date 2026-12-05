@@ -1,9 +1,13 @@
 // S7 of work/PHASE-1-MAP.md, 3.8: the XP needed for each level-up equals the model's printed list
 // (game-plan/model/balance_model_output.txt l.5), and the totals to reach a level equal the plan's row
 // (BALANCE.md l.359 to l.361, and the model's l.6). Every expected number is read from those; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { xpNeed, xpTotalTo } from '../../../src/sim/cards/xp';
 import { numbersIn, planTable, readText, rig } from './helpers';
+import { CARRIED_FILE_MS } from './helpers';
+
+/** Every test of this file reads the plan's carried tables or kept outputs: its time limit is that kind's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 const model = readText('game-plan/model/balance_model_output.txt').split('\n');
 const lineOf = (start: string) => {

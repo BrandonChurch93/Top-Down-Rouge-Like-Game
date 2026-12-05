@@ -1,0 +1,158 @@
+{
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_ironclad_captain --what \"Ironclad Captain\" --replay judged/la1-1-none-seed-20261202-wide.json --teller namedElite --forms namedElite --self --card \"Heavy Cleave\" --to 760",
+  "tree": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
+  "head": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "seed": 20261202,
+  "tick": 5936,
+  "now": 5936.5,
+  "alpha": 0.5,
+  "ride": {
+    "actsOfTheForm": 68,
+    "replay": "judged/la1-1-none-seed-20261202-wide.json",
+    "sha256": "34886396d762174146498e292de960d33494bf6541a44f153d9c64ac52ad2454",
+    "steps": 45436,
+    "checkpoints": {
+      "passed": 17,
+      "equal": 17,
+      "of": 117
+    }
+  },
+  "door": {
+    "level": "LA1.1",
+    "pack": "la1",
+    "ready": true,
+    "stood": true,
+    "faults": [],
+    "ground": true
+  },
+  "watch": {
+    "forms": [
+      "namedElite"
+    ],
+    "ground": "LA1"
+  },
+  "counts": {
+    "parts": 336,
+    "pool": 360,
+    "dynamicShapes": 9,
+    "pictures": 293,
+    "standIns": 6,
+    "standInIds": [
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.shot",
+      "level.weapon.trace"
+    ]
+  },
+  "tellClip": "cleave-tell",
+  "walkClip": "move",
+  "tellersInWindow": 1,
+  "walkersInWindow": 0,
+  "teller": {
+    "id": 209,
+    "form": "namedElite",
+    "state": "tell",
+    "stateSince": 5908,
+    "until": 5965,
+    "card": "Heavy Cleave, Ironclad Captain",
+    "x": -27.88029345456905,
+    "y": -13.937138471473085,
+    "size": 0.43,
+    "facing": -1,
+    "px": 1174.8849380001673,
+    "py": 740.0880558057587,
+    "rPx": 34.4,
+    "share": 0.5,
+    "frames": [
+      "body-common/shadow",
+      "body-la1-ironclad-captain/cleave-tell-2",
+      "body-la1-ironclad-captain/edge-cleave-tell-2",
+      "body-la1-ironclad-captain/rim-cleave-tell-2"
+    ]
+  },
+  "walker": {
+    "id": 209,
+    "form": "namedElite",
+    "state": null,
+    "stateSince": null,
+    "until": null,
+    "card": null,
+    "x": -27.501024324921197,
+    "y": -13.926688459474956,
+    "size": 0.43,
+    "facing": -1,
+    "px": 1188.6252396412337,
+    "py": 586.2133680681239,
+    "rPx": 34.4,
+    "share": null,
+    "frames": [
+      "body-common/shadow",
+      "body-la1-ironclad-captain/move-1",
+      "body-la1-ironclad-captain/edge-move-1",
+      "body-la1-ironclad-captain/rim-move-1"
+    ]
+  },
+  "self": true,
+  "walk": {
+    "tick": 5898,
+    "now": 5898.5,
+    "checkpoints": {
+      "passed": 17,
+      "equal": 17,
+      "of": 117
+    },
+    "bytes": 5297887,
+    "sha256": "aa9600e4f920c7589978ad06a9911d27fea7ef28a4f96c7eb030d4622ef7845d",
+    "kept": false
+  },
+  "file": "pipeline/art/proof/Dusk Knight - Ironclad Captain in a tell beside one walking through the door, seed 20261202 tick 5936 - 1920x1080.png",
+  "bytes": 5304202,
+  "sha256": "6cf1074ffbda2391775cec33dd7a4ba8f62e51e1e52815c8a94f02779e9414f7",
+  "outside": 0,
+  "errors": [],
+  "drawn": {
+    "how": "the same tick drawn again with the one body left out; the box of the pixels of the two stills that differ, in pixels of the window (x0, y0, x1, y1), and their count",
+    "teller": {
+      "box": [
+        1121,
+        633,
+        1229,
+        757
+      ],
+      "pixels": 8992
+    },
+    "walker": {
+      "box": [
+        1135,
+        477,
+        1243,
+        604
+      ],
+      "pixels": 9152
+    },
+    "cuts": [
+      [
+        1020,
+        540,
+        1330,
+        850
+      ],
+      [
+        1034,
+        385,
+        1344,
+        695
+      ]
+    ],
+    "side": 310,
+    "unlike": 95872
+  },
+  "sheet": "pipeline/art/proof/Dusk Knight - Ironclad Captain in its tell beside itself walking at 400 percent, seed 20261202 ticks 5898 and 5936 - 2488x1382.jpg"
+}

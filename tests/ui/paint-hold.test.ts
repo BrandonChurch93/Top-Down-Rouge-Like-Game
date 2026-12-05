@@ -2,6 +2,7 @@
 // tests/doorways/picture-memory-check.mjs, M12.8: "after a ride is entered no texture of a menus-only sheet may be
 // held", and they are held again after the ride is left; the first screens agent's seam of Dec 3, 2026, 1:24 PM
 // MT: the painter gives `hold(word)`). The register and the pictures of this file are made up; no number of the game.
+import './fit/limit-files';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -56,7 +57,9 @@ describe('which pictures are held (heldIn)', () => {
     const held = heldIn(COMMITTED, RUN);
     const words = Object.values(raw.parts ?? {}).filter((part) => part.hold !== undefined).length;
     console.log(`hold: the committed register has ${Object.keys(raw.parts ?? {}).length} rows, ${words} with a word; ${all.length} pictures, ${all.length - held.length} let go in a ride`);
-    for (const part of Object.values(COMMITTED.parts)) if (part.hold !== MENUS) expect(held).toContain(addressOf(part.file));
+    // A row a ride lets go has one of the two words (`menus`, and since Dec 4, 2026 `over`: tests/ui/paint-over.test.ts); every other row's picture stays.
+    for (const part of Object.values(COMMITTED.parts)) if (part.hold === undefined || part.hold === RUN) expect(held).toContain(addressOf(part.file));
+    for (const address of all.filter((one) => !held.includes(one))) expect(Object.values(COMMITTED.parts).filter((part) => addressOf(part.file) === address || (part.well_mask !== undefined && addressOf(part.well_mask) === address)).every((part) => part.hold !== undefined && part.hold !== RUN), address).toBe(true);
     if (words === 0) expect(held).toEqual(all);
   });
 });

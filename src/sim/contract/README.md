@@ -74,7 +74,7 @@ Every function takes `(state, ctx, ...)`. A step function changes the state in p
 | 14 | bossWarning | `boss.warning`, when `due.bossWarning` is set and no overlay opened in step 13 |
 | 15 | cleanUp | `enemies.cleanUp`, `field.cleanUp`, the periodic checkpoint |
 
-While the run is `settling` (after Clear) a tick runs the clocks, then `rider.settleCamera` if the rider has one, then `field.settle`, and nothing else, until the field sets `victory`. `settleCamera(state, ctx)` is the camera's step alone (the lead's ruling of Dec 2, 2026, 9:11 PM MT: the camera's way back from a ring starts however the fight ends, so its ease runs in the settling too): it writes `view.x`, `view.y`, `view.zoom` and the rider's own camera state, moves no body, reads no input, draws no random number. It is optional; the stub has none. After the run's end (`run.end` set) no tick runs and nothing moves.
+While the run is `settling` (after Clear) a tick runs the clocks, then `rider.settleCamera` if the rider has one, then `field.settle`, and nothing else, until the field sets `victory`. `settleCamera(state, ctx)` is the camera's step alone (the lead's ruling of Dec 2, 2026, 9:11 PM MT: the camera's way back from a ring starts however the fight ends, so its ease runs in the settling too): it writes `view.x`, `view.y`, `view.zoom`, the rider's own camera state and `rider.prev` (laid on `rider.pos`: he is not stepped in the settling; the lead's order of Dec 4, 2026, 12:23 AM MT), moves no body, reads no input, draws no random number. It is optional; the stub has none. After the run's end (`run.end` set) no tick runs and nothing moves.
 
 When an overlay closes at the gate, the loop opens what waits, with no live tick between (exact-rules F1, D8): a touched chest, then a queued hand; when nothing waits it calls `rider.rewardsClosed` (the place of `overlay_safety_s`). Pause gives no fresh safety.
 
@@ -703,7 +703,7 @@ What is new, all additive (absent = as before; no run moves; a state with no suc
 - `Hazard.clip?: HazardClip`, and `HAZARD_CLIPS`, the list of its words: one word, `'walls'`. Its maker writes the key and nothing else: no second shape.
 - What it means: a hazard that carries it does not hurt, and is no danger to the way out, at a place whose line of no width from the shape's centre is cut by a solid of class `'wall'`, and since the gate's rev by a gate as the wall (`clipsMark`, the row `clips` of `SOLID_STOPS`; "The gate" below); the scene cuts the mark's picture at the same solids. Never a pillar, a prop or a barrier.
 - The ONE reading, `clip.ts`, so the three readers cannot part: `clippedAt(state, hazard, x, y)` for a reader that asks one place (the rider's step 10 asks his ground pivot, `state.rider.pos`); `clipWalls(state)` once and `clipCuts(walls, hazard, x, y)` for a reader that asks many places in a tick (the way out, the scene's cut). Both are `firstHit` of `solids.ts` with radius 0 from `clipCentre(hazard.shape)` to the place, against `solidsOf(state)` of class `'wall'` alone. False for a hazard with no key.
-- `clipCentre(shape)`: a circle's or a ring's own `x`, `y` (the lead's pick, named to the manager: the point the wall shadows from is the shape's centre), and a sector's own origin `x`, `y` (the manager's BUILD-36A of 6:07 PM MT on ENEMIES-elites.md l.541 to l.543: the Bell-Arc is cut from the planted staff's place, one point for the whole tell and the pulse, and the veteran's second wedge from the same staff); `null` for a capsule and a box, for which no word names a centre. The key on such a shape cuts nothing and reads as no key (a PICK in `clip.ts`).
+- `clipCentre(shape)`: a circle's or a ring's own `x`, `y` (the lead's pick, named to the manager: the point the wall shadows from is the shape's centre), and a sector's own origin `x`, `y` (the manager's BUILD-36A of 6:07 PM MT on ENEMIES-elites.md l.541 to l.543: the Bell-Arc is cut from the planted staff's place, one point for the whole tell and the pulse, and the veteran's second wedge from the same staff); `null` for a capsule and a box, for which no word names a centre. The key on such a shape cuts nothing and reads as no key (a PICK in `clip.ts`). It takes a `HazardShape` (Dec 4, 2026, 2:50 AM MT, the elites' finding in the flip's probe): a shape with a hole is shadowed from its whole's point (`wholeOf`), the hole moves no centre and gives none.
 - The guard `clipStrays(hazard)`: true for a word that is not of the list, or the key on a shape with no centre. `isHazardClip(word)` is the guard of the word alone. A maker's test asks `clipStrays` of every hazard it lays with the key.
 - Edges, as `firstHit` reads them: a centre that stands inside a wall is cut from every place; a place inside a wall's own body is cut; a line that runs exactly along a wall's edge is at the mercy of the rounding.
 - `cutFrom(walls, x0, y0, x, y)` (Dec 3, 2026, 8:50 PM MT; the weapons' ask, the lead's O19): the same line of no width from a place to a place, for an area that is no `Hazard` (a mutation's pulse, breath, trail). `clipCuts` calls it itself from the hazard's centre, so there is one reading. The solids handed are the caller's (`clipWalls(state)` is the walls alone); the origin of an area is the caller's too (`clipCentre` gives none for a capsule or a box). Held by `tests/sim/contract/clip-from.test.ts` (7 tests, red first: 7 of 7 failed with no such function).
@@ -788,3 +788,170 @@ What it asks of other owners (MEASURED on the scratch union of `431b041f` with t
 - D, the three shot readers that read the class `'wall'` by hand (`src/sim/enemies/play.ts`, `shards.ts`, `skirmisher.ts`): `stopsShot(solid)`.
 
 How it is held: `tests/sim/contract/gate.test.ts` (6 tests; red first by tsc, 16 errors with no such words): the row, the passer, the clip by the table for every class, the key (none where the field says nothing; the field's own list and order). `tests/sim/integration/gates.ts` (`gateFaults`) and `gates.test.ts` (3 tests, 1 todo): a gate made by hand as the contract words it has no fault and its side is whole by the walls' reading; 12 controls, each a named fault; every level of the first land on the real field (no gate handed on yet: the field's rev).
+
+### Two keys of a fight for t39: `BossFight.openIds`, `BossFight.clearAt` (Dec 4, 2026, 1:57 AM MT; the lead's yes of 1:29 AM MT and order of 1:41 AM MT)
+
+Both are optional, laid with their lines of the plan and written by no module yet; each owner fills its side the rev after this is on main, red first.
+
+- `BossFight.openIds?: number[]` (J's question 1 of 1:22 AM MT): the bodies of the fight that stand open in their own stagger, by Enemy id, in id order. The plan: game-plan/boss-cards/LA6-ashen-citadel.md l.82 "earn a 1.5 s open punish window on the stunned warden", l.240 "stuns the struck warden open" (`warden.crossfire_open_s`); ENEMIES-bosses.md l.98 (the twins' one bar). Absent = none, never an empty list. `open` stays the loop's opening and the body of `enemyId`; this list is the bodies open beside it, and a body may stand in it while `open` is false. Writer: the boss module (J). Reader: the scene, which flags each body in it as it flags `enemyId` while `open` is true (src/scenes/level/model.ts flags the body of `enemyId` alone today).
+- `BossFight.clearAt?: Tick` (the enemies' ask): the tick the field clears in the fight's warning. The plan: game-plan/ENEMIES-bosses.md l.67 "At 1.0 s into the warning every ordinary enemy on the screen dies at once (lead ruling LR33)" (`boss_warning_field_clears_at_s`); ENEMIES-lords.md l.26, a lord's. Written where the fight is made, beside `warningUntil`, and never moved after. Absent = not told: the reader counts back from `warningUntil` as before. Writers: the boss module and the lords' frame, each of which keeps the tick in its `own` today (`own.clearAt`). Reader: the enemies (D), for what must be ready by the clearing.
+- Both are hashed with the fight (the hash takes the fight whole): a fight hashes anew on the tick a writer first writes one. STATED: `clearAt` will move the hash of every stored ride that reaches a boss's warning, on the rev of the writer and not on this one; the writer's rev makes replays/ and judged/ anew by the rule of a landing-made file.
+- Held by `tests/sim/contract/boss-open-ids.test.ts` and `tests/sim/contract/boss-clear-at.test.ts` (2 tests each; red first by tsc: 7 errors TS2339 each with no such key).
+
+### The HUD's parts over the field: `ViewSize.hudOver`, `hudOverGround` (Dec 4, 2026, 3:47 AM MT; R82, the manager's BUILD-44, 2; the lead's rulings of 3:35 and 3:41 AM MT; the enemies' Q1)
+
+`game-plan/ENEMIES-behaviours.md` l.37: "Attack attempts blocked by walls, obscured by UI, or denied room do not enter wind-up." The top strip was the only UI the rules knew (`hudTop`). The parts that stand over the field under it (the row of weapon slots, the row of relic slots) now reach the rules by the same road, so a guard asks them and types no number.
+
+- `HudRect = { part, x, y, w, h }` (`types.ts`): one part as one rectangle of the window; `x`, `y` its upper left corner from the window's upper left corner, y down the screen. `part` is the screens' name (`weapons`, `relics` today; the screens may add one).
+- `ViewSize.hudOver?: HudRect[]` in L at 1.00x (so on `RunStart.view`); the input `view` carries `hudOver?` in thousandths of L; the loop writes `state.view.base.hudOver` (`setViewBase(state, w, h, hudTop, hudOver?)`). Absent or empty: the key is not there. The window is told whole: an input `view` without the list takes it away. A window with no such part leaves the key off on the start too: the start is hashed as it is handed (`state.meta.start`).
+- `hudOverGround(state)` (`state.ts`): the same rectangles on the ground now, each from the upper left corner of the rectangle shown, place and sides times the zoom that stands. A list of its own on every asking. The top strip is no member: `hudTop` stays the strip's one source, and a reader that wants both reads both.
+- The hash, rule 6: a base with the list is hashed whole; with none it is hashed as before, so no hash of a run made before the word moves.
+- PICK (`types.ts`, HudRect; ENEMIES-behaviours.md l.37 names no part): only what stands for the whole run is handed; a part that lies over the field for a time is not. To undo: the screens add the part under its own name.
+- Who does what: the screens fill it in `src/app/core.ts` beside `hudTop` (the start and every input `view`, sent when it changes; the Text size moves it); the enemies' guard reads `hudOverGround`. The three revs ride ONE trial (t39).
+
+### The land's rule at a giant's inherited attack (Dec 4, 2026, 6:00 AM MT; R89, the lead's ruling of 4:50 AM MT; for the trial after t39)
+
+`game-plan/ENEMIES-behaviours.md` l.159 (and the same line of every inherited giant card): "If this body carries a land rule, apply it to this attack as on its regular (LR74), including Fae Glamour for the Giant Gloam Hound (LR55)"; `ENEMIES-bosses.md` l.612 names the giants that carry one. A giant is the boss's body and the land rules live with the enemies; the boss imports nothing of `src/sim/enemies`. The seam is four optional calls of `EnemiesModule` (`modules.ts`), each with the boss's own body:
+
+| Call | Asked by the boss | The answer |
+|---|---|---|
+| `landRuleAim?(state, ctx, body, card, plain)` | where the body takes the aim of its inherited card, before its lane, its place and its way out | `plain` where no rule has a say, a unit bearing of a rule's own, or null: the card does not begin on this tick |
+| `landRuleStart?(state, ctx, body, ready)` | once the card is ready but for where the feet stand, the place and the way out; `ready()` gives the card's own shapes (`LaidShape[]`) from `body.pos` as it stands when called, or null | one of `LAND_RULE_STARTS`: `none` (go on as ever), `wait` (no card begins on this tick, the body moves as ever), `step` (a rule took the place and began a step: nothing more on this tick) |
+| `landRuleCarry?(state, ctx, body)` | once a tick for a body between its cards, from the tick after a `step` | true while the step carries the body: the rule moved it, the boss runs nothing of its own for it and it gives no touch; false, and the card is tried from where the body stands, with its full tell |
+| `landRuleEnded?(state, ctx, body, end)` | once for each completed inherited attack, where the card's last strike is over; `end` is a `LandRuleEnd` (`at`, `dir`, `card`, `blocked`) | nothing: the rules that follow an attack's end lay their effect from it |
+
+The stub holds none of the four, and a caller that finds none goes on as ever. The enemies' side fills them (the enemies' builder for the module's door and the rules it owns, the land rules' agents for theirs); the boss calls them; each side red first. One pick, marked in `modules.ts`: the plan names no moment and the ruling names "start and strike"; the four moments are those a regular's own card has with a land rule, so that a rule is written once for both. The test of the contract's part: `tests/sim/contract/land-rule-seam.test.ts` (the three words, the guarded reading, a filled module reached through `ctx.modules`, and that no file under `src/sim/boss` names the enemies' folder in an import).
+
+### `eventNotHeld`'s third why: `noRoom` (Dec 4, 2026, 6:19 AM MT; the enemies' ask of 6:16 AM MT on the manager's BUILD-47 (b), O1041)
+
+"An event with room for none waits unsaid in its window, as one with no place does (BUILD-40 1 (b)), and is counted not held, under a name of its own, if the window closes." `NOT_HELD_WHYS` (`events.ts`) holds a third word, `noRoom`: the event's window closed with no room under the event's cap for one body of it. The director sends it once for an event, on the tick the window closes, on an open level as on a walled one. So the row's old line "On an open level none is sent" now reads: neither `noPlace` nor `walled` is sent on an open level; `noRoom` can be. No key of State, no step, no hash rule moves.
+
+The bed's reader (`tests/sim/integration/events-held.ts`, `heldFaults`) follows: an event not held for no room is no fault on any level; the walls' two whys stay a fault each on an open level; on a walled level the gold runner's why stays `walled`, and `noRoom` said of him there is a fault. Red first: tsc 1 error (the closed list), 4 tests failed of the two files.
+
+### The tray's foot: `ViewSize.hudTray`, `hudFoot` (Dec 4, 2026, 11:36 AM MT; R96, the lead's order of 8:58 AM MT; the name is the screens' pick of 9:02 AM MT; the shape agreed by mail with the rider and field agent, 9:14 AM MT, and the screens' builder, 9:17 AM MT)
+
+"ONE OPTIONAL NUMBER more on the run's start view and on the input view: the tray's foot where it hangs lower than the strip's foot." The top strip's foot (`hudTop`) was the one height of the HUD the rules knew; where the rows of slots hang lower, their foot now reaches the rules by the same road.
+
+- `ViewSize.hudTray?: number` in L at 1.00x, measured from the window's top (so on `RunStart.view`); the input `view` carries `hudTray?` in thousandths of L, whole; the loop writes `state.view.base.hudTray` (`setViewBase(state, w, h, hudTop, hudOver?, hudTray?)`).
+- It is a tray only where it is greater than `hudTop`. Absent is the one way to say none (never 0). A number at or under the strip's foot is taken as none: the key is not there. The window is told whole: an input `view` without it takes it away.
+- `hudFoot(state)` (`state.ts`): `base.hudTray` where there is one, else `base.hudTop`; in L at 1.00x. It reads `state.view.base` alone, no zoom and no place of the view; a reader lays it under the view's top times the zoom that stands, as it does the strip.
+- The hash, rule 6: a base with the tray is hashed, with a strip of 0 and no part beside it too; with none it is hashed as before. So the hash of a ride made anew carries the number where its window sends it, and only there; no hash of a ride made before the word moves. (The start is hashed as it is handed, `state.meta.start`: a start that names a tray is another start.)
+- It is a second saying of `hudOver`: the lowest foot of the parts `weapons` and `relics` (MEASURED by the screens' builder, Dec 4, 9:52 AM MT: equal in the four reference windows at the three Text sizes). The screens reckon both from one layout; a reader of the foot reads `hudFoot` alone.
+- Held by `tests/sim/contract/hud-tray.test.ts` (11 tests) and `tests/sim/loop/view-tray.test.ts` (3 tests); red first by tsc: 15 lines of the two files with no such word.
+- Who does what: the screens fill it in the start and every input `view`, beside `hudTop` and `hudOver`; the rider and field agent's camera reads `hudFoot`.
+
+### The room a summon has promised: `EnemiesModule.promisedBirths` (Dec 4, 2026, 11:37 AM MT; R97, the lead's order of 9:16 AM MT; the manager's BUILD-53, point 10 (b); the enemies' builder's yes of 9:54 AM MT)
+
+"THE PROMISE IS OF THE BIRTH: the count told is the count born (told places count as taken from the tell on)." The director holds, under its caps, the room of the bodies a cast has told and not yet borne. Its stand-in read the casters' own bags (`e.ai['births']`); the word takes that reading's place, so the director reads no bag of a body and imports nothing of the enemies' folder.
+
+- `promisedBirths?(state: State): number` on `EnemiesModule` (`modules.ts`): one for each place a cast has told, from the tick of its tell to the tick of its birth. Reads only.
+- A promise is dropped, and the count falls on that tick: when the body is born, when its caster is gone, when the caster ends the cast itself.
+- Optional; absent is 0. The stub holds none.
+- Held by `tests/sim/contract/enemies-promised.test.ts` (3 tests; red first by tsc: 5 lines with no such word). The clauses of the count itself (the tell, the birth, the drop) are the enemies' to hold, on their own casts; the director's two caps are the director's.
+- Who does what: the enemies fill it; the director moves its stand-in to it, red first, once the word is on a main.
+
+### A told facing side: the input `face`, `Rider.faceTold` (Dec 4, 2026, 11:49 AM MT; R101, the lead's order of 9:56 AM MT; the screens' builder's yes of 11:39 AM MT to the shape and the names)
+
+`game-plan/GAME-PLAN-systems.md` l.93 (D4): "Option, off by default: on a computer or controller, the mouse or right stick sets the facing for forward weapons only. Everything else still aims itself. When the right stick is let go, facing follows the riding direction again." The settings are `mouse_control_mode` = `face` and `right_stick_facing` (`GAME-PLAN-settings.md` l.49, l.51, l.279). Both ride ONE input.
+
+- `{ type: 'face'; side?: 1 | -1 }` (`inputs.ts`): 1 right, -1 left, as `rider.facing`. No `side` takes the told side away; absent is the one way to say none. Logged when it changes, as `steer`. A world input (`WORLD_INPUTS`), stored at once under a closed gate too.
+- `state.rider.faceTold?: 1 | -1` (`types.ts`): written by the loop alone (`setFaceTold` of `state.ts`); the key is absent where none is told. No new call of the `RiderModule`.
+- The hash: a ride that never tells holds no key, so no hash of a ride made before the word moves; a ride made anew carries the side in its log and, while one stands, in its state.
+- R102, the rider's: step 5 sets `rider.facing` to `faceTold` where it stands, and to the riding direction as before where it is absent. `rider.facing` stays the one facing every reader reads.
+- The page's (the screens'): which side a pointer or a stick tells, after the device's own settings and its dead zone; it sends `face` only while one of the two options is on, and the taking away when it goes off. The rules read no option for it; that one mouse never has two jobs (D4) stays the settings'.
+- Held by `tests/sim/loop/face.test.ts` (7 tests; red first by tsc: 19 lines with no such word).
+
+### What cuts a mark's paint: `WorldItem.paintCut` (Dec 4, 2026, 11:58 AM MT; R95, the lead's order of 8:53 AM MT, its yes and its lending of `src/contracts/world.ts` by name of 11:51 AM MT; the marks' painter's yes of 11:50 AM MT; the scene's three clauses of 11:56 AM MT)
+
+`game-plan/BALANCE-feel.md` l.189: a mark is painted as "the card's shape grown outward by `mark_paint_outset_L` on every side, as a true offset (round corners) ... Clipping at walls is done after growing". `cut` says what the walls leave of the rules' own shape; a painter of the grown shape could not stop its paint at a wall without knowing a wall of the state. The word is in `src/contracts/world.ts`, on the items of kinds hazard and warning, right under `hole`.
+
+- `paintCut?: { ring?: {x, y, r}; boxes?: readonly {x, y, x2, y2, size, size2, angle}[]; wedges?: readonly {from, to, r}[] }`, every part optional; absent = nothing cuts the paint.
+- `ring`: the ring wall's inner face as the rules hold it (`state.boss.ring`), while a ring stands locked.
+- `boxes`: the solids of `clipWalls` alone (a map's wall, a gate as the wall), each said with all of `hole`'s fields by `hole`'s habit; on a mark of any shape, with the hazard's clip or without. What is cut is the wall's true body, the capsule of its spine and `size`, round ends included (the marks' painter's saying of 12:01 PM MT); `size2` and `angle` say the box that holds it.
+- `wedges`: only on a hazard that carries the clip and has a `clipCentre`: the walls' shadow alone, once round for every such shape, a narrow sector too (here they part from `cut`), each `r` the way's reach to the first wall, at most `size` + `mark_paint_outset_L`. An empty list: nothing is painted.
+- What the scene may list: what cuts is never left out; what lies clear of the circle about the grown mark is never listed; a ring or a box between the two that cuts nothing may be listed.
+- The rule a painter reads: painted = in the grown mark, inside `ring`, in a wedge where wedges stand, in no box's body, not in `hole`. Each part takes away; none adds ground.
+- Who does what: the scene fills it; the marks' painter reads it and reads `cut` no more; `cut` stays for the scene's stand-in.
+- Held by `tests/sim/contract/world-paint-cut.test.ts` (8 tests: the form and a painter's reading of the rule; red first by tsc: 20 lines with no such word).
+
+### A status item's two ticks: `stateSince`, `until` on kind status (Dec 4, 2026, 11:58 AM MT; R104, the scene's ask of 11:10 AM MT and its sentence of 11:56 AM MT; the lead's lending of 11:51 AM MT)
+
+One paragraph of the doc over `WorldItem.state` in `src/contracts/world.ts`; no type moves. On the look `frozen` alone, `stateSince` is the first tick the scene saw 'frozen' in the body's `Enemy.shown` in this hold and `until` is the body's `Enemy.stunUntil`; on the look `thaw`, `stateSince` is the first tick 'frozen' is gone and there is no `until`; no `state` and no `card` on any status item. The scene builds the two ticks and the look `thaw` on its item, red first, after the trial. No test of mine holds a doc line: the scene's own test of its item does.
+
+### The knight's health held from mending by time: `BossFight.regenHeld`, `isRegenHeld` (Dec 4, 2026, 12:46 PM MT; R110, the lead's orders of 12:24 and 12:30 PM MT on the manager's BUILD-57, ruled in Brandon's place)
+
+"IN F3'S WAIT THE KNIGHT'S HEALTH DOES NOT MEND BY TIME, from the end of F3's strike until the tick he stands inside. Nothing else of his changes" (the lead's mail of 12:17 PM MT; `work/manager/BUILD-57.md` is not on the head yet, so its letter is STATED here, not read). `game-plan/ENEMIES-lords.md` l.411: "No following tell until the rider stands inside".
+
+- `state.boss.regenHeld?: true` (`types.ts`, `BossFight`): a presence and no more, no id and no count; absent = none, never `false`. On the fight, so that a fight that ends takes it with it.
+- Who writes: the lords alone, at the end of F3's strike while the knight is outside; taken away on the tick he stands inside, at a Rise again and at every end of the fight.
+- Who reads: the rider in `rider.regen` through `isRegenHeld(state)` (`state.ts`): what mends by time alone (`stats.regenPerS`) mends nothing while it stands. A heal that is no time's is paid as before.
+- The hash: a ride with no lord holds no key and moves no hash.
+- Held by `tests/sim/contract/boss-regen-held.test.ts` (3 tests; red first by tsc).
+
+### A lord's gate ends the Bleed and the Burn: `WeaponsModule.endDots` (Dec 4, 2026, 12:46 PM MT; R111, the weapons' builder's row of 12:27 PM MT with the lords' builder's yes; the manager's BUILD-57, question 4)
+
+`game-plan/ENEMIES-lords.md` l.38: "Stop damage at the gate and discard excess; cancel every tell, strike, pool, helper and old-phase damage over time on the lord."
+
+- `endDots?(state: State, ctx: Ctx, enemyId: number): void` (`modules.ts`, beside `freeze?`): every Bleed and every Burn on the body ends now; no tick of them is paid after the call; `burning` goes with the Burn; nothing else ends; no event; safe from inside `boss.damage` while the weapons' tick loop runs; a body gone or unknown is passed by.
+- Who fills it: the weapons. Who calls it: the lords' frame in its gate alone, today; a second caller is a new row.
+- Optional: no stub, no state field, no hashed key; absent = nothing ends, as before.
+- Held by `tests/sim/contract/weapons-end-dots.test.ts` (3 tests; red first by tsc: 17 lines for the two words together).
+
+### The place a foe's blow came from: `enemyHit.from` (Dec 4, 2026, 1:23 PM MT; R113, the lead's order of 1:09 PM MT; the scene's line of 1:09 PM MT)
+
+The event named the struck body's `pos` alone, so the scene turned every spark of a foe's blast one way (its `NO_BLOW_ANGLE`, a pick of its own). The request has held the place since contract 2 (`EnemyHit.from`, `modules.ts`).
+
+- `from?: Vec` on the event `enemyHit` (`events.ts`): on a hit that says `source: 'enemy'` alone, the middle of the blast or of the body that dealt it on the tick of the hit, in L on the state's ground, as `pos` is; a place of the event's own, never the request's object.
+- Absent when the hit has no place of its own, and on every hit whose source is not an enemy, whatever its request holds: no event of the knight's hits moves.
+- Who fills it: whoever lands the hit (`enemies.damage`, `boss.damage`: copied from the request; the enemies' own sender for a body that hurt another: its place). Who reads it: the scene (the spark's way, atan2 of `pos` less `from`).
+- Held by `tests/sim/contract/enemy-hit-from.test.ts` (2 tests; red first by tsc: 6 lines with no such word).
+
+### Three doc lines, no type moved (Dec 4, 2026, 1:23 PM MT; the lead's mails of 1:09 and 1:14 PM MT, `src/contracts/world.ts` lent by name)
+
+- R106, `WorldItem.bounds`: the ground's item and a gate's (look `gate`) carry the state's `field.bounds` as a wall's does; held by the scene's `tests/scenes/level/ground-bounds.test.ts` (on its `e450684b`).
+- R105, `WorldFlags.stunned`: a dead body's item keeps the bit where the body showed 'frozen' at the last tick the scene saw it alive; held by the scene's `tests/scenes/level/dead-frozen.test.ts`.
+- A body that flies (the scene's row for BUILD-57 9 (e), its pick `flies?: true`): NO NEW WORD. One stands since contract 3: `Enemy.pose` is 'air' for "a Flier, a boss aloft" (E3, `types.ts`), written by the body's owner, absent = the ground; the enemies write it (`src/sim/enemies/index.ts`, setPose). The comment at the head of `solids.ts` that said the contract's Enemy holds no word for a flier (a PICK of contract 2) is brought in line: that pick ended with E3. A fault found beside it, not the contract's to mend: no line of `src/sim/boss` writes `pose` on a body (the Skylord aloft holds it in its own bag, `own.air`), so a boss aloft does not say 'air' today.
+
+### A tick of a status is no blow, and who sends `enemyHit`: comments only (Dec 4, 2026, 3:27 PM MT; the lead's order in the landing mail of 2:39 PM MT)
+
+No type and no line of code moves; the sentences that the manager's letters overturned are brought in line, and three docs gain their plan lines.
+
+- BUILD-55, point 5 (`work/manager/BUILD-55.md` l.39) and BUILD-57, point 3 (`BUILD-57.md` l.20) overturn E12's "a tick of it deals nothing (enemies.damage turns it away)". Three comments say the rule now: `SharedStatus` (`types.ts`), `EnemiesModule.damage` and `BossModule.damage` (`modules.ts`), and the sender's line over `enemyHit` (`events.ts`). A blow on a body that is not to be hit is turned away by `enemies.damage`, as ever; a tick (`EnemyHit.kind` 'status') pays wherever the plan does not call the body invulnerable, unhittable or gone, and where it pays it is told as every hit that lands.
+- Who answers for which body: the enemies for their own (built: `tests/sim/enemies/under-ground-death.test.ts`, `tests/sim/weapons/under_ground.test.ts`); the boss for its own, by the state the body is in (row R117, not built on this tree: the enemies turn such a tick away still); a part's owner reads the hit's kind where its card counts hits (BUILD-57, point 4).
+- R117 asks NO NEW WORD of the contract: the hit's `kind` is the whole of it. It does end one sentence, now rewritten: "boss.damage is never asked for such a body" holds for a gone body and for a blow; by a tick, and by a tick alone, `boss.damage` may be asked for an untargetable body of its own.
+- H13's sentence over `enemyHit`: the module that owns the struck body sends it, once for each hit that lands, by whichever door the hit came in (`enemies.damage`, or the enemies' own door for a strike of one body on another: `tests/sim/enemies/hurt-hit.test.ts`).
+- The plan lines of the letters: R97 (`promisedBirths`) names `BUILD-53.md` l.60 and l.58; R110 (`regenHeld`) `BUILD-57.md` l.16; R111 (`endDots`) `BUILD-57.md` l.35. BUILD-58 is not on this tree: nothing of it is cited.
+
+### Whether a box touches a danger mark as painted: `WorldSink.markOver` (Dec 4, 2026, 4:05 PM MT; the lead's order of 3:33 PM MT; the mapper's row O1258)
+
+- `markOver?(x0, y0, x1, y1): boolean` on `WorldSink` (`src/contracts/world.ts`, lent by the order's line): whether a box of the ground, in L, lesser corner first, touches an enemy danger mark of this picture as painted: R87's shape (the card's shape grown by `mark_paint_outset_L`), every item of the kind hazard from its tell until it is gone; not a drawn missile, not a warning. It reads only.
+- Absent: the caller cannot say and falls back; it is never read as a no. No caller breaks: the word is optional, and `inMark` stands beside it unchanged (a place, with a missile's clear radius).
+- PICK (`world.ts`, over the word; BALANCE-feel.md l.189): the answer is never false where paint lies in the box, and may be true where the grown shape is cut away (`hole`, `paintCut`).
+- Who: the bodies' builder asks it for the ice's allowance; the scene's builder builds the sink's side (its row O1257). Held by `tests/sim/contract/world-mark-over.test.ts` (3 tests; red first by tsc: 9 lines with no such word).
+
+### A picture that lies flat or stands, and the top of what stands by column: `FrameStand` (Dec 4, 2026, 4:07 PM MT; the lead's order of 3:53 PM MT; the mapper's row O1259)
+
+The scene lets a standing solid give way only where a thing lies behind what stands; it knew a picture's box alone (its sheet 45c). Two words of a frame's record in a pack, named as the scene asked and the floors' builder said yes to:
+
+- `lies: 'flat' | 'stands'`: a picture painted on the ground (a shadow, a footing), or one that stands up.
+- `top?: readonly number[]`: on a standing frame, K shares of the frame's height for K equal strips across its width, left to right, each where the hiding paint begins counted down from the top row (0 the top row, 1 none); where a strip's columns differ, never above the lowest of their tops: the top of the longest run of rows that hide in every column of the strip (the floors' builder's rule of 4:24 PM MT), 1 where no row does; K is the list's length. Absent on a flat frame.
+- The type is `FrameStand` in `src/contracts/world.ts`; the frame is the frame as packed, in its own upright; shares alone, no length in L.
+- NO NEW READER: one stands, `frameInfo(name)` of `src/world/sheets/pack.ts`, the same in node and in the browser. The two words are keys of the frame's own record, so `FrameInfo` gains `lies?` and `top?` (the sheets' builder's file; `Partial<FrameStand>` says it), and a record with no `lies` says nothing of its frame.
+- Who: the floors' builder bakes them into `part.json` (what hides, the longest run, K and the rounding are its make script's); the packer carries them untouched; the scene reads them. Held here by `tests/sim/contract/world-frame-stand.test.ts` (3 tests; red first by tsc: 3 lines with no such type).
+
+### A hazard's line, its maker, and the box of a body's pictures: `WorldItem.line`, `WorldItem.maker`, `WorldSink.laidBox` (Dec 4, 2026, 5:00 PM MT; R123, the lead's rulings of 4:36 and 4:57 PM MT and its order of 4:56 PM MT)
+
+The scene lists a hazard's item a second time, after the last body's things and before the first health mark, so that the mark's pale edge is seen over a body that stands on it. Three words in `src/contracts/world.ts` (lent by the order), all optional:
+
+- `line?: true` on `WorldItem`, kind hazard: on the SECOND listing alone. A painter paints of that item the pale edge alone (game-plan/GAME-PLAN-settings.md l.137). The second item is the first with this word: every field of the mark stands on it. Absent on the first listing and on every other kind; there is no false.
+- `maker?: number` on `WorldItem`, kind hazard, on both listings: the id of the body that laid the mark (the rules' `Hazard.ownerId` where `Hazard.owner` is 'enemies' and a body made it), the `id` of that body's item of the kind enemy. Absent on a boss's mark and on a field's.
+- `laidBox?(id: number): LaidBox | null` on `WorldSink`, after `markOver`: the box in L (`LaidBox`: `x0`, `y0` the lesser corner, `x1`, `y1` the greater) about every picture the view has laid so far in this picture for the body with that id: the sink's pictures alone, not the coded shadow. null where none was laid. Absent: the sink cannot say, and the marks' painter then lays NO line for an item with a `maker`. The box is the sink's own: read it, do not keep it.
+- PICK (`world.ts`, over `line`; GAME-PLAN-settings.md l.137 names the pale edge and no way to say it of an item; the order: "Flag or field: your pick"): a field and not a bit of `WorldFlags`, whose values live twice (the scene and `FLAG` of `src/world/index.ts`).
+- Who: the scene's builder lists the second item and builds the view's side of `laidBox`; the marks' painter paints the line. A painter of the kind hazard reads `line` from the rev that lists a second item, or it paints the whole mark twice. Held here by `tests/sim/contract/world-hazard-line.test.ts` (3 tests; red first by tsc: 14 lines with no such words) and `tests/sim/contract/world-laid-box.test.ts` (3 tests; red first by tsc: 11 lines with no such word).
+
+### A frame's shape in one colour, made at the draw: `WorldSink.shapeOf` (Dec 4, 2026, 6:53 PM MT; the scene's builder's ask of 6:50 PM MT; the lead's ruling of 6:52 PM MT)
+
+- `shapeOf?(frame, x, y, sx, sy, rot, colour, alpha, ax?, ay?, add?): void` on `WorldSink` (`src/contracts/world.ts`, lent by the ruling), after `picture`: the frame's own alpha in one colour, laid where and as `picture` lays the frame. The numbers are `picture`'s own in its order; the seventh is the colour, as `add` and `wash` name it.
+- The name and the form are the scene's own, as it built them on its sink (`agent/scene-flash` `8edd9c24`, `src/scenes/level/table.ts`): no caller and no sink moves by the word.
+- Absent: the sink cannot make it (a measuring sink; the sink that cuts a giving solid's picture), and the painter lays its stored flash frame by `picture`, as before.
+- Who: the scene's builder builds the sink's side; the painters call it. Held here by `tests/sim/contract/world-shape-of.test.ts` (3 tests; red first by tsc: 7 lines with no such word).

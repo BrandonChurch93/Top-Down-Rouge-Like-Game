@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -32,7 +32,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -865,6 +865,735 @@ try {
       }
       say(faults.length === 0, `${name}: map: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
       await context.close();
+    }
+  }
+  // The lessons on a real ride (game-plan/SCREENS-run.md, Screen 15, l.889 (1), l.907; the lead's ruling of Dec 4,
+  // 2026, 2:14 AM MT: "The red test rides a FIRST ride from the Title on the built page in the four windows and for
+  // the three devices and reads the lesson's screen by step"). The device is told by the device itself: a key
+  // pressed on the Title, a stick of a controller moved on it, and the window's own touch where neither is.
+  if (only === null || only === 'teach') {
+    const SCREEN = 'teach_captions';
+    // The moments of the ride's lesson by device, as src/ui/binders/teach_captions.ts names them (RIDE_MOMENTS, builtRide): names of files, no number.
+    const OWN = { touch: 'teach_ride', keys: 'teach_ride', controller: 'teach_ride_controller' };
+    const built = (device) => `teach_ride_${device}_not_approved`;
+    /** The right trigger in the standard mapping of a controller (the W3C Gamepad's `buttons[7]`): the place of a button, no number of the game. */
+    const TRIGGER = 7;
+    const carried = (moment, family) => existsSync(at('src', 'ui', 'layouts', SCREEN, `${moment}_${family}.json`));
+    const stood = [];
+    for (const [name] of windows) {
+      for (const device of ['touch', 'keys', 'controller']) {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+        const page = await context.newPage();
+        const faults = [];
+        page.on('pageerror', (e) => faults.push(String(e.message)));
+        await page.addInitScript(() => { window.__pad = null; navigator.getGamepads = () => (window.__pad ? [window.__pad] : []); });
+        await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+        const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+        const opened = await run(async () => {
+          await window.showcase.ready;
+          const g = window.game;
+          g.openScreen('title', 'first_ride');
+          await g.draw();
+          return { family: g.layout().family, screen: g.screen() };
+        });
+        // The device, by itself, on the Title.
+        if (device === 'keys') await page.keyboard.press('KeyD');
+        if (device === 'controller') {
+          // A trigger: a button of the controller that is no press of a menu (src/app/inputs/gamepad.ts) and steers nothing.
+          await run((trigger) => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === trigger })) }; window.game.advance(1); }, TRIGGER);
+          await run(() => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false })) }; window.game.advance(1); });
+        }
+        // The first ride, read by step: the screen that stands, the picture that is laid.
+        const ride = await run(async (SCREEN) => {
+          const g = window.game;
+          g.pressControl('menu.title.ride');
+          if (g.state() === null) return { fault: 'Ride started no run.' };
+          const limit = g.handLimitSteps();
+          const steps = [];
+          let laidAs = null;
+          for (let n = 0; n < limit; n++) {
+            const screen = g.screen();
+            if (screen.id !== SCREEN) break;
+            steps.push(`${screen.id}/${screen.moment}`);
+            if (n === 0 || n % 60 === 0) {
+              await g.draw();
+              laidAs = laidAs === null || laidAs === g.laid() ? g.laid() : `${laidAs} then ${g.laid()}`;
+            }
+            g.advance(1);
+          }
+          await g.draw();
+          return { moments: [...new Set(steps)], count: steps.length, laidAs, tick: g.state().clock.tick, after: g.screen(), laidAfter: g.laid(), steers: g.replay().inputs.filter((i) => i.type === 'steer').length };
+        }, SCREEN);
+        // A window with no touch tells no touch: the lesson there is the keys' (the window's own device).
+        const told = device === 'touch' && opened.family === 'computer' ? 'keys' : device;
+        const want = carried(built(told), opened.family) ? built(told) : OWN[told];
+        const ok = !opened.fault && !ride.fault && ride.count > 0 && ride.moments.length === 1 && ride.moments[0] === `${SCREEN}/${want}` && carried(want, opened.family)
+          && ride.laidAs === `${SCREEN}/${want}` && ride.after.id === 'hud' && ride.laidAfter.startsWith('hud/') && ride.steers === 0 && ride.tick === ride.count;
+        say(ok, `${name}: teach: ${device}${told === device ? '' : ' (a window with no touch: the keys)'}: a first ride from the Title stands on ${SCREEN}/${want} for ${ride.count} steps unsteered, laid as it, then the HUD: ${JSON.stringify(ride).slice(0, 360)}`);
+        if (ok) stood.push(ride.count);
+        say(faults.length === 0, `${name}: teach: ${device}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+      }
+      // The device changed in the lesson changes it at once; the first steer ends it in its step.
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      await page.addInitScript(() => { window.__pad = null; navigator.getGamepads = () => (window.__pad ? [window.__pad] : []); });
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const first = await run(async () => {
+        await window.showcase.ready;
+        const g = window.game;
+        g.openScreen('title', 'first_ride');
+        await g.draw();
+        g.pressControl('menu.title.ride');
+        g.advance(1);
+        await g.draw();
+        return { family: g.layout().family, screen: g.screen(), laid: g.laid() };
+      });
+      await run((trigger) => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === trigger })) }; window.game.advance(1); }, TRIGGER);
+      const withPad = await run(async () => { const g = window.game; await g.draw(); return { screen: g.screen(), laid: g.laid(), steers: g.replay().inputs.filter((i) => i.type === 'steer').length }; });
+      if (stills) await still(page, `${name}--${SCREEN}--ride-controller`);
+      // The controller at rest, still attached (one that goes away is the Controller Lost's, not this check's).
+      await run(() => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false })) }; });
+      await page.keyboard.down('KeyD');
+      await run(() => window.game.advance(2));
+      const steered = await run(async () => { const g = window.game; await g.draw(); return { screen: g.screen(), laid: g.laid(), steers: g.replay().inputs.filter((i) => i.type === 'steer').length, tick: g.state().clock.tick }; });
+      await page.keyboard.up('KeyD');
+      const wantPad = carried(built('controller'), first.family) ? built('controller') : OWN.controller;
+      say(!first.fault && first.screen.id === SCREEN && withPad.screen?.id === SCREEN && withPad.screen.moment === wantPad && withPad.laid === `${SCREEN}/${wantPad}` && withPad.steers === 0,
+        `${name}: teach: a button of a controller pressed in the lesson turns it to the controller's at once, nothing steered: ${JSON.stringify({ first, withPad }).slice(0, 300)}`);
+      say(steered.screen?.id === 'hud' && String(steered.laid).startsWith('hud/') && steered.steers > 0,
+        `${name}: teach: a steering key held ends the lesson in its steps: ${JSON.stringify(steered).slice(0, 200)}`);
+      await context.close();
+    }
+    say(stood.length > 0 && stood.every((n) => n === stood[0]), `teach: the lesson stood the same steps in every window for every device: ${JSON.stringify([...new Set(stood)])} steps`);
+  }
+  // A fight of each kind of the boss's bar ridden on the built page (src/ui/hud-top.ts, BarKind: the plain bar,
+  // a stronger form's, a lord's, a Runner's, the Twins'), in every window. The level and the fight are the
+  // first of the plan's that show the kind (window.game.barKindFights); the ride is begun as the Ride screen's
+  // deed begins it (window.game.core.rideAt), with the rules' own test switch `keptAlive`, since no one
+  // steers the knight. THE ONE THING SET BY HAND: the fight is called early, by the mark the loop itself sets
+  // when a fight's time has come (state.due.bossWarning = the fight's place in the level's list; no fight
+  // before it has been fought). From that step on everything is the real loop on the real page: the warning,
+  // the ring, the boss's own module, the bar, and what the fight ends in.
+  if (only === null || only === 'fights') {
+    /** The check's own patience, not a number of the game: the most steps one fight is ridden for. */
+    const FIGHT_PATIENCE_STEPS = 1_000_000;
+    const KINDS = ['bar', 'dread', 'captioned', 'runner', 'twin'];
+    const CLEAR = 'bar_level_clear';
+    const GOT_AWAY = 'bar_runner_got_away';
+    const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
+    for (const [name] of windows.filter(([n]) => oneWindow === null || n === oneWindow)) {
+      for (const kind of KINDS) {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+        const page = await context.newPage();
+        const faults = [];
+        page.on('pageerror', (e) => faults.push(String(e.message)));
+        await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+        const rode = await page.evaluate(async ({ kind, patience, clear, gotAway, wantStills }) => {
+          await window.showcase.ready;
+          const g = window.game;
+          const pick = g.barKindFights()[kind];
+          if (pick === undefined) return { fault: `no level of the data holds a fight of the kind "${kind}"` };
+          g.core.rideAt(pick.level, true);
+          await g.draw();
+          g.state().due.bossWarning = pick.fight;
+          // The end of a ride by its kind: a lord's is his first break over (the knight's own hits bring him to
+          // his first gate; no later one was reached by a knight no one steers); a Runner's is the HUD back
+          // after it got away; the rest end when their fight is over (the Twins' too, from the trial's head
+          // origin/trial/t39 0592589f on: before it their one health stood whole under a knight no one steers).
+          const stand = patience;
+          const seen = [];
+          const stills = [];
+          const wrong = [];
+          let last = null, steps = 0, held = null, breaks = 0, afterBreak = false, entryMoment = null, ended = null, pressed = 0;
+          for (; steps < stand && ended === null; steps++) {
+            g.advance(1);
+            const st = g.state();
+            const sc = g.screen();
+            const at = `${sc.id}/${sc.moment}`;
+            const boss = st.boss;
+            const standing = boss !== null && boss.stage !== 'warning' && boss.stage !== 'dead';
+            const inBreak = boss !== null && (boss.stage === 'break' || boss.pose === 'break');
+            if (at !== last) {
+              await g.draw();
+              seen.push({ at, tick: st.clock.tick, laid: g.laid(), stage: boss?.stage ?? null, pose: boss?.pose ?? null, phase: boss?.phase ?? null });
+              if (wantStills && stills.length < 8) stills.push({ at, url: document.getElementById('stage').toDataURL('image/png') });
+              last = at;
+            }
+            if (st.run.overlay !== null) {
+              // A hand that opens over the fight: its first card, as a press does. Anything else over it ends the ride.
+              const card = g.controls().find((c) => c.id.startsWith('card:') && c.enabled);
+              if (st.fightsDone.includes(pick.fight) || card === undefined) { ended = `overlay ${st.run.overlay.kind}`; break; }
+              g.pressControl(card.id); pressed += 1;
+              continue;
+            }
+            if (st.run.end !== null) { ended = `end ${st.run.end.route}`; break; }
+            if (standing) {
+              if (entryMoment === null) entryMoment = at;
+              const own = sc.id === 'boss_bar' && (pick.moments.includes(sc.moment) || (kind === 'captioned' && sc.moment === clear));
+              if (!own && wrong.length < 4) wrong.push(`${at} at tick ${st.clock.tick} (stage ${boss.stage}, pose ${boss.pose ?? ''})`);
+              // A lord in his break shows `Guarded` and nothing else; out of it never.
+              if (kind === 'captioned' && (inBreak !== (sc.moment === pick.moments[1])) && wrong.length < 4) wrong.push(`${at} at tick ${st.clock.tick} with the lord ${inBreak ? 'in' : 'out of'} his break`);
+              if (inBreak) breaks += 1; else if (breaks > 0) afterBreak = true;
+              if (kind === 'captioned' && afterBreak) ended = 'the first break over';
+            } else if (boss === null && st.fightsDone.includes(pick.fight) && sc.id === 'hud') ended = 'the HUD back';
+            else if (boss === null && st.fightsDone.includes(pick.fight) && sc.moment !== gotAway) ended = `fight over, ${at}`;
+          }
+          await g.draw();
+          const st = g.state();
+          return { pick, seen, stills, wrong, steps, ended, breaks, entryMoment, pressed, laid: g.laid(), done: st.fightsDone.includes(pick.fight), keptAlive: st.meta.start.keptAlive === true, level: st.meta.start.level, hp: st.rider.hp };
+        }, { kind, patience: FIGHT_PATIENCE_STEPS, clear: CLEAR, gotAway: GOT_AWAY, wantStills: stills }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+        const tag = `${name}: fights: ${kind}`;
+        if (rode.fault) { say(false, `${tag}: ${rode.fault}`); await context.close(); continue; }
+        for (const [i, shot] of rode.stills.entries()) writeFileSync(`${out}/fights--${name}--${kind}--${i}-${shot.at.replace('/', '-')}.png`, Buffer.from(shot.url.split(',')[1], 'base64'));
+        const road = rode.seen.map((m) => `${m.at}@${m.tick}`).join(', ');
+        const moments = rode.seen.map((m) => m.at);
+        const bars = moments.filter((m) => m.startsWith('boss_bar/')).map((m) => m.slice('boss_bar/'.length));
+        say(rode.keptAlive && rode.level === rode.pick.level, `${tag}: ${rode.pick.level}, fight ${rode.pick.fight} of its list, begun as the Ride's deed begins it, the knight kept alive by the rules' test switch`);
+        say(moments.length > 0 && !moments[0].startsWith('boss_bar/') && !moments[0].startsWith('hud/') && rode.seen[0].stage === 'warning',
+          `${tag}: the fight's warning stands first: ${moments[0]} (stage ${rode.seen[0]?.stage})`);
+        say(rode.entryMoment === `boss_bar/${rode.pick.moments[0]}`, `${tag}: from the first step its boss stands the bar is the kind's own: ${rode.entryMoment} (the kind's: ${rode.pick.moments.join(', ')})`);
+        say(rode.wrong.length === 0, `${tag}: while its boss stands no other screen moment than the kind's shows: ${rode.wrong.length === 0 ? 'none' : rode.wrong.join(' | ')}`);
+        say(rode.seen.every((m) => m.laid === m.at), `${tag}: every screen moment of the ride is laid on the canvas when drawn: ${road}`);
+        if (kind === 'captioned') {
+          say(rode.breaks > 0 && bars.includes(rode.pick.moments[1]) && rode.ended === 'the first break over' && rode.seen.at(-1).phase > rode.seen.find((m) => m.at === `boss_bar/${rode.pick.moments[0]}`).phase,
+            `${tag}: the knight's own hits bring the lord to his first gate: \`Guarded\` stands through his break (${rode.breaks} steps), then his bar with the next phase: ${JSON.stringify({ ended: rode.ended, steps: rode.steps, phase: rode.seen.at(-1).phase })}`);
+        } else if (kind === 'runner') {
+          const [running, , escaping] = rode.pick.moments;
+          const order = [running, escaping, GOT_AWAY].map((m) => bars.indexOf(m));
+          say(order.every((i) => i >= 0) && order[0] < order[1] && order[1] < order[2] && rode.ended === 'the HUD back' && rode.done,
+            `${tag}: the clock runs out, \`Escaping\` stands, the Runner gets away, the notice stands, the HUD comes back: ${JSON.stringify({ ended: rode.ended, steps: rode.steps })}`);
+        } else if (kind === 'twin') {
+          say(rode.done && rode.ended !== null && bars[0] === rode.pick.moments[0] && bars.at(-1) === CLEAR && bars.length === 2,
+            `${tag}: the Twins' one bar stands to their fight's end, then the clear's caption and nothing between: ${JSON.stringify({ ended: rode.ended, steps: rode.steps, bars, laid: rode.laid, handsPressed: rode.pressed })}`);
+        } else {
+          say(rode.done && rode.ended !== null, `${tag}: the knight's own hits end the fight: ${JSON.stringify({ ended: rode.ended, steps: rode.steps, laid: rode.laid, handsPressed: rode.pressed })}`);
+        }
+        say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+      }
+    }
+  }
+
+  // THE LAND'S RULE, TOLD ONCE, ON THE BUILT PAGE (game-plan/SCREENS-run.md, Screen 19, l.1026): the first level
+  // of every land that has a rule, in each window, begun by Core.rideAt with the rules' test switch `keptAlive`
+  // (no one steers the knight; the land's rule comes to him). Nothing is set by hand: the meeting is the rules'
+  // own event, kept by the app (ui.landRuleMetAt). The notice is drawn and read back from the canvas when it
+  // comes and in its fade; it stands its stay of the world's clock and the HUD comes back; its key is kept.
+  if (only === null || only === 'landrule') {
+    /** The check's own patience, not a number of the game: the most steps a ride waits for the land's rule. */
+    const RULE_PATIENCE_STEPS = 60_000;
+    const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
+    for (const [name] of windows.filter(([n]) => oneWindow === null || n === oneWindow)) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const lands = await page.evaluate(async () => { await window.showcase.ready; return window.game.ruleLands(); });
+      say(lands.length > 0, `${name}: landrule: the data holds ${lands.length} lands with a rule to tell`);
+      await context.close();
+      for (const row of lands) {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+        const page = await context.newPage();
+        const faults = [];
+        page.on('pageerror', (e) => faults.push(String(e.message)));
+        await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+        const rode = await page.evaluate(async ({ row, patience, wantStills }) => {
+          await window.showcase.ready;
+          const g = window.game;
+          g.core.rideAt(row.level, true);
+          // The ride's own lesson is steered away at the first step, as on any ride of a profile that came this far.
+          g.core.steer(1, 0); g.advance(1); g.core.steer(0, 0);
+          await g.draw();
+          const NOTICE = 'land_rules';
+          const wrong = [];
+          const drawn = [];
+          const stills = [];
+          let met = null, shown = 0, covered = 0, steps = 0, after = null, lastTick = -1;
+          for (; steps < patience && after === null; steps++) {
+            g.advance(1);
+            const st = g.state();
+            const sc = g.screen();
+            const at = `${sc.id}/${sc.moment}`;
+            const tick = st.clock.tick;
+            if (met === null) met = g.core.ui().landRuleMetAt ?? null;
+            if (st.run.overlay !== null) {
+              // A hand over the ride holds the world's clock: skipped, as a press does (Skip is free).
+              if (met !== null && tick < met + row.stay && tick !== lastTick) { covered += 1; lastTick = tick; }
+              g.pressControl('run.card.tool_skip');
+              continue;
+            }
+            if (met === null) { if (sc.id === NOTICE && wrong.length < 4) wrong.push(`${at} at tick ${tick}, before any meeting`); continue; }
+            if (tick < met + row.stay) {
+              if (sc.id === NOTICE && sc.moment === row.moment) {
+                shown += 1;
+                // Drawn and read back at its first tick and at its last (the end of its fade).
+                if (tick === met || tick === met + row.stay - 1) {
+                  await g.draw();
+                  drawn.push({ tick, laid: g.laid() });
+                  if (wantStills) stills.push({ tick, url: document.getElementById('stage').toDataURL('image/png') });
+                }
+              } else if (wrong.length < 4) wrong.push(`${at} at tick ${tick}, in the notice's stay`);
+            } else after = at;
+          }
+          await g.draw();
+          return { met, shown, covered, wrong, drawn, stills, steps, after, laid: g.laid(), kept: (g.core.ui().lessonsSeen ?? []).includes(row.key), keptAlive: g.state().meta.start.keptAlive === true, level: g.state().meta.start.level };
+        }, { row, patience: RULE_PATIENCE_STEPS, wantStills: stills }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+        const tag = `${name}: landrule: LA${row.land}`;
+        if (rode.fault) { say(false, `${tag}: ${rode.fault}`); await context.close(); continue; }
+        for (const shot of rode.stills) writeFileSync(`${out}/landrule--${name}--la${row.land}--tick-${shot.tick}.png`, Buffer.from(shot.url.split(',')[1], 'base64'));
+        say(rode.keptAlive && rode.level === row.level && rode.met !== null, `${tag}: ${row.level}, begun as the Ride's deed begins it, the knight kept alive by the rules' test switch; the rules say the rule was met at tick ${rode.met} (${rode.steps} steps ridden)`);
+        say(rode.wrong.length === 0 && rode.shown > 0 && rode.shown + rode.covered === row.stay,
+          `${tag}: the notice ${row.moment} stands from the meeting for the whole stay of ${row.stay} ticks (${rode.shown} shown, ${rode.covered} held under a hand), and nothing else in it: ${rode.wrong.length === 0 ? 'none' : rode.wrong.join(' | ')}`);
+        say(rode.drawn.length > 0 && rode.drawn.every((d) => d.laid === `land_rules/${row.moment}`), `${tag}: the notice is laid on the canvas when drawn, at its first tick and its last: ${rode.drawn.map((d) => `${d.laid}@${d.tick}`).join(', ')}`);
+        say(rode.after !== null && rode.after.startsWith('hud/') && rode.laid === rode.after && rode.kept, `${tag}: after its stay the HUD is back (${rode.after}, laid ${rode.laid}) and its key is among the lessons seen: ${rode.kept}`);
+        say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+      }
+    }
+  }
+
+  // THE MOUSE ALONE (game-plan/GAME-PLAN-settings.md l.274, LR90; BALANCE-feel.md l.282): on the built live page
+  // in the computer's window, by real presses and moves of a mouse and nothing else: the Settings' gear on the
+  // Title, Controls, Mouse control to Steer (and, the second time, Hold click to steer), Back, Ride. Then the
+  // knight rides toward the pointer beyond the dead zone and stands with the pointer on him; with Hold click to
+  // steer he rides only while the left button is held on the field, and a press on a control of the interface
+  // (Pause) does not steer. The distances are the data's; the pointer is laid by the view's rectangle.
+  if (only === null || only === 'mouse') {
+    const name = windows[0][0];
+    for (const hold of [false, true]) {
+      const tag = `${name}: mouse${hold ? ', Hold click to steer' : ''}`;
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+      /** The middle of a control of the screen showing, in the page's own points; null where it is not laid or takes no press. */
+      const middle = (id) => run((id) => {
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const k = window.game.controls().find((b) => b.id === id && b.enabled && !b.unseen);
+        return k ? { x: r.left + ((k.x + k.width / 2) / c.width) * r.width, y: r.top + ((k.y + k.height / 2) / c.height) * r.height } : null;
+      }, id);
+      const click = async (id) => { const at = await middle(id); if (at === null || at.fault) return false; await page.mouse.click(at.x, at.y); return true; };
+      /** The ride as the rules hold it, and where a point `ahead` L to the knight's right lies on the page. */
+      const ride = (ahead = 0) => run((ahead) => {
+        const g = window.game;
+        const s = g.state();
+        if (s === null) return null;
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const data = g.core.data;
+        const px = (x, y) => ({ x: r.left + ((x - (s.view.x - s.view.w / 2)) / s.view.w) * r.width, y: r.top + ((y - (s.view.y - s.view.h / 2)) / s.view.h) * r.height });
+        return {
+          tick: s.clock.tick, screen: g.screen(), steer: { ...s.rider.steer }, pos: { ...s.rider.pos }, speed: Math.hypot(s.rider.vel.x, s.rider.vel.y), full: s.build.derived.mountSpeed,
+          overlay: s.run.overlay !== null, at: px(s.rider.pos.x + ahead, s.rider.pos.y),
+          deadzone: data.number('mouse_steer_deadzone_L'), fullL: data.number('mouse_steer_full_L'), fullTilt: data.number('steer_full_tilt'),
+          settle: Math.ceil((data.number('rider_accel_s') + data.number('rider_stop_s')) * data.stepHz),
+        };
+      }, ahead);
+      /** Wait until the rules have stepped `steps` ticks more. */
+      const stepped = async (steps) => { const from = (await ride())?.tick ?? 0; return until((to) => (window.game.state()?.clock.tick ?? 0) >= to, 20000, from + steps); };
+      const tilt = (r) => Math.hypot(r.steer.x, r.steer.y);
+      /** The float's own slack under the full speed (a rounding of arithmetic, not a number of the game). */
+      const SLACK = 1e-9;
+
+      await page.goto(`${site.url}?mode=live&window=${name}`);
+      await run(async () => { await window.showcase.ready; });
+      // The route, by clicks alone.
+      const route = [];
+      route.push(['settings', await click('settings')]);
+      await until(() => window.game.screen().id === 'settings' && window.game.controls().some((c) => c.id === 'menu.settings.group_controls' && c.enabled), 20000);
+      route.push(['menu.settings.group_controls', await click('menu.settings.group_controls')]);
+      await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_control_mode:more' && c.enabled), 20000);
+      const dimmed = (await middle('setting:mouse_steer_hold_required')) === null;
+      route.push(['setting:mouse_control_mode:more', await click('setting:mouse_control_mode:more')]);
+      await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_steer_hold_required' && c.enabled), 20000);
+      if (hold) route.push(['setting:mouse_steer_hold_required', await click('setting:mouse_steer_hold_required')]);
+      const set = await run(() => ({ mode: String(window.game.core.store.setting('mouse_control_mode')), hold: String(window.game.core.store.setting('mouse_steer_hold_required')) }));
+      route.push(['back', await click('back')]);
+      await until(() => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), 20000);
+      route.push(['menu.title.ride', await click('menu.title.ride')]);
+      const riding = await until(() => window.game.state() !== null && window.game.state().clock.tick > 0, 60000);
+      say(route.every(([, went]) => went) && riding && dimmed && set.mode === 'steer' && (set.hold === 'on') === hold,
+        `${tag}: the route by clicks alone: ${route.map(([id, went]) => `${id}${went ? '' : ' (NOT LAID)'}`).join(', ')}; Hold click to steer took no press before Steer: ${dimmed}; the settings then: ${JSON.stringify(set)}; the ride begun: ${riding}`);
+
+      // The ride's lesson draws the mouse's own icon, by the way it steers (the device told at the press of Ride).
+      const first = await ride();
+      const lesson = `teach_ride_mouse_${hold ? 'hold' : 'point'}`;
+      const device = await run(() => window.game.core.ui().lesson?.device ?? null);
+      // With Hold click to steer nothing rides until the button is held, and the lesson stands. Without it the
+      // pointer, still where Ride was pressed, steers from the first step, and the lesson "fades as soon as the
+      // player steers" (game-plan/SCREENS-run.md l.907): the device told is read, and that he rode at once.
+      if (hold) say(first !== null && !first.fault && device === 'mouse_hold' && first.screen.id === 'teach_captions' && String(first.screen.moment).startsWith(lesson), `${tag}: the device told is ${device} and the ride's lesson is the mouse's (${lesson}): ${JSON.stringify(first?.screen)}`);
+      else say(first !== null && !first.fault && device === 'mouse_point' && (first.screen.id === 'hud' ? tilt(first) > 0 : String(first.screen.moment).startsWith(lesson)), `${tag}: the device told is ${device}; the pointer, where Ride was pressed, steers from the first step, so the lesson (${lesson}) is over at once: ${JSON.stringify({ screen: first?.screen, steer: first?.steer })}`);
+      if (stills) await page.screenshot({ path: `${out}/mouse--${name}--${hold ? 'hold' : 'point'}--lesson.png` });
+
+      // The pointer on the knight: inside the dead zone he stands.
+      let r = await ride(0);
+      await page.mouse.move(r.at.x, r.at.y);
+      await stepped(r.settle * 2);
+      const onHim = await ride(0);
+      say(tilt(onHim) === 0 && onHim.speed === 0, `${tag}: the pointer on the knight (inside ${onHim.deadzone} L): no steer and no speed: ${JSON.stringify({ steer: onHim.steer, speed: onHim.speed })}`);
+
+      // The pointer beyond the full distance, to his right.
+      const beyond = r.fullL + (r.fullL - r.deadzone);
+      r = await ride(beyond);
+      await page.mouse.move(r.at.x, r.at.y, { steps: 3 });
+      await stepped(r.settle * 2);
+      const far = await ride(0);
+      if (!hold) {
+        say(far.steer.x > 0 && far.speed >= far.full - SLACK && far.pos.x > onHim.pos.x,
+          `${tag}: the pointer ${beyond} L to his right (the full distance is ${far.fullL} L): he rides to it at the full speed: ${JSON.stringify({ steer: far.steer, speed: far.speed, full: far.full, from: onHim.pos.x, to: far.pos.x })}`);
+      } else {
+        say(tilt(far) === 0 && far.speed === 0 && far.pos.x === onHim.pos.x, `${tag}: the pointer ${beyond} L to his right, no button held: no steer, he stands: ${JSON.stringify({ steer: far.steer, speed: far.speed })}`);
+        await page.mouse.down();
+        await stepped(r.settle * 2);
+        const held = await ride(0);
+        say(held.steer.x > 0 && held.speed >= held.full - SLACK && held.pos.x > far.pos.x,
+          `${tag}: the left button held on the field: he rides to the pointer at the full speed: ${JSON.stringify({ steer: held.steer, speed: held.speed, full: held.full, from: far.pos.x, to: held.pos.x })}`);
+        await page.mouse.up();
+        await stepped(r.settle * 2);
+        const let_go = await ride(0);
+        say(tilt(let_go) === 0 && let_go.speed === 0, `${tag}: the button let go: no steer, he stands: ${JSON.stringify({ steer: let_go.steer, speed: let_go.speed })}`);
+      }
+
+      // A press on a control of the interface (Pause) does not steer: the press is the control's.
+      const pauseId = await run(() => window.game.controls().find((c) => c.enabled && !c.unseen && /pause/.test(c.id))?.id ?? null);
+      const pauseAt = pauseId === null ? null : await middle(pauseId);
+      if (pauseAt === null) say(false, `${tag}: the HUD lays no Pause to press: ${JSON.stringify(pauseId)}`);
+      else {
+        // Brought back onto the knight first, so nothing rides while the pointer goes to the control.
+        r = await ride(0);
+        if (hold) { await page.mouse.move(pauseAt.x, pauseAt.y, { steps: 3 }); }
+        else { await page.mouse.move(r.at.x, r.at.y); await stepped(r.settle * 2); await page.mouse.move(pauseAt.x, pauseAt.y); }
+        const before = await ride(0);
+        await page.mouse.down();
+        const paused = await until(() => window.game.screen().id === 'pause', 20000);
+        const under = await ride(0);
+        await page.mouse.up();
+        say(paused && (hold ? tilt(under) === 0 && under.pos.x === before.pos.x && under.pos.y === before.pos.y : under.tick - before.tick <= r.settle),
+          `${tag}: a press on ${pauseId}: the Pause opens${hold ? ' and the press steered nothing (he stands where he stood)' : ''}: ${JSON.stringify({ screen: under.screen, steer: under.steer, ticks: under.tick - before.tick })}`);
+      }
+      say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
+    }
+  }
+
+  // THE TOLD FACING SIDE (R101, the input `face`; game-plan/GAME-PLAN-systems.md l.93, D4; GAME-PLAN-settings.md
+  // l.49, l.51, l.279): on the built live page in the computer's window. By the mouse: Mouse control set to Face
+  // by clicks, then the pointer's side of the knight is told, taken away when the pointer leaves the window, and
+  // the mouse steers nothing (the keys do). By the controller: Right-stick facing turned on by a click, then the
+  // right stick's lean past the dead zone is told and its letting go takes it away. What is read is the rules'
+  // own: state.rider.faceTold and the ride's log. The dead zone and the distance are the data's.
+  if (only === null || only === 'face') {
+    const name = windows[0][0];
+    for (const by of ['mouse', 'stick']) {
+      const tag = `${name}: face by the ${by === 'mouse' ? 'mouse' : 'right stick'}`;
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      // The controller of this check: both sticks at rest, no button down; `aim` leans its right stick.
+      await page.addInitScript((there) => {
+        window.__aim = [0, 0];
+        const pad = { connected: true, get axes() { return [0, 0, window.__aim[0], window.__aim[1]]; }, buttons: Array.from({ length: 17 }, () => ({ pressed: false })) };
+        navigator.getGamepads = () => (there ? [pad] : []);
+      }, by === 'stick');
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+      const middle = (id) => run((id) => {
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const k = window.game.controls().find((b) => b.id === id && b.enabled && !b.unseen);
+        return k ? { x: r.left + ((k.x + k.width / 2) / c.width) * r.width, y: r.top + ((k.y + k.height / 2) / c.height) * r.height } : null;
+      }, id);
+      const click = async (id) => { const at = await middle(id); if (at === null || at.fault) return false; await page.mouse.click(at.x, at.y); return true; };
+      /** The ride as the rules hold it: the told side, the log's `face` and `steer` inputs, and where a point `ahead` L to the knight's right lies on the page. */
+      const ride = (ahead = 0) => run((ahead) => {
+        const g = window.game;
+        const s = g.state();
+        if (s === null) return null;
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const inputs = g.replay().inputs;
+        const faces = inputs.filter((i) => i.type === 'face');
+        return {
+          tick: s.clock.tick, told: s.rider.faceTold ?? null, faces: faces.length, last: faces.at(-1) ?? null, steers: inputs.filter((i) => i.type === 'steer').length, steer: { ...s.rider.steer },
+          at: { x: r.left + ((s.rider.pos.x + ahead - (s.view.x - s.view.w / 2)) / s.view.w) * r.width, y: r.top + ((s.rider.pos.y - (s.view.y - s.view.h / 2)) / s.view.h) * r.height },
+          reach: g.core.data.number('mouse_steer_full_L'), dead: g.core.data.number('gamepad_deadzone'), wait: g.core.data.stepHz,
+        };
+      }, ahead);
+      const stepped = async (steps) => { const from = (await ride())?.tick ?? 0; return until((to) => (window.game.state()?.clock.tick ?? 0) >= to, 20000, from + steps); };
+      const aim = (x, y) => run(([x, y]) => { window.__aim = [x, y]; }, [x, y]);
+
+      await page.goto(`${site.url}?mode=live&window=${name}`);
+      await run(async () => { await window.showcase.ready; });
+      if (by === 'stick') await until(() => window.game.core.ui().attached?.controller === true || window.game.controls().length > 0, 20000);
+      // The route, by clicks alone.
+      const route = [];
+      route.push(['settings', await click('settings')]);
+      await until(() => window.game.screen().id === 'settings' && window.game.controls().some((c) => c.id === 'menu.settings.group_controls' && c.enabled), 20000);
+      route.push(['menu.settings.group_controls', await click('menu.settings.group_controls')]);
+      if (by === 'mouse') {
+        await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_control_mode:more' && c.enabled), 20000);
+        // Off, Steer, Face: two steps on.
+        for (const want of ['steer', 'face']) {
+          route.push(['setting:mouse_control_mode:more', await click('setting:mouse_control_mode:more')]);
+          await until((want) => String(window.game.core.store.setting('mouse_control_mode')) === want, 20000, want);
+        }
+      } else {
+        await until(() => window.game.controls().some((c) => c.id === 'setting:right_stick_facing' && c.enabled), 20000);
+        route.push(['setting:right_stick_facing', await click('setting:right_stick_facing')]);
+        await until(() => String(window.game.core.store.setting('right_stick_facing')) === 'on', 20000);
+      }
+      const set = await run(() => ({ mode: String(window.game.core.store.setting('mouse_control_mode')), stick: String(window.game.core.store.setting('right_stick_facing')) }));
+      route.push(['back', await click('back')]);
+      await until(() => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), 20000);
+      route.push(['menu.title.ride', await click('menu.title.ride')]);
+      const riding = await until(() => window.game.state() !== null && window.game.state().clock.tick > 0, 60000);
+      say(route.every(([, went]) => went) && riding && (by === 'mouse' ? set.mode === 'face' && set.stick === 'off' : set.stick === 'on' && set.mode === 'off'),
+        `${tag}: the route by clicks alone: ${route.map(([id, went]) => `${id}${went ? '' : ' (NOT LAID)'}`).join(', ')}; the settings then: ${JSON.stringify(set)}; the ride begun: ${riding}`);
+
+      let r = await ride();
+      if (r === null || r.fault) { say(false, `${tag}: no ride to read: ${JSON.stringify(r)}`); await context.close(); continue; }
+      const tell = async (what, act) => { await act(); await stepped(r.wait); const now = await ride(); return { what, told: now.told, faces: now.faces, last: now.last, steers: now.steers }; };
+      if (by === 'mouse') {
+        const right = await tell('the pointer to his right', async () => { const at = (await ride(r.reach)).at; await page.mouse.move(at.x, at.y, { steps: 3 }); });
+        const left = await tell('the pointer to his left', async () => { const at = (await ride(-r.reach)).at; await page.mouse.move(at.x, at.y, { steps: 3 }); });
+        say(right.told === 1 && right.last?.side === 1 && left.told === -1 && left.last?.side === -1 && left.faces === right.faces + 1,
+          `${tag}: the pointer ${r.reach} L to his right tells 1, to his left -1, each sent once: ${JSON.stringify({ right, left })}`);
+        say(left.steers === 0, `${tag}: the mouse steers nothing while Mouse control is Face (one mouse never has two jobs, D4): steer inputs ${left.steers}`);
+        if (stills) await page.screenshot({ path: `${out}/face--${name}--mouse--left.png` });
+        const gone = await tell('the pointer out of the window', () => run(() => { document.documentElement.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' })); }));
+        say(gone.told === null && gone.last !== null && !('side' in gone.last) && gone.faces === left.faces + 1, `${tag}: the pointer leaves the window: the told side is taken away by an input with no side: ${JSON.stringify(gone)}`);
+        const back = await tell('the pointer back, to his right', async () => { const at = (await ride(r.reach)).at; await page.mouse.move(at.x, at.y, { steps: 3 }); });
+        // On its way back it crosses him from the left, where it was: more than one telling may be logged.
+        say(back.told === 1 && back.last?.side === 1 && back.faces > gone.faces, `${tag}: the pointer back in the window tells again: ${JSON.stringify(back)}`);
+        // The keys steer while the pointer aims (BALANCE-feel.md l.282): he is steered to the left, the told side stays the pointer's.
+        await page.keyboard.down('a');
+        await stepped(r.wait);
+        const keyed = await ride();
+        await page.keyboard.up('a');
+        say(keyed.steer.x < 0 && keyed.told === 1 && keyed.faces === back.faces, `${tag}: a key steers him left while the pointer, to his right, still tells 1: ${JSON.stringify({ steer: keyed.steer, told: keyed.told, faces: keyed.faces })}`);
+      } else {
+        const HALF = 2;
+        const inside = await tell('the right stick inside the dead zone', () => aim(r.dead / HALF, 0));
+        say(inside.told === null && inside.faces === 0, `${tag}: the right stick at ${r.dead / HALF}, inside the dead zone (${r.dead}): nothing told: ${JSON.stringify(inside)}`);
+        const right = await tell('the right stick to the right', () => aim(1, 0));
+        const left = await tell('the right stick to the left', () => aim(-1, 0));
+        say(right.told === 1 && right.last?.side === 1 && left.told === -1 && left.last?.side === -1 && left.faces === right.faces + 1,
+          `${tag}: the right stick leaning right tells 1, left -1, each sent once: ${JSON.stringify({ right, left })}`);
+        if (stills) await page.screenshot({ path: `${out}/face--${name}--stick--left.png` });
+        const up = await tell('the right stick straight up', () => aim(0, -1));
+        say(up.told === -1 && up.faces === left.faces, `${tag}: the right stick straight up keeps the side that stood: ${JSON.stringify(up)}`);
+        const gone = await tell('the right stick let go', () => aim(0, 0));
+        say(gone.told === null && gone.last !== null && !('side' in gone.last) && gone.faces === left.faces + 1, `${tag}: the right stick let go: the told side is taken away by an input with no side: ${JSON.stringify(gone)}`);
+        say(gone.steers === 0, `${tag}: the right stick steers nothing: steer inputs ${gone.steers}`);
+      }
+      say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
+    }
+  }
+  // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): NO RIDE BEGINS ON STAND-INS OF A PACK THAT EXISTS.
+  // "(e) The test: on a device answering 2048 with a pack of 4096 the press shows the plate and no tick runs;
+  // with the pack standing at the second asking the ride begins and the player sees nothing of it; with the
+  // round after's packs of at most 2048 px the same device rides painted (that last one when the sheets' packs
+  // have landed; name it owed until then)." The presses are a mouse's and a key's own, through the page's
+  // listeners: `pressControl` is a tool's door and is asked nothing (src/app/game.ts).
+  if (only === null || only === 'refused') {
+    /** The page by the clock, in its own window (the first four cases); the reference windows by their names (1b). */
+    const name = 'live';
+    /** The largest side a picture may have on the device of this check (WebGL's own word for it, MAX_TEXTURE_SIZE). */
+    const MAX_TEXTURE_SIZE = 0x0D33;
+    const sides = packs.flatMap((pack) => JSON.parse(readFileSync(`${packsAt}/${pack}/pack.json`, 'utf8')).sheets.filter((sheet) => typeof sheet.width === 'number').map((sheet) => Math.max(sheet.width, sheet.height)));
+    const largest = sides.length > 0 ? Math.max(...sides) : 0;
+    /** A device that takes no sheet of the built site: half the largest sheet's side. */
+    const HALF = 2;
+    const small = largest / HALF;
+    const open = async ({ side = null, standIns = false, failFirst = false, driven = null, view = { width: 1280, height: 720 } } = {}) => {
+      const context = await browser.newContext({ viewport: view, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      if (side !== null) await page.addInitScript(([word, side]) => {
+        const real = WebGL2RenderingContext.prototype.getParameter;
+        WebGL2RenderingContext.prototype.getParameter = function (p) { return p === word ? side : real.call(this, p); };
+      }, [MAX_TEXTURE_SIZE, side]);
+      // Every screen the page shows, in order, a change a line: what the player saw.
+      await page.addInitScript(() => {
+        window.__seen = [];
+        const look = () => {
+          const g = window.game;
+          if (g !== undefined) { const id = g.screen().id; if (window.__seen.at(-1) !== id) window.__seen.push(id); }
+          requestAnimationFrame(look);
+        };
+        requestAnimationFrame(look);
+      });
+      const asks = [];
+      page.on('request', (r) => { const m = /assets\/([^/]+)\/pack\.json/.exec(r.url()); if (m) asks.push(m[1]); });
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+      const middle = (id) => run((id) => {
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const k = window.game.controls().find((b) => b.id === id && b.enabled && !b.unseen);
+        return k ? { x: r.left + ((k.x + k.width / 2) / c.width) * r.width, y: r.top + ((k.y + k.height / 2) / c.height) * r.height } : null;
+      }, id);
+      const click = async (id) => { const at = await middle(id); if (at === null || at.fault) return false; await page.mouse.click(at.x, at.y); return true; };
+      const stands = () => run(() => {
+        const g = window.game;
+        const s = g.state();
+        return { screen: g.screen(), tick: s?.clock.tick ?? null, runs: g.core.store.runsStarted(), asking: g.core.asking?.() ?? null, refused: g.core.refused?.() ?? null, world: g.world(), seen: [...window.__seen], controls: g.controls().filter((c) => c.enabled).map((c) => c.id) };
+      });
+      if (failFirst) {
+        // The land's pack of the first level is lost once on the way, and comes at the second asking.
+        let lost = false;
+        await page.route(/assets\/[^/]+\/pack\.json/, async (route) => {
+          const pack = /assets\/([^/]+)\/pack\.json/.exec(route.request().url())[1];
+          if (pack !== 'common' && !lost) { lost = true; await route.abort(); return; }
+          await route.continue();
+        });
+      }
+      // The page by the clock in its own window; or, driven, a reference window by its name (drawn when asked).
+      await page.goto(driven === null ? `${site.url}?mode=live${standIns ? '&standins=ride' : ''}` : `${site.url}?mode=capture&scene=game&window=${driven}`);
+      await run(async () => { await window.showcase.ready; });
+      if (driven !== null) await run(async () => { await window.game.draw(); });
+      await until(() => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), 20000);
+      return { context, page, faults, asks, run, until, click, stands };
+    };
+    const RIDE = 'menu.title.ride';
+    const PLATE = 'land_refused';
+    const AGAIN = 'land.try_again';
+    if (packs.length === 0 || largest === 0) {
+      console.log(`page-check: NOTE  ${name}: refused: the built site holds no pack of the painted world, so there is nothing to refuse (OWED on this machine)`);
+    } else {
+      // 1. The device takes no sheet: the press shows the plate and no tick runs.
+      {
+        const tag = `${name}: refused, a device of ${small} px against sheets of up to ${largest} px`;
+        const p = await open({ side: small });
+        const before = await p.stands();
+        const clicked = await p.click(RIDE);
+        // The plate stands when its form has come and its controls are laid.
+        const plated = await p.until((id) => window.game.screen().id === id && window.game.controls().some((c) => c.enabled), 30000, PLATE);
+        const at = await p.stands();
+        say(clicked && plated && at.tick === null && at.runs === before.runs && at.world.level === null && at.world.faults.length > 0,
+          `${tag}: Ride by a click shows the plate, no run stands and none is counted, the land is left: ${JSON.stringify({ clicked, plated, screen: at.screen, tick: at.tick, runs: [before.runs, at.runs], level: at.world.level, faults: at.world.faults, seen: at.seen })}`);
+        say(JSON.stringify(at.controls) === JSON.stringify([AGAIN, 'back']), `${tag}: the plate's controls are TRY AGAIN and the way back, no third: ${JSON.stringify(at.controls)}`);
+        // The land's pack was asked for twice by the one press (the second asking with no word), the common pack as often as it did not stand.
+        const land = p.asks.filter((pack) => pack !== 'common').length;
+        say(land === 2, `${tag}: the land's pack was asked for twice by the one press: ${JSON.stringify(p.asks)}`);
+        if (stills) await p.page.screenshot({ path: `${out}/refused--${name}--plate.png` });
+        // TRY AGAIN asks again, as often as pressed; the plate stays.
+        const again = await p.click(AGAIN);
+        await p.until((n) => window.game.core.asking() === false && window.game.screen().id === 'land_refused' && n >= 0, 30000, 0);
+        const second = await p.stands();
+        say(again && second.screen.id === PLATE && second.tick === null && second.runs === before.runs && p.asks.filter((pack) => pack !== 'common').length === land + 2,
+          `${tag}: TRY AGAIN asks the door again (twice more) and the plate stays: ${JSON.stringify({ again, screen: second.screen, asks: p.asks })}`);
+        // The back input: the Title of a fresh launch.
+        await p.page.keyboard.press('Escape');
+        const titled = await p.until(() => window.game.screen().id === 'title', 20000);
+        const title = await p.stands();
+        say(titled && JSON.stringify(title.screen) === JSON.stringify(before.screen) && title.refused === null && title.tick === null && title.runs === before.runs,
+          `${tag}: Escape on the plate gives the Title as it stood before the press: ${JSON.stringify({ before: before.screen, after: title.screen, runs: title.runs })}`);
+        // And by a key: the focus on Ride, Enter: the plate again.
+        // The keys' focus is brought to Ride, a Tab a control, never more of them than the Title has controls.
+        let focused = await p.run(() => window.game.focus());
+        for (let n = 0; focused !== RIDE && n < title.controls.length; n++) { await p.page.keyboard.press('Tab'); focused = await p.run(() => window.game.focus()); }
+        if (focused === 'menu.title.ride') await p.page.keyboard.press('Enter');
+        const byKey = focused === 'menu.title.ride' && await p.until((id) => window.game.screen().id === id, 30000, PLATE);
+        const keyed = await p.stands();
+        say(byKey && keyed.tick === null && keyed.runs === before.runs, `${tag}: Ride by a key shows the plate too: ${JSON.stringify({ focused, screen: keyed.screen, tick: keyed.tick })}`);
+        // One action in focus on the plate, and it is taken by the key: TRY AGAIN asks the door again.
+        await p.until(() => window.game.controls().some((c) => c.enabled), 30000);
+        const on = await p.run(() => window.game.focus());
+        const asksBefore = p.asks.length;
+        await p.page.keyboard.press('Enter');
+        await p.until((n) => window.game.core.asking() === false && window.game.screen().id === 'land_refused' && n >= 0, 30000, 0);
+        say(on === AGAIN && p.asks.length > asksBefore, `${tag}: the keys' focus on the plate is TRY AGAIN, and Enter asks the door again: ${JSON.stringify({ on, asks: [asksBefore, p.asks.length] })}`);
+        if (stills) { await p.until(() => window.game.controls().some((c) => c.enabled), 30000); await p.run(() => window.game.draw?.()); await p.page.screenshot({ path: `${out}/refused--${name}--plate-keys.png` }); }
+        say(p.faults.length === 0, `${tag}: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
+        await p.context.close();
+      }
+      // 1b. The plate in every reference window (driven: the page draws when asked): its two controls and no third, each whole inside the window.
+      for (const [other, size] of windows) {
+        const tag = `${other}: refused, a device of ${small} px against sheets of up to ${largest} px`;
+        // The page's window is the reference window's own size: a pixel of the still is a pixel of the window.
+        const p = await open({ side: small, driven: other, view: { width: size.width, height: size.height } });
+        const clicked = await p.click(RIDE);
+        // Each drawing waits for what the page asked for: the door's answer, then the plate's form.
+        const drawn = await p.run(async (id) => {
+          const g = window.game;
+          const LOOKS = 8;
+          for (let n = 0; n < LOOKS; n++) { await g.draw(); if (g.screen().id === id && g.controls().some((c) => c.enabled)) return true; }
+          return false;
+        }, PLATE);
+        const at = await p.stands();
+        const boxes = await p.run(() => window.game.controls().filter((c) => c.enabled).map((c) => ({ id: c.id, x: c.x, y: c.y, width: c.width, height: c.height })));
+        const inside = Array.isArray(boxes) && boxes.every((b) => b.x >= 0 && b.y >= 0 && b.x + b.width <= size.width && b.y + b.height <= size.height);
+        say(clicked && drawn === true && at.tick === null && JSON.stringify(at.controls) === JSON.stringify([AGAIN, 'back']) && inside && p.faults.length === 0,
+          `${tag}: the plate stands with TRY AGAIN and the way back, each whole in the window, and no run: ${JSON.stringify({ clicked, drawn, screen: at.screen, tick: at.tick, controls: at.controls, inside, boxes, faults: p.faults })}`);
+        if (stills) await p.page.screenshot({ path: `${out}/refused--${other}--plate.png` });
+        // The second ruling, 5: by the keys the ring stands on TRY AGAIN (a Tab a stop, never more of them than the view has controls).
+        let on = null;
+        for (let n = 0; on !== AGAIN && Array.isArray(boxes) && n <= boxes.length; n++) { await p.page.keyboard.press('Tab'); on = await p.run(() => window.game.focus()); }
+        await p.run(() => window.game.draw());
+        say(on === AGAIN, `${tag}: by the keys the focus stands on TRY AGAIN: ${JSON.stringify({ on })}`);
+        if (stills) await p.page.screenshot({ path: `${out}/refused--${other}--plate-keys.png` });
+        await p.context.close();
+      }
+      // 2. The pack stands at the second asking: the ride begins and the player sees nothing of it.
+      {
+        const tag = `${name}: refused, the land's pack lost once on the way`;
+        const p = await open({ failFirst: true });
+        const before = await p.stands();
+        const clicked = await p.click(RIDE);
+        const rides = await p.until(() => (window.game.state()?.clock.tick ?? 0) > 0, 30000);
+        const at = await p.stands();
+        say(clicked && rides && at.world.painted === true && !at.seen.includes(PLATE) && at.runs === before.runs + 1,
+          `${tag}: the ride begins painted, one run counted, and no plate was shown: ${JSON.stringify({ clicked, rides, screen: at.screen, tick: at.tick, painted: at.world.painted, runs: [before.runs, at.runs], seen: at.seen, faults: at.world.faults })}`);
+        say(p.asks.filter((pack) => pack !== 'common').length === 2, `${tag}: the land's pack was asked for twice: ${JSON.stringify(p.asks)}`);
+        say(p.faults.length === 0, `${tag}: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
+        await p.context.close();
+      }
+      // 3. A device that takes every sheet: asked once, the ride begins painted.
+      {
+        const tag = `${name}: refused, a device that takes every sheet`;
+        const p = await open();
+        const before = await p.stands();
+        const clicked = await p.click(RIDE);
+        const rides = await p.until(() => (window.game.state()?.clock.tick ?? 0) > 0, 30000);
+        const at = await p.stands();
+        say(clicked && rides && at.world.painted === true && !at.seen.includes(PLATE) && at.runs === before.runs + 1 && at.world.faults.length === 0 && p.asks.filter((pack) => pack !== 'common').length === 1,
+          `${tag}: the ride begins painted, the land's pack asked for once: ${JSON.stringify({ clicked, rides, screen: at.screen, painted: at.world.painted, runs: [before.runs, at.runs], seen: at.seen, asks: p.asks })}`);
+        say(p.faults.length === 0, `${tag}: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
+        await p.context.close();
+      }
+      // 4. (d) The one named switch: a page that says so rides on stand-ins on the device that takes no sheet.
+      {
+        const tag = `${name}: refused, the switch standins=ride on a device of ${small} px`;
+        const p = await open({ side: small, standIns: true });
+        const clicked = await p.click(RIDE);
+        const rides = await p.until(() => (window.game.state()?.clock.tick ?? 0) > 0, 30000);
+        const at = await p.stands();
+        say(clicked && rides && at.world.painted === false && !at.seen.includes(PLATE) && at.world.faults.length > 0,
+          `${tag}: the ride begins on its stand-ins, said by the page's own list: ${JSON.stringify({ clicked, rides, screen: at.screen, painted: at.world.painted, seen: at.seen, faults: at.world.faults })}`);
+        await p.context.close();
+      }
+      // 5. OWED: with the round after's packs of at most 2048 px the same device rides painted.
+      const NARROW = 2048;
+      if (largest <= NARROW) {
+        const tag = `${name}: refused, a device of ${NARROW} px against sheets of up to ${largest} px`;
+        const p = await open({ side: NARROW });
+        const clicked = await p.click(RIDE);
+        const rides = await p.until(() => (window.game.state()?.clock.tick ?? 0) > 0, 30000);
+        const at = await p.stands();
+        say(clicked && rides && at.world.painted === true && !at.seen.includes(PLATE), `${tag}: the ride begins painted: ${JSON.stringify({ clicked, rides, painted: at.world.painted, seen: at.seen, faults: at.world.faults })}`);
+        await p.context.close();
+      } else console.log(`page-check: NOTE  ${name}: refused: OWED: a device of ${NARROW} px rides painted once no sheet of the built site is larger (the largest today: ${largest} px)`);
     }
   }
 } finally {

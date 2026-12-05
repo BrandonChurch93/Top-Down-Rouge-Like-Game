@@ -67,13 +67,34 @@ export interface KitPart {
   ink_colour?: string;
   /**
    * When the picture is held in memory (KIT 7, the kit's painter's mail of Dec 3, 2026, 12:31 PM MT): "menus"
-   * is a picture no screen of a ride draws, let go while a ride runs; "run", any other word and none stay.
+   * is a picture no screen of a ride draws, let go while a ride runs; "over" one that only screens over a land
+   * draw when its ride neither goes nor stands still, let go while it does (`Hold`); "run", any other word and
+   * none stay.
    */
   hold?: string;
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
+  /**
+   * A plate whose painted run is one unit of that many px over and over, a stud in each, the stud from `stud[0]`
+   * to `stud[1]` px of the unit (SCHEMA.md l.632; compose.py `unit_run`: "the two caps are laid whole and the run
+   * in whole units, each stud at its painted shape and evenly apart, the plain rail between cut or run on,
+   * nothing stretched"). The stronger form's band (bar.boss.dread) is the one row that holds it.
+   */
+  unit?: number;
+  stud?: [number, number];
+  /**
+   * The slicing record's own kind where it is none of the register's three. "stretch" (SCHEMA.md l.634): "the
+   * whole picture is resampled once to the element's box and never cut, mirrored or tiled" (the band's floor,
+   * bar.boss.dread.floor). Any other word is not read.
+   */
+  kit_kind?: string;
 }
+
+/** The record's kind of a picture laid whole on its box, whatever the box's shape. */
+export const STRETCH = 'stretch';
+/** One piece of a run laid in units, in the picture's own px: `width` px read from column `from`, laid `at` px right of the left cap. */
+export interface UnitPiece { at: number; from: number; width: number }
 
 /** `features` is the face's OpenType features as the styles word them (src/data/ui/styles.json `features`): the lining, tabular figures the screens were composed with. */
 export interface KitFace { family: string; file: string; weights: string; features?: string }
@@ -111,7 +132,11 @@ export type ByCode = Ramp | Dashed | Glyph;
  * `originals` is the pack's mark: each original's path and its sha256 (read by `npm run marks`, not by the painter).
  * `by_code` are the parts with no picture that the record draws by code, by the layout's name of the part.
  */
-export interface KitRegister { version: number; originals?: Record<string, string>; fonts: { display?: KitFace }; parts: Record<string, KitPart>; by_code?: Record<string, ByCode> }
+export interface KitRegister {
+  version: number; originals?: Record<string, string>; fonts: { display?: KitFace }; parts: Record<string, KitPart>; by_code?: Record<string, ByCode>;
+  /** The screens that ask the time over a ride (`asksOver`), by their ids: the kit's builder's list, written by its tool (pipeline/art/ui_kit.mjs `asksOver`). */
+  over_screens?: readonly string[];
+}
 
 /** The register of a tree with no pack: every part is a stand-in and the words keep the stand-in face. */
 export const NO_KIT: KitRegister = { version: 0, fonts: {}, parts: {} };
@@ -221,7 +246,9 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
     if (fault === null) byCode[name] = row as ByCode;
     else faults.push(`${name} ${fault}`);
   }
-  return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts, ...(Object.keys(byCode).length > 0 ? { by_code: byCode } : {}) }, faults };
+  // The screens that ask the time over a ride: a list of names, or none (a list that is no list of names is no fault of a part and names no screen).
+  const over = Array.isArray(raw.over_screens) && raw.over_screens.every((id) => typeof id === 'string' && id.length > 0) ? (raw.over_screens as string[]) : undefined;
+  return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts, ...(Object.keys(byCode).length > 0 ? { by_code: byCode } : {}), ...(over !== undefined ? { over_screens: [...over] } : {}) }, faults };
 }
 
 // Read at build time: nothing is loaded from this path by the page. The pattern is relative to this file.
@@ -248,7 +275,7 @@ export interface Piece { part: string; state?: string; pt: number; unit?: number
  */
 export type Laid =
   | { kind: 'stand_in' }
-  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true; ink?: string }
+  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true; ink?: string; /** A plate with `unit`: its run between the caps, piece by piece, in place of the one stretched run. */ units?: UnitPiece[] }
   | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number; turned?: true; ink?: string }
   | { kind: 'tiles'; part: string; address: string; tiles: FloorTile[] };
 
@@ -300,6 +327,11 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
   if (row.kind === 'piece') {
     // A floor used as a part of its own is cropped to the box at its own scale (a field has no top: never turned).
     if (isPlain(row.px_per_pt) && row.px_per_pt > 0) return { kind: 'tiles', part: name, address, tiles: floorTiles(row.size, piece.pt / row.px_per_pt, rect) };
+    // The record's `stretch`: the whole picture on the box, resampled once (its bleed outside the box, as any picture's).
+    if (row.kit_kind === STRETCH) {
+      const [sx, sy] = [rect.width / innerW, rect.height / innerH];
+      return { kind: 'whole', part: name, address, x: rect.x - bleed.left * sx, y: rect.y - bleed.top * sy, width: w * sx, height: h * sy, ...how };
+    }
     // Any other piece is laid whole at its own shape, as large as the box holds, centred (the compose tool's `object-fit: contain`).
     const s = Math.min(rect.width / innerW, rect.height / innerH);
     return { kind: 'whole', part: name, address, x: rect.x + (rect.width - innerW * s) / 2 - bleed.left * s, y: rect.y + (rect.height - innerH * s) / 2 - bleed.top * s, width: w * s, height: h * s, ...how };
@@ -314,13 +346,54 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
   if (acrossX > 0) scale = Math.min(scale, rect.width / acrossX);
   if (acrossY > 0) scale = Math.min(scale, rect.height / acrossY);
   if (!(scale > 0)) return STAND_IN;
+  // A plate painted as one unit over and over: its run in whole units (never a turned one: no row is both).
+  const units = !frame && row.turned !== true ? unitRun(row, rect.width / scale - acrossX) : null;
   return {
     kind: 'slices', part: name, address, scale,
     cut: { left: cut.left + bleed.left, top: cut.top + bleed.top, right: cut.right + bleed.right, bottom: cut.bottom + bleed.bottom },
     x: rect.x - bleed.left * scale, y: rect.y - bleed.top * scale,
     width: rect.width / scale + bleed.left + bleed.right, height: rect.height / scale + bleed.top + bleed.bottom,
     ...how,
+    ...(units !== null ? { units } : {}),
   };
+}
+
+/**
+ * The run of a plate with `unit`, `need` px of the picture long between its caps, as the pieces that lay it
+ * (compose.py `unit_run`, the same count and the same places: "A middle of mw px at this height is laid as n
+ * whole units, n the asked length over the unit's, rounded: each stud whole and at its painted size, the studs
+ * evenly apart, the plain rail between two of them cut shorter or let run on (it repeats by the unit, so it
+ * runs on as painted) [...] A middle shorter than half a unit holds no stud"). Each piece is read from the
+ * painted run about the stud of the run's middle unit, so the rail runs on either side as painted; a run with
+ * no stud is the rail between two studs. Null where the row names no unit, the run holds no room for a piece
+ * or the length is none: the plate is laid as any other.
+ * PICK (the tool fades two pieces of rail into each other "over at most 16 px"; SCHEMA.md l.632 names no fade):
+ * the pieces meet with no fade, each cut at the middle between two studs, where the rail is plain.
+ */
+export function unitRun(row: KitPart, need: number): UnitPiece[] | null {
+  const unit = row.unit;
+  const caps = row.caps;
+  if (!isSize(unit) || !(unit > 0) || caps === undefined || !(need > 0)) return null;
+  const bleed = row.bleed ?? NO_BLEED;
+  const first = bleed.left + caps[0];
+  const run = row.size[0] - bleed.left - bleed.right - caps[0] - caps[1];
+  const painted = Math.floor(run / unit);
+  const n = Math.floor(need / unit + HALF);
+  // The longest piece: a share of a length that rounds to n units, or a run of rail shorter than half a unit.
+  const most = n > 0 ? need / n : need;
+  // The stud read (a rail: the seam read) is the one nearest the run's middle with room for the piece on both sides.
+  const middle = n > 0 ? (Math.floor((painted - 1) / 2) + HALF) * unit : Math.floor(painted / 2) * unit;
+  if (painted < 1 || middle - most / 2 < 0 || middle + most / 2 > run) return null;
+  const edge = (i: number): number => Math.round((i * need) / Math.max(1, n));
+  const out: UnitPiece[] = [];
+  for (let i = 0; i < Math.max(1, n); i++) {
+    const at = i === 0 ? 0 : edge(i);
+    const end = i === Math.max(1, n) - 1 ? need : edge(i + 1);
+    // The piece's own middle on the stud's (the rail's) middle, to a px of the picture.
+    const centre = n > 0 ? ((i + HALF) * need) / n : need / 2;
+    out.push({ at, from: first + Math.max(0, Math.min(run - (end - at), Math.round(middle - (centre - at)))), width: end - at });
+  }
+  return out;
 }
 
 /**
@@ -497,20 +570,39 @@ export function addressesOf(register: KitRegister): string[] {
   return [...new Set(Object.values(register.parts).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])))].sort();
 }
 
-/** The two times of the pictures' holding: a ride, and everything outside one. */
-export type Hold = 'run' | 'menus';
-/** The word of a row whose picture is let go while a ride runs. */
-const MENUS_ONLY: Hold = 'menus';
+/**
+ * The three times of the pictures' holding (the word `hold` of a register's row; the packs' builder's word of
+ * Dec 4, 2026, 1:16 PM MT, with the kit's builder's): `run`, a ride that goes or stands still; `over`, a screen
+ * over a land whose ride neither goes nor stands still (a ride that is over, a screen behind its pause);
+ * `menus`, everything outside a ride.
+ */
+export type Hold = 'run' | 'over' | 'menus';
+/**
+ * The words of the rows whose pictures are let go at a time, the stronger word first: a ride lets go the
+ * pictures of `menus` and of `over`, the time over a ride those of `menus`, the menus none. A row with no word
+ * or with another word is a ride's (`run`).
+ */
+const LET_GO: Record<Hold, readonly string[]> = { run: ['menus', 'over'], over: ['menus'], menus: [] };
 
 /**
- * The addresses held at a time, sorted: outside a ride every picture of the register; in a ride every picture
- * but those that only rows of hold "menus" read (a picture a row of another hold reads too stays: a copy of it).
+ * The addresses held at a time, sorted: every picture of the register but those that only rows of a word the
+ * time lets go read (`LET_GO`). By address: a picture a row that stays reads too stays (a copy of it, a well's
+ * shape).
  */
 export function heldIn(register: KitRegister, word: Hold): string[] {
   const all = addressesOf(register);
-  if (word === MENUS_ONLY) return all;
-  const stays = new Set(Object.values(register.parts).filter((row) => row.hold !== MENUS_ONLY).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])));
+  const goes = LET_GO[word];
+  if (goes.length === 0) return all;
+  const stays = new Set(Object.values(register.parts).filter((row) => row.hold === undefined || !goes.includes(row.hold)).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])));
   return all.filter((address) => stays.has(address));
+}
+
+/**
+ * Whether a screen asks the time over a ride: before its first frame the pictures of the word `over` are loaded
+ * and awaited (`Kit.hold`). The list is the register's own (`over_screens`); no screen is named here.
+ */
+export function asksOver(register: KitRegister, screen: string): boolean {
+  return register.over_screens?.includes(screen) ?? false;
 }
 
 /** A crop of a floor's picture and where it lies: `source` in the picture's pixels, `rect` on the canvas; `flipX`/`flipY` where the tile is the mirror picture. */

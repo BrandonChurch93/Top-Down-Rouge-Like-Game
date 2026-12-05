@@ -2,14 +2,21 @@
 // lords' frame sends carries the request's two marks, `smite` (contract 2) and `shockSpent` (contract 3A2;
 // src/sim/contract/modules.ts, EnemyHit: "whoever lands the hit (enemies.damage, boss.damage) copies it to
 // the event enemyHit"), each absent when it is not true. Asked through the module's own door (boss.damage) for
-// the lord of each of the eight lands: the eight ride one frame.
-import { describe, expect, it } from 'vitest';
+// the lord of each of the eight lands: the eight ride one frame. And `source` (contract 3, H13) the same way.
+import { describe, expect, it, vi } from 'vitest';
 import type { EnemyHit, EnemyHitResult, SimEvent } from '../../../../src/sim/contract/index';
 import { hasLord } from '../../../../src/sim/boss/lords/index';
 import { TEST_WEAPON, enter, events, kit, lordBody, lordFixture, own, rideRound, toPhase, until } from './helpers';
 import type { LordFixture } from './helpers';
 
-type Marks = Pick<EnemyHit, 'smite' | 'shockSpent'>;
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
+type Marks = Pick<EnemyHit, 'smite' | 'shockSpent' | 'source'>;
 type HitEvent = Extract<SimEvent, { type: 'enemyHit' }>;
 
 /** The lands that have a lord, as the registry answers: asked, not typed. */
@@ -44,6 +51,10 @@ const REQUESTS: { name: string; marks: Marks; more: string[] }[] = [
   { name: 'a spent Shock', marks: { shockSpent: true }, more: ['shockSpent'] },
   { name: 'both', marks: { smite: true, shockSpent: true }, more: ['shockSpent', 'smite'] },
   { name: 'smite said false', marks: { smite: false }, more: [] },
+  // Contract 3 (H13; modules.ts, EnemyHit.weapon: "a hit no weapon of the rider dealt ... says `source: 'enemy'`
+  // ... the event enemyHit then carries `source: 'enemy'` too"). J's line of Dec 4, 2026, 9:30 AM MT.
+  { name: "a hit no weapon of the rider dealt (source: 'enemy')", marks: { source: 'enemy' }, more: ['source'] },
+  { name: "source: 'enemy' with a spent Shock", marks: { source: 'enemy', shockSpent: true }, more: ['shockSpent', 'source'] },
 ];
 
 describe("a hit on a lord's body: the event carries the request's marks", () => {
@@ -52,7 +63,7 @@ describe("a hit on a lord's body: the event carries the request's marks", () => 
   });
 
   for (const land of LANDS) {
-    it(`land ${land}: smite and shockSpent are copied when true and absent otherwise; nothing else is added`, () => {
+    it(`land ${land}: smite, shockSpent and source are copied when said and absent otherwise; nothing else is added`, () => {
       const f = lordFixture({ land });
       const body = enter(f);
       hittable(f);
@@ -65,6 +76,7 @@ describe("a hit on a lord's body: the event carries the request's marks", () => 
         expect(keys(e), r.name).toEqual([...PLAIN, ...r.more].sort());
         if (r.more.includes('smite')) expect(e.smite, r.name).toBe(true);
         if (r.more.includes('shockSpent')) expect(e.shockSpent, r.name).toBe(true);
+        if (r.more.includes('source')) expect(e.source, r.name).toBe('enemy');
         // The rest of the event is what it was: the body, the weapon, what the body lost.
         expect([e.id, e.weapon, e.crit, e.amount], r.name).toEqual([body.id, TEST_WEAPON, false, result.dealt]);
         expect(hp - body.hp, r.name).toBe(result.dealt);

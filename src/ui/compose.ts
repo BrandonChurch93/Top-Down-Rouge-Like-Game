@@ -96,9 +96,18 @@ export interface Sweep { from: { x: number; y: number }; to: { x: number; y: num
  */
 export interface Wash { layers: (Radial | Sweep)[]; ground: Paint | null }
 
+/**
+ * The words of a sentence drawn in another colour (the record: research/round7/compose/compose.py l.955 to
+ * l.956, "for wd in el.get('hl', [])": every occurrence of each string, in the element's `hl_color`, else
+ * styles.json `hl_color`). `words` are the element's strings as they stand after the binder. Named only on a
+ * word of a plain treatment (l.949: "\"color\" and \"hl\" work on the plain treatments only; this style is
+ * drawn in layers") that keeps its style's own colour. The painter fills the runs (src/ui/paint.ts, G3's).
+ */
+export interface Highlit { words: readonly string[]; color: Paint }
+
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect }; fade?: Fade }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade };
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; well?: { piece: Piece; rect: Rect }; fade?: Fade }
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade; hl?: Highlit };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -167,6 +176,13 @@ export interface ComposeOptions {
    * fill lies in its track. The rect as given where the kit has no picture of the part or the picture has no well.
    */
   well?(piece: Piece, rect: Rect): Rect;
+  /**
+   * How wide the painter draws an icon `h` pixels high, in pixels (src/ui/beside.ts `iconWidth` on the kit's
+   * register: the picture's own shape). With it a word beside an icon is told the lines of the record's breaker
+   * in the room the icon and its gap leave (src/ui/line-break.ts `linesTold`, its `taken`); without it such a
+   * word is told none and the painter wraps it, as a compose with no page under it does.
+   */
+  iconWidth?(piece: Piece, h: number): number;
   /**
    * True for a control, by its id, whose press the app refuses as things stand (src/app/core.ts `shut`): it is
    * drawn dead and takes no press, as one its binder turned off.
@@ -269,41 +285,56 @@ export function radialOf(css: string, box: Rect, units: { width: number; height:
   return stops === null ? null : { centre, radii, stops };
 }
 
-/** The colours of a gradient with their places; null where one cannot be read. `placed`: every colour must say its place. */
-function stopsOf(colours: readonly string[], placed: boolean): Radial['stops'] | null {
+/**
+ * The colours of a gradient with their places; null where one cannot be read or a place goes back. A first colour
+ * with no place is at the start, a last at the end. `spread`: a colour between them with no place stands evenly
+ * between its placed neighbours, as a page lays it; without it such a colour is not read.
+ */
+function stopsOf(colours: readonly string[], spread: boolean): Radial['stops'] | null {
   if (colours.length < 2) return null;
-  const stops: Radial['stops'] = [];
+  const read: { at: number | null; paint: Paint }[] = [];
   for (let i = 0; i < colours.length; i += 1) {
     const told = COLOUR.exec(colours[i]!);
     const paint = told === null ? null : parsePaint(told[1]!);
     if (told === null || paint === null) return null;
-    if (placed && told[2] === undefined) return null;
-    const at = told[2] !== undefined ? Number(told[2]) / PER_CENT : i === 0 ? 0 : i === colours.length - 1 ? 1 : null;
-    if (at === null || (stops.length > 0 && at < stops[stops.length - 1]!.at)) return null;
-    stops.push({ at, paint });
+    read.push({ paint, at: told[2] !== undefined ? Number(told[2]) / PER_CENT : i === 0 ? 0 : i === colours.length - 1 ? 1 : null });
+  }
+  const stops: Radial['stops'] = [];
+  for (let i = 0; i < read.length; i += 1) {
+    let at = read[i]!.at;
+    if (at === null) {
+      if (!spread) return null;
+      // The next colour that says its place (the last always does), and the one before, which has its place by now.
+      let next = i + 1;
+      while (read[next]!.at === null) next += 1;
+      const before = stops[i - 1]!.at;
+      at = before + (read[next]!.at! - before) / (next - i + 1);
+    }
+    if (stops.length > 0 && at < stops[stops.length - 1]!.at) return null;
+    stops.push({ at, paint: read[i]!.paint });
   }
   return stops;
 }
 
 /** A half turn in degrees, as a layout writes an angle: the page's unit, not a number of the game. */
 const HALF_TURN = 180;
-const SWEEP = /^linear-gradient\(\s*(-?[\d.]+)deg\s*,(.*)\)$/;
+const SWEEP = /^linear-gradient\(\s*(?:(-?[\d.]+)deg\s*,)?(.*)\)$/;
 const PLAIN = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})$/;
 
 /**
  * A fill of one "linear-gradient(Ndeg, ...)" as the line a painter draws along, by the page's own rule: the
- * line goes through the box's middle at the angle (nothing is up, a quarter turn is to the right) and is as
- * long as the box is deep that way. Null where a colour does not say its place.
- * PICK (the manager's BUILD-40, point 4, as the lead mailed it on Dec 4, 2026, 12:13 AM MT: "the fog's drawer
- * comes before the hairline rules"): only a gradient whose every colour says its place is drawn, which is the
- * fog's form and no rule's or ribbon's (those end in a colour with no place); to undo, pass `false` to stopsOf.
+ * line goes through the box's middle at the angle (nothing is up, a quarter turn is to the right; with no angle
+ * said, a half turn, from the top to the foot) and is as long as the box is deep that way. A colour with no
+ * place is laid as stopsOf says. Null for every other fill (a side in words, a colour that cannot be read).
+ * The fog's lines say every place; a hairline rule's do not ("#0000,#b58a2e 40%,#b58a2e"): both are read
+ * (the order the lead mailed on Dec 4, 2026, 12:13 AM MT: the radial drawer, the fog, then the rules).
  */
 export function sweepOf(css: string, box: Rect): Sweep | null {
   const whole = SWEEP.exec(css.trim());
   if (whole === null || whole[2]!.includes('gradient(')) return null;
   const stops = stopsOf(whole[2]!.split(/,(?![^(]*\))/).map((part) => part.trim()), true);
   if (stops === null) return null;
-  const turn = (Number(whole[1]) / HALF_TURN) * Math.PI;
+  const turn = ((whole[1] !== undefined ? Number(whole[1]) : HALF_TURN) / HALF_TURN) * Math.PI;
   const dx = Math.sin(turn);
   const dy = -Math.cos(turn);
   const half = (Math.abs(box.width * dx) + Math.abs(box.height * dy)) / 2;
@@ -429,11 +460,23 @@ function readFaces(items: Item[], plain: Set<Item>): void {
   }
 }
 
-function textPaint(style: string | undefined): { color: Paint; weight: number; treatment: string | null; tracking: number | null } {
+function textPaint(style: string | undefined): { color: Paint; weight: number; treatment: string | null; tracking: number | null; plain: boolean } {
   const row = style !== undefined ? st.styles[style] : undefined;
   const t = row ? st.treatments[row.treatment] : undefined;
   const css = t?.color ?? t?.fill ?? st.icon_colors.light;
-  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0, treatment: row !== undefined && t !== undefined ? row.treatment : null, tracking: row?.tracking_em ?? null };
+  // `plain`: the treatment is one colour and no layers (the record's test, compose.py l.946: "if 'fill' in t").
+  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0, treatment: row !== undefined && t !== undefined ? row.treatment : null, tracking: row?.tracking_em ?? null, plain: t !== undefined && t.fill === undefined };
+}
+/**
+ * The run of another colour an element's word tells, or null: its `hl` strings where one is no empty string, on
+ * a plain treatment, in its own `hl_color`, else the styles' (compose.py l.955 to l.956). A colour that cannot
+ * be read tells no run.
+ */
+function highlit(el: LayoutElement, plain: boolean): Highlit | null {
+  const words = (el.hl ?? []).map(String).filter((h) => h !== '');
+  if (!plain || words.length === 0) return null;
+  const color = parsePaint(el.hl_color ?? st.hl_color);
+  return color !== null ? { words, color } : null;
 }
 
 /**
@@ -827,15 +870,23 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !part.startsWith('bar') && !part.startsWith('pips'));
         stroke ??= FACE.rim;
         radius = Math.min(rect.width, rect.height) / (el.role !== undefined ? 6 : 8);
-      } else if (el.picture !== undefined && !top) {
-        // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
-        // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
-        fill = { ...FACE.dark, alpha: 0.5 };
-        radius = Math.min(rect.width, rect.height) / 8;
+      } else if (el.picture !== undefined) {
         // NOT BUILT: a `crop` of an item's picture (two places of the committed layouts) is counted in the
         // pixels of the planning's own file, which the site does not hold: such a place stays the plate.
         const id = el.fit === FIT_WHOLE && el.crop === undefined ? itemOf(el.picture) : null;
         if (id !== null) art = { address: itemAddress(id), fit: FIT_WHOLE, darken: el.darken ?? 0 };
+        if (!top) {
+          // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
+          // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
+          fill = { ...FACE.dark, alpha: 0.5 };
+          radius = Math.min(rect.width, rect.height) / 8;
+        } else if (art !== null) {
+          // An item's picture that is an element of its own, in no panel (the Store's medallion, the thing of
+          // the Buy prompt): the picture alone, with no stand-in plate under it (G's yes of Dec 4, 2026, 3:29
+          // PM MT, to G2's mend): a clear face holds its place until the kit has the file. Every other picture
+          // at a file's top level is not drawn, as before.
+          fill = { ...FACE.dark, alpha: 0 };
+        }
       }
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
       // A plain box whose fill is one radial gradient is drawn as that gradient (the FALLEN prompt's red edge and
@@ -844,8 +895,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       // and nothing else; the fog's forms are `washOf`'s below, by the later word.
       const glow = shape === 'rect' && el.fill !== undefined && el.part === undefined && el.picture === undefined ? radialOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }) : null;
       // The fog of the maps (the manager's BUILD-40, point 4): a fill of several fading layers over a colour, one
-      // that fades along a line, and an ellipse that is clear at its rim, each as the picture the file says.
-      const wash = glow === null && (shape === 'rect' || shape === 'ellipse') && el.fill !== undefined && el.fill.includes('gradient(') && el.part === undefined && el.picture === undefined && edges === null ? washOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }, shape === 'ellipse') : null;
+      // that fades along a line, and an ellipse that is clear at its rim, each as the picture the file says. A
+      // hairline rule is one line too and fades at its ends so.
+      // PICK (the same order: the rules before "the other linear ones"): a piece with a stroke of its own (the
+      // chest's ribbons) stays its first solid colour until its own rev, since the painter lays a wash with no
+      // stroke over it. To undo: drop the `stroke === null` and draw the stroke over the wash.
+      const wash = glow === null && stroke === null && (shape === 'rect' || shape === 'ellipse') && el.fill !== undefined && el.fill.includes('gradient(') && el.part === undefined && el.picture === undefined && edges === null ? washOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }, shape === 'ellipse') : null;
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
@@ -885,7 +940,14 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const iconAlpha = off || labelled ? a / 2 : a;
         // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
         // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
-        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha, piece: { part: icon, pt, unit: scale }, ink: on });
+        // THE ICON'S TURN (src/ui/layouts.ts `rotate`: "in degrees clockwise from its own drawing"; R118, the
+        // lead, Dec 4, 2026, 2:47 PM MT: the boss's marker's arrow pointed up on every side, no file read the
+        // turn): told on the icon's own item, and the painter draws that item turned about its box's middle.
+        // PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element; the carried files turn parts
+        // and pictures too: the chest's cards, a tooltip's pointer, the map's dashes): only an icon that stands
+        // alone is turned here, the least that R118 asks; the others are named to the lead and stay as they were.
+        const turn = alone && el.rotate !== undefined && el.rotate !== 0 ? { turn: el.rotate } : {};
+        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha, piece: { part: icon, pt, unit: scale }, ink: on, ...turn });
         // An icon beside words rides on its word: the painter places the two as one group (Beside).
         // PICK (research/round7/compose/SCHEMA.md l.136, "`gap`: between icon and words (default 8)"; compose.py
         // l.1395): the default stands in no file of src/data/. Where the file names no gap, the label's inset
@@ -919,8 +981,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const mark = codeMark(words, room, sizeAt(el, file) * scale, color, wordAlpha);
         // The record's own line ends (src/ui/line-break.ts, G3's port of the record's breaker; the lead's ruling of
         // Dec 3, 2026, 12:14 PM MT): null where the file sets the words on one line or the widths' table has not
-        // come, and the painter wraps as before.
-        const told = mark !== null ? null : linesTold(el, file, words);
+        // come, and the painter wraps as before. Beside an icon the breaker is told what the icon and its gap
+        // take of the word's room, in the layout's units (the lead's ruling of Dec 4, 2026, 6:22 AM MT; G3's
+        // `taken`): none of it under an icon that stands over the words; not told where the page gives no width.
+        const taken = mark !== null || beside === null || options.iconWidth === undefined ? undefined
+          : beside.side === 'top' ? 0 : (options.iconWidth(beside.piece, beside.h) + beside.gap) / scale;
+        const told = mark !== null ? null : linesTold(el, file, words, taken);
         if (mark !== null) items.push(...mark);
         else items.push({
           kind: 'text', rect: room, text: words, color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
@@ -931,6 +997,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           lines, lineHeight: el.line_height ?? LINE_HEIGHT, alpha: wordAlpha, unit: scale,
           ...(beside !== null ? { icon: beside } : {}),
           ...(told !== null ? { told } : {}),
+          // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
+          ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
           // `tracking_em`; the record writes it as letter-spacing, compose.py l.943). Named only where one is given.
           ...((el.tracking_em ?? paint.tracking) !== null ? { tracking: (el.tracking_em ?? paint.tracking)! } : {}),

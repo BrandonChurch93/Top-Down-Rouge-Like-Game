@@ -2,6 +2,828 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## No Smite on a part that is a thing (`smites`), and R114: one capsule a body the Steel pulse pushes; on origin/trial/t42 by a merge (Dec 4, 2026)
+
+Written at 17:49 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED by this sha (MEASURED: `git diff --name-only 4948a563 2192021e` names six files, all of src/sim/weapons and tests/sim/weapons; `git diff --name-only a56a0717 2192021e -- src/data/MANIFEST.json` names none). By the lead's orders of 4:00 PM MT (BUILD-57 4 (e), no Smite on the planted staff; R114), his widening of 4:28 PM MT (no Smite on EVERY part that is a thing; "THE WORD ... the default is NO"), his reading of the word at 4:32 PM MT ("That is the ruling as I meant it"), and his mail of 4:56 PM MT ("a hand-in from now on builds on origin/trial/t42 by a merge").
+
+### The sha
+
+- CODE AND TESTS, MEASURED: 2192021e78a87e2b3d3ed754d37c5bd27a4df241 (tree 032c4d06) = a56a0717 (taken) + six commits of mine + one merge of origin/trial/t42 4948a5630b9fe8a3116990682119e64438316e43 (no conflict). The commit that holds this report is the same tree plus this file alone.
+- The commits, in order: 8da65b15 (red first: Smite on a part that says an ordinary class; R114), 916ed270 (red first: contract3's part under Smite), 0a94bddb (the first mend, by the part's class word, and R114), efec6fde (words only), cf20edde (red first: the widening, every thing), f0653b33 (the mend of the widening: `smites(state, e)`), 2192021e (the merge of t42).
+- The trailer stands once as the last line of every commit of mine and of the merge (the merge's message was amended before any push, to carry it; nothing pushed was rewritten).
+- Files of src/ moved by me: src/sim/weapons/frame.ts, src/sim/weapons/mutation.ts. Tests: tests/sim/weapons/part_smite.test.ts (new), part_thing.test.ts, contract3.test.ts, mutation.test.ts. No file outside my folders.
+
+### (1) Smite on a part: what is built
+
+- `smites(state, e)`, exported by src/sim/weapons/frame.ts. A part takes Smite only as a body of the fight's one bar (the contract's B10, BossFight.enemyIds: the Hammer Warden's second body), where it is its boss. Every other part is a thing (the planted staff, the standard, the slab, the clapper) and takes none: no bonus, no `smite` on the hit sent, `smite` never shown. Every other form as it was. Read by `hit` (every weapon) and by the lines' `strike` (the Holy line's flash).
+- PICK (the ruling names no word; the contract is frozen): the word that stands already for the holds, `ofTheBar` (the lead's yes of 1:22 PM MT). Default NO; nothing is written where a part is made. To undo: a word of the contract's on Enemy, read in `smites` alone. The lead read it at 4:32 PM MT.
+- `isBig` is NOT moved: it still says true of a part for its other readers (the aim of the weapons that take the big first, the Holy flash's order, the shares of a hold). No order moves them. STATED.
+- THE FIRST MEND (0a94bddb), by the part's own class word (Enemy.hpClass: Fodder, Light, Medium, Heavy take none), stood for 20 minutes and is replaced whole by the widening; the tests of it that said "a boss's part takes Smite as before" were moved by the lead's ruling of 4:28 PM MT, which changes his own of 2:03 PM MT. The elites' builder wrote `Light` on the staff for that first word (its a96fcbb4); no reader of mine needs it now; told at 4:31 PM MT.
+- Red first, MEASURED: on 8da65b15, part_smite 7 red of 11, mutation's flash 1, part_thing 1; on 916ed270 contract3's 1 ("expected [ Array(24) ] to deeply equal []"); on the widening's red commit 12 red of 365 in the four files (every thing of the boss's, every thing that says no ordinary word, the body of the bar that says Light, the Censer's shown, the flash, contract3). After the mend: 365 of 365.
+- tests moved, each by the ruling and none weakened: part_thing.test.ts "Rot and Shock stand on it ... Smite" now asks the plain hit and no flag on both kinds of thing, and the bonus on an elite beside it (its teeth); contract3.test.ts's part that is a thing now rides the Censer at a row that Smites beside the three weapons it rode, and asks of the staff and of the standard the elite's hits one for one with each Smite hit plain, and `smite` never shown (where no hit of the elite's is a Smite, the hits equal to the last digit, as before).
+- The elites' keeper (tests/sim/enemies/elites/module.test.ts on its a96fcbb4, five cases under my addRot, addShock, addChill and hit): MEASURED on a scratch union with f0653b33, 16:31 MT: 47 passed of 47.
+
+### (2) R114: what is built
+
+- On the tick the Steel line's pulse goes off (stage 3, a hit that removed rider health, off its cooldown), state.shapes lists, beside the pulse's circle, one capsule for each body the pulse pushes: weapon `mutation_steel`, x0,y0 the knight's place, x1,y1 the body's place plus the push that stands on it, r the body's `radius`, from = until = that tick, an id of its own. A body the rule does not push gets none: out of the radius, behind a wall, a giant, a boss, a boss's part, a thing, a body whose push the lines' cap has spent.
+- The listing is mine (state.shapes is the weapons'; frame.ts `show`). mutation.ts: `steel` notes the bodies its push was asked of and taken by; `showPulsed` says the capsules when every line is through. frame.ts: `push` now answers whether the body is one the push moves; `pushed(f, e)` reads the push that stands on a body on this tick.
+- PICK 1 (the order's "the body's place after its push"; BALANCE-build.md l.112, "Simultaneous requests use the longest"; SharedStatus.push, the owner applies it "in its next move"): the place is the body's place on this tick plus the push that stands on it when the lines are through (so a longer push of the same tick, the Holy line's wings, moves the capsule's end with it). The owner moves the body in its next move, and a wall or a crowd may stop it short: the weapons do not see that move. To undo: one line of `showPulsed`.
+- PICK 2 (the order's "the body's radius"; the contract gives a body two, types.ts l.637): `radius`, the size on the ground, not `hurtRadius`. To undo: one word.
+- The effects' painter reads it as built (STATED, its ee418a7d, src/world/effects/mutations.ts l.698 to l.722: a capsule under the look mutation_steel, x, y the knight's place, x2, y2 the body's place, size the body's radius).
+- Red first, MEASURED on 8da65b15: 5 red of the 6 new tests and the old test of the pulse (its list of shapes now names the capsule); the sixth (the cap spent: none) was green before and after, a keeper. After the mend: mutation.test.ts 57 of 57.
+- `addBleed`, `addBurn` and the shape of `Fire` are not moved (the lords' builder's files).
+
+### The whole run, ALONE (nothing beside it on my machine), niced, 17:06:53 to 17:46:45 MT, on 2192021e
+
+- `npm test`: the plan-values check passed, tsc passed, vitest: 1,091 files, 1,086 passed, 5 failed; 17,218 tests passed, 16 failed, 6 expected fail, 78 skipped, 15 todo; 2,369 s; exit 1 by those five files alone. `npm run build`: exit 0.
+- THE FIVE RED FILES, none mine, each red THE SAME on the bare head origin/trial/t42 4948a563 on my machine (MEASURED 17:47 to 17:48 MT, the five files alone on a detached checkout of the head: 5 failed of 5 files, 16 tests failed, 46 passed, at the same lines):
+  - tests/world/sheets/held.test.ts l.79 (1 test) and tests/world/sheets/passed.test.ts l.36 (1 test): the two the lead's mail of 4:56 PM MT names for the bare head (the round's packs are not on it yet).
+  - tests/world/kit/ui_kit.test.ts l.494 (1 test, "holds what lies in public/assets/ui/ ... to the sources as they are now") and tests/world/kit/ui_kit.side.test.ts l.103 (1 test, "no PNG or WebP under public/assets/ui/ is over the side"): the kit's. Cause UNKNOWN to me; not read further.
+  - tests/ui/paint-hold-ride.test.ts l.309, l.327, l.335 (12 tests of 18, "asks no picture the ride has let go"): the screens'. Cause UNKNOWN to me; not read further.
+- Green in it: tests/sim/weapons 68 files of 68 (counted in the log), with unseen_ticks.test.ts 6 of 6 (the reds of states 5 and 6 came on in t42 by the boss's union and are green there), burrower_loop 3 of 3, part_smite 17, part_thing 32, mutation 57, contract3 259; tests/sim/boss/warlord-la1.test.ts 25 of 25; tests/sim/enemies/elites/module.test.ts 42 of 42 (t42's own); tests/bots (bar-view, lane-ride, run, held, bands, solids, elites, policy): no stored ride moved by R114 or by Smite.
+- BEFORE IT, the same code without t42: the whole run of f0653b33 over trial/t41 19c2c122, ALONE, 16:31:54 to 17:06:00 MT: 1,051 files, 1,050 passed, 1 failed (tests/sim/boss/warlord-la1.test.ts l.172, the roles', mended by its 514490ea in t42), 16,637 tests passed; 2,026 s; build exit 0.
+- THROWN AWAY: the whole run of efec6fde (the first mend), begun 16:18:23, stopped by me at 16:29 when the widening came (11 minutes in); and a folder run begun 16:09:51 that ended with exit 143 after 43 s (killed, cause UNKNOWN), run again alone: tests/sim/weapons on 0a94bddb 67 files, 1,492 passed, 1 skipped, 420 s.
+
+### Asked of me by others in this stretch
+
+- The sound's builder (4:16 PM MT): 13 lines of its arms' rides asked for by nothing. Answered 4:19 PM MT, STATED by the code: no sender is missing; each needs a state the bed's EveryTickRider does not ride into (he turns away from bodies). Its mail of 5:43 PM MT: with a rider who rides at the nearest body, 13 to 0 (its SOUND 27 a7990f9b; MEASURED by it, not by me).
+- The roles' builder: the word `smites(state, e)` for its warlord-la1.test.ts l.156, mailed 4:31 PM MT.
+- The lead (5:22 PM MT, nothing asked yet): the stored ride wide LA1.1 seed 20261203 dies on t42 at step 24,468; which hand-in moved it is UNKNOWN. Not looked at by me; this sha is not in t42.
+
+### NOT DONE
+
+- No ride (npm run bots, the play proof): none asked.
+- `isBig` still says true of a part that is a thing for the aim of the weapons that take the big first and for the Holy flash's order of the strongest: the ruling names Smite alone. If a thing is to stand out of those too, it is one more read of `ofTheBar`; not built, not asked.
+- The Holy line's flash sends `smite` on its hit to a body that qualifies and that body does not show `smite` on that tick (mutation.ts `strike` does not note it for `showStatuses`, as before this stretch). Not asked; not moved. A fault of my own ground to name: STATED by the code, not measured.
+- Whether the push's place in the capsule is where the body ends after its owner's move (walls, crowd): not measured on the real loop.
+
+## For the round after: agent/weapons holds trial/t41 19c2c122 by a merge, and the Burrower on the real loop comes on green (O1196) (Dec 4, 2026)
+
+Written at 15:58 MT (24-hour clock, read at the writing). src/data/MANIFEST.json MOVES in this sha by the merge of the round's head alone (the trial's own data set e4a6165a, as the lead names it); no line of mine moves it. No PICK new. No line of src/ moved by me. By the lead's mail of 3:20 PM MT ("one sha holding 19c2c122 by a merge; your whole run alone on that union, red files named").
+
+### The sha
+
+- CODE AND TESTS, MEASURED: 9b0ec15d30c667e2881fc43f742443596d061ad3 (tree e5a38f03) = my tip f73b5b1e (the mend 8de7f819 and its report) + a merge of origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 (no conflict; 184facdf) + a merge of my scratch branch agent/weapons-burrower 83c4a41c (one file, tests/sim/weapons/burrower_loop.test.ts, 3 tests; described in the section below). The commit over it holds this report alone.
+- The trailer stands once as the last line of each of the two merges and of every commit of mine.
+
+### The whole run, ALONE (nothing beside it on my machine), niced, 15:22:37 to 15:57:50 MT, on 9b0ec15d
+
+- `npm test`: the plan-values check passed, tsc passed, vitest: 1,050 files, 1,049 passed, 1 failed; 16,613 tests passed, 1 failed, 6 expected fail, 78 skipped, 15 todo; 2,095 s; exit 1 by that one test alone.
+- THE ONE RED, not mine and named before: tests/sim/boss/warlord-la1.test.ts l.172 ("the standard carries the contract's form of a part ... the weapons' readers that sort by form read it as they read its boss": `stepped(part)`, expected false to be true). It is red by my mend 03ef9b59 (the form part leaves `stepped`, the lead's order of 1:01 PM MT); its owner, the roles' builder, said yes at 1:07 PM MT and moves the line in its second sha, with which my mend rides (the lead's order of 2:03 PM MT). The elites' builder measured the same one red on its union of t41 and 8de7f819 (its mail of 3:38 PM MT, STATED).
+- tests/bots/bar-view.test.ts is green on this base (in the 1,049).
+- tests/sim/weapons: 66 files passed of 66 (counted in the log); burrower_loop.test.ts 3 of 3, 14.3 s.
+- `npm run build`: exit 0, 18 s.
+
+### Rows of work/OWED.md rev 98 (origin/agent/phase2-map d01a0c5c), as I read them for the lead
+
+- O1196: its last part, the rule on the real loop, is this sha's burrower_loop.test.ts. Left of the row: nothing of mine; the elite Burrower on the real loop is not asked by my file.
+- O53 (plays) and O54 (M1), the cards' rows that wait on me: PAID. tests/sim/weapons/registry.test.ts keeps that every weapon of the data has its file, and every fusion (3 tests, green in the whole run). MEASURED on 9b0ec15d, 15:22 MT: `npx vitest run tests/sim/cards/armoury.real.test.ts tests/sim/chests/fusions.real.test.ts tests/sim/cards/loan.real.test.ts tests/sim/weapons/registry.test.ts`: 4 files, 189 tests passed, 0 skipped (141, 13, 32, 3).
+- O358 (M10): PAID, STATED by the code on this sha's base: the enemies copy `shockSpent` from the request to enemyHit (src/sim/enemies/index.ts, damage, both sends) and the boss does (src/sim/boss/index.ts, "Contract 3A2 (EnemyHit.shockSpent)"). The lords': tests/sim/boss/lords/hit-flags.test.ts names it; not read by me.
+- O1229: built (03ef9b59, in 8de7f819), taken by the lead; in this sha.
+- O16 waits on the painter's measure, the data's setting and the rider's read; O19 on the lead's eye; O1060 on the lead's word; O21, O25, O693 not owed.
+
+### NOT DONE
+
+- The reds of states 5 and 6 (origin/agent/weapons-unseen fce2562b) are NOT in this sha: they are red until R117's union (the enemies' clause, the boss's guard, the lords' proof), which the boss's builder runs.
+- No ride (npm run bots, the play proof): none asked. Stored rides: no line of src/ is mine in this sha; the merge brings the trial's own.
+- The lords' builder's three test files that build a `Fire` as my gate_dots.test.ts does (its mail of 3:55 PM MT): nothing moved by me; the shape and addBleed, addBurn stand as they were.
+
+## On the round's head trial/t41 aff077ff: LA6.5 seed 3 ends clear; the reds of states 5 and 6 on the real loop; the Burrower on the real loop (Dec 4, 2026)
+
+Written at 14:33 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. No PICK new. No line of src/ moved; agent/weapons holds no new code (its tip before this report: 8de7f819, taken by the lead at 2:03 PM MT for the round after). By the lead's mails of 2:03 PM and 2:16 PM MT.
+
+### LA6.5 seed 3 on origin/trial/t41 aff077ff5f5a473d03c4adea86be2084a12bbd67 (tree c9a6f6f9, MEASURED by `git rev-parse HEAD^{tree}`)
+
+- MEASURED, 14:17 to 14:18 MT, a scratch worktree detached at that sha, the scratch ride of the earlier section (never committed), rider all, the evolved Snares carried from tick 0: `MAW_LEVEL=LA6.5 MAW_RIDERS=all MAW_SEEDS=3 nice -n 10 npx vitest run tests/sim/weapons/zz_maw3.test.ts`, exit 0, 70.7 s. THE RIDE ENDS: `end clear at tick 41649 (694 s)`. On bcbf43ea and on trial/tg a736b981 the same ride had no end at the step guard (tick 287,090).
+- The three fights, each to its end: the Ruin Arbalester from 213 s, 24.0 s; THE ASHEN TITHE-RIDER (the Runner) from 450 s, 37.8 s, last stage gone; the Marshal of Ruin from 671 s, 22.1 s, last stage dead.
+- MEASURED, 14:18 to 14:19 MT, a second ride of the same seed that writes the fight's state every 60 ticks from tick 26,940: the Runner's warning stands to tick 27,002, its fight from there, the fight's state is null from tick 29,280; no throw.
+- The sums of that ride (the Snares 129,590 of 614,234 in all) are a by-product with the rider all; they are not O1060's measure and close no row (BUILD-48 8).
+- NOT MEASURED: any other seed or level on this head.
+
+### The reds of states 5 and 6 (BUILD-57 point 3 (a), (d), (e)), on the real loop
+
+- THE FILE: tests/sim/weapons/unseen_ticks.test.ts, 6 tests, on a scratch branch that is RED BY DESIGN and no hand-in: origin/agent/weapons-unseen fce2562b7aaf8004a218c98bbb6e5c4c8932a6ef (= 8de7f819 + that one file). By the lead's ruling of 12:34 PM MT it comes onto agent/weapons only with the mend's sha under it.
+- THE BED: createSim with every real module of the registry (the real boss and its role, the real enemies' damage, the weapons' real statuses). The level is the first of the data with a plain fight of the role that is not the level's last (the Marksman: LA7.5 fight 0; the Skylord: LA1.5 fight 1); the wave's clock is put one tick before the fight; the knight carries no weapon and his health is made whole each tick; a Bleed (the Greatsword's first check row) or a Burn (the Fireball's) is laid by addBleed or addBurn while the body is a target and laid again at its expiry.
+- WHAT IT ASKS, a state: (1) a Bleed and (2) a Burn: every tick that comes due while the body is no target lands, as large as basis x share x status_dot_tick_s, and lowers the health by that; no tick due is lost; (3) a Bleed whose one tick is the body's whole health, laid on the last tick before its first stretch out of sight: one bossKilled and one enemyKilled on that tick, at the place the roles' died() sets (state 5: where the twin left alone is next seen; state 6: where the twin is on that tick), the boss's chest there, and it pays what a kill in the open pays (a third ride).
+- MEASURED on 8de7f819: tsc exit 0; 6 of 6 red ("the tick due at 496", "the tick due at 406": nothing landed; no bossKilled), 2.4 s.
+- MEASURED on a scratch union 8de7f819 + origin/agent/boss-39 a2fdf53b664f3788e5c54c73fefc47d0b38e5518 (the boss's builder's, holds the roles' 8bc59882; NOT HANDED IN by its owner at this writing): tsc exit 0; 6 of 6 red, 1.4 s. With a STAND-IN of mine in the first line of enemies.damage (a status tick on the fight's own body passes whether it is a target or not; in a scratch worktree, never committed, NO MEND): 6 of 6 green, 2.4 s, 14:20 MT. On 8de7f819 with the stand-in alone: 5 of 6 green, red only state 5's death place (the roles' died() is not there).
+- THE MEND IS NOT WRITTEN, and it is not mine. The enemies' builder (mail of 2:11 PM MT): its one clause hands every status tick on a boss's body that is not a part on to boss.damage; alone it makes states 4, 8 and 9 pay too, so it lands with or after the boss's guard. The boss's builder (mail of 2:09 PM MT): boss.damage reads neither `targetable` nor the hit's kind; a tick handed on is taken in 5 and 6 and also in 4, 8 and 9; its pick, if the lead wants the frame to refuse, is a word of the role's on the body that the frame reads. Both wait for the lead's word. The frame's die() calls the role's died() first on agent/boss-39 (39f13e3b), STATED by its builder.
+- ONE THING NOT HELD by anyone (the boss's builder's own line): the killing hit's `enemyHit` is said at the body's place before died() moves it. My file does not ask the place of that event.
+- STATES 4, 8 AND 9 are not asked by my file (a tick there must NOT land; the keeper of that is the boss's with its guard).
+- DOES A STORED RIDE MOVE: UNKNOWN (no replay ridden; no line of src/ is mine here).
+
+### The Burrower on the real loop (BUILD-55 point 5)
+
+- THE FILE: tests/sim/weapons/burrower_loop.test.ts, 3 tests, on a scratch branch that is RED ON ITS BASE and no hand-in: origin/agent/weapons-burrower 83c4a41c0816ae6f78982dc266a2ca525d559c72 (= 8de7f819 + that one file). It comes onto agent/weapons when main holds the enemies' rev 3771747e (the lead's landing mail).
+- THE BED: createSim with every real module; the level is the first of the data on which a Burrower is met, by the roster's Behaviour and its "First met" (LA2.5, the Root Creeper), ridden from its first tick; the body followed is the first plain Burrower the director brings; the knight carries no weapon, is steered as the integration bed steers, his health made whole each tick; the status is laid above ground by addBleed or addBurn.
+- WHAT IT ASKS: (1) a Bleed and (2) a Burn: every tick due with the body under the soil (Enemy.pose 'under', no target) lands, as large as the settings make it, and lowers its health by that; no tick due is lost; nothing else dies. (3) a killing Bleed laid on the last tick the body is a target: one enemyKilled on the tick it comes due under the soil, credited, by the Bleed's weapon, at the place the twin left alone is on that tick; one gem comes to lie there; the body is on the field no more, nothing lands on it after, no mark on the ground is its own; and it pays what the same Bleed's kill above ground pays (a third ride).
+- MEASURED on 8de7f819 (no rev of the enemies' under it): tsc exit 0; 3 of 3 red ("the tick due at 3955": nothing landed; no enemyKilled), 9.4 s.
+- MEASURED on a scratch union origin/trial/t41 aff077ff + 8de7f819 (a merge without a conflict, never pushed): tsc exit 0; 3 of 3 green, 12.1 s, 14:24 MT. The whole of tests/sim/weapons with it on that union, alone, niced, 14:25 to 14:32 MT: 66 files passed, 1,474 tests passed, 1 skipped, exit 0, 423 s.
+- NOT ASKED by it: the elite Burrower on the real loop (its Double Break); that a blow still misses under the soil (the enemies' own keeper, tests/sim/enemies/under-ground-death.test.ts).
+
+### NOT DONE
+
+- No whole run (npm test, npm run build) of anything in this section: no rev is handed in here. The whole run of the union of my mend 8de7f819 with the roles' second sha is the roles' builder's, by the lead's order of 2:03 PM MT.
+- The mend of states 5 and 6 (the enemies' clause and the boss's guard): not mine, not written.
+- The two files on agent/weapons: they wait, one for the mend's sha, one for main to hold 3771747e.
+- origin/main moved to aa5e28e7 (pictures' landings; MEASURED: it holds neither fe8a4e1b nor 3771747e); not merged, no mail of the lead's names it to me.
+
+## The lead's two orders of 12:57 and 1:01 PM MT: no hold on a part that is a thing; a part pays no kill effect by a bar of its own (Dec 4, 2026)
+
+Written at 14:02 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. Over my R111 hand-in 53cb6523 (taken by the lead at 1:22 PM MT); base the trial's head 0592589f and the contract's contract-wait 20c8e6c2.
+
+### The revs
+
+- cf697a95, RED FIRST: tests/sim/weapons/part_bar.test.ts (11) and part_thing.test.ts (32), new; in frame.ts the signatures alone, so that tsc stands (`stepped(e, state?)`, `killEffects(e, before, killed, state?)`, the state unread). MEASURED on it: `npx tsc --noEmit` exit 0; part_bar 6 failed, 5 passed (the five are keeping tests: a boss's own bar and a part of the one bar pay as before); part_thing 17 failed, 15 passed (the fifteen keep: a part that is a body takes what its boss takes; Bleed, Burn, Rot, Shock, Smite on a thing; a push on a boss's part was none already).
+- 03ef9b59, THE MEND: src/sim/weapons/frame.ts, censer.ts, blight_curse.ts.
+  - `ofTheBar(state, e)`: a part among state.boss.enemyIds (the contract's B10) is a body of the fight's one bar. Every other part is a thing with a bar of its own.
+  - `stepped`: a boss and a giant of the boss module's, as before; a part only where the state is given and says it is of the one bar. `killEffects` and the frame's note read the state; the Censer's count and the Curse's read it too. A departed record of a part is never counted by steps (the boss's frame takes its parts off with no credit: src/sim/boss/index.ts, die, STATED).
+  - `freeze`, `freezeFrom` (weapons.freeze, the Phial's), `root`, `push` and `addChill` pass a thing by before anything is written: no rootUntil, no frozenUntil, no freezeImmuneUntil, no slow, no stun, no push, no Chill, no statusLaid.
+- 8ee92355: tests/sim/weapons/contract3.test.ts, TWO TESTS OF MY OWN MOVED UNDER THE ORDER. MEASURED on 03ef9b59: both red (2 of 259), because contract 3A3's pick ("an enemies' part is aimed at and hit like the elite that holds it") gave the staff the elite's root and the boss's part the hard body's slow. Now: (1) "a giant, a boss and a part take a hard body's slow for a root" is asked of a part that is a body of the fight's one bar (the same expects, none cut); (2) the 3A3 test asks of the enemies' part and of the boss's part that are things: the elite's hits to the last number, every status told and shown but the holds, slowMult untouched, no push. I FOUND THESE TWO ONLY AFTER I HAD STARTED A WHOLE RUN of 03ef9b59 (13:27:39): I had run six files and not my folder before it. That run was stopped at 13:28 and is thrown away; no number of it is used.
+- This report's commit is the tip.
+
+### PICKS (two, both marked in frame.ts)
+
+1. How a part says it is a thing: the contract's B10, state.boss.enemyIds; a part not among them is a thing (the lead's order of 12:57 PM MT, "a word that stands already if one does (your pick)"; his yes of 1:22 PM MT). The plan has no word for it (game-plan/BALANCE-build.md l.98 to l.106 has no row for a part). To undo: a word of the contract's on Enemy, read in `ofTheBar` alone. A's two cautions (mail of 1:11 PM MT): the list is written at the end of boss.move (the Warden's second body is made inside boss.move and listed in the same call: STATED, src/sim/boss/index.ts move); a part that is a body with a bar of its own, if one is ever written, needs a word then.
+2. No Chill on a thing (point (ii) below). To undo: one condition of `addChill`.
+
+### ASKED BY THE LEAD, one line each
+
+(i) DOES IT CROSS A WEAPON'S CARD: one card pays on a held target, the Frostfire Maelstrom's shatter (game-plan/BALANCE-weapons.md l.1115, "a foe still Frozen when it is hit shatters: that hit deals 1.5 x damage"; frostfire_maelstrom.ts reads `frozen`): a thing is never Frozen, so it never shatters. The card's own count is not crossed: l.1116, "The script counts a shatter on 40 percent of fire hits on ordinary foes ... and none on bosses". Before this rev a standard, a slab or a clapper hard-froze (a part lays no hazard of its own, so LR67's committed tell never held it) and paid the shatter. The cards that freeze or root what they hit (Iron Snares l.607, "root and Bleed what steps in"; Maw of the Pit's pull; Stormward Snares l.1020; Frost Horn; Longbow's freeze row; Rime Glaive; the Wild Hunt; the mount's frost line; the Phial) keep their hit and their Bleed, Burn, Shock, Rot on a thing and lay no hold on it: none of them says "all it hits" of a thing that does not walk. No weapon reads a root, a Chill or a slow off a body (STATED: `frozen` is the one reader, by rg).
+(ii) ROT, SHOCK, CHILL AND SMITE ON A PART, my pick, built:
+- Rot STANDS: BALANCE-build.md l.90, "All non-scripted damage gains the strongest unexpired bonus"; the table l.98 to l.106 gives Rot Full to every recipient.
+- Shock STANDS: l.88, "First landed direct weapon damage consumes the visible charge"; Full to every recipient.
+- Smite ACTS: l.89, "Elites, giants, bosses and lords all qualify"; the contract's B15, "A reader that sorts by form treats a part as the boss's"; 3A3 for the elite's.
+- Chill NOT LAID on a thing; on a part that is a body as on its boss: l.87, Chill is "0.12 move-speed loss" by the stack and its stacks are consumed into a Freeze; the order says no Freeze "nor a slow that stands in for one", and what is shown must be true: a thing does not walk.
+These three marks that stand are true of a thing: each raises what a hit takes off its bar.
+
+### What the tests keep
+
+part_bar.test.ts (11): through the frame's note (Halo, the mount's lines), a part with a bar of its own struck through one whole raise and the raise after: none; a boss's own bar: one for each step, its death the last; a part of the one bar struck alone: the steps of the one bar; the boss and that part struck in turn: the steps of one bar, not of two; the boss struck beside a part with a bar of its own: the boss's alone; `stepped` and `killEffects` say so; a part of no fight has a bar of its own; the Censer (the Thurible's heal): none from such a part, as before from a boss and from a part of the one bar; the Curse (Pestilence): the same three.
+part_thing.test.ts (32): for the enemies' part and for the boss's part with a bar of its own, each of eight holds (a root; a Freeze; a Freeze under a tell of its own; the Phial's; a push; a pull; a stack of Chill; the stacks that make a Freeze): nothing in the bag, no stun, slowMult as on an untouched body through the hold's whole life, no mark of a hold shown, no statusLaid; the regular beside it takes the word. Bleed and Burn are laid and tick; Rot and Shock stand, Smite acts. A part that is a body: its bag, stun, speed and marks are the boss's own under each of the eight; a part of a fight that is over is a thing.
+The bodies' damage in part_bar is the test's stand-in of the boss's. NOT KEPT HERE: the real standard on the real loop (the roles' case, J2's), the real staff (the elites' keeper, D2's).
+
+### MEASURED
+
+- THE WHOLE RUN of 8ee92355ba26f7c7f2cda57058f018b4f4c050b0, ALONE and niced, 13:29:59 to 14:01:54 MT (`RIDE_FACTS=/tmp/f14.txt nice -n 15 npm test`, then `nice -n 15 npm run build`). Beside it on my machine I ran only: readings of files (rg, sed, grep of the run's own log), the writing of this report's draft in /tmp, and mails; no test, no tsc, no build, no git.
+  - `npm test`: exit 1, by TWO files, neither mine to move: tests/bots/bar-view.test.ts, 5 failed of 17 (the lead's mail of 12:31 PM MT; mended in eeb09f67, not merged by me as ordered), and tests/sim/boss/warlord-la1.test.ts, 1 failed of 21 (l.172, the roles'; red by the lead's order of 1:01 PM MT, below). The plan-values check passed and `tsc --noEmit` passed. vitest: 995 of 997 files passed; 14,785 passed, 6 failed, 6 expected fail, 58 skipped, 13 todo (14,868); 1,895.15 s.
+  - The weapons' files: 65 of 65 green, 1,471 passed and 1 skipped (part_bar 11, part_thing 32, contract3 259).
+  - `npm run build`: exit 0 (built in 4.76 s; dist holds 3,649 files, 107.54 MiB).
+- No time-limit red in it.
+- THROWN AWAY: the whole run of 03ef9b59 begun 13:27:39 and stopped by me at 13:28 (the two tests of my own, above).
+
+- By the elites' builder (its mail of 1:30 PM MT, not run by me): its keeper of the planted Chime-Staff over 03ef9b59: tests/sim/enemies/elites/module.test.ts 42 of 42 (3 red before the mend).
+
+### NOT MINE TO MOVE, red by the order
+
+- tests/sim/boss/warlord-la1.test.ts, ONE test ("the standard carries the contract's form of a part ..."), l.172, `expect(stepped(part)).toBe(true)`: the roles'. Its owner said yes at 1:07 PM MT: it merges this rev, moves the line and adds the lead's case on its side. I touched no file of the roles'.
+
+### Does it move a stored ride
+
+- MEASURED: the 30 rides' facts of this whole run (`sort /tmp/f14.txt`) are identical, line for line, to those of 9d14d078's and 9b1782f0's whole runs (`cmp`: same). No ride of the weapons' own tests moves.
+- STATED: the nine stored rides are all LA1.1; a ride moves only where a hold was laid on a part that is a thing, or a kill effect was paid by a part's own bar (the Warchief's standard is LA1's, so a stored ride with a Warchief struck at its standard could move).
+- `npm run replay` alone: NOT RUN by me on this rev. UNKNOWN whether a stored ride moves beyond what the whole run's own tests read (they are green but for the two files named).
+
+### NOT DONE
+
+- The real standard struck through a raise on the real loop, and the real staff: the roles' and the elites' sides, over this rev.
+- The two reds of states 5 and 6 on the real loop (a scratch union, with the enemies' and the roles' mend under them).
+- The Burrower on the real loop (waits for the enemies' rev on my base).
+- The ride of LA6.5 seed 3 on the Runner's whole mend (waits for the lead's sha).
+- BUILD-53 7 (e): no cell of the gate's hole written by me (nothing asked of me yet).
+
+## BUILD-57 point 5: a lord's gate ends old Bleed and Burn, the weapons' half (R111); no Bleed and no Burn laid on a body that is not targetable (Dec 4, 2026)
+
+Written at 13:22 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. No PICK new (the one reading taken, that the laying is refused on every body not targetable and not on a lord alone, is the lead's yes of 12:34 PM MT). Base: the trial's head 0592589f, my 790d581c (taken by the lead at 12:48 PM MT for the round after), and the contract's row.
+
+### The revs
+
+- eb6a42da: a merge of the contract's origin/agent/contract-wait 20c8e6c270de33333dae58db43e4c583c83ff42f (A's; R110 and R111; over A's round's hand-in 1a85d219; base the trial's head). It brings A's round into my branch: 8 files of src/ that are A's or the loop's (src/contracts/world.ts, src/sim/contract/ README.md, hash.ts, inputs.ts, modules.ts, state.ts, types.ts, src/sim/loop/sim.ts). No conflict.
+- fdb84462, RED FIRST: tests/sim/weapons/gate_dots.test.ts, new, 10 tests. MEASURED on it: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/weapons/gate_dots.test.ts`: 10 failed of 10 (endDots not the weapons' yet: "expected [ Array(3) ] to be undefined", "expected 4 to be 1", "expected 36 to be 12"; and the laying: "expected { …(3) } to deeply equal {}").
+- 9b1782f06c48bd5d3d952fe7f28f956a7fc84c63, THE MEND: src/sim/weapons/frame.ts and index.ts.
+  - frame.ts, `endDots(e)`: the Bleed list and the Burn's list of the body are emptied IN PLACE and then taken off the bag, `burning` with them. In place, because the lords' gate() calls it from inside boss.damage, which may be the damage of a tick of my own tickStatuses on that very body: the loop that stands over the Bleed's stacks ends there (the stacks still due on that tick send nothing), and the Burn's tick of that tick finds no Burn. tickStatuses reads the Bleed list again after its loop (one line).
+  - index.ts, `weapons.endDots(state, ctx, enemyId)`: a body gone or unknown is passed by (the row's words).
+  - frame.ts, addBleed and addBurn: nothing is laid on a body that is not targetable. What stands on a body when it stops being a target is kept and pays on (BUILD-55 point 5; under_ground.test.ts still green).
+- This report's commit is the tip over it.
+
+### What the tests keep (one clause, one test)
+
+1. endDots ends the Bleed and the Burn: no tick sent after, no mark shown, `burning` off; the twin is paid every tick of both (counts computed from status_bleed_s, status_burn_s, status_dot_tick_s, status_bleed_max_stacks).
+2. It ends nothing else: Chill, Rot, Shock, a root stand as on the twin (the bags equal but for bleed, burn, burning; shown, slowMult, stunUntil equal).
+3. It ends no Freeze (frozenUntil and stunUntil as the twin's; shown 'frozen').
+4. It sends no event and pays no tick; a body with neither, a body gone, an id not on the field: nothing.
+5. A gate crossed by a Bleed's own tick: one tick sent, the other stacks due on that tick and the Burn's tick send nothing (the twin: status_bleed_max_stacks + 1 ticks on that tick); nothing left; nothing after.
+6. A gate crossed by a Burn's own tick: the Burn pays no more and a Bleed not yet due never pays.
+7. A gate crossed by a weapon's hit: the old ones end; the Bleed and the Burn that hit would lay, and those of a later hit of that tick (dealt 0), are not laid.
+8. After the break, the body a target again: a Bleed and a Burn laid anew pay their whole count from their own laying.
+9. No Bleed and no Burn asked of a body not targetable is laid, told laid (statusLaid) or paid; on its twin they are.
+10. What stands on a body when it stops being a target is kept and pays its whole count; only the laying is refused.
+
+THE GATE OF THESE TESTS is the test's own stand-in (armed by the test, crossed by the next damage: it takes the hit, sets targetable false and calls ctx.modules.weapons.endDots, as the lords' gate() will). NOT KEPT HERE: the real gate on the real loop; that is the lords' half (L1 builds it over this sha and A's row).
+
+### MEASURED
+
+- THE WHOLE RUN of 9b1782f06c48bd5d3d952fe7f28f956a7fc84c63, ALONE and niced, 12:48:42 to 13:21:17 MT (`RIDE_FACTS=/tmp/f13.txt nice -n 15 npm test`, then `nice -n 15 npm run build`). Beside it on my machine I ran only: readings of files (rg, sed), one `git push` (12:49), `df`, `ls` and mails; no test, no tsc, no build.
+  - `npm test`: exit 1, by ONE file that is not mine and that the lead named (mail of 12:31 PM MT; mended in eeb09f67 on agent/riders-barview, not merged by me as ordered): tests/bots/bar-view.test.ts, 5 failed of 17. The plan-values check passed and `tsc --noEmit` passed (vitest ran after them). vitest: 994 of 995 files passed; 14,743 passed, 5 failed, 6 expected fail, 58 skipped, 13 todo (14,825); 1,936.03 s.
+  - The weapons' files: 63 of 63 green, 1,428 passed and 1 skipped (gate_dots 10, under_ground 4). The contract's tests/sim/contract/weapons-end-dots.test.ts (A's, 3): green.
+  - `npm run build`: exit 0 (built in 4.37 s; dist holds 3,649 files, 107.54 MiB; the whole step 12 s by the markers).
+- No time-limit red in it.
+
+- BEFORE THE ROW STOOD, the same code in my working tree over 790d581c (tsc not run: the row was not there), alone, 12:40 to 12:47 PM MT: `RIDE_FACTS=/tmp/f12.txt npx vitest run tests/sim/weapons`: 63 files passed, 1,428 passed, 1 skipped, 423.40 s; the 30 rides' facts identical to 9d14d078's, line for line (`diff` of the sorted files: none).
+
+### Does it move a stored ride
+
+- MEASURED: the 30 rides' facts of the whole run of 9b1782f0 (`sort /tmp/f13.txt`) are identical, line for line, to those of the whole run of 9d14d078 (`cmp`: same). So no ride of the weapons' own tests moves by the mend, on a union that holds A's round as well.
+- STATED: the nine stored rides (replays/, 3; judged/, 6) are all LA1.1: no lord, so no gate; a Bleed or a Burn asked of a body not targetable is the one other thing that could move one.
+- `npm run replay` alone: NOT RUN by me on this rev.
+
+### STATED
+
+- The lords' side (L1's mail of 12:29 PM MT, read by L1 on 0592589f): gate() sets body.targetable false and step 'break' inside boss.damage, before it returns (lords/frame.ts l.1450, l.1445); true again at the break's end (l.1216). L1 calls endDots in gate() after its `cancel`, at the gate alone: not at the entrance, the death or F3's shield, where what stands on the lord is kept and its ticks are turned away by the enemies' first line as before (state 9 of the list, "stands as built").
+- The contract's words of E12 (types.ts) still say a tick deals nothing while a body is untargetable: A's, moved with the enemies' overturn.
+
+### The change of the seats (the lead's mail of 12:48 PM MT) and the two orders after it
+
+The manager's seat has ended; the lead rules. Lines of mine that said "asked of the manager":
+- The standard's own bar (BUILD-57 4 (d)): RULED by the lead at 1:01 PM MT, against what stands: a part pays no kill effect by a bar of its own; a part that shares the boss's bar pays through that bar. Mine to build, red first (below, NOT DONE).
+- Rot, Shock, Chill and Smite on a part (BUILD-57 4 (e)): asked of me by the lead at 12:57 PM MT, my pick with the plan's line under each, due with the next hand-in. Not in this rev.
+- The untargetable states 2, 4, 8, 9 stand as built; 1, 5, 6 pay (ruled in BUILD-55 and BUILD-57): nothing of mine waits.
+
+HOW A PART SAYS IT IS AN OBJECT (the lead's order of 12:57 PM MT, "a word that stands already if one does"): MY PICK, to be marked in the code of the next rev: the contract's B10, state.boss.enemyIds (types.ts l.1438, "every body that shares the fight's one bar"; written by the boss's frame, src/sim/boss/index.ts shareBar). A part that is not among them is a thing. Today the Hammer Warden's second body alone is among them. The row I asked of A at 12:59 PM MT (`object?: true` on Enemy) I WITHDREW at 1:05 PM MT; A built nothing and sees no reason against the reading (A's mail of 1:11 PM MT, with two cautions: the list is written at the end of boss.move; a part that is a body with a bar of its own, if one is ever written, needs a word then).
+
+### NOT DONE
+
+- The lead's order of 12:57 PM MT: no push, no root, no Freeze and no slow in one's place on a part that is a thing. Not built. The elites' keeper of the staff is written by the elites' builder (its mail of 1:18 PM MT: red today, 3 of 42; handed in by it over my mend).
+- The lead's order of 1:01 PM MT: the form part leaves `stepped`. Not built. It moves ONE expect that is not mine: tests/sim/boss/warlord-la1.test.ts l.172 (the roles'); its owner said yes at 1:07 PM MT to move it over my sha.
+- The two reds of states 5 and 6 on the real loop (a scratch union, handed in with the enemies' and the roles' mend under them; the mend is not mine).
+- The Burrower on the real loop (BUILD-55 point 5; waits for the enemies' rev on my base).
+- The ride of LA6.5 seed 3 on the Runner's whole mend (waits for the lead's sha).
+- BUILD-53 7 (e): no cell of the gate's hole written by me (nothing asked of me yet).
+
+## On the larger trial's head 0592589f: the statuses under ground kept on the weapons' side; BUILD-56's two lines; BUILD-57's asked lines (Dec 4, 2026)
+
+Written at 12:36 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. No PICK new. By the lead's mail of 11:58 AM MT ("the base of the next round is the trial's head ... merge it into your branch now"): agent/weapons was moved to origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e by a merge that needed no commit (my final 58cd7663 is an ancestor of that head, MEASURED by `git merge-base --is-ancestor`), and stands on it.
+
+### The rev
+
+- 9d14d0788cdc5d64c19ae2b1f00fdef5f092a65f: tests/sim/weapons/under_ground.test.ts, new, 4 tests. No file of src/ moved. This report's commit is the tip over it.
+- WHAT IT KEEPS (BUILD-55 point 5, "A Bleed or a Burn pays each tick as it comes due, under ground as above it"), the weapons' side alone: (1) a Bleed and (2) a Burn laid on a body that then is not targetable send every tick due to the enemies' damage, each of kind 'status', as many, as large and on the same ticks as on a body that stays a target (the count computed from status_bleed_s, status_burn_s and status_dot_tick_s); (3) the body shows its Bleed and its Burn as long as its twin above; (4) a body a Burn's tick kills while not targetable leaves once, as one that died burning (Departure.burning), credited, by the Burn's weapon, and no tick is sent after.
+- KEEPING TESTS, GREEN FROM THE START (no rule of mine moved: tickStatuses never passed by such a body). That they have teeth, MEASURED: with `|| !e.targetable` added to the one line of tickStatuses that passes by a gone body (in my working tree, taken out again, never committed), 3 of the 4 fail ("expected +0 to be 12" twice, and the death); the third (the shown marks) does not hang on that line.
+- WHAT IT DOES NOT KEEP: that the tick LANDS. The enemies of these tests are the test's own (helper.ts, testEnemies), which turn nothing away. On this head the real enemies.damage still turns away every hit on a body not targetable (src/sim/enemies/index.ts, damage, first line), so in the game a tick under ground still pays nothing: the overturn is the enemies' builder's rev (D: origin/agent/enemies-summon 3e37b560, code 2944d3f8, red first 64cf37c3; STATED by D at 11:23 AM MT, on main 878347f4, not on this head). NOT DONE by me: the test on the real loop (a Burrower of a real level, a Bleed and a Burn under the soil, a death there); it is red on any tree without D's rev, so it waits for D's rev on my base.
+- THE CONTRACT'S WORDS still say the old rule (src/sim/contract/types.ts, SharedStatus, contract 3, E12: "a tick of it deals nothing (enemies.damage turns it away)"): A's file, told to the lead at 10:50 AM MT.
+- DOES IT MOVE A STORED RIDE: NO (tests alone; no line of src/).
+
+### The whole run
+
+MEASURED, on 9d14d0788cdc5d64c19ae2b1f00fdef5f092a65f (the trial's head 0592589f and my one commit), ALONE on my machine from 12:01:41 to 12:35:36 MT (the run's own stamps). Beside it I ran readings of files (rg, sed, node on a JSON file, git show of work/manager/BUILD-57.md), one `git fetch` and mails; no test, no tsc, no build of another tree.
+
+- `npm test`: exit 1, by ONE file that is not mine and that the lead named (12:31 PM MT): tests/bots/bar-view.test.ts, 5 of 17 failed (the riders'; mended in eeb09f67 on agent/riders-barview, not merged here by the lead's word). Everything else green: the plan-values check passed, `tsc --noEmit` passed (vitest ran after it), vitest Test Files 1 failed | 985 passed (986); Tests 5 failed | 14,685 passed | 6 expected fail | 57 skipped | 13 todo (14,766); 2,011.10 s (the step whole 2,019 s).
+- My folder in that run: 62 files of tests/sim/weapons, all green; 1,418 passed and 1 skipped (58cd7663's 1,414 and the 4 new).
+- `npm run build`: exit 0, 16 s; dist/ holds 3,649 files, 107.54 MiB.
+- The kit's icon test (red by its time limit in my clone twice this morning): green here, 4,796 ms for its file.
+- THE RIDES' FACTS (RIDE_FACTS, 30 lines): every line differs from 58cd7663's on main c4e49921. Two causes, STATED and not measured apart: the line gained "hits on him N" (the helper's 42729570 on the trial's head moved tests/sim/weapons/real_ride.ts), and with that taken out 23 of the 30 lines hold other numbers (the trial's head holds other builders' rules; my commit holds no line of src/, so 9d14d078 rides as 0592589f does). All 30 rides say "replay true".
+
+
+### BUILD-56, the two lines asked of me (mailed 11:08 AM MT; STATED, nothing run)
+
+- (1) THE THAW: no rule of mine need tell the look that a long hold is near its end; the scene can read it from what stands. While a body is held, Enemy.shown holds 'frozen' (frame.ts, the shown statuses), and the contract's field Enemy.stunUntil (types.ts, Enemy) is the tick the hold ends: my two writers (freezeFrom, the Phial's; freeze) set it to the Freeze's end. Ticks left = stunUntil less clock.tick; the hold's whole length = stunUntil less the tick 'frozen' first shows. An elite's Phial hold is boss_freeze_resistance of phial_freeze_s; a hard body is never held by the Phial (it takes a slow and shows 'slow'). The thaw's tick: the first on which 'frozen' is gone from shown on a body not gone. Two things to know: status.frozenUntil is a key of my own bag, not a shared key, and stunUntil equals it except where another module wrote a longer stun (today one place: a lord's helper, src/sim/boss/lords/frame.ts l.564); the event freezeEnded is the field's, one for the Phial, and not a body's thaw (events.ts says so).
+- (4) THE BREATH: the Frost line's own words call it nothing but the mount's breath, at all three stages. The stages are Frost Breath, Rime Horns, Winter Crown (BALANCE-build.md l.155 to l.157; SPINE.md l.161): the second and third name what the mount wears. The offer's lines (GAME-PLAN-text.md l.1011, l.1013, l.1015): "Now and then your mount breathes a short cold cone that Chills.", "A longer breath with stronger Chill.", "A long freezing breath that Freezes small foes."; GAME-PLAN-systems.md l.333, "Frost, head and breath (MU6)"; SOUND.md l.377, "a cone of cold from the mount". AS BUILT, for the look sheet: the rule lays the cone as a sector whose point is the knight's place (state.rider.pos, no muzzle) along rider.facing, which is 1 or -1 (mutation.ts, frost; frame.ts, facingAngle): right or left only, never up or down, for one tick every period.
+
+### BUILD-57 (read whole on main 204ce03a, work/manager/BUILD-57.md), my asked lines, mailed 12:33 PM MT; STATED from 0592589f, nothing run
+
+- 2 (b), WHO: the mending by time is rider.regen, the rider's field's (src/sim/rider/index.ts l.1861 to l.1867); mine is its rate alone (stats.ts l.62). B agreed (12:24 PM MT) and builds it.
+- 2 (c), WHAT ELSE GROWS BY TIME ALONE in F3's wait, on my side: the Iron Bulwark's spent shield charges come back (iron_bulwark.ts l.23 to l.35, l.117); a weapon with no target keeps one attack ready and banks no more (frame.ts, cycle, l.149 to l.155). Censer and Halo heal by a kill alone.
+- 3 (e), STATES 5 AND 6 (the Marksman's unseen leap, src/sim/boss/marksman.ts l.913; the Skylord out of the view, skylord.ts l.986): the tick is turned away before any file of mine, at enemies.damage's first line (src/sim/enemies/index.ts l.2153) and then in boss.damage (src/sim/boss/index.ts l.3450). My two reds on the real loop go green by the enemies' and the roles' mend alone. RULED by the lead (12:34 PM MT): the two reds on a scratch union, handed in with the mend's sha under them, never red on a branch that is handed in. The stored rides that move: all nine are LA1.1; LA1 holds a Marksman and a Skylord (src/data/levels.json); which ride moves is UNKNOWN until the mend stands.
+- 4 (a), A TICK ON A PART: the tick says `kind: 'status'` in the EnemyHit already; nothing of mine changes. My offer (to lay no Bleed and no Burn on a part that counts hits, by a new word on Enemy) was NOT TAKEN by the lead (12:34 PM MT): the part's owner counts hits by kind.
+- 4 (d), THE PLANTED STAFF TODAY, my side: an enemies' part is no hard body and is big (frame.ts l.753): a push asks enemies.pushShare, else takes elite_push_root_share (l.1064 to l.1068); a root is laid for that share (l.1040 to l.1050); a Freeze holds it for boss_freeze_resistance of its length (l.975 to l.985). What the staff does with them is the enemies'.
+- 4 (d), THE STANDARD'S OWN BAR: a boss-owned part is `stepped` (frame.ts l.565), so each boss_kill_proc_every_share of the standard's own bar sets off one kill effect (Censer, Halo, the spreads), beside the boss's bar. Taken by the lead as a fact for the manager; nothing built.
+- POINT 5, THE GATE: agreed with the lords' builder (12:24, 12:29 PM MT) and the contract's builder (12:29 PM MT): `endDots?(state: State, ctx: Ctx, enemyId: number): void` on WeaponsModule beside `freeze?`, the lead's row R111. It ends the Bleed and the Burn on the body and nothing else, sends no event, pays no tick, and is safe inside boss.damage while my tick loop runs (I empty the lists in place). The contract's red first, then my half and the lords'. In the same rev, red first, by the lead's yes: NO BLEED AND NO BURN IS LAID ON A BODY THAT IS NOT TARGETABLE (it rests on the lords' gate() setting targetable false before boss.damage returns: lords/frame.ts l.1450, STATED by L1).
+
+### What the lead ruled in this stretch (STATED from its mails)
+
+- 11:07 AM MT: my final 58cd7663 rides the larger trial; the two judged rides the point 9 mend moves cost nothing more (the stored rides are made anew by the capture). The gathered list of the untargetable states and the lords' plan l.38 go to the manager; until its word a tick on an untargetable body deals nothing and is lost. The ride of LA6.5 seed 3 comes after the Runner's whole mend.
+- 11:58 AM MT: the trial has one red file (the riders' tests/bots/bar-view.test.ts, 5 of 17), a second pass runs; the next round's base is 0592589f.
+
+### FAULTS OF MY OWN in this stretch
+
+- My BUILD-56 mail was stamped "11:09 AM MT (clock read)"; the clock read 11:08 before I wrote it and 11:08 after it was sent: the stamp was reckoned ahead. Corrected by a low mail at 11:08 AM MT.
+- Two mails (to the contract's builder and to the lords' builder, the endDots row) were stamped "12:29 PM MT (clock read)" with no clock read; it read 12:27:14 after they went. Corrected by a low mail to each at 12:27 PM MT.
+- The kit's icon test, which was red by its time limit in my clone on b5b0b3a8 and on 27b7a12b, I called "cause UNKNOWN" and guessed at a built dist/ (withdrawn at 10:41 AM MT). On this head it is green in my clone (alone, 1,589 ms; in the whole run 4,796 ms for its file). What made it slow before: still UNKNOWN.
+
+### NOT DONE
+
+- BUILD-55 point 5 on the real loop (waits for the enemies' rev on my base).
+- BUILD-57: the two reds of states 5 and 6 (scratch union, with the mend); my half of endDots and the mend that lays no Bleed and no Burn on an untargetable body (waits for the contract's row R111).
+- BUILD-53 7 (e): no cell of the gate's hole written by me (D holds the one line; nothing asked of me yet).
+- The ride of LA6.5 seed 3 on the Runner's whole mend (waits for the lead's sha).
+- `npm run replay` on this head: NOT RUN (the lead's mail: on the head the nine stored rides are of the main before it; the capture's builder makes them anew).
+
+## BUILD-55 point 5: the gathered list of the untargetable states, whole (Dec 4, 2026)
+
+Written at 10:50 MT (24-hour clock, read at the writing). A list for the manager's ruling; no code, no test. Every line of an owner is STATED by that owner (read, not run) and gathered here; what I read myself says so.
+
+THE ONE GATE, read by me on 27b7a12b (STATED): every hit of a weapon and every tick of a status goes through `enemies.damage` (my frame calls nothing else: frame.ts l.613, l.675, l.701), and its first line (src/sim/enemies/index.ts l.2039) gives back `{ dealt: 0, killed: false }` for a body that is gone or not targetable BEFORE it hands a boss's body to `boss.damage` (l.2040). So in EVERY state below a tick of a Bleed or a Burn deals nothing today, sends no enemyHit and kills nothing, and it is lost, not deferred; the status's own time runs on in my frame (tickStatuses passes by a body gone or at 0 health alone). THE CONTRACT SAYS SO IN WORDS: src/sim/contract/types.ts l.667 to l.669 (contract 3, E12): "while a body is untargetable the timers of a status that stands on it run on, a tick of it deals nothing (enemies.damage turns it away), and a push or a root asked of it is dropped". The overturn moves those words (A's file).
+
+THE STATES:
+1. The Burrower under the soil, regular and elite (D; burrower.ts l.263, l.292): THE OVERTURN'S SCOPE.
+2. A body that is gone (D): no tick is sent at all.
+3. The Chime Caller's planted part outside its tell (D2's; elites/play.ts l.763).
+4. A boss role's body UNDER GROUND in a beat (J2; beat.ts l.465, up again l.453): from the beat's lock through its tell; any of the five roles can ride it, by a signature's word.
+5. The Marksman's UNSEEN LEAP (J2; marksman.ts l.913, back l.73): from the leap's first tick to its end.
+6. The Skylord OUT OF THE VIEW (J2; skylord.ts l.986, back l.1179): through the Swoop's and the Cross Swoop's wind-up; aloft in the view he is a target.
+7. A role's PARTS outside their own time (J2; role.ts l.1322, l.1332): the Warlord's standard and bell, the Skylord's hot slab, the Bombardier's; born not targetable, a target only while the role says so.
+8. A boss's body that is leaving (J; boss/index.ts l.2918 a role's parts as the fight clears, l.2969 a Runner that got away, l.3082 the last boss dead and gone).
+9. A lord, four states (L1; lords/frame.ts): the entrance 'warning' (l.698, l.1691); a phase break, twice a fight (l.1447); dying, health 0 (l.1459); a card's own shield, today the Winter Sovereign's F3 wait alone (l.1060; sovereign.ts l.487).
+
+NOT UNTARGETABLE (so a tick pays today): a Breaker or a giant alive, in its entry as in its fight (J: targetable from its birth, l.527; in the warning it has no body); a body in its arrival grace, a child in its birth grace, a Flier aloft, a crow in its sweep (D); the Runner's kit has no such state of its own, and its escape clock counts only ticks on which its body is targetable (J2; runner.ts l.1178).
+
+BESIDE THE LIST, said by L1: at a lord's gate the lords' frame cancels its own tells, marks, helpers and props but not the Burn or Bleed my frame keeps on the body (the plan's l.38, "cancel every ... old-phase damage over time on the lord", is not done); L1 asks whether I want an event or a call for it. NOT ANSWERED by me: it is a rule of the plan to rule, not a line of this list.
+
+NOT MEASURED by anyone in this list: no test plays a Bleed or a Burn on a body in states 3 to 9. MEASURED by me earlier for state 1 alone (the section below: two rides, 12,073 and 11,105 ticks under ground, no hit and no kill).
+
+## The gates' main c4e49921 merged: the final of the point 9 rev (Dec 4, 2026)
+
+Written at 10:41 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. No PICK new. No code and no test of mine changed over b5b0b3a8: the merge is 27b7a12bff7042fb15fd2adfe09ecfa1f7a4df45 (parents ec5886e3 and origin/main c4e49921194f085fe13acf34129f40f56903ac34; it merged by itself, 43 paths of main, none of my folders).
+
+MEASURED on 27b7a12b, 10:30 AM to 10:38 AM MT, alone on this machine (nothing beside it but the shell's own wait):
+- `RIDE_FACTS=/tmp/f10.txt npx vitest run tests/sim/weapons`: exit 0, 61 files passed of 61, 1,414 tests passed, 1 skipped, 435.85 s.
+- `npx tsc --noEmit`: exit 0.
+- The 30 lines of the rides' facts, sorted: identical (`diff`) to those of b5b0b3a8's whole run and of the walls' main: no real ride of the weapons' tests moves with the gates or with the mend.
+
+DOES IT MOVE A STORED RIDE: YES, TWO, as on b5b0b3a8. MEASURED on 27b7a12b, 10:38 AM to 10:40 AM MT, alone (`node tools/replay.mjs judged/la1-1-none-seed-20261203-phone-upright.json judged/la1-1-none-seed-20261203-wide.json`, plain, once each): both FAIL at checkpoint 124 of 126 (world tick 37,425: recorded 7ee1961d46fd0d5d, played 69c5742a3504ad48; world tick 37,430: recorded d89b73ba9315469f, played a11d6567cd881c34), the same hashes as on b5b0b3a8. The other seven were not played again on this union (on b5b0b3a8 they were equal). STATED: the lead's count on c4e49921 without my rev is 9 of 9.
+
+NOT RUN on this union: the whole `npm test`, `npm run build`, the nine replays in full (the lead's mail of 10:30 AM asks tsc and the quick list of an owner). The whole run of the code is the one on b5b0b3a8 in the section below, with its one time-limit red.
+
+THE KIT'S ICON TEST in my clone, for the lead's ruling (not mine, nothing of it touched): tests/world/kit/ui_kit.icon.test.ts "the kit ships the web's files byte for byte under icon/", alone on 27b7a12b, 10:40 AM MT: red three times at vitest's own 5,000 ms (5,674 ms, 5,424 ms, and 5,680 ms with dist/ moved out of the clone, so the built dist/ is NOT the cause: my guess in the section below is withdrawn). A `git rev-parse` of a blob takes the same time in my clone and in the scratch tree where the test is green in 1.4 s (0.03 s a call in both). Cause UNKNOWN.
+
+NOT DONE: as the section below, and a whole run on this union.
+
+## BUILD-53 points 9 and 7 (b), (d); the Burrower's throw; the search for throws; LA6.5 seed 3 without an end (Dec 4, 2026)
+
+Written at 10:18 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved. No PICK new.
+
+### The revs of this section (all on agent/weapons, over the pushed 9f94b697)
+
+- 25a4a9e3: merge of the walls' main 878347f4. b85fdabe: merge of origin/main 5a9039bf (BUILD-47 to 52, addenda 022 and 023; 9 files, docs only, no code of src).
+- 021eca15 RED FIRST (tests only), 33a08422 the mend and the keeping tests of 7 (b), b5b0b3a8 the tests at 0 of 7 (d). This report's commit is the tip.
+
+### BUILD-53 point 9: the Blightborn spread goes off at a true death alone
+
+The plan: game-plan/BALANCE-build.md l.163 ("On death of a truly Rotted enemy in range ... No direct burst or kill-equivalent proc"). As built before: every kill effect of a boss or a giant (one a health step, boss_kill_proc_every_share) was a line of the kill list, and Blight stage 3 spread at each.
+
+- RED FIRST, MEASURED on 021eca15 (`npx vitest run tests/sim/weapons/mutation.test.ts`): 2 failed, 2 passed of the four new tests; the reds are "a Rotted boss / giant that loses a step of its health and lives spreads no Rot" (`AssertionError: expected [ { until: 230, bonus: 0.1, ... } ] to deeply equal []`); the two "... own death spreads once" were green before and stay.
+- THE MEND (33a08422): src/sim/weapons/frame.ts, `Kill` gains `died` (true on the one line of a body's kill effects that is its own death; `noteKills`); src/sim/weapons/mutation.ts, Blight stage 3 passes by a line that is no death. The Halo reads the count of the lines alone and is not moved (STATED: it is the only other reader of the kill list). The Censer, the Curse and every weapon that reads killEffects are not touched.
+- WHICH STORED RIDES MOVE: MEASURED.
+  - The 30 real rides of the weapons' own tests (their facts, `RIDE_FACTS`, sorted): NONE moves; the 30 lines of this rev's whole run are identical (`diff`) to those of the walls' main (25a4a9e3).
+  - The 9 stored replays (`npm run replay`): TWO MOVE, both judged plays of Dec 3: judged/la1-1-none-seed-20261203-phone-upright.json (checkpoints 1 to 123 of 126 equal; checkpoint 124, world tick 37,425: recorded hash 7ee1961d46fd0d5d, played 69c5742a3504ad48) and judged/la1-1-none-seed-20261203-wide.json (checkpoint 124 of 126, world tick 37,430: recorded d89b73ba9315469f, played a11d6567cd881c34). The other 7 (replays/ 3, judged/ of Dec 2 4) are equal at every checkpoint, twice, at 30, 60 and 120 pictures a second. On the walls' main's tree (25a4a9e3, scratch) the same two pass, 126 of 126 each (`node tools/replay.mjs <the two files>`, 10:15 AM to 10:16 AM MT), and the only lines of src between that tree and this rev are the mend's (frame.ts 13, mutation.ts 5; `git diff --stat b85fdabe HEAD -- src`): so it is the mend that moves them. STATED, not looked into tick by tick: which boss's step it is in those two plays. The two files are not mine; I did not touch them.
+  - The riders' stored tables (bots/out) and the play proof: NOT RUN (no order names them).
+
+### BUILD-53 point 7
+
+- (b) UNDER GROUND NOTHING NEW ROOTS IT: does a snare spring today on a body under ground? NO (STATED, then kept by tests). A snare's trigger (src/sim/weapons/iron_snares.ts l.150), its snap (l.79) and the Maw's pull (l.101) all read `foes` (frame.ts l.302: not gone and targetable); a body under ground is not targetable. Three keeping tests, green from the start (tests/sim/weapons/iron_snares.test.ts): a body not targetable springs no snare though it lies on it for the whole cooldown; a snare another foe springs hits, roots and bleeds no body in its snap that is not targetable; the Maw: no jaw springs under such a body, and a jaw another foe springs bites, roots and pulls none (one inside the snap, one past the snap inside the pull radius).
+- (d) A SHARE OF 0 IS LAWFUL, place by place:
+  - the push at the enemies' share of 0 (frame.ts `push`, `if (share <= 0) return`): tested before (tests/sim/weapons/push_share.test.ts, "a planted tell or strike ... takes no push at all").
+  - the Maw's pull (a push toward the jaw): NEW test at the share 0 (iron_snares.test.ts, "the pull on a body whose share of a push is 0"): bitten, never asked to move, every number a number.
+  - a Freeze of no length (weapons.freeze with 0 seconds) and a control weakened to the share 0 (frame.ts `freeze`, `addChill` with `Control.share` 0): NEW tests (tests/sim/weapons/share_zero.test.ts): no body stops, none is told frozen, the Chill stacks slow by nothing, every number a number. AS BUILT and not pinned by the tests: a Freeze of no length still starts the Freeze immunity (frame.ts l.952 in freezeFrom, l.978 in freeze).
+  - why 0 cannot reach the others (STATED): `Control.share` in the game is `f` of mutation.ts l.79 to l.82, which is above 0 whenever a mutation acts (a stage above 0 gives S above 0, and mutation_damage_cap is a plan number above 0). The root's share is elite_push_root_share and the Freeze's is boss_freeze_resistance, plan numbers (0.5 each in src/data/settings.json today) with no call of the enemies in between; at 0 the root's and the Freeze's end is the tick itself and nothing reads it as standing (`> now`). No file of mine divides by a share: the one division of a control is by status_chill_slow_per_stack (frame.ts l.1005 to l.1006), a plan number.
+- (a) a root that ends in mid-travel and (c) a Freeze under ground are the Burrower's own clocks (D's module); (e) THE GATE'S HOLE: D holds the one line. NOT DONE by me: no cell of (e) is written in my folders yet beyond the tests above; my cells (the root, the pull, the Freeze and the slows my frame writes, by a behaviour's state) wait for D's list of cells.
+
+### The whole run of this rev
+
+MEASURED on b5b0b3a8 (the code and the tests of this rev; the report's commit over it moves no code), 9:17 AM to 10:14 AM MT, on my clone, one chain (`npm test`, then `npm run build`, then `npm run replay`). Beside it ran only readings of files that take milliseconds (sed, awk, cat, rg, grep on logs, on the stored traces and on two source files, for B's and D's asks) and five mails; no ride, no vitest, no tsc, no build beside it.
+- `npm test`: EXIT 1. plan-values passes, `tsc --noEmit` passes, vitest: 881 files passed of 882, 13,218 tests passed, 1 FAILED, 6 expected fail, 52 skipped, 12 todo (13,289), 1,625.54 s. Of these the weapons' own: 61 files of 61 passed, 1,414 tests passed, 1 skipped.
+- THE ONE RED IS A TIME-LIMIT RED OF ANOTHER OWNER'S TEST, not an assertion: tests/world/kit/ui_kit.icon.test.ts, "the kit ships the web's files byte for byte under icon/ ...", `TestTimeoutError: Test timed out in 5000ms` (9,690 ms in the whole run). It stands on vitest's own 5,000 ms (no limit of its own in the file; T37's rule 1). Run again ALONE on my clone, three times: red at 6,654 ms; red (the time not kept); green at 5,000 ms. On a clean scratch tree of this same sha (dk-w at b5b0b3a8): green at 1,378 ms; on the walls' main's tree: green at 1,267 ms and once more green. So its time hangs on what lies in a clone (mine holds a built dist/ of 103 MB and out/), not on this rev: cause UNKNOWN, the test is the kit's (commit f7715806, KIT 16). I changed nothing of it.
+- `npm run build`: exit 0 (dist/ 3,493 files, 100,199,286 bytes; 0 paths not relative, 0 outside addresses that could be loaded).
+- `npm run replay`: EXIT 1, 7 of 9 equal; the two that move are named under point 9 above.
+
+### The walls' main merged (25a4a9e3), before the code above
+
+MEASURED on 25a4a9e3, 7:18 AM to 7:25 AM MT, alone: `RIDE_FACTS=... npx vitest run tests/sim/weapons`: 60 files passed of 60, 1,404 tests passed, 1 skipped, 448.64 s; `npx tsc --noEmit` exit 0. ONE of the 30 lines of the rides' facts moved with the walls: the fusion Frostfire Maelstrom's real ride with the Curse, `"cleared":38` became `"cleared":39`. The other 29 are identical to WEAPONS 14's.
+
+### The Burrower's throw (found 7:34 AM MT, mailed to the lead and to D; D mended it: 9d0f94a9 red, 86a146eb mend, bcbf43ea report)
+
+MEASURED on the walls' main (25a4a9e3), 7:26 AM to 8:13 AM MT, rider all, seeds 0 to 3, the evolved Snares carried from tick 0, three shells abreast: of 35 levels, 11 rides threw, all the same way: `Error: The state holds a number that is no number at enemies[N].ai.burrower.bx: NaN`: LA2.5 seeds 0, 2, 3; LA3.5 seed 3; LA4.6 seeds 0, 1, 2; LA5.6 seeds 0 to 3. LA2.5 seed 0 throws at tick 4112: enemy_la2_root_creeper id 237, rooted (rootUntil 4124), under ground. Cause (STATED, D's file): src/sim/enemies/burrower.ts l.268 to l.274 on that tree, a stride of 0 gives a share of 0, and the way is divided by it. With no Snares carried, 2 rides of 2 pass. LA8.6 on that tree: seed 0 alone was written (a death at tick 30047); seeds 1 to 3 NOT RIDDEN: the process ended without a word in its log about 7:53 AM MT, cause UNKNOWN. The sums of those rides (343 fights, the Snares 280,772 of 2,162,324 = 13.0%) are a by-product with the rider all; they are not O1060's measure and close no row (BUILD-48 8).
+
+Asked by the lead and answered by reading (STATED): the one writer of a root (slowMult 0) is frame.ts `root`, called from iron_snares.ts `snap` alone: Iron Snares ranks 1 to 5, the Maw of the Pit (the snap and each bite), the fusion Stormward Snares. A regular takes the whole time, an elite elite_push_root_share of it, a giant, a boss and a boss's part no root (hard_body_control_slow instead). Chill never brings a body to 0 (three stacks become a Freeze, which writes stunUntil). No file of mine reads a body's speed or stride; my divisions by a length are guarded (frame.ts l.1068 to l.1070; rime_glaive.ts l.44, l.98; rune_stones.ts l.183; storm_falcons.ts l.111; longbow.ts l.40).
+
+Statuses under ground, MEASURED 8:17 AM to 8:19 AM MT on bcbf43ea (a scratch test round `weapons.fire`, deleted): LA2.5 seed 0: 169 Burrowers, 12,073 ticks of a body not targetable, no hit and no kill on one; seed 2: 168, 11,105, none. STATED: frame.ts sends a Bleed's or a Burn's tick for every body not gone, and the enemies' `damage` gives `{ dealt: 0, killed: false }` for a body not targetable: under ground a status's time runs on and its ticks pay nothing; the scene draws on enemyHit alone, so a player sees nothing. The lead took this to the manager as a question, "as built".
+
+### The search for throws on the mend (bcbf43ea = main 878347f4 + the gates' c3ccd9b0 + D's mend)
+
+A SEARCH FOR THROWS, named so by the lead; rider all; not O1060's measure, closes no row. MEASURED 7:59 AM to 9:11 AM MT on a scratch worktree never pushed: 35 levels (lands 2 to 8, levels 3, 5, 6, 8, 9), seeds 0 to 3, 140 rides: NO THROW. 123 end clear, 16 end in death, 1 has no end.
+
+End and tick, seeds 0 to 3:
+
+| level | seed 0 | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|---|
+| LA2.3 | clear 40303 | clear 39833 | clear 39977 | clear 40266 |
+| LA2.5 | clear 39870 | clear 40332 | clear 42153 | clear 40119 |
+| LA2.6 | clear 40120 | clear 40563 | clear 40032 | clear 40562 |
+| LA2.8 | clear 41038 | clear 41460 | clear 41843 | clear 41899 |
+| LA2.9 | clear 40826 | clear 40518 | clear 40375 | clear 40990 |
+| LA3.3 | clear 39718 | clear 39763 | clear 41011 | clear 40689 |
+| LA3.5 | clear 40578 | clear 40075 | clear 41594 | clear 40350 |
+| LA3.6 | clear 40536 | clear 40548 | clear 42853 | clear 40551 |
+| LA3.8 | clear 42173 | clear 41305 | clear 42209 | clear 41725 |
+| LA3.9 | clear 41930 | clear 41877 | clear 42970 | clear 41577 |
+| LA4.3 | clear 40422 | clear 39780 | clear 40345 | clear 39700 |
+| LA4.5 | clear 40886 | clear 40587 | clear 42509 | clear 40459 |
+| LA4.6 | clear 40655 | clear 40319 | clear 40280 | clear 41089 |
+| LA4.8 | clear 42042 | clear 41798 | clear 43499 | clear 41896 |
+| LA4.9 | clear 42799 | clear 42357 | clear 44072 | clear 42262 |
+| LA5.3 | clear 40439 | clear 40049 | clear 42232 | clear 40740 |
+| LA5.5 | clear 41173 | clear 39950 | clear 40419 | clear 40412 |
+| LA5.6 | clear 41291 | clear 40593 | clear 43038 | clear 41428 |
+| LA5.8 | clear 42847 | clear 41720 | clear 41136 | clear 41866 |
+| LA5.9 | clear 43930 | clear 43155 | clear 47147 | clear 43359 |
+| LA6.3 | clear 40536 | clear 40676 | clear 41888 | clear 41895 |
+| LA6.5 | clear 41772 | clear 41088 | clear 40579 | NONE 287090 |
+| LA6.6 | clear 41317 | clear 41340 | clear 42011 | clear 40815 |
+| LA6.8 | death 26709 | clear 42257 | death 15051 | death 15383 |
+| LA6.9 | clear 42957 | death 14176 | clear 41835 | death 23477 |
+| LA7.3 | clear 40917 | clear 41068 | clear 41892 | clear 42226 |
+| LA7.5 | clear 42338 | clear 41724 | clear 42052 | clear 41680 |
+| LA7.6 | clear 41563 | clear 41702 | death 24051 | clear 43924 |
+| LA7.8 | clear 44797 | clear 44622 | clear 42588 | clear 43447 |
+| LA7.9 | clear 43328 | death 25430 | death 14249 | death 30045 |
+| LA8.3 | clear 41213 | clear 41173 | clear 41391 | clear 40083 |
+| LA8.5 | clear 42758 | clear 41179 | clear 40845 | clear 41424 |
+| LA8.6 | clear 42406 | clear 41689 | clear 40684 | clear 41895 |
+| LA8.8 | death 27441 | death 28456 | death 15166 | clear 42820 |
+| LA8.9 | death 16224 | death 28573 | death 14778 | death 27677 |
+
+### LA6.5 seed 3 has no end (found 9:00 AM MT; mailed to the lead, to D and to H)
+
+MEASURED on bcbf43ea and, by the lead's order, on trial/tg a736b981 (the four gates' revs, without the Burrower mend): run.end is null at the step guard (tick 287,090) on the first and at tick 60,000 on the second; the same numbers on both. Two things meet:
+
+1. THE RUNNER CANNOT COME TO ITS GATE (main's code; src/sim/boss does not differ by a line between 878347f4 and a736b981, `git diff --stat`). At tick 29,520: the Ashen Tithe-Rider (id 4851, body radius 0.6) rides for the gate's point (-8.823, 8.661) drawn in by its radius, (-8.823, 8.061) (src/sim/boss/runner.ts l.1055 to l.1056). A lawful prop stands there: solid id 1, class medium, circle (-8.708, 6.5) r 1; between its edge and the gate's point lie 1.164 L, the body is 1.2 L wide (way_out_clear_L = 1.16, BALANCE.md l.1085). placeFree at that place is false, freeSpot's goal (-8.844, 8.061) is false too (src/sim/boss/role.ts l.778 to l.785); rideToward (l.792 to l.810) never gives true, own.escaped is never set (runner.ts l.1063 to l.1068). The Runner stands at (-8.24, 8.04) from tick 29,400 for ever: phase "gate", no attack, no escape. The lead ordered the mend of J2.
+2. THE RIDER ALL TURNS ABOUT BEFORE A PHIAL (the riders' mind's). From tick 27,750 he goes 3 ticks at steer (707, 707) and 3 at (-707, -707), between (-13.248, -2.329) and (-13.140, -2.220), later between (-13.199, -2.403) and (-13.090, -2.295). At tick 28,000 his goal is the nearest of 192 loose things: pickup id 11, kind phial, at (-12.432, -1.772), 0.838 L from him, 3.883 L from the ring's middle (ring (-8.823, -0.339) r 9, locked), 8.07 L from the nearest solid. Why no heading of his wins there: UNKNOWN (bots/policy.ts not read past l.436 to l.520).
+
+WHERE THE RIDE PARTS, MEASURED (one line a tick to tick 28,200 on five scratch trees): the walls' main and A's merge (adb53b71) are the same for all 28,200 ticks; B's merge (ccb478aa, of 3e54b684: src/sim/field/index.ts and src/sim/field/solids.ts alone in src) first parts at tick 20,524 (342.1 s), between the fights, along the map's lower wall (y -10.64): identical through tick 20,523 (x -23.383025753600602, 0.0542115 L a tick in x); on main and A the stride in x is 0.0293565 from tick 20,524; on B, D's merge (8b69d201) and the scene's (a736b981) it is 0.0542115 through tick 20,526 (x -23.5456603) and 0.0293565 from tick 20,527. D's and the scene's merges are the same as B's for all 28,200 ticks. On the walls' main the same ride ends clear at tick 41,318 (the Runner killed in 26.5 s, before its escape time). B's line (its own measure with my script, 9:32 AM MT; STATED by me): the test rider's own steer (-383, -924) is sent at tick 20,523 on main and tick 20,526 on its rev; his look ahead reckons a farther slide at main's joint of two wall stretches at x -24. The lead RULED at 9:34 AM MT: no hole, the gates land as tried. H's line (STATED by me): the turning about is the test rider's own reckoning (bots/policy.ts l.646 to l.647 against l.630).
+
+STILL OWED: one more ride of LA6.5 seed 3 on the trial's tree with the Runner's mend merged in scratch, when the lead sends its sha.
+
+### BUILD-55 point 5 (the lead's mail of 9:56 AM MT): statuses under ground are overturned
+
+"A Bleed or a Burn pays each tick as it comes due, under ground as above it"; red first, after the larger trial. NOT DONE yet (the order says after the trial). What stands:
+- To D (10:10 AM MT): no new word on the contract is needed: a tick already says `kind: 'status'` (src/sim/contract/modules.ts l.72 to l.74), and one line of my folder writes it (frame.ts l.1098, dotTick, for a Bleed's and a Burn's tick alone; MEASURED by `rg`). My tickStatuses passes by a body gone or at 0 health alone, so the tick reaches the enemies' damage under ground today (STATED).
+- THE LIST ASKED OF ME (every other untargetable state and what a tick does there today), as the owners sent it (STATED by each, gathered here; the roles' builder's line has not come):
+  - D, the enemies: the Burrower under the soil (burrower.ts l.263, l.292) and a body that is gone; D2's: the Chime Caller's planted part outside its tell (elites/play.ts l.763). Arrival grace, birth grace, a Flier aloft, a crow in its sweep: targetable. A tick there today: enemies.damage gives { dealt: 0, killed: false } for any hit on a body not targetable; the status's time runs on.
+  - J, the bosses (src/sim/boss/index.ts at ec6a244a): a living Breaker or giant is never untargetable (true from l.527 through entry and fight; no body in the warning); false only on a body leaving (l.2918, l.2969, l.3082). boss.damage does not read targetable (l.3467 to l.3469): a tick is paid in the entry as in the fight.
+  - L1, the lords (src/sim/boss/lords/frame.ts): four states: the entrance 'warning' (l.698, l.1691), a phase break (l.1447), dying (l.1459), a card's own shield (l.1060; sovereign.ts l.487). A tick in each today: { dealt: 0, killed: false }, lost, not deferred. The frame does not cancel my Burn or Bleed at a gate (the plan's l.38 "cancel every ... old-phase damage over time on the lord" is not done; L1 asks whether I want an event or a call for it).
+  - the five roles (in the air, under ground, a Runner's escape): the roles' builder's, NOT YET RECEIVED.
+
+### FAULTS OF MY OWN in this stretch
+
+- My 8:09 AM mail said a status "pays" under ground; it does not (corrected 8:19 AM, the lead's point withdrawn). A first count behind it (13 hits, 4 kills, the bodies read before the step) was wrong and is thrown away.
+- A probe on trial/tg called the rider's `decide` a second time each tick and so moved the ride; its numbers are thrown away and used nowhere.
+- My 9:12 AM mail named "(-13.09, -2.17)" as one of the two places the knight goes between; that place was not measured (corrected at 9:14 and 9:17 AM).
+- My 9:17 AM mail said "35 of 35 levels, 140 rides, no throw, 139 end" before I had counted the output; counted a minute later, it holds (the table above).
+- My 9:17 AM mail said "on B he rides on": wrong. On B's merge the stride falls too, three ticks later (corrected to the lead and to B at 9:27 and 9:28 AM, from the stored traces).
+- The second of my three runs alone of the kit's icon test: I did not keep its time.
+
+### NOT DONE
+
+- BUILD-53 7 (e): no cell of the gate's hole is written by me yet (D holds the one line); 7 (a) and (c) are the Burrower's.
+- O19 waits on the lead's eye; O1060 waits for the rider who chases (BUILD-48 8).
+- BUILD-55 point 5: the reds for a Bleed and a Burn under ground and the gathered list's last line (the roles').
+- The ride of LA6.5 seed 3 on the Runner's mend.
+- A whole run that is green: this rev's is red by the one time-limit red above. The two judged replays that the mend moves are not recorded again (not mine).
+
+## BUILD-46 item 13, the four rides of LA7.7 that ended in death: the level, not my stand-in start (Dec 4, 2026)
+
+Written at 04:52 MT (24-hour clock, read at the writing). The manager's ASK (work/manager/BUILD-46.md l.46): "one line on the four rides of level 7 of land 7 that ended in death, whether the stand-in start or the level, when the riders' table has it". A measure, report only; no code, no test, nothing tuned. Main 0062a2f9 (BUILD-43 to 46 laid, four files of work/manager/ over 20f1bbd5) is merged: b5517fd2.
+
+MEASURED on b5517fd2 (t38 landed), 4:48 AM to 4:51 AM MT, the scratch ride file with one line more (`MAW_CARRY=0` leaves the weapons' module as the riders build it, so the knight carries no Snares: the riders' own start, `riderStart('all', ...)` of bots/riders.ts, steered by `decide` and `makeMind` as before); the file untracked and removed after, `git status --short` empty. Two runs side by side, no whole run beside them:
+- `MAW_CARRY=0 MAW_LEVEL=LA7.7 MAW_RIDERS=all MAW_SEEDS=0,1,2,3`: 4 of 4 rides to their end without a throw; ALL FOUR END IN DEATH, at 261 s, 253 s, 243 s and 260 s (seeds 0 to 3), each inside the first boss's fight, the Death's-Head Moth (from 213 s; the Moth at 5928 life had taken 2397, 3421, 1894 and 3220).
+- the same with my stand-in (the Snares evolved from tick 0), on this main: seed 0 clears at 724 s; seed 1 dies at 244 s; seed 2 dies at 731 s; seed 3 dies at 241 s. On t37's main (the section below) the four were 256, 244, 235 and 372 s, all deaths: t38 moved these rides, as a landing with the riders' and the field's revs may.
+
+So: it is the level as the rider `all` rides it, not the stand-in. The stand-in start is the kinder of the two (it carries one weapon more), and without it the rider dies in the Moth's fight in four seeds of four.
+
+STATED: the riders' table of the levels (bots/out/levels.md l.81, LA7.7 "clear at 10:00") is ridden by the test rider `kept-alive`, whose health no hit takes under its floor (the same file, l.3), so it cannot say whether the rider `all` lives through LA7.7; whether M5's table rides LA7.7 at all I did not read. The window is the first ride's (firstRideStart's view). UNKNOWN: what in the Moth's fight kills him; that read is the riders' and the boss's.
+
+The helper (C2) asked at 4:47 AM MT, by the lead's word, for the scratch file and the list of the 11 fights with no Snare damage: both sent at 04:47 MT, the 11 confirmed from the rides' own output.
+
+## After t38's landing (Dec 4, 2026): main 20f1bbd5 merged, no code of the weapons over it
+
+Written at 04:19 MT (24-hour clock, read at the writing). T38 landed WEAPONS 15, 16 and 17 (fc473b56 is in origin/main 20f1bbd537436b05142e0382ac900c2ad0f3337e, MEASURED by `git merge-base --is-ancestor`). The merge is d30bd886eace8906d08c833b9119463bc17b7839; `git diff --stat origin/main` on it names one file, this report (the two measures of the Snares below and this block). No file of src/ or tests/ differs from main.
+
+MEASURED on d30bd886, 4:11 AM to 4:18 AM MT, alone on this machine (nothing beside it):
+- `RIDE_FACTS=/tmp/f38.txt npx vitest run tests/sim/weapons`: exit 0, 60 files passed of 60, 1,404 tests passed, 1 skipped, 464.94 s.
+- The 30 lines of the rides' facts, sorted: identical to WEAPONS 14's (`cmp`), so no real ride of the weapons moved with t38.
+- `npx tsc --noEmit`: exit 0.
+Not run by me on this main: the whole `npm test`, `npm run build`, `npm run replay` (the lead's own counts stand for the landing; I hold no rev over it).
+
+O424: closed with the landing; the line went to the lead at 04:10 MT. O19: waits on the lead's eye after the walls' trial (its word of 3:21 AM MT). O693: not built, by ruling. OPEN OF MINE: nothing that waits on nothing.
+
+## O742, the evolved Iron Snares further: levels 2, 4, 7 of lands 2 to 8 (Dec 4, 2026)
+
+Written at 03:52 MT (24-hour clock, read at the writing). By the lead's yes of 3:21 AM MT ("carry on; say with it which ride and seed each number is from"). A measure for the manager; no rule moved, nothing tuned; this commit holds the report alone. The code under it is e4bf4f72 (the hand-in for t38).
+
+A FAULT OF MY OWN: my line to the lead stamped "3:21 AM MT" was typed; the clock read 03:20 just before and just after it.
+
+Which ride and seed each number is from: every number of this section and of the section below it (7 (f)) is from rides of the rider `all`, seeds 0, 1, 2 and 3 (the riders' own first four), one ride a seed a level, the knight holding `iron_snares` evolved at `rank_cap` from the first tick (my stand-in start, as before). A row of a table by level pools the four seeds' fights of that boss on that level; the two tables "by seed" at the foot give each fight alone, seed by seed, for both sections. No number is from the rider `none`, from a base form, or from another seed.
+
+What was run (MEASURED, 3:20 AM to 3:52 AM MT, on the tree of c015b474 = the code of e4bf4f72 on the landed main 43ae4af6; the scratch ride file its one untracked file, removed after, `git status --short` empty): `MAW_LEVEL=<level> MAW_RIDERS=all MAW_FORM=evolved MAW_SEEDS=0,1,2,3 MAW_OUT=<file> npx vitest run tests/sim/weapons/zz_maw.test.ts`, once a level, for levels 2, 4 and 7 of lands 2 to 8: 21 levels, 84 of 84 tests passed (every ride to its end without a throw), three abreast; no whole run stood beside them.
+
+How the 84 rides ended: 78 cleared, 6 ended in death: all four of LA7.7 (at 256 s, 244 s, 235 s, 372 s, seeds 0 to 3) and two of LA8.7 (seed 1 at 724 s, seed 3 at 493 s). With my start, so no number of the riders' table; said because it was seen. One ride (LA5.2, seed 2) fused the Snares away before its second boss: that fight is left out. 214 fights are counted.
+
+Pooled:
+
+| Fights | Count | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|
+| these 21 levels | 214 | 11 | 139919 of 1137523 | 12.3% | 27.4 | 23.9 | 1492 | 3.7% | 15.8% | 80.5% |
+| these 21: the first fight of a level | 84 | 0 | 60186 of 284192 | 21.2% | 32.9 | 21.8 | 657 | 4.2% | 18.6% | 77.2% |
+| these 21: later fights | 130 | 11 | 79733 of 853331 | 9.3% | 24.3 | 25.2 | 835 | 3.4% | 14.2% | 82.3% |
+| all 43 levels of this section and 7 (f) | 434 | 15 | 318637 of 2992655 | 10.6% | 27.3 | 26.9 | 3206 | 4.0% | 17.2% | 78.7% |
+
+Over the whole ride (the 83 rides of these 21 levels that held the Maw at the end): 9,880,304 of 33,459,494 damage, 29.5%.
+
+What it says:
+- The same size again: 27.4 a second on a boss over these 21 levels (22 levels of 7 (f): 27.2; LA1.1: 25 to 28).
+- One fight the Maw does not meet: the second boss of a seventh level. The Gold Thief on a Sand Strider (LA4.7), the Draugr Sled Robber (LA5.7) and the Ashen Tithe Rider (LA6.7) hold 7 of the 11 fights with no Snare damage (LA4.7 seeds 0, 1, 3; LA5.7 seeds 0, 1, 3; LA6.7 seed 0): 3.5, 9.0 and 6.0 a second pooled, and the body is farther than every jaw 96.5%, 92.0% and 95.4% of its fight. In those fights it takes little from any weapon (LA4.7: 971, 1054, 7177 and 323 by all; LA5.7 seed 3: 0 by all) and its last stage is `gone`: it reads as a runner that leaves. STATED from the numbers; I did not read its card. On LA4.2 the same Gold Thief is fought as any boss (20.9 a second, 16.7%, no fight with none). The Fox Plunder Rider of land 1 read the same way in 7 (f) (9.4 and 11.2 a second). A body that flees the knight does not cross jaws laid round him; the plan's check row is for a boss "in reach". Whether that is wanted is the manager's; nothing is changed.
+- The other 4 fights with none, one each: the Drowned Bell Captain (LA3.4, seed 2), the Sand Khan of the Jackals (LA4.4, seed 1), the Mammoth Bull (LA5.2, seed 1), the Twin Forge Wardens (LA6.4, seed 1).
+- Highest: the Death's-Head Moth of LA7.4 (57.1 a second), the Giant Marsh Leech of LA3.2 (49.6), the Crag Wyvern Matriarch of LA5.4 (49.1).
+
+By level and boss (pooled over seeds 0 to 3; in brackets the median and the least to the most of the four fights):
+
+| Level | Boss | Fights | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA2.2 | giant_briar_thrall | 4 | 0 | 935 of 8112 | 11.5% (12.5; 5.9 to 15.3) | 25.8 (27.2; 11.9 to 43.7) | 9.1 | 17 | 3.9% | 26.4% | 69.7% |
+| LA2.2 | hollow_sentinel | 4 | 0 | 1550 of 20532 | 7.5% (6.6; 4.6 to 12.4) | 27.2 (24.0; 18.2 to 43.3) | 14.2 | 12 | 2.6% | 18.3% | 78.9% |
+| LA2.4 | giant_barkskin_treant | 4 | 0 | 1825 of 8949 | 20.4% (23.6; 6.8 to 27.8) | 35.0 (36.1; 15.8 to 49.3) | 13.0 | 14 | 5.2% | 35.3% | 59.5% |
+| LA2.4 | hollowmoon_owl | 4 | 0 | 2945 of 16789 | 17.5% (13.5; 7.7 to 35.4) | 46.9 (36.8; 18.3 to 104.3) | 15.7 | 28 | 6.1% | 18.6% | 75.5% |
+| LA2.4 | briar_huntmistress | 4 | 0 | 1948 of 23550 | 8.3% (8.1; 6.0 to 10.9) | 27.2 (28.1; 19.7 to 36.1) | 17.9 | 16 | 3.8% | 8.4% | 87.8% |
+| LA2.7 | hollow_sentinel | 4 | 0 | 2568 of 12872 | 20.0% (14.2; 11.6 to 39.8) | 30.3 (22.7; 18.4 to 55.9) | 21.2 | 24 | 3.7% | 16.2% | 80.0% |
+| LA2.7 | reliquary_hart | 4 | 0 | 2936 of 23070 | 12.7% (9.7; 6.3 to 24.1) | 21.5 (17.9; 9.4 to 38.2) | 34.1 | 25 | 2.1% | 15.8% | 82.2% |
+| LA2.7 | hollowmoon_owl | 4 | 0 | 3408 of 33788 | 10.1% (10.7; 4.7 to 14.3) | 34.1 (36.0; 16.2 to 47.4) | 25.0 | 43 | 6.5% | 17.6% | 76.1% |
+| LA3.2 | giant_marsh_leech | 4 | 0 | 1805 of 8800 | 20.5% (19.7; 15.5 to 27.1) | 49.6 (44.3; 39.7 to 72.8) | 9.1 | 17 | 3.0% | 17.9% | 79.4% |
+| LA3.2 | bloodfen_mosquito_queen | 4 | 0 | 1978 of 22198 | 8.9% (7.8; 6.5 to 13.5) | 27.7 (24.2; 19.4 to 45.8) | 17.8 | 25 | 4.1% | 13.6% | 82.2% |
+| LA3.4 | giant_mire_troll | 4 | 0 | 1849 of 9753 | 19.0% (20.1; 12.5 to 23.1) | 33.1 (35.2; 24.6 to 36.2) | 14.0 | 16 | 4.8% | 14.7% | 80.6% |
+| LA3.4 | drowned_bell_captain | 4 | 1 | 1005 of 18356 | 5.5% (5.6; 0.0 to 10.7) | 12.5 (14.4; 0.0 to 28.3) | 20.1 | 22 | 2.4% | 20.0% | 77.4% |
+| LA3.4 | marsh_gas_ferryman | 4 | 0 | 2110 of 23772 | 8.9% (8.4; 7.2 to 11.3) | 26.9 (25.0; 20.3 to 42.4) | 19.6 | 16 | 5.4% | 6.1% | 88.4% |
+| LA3.7 | bloodfen_mosquito_queen | 4 | 0 | 4450 of 14092 | 31.6% (33.4; 18.3 to 41.2) | 45.4 (44.3; 33.0 to 62.5) | 24.5 | 49 | 5.2% | 14.8% | 79.9% |
+| LA3.7 | toadback_smuggler | 4 | 0 | 2328 of 25575 | 9.1% (8.8; 5.9 to 12.9) | 17.6 (16.3; 11.7 to 26.9) | 33.0 | 17 | 1.6% | 18.3% | 80.0% |
+| LA3.7 | drowned_colossus | 4 | 0 | 3385 of 36850 | 9.2% (9.9; 4.7 to 12.1) | 38.4 (41.3; 23.5 to 47.0) | 22.1 | 24 | 2.0% | 18.5% | 79.6% |
+| LA4.2 | gold_thief_on_a_sand_strider | 4 | 0 | 1985 of 11864 | 16.7% (17.1; 11.3 to 21.4) | 20.9 (21.3; 14.9 to 27.1) | 23.7 | 21 | 4.1% | 14.2% | 81.6% |
+| LA4.2 | giant_sand_skitterer | 4 | 0 | 1083 of 19220 | 5.6% (5.5; 3.0 to 8.6) | 21.9 (21.5; 13.3 to 35.0) | 12.4 | 14 | 3.0% | 32.6% | 64.6% |
+| LA4.4 | giant_sandstone_golem | 4 | 0 | 1655 of 10596 | 15.6% (14.5; 12.9 to 20.6) | 23.6 (22.3; 16.9 to 36.6) | 17.5 | 14 | 2.1% | 24.0% | 73.9% |
+| LA4.4 | sand_khan_of_the_jackals | 4 | 1 | 1461 of 19864 | 7.4% (7.1; 0.0 to 15.2) | 18.8 (19.2; 0.0 to 42.4) | 19.4 | 22 | 1.2% | 13.1% | 85.7% |
+| LA4.4 | giant_dune_scorpion | 4 | 0 | 1352 of 27812 | 4.9% (4.3; 3.3 to 7.6) | 20.9 (18.3; 13.7 to 34.4) | 16.2 | 11 | 1.7% | 19.3% | 78.8% |
+| LA4.7 | great_roc | 4 | 0 | 5293 of 19136 | 27.7% (28.6; 18.4 to 35.1) | 45.6 (46.9; 34.5 to 53.4) | 29.0 | 64 | 4.7% | 28.3% | 67.1% |
+| LA4.7 | gold_thief_on_a_sand_strider | 4 | 3 | 468 of 9525 | 4.9% (0.0; 0.0 to 6.5) | 3.5 (0.0; 0.0 to 13.6) | 33.6 | 4 | 1.0% | 2.5% | 96.5% |
+| LA4.7 | jackal_sun_archer | 4 | 0 | 2827 of 40188 | 7.0% (7.8; 2.5 to 10.0) | 27.3 (26.5; 10.0 to 51.6) | 25.9 | 20 | 3.3% | 10.9% | 85.8% |
+| LA5.2 | giant_snow_stalker | 4 | 0 | 1504 of 10184 | 14.8% (14.3; 10.8 to 19.7) | 30.4 (26.8; 23.7 to 47.4) | 12.4 | 13 | 2.6% | 27.7% | 69.4% |
+| LA5.2 | mammoth_bull | 3 | 1 | 929 of 19332 | 4.8% (3.7; 0.0 to 10.7) | 13.3 (8.7; 0.0 to 34.9) | 23.4 | 12 | 3.0% | 11.1% | 85.9% |
+| LA5.4 | giant_glacial_ram | 4 | 0 | 2854 of 11366 | 25.1% (29.4; 8.4 to 33.1) | 45.2 (52.4; 15.4 to 64.1) | 15.8 | 24 | 6.7% | 23.0% | 70.4% |
+| LA5.4 | crag_wyvern_matriarch | 4 | 0 | 3386 of 21372 | 15.8% (15.1; 11.3 to 21.8) | 49.1 (44.9; 31.1 to 85.8) | 17.3 | 35 | 2.9% | 21.3% | 75.9% |
+| LA5.4 | frostbow_draugr | 4 | 0 | 1939 of 29884 | 6.5% (7.5; 2.0 to 8.9) | 22.9 (26.3; 8.1 to 28.1) | 21.2 | 15 | 3.8% | 12.6% | 83.4% |
+| LA5.7 | frostbow_draugr | 4 | 0 | 3584 of 20664 | 17.3% (17.5; 9.6 to 24.8) | 20.1 (19.4; 12.0 to 30.7) | 44.5 | 29 | 3.5% | 4.6% | 91.8% |
+| LA5.7 | draugr_sled_robber | 4 | 3 | 1294 of 9963 | 13.0% (0.0; 0.0 to 19.8) | 9.0 (0.0; 0.0 to 33.0) | 35.8 | 12 | 1.0% | 6.9% | 92.0% |
+| LA5.7 | mammoth_bull | 4 | 0 | 2712 of 43392 | 6.3% (7.3; 1.2 to 9.2) | 17.6 (20.5; 3.3 to 27.0) | 38.5 | 32 | 3.1% | 21.7% | 75.1% |
+| LA6.2 | giant_ash_thrall | 4 | 0 | 1827 of 10872 | 16.8% (16.7; 11.0 to 22.8) | 35.9 (36.6; 23.6 to 51.1) | 12.7 | 18 | 3.7% | 24.2% | 72.1% |
+| LA6.2 | ruin_arbalester | 4 | 0 | 1620 of 27468 | 5.9% (4.6; 1.5 to 12.8) | 12.6 (16.8; 1.4 to 42.2) | 32.2 | 15 | 2.0% | 3.7% | 94.3% |
+| LA6.4 | giant_iron_juggernaut | 4 | 0 | 2610 of 12170 | 21.4% (18.8; 15.8 to 32.4) | 40.5 (40.1; 28.2 to 52.3) | 16.1 | 29 | 5.1% | 11.2% | 83.7% |
+| LA6.4 | ember_wyrm | 4 | 0 | 3238 of 22884 | 14.1% (14.5; 9.0 to 18.7) | 46.9 (46.4; 27.0 to 74.9) | 17.3 | 33 | 6.7% | 17.2% | 76.3% |
+| LA6.4 | twin_forge_wardens | 4 | 1 | 1893 of 29152 | 6.5% (8.0; 0.0 to 10.2) | 24.3 (30.9; 0.0 to 44.0) | 19.5 | 14 | 4.6% | 12.3% | 82.8% |
+| LA6.7 | twin_forge_wardens | 4 | 0 | 5159 of 19824 | 26.0% (25.8; 21.8 to 31.1) | 32.4 (35.3; 24.2 to 38.4) | 39.8 | 53 | 4.2% | 17.0% | 78.7% |
+| LA6.7 | ashen_tithe_rider | 4 | 1 | 809 of 10249 | 7.9% (7.3; 0.0 to 33.3) | 6.0 (5.8; 0.0 to 12.0) | 33.5 | 7 | 0.5% | 4.1% | 95.4% |
+| LA6.7 | basalt_behemoth | 4 | 0 | 3759 of 46592 | 8.1% (6.5; 3.8 to 15.5) | 28.8 (28.1; 17.1 to 35.2) | 32.6 | 34 | 2.1% | 14.0% | 83.8% |
+| LA7.2 | giant_gloam_hound | 4 | 0 | 2073 of 11528 | 18.0% (18.5; 9.8 to 25.3) | 42.9 (51.4; 18.8 to 57.6) | 12.1 | 17 | 6.2% | 15.7% | 78.1% |
+| LA7.2 | briar_boggart | 4 | 0 | 1945 of 29272 | 6.6% (7.6; 2.7 to 8.6) | 26.2 (25.8; 15.9 to 35.9) | 18.5 | 14 | 2.0% | 38.2% | 59.9% |
+| LA7.4 | giant_blackthorn_knight | 4 | 0 | 1589 of 13008 | 12.2% (11.1; 7.4 to 19.2) | 22.6 (22.0; 14.2 to 32.1) | 17.6 | 12 | 3.7% | 20.7% | 75.5% |
+| LA7.4 | hollow_herald | 4 | 0 | 2838 of 24392 | 11.6% (13.3; 2.0 to 18.0) | 20.0 (26.8; 2.8 to 41.4) | 35.4 | 60 | 3.5% | 19.1% | 77.4% |
+| LA7.4 | deaths_head_moth | 4 | 0 | 5326 of 34148 | 15.6% (16.2; 10.6 to 19.3) | 57.1 (58.0; 46.8 to 64.1) | 23.3 | 48 | 7.2% | 17.9% | 74.6% |
+| LA7.7 | deaths_head_moth | 4 | 0 | 5897 of 19134 | 30.8% (30.5; 25.3 to 38.9) | 41.6 (40.2; 32.2 to 53.8) | 35.4 | 74 | 5.1% | 23.6% | 71.3% |
+| LA8.2 | giant_dawn_lancer | 4 | 0 | 2281 of 12220 | 18.7% (19.1; 10.0 to 26.4) | 41.5 (38.4; 23.1 to 71.0) | 13.7 | 23 | 2.9% | 15.1% | 82.0% |
+| LA8.2 | arbiter_of_rays | 4 | 0 | 2784 of 31020 | 9.0% (9.2; 5.1 to 12.4) | 25.9 (23.9; 19.8 to 35.4) | 26.8 | 20 | 3.9% | 10.4% | 85.8% |
+| LA8.4 | giant_marble_acolyte | 4 | 0 | 2980 of 13812 | 21.6% (22.2; 12.9 to 29.1) | 33.9 (34.1; 26.3 to 39.8) | 22.0 | 46 | 3.9% | 23.5% | 72.6% |
+| LA8.4 | smoke_chain_bearer | 4 | 0 | 2009 of 24307 | 8.3% (7.3; 2.3 to 17.1) | 18.4 (15.5; 5.3 to 37.6) | 27.3 | 24 | 3.8% | 4.0% | 91.9% |
+| LA8.4 | hierarch_of_the_host | 4 | 0 | 3840 of 36232 | 10.6% (9.3; 3.3 to 20.4) | 30.0 (29.2; 13.3 to 40.0) | 32.0 | 56 | 4.9% | 9.5% | 85.5% |
+| LA8.7 | hierarch_of_the_host | 4 | 0 | 5463 of 25236 | 21.6% (22.9; 15.3 to 25.6) | 25.0 (24.8; 18.6 to 32.7) | 54.6 | 83 | 4.3% | 17.7% | 78.1% |
+| LA8.7 | treasury_chariot | 4 | 0 | 2789 of 18081 | 15.4% (11.9; 5.1 to 18.7) | 23.4 (18.2; 2.5 to 45.9) | 29.8 | 24 | 1.9% | 19.0% | 79.0% |
+| LA8.7 | seraph_of_the_long_watch | 3 | 0 | 5839 of 34502 | 16.9% (17.0; 16.2 to 18.0) | 42.1 (42.3; 38.7 to 48.5) | 46.2 | 81 | 11.1% | 18.8% | 70.1% |
+
+By seed, these 21 levels (rider `all`; a cell: the Snares' damage of all damage on the boss, and the fight's length):
+
+| Level | Boss | Seed by seed |
+|---|---|---|
+| LA2.2 | giant_briar_thrall | seed 0: 258 of 2028 in 11.3 s; seed 1: 310 of 2028 in 7.1 s; seed 2: 247 of 2028 in 7.8 s; seed 3: 120 of 2028 in 10.1 s |
+| LA2.2 | hollow_sentinel | seed 0: 359 of 5133 in 12.7 s; seed 1: 238 of 5133 in 12.1 s; seed 2: 637 of 5133 in 14.7 s; seed 3: 316 of 5133 in 17.4 s |
+| LA2.4 | giant_barkskin_treant | seed 0: 545 of 2246 in 15.5 s; seed 1: 152 of 2246 in 9.6 s; seed 2: 615 of 2211 in 16.6 s; seed 3: 513 of 2246 in 10.4 s |
+| LA2.4 | hollowmoon_owl | seed 0: 357 of 4212 in 15.6 s; seed 1: 772 of 4153 in 15.2 s; seed 2: 1492 of 4212 in 14.3 s; seed 3: 324 of 4212 in 17.7 s |
+| LA2.4 | briar_huntmistress | seed 0: 354 of 5897 in 17.0 s; seed 1: 440 of 5897 in 22.3 s; seed 2: 512 of 5859 in 14.2 s; seed 3: 642 of 5897 in 18.1 s |
+| LA2.7 | hollow_sentinel | seed 0: 496 of 3218 in 26.9 s; seed 1: 419 of 3218 in 17.8 s; seed 2: 1280 of 3218 in 22.9 s; seed 3: 373 of 3218 in 17.1 s |
+| LA2.7 | reliquary_hart | seed 0: 489 of 6033 in 28.9 s; seed 1: 678 of 5998 in 36.0 s; seed 2: 317 of 5006 in 33.6 s; seed 3: 1452 of 6033 in 38.0 s |
+| LA2.7 | hollowmoon_owl | seed 0: 956 of 8447 in 25.4 s; seed 1: 1205 of 8447 in 25.4 s; seed 2: 850 of 8447 in 24.7 s; seed 3: 397 of 8447 in 24.5 s |
+| LA3.2 | giant_marsh_leech | seed 0: 456 of 2200 in 10.5 s; seed 1: 597 of 2200 in 8.2 s; seed 2: 411 of 2200 in 9.1 s; seed 3: 341 of 2200 in 8.6 s |
+| LA3.2 | bloodfen_mosquito_queen | seed 0: 458 of 5570 in 16.8 s; seed 1: 358 of 5526 in 18.5 s; seed 2: 746 of 5532 in 16.3 s; seed 3: 416 of 5570 in 19.7 s |
+| LA3.4 | giant_mire_troll | seed 0: 558 of 2412 in 15.4 s; seed 1: 305 of 2447 in 12.4 s; seed 2: 561 of 2447 in 15.9 s; seed 3: 425 of 2447 in 12.1 s |
+| LA3.4 | drowned_bell_captain | seed 0: 489 of 4589 in 17.3 s; seed 1: 279 of 4589 in 17.0 s; seed 2: 0 of 4589 in 26.7 s; seed 3: 237 of 4589 in 19.2 s |
+| LA3.4 | marsh_gas_ferryman | seed 0: 449 of 5654 in 17.0 s; seed 1: 683 of 6039 in 16.1 s; seed 2: 573 of 6425 in 28.2 s; seed 3: 405 of 5654 in 17.1 s |
+| LA3.7 | bloodfen_mosquito_queen | seed 0: 1207 of 3523 in 26.9 s; seed 1: 1144 of 3523 in 18.3 s; seed 2: 1453 of 3523 in 33.3 s; seed 3: 646 of 3523 in 19.6 s |
+| LA3.7 | toadback_smuggler | seed 0: 392 of 6605 in 33.6 s; seed 1: 851 of 6605 in 31.6 s; seed 2: 495 of 5760 in 35.0 s; seed 3: 590 of 6605 in 32.0 s |
+| LA3.7 | drowned_colossus | seed 0: 901 of 9208 in 19.8 s; seed 1: 935 of 9247 in 19.9 s; seed 2: 1117 of 9247 in 30.1 s; seed 3: 432 of 9148 in 18.4 s |
+| LA4.2 | gold_thief_on_a_sand_strider | seed 0: 336 of 2966 in 22.6 s; seed 1: 634 of 2966 in 26.4 s; seed 2: 517 of 2966 in 19.1 s; seed 3: 498 of 2966 in 26.7 s |
+| LA4.2 | giant_sand_skitterer | seed 0: 413 of 4805 in 11.8 s; seed 1: 144 of 4805 in 9.2 s; seed 2: 290 of 4805 in 10.6 s; seed 3: 236 of 4805 in 17.8 s |
+| LA4.4 | giant_sandstone_golem | seed 0: 390 of 2649 in 18.0 s; seed 1: 545 of 2649 in 14.9 s; seed 2: 377 of 2649 in 22.3 s; seed 3: 343 of 2649 in 14.9 s |
+| LA4.4 | sand_khan_of_the_jackals | seed 0: 125 of 4966 in 24.1 s; seed 1: 0 of 4966 in 18.2 s; seed 2: 581 of 4966 in 17.5 s; seed 3: 755 of 4966 in 17.8 s |
+| LA4.4 | giant_dune_scorpion | seed 0: 281 of 6953 in 14.9 s; seed 1: 317 of 6953 in 17.8 s; seed 2: 526 of 6953 in 15.3 s; seed 3: 228 of 6953 in 16.7 s |
+| LA4.7 | great_roc | seed 0: 1681 of 4784 in 36.6 s; seed 1: 1322 of 4784 in 27.6 s; seed 2: 1410 of 4784 in 26.4 s; seed 3: 880 of 4784 in 25.5 s |
+| LA4.7 | gold_thief_on_a_sand_strider | seed 0: 0 of 971 in 32.2 s; seed 1: 0 of 1054 in 31.8 s; seed 2: 468 of 7177 in 34.5 s; seed 3: 0 of 323 in 35.8 s |
+| LA4.7 | jackal_sun_archer | seed 0: 622 of 10047 in 29.2 s; seed 1: 947 of 10047 in 29.8 s; seed 2: 1007 of 10047 in 19.5 s; seed 3: 251 of 10047 in 25.1 s |
+| LA5.2 | giant_snow_stalker | seed 0: 431 of 2546 in 16.3 s; seed 1: 296 of 2546 in 10.9 s; seed 2: 502 of 2546 in 10.6 s; seed 3: 275 of 2546 in 11.6 s |
+| LA5.2 | mammoth_bull | seed 0: 691 of 6444 in 19.8 s; seed 1: 0 of 6444 in 22.8 s; seed 2: left out (Snares fused away); seed 3: 238 of 6444 in 27.5 s |
+| LA5.4 | giant_glacial_ram | seed 0: 940 of 2850 in 20.6 s; seed 1: 734 of 2850 in 12.4 s; seed 2: 943 of 2850 in 14.7 s; seed 3: 237 of 2816 in 15.4 s |
+| LA5.4 | crag_wyvern_matriarch | seed 0: 652 of 5343 in 17.9 s; seed 1: 961 of 5343 in 18.0 s; seed 2: 1167 of 5343 in 13.6 s; seed 3: 606 of 5343 in 19.5 s |
+| LA5.4 | frostbow_draugr | seed 0: 590 of 7481 in 21.0 s; seed 1: 664 of 7441 in 24.4 s; seed 2: 148 of 7481 in 18.3 s; seed 3: 537 of 7481 in 21.1 s |
+| LA5.7 | frostbow_draugr | seed 0: 1280 of 5166 in 41.7 s; seed 1: 848 of 5166 in 39.8 s; seed 2: 959 of 5166 in 54.9 s; seed 3: 497 of 5166 in 41.5 s |
+| LA5.7 | draugr_sled_robber | seed 0: 0 of 2224 in 35.6 s; seed 1: 0 of 1189 in 33.4 s; seed 2: 1294 of 6550 in 39.2 s; seed 3: 0 of 0 in 34.8 s |
+| LA5.7 | mammoth_bull | seed 0: 877 of 10848 in 32.5 s; seed 1: 131 of 10848 in 39.2 s; seed 2: 1001 of 10848 in 46.0 s; seed 3: 703 of 10848 in 36.5 s |
+| LA6.2 | giant_ash_thrall | seed 0: 375 of 2718 in 15.9 s; seed 1: 621 of 2718 in 13.4 s; seed 2: 531 of 2718 in 10.4 s; seed 3: 300 of 2718 in 11.2 s |
+| LA6.2 | ruin_arbalester | seed 0: 458 of 6881 in 19.3 s; seed 1: 883 of 6881 in 20.9 s; seed 2: 179 of 6881 in 18.3 s; seed 3: 100 of 6825 in 70.3 s |
+| LA6.4 | giant_iron_juggernaut | seed 0: 989 of 3051 in 18.9 s; seed 1: 541 of 3051 in 13.7 s; seed 2: 482 of 3051 in 17.1 s; seed 3: 598 of 3017 in 14.7 s |
+| LA6.4 | ember_wyrm | seed 0: 824 of 5721 in 18.9 s; seed 1: 830 of 5721 in 16.9 s; seed 2: 1071 of 5721 in 14.3 s; seed 3: 513 of 5721 in 19.0 s |
+| LA6.4 | twin_forge_wardens | seed 0: 719 of 7528 in 21.2 s; seed 1: 0 of 7528 in 24.1 s; seed 2: 718 of 7048 in 16.3 s; seed 3: 456 of 7048 in 16.3 s |
+| LA6.7 | twin_forge_wardens | seed 0: 1396 of 4881 in 42.4 s; seed 1: 1063 of 4881 in 28.2 s; seed 2: 1194 of 5214 in 49.4 s; seed 3: 1506 of 4848 in 39.2 s |
+| LA6.7 | ashen_tithe_rider | seed 0: 0 of 915 in 31.9 s; seed 1: 433 of 7208 in 36.1 s; seed 2: 117 of 1348 in 34.7 s; seed 3: 259 of 778 in 31.2 s |
+| LA6.7 | basalt_behemoth | seed 0: 920 of 11648 in 27.1 s; seed 1: 442 of 11648 in 25.8 s; seed 2: 1807 of 11648 in 51.3 s; seed 3: 590 of 11648 in 26.4 s |
+| LA7.2 | giant_gloam_hound | seed 0: 731 of 2891 in 12.7 s; seed 1: 510 of 2891 in 10.1 s; seed 2: 550 of 2855 in 10.5 s; seed 3: 282 of 2891 in 15.0 s |
+| LA7.2 | briar_boggart | seed 0: 494 of 7318 in 17.6 s; seed 1: 200 of 7318 in 12.6 s; seed 2: 632 of 7318 in 17.6 s; seed 3: 619 of 7318 in 26.3 s |
+| LA7.4 | giant_blackthorn_knight | seed 0: 625 of 3252 in 21.4 s; seed 1: 468 of 3252 in 14.6 s; seed 2: 255 of 3252 in 17.9 s; seed 3: 241 of 3252 in 16.3 s |
+| LA7.4 | hollow_herald | seed 0: 873 of 6098 in 21.1 s; seed 1: 743 of 6098 in 22.2 s; seed 2: 122 of 6098 in 43.8 s; seed 3: 1100 of 6098 in 54.5 s |
+| LA7.4 | deaths_head_moth | seed 0: 1339 of 8537 in 23.2 s; seed 1: 1430 of 8537 in 22.3 s; seed 2: 907 of 8537 in 19.4 s; seed 3: 1650 of 8537 in 28.3 s |
+| LA7.7 | deaths_head_moth | seed 0: 2290 of 5889 in 42.6 s (ride ended in it); seed 1: 1225 of 4843 in 30.7 s (ride ended in it); seed 2: 885 of 2474 in 21.9 s (ride ended in it); seed 3: 1497 of 5928 in 46.5 s |
+| LA8.2 | giant_dawn_lancer | seed 0: 482 of 3028 in 14.6 s; seed 1: 809 of 3064 in 11.4 s; seed 2: 307 of 3064 in 13.3 s; seed 3: 683 of 3064 in 15.6 s |
+| LA8.2 | arbiter_of_rays | seed 0: 628 of 7755 in 25.2 s; seed 1: 959 of 7755 in 27.1 s; seed 2: 394 of 7755 in 19.9 s; seed 3: 803 of 7755 in 35.2 s |
+| LA8.4 | giant_marble_acolyte | seed 0: 717 of 3453 in 20.9 s; seed 1: 444 of 3453 in 16.9 s; seed 2: 1004 of 3453 in 29.6 s; seed 3: 815 of 3453 in 20.5 s |
+| LA8.4 | smoke_chain_bearer | seed 0: 744 of 6086 in 19.8 s; seed 1: 142 of 6086 in 21.8 s; seed 2: 975 of 5698 in 39.8 s; seed 3: 148 of 6437 in 27.8 s |
+| LA8.4 | hierarch_of_the_host | seed 0: 1068 of 9065 in 26.7 s; seed 1: 620 of 9065 in 28.6 s; seed 2: 1852 of 9065 in 50.3 s; seed 3: 300 of 9037 in 22.6 s |
+| LA8.7 | hierarch_of_the_host | seed 0: 964 of 6309 in 51.9 s; seed 1: 1612 of 6309 in 49.3 s; seed 2: 1362 of 6309 in 61.5 s; seed 3: 1525 of 6309 in 55.7 s |
+| LA8.7 | treasury_chariot | seed 0: 88 of 1484 in 35.3 s; seed 1: 1637 of 9162 in 35.7 s; seed 2: 941 of 5041 in 36.8 s; seed 3: 123 of 2394 in 11.4 s (ride ended in it) |
+| LA8.7 | seraph_of_the_long_watch | seed 0: 2148 of 13249 in 50.8 s; seed 1: 1441 of 8004 in 29.7 s (ride ended in it); seed 2: 2250 of 13249 in 58.1 s |
+
+By seed, the 22 levels of 7 (f) below (rider `all`):
+
+| Level | Boss | Seed by seed |
+|---|---|---|
+| LA1.2 | giant_gargoyle_hound | seed 0: 599 of 1820 in 9.1 s; seed 1: 263 of 1855 in 8.8 s; seed 2: 664 of 1855 in 7.8 s; seed 3: 225 of 1855 in 7.9 s |
+| LA1.2 | brigand_quarrelmaster | seed 0: 322 of 4696 in 15.5 s; seed 1: 439 of 4696 in 15.9 s; seed 2: 444 of 4696 in 12.9 s; seed 3: 682 of 4696 in 24.1 s |
+| LA1.3 | siege_breaker_ogre | seed 0: 314 of 2438 in 13.8 s; seed 1: 414 of 2438 in 9.4 s; seed 2: 377 of 2438 in 21.4 s; seed 3: 0 of 2438 in 14.1 s |
+| LA1.3 | fox_plunder_rider | seed 0: 432 of 3656 in 18.1 s; seed 1: 0 of 0 in 32.4 s; seed 2: 184 of 3656 in 19.2 s; seed 3: 235 of 3656 in 21.3 s |
+| LA1.3 | powder_badger | seed 0: 292 of 4812 in 16.4 s; seed 1: 441 of 5119 in 16.9 s; seed 2: 220 of 5119 in 14.3 s; seed 3: 125 of 5119 in 14.6 s |
+| LA1.4 | brigand_quarrelmaster | seed 0: 349 of 2556 in 18.2 s; seed 1: 263 of 2556 in 17.9 s; seed 2: 416 of 2556 in 24.3 s; seed 3: 705 of 2556 in 19.9 s |
+| LA1.4 | giant_battering_rammer | seed 0: 465 of 3068 in 10.8 s; seed 1: 414 of 3068 in 10.2 s; seed 2: 489 of 3068 in 10.1 s; seed 3: 465 of 3068 in 11.0 s |
+| LA1.4 | battlement_gargoyle | seed 0: 1066 of 5368 in 15.5 s; seed 1: 1180 of 5368 in 16.4 s; seed 2: 1172 of 5368 in 15.8 s; seed 3: 612 of 5368 in 16.0 s |
+| LA1.5 | powder_badger | seed 0: 668 of 2515 in 21.1 s; seed 1: 438 of 2515 in 12.9 s; seed 2: 112 of 2515 in 24.6 s; seed 3: 498 of 2515 in 17.4 s |
+| LA1.5 | battlement_gargoyle | seed 0: 373 of 4013 in 14.8 s; seed 1: 224 of 4013 in 12.3 s; seed 2: 759 of 3975 in 16.4 s; seed 3: 378 of 4013 in 14.2 s |
+| LA1.5 | siege_breaker_ogre | seed 0: 849 of 7022 in 16.1 s; seed 1: 464 of 7022 in 15.3 s; seed 2: 177 of 7022 in 15.7 s; seed 3: 494 of 7022 in 14.5 s |
+| LA1.6 | fox_plunder_rider | seed 0: 520 of 2794 in 21.9 s; seed 1: 498 of 2794 in 23.3 s; seed 2: 882 of 2794 in 28.1 s; seed 3: 542 of 2794 in 23.5 s |
+| LA1.6 | brigand_quarrelmaster | seed 0: 667 of 5239 in 16.0 s; seed 1: 341 of 5239 in 16.8 s; seed 2: 878 of 5239 in 16.1 s; seed 3: 626 of 5239 in 25.2 s |
+| LA1.6 | skull_banner_warchief | seed 0: 303 of 5867 in 15.7 s; seed 1: 524 of 5867 in 14.0 s; seed 2: 143 of 5867 in 11.0 s; seed 3: 340 of 5867 in 14.1 s |
+| LA1.7 | battlement_gargoyle | seed 0: 1143 of 3641 in 31.9 s; seed 1: 1061 of 3641 in 23.5 s; seed 2: 961 of 3641 in 28.6 s; seed 3: 818 of 3641 in 22.2 s |
+| LA1.7 | fox_plunder_rider | seed 0: 296 of 5462 in 23.4 s; seed 1: 613 of 5462 in 32.1 s; seed 2: 0 of 1180 in 33.9 s; seed 3: 414 of 5462 in 28.4 s |
+| LA1.7 | powder_badger | seed 0: 312 of 7187 in 19.4 s; seed 1: 1080 of 7646 in 25.0 s; seed 2: 883 of 7646 in 29.6 s; seed 3: 866 of 7646 in 21.4 s |
+| LA1.8 | skull_banner_warchief | seed 0: 853 of 2996 in 19.3 s; seed 1: 0 of 3032 in 16.7 s; seed 2: 620 of 2996 in 24.4 s; seed 3: 172 of 3032 in 23.3 s |
+| LA1.8 | siege_breaker_ogre | seed 0: 343 of 5684 in 17.8 s; seed 1: 503 of 5636 in 16.1 s; seed 2: 584 of 5684 in 15.8 s; seed 3: 494 of 5684 in 16.1 s |
+| LA1.8 | brigand_quarrelmaster | seed 0: 544 of 7958 in 21.5 s; seed 1: 477 of 7958 in 26.8 s; seed 2: 455 of 7958 in 19.2 s; seed 3: 660 of 7958 in 26.1 s |
+| LA1.9 | powder_badger | seed 0: 914 of 3666 in 24.5 s; seed 1: 548 of 3702 in 22.2 s; seed 2: 1372 of 3871 in 35.2 s; seed 3: 762 of 3702 in 31.5 s |
+| LA1.9 | battlement_gargoyle | seed 0: 1047 of 5907 in 20.7 s; seed 1: 879 of 5907 in 19.6 s; seed 2: 1854 of 5907 in 37.0 s; seed 3: 623 of 5907 in 23.6 s |
+| LA1.9 | skull_banner_warchief | seed 0: 445 of 8270 in 21.3 s; seed 1: 390 of 8270 in 22.5 s; seed 2: 826 of 8227 in 32.5 s; seed 3: 478 of 8270 in 56.8 s |
+| LA2.1 | giant_dire_wolf | seed 0: 492 of 1918 in 9.3 s; seed 1: 398 of 1879 in 6.2 s; seed 2: 713 of 1918 in 14.6 s; seed 3: 54 of 1918 in 9.0 s |
+| LA2.1 | briar_huntmistress | seed 0: 290 of 4856 in 14.1 s; seed 1: 176 of 4856 in 23.8 s; seed 2: 182 of 4856 in 20.0 s; seed 3: 807 of 4856 in 19.4 s |
+| LA2.10 | wolfmother_thane | seed 0: 604 of 4534 in 37.4 s; seed 1: 397 of 4534 in 31.3 s; seed 2: 540 of 4534 in 24.3 s; seed 3: 660 of 4534 in 30.3 s |
+| LA2.10 | hollow_sentinel | seed 0: 831 of 6802 in 18.9 s; seed 1: 91 of 6802 in 17.0 s; seed 2: 898 of 6802 in 15.2 s; seed 3: 991 of 6802 in 26.1 s |
+| LA2.10 | the_horned_warden | seed 0: 3647 of 36540 in 99.8 s; seed 1: 1812 of 36540 in 95.2 s; seed 2: left out (Snares fused away); seed 3: 1842 of 36540 in 102.4 s |
+| LA3.1 | giant_bog_drowned | seed 0: 321 of 2077 in 16.6 s; seed 1: 132 of 2077 in 9.0 s; seed 2: 656 of 2077 in 15.6 s; seed 3: 134 of 2077 in 9.0 s |
+| LA3.1 | marsh_gas_ferryman | seed 0: 257 of 4898 in 16.2 s; seed 1: 398 of 5257 in 15.3 s; seed 2: 844 of 4941 in 22.8 s; seed 3: 261 of 4941 in 21.2 s |
+| LA3.10 | drowned_colossus | seed 0: 1254 of 4982 in 31.2 s; seed 1: 967 of 4982 in 19.1 s; seed 2: 622 of 4982 in 22.1 s; seed 3: 1008 of 4982 in 18.5 s |
+| LA3.10 | drowned_bell_captain | seed 0: 213 of 7438 in 35.6 s; seed 1: 413 of 7474 in 30.8 s; seed 2: 292 of 7474 in 21.1 s; seed 3: 460 of 7474 in 28.6 s |
+| LA3.10 | the_drowned_baron | seed 0: 2467 of 36236 in 97.5 s; seed 1: 2332 of 36236 in 115.2 s; seed 2: left out (Snares fused away); seed 3: 1737 of 36198 in 72.0 s |
+| LA4.1 | giant_jackal_raider | seed 0: 603 of 2235 in 11.4 s; seed 1: 312 of 2235 in 10.9 s; seed 2: 443 of 2202 in 16.8 s; seed 3: 412 of 2235 in 9.1 s |
+| LA4.1 | giant_dune_scorpion | seed 0: 311 of 5658 in 14.2 s; seed 1: 701 of 5658 in 18.1 s; seed 2: 1484 of 5658 in 20.8 s; seed 3: 490 of 5658 in 18.7 s |
+| LA4.10 | cinder_dung_roller | seed 0: 1006 of 4779 in 37.6 s; seed 1: 1122 of 5430 in 31.8 s; seed 2: 1009 of 5430 in 28.7 s; seed 3: 1072 of 5430 in 33.0 s |
+| LA4.10 | giant_dune_scorpion | seed 0: 709 of 8146 in 20.5 s; seed 1: 599 of 8146 in 24.1 s; seed 2: 721 of 8146 in 19.4 s; seed 3: 396 of 8146 in 22.4 s |
+| LA4.10 | pharaoh_of_dust | seed 0: 855 of 42180 in 109.8 s; seed 1: 940 of 42180 in 110.4 s; seed 2: 3733 of 42180 in 83.4 s; seed 3: 1562 of 42180 in 77.7 s |
+| LA5.1 | giant_frost_draugr | seed 0: 391 of 2394 in 12.7 s; seed 1: 138 of 2394 in 11.6 s; seed 2: 248 of 2394 in 12.5 s; seed 3: 168 of 2394 in 11.7 s |
+| LA5.1 | frostbow_draugr | seed 0: 539 of 6059 in 17.3 s; seed 1: 747 of 6059 in 21.3 s; seed 2: 227 of 5603 in 13.6 s; seed 3: 379 of 6059 in 32.4 s |
+| LA5.10 | crag_wyvern_matriarch | seed 0: 1574 of 5878 in 46.0 s; seed 1: 1055 of 4434 in 28.2 s (ride ended in it); seed 2: 1315 of 5878 in 30.3 s; seed 3: 584 of 5513 in 36.8 s (ride ended in it) |
+| LA5.10 | avalanche_ettin | seed 0: 990 of 8818 in 24.1 s; seed 2: 792 of 8767 in 19.0 s |
+| LA5.10 | the_winter_sovereign | seed 0: 1506 of 47113 in 124.3 s; seed 2: left out (Snares fused away) |
+| LA6.1 | giant_hellhound | seed 0: 254 of 2552 in 13.8 s; seed 1: 394 of 2552 in 10.3 s; seed 2: 293 of 2552 in 10.6 s; seed 3: 415 of 2552 in 10.2 s |
+| LA6.1 | twin_forge_wardens | seed 0: 444 of 6072 in 17.3 s; seed 1: 173 of 6460 in 25.3 s; seed 2: 383 of 6420 in 15.6 s; seed 3: 898 of 6072 in 23.3 s |
+| LA6.10 | ember_wyrm | seed 0: 1839 of 6326 in 48.4 s; seed 1: 1344 of 6326 in 32.4 s; seed 2: 1446 of 6326 in 45.4 s; seed 3: 1101 of 6326 in 36.1 s |
+| LA6.10 | basalt_behemoth | seed 0: 625 of 9490 in 32.0 s; seed 1: 515 of 9490 in 18.6 s; seed 2: 998 of 9448 in 18.0 s; seed 3: 861 of 9490 in 27.0 s |
+| LA6.10 | the_ashen_monarch | seed 0: 3794 of 52543 in 144.7 s; seed 1: left out (Snares fused away); seed 2: left out (Snares fused away); seed 3: 2540 of 52506 in 103.0 s |
+| LA7.1 | giant_redcap_cutthroat | seed 0: 377 of 2710 in 14.9 s; seed 1: 441 of 2671 in 12.2 s; seed 2: 669 of 2675 in 10.7 s; seed 3: 501 of 2710 in 12.0 s |
+| LA7.1 | deaths_head_moth | seed 0: 983 of 6861 in 17.5 s; seed 1: 481 of 6861 in 21.8 s; seed 2: 1142 of 6861 in 17.3 s; seed 3: 657 of 6861 in 24.9 s |
+| LA7.10 | hollow_herald | seed 0: 721 of 6774 in 51.3 s; seed 1: 394 of 6774 in 51.7 s; seed 2: 1534 of 6774 in 44.6 s; seed 3: 693 of 6774 in 43.5 s |
+| LA7.10 | briar_boggart | seed 0: 1371 of 10162 in 29.1 s; seed 1: 812 of 10162 in 26.2 s; seed 2: 1156 of 10162 in 19.0 s; seed 3: 1317 of 10162 in 43.8 s |
+| LA7.10 | the_gloaming_queen | seed 0: 4156 of 50401 in 139.7 s; seed 1: 4788 of 50401 in 167.0 s; seed 2: left out (Snares fused away); seed 3: 3296 of 50401 in 163.5 s |
+| LA8.1 | giant_brazen_eye_wheel | seed 0: 377 of 2869 in 13.5 s; seed 1: 263 of 2869 in 13.7 s; seed 2: 560 of 2869 in 11.4 s; seed 3: 245 of 2869 in 10.9 s |
+| LA8.1 | hierarch_of_the_host | seed 0: 813 of 7262 in 21.4 s; seed 1: 1862 of 7262 in 39.8 s; seed 2: 275 of 7262 in 16.2 s; seed 3: 856 of 7196 in 29.4 s |
+| LA8.10 | smoke_chain_bearer | seed 0: 1234 of 6356 in 49.4 s; seed 1: 1129 of 6789 in 35.5 s; seed 2: 1362 of 6789 in 37.0 s; seed 3: 1117 of 6356 in 48.9 s |
+| LA8.10 | gold_seam_titan | seed 0: 1298 of 10833 in 27.9 s; seed 1: 1131 of 10833 in 19.5 s; seed 2: 1327 of 10833 in 19.1 s; seed 3: 1796 of 10833 in 44.1 s |
+| LA8.10 | the_dawn_archon | seed 0: 5106 of 58148 in 154.3 s (ride ended in it); seed 1: left out (Snares fused away); seed 2: left out (Snares fused away); seed 3: 4579 of 62526 in 214.0 s |
+
+NOT DONE: levels 3, 5, 6, 8, 9 of lands 2 to 8 (35 levels; held back for the walls' trial, as I hold the lead's order of it); rider `none`; a ride with the Snares evolved by the cards alone; bites split from Bleed. PICKS: none new, no code moved. O19, by the lead's word of 3:21 AM MT: no cut picture is built now, the whole shape stands as the pick it is (mutation.ts l.118), the row waits on the lead's eye after the walls' trial.
+
+## BUILD-37 point 7 (f): the evolved Iron Snares on the bosses of 22 more levels (Dec 4, 2026)
+
+Written at 02:21 MT (24-hour clock, read at the writing). A measure for the manager; no rule moved, nothing tuned. This commit holds the report alone, no code and no test; the code under it is e4bf4f72335df6e349b5581bbc1c37dfc7d3652c (the hand-in for t38, on the landed main 43ae4af6).
+
+What was run (MEASURED, 1:40 AM to 2:20 AM MT, on the tree of fc473b56 with the scratch ride file its one untracked file, removed after; `git status --short` empty at the end): the same scratch file as the BUILD-32 section below (printed whole at its foot; committed nowhere), once a level:
+`MAW_LEVEL=<level> MAW_RIDERS=all MAW_FORM=evolved MAW_SEEDS=0,1,2,3 MAW_OUT=<file> npx vitest run tests/sim/weapons/zz_maw.test.ts`
+for LA1.2 to LA1.9, LA2.1 to LA8.1 and LA2.10 to LA8.10: 22 levels, 4 rides each, 88 of 88 tests passed (every ride to its end without a throw). The 22 runs went three abreast on this machine (4 cores); a ride is counted in ticks, so the numbers do not hang on the load. They are not whole runs and no whole run stood beside them.
+
+What is the stand-in, as before (STATED): the rides are mine, steered by the riders' own mind (`riderStart`, `decide`, `makeMind`), rider `all`, the riders' seeds 0 to 3; the one thing not the riders' is that the knight holds `iron_snares` evolved at `rank_cap` from the first tick. A fight, the Snares' damage and the three places are counted as the BUILD-32 section says. The walls are the walls of 43ae4af6: a level whose rooms the walls' trial changes is to be ridden again after it.
+
+How the 88 rides ended: 81 cleared, 7 ended in death (LA5.10: 2, LA6.10: 2, LA8.10: 3; with my start, so not a number of the riders' table). In 8 of the 28 rides of a tenth level the rider fused the Snares away (Stormward Snares) before the lord: those 8 lord fights hold no Maw and are left out; 2 rides of LA5.10 ended before the lord. So 18 lord fights are counted, 220 fights in all.
+
+Pooled (same columns as below, but the first):
+
+| Fights | Count | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all 220 | 220 | 4 | 178718 of 1855132 | 9.6% | 27.2 | 29.9 | 1714 | 4.3% | 18.3% | 77.3% |
+| land 1, levels 2 to 9 | 92 | 4 | 50256 of 421225 | 11.9% | 27.4 | 19.9 | 514 | 3.7% | 16.5% | 79.7% |
+| lands 2 to 8, levels 1 and 10 | 128 | 0 | 128462 of 1433907 | 9.0% | 27.1 | 37.0 | 1200 | 4.5% | 19.0% | 76.4% |
+| the first fight of a level | 88 | 2 | 57078 of 316558 | 18.0% | 28.7 | 22.6 | 684 | 3.8% | 19.0% | 77.1% |
+| later fights, not lords | 114 | 2 | 70948 of 727525 | 9.8% | 29.5 | 21.1 | 680 | 3.5% | 17.0% | 79.4% |
+| the lords of lands 2 to 8 | 18 | 0 | 50692 of 811049 | 6.3% | 23.3 | 120.8 | 350 | 5.6% | 19.1% | 75.3% |
+
+Over the whole ride (the 80 rides that still held the Maw at the end): the Snares gave 9,122,683 of 33,406,937 damage, 27.3%.
+
+What it says:
+- The picture of LA1.1 holds on the other 22 levels: about 27 a second on a boss (LA1.1: 25 to 28), 4 fights of 220 with no Snare damage (LA1.1: 3 of 46), all four in land 1 (the Ogre of LA1.3, the Fox Plunder Rider of LA1.3 and LA1.7, the Warchief of LA1.8). The boss touches a waiting jaw about 4% of a fight and is nearer the knight than every jaw about 18% of it.
+- The share falls as the boss's life grows, the rate does not: 18.0% of the first boss's damage, 9.8% of a later boss's, 6.3% of a lord's, at 28.7, 29.5 and 23.3 a second.
+- The lords of lands 2 to 8 are not the Castellan of LA1.10 over again: 23.3 a second pooled (Castellan Vane: 7.7), 5.6% of the time on a jaw (he: 1.2%). The lowest lord is the Winter Sovereign, one fight: 12.1 a second, 3.2%.
+- Lowest by rate: the Fox Plunder Rider (9.4 a second on LA1.3, 11.2 on LA1.7; but 25.2 on LA1.6) and the Drowned Bell Captain (11.9). Highest: the Battlement Gargoyle of LA1.4 (63.3) and the Giant Gargoyle Hound of LA1.2 (52.1).
+
+By level and boss (the share and the rate: pooled, then in brackets the median and the least to the most of the fights):
+
+| Level | Boss | Fights | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA1.2 | giant_gargoyle_hound | 4 | 0 | 1751 of 7385 | 23.7% (23.5; 12.1 to 35.8) | 52.1 (47.9; 28.5 to 85.1) | 8.4 | 16 | 5.7% | 17.3% | 77.1% |
+| LA1.2 | brigand_quarrelmaster | 4 | 0 | 1887 of 18784 | 10.0% (9.4; 6.9 to 14.5) | 27.6 (28.0; 20.8 to 34.4) | 17.1 | 14 | 3.7% | 9.4% | 86.8% |
+| LA1.3 | siege_breaker_ogre | 4 | 1 | 1105 of 9752 | 11.3% (14.2; 0.0 to 17.0) | 18.8 (20.2; 0.0 to 44.0) | 14.7 | 10 | 2.0% | 31.9% | 66.3% |
+| LA1.3 | fox_plunder_rider | 4 | 1 | 851 of 10968 | 7.8% (5.7; 0.0 to 11.8) | 9.4 (10.3; 0.0 to 23.9) | 22.8 | 9 | 1.2% | 17.5% | 81.3% |
+| LA1.3 | powder_badger | 4 | 0 | 1078 of 20169 | 5.3% (5.2; 2.4 to 8.6) | 17.3 (16.6; 8.6 to 26.1) | 15.5 | 12 | 3.9% | 17.5% | 78.5% |
+| LA1.4 | brigand_quarrelmaster | 4 | 0 | 1733 of 10224 | 17.0% (15.0; 10.3 to 27.6) | 21.6 (18.1; 14.7 to 35.4) | 20.1 | 13 | 4.4% | 7.8% | 87.7% |
+| LA1.4 | giant_battering_rammer | 4 | 0 | 1833 of 12272 | 14.9% (15.2; 13.5 to 15.9) | 43.5 (42.7; 40.6 to 48.4) | 10.5 | 16 | 2.9% | 27.8% | 69.4% |
+| LA1.4 | battlement_gargoyle | 4 | 0 | 4030 of 21472 | 18.8% (20.8; 11.4 to 22.0) | 63.3 (70.4; 38.3 to 74.2) | 15.9 | 39 | 4.4% | 15.2% | 80.5% |
+| LA1.5 | powder_badger | 4 | 0 | 1716 of 10060 | 17.1% (18.6; 4.5 to 26.6) | 22.6 (30.1; 4.6 to 34.0) | 19.0 | 15 | 4.5% | 15.1% | 80.5% |
+| LA1.5 | battlement_gargoyle | 4 | 0 | 1734 of 16014 | 10.8% (9.4; 5.6 to 19.1) | 30.1 (25.9; 18.2 to 46.3) | 14.4 | 22 | 6.8% | 24.8% | 68.5% |
+| LA1.5 | siege_breaker_ogre | 4 | 0 | 1984 of 28088 | 7.1% (6.8; 2.5 to 12.1) | 32.2 (32.2; 11.3 to 52.7) | 15.4 | 18 | 3.2% | 22.1% | 74.5% |
+| LA1.6 | fox_plunder_rider | 4 | 0 | 2442 of 11176 | 21.9% (19.0; 17.8 to 31.6) | 25.2 (23.4; 21.4 to 31.4) | 24.2 | 25 | 2.7% | 15.6% | 81.7% |
+| LA1.6 | brigand_quarrelmaster | 4 | 0 | 2512 of 20956 | 12.0% (12.3; 6.5 to 16.8) | 33.9 (33.3; 20.3 to 54.5) | 18.5 | 19 | 5.1% | 10.0% | 84.6% |
+| LA1.6 | skull_banner_warchief | 4 | 0 | 1310 of 23468 | 5.6% (5.5; 2.4 to 8.9) | 23.9 (21.7; 13.0 to 37.4) | 13.7 | 13 | 3.8% | 16.6% | 79.9% |
+| LA1.7 | battlement_gargoyle | 4 | 0 | 3983 of 14564 | 27.3% (27.8; 22.5 to 31.4) | 37.5 (36.3; 33.6 to 45.1) | 26.6 | 55 | 7.6% | 25.0% | 67.4% |
+| LA1.7 | fox_plunder_rider | 4 | 1 | 1323 of 17566 | 7.5% (6.5; 0.0 to 11.2) | 11.2 (13.6; 0.0 to 19.1) | 29.5 | 15 | 1.4% | 16.9% | 81.7% |
+| LA1.7 | powder_badger | 4 | 0 | 3141 of 30125 | 10.4% (11.4; 4.3 to 14.1) | 32.9 (35.1; 16.1 to 43.2) | 23.9 | 29 | 3.7% | 17.4% | 78.9% |
+| LA1.8 | skull_banner_warchief | 4 | 1 | 1645 of 12056 | 13.6% (13.2; 0.0 to 28.5) | 19.7 (16.4; 0.0 to 44.2) | 20.9 | 26 | 3.2% | 25.1% | 71.7% |
+| LA1.8 | siege_breaker_ogre | 4 | 0 | 1924 of 22688 | 8.5% (8.8; 6.0 to 10.3) | 29.2 (31.0; 19.3 to 37.0) | 16.5 | 14 | 1.2% | 24.9% | 73.9% |
+| LA1.8 | brigand_quarrelmaster | 4 | 0 | 2136 of 31832 | 6.7% (6.4; 5.7 to 8.3) | 22.8 (24.5; 17.8 to 25.3) | 23.4 | 15 | 2.1% | 4.1% | 93.7% |
+| LA1.9 | powder_badger | 4 | 0 | 3596 of 14941 | 24.1% (22.8; 14.8 to 35.4) | 31.7 (31.0; 24.2 to 39.0) | 28.4 | 38 | 4.0% | 11.8% | 84.2% |
+| LA1.9 | battlement_gargoyle | 4 | 0 | 4403 of 23628 | 18.6% (16.3; 10.5 to 31.4) | 43.6 (47.5; 26.4 to 50.6) | 25.2 | 54 | 7.5% | 20.7% | 71.7% |
+| LA1.9 | skull_banner_warchief | 4 | 0 | 2139 of 33037 | 6.5% (5.6; 4.7 to 10.0) | 16.1 (19.1; 8.4 to 25.4) | 33.3 | 27 | 2.5% | 5.5% | 92.0% |
+| LA2.1 | giant_dire_wolf | 4 | 0 | 1657 of 7633 | 21.7% (23.4; 2.8 to 37.2) | 42.4 (50.9; 6.0 to 64.2) | 9.8 | 15 | 2.3% | 25.3% | 72.4% |
+| LA2.1 | briar_huntmistress | 4 | 0 | 1455 of 19424 | 7.5% (4.9; 3.6 to 16.6) | 18.8 (14.8; 7.4 to 41.6) | 19.3 | 13 | 3.5% | 4.7% | 91.7% |
+| LA2.10 | wolfmother_thane | 4 | 0 | 2201 of 18136 | 12.1% (12.6; 8.8 to 14.6) | 17.9 (19.0; 12.7 to 22.2) | 30.8 | 40 | 3.7% | 11.7% | 84.6% |
+| LA2.10 | hollow_sentinel | 4 | 0 | 2811 of 27208 | 10.3% (12.7; 1.3 to 14.6) | 36.4 (41.0; 5.4 to 59.1) | 19.3 | 23 | 4.0% | 27.3% | 68.8% |
+| LA2.10 | the_horned_warden | 3 | 0 | 7301 of 109620 | 6.7% (5.0; 5.0 to 10.0) | 24.5 (19.0; 18.0 to 36.5) | 99.1 | 56 | 5.2% | 28.6% | 66.1% |
+| LA3.1 | giant_bog_drowned | 4 | 0 | 1243 of 8308 | 15.0% (11.0; 6.4 to 31.6) | 24.8 (17.1; 14.7 to 42.1) | 12.6 | 18 | 4.0% | 21.9% | 74.1% |
+| LA3.1 | marsh_gas_ferryman | 4 | 0 | 1760 of 20037 | 8.8% (6.4; 5.2 to 17.1) | 23.3 (20.9; 12.3 to 37.0) | 18.9 | 17 | 5.0% | 12.7% | 82.1% |
+| LA3.10 | drowned_colossus | 4 | 0 | 3851 of 19928 | 19.3% (19.8; 12.5 to 25.2) | 42.4 (45.4; 28.1 to 54.5) | 22.7 | 31 | 3.4% | 26.5% | 70.0% |
+| LA3.10 | drowned_bell_captain | 4 | 0 | 1378 of 29860 | 4.6% (4.7; 2.9 to 6.2) | 11.9 (13.6; 6.0 to 16.1) | 29.0 | 19 | 2.3% | 18.9% | 78.8% |
+| LA3.10 | the_drowned_baron | 3 | 0 | 6536 of 108670 | 6.0% (6.4; 4.8 to 6.8) | 23.0 (24.1; 20.2 to 25.3) | 94.9 | 42 | 6.6% | 9.0% | 84.4% |
+| LA4.1 | giant_jackal_raider | 4 | 0 | 1770 of 8907 | 19.9% (19.3; 14.0 to 27.0) | 36.7 (36.9; 26.4 to 52.9) | 12.1 | 19 | 2.5% | 35.9% | 61.6% |
+| LA4.1 | giant_dune_scorpion | 4 | 0 | 2986 of 22632 | 13.2% (10.5; 5.5 to 26.2) | 41.6 (32.5; 21.9 to 71.3) | 17.9 | 24 | 4.0% | 13.9% | 81.9% |
+| LA4.10 | cinder_dung_roller | 4 | 0 | 4209 of 21069 | 20.0% (20.2; 18.6 to 21.1) | 32.1 (33.8; 26.8 to 35.3) | 32.8 | 37 | 3.4% | 15.1% | 81.5% |
+| LA4.10 | giant_dune_scorpion | 4 | 0 | 2425 of 32584 | 7.4% (8.0; 4.9 to 8.9) | 28.1 (29.7; 17.7 to 37.2) | 21.6 | 22 | 2.5% | 30.1% | 67.4% |
+| LA4.10 | pharaoh_of_dust | 4 | 0 | 7090 of 168720 | 4.2% (3.0; 2.0 to 8.9) | 18.6 (14.3; 7.8 to 44.8) | 95.3 | 45 | 4.6% | 37.0% | 58.3% |
+| LA5.1 | giant_frost_draugr | 4 | 0 | 945 of 9576 | 9.9% (8.7; 5.8 to 16.3) | 19.5 (17.1; 11.9 to 30.8) | 12.1 | 21 | 3.1% | 16.1% | 81.0% |
+| LA5.1 | frostbow_draugr | 4 | 0 | 1892 of 23780 | 8.0% (7.6; 4.1 to 12.3) | 22.4 (23.9; 11.7 to 35.1) | 21.1 | 16 | 4.6% | 5.3% | 89.8% |
+| LA5.10 | crag_wyvern_matriarch | 4 | 0 | 4528 of 21703 | 20.9% (23.1; 10.6 to 26.8) | 32.0 (35.8; 15.9 to 43.4) | 35.3 | 59 | 4.1% | 20.9% | 75.0% |
+| LA5.10 | avalanche_ettin | 2 | 0 | 1782 of 17585 | 10.1% (10.1; 9.0 to 11.2) | 41.3 (41.4; 41.1 to 41.7) | 21.6 | 14 | 2.8% | 16.2% | 80.7% |
+| LA5.10 | the_winter_sovereign | 1 | 0 | 1506 of 47113 | 3.2% (3.2; 3.2 to 3.2) | 12.1 (12.1; 12.1 to 12.1) | 124.3 | 10 | 3.5% | 30.3% | 66.2% |
+| LA6.1 | giant_hellhound | 4 | 0 | 1356 of 10208 | 13.3% (13.5; 10.0 to 16.3) | 30.2 (32.9; 18.4 to 40.7) | 11.2 | 13 | 2.7% | 35.2% | 61.9% |
+| LA6.1 | twin_forge_wardens | 4 | 0 | 1898 of 25024 | 7.6% (6.6; 2.7 to 14.8) | 23.3 (25.1; 6.8 to 38.5) | 20.4 | 15 | 4.4% | 12.0% | 83.4% |
+| LA6.10 | ember_wyrm | 4 | 0 | 5730 of 25304 | 22.6% (22.1; 17.4 to 29.1) | 35.3 (34.9; 30.5 to 41.5) | 40.6 | 74 | 3.8% | 16.7% | 79.4% |
+| LA6.10 | basalt_behemoth | 4 | 0 | 2999 of 37918 | 7.9% (7.8; 5.4 to 10.6) | 31.4 (29.8; 19.5 to 55.4) | 23.9 | 26 | 2.2% | 19.8% | 78.1% |
+| LA6.10 | the_ashen_monarch | 2 | 0 | 6334 of 105049 | 6.0% (6.0; 4.8 to 7.2) | 25.6 (25.4; 24.7 to 26.2) | 123.8 | 45 | 6.2% | 28.4% | 65.4% |
+| LA7.1 | giant_redcap_cutthroat | 4 | 0 | 1988 of 10766 | 18.5% (17.5; 13.9 to 25.0) | 39.9 (38.9; 25.3 to 62.5) | 12.4 | 23 | 5.0% | 9.0% | 86.1% |
+| LA7.1 | deaths_head_moth | 4 | 0 | 3263 of 27444 | 11.9% (12.0; 7.0 to 16.6) | 40.0 (41.3; 22.1 to 66.0) | 20.4 | 32 | 1.1% | 19.5% | 79.3% |
+| LA7.10 | hollow_herald | 4 | 0 | 3342 of 27096 | 12.3% (10.4; 5.8 to 22.6) | 17.5 (15.0; 7.6 to 34.4) | 47.8 | 73 | 3.5% | 19.8% | 76.7% |
+| LA7.10 | briar_boggart | 4 | 0 | 4656 of 40648 | 11.5% (12.2; 8.0 to 13.5) | 39.4 (39.1; 30.1 to 60.8) | 29.5 | 36 | 3.4% | 38.5% | 58.0% |
+| LA7.10 | the_gloaming_queen | 3 | 0 | 12240 of 151203 | 8.1% (8.2; 6.5 to 9.5) | 26.0 (28.7; 20.2 to 29.7) | 156.7 | 85 | 6.1% | 5.7% | 88.3% |
+| LA8.1 | giant_brazen_eye_wheel | 4 | 0 | 1445 of 11476 | 12.6% (11.2; 8.5 to 19.5) | 29.2 (25.2; 19.2 to 49.1) | 12.4 | 12 | 2.0% | 27.3% | 70.7% |
+| LA8.1 | hierarch_of_the_host | 4 | 0 | 3806 of 28982 | 13.1% (11.5; 3.8 to 25.6) | 35.6 (33.6; 17.0 to 46.8) | 26.7 | 67 | 5.9% | 6.6% | 87.5% |
+| LA8.10 | smoke_chain_bearer | 4 | 0 | 4842 of 26290 | 18.4% (18.5; 16.6 to 20.1) | 28.3 (28.4; 22.8 to 36.8) | 42.7 | 51 | 4.3% | 16.2% | 79.6% |
+| LA8.10 | gold_seam_titan | 4 | 0 | 5552 of 43332 | 12.8% (12.1; 10.4 to 16.6) | 50.2 (52.3; 40.7 to 69.5) | 27.6 | 40 | 4.2% | 23.4% | 72.1% |
+| LA8.10 | the_dawn_archon | 2 | 0 | 9685 of 120674 | 8.0% (8.1; 7.3 to 8.8) | 26.3 (27.2; 21.4 to 33.1) | 184.2 | 67 | 5.7% | 8.0% | 86.3% |
+
+NOT DONE: levels 2 to 9 of lands 2 to 8 (56 levels); rider `none` on these levels; no ride of the riders' own command with the Snares evolved by the cards alone; no split of bites from Bleed; no second sample of the lords the rider fused the Snares away from. PICKS: none new, no code moved.
+
 ## THE HAND-IN FOR T38 (Dec 4, 2026): WEAPONS 15, 16 and 17 as ONE sha, on the landed main 43ae4af6
 
 Written at 01:38 MT (24-hour clock, read at the writing). The last code commit is e4bf4f72335df6e349b5581bbc1c37dfc7d3652c; what follows it on the branch is this report only.

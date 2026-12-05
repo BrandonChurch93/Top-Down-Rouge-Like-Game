@@ -2,8 +2,8 @@
 // the stages of a card, the bearing to the rider, the count of a card's attacks in progress. No rule of a
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
-import { shapeBox, sharedStatus } from '../contract/index';
-import type { AnyShape, BoxShape, Ctx, DamageClass, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import { isHoled, shapeBox, sharedStatus, touchesHoled } from '../contract/index';
+import type { AnyShape, BoxShape, Ctx, DamageClass, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import type { CardKeys, CardStage, Host, Laid } from './frame';
 import { rosterBody } from './bodies';
 import { cardOf } from './reads';
@@ -117,7 +117,14 @@ export function over(state: State, e: Enemy): boolean {
   return state.clock.tick >= keysOf(e).until;
 }
 
-/** True while a root holds the body (SharedStatus.rootUntil; the weapons write it). */
+/**
+ * True while a root holds the body (SharedStatus.rootUntil; the weapons write it).
+ * PICK (BALANCE-build.md l.108 says what a root does that lands in a travelling strike, "the body stops where
+ * it is ... and the strike ends into its recovery", and not what one does that still holds when a tell ends
+ * and the travel would begin): the same at the strike's first tick, in every hand that asks this: the tell
+ * runs its whole time, no step is gone, the unreached mark is cleared and the recovery begins where the body
+ * stands. To undo: in each hand, let the strike wait for the root's end before its first step.
+ */
 export function rooted(state: State, e: Enemy): boolean {
   const until = sharedStatus(e).rootUntil;
   return until !== undefined && state.clock.tick < until;
@@ -234,8 +241,11 @@ export function headingFor(ctx: Ctx, e: Enemy, regular: string, elite: string, b
  * (contract 3, H1: a middle, a half length as a vector, a half width across) is read in its own two axes:
  * the circle touches it where its centre lies no farther than its radius from the rectangle. A box of no
  * length is its middle point alone.
+ * A shape with a hole (contract 3, HoledShape; LA7-gloaming-glade.md l.53, l.54) is asked by the contract's
+ * own reading of it (touchesHoled): its whole shape touched, and the circle not wholly in the hole.
  */
-export function shapeTouches(shape: AnyShape, p: Vec, r: number): boolean {
+export function shapeTouches(shape: HazardShape, p: Vec, r: number): boolean {
+  if (isHoled(shape)) return touchesHoled(shape, p.x, p.y, r, (whole) => shapeTouches(whole, p, r));
   if (shape.kind === 'box') {
     const half = hypot(shape.hx, shape.hy);
     // A box of no length has no normal for its width to lie along (the contract: "plus and minus the unit
@@ -265,10 +275,33 @@ export function shapeTouches(shape: AnyShape, p: Vec, r: number): boolean {
 }
 
 /**
+ * The wall of a locked ring, while the fight is not dead (ENEMIES-bosses.md l.84, "Ours is a solid wall"; read
+ * as ./clip.ts reads it for a push); null when no such wall stands.
+ */
+export function ringWall(state: State): { x: number; y: number; r: number } | null {
+  const fight = state.boss;
+  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return null;
+  return fight.ring;
+}
+
+/**
+ * True where a body's circle lies inside the wall of a locked ring, or no such wall stands (the manager's
+ * BUILD-55, point 6 (f), Dec 4, 2026: "a child is never born where the knight cannot come to it, past a
+ * ring's wall or a map's wall"; point 6 (e): touching the wall's line is inside). The map's wall is the
+ * field's own answer of a free place for a ground body.
+ */
+export function insideRing(state: State, p: Vec, r: number): boolean {
+  const ring = ringWall(state);
+  return ring === null || hypot(p.x - ring.x, p.y - ring.y) + r <= ring.r;
+}
+
+/**
  * Clear ground for a body to appear on (ENEMIES-behaviours.md l.340, "clear ground not inside the rider or a
- * live hazard"): no solid of the field, not on the rider's body, in no live hazard.
+ * live hazard"): no solid of the field, not on the rider's body, in no live hazard, and inside the wall of a
+ * locked ring.
  */
 export function clearAt(state: State, ctx: Ctx, p: Vec, r: number): boolean {
+  if (!insideRing(state, p, r)) return false;
   const free = ctx.modules.field.freePlace?.(state, ctx, p, r);
   if (free !== undefined && (free.x !== p.x || free.y !== p.y)) return false;
   if (dist(p, state.rider.pos) < r + ctx.data.number('rider_body_radius_L')) return false;

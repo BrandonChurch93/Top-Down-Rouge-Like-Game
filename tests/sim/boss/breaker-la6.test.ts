@@ -2,7 +2,7 @@
 // game-plan/boss-cards/LA6-ashen-citadel.md l.27 to l.31. The crack a Charge leaves, its hot time and its
 // cooling, the plates a told Smash lies over, the shatter and the open stagger in the recovery's place.
 // Every expected number is read from the settings or off the kit's cards.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { landMult, levels } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
@@ -11,6 +11,14 @@ import type { Crack } from '../../../src/sim/boss/breaker-la6';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
 import { bossBody, bossFixture, enter, hazard, hit, inside, laneOf, momentOf, moments, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const SIGN = crackedStepPlates();
 const LAND = SIGN.land;

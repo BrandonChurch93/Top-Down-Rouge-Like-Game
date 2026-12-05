@@ -1,0 +1,12 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. A square picture.
+
+It holds TWO separate pieces side by side with clear transparent space between them: the LOW SQUARE CORNER TOWER of the stone curtain wall of the first image, twice. The left piece stands where the wall along the top of a courtyard meets the wall down its left side (as in the second image, upper left corner); the right piece stands at the upper right corner. They are the same tower, built alike, and differ only in small details: which stones are chipped, mossy or darker.
+
+Each tower is seen steeply from above, from inside the courtyard, exactly like the wall of the first image and in the same proportions, block sizes and merlon size:
+- on top: its flat square roof of worn flagstones, seen from above, with low, worn, blocky battlement merlons standing along all four edges (one on each corner and one or two between), open gaps between them;
+- below the roof: its front face, built like the wall's own face: one slightly projecting ledge course of longer blocks, then five level courses of squared pale warm grey-buff stone blocks in running bond, ending in a clean, perfectly straight and level foot line.
+The tower is squat and plain: only a little wider than the wall is thick, its roof stands only one course above the wall's walk, and its front face is exactly as tall as the wall's face. Perfectly straight vertical sides. Moss and lichen on some stones, a strand of ivy on the face.
+
+NOTHING else: no wall attached to it, no door, no window, no arrow slit, no flag, no roof tiles, no grass, no ground, no loose stones, no cast shadow. Everything that is not tower is fully transparent, also the gaps between the merlons.
+
+Style: exactly the stone, the colours and the crisp hand-pixelled 16-bit look of the first image, in keeping with the game's approved land painting (third image): thin dark outlines, warm low light from the upper left, muted dusk colours. No text, no labels, no frame, no characters.

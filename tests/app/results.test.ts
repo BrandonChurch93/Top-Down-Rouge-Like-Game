@@ -1,4 +1,5 @@
 // The buttons of the results: Next, Retry and Upgrades open what the plan names, and Back returns as its table says.
+import '../ui/fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { firstRideStart } from '../../src/sim/index';
@@ -12,6 +13,8 @@ import showcase from '../../config/showcase.json';
 import { compose } from '../../src/ui/compose';
 import { nameOf, words } from '../../src/ui/words';
 import { WINDOW_NAMES, composed, layoutFile, makeCore, quietField } from './helpers';
+/** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
+const RIDING = ['hud', 'teach_captions'];
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 
@@ -100,7 +103,7 @@ describe('Retry', () => {
       expect(core.screen().id, window).toBe('loadout');
       expect((core.view() as LoadoutView).level, window).toBe(levelName(land, level));
       expect(core.act(RIDE_OUT), window).toBe('screen');
-      expect(core.screen().id, window).toBe('hud');
+      expect(RIDING, window).toContain(core.screen().id);
       expect(String(core.state()!.meta.start.level), window).toBe(levelName(land, level));
     }
   });

@@ -1,5 +1,8 @@
 // The painted keys of the big bodies (assets-src/body-la1-giant-boar-raider/, assets-src/body-la1-siege-breaker-ogre/,
-// assets-src/body-la1-ironclad-captain/): what the pack is handed is whole,
+// assets-src/body-la1-ironclad-captain/, assets-src/body-la1-giant-gargoyle-hound/,
+// assets-src/body-la1-giant-battering-rammer/, and land 2's three giants, assets-src/body-la2-giant-briar-thrall/,
+// assets-src/body-la2-giant-dire-wolf/, assets-src/body-la2-giant-barkskin-treant/, and land 3's three,
+// assets-src/body-la3-giant-bog-drowned/, -marsh-leech/, -mire-troll/): what the pack is handed is whole,
 // comes from the tool's untouched files, and is sized by the plan and not by a typed number.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -18,6 +21,17 @@ const BODIES = [
   { name: 'Siege-Breaker Ogre', part: 'body-la1-siege-breaker-ogre', look: 'enemy_la1_siege_breaker_ogre', form: 'boss', className: 'Boss', over: ['edge-', 'flash-'] },
   // a named elite wears the elite rim outside its outline pair (LR70, LR175)
   { name: 'Ironclad Captain', part: 'body-la1-ironclad-captain', look: 'enemy_la1_ironclad_captain', form: 'namedElite', className: 'Elite', over: ['edge-', 'flash-', 'rim-'] },
+  { name: 'Giant Gargoyle Hound', part: 'body-la1-giant-gargoyle-hound', look: 'enemy_la1_giant_gargoyle_hound', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Battering Rammer', part: 'body-la1-giant-battering-rammer', look: 'enemy_la1_giant_battering_rammer', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Briar Thrall', part: 'body-la2-giant-briar-thrall', look: 'enemy_la2_giant_briar_thrall', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Dire Wolf', part: 'body-la2-giant-dire-wolf', look: 'enemy_la2_giant_dire_wolf', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Barkskin Treant', part: 'body-la2-giant-barkskin-treant', look: 'enemy_la2_giant_barkskin_treant', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Bog Drowned', part: 'body-la3-giant-bog-drowned', look: 'enemy_la3_giant_bog_drowned', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Marsh Leech', part: 'body-la3-giant-marsh-leech', look: 'enemy_la3_giant_marsh_leech', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Mire Troll', part: 'body-la3-giant-mire-troll', look: 'enemy_la3_giant_mire_troll', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Sand Skitterer', part: 'body-la4-giant-sand-skitterer', look: 'enemy_la4_giant_sand_skitterer', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Jackal Raider', part: 'body-la4-giant-jackal-raider', look: 'enemy_la4_giant_jackal_raider', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Sandstone Golem', part: 'body-la4-giant-sandstone-golem', look: 'enemy_la4_giant_sandstone_golem', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
 ] as const;
 
 interface Part {
@@ -30,9 +44,13 @@ interface Part {
 }
 interface Index {
   canvas: { width: number; height: number; footX: number; footY: number };
+  /** A part cut by src/world/bodies/big/dev/build.py: the approved painting's cut and the side of it that stands for the drawn length. */
+  reference?: { file: string; measure: string; px: number };
   keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number }>;
 }
 interface Spec { reference: { key: string; heightPx: number }; sheets: Record<string, string[]>; ground?: Record<string, number> }
+/** The plan of a part cut by src/world/bodies/big/dev/build.py (prepared.json): the sheets its keys are cut from. */
+interface Prepared { built: { keys: number; keyNames: string[]; sheets: string[] } }
 
 /**
  * The time the test of the sheets may take: it reads and hashes every sheet of a part (tens of megabytes), which
@@ -41,12 +59,24 @@ interface Spec { reference: { key: string; heightPx: number }; sheets: Record<st
  */
 const SHEETS_MS = 120_000;
 
+/**
+ * The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT: such a test names
+ * a time of its own, at least a minute, and none stands on the runner's own). A time of the test runner, no number of
+ * the game.
+ */
+const FILE_MS = 60_000;
 for (const B of BODIES) {
   const PART = `assets-src/${B.part}`;
   const read = <T>(file: string): T => JSON.parse(readFileSync(join(PART, file), 'utf8')) as T;
   const part = read<Part>('part.json');
   const index = read<Index>('keys/index.json');
-  const spec = read<Spec>('keys.json');
+  // A part cut by hand holds keys.json; a part cut by build.py says the same in prepared.json and keys/index.json.
+  const spec: Spec = existsSync(join(PART, 'keys.json'))
+    ? read<Spec>('keys.json')
+    : {
+        reference: { key: index.reference!.file, heightPx: index.reference!.px },
+        sheets: Object.fromEntries(read<Prepared>('prepared.json').built.sheets.map((s) => [s.replace(/^original\//, ''), []])),
+      };
 
   describe(`the ${B.name}'s keys`, () => {
     it('names a file that exists for every frame, and every key of the index is a frame with its outline pair, its flash and, for an elite, its rim', () => {
@@ -59,7 +89,7 @@ for (const B of BODIES) {
         for (const p of B.over) expect(names, k).toContain(`${p}${k}`);
       }
       expect(names).toHaveLength(keys.length * (1 + B.over.length));
-    });
+    }, FILE_MS);
 
     it('cuts every key from a sheet of the tool that stands untouched beside it', () => {
       const seen = new Map<string, string>();
@@ -85,7 +115,7 @@ for (const B of BODIES) {
       expect(all.slice().sort()).toEqual(Object.keys(index.keys).sort());
     });
 
-    it('is sized by the plan: the approved picture\'s height stands for its class\'s drawn length', () => {
+    it('is sized by the plan: the approved picture\'s height (of a body painted lying along the ground, its length) stands for its class\'s drawn length', () => {
       let drawn = Number.NaN;
       for (const table of planTable('BALANCE-feel').tables) {
         const at = table.header.indexOf('Drawn length (L)');
@@ -128,8 +158,8 @@ for (const B of BODIES) {
 describe('what the big painters read of the parts and of the plan\'s prose', () => {
   it('keys.json is what keys.mjs reads of assets-src/ today', () => {
     expect(JSON.parse(JSON.stringify(readKeys()))).toEqual(JSON.parse(JSON.stringify(keptKeys)));
-  });
+  }, FILE_MS);
   it('plan-lines.json is what plan-lines.mjs reads of the plan today', () => {
     expect(JSON.parse(JSON.stringify(readLines()))).toEqual(JSON.parse(JSON.stringify(keptLines)));
-  });
+  }, FILE_MS);
 });

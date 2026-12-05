@@ -29,13 +29,19 @@
 //
 // The sizes: the suite rides and sweeps a small share; the whole measure runs with RUNNER_RING=all in the
 // environment (`RUNNER_RING=all npx vitest run tests/sim/boss/runner-ring.test.ts`).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Ctx, LevelId, Modules, State, Vec } from '../../../src/sim/index';
 import { PROP_CLASSES, solidGap } from '../../../src/sim/contract/index';
 import type { Bounds, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { levels, proseNumber } from '../../../src/data/index';
-import { ringSpot } from '../../../src/sim/boss/index';
+import { ringGates, ringSpot } from '../../../src/sim/boss/index';
 import type { RingGround } from '../../../src/sim/boss/index';
 import { runnerOwn } from '../../../src/sim/boss/runner';
 import { mapShape, wallsOf } from '../../../src/sim/field/maps';
@@ -51,6 +57,15 @@ const LOCKS = ALL ? 50 : 4;
 const SPREAD_L = 40;
 /** The fights ridden to their end a level. */
 const RIDES = ALL ? 10 : 1;
+/**
+ * The time limits, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number of the
+ * test's own, at least 240,000 for a test that rides the real loop, at least 60,000 for one that reads a
+ * carried file).
+ * The locks and the rides ride the real loop; the sweep asks ringSpot over a lattice of each level's field.
+ */
+const LOCKS_MS = 600_000;
+const RIDES_MS = 900_000;
+const SWEEP_MS = 600_000;
 /** The sweep: half the side of the lattice on an open way, its step there, and its step across a walled way. */
 const SWEEP_HALF_L = 50;
 const SWEEP_STEP_L = ALL ? 2 : 10;
@@ -366,8 +381,10 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         if (ground === null) free += 1;
         else if (fromWalledGround(ground.bounds, knight) <= R - KEEP) kept += 1;
         else atWall += 1;
-        // The sweep's law is the lock's: the same spot from the knight's place of the lock's tick.
-        const spot = ringSpot(modules.field.solidsNear?.(state, sim.ctx, knight, reachOf(ground)) ?? [], knight, R, CLEAR, KEEP, ground);
+        // The sweep's law is the lock's: the same spot from the knight's place of the lock's tick. The law of
+        // a Runner's ring has the gates in it since THE LOCK (BUILD-57 1 (c): no ring is locked where a solid
+        // shuts a gate), so the gates are handed as lockSpot hands them (ringGates, the boss agent's).
+        const spot = ringSpot(modules.field.solidsNear?.(state, sim.ctx, knight, reachOf(ground)) ?? [], knight, R, CLEAR, KEEP, ground, ringGates(state, bodyR));
         all += 1;
         if (Math.hypot(spot.x - ring.x, spot.y - ring.y) <= EDGE) same += 1;
         byShape.set(lock.shape, [...(byShape.get(lock.shape) ?? []), lock]);
@@ -378,7 +395,7 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
     console.log(`RUNNER RING THE LOCKS, by the map's walls (addendum 007, rule 5): ${free} on a map with no wall, ${kept} where a spot inside the walls gives the keep-inside, ${atWall} where the map wall leaves none.`);
     expect(same).toBe(all);
     expect(free + kept + atWall).toBe(all);
-  }, 600_000);
+  }, LOCKS_MS);
 
   it(`${RIDES} fights a level ridden to their end by a rider who never catches the Runner: the fight ends, by its gate or by its death`, () => {
     const byShape = new Map<string, Ride[]>();
@@ -459,7 +476,7 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         + (rides.some((r) => r.beyondWall > EDGE) ? `; its body's edge was beyond a map wall in ${count((r) => r.beyondWall > EDGE)} fights (${pct(count((r) => r.beyondWall > EDGE), n)}), ${f2(Math.max(...rides.map((r) => r.beyondWall)))} L at the most, for ${Math.max(...rides.map((r) => r.beyondTicks))} ticks at the most; the first such tick of the first three: ${rides.filter((r) => r.beyondAt !== '').slice(0, 3).map((r) => r.beyondAt).join(' | ')}` : shape === 'Open Field' ? '' : '; its body\'s edge was beyond a map wall on no tick of any fight'));
     }
     console.log(`RUNNER RING THE RIDES, the walls: the measure wrote the map's walls into state.field.bounds itself in ${ownBounds} fights (the field of this tree had written none there)`);
-  }, 900_000);
+  }, RIDES_MS);
 
   it('the sweep: the spot ringSpot gives a Runner\'s ring at every place of a lattice over each of those levels\' fields keeps the knight that far inside wherever it slides', () => {
     const byShape = new Map<string, Lock[]>();
@@ -482,7 +499,9 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
           const near = modules.field.solidsNear?.(state, sim.ctx, knight, reachOf(ground)) ?? [];
           // A place inside a solid is no place of a knight.
           if (near.some((s) => solidGap(s.shape, x, y) < RIDER_R)) continue;
-          const spot = ringSpot(near, knight, R, CLEAR, KEEP, ground);
+          // The lock's own law, the gates in it (THE LOCK, BUILD-57 1 (c)): what it owes the knight is held
+          // on the spot a lock there would take, a slide for a gate among them.
+          const spot = ringSpot(near, knight, R, CLEAR, KEEP, ground, ringGates(state, bodyR));
           const lock = read(state, sim.ctx, modules.field, spot, knight, walls, bodyR);
           holdsTheKnight(ground, spot, knight, lock, `${level.id} at ${x}, ${y}`);
           if (ground !== null && fromWalledGround(ground.bounds, knight) > R - KEEP) atWall += 1;
@@ -494,5 +513,5 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
     for (const [shape, locks] of byShape) console.log(line('THE SWEEP (ringSpot at a lattice of places, seed 1 a level)', shape, locks, bodyR));
     console.log(`RUNNER RING THE SWEEP, by the map's walls (addendum 007, rule 5): ${places} places, ${atWall} of them where the map wall leaves no spot that gives the keep-inside.`);
     expect(places).toBeGreaterThan(0);
-  }, 600_000);
+  }, SWEEP_MS);
 });

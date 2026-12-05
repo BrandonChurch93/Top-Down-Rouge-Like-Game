@@ -8,7 +8,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import type { BodyLine } from './index';
 import { PAINTED } from './index';
-import { ringScreenWidthPx } from './plan';
 import { eliteLines, veteranBit } from './regular';
 
 /** What a body's folder keeps beside its sheet. */
@@ -18,8 +17,14 @@ export interface TopFile { readonly part: string; readonly topL: number }
 const FILES = import.meta.glob<TopFile>('../../../assets-src/body-*/top.json', { eager: true, import: 'default' });
 const KEPT: ReadonlyMap<string, number> = new Map(Object.values(FILES).map((f) => [f.part, f.topL] as const));
 
-/** One line of the big bodies' own numbers (src/world/bodies/big/index.ts, `TOPS`), read where it stands. */
-export interface TopLine { readonly look: string; readonly form: string; readonly topL: number }
+/**
+ * One line of the big bodies' own numbers (src/world/bodies/big/index.ts, `TOPS`), read where it stands.
+ * `ring`: this body's painter lays the veteran ring by code outside its painted rim where its item says
+ * veteran (the Ironclad Captain, big/elite.ts); a line without it wears none whatever its item says (a giant,
+ * a boss). `radiusL`: the radius its keys were painted for, where the painter draws a body the rules made
+ * larger larger by that share (big/index.ts, bigTopL). Both are read where a line gives them (O1143).
+ */
+export interface TopLine { readonly look: string; readonly form: string; readonly topL: number; readonly ring?: boolean; readonly radiusL?: number }
 const BIG = import.meta.glob<{ BODIES?: readonly BodyLine[]; TOPS?: readonly TopLine[] }>('./big/index.ts', { eager: true });
 
 /** The number among `lines` of the body `look` in the form `form`; undefined where none is given. */
@@ -43,18 +48,41 @@ export function bodyTopL(look: string, form: string): number | undefined {
 }
 
 /**
+ * A big body's line for one item in one window: its top at the item's size (the painter's own share: the
+ * item's size over the radius the keys were painted for, 1 where either is not given) and, on a line that
+ * wears the veteran ring, where the item says veteran, how far the ring's outermost line stands past the
+ * painted rim: whole device px where the sink gives a pixel's length, else the line's length in L at the
+ * body's share (big/elite.ts lays it so).
+ */
+export function topOfLine(line: TopLine, item: WorldItem, sink: WorldSink): number {
+  const scale = line.radiusL !== undefined && line.radiusL > 0 && item.size > 0 ? item.size / line.radiusL : 1;
+  const top = line.topL * scale, bit = veteranBit();
+  if (line.ring !== true || bit === 0 || (item.flags & bit) === 0) return top;
+  const lines = eliteLines(), rim = lines.rim[0], ring = lines.ring[0];
+  if (!rim || !ring) return top;
+  const pixelL = sink.pixelL ?? 0;
+  return top + Math.max(0, pixelL > 0 ? (ring.px - rim.px) * pixelL : (ring.l - rim.l) * scale);
+}
+
+/**
  * The same for one item in one window: `bodyTopL` and, on an elite, how far its outermost line by code stands
  * past the body's own dark edge there (the elite rim; on a veteran the veteran ring outside it), read from the
  * sink as the painter reads it (regular.ts). It is the same in every pose of that body in that window.
+ * A big body (./big/): its own line, as `topOfLine` says.
  * undefined: a body with no painted keys.
  */
 export function bodyTopOf(item: WorldItem, sink: WorldSink): number | undefined {
-  const top = bodyTopL(item.look, item.form);
-  if (top === undefined) return undefined;
   const own = PAINTED.find((b) => b.id === item.look && b.forms.includes(item.form));
-  if (!own || own.elite !== true) return top;
+  if (!own) {
+    // a big body's own line: at the item's size, with the veteran ring where its line wears one (topOfLine)
+    const line = Object.values(BIG).flatMap((m) => m.TOPS ?? []).find((l) => l.look === item.look && l.form === item.form);
+    return line ? topOfLine(line, item, sink) : undefined;
+  }
+  const top = KEPT.get(own.part);
+  if (top === undefined) return undefined;
+  if (own.elite !== true) return top;
   const lines = eliteLines(), bit = veteranBit();
-  const worn = bit !== 0 && (item.flags & bit) !== 0 ? lines.ring(ringScreenWidthPx(sink.widthPx ?? 0, sink.heightPx ?? 0, sink.capRow)) : lines.rim;
+  const worn = bit !== 0 && (item.flags & bit) !== 0 ? lines.ring : lines.rim;
   const pixelL = sink.pixelL ?? 0;
   return top + Math.max(0, ...worn.map((line) => (pixelL > 0 ? line.px * pixelL : line.l)));
 }

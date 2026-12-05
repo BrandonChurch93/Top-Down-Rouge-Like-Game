@@ -2,14 +2,26 @@
 // warning to its strike and its recovery (game-plan/ENEMIES-lords.md l.384 to l.459). What a test expects is
 // the plan's own line (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside,
 // of the boss's tests). Where the plan's line is silent the test holds the PICK that sovereign.ts names.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { isRegenHeld } from '../../../../src/sim/contract/index';
 import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
-import { F3_WAIT_SHIELDS } from '../../../../src/sim/boss/lords/sovereign';
+import { F3_WAIT_HOLDS_MEND, F3_WAIT_SHIELDS } from '../../../../src/sim/boss/lords/sovereign';
 import { enemies } from '../../../../src/sim/enemies/index';
 import { NEAR, TEST_WEAPON, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { lasts, rawOf, toTell } from './lord-suite';
 import { take } from './plan-lords';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 115 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const F1 = 'F1. Boreal Sweep, The Winter Sovereign';
 const F2 = 'F2. Needles in the Snow, The Winter Sovereign';
@@ -496,6 +508,127 @@ describe('F3 Glacier Draws In', () => {
       expect(struck(f, 1).dealt).toBe(1);
       until(f, () => { rideTo(f, ringOf(f)); return own(f).step === 'tell'; }, 'the next tell');
       expect(own(f)).toMatchObject({ card: 'F4', phase: 2, slot: 0 });
+    });
+
+    // THE RULING OF BUILD-57 (the manager's mail of Dec 4, 2026, 12:10 PM MT, in Brandon's place; the lead's
+    // mails of 12:17, 12:24 and 12:30 PM MT): "IN F3'S WAIT THE KNIGHT'S HEALTH DOES NOT MEND BY TIME, from
+    // the end of F3's strike until the tick he stands inside. Nothing else of his changes." One switch, on.
+    // The lords say it by the contract's word (R110, BossFight.regenHeld, a presence: `true` or absent): "a
+    // key on the state that you write while F3's wait stands and take away when it ends ... taken away on
+    // the tick he stands inside, at a Rise again and at every end of the fight". The rider reads it in
+    // rider.regen (isRegenHeld); what he does with it is his test, not this one.
+    describe('the knight\'s health does not mend by time in the wait (BUILD-57; the contract\'s R110)', () => {
+      /** The key as it lies on the fight: there or not there. */
+      const keyed = (f: LordFixture): boolean => 'regenHeld' in f.state.boss!;
+
+      it('the switch is on', () => {
+        expect(F3_WAIT_HOLDS_MEND).toBe(true);
+      });
+
+      it('through the strike\'s own time the key is absent; from its end, on every tick the rider is outside, it stands, a presence and no more', () => {
+        const { f } = outsideAtStrike();
+        const of = f.ctx.ticks(strikeS!);
+        expect(keyed(f)).toBe(false);
+        for (let i = 1; i < of; i++) {
+          tick(f);
+          expect(own(f)).toMatchObject({ step: 'strike', card: 'F3' });
+          expect(keyed(f)).toBe(false);
+          expect(isRegenHeld(f.state)).toBe(false);
+        }
+        // The wait: three times the strike's own length (a span of the test).
+        for (let t = 0; t < 3 * of; t++) {
+          tick(f);
+          expect(own(f)).toMatchObject({ step: 'strike', card: 'F3', shielded: true });
+          expect(f.state.boss!.regenHeld).toBe(true);
+          expect(isRegenHeld(f.state)).toBe(true);
+        }
+      });
+
+      it('it is taken away on the tick the rider stands inside, his whole circle; a rider whose pivot alone is inside is still outside, and the key stands', () => {
+        const { f } = outsideAtStrike();
+        const body = lordBody(f);
+        const bodyR = kit(f).riderBodyR;
+        until(f, () => !body.targetable, 'the wait');
+        expect(keyed(f)).toBe(true);
+        rideTo(f, on(f, SOUTH, rim! - bodyR / 2));
+        tick(f);
+        expect(own(f)).toMatchObject({ step: 'strike', card: 'F3' });
+        expect(f.state.boss!.regenHeld).toBe(true);
+        rideTo(f, on(f, SOUTH, rim! - bodyR));
+        tick(f);
+        expect(own(f)).toMatchObject({ step: 'recovery', card: 'F3', from: f.state.clock.tick });
+        expect(keyed(f)).toBe(false);
+        expect(isRegenHeld(f.state)).toBe(false);
+        // And it does not come back: through the recovery and to the loop's first tell.
+        until(f, () => { expect(keyed(f)).toBe(false); return own(f).step === 'tell'; }, 'the next tell');
+      });
+
+      it('a rider who stands inside at the strike\'s end: there is no wait, and the key is never written', () => {
+        const f = sovereign();
+        enter(f);
+        rideTo(f, ringOf(f));
+        toPhase(f, 2);
+        expect(own(f)).toMatchObject({ step: 'tell', card: 'F3' });
+        until(f, () => { rideTo(f, ringOf(f)); expect(keyed(f)).toBe(false); return own(f).card === 'F4' && own(f).step === 'tell'; }, 'the next tell');
+        expect(own(f).shielded).toBe(false);
+      });
+
+      it('a Rise again in the wait takes it away by the call itself, before any tick; it stays away through his rest and the wall that comes in with no card', () => {
+        const { f } = outsideAtStrike();
+        const body = lordBody(f);
+        until(f, () => !body.targetable, 'the wait');
+        expect(keyed(f)).toBe(true);
+        f.modules.boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+        expect(keyed(f)).toBe(false);
+        expect(isRegenHeld(f.state)).toBe(false);
+        // He is still outside the wall drawn in: no card stands, so no wait does.
+        until(f, () => { expect(keyed(f)).toBe(false); return own(f).step === 'tell'; }, 'the next tell');
+        expect(ringOf(f).r).toBeGreaterThan(rim!);
+      });
+
+      // "at every end of the fight". Under his shield no hit ends a phase or the fight in the wait; with the
+      // shield taken off by the test's hand (the other side of the switch F3_WAIT_SHIELDS: "can be hit while
+      // he waits") a gate and the death can come in it, and each takes the key away by the hit itself.
+      it('a gate reached in the wait (the shield taken off by the test\'s hand) takes it away by the hit itself, and the break does not write it again', () => {
+        const { f } = outsideAtStrike();
+        const body = lordBody(f);
+        until(f, () => !body.targetable, 'the wait');
+        expect(keyed(f)).toBe(true);
+        own(f).shielded = false;
+        toGate(f);
+        expect(own(f)).toMatchObject({ step: 'break', phase: 3 });
+        expect(keyed(f)).toBe(false);
+        until(f, () => { expect(keyed(f)).toBe(false); return own(f).step !== 'break'; }, 'the break ends');
+      });
+
+      it('the death in the wait (the shield taken off by the test\'s hand, the lord in his last phase by the test\'s hand) takes it away by the hit itself, and it stays away to the fight\'s end', () => {
+        const { f } = outsideAtStrike();
+        const body = lordBody(f);
+        until(f, () => !body.targetable, 'the wait');
+        expect(keyed(f)).toBe(true);
+        own(f).shielded = false;
+        own(f).phase = kit(f).phases;
+        expect(hit(f, body.maxHp).killed).toBe(true);
+        expect(own(f).step).toBe('dying');
+        expect(keyed(f)).toBe(false);
+        until(f, () => { expect(keyed(f)).toBe(false); return f.state.boss === null || f.state.boss.stage !== 'fight'; }, 'the fight ends');
+      });
+
+      it('nothing else of his changes: the tick that writes the key and the tick that takes it away leave the knight as he was', () => {
+        const { f, spot } = outsideAtStrike();
+        const body = lordBody(f);
+        const knight = JSON.stringify(f.state.rider);
+        until(f, () => keyed(f), 'the wait');
+        expect(body.targetable).toBe(false);
+        expect(JSON.stringify(f.state.rider)).toBe(knight);
+        expect(f.state.rider.pos).toEqual(spot);
+        const inside = on(f, SOUTH, rim! - kit(f).riderBodyR);
+        rideTo(f, inside);
+        const rodeIn = JSON.stringify(f.state.rider);
+        tick(f);
+        expect(keyed(f)).toBe(false);
+        expect(JSON.stringify(f.state.rider)).toBe(rodeIn);
+      });
     });
   });
 

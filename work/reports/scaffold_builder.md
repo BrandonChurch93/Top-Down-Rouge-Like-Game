@@ -1,5 +1,697 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 1:24 PM MT, Dec 4: THE ONE SHA for the next trial: dbc364e5, the A7 cure and halt() on the trial's head 0592589f AND main 204ce03a; whole run: one red file, the head's own
+
+HAND-IN: agent/signs-b dbc364e5981629f55625f32f600f016a519eb646 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 79bb0625 (the section below: the rev merged with origin/trial/t39 0592589f) with its report, merged with main 204ce03a791ecdf6fc3830205048a1d4bcc484a0, which moved while the first run went (the manager's BUILD-53 to 57, addenda 024 and 025, update 25). It takes 79bb0625's place, so that the handed sha holds no older main. Merge, no rebase, no force; no conflict (kit/REQUESTS.md merged by git itself; I edited no file of kit/); the trailer once on each of my 12 commits over the head and main.
+
+- WHY A SECOND WHOLE RUN: main 204ce03a adds 28 files, all under kit/ and work/ (MEASURED: 0 paths outside them differ between 79bb0625 and dbc364e5); but tests read kit/ (tests/data/addenda-settings.test.ts and others), so the union was run whole and not taken on trust.
+- WHOLE RUN, MEASURED on dbc364e5, ALONE on the machine (nothing beside it): 12:50:03 to 1:23:05 PM MT, exit 1, 986 test files: 985 passed, 1 FAILED; 14,690 tests passed, 5 FAILED, 6 expected fail, 57 skipped, 13 todo; 1,972.50 s (log /tmp/whole-U.log, not committed). The same counts as on 79bb0625.
+- THE ONE RED FILE: tests/bots/bar-view.test.ts, the same 5 of 17 by name as on 79bb0625 and as on the head 0592589f alone without a commit of mine (the control of the section below). The riders' file, named by the lead at 11:58 AM; not touched, not mended.
+- MEASURED on dbc364e5, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed.
+- THE TWO BROWSER CHECKS were run on 79bb0625 (the section below: 16 judged PASS, 6 SEEN; ALL PASS, 38 judged lines) and NOT again on dbc364e5: its src/ and tests/ are 79bb0625's letter for letter.
+- WHAT DIFFERS FROM THE HEAD outside kit/ and work/, MEASURED (6 paths): src/app/save/saves.ts; tests/app/save/halt.test.ts (new), hiding.test.ts, old-build-check.mjs, page-check.mjs, page/entry.ts.
+- A STORED RIDE: STATED not moved; NOT MEASURED by a replay.
+- ADDENDUM 024 (on main since 12:16 PM MT), READ: its rule 1 is the line halt() was built to ("From the throw on, that page changes no record of the ride and none of the account"). The code's comments name the manager's BUILD-55 point 2, not the addendum; not changed in this rev (a handed sha holds no unmeasured change). Its UNKNOWN "What the page must still do after a throw to let go of its claim" was answered in my mail of 10:03 AM: it says its count and lets go, no step and no checkpoint; built in halt and tested (Take over from a halted page).
+- origin/trial/t40 exists (fe8a4e1b); no mail names it to me, so it is NOT merged.
+
+## 12:49 PM MT, Dec 4: HAND-IN for the next trial, on the larger trial's head 0592589f: the A7 cure and halt(); ONE RED FILE in the whole run, the head's own
+
+HAND-IN: agent/signs-b 79bb0625425898f0fd52fb75e20a762be5feb582 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 59ab3797 (the A7 cure and halt() on main c4e49921, whole run green there, the section below) merged with origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e, as the lead's mail of 11:58 AM asks. Merge, no rebase, no force; no conflict; the trailer once. It takes 4414d8c7's place.
+
+- WHOLE RUN, MEASURED on 79bb0625, ALONE on the machine (nothing beside it): 11:59:27 AM to 12:33:27 PM MT, exit 1, 986 test files: 985 passed, 1 FAILED; 14,690 tests passed, 5 FAILED, 6 expected fail, 57 skipped, 13 todo; 2,029.81 s (log /tmp/whole-T.log, not committed).
+- THE ONE RED FILE: tests/bots/bar-view.test.ts, 5 of 17 failed (the level told is a lord's; wide, ipad, phoneUpright, phoneSideways: the app tells the rules the same views). It is the riders' file and the red the lead's mail of 11:58 AM names on the head; I touched nothing of it.
+- CONTROL, MEASURED: the same file alone on the head 0592589f itself, with no commit of mine (detached, the same node_modules), 12:33:54 to 12:41:04 PM MT: exit 1, the SAME 5 of 17 failed, by name, 12 passed. So the red is the head's, not this rev's. Every other file of the whole run: green.
+- MEASURED on 79bb0625, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed.
+- IN A REAL BROWSER (Chromium), MEASURED on 79bb0625, each alone: the older-build check 12:41:33 to 12:41:49 PM MT, exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN; the page check 12:41:54 to 12:48:42 PM MT, exit 0, ALL PASS, 38 judged lines, 0 FAIL, 9a 0 LATE of 500, 9b 0 LATE of 52, section 10 (halt) three lines PASS.
+- WHAT DIFFERS FROM THE HEAD, MEASURED (7 paths): src/app/save/saves.ts; tests/app/save/halt.test.ts (new), hiding.test.ts, old-build-check.mjs, page-check.mjs, page/entry.ts; this report.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from the head). NOT MEASURED by a replay. No test of mine reads replays/ or judged/.
+- NOT RUN on this union: halt's 12 controls (red on main c4e49921's union at 10:35 AM, the section below), the A7 cure's three controls and the red revs (the old main); other browsers than Chromium.
+- NOT DONE BY THIS REV, as before: no page of the game calls halt until the screens' half lands on a union with it.
+
+## 11:12 AM MT, Dec 4: HAND-IN for the round after the larger trial: the A7 cure and halt() on main c4e49921, WHOLE RUN green
+
+HAND-IN: agent/signs-b 4414d8c7efbc6aa025c68f62eb802cdc516ae8ea (the measured tree; this report is the commit after it and moves no file of src/ or tests/). It is cd604b83 (the A7 cure 5ac5aebf, the older-build check's line E 51924cc1, halt() cd604b83, each red first) merged with the larger trial's final b5f7fa64, so with main c4e49921194f085fe13acf34129f40f56903ac34, and the report commit of the section below. What each rev is and how it was made red first is in the section below (points 3 and 5).
+
+- WHOLE RUN, MEASURED on 4414d8c7, ALONE on the machine (nothing beside it; no other test, build or browser of mine): 10:38:24 to 11:04:56 AM MT, exit 0, 887 of 887 test files, 13,292 tests passed, 6 expected fail, 52 skipped, 13 todo, 0 failed, 1,584.04 s (log /tmp/whole-S.log, not committed).
+- Beside the lead's own whole run of this main (886 files; 13,259 passed, 6 expected fail, 51 skipped, 13 todo): one file more (tests/app/save/halt.test.ts), 33 tests more passed, ONE MORE SKIPPED. Which test is the one more skipped is UNKNOWN (not looked for); MEASURED by search: no test of tests/app/save or tests/core holds a skip. The 52 stood in each of my whole runs on the old main too.
+- MEASURED on 4414d8c7's tree (as 31279be5, the same src/ and tests/), alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed; the 12 controls of halt red (10:35:35 to 10:37:58 AM MT; the counts are in the section below).
+- THE OLDER-BUILD CHECK, a real browser, MEASURED on 4414d8c7, alone, 11:05:17 to 11:05:31 AM MT: exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN. The older page is main 5a9039bf's save, the build before addendum 021, as before.
+- THE PAGE CHECK, a real browser, MEASURED on 4414d8c7, alone, 11:05:36 to 11:12:12 AM MT: exit 0, ALL PASS, 38 judged lines, 0 FAIL; 9a 0 LATE of 500 takings, 9b 0 LATE of 52; section 10 (halt): the halted page put away wrote nothing and the launch is offered the last good checkpoint; Take over from a halted page 0.01 s.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from main c4e49921; the paths that differ are src/app/save/claim.ts and saves.ts, 10 files of tests/app/save, tests/core/context.test.ts and this report). NOT MEASURED by a replay.
+- NOT RUN on this union: the three controls of the A7 cure and the red revs themselves (measured this morning on their own files, the old main). hidden-page-check NOT RUN. Other browsers than Chromium NOT COVERED (O511).
+- WHAT IT DOES NOT DO, said plainly: no file of src/app/core.ts, game.ts or main.ts is touched, so no page of the game calls halt until the screens' half (the catch, the call, the plate, no step in `away()` and in the `asked` listener) lands on a union with this sha. Until then the fault of the 8:58 AM section stands on the play copy.
+
+## 10:35 AM MT, Dec 4: THE FINAL FOR THE LARGER TRIAL (b5f7fa64); and, for the round after it, the A7 cure and halt() (BUILD-55), each red first
+
+### 1. The larger trial's final (the lead's mail of 10:30 AM, point 4)
+
+FINAL FULL SHA: b5f7fa647b18b561a496043ab2dc8f16ac8cbfdc = a3a4e906 (d769ecfe, three report commits, and 60fc2602's one new file tests/app/save/old-build-check.mjs) merged with main c4e49921194f085fe13acf34129f40f56903ac34. Merge, no rebase, no force; the trailer once. It is an ancestor of the branch's tip; it is taken by its sha, not by the tip.
+
+- MEASURED on b5f7fa64, alone on the machine: tsc exit 0; quick list exit 0, 10 of 10 files, 282 tests passed, 0 failed (10:32:46 to 10:33:08 AM MT). No conflict in the merge.
+- MEASURED: 12 paths differ from main: src/app/save/claim.ts, saves.ts; tests/app/save/account.test.ts, export-code.test.ts, hiding.test.ts, old-build-check.mjs, page-check.mjs, saves.test.ts, tabs.test.ts, web.ts; tests/core/context.test.ts; this report. 30 of 30 commits of c4e49921..b5f7fa64 hold the trailer once.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from main). NOT MEASURED by a replay.
+- WHOLE RUN on b5f7fa64: NONE (not asked). The whole run owed to the 8:58 AM section, MEASURED on a3a4e906 on the OLD main 5a9039bf, alone: 8:59:42 to 9:26:59 AM MT, exit 0, 881 of 881 files, 13,234 tests passed, 6 expected fail, 52 skipped, 12 todo, 0 failed, 1,627.06 s.
+- THROWN AWAY, said plainly: a whole run of cd604b83 on the old main, begun 10:19:04 AM, killed by me at 10:32:19 AM to merge the landed main. It counts for nothing.
+
+### 2. What sits above the final, NOT in the larger trial (ruled 9:01 and 9:56 AM: after it)
+
+History above a3a4e906: 2e2ec63e (RED, A7) → 5ac5aebf (A7 cure) → 51924cc1 (older-build check, line E) → 8a0f101f (RED, halt) → 03810b88 (RED, a sixth test) → cd604b83 (halt built) → 31279be5 (cd604b83 merged with b5f7fa64, so with main c4e49921) → this report.
+
+- MEASURED on 31279be5, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 tests passed. WHOLE RUN on the union with this main: in the section above this one (green, on 4414d8c7).
+
+### 3. The A7 cure (ruled YES by the lead, 9:01 AM): a new page that reads beside an older page holding the claim
+
+The fault (8:58 AM section, A7): the new page showed a first-launch face (no ride, wallet 0) while the store held an account, because a reader read the account under the holder's name and an older build's holder writes none there.
+
+- RED FIRST, 2e2ec63e: three tests in tests/app/save/hiding.test.ts (describe "addendum 021, rule 7"): the reader beside an older holder shows the wallet and the ride and writes nothing; the same with a taking cut short; what it showed is what Take over brings. MEASURED: 3 failed.
+- THE CURE, 5ac5aebf, src/app/save/saves.ts: `accountShown(holder)`: where the holder's name holds no account (and the holder is not this page and not the plain name) the reader shows `accountBefore(holder, takingCount(holder))`, the very choice a taking would make; nothing is written. `takingCount` is the one sum the taking itself (`seize`) now uses, so the two cannot part. PICK in the code: addendum 021 rule 1 with the lead's ruling of 9:01 AM.
+- AN EXPECT OF MY OWN NEW TEST SET RIGHT, said plainly: in the red rev the first test's last expect read that the door's changed keys were none; it was never reached there (the test failed above it). The reader writes the store's probe key as every launch does, so in 5ac5aebf the expect is "no key but the probe's". No expect of an older test was moved.
+- CONTROLS, MEASURED, each put back after: C1 (the old reading back) 3 red; C2 (the first name with a token taken instead of the taking's choice) 1 red; C3 (the count taken as 0) 3 red. These three and the red revs' counts (3; 5; 6) were measured this morning on their own files; no log of them is kept and they are NOT run again on the union.
+- MEASURED on 5ac5aebf: tsc 0; quick list 10 of 10 files, 285 passed; WHOLE RUN alone on the OLD main: 9:33:43 to 10:01:09 AM MT, exit 0, 881 of 881 files, 13,237 passed, 6 expected fail, 52 skipped, 12 todo, 1,637.92 s. The older-build check: 15 judged PASS (A7 now judged), 0 FAIL, 6 SEEN.
+
+### 4. BUILD-55, the three lines asked of me (mailed 10:03 AM; the lead: read, they go to the manager as written)
+
+1. What a page whose loop has thrown must still do to let go of its claim: asked by another page it says its count and releases, with NO step of the rules and NO checkpoint. STATED from src/app/core.ts l.1209 to 1213: today the `asked` listener steps and checkpoints, a second door of the same fault besides the leaving (l.1151 to 1163).
+2. The test in words, for when Resume is on its road (its file is the screens'): throw in a ride; launch; Resume; throw again; launch; Abandon from the Title's offer; the ride is gone, the account stands, nothing holds the player.
+3. After the new build's own Delete no record under an older build's name is left that a later launch would bring over: MEASURED, line E of the older-build check (51924cc1): after Delete no account name and no ride name stands; a new launch, an older launch and a new launch again are all first launch, wallet 0. NOT RUN and said so: a name of a holder-before that a taking FAILED to remove; Delete does not look for it.
+
+### 5. halt() (BUILD-55 point 2: "From the throw on, that page changes no record of the ride and none of the account")
+
+THE SPLIT, agreed with the screens' agent (its mail of 10:04 AM): `saves.halt()` and its tests are mine; the catch in the loop, the call of halt in it, the plate, and that `away()` and the `asked` listener step nothing after the fault are the screens'. It builds its half on a union with my sha.
+
+- RED FIRST: 8a0f101f (halt a stub that does nothing, tests/app/save/halt.test.ts with five tests) MEASURED 5 failed; 03810b88 (a sixth test, Take over from a halted page) MEASURED 6 failed.
+- THE BUILD, cd604b83, src/app/save/saves.ts: `halt(): void` in `Saves`; one flag; `refuses()` (reads only, or halted) guards every door that hands the store something: changeAccount, setSetting (the account's and the device's), beginRun, checkpoint, leave, discardRun, settle, confirmImport, deleteAll, reset, retry. The answers are the ones a page that reads only gives (saved false). Asked by another page, a halted page says its count and lets go; the listener's checkpoint is refused, so the taker is offered the last good checkpoint.
+- PICK 1 (in the code, l.687): BUILD-55 names "the throw" and no write that was on its way at it; a write handed to the store BEFORE the call is finished, nothing handed after it is begun. Why: a write half given leaves a record no build may read.
+- PICK 2: the device's settings are refused too, though the manager's line names the ride and the account. Why: the lead's line of 9:56 AM, "NOTHING IS WRITTEN AFTER THE FAULT".
+- A LINE TAKEN OUT because no test stood on it: a first draft made the hand-over skip its last commit when halted. Nothing handed after the call can be pending, so the line did nothing a test could see; it is gone and `handOver` is as it was.
+- THE SIX TESTS (each with a named limit of 240,000 ms): the ride's doors; the account's doors; the device's setting; a halted page that leaves and the next launch is offered the last good checkpoint; a write handed before the call is finished; Take over from a halted page (no wait, the last good checkpoint).
+- CONTROLS, MEASURED AGAIN on 31279be5's files (the union with main c4e49921), 10:35:35 to 10:37:58 AM MT, tsc 0 under each: 12 of 12 red, each put back after (git status clean but for this report): K1 halt does nothing, 6 failed of 6; K2 to K12 each one door set back to "reads only" alone: changeAccount 1 failed, setSetting 1, beginRun 1, checkpoint 3, leave 2, discardRun 1, settle 1, confirmImport 1, deleteAll 1, reset 1, retry 1. The same 12 were red on cd604b83's files before its commit.
+- THE PAGE CHECK, a real browser (tests/app/save/page-check.mjs, new section 10, three judged lines; tests/app/save/page/entry.ts gives the page `halt`): MEASURED on cd604b83's files, alone, 10:11:17 to 10:18:07 AM MT: exit 0, ALL PASS, 38 judged lines; 9a 0 LATE of 500, 9b 0 LATE of 52. Section 10: without halt the page put away writes the thrown state (the difference is seen); a halted page put away writes nothing and the launch is offered the last good checkpoint; Take over from a halted page in 0.01 s.
+- MEASURED on cd604b83: tsc 0; quick list 11 of 11 files, 291 passed. The older-build check on 51924cc1's files: 16 judged PASS, 0 FAIL, 6 SEEN.
+- ONE THING THE SCREENS' AGENT MEASURED (9:58 AM, its words): after a throw on a MENU a press still reached the app and beginRun wrote a ride's record. halt covers beginRun (K4).
+
+### 6. NOT BUILT, NOT RUN
+
+- Nothing of src/app/core.ts, game.ts or main.ts is touched: until the screens' half lands, NO page of the game calls halt, and the fault of the 8:58 AM section (the leaving writes the thrown state over the last good checkpoint) STANDS on the play copy.
+- (C) Delete save pressed in an older build's page: nothing built (the manager, BUILD-55).
+- NOT RUN: a holder-before's name that a taking failed to remove, against Delete; the older-build check and the page check on the union with main c4e49921 (they run after the whole run, alone); other browsers than Chromium (O511).
+- The time-limit of tests/world/kit/ui_kit.icon.test.ts is KNOWN (the lead) and not chased.
+
+## 8:58 AM MT, Dec 4: BUILD-53 POINT 12, the older build's page beside the new one, RUN in a real browser; and 7 (f), the loop that throws in a ride
+
+Rev: agent/signs-b 60fc26022e1d8784b9f0c6a6972894802c8b0d4e (one new file, `tests/app/save/old-build-check.mjs`; no file of src/ moved; this report is the commit after it). The trial's sha d769ecfe stands as taken: its src/ and tests/ are this rev's but for the new file.
+
+### POINT 12: what was run
+
+`node tests/app/save/old-build-check.mjs [--old=<commit>]`, about 1 minute. Two pages of one origin on the browser's own storage, locks and channel, in tabs of one profile: the NEW page (tests/app/save/page/ on this tree's src/app/save) and the OLDER page (the same page of main 5a9039bf on that commit's own src/app/save, the build before addendum 021; MEASURED: `git diff 1cc3c75c 5a9039bf -- src/app/save` is empty). The older commit's files are written by `git show` into out/work/old-build/ (never committed). A PASS or FAIL line is judged; a SEEN line is what a page showed, written down and not judged. The command refuses an `--old` whose saves.ts holds addendum 021.
+
+- MEASURED on 60fc2602, Chromium 159.0.8154.6, alone on the machine: exit 0, ALL PASS, 14 judged lines PASS, 0 FAIL, 7 SEEN. Twice before on the same files uncommitted over 103d1066: the same.
+- MEASURED on 60fc2602: tsc 0; quick list alone 10 of 10 files, 282 passed. WHOLE RUN on it: none; the whole run of a3a4e906 (this file with the report over it) is in point 1 of the section above.
+- RED CONTROL, MEASURED: with rule 7's record at the plain name left out (`move()` of saves.ts made to return at once), the check ends with 5 FAILED (A2, A6, A8, B1, D): the older page then writes a wallet of its own and a ride over the new build's, and the new page's ride is lost. saves.ts was put back (git status clean but for the new file).
+- THE LIMIT, STATED: of the older commit only the save and the check's page are taken; the rules and the data both pages ride on are this tree's. It is not the older build's whole game page. One browser (Chromium); O511 (other browsers) stays NOT COVERED.
+
+### POINT 12: what the run showed, line by line (all MEASURED)
+
+- A0. The older page alone writes; wallet 101 lies under the plain name and no other.
+- A1. The new page beside it reads ("elsewhere"), shows the older page's wallet 101 and its ride as last saved, writes nothing.
+- A2. Take over in the new page: 2.02 s (the older page was asked, paused its ride, let go; it says no count, so the new page waits the plan's `take_over_reply_s`). The new page holds wallet 101 and the ride at the older page's checkpoint; the account lies under the new page's own name; the plain name holds the one record that is no account.
+- A3. The older page that lost the claim: its wallet change and its click are refused; the storage stands letter for letter. SEEN: it still shows 101 (its memory).
+- A4. The older page loaded again beside the new writer reads and writes nothing. SEEN: it shows `local: invalid`, no ride, wallet 0.
+- A5. Take over in the OLDER page (0.01 s): it holds the claim's token and writes no account; the new page's account (wallet 202) stands letter for letter; the ride is brought under the older page's name. SEEN: the older page shows status saved, local invalid, no ride, wallet 0.
+- A6. The older holder's wallet change answers false, its begin-ride answers false; the storage stands letter for letter.
+- A8. The new page takes over again (2.01 s): wallet 202, the ride offered as the new page gave it when it was asked to let go. The older page's time at the claim cost nothing.
+- A9. Both closed, a new launch: wallet 303 (the new page's last write).
+- B1, B2. The older page launched with no page alive: invalid, its change answers false; a new launch after it: wallet 303.
+- D. An older build's profile, no page alive, the new build's first launch: wallet 101, the ride offered as last saved, the account brought once under its own name, the plain name holds the record that is no account.
+- No fault of a page; nothing asked of another site.
+
+### POINT 12: two things SEEN that are not losses but are not right, NOT BUILT
+
+- A7. The NEW page loaded again beside an OLDER page that holds the claim shows `status elsewhere, local new, no ride, wallet 0` while the store's wallet is 202. Cause, STATED from saves.ts: a reader reads the account under the name of the holder the claim names; an older holder has no account under its name (it writes none). Nothing is written and a Take over brings the 202 (A8, MEASURED). It is a wrong face on a read-only page, for as long as an older-build tab holds the claim.
+- C. Delete save pressed in the OLDER page with no page alive does not remove the new build's account: `account.<token>` (wallet 303) stays; the older page then shows a new profile; a new page launched after it shows wallet 303 again. A player who deletes in an old tab gets the save back from the new build. STATED: the older build cannot know the new names. NOT RUN: an older page that writes a new account under the plain name after its delete, then a new launch (which of the two the new build takes).
+- DECISION (mine, written here; what, why, where): neither is built now. Why: d769ecfe is in the trial and a change of src/app/save needs a whole run and a new hand-in; both need an older-build tab alive or launched AFTER the new build has written, which on the play copy happens only with a tab left open across the copy's change or a copy set back. A cure for A7 (a reader shows what a taking would bring) is one rev, red first, on the lead's word. C has no cure on the new build's side but one: a new launch that finds the plain name without its record and an account under a token could ask; no line of the plan or of 021 says which wins, so it is the manager's.
+
+### 7 (f): what a player sees TODAY when the loop throws in a ride (my part: the save; G owns the loop and the screens, the capture's builder the capture)
+
+Run in a real browser on the built live page (`?mode=live&window=wide`, dist/ built 8:54 AM MT from 103d1066's src), Chromium 159.0.8154.6, by a probe in out/work/ (not committed): a ride begun from the Title; `window.game.core.frame` made to throw once, (1) before the step and (2) inside the frame.
+
+- MEASURED, both ways: ONE uncaught fault on the page, then A STILL PICTURE. The ride's tick does not move (26 then 26 after 1.5 s; 25 then 25), the picture is the same byte for byte over 1.5 s, the screen is still the HUD, Escape changes nothing. No notice, no Title, no blank page. STATED from src/app/game.ts l.561 to 577: `loop` asks for its next frame only after the frame it runs returns; nothing catches a throw there (`fault` of src/app/main.ts l.80 to 89 is for the boot alone).
+- MEASURED: the store's ride stands at the throw as before it (the last checkpoint, here `rideStart`).
+- MEASURED: when the player then loads the page again, the page's leaving writes one more checkpoint, `background`, at the tick of the throw (26; 25), OVER the last checkpoint. STATED from src/app/core.ts l.1151 to 1163: `away()` steps the rules once more and saves what they then hold. So what is kept after a fault is not the last checkpoint before it but the state the fault left, if that step does not throw again. UNKNOWN: whether a real fault inside a step leaves a state half moved; the probe's throw (2) fell inside the frame, where in it is not known.
+- MEASURED: at the next launch the store holds that ride, and it is NOT OFFERED: the Title is `returning_main` with the controls `settings` and `menu.title.main_menu`; Main holds `back, settings, level_select, menu.main.upgrades, menu.main.store, menu.main.stable, menu.main.codex`; no Resume on either. STATED in src/app/core.ts l.471 (G's own NOT DONE): "Resume is on no road yet", the account handed to the screens says no ride saved. That is true of every ride closed in the middle today, not of a fault alone.
+- NOT RUN: a new ride begun at that launch over the kept one; the capture's page (`?mode=capture`), where the loop is driven and a throw goes to the caller of `advance`.
+- THE PLAN HAS NO LINE on a fault of the code in the loop during a ride. MEASURED by search (crash, error, uncaught, throws, fault, freez) over game-plan/GAME-PLAN-exact-rules.md, GAME-PLAN-systems.md, SCREENS-menus.md, SCREENS-run.md, STORES.md, GAME-PLAN-text.md, LEAD-RULINGS.md, SPINE.md, rulings/ and kit/07-QUALITY-BAR.md. The nearest lines: I6 l.195 (a lost graphics context), H2 l.121 ("An interrupted write keeps the last valid commit"), H5 l.127 (a failure before a commit), J12 l.218 (storage that throws), STORES.md l.557 to 559 (Google's crash lines for widening).
+
+## 8:17 AM MT, Dec 4: O1110, whether a tool opens a one-writer store whose plain name holds the record that is no account
+
+No code moved. The question (the map's row O1110, from the 6:51 AM section's "What stays open"): a page with one writer on a store whose plain name holds the record that is no account reads "invalid"; does a tool open such a store?
+
+- MEASURED by search over src/, tools/ and tests/ on 1d904b13: the game's page makes its save in one place, src/app/main.ts l.39, and has one writer only where the browser gives no locks or no channel (`pageTabs`, src/app/save/claim.ts l.303). It is asked of the browser at each launch; no flag of the build or of a tool sets it.
+- MEASURED by search: no file of tools/ or tests/ outside tests/app/save takes `navigator.locks` or `BroadcastChannel` away from a page (0 hits), and none keeps a browser profile from one run to the next (`launchPersistentContext`, `storageState`, `userDataDir`: 0 hits). The files that drive a browser: tools/lib/game-page.mjs, tools/browser.mjs, tests/world/floors/dev/floor-still.mjs, tests/app/hidden-page-check.mjs and the two checks of tests/app/save.
+- So: NO TOOL opens such a store. STATED, not run: each tool's page begins on an empty store, so its plain name holds nothing.
+- What could still meet it, UNKNOWN: one browser profile that gave the locks and the channel at one launch and gives none at a later one (a browser made older, or a setting that takes one of the two away). The other way round (none first, both later) is 021 rule 7's own case and is tested ("brought once"). What such a page then shows: "the local data cannot be read", nothing written over it, the player's to reset (H9). Not built on; it is the lead's to say whether it is owed anything.
+
+## 8:05 AM MT, Dec 4: RETRY SAVE AFTER A BLOCKED STORE (H7 l.131), red first; and A FAULT OF MINE IN c61c2a02, mended here
+
+Hand-in: agent/signs-b e135e29e7f173e6969758461baa1ae22a2613703 (the measured tree; this report is the commit after it, no file of src/ or tests/ in it). It takes c61c2a02's place. The red rev: b2e3589ec975492f228301e216825974951d0fbf. The mend: 4e38326e5a38ec2d14ad4307e1b466e63ad06538; its merge with main 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c is b0fdd4d0 (no conflict; no file of mine in main's); e135e29e is the commit after it that marks the three PICKs at their lines (comment lines only: `git diff b0fdd4d0 e135e29e` holds no line of code).
+
+### The fault in c61c2a02 (and in 74ff41c8, 065cc62b, 3306adaa), said plainly
+
+- WHAT. A page whose store took no write at launch (it read the profile, holds no claim, rides in memory under the banner); the store well again; no other page since. Retry save answered saved false, the page became a reader and memory was thrown away, wherever the account had been written more than once before the page read it. H7 l.131: "With no conflicting save, Retry save can commit the complete current state."
+- MEASURED. The test "H7, With no conflicting save ..." on the red rev b2e3589e (saves.ts as c61c2a02 has it): red, `expected false to be true` (tabs.test.ts l.876). The same test over saves.ts and claim.ts of 1cc3c75c (before the mend of 021): GREEN. The mend of 021 broke it.
+- WHY. Since 021 a taking copies the account under the taker's own name, as a record with the taker's own count (0 on a fresh name). Retry save kept, as the page's last write, the record it had read under the old holder's name, with that holder's count. `commitAccount` reads the page's own name before it writes and takes any other count than its last write's for a claim lost (`lose`).
+- HOW IT CAME IN. The line that set it right, `accountKept = taken.account`, was in the mend as first written (4ebb6cae). Its control, M16, stayed green: no test stood on it. I took the line out with the M15 lines instead of writing its test. The old test of this path ("a page whose store took no write at launch takes the claim before it commits again") stayed green by chance of its counts: there the profile was written once.
+- HOW WIDE. This one path: the banner up since launch, no claim held, then Retry save. STATED from the code: a launch, a Take over and every write of a page that holds the claim do not go through it. The whole run of 74ff41c8 was green because no test rode this path with a profile written more than once.
+- WHAT WAS WRONG IN MY REPORT OF 6:51 AM (below, left as written). (1) "that path reads as it did before the mend": false, see WHY. (2) "What stays open", the Retry save line: "memory is written under the page's own name over the brought copy". MEASURED on b2e3589e, it was one of two things by the counts: where the counts met, Retry save answered saved true and memory stood over the moved account (`asked 1: expected true to be false`, l.898); where they did not, memory was thrown away. Neither is H7.
+- THE TWO THINGS TAKEN OUT THEN, and what holds each now (the lead's question of 7:23 AM). M16, `accountKept = taken.account`: BACK, held by control H3 (three tests red). M15, the page made a reader where the taking brought another account than the page had read (`lose()` and a commit): NOT back, since it throws away the temporary progress H7 says to keep; in its place the comparison below, before anything is written, held by controls H1, H2, H4 and H5.
+
+### What was built (src/app/save/saves.ts, 33 lines added, 3 removed; MEASURED `git diff --numstat 3306adaa e135e29e`)
+
+In Retry save, for a page between pages that holds no claim and stands under the banner, once the store answers a write and a read and the browser's claim is this page's (`retry`, l.1178; the comparison at l.1209), before anything is written:
+
+- `movedSince()` (l.531) reads what a launch would read: the account under the name of the holder the store names, then the ride that account names under that holder's name. Each is compared, letter for letter in its body, with the record this page last knew (what it read at launch).
+- MOVED: nothing is written, the browser's claim is let go, Retry save answers saved false. The page stays as it was: the banner, memory, the export code of memory (H7: "offer export of temporary progress"). Asked again it answers the same. `open()` returns the page to the stored profile ("or return to the existing saved profile").
+- NOT MOVED: the taking (`seize`), then both brought records are the page's last writes (`runKept`, `accountKept`, l.1221 and l.1222), then memory is committed after them: the account on the brought account, the ride beside the brought ride and not over it (015 rule 4).
+
+PICKs, each at its line:
+- PICK (H7 l.131, "If shared progress changed while blocked"): changed is told by the body of the account's record and of the ride's record, not by their counts: a taking gives a record a new count and the same body (saves.ts l.528).
+- PICK (H7 l.131 with 015 rule 8): the ride compared is the one the stored account names; a record of another ride that lies beside it is no change of the profile (saves.ts l.535).
+- PICK (H7 l.131, "offer export of temporary progress or return to the existing saved profile", saves.ts l.1206): no field was added to what Retry save answers: where the store moved it answers saved false, as where the store is still shut. The banner's offers today are Retry save and Export (src/ui/binders/save_notices.ts l.45, G's). An offer by name "return to the saved profile" is not on the banner; `open()` is the door for it, and a reload of the page does the same. Whether the banner says so is G's and the lead's to judge; nothing of src/ui or src/app/core.ts was touched.
+
+### The tests (tests/app/save/tabs.test.ts, 181 added, 2 removed), each with its control
+
+MEASURED on the red rev b2e3589e (three tests, saves.ts as c61c2a02): tsc 0; `npx vitest run tests/app/save/tabs.test.ts -t "H7, "`: 3 failed, 38 skipped.
+MEASURED on 4e38326e and again on e135e29e7f173e6969758461baa1ae22a2613703, each alone: tsc 0; the quick list (tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts) 10 of 10 files, 282 passed, 0 failed (was 277: five tests more).
+
+| the test (each begins "H7, ") | on the red rev | on saves.ts of 1cc3c75c |
+|---|---|---|
+| "With no conflicting save, Retry save can commit": the profile written once, and three times, before the page | RED, saved false | green |
+| "If shared progress changed while blocked": another page changed the wallet and is gone; asked twice; then `open()` | RED, saved true over the moved account | RED, the store was written |
+| the same where the ride moved and the wallet did not | RED, the store was written | RED, saved true over the moved ride |
+| "the complete current state" holds the ride: memory rode on past a checkpoint; the ride is written beside the last successful save, in either place | added after the red rev | not run |
+| a record of another ride beside the account's ride is no conflict | added after the red rev | not run |
+
+The last two were added after the red rev, each because a control stayed green without it (H7 and H6): this time the test was written and the line kept.
+
+The controls: one change of saves.ts each, run over hiding, tabs and saves tests (140 tests), taken out again (`git status` clean of it after each); the save tests' limit cut to 10,000 ms by the control's own script for the controls only. All seven on 4e38326e's tree.
+
+| # | the change | red | a test that reds |
+|---|---|---|---|
+| H1 | the account is not compared | 1 | "If shared progress changed while blocked" |
+| H2 | the ride is not compared | 1 | "the same where the ride moved" |
+| H3 | the brought account is not the page's last write (the fault of c61c2a02) | 3 | "With no conflicting save"; "holds the ride"; "a record of another ride" |
+| H4 | the claim is kept where the store moved | 2 | both moved tests (the holder is asked after) |
+| H5 | the store is never compared | 2 | both moved tests |
+| H6 | the ride compared is any ride, not the one the account names | 1 | "a record of another ride" |
+| H7 | the brought ride is not the page's last write | 1 | "holds the ride" (the case where the last save lay in the second place) |
+
+### The whole run, ALONE (nothing beside it on this machine)
+
+MEASURED on e135e29e7f173e6969758461baa1ae22a2613703 (the union with main 5a9039bf), `nice -n 15 timeout 5400 npm test`, 7:37:53 to 8:04:34 AM MT: exit 0; 881 of 881 files passed; 13,234 tests passed, 0 failed, 6 expected fail, 52 skipped, 12 todo (13,304); 1,593.76 s. Nothing ran beside it.
+
+THROWN AWAY: a whole run on b0fdd4d0 begun 7:35:55 AM MT and stopped by me at 7:37:19 AM MT, before it gave a count, to mark the PICKs first; no result is taken from it.
+
+The real browser (tests/app/save/page-check.mjs): NOT RUN on this rev at the hand-in. MEASURED by grep: the check never asks Retry save (0 uses of `retry` in it), and this rev changes Retry save alone (and what `seize` hands back to it).
+
+RUN AFTER THE HAND-IN, MEASURED on d769ecfe (e135e29e's tree and this report), `node tests/app/save/page-check.mjs`, alone, 8:05:35 to 8:12:20 AM MT: exit 0, ALL PASS: 35 judged lines, 35 PASS, 0 FAIL, 2 lines of measure not judged; 9a 0 LATE of 500 takings; 9b 0 LATE of 52; a Take over from a tab that never replies waited 4.02 s. As on 74ff41c8 (the section below).
+
+A COUNT OF MINE SET RIGHT: the section below says "36 of 36 PASS" for both runs of 6:07 and 6:40 AM. The check has 35 judged lines; 36 is the count of lines that hold the word PASS, the closing "ALL PASS" among them. MEASURED on this run's log (35 and 36); the check's file is the same as on 74ff41c8 (`git diff 74ff41c8 HEAD -- tests/app/save/page-check.mjs` is empty). The logs of those two runs are no longer on this machine, so that they counted so is STATED, not measured again.
+
+A time of mine set right: my hand-in mail to the lead is headed 8:06 AM MT; I typed that and did not read it. The machine's clock read 8:05 AM MT when this section was written and 8:05:35 AM MT when the page check began, after the mail.
+
+### What stays open
+
+- "and its run receipts" (H7 l.131): a ride settled in memory under the banner, then Retry save. NOT TESTED on this path between pages; with one writer saves.test.ts rides it. STATED from the code: the receipts are in the account's record and go with it.
+- A page that HOLDS the claim and is blocked in the middle of its session, whose claim another page took meanwhile: its next write finds the claim lost, it becomes a reader and memory is not kept for an export (`lose`). H6 says a tab that lost its claim cannot write; whether H7's export is owed to it is not ruled. Not built, not asked.
+- A store that could not be READ at launch (`unreachable`): unchanged; where it now holds a profile Retry save writes nothing (saves.test.ts).
+- A page whose stored account cannot be read (invalid, newer) writes no account in any case; there the ride compared is the one the unreadable record names, where a launch asks for any. STATED from the code; it can only make Retry save answer false and write nothing.
+- NOT STOPPED (021 rule 9) and O1110 stand as in the section below.
+
+## 6:51 AM MT, Dec 4: THE MEND OF ADDENDUM 021 (the account at a taking), red first
+
+Hand-in: agent/signs-b 74ff41c8a7c37ead9fcbc05069e511b47d7b3b1b (the measured tree; this report is the commit after it, no file of src/ or tests/ in it). The red rev: f56118372ff9943bf186ee2d6b87b6798aa8ba27.
+
+### What was built (src/app/save/saves.ts, src/app/save/claim.ts)
+
+- Rule 1: the account's record stands under `account.<token>` (`accountName`), as the ride's under `run.<token>`. Every write of this page's account goes through `ownAccount()`, the guarded slot under its own token's name; a page reads the account under the name the store's `claim` key names and no other (`accountShown`). With no claim between pages (one writer) the name is the plain `account`, as it was.
+- Rule 2, the order of a taking (`seize`): the wait (`shown`), the account copied whole as one record under the taker's name, the ride, the browser asked again and the store's holder read again, the token, the removals of the names of holders before (ride names and account names of a lesser count), last the plain name's record (`move`).
+- Rule 3: a page that lets the claim go (`handOver`) or finds it lost (`lose`) says on the line `wrote <token> <count of its last account write>` (`sayWrote`). The taker waits until its own store shows that count under that name, looking again on every turn of the page (a timer of no length), on its own count of `take_over_reply_s` (`tabs.timer`, the browser's when left out). No setting was made. A launch with no holder alive waits for nothing: `WriterClaim.lives(page)` asks the browser whether the page the token names still holds its own page lock.
+- Rule 7: an account under the plain name is brought over by the first taking of this build; the plain name is then given one record that is no account (`MOVED`). Delete save clears it with the rest.
+- Rule 9, NOT STOPPED: the token's own write by a page that fell silent in the middle of its taking. No cure was built for it. An option, not built and not asked for: the newer page writes its token again when it learns its copy was behind.
+
+PICKs (each written at its line; none is a number of the game):
+- PICK (021 rule 3, "How the old tab tells its number is the Builder's"): the line, since the store is what lags (saves.ts l.71).
+- PICK (021 rule 3, "The taker waits only where a number was said or a page can still say one"): a page can still say one while the browser says the page the token names is alive, `lives` (saves.ts l.73; claim.ts l.269). A taker that heard no number asks once (`tell <token>`), and a page that said its number says it again: a count said while no page listened is not lost.
+- PICK (021 rules 1 and 7 together): a page that reads only, beside a holder whose own name holds no account while the store holds none under any token name, shows the plain name's: that holder is an older build's page and the plain name is where it writes (saves.ts l.86).
+- PICK (021 rule 7 with rule 2): where an older build's page held the claim in between (its name holds a ride and no account), the account of the last holder that kept one is brought: the highest count below the taker's; of two names with one count, the one written more often, since a taking cut short leaves the copy alone (`accountBefore`, saves.ts l.506).
+- PICK (021 rule 2, "whole and as one record", with H9): where no place of the old holder's account reads whole, the texts are brought as they are, the launch says the local data cannot be read and writes nothing over it; a reset by the player takes its place.
+
+### What it costs (MEASURED, `git diff --numstat 1cc3c75c 74ff41c8a7c37ead9fcbc05069e511b47d7b3b1b`)
+
+| file | lines added | lines removed |
+|---|---|---|
+| src/app/save/saves.ts | 284 | 34 |
+| src/app/save/claim.ts | 17 | 1 |
+| tests/app/save/hiding.test.ts | 597 | 68 |
+| tests/app/save/tabs.test.ts | 45 | 24 |
+| tests/app/save/web.ts | 45 | 3 |
+| tests/app/save/page-check.mjs | 108 | 63 |
+
+Code: 301 added, 35 removed (115 of the 284 added lines of saves.ts are comment lines). Tests and the browser check: 795 added, 158 removed. The mend is 065cc62b; 74ff41c8 is its merge with main 94be93b7 (no conflict; no file of mine in main's 34).
+
+- A Take over from a holder that never replies and is still alive lasts `take_over_reply_s` twice at worst: once for the claim, once for its count. MEASURED in the real browser: 4.01 s at `take_over_reply_s` 2 s. From a holder that answers, or with no holder alive, nothing is added but the turns until the store shows the count.
+- A tab that lost the claim says its count when it learns of it: yes (test "rule 3, a tab that lost the claim says its count when it learns of it").
+
+### The tests of rule 8, (a) to (e), each with its red control (tests/app/save/hiding.test.ts, on the store of 015 rule 9)
+
+MEASURED on the red rev f5611837 (the tests, claim.ts, and saves.ts as before the mend but for the timer in its options): tsc 0; the quick list 2 of 10 files failed, 16 failed, 258 passed of 274.
+MEASURED on 74ff41c8a7c37ead9fcbc05069e511b47d7b3b1b: tsc 0; the quick list (tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts) 10 of 10 files, 277 passed, 0 failed.
+
+The controls: one change of saves.ts each, run over hiding, tabs and saves tests, then taken out again (`git status` clean of it after each). M1 to M14 and M19 ran on 4ebb6cae's tree, M17, M18 and M20 on 065cc62b's; between the two lie the three tests and the lines taken out of Retry save, named below. The controls ran with the save tests' limit cut to 10,000 ms by the control's own script and stopped at the third red, so that a test that hangs reads red quickly: the counts below are "at least", the names are exact. MEASURED:
+
+| # | the change | red (at least) | a test that reds |
+|---|---|---|---|
+| M1 | rule 1: the page's own account written under the plain name | 4 | 015 (a), (b), (c), (d) |
+| M2 | rule 3: no wait at all | 2 | 021 (a) twin of 015 (a)(b)(c); 012 rule 6 |
+| M3 | rule 3: the count never ends the wait | 2 | 015 (a); 012 rule 6 |
+| M4 | rule 3: the old tab says no count | 3 | "a tab that lost the claim says its count"; "an old tab that answers in its time" |
+| M5 | rule 2: the account copied after the token | 2 | 015 (e) cut after each write; "never a removal" |
+| M6 | rule 7: brought from the plain name first | 1 | (e) never from the plain name |
+| M7 | rule 7: the plain name left as it was | 2 | (e) brought once; (e) never from the plain name |
+| M8 | rule 7: no account of an earlier holder looked for | 1 | (e) an older build held the claim in between |
+| M9 | a reader never reads the plain name beside another holder | 1 | (e) a page that reads only, beside an older build's holder |
+| M10 | rule 3: the taker does not ask for a count said before | 1 | "a count said when no page listened is said again" |
+| M11 | rule 3: every holder counts as alive | 1 | "a launch with no holder alive waits for nothing" (run alone by name) |
+| M12 | rule 1: account names of holders before not removed | 2 | 015 (e); SAVES 10, the red control |
+| M13 | rule 3: a page that finds its claim lost says no count | 2 | "a tab that lost the claim says its count" |
+| M14 | rule 2: texts that do not read whole are not brought | 1 | rule 2, an account that cannot be read |
+| M17 | rule 7: no record at the plain name at the first account write | 1 | "a store that never held an account" |
+| M18 | Delete save leaves the plain name's record | 1 | "Delete save by the holder" |
+| M19 | rule 3: the count said is not waited for | 2 | (b) three tabs; (d) the count shown and never shown |
+| M20 | of two names with one count, the first found | 1 | (e) the same, with a taking cut short beside it |
+
+M15 and M16 stayed GREEN on the first pass: two things I had added to Retry save after a blocked store (the brought account taken as the page's last write, and the page made a reader where the store moved while it was blocked). No test stood on either, and the second throws away the temporary progress H7 says to keep. Both were TAKEN OUT: that path reads as it did before the mend. M17, M18 and M20 were green on the first pass too; each got its test (three tests, 274 to 277) and is red now.
+
+- (a) the twins of 015 (a), (b), (c), (d), (g) with the wallet in them: three tests.
+- (b) three tabs.
+- (c) NOT STOPPED, the measure: a page that falls silent between the browser's answer and its token's one write wakes and writes its token over the newer holder's. A launch then shows the silent page's copy of the wallet with that copy's ride, one holder's and whole; every change of the newer page since (0, 1 or 2 run) is lost whole. The newer page's next write is refused once its copy is up to date.
+- (d) the count shown before the taker's count is up, and never shown; and the count running out on a settlement: receipt, wallet and tallies lost together, the ride offered again from its checkpoint, paid once.
+- (e) the old name: brought once; never from the plain name where a token name holds one; an older build held the claim in between; the same with a cut taking beside it; a reader beside an older build's holder.
+- Rule 4 of 015, (e) there, proved again with the account's copy in the order.
+
+### Tests restated, none loosened (each still stands on the same clause; the words that changed are the mend's)
+
+- tabs.test.ts "addendum 012, rule 6": the taking from a holder that never replies asks the page's timer for two counts of `take_over_reply_s`, and no token is written before the second is up (was one).
+- tabs.test.ts "SAVES 10, the red control": the unguarded old tab's wallet write lands on its own name; the new writer's lines all stand (was: lands on the one name and is seen).
+- tabs.test.ts, three takings from a frozen holder: both counts run out (`unanswered`).
+- hiding.test.ts, 015 "NOT STOPPED, rule 10" became "rule 10 as addendum 021 mends it": after 0, 1 or 2 writes of the newer page the newer wallet stands.
+- page-check.mjs section 4: a launch is a taking, so of each name the body of its newest record is compared letter for letter (was every text of every place: the taking brings the account as one record under the taker's name with the taker's own count).
+- page-check.mjs sections 6 to 8: the silence is three times `take_over_reply_s` (was twice), since the taking lasts twice.
+- page-check.mjs section 9b: written anew, as its own comment said it would be when the account's one name was cured.
+
+### The real browser, run again on the mend (tests/app/save/page-check.mjs, `node tests/app/save/page-check.mjs`, alone)
+
+Chromium 159.0.8154.6, headless, one machine. A taking is LATE when a third page opened after it is offered a wallet other than the one the taker holds. Both counts are judged lines now (red on one late taking).
+
+| run | on | 9a, a live old tab | 9b, a silent old tab | lines |
+|---|---|---|---|---|
+| 6:07:50 to 6:14:39 AM MT, alone | 065cc62b's tree | 0 LATE of 500 | 0 LATE of 52 | 36 of 36 PASS |
+| 6:40:11 to 6:51:14 AM MT, alone | 74ff41c8 | 0 LATE of 1,500 | 0 LATE of 52 | 36 of 36 PASS |
+
+Before the mend (this file, the section of 2:45 AM): 9a 6 LATE of 4,500 over five runs; 9b 16 LATE of 26 in every run (16 of 16 once the old tab's question was sent).
+
+- 9a, said plainly: 0 of 2,000 against 6 of 4,500 is a count, not a proof; a rate of 6 in 4,500 gives 0 in 2,000 about 7 times in 100 by chance (my arithmetic, not a measurement). Whether the wait did work in any of these takings is NOT counted by the check: the taker's store is read after the wait, so "the store read behind" is 0 by the mend's own doing. UNKNOWN from the browser; the proof that the wait brings the write is test (d), where the lag is made by hand.
+- 9b is run with two silences now (26 takings each). Silent THROUGH the whole taking (5 s): where the old tab's question was already sent (16 takings), its change is written under its own name when it wakes, answered true to its page, and is LOST whole (rule 4): the taker's wallet stands, a launch is offered it, the taker's next change is written. Where the question was not yet sent (10), the guard refuses it. Silent WITHIN the taker's count (3 s): the old tab wakes while the taker waits; where its change was written (16) the taker holds it; where it was refused (10) the taker holds the wallet before it.
+- A Take over from a tab that never replies waited 4.01 s in both runs (`take_over_reply_s` 2 s, twice).
+
+### Rule 7, the one line: how a page of an older build in another tab cannot cost the wallet
+
+The plain name is given a whole record that is no account: an older build reads it as local data it may not read and writes nothing over it (H9); it names no ride, so that page's own taking brings the ride over instead of dropping it; this build never brings from the plain name where a token name of a holder before holds an account; and where an older page held the claim in between, the account of the last holder that kept one is brought.
+
+STATED, not run: the older build's code was read (1cc3c75c's saves.ts), not run as a page; the tests make its writes by hand, as that code makes them.
+
+### What stays open
+
+- NOT STOPPED (rule 9): the token's own write, measure above with test (c).
+- A page with one writer (no claim between pages) on a store whose plain name holds the record that is no account reads "invalid". A build is one or the other (015 rule 11), so no shipped page meets it. UNKNOWN whether a tool does.
+- Retry save after a blocked store, with the claim free and the store's account moved since the page read it: memory is written under the page's own name over the brought copy, as the path did before the mend in its own way. H7 l.131 ("do not overwrite it automatically") is not held there. Not in 021's order; it waits for a word.
+- tests/app/trouble.test.ts l.143 and tests/app/no-dead-control.test.ts l.63 (G's) hand in `tabs` with no timer: the browser's timer is used. Both green in the whole run (MEASURED).
+- O511 (other browsers) NOT COVERED, as before; the hidden-page check NOT RUN on this rev.
+
+### The whole run
+
+MEASURED 6:15:38 to 6:40:03 AM MT on 74ff41c8a7c37ead9fcbc05069e511b47d7b3b1b (agent/signs-b with main 94be93b7), `nice -n 15 npm test`, ALONE (nothing beside it on my machine but reads of its own log and one `git ls-remote`): exit 0; 865 of 865 files passed; 12,886 passed, 0 failed, 6 expected fail, 52 skipped, 9 todo (12,953); 1,457.44 s. tsc 0 on the same sha before it. This union does not hold the cards' branch (Crossfire rides in J2's rev), so its file count is below the trial's.
+
+tests/world/kit/ui_kit.icon.test.ts (the lead's point 9): green in this run, 4,271 ms.
+
+## 5:40 AM MT, Dec 4: CROSSFIRE (Bombardier, land 6), handed in inside the boss roles agent's hook rev
+
+agent/signs-b-cards 7c2b3e5aa79cde4588800d21211c200ebe6f39d2 (revs f17a090e, 7fca3d7c, 129d264c, 95345908, a76928a7, 4d05f5f7). The lead recorded at 5:42 AM that it is not listed alone: it rides inside J2's hook rev, which is the hand-in. J2's mail of 6:05 AM: agent/boss-2 a8811c1b holds 7c2b3e5a whole.
+
+- What it is: the Hammer Warden is a second body on the Cannon's left, touching; it stops at `rider_body_radius_L` from the rider; the barrel is no Crossfire; it stands open through the loop's opening. The part's word is `HAMMER`. PICKs are written at their lines in src/sim/boss/bombardier-la6.ts with the plan line each stands on.
+- Follow Her Through reads its four numbers of DV31 as every other number (95345908, red first 129d264c). The LA7 cleanup rides with it (the lead, 5:42 AM: taken).
+- MEASURED 5:16:06 to 5:40:09 AM MT, whole run ALONE on the never-pushed union d8d39fee (7c2b3e5a with main ad9e467e and J2's 1e5c257a): exit 1; 871 of 873 files; 13,017 passed, 6 failed, 6 expected fail, 52 skipped, 9 todo; 1,434.74 s. The 6 failed were J2's own (roles' table 3, roles wired 3), waiting for the hook; no other.
+- The finding I gave J2 (the stun's cut cleared rings whose tell was over): J2 mended it red first (a5b7cd4b, c08ad385; J2's mail, 6:05 AM, STATED by J2). J2's whole run on e62db7a7: 873 of 873 files, 13,023 passed, 0 failed (STATED by J2).
+- For whoever touches it next: J's tests/sim/boss/shared-part.test.ts (d) now holds that land 6's Bombardier lays exactly one part named HAMMER, sharing, from its first tick to the death (J2's mail). A rename of `HAMMER` reds it.
+
+## 4:40 AM MT, Dec 4: the hand-in for t39 on the landed main 20f1bbd5
+
+| branch | full sha | what it holds over main 20f1bbd5 |
+|---|---|---|
+| agent/signs-b | b7b0e05d00a900eee13601566ffaa7934a3e6eda | 80d35540 (O669: section 9 of tests/app/save/page-check.mjs), aea56260 (the save tests' LONG 240,000), 239732c3 (two tests of `account.first_ride`), 35f12e3c (a named 60,000 ms in account, export-code and context tests), this file. No file of src/. |
+| agent/signs-b-cards | 7434c780d6e5ae5923de8418335551a5a493e131 | 175ed94c (the flip's four lines: warlord-la8.ts `hurts`, three test files), ca2d7557 (warlord-la7-ride LONG 240,000), be763d23 (a named 60,000 ms in the fifteen fixture files; O1004). |
+
+Both are merges of origin/main 20f1bbd5 (no conflict, the trailer on each merge). Mailed to the lead at 4:40 AM MT; J2 holds 7434c780 in agent/boss-2 for the two roles' files.
+
+- MEASURED on b7b0e05d: tsc 0; tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts: 10 of 10 files, 259 passed, 11.74 s.
+- MEASURED on 7434c780: tsc 0; tests/sim/boss, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/sound: 182 of 182 files, 3,168 passed, 10 skipped, 7 todo, 203.00 s.
+- MEASURED, the whole run on a scratch never pushed (dk-trial, scratch/union-main 336848b62dfde9c48bf76fa7b869c4bf4c676d6c = main 20f1bbd5 + b7b0e05d + 7434c780): `nice -n 15 npm test`, 4:14:59 to 4:39:24 AM MT, exit 0; 865 of 865 files; 12,873 passed, 6 expected fail, 52 skipped, 9 todo (12,940); 1,456.48 s. No time-limit red (tests/world/kit/ui_kit.icon.test.ts, the lead's point 9, green). ALONE: beside it I read text only (rg, sed, git show of three files).
+- The lead's count on the trial is 12,867 passed and 51 skipped. Seven tests are mine (five holed cases of warlord-la8.test.ts, two of first_ride in saves.test.ts). MEASURED from the run's own lines: the 52 skips stand in 15 files (run-away 9, run-wide 4, run-wide-block 4, run-wall 4, blight_curse.real 1, run-every-tick 4, run-purchases 4, ui/carry 2, bodies/top 4, ringspot 1, warlord-ride 8, crest-stays 1, ringshown 1, bodies/keys 4, tools/review 1), none of them mine. INFERRED, not measured: one test that passes on the lead's whole tree skips in my sparse clone (several of these say "skipped where ... is not on hand"). This is also what I can say of the old open line "52 against J2's 51".
+- Main moved since the landing to cdde0066 by three files of work/manager (BUILD-43, 44, 45): read by a search for my names and my files, no line of mine; not merged in.
+- DV31 is on main (src/data/settings.json holds `courtier.arch_mouth_L`, `arch_pass_s`, `arch_exit_behind_L`, `arch_wilt_s`): Follow Her Through reads its four numbers by their own names, and `named(PASS, ...)` of marksman-la7.test.ts runs as a test (the quick list's todo went 8 to 7 with no edit of mine). PICK (the lead's word of 9:02 PM MT, 3c, "namedOrNull until then"; marksman-la7.ts l.239 to l.243, marksman-la7.test.ts l.57 to l.62): the test's STAND_INS and the file's `namedOrNull` guard are dead on this data and are taken out with my next code rev, not in a rev of their own; until then they change nothing that runs.
+- NEXT: Crossfire (card 6), red first, on J2's door agent/boss-2 49c00c4e (`twin`, `blasted` with `Caught`; its mail of 4:35 AM MT) and J's `ai.shared` (landed with t38).
+
+## 3:27 AM MT, Dec 4: a named limit in every test file of mine (the lead's word of 3:17 AM MT); the whole run on the scratch union with trial/t38, green
+
+For t39, handed in at t38's landing mail (the lead's wait rule of 1:53 AM MT), not before.
+
+| branch | sha | what |
+|---|---|---|
+| agent/signs-b-cards | be763d236207ec5f27f5f8f19b8cb4fcf5b5eae2 | `const FILE_MS = 60_000; vi.setConfig({ testTimeout: FILE_MS });` with its ground in a comment, in the fifteen fixture files of my cards in tests/sim/boss (skylord, warlord, runner, marksman, bombardier, la6 to la8, and warlord-la8-fields). warlord-la7-ride.test.ts keeps its 240,000 of ca2d7557. On ca2d7557 on 175ed94c (the flip's four lines, the code of this rev). |
+| agent/signs-b | 35f12e3c75e643ca4ee72f6861cf6fd0512b9b6a | the same line in the three files of the stores that stood on vitest's own: tests/app/save/account.test.ts, export-code.test.ts, tests/core/context.test.ts. hiding, saves and tabs hold a limit since aea56260. |
+
+- MY PICK OF 2:58 AM MT IS NOT TAKEN (row O1004; the section below says the fixture tests keep vitest's limit: that line is void). The lead's word, 3:17 AM MT: no test file stands on vitest's own 5,000 ms, whatever it rides; the ground is over-ride.test.ts at 14,221 ms in t37's focused set against 2,728 ms for its whole file in t36. I took it for the stores' three files as well: the rule is of every test file, and they are mine. No expect moved; no file of src/ touched by either rev.
+- Not handed alone: the six files of the Marksman and the Bombardier in be763d23 go to J2 with the sha, for its hook rev (the lead's word of 8:39 PM MT).
+- MEASURED, that the line does what it says (a throwaway pair of files, not committed): a test that waits 6,500 ms passes under the line (6,509 ms) and falls without it ("Test timed out in 5000ms").
+- MEASURED on be763d23 (cards-only, on main f7132890's tree with d8d38ab8): tsc 0; tests/sim/boss, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/sound: 176 of 176 files, 3,129 passed, 10 skipped, 8 todo, 185.00 s. The same counts as on 175ed94c.
+- MEASURED on 35f12e3c: tsc 0; tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts: 10 of 10 files, 259 passed, 10.06 s.
+
+### The whole run on the scratch union (never pushed, never handed in)
+
+- THE TREE: local scratch/union-t38 4e275650c19d89c40cd41de91dbf4e6d4405de97 = origin/trial/t38 aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d + agent/signs-b fc431dec54c37f5fdbd67bffc830bf4383d06923 + agent/signs-b-cards ca2d7557d63523eb3e154ee2a51892408eb33f99. It does NOT hold be763d23 nor 35f12e3c (eighteen test files with the limit's line, made after the run began); those two are measured by their quick lists above.
+- MEASURED: `nice -n 15 npm test`, 2:58:41 AM to 3:22:01 AM MT: exit 0; 865 of 865 files passed; 12,873 tests passed, 6 expected fail, 52 skipped, 9 todo (12,940); 1,390.77 s. No time-limit red.
+- ALONE, with this said: no vitest, tsc, build or browser of mine ran beside it. What I did do beside it, in my two other trees: file listings and greps, and one script of text edits (the limit's line into the eighteen files), each well under a second. The quick lists and tsc above ran after it ended.
+- Main moved to 1a9f40bc meanwhile (the manager's BUILD-41C, one file of work/): read whole; nothing in it is a build of mine (7 (a) Crossfire's pick read; 13 (e) the door's three readings stand).
+
+## 2:58 AM MT, Dec 4: the time limits of my tests that ride the real loop; G's ask answered; three more revs for t39
+
+All for t39, none handed in before t38's landing mail.
+
+| branch | sha | what |
+|---|---|---|
+| agent/signs-b | aea56260db9e8ad5d21e1aba5b960d8d039282c4 | the save's tests: `LONG` is 240,000 ms (web.ts had 30,000, saves.test.ts 120,000); saves.test.ts and tabs.test.ts set it for the whole file (`vi.setConfig`), since their tests without a limit of their own stood on vitest's 5,000; hiding.test.ts names it on each of its 19 tests. No expect moved. |
+| agent/signs-b | 239732c31468dafb2bf3c445fa48f2f758c2221c | two tests of `account.first_ride` through the save (G's ask). No file of src/. |
+| agent/signs-b-cards | ca2d7557d63523eb3e154ee2a51892408eb33f99 | warlord-la7-ride.test.ts: `LONG` 240,000 (was 120,000). On 175ed94c. |
+
+- The lead's rule 1 of 1:22 AM MT, read for my files: the tests that ride the real loop are tests/app/save/saves.test.ts, tabs.test.ts, hiding.test.ts and tests/sim/boss/warlord-la7-ride.test.ts. My cards' other tests ride a fixture (the roles' `roleFixture`), read no pack and decode no picture; they keep vitest's own limit (the slowest file of them, warlord-la8.test.ts, 121 tests in 3.1 s in the quick list). PICK, mine: rule 1 names two kinds of test and these are neither; to undo, one `vi.setConfig` line a file.
+- NOT MINE, seen: tests/app/save-wiring.test.ts rides the save and names no limit (the app's file).
+- MEASURED on 239732c3: tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts: 10 of 10 files, 259 passed; tsc 0. One mutant by hand, taken back (the check of `first_ride` off in account.ts): the second new test red. MEASURED on ca2d7557: the file alone 8 passed; tsc 0.
+- G'S ASK (2:31 AM MT), ANSWERED at 2:58 AM MT: the field is on main since the account was built (`first_ride: string[]`, exact-rules I2 l.143): read `saves.account().first_ride`, write through `changeAccount` with an `includes` before the push (a name twice, or no name, throws). The save checks the names for form only; a check against the data's text is not built and not asked.
+- Section 8's one failure of page-check: one more run (`--takings=1`) passed; it was made beside a short vitest run of mine, so it is not counted. I stopped hunting it: the lead's word of 2:56 AM MT is to keep what it prints when it falls again.
+
+## 2:53 AM MT, Dec 4: O669's measure in the real browser (agent/signs-b 80d35540); the flip's four lines (agent/signs-b-cards 175ed94c)
+
+THE LIMIT, before any count: this is Chromium 159.0.8154.6, headless, on one machine of two cores, on the check's own page (tests/app/save/page/entry.ts), not the game's. Two kinds of old tab are BOUNDED here: one that runs its tasks and writes its wallet back to back (9a), and one whose thread is held busy for 1.5 x take_over_reply_s with a wallet change under way (9b). A tab the browser itself truly freezes (discarded, put to sleep by the system) is NOT made here and NOT counted; no other browser is run (O511 stands). The old tab's loop is the worst case of a writer, a change of the account every fraction of a millisecond; how often the game itself writes the account is NOT MEASURED here.
+
+Both are for t39. Neither is handed in before t38's landing mail (the lead's wait rule of 1:53 AM MT).
+
+### A. O669: section 9 of tests/app/save/page-check.mjs (80d3554030f35c231288e79c09c2b7f0df3ba0f4)
+
+The lead's word of 1:26 AM MT. A command outside npm test: `node tests/app/save/page-check.mjs [--takings=<n>]`, N = 500 by default. Two tabs change places: the old tab changes its wallet in a loop, each change under the guard (src/app/save/saves.ts, `owns`); the other takes the claim. After each taking a third page is opened; the taking is LATE when that launch is offered a wallet other than the one the taker holds.
+
+- 9a, a live old tab. The taker asks 0 to 20 ms after the old tab's loop began, the offsets one after another (500 takings: each offset 23 or 24 times). One line "MEASURE (not judged)" with the count and one judged line of its own ground (every taking made, every taker writes, every launch is offered the taker's ride).
+- 9b, a silent old tab. It begins a wallet change, runs 0 to 12 turns of its own microtask queue, then holds its thread for 3 s; the taker takes the claim meanwhile (2 takings a turn, 26 in all). Two judged lines.
+
+MEASURED, each run alone on the machine (the ends read from the clock; logs in /tmp, not kept in the repo):
+
+| run ended | takings of 9a | late, 9a | 9b late, question sent (5 turns or more) | 9b late, before it |
+|---|---|---|---|---|
+| 2:12 AM MT | 500 | 2 | 16 of 16 | 0 of 10 |
+| 2:17 AM MT | 500 | 0 | 16 of 16 | 0 of 10 |
+| 2:29 AM MT | 1,500 | 2 | 16 of 16 | 0 of 10 |
+| 2:41 AM MT | 1,500 | 1 | 16 of 16 | 0 of 10 |
+| 2:45 AM MT, the committed file as it stands | 500 | 1 | 16 of 16 | 0 of 10 |
+
+9a over the five runs: 6 late of 4,500 takings. The first three runs were made on earlier forms of the section (the count and the loop the same; the lines of detail were added between them).
+
+- WHAT A LAUNCH WAS THEN OFFERED, both halves, every late taking: the OLD tab's wallet, and the taker's ride (the ride stands under its writer's name, addendum 015 rule 2). In the 4 late takings of 9a where it was recorded, and in all 16 of 9b: the taker's next change of the account is answered false and the taker reads only ("elsewhere"), though the claim is its own; a launch after that is still offered the old tab's wallet.
+- 9a, WHAT A LATE TAKING IS (MEASURED on the 4 recorded): the old tab's last change was answered true 1.2 to 4.7 ms AFTER the taker asked and 3.5 to 6.9 ms BEFORE the taker's Take over answered: the old tab held the claim when it wrote, so the guard is not at fault. The taker holds a wallet 1 to 5 changes older. In the 2 takings where it was read (runs of 2:41 and 2:45 AM), the taker's own process read the store, in the task its taking answered in, other than it read it after the old tab's loop; in the last run this happened in 1 taking of 500 and that one was the late one. INFERRED, not proven further: the browser keeps a copy of the store for each page's process, and another tab's write reaches it some milliseconds after the claim was given. Nothing the old tab wrote is lost; the taker shows a wallet that is behind and turns read-only at its next account change.
+- 9b, THE GUARD HOLDS before its question is sent (fewer than 5 turns after the change began): the old tab's change is answered false when it runs again, the launch is offered the taker's wallet, the taker's next change is written. 10 of 10 in every run.
+- 9b, NOT STOPPED once the question is sent and the answer waits for the tab (5 turns or more): the answer names it the holder, it runs again after the taking, and its change is written. 16 of 16 in every run. The line is green while the loss stands, so that the day a mend lands it turns red and is rewritten.
+- THE WIDTH OF THAT WINDOW: the browser's answer to `locks.query` took 0.00 to 0.40 ms (middle 0.00 to 0.10 ms) over 50 askings in each run. How often a real tab is frozen for more than take_over_reply_s inside that window while another tab takes over is NOT measurable on this machine: UNKNOWN.
+- RED CONTROL, by hand, run ended 2:20 AM MT, taken back and never committed: without the guard's line (`if (!atOnce && !(await tabs.claim.holds())) throw new ClaimLost();`) and `--takings=42`: 3 FAILED, "the guard at the write" (section 7), "9b, the guard" and "9b, NOT STOPPED" (26 of 26 late; the split by turns is gone).
+- A CORRECTION OF MINE: the report of SAVES 10 called this hole "STATED, not forced". It is FORCED in the real browser now (9b).
+- NOT HIDDEN: in the run that ended 2:29 AM MT the last line of section 8 ("the page that takes the claim next brings that ride under its own name ...") FAILED, once in seven runs of the unbroken code. The line did not print what the taker showed, so the cause is UNKNOWN; it prints it now (status, the ride's kind and why, both hashes). It may be the same lag as 9a's; that is a guess.
+- MEASURED on 80d35540 besides: tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts: 10 of 10 files, 257 passed. tsc was not run on it (the rev is one .mjs file; tsconfig has checkJs false). No whole run (a command outside npm test; no file of npm test's is touched).
+
+THE SMALLEST MEND, NOT BUILT (my opinion; it moves rules of addenda 012 and 015, so it needs the manager's word):
+- For 9b: a refusal in the WRITER cannot hold, whatever number the record carries: the silent tab's own copy of the store still names it the holder in that task (MEASURED, section 7: "in that task it still read its own token"). What holds is the READER's side: the account's record stands under its writer's own name, as the ride's does (addendum 015, rule 2), and is copied at a taking; a late write then lands on a name nobody reads.
+- For 9a: that copy is read from a store that may be some ms behind. The old tab, when it lets go, says over the line the number of its last account write, and the taker waits until its own store shows it, bounded by take_over_reply_s.
+
+### B. The flip of Hazard.shape to HazardShape: my four lines (175ed94c64c5286f6076ed9386b21d24d2cfe88d, on d8d38ab8)
+
+J2's mail of 2:08 AM MT (the contract's order of 1:55 AM MT; O988). Handed to J2 for the t39 hook.
+
+- src/sim/boss/warlord-la8.ts, `inLiveMark`: "does this place hurt" tests the hole (`hurts`: `isHoled`, `touchesHoled`; a place is a point). RED FIRST: five cases of a live mark with a hole in tests/sim/boss/warlord-la8.test.ts; before the mend 3 failed and 2 passed (a holed shape held nothing at all, so the two cases that expect nothing passed by accident), after it 5 pass. Their limit is `HOLED_MS`, 60,000.
+- tests/sim/boss/bombardier-la8.test.ts: the two `touched` helpers ask the rider's reader a place; they go through `riderTouched(shape: HazardShape, ...)`, which tests the hole.
+- tests/sim/boss/skylord-la6.test.ts: `capsules` takes `HazardShape[]` and reads what the shape is, whole (`wholeOf`).
+- No expect moved. MEASURED on 175ed94c: tsc 0 (before the flip); the three files 192 passed; quick list 176 of 176 files, 3,129 passed, 10 skipped, 8 todo, 183.77 s.
+- THE PROBE (J2's: `shape: HazardShape` in interface Hazard and interface LaidShape, `npx tsc --noEmit -p .`, then `git checkout src/sim/contract`; never committed): on 175ed94c alone, 618 errors, of them 4 in files of mine (marksman-la6.test.ts 1, skylord-la8.test.ts 3), all four calls of J2's helpers `awayFrom` and `inside`. On a scratch union with agent/boss-2 e880000c (never pushed, deleted after): 528 errors, 413 lines of sim/boss in 40 files, 0 in a file of mine. Still on that union, not mine: src/sim/boss/runner-la2.ts l.129, 1 line (said to J2).
+
+### C. Owed, not built
+
+- G's ask of 2:31 AM MT (screens/app): a field of the account for the lessons shown once (SCREENS-run.md l.889, l.907), read at the page's start and written when one more is told. "After t39 is fine." Not begun; G's stand-in holds the keys in memory.
+- Card 6 (Crossfire), `raised`, DV31's four names: as in the section below; they wait on t38's landing.
+
+## 2:00 AM MT, Dec 4: the cards after the door rulings: the reading of the hoof-mark, B5, THE HOT SLAB as a target, B9's leading edge; two whole runs on the scratch union with trial/t37
+
+One branch, `origin/agent/signs-b-cards`, HANDED IN FOR T38 at **d8d38ab8aae1e8948a9005ed5ba8347ce234e325** (mail to the lead, 1:29 AM MT) = the landed main 43ae4af65b8599bed82c3db995d1442215cdc460 (t37) merged, no rebase, into 6e2911bc3129524b6ae5ecf07eeb251a532f2c9f = J2's hook 3 (agent/boss-2 8ae826ad9f704f3616fd82378396bb88aa18f44f, which holds my b2451e19 and hands Follow Her Through to the Marksman in roles.ts) + one rev of mine, c5449a86 (two files: the B9 test and words). It is not on agent/signs-b: agent/signs-b's code is a9c93e07, unchanged; only reports lie on top of it.
+
+STATED by J2 (12:57 AM MT): hook 3 is handed to the lead for t38 with its own whole run on its own scratch union (818 files all passed; 12,411 passed); the lead lists c5449a86 by my mail, not J2's.
+
+History on top of c7eceaf1 (c7eceaf1 = 9ecf74b5 + one test, a late entry catches her in the attack she has gone on to; the card's code unchanged):
+
+| sha | what |
+|---|---|
+| f36c459d7d23cf5639030675adb86c2fcd6e8dde | card 5, the manager's reading (BUILD-39 4 (b)) and the lead's door rulings of 10:34 and 10:48 PM MT |
+| 70b9818f | merge of agent/boss-2 22e3f950 (hook 2, the slab's part, B5, B10, Ground.mark, B4, B2) |
+| 40862882 | card 5 on door B5: the stand-in of `leaps` falls |
+| b2451e1960ee0bfa6021aa253f094c497a8a4165 | THE HOT SLAB: `landed` answers `target` |
+| 3bee7db6 | merge of agent/boss-2 7db3663db8bb4d802a0d56cbdb5fa901a9f8b2de (B9, Ground.travels) |
+| c5449a86a3078a48169eafabce783a13829341f0 | Snag the Chain: the todo of the leading edge is a test |
+| 6e2911bc3129524b6ae5ecf07eeb251a532f2c9f | merge of agent/boss-2 8ae826ad (hook 3); against 8ae826ad the tree differs by c5449a86's two files alone (MEASURED, `git diff --stat`) |
+| d8d38ab8aae1e8948a9005ed5ba8347ce234e325 | merge of the landed main 43ae4af6. One conflict, tests/sound/owed.json (hook 3's line against the landing's list made anew): the landed main's side, then lowered by the sound's own tool (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`), never by hand |
+
+### A. Card 5, Follow Her Through: the place he will in truth come out at (f36c459d)
+
+- The rulings built: the door reads no mark; the role tests the marks itself, at the forming and again at the entry, in one place (`clear`), over the larger of his body's circle and his hurt circle, with the would-go-live-inside-the-grace half of the card's l.84 (lead, 10:34 PM MT). The door's free place is the rider's own `freeAt` (lead, 10:48 PM MT). The hoof-mark is drawn at the free place he will in truth come out at, and the check of l.84 reads that same place (the manager's reading, STATED through J2 at 11:32 PM MT).
+- `placeOf(state, ctx, body, n, own, her)` is the one finder: the hoof-mark (`archesOf`), the forming's check and the entry all call it, so the three are one place.
+- RED FIRST: the reading's tests were written before the finder and run red, then all green. MEASURED at the time: 36 failed (the count is from my notes of that run; its log was not kept).
+- PICK (the reading names "the free place he will in truth come out at" and no rule to find it; LA7 card l.83 "1.0 L behind her"; kit card M3 has her land nearer the wall than that): the point straight behind her where the door takes it; else the nearest place at that same length from her that the door takes, sought by turning round her from straight behind in steps of a 48th of a turn (`HOOF_STEP`, a search step, no number of the game) to either hand, clockwise first, as far as a quarter turn; none found is no place. Wrong toward the plain leap only where the first free place lies between two steps. src/sim/boss/marksman-la7.ts l.207.
+- PICK (l.85 "a live mark" at the forming, "live or showing" at the entry; the lead's one check): the forming's check is the entry's own, over his footprint at the far arch's middle and at his exit. marksman-la7.ts l.315.
+- PICK (l.83 draws his exit "from the moment the arches form"): where the door takes no place of his round the far arch, no arches form (the kit's plain leap). marksman-la7.ts l.319.
+- A rider with no door (O885 not landed on any tree of mine) is asked nothing: the point behind her stands.
+- `own.aside` counts the entries whose place differs from the point straight behind her (a distance test).
+- A CHANGED EXPECT OF MY OWN TEST, by the ruling, not loosened: "her own body is not asked at the forming" read `probes` toEqual [] and now reads one probe (his exit by the far arch, which the reading asks of the door at the forming) and `asks` toEqual [] (no body of hers asked).
+- New tests: the door refusing every place (no arches, the plain leap); a wall askew to each hand; a wall straight behind (the clockwise place); the entry at the found place and `aside` counted; no place while she stands (no hoof-mark); the ring's own wall with a leap bent from half a leap inside the landing line; a fixture ride of 12 loops against a door of the ring's wall.
+- THE COUNT THE MANAGER ASKED ("the count of doors on a whole ride where the two places differ"): MEASURED on the fixture ride only (ring 6 L, a stand-in door that refuses a place outside the ring's wall): 12 formed, 12 followed, 0 differ. Her bent leaps keep the point behind her inside the wall there; by the geometry the point is in the wall only when the leap is bent to the landing line from more than about 0.93 L inside it (R = 6 L, MEASURED by a probe). On a whole ride with the real rider's door: UNKNOWN. The card is handed in no roles.ts yet and the rider's door (O885) is on no tree of mine.
+- MUTANTS, MEASURED: 132 of the card's file. 129 red at once; 2 red by time only ("arches always", "no tick seam"), each shown red alone (1 failed); 1 green ("aside by x and y both"): the line was rewritten to a distance test and "aside always" and "aside never" are both red.
+
+### B. Card 5 on door B5 (40862882)
+
+- J2's door (agent/boss-2 2d76efd8): `leaps` answers `{ unseen: true } | null | void`; she is untargetable through the leap and a target on the first tick of recovery. The stand-in type `Unseen` of my file is gone; `leaps` answers `forming(...)`.
+- One new test rides it: she is unseen from the leap's first tick to its last, in the arches, and seen on the first tick of recovery. Mutant "answer seen": red.
+- `Leap.outAt` was not added by J2 and is not read.
+
+### C. THE HOT SLAB (b2451e19), the lead's ruling of 8:39 PM MT
+
+- J2's part (agent/boss-2 c4a94d6d): `landed` answers `target?: { radiusL }`; the role lays the slab as a part (`BLOCK_PART`) on each fallen cracked block and fades it when the block ends. The three hits stay counted in my signature's state.
+- src/sim/boss/skylord-la6.ts: `landed` answers `target: { radiusL: block.r }` beside `lines`, and alone where the shards' names lack or no line has length.
+- PICK (game-plan/BALANCE-feel.md l.373 "1.00 x 1.00 solid slab"; LA6 card l.106 "its 1 L basalt slab"; a part of a boss is a circle; neither names the target's measure): the fallen block's own radius, the solid the role raised for it (half of kit card S2's `across_L`), so a weapon reaches exactly what stops the knight. skylord-la6.ts l.112.
+- PICK (no line says what a slab is where the data names no `ember_wyrm.slab_break_hits`): a slab that can not break is no target. skylord-la6.ts l.116.
+- A CHANGED EXPECT OF MY OWN TEST, by the ruling, not loosened: "each of the three names is needed" read `landed` toBeNull and now reads toEqual({ target }) (the shards' names lacking, the slab is still a target; the lines are still none).
+- RED FIRST. 4 tests added, one of them the former todo of the weapon's reach; 5 mutants, all red (MEASURED at the time; the mutants' log was not kept).
+- tests/sound/owed.json is not touched: no ride of the tests breaks a slab by a weapon through the role, so B590 and B261 stay owed (owed.test.ts green, MEASURED).
+
+### D. Snag the Chain's leading edge on door B9 (c5449a86)
+
+- J2's door (agent/boss-2 7a32f8aa, tip 7db3663d): `Ground.travels`; the ground's last mark travels and hurts only at the leading band of `boss_leading_edge_L`, from `from` to `to` in the ground's life. My answer already named `travels` (far end to his hand); nothing of the signature's behaviour changed.
+- J2 asked whether the whole lane live was what the card wanted. ANSWERED: no; LA8 card l.113 "its leading edge hurts (Hit)", game-plan/ENEMIES-bosses.md l.155. The door stays in the haul.
+- The `it.todo` at tests/sim/boss/bombardier-la8.test.ts l.256 is a test: on every live tick of the haul a knight on the lane's middle is touched a hair inside the censer's front and not a hair ahead of it, nor a hair behind its leading edge; the reader is the rider's own `shapeTouchesRider`; the front is read as lane length x live tick / life.
+- src/sim/boss/bombardier-la8.ts: words only (WAITS: nothing), and `Haul.travels` typed from J2's `Ground['travels']`.
+- RED FIRST by mutant, MEASURED: the answer without `travels` (the whole lane live, the state before the door) is red at "live tick 1: a hair ahead of its front"; `from` and `to` swapped is red at "a hair inside its front".
+
+### E. Counts, each named for its tree
+
+- MEASURED on c5449a86 (the cards alone, no t37): tsc 0; bombardier-la8.test.ts 34 passed, 0 todo; quick list (tests/sim/boss, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/sound): 169 files, 166 passed, 3 failed; 3,065 passed, 7 failed, 10 skipped, 9 todo; 184.60 s.
+- MEASURED on b2451e19: tsc 0; marksman-la7.test.ts 44 passed, 1 todo; skylord-la6.test.ts 37 passed; quick list 169 files, 166 passed, 3 failed; 3,060 passed, 7 failed, 10 skipped, 10 todo; 187.75 s.
+- The 7 reds of both quick lists, none a test of mine: tests/sim/boss/beats.test.ts 1 (runner-la2.ts names B643, which the data of that tree does not hold; not red on the union with t37); roles-table.test.ts 3 and roles-wired.test.ts 3 (marksman-la7.ts is handed to no role: the hand in roles.ts and the rows of those two tests are J2's hook, the lead's rule of 8:39 PM MT).
+- THE LANDED MERGE, MEASURED on d8d38ab8: tsc 0; quick list 176 files of 176 passed; 3,124 passed, 10 skipped, 8 todo; 187.76 s.
+- THE WHOLE RUN ON THE LANDED MERGE (owed because the merge touched tests/sound/owed.json), MEASURED, `nice -n 15 npm test` on d8d38ab8, 1:29 to 1:56 AM MT, nothing of mine beside it: exit 1; tsc 0; 818 files, 813 passed, 5 failed; 12,400 passed, 11 failed, 1 expected fail, 52 skipped, 9 todo; 1,562.63 s. RED BY TIME LIMITS ONLY: all 11 are TestTimeoutError (9 at vitest's own 5,000 ms, 1 at 6,328 ms, 1 at 30,000 ms); no assertion failed. The 5 files are not mine and the rev does not touch them. Each with both times (in the whole run / again alone, one file at a time, niced):
+  - tests/world/kit/ui_kit.test.ts: 7 failed, 77,455 ms / 22 passed, 15,191 ms.
+  - tests/ui/compose-icon.test.ts: 1 failed, 97,328 ms / 5 passed, 10,827 ms.
+  - tests/ui/carry.test.ts: 1 failed, 63,323 ms / 8 passed, 2 skipped, 13,151 ms.
+  - tests/world/sheets/held.test.ts: 1 failed (its 30,000 ms), 35,987 ms / 3 passed, 16,206 ms.
+  - tests/ui/own-words.test.ts: 1 failed, 34,383 ms / 47 passed, 15,252 ms.
+  - The five together, alone, lost 2 by time twice (1:57 AM: ui_kit 2; 1:58 AM: carry 1 and held 1). The machine's load read 4.7 over 15 minutes at the whole run's end, on two cores; what loaded it beside my one niced run is UNKNOWN.
+  - Mailed to the lead at 1:59 AM MT as red, not as green; the lead rules whether d8d38ab8 stays in t38.
+- WHOLE RUN 1, MEASURED, `nice -n 15 npm test`, alone on the machine, on the scratch union 25a9fbc1 (trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90 + agent/boss-2 cbdd467b + my b2451e19; never pushed, never handed in): exit 1; tsc 0; 818 files, 816 passed, 2 failed; 12,397 passed, 6 failed, 1 expected fail, 52 skipped, 10 todo; 1,351.85 s. The 6 reds are roles-table.test.ts 3 and roles-wired.test.ts 3, as above; nothing else is red. tests/sound/owed.json in that tree: the trial's side, then lowered by the sound's own tool (`SOUND_OWED_WRITE=1`), never by hand.
+- WHOLE RUN 2, THROWN AWAY: started 12:50 AM MT on the scratch union 3564c9a6 (25a9fbc1 + c5449a86), stopped by my own hand at about 1:00 AM MT, unfinished, when J2's hook 3 came (12:57 AM MT): its tree had no hand in roles.ts and would have shown the same 6 reds. No count of it is given.
+- WHOLE RUN 3, MEASURED, `nice -n 15 npm test`, alone (1:01 to 1:24 AM MT; nothing but git and a text editor beside it), on the scratch union a88a7ed6 (trial/t37 8bfbdb14 + 6e2911bc; never pushed, never handed in): exit 0; tsc 0; 818 files of 818 passed; 12,411 passed, 1 expected fail, 52 skipped, 9 todo; 1,337.79 s. It is the same count J2 STATED for hook 3 on its own union (818 files; 12,411 passed), with one skipped more and one todo fewer here (52 and 9 against J2's 51 and 10): the todo of the leading edge is a test; the one skipped more is NOT EXPLAINED by me (not looked into).
+- NOT MEASURED: the cards with the real rider's door (O885 is on no tree of mine).
+
+### F. Not taken, and what waits
+
+- `Ground.mark` (J2, 22e3f950): not asked of the role for the haul-back. The marks' painter reads the haul's capsule as a lane, and my test of the one shape for rider and picture holds it.
+- `groundLaid` (B10, J2 ceb68fe5): not taken; no behaviour of bombardier-la8 would change today.
+- Card 6, Crossfire (LA6 Bombardier): waits on the boss agent's `ai.shared` door and J2's `twin` / `blasted` with `caught`; it will read `keeps` (B4) and `from` (B2), which stand.
+- `raised` on Frame.wayOut: J2's, after the boss agent's frame rev is main.
+- The four names of card 5 (`courtier.arch_mouth_L`, `courtier.arch_pass_s`, `courtier.arch_exit_behind_L`, `courtier.arch_wilt_s`): DV31, not on main; read `namedOrNull`, the whole card off while one lacks. The `named(PASS, ...)` todo of marksman-la7.test.ts becomes a test when DV31 lands.
+- Named to the sound's agent (low): `archesOf` takes `(state, ctx, fight, body)` now; `aside` in the signature's state.
+
+### G. Two stamps I typed instead of reading
+
+- My mail to the lead headed "11:31 PM MT" (Dec 3) was typed; the clock read 11:28 PM MT when it was sent. A mail to J2 carried a typed "11:4x" stamp as well. Every stamp of this section is read from `TZ=America/Boise date`.
+
+### H. O669, the measure owed to the manager (BUILD-41B 8 (d))
+
+- Mailed to the lead at 1:15 AM MT: how often, in the real browser, an account write answered before the taking lands after it is UNKNOWN; NOT MEASURED there. MEASURED in the stand-in store only (tests/app/save/hiding.test.ts l.659), which says what a launch is offered in the three cases (the new tab made no account write since, one, two or more) and not how often.
+- The lead's word (1:26 AM MT): build the measure, red first, for t39: a new section of tests/app/save/page-check.mjs with a red control, two tabs, 500 takings at spread offsets. NOT BUILT yet; it is my next work.
+
+## 11:28 PM MT, Dec 3: card 5 Follow Her Through (LA7 Marksman) and the mend of Fixed Angles on the hook's tree (door B8)
+
+Two shas, both for t38 through the roles' agent's hooks (the lead's rule of 8:39 PM MT); neither is on agent/signs-b.
+
+### A. The mend for hook 2: origin/agent/signs-b-cards-b8 ef0b98c09baec3fc188e3924b67c847e45cc5429
+
+- STATED by J2 (11:00 PM MT): on agent/boss-2 030d306a4e5cafd82c7adec9482f475a313a7dbb (main bced987f + hook 1 with door B8 + SIGNS A's cards + my 6379f9bc) tests/sim/boss/marksman-la8.test.ts l.499 was red: no Bearing Shots line in two loops.
+- MEASURED cause: the test's own ride. Its rider went round the Arbiter (`at(f.body.pos, ...)`), so he was carried with every sidestep and came onto a bearing by none; with the sidestep taking its whole `arbiter.realign_s` (B8) no Bearing Shot was owed on a bearing in two loops (probe: fan 20, burst 0, skipped 2). The door and the card are as the land card's l.85 says.
+- The mend (one commit over 030d306a, two files of mine): the rider goes round the ring's middle at `marksman.keep_L`, half of `arbiter.bearing_tolerance_L` of arc in a sidestep's time. MEASURED in a probe: fan 20, burst 6, sidesteps 6, jams 0, 7 bearings. No expect moved or dropped; one added (`sidesteps > 0`). The card's code is unchanged (two comments say the door is open).
+- The `it.todo` of door B8 is a test: two riders (a short walk, a long one), each sidestep within one tick of `ticks(arbiter.realign_s)`, shut, still, no hazard, then the Fan told. MEASURED biting: with the wait forced to 0 in beat.ts it is the one red of the file; with `waitS := realignS` in the card it and two more are red.
+- MEASURED on ef0b98c0: tsc 0; marksman-la8.test.ts 24 passed, 0 todo; focused (tests/sim/boss, engine-math, no-clock, tests/sound): 168 files, 166 passed, 2 failed; 3,001 passed, 2 failed, 10 skipped, 10 todo; 211.78 s.
+- The 2 reds are not mine and are red on 030d306a alone (MEASURED, those two files there: 66 passed, 2 failed): beats.test.ts l.577 (runner-la2.ts names B643, which the data's triggers do not hold) and m9-roles.test.ts l.222 (the Marksman of land 3, Fen Hydra-Spawn). Named to J2.
+- The tree dk-trial holds the local branch `cards-b8`; a probe file was made and deleted there (never committed).
+
+### B. Card 5: origin/agent/signs-b-cards 9ecf74b51d44b70aec5f0949786e10138f1a203a
+
+- = 6379f9bc + one commit: src/sim/boss/marksman-la7.ts (421 lines), tests/sim/boss/marksman-la7.test.ts (914 lines). `followHerThrough()` (no frame), key 'marksman.la7'; seams begin, tick, leaps, staggers.
+- RED FIRST, said as it was: the source was drafted before the test was first run; it was then held aside and the test run red with no module (MEASURED), then restored.
+- The knight is moved by the rider's door alone (the contract's O885, agent/integration 18918e44, not landed): `carryFree` at the forming, `carry` at the entry, both read guarded. STAND-IN: where the rider has no door the arch wilts shut in front of him and nobody is moved (tested). The role checks the marks itself, at the forming and at the entry, over the larger of his two circles (the lead's ruling of 10:34 PM MT).
+- WAITS, each read `namedOrNull`, the whole card off while one lacks (4 tests): `courtier.arch_mouth_L`, `courtier.arch_pass_s`, `courtier.arch_exit_behind_L`, `courtier.arch_wilt_s` (DV31, origin/agent/data-views db132edf, STATED by the data's agent; not landed). One `named(...)` todo turns into a test when the data names the pass.
+- WAITS on J2's door B5: `leaps` answers `{ unseen: true }`; the role drops the answer today.
+- PICKs, each written in the file with its plan line: the mouth is open from the tick she is out; the mouth is a point test; "behind her" is beyond her on the line near to far; the hoof-mark lies behind the far arch until she is out, then behind her, and is fixed while he is carried; her own body is not asked at the forming; no arches where `carryFree` says no; B298 one tick after the Bolt Wall's strike began.
+- MEASURED on 9ecf74b5: tsc 0; marksman-la7.test.ts 36 passed, 1 todo; focused: 161 files, 159 passed, 2 failed; 2,874 passed, 13 failed, 10 skipped, 12 todo; 183.28 s. The 13 reds are roles-table.test.ts (7) and roles-wired.test.ts (6): the hook's own, red until roles.ts hands the five.
+- MUTANTS, MEASURED: 105 of the card's file. First run 97 red, 8 not: 2 were red by a slow never-reached only (shown red alone); 3 were one guard line doing another's work (the line is removed, the 3 bite); 3 had no test (2 tests added: the hoof-mark fixed while he is carried; her own body not asked at the forming). After that every one of the 8 is red.
+- M9: the card lays no ground mark (tested through two loops).
+- Sounds, named to the sound's agent: B292 by sayBeat (`Follow Her Through|tell`, class 'none', at the near arch); B294, B295, B296, B298 by sayMoment. B293 has no event in the contract's cut (paired by `rider.carry.by`); B428 is the role's. tests/sound/owed.json is not touched (the hook's rev, by the sound's tool).
+- NOT BUILT: card 6 (LA6 Bombardier, Crossfire) waits on the boss agent's `ai.shared` door (J 38) and J2's `twin`/`blasted`; THE HOT SLAB waits on J2's `landed` target. UNKNOWN: how the card plays with the real rider's carry (no test of mine runs agent/integration 18918e44).
+
+## SIGNS B: the hand-in for t37, the cards alone on a new branch, card 4 Snag the Chain (2026-12-03 10:37 PM MT)
+
+### 1. The hand-in for t37 (listed by the lead at 10:28 PM MT as SIGNS B a9c93e07)
+
+`agent/signs-b` a9c93e07de29f1125f31a9fcebe4951908ee0aaa: the merge of the landed main
+36e6bd111462ccba22b83b48fbf73dcf288da059 (t36) into b097cf51, no rebase. It holds 576d90b6 (O672, O225),
+3f26b23e (O263), b17329cc (O511; other browsers NOT COVERED) and 7ac8b716 (the Moth's cloud pair, the
+mapper's row O705).
+
+MEASURED on a9c93e07, my own whole `npm test`, niced, alone on the machine (9:57 to 10:18 PM MT): exit 0;
+the plan-values check and tsc green; 776 files of 776 passed; 11,698 tests passed, 0 failed, 1 expected
+fail, 52 skipped, 8 todo; 1,291.11 s. No time-limit red.
+
+Against the lead's run of main (775 files; 11,682 passed; 51 skipped; 9 todo): one file more
+(tests/sim/boss/warlord-la7-ride.test.ts), 16 tests more, one todo fewer (MEASURED in the diff: the
+`it.todo` of l.166 became O225's test). One skip more: MEASURED that no skip and no todo is added in my
+diff; STATED, not run both ways, that it is tests/tools/review.test.ts, whose kit test is skipped where the
+clone holds no kit parts (my clone is sparse).
+
+`tests/sound/owed.json`: 7ac8b716 lowers it by one line (B314), by the sound's own tool, before the lead's
+rule of 8:39 PM MT. The lead's ruling of 10:28 PM MT: "the one line of SIGNS B stays as it is".
+
+### 2. The cards alone: `agent/signs-b-cards`
+
+MY FAULT, found by the roles' agent (its mail of 10:33 PM MT): `agent/signs-b-mb` was cut from
+`agent/signs-b`, so its tip d6fc8b32 held the t37 rows beside the cards; my mail to it said "the cards
+alone", which was wrong. Its hook rev may hold nothing that is not main but the cards. DECISION (its
+option (a), as SIGNS A did with agent/signs-a-cards): a new branch `agent/signs-b-cards`, main 36e6bd11 and
+the cards' commits picked onto it. `agent/signs-b-mb` stays where it is (never deleted) and is handed to
+nobody.
+
+`agent/signs-b-cards` = 6379f9bc030c0b665ea8feb36ade6c8c085217e1. MEASURED by `git diff --stat
+36e6bd11..6379f9bc`: 8 files, the four cards' sources and tests. The six files of the first three cards
+are byte-equal to d6fc8b32's (MEASURED by git diff). Commits: 8ea601ba (Slag-Fused Groove), f6b49ce2
+(Trample the Buds), 8e2e0b43 (Fixed Angles), 65d0cf52 (the tests' rims), 6379f9bc (Snag the Chain).
+
+The tests' rims (65d0cf52): main's `bandOn` of t36 (role.ts) tells a line as a capsule drawn in at both
+ends by its radius. On the bare merge of main two tests of mine were red (MEASURED on 7dbaa684:
+marksman-la6.test.ts "a neutral wedge ... from the bow", marksman-la8.test.ts "the Fan's lines ... from the
+sceptre"): they read a line's ends off the capsule's middles. They now read the two rims. No expect and no
+tolerance moved; the sources are untouched.
+
+MEASURED on 6379f9bc: tsc exit 0. Focused (`tests/sim/boss tests/engine-math.test.ts
+tests/no-clock.test.ts tests/sound`, 178.03 s): 160 files: 158 passed, 2 failed; 2,838 passed, 11 failed,
+10 skipped, 11 todo. The 11 reds are the hook's alone: tests/sim/boss/roles-table.test.ts (6) and
+tests/sim/boss/roles-wired.test.ts (5). NOT MEASURED: a whole `npm test` over it (the hook rev's).
+
+### 3. Card 4 of the six: Snag the Chain (LA8 Bombardier, the Smoke-Chain Bearer)
+
+Card: game-plan/boss-cards/LA8-dawnreach-terrace.md l.111 to l.115; the land table's row l.106.
+Files: `src/sim/boss/bombardier-la8.ts` (the maker `snagTheChain()`, no frame; key `bombardier.la8`;
+`snagOwn(fight)` = haul, owed, hauls, snags, snagged; `chainOf(fight)` = the chain's two ends or null, for
+the picture) and `tests/sim/boss/bombardier-la8.test.ts` (33 tests and 1 todo). Red first: MEASURED, the
+test file ran red ("Cannot find module") before the source was written.
+
+The role's seams used (bombardier.ts, BombardierSeams; none edited): `begin`, `burst`, `tick`,
+`staggers`, `before`.
+
+THE SHAPE (the lead's rule of 9:02 PM MT and its YES of 9:56 PM MT): the haul-back is one CAPSULE, the
+kind the role lays the Censer Bowl's own lane as: `laneTold` (role.ts) of the bowl's lane turned round,
+from its far end toward him. No box. THE ONE TEST: the describe "the haul-back's shape, one for the rider
+and for the picture": the marks' painter (`cardOf(asWorldItem(...))`, through the scene's model) gives a
+lane with the capsule's two ends and its half width, and the rider's reader (`shapeTouchesRider`) is
+touched just inside that lane's rim and not just outside it.
+
+What it does: on the burst of a 'roll' it answers one Ground named 'Snag the Chain' (class the bowl's own,
+tell `chainbearer.haul_tell_s`, life the lane's length over the role's Run, spent by its first hit). While
+the lane fills, a crossing of the chain by the knight's middle spends the hazard (role.ts `spend`), says
+B377 and B378 (sayMoment) and owes him the open stand `chainbearer.snag_open_s`, given through `staggers`
+(in his recovery) or `before` (in his wait). It moves nobody and writes nothing of the knight's.
+
+PICKS, each in the file beside its line:
+- "Crosses" (l.113 names no part of the knight): his middle, a point: he was on one side of the chain, is
+  on the other, and the way between the two looks meets the chain between his hand and the censer. One who
+  stops on the chain and rides on has crossed on the tick he leaves it; one who turns back has not.
+- "its leading edge hurts (Hit)" (l.113 names no count): one hit (`once`).
+- He waits through the haul: `before` answers `{ at: null, openS: 0 }` on each tick a haul is under way
+  (l.106: "held, leaning back ... Then the haul: travel pose").
+
+MEASURED: the file alone 33 passed, 1 todo. 45 mutation controls of the source, each red (three were green
+at first: a snag one tick late, `staggers` keeping the debt, the last place not kept; three tests were
+added or tightened for them, then all red).
+
+WAITS, named in the file's head and mailed to the roles' agent:
+- Door B9 (`Ground.travels`): the answer carries `travels: { from, to, wideL }` as a stand-in; until the
+  role reads it the whole lane is live through the haul. The todo is its side.
+- A Ground's hazard carries no `mark` (the bowl's own carries `laneBox`): the haul-back is painted from its
+  capsule. If Ground may carry a mark I fill it.
+
+Sound (mailed to the sound agent, 10:37 PM MT): B376 by the hazard's attack name's tell; B377 and B378 on
+the snag's tick; the reads `snagOwn`, `chainOf`.
+
+### 4. Mail in this stretch
+
+- The contract's agent's proposal of the door that moves the knight (O885): answered in one mail (the
+  footprint, asked twice, what I read back, `source`). The lead's ruling of 10:34 PM MT, as the contract's
+  agent quotes it: the door reads no mark; MY ROLE tests the marks itself, at the forming and at the entry,
+  over the larger of his body's circle and his hurt circle at `to`, with the would-go-live-inside-the-grace
+  half; carry is asked only after that check is clear. Card 5 is built so, behind `carryFree` and `carry`
+  read guarded (absent: the arch wilts, nobody is moved).
+- The roles' agent: door B8 (`before` with `waitS`) is built on its branch; my `it.todo` of
+  marksman-la8.test.ts turns when that sha is on main.
+- DV31 (the data's agent, t38) still owes the names: courtier.arch_mouth_L, courtier.arch_pass_s,
+  courtier.arch_exit_behind_L, courtier.arch_wilt_s, arbiter.bearing_step_deg, duchess.wilt_buds_min; and
+  a word for the carry's `source` is to be asked there.
+
 ## SIGNS B: card 3 of the six, Fixed Angles (LA8 Marksman, the Arbiter of Rays) (2026-12-03 9:47 PM MT)
 
 Branch `agent/signs-b-mb`, 29aa2276e39c75e9b946298bffb2169bf4b5972d (holds 0b74a2ba and ed1acd0d; the cards

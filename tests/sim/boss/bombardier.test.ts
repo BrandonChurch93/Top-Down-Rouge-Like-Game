@@ -4,7 +4,13 @@
 // number is read from the data (the settings `bombardier.*`, the kit cards' named measures and words), never
 // from the role's own kit. A signature here is the test's own (no land's card): its seconds and lengths are
 // stand-ins of the test.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { leftOf, rightOf, solidCircle, solidGap } from '../../../src/sim/contract/index';
@@ -812,6 +818,26 @@ describe('Bo4 Great Barrel (the stronger form; l.406 to l.415)', () => {
     expect(f.body.hp).toBeCloseTo(HEALTH * (1 - n(f, 'bombardier.self_blast_share')), 9);
   });
 
+  it.each<[string, (share: number) => number]>([
+    ['under 0', (share) => -share],
+    ['no number (NaN)', () => Number.NaN],
+  ])('bombardier.self_blast_share of %s (the lead\'s order of Dec 4, 2026, 2:02 PM MT): a blast of its own adds no health, and its health stays a number', (_name, of) => {
+    const f = fixture(true);
+    const real = f.ctx.data;
+    const share = of(n(f, 'bombardier.self_blast_share'));
+    (f.ctx as { data: typeof real }).data = { ...real, number: (asked) => (asked === 'bombardier.self_blast_share' ? share : real.number(asked)) };
+    before(f, 3);
+    const spot = at(middle(f), 7 / 3, 1);
+    stage(f, spot, at(spot, 1 / 2, kitCardNumber('Bo4', 'Tell', 'radius_L') + 1));
+    tick(f);
+    f.body.slowMult = 1 / 4;
+    const barrel = ringsOf(f, 'barrel')[0]!;
+    toBurst(f, barrel.hazard);
+    expect(own(f).blasted).toBe(1);
+    expect(f.body.hp).toBe(HEALTH);
+    expect(f.body.hp).toBeLessThanOrEqual(f.body.maxHp);
+  });
+
   it('"Any of its other kegs ... inside the ring go off with it" (l.411): a keg that waits inside bursts on the barrel\'s tick, one outside on its own', () => {
     const seams: BombardierSeams = {};
     const f = fixture(true, seams);
@@ -919,6 +945,36 @@ describe('"Its blasts hurt its own side" (l.362)', () => {
     expect(own(h).blasted).toBe(1);
     expect(h.body.hp).toBe(HEALTH * share(h));
     expect(h.body.gone).toBe(false);
+  });
+
+  it('a blast that stuns it clears no ring that bursts on the same tick: the Powder Ring\'s rings burst together, the one that caught it and the others (l.394 to l.402 "burst together"; l.160 "its marks not yet live are cleared; marks already striking finish"; SIGNS B\'s finding of Dec 4, 2026, 5:16 AM MT)', () => {
+    const bursts: Burst[] = [];
+    const seams: BombardierSeams = {
+      // The first of the four stands on the Bombardier itself: the others where the card has them.
+      rings: (_s, _c, _f, body, attack, _nth, rings) => (attack === 'ring' ? { rings: [{ x: body.pos.x, y: body.pos.y, r: rings[0]!.r }, ...rings.slice(1)] } : null),
+      blasted: () => ({ openS: T.open }),
+      burst: (_s, _c, _f, _b, blast) => {
+        if (blast.attack === 'ring') bursts.push(blast);
+        return null;
+      },
+    };
+    const f = fixture(false, seams);
+    park(f);
+    untilPhase(f, 'tell', 'ring');
+    const four = ringsOf(f, 'ring').map((r) => r.hazard);
+    expect(four).toHaveLength(ringCount());
+    const liveAt = four[0]!.liveAt;
+    for (const h of four) expect(h.liveAt).toBe(liveAt);
+    until(f, () => f.state.clock.tick >= liveAt, 'the tick the four burst');
+    expect(own(f).blasted).toBe(1);
+    expect(own(f).inter).toMatchObject({ part: 'stand', next: 'blasted', instead: true });
+    expect(f.fight.open).toBe(true);
+    for (const h of four) expect(h.phase).toBe('live');
+    until(f, () => own(f).blasts.length === 0, 'the strikes\' end');
+    expect(bursts.map((b) => b.nth).sort()).toEqual(four.map((_, k) => k));
+    expect(bursts.filter((b) => b.self).map((b) => b.nth)).toEqual([0]);
+    // One blast caught it: one share.
+    expect(own(f).blasted).toBe(1);
   });
 
   it('blasted: stunned, open, for the seconds the signature gives; rings not yet burst are cleared and the ring that struck finishes; the stun stands in the place of what is left of the attack and of the rest after it', () => {

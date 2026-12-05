@@ -4,6 +4,12 @@
 //   --windows ipad,phoneUpright,phoneSideways   the windows (these three where none is named)
 //   --out out/work/giants/window                another folder under out/ for what it writes
 //   --no-stills                                 the rides and the table's moments alone, no picture
+//   --seed 20261202                             another seed than the committed replay's (a seed the tree names: the
+//                                               judged list's, config/showcase.json); it writes under <out>-seed-<n>
+//   --moments "Ogre,hit"                        the moments whose words hold one of these alone (all where absent)
+//   --hits                                      each body's hit as well, a still a word of the player's `flashing`
+//                                               (on, reduced, off): it needs tools/view.mjs --flashing (kit/REQUESTS.md
+//                                               R77, the capture agent's), and says so where the tree's tool has none
 // One tool rules what a window shows (the lead's ruling of Dec 3, 2026, 5:21 PM MT), so nothing of the page of
 // this folder is used here: (1) a ride a window is RECORDED on this tree, begun in that window's own shape, by the
 // capture agent's own library, unedited (tools/lib/judged-ride.mjs: windowStart, recordRide; the level and the seed
@@ -21,7 +27,14 @@
 // the plan's HitFlash_s, src/scenes/level/kinds.ts, hitFlashS; reckoned here from the health the rules hold, so the
 // painted body is seen and not a white shape); the ice likewise at a step outside a flash where the span has one.
 // A still made before for the same ride and step is kept (stills/made.json holds each still's ride).
-// The hit under `reduced` is NOT made here: tools/view.mjs carries no word of the player's `flashing`.
+// The hit (--hits): the step at which the rules send `enemyHit` of the body, not `guarded` (a guarded hit shows a
+// spark and no flash, src/scenes/level/model.ts, onEvent), with no hit of it before inside the flash's length and
+// the rest the scene keeps between two flashes of one body (kinds.ts, hitFlashS, hitFlashMostPerS), so that the
+// scene begins a flash at that very step and the tint under `reduced` its own shorter time (src/world/bodies/plan.ts,
+// reducedHitTint); the first such step with the body whole inside, the knight not over it and no ice on it; one
+// still a word of `flashing`, the ride and the step the same, so that window-proof.py can hold the three against
+// each other inside the body's own box. SEEN before the events were read: a step at which health alone fell showed
+// no flash under any word (a guarded hit, or one inside another's rest).
 // Everything goes under out/ (git ignores it). No number of the game is typed: the page's own choices are named.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -32,7 +45,10 @@ import { recordRide, replayName, windowStart } from '../../../../../tools/lib/ju
 
 const a = args();
 const cfg = config();
-const OUT = typeof a.out === 'string' ? a.out : 'out/work/giants/window';
+/** The seed asked for by word, or null: the committed replay's. Whole, not negative; no seed is made up here. */
+const ASKED = a.seed === undefined ? null : Number(a.seed);
+if (ASKED !== null && !(Number.isInteger(ASKED) && ASKED >= 0)) { console.error(`window moments: --seed takes a whole number, not "${a.seed}"`); process.exit(1); }
+const OUT = `${typeof a.out === 'string' ? a.out : 'out/work/giants/window'}${ASKED === null ? '' : `-seed-${ASKED}`}`;
 const WINDOWS = typeof a.windows === 'string' ? a.windows.split(',') : ['ipad', 'phoneUpright', 'phoneSideways'];
 for (const n of WINDOWS) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`window moments: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 /** The committed replay whose level and seed the rides take, and the rider its name carries. */
@@ -56,25 +72,44 @@ const BODIES = {
 };
 for (const b of Object.values(BODIES)) { b.look = KEYS[b.part].look; b.top = TOPS[b.part]; b.L = JSON.parse(readFileSync(at(`assets-src/${b.part}/part.json`), 'utf8')).size.L; }
 /**
+ * The key of a body's sheet that reaches highest (tops.json, `topFrame`: the outline or the rim of a key), as the
+ * place of that key among its clip's keys (keys.json): where a moment asks for the body's highest pose.
+ */
+const TOP_KEY = Object.fromEntries(Object.entries(BODIES).map(([name, b]) => {
+  const found = /^(?:edge|rim|flash)-(.+)-(\d+)$/.exec(b.top.topFrame);
+  if (!found || !(KEYS[b.part].clips[found[1]] > 0)) throw new Error(`window moments: tops.json names ${b.top.topFrame} as the highest frame of ${b.part}, which is no key of keys.json`);
+  return [name, { clip: found[1], nth: Number(found[2]), of: KEYS[b.part].clips[found[1]] }];
+}));
+/**
  * The moments: the words a row begins with (window-proof.py finds a row by them), the body, and what the rules
  * must say: a tell of the attack the boss module names (src/sim/boss/index.ts, AttackName) in a loop, a tell of
  * the elite's card of that place among his cards, or the ice.
  */
 const MOMENTS = [
   { words: 'Boar Warcry Rally tell', body: 'giant', attack: 'warcry', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Boar Hook tell', body: 'giant', attack: 'hook', loop: (n) => true, loopWords: 'any loop' },
   { words: 'Boar frozen', body: 'giant', frozen: true },
   { words: 'Ogre second loop Breaker Charge tell', body: 'ogre', attack: 'charge', loop: (n) => n > 0, loopWords: 'after the first loop' },
   { words: 'Ogre second loop Overhead Smash tell', body: 'ogre', attack: 'smash', loop: (n) => n > 0, loopWords: 'after the first loop' },
   { words: 'Ogre second loop Quake Stomp tell', body: 'ogre', attack: 'quake', loop: (n) => n > 0, loopWords: 'after the first loop' },
   { words: 'Ogre frozen', body: 'ogre', frozen: true },
   { words: 'Captain Shield-Wall Rally tell', body: 'captain', card: 'Shield-Wall Rally' },
+  { words: 'Captain Shield-Wall Rally strike', body: 'captain', card: 'Shield-Wall Rally', hand: 'strike', key: TOP_KEY.captain },
   { words: 'Captain frozen', body: 'captain', frozen: true },
-];
+  { words: 'Boar hit', body: 'giant', hit: true },
+  { words: 'Ogre hit', body: 'ogre', hit: true },
+  { words: 'Captain hit', body: 'captain', hit: true },
+].filter((m) => (a.hits !== undefined || !m.hit) && (typeof a.moments !== 'string' || a.moments.split(',').some((w) => m.words.includes(w.trim()))));
+if (MOMENTS.length === 0) { console.error(`window moments: no moment holds one of "${a.moments}"${a.hits === undefined ? ' (the hits are made with --hits)' : ''}`); process.exit(1); }
+/** The words of the player's `flashing` a hit is drawn under, the setting's start first (tools/view.mjs draws under it where no word is given). */
+const FLASHINGS = ['on', 'reduced', 'off'];
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const r3 = (n) => Math.round(n * 1000) / 1000;
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: at('.'), encoding: 'utf8' }).stdout.trim();
 const committed = JSON.parse(readFileSync(at(COMMITTED), 'utf8'));
+/** The rides' seed: the one asked for, else the committed replay's. */
+const SEED = ASKED ?? committed.seed;
 mkdirSync(at(OUT, 'stills'), { recursive: true });
 
 /** What stands of a body at a step, for a row: the view shown, the places, and whether it is whole inside and the knight over it. */
@@ -105,19 +140,22 @@ try {
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const captain = (await rules.load('src/world/bodies/big/captain.ts')).captainBody();
   const cardName = (i) => captain.clips.attacks[i]?.names[0] ?? '';
-  const flashTicks = sim.ticksOf((await rules.load('src/scenes/level/kinds.ts')).hitFlashS());
+  const kinds = await rules.load('src/scenes/level/kinds.ts');
+  const flashTicks = sim.ticksOf(kinds.hitFlashS());
+  /** The ticks a hit must stand clear of the one before it for the scene to begin a flash at it: the flash's length and the rest between two. */
+  const flashClear = flashTicks + sim.ticksOf(1 / kinds.hitFlashMostPerS());
   const LOOKS = new Set(Object.values(BODIES).map((b) => b.look));
   for (const window of WINDOWS) {
     // (1) the ride of this tree, begun in the window's own shape
     const start = await windowStart(rules, cfg, window);
-    const name = replayName(committed.start.level, RIDER, committed.seed, window);
+    const name = replayName(committed.start.level, RIDER, SEED, window);
     const path = `${OUT}/${name}`;
     let replay;
     // a ride kept under out/ is taken again where this tree's rules play it equal from its file; else one is recorded
     const kept = existsSync(at(path)) ? JSON.parse(readFileSync(at(path), 'utf8')) : null;
     if (kept && kept.dataHash === data.hash && checkFile(rules, kept).equal) { replay = kept; console.log(`window moments: ${window}: the ride kept under out/ (recorded at ${String(kept.buildCommit).slice(0, 8)}) plays again equal on this tree`); }
     else {
-      replay = await recordRide(rules, io, { level: committed.start.level, rider: RIDER, seed: committed.seed, start, buildCommit: head });
+      replay = await recordRide(rules, io, { level: committed.start.level, rider: RIDER, seed: SEED, start, buildCommit: head });
       const again = checkFile(rules, replay);
       if (!again.equal) throw new Error(`The ride of ${window} does not play again from its file: ${differenceWords(again)}`);
       writeFileSync(at(path), JSON.stringify(replay));
@@ -135,15 +173,22 @@ try {
     const spans = Object.fromEntries(MOMENTS.filter((m) => m.frozen).map((m) => [m.words, []]));
     const loops = {};
     const hit = new Map();
+    const blow = new Map(); // a body's id to the world tick of its last hit that was not guarded, and of the one before it
     const strip = replay.start.view.hudTop / replay.start.view.h;
     for (let s = 1; s <= replay.steps; s++) {
-      run.step(by.get(s - 1) ?? []);
+      const sent = run.step(by.get(s - 1) ?? []).events;
       const st = run.state, now = st.clock.tick;
+      const struck = new Set();
+      for (const ev of sent) {
+        if (ev.type !== 'enemyHit' || ev.guarded === true || struck.has(ev.id)) continue;
+        struck.add(ev.id);
+        blow.set(ev.id, { at: now, before: blow.get(ev.id)?.at ?? -Infinity });
+      }
       // the tick each of the bodies last lost health: its flash of a hit stands flashTicks from it
       for (const e of st.enemies) {
         if (!LOOKS.has(e.body)) continue;
         const was = hit.get(e.id);
-        hit.set(e.id, { hp: e.hp, at: was && e.hp < was.hp ? now : was ? was.at : -Infinity });
+        hit.set(e.id, { hp: e.hp, at: was && e.hp < was.hp ? now : was ? was.at : -Infinity, lost: was && e.hp < was.hp ? was.hp - e.hp : 0 });
       }
       for (const m of MOMENTS) {
         const body = BODIES[m.body];
@@ -153,6 +198,12 @@ try {
           : st.enemies.filter((x) => st.boss && x.id === st.boss.enemyId && x.body === body.look && x.hp > 0);
         for (const e of these) {
           const flash = now - (hit.get(e.id)?.at ?? -Infinity) <= flashTicks;
+          if (m.hit) {
+            // the step of a hit not guarded, clear of the one before it, the body not held in ice (the ice is another moment's)
+            const b = struck.has(e.id) ? blow.get(e.id) : null;
+            if (b && now - b.before > flashClear && !(e.shown ?? []).includes(FROZEN)) times[m.words].push({ ...seenOf(st, e, body, s, strip), said: `${body.said}${body.elite ? ` (enemy ${e.id})` : ''}: the rules sent enemyHit of it, not guarded, at this step (world tick ${now}); ${Number.isFinite(b.before) ? `its hit before stands ${now - b.before} ticks back` : 'its first hit'}, the flash and the rest between two are ${flashClear} ticks; ${r3(hit.get(e.id)?.lost ?? 0)} of its health taken, ${r3(e.hp)} left` });
+            continue;
+          }
           if (m.frozen) {
             if (!(e.stunUntil > now && (e.shown ?? []).includes(FROZEN))) continue;
             const list = spans[m.words], last = list[list.length - 1];
@@ -164,7 +215,7 @@ try {
           let tell = null;
           if (body.elite) {
             const bag = e.ai?.elite;
-            if (bag && bag.st === 'tell' && cardName(bag.card) === m.card) tell = { until: bag.until, said: `tell of ${m.card} (card ${bag.card})` };
+            if (bag && bag.st === (m.hand ?? 'tell') && cardName(bag.card) === m.card) tell = { until: bag.until, said: `${m.hand ?? 'tell'} of ${m.card} (card ${bag.card})` };
           } else if (own && st.boss.stage === 'fight') {
             loops[m.body] = Math.max(loops[m.body] ?? 0, own.loop ?? 0);
             if (own.phase === 'tell' && own.attack === m.attack && m.loop(own.loop ?? 0)) tell = { until: own.until, said: `tell of ${m.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
@@ -173,7 +224,8 @@ try {
           if (tell === null) { tells.delete(key); continue; }
           let hand = tells.get(key);
           if (!hand || hand.until !== tell.until) { hand = { from: now, until: tell.until, noted: false }; tells.set(key, hand); }
-          const share = body.elite ? SHARE_ELITE : SHARE_FIGHT;
+          // a moment that names a key is taken in the middle of that key's share of the hand (the keys of a clip share its time evenly)
+          const share = m.key ? (m.key.nth - 0.5) / m.key.of : body.elite ? SHARE_ELITE : SHARE_FIGHT;
           const due = hand.from + Math.floor((hand.until - hand.from) * share);
           if (!hand.noted && now >= due && (!flash || now >= hand.until - 1)) {
             hand.noted = true;
@@ -192,9 +244,10 @@ try {
     const rows = [];
     for (const m of MOMENTS) {
       const t = taken(times[m.words]);
-      if (!t) { console.log(`window moments: ${window}: ${m.words}: NONE in this ride${m.frozen ? ' (the rules never hold it frozen)' : m.attack ? ` (the fight's highest loop: ${loops[m.body] ?? 'no fight'})` : ''}`); continue; }
+      if (!t) { console.log(`window moments: ${window}: ${m.words}: NONE in this ride${m.hit ? ' (the rules send no hit of it that stands clear of the one before)' : m.frozen ? ' (the rules never hold it frozen)' : m.attack ? ` (the fight's highest loop: ${loops[m.body] ?? 'no fight'})` : ''}`); continue; }
       console.log(`window moments: ${window}: ${m.words}: step ${t.step}, tick ${t.tick}, time ${t.nth} of ${t.of}: ${t.why}`);
-      rows.push({ moment: m.words, ...t });
+      if (m.hit) for (const flashing of FLASHINGS) rows.push({ moment: `${m.words}, Flashing ${flashing}`, flashing, ...t });
+      else rows.push({ moment: m.words, ...t });
     }
     rides.push({ window, name, path, replay: { buildCommit: replay.buildCommit, capRow: replay.capRow, view: replay.start.view, steps: replay.steps, end: replay.end, sha256: sha(readFileSync(at(path))) }, rows });
   }
@@ -207,14 +260,16 @@ const made_ = existsSync(at(MADE)) ? JSON.parse(readFileSync(at(MADE), 'utf8')) 
 if (a['no-stills'] === undefined) {
   for (const ride of rides) {
     for (const row of ride.rows) {
-      const file = `${ride.name.replace(/\.json$/, '')}-s${row.step}-${ride.window}.png`;
+      // the capture agent's own name of a view's file: the word of `flashing` in it where it is not the setting's start
+      const word = row.flashing === undefined || row.flashing === FLASHINGS[0] ? null : row.flashing;
+      const file = `${ride.name.replace(/\.json$/, '')}-s${row.step}-${ride.window}${word === null ? '' : `-flashing-${word}`}.png`;
       if (made_[file] === ride.replay.sha256 && existsSync(at(OUT, 'stills', file))) {
         row.file = file;
         row.sha256 = sha(readFileSync(at(OUT, 'stills', file)));
         console.log(`window moments: ${ride.window}: ${row.moment}: ${file}  ${row.sha256.slice(0, 12)}  kept, made before of this ride`);
         continue;
       }
-      const made = spawnSync(process.execPath, [at('tools/view.mjs'), '--replay', ride.path, '--tick', String(row.step), '--window', ride.window, '--out', `${OUT}/stills`], { cwd: at('.'), encoding: 'utf8', maxBuffer: 1 << 26 });
+      const made = spawnSync(process.execPath, [at('tools/view.mjs'), '--replay', ride.path, '--tick', String(row.step), '--window', ride.window, ...(word === null ? [] : ['--flashing', word]), '--out', `${OUT}/stills`], { cwd: at('.'), encoding: 'utf8', maxBuffer: 1 << 26 });
       if (made.status !== 0 || !existsSync(at(OUT, 'stills', file))) { failed = true; console.error(`window moments: ${ride.window}: ${row.moment}: tools/view.mjs wrote no still (exit ${made.status}): ${(made.stderr || made.stdout).trim().split('\n').slice(-3).join(' | ')}`); continue; }
       row.file = file;
       row.sha256 = sha(readFileSync(at(OUT, 'stills', file)));
@@ -227,7 +282,7 @@ if (a['no-stills'] === undefined) {
 
 // (4) the table, in the capture agent's own form
 const lines = [
-  `# Stills for the giants' painter, made by the giants' painter: ${committed.start.level}, rider ${RIDER}, seed ${committed.seed}, each ride BEGUN in its window's own shape`,
+  `# Stills for the giants' painter, made by the giants' painter: ${committed.start.level}, rider ${RIDER}, seed ${SEED}, each ride BEGUN in its window's own shape`,
   '',
   `Tree: ${head}. All MEASURED by src/world/bodies/big/dev/window-moments.mjs: the rides by recordRide and windowStart of tools/lib/judged-ride.mjs, each played again equal from its file; the moments read from the rules' state of each ride played again headless; the stills by tools/view.mjs in the ride's own window (the build of this tree, the packs of public/assets/ as the tree holds them).`,
   '',

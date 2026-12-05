@@ -6,15 +6,19 @@
  "sheets": [
   {
    "file": "common-0.webp",
-   "width": 2048,
-   "height": 1684,
-   "bytes": 2695930,
-   "sha256": "5bd75d6130b9b00b5237be406646f697971ba61a30e305bac7e36375bf40e6dc"
+   "width": 4096,
+   "height": 1232,
+   "bytes": 3678218,
+   "sha256": "d95511e997c7512834b9778f6659719b66d0dbf31fb1b5080ce6363f6a61d8ec"
   }
  ],
  "parts": {
   "body-common": {
    "sizeL": 0.75,
+   "pxPerL": 98.534446
+  },
+  "body-ice": {
+   "sizeL": 2.7528,
    "pxPerL": 98.534446
   },
   "fx-bell": {
@@ -53,6 +57,10 @@
    "setting": "w_flail_ball_radius_L",
    "pxPerL": 98.534446
   },
+  "fx-frost": {
+   "sizeL": 3.6,
+   "pxPerL": 98.534446
+  },
   "fx-greatsword": {
    "sizeL": 2,
    "unitL": 2,
@@ -77,10 +85,20 @@
    "setting": "w_longbow_arrow_radius_L",
    "pxPerL": 98.534446
   },
+  "fx-pulse": {
+   "sizeL": 1.75,
+   "pxPerL": 98.534446
+  },
   "fx-rings": {
    "sizeL": 0.36,
    "unitL": 0.36,
    "setting": "rider_body_radius_L",
+   "pxPerL": 98.534446
+  },
+  "fx-rot": {
+   "sizeL": 3.0672,
+   "unitL": 0.72,
+   "setting": "enemy_lord_body_radius_L",
    "pxPerL": 98.534446
   },
   "fx-steel": {
@@ -117,8 +135,8 @@
  "frames": {
   "body-common/shadow": {
    "sheet": 0,
-   "x": 1932,
-   "y": 1606,
+   "x": 2091,
+   "y": 1188,
    "w": 74,
    "h": 24,
    "wL": 0.75,
@@ -126,10 +144,122 @@
    "ax": 0.5,
    "ay": 0.5
   },
+  "body-ice/chunk": {
+   "sheet": 0,
+   "x": 3996,
+   "y": 1006,
+   "w": 92,
+   "h": 68,
+   "wL": 0.93205,
+   "hL": 0.686394,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-ice/original/t2_ice.png"
+   ]
+  },
+  "body-ice/cluster-1": {
+   "sheet": 0,
+   "x": 334,
+   "y": 575,
+   "w": 192,
+   "h": 271,
+   "wL": 1.950803,
+   "hL": 2.7528,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-ice/original/t2_ice.png"
+   ]
+  },
+  "body-ice/cluster-2": {
+   "sheet": 0,
+   "x": 1250,
+   "y": 575,
+   "w": 167,
+   "h": 224,
+   "wL": 1.697921,
+   "hL": 2.268712,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-ice/original/t2_ice.png"
+   ]
+  },
+  "body-ice/cluster-3": {
+   "sheet": 0,
+   "x": 2698,
+   "y": 575,
+   "w": 164,
+   "h": 150,
+   "wL": 1.661795,
+   "hL": 1.524517,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-ice/original/t2_ice.png"
+   ]
+  },
+  "body-ice/heap": {
+   "sheet": 0,
+   "x": 3825,
+   "y": 1006,
+   "w": 163,
+   "h": 72,
+   "wL": 1.65457,
+   "hL": 0.729745,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-ice/original/t2_ice.png"
+   ]
+  },
+  "body-ice/pane-1": {
+   "sheet": 0,
+   "x": 1743,
+   "y": 575,
+   "w": 83,
+   "h": 209,
+   "wL": 0.838123,
+   "hL": 2.116983,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-ice/original/t2_ice.png"
+   ]
+  },
+  "body-ice/pane-2": {
+   "sheet": 0,
+   "x": 1927,
+   "y": 575,
+   "w": 65,
+   "h": 161,
+   "wL": 0.657493,
+   "hL": 1.632894,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-ice/original/t2_ice.png"
+   ]
+  },
+  "body-ice/row": {
+   "sheet": 0,
+   "x": 1063,
+   "y": 865,
+   "w": 162,
+   "h": 124,
+   "wL": 1.64012,
+   "hL": 1.257184,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-ice/original/t2_ice.png"
+   ]
+  },
   "fx-bell/bolt": {
    "sheet": 0,
-   "x": 450,
-   "y": 916,
+   "x": 1834,
+   "y": 575,
    "w": 85,
    "h": 201,
    "wL": 0.860417,
@@ -142,8 +272,8 @@
   },
   "fx-bell/strike": {
    "sheet": 0,
-   "x": 871,
-   "y": 1316,
+   "x": 266,
+   "y": 1006,
    "w": 111,
    "h": 97,
    "wL": 1.127778,
@@ -170,8 +300,8 @@
   },
   "fx-censer/curls": {
    "sheet": 0,
-   "x": 4,
-   "y": 575,
+   "x": 1865,
+   "y": 4,
    "w": 334,
    "h": 333,
    "wL": 3.3915,
@@ -184,8 +314,8 @@
   },
   "fx-curse/strike": {
    "sheet": 0,
-   "x": 160,
-   "y": 1316,
+   "x": 2870,
+   "y": 865,
    "w": 131,
    "h": 113,
    "wL": 1.33125,
@@ -198,8 +328,8 @@
   },
   "fx-curse/vine": {
    "sheet": 0,
-   "x": 719,
-   "y": 1533,
+   "x": 1369,
+   "y": 1114,
    "w": 246,
    "h": 49,
    "wL": 2.5,
@@ -212,8 +342,8 @@
   },
   "fx-fireball/ball": {
    "sheet": 0,
-   "x": 547,
-   "y": 1533,
+   "x": 1093,
+   "y": 1114,
    "w": 125,
    "h": 50,
    "wL": 1.2675,
@@ -226,8 +356,8 @@
   },
   "fx-fireball/blast": {
    "sheet": 0,
-   "x": 486,
-   "y": 575,
+   "x": 2347,
+   "y": 4,
    "w": 324,
    "h": 327,
    "wL": 3.289,
@@ -240,8 +370,8 @@
   },
   "fx-fireball/embers": {
    "sheet": 0,
-   "x": 818,
-   "y": 575,
+   "x": 3163,
+   "y": 4,
    "w": 289,
    "h": 306,
    "wL": 2.9315,
@@ -254,8 +384,8 @@
   },
   "fx-flail/ball": {
    "sheet": 0,
-   "x": 920,
-   "y": 1441,
+   "x": 2730,
+   "y": 1006,
    "w": 76,
    "h": 80,
    "wL": 0.770327,
@@ -268,8 +398,8 @@
   },
   "fx-flail/chain": {
    "sheet": 0,
-   "x": 706,
-   "y": 1655,
+   "x": 3561,
+   "y": 1188,
    "w": 91,
    "h": 14,
    "wL": 0.919159,
@@ -280,10 +410,178 @@
     "assets-src/fx-flail/original/t1_flail.png"
    ]
   },
+  "fx-frost/breath-45": {
+   "sheet": 0,
+   "x": 2681,
+   "y": 865,
+   "w": 104,
+   "h": 114,
+   "wL": 1.055556,
+   "hL": 1.152778,
+   "ax": -0.513158,
+   "ay": 0.524096,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/breath-55": {
+   "sheet": 0,
+   "x": 1425,
+   "y": 575,
+   "w": 188,
+   "h": 211,
+   "wL": 1.909722,
+   "hL": 2.138889,
+   "ax": -0.309091,
+   "ay": 0.50974,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/breath-60": {
+   "sheet": 0,
+   "x": 2679,
+   "y": 4,
+   "w": 300,
+   "h": 324,
+   "wL": 3.048611,
+   "hL": 3.284722,
+   "ax": -0.179954,
+   "ay": 0.51797,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/fall-45": {
+   "sheet": 0,
+   "x": 2780,
+   "y": 1114,
+   "w": 47,
+   "h": 42,
+   "wL": 0.479167,
+   "hL": 0.430556,
+   "ax": 0.065391,
+   "ay": 0.330452,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/fall-55": {
+   "sheet": 0,
+   "x": 1710,
+   "y": 1114,
+   "w": 47,
+   "h": 47,
+   "wL": 0.472222,
+   "hL": 0.472222,
+   "ax": 0.051647,
+   "ay": 0.536588,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/fall-60": {
+   "sheet": 0,
+   "x": 1226,
+   "y": 1114,
+   "w": 47,
+   "h": 50,
+   "wL": 0.479167,
+   "hL": 0.506944,
+   "ax": 0.065391,
+   "ay": 0.595726,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/front-45": {
+   "sheet": 0,
+   "x": 2835,
+   "y": 1114,
+   "w": 18,
+   "h": 42,
+   "wL": 0.180556,
+   "hL": 0.423611,
+   "ax": -3,
+   "ay": 0.639344,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/front-55": {
+   "sheet": 0,
+   "x": 1236,
+   "y": 1006,
+   "w": 53,
+   "h": 88,
+   "wL": 0.534722,
+   "hL": 0.895833,
+   "ax": -1.103896,
+   "ay": 0.573643,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/front-60": {
+   "sheet": 0,
+   "x": 2166,
+   "y": 575,
+   "w": 105,
+   "h": 157,
+   "wL": 1.069444,
+   "hL": 1.597222,
+   "ax": -0.512987,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/tail-45": {
+   "sheet": 0,
+   "x": 2793,
+   "y": 865,
+   "w": 69,
+   "h": 114,
+   "wL": 0.701389,
+   "hL": 1.152778,
+   "ax": -1.277228,
+   "ay": 0.524096,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/tail-55": {
+   "sheet": 0,
+   "x": 1621,
+   "y": 575,
+   "w": 114,
+   "h": 211,
+   "wL": 1.159722,
+   "hL": 2.138889,
+   "ax": -1.155689,
+   "ay": 0.50974,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-frost/tail-60": {
+   "sheet": 0,
+   "x": 2987,
+   "y": 4,
+   "w": 168,
+   "h": 324,
+   "wL": 1.708333,
+   "hL": 3.284722,
+   "ax": -1.105691,
+   "ay": 0.51797,
+   "from": [
+    "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
   "fx-greatsword/cut-110-1": {
    "sheet": 0,
-   "x": 928,
-   "y": 1175,
+   "x": 756,
+   "y": 865,
    "w": 146,
    "h": 126,
    "wL": 1.486667,
@@ -296,8 +594,8 @@
   },
   "fx-greatsword/cut-110-2": {
    "sheet": 0,
-   "x": 307,
-   "y": 916,
+   "x": 1107,
+   "y": 575,
    "w": 135,
    "h": 228,
    "wL": 1.373333,
@@ -310,8 +608,8 @@
   },
   "fx-greatsword/cut-110-3": {
    "sheet": 0,
-   "x": 346,
-   "y": 575,
+   "x": 2207,
+   "y": 4,
    "w": 132,
    "h": 332,
    "wL": 1.34,
@@ -324,8 +622,8 @@
   },
   "fx-greatsword/cut-120-1": {
    "sheet": 0,
-   "x": 176,
-   "y": 1175,
+   "x": 4,
+   "y": 865,
    "w": 152,
    "h": 133,
    "wL": 1.546667,
@@ -338,8 +636,8 @@
   },
   "fx-greatsword/cut-120-2": {
    "sheet": 0,
-   "x": 158,
-   "y": 916,
+   "x": 958,
+   "y": 575,
    "w": 141,
    "h": 244,
    "wL": 1.433333,
@@ -366,8 +664,8 @@
   },
   "fx-greatsword/cut-125-1": {
    "sheet": 0,
-   "x": 1679,
-   "y": 916,
+   "x": 3587,
+   "y": 575,
    "w": 155,
    "h": 136,
    "wL": 1.573333,
@@ -380,8 +678,8 @@
   },
   "fx-greatsword/cut-125-2": {
    "sheet": 0,
-   "x": 4,
-   "y": 916,
+   "x": 804,
+   "y": 575,
    "w": 146,
    "h": 251,
    "wL": 1.48,
@@ -408,8 +706,8 @@
   },
   "fx-horn/after-60": {
    "sheet": 0,
-   "x": 1115,
-   "y": 575,
+   "x": 3460,
+   "y": 4,
    "w": 325,
    "h": 305,
    "wL": 3.301818,
@@ -436,7 +734,7 @@
   },
   "fx-horn/gust-60": {
    "sheet": 0,
-   "x": 1448,
+   "x": 4,
    "y": 575,
    "w": 322,
    "h": 282,
@@ -464,8 +762,8 @@
   },
   "fx-lance/after": {
    "sheet": 0,
-   "x": 787,
-   "y": 1606,
+   "x": 252,
+   "y": 1188,
    "w": 190,
    "h": 37,
    "wL": 1.932886,
@@ -478,8 +776,8 @@
   },
   "fx-lance/thrust-body": {
    "sheet": 0,
-   "x": 53,
-   "y": 1606,
+   "x": 3230,
+   "y": 1114,
    "w": 190,
    "h": 40,
    "wL": 1.932886,
@@ -492,8 +790,8 @@
   },
   "fx-lance/thrust-tip": {
    "sheet": 0,
-   "x": 383,
-   "y": 1533,
+   "x": 652,
+   "y": 1114,
    "w": 103,
    "h": 61,
    "wL": 1.04698,
@@ -506,8 +804,8 @@
   },
   "fx-longbow/arrow": {
    "sheet": 0,
-   "x": 274,
-   "y": 1655,
+   "x": 2494,
+   "y": 1188,
    "w": 95,
    "h": 20,
    "wL": 0.96,
@@ -516,6 +814,76 @@
    "ay": 0.509615,
    "from": [
     "assets-src/fx-longbow/original/t1_arrow.png"
+   ]
+  },
+  "fx-pulse/crescent-1": {
+   "sheet": 0,
+   "x": 3009,
+   "y": 865,
+   "w": 119,
+   "h": 111,
+   "wL": 1.205388,
+   "hL": 1.121846,
+   "ax": -0.250825,
+   "ay": -0.343972,
+   "from": [
+    "assets-src/fx-pulse/original/t2_pulse.png"
+   ]
+  },
+  "fx-pulse/crescent-2": {
+   "sheet": 0,
+   "x": 1964,
+   "y": 865,
+   "w": 116,
+   "h": 120,
+   "wL": 1.17754,
+   "hL": 1.217322,
+   "ax": 1.320946,
+   "ay": -0.232026,
+   "from": [
+    "assets-src/fx-pulse/original/t2_pulse.png"
+   ]
+  },
+  "fx-pulse/crescent-3": {
+   "sheet": 0,
+   "x": 3136,
+   "y": 865,
+   "w": 119,
+   "h": 111,
+   "wL": 1.209366,
+   "hL": 1.125824,
+   "ax": 1.243421,
+   "ay": 1.342756,
+   "from": [
+    "assets-src/fx-pulse/original/t2_pulse.png"
+   ]
+  },
+  "fx-pulse/crescent-4": {
+   "sheet": 0,
+   "x": 2088,
+   "y": 865,
+   "w": 113,
+   "h": 120,
+   "wL": 1.149693,
+   "hL": 1.213344,
+   "ax": -0.32526,
+   "ay": 1.232787,
+   "from": [
+    "assets-src/fx-pulse/original/t2_pulse.png"
+   ]
+  },
+  "fx-pulse/streak": {
+   "sheet": 0,
+   "x": 3899,
+   "y": 1114,
+   "w": 180,
+   "h": 38,
+   "wL": 1.822005,
+   "hL": 0.381905,
+   "ax": 1,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-pulse/original/t2_pulse.png"
    ]
   },
   "fx-rings/burst": {
@@ -532,10 +900,24 @@
     "assets-src/fx-rings/original/t1_rings.png"
    ]
   },
+  "fx-rings/chip": {
+   "sheet": 0,
+   "x": 960,
+   "y": 1114,
+   "w": 60,
+   "h": 59,
+   "wL": 0.61,
+   "hL": 0.6,
+   "ax": 0.508197,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-rings/original/t1_rings.png"
+   ]
+  },
   "fx-rings/dash": {
    "sheet": 0,
-   "x": 637,
-   "y": 1655,
+   "x": 3318,
+   "y": 1188,
    "w": 61,
    "h": 16,
    "wL": 0.62,
@@ -548,8 +930,8 @@
   },
   "fx-rings/gem": {
    "sheet": 0,
-   "x": 1527,
-   "y": 1175,
+   "x": 1834,
+   "y": 865,
    "w": 122,
    "h": 120,
    "wL": 1.24,
@@ -562,8 +944,8 @@
   },
   "fx-rings/pickup": {
    "sheet": 0,
-   "x": 1235,
-   "y": 1175,
+   "x": 1543,
+   "y": 865,
    "w": 124,
    "h": 121,
    "wL": 1.26,
@@ -576,8 +958,8 @@
   },
   "fx-rings/spark": {
    "sheet": 0,
-   "x": 4,
-   "y": 1606,
+   "x": 3181,
+   "y": 1114,
    "w": 41,
    "h": 41,
    "wL": 0.42,
@@ -588,10 +970,94 @@
     "assets-src/fx-rings/original/t1_rings.png"
    ]
   },
+  "fx-rings/star": {
+   "sheet": 0,
+   "x": 2000,
+   "y": 575,
+   "w": 158,
+   "h": 160,
+   "wL": 1.6,
+   "hL": 1.62,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-rings/original/t1_rings.png"
+   ]
+  },
+  "fx-rings/tick": {
+   "sheet": 0,
+   "x": 634,
+   "y": 1188,
+   "w": 27,
+   "h": 35,
+   "wL": 0.27,
+   "hL": 0.36,
+   "ax": 0.518519,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-rings/original/t1_rings.png"
+   ]
+  },
+  "fx-rot/splash-burst": {
+   "sheet": 0,
+   "x": 3263,
+   "y": 865,
+   "w": 267,
+   "h": 106,
+   "wL": 2.710742,
+   "hL": 1.07352,
+   "ax": 0.5,
+   "ay": 0.592664,
+   "from": [
+    "assets-src/fx-rot/original/t3_rot.png"
+   ]
+  },
+  "fx-rot/splash-sink": {
+   "sheet": 0,
+   "x": 3547,
+   "y": 1006,
+   "w": 270,
+   "h": 73,
+   "wL": 2.739756,
+   "hL": 0.737786,
+   "ax": 0.5,
+   "ay": 0.446629,
+   "from": [
+    "assets-src/fx-rot/original/t3_rot.png"
+   ]
+  },
+  "fx-rot/splash-whole": {
+   "sheet": 0,
+   "x": 1233,
+   "y": 865,
+   "w": 302,
+   "h": 121,
+   "wL": 3.0672,
+   "hL": 1.231025,
+   "ax": 0.5,
+   "ay": 0.707071,
+   "from": [
+    "assets-src/fx-rot/original/t3_rot.png"
+   ]
+  },
+  "fx-rot/stain": {
+   "sheet": 0,
+   "x": 763,
+   "y": 1114,
+   "w": 71,
+   "h": 61,
+   "wL": 0.721206,
+   "hL": 0.617585,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-rot/original/t1_rot.png"
+   ]
+  },
   "fx-steel/blood-1": {
    "sheet": 0,
-   "x": 590,
-   "y": 1175,
+   "x": 418,
+   "y": 865,
    "w": 130,
    "h": 127,
    "wL": 0.614286,
@@ -604,8 +1070,8 @@
   },
   "fx-steel/blood-2": {
    "sheet": 0,
-   "x": 1082,
-   "y": 1175,
+   "x": 910,
+   "y": 865,
    "w": 145,
    "h": 126,
    "wL": 0.682143,
@@ -618,8 +1084,8 @@
   },
   "fx-steel/dust-1": {
    "sheet": 0,
-   "x": 4,
-   "y": 1175,
+   "x": 3890,
+   "y": 575,
    "w": 164,
    "h": 133,
    "wL": 0.775,
@@ -632,8 +1098,8 @@
   },
   "fx-steel/dust-2": {
    "sheet": 0,
-   "x": 1126,
-   "y": 916,
+   "x": 3034,
+   "y": 575,
    "w": 207,
    "h": 143,
    "wL": 0.976786,
@@ -646,8 +1112,8 @@
   },
   "fx-steel/embers": {
    "sheet": 0,
-   "x": 1842,
-   "y": 916,
+   "x": 3750,
+   "y": 575,
    "w": 132,
    "h": 136,
    "wL": 0.621429,
@@ -660,8 +1126,8 @@
   },
   "fx-steel/grit": {
    "sheet": 0,
-   "x": 4,
-   "y": 1316,
+   "x": 2525,
+   "y": 865,
    "w": 148,
    "h": 117,
    "wL": 0.7,
@@ -674,8 +1140,8 @@
   },
   "fx-steel/guard-1": {
    "sheet": 0,
-   "x": 417,
-   "y": 1316,
+   "x": 3656,
+   "y": 865,
    "w": 124,
    "h": 103,
    "wL": 0.583929,
@@ -688,8 +1154,8 @@
   },
   "fx-steel/guard-2": {
    "sheet": 0,
-   "x": 299,
-   "y": 1316,
+   "x": 3538,
+   "y": 865,
    "w": 110,
    "h": 104,
    "wL": 0.521429,
@@ -702,8 +1168,8 @@
   },
   "fx-steel/shards": {
    "sheet": 0,
-   "x": 438,
-   "y": 1175,
+   "x": 266,
+   "y": 865,
    "w": 144,
    "h": 127,
    "wL": 0.678571,
@@ -716,8 +1182,8 @@
   },
   "fx-steel/spark-1": {
    "sheet": 0,
-   "x": 1508,
-   "y": 916,
+   "x": 3416,
+   "y": 575,
    "w": 163,
    "h": 139,
    "wL": 0.767857,
@@ -730,8 +1196,8 @@
   },
   "fx-steel/spark-2": {
    "sheet": 0,
-   "x": 962,
-   "y": 916,
+   "x": 2870,
+   "y": 575,
    "w": 156,
    "h": 144,
    "wL": 0.7375,
@@ -744,8 +1210,8 @@
   },
   "fx-steel/spark-3": {
    "sheet": 0,
-   "x": 1341,
-   "y": 916,
+   "x": 3249,
+   "y": 575,
    "w": 159,
    "h": 142,
    "wL": 0.75,
@@ -758,7 +1224,7 @@
   },
   "fx-sunder/burst": {
    "sheet": 0,
-   "x": 1778,
+   "x": 534,
    "y": 575,
    "w": 262,
    "h": 262,
@@ -772,8 +1238,8 @@
   },
   "fx-trail/trail": {
    "sheet": 0,
-   "x": 543,
-   "y": 916,
+   "x": 2279,
+   "y": 575,
    "w": 148,
    "h": 155,
    "wL": 1.5,
@@ -784,10 +1250,38 @@
     "assets-src/fx-trail/original/t1_trail.png"
    ]
   },
+  "mount-destrier/aura-fleck": {
+   "sheet": 0,
+   "x": 450,
+   "y": 1188,
+   "w": 36,
+   "h": 36,
+   "wL": 0.362018,
+   "hL": 0.362018,
+   "ax": 0.47541,
+   "ay": 0.52041,
+   "from": [
+    "assets-src/mount-destrier/original/t1_rings.png"
+   ]
+  },
+  "mount-destrier/aura-segment": {
+   "sheet": 0,
+   "x": 3449,
+   "y": 1188,
+   "w": 59,
+   "h": 15,
+   "wL": 0.596439,
+   "hL": 0.154303,
+   "ax": 0.5,
+   "ay": 0.577308,
+   "from": [
+    "assets-src/mount-destrier/original/t1_rings.png"
+   ]
+  },
   "mount-destrier/edge-horse-gallop-1": {
    "sheet": 0,
-   "x": 1004,
-   "y": 1441,
+   "x": 2814,
+   "y": 1006,
    "w": 99,
    "h": 79,
    "wL": 1,
@@ -800,8 +1294,8 @@
   },
   "mount-destrier/edge-horse-gallop-2": {
    "sheet": 0,
-   "x": 1940,
-   "y": 1316,
+   "x": 1612,
+   "y": 1006,
    "w": 99,
    "h": 86,
    "wL": 1.002967,
@@ -814,8 +1308,8 @@
   },
   "mount-destrier/edge-horse-gallop-3": {
    "sheet": 0,
-   "x": 1327,
-   "y": 1441,
+   "x": 3137,
+   "y": 1006,
    "w": 130,
    "h": 75,
    "wL": 1.317507,
@@ -828,8 +1322,8 @@
   },
   "mount-destrier/edge-horse-gallop-4": {
    "sheet": 0,
-   "x": 4,
-   "y": 1441,
+   "x": 1719,
+   "y": 1006,
    "w": 119,
    "h": 84,
    "wL": 1.210682,
@@ -842,8 +1336,8 @@
   },
   "mount-destrier/edge-horse-gallop-5": {
    "sheet": 0,
-   "x": 1589,
-   "y": 1316,
+   "x": 984,
+   "y": 1006,
    "w": 111,
    "h": 89,
    "wL": 1.124629,
@@ -856,8 +1350,8 @@
   },
   "mount-destrier/edge-horse-gallop-6": {
    "sheet": 0,
-   "x": 595,
-   "y": 1441,
+   "x": 2310,
+   "y": 1006,
    "w": 101,
    "h": 82,
    "wL": 1.023739,
@@ -870,8 +1364,8 @@
   },
   "mount-destrier/edge-horse-halt-1": {
    "sheet": 0,
-   "x": 549,
-   "y": 1316,
+   "x": 3788,
+   "y": 865,
    "w": 100,
    "h": 102,
    "wL": 1.017804,
@@ -884,8 +1378,8 @@
   },
   "mount-destrier/edge-horse-halt-2": {
    "sheet": 0,
-   "x": 1266,
-   "y": 1316,
+   "x": 661,
+   "y": 1006,
    "w": 101,
    "h": 92,
    "wL": 1.026706,
@@ -898,8 +1392,8 @@
   },
   "mount-destrier/edge-horse-rear-1": {
    "sheet": 0,
-   "x": 336,
-   "y": 1175,
+   "x": 164,
+   "y": 865,
    "w": 94,
    "h": 129,
    "wL": 0.952522,
@@ -912,8 +1406,8 @@
   },
   "mount-destrier/edge-horse-rear-2": {
    "sheet": 0,
-   "x": 699,
-   "y": 916,
+   "x": 2435,
+   "y": 575,
    "w": 79,
    "h": 154,
    "wL": 0.804154,
@@ -926,8 +1420,8 @@
   },
   "mount-destrier/edge-mane-1": {
    "sheet": 0,
-   "x": 112,
-   "y": 1655,
+   "x": 2281,
+   "y": 1188,
    "w": 45,
    "h": 24,
    "wL": 0.459941,
@@ -940,22 +1434,22 @@
   },
   "mount-destrier/edge-mane-2": {
    "sheet": 0,
-   "x": 165,
-   "y": 1655,
-   "w": 44,
-   "h": 24,
-   "wL": 0.442136,
-   "hL": 0.243323,
-   "ax": 0.989799,
-   "ay": 0.31561,
+   "x": 2334,
+   "y": 1188,
+   "w": 43,
+   "h": 23,
+   "wL": 0.439169,
+   "hL": 0.231454,
+   "ax": 0.98973,
+   "ay": 0.306154,
    "from": [
     "assets-src/mount-destrier/original/t2_mane.png"
    ]
   },
   "mount-destrier/edge-mane-3": {
    "sheet": 0,
-   "x": 1657,
-   "y": 1606,
+   "x": 1816,
+   "y": 1188,
    "w": 47,
    "h": 25,
    "wL": 0.477745,
@@ -968,13 +1462,13 @@
   },
   "mount-destrier/edge-tail-1": {
    "sheet": 0,
-   "x": 1490,
-   "y": 1606,
-   "w": 47,
+   "x": 1650,
+   "y": 1188,
+   "w": 46,
    "h": 26,
-   "wL": 0.480712,
+   "wL": 0.47181,
    "hL": 0.267062,
-   "ax": 0.827469,
+   "ax": 0.824214,
    "ay": 0.499222,
    "from": [
     "assets-src/mount-destrier/original/t1_manetail.png"
@@ -982,13 +1476,13 @@
   },
   "mount-destrier/edge-tail-2": {
    "sheet": 0,
-   "x": 217,
-   "y": 1655,
+   "x": 2385,
+   "y": 1188,
    "w": 49,
    "h": 21,
-   "wL": 0.498516,
+   "wL": 0.492582,
    "hL": 0.210682,
-   "ax": 0.828274,
+   "ax": 0.826205,
    "ay": 0.383944,
    "from": [
     "assets-src/mount-destrier/original/t1_manetail.png"
@@ -996,22 +1490,162 @@
   },
   "mount-destrier/edge-tail-3": {
    "sheet": 0,
-   "x": 1433,
-   "y": 1606,
-   "w": 49,
+   "x": 1595,
+   "y": 1188,
+   "w": 47,
    "h": 27,
-   "wL": 0.492582,
+   "wL": 0.480712,
    "hL": 0.272997,
-   "ax": 0.828012,
+   "ax": 0.823765,
    "ay": 0.279022,
    "from": [
     "assets-src/mount-destrier/original/t1_manetail.png"
    ]
   },
+  "mount-destrier/flash-frost-1-horse-gallop-1": {
+   "sheet": 0,
+   "x": 3298,
+   "y": 1188,
+   "w": 12,
+   "h": 17,
+   "wL": 0.124629,
+   "hL": 0.169139,
+   "ax": -3.13,
+   "ay": 3.585789,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/flash-frost-1-horse-gallop-2": {
+   "sheet": 0,
+   "x": 3409,
+   "y": 1188,
+   "w": 12,
+   "h": 16,
+   "wL": 0.121662,
+   "hL": 0.163205,
+   "ax": -3.160976,
+   "ay": 3.781818,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/flash-frost-1-horse-gallop-3": {
+   "sheet": 0,
+   "x": 3541,
+   "y": 1188,
+   "w": 12,
+   "h": 15,
+   "wL": 0.121662,
+   "hL": 0.15727,
+   "ax": -3.341707,
+   "ay": 3.301887,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/flash-frost-1-horse-gallop-4": {
+   "sheet": 0,
+   "x": 3151,
+   "y": 1188,
+   "w": 13,
+   "h": 17,
+   "wL": 0.127596,
+   "hL": 0.172107,
+   "ax": -3.056744,
+   "ay": 3.431034,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/flash-frost-1-horse-gallop-5": {
+   "sheet": 0,
+   "x": 3172,
+   "y": 1188,
+   "w": 13,
+   "h": 17,
+   "wL": 0.130564,
+   "hL": 0.172107,
+   "ax": -3.056364,
+   "ay": 3.827586,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/flash-frost-1-horse-gallop-6": {
+   "sheet": 0,
+   "x": 3193,
+   "y": 1188,
+   "w": 13,
+   "h": 17,
+   "wL": 0.127596,
+   "hL": 0.172107,
+   "ax": -3.007907,
+   "ay": 3.900862,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/flash-frost-1-horse-halt-1": {
+   "sheet": 0,
+   "x": 3214,
+   "y": 1188,
+   "w": 13,
+   "h": 17,
+   "wL": 0.130564,
+   "hL": 0.172107,
+   "ax": -2.652045,
+   "ay": 4.413793,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/flash-frost-1-horse-halt-2": {
+   "sheet": 0,
+   "x": 3429,
+   "y": 1188,
+   "w": 12,
+   "h": 16,
+   "wL": 0.121662,
+   "hL": 0.163205,
+   "ax": -2.975366,
+   "ay": 4.036364,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/flash-frost-1-horse-rear-1": {
+   "sheet": 0,
+   "x": 3387,
+   "y": 1188,
+   "w": 14,
+   "h": 16,
+   "wL": 0.142433,
+   "hL": 0.163205,
+   "ax": -0.5325,
+   "ay": 7.127273,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/flash-frost-1-horse-rear-2": {
+   "sheet": 0,
+   "x": 3660,
+   "y": 1188,
+   "w": 16,
+   "h": 13,
+   "wL": 0.163205,
+   "hL": 0.136499,
+   "ax": 0.529818,
+   "ay": 10.891304,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
   "mount-destrier/flash-horse-gallop-1": {
    "sheet": 0,
-   "x": 1111,
-   "y": 1441,
+   "x": 2921,
+   "y": 1006,
    "w": 100,
    "h": 77,
    "wL": 1.017804,
@@ -1024,8 +1658,8 @@
   },
   "mount-destrier/flash-horse-gallop-2": {
    "sheet": 0,
-   "x": 131,
-   "y": 1441,
+   "x": 1846,
+   "y": 1006,
    "w": 99,
    "h": 84,
    "wL": 1.005935,
@@ -1038,8 +1672,8 @@
   },
   "mount-destrier/flash-horse-gallop-3": {
    "sheet": 0,
-   "x": 1465,
-   "y": 1441,
+   "x": 3275,
+   "y": 1006,
    "w": 128,
    "h": 74,
    "wL": 1.299703,
@@ -1052,8 +1686,8 @@
   },
   "mount-destrier/flash-horse-gallop-4": {
    "sheet": 0,
-   "x": 345,
-   "y": 1441,
+   "x": 2060,
+   "y": 1006,
    "w": 117,
    "h": 82,
    "wL": 1.189911,
@@ -1066,8 +1700,8 @@
   },
   "mount-destrier/flash-horse-gallop-5": {
    "sheet": 0,
-   "x": 1708,
-   "y": 1316,
+   "x": 1297,
+   "y": 1006,
    "w": 108,
    "h": 87,
    "wL": 1.10089,
@@ -1080,8 +1714,8 @@
   },
   "mount-destrier/flash-horse-gallop-6": {
    "sheet": 0,
-   "x": 704,
-   "y": 1441,
+   "x": 2514,
+   "y": 1006,
    "w": 100,
    "h": 80,
    "wL": 1.017804,
@@ -1094,8 +1728,8 @@
   },
   "mount-destrier/flash-horse-halt-1": {
    "sheet": 0,
-   "x": 657,
-   "y": 1316,
+   "x": 3896,
+   "y": 865,
    "w": 99,
    "h": 100,
    "wL": 1.005935,
@@ -1108,8 +1742,8 @@
   },
   "mount-destrier/flash-horse-halt-2": {
    "sheet": 0,
-   "x": 1375,
-   "y": 1316,
+   "x": 770,
+   "y": 1006,
    "w": 99,
    "h": 90,
    "wL": 1.008902,
@@ -1122,8 +1756,8 @@
   },
   "mount-destrier/flash-horse-rear-1": {
    "sheet": 0,
-   "x": 728,
-   "y": 1175,
+   "x": 556,
+   "y": 865,
    "w": 92,
    "h": 127,
    "wL": 0.931751,
@@ -1136,8 +1770,8 @@
   },
   "mount-destrier/flash-horse-rear-2": {
    "sheet": 0,
-   "x": 786,
-   "y": 916,
+   "x": 2522,
+   "y": 575,
    "w": 80,
    "h": 152,
    "wL": 0.807122,
@@ -1150,8 +1784,8 @@
   },
   "mount-destrier/flash-mane-1": {
    "sheet": 0,
-   "x": 1712,
-   "y": 1606,
+   "x": 1871,
+   "y": 1188,
    "w": 47,
    "h": 25,
    "wL": 0.480712,
@@ -1164,8 +1798,8 @@
   },
   "mount-destrier/flash-mane-2": {
    "sheet": 0,
-   "x": 1325,
-   "y": 1606,
+   "x": 1288,
+   "y": 1188,
    "w": 46,
    "h": 29,
    "wL": 0.465875,
@@ -1178,8 +1812,8 @@
   },
   "mount-destrier/flash-mane-3": {
    "sheet": 0,
-   "x": 1545,
-   "y": 1606,
+   "x": 1704,
+   "y": 1188,
    "w": 48,
    "h": 25,
    "wL": 0.489614,
@@ -1192,8 +1826,8 @@
   },
   "mount-destrier/flash-tail-1": {
    "sheet": 0,
-   "x": 4,
-   "y": 1655,
+   "x": 2173,
+   "y": 1188,
    "w": 46,
    "h": 24,
    "wL": 0.462908,
@@ -1206,8 +1840,8 @@
   },
   "mount-destrier/flash-tail-2": {
    "sheet": 0,
-   "x": 377,
-   "y": 1655,
+   "x": 2705,
+   "y": 1188,
    "w": 47,
    "h": 19,
    "wL": 0.477745,
@@ -1220,8 +1854,8 @@
   },
   "mount-destrier/flash-tail-3": {
    "sheet": 0,
-   "x": 1767,
-   "y": 1606,
+   "x": 1926,
+   "y": 1188,
    "w": 47,
    "h": 25,
    "wL": 0.474777,
@@ -1232,10 +1866,150 @@
     "assets-src/mount-destrier/original/t1_manetail.png"
    ]
   },
+  "mount-destrier/frost-1-horse-gallop-1": {
+   "sheet": 0,
+   "x": 2957,
+   "y": 1188,
+   "w": 13,
+   "h": 18,
+   "wL": 0.136499,
+   "hL": 0.178042,
+   "ax": -2.857826,
+   "ay": 3.4065,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/frost-1-horse-gallop-2": {
+   "sheet": 0,
+   "x": 3235,
+   "y": 1188,
+   "w": 13,
+   "h": 17,
+   "wL": 0.133531,
+   "hL": 0.172107,
+   "ax": -2.88,
+   "ay": 3.586207,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/frost-1-horse-gallop-3": {
+   "sheet": 0,
+   "x": 3256,
+   "y": 1188,
+   "w": 13,
+   "h": 17,
+   "wL": 0.133531,
+   "hL": 0.169139,
+   "ax": -3.044667,
+   "ay": 3.070175,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/frost-1-horse-gallop-4": {
+   "sheet": 0,
+   "x": 2869,
+   "y": 1188,
+   "w": 14,
+   "h": 18,
+   "wL": 0.139466,
+   "hL": 0.181009,
+   "ax": -2.796596,
+   "ay": 3.262295,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/frost-1-horse-gallop-5": {
+   "sheet": 0,
+   "x": 2891,
+   "y": 1188,
+   "w": 14,
+   "h": 18,
+   "wL": 0.142433,
+   "hL": 0.183976,
+   "ax": -2.801667,
+   "ay": 3.580645,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/frost-1-horse-gallop-6": {
+   "sheet": 0,
+   "x": 2913,
+   "y": 1188,
+   "w": 14,
+   "h": 18,
+   "wL": 0.139466,
+   "hL": 0.181009,
+   "ax": -2.751915,
+   "ay": 3.709016,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/frost-1-horse-halt-1": {
+   "sheet": 0,
+   "x": 2935,
+   "y": 1188,
+   "w": 14,
+   "h": 18,
+   "wL": 0.142433,
+   "hL": 0.181009,
+   "ax": -2.431042,
+   "ay": 4.196721,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/frost-1-horse-halt-2": {
+   "sheet": 0,
+   "x": 3277,
+   "y": 1188,
+   "w": 13,
+   "h": 17,
+   "wL": 0.133531,
+   "hL": 0.172107,
+   "ax": -2.710889,
+   "ay": 3.827586,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/frost-1-horse-rear-1": {
+   "sheet": 0,
+   "x": 3128,
+   "y": 1188,
+   "w": 15,
+   "h": 17,
+   "wL": 0.148368,
+   "hL": 0.172107,
+   "ax": -0.4912,
+   "ay": 6.810345,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
+  "mount-destrier/frost-1-horse-rear-2": {
+   "sheet": 0,
+   "x": 3516,
+   "y": 1188,
+   "w": 17,
+   "h": 15,
+   "wL": 0.169139,
+   "hL": 0.148368,
+   "ax": 0.493684,
+   "ay": 10.08,
+   "from": [
+    "assets-src/mount-destrier/original/t2_frost.png"
+   ]
+  },
   "mount-destrier/horse-gallop-1": {
    "sheet": 0,
-   "x": 1219,
-   "y": 1441,
+   "x": 3029,
+   "y": 1006,
    "w": 100,
    "h": 77,
    "wL": 1.017804,
@@ -1248,8 +2022,8 @@
   },
   "mount-destrier/horse-gallop-2": {
    "sheet": 0,
-   "x": 238,
-   "y": 1441,
+   "x": 1953,
+   "y": 1006,
    "w": 99,
    "h": 84,
    "wL": 1.005935,
@@ -1262,8 +2036,8 @@
   },
   "mount-destrier/horse-gallop-3": {
    "sheet": 0,
-   "x": 1601,
-   "y": 1441,
+   "x": 3411,
+   "y": 1006,
    "w": 128,
    "h": 74,
    "wL": 1.299703,
@@ -1276,8 +2050,8 @@
   },
   "mount-destrier/horse-gallop-4": {
    "sheet": 0,
-   "x": 470,
-   "y": 1441,
+   "x": 2185,
+   "y": 1006,
    "w": 117,
    "h": 82,
    "wL": 1.189911,
@@ -1290,8 +2064,8 @@
   },
   "mount-destrier/horse-gallop-5": {
    "sheet": 0,
-   "x": 1824,
-   "y": 1316,
+   "x": 1413,
+   "y": 1006,
    "w": 108,
    "h": 87,
    "wL": 1.10089,
@@ -1304,8 +2078,8 @@
   },
   "mount-destrier/horse-gallop-6": {
    "sheet": 0,
-   "x": 812,
-   "y": 1441,
+   "x": 2622,
+   "y": 1006,
    "w": 100,
    "h": 80,
    "wL": 1.017804,
@@ -1318,8 +2092,8 @@
   },
   "mount-destrier/horse-halt-1": {
    "sheet": 0,
-   "x": 764,
-   "y": 1316,
+   "x": 4,
+   "y": 1006,
    "w": 99,
    "h": 100,
    "wL": 1.005935,
@@ -1332,8 +2106,8 @@
   },
   "mount-destrier/horse-halt-2": {
    "sheet": 0,
-   "x": 1482,
-   "y": 1316,
+   "x": 877,
+   "y": 1006,
    "w": 99,
    "h": 90,
    "wL": 1.008902,
@@ -1346,8 +2120,8 @@
   },
   "mount-destrier/horse-rear-1": {
    "sheet": 0,
-   "x": 828,
-   "y": 1175,
+   "x": 656,
+   "y": 865,
    "w": 92,
    "h": 127,
    "wL": 0.931751,
@@ -1360,8 +2134,8 @@
   },
   "mount-destrier/horse-rear-2": {
    "sheet": 0,
-   "x": 874,
-   "y": 916,
+   "x": 2610,
+   "y": 575,
    "w": 80,
    "h": 152,
    "wL": 0.807122,
@@ -1374,8 +2148,8 @@
   },
   "mount-destrier/mane-1": {
    "sheet": 0,
-   "x": 1822,
-   "y": 1606,
+   "x": 1981,
+   "y": 1188,
    "w": 47,
    "h": 25,
    "wL": 0.480712,
@@ -1388,8 +2162,8 @@
   },
   "mount-destrier/mane-2": {
    "sheet": 0,
-   "x": 1379,
-   "y": 1606,
+   "x": 1342,
+   "y": 1188,
    "w": 46,
    "h": 29,
    "wL": 0.465875,
@@ -1402,8 +2176,8 @@
   },
   "mount-destrier/mane-3": {
    "sheet": 0,
-   "x": 1601,
-   "y": 1606,
+   "x": 1760,
+   "y": 1188,
    "w": 48,
    "h": 25,
    "wL": 0.489614,
@@ -1414,10 +2188,234 @@
     "assets-src/mount-destrier/original/t2_mane.png"
    ]
   },
+  "mount-destrier/rim-horse-gallop-1": {
+   "sheet": 0,
+   "x": 3799,
+   "y": 1114,
+   "w": 92,
+   "h": 39,
+   "wL": 0.937685,
+   "hL": 0.397626,
+   "ax": 0.539684,
+   "ay": 1.935746,
+   "from": [
+    "assets-src/mount-destrier/original/t2_horse.png"
+   ]
+  },
+  "mount-destrier/rim-horse-gallop-2": {
+   "sheet": 0,
+   "x": 1496,
+   "y": 1188,
+   "w": 91,
+   "h": 27,
+   "wL": 0.922849,
+   "hL": 0.272997,
+   "ax": 0.541479,
+   "ay": 2.847826,
+   "from": [
+    "assets-src/mount-destrier/original/t2_horse.png"
+   ]
+  },
+  "mount-destrier/rim-horse-gallop-3": {
+   "sheet": 0,
+   "x": 848,
+   "y": 1188,
+   "w": 92,
+   "h": 30,
+   "wL": 0.937685,
+   "hL": 0.308605,
+   "ax": 0.528449,
+   "ay": 2.173077,
+   "from": [
+    "assets-src/mount-destrier/original/t2_horse.png"
+   ]
+  },
+  "mount-destrier/rim-horse-gallop-4": {
+   "sheet": 0,
+   "x": 1396,
+   "y": 1188,
+   "w": 92,
+   "h": 27,
+   "wL": 0.928783,
+   "hL": 0.275964,
+   "ax": 0.535335,
+   "ay": 2.731183,
+   "from": [
+    "assets-src/mount-destrier/original/t2_horse.png"
+   ]
+  },
+  "mount-destrier/rim-horse-gallop-5": {
+   "sheet": 0,
+   "x": 2307,
+   "y": 1114,
+   "w": 99,
+   "h": 44,
+   "wL": 1.002967,
+   "hL": 0.448071,
+   "ax": 0.569586,
+   "ay": 1.794702,
+   "from": [
+    "assets-src/mount-destrier/original/t2_horse.png"
+   ]
+  },
+  "mount-destrier/rim-horse-gallop-6": {
+   "sheet": 0,
+   "x": 2414,
+   "y": 1114,
+   "w": 90,
+   "h": 44,
+   "wL": 0.916914,
+   "hL": 0.448071,
+   "ax": 0.549061,
+   "ay": 1.82947,
+   "from": [
+    "assets-src/mount-destrier/original/t2_horse.png"
+   ]
+  },
+  "mount-destrier/rim-horse-halt-1": {
+   "sheet": 0,
+   "x": 3005,
+   "y": 1114,
+   "w": 88,
+   "h": 41,
+   "wL": 0.893175,
+   "hL": 0.41543,
+   "ax": 0.585748,
+   "ay": 2.264286,
+   "from": [
+    "assets-src/mount-destrier/original/t3_halt.png"
+   ]
+  },
+  "mount-destrier/rim-horse-halt-2": {
+   "sheet": 0,
+   "x": 747,
+   "y": 1188,
+   "w": 93,
+   "h": 31,
+   "wL": 0.940653,
+   "hL": 0.31454,
+   "ax": 0.555237,
+   "ay": 2.669811,
+   "from": [
+    "assets-src/mount-destrier/original/t3_halt.png"
+   ]
+  },
+  "mount-destrier/rim-horse-rear-1": {
+   "sheet": 0,
+   "x": 2419,
+   "y": 1006,
+   "w": 87,
+   "h": 81,
+   "wL": 0.881306,
+   "hL": 0.821958,
+   "ax": 0.725387,
+   "ay": 1.476534,
+   "from": [
+    "assets-src/mount-destrier/original/t4_rear.png"
+   ]
+  },
+  "mount-destrier/rim-horse-rear-2": {
+   "sheet": 0,
+   "x": 1529,
+   "y": 1006,
+   "w": 75,
+   "h": 87,
+   "wL": 0.759644,
+   "hL": 0.88724,
+   "ax": 0.680234,
+   "ay": 1.652174,
+   "from": [
+    "assets-src/mount-destrier/original/t4_rear.png"
+   ]
+  },
+  "mount-destrier/rim-mane-1": {
+   "sheet": 0,
+   "x": 2652,
+   "y": 1188,
+   "w": 45,
+   "h": 20,
+   "wL": 0.459941,
+   "hL": 0.207715,
+   "ax": 0.966129,
+   "ay": 0.239143,
+   "from": [
+    "assets-src/mount-destrier/original/t2_mane.png"
+   ]
+  },
+  "mount-destrier/rim-mane-2": {
+   "sheet": 0,
+   "x": 2442,
+   "y": 1188,
+   "w": 44,
+   "h": 21,
+   "wL": 0.442136,
+   "hL": 0.216617,
+   "ax": 0.962953,
+   "ay": 0.313425,
+   "from": [
+    "assets-src/mount-destrier/original/t2_mane.png"
+   ]
+  },
+  "mount-destrier/rim-mane-3": {
+   "sheet": 0,
+   "x": 2597,
+   "y": 1188,
+   "w": 47,
+   "h": 20,
+   "wL": 0.474777,
+   "hL": 0.198813,
+   "ax": 0.974188,
+   "ay": 0.279254,
+   "from": [
+    "assets-src/mount-destrier/original/t2_mane.png"
+   ]
+  },
+  "mount-destrier/rim-tail-1": {
+   "sheet": 0,
+   "x": 3684,
+   "y": 1188,
+   "w": 44,
+   "h": 12,
+   "wL": 0.451039,
+   "hL": 0.121662,
+   "ax": 0.862171,
+   "ay": 0.998293,
+   "from": [
+    "assets-src/mount-destrier/original/t1_manetail.png"
+   ]
+  },
+  "mount-destrier/rim-tail-2": {
+   "sheet": 0,
+   "x": 3736,
+   "y": 1188,
+   "w": 45,
+   "h": 10,
+   "wL": 0.456973,
+   "hL": 0.097923,
+   "ax": 0.858117,
+   "ay": 0.704848,
+   "from": [
+    "assets-src/mount-destrier/original/t1_manetail.png"
+   ]
+  },
+  "mount-destrier/rim-tail-3": {
+   "sheet": 0,
+   "x": 2815,
+   "y": 1188,
+   "w": 46,
+   "h": 19,
+   "wL": 0.462908,
+   "hL": 0.192878,
+   "ax": 0.861859,
+   "ay": 0.333385,
+   "from": [
+    "assets-src/mount-destrier/original/t1_manetail.png"
+   ]
+  },
   "mount-destrier/tail-1": {
    "sheet": 0,
-   "x": 58,
-   "y": 1655,
+   "x": 2227,
+   "y": 1188,
    "w": 46,
    "h": 24,
    "wL": 0.462908,
@@ -1430,8 +2428,8 @@
   },
   "mount-destrier/tail-2": {
    "sheet": 0,
-   "x": 432,
-   "y": 1655,
+   "x": 2760,
+   "y": 1188,
    "w": 47,
    "h": 19,
    "wL": 0.477745,
@@ -1444,8 +2442,8 @@
   },
   "mount-destrier/tail-3": {
    "sheet": 0,
-   "x": 1877,
-   "y": 1606,
+   "x": 2036,
+   "y": 1188,
    "w": 47,
    "h": 25,
    "wL": 0.474777,
@@ -1458,8 +2456,8 @@
   },
   "rider/cape-1": {
    "sheet": 0,
-   "x": 1432,
-   "y": 1533,
+   "x": 2137,
+   "y": 1114,
    "w": 77,
    "h": 45,
    "wL": 0.783996,
@@ -1472,8 +2470,8 @@
   },
   "rider/cape-2": {
    "sheet": 0,
-   "x": 1693,
-   "y": 1533,
+   "x": 2602,
+   "y": 1114,
    "w": 81,
    "h": 42,
    "wL": 0.822925,
@@ -1486,8 +2484,8 @@
   },
   "rider/cape-3": {
    "sheet": 0,
-   "x": 623,
-   "y": 1606,
+   "x": 88,
+   "y": 1188,
    "w": 74,
    "h": 38,
    "wL": 0.749392,
@@ -1500,8 +2498,8 @@
   },
   "rider/cape-hang-1": {
    "sheet": 0,
-   "x": 1737,
-   "y": 1441,
+   "x": 4,
+   "y": 1114,
    "w": 60,
    "h": 66,
    "wL": 0.609895,
@@ -1514,8 +2512,8 @@
   },
   "rider/cape-hang-2": {
    "sheet": 0,
-   "x": 1942,
-   "y": 1441,
+   "x": 208,
+   "y": 1114,
    "w": 59,
    "h": 65,
    "wL": 0.596918,
@@ -1528,8 +2526,8 @@
   },
   "rider/cape-hang-3": {
    "sheet": 0,
-   "x": 71,
-   "y": 1533,
+   "x": 342,
+   "y": 1114,
    "w": 43,
    "h": 65,
    "wL": 0.434712,
@@ -1542,13 +2540,13 @@
   },
   "rider/edge-cape-1": {
    "sheet": 0,
-   "x": 973,
-   "y": 1533,
+   "x": 1623,
+   "y": 1114,
    "w": 79,
    "h": 47,
-   "wL": 0.802379,
+   "wL": 0.798054,
    "hL": 0.475804,
-   "ax": 0.960889,
+   "ax": 0.960678,
    "ay": 0.243977,
    "from": [
     "assets-src/rider/original/t1_rider.png"
@@ -1556,13 +2554,13 @@
   },
   "rider/edge-cape-2": {
    "sheet": 0,
-   "x": 1602,
-   "y": 1533,
-   "w": 83,
+   "x": 2512,
+   "y": 1114,
+   "w": 82,
    "h": 43,
-   "wL": 0.840227,
+   "wL": 0.831576,
    "hL": 0.440119,
-   "ax": 0.961519,
+   "ax": 0.961118,
    "ay": 0.185676,
    "from": [
     "assets-src/rider/original/t1_rider.png"
@@ -1570,13 +2568,13 @@
   },
   "rider/edge-cape-3": {
    "sheet": 0,
-   "x": 539,
-   "y": 1606,
-   "w": 76,
+   "x": 3716,
+   "y": 1114,
+   "w": 75,
    "h": 40,
-   "wL": 0.767775,
+   "wL": 0.756961,
    "hL": 0.406596,
-   "ax": 0.960239,
+   "ax": 0.959671,
    "ay": 0.143936,
    "from": [
     "assets-src/rider/original/t1_rider.png"
@@ -1584,8 +2582,8 @@
   },
   "rider/edge-cape-hang-1": {
    "sheet": 0,
-   "x": 313,
-   "y": 1533,
+   "x": 582,
+   "y": 1114,
    "w": 62,
    "h": 62,
    "wL": 0.628278,
@@ -1598,13 +2596,13 @@
   },
   "rider/edge-cape-hang-2": {
    "sheet": 0,
-   "x": 1873,
-   "y": 1441,
-   "w": 61,
+   "x": 140,
+   "y": 1114,
+   "w": 60,
    "h": 65,
-   "wL": 0.616383,
+   "wL": 0.610976,
    "hL": 0.662882,
-   "ax": 0.933018,
+   "ax": 0.932425,
    "ay": 0.057357,
    "from": [
     "assets-src/rider/original/t3_cape.png"
@@ -1612,8 +2610,8 @@
   },
   "rider/edge-cape-hang-3": {
    "sheet": 0,
-   "x": 494,
-   "y": 1533,
+   "x": 842,
+   "y": 1114,
    "w": 45,
    "h": 61,
    "wL": 0.454177,
@@ -1626,27 +2624,27 @@
   },
   "rider/edge-fall-1": {
    "sheet": 0,
-   "x": 1367,
-   "y": 1175,
-   "w": 152,
+   "x": 1675,
+   "y": 865,
+   "w": 151,
    "h": 120,
-   "wL": 1.544201,
-   "hL": 1.221952,
-   "ax": 0.485644,
-   "ay": 0.703867,
+   "wL": 1.533387,
+   "hL": 1.218708,
+   "ax": 0.489069,
+   "ay": 0.703079,
    "from": [
     "assets-src/rider/original/t4_fall.png"
    ]
   },
   "rider/edge-fall-2": {
    "sheet": 0,
-   "x": 1871,
-   "y": 1533,
-   "w": 138,
+   "x": 2861,
+   "y": 1114,
+   "w": 136,
    "h": 41,
-   "wL": 1.400378,
+   "wL": 1.385239,
    "hL": 0.419573,
-   "ax": 0.544888,
+   "ax": 0.547721,
    "ay": 0.709845,
    "from": [
     "assets-src/rider/original/t4_fall.png"
@@ -1654,22 +2652,22 @@
   },
   "rider/edge-knight": {
    "sheet": 0,
-   "x": 173,
-   "y": 1533,
-   "w": 132,
-   "h": 64,
-   "wL": 1.337659,
-   "hL": 0.654231,
-   "ax": 0.219887,
-   "ay": 0.950413,
+   "x": 444,
+   "y": 1114,
+   "w": 130,
+   "h": 63,
+   "wL": 1.316031,
+   "hL": 0.635848,
+   "ax": 0.215283,
+   "ay": 0.977891,
    "from": [
     "assets-src/rider/original/t2_rider.png"
    ]
   },
   "rider/fall-1": {
    "sheet": 0,
-   "x": 1657,
-   "y": 1175,
+   "x": 2209,
+   "y": 865,
    "w": 150,
    "h": 119,
    "wL": 1.526899,
@@ -1682,8 +2680,8 @@
   },
   "rider/fall-2": {
    "sheet": 0,
-   "x": 251,
-   "y": 1606,
+   "x": 3428,
+   "y": 1114,
    "w": 136,
    "h": 40,
    "wL": 1.381995,
@@ -1696,8 +2694,8 @@
   },
   "rider/flash-cape-1": {
    "sheet": 0,
-   "x": 1517,
-   "y": 1533,
+   "x": 2222,
+   "y": 1114,
    "w": 77,
    "h": 45,
    "wL": 0.783996,
@@ -1710,8 +2708,8 @@
   },
   "rider/flash-cape-2": {
    "sheet": 0,
-   "x": 1782,
-   "y": 1533,
+   "x": 2691,
+   "y": 1114,
    "w": 81,
    "h": 42,
    "wL": 0.822925,
@@ -1724,8 +2722,8 @@
   },
   "rider/flash-cape-3": {
    "sheet": 0,
-   "x": 705,
-   "y": 1606,
+   "x": 170,
+   "y": 1188,
    "w": 74,
    "h": 38,
    "wL": 0.749392,
@@ -1738,8 +2736,8 @@
   },
   "rider/flash-cape-hang-1": {
    "sheet": 0,
-   "x": 1805,
-   "y": 1441,
+   "x": 72,
+   "y": 1114,
    "w": 60,
    "h": 66,
    "wL": 0.609895,
@@ -1752,8 +2750,8 @@
   },
   "rider/flash-cape-hang-2": {
    "sheet": 0,
-   "x": 4,
-   "y": 1533,
+   "x": 275,
+   "y": 1114,
    "w": 59,
    "h": 65,
    "wL": 0.596918,
@@ -1766,8 +2764,8 @@
   },
   "rider/flash-cape-hang-3": {
    "sheet": 0,
-   "x": 122,
-   "y": 1533,
+   "x": 393,
+   "y": 1114,
    "w": 43,
    "h": 65,
    "wL": 0.434712,
@@ -1780,8 +2778,8 @@
   },
   "rider/flash-fall-1": {
    "sheet": 0,
-   "x": 1815,
-   "y": 1175,
+   "x": 2367,
+   "y": 865,
    "w": 150,
    "h": 119,
    "wL": 1.526899,
@@ -1794,8 +2792,8 @@
   },
   "rider/flash-fall-2": {
    "sheet": 0,
-   "x": 395,
-   "y": 1606,
+   "x": 3572,
+   "y": 1114,
    "w": 136,
    "h": 40,
    "wL": 1.381995,
@@ -1808,8 +2806,8 @@
   },
   "rider/flash-knight": {
    "sheet": 0,
-   "x": 990,
-   "y": 1316,
+   "x": 385,
+   "y": 1006,
    "w": 130,
    "h": 95,
    "wL": 1.318194,
@@ -1822,8 +2820,8 @@
   },
   "rider/knight": {
    "sheet": 0,
-   "x": 1128,
-   "y": 1316,
+   "x": 523,
+   "y": 1006,
    "w": 130,
    "h": 95,
    "wL": 1.318194,
@@ -1834,10 +2832,136 @@
     "assets-src/rider/original/t2_rider.png"
    ]
   },
+  "rider/rim-cape-1": {
+   "sheet": 0,
+   "x": 3101,
+   "y": 1114,
+   "w": 72,
+   "h": 41,
+   "wL": 0.731008,
+   "hL": 0.416329,
+   "ax": 1.007367,
+   "ay": 0.255455,
+   "from": [
+    "assets-src/rider/original/t1_rider.png"
+   ]
+  },
+  "rider/rim-cape-2": {
+   "sheet": 0,
+   "x": 4,
+   "y": 1188,
+   "w": 76,
+   "h": 38,
+   "wL": 0.766694,
+   "hL": 0.381725,
+   "ax": 1.012835,
+   "ay": 0.191416,
+   "from": [
+    "assets-src/rider/original/t1_rider.png"
+   ]
+  },
+  "rider/rim-cape-3": {
+   "sheet": 0,
+   "x": 669,
+   "y": 1188,
+   "w": 70,
+   "h": 33,
+   "wL": 0.706137,
+   "hL": 0.334144,
+   "ax": 1.002711,
+   "ay": 0.146019,
+   "from": [
+    "assets-src/rider/original/t1_rider.png"
+   ]
+  },
+  "rider/rim-cape-hang-1": {
+   "sheet": 0,
+   "x": 1028,
+   "y": 1114,
+   "w": 57,
+   "h": 59,
+   "wL": 0.576372,
+   "hL": 0.596918,
+   "ax": 0.967036,
+   "ay": 0.048207,
+   "from": [
+    "assets-src/rider/original/t3_cape.png"
+   ]
+  },
+  "rider/rim-cape-hang-2": {
+   "sheet": 0,
+   "x": 895,
+   "y": 1114,
+   "w": 57,
+   "h": 60,
+   "wL": 0.576372,
+   "hL": 0.605569,
+   "ax": 0.969644,
+   "ay": 0.046714,
+   "from": [
+    "assets-src/rider/original/t3_cape.png"
+   ]
+  },
+  "rider/rim-cape-hang-3": {
+   "sheet": 0,
+   "x": 1281,
+   "y": 1114,
+   "w": 41,
+   "h": 50,
+   "wL": 0.415247,
+   "hL": 0.505001,
+   "ax": 0.961354,
+   "ay": 0.051863,
+   "from": [
+    "assets-src/rider/original/t3_cape.png"
+   ]
+  },
+  "rider/rim-fall-1": {
+   "sheet": 0,
+   "x": 111,
+   "y": 1006,
+   "w": 147,
+   "h": 99,
+   "wL": 1.491214,
+   "hL": 1.006759,
+   "ax": 0.496374,
+   "ay": 0.843577,
+   "from": [
+    "assets-src/rider/original/t4_fall.png"
+   ]
+  },
+  "rider/rim-fall-2": {
+   "sheet": 0,
+   "x": 494,
+   "y": 1188,
+   "w": 132,
+   "h": 35,
+   "wL": 1.339822,
+   "hL": 0.357935,
+   "ax": 0.562252,
+   "ay": 0.807915,
+   "from": [
+    "assets-src/rider/original/t4_fall.png"
+   ]
+  },
+  "rider/rim-knight": {
+   "sheet": 0,
+   "x": 1103,
+   "y": 1006,
+   "w": 125,
+   "h": 88,
+   "wL": 1.270614,
+   "hL": 0.896459,
+   "ax": 0.218723,
+   "ay": 0.68275,
+   "from": [
+    "assets-src/rider/original/t2_rider.png"
+   ]
+  },
   "ui-kit/digit_0": {
    "sheet": 0,
-   "x": 1060,
-   "y": 1533,
+   "x": 1765,
+   "y": 1114,
    "w": 35,
    "h": 47,
    "wL": 0.355765,
@@ -1847,8 +2971,8 @@
   },
   "ui-kit/digit_1": {
    "sheet": 0,
-   "x": 1273,
-   "y": 1533,
+   "x": 1978,
+   "y": 1114,
    "w": 30,
    "h": 47,
    "wL": 0.306353,
@@ -1858,8 +2982,8 @@
   },
   "ui-kit/digit_2": {
    "sheet": 0,
-   "x": 1311,
-   "y": 1533,
+   "x": 2016,
+   "y": 1114,
    "w": 33,
    "h": 46,
    "wL": 0.336,
@@ -1869,8 +2993,8 @@
   },
   "ui-kit/digit_3": {
    "sheet": 0,
-   "x": 1393,
-   "y": 1533,
+   "x": 2098,
+   "y": 1114,
    "w": 31,
    "h": 46,
    "wL": 0.316235,
@@ -1880,8 +3004,8 @@
   },
   "ui-kit/digit_4": {
    "sheet": 0,
-   "x": 1103,
-   "y": 1533,
+   "x": 1808,
+   "y": 1114,
    "w": 35,
    "h": 47,
    "wL": 0.355765,
@@ -1891,8 +3015,8 @@
   },
   "ui-kit/digit_5": {
    "sheet": 0,
-   "x": 680,
-   "y": 1533,
+   "x": 1330,
+   "y": 1114,
    "w": 31,
    "h": 50,
    "wL": 0.316235,
@@ -1902,8 +3026,8 @@
   },
   "ui-kit/digit_6": {
    "sheet": 0,
-   "x": 1146,
-   "y": 1533,
+   "x": 1851,
+   "y": 1114,
    "w": 35,
    "h": 47,
    "wL": 0.355765,
@@ -1913,8 +3037,8 @@
   },
   "ui-kit/digit_7": {
    "sheet": 0,
-   "x": 1352,
-   "y": 1533,
+   "x": 2057,
+   "y": 1114,
    "w": 33,
    "h": 46,
    "wL": 0.336,
@@ -1924,8 +3048,8 @@
   },
   "ui-kit/digit_8": {
    "sheet": 0,
-   "x": 1232,
-   "y": 1533,
+   "x": 1937,
+   "y": 1114,
    "w": 33,
    "h": 47,
    "wL": 0.336,
@@ -1935,8 +3059,8 @@
   },
   "ui-kit/digit_9": {
    "sheet": 0,
-   "x": 1189,
-   "y": 1533,
+   "x": 1894,
+   "y": 1114,
    "w": 35,
    "h": 47,
    "wL": 0.355765,
@@ -1946,8 +3070,8 @@
   },
   "ui-kit/health_fill": {
    "sheet": 0,
-   "x": 487,
-   "y": 1655,
+   "x": 2978,
+   "y": 1188,
    "w": 142,
    "h": 17,
    "wL": 1.442824,
@@ -1957,8 +3081,8 @@
   },
   "ui-kit/health_rim": {
    "sheet": 0,
-   "x": 985,
-   "y": 1606,
+   "x": 948,
+   "y": 1188,
    "w": 162,
    "h": 29,
    "wL": 1.640471,
@@ -1971,8 +3095,8 @@
   },
   "ui-kit/health_track": {
    "sheet": 0,
-   "x": 1155,
-   "y": 1606,
+   "x": 1118,
+   "y": 1188,
    "w": 162,
    "h": 29,
    "wL": 1.640471,
@@ -1988,6 +3112,15 @@
  "sources": {
   "assets-src/body-common/part.json": "837cbec6d23d4569ee8cfe55b23c7228deb676a64157b54d0e7ff9b7ff43bbd3",
   "assets-src/body-common/shadow.png": "916cef47a2d60f84927cbb8db6451b2adb2b2f31471af75bbac53c69a44c194e",
+  "assets-src/body-ice/part.json": "b8a1973ad93323deea5ecfcd535b6869394236e0a7142895051e39f51bc96de6",
+  "assets-src/body-ice/pieces/chunk.png": "f42cdbf18938607e71c1f0b6a74884624550f90e82032ae2ff5f90ad72805ac8",
+  "assets-src/body-ice/pieces/cluster-1.png": "5b4207a9088775dd17bccb6c5340a35fe0f16552edd14c5d3a2ba1eecc380fec",
+  "assets-src/body-ice/pieces/cluster-2.png": "66670c0aee2f276ed3bb8b513c52172d91260e6448d3a2d2f3f5f645b83c739e",
+  "assets-src/body-ice/pieces/cluster-3.png": "cf14846b24ac948a64a6b0ff5aa41cb843d1ff41efdc46a7820d40182ef2ad06",
+  "assets-src/body-ice/pieces/heap.png": "4abd60c031a7b9b8850e2238f1de082d097ea9fbfc8d75d05902e27265ea78ad",
+  "assets-src/body-ice/pieces/pane-1.png": "f2cfc46ec6fe7b8aa227c362da84d087ac6f17dfec9090814fcdd1e3b58693e9",
+  "assets-src/body-ice/pieces/pane-2.png": "4dd04bc443367024401155f423872c99ce664e56a364fa3e84581ea7044270b2",
+  "assets-src/body-ice/pieces/row.png": "bd6cd6ec449ef7dc6859c909d60db24d8dee326c1d7ca156b86fa02e2486d4b5",
   "assets-src/fx-bell/part.json": "34672544fc196d6978d665e1382f64d18cf4d1b43ab92fe37ef90a8bb24d7095",
   "assets-src/fx-bell/pieces/bolt.png": "c357cd30ac73d72bc34c23ddf5d2fccd71896f85af9ed3705390fe486eceddff",
   "assets-src/fx-bell/pieces/strike.png": "9cb2dc4a6e24a052ffbb5c1dcd29ee1e8b8bc69c57de00eec53a14723508ea1b",
@@ -2005,6 +3138,19 @@
   "assets-src/fx-flail/part.json": "fb23af6ffe89a52adcb4168536926e617037135555d0d61b0cc869fdfe2ebecf",
   "assets-src/fx-flail/pieces/ball.png": "abe4ea3f746c6b2f0af616e15bed53b5f1ad8b03a145202422a2eaa5172a1881",
   "assets-src/fx-flail/pieces/chain.png": "9f5a2ee00b664ee0188bd9d62ea0e2ac2e8586287b410c26b8386888f96f79b1",
+  "assets-src/fx-frost/part.json": "bc177b52888f7b845f8163ccaedb0554de33e028dbde52b461a4ad22a9ab3b22",
+  "assets-src/fx-frost/pieces/breath-45.png": "8cfac2c080d2e6bd3ca8107697ffe1026b780bdcdb7603bf1b509266d0d30ea6",
+  "assets-src/fx-frost/pieces/breath-55.png": "4589ded9acba6eae78a0cc205e3a4f22cd6d57ad43547303bf1c95e645086f41",
+  "assets-src/fx-frost/pieces/breath-60.png": "1c91227238e1fc154f549d6d09f90e045f9de7aca2c2b77abb618b1276e9c53a",
+  "assets-src/fx-frost/pieces/fall-45.png": "4ee99e36e935ccf874863152f54ceeb31e81d8b053d55aa72d7a6e8f678404ad",
+  "assets-src/fx-frost/pieces/fall-55.png": "7f992c8fee261fc64647cc2329c64c6a5ab5dc6e64aaa1023308e56da8d85fbd",
+  "assets-src/fx-frost/pieces/fall-60.png": "2daaaea529cbeb404f01a590ec7a07e5acfe54ac2c84a175174cd54acd52e1e8",
+  "assets-src/fx-frost/pieces/front-45.png": "0b970be8de26bcedcb1875716ddfe4c0a2f887a5a6569adf5fabbf62848a3709",
+  "assets-src/fx-frost/pieces/front-55.png": "cc302eb5aef878ff1a35e53cb644c2d9418fe22e290a22d8f5a8d9642c3e5086",
+  "assets-src/fx-frost/pieces/front-60.png": "b711b30f93733eb8a6b69ccfa2d38013bb6ccaf46d1b52cee7e4626998443fc2",
+  "assets-src/fx-frost/pieces/tail-45.png": "fbe2d69569e46f24f64afc912ddb91924a70606734ad808b2e3b19bfc55453a7",
+  "assets-src/fx-frost/pieces/tail-55.png": "5db33f65fe39c31b920b12450ba90b1a2b683463bd12bfb2fc27753646bc368a",
+  "assets-src/fx-frost/pieces/tail-60.png": "3e44048c304185eb933ece05a5e6989c81ddc4d552449afbadce91bae9f0a529",
   "assets-src/fx-greatsword/part.json": "d9c9ff0a65f7539e0f217b0fdcd1f4ea89fea188aa38f487f8d623f1c97cfb4f",
   "assets-src/fx-greatsword/pieces/cut-110-1.png": "85a1a3b7db7c067225d02df631a8797e4b5e0424643ff096e97d56bcd25a0b80",
   "assets-src/fx-greatsword/pieces/cut-110-2.png": "e6a8365369c51007e9ce69767a742b2534e5d783fc4d85167ffa02e86b4b7ca8",
@@ -2026,12 +3172,26 @@
   "assets-src/fx-lance/pieces/thrust-tip.png": "edc274ece975c96742b6e276daa7bc01a094d0c06c0d8c953048838bca75a6bd",
   "assets-src/fx-longbow/part.json": "459d5a1c9bf37e9120719e2f0fba91b21656d22c284e0a03a32f2c4727c2569d",
   "assets-src/fx-longbow/pieces/arrow.png": "fd9ee2abb6cba8d336e89a77604cf26c83c30dc68a37490477f4a841a57ba17a",
-  "assets-src/fx-rings/part.json": "34a174269e4f427820e6af8bbd02e180ea42214ae9d4a8032f0c91cde1c54733",
+  "assets-src/fx-pulse/part.json": "aedd59516f1cf30a7665a850bfdffcc375f6bccbe05ebc0e4d1e4925216abfaf",
+  "assets-src/fx-pulse/pieces/crescent-1.png": "3406839c4d8865634c8ebf2a8c3a3275f30a81d1fe79c56d905b317d947128ef",
+  "assets-src/fx-pulse/pieces/crescent-2.png": "7a3d43e29bb7f344ecdba00b9ac173a394a34dc708c18b0eb3728154acac7d5b",
+  "assets-src/fx-pulse/pieces/crescent-3.png": "e95c2626f8413125445e9996595de232cff2d3c2410f4127f0723321038cec4a",
+  "assets-src/fx-pulse/pieces/crescent-4.png": "7c3f8efd03b009262808c598c39661500c71e3d187989f45529a18ad748155f2",
+  "assets-src/fx-pulse/pieces/streak.png": "e609b4ca2cf61b166235ee370b78e4c816bcd0ccd02fa3c8a52b386ff4bc53e5",
+  "assets-src/fx-rings/part.json": "0821cc162c1ab3503b834884b36b73ea5b3db919ae333ff769af4926f2b704b0",
   "assets-src/fx-rings/pieces/burst.png": "810cfe764fa4c5cd61411feac64bbc18fecdfff339e8a22f00d269fc41359eba",
+  "assets-src/fx-rings/pieces/chip.png": "f2b87ce44b88cc90f1f3d938224a00d7b1f3b305760f6f8c10181652a45fccd4",
   "assets-src/fx-rings/pieces/dash.png": "397ca2fdc1841d9bfaef200dd404fa3981f3cf06d00333a4f39da016c83d9de5",
   "assets-src/fx-rings/pieces/gem.png": "b31584992abd752e23aadea946c8eb814a8779991d82b6ae7628dd93c91ecfd1",
   "assets-src/fx-rings/pieces/pickup.png": "a02ca74a2bb3ebc7c6799bb9c3247277b55d2e7d6dea49920c0961e753bddfa9",
   "assets-src/fx-rings/pieces/spark.png": "63057af6d876b21fb6d52b0628a0e79a08e91b23add61a58a7ed177f6e716889",
+  "assets-src/fx-rings/pieces/star.png": "00a7b460f2534c99e1dfb3e21754311882e6b24e871789a0b669f20981d8947d",
+  "assets-src/fx-rings/pieces/tick.png": "192af88d8c7c76f746bb31bd08cd0911aa8480fe1bbfdcb4032e56f1de464d01",
+  "assets-src/fx-rot/part.json": "c184af781b5ceeec34fa2a182b5872dfd14c3363feac70532c604a48f4cd4fae",
+  "assets-src/fx-rot/pieces/splash-burst.png": "f20b12508c25f59163271c7aa3090ab6abcb00f47a1da447b5b905182c1e99b3",
+  "assets-src/fx-rot/pieces/splash-sink.png": "74a7d5d7e0e403eedabd13205ed8f8be6e1eb8fe1fce35eb07cd6c0cf1ec536e",
+  "assets-src/fx-rot/pieces/splash-whole.png": "59667b7c55b7dc7f7497a5c614efcc1e5bf3f917432b6aae936808eec71ac274",
+  "assets-src/fx-rot/pieces/stain.png": "61e85590c41ca7174590aaa391350700449b851ac66e00d77163e8e259b1174b",
   "assets-src/fx-steel/part.json": "6bab4491f07679fd87151a868594cf3e99387947886bd004e8e455bf03d9792e",
   "assets-src/fx-steel/pieces/blood-1.png": "1f06dc5b23bb2b1d4f4b755f736184df290c0c20debbee4b34f828f21967c37f",
   "assets-src/fx-steel/pieces/blood-2.png": "385f4d2f1e6dd624a6a9e0f920334f525e91f6ddd4f30a3c3877da37b70459e1",
@@ -2049,22 +3209,24 @@
   "assets-src/fx-sunder/pieces/burst.png": "80af63c6e8a7a2bd51636bde4aded9b2dbacc0d4941f531bb584ebbcf72c204c",
   "assets-src/fx-trail/part.json": "9512610d89d72af5c82a505ddcf79df8a2f10dd7ca416529302e931e2fdf1f85",
   "assets-src/fx-trail/pieces/trail.png": "91d08bf8efef95af7dc096b0579d37dd43ddc32546815bac682eed7e42b0b0f9",
-  "assets-src/mount-destrier/edge/horse-gallop-1.png": "193c6c3135c705535d47e1b616c737daf03493c91576d8bb947c13cefdbffa21",
-  "assets-src/mount-destrier/edge/horse-gallop-2.png": "4bcb6aac2e80828fc94282c34a74cd3dbfb4f249c6319238487f3915eb826cf5",
-  "assets-src/mount-destrier/edge/horse-gallop-3.png": "cc7ec5ba2e8198637425d1e2ae47459afdf08ee27fd80f033034f86f8e1c3e7a",
-  "assets-src/mount-destrier/edge/horse-gallop-4.png": "a8c57b014e5a38bf2ff740e9b702f36b71e52f8d87f9252f9fa6b5618f20178c",
-  "assets-src/mount-destrier/edge/horse-gallop-5.png": "3e046879f713c7e47c9b38bbcf89862ef58b83e669fe1f66a1344cdcc2356b46",
-  "assets-src/mount-destrier/edge/horse-gallop-6.png": "dd228b8905868f9c9a1a79d9793c41d4c275ba48544746d7795c64274813c119",
-  "assets-src/mount-destrier/edge/horse-halt-1.png": "9f9bf9c4aaf000f28eee5da21272e19a4cd6335b2afb1488f71c7eb105127b8d",
-  "assets-src/mount-destrier/edge/horse-halt-2.png": "5f426eaafa0f81ef9fd9cf83fef0be6afcf69389a1559e6b39e8796365cce9b9",
-  "assets-src/mount-destrier/edge/horse-rear-1.png": "1843cf5880635d932e475f62d0bc8724f9fa83e6cd36c24b33170b3cad329405",
-  "assets-src/mount-destrier/edge/horse-rear-2.png": "a9dc4a3347b1263630848ad71681f88888754aabdcce4d92b5eebc4c222138cc",
-  "assets-src/mount-destrier/edge/mane-1.png": "49178f7276c95a8931107f2f8e55a857434a4fad5041bd89a72bf94c28f237ee",
-  "assets-src/mount-destrier/edge/mane-2.png": "0f093d1a05e2e758f2644267989b7490bdc8d9e62d223e395e4575842548d460",
-  "assets-src/mount-destrier/edge/mane-3.png": "e8c008af17c3c6f49e715350e6a94d84c3127538bd571f5a3c0bfbb3ace9a9c9",
-  "assets-src/mount-destrier/edge/tail-1.png": "f511a754fe3655f55957412f57c63f307d3ffe8cc7dcd35b36b20a57b28846fe",
-  "assets-src/mount-destrier/edge/tail-2.png": "723df0e3b19e73055b67cb27e3252f12ba261845522de95a0354cb7c99a929c3",
-  "assets-src/mount-destrier/edge/tail-3.png": "d44086382d3c7f6557af3cab352ed79c67f0dc147e85fa3bdfda48b3eae0b2d7",
+  "assets-src/mount-destrier/aura/fleck.png": "accc416412599c58f8f9824f0b6456c0377db4c9ae414539553b2afb41380eef",
+  "assets-src/mount-destrier/aura/segment.png": "b11201aa91035f490f41302b4042f97ea1caee9e7ff2a2622eabf4faaa157826",
+  "assets-src/mount-destrier/edge/horse-gallop-1.png": "7fb436bdbe2bd8a4df389bdc3d9995cc4e9404473ef6ccd39b5d5b8fa5959405",
+  "assets-src/mount-destrier/edge/horse-gallop-2.png": "efcdcddc5d1ee937a52291a064a1053820d75c5e3ca8debf304af1ef59de5a22",
+  "assets-src/mount-destrier/edge/horse-gallop-3.png": "36452b5b060e86d6a9d179a4b3f510a3775ae70663f574365691695a2fccc868",
+  "assets-src/mount-destrier/edge/horse-gallop-4.png": "e9e08548aac1ddc00de90acd4e797f95badbe3e040b4542e0f8615ec263dd0ea",
+  "assets-src/mount-destrier/edge/horse-gallop-5.png": "9a57194281e390979e0da96d98085d7569a9f0c5fc01d44126e18bce26ca62b9",
+  "assets-src/mount-destrier/edge/horse-gallop-6.png": "af6cd11806a57e7ac40624834522a626f4d8611fc29c89a6bc37b11fdb6c439b",
+  "assets-src/mount-destrier/edge/horse-halt-1.png": "7cc09f34f043f2d9d5ab7d48b2941eafc171280533550e78500a27e1003dff54",
+  "assets-src/mount-destrier/edge/horse-halt-2.png": "efbcde9fa27bc91d1d5c4665f8788399d35de3cb049205fe43a77bd468804305",
+  "assets-src/mount-destrier/edge/horse-rear-1.png": "87ba2c40a6d701c57d532026813576ab23cd6adf6f7467689449ae7bdc90ca92",
+  "assets-src/mount-destrier/edge/horse-rear-2.png": "286554e80a49e30a6836eeab0f98bf033c582f9c355c35d88ddec287ab177864",
+  "assets-src/mount-destrier/edge/mane-1.png": "1deb38ef002a81fde630f59a287c2c0c3671888eeafe610a2f365989c3e369cf",
+  "assets-src/mount-destrier/edge/mane-2.png": "be57803e0d43eea50b2c8482707de5f1854d9b92f1a1df7578f6b9e06c0dc5b5",
+  "assets-src/mount-destrier/edge/mane-3.png": "8fac96e31abfbe329de13e36a940c30d6da5f0ea96a2ec201c428a36d88b574c",
+  "assets-src/mount-destrier/edge/tail-1.png": "346aebe10bfc6644525702ffc1a269b7b3bfac6fbc8556cc9f79f7897af5e75d",
+  "assets-src/mount-destrier/edge/tail-2.png": "f0f573eda2d78cd934d792aa67389d7fecad36e2b964e5b73ecdd3bd75a55bf9",
+  "assets-src/mount-destrier/edge/tail-3.png": "30411230296ed7b6020d173fef90ed680960539393648289e3b5d65ec8a1ccae",
   "assets-src/mount-destrier/flash/horse-gallop-1.png": "d4acc3535c062f9d44c13ee751c3eefca57914f3097433d9dfaf4cfbfd868d6f",
   "assets-src/mount-destrier/flash/horse-gallop-2.png": "63e3d667e39fbb9eadbe28cd56326eac5b2e40507999b68dced82ad2fc7254db",
   "assets-src/mount-destrier/flash/horse-gallop-3.png": "67756d2b7be74d28733fcc4074b1f65cbbf0f23b545327eb0691fb441a71b9f3",
@@ -2081,6 +3243,26 @@
   "assets-src/mount-destrier/flash/tail-1.png": "0f6288c866c6aac0cbf6ae5132dca31ed074629c260d8ad935625dcaae8030cb",
   "assets-src/mount-destrier/flash/tail-2.png": "aa7df275600be8ee719c8da42b3de8c15e73efd482a88b6af6a002574aaadad8",
   "assets-src/mount-destrier/flash/tail-3.png": "3017947994917acee5c349089854aa079a89af3e99fada06651014e03f86e4a1",
+  "assets-src/mount-destrier/frost/1-horse-gallop-1.png": "c63210f231bcef33f3f66eccdbd263a4aed609d79d6fcf0fa1f48d308e00af2a",
+  "assets-src/mount-destrier/frost/1-horse-gallop-2.png": "3ceac2dad3604371959bf448b3d51f19cceb0ed0ec60d3dcedc86ef49ff91232",
+  "assets-src/mount-destrier/frost/1-horse-gallop-3.png": "e570134c89429c661b51dfe0a7f56125af89c10ba7a415247684548341d78fac",
+  "assets-src/mount-destrier/frost/1-horse-gallop-4.png": "4fb78ea3c7aadc4bdd6c7c9e27b8a521194eb0461e0fcdfa8acee92016768701",
+  "assets-src/mount-destrier/frost/1-horse-gallop-5.png": "f9913e12b81d1770d602504680c3086dfbb9ff8ef8c5de1deb1e7e20b4a2f908",
+  "assets-src/mount-destrier/frost/1-horse-gallop-6.png": "8a640da86d867bfb14f8078b383f70e6b6ffaa6272164d954cbec9df2fe3faa5",
+  "assets-src/mount-destrier/frost/1-horse-halt-1.png": "fb97af1c6fa3f9f55a85a0deb472c126f7bfd0ae9697872147bd745804807366",
+  "assets-src/mount-destrier/frost/1-horse-halt-2.png": "e96fe7604f0f836e5f793ad01266e2f745f3f93bcf34d3930e3243c518d29aaf",
+  "assets-src/mount-destrier/frost/1-horse-rear-1.png": "5b3223d5d3f2520e8e50b63c7b879ea8ffae083492aef810c16edfdf6a1586c7",
+  "assets-src/mount-destrier/frost/1-horse-rear-2.png": "9200a833bc0146f6369d7157db48c4a086fb79e82c8fe046f80b13caa0934a16",
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-1.png": "85eb7112aae937f4c0afd96ff2e58f3ebfb10f713f57d77fe0fa73006a60aed9",
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-2.png": "c03ff9c544c3d11118a81228cf53b682e10b07bdb21bede937f5e1d0fb309e34",
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-3.png": "5f80b83b3018f7e2db2268204f7cb39e56d51fa10d1278758f7aec854761157a",
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-4.png": "7599b3122e3427bb046a9ddd31f2598768664d29f02dccd95548c441ffcdf402",
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-5.png": "e95c1921ebf77a2bc9f1b608005845b07bba2064b6bcf75c091daf11bd58136a",
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-6.png": "d7a7b0e2125a540e5cd01c9ebf5319a6e25346c47af76aba3e7b96813abe89a5",
+  "assets-src/mount-destrier/frost/flash-1-horse-halt-1.png": "f41bbf099951b376296a6853288ca01c6889609edd245ace2fbd5b65d876cc13",
+  "assets-src/mount-destrier/frost/flash-1-horse-halt-2.png": "7438e5a696de6de6c0d7256f62ce3cb223db3b899ec2ec67065bc99a380c7a05",
+  "assets-src/mount-destrier/frost/flash-1-horse-rear-1.png": "5e8e316065fde89e9cb52b17f9b9a80b522e093128653d14d67bdd052a5a1ba4",
+  "assets-src/mount-destrier/frost/flash-1-horse-rear-2.png": "423777cc8ea06bf6fffa1b282dbd2ce3bc58fcd04395d4f2ea6b25de06c9a5df",
   "assets-src/mount-destrier/keys/horse-gallop-1.png": "55e0a1eb6d7da7ccd6f01a829becd84f61afe0e5ef2d7ecb8b54876d41b62903",
   "assets-src/mount-destrier/keys/horse-gallop-2.png": "9dbe33634ae6b0b85c1c0b87728c8c26132fb2177960ee8d4b0ee916ba3bd32a",
   "assets-src/mount-destrier/keys/horse-gallop-3.png": "de266123cd191b7dee93585fc88bc9c948befc9a1ac901215a22411df62a84d1",
@@ -2097,16 +3279,32 @@
   "assets-src/mount-destrier/keys/tail-1.png": "d07b73c1e56b06ff8ca1762680206fbd0cfa76b7a42d9a8608d118b31d57c038",
   "assets-src/mount-destrier/keys/tail-2.png": "adb21e5d59c7adef586d12d64b9c4c26b0b210bb2057fe7edf79c6e8f2972d63",
   "assets-src/mount-destrier/keys/tail-3.png": "7bd7fc355b72d587b1b1b69c71567b6ac3054de5ccefd783fd591d258aeb404e",
-  "assets-src/mount-destrier/part.json": "e702978a9e4d404d6d3859973d400804ed44c85db3ac320d648461f8239df8a8",
-  "assets-src/rider/edge/cape-1.png": "513c2337e1a2d8cff46ad6826c7e1237cf121653ef5d4b189154d10a9c7fee44",
-  "assets-src/rider/edge/cape-2.png": "510763b21229ca96a127eea94039bad26d69dd73e558702b401620ecb9da9e68",
-  "assets-src/rider/edge/cape-3.png": "2ac56b57e8e7d81a1c124e726223bfad6c5acbb64f707a9cc508568e66219178",
-  "assets-src/rider/edge/cape-hang-1.png": "224a5c4dbd7ad961c078abd3b77e6d67d2fb98d95f8e21a1725b29ecca64e229",
-  "assets-src/rider/edge/cape-hang-2.png": "1f058d6ae66085c9e30517b3e6b66c49408694925896ab4ca6d4af91ca52c169",
-  "assets-src/rider/edge/cape-hang-3.png": "4088f5a5be7f82c300ed67ae6561814c6949c006d7456735709203d27075aef4",
-  "assets-src/rider/edge/fall-1.png": "78f7da85bfb4e55faeecfdafe829668993eb0957d7364ed2260c9345c15482dd",
-  "assets-src/rider/edge/fall-2.png": "887d66f807c24fa9b9ac1306bf16dee8528fa63ccf0bbec5e60155f5f6af7d6f",
-  "assets-src/rider/edge/knight.png": "b407792e5aaa50c6b06caa1334fe574d952b1aaaa56260c88ea67487a077adf6",
+  "assets-src/mount-destrier/part.json": "f3d040b87b1fef84f14acf0fb0c6946c5f0fc8786b52e7e3ea1297e89fd83e4e",
+  "assets-src/mount-destrier/rim/horse-gallop-1.png": "aa024f81f7af51408cae425d05c302f4a45638dc8fff01e69fe858857c57b693",
+  "assets-src/mount-destrier/rim/horse-gallop-2.png": "f43c86821bcaaa27db5e659f3984d35ee8ded1510a3ae7b62607ead2ade5f2d4",
+  "assets-src/mount-destrier/rim/horse-gallop-3.png": "907c3090cd7fe3c15a2cd992364f35cf24260b2607672fbe26f150fc141007bb",
+  "assets-src/mount-destrier/rim/horse-gallop-4.png": "240d77bc293c2af0d0d576c7239289e570b49fe7cd0aaeefe7a63a4a408f43e4",
+  "assets-src/mount-destrier/rim/horse-gallop-5.png": "11c53ef086a035900412dac71cd99a6fc5a5e5e90988f1a97480f3118cfb9307",
+  "assets-src/mount-destrier/rim/horse-gallop-6.png": "e3137ee2a183a1ba52e5569714d0f014495b63e2edbf6ec3bac999868066b781",
+  "assets-src/mount-destrier/rim/horse-halt-1.png": "fb51ae0813b722ea1c4d2c30852192464c840f6efee83eb4fe8ea94dc2699cc5",
+  "assets-src/mount-destrier/rim/horse-halt-2.png": "82b9cce5e3283745427afafd5b69c3ac4bb51a6768169914b522639097a18168",
+  "assets-src/mount-destrier/rim/horse-rear-1.png": "4ab81b377028e730f35177a550cad9ccce07a95461d6eceb2740fbafd414e485",
+  "assets-src/mount-destrier/rim/horse-rear-2.png": "928af69580c45a0b3a9c8107d4c02d8cb9eb791156a688ec502bffb37cad9095",
+  "assets-src/mount-destrier/rim/mane-1.png": "26c8eac92d74aa2314afcbd416b6403d62643ba01607c0642132a3dede9d99a2",
+  "assets-src/mount-destrier/rim/mane-2.png": "c25545dee62e6e4d9f322a221f38afbf1396c297934f13aca3f0a8cb2c4258a1",
+  "assets-src/mount-destrier/rim/mane-3.png": "bac5a9c50e5d851e7644bd0221dd950da46ddbc6138a221b4567fa8ffd4a12f3",
+  "assets-src/mount-destrier/rim/tail-1.png": "7dd3bd689ace9320b48057d3f538ab7e583538d0a4bfd6184fd47e04d5935c69",
+  "assets-src/mount-destrier/rim/tail-2.png": "74cdb608924a0aadddd67a91387a2d8494e0fa438d07ab69ca01f742e3e0ebf1",
+  "assets-src/mount-destrier/rim/tail-3.png": "78d8b4f983fac7136c89949677fe8b5b444c6fea391b016b783f2bc81fb80e32",
+  "assets-src/rider/edge/cape-1.png": "2fa0afcf7c3ca0e8997f63d529c22ef796b21b16ea4ee68ded5bac1dc6a6c48b",
+  "assets-src/rider/edge/cape-2.png": "92c8ffbd0bfa6de56e924b64a5388d06b8f09e9d9d6f221bc562f7fd391e521e",
+  "assets-src/rider/edge/cape-3.png": "2dceb1ae56d9fdb678ef30a05154b49612a6f52d94536a4162531ffdc1dedd66",
+  "assets-src/rider/edge/cape-hang-1.png": "e1620c58247cedfeb9bfc06d0c3e1cd50ee10d1758c337d6402cb6a65f4dbc9f",
+  "assets-src/rider/edge/cape-hang-2.png": "070584f3e4a206dcefc98576ed906f5108450515bcfd14e74f4d8c29c8ae7f60",
+  "assets-src/rider/edge/cape-hang-3.png": "0e06aba316e427084b53ffca5d2363bb1ea27af6e4745f2967d553f30caffc9b",
+  "assets-src/rider/edge/fall-1.png": "2a73f01bd169bd91e2b68321f03710fae2f832e7adb0ccf1d5ab7b5eacbca40a",
+  "assets-src/rider/edge/fall-2.png": "4b7e4d98de2b553111a01c6969559b4f7dd0f2c44002bc48930e91d670d22924",
+  "assets-src/rider/edge/knight.png": "a90b41318f223034ee82d6d279a06fed6e8930cb4611565ea392dd08359bf7ff",
   "assets-src/rider/flash/cape-1.png": "79b43645450ac3f7d802bac60ce2160e4422c1ae5a6ad82678d90cb784249112",
   "assets-src/rider/flash/cape-2.png": "13507cb456a19f5b915999f5d6588e0afe1a0fcc8d7b5f1a5ff76e36d7d4d456",
   "assets-src/rider/flash/cape-3.png": "13ec84173491b81fd76bf3624209f5f6fd663d3e980560d3170f4830bc5abf15",
@@ -2125,7 +3323,16 @@
   "assets-src/rider/keys/fall-1.png": "c39cd82cc0131e7eade7683cb9c1b3e8dcb207766e5aae3f87e3d8180813af1e",
   "assets-src/rider/keys/fall-2.png": "9c49c3ebcf6de560b8fbf125e859883e186e121e5d5a910bdcfe7208ee40e1d4",
   "assets-src/rider/keys/knight.png": "1b72ac8e7f3c582f33074b7a131adc901125a700fff68b065b74ce08ea699b6c",
-  "assets-src/rider/part.json": "88b70016f4c84dc4758f04b0f96e05a10a4bb49c8627ea93a423df7071bfa974",
+  "assets-src/rider/part.json": "c70e564ece79fc8ac35425dd2eb8a4b858f19fdd424a82e5408cc44ee30adde4",
+  "assets-src/rider/rim/cape-1.png": "858236cf4e1e114959d6d2dd2a94d3ddec0066f04caa412ed5a6575d28b5bee0",
+  "assets-src/rider/rim/cape-2.png": "dd40769d52f13be8c4a0c471dc194a873869b2f15cbc72676ed93f1c1b549b9c",
+  "assets-src/rider/rim/cape-3.png": "cfdd5f87e5448296bcf9dd533d51508aac844fbf5b0bb2394a69e2fbf661a4ee",
+  "assets-src/rider/rim/cape-hang-1.png": "a85058a81802cd49bf094a1fc20a5da45d349144fa871e5454648bba8141e70a",
+  "assets-src/rider/rim/cape-hang-2.png": "81ef7ca3ffa0cc86f4860681839b3de6e72610034062eb0e88f75593ef0382f1",
+  "assets-src/rider/rim/cape-hang-3.png": "2524506bdbcd4fe28e8afd145dced024a536d9a358b3b362eb9f5587bb7319ba",
+  "assets-src/rider/rim/fall-1.png": "18b8adee6a80d9e1afe9761d7ed18303ec236e75ddca370efb5cf24ac20ef40e",
+  "assets-src/rider/rim/fall-2.png": "8a92959aa343e216bf25da53a7e3ffaf40b2bed71e5fd544eb96911348b7a422",
+  "assets-src/rider/rim/knight.png": "36a5257220cc1040e997bfbf67b358528f057e03ee8b557a12b3455815172fc6",
   "assets-src/ui-kit/field/digit_0.png": "9b3a4a6c7a71bc82c8dabf8bfed66159dc1262264e15acfd13850d5e96c9a37a",
   "assets-src/ui-kit/field/digit_1.png": "666d2180b56ecf14f4d70c633adc3edeeeb2ef569ad94fc6535bf340c7a04822",
   "assets-src/ui-kit/field/digit_2.png": "cd96ecfad42c1559ee42dca17475e5b756da7ca9d1c3a3a712562e626ee56bb7",
@@ -2142,22 +3349,29 @@
   "assets-src/ui-kit/part.json": "617a5245e89429cecbbf3c4c205b707619577c09e40ed1016ca58ac6a5c1bdfb"
  },
  "originals": {
+  "assets-src/body-ice/original/t2_ice.png": "770cdf53e950b273dd0acd7cb276863899315c22cf6334a23b18e3e5673c426b",
   "assets-src/fx-bell/original/t1_bell.png": "d9a361f3e930e3110c3ea0b23f9aea9ec13d69855ad39ffcac4d0200e1c20c5e",
   "assets-src/fx-bulwark/original/t1_bulwark.png": "9a51ae0ab61f40690b45de17ae666a83d67c488a91d32330b682ec9fac9edcab",
   "assets-src/fx-censer/original/t3_curls.png": "b544b776e7210c9257912dc417d484c5c47ab50b7abb6c07ddef2e806d3b0f8e",
   "assets-src/fx-curse/original/t1_curse.png": "8146d592af391a7972c99e2b351e61cee9755b0b020f31baf81eb66c27a43bcd",
   "assets-src/fx-fireball/original/t1_fireball.png": "24646145a09966bb9c9f479f359b5d1a902407813587f94e45df10d2e840661c",
   "assets-src/fx-flail/original/t1_flail.png": "3fe80334bc17991abdea3c0896b10c2ef904d1e5c76dc5a61385ebeed5fc02c9",
+  "assets-src/fx-frost/original/t2_frost.png": "c59bb04036d8761b172edeb37d277cfa8e820baef90ae470731136ecfb918139",
   "assets-src/fx-greatsword/original/t1_swing.png": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
   "assets-src/fx-horn/original/t1_horn.png": "21ccbb6322f5c0efb67c0b9de922a6eee9452d6b779955899f0321511c635685",
   "assets-src/fx-lance/original/t2_lance.png": "78eaaa52d616b343a4e2888c1891fd08af1449510ff69353afc3fcd8a7e6015c",
   "assets-src/fx-longbow/original/t1_arrow.png": "dcecb5671b498b0edf8c4efcaa88d9f26e2ad29b1e71f05f3eba5590a432def9",
+  "assets-src/fx-pulse/original/t2_pulse.png": "244b999d66f0fbd9250a976b1704465b74115874ab3129f013a325bebd685e06",
   "assets-src/fx-rings/original/t1_rings.png": "ccc63d92286e5a51a092d1785d5a29d597fee60b2bbfa6b080359dfbad950e50",
+  "assets-src/fx-rot/original/t1_rot.png": "3f2230492da7efbc11b1c2127664fb521bb5b9af164ace63d30c8b2133355780",
+  "assets-src/fx-rot/original/t3_rot.png": "fa00001f38a39e15f857a43b1a482eeeb53b4dbc39c03a18d53dad7c54ab18d6",
   "assets-src/fx-steel/original/t1_glow.png": "3ce6e873f32e678c56a2df40e0f1b5eca6ed4ad837af366e9133c262d1e05f7b",
   "assets-src/fx-steel/original/t1_matter.png": "ff650bf83eb0019e12adebf9f65b27eee1ec9bd0616d66992cc9d82c497d984e",
   "assets-src/fx-sunder/original/t1_sunder.png": "e7e84017108e5d76131963755c81ef40888604558721e81c1b0737ec29171bde",
   "assets-src/fx-trail/original/t1_trail.png": "57a7ccdccb373a409b02a105d2b54406a143dbf164d29e72e65bf4b57468395f",
   "assets-src/mount-destrier/original/t1_manetail.png": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30",
+  "assets-src/mount-destrier/original/t1_rings.png": "ccc63d92286e5a51a092d1785d5a29d597fee60b2bbfa6b080359dfbad950e50",
+  "assets-src/mount-destrier/original/t2_frost.png": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33",
   "assets-src/mount-destrier/original/t2_horse.png": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827",
   "assets-src/mount-destrier/original/t2_mane.png": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611",
   "assets-src/mount-destrier/original/t3_halt.png": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3",
@@ -2168,5 +3382,5 @@
   "assets-src/rider/original/t4_fall.png": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745",
   "assets-src/ui-kit/original/redraw/bar.groove.track.track.png": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139"
  },
- "memoryBytes": 13795328
+ "memoryBytes": 20185088
 }

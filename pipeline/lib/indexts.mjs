@@ -160,6 +160,18 @@ export interface TimesByLength { label: string; levelLength_s: number; times_s: 
 export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[]; overridden?: boolean }
 export type ProseValueName =${union(Object.keys(views.prose))};
 export type TouchStickSizeWord =${union([...views.touchStickSize.order])};
+/** The words of the setting views.hitFlashMostPerS.ofSetting, as its own row of the plan gives them in code marks. */
+export type FlashingWord =${union([...views.hitFlashMostPerS.order])};
+/** The most times one body begins a flash in a second, by the word of the player's flashing (file, line and how each was read stand in provenance/views.json under hitFlashMostPerS). perS: a number of the plan's words, or 0 where the plan's own words say the word removes every flash. */
+export interface HitFlashMostPerS { ofSetting: SettingName; order: FlashingWord[]; perS: Record<FlashingWord, number> }
+/** Where across the design box the fixed touch stick stands, in the words of the where table for the places of the ruling's sentence (pipeline/touch-stick-place.where.tsv). */
+export type TouchStickAcross =${union([...new Set(Object.values(views.touchStickPlace.across).map((a) => a.at))])};
+/** The window families the ruling's sentence names for the fixed touch stick (a family with no touch stick is not among them). */
+export type TouchStickFamily =${union([...views.touchStickPlace.families])};
+/** The place of a family's fixed touch stick: how far its centre stands inside the design box's bottom edge, where across, and how far inside that edge where the sentence gives a distance. */
+export interface TouchStickPlaceOf { fromBottom_pt: number; at: TouchStickAcross; fromLeft_pt?: number }
+/** Where the touch stick stands when its place is fixed: the one sentence of its ruling (file, line and how it was read stand in provenance/views.json under touchStickPlace). mode: the word of the setting ofSetting the sentence is for. The line's own sum is held by the build: fromBottom_pt is the margin and half the largest ring, and the largest ring is the largest size of views.touchStickSize across, in whole pt. */
+export interface TouchStickPlace { ruling: string; mode: string; ofSetting: SettingName; unit: string; fromBottom_pt: number; marginUnderLargestRing_pt: number; largestRingAcross_pt: number; largestSize: TouchStickSizeWord; families: TouchStickFamily[]; across: Partial<Record<FieldNumberFamily, { at: TouchStickAcross; fromLeft_pt?: number }>>; centreMovesWithSize: boolean; raw: string; readFromProse: boolean }
 export type AttackSpeedClass =${union([...views.attackSpeeds.order])};
 /** A row of the feel file's table of attacks and speed classes. labels: the words of its speeds where it holds several. */
 export interface AttackSpeed { name: AttackSpeedClass; row: string; speeds_L_s: number[]; tell_s: number; needFromRest_s: number | null; labels?: string[]; inBrackets?: { raw: string; value: number; unit: string; word: string; note?: string }; cells: Record<string, string> }
@@ -207,8 +219,8 @@ export interface BestiaryEntryClasses { health: string; damage: string; speed: s
 /** What the Runner of a land spills and how long it can be out of reach: the settings of the plan's pattern of a role's card (role, then name), and its other spills by the event's own name. */
 /** What opens an entry of the store or a mount: the words of the plan's cell and their parts. A part the words do not give is null. */
 export interface Unlock { table: string; words: string; kind: string; land: string | null; level: number | null; achievement: string | null; lord: string | null; starter: boolean }
-/** A value no line of the plan gives: a word laid by an order, with its source (it opens with the mark of a pick). */
-export interface PickValue { value: string; source: string }
+/** A value no line of the plan gives: a word laid by an order, with its source (it opens with the mark of a pick). A pick that is a number the plan lends (the plan's own value of a setting, before any row of the overrides) holds the plan's figures as its value, and beside them the number, its unit and the setting's name. */
+export interface PickValue { value: string; source: string; number?: number; unit?: string | null; planValueOf?: string }
 /** A boss's signature as its land's table of bosses names it: the land's code, the boss's role and shown name (a mark in capitals the plan sets after the name, or null), the signature's name and the words after it. */
 export interface BossSignature { land: string; role: string; shown: string; mark: string | null; name: string; words: string }
 /** How many roles a block of a level may hold, as the plan's rule of escalation says it: the numbers of its two sentences, the levels of the capstone blocks, the kinds that take a place while active, and the sentences themselves. */
@@ -331,6 +343,8 @@ export interface Views {
   picks: { order: string[]; values: Record<string, PickValue> };
   bossSignatures: { order: string[]; bosses: Record<string, BossSignature> };
   roleCaps: RoleCaps;
+  touchStickPlace: TouchStickPlace;
+  hitFlashMostPerS: HitFlashMostPerS;
   cardOverrides: { cell: string; noneWord: string; order: string[]; pairs: Record<string, CardOverride>; byBody: Record<string, string[]> };
   unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
@@ -424,6 +438,17 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
   if (!s) throw new Error('the plan names no radius of the touch stick for ' + size);
   return s.radius_pt;
 }
+/** The most times one body begins a flash in a second under a word of the setting views.hitFlashMostPerS.ofSetting (the player's flashing): 0 under a word that removes every flash. Throws on a word the setting does not have. */
+export function hitFlashMostPerS(word: FlashingWord): number {
+  const n = views.hitFlashMostPerS.perS[word];
+  if (n === undefined) throw new Error('the plan names no word ' + word + ' of the setting ' + views.hitFlashMostPerS.ofSetting);
+  return n;
+}
+/** Where the centre of the touch stick stands for a window family when its place is fixed (the word views.touchStickPlace.mode of the setting views.touchStickPlace.ofSetting): pt inside the design box's bottom edge, and where across. null for a family the ruling's sentence does not name (no touch stick there). The place is the same at every size of the stick. */
+export function touchStickPlace(family: FieldNumberFamily): TouchStickPlaceOf | null {
+  const a = views.touchStickPlace.across[family];
+  return a ? { fromBottom_pt: views.touchStickPlace.fromBottom_pt, ...a } : null;
+}
 /** The level from which boss_chest_odds_from_level<n> holds: the plan's words "From level <n> of a land" beside the setting's name, the same as the cell of its row. */
 export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
 /** boss_helper_cap by role: the helpers a boss of each role may have alive at once (a stronger form keeps its role's cap). The giant's cap is not here: it stands on the giant's kit card. */
@@ -476,6 +501,13 @@ export function pickWord(name: string): string {
   const e = (views.picks.values as Record<string, PickValue | undefined>)[name];
   if (e === undefined) throw new Error('the picks hold no value named ' + name);
   return e.value;
+}
+/** The number of a pick that is a number the plan lends, by its name (enemy_turn_hold_s: the plan's own value of facing_flip_s, before the row of the overrides). Throws for a name the picks do not hold and for a pick that is a word. */
+export function pickNumber(name: string): number {
+  const e = (views.picks.values as Record<string, PickValue | undefined>)[name];
+  if (e === undefined) throw new Error('the picks hold no value named ' + name);
+  if (typeof e.number !== 'number') throw new Error('the pick ' + name + ' is a word and no number');
+  return e.number;
 }
 /** What opens an entry of the store or a mount, by its id (greatsword, armour_default, mount_aurochs). Throws for an id neither table holds. */
 export function unlockOf(id: string): Unlock {

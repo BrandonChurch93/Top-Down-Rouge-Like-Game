@@ -1559,6 +1559,13 @@
     "raw": "#E7E6E1",
     "value": "#E7E6E1"
   },
+  "edge_ivory_strength": {
+    "kind": "number",
+    "overridden": true,
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
   "effect_in_mark_alpha": {
     "kind": "number",
     "parsed": true,
@@ -5281,6 +5288,13 @@
       "Rank 5": 40
     }
   },
+  "revive_aura_across_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3 L",
+    "unitInValue": "L",
+    "value": 3
+  },
   "revive_boss_rest_s": {
     "kind": "number",
     "parsed": true,
@@ -5702,6 +5716,13 @@
     "raw": "2.0 s",
     "unitInValue": "s",
     "value": 2
+  },
+  "shipped_picture_side_max_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2048 px",
+    "unitInValue": "px",
+    "value": 2048
   },
   "shot_body_max_len_L": {
     "kind": "number",

@@ -52,8 +52,8 @@ import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, Stat
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
-import type { Flight, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideGoal, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const RUNNER_KEY = 'runner';
@@ -163,6 +163,32 @@ export function runnerGates(open: 'top' | 'bottom' | null = null): { dir: number
 }
 
 /**
+ * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
+ * the very places the Runner's own state holds as its gate.
+ */
+export function runnerGatePoints(ring: Ring): { top: Vec; bottom: Vec } {
+  return { top: { x: ring.x, y: ring.y - ring.r }, bottom: { x: ring.x, y: ring.y + ring.r } };
+}
+
+/** The place a body of radius `r` stands on when it touches the ring's wall at a gate's point: the point drawn in by `r`. */
+function gateStand(ring: Ring, r: number, gate: Vec): Vec {
+  const out = ring.r - r;
+  return { x: ring.x + ((gate.x - ring.x) / ring.r) * out, y: ring.y + ((gate.y - ring.y) / ring.r) * out };
+}
+
+/**
+ * Where a Runner of radius `r` passes the ring's wall at a gate (l.542, l.543): the place its ride for the
+ * gate heads for and is through on. `gate` is the gate's point on the wall (`runnerGatePoints`); `from`,
+ * where the body stands: with it a place that body cannot come to is passed over for the nearest it can.
+ * On a ground with no prop and no wall of a map it is the gate's point drawn in by `r`; else the nearest
+ * free place to that (role.ts, `rideGoal`, `freeSpot`). The ride itself heads for this place by the same
+ * reckoning (`rideToward` calls `rideGoal`), so a lock that keeps this place free keeps the gate open.
+ */
+export function runnerLeaves(g: Footing, ring: Ring, r: number, gate: Vec, from?: Vec): Vec {
+  return rideGoal(g, ring, r, gateStand(ring, r, gate), from);
+}
+
+/**
  * The contract's words of a Runner's fight, as they stand after this tick: the ring's two gates, the one it
  * rides for open (B6 (b)), and the ticks left before it leaves (B5, `escapeLeft`).
  */
@@ -175,6 +201,19 @@ function sayFight(ctx: Ctx, fight: BossFight, own: { gate: { x: number; y: numbe
     if (!now || now.length !== gates.length || now.some((g, k) => g.dir !== gates[k]!.dir || g.open !== gates[k]!.open)) ring.gates = gates;
   }
   fight.escapeLeft = Math.max(0, ctx.ticks(escapeS) - own.lived);
+}
+
+/**
+ * The whole parts of its health a Runner has lost, of `parts` in all, no fewer than `from`: the count the
+ * spill's turns reach one by one (`lost * parts >= k * whole`), found at once. The floor of the quotient,
+ * set right by the turns' own test where the division rounds the other way.
+ */
+function partsLost(from: number, lost: number, parts: number, whole: number): number {
+  const near = Math.min(parts, Math.floor((lost * parts) / whole));
+  let k = Number.isFinite(near) ? Math.max(from, near) : from;
+  if (k > from && !(lost * parts >= k * whole)) k -= 1;
+  if (k < parts && lost * parts >= (k + 1) * whole) k += 1;
+  return k;
 }
 
 /** The Runner's kit in a land (the rest between attacks and the spill are the land's). */
@@ -477,6 +516,12 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
   // -------------------------------------------------------------------------------------------------
   // The gold
 
+  /** True when a coin event of so many pouches and coins spills a thing: it holds one, and the cap has room for it whole (spill's PICK). */
+  function spillPays(kit: RunnerKit, own: RunnerOwn, pouches: number, coins: number): boolean {
+    const gold = pouches * kit.spill.pouchGold + coins * kit.spill.coinGold;
+    return !(pouches + coins <= 0 || own.spilt + gold > kit.spill.capGold);
+  }
+
   /**
    * One coin event: so many pouches and coins fall behind it (l.545; LR91). All the coins one Runner fight
    * spills are capped by runner.trail_gold_cap; "a coin event past the cap spills nothing" (l.545). The gold
@@ -490,7 +535,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const own = runnerOwn(fight);
     const gold = pouches * kit.spill.pouchGold + coins * kit.spill.coinGold;
     const things = pouches + coins;
-    if (things <= 0 || own.spilt + gold > kit.spill.capGold) return;
+    if (!spillPays(kit, own, pouches, coins)) return;
     own.spilt += gold;
     const back = own.head + TAU / 2;
     for (let k = 0; k < things; k++) {
@@ -876,8 +921,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const tick = state.clock.tick;
     const rider = state.rider.pos;
     // The top of the screen is where y is least.
-    const top = { x: ring.x, y: ring.y - ring.r };
-    const bottom = { x: ring.x, y: ring.y + ring.r };
+    const { top, bottom } = runnerGatePoints(ring);
     own.gate = dist(bottom, rider) > dist(top, rider) ? bottom : top;
     if (fight.open) setOpen(state, ctx, fight, false, tick);
     own.attack = '';
@@ -1043,21 +1087,24 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const pace = seamsFor(state)?.pace?.(state, ctx, fight, body) ?? own.pace;
     const stride = ((pace ?? (own.burstLeft > 0 ? kit.sprintLs : kit.runLs)) * body.slowMult) / ctx.data.stepHz;
     if (own.phase === 'gate' && own.gate) {
-      // It rides for the gate (l.542) and is through it when its body stands at the wall there.
+      // It rides for the gate (l.542) and is through it when its body stands at the wall there: where a
+      // prop leaves it no room there, at the nearest free place to its gate that it can come to (role.ts,
+      // freeSpot, nearestFree, reachOf; tests/sim/boss/runner-gate-prop.test.ts).
       /**
        * PICK (l.542 "If its way to the gate is blocked by a solid block, it steers round it along the wall"
        * names no rule of the steering): it rounds the block as every ground body does (ENEMIES-behaviours.md
        * l.25: along the block's own edge, on its nearer free side, until its way to the gate opens), and
        * where the ring's wall shuts that side it takes the other. The other reading, a ride along the ring's
        * wall to the gate, is not built: a prop may stand way_out_clear_L from that wall, which is less than
-       * the boar is wide.
+       * the boar is wide. It keeps to the block's edge itself (rideToward, `hug`): MEASURED in THE FINE
+       * SWEEP of tests/sim/boss/runner-gate-prop.test.ts, a feeler's length off a long prop the ring's wall
+       * held it on the prop's open side, it took that side for shut and stood for ever on the other.
        */
-      const out = ring.r - body.radius;
-      const at = { x: ring.x + ((own.gate.x - ring.x) / ring.r) * out, y: ring.y + ((own.gate.y - ring.y) / ring.r) * out };
+      const at = gateStand(ring, body.radius, own.gate);
       const stood = { x: body.pos.x, y: body.pos.y };
       const footing = footingOf(state);
       const straight = angleTo(stood, at, own.head);
-      const through = rideToward(footing, ring, body, at, stride, own.round);
+      const through = rideToward(footing, ring, body, at, stride, own.round, true);
       // It heads the way it rode: straight for the gate where no prop is about.
       own.head = (footing.solids.length === 0 ? straight : angleTo(stood, body.pos, straight)) + 0;
       if (through) {
@@ -1237,23 +1284,51 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       body.vel.y = 0;
     },
 
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
+    },
+
     /**
      * The gold spill (l.545): "each time it loses a fifth of its health its chest spills a spray of coins
      * behind it" (runner.spill_every_share), the land's own pouches and coins (LR91). The fifths are counted
      * as whole parts of its health, so that no rounding of the share loses one.
      */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const kit = kitFor(state, ctx);
       const own = runnerOwn(fight);
       if (body.id !== fight.enemyId) return;
       const parts = Math.round(1 / kit.spill.share);
       const lost = body.maxHp - body.hp;
-      while (own.spills < parts && lost * parts >= (own.spills + 1) * body.maxHp) {
-        own.spills += 1;
-        spill(state, ctx, fight, body, kit.spill.pouches, kit.spill.coins);
+      /**
+       * THE COUNT ENDS BY ITS OWN BOUND, whatever the data says of the share (the lead's order of Dec 4,
+       * 2026, 2:02 PM MT: a share of 0 gave parts without end, and this loop never ended on the first hit).
+       * A turn of it is one spill that pays: the cap has room for it whole and it adds gold. The first
+       * part that pays nothing, or adds none, ends it, and the parts lost beyond it are counted at once
+       * (partsLost), as the turns one by one counted them: past the cap "a coin event ... spills nothing"
+       * (l.545), and the gold spilled never falls. So one hit takes no more turns than the cap holds
+       * spills, and one.
+       * PICK (l.545 "each time it loses a fifth of its health" names a share that makes a whole count of
+       * parts; none is named for a share of nothing or of no number): such a share makes no part, and
+       * nothing spills by it.
+       */
+      if (Number.isFinite(parts)) {
+        while (own.spills < parts && lost * parts >= (own.spills + 1) * body.maxHp) {
+          const had = own.spilt;
+          if (!spillPays(kit, own, kit.spill.pouches, kit.spill.coins)) {
+            own.spills = partsLost(own.spills, lost, parts, body.maxHp);
+            break;
+          }
+          own.spills += 1;
+          spill(state, ctx, fight, body, kit.spill.pouches, kit.spill.coins);
+          if (!(own.spilt > had)) {
+            own.spills = partsLost(own.spills, lost, parts, body.maxHp);
+            break;
+          }
+        }
       }
       // The land's signature hears every hit that leaves it alive (beat.ts).
-      if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt);
+      if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt, hit);
     },
   }, { caltrop: 'R1', flick: 'R2', gore: 'R3', cart: 'R4' });
 }
