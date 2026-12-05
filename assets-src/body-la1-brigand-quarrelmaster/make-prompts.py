@@ -272,6 +272,47 @@ AIM_DOWN = aim("DOWN",
                "Nothing of this picture touches the edge of the sheet: there is clear empty space below the bolt "
                "heads and to the right of them.")
 
+# The second takes of the two painted aims (Dec 5, 2026, after the second sheet): the first takes' bows were drawn
+# slimmer than the level bow, the up layer had four heads, neither layer held the crank, and the whole man of the up
+# take leaned his head back. A used prompt is never changed: these are new ones.
+AIM_UP_2 = aim("UP",
+               "pointing steeply up and to the right like a clock's hand at one o'clock",
+               "but aiming the crossbow steeply UP and to the right: the crossbow points like a clock's hand at one "
+               "o'clock, much nearer to straight up than to level (it is NOT at forty-five degrees). Its five bolt "
+               "heads are at its top end, high above his head; its crank handle is at its bottom end, at the height "
+               "of his chest. His body, his hood and his head stand exactly as in figure 1: upright, braced, facing "
+               "right, NOT leaning back and NOT tilted; only his two arms and the crossbow have moved. He holds the "
+               "crossbow raised in front of his near shoulder, just to the RIGHT of his face, both arms lifted: the "
+               "crossbow does not cross his face. His whole hood, his mask and his eyes stay fully visible to the "
+               "left of the crossbow; he looks up along the bolts with his eyes only. The crossbow is seen from its "
+               "broad side, whole, exactly as large as in figure 1: " + BOW + ".",
+               "Nothing of this picture touches the edge of the sheet: there is clear empty space above the bolt "
+               "heads and to the right of them.")
+
+AIM_DOWN_2 = aim("DOWN",
+                 "pointing steeply down and to the right like a clock's hand at five o'clock",
+                 "but aiming the crossbow steeply DOWN and to the right: the crossbow points like a clock's hand at "
+                 "five o'clock, much nearer to straight down than to level (it is NOT at forty-five degrees). Its "
+                 "five bolt heads are at its lower end, pointing at the ground in FRONT of his front boot; its "
+                 "crank handle is at its upper back end, beside his near elbow at the height of his chest, NOT "
+                 "above his shoulder and not beside his head. His body, his hood and his head stand exactly as in "
+                 "figure 1: upright, braced, facing right; only his two arms and the crossbow have moved. He holds "
+                 "the crossbow in front of his belly and his front thigh with both arms pushed forward and down, so "
+                 "that the bolt heads are clear of his knees and his boots: the crossbow does not cross his legs. "
+                 "He looks down along the bolts; his hood, mask and eyes stay fully visible above the crossbow. The "
+                 "crossbow is seen from its broad side, whole, exactly as large as in figure 1: " + BOW + ".",
+                 "Nothing of this picture touches the edge of the sheet: there is clear empty space below the bolt "
+                 "heads and to the right of them.")
+
+COUNT = ("Check before finishing. The bolt heads: count them in figure 1, in figure 2 and in picture 3: one, two, "
+         "three, four, five in each, side by side in one row, never four and never six. The bow limb (the curved "
+         "bow across the crossbow's front end, with its string) is exactly as wide in figure 2 and in picture 3 as in "
+         "figure 1: wider than his hood; the stock is exactly as broad and as long as in figure 1. The crossbow is "
+         "not drawn slimmer, shorter or smaller because it is tilted. The crank handle (one bent iron handle with a "
+         "grip, at the crossbow's back end) belongs to the crossbow: it is drawn in picture 3 too, fixed to the "
+         "crossbow's back end, whole.")
+
+
 PROMPTS = {
     't1_move.png': '\n\n'.join([WHO, sheet(5), MOVE, GEAR]),
     't1_rest.png': '\n\n'.join([WHO, sheet(4), REST, GEAR]),
@@ -284,6 +325,8 @@ PROMPTS = {
     't1_arms.png': '\n\n'.join([WHO, layers(2), WHY, ARMS, GEAR_LAYER]),
     't1_aim_up.png': '\n\n'.join([WHO, layers(3), WHY, AIM_UP, GEAR_LAYER, SCALE]),
     't1_aim_down.png': '\n\n'.join([WHO, layers(3), WHY, AIM_DOWN, GEAR_LAYER, SCALE]),
+    't2_aim_up.png': '\n\n'.join([WHO, layers(3), WHY, AIM_UP_2, GEAR_LAYER, COUNT, SCALE]),
+    't2_aim_down.png': '\n\n'.join([WHO, layers(3), WHY, AIM_DOWN_2, GEAR_LAYER, COUNT, SCALE]),
 }
 
 if __name__ == '__main__':

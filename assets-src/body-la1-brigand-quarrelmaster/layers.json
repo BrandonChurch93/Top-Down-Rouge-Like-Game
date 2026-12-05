@@ -31,7 +31,7 @@
  },
  "breaks": "it STANDS at -30, 0 and 30: man and bow read as one and the bow lies on its lane. At 60 down the line still reads as an aim, but the crank stands up over his shoulder like a stick. It BREAKS at -60 and -90: the stock covers his hood and his face, and at -90 he holds the bow over his head like a banner. It BREAKS at 90: the bow hangs down across his own legs and its mouth is at his boots. No angle between 30 and 60 was laid either way: where a painted aim must take over is not yet found.",
  "bowUp": {
-  "sheet": "t1_aim_up.png",
+  "sheet": "t2_aim_up.png",
   "figures": [
    "cal",
    "whole",
@@ -40,21 +40,22 @@
   "placed": "where the layer's crossbow lies best over the whole man it was lifted off (the right 70 percent of the layer matched over the sheet's second figure by cut-layers.py), that man's boots on the canvas' foot; it turns about the level layer's pivot",
   "capShare": 0.4,
   "line": {
-   "said": "the middle of the row of bolts, in the layer's own pixels on the tool's sheet, picked by eye on a grid: where the row leaves the stock's iron clips, and the middle of the heads' tips.",
+   "said": "the middle of the row of bolts, in the layer's own pixels on the tool's sheet, picked by eye on a grid: the middle of the row of iron clips where the bolts leave the stock, and the middle of the heads' tips.",
    "from": [
-    303,
-    105
+    372,
+    113
    ],
    "tip": [
-    392,
-    42
+    450,
+    33
    ]
   },
-  "faults": "FOUR bolt heads, not five (counted on the grid). No crank in the layer (the whole man's crank is painted on his body behind the arm).",
-  "matchShare": 0.7
+  "faults": "FOUR bolt heads, not five (counted on the grid), as on the first take. The crank is in the layer, hanging from the bow's back end under the arm.",
+  "matchShare": 0.7,
+  "firstTake": "t1_aim_up.png (four heads, no crank, the bow's head 154 px across on the canvas): not in use since the second take."
  },
  "bowDown": {
-  "sheet": "t1_aim_down.png",
+  "sheet": "t2_aim_down.png",
   "figures": [
    "cal",
    "whole",
@@ -65,16 +66,17 @@
   "line": {
    "said": "the middle bolt of the five, in the layer's own pixels on the tool's sheet, picked by eye on a grid: where it leaves the stock's iron clip, and its tip.",
    "from": [
-    262,
-    215
+    297,
+    270
    ],
    "tip": [
-    372,
-    300
+    389,
+    332
    ]
   },
-  "faults": "No crank in the layer (the whole man's crank is painted behind his shoulder).",
-  "matchShare": 0.7
+  "faults": "No crank in the layer (the whole man's crank is painted on his body behind his shoulder). Its whole man holds a small white blot on the bow's limb; the layer does not.",
+  "matchShare": 0.7,
+  "firstTake": "t1_aim_down.png (no crank, the bow's head 166 px across on the canvas): not in use since the second take."
  },
  "hood": {
   "why": "With the bow aimed up the arms cross where his head is: the hood is laid again OVER the up layer so that his face is seen (the whole man of original/t1_aim_up.png leans his head back clear of the arms; the body layer's head stands upright).",
@@ -126,5 +128,14 @@
    ]
   ]
  },
- "handOver": "UP, AT 30: the level layer stands at 30 up and fails at 45 up (its stock covers his mask); the up layer with the hood over it shows his face at every step from 30 to 90 up. DOWN, AT 45: the level layer stands at 30 and at 45 down; from 60 its crank stands over his shoulder and the bow crosses his thigh; the down layer reads at every step from 30 to 90 down, its heads at the ground before his boots at 90. AT EACH HAND-OVER THE BOW JUMPS: the painted layers' bows are drawn slimmer than the level layer's and are held elsewhere (up: raised past the head; down: at the thigh), and the up layer shows four heads. A retake of each at the level bow's size and with five heads is the cure."
+ "handOverAt": {
+  "said": "where the level layer hands over to a painted aim, in degrees off the level (above 0 down the screen); RULED YES by the lead, Dec 5, 2026, 4:27 AM MT, on the second sheet",
+  "up": -30,
+  "down": 45
+ },
+ "ease": {
+  "said": "my pick, the lead's word of 4:27 AM MT (\"a jump a player sees as a pop is cured by easing the layer's place over the hand-over's few degrees, your pick how\"): AT the hand-over the painted layer is laid shifted so that its mouth lies where the level layer's mouth lies; the shift fades evenly to nothing over the next degrees named here",
+  "overDeg": 15
+ },
+ "thirdSheet": "UP, NO HAND-OVER IS NEEDED: the level layer with the hood over it (row 1) keeps his face, the bow at its full size and its five heads at every step to 90 up, and nothing pops because it is one layer. The second take of the up aim (row 2) has four heads again and a slimmer bow, and its crank is a stick behind him from 30 to 60 up: the painter's pick is row 1, the up layer not used. AT 75 AND 90 UP the bow stands above his hood in both rows; in row 1 it is the whole bow held up over his head, both arms behind the hood. DOWN, the hand-over at 45: the second take reads at 45 and 60; at 75 and 90 the bow lies across his shins, its heads at his boots. The jump there is small and eased; what still pops is the crank (the level layer's stands behind his elbow, the painted layer has none) until the crank is a layer of its own."
 }
