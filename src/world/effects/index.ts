@@ -32,6 +32,8 @@ import type { HookLook, SwingFacts } from './swing';
 import { RALLY_LOOK, rallyAura } from './banner';
 import { KEGS, KEG_KIND, KEG_LOOKS, kegBlastLife, kegPainter } from './kegs';
 import { STRAY_KIND, STRAY_LOOKS, coinDropTicks, coinLifeTicks, strayPainter } from './strays';
+import { GREAT_KIND, GREAT_LOOKS, greatBurstLife, greatPainter } from './great';
+import type { GreatFacts } from './great';
 import type { StrayFacts } from './strays';
 import type { KegFacts } from './kegs';
 import { shotPainter } from './shots';
@@ -405,6 +407,19 @@ export function kegBlastLifeTicks(): number {
 }
 
 /**
+ * What the Great Barrel's painters need of the game's numbers (great.ts, GreatFacts), each read by name: the plan's
+ * shadow of a shot; the ticks of the Great Barrel's strike (game-plan/ENEMIES-bosses.md l.411, Card Bo4 Strike).
+ */
+export function greatFacts(): GreatFacts {
+  return { shadowAlpha: settingNumber('shot_shadow_alpha'), strikeTicks: Math.max(1, ticksOf(kitCardDurationS('Bo4', 'Strike'))) };
+}
+
+/** The ticks the scene lists the Great Barrel's burst for (the look `great_burst`; its `t` is the share of them that is spent). */
+export function greatBurstLifeTicks(): number {
+  return greatBurstLife(greatFacts().strikeTicks);
+}
+
+/**
  * What the leg of the Runner's knives reads by name: how many knives a flick throws (kit card R2, Tell, count), the
  * height a shot flies at (the data's `shot_flight_height_L`).
  */
@@ -481,8 +496,13 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // The Camp Looter's stray coins and the leg of the Runner's knives from the hand to the root (strays.ts; the
   // lead's rulings of Dec 5, 2026, 3:14 PM and 3:36 PM MT). The two looks are the scene's from its T50 on: on a
   // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares: the
-  // coin is the code's own paint, the knife the shared pack's painted quarrel (a stand-in, said in strays.ts).
+  // coin is the code's own paint, the knife the shared pack's own (fx-knife) and, where a pack holds none, its quarrel.
   for (const look of STRAY_LOOKS) paint(PACK, STRAY_KIND, look, any, strayPainter(look, frameInfo, strayFacts) as WorldPainter);
+  // The Great Barrel standing on its spot and its burst (great.ts; the lead's rulings of Dec 5, 2026, 4:07 PM MT).
+  // The two looks are the scene's when it lists them (kit/REQUESTS.md): on a tree before it no item carries them
+  // and the lines answer nothing. Named for the pack every land shares, as the kegs' lines are and for the same
+  // reason; where a land's pack holds no puff the burst lays nothing, where it holds no barrel the keg stands in.
+  for (const look of GREAT_LOOKS) paint(PACK, GREAT_KIND, look, any, greatPainter(look, frameInfo, greatFacts, effects) as WorldPainter);
   // The three marks of a body the scene laid by its own code (R62). The kind is a word of the contract from
   // SCENE 29 on; on a tree before it no item of the kind is listed and the lines answer nothing.
   for (const look of STATUS_LOOKS) paint(PACK, STATUS_KIND as WorldKind, look, any, statusPainter(look, frameInfo));
@@ -501,7 +521,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + STRAY_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
 }
 
 export { PART };

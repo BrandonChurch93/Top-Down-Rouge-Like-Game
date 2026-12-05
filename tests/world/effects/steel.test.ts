@@ -9,6 +9,7 @@ import { KEEP } from '../../../src/world/floors/look';
 import { ANY, lookFor } from '../../../src/world/index';
 import { DEATH_AND_HIT_LINES, GUARD, PACK, STONE, deathFacts, dustKept, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
 import { KEG_KIND, KEG_LOOKS } from '../../../src/world/effects/kegs';
+import { GREAT_KIND, GREAT_LOOKS } from '../../../src/world/effects/great';
 import { STRAY_KIND, STRAY_LOOKS } from '../../../src/world/effects/strays';
 import { RING_LOOKS } from '../../../src/world/effects/rings';
 import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS } from '../../../src/world/effects/status';
@@ -423,7 +424,7 @@ describe('installEffects', () => {
     const shot = `${PACK}|shot|${ANY}|${ANY}`;
     // and between the lights and the marks the Powder-Badger's four kegs on the kind `burst`, a line a look (kegs.test.ts)
     // then the two stray looks on the same kind (strays.test.ts); they are counted with the kegs here: one run of lines on `burst`
-    const kegs = [...KEG_LOOKS.map((look) => `${PACK}|${KEG_KIND}|${look}|${ANY}`), ...STRAY_LOOKS.map((look) => `${PACK}|${STRAY_KIND}|${look}|${ANY}`)];
+    const kegs = [...KEG_LOOKS.map((look) => `${PACK}|${KEG_KIND}|${look}|${ANY}`), ...STRAY_LOOKS.map((look) => `${PACK}|${STRAY_KIND}|${look}|${ANY}`), ...GREAT_LOOKS.map((look) => `${PACK}|${GREAT_KIND}|${look}|${ANY}`)];
     const tail = rings.length + kegs.length + marks.length + 1 + 1 + 1 + 1;
     const weapons = lines.slice(DEATH_AND_HIT_LINES, -1 - tail);
     expect(weapons.length).toBeGreaterThan(0);
