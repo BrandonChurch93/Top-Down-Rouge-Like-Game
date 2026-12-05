@@ -222,10 +222,16 @@ function sidePlaces(c: Vec, half: number, side: number): Vec[] {
   return [{ x: mid.x - t.x * half, y: mid.y - t.y * half }, mid, { x: mid.x + t.x * half, y: mid.y + t.y * half }];
 }
 
-/** True when a side lies in a live mark: at its middle or at either end (l.173). */
+/**
+ * True when a side lies in a live mark: at its middle or at either end (l.173).
+ * A hazard whose effect is 'none' is no live mark (the lead's ruling of Dec 5, 2026, 9:09 AM MT, by l.173 and
+ * the contract's words on `Hazard.effect`, src/sim/contract/types.ts: 'none' is "a mark on the ground only",
+ * it "never hurts" and "is no danger mark"): an elite's aura ring is live for its Strike and hurts nobody.
+ * A slow patch and a solid's ground go on holding the side, as in the enemies' clearAt.
+ */
 function inLiveMark(state: State, c: Vec, half: number, side: number): boolean {
   const places = sidePlaces(c, half, side);
-  return state.hazards.some((h) => h.phase === 'live' && places.some((p) => hurts(h.shape, p)));
+  return state.hazards.some((h) => h.phase === 'live' && h.effect !== 'none' && places.some((p) => hurts(h.shape, p)));
 }
 
 /**
