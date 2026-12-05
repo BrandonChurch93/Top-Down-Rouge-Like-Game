@@ -575,6 +575,25 @@ export interface WorldSink {
    * lays as outside every mark.
    */
   inMark?(x: number, y: number): boolean;
+  /**
+   * Whether a box of the ground touches an enemy danger mark of this picture AS PAINTED (the lead's order
+   * of Dec 4, 2026, 3:33 PM MT on its ruling of 3:14 PM MT; the mapper's row O1258; asked by the bodies'
+   * builder for the ice's allowance, built on the sink's side by the scene's builder). The box is given in
+   * L on the ground by its lesser corner (`x0`, `y0`) and its greater (`x1`, `y1`), as `bounds` names its
+   * edges; the caller keeps x0 <= x1 and y0 <= y1.
+   * A mark as painted is R87's shape: the card's shape grown outward by `mark_paint_outset_L` on every
+   * side (game-plan/BALANCE-feel.md l.189), of every item of the kind hazard of this picture, from its
+   * tell on until it is gone. NOT a drawn missile and NOT a warning: here it parts from `inMark`, which
+   * asks a place and counts a missile's clear radius.
+   * PICK (BALANCE-feel.md l.189, "Clipping at walls is done after growing"; the order names the grown shape
+   * and not its cuts): the answer is never false where paint of a mark lies in the box, and may be true
+   * where the grown shape is cut away (`hole`, `paintCut`): a sink may answer by the grown shape whole. To
+   * undo: say the cuts are taken off, and the sink's builder takes them off.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture,
+   * before or after the marks are laid. Absent: the one who lays cannot say; the caller reads that as
+   * "cannot say", never as a no, and falls back to its own way.
+   */
+  markOver?(x0: number, y0: number, x1: number, y1: number): boolean;
 }
 
 /**
@@ -600,6 +619,42 @@ export interface WorldPainter {
  * stand-in). The scene asks with the item's own `kind`, `look` and `form`.
  */
 export type LookFor = (kind: WorldKind, look: string, form: string) => WorldPainter | null;
+
+/**
+ * What a pack says of one frame that the scene must know to let a standing thing give way (the lead's
+ * order of Dec 4, 2026, 3:53 PM MT, on the scene's sheet 45c; the mapper's row O1259; the scene's form of
+ * 3:55 PM MT; the floors' builder's yes of 3:59 PM MT and its change of 4:04 PM MT, which the lead holds).
+ * The two words are keys of the frame's own record: baked by a make script into the part's part.json,
+ * carried untouched by the packer into the pack's frame record, and read by the frame's name wherever a
+ * pack is held, in node as in the browser (the standing reader `frameInfo` of src/world/sheets/pack.ts). A
+ * record that holds no `lies` says nothing of its frame: it is read as nothing, never as flat, and the
+ * scene's own marked pick stays (the last picture a solid's painter lays is the solid).
+ * Shares of the frame alone: no length in L is here. The frame is the frame AS PACKED (the record's `w` by
+ * `h`, the box `wL`, `hL`, `ax`, `ay` speak of), in its own upright, before any turn or mirror of the laying.
+ */
+export interface FrameStand {
+  /**
+   * 'flat': a picture painted on the ground (a shadow, a footing). 'stands': one that stands up from the
+   * ground. No third word.
+   */
+  readonly lies: 'flat' | 'stands';
+  /**
+   * The top of what stands, by column: K numbers for K equal strips across the frame's width, left to
+   * right; K is the list's length, and a reader reads it there. Each number is where the paint that HIDES
+   * begins in that strip, counted down from the frame's top row as a share of the frame's height: 0 = it
+   * begins at the top row; 1 = the strip holds none. Where the columns of one strip differ it is the
+   * LOWEST of their tops (the greatest share), so that what is called standing is never more than what is
+   * painted. A standing picture is taken as whole from that top down to its foot in every strip; its foot
+   * is the solid's own ground shape, and nothing of the foot is here.
+   * What hides (the alpha it begins at), what a column's top is where its paint is broken (the top of its
+   * longest run of hiding px, by the floors' builder's rule of 4:04 PM MT), K and the rounding are the
+   * baker's, said in its make script and held by its own test against the packed sheet's px.
+   * On a 'stands' frame alone; absent on a 'flat' one. Absent on a standing frame: the pack gives no top,
+   * and the reader keeps its own way (the frame's box). The list is the pack's own: read it, write nothing
+   * of it.
+   */
+  readonly top?: readonly number[];
+}
 
 /** What src/world/index.ts gives the scene. */
 export interface WorldRegister {
