@@ -39,7 +39,7 @@ from differ import refuse_equal
 WHO = "cut sheet"
 SHOWS = ("whole", "cut", "bare")
 # How near the wall's line a pixel is the seam's and no side's, in px of the still: the edge's soft pixel
-# and the round cut's own stair (walls.ts: a round cut lies off to the side of more paint).
+# and the round cut's own stair (wall-cut.ts: a round cut lies off to the side of more paint).
 SEAM = 3
 # A pixel is "the other still's picture one pixel aside" where a neighbour there is within this of it.
 ASIDE = 8

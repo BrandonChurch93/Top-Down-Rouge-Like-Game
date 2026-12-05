@@ -10,7 +10,7 @@ Nothing changes in the game until the scene fills `WorldItem.paintCut` (no item 
 painter with no word paints as before (MEASURED: the 24 files of tests/world/marks and standins.test.ts green).
 
 - WHAT IT HOLDS (the lead's ruling of Dec 4, 8:53 AM MT; src/contracts/world.ts, WorldItem.paintCut):
-  `src/world/marks/walls.ts` (new): `wallsOf(it, centred, whole, tol)` reads the word into cutters: the ring
+  `src/world/marks/wall-cut.ts` (new): `wallsOf(it, centred, whole, tol)` reads the word into cutters: the ring
   wall's face (paint inside it), each box's TRUE body (its capsule, the round ends too), and the walls' shadow
   (the wedges, once round about the item's `x`, `y`); null where the wedges are an empty list (nothing
   painted). `hole.ts`: the hole's sink made general (`Cutter`, `cutSink`, `allOf`), so the hole, the ring, the

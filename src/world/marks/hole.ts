@@ -15,7 +15,7 @@
 // slice alone, which lies off its circle by no more than `tol`: the caller names a length that the mark's own
 // lines over that rim hide. Pieces laid for one piece touch and never lie over one another.
 //
-// The same cut serves the walls (WorldItem.paintCut, walls.ts): what cuts is a `Cutter`, `cutSink` is the sink
+// The same cut serves the walls (WorldItem.paintCut, wall-cut.ts): what cuts is a `Cutter`, `cutSink` is the sink
 // that lays every piece less what a cutter takes, and `holedSink` is that sink with the hole's rectangle.
 // Met slices that follow one another round are cut as one shape, so a cut costs few pieces.
 import type { WorldItem, WorldShape, WorldSink } from '../../contracts/world';
@@ -46,7 +46,7 @@ export type Poly = number[];
 
 /**
  * A thing that cuts a mark's paint (the hole of a holed mark here; a ring wall, a wall and the walls' shadow
- * in walls.ts). It is asked of shapes with no dent alone.
+ * in wall-cut.ts). It is asked of shapes with no dent alone.
  */
 export interface Cutter {
   /** Whether it takes more of the shape than a line: a shape it does not meet is laid as it came, number for number. */

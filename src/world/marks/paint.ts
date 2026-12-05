@@ -15,7 +15,7 @@ import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
 import { allOf, cutSink, holeOf, lessOf, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
-import { wallsOf } from './walls';
+import { wallsOf } from './wall-cut';
 import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -460,7 +460,7 @@ function lapOf(sink: WorldSink): number {
 
 /**
  * What cuts the paint of an item, for the mark's own shapes and for the line of a hole's sides: the walls
- * (R95; src/contracts/world.ts, WorldItem.paintCut; walls.ts) and the hole (R81; WorldItem.hole; hole.ts).
+ * (R95; src/contracts/world.ts, WorldItem.paintCut; wall-cut.ts) and the hole (R81; WorldItem.hole; hole.ts).
  * `walls` null: nothing of the mark is painted. The item's `cut` is not read: `paintCut` says where the paint
  * of the grown shape ends (the contract: "a painter that reads it reads `cut` no more"; the lead's ruling of
  * Dec 4, 2026, 8:53 AM MT).
@@ -474,7 +474,7 @@ const NO_CUT: Cutter[] = [];
 
 /**
  * A danger mark of an item, whole or cut (R81, R95; src/contracts/world.ts, WorldItem.hole and
- * WorldItem.paintCut; hole.ts, walls.ts). A cut one is the same mark laid through a sink that takes the
+ * WorldItem.paintCut; hole.ts, wall-cut.ts). A cut one is the same mark laid through a sink that takes the
  * hole's rectangle, the ground outside the ring wall's face, the walls' shadow and the walls' bodies out of
  * every piece, so nothing of it lies there, in its tell and in its strike. No line is laid where the paint
  * ends at a wall (the lead's ruling of Dec 4, 2026, 8:53 AM MT): the mark's own lines end there with the
