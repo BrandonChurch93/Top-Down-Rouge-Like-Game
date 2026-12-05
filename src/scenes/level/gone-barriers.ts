@@ -60,8 +60,23 @@ export class GoneBarriers {
   private stoodAt = -1;
   /** The barriers that went and are still listed, the oldest first. */
   readonly gone: GoneBarrier[] = [];
+  /** The tick each standing barrier was first seen at, where the scene saw it come (raisedAt). */
+  private readonly raised = new Map<number, number>();
+
+  /**
+   * The tick the barrier `id` was RAISED (the lead's ruling of Dec 5, 2026, 8:29 AM MT: "THE ITEM OF A RAISED
+   * BARRIER carries the tick it was raised and the tick it ends").
+   * PICK (src/sim/contract/types.ts, Barrier, holds its `until` and no tick of its raise, and no event names
+   * a raise): the first tick the state's list held it, where the scene saw the tick before and the list
+   * held it not. Undefined on a barrier the scene never saw come (a state shown by hand, a jump of the
+   * state): no tick is made up. A need of the rules' contract: the tick on the barrier; with it this goes.
+   */
+  raisedAt(id: number): number | undefined {
+    return this.raised.get(id);
+  }
 
   reset(): void {
+    this.raised.clear();
     this.stood.clear();
     this.stoodAt = -1;
     this.gone.length = 0;
@@ -82,6 +97,16 @@ export class GoneBarriers {
         if (!stands) this.gone.push({ id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state: now >= was.until ? BARRIER_END.spent : BARRIER_END.shattered });
       }
     }
+    // The ones that came in this tick: not held at the tick before, which the scene saw. One that stands keeps its tick.
+    const follows = this.stoodAt === now - 1;
+    if (this.raised.size > 0) {
+      for (const id of this.raised.keys()) {
+        let stands = false;
+        if (barriers !== undefined) for (const b of barriers) if (b.id === id) { stands = true; break; }
+        if (!stands) this.raised.delete(id);
+      }
+    }
+    if (follows && barriers !== undefined) for (const b of barriers) if (!this.stood.has(b.id) && !this.raised.has(b.id)) this.raised.set(b.id, now);
     if (this.stood.size > 0) this.stood.clear();
     if (barriers !== undefined) {
       for (const b of barriers) {

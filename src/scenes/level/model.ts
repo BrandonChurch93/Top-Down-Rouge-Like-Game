@@ -8,7 +8,7 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
-import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
@@ -1374,8 +1374,11 @@ export class SceneModel {
     const bounds = state.field.bounds;
     this.givesTick = now;
     this.givesSolids = state.field.solids;
-    let any = false;
-    for (const so of solids) if (this.stands(so, bounds)) { any = true; break; }
+    // The raised solids are walked after the level's (the lead's ruling of Dec 5, 2026, 8:29 AM MT): each
+    // live barrier stands, and gives way by the same lines.
+    const barriers: readonly Solid[] = state.field.barriers ?? NO_SOLIDS;
+    let any = barriers.length > 0;
+    if (!any) for (const so of solids) if (this.stands(so, bounds)) { any = true; break; }
     if (!any) {
       this.gives.clear();
       return;
@@ -1402,8 +1405,8 @@ export class SceneModel {
     const loss = 1 - this.seenThrough;
     const lossStep = loss / this.givesTicks;
     const overStep = 1 / this.givesTicks;
-    for (const so of solids) {
-      if (!this.stands(so, bounds)) continue;
+    for (let row = 0; row < 2; row++) for (const so of row === 0 ? solids : barriers) {
+      if (row === 0 && !this.stands(so, bounds)) continue;
       const g = this.giveOf(so);
       const sh = so.shape;
       const hx = sh.kind === 'capsule' ? Math.abs(sh.hx) : 0;
@@ -1509,6 +1512,13 @@ export class SceneModel {
     if (sh.kind === 'capsule') {
       it.x2 = sh.hx;
       it.y2 = sh.hy;
+    }
+    // A raised barrier's ticks (the lead's ruling of Dec 5, 2026, 8:29 AM MT, (2): "so that the painter can
+    // lay the rise and sink the row over its last 9 ticks while it still blocks"): `until` the rules' own
+    // (Barrier.until), `since` the tick the scene saw it come (gone-barriers.ts, raisedAt: a PICK).
+    if (so.class === BARRIER) {
+      it.since = this.goneBarriers.raisedAt(so.id);
+      it.until = (so as Barrier).until;
     }
     // A gate stands in a wall's line: it carries the legal ground as the wall does (kit/REQUESTS.md R106,
     // the floors' painter's ask), so its painter knows which wall it stands in.
@@ -1776,9 +1786,9 @@ export class SceneModel {
     // live barrier of the field, which stands in a list of its own beside the level's solids. A barrier in
     // the list is live (the field takes it off at its `until`). It stands: laid among the bodies by its
     // ground anchor, as every solid that stands is.
-    // PICK (BUILD-57, point 9, names "a prop" that gives way to a mark, a body and the knight behind it, and
-    // the giving is worked from a painter's picture, of which a barrier has none yet): a barrier gives way
-    // to nothing. To undo: walk the barriers in decideGives beside the solids.
+    // It GIVES WAY as they do (the lead's ruling of Dec 5, 2026, 8:29 AM MT, which changed this rev's pick,
+    // "a barrier gives way to nothing": "walk barriers in decideGives, the foot whole, the part over it
+    // thinned in the columns a body lies behind"), and its item carries its ticks (solidItem).
     const barriers = state.field.barriers;
     if (barriers !== undefined) {
       for (const b of barriers) {
