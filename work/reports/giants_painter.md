@@ -1,5 +1,80 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 5, 2026, THE FLASH OF THE BIG BODIES BY THE SINK'S shapeOf; THE 673 STORED FLASH FRAMES LEAVE part.json; THE WHOLE RUN OF 41e00ca3 (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 1:31 AM MT of Dec 5 (2,819 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+`src/data/MANIFEST.json` does not move. The sha handed in: 41e00ca38ba0ed61f06c70c02b705987626dcdbe (on 965039a9f0e19b5378663ac6d213e352b88b2603, the painters' change; it holds main f66c178ee9f7fc7c641195aee51167059aedc21a by the merge caad07047d02401ee9b5faaf21a8e6a2ff34620d); this report is the commit on top of it and changes no other file. No picture was asked, no take made. `public/assets/` and `src/world/sheets/packs.json` are not in it. It rides the round after T45 (the lead's word of 11:59 PM MT of Dec 4), in one change with the sheets builder's repack of lands 1 and 4.
+
+### Why
+
+- The lead's order of 11:12 PM MT of Dec 4: "Move your three lays to shapeOf (the bodies builders flashOf, its d065ba89, in T44), red first; your flash frames then leave part.json, the files kept in assets-src, in one change with the sheets builders repack". Ruled at 11:18 PM MT: "your painters call the sinks shapeOf on the keys own name and numbers where the sink has the word, the stored flash frame by picture only where the book still holds one, else nothing; a test of your own over all 673 files and the lays call for call, red first; part.json drops the flash frames by one word of build.py, the files kept in assets-src; the 84 rim frames of the Captain and the Houndmaster STAY stored".
+
+### What the rev holds
+
+- `src/world/bodies/big/shape.ts` (new): `layShape`. Where the sink has `shapeOf`, the key's own frame is asked by its own name and numbers (src/contracts/world.ts, WorldSink.shapeOf); where it has not, the stored `<part>/flash-<key>` by `picture` if the book still holds one; else nothing.
+- `src/world/bodies/big/painter.ts` and `elite.ts`: the three lays (the white of a hit, the tint of a reduced hit, the lines of the veteran ring) go through `layShape`. Nothing else of a painter moves.
+- `src/world/bodies/big/dev/build.py` (one word, `PART_FRAMES`) and the four `make-part.py` (Boar, Ogre, Captain, Houndmaster): a part's `part.json` names no flash frame. `keys.mjs` reads the part the same way.
+- The 18 `part.json` made again by their own tools. MEASURED: in each of the 18 folders `part.json` alone changed; 3,365 lines deleted and none added, which are the 673 frames; `keys.json` unchanged; `tops.json` moves in `frames` and `framesSha256` of each part and nowhere else (36 lines). The 673 files under `assets-src/<part>/flash/` are all kept (counted again after the change: 673), and `part.json` names none of them. The 84 rim frames of the Captain and the Houndmaster stay named (counted in the two `part.json`).
+- `tests/world/bodies/big/flash.test.ts` (new, 57 tests): (1) every one of the 673 stored files is the rule byte for byte (the key's alpha in white), so the sink's shape of the key is the stored picture; (2) the lays call for call: `layShape` alone (with the word the key's own frame by the key's numbers; without it the stored frame by its own; nothing where the book holds none), and a part of the 18: every shape its painter lays (the hit's white, the reduced hit's tint, an elite's veteran ring) is asked of the key's own frame by the same numbers and in the same place of the order as the stored frame was; (3) a part: `part.json` names no flash frame and the file of every key's shape stands in `assets-src/` still.
+- `src/world/bodies/big/dev/dev.ts`: the strip's sink has `shapeOf` (a filter on the one picture; the page has no batch of the scene's), so `hit.mjs` and `ring.mjs` still show a hit and the veteran ring once the packs hold no flash frame.
+- Tools of this rev, committed before it: `dev/window-moments.mjs` takes a level by word and knows the Hound and the Rammer giants' hit; `dev/flash-proof.py` lays a hit before and after and counts.
+
+### RED FIRST (MEASURED)
+
+- The new test with the new `shape.ts` against the painters of caad0704: 36 failed, 21 passed of 57 (the 18 parts' lays and the 18 `part.json`; the rule over the files and `layShape` alone green). After the change: 57 passed.
+- The big folder after the change: 20 files, 485 passed, 30 skipped, 8 failed. The 8 are `top.test.ts` "holds every frame of the committed sheet, and the sheet reaches it" for the 8 packed parts (land 1's five, land 4's three): `tops.json` counts a part's frames without the flash and the committed pack still holds them. They end with the repack (below).
+
+### The stills of a hit, before and after (MEASURED; `dev/flash-proof.py`)
+
+Each row is one ride and one step of the rules, drawn by `tools/view.mjs` under Flashing on, reduced and off, on caad0704 (before: the stored frame) and on 965039a9 (after: `shapeOf`), both on the packs main f66c178e holds. The box is the body's own (its place of the ride's table, its top and side of `tops.json`, a margin). On each tree the three words differ from each other inside the box in thousands of px (the script proves it before it lays a sheet).
+
+| Body | Ride, window, step | Box, px | Differ inside the box, on / reduced / off (committed packs) | The same with the packs made again | Whole still with the packs made again, on / reduced / off |
+|---|---|---|---|---|---|
+| Giant Battering Rammer | LA1.4, wide, step 29924 | 34,408 | 5 / 4 / 0 | 38 / 79 / 99 | 2,270 / 2,311 / 2,331 |
+| Giant Battering Rammer | LA1.4, upright phone, step 30680 | 52,143 | 51 / 24 / 0 | 51 / 198 / 274 | 3,019 / 3,166 / 3,242 |
+| Giant Boar Raider | LA1.1, wide, step 18465 | 39,292 | 8 / 2 / 0 | 20 / 74 / 100 | 1,557 / 1,611 / 1,637 |
+| Giant Boar Raider | LA1.1, upright phone, step 18594 | 86,458 | 15 / 4 / 0 | 107 / 206 / 259 | 2,926 / 3,025 / 3,078 |
+| Giant Gargoyle Hound | LA1.2, wide, step 18521 | 23,807 | 7 / 0 / 0 | 37 / 40 / 48 | 1,710 / 1,713 / 1,721 |
+| Giant Gargoyle Hound | LA1.2, upright phone, step 18568 | 52,205 | 18 / 6 / 0 | 201 / 220 / 229 | 3,241 / 3,260 / 3,269 |
+| Ironclad Captain | LA1.1, wide, step 5626 | 33,075 | 3 / 3 / 0 | 75 / 101 / 109 | 2,523 / 2,549 / 2,557 |
+| Ironclad Captain | LA1.1, upright phone, step 6035 | 47,670 | 6 / 4 / 0 | 190 / 216 / 231 | 3,668 / 3,694 / 3,709 |
+| Siege-Breaker Ogre | LA1.1, wide, step 40319 | 42,735 | 1 / 1 / 0 | 82 / 146 / 166 | 2,020 / 2,084 / 2,104 |
+| Siege-Breaker Ogre | LA1.1, upright phone, step 40086 | 94,325 | 3 / 3 / 0 | 155 / 214 / 239 | 2,800 / 2,859 / 2,884 |
+- On the committed packs the px that differ in the whole still are the px that differ inside the box, in every row (nothing outside the body moves), each by 1 of 255 in one channel at most, and none under off. So the change of the painter is seen by no eye.
+- With the packs made again without the flash frames (`npm run art` here, 1 min 59 s; NOT committed, restored by `git checkout` after) every still differs from before in 1,557 to 3,709 px of the whole view, each by 1 of 255 at most, under off as under on: that is the frames' new places on the sheets (the sampling's rounding), the repack's own and not the flash's; the flash stands as before (on against off inside the box: the same counts to within 1 px as before the change).
+- Made again here, land 1's pack falls from 1,368 to 1,168 frames (200: Ogre 53, Captain 42, Hound giant 37, Rammer giant 35, Boar giant 33), its second sheet from 4096x2980 to 4096x1896, its files from 21,745,556 to 20,615,012 B and its picture memory once loaded from 120,130,704 to 101,649,552 B. Land 4's falls from 309 to 206 frames (103), 4096x2076 to 4096x1420, 4,741,174 to 4,238,484 B, memory 34,013,184 to 23,265,280 B (it takes the Golem's flinch take 2 in the same making). These are my measure of what the sheets builder's repack will find; the packs are theirs.
+- On the packs made again: `top.test.ts`, the 9 files of `tests/world/sheets/` and `flash.test.ts` are green (11 files, 251 passed, 21 skipped); `hit.mjs` (Boar giant, Ogre, Captain) and `ring.mjs` (the Captain's veteran ring) run and SEEN: the white shape, the reduced tint and the ring stand on the strips with no stored frame in the pack.
+
+### The whole run (alone, niced 10, on 41e00ca3)
+
+- MEASURED: `nice -n 10 npm test` (plan-values --check, tsc --noEmit, vitest run), begun 12:51:31 AM MT on the clean tree of 41e00ca3, ended 1:30:27 AM MT with exit 1. The data check and tsc passed; vitest: 1,151 of 1,154 files passed, 3 failed; 18,644 tests: 18,524 passed, 10 failed, 6 expected fail, 89 skipped, 15 todo (2,327.68 s). Log `/tmp/whole-flash.txt`. The wrapper was not ended from outside this time.
+- Alone: nothing else of work ran on the machine at its start (`ps`); beside it, by me: reads of files and scratch text written under /tmp (no test, no node work, no python work on pictures). Free disk 3.1 GB of 25 GB at its start and at its end. `git status` clean at its end. Main was still f66c178e at its end (fetched 1:30 AM MT).
+
+### The red files and their cause
+
+- `tests/world/bodies/big/top.test.ts`, 8 red: "holds every frame of the committed sheet, and the sheet reaches it", the 8 packed parts (land 1's five, land 4's three). Mine to name: the committed packs still hold the flash frames that `part.json` no longer names.
+- `tests/world/sheets/held.test.ts` (1 red) and `tests/world/sheets/passed.test.ts` (1 red): the two files the lead ruled at 9:45 PM MT of Dec 4. Each says, a line a thing: land 5 "pack.json is not there" (the ruled cause); land 4, 6 lines of the Golem's flinch take 2 (named in my hand-in of ed15733a); and NEW with this rev, of my making: land 1, 5 `part.json` "changed since the pack", 200 sources and 200 frames "no manifest names now"; land 4, 3 `part.json`, 103 sources and 103 frames the same. Every line ends "run npm run art".
+- All three files are green on the packs made again here (above), so they end with the sheets builder's repack of lands 1 and 4 (and land 5's first pack). No other file is red; no time-limit red.
+
+### Proof (each under 3,000,000 B; JPEG at quality 92; in each part's `proof/`)
+
+- `Dusk Knight - <body> hit, Flashing on, reduced and off, before and after the flash by shapeOf, on main f66c178e, wide and upright phone, 100 and 300 percent, steps <two> - <W>x<H>.jpg` for the Giant Boar Raider (5682x2122), the Giant Gargoyle Hound (4854x1578), the Giant Battering Rammer (3522x2086), the Ironclad Captain (3864x1922) and the Siege-Breaker Ogre (5034x2554). SEEN, the Boar's and the Rammer's whole: before and after read as one picture.
+- Beside each: `flash-by-shape.json` (the counts on the committed packs, with each still's sha256) and `flash-by-shape-packs-made-again.json`.
+- The stills show the bodies as they stand on main f66c178e; they are working pictures: what Brandon has not seen is not approved.
+
+### PICKS
+
+- The order asked for stills of "land 1s three giants, the Captain and the Siege-Breaker": the Hound and the Rammer giants do not stand in the committed replay's level, so their rides are recorded on LA1.2 and LA1.4 (window-moments.mjs `--level`; a level the data names), seed 0, the same rider.
+- The upright phone's still of the Rammer giant is not whole inside the view: in that ride there is no hit of it whole inside with the knight not over it, and the tool takes the first with its feet inside (its row says so). The counts hold for the part of it that is seen.
+- The strip of my dev page makes the shape by a filter of the engine's, not by the scene's batch line: it is a page of proof, not the game.
+
+### NOT DONE
+
+- The packs are not made again (the sheets builder's, lands 1 and 4): until then the three red files below stay red on this sha, and the packs hold 303 flash frames of the big bodies that the scene no longer asks for.
+- The regular Battering Rammer (`body-la1-battering-rammer`, drawn by the bodies builder's regular painter) keeps its flash frames in its `part.json`: not one of the 18, left as it is.
+- `state.mjs` is not run since the dev page's mend. The Golem's flinch is still not seen in a ride (it waits on land 4's pack).
+
 ## Dec 4, 2026, THE GOLEM'S FLINCH TAKE 2 KEPT, A FACTOR A KEY; THE WHOLE RUN OF ed15733a (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 11:57 PM MT of Dec 4 (2,725 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
