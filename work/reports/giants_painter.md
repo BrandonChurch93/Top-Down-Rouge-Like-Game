@@ -1,3 +1,16 @@
+## Dec 5, 2026, the Houndmaster at play on the committed pack; the regular Rammer's flash frames leave his part (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 6:41 AM MT of Dec 5 (3,129 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. On top of 606c737d0f31285a30805725ac0f8b21883a206e, which holds main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46's main). No file of `src/` moves in this change.
+- THE HOUNDMASTER'S SHEET AT PLAY (the lead's order: "then the Houndmaster's sheet at play on the committed pack first"), MEASURED: two rides of LA1.2, seed 0, recorded on the clean tree 606c737d (it holds main 5c604899; its `src/` differs from main's in `src/world/bodies/big/` alone, where the Quarrelmaster waits) by `src/world/bodies/big/dev/window-moments.mjs --level LA1.2 --windows wide,phoneUpright --hits --moments Houndmaster`, each played again equal, 6:29 to 6:38 AM MT, alone and niced; the stills by tools/view.mjs on the committed pack la1, which holds his 126 frames. `dev/play-proof.py` cut six moments a window (the Kennel Call's tell, the Chain-Collar Lash's tell, a hit under Flashing on, reduced and off, frozen) and proved every cut differs from every other: in the wide window the three hits of one step differ in 6,333, 6,354 and 5,952 of 46,689 px; on the upright phone in 8,608, 8,634 and 8,073 of 68,068 px. One sheet, 5232x2110, 2,581,737 B, and `at-play.json` beside it, under `assets-src/body-la1-houndmaster/proof/`.
+- SEEN (STATED, my eye, the wide window at 100 and 300 percent): he wears the dark edge and the elite's gold line, no pale line; the hit under Flashing on is his own white shape, made at the draw; under reduced the grey tint; the two tells read apart by the raised collars.
+- THE REGULAR BATTERING RAMMER (the lead's order of 3:53 AM MT, after T46's main): `assets-src/body-la1-battering-rammer/part.json` names 54 frames, the 27 keys and their 27 outline pairs; the 27 flash frames have left it. `flash/` stays in the folder. `tests/world/bodies/big/regular.test.ts` changed with it, RED FIRST: 1 failed, 5 passed of 6 on the part as it stood; 6 passed of 6 after.
+- MEASURED, tests: `npx vitest run tests/world/bodies` after both changes, alone: 50 files passed of 50; 875 tests passed, 32 skipped of 907. No tsc run: no `.ts` of `src/` moved.
+- NOT DONE here: the Powder-Badger and the Skull-Banner Warchief (next, one sha each with its whole run); the family sheet of land 1's bosses; the Great Barrel; the Fox's laying code.
+
 ## Dec 5, 2026, the Brigand Quarrelmaster in the game: his painter, his sheets at play, the box of a dying big body (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 5:36 AM MT of Dec 5 (3,064 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
