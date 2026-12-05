@@ -7,10 +7,11 @@
 // own with the dark edge painted in), a working look, NOT APPROVED; and the cut large enough for the largest
 // place it is drawn".
 // PICK: a row of its own with the dark edge painted in (an inked row is one colour, so its edge would be the
-// painter's to draw by code). Held here: the row and who waits for it; that the picture is the shape of
-// icon.chevrons, whole multiples of its size; that its fill is the styles' danger colour and no other; that a dark
-// edge stands all round it and nothing round that (no box); and that it is as large as the largest marker the
-// composed files give, in each of the four judged windows. No size and no colour of the game is typed here: the
+// painter's to draw by code, and the kit's own light and shade would be lost). Held here: the row and who waits
+// for it (the screens of live play); that the picture's face is the face of icon.chevrons at a whole multiple of
+// its size, with one clear margin all round for the wider edge; that the face's middle colour is the styles'
+// danger colour; that a dark edge stands all round the face, wider than the icon's own, and nothing round that
+// (no box); and that it is as large as the largest marker the composed files give, in each judged window. No size and no colour of the game is typed here: the
 // colour is read from src/data/ui/styles.json by name, the marker's box from the composed file the screens name
 // (src/ui/edge-marker.ts `CHEVRON_SOURCE`), the windows from config/showcase.json by the window rule.
 import { readFileSync } from 'node:fs';
@@ -19,6 +20,7 @@ import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { LAID_BY_CODE, LAYOUTS, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 import { CHEVRON_SOURCE, bossMarkerForm } from '../../../src/ui/edge-marker';
+import { LIVE_SCREENS } from '../../../src/ui/flow';
 import type { LayoutFile } from '../../../src/ui/layouts';
 import { FAMILIES, layoutWindow, referenceWindow } from '../../../src/ui/window-rule';
 
@@ -39,11 +41,9 @@ const SHOWCASE = 'config/showcase.json';
 /** RGBA: four bytes a px; a px is whole at 255 and clear at 0. */
 const BYTES = 4;
 const WHOLE = 255;
-/** A px counts as painted, for the shape, from half whole on. */
-const HALF = WHOLE / 2;
-/** How much of the icon's shape the larger cut may miss, as a share of the icon's painted px (the cut is drawn
- * anew at its size from the icon's own alpha: an edge px falls on one side or the other). */
-const SHAPE_SLACK = 0.04;
+/** How far the face's middle colour may stand from the style's, in steps of 255 a channel (the shade is the
+ * icon's own, enlarged: its middle moves by a rounding). */
+const NEAR = 2;
 
 const made = build(ROOT) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
 const parts = made.register.parts;
@@ -52,87 +52,138 @@ const at = (img: Img, x: number, y: number): [number, number, number, number] =>
   const i = (y * img.width + x) * BYTES;
   return [img.data[i]!, img.data[i + 1]!, img.data[i + 2]!, img.data[i + 3]!];
 };
-const hex = (c: readonly number[]): string => `#${c.slice(0, BYTES - 1).map((n) => n.toString(16).padStart(2, '0')).join('')}`;
 /** The luminance of a colour, 0 to 255 (Rec. 709 weights: a name of the standard, no number of the game). */
 const lum = (c: readonly number[]): number => 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
 
+/** The whole px of a picture, and of them the face: those lighter than half the middle light of the whole px
+ * (a picture of a light face on a dark edge: the edge's px are far under that half, the face's far over it). */
+function faceOf(img: Img): { face: Uint8Array; whole: number; middle: number } {
+  const lights: number[] = [];
+  for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) { const c = at(img, x, y); if (c[BYTES - 1] === WHOLE) lights.push(lum(c)); }
+  const middle = [...lights].sort((a, b) => a - b)[Math.floor(lights.length / 2)]!;
+  const face = new Uint8Array(img.width * img.height);
+  for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) { const c = at(img, x, y); if (c[BYTES - 1] === WHOLE && lum(c) > middle / 2) face[y * img.width + x] = 1; }
+  return { face, whole: lights.length, middle };
+}
+/** The cut against the icon: how many times its size, and the clear margin all round it. */
+function fit(): { times: number; margin: number } {
+  const [w, h] = parts[ROW]!.size;
+  const [w0, h0] = parts[OF]!.size;
+  const times = Math.floor(w / w0);
+  return { times, margin: (w - w0 * times) / 2 === (h - h0 * times) / 2 ? (w - w0 * times) / 2 : NaN };
+}
+
 describe('the attack-entry chevrons\' row, the kit\'s double chevron in the danger colour', { timeout: READS_MS }, () => {
-  it('builds with no fault; the row is a piece of its own, not inked, a working picture the HUD waits for, held through a ride', () => {
+  it('builds with no fault; the row is a piece of its own, not inked, a working picture the screens of live play wait for, held through a ride', () => {
     expect(made.faults).toEqual([]);
     const row = parts[ROW]!;
     expect(row, ROW).toBeDefined();
     expect(row.kind).toBe('piece');
     expect(row.ink).toBeUndefined();
     expect(row.status).toBe(STATUS);
-    expect(Object.keys(LAID_BY_CODE as Record<string, { screens: string[] }>)).toContain(ROW);
-    expect(row.awaited_by ?? row.asked_by).toEqual((LAID_BY_CODE as Record<string, { screens: string[] }>)[ROW]!.screens);
+    const laid = (LAID_BY_CODE as Record<string, { screens: string[] }>)[ROW]!;
+    expect(laid, `LAID_BY_CODE: ${ROW}`).toBeDefined();
+    // The screens are those of live play, each of which the chevrons are laid on (src/ui/flow.ts).
+    expect([...laid.screens].sort()).toEqual([...LIVE_SCREENS].sort());
+    expect(row.asked_by ?? []).toEqual([]);
+    expect([...(row.awaited_by ?? [])].sort()).toEqual([...LIVE_SCREENS].sort());
     expect(row.hold).toBe('run');
     expect(typeof row.bound).toBe('string');
     // Its take is the kit's own picture of the double chevron, the file the row `icon.chevrons` ships.
-    expect(row.take).toBe((parts[OF] as Row & { from?: string }).from!.slice(`${SRC}/`.length));
+    expect(`${SRC}/${row.take}`).toBe((parts[OF] as Row & { from?: string }).from);
   });
 
-  it('is the shape of icon.chevrons at a whole multiple of its size', () => {
+  it('has the face of icon.chevrons at a whole multiple of its size, one clear margin of whole px all round', () => {
     const small = picture(OF);
     const large = picture(ROW);
-    const times = large.width / small.width;
-    expect(Number.isInteger(times) && times >= 1, `${large.width} px over ${small.width} px`).toBe(true);
-    expect(large.height).toBe(small.height * times);
-    expect(parts[ROW]!.size).toEqual([large.width, large.height]);
-    // Each px of the icon against the px of the larger cut that lie on it: painted where most of them are.
-    let painted = 0;
-    let missed = 0;
+    const { times, margin } = fit();
+    expect(times).toBeGreaterThanOrEqual(1);
+    expect(Number.isInteger(margin) && margin >= 0, `the margin: ${margin}`).toBe(true);
+    expect([large.width, large.height]).toEqual(parts[ROW]!.size);
+    // Each px of the icon against the px of the larger cut that lie on it: where the icon's px is of its face
+    // (whole and light), all of them are of the face; where the icon's px is less than half painted, none is.
+    // (Between the two lies the icon's own soft rim, a px or two wide, which the larger cut draws sharp.)
+    const a = faceOf(small);
+    const b = faceOf(large);
+    let faced = 0;
+    let lost = 0;
+    let beyond = 0;
     for (let y = 0; y < small.height; y++) {
       for (let x = 0; x < small.width; x++) {
         let sum = 0;
-        for (let dy = 0; dy < times; dy++) for (let dx = 0; dx < times; dx++) sum += at(large, x * times + dx, y * times + dy)[BYTES - 1]!;
-        const is = at(small, x, y)[BYTES - 1]! >= HALF;
-        if (is) painted++;
-        if (is !== sum / (times * times) >= HALF) missed++;
+        for (let dy = 0; dy < times; dy++) for (let dx = 0; dx < times; dx++) sum += b.face[(margin + y * times + dy) * large.width + margin + x * times + dx]!;
+        if (a.face[y * small.width + x] === 1) { faced++; if (sum !== times * times) lost++; }
+        else if (at(small, x, y)[BYTES - 1]! * 2 < WHOLE && sum > 0) beyond++;
       }
     }
-    expect(painted).toBeGreaterThan(0);
-    expect(missed / painted, `${missed} px of the icon's ${painted} painted`).toBeLessThan(SHAPE_SLACK);
+    expect(faced).toBeGreaterThan(0);
+    expect(lost, `px of the icon's face (${faced}) not wholly of the cut's`).toBe(0);
+    expect(beyond, 'px of the icon less than half painted with the cut\'s face on them').toBe(0);
+    // And no px of the cut's face lies in the margin.
+    let inside = 0;
+    for (let y = margin; y < large.height - margin; y++) for (let x = margin; x < large.width - margin; x++) inside += b.face[y * large.width + x]!;
+    expect(inside).toBe(b.face.reduce((n, v) => n + v, 0));
   });
 
-  it('is filled with the styles\' danger colour and no other, a dark edge all round it and nothing round that', () => {
+  it('has a face whose middle colour is the styles\' danger colour, a dark edge all round it wider than the icon\'s own, and nothing round that', () => {
     const styles = JSON.parse(readFileSync(join(ROOT, STYLES), 'utf8')) as { treatments: Record<string, { color: string }> };
     const row = parts[ROW]!;
     expect(typeof row.fill_of).toBe('string');
     const fill = styles.treatments[row.fill_of!]!.color.toLowerCase();
     expect(fill, `${STYLES}: treatments.${row.fill_of}.color`).toMatch(/^#[0-9a-f]{6}$/);
+    const style = [1, 3, 5].map((i) => parseInt(fill.slice(i, i + 2), 16));
     const img = picture(ROW);
-    const whole: string[] = [];
-    for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) { const c = at(img, x, y); if (c[BYTES - 1] === WHOLE) whole.push(hex(c)); }
-    const count = new Map<string, number>();
-    for (const c of whole) count.set(c, (count.get(c) ?? 0) + 1);
-    const byCount = [...count.entries()].sort((a, b) => b[1] - a[1]);
-    // The fill: the colour most of the whole px have, and it is the style's.
-    expect(byCount[0]![0]).toBe(fill);
-    expect(byCount[0]![1]).toBeGreaterThan(whole.length / 2);
-    // The edge: the second colour, darker than the fill by more than half the fill's own light.
-    const edge = byCount[1]![0];
-    const rgb = (h: string): number[] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-    expect(lum(rgb(edge))).toBeLessThan(lum(rgb(fill)) / 2);
-    // All round: no px of the fill touches a clear px; between them stands the edge.
-    const clear = (x: number, y: number): boolean => x < 0 || y < 0 || x >= img.width || y >= img.height || at(img, x, y)[BYTES - 1] === 0;
-    let bare = 0;
+    const small = picture(OF);
+    const { face, whole } = faceOf(img);
+    // The face's middle colour, channel by channel, is the style's.
+    const channels: number[][] = [[], [], []];
+    for (let i = 0; i < face.length; i++) if (face[i] === 1) for (let c = 0; c < channels.length; c++) channels[c]!.push(img.data[i * BYTES + c]!);
+    const middle = channels.map((v) => [...v].sort((p, q) => p - q)[Math.floor(v.length / 2)]!);
+    for (let c = 0; c < style.length; c++) expect(Math.abs(middle[c]! - style[c]!), `the face's middle colour ${middle.join(' ')} against ${fill}`).toBeLessThanOrEqual(NEAR);
+    // The edge: every whole px that is no face is dark, under half the style's own light.
+    let dark = 0;
     for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) {
       const c = at(img, x, y);
-      if (c[BYTES - 1] !== WHOLE || hex(c) !== fill) continue;
-      if (clear(x - 1, y) || clear(x + 1, y) || clear(x, y - 1) || clear(x, y + 1)) bare++;
+      if (c[BYTES - 1] !== WHOLE || face[y * img.width + x] === 1) continue;
+      expect(lum(c)).toBeLessThan(lum(style) / 2);
+      dark++;
     }
-    expect(bare, 'px of the fill that touch a clear px').toBe(0);
-    // No box: the four corners are clear, and as much of the picture is clear as of the icon it is the shape of.
+    // All round: no px of the face touches a px that is not whole; between them stands the edge.
+    const open = (x: number, y: number): boolean => x < 0 || y < 0 || x >= img.width || y >= img.height || at(img, x, y)[BYTES - 1] !== WHOLE;
+    let bare = 0;
+    for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) {
+      if (face[y * img.width + x] !== 1) continue;
+      if (open(x - 1, y) || open(x + 1, y) || open(x, y - 1) || open(x, y + 1)) bare++;
+    }
+    expect(bare, 'px of the face that touch a px that is not whole').toBe(0);
+    // Wider than the icon's own: more of the cut's whole px are edge than of the icon's.
+    const own = faceOf(small);
+    const ownDark = own.whole - own.face.reduce((n, v) => n + v, 0);
+    expect(dark / whole, `the edge's share of the whole px: the cut's against the icon's ${ownDark / own.whole}`).toBeGreaterThan(ownDark / own.whole);
+    // No box: the four corners are clear, and so is every px of the cut that lies on a px of the icon with
+    // nothing painted within the margin's reach of it.
     for (const [x, y] of [[0, 0], [img.width - 1, 0], [0, img.height - 1], [img.width - 1, img.height - 1]] as const) expect(at(img, x, y)[BYTES - 1]).toBe(0);
-    const share = (p: Img): number => { let n = 0; for (let i = BYTES - 1; i < p.data.length; i += BYTES) if (p.data[i]! >= HALF) n++; return n / (p.width * p.height); };
-    expect(Math.abs(share(img) - share(picture(OF)))).toBeLessThan(SHAPE_SLACK);
+    const { times, margin } = fit();
+    const reach = Math.ceil(margin / times) + 1;
+    const painted = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < small.width && y < small.height && at(small, x, y)[BYTES - 1]! > 0;
+    let far = 0;
+    let stray = 0;
+    for (let y = 0; y < small.height; y++) for (let x = 0; x < small.width; x++) {
+      let near = false;
+      for (let dy = -reach; dy <= reach && !near; dy++) for (let dx = -reach; dx <= reach && !near; dx++) near = painted(x + dx, y + dy);
+      if (near) continue;
+      far++;
+      for (let dy = 0; dy < times; dy++) for (let dx = 0; dx < times; dx++) if (at(img, margin + x * times + dx, margin + y * times + dy)[BYTES - 1] !== 0) stray++;
+    }
+    expect(far, 'px of the icon with nothing painted near them').toBeGreaterThan(0);
+    expect(stray, 'px painted where the icon holds nothing near').toBe(0);
   });
 
-  it('is as large as the largest marker the composed files give in each of the four judged windows, and no whole multiple less would be', () => {
+  it('is as large as the largest marker the composed files give in each of the judged windows, and no whole multiple less would be', () => {
     const windows = (JSON.parse(readFileSync(join(ROOT, SHOWCASE), 'utf8')) as { windows: Record<string, { width: number; height: number } | string> }).windows;
     const [wide] = parts[ROW]!.size;
     const [own] = parts[OF]!.size;
+    const { times, margin } = fit();
     let largest = 0;
     let read = 0;
     for (const [key, w] of Object.entries(windows)) {
@@ -149,6 +200,6 @@ describe('the attack-entry chevrons\' row, the kit\'s double chevron in the dang
     }
     // (Every family of the window rule has its judged window.)
     expect(read).toBe(FAMILIES.length);
-    expect(wide - own, `the largest marker is ${largest} px`).toBeLessThan(largest);
+    expect(own * (times - 1) + margin + margin, `the largest marker is ${largest} px`).toBeLessThan(largest);
   });
 });
