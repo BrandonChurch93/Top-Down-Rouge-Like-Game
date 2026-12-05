@@ -34,7 +34,7 @@ import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
-import type { Rect } from './window-rule';
+import type { Family, Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
 export const STAND_IN_FACE = 'serif';
@@ -331,10 +331,27 @@ const QUARTER_TURN = Math.PI / 2;
 const SHADOW_STEPS = 12;
 
 /**
+ * THE ROW'S WORD OF ITS WINDOW (the lead's ruling of Dec 4, 2026, 11:30 PM MT: "a row of the kit's register may
+ * carry the word of a window's family, read in kit-register.ts and obeyed by the loader, and such a row is
+ * fetched and decoded in that family alone; a row without the word is as today"). The teller gives the family
+ * of the window the page is drawn in now, or null where it is not known yet. The kit reads it at boot and at
+ * EVERY telling (`Kit.hold`): a row of another family is not asked of the loader, so it is neither fetched nor
+ * decoded, and one held from a family the window has since left is let go at the next telling.
+ * PICKS: a kit given no teller, and one whose teller answers null, loads every row, as before the word (no
+ * painting is ever bare for a family not told); the family is read at a ride's telling and at the time over one
+ * as at the menus', so one rule holds for a painting of any time. NOT DONE HERE: a window that turns between two
+ * tellings (a phone laid on its side at a menu) shows the stand-in of its new family's row until the app tells
+ * the word again; the app tells (src/app, not this file's).
+ */
+export type WindowTeller = () => Family | null;
+
+/**
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null): Kit {
+  // THE ROW'S WORD OF ITS WINDOW (`WindowTeller`): the family now, read at boot and at every telling; null where none is told.
+  const family = (): Family | null => (teller === null ? null : teller());
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -359,7 +376,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     coming.set(address, comes);
     return comes;
   };
-  if (io !== null) for (const address of addressesOf(register)) waits.push(load(io, address));
+  if (io !== null) for (const address of addressesOf(register, family())) waits.push(load(io, address));
   if (typeof document !== 'undefined') {
     const display = register.fonts.display;
     if (display !== undefined && typeof FontFace !== 'undefined') {
@@ -395,7 +412,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (turned) turns += 1;
       if (io === null) { if (turned) spillAll(); return; }
       // A ride told with no list keeps the pictures of the time over it (the pick at `Kit.hold`).
-      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word));
+      const mine = family();
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine));
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -424,7 +442,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
       onCard.clear();
       if (word === RIDE) {
-        const rides = new Set(heldIn(register, RIDE));
+        const rides = new Set(heldIn(register, RIDE, mine));
         for (const [address, texture] of textures) {
           if (texture.destroyed) continue;
           // What the ride can show, the rows of a ride and the single pictures of its list, stays on the card through it.
@@ -473,9 +491,9 @@ function browserIo(register: KitRegister): KitIo {
 }
 
 let committed: Kit | null = null;
-/** The kit committed in the tree, loaded on its first use. */
-export function committedKit(): Kit {
-  committed ??= kitOf(COMMITTED);
+/** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`). */
+export function committedKit(teller: WindowTeller | null = null): Kit {
+  committed ??= kitOf(COMMITTED, undefined, undefined, teller);
   return committed;
 }
 
