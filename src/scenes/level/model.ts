@@ -17,7 +17,8 @@ import {
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import type { BlastBody, DeadBody } from './bodies';
 import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, POSE_ALOFT, blastOf, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
-import { figureTopOver, halfWideOf, topOver, turnedBoxOf } from './measure';
+import { figureTopOver, laidBoxOf, topOver, turnedBoxOf } from './measure';
+import type { LaidBox } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
 import { ShotFlights } from './shot-flights';
@@ -457,8 +458,15 @@ export class SceneModel {
   /** The item a standing solid's painter is asked with, to measure its picture (measure.ts, turnedBoxOf): never listed. */
   private readonly probe: DrawItem = blankItem();
   /** The dead and the goings that lie before a standing solid, each as its place in its own list and the solid's place in `standing`: laid right after that solid. */
-  /** A health mark of the scene's own, laid only to be measured (keepUnder). */
-  private readonly measuredMark = blankItem();
+  /**
+   * The dev page's RED CONTROL alone (dev/number-still.mjs; nothing of the game sets it): a damage number as
+   * it was before O1633, standing at the blow's place and pushed straight down by the top strip.
+   */
+  numbersAsBefore = false;
+
+  /** The boxes of a number and of its body's health mark as they are laid, measured anew at each use (keepUnder). */
+  private readonly figureBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  private readonly markBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
   private readonly beforeSolid: { dead: boolean; blast?: true; at: number; solid: number }[] = [];
   private readonly markOutset = markOutsetL();
   /** The share a standing solid's part over its foot is seen through at: behind it a mark or a body, and the knight. */
@@ -658,30 +666,29 @@ export class SceneModel {
     const over = figureTopOver(it, pointL, this.figuresPt);
     // Over a body with a health mark the figure that is pushed down goes BESIDE the mark, never onto it
     // (O1633; the lead's ruling of Dec 5, 2026, 12:21 PM MT: "where the top strip pushes it down it goes
-    // beside the pill, never onto it"): moved sideways by half the mark's width and half its own, each read
-    // from what is LAID (measure.ts, halfWideOf), so the two only touch.
+    // beside the pill, never onto it"). Both are read from what is LAID (measure.ts, laidBoxOf): where the
+    // figure, held with its top at the edge, would meet the mark of its own body from top to bottom, it is
+    // laid beside the mark, its middle half the mark's width and half its own from the mark's, so the two only touch. A mark that lies
+    // wholly behind the strip is met by nothing, and a figure the push leaves clear over the mark stays over
+    // its body.
     // PICKS (the ruling names no side and no moment):
-    //  - it stands beside the mark through its WHOLE life where the edge would push it at the END of its
-    //    rise (its highest reach, read by laying it at the last share of its life), so it never steps
-    //    sideways in the middle of its rise; a body that walks under the edge while its number stands moves
-    //    it once. To undo: judge by `over` alone.
+    //  - judged at each picture by the body's place of that picture: a body that stands is judged alike
+    //    through the number's whole life (the mark and the edge stand, and the figure is as tall at every
+    //    share of its life as it is laid), so the figure never steps sideways in the middle of its rise; a
+    //    body that walks out from under the edge while its number stands moves it once. To undo: judge once,
+    //    at the hit.
     //  - to the right of the mark; to the left where the right would leave the view. To undo: `side`.
-    if (FORMS_WITH_HEALTH.includes(fx.overForm as EnemyForm) && it.size2 > 0) {
-      const t = it.t;
-      it.t = 1;
-      const last = figureTopOver(it, pointL, this.figuresPt);
-      it.t = t;
-      if (it.y - Math.max(over, last) < edge) {
-        const own = halfWideOf(it, pointL, this.figuresPt);
-        const m = this.measuredMark;
-        m.kind = 'health';
-        m.look = fx.overLook;
-        m.form = fx.overForm;
-        m.size = fx.overR;
-        m.value = 1;
-        const by = own + halfWideOf(m, pointL, this.figuresPt);
-        const side = it.x + by + own > cam.x + cam.w / 2 ? -1 : 1;
-        it.x += side * by;
+    if (it.y - over < edge && !this.numbersAsBefore && fx.owner >= 0) {
+      // The mark is the one this picture lists for the number's own body (the numbers are listed last): a
+      // body with no mark over it (no elite, its bar at the top, the Revive prompt up, gone) has none to meet.
+      let listed: DrawItem | undefined;
+      for (const o of this.out) if (o.kind === 'health' && o.id === fx.owner) { listed = o; break; }
+      const own = listed ? laidBoxOf(it, pointL, this.figuresPt, this.figureBox) : null;
+      const mark = listed ? laidBoxOf(listed, pointL, this.figuresPt, this.markBox) : null;
+      if (listed && own && mark && listed.y + mark.y1 > edge && listed.y + mark.y0 < edge + (own.y1 - own.y0)) {
+        const by = (own.x1 - own.x0) / 2 + (mark.x1 - mark.x0) / 2;
+        const side = listed.x + by + (own.x1 - own.x0) > cam.x + cam.w / 2 ? -1 : 1;
+        it.x = listed.x + side * by;
       }
     }
     if (it.y - over < edge) it.y = edge + over;
@@ -1294,6 +1301,7 @@ export class SceneModel {
    * walked or been thrown. A number whose body is gone stays where the body was last seen.
    */
   private followBodies(state: State): void {
+    if (this.numbersAsBefore) return;
     for (const fx of this.effects) {
       if (fx.kind !== 'number' || fx.owner < 0) continue;
       const body = enemyById(state, fx.owner);

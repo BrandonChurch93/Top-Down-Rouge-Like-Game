@@ -122,8 +122,9 @@ function cases(): void {
     }
   }, TEST_MS);
 
-  it('CLOSE UNDER THE STRIP: the number NEVER MEETS ITS BODY\'S HEALTH MARK, is pushed down and never over the edge, stands beside the mark in every picture of its life alike, and inside the view', () => {
+  it('CLOSE UNDER THE STRIP: the number NEVER MEETS ITS BODY\'S HEALTH MARK, is pushed down and never over the edge, stands inside the view, and never steps sideways in the middle of its life', () => {
     for (const key of PHASE_1_WINDOWS) {
+      let beside = 0;
       for (const under of CLOSE) {
         const r = ride(key, under);
         const at = `${key}, ${under} radii under the edge`;
@@ -131,10 +132,22 @@ function cases(): void {
         expect(r.met, at).toBe(0);
         expect(r.pushed, at).toBeGreaterThan(0);
         expect(r.overEdge, at).toBe(0);
-        // Beside the mark from its first picture to its last: it does not step sideways in the middle of its rise.
-        expect(r.aside, at).toBe(r.pictures);
         expect(r.inView, at).toBe(true);
+        // Beside the mark from its first picture to its last, or over its body from the first to the last.
+        expect([0, r.pictures], at).toContain(r.aside);
+        if (r.aside > 0) beside++;
       }
+      // The cases are no empty proof: in every window one of them at least sets the number beside the mark.
+      expect(beside, key).toBeGreaterThan(0);
+    }
+  }, TEST_MS);
+
+  it('a mark that lies wholly behind the strip is met by nothing: the number of a body whose place is at the edge is pushed down and stays over its body', () => {
+    for (const key of PHASE_1_WINDOWS) {
+      const r = ride(key, 0);
+      expect(r.pictures, key).toBeGreaterThan(1);
+      expect(r.pushed, key).toBe(r.pictures);
+      expect([r.aside, r.met, r.overEdge], key).toEqual([0, 0, 0]);
     }
   }, TEST_MS);
 }

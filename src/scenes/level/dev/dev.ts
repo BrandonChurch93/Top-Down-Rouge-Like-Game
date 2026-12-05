@@ -6,10 +6,11 @@ import { Container, Point } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber, settingNumbers } from '../../../data/index';
 import { addHazard, solidCapsule, solidCircle } from '../../../sim/contract/index';
-import type { AnyShape, Hazard, InputBody, ReplayFile, Shape, WeaponShape } from '../../../sim/contract/index';
+import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
+import { fieldNumbersPt } from '../../../app/field-numbers';
 import { hudTopShareOf } from '../../../ui/hud-top';
-import { referenceWindow, textScales } from '../../../ui/window-rule';
+import { layoutWindow, referenceWindow, textScales } from '../../../ui/window-rule';
 import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
@@ -19,12 +20,12 @@ import { install as installWorld, lookFor, register, unregister } from '../../..
 import type { WorldPainter } from '../../../contracts/world';
 import { MAP_GATE, MAP_WALL, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
-import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
+import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
-import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
+import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
 import { rowOf } from '../table';
-import { capScene, demoScene, devMarkTicks } from './demo-state';
+import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './demo-state';
 import { rideUntil } from './ride';
 import { atRing } from './ring-reach';
 
@@ -529,6 +530,128 @@ function loadBreath(row: string, age: number, stage: number, facing: number, muz
     x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px, pxPerL: px, breathPx: length! * px, riderPx: riderRadius() * px,
     look: knight ? knight.look : '', listed: breath !== undefined, dx: breath ? breath.x2 - breath.x : 0, dy: breath ? breath.y2 - breath.y : 0,
     breathPainted: lookFor('shape', BREATH_LOOK, 'base') !== null, knightPainted: lookFor('rider', '', '') !== null,
+  };
+}
+
+/**
+ * For the sheets of a damage number over its own body (the mapper's row O1633; number-still.mjs): the demo
+ * state emptied of its bodies and its dangers, a CROWD laid on it by hand (two rows of the bodies of Phase 1
+ * that are no Giant and no boss: fodder, elites with their health marks, a named elite), every body of it
+ * hit once in one tick by a blow that is numbered, then `walked` ticks in which every body walks to the left
+ * by a share of its own radius a tick. It is no ride of the rules: where the crowd stands, how tight and how
+ * fast it walks are the page's own, in the bodies' radii and shares of the view, no number of the game.
+ * The screen is told as the app tells it: the window's points, the two sizes of a number in the field and
+ * the top strip's height (src/ui/hud-top.ts), so the strip's edge is the game's (the strip itself is not
+ * drawn on this page).
+ * `where`: `field`, the crowd under the knight, clear of the strip; `strip`, the crowd so near under the
+ * strip that its highest health mark stands half a largest radius under the strip's lower edge.
+ * `hit`: `all`, every body is hit; `marked`, the bodies with a health mark alone (the others stand in the crowd unhit).
+ * `asBefore`, on this page alone (model.ts, numbersAsBefore): the RED CONTROL, a number at the blow's place
+ * and pushed straight down by the strip, the picture before O1633.
+ * Gives the box about the crowd, the strip's edge and the scale in px of the canvas, the number's life in
+ * ticks, how many numbers and health marks the list holds, and whether painters of src/world/ answer.
+ */
+function loadNumbers(row: string, where: string, walked: number, asBefore: boolean, hit = 'all'): Record<string, number | boolean> {
+  if (hit !== 'all' && hit !== 'marked') throw new Error(`There is no word "${hit}" of the hits: the words are all, marked`);
+  if (where !== 'field' && where !== 'strip') throw new Error(`There is no place "${where}" of the crowd: the places are field, strip`);
+  const win = referenceWindow('the dev page', { width, height });
+  scene.resize(width, height, win.deviceScale, fieldNumbersPt(layoutWindow(win)));
+  const model = (scene as unknown as { model: { numbersAsBefore: boolean; list(state: State, alpha: number): readonly DrawItem[] } }).model;
+  model.numbersAsBefore = asBefore;
+  // The demo state without the demo's own events (its own numbers would stand among the crowd's).
+  const state = demoScene(width / height, capRow(row)).state;
+  scene.reset();
+  shown = state;
+  run = null;
+  const v = state.view;
+  // A share as the per cent the Text size is asked in (a unit, no number of the game).
+  const PER_CENT = 100;
+  v.base.hudTop = v.base.h * hudTopShareOf(win, textScales()[0]! * PER_CENT);
+  const edge = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+  state.enemies = [];
+  state.hazards = [];
+  // The page's own framing of the crowd (no number of the game): its two rows, how many stand in a row, the
+  // room between two neighbours in the sum of their radii, the rows' distance in the largest radius, the walk
+  // of a tick in the body's radius, the share of its health a blow takes.
+  const ROWS = 2;
+  const IN_A_ROW = 6;
+  const TIGHT = 1.15;
+  const ROW_APART = 2.2;
+  const WALK = 0.12;
+  const BLOW = 1 / 4;
+  const specs = PHASE_1_BODIES.filter((b) => b.form !== 'giant' && b.form !== 'boss');
+  const bodies: Enemy[] = [];
+  let largest = 0;
+  for (let r = 0; r < ROWS; r++) {
+    let x = 0;
+    let last = 0;
+    for (let i = 0; i < IN_A_ROW; i++) {
+      // The second row begins one body on, so that an elite stands over fodder and fodder over an elite.
+      const body = placeBody(state, specs[(i + r) % specs.length]!, 0, r);
+      x += i === 0 ? 0 : (last + body.radius) * TIGHT;
+      last = body.radius;
+      body.pos.x = x;
+      if (body.radius > largest) largest = body.radius;
+      bodies.push(body);
+    }
+  }
+  const wide = Math.max(...bodies.map((b) => b.pos.x));
+  // In the field: under the knight, so far that the first row's marks stand under his feet. Under the strip:
+  // the highest health mark of the crowd half a largest radius under the strip's edge, read from the list
+  // the scene gives for the crowd laid once (the marks stand under the edge and their numbers are pushed).
+  const UNDER_KNIGHT = 6;
+  const MARK_UNDER_EDGE = 0.5;
+  let top = v.y + largest * UNDER_KNIGHT;
+  // Each body's place in its row and its row, as the crowd was laid above.
+  const cols = bodies.map((b) => b.pos.x);
+  const rows = bodies.map((b) => b.pos.y);
+  const stand = (): void => {
+    bodies.forEach((b, i) => {
+      b.pos = { x: v.x - wide / 2 + cols[i]! + walked * b.radius * WALK / 2, y: top + rows[i]! * largest * ROW_APART };
+      b.prev = { ...b.pos };
+    });
+  };
+  stand();
+  if (where === 'strip') {
+    scene.tick(state, []);
+    let highest = Infinity;
+    for (const it of model.list(state, 0)) if (it.kind === 'health' && it.y < highest) highest = it.y;
+    scene.reset();
+    top += edge + largest * MARK_UNDER_EDGE - highest;
+    stand();
+  }
+  scene.tick(state, []);
+  state.clock.tick++;
+  const tick = state.clock.tick;
+  const weapon = state.meta.start.loadout.starter;
+  const hits: SimEvent[] = [];
+  for (const b of bodies) {
+    if (hit === 'marked' && !FORMS_WITH_HEALTH.includes(b.form)) continue;
+    const amount = b.maxHp * BLOW;
+    b.hp -= amount;
+    hits.push({ type: 'enemyHit', tick, id: b.id, weapon, amount, crit: true, pos: { ...b.pos } });
+  }
+  scene.tick(state, hits);
+  for (let i = 0; i < walked; i++) {
+    state.clock.tick++;
+    for (const b of bodies) {
+      b.prev = { ...b.pos };
+      b.pos.x -= b.radius * WALK;
+    }
+    scene.tick(state, []);
+  }
+  // The list as the scene's model gives it for this state (read for the page's facts alone: the proof is the drawn picture, number-still.mjs).
+  const list = model.list(state, 0);
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (x: number): number => width / 2 + (x - v.x) * px;
+  const sy = (y: number): number => height / 2 + (y - v.y) * px;
+  const some = bodies[0]!;
+  return {
+    x0: sx(Math.min(...bodies.map((b) => b.pos.x - b.radius))), x1: sx(Math.max(...bodies.map((b) => b.pos.x + b.radius))),
+    y0: sy(top), y1: sy(top + (ROWS - 1) * largest * ROW_APART), edge: sy(edge), pxPerL: px, largestPx: largest * px,
+    life: ticksOf(LIFE_S.number), bodies: bodies.length, withHealth: bodies.filter((b) => FORMS_WITH_HEALTH.includes(b.form)).length,
+    numbers: list.filter((it) => it.kind === 'number').length, healthMarks: list.filter((it) => it.kind === 'health').length,
+    numberPainted: lookFor('number', '', '') !== null, healthPainted: lookFor('health', some.body, some.form) !== null, bodyPainted: lookFor('enemy', some.body, some.form) !== null,
   };
 }
 
@@ -1430,6 +1553,7 @@ const sceneDev = {
   loadClip,
   loadUnderKnight,
   loadBreath,
+  loadNumbers,
   loadWallFoot,
   /** Takes a hazard off the state in hand (point-still.mjs: the same picture with and without its mark). */
   dropHazard(id: number): void {
