@@ -130,6 +130,17 @@ function standingBar(state: State): string {
   return first;
 }
 
+/**
+ * Every screen `runScreen` answers, by its id: what a run on hand can stand on by the rules' state. The app
+ * holds their layouts before a ride's first step (src/app/forms.ts, O1392). tests/app/forms.test.ts reads this
+ * file and holds the list equal to the ids `runScreen` names.
+ */
+export const RUN_SCREENS: readonly string[] = [
+  'hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules',
+  'level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion', 'revive_prompt',
+  'pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm', 'controller_lost', 'victory', 'defeat',
+];
+
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */
 export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;

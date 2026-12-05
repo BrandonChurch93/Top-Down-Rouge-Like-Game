@@ -219,11 +219,11 @@ export interface BombardierKit extends RoleKit {
   /** Its Walk and its Run, in L a second. */
   walkLs: number;
   runLs: number;
-  /** How it keeps from the rider (l.362); null while the data names none (WAITS). */
+  /** How it keeps from the rider (l.362; `bombardier.keep_from_L`, `.keep_to_L`, `.flee_within_L`, named since DV17); null on a data set that names none. */
   keepFromL: number | null;
   keepToL: number | null;
   fleeL: number | null;
-  /** A blast of its own: the share of its health, and the seconds of the stun (null while the data names none, WAITS). */
+  /** A blast of its own: the share of its health, and the seconds of the stun (`bombardier.self_blast_stun_s`, named since DV17; null on a data set that names none). */
   selfShare: number;
   stunS: number | null;
   helperCap: number;
@@ -1316,7 +1316,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
    * PICK (the same line names no rule of the band): nearer than the band's near end it backs off at Walk, no
    * farther than that end; farther than its far end it walks in, no nearer than that end; inside the band it
    * stands. Within the nearer length it flees at Run by the fleeing stride every role shares (role.ts,
-   * fleeStep). All of it is off while the data names no length (WAITS).
+   * fleeStep). All of it is off on a data set that names no length.
    * The run of the Great Barrel (l.410 "then it runs away at Run"; the manager's ruling BUILD-28, 3a): straight
    * from the spot, at Run, by `barrelWay`, as far as the ring's wall, a map's wall or a solid prop lets its
    * body go; there it stands. It rounds nothing and turns for nothing: the way is straight.

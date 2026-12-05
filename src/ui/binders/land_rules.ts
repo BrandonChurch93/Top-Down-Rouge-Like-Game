@@ -62,9 +62,24 @@ function notices(elements: LayoutElement[]): { plate: LayoutElement; words: Layo
   return out;
 }
 
+/**
+ * A loose piece of a file's top: one that may leave the design box (`bleed`), is pinned to no edge and is no dim.
+ * In the notice's files these are the composing's own picture of a field under the notice (ground shadows, the
+ * rider's shadow, a mount health bar, the land's ground marks), laid loose where the HUD's files hold theirs in
+ * the field's one group.
+ */
+export const looseOfField = (el: LayoutElement): boolean => el.bleed === true && el.pin === undefined && (el.dim === undefined || el.dim === false);
+
 export const bind: Binder = (elements, { state, ui }) => {
   if (state === null) return;
   bindHud(elements, state);
+  // PICK (O1280, fault 8; the lead's ruling of Dec 5, 2026, 4:22 AM MT; SCREENS-run.md l.1004 to l.1027, Screen
+  // 19 is "the notice ... over the run's own HUD", and research/round7/compose/SCHEMA.md l.34: over the live
+  // field every piece of a file's top but the backdrop and the dim carries a `pin`): with a ride on, the
+  // field is the world's own, so no loose piece of the file's stand-in field is drawn. The composer leaves
+  // out only those with children or a picture; the rest (shadows, the bar, the ground marks) stood on the
+  // true field at fixed spots of the window while the notice was up. With no ride on they stand as carried.
+  for (const el of elements) if (looseOfField(el)) el.hidden = true;
   const met = (ui as RunUiFacts).landRuleMetAt ?? null;
   // A file holds the notice of one land, composed for that land's words: it is shown on that land's runs and
   // taken off on any other (the moment of the run's land is the file to open, ruleMoment).

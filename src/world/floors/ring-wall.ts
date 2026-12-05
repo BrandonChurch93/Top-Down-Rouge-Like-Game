@@ -1,0 +1,217 @@
+// THE WALL OF A BOSS'S RING, LAND 1: its stakes, its torn blue banners and a Runner's two gates, laid from the
+// pictures of the walls' part (assets-src/walls-la1/ring.py through make.py; look.ts, RING_WALL).
+//
+// THE PLAN: "Above the band a low wall of the land's own material rises in 0.5 s at the end of the warning:
+// Borderland Keep, sharpened stakes and torn blue banners" (game-plan/ENEMIES-bosses.md l.83); "When the boss
+// dies the wall breaks apart into experience gems that scatter inward ... and the band fades" (l.86); a
+// Runner's ring has "two gates on opposite sides, at the top and the bottom of the ring (LR277), drawn as
+// barred gaps in the wall" (l.540), and "The gate farthest from the knight unbars" (l.542).
+//
+// THE ITEM (behind the seam until the contract holds the kind and the scene lists it, the scene's round T48;
+// the lead's yes of Dec 5, 2026, 4:59 AM MT): a kind of its own for the wall, `RING_WALL_KIND`, at the ring's
+// place; `size` the ring's radius; while the ring is locked the flag FLAG.set and `t` the share of the rise
+// that has run; the boss dead, the form 'dead' and `t` the share of the band's fade that has run; `gates` the
+// list of the rules (BossFight.ring.gates: the angle `dir` from the ring's middle and whether it stands open),
+// absent on a ring with none. All of it is what the arena's item carries today, and the gates. The band
+// itself stays the marks' painter's.
+//
+// HOW IT IS LAID:
+//   1. The ground is flat to the screen (LR230): the ring is a true circle and every stake stands upright, a
+//      picture of its own with its foot on the ground, never scaled and never turned.
+//   2. THE WALL STANDS IN THE BAND AND HIDES NO FLOOR OF THE RING: on the upper half and at the sides a foot
+//      stands in the band and the stake rises up the screen, away from the ring; on the lower half the foot
+//      stands lower by the sine of its place, so that at the lowest point the stake's tip lies in the band and
+//      the stake hangs down the screen. No px of any piece lies inside the solid edge (a test holds it by
+//      every laid picture's whole box, rising, standing and broken).
+//   3. The stakes are walked along that foot line at one pitch; a hash of the place's count picks which of
+//      the twelve stands there and HOW FAR ITS FOOT IS SUNK: a whole number of device px down the screen
+//      (the sink's `pixelL`), so the tips are uneven and no picture is scaled. Laid from the highest foot to
+//      the lowest, so that a lower one lies over a higher one.
+//   4. The torn banners hang to each side of the highest and of the lowest point, each with its spar on the
+//      tips' line.
+//   5. A Runner's gates are read off the item's list: a gate whose `dir` points up the screen stands at the
+//      top, else at the bottom; barred, one picture between the two posts' feet; open, its two posts, the
+//      bars leaning outside. No stake and no banner stands in a gate's way.
+//   6. THE RISE AND THE BREAK run by the item's share alone (look.ts, RING_WALL.rise and .fall).
+// It reads the item and the sink's px, asks no clock, changes nothing and keeps nothing between two pictures.
+import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
+import { mix32 } from '../../core/rng';
+import { proseNumber } from '../../data/views';
+import { ANY, FLAG, frameInfo, paint, register, unregister } from '../index';
+import type { FrameInfo } from '../index';
+import { LANDS } from './index';
+import { PACK } from './layout';
+import { RING_GATE, RING_WALL } from './look';
+
+/** The kind of the wall's item, as asked of the contract (its round T48): until it holds the word, named here. */
+export const RING_WALL_KIND = 'arenaWall' as WorldKind;
+
+/** A gate of the ring as the rules list it. */
+interface Gate { readonly dir: number; readonly open: boolean }
+
+const TURN = Math.PI * 2;
+const WHITE = 0xffffff;
+const F = RING_WALL.frames;
+const named = (frame: string): string => `${RING_WALL.part}/${frame}`;
+const clamp01 = (v: number): number => (v > 0 ? (v < 1 ? v : 1) : 0);
+
+interface Piece {
+  frame: string; f: FrameInfo; x: number; y: number; key: number;
+  /** How much of its height stands (the rise), and how strong it is drawn. */
+  tall: number; alpha: number;
+  /** A stake: a shade lies at its foot. */
+  shade: boolean;
+}
+
+/** How near the ring's middle the box of a picture laid at (x, y) comes. */
+function nearest(f: FrameInfo, x: number, y: number, cx: number, cy: number): number {
+  const x0 = x - f.ax * f.wL, y0 = y - f.ay * f.hL;
+  return Math.hypot(Math.max(x0 - cx, 0, cx - (x0 + f.wL)), Math.max(y0 - cy, 0, cy - (y0 + f.hL)));
+}
+
+/** The wall of a ring: nothing while the ring is neither locked nor dead, and nothing where no picture stands. */
+export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  const dead = item.form === 'dead';
+  if (!dead && (item.flags & FLAG.set) === 0) return;
+  const t = clamp01(item.t);
+  if (dead && t >= 1) return;
+  const stakes: FrameInfo[] = [];
+  let tall = 0, wide = 0;
+  for (let i = 0; i < RING_WALL.stakes; i++) {
+    const f = frameInfo(named(`${F.stake}${i}`));
+    if (f === null) return;
+    stakes.push(f);
+    tall = Math.max(tall, f.hL);
+    wide += f.wL / RING_WALL.stakes;
+  }
+  const cx = item.x, cy = item.y, r = item.size;
+  const bandL = proseNumber('boss_arena_band_L');
+  const foot = r + bandL * RING_WALL.footInBand;
+  const low = r + bandL * RING_WALL.tipInBand;
+  /** The foot of a thing `h` tall at the place `a` of the ring (see 2). */
+  const footOf = (a: number, h: number): { x: number; y: number } => {
+    const s = Math.sin(a);
+    const d = s > 0 ? foot + (low + h - foot) * s : foot;
+    return { x: cx + Math.cos(a) * d, y: cy + s * d };
+  };
+  // The foot line's length, from the top, clockwise on the screen.
+  const n = RING_WALL.fine;
+  const along = new Float64Array(n + 1);
+  let before = footOf(-TURN / 4, tall);
+  for (let i = 1; i <= n; i++) {
+    const at = footOf(-TURN / 4 + (i / n) * TURN, tall);
+    along[i] = along[i - 1]! + Math.hypot(at.x - before.x, at.y - before.y);
+    before = at;
+  }
+  const whole = along[n]!;
+  const count = Math.max(1, Math.round(whole / (wide * RING_WALL.pitchShare)));
+
+  // The gates: which stands at the top and which at the bottom, read off each one's own angle.
+  const gates = (item as WorldItem & { readonly gates?: readonly Gate[] }).gates ?? [];
+  const barred = frameInfo(named(F.barred));
+  const openLeft = frameInfo(named(F.openLeft));
+  const openRight = frameInfo(named(F.openRight));
+  const gateTop = barred === null ? undefined : gates.find((g) => Math.sin(g.dir) < 0);
+  const gateBottom = barred === null ? undefined : gates.find((g) => Math.sin(g.dir) >= 0);
+  // How far to each side of a gate's middle no stake stands: half the clear way, a post, and a little.
+  const post = barred === null ? 0 : (barred.wL - RING_GATE.widthL) / 2;
+  const free = RING_GATE.widthL / 2 + post + wide * RING_WALL.gateGap;
+  /** Whether a thing `w` wide at `x` on the upper (`up`) or the lower half stands in a gate's way. */
+  const inGate = (x: number, w: number, up: boolean): boolean => (up ? gateTop : gateBottom) !== undefined && Math.abs(x - cx) < free + w / 2;
+
+  // THE RISE: the highest point first, the lowest last; a thing at the place `a` starts at `startOf(a)` of the share.
+  const rise = RING_WALL.rise, fall = RING_WALL.fall;
+  const startOf = (a: number): number => ((1 + Math.sin(a)) / 2) * (1 - rise.each);
+  const eased = (p: number): number => 1 - (1 - p) * (1 - p);
+  const risen = (a: number): number => (dead ? 1 : eased(clamp01((t - startOf(a)) / rise.each)));
+  // THE BREAK: what lies and the gates fade from `fadeFrom` on; the banners by `by`.
+  const lying = dead ? 1 - clamp01((t - fall.fadeFrom) / (1 - fall.fadeFrom)) : 1;
+  const hung = dead ? 1 - clamp01(t / fall.by) : 1;
+
+  // The sink of a foot: whole device px, as many steps as lie in the look's sink.
+  const px = sink.pixelL !== undefined && sink.pixelL > 0 ? sink.pixelL : 0;
+  const steps = px > 0 ? Math.floor(RING_WALL.sinkL / px + 1e-9) : 0;
+
+  const pieces: Piece[] = [];
+  let j = 0;
+  for (let k = 0; k < count; k++) {
+    const want = ((k + 0.5) / count) * whole;
+    while (j < n && along[j + 1]! < want) j++;
+    const a = -TURN / 4 + ((j + (want - along[j]!) / Math.max(along[j + 1]! - along[j]!, 1e-9)) / n) * TURN;
+    const which = mix32(k + 1) >>> 0;
+    const i = which % RING_WALL.stakes;
+    const f = stakes[i]!;
+    const at = footOf(a, tall);
+    if (inGate(at.x, f.wL, Math.sin(a) < 0)) continue;
+    // Two more numbers of the same hash, each 0 to 1: how far the foot is sunk, and when the stake breaks.
+    const u = ((which >>> 8) & 0xff) / 0xff, v = ((which >>> 16) & 0xff) / 0xff;
+    const y = at.y + Math.round(u * steps) * px;
+    if (dead && t > v * fall.by) {
+      // Broken: the first of the three pictures, from the hash on, whose whole box lies outside the solid edge.
+      for (let b = 0; b < F.broken.length; b++) {
+        const frame = named(F.broken[(which + b) % F.broken.length]!);
+        const bf = frameInfo(frame);
+        if (bf === null || nearest(bf, at.x, y, cx, cy) < r) continue;
+        pieces.push({ frame, f: bf, x: at.x, y, key: y, tall: 1, alpha: lying, shade: false });
+        break;
+      }
+      continue;
+    }
+    const up = risen(a);
+    if (up > 0) pieces.push({ frame: named(`${F.stake}${i}`), f, x: at.x, y, key: y, tall: up, alpha: 1, shade: true });
+  }
+  // The banners: each with its spar on the tips' line at its place, laid after the stakes it hangs on; it
+  // unrolls from the spar once its stakes are half up.
+  for (let b = 0; hung > 0 && b < RING_WALL.bannerAt.length; b++) {
+    const frame = named(`${F.blue}${b % RING_WALL.blues}`);
+    const f = frameInfo(frame);
+    if (f === null) continue;
+    const a = RING_WALL.bannerAt[b]! * TURN;
+    const at = footOf(a, tall);
+    const lower = Math.sin(a) > 0;
+    if (inGate(at.x, f.wL, !lower)) continue;
+    // The corner of the picture nearest the ring's middle is kept outside the solid edge (see 2).
+    const near = Math.max(0, Math.abs(at.x - cx) - f.wL / 2);
+    const keep = lower ? low : r + bandL * RING_WALL.bannerInBand;
+    const reach = Math.sqrt(Math.max(0, keep * keep - near * near));
+    const y = lower ? Math.max(at.y - tall, cy + reach) : Math.min(at.y - tall, cy - reach - f.hL);
+    const from = Math.min(startOf(a) + rise.each / 2, 1 - rise.banner);
+    const up = dead ? 1 : eased(clamp01((t - from) / rise.banner));
+    if (up > 0) pieces.push({ frame, f, x: at.x, y, key: at.y + f.wL, tall: up, alpha: hung, shade: false });
+  }
+  // The gates of a Runner's ring (LR277): they rise with the wall at their place and fade with what lies.
+  for (const [gate, top] of [[gateTop, true], [gateBottom, false]] as const) {
+    if (gate === undefined || barred === null) continue;
+    const up = risen(top ? -TURN / 4 : TURN / 4);
+    if (up <= 0) continue;
+    const list = gate.open ? [[F.openLeft, -RING_GATE.widthL / 2, openLeft], [F.openRight, RING_GATE.widthL / 2, openRight]] as const : [[F.barred, 0, barred]] as const;
+    for (const [frame, dx, f] of list) {
+      if (f === null) continue;
+      const y = top ? cy - foot : cy + low + f.hL;
+      pieces.push({ frame: named(frame), f, x: cx + dx, y, key: y, tall: up, alpha: lying, shade: false });
+    }
+  }
+  pieces.sort((p, q) => p.key - q.key || p.x - q.x);
+  const sh = RING_WALL.shade;
+  for (const p of pieces) if (p.shade) sink.add('disc', p.x, p.y, wide * sh.wide, wide * sh.deep, 0, sh.colour, sh.alpha * p.tall);
+  // A piece grows from its anchor (a stake's foot, a banner's spar): its width is the picture's own always.
+  for (const p of pieces) sink.picture(p.frame, p.x, p.y, p.f.wL, p.f.hL * p.tall, 0, WHITE, p.alpha, p.f.ax, p.f.ay);
+};
+
+/**
+ * Name the wall's painter for the rings of its own land (index.ts, LANDS), for as long as the pack that holds
+ * its pictures stands. Called by the floors' one call (index.ts, paintFloors).
+ */
+export function paintRingWalls(): void {
+  for (const land of LANDS) paint(PACK, RING_WALL_KIND, land, ANY, paintRingWall);
+}
+
+/** Name it outright, with no pack (a test, a dev page). */
+export function registerRingWall(): void {
+  for (const land of LANDS) register(RING_WALL_KIND, land, ANY, paintRingWall);
+}
+
+/** Take it back (a test, a dev page). */
+export function unregisterRingWall(): void {
+  for (const land of LANDS) unregister(RING_WALL_KIND, land, ANY);
+}
