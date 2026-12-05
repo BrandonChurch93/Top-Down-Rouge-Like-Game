@@ -55,7 +55,8 @@ import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
-import { cuedOf, failedPacks, WorldBoot } from './world';
+import { ridePictures } from './ride-list';
+import { cuedOf, failedPacks, timeOf, WorldBoot } from './world';
 import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
@@ -69,6 +70,11 @@ export interface AppGame extends Game {
   openLive(id: string, moment?: string): void;
   /** What the door to the painted world did (src/app/world.ts): the level entered, whether its pictures stand, the quality told, the faults. */
   world(): WorldReport;
+  /**
+   * The single pictures a screen asked for inside a ride that the kit neither held nor had on its way
+   * (src/ui/paint.ts `Kit.late`): none where the ride's list (src/app/ride-list.ts) was true. For the page's check.
+   */
+  lateAsks(): string[];
   /**
    * The screen moment whose composition stands on the canvas, as "id/moment"; null before the first. It is the
    * screen before while the screen that stands waits to be laid: for its layout, or, after a ride, for the menus'
@@ -225,6 +231,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const pace = framePace();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
+  /** The single pictures of the ride on hand (src/app/ride-list.ts), made where it begins: the pool is fixed at Ride. */
+  let rideList: string[] | null = null;
 
   // Reduce motion is one value set in two places (the lead's word of Dec 2, 9:10 PM MT): the rules hold it
   // (RunStart.options and the input `options`, src/app/core.ts), and the scene is told here, at the start of a
@@ -250,7 +258,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   core.onRun = () => {
     scene.reset(); calmTold = null; tellCalm();
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
-    world.holds(kit, 'run');
+    // The kit is told the ride with its list of single pictures (src/app/ride-list.ts; the lead's ruling of Dec
+    // 4, 2026, 6:25 PM MT): they are waited for with the land, so no hand, chest or slot fetches one in the ride.
+    rideList = ridePictures(core.state()!);
+    const listed = world.holds(kit, 'run', rideList);
+    if (listed !== null) { pending.add(listed); void listed.finally(() => pending.delete(listed)); }
     const entered = world.begin(core.state()!.meta.start.level);
     pending.add(entered);
     void entered.finally(() => pending.delete(entered));
@@ -282,11 +294,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // secondary assets load", kit/02-SUBJECT.md l.98 a control's "loading" state): the look is the one this page
     // has for a screen whose layout has not come, below: the picture of the screen before stays, and nothing of
     // it can be pressed. No new form is drawn.
-    if (core.state() === null) {
-      const coming = world.holds(kit, 'menus');
-      if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
-      if (world.holding()) { stale = true; return; }
-    }
+    // A ride is on hand: a screen of the time over it (the register's own list: Defeat, Victory, the screens
+    // behind a pause) is laid only when the pictures of that time have come, the same way (the lead's order of
+    // Dec 4, 2026, 12:57 PM MT: such a screen "asks the loader for its pictures and shows its first frame only
+    // when they are there"); back on a screen of the ride the kit is told the ride again, with its list, and
+    // nothing is waited for (the ride's pictures never went).
+    const riding = core.state();
+    if (riding === null) rideList = null;
+    const time = timeOf(kit.register, riding !== null, core.screen().id);
+    const coming = time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!))) : world.holds(kit, time);
+    if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
+    if (world.holding()) { stale = true; return; }
     // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
     // pressed, the look this page has for a screen that has not come (the PICK above).
     if (core.asking()) { stale = true; return; }
@@ -801,6 +819,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     seedNextRun(seed) { core.seedNextRun(seed); },
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
+    lateAsks: () => [...(kit.late?.() ?? [])],
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),

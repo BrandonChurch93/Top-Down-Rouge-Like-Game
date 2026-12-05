@@ -746,6 +746,11 @@ try {
     await run(() => { const s = window.game.state(); s.rider.reviveLeft = 0; s.rider.hp = 0; });
     const fell = await until(() => window.game.screen().id === 'defeat' && window.game.laid() !== null && window.game.laid().startsWith('defeat/'), 60000);
     say(riding && fell && inRide.held === 'run' && inRide.holding === false, `menus: a live ride falls to Defeat; in the ride the kit holds the word run and nothing is waited for: ${JSON.stringify({ riding, fell, inRide })}`);
+    // Defeat is a screen of the time over a ride (the register's own list): it is laid when the pictures of that
+    // time have come (the lead's order of Dec 4, 2026, 12:57 PM MT; src/app/world.ts `timeOf`, `holds`).
+    const atDefeat = await run(() => ({ held: window.game.world().held, holding: window.game.world().holding, late: window.game.lateAsks() }));
+    say(fell && atDefeat.held === 'over' && atDefeat.holding === false && Array.isArray(atDefeat.late) && atDefeat.late.length === 0,
+      `menus: Defeat stands laid with the kit told the time over a ride and nothing waited for any more; the loader counted no late ask in the ride: ${JSON.stringify(atDefeat)}`);
     const askedBefore = asked;
     shut = true;
     await run(() => { window.game.pressControl('run.result.main_menu'); });
@@ -1595,6 +1600,67 @@ try {
         await p.context.close();
       } else console.log(`page-check: NOTE  ${name}: refused: OWED: a device of ${NARROW} px rides painted once no sheet of the built site is larger (the largest today: ${largest} px)`);
     }
+  }
+
+  // THE RIDE'S LIST OF SINGLE PICTURES (the lead's ruling of Dec 4, 2026, 6:25 PM MT; src/app/ride-list.ts,
+  // src/app/world.ts `holds`): the ride is told with its list where it begins and the list is waited for with
+  // the land, so the built page asks the site for no item's picture from the ride's first step to its first
+  // hand, and the loader counts no late ask (src/ui/paint.ts `Kit.late`). Driven, in the iPad's window (the
+  // window of the helper's played check, tests/ui/ride-list.test.ts); a step a call, no clock.
+  if (only === null || only === 'list') {
+    const name = 'ipad';
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    const items = [];
+    page.on('request', (r) => { const m = /assets\/items\/([^/?]+)/.exec(r.url()); if (m) items.push(m[1]); });
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    await page.goto(`${site.url}?mode=capture&scene=game&window=${name}`);
+    await run(async () => { await window.showcase.ready; await window.game.draw(); });
+    const before = items.length;
+    // The press asks for the land; the ride begins when it stands, and its first picture waits for the list.
+    const begun = await run(async () => {
+      const g = window.game;
+      g.pressControl('menu.title.ride');
+      const TRIES = 600;
+      for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
+      await g.draw();
+      return { riding: g.state() !== null, tick: g.state()?.clock.tick ?? null, world: g.world(), late: g.lateAsks() };
+    });
+    const told = items.length - before;
+    say(begun.riding === true && begun.world.held === 'run' && begun.world.entering === false && told > 0 && begun.late.length === 0,
+      `${name}: list: the ride begins told with its list: ${told} single pictures asked of the site before its first step, the kit holds the word run and the ride waits for nothing more: ${JSON.stringify({ riding: begun.riding, tick: begun.tick, held: begun.world?.held, entering: begun.world?.entering, late: begun.late, fault: begun.fault })}`);
+    // To the first hand, a step a call (no steering: the first hand comes by itself, as in tests/app/helpers.ts `toHand`).
+    const HAND = 'level_up';
+    /** Steps a call of the page, and how long the walk may take in all: a check's patience, no number of the game. */
+    const CHUNK = 240;
+    const MOST_MS = 120000;
+    const from = Date.now();
+    let steps = 0;
+    let at = begun.riding === true ? 'hud' : null;
+    while (at !== null && at !== HAND && Date.now() - from < MOST_MS) {
+      const went = await run(([hand, chunk]) => {
+        const g = window.game;
+        let n = 0;
+        while (n < chunk && g.screen().id !== hand && g.state() !== null) { g.advance(1); n += 1; }
+        return { n, screen: g.screen().id };
+      }, [HAND, CHUNK]);
+      if (went.fault !== undefined) { at = null; break; }
+      steps += went.n;
+      at = went.screen;
+    }
+    const hand = await run(async () => {
+      const g = window.game;
+      await g.draw();
+      const cards = g.state()?.run.overlay?.cards ?? [];
+      return { screen: g.screen().id, cards: cards.map((c) => c.item ?? c.kind), late: g.lateAsks(), held: g.world().held };
+    });
+    hand.steps = steps;
+    const during = items.length - before - told;
+    say(hand.screen === 'level_up' && during === 0 && Array.isArray(hand.late) && hand.late.length === 0 && faults.length === 0,
+      `${name}: list: from the ride's first step to its first hand drawn (${hand.steps} steps) the page asks the site for no item's picture and the loader counts no late ask: ${JSON.stringify({ screen: hand.screen, cards: hand.cards, asked: during, late: hand.late, held: hand.held, faults, fault: hand.fault })}`);
+    await context.close();
   }
 } finally {
   await browser.close();

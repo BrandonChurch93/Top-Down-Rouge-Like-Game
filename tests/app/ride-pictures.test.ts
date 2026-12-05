@@ -16,17 +16,24 @@ import type { Install } from '../../src/app/world';
 import { fusions, levels } from '../../src/data/index';
 import { poolOf } from '../../src/sim/cards/hand';
 import { ALWAYS_OPEN, fusionParents, kindOf, REVEAL_SCHEDULE, WEAPON_IDS } from '../../src/sim/cards/pool';
+import type { Core } from '../../src/app/core';
+import { firstRideStart } from '../../src/sim/contract/index';
 import type { State } from '../../src/sim/contract/index';
+import { partnerItems } from '../../src/ui/card-lines';
 import { LIVE_SCREENS } from '../../src/ui/flow';
 import { ITEM_IDS, ITEMS_AT, itemAddress, shownItem } from '../../src/ui/item-art';
 import { COMMITTED, type Hold } from '../../src/ui/kit-register';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { fallingModules } from '../ui/binders/run_screens_helpers';
-import { makeCore, pastDeathMoment, SEED, stepTo } from './helpers';
+import showcase from '../../config/showcase.json';
+import { composed, makeCore, pastDeathMoment, SEED, toHand, WINDOW_NAMES } from './helpers';
 
 const [RUN, OVER, MENUS]: Hold[] = ['run', 'over', 'menus'];
 const EVOLVED = 'evolved' as const;
 const WEAPON = 'weapon' satisfies ReturnType<typeof kindOf>;
+/** Pause, by the name of its control and of its screen. */
+const PAUSE = 'pause';
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 /** The screen a fallen ride stands on, by its name in the app's flow. */
 const DEFEAT = 'defeat';
 
@@ -35,6 +42,14 @@ function firstRide(): State {
   const core = makeCore();
   core.act('menu.title.ride');
   return core.state()!;
+}
+/** A first ride whose rider fell at once, past the moment of its death: the screen of its fall stands. */
+function fallen(): Core {
+  const core = makeCore(undefined, SEED, fallingModules);
+  core.startRun(firstRideStart(), SEED, core.capRow());
+  while (core.state()!.run.end === null) core.step();
+  pastDeathMoment(core);
+  return core;
 }
 /** The same ride on a save that has bought every found weapon into the pool. */
 const allBought = (state: State): State => ({ ...state, meta: { ...state.meta, start: { ...state.meta.start, loan: null, poolUnlocks: REVEAL_SCHEDULE.map((row) => row.weapon) } } });
@@ -75,16 +90,31 @@ describe('the ride\'s list: every single picture this ride can show, from the po
     }
   });
 
-  it('holds nothing else: no weapon outside the pool, nor its evolved form; single pictures only, each once, in one order', () => {
+  it('holds the partners a card\'s foot shows beside its line: a weapon\'s relic, the weapons a relic evolves, of the pool or not', () => {
+    const state = noneBought(firstRide());
+    const list = ridePictures(state);
+    const pool = poolOf(state);
+    let outside = 0;
+    for (const item of pool) {
+      const partners = partnerItems(kindOf(item), item);
+      expect(partners.length, item).toBeGreaterThan(0);
+      for (const partner of partners) { expect(list, `${item}: ${partner}`).toContain(itemAddress(partner)); if (!pool.includes(partner)) outside += 1; }
+    }
+    // The data's relics name weapons a first pool does not hold: where they did not, this line would prove nothing.
+    expect(outside).toBeGreaterThan(0);
+  });
+
+  it('holds nothing else: no evolved form of a weapon outside the pool, no weapon no card of the pool shows; single pictures only, each once, in one order', () => {
     const state = noneBought(firstRide());
     const list = ridePictures(state);
     const pool = new Set(poolOf(state));
+    const shownBeside = new Set([...pool].flatMap((item) => partnerItems(kindOf(item), item)));
     const outside = WEAPON_IDS.filter((item) => !pool.has(item));
     // The data keeps weapons out of a first pool (the found ones): where it did not, this line would prove nothing.
     expect(outside.length).toBe(WEAPON_IDS.length - new Set([...ALWAYS_OPEN, state.meta.start.loadout.starter]).size);
     expect(outside.length).toBeGreaterThan(0);
     for (const item of outside) {
-      expect(list, item).not.toContain(itemAddress(item));
+      expect(list.includes(itemAddress(item)), item).toBe(shownBeside.has(item));
       expect(list, item).not.toContain(itemAddress(shownItem({ item, form: EVOLVED })));
     }
     expect(list.length).toBeLessThan(ITEM_IDS.size);
@@ -95,21 +125,44 @@ describe('the ride\'s list: every single picture this ride can show, from the po
     console.log(`ride-pictures: a first ride with nothing bought and no loan: ${list.length} of the ${ITEM_IDS.size} single pictures; the first ride as the Title begins it: ${ridePictures(firstRide()).length}; every found weapon bought: ${ridePictures(allBought(firstRide())).length}`);
   });
 
-  it('is the whole set where the save has bought every found weapon, and one weapon wider on the level that lends one', () => {
+  it('is the whole set where the save has bought every found weapon, and wider by the lent weapon\'s evolved form on the level that lends one', () => {
     const state = firstRide();
     expect(new Set(ridePictures(allBought(state)))).toEqual(new Set([...ITEM_IDS].map(itemAddress)));
     const lent = REVEAL_SCHEDULE[0]!;
     const lending: State = { ...state, meta: { ...state.meta, start: { ...state.meta.start, loan: lent.weapon, poolUnlocks: [] } } };
     const more = ridePictures(lending).filter((address) => !ridePictures(noneBought(state)).includes(address));
-    expect(more).toContain(itemAddress(lent.weapon));
+    expect(ridePictures(lending)).toContain(itemAddress(lent.weapon));
     expect(more).toContain(itemAddress(shownItem({ item: lent.weapon, form: EVOLVED })));
   });
 
+  it('holds every single picture of the HUD at the ride\'s first step, of Pause, and of the first hand, in each window', () => {
+    const arts = (core: Core): string[] => composed(core).items.flatMap((item) => (item.kind !== 'text' && item.art !== undefined ? [item.art.address] : []));
+    for (const window of WINDOWS) {
+      const core = makeCore(window);
+      core.act('menu.title.ride');
+      const list = ridePictures(core.state()!);
+      core.step();
+      const hud = arts(core);
+      expect(hud.length, window).toBeGreaterThan(0);
+      for (const address of hud) expect(list, `${window}, the HUD: ${address}`).toContain(address);
+      expect(core.act(PAUSE)).not.toBe('none');
+      core.step();
+      expect(core.screen().id).toBe(PAUSE);
+      const paused = arts(core);
+      expect(paused.length, window).toBeGreaterThan(0);
+      for (const address of paused) expect(list, `${window}, Pause: ${address}`).toContain(address);
+      const dealt = makeCore(window);
+      toHand(dealt);
+      const hand = arts(dealt);
+      expect(hand.length, window).toBeGreaterThan(0);
+      for (const address of hand) expect(ridePictures(dealt.state()!), `${window}, the first hand: ${address}`).toContain(address);
+    }
+  }, RIDES_LOOP_MS);
+
   it('is the same list at every step of a ride: the pool is fixed at Ride', () => {
-    const core = makeCore(undefined, SEED, fallingModules);
-    core.act('menu.title.ride');
-    const first = ridePictures(core.state()!);
-    stepTo(core, DEFEAT);
+    const core = fallen();
+    const first = ridePictures(firstRide());
+    expect(core.screen().id).toBe(DEFEAT);
     expect(core.state()).not.toBeNull();
     expect(ridePictures(core.state()!)).toEqual(first);
   }, RIDES_LOOP_MS);
@@ -220,11 +273,11 @@ describe('the time over a ride: told before the first frame of a screen that ask
 
   it('a ride that falls stands on a screen of the time over it', () => {
     expect(COMMITTED.over_screens ?? []).toContain(DEFEAT);
-    const core = makeCore(undefined, SEED, fallingModules);
-    core.act('menu.title.ride');
-    expect(timeOf(COMMITTED, core.state() !== null, core.screen().id)).toBe(RUN);
-    stepTo(core, DEFEAT);
-    pastDeathMoment(core);
+    const riding = makeCore();
+    riding.act('menu.title.ride');
+    expect(timeOf(COMMITTED, riding.state() !== null, riding.screen().id)).toBe(RUN);
+    const core = fallen();
+    expect(core.screen().id).toBe(DEFEAT);
     expect(core.state()).not.toBeNull();
     expect(timeOf(COMMITTED, core.state() !== null, core.screen().id)).toBe(OVER);
   }, RIDES_LOOP_MS);
