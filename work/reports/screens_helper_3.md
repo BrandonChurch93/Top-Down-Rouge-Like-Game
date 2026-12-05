@@ -2,6 +2,67 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE TITLE'S PAINTING SHOWN: ONE CHILD ON trial/t47 0d29d5a0 (G3 TITLE ART)
+
+The lead's order of Dec 5, 2026, 7:34 AM MT, said again at 7:40 AM. Written Sat Dec  5 07:59:53 MST 2026 (the machine's clock).
+
+WHAT WAS WRONG (my scratch on the built page of 0d29d5a0, STATED: a probe, no test holds it): in the four judged
+windows the Title showed its lettering, RIDE and the words "ART OWED: Title painting"; every window asked all
+four `art.title.<family>.webp` and `art.title.rider.png`, and no texture of a painting's size stood on the card.
+Two causes: `committedKit()` was told no family (src/app/game.ts), so the kit fetched every family's painting;
+and nothing laid the part in the placeholder's box (src/ui/binders/title.ts binds nothing).
+
+WHAT THE CHILD HOLDS: the app builder's draft (screens_app_builder, mailed 7:35 AM MT, "take or leave"), taken
+WHOLE; the code is its, the measures below are mine.
+- src/app/title-art.ts (new): `withPaintings(file, has)` lays `art.title.<family>` in the placeholder's own box
+  and `art.title.rider` in the layer's box where the register holds the rows; the placeholder's look and its
+  words go. One place for the five screens whose files hold the placeholder (Title, Main menu, Resume panel,
+  the save's notices, the Abandon prompt).
+- src/app/game.ts: `committedKit(() => core.layout().family)`; `world.holds(..., core.layout().family)`;
+  `if (!plated && riding === null) laid = withPaintings(laid, cut);`.
+- src/app/world.ts: `holds(kit, word, asked?, family = null)` tells the menus again at a turn and waits.
+- tests/app/title-art.test.ts (new, 12 clauses).
+A DEVIATION FROM THE RULING'S LETTER, SAID: the laying is NOT in src/ui/binders/title.ts. That file is untouched,
+so the second helper's clause "lays nothing: every file stands as composed" stands and no expect of another
+agent's test moved. My own binder version (title.ts + a test, red 2 of 4 before it) is kept out of the tree.
+tests/app/page-check.mjs is the app builder's: its drafted page case `title` is NOT applied.
+
+MEASURED (this machine, niced, nothing beside each):
+- RED FIRST: the draft's test and title-art.ts in, world.ts and game.ts unedited: tests/app/title-art.test.ts
+  1 failed, 11 passed (the clause of the turn: `expected null not to be null`), and tsc red by 12 lines TS2554.
+  After the edits: tsc 0; 12 of 12.
+- BUILD exit 0: dist 3,683 files, 119,914,078 bytes.
+- THE FOUR WINDOWS (scratch out/work/title-windows.mjs on that dist, capture mode; STATED as a probe): 4 of 4
+  windows ask the one painting of their own family and the rider and no other (200 each), one texture of that
+  painting's size on the card, console 0 lines; the stills show the painting, the rider, the lettering, RIDE and
+  no ART OWED (wide computer 1920 x 1080; ipad 2048 x 1536; upright_phone 945 x 2048; sideways_phone 2048 x 945).
+- A TURN (the same scratch, --turn, `game.setWindow(<name>)` to each other window, 12 turns): each asks the new
+  family's painting alone and it is on the card at the first drawing after; console 0 lines.
+- A TURN ON THE LIVE PAGE (scratch out/work/title-live-turn.mjs: a window of touch 393 by 852 at 3, laid on its
+  side and back): no line of the console; the sideways painting is asked once at the turn, nothing is asked on
+  the way back. SEEN, the app builder's caution: for the length of the load the screen before stands WITHOUT
+  its painting and rider (the floor's colour under the lettering) at its old layout; then the new painted
+  Title. A blemish of under a few seconds here, no fault. Its cure is in src/ui/paint.ts `hold` (the new
+  family's painting loaded before the old is let go, the way of a ride left): NOT built, not lent for this child.
+- THE PART RUN on the child over 0d29d5a0 (07:43:21 to 07:52:24): 270 files, 263 passed, 7 FAILED; 2,930
+  tests: 2,918 passed, 9 failed, 1 expected fail, 2 skipped. The nine are the tree's of 0d29d5a0, not the
+  child's: four read the picture ledger (tests/doorways/level-held, one-window, picture-forecast,
+  picture-memory: the two packs moved it; the join's a0b50b65 makes it anew) and five play stored rides
+  (tests/ui/ride-list 2, words-made 2, binders/results-line-row 1: the join's 07d68872 records them anew).
+- THE SAME ON THE JOIN (trial/t47 11bc7acd, the child's four files laid over it in the working tree, nothing
+  committed there; 07:54:25 to 07:59:17): the seven files that were red, with tests/app/title-art.test.ts and
+  tests/ui/binders/title.test.ts: 9 files, 9 passed; 82 tests, 82 passed; tsc 0 there too. So the nine reds
+  leave with the join and the child's four files lie on it without a conflict (src/app is not in the join's
+  diff from 0d29d5a0).
+
+WHAT A PLAYER SEES THAT IS NOT THIS CHILD'S (SEEN in the stills, said so that it is not lost): on the iPad RIDE
+stands at the left edge while the lettering is centred; on the wide window and the sideways phone RIDE lies over
+the castle's rock. The boxes are the carried layouts'; nothing of them was moved.
+
+NOT RUN: the whole `npm test` (the small round's); the app builder's page case `title`; the other four screens
+that hold the placeholder (Main menu, Resume panel, the notices, the Abandon prompt) were not looked at on the
+page. NOT DONE: the rider is the kit's one picture, not the equipped look; the turn's bare moment (above).
+
 ## KIT 32's ASK: THE BAND READ ON THE PICTURE AS CUT (written Sat Dec  5 06:08:11 MST 2026)
 
 The code is d7e893cc2 on agent/screens-3-title (red 61c861bcd), over 3aa6a9c93, the merge of KIT 32 04c5d3c6

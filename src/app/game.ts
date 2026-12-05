@@ -45,6 +45,7 @@ import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
+import { withPaintings } from './title-art';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
@@ -204,7 +205,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   tellArrows();
   // The kit committed in the tree (src/ui/paint.ts): its pictures load once; the page's `ready` waits for them, so
   // a still taken after it shows the kit as it will stay. A picture that fails stays its stand-in, named in the list.
-  const kit = committedKit();
+  // The kit hears the family of the page's window at its first use (src/ui/paint.ts `WindowTeller`; R132): it
+  // fetches the one Title painting of that family; `world.holds` tells it again where the family changes.
+  const kit = committedKit(() => core.layout().family);
   const cut = (part: string): boolean => kit.register.parts[part] !== undefined;
   // A bar's fill lies in the well of its track's picture (SCHEMA.md l.544): read from the same register the painter draws by.
   const well = (piece: Piece, rect: Rect): Rect => wellOf(kit.register, piece, rect);
@@ -413,7 +416,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // plate waits on no file after a fault (O1168). Nothing waits for it here.
     else plateForm();
     const time = timeOf(kit.register, riding !== null, core.screen().id);
-    const coming = time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!))) : world.holds(kit, time);
+    const coming = time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!)), core.layout().family) : world.holds(kit, time, undefined, core.layout().family);
     if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
     if (world.holding()) { stale = true; return; }
     // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
@@ -451,6 +454,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return held;
     };
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
+    // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
+    // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
+    // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);
+    // before the review door reads the screen.
+    if (!plated && riding === null) laid = withPaintings(laid, cut);
     // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
     // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.
     if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
