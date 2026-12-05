@@ -14,7 +14,10 @@
 // first rule alone. For each it prints: block or none, the model, the maker's service, the second of making.
 // It fails, by name:
 //   (1) a file with a block whose model is the refused maker's, or is not the one its row names (a row that
-//       names no model names another than the file's);
+//       names no model names another than the file's); and a block that names no model, but for one case
+//       (R133, the lead's mail of Dec 5, 2026, 12:51 AM MT): a kept picture whose block is signed and holds,
+//       names its maker and no model, and whose row names a model the terms table gives that maker; there
+//       the row's model stands for the file, and the line says so;
 //   (2) a kept original with no block and no line that says why, in its RECIPE.md or in its row;
 //   and a file or a block it cannot read, and a file a row names that is not there: what it could not ask it
 //   does not pass. A block is read from a PNG file (the chunk caBX), a JPEG file (its APP11 segments) and a
@@ -172,7 +175,7 @@ export function refusedOf(text) {
   const maker = terms.find((t) => norm(t.model) === norm(model))?.maker ?? null;
   const models = maker === null ? [model] : terms.filter((t) => t.maker === maker).map((t) => t.model);
   const names = new Set();
-  for (const w of (maker ?? '').match(/[A-Z][A-Za-z]{4,}/g) ?? []) names.add(w.toLowerCase());
+  for (const w of makerNames(maker ?? '')) names.add(w);
   for (const m of models) { const stem = /^[a-z]{5,}/.exec(m.toLowerCase())?.[0]; if (stem) names.add(stem); }
   return { model, line: at + 1, maker, models, names: [...names] };
 }
@@ -191,6 +194,83 @@ export function refusedWord(made, refused) {
     if (name) return `it names "${w}"`;
   }
   return null;
+}
+
+/**
+ * The names a maker is told by, from its cell of the terms table: each word of the cell that begins with a
+ * capital and has five letters or more, in small letters (`Google` of "Google", `bytedance` and `byteplus`
+ * of "ByteDance (BytePlus Pte. Ltd.)").
+ * @param {string} maker
+ * @returns {string[]}
+ */
+export const makerNames = (maker) => [...new Set((String(maker ?? '').match(/[A-Z][A-Za-z]{4,}/g) ?? []).map((w) => w.toLowerCase()))];
+
+/**
+ * The makers of the terms table a block names: a maker is named when a word the block says of its making
+ * (its model, its agent, its service) holds one of the maker's names. Each maker once, with the word.
+ * @param {{ words: string[] }} made @param {{ model: string, maker: string }[]} terms
+ * @returns {{ maker: string, word: string }[]}
+ */
+export function makersNamed(made, terms) {
+  const out = [];
+  for (const maker of new Set(terms.map((t) => t.maker))) {
+    const names = makerNames(maker);
+    const word = made.words.find((w) => names.some((n) => w.toLowerCase().includes(n)));
+    if (word !== undefined) out.push({ maker, word });
+  }
+  return out;
+}
+
+/**
+ * The models of the terms table a row's cell `Tool and model` names, by the table's own names, each once in
+ * the row's order.
+ * PICK (ASSETS.md, the table Pictures: 532 lines of main f66c178e write the model as the call wrote it,
+ * `model: "gpt_image_2_6_flare"`, and the kit's Title rows of f6e81ca7 write `model: nano_banana_pro`; the
+ * lead's mail of Dec 5, 2026, 12:51 AM MT, R133, "the row's model"): a word in code marks names a model when
+ * it is the model, or is `model:` and the model, with or without quote marks (signs evened out). This
+ * reading is used only where the file's block names no model; the reading of a row against a model the file
+ * names is unchanged.
+ * @param {string} cell @param {{ model: string, maker: string }[]} terms
+ * @returns {string[]}
+ */
+export function rowModels(cell, terms) {
+  const out = [];
+  for (const w of coded(cell)) {
+    const word = norm(/^\s*model\s*:\s*(.+)$/i.exec(w)?.[1] ?? w);
+    const hit = terms.find((t) => norm(t.model) === word);
+    if (hit && !out.includes(hit.model)) out.push(hit.model);
+  }
+  return out;
+}
+
+/**
+ * A block that names no model (R133, the lead's mail of Dec 5, 2026, 12:51 AM MT: "a signed block that names
+ * its maker and no model [is taken] as borne out by the row's model where the terms table gives that model
+ * that maker"; the case: the kit's Title pictures, agent/world-kit f6e81ca7, whose blocks say "Google C2PA
+ * Core Generator Library" and no softwareAgent). The row's model stands for the file when all of these hold:
+ * the picture is kept (a row that does not drop it); the block was asked and holds together, is the file's
+ * and is signed; a word the block says of its making names a maker of the terms table; the row names a model
+ * of the terms table; and every model the row names is of a maker the block names.
+ * PICK (the same mail; ASSETS.md, "The model is named"): the maker is read from what the block says of its
+ * making (its service, its agent), not from the certificate it is signed under, whose holder no root here
+ * vouches for; a take with no row keeps the fault, since no row bears it out; a judge given no terms table
+ * or no proof keeps it too.
+ * @returns {{ said: string | null, fault: string | null }}
+ */
+function borneByRow(m, kept) {
+  const base = `${m.path}: its block names no model`;
+  const made = m.mark.made;
+  if (!kept) return { said: null, fault: base };
+  if (!(m.proof && m.proof.signed === true && m.proof.faults.length === 0)) return { said: null, fault: `${base}, and it is not a signed block that holds${m.proof ? '' : ' (it was not asked)'}, so its row's model does not stand for it` };
+  const terms = m.terms ?? [];
+  const makers = makersNamed(made, terms);
+  if (makers.length === 0) return { said: null, fault: `${base} and names no maker of the terms table (it names: ${made.words.join(', ') || 'nothing'})` };
+  const names = makers.map((k) => `${k.maker}: "${k.word}"`).join('; ');
+  const models = rowModels(m.row?.model ?? '', terms);
+  if (models.length === 0) return { said: null, fault: `${base}; it names its maker (${names}), and its row (ASSETS.md l.${m.row?.line}) names no model of the terms table: write the model the call named in its cell Tool and model` };
+  const other = models.map((model) => ({ model, maker: terms.find((t) => t.model === model)?.maker ?? '' })).filter((x) => !makers.some((k) => k.maker === x.maker));
+  if (other.length) return { said: null, fault: `${base}; it names its maker (${names}), and its row (ASSETS.md l.${m.row?.line}) names ${other.map((x) => `\`${x.model}\`, which the terms table gives ${x.maker}`).join(', and ')}` };
+  return { said: `the block names no model and names its maker (${names}); the row names ${models.map((x) => `\`${x}\``).join(', ')}, which the terms table gives that maker`, fault: null };
 }
 
 const inFolders = (path) => MARKS.folders.some((f) => f.test(path)) && MARKS.picture.test(path);
@@ -270,7 +350,7 @@ export function saysWhy(path, row, recipe) {
  * is kept as it comes"; the mapper's row O150, "no signature is checked"): a block that does not hold together
  * or is not its file's (rule 4) fails every picture that carries it, kept or not, since what such a block
  * says of the model was not asked of the file; `proof` not given means it was not asked, and the line says so.
- * @param {{ path: string, mark: ReturnType<typeof markOf>, row: { line: number, model: string, dropped: boolean } | null, recipe: { path: string, text: string } | null, known: string[], refused: ReturnType<typeof refusedOf>, proof?: ReturnType<typeof proofOf> | null }} m
+ * @param {{ path: string, mark: ReturnType<typeof markOf>, row: { line: number, model: string, dropped: boolean } | null, recipe: { path: string, text: string } | null, known: string[], refused: ReturnType<typeof refusedOf>, proof?: ReturnType<typeof proofOf> | null, terms?: { model: string, maker: string }[] }} m
  */
 /** The words for a file that holds no block, by where a file of its kind would hold one. */
 const noneWords = (place) => (place === BLOCK_PLACE.jpeg ? 'no block in its APP11 segments' : `no chunk ${place ?? BLOCK_PLACE.png}`);
@@ -315,8 +395,10 @@ export function judge(m) {
   else said.push('whether the block holds together was not asked');
   const refused = refusedWord(made, m.refused);
   if (refused) faults.push(`${m.path}: made by the refused maker (${m.refused?.maker ?? 'maker not in the terms table'}): ${refused}; no take is made with \`${m.refused?.model}\` (ASSETS.md l.${m.refused?.line})`);
-  if (made.model === null) faults.push(`${m.path}: its block names no model`);
-  else if (kept) {
+  if (made.model === null) {
+    const borne = borneByRow(m, kept);
+    if (borne.fault !== null) faults.push(borne.fault); else said.push(/** @type {string} */ (borne.said));
+  } else if (kept) {
     const words = coded(m.row?.model ?? '');
     const model = norm(made.model);
     const exact = words.find((w) => norm(w) === model);
@@ -477,7 +559,8 @@ export function check(source, rules = null) {
   const ruled = lent ? /** @type {string} */ (rules) : ledger;
   const refused = refusedOf(ruled);
   if (refused === null) faults.push(`${MARKS.ledger} names no refused model (no line "no take is made with \`<model>\`"): the first rule cannot be held`);
-  const known = termsOf(ruled).map((t) => t.model);
+  const terms = termsOf(ruled);
+  const known = terms.map((t) => t.model);
   // The last row that names a file speaks for it (rows are only ever added at the end).
   const rowOf = new Map();
   for (const r of rows) for (const f of r.files) rowOf.set(f, r);
@@ -493,7 +576,7 @@ export function check(source, rules = null) {
     }
     const { mark, proof } = askOf(source.read(path));
     const recipePath = recipeFor(path, source.paths);
-    const read = judge({ path, mark, row, recipe: recipePath ? { path: recipePath, text: text(recipePath) } : null, known, refused, proof });
+    const read = judge({ path, mark, row, recipe: recipePath ? { path: recipePath, text: text(recipePath) } : null, known, refused, proof, terms });
     lines.push(`${path}: ${read.text}${read.faults.length ? '; FAULT' : ''}`);
     faults.push(...read.faults);
     pictures.push({ path, there: true, row: row?.line ?? null, block: mark.block, place: mark.place, bytes: mark.bytes, fault: mark.fault, made: mark.made, proof: proof ? { assertions: proof.assertions, bound: proof.bound, signed: proof.signed, chain: proof.chain, alg: proof.alg, signer: proof.signer, issuer: proof.issuer, certificates: proof.certificates } : null, recipe: recipePath, faults: read.faults });

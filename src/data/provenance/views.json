@@ -197,6 +197,17 @@
         "file": "game-plan/ENEMIES-behaviours.md",
         "line": 490,
         "names": {
+          "burstWithin_L": {
+            "field": "Behaviour",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /Once within ([\\d.]+) L of the rider, can Sprint/",
+            "line": 488,
+            "read": "Behaviour/Once within ([\\d.]+) L of the rider, can Sprint/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 273
+            }
+          },
           "cone_deg": {
             "field": "Strike",
             "file": "game-plan/ENEMIES-behaviours.md",
@@ -3318,11 +3329,11 @@
     "counts": {
       "byCard": 35,
       "byName": 0,
-      "byPattern": 51,
+      "byPattern": 52,
       "byPlace": 181,
       "byWords": 4,
       "cards": 24,
-      "numbers": 271
+      "numbers": 272
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
@@ -12176,6 +12187,11 @@
     "file": "game-plan/SOUND.md",
     "how": "the rate stands on the line of the rule (\"the elite form of a regular enemy's move plays the regular's sound one fixed step lower\"), read in figures at the words of the row \"rate\", and the plan's own count of the cards on the same line is held to the cards and the lines (the row \"count\"); the cards of an elite form are the cards of game-plan/ENEMIES-behaviours.md whose heading bears \"elite\" after the attack's name, each the form of the card that stands before it under its behaviour's heading; a line is a line of attackBeat of the sound triggers that names the regular's move, with the name of the elite card's attack in its place; a card whose attack a line of attackBeat names already is marked ownSound and takes the regular's lines as well",
     "line": 157,
+    "onDeath": {
+      "Backlog Brood, elite Splitter on death": {
+        "line": 352
+      }
+    },
     "where": "pipeline/elite-move-sounds.where.tsv",
     "words": "a playback rate of 0.89, about"
   },

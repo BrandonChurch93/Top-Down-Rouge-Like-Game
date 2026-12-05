@@ -173,11 +173,14 @@ TOWER3 = {'wide_l': 1.8, 'courses': 5, 'shade_fall': 0.8}
 #    ('point_px'), a stile at each pier and two in the middle. Seen from above a gate that stands is its own
 #    edge and no more; what tells the line as BARS STANDING is the shade they throw:
 #  - the gate's shade, thrown as this wall's own shade on the field is (SHADE: across the wall by 'per_height'
-#    of what stands, down the run by 'lean' of that), by side_gate_shade() on the scaled run: a line for each
-#    bar and stile, a line for each rail ('rails': shares of the leaves' height; 'high': the leaves' height as
-#    a share of a stub's), 'shade_px' wide, as deep as the wall's own shade; it lies on the lit sill and, on the
-#    left wall, runs on into the field where the bay lets the light through the wall's shade.
-SIDE_GATE = {'sill_light': 1.1, 'sill_move': 0.5, 'point_px': 7, 'high': 1.0, 'rails': (0.1, 0.55, 1.0), 'shade_px': 4}
+#    of what stands, down the run by 'lean' of that), by side_gate_shade() on the scaled run ('high': the leaves'
+#    height as a share of a stub's); it lies on the lit sill and, on the left wall, runs on into the field where
+#    the bay lets the light through the wall's shade. ONE SOFT SHADE since the lead's ruling of Dec 5, 2026,
+#    1:06 AM MT on the twenty-fifth sheet: "THE LESSER OFFER IS CUT (one soft shade in the ladder's place,
+#    nothing else); the far end's side is NOT cut". Before it: a line for each bar and stile and a line for each
+#    rail, a ladder on the grass (the picks 'rails' and 'shade_px' went with it). Its depth, reach and soft edge
+#    are WAY's, the picks of the upper and the lower gate's one soft shade.
+SIDE_GATE = {'sill_light': 1.1, 'sill_move': 0.5, 'point_px': 7, 'high': 1.0}
 SIDE = {'bite_share': 0.3, 'salt': 'walls-la1 side', 'lip_px': 3, 'edge_alpha': 0.75, 'edge_l': 0.07, 'in_move': 0.5, 'in_drop': 0.36, 'right_move': 0.43}
 
 
@@ -1176,30 +1179,36 @@ def side_gate_iron(strip, g):
 
 def side_gate_shade(wall, g, k, stub_high, field_px, shade_rgb):
     """The shade of a side wall's gate on the scaled run `wall` (the run along y, x across the wall, the take's
-    px times `k`): thrown toward +x by SHADE['per_height'] of the leaves' height (SIDE_GATE['high'] of
-    `stub_high`, a stub's height in the run's px) and down the run by SHADE['lean'] of that. Returns the wall
-    with the shade on its sill and the shade's alpha on the `field_px` columns past the wall's last column."""
+    px times `k`): ONE SOFT SHADE (the lead's ruling of Dec 5, 2026, 1:06 AM MT), the leaves' own, thrown toward
+    +x by SHADE['per_height'] of the leaves' height (SIDE_GATE['high'] of `stub_high`, a stub's height in the
+    run's px) and down the run by SHADE['lean'] of that; deepest at the iron (WAY['shade']) and gone at its reach
+    (WAY['shade_reach'] of its depth), its edge soft by WAY['shade_soft_px']: the upper and the lower gate's own
+    picks. Returns the wall with the shade on its sill, the shade's alpha on the `field_px` columns past the
+    wall's last column, and what is read back from the made shade: `shade_stripes`, the runs ALONG THE RUN, on
+    the sill's column halfway from the iron to the sill's edge, that stand WAY_READ['stripe'] over that column's
+    median (a rung of the ladder was such a run; way_through reads the two other gates' shade so)."""
     hgt, wide = wall.shape[:2]
     kx = wide / g['rows_px'][1]
-    y0, y1 = g['x_l'] * k, g['x_r'] * k
+    y0, y1 = int(round(g['x_l'] * k)), int(round(g['x_r'] * k))
     xc = g['rail_row_px'] * kx + g['rail_px'] * kx / 2.0
     deep = SHADE['per_height'] * SIDE_GATE['high'] * stub_high
+    lean = SHADE['lean'] * deep
     mask = Image.new('L', (wide + field_px, hgt), 0)
-    d = ImageDraw.Draw(mask)
-    for yb in [y0, *[b * k for b in g['bars_px']], (y0 + y1) / 2.0, y1]:
-        d.line([(xc, yb), (xc + deep, yb + SHADE['lean'] * deep)], fill=255, width=SIDE_GATE['shade_px'])
-    for share in SIDE_GATE['rails']:
-        d.line([(xc + deep * share, y0 + SHADE['lean'] * deep * share), (xc + deep * share, y1 + SHADE['lean'] * deep * share)], fill=255, width=SIDE_GATE['shade_px'])
-    m = np.asarray(mask.filter(ImageFilter.GaussianBlur(0.6)), np.float32) / 255.0
-    m[:, :int(math.ceil(xc))] = 0
-    m[:int(math.ceil(y0)) + 2, :wide] = 0                                # on the wall it lies on the sill alone: a pier stands higher
-    m[int(y1) - 2:, :wide] = 0
-    a = SHADE['alpha'] * m
+    ImageDraw.Draw(mask).polygon([(xc, y0), (xc + deep, y0 + lean), (xc + deep, y1 + lean), (xc, y1)], fill=255)
+    fall = np.clip(1.0 - (np.arange(wide + field_px) - xc) / (WAY['shade_reach'] * deep), 0.0, 1.0)
+    a = np.asarray(mask.filter(ImageFilter.GaussianBlur(WAY['shade_soft_px'])), np.float32) / 255.0 * fall[None, :] * WAY['shade']
+    first = int(math.ceil(xc))
+    a[:, :first] = 0
+    a[:y0 + 2, :wide] = 0                                                # on the wall it lies on the sill alone: a pier stands higher
+    a[y1 - 2:, :wide] = 0
     out = wall.copy()
     on = (out[..., 3] >= SOLID)[..., None]
     aw = a[:, :wide, None]
     out[..., :3] = np.where(on, np.clip(out[..., :3] * (1.0 - aw) + np.array(shade_rgb, np.float32) * aw + 0.5, 0, 255), out[..., :3]).astype(np.uint8)
-    return out, a[:, wide:], {'shade_deep_px': round(deep, 1), 'shade_lean_px': round(SHADE['lean'] * deep, 1), 'shade_from_px': round(xc, 1), 'shade_lines': len(g['bars_px']) + 3 + len(SIDE_GATE['rails'])}
+    half = a[y0 + 2:y1 - 2, (first + 1 + wide) // 2]                     # along the run, halfway from the iron to the sill's edge
+    over = half > np.median(half) + WAY_READ['stripe']
+    return out, a[:, wide:], {'shade_deep_px': round(deep, 1), 'shade_lean_px': round(lean, 1), 'shade_from_px': round(xc, 1), 'shade_lines': 0,
+                              'shade_stripes': int((over[1:] & ~over[:-1]).sum() + int(over[0]))}
 
 
 # The longest a piece of a run may be along the run, in px: the sheets' builder's word of Dec 4, 2026, 6:18 AM MT

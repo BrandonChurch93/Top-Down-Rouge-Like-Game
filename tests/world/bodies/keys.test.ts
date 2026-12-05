@@ -72,16 +72,20 @@ describe(`the ${B.name}'s keys`, () => {
     const names = part.frames.map((f) => f.name);
     expect(new Set(names).size).toBe(names.length);
     for (const f of part.frames) expect(existsSync(join(PART, f.file)), f.file).toBe(true);
-    // the keys, and for each of them the outline pair and the flash that derive.py makes of it
+    // the keys, and for each of them the outline pair that derive.py makes of it
     // (the frames of a head's own layer stand under crest/ and are counted in their own test below)
     const whole = part.frames.filter((f) => !f.file.startsWith('crest/')).map((f) => f.name);
-    const keys = whole.filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
+    const keys = whole.filter((n) => !n.startsWith('edge-'));
     expect(keys.slice().sort()).toEqual(Object.keys(index.keys).sort());
     for (const k of keys) {
       expect(whole, k).toContain(`edge-${k}`);
-      expect(whole, k).toContain(`flash-${k}`);
+      // THE FLASH of a whole key is a FILE of assets-src/ (derive.py writes flash/ as before) and a frame of NO
+      // pack: the draw makes it from the key's own frame (src/world/bodies/flash.ts; the lead's ruling of
+      // Dec 4, 2026, 11:12 PM MT; flash-out.test.ts holds the packs to it, flash-made.test.ts the file to the rule)
+      expect(whole, k).not.toContain(`flash-${k}`);
+      expect(existsSync(join(PART, 'flash', `${k}.png`)), `flash/${k}.png`).toBe(true);
     }
-    expect(whole).toHaveLength(keys.length * 3);
+    expect(whole).toHaveLength(keys.length * 2);
     if (B.of === '') expect(names).toHaveLength(whole.length);
   });
 

@@ -51,7 +51,7 @@ def main():
     words = json.load(open(os.path.join(HERE, 'cue-sheet.json')))
     settings = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))
     strength = settings['edge_ivory_strength']['value']
-    part = json.load(open(os.path.join(HERE, 'part.json.offer')))
+    part = json.load(open(os.path.join(HERE, 'part.json')))
     look = json.load(open(os.path.join(HERE, 'look.json')))
     boxes = json.load(open(os.path.join(HERE, 'keys', 'quarrel.json')))['keys']
     was_dir = os.path.join(ROOT, WAS)
