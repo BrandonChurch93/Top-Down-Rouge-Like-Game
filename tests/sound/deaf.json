@@ -1,0 +1,28 @@
+{
+  "note": "What the rules say and the sound has no name for, when this list was made. `words`: a trigger, the part of its key and the word there, of a signal that no line of the pairing or of the ends fitted on the rides of tests/sound/deaf.test.ts (the first level of each land), where no line names that word at any trigger. `cards`: the attack cards of the data whose name no line of attackBeat names. Made by SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts, never by hand; both lists may only fall.",
+  "words": [
+    "enemySpawned.form 1 event",
+    "enemySpawned.form 1 giant",
+    "enemyHit.form 1 event",
+    "enemyHit.form 1 giant",
+    "enemyKilled.form 1 event",
+    "enemyKilled.form 1 giant",
+    "lastGone.form 1 giant",
+    "attackBeat 2 Crossing Pair",
+    "attackBeat 2 Raking Pair"
+  ],
+  "cards": [
+    "Raking Pair, elite Swarmer",
+    "Crossing Pair, elite Pack Flanker",
+    "Braced Shove, elite Heavy Shieldbearer",
+    "Fan Shot, elite Skirmisher",
+    "Deep Fuse, elite Sapper",
+    "Elite Shell Snap, elite Splitter",
+    "Split, Splitter on death",
+    "Backlog Brood, elite Splitter on death",
+    "Rank Raise, elite Summoner",
+    "Fairy-ring Rank Raise, LA7 elite Summoner",
+    "Echo Dive, elite Flier",
+    "Double Break, elite Burrower"
+  ]
+}
