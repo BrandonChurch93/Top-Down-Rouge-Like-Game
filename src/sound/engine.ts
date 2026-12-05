@@ -4,14 +4,17 @@
 //
 // It plays nothing today: it holds no buffer, reads no file and calls no address (kit/08: "every sound event
 // fires in code and is counted, silent until a file exists"; ElevenLabs is 0). A buffer is handed to it
-// decoded, by whoever one day holds a file. It reads no clock and schedules nothing: a cue starts when it is
-// fired. Sound never holds a gate: nothing here is awaited and nothing here throws at the caller.
+// decoded, by whoever one day holds a file. It reads no clock of the machine: a cue starts when it is fired.
+// The one time it reads is the audio context's own, which runs with the sound it plays, and the one thing it
+// schedules is the end of a ramp by which a loop ends. Sound never holds a gate: nothing here is awaited and
+// nothing here throws at the caller.
 //
 // The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
 import { musicList, settingNumber } from '../data/index';
 import { isCut } from './cuts';
 import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
+import type { Stoppable } from './loops';
 
 /** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
 export interface ParamLike {
@@ -95,9 +98,11 @@ export class SoundEngine {
   private buses: Buses | null = null;
   private readonly buffers = new Map<string, unknown>();
   private readonly covers = new Set<string>();
-  private readonly loops = new Loops<SourceLike>();
+  private readonly loops = new Loops<Stoppable>();
   /** The voices that sound of each cue played once that a moment can cut short (src/sound/cuts.ts), oldest first. */
   private readonly shots = new Map<string, SourceLike[]>();
+  /** The volume of its own of each voice that has one: a loop's, where the budget hands a ramp. It dies with its voice. */
+  private readonly owns = new WeakMap<SourceLike, GainLike>();
   private levels: SoundLevels;
 
   constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = {}) {
@@ -195,13 +200,49 @@ export class SoundEngine {
     source.buffer = this.buffers.get(cue);
     source.loop = loop;
     if (low && source.playbackRate) source.playbackRate.value = ELITE_RATE;
-    source.connect(cue in musicList ? buses.music : buses.sfx);
+    const volume = cue in musicList ? buses.music : buses.sfx;
+    // A loop that ends by a ramp sounds through a volume of its own, which the ramp runs down.
+    const own = loop && this.budget.rampS !== undefined ? buses.context.createGain() : null;
+    if (own) {
+      source.connect(own);
+      own.connect(volume);
+      this.owns.set(source, own);
+    } else source.connect(volume);
     source.start();
     return source;
   }
 
+  /**
+   * The voice of a loop, which ends by a ramp where the budget hands one (game-plan/SOUND.md l.167, l.1543:
+   * "fade out in about 80 ms and are not cut"): its volume runs in a straight line from where it stands to
+   * nothing over the ramp's length, and the voice stops at the ramp's end.
+   */
+  // HIS RULING (the lead's mail of Dec 5, 2026, 2:30 PM MT): "A loop ends by a ramp: YES ... the ramps length a
+  // setting read by name."
+  // PICK (the plan names the length and not the curve, nor whose time the ramp is read on): a straight line, on
+  // the audio context's own time, read when the end comes. A browser whose volume knows no ramp, or whose
+  // context tells no time, ends the loop at once, as before. To undo: `end` below.
+  private loopVoice(cue: string): Stoppable | null {
+    const source = this.voice(cue, true);
+    if (source === null) return null;
+    return { stop: () => this.end(source) };
+  }
+
+  private end(source: SourceLike): void {
+    const rampS = this.budget.rampS;
+    const gain = this.owns.get(source)?.gain;
+    const now = this.buses?.context.currentTime;
+    if (rampS === undefined || gain === undefined || now === undefined || !gain.setValueAtTime || !gain.linearRampToValueAtTime) {
+      source.stop();
+      return;
+    }
+    gain.setValueAtTime(gain.value, now);
+    gain.linearRampToValueAtTime(SILENT, now + rampS);
+    source.stop(now + rampS);
+  }
+
   private fill(): string[] {
-    return this.loops.fill((cue) => this.voice(cue, true));
+    return this.loops.fill((cue) => this.loopVoice(cue));
   }
 
   /**
@@ -258,8 +299,8 @@ export class SoundEngine {
   }
 
   /**
-   * A loop ends (the horde is gone, the weapon is laid down, the screen is left): its voice stops. What ends
-   * each loop is src/sound/ends.json.
+   * A loop ends (the horde is gone, the weapon is laid down, the screen is left): its voice stops, by a ramp
+   * where the budget hands one. What ends each loop is src/sound/ends.json.
    */
   stop(cue: string): void {
     this.loops.end(cue);
