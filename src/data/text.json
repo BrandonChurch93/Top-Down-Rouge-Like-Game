@@ -2900,6 +2900,7 @@
     "run.pause.restart_title": "RESTART THE LEVEL?",
     "run.pause.resume": "RESUME",
     "run.pause.settings": "SETTINGS",
+    "run.pause.stalled": "The picture stalled, so the ride was paused.",
     "run.pause.stat_area": "Area multiplier",
     "run.pause.stat_armour": "Armour",
     "run.pause.stat_attack_rate": "Attack rate",

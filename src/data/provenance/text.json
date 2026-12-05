@@ -12034,6 +12034,17 @@
     ],
     "status": "MEASURED UI11-1"
   },
+  "run.pause.stalled": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The why-line of a Pause the game itself took at a stalled frame, on the Pause screen (the screen of `run.pause.title`); one sentence, one element: it breaks only where the words do not fit",
+    "line": 9,
+    "pick": "PICK: the why-line of a Pause the game took at a stalled frame. No line of the plan gives these words. They are the screens' builder's, by the lead's order to it of Dec 4, 2026, 11:29 PM MT, as the screens' builder's mail of Dec 4, 2026, 11:30 PM MT carries it: \"the why-line of a Pause the game took at a stalled frame; working words, put to Brandon at 11:27 PM\"; \"A marked pick as the three of the fault's plate were (DV49)\". Working words until Brandon's word; the key's name is the screens' builder's pick. One sentence, so it bears no mark of the sentence lines: that mark is of words of two sentences or more",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "run.pause.stat_area": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Multiplier for eligible lengths, before viewport clipping",

@@ -52,7 +52,7 @@ import { readProseSettings } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
 import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
-import { readSoundEnds } from './soundends.mjs';
+import { readSoundEnds, SoundEndError, triggersThatWait } from './soundends.mjs';
 import { readWindowPromise } from './windowpromise.mjs';
 import { makeGroundMarks } from './groundmarks.mjs';
 import { readEliteNumbers } from './elitenumbers.mjs';
@@ -753,6 +753,8 @@ export function buildData(root, opt = {}) {
   const soundEndsWhere = 'pipeline/sound-ends.where.tsv', soundPlan = `${planDir}/SOUND.md`;
   const soundEnds = readSoundEnds({ rows: cues.rows, order: cues.order, prov: cues.provenance, musicOrder: music.order }, soundTriggers.value,
     { path: soundPlan, text: readSource(soundPlan) }, { path: soundEndsWhere, text: fs.readFileSync(path.join(root, soundEndsWhere), 'utf8') }, kitCards.values);
+  // A trigger no line names waits on no one: it leaves (the lead's ruling of Dec 4, 2026, 11:03 PM MT, O1324).
+  for (const name of triggersThatWait(soundTriggers.value, soundEnds.value)) throw new SoundEndError(`${soundWhere}:${soundTriggers.provenance.triggers[name].line}: the trigger "${name}" is named by no line that starts a cue and by no end of a loop: a row that waits on no one leaves the list`);
 
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;
