@@ -2,6 +2,37 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## ROW O706, MEASURED ON THE LANDED MAIN OF T43: the solids' helper takes 15.0 percent of a step in the Iron Bulwark's rank 1 ride (Dec 4, 2026, 10:12 PM MT)
+
+Asked by the lead's mail of 9:30 PM MT ("ride the Iron Bulwarks rank 1 once and tell me what share of a step
+the solids helper takes now; a share above a tenth comes back to me with the three costliest callers"). A
+measure alone: no line of src or tests moved; this commit holds this section alone, over the handed
+c7a71b57 (tree of 2a8d6ab1 = main e72159e3 and my two files of rows 5).
+
+MEASURED, alone on the machine (the whole run and the build were over), niced, one ride, 10:09:50 to
+10:10:21 PM MT: `nice -n 15 npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1 from the
+start.+the ride" --execArgv=--cpu-prof --execArgv=--cpu-prof-dir=/tmp/cp` (1 passed, 3 skipped; the ride
+28.65 s; the replay not played), then the profile read by a scratch reader (/tmp/prof.mjs, not committed):
+own time of every function whose file is src/sim/contract/solids.ts, among the samples that stand under
+`step` of src/sim/loop/sim.ts.
+
+- THE SHARE: 4.08 s of the 27.15 s under `step` = 15.0 PERCENT of a step (the whole profile 29.41 s).
+  Above a tenth, so it comes back. The field's own src/sim/field/solids.ts: 0.29 s, 1.1 percent.
+- THE THREE COSTLIEST CALLERS (the first frame outside solids.ts above each sample), all of
+  src/sim/enemies/index.ts, D's file:
+  1. `wayRound` (source l.1040; its `firstHit` calls at l.1045 and l.1061): 2.85 s, 10.5 percent of a step.
+  2. `move` (the profile's l.2202; its `moveRound` at source l.2172 among them): 0.76 s, 2.8 percent.
+  3. `pursue` (source l.1422; `moveRound` at l.1440): 0.37 s, 1.4 percent.
+  Nothing else is over 0.05 s.
+- solids.ts by its own functions: `enterShape` 1.99 s (7.3 percent), `fromSpine` 1.24 s (4.6), `moveRound`
+  0.50 s (1.8), `enterCircle` 0.16 s, `firstHit` 0.13 s.
+- The step by its modules, for the size of it: enemies 18.39 s (67.7 percent), director 3.45 s (12.7),
+  weapons 2.10 s (7.7), rider 1.36 s (5.0), the loop 1.23 s (4.5), field 0.46 s (1.7).
+- SAID: one ride, one profile, the sampling's own cost in it; the lines of `enterShape`, `fromSpine` and
+  `move` are the profile's (the code as vitest runs it), not the source's. Not compared by me with a profile
+  of the main before the field's cut: the weapons' builder's older words (row O706, a fifth of its time, the
+  ride and its replay in one profile) are STATED, not measured again.
+
 ## HELPER ROWS 6 rev a: Cinder Hatchets on a rising crest (on loan), Crank Wind and Hold Still in the real loop (O861) (Dec 4, 2026, 10:10 PM MT)
 
 Built on the landed main of t43, e72159e37b65f10ae78241cfa8d759b338da1fe3, by one merge (2a8d6ab1, parents
