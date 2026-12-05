@@ -227,6 +227,51 @@ GEAR_LAYER = ("The crossbow, wherever it is drawn, is exactly the crossbow of im
               "one, with exactly five bolts in one row and exactly one crank handle at its back end. Nothing carries "
               "a mark, a sign or a letter.")
 
+# THE PAINTED AIMS (the lead, Dec 5, 2026, 4:02 AM MT: "If the turned bow reads wrong past some angle, your painted
+# aims are the cure FOR THOSE ANGLES ALONE (up and down), the pivot between them"). The pivot proof broke at 60 and 90
+# up (the stock over his head) and at 90 down (the bow across his legs). Each sheet: the scale figure; the whole man
+# aiming, so that the arms are drawn on a body; then the layer alone, lifted off that man.
+def aim(way, clock, whole, layer_end):
+    return ("The pictures, left to right:\n" + FIRST + "\n"
+            f"2. THE WHOLE MAN AIMING {way}: the same man as figure 1, at exactly the same size, in exactly the same "
+            "braced wide stance with the same boots in the same places, " + whole + "\n"
+            "3. THE CROSSBOW-AND-ARMS LAYER of figure 2, alone: exactly the crossbow of figure 2, at exactly the same "
+            f"size and at exactly the same steep angle ({clock}), held by exactly the same two arms in the same grip, "
+            "and NOTHING ELSE of the man. The arm on the viewer's side is drawn whole from its shoulder to its hand: "
+            "a round shoulder cap of the same ragged dark green cloak cloth with its frayed gold-yellow edge, then "
+            "the elbow in its mottled grey-brown sleeve, then the thick stitched brown leather bracer, then the brown "
+            "leather glove gripping the stock. The far arm's glove and bracer hold the stock from the other side as "
+            "in figure 2. There is no head, no hood, no mask, no chest, no cloak below the shoulder cap, no belt, no "
+            "quiver, no legs and no boots in this picture: only the crossbow, the two arms and the one round "
+            "shoulder cap, floating in empty space. " + layer_end)
+
+
+AIM_UP = aim("UP",
+             "pointing up and to the right like a clock's hand at one o'clock",
+             "but aiming the crossbow steeply UP and to the right: the crossbow points up and to the right like a "
+             "clock's hand at one o'clock, about sixty degrees above the level. Its five bolt heads are at its top "
+             "end, high above and in front of his head; its crank handle is at its bottom end, low in front of his "
+             "belt. He holds the crossbow out IN FRONT of his chest, to the RIGHT of his head, with both arms pushed "
+             "forward: the crossbow does not cross his head. His whole hood, his mask and his eyes stay fully visible "
+             "to the left of the crossbow; his head is tilted back and he sights up along the bolts. The crossbow is "
+             "seen from its broad side, whole, exactly as large as in figure 1: " + BOW + ".",
+             "Nothing of this picture touches the edge of the sheet: there is clear empty space above the bolt heads "
+             "and to the right of them.")
+
+AIM_DOWN = aim("DOWN",
+               "pointing down and to the right like a clock's hand at five o'clock",
+               "but aiming the crossbow steeply DOWN and to the right: the crossbow points down and to the right "
+               "like a clock's hand at five o'clock, about sixty degrees below the level. Its five bolt heads are at "
+               "its lower end, pointing at the ground well in FRONT of his front boot; its crank handle is at its "
+               "upper back end, tucked behind his elbow at the height of his chest, NOT above his shoulder and not "
+               "beside his head. He holds the crossbow pushed out in front of his belly with both arms stretched "
+               "forward and down, so that the bolt heads are clear of his knees and his boots: the crossbow does "
+               "not cross his legs. His head is bent down and he sights down along the bolts; his hood, mask and "
+               "eyes stay fully visible above the crossbow. The crossbow is seen from its broad side, whole, "
+               "exactly as large as in figure 1: " + BOW + ".",
+               "Nothing of this picture touches the edge of the sheet: there is clear empty space below the bolt "
+               "heads and to the right of them.")
+
 PROMPTS = {
     't1_move.png': '\n\n'.join([WHO, sheet(5), MOVE, GEAR]),
     't1_rest.png': '\n\n'.join([WHO, sheet(4), REST, GEAR]),
@@ -237,6 +282,8 @@ PROMPTS = {
     't1_open.png': '\n\n'.join([WHO, sheet(3), OPEN, GEAR, SCALE]),
     't1_body.png': '\n\n'.join([WHO, layers(2), WHY, BODY, SCALE]),
     't1_arms.png': '\n\n'.join([WHO, layers(2), WHY, ARMS, GEAR_LAYER]),
+    't1_aim_up.png': '\n\n'.join([WHO, layers(3), WHY, AIM_UP, GEAR_LAYER, SCALE]),
+    't1_aim_down.png': '\n\n'.join([WHO, layers(3), WHY, AIM_DOWN, GEAR_LAYER, SCALE]),
 }
 
 if __name__ == '__main__':

@@ -110,6 +110,53 @@ def main():
                     'matchOffRms': round(off, 1), 'matchAtInScaleFigure': [mx, my],
                     'pivot': on_canvas((float(xs.mean()), float(ys.mean()))), 'capPixels': int(green.sum()),
                     'lineFrom': on_canvas(bow['line']['from']), 'mouth': on_canvas(bow['line']['tip'])}
+    # the painted aims (the lead, Dec 5, 2026, 4:02 and 4:17 AM MT): each a bow with its arms lifted off a whole man of its
+    # own sheet (the third figure), scaled by that sheet's scale figure, turned about the level layer's pivot
+    for name, out_name in (('bowUp', 'bow-up'), ('bowDown', 'bow-down')):
+        more = spec.get(name)
+        if not more:
+            continue
+        sheet = more['sheet']
+        found = islands(os.path.join(HERE, 'original', sheet), len(more['figures']))
+        cal = found[more['figures'].index('cal')][2]
+        lx, ly, lay = found[more['figures'].index('bow')]
+        whole = found[more['figures'].index('whole')][2]
+        f = ref_h / cal.shape[0]
+        hsv = cv2.cvtColor(lay[..., :3], cv2.COLOR_RGB2HSV)
+        green = (hsv[..., 0] > 60) & (hsv[..., 0] < 95) & (hsv[..., 1] > 60) & (lay[..., 3] > FIRM)
+        green[:, int(lay.shape[1] * more['capShare']):] = False
+        if green.sum() < 500:
+            sys.exit(f'{name}: the layer holds no shoulder cap of green cloth: no pivot')
+        ys, xs = np.where(green)
+        part = scaled(lay, f)
+        pivot = index['bow']['pivot']
+        # laid where it lies best over the whole man it was lifted off (the same masked match as the level layer's
+        # over its scale figure), that man's boots on the canvas' foot; the shoulder cap's middle is only measured
+        big = np.zeros((whole.shape[0] + 2 * PAD, whole.shape[1] + 2 * PAD, 4), np.uint8)
+        big[PAD:-PAD, PAD:-PAD] = whole
+        mask = (lay[..., 3] > FIRM).astype(np.uint8)
+        mask[:, :int(lay.shape[1] * (1 - more['matchShare']))] = 0
+        res = cv2.matchTemplate(on_grey(big), on_grey(lay), cv2.TM_SQDIFF, mask=np.dstack([mask] * 3))
+        least, _, at, _ = cv2.minMaxLoc(res)
+        off = float(np.sqrt(least / (int(mask.sum()) * 3)))
+        mx, my = at[0] - PAD, at[1] - PAD
+        whole_boots = CK.boots(np.array(scaled(whole, f))[..., 3])
+        ox, oy = round(cv['footX'] - whole_boots + mx * f), round(cv['footY'] - (whole.shape[0] - my) * f)
+        cap = [round(ox + float(xs.mean()) * f, 1), round(oy + float(ys.mean()) * f, 1)]
+        canvas = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
+        canvas.paste(part, (ox, oy))
+        if ox < 0 or oy < 0 or ox + part.width > cv['width'] or oy + part.height > cv['height']:
+            sys.exit(f'{name}: does not fit the canvas')
+        canvas.save(os.path.join(HERE, 'layers', out_name + '.png'), optimize=True)
+        touches = lx == 0 or ly == 0 or lx + lay.shape[1] >= 1672 or ly + lay.shape[0] >= 941
+
+        def place(p, ox=ox, oy=oy, f=f):
+            return [round(ox + p[0] * f, 1), round(oy + p[1] * f, 1)]
+        index[name] = {'sheet': 'original/' + sheet, 'sheetSha256': sha(sheet), 'sheetBox': [lx, ly, lx + lay.shape[1], ly + lay.shape[0]],
+                       'factor': round(f, 5), 'box': [ox, oy, part.width, part.height], 'pivot': pivot, 'capMiddle': cap, 'capPixels': int(green.sum()),
+                       'matchOffRms': round(off, 1), 'matchAtInWholeMan': [mx, my],
+                       'lineFrom': place(more['line']['from']), 'mouth': place(more['line']['tip']),
+                       'wholeManTallerThanScaleFigureByBow': round(whole.shape[0] / cal.shape[0], 4), 'touchesTheSheetsEdge': bool(touches)}
     json.dump(index, open(os.path.join(HERE, 'layers', 'index.json'), 'w'), indent=1)
     print(json.dumps(index, indent=1))
 

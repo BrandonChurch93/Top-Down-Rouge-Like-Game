@@ -57,5 +57,87 @@
    950.7,
    508.7
   ]
+ },
+ "bowUp": {
+  "sheet": "original/t1_aim_up.png",
+  "sheetSha256": "0350cc8c633930991f0bee6a474b384835c8ce34d3d32480c537732df41cc501",
+  "sheetBox": [
+   1243,
+   170,
+   1661,
+   540
+  ],
+  "factor": 0.84072,
+  "box": [
+   561,
+   243,
+   351,
+   311
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capMiddle": [
+   588.7,
+   467.9
+  ],
+  "capPixels": 2754,
+  "matchOffRms": 54.3,
+  "matchAtInWholeMan": [
+   82,
+   0
+  ],
+  "lineFrom": [
+   815.7,
+   331.3
+  ],
+  "mouth": [
+   890.6,
+   278.3
+  ],
+  "wholeManTallerThanScaleFigureByBow": 1.2824,
+  "touchesTheSheetsEdge": false
+ },
+ "bowDown": {
+  "sheet": "original/t1_aim_down.png",
+  "sheetSha256": "aa70d35748777954823981bcbe53d06f2ec8fd2b8a590fc863662c3cdd20b135",
+  "sheetBox": [
+   1221,
+   301,
+   1610,
+   654
+  ],
+  "factor": 0.8951,
+  "box": [
+   560,
+   444,
+   348,
+   316
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capMiddle": [
+   624.3,
+   476.8
+  ],
+  "capPixels": 1971,
+  "matchOffRms": 67.5,
+  "matchAtInWholeMan": [
+   91,
+   42
+  ],
+  "lineFrom": [
+   794.5,
+   636.4
+  ],
+  "mouth": [
+   893.0,
+   712.5
+  ],
+  "wholeManTallerThanScaleFigureByBow": 0.9633,
+  "touchesTheSheetsEdge": false
  }
 }

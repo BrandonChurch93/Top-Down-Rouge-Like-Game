@@ -29,5 +29,102 @@
    ]
   }
  },
- "breaks": "it STANDS at -30, 0 and 30: man and bow read as one and the bow lies on its lane. At 60 down the line still reads as an aim, but the crank stands up over his shoulder like a stick. It BREAKS at -60 and -90: the stock covers his hood and his face, and at -90 he holds the bow over his head like a banner. It BREAKS at 90: the bow hangs down across his own legs and its mouth is at his boots. No angle between 30 and 60 was laid either way: where a painted aim must take over is not yet found."
+ "breaks": "it STANDS at -30, 0 and 30: man and bow read as one and the bow lies on its lane. At 60 down the line still reads as an aim, but the crank stands up over his shoulder like a stick. It BREAKS at -60 and -90: the stock covers his hood and his face, and at -90 he holds the bow over his head like a banner. It BREAKS at 90: the bow hangs down across his own legs and its mouth is at his boots. No angle between 30 and 60 was laid either way: where a painted aim must take over is not yet found.",
+ "bowUp": {
+  "sheet": "t1_aim_up.png",
+  "figures": [
+   "cal",
+   "whole",
+   "bow"
+  ],
+  "placed": "where the layer's crossbow lies best over the whole man it was lifted off (the right 70 percent of the layer matched over the sheet's second figure by cut-layers.py), that man's boots on the canvas' foot; it turns about the level layer's pivot",
+  "capShare": 0.4,
+  "line": {
+   "said": "the middle of the row of bolts, in the layer's own pixels on the tool's sheet, picked by eye on a grid: where the row leaves the stock's iron clips, and the middle of the heads' tips.",
+   "from": [
+    303,
+    105
+   ],
+   "tip": [
+    392,
+    42
+   ]
+  },
+  "faults": "FOUR bolt heads, not five (counted on the grid). No crank in the layer (the whole man's crank is painted on his body behind the arm).",
+  "matchShare": 0.7
+ },
+ "bowDown": {
+  "sheet": "t1_aim_down.png",
+  "figures": [
+   "cal",
+   "whole",
+   "bow"
+  ],
+  "placed": "where the layer's crossbow lies best over the whole man it was lifted off (the right 70 percent of the layer matched over the sheet's second figure by cut-layers.py), that man's boots on the canvas' foot; it turns about the level layer's pivot",
+  "capShare": 0.4,
+  "line": {
+   "said": "the middle bolt of the five, in the layer's own pixels on the tool's sheet, picked by eye on a grid: where it leaves the stock's iron clip, and its tip.",
+   "from": [
+    262,
+    215
+   ],
+   "tip": [
+    372,
+    300
+   ]
+  },
+  "faults": "No crank in the layer (the whole man's crank is painted behind his shoulder).",
+  "matchShare": 0.7
+ },
+ "hood": {
+  "why": "With the bow aimed up the arms cross where his head is: the hood is laid again OVER the up layer so that his face is seen (the whole man of original/t1_aim_up.png leans his head back clear of the arms; the body layer's head stands upright).",
+  "cut": "a polygon picked by eye on a grid of layers/body.png, in the canvas' pixels: the hood, mask and face down to the brooch. The body's pixels inside it, nothing painted in, no edge of its own.",
+  "polygon": [
+   [
+    700,
+    386
+   ],
+   [
+    730,
+    396
+   ],
+   [
+    754,
+    420
+   ],
+   [
+    760,
+    455
+   ],
+   [
+    748,
+    476
+   ],
+   [
+    722,
+    490
+   ],
+   [
+    700,
+    488
+   ],
+   [
+    676,
+    476
+   ],
+   [
+    662,
+    450
+   ],
+   [
+    660,
+    420
+   ],
+   [
+    676,
+    396
+   ]
+  ]
+ },
+ "handOver": "UP, AT 30: the level layer stands at 30 up and fails at 45 up (its stock covers his mask); the up layer with the hood over it shows his face at every step from 30 to 90 up. DOWN, AT 45: the level layer stands at 30 and at 45 down; from 60 its crank stands over his shoulder and the bow crosses his thigh; the down layer reads at every step from 30 to 90 down, its heads at the ground before his boots at 90. AT EACH HAND-OVER THE BOW JUMPS: the painted layers' bows are drawn slimmer than the level layer's and are held elsewhere (up: raised past the head; down: at the thigh), and the up layer shows four heads. A retake of each at the level bow's size and with five heads is the cure."
 }
