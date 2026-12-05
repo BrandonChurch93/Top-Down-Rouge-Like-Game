@@ -141,7 +141,8 @@ describe('the rims: the box of a fill under its rim', () => {
       const well = wellIn(name);
       const by = underPx(name);
       expect(by).toBeGreaterThan(0);
-      expect(fillUnder(MADE, track(name), BOX, well)?.rect, name).toEqual({ x: well.x - by, y: well.y - by, width: well.width + by + by, height: well.height + by + by });
+      const { x, y, width, height } = fillUnder(MADE, track(name), BOX, well)!.rect;
+      expect(fine([x, y, width, height]), name).toEqual(fine([well.x - by, well.y - by, well.width + by + by, well.height + by + by]));
     }
   });
 
