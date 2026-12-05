@@ -2,6 +2,41 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## O1097: WHERE THE PAGE ENDS A LINE IN A NAME, MEASURED (Dec 4, 2026; written Fri Dec  4 22:45:59 MST 2026 by the machine's clock)
+
+The lead's ruling (9:10 PM MT, by the mapper's OWED 110): "a name may break over two lines at a word's end at
+the larger text size; never inside a word, never three lines. CLOSED IF the page does so."
+On this branch's head (main aad6367d in it). No source moved: one new tool, `tests/ui/breaks/name-lines.py`,
+which reads what `node tests/ui/breaks/page-lines.mjs` writes (every carried layout composed in a browser as the
+app composes it; for each word drawn, the lines the canvas makes with the painter's own style in its own room).
+
+MEASURED, 10:42:29 to 10:43:39 PM MT the page's lines (3,363 files, 59,795 words drawn), then the count:
+
+| Text size | files | words drawn | on two lines or more | a line's end inside a word | a name over a third line | a line's end after a hyphen | a name on two lines at a word's end |
+|---|---|---|---|---|---|---|---|
+| 100% | 1,117 | 20,916 | 1,113 | 0 | 0 | 3 | 163 words, 49 names |
+| 125% | 1,123 | 19,924 | 1,316 | 0 | 0 | 2 | 172 words, 41 names |
+| 150% | 1,123 | 18,955 | 1,431 | 0 | 0 | 2 | 141 words, 29 names |
+
+Names: 414 (406 of src/data: the catalogue's shown and evolved names, the relics, the lands; 8 more by an
+element's `name_id`), 383 of two words or more.
+
+- NO line ends inside a word and NO name stands over a third line, at any Text size, in any window.
+- SEVEN line ends fall AFTER A HYPHEN of a joined word, three strings:
+  "Fox Plunder- / Rider got away." (boss_bar bar_runner_got_away, upright phone, 125% and 150%);
+  "Dread Siege- / Breaker Ogre" (land_view level_locked, computer 150% and iPad 125%);
+  "Many- / coloured dye" (codex_achievements list_save_a, list_save_b, one_done, computer, 100%).
+  Each is told by the breaker as the record's tool tells it (a browser ends a line after a hyphen; the record
+  keeps a hyphened word of a name whole only where that costs no line and no overflow). MEASURED by the breaker's
+  own measure: in all seven, EVERY break at a blank alone leaves a line wider than the room ("Fox Plunder-Rider"
+  174.2 in 154; "Siege-Breaker Ogre" 410.4 in 408 and "Dread Siege-Breaker" 437.1; "Many-coloured" alone 187.9
+  in 166). So the other ways are a third line, a line over its room, or the word drawn smaller.
+- MY READING, the lead's to judge: a line's end after the hyphen of a joined word is at a word's end, not inside
+  a word. If it is ruled a fault, the cure is the painter's fit (the word drawn smaller in its room), not a
+  third line.
+- NOT MEASURED: the real phone and tablet (the count is the canvas of this machine's Chromium with the kit's
+  face); a name that reaches the page by the state alone and stands in no carried layout.
+
 ## THE FOCUS RING'S DARK LINE AND THE RIDE'S KIT PICTURES ON THE CARD, b93abee0ec8e2eea24156c378eaf96a8cab7931f (Dec 4, 2026; written Fri Dec  4 22:40:44 MST 2026 by the machine's clock)
 
 Branch `agent/screens-3-ring`, on `agent/screens-3-card` 915ee0f0 (cure (b), taken). Holds main aad6367d by a
