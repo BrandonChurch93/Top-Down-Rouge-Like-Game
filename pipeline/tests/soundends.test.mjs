@@ -140,6 +140,49 @@ function soundProvLine(cue) {
   return at + 1;
 }
 
+test('sound ends: a loop a count starts ends also at each moment of the show that a row endedAtShow names, after the count\'s own end, in the rows\' order; a row that no longer reads so stops the build by name', () => {
+  // The sound owner's lines of Dec 5, 2026, 1:27 PM MT: the gold's count is cut where the chest's show is skipped
+  // and where the show is cut in mid count, and neither sends the count's own end.
+  const shows = hand.filter((x) => x.cells[0] === 'endedAtShow');
+  assert.ok(shows.length > 0, 'the where file has no endedAtShow row');
+  const lines = whereText.split('\n'), end = whereText.replace(/\n*$/, ''), planLines = planText.split('\n');
+  const cuesWith = [...new Set(shows.map((x) => x.cells[1]))];
+  for (const cue of cuesWith) {
+    const list = shows.filter((x) => x.cells[1] === cue);
+    const without = lines.filter((l) => !l.startsWith(`endedAtShow\t${cue}\t`)).join('\n');
+    const before = clone(run({ where: without }).value.ends[cue]);
+    assert.ok(before.length > 0, cue);
+    assert.deepEqual(made.ends[cue].slice(0, before.length), before);
+    const added = made.ends[cue].slice(before.length);
+    assert.deepEqual(added.map((l) => l.key), list.map((x) => x.cells[3]));
+    assert.equal(new Set(added.map((l) => l.trigger)).size, 1, cue);
+    const show = added[0].trigger;
+    assert.ok(triggers.triggers.some((x) => x.name === show), cue);
+    assert.ok(!before.some((l) => l.trigger === show), cue);
+    // the trigger is the show's own: one of the rows' moments starts a cue there
+    assert.ok(list.some((x) => Object.values(triggers.cues).some((ls) => ls.some((l) => l.trigger === show && l.key === x.cells[3]))), cue);
+    for (const x of list) {
+      assert.equal(x.cells[2], sound.cues[cue].name);
+      assert.ok(prov.cues[cue].whereLines.includes(x.line), cue);
+      assert.ok(planLines[Number(x.cells[4]) - 1].startsWith(`| ${cue} |`), cue);
+    }
+    const first = list[0], swap = (cell, value) => lines.map((l, i) => (i === first.line - 1 ? first.cells.map((c, k) => (k === cell ? value : c)).join('\t') : l)).join('\n');
+    // a value that is no short name of a moment
+    assert.throws(() => run({ where: swap(3, 'Not A Moment') }), (e) => e instanceof SoundEndError && /is no short name of a moment/.test(e.message));
+    // a plan line that is the row of another cue
+    const otherLine = planLines.findIndex((l) => /^\| [A-Z]\d+ \|/.test(l) && !l.startsWith(`| ${cue} |`)) + 1;
+    assert.throws(() => run({ where: swap(4, String(otherLine)) }), (e) => e instanceof SoundEndError && e.message.includes(cue) && /rests on the loop's own row/.test(e.message));
+    // the same moment twice
+    assert.throws(() => run({ where: `${end}\n${lines[first.line - 1]}\n` }), (e) => e instanceof SoundEndError && /has two rows of the kind endedAtShow/.test(e.message));
+  }
+  // a row for a loop that no count starts answers no start of it: named
+  const starts = new Set(cuesWith.flatMap((cue) => triggers.cues[cue].map((l) => l.trigger)));
+  const lone = made.loops.find((id) => !triggers.cues[id].some((l) => starts.has(l.trigger)));
+  const loneLine = planLines.findIndex((l) => l.startsWith(`| ${lone} |`)) + 1;
+  assert.ok(loneLine > 0);
+  assert.throws(() => run({ where: `${end}\nendedAtShow\t${lone}\t${sound.cues[lone].name}\t${shows[0].cells[3]}\t${loneLine}\n` }), (e) => e instanceof SoundEndError && /answers no start of that loop any more/.test(e.message));
+});
+
 test('sound ends: no trigger of the list waits (each is named by a line that starts a cue or by an end of a loop), and one that does is named with its row', () => {
   assert.deepEqual(triggersThatWait(triggers, made), []);
   // a trigger no line names: the build stops on it by its name and its row of the where file
