@@ -50,9 +50,8 @@ const SENTENCES = NOTICE.split(/(?<=[.!?]) /);
  */
 const LEADS = { title: 'BACK TO TITLE', loadout: 'BACK TO LOADOUT' } as const;
 /** The view's words, in the order they are laid, for a way back that says `back`. */
-const spokenWith = (back: string): string[] => [HEAD, NOTICE, words(AGAIN_KEY), back];
+const spokenWith = (back: string): string[] => [HEAD, ...SENTENCES, words(AGAIN_KEY), back];
 const SPOKEN = spokenWith(words(BACK_KEY));
-const flat = (line: string): string => line.replace(/\s+/g, ' ').trim();
 
 describe('R119: the view of a land that did not load', () => {
   it('the form is carried for every family at every Text size', () => {
@@ -61,15 +60,34 @@ describe('R119: the view of a land that did not load', () => {
     for (const family of families) expect(FILES.some((held) => held.file.shape === family), family).toBe(true);
   }, READS_FILES_MS);
 
-  it('the words are the table\'s: the head and the notice by their keys, no word of them typed in the view; the notice carries the data\'s mark, each sentence starts a line', () => {
+  it('the words are the table\'s: the head by its key, the notice the sentences of its key\'s words in their order, no word of them typed in the view; the key carries the data\'s mark', () => {
     for (const held of FILES) {
       const view = plateView(held.file);
       const worded = everyElement(view).map(({ el }) => el).filter((el) => said(el) !== null);
-      expect(worded.map((el) => el.text_key), held.name).toEqual([HEAD_KEY, NOTICE_KEY, AGAIN_KEY, BACK_KEY]);
-      expect(worded.filter((el) => el.text !== undefined), held.name).toEqual([]);
+      // The head, TRY AGAIN and BACK by their keys; between them the notice's sentences, each a piece of the key's words.
+      expect(worded.map((el) => el.text_key), held.name).toEqual([HEAD_KEY, ...SENTENCES.map(() => undefined), AGAIN_KEY, BACK_KEY]);
+      const pieces = worded.filter((el) => el.text !== undefined).map((el) => el.text);
+      expect(pieces, held.name).toEqual(SENTENCES);
+      expect(pieces.join(' '), held.name).toBe(NOTICE);
     }
     expect(views.lineBreakRules.sentenceKeys).toContain(NOTICE_KEY);
     expect(SENTENCES.length).toBeGreaterThan(1);
+  }, READS_FILES_MS);
+
+  // FOUND when the key was laid on the form's own notice: the record's breaker starts a marked key's sentences
+  // each on a line only where the words do not stand on one line (src/ui/line-break.ts `bySentence`, "n < 2":
+  // dk/measure.py by_sentence). Where the box holds the whole notice on one line the form's notice with the
+  // key's words is ONE line, against the second ruling's "each on its own line where the width holds it".
+  // This test says in which files; the view lays a sentence an element there and everywhere (the next test).
+  it('the form\'s own notice with the key\'s words is one line in the files whose box holds the whole notice: why the view lays a sentence an element', () => {
+    const one = FILES.filter((held) => {
+      const formNotice = structuredClone(held.file.elements.find((el) => said(el) !== null && el.role === undefined)!);
+      delete formNotice.vars;
+      formNotice.text_key = NOTICE_KEY;
+      return linesTold(formNotice, held.file, NOTICE)!.length < SENTENCES.length;
+    });
+    expect(one.length).toBeGreaterThan(0);
+    for (const held of one) expect(linesFallen(held.file.elements.find((el) => said(el) !== null && el.role === undefined)!, held.file, NOTICE)!, held.name).toHaveLength(1);
   }, READS_FILES_MS);
 
   it('BACK says where it leads: to the Title from the Title\'s RIDE, to the Loadout from the Loadout\'s RIDE OUT, each on one line in its button in every file; from a screen with no words of its own, BACK', () => {
@@ -108,9 +126,8 @@ describe('R119: the view of a land that did not load', () => {
     const pressed = all.filter(({ el }) => el.role !== undefined && el.control !== undefined).map(({ el }) => el.control);
     expect(pressed).toEqual([TRY_AGAIN, BACK]);
     const [, panel, ...under] = view.elements as [LayoutElement, LayoutElement, ...LayoutElement[]];
-    const [notice, again, back] = under as [LayoutElement, LayoutElement, LayoutElement];
-    expect(under).toHaveLength([notice, again, back].length);
-    expect(notice.text_key).toBe(NOTICE_KEY);
+    const [again, back] = under.slice(SENTENCES.length) as [LayoutElement, LayoutElement];
+    expect(under).toHaveLength(SENTENCES.length + [again, back].length);
     // The head stands on one line, in the form's own head box: the panel's crest and head are the form's, not moved.
     const formPanel = held.file.elements.find((el) => el.name === panel.name)!;
     const head = panel.children!.find((el) => said(el) !== null)!;
@@ -242,29 +259,33 @@ describe('R119: the view of a land that did not load', () => {
     expect(drawn).toEqual(SPOKEN);
   }, READS_FILES_MS);
 
-  it.each(FILES.map((held) => [held.name, held] as const))('%s: the notice is the form\'s own element with the table\'s words: each sentence starts a line, and stands on one where the width holds it', (_name, held) => {
+  it.each(FILES.map((held) => [held.name, held] as const))('%s: the notice\'s sentences, each on its own line where the width holds it', (_name, held) => {
     const view = plateView(held.file);
     const formNotice = held.file.elements.find((el) => said(el) !== null && el.role === undefined)!;
-    const notice = view.elements.find((el) => el.text_key === NOTICE_KEY)!;
-    // Nothing of the form's notice is changed but its words and, with the panel's rows, its place.
-    expect({ ...notice, box: null, text_key: null, vars: null }).toEqual({ ...formNotice, box: null, text_key: null, vars: null });
+    const [, , fw, fh] = formNotice.box as [number, number, number, number];
+    const rows = view.elements.filter((el) => (SENTENCES as readonly string[]).includes(said(el) ?? ''));
+    expect(rows.map((el) => said(el))).toEqual(SENTENCES);
+    let foot: number | null = null;
+    for (const el of rows) {
+      const sentence = said(el)!;
+      const [, y, w, h] = el.box as [number, number, number, number];
+      // Each in the notice's own width, style and size, and under the one before: a sentence starts a line.
+      expect(w).toBe(fw);
+      expect([el.style, el.size]).toEqual([formNotice.style, formNotice.size]);
+      if (foot !== null) expect(y).toBe(foot);
+      foot = y + h;
+      // What a browser makes of the sentence alone in that width (the breaker with no rule on top): where that
+      // is one line, the width holds it, and it is laid on one line and drawn on one.
+      const alone = linesFallen(formNotice, view, sentence)!;
+      const told = linesTold(el, view, sentence);
+      if (alone.length === 1) {
+        expect(el.lines, sentence).toBe(1);
+        expect(told === null || told.length === 1, `${sentence}: ${JSON.stringify(told)}`).toBe(true);
+      } else expect(told, sentence).toHaveLength(el.lines!);
+    }
+    // Together about the middle of the notice's own box, moved as the panel's rows are.
+    const [, top] = rows[0]!.box as [number, number, number, number];
     const moved = (view.elements.find((el) => el.control === TRY_AGAIN)!.box as number[])[1]! - (held.file.elements.find((el) => el.role !== undefined && said(el) !== null)!.box as number[])[1]!;
-    const [fx, fy, fw, fh] = formNotice.box as [number, number, number, number];
-    expect(notice.box).toEqual([fx, fy + moved, fw, fh]);
-    // The lines the record's breaker gives the words in that box: every sentence starts a line (the data's
-    // mark on the key), and a sentence the width holds stands on one.
-    const told = linesTold(notice, view, NOTICE);
-    expect(told).not.toBeNull();
-    const lines = told!.map(flat);
-    expect(lines.join(' ')).toBe(NOTICE);
-    const alone = SENTENCES.map((sentence) => linesFallen(formNotice, view, sentence)!.length);
-    expect(lines).toHaveLength(alone.reduce((sum, n) => sum + n, 0));
-    let at = 0;
-    SENTENCES.forEach((sentence, i) => {
-      expect(flat(lines.slice(at, at + alone[i]!).join(' ')), sentence).toBe(sentence);
-      at += alone[i]!;
-    });
-    // And the lines are not more than the form's notice may take.
-    expect(lines.length).toBeLessThanOrEqual(formNotice.lines ?? 1);
+    expect((top + foot!) / 2).toBeCloseTo((formNotice.box as number[])[1]! + moved + fh / 2, 0);
   }, READS_FILES_MS);
 });

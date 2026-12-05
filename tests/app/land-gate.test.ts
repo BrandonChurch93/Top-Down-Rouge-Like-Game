@@ -25,7 +25,7 @@ import type { Saves } from '../../src/app/save/index';
 import { firstRideStart, stepHz } from '../../src/sim/index';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
-import { LAND_REFUSED, TRY_AGAIN } from '../../src/ui/land-refused';
+import { BACK_LEADS, LAND_REFUSED, TRY_AGAIN } from '../../src/ui/land-refused';
 import showcase from '../../config/showcase.json';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { composed, makeCore, SEED, WINDOW_NAMES, windowOf } from './helpers';
@@ -326,6 +326,32 @@ describe('R119, the second ruling, 5: when the view opens, TRY AGAIN holds the f
     core.act(RIDE_OUT);
     core.landAnswer(false);
     expect(focus.on(core.screen(), composed(core).controls)).toBe(TRY_AGAIN);
+  }, RIDES_LOOP_MS);
+});
+
+// The lead's ruling of Dec 4, 2026, 7:34 PM MT: "BACK says where it leads"; its yes of 7:40 PM MT to the working words.
+describe('R119, the view, BACK says where it leads: the app tells the view the screen the press came from', () => {
+  /** The words the composed screen draws, as they stand on it. */
+  const drawn = (core: Core): string[] => composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : []));
+  it('from the Title\'s RIDE the view says the Title\'s words, from the Loadout\'s RIDE OUT the Loadout\'s, and neither says the other\'s', () => {
+    const fromTitle = gated(makeCore()).core;
+    fromTitle.act(RIDE);
+    fromTitle.landAnswer(false);
+    const fromLoadout = gated(makeCore()).core;
+    fromLoadout.openScreen('title', 'returning_main');
+    for (const id of TO_LOADOUT) expect(fromLoadout.act(id), id).toBe('screen');
+    fromLoadout.act(RIDE_OUT);
+    fromLoadout.landAnswer(false);
+    const told = [fromTitle, fromLoadout].map((core) => {
+      expect(core.screen().id).toBe(LAND_REFUSED);
+      const says = BACK_LEADS[core.under().id];
+      expect(says, core.under().id).toBeDefined();
+      expect(drawn(core), core.under().id).toContain(says);
+      return says!;
+    });
+    expect(new Set(told).size).toBe(told.length);
+    expect(drawn(fromTitle)).not.toContain(told[1]);
+    expect(drawn(fromLoadout)).not.toContain(told[0]);
   }, RIDES_LOOP_MS);
 });
 

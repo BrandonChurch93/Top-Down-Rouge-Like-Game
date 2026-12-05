@@ -22,6 +22,7 @@ import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
+import { ringAt } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
 import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { iconWidth } from '../ui/beside';
@@ -196,7 +197,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const keys = new KeySteer();
   const pad = new PadReader();
   const stick = new TouchStick(1);
-  const ring = { color: parsePaint(styles.focus_ring.gold)!.color, width: styles.focus_ring.gold_w };
+  const ringColor = parsePaint(styles.focus_ring.gold)!.color;
   let stage: Stage | null = null;
   let composed: Composed | null = null;
   /** True while the screen showing waits for its layout: the controls laid are the screen before's. */
@@ -352,7 +353,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (held === null) owed = true;
       return held;
     };
-    let laid = plated ? plateView(whole) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
     if (owed) { stale = true; return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
@@ -467,7 +468,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         on = composed!.controls.find((c) => c.id === id && c.enabled);
       }
     }
-    painter.show(composed, on?.drawn ?? null, ring, on?.over);
+    // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
+    const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
+    painter.show(composed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
     stage.renderer.render(root);
   }
 
