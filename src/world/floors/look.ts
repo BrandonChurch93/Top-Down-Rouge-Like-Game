@@ -340,8 +340,12 @@ export const RING_WALL = {
  *    scene's builder's mail of Dec 5, 2026, stamped 9:14 AM MT, (4)).
  *  - `passing`, `shattered`: the words of `state` (the same mail, (2): the rider stands in it; the scene's
  *    gone-barriers.ts, BARRIER_END: it went before its own time). Every other end is drawn as one whose time ran out.
+ *  - `falling`: the word of `form` AND of `state` of a block while it falls (the lead's ruling of Dec 5, 2026,
+ *    9:29 AM MT, (5): "solid item, look barrier, state falling, over the bodies until it lands"; the scene's
+ *    skylord-blocks.ts, BARRIER_FALLING; its builder's mails of 11:39 and 11:41 AM MT: the item is listed only
+ *    where a painter of its own answers for the form, as the foot's does).
  */
-export const RAISED = { look: 'barrier', foot: 'foot', passing: 'passing', shattered: 'shattered' } as const;
+export const RAISED = { look: 'barrier', foot: 'foot', passing: 'passing', shattered: 'shattered', falling: 'falling' } as const;
 
 /**
  * THE PIKE ROW OF LAND 1 (Castellan Vane's Pike Wall; game-plan/ENEMIES-lords.md, V3; the lead's rulings of Dec
@@ -389,6 +393,12 @@ export const PIKE_ROW = {
  *  - `spent`: a block whose time ran out, and one taken by a signature (the lead's yes of 9:14 AM MT: "A block
  *    taken by a signature drawn as spent"): it crumbles, no burst: stones, then grit.
  *  - `fadeFrom`: the share of that show from which what lies fades to nothing at its end.
+ *  - `fall`: the block while it falls (game-plan/ENEMIES-bosses.md l.444, card S2: "Strike, 0.15 s: the block
+ *    lands. Heavy."; l.442: "the block's shadow grows inside it"; the plan names no height and no fade). `fromL`:
+ *    how far over its place the block stands at the fall's first tick; it comes down as a thing let go, faster
+ *    with every step. `faint`, `fadeIn`: how much of it is there at that first tick, and the share of the fall
+ *    from which it is wholly there. `shadowFrom`: the share of the lying block's shadow, in width and in
+ *    darkness, that lies on the ground at the first tick; it grows evenly to the whole as the block lands.
  */
 export const FALLEN_BLOCK = {
   part: 'walls-la1',
@@ -398,4 +408,5 @@ export const FALLEN_BLOCK = {
   shattered: [{ heap: 0, until: 1 / 3 }, { heap: 1, until: 2 / 3 }, { heap: 2, until: 1 }],
   spent: [{ heap: 1, until: 1 / 2 }, { heap: 2, until: 1 }],
   fadeFrom: 0.8,
+  fall: { fromL: 3, faint: 0.35, fadeIn: 0.3, shadowFrom: 0.6 },
 } as const;
