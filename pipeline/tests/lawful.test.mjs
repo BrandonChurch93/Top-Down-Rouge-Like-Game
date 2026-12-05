@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { ROOT, OVERRIDES, loadData, recordText, tmpDir } from './helpers.mjs';
 import { buildData } from '../lib/build.mjs';
 import { LAWFUL_HEADER, LAWFUL_RULES, LawfulError, checkLawful, readLawful } from '../lib/lawful.mjs';
+import { LAWFUL_CARDS_HEADER, checkLawfulCards, lawfulCardValues, readLawfulCards } from '../lib/lawfulcards.mjs';
 
 const tableName = 'pipeline/LAWFUL.tsv';
 const tableText = fs.readFileSync(path.join(ROOT, tableName), 'utf8');
@@ -125,7 +126,7 @@ test('lawful: a value is held or refused by each word of a rule; a list is held 
   const line = (o = {}) => [o.setting ?? 'a_setting', o.rule ?? 'above 0', o.why ?? 'why', o.by ?? 'who', o.date ?? 'a date'].join('\t') + '\n';
   const data = (value, kind = 'number') => [{ a_setting: { kind, parsed: true, raw: String(value), value, ...(kind === 'list' ? { of: 'number' } : {}) } }, { a_setting: { file: 'a file', line: 1 } }];
   const held = (rule, value, kind) => checkLawful(...data(value, kind), readLawful(head + line({ rule })));
-  for (const [rule, yes, no] of [['above 2', 2.5, 2], ['at least 2', 2, 1.5], ['under 2', 1.5, 2], ['at most 2', 2, 2.5], ['above -1', -0.5, -1]]) {
+  for (const [rule, yes, no] of [['above 2', 2.5, 2], ['at least 2', 2, 1.5], ['under 2', 1.5, 2], ['at most 2', 2, 2.5], ['above -1', -0.5, -1], ['a whole number at least 2', 2, 2.5], ['a whole number at least 2', 3, 1]]) {
     assert.equal(held(rule, yes), 1, rule);
     refuses(() => held(rule, no), /is not lawful \(a file:1\): it must be /);
     assert.equal(held(rule, [yes, yes], 'list'), 1, rule);
@@ -146,4 +147,63 @@ test('lawful: a value is held or refused by each word of a rule; a list is held 
   refuses(() => checkLawful(...data(1), readLawful(head + line({ setting: 'another' }))), /is gone from the data/);
   refuses(() => checkLawful(...data('a word', 'word'), readLawful(head + line())), /holds no number/);
   refuses(() => checkLawful(...data([], 'list'), readLawful(head + line())), /holds no number/);
+});
+
+// The roles' builder's list of the counts its roles use as loop bounds (its mail of Dec 4, 2026, 4:01 PM MT; the
+// mapper's O1269): a count is a whole number. The rule's word is the table's own; no setting is typed here.
+test('lawful: a line that asks a whole number refuses a half, through the check for every such line and through the build for the first', () => {
+  const whole = rows.filter((r) => /whole/.test(r.word));
+  assert.ok(whole.length > 0, 'a line of a whole number');
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const r of whole) {
+    const s = settings[r.setting];
+    assert.ok(s.kind === 'number' && Number.isInteger(s.value), r.setting);
+    const copy = structuredClone(settings);
+    copy[r.setting].value = s.value + 1 / 2;
+    refuses(() => checkLawful(copy, prov, [r], tableName), new RegExp(`${esc(r.setting)} = ${esc(String(s.value + 1 / 2))} is not lawful .*it must be ${esc(r.rule)}`));
+  }
+  const r = whole.find((x) => !REAL.split('\n').some((l) => l.split('\t')[0] === x.setting)), s = settings[r.setting], p = prov[r.setting];
+  const dir = tmpDir('lawful-whole'), file = path.join(dir, 'half.tsv');
+  fs.writeFileSync(file, REAL + [r.setting, p.file, String(p.line), s.raw, String(s.value + 1 / 2), 'a test of the lawful values', r.date, 'the test'].join('\t') + '\n');
+  refuses(() => buildData(ROOT, { overridesFile: file }), new RegExp(`${esc(r.setting)} = ${esc(String(s.value + 1 / 2))} is not lawful`));
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+// pipeline/LAWFUL.cards.tsv: the same rules for a number of a kit card (a card, its field and the number's name),
+// which is no setting and which no line of the overrides reaches: the plan's own value is held, so a change of
+// the plan that breaks a rule stops the build by name. The cards, fields and names are the table's lines.
+test('lawful: every line of the kit cards\' table names a number a kit card holds, the data as made holds the rule, and a value a line forbids is refused by name', () => {
+  const cardsName = 'pipeline/LAWFUL.cards.tsv';
+  const cardRows = readLawfulCards(fs.readFileSync(path.join(ROOT, cardsName), 'utf8'), cardsName);
+  const kit = loadData('kit-cards.json'), numbers = loadData('views.json').kitNumbers;
+  assert.ok(cardRows.length > 0);
+  assert.equal(checkLawfulCards(kit, numbers, cardRows, cardsName), cardRows.length);
+  for (const r of cardRows) {
+    const at = `${r.card} ${r.field} ${r.name}`;
+    const got = lawfulCardValues(kit, numbers, r);
+    assert.ok(got.length > 0, at);
+    for (const g of got) assert.ok(Number.isFinite(g.value) && LAWFUL_RULES[r.word](g.value, r.bound), `${at} = ${g.value} must be ${r.rule}`);
+    assert.ok(r.why.length > 0 && r.ruled_by.length > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.date), at);
+    assert.ok(refused(r).length > 0 && kept(r).length > 0, at);
+    // each value the rule refuses, laid in the place the number stands in, is refused by the line's own name
+    for (const v of refused(r)) {
+      const k = structuredClone(kit), n = structuredClone(numbers);
+      if (n.cards[r.card]?.numbers[`${r.field}.${r.name}`] !== undefined) n.cards[r.card].numbers[`${r.field}.${r.name}`] = v;
+      else k.cards[r.card].fields[r.field].named[r.name] = v;
+      refuses(() => checkLawfulCards(k, n, [r], cardsName), new RegExp(`LAWFUL\\.cards\\.tsv:${r.tsvLine}: the kit card ${r.card}, ${r.field}, ${r.name} = ${String(v).replace('.', '\\.')} is not lawful .*it must be ${r.rule}`));
+    }
+    // a number that is gone stops the build by name
+    const k = structuredClone(kit), n = structuredClone(numbers);
+    if (n.cards[r.card]) delete n.cards[r.card].numbers[`${r.field}.${r.name}`];
+    delete k.cards[r.card].fields[r.field].named[r.name];
+    refuses(() => checkLawfulCards(k, n, [r], cardsName), /holds no number of that name/);
+  }
+  // the faults of the table
+  const head = LAWFUL_CARDS_HEADER.join('\t') + '\n', one = cardRows[0];
+  const line = (o = {}) => [o.card ?? one.card, o.field ?? one.field, o.name ?? one.name, o.rule ?? one.rule, 'why', 'who', 'a date'].join('\t') + '\n';
+  refuses(() => readLawfulCards(head.replace('rule', 'rules') + line()), /the header must be exactly/);
+  refuses(() => readLawfulCards(head + line({ rule: 'over 0' })), /is none of/);
+  refuses(() => readLawfulCards(head + line() + line()), /has two lines with the rule/);
+  refuses(() => checkLawfulCards(kit, numbers, readLawfulCards(head + line({ card: one.card + one.card }))), /the plan holds no kit card/);
+  refuses(() => checkLawfulCards(kit, numbers, readLawfulCards(head + line({ field: one.field + one.field }))), /has no field/);
 });
