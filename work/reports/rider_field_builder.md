@@ -2,6 +2,281 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 11:10 AM MT: B HEAVY 1, the hand-in: the whole run on ce278665 with T47's main in it (for T49, with the enemies' 7d691d11, by the lead's ruling of 10:19 AM MT); this commit is report-only over the measured sha
+
+MEASURED sha: agent/rider-field-heavy ce2786651969020b1c0957ee3ab117d943f6e83b = d721105e + the merge of main
+1fe21cdc332245c9fd7e1812825e96689e230025 (f09b7d96, T47 landed) + one commit of tests/sim/rider/heavy-hold.test.ts.
+src/data/MANIFEST.json not moved. No path of another owner touched; no expect moved.
+
+THE HEAVY-HOLD TEST ON T47's MAIN (MEASURED). On the merge f09b7d96, 9:54:10 to 9:59:30 AM MT, `npx tsc --noEmit` 0 and
+`npx vitest run tests/sim/rider tests/sim/field tests/sim/weapons/made_7e_grid.test.ts`: 74 files, 73 passed, 1 failed;
+2,074 passed, 1 failed, 6 expected fail. The red: heavy-hold, WALKED, seed 20261203, the first way of the stick
+(heldAt -1). Cause (a probe copy of the test, deleted): the Golem's circle held his place at tick 285 and on that
+tick a hit of the knight's own weapons knocked it 0.458 L off (its radius 0.34); the scene's wait ended there and
+called the place not held. Cured in the SCENE alone (ce278665): the wait goes on until the Golem walks back; no
+expect moved, no clause dropped. MEASURED after: tsc 0; heavy-hold 4 of 4 (WALKED seed 20261203: held at ticks 281
+to 303 at 0.000 L, out in 23 ticks of 40, still 0, least 0.200 of a stride, on each of the eight ways).
+
+THE WHOLE RUN, ALONE (dk-run, a detached checkout of ce278665; nothing beside it on this machine: no test, tsc,
+build or node; file reads and git with GIT_NO_LAZY_FETCH=1 only). MEASURED, 10:09:09 to 11:07:45 AM MT:
+`npm test` EXIT 1: Test Files 6 failed, 1,284 passed (1,290); Tests 11 failed, 21,082 passed, 8 expected fail,
+91 skipped, 16 todo (21,208); vitest's duration 3,504.08 s. The plan-values check and tsc of it passed (vitest ran).
+`npm run build` EXIT 0, ended 11:08:01 AM MT. No ENOSPC and no "No space left" in the log (the shared disk's two
+minutes of 10:08 to 10:10 AM left no line in it). Free disk after: 1.5 GB of 25.
+
+THE ELEVEN REDS, each traced. TEN read one of the FOUR stored rides that move with this rev alone:
+| the ride | where it moves (node tools/replay.mjs) | the test files that read it and red |
+| replays/la1-1-none-seed-0.json | checkpoint 34 of 119 (step 11,538) | tests/capture/players-ride.test.ts; tests/ui/ride-list.test.ts (played 16,244 steps of 41,837); tests/ui/words-made.test.ts (the same) |
+| replays/la1-1-none-seed-3.json | checkpoint 36 of 45 (step 11,560) | tests/capture/players-ride.test.ts; tests/ui/ride-list.test.ts (12,590 of 13,375); tests/ui/words-made.test.ts (the same); tests/sim/director/walls-ride.test.ts (index 35); tests/sim/integration/stored-rides.test.ts (39 checkpoints of 45) |
+| judged/la1-1-none-seed-20261202-phone-sideways.json | checkpoint 31 of 115 (step 11,378) | tests/capture/players-ride.test.ts |
+| judged/la1-1-none-seed-20261203-phone-upright.json | checkpoint 30 of 125 (step 9,544) | tests/capture/players-ride.test.ts |
+THE ELEVENTH IS NOT A STORED RIDE, said plainly: tests/sim/enemies/elites/field-cleared.test.ts, "a Dire Wolf who
+withdraws over his live snag" ("The elite left the field before a patch of his in its live", l.162). It is the
+test's OWN ride on the real loop (the first level of the Wolf's land, the bed's first seed, the knight standing),
+and this rev moves it. MEASURED 11:08 AM MT in the first clone, the file alone: with this rev 1 failed, 6 passed;
+with main's src/sim/rider/way-out.ts laid over it (and taken off again) 7 passed. THE TRACE (a probe copy of the
+test that prints each asking of the way out, deleted): at tick 361 the Alpha Dire Wolf stands 0.426 L from the
+standing knight (its radius 0.43: its circle over his place) and a card of another body asks the way out with one
+shape laid. On main the answer is null (the old probe slowed every bearing under an Elite) and the card is denied;
+two ticks on, at 363, the Wolf's follow-up "Briar Snags" takes the land's free place (src/sim/enemies/index.ts,
+followUp) and its patch goes live, which the test waits for. With this rev the answer at 361 is a way (place
+1.158, -0.298, at tick 373), the card begins and holds the place, followUp gives the Wolf none at 363 (no asking
+is made), and no patch of his comes before he leaves. It is the cure doing what it was ruled to do (a card denied
+where the knight has a way is a fault); the test's scene stood on the denial. With BOTH revs (the local union
+bfaf9bb1e, never pushed) the same test is red the same way (MEASURED 11:10 AM MT: 1 failed, 6 passed). The cure
+is in the elites' builder's test (its ride or its wait), not in a file of mine; told to him and to the lead.
+
+THE STORED RIDES, by `node tools/replay.mjs replays/*.json judged/*.json` (MEASURED, each run alone):
+- THIS REV ALONE on T47's main, 10:01:14 to 10:06:54 AM MT: 5 of 9 equal; the four of the table move.
+- BOTH REVS (bfaf9bb1e = ce278665 + the enemies' 7d691d11, a local merge, never pushed), 10:07:16 to 10:09:01 AM MT:
+  tsc 0; ridge-ride, way-out-heavy, heavy-hold and tests/sim/enemies/pack.test.ts 4 files, 29 passed; replay 0 of 9
+  equal, ALL NINE move: replays/la1-1-all-seed-0 at checkpoint 22 of 129 (no end), none-seed-0 at 26 of 119,
+  none-seed-3 at 18 of 45; judged 20261202-ipad at 17 of 118, 20261202-phone-sideways at 19 of 115,
+  20261202-phone-upright at 19 of 120, 20261202-wide at 20 of 114, 20261203-phone-upright at 22 of 125,
+  20261203-wide at 20 of 124 (the eight others end in a death on the old inputs).
+- WHY FOUR AND NOT THE TWO OF T46: no change of mine. src/sim/rider and src/sim/field are byte-equal from 157dc1a9
+  to ce278665 (`git diff --stat 157dc1a96 ce2786651 -- src/sim/rider src/sim/field`: empty). The nine rides are
+  T47's own, made anew at its join on T47's game (judged/...20261205-wide is gone, ...20261203-wide is new): other
+  rides, another count. The only src diff of this branch from main 1fe21cdc is src/sim/rider/way-out.ts.
+- STATED: the table of the sixty rides of LA1.1 is not replayed here; it is made anew with the nine.
+
+PICKS: one, as before (src/sim/rider/way-out.ts, paceAt: a bearing into a Heavy or an Elite is ridden straight at
+the slide's speed; taken by the lead at 8:24 AM MT). No new pick.
+
+NOT DONE: the stored rides (not mine: made anew by their owners on trial/t49-rides); the elites' test (its
+owner's); the 20 test files that name replays/ or judged/ were MEASURED green on d721105e (T46's rides, 8:27:40 to
+8:35:55 AM MT: 20 files, 304 passed, 1 todo) and are superseded by this whole run; no ride of the riders made.
+
+## Dec 5, 2026, 8:22 AM MT: B HEAVY 1, the way out reads a Heavy as his own step does; the knight's own ride out measured (for T48; NOT yet handed in: the whole run waits for T47's main)
+
+Branch `agent/rider-field-heavy`, cut from B DOOR 1 bd3c651c20d78ec6148b3f57f9270613651a2467. Since the cut:
+M src/sim/rider/way-out.ts, A tests/sim/rider/way-out-heavy.test.ts (commit 37678a70, the cure with its
+red-first test), A tests/sim/rider/heavy-hold.test.ts (commit 157dc1a9, tests only), this report. No data;
+src/data/MANIFEST.json not moved. No path of another owner touched; no expect of another's test moved.
+
+THE CASE (the enemies' builder, 6:49 and 7:07 AM MT; the lead's orders of 7:50 and 8:16 AM MT): with "Heavy
+weight pushes light weight" (ENEMIES-behaviours.md l.26) built into the crowd's walk (agent/enemies-pack
+7d691d11) a Sandstone Golem comes to stand on the standing knight's very place, and
+tests/sim/rider/ridge-ride.test.ts reds 2 of 2 at l.234 (the way out at the ridge's end is null).
+
+THE CAUSE, MEASURED on 7d691d11 (7:50 AM MT): ridge-ride red 2 of 2 as it stands; green 2 of 2 with the
+Heavy's slow taken from the probe (a throwaway), and green 2 of 2 with the Heavy slowing only a bearing that
+rides into it. A Heavy is no solid to the reader (stand.ts: 'heavy'). The fault was the reader's own PICK
+(strideAt: "a Heavy or an Elite his circle overlaps slows him whichever way he rides ... the probe takes the
+slower"): from under a Golem every stride of the probe went at `rider_heavy_block_mult`, where his own step
+(index.ts, throughBodies) slows him only riding INTO it and not at all from its very centre.
+
+THE PLAN: BALANCE-feel.md l.250 ("pushing directly against one slides the knight smoothly around its
+circular flank at `rider_heavy_block_mult` ..., never `0.0x` and never trapping the mount");
+ENEMIES-behaviours.md l.26 ("heavies block the direct path ..., and always allow sliding around the body");
+l.39 ("reachable space at the rider's actual speed after any crowd yield"). No line names a body on his very
+place.
+
+THE KNIGHT HIMSELF, MEASURED (tests/sim/rider/heavy-hold.test.ts; the real loop, every real module, the
+first level of the Sand Ridges' land, the Golem put by the enemies' own spawn, two seeds, eight ways of the
+stick; `HEAVY_HOLD_SAY=1` prints each ride):
+- on 7d691d11, 8:20:38 AM MT: 4 of 4 tests. LAID on his very place (16 rides): clear of its circle in 23
+  ticks of the named 40 (twice the ticks the slide's speed takes over the two circles' reach); 0 ticks
+  still; least move in one tick 0.200 of a whole stride (the first tick from rest). WALKED through a ring of
+  eight small carriers (16 rides): the Golem 0.000 L off his place at tick 199 to 200; out in 22 to 23 ticks
+  of 40; 0 still; least 0.200.
+- on this branch (main T46 + mine), 8:20 AM MT: 4 of 4. WALKED: the Golem comes to 0.000 L of his place in
+  11 of 16 rides and holds his place from 0.283 to 0.312 L off in the other 5: main shows a Heavy on his
+  very place today, without the enemies' rev.
+
+THE CURE (src/sim/rider/way-out.ts): strideAt is paceAt: it gives his stride `free` and `held` at a place
+and the line to each Heavy or Elite his circle overlaps there; the probe's loop rides each bearing at `held`
+where it rides into one of them (ridesInto: the bearing's part toward the body is more than nothing, as
+throughBodies has it) and at `free` on every other; a small body is friction on every bearing, as before.
+- RED FIRST, MEASURED 8:10 AM MT: tests/sim/rider/way-out-heavy.test.ts 9 failed of 15 without the change
+  (the Heavy on his very place, behind his bearing and square to it, by a Heavy, an Elite and an elite
+  form), 15 passed with it. A Heavy ahead on his bearing still costs him a step; a small body behind him
+  still takes its share.
+- MEASURED 8:11 AM MT (beside a probe ride of my own in the second clone; no time is claimed): tsc --noEmit
+  exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 72 files passed; 1,428 passed, 6 expected fail.
+- MEASURED on 7d691d11 with the cure's diff laid on (applies clean), 8:20:56 AM MT: ridge-ride 2 of 2,
+  way-out-heavy 15 of 15, heavy-hold 4 of 4.
+
+THE RIDES IT MOVES, MEASURED (`node tools/replay.mjs replays/*.json judged/*.json` on 37678a70, 8:12:09 to
+8:17:48 AM MT; and the same two with a throwaway of the same reading at 7:51 AM MT): 7 of 9 equal at every
+checkpoint and at the end. MOVED: judged/la1-1-none-seed-20261202-phone-sideways.json (checkpoint 88 of 121)
+and judged/la1-1-none-seed-20261205-wide.json (checkpoint 29 of 122). Both pass without the change
+(7:59 AM MT). They are to be recorded anew at the join.
+
+WHAT IT IS WORTH ON RIDES, STATED (a throwaway of the same reading in the second clone, on 716c2563,
+7:59:23 to 8:26:50 AM MT; no test holds it): 17 rides (the first level of each land by a new save's rider
+and by the all-upgrades rider, and LA4.6 by the all-upgrades rider; seed 1), each ridden as built with every
+asking answered both ways, then ridden again with the cure. Asked 5,534; with a Heavy or an Elite on his
+circle 56; null as built 45; of those a WAY by the cure 34 (none on an asking with nothing laid); a way as
+built and null by the cure 0. By ride: LA2.1 'none' 3 of 3 nulls, LA7.1 'all' 2 of 3, LA4.6 'all' 29 of 33;
+no other ride had a null the cure turns. The ride itself moved (another hash at its end) in those 3 of 17.
+So three nulls in four of these rides were this misreading, most of them in the Sand Ridges' land.
+
+PICKS (way-out.ts, paceAt): the old pick stands in part (the bodies are counted where they stand at the
+asking); its clause "slows him whichever way he rides" is gone. One pick is now SAID that was so before: a
+bearing that rides into a Heavy is ridden straight on at the slide's speed, not turned along the flank
+(BALANCE-feel.md l.250 gives the slide's speed, not the probe's path).
+
+SEEN ON THE WAY (STATED, a reading of one test's figure, no test holds it): a stride shorter than a square
+of the probe that ends in a square already held is dropped, so slowed strides on one bearing do not add up
+(way-out-heavy, the Heavy ahead: out in 3 steps where two strides at the slide's speed would do). It errs to
+"no way out" and is O447's limit again (the squares); B DOOR 1's rides measure counts it among the missed.
+
+NOT DONE: the whole run (the rev touches src): after T47's landing, on the union with that main.
+
+## Dec 5, 2026, 7:49 AM MT: B DOOR 1, the whole run on 716c2563 (a report-only commit over the measured sha)
+
+MEASURED, whole run ALONE in a second clone (dk-run, detached at
+716c2563d611975183de7f09d35d822c69afdcb9 = 010f904c with main 5c604899, T46, + the one commit B DOOR 1;
+nothing beside it on the machine but file reads; `nice -n 15 npm test`, then `npm run build`), 6:44:40 to
+7:49:09 AM MT:
+- `npm test`: exit 0. Test Files 1,234 passed (1,234); Tests 20,360 passed, 0 failed, 8 expected fail,
+  80 skipped, 17 todo (20,465); 3,841.92 s. tsc --noEmit exit 0 (inside npm test); the plan-values check passed.
+- `npm run build`: exit 0.
+- tests/world/kit/ui_kit.icon.test.ts did not red. Free disk after it: 1.9 GB of 25 (dist removed).
+Against main's own whole run (1,231 files; 20,344 passed; 6 expected fail; 79 skipped): +3 files, +16 passed,
++2 expected fail, +1 skipped, which is B PEN 1 (one file) and B DOOR 1 (two files: 7 passed, 2 expected fail)
+together; STATED, by subtraction, not by a run of each alone.
+This commit moves this report alone: no src, no test, no data since the measured sha.
+
+TOLD by the enemies' builder at 6:49 and 7:07 AM MT (not built; for T48): with "heavy pushes light" in the
+crowd's walk (its sha 7d691d11 on agent/enemies-pack) tests/sim/rider/ridge-ride.test.ts reds 2 of 2 at l.234
+(`ended` null: a Sandstone Golem comes to stand on the knight's very place). STATED (read, not run): a Heavy
+is no solid to the reader (stand.ts, 'heavy'); the likely cause is the PICK of way-out.ts strideAt (a Heavy
+his circle overlaps slows the probe whichever way it rides; his own step, index.ts throughBodies, slows him
+only riding into it and not at all from its very centre). To be measured on that sha now the machine is free.
+
+## Dec 5, 2026, 6:43 AM MT: B DOOR 1, O447's last limit measured (a narrow door; tests only, the probe not changed; for T48)
+
+Branch `agent/rider-field-door`, cut from `agent/rider-field-pen` 010f904c360de2d5d2391f5d07eb6fcc691492be
+(B PEN 1 with main 5c604899, T46, merged; taken for T47 by the lead's mail of 6:15 AM MT). Since the cut: A
+tests/sim/rider/way-out-door.ts, A tests/sim/rider/way-out-door.test.ts, A
+tests/sim/rider/way-out-door-rides.test.ts, this report. No src, no data; src/data/MANIFEST.json not moved.
+No path of another owner touched; no expect of another's test moved.
+
+THE MERGE OF T46 (not said in a report until now, it would have moved the sha): 010f904c is 1ee69b69 with
+main 5c604899 merged, a merge commit with the trailer. MEASURED on it, alone, 6:08:48 to 6:13:22 AM MT: `npx
+tsc --noEmit` exit 0; `npx vitest run tests/sim/rider tests/sim/field tests/sim/weapons/made_7e_grid.test.ts`
+70 files, 70 passed; 2,047 passed, 4 expected fail; exit 0 (the grid, the one red of my whole run on the
+join, is green on the merge).
+
+THE ROW (work/OWED.md, O447): "a door narrower than about a step may be missed (errs to no way out)". The
+lead's yes of 5:46 AM MT: "O447's last limit as a MEASURE held by a test, no change to the probe before the
+closing gate, a cure only as a question to me with the rides it would move", and "of the nulls the squares
+give where a half-size square finds a way, how many fall on an asking with nothing laid ... by land".
+
+THE MEASURE'S SECOND LOOK (way-out-door.ts, halfSquares): the same wayOut, handed a ctx whose `ticks`
+answers half as many for `route_probe_step_s` alone. So it rides half as far a step, twice as often, over
+squares half as wide. Nothing of src is changed; no hand of the game asks it.
+
+1. MADE DOORS (way-out-door.test.ts; runs in every npm test; MEASURED alone: 8 tests, 6 passed, 2 expected
+   fail, 5.3 s; `WAY_OUT_DOOR_SAY=1 npx vitest run tests/sim/rider/way-out-door.test.ts` prints the table).
+   A wall of two solids across his way with one door, a shape that will hurt over all of his side, time to
+   spare: the door is the one way out. Swept over 33 places of the door to the side of his straight ride.
+   Each cell: places with a way by the squares / by the half-size squares, of 33. A new save's speed, 4 L a
+   second (a step 0.4 L); the width is how much wider the door is than his padded body (1.02 L).
+
+   | wider by | pillars | pillars, 1/4 turned | pillars, 1/2 turned | long | long, 1/4 turned | long, 1/2 turned |
+   |---|---|---|---|---|---|---|
+   | -1/8 step (shut) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+   | 0 | 1 / 1 | 0 / 0 | 0 / 0 | 1 / 1 | 0 / 0 | 0 / 0 |
+   | 1/8 step (0.05 L) | 13 / 25 | 13 / 23 | 9 / 23 | 13 / 25 | 0 / 0 | 0 / 5 |
+   | 2/8 step (0.10 L) | 26 / 33 | 29 / 33 | 25 / 32 | 25 / 33 | 0 / 33 | 8 / 32 |
+   | 3/8 step (0.15 L) | 33 / 33 | 33 / 33 | 33 / 33 | 32 / 33 | 30 / 33 | 28 / 33 |
+   | 4/8 to 8/8 step | 33 / 33 | 33 / 33 | 33 / 33 | 33 / 33 | 33 / 33 | 33 / 33 |
+
+   ("pillars": the door is the round ends of the wall's two halves; "long": three steps long with straight
+   sides; "turned": the scene turned by that part of the angle between two bearings, 22.5 degrees.)
+
+   THE PLAN'S OWN LEAST ROUTE AS A DOOR (ENEMIES-behaviours.md l.39, "between two solids 1.16 L",
+   `way_out_clear_L`; 0.14 L wider than his padded body), same cells:
+
+   | speed | pillars | pillars, 1/4 | pillars, 1/2 | long | long, 1/4 | long, 1/2 |
+   |---|---|---|---|---|---|---|
+   | 4 L a second (a new save) | 33 / 33 | 33 / 33 | 32 / 33 | 32 / 33 | 25 / 33 | 23 / 33 |
+   | 4.8 L a second (`mount_speed_cap_L_s`) | 27 / 33 | 27 / 33 | 28 / 32 | 26 / 33 | 2 / 33 | 20 / 32 |
+
+   WHAT THE TESTS HOLD: (a) a door narrower than his padded body is a way by neither look: the limit never
+   errs to a way; (b) a door half a step or more wider than his padded body is found at every place, every
+   kind, every turn; (c) AS BUILT, narrower than half a step some open doors are answered as no way out
+   where the half-size squares find the way, and the plan's 1.16 L door is among them at both speeds; (d)
+   the half-size look finds a door at no fewer places than the squares in every row; and two `it.fails`,
+   WANTED, NOT SO TODAY: every open door found; the 1.16 L door found at every place at both speeds.
+
+   SO THE ROW'S WORDS ARE TOO WIDE BY HALF AND TOO KIND IN ONE PLACE: on these doors nothing half a step
+   (0.2 L at a new save's speed) or more wider than his body is missed, not "about a step"; but the plan's
+   own least route between two solids, 1.16 L, IS narrower than that, and a long door of that width that
+   lies off the bearings is missed at most places at the mount's top speed (2 of 33 found).
+
+2. RIDES (way-out-door-rides.test.ts). In every npm test: one ride, LA1.1 by a new save's rider, asked
+   only what holds for any ride (the sums; neither asking moves the state's hash). MEASURED alone: 1 test
+   passed, 12.3 s. THE WHOLE MEASURE is a hand's run of the same file, `WAY_OUT_DOOR=whole nice -n 15 npx
+   vitest run tests/sim/rider/way-out-door-rides.test.ts`: MEASURED on this tree, alone, 6:22:24 to 6:42:18
+   AM MT, 1 test passed, 1,191.6 s, 20 whole rides (the first level of each land by a new save's rider and
+   by the all-upgrades rider, seed 1; LA4.6 and LA4.10 by the all-upgrades rider, seeds 1 and 2). Every
+   asking a hand of the game made, answered by both looks ("bare": asked with nothing laid, a ridge's lay or
+   raise or an effect's lay):
+
+   | land | rides | asked | of them bare | none by the squares | of them bare | MISSED (none by the squares, a way by the half-size) | of them bare | the other way round |
+   |---|---|---|---|---|---|---|---|---|
+   | 1 | 2 | 263 | 0 | 0 | 0 | 0 | 0 | 0 |
+   | 2 | 2 | 328 | 18 | 3 | 0 | 0 | 0 | 1 |
+   | 3 | 2 | 452 | 38 | 0 | 0 | 0 | 0 | 0 |
+   | 4 (the Sand Ridges) | 6 | 4,998 | 608 | 60 | 0 | 0 | 0 | 6 |
+   | 5 | 2 | 531 | 64 | 3 | 0 | 0 | 0 | 0 |
+   | 6 | 2 | 1,081 | 501 | 1 | 0 | 1 | 0 | 0 |
+   | 7 | 2 | 519 | 0 | 3 | 0 | 1 | 0 | 2 |
+   | 8 | 2 | 638 | 0 | 2 | 0 | 0 | 0 | 1 |
+   | all | 20 | 8,810 | 1,229 | 72 | 0 | 2 | 0 | 10 |
+
+   THE LEAD'S QUESTION, by land: of the askings with nothing laid, NONE was answered "no way out" by the
+   squares at all (0 of 1,229; 0 of 608 on the Sand Ridges' land), so none was missed: in these rides O611
+   cost no ridge its raise and no effect its lay. Of all askings the squares missed a way the half-size
+   look finds at 2 of 8,810 (LA6.1 and LA7.1, the all-upgrades rider, one asking each, a shape laid); the
+   half-size look found none where the squares find a way at 10 (my reading, not measured: it asks his
+   speed among bodies at twice the places, so in a crowd it is no wider look than the squares).
+   A ride is what the whole game makes of a seed: these counts are this tree's (T46's main with B PEN 1) and
+   no count of a ride is an expected number of the test.
+
+   STATED, my own probe before the test was written (a throwaway file, not committed; same wrapper): LA4.3,
+   LA4.5 and LA4.8 by the all-upgrades rider on seeds 1 and 2, six rides: asked 4,039, bare 390, none 70
+   (bare 0), missed 3 (one tick of LA4.5 seed 2, three askings, a shape laid), the other way round 23.
+
+3. A CURE, NOT BUILT AND NOT ASKED. The figure shows no need: 2 askings of 8,810, none of them bare, and
+   the limit errs to "no way out" alone (an attack waits or is given up, a ridge crumbles; never a hit he
+   could not leave). STATED, a throwaway change on my tree, reverted and not committed: with squares of
+   half a step at the plan's own 0.10 s step the pillar doors are found more often (1.16 L at 4.8 L a
+   second: 33, 33, 33 of 33) but the long door off the bearings is not (1.16 L at 4.8 L a second, a quarter
+   turned: 5 of 33): there the limit is the stride and the 16 bearings, which are the plan's own words
+   (l.39, "`route_probe_step_s` 0.10 s and `route_probe_directions` 16"), not my squares. A cure of that is
+   a change of the plan's numbers and would move every ride that asks the way out.
+
+PICKS: none (a measure; no rule of the game is read anew).
+
+NOT DONE: the whole measure is not ridden by the whole npm test (it would add about 20 minutes alone);
+it is a hand's run, named above. No cure. The mapper's row O1443 (src/world/rider/dev/wall-ride.mjs) is not
+mine: the path and its one commit cb061f32b are the knight painter's; said to the mapper at 6:35 AM MT.
+
 ## Dec 5, 2026, 5:38 AM MT: B PEN 1, the way out of a barrier alone (OWED O611, gate line M9; for T47)
 
 Branch `agent/rider-field-pen`, cut from trial/t46 7df387d3 (which holds B EASE 1 758a96fb) and holding the

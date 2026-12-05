@@ -176,8 +176,9 @@ describe('contract 3: the barriers stand with the solids', () => {
     const second = modules.field.raise!(state, ctx, { shape: ask.shape, until: until + 1, owner: 'director' });
     expect(second).not.toBe(first);
     expect(solidsOf(state)).toEqual([
-      { id: first, class: 'barrier', shape: ask.shape, until, owner: 'boss', ownerId: ask.ownerId, passUntilClear: true, stopsShots: true },
-      { id: second, class: 'barrier', shape: ask.shape, until: until + 1, owner: 'director' },
+      // T49: the field writes the tick of the raise (Barrier.from).
+      { id: first, class: 'barrier', shape: ask.shape, until, owner: 'boss', ownerId: ask.ownerId, passUntilClear: true, stopsShots: true, from: state.clock.tick },
+      { id: second, class: 'barrier', shape: ask.shape, until: until + 1, owner: 'director', from: state.clock.tick },
     ]);
     expect(solidsOf(state)[0]!.shape).not.toBe(ask.shape);
     expect(modules.field.lower!(state, ctx, first)).toBe(true);

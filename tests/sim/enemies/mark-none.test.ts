@@ -19,7 +19,7 @@ const ORIGIN: Vec = { x: 0, y: 0 };
 const nameOf = (heading: string): string => heading.split(',')[0]!.trim();
 
 /** What one hazard of a played card was: its phase when first seen, its mark then, and whether its mark's shape was its shape on every tick. */
-interface Seen { phase: Hazard['phase']; tick: number; mark: Hazard['mark']; raw: number; same: boolean }
+interface Seen { phase: Hazard['phase']; tick: number; mark: Hazard['mark']; raw: number; same: boolean; hand?: unknown }
 
 /** The forms of a card that are a missile in flight (the data's form of the card). */
 const MISSILES: readonly string[] = ['shot', 'shotPool'];
@@ -60,7 +60,7 @@ function playHand(heading: string, lay: (bed: HandBed) => Enemy): Seen[] {
   bed.until(() => false);
   const attack = nameOf(heading);
   return [...bed.seen.values()].filter((s) => s.hazard.attack === attack)
-    .map((s) => ({ phase: s.phase, tick: s.tick, mark: s.hazard.mark, raw: s.hazard.raw ?? 0, same: !s.hazard.mark || JSON.stringify(s.hazard.mark.shape) === JSON.stringify(s.hazard.shape) }));
+    .map((s) => ({ phase: s.phase, tick: s.tick, mark: s.hazard.mark, raw: s.hazard.raw ?? 0, same: !s.hazard.mark || JSON.stringify(s.hazard.mark.shape) === JSON.stringify(s.hazard.shape), hand: s.hazard.own?.['hand'] }));
 }
 
 const wraith = (form: EnemyForm) => (bed: HandBed): Enemy => {
@@ -186,7 +186,14 @@ describe('a regular\'s strike paints no ground mark: mark kind none on its own b
     }
     const shots = [...playHand(bolt, shooter('LA1', 'Brigand Crossbowman', bolt)), ...playHand(glob, shooter('LA3', 'Venom Toad', bolt))];
     expect(shots.filter((s) => s.raw > 0).length).toBeGreaterThan(1);
-    for (const s of shots) expect(s.mark).toBeUndefined();
+    // The puddle a glob leaves is no missile: it is lingering ground and carries the word 'patch' (the
+    // lead's rulings of Dec 5, 2026, 7:12 and 7:14 AM MT; patch-word.test.ts holds the word itself).
+    const flights = shots.filter((s) => s.hand !== 'skirmisher.pool');
+    const pools = shots.filter((s) => s.hand === 'skirmisher.pool');
+    expect(flights.length).toBeGreaterThan(1);
+    expect(pools.length).toBeGreaterThan(0);
+    for (const s of flights) expect(s.mark).toBeUndefined();
+    for (const s of pools) expect(s.mark?.kind).toBe('patch');
   });
 
   it('a regular\'s attack that keeps its ground mark keeps it: the Ram\'s lane is laid in its tell, with no kind none', () => {

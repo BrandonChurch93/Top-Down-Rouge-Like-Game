@@ -2,6 +2,330 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 37, the patch word, the child after ELITES 36 for T49 (Dec 5, 2026, 1:12 PM MT), branch agent/elites-patch (also agent/elites), code rev ff3d30ae78933fe7007a1d919a2a0aeb074ea805
+
+ONE sha over ELITES 36 (43177d56): the merge of the contract's 461e781b (ec9e887f), the red (6ae64554), the rule
+(ff3d30ae), reports. It holds main 1fe21cdc by a merge (origin/main read 1:11 PM MT: still 1fe21cdc). What it holds
+is in the block below (THE PATCH WORD). NOT called green: the same three files are red.
+
+MEASURED:
+- WHOLE RUN 45 on 6f8be87a (ff3d30ae's code; the commit over it is the report), ALONE, niced, 11:47:46 AM to about
+  12:54 PM MT: npm test exit 1. Test files 1,293: 1,290 passed, 3 failed. Tests 21,239: 21,116 passed, 11 failed,
+  6 expected fail, 90 skipped, 16 todo. Duration 3,953.90 s. npm run build exit 0. tsc 0 before the run. No ENOSPC
+  line. Free disk 9.1 G of 25 G. Beside it I read two JSON records of earlier replays and wrote two mails; I ran
+  no test, no build and no replay.
+- The 3 red files and their 11 cases are the ones of whole run 44, name for name (tests/capture/players-ride.test.ts
+  9, tests/sim/director/walls-ride.test.ts 1, tests/sim/integration/stored-rides.test.ts 1): the stored rides'
+  checkpoints in the middle.
+- THE TWO HEADS, HASH FOR HASH (the lead's question of 12:14 PM), each of the nine played whole and every played
+  checkpoint written down (tick, why, hash; a script of mine over tools/lib/replay-run.mjs playFile, not in the
+  tree), alone, 12:54 to 1:10 PM MT, the tree at 6f8be87a and then at 43177d56: 1,009 of 1,009 played checkpoints
+  EQUAL between ELITES 36 (43177d56) and the patch word (ff3d30ae); the end hash and the count of steps equal for
+  each of the nine; 52 of the 1,009 differ from the recorded on each head, the same 52. So the patch word moves
+  nothing of the nine beyond ELITES 36.
+- A SUM OF MINE MENDED: the nine hold 1,009 checkpoints, not 1,029 as I wrote and mailed at 11:48 AM (129 + 119 +
+  45 + 118 + 115 + 120 + 114 + 125 + 124). The 52 and each ride's own figures stand.
+
+PICKS: 82 (play.ts 57, cards.ts 24, reads.ts 1): one new, the pools of one wake name no group (ENEMIES-elites.md
+l.177); the contract's builder mended his sentence to it (agent/contract-t49 546e8090, 11:56 AM MT, STATED).
+NOT RUN: nothing on trial/t49-rides 3a564dc9; no run on a join with the enemies' 94de1f29 or the rider field's
+21f1a76b beyond my folder's tests of 11:21 AM (on 64bbec02, before the patch word).
+NOT DONE: 'ridge' in the field.raise ask (the contract's T49 word BARRIER_WHATS; not handed in yet by its builder).
+
+## A CORRECTION to ELITES 35 and 36, and THE PATCH WORD, not a hand-in (Dec 5, 2026, 11:47 AM MT), branch agent/elites-patch, code rev ff3d30ae78933fe7007a1d919a2a0aeb074ea805
+
+THE CORRECTION (mailed to the lead 11:39 AM MT; his answer 11:40 AM: the ruling stands, the bar is every hash a test
+holds). ELITES 35's block below says of the nine stored rides "so every later hash and the end hash move". That was
+an inference, not a measure, and it is WRONG. The replay prints the first checkpoint that differs and no more.
+MEASURED: for all nine the played END hash and the played end (route, tick, gold, level, kills) are EQUAL to the
+recorded ones, on 6eabccef (the replay's record of 11:07 to 11:16 AM, read again) and on ff3d30ae (replay 11:29 to
+11:37 AM, alone). What differs is checkpoints in the middle. THE COUNT, MEASURED on ff3d30ae, alone, 11:38 to
+11:46 AM MT (a script of mine over tools/lib/replay-run.mjs, playFile; not in the tree), 52 of 1,009 (first written here as 1,029: a sum of mine, wrong; mended 1:12 PM MT) in all:
+- replays/la1-1-all-seed-0: 1 of 129 (24)
+- replays/la1-1-none-seed-0: 5 of 119 (27, 28, 29, 43, 62)
+- replays/la1-1-none-seed-3: 1 of 45 (18)
+- judged/la1-1-none-seed-20261202-ipad: 3 of 118 (39, 43, 71)
+- judged/la1-1-none-seed-20261202-phone-sideways: 11 of 115 (21, 27, 31, 35, 36, 39, 44, 59, 60, 73, 93)
+- judged/la1-1-none-seed-20261202-phone-upright: 12 of 120 (23, 42, 43, 46, 66, 79, 80, 83, 84, 91, 92, 93)
+- judged/la1-1-none-seed-20261202-wide: 5 of 114 (20, 75, 78, 89, 90)
+- judged/la1-1-none-seed-20261203-phone-upright: 8 of 125 (24, 25, 32, 34, 35, 44, 45, 46)
+- judged/la1-1-none-seed-20261203-wide: 6 of 124 (24, 25, 42, 44, 45, 69)
+Each first one is the one ELITES 35 named. The count was taken on ff3d30ae alone; on 6eabccef only the first of each
+and the equal ends are measured. READ, not measured: an elite's aura is a neutral hazard on the list while he
+strikes (36121b72); a hazard is state, so a checkpoint taken while one lies differs, and no rule reads it, so the
+ride comes back to the recorded hashes. The three red files of whole run 44 stay red: each asks every checkpoint.
+
+THE PATCH WORD (the lead's ruling of 7:52 AM MT; the contract's agent/contract-t48 461e781b, handed in 11:10 AM):
+- ec9e887f: merge of 461e781b into agent/elites-patch (a child of ELITES 36 43177d56; 43177d56 itself is not moved).
+- 6ae64554 red: three files alone (patches, bile-belly-troll, field-cleared): 6 failed, 33
+  passed.
+- ff3d30ae rule: the Troll Bile Pools (layPools), the Briar Snag and the Hex-Cross Root Glyph write
+  Hazard.mark = { kind 'patch', a copy of the hazard's own circle, from the tick its tell begins }. The three
+  files: 39 passed. On the real loop too (field-cleared: the Troll's pool and the Wolf's snag, the snag laid by the
+  module's own follow-up).
+- PICK, marked at layPools and in the test (ENEMIES-elites.md l.177, "each legal pool locks a ... Landing ring",
+  "Graze once per rider overlap"; the contract's "the patches of one cast share Hazard.group"): the pools of one
+  wake name NO group. Hazard.group is the word of one shared hit (H2) and the rider keeps a staying hazard's
+  overlap by it (src/sim/rider/words.ts), so under one number a rider who walks from one pool of a wake into the
+  next is grazed once for the two. To undo: one number a wake. PICKS: 82 (play.ts 57, cards.ts 24, reads.ts 1).
+- No rule of src/sim reads a mark's kind 'patch' (READ: rg of `.mark` in src/sim). The word is state.
+MEASURED on ff3d30ae: tsc 0; quick list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0,
+engine-math, no-clock): 199 files, 4,183 passed, 1 skipped, 0 failed, 140.37 s. The nine stored rides: the played
+end hash of each equal to that on 6eabccef (and to the recorded). By reading: the three patches are LA2's and
+LA3's cards and every stored ride is LA1.1.
+NOT RUN on ff3d30ae: whole npm test, npm run build. It is not a hand-in.
+
+THE TROLL'S POOL CASE of field-cleared.test.ts, TRACED (the lead's yes of 11:24 AM), not changed. It does not lean
+on a denied way out. MEASURED by a probe that is not in the file (each ask of the way out, its tick, its shape, its
+answer), the ride with the level's regulars and alone, under main's way-out.ts and under ce278665's:
+- main's: at tick 269 the Troll's stop (on the standing knight, the Troll's circle over him) asks a pool and is
+  DENIED; the next spot of the wake (1.85, -0.41) is asked on the same tick, answered a way, and is the pool that is
+  live at 314. With the regulars 19 asks of other bodies' cards (sectors) are denied from 272 to 314, and two of his own next card at 313 and 314.
+- ce278665's: at 269 the stop's pool is answered a way and is laid ON the knight (-0.20, 0.05); it is the pool that
+  is live at 314. No denial stands before it. The denials at 313 and 314 are the Troll's own next card (a circle
+  round his feet, on the knight) and one sector of a regular.
+So a pool is live at the same tick under both, a different pool: with the denial the wake's next spot, without it
+the stop. THE CASE WOULD TURN RED under a later rule of the way out only if it denied EVERY spot of the wake on
+tick 269 (the stop and each trail spot), for then no pool is laid before he leaves.
+
+## ELITES 36, the child for T49 (Dec 5, 2026, 11:23 AM MT), branch agent/elites, code rev 64bbec02a51c8f931aac3ff090f25b9848e94f77
+
+Over ELITES 35 (6f97944e), a test alone: no file of src moved, so no whole run was made and whole run 44 on 6eabccef
+stands for the rules. The lead's rows of 11:15 and 11:19 AM MT: ELITES 35 rides T49 on trial/t49-rides, and this is
+the ONE sha of mine for it.
+
+WHAT: tests/sim/enemies/elites/field-cleared.test.ts, "a Dire Wolf who withdraws over his live snag". With the
+level's regulars about him the Wolf's follow-up Briar Snags came to the land's free place only because another
+body's card had been denied its way out (the rider field's trace: tick 361, the Wolf's circle over the standing
+knight). Under agent/rider-field-heavy ce278665 (way-out.ts answers a way there) that card began and held the place,
+and no snag was laid before he left.
+- 34b9a990 red: the ride as it stood with one expect more (no way out denied on the way to the snag). The file
+  alone: 1 failed, 6 passed on this tree's way-out.ts (denied at ticks 340 and 361); 1 failed, 6 passed with
+  ce278665's way-out.ts laid over it ("The elite left the field before a patch of his in its live").
+- 64bbec02 green: the Wolf's case rides alone (the director brings nobody after him, as in the Scarab-Guard's
+  case) and holds that a way out was asked and none denied. The file alone: 7 passed on this tree's way-out.ts;
+  7 passed with ce278665's laid over it. So: green WITH the cure and green WITHOUT it.
+- The ride wraps the rider's wayOut in the copy of the modules it already made, passes the answer on untouched and
+  keeps the ticks of each null.
+
+MEASURED on 64bbec02 (11:20 to 11:22 AM MT; none of it a whole run):
+- tsc --noEmit exit 0.
+- tests/sim/enemies/elites, the folder: 46 files, 1,264 passed, 1 skipped, 0 failed.
+- the same folder on a scratch join never committed (ce278665's way-out.ts and the two files of the enemies'
+  7d691d11, src/sim/enemies/index.ts and pack.ts, laid over as its diff from its own base 56b3bb94): tsc exit 0;
+  46 files, 1,264 passed, 1 skipped, 0 failed.
+STATED (a probe line that is not in the file): the Wolf's snag is live at tick 399 with four ways out asked and none
+denied, the same under both way-out.ts.
+
+SEEN BESIDE IT, not changed: the Troll's case of the same file ("a live pool of his wake") rides with ways out
+denied on the way under both (on this tree's way-out.ts 22 denials from tick 269 on; with ce278665's three, at 313,
+314, 314) and is green under both; alone it still has two (313, 314) with ce278665's, the Troll's own asks. The pool
+is live at tick 314 in each. Whether that case leans on a denial is UNKNOWN: I did not trace it.
+
+NOT RUN: npm test whole, npm run build (no src moved). NOT DONE: the patch words (T49, after this).
+PICKS: 81, unchanged.
+
+## ELITES 35, the hand-in for T48 (Dec 5, 2026, 11:17 AM MT), branch agent/elites, code rev 6eabccef02466f87780782491b748f922df624a1
+
+ONE sha; it holds main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47 landed) by a merge (e6baf76a). It rides T48 ONLY
+TOGETHER with D's clearAt cure (agent/enemies-t48 fbc8af8b, src/sim/enemies/hand.ts) and the roles' inLiveMark child:
+without the cure a neutral aura on the ground is a danger to clearAt. NOT called green: three files are red, see below.
+
+WHAT IT HOLDS over ELITES 33 (cd94dd0c, in T47):
+- ELITES 34 (report 5da759ce, code 36121b72): the spots, the auras as neutral marks, the aura through its Strike.
+- 91bf0a33 red (2 failed, 20 passed), 6db8edbc rule: the elite's Sand Ridge writes 'bracket' in Hazard.mark.kind.
+- 310231db red (2 failed, 16 passed), f81cb451 rule: Harmonic Cadence's pulse lays each living link to ITS OWN end
+  (o.ai.rallyUntil), so a frozen elite's shifted end is the one read (the mapper's O1559). bag.rallyUntil is read by
+  no rule now; kept, PICK as before.
+- 2ba98f1a red (6 failed, 2 passed), 5885ae27 rule: the ridge asks the way out again at its tell's end
+  (ridgeRouteOpen in packRidges): null crumbles it and says tellWayOut 'cancelled' once; a way raises it, 'begun' once.
+- 81f2f8b7 red (4 failed, 8 passed), 06ecd86e rule: THE LAY (ridgeSiteOpen in seedRidge): a site that would close the
+  knight in seeds nothing and tells nothing.
+- c3638e09 red (5 failed, 25 passed in two files), 3095286b rule (branch agent/elites-zone, merged by 6eabccef): the
+  Solar Standard's zone on the ground as a neutral aura hazard (effect 'none'); it takes no free site from a ridge
+  (seedRidge skips effect 'none') and counts as a danger in no count of mine. O1516 (Drowned Toll, Harmonic Cadence
+  name a neutral mark) is in 36121b72.
+- tests/sim/enemies/elites/ridge-way-out.test.ts, new, 12 cases, its limit a named 60,000 ms.
+
+MEASURED on 6eabccef:
+- before the run (9:56 AM MT): tsc --noEmit exit 0; ridge-way-out, sun-priestess, obsidian-scarab-guard, ridge-crest,
+  chime-caller: 107 passed, 0 failed (the four dead-end cases green on main's way-out reader).
+- WHOLE RUN 44, ALONE (nothing beside it on my machine), niced, 9:56:30 to about 11:07 AM MT: npm test exit 1.
+  Test files 1,287: 1,284 passed, 3 failed. Tests 21,212: 21,089 passed, 11 failed, 6 expected fail, 90 skipped,
+  16 todo. Duration 4,212.79 s. npm run build exit 0. No ENOSPC and no "No space" line in the log (the lead's note of
+  the full disk at 10:08 to 10:10 AM). Free disk after it: 9.2 G of 25 G.
+- THE THREE RED FILES, all readers of a stored ride, none of them mine, none retried:
+  tests/capture/players-ride.test.ts, 9 cases (each of the nine stored rides "passes the guard, played whole");
+  tests/sim/director/walls-ride.test.ts, 1 case (replays/la1-1-none-seed-3.json plays equal at every checkpoint);
+  tests/sim/integration/stored-rides.test.ts, 1 case (the shortest stored ride meets every checkpoint).
+- THE NINE STORED RIDES, node tools/replay.mjs on 6eabccef (11:07 to 11:16 AM MT, alone): 0 of 9 equal. First moved
+  checkpoint of each (so every later hash and the end hash move):
+  replays/la1-1-all-seed-0 24 of 129; replays/la1-1-none-seed-0 27 of 119; replays/la1-1-none-seed-3 18 of 45;
+  judged/la1-1-none-seed-20261202-ipad 39 of 118; -20261202-phone-sideways 21 of 115; -20261202-phone-upright 23 of
+  120; -20261202-wide 20 of 114; -20261203-phone-upright 24 of 125; -20261203-wide 24 of 124.
+
+WHY THEY MOVE (MEASURED on the old main 5c604899, before the merge; NOT measured again on 1fe21cdc): it is ELITES 34's
+rule alone, an elite's aura carried through its Strike (36121b72), as that report says. The three bot rides recorded
+anew on 36121b72's rules replayed equal at every checkpoint on a scratch join of 06ecd86e and 3095286b (never
+pushed), so nothing after ELITES 34 moved those three; the nine on 3095286b showed the same first moved checkpoint as
+on 36121b72. By reading, not by a run: the ridge and the zone are LA4's cards and Harmonic Cadence LA8's, and every
+stored ride is LA1.1. STATED until a trial holds it: with the nine recorded anew on this sha's rules the three files
+go green. I did not record them anew in the tree (replays/ and judged/ are not my folders).
+
+PICKS: 81, unchanged (play.ts 56, cards.ts 24, reads.ts 1). No new plan PICK in this rev.
+READ, not run: my folder holds no count of tell keys and no Math.ceil (the giants painter's wholeKeys). The Chime
+Caller cannot stand in a boss fight (game-plan/ENEMIES-elites.md l.19).
+
+NOT DONE:
+- the patch words (Troll Bile Pools, Briar Snags, Hex-Cross Root Glyph) on the contract's 461e781b: T49, red first,
+  with the stored rides whose end moves named.
+- field-cleared.test.ts "a Dire Wolf who withdraws over his live snag" stands on a denied way out and reds under the
+  rider field's ce278665 (the lead's row of 11:15 AM): T49, one child.
+- No whole run on this sha joined with fbc8af8b: the trial's.
+
+## THE STATE AFTER ELITES 34, not a hand-in (Dec 5, 2026, 8:35 AM MT), branch agent/elites, head 06ecd86e63060a5ed8c304e0bf5ee6eafb62c20a
+
+FOR THE ROUND AFTER (T48). No whole run stands on any sha below. Base still main 5c604899 (T46): origin/main had not
+moved when this was written (read 8:35 AM MT), so the merge of the main T47 lands on is NOT DONE.
+
+ON agent/elites (after 36121b72 and the report's 5da759ce):
+- 91bf0a33 red (2 failed, 20 passed), 6db8edbc rule: the elite's Sand Ridge writes 'bracket' in Hazard.mark.kind (the
+  lead's ruling of 7:52 AM).
+- 310231db red (2 failed, 16 passed), f81cb451 rule: Harmonic Cadence's pulse lays each living link to that link's own
+  end (the owner's finding on `rallyUntil`). `bag.rallyUntil` is now read by no rule; PICK: kept, so the bag's shape
+  stands.
+- 2ba98f1a red (6 failed, 2 passed), 5885ae27 rule: THE RIDGE'S TELL'S END. packRidges, after the overlap's recheck,
+  asks RiderModule.wayOut with nothing laid and the ridge read as in its tell; null is the harmless crumble told
+  'cancelled' once; else raised and told 'begun' once. No cast: the contract names both calls.
+- 81f2f8b7 red (4 failed, 8 passed), 06ecd86e rule: THE LAY. seedRidge's last test asks the way out with the ridge on
+  the list for the call alone (no number of the state taken); null lays nothing, claims no place of the cap, rests no
+  site, tells nothing.
+- tests/sim/enemies/elites/ridge-way-out.test.ts (new, 12 cases, both cards): the rider's real wayOut and tellWayOut,
+  the scene of tests/sim/rider/way-out-barrier.test.ts (7); THE SAME ANSWER test needs no file of the enemies'
+  builder: the regulars' ridge (src/sim/enemies/ridges.ts) on its own bed and the elite's on the elite's bed give one
+  answer before the dead end and before its twin.
+- MEASURED on 06ecd86e, 8:25 to 8:28 AM MT: tsc 0; the quick list 144 files, 1 failed, 3,771 passed, 4 failed, 1
+  skipped. The four red are ridge-way-out.test.ts's dead end at the tell's end and at the lay, on both cards: the
+  reader of main 5c604899 answers that a knight nothing threatens is where he is (the barrier's reading is T47's).
+  STATED (a scratch probe, never committed): with src/sim/rider/way-out.ts of agent/rider-field-pen 1ee69b69 in its
+  place, 12 of 12 passed. They are to be measured again on the main T47 lands on; nothing of mine is tuned for them.
+
+ON agent/elites-zone (a side branch from f81cb451; it waits on the enemies' builder's cure of clearAt, hand.ts l.303):
+- c3638e09 red (5 failed, 25 passed in two files), 3095286b rule: the Solar Standard's zone lies on the ground as one
+  neutral hazard (effect 'none', word 'aura', the zone's circle) from the tick its tell's ring is off to the zone's last
+  tick; it ends with her. Condition (1): seedRidge's read of marks skips effect 'none' (ENEMIES-behaviours.md l.562);
+  a mark that slows still refuses the ridge. My own earlier case 'under a mark' changed with it (named in c3638e09).
+  bed.ts: runOut does not wait for the zone's circle; prove asks one neutral circle to the zone's end and nothing else.
+- MEASURED on 3095286b, 8:10 to 8:13 AM MT: tsc 0; the quick list 143 files, 3,767 passed, 1 skipped.
+
+THE STORED RIDES (condition (2), and the bracket's):
+- MEASURED 8:29 to 8:35 AM MT on a scratch join of 06ecd86e and 3095286b (local, never pushed): the three bot rides
+  recorded again on 36121b72's rules replay equal at every checkpoint and at the end (128 of 128, 117 of 117, 48 of 48).
+  So nothing after ELITES 34 moves a checkpoint of those three.
+- MEASURED 8:14 to 8:20 AM MT on 3095286b: the nine stored rides of main each fail at the same first checkpoint with
+  the same played hash as on 36121b72 (the list of the block below), and end with the recorded end hash.
+- STATED by reading: the six judged rides are LA1.1; no card of LA1 is touched after ELITES 34 (the ridge and the
+  zone are LA4's, the Cadence LA8's). UNKNOWN by a run: their checkpoints past the first that 36121b72 moves.
+
+(d) A CHIME CALLER IN A BOSS FIGHT: NO. It is a rule, not the levels' data: ENEMIES-elites.md l.19, every living elite
+withdraws when a boss's or lord's warning begins, and one that falls due in the fight arrives after waves resume
+(director/index.ts withdrawElites; this hand's `leave`). READ, not run in an LA8 ride.
+
+NOT DONE: the merge of T47's main; the patch words (they wait on the contract builder's handed sha); the join of the
+zone (it waits on the cure of clearAt); whole run 44 and the build.
+
+## ELITES 34, the summons' circles print 'spot', the four other rings print 'aura', an aura's locked ring stands through its card's Strike (Dec 5, 2026, 7:52 AM MT), branch agent/elites, code rev 36121b72f936f51ceb2a068139657007e5bd176a
+
+FOR T48. Nothing of this rides T47: ELITES 33 for T47 is cd94dd0c455b12ee68e3ac052511bf068bd9bbbe on agent/elites-t47
+(6326f77e merged with main 5c604899; tsc 0, ironclad-captain and chime-caller 2 files 17 passed; no whole run on it).
+
+THE ORDERS (the lead, Dec 5, 2026): 5:55 AM "The summons' circles carry the contract's 'spot' ... with the two auras
+(LA3 Drowned Toll, LA8 Harmonic Cadence), as ONE rev of their own, red first"; 5:56 AM "The two rings: YES, your pick,
+both 'aura' ... one test each. The Solar Standard's ring lies about her planted staff point and stays when she walks on,
+so its mark's shape is the zone's own and not her body's: hold that in its test"; 6:15 AM "for a cast of the kind aura the
+rules hand the mark a live length of the cards Strike ... so the locked ring stands through the strike ... Red first. If
+a card gives an aura no Strike, say which and your pick."
+
+THE CHAIN, on ELITES 33 (6326f77e):
+- 0b0b2b0d281b2b6f16b6c5ca78da302920aa9656: the tests alone. MEASURED: 10 failed, 31 passed in nine files.
+- 414d637c6e93030d13238cfe05ad7a7ce76e988c: the rule (spots and the four auras).
+- 8f1acfcd3957ad082b9796a4d76306e78f4f480f: merge of main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed).
+- f867e110875795e7e1995fb93e9be3aa92207076: the aura through its Strike, the tests alone. MEASURED: 5 failed, 25 passed
+  in five files.
+- 36121b72f936f51ceb2a068139657007e5bd176a: the rule. THE CODE REV of whole run 43.
+
+WHAT CHANGED (src/sim/enemies/elites/, two files):
+- play.ts: the circles a summon prints (six cards: Kennel Call, Briar Ring Call, Drowned Toll, Drift Summon, Cinder
+  Muster, Fairy Ring Snare) are laid with the neutral word 'spot'. `lay`: a mark that hurts ends at least one tick after
+  it turns live, as before; a mark with no class ends after exactly its own live length.
+- cards.ts: `rallyCard` hands 'aura' for Pack Snarl, Solar Standard and Harmonic Cadence beside the Captain's; the
+  Drowned Toll's ring names 'aura'. The five rings' live length is their card's Strike (strike_s, read by name).
+- NO AURA'S CARD LACKS A STRIKE: all five read strike_s of their own card.
+
+WHAT THE SCENE READS TO TELL THE AURAS APART: `Hazard.card` (the card's heading) beside `mark.kind` 'aura'. All five
+rings carry the same word; nothing else of the hazard differs by card but its shape. A summon's spot carries `card` too.
+
+THE TESTS (tests/sim/enemies/elites/): a new helper looks.ts (tellOf, printsNeutral, holdsToTellsEnd, summonPrintsSpots,
+ringPrintsAura); one case each in houndmaster, elder-briar-witch, coven-mire-witch (two), blizzard-caller,
+brimstone-warlock, armillary-countess, chime-caller, alpha-dire-wolf, sun-priestess, ironclad-captain. ringPrintsAura
+rides a bed that takes hits with the rider inside the ring through the Strike: no hit is told, and the ring is gone the
+tick after the Strike. The Solar Standard's case holds the mark's shape equal to the zone's own place and size, and the
+zone outlasting the ring.
+- TWO OF MY OWN TESTS CHANGED, both named in their commits: lanes.test.ts held "no footprint" for every hazard; it now
+  holds it for marks that hurt, and for a neutral one nothing or a neutral word. bed.ts `prove` held "a neutral mark
+  never turns live"; an aura alone may now be live.
+
+MEASURED on 36121b72:
+- The ten cards' files: 45 passed. The quick list (tests/sim/enemies and five more files): 143 files, 3,758 passed,
+  1 skipped (6:26 to 6:29 AM MT). tsc 0.
+- WHOLE RUN 43, alone, niced, 6:42 to 7:50 AM MT (the suite 4,047 s): 1,231 files, 1,229 passed, 2 failed; 20,459 tests,
+  20,355 passed, 2 failed, 6 expected fail, 79 skipped, 17 todo. Build exit 0. Free disk after it: 9.6 G.
+- THE TWO RED, both readers of a stored ride, as the lead's mail of 6:08 AM names them:
+  tests/sim/director/walls-ride.test.ts ("the stored ride replays/la1-1-none-seed-3.json ... plays equal at every
+  checkpoint") and tests/sim/integration/stored-rides.test.ts ("the shortest stored ride ... meets every checkpoint").
+  No other red. Neither was run again alone: they are not time-limit reds.
+- THE NINE STORED RIDES on 36121b72 (node tools/replay.mjs replays/*.json judged/*.json, 6:35 to 6:42 AM MT; the record
+  read again at 7:51 AM): 0 of 9 equal at every checkpoint; 9 of 9 end with the recorded end hash and the recorded end.
+  The three bot rides first differ at checkpoints 24 of 128, 22 of 117 and 21 of 48.
+- THE SAME ASKED OF T47'S RULES: the three bot rides recorded anew in scratch on cd94dd0c's two files and played on
+  36121b72 first differ at the same three checkpoints (24 of 128, 22 of 117, 21 of 48) and end with their recorded end
+  hash and end. The scratch was restored; nothing of it is committed. So this rev moves every stored ride that meets a
+  Rally, and none of them at its end.
+
+THE FIRST CHECKPOINT EACH OF THE NINE MOVES AT on 36121b72 (the stored files as on main 5c604899; asked by the lead,
+7:54 AM MT): all-seed-0 24 of 128; none-seed-0 22 of 117; none-seed-3 21 of 48; 20261202-ipad 23 of 121;
+20261202-phone-sideways 17 of 121; 20261202-phone-upright 32 of 118; 20261202-wide 26 of 125; 20261203-phone-upright
+19 of 125; 20261205-wide 21 of 122. Against T47's rules it is MEASURED for the three bot rides alone (the same three).
+
+FAULT OF THIS REV, found 7:59 AM MT by reading for the Solar zone: the enemies' clearAt (src/sim/enemies/hand.ts
+l.303-309) refuses ground under any live hazard whatever its effect, so for an aura's live ticks (the Rally: 12) a
+Splitter's children and a Summoner's spots under the ring are moved or skipped. MEASURED on my bed in scratch (not
+committed): clear in the tell, not clear on the 12 live ticks, clear after. Not mine to cure; mailed its owner with my
+pick (clearAt skips effect 'none') and the lead, 8:00 AM MT.
+
+NOT RUN: the judged six cannot be recorded anew by me (their inputs are a player's); a browser; the scene's reader of
+the marks; the count by card on this rev.
+
+FINDING, with my pick, not built: THE SOLAR STANDARD'S ZONE HAS NO HAZARD AFTER THE STRIKE. The ring's hazard lasts the
+tell and the Strike; the zone of SolarStandardDuration lives in the elite's bag alone. The plan asks for "the 3.20 L gold
+circle" and a "bone-gold floor ring overlay" (ENEMIES-elites.md l.277, l.278) for the zone's time, and the scene has
+nothing on the ground to draw them by. PICK: a neutral hazard with the mark 'aura' for the zone's time, as a rev of its
+own, red first, on the lead's word. Its risks: the Sand Ridges' read of a free site, and every count of hazards.
+
+READ, not built: D's finding of 6:28 AM (`hold` in play.ts does not shift EliteBag.rallyUntil; LR80). PICK: the cure
+rides the ridge's sha as commits of its own, red first: the refresh lays each live link to that link's own end.
+
+PATCH AND FUSE (the lead's word of 7:12 AM; my line of 7:51 AM to the lead and the contract's builder): patch is the
+Troll Bile Pools (play.ts l.1234-1237), the Briar Snags and the Hex-Cross Root Glyph (one maker, l.1469-1472); fuse NONE.
+The elite's Sand Ridge (l.1326-1331) writes no mark and fits the neutral 'bracket'. No word is written before the
+contract's sha stands.
+
+A PROBE'S FIGURES (STATED until a test holds them), 3:11 to 3:40 AM MT on abca9f98 (code rev 85e245a6), 32 rides: 661
+starts, 586 on a tell's first tick, 75 later (69 recover, 2 strike, 3 none, 1 tell), 0 hidden. By window: wide 170,
+phoneSideways 123, ipad 168, phoneUpright 200. T44 (f66c178e) had 703, 621, 82, 0: the rides differ, not traced.
+
+PICKS: 81, unchanged (play.ts 56, cards.ts 24, reads.ts 1). MANIFEST not moved.
+
 ## ELITES 33, the Shield-Wall Rally's ring prints the contract's neutral mark 'aura' (Dec 5, 2026, 5:52 AM MT), branch agent/elites, code rev badd43f10df898b03878bb4c76dee96e5f2a84b0
 
 THE ORDER (the lead, Dec 5, 2026, 4:20 AM MT): "the Rally's footprint names its mark 'aura' through the contract's
