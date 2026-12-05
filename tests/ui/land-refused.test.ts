@@ -15,7 +15,7 @@ import { compose } from '../../src/ui/compose';
 import { PLATE_FORM, PLATE_NOTICE, PLATE_WORDS, plateView, TRY_AGAIN } from '../../src/ui/land-refused';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { linesFallen, linesTold } from '../../src/ui/line-break';
-import { widths } from '../../src/ui/own-words';
+import { widths, wordWidth } from '../../src/ui/own-words';
 import { designBox, layoutWindow } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -71,13 +71,16 @@ describe('R119: the view of a land that did not load', () => {
     const [, panel, ...under] = view.elements as [LayoutElement, LayoutElement, ...LayoutElement[]];
     const [again, back] = under.slice(SENTENCES.length) as [LayoutElement, LayoutElement];
     expect(under).toHaveLength(SENTENCES.length + [again, back].length);
-    // The head stands on one line, in the form's own head box: the panel's crest, head and rule are the form's, not moved.
+    // The head stands on one line, in the form's own head box: the panel's crest and head are the form's, not moved.
     const formPanel = held.file.elements.find((el) => el.name === panel.name)!;
     const head = panel.children!.find((el) => said(el) !== null)!;
     const formHead = formPanel.children!.find((el) => said(el) !== null)!;
     expect(head.lines ?? 1).toBe(1);
     expect([head.size, head.style]).toEqual([formHead.size, formHead.style]);
-    expect(panel.children!.filter((el) => el !== head).map((el) => el.box)).toEqual(formPanel.children!.filter((el) => el !== formHead).map((el) => el.box));
+    // (The rule under the head is the form's as high and about the same middle: its own test, below.)
+    const beside = (el: LayoutElement): (number[] | undefined)[] => el.children!.filter((child) => said(child) === null && !(child.children ?? []).some((line) => line.fill !== undefined)).map((child) => child.box);
+    expect(beside(panel)).toEqual(beside(formPanel));
+    expect(panel.children).toHaveLength(formPanel.children!.length);
     // PICK 3: the head's words are wider than the form's head box, so the head takes what lacks into the panel's
     // padding, about its own middle, as high as it was; the padding left is not under the rule's least (the
     // frame's band plus a quarter of S.pad_s, never under S.pad_s), and the word stands clear of the frame's corners.
@@ -117,6 +120,67 @@ describe('R119: the view of a land that did not load', () => {
     expect(py + ph - (lastRow[1]! + lastRow[3]!)).toBeCloseTo(fy + fh - (formLast[1] + formLast[3]));
     // The file it was made of is not changed.
     expect(JSON.stringify(held.file)).toBe(before);
+  }, READS_FILES_MS);
+
+  // The lead's ruling of Dec 4, 2026, 6:56 PM MT, (1): "the rule under the head at least as wide as the head's
+  // words where the kit's piece stretches". The rule is two lines, each a box with a fill, and a diamond cut of
+  // the kit between them: the lines stretch, the diamond does not.
+  it.each(FILES.map((held) => [held.name, held] as const))('%s: the rule under the head is as wide as the head\'s words or wider: its two lines stretch, its diamond stays as cut and in the middle', (_name, held) => {
+    const view = plateView(held.file);
+    const panel = view.elements.find((el) => el.children !== undefined && el.children.some((child) => said(child) !== null))!;
+    const formPanel = held.file.elements.find((el) => el.name === panel.name)!;
+    const head = panel.children!.find((el) => said(el) !== null)!;
+    // The rule: what the form lays in its panel after the head. Where the form lays none (the sideways phone
+    // at one Text size, where its panel has no room for it) the view lays none: no form is drawn.
+    const after = (el: LayoutElement): LayoutElement | undefined => el.children!.slice(el.children!.findIndex((child) => said(child) !== null) + 1).find((child) => child.children !== undefined);
+    const formRule = after(formPanel);
+    if (formRule === undefined) {
+      expect(after(panel)).toBeUndefined();
+      expect(panel.children).toHaveLength(formPanel.children!.length);
+      return;
+    }
+    const rule = after(panel)!;
+    const wide = wordWidth(head, view);
+    expect(wide).not.toBeNull();
+    const [rx, ry, rw, rh] = rule.box as [number, number, number, number];
+    const [fx, fy, fw, fh] = formRule.box as [number, number, number, number];
+    const [hx, , hw] = head.box as [number, number, number, number];
+    expect(rw, `the rule ${rw} under words of ${wide}`).toBeGreaterThanOrEqual(wide!);
+    // Under the head and no wider than the head's box; as high as the form's, about the same middle.
+    expect(rx).toBeGreaterThanOrEqual(hx);
+    expect(rx + rw).toBeLessThanOrEqual(hx + hw);
+    expect([ry, rh]).toEqual([fy, fh]);
+    expect(rx + rw / 2).toBe(fx + fw / 2);
+    const parts = (el: LayoutElement): { lines: LayoutElement[]; cut: LayoutElement[] } => ({ lines: el.children!.filter((child) => child.fill !== undefined), cut: el.children!.filter((child) => child.part !== undefined) });
+    const now = parts(rule);
+    const was = parts(formRule);
+    expect(now.lines).toHaveLength(was.lines.length);
+    expect(now.cut).toHaveLength(was.cut.length);
+    expect(rule.children).toHaveLength(now.lines.length + now.cut.length);
+    // The diamond: the kit's cut, as large as the form lays it, in the rule's middle.
+    const [diamond] = now.cut as [LayoutElement];
+    const [formDiamond] = was.cut as [LayoutElement];
+    const [dx, dy, dw, dh] = diamond.box as [number, number, number, number];
+    const [odx, ody, odw, odh] = formDiamond.box as [number, number, number, number];
+    expect([dy, dw, dh]).toEqual([ody, odw, odh]);
+    expect(dx + dw / 2).toBe(rw / 2);
+    expect({ ...diamond, box: null }).toEqual({ ...formDiamond, box: null });
+    // The lines: from the rule's two ends to the diamond, each as far from it as the form lays it, and nothing
+    // of them but their length is changed.
+    const [left, right] = now.lines as [LayoutElement, LayoutElement];
+    const [formLeft, formRight] = was.lines as [LayoutElement, LayoutElement];
+    const [lx, ly, lw, lh] = left.box as [number, number, number, number];
+    const [olx, oly, olw, olh] = formLeft.box as [number, number, number, number];
+    const [sx, sy, sw, sh] = right.box as [number, number, number, number];
+    const [osx, osy, osw, osh] = formRight.box as [number, number, number, number];
+    expect(lx).toBe(olx);
+    expect([ly, lh]).toEqual([oly, olh]);
+    expect(dx - (lx + lw)).toBe(odx - (olx + olw));
+    expect(sx + sw).toBe(rw - (fw - (osx + osw)));
+    expect([sy, sh]).toEqual([osy, osh]);
+    expect(sx - (dx + dw)).toBe(osx - (odx + odw));
+    expect({ ...left, box: null }).toEqual({ ...formLeft, box: null });
+    expect({ ...right, box: null }).toEqual({ ...formRight, box: null });
   }, READS_FILES_MS);
 
   it.each(WINDOWS)('%s: composed, the floor fills the window, nothing of another screen is laid, and the view\'s two controls take a press', (name) => {

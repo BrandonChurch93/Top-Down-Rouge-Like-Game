@@ -17,7 +17,7 @@ import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { BACK, createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
-import { Focus } from '../../src/app/inputs/intents';
+import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { GAME_QUERY, parseGameAsk } from '../../src/app/mode';
 import type { Mode } from '../../src/app/mode';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
@@ -326,6 +326,132 @@ describe('R119, the second ruling, 5: when the view opens, TRY AGAIN holds the f
     core.act(RIDE_OUT);
     core.landAnswer(false);
     expect(focus.on(core.screen(), composed(core).controls)).toBe(TRY_AGAIN);
+  }, RIDES_LOOP_MS);
+});
+
+// The lead's ruling of Dec 4, 2026, 6:56 PM MT, (2): "after BACK the keys' focus returns to the control that
+// was pressed, red first."
+describe('R119, the view, after BACK: the keys\' focus returns to the control that was pressed', () => {
+  const CONFIRM = { kind: 'confirm' } as const;
+  /** The Loadout of a profile that has ridden, on a page that asks the door. */
+  function atLoadout(name?: string): Core {
+    const { core } = gated(name === undefined ? makeCore() : makeCore(name));
+    core.openScreen('title', 'returning_main');
+    for (const id of TO_LOADOUT) expect(core.act(id), id).toBe('screen');
+    return core;
+  }
+  const controls = (core: Core) => composed(core).controls;
+  /** The keys' focus walked to a control, a step a stop, never more steps than the screen has controls. */
+  function walkTo(core: Core, focus: Focus, id: string): void {
+    for (let n = 0; focus.on(core.screen(), controls(core)) !== id && n < controls(core).length; n += 1) focus.move(core.screen(), controls(core), 1);
+    expect(focus.on(core.screen(), controls(core))).toBe(id);
+  }
+
+  // MEASURED before the rule was built: on both doors of today the control pressed is its screen's first stop
+  // (RIDE on the Title, RIDE OUT on the Loadout), so a focus that falls to the first stop is on it already and
+  // the tests of the two doors below stood green; they hold the doors. The rule itself is asked on a press
+  // that is not a first stop, which no screen of the game has today: there it was red.
+  it('the rule itself: a press on a control that is not its screen\'s first stop, the view, and the screen again: the focus is on the control pressed', () => {
+    const core = atLoadout();
+    const loadout = { screen: core.screen(), controls: controls(core) };
+    const { core: refused } = gated(makeCore());
+    refused.act(RIDE);
+    refused.landAnswer(false);
+    const view = { screen: refused.screen(), controls: controls(refused) };
+    expect(view.screen.id).toBe(LAND_REFUSED);
+    const first = new Focus().on(loadout.screen, loadout.controls);
+    const other = loadout.controls.find((c) => c.enabled && c.aside !== true && c.id !== first)!.id;
+    for (const told of ['a key', 'a pointer'] as const) {
+      const focus = new Focus();
+      if (told === 'a key') walkTo(core, focus, other);
+      focus.press(loadout.screen, other);
+      // The view stands: seen at its picture, by the keys' focus or by the pointer's page.
+      if (told === 'a key') expect(focus.on(view.screen, view.controls), told).toBe(TRY_AGAIN);
+      else focus.sees(view.screen);
+      // A press on the view is not the press that led to it.
+      focus.press(view.screen, TRY_AGAIN);
+      if (told === 'a pointer') focus.sees(loadout.screen);
+      expect(focus.peek(loadout.screen, loadout.controls), told).toBe(other);
+      expect(focus.on(loadout.screen, loadout.controls), told).toBe(other);
+    }
+    // With no view between, the screen come to again takes its first stop, as before.
+    const plain = new Focus();
+    walkTo(core, plain, other);
+    plain.press(loadout.screen, other);
+    plain.on({ ...loadout.screen, id: 'title' }, []);
+    expect(plain.on(loadout.screen, loadout.controls)).toBe(first);
+  }, RIDES_LOOP_MS);
+
+  it.each(WINDOWS)('%s: by the keys, from the Loadout: RIDE OUT, refused, refused again, BACK: the focus is on RIDE OUT', (name) => {
+    const core = atLoadout(name);
+    const focus = new Focus();
+    const first = focus.on(core.screen(), controls(core));
+    const stood = core.screen();
+    walkTo(core, focus, RIDE_OUT);
+    expect(takeIntent(core, focus, controls(core), CONFIRM)).toBe('screen');
+    core.landAnswer(false);
+    expect(focus.on(core.screen(), controls(core))).toBe(TRY_AGAIN);
+    expect(takeIntent(core, focus, controls(core), CONFIRM)).toBe('screen');
+    core.landAnswer(false);
+    walkTo(core, focus, BACK);
+    expect(takeIntent(core, focus, controls(core), CONFIRM)).toBe('screen');
+    expect(core.screen()).toEqual(stood);
+    // What a reader that moves nothing is told, and what the next picture and the next Confirm land on.
+    expect(focus.peek(core.screen(), controls(core))).toBe(RIDE_OUT);
+    expect(focus.on(core.screen(), controls(core))).toBe(RIDE_OUT);
+    // It is a focus like any other from there: a step leaves it, and the screen left and come back to by
+    // another way takes its first control again.
+    expect(focus.move(core.screen(), controls(core), 1)).toBe(true);
+    expect(focus.on(core.screen(), controls(core))).not.toBe(RIDE_OUT);
+    expect(core.act(BACK)).toBe('screen');
+    focus.on(core.screen(), controls(core));
+    expect(core.act(TO_LOADOUT.at(-1)!)).toBe('screen');
+    expect(core.screen()).toEqual(stood);
+    expect(focus.on(core.screen(), controls(core))).toBe(first);
+  }, RIDES_LOOP_MS);
+
+  it('by a pointer, from the Loadout: the press is told, the view is seen with no key touched, BACK by the pointer: the first key finds RIDE OUT', () => {
+    const core = atLoadout();
+    const focus = new Focus();
+    // The page's pointer: it tells the press and the screen that stands at each picture, and asks no focus.
+    focus.press(core.screen(), RIDE_OUT);
+    expect(core.act(RIDE_OUT)).toBe('screen');
+    focus.sees(core.screen());
+    core.landAnswer(false);
+    focus.sees(core.screen());
+    expect(core.act(BACK)).toBe('screen');
+    focus.sees(core.screen());
+    expect(focus.peek(core.screen(), controls(core))).toBe(RIDE_OUT);
+    expect(focus.on(core.screen(), controls(core))).toBe(RIDE_OUT);
+  }, RIDES_LOOP_MS);
+
+  it('from the Title: RIDE, refused, BACK by the back input: the focus is on RIDE', () => {
+    const { core } = gated(makeCore());
+    const focus = new Focus();
+    walkTo(core, focus, RIDE);
+    expect(takeIntent(core, focus, controls(core), CONFIRM)).toBe('screen');
+    core.landAnswer(false);
+    expect(focus.on(core.screen(), controls(core))).toBe(TRY_AGAIN);
+    expect(takeIntent(core, focus, controls(core), { kind: 'back' })).toBe('screen');
+    expect(core.screen().id).toBe('title');
+    expect(focus.on(core.screen(), controls(core))).toBe(RIDE);
+  }, RIDES_LOOP_MS);
+
+  it('TRY AGAIN and the land stands: the ride begins and nothing of the view\'s way back is kept', () => {
+    const core = atLoadout();
+    const focus = new Focus();
+    walkTo(core, focus, RIDE_OUT);
+    expect(takeIntent(core, focus, controls(core), CONFIRM)).toBe('screen');
+    core.landAnswer(false);
+    expect(focus.on(core.screen(), controls(core))).toBe(TRY_AGAIN);
+    expect(takeIntent(core, focus, controls(core), CONFIRM)).toBe('screen');
+    core.landAnswer(true);
+    expect(core.state()).not.toBeNull();
+    focus.on(core.screen(), controls(core));
+    // A Loadout come to anew, with no view between: its first control.
+    const fresh = atLoadout();
+    const first = new Focus().on(fresh.screen(), controls(fresh));
+    expect(focus.peek(fresh.screen(), controls(fresh))).toBe(first);
   }, RIDES_LOOP_MS);
 });
 

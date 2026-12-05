@@ -73,6 +73,10 @@ export class Focus {
     this.screen = screen.id;
     return this.id;
   }
+  /** A press on a control of the screen showing, by any device (the door of the red rev: nothing is kept yet). */
+  press(_screen: ScreenNow, _id: string): void { /* red first */ }
+  /** The screen that stands, told at every picture whichever device leads (the door of the red rev). */
+  sees(_screen: ScreenNow): void { /* red first */ }
   move(screen: ScreenNow, controls: readonly ControlLike[], step: 1 | -1): boolean {
     // One stop for a control, however many places it is pressed at: a step by the id's place in the list would
     // else land on the second place of the same control and never leave it.
