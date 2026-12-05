@@ -63,8 +63,9 @@ describe('the standard keeps the side it had when it was planted (Enemy.facing o
       const f = chief();
       const p = planted(f, x, y);
       expect(p.facing, `the knight at ${x}, ${y}`).toEqual(close(toward(f.body.pos, f.state.rider.pos)));
-      expect(Math.sign(p.facing!.x), `the knight at ${x}, ${y}`).toBe(Math.sign(x));
-      expect(Math.sign(p.facing!.y), `the knight at ${x}, ${y}`).toBe(Math.sign(y));
+      // The side the painter reads, where the knight is off the Warchief's own line (a sine at a half turn is not nought to the last bit).
+      if (x !== 0) expect(Math.sign(p.facing!.x), `the knight at ${x}, ${y}`).toBe(Math.sign(x));
+      if (y !== 0) expect(Math.sign(p.facing!.y), `the knight at ${x}, ${y}`).toBe(Math.sign(y));
     }
   });
 
