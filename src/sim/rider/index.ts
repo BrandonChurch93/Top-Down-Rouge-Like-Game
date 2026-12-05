@@ -118,7 +118,7 @@ export interface RingFit {
   /** Whether the outer ring fits at that zoom, side to side and top to bottom. */
   fitsX: boolean;
   fitsY: boolean;
-  /** The knight's room asked above a ring that fits (knightRoom): 0 where the data makes no such setting. */
+  /** The knight's room asked above a ring that fits (knightRoom): never under 0. */
   room: number;
   /** Whether the ring is held at the cap though its frame does not fit there (kit/addenda/019, rule 1; at ringFit). */
   held: boolean;
@@ -129,16 +129,12 @@ export interface RingFit {
  * mail of Dec 4, 2026, 12:44 AM MT, (iii): the setting rider_picture_reach_up_L is "how far the knight's
  * standing or riding picture reaches above his place. It is one number for every mount"). No number of it
  * is typed here.
- * STAND-IN (the lead's order of 12:44 AM MT: "The setting is read BY ITS NAME from the made data (the
- * data's agent makes rider_picture_reach_up_L when addendum 018 is on main ...); until then your branch may
- * ... carry it in the TEST alone, never typed in src/"): the name is not yet one of the data's names, so it
- * is cast to one here.
- * PICK (that order says not what the rules do while the data holds no such name): where the data's
- * settings hold none, the room is 0 and the lock stands as it was built, so that no fight of a ride throws
- * and no stored view moves before the setting is made. To undo, the day the data makes it: drop the cast
- * and `made`, and read the number plainly; a data set without the name then throws.
+ * It is read plainly, by its name, from the data (the lead's yes of Dec 4, 2026, 1:43 PM MT: "read the
+ * setting plainly in src/sim/rider/index.ts"): the made data holds it since the landing of addendum 018
+ * (src/data/settings.json). A data set that holds no such name throws here as it does for any other name;
+ * the stand-in that read such a data as "no room" is gone.
  */
-const REACH_UP = 'rider_picture_reach_up_L' as SettingName;
+const REACH_UP: SettingName = 'rider_picture_reach_up_L';
 
 /**
  * The knight's room above a ring that fits (BUILD-41A (i)): "The room is the new setting less the ring's
@@ -147,8 +143,6 @@ const REACH_UP = 'rider_picture_reach_up_L' as SettingName;
  * whole under the strip's lower side. Never under 0.
  */
 function knightRoom(data: Ctx['data']): number {
-  const made = (data.tables.settings as Record<string, unknown>)[REACH_UP] !== undefined;
-  if (!made) return 0;
   return Math.max(0, data.number(REACH_UP) - proseNumber('boss_arena_band_L') - data.number('rider_body_radius_L'));
 }
 

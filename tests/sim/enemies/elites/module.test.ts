@@ -9,6 +9,10 @@ import { sharedStatus } from '../../../../src/sim/contract/index';
 import type { DataId, Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { siteFree } from '../../../../src/sim/enemies/landrule';
+import { standOf } from '../../../../src/sim/rider/stand';
+import { addChill, addRot, addShock, freeze, hit, root, showStatuses, tickStatuses } from '../../../../src/sim/weapons/frame';
+import type { Fire, HitOptions } from '../../../../src/sim/weapons/frame';
+import { weapons } from '../../../../src/sim/weapons/index';
 import { warningBudget } from '../../../../src/sim/enemies/plan';
 import { bodiesOf, hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
@@ -233,6 +237,12 @@ describe('the named elites in the real module', () => {
       const growth = 1 + probe.data.number('level_hp_step');
       const { bed, e, staff } = planted(growth);
       expect(staff.owner).toBe('enemies');
+      // "`Light` health class per `BALANCE.md`" (ENEMIES-elites.md l.541): the staff says its own class word
+      // (the contract's Enemy.hpClass, "The health class word of the plan"), never its holder's: a reader
+      // that asks a part what it is (the weapons' Smite, the lead's ruling of Dec 4, 2026, 4:00 PM MT) is
+      // answered by the staff itself.
+      expect(staff.hpClass).toBe('Light');
+      expect(e.hpClass).not.toBe(staff.hpClass);
       expect(staff.hurtRadius).toBe(settingNumber('enemy_light_hurt_radius_L'));
       expect(staff.radius).toBe(settingNumber('enemy_light_body_radius_L'));
       expect(staff.maxHp).toBeCloseTo(settingNumber('hp_light') * growth);
@@ -274,6 +284,17 @@ describe('the named elites in the real module', () => {
       expect(events.some((x) => x.type === 'enemyBeat' && x.beat === 'staffBroken')).toBe(false);
     });
 
+    // "a stationary, targetable, non-solid breakable support prop (`Light` health class per `BALANCE.md`, zero
+    // contact damage, never blocks riding ...)" (ENEMIES-elites.md l.540). How a body stands against the
+    // rider's mount is the rider's reading (src/sim/rider/stand.ts, standOf; BALANCE-feel.md l.249, a small
+    // body yields and each one overlapped slows the knight; l.250, a Heavy or an Elite is slid round): the
+    // staff cannot yield, and what never blocks riding is no body to the mount, as a boss's part is none.
+    it('to the rider\'s mount it is no body: it never blocks riding, and the Caller that holds it stands as an elite does', () => {
+      const { bed, e, staff } = planted();
+      expect(standOf(bed.state, e)).toBe('heavy');
+      expect(standOf(bed.state, staff)).toBe('none');
+    });
+
     // The manager's BUILD-57, point 4 (d): "THE PLANTED STAFF IS NEVER MOVED BY A PUSH: the plan calls it
     // `stationary` (ENEMIES-elites.md l.541), and `Push never erases a live floor mark or moves a scripted
     // object` (BALANCE-build.md l.112)." A keeper of what stood as built: the module's own words for a push
@@ -310,6 +331,169 @@ describe('the named elites in the real module', () => {
         if (staff.targetable) expect(marks()).toBe(laid);
       }
       expect(ticks).toBeGreaterThan(card.acts[0]!.tell / 2);
+    });
+
+    // The lead's ruling of Dec 4, 2026, 12:57 PM MT (BUILD-57, 4 (c) and (d)): "On a part of an enemy that is
+    // an object and no body of its own (the planted Chime-Staff first ...) NO push, NO root and NO Freeze is
+    // laid, and so no mark of one is ever drawn on it: what is shown is true. The staff's tell runs on and it
+    // pulses at its time unless it is broken." The laying is the weapons' (src/sim/weapons/frame.ts: `root`,
+    // `freeze`; the weapons' module's `freeze`, the Phial's); here the staff of the real module under each.
+    describe('no root and no Freeze is laid on it, and it is never told held', () => {
+      type Lay = (bed: Bed, on: Enemy) => void;
+      const SOURCE = 'test.weapon' as DataId;
+      /** The Snares' root (frame.ts `root`), by a fire of this tick. */
+      const rootBy: Lay = (bed, on) => {
+        const slot = { item: SOURCE, rank: settingNumber('rank_cap'), form: 'base' as const, since: bed.state.clock.tick, own: {} };
+        root({ state: bed.state, ctx: bed.ctx, slot, own: slot.own, id: SOURCE, key: '', now: bed.state.clock.tick, d: bed.state.build.derived, prefix: 'w', evolved: false }, on, settingNumber('snare_root_s'));
+      };
+      /** A weapon's Freeze (frame.ts `freeze`). */
+      const freezeBy: Lay = (bed, on) => freeze({ now: bed.state.clock.tick, ctx: bed.ctx, state: bed.state, id: SOURCE }, on);
+      /** The Phial's Freeze, by the weapons' module's own word (the contract's `weapons.freeze`). */
+      const phialBy: Lay = (bed, on) => weapons.freeze!(bed.state, bed.ctx, on.id, settingNumber('status_freeze_s'), settingNumber('hard_body_control_slow'), settingNumber('status_freeze_s'), SOURCE);
+      const KEYS = ['rootUntil', 'frozenUntil', 'freezeImmuneUntil', 'slow'];
+      const HELD = ['root', 'frozen', 'slow'];
+      /** The staff's ride from its planting to its recall, a control laid on it on its first tick (or none): the tick of the pulse and what was seen of the staff. */
+      const ride = (lay?: Lay) => {
+        const { bed, e, staff } = planted();
+        const from = bed.state.clock.tick;
+        const stun = staff.stunUntil;
+        // The same word on a body beside it is taken: the control of the control.
+        const other = bodiesOf(bed).find((b) => b.form === 'regular')!;
+        const by = bed.put(other.body, 'regular', { x: staff.pos.x, y: staff.pos.y + staff.hurtRadius });
+        expect(staff.targetable).toBe(true);
+        if (lay) {
+          lay(bed, by);
+          expect(KEYS.some((k) => by.status[k] !== undefined), 'the word is one a body takes').toBe(true);
+          lay(bed, staff);
+        }
+        const kept = KEYS.filter((k) => staff.status[k] !== undefined);
+        const told: string[] = [];
+        let pulse = -1;
+        let slowed = false;
+        let guard = card.acts[0]!.tell + card.acts[0]!.strike + card.recovery;
+        while (!staff.gone && guard-- > 0) {
+          bed.step();
+          // The weapons' two readings of a tick (src/sim/weapons/index.ts, fire): the statuses' clocks, then what is shown.
+          tickStatuses(bed.state, bed.ctx);
+          showStatuses(bed.state, bed.ctx);
+          for (const name of staff.shown ?? []) if (HELD.includes(name) && !told.includes(name)) told.push(name);
+          if (staff.slowMult < 1) slowed = true;
+          if (pulse < 0 && hazardsOf(bed, e).some((h) => h.attack === card.name && h.phase === 'live')) pulse = bed.state.clock.tick - from;
+        }
+        const laid = [...bed.events, ...bed.ctx.takeEvents()].filter((x) => x.type === 'statusLaid' && x.id === staff.id).map((x) => (x.type === 'statusLaid' ? x.status : ''));
+        return { kept, told, laid, slowed, stunned: staff.stunUntil > stun, pulse, gone: staff.gone };
+      };
+      const plain = ride();
+
+      it('with nothing laid the staff pulses and is recalled, told nothing', () => {
+        expect(plain).toEqual({ kept: [], told: [], laid: [], slowed: false, stunned: false, pulse: card.acts[0]!.tell, gone: true });
+      });
+
+      it.each([['a root (the Snares\')', rootBy], ['a weapon\'s Freeze', freezeBy], ['the Phial\'s Freeze', phialBy]] as const)('%s on the planted staff is never taken: nothing kept in its bag, no stun, nothing told or shown, the pulse at its time', (_name, lay) => {
+        expect(ride(lay)).toEqual(plain);
+      });
+    });
+
+    // The lead's ruling of Dec 4, 2026, 4:00 PM MT (BUILD-57, 4 (e)), on the four marks that are no control:
+    // "1. ROT on the planted staff: stands as built. 2. SHOCK: stands as built. 3. CHILL: none laid, as built.
+    // 4. SMITE: NO Smite on the staff. The hit lands plain: no bonus, no flag on the hit, nothing shown (l.89:
+    // An ordinary helper does not inherit its caller's class; the staff is of the Light health class)."
+    // The plan: game-plan/BALANCE-build.md l.90 (Rot: "All non-scripted damage gains the strongest unexpired
+    // bonus"), l.88 (Shock: "First landed direct weapon damage consumes the visible charge"), l.87 (Chill:
+    // "move-speed loss", "Zero direct DPS from Chill/Freeze"), l.89 (Smite: "Flag of this hit, not a debuff
+    // ... Elites, giants, bosses and lords all qualify"); game-plan/ENEMIES-elites.md l.541 (the staff:
+    // "stationary, targetable, non-solid breakable support prop (`Light` health class ...)"). The laying and
+    // the hit are the weapons' (src/sim/weapons/frame.ts: `addRot`, `addShock`, `addChill`, `hit`); here the
+    // staff of the real module under each, in its tell, on the tick it is found planted.
+    describe('Rot and Shock stand on it and pay, no Chill is laid on it, and a Smite hit lands on it plain', () => {
+      const SOURCE = 'test.weapon' as DataId;
+      // A count of the test, not of the game: the staff's health in so many hits, so the hits of a case leave it standing.
+      const SHARE = 8;
+      const fireOf = (bed: Bed): Fire => {
+        const slot = { item: SOURCE, rank: settingNumber('rank_cap'), form: 'base' as const, since: bed.state.clock.tick, own: {} };
+        return { state: bed.state, ctx: bed.ctx, slot, own: slot.own, id: SOURCE, key: '', now: bed.state.clock.tick, d: bed.state.build.derived, prefix: 'w', evolved: false };
+      };
+      /** One direct hit of a weapon's on a body, a share of the staff's health as its row: what landed, over the same hit with no mark on the body and none on the hit. */
+      const strike = (bed: Bed, on: Enemy, staff: Enemy, options?: HitOptions): number => {
+        const r = hit(fireOf(bed), on, staff.maxHp / SHARE, options);
+        expect(r.killed).toBe(false);
+        return r.dealt / (r.basis * (r.crit ? settingNumber('crit_damage_mult') : 1));
+      };
+      /** The weapons' two readings of a tick (src/sim/weapons/index.ts, fire), and what the body then shows. */
+      const shownBy = (bed: Bed, on: Enemy): readonly string[] => {
+        tickStatuses(bed.state, bed.ctx);
+        showStatuses(bed.state, bed.ctx);
+        return on.shown ?? [];
+      };
+      // What the test takes off the ctx is kept, so that two readings of a case see the same events.
+      const taken = new WeakMap<Bed, ReturnType<Bed['ctx']['takeEvents']>>();
+      const eventsOf = (bed: Bed) => {
+        const kept = [...(taken.get(bed) ?? []), ...bed.ctx.takeEvents()];
+        taken.set(bed, kept);
+        return [...bed.events, ...kept];
+      };
+      const laidOn = (bed: Bed, on: Enemy): string[] => eventsOf(bed).filter((x) => x.type === 'statusLaid' && x.id === on.id).map((x) => (x.type === 'statusLaid' ? x.status : ''));
+      const hitsOn = (bed: Bed, on: Enemy) => eventsOf(bed).flatMap((x) => (x.type === 'enemyHit' && x.id === on.id ? [{ smite: x.smite === true, shockSpent: x.shockSpent === true }] : []));
+
+      it('with no mark on it a hit lands its row whole, nothing shown', () => {
+        const { bed, staff } = planted();
+        expect(staff.targetable).toBe(true);
+        expect(strike(bed, staff, staff)).toBeCloseTo(1);
+        expect(shownBy(bed, staff)).toEqual([]);
+        expect(hitsOn(bed, staff)).toEqual([{ smite: false, shockSpent: false }]);
+      });
+
+      it('Rot is laid on it, told and shown, and every hit on it while the mark stands lands with the Rot\'s share more', () => {
+        const { bed, staff } = planted();
+        addRot(fireOf(bed), staff, settingNumber('status_rot_s'));
+        expect(staff.status['rot']).toBeDefined();
+        expect(shownBy(bed, staff)).toEqual(['rot']);
+        const more = 1 + settingNumber('status_rot_damage_taken');
+        expect(strike(bed, staff, staff)).toBeCloseTo(more);
+        expect(strike(bed, staff, staff)).toBeCloseTo(more);
+        expect(shownBy(bed, staff)).toEqual(['rot']);
+        expect(laidOn(bed, staff)).toEqual(['rot']);
+      });
+
+      it('Shock is laid on it, told and shown; the next direct hit on it spends the charge and lands with its share more, the hit after lands plain', () => {
+        const { bed, staff } = planted();
+        addShock(fireOf(bed), staff);
+        expect(staff.status['shock']).toBeDefined();
+        expect(shownBy(bed, staff)).toEqual(['shock']);
+        expect(strike(bed, staff, staff)).toBeCloseTo(1 + settingNumber('status_shock_bonus'));
+        expect(shownBy(bed, staff)).toEqual([]);
+        expect(strike(bed, staff, staff)).toBeCloseTo(1);
+        expect(hitsOn(bed, staff)).toEqual([{ smite: false, shockSpent: true }, { smite: false, shockSpent: false }]);
+        expect(laidOn(bed, staff)).toEqual(['shock']);
+      });
+
+      it('no Chill is laid on it: nothing kept in its bag, no slow, nothing told or shown, and a hit lands plain; the same word on a body beside it is taken', () => {
+        const { bed, staff } = planted();
+        const other = bodiesOf(bed).find((b) => b.form === 'regular')!;
+        const by = bed.put(other.body, 'regular', { x: staff.pos.x, y: staff.pos.y + staff.hurtRadius });
+        addChill(fireOf(bed), by);
+        addChill(fireOf(bed), staff);
+        expect(by.status['chill'], 'the word is one a body takes').toBeDefined();
+        expect(staff.status['chill']).toBeUndefined();
+        tickStatuses(bed.state, bed.ctx);
+        showStatuses(bed.state, bed.ctx);
+        expect(by.shown).toContain('chill');
+        expect(staff.shown ?? []).toEqual([]);
+        expect(staff.slowMult < 1).toBe(false);
+        expect(strike(bed, staff, staff)).toBeCloseTo(1);
+        expect(laidOn(bed, staff)).toEqual([]);
+        expect(laidOn(bed, by)).toEqual(['chill']);
+      });
+
+      it('a hit marked with Smite lands on it plain: no share more, no flag on the hit, nothing shown; the same hit on the Caller that holds it is a Smite', () => {
+        const { bed, e, staff } = planted();
+        expect(strike(bed, e, staff, { smite: true })).toBeCloseTo(1 + settingNumber('status_smite_bonus'));
+        expect(shownBy(bed, e)).toEqual(['smite']);
+        expect(hitsOn(bed, e)).toEqual([{ smite: true, shockSpent: false }]);
+        expect(strike(bed, staff, staff, { smite: true })).toBeCloseTo(1);
+        expect(shownBy(bed, staff)).toEqual([]);
+        expect(hitsOn(bed, staff)).toEqual([{ smite: false, shockSpent: false }]);
+      });
     });
 
     it('unbroken, it is recalled when the chime is over: no part of the Caller\'s stands in the recovery', () => {

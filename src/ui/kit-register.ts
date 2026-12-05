@@ -67,7 +67,9 @@ export interface KitPart {
   ink_colour?: string;
   /**
    * When the picture is held in memory (KIT 7, the kit's painter's mail of Dec 3, 2026, 12:31 PM MT): "menus"
-   * is a picture no screen of a ride draws, let go while a ride runs; "run", any other word and none stay.
+   * is a picture no screen of a ride draws, let go while a ride runs; "over" one that only screens over a land
+   * draw when its ride neither goes nor stands still, let go while it does (`Hold`); "run", any other word and
+   * none stay.
    */
   hold?: string;
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
@@ -130,7 +132,11 @@ export type ByCode = Ramp | Dashed | Glyph;
  * `originals` is the pack's mark: each original's path and its sha256 (read by `npm run marks`, not by the painter).
  * `by_code` are the parts with no picture that the record draws by code, by the layout's name of the part.
  */
-export interface KitRegister { version: number; originals?: Record<string, string>; fonts: { display?: KitFace }; parts: Record<string, KitPart>; by_code?: Record<string, ByCode> }
+export interface KitRegister {
+  version: number; originals?: Record<string, string>; fonts: { display?: KitFace }; parts: Record<string, KitPart>; by_code?: Record<string, ByCode>;
+  /** The screens that ask the time over a ride (`asksOver`), by their ids: the kit's builder's list, written by its tool (pipeline/art/ui_kit.mjs `asksOver`). */
+  over_screens?: readonly string[];
+}
 
 /** The register of a tree with no pack: every part is a stand-in and the words keep the stand-in face. */
 export const NO_KIT: KitRegister = { version: 0, fonts: {}, parts: {} };
@@ -240,7 +246,9 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
     if (fault === null) byCode[name] = row as ByCode;
     else faults.push(`${name} ${fault}`);
   }
-  return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts, ...(Object.keys(byCode).length > 0 ? { by_code: byCode } : {}) }, faults };
+  // The screens that ask the time over a ride: a list of names, or none (a list that is no list of names is no fault of a part and names no screen).
+  const over = Array.isArray(raw.over_screens) && raw.over_screens.every((id) => typeof id === 'string' && id.length > 0) ? (raw.over_screens as string[]) : undefined;
+  return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts, ...(Object.keys(byCode).length > 0 ? { by_code: byCode } : {}), ...(over !== undefined ? { over_screens: [...over] } : {}) }, faults };
 }
 
 // Read at build time: nothing is loaded from this path by the page. The pattern is relative to this file.
@@ -562,20 +570,39 @@ export function addressesOf(register: KitRegister): string[] {
   return [...new Set(Object.values(register.parts).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])))].sort();
 }
 
-/** The two times of the pictures' holding: a ride, and everything outside one. */
-export type Hold = 'run' | 'menus';
-/** The word of a row whose picture is let go while a ride runs. */
-const MENUS_ONLY: Hold = 'menus';
+/**
+ * The three times of the pictures' holding (the word `hold` of a register's row; the packs' builder's word of
+ * Dec 4, 2026, 1:16 PM MT, with the kit's builder's): `run`, a ride that goes or stands still; `over`, a screen
+ * over a land whose ride neither goes nor stands still (a ride that is over, a screen behind its pause);
+ * `menus`, everything outside a ride.
+ */
+export type Hold = 'run' | 'over' | 'menus';
+/**
+ * The words of the rows whose pictures are let go at a time, the stronger word first: a ride lets go the
+ * pictures of `menus` and of `over`, the time over a ride those of `menus`, the menus none. A row with no word
+ * or with another word is a ride's (`run`).
+ */
+const LET_GO: Record<Hold, readonly string[]> = { run: ['menus', 'over'], over: ['menus'], menus: [] };
 
 /**
- * The addresses held at a time, sorted: outside a ride every picture of the register; in a ride every picture
- * but those that only rows of hold "menus" read (a picture a row of another hold reads too stays: a copy of it).
+ * The addresses held at a time, sorted: every picture of the register but those that only rows of a word the
+ * time lets go read (`LET_GO`). By address: a picture a row that stays reads too stays (a copy of it, a well's
+ * shape).
  */
 export function heldIn(register: KitRegister, word: Hold): string[] {
   const all = addressesOf(register);
-  if (word === MENUS_ONLY) return all;
-  const stays = new Set(Object.values(register.parts).filter((row) => row.hold !== MENUS_ONLY).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])));
+  const goes = LET_GO[word];
+  if (goes.length === 0) return all;
+  const stays = new Set(Object.values(register.parts).filter((row) => row.hold === undefined || !goes.includes(row.hold)).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])));
   return all.filter((address) => stays.has(address));
+}
+
+/**
+ * Whether a screen asks the time over a ride: before its first frame the pictures of the word `over` are loaded
+ * and awaited (`Kit.hold`). The list is the register's own (`over_screens`); no screen is named here.
+ */
+export function asksOver(register: KitRegister, screen: string): boolean {
+  return register.over_screens?.includes(screen) ?? false;
 }
 
 /** A crop of a floor's picture and where it lies: `source` in the picture's pixels, `rect` on the canvas; `flipX`/`flipY` where the tile is the mirror picture. */

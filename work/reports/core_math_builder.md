@@ -1,5 +1,100 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 27, on the next round's cut trial/t42: every line of the 42 arms is asked for on a ride; the weapons' owed list is 0 of 165 (Dec 4, 2026; written 5:42 PM MT)
+
+SOUND 26 (8475ff6c) was taken by the lead's mail of 4:15 PM MT and is in the cut origin/trial/t42 4948a563. Its
+one order: the 13 silent lines to the weapons' builder, the weapons' helper and the mapper (mailed 4:16 PM), "and
+where a ride cannot reach it your test gets a ride that does". Both answered (4:19 PM and 4:29 PM MT), STATED
+from the code by them: no sender is missing; each line needs a hit taken, a wound, or a body in the weapon's
+lane, and the bed's EveryTickRider turns from every body (tests/sim/integration/bed.ts l.753).
+
+Commits over SOUND 26: 87438fd6 (the test with the second rider, red: the list behind), 7f82a767 (the rides
+and the list lowered by the tool), 9f08eafb (merge of origin/trial/t42 4948a563, by the lead's mail of 4:56 PM
+MT). Over 4948a563 the tree differs in three files, all mine, and this report: tests/sound/arms.ts,
+tests/sound/arms.test.ts, tests/sound/owed-arms.json. No file of src/ moves. src/data/MANIFEST.json does not move.
+
+- tests/sound/arms.ts: `AtRider`, a rider who rides at the nearest body at full tilt; under an overlay and on
+  an empty field he is the bed's rider. `armRide(arm, seconds, way)`.
+- tests/sound/arms.test.ts: RIDES, in order, the next only for an arm the rides before left a line silent:
+  the bed's rider for 60 s; the rider at the bodies for 60 s; the rider at the bodies for the level's length or
+  till he falls. MEASURED on the union: 7 arms are ridden again at the bodies, 1 of them (unbroken_charge) for
+  the level's length too; 7 of those rides end before their time (he falls).
+- MEASURED red first on 87438fd6 (npx vitest run tests/sound/arms.test.ts: 1 failed, 6 passed): 12 of the 13
+  listed lines "asked for now". The thirteenth, W026 unbroken_charge|block: MEASURED by a throwaway probe (not
+  in the repo), the rider at the bodies takes his first hit at tick 3,965, after the 60 s, the first block at
+  tick 4,143, and falls at tick 5,941; so the third ride.
+- tests/sound/owed-arms.json, by SOUND_ARMS_WRITE=1: from 13 lines to 0. MEASURED: 0 lines of 165 in 42 arms.
+- Tried and dropped, not in the tree: a rider who holds one steer, and one who rides at the farthest body;
+  neither reached the Charge's block in 60 s.
+- PICKS: none new; 34 stand.
+
+MEASURED:
+- Whole run ALONE on 9f08eafb (the union with the cut's bare head 4948a563), nothing beside it, niced,
+  5:01:28 PM to 5:41:37 PM MT: npm test exit 1: 1,090 files, 1,085 passed, 5 failed; 17,194 tests passed, 16
+  failed, 6 expected fail, 78 skipped, 15 todo (2,379.74 s). npm run build exit 0 (3,655 files, 115,477,603
+  bytes in dist). npx tsc --noEmit exit 0. Log /tmp/s27-t42head.log.
+- The five red files, none mine, none reads src/sound or tests/sound (MEASURED: rg finds no such import in the
+  five), all of pictures and packs that are not yet the round's on the bare head (the lead's mail of 4:56 PM):
+  tests/world/sheets/held.test.ts (1) and tests/world/sheets/passed.test.ts (1): "the source
+  assets-src/fx-frost/part.json has changed since the pack; run npm run art", 69 lines each;
+  tests/world/kit/ui_kit.test.ts (1): 11 files of public/assets/ui/kit "not what the sources give now";
+  tests/world/kit/ui_kit.side.test.ts (1): 9 pictures over the side, "bar.boss.track.png: 2074 x 94";
+  tests/ui/paint-hold-ride.test.ts (12): screens ask "assets/ui/kit/floor.iron.webp (floor.iron)".
+  UNKNOWN whether the last three are red on 4948a563 without my three files: I did not run the bare head.
+- Before it, on the same tree: tsc 0; the quick list 16 files, 134 passed, 0 failed.
+- THROWN AWAY: a whole run on 7f82a767 (the union with trial/t41), begun 4:31:42 PM, killed by me at 4:58:46 PM
+  MT when the cut was mailed (a hand-in builds on trial/t42); nothing is claimed from it.
+- NOT MEASURED: no sound was played (ElevenLabs 0); the game was not played.
+
+## SOUND 26, on the round's head trial/t41: an evolved weapon is heard by its evolved id; the weapons' owed list (M10) (Dec 4, 2026; written 4:14 PM MT)
+
+Taken by the lead's mail of 3:20 PM MT ("take your next work yourself"); my line back at 3:21 PM: M10 for the weapons.
+Commits over SOUND 25 (301144ea, in trial/t41): 319e0b1e (merge of main a5415529, pushed 3:02 PM, not handed),
+2cd2e804 (merge of origin/trial/t41 19c2c122, by that mail's order), ca8c3288 (the test, red), 009c85cf (the mend
+and the made list). Over 19c2c122 the tree differs in four files, all mine: src/sound/signals.ts,
+tests/sound/arms.ts, tests/sound/arms.test.ts, tests/sound/owed-arms.json. src/data/MANIFEST.json does not move
+over 19c2c122 (MEASURED: git diff --name-only 19c2c122 HEAD names those four files alone).
+
+- THE FAULT, on my ground, one a player would hear: every evolved weapon sounded its base's cues and none of its
+  own. The rules keep an evolved weapon under its base's id (src/sim/weapons/recipes.ts, applyRecipe: "The slot
+  keeps the base weapon's id ... with form 'evolved'") and say that id in every weaponFired, enemyHit,
+  enemyKilled and riderHealed. The pairing names the evolved weapon by its evolved id (game-plan/SOUND.md l.1773
+  to l.1777). src/sound/signals.ts used the event's id as the key's word. MEASURED red on ca8c3288
+  (npx vitest run tests/sound/arms.test.ts: 2 failed, 5 passed): all 18 evolved weapons, e.g. "evolved_storm_eagles:
+  232 beats of the weapon, 0 heard by its evolved id".
+- THE MEND, 009c85cf, src/sound/signals.ts: SoundMemory gains `evolved` (base id to evolved id), written at the
+  rules' `evolved`; `named(memory, weapon)` gives the word in weaponFired, weaponFired.last, enemyHit.weapon,
+  enemyKilled.weapon and riderHealed. At a fusion an evolved parent is laid down by its evolved id and forgotten.
+- THE LIST, tests/sound/arms.test.ts and tests/sound/arms.ts: each of the 42 arms the pairing names (18 weapons,
+  18 evolved, 6 fusions) is carried at the rank cap on a ride of the first level (the bed's first seed, the
+  rider who steers every tick, 6 checkpoints of `run_checkpoint_s` = 60 s; the 6 is the test's own patience),
+  and its lines no ride asks for are held in tests/sound/owed-arms.json, made by
+  SOUND_ARMS_WRITE=1 npx vitest run tests/sound/arms.test.ts, which only lowers it. A red control strikes
+  weaponFired out. MEASURED: 13 lines in 7 cues of 7 of 42 arms are silent, of 165 lines:
+  censer E025 (kill), W048 (burn); frost_horn E023 (kill); iron_bulwark W026 (block), W027 (ready);
+  knight_lance E025 (kill), W062 (hit); evolved_thurible_of_judgement E025, W048, W049 (riderHealed);
+  evolved_aegis_of_the_last_keep W026, W027; unbroken_charge W026 (block).
+  UNKNOWN for each of the 13: whether its sender is missing or a 60 s ride of this rider does not reach its
+  moment (a block needs a hit taken, a heal needs a wound). The rules are the weapons' owner's; nothing asked.
+- PICK, one new (34 stand): src/sound/signals.ts, `named`: the sound knows an evolved weapon by the rules'
+  `evolved` event alone (game-plan/GAME-PLAN-exact-rules.md l.53, D4). STATED: recipes.ts l.94 is the one place
+  in src/sim that turns a slot evolved, and it says the event on that tick. A slot evolved with no event would
+  be heard by its base's id; the test "knows an evolved weapon by the event of its evolution" holds that edge.
+- NOT MINE, said: bots/levels-ride.ts counts the cues fired in rides (bots/out/levels.md); made anew it will
+  count evolved weapons' cues where a ride evolves one. I did not make it.
+
+MEASURED:
+- Whole run ALONE on 009c85cf (the union with trial/t41's head 19c2c122, which holds main a5415529), nothing
+  beside it, niced, 3:37:40 PM to 4:13:56 PM MT: npm test exit 0: 1,048 files passed, 0 failed; 16,575 tests
+  passed, 0 failed, 6 expected fail, 78 skipped, 15 todo (2,143.50 s). npm run build exit 0 (3,655 files,
+  115,455,872 bytes in dist). npx tsc --noEmit exit 0. Log /tmp/s26-t41head.log. No red file.
+- Before it, on the same tree: tsc 0; the quick list (tests/sound, tests/engine-math.test.ts,
+  tests/no-clock.test.ts) 16 files, 134 passed, 0 failed.
+- On 319e0b1e (2:40 to 3:02 PM MT): tsc 0; the owed tool and the pairing tool moved nothing; the quick list 15
+  files, 127 passed. A run of the list with tests/bots/bar-view.test.ts beside it was killed after about 20
+  minutes; nothing is claimed from it.
+- NOT MEASURED: no sound was played (ElevenLabs 0); the game was not played; the riders' table was not remade.
+
 ## SOUND 25, over SOUND 24 for the round after the larger trial: the ends held to the data's view; four rows of the map read (Dec 4, 2026; written 1:26 PM MT)
 
 One commit of code over SOUND 24 (173ff789, taken by the lead's mail of 12:48 PM MT): b153a22f, a test alone.

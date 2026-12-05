@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { ROOT, OVERRIDES, loadData, recordText, tmpDir } from './helpers.mjs';
 import { buildData } from '../lib/build.mjs';
 import { LAWFUL_HEADER, LAWFUL_RULES, LawfulError, checkLawful, readLawful } from '../lib/lawful.mjs';
+import { LAWFUL_CARDS_HEADER, checkLawfulCards, lawfulCardValues, readLawfulCards } from '../lib/lawfulcards.mjs';
 
 const tableName = 'pipeline/LAWFUL.tsv';
 const tableText = fs.readFileSync(path.join(ROOT, tableName), 'utf8');
@@ -41,7 +42,11 @@ test('lawful: the build and the data\'s check refuse a value a line forbids, lai
   let checked = new Set();
   for (const r of rows) {
     const s = settings[r.setting], p = prov[r.setting];
-    assert.ok(!real.includes(r.setting), `${r.setting} has a line of the real overrides`);
+    // a setting has one line: where a line of the real file names it, the tried line stands in that line's place,
+    // written against the plan's value of that line's record
+    const others = REAL.split('\n').filter((l) => l.split('\t')[0] !== r.setting).join('\n');
+    assert.equal(others !== REAL, real.includes(r.setting), r.setting);
+    const planRaw = p.overridden ? p.overridden.plan_value : s.raw;
     const list = s.kind === 'list';
     // a number is laid whole; of a list the first place is laid through the build, each other place through the check alone
     const laid = (v, place) => (list ? s.value.map((x, i) => (i === place ? v : x)) : v);
@@ -49,7 +54,7 @@ test('lawful: the build and the data\'s check refuse a value a line forbids, lai
     refused(r).forEach((v, i) => {
       const file = path.join(dir, `${r.setting}-${i}.tsv`);
       const text = list ? laid(v, 0).join(', ') : String(v);
-      fs.writeFileSync(file, REAL + [r.setting, p.file, String(p.line), s.raw, text, 'a test of the lawful values', r.date, 'the test'].join('\t') + '\n');
+      fs.writeFileSync(file, others + [r.setting, p.file, String(p.line), planRaw, text, 'a test of the lawful values', r.date, 'the test'].join('\t') + '\n');
       refuses(() => buildData(ROOT, { overridesFile: file }), named(v, 0));
       for (let place = 1; list && place < s.value.length; place++) {
         const copy = structuredClone(settings);
@@ -100,12 +105,28 @@ test('lawful: every setting the plan\'s class table names for a body\'s health r
   for (const n of new Set(factors)) assert.ok(lineOf(n).length > 0, `${n} (${file}, the three factors): ${tableName} holds no line for it`);
 });
 
+// The lead's ruling of Dec 4, 2026, 2:02 PM MT: a share of a body's health that is no body's health is held too
+// (a standard's bar, a blast of its own, a spill at every part lost). The names are the plan's own: the
+// settings named a share whose own line of the plan says of whose health it is a share.
+test('lawful: every setting named a share that the plan\'s own line gives as a share of a body\'s health has a line', () => {
+  const OF_A_BODYS_HEALTH = /\bof (?:its|the [^|.;]*?'s) health\b/i;
+  const found = [];
+  for (const [n, s] of Object.entries(settings)) {
+    const p = prov[n];
+    if (!/share/.test(n) || !p?.file || !(s.kind === 'number' || (s.kind === 'list' && s.of === 'number'))) continue;
+    const text = recordText(p.file).split('\n')[p.line - 1] ?? '';
+    if (OF_A_BODYS_HEALTH.test(text)) found.push([n, p]);
+  }
+  assert.ok(found.length > 0, 'no line of the plan gives a share of a body\'s health');
+  for (const [n, p] of found) assert.ok(rows.some((r) => r.setting === n), `${n} (${p.file}:${p.line}, a share of a body's health): ${tableName} holds no line for it`);
+});
+
 test('lawful: a value is held or refused by each word of a rule; a list is held number by number; the faults of a line are named', () => {
   const head = LAWFUL_HEADER.join('\t') + '\n';
   const line = (o = {}) => [o.setting ?? 'a_setting', o.rule ?? 'above 0', o.why ?? 'why', o.by ?? 'who', o.date ?? 'a date'].join('\t') + '\n';
   const data = (value, kind = 'number') => [{ a_setting: { kind, parsed: true, raw: String(value), value, ...(kind === 'list' ? { of: 'number' } : {}) } }, { a_setting: { file: 'a file', line: 1 } }];
   const held = (rule, value, kind) => checkLawful(...data(value, kind), readLawful(head + line({ rule })));
-  for (const [rule, yes, no] of [['above 2', 2.5, 2], ['at least 2', 2, 1.5], ['under 2', 1.5, 2], ['at most 2', 2, 2.5], ['above -1', -0.5, -1]]) {
+  for (const [rule, yes, no] of [['above 2', 2.5, 2], ['at least 2', 2, 1.5], ['under 2', 1.5, 2], ['at most 2', 2, 2.5], ['above -1', -0.5, -1], ['a whole number at least 2', 2, 2.5], ['a whole number at least 2', 3, 1]]) {
     assert.equal(held(rule, yes), 1, rule);
     refuses(() => held(rule, no), /is not lawful \(a file:1\): it must be /);
     assert.equal(held(rule, [yes, yes], 'list'), 1, rule);
@@ -126,4 +147,63 @@ test('lawful: a value is held or refused by each word of a rule; a list is held 
   refuses(() => checkLawful(...data(1), readLawful(head + line({ setting: 'another' }))), /is gone from the data/);
   refuses(() => checkLawful(...data('a word', 'word'), readLawful(head + line())), /holds no number/);
   refuses(() => checkLawful(...data([], 'list'), readLawful(head + line())), /holds no number/);
+});
+
+// The roles' builder's list of the counts its roles use as loop bounds (its mail of Dec 4, 2026, 4:01 PM MT; the
+// mapper's O1269): a count is a whole number. The rule's word is the table's own; no setting is typed here.
+test('lawful: a line that asks a whole number refuses a half, through the check for every such line and through the build for the first', () => {
+  const whole = rows.filter((r) => /whole/.test(r.word));
+  assert.ok(whole.length > 0, 'a line of a whole number');
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const r of whole) {
+    const s = settings[r.setting];
+    assert.ok(s.kind === 'number' && Number.isInteger(s.value), r.setting);
+    const copy = structuredClone(settings);
+    copy[r.setting].value = s.value + 1 / 2;
+    refuses(() => checkLawful(copy, prov, [r], tableName), new RegExp(`${esc(r.setting)} = ${esc(String(s.value + 1 / 2))} is not lawful .*it must be ${esc(r.rule)}`));
+  }
+  const r = whole.find((x) => !REAL.split('\n').some((l) => l.split('\t')[0] === x.setting)), s = settings[r.setting], p = prov[r.setting];
+  const dir = tmpDir('lawful-whole'), file = path.join(dir, 'half.tsv');
+  fs.writeFileSync(file, REAL + [r.setting, p.file, String(p.line), s.raw, String(s.value + 1 / 2), 'a test of the lawful values', r.date, 'the test'].join('\t') + '\n');
+  refuses(() => buildData(ROOT, { overridesFile: file }), new RegExp(`${esc(r.setting)} = ${esc(String(s.value + 1 / 2))} is not lawful`));
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+// pipeline/LAWFUL.cards.tsv: the same rules for a number of a kit card (a card, its field and the number's name),
+// which is no setting and which no line of the overrides reaches: the plan's own value is held, so a change of
+// the plan that breaks a rule stops the build by name. The cards, fields and names are the table's lines.
+test('lawful: every line of the kit cards\' table names a number a kit card holds, the data as made holds the rule, and a value a line forbids is refused by name', () => {
+  const cardsName = 'pipeline/LAWFUL.cards.tsv';
+  const cardRows = readLawfulCards(fs.readFileSync(path.join(ROOT, cardsName), 'utf8'), cardsName);
+  const kit = loadData('kit-cards.json'), numbers = loadData('views.json').kitNumbers;
+  assert.ok(cardRows.length > 0);
+  assert.equal(checkLawfulCards(kit, numbers, cardRows, cardsName), cardRows.length);
+  for (const r of cardRows) {
+    const at = `${r.card} ${r.field} ${r.name}`;
+    const got = lawfulCardValues(kit, numbers, r);
+    assert.ok(got.length > 0, at);
+    for (const g of got) assert.ok(Number.isFinite(g.value) && LAWFUL_RULES[r.word](g.value, r.bound), `${at} = ${g.value} must be ${r.rule}`);
+    assert.ok(r.why.length > 0 && r.ruled_by.length > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.date), at);
+    assert.ok(refused(r).length > 0 && kept(r).length > 0, at);
+    // each value the rule refuses, laid in the place the number stands in, is refused by the line's own name
+    for (const v of refused(r)) {
+      const k = structuredClone(kit), n = structuredClone(numbers);
+      if (n.cards[r.card]?.numbers[`${r.field}.${r.name}`] !== undefined) n.cards[r.card].numbers[`${r.field}.${r.name}`] = v;
+      else k.cards[r.card].fields[r.field].named[r.name] = v;
+      refuses(() => checkLawfulCards(k, n, [r], cardsName), new RegExp(`LAWFUL\\.cards\\.tsv:${r.tsvLine}: the kit card ${r.card}, ${r.field}, ${r.name} = ${String(v).replace('.', '\\.')} is not lawful .*it must be ${r.rule}`));
+    }
+    // a number that is gone stops the build by name
+    const k = structuredClone(kit), n = structuredClone(numbers);
+    if (n.cards[r.card]) delete n.cards[r.card].numbers[`${r.field}.${r.name}`];
+    delete k.cards[r.card].fields[r.field].named[r.name];
+    refuses(() => checkLawfulCards(k, n, [r], cardsName), /holds no number of that name/);
+  }
+  // the faults of the table
+  const head = LAWFUL_CARDS_HEADER.join('\t') + '\n', one = cardRows[0];
+  const line = (o = {}) => [o.card ?? one.card, o.field ?? one.field, o.name ?? one.name, o.rule ?? one.rule, 'why', 'who', 'a date'].join('\t') + '\n';
+  refuses(() => readLawfulCards(head.replace('rule', 'rules') + line()), /the header must be exactly/);
+  refuses(() => readLawfulCards(head + line({ rule: 'over 0' })), /is none of/);
+  refuses(() => readLawfulCards(head + line() + line()), /has two lines with the rule/);
+  refuses(() => checkLawfulCards(kit, numbers, readLawfulCards(head + line({ card: one.card + one.card }))), /the plan holds no kit card/);
+  refuses(() => checkLawfulCards(kit, numbers, readLawfulCards(head + line({ field: one.field + one.field }))), /has no field/);
 });
