@@ -176,6 +176,24 @@ export const BOUND_KINDS = { piece: [], plate: ['caps'], frame: ['slice', 'slice
 /** The screen of an awaited name: the folder of the record's layout that names it. */
 export const awaitedScreen = (layout) => layout.split('/').at(-2);
 export const LAYOUTS = 'src/ui/layouts';
+
+/**
+ * A STATE OF A ROW OF STATES THAT LEAVES THE PACK: its picture is not shipped and the row holds no state of that
+ * name. The lead's mail of Dec 4, 2026, 9:30 PM MT, (3): "node.open is asked by no carried layout: name the
+ * screen that will ask it, or it leaves the pack" (the ruling of Dec 3, 12:03 PM MT, that kept it with the
+ * menus, gives way to it). No screen will: the Land view alone draws a seal, and in three states,
+ * game-plan/LEAD-RULINGS.md l.661 (LR502): "The open seal, `node.current`"; src/ui/binders/land_view.ts l.99:
+ * "cleared before the frontier, current on it, locked past it".
+ * PICK (`shows`): the record gives the row `node` the default state `open`, the picture it shows with no state.
+ * With `open` gone the row shows `current`, which LR502 names as the open seal's picture; no carried layout
+ * asks the row with no state, so nothing drawn changes. The record's row and the original stay where they lie
+ * (kit.json, original/): what leaves is the shipped file. A carried layout that asks the state after all, or
+ * the row with no state where the state was its default, is a fault of the build by name, not a seal drawn wrong.
+ */
+export const LEAVES = [
+  { part: 'node', state: 'open', shows: 'current', by: 'the lead\'s mail of Dec 4, 2026, 9:30 PM MT, (3); game-plan/LEAD-RULINGS.md l.661 (LR502)' },
+];
+
 /**
  * THE HOLD OF A PICTURE (the lead's ruling of Dec 3, 2026, 12:03 PM MT; the shape agreed by mail with the
  * ledger's keeper, the sheets' painter and the screens' painter, 12:08 PM MT). Every picture of the kit has one
@@ -313,19 +331,24 @@ export const WELL_FILE = (name) => `kit/${name}.well.png`;
 export const BANDS = 'bands/bands.json';
 
 /**
- * THE MOST A SIDE OF ONE PICTURE OF THE KIT MAY BE, in px of the file.
- * PICK (the lead's mail of Dec 4, 2026, 2:58 PM MT: nine kit pictures were wider than 2048 px, "how they come
- * to 2048 or under"; its ruling of 3:05 PM MT, (c): "THE SIDE'S NAME: your marked PICK constant in ui_kit.mjs,
- * citing my mail of 2:58 PM, now. The data gets one named value for it ... when it stands on main your constant
- * and the packer's read it, one line each, in the round behind"). The number is the lead's, 2048: the least a
- * WebGL 2 device must take as one picture (STATED: OpenGL ES 3.0, glGet, GL_MAX_TEXTURE_SIZE "must be at least
- * 2048"). The plan's own ceiling stands over it and is not this (src/data/settings.json l.6104,
- * `sprite_sheet_side_max_px`; game-plan/STORES.md l.175, "Sprite sheets are 4096 px a side at most").
- * A picture of the record that is wider is baked narrower by assets-src/ui-kit/narrow/make.py, which reads this
- * line by its name (NARROW is its index); the build ships that file in the original's place, the row says
- * `narrowed`, and a picture over the side that is not narrowed is a fault of the build by name (overSide).
+ * THE MOST A SIDE OF ONE PICTURE OF THE KIT MAY BE, in px of the file: the data's setting, read by its name
+ * (kit/addenda/028-the-largest-side-of-a-shipped-picture.md, "## The setting" and rule 7: "once it stands they
+ * read it by name"; it stands in src/data/settings.json since main e72159e3). Until then this line held the
+ * number as a marked PICK (the lead's mails of Dec 4, 2026, 2:58 PM and 3:05 PM MT, (c)); no number is typed
+ * here now. The plan's own ceiling stands over it and is not this (`sprite_sheet_side_max_px`;
+ * game-plan/STORES.md l.175, "Sprite sheets are 4096 px a side at most").
+ * A picture of the record that is wider is baked narrower by assets-src/ui-kit/narrow/make.py, which reads the
+ * same setting by the same name (NARROW is its index); the build ships that file in the original's place, the
+ * row says `narrowed`, and a picture over the side that is not narrowed is a fault of the build by name (overSide).
  */
-export const SIDE_MOST = 2048;
+export const SIDE_NAME = 'shipped_picture_side_max_px';
+export const SIDE_MOST = sideOf(ROOT, SIDE_NAME);
+/** A setting of the data that is a whole number of px, by its name; a name the data does not hold so is a fault said. */
+function sideOf(root, name) {
+  const row = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'))[name];
+  if (!row || row.kind !== 'number' || row.unitInValue !== 'px' || !Number.isInteger(row.value) || row.value <= 0) throw new Error(`src/data/settings.json holds no ${name} that is a whole number of px`);
+  return row.value;
+}
 export const NARROW = 'narrow/narrow.json';
 /** What a narrowed row says of itself, after its numbers (the lead's ruling of Dec 4, 2026, 3:05 PM MT, (a)). */
 const NARROWED_SAYS = 'the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original';
@@ -509,6 +532,8 @@ export function asksOf(root = ROOT) {
   const add = (name, what, state, screen) => {
     const a = asks.get(name) ?? { name, what, states: [], screens: [] };
     if (state !== undefined && !a.states.includes(state)) a.states.push(state);
+    // Asked as a part with no state: a row of states then shows its default state (`bare`, read by LEAVES).
+    if (what === 'part' && state === undefined) a.bare = true;
     if (!a.screens.includes(screen)) a.screens.push(screen);
     asks.set(name, a);
   };
@@ -557,6 +582,7 @@ export function asksOf(root = ROOT) {
         standIn(e, screen);
         if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
         else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
+        else if (typeof e.part === 'string' && held.has(e.part)) asks.get(e.part).bare = true;
         if (typeof e.icon === 'string') icon(e, screen);
         for (const c of e.children ?? []) walk(c);
       };
@@ -865,7 +891,8 @@ export function build(root = ROOT, given = {}) {
   const faults = [];
   const kit = readJson(join(root, SRC, 'kit.json'));
   const codeStates = Object.keys(readJson(join(root, STYLES)).states ?? {}).filter((k) => !k.startsWith('_'));
-  const asks = asksOf(root);
+  // `given.asks` is a test's: the build as if the layouts asked otherwise.
+  const asks = given.asks ?? asksOf(root);
   // An awaited name no carried layout names yet is what the record's layout names it as (kit.json, `awaited`).
   for (const name of Object.keys(AWAITED)) { const a = asks.get(name); if (a.screens.length === 0 && kit.awaited?.[name]?.as) a.what = kit.awaited[name].as; }
   const files = new Map();
@@ -1057,12 +1084,22 @@ export function build(root = ROOT, given = {}) {
     if (!row) { lack(a, 'the slicing record holds no row of this name'); continue; }
     if (row.states) {
       // A row of states has no picture of its own: it shows its default state's, and names the others.
+      // A state that leaves the pack (LEAVES) is not laid; where it was the default the row shows the state named for it.
+      const left = {};
+      let shows = row.default_state;
+      for (const l of LEAVES.filter((one) => one.part === a.name)) {
+        const asked = a.states.includes(l.state) ? `its state ${l.state}` : a.bare && row.default_state === l.state ? `it with no state, which shows ${l.state}` : null;
+        if (asked !== null) { faults.push(`${a.name}: a carried layout asks ${asked} (${a.screens.join(', ')}), and LEAVES names that state as leaving the pack: the row goes out of LEAVES, or the layout names another state`); continue; }
+        if (!row.states[l.state] || !row.states[l.shows]) { faults.push(`LEAVES names ${a.name} with ${l.state} and ${l.shows}: not both are states of the record's row`); continue; }
+        left[l.state] = row.states[l.state];
+        if (shows === l.state) shows = l.shows;
+      }
       const states = {};
-      for (const [state, to] of Object.entries(row.states)) if (lay(to)) states[state] = to;
-      const first = parts[row.states[row.default_state]];
+      for (const [state, to] of Object.entries(row.states)) if (!Object.hasOwn(left, state) && lay(to)) states[state] = to;
+      const first = parts[row.states[shows]];
       const missing = a.states.filter((s) => !states[s] && !codeStates.includes(s));
-      if (!first || missing.length) { lack({ ...a, states: missing.length ? missing : a.states }, !first ? `its default state "${row.default_state}" has no picture` : 'the record holds no picture of these states'); if (!first) continue; }
-      parts[a.name] = { ...first, states: sorted(states), default_state: row.default_state };
+      if (!first || missing.length) { lack({ ...a, states: missing.length ? missing : a.states }, !first ? `its default state "${shows}" has no picture` : 'the record holds no picture of these states'); if (!first) continue; }
+      parts[a.name] = { ...first, states: sorted(states), default_state: shows, ...(Object.keys(left).length ? { left_out: sorted(left) } : {}) };
       continue;
     }
     if (!lay(a.name)) { lack(a, row.placeholder ? 'the record holds only a placeholder the compose tool drew by code, no piece of the kit' : row.copy_of ? `the piece it is a copy of, ${row.copy_of}, has no picture` : 'the record names no file of the kit for it'); continue; }

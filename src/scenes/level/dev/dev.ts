@@ -4,7 +4,7 @@
 // It reads no clock: the still script times the draws from outside the page.
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { settingNumber } from '../../../data/index';
+import { settingNumber, settingNumbers } from '../../../data/index';
 import { addHazard, solidCapsule, solidCircle } from '../../../sim/contract/index';
 import type { AnyShape, Hazard, Shape, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
@@ -15,8 +15,11 @@ import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import { GROUND_LAYER, setGroundCapped } from '../view';
 import type { LevelView } from '../view';
-import { install as installWorld, lookFor } from '../../../world/index';
-import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
+import { install as installWorld, lookFor, register, unregister } from '../../../world/index';
+import type { WorldPainter } from '../../../contracts/world';
+import { MAP_WALL } from '../kinds';
+import { WALL_FOOT_FORM } from '../wall-foot';
+import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
@@ -434,6 +437,138 @@ function loadGround(row: string, count: number): Record<string, number | string>
   return { look: GROUND_SHAPE_LOOKS[0]!, count, x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px, r: r * PLACE.round * px, colour: COLOUR.weapon[slot]!, asked: ALPHA.tellFill, most: groundAlphaMax(), pxPerL: px };
 }
 
+/** The rows of the list of R124 as the scene has them: kept so that the red control can empty the list and fill it again. */
+const UNDER_ROWS = [...SHAPES_UNDER_THE_KNIGHT];
+
+/**
+ * For the stills of the knight over his own steel pulse and frost breath (kit/REQUESTS.md R124;
+ * under-knight-still.mjs): the demo state with no hazard and, as the only shapes of the knight's weapons, the
+ * pulse's circle and the breath's sector at the knight as the rules lay them (src/sim/weapons/mutation.ts:
+ * one tick each, the pulse's radius the second number of `mutation_steel_ironclad`, the breath's length and
+ * angle the second and third of `mutation_frost_winter_crown`), then `age` ticks with the shapes gone from
+ * the rules' list, so that the scene lists them kept. `shapes` false lays neither: the picture to hold the
+ * others against. `under` false is the RED CONTROL: the list of R124 emptied on this page alone, which is
+ * the list's own way back (kinds.ts, "To undo: an empty list"), so both shapes are listed over the knight as
+ * before R124. Gives the knight's place and the two reaches in px of the canvas, and whether a painter of
+ * src/world/ answers for each look now.
+ */
+function loadUnderKnight(row: string, age: number, shapes: boolean, under: boolean): Record<string, number | boolean> {
+  const list = SHAPES_UNDER_THE_KNIGHT as (typeof UNDER_ROWS)[number][];
+  list.length = 0;
+  if (under) list.push(...UNDER_ROWS);
+  load('demo', row, 0);
+  const state = need();
+  const tick = state.clock.tick;
+  const { x, y } = state.rider.pos;
+  const [, radius] = settingNumbers('mutation_steel_ironclad');
+  const [, length, angle] = settingNumbers('mutation_frost_winter_crown');
+  state.hazards = [];
+  state.shapes = [];
+  if (shapes) {
+    state.shapes.push({ id: 1, slot: 0, weapon: UNDER_ROWS[0]![0], form: 'base', from: tick, until: tick, phase: 'live', shape: { kind: 'circle', x, y, r: radius! } });
+    state.shapes.push({ id: 2, slot: 0, weapon: UNDER_ROWS[1]![0], form: 'base', from: tick, until: tick, phase: 'live', shape: { kind: 'sector', x, y, rInner: 0, rOuter: length!, dir: state.rider.facing === 1 ? 0 : Math.PI, halfAngle: (angle! * Math.PI) / 360 } });
+  }
+  scene.tick(state, []);
+  state.shapes = [];
+  for (let i = 0; i < age; i++) {
+    state.clock.tick++;
+    scene.tick(state, []);
+  }
+  const v = state.view;
+  const px = Math.max(width / v.w, height / v.h);
+  return {
+    x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px, pxPerL: px, pulsePx: radius! * px, breathPx: length! * px, riderPx: riderRadius() * px,
+    pulsePainted: lookFor('shape', UNDER_ROWS[0]![0], 'base') !== null, breathPainted: lookFor('shape', UNDER_ROWS[1]![0], 'base') !== null,
+  };
+}
+
+/** The painters the game names for a map's wall and for its foot, kept at the first still of R116 so that a mode of the page can be taken back. */
+let builtWall: WorldPainter | null = null;
+let builtFoot: WorldPainter | null = null;
+const laysNothing: WorldPainter = () => { /* the foot not painted */ };
+
+/**
+ * For the stills of a map wall's foot under the danger marks (kit/REQUESTS.md R116; wall-foot-still.mjs): the
+ * demo state with a legal ground as large as the plan's Walled Courtyard laid on it by hand, its upper wall a
+ * quarter of the view's height over the middle; nothing of the demo left off that ground; and, where `marks`,
+ * two danger marks at the upper wall's foot: a ring that strikes (left) and a lane in its tell along the
+ * wall's face (right). It is no ride of the rules; where the marks stand is the page's own, in shares of the
+ * view and the knight's radii, no number of the game.
+ * `mode`, on this page alone, by the register of src/world/ and never by the scene:
+ *   `now`   the game as built: the foot's painter asked right after the ground, under the marks;
+ *   `bare`  the foot's item painted by nothing: the picture before R116, the wall without its foot;
+ *   `over`  the RED CONTROL: the foot laid with the wall above, after the marks, as a wall's whole picture lay.
+ * Gives the face's line, the two marks' boxes and the scale in px of the canvas, and whether the game names a
+ * painter for the foot that is not the wall's.
+ */
+function loadWallFoot(row: string, mode: string, marks: boolean): Record<string, number | boolean> {
+  if (builtWall === null) {
+    builtWall = lookFor('solid', MAP_WALL, '');
+    builtFoot = lookFor('solid', MAP_WALL, WALL_FOOT_FORM);
+  }
+  const wall = builtWall;
+  const foot = builtFoot;
+  const footNamed = wall !== null && foot !== null && foot !== wall;
+  if (footNamed) {
+    unregister('solid', MAP_WALL, '');
+    if (mode === 'now') register('solid', MAP_WALL, WALL_FOOT_FORM, foot);
+    else if (mode === 'bare') register('solid', MAP_WALL, WALL_FOOT_FORM, laysNothing);
+    else if (mode === 'over') {
+      register('solid', MAP_WALL, WALL_FOOT_FORM, laysNothing);
+      register('solid', MAP_WALL, '', (it, sink) => { foot({ ...it, form: WALL_FOOT_FORM }, sink); wall(it, sink); });
+    } else throw new Error(`There is no mode "${mode}" of the wall's foot: the modes are now, bare, over`);
+  }
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = riderRadius();
+  const half = settingNumber('courtyard_size_L') / 2;
+  const PLACE = { wallUp: 1 / 4, ringLeft: 1 / 4, ringReach: 5, ringHole: 3, laneFrom: 1 / 16, laneLong: 3 / 8, laneHalf: 1.25 };
+  const y0 = v.y - v.h * PLACE.wallUp;
+  const b = { x0: v.x - half, x1: v.x + half, y0, y1: y0 + half * 2 };
+  state.field.bounds = b;
+  state.field.solids = [];
+  const on = (p: { x: number; y: number }): boolean => p.x >= b.x0 && p.x <= b.x1 && p.y >= b.y0 && p.y <= b.y1;
+  state.enemies = state.enemies.filter((e) => on(e.pos));
+  state.field.gems = state.field.gems.filter((g) => on(g.pos));
+  state.field.coins = state.field.coins.filter((c) => on(c.pos));
+  state.field.pickups = state.field.pickups.filter((q) => on(q.pos));
+  state.field.chests = state.field.chests.filter((c) => on(c.pos));
+  state.field.props = state.field.props.filter((q) => on(q.pos));
+  state.hazards = [];
+  state.shapes = [];
+  const tick = state.clock.tick;
+  const span = devMarkTicks();
+  const reach = Math.min(r * PLACE.ringReach, v.w * PLACE.ringLeft / 2);
+  const ring = { x: v.x - v.w * PLACE.ringLeft, y: y0 + reach / 2 };
+  const laneHalf = r * PLACE.laneHalf;
+  const lane = { x0: v.x + v.w * PLACE.laneFrom, x1: v.x + v.w * (PLACE.laneFrom + PLACE.laneLong), y: y0 + laneHalf };
+  if (marks) {
+    addHazard(state, {
+      ownerId: -1, owner: 'enemies', attack: 'a ring of the dev page', class: 'Heavy', phase: 'live',
+      shape: { kind: 'ring', x: ring.x, y: ring.y, rInner: reach * PLACE.ringHole / PLACE.ringReach, rOuter: reach },
+      liveAt: tick - span, endAt: tick + span * 2, once: false, own: {}, tellAt: tick - span * 3,
+    });
+    addHazard(state, {
+      ownerId: -1, owner: 'enemies', attack: 'a lane of the dev page', class: 'Heavy', phase: 'tell',
+      shape: { kind: 'capsule', x0: lane.x0 + laneHalf, y0: lane.y, x1: lane.x1 - laneHalf, y1: lane.y, r: laneHalf },
+      liveAt: tick + span, endAt: tick + span * 2, once: true, own: {}, tellAt: tick - span,
+      mark: { kind: 'lane', shape: { kind: 'box', x: (lane.x0 + lane.x1) / 2, y: lane.y, hx: (lane.x1 - lane.x0) / 2, hy: 0, w: laneHalf }, from: tick - span },
+    });
+  }
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (n: number): number => width / 2 + (n - v.x) * px;
+  const sy = (n: number): number => height / 2 + (n - v.y) * px;
+  return {
+    footNamed, faceY: sy(y0), pxPerL: px,
+    ringX: sx(ring.x), ringY: sy(ring.y), ringPx: reach * px,
+    laneX0: sx(lane.x0), laneX1: sx(lane.x1), laneY: sy(lane.y), laneHalfPx: laneHalf * px,
+    hazards: state.hazards.length,
+  };
+}
+
 /**
  * For the measure of the ground effects' cap (dev/ground-cap.mjs; the lead's order of Dec 3, 2026, 2:51 PM
  * MT): the game's packs entered on this page, as the app enters them at boot and at a level's start
@@ -823,6 +958,8 @@ const sceneDev = {
   loadNeutral,
   loadPoint,
   loadClip,
+  loadUnderKnight,
+  loadWallFoot,
   /** Takes a hazard off the state in hand (point-still.mjs: the same picture with and without its mark). */
   dropHazard(id: number): void {
     const state = need();
