@@ -1,0 +1,18 @@
+patch sheet: LA1 wide: MEASURED the painted radius of the last patch: 92.5 px = 1.156 L (the still has 80.00 px to one L)
+patch sheet: LA1 wide: MEASURED the arc: its radius 79.5 px = 0.993 L, 0.163 L inside the painted outline; its colour #FF9EB5; 96 of 100 pixels that differ between half the time and nine tenths lie from 177 to 37 degrees clockwise of 12 o'clock
+patch sheet: LA1 wide: MEASURED live-00: the arc stands on 0.997 of the turn at the arc's radius (asked: 1.000 of the time left)
+patch sheet: LA1 wide: MEASURED live-50: the arc stands on 0.500 of the turn at the arc's radius (asked: 0.500 of the time left)
+patch sheet: LA1 wide: MEASURED live-90: the arc stands on 0.097 of the turn at the arc's radius (asked: 0.100 of the time left)
+patch sheet: LA1 wide: MEASURED today-50: the arc stands on 0.000 of the turn at the arc's radius (asked: 0.000 of the time left, no arc)
+patch sheet: LA1 wide: MEASURED live-50: the strongest wave of the mark in a square of 70 px inside the arc: 12.46 px = 0.156 L across, rising 57.7 degrees to the right, 0.584 of the square's change
+patch sheet: LA1 wide: MEASURED today-50: that wave is 0.093 of the square's change
+patch sheet: LA1 wide: wrote /tmp/fx/sheet-wide.png, 2054 x 1343, 1244891 B
+patch sheet: LA1 phoneUpright: MEASURED the painted radius of the last patch: 112.5 px = 1.167 L (the still has 96.44 px to one L)
+patch sheet: LA1 phoneUpright: MEASURED the arc: its radius 95.8 px = 0.994 L, 0.173 L inside the painted outline; its colour #FF9EB5; 96 of 100 pixels that differ between half the time and nine tenths lie from 177 to 37 degrees clockwise of 12 o'clock
+patch sheet: LA1 phoneUpright: MEASURED live-00: the arc stands on 0.999 of the turn at the arc's radius (asked: 1.000 of the time left)
+patch sheet: LA1 phoneUpright: MEASURED live-50: the arc stands on 0.499 of the turn at the arc's radius (asked: 0.500 of the time left)
+patch sheet: LA1 phoneUpright: MEASURED live-90: the arc stands on 0.097 of the turn at the arc's radius (asked: 0.100 of the time left)
+patch sheet: LA1 phoneUpright: MEASURED today-50: the arc stands on 0.000 of the turn at the arc's radius (asked: 0.000 of the time left, no arc)
+patch sheet: LA1 phoneUpright: MEASURED live-50: the strongest wave of the mark in a square of 86 px inside the arc: 14.42 px = 0.150 L across, rising 57.0 degrees to the right, 0.672 of the square's change
+patch sheet: LA1 phoneUpright: MEASURED today-50: that wave is 0.060 of the square's change
+patch sheet: LA1 phoneUpright: wrote /tmp/fx/sheet-phoneUpright.png, 2486 x 1371, 1526691 B

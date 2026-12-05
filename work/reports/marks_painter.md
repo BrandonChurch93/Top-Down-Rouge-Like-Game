@@ -3,6 +3,1530 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE HAND-IN FOR T48: sheet 6 (the falling block's shade and rim) on main 1fe21cdc, with the four rows of the outside rides' list (Dec 5, 2026, 11:08 AM MT)
+
+- THE SHA is this commit: the child, with the four rows, of 93bc322b (the merge of main
+  1fe21cdc332245c9fd7e1812825e96689e230025, T47 landed, into 33cecdf8). No file of the marks moved in the merge.
+- WHAT IT HOLDS OVER MAIN (all handed in or shown before; nothing new but the rows): the falling block's
+  shadow deeper and its rim (33cecdf8, sheet 6, with its test); the ring's band not drawn between the jambs of
+  an unbarred gate (R115, 81e0aac4, PICK 55); the footprints' test on the two dress words (903453bb); the entry
+  marks inward, turned in, no notch, the broad line kept OFF (b5307bb3, 0941037c); the Great Barrel's fuses and
+  the patch's one field with the two-patch join; the Roar's gust as on its SECOND sheet (3df22434) and the
+  Fox's trail as on its FIRST sheet, both unwired. NOT in it: the land's one dust, the trail drawn out, the
+  lift to two fifths, the gust's hang (agent/world-marks-dense, for T49).
+- THE WHOLE RUN, MEASURED on 93bc322b, ALONE on my machine (beside it: text edits, file reads and three
+  mails; no still, no tsc, no sheet), niced: 9:59:17 to 11:07:18 AM MT, exit 1: 1,299 files, 1,298 passed,
+  1 failed; 21,376 tests: 21,263 passed, 1 failed, 6 expected fail, 90 skipped, 16 todo; 4,068 s. tsc 0 in it.
+  `npm run build` on 93bc322b, alone, 11:07 AM: exit 0. Free disk 3.9 GB before and after. No ENOSPC in
+  the log (the shared disk's two minutes at 10:08 AM did not touch this machine).
+- THE ONE RED, NAMED: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside
+  the players' way, or sets a state by hand, is listed" (1 of 38). T47's new guard wants a row in
+  tests/sim/cards/outside-rides.list.ts for each dev file that sets a state by hand; my four dev lays were
+  never on main and had none: src/world/marks/dev/block-lay.ts (place), entry-lay.ts, gust-lay.ts and
+  trail-lay.ts (boss, place), as the test printed them. They ride nothing and write no replay.
+- THE CURE, by the list's owner's yes (the cards builder, 10:49 AM MT) and the lead's ruling (10:50 AM MT:
+  "you carry the four rows ... yourself, in ONE commit on your own branch over 93bc322b ... Do not stop or
+  restart your whole run for it"): the four rows in his list, each in the path's order with its owner, the
+  sets the test received and its reason; nothing else of the list touched. MEASURED on the child, 11:08 AM:
+  tests/sim/cards/outside-rides.test.ts alone 42 passed, 0 failed (38 and the four rows); tsc exit 0, alone.
+  NOT RUN on the child: the whole npm test and the build (it differs from 93bc322b by the list and this
+  report alone).
+- STORED RIDES: no file that reads a stored ride was red.
+- QUESTIONS, each with my pick, built on: (1) PICK 55: the band's gap at an unbarred gate reads
+  `RING_GATE.widthL` from the floors' numbers, an import across folders: YES. (2) `ENTRY_BROAD.inGame` false
+  stays the ready flag for a faint entry mark: YES. (3) `DROP.softFrom` 2: YES.
+
+## THE FALLING BLOCK'S SHADOW: THE DEEPER SHADE AND THE RIM THAT FIRMS; red first; rides T48 (Dec 5, 2026, 9:03 AM MT)
+
+The ruling (the lead, 8:55 AM MT, on sheet 6): "(1) YOUR B1: YES TO THE OFFER, the deeper shade (1.8 times, 63
+in 100 at its end in place of the contact shadows 35) ... the figure is the leads ruling of today, lives in
+your numbers as the blocks own ... (2) THE LAY: YES as built ... (3) YOUR B7: YES if it costs no new pass: the
+shades rim soft at the lock and firmer at the tells last frames ..., your figures, held by one test red first
+(the feather at the first frame wider than at the last). (4) ... ROUND STANDS until the blocks own picture is
+painted ... (5) YOUR B5 ... and YOUR B2 ...: both NAMED, neither yours. B3 and B6 left as they are."
+
+- RED FIRST: `tests/world/marks/block.test.ts` rewritten in part before the painter (what changed is said
+  in its header). MEASURED 8:58 AM MT: 5 failed, 9 passed of 14. After the build one stayed red (at the
+  share 0.9 a step of the rim was coarser than a step of the last frame's: the discs' count was rounded
+  down); cured in the painter, the test untouched: 14 of 14. NO EDIT OF THE TEST AFTER ITS RED but the
+  stamp in its header (I had written 9:00 AM before reading the clock; it read 8:58 AM).
+- (1) `numbers.ts` `DROP.deeper` 1.8: THE LEAD'S FIGURE, not a pick; `dropCard().full` is the contact
+  shadow's strength by name times it (0.63), never above 1. A body's contact shadow is untouched. FOR THE
+  LEAD'S LOG (Decisions made by the Builder): the ruling's words stand in numbers.ts over DROP.
+- (3) THE RIM, built, NO NEW PASS: `DROP.softFrom` 2 (MY FIGURE, a pick in numbers.ts with its why): the
+  feather at the lock is twice the contact shadow's (0.104 L on a shade 0.15 L in radius), narrowing
+  straight with the tell's share to the contact shadow's 0.052 L at the last frame and in the strike; never
+  more than the shade's own radius. The discs are as many more as the rim is wider (7 at the lock, 4 at
+  the end; 4 always before), the same shape in the same place among the mark's parts.
+- (2), (4), (5): nothing built. NAMED, NOT MINE: B5 (the block's picture), B2 (the scene's and the bodies'
+  lift). B3 and B6 stand.
+- THE STRIP (the ruling: "one strip of it in your report"): `assets-src/marks/proof/Dusk Knight - Marks
+  falling block shadow rim strip wide on main 5c604899 - 2200x912.png` (1,066,902 B), by
+  `node src/world/marks/dev/block-still.mjs --lands LA1 --windows wide` (21 stills, exit 0, ALONE, drawn in
+  software) then `dev/block-strip.py`; its lines in `block-strip-read.txt`. MEASURED BY THE TOOL BEFORE IT
+  WRITES: its 12 stills differ each from each, and the 12 cuts of the strip (132 pairs in all). THE TOOL'S
+  FIGURES OFF THE STILLS (STATED, no test holds them): the heart against the same pixels with no word 1.56:1
+  a quarter run (1.27 as it was), 1.71 half, 1.91 three quarters, 2.04 the last frames, 2.08 the strike
+  (1.48 as it was; the approved blot roughly 2.55); the rim 0.08 L broad a quarter run, 0.06 half, 0.05
+  at the last. At the lock the rider stands on it: not read. LOOKED AT: a soft smudge at a quarter run, a
+  firm disc at the end. What a fresh eye would still fault: B4 (a clean disc says shadow, hole or scorch),
+  and at 300 percent the last frames' disc has a faintly stepped rim (four discs over 4 px).
+- DEV, taken out with the ruling: `dev/block-under.ts` (the shade under the wash; the offer) and its asks in
+  `pack.ts`, `pack-state.ts`, `block-still.mjs`; `dev/block-sheet.py` (sheet 6's maker: it stands in the
+  tree of 81e0aac4). New: `dev/block-strip.py`.
+- MEASURED, each alone: `npx tsc --noEmit` exit 0 (9:01 AM MT); the quick list 43 files, 1,291 passed,
+  0 failed (9:02 AM MT). NOT RUN: the whole npm test, the build.
+- THE SCENE'S ANSWER on the two-patch join (9:02 AM MT by his clock; agent/scene-t48 0bede973, READ in his
+  mail, not run by me): `washMark()` answers one number for the items that carry the same `cast` array; my
+  shares stand. HIS ONE LIMIT, STATED by him: another mark's wash listed between two patches of one cast
+  lets a pixel all three cover take the cast twice; the model orders marks by `liveAt`, so patches that
+  go live in one tick follow each other.
+
+## R115: THE RING'S BAND IS NOT DRAWN BETWEEN THE JAMBS OF AN UNBARRED GATE; red first; rides T48 (Dec 5, 2026, 8:57 AM MT)
+
+The rule (kit/REQUESTS.md R115, ruled yes Dec 4, 1:19 PM MT; the lead: "it reaches you as a list of gaps when
+the scene hands the ring's gates; red first then"). The scene's rev for T48 (agent/scene-t48 861a9846, read
+only) hands `gates: readonly { dir, open }[]` on the items of kind `arena` and `arenaWall`.
+
+- RED FIRST: `tests/world/marks/arena-gates.test.ts` written before the painter. MEASURED 8:53 AM MT: 4 failed,
+  4 passed of 8 (failed: the floor shows between the jambs; the jambs straight and parallel; a barred gate
+  cuts nothing and of two the unbarred alone; gates that are none). After the build, MEASURED 8:54 AM MT:
+  7 passed, 1 failed (the cost: 78 parts for one gate against my bound of 60).
+- EDITED AFTER THE RED, one thing: `GATE_PARTS_MOST` 60 to 100. 60 was typed before the build with nothing
+  to stand on; the band is 35 parts whole and 113 with one gate (each of its five rings ends at the two
+  jambs in 16 straight pieces, as every round shape cut by a straight line does). I moved the bound and not
+  the painter: a gate stands open in a Runner's fight alone, and a cheaper end of its own would be a second
+  cutter beside the one every mark is cut by. Said in the test's header too.
+- THE PAINTER (`src/world/marks/paint.ts`, `gapsOf` and `arena`): the gap is a straight slot along the
+  gate's line from the ring's middle, the clear way wide, through the band and one band's width past each
+  face; the annulus, the ticks and both lines are laid through the same cutter a wall cuts a mark by. No end
+  line is drawn at a jamb (the floors' posts stand there). Gates that are none, an `open` that is not true,
+  a way that is no number, a ring no wider than a gate: no gap, the band whole; it never throws.
+- PICK 55 (R115 names the jambs and no width; src/sim/contract/types.ts, BossRing.gates: "A gate's width is
+  a named number of the data, not a field", and the data holds none): the width is read BY NAME from the
+  floors' builder's `RING_GATE.widthL` (src/world/floors/look.ts, his pick under `runner_ring_gate_width_L`),
+  because his gate is painted over this band and its jambs are where the band must end. No number typed in
+  my part. It is an import from another builder's folder (reading only; look.ts imports nothing): a question
+  for the hand-in, my pick yes. When the data names the width, both read it there.
+- NOT MEASURED, STATED: on a picture. No still was made: the scene on main hands no gates, so a lay by hand
+  would show my band alone without the floors' gate over it. The join of my band's end to his post (and his
+  open sill, laid at alpha 0.9 over where the band stood) is looked at when the scene's rev is on main.
+- MEASURED, each alone: the file, 8 passed; `npx tsc --noEmit` exit 0 (8:55 AM MT); the quick list
+  (tests/world/marks, the scene's standins, the floors' walls) 43 files, 1,289 passed, 0 failed (8:56 AM MT).
+  NOT RUN: the whole npm test, the build (they ride the T48 hand-in).
+
+## FOR T48: the footprints' test reads the painter's two dress words; the two-patch join asked of the scene (Dec 5, 2026, 8:49 AM MT)
+
+- `tests/world/marks/footprints.test.ts`: `DRESS_WORDS` is `[PATCH.word, FUSE.word]` (it typed the two words
+  itself), and a test of its own holds that the painter listens for the maker's two words (`patch`, `fuse`,
+  two and not one). The first test is split in two with it (3 tests before, 5 now). NOT red first: it was
+  green at once, because the painter's words are the maker's today; it turns red if either drifts.
+  MEASURED: the file alone, 5 passed (8:48 AM MT); `npx tsc --noEmit` alone, exit 0 (8:49 AM MT).
+- THE TWO-PATCH JOIN (the lead, 5:37 AM MT: it rides T48 with the patch's one field). READ on the scene's
+  agent/scene-t48 861a9846 (nothing built on it): `DrawItem.cast` and `MARK_PATCH` are there (model.ts
+  l.2742 to l.2746, kinds.ts l.239 to l.289 of that tree), but view.ts `washMark()` (l.818) gives each item
+  of the list a wash number of its own and reads `cast` nowhere: two patches of one cast are two marks at
+  the gate, so the pixel where my shares lap is washed twice (fault G1 of the field's sheet). ASKED of the
+  scene's builder (my mail, sent at about 8:47 AM MT; I stamped it 8:50 AM without reading the clock: a
+  wrong stamp, mine): one number for the items that carry the same `cast` array; wash.ts's own rule then
+  lays the lap once. MY PICK, built on: the painter keeps each patch's SHARE of the wash (not whole discs),
+  so on a view that does not unite the worst is a hairline and never a dark lens, and the two revs may land
+  in either order. No line of the painter changes for the join. The proof (a cast of four at 300 percent,
+  the join read from the drawn picture) waits for the scene's rev.
+
+## THE ENTRY MARK: THE NOTCH TAKEN OUT, THE BROAD LINE KEPT AND OFF; red first; rides T48 (Dec 5, 2026, 8:45 AM MT)
+
+The ruling (the lead, 8:19 AM MT, on sheet 9, 0941037c): "(a) YES your pick, cell 8 and 12: INWARD, TURNED IN,
+TODAYS LINE, NO NOTCH. ... KEEP the broad line in the code, OFF (ENTRY_BROAD.inGame false), named in your
+report as the ready answer if Brandons eye finds the mark too faint on his phone: one flag, no new work. The
+notch is dropped: take its code and its pick out, so that nothing unused rides." Built on 3df22434 (which
+holds main 5c604899, T46). One commit. No sheet, no mail of its own: it rides the T48 hand-in.
+
+**THE READY ANSWER IF THE ENTRY MARK IS TOO FAINT ON A PHONE: ONE FLAG.** `src/world/marks/numbers.ts`,
+`ENTRY_BROAD.inGame`: `false` today. Set `true` and every entry mark of the game wears the broad line of
+sheet 9 (cells 9, 10 and 13 of `assets-src/marks/proof/Dusk Knight - Marks entry marks second sheet ...`),
+drawn inward by the same rule (its drawn radius is its own). No other line changes. The breadth is the
+sheet's own, no new number: the two dark edges and one of the plan's least pale lines, over `ENTRY_BROAD.left`
+(what the dropped notch left of the line under its tip: the same number as before, moved into ENTRY_BROAD so
+that the flag shows what the lead saw). Two tests would then be red by design and say so in their names:
+entry.test.ts "THE BROAD LINE IS KEPT, OFF" and entry-inward.test.ts "the game's row lays today's line".
+
+**WHAT IS TAKEN OUT.**
+- `numbers.ts`: `NOTCH` and PICK 51 (a note of where it went stands in its place; its code stood last in
+  3df22434). PICK 53 rewritten: the inward drawing and the broad line, kept and off; `ENTRY_BROAD` is now
+  `{ pale, left, inGame }` (was `{ paleUnderTip, inGame }`).
+- `paint.ts`: the notch's branch of `entryMark` (the V laid as stairs, the pale parted under it) and its
+  `notched` word everywhere; `entryNotched(it, sink, notched, broad)` is `entryByHand(it, sink, broad)`:
+  the door of the tests and the dev page, which nothing of the game calls. `entryDrawn` turns the FIRST
+  ARC'S MIDDLE to the ring's middle (the same bearing as before: the notch stood there), so a gap lies at
+  the wall, where the helper steps in.
+- Dev: `entry-hand.ts` hands `plain` (on the wall, as a giant's today), `inward` (the ring named, today's
+  line: the ruling's (a)) or `broad`; `entry-still.mjs` has one set of shots (today, bare, nobody, plain,
+  inward, broad, near, near-broad, near-today, live-inward, live-broad, live-today). DELETED with the
+  notch: `dev/entry-sheet.py`, `dev/entry2-sheet.py`, `dev/entry-faults.txt`, `dev/entry2-faults.txt`
+  (the makers of sheets 7 and 9, which set a notch beside none). The sheets stay in `proof/`; their makers
+  stand in the trees of 7c3548c3 and 0941037c.
+
+**RED FIRST** (MEASURED, 8:40 AM MT, `nice -n 15 npx vitest run tests/world/marks/entry.test.ts`, on
+3df22434's code): entry.test.ts REWRITTEN before the code was touched (it was the notch's own file, 9 tests;
+now 8): 4 failed, 4 passed. Failed: "nothing of the notch rides" (NOTCH was there), "every arc is whole ...
+by hand", "THE BROAD LINE IS KEPT, OFF", "nothing is thrown" (no door `entryByHand`). Passed: what the mark
+already held beside the notch (three arcs that never close, turned by the angle, no countdown, the pale in
+three runs as a plain circle's). After the code: 8 of 8.
+**EDITS OF A TEST AFTER ITS RED** (entry-inward.test.ts, 12 tests, first red at 7:51 AM MT for sheet 9;
+edited 8:41 to 8:42 AM MT, each marked in the file): the door's name and `ENTRY_BROAD`'s field names; (a)
+"turned IN" asked the floor at the lip where the notch was: now the first arc's middle is LAID there, its
+ends as before; (b) the broad line's first test asked what the notch left under its tip: now the breadth's
+rule and the pale's breadth at an arc's middle; (c) "the notched arc" is the first arc, whole; (d) loops
+over notched and whole lay the whole mark (the outer lip is walked too); `NOTCH.inGame` is asked no more.
+What it holds of the inward drawing (the middle one drawn radius in, the lip touching the wall at the
+rules' point, whole inside the ring) is untouched. entry.test.ts was not edited after its red.
+
+**MEASURED on this rev's tree, each alone, nothing beside it:** `npx tsc --noEmit` exit 0 (8:43 AM MT);
+`nice -n 15 npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`:
+42 files, 1,278 passed, 0 failed (8:45 AM MT; one fewer than 3df22434's 1,279: entry.test.ts 9 to 8);
+`node src/world/marks/dev/entry-still.mjs --lands LA1 --windows wide`: exit 0, 24 stills, no fault of the
+page (the pictures deleted again; one looked at: plain, inward and broad beside today, three whole arcs, a
+gap at the wall). NOT RUN: the whole `npm test`, `npm run build` (they come with the T48 hand-in).
+**STATED:** that the broad line as the flag lays it is the sheet's line to the pixel (the rule and the number
+are the same; no still of this rev was set against the sheet's).
+**NOT DONE:** nothing of the game moves until the scene names the ring (its rev afd46191 on agent/scene-t48
+does, for reading; it waits for T47's landing). The giants' Warcry Rally goes inward in that same rev.
+Free disk 3.8 GB of 25.
+
+## LAND 1, the Roar's gust, THE SECOND SHEET and THE CLIP: the road's tan, each puff drawn out; red first, on a dev lay; NOTHING WIRED (Dec 5, 2026, 8:36 AM MT)
+
+The ruling (the lead, 7:54 AM MT, on sheet 8, aed8da79, (c)): "NOT as is. Before any clip, two changes, each
+red first where a test can hold it: (1) the dust in the tan of land 1s road ... not grey-white; (2) each puff
+DRAWN OUT along the gusts way, longer than it is broad and thinning at its tail, of unlike sizes and depths,
+so that no still reads as pebbles or as a ring ... Then ONE short clip of the front crossing the ring at the
+games speed, wide and upright phone". Built on 0941037c (which holds main 5c604899, T46). One commit.
+
+**WHAT IS BUILT** (all code, no picture; `src/world/marks/gust.ts`, `numbers.ts` GUST).
+- (2) A PUFF IS DRAWN OUT: a thin tail its whole length, a head at the end that leads, a paler heart in the
+  head; all three turned along the way from the banner (`tiltDeg` off it at the most). Longer than broad,
+  narrower and fainter toward the banner, no part round. Lengths `puffL`, breadths `broadOf` of the length,
+  strengths `deepOf`: unlike in one still. The three to five round discs with stepped rims are gone
+  (`lobes`, `lobeOfPuff`, `steps`, `stepIn`, `stepAlpha`, `lightOfLobe` taken out of GUST).
+- SEPARATED as before, now asked of the drawn-out shapes: each puff as a stretch with round ends (`apart`),
+  at `askAt` + 1 fronts the two share. The places lie closer (`alongL`, `asideOf`, `apartL`).
+- Whole or nothing at the ring wall and where it is faint: no head without its tail.
+- (1) THE TONES, PICK 54: `road` (205, 151, 78), the tan of land 1's floor's take
+  (assets-src/floor-la1/make.py l.112 to l.113, read in this tree); `dust` that tan a fifth toward white
+  (`dustPale`); `light`, the heart, the dust lit by one factor a channel (`heartLift`), so it stays warm.
+- Unchanged: lifted where the front finds it, carried slower than the front, gone at the front's back;
+  whole within the card's depth; the straws; the tell (its flecks take the new tones, and stay round).
+- NOTHING WIRED: no builder lists the gust; the game draws none.
+
+**PICK 54** (numbers.ts): the tones above. WHY NOT THE ROAD'S TAN ITSELF (STATED, by eye on three wide stills,
+no test): the land's dense earth (176, 137, 69) with the take's tan as its heart is NOT SEEN on land 1's
+floor; a twelfth toward white is still unseen at 300 percent; a fifth is the least seen at 100 percent. The
+trail and the dust of a blow keep the old tones (PICK 48) until the lead rules on sheet 5.
+**PICK 52** rewritten for the new fields (`headOf`, `tailBroadOf`, `heartOf`, `heartOut`, the three alphas,
+`broadOf`, `deepOf`, `tiltDeg`, `askAt`).
+
+**RED FIRST, and every edit of a test after its red.**
+- `tests/world/marks/gust-wisps.test.ts`, 8 tests, written before the painter (only `tiltDeg` added to
+  GUST). RED 8:15 AM MT on the first sheet's painter: 5 failed, 3 passed of 8 (passed at red: the strike is
+  laid in those tones alone; unlike depths; no ring: the old painter held them). GREEN 8:16 AM MT: 8 of 8.
+  NO EDIT of it after its red (the file's time is 8:15:04 AM). Its own bounds are the test's (a puff at
+  least twice as long as broad, the tail at most 0.8 of the head's breadth, the longest at least 1.6 times
+  the shortest, a tone's weakest channel at least 0.45 short of its strongest, and so on).
+- `tests/world/marks/gust.test.ts` (the first sheet's 18): THREE EDITS with the new shape, each said in the
+  file (8:17 AM MT): (6) a disc is no longer asked round; (7) `things()` groups parts where they touch as
+  laid (rims, `outline` of raster.ts), not by rounds; (8) SEPARATED is asked between rims. The numbers of
+  GUST its bounds read were not changed.
+- A TONE THAT FAILED AND WAS CHANGED, not the test: the first seen tone (the tan a quarter toward white,
+  the heart two fifths) failed the tan's bound (0.44 against 0.45); the pick became a fifth and a heart LIT
+  rather than whitened. The bound stands as written.
+
+**MEASURED** (this rev's tree, each run ALONE, niced): `npx tsc --noEmit` exit 0. The quick list
+(`tests/world/marks`, `tests/scenes/level/standins.test.ts`, `tests/world/floors/walls.test.ts`): 42 files,
+1,279 passed, 0 failed, 0 skipped. NOT RUN: the whole `npm test`, `npm run build` (they ride the T48
+hand-in). Free disk 3.8 GB of 25.
+
+**THE SHEETS AND THE CLIP** (`assets-src/marks/proof/`; made by `dev/gust-still.mjs` and
+`dev/gust2-sheet.py` of this rev; the first sheet's stills beside them were made at aed8da79).
+- `Dusk Knight - Marks Roar gust second sheet wide on main 5c604899 - 2812x2370.png` (2,040,559 B) and
+  `... phone upright on main 5c604899 - 3094x3159.png` (2,653,807 B); `gust2-sheet-read.txt`.
+- MEASURED by the sheet's maker: the stills set side by side differ, each from each (231 pairs of 22, each
+  window; it writes no sheet where two are one: it refused once, the clip's last tick IS the strike at 100
+  hundredths, so that picture is shown once). The two sets are of one lay: their stills with nothing
+  handed are one, pixel for pixel.
+- STATED (a tool's figures off the stills, wide, at 55 hundredths; the first sheet, then now): litter 6,890,
+  5,791 px in 37, 66 things; mean colour (181, 160, 114), now (188, 156, 89) on a floor of (141, 126, 47);
+  the weakest channel short of the strongest by 0.37, now 0.53; contrast to the floor 1.52, now 1.57 to 1;
+  10 of 37 things, now 60 of 65, lie within 30 degrees of the way from the banner; now the middle one is
+  2.9 times as long as broad (the tool does not tell a straw from a puff: no such figure of the first
+  sheet is given).
+- THE CLIP (NOT committed: no film is): `clip-LA1-wide.mp4` 1920x1080 (1,148,406 B) and
+  `clip-LA1-phoneUpright.mp4` 1180x2556 (1,451,886 B; one black column added: the film's coding wants an
+  even width), each 121 pictures at 60 a second, a picture a tick of the rules: 30 of the tell's end, 61 of
+  the strike (the card's one second, the front from the banner to 6 L), 30 after with nothing handed; 89
+  unlike. THE BODIES STAND STILL in it (each picture is the dev lay at one tick; only the Roar's clock
+  runs). I have not watched it move: I read pictures, one at a time. The pictures are the dev page's own
+  (`packDev.png`: the scene drawn and read in one call), not `window.game.draw()`.
+
+**MY OWN FAULTS OF IT** (`dev/gust2-faults.txt`, on the sheets): H1 the tan asked and the eye pull apart (a
+pale warm sand, paler than the road); H2 at 300% a puff is a teardrop with a hard edge: a seed or a grain of
+rice; H3 STILL a round of short dashes pointing outward in any one still (the card's 0.4 L holds all of it
+at one distance); H4 the litter in the air is gone at once on the strike's last tick; H5 small and faint at
+100% (16 to 30 px, contrast 1.57 to 1); H6 the tell's flecks are still round; H7 uneven; H8 under bodies.
+
+**QUESTIONS, each with my pick** (to the lead with the mail):
+- (a) Is this the gust? PICK: rule on the clip; if it reads as a ring of dashes that grows (H3), let a puff
+  outlive the front's back and hang behind it, thinning: that draws outside the card's 0.4 L and wants your
+  word. One number if it is only too faint: `heartLift` or `puffL`.
+- (b) The Fox's trail and a blow's dust to the same tan? PICK: yes, in a rev of its own after your word on
+  sheet 5.
+
+**ALSO** (the lead's ruling of 8:19 AM MT on sheet 9): the word of the entry mark was told to the scene's
+builder in the lead's name at 8:21 AM MT; his answer (8:30 AM MT, for reading: agent/scene-t48 afd46191) says
+it is built so, with both calls' marks listed (STATED by him; his test 3 of 3). OWED, next, a rev of its
+own: the notch's code and its pick taken out; the broad line kept, OFF (`ENTRY_BROAD.inGame` false), the
+ready answer if the mark is too faint on a phone: one flag.
+
+Takes: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3, 2026.
+
+## LAND 1, the entry marks' SECOND sheet: drawn inward, turned in, the broad line; red first, on a dev lay; NOTHING WIRED (Dec 5, 2026, 8:09 AM MT)
+
+The rulings (the lead on sheet 7: 7:30 AM MT (a), (b); 7:36 AM MT; said again 7:54 AM MT: "The entry marks
+second sheet stays next"). Built on aed8da79 (which holds main 5c604899, T46). One commit, this one.
+
+**WHAT IS BUILT** (all code, no picture; `src/world/marks/paint.ts`, `numbers.ts`).
+- INWARD. `entryDrawn(it, sink, broad)` (exported) says where an entry mark is drawn: where its item names
+  the ring (`x2`, `y2` the ring's middle, `size2` its wall, more than nought) the item's `x`, `y` are the
+  RULES' point on the wall and the drawing's middle lies one of its own drawn radii (the item's `size` and
+  the line's breadth) toward the ring's middle: the outer lip touches the wall at the rules' point and no
+  part lies beyond the wall. No number is typed for it.
+- TURNED IN, by the painter: the first arc's middle (the notch's arc) faces the ring's middle, so the rules'
+  point lies in the GAP between the two other arcs: the helper steps in between two arcs. The item's
+  `angle` turns it on from there (the lords' turning marks).
+- THE BROAD LINE (PICK 53, `ENTRY_BROAD.paleUnderTip`): the line is as broad as leaves, under the notch's
+  tip, the two dark edges and one of the plan's least pale lines. No breadth is typed. The dark edges keep
+  their width; the pale between them is broader.
+- An item that names no ring is drawn as today, part for part (a test). The game's own row lays today's
+  line with no notch (`NOTCH.inGame` false, `ENTRY_BROAD.inGame` false); no item of the game names a ring
+  today, so NOTHING OF THE GAME MOVES (the giants' Warcry Rally mark stands where it stood).
+- A ring-named entry mark is cut by the ring and the walls' bodies alone, not by the walls' shadow wedges
+  (those are told from the item's place, which is not the drawing's).
+
+**THE WORD AS BUILT** (no builder hands it yet): a row `warning` of look `entry`; `x`, `y` the RULES' point
+on the ring wall; `x2`, `y2`, `size2` the ring; `size` the mark's radius; `angle` the turning, nought for a
+mark that stands. The PAINTER shifts and turns. This differs a little from the 7:30 AM words "the scene hands
+the angle": the scene hands the turning alone; the facing is told from the ring. A scene that would rather
+lay it itself reads `entryDrawn` and then names NO ring; never both, or the mark is shifted twice.
+
+**PICK 53** (numbers.ts, `ENTRY_BROAD`; no line of the plan gives the breadth of a neutral cue's line under a
+notch): `paleUnderTip` 1.
+
+**RED FIRST, and every edit of a test after its red.** `tests/world/marks/entry-inward.test.ts`, 12 tests,
+written before the painter on stubs. RED 7:55 AM MT: 9 failed, 3 passed of 12 (the three that passed: no
+colour but the cue's two; an item that names no ring as before; a ring that is none moves nothing). GREEN
+7:56 AM MT: 12 passed. ONE EDIT AFTER THE RED, said in the file: `GAP_SHORT_DEG` 2 to 4 (the thin line at
+the first bearing read 47.75 of 50 degrees of gap: an arc's straight pieces overrun its ends).
+
+**THE SHEETS** (assets-src/marks/proof/): `Dusk Knight - Marks entry marks second sheet wide on main
+5c604899 - 2728x2412.png` (2,150,156 B), `... phone upright on main 5c604899 - 2800x3088.png` (2,716,948 B),
+`entry2-sheet-read.txt` (the tool's whole output). 48 stills by `dev/entry-still.mjs --set second --lands
+LA1 --windows wide,phoneUpright` (alone, exit 0, 8:03 AM MT; out/work/marks/entry2/, not committed), 24 a
+window: per call today, nobody, on the wall (sheet 7's offer), inward with today's line with and without
+the notch, inward broad with and without the notch, the strike with a helper (broad with notch, broad
+without, today's), the window on the rider (broad, today). The stills are the capture's own door (keepStill),
+not window.game.draw(). Each sheet shows BOTH readings of the two mails (7:30 AM: the notch; 7:36 AM: "no
+notch").
+MEASURED by the sheet tool (differ.py): every pair of stills set side by side differs, 55 pairs a call, 110 a
+window, 220 in all; the least 202 px (wide, Rookery Call, today's line inward with the notch against
+without).
+
+**THE TOOL'S FIGURES OFF THE STILLS (STATED: held by no test; the tests hold the rule on the painter's parts).**
+Wide (80 px to one L): on the wall (sheet 7's offer) 0.56 to 0.58 of a mark lies beyond the wall. Inward,
+today's line: drawn radius 0.54 to 0.55 L, the line 16 px, the middle 0.53 to 0.55 L from the rules' point
+within 1 degree of the ring's middle, nothing beyond the wall, the nearest paint 0.04 to 0.05 L short of it.
+Inward, broad: drawn radius 0.64 L, the line 23 to 24 px (0.29 to 0.30 L), the middle 0.62 to 0.64 L, nothing
+beyond the wall, 0.04 to 0.07 L short. The notch: 106 to 111 px in a box of at most 42 px by 42 px, within 1
+degree of the ring's middle. The pale under the notch (35 rays a mark): today's line 5 to 7 rays meet no
+pale; the broad line none, the fewest pale pixels on a ray 2 to 3. At the strike 0.96 to 1.00 of a mark
+shows beside the helper. Upright phone (96.44 px to one L): the same shares; the line 19 px and 28 px; the
+notch 153 to 161 px; on the wall two Call to Arms marks and one Rookery Call mark are cut by the window's
+side, inward none.
+
+**WHAT A FRESH EYE WOULD FAULT** (dev/entry2-faults.txt, on both sheets): S1 the broad line is LOUD (all its
+gain is pale: it reads white, like road paint, not "grey"); S2 without a notch the broad line has no reason;
+S3 the notch at 100% is a nick, and in today's line it all but cuts the arc in two; S4 the notch stands on
+the far arc while the helper comes through the gap at the wall; S5 the circle touches the wall, no paint
+does (the rules' point lies in a gap); S6 the helper at the strike stands on the wall, on the band; S7 but
+for the notch it is still the plain neutral circle; S8 a far mark is off the window on the rider; S9 it
+stands whole at once and goes at once.
+
+**MEASURED on this tree** (each alone, niced): `npx vitest run tests/world/marks/entry-inward.test.ts tests/world/marks/entry.test.ts`: 2 files, 21 passed. `npx tsc --noEmit`: exit 0. `npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`: 41 files, 1,270 passed, 0 failed, 0 skipped (8:08 AM MT).
+
+**NOT RUN, NOT DONE**: the whole `npm test` and `npm run build` (the next whole run is the T48 hand-in's);
+nothing wired; no motion; the real bosses, guards and Fliers (stand-ins on the sheets); a mark at a gate.
+
+## LAND 1, the Rallying Roar's gust: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 7:50 AM MT)
+
+The order (the lead, 3:56 AM MT, point 3, last in the player's order: "the Roar's gust (level 6)"; said
+again 7:30 AM MT: "NEXT as you pick: the Roars gust, red first, a sheet"). Built on 7c3548c3 (which holds
+main 5c604899, T46). One commit, this one.
+
+**THE PLAN'S WORDS** (read in this tree): game-plan/ENEMIES-bosses.md l.500 (card W2, Tell) and l.502
+(Strike); game-plan/LEAD-RULINGS.md l.415, LR328 (2), (7), (8); game-plan/boss-cards/LA1-borderland-keep.md
+l.143. No approved picture shows it (the card: "To be drawn"). They stand word for word on the sheets.
+
+**WHAT IS BUILT.** `gust(it, sink)` of the new `src/world/marks/gust.ts`; `GUST` and `gustCard()` of
+numbers.ts (PICK 52); `warning()` of paint.ts hands the look `gust` to it; trail.ts's `grain` is exported
+(the floor's own chance by place, no clock). All of it code, no picture.
+THE WORD AS BUILT (no builder hands it yet): a row `warning` of look `gust`; `x`, `y` the banner's foot;
+`x2`, `y2`, `size2` the ring's middle and wall. THE STRIKE (`form` live): `size` is how far the gust's front
+is from the banner (the role's own figure: src/sim/boss/warlord.ts, `gust`). THE TELL: `t` the share of the
+tell run, `size` the radius of the body that stands on the foot (nought: a banner alone).
+THE STRIKE: the floor about the banner holds places of litter (rows, a seed each by its place). A place is
+lifted on the tick the rules' front reaches it: a puff (two to four lobes of stepped dust discs, a paler
+heart each) or, one place in `strawEvery`, a straw (a box that turns). It stands just inside the front, is
+carried out slower than the front (`drift`), so it falls back through the card's depth and is gone at the
+back; it comes over `rise` of its life and thins over `fall`. A place that would lie nearer than `apartL`
+to litter already in the air is bare. Every part lies whole between the rules' front and the card's depth
+behind it. Nothing is laid before the card's start, past its reach, or beyond the ring wall.
+THE TELL: `footFlecks` flecks and `footStraws` straws going round small ways between the body's rim and
+`footL` beyond it. No ring line, no band edge, no fill, no glow, no danger colour: three tones, the trail's
+two dust tones (PICK 48) and a straw tone.
+The painter never throws; an item with a number that is none lays nothing.
+
+**PICK 52** (numbers.ts, `GUST`; no line of the plan gives a size, a spacing or a tone of the litter): all
+of `GUST` but its `look`, `card` and the two dust tones. The straw tone: the lightest tenth of land 1's
+floor inside the ring (196, 153, 87; a tool's reading of the dev still LA1-wide-arms-nobody.png of main
+5c604899: STATED) a third of the way to the neutral cue's off-white. LAND 1's litter alone.
+
+**RED FIRST, and every edit of a test after its red.** `tests/world/marks/gust.test.ts`, 15 tests written
+before the paint, on a stub: 11 failed, 4 passed (the file was born 7:24:54 AM MT by the disk; the run
+right after it). EDITS AFTER THE RED, all said (they stand at the head of the test file too):
+(1) "the same disc a little later" is found by its size nearest its bearing (within 0.05 rad), not at one
+bearing to 1e-9: a lobe stands beside its puff's middle.
+(2) two tests ADDED with the painter: SEPARATED (no two things nearer than `apartL`) and "never a long bare
+stretch" (`bareMostL`). `underLeast` went down from 0.12 to 0.08 while the puffs were small, and is BACK AT
+0.12 with the final numbers: the bound of the first red stands as written.
+(3) one test ADDED red first of its own (about 7:31 AM MT by my note, not read back from a file: 1 failed,
+17 passed of 18): with a body on the foot (`size` = the data's `enemy_boss_body_radius_L`) the tell's
+litter lies outside the body and within `footL` beyond it. Before it the tell lay under the Warlord.
+(4) a `box` is read as the sink lays it: as long and as thick as its two sizes. The test first took them
+for halves and the painter agreed with it; the first stills showed the straws at half size. Both mended.
+(5) "a thing in so much of the round" asks by a name of its own (`thingEveryL`), not half the places'
+spacing: the places now lie far closer than things can, so the old wording asked what `apartL` forbids.
+THE NUMBERS WERE TUNED ON STILLS, after green: the first stills showed about 2,500 px of litter in two
+million (specks). Second numbers: puffs 0.26 to 0.36 L, places close, `drift` 0.9, stronger alphas.
+MEASURED now: `npx vitest run tests/world/marks/gust.test.ts`: 1 file, 18 passed, 0 failed, 0 skipped
+(7:45 AM MT). `npx tsc --noEmit`, alone: exit 0. The quick list (tests/world/marks, the scene's stand-ins
+test, the floors' walls test), alone: 40 files, 1,257 passed, 0 failed, 0 skipped (55 s; ended 7:49 AM MT).
+NOT RUN on this rev: the whole `npm test`, `npm run build` (no hand-in: a sheet to the lead first; the
+whole run rides the ONE hand-in for T48 on the main T47 lands on). A red a whole run would find is not
+known to me.
+
+**THE DEV LAY** (src/world/marks/dev/: gust-lay.ts, gust-hand.ts, gust-still.mjs, gust-sheet.py,
+gust-faults.txt; pack-state.ts and pack.ts gained the lay `gust`). No builder of the scene lists the gust
+and the role keeps the banner's place and the front's distance in its own bag, which the scene does not
+read: the page hands the painter one item after the arena. THE WARLORD IS A STAND-IN (land 1's giant boar
+raider with a boss's radii, standing still); THE GUARDS ARE STAND-INS; NO BANNER is drawn (the pack holds
+none). The stand-in is read back from the drawn picture (1.77 L by 2.26 L wide). The banner stands off the
+ring's middle, as the Warlord would.
+44 stills (22 shots, two windows) by `node src/world/marks/dev/gust-still.mjs --lands LA1 --windows
+wide,phoneUpright`, alone, exit 0, written 7:41:37 to 7:42:08 AM MT by the disk, after gust.ts's last edit
+(7:41:07); numbers.ts was edited after them in its comments and in `underLeast`, a test's bound that no
+painter and no dev file reads. Chromium 159.0.8154.6 headless, drawn in software. Not committed (out/).
+
+**READ FROM THE STILLS** (gust-sheet.py: a tool's figures, STATED; whole in
+assets-src/marks/proof/gust-sheet-read.txt). The stills set side by side differ, each from each: 105 pairs
+of 15 in each window (differ.py, `refuse_equal`): MEASURED by the tool that makes the sheet.
+Wide, the strike at 15, 35, 55, 75, 95, 100 hundredths of its way: the front as drawn 0.88, 2.08, 3.27,
+4.47, 5.66, 5.95 L from the banner; 0.30 to 0.33 L deep as drawn (the card: 0.4 L); 7, 23, 37, 55, 40, 36
+things; the broadest 0.36 L; 1,278 to 8,893 px of litter of 2,073,600; 0 px beyond the ring wall in every
+still; the litter (181, 160, 114) on a floor (147, 129, 49) at 55: contrast 1.47 to 1.58 to 1; of the
+round 0.26, 0.41, 0.42, 0.44, 0.24, 0.23 holds litter (the last two: the wall cuts the round, the banner
+stands off the middle); the longest bare stretch 1.7, 0.6, 1.4, 0.9 L while the round is whole.
+The guards at 55: 6,890 px of litter with them and without: in this still no guard stands on a puff.
+The tell at 20, 50, 80 hundredths: 237, 453, 407 px in 5, 9, 7 things (12 are laid: the rest lie under the
+stand-in's picture), 0.61 to 0.93 L from the foot. A banner alone: 456 px, out to 0.31 L.
+The upright phone: the same things, 1,855 to 12,932 px.
+
+**WHAT A FRESH EYE WOULD FAULT** (kinds of kit/FAULTS.md; whole on the sheets, G1 to G10). No number.
+G1 hard to see: specks with the ring whole in the window; only motion makes a front of them. G2 a puff
+reads as a pebble or cotton. G3 puffs of one size at one distance can read as a dotted ring. G4 flat:
+stepped hard-edged discs at 300%. G5 the tell is small and half under the body. G6 grey-white more than a
+road's tan; the straw reads as a blade of grass. G7 a body on a puff hides it (no case in these stills).
+G8 whether it pops at the game's speed no still says. G9 bare stretches; the gust dies at the near wall
+long before the far one. G10 a question: 0 to 6 L from the banner, or to the ring wall.
+NOT SHOWN: motion, sound, the real Warlord, banner and guards, the guards' gold rim (the bodies'
+builder's), a prop or hazard in its way, a gate, the seven other lands' litters, the Herald's horn.
+
+**PROOFS** (assets-src/marks/proof/): `Dusk Knight - Marks Roar gust wide on main 5c604899 - 2812x2210.png`
+(1,929,137 B), `Dusk Knight - Marks Roar gust phone upright on main 5c604899 - 3094x2969.png`
+(2,484,679 B), `gust-sheet-read.txt`. Takes: 0 made, 0 kept.
+
+**QUESTIONS, each with my pick.** (a) the word as built, handed by the scene from the role's bag in T48 or
+later: yes. (b) nothing laid beyond the ring wall, the card's 6 L from the banner else: yes. (c) how pale
+and how many: as shown until it is seen in motion. (d) the seven other lands' litters: not built; after
+land 1's stands. (e) the tell's litter outside the body's rim: yes.
+
+## LAND 1, the entry marks of Call to Arms and Rookery Call: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 7:19 AM MT)
+
+The order (the lead, 3:56 AM MT, point 3): "the entry marks of Call to Arms and Rookery Call", next in the
+player's order after the falling block. Built on db1fcd15 (which holds main 5c604899, T46); commits
+683bdd22 (the painter, the test, the dev lay), f77c685a (the merge of 64d6fafc, below) and this one.
+
+**WHAT IS BUILT.** `entryMark` and `entryNotched` of `src/world/marks/paint.ts`, `NOTCH` of numbers.ts
+(PICK 51). The entry mark is in the game since MARKS 6 (three whole arcs, graphite with a pale line, no
+fill, no countdown; the look `entry`, which the scene hands for a giant's Warcry Rally). NEW:
+(1) THE NOTCH, LR162's "hollow lip notch" (game-plan/LEAD-RULINGS.md l.219; settings l.186 "a hollow arrival
+notch"): a V cut into the OUTER lip of ONE arc (`NOTCH.arc`) at its middle, `NOTCH.mouth` of the arc's turn
+broad and `NOTCH.deep` of the line's width deep, both the round-6 fixture's polygon as shares of the
+mark's own line (research/round6/tools/mark_paint.py l.375, l.376: "Cut an arrival notch into the outer lip
+of one arc, not a fourth arc"). The graphite runs whole under the notch in `NOTCH.steps` stairs; the pale
+line keeps the dark edge's width from the notch's sides, dips under them and parts under the tip (where
+less than `NOTCH.least` of a dark edge would be left of it). Boxes alone: no new shape is asked of the sink.
+(2) THE TURN: the mark is turned about its middle by the item's `angle` (no number: nought). The scene's
+`item()` hands nought, so nothing of today turns.
+**NOTHING IS WIRED, AND THE GAME'S PICTURE IS NOT MOVED**: the game's row (`warning`) wears the notch only
+on `NOTCH.inGame`, FALSE until the lead has looked; a test holds that the game's row lays the three whole
+arcs till then. `entryNotched` is called by the test and the dev page alone.
+
+**RED FIRST, and every edit of a test after its red.** 6:53 AM MT: `tests/world/marks/entry.test.ts`, 8
+tests, before the paint: 5 failed, 3 passed. EDITS OF THE TEST AFTER THE RED, all said: (a) its helpers
+read the inner lip with one margin (`IN` 0.04 of the width); `arcLine` lays tangent boxes that leave
+slivers at the inner lip up to an eighth of the width, so the one margin became two (`LIP_IN` 0.02, `IN`
+0.15) and `top()` reads `inPart`; (b) "the notch is the entry mark's alone" first compared boxes; it was
+rewritten to count the pale runs round the mark (3 on a plain neutral circle, 4 on the entry mark);
+(c) `NOTCH.steps` 6 to 7 (a stair at the tip); (d) a NINTH test for `NOTCH.inGame` (the game's row whole
+till the word, turned by the angle all the same), and the no-throw test also runs the game's row;
+(e) AFTER THE FIRST STILLS the notched arc read as two dashes with a dark bar between (the pale stopped a
+dark edge short of the mouth): the test "the graphite edge runs round the notch" was rewritten to ask that
+the pale dips under the notch's sides, shown RED by `NOTCH.least` at 99 (1 failed, "the pale under the
+side") and green at 1/4. 7:04 AM and 7:11 AM: 9 passed of 9.
+
+**THE DEV LAY (src/world/marks/dev/, no file of the game reads it).** `entry-lay.ts`: each call as its
+role lays it (the ring `boss_arena_radius_L` at the origin; the marks evenly round the wall, a mark nearer
+the rider than the card's clearance left out; kept in the role's bag `fight.own[warlord|skylord].marks`;
+the Rookery Call's Shockwave ring a boss hazard in its tell); the boss a STAND-IN of land 1's pack (the
+Giant Boar Raider for the Skull-Banner Warchief, the Giant Gargoyle Hound for the Battlement Gargoyle).
+`entry-hand.ts`: after the arena's painter hands one `warning` of the look `entry` a mark, the size the
+rider's body radius by name, as the scene's wallMarks makes a giant's; `plain`, `notch`, and THE OFFER,
+a sheet's alone: `in` (each mark turned so that its notch faces the ring's middle) and `out`.
+`own-arena.ts`: one view on the arena's line at a time (trail-hand.ts now uses it). `entry-still.mjs`
+(44 stills and FACTS.json), `entry-sheet.py` (the measure and the sheet), `entry-faults.txt`.
+
+**THE FINDING (STATED: the stills of a dev page and the reading of the scene; no test holds it).** The
+scene's `wallMarks` (src/scenes/level/model.ts l.2361 on this tree) reads the boss module's flat bag
+(`marks`, `attack` 'warcry', `hazard`): a giant's. The Warlord's and the Skylord's marks lie under their
+roles' keys, which it does not read. The sheet's tool found the still with the marks in the role's bag and
+the still with none ONE PICTURE, pixel for pixel, for both calls in both windows: TODAY THE GAME DRAWS NO
+ENTRY MARK OF CALL TO ARMS (level 6) NOR OF ROOKERY CALL (level 4). Asked of the lead for kit/REQUESTS.md.
+
+**THE SHEETS** (assets-src/marks/proof/, made 7:17 AM MT; the figures are a tool's off the stills, STATED):
+`Dusk Knight - Marks entry marks wide on main 5c604899 - 2728x2191.png` (1,867,071 B) and
+`... phone upright on main 5c604899 - 2986x2647.png` (2,373,214 B); `entry-sheet-read.txt` holds every
+line the tool read. MEASURED by the tool: 49 pairs of stills a window unlike, each from each; in the wide window a mark is
+1.06 to 1.09 L across, its middle within 0.02 L of the page's place (0.21 L where the upright phone's side
+cuts it) and 0.33 to 0.55 of a plain mark's pixels lie beyond the ring wall (0.20 to 0.56 on the phone); the notch is 45 to 67 px in the
+wide window (89 to 96 on the phone) in a box of at most 29 by 35 px (41 by 33), at 41 to 44 degrees from
+the mark's middle on every mark when not turned; turned IN within 2 degrees of the ring's middle, OUT
+within 1 of the opposite way; under a helper 0.82 to 0.98 of a mark shows; with the window on the rider
+3 of 4 marks lie whole in it (Call to Arms, both windows), 2 of 3 (Rookery Call, wide), 3 of 3 (phone).
+
+**WHAT A FRESH EYE WOULD FAULT** (no number: rule 6; the whole list is `dev/entry-faults.txt` and on the
+sheets): E1 the mark half over the arena's band of its own colours, lost in it; E2 the notch parts the pale
+and at 100% the notched arc reads as two dashes, a fourth arc; E3 not turned the notch stands at one
+bearing on every mark; E4 but for the notch it is the plain neutral circle; E5 small and brief; E6 a mark
+off the window; E7 it stands and goes at once, nobody hands the turn; E8 the mark under the helper;
+E9 the game draws none of it today.
+
+**PICK 51** (numbers.ts, `NOTCH`): the notch's mouth and depth as shares of the mark's own line from the
+fixture (research/round6/tools/mark_paint.py l.375, l.376), the arc that wears it, the stairs, the least of
+the pale under a side, `inGame` false. Marked there with LR162 l.219, LR328 (10) l.415, settings l.186.
+
+**FOR THE CONTRACT'S BUILDER (7:09 AM MT), a branch of its own.** `patch` and `fuse` join
+DANGER_MARK_KINDS in T48. `agent/world-marks-kinds` 64d6fafc3294f7ec31c5c84b5e88b877c6ee0377, cut from main
+5c604899, ONE file: tests/world/marks/footprints.test.ts (KINDS gains the two; they are the test's
+DRESS_WORDS: no shape of the data asked, and no term of the data names either). MEASURED alone on main as
+it is: tsc exit 0, tests/world/marks 28 files 1,066 passed; with a stand-in of the contract's change laid
+by hand and not committed: the old test tsc exit 1 (one error, l.20), the new one tsc exit 0 and 28 files
+1,066 passed; the KINDS line alone, without the dress words, red at "the kind patch". Merged into this
+branch (f77c685a). OWED in my T48 hand-in: the test's list tied to PATCH.word and FUSE.word.
+
+**NOT RUN**: the whole `npm test`, `npm run build`, a ride of the game (nothing is wired). **NOT BUILT**:
+the notch in the game, the turn handed by anyone, the lords' spawn marks' hand (the scene's), a broader
+line for the entry mark, a gap of the band under a mark, the Roar's gust (next).
+
+## LAND 1, the falling block's growing shadow: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 6:44 AM MT)
+
+The order (the lead, 3:56 AM MT, point 3): "the falling block's growing shadow (level 4)", next in the
+player's order after the Fox's dust trail. Built on e7444cb5 (which holds main 5c604899, T46).
+
+**WHAT IS BUILT.** `shadeOf` and `blockShade` of `src/world/marks/paint.ts`, `DROP` and `dropCard()` of
+numbers.ts. On the tell of a WHOLE ROUND danger mark whose item says the word `block` (`DROP.word`): a
+round soft shade about the ring's middle, in the game's contact shadow's colour, strength and feather BY
+THE DATA'S NAMES (`contact_shadow_rgb`, `contact_shadow_alpha_pct`, `contact_shadow_feather_L`). It grows
+straight with the tell's own share from `DROP.from` of the block's footprint to the footprint (card S2,
+Strike, `across_L`, by `kitNumber`) and darkens from `DROP.faintFrom` of that strength to the whole of it;
+in the strike it lies whole. Discs alone, `DROP.steps` of them, one in another over the feather: no new
+shape is asked of the sink as it grows. It lies ON THE WASH AND UNDER EVERY LINE of the mark (the front,
+the fuse marks, both edges, the pale line above the bodies are the mark's own, part for part: tests). It
+reads no clock; a ring, a lane, a wedge with the word are painted as with none; a name the data lacks or a
+share that is no number lays nothing and throws nothing. It reaches the painter from NO builder: no item
+carries the word (question d).
+
+**RED FIRST, and every edit of a test after its red.** 6:20 AM MT: `tests/world/marks/block.test.ts`, 12
+tests, on a stub that lays nothing: 6 failed, 6 passed. 6:22 AM: the shade built UNDER the wash, 12
+passed. Then the first stills: under the wash the shade is nearly hidden (1.23:1 to 1.29:1), and the
+approved pictures (FX6-6_m2, FX6-6_m3, FX6-7_m2) draw the blot ON the wash. EDITS OF THE TESTS AFTER THE
+RED: the first test ("under the mark") and the strike's test were REWRITTEN to ask "on the wash and under
+all else"; run red on the then painter at 6:28 AM (2 failed, 10 passed), the painter mended, 12 passed.
+No other test was touched.
+
+**PICKS.** PICK 49 (numbers.ts, `DROP`): round (not the contact shadow's flat ellipse), the first size
+0.3 of the block, the first strength 0.5 of the contact shadow's, four steps of the soft rim: no line of
+the plan gives one. PICK 50: on the wash and under every line, after references/approved FX6-6_m2,
+FX6-6_m3, FX6-7_m2. Each worded there with its undo.
+
+**THE SHEETS** (assets-src/marks/proof/, made 6:41 AM MT and made again at 6:45 AM MT for one cited line, by `src/world/marks/dev/block-still.mjs` then
+`block-sheet.py`, from the working tree over e7444cb5; the stills made ALONE, drawn in software):
+`Dusk Knight - Marks falling block shadow wide on main 5c604899 - 2920x2221.png` (2,339,177 B) and
+`Dusk Knight - Marks falling block shadow phone upright on main 5c604899 - 2872x2336.png` (2,971,577 B);
+the tool's lines in `block-sheet-read.txt`. Each: twelve stills at 100 percent (the lock, a quarter,
+half, three quarters, the last frames, the strike; today with no word; under the wash; the offer; a
+rider who stays; a STAND-IN aloft; three bodies of the pack), twelve places at 300 percent, the order,
+the plan's words, the approved picture's cut, what is built, what the page lays by hand, the tool's
+figures, my faults. MEASURED BY THE TOOL BEFORE IT WRITES A SHEET: all 27 stills of a window differ, each
+from each (351 pairs), and the shade grows from still to still; it refuses a sheet of 3,000,000 B or more
+(the first phone sheet, 3,158,050 B, was refused: one still dropped and the cuts made smaller).
+
+**THE TOOL'S FIGURES (off stills: STATED, no test holds them).** Wide: the shade 0.47, 0.65, 0.82, 0.97
+L across at 1.27, 1.33, 1.41, 1.47:1 (a quarter, half, three quarters, the last frames), the strike 1.00
+L at 1.48:1; under the wash 1.23:1 half run and 1.29:1 at the last; THE OFFER (1.8 times the strength)
+1.57, 1.71, 2.04:1. Upright phone: 0.65 L at 1.29:1 half run, 0.96 L at 1.41:1 at the last, the strike
+1.43:1; the offer 1.61 and 1.88:1; a quarter run its heart is under the rider's own picture. A rider who
+stays shows 0.71 to 0.72 of the shade; the stand-in aloft 0.74 to 0.80. The approved blot, roughly,
+2.55:1. In the strike's stills the shade lies 0.12 to 0.13 L aside of the place the page names, with the
+whole picture: the scene shakes the picture at a boss's strike (src/scenes/level/model.ts l.851 of this
+tree, READ in the code, not measured by turning it off).
+
+**WHAT A FRESH EYE WOULD FAULT** (src/world/marks/dev/block-faults.txt, on the sheets whole): B1 hard to
+see at the plan's 35 percent; B2 under a body aloft that is drawn standing on the ring's middle it reads
+as that body's own shadow (the approved picture lifts the Skylord clear of the blot: the scene's and the
+bodies'); B3 hidden by the rider at the lock, and for the first quarter where he leaves down the screen;
+B4 a clean disc says shadow or hole, nothing says stone block (the approved blot is ragged); B5 it pops
+in at the lock and out with the mark; B6 at the first frames the front's small circle and the shade are
+nearly of one size; B7 nothing says height.
+
+**MEASURED, each alone, on the working tree that became this rev:** `npx tsc --noEmit` exit 0 (6:42 AM
+MT); `npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`
+38 files, 1,228 passed, 0 failed, 0 skipped (6:43 AM MT; 13 more than the trail's 1,215: the 12 of
+block.test.ts and the one line of limits.test.ts for the new file). NOT RUN: the whole `npm test`, the
+build, the dev ride (the paint is reached by no item of a ride: no word is handed).
+
+**READ OUTSIDE MY CHECKOUT.** The three approved pictures, each by `git show HEAD:<path>` to /tmp (never
+checked out, not committed); one call answered 503 and was asked once more.
+
+**A FAULT OF MINE.** My mail of about 6:27 AM MT (the neutral ring's three arcs) was stamped "6:30 AM MT"
+without a read of the clock: the stamp ran about three minutes ahead. The clock is read before this one.
+
+**QUESTIONS, each with my pick (I build on none before the lead's look).** (a) Strength: the plan's 35
+percent as built, or the offer (63 percent)? My pick: the offer. (b) On the wash (built) or under it? My
+pick: on the wash. (c) Round or the contact shadow's flat ellipse? My pick: round. (d) The word: `block`
+as the item's `mark` word of the S2 ring, the contract's and the scene's. (e) The Bombardier's Keg Lob
+(game-plan/ENEMIES-bosses.md l.375: three Landing rings, "Each fill closes inward as the keg's shadow grows in the
+ring, over 1.0 s") is met at level 3, before the block, and was not on the 3:56 AM list. My pick: mine,
+the same shade under a word of its own with the keg's size by the card's name, red first, a sheet.
+(f) NOT MINE: a body aloft is drawn standing on the ring's middle; the approved picture lifts it.
+
+## LAND 1, the Fox's dust trail: red first, on a dev lay, a sheet for each window; NOTHING WIRED (Dec 5, 2026, 6:14 AM MT)
+
+The order (the lead, 5:37 AM MT): "NEXT, YES: the Fox's dust trail, red first, a sheet to me." Sha of the
+paint and the sheets: 0deb19a87 (over fb29d052, main 739c642a). Then main 5c604899 (T46 landed, the lead's
+mail of 6:08 AM MT) merged by 301031d7b, and the dev ride's mend on it (below).
+
+**WHAT IS BUILT.** `src/world/marks/trail.ts`, read by `warning()` of paint.ts for the look `trail`
+(`TRAIL.look`) of an item that carries a `path` and no `line`: PUFFS OF DUST AND LOOSE FLECKS on the places
+the Runner will ride, from under its body to the path's end. Discs alone (so the scene keeps no new shape:
+a test holds "small discs alone"); no line, no outline, no fill, no glow, no colour of the danger palette.
+A whole puff is three soft lobes broader than tall, 0.44 L across (`puffL`), on a darker cast shade a
+little down the screen, with a paler heart; a small one is two lobes, 0.65 of that. What a place wears is
+read from that place's own coordinates alone (an integer grain of the place), at any tick: so the dust
+LIES STILL as the Runner rides it off its near end, and new puffs come at the far end; nothing slides, no
+edge travels (LR328 (7)). It reads no clock and no chance; it throws nothing on a path that is no list of
+places. It reaches the painter from NO builder: the scene lists no trail. The words that would hand it are
+question (a) below.
+
+**RED FIRST, and every edit of a test after its red.** 5:44 AM MT: `tests/world/marks/trail.test.ts`, 12
+tests, first red on a missing module (no test ran: no red of the tests themselves). 5:45 AM on a stub that
+lays nothing, with `TRAIL` in numbers.ts: 7 failed, 5 passed of 12. Then the painter: 12 passed. EDITS OF
+THE TESTS AFTER THAT RED: (i) the far-end line of "from the body that makes it ... to the trail's end" now
+asks dust within `gapMostL` of the last place (it asked `everyL`; the painter looks half of `everyL` to
+both sides of a place before it lays a puff, so the last quarter L cannot wear one without popping). (ii)
+A 13TH TEST, written after the sheet tool REFUSED the first stills ("the dust does not lie still: 58 px
+differ"): "stride by stride: no dust is taken away before the Runner's body is at it, and none comes late".
+Run RED on the then painter (12 parts came late at ridden 0: a small puff's presence hung on the whole
+puffs about it, which change as the trail grows); then amended to allow the flecks under the Runner's own
+body (they are kicked where it stands, by rule); then the painter mended (the small puffs are a second row
+that does not ask after the whole ones; a puff is laid only where the places to both its sides are all
+handed) and 13 passed. A real fault a still found and a test now holds.
+
+**PICKS (numbers.ts, `TRAIL`, each worded there with its undo).** PICK 47: every size, spacing, strength
+and bound of the dust (no line of the plan gives one). PICK 48: the three tones: THE GAME'S OWN DUST,
+MEASURED on the pack's frame `fx-steel/dust-2` (public/assets/common/common-0.webp of main 739c642a) over
+its pixels more than half opaque: `dust` its mean (185, 159, 128); `shade` its darkest tenth half way to
+black; `light` its lightest tenth half way to the neutral cue's off-white (`neutral_cue_inner_rgb`, read by
+name). THE HEART WAS MADE PALER AFTER THE FIRST STILLS: with the frame's own lightest tenth the puffs read
+1.15 to 1.38:1 against land 1's floor (wide, the trail's first still; a tool's figure, STATED); now on that
+still 1.33 to 1.63:1 wide and 1.25 to 1.97:1 on the upright phone (the least of any still: 1.18 and 1.21). LR290 (3) names 1.5:1 as the least a harmless cue is meant to have (its band
+is "not used to judge until it is proved on a pilot").
+
+**THE DEV LAY (nothing of the game reads it).** `dev/trail-lay.ts`: the fight's locked ring, the trail as
+the rules grow it (90 places, each from the one before by `fleeStep` of src/sim/boss/role.ts against a
+rider who stands; kept in `state.boss.own['runner.la1'].trail` as the fight keeps it) and A STAND-IN FOR
+THE FOX'S BODY: land 1's pack holds no picture of the Fox Plunder-Rider; the pack's Giant Boar Raider
+stands there with a boss's radii, and every sheet says so in its title. `dev/trail-hand.ts` hands the
+trail to the painter by hand right after the arena (over the floor and the band, under every body) and
+counts what it handed; `dev/trail-still.mjs` makes nine stills a window (floor, today, open, later,
+later-today, wall, wall-today, on, on-today) and throws where the handed count is not the asked one;
+`dev/trail-sheet.py` reads every figure from the DRAWN stills and writes no sheet where two stills are one
+picture or where the dust does not lie still. The stand-in's body is read back from the picture (a still
+against the still of the floor alone), never from the state.
+
+**THE SHEETS** (assets-src/marks/proof/, made on the tree over fb29d052, main 739c642a, BEFORE the merge
+of 5c604899; the READ lines whole in `trail-sheet-read.txt`):
+`Dusk Knight - Marks Fox dust trail wide on main 739c642a - 2524x2006.png` (1,660,537 B) and
+`Dusk Knight - Marks Fox dust trail phone upright on main 739c642a - 3580x2006.png` (2,183,333 B). Each:
+five stills at 100% (today; the trail; the same 20 strides later; 45 strides in, on the wall; the rider
+planted on the trail), eight places at 300%, the order, the plan's words (card l.175, l.177, l.178, l.233;
+LR290 (2)(3); LR328 (2)(7)(8)), what is built, the measure, my list of faults. NO APPROVED PICTURE AND NO
+FIXTURE DRAWS THE TRAIL (the card lists it "To be drawn", l.233; that EN5 and EN10 show the Fox's body
+alone is STATED from an earlier reading of mine).
+
+**READ FROM THE STILLS (a tool's figures, STATED: no test holds them; Chromium 159.0.8154.6 headless,
+software drawing).** MEASURED by the tool before each sheet: the stills differ, each from each (36 pairs
+of 9 stills a window; the pairs and their counts are in the read file).
+Wide, 1920x1080, 80 px to one L:
+- READ the path (FACTS.json): 90 places, 0.0533 L apart, 4.75 L from the first to the last; 80.00 px to one L
+- READ the dust of "open" (against "today"): 4829 px in 13 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.57 L across; its farthest pixel 0.21 L from a place of the path; 0.73 of the path's places under dust, the longest bare stretch 0.32 L; the puffs against their own floor 1.33:1 the least, 1.45:1 the middle one, 1.63:1 the most; 9 of 9 paler than their floor
+- READ the dust of "later" (against "later-today"): 4748 px in 14 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.53 L across; its farthest pixel 0.21 L from a place of the path; 0.70 of the path's places under dust, the longest bare stretch 0.37 L; the puffs against their own floor 1.18:1 the least, 1.36:1 the middle one, 1.63:1 the most; 9 of 9 paler than their floor
+- READ the dust of "wall" (against "wall-today"): 3599 px in 12 pieces of 6 px or more, 7 of them of 60 px or more (puffs), the broadest 0.71 L across; its farthest pixel 0.21 L from a place of the path; 0.58 of the path's places under dust, the longest bare stretch 0.75 L; the puffs against their own floor 1.20:1 the least, 1.35:1 the middle one, 1.48:1 the most; 7 of 7 paler than their floor
+- READ the dust of "on" (against "on-today"): 3678 px in 15 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.55 L across; its farthest pixel 0.21 L from a place of the path; 0.54 of the path's places under dust, the longest bare stretch 0.85 L; the puffs against their own floor 1.20:1 the least, 1.43:1 the middle one, 1.63:1 the most; 9 of 9 paler than their floor
+- READ the stand-in's body in "today": 16671 px, 1.77 L by 2.25 L; its lowest middle lies -0.02 L, +0.28 L from the place the page says the Runner stands on
+- READ the stand-in's body in "later-today": 16662 px, 1.76 L by 2.26 L; its lowest middle lies -0.03 L, +0.29 L from the place the page says the Runner stands on
+- READ the stand-in's body in "wall-today": 16595 px, 1.73 L by 2.26 L; its lowest middle lies -0.00 L, +0.29 L from the place the page says the Runner stands on
+- READ the ride: the body's picture moved +1.06 L, +0.01 L from "today" to "later-today"; the page says the Runner's place moved +1.07 L, +0.00 L
+- READ the trail's near end: the nearest dust lies 0.07 L from the Runner's place; dust within 2 px of the body's picture: yes
+- READ the dust lies still: about 33 places from the trail's middle to seven eighths of it (9266 px, no nearer the bodies' pictures than 3 px), "open" and "later" differ in 0 px; 2699 px of that are dust
+Upright phone, 1179x2556, 96.44 px to one L:
+- READ the path (FACTS.json): 90 places, 0.0533 L apart, 4.75 L from the first to the last; 96.44 px to one L
+- READ the dust of "open" (against "today"): 7310 px in 12 pieces of 6 px or more, 9 of them of 60 px or more (puffs), the broadest 0.81 L across; its farthest pixel 0.20 L from a place of the path; 0.74 of the path's places under dust, the longest bare stretch 0.37 L; the puffs against their own floor 1.25:1 the least, 1.60:1 the middle one, 1.97:1 the most; 9 of 9 paler than their floor
+- READ the dust of "later" (against "later-today"): 7030 px in 18 pieces of 6 px or more, 11 of them of 60 px or more (puffs), the broadest 0.81 L across; its farthest pixel 0.20 L from a place of the path; 0.71 of the path's places under dust, the longest bare stretch 0.27 L; the puffs against their own floor 1.21:1 the least, 1.45:1 the middle one, 1.87:1 the most; 11 of 11 paler than their floor
+- READ the dust of "wall" (against "wall-today"): 7496 px in 11 pieces of 6 px or more, 8 of them of 60 px or more (puffs), the broadest 0.74 L across; its farthest pixel 0.20 L from a place of the path; 0.73 of the path's places under dust, the longest bare stretch 0.27 L; the puffs against their own floor 1.31:1 the least, 1.52:1 the middle one, 1.87:1 the most; 8 of 8 paler than their floor
+- READ the dust of "on" (against "on-today"): 6528 px in 15 pieces of 6 px or more, 11 of them of 60 px or more (puffs), the broadest 0.61 L across; its farthest pixel 0.20 L from a place of the path; 0.68 of the path's places under dust, the longest bare stretch 0.37 L; the puffs against their own floor 1.25:1 the least, 1.53:1 the middle one, 1.96:1 the most; 11 of 11 paler than their floor
+- READ the stand-in's body in "today": 24071 px, 1.74 L by 2.24 L; its lowest middle lies -0.02 L, +0.27 L from the place the page says the Runner stands on
+- READ the stand-in's body in "later-today": 24117 px, 1.75 L by 2.25 L; its lowest middle lies +0.01 L, +0.27 L from the place the page says the Runner stands on
+- READ the stand-in's body in "wall-today": 24137 px, 1.75 L by 2.25 L; its lowest middle lies -0.02 L, +0.27 L from the place the page says the Runner stands on
+- READ the ride: the body's picture moved +0.03 L, +1.07 L from "today" to "later-today"; the page says the Runner's place moved +0.00 L, +1.07 L
+- READ the trail's near end: the nearest dust lies 0.02 L from the Runner's place; dust within 2 px of the body's picture: yes
+- READ the dust lies still: about 33 places from the trail's middle to seven eighths of it (13830 px, no nearer the bodies' pictures than 3 px), "open" and "later" differ in 0 px; 3975 px of that are dust
+
+**WHAT A FRESH EYE WOULD FAULT (no picture gets a number; kinds of kit/FAULTS.md; whole on the sheets and in
+`src/world/marks/dev/trail-faults.txt`).** D1 one thing reads as another: still pale round puffs can read
+as stones, cotton or footprints. D2 hard to see on bare earth and paving, which are the dust's own tone.
+D3 pop: a puff comes whole at the far end (about three new ones in a third of a second). D4 the trail does
+not say which way it is ridden but by the body. D5 bare stretches between puffs: a rider there is ON the
+trail and sees no dust under him. D6 a body hides the dust under it; and, seen on my FIRST upright stills
+(not on the sheet), a Runner that rides UP the screen hides the near two L of its own trail behind its
+picture (the stand-in is 2.25 L tall): the phone sheet therefore looks at a flight DOWN the screen. D7 a
+small puff may lie on a whole one. D8 flat material: at 300% a puff is three flat discs, popcorn more than
+dust; at 100% on the phone the hearts read near white. D9 is question (c).
+
+**QUESTIONS, each with my pick.**
+(a) THE HAND-OVER, for kit/REQUESTS.md once the look is taken: a `warning` item, look `trail`, id the
+fight's, x and y the Runner's shown place, size its body's radius, `path` the places of
+`fight.own['runner.la1'].trail` as {x, y}, nearest first; listed while the trail is not empty, after the
+arena and under the bodies. MY PICK: the row `warning` (a look of a row that exists; no new row).
+(b) Still dust, or a slow billow in place (LR328 (2) says "things in motion")? MY PICK: still first; look
+at it in a ride.
+(c) GAME-PLAN-settings.md l.120 gives a non-damaging cue's segments "dual edges" (graphite outside,
+off-white inside); LR290 (2) says "no closed outline". MY PICK: a puff of dust wears no edge.
+(d) The tone: one dust for the whole game (the first stills read 1.15 to 1.38:1 with it), or this paler
+heart. MY PICK: this paler heart, as on the sheets.
+
+**THE MAIN OF T46 AND THE DEV RIDE'S MEND.** Fetched, then main 5c6048991dc6201c6fff1fdd63265e876e0c529c
+merged (301031d7b, a merge, the trailer on it). `src/world/marks/dev/ride.mjs` mended as the lead wrote at
+2:50 AM MT: `viewOf` and `bar` on its own window rule, and the rule handed to `levelsSetup` as its sixth
+word. RUN ONCE on the merged tree, alone, 6:12 AM MT: `nice -n 15 node src/world/marks/dev/ride.mjs
+--level LA1.1 --out out/work/marks-paint/t46-check.json`: "clear after 39096 steps", exit 0 (the file
+deleted after). No test of mine runs that file.
+
+**MEASURED on the merged tree with the mend, each run alone, nothing beside it.** tsc (`nice -n 15 npx tsc
+--noEmit`): exit 0, 6:10 AM MT. The quick list (`nice -n 15 npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`): 37 files, 1,215 passed, 0 failed,
+0 skipped, 48 s, 6:11 AM MT (my last, 5:34 AM: 35 files, 1,165; + shapes-asked 34, + trail 13, + 3 tests of
+the floors' walls.test.ts that came with main 5c604899). **NOT RUN: the whole `npm test`, `npm run build`,
+any ride of the game with the trail (nothing is wired), the other windows, the other lands, a real GPU.**
+The stills were NOT remade after the merge. Disk: 4.5 GB free of 25 (df, 6:10 AM MT). Takes: 0 made, 0 kept.
+
+## LAND 1, B2, the lead's point 6: does any other mark of mine ask the scene a new shape every frame? NO, by a count (Dec 5, 2026, 5:39 AM MT)
+
+The lead's ruling of 5:37 AM MT on sheet 4 (8dca72d9; the look stands, picks 42 to 46 taken, C3 yes, C1 a
+row of Phase 3's look list with its cure `FUSE.stitchStep` 0, to be looked at IN MOTION once the word is
+wired; no hand-in now), point 6: "say in the report whether the caltrop patch's arc or any other mark of
+yours asks the scene the same way, by a count and not by reading."
+
+**MEASURED, `tests/world/marks/shapes-asked.test.ts` (new; 34 tests, 34 passed, alone, 5:38 AM MT; tsc exit
+0 after it).** Every mark of this part is laid over its whole life at 158 moments and at 1,572, and the
+distinct shapes the scene would keep for it are counted (its key `<shape>:<p0>:<p1>` of an `annulus` and
+a `sector`). A mark that asks by the moment has more of them the finer its life is cut. NONE DOES: every
+count is the same at both.
+
+| The mark over its life | shapes asked, at 158 and at 1,572 moments |
+|---|---|
+| a disk: tell, strike | 4, 3 |
+| a ring: tell, strike | 39, 5 |
+| a cone: tell, strike | 9, 9 |
+| a ring with its gap, tell | 35 |
+| a lane, square ends and round ends, tell | 3, 2 |
+| an event's ring with its gap, and its landing ring, tell | 39, 4 |
+| the pale line above the bodies: of a disk, of a cone | 1, 3 |
+| THE CALTROP PATCH, lying: alone, and one of a cast of four | 3, 3 |
+| the Great Barrel's ring with its fuse marks, tell | 32 |
+| an entry mark; a solid's tell; a neutral mark (plain, spark, aura, spot, bracket), tell and live | 0 each |
+| a boss's ring: warning, fight, dead | 5, 5, 5 |
+
+The patch's arc and the cast's one arc are straight pieces (`arcLine`): they ask none. The 39 and 35 of a
+ring's tell are the steps its advancing fill is held to, not moments. A test of each row holds the two
+counts equal and under the scene's 96, and one test holds that every row lays paint (none counts 0 for
+laying nothing). NOT red first: a measure and a guard written after the fact; that it WOULD be red on the
+fuse marks' first cut is STATED (the same count in fuse.test.ts was red there: 4,357).
+
+**What the count shows beside the question, STATED (a sum of rows; no scene was run).** The scene keeps 96
+such shapes (`src/scenes/level/view.ts` l.64) and lets ALL go once it holds more. One mark stays under it;
+three different big marks told at once do not (a ring 39 + a ring with its gap 35 + the Great Barrel 32 =
+106; rings of other sizes ask other shapes). That is as it was before this rev and costs remaking shapes,
+not a wrong picture; whether it costs a frame is not measured. The scene's, not mine: named here.
+
+## LAND 1, B2: the fuse marks' SECOND SHEET: cord, ash, bead, caps (Dec 5, 2026, 5:11 to 5:35 AM MT)
+
+For the lead's ruling of 5:11 AM MT on sheet 3 (31df349f): "THE THREE LONG ARCS STAY ... with four mends
+and a SECOND SHEET before any wiring". NOTHING IS WIRED: the word `fuse` still reaches a painter from no
+builder. On the working tree over 31df349f (main 739c642a merged).
+
+**The four mends, each held by a test written before the paint (MEASURED: red, then green).**
+- (i) THE CORD. Pale = twice the rim's pale line (`FUSE.cordOfPale` 2), in a dark surround that is ONE
+  unbroken band along a standing mark. Its middle 0.32 L inside the painted outline (was 0.24; PICK 42: the
+  ruling says "a little further in" and no number). STITCHES KEPT: I looked at the wide window at 100% and
+  they read as a twisted cord there (stills 1 to 4 of the wide sheet): a dark slant of 45 degrees across
+  the pale every two cord's breadths, 0.35 of a cord broad (PICK 43), counted from the mark's near end so
+  that none moves while the mark burns (a test holds that the stitches of a half-burnt mark are the whole
+  mark's). To take the ruling's other way (the breadth alone): `FUSE.stitchStep` 0; the test's "or none".
+- (ii) THE ASH. A third as broad as the standing cord with its surround (PICK 44: the ruling does not say a
+  third of what), the dark edge's colour at half strength, and laid ONCE: pieces of the circle end to end
+  and a half disc at its end, no part over another (a test counts one part at every place of it).
+- (iii) THE BEAD. Pale core two and a half cords across and never under 0.12 L (PICK 45; 0.15 L at the
+  stills' sizes), in its dark surround; behind it, over the ash, a pale flare that tapers to a point one
+  and a half bead's breadths from the bead's middle (PICK 46), in its own dark surround, never past the
+  mark's far cap.
+- (iv) ROUND CAPS at both ends of a cord and of its ash. The gap is still 17 degrees, now from cap's tip to
+  cap's tip (a test reads it off the paint).
+
+**MY SLIP ON THE FIRST SHEET, corrected.** Sheet 3 and its fault B5 said the bead was "6 px across at 100%
+in the wide window and 8 on the phone". It was not: its pale core was 0.12 L across (about 10 px wide, 12
+on the phone). `fuse-sheet.py` had divided the bead's pixels by a span of bearings broader than the bead:
+an average, not a breadth. The tool now walks across the line along the ring's radius, bearing by bearing,
+and finds the burning end by the broadest pale (the bead), not by the end of a run of pale.
+
+**Q3, THE BURN'S SENSE: one way, none to mend.** What stands, stands from 12 o'clock CLOCKWISE; its end
+runs BACK, against the clock, to 12 o'clock. So turn: the lingering patch's arc (`paintPatch`: from -HALF
+to -HALF + TURN x left), the one arc of a cast (`wipeRuns`: the places whose bearing from 12 o'clock
+clockwise is less than TURN x left), and the fuses (the last cord clockwise burns first, each from its far
+end back). A new test holds the patch's arc and the fuses to that one sense at a quarter and at three
+quarters of the time gone (MEASURED). Outside my folders I searched src/ui, src/scenes, src/world and
+src/app for another arc that drains (sector, arc, conic, wipe, cooldown) and found none: the effects'
+banner arcs are fixed segments. STATED by that search; no file outside my folders was run for it.
+
+**A fault of my own first cut of this rev, found before the stills were kept (MEASURED).** I first laid the
+cord and the ash as ONE piece of a circle each, as long as what stands. The scene keeps a shape for every
+pair of numbers a piece of a circle is asked with (`src/scenes/level/view.ts`, `dynamicShape`; it drops
+them all past `DYNAMIC_SHAPES_KEPT`), so a line that grows shorter every frame would make a new shape
+every frame: this is why `arcLine` exists. Red: over 1,571 moments of one tell the marks asked 4,357
+shapes. Mended: the pieces are the mark's run halved again and again (`FUSE.halvings` 8), the same few at
+every moment, at most 3 x 9 + 1 = 28; what the least piece leaves is shorter than the bead's radius and
+lies under the bead (two tests). `arcLine` itself was not usable for the cord: its straight pieces stand
+up to an eighth of the line's breadth outside the circle, and the test of the cord's side caught it.
+
+**Red first, MEASURED.** `tests/world/marks/fuse.test.ts`: 12 tests before, 20 now (limit `READ_LIMIT_MS`).
+5:15 AM MT, before any paint: 11 failed, 7 passed of 18 (the 6 old tests that name a place of the marks
+were rewritten to the cord's geometry first; of the 6 new ones 5 failed; the stitches' test PASSED AT ITS
+RED, by its "or none" branch, since no number of a stitch stood yet: it first tested anything once the
+painter laid stitches). Then the two shape tests red (4,357 against 28) before `pieces`. EDITS OF A TEST
+AFTER ITS RED, each a fault of the test, not of the paint: (1) the place the cord is asked ACROSS was
+taken at a fixed angle and could fall on a stitch: `between()` now finds the middle of the pale between
+two stitches; (2) the ash's "laid once" stopped short of the far cap's middle, where a piece and its half
+disc meet edge to edge and a place on that edge counts both; (3) the ash behind the flare is asked a
+surround and a half past the flare's tip, not at 1.15 flares (0.003 L of room); the breadths read in
+steps of a twentieth of a cord are allowed that step; (4) the sense test reads the patch's arc at its own
+place (`PATCH.arcInsetL`); (5) an unused constant removed (tsc said so).
+
+**The stills and the sheets (STATED: a tool's figures off stills; the tests hold the paint).** 18 stills by
+`node src/world/marks/dev/barrel-still.mjs --lands LA1 --windows wide,phoneUpright`, alone, 5:31 to 5:32
+AM MT, the same nine shots a window as sheet 3. Sheets by `dev/fuse-sheet.py` (commands in
+`assets-src/marks/proof/MADE.txt`), the same frames as sheet 3 (wide: first, 2.5, 1.5, 0.5 left; phone:
+first, 1.5, 0.5), eight places at 300% (one changed: 12 o'clock, an ash's end beside a cord's cap, in
+place of the third mark burning). MEASURED by differ.py: 36 pairs of 9 stills differ, each window. READ
+(`fuse-sheet-read-2.txt`): the line's middle 0.32 L (wide) and 0.31 L (phone) inside the painted outline;
+across the line, wide then phone, px: the cord's pale 5.2 and 6.2 (the rim's pale line 2.2 and 3.0), the
+cord with its surround 9.8 and 11.8, the ash 3.2 and 4.0 (0.33 and 0.34 of the cord), the bead's pale core
+12.0 and 14.0 (0.150 and 0.145 L), the bead with its surround 16.0 and 20.0; the ash laid 0.50 of the way
+from the floor to the cord's dark; the gaps 17.0, 18.2 and 17.5 degrees (the middle one lies between two
+ashes, which end short of a cord's cap: fault C5). The bead reads 179.0 degrees for 1.5 left where the
+paint puts it at 180.0 for exactly 1.5: the dev page draws half a tick after the tick asked (one tick is
+a forty-eighth of a mark); the same degree in every still. The phone sheet's places are 176 x 110 px of
+the still (the wide's 190 x 120) to stay under 3,000,000 B.
+
+**What a fresh eye would fault (my list; on the sheets; `dev/fuse-faults.txt`).** Of sheet 3's list: B1
+mended by cord, stitches and place (what stays is the three separated arcs, RULED); B2 mended; B3 RULED
+yes; B5 mended, its sense RULED; B8 mended. C1 the stitches are 1 to 2 px at 100% and uneven round the
+ring; may shimmer under a moving camera (not shown). C2 late in the tell the faint ash is lost on dark
+ground, so the eye reads one mark and not "three, two gone" (what the ruling asks; named). C3 = B4, stays:
+in the last tenth of a second the fill's head lies ON the marks' line, and reads as a fourth cord in the
+bare places; a little sooner than on sheet 3, the line being 0.08 L further in. C4 the flare is a thorn of
+2 to 3 px at 100%. C5 the gap between two ashes reads 18 degrees, between two cords 17. C6 = B6, stays:
+a body on the burning end hides bead and flare. C7 = B7, stays. C8 EN9-3's fuses are tan with orange
+sparks; these wear the danger palette, by rule.
+
+**RUN, MEASURED, on this tree (5:33 to 5:34 AM MT, each alone, niced).** `npx tsc --noEmit`: exit 0.
+`npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`:
+35 files, 1,165 passed, 0 failed, 0 skipped (1,157 before, and 8 new tests). NOT RUN: the whole
+`npm test`, `npm run build`, any ride (nothing is wired; a sheet for a look, not a hand-in for a train).
+Disk: 4.8 GB free. Takes: 0 made, 0 kept.
+
+**Ruled 5:11 AM MT and not mine to do here.** Q4: the barrel with its three fuse states is the giants'
+painter's picture. Q5: the scene hands `mark = 'fuse'` in T48, the word rides the contract's sha. Owed by
+me in T48 as before: each patch's wash whole through `wash` (seam G1), red first.
+
+## LAND 1, B: the Great Barrel's three fuse marks, red first, on a dev lay; a sheet to the lead first (Dec 5, 2026, 4:46 to 5:10 AM MT)
+
+For the lead's order of 3:56 AM MT, point 3, and its word of 4:49 AM MT ("NEXT: YES, the Great Barrel's
+three fuse marks and states, red first, a sheet to me"). NOTHING IS WIRED INTO THE GAME: the word `fuse`
+reaches a painter from no builder; the dev lay writes it by hand. On the working tree over d3ad259c (rev
+A2; main 739c642a merged). The Great Barrel is the STRONGER Bombardier's card (Bo4): no fight of this
+main lays it (the role stands on the trial t46 alone, read there and not built on).
+
+**Since A2, from the others.**
+- `/root/boss_roles_builder`, 4:47 AM MT: both facts of A2 YES (one `liveAt` and `endAt` for every patch
+  of a Fall Back; `lingering` writes one `group` and one `again.every` on all: one Graze a clock for the
+  whole cast). NOT held by it: that two casts never stand at once with overlapping discs. Two casts are two
+  groups and two clocks; a rider where they overlap can take a Graze from EACH (STATED by it, not
+  measured). So a wash laid twice where two casts overlap says what is true there: nothing to mend.
+  UNKNOWN to it: the breaker's crack, the lords' ground, enemies' pools and clouds.
+- The lead, 4:49 AM MT: Q1 THE FIXTURE'S STRIPES STAND (GAME-PLAN-settings.md l.136: a glyph's own size
+  and every line weight are not scaled); the offer stays a dev offer; G6 and G3 are look findings of Phase
+  3. Q2 the hand: yes. Q3: no fade, four rings in the tell. G1 (the seam) is cured in T48 with the one wash.
+- THE LINE I MEANT where my A2 mail wrote "LR379" for the hatch: line 379 of `game-plan/LEAD-RULINGS.md`,
+  which is ruling LR292 ("Two marks that an entry mounts in one shared stripe are one mark at two sizes
+  ... the two patches are one hazard"), beside l.377, LR290 (1) (the stripe is danger's alone). I wrote a
+  file's line as a ruling's number: my fault. (The mail's own text is not before me at the writing: this
+  is read back from the file.)
+
+**Red first, MEASURED.** `tests/world/marks/fuse.test.ts`, 12 tests (limit `READ_LIMIT_MS`); the word is
+laid on the item by hand. Before a line of the painter: the file failed whole (`FUSE` is not defined).
+After the painter's first lay: 5 failed, 7 passed; then the mends below; then 12 passed. (The clock was not
+read at each run: all between 4:46 and 4:55 AM MT.)
+Edits of the test AFTER its red, each said: (i) the place of the marks' line: first asked at the patch's
+arc's inset; there the bead did not lie inside the pale edge, and on the first stills a burnt mark's dark
+line ran into the rim's dark edge as one thick rim; the painter's number moved to 0.24 L (FX6-6's rim
+notch) and the test asks `painted - max(FUSE.insetL, dark + pale + surround + bead)`; (ii) "nothing beyond
+a wall": the farthest place of a box was reckoned wrongly by me (now by the box's true corners); (iii) a
+file's name in a comment (`game-plan/boss-cards/LA1-borderland-keep.md`).
+What the 12 hold: the card names count and time (3 asked of it); whole marks with bare rim between; a
+longer tell (first loop, ENEMIES-bosses.md l.146) wears them whole till their time; they burn one after
+another, the last clockwise first, from the far end back; a burnt mark keeps its dark line and the gaps
+stay bare; one bead, broader than the line, at the burning end and nowhere else; marks and bead inside the
+two edges, the edges at every moment; nothing beyond a wall that cuts the mark; the strike is the mark's
+own part for part; ring, lane and wedge with the word are painted as with none; the line above the bodies
+(R123) is the pale edge alone; no clock: the tell's share parted evenly, nothing thrown.
+
+**What it holds.**
+- `src/world/marks/numbers.ts`: `FUSE` (l.408) and `fuseCard()` (count by `kitNumber('Bo4','Tell','count')`,
+  the ticks of each by `kitCardNumber('Bo4','Tell','time_s')` and `sim_step_hz`; null and no throw where
+  the data names none).
+- `src/world/marks/paint.ts`: `Fuses`, `fusesOf` (word `fuse`, in its tell, a whole round card), `fuseMarks`
+  (after the front, before the two edges; darks, then pales, then the bead), `paintDanger(..., fuses)`.
+  An item without the word is painted part for part as on d3ad259c (the quick list's other 1,144 stand).
+- `src/world/marks/dev/`: `barrel-lay.ts` (the card by the data's names; the word by hand into
+  Hazard.mark.kind), `pack-state.ts` (lay `barrel`, `left`, `first`), `barrel-still.mjs`, `fuse-sheet.py`,
+  `fuse-faults.txt`.
+
+**PICKS (3 of the look, 1 of the dev lay).**
+- PICK 39 (numbers.ts l.377; no fixture of mark_paint.py and no approved picture draws a fuse mark on the
+  ground; nearest words ENEMIES-behaviours.md l.281 "a bright bead runs along the rim", l.55 with
+  mark_paint.py l.329, the patch's arc): the marks are ONE arc inside the rim parted in as many as the card
+  counts: a pale line in its dark surround; inset 0.24 L (mark_paint.py l.290 to l.292, FX6-6's rim
+  notch); 17 degrees of bare rim between (l.294, FX6-6's ticks); the first gap at 12 o'clock; the last
+  clockwise burns first, from its far end back; a bead at the burning end. Wash, fill (way B), edges stay.
+- PICK 40 (l.399; the card says "burn down", no line says what is left): a burnt mark keeps its dark
+  surround as ash, so three are counted at any moment. To undo: one line of `fuseMarks`, one test.
+- PICK 41 (l.403; trial t46's bombardier.ts, `jarsOfTell`): the time is counted back from `liveAt` less
+  the sink's `now`; a first loop's 0.2 s more wears them whole; with no clock the tell's share, evenly.
+- PICK (dev only, pack-state.ts `BARREL`): the ring's middle up and right of the rider so that he stands in
+  it and the whole rim is in both windows; four bodies on the rim.
+
+**The sheets (assets-src/marks/proof/), by `dev/fuse-sheet.py` off 18 stills of `dev/barrel-still.mjs`**
+(taken ALONE, written 4:53 to 4:55 AM MT; Chromium 159.0.8154.6 headless, drawn in software; by
+`packDev.png()`, the page's own true draw, not window.game.draw()):
+- `Dusk Knight - Marks Great Barrel three fuse marks Bo4 land 1 floor wide at 100 and 300 percent dev lay
+  on main 739c642a - 3300x1573.png` (2,851,173 B): at 100% the first loop's first frame and 2.5, 1.5, 0.5
+  marks' time left; eight places at 300%.
+- `... upright phone ... - 3026x1638.png` (2,952,649 B): at 100% the first frame, 1.5 and 0.5 left (a
+  fourth would pass 3,000,000 B: 2.5 left is there at 300%); the same eight places.
+- Beside them: the order, the card's words, the family's, the picks, the approved EN9-3 (a part of
+  `references/approved/Dusk Knight - Approved - EN9 - Stronger forms of bosses A - 1672x941.png`, made
+  smaller: the barrel with three lit fuses on its lid), the read, my faults. `fuse-sheet-read.txt`: the read.
+- MEASURED by the tool before each sheet was written (differ.py, `refuse_equal`): all 9 stills of a
+  window differ, each from each, in the cut shown: 36 pairs a window, the least 7,194 px (wide, 1.5 left
+  with and without bodies) and 10,275 px (phone, the same pair).
+- READ off the stills (a tool's figures, STATED, held by no test; the tests hold the rule): the painted
+  radius 3.97 L (wide) and 3.96 L (phone); the marks' line 0.235 and 0.222 L inside it (asked 0.24);
+  3 bare places of 16 degrees, 1.03 to 1.04 L, about 120, 240, 360 degrees; the pale line 2.3 px (wide)
+  and 3.2 px (phone) broad, 6.3 and 7.6 px at the bead; the pale line left as a share of the first
+  frame's: 0.83 / 0.47 / 0.19 / 0.04 (wide) and 0.82 / 0.47 / 0.18 / 0.04 (phone) with 2.5 / 1.5 / 0.5 /
+  0.1 marks' time left (thirds would be 0.83 / 0.50 / 0.17 / 0.03); it ends 300, 180, 60, 19 degrees
+  clockwise from 12 o'clock; the bodies about 44, 118, 180, 290 degrees (a standing mark, a gap, the
+  burning end, a burnt mark).
+- LOOKED AT by me: the wide sheet whole at full size in five pieces; the phone sheet whole at half size and
+  its panel of words at full size.
+
+**What a fresh eye would fault (kinds of kit/FAULTS.md; no number), `dev/fuse-faults.txt`, on the sheets.**
+B1 a standing mark is the rim's own line a quarter of an L inside it: two outlines, no part looks like
+a fuse, and three separated arcs are the plan's form of a harmless ring (LR162 with LR328); B2 the ash is the boldest line on the ring: the eye counts what is gone; B3 two clocks in one ring
+(the fill and the fuses); B4 in the last frames the fill's head comes up under the marks' line: five lines
+within a third of an L; B5 the bead is small and runs anticlockwise; B6 a body on the burning end hides the
+bead (the marks are on the ground; the line above bodies is the pale edge alone); B7 the count needs the
+whole rim on the screen; B8 a mark's ends are cut square. NOT SHOWN: the barrel (a picture, not made), the
+Bombardier, the hisses, motion, the strike, a ring a wall cuts, other lands.
+
+**MEASURED on this tree (5:03 to 5:05 AM MT).** `npx tsc --noEmit`, niced, alone: exit 0. The quick list
+`npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`,
+niced, alone: 35 files, 1,157 tests passed, 0 failed, 0 skipped (1,144 on d3ad259c, these 12, and one of
+limits.test.ts, which holds a test a test file).
+NOT RUN: the whole `npm test`, `npm run build`, the rides (no file of the game reads the word; the hand-in
+for a train rides T48 with A2). Takes: 0 made, 0 kept.
+
+**QUESTIONS, each with my pick (nothing is wired before the lead's look).**
+- Q1 the form: three long arcs inside the rim with a bead and ash, as built; or three short fuse glyphs at
+  one place of the rim (nearer the approved barrel's three cords). PICK: the arcs (a count that is read
+  from any side of the ring), with the ash laid thinner than a standing mark if B2 is called (one line of
+  `fuseMarks`). Against my own pick, said in B1: three separated arcs of a ring are also how the plan draws
+  a HARMLESS ring (LEAD-RULINGS.md l.219, LR162 read with LR328); these wear danger's colours inside
+  danger's closed loop.
+- Q2 the fill from the middle stays beside the fuses (the family's way B, ENEMIES-behaviours.md l.51).
+  PICK: yes; the card names "one Landing ring" and adds the fuses to it (B3 and B4 stand as faults).
+- Q3 the burn runs anticlockwise from 12 o'clock, as the patch's arc drains (FX8-4). PICK: keep: one law
+  for every line on a rim that tells time left.
+- Q4 the barrel itself "with its three fuse states" (ENEMIES-bosses.md l.413; LA1 card l.233, "To be
+  drawn") is a picture: NOT MINE. PICK: the effects' painter, with the kegs.
+- Q5 FOR kit/REQUESTS.md, when the look is yes: the scene hands the item's `mark` = `fuse` for the hazard
+  the Great Barrel lays (as `patch`); count and time I read from card Bo4 by name; `liveAt` is on the item.
+
+**NOT DONE.** Nothing wired. The Fox's dust trail is next, then the falling block's shadow, the entry marks
+of Call to Arms and Rookery Call, the Roar's gust. Owed in T48: the patch's wash laid whole (G1), A2's
+hand-in with one whole run; the dev ride's mend (messages of 2:50 AM MT) when T46 has landed.
+
+## LAND 1, A2: the caltrop patches of one cast as ONE field, red first, on a dev lay; the second sheet to the lead first (Dec 5, 2026, 4:22 to 4:45 AM MT)
+
+For the lead's ruling of 4:22 AM MT on sheet 1 (Q1 yes: "ONE outline about the union of the cast's discs,
+the wash laid ONCE over the union (an overlap no darker than the rest), the stripes on the one lattice as
+now"; two facts first; one offer of stripes; F6 in one line). NOTHING IS WIRED INTO THE GAME: the words
+`patch` and `cast` reach a painter from the scene in T48 at the soonest (the scene's builder's mails of
+4:27 and 4:40 AM MT).
+
+**The two facts, as the rule is written (my reading of the files on the tree of main 739c642a; asked of
+`/root/boss_roles_builder` at 4:25 AM MT, no answer at the writing).**
+- (a) The four patches begin and end on the same step: YES. `src/sim/boss/marksman.ts` l.704 to l.707: one
+  `liveAt` and one `endAt` are reckoned once and written into all four hazards. So ONE arc for the cast.
+- (b) ONE Graze a second for the whole cast, not one a ring. `src/sim/boss/role.ts` l.458 to l.474
+  (`lingering`: the four are one group, the first patch's id, landing again at most once in
+  `lingering_ground_every_s`); `game-plan/ENEMIES-bosses.md` l.158 ("touching any number of patches of the
+  same attack is one Graze at most once a second, on one shared clock"). The card's own l.338 reads both
+  ways; the rule took l.158. One field promises what the rule does.
+- F6 in one line: `game-plan/ENEMIES-behaviours.md` l.55 has the tell be the attack's own and the stripes
+  and arc stand while live, and l.338 has the caltrops "land in the four rings": the plan begins stripes and
+  arc with the landing, on the first live frame, and names no fade between the two.
+
+**Settled with the scene's builder (its mails of 4:27 and 4:40 AM MT; all for T48, red first, nothing in
+its T47 sha).** `cast?: readonly { x, y, r }[]` on a hazard's item whose `mark` is `patch`: the card's discs
+(not grown) of every LIVE patch of its Hazard.group, its own among them, ascending hazard id, ONE array a
+group a picture (read, never kept), absent where a patch stands alone or is in its tell; the second item
+(`line`, R123) carries the same array; the items that carry the same `cast` array are ONE wash at the view's
+gate. The contract's line is the contract's builder's or the lead's.
+
+**Red first, MEASURED.** `tests/world/marks/patch.test.ts`, a second `describe` of 9 tests (limit
+`READ_LIMIT_MS`); the `cast` is laid on the item by hand (the contract lacks the field).
+4:27 AM MT, before a line of the painter: 5 failed, 14 passed of 19 (the wash laid twice in an overlap, a
+stripe laid twice, the edges inside a neighbour, one arc about the cast's middle, a wall's cut); green from
+the start: a cast of one or none is the patch alone, a broken cast throws nothing, the cost bound.
+4:36 AM MT, the ninth (the pale line above the bodies, R123): 1 failed, 19 passed of 20, then the mend.
+After the painter: 20 passed.
+Edits of the tests AFTER their red, each said: "ONE outline" reads the edges at a quarter of the time and not
+on the strike's first tick (there the dark edge is laid pale, the rim's accent: my test asked the dark
+colour of it); "ONE arc" asks more than 20 places of the line at nine tenths gone where I had typed 50 (37
+stood: the hand's last tenth is a short piece of a long line, see G3); "a wall cuts the field" lets a place
+lie the round cut's own hair (`STRIP.rimOff` of the pale edge) into the wall, as the cut of every mark does;
+a debugging print was put in and taken out.
+
+**What it holds.**
+- `src/world/marks/paint.ts`: `castOf` (the word read as a thing that may not be there; fewer than two
+  discs, a disc that is none, or the patch's own not among them: the patch alone, nothing thrown, nothing
+  kept), `shareOf` (PICK 37), `middleOf` and `wipeRuns` (PICK 38); `paintPatch` takes the middle the arc
+  drains about; `dangerOf` and `lineOf` add the share to what cuts the mark. A patch with no cast is laid
+  part for part as on d8f95746 (the eleven tests of sheet 1 stand unchanged).
+- `tests/world/marks/patch.test.ts`: the nine tests.
+- `src/world/marks/dev/`: `patch-cast.ts` (the cast by hand on the dev page; the offer), `pack.ts` and
+  `pack-state.ts` (the lay `patch` takes `cast`, `offer`, `place`), `patch-still.mjs` (ten more stills),
+  `field-sheet.py` (the measure, the sheet, `--places`), `field-faults.txt`.
+
+**PICKS (4).**
+- PICK 37 (paint.ts, `shareOf`; the ruling of 4:22 AM MT says what is seen, not how four items lay it): each
+  item paints its share of the union, parted at the straight lines through the crossings of two painted
+  outlines; wash, stripes, both edges, the arc and the line above the bodies are cut alike.
+- PICK 38 (paint.ts, `middleOf`, `wipeRuns`; the ruling names no middle and no way of draining;
+  mark_paint.py l.329): the arc is wiped as by a clock's hand about the mean of the discs' middles,
+  clockwise from 12 o'clock; for one disc that is the fixture's own. To undo: drain by length (G3).
+- PICK (paint.ts, `castOf`): a cast that is broken is no cast; a patch whole inside a greater one of its
+  cast lays nothing, of two that are one disc the first of the list lays it.
+- PICK (dev only, patch-cast.ts OFFER; patch-still.mjs PLACES): the offer is twice the fixture's step and
+  twice its width; the palest and darkest places are those `field-sheet.py --places` reads on the ground
+  both windows show about the lay's rider.
+
+**MEASURED.** tsc 0 (alone); the quick list `npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`, niced, alone: 34 files, 1,144 tests
+passed, 0 failed, 0 skipped (1,135 on d8f95746 and these 9). Pieces by `MARKS_PATCH_SAY=1`: the four
+patches of the test's cast lay 100, 130, 151 and 120 pieces of stripe (190 to 354 parts in all; 71 for a
+patch alone); the bound `CAST_PIECES_MOST` 320 was typed before the build and stands.
+The sheets' figures are a tool's reading of stills: STATED (assets-src/marks/proof/MADE.txt, top entry;
+field-sheet-read.txt). The stills of each sheet were PROVED to differ before it was written (27 pairs a
+window, MEASURED by the script).
+
+**Faults, my own list (on each sheet, dev/field-faults.txt).** G1 a seam one device pixel wide, about 4 of
+255 darker, at each join, where the two shares' washes lap (cure settled with the scene: one wash a cast in
+T48, then the wash is laid whole and only stripes and lines are parted: one line of `dangerOf`, red first
+then); G2 the arc reads as a second outline when just laid; G3 the hand does not drain the line evenly by
+length (a twentieth left at nine tenths gone); G4 the tell is four crossing rings that become one field in
+one frame; G5 the outline keeps the four discs' cusps (it is the ground that hurts); G6 the offer reads as
+stripes at 100% but is broader than the dark edge and departs from the fixture; G7 flagstones under the
+wash are hard to read.
+
+**NOT RUN / NOT DONE.** No whole `npm test`, no `npm run build`, no ride (the dev ride's mend rides T47 with
+T46's main). Nothing wired; no cast aslant or cut by a wall in a still (tests hold the cut); the line above
+the bodies is in no still (the scene's switch is off); motion; other lands. The wash laid whole for T48 is
+not built (it would double on today's scene).
+
+## LAND 1, A: the caltrop patch's stripes (FX8-4), red first, on a dev lay; the sheet to the lead first (Dec 5, 2026, 3:57 to 4:21 AM MT)
+
+For the lead's ruling of 3:56 AM MT, point 3 (the first of six, in the order a player meets them: the
+Quarrelmaster, level 2). NOTHING IS WIRED INTO THE GAME: the painter paints a patch only where a live round
+item's `mark` says `patch`, and no builder writes that word (numbers.ts, PATCH.word: mine until ruled).
+
+**Red first, MEASURED.** `tests/world/marks/patch.test.ts`, 11 tests, limit `READ_LIMIT_MS` (limits.ts).
+4:04 AM MT, before a line of the painter: the file failed whole (`TypeError`, `PATCH` of numbers.ts did not
+stand). With the numbers alone and no painter: 3 failed, 8 passed (the stripes' strength 0.32 where the plan
+says 0.82; no arc; no arc with no clock). After the painter: 11 passed.
+Edits of the test AFTER the red, each said: the bound of "no stripe lies outside the two edge lines" is the
+pale edge's outer side (I had typed its middle); the share of the floor a stripe covers is reckoned with the
+seam's width on both sides; `PIECES_MOST` 120 was added when my first build, through the circle cutter of
+the walls, laid 282 pieces for one patch (now 71 for a 0.7 L patch at 1/80 L to a point, MEASURED by the
+test's own `MARKS_PATCH_SAY=1`); `MARKS_PATCH_SAY` prints that count.
+
+**What it holds.**
+- `src/world/marks/paint.ts`: `paintPatch` (the wash of a live mark; stripes of `Core stroke`, each one box
+  with a right triangle and a piece to the rim at each end, none over another; one pale arc in its dark
+  surround, from 12 o'clock clockwise, whole when laid, drained as the live time is spent; the two edges of
+  every danger mark, the strike's first frame as every mark has it); `patchOf`, `spentOf`, `segment`; routed
+  in `dangerOf` through the same cut sink as every mark, so a wall cuts a patch as it cuts a disc. Tells,
+  rings and lanes with the word are painted as with none.
+- `src/world/marks/numbers.ts`: `PATCH`, and `stripeStrength` read by name (`core_stroke_strength`).
+- `src/world/marks/hole.ts`: `right` and `equalSided` exported (no change of what they do).
+- `src/world/marks/dev/`: `patch-lay.ts` (four hazards of card M3 by the data's names, the word by hand),
+  `pack-state.ts` (the lay `patch`), `patch-still.mjs` (the stills), `patch-sheet.py` (the measure and the
+  sheet), `patch-faults.txt` (my list, written on the sheet).
+
+**PICKS (4).**
+- PICK 34 (numbers.ts): the stripes' lean, step and width and the arc's inset are the fixture's own
+  (research/round6/tools/mark_paint.py l.325 to l.329, l.35; GAME-PLAN-settings.md l.136 "The fixtures are
+  those of ... mark_paint.py"); they stand in no table of src/data, so they are typed once there.
+- PICK 35 (numbers.ts): the stripes of every patch lie on ONE lattice of the ground, so the overlapping
+  patches of one cast wear stripes that meet (no line of the plan says where a stripe begins). To undo: the
+  lattice about each patch's own middle.
+- PICK 36 (numbers.ts): the stripes at the plan's 0.82 (GAME-PLAN-settings.md l.137 "a patch's stripes are
+  Core stroke at 0.82 strength") in both looks of the marks, not at the approved fill's 0.32.
+- PICK (paint.ts, `spentOf`): an item or a sink with no clock wears the arc whole: a patch never tells less
+  time than is left, and nothing throws.
+
+**The sheets (to the lead first), 0 takes made, 0 kept: code.** Two, land 1's floor, the wide window and
+the upright phone, each at 100% and 300%: the tell, live just laid, half gone, nine tenths gone, as the game
+draws it today (no word), and under three bodies; beside the plan's words and the DRAFT of round 5 (no
+approved picture shows FX8-4). Under `assets-src/marks/proof/` (MADE.txt, top entry):
+`Dusk Knight - Marks striped lingering patch FX8-4 tell three live states today and under bodies land 1 floor wide at 100 and 300 percent dev lay on main 739c642a - 2054x1343.png`
+and `... upright phone ... - 2486x1371.png`.
+- THE STILLS DIFFER, read by the sheet's tool before it wrote: 21 pairs of seven stills a window; the least
+  5,574 of 111,652 px (wide) and 8,086 of 160,146 px (phone), both live-50 against bodies-50.
+- A FAULT OF MY OWN THE SHAS CAUGHT: the first stills (4:08 AM) had the four worded states byte for byte
+  equal to the still with no mark: my hand-made mark had no `from`, and the scene shows a hazard with a mark
+  only from that tick (src/scenes/level/footprint.ts, `isGround`). Mended in `patch-lay.ts` (the tell's
+  first tick); the stills were made again and every sha differs.
+- Read from the stills by `patch-sheet.py` (its figures, STATED by the rule of 2:20 AM: no test holds a
+  figure of a still; `patch-sheet-read.txt` beside the sheets): painted radius 1.16 L (wide) and 1.17 L
+  (phone); the arc 0.16 and 0.17 L inside the painted outline; it stands on 1.00, 0.50 and 0.10 of the turn
+  at 0, 0.5 and 0.9 of the time gone (0.997, 0.500, 0.097 wide; 0.999, 0.499, 0.097 phone), and on 0.000
+  with no word; stripes 0.156 L (wide) and 0.150 L (phone) apart across, rising 58 and 57 degrees to the
+  right; that wave is 0.58 and 0.67 of what the mark changes in a square inside the arc, and 0.09 and 0.06
+  where there is no word.
+- HELD BY THE TEST on the painter's own raster: the strength, the gaps, nothing outside the edges, the
+  stripes and outline the same at every share, the arc's length by the share, its place clear of the pale
+  edge, one lattice for two patches, nothing beyond a wall, the tell and other shapes unchanged, no throw.
+
+**What a fresh eye would fault (kinds of kit/FAULTS.md; no number: rule 6).** `dev/patch-faults.txt`:
+F1 the lens: where the patches of one cast overlap (painted radius 1.17 L, middles 1.4 L apart) the rim and
+the arc of the patch below show through the one above: a chain of rings, not one field (visible seam or
+edge; parts pass through each other). F2 the arc reads as a second, smaller outline (one thing reads as
+another). F3 at nine tenths gone the arc's last piece lies where the next patch's rim crosses it. F4 it does
+not match the draft: steeper and thinner stripes, the line inside the rim (the fixture's, which the plan
+names). F5 the floor is hard to read under wash and stripes, nearly gone in a lens. F6 from tell to live the
+growing ring goes and stripes, arc and bright rim come in one frame (not seen in a still). F7 on the wide
+window a stripe is 4 to 5 px: from far a rose haze. NOT SHOWN: land 1's darkest floor apart; the
+Quarrelmaster's own body; motion.
+
+**Questions, each with my pick.**
+- Q1 (F1, F3): one outline for the patches that overlap: the rims and stripes of the union, no line inside
+  it, and one arc a patch only where its turn lies outside the others. My pick: YES, as a rev of its own,
+  red first, after you have looked. It NEEDS THE SCENE: a painter is handed one item at a time (paint.ts,
+  `hazard(it, sink)`) and the contract's item says no group (src/contracts/world.ts), so the scene would
+  hand each patch the discs of its cast as it hands the walls that cut a mark: a request, not built.
+- Q2 (the word): who writes `patch`. My pick: the scene's item says it for a live hazard that is lingering
+  ground (`Hazard.again` set: role.ts `lingering`), until R71's field carries the card's own word.
+- Q3 (F2, F4): the arc on the rim as the draft has it, or inside as the fixture has it. My pick: inside, the
+  fixture's (the plan names the fixture; a line on the rim would be a third line on the two edges).
+
+**MEASURED on this working tree (over 7d9b0f11, main 739c642a merged), 4:17 to 4:18 AM MT.** `npx tsc
+--noEmit -p .` exit 0, alone. My quick list (`npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`), alone: 34 files passed, 1,135 tests
+passed, 0 failed. NOT RUN: the whole `npm test`, `npm run build` (a sheet to look at, not a hand-in for a
+trial: the hand-in for T47 or T48 carries its whole run alone); no ride of the game; the pale line over
+bodies on a patch (the scene's switch is off); a patch cut by a wall on a page (the test holds it on the
+raster). Disk: 5.0 GB free of 25.
+
+## LAND 1: every prop and mark of the cards against what the game draws on trial/t46 7df387d3 (Dec 5, 2026, 3:45 to 3:56 AM MT)
+
+For the lead's order of 3:44 AM MT, part (1). Tree read: `trial/t46` 7df387d3a573f131ad1c649fbabc48c720e5b5c9
+(detached, nothing changed, left again). Cards: `game-plan/boss-cards/LA1-borderland-keep.md` (the Ogre l.18
+to l.44, the Quarrelmaster l.46 to l.71, the Badger l.73 to l.100, the Gargoyle l.102 to l.127, the Warchief
+l.129 to l.154, the Fox l.156 to l.183, the giants l.185 to l.222, Pictures this land still needs l.224 to
+l.234) and Castellan Vane (`game-plan/ENEMIES-lords.md` l.48 to l.125).
+
+EVERY ROW IS STATED (read, with `rg`) BUT ONE: the undrawn barrier (row F below) is STATED (my own probe, run
+once on 7df387d3; no test holds it). NOT RUN: no boss fight was played, no still was made, no ride was run;
+tsc, the whole `npm test` and the build were not run for this table (no code is changed).
+
+HOW A THING REACHES THE PICTURE (src/scenes/level/model.ts): `list()` reads the state's enemies, hazards,
+field (solids, props, pickups, gems, coins, chests), the fight's ring, pose and stage, and the scene's own
+effects. `hazard()` l.2402 makes of every hazard an item `hazard` (look `<shape>.<class>`, a danger mark), a
+`shot` (a live `once` capsule, footprint.ts l.58) or a `warning` (look `solid`, `neutral` or an event's shape).
+`wallMarks()` l.2361 lists a call's entry marks from the bag of the GIANTS' module alone
+(`fight.own['marks']` where `fight.own['attack'] === 'warcry'`). Beside that the scene reads `fight.own` for
+the Shockwave's gap (l.2482) and nothing else: a role's bag under its own key (`warlord`, `skylord`,
+`runner.la1`, `marksman.la1`, `bombardier.la1`) has NO reader in src/scenes, src/world, src/ui or src/app.
+A hazard's item carries its printed kind (`it.mark`, l.2458) and no card or attack name (`it.card` is written
+for a body alone, l.2003): a painter cannot tell a caltrop patch from a Landing ring.
+
+### The table
+
+P = PAINTED (a painter of src/world draws it), S = STAND-IN (the scene's shape), N = NOTHING is drawn.
+"generic" = the danger mark of its shape, the same for every card: wash, front, dark and pale edge
+(src/world/marks/paint.ts `CARD_OF` l.115, `paintDanger` l.240, `hazard` l.557; rows `MARK_ROWS`
+src/world/marks/index.ts l.73).
+
+| # | Thing (card, line) | Level | Drawn | What draws it, file and line | Whose | Missing of the card |
+|---|---|---|---|---|---|---|
+| 1 | Ogre: Charge lane, Quake / Shockwave ring with its gap, Smash ring (l.29 to l.34) | 1 | P generic | paint.ts l.557; the gap by model.ts l.2482 | mine | nothing named |
+| 2 | Ogre shuffle dust, a puff a step (l.37, l.233) | 1 | N | sim only: src/sim/boss/breaker-la1.ts; no reader | PICK: the effects painter's, listed by the scene | all |
+| 3 | Ogre Wrong Foot and Wall Stun (l.41, l.42) | 1 | P as clips of the body | src/world/bodies/big/ogre.ts l.22, l.58 | the bodies' painter's | whether key 1 holds "dust under the boot" and the splinters: UNKNOWN (no sheet opened) |
+| 4 | Quarrelmaster: Bolt lines of a volley, as tells (l.57 to l.60) | 2 | P generic, round ends (`boltLine`) | paint.ts l.68 to l.96; sim marksman.ts l.402 | mine | nothing named |
+| 5 | Bolts in flight | 2 | S: a bright head and a tail | src/scenes/level/table.ts `shot` l.802, row l.1270; STAND-INS.md l.19 | owner NOT NAMED ("the painted part of src/world"); PICK: the effects painter's | the painted bolt |
+| 6 | Fall Back: four Landing rings (FX6-7) (l.61) | 2 | P generic circle | paint.ts l.557; sim marksman.ts l.660, l.711 | mine | nothing |
+| 7 | "then the striped caltrop patch" (l.61, l.233), lingering | 2 | P as the SAME generic live circle | the same; `lingering` marksman.ts l.713 | mine | the stripes, the caltrops: the item says no card (see above) |
+| 8 | Crank-spin glint on the gear (l.65, l.233) | 2 | N | sim only: marksman-la1.ts l.24 (`crankSpins`, `fight.own['marksman.la1']`) | PICK: the bodies' painter's (it is on the body), else the effects' | all |
+| 9 | Badger: Lob rings, Fuse Roll lane (l.85 to l.89) | 3 | P generic | paint.ts l.557; sim bombardier.ts l.984 (mark `lane`) | mine | nothing named of the mark |
+| 10 | Kegs in the air, the rolling keg (l.233) | 3 | N | sim bombardier.ts (`kegs`, `roll`): hazards alone, no body | PICK: the effects painter's (a thing that flies), its shadow mine | all |
+| 11 | Great Barrel: "One large Landing ring with three fuse marks burning in turn" (l.90), fuse states (l.233) | 3 | P generic circle | paint.ts l.557; the fuse: sim bombardier.ts l.235, l.490 (`marks`, `markS`), read by src/scenes/test/model.ts alone | mine | the three fuse marks; the barrel's body and its states: N |
+| 12 | Hoof-dust puffs under the horse, the hunting ears, the sputtering fuse (l.93, l.233) | 3 | N | sim only: bombardier-la1.ts l.29 (`fight.own['bombardier.la1']`) | puffs: PICK the effects painter's; ears and fuse: the bodies' | all |
+| 13 | Fox: knives' lines (round ends), Gore lane, kick cone (l.167 to l.172) | 3 | P generic | paint.ts l.557; sim runner.ts l.685, l.850, l.900 | mine | nothing named |
+| 14 | Knives in flight | 3 | S, as row 5 | table.ts l.802 | as row 5 | the painted knife |
+| 15 | Fox: "Five Landing rings behind it, then the striped caltrop patch" (l.169) | 3 | P generic circle, as row 7 | sim runner.ts l.629 | mine | the stripes |
+| 16 | Head Off: "a faint dust trail (neutral ...)" of the next 1.5 s (l.175, l.233, K4) | 3 | N | sim only: runner-la1.ts l.27 (`fight.own['runner.la1'].trail`) | mine to paint, the scene's to list | all: THE SIGNATURE CANNOT BE READ BY THE PLAYER |
+| 17 | Fox's coins, chest and spill (l.160) | 3 | P where they are the field's coins and chests | src/world/floors/things.ts l.115 | the floors' builder's | the spill as a picture: UNKNOWN |
+| 18 | Gargoyle: Swoop lane (`stampede`), Cross Swoop's two lanes, the second a preview (l.115, l.118) | 4 | P generic; the preview drawn at t 0 | paint.ts l.557; sim skylord.ts l.944, l.989, l.999; model.ts l.2499 | mine | a preview has no look of its own (the scene's PICK, model.ts l.2502) |
+| 19 | Block Drop: "Landing ring FX6-6 with the block's shadow growing inside it" (l.116) | 4 | P generic circle | sim skylord.ts l.855 | mine | the growing shadow |
+| 20 | The falling block in the air (l.233) | 4 | N | no body, no item | PICK: the effects painter's, its shadow mine (row 19) | all |
+| F | THE FALLEN BLOCK, a solid that stops the knight (l.121, K2) | 4 | N. A FAULT | sim skylord.ts l.261 raises it by `field.raise` into `state.field.barriers` (src/sim/field/barriers.ts l.54); the scene lists `state.field.solids` alone (model.ts l.1683), has no row for the class `barrier` (kinds.ts l.599) and no painter is of it (src/world/floors/solids.ts l.129) | the scene's to list, the floors' builder's to paint | all. MY PROBE: a barrier laid by hand 2 L from the knight on the demo scene: `solidsOf` holds it, the list has 89 items before and after, none at its place |
+| 21 | "the lane mark ends at the block and the block's face shows a bright crack" (l.121, l.233) | 4 | lane: P (the sim shortens it); crack: N | sim skylord-la1.ts l.16 (`stop`, `secondStop`) | crack: PICK the effects painter's | the crack glint |
+| 22 | Rookery Call: Shockwave ring + "dashed grey entry marks" (l.117) | 4 | ring: P generic; entry marks: N | sim skylord.ts l.1034 (`own.marks` under `skylord`), l.1061; no reader | ring mine; the marks mine to paint (the look `entry` stands, paint.ts l.128), the scene's to list | the entry marks |
+| 23 | Gargoyle's ground shadow, sliding and shrinking (l.105, l.115) | 4 | S: the stand-in's own shadow under a silhouette | table.ts l.319 `shadow` | the bodies' painter's | the body is a stand-in |
+| 24 | Warchief: Call to Arms, "Dashed grey entry marks at four points of the ring" (l.142) | 6 | N | sim warlord.ts l.530 (`own.marks` under `warlord`); no reader | mine to paint (`entry`), the scene's to list | all |
+| 25 | Rallying Roar: the neutral gust, "separated thin pale puffs and straw, no ring line ..." (l.143) | 6 | N | sim warlord.ts l.23, l.375 (`gust`, the bag) | mine to paint, the scene's to list | all |
+| 26 | "pale gold rim glow on the guards" (l.143, K3) | 6 | N | sim warlord.ts l.378, l.387 (the bag) | PICK: the bodies' painter's (a rim on a body) | all: THE SIGNATURE'S REASON CANNOT BE SEEN |
+| 27 | Scimitar Reave cone, Muster Line lanes beside the aisle (l.144, l.145) | 6 | P generic | sim warlord.ts l.740, l.765 | mine | nothing named |
+| 28 | The standard: its body and its TARGET BAR (l.233, K3) | 6 | body: S (a silhouette, no form mark); bar: N | sim role.ts l.1477 `addPart` (form `part`); table.ts l.314 `part() {}`; `FORMS_WITH_HEALTH` (kinds.ts l.580) holds no `part`, model.ts l.2088 | body: the bodies' painter's; bar: mine (`health`, index.ts l.98) once the scene lists it | the bar |
+| 29 | Giant Boar: Hook cone, Warcry ring and six entry marks (l.195) | 1 | P: generic, and the entry marks by `entry` | model.ts l.2361; paint.ts l.128 | mine | nothing named |
+| 30 | Giant Hound's Cut-in and Pounce lanes; Giant Rammer's Ram, Wall Breaker lane and end ring | giants | P generic | sim src/sim/boss/index.ts l.1705, l.1823, l.2174 | mine | nothing named |
+| 31 | Edge markers of a lane off the screen | all | P by the UI | src/ui/edge-marker.ts l.164, l.172 | the UI's | not read further |
+| 32 | Arena wall: "Sharpened stakes and torn blue banners, rising and breaking into gems" (l.234) | all | P as a band of code (rows `arena`, `ring`) | src/world/marks/index.ts l.73 | mine | stakes and banners: no picture (I generate none: kit/03 l.114) |
+| 33 | Vane V1, V5 cones; V2, V4 lanes; V3 two Stampede rows | lord | P generic | sim src/sim/boss/lords/vane.ts l.49 | mine | V1/V5 "a bright edge sweeps through the fill in the blade's direction", V2/V4 the chevrons, V3 "iron teeth ticking upward" |
+| 34 | Vane V3: the standing pike rows, solids (lords l.88) | lord | N. THE SAME FAULT AS F | vane.ts l.69 `standProp ... solid: true` → frame.ts l.493 `field.raise`; model.ts `lordProps` skips a solid ("is a solid of the field's list ... and is drawn there", l.2548: it is not) | the scene's to list, the floors' builder's or mine to paint | all |
+| 35 | Vane V6: two neutral spawn marks, "three separated arcs and a hollow lip notch ... turn slowly" (lords l.118) | lord | P: the neutral mark `spot` | sim src/sim/boss/lords/frame.ts l.339 `neutralMark`; paint.ts l.142, l.151 | mine | the turning, the notch |
+| 36 | The bodies: the Ogre and the three giants | 1, giants | P | src/world/bodies/big/index.ts l.1 to l.6 | the bodies' painter's | (not asked) |
+| 37 | The bodies: Quarrelmaster, Badger, Gargoyle, Warchief, Fox, Vane | 2, 3, 4, 6, lord | S: the scene's silhouette | table.ts l.323 `enemy`; no module of src/world/bodies names them (`rg`) | the bodies' painter's | (not asked) |
+
+### What I count
+
+Of the card's own list (l.233, ten things): PAINTED as the thing itself 0; drawn as a generic mark that does
+not say what it is 2 (caltrop patch, great barrel's ring); NOTHING 8 (Ogre shuffle dust, hoof-dust puffs and
+fuse, crank-spin glint, block crack glint, standard target bar, neutral dust trail, falling block, rolling
+keg). Every DANGER mark of every card is drawn, as the generic mark of its shape.
+
+### The fault (one, twice): a raised solid is not drawn
+
+A barrier (CONTRACT 3, S1) stops the knight and is on no list of the picture: the Gargoyle's fallen block
+(level 4, its signature's whole point) and Vane's pike wall. By reading it is every barrier of the game (a Sand
+Ridge of land 4, a lord's wall). Not of the first ten minutes by the levels the lead names (level 4).
+
+### What I ask of the scene, a line each for kit/REQUESTS.md (my picks; nothing built on them yet)
+
+1. List each live barrier (`state.field.barriers`) as a `solid` with a class or look of its own and its owner's card.
+2. A hazard's item says its card or attack (`Hazard.card` ?? `Hazard.attack`), so that a family's own picture can be laid on the generic mark (caltrop stripes, the block's shadow, the fuse marks).
+3. The entry marks of a role's call (`fight.own.warlord.marks`, `fight.own.skylord.marks`) listed as the giants' are (`warning`, look `entry`).
+4. The Fox's trail (`fight.own['runner.la1'].trail`) listed as a `warning` of the look `neutral` with a shape word of its own.
+5. The Roar's gust (`fight.own.warlord.gust`, a radius about the banner) listed as a `warning` neutral ring with a word of its own.
+6. A `health` item for the standard (a part with a bar), and for no other part.
+
+### What is mine to paint, in the order a player meets it (part 2)
+
+Level 2: the caltrop patch's stripes (needs ask 2). Level 3: the Great Barrel's three fuse marks (ask 2, and
+the fuse's state: a seventh ask when I build it), the Fox's stripes (ask 2), the dust trail (ask 4). Level 4:
+the block's shadow in the Block Drop ring (ask 2), the Rookery's entry marks (ask 3). Level 6: the Call's entry
+marks (ask 3), the gust (ask 5), the standard's bar (ask 6). What I can build before the scene answers: each
+painter and its red test on a dev lay that hands the word by hand, a sheet each in the wide window and the
+upright phone on the palest and the darkest floor; in the game each waits on its ask.
+O591 (`solid`) and O628 (`neutral`): both built (MARKS 14); on land 1 the look `neutral` is used by V6's spawn
+marks (row 35) and would be by rows 16 and 25; no card of land 1 lays a `solid` warning (STATED: `rg "effect: '"
+src/sim` gives `none` and `slow` alone).
+
+## The pale line measured IN THE GAME on main 739c642a (T45 landed), its switch set true by hand (Dec 5, 2026, 2:20 to 3:10 AM MT)
+
+For the lead's word of Dec 4, 11:50 PM MT ("then the line measured in the game when the scenes R123 has
+landed") and kit/addenda/029-the-pale-line-of-a-danger-mark.md rule 10. No code of the game is changed and
+no code of mine: a merge, four sheets, a json, MADE.txt, this section.
+
+1. MERGED main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (d595cf95), as the lead's mail of 2:20 AM asks.
+   MEASURED on it: tsc 0; my quick list 33 files, 1,123 passed, 0 failed.
+2. WHAT STANDS ON THIS MAIN, MEASURED by reading the tree: R123 is in, and its switch `MARK_LINE_LISTED`
+   (src/scenes/level/kinds.ts l.240) is FALSE, so the game Brandon plays from this main lays NO pale line.
+   False on origin/agent/scene-r134 9c7858b2 too. Mailed low to the scene's builder and the lead at 2:27 AM.
+   MY PICK (the lead's rule of Dec 4, 10:32 PM: build on your pick where a wrong pick costs little): measure
+   now with the switch set true BY HAND in my working tree alone, say so in every file's name, never commit
+   it; measure once more if the flip lands with other code beside it. The file is put back (git checkout).
+3. THE STRIPS (four sheets under assets-src/marks/proof/, each under 3 MB): the worst tell and the worst
+   strike of the stored rides of the wide window and the upright phone, tick by tick, the GAME'S OWN line
+   (no stand-in of the page), stills by the capture's own tool (tools/views.mjs keepStill; not
+   window.game.draw(), which the lead's mail of 2:20 AM says paints at alpha 0 and a tick late). line-strip.py
+   proves on every tick that the still with the line and the still with none differ before it writes a sheet.
+   Line px beside the box that change place from tick to tick, the maker standing still:
+   upright phone tell 42 / 81 / 141 (least / median / most), wide tell 10 / 64 / 78; the cut's own share
+   +9 px at most; strikes (the maker moves on every step) 60 to 120 and 19 to 34. On the box's outermost row
+   the line's end wears at most 18 px on a tick, none deeper than 1 px, none on a pixel of the maker.
+   These are figures of my own probe, held by no test (the lead's rule of 2:20 AM); the tests hold the rule
+   (line-game, line-views, rim-maker). They are figure for figure what MARKS 23's stand-in strips said.
+4. THE COST with the game's line, 2:43 to 3:06 AM MT, niced, software drawing, 120 pictures a way; one `rg`
+   of my folders ran beside it at 2:52 AM for under a second, nothing else; no line / with the line:
+
+| window | load | bodies | marks live | draws a picture, no line / line | indices, no line / line | a picture's time ms, median, no line / line | the 95th | the worst | the scene's draw alone ms, median |
+|---|---|---|---|---|---|---|---|---|---|
+| wide 1920x1080 | dense | 300 | 1 | 3 / 3 | 7,176 / 7,518 (+342) | 255.6 / 255.6 (+0.0) | 279.4 / 290.3 | 307.4 / 357.0 | 1.06 / 1.07 (+0.01) |
+| wide 1920x1080 | every | 300 | 300 | 601 / 601 | 260,130 / 353,730 (+93,600) | 461.5 / 490.9 (+29.4) | 493.3 / 533.7 | 517.3 / 556.9 | 3.19 / 6.92 (+3.73) |
+| wide 1920x1080 | pair | 24 | 2 | 5 / 5 | 5,766 / 7,230 (+1,464) | 236.3 / 235.0 (-1.3) | 268.7 / 309.4 | 300.0 / 359.4 | 0.47 / 0.38 (-0.09) |
+| ipad 2048x1536 | dense | 220 | 1 | 3 / 3 | 5,694 / 6,036 (+342) | 376.7 / 377.6 (+0.9) | 403.2 / 409.6 | 448.0 / 452.9 | 0.91 / 1.08 (+0.17) |
+| ipad 2048x1536 | every | 220 | 220 | 441 / 441 | 190,968 / 259,608 (+68,640) | 589.5 / 617.8 (+28.3) | 640.6 / 673.9 | 703.9 / 726.6 | 2.67 / 5.48 (+2.81) |
+| ipad 2048x1536 | pair | 24 | 2 | 5 / 5 | 5,724 / 7,188 (+1,464) | 371.1 / 368.5 (-2.6) | 409.0 / 412.1 | 434.5 / 450.5 | 0.36 / 0.45 (+0.08) |
+| phoneUpright 1179x2556 | dense | 150 | 1 | 3 / 3 | 4,434 / 4,776 (+342) | 357.2 / 352.3 (-4.9) | 386.4 / 386.1 | 458.7 / 434.4 | 0.71 / 0.94 (+0.23) |
+| phoneUpright 1179x2556 | every | 150 | 150 | 301 / 301 | 130,488 / 177,288 (+46,800) | 492.7 / 507.4 (+14.7) | 539.4 / 551.3 | 592.4 / 592.2 | 1.90 / 3.72 (+1.82) |
+| phoneUpright 1179x2556 | pair | 24 | 2 | 5 / 5 | 5,724 / 7,188 (+1,464) | 343.5 / 344.4 (+0.9) | 380.3 / 371.5 | 421.8 / 412.4 | 0.28 / 0.28 (+0.00) |
+| phoneSideways 2556x1179 | dense | 150 | 1 | 3 / 3 | 4,476 / 4,818 (+342) | 340.1 / 342.6 (+2.4) | 370.3 / 381.6 | 403.5 / 420.4 | 0.80 / 0.93 (+0.13) |
+| phoneSideways 2556x1179 | every | 150 | 150 | 301 / 301 | 130,530 / 177,330 (+46,800) | 477.9 / 496.1 (+18.2) | 514.5 / 530.7 | 529.1 / 542.1 | 1.96 / 3.59 (+1.64) |
+| phoneSideways 2556x1179 | pair | 24 | 2 | 5 / 5 | 5,766 / 7,230 (+1,464) | 334.9 / 335.3 (+0.4) | 363.2 / 363.5 | 411.0 / 412.4 | 0.23 / 0.24 (+0.01) |
+
+   READ: NO draw added at any window or load; indices alone (+342 a cone, +1,464 the ring and the lane). At
+   the loads of play -4.9 to +2.4 ms a picture, under the spread of the measure; in the bound of a line a
+   body +14.7 to +29.4 ms of software drawing, the scene's draw alone +1.6 to +3.7 ms. On a card or a phone:
+   UNKNOWN. Facts: `assets-src/marks/proof/line-cost-game-main-739c642a-switch-by-hand-measured.json`.
+5. THE LEAD'S MAILS OF 2:50 AND 2:51 AM (the riders' rev of T46 makes a ride throw when no rule is handed):
+   MEASURED by `rg` of tests/world/marks and src/world/marks: NO test of mine runs `dev/ride.mjs` (its own
+   usage line alone names it). It is mended as a line of my next hand-in after T46 lands, as the mail says.
+6. NOT RUN: the whole npm test and npm run build on this head (no code changed since the merge; the last
+   whole run of mine is on d92c0114, before this main). NOT DONE: the flip of the switch (the scene's, on
+   the lead's word); the gaps at an unbarred gate (R115, when the scene hands them: red first); the Archon's
+   slabs and the aura on other lands' floors (named, nothing built). The disk: 5.3 GB free of 25 after the
+   stills (1.1 GB) and the built pages were deleted.
+7. Takes: 0 made, 0 kept (a code part). Working minutes: 2,724 at 12:57 AM; nothing worked from then to the
+   lead's mail of 2:20 AM; counted again from 2:20 AM.
+
+## What the pale line costs: the batches and a picture's time at each window's cap, with the page's stand-in (Dec 5, 2026, 12:03 to 12:57 AM MT)
+
+For kit/addenda/029-the-pale-line-of-a-danger-mark.md rule 10 ("the batches and the frame's time at each
+window's cap with marks live, beside the same without the line"), which MADE.txt held as UNKNOWN. No code of
+the game is changed: a lay of the dev page red first, the page's counters, a tool, a json, this section. No
+whole run (none is owed for a tree with no code of the game changed).
+
+1. RED FIRST: `tests/world/marks/pack-every.test.ts` (e18c6b4a, 10 of 10 red), then the lay `every` of
+   `dev/pack-state.ts` (10 of 10 green): the cap of bodies where the densest pack stands and a mark of EVERY
+   body, the land's smallest, each at its maker's place and its maker's own (Hazard.ownerId). More lines
+   than a state of play holds: a bound from above, no picture of the game. `pack-still.mjs --lay every`
+   draws it (looked at once: 300 cones and 300 lines over the pack; not committed, it is no proof of a look).
+2. THE PAGE (`dev/pack.ts`): the card's calls counted (drawElements, drawArrays and the instanced two, after
+   the habit of the scene's flash page); `packDev.draw(n)`, `drawOnly(n)`, `nothing()`, `setLine(line)`,
+   `setView(show)`, `linesSeen`.
+3. THE TOOL `dev/line-cost.mjs` (after the scene's flash proof): the page BUILT and served, each window at its
+   cap by name, the two ways in turns of 10 pictures, each picture timed from outside less what a call into
+   the page costs; the proof by read-back that the two ways' pictures differ, or the tool ends 1. Without
+   `--game` the line is the page's stand-in; with `--game` it is the game's own (the scene's second item,
+   the view's `laidBox`) beside `lineGame('off')`, and the tool refuses a tree whose scene lists none.
+   A FAULT OF THE TOOL FOUND AND MENDED, said plainly: built in chunks the page never started and gave no
+   error (it waits at its top for the stage and the packs, and a chunk loaded later read the page's own
+   chunk); the tool builds the page as one file.
+4. MEASURED, 12:12 to 12:36 AM MT, nothing beside it on this machine, Chromium 159.0.8154.6 headless,
+   SOFTWARE drawing (no graphics card), 120 pictures a way; no line / with the line:
+
+| window | load | bodies | marks live | draws a picture, no line / line | indices, no line / line | a picture's time ms, median, no line / line | the 95th | the worst | the scene's draw alone ms, median |
+|---|---|---|---|---|---|---|---|---|---|
+| wide 1920x1080 | dense | 300 | 1 | 3 / 3 | 7,176 / 7,518 (+342) | 256.4 / 258.0 (+1.6) | 286.2 / 282.7 | 318.1 / 395.1 | 0.97 / 1.12 (+0.15) |
+| wide 1920x1080 | every | 300 | 300 | 601 / 601 | 260,130 / 353,730 (+93,600) | 460.9 / 488.0 (+27.1) | 500.8 / 524.0 | 546.8 / 646.6 | 3.05 / 7.90 (+4.85) |
+| wide 1920x1080 | pair | 24 | 2 | 5 / 5 | 5,766 / 7,230 (+1,464) | 236.2 / 236.9 (+0.7) | 267.7 / 270.1 | 306.8 / 295.5 | 0.47 / 0.47 (-0.00) |
+| ipad 2048x1536 | dense | 220 | 1 | 3 / 3 | 5,694 / 6,036 (+342) | 378.4 / 375.4 (-3.1) | 395.1 / 404.5 | 447.0 / 471.3 | 0.92 / 1.29 (+0.37) |
+| ipad 2048x1536 | every | 220 | 220 | 441 / 441 | 190,968 / 259,608 (+68,640) | 588.8 / 617.9 (+29.1) | 639.6 / 664.0 | 692.0 / 731.2 | 2.58 / 6.03 (+3.46) |
+| ipad 2048x1536 | pair | 24 | 2 | 5 / 5 | 5,724 / 7,188 (+1,464) | 366.7 / 364.1 (-2.6) | 393.2 / 404.2 | 440.4 / 452.6 | 0.28 / 0.32 (+0.04) |
+| phoneUpright 1179x2556 | dense | 150 | 1 | 3 / 3 | 4,434 / 4,776 (+342) | 351.4 / 347.5 (-3.9) | 389.2 / 375.2 | 425.0 / 417.3 | 0.90 / 0.95 (+0.05) |
+| phoneUpright 1179x2556 | every | 150 | 150 | 301 / 301 | 130,488 / 177,288 (+46,800) | 488.6 / 509.8 (+21.2) | 541.4 / 556.8 | 605.5 / 654.5 | 1.85 / 5.42 (+3.57) |
+| phoneUpright 1179x2556 | pair | 24 | 2 | 5 / 5 | 5,724 / 7,188 (+1,464) | 343.5 / 345.6 (+2.0) | 382.2 / 376.5 | 476.9 / 471.2 | 0.28 / 0.26 (-0.02) |
+| phoneSideways 2556x1179 | dense | 150 | 1 | 3 / 3 | 4,476 / 4,818 (+342) | 346.5 / 350.5 (+4.0) | 375.9 / 410.0 | 432.1 / 444.0 | 0.78 / 1.10 (+0.32) |
+| phoneSideways 2556x1179 | every | 150 | 150 | 301 / 301 | 130,530 / 177,330 (+46,800) | 484.2 / 500.6 (+16.4) | 519.2 / 539.6 | 557.6 / 692.9 | 1.85 / 4.63 (+2.78) |
+| phoneSideways 2556x1179 | pair | 24 | 2 | 5 / 5 | 5,766 / 7,230 (+1,464) | 337.4 / 337.4 (+0.0) | 368.1 / 362.0 | 425.5 / 371.6 | 0.32 / 0.34 (+0.01) |
+
+   READ: the line adds NO draw at any window or load, the bound of 150 to 300 lines too; indices alone (342
+   for one cone, 1,464 for a ring and a lane). At the loads of play a picture's time differs by -3.9 to
+   +4.0 ms of 236 to 379: under the measure's own spread. At the bound +16 to +29 ms (3 to 6 of 100); the
+   scene's draw alone +2.8 to +4.8 ms there, 0.00 to 0.37 ms at the loads of play.
+   ALSO SEEN, not the line's: a mark is two draws of its own (150 marks, no body: 301 draws). WHY, read in
+   the scene's text and not measured apart (STATED: src/scenes/level/view.ts, `gateAt` and `turnGate`): a
+   mark's wash is laid through the scene's gate with a number of its own (mark_overlap_paint "stacked"), and
+   the gate's turn before the wash and after it ends a batch each: the wash is one draw, the mark's other
+   parts ride the next. It is the scene's rule of overlapping washes, no fault; a state of play holds few
+   marks at once (the bound's 150 to 300 are this page's).
+   NOT MEASURED: the game's own line (R123 not landed: `--game` then); a graphics card; a phone. A picture
+   of software drawing says nothing of a frame's time on a card: UNKNOWN.
+   Facts: `assets-src/marks/proof/line-cost-standin-main-f66c178e-measured.json`; MADE.txt's entry on top.
+5. MEASURED on the tree of point 4: tsc exit 0; tests/world/marks 30 files passed, 0 failed, 1,089
+   tests passed, 0 failed (the measure had ended; nothing ran beside it).
+6. THE TOOL'S `--game` REHEARSED, 12:42 to 12:55 AM MT, on a LOCAL SCRATCH UNION never pushed and deleted
+   since: this branch + origin/agent/scene-r123 cc2187bb (the scene's R123 with main f66c178e merged, not
+   handed in when read), its switch `MARK_LINE_LISTED` set true by hand (`src/scenes/level/kinds.ts`, restored).
+   - A FAULT OF MY DEV PAGE FOUND BY IT, mended red first: the first try ended at the second load in
+     "Maximum call stack size exceeded". The page's two views of the line (the stand-in `rimOver`, set by
+     every load; the game's line's views `lineGame`, set by the tool) each took what stood on the register's
+     line of a mark for the game's painter, so each held the other. RED `tests/world/marks/line-views.test.ts`
+     (4328034d, 4 of 5 red), then `dev/own-mark.ts` (f0db9baa, 5 of 5 green): one view stands on a mark's
+     line at a time, the last put, and under it the game's own painter. No picture already mailed was made
+     with both views on one page (the stills' page sets the one, the pack's stills the other): STATED, by
+     the tools' text.
+   - MEASURED after the mend (wide and upright phone, 120 pictures a way, software drawing, nothing beside
+     it), the GAME'S OWN line (the scene's second item, the view's `laidBox`) beside the same with no second
+     item laid; the tool proved each pair differs and that second items reached the page:
+
+| window | load | draws, no line / line | indices, no line / line | a picture's time ms, median | the scene's draw alone ms |
+|---|---|---|---|---|---|
+| wide 1920x1080 | dense, 300 bodies, 1 mark | 3 / 3 | 7,176 / 7,518 | 255.7 / 256.2 (+0.5) | 0.98 / 1.15 (+0.17) |
+| wide 1920x1080 | every, 300 bodies, 300 marks | 601 / 601 | 260,130 / 353,730 | 465.4 / 494.7 (+29.3) | 3.48 / 7.53 (+4.05) |
+| wide 1920x1080 | pair, 24 bodies, 2 marks | 5 / 5 | 5,766 / 7,230 | 234.1 / 236.7 (+2.7) | 0.46 / 0.35 (-0.11) |
+| phoneUpright 1179x2556 | dense, 150 bodies, 1 mark | 3 / 3 | 4,434 / 4,776 | 352.0 / 350.0 (-2.0) | 0.80 / 0.78 (-0.03) |
+| phoneUpright 1179x2556 | every, 150 bodies, 150 marks | 301 / 301 | 130,488 / 177,288 | 490.6 / 510.1 (+19.5) | 1.89 / 3.66 (+1.77) |
+| phoneUpright 1179x2556 | pair, 24 bodies, 2 marks | 5 / 5 | 5,724 / 7,188 | 347.8 / 348.9 (+1.1) | 0.27 / 0.30 (+0.03) |
+
+     READ: the game's own line draws the same batches and indices as the stand-in said, pair for pair, and
+     adds no draw. "No line" here still holds the scene's LISTING of the second item (the page lays none):
+     what the listing costs the scene is in both columns and is not in the difference. A REHEARSAL: the
+     scene's branch is not landed; the measure is made again on the landed main with every window.
+   - MEASURED on f0db9baa: tsc exit 0; tests/world/marks 31 files passed, 0 failed, 1,095 tests passed, 0
+     failed.
+
+## The sheets of MARKS 22 again on the landed main of T44; the page's views of the game's own line, rehearsed (Dec 4, 2026, 11:40 PM to Dec 5, 12:03 AM MT)
+
+For the lead's words of 8:59 PM and 11:50 PM MT (T44 landed at 11:49 PM MT: main f66c178e; "YOURS: the sheets
+of MARKS 22 on this main (the reader of addendum 029 as it draws now), then the line measured in the game
+when the scene's R123 has landed"). No code of the game is changed: a dev page, its tests, two proofs,
+MADE.txt, this section. No whole run on it (none is owed for a tree with no code of the game).
+
+THE TREE: `agent/world-marks-dense` 7887c87465158d08da45fab0f03fb39f4547e27a = MARKS 24 c951444d + four
+commits of the dev page (below) + a merge of main f66c178ee9f7fc7c641195aee51167059aedc21a (fetched first).
+MEASURED on it: tsc exit 0; the quick list (tests/world/marks, tests/scenes/level/standins.test.ts,
+tests/world/floors/walls.test.ts) 31 files passed, 0 failed; 1,105 tests passed, 0 failed (44 s; nothing ran
+beside it). Free space 6.0 GB of 25 after the scratch stills of MARKS 23's strips and of the rehearsal were
+deleted (3.7 GB before).
+
+1. THE SHEETS OF MARKS 22 AGAIN (`assets-src/marks/proof/Dusk Knight - Marks 22 paint cut at walls again on
+   main f66c178e T44 landed ... <wide|upright phone> ... - <1656x1705|1656x1816>.png`, 1,914,397 B and
+   1,897,775 B; MADE.txt's entry on top holds every measured line).
+   - The same tools, rows and steps as on Dec 4: the stored ride judged/la1-1-none-seed-20261202-<wide|
+     phone-upright>.json is ACCEPTED on this tree and its cut ticks are the same byte for byte.
+   - MEASURED, past the ring wall's face, no word → the word: Quake Stomp wide 170,959 → 6 px (the farthest
+     painted pixel 286.56 → 0.13 px past it); upright phone 226,323 → 919 px (291.70 → 1.52 px); Cross Swoop
+     wide 35,066 → 377 px (70.46 → 1.29 px), upright phone 41,823 → 472 px (84.75 → 1.38 px). In a map
+     wall's body and behind it: 0 px with no word and with it, both windows, both rows.
+   - AGAINST Dec 4's sheets: the same, but 2 px of the upright phone's ring with no word (226,321 then), and
+     the map wall's rows before the wall (924 and 1,300 px wide, 1,264 and 1,803 px upright phone; then 891,
+     1,274, 1,260, 1,758), where now every px is the other still's picture one pixel aside. Why those
+     moved: UNKNOWN, not sought.
+   - STILL A STAND-IN: MEASURED, no file of src/scenes/ on main f66c178e names `paintCut`: the scene fills
+     none, so the game paints every mark as the left picture of each row (the Quake Stomp's tell 4.43 L past
+     the ring's face on the worst tick of the wide ride). The painter's reading waits on the scene's filling.
+   - PROVED before each sheet was written: of every row the three stills differ, each two (differ.py).
+   - What a fresh eye would fault (kit/FAULTS.md's kinds; no number, rule 6): in the left pictures the mark
+     runs over the ring wall and out of the field (a mark where no hit can land); in the right pictures the
+     pale edge ends flat at the wall's face with no closing line along it, which reads as a cut and not as a
+     drawn end; the map wall's rows show nothing to a player, as the wall and the ground behind cover it.
+
+2. THE PAGE'S VIEWS OF THE GAME'S OWN LINE (for "the line measured in the game" when R123 lands), red first:
+   - 136ca4c2 RED (5 of 9 on a stub), 579c60ab green: `src/world/marks/dev/line-game.ts` (off: no second
+     item laid; whole: the second item as if nobody made the mark; box: the maker's box AS THE VIEW SAYS IT,
+     `sink.laidBox`, in the page's green; bare: no line and none of the maker's pictures), `dev/install-
+     line.ts`, `dev/still.mjs --line <show>`, `dev/line-strip.py --game` (the strip's five stills asked the
+     other way about: each held against the picture with no line).
+   - 113d8797 RED (2 of 11), 067f1e86 green: FOUND BY THE REHEARSAL: a held world is drawn again and again
+     with one `sink.now` (a still), so the page told no picture from the next and the box was shown in the
+     first alone. Now a picture is told by the scene's order too (a first item after a second one).
+   - REHEARSED, not a hand-in and no proof of it committed: a LOCAL scratch union (never pushed, deleted
+     after) of my head with the scene's `agent/scene-r123` e981ad19, the switch `MARK_LINE_LISTED` turned on
+     by hand in the working tree (restored after). The stored ride judged/la1-1-none-seed-20261202-phone-
+     upright.json was accepted there; steps 31643 to 31654 (the worst tell, 12 ticks) and 38689 to 38694 (the
+     worst strike, 6 ticks), upright phone, five stills a step.
+     MEASURED: the game's own line through the scene's second listing and the view's own `laidBox` gives THE
+     SAME NUMBERS as MARKS 23's strip by the page's stand-in, pair for pair: line px beside the box that
+     change place, tell 42, 141, 106, 126, 115, 81, 82, 78, 56, 67, 45 (the whole line there 33, 135, 100,
+     123, 113, 79, 73, 77, 53, 67, 43), strike 67, 60, 83, 89, 120 (66, 53, 81, 81, 118); the cut line of
+     step 31643 is 1,109 px (the whole 1,347); on the box's outermost row 33 px on 7 of 12 ticks and 21 px on
+     3 of 6, none deeper than 1 px, none on a pixel of the maker as drawn. So the view's box is the box the
+     page recorded, to the pixel, on these 18 ticks.
+     NOT MEASURED: the wide window; the frame's time and the batches in a browser; anything on a landed tree.
+- NOT DONE: the line measured in the game (R123 has not landed); R115's gaps (no list from the scene yet).
+- Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026; 2,670 working minutes at 12:03 AM MT, Dec 5 (the clock read at this writing).
+
 ## After MARKS 24: the aura's word against every land's floor as it stands (Dec 4, 2026, 11:36 to 11:38 PM MT)
 
 MARKS 24 64803d97 was TAKEN for T45 (the lead's mail of 11:36 PM MT; pick 33 yes; the slabs' look named,

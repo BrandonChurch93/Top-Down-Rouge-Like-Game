@@ -9,9 +9,18 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { args, at, config, mt } from './lib.mjs';
 import { ensureBuilt, launch, openPage, pngBytes, record, serveDist } from './browser.mjs';
 import { windowsOf } from '../src/core/config.mjs';
-import { committedReplays, comparePlay, differenceWords, isRefusal, openRules, playFile, readReplay } from './lib/replay-run.mjs';
+import { committedReplays, comparePlay, differenceWords, isRefusal, knownWords, openRules, playFile, readReplay } from './lib/replay-run.mjs';
 
+/** The command's words: the ones that take a value, and the ones that are said alone. */
+const WORDS = { a: 'value', b: 'value', window: 'value', gpu: 'alone', 'replays-only': 'alone', 'frames-only': 'alone' };
 const a = args();
+// Before anything is read, built or played: a word that is not the command's is refused.
+try {
+  knownWords(a, WORDS, { tool: 'npm run determinism', head: 'tools/determinism.mjs' });
+} catch (e) {
+  console.error(`determinism: ${e.message ?? e}`);
+  process.exit(1);
+}
 const cfg = config();
 const windows = windowsOf(cfg);
 const names = typeof a.window === 'string' ? [a.window] : cfg.formats.game;

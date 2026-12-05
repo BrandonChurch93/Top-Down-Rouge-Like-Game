@@ -16,6 +16,18 @@
 //               enemy and no danger mark. The rules' state is not touched. For the eye to compare, the same
 //               copy may hold solid props of the land's own classes beside the block (`beside`), which the
 //               game's own painter draws.
+//   `marks`     ONCE, FOR THE EYE (the lead's word of Dec 5, 2026, 5:15 AM MT: "the block ONCE inside a fight's
+//               marks (a ring and a lane over it, stand-ins said)"): the same copy may hold two hazards in their
+//               tell, laid by the page and made by no rule: a lane of the Swoop's own mark word that ends at
+//               the block, and a ring band of the Call's that passes over it. Their sizes are the page's, in
+//               the block's radius; the game's own painter of the marks draws them.
+//   `long`      FOR THE THIRTY-SECOND SHEET (the lead's mail of Dec 5, 2026, 6:08 AM MT: a raised solid's painted
+//               look, "a sheet first, from kept pieces and code"): the same copy may hold LONG solids of the
+//               class `barrier` (a capsule: a pike row, a ridge), of the sizes the rules raise them with
+//               (`raisedSizes`), which the page's painter draws as the picket of barrier-look.ts; or, for the
+//               eye, the same capsule as a solid of the land's own class `long`, which the game's painter
+//               draws. `lanes`: a told lane over each row, as the rules tell a Pike Wall, made by no rule.
+//               The copy holds no fight of a boss. `rideTo`: the knight ridden to a place by inputs alone.
 //   the painter: the working painter of block-look.ts, registered by this page for (`solid`, `barrier`) from
 //               a pack of its own under out/. Which piece a block wears is the page's switch, by the solid's id.
 // The page reads no clock. No part of the built site.
@@ -25,7 +37,7 @@ import { levels, settingNumber } from '../../../../src/data/index';
 import { kitNumber } from '../../../../src/data/views';
 import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../../src/sim/index';
 import type { CapRowName, InputBody, Sim, State } from '../../../../src/sim/index';
-import type { Bounds, Solid } from '../../../../src/sim/contract/types';
+import type { Bounds, Hazard, Solid } from '../../../../src/sim/contract/types';
 import { createLevelScene } from '../../../../src/scenes/level/index';
 import type { LevelView } from '../../../../src/scenes/level/view';
 import { levelId } from '../../../../src/sim/contract/data';
@@ -33,8 +45,13 @@ import { ANY, enter, frameInfo, install, lookFor, register } from '../../../../s
 import type { WorldDoor } from '../../../../src/world/index';
 import { hudTopShareOf } from '../../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../../src/ui/window-rule';
+import { isLordFight, lordOwn } from '../../../../src/sim/boss/lords/frame';
+import { PLACE, measure, named } from '../../../../src/sim/boss/lords/numbers';
+import { ridgeMeasures } from '../../../../src/sim/enemies/ridges';
 import { BLOCK, fallenBlock } from './block-look';
 import type { BlockShow } from './block-look';
+import { raisedRow } from './barrier-look';
+import type { RaisedTint } from './barrier-look';
 
 const PER_CENT = 100;
 /** The pack of the working pictures (assets-src/walls-la1/block.py, part.json). */
@@ -54,7 +71,7 @@ let run: Sim | null = null;
 let door: WorldDoor | null = null;
 let shown: State | null = null;
 /** The page's switch: which piece the solid of an id wears, whether the plan's shadow lies under it, and what was laid at the last picture. */
-const worn = { by: new Map<number, BlockShow>(), shadow: true, laid: 0, items: 0 };
+const worn = { by: new Map<number, BlockShow>(), rows: new Map<number, { tint: RaisedTint; tall: number }>(), shadow: true, laid: 0, items: 0 };
 
 function need(): Sim {
   if (!run) throw new Error('No run is started: call blockDev.startRun first');
@@ -95,8 +112,27 @@ function report(): { clockS: number; tick: number; x: number; y: number; facing:
   return { clockS: st.clock.tick / settingNumber('sim_step_hz'), tick: st.clock.tick, x: st.rider.pos.x, y: st.rider.pos.y, facing: st.rider.facing, radius: settingNumber('rider_body_radius_L'), enemies: st.enemies.length };
 }
 
+/** The card of Castellan Vane's Pike Wall, by its heading in the lords' file (game-plan/ENEMIES-lords.md l.83). */
+const PIKE_WALL = 'V3. Pike Wall, Castellan Vane';
+
 const blockDev = {
   width, height,
+  /**
+   * THE LONG RAISED SOLIDS' SIZES, read as the rules read them and typed nowhere. `pike`: one row of Vane's Pike
+   * Wall as the field is asked to raise it (src/sim/boss/lords/vane.ts l.21 to l.69: from half the gap out to
+   * the lord's ring's rim, as wide as the card's Strike; frame.ts l.486 to l.491: the capsule that lies in that
+   * box). `ridge`: a Sand Ridge of LA4 (src/sim/enemies/ridges.ts, ridgeMeasures: across the bearing and thick
+   * along it), never raised on land 1, here for the eye alone; its capsule is the page's (as thick as the card
+   * says, as long as the card says end to end).
+   */
+  raisedSizes(): { pike: { half: number; r: number; longL: number }; ridge: { half: number; r: number; longL: number } } {
+    const gap = measure(PIKE_WALL, 'When', 'L', PLACE.FIRST);
+    const w = named(PIKE_WALL, 'Strike', 'wide_L') / 2;
+    const long = settingNumber('lord_arena_radius_L') - gap / 2;
+    const r = Math.min(w, long / 2);
+    const m = ridgeMeasures();
+    return { pike: { half: long / 2 - r, r, longL: long }, ridge: { half: m.across / 2 - m.thick / 2, r: m.thick / 2, longL: m.across } };
+  },
   /** Start a run of the real rules at the level `number` of the first land, in this window's view, the knight kept alive (the rules' test switch). */
   startRun(row: string, seed: number, number: number): { level: string; view: { w: number; h: number }; bounds: Bounds | null; keptAlive: boolean } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
@@ -118,6 +154,92 @@ const blockDev = {
     shown = null;
     return report();
   },
+  /**
+   * The knight steered to `goal` (the rules' own ride, by inputs alone) until he is within `nearL` of it or the
+   * rules' clock reads `untilS`. Says how it ended and whether a boss's fight had begun by then.
+   */
+  rideTo(goal: { x: number; y: number }, nearL: number, untilS: number): ReturnType<typeof report> & { end: string; fight: string | null } {
+    const sim = need();
+    const hz = settingNumber('sim_step_hz');
+    let end = 'clock';
+    while (sim.state.clock.tick < untilS * hz) {
+      if (sim.state.run.end !== null) { end = 'runOver'; break; }
+      const p = sim.state.rider.pos;
+      const left = Math.hypot(goal.x - p.x, goal.y - p.y);
+      if (left <= nearL) { end = 'reached'; break; }
+      // `+ 0` so that no minus zero goes into an input.
+      const steer: InputBody[] = [{ type: 'steer', x: Math.round(((goal.x - p.x) / left) * STEER_GRID) + 0, y: Math.round(((goal.y - p.y) / left) * STEER_GRID) + 0 }];
+      const made = sim.step(overlayInputs(sim.state) ?? steer);
+      scene.tick(sim.state, made.events);
+    }
+    shown = null;
+    return { ...report(), end, fight: sim.state.boss?.stage ?? null };
+  },
+  /** The number of the lord's level of the first land: the level whose row holds the lord's fight. Read only. */
+  lordLevel(): number {
+    const found = levels[0]!.levels.find((l) => l.fights.some((x) => x.lord === true));
+    if (!found) throw new Error('the first land has no level with the lord\'s fight');
+    return found.level;
+  },
+  /**
+   * THE FIGHT AS THE RULES HOLD IT, read only (the sheet of the pike row laid by the game; the lead's order of Dec
+   * 5, 2026, 9:02 AM MT): the boss's stage, phase, card and step, his body, and every raised solid of the field.
+   */
+  fight(): { tick: number; stage: string | null; phase: number | null; card: string | null; step: string | null; lord: { x: number; y: number; hp: number; maxHp: number; r: number } | null; ring: { x: number; y: number; r: number } | null; barriers: { id: number; x: number; y: number; hx: number; hy: number; r: number; until: number; passing: number[] }[]; rider: { x: number; y: number }; hp: number } {
+    const st = need().state;
+    const b = st.boss;
+    const body = b ? st.enemies.find((e) => e.id === b.enemyId) : undefined;
+    const own = b && b.stage === 'fight' && isLordFight(b) ? lordOwn(b) : null;
+    return {
+      tick: st.clock.tick, stage: b ? `${b.card} ${b.stage}` : null, phase: own?.phase ?? null, card: own?.card ?? null, step: own?.step ?? null,
+      lord: body ? { x: body.pos.x, y: body.pos.y, hp: body.hp, maxHp: body.maxHp, r: body.hurtRadius } : null,
+      ring: b?.ring ? { x: b.ring.x, y: b.ring.y, r: b.ring.r } : null,
+      barriers: (st.field.barriers ?? []).map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y, hx: q.shape.kind === 'capsule' ? q.shape.hx : 0, hy: q.shape.kind === 'capsule' ? q.shape.hy : 0, r: q.shape.r, until: q.until, passing: [...(q.passing ?? [])] })),
+      rider: { x: st.rider.pos.x, y: st.rider.pos.y }, hp: st.rider.hp,
+    };
+  },
+  /**
+   * THE PAGE'S OWN RIDE OF A BOSS'S FIGHT, by inputs alone (no state set by hand, no committed replay): each tick
+   * the knight steers at a place `awayL` from the boss's body at `angle` round him (before a body stands: he
+   * stands), so that his own weapons reach the boss. It ends when `stop` holds: `raised` a raised solid stands in
+   * the field; `none` no raised solid stands any longer; `ticks` so many ticks were run; or at the rules' clock
+   * `untilS`; `card`: the lord's fight is at the card of that code (its tell begins). `to`: the knight steers at
+   * that place of the ring instead, from its middle in L (to stand where a row will rise). `awayL`, `angle` and
+   * `to` are the rider's way, no number of the game.
+   */
+  rideFight(awayL: number, angle: number, stop: 'raised' | 'none' | 'ticks' | 'card', n: number, untilS: number, card?: string, to?: { x: number; y: number }): { end: string; ran: number } {
+    const sim = need();
+    const hz = settingNumber('sim_step_hz');
+    let end = 'clock';
+    let ran = 0;
+    while (sim.state.clock.tick < untilS * hz) {
+      const st = sim.state;
+      if (st.run.end !== null) { end = 'runOver'; break; }
+      const raised = (st.field.barriers ?? []).length;
+      if (stop === 'raised' && raised > 0) { end = 'raised'; break; }
+      if (stop === 'none' && raised === 0) { end = 'none'; break; }
+      if (stop === 'ticks' && ran >= n) { end = 'ticks'; break; }
+      const b = st.boss;
+      if (stop === 'card' && b && b.stage === 'fight' && isLordFight(b) && lordOwn(b).card === card) { end = 'card'; break; }
+      const body = b ? st.enemies.find((e) => e.id === b.enemyId) : undefined;
+      let steer: InputBody[] = [{ type: 'steer', x: 0, y: 0 }];
+      if (body) {
+        const ring = b?.ring;
+        const gx = (to && ring ? ring.x + to.x : body.pos.x + Math.cos(angle) * awayL) - st.rider.pos.x, gy = (to && ring ? ring.y + to.y : body.pos.y + Math.sin(angle) * awayL) - st.rider.pos.y;
+        const left = Math.hypot(gx, gy);
+        // Within a step of the place he stands: `+ 0` so that no minus zero goes into an input.
+        if (left > settingNumber('rider_body_radius_L')) steer = [{ type: 'steer', x: Math.round((gx / left) * STEER_GRID) + 0, y: Math.round((gy / left) * STEER_GRID) + 0 }];
+      }
+      const made = sim.step(overlayInputs(st) ?? steer);
+      scene.tick(sim.state, made.events);
+      ran++;
+    }
+    shown = null;
+    return { end, ran };
+  },
+  solidsAll(): { class: string; x: number; y: number; reach: number }[] {
+    return (need().state.field.solids ?? []).map((s) => ({ class: s.class, x: s.shape.x, y: s.shape.y, reach: s.shape.r + (s.shape.kind === 'capsule' ? Math.hypot(s.shape.hx, s.shape.hy) : 0) }));
+  },
   /** The level's own solids within `reachL` of the knight. Read only. */
   solidsNear(reachL: number): { id: number; class: string; x: number; y: number; r: number }[] {
     const st = need().state;
@@ -125,17 +247,23 @@ const blockDev = {
     return (st.field.solids ?? []).filter((s) => Math.hypot(s.shape.x - p.x, s.shape.y - p.y) <= reachL).map((s) => ({ id: s.id, class: s.class, x: s.shape.x, y: s.shape.y, r: s.shape.r }));
   },
   /** The app's way in, whole, and the page's own pack and painter about it (see the head of the file). */
-  async world(base: string, blockBase: string): Promise<{ level: string; ready: boolean; stood: boolean; block: boolean; faults: string[]; frames: boolean; before: boolean; blockR: number }> {
+  async world(base: string, blockBase: string, own = false): Promise<{ level: string; ready: boolean; stood: boolean; block: boolean; faults: string[]; frames: boolean; before: boolean; blockR: number }> {
     const level = levelId(need().state.meta.level);
     door = install(base);
     const ready = await door.ready;
     const stood = await door.enter(level);
+    // `own`: THE GAME'S OWN PAINTER of a raised solid (src/world/floors/raised.ts, named by the land's pack): no
+    // pack of the page's and no painter of the page's. What stands is what the rules raised and the scene listed.
+    if (own) return { level, ready, stood, block: false, faults: [...door.faults()], frames: false, before: lookFor('solid', BARRIER, '') !== null, blockR: blockR() };
     const block = await enter(BLOCK_PACK, blockBase);
     const before = lookFor('solid', BARRIER, '') !== null;
     register('solid', BARRIER, ANY, (item, sink) => {
       worn.items++;
       const show = worn.by.get(item.id);
       if (show !== undefined) worn.laid += fallenBlock(sink, item.x, item.y, item.size, show, worn.shadow);
+      // A LONG raised solid (barrier-look.ts): the picket, read off the item's own place, radius and half spine.
+      const row = worn.rows.get(item.id);
+      if (row !== undefined) worn.laid += raisedRow(sink, item.id, item.x, item.y, item.x2, item.y2, item.size, row.tint, worn.shadow, row.tall);
     });
     const frames = [...BLOCK.blocks, ...BLOCK.heaps].every((n) => frameInfo(`${BLOCK.part}/${n}`) !== null);
     return { level, ready, stood, block, faults: [...door.faults()], frames, before, blockR: blockR() };
@@ -144,11 +272,12 @@ const blockDev = {
    * A STAND-IN (see the head of the file): the scene is shown a copy of the state with a round solid of the
    * class `barrier` at each place of `lay`, wearing the piece named. `false`: the run's own state again.
    */
-  blocks(lay: { x: number; y: number; show: BlockShow; beside?: 'small' | 'medium' }[] | false, shadow = true): { ids: number[]; r: number } {
+  blocks(lay: { x: number; y: number; show: BlockShow; beside?: 'small' | 'medium'; long?: { hx: number; hy: number; r: number; tint: RaisedTint | 'ruin'; tall?: number } }[] | false, shadow = true, marks?: { at: { x: number; y: number }; laneL: number; ringFromL: number; tellTicks: number }, lanes?: { x: number; y: number; hx: number; hy: number; w: number; tellTicks: number }[]): { ids: number[]; r: number; marks: number } {
     const st = need().state;
     worn.by.clear();
+    worn.rows.clear();
     worn.shadow = shadow;
-    if (lay === false) { shown = null; scene.tick(st, []); return { ids: [], r: blockR() }; }
+    if (lay === false) { shown = null; scene.tick(st, []); return { ids: [], r: blockR(), marks: 0 }; }
     const own = st.field.solids ?? [];
     let next = own.reduce((m, s) => Math.max(m, s.id), 0) + 1;
     const r = blockR();
@@ -156,12 +285,38 @@ const blockDev = {
       const id = next++;
       // `beside`: a solid prop of the land, of the rules' own radius, laid by the page for the eye to compare (the game's own painter draws it).
       if (b.beside !== undefined) return { id, class: b.beside, shape: { kind: 'circle', x: b.x, y: b.y, r: settingNumber(b.beside === 'small' ? 'prop_small_radius_L' : 'prop_medium_radius_L') } } as Solid;
+      // `long`: a long raised solid (a pike row, a ridge) of the sizes handed, drawn as the picket of barrier-look.ts.
+      // `ruin`: the same capsule as a solid of the land's own class `long`, which the game's own painter draws (for the eye to compare).
+      if (b.long !== undefined) {
+        if (b.long.tint === 'ruin') return { id, class: 'long', shape: { kind: 'capsule', x: b.x, y: b.y, hx: b.long.hx, hy: b.long.hy, r: b.long.r } } as Solid;
+        worn.rows.set(id, { tint: b.long.tint, tall: b.long.tall ?? 1 });
+        return { id, class: BARRIER, shape: { kind: 'capsule', x: b.x, y: b.y, hx: b.long.hx, hy: b.long.hy, r: b.long.r } } as Solid;
+      }
       worn.by.set(id, b.show);
       return { id, class: BARRIER, shape: { kind: 'circle', x: b.x, y: b.y, r } } as Solid;
     });
-    shown = { ...st, field: { ...st.field, solids: [...own, ...more] }, enemies: [], hazards: [] } as State;
+    // `marks`, a stand-in (see the head of the file): a lane that ends at the place and a ring band over it, half told.
+    const hazards: Hazard[] = [];
+    if (marks !== undefined) {
+      const tick = st.clock.tick;
+      const told = { ownerId: -1, owner: 'boss' as const, class: 'Heavy' as const, phase: 'tell' as const, liveAt: tick + marks.tellTicks, endAt: tick + marks.tellTicks + 1, once: false, own: {} };
+      const lane = { kind: 'box' as const, x: marks.at.x - marks.laneL / 2, y: marks.at.y, hx: marks.laneL / 2, hy: 0, w: r };
+      const ring = { kind: 'ring' as const, x: marks.at.x, y: marks.at.y + marks.ringFromL, rInner: marks.ringFromL - r, rOuter: marks.ringFromL + r };
+      let hid = st.hazards.reduce((m, h) => Math.max(m, h.id), 0) + 1;
+      hazards.push({ ...told, id: hid++, attack: 'Swoop', shape: lane, mark: { kind: 'stampede', shape: lane, from: tick - marks.tellTicks } });
+      hazards.push({ ...told, id: hid++, attack: 'Call', shape: ring, mark: { kind: 'ring', shape: ring, from: tick - marks.tellTicks } });
+    }
+    // `lanes`, a stand-in: a lane told over a long raised solid, as Vane's Pike Wall tells each of its rows
+    // (src/sim/boss/lords/vane.ts l.49, "Tell: Stampede lane silhouette"), half told.
+    for (const l of lanes ?? []) {
+      const tick = st.clock.tick;
+      const lane = { kind: 'box' as const, x: l.x, y: l.y, hx: l.hx, hy: l.hy, w: l.w };
+      const hid = Math.max(st.hazards.reduce((m, h) => Math.max(m, h.id), 0), hazards.reduce((m, h) => Math.max(m, h.id), 0)) + 1;
+      hazards.push({ ownerId: -1, owner: 'boss' as const, class: 'Heavy' as const, phase: 'tell' as const, liveAt: tick + l.tellTicks, endAt: tick + l.tellTicks + 1, once: false, own: {}, id: hid, attack: 'Pike Wall', shape: lane, mark: { kind: 'stampede', shape: lane, from: tick - l.tellTicks } });
+    }
+    shown = { ...st, field: { ...st.field, solids: [...own, ...more] }, enemies: [], hazards, boss: null } as State;
     scene.tick(shown, []);
-    return { ids: [...worn.by.keys()], r };
+    return { ids: [...worn.by.keys(), ...worn.rows.keys()], r, marks: hazards.length };
   },
   /** The view the next picture is drawn in. Read only. */
   viewNow(): { x: number; y: number; w: number; h: number; zoom: number; pxPerL: number } {
