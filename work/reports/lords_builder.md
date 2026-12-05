@@ -3,6 +3,32 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 45, A LORD'S BODY SAYS WHAT HIS CARD DOES NOW (Enemy.act). Branch agent/lords-act, ONE child of main 1fe21cdc (T47)
+
+Written 10:09 AM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 9:15 and 10:05 AM MT, the bodies builder's ask):
+"YES, BUILD body.act ON YOUR PICK, for T48: body.act = {state, since, until, card, dir} as the boss modules
+showFight has it; state tell, strike, recover in those steps and move in every other; your file alone".
+
+- WHAT: src/sim/boss/lords/frame.ts, showsFight calls the new showsAct wherever the frame writes what the fight
+  shows (the warning, the end of each of the module's three steps): the lord's body carries Enemy.act.
+  state: 'tell', 'strike', 'recover' in a card's three steps; 'move' in warning, approach, rest, wait, break,
+  dying. since, until: the bag's own from and until of the step now running (a Freeze that holds the step has
+  moved both on already: frozen). card: the card's code (the word his hazards carry in Hazard.own.card), '' in
+  a step that says 'move'. dir: the unit of the aim locked at his last tell. One PICK, written at the function
+  (the contract's E15 has four states, a lord nine steps; the boss module's showFight is followed).
+- RED FIRST (MEASURED): tests/sim/boss/lords/lord-act.test.ts on main 1fe21cdc before the change: 33 failed,
+  4 passed (the four that passed only say the fixture's fight runs through the steps). After it: 37 passed.
+  The clauses stand in a file of their own and not in contract3.test.ts as the lead's word named it: no expect
+  of contract3.test.ts moved.
+- MEASURED on the child before it was pushed: tsc --noEmit 0; the lords' folder with the quick list (camera,
+  edge-marker, engine-math, no-clock): 78 files passed, 1402 passed, 11 skipped, 0 failed, 122.69 s.
+- BY READING, STATED: the state's hash moves on every tick of a lord's fight (his body gains a field). No stored
+  ride meets a lord (the nine and the sixty are of LA1.1). No rule reads a lord's act: the director's
+  noteLessonTell asks the lesson's role; the boss module's own reader ends at a lord's bag.
+- NOT RUN at the push (10:09 AM): the whole npm test, the build, the four whole rides; they follow, alone, and
+  their lines are in my mail. NOT MINE AND KNOWN: tests/world/bodies/lord.test.ts (the bodies builder's) names
+  the held keys and is moved by him on this sha; it is not checked out in my sparse clone and I did not run it.
+
 ## LORD 44, THE LORD'S MARKER WHOLE IN THE HUD-SAFE RECTANGLE, ON A MADE SCENE. Tests alone. Branch agent/lords-marker-made, ONE commit on the screens' app builder's cure 11f202f2 (which holds T47's join 11bc7acd)
 
 Written 8:14 AM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 7:58 and 8:01 AM MT): "your MADE test of the lord at tick
