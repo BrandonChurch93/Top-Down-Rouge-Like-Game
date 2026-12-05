@@ -10,13 +10,19 @@
 //  (3) the window stands higher than the same window with no tray by the tray's hang, and no other way;
 //  (4) the manager's count (BUILD-53 point 3): on no tick of a ride at a top wall is any part of the painted
 //      knight above the tray's foot;
-//  (5) a window that says no tray holds at the strip's foot as before.
+//  (5) a window that says no tray holds at the strip's foot as before;
+//  (6) the guard of the corner (the lead's order of Dec 5, 2026, 1:15 AM MT, R135's reading; his "clause 5", the
+//      fifth of the knight's own: "in both upper corners of a walled map no part of the painted knight is
+//      above the tray's foot on any tick, fallen under the prompt and risen", every showcase window): clause
+//      (4) meets a top wall alone and neither a fall nor a rise. Its teeth are kept beside it: the same ride
+//      with the tray's foot left out of the view (a tool of that night handed the rules {w, h, hudTop} alone)
+//      lays him above the tray the window's own layout says.
 // No number is typed: every foot is the layout's, every length a setting's.
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, hudFoot, levelId, makeFixture, ticksOf } from '../../../src/sim/contract/index';
-import type { Fixture, ViewSize } from '../../../src/sim/contract/index';
+import type { Fixture, RunStart, ViewSize } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
 import { BRIDGE, WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { rider } from '../../../src/sim/rider/index';
@@ -178,6 +184,138 @@ describe('R96 in the showcase\'s windows: a window that says no tray holds at th
         expect(hudFoot(f.state)).toBe(f.state.view.base.hudTop);
         intoTopWall(f, half, () => expect(-half - footTop(f)).toBeLessThanOrEqual(mostUnder(f, half) + SMALL));
         expect(-half - footTop(f)).toBeCloseTo(mostUnder(f, half), 9);
+      });
+    }
+  }
+});
+
+describe('R96 in the showcase\'s windows: in both upper corners of a walled map, fallen under the prompt and risen', () => {
+  /** RiderHit.from: "-1 when none" (the contract's word for no body; no number of the game). */
+  const NO_BODY = -1;
+  /** The Revive bought (exact-rules G1): the fall opens the prompt. */
+  const BOUGHT: RunStart['purchases'] = { extraReroll: false, chestRedraw: false, revive: true };
+  /** The two upper corners: the left wall's and the right wall's side of the map. */
+  const SIDES = [-1, 1] as const;
+  /** The room the hold leaves over his greatest reach: a tray that hangs lower than this under a strip, left unsaid, is over his paint. */
+  const SPARE = OVER + BODY - REACH.most;
+
+  /** The maps with an upper corner: a top wall and both side walls in the field's own bounds. */
+  const CORNERED = MAPS.filter(([shape]) => {
+    const b = on(shape, WINDOWS[0]!.view).state.field.bounds;
+    return b !== undefined && b.y0 !== null && b.x0 !== null && b.x1 !== null;
+  });
+
+  interface CornerRide {
+    /** The least of his pivot under the foot: on every tick he rode before the fall, under the prompt, and on every tick from the rise. */
+    ridden: number; prompt: number; risen: number;
+    /** The ticks he stood in the corner itself (against both walls) before the fall and from the rise. */
+    inCornerBefore: number; inCornerAfter: number;
+  }
+
+  /**
+   * One ride of the rules from the run's start: to a side wall and up it into an upper corner, along both
+   * walls, out of the corner and back; a hit that fells him there; the prompt; Rise again; the safety out at
+   * rest, then out of the corner and back. `view` is what the rules are handed. The foot counted from is
+   * `win`'s own, as its layout says it (the tray's where it hangs lower than the strip, else the strip's),
+   * and never what the rules were told: a view handed short of the tray must show here.
+   */
+  function cornerRide(shape: string, win: Window, view: ViewSize, side: number): CornerRide {
+    const f = makeFixture({ seed: BED_SEEDS[0], start: { level: levelId({ land: 1, level: levelOf(shape) }), view: { ...view }, purchases: BOUGHT }, modules: { rider, field } });
+    const b = f.state.field.bounds!;
+    const cornerX = (side < 0 ? b.x0! : b.x1!) - side * BODY;
+    const cornerY = b.y0! + BODY;
+    const inCorner = (): boolean => Math.abs(f.state.rider.pos.x - cornerX) <= SMALL && Math.abs(f.state.rider.pos.y - cornerY) <= SMALL;
+    const out: CornerRide = { ridden: Infinity, prompt: Infinity, risen: Infinity, inCornerBefore: 0, inCornerAfter: 0 };
+    const ownFoot = win.view.hudTray ?? win.view.hudTop!;
+    const under = (): number => f.state.rider.pos.y - (f.state.view.y - f.state.view.h / TWO + ownFoot * f.state.view.zoom);
+    const before = (): void => { out.ridden = Math.min(out.ridden, under()); if (inCorner()) out.inCornerBefore += 1; };
+    const after = (): void => { out.risen = Math.min(out.risen, under()); if (inCorner()) out.inCornerAfter += 1; };
+    const stretch = (x: number, y: number, each: () => void): void => {
+      steer(f, x, y);
+      for (let i = 0; i < STRETCH; i++) { tick(f); each(); }
+    };
+    /**
+     * Ridden to the side wall, then up along it until he stands in the corner, then a stretch more. Not
+     * straight at the corner: a pillar of the yard stands on the line from its middle.
+     */
+    const intoCorner = (each: () => void): void => {
+      steer(f, side, 0);
+      for (let i = 0; i < REST && Math.abs(f.state.rider.pos.x - cornerX) > SMALL; i++) { tick(f); each(); }
+      steer(f, side, -1);
+      for (let i = 0; i < REST && !inCorner(); i++) { tick(f); each(); }
+      expect(inCorner(), `${shape}, corner ${side}: he came to the corner`).toBe(true);
+      stretch(side, -1, each);
+    };
+
+    // From the run's start into the corner, round it both ways, out of it and back, and at rest in it.
+    intoCorner(before);
+    stretch(side, 0, before);
+    stretch(0, -1, before);
+    stretch(-side, 1, before);
+    intoCorner(before);
+    stretch(0, 0, before);
+
+    // The fall, in the corner: one hit of twice his health; step 12 opens the prompt (he has a charge).
+    rider.hurt(f.state, f.ctx, { class: 'Hit', raw: f.state.rider.maxHp * TWO, attack: 'test-attack', from: NO_BODY, contact: false });
+    expect(f.state.rider.hp).toBeLessThanOrEqual(0);
+    rider.death(f.state, f.ctx);
+    const prompt = f.state.run.overlay;
+    expect(prompt?.kind).toBe('revive');
+    expect(inCorner()).toBe(true);
+    out.prompt = under();
+
+    // Rise again (G2), where he fell: the safety out at rest, then out of the corner and back into it.
+    const rises = f.state.stats.rises;
+    rider.overlayInput(f.state, f.ctx, { type: 'prompt', prompt: 'revive', rise: true, tick: prompt!.inputFrom });
+    expect(f.state.run.overlay).toBeNull();
+    expect(f.state.stats.rises).toBe(rises + 1);
+    expect(f.state.rider.hp).toBeGreaterThan(0);
+    after();
+    expect(STRETCH).toBeGreaterThan(ticksOf(settingNumber('revive_safety_s')));
+    stretch(0, 0, after);
+    stretch(-side, 1, after);
+    intoCorner(after);
+    return out;
+  }
+
+  it('a map of the plan has an upper corner: the clauses below ask something', () => {
+    expect(CORNERED.length).toBeGreaterThan(0);
+  });
+
+  for (const [shape] of CORNERED) {
+    for (const w of WINDOWS) {
+      it(`${shape}, ${w.name}, ${w.kind}: in both upper corners no part of the painted knight is above the tray's foot on any tick: ridden, fallen under the prompt and risen`, () => {
+        for (const side of SIDES) {
+          const ride = cornerRide(shape, w, w.view, side);
+          expect(ride.inCornerBefore, `corner ${side}`).toBeGreaterThan(0);
+          expect(ride.inCornerAfter, `corner ${side}`).toBeGreaterThan(0);
+          expect(ride.ridden, `corner ${side}, ridden`).toBeGreaterThanOrEqual(REACH.most - SMALL);
+          expect(ride.prompt, `corner ${side}, under the prompt`).toBeGreaterThanOrEqual(REACH.most - SMALL);
+          expect(ride.risen, `corner ${side}, risen`).toBeGreaterThanOrEqual(REACH.most - SMALL);
+        }
+      });
+    }
+  }
+
+  /** The windows whose tray hangs lower under the strip than the hold's spare room: there a tray left unsaid shows. */
+  const BITTEN = TRAYED.filter((w) => w.view.hudTray! - w.view.hudTop! > SPARE + SMALL);
+
+  it('some window\'s tray hangs lower under its strip than the room the hold leaves over his reach: the teeth below ask something', () => {
+    expect(SPARE).toBeGreaterThan(0);
+    expect(BITTEN.length).toBeGreaterThan(0);
+  });
+
+  for (const [shape] of CORNERED) {
+    for (const w of BITTEN) {
+      it(`${shape}, ${w.name}, ${w.kind}: the teeth: handed the same view without the tray's foot, the rules hold him at the strip's, and his paint lies above the tray the window's own layout says`, () => {
+        for (const side of SIDES) {
+          const ride = cornerRide(shape, w, trayless(w.view), side);
+          const held = OVER + BODY - (w.view.hudTray! - w.view.hudTop!);
+          for (const least of [ride.ridden, ride.prompt, ride.risen]) {
+            expect(least, `corner ${side}`).toBeLessThan(REACH.most);
+            expect(least, `corner ${side}`).toBeCloseTo(held, 9);
+          }
+        }
       });
     }
   }

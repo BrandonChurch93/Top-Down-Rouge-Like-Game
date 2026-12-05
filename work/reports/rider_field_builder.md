@@ -2,6 +2,70 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 1:22 AM MT: B CORNER 1, the guard of the upper corners, fallen and risen (tests only, for T46; R135's reading)
+
+Branch `agent/rider-field-corner`, cut from main f66c178ee9f7fc7c641195aee51167059aedc21a. One file moves:
+M tests/sim/rider/camera-tray-windows.test.ts. No src, no data; src/data/MANIFEST.json not moved.
+
+THE ORDER (the lead, 1:15 AM MT): "THE FIFTH CLAUSE IS WRITTEN, as a guard, though it is green on main ... It
+cannot be red first on main, so PROVE IT BY ONE MUTATION and say so in the report: the same clause with the
+view handed WITHOUT the tray's foot (hudTray left out, as the painter's tool had it) must be red; write the
+red's numbers down."
+
+WHAT THE FILE NOW HOLDS (item (6) of its head; the lead's "clause 5", the head's (5) being taken):
+- One ride of the rules a window a kind of bar a corner (rider and field, the app's windowView as the view,
+  the Revive bought), from the run's start: to a side wall, up it into the upper corner, along both walls, out
+  and back, at rest; one hit of twice his health; rider.death opens the prompt; the prompt's answer Rise;
+  the safety out at rest (a stretch is longer than revive_safety_s: asked), out of the corner and back.
+- Counted on every tick ridden, under the prompt and from the rise: his pivot under the foot is at least
+  knightReach().most. THE FOOT IS THE WINDOW'S OWN, as its layout says it (hudTray where the window says one,
+  else hudTop), and never what the rules were told: so a view handed short of the tray shows. (Clause 4
+  counts from hudFoot(state); with the view of windowView the two are one number.)
+- He stood in the corner itself, before the fall and after the rise: asked, each above 0.
+- THE TEETH, kept in the file: in each window whose tray hangs lower under its strip than the hold's spare
+  room (camera_wall_overscan_L + rider_body_radius_L - the reach), the same ride with hudTray left out of the
+  view lays him above the tray: least under the tray's foot is under the reach, and is overscan + body - the
+  hang to 9 places, ridden, under the prompt and risen. Six windows of twenty are such; that some is, is asked.
+- Only the Walled Courtyard has an upper corner (the Bridge's bounds have no side wall: x0 and x1 null); the
+  maps are taken from the field's own bounds, and that one is, is asked.
+- Not straight at the corner from the middle: a pillar of the yard stands on that line (-7.5, -7.5), and he
+  stops on it. PICK: none.
+
+MEASURED (alone on the machine: `pgrep -fa "vitest|vite |tsc"` empty before each):
+- `npx vitest run tests/sim/rider/camera-tray-windows.test.ts`: 1 file, 106 passed, 0 failed, 0 skipped
+  (78 before: 20 corner clauses, 6 teeth, 2 that ask something); 13.8 s.
+- `npx tsc --noEmit -p .`: exit 0.
+- THE MUTATION (the clause's own call handed `trayless(w.view)` in place of `w.view`, run, put back; the file
+  as committed is byte for byte the one measured green, `cmp`): 6 failed, 100 passed of 106. The reds, each
+  "corner -1, ridden: expected <least> to be greater than or equal to 1.6884061131002055":
+  wide bar 0.9662499999999987; wide dread 1.5537499999999973; wide runner 1.6224999999999987;
+  ipad bar 1.0481011839520882; ipad dread 1.6468765607874225; phoneSideways bar 1.0978814773858616.
+  Green under the mutation, and why: the three trayed windows whose hang is under the spare 0.1716 L (wide
+  captioned 1.7100, wide twin 1.6913, phoneSideways dread 1.7200 L under the tray's foot), and the eleven
+  that say no tray.
+- NOT RUN: the whole list and the build (the order: "tests only, whole file's run and tsc; no src").
+- Free disk 5.3 GB of 25 (df).
+
+THE ANSWER OF 1:13 AM, kept here whole (the mail was the lead's to take, no rev). All on main f66c178e, by a
+throwaway tests/sim/rider/zz-probe.test.ts (deleted), THE RULES' NUMBERS ALONE: no page built, no pixel read.
+- The real loop (createSim, LA1.3, Revive bought; views by bots/bar-view.ts barViewOf over hud-top.ts
+  windowView and viewInputOf, as bots/levels.mjs l.151), ridden to a side wall and up into the corner; BY
+  HAND his health was set full each step until he stood in the corner; then he fell, rose, fell. Both upper
+  corners, the four windows: pivot 1.8600 L under the tray's foot (wide 3.4875, iPad 4.0189, sideways phone
+  3.7017 L handed) and under the strip's foot (upright phone, no tray said, hudTop 5.957) on every tick in
+  the corner (2,112 to 10,662 ticks a ride). knightReach(): plain 1.3770, hit 1.6198, fall 1.6884 (most).
+- The painter's pixels fit a hold at the STRIP's foot: his tool handed the rules {w, h, hudTop} alone (his
+  mail of 1:10 AM). The mutation's numbers above are that hold: 0.966, 1.048, 1.098 L in the three windows.
+- G2's push, on my own ride (wide, health held by hand until the captain came within 2 L): at the rise (tick
+  10818) enemy_la1_ironclad_captain (733 of 915, namedElite, pose move) stood 0.099 L from the knight's
+  centre; asked revive_push_distance_l 2.0 x 0.25 (BALANCE-build.md l.102) = 0.50 L, no wall in its way;
+  0.46 L off his place after the rise step, back by about 12 ticks at 0.04 L a tick, 0.109 L from the knight
+  at +60. RULED by the lead: the plan's to the letter, no row.
+- NOT PINNED (the lead's last question): on the same ride, steered out (+1, +1) from the tick the safety
+  ended, he moved on the first tick (0.028 L), was at full speed (0.0667 L a tick) on the third, and stood
+  1.1 L out of the corner 18 ticks on, the captain and two more bodies within 1.5 L of him. Health was held
+  full by hand through the ride out, so this says he can leave, not that he lives.
+
 ## Dec 4, 2026, 9:41 PM MT: B ALONG 1, freePlaceAlong leaves the map's edge to its caller, as freePlace does (for T44)
 
 Branch `agent/rider-field-along`, behind B RECEIPT 1 (b7d7a234) and holding main e72159e3 (t43 landed) by a
