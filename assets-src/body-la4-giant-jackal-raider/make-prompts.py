@@ -27,6 +27,7 @@ BODY = {
     'opening': {'line': 229, 'quote': OPENING,
                 'ideaLine': 619, 'ideaQuote': 'sits back on its haunches, wings drooped, tongue out, chain collar slack'},
     'apart': {'line': 226, 'quote': 'Painted apart: Right and left curved bronze scimitar arms'},
+    'toDraw': {'line': 224, 'quote': 'Giant 2.5x painting to be drawn separately (never bitmap-scaled)'},
     'counts': [(227, '3 poses', 'entry'), (228, '2 poses', 'rest'), (229, '2 poses', 'opening'), (230, '2 poses', 'flinch'),
                (231, '6 poses', 'death'), (233, 'Tell (3 poses)', 'cutin-tell'), (233, 'Strike (2 poses', 'cutin-strike'),
                (233, 'Recovery (3 poses', 'cutin-recovery'), (237, 'Tell (3 poses', 'pounce-tell'),
