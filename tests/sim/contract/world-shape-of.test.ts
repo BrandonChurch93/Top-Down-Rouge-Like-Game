@@ -44,7 +44,7 @@ function flash(sink: WorldSink, stored: string): 'made' | 'stored' {
 }
 
 describe('WorldSink.shapeOf: a frame\'s own alpha in one colour, laid where and as `picture` lays the frame', () => {
-  it('is optional: a sink without it is a sink still, and its painter lays the stored frame by `picture`', () => {
+  it('is optional: a sink without it is a sink still, and a painter that keeps a stored frame lays it by `picture`', () => {
     expect('shapeOf' in bare).toBe(false);
     const laid: Laid[] = [];
     const counted: WorldSink = { ...bare, picture: (...numbers) => { laid.push(['picture', ...numbers]); } };

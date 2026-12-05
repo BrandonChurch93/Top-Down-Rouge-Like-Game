@@ -125,7 +125,7 @@ export function linesThatDiffer(a, b) {
  * ones, and neither difference is a failure by itself: the build's (work/gate/, committed) and the plan's
  * (research/, which the build never edits). The gate writes no tracked folder (kit/05-ARCHITECTURE.md l.139),
  * so it does not lay the build's kept report itself: the line names the copy that renews it.
- * @param {{ shown: string, code: number | null, lastLine: string, copy: string, fault: string | null, fresh: string | null, freshPath?: string, kept: string | null, keptPath: string, plan?: string | null, planPath?: string }} m
+ * @param {{ shown: string, code: number | null, lastLine: string, copy: string, fault: string | null, fresh: string | null, freshPath?: string, kept: string | null, keptPath: string, plan?: string | null, planFault?: string | null, planPath?: string }} m
  * @returns {{ faults: string[], text: string }}
  */
 export function readTextCheck(m) {
@@ -145,7 +145,7 @@ export function readTextCheck(m) {
   if (m.fresh === null) parts.push('it wrote no report');
   else {
     parts.push(m.kept === null ? `the build's kept report ${m.keptPath} is not there, so the fresh one stands beside nothing of the build's${renew}` : `${beside(m.kept, m.keptPath, "the build's kept one")}${m.kept === m.fresh ? '' : renew}`);
-    if (m.planPath) parts.push(m.plan === null || m.plan === undefined ? `the plan's kept report ${m.planPath} is not in the commit` : `${beside(m.plan, m.planPath, "the plan's kept one, which the build does not edit")}`);
+    if (m.planPath) parts.push(m.plan === null || m.plan === undefined ? (m.planFault ? `the plan's kept report ${m.planPath} could not be read (${m.planFault})` : `the plan's kept report ${m.planPath} is not in the commit`) : `${beside(m.plan, m.planPath, "the plan's kept one, which the build does not edit")}`);
   }
   return { faults, text: `the plan's check of record, on a copy under ${m.copy} (nothing is written in research/): ${m.shown} exit code ${m.code ?? 'none'}; ${parts.join('; ')}` };
 }

@@ -58,9 +58,31 @@ export const GLAMOUR_CARRIERS: readonly string[] = ['Gloam Hound', "Will-o'-Wisp
  * project one shadowless teal-white outline copy"). One rule and one cap (the lead's word of Dec 4, 2026,
  * 3:23 AM MT, by the second hand's agent's mail): his copy is this file's, his cards the second hand's
  * (elites/play.ts), which asks the rule's `start` where his Glamour Spear-Vault is ready.
- * NOT HERE: the Horse-Thief's named hounds, bodies of a lord's fight; no one asked for them.
  */
 export const GLAMOUR_NAMED: readonly string[] = ['Huntsman of the Glade'];
+
+/**
+ * The hounds of a fight that carry the rule (game-plan/boss-cards/LA7-gloaming-glade.md l.199, the Hob
+ * Horse-Thief, the land's Runner: "at 15 s it lets loose 2 Gloam Hounds (the land's Pack Flankers). They
+ * use the land rule, Fae Glamour, exactly as the behaviours file's card sets it after lead ruling LR55,
+ * with its formula, cues, timing, caps (one in lessons, three on levels 4 to 10, shared with every other
+ * carrier) and cancelling rules"; l.601 of the behaviours file, "Horse-Thief's named hounds"; l.517,
+ * "arena helpers keep the plain attack unless the fight explicitly calls for the land variant"). Ruled this
+ * file's line by the lead on Dec 5, 2026, 12:32 AM MT (the enemies' builder's mail of 12:33 AM).
+ * A hound of a fight is a body of the enemies' of the form 'helper', and the hand plays it as a regular
+ * (hand.ts): the rule asks of it all it asks of a regular, and nothing more is built for it.
+ * WHICH FIGHT: the contract's (State.boss), by its card's name, which is the level's row's name for the
+ * plain form and the Dread one alike (contract/data.ts). In every other fight of the land a Gloam Hound
+ * born a helper keeps the plain Cut-in: the Queen's pair (ENEMIES-lords.md l.558, "G4 calls the base Cut-in
+ * only, with no regular land rule") and every boss's (LA7-gloaming-glade.md l.271, GG7: "only by the
+ * Horse-Thief's hounds and the Giant Gloam Hound").
+ * PICK (l.199 says "its hounds"; a helper holds no word of the contract for the fight that bore it): a
+ * Gloam Hound born a helper is the Horse-Thief's while the Horse-Thief's fight stands in State.boss. With
+ * the fight gone the boss takes its helpers off (l.200, "Its helpers fade with no reward"), and the frame
+ * spends a copy with its body. To undo: a word of the contract on the helper for its fight, read in
+ * `fightHound`.
+ */
+export const GLAMOUR_FIGHT_HOUNDS = { fight: 'Hob Horse-Thief', body: 'Gloam Hound' } as const;
 
 /**
  * The giant that carries the rule (ENEMIES-bosses.md l.612, LR74: "These giants carry it: ... Giant Gloam
@@ -132,6 +154,26 @@ export function carriesGlamour(ctx: Ctx, e: Enemy): boolean {
     of.set(e.body, yes);
   }
   return yes;
+}
+
+/** The same for a body that comes as a helper of a fight: whether it is the hound's body (GLAMOUR_FIGHT_HOUNDS). */
+const keptHound = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
+
+/** True for a hound of the fight that calls for the rule (GLAMOUR_FIGHT_HOUNDS): the fight first, then the form, then the name. */
+function fightHound(state: State, ctx: Ctx, e: Enemy): boolean {
+  const fight = state.boss;
+  if (fight === null || fight.card !== GLAMOUR_FIGHT_HOUNDS.fight) return false;
+  if (e.owner !== 'enemies' || e.form !== 'helper') return false;
+  let of = keptHound.get(ctx.data);
+  if (!of) keptHound.set(ctx.data, (of = new Map<Enemy['body'], boolean>()));
+  let yes = of.get(e.body);
+  if (yes === undefined) of.set(e.body, (yes = rosterBody(ctx.data, e.body).name === GLAMOUR_FIGHT_HOUNDS.body));
+  return yes;
+}
+
+/** True for a body that can show a copy where it stands now: a carrier (carriesGlamour), or a hound of the fight that calls for the rule. */
+function carriesHere(state: State, ctx: Ctx, e: Enemy): boolean {
+  return carriesGlamour(ctx, e) || fightHound(state, ctx, e);
 }
 
 /** True while a card of the body's is under way: the hand's own stage, or for a giant a hazard of the boss's (GLAMOUR_GIANTS). */
@@ -422,7 +464,7 @@ function tick(state: State, ctx: Ctx, host: Host): void {
     h.own['out'] = 'end';
     h.phase = 'spent';
   }
-  const all = state.enemies.filter((e) => !e.gone && carriesGlamour(ctx, e));
+  const all = state.enemies.filter((e) => !e.gone && carriesHere(state, ctx, e));
   if (all.length === 0) return;
   // A giant is offered a copy only where the module answers the seam (GLAMOUR_GIANTS, the PICK).
   const seam = ctx.modules.enemies.landRuleStart !== undefined;
@@ -549,7 +591,7 @@ function reaches(state: State, ctx: Ctx, e: Enemy, at: Vec, ready: () => readonl
  * was until rev 12; the copy's point was then asked first at every asking and the plain card never.
  */
 function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readonly Laid[] | null): boolean {
-  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesGlamour(ctx, e)) return false;
+  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesHere(state, ctx, e)) return false;
   look(state, ctx, host, e);
   const note = noteOf(e);
   if (STAGES[note.st] !== 'copy') return false;
@@ -632,7 +674,7 @@ function stride(state: State, host: Host, e: Enemy, dx: number, dy: number): num
  * (l.597): the copy is looked at before the body moves.
  */
 function step(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
-  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesGlamour(ctx, e)) return false;
+  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesHere(state, ctx, e)) return false;
   look(state, ctx, host, e);
   const note = noteOf(e);
   if (STAGES[note.st] !== 'step') return false;
