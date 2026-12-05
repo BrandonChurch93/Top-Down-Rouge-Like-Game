@@ -1,5 +1,33 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 125 and the second cut of work/LAND1.md, HANDED IN as one sha (Dec 5, 2026, 4:34 AM MT)
+
+- `src/data/MANIFEST.json`: NOT moved by me. `agent/phase2-map` holds main's files but for `work/OWED.md` and `work/LAND1.md` (MEASURED by `git diff --name-only origin/main HEAD`).
+- MAIN 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf is held by both my branches; main at the push: 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (MEASURED by `git ls-remote origin main`). No merge and no fetch of the refs were made; the heads are those of the fetch of 3:46 AM MT. One commit was fetched by its sha alone, the marks' painter's 7d9b0f11 (it moves no ref of my clone).
+- `agent/phase2-map` 19479b8a38bdcd0e6e1b784e103fea667b148633 (OWED rev 125, written Dec 5, 2026, 4:29 AM MT, pushed 4:34 AM MT), two commits over rev 124 b9869bf15bc273b09ae5b167e58a7b86940838bf, which the lead took as the one sha for T47 (its mail of 4:20 AM MT, STATED): c670bedbcf1534c1ffff7c369cc6040becdcd1b3 (the second cut of `work/LAND1.md`, that file alone, pushed 4:25 AM MT) and the list over it (`work/OWED.md` alone). No main is merged into a handed-in sha: commits on top only.
+- NOT RUN: `npm test`, tsc, the build, the parts' three steps (no file of the parts moved; the lead: no whole run for a rev of the list alone). No ride was played and no still seen for the table. Both files are written by my scripts, which ended with exit 0.
+- COUNTS (MEASURED by the script that writes the list): 763 open rows of 1,437 ids; 2 closed in this rev (O632, O139), 672 before it; 7 new (O1431 to O1437); 3 moved to another wait (O1426, O814, O1215).
+- BY WAIT (MEASURED, the same script): nothing 292; the lead 176; another owner 165; not owed 60; Brandon 55; CONTRACT 4 8; UNKNOWN 5; the data 2; CONTRACT 3 0.
+- `work/LAND1.md`, SECOND CUT (215 lines, MEASURED by `grep -c`):
+  - The lead's four rulings of 3:56 AM MT laid in the rows they name (no row of the table waits on the lead to name a painter any more: MEASURED by the script, 0 left).
+  - Section 1a, the tougher tier, 10 rows, one a body: its approved picture as `src/data/rosters.json` and the plan's catalogue both name it (MEASURED: the script checks the two are equal), its look in the data's words, its painter. MEASURED on `trial/t46` 7df387d3: the scene hands a regular of such a level its further picture (`src/scenes/level/model.ts`, `pictureOf`) and no file of `src/world/` reads an item's `picture`, so every body is drawn as its plain form. The level is read by name from the setting `tier2_from_level`.
+  - Section 2a, the cards' own props and marks, 22 rows of mine from the marks' painter's 37 (STATED: its report at 7d9b0f11, top section read whole; nothing of it measured by me; the grouping is mine).
+  - Section 3: the gates of a walled map are PAINTED where a run of the wall holds its gate, else a working look by code (MEASURED: `src/world/floors/walls.ts`, `gatePainter`; `solids.ts` sets it for the class `gate`). Which level of land 1 is a walled map: UNKNOWN, not read.
+  - Section 5a: the phones' and the iPad's layouts read (MEASURED: 3,365 layout files on the trial, each the same blob as on main 739c642a): 9 STAND-IN notes are not in the wide window's; 8 are the lord flags in other words, 1 is new (the locked tile of `codex_bestiary` on the phones' larger text sizes).
+  - Not in it: the weapons' effects one by one; the looks of the regulars' and named elites' marks one by one.
+- THE LIST, rev 125:
+  - The lead's mail of 4:20 AM MT: rev 124 taken (O1396; the trial's ref reads 98fa2d80 by its word, not fetched by me). The tougher tier ruled each body's own painter: O1426 is now Q3's, under nothing, for eight regulars; O1431 new, Q4's, for the Crossbowman and the Herald; O1432 new, Q1's, under O1355 (a level's own list of bodies names the form).
+  - O632 CLOSED for the contract by the lead (MEASURED by me too: d324357b and cd5e18b9 are ancestors of main; of the four neutral kinds one alone, `spot`, is written in `src/sim` outside the contract's file). Three rows in its place: O1433 (D: `spark`, the Dead Fuse), O1434 (D2: `aura`, the Shield-Wall Rally, ordered by the lead), O1435 (`bracket`, no owner, not owed now). O592 keeps its field on A.
+  - O139 CLOSED by the data's builder's pick: G3 (4:19 AM MT, by reading, no test run) says no pick of its binder waits on a view of the data; DATA (4:25 AM MT) holds its pick. Two picks of the binder that wait on others are rows: O1436 (`hasSteered`, on A), O1437 (`shownFacts`, on G).
+  - O814: DATA names `tests/data/shortest-tell.test.ts` and has made it new, in aad8c094 on `agent/data-views`, not on main (STATED, not fetched): the row stays until that head lands, under the lead.
+  - O1420: pushed by G3's word (`agent/screens-3-ahead` 2c505173c; not fetched). O1215: back with the lead, to read the second cut. O1428: where the marks' table stands in the file.
+- PICKS (plan line: the lead's order of the list, \"A line you cannot place is UNKNOWN, never guessed\", and its mail of 12:48 PM MT, \"you build on your pick unless I say no\"):
+  - `work/OWED.md`: whose each body is, where the ruling names no painter by name, is read from the line that names its part on the trial and from the painters as ruled: O1426 for eight, O1431 for two.
+  - `work/OWED.md`: O814 stays until the data's head lands, where the ruling's words would close it at the naming.
+  - `work/LAND1.md`: its two questions, each with my pick (a thing the card draws on a body is its body's painter's, a glint the effects' painter's; a raised barrier is the floors' builder's to paint).
+- OWNERS MAILED ONCE with this rev: Q3 bodies_builder (O1426), Q4 knight_painter (O1431), D enemies_builder (O1433), each its one row under nothing, low. Not mailed: D2 (O1434, ordered by the lead itself), Q1 (O1432, the lead mails it its line), G3 (its two rows wait on others).
+- NOT DONE: the marks' painter's table row by row in the list; the 13 reports of the fetch of 3:02 AM MT and the 18 of 3:46 AM MT (owed in the landing rev, the lead's word); the six rows under nothing that name T45, read again only after T46 lands; the mend of `parts/PARTS.json`, which begins when T46's main stands.
+
 ## OWED rev 124, HANDED IN: the lead's batch of 3:53 AM MT laid; the table of land 1 and its painters (Dec 5, 2026, 4:17 AM MT)
 
 - `src/data/MANIFEST.json`: NOT moved by me. `agent/phase2-map` holds main's files but for `work/OWED.md` and `work/LAND1.md` (MEASURED by `git diff --name-only origin/main HEAD`).
