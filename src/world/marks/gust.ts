@@ -32,14 +32,16 @@
 // other litter is not gone at the front's back: its dust (not its paler heart) is left behind, at most half
 // as strong as the front's strongest at that tick, slowing to rest and thinning to nothing by `hangL` behind
 // the front's back. Nothing is ever ahead of the rules' front, and the strongest puff is always in it.
-// THE DUST SETTLES AFTER THE STRIKE (PICK 58, the lead's yes of Dec 5, 2026, 11:29 AM MT; numbers.ts, GUST,
-// the settle): a `size` carried on past the card's reach (the scene's, after the strike's last tick; the
+// THE DUST SETTLES AFTER THE STRIKE (PICK 58, the lead's yes of Dec 5, 2026, 11:29 AM MT, and his ruling of
+// 12:11 PM MT; numbers.ts, GUST, the settle, PICK 60): a `size` carried on past the card's reach (the
+// scene's, after the strike's last tick, by `gustSettleStepOf()` of the size's own last step a tick; the
 // rules hand no such front) lifts nothing anew and lays nothing beyond the reach. THE GUST IS SPENT AT ITS
-// REACH: a puff that hangs is carried no farther from there (or from where it leaves the band, if that is
-// later): it rests, and falls behind the carried front as fast as that goes on, thinning by the hang's own
-// rule to nothing at `hangL` behind the band's back, held to half the band's strongest at the strike's last
-// tick. All is gone when the carried front is `gustSettleReachL()`. The paints of the strike are the same
-// as before it.
+// REACH AND NOTHING MOVES AFTER IT: every part the strike laid at its last tick lies where it lay. The
+// band's own (dust, paler hearts, straws) thin evenly with the carried front's way to nothing when it has
+// gone `hangL` past the reach; what hung falls behind the carried front as fast as that goes on and thins by
+// the hang's own rule, held to half the band's strongest at the strike's last tick. No part is born after
+// the last tick and none is stronger than it was. All is gone when the carried front is
+// `gustSettleReachL()`. The paints of the strike are the same as before it.
 // It reads no clock and no chance and keeps no memory but the places (read once from the kit's card). It
 // never throws: an item that is no gust lays nothing.
 import type { WorldItem, WorldSink } from '../../contracts/world';
@@ -74,13 +76,22 @@ const carried = (s: number): number => {
 const fallen = (s: number): number => s - carried(s);
 
 /**
- * THE SETTLE'S REACH, the one word the scene reads (it types no number): how far a front carried on after
- * the strike's last tick is still painted: the card's reach, its depth and the hang's length past it, by
- * when the last puff that left the band lies `hangL` behind the band's back. Null where the kit names no gust.
+ * THE SETTLE'S REACH, a word the scene reads (it types no number): how far a front carried on after the
+ * strike's last tick is still painted: the card's reach and the hang's length past it, by when every part
+ * that rests has thinned to nothing. Null where the kit names no gust.
  */
 export function gustSettleReachL(): number | null {
   const card = gustCard();
-  return card === null ? null : card.toL + card.deepL + GUST.hangL;
+  return card === null ? null : card.toL + GUST.hangL;
+}
+
+/**
+ * THE SETTLE'S STEP, the scene's other word (numbers.ts, GUST, `settleStepOf`, PICK 60; the lead's ruling of
+ * Dec 5, 2026, 12:11 PM MT): after the strike's last tick the front is carried on by this share of its own
+ * last step a tick, up to `gustSettleReachL()`.
+ */
+export function gustSettleStepOf(): number {
+  return GUST.settleStepOf;
 }
 
 /**
@@ -261,21 +272,48 @@ function foot(it: WorldItem, sink: WorldSink): void {
   }
 }
 
-/** The band's strongest puff at the strike's last tick (the front at the card's reach), as the strike lays it there. */
-function bandMost(card: GustRead, it: WorldItem, ring: { x: number; y: number; r: number } | null): number {
-  const front = card.toL;
-  let most = 0;
+/** A puff of dust in the air at a front: where it stands, how strong it is, its paler heart's strength, whether it hangs behind the band and how far it has fallen behind the band's back. */
+interface Dust { readonly p: Home; readonly c: number; readonly w: number; readonly light: number; readonly hung: boolean; readonly fell: number }
+
+/**
+ * What a front of the strike (within the card's reach) has in the air: the puffs of dust, the straws, and
+ * the band's strongest puff (what hangs is held to a share of it).
+ */
+function lift(card: GustRead, it: WorldItem, ring: { x: number; y: number; r: number } | null, front: number): { dusts: Dust[]; straws: Home[]; strongest: number } {
+  const k = GUST.hangOf;
+  const straws: Home[] = [];
+  const dusts: Dust[] = [];
+  let strongest = 0;
   for (const p of homesOf(card)) {
-    if (p.straw || front < p.b || front > p.b + p.span) continue;
+    if (front < p.b || front > endsAt(p)) continue;
+    const out = p.b + p.span;
+    const hung = front > out;
     const c = standsAt(p, front);
+    // Nothing of the gust lies beyond the card's reach.
     if (c + p.h > card.toL) continue;
+    if (p.straw) {
+      straws.push(p);
+      continue;
+    }
+    // Whole or not at all at the ring wall: no tail is left where its head is cut.
     if (ring !== null && Math.hypot(it.x + Math.cos(p.th) * c - ring.x, it.y + Math.sin(p.th) * c - ring.y) + p.h > ring.r) continue;
+    if (hung) {
+      // Behind the band: thinner with its distance behind the band's back, nothing at `hangL`.
+      const fell = fallen(front - out);
+      dusts.push({ p, c, w: p.deep * k * Math.max(0, 1 - fell / GUST.hangL), light: 0, hung, fell });
+      continue;
+    }
     const q = (front - p.b) / p.span;
-    const w = p.hangs ? Math.min(1, q / GUST.rise, GUST.hangOf + ((1 - GUST.hangOf) * (1 - q)) / GUST.fall) * p.deep : strength(q) * p.deep;
+    // A puff that hangs thins in the band to its hanging strength and no further; its paler heart, and a
+    // puff that does not hang, thin to nothing at the band's back.
+    const light = strength(q) * p.deep;
+    const w = p.hangs ? Math.min(1, q / GUST.rise, k + ((1 - k) * (1 - q)) / GUST.fall) * p.deep : light;
+    // Whole or not at all where it is faint, too: no head without its tail.
     if (!(Math.min(GUST.tailAlpha, GUST.headAlpha, GUST.lightAlpha) * w >= GUST.faint)) continue;
-    most = Math.max(most, w);
+    strongest = Math.max(strongest, w);
+    dusts.push({ p, c, w, light, hung, fell: 0 });
   }
-  return most;
+  return { dusts, straws, strongest };
 }
 
 /** The row `warning`, the look `gust`. */
@@ -288,57 +326,25 @@ export function gust(it: WorldItem, sink: WorldSink): void {
   if (it.form !== 'live') return;
   const card = gustCard();
   const front = it.size;
-  if (card === null || !Number.isFinite(front) || !(front > card.fromL) || front > card.toL + card.deepL + GUST.hangL) return;
+  if (card === null || !Number.isFinite(front) || !(front > card.fromL) || front > card.toL + GUST.hangL) return;
   const ring = it.size2 > 0 && Number.isFinite(it.size2) && Number.isFinite(it.x2) && Number.isFinite(it.y2) ? { x: it.x2, y: it.y2, r: it.size2 } : null;
-  const k = GUST.hangOf;
-  const straws: Home[] = [];
-  const dusts: { p: Home; c: number; w: number; light: number; hung: boolean }[] = [];
-  /** The band's strongest puff at this front: what hangs is held to a share of it. */
-  let strongest = 0;
-  for (const p of homesOf(card)) {
-    if (front < p.b || front > endsAt(p)) continue;
-    const out = p.b + p.span;
-    const hung = front > out;
-    // THE SETTLE (PICK 58): the gust is spent at the card's reach: from there, or from where it leaves the
-    // band if that is later, a hanging puff is carried no farther.
-    const spent = hung && front > card.toL ? Math.max(card.toL, out) : front;
-    const c = standsAt(p, spent);
-    // Nothing of the gust lies beyond the card's reach.
-    if (c + p.h > card.toL) continue;
-    if (p.straw) {
-      straws.push(p);
-      continue;
-    }
-    // Whole or not at all at the ring wall: no tail is left where its head is cut.
-    if (ring !== null && Math.hypot(it.x + Math.cos(p.th) * c - ring.x, it.y + Math.sin(p.th) * c - ring.y) + p.h > ring.r) continue;
-    if (hung) {
-      // Behind the band: thinner with its distance behind the band's back, nothing at `hangL`. At rest (the
-      // settle) it falls behind as fast as the carried front goes on.
-      dusts.push({ p, c, w: p.deep * k * Math.max(0, 1 - (fallen(spent - out) + front - spent) / GUST.hangL), light: 0, hung });
-      continue;
-    }
-    const q = (front - p.b) / p.span;
-    // A puff that hangs thins in the band to its hanging strength and no further; its paler heart, and a
-    // puff that does not hang, thin to nothing at the band's back.
-    const light = strength(q) * p.deep;
-    const w = p.hangs ? Math.min(1, q / GUST.rise, k + ((1 - k) * (1 - q)) / GUST.fall) * p.deep : light;
-    // Whole or not at all where it is faint, too: no head without its tail.
-    if (!(Math.min(GUST.tailAlpha, GUST.headAlpha, GUST.lightAlpha) * w >= GUST.faint)) continue;
-    strongest = Math.max(strongest, w);
-    dusts.push({ p, c, w, light, hung });
-  }
-  // THE SETTLE (PICK 58): past the card's reach the band empties and is gone; what hangs is held to the
-  // band's strongest as it stood at the strike's last tick.
-  if (front > card.toL) strongest = bandMost(card, it, ring);
+  // THE SETTLE: past the card's reach the picture is the strike's last tick's, at rest and thinning.
+  const past = front > card.toL ? front - card.toL : 0;
+  const laid = lift(card, it, ring, past > 0 ? card.toL : front);
+  // The band's own parts keep so much of what they were at the strike's last tick (all of it in the strike).
+  const keep = past > 0 ? Math.max(0, 1 - past / GUST.hangL) : 1;
   const lights: { x: number; y: number; long: number; broad: number; way: number; w: number }[] = [];
   // What hangs first (it lies under the band's litter), then the band's.
   for (const pass of [true, false]) {
-    for (const d of dusts) {
+    for (const d of laid.dusts) {
       if (d.hung !== pass) continue;
       const p = d.p;
       // At most so much of the band's strongest at this tick; nothing hangs where the band is empty.
-      const w = d.hung ? Math.min(d.w, GUST.hangMost * strongest) : d.w;
-      if (!(Math.min(GUST.tailAlpha, GUST.headAlpha) * w >= GUST.faint)) continue;
+      const w0 = d.hung ? Math.min(d.w, GUST.hangMost * laid.strongest) : d.w;
+      if (!(Math.min(GUST.tailAlpha, GUST.headAlpha) * w0 >= GUST.faint)) continue;
+      // THE SETTLE: what hung falls behind the carried front as fast as that goes on (the hang's own rule,
+      // and held as before); the band's own thins evenly with the carried front's way.
+      const w = past > 0 ? (d.hung ? Math.min(GUST.hangOf * p.deep * Math.max(0, 1 - (d.fell + past) / GUST.hangL), w0) : w0 * keep) : w0;
       const mx = it.x + Math.cos(p.th) * d.c, my = it.y + Math.sin(p.th) * d.c;
       // DRAWN OUT ALONG THE GUST'S WAY (the lead's ruling of Dec 5, 2026, 7:54 AM MT): its long way runs from
       // the banner outward, a little off it. A thin tail the whole length; a head, broader and shorter, at
@@ -353,15 +359,17 @@ export function gust(it: WorldItem, sink: WorldSink): void {
       add(sink, null, 'disc', hx, hy, head, p.side, way, DUST.dust, GUST.headAlpha * w);
       if (d.hung) continue;
       const heart = (long * GUST.heartOf[0]) / 2;
-      lights.push({ x: hx + ux * (head - heart) * GUST.heartOut, y: hy + uy * (head - heart) * GUST.heartOut, long: heart, broad: p.side * GUST.heartOf[1], way, w: d.light });
+      lights.push({ x: hx + ux * (head - heart) * GUST.heartOut, y: hy + uy * (head - heart) * GUST.heartOut, long: heart, broad: p.side * GUST.heartOf[1], way, w: d.light * keep });
     }
   }
   // The dust first, then its paler hearts, then the straws: a straw is never under dust.
   for (const l of lights) add(sink, null, 'disc', l.x, l.y, l.long, l.broad, l.way, DUST.light, GUST.lightAlpha * l.w);
-  for (const p of straws) {
-    const q = (front - p.b) / p.span;
-    const c = standsAt(p, front);
+  // A straw tumbles as the front carries it; at rest (the settle) it lies as it lay.
+  const at = past > 0 ? card.toL : front;
+  for (const p of laid.straws) {
+    const q = (at - p.b) / p.span;
+    const c = standsAt(p, at);
     const me = { x: p.row, y: p.at };
-    add(sink, ring, 'box', it.x + Math.cos(p.th) * c, it.y + Math.sin(p.th) * c, GUST.strawL, GUST.strawThinL, (grain(me, 6) + GUST.strawTurns * q * (grain(me, 7) < 0.5 ? -1 : 1)) * TURN, GUST.straw, GUST.strawAlpha * strength(q));
+    add(sink, ring, 'box', it.x + Math.cos(p.th) * c, it.y + Math.sin(p.th) * c, GUST.strawL, GUST.strawThinL, (grain(me, 6) + GUST.strawTurns * q * (grain(me, 7) < 0.5 ? -1 : 1)) * TURN, GUST.straw, GUST.strawAlpha * strength(q) * keep);
   }
 }

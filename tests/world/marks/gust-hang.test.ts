@@ -145,9 +145,13 @@ describe('(2) at every tick the strongest puff lies inside the card\'s 0.4 L', (
     expect(seen).toBeGreaterThan(0);
   });
 
+  // RESTATED Dec 5, 2026, 12:48 PM MT, with the settle's second child (gust-rest.test.ts; the lead's ruling of
+  // 12:11 PM MT: "the bands own dashes rest where they stood at the strikes last tick and thin ... This bends my
+  // cut at the reach of 11:29 AM for the band alone"): it read FINE, to 0.2 L past the reach and
+  // its depth; past the reach the band's hearts and straws now rest and the carried band leaves them behind.
   it('the paler hearts and the straws stay the front\'s: each lies whole in the band', () => {
     let seen = 0;
-    for (const f of FINE) {
+    for (const f of STRIKE) {
       for (const p of paint(strike(f))) {
         if (isDust(p)) continue;
         seen++;
@@ -305,7 +309,12 @@ describe('(4) no line, edge, fill, glow or danger colour, as before', () => {
       gust(strike(f), sink);
       for (const p of rec.parts.slice(from)) {
         expect(danger, `colour ${p.colour.toString(16)}`).not.toContain(p.colour);
-        if (!behind(p, f)) continue;
+        // RESTATED Dec 5, 2026, 12:48 PM MT, with the settle's second child (gust-rest.test.ts; the lead's ruling of
+        // 12:11 PM MT: "the bands own dashes rest where they stood at the strikes last tick and thin ... This bends my
+        // cut at the reach of 11:29 AM for the band alone"): what lies behind the band was
+        // asked at every front of FINE; past the reach the band's own hearts and straws rest there too. No
+        // danger colour and no wash are asked at every front as before.
+        if (f > TO + HAIR || !behind(p, f)) continue;
         seen++;
         expect(p.shape).toBe('disc');
         expect(p.colour).toBe(DUST.dust);

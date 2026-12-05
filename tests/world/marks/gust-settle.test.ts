@@ -28,11 +28,22 @@
 // lines of gust-hang.test.ts and gust.test.ts ("nothing is left once the front is past the settle's reach"):
 // 11:30 AM MT, 6 failed, 44 passed of 50 in the gust's four files. ONE EDIT AFTER THE RED, marked where it
 // stands (the twenty parts are asked through the half of the whole settle).
+//
+// RESTATED Dec 5, 2026, 12:48 PM MT, WITH THE SETTLE'S SECOND CHILD (gust-rest.test.ts; the lead's ruling of
+// 12:11 PM MT: "(1) the carried front goes on by a third of its last step ... (2) the bands own dashes rest
+// where they stood at the strikes last tick and thin by the hangs own rule ... This bends my cut at the reach
+// of 11:29 AM for the band alone; every other word of that ruling stands"). Five restatings, each marked
+// where it stands: the carried fronts are a NAMED SHARE of the strike's step apart (they were the whole
+// step); the reach is the card's reach and the hang's length (it was the band's depth more); "only dust that
+// hangs is left once the band has emptied" asks no more that it is dust alone (the band's hearts and straws
+// rest and thin, and "nothing is lifted anew" is held part for part in gust-rest.test.ts); "at most half" is
+// asked of what HUNG at the strike's last tick (the band's own dashes are held to what they were then, in
+// gust-rest.test.ts). The sum of the strike's own ticks is the same, to the figure.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { kitCardDurationS, kitCardNumber, settingNumber } from '../../../src/data/index';
 import { GUST, landDust } from '../../../src/world/marks/numbers';
-import { gust, gustSettleReachL } from '../../../src/world/marks/gust';
+import { gust, gustSettleReachL, gustSettleStepOf } from '../../../src/world/marks/gust';
 import { item, recorder, type Part } from './raster';
 import { hanging } from './gust-read';
 import { READ_LIMIT_MS } from './limits';
@@ -85,23 +96,28 @@ const RING = { x2: AT.x - 2, y2: AT.y + 1, size2: 5 };
 
 /** The settle's reach as the painter names it; the card's own end where it names none (so a test fails by what is drawn). */
 const END = (): number => (typeof gustSettleReachL === 'function' ? gustSettleReachL() : null) ?? TO + DEEP;
+/** RESTATED (the second child): the step a tick of the carried front: the named share of the strike's step (it was the whole step). */
+const STEP_L = (): number => TICK_L * (typeof gustSettleStepOf === 'function' ? gustSettleStepOf() : 1);
 /** The carried fronts: a tick's step each from the strike's last tick to past the settle's end. */
 const carried = (): number[] => {
   const out: number[] = [];
-  for (let k = 1; TO + (k - 1) * TICK_L <= END() + TICK_L; k++) out.push(TO + k * TICK_L);
+  for (let k = 1; TO + (k - 1) * STEP_L() <= END() + STEP_L(); k++) out.push(TO + k * STEP_L());
   return out;
 };
 /** The carried fronts at which the band has emptied: its back is at the card's reach or past it. */
 const emptied = (): number[] => carried().filter((f) => f >= TO + DEEP - HAIR);
 
 describe('the settle\'s reach is the painter\'s one named word', () => {
-  it('it is named, lies past the card\'s reach by its depth and the hang\'s own length at the least, and is short', () => {
+  // RESTATED (the second child): it read "past the card's reach by its depth and the hang's own length at
+  // the least" (a hanging puff was still carried outward as it fell behind); now everything rests, and the
+  // last of it is nothing when the carried front has gone the hang's length. "Short" is counted in the
+  // carried front's own ticks.
+  it('it is named, lies past the card\'s reach by the hang\'s own length at the least, and is short', () => {
     expect(typeof gustSettleReachL).toBe('function');
     const end = gustSettleReachL();
     expect(end).not.toBeNull();
-    // A hanging puff is still carried outward as it falls behind: the front goes farther than the hang is long.
-    expect(end!).toBeGreaterThanOrEqual(TO + DEEP + GUST.hangL);
-    expect((end! - TO) / TICK_L).toBeLessThanOrEqual(SETTLE_MOST_S * HZ);
+    expect(end!).toBeGreaterThanOrEqual(TO + GUST.hangL);
+    expect((end! - TO) / STEP_L()).toBeLessThanOrEqual(SETTLE_MOST_S * HZ + HAIR);
   });
 });
 
@@ -148,15 +164,16 @@ describe('the settle\'s bounds', () => {
     expect(seen).toBeGreaterThan(0);
   });
 
-  it('nothing is lifted anew: once the band has emptied only dust that hangs is left, no paler heart, no straw, every part behind the band\'s back; and it only thins', () => {
+  // RESTATED (the second child): it read "only dust that hangs is left, no paler heart, no straw" and asked
+  // each part's shape and tone. The band's own hearts and straws now rest and thin with its dust; that no
+  // part is lifted anew is held part for part in gust-rest.test.ts ("no dash is born after the last tick").
+  it('once the band has emptied every part lies behind the band\'s back, and the picture only thins', () => {
     let seen = 0;
     let was = Infinity;
     for (const f of emptied()) {
       const all = paint(strike(f));
       for (const p of all) {
         seen++;
-        expect(p.shape, `carried front ${f.toFixed(2)}`).toBe('disc');
-        expect(p.colour, `carried front ${f.toFixed(2)}`).toBe(DUST.dust);
         expect(behind(p, f), `carried front ${f.toFixed(2)}`).toBe(true);
       }
       const now = weight(all);
@@ -166,15 +183,22 @@ describe('the settle\'s bounds', () => {
     expect(seen).toBeGreaterThan(0);
   });
 
-  it('what hangs is at most half as strong as the band\'s strongest at the strike\'s last tick; so with a ring', () => {
+  // RESTATED (the second child): it asked every part of dust behind the carried band's back. The band's own
+  // dashes rest there too now, held to what they were at the strike's last tick (gust-rest.test.ts); the
+  // half is asked of what HUNG at that tick, told by its place (nothing moves after it).
+  it('what hung at the strike\'s last tick is at most half as strong as the band\'s strongest at that tick; so with a ring', () => {
     let seen = 0;
+    const place = (p: Part): string => `${p.x.toFixed(6)},${p.y.toFixed(6)},${p.sx.toFixed(6)},${p.sy.toFixed(6)}`;
     for (const more of [{}, RING]) {
-      const band = paint(strike(TO, more)).filter((p) => isDust(p) && inBand(p, TO));
+      const last = paint(strike(TO, more));
+      const band = last.filter((p) => isDust(p) && inBand(p, TO));
       expect(band.length).toBeGreaterThan(0);
       const most = Math.max(...band.map((p) => p.alpha));
+      const hung = new Set([...hanging(last, AT, TO, DEEP)].map(place));
+      expect(hung.size).toBeGreaterThan(0);
       for (const f of carried()) {
         for (const p of paint(strike(f, more))) {
-          if (!isDust(p) || !behind(p, f)) continue;
+          if (!isDust(p) || !hung.has(place(p))) continue;
           seen++;
           expect(p.alpha, `carried front ${f.toFixed(2)}: ${fallen(p, f).toFixed(3)} L behind`).toBeLessThanOrEqual(GUST.hangMost * most + HAIR);
         }

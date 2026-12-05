@@ -54,22 +54,16 @@ SHOTS.push(['bare-today-55', { marks: 'live', pack: 'none', share: 0.55 }]);
 SHOTS.push(['near-75', { marks: 'live', pack: 'free', share: 0.75, gust: true, near: true }]);
 SHOTS.push(['near-today-75', { marks: 'live', pack: 'free', share: 0.75, near: true }]);
 
-// THE SETTLE (`--settle`; PICK 58; the lead's word of Dec 5, 2026, 11:29 AM MT: "the last strike tick and the
-// eleven after it, a picture every two ticks"): those shots alone: `settle-NN`, the Roar NN ticks after its
-// strike's last with its front carried on by hand (dev/gust-lay.ts, `past`: the scene's piece is not built),
-// and `floor-NN`, the same tick with nothing handed (the game without the child: the item is listed no more).
-if (a.settle) {
-  SHOTS.length = 0;
-  const AFTER = 11;
-  const ticks = [];
-  for (let n = 0; n < AFTER; n += 2) ticks.push(n);
-  ticks.push(AFTER);
-  for (const n of ticks) {
-    const nn = String(n).padStart(2, '0');
-    SHOTS.push([`settle-${nn}`, { marks: 'live', pack: 'free', share: 1, past: n, gust: true }]);
-    SHOTS.push([`floor-${nn}`, { marks: 'live', pack: 'free', share: 1, past: n }]);
-  }
-}
+// THE SETTLE (`--settle`; PICK 58, PICK 60; the lead's ruling of Dec 5, 2026, 12:11 PM MT: "the strikes last
+// tick and every second tick after it to nothing ... In the sheets words: the count of ticks to nothing, and
+// whether any two neighbouring ticks still differ by a step the eye meets"): those shots alone, EVERY TICK
+// from the strike's last to two past the settle's end as the page counts it (roarTicks: the named share of
+// the front's own last step a tick): `settle-NN`, the Roar NN ticks after its strike's last with its front
+// carried on by hand (dev/gust-lay.ts, `past`: the scene's piece is not built), and `floor-NN`, the same tick
+// with nothing handed (the game without the children: the item is listed no more). The sheet shows every
+// second and reads its count and its steps from all of them. The shots are named once the page says the count.
+const SETTLE_PAST_END = 2;
+if (a.settle) SHOTS.length = 0;
 // `--toward <share>`: the land's one dust served at another lift toward white, for a sheet alone (dev/toward.mjs).
 // `--only <shot,shot>`: those shots alone.
 const lift = toward(a.toward);
@@ -111,23 +105,31 @@ try {
     await page.waitForFunction(() => Boolean(window.packDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the pack page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const world = await page.evaluate(() => ({ shared: window.packDev.shared, land: window.packDev.land, faults: window.packDev.faults() }));
     if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
+    if (a.settle && !a.clip && SHOTS.length === 0) {
+      const { settle } = await page.evaluate(() => window.packDev.roarTicks());
+      for (let n = 0; n <= settle + SETTLE_PAST_END; n++) {
+        const nn = String(n).padStart(2, '0');
+        SHOTS.push([`settle-${nn}`, { marks: 'live', pack: 'free', share: 1, past: n, gust: true }]);
+        SHOTS.push([`floor-${nn}`, { marks: 'live', pack: 'free', share: 1, past: n }]);
+      }
+    }
     for (const land of lands) {
       if (a.clip) {
-        const { hz, tell, strike, settle } = await page.evaluate(() => window.packDev.roarTicks());
+        const { hz, tell, strike, settle, share } = await page.evaluate(() => window.packDev.roarTicks());
         const lead = Math.round(hz / 2);
         if (a.settle) {
           // THE SETTLE'S CLIP: the strike's last third, then the front carried on by hand a tick at a time
-          // (`--carry <share>`: by that share of its own last step, a sheet's question; else the whole step)
+          // (by the named share of its own last step; `--carry <share>`: by another, a sheet's question)
           // until it is past the settle's reach; `--without`: nothing handed after the strike's last tick
-          // (the game without the child); then a quarter second of the floor.
-          const carry = Number(a.carry) > 0 ? Number(a.carry) : 1;
-          const after = Math.ceil(settle / carry);
+          // (the game without the children); then a quarter second of the floor.
+          const carry = Number(a.carry) > 0 ? Number(a.carry) : share;
+          const after = Math.ceil((settle * share) / carry - 1e-9);
           const still = Math.round(hz / 4);
           const from = strike - Math.round(strike / 3);
           const frames = [];
           for (let k = from; k <= strike; k++) frames.push({ marks: 'live', pack: 'free', share: k / strike, gust: true });
           for (let n = 1; n <= after + still; n++) frames.push(a.without || n > after ? { marks: 'live', pack: 'free', share: 1, past: n } : { marks: 'live', pack: 'free', share: 1, past: n, carry, gust: true });
-          const file = `${OUT}/settle-clip-${land}-${name}${a.without ? '-without' : carry === 1 ? '' : `-carry-${String(a.carry).replace(/[^0-9]/g, '')}`}.mp4`;
+          const file = `${OUT}/settle-clip-${land}-${name}${a.without ? '-without' : carry === share ? '' : `-carry-${String(a.carry).replace(/[^0-9]/g, '')}`}.mp4`;
           const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(hz), '-c:v', 'png', '-i', '-', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0:color=black', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', at(file)], { stdio: ['pipe', 'inherit', 'inherit'] });
           const done = new Promise((yes, no) => { ff.on('close', (code) => (code === 0 ? yes() : no(new Error(`ffmpeg ended with ${code}`)))); ff.on('error', no); });
           const shas = new Set();

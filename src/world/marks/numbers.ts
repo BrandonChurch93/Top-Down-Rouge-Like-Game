@@ -663,13 +663,36 @@ export const TRAIL = {
 //     paint of the strike moves, held by a test; past the cards reach nothing is lifted anew, nothing lies
 //     beyond the reach or ahead of the carried front, what hung at the strikes last tick thins by the same
 //     rule and is never stronger than it was"): the rules hand no front past the reach (warlord.ts); the
-//     scene may carry the item's size on after the strike's last tick, as a look alone. The band then
-//     empties at the reach. THE GUST IS SPENT THERE: a puff that hangs is carried no farther (dust at rest)
-//     and thins by the hang's own rule as the carried front leaves it behind, held to `hangMost` of the
-//     band's strongest AT THE STRIKE'S LAST TICK, until the carried front is the reach, the band's depth and
-//     `hangL` past it (gust.ts, `gustSettleReachL`: no number of its own). It was: the hang went with
-//     the band's last litter over the stretch in which the band empties, and at the strike's last tick,
-//     with no front handed on, all of it was gone at once (G3 of the third sheet, H4 of the second: a pop).
+//     scene may carry the item's size on after the strike's last tick, as a look alone. THE GUST IS SPENT
+//     AT ITS REACH: what hung at the strike's last tick is carried no farther (dust at rest) and thins by
+//     the hang's own rule as the carried front leaves it behind, held to `hangMost` of the band's
+//     strongest AT THE STRIKE'S LAST TICK. It was: the hang went with the band's last litter over the
+//     stretch in which the band empties, and at the strike's last tick, with no front handed on, all of
+//     it was gone at once (G3 of the third sheet, H4 of the second: a pop). (The first child, cde54ed9,
+//     carried the band's own litter on with the front and cut it at the reach, and ended the settle the
+//     band's depth later: the bright part of the gust was gone in two ticks, S1 of the settle's sheet.)
+//     THE SETTLE, RULED (the lead, Dec 5, 2026, 12:11 PM MT, on the settle's sheet and its two clips; this
+//     bends the cut at the reach "for the band alone"). (2) "the bands own dashes
+//     rest where they stood at the strikes last tick and thin by the hangs own rule ...: no dash lies beyond
+//     the reach; no dash is stronger at any tick after the last than it was at the last; no dash is born
+//     after the last tick; nothing of the settle is left 30 ticks after the last; no paint of the strikes
+//     own ticks moves by one pixel". So after the strike's last tick NOTHING MOVES: every part the strike
+//     laid at its last tick (dust, paler hearts, straws, and what hung) lies where it lay and thins evenly
+//     with the carried front's way; the band's own parts are nothing when that front has gone `hangL` past
+//     the card's reach (the hang's rule read from the strike's last tick: read from the band's back, a dash
+//     at the band's front would be left 36 ticks, over the ruling's 30); what hung thins as before. The
+//     settle's reach is the card's reach and `hangL` (gust.ts, `gustSettleReachL`: no number of its own).
+//     PICK 60 (the lead's ruling (1): "the carried front goes on by a third of its last step. The share is
+//     ONE named number in the rules or the painters own table, not typed twice, a PICK ..., Brandons
+//     lever"): `settleStepOf`: THE SHARE OF ITS LAST STEP THE CARRIED FRONT GOES ON BY, A TICK, after the
+//     strike's last tick. The scene reads it by gust.ts, `gustSettleStepOf` (its piece is not built). A
+//     third: the lead's MEASURE on the two clips of the settle's first child (pixels more than 12 levels
+//     of 255 off the bare floor, counted from the strike's last frame): with the front on its own step
+//     10,221 at the last frame, then 5,679, 3,065, 1,865, 544 and 0 at 1, 2, 4, 6 and 8 frames after (the
+//     brightest pixel falls from 148 levels to 52 in two frames: the pop); with the front on a third of
+//     its step 10,246, then 9,020, 7,079, 5,859, 4,541, 3,342, 2,094, 1,299, 586, 48 and 0 at 1, 2, 3, 4,
+//     6, 12, 16, 20, 24 and 26 frames after (brightest 138 at 4 frames, 52 at 6): "a fall over 0.43 s with
+//     no step in it". With `hangL` and the strike's step it is thirty ticks to nothing (gust-rest.test.ts).
 //   `strawEvery`, `strawL`, `strawThinL`, `strawAlpha`, `strawTurns`: one place in so many holds a straw
 //     and no puff; a straw's length, its thickness and strength, and how many turns it tumbles in its life.
 //   `footL`, `footFlecks`, `footStraws`, `footTurns`, `fleckL`, `fleckAlpha`: THE TELL: so many flecks of
@@ -696,7 +719,7 @@ export const GUST = {
   rowL: 0.08, alongL: 0.18, asideOf: 0.3, fewest: 3, apartL: 0.06,
   puffL: [0.2, 0.38], broadOf: [0.3, 0.45], deepOf: [0.6, 1], drift: 0.9, rise: 0.15, fall: 0.3,
   headOf: 0.72, tailBroadOf: 0.6, heartOf: [0.45, 0.5], heartOut: 0.5, tailAlpha: 0.6, headAlpha: 0.8, lightAlpha: 0.9, askAt: 3, sectors: 90,
-  hangL: 1, hangMost: 0.5, hangOf: 0.4, hangAskL: 0.03,
+  hangL: 1, hangMost: 0.5, hangOf: 0.4, hangAskL: 0.03, settleStepOf: 1 / 3,
   strawEvery: 4, strawL: 0.22, strawThinL: 0.035, strawAlpha: 0.9, strawTurns: 0.75,
   footL: 0.35, footOff: 0.35, footFlecks: 8, footStraws: 4, footTurns: 1.5, fleckL: 0.11, fleckAlpha: 0.7,
   tiltDeg: 10,

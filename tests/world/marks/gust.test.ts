@@ -173,6 +173,12 @@ describe('the front (l.502: "its front of separated puffs is 0.4 L deep and has 
     let seen = 0;
     for (const f of FRONTS) {
       for (const p of paint(strike(f))) expect(away(p) + reach(p), `front ${f}: ahead`).toBeLessThanOrEqual(f + HAIR);
+      // RESTATED Dec 5, 2026, 12:48 PM MT, with the settle's second child (gust-rest.test.ts; the lead's ruling of
+      // 12:11 PM MT: "the bands own dashes rest where they stood at the strikes last tick and thin ... This bends my
+      // cut at the reach of 11:29 AM for the band alone"): "none farther behind" was asked at
+      // every front of FRONTS; past the card's reach there is no front of the rules, and the band's last
+      // litter rests where it lay. "None ahead" is asked at every front as before.
+      if (f > TO + HAIR) continue;
       for (const p of front(f)) {
         seen++;
         expect(away(p) - reach(p), `front ${f}: behind`).toBeGreaterThanOrEqual(f - DEEP - HAIR);
