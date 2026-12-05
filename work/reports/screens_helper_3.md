@@ -2,6 +2,40 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE LOADER'S COUNT OF LATE ASKS: Kit.late, 5968fed87dab53e85621b713d47188d639f239db (Dec 4, 2026; written Fri Dec  4 19:26:00 MST 2026 by the machine's clock)
+
+Ruled by the lead, 6:32 PM MT: "a number in your loader of the single pictures FETCHED between a ride's telling and
+its end, each still served as today (never a hole); the played check and any test that plays a ride read it as
+zero. Red first, as its own commit AFTER the red check is pushed". Three paths over the red check 7c8b5c5c:
+src/ui/paint.ts, tests/ui/paint-late.test.ts (new), tests/ui/ride-list.test.ts (its fourth count). MANIFEST unmoved.
+
+- RED e0ee248aa: `Kit.late?(): readonly string[]` named in the kit's contract with what it counts and what it does
+  not, nothing built; tests/ui/paint-late.test.ts 15 of 16 red (the one green holds that a picture not of the list
+  is fetched and given all the same: never a hole, as before).
+- BUILT 5968fed8: in `kitOf`, `ask` notes the address when the word held is a ride's and the kit neither held the
+  picture nor had it on its way; `late()` gives the list. Seven lines. Nothing else of the loader moves: the
+  picture is fetched and served as before.
+- COUNTED: a fetch `ask` begins in a ride, by address, in their order, since the kit was made (what a ride counted
+  stays after it; the ride after counts on). NOT COUNTED: a row of the register; a picture of the ride's list (it
+  comes with the telling); a picture asked for in the menus or after `over` or `menus` was told; the card's copy
+  of a picture the kit holds, laid again by the library in the frame it is drawn (no fetch; the kit does not see
+  it). A ride told with NO list (the app of today) counts every single picture it shows first.
+- THE PLAYED CHECK reads it as its fourth count where the ride ends; Defeat and Victory are no longer painted by
+  the check, so the count is the ride's alone.
+
+MEASURED (my machine, niced; tsc 0):
+- tests/ui/paint-late.test.ts: 15 of 16 red on e0ee248aa, 16 of 16 on 5968fed8.
+- The paint tests and the played check in its control (`DK_RIDE_LIST=every`), nothing beside, 6:41:01 to 6:45:11 PM
+  MT: 7 files, 137 tests passed; the loader's count none in the three rides.
+- THE WHOLE `npm test` ALONE on 5968fed8 (nothing beside it on my machine), 6:45:19 to 7:25:14 PM MT: plan-values
+  and tsc passed; 1,093 files, 1 failed, 1,092 passed; tests 12 failed, 17,230 passed, 6 expected fail, 77
+  skipped, 15 todo. The one red file is tests/ui/ride-list.test.ts, red by its order (12 of its 15); no other.
+  In it the loader's count equals the check's own two counts in every ride: 34 = 33 standing + 1 going
+  (all-seed-0), 29 = 28 + 1 (none-seed-0), 28 = 27 + 1 (none-seed-3); hands painted twice 13, 10, 8.
+- Build after it: 0; 3,655 files, 115,473,030 B; hostcheck PASS.
+STATED: the page's doorway does not show the count yet (`window.game` is the app's); a page check of the app's can
+read it from the kit. A phone's numbers UNKNOWN.
+
 ## THE RED CHECK OF THE RIDE'S LIST: tests/ui/ride-list.test.ts (Dec 4, 2026; written Fri Dec 4 18:38:10 MST 2026 by the machine's clock)
 
 Ruled by the lead, 6:25 PM MT (points 3 to 5): the app tells the ride with its list; nothing more is built in the
