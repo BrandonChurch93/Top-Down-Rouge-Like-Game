@@ -148,7 +148,9 @@ export interface WorldItem {
    * enemy: its form (regular, elite, namedElite, giant, boss, helper, event). burst: the form of the body
    * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead; arenaWall: as the
    * `arena` item of the same picture (see `gates`). chest: its source
-   * (elite, boss, war). health: the form of the body it is the mark of. rider: a word of RiderItemForm, ''
+   * (elite, boss, war). health: the form of the body it is the mark of. status: the form of the body it
+   * stands on (the lead's ruling of Dec 5, 2026, 7:43 AM MT), but the ice of a frozen body, which says ''
+   * while the bodies' painter names its ice for that form alone. rider: a word of RiderItemForm, ''
    * on the knight's own item and `safetyRing` on the ring of his safety. Else '' or a damage class.
    */
   readonly form: string;
@@ -518,6 +520,18 @@ export interface WorldItem {
    */
   readonly gates?: readonly { readonly dir: number; readonly open: boolean }[] | undefined;
   /**
+   * kind shot (the lead's yes of Dec 5, 2026, 11:11 AM MT; the effects' painter's ask by the mapper's row
+   * O1398): the bow's mouth, the place the missile left its maker, in L. With it `angle` says the
+   * missile's way (in radians as a sector's `dir`; the way of its last step where it stands for a tick) and
+   * `flown` the length of the way behind its head in this picture, in L, along the path it flew. The scene
+   * fills both from the rules' own words where the missile's maker writes them (src/sim/contract/types.ts,
+   * Hazard.mouth and Hazard.flown), and until then from the place it first saw the missile come from and
+   * the steps it saw. Undefined, both, on a missile the scene has seen at no tick yet (a state shown by
+   * hand) and on every other kind. A reader reads the place and never writes it.
+   */
+  readonly from?: { readonly x: number; readonly y: number } | undefined;
+  readonly flown?: number | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
@@ -783,6 +797,17 @@ export interface WorldPainter {
    * listed says nothing.
    */
   readonly dimInMark?: true;
+  /**
+   * True on the painter of a standing thing whose picture stays WHOLE OVER FOES (the lead's yes of Dec 5,
+   * 2026, 11:11 AM MT, on the scene's ask of 9:26 AM MT: one word on the painter, beside `dimInMark`; the
+   * lead's rulings of 9:29 and 11:22 AM MT: foes only, "the block never thins over a foe; it thins for a
+   * danger mark under it and for the knight behind it"): the scene thins no part of what this painter lays
+   * for a living body of the kind enemy hidden behind it; a danger mark under it and the knight behind it
+   * thin it as any solid. The painter of the thing sets it; the scene reads it off the answer of
+   * `lookFor`. Absent: the picture gives way to a foe as the scene's rule has it. A stand-in (no painter)
+   * never says it. It is never false: a picture that gives way says nothing.
+   */
+  readonly wholeOverFoes?: true;
 }
 
 /**

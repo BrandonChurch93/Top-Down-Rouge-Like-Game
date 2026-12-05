@@ -14,7 +14,7 @@ import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, FieldGate, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec, WeaponShape } from './types';
+import type { AnyShape, Barrier, BarrierLowerHow, BarrierWhat, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, FieldGate, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec, WeaponShape } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -223,7 +223,8 @@ export type WayOutOutcome = (typeof WAY_OUT_OUTCOMES)[number];
 
 /**
  * Contract 3 (S1): what field.raise is told of a barrier. `shape` as a solid's; `until` the tick the field
- * takes it off (in step 15); `owner`, `ownerId`, `passUntilClear` and `stopsShots` as Barrier has them.
+ * takes it off (in step 15); `owner`, `ownerId`, `passUntilClear`, `stopsShots` and `what` as Barrier has
+ * them. The tick of the raise (Barrier.from) is the field's to write, not the asker's.
  */
 export interface BarrierAsk {
   shape: SolidShape;
@@ -232,6 +233,8 @@ export interface BarrierAsk {
   ownerId?: number;
   passUntilClear?: boolean;
   stopsShots?: boolean;
+  /** T49: what it is, a word of BARRIER_WHATS (types.ts); the field copies it onto the barrier. Absent: unsaid. */
+  what?: BarrierWhat;
 }
 
 /** A recipe that is ready (an evolution or a fusion a chest may offer). */
@@ -446,10 +449,17 @@ export interface FieldModule {
    * raise the field moves the gems, coins, pickups and props under it to the nearest free place, and with
    * `passUntilClear` notes who overlaps it (Barrier.passing). The field takes it off at `until` in step 15.
    * solidsOf(state) and field.solidsNear give the laid solids and the live barriers alike.
+   * T49: the field copies the ask's `what` onto the barrier and writes the tick of the raise (Barrier.from).
    */
   raise?(state: State, ctx: Ctx, ask: BarrierAsk): number;
-  /** Contract 3 (S1): take a barrier off before its `until` (a drum broken). True when there was one of that id. */
-  lower?(state: State, ctx: Ctx, id: number): boolean;
+  /**
+   * Contract 3 (S1): take a barrier off before its `until` (a drum broken). True when there was one of that id.
+   * T49, the end's own word: in the tick the field takes a barrier off it sends ONE event barrierEnded for
+   * it (barrierEnd of state.ts makes it): here with the owner's word `how` ('shattered' where it broke),
+   * 'lowered' where the owner says none; 'spent' where the field takes one off at its `until` in step 15.
+   * A barrier that stands sends nothing, and a lowering that finds none sends nothing.
+   */
+  lower?(state: State, ctx: Ctx, id: number, how?: BarrierLowerHow): boolean;
   /**
    * Contract 3 (kit/addenda/009-a-lords-ring.md, rules 2, 4 and 7; the lead's mail of Dec 3, 2026, 3:08 AM MT;
    * B's frame), for the lords' frame alone, at the tick a lord's ring locks, with the ring's centre (x, y)

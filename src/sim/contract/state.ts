@@ -2,7 +2,8 @@
 import { buildData, parseLevelId } from './data';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import type { BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, ViewSize } from './types';
+import type { SimEventBody } from './events';
+import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize } from './types';
 
 /** The names of the player's options that reach the rules, in the order they are read. */
 export const OPTION_NAMES = ['reduceMotion', 'quickChests'] as const satisfies readonly (keyof PlayerOptions)[];
@@ -327,6 +328,48 @@ export function noteDeparture(state: State, enemy: Enemy, credit: boolean, weapo
 export function blastStrays(record: Departure): boolean {
   const blast = record.blast;
   return blast !== undefined && !(record.tick <= blast.strikeUntil && blast.strikeUntil <= blast.recoverUntil);
+}
+
+/**
+ * T49, Barrier.from: true when a barrier says a tick of its raise that is past the tick asked of, or past
+ * its own end. False for a barrier with no tick of its raise. The bed asks it of every barrier of every ride.
+ */
+export function barrierStrays(barrier: Barrier, tick: Tick): boolean {
+  return barrier.from !== undefined && !(barrier.from <= tick && barrier.from <= barrier.until);
+}
+
+/**
+ * T49, the end's own word: the event of a barrier the field takes off (events.ts, barrierEnded), made from
+ * the barrier as it stood: its id, how it went, the middle of its shape as a place of its own, and its
+ * word where it has one. The field sends it (ctx.emit) in the tick it takes the barrier off.
+ */
+export function barrierEnd(barrier: Barrier, how: BarrierEndHow): Extract<SimEventBody, { type: 'barrierEnded' }> {
+  const event: Extract<SimEventBody, { type: 'barrierEnded' }> = { type: 'barrierEnded', id: barrier.id, how, pos: { x: barrier.shape.x, y: barrier.shape.y } };
+  if (barrier.what !== undefined) event.what = barrier.what;
+  return event;
+}
+
+/**
+ * T49, Hazard.flown: true when a shot says a way flown that is under nought or no number. False for a
+ * hazard that says none. The bed asks it of every hazard of every ride.
+ */
+export function shotStrays(hazard: Hazard): boolean {
+  return hazard.flown !== undefined && !(hazard.flown >= 0 && Number.isFinite(hazard.flown));
+}
+
+/** T49: the entry marks of a call the fight tells now (BossFight.entryMarks), or null: no fight, or no call told. */
+export function entryMarksOf(fight: BossFight | null): EntryMarks | null {
+  return fight?.entryMarks ?? null;
+}
+
+/**
+ * T49, BossFight.entryMarks: true when a fight's entry marks hold no point, or their ticks run backwards
+ * (the tell's start, then its end, then the marks' end; each may equal the one before). False for a fight
+ * that tells no call. The bed asks it of every fight of every ride.
+ */
+export function entryMarksStray(fight: BossFight | null): boolean {
+  const told = entryMarksOf(fight);
+  return told !== null && !(told.marks.length > 0 && told.from <= told.liveAt && told.liveAt <= told.endAt);
 }
 
 const HELPER_FORM: EnemyForm = 'helper';
