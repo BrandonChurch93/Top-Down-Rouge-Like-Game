@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES 30, a living elite who withdraws at a warning lets go what his cards left on the ground; O958 and O1088 as one test; O1227 and O136 read (Dec 4, 2026, 10:59 PM MT), branch agent/elites, code rev 01d5fc3e1bea838bf462f58c65eebe89c0a721d7
+## ELITES 30, a living elite who withdraws at a warning lets go what his cards left on the ground; O958 and O1088 as one test; O1227 and O136 read (Dec 4, 2026, 10:58 PM MT), branch agent/elites, code rev 01d5fc3e1bea838bf462f58c65eebe89c0a721d7
 
 THE ORDER (the lead, Dec 4, 2026, 9:30 PM MT): "(1) row O1227: your keeper: no root and no Freeze on the planted
 staff; (2) rows O958 and O1088 as ONE test of yours: ... a Sand Ridge standing when the field is cleared: its
