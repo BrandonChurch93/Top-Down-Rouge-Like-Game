@@ -10,7 +10,9 @@
 //                                                      nothing of the repo is written
 //   node tools/judged.mjs --check                      no ride: every view of the config that this command set
 //                                                      is found again in its committed replay and held against
-//                                                      the config; exit 1 names each that moved
+//                                                      the config, and every view of a screen is opened on the
+//                                                      built page in its window and must stand there as the
+//                                                      config names it; exit 1 names each that moved
 //   --seed N        the first seed tried (default: `seed` of the config)
 //   --tries N       how many seeds are tried before the command gives up (default below)
 //
@@ -166,6 +168,47 @@ const git = (...words) => {
 };
 
 /**
+ * Screens of the built page, each in its window, with one site and one browser for all of them: with no `open`,
+ * the screen the page opens on, what a new visitor sees first; with `open`, that screen at that moment, which
+ * must stand once the page is asked for it. Each answer is { screen, moment }, or { error } where `soft` is asked
+ * and the page refused or stood elsewhere (the check names each such view and goes on to the next).
+ * @param {{ window: string, open: { id: string, moment: string } | null }[]} asks
+ * @param {object} cfg
+ * @param {{ soft?: boolean }} [how]
+ */
+async function pageScreens(asks, cfg, how = {}) {
+  if (asks.length === 0) return [];
+  ensureBuilt();
+  const site = await serveDist();
+  const launched = await launch({});
+  const out = [];
+  try {
+    for (const { window: windowName, open } of asks) {
+      try {
+        const [window] = windowsAsked([windowName], cfg);
+        const opened = await openGamePage(launched.browser, site.url, window, { needs: open === null ? ['screen'] : ['screen', 'openScreen'] });
+        try {
+          if (open !== null) await call(opened.page, 'openScreen', open.id, open.moment);
+          const screen = await call(opened.page, 'screen');
+          if (!screen || typeof screen.id !== 'string') throw new Error('the page names no screen as it opens');
+          if (open !== null && (screen.id !== open.id || screen.moment !== open.moment)) throw new Error(`the page was asked for the screen ${open.id}/${open.moment} in ${windowName}, and ${screen.id}/${screen.moment} stands`);
+          out.push({ screen: screen.id, moment: typeof screen.moment === 'string' ? screen.moment : null });
+        } finally {
+          await opened.close();
+        }
+      } catch (e) {
+        if (how.soft !== true) throw e;
+        out.push({ error: e.message ?? String(e) });
+      }
+    }
+  } finally {
+    await launched.browser.close();
+    await site.close();
+  }
+  return out;
+}
+
+/**
  * A screen of the built page in a window: with no `open`, the screen the page opens on, what a new visitor sees
  * first; with `open`, that screen at that moment, which must stand once the page is asked for it.
  * @param {string} windowName
@@ -173,25 +216,62 @@ const git = (...words) => {
  * @param {{ id: string, moment: string } | null} [open]
  */
 async function pageScreen(windowName, cfg, open = null) {
-  ensureBuilt();
-  const site = await serveDist();
-  const launched = await launch({});
-  try {
-    const [window] = windowsAsked([windowName], cfg);
-    const opened = await openGamePage(launched.browser, site.url, window, { needs: open === null ? ['screen'] : ['screen', 'openScreen'] });
-    try {
-      if (open !== null) await call(opened.page, 'openScreen', open.id, open.moment);
-      const screen = await call(opened.page, 'screen');
-      if (!screen || typeof screen.id !== 'string') throw new Error('the page names no screen as it opens');
-      if (open !== null && (screen.id !== open.id || screen.moment !== open.moment)) throw new Error(`the page was asked for the screen ${open.id}/${open.moment} in ${windowName}, and ${screen.id}/${screen.moment} stands`);
-      return { screen: screen.id, moment: typeof screen.moment === 'string' ? screen.moment : null };
-    } finally {
-      await opened.close();
+  const [stands] = await pageScreens([{ window: windowName, open }], cfg);
+  return stands;
+}
+
+/**
+ * The planned views of a screen as the check opens them (the lead's rule of Dec 4, 2026, 3:27 PM MT, (c): "a
+ * view of a screen with no ride (window, screen, moment) is set by those three, and its proof is that the view
+ * tool draws it on the built page"; his word of 3:33 PM MT: "judged.mjs --check opens the six too, one command
+ * for all 28 set views"). For each, in the plan's order: the window, the screen and the moment the config holds,
+ * how the page is asked for it (`open`: the screen's id at the first moment the plan's lists give it, as the
+ * setter asks; null for the first screen, which is the page as it opens with nothing asked), and `fault`: null,
+ * or in words what the config lacks of the three or where it parts from the rule that set it.
+ * No browser is opened here.
+ * @param {object} cfg config/showcase.json
+ * @param {{ read: (file: string) => string }} io
+ */
+export function screenViews(cfg, io) {
+  const names = Object.keys(cfg.windows ?? {});
+  const out = [];
+  for (const [unit, plan] of Object.entries(PLAN)) {
+    for (const [view, rule] of Object.entries(plan.views)) {
+      if (!isScreenRule(rule)) continue;
+      const held = cfg.units?.[unit]?.views?.[view] ?? {};
+      const id = screenOfRule(rule);
+      const row = {
+        unit, view, rule,
+        window: typeof held.window === 'string' ? held.window : null,
+        screen: typeof held.screen === 'string' ? held.screen : null,
+        moment: typeof held.moment === 'string' ? held.moment : null,
+        open: null, fault: null,
+      };
+      try {
+        if (id !== null) row.open = { id, moment: firstMomentOf(io, id) };
+        if (row.window === null || !names.includes(row.window)) throw new Error(`the config holds no window of the config for it (${held.window === undefined ? 'none' : String(held.window)})`);
+        if (row.screen === null) throw new Error('the config holds no screen for it');
+        if (row.moment === null) throw new Error('the config holds no moment for it');
+        if (row.open !== null && row.screen !== row.open.id) throw new Error(`the config holds the screen ${row.screen}, and the plan asks for the screen ${row.open.id}`);
+        if (row.open !== null && row.moment !== row.open.moment) throw new Error(`the config holds the moment ${row.moment}, and the first moment of ${row.open.id} in the plan's lists is ${row.open.moment}`);
+      } catch (e) {
+        row.fault = e.message;
+      }
+      out.push(row);
     }
-  } finally {
-    await launched.browser.close();
-    await site.close();
   }
+  return out;
+}
+
+/**
+ * The page's answer held against a view of a screen: null where the built page stands on the screen and the
+ * moment the config holds, else the words that name both.
+ * @param {{ window: string | null, screen: string | null, moment: string | null }} view screenViews()
+ * @param {{ screen: string | null, moment: string | null }} stands
+ */
+export function screenFault(view, stands) {
+  if (stands.screen === view.screen && stands.moment === view.moment) return null;
+  return `the config holds the screen ${view.screen}/${view.moment} in ${view.window}, and the built page stands on ${stands.screen ?? 'none'}/${stands.moment ?? 'none'}`;
 }
 
 /**
@@ -512,7 +592,10 @@ async function set(a) {
   }
 }
 
-/** Every view of the config that names a replay of the folder and has a rule here: found again and compared. */
+/**
+ * Every view of the config that names a replay of the folder and has a rule here: found again and compared.
+ * Then every view of a screen: opened on the built page and held against the config (screenViews, screenFault).
+ */
 async function check() {
   const cfg = readJson(CONFIG);
   const rules = await openRules();
@@ -567,8 +650,25 @@ async function check() {
   } finally {
     await rules.close();
   }
+  // The views of a screen: each opened on the built page in its window, where it must stand as the config names it.
+  const screens = screenViews(cfg, io);
+  const openable = screens.filter((v) => v.fault === null);
+  let stood = 0;
+  let answers;
+  try {
+    answers = await pageScreens(openable.map((v) => ({ window: v.window, open: v.open })), cfg, { soft: true });
+  } catch (e) {
+    // No built page, no site or no browser: every view of a screen is without its proof, and each is named.
+    answers = openable.map(() => ({ error: e.message ?? String(e) }));
+  }
+  for (const v of screens) {
+    const answer = v.fault === null ? answers[openable.indexOf(v)] : null;
+    const fault = v.fault ?? (typeof answer.error === 'string' ? answer.error : screenFault(v, answer));
+    if (fault === null) stood += 1;
+    else faults.push(`${v.unit} ${v.view}: ${fault}`);
+  }
   for (const f of faults) console.log(`judged:   FAIL  ${f}`);
-  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays${faults.length ? `, ${faults.length} not` : ''}`);
+  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays; ${stood} of ${screens.length} views of a screen stand on the built page in their windows as the config names them${faults.length ? `; ${faults.length} not` : ''}`);
   return faults.length === 0 ? 0 : 1;
 }
 

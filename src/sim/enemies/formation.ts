@@ -380,11 +380,6 @@ function sendBeat(ctx: Ctx, h: Hazard, member: Enemy, beat: 'tell' | 'end'): voi
   ctx.emit({ type: 'attackBeat', id: h.ownerId ?? member.id, hazard: h.id, body: member.body, attack: FORMATION_RULE, class: 'none', beat, pos });
 }
 
-/** True once a body's arrival grace is over: it came into view that long ago (l.606, "their full visible `arrival_grace_s`"). */
-function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
-  return e.onScreenTick >= 0 && state.clock.tick >= e.onScreenTick + ctx.ticks(ctx.data.number('arrival_grace_s'));
-}
-
 /**
  * Once a tick, before any body thinks: the files.
  * A FILE IS TAKEN on the first tick the rule sees its bodies (l.605: "Marble Acolyte may use the waves'
@@ -408,11 +403,16 @@ function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
  * THE BRACKET (l.606: "Columns give a neutral broken ivory file bracket for their full visible
  * `arrival_grace_s`; no inside-lane attack"): a hazard that hurts nothing round the file, from its first
  * to its last body, as wide as a body, moved with the file, from the first tick a member is in view
- * until the last member's grace is over.
+ * until the last member's grace is over. THE GRACE IS THE FRAME'S ONE READING (Host.graceOver; the lead,
+ * Dec 4, 2026, 1:19 PM MT: "the land rules' file keeps no reading of its own"): a tick a member is held
+ * inside its grace (a Freeze, a stun) is no tick of it (the manager's BUILD-57, point 10 (c)), and the
+ * bracket stands as many ticks longer.
+ * PICK (l.606; a stand-in host that hands no `graceOver` has no grace to speak of): every body's grace
+ * reads as over there, and no bracket stands. The module's host always hands it. To undo: the `?? true` below.
  * PICK (the plan gives the bracket no measure): its shape is the capsule from the file's first centre to
  * its last, of a body's radius. To undo: the shape below.
  */
-function tick(state: State, ctx: Ctx, _host: Host): void {
+function tick(state: State, ctx: Ctx, host: Host): void {
   if (!onLand(state, ctx)) return;
   const files = new Map<number, Enemy[]>();
   for (const e of state.enemies) {
@@ -477,7 +477,7 @@ function tick(state: State, ctx: Ctx, _host: Host): void {
     // until the last member's grace is over.
     const shape = { kind: 'capsule' as const, x0: first.pos.x, y0: first.pos.y, x1: last.pos.x, y1: last.pos.y, r: first.radius };
     const h = bracketOf(state, id);
-    if (!marching.some((e) => e.onScreenTick >= 0) || marching.every((e) => graceOver(state, ctx, e))) {
+    if (!marching.some((e) => e.onScreenTick >= 0) || marching.every((e) => host.graceOver?.(e) ?? true)) {
       if (h) {
         h.own['out'] = 'faded';
         h.phase = 'spent';
