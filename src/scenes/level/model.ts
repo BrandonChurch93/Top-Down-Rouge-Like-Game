@@ -565,6 +565,50 @@ export class SceneModel {
     return this.guideArrows ? this.cued : NO_BODIES;
   }
 
+  /**
+   * The looks and forms of the living bodies of the last tick()'s state (held): for each look, for each form,
+   * the count of tick() at which a living body last wore them. One entry for each look and form ever worn
+   * in a run: nothing is made at a tick once it stands.
+   */
+  private readonly worn = new Map<string, Map<string, number>>();
+  /** How many times tick() was called since the last reset(): the stamp of `worn`. Nought: never. */
+  private tickCount = 0;
+  /** Whether the cross-fade of a cut still showed the picture before it at the last tick() (cutFade at the tick's start). */
+  private fadeHeld = false;
+
+  /**
+   * WHETHER THE SCENE STILL HOLDS A PICTURE OF A BODY OF THIS LOOK AND FORM (src/contracts/level-scene.ts,
+   * LevelScene.held; the lead's ruling of Dec 5, 2026, 2:53 PM MT: "the scene answers held(look, form) from
+   * its own memory (living, dead, blast, going, gate leaver, burst, ghost)"). Said from the memory as of the
+   * last tick(), not from a picture: a body off the view counts. Every memory read here is pruned in tick(),
+   * after the tick's events, so what a list holds after a tick() is what a picture of that tick may show:
+   *  - a living body of that tick's state (`worn`);
+   *  - a dead body (bodies.ts, BodyMoments.dead) and one kept at its own blast (blasts);
+   *  - an elite going off (goings) and a body leaving through a gate (gate-leaving.ts);
+   *  - a burst of them (the effects);
+   *  - the cross-fade of a cut: while it runs the picture before the cut stands as one texture made of the
+   *    frames of whatever that picture held (view.ts, fade), so EVERY look and form is held for its ticks.
+   * False before a first tick and after reset().
+   * PICK (the contract's sentence names no number over a body; model.ts, numberLift: a number in flight reads
+   * the painter of the body it was born over at every picture, so that body's lines leaving the register
+   * would shift it in flight): a number not yet spent over a body of them holds them too. To undo: drop the
+   * `number` half of the effects' line below.
+   */
+  held(look: string, form: string): boolean {
+    if (this.tickCount === 0) return false;
+    if (this.fadeHeld) return true;
+    const forms = this.worn.get(look);
+    if (forms !== undefined && forms.get(form) === this.tickCount) return true;
+    for (const d of this.moments.dead) if (d.form === form && bodyLook(d.body).id === look) return true;
+    for (const b of this.moments.blasts) if (b.form === form && bodyLook(b.body).id === look) return true;
+    for (const g of this.goings) if (g.form === form && bodyLook(g.body).id === look) return true;
+    for (const g of this.gateLeavers.leaving) if (g.form === form && bodyLook(g.body).id === look) return true;
+    for (const fx of this.effects) {
+      if (fx.kind === 'burst' ? fx.look === look && fx.form === form : fx.kind === 'number' && fx.overLook === look && fx.overForm === form) return true;
+    }
+    return false;
+  }
+
   /** The Rallying Roar's gust from tick to tick (roar-gust.ts). */
   private readonly roarGust = new RoarGust();
 
@@ -572,6 +616,9 @@ export class SceneModel {
   reset(): void {
     this.cued.length = 0;
     this.roarGust.reset();
+    this.worn.clear();
+    this.tickCount = 0;
+    this.fadeHeld = false;
     this.effects = [];
     this.nextEffectId = 1;
     this.flashAt.clear();
@@ -950,6 +997,20 @@ export class SceneModel {
     for (const fx of this.effects) if (markTick - fx.born < fx.life) this.effects[kept++] = fx;
     this.effects.length = kept;
     for (const [id, at] of this.flashAt) if (flashTick - at >= this.flashEveryLongest) this.flashAt.delete(id);
+
+    // What the living bodies of this tick wear, and whether a cut's cross-fade still runs (held).
+    this.tickCount++;
+    for (const e of state.enemies) {
+      if (e.gone) continue;
+      const look = bodyLook(e.body).id;
+      let forms = this.worn.get(look);
+      if (forms === undefined) {
+        forms = new Map<string, number>();
+        this.worn.set(look, forms);
+      }
+      forms.set(e.form, this.tickCount);
+    }
+    this.fadeHeld = this.cutFade(state, 0) > 0;
 
     // The weapon's shapes (R24): each kept as it lay at this tick, with its move since the tick before; one
     // that left the list is kept on for the scene's short time and then forgotten.

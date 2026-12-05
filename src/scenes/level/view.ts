@@ -570,6 +570,17 @@ export class LevelView implements LevelScene {
     return this.model.cuedBodies();
   }
 
+  /**
+   * Whether the scene still holds a picture of a body of this look and form (model.ts, held; the lead's
+   * ruling of Dec 5, 2026, 2:53 PM MT): for the one who lets a fight's sheets go, asked after tick() and
+   * before draw() of that tick. The picture before a cut (the ghost of fade) is the model's to say as well:
+   * it stands for the ticks of the model's cutFade and is dropped by the first draw() after them, before
+   * anything is rendered.
+   */
+  held(look: string, form: string): boolean {
+    return this.model.held(look, form);
+  }
+
   draw(state: State, alpha: number): void {
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
     // The shapes made for their numbers are let go only while no picture before a cut holds them, and only
