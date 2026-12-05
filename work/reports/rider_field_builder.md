@@ -2,6 +2,88 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 1:23 PM MT: THE FIELD'S ZOOM, step 1 under way on agent/rider-field-zoom (NOT a hand-in): the rule, read guarded and off without the names; over main c2535c66 (T48)
+
+The lead's rulings of 12:45 PM and 12:46 PM MT, built as ruled: the lead and its cap times the FIELD's value; two
+steps (step 1 the rule with field_zoom_start at 1.00, proved to move nothing; step 2 the start in the data alone);
+Reduce motion drifts the same; the way back goes to the field's value; a seventh name, field_zoom_crowd_smooth_s.
+
+### What stands on the branch
+
+- `src/sim/rider/field-zoom.ts` (new): `fieldZoomStart(data)` (the data's start, never over 1.00; 1.00 where the
+  data holds no `field_zoom_start`) and `fieldZoomStep(state, ctx, kept)`, one step a tick: the clock's floor on
+  `state.clock.wave`, the crowd (live enemies whose centre lies in the BASE rectangle about the centre the last
+  tick showed; a one-pole filter, the factor `1 - exp(-step / field_zoom_crowd_smooth_s)` with the CORE's exp of
+  src/core/math.ts, as the catch-up's is made), the wider of the two, never under the value kept, at most
+  field_zoom_rate_per_s times the step more than it. It keeps `field` and `crowd` in the camera's own part only
+  while the value is under 1.00; at 1.00 both keys are deleted and the step returns at its first line.
+- `src/sim/rider/index.ts`, camera(): the zoom's target outside a ring is the field's value, read anew each
+  tick. An end of the ease that stood on the field's value at the last tick goes on with it (zoomTo outside a
+  ring; zoomFrom at a level's start and on the way into a ring), so a drift starts no ease anew and an ease to
+  the field ends on the value of its last tick to the bit. An ease whose two ends are one zoom is at it on every
+  tick, with Reduce motion too. The lead's time and its cap are multiplied by the field's value. ringFit is
+  untouched: need is never under 1.00, so min(max(field, need), cap) is the sum of before.
+- init: where the start is under 1.00 the camera's part, `state.view.zoom`, `w` and `h` are laid at it before
+  the rest place and the hold at a wall are worked, so the state's first tick shows no rectangle of 1.00. (The
+  contract builder moves the start into makeState with RunStart.fieldZoomStart; my init then reads his.)
+- WITH THE VALUE AT 1.00 every changed line gives the bits of before: a product by 1, `from === to` giving
+  `to`, and no key. Held by tests (below), and by the ten stored rides at the whole run (NOT yet run).
+
+### Tests (tests/sim/rider/, red first)
+
+- `field-zoom-bed.ts`: the seven names; the datas the rule is tried under: "other numbers" (each of the seven read
+  from a setting of another thing, none typed: the start is 1 / boss_camera_max_zoom_out) always, and the made
+  data's own seven with a closer start once the made data holds them; a data with the start at 1.00; a data
+  without the names.
+- `field-zoom.test.ts` (77 tests a data): (a) the start and the rest place at the first tick, four windows;
+  (b) the clock's floor on every tick to the full share, and that it stands while the wave clock stands; (c) the
+  low count, the high count, the smooth step between, the filter tick by tick, a body outside the BASE rectangle
+  or gone not counted and one inside the BASE but outside the shown rectangle counted; (d) never falls, the wider
+  of the two, never over 1.00; (e) the rate; (f) the lead at a whole and a half stick; (g) the hold at a wall at
+  the start value, three sides and the strip's side; (h) Reduce motion; (i) a window changed; (j) a start of 1.00
+  is a data without the names to the bit, and at 1.00 no key is left.
+- `field-zoom-ring.test.ts` (21 a data): the fight's zoom is that of a start of 1.00; the ease from the field's
+  value; the way back to it; the upright phone to 1.00; a twin that met no fight shows the same zoom from the
+  ease's end on; Reduce motion's two steps.
+- `field-zoom-ride.test.ts` (the real loop, two seeds): (a) under a start of 1.00 every tick's hash is that of a
+  data without the names; (b) to the field's 1.00 through whatever fights come: never falls, never over 1.00, the
+  rate, w and h the base's times the zoom; (c) twice the same hash on every tick.
+
+MEASURED:
+- RED FIRST, 12:55 PM MT, with src/sim/rider/index.ts as on main: `npx vitest run tests/sim/rider/field-zoom-ring.test.ts
+  tests/sim/rider/field-zoom.test.ts`: 72 failed, 26 passed of 98. With the rule: 98 of 98.
+- 12:53:28 to 12:54:35 PM MT (before the merge of T48's main), `npx vitest run tests/sim/rider tests/sim/field`:
+  74 files passed, 1,509 tests passed, 6 expected fail, 0 failed. tsc 0.
+- 1:21 PM MT on 550593aa (the merge of c2535c66): tsc 0; the three files 106 of 106 passed.
+- With DV63's src/data (agent/data-views 2f3e88cb) laid over the tree, NOT committed and taken away after: the
+  three files 210 of 210 passed (both datas), 1:05 PM MT. And before the ride test was shortened: a real ride of
+  18,360 ticks on each of the two seeds was hash-equal at every tick between a start of 1.00 and a data without
+  the names (140 s and 134 s; 12:57 to 1:02 PM MT).
+- NOT RUN: the whole npm test, the build, the stored rides.
+
+### STATED for step 2, from a local probe (DV63's data with field_zoom_start typed to 0.75 in my tree, never committed, taken away after; 1:08 to 1:24 PM MT)
+
+- In my part these files red at a start of 0.75, each an expected number or a scene laid at 1.00:
+  tests/sim/rider/ camera-tray-windows (6), camera-tray (11), camera-held (14), camera-clear-hold (3),
+  camera-walls (1), camera-knight-clear (1), camera-foot-ease (1); tests/sim/field/ ground (4), tactical (1),
+  lands-ride (1). tests/sim/rider/camera.test.ts never ends: its loop at l.649 waits for a zoom of 1.00.
+- tests/sim/field/lands-ride.test.ts, land 5, level 1, seed 20261202, tick 3149: "a drop lies 0.0217 L in solid
+  131". TRACED by a probe: the drops are the test's own gems (laid a second apart beside solid 131, a small
+  rock born at tick 1370); at tick 3149 the knight comes within his pick-up reach on the rock's far side and
+  the PULLED gems fly to him in a straight line through the rock. A gem in flight crossing a small solid is
+  what the rules do at any zoom (the ride at 1.00 never set it up); the test's check does not tell a flying
+  gem from a lying one. Mine to settle at step 2; no change of rules is asked for.
+- With the made numbers and a start of 0.75 on LA1.1 the first boss's fight comes before the field's value
+  reaches 1.00 on both seeds of the bed: the way back that comes IN is what a player meets in the first level.
+
+### NOT DONE
+
+- The contract's sha (RunStart.fieldZoomStart, the start in makeState, crowdInBase): not yet mailed to me.
+- The whole run, the build, the stored rides' replay on the hand-in sha.
+- T49's barrier words in the field (Barrier.from, BarrierAsk.what copied, barrierEnded at both endings): owed
+  when the contract builder mails its ONE sha.
+- Step 2's tests of my part (the list above).
+
 ## Dec 5, 2026, 12:43 PM MT: THE FIELD'S ZOOM, the reading before any build (the lead's order of 12:39 PM MT on Brandon's words of 11:53 AM); nothing built; every line below is STATED (read on ce278665 = main 1fe21cdc + my way out), none measured
 
 Also in this entry, MEASURED: `npm run replay` on trial/t48 98c31bf066807e97d26aa4d96061d89ae910d6db, alone, 11:58:03 AM to
