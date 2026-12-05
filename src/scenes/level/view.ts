@@ -22,7 +22,7 @@ import { frame as worldFrame } from '../../world/index';
 import { endGateTick, groundAlphaMax, groundShownAt, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
-import { inMark, shotClearL } from './in-mark';
+import { hazardsOf, inMark, markOutsetL, markOver, shotClearL } from './in-mark';
 import { FlatPicture } from './flat-picture';
 
 /**
@@ -167,7 +167,18 @@ export class LevelView implements LevelScene {
   /** The list a painter is called with a part of, for `sink.inMark`; none between two pictures. */
   private laying: readonly DrawItem[] = NO_ITEMS;
   private readonly shotClear = shotClearL();
-  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean } = {
+  private readonly markOutset = markOutsetL();
+  /** The danger marks of the list being laid, for `sink.markOver`: gathered at a picture's first ask, once a picture. */
+  private readonly marksOfLaying: DrawItem[] = [];
+  private marksGathered = false;
+  private marksLaying(): readonly DrawItem[] {
+    if (!this.marksGathered) {
+      hazardsOf(this.laying, this.marksOfLaying);
+      this.marksGathered = true;
+    }
+    return this.marksOfLaying;
+  }
+  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false),
@@ -176,6 +187,7 @@ export class LevelView implements LevelScene {
     part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1),
     // Of the list that is being laid (kit/REQUESTS.md R50; in-mark.ts).
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
+    markOver: (x0, y0, x1, y1) => markOver(this.marksLaying(), x0, y0, x1, y1, this.markOutset),
     pointL: 0,
     pixelL: 0,
     widthPx: 0,
@@ -446,6 +458,7 @@ export class LevelView implements LevelScene {
     this.washItem = -1;
     this.marks = 0;
     this.laying = list;
+    this.marksGathered = false;
     for (let i = 0; i < list.length; i++) {
       this.item = i;
       const it = list[i]!;
@@ -456,6 +469,7 @@ export class LevelView implements LevelScene {
     }
     this.into = layer;
     this.laying = NO_ITEMS;
+    this.marksGathered = false;
     // After every part of a picture that laid a wash, its count is ended.
     if (layer.tail) layer.tail.node.visible = layer.washed;
     this.hide(layer, layer.used);
