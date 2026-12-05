@@ -4,10 +4,14 @@
   python3 assets-src/body-la1-castellan-vane-pikes/row-sheet.py <ring radius in L> "<the tree of the stills, in words>"
 
   (a) THE ROW CLOSED: the clumps side by side across the ring with the card's gap at its middle, in the wide
-      window and the upright phone, at the two heights, and once more with the solid's footprint drawn over it.
-  (b) THE TWO HEIGHTS: Vane, the knight and a Battering Rammer once before the row and once behind it; behind it
-      the row whole, as the scene lays a raised solid today, and thinned as the standing solids of the floor are.
+      window and the upright phone, on its band of broken paving, and once more with the solid's footprint drawn
+      over it.
+  (b) BEFORE AND BEHIND: Vane, the knight and a Battering Rammer once before the row and once behind it; behind it
+      the row whole, and thinned as the standing solids of the floor are (the lead's ruling of Dec 5, 2026, 8:29 AM MT).
   (c) THE RISING AND THE SINKING as steps of the game's clock beside the Heavy of the card.
+
+The row's height is the part's (keys.json, `height`: a marked pick the lead ruled). The band (keys.json, `band`) is
+laid by this script as a flat piece of the ground: under the knight, under every body, never thinned.
 
 THE FLOOR AND THE KNIGHT ARE DRAWN BY THE GAME: stills of the build's scene on a step of my ride, made by
 `node src/world/rider/dev/proof.mjs --replay replays/la1-1-none-seed-0.json --base /out/work/rider/assets/ --lance 59
@@ -20,7 +24,6 @@ pack, nothing of the game moves them. The thinning in (b) is this script's stand
 No number of the game is typed here: the card's gap, the row's width, the Heavy's instant, the strike and the
 recovery are read from src/data; the Lord's drawn length from the plan's table; the share a solid is seen
 through at from the plan's table. The ring's radius is handed in (the lords' builder's probe: a STATED figure).
-The row's two heights are the question the sheet asks: named below as the sheet's own.
 """
 import glob, hashlib, importlib.util, json, math, os, sys
 import numpy as np
@@ -47,8 +50,6 @@ SHOT = 'halt-1-right.png'
 CARD = 'V3. Pike Wall, Castellan Vane'
 SOLID_SHARE = 'effect_in_mark_alpha'    # the setting the scene thins a standing solid to (src/scenes/level/kinds.ts, solidSeenThroughShare)
 # THE SHEET'S OWN, no number of the game:
-SHOULDER_SHARE = 0.82    # Vane's shoulder line as a share of his drawn length, read by eye on his key p2-rest-1 with a ruler
-KNIGHT_HELM_L = 1.17     # the top of the mounted knight's helmet (not his plume) over his place, read by eye on the wide still with a ruler
 NEAR_L = 0.8             # how far a body's place stands from the row's spine in (b): a little over the row's half width and the body's own
 BESIDE_L = (-2.4, 2.2)   # where Vane and the Rammer stand beside the knight in (b)
 A_UP_L, A_DOWN_L, A_SPINE_L, A_VANE_L = 3.9, 1.9, 1.0, 1.4   # (a): the strip over and under the spine; the spine over the knight; Vane behind the spine
@@ -133,6 +134,24 @@ def row_layer(size, segs, spine, clump, pitch_px):
             put(layer, im, x0 + (i + 0.5) * step - ax, spine - ay)
         laid.append(dict(clumps=n, stepPx=round(step, 2)))
     return layer, laid
+
+
+def band_layer(size, segs, spine, bands, pitch_px):
+    """The band of broken paving: under each clump of row_layer one of the band's keys, taken by turns along the row."""
+    layer = Image.new('RGBA', size, (0, 0, 0, 0)); n_laid = 0
+    for x0, x1 in segs:
+        n = max(1, math.ceil((x1 - x0) / pitch_px - 1e-9)); step = (x1 - x0) / n
+        for i in range(n):
+            im, ax, ay = bands[n_laid % len(bands)]; n_laid += 1
+            put(layer, im, x0 + (i + 0.5) * step - ax, spine - ay)
+    return layer
+
+
+def deep_of(layer, x0, x1):
+    """How deep the band is painted: the median, over the columns from x0 to x1, of its first to its last painted row."""
+    a = np.asarray(layer)[:, int(x0):int(x1), 3] >= LS.ALPHA_MIN
+    cols = np.where(a.any(0))[0]
+    return float(np.median([np.where(a[:, c])[0].max() + 1 - np.where(a[:, c])[0].min() for c in cols]))
 
 
 def thinned(layer, spine, r_px, x_from, behind, share):
@@ -227,8 +246,10 @@ def main():
     vane = Part(VANE, 'p2-rest-1', vk['reference']['heightPx'], lord_l, (vk['canvas']['footX'], vk['canvas']['footY']))
     rp = json.load(open(os.path.join(ROOT, RAMMER, 'part.json')))
     ram = Part(RAMMER, 'idle-1', rp['size']['px'], rp['size']['L'], rp['anchor'])
-    keys = {k: Part(os.path.relpath(HERE, ROOT), k, ref, None, (cv['footX'], cv['footY'])) for k in idx['keys']}
-    heights = [('at Vane\'s shoulder', SHOULDER_SHARE * lord_l), ('at the mounted knight\'s helmet', KNIGHT_HELM_L)]
+    keys = {k: Part(os.path.relpath(HERE, ROOT), k, ref, None, (cv['footX'], cv['footY'])) for k in list(idx['keys']) + list(idx['band']['keys'])}
+    pk = json.load(open(os.path.join(HERE, 'keys.json')))
+    heights = [('at the mounted knight\'s helmet', pk['height']['L'])]
+    band_names = pk['sets']['band']
     rec = dict(tree=tree, ringL=ring_l, card=c, solidShare=share, lordL=lord_l, heights=[dict(say=s, L=round(h, 3)) for s, h in heights], windows={})
     wins = {n: window(n) for n in WINDOWS}
     hz = wins['wide']['hz']
@@ -249,9 +270,10 @@ def main():
         for hi, (say, h_l) in enumerate(heights):
             cl = keys['stand-1'].at(per, h_l); f = h_l * per / ref
             layer, laid = row_layer((W, w['bare'].shape[0]), segs, spine_y, cl, idx['clumpPitchPx'] * f)
+            band = band_layer((W, w['bare'].shape[0]), segs, spine_y, [keys[n].at(per, h_l) for n in band_names], idx['clumpPitchPx'] * f)
             base = w['with_k'].copy()
             vim, vax, vay = vane.at(per)
-            b = Image.fromarray(base).convert('RGBA'); put(b, vim, w['kx'] - vax, spine_y - A_VANE_L * per - vay); b.alpha_composite(layer)
+            b = Image.fromarray(base).convert('RGBA'); b.alpha_composite(band); put(b, vim, w['kx'] - vax, spine_y - A_VANE_L * per - vay); b.alpha_composite(layer)
             pic = np.asarray(b.convert('RGB')).copy(); pic[w['mask']] = w['with_k'][w['mask']]
             # MEASURED on the laid row: the bare gaps between the shafts, and the collar's line
             shaft_y = spine_y - 0.3 * h_l * per
@@ -267,10 +289,16 @@ def main():
             holes = cg_l + cg_r
             if holes and max(holes) > max(inner): stop(f'(a) {wn} {say}: the collar\'s line has a bare hole of {max(holes)} px, wider than between two pikes ({max(inner)} px)')
             open_shafts = (ext_r[0] - ext_l[1] - 1) / per; open_collars = (cext_r[0] - cext_l[1] - 1) / per
+            bg_l, bext_l = gaps_of(band, spine_y - 0.25 * c['wideL'] * per, 0, mid_x); bg_r, bext_r = gaps_of(band, spine_y - 0.25 * c['wideL'] * per, mid_x, W)
+            fg_l, _ = gaps_of(band, spine_y + 0.25 * c['wideL'] * per, 0, mid_x); fg_r, _ = gaps_of(band, spine_y + 0.25 * c['wideL'] * per, mid_x, W)
+            if bg_l + bg_r + fg_l + fg_r: stop(f'(a) {wn}: the band has a bare hole between two clumps ({max(bg_l + bg_r + fg_l + fg_r)} px)')
+            open_band = (bext_r[0] - bext_l[1] - 1) / per
+            band_deep = deep_of(band, max(0, segs[0][0] + per), segs[0][1] - per) / per
             meas.append(dict(height=say, L=round(h_l, 3), clumps=[x['clumps'] for x in laid], stepPx=[x['stepPx'] for x in laid], betweenClumpsPx=[min(between), max(between)],
-                             betweenPikesPx=[min(inner), max(inner)], collarHolesPx=max(holes) if holes else 0, gapBetweenShaftsL=round(open_shafts, 2), gapBetweenCollarsL=round(open_collars, 2)))
-            lab = [(w['kx'], bot - top - 44, [f"the gap: {c['gapL']} L by the card; {open_collars:.2f} L bare between the chips"])]
-            strips.append((f"The row {say}, {h_l:.2f} L high", Image.fromarray(pic[top:bot]), lab)); patches.append(pic[top:bot])
+                             betweenPikesPx=[min(inner), max(inner)], collarHolesPx=max(holes) if holes else 0, gapBetweenShaftsL=round(open_shafts, 2), gapBetweenCollarsL=round(open_collars, 2),
+                             gapBetweenBandsL=round(open_band, 2), bandDeepL=round(band_deep, 2)))
+            lab = [(w['kx'], bot - top - 44, [f"the gap: {c['gapL']} L by the card; {open_band:.2f} L bare between the band's ends"])]
+            strips.append((f"The row {h_l:.2f} L high, {say}, on its band of broken paving", Image.fromarray(pic[top:bot]), lab)); patches.append(pic[top:bot])
             if hi == 0:
                 d2 = Image.fromarray(pic).convert('RGB'); dr = ImageDraw.Draw(d2); r = c['wideL'] / 2 * per
                 for x0, x1 in segs:
@@ -281,11 +309,12 @@ def main():
         strips.insert(1, foot_strip)
         differ(patches, '(a) ' + wn)
         rec['windows'].setdefault(wn, {})['closed'] = meas
-        m0, m1 = meas
+        m0 = meas[0]
         says = [f"THE ROW CLOSED. The part is one clump of five pikes; the laying sets clumps side by side on the row's spine, as many as close each half of the row, evenly. The row is the card's: a broken diameter across the gate line, "
                 f"each half {c['wideL']} L wide, the gap {c['gapL']} L at the ring's middle; the ring's radius {ring_l:g} L is the lords' builder's probe (STATED). The knight stands before the gap, Vane behind it.",
-                f"MEASURED on the laid row before writing: {say_meas(m0)} {say_meas(m1)} The script stops if a bare gap between two clumps, or a hole in the line of chips, is wider than between two pikes of one clump.",
-                f"THE FOOTPRINT (middle strip): the solid is {c['wideL']} L wide and the clump's chips are far thinner: a rider is stopped short of the paint on both sides. A fresh eye would fault it; the cure I would pick is named in RECIPE.md."]
+                f"MEASURED on the laid row before writing: {say_meas(m0)} The script stops if a bare gap between two clumps, or a hole in the line of chips, is wider than between two pikes of one clump, and if the band has a bare hole between two clumps.",
+                f"THE BAND AND THE FOOTPRINT (lower strip): the solid is {c['wideL']} L wide by the card; the band of broken paving is laid under the clumps as a flat piece of the ground, {m0['bandDeepL']} L deep as laid (the median of its painted depth, its loose stones with it), "
+                f"so a rider is stopped at the band's edge and not short of the paint. The gap is bare: {m0['gapBetweenBandsL']} L between the band's two ends. The band comes with the first rising key and goes with the last sinking one (sheet c)."]
         sheet(f"Castellan Vane's pike row closed across the ring, {w['short']}", f"Dusk Knight: Castellan Vane's pike row closed across the ring, the gap open, 100 percent, {w['short']}",
               says, [[s] for s in strips], common_foot, W + 2 * M, rec, 'closed-' + wn)
 
@@ -304,10 +333,13 @@ def main():
             for how in ('before', 'behind', 'thinned'):
                 spine_y = w['ky'] + (-NEAR_L if how == 'before' else NEAR_L) * per
                 layer, _ = row_layer((W, H), [(x0 - per, x1 + per)], spine_y, cl, idx['clumpPitchPx'] * f)
+                band = band_layer((W, H), [(x0 - per, x1 + per)], spine_y, [keys[n].at(per, h_l) for n in band_names], idx['clumpPitchPx'] * f)
                 bodies = Image.new('RGBA', (W, H), (0, 0, 0, 0))
                 bv = put(bodies, vim, w['kx'] + BESIDE_L[0] * per - vax, w['ky'] - vay)
                 br = put(bodies, rim, w['kx'] + BESIDE_L[1] * per - rax, w['ky'] - ray)
-                b = Image.fromarray(w['with_k']).convert('RGBA')
+                b = Image.fromarray(w['with_k']).convert('RGBA'); b.alpha_composite(band)
+                under = np.asarray(b.convert('RGB')).copy(); under[w['mask']] = w['with_k'][w['mask']]      # the band lies under the knight
+                b = Image.fromarray(under).convert('RGBA')
                 if how == 'before':
                     b.alpha_composite(layer); b.alpha_composite(bodies)
                     pic = np.asarray(b.convert('RGB')).copy(); pic[w['mask']] = w['with_k'][w['mask']]
@@ -321,18 +353,17 @@ def main():
                             boxes.append((bx[0] + int(xx.min()), bx[1] + int(yy.min()), bx[0] + int(xx.max()) + 1, bx[1] + int(yy.max()) + 1))
                         layer = thinned(layer, spine_y, r_px, x0 - per, boxes, share)
                     b.alpha_composite(layer); pic = np.asarray(b.convert('RGB')).copy()
-                word = {'before': 'BEFORE the row', 'behind': 'BEHIND, the row whole (the scene today)', 'thinned': 'BEHIND, thinned as a standing solid'}[how]
+                word = {'before': 'BEFORE the row', 'behind': 'BEHIND, whole (not the rule)', 'thinned': 'BEHIND, thinned (the rule)'}[how]
                 patch = pic[y0:y1, x0:x1]; patches.append(patch)
                 row.append((f"{h_l:.2f} L: {word}", Image.fromarray(patch), []))
             rows.append(row)
         differ(patches, '(b) ' + wn)
-        says = [f"THE HEIGHT IS NOT RULED. Upper row: the standing row as high as Vane's shoulder ({heights[0][1]:.2f} L: {SHOULDER_SHARE:g} of his {lord_l} L, the shoulder line read by eye on his key). Lower row: as high as the top of the mounted knight's helmet "
-                f"({heights[1][1]:.2f} L over his place, read by eye on the wide still). In each: Vane, the knight and a Battering Rammer with their places {NEAR_L} L before the row's spine, then {NEAR_L} L behind it.",
-                f"DOES THE ROW TAKE THE FLOOR'S RULE? Not as built. On main 5c604899 the scene has no row for a raised solid (src/scenes/level/kinds.ts l.599: small, medium, long, pillar). On the scene's branch for T48 (a4fddd60, not landed) a live barrier is laid among the bodies "
-                f"by its anchor and \"gives way to nothing\" (src/scenes/level/model.ts l.1775 to l.1781, the scene builder's PICK: a barrier has no painter's picture yet). The middle column is that. The right column is the rule as the standing solids have it "
-                f"(src/scenes/level/give-way.ts): the foot whole, the part over it at the plan's share `{SOLID_SHARE}` ({share:g}) only in the columns a body lies behind, with the ramps. It is laid by this script, not by the scene: STATED."]
+        says = [f"THE HEIGHT IS RULED (the lead, Dec 5, 2026, 8:29 AM MT): the standing row is {heights[0][1]:.2f} L high, the top of the mounted knight's helmet over his place (read by eye on the wide still: a marked pick, keys.json `height`). "
+                f"Vane, the knight and a Battering Rammer stand with their places {NEAR_L} L before the row's spine, then {NEAR_L} L behind it. The band of broken paving lies flat under all of them.",
+                f"THE ROW GIVES WAY AS THE STANDING SOLIDS DO (the same ruling). The right column is the rule as the standing solids have it (src/scenes/level/give-way.ts): the foot whole, the part over it at the plan's share `{SOLID_SHARE}` ({share:g}) "
+                f"only in the columns a body lies behind, with the ramps. It is laid by THIS SCRIPT, not by the scene: STATED. The scene's own cut is the scene builder's (his branch for T48, not landed; I ran none of it). The middle column is the row whole, for the eye alone."]
         wide_px = 3 * (x1 - x0) + 2 * GAP + 2 * M
-        sheet(f"Castellan Vane's pike row at two heights before and behind, {w['short']}", f"Dusk Knight: Castellan Vane's pike row at two heights, Vane, the knight and a Battering Rammer before it and behind it, 100 percent, {w['short']}",
+        sheet(f"Castellan Vane's pike row before and behind, {w['short']}", f"Dusk Knight: Castellan Vane's pike row, Vane, the knight and a Battering Rammer before it and behind it, 100 percent, {w['short']}",
               says, rows, common_foot, wide_px, rec, 'heights-' + wn)
 
     # ---------- (c) the rising and the sinking by the game's clock ----------
@@ -356,7 +387,8 @@ def main():
         k = key_at(t)
         b = Image.fromarray(floor).convert('RGBA')
         if k:
-            layer, _ = row_layer((cw, ch), [(-per, cw + per)], ch - 0.45 * per, keys[k].at(per, h_l), idx['clumpPitchPx'] * f)
+            b.alpha_composite(band_layer((cw, ch), [(-per, cw + per)], ch - 0.6 * per, [keys[n].at(per, h_l) for n in band_names], idx['clumpPitchPx'] * f))
+            layer, _ = row_layer((cw, ch), [(-per, cw + per)], ch - 0.6 * per, keys[k].at(per, h_l), idx['clumpPitchPx'] * f)
             b.alpha_composite(layer)
         words = [f"tick {t}: {t / hz:.3f} s", 'THE HEAVY: the tips hurt' if t == t_stamp else (k or ('no prop yet' if t < t_from else 'the prop is off'))]
         return (k, np.asarray(b.convert('RGB')), words)
@@ -375,9 +407,11 @@ def main():
     rec['clock'] = dict(propFrom=t_from, propUntil=t_until, holdTicks=hold, rise=rise, firstTipTick=t_from, heavyTick=t_stamp)
     says = [f"THE CLOCK ({hz} ticks a second; every figure read from src/data, {CARD}). The strike is {c['strikeS']} s ({t_strike} ticks); the Heavy falls once at {c['stampS']} s (tick {t_stamp}); the recovery is {c['recoveryS']} s ({t_rec} ticks). "
             f"By the lords' code (src/sim/boss/lords/vane.ts, strike) the rows hurt on tick {t_stamp} and the props stand from the tick after it, tick {t_from}, to the recovery's end, tick {t_until}.",
-            f"THE RISE AS I WOULD LAY IT: the three rising keys {hold} ticks each from the prop's first tick, so that the standing, locked row is there on tick {t_from + hold * len(rise)}, the strike's last. The sinking is the same keys from last to first over the recovery's last {hold * len(rise)} ticks, so that "
-            f"iron shows only while the row still blocks. THE FIRST TIP stands on tick {t_from}, ONE TICK AFTER the card's \"At {c['stampS']} s: first pike tip\": on the Heavy's own tick there is no prop to paint.",
-            f"A row of the laid clumps at {h_l:.2f} L (Vane's shoulder), 100 percent, wide window; every cell is the same piece of the game's bare floor. Proven before writing: each key gives one picture and no two keys the same."]
+            f"THE RISE: the three rising keys {hold} ticks each from the prop's first tick, so that the standing, locked row is there on tick {t_from + hold * len(rise)}, the strike's last. The band of broken paving comes whole with the first rising key. "
+            f"THE FIRST TIP stands on tick {t_from}, ONE TICK AFTER the card's \"At {c['stampS']} s: first pike tip\": on the Heavy's own tick there is no prop to paint. The lead ruled it left as built and named (Dec 5, 2026, 8:36 AM MT); the keys are laid so that the rise can start a tick earlier.",
+            f"THE SINKING IS ONE, {hold * len(rise)} ticks long, the rise's keys from last to first, and it can be played both ways (the same ruling): shown here over the last {hold * len(rise)} ticks before the prop's end, so that iron shows only while the row still blocks; "
+            f"after an early end (a gate, a death, a Rise again) the same {hold * len(rise)} ticks are played from the tick the row was taken, over a picture that blocks nothing (the scene's, asked for T49). The band goes with the last sinking key.",
+            f"A row of the laid clumps at {h_l:.2f} L, 100 percent, wide window; every cell is the same piece of the game's bare floor. Proven before writing: each key gives one picture and no two keys the same."]
     sheet("Castellan Vane's pike row rising and sinking by the game's clock, wide window", "Dusk Knight: Castellan Vane's pike row rising and sinking, a cell a tick of the game's clock, beside the Heavy of the card, 100 percent, wide window",
           says, rows, ['The floor is the game\'s own: the build\'s scene on a step of my ride with the knight laid off the picture (LA1.4\'s open ground: the lord\'s ward of flagstones is not laid here). The pikes are laid by this script from the part\'s keys: no pack, nothing of the game moves them.',
                        stills[0] + ' ' + tree], rows[0][0][1].width + 2 * M, rec, 'clock')
@@ -390,7 +424,7 @@ def idx_sets():
 
 
 def say_meas(m):
-    return (f"{m['height'][0].upper() + m['height'][1:]} ({m['L']} L): {m['clumps'][0]} clumps a half; between two pikes of one clump {m['betweenPikesPx'][0]} to {m['betweenPikesPx'][1]} px bare, between two clumps {m['betweenClumpsPx'][0]} to {m['betweenClumpsPx'][1]} px; "
+    return (f"{m['L']} L high: {m['clumps'][0]} clumps a half; between two pikes of one clump {m['betweenPikesPx'][0]} to {m['betweenPikesPx'][1]} px bare, between two clumps {m['betweenClumpsPx'][0]} to {m['betweenClumpsPx'][1]} px; "
             f"the widest hole in the line of chips {m['collarHolesPx']} px; the gap {m['gapBetweenShaftsL']} L between the innermost shafts, {m['gapBetweenCollarsL']} L between the chips.")
 
 

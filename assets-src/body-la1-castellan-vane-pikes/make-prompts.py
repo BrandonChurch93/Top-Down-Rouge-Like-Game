@@ -42,6 +42,31 @@ WHOLE['t1_look.png'] = (
     "COLOUR RULE: no magenta, pink, rose or crimson anywhere; the iron is black-grey with pale worn edges, the rust is brown.")
 
 
+# THE BAND (the lead, Dec 5, 2026, 8:29 AM MT: yes, ONE take: `a flat band of broken paving as wide as the footprint under the pikes, the plan's own
+# words (stone seams part, tips break through); it must not read as a danger mark (no red, no line of a mark)`). The solid is far wider than the clump's
+# collar of chips, so a rider is stopped short of the paint; the band is the ground he is stopped by. Image 1 is the pike take itself, for its stone.
+TAKES['t1_band.png'] = 'original/t1_look.png'
+WHOLE['t1_band.png'] = (
+    "Image 1 is a style reference: clumps of iron pikes breaking up out of stone paving, painted as a hand-painted medieval fantasy game sprite with a dark outline, "
+    "chunky painterly brush texture and soft top-left light. Look only at the broken grey flagstone chips at the foot of the pikes: that stone, that style. Do not draw "
+    "any pike.\n\n"
+    "Draw ONE thing on a fully transparent background: a long flat BAND OF BROKEN FLAGSTONE PAVING, a ground decal for a top-down game, seen from straight above. It lies "
+    "level across the middle of the picture as one straight horizontal strip that RUNS OFF THE LEFT EDGE AND OFF THE RIGHT EDGE of the picture, and it is about four "
+    "tenths of the picture's height from its upper edge to its lower edge; above it and below it the picture is empty and transparent.\n\n"
+    "The band is old stone paving that something has just burst through from below, all along its length: square and oblong flagstones cracked right through, slabs "
+    "split into two or three pieces and heaved a little out of level, the seams between the stones parted into dark open gaps of earth, corners broken off, small chips "
+    "and grit strewn in the gaps. Most pieces are as broad as a tenth of the band's breadth to a quarter of it; no slab is whole. Weathered grey and grey-brown stone "
+    "with pale worn edges and dark seams, the same stone as the chips of image 1.\n\n"
+    "IT IS EVEN ALONG ITS WHOLE LENGTH: the same breadth, the same closeness of broken stone and the same light everywhere from the left edge to the right edge, no "
+    "hole, no heap, no crater, no middle and no end, and no row of stones that repeats: a stretch cut from anywhere along it looks like any other.\n\n"
+    "ITS UPPER AND LOWER EDGES ARE RAGGED, not ruled: broken slab ends stick out, pieces lie a little apart, and the last chips thin out to nothing; there is no straight "
+    "border, no kerb and no line along the band.\n\n"
+    "It is FLAT GROUND: nothing stands up from it, nothing casts a long shadow, no piece is taller than a thumb's breadth of lift.\n\n"
+    "No pikes, no iron, no spikes, no holes with something in them, no grass, no soil beyond the dark seams, no whole paving around the band, no cast shadow outside the "
+    "band, no dust cloud, no sparks, no glow, no magic, no blood, no text, no letters, no numbers, no labels, no frames, no borders, no outline drawn round the band.\n\n"
+    "COLOUR RULE: no red, no orange, no magenta, pink, rose or crimson anywhere, and nothing bright: grey and grey-brown stone and dark earth alone.")
+
+
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')
     have = json.load(open(path)) if os.path.exists(path) else {}
