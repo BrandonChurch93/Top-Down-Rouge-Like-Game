@@ -1293,3 +1293,19 @@ T49's ONE SHA, MEASURED: `agent/contract-t49` `35cd23093a178fa7da16fbd3c0ea55fcc
 The start stays hashed (the lead's question of 1:35 PM MT, his yes of 2:00 PM MT; `kit/addenda/031`, rule 13): a ride that carries `ZOOM_NONE` and one that carries none, on data at `ZOOM_NONE`, are one ride but for the start they hold; MEASURED on the real modules, 9,000 calls (`tests/sim/integration/field-zoom-same.test.ts`).
 
 `LevelScene.held?(look, form): boolean` (`src/contracts/level-scene.ts`, the one line lent by name; the scene's words of 2:53 PM MT with its number of 3:08 PM MT, the lead's yes of 2:55 PM MT): whether the scene still holds a picture of a body of that look and form, said from its memory as of its last `tick()`; read by the caller that lets a fight's sheets go, after the scene's `tick()` and before its `draw()` of that tick; absent, the caller lets nothing go before the level's end. Held by `tests/sim/integration/level-scene-held.test.ts` (3 tests; red first by tsc, 8 lines): a scene without it is whole; asked by a look and a form it answers a flag, and a fight goes only where every look of it answers no; the sentence's eight bounds read from the file. STATED, not measured here: the scene's answer (`agent/scene-t50`), the caller (the sheets' door's).
+
+
+## T50: the four words of the player's settings on the scene (`agent/contract-t50`; Dec 5, 2026, 4:27 PM MT)
+
+Four optional lines of `LevelScene` (`src/contracts/level-scene.ts`, the one line lent by name; each in the scene's words, each red first by a test of `tests/sim/integration/`, the type's own line and the sentence beside it held):
+
+- `setDamageNumbers?(word: string | null)` (l.72): `game-plan/GAME-PLAN-settings.md` l.38, `damage_numbers` (`off`, `big_hits`, `all`). The scene's ask of 3:15 PM MT, the lead's yes of 3:13 PM MT. `level-scene-damage-numbers.test.ts`.
+- `setScreenShake?(pct: number | null)` (l.84): l.35, `screen_shake_pct`. That the whole is the setting's start is the scene's reading, marked in its file, not a PICK of the contract.
+- `setBrightness?(pct: number | null)` (l.93): l.34, `vfx_brightness_pct`; handed on by `PictureSink.brightnessPct` (`src/contracts/world.ts`, which stood already).
+- `setBlood?(on: boolean | null)` (l.101): l.33, `blood_effects`; handed on by `PictureSink.blood` (stood already). The three: the scene's ask of 3:42 PM MT, the lead's ruling of 3:17 PM MT. `level-scene-display-doors.test.ts`.
+
+One shape for the four: called once before the first picture and again at each change; null, or never called, is the setting's start; the word is the player's and stands through `reset()`; the caller is the screens' app with the stored setting; a scene that reads no such word leaves the line out, and its caller tells it through the optional call.
+
+MEASURED at `5039b984` (4:30 PM MT): `tsc --noEmit` exit 0; the four `level-scene-*` files of `tests/sim/integration/`, 12 tests passed. Red first: the type's lines absent, `tsc` with 8 errors (damage numbers) and with 22 (the three).
+
+STATED, not measured here: that the scene says the four (`agent/scene-t50`), that the app calls them with the stored setting (the apps builder's), and the ONE test of the three of us that sets each in Settings and reads it on the field (the lead's word of 3:17 PM MT): NOT BUILT at this line. `WorldItem.from` and `flown` (the effects painter's ask of 3:14 PM MT) stood already; nothing was added for them.
