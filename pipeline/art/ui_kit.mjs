@@ -441,7 +441,7 @@ export const TRIM = 'trim/trim.json';
 /** What a trimmed row says of itself, after its numbers. */
 const TRIMMED_SAYS = 'made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original';
 /** The numbers of a row that are px of its picture: of a trimmed row each is given in the made file's px, and what it was stands under `trimmed.before`. */
-const TRIM_PX = ['slice', 'caps', 'well', 'well_record', 'band_px', 'run', 'clear_from', 'middle'];
+export const TRIM_PX = ['slice', 'caps', 'well', 'well_record', 'band_px', 'run', 'clear_from', 'middle'];
 
 /** The faults of the files that are pictures with a side over the most: each by its file and its size. */
 export function overSide(files, side = SIDE_MOST) {
@@ -1105,17 +1105,10 @@ export function build(root = ROOT, given = {}) {
         if (cw !== tw || ch !== th) faults.push(`${name}: ${cutFrom} is ${cw} x ${ch}, its narrowed track ${tw} x ${th}`);
       }
     }
-    const shipsFrom = ships === bytes ? from : `${SRC}/${cut?.file}`;
-    const made = trimmedOf(out, shipsFrom, ships);
-    files.set(out, made ?? ships);
+    files.set(out, ships);
     wellFiles.set(out, name);
-    // A trimmed mask is its track's, cut by the same lines; its bounds are read on the made mask (trim/make.py).
-    if (made !== null) {
-      const t = trim[out];
-      if (t.follows !== shipsAs(name) || !Array.isArray(t.well)) faults.push(`${name}: the mask of its well is trimmed, and not with its track (${SRC}/${TRIM}: run pipeline/art/ui_kit.trim.mjs and ${SRC}/trim/make.py)`);
-      return { file: out, well: t.well, record: w.record_well, trimmed: true };
-    }
-    if (trim[shipsAs(name)]) faults.push(`${name}: its track is trimmed, and the mask of its well is not (${SRC}/${TRIM}: run pipeline/art/ui_kit.trim.mjs and ${SRC}/trim/make.py)`);
+    // A track with a well's mask is not trimmed, nor its mask (pipeline/art/ui_kit.trim.mjs, `MASKED`).
+    if (trim[out] || trim[shipsAs(name)]) faults.push(`${name}: ${SRC}/${TRIM} trims a track with a well's mask, or the mask: neither is trimmed by the kit`);
     return { file: out, well: w.well, record: w.record_well };
   };
 
@@ -1182,8 +1175,7 @@ export function build(root = ROOT, given = {}) {
     const mask = wellOf(name);
     if (mask) {
       out.well = mask.well;
-      // (Whether the mask's bounds are the record's is asked of the mask as made, before any trim.)
-      if (JSON.stringify(mask.trimmed ? wells[name].well : mask.well) !== JSON.stringify(mask.record)) out.well_record = mask.record;
+      if (JSON.stringify(mask.well) !== JSON.stringify(mask.record)) out.well_record = mask.record;
       out.well_mask = mask.file;
     }
     // A row whose picture is made smaller (TRIM) gives every px of its picture in the made file's px, and says
@@ -1197,8 +1189,8 @@ export function build(root = ROOT, given = {}) {
         for (const k of TRIM_PX) {
           if (out[k] === undefined || typeof out[k] === 'string') continue;
           if (mine[k] === undefined) { faults.push(`${name}: its picture is trimmed, and ${SRC}/${TRIM} holds no ${k} of this row (run pipeline/art/ui_kit.trim.mjs and ${SRC}/trim/make.py)`); continue; }
-          before[k] = k === 'well' && mask?.trimmed ? wells[name].well : out[k];
-          if (!(k === 'well' && mask?.trimmed)) out[k] = mine[k];
+          before[k] = out[k];
+          out[k] = mine[k];
         }
         out.trimmed = { from: t.from, of: t.of, scale: t.scale, widest: t.widest, before, says: `made of ${t.from.join(' x ')} px at ${t.size.join(' x ')}: ${TRIMMED_SAYS}` };
       }

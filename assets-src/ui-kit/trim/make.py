@@ -3,7 +3,7 @@
 asked.json (the plan, written by pipeline/art/ui_kit.trim.mjs from the game's own composer), a file of the same
 name in this folder. Nothing is generated: the file the kit ships today is read, and it is never written.
 
-    python3 assets-src/ui-kit/trim/make.py            writes the trimmed pictures, the masks and trim.json
+    python3 assets-src/ui-kit/trim/make.py            writes the trimmed pictures and trim.json
     python3 assets-src/ui-kit/trim/make.py --check    writes nothing; exit 1 when a file or trim.json is not
                                                       what the plan and its pictures give now
 
@@ -18,10 +18,8 @@ side. So a cut lies on a whole px at the very place of the picture it lay on bef
 into a corner, and the painter cuts the made file where it cut the other. No size is worked out here: every one
 is the plan's.
 
-A WELL'S MASK is made by its track's lines, then set whole or clear again by its half (a pixel half there or
-more is of the well: the mask the painter lays is white and whole where the well is and clear elsewhere, as
-assets-src/ui-kit/wells/make.py writes it). Its bounds, read on the made mask (px in from each side, as the
-wells' index writes them), are written as the track's `well`.
+NO TRACK WITH A WELL'S MASK IS IN THE PLAN, NOR ITS MASK (bar.boss.track, bar.health.track): the plan leaves
+them and says why (pipeline/art/ui_kit.trim.mjs, `MASKED`).
 
 Needs Pillow and numpy. Reads no clock and no random number: the same sources give the same pixels.
 """
@@ -40,12 +38,10 @@ ROOT = os.path.dirname(os.path.dirname(SRC))
 FOLDER = 'trim'
 ASKED = 'asked.json'
 INDEX = 'trim.json'
-# A pixel of a mask this much there or more is of the well: the half of a whole alpha.
-HALF = 128
 NOTE = ('Written by `python3 assets-src/ui-kit/trim/make.py`; never by hand. Every picture of asked.json made smaller once: '
         '`file` in this folder with its sha256, made of `of` (untouched), each block between two cut lines by itself (`x`, `y`: '
-        'px of the file, px of the made file). `rows` are the numbers of each row that draws the picture, in the made file\'s px; '
-        'the `well` of a track with a mask is read on the made mask. The rest is the plan\'s own (pipeline/art/ui_kit.trim.mjs).')
+        'px of the file, px of the made file). `rows` are the numbers of each row that draws the picture, in the made file\'s px. '
+        'The rest is the plan\'s own (pipeline/art/ui_kit.trim.mjs).')
 
 
 def sha256(b):
@@ -100,16 +96,6 @@ def make(encoded=True):
             raise SystemExit(f'{out}: the plan\'s lines do not span the picture and the made size')
         made = smaller(img, xs, ys)
         row = dict(a)
-        if a.get('mask'):
-            m = np.asarray(made)
-            there = m[:, :, 3] >= HALF
-            if not there.any():
-                raise SystemExit(f'{out}: the made mask holds no well')
-            m = np.zeros_like(m)
-            m[there] = 255
-            made = Image.fromarray(m, 'RGBA')
-            cols, lines = np.where(there.any(axis=0))[0], np.where(there.any(axis=1))[0]
-            row['well'] = [int(cols[0]), int(lines[0]), int(made.size[0] - 1 - cols[-1]), int(made.size[1] - 1 - lines[-1])]
         ext = os.path.splitext(out)[1].lower()
         file = f'{FOLDER}/{os.path.basename(out)}'
         data = encode(made, ext) if encoded else None
@@ -119,13 +105,6 @@ def make(encoded=True):
         row['file'] = file
         row['sha256'] = sha256(data) if encoded else None
         rows[out] = row
-    # The bounds of a track's well are those of its made mask.
-    for out, row in rows.items():
-        if row.get('mask'):
-            track = rows.get(row['follows'])
-            if track is None or row['track'] not in track.get('rows', {}):
-                raise SystemExit(f'{out}: a mask whose track {row["follows"]} is not in the plan')
-            track['rows'][row['track']]['well'] = row['well']
     return {'note': NOTE, 'rows': rows}, files
 
 
@@ -175,10 +154,9 @@ def main(argv):
         with open(index_path, 'w', encoding='utf8') as o:
             o.write(json.dumps(index, indent=2) + '\n')
     n = len(index['rows'])
-    m = sum(1 for r in index['rows'].values() if r.get('mask'))
     was = sum(r['from'][0] * r['from'][1] * 4 for r in index['rows'].values())
     now = sum(r['size'][0] * r['size'][1] * 4 for r in index['rows'].values())
-    print(f'trim: {n} pictures ({m} of them masks), {was} bytes loaded before, {now} after' + (', whole' if check else ''))
+    print(f'trim: {n} pictures, {was} bytes loaded before, {now} after' + (', whole' if check else ''))
     return 0
 
 

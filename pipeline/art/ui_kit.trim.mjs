@@ -17,8 +17,8 @@
 //
 // WHICH PICTURES. A picture of the base (its hold `run`, as BASE-TABLE.md counts it) that the page draws, and
 // draws nowhere as large as it is cut. Not one the record marks `turned`, not a floor (`px_per_pt`: the lead,
-// 2:18 AM MT, (d): "the floors stay as their row lays them"), not a plate laid in units (`unit`). A track's
-// well's mask goes with its track, by the same lines.
+// 2:18 AM MT, (d): "the floors stay as their row lays them"), not a plate laid in units (`unit`). Not a track
+// with a well's mask, nor the mask (`MASKED`).
 //
 // THE PLAN OF ONE PICTURE. Its cut lines are those of every row that draws the file: a frame's four slices, a
 // plate's two caps, a middle the record gives in px. ONE scale is taken for the file, the largest it is drawn
@@ -29,7 +29,7 @@
 // px, at the very place of the picture it lay on before, and no stretch has fewer px than its widest draw.
 // The numbers of a row that are px of its picture are given in the made file's px: the cuts exactly (they are
 // lines of the plan), the others (a well, a band, a note of the record) by the plan's lines and rounded to the
-// nearest px. The bounds of a well with a mask are read on the made mask by make.py and stand in trim.json.
+// nearest px.
 //
 // THE ICONS CUT AGAIN FROM THEIR TAKES (`RECUT`): a piece that assets-src/ui-kit/pieces/make.py reduces once from
 // a take is not trimmed (that would be a second reduction) and not enlarged: it is made again from the take at
@@ -48,6 +48,14 @@ const BASE = 'run';
 const HAIR = 1e-6;
 /** The pieces made from a take by one reduction (assets-src/ui-kit/pieces/make.py, its last branch): made again at their widest draw. */
 export const RECUT = ['icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume'];
+/**
+ * A TRACK WITH A WELL'S MASK IS LEFT AS IT IS, AND ITS MASK (MY PICK, Dec 5, 2026, said to the lead with the rev):
+ * the two wells were ruled pixel by pixel (KIT 6 rev 4: the stub cut, the mask white and whole or clear, its
+ * bounds the row's `well`), and a mask made smaller moves the well's edge and its first row (MEASURED on a
+ * first making: tests/world/kit/ui_kit.wells.test.ts, the first row steps in 3 px against 2). The two tracks and
+ * their masks are 4 files of the 51.
+ */
+const MASKED = 'a track with a well\'s mask: its well was ruled pixel by pixel, the track and its mask stay as they are';
 const NOTE = 'Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file\'s px. `recut`: the pieces made again from their takes, each with the height of its widest draw. Read by assets-src/ui-kit/trim/make.py and assets-src/ui-kit/pieces/make.py.';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -141,11 +149,9 @@ export async function planOfKit(root = ROOT) {
     if (f.hold !== BASE || recutFiles.has(file) || maskOf.has(file)) continue;
     const d = draws.get(file);
     if (!d) continue;
-    // The scale of the file: its own, and its mask's where the page lays one (the same lines serve both).
-    const masks = [...maskOf].filter(([, m]) => m.file === file);
-    const scale = Math.max(d.all.scale, ...masks.map(([m]) => draws.get(m)?.all.scale ?? 0));
+    const scale = d.all.scale;
     if (!(scale < 1 - HAIR)) continue;
-    const why = f.rows.some(([, r]) => r.turned === true) ? 'the record marks it turned' : f.rows.some(([, r]) => typeof r.px_per_pt === 'number') ? 'a floor, laid as its row lays it' : f.rows.some(([, r]) => r.unit !== undefined) ? 'a plate laid in units' : null;
+    const why = f.rows.some(([, r]) => typeof r.well_mask === 'string') ? MASKED : f.rows.some(([, r]) => r.turned === true) ? 'the record marks it turned' : f.rows.some(([, r]) => typeof r.px_per_pt === 'number') ? 'a floor, laid as its row lays it' : f.rows.some(([, r]) => r.unit !== undefined) ? 'a plate laid in units' : null;
     if (why !== null) { left.push({ file, why }); continue; }
     const from = made.sources.get(file);
     const bytes = made.files.get(file);
@@ -154,12 +160,6 @@ export async function planOfKit(root = ROOT) {
     if (plan === null) continue;
     const row = { of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
     rows[file] = row;
-    for (const [mask, m] of masks) {
-      const mbytes = made.files.get(mask);
-      const [mw, mh] = sizeOf(mbytes, mask);
-      if (mw !== W || mh !== H) throw new Error(`${mask} is ${mw} x ${mh}, its track ${W} x ${H}`);
-      rows[mask] = { of: made.sources.get(mask), of_sha256: sha256(mbytes), from: [W, H], scale, widest: row.widest, by: plan.by, x: plan.x, y: plan.y, size: plan.size, follows: file, track: m.track, mask: true };
-    }
   }
   return { asked: { note: NOTE, windows: windows.map((w) => w.name), recut, rows, ...(left.length > 0 ? { left } : {}) }, made };
 }
@@ -186,7 +186,7 @@ async function main(argv) {
     writeFileSync(path, json(asked));
     const files = Object.values(asked.rows);
     const sum = (list, f) => list.reduce((s, r) => s + f(r), 0);
-    console.log(`trim: ${files.length} pictures asked smaller (${files.filter((r) => r.mask).length} of them masks), ${sum(files, (r) => r.from[0] * r.from[1] * 4)} bytes loaded now, ${sum(files, (r) => r.size[0] * r.size[1] * 4)} after; ${Object.keys(asked.recut).length} pieces cut again from their takes: ${Object.entries(asked.recut).map(([n, r]) => `${n} ${r.high} px high`).join(', ')}`);
+    console.log(`trim: ${files.length} pictures asked smaller, ${(asked.left ?? []).length} left as they are (${(asked.left ?? []).map((l) => l.file).join(', ')}), ${sum(files, (r) => r.from[0] * r.from[1] * 4)} bytes loaded now, ${sum(files, (r) => r.size[0] * r.size[1] * 4)} after; ${Object.keys(asked.recut).length} pieces cut again from their takes: ${Object.entries(asked.recut).map(([n, r]) => `${n} ${r.high} px high`).join(', ')}`);
     return;
   }
   // --check: the kit as it is built now, with its trims, in every window.

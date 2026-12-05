@@ -12,7 +12,7 @@
   "recut": {
     "icon.close": {
       "high": 86,
-      "scale": 1.1466666666666667,
+      "scale": 1,
       "widest": {
         "window": "2752 x 2064",
         "layout": "banish_confirm/banish_carried_ipad",
@@ -21,7 +21,7 @@
     },
     "icon.guide_arrow": {
       "high": 39,
-      "scale": 0.52,
+      "scale": 1,
       "widest": {
         "window": "3840 x 2160",
         "layout": "boss_warning/warning_boss_computer",
@@ -30,7 +30,7 @@
     },
     "icon.quit": {
       "high": 92,
-      "scale": 1.2183333333333333,
+      "scale": 0.9932065217391305,
       "widest": {
         "window": "2752 x 2064",
         "layout": "controller_lost/ctrl_lost_over_overlay_ipad",
@@ -39,7 +39,7 @@
     },
     "icon.restart": {
       "high": 92,
-      "scale": 1.2183333333333333,
+      "scale": 0.9932065217391305,
       "widest": {
         "window": "2752 x 2064",
         "layout": "controller_lost/ctrl_lost_over_overlay_ipad",
@@ -48,7 +48,7 @@
     },
     "icon.resume": {
       "high": 108,
-      "scale": 1.4333333333333333,
+      "scale": 0.9953703703703703,
       "widest": {
         "window": "2752 x 2064",
         "layout": "controller_lost/ctrl_lost_over_overlay_ipad",
@@ -99,128 +99,6 @@
         "bar.boss.notch": {}
       }
     },
-    "kit/bar.boss.track.png": {
-      "of": "assets-src/ui-kit/narrow/bar.boss.track.track.png",
-      "of_sha256": "2fadeb86570a9e98b9993e32ebeb455796af83e9c80eba0c3c6de51293222072",
-      "from": [
-        2048,
-        94
-      ],
-      "scale": 0.8085106382978723,
-      "widest": {
-        "window": "3840 x 2160",
-        "layout": "boss_bar/bar_giant_computer",
-        "how": "composed"
-      },
-      "by": "the height of a plate",
-      "x": [
-        [
-          0,
-          0
-        ],
-        [
-          79,
-          64
-        ],
-        [
-          1969,
-          1593
-        ],
-        [
-          2048,
-          1657
-        ]
-      ],
-      "y": [
-        [
-          0,
-          0
-        ],
-        [
-          94,
-          76
-        ]
-      ],
-      "size": [
-        1657,
-        76
-      ],
-      "rows": {
-        "bar.boss.track": {
-          "caps": [
-            64,
-            64
-          ],
-          "well": [
-            33,
-            13,
-            34,
-            14
-          ],
-          "well_record": [
-            33,
-            12,
-            34,
-            14
-          ],
-          "clear_from": [
-            38,
-            38
-          ],
-          "run": 1529
-        }
-      }
-    },
-    "kit/bar.boss.track.well.png": {
-      "of": "assets-src/ui-kit/narrow/bar.boss.track.well.png",
-      "of_sha256": "9dfeac8c130f22cc2a18928f243bcdd99c176d809809f5c34a3b7c0d22359719",
-      "from": [
-        2048,
-        94
-      ],
-      "scale": 0.8085106382978723,
-      "widest": {
-        "window": "3840 x 2160",
-        "layout": "boss_bar/bar_giant_computer",
-        "how": "composed"
-      },
-      "by": "the height of a plate",
-      "x": [
-        [
-          0,
-          0
-        ],
-        [
-          79,
-          64
-        ],
-        [
-          1969,
-          1593
-        ],
-        [
-          2048,
-          1657
-        ]
-      ],
-      "y": [
-        [
-          0,
-          0
-        ],
-        [
-          94,
-          76
-        ]
-      ],
-      "size": [
-        1657,
-        76
-      ],
-      "follows": "kit/bar.boss.track.png",
-      "track": "bar.boss.track",
-      "mask": true
-    },
     "kit/bar.boss.twin.png": {
       "of": "assets-src/ui-kit/original/redraw/bar.boss.twin.pin.png",
       "of_sha256": "beab44c4619b9c280be50f23ecbc4fdae37950224a04d93e77c57f7f5f44a0e4",
@@ -262,122 +140,6 @@
       "rows": {
         "bar.boss.twin": {}
       }
-    },
-    "kit/bar.health.track.png": {
-      "of": "assets-src/ui-kit/original/redraw/bar.health.track.track.png",
-      "of_sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
-      "from": [
-        943,
-        130
-      ],
-      "scale": 0.8,
-      "widest": {
-        "window": "3840 x 2160",
-        "layout": "banish_confirm/banish_carried_computer",
-        "how": "composed"
-      },
-      "by": "the height of a plate",
-      "x": [
-        [
-          0,
-          0
-        ],
-        [
-          83,
-          67
-        ],
-        [
-          860,
-          689
-        ],
-        [
-          943,
-          756
-        ]
-      ],
-      "y": [
-        [
-          0,
-          0
-        ],
-        [
-          130,
-          104
-        ]
-      ],
-      "size": [
-        756,
-        104
-      ],
-      "rows": {
-        "bar.health.track": {
-          "caps": [
-            67,
-            67
-          ],
-          "well": [
-            21,
-            14,
-            22,
-            15
-          ],
-          "clear_from": [
-            29,
-            45
-          ],
-          "run": 622
-        }
-      }
-    },
-    "kit/bar.health.track.well.png": {
-      "of": "assets-src/ui-kit/wells/bar.health.track.well.png",
-      "of_sha256": "7ffaf1b8a703ae8ba8ba62cb64b120eda290039cab69febf2888da676238b5a6",
-      "from": [
-        943,
-        130
-      ],
-      "scale": 0.8,
-      "widest": {
-        "window": "3840 x 2160",
-        "layout": "banish_confirm/banish_carried_computer",
-        "how": "composed"
-      },
-      "by": "the height of a plate",
-      "x": [
-        [
-          0,
-          0
-        ],
-        [
-          83,
-          67
-        ],
-        [
-          860,
-          689
-        ],
-        [
-          943,
-          756
-        ]
-      ],
-      "y": [
-        [
-          0,
-          0
-        ],
-        [
-          130,
-          104
-        ]
-      ],
-      "size": [
-        756,
-        104
-      ],
-      "follows": "kit/bar.health.track.png",
-      "track": "bar.health.track",
-      "mask": true
     },
     "kit/button.disabled.run970.webp": {
       "of": "assets-src/ui-kit/narrow/button.disabled.run970_t2.webp",
@@ -2594,5 +2356,15 @@
         "toggle.track.on": {}
       }
     }
-  }
+  },
+  "left": [
+    {
+      "file": "kit/bar.boss.track.png",
+      "why": "a track with a well's mask: its well was ruled pixel by pixel, the track and its mask stay as they are"
+    },
+    {
+      "file": "kit/bar.health.track.png",
+      "why": "a track with a well's mask: its well was ruled pixel by pixel, the track and its mask stay as they are"
+    }
+  ]
 }

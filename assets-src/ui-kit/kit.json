@@ -1587,10 +1587,10 @@
       "take": "original/takes/icon_quit_t1.png",
       "take_sha256": "022ba8b2958141c4f1f6a13c81f12df9bbac4ba8d7f74231e66400cc469491d3",
       "size": [
-        74,
-        75
+        90,
+        92
       ],
-      "sha256": "cbf462b2d02459f19534d115633d23ca8c27722def5926c6fda84ec4228874b3"
+      "sha256": "5a4f26fe640c0fdffad9e2e5f750c40e9ccc9fa91805b157e34c03478acc1e44"
     },
     "icon.reroll": {
       "kind": "piece",
@@ -1616,10 +1616,10 @@
       "take": "original/takes/icon_restart_t1.png",
       "take_sha256": "b23b0149d54080f299bcf5309e1d5d25e09f76c7e88f1d20d612b44c2f8b4c4f",
       "size": [
-        69,
-        75
+        85,
+        92
       ],
-      "sha256": "fc3bd709a26d567b371087d5d0ac7501a2d3d34785e9a7ae1b446375e0ab9fc4"
+      "sha256": "dbce829d8929b389975930e41c20a455f30148db8ca10b151b08461e03dcbcba"
     },
     "icon.resume": {
       "kind": "piece",
@@ -1629,10 +1629,10 @@
       "take": "original/takes/icon_resume_t1.png",
       "take_sha256": "476c0175c31441c5a2a1d27adc3817cda1b953a902bb430d4eac44655d5acf6f",
       "size": [
-        64,
-        75
+        93,
+        108
       ],
-      "sha256": "ead2145872bd8482030dfa54f84c5a58d176c011cee9f62848ba3c038fe69079"
+      "sha256": "1018036611265b3bc57288b46cda05a3f1d6af396cdddf75977de4c31950b85c"
     },
     "icon.single.card_pair": {
       "kind": "piece",
@@ -3078,10 +3078,10 @@
       "take": "original/takes/icon_guide_arrow_t1.png",
       "take_sha256": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
       "size": [
-        75,
-        75
+        39,
+        39
       ],
-      "sha256": "aef31ae86ca5413544f25bfe5d2dcb2827852eaf52934a98a18b6cdef474693d"
+      "sha256": "638bd7dcda5befedd2a1723a85228f3de3bc76e79087676a5f8d15e9ed372300"
     },
     "icon.close": {
       "kind": "piece",
@@ -3091,10 +3091,10 @@
       "take": "original/takes/icon_close_t2.png",
       "take_sha256": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
       "size": [
-        75,
-        75
+        86,
+        86
       ],
-      "sha256": "1cb2871f80dc1801ce3cafd06f1b0db2045b2b1d9c1bd9ca19988a8aa2d073a5"
+      "sha256": "ebe700fdeee2ac01a51c0f199d8a1e1a4f80d9d47bcdec720cb8ced985a63abf"
     },
     "art.defeat.knight.sword": {
       "kind": "piece",
