@@ -23,6 +23,9 @@ import { LIVE_SCREENS } from '../../src/ui/flow';
 import * as top from '../../src/ui/hud-top';
 import { HUD_OVER_PARTS } from '../../src/ui/hud-top';
 import type { LayoutElement } from '../../src/ui/layouts';
+// The thinning has a file of its own (it reads src/ui/flow.ts, which reads src/ui/hud-top.ts): named here at the
+// cure, where the red read it as a name of hud-top that was not there.
+import { thinUnder } from '../../src/ui/slots-thin';
 import { layoutFile, makeCore, quietField, SEED, toHand, WINDOW_NAMES } from './helpers';
 
 // The names the cure gives, read so that this file is the same before the cure and after it: before it they are
@@ -31,7 +34,6 @@ type Strengths = Readonly<Record<string, number>>;
 const SHARE = (top as { UNDER_BODY_SHARE?: number }).UNDER_BODY_SHARE;
 const EASE = (top as { UNDER_BODY_EASE_STEPS?: number }).UNDER_BODY_EASE_STEPS;
 const partsUnderBody = (top as { partsUnderBody?: (state: State) => string[] }).partsUnderBody ?? ((): string[] => []);
-const thinUnder = (top as { thinUnder?: (elements: LayoutElement[], strengths: Strengths, screen: string) => LayoutElement[] }).thinUnder ?? ((elements: LayoutElement[]): LayoutElement[] => elements);
 const strengthsOf = (core: Core): Strengths => (core as { slotsUnder?: () => Strengths }).slotsUnder?.() ?? {};
 /** The strength of a part: full where the app names none. */
 const FULL = 1; // the whole of a share: a unit
