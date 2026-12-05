@@ -2383,6 +2383,86 @@
         127.871
       ],
       "from": "original/ring_gate_t1.png"
+    },
+    {
+      "name": "block_whole",
+      "file": "block_whole.png",
+      "anchor": [
+        49.264,
+        59.374
+      ],
+      "from": "original/fallen_chunk_t1.png",
+      "lies": "stands",
+      "top": [
+        0.383,
+        0.225,
+        0.068,
+        0.045,
+        0.169,
+        0.135,
+        0.169,
+        0.326,
+        0.326,
+        0.304,
+        0.394,
+        0.405,
+        0.461
+      ]
+    },
+    {
+      "name": "block_cracked",
+      "file": "block_cracked.png",
+      "anchor": [
+        49.264,
+        59.241
+      ],
+      "from": "original/fallen_chunk_t1.png",
+      "lies": "stands",
+      "top": [
+        0.383,
+        0.236,
+        0.068,
+        0.045,
+        0.169,
+        0.135,
+        0.18,
+        0.326,
+        0.326,
+        0.304,
+        0.394,
+        0.405,
+        0.461
+      ]
+    },
+    {
+      "name": "block_heap_chunks",
+      "file": "block_heap_chunks.png",
+      "anchor": [
+        49.904,
+        23.16
+      ],
+      "from": "original/fallen_heaps_t1.png",
+      "lies": "flat"
+    },
+    {
+      "name": "block_heap_stones",
+      "file": "block_heap_stones.png",
+      "anchor": [
+        50.288,
+        17.274
+      ],
+      "from": "original/fallen_heaps_t1.png",
+      "lies": "flat"
+    },
+    {
+      "name": "block_heap_grit",
+      "file": "block_heap_grit.png",
+      "anchor": [
+        46.961,
+        13.692
+      ],
+      "from": "original/fallen_heaps_t1.png",
+      "lies": "flat"
     }
   ],
   "stand": {
