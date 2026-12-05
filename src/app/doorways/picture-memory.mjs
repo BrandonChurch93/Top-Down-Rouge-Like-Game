@@ -325,9 +325,58 @@ export function holdsOf(dir, read = (p) => readFileSync(p)) {
   return found;
 }
 
+// THE BROWSER'S OWN PICTURES ARE LEFT OUT (the lead's ruling of Dec 5, 2026, 1:53 AM MT: the six exports of
+// the app's icon that the page never draws "leave the base's count ... by a rule that names why (a file the
+// browser fetches for itself, never a texture)"; MEASURED the same night by name in the four judged windows,
+// through the menus, the screens over a ride, the rides and the heavy ride: no page asked for one of them).
+// THE RULE: a picture that the page's own head names as its icon, or its web manifest names under `icons`,
+// and that no pack holds by a word of `hold`, is counted in no group, in no sum and in no peak. It keeps a
+// line of its own in the ledger's file (`# left out`), so no shipped picture is without one. A picture named
+// there that a pack holds is drawn by the page and is counted as its hold says. The played check holds, in
+// every judged window, that no page asks for a left-out file: the day one is drawn, that line is red.
+/** The name on `window` of the clock a reader hands the page's count (TALLY_SCRIPT): a function that gives ms. */
+export const CLOCK_DOOR = '__pictureClock';
+/** The word of a left-out picture's line in the ledger's file, and why it is left out. */
+export const LEFT_OUT = 'left out';
+export const LEFT_OUT_WHY = 'the browser\'s own: a picture the page\'s head or its manifest names and no pack holds; the browser fetches it for itself (the tab, the home screen), never a texture';
+/** The page, and the word of its head that names its web manifest; the words of a head's link that name a picture of the browser's own. */
+export const PAGE = 'index.html';
+export const HEAD_OWN = ['icon', 'apple-touch-icon'];
+const HEAD_MANIFEST = 'manifest';
+
+/**
+ * THE BROWSER'S OWN PICTURES: the files under the shipped folder that the page's own head names as its icon
+ * (a link whose rel is one of HEAD_OWN) or that its web manifest names under `icons`. The browser fetches
+ * such a file for itself (the tab, the home screen); the page asks for it only where a pack names it too.
+ * Each with `by`, where it is named. No file's name is typed here: the page and its manifest are read.
+ * `page` is the page's text, `manifestOf(href)` the text of the manifest the head names (null where none).
+ */
+export function browsersOwn({ root = ROOT, page = existsSync(join(root, PAGE)) ? readFileSync(join(root, PAGE), 'utf8') : '', manifestOf = (href) => (existsSync(join(root, SHIPS, href)) ? readFileSync(join(root, SHIPS, href), 'utf8') : null) } = {}) {
+  const plain = (href) => href.replace(/^\.?\//, '');
+  const found = new Map();
+  let manifest = null;
+  for (const [tag] of page.matchAll(/<link\b[^>]*>/g)) {
+    const rel = /\brel="([^"]*)"/.exec(tag)?.[1] ?? '';
+    const href = /\bhref="([^"]*)"/.exec(tag)?.[1];
+    if (href === undefined) continue;
+    if (rel === HEAD_MANIFEST) manifest = plain(href);
+    else if (HEAD_OWN.includes(rel) && !found.has(plain(href))) found.set(plain(href), `${PAGE}, link rel="${rel}"`);
+  }
+  if (manifest !== null) {
+    const text = manifestOf(manifest);
+    if (text === null) throw new Error(`${PAGE} names the manifest ${manifest} and ${SHIPS}/ holds no such file.`);
+    const under = manifest.includes('/') ? manifest.slice(0, manifest.lastIndexOf('/') + 1) : '';
+    for (const icon of JSON.parse(text).icons ?? []) {
+      const file = under + plain(String(icon.src));
+      if (!found.has(file)) found.set(file, `${manifest}, icons`);
+    }
+  }
+  return [...found].map(([file, by]) => ({ file, by })).sort((x, y) => (x.file < y.file ? -1 : x.file > y.file ? 1 : 0));
+}
+
 /** The ledger's rows and sums of the pictures under a folder. */
-export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [], page = resolve(dir) === join(ROOT, SHIPS) ? readPageRow() : null, played = resolve(dir) === join(ROOT, SHIPS) ? readPlayedRow() : null } = {}) {
-  const rows = pictureFiles(dir).map((file) => {
+export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [], page = resolve(dir) === join(ROOT, SHIPS) ? readPageRow() : null, played = resolve(dir) === join(ROOT, SHIPS) ? readPlayedRow() : null, own = resolve(dir) === join(ROOT, SHIPS) ? browsersOwn() : [] } = {}) {
+  const all = pictureFiles(dir).map((file) => {
     const packed = new Uint8Array(read(join(dir, file)));
     const size = pictureSize(packed);
     const hold = holds.get(file) ?? null;
@@ -335,10 +384,14 @@ export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = la
     // What the kit keeps of a picture of the menus, or of one marked over or asked, while it is released: the file itself, byte for byte.
     return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: KEPT.includes(group) ? packed.length : 0 };
   });
+  // The browser's own pictures that no pack holds are left out of every count (the rule above).
+  const byOf = (r) => (r.hold === null ? own.find((o) => o.file === r.file)?.by : undefined);
+  const rows = all.filter((r) => byOf(r) === undefined);
+  const leftOut = all.filter((r) => byOf(r) !== undefined).map((r) => ({ file: r.file, width: r.width, height: r.height, bytes: r.bytes, by: byOf(r) }));
   // The forecast of each land whole (src/app/doorways/picture-forecast.mjs) rides with the measure and judges
   // nothing: it is no part of a sum, of the peak or of a fault. Only the shipped folder itself has one.
   // The played row rides with the measure too and moves no sum: playedJudged judges it of its own.
-  return { ...sum(rows, plan, codes, page), forecasts, played };
+  return { ...sum(rows, plan, codes, page), leftOut, forecasts, played };
 }
 
 /** The sums and the faults of a list of rows (kept apart from the files, so a test can hand it rows). */
@@ -437,6 +490,7 @@ export function ledgerText(m) {
     `# danger line\t${m.plan.dangerMb} MB`,
     ['group', 'file', 'width_px', 'height_px', 'bytes_loaded', 'bytes_kept'].join('\t'),
     ...m.rows.map((r) => [r.group, r.file, r.width ?? 'UNKNOWN', r.height ?? 'UNKNOWN', r.bytes ?? 'UNKNOWN', r.kept ?? 0].join('\t')),
+    ...(m.leftOut?.length ? [...m.leftOut.map((r) => `# ${LEFT_OUT}\t${r.file}\t${r.width ?? 'UNKNOWN'}\t${r.height ?? 'UNKNOWN'}\t${r.bytes ?? 'UNKNOWN'}\t${r.by}`), `# ${LEFT_OUT}\t${m.leftOut.length} files\t${mb(m.leftOut.reduce((n, r) => n + (r.bytes ?? 0), 0))} MB\t${LEFT_OUT_WHY}`] : []),
     ...m.groups.map((g) => `# sum\t${g.group}\t${g.files} files\t${mb(g.bytes)} MB`),
     `# kept\tthe files of the ${MENUS}, as fetched\t${keptRows(m, MENUS).length} files\t${mb(keptSum(m, MENUS))} MB`,
     ...[OVER, ASKED].filter((word) => keptRows(m, word).length > 0).map((word) => `# kept\tthe files marked ${word}, as fetched\t${keptRows(m, word).length} files\t${mb(keptSum(m, word))} MB`),
@@ -455,10 +509,19 @@ export function ledgerText(m) {
  * buffer the page asks of WebGL 2 and every one it gives back, and keeps the peak. Read it at
  * `window.__pictureMemory`: `liveBytes`, `peakBytes`, `largestSide`, `made`, `released`, and `held`, the sizes
  * ("width x height") of the textures held now, each to its count.
+ * EACH PICTURE'S OWN CLOCK (the lead's ruling of Dec 5, 2026, 2:16 AM MT: "each picture of over judged by its
+ * own clock"): `gone` holds, of each size, the textures given back: a list of [the ms from the page's last
+ * binding of the texture to its giving back, or null where the page never bound it; the texture's bytes]. A
+ * reader that wants those of a stretch empties it first (`window.__pictureMemory.gone = {}`). The clock is
+ * the reader's, handed in before this script as a function `window.__pictureClock` that gives ms (CLOCK_DOOR;
+ * this folder reads no clock of the machine); with none handed in every age is null. The canvas
+ * library marks a picture drawn when it binds it for a drawing and asks the card to bind it only where it is
+ * not bound there already, so the last binding the card saw is never later than the library's own mark by
+ * more than the frame it stands in: a texture young by this clock is young by the library's.
  */
 export const TALLY_SCRIPT = `(() => {
   const P = typeof WebGL2RenderingContext === 'undefined' ? null : WebGL2RenderingContext.prototype;
-  const tally = { liveBytes: 0, peakBytes: 0, largestSide: 0, made: 0, released: 0, textures: 0, buffers: 0, held: {} };
+  const tally = { liveBytes: 0, peakBytes: 0, largestSide: 0, made: 0, released: 0, textures: 0, buffers: 0, held: {}, gone: {} };
   window.__pictureMemory = tally;
   if (!P) return;
   const sizes = new Map();
@@ -487,6 +550,21 @@ export const TALLY_SCRIPT = `(() => {
     if (was !== undefined) { tally.held[was] -= 1; if (tally.held[was] <= 0) delete tally.held[was]; shapes.delete(holder); }
     if (w > 0 && h > 0) { const key = w + 'x' + h; shapes.set(holder, key); tally.held[key] = (tally.held[key] ?? 0) + 1; }
   };
+  // Each texture's own clock: when the page last bound it, and how old that binding was when it was given back.
+  const bound = new WeakMap();
+  // No clock of the machine is read here (tests/no-clock.test.ts: none in src/): the reader hands one in, a
+  // function at window.__pictureClock that gives ms; where none is handed in, no age is told (null).
+  const clock = () => (typeof window.__pictureClock === 'function' ? window.__pictureClock() : null);
+  const back = (holder) => {
+    const key = shapes.get(holder);
+    if (key === undefined) return;
+    let bytes = 0;
+    for (const b of (sizes.get(holder) ?? new Map()).values()) bytes += b;
+    const at = bound.get(holder);
+    if (!Array.isArray(tally.gone[key])) tally.gone[key] = [];
+    const now = clock();
+    tally.gone[key].push([at === undefined || at === null || now === null ? null : Math.round(now - at), bytes]);
+  };
   const drop = (holder) => {
     shape(holder, 0, 0);
     const m = sizes.get(holder);
@@ -503,9 +581,9 @@ export const TALLY_SCRIPT = `(() => {
   const side = (w, h) => { if (w > tally.largestSide) tally.largestSide = w; if (h > tally.largestSide) tally.largestSide = h; };
   const face = (gl, target) => (target === gl.TEXTURE_2D || target === gl.TEXTURE_3D || target === gl.TEXTURE_2D_ARRAY ? target : gl.TEXTURE_CUBE_MAP);
   wrap('activeTexture', (gl, [unit]) => { of(gl).unit = unit; });
-  wrap('bindTexture', (gl, [target, tex]) => { of(gl).bound.set(of(gl).unit + ':' + target, tex); });
+  wrap('bindTexture', (gl, [target, tex]) => { of(gl).bound.set(of(gl).unit + ':' + target, tex); if (tex) bound.set(tex, clock()); });
   wrap('createTexture', () => { tally.made += 1; tally.textures += 1; });
-  wrap('deleteTexture', (gl, [tex]) => { if (tex && sizes.has(tex)) drop(tex); if (tex) tally.textures -= 1; });
+  wrap('deleteTexture', (gl, [tex]) => { if (tex && sizes.has(tex)) { if (tally.gone === null || typeof tally.gone !== 'object') tally.gone = {}; back(tex); drop(tex); } if (tex) tally.textures -= 1; });
   wrap('texImage2D', (gl, a) => {
     const [target, level, internal] = a;
     const tex = of(gl).bound.get(of(gl).unit + ':' + face(gl, target));
@@ -565,7 +643,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const kept = (m.keptBytes > 0 ? `, the kept bytes of the ${keptRows(m, OVER).length + keptRows(m, ASKED).length > 0 ? 'let-go' : `${MENUS}'`} files ${mb(m.keptBytes)} MB` : '') + [OVER, ASKED].filter((word) => of(word).bytes > 0).map((word) => `, the pictures marked ${word} ${mb(of(word).bytes)} MB`).join('');
   const own = m.pageBytes > 0 ? `, the page's own textures ${mb(m.pageBytes)} MB` : '';
   const beside = m.peakWith === null ? `the base alone${kept}${own}` : `the base ${mb(of(BASE).bytes)} MB${kept}${own} and ${m.peakWith === MENUS ? 'the menus' : m.peakWith} ${mb(of(m.peakWith).bytes)} MB`;
-  console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB (${beside}; the menus ${of(MENUS).files} pictures, ${mb(of(MENUS).bytes)} MB); sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
+  console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/${m.leftOut.length ? ` and ${m.leftOut.length} left out (the browser's own, ${mb(m.leftOut.reduce((n, r) => n + (r.bytes ?? 0), 0))} MB)` : ''}; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB (${beside}; the menus ${of(MENUS).files} pictures, ${mb(of(MENUS).bytes)} MB); sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
   { const j = playedJudged(m); if (j.bytes !== null) console.log(`picture-ledger: played: ${j.window} held ${mb(j.of[PLAYED_STATE])} MB beside its land at ${j.of.at}; with the heaviest land (${j.land?.group ?? 'none'}, ${mb(j.land?.bytes ?? 0)} MB) ${mb(j.bytes)} MB of the tripwire of ${TRIPWIRE.mb} MB`); }
   console.log(`picture-ledger: ${faults.length === 0 ? 'PASS' : 'FAIL'}`);
   process.exit(faults.length === 0 ? 0 : 1);

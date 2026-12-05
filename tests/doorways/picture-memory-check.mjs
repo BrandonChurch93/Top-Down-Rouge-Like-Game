@@ -86,10 +86,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, CHANNELS, LEDGER, MENUS, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, TALLY_SCRIPT, TRIPWIRE, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, CHANNELS, CLOCK_DOOR, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
 import { DOORS, HEAVY, besideTheLand, heavyRide } from './heavy-ride.mjs';
 import { heldOfFiles } from './land-held.mjs';
 import { liveScreens } from './live-screens.mjs';
+import { SEEN_SHARE, clockScript, givenBack, overLetGo, shortShowing, youngUnder } from './over-let-go.mjs';
 import { madeByThePage, overTheRow } from './page-made.mjs';
 
 ensureBuilt();
@@ -103,9 +104,26 @@ const windows = Object.entries(cfg.windows).filter(([, w]) => typeof w === 'obje
 // A second of the run for each stop; the rate is the plan's, read by its name.
 const STEPS = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[cfg.simulation?.simStepSetting ?? 'sim_step_hz'].value;
 const measures = [];
+// A left-out picture's line holds more cells than the line of their sum (the word, the file, two sides, the bytes, where it is named).
+const LEFT_OUT_CELLS = 4;
+// The kind of a request the browser makes for itself (its own word for it).
+const BROWSERS_KIND = 'other';
+// The hold each picture's pack names (the ledger's own reading of the packs).
+const holds = holdsOf(at(SHIPS));
 // What the page makes itself, a window a row: the bytes while the menus stand and in the ride after them.
 const made = [];
 const WRITE = process.argv.includes('--write');
+// A MACHINE MADE SLOW (a check of the check; the lead's ruling of Dec 5, 2026, 2:16 AM MT: "red first by a
+// showing made slow"; "the same slow flag is run once on the HEAVY RIDE's own note"): `--slow <ms>` rests so
+// long after every moment of the showing of the screens over a ride and after every count of the heavy ride,
+// so the lines of a slow machine are read on a fast one. No row is written from a ride made slow.
+const SLOW_AT = process.argv.indexOf('--slow');
+const SLOW_MS = SLOW_AT < 0 ? 0 : Number(process.argv[SLOW_AT + 1]);
+if (!(SLOW_MS >= 0)) throw new Error(`--slow asks for a number of ms after it: ${process.argv[SLOW_AT + 1]}`);
+if (WRITE && SLOW_MS > 0) throw new Error('--slow and --write do not go together: a row is never written from a ride made slow.');
+// The windows where under 1 of SEEN_SHARE of the pictures marked over could be told the kit's, and those where
+// the heavy ride's count could read low: said again in the last lines (the same ruling, condition 1).
+const lastNotes = [];
 // The check's own patience (no number of the game). The kit releases and loads in its own time (src/ui/paint.ts,
 // `Kit.hold`: a promise, and the page gives no word of its end), so each wait of this check is a condition,
 // the very count its line asks, asked again after a rest until it holds. No count of rests ends a wait. A
@@ -132,7 +150,10 @@ const heavy = [];
 try {
   // The files: every picture of the build stands in the ledger.
   const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, width, height, bytes]) => ({ group, file, size: `${width}x${height}`, bytes: Number(bytes) }));
-  const ledger = rows.map((r) => r.file);
+  // The browser's own pictures are left out of every count and keep a line each (`# left out`): a shipped
+  // picture has a row or such a line.
+  const leftOut = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l.startsWith(`# ${LEFT_OUT}\t`)).map((l) => l.split('\t')).filter((cells) => cells.length > LEFT_OUT_CELLS).map((cells) => cells[1]);
+  const ledger = [...rows.map((r) => r.file), ...leftOut];
   // The menus' hold (a pack's field `hold`, read by the ledger): its pictures, and those of them a count of
   // textures can tell from every other picture, by a size no picture of the base or of a land has.
   const menus = rows.filter((r) => r.group === MENUS);
@@ -154,11 +175,20 @@ try {
   // The ledger's own peak, as it reckons it; on the graphics card it holds less the kept bytes (files, no textures).
   const written = measure();
   const cardPeak = written.peakBytes - written.keptBytes;
-  say(lacking.length === 0, `the build ships ${shipped.length} picture files, each with its row in ${LEDGER}${lacking.length ? ': lacking ' + lacking.slice(0, 5).join(', ') : ''}`);
+  say(lacking.length === 0, `the build ships ${shipped.length} picture files, each with its row in ${LEDGER}${leftOut.length ? ` (${rows.length} counted, ${leftOut.length} left out as the browser's own, each with its line)` : ''}${lacking.length ? ': lacking ' + lacking.slice(0, 5).join(', ') : ''}`);
 
   for (const [name, win] of windows) {
     const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    await context.addInitScript(clockScript(CLOCK_DOOR));
     await context.addInitScript(TALLY_SCRIPT);
+    // Every file the window's pages ask of the site, by its path, each to its count; and, apart, what the
+    // browser asks for itself: a request of the kind BROWSERS_KIND, which no script and no tag of the page
+    // began and whose bytes no script reads (the tab's icon, fetched once as a page loads: MEASURED Dec 5,
+    // 2026, 2:55 AM MT, the browser's own word of who began it, `other`, with no script named; the kit's
+    // pictures are of the kind `fetch`, begun by the game's script).
+    const askedOf = new Map();
+    const browserAsked = new Map();
+    context.on('request', (request) => { const path = decodeURIComponent(new URL(request.url()).pathname).replace(/^\//, ''); const into = request.resourceType() === BROWSERS_KIND ? browserAsked : askedOf; into.set(path, (into.get(path) ?? 0) + 1); });
     const page = await context.newPage();
     const faults = [];
     page.on('pageerror', (e) => faults.push(String(e.message)));
@@ -168,7 +198,7 @@ try {
       const g = window.game;
       g.openScreen('title', 'first_ride');
       await g.draw();
-      const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held } });
+      const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held }, gone: undefined });
       const title = snap();
       g.pressControl('menu.title.ride');
       if (g.state() === null) return { fault: 'Ride started no run.' };
@@ -218,10 +248,10 @@ try {
       const faults2 = [];
       second.on('pageerror', (e) => faults2.push(String(e.message)));
       await second.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
-      const w = await second.evaluate(async ({ steps, all, own, overScreens, patienceMs, restMs, settleMs }) => {
+      const w = await second.evaluate(async ({ steps, all, own, overScreens, overSizes, slowMs, shortMs, patienceMs, restMs, settleMs }) => {
         try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
         const g = window.game;
-        const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held } });
+        const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held }, gone: undefined });
         const show = async (every) => {
           const seen = new Set();
           let shown = 0;
@@ -254,8 +284,37 @@ try {
             g.openScreen(name.slice(0, cut), name.slice(cut + 1));
             await g.draw();
             overShown += 1;
+            if (slowMs > 0) await new Promise((done) => setTimeout(done, slowMs));
           }
           const overStand = snap();
+          // THE SHORT SHOWING (the lead's ruling of Dec 5, 2026, 2:16 AM MT: "the second short showing before
+          // the ride closing itself at a quarter of the idle time"): the same moments again, each screen's first
+          // moment first, as the menus' showing has them, then the others, until its own clock has passed
+          // `shortMs` (one moment is always shown). What it draws was bound within that time before the ride,
+          // on any machine: the pictures of those moments are told the kit's however slowly the whole was drawn.
+          const shortFrom = performance.now();
+          let shortShown = 0;
+          {
+            const firsts = [], others = [], seen = new Set();
+            for (const name of g.moments()) {
+              const id = name.slice(0, name.indexOf('/'));
+              if (!overScreens.includes(id)) continue;
+              (seen.has(id) ? others : firsts).push(name);
+              seen.add(id);
+            }
+            for (const name of [...firsts, ...others]) {
+              if (shortShown > 0 && performance.now() - shortFrom >= shortMs) break;
+              const cut = name.indexOf('/');
+              g.openScreen(name.slice(0, cut), name.slice(cut + 1));
+              await g.draw();
+              shortShown += 1;
+              if (slowMs > 0) await new Promise((done) => setTimeout(done, slowMs));
+            }
+          }
+          const shortTookMs = Math.round(performance.now() - shortFrom);
+          const shortStand = snap();
+          // Each picture's own clock: what is given back from here to the wait's end, by its age (`gone`).
+          window.__pictureMemory.gone = {};
           g.openScreen('title', 'first_ride');
           await g.draw();
           g.pressControl('menu.title.ride');
@@ -288,6 +347,7 @@ try {
           let run = atOnce;
           const releasedWait = await until(async () => { await g.draw(); run = snap(); return count(run.held); });
           const overGoneMs = Math.round(performance.now() - overFrom);
+          const overGone = Object.fromEntries(Object.entries(window.__pictureMemory.gone ?? {}).filter(([size]) => overSizes.includes(size)).map(([size, list]) => [size, list.map((one) => [...one])]));
           // The two numbers of a window: the ride stands and is drawn for the library's idle time and one of its
           // intervals more; the least that is held at any count of that time, and when the held bytes first fell
           // under the ride's first count, timed from that count (the wait above may have seen it already).
@@ -308,9 +368,9 @@ try {
           // showing's pictures stand.
           let shownAgain = 0, again = snap(), againFrom = performance.now();
           const againWait = await until(async () => { againFrom = performance.now(); shownAgain = await show(false); again = snap(); return Math.max(0, count(first.held) - count(again.held)); });
-          return { shown, first, stand, overShown, overStand, overGoneMs, atOnce, run, releasedWait, settled, settledMs, fellMs, shownAgain, again, againWait, againFrom };
+          return { shown, first, stand, overShown, overStand, overGoneMs, shortShown, shortTookMs, shortStand, overGone, atOnce, run, releasedWait, settled, settledMs, fellMs, shownAgain, again, againWait, againFrom };
         } catch (e) { return { fault: String(e.message ?? e) }; }
-      }, { steps: STEPS, all: name === windows[0][0], own: [...menusOwn, ...overOwn], overScreens: OVER_SCREENS, patienceMs: patienceLeft, restMs: REST_MS, settleMs: IDLE.idleMs + IDLE.everyMs });
+      }, { steps: STEPS, all: name === windows[0][0], own: [...menusOwn, ...overOwn], overScreens: OVER_SCREENS, overSizes: overOwn, slowMs: SLOW_MS, shortMs: shortShowing(IDLE.idleMs), patienceMs: patienceLeft, restMs: REST_MS, settleMs: IDLE.idleMs + IDLE.everyMs });
       if (w.fault || faults2.length) say(false, `${name}: the menus shown: ${w.fault ?? faults2.join(' | ').slice(0, 300)}`);
       else {
         measures[measures.length - 1].menus = w;
@@ -321,7 +381,11 @@ try {
         say(ofMenus(w.first.held) > 0 && ofMenus(w.again.held) >= ofMenus(w.first.held), `${name}: the menus' pictures are loaded again when the menus stand again (${w.shownAgain} moments shown after the run, ${w.againWait.asked} time${w.againWait.asked === 1 ? '' : 's'} in ${w.againWait.ms} ms${given(w.againWait)}; ${ofMenus(w.again.held)} textures of the menus' own sizes held, ${ofMenus(w.first.held)} by the same showing before the run)`);
         if (overOwn.length > 0) {
           say(ofOver(w.overStand.held) > 0, `${name}: the pictures marked ${OVER} are held while the screens over a ride stand (${w.overShown} moments shown; ${ofOver(w.overStand.held)} textures of their own sizes held)`);
-          say(ofOver(w.run.held) === 0 && w.overGoneMs < IDLE.idleMs, `${name}: the pictures marked ${OVER} are let go by the kit when the ride begins (${ofOver(w.run.held)} textures of their own sizes held when the wait ended, ${ofOver(w.atOnce.held)} at the ride's first count; ${w.overGoneMs} ms after the showing of the screens over a ride began, and the canvas library frees none of them before ${IDLE.idleMs} ms${given(w.releasedWait)}${ofOver(w.run.held) === 0 && w.overGoneMs >= IDLE.idleMs ? '; the showing and the wait took longer than the library\'s idle time, so this run cannot tell the kit\'s letting go from the library\'s: run it again alone before it is called a fault' : ''})`);
+          // EACH PICTURE BY ITS OWN CLOCK (tests/doorways/over-let-go.mjs): red if any is held, red if none can be told.
+          const told = overLetGo({ own: overOwn, stood: w.shortStand.held, first: w.atOnce.held, end: w.run.held, gone: w.overGone, idleMs: IDLE.idleMs });
+          measures[measures.length - 1].over = { ...told, showingMs: w.overGoneMs, shortShown: w.shortShown, shortTookMs: w.shortTookMs };
+          say(told.ok, `${name}: the pictures marked ${OVER} are let go by the kit when the ride begins (${told.end} textures of their own sizes held when the wait ended, ${told.first} at the ride's first count, ${told.stood} when the screens stood before it; ${told.told} of the ${told.stood} were given back younger than ${told.youngMs} ms since the page last bound them, and the canvas library frees none before ${IDLE.idleMs} ms from its last draw: those are the kit's${told.untold > 0 ? `; ${told.untold} were given back older, and this run cannot tell the kit's letting go of them from the library's` : ''}${told.told === 0 && told.end === 0 ? '; none could be told: run it again alone before it is called a fault' : ''}; the showing and the wait took ${w.overGoneMs} ms, the short showing before the ride ${w.shortShown} of the ${w.overShown} moments in ${w.shortTookMs} ms${SLOW_MS > 0 ? `, each moment made slow by ${SLOW_MS} ms` : ''}${given(w.releasedWait)})`);
+          if (told.ok && !told.seen) lastNotes.push(`${name}: ${told.told} of the ${told.stood} pictures marked ${OVER} could be told the kit's, under 1 of ${SEEN_SHARE}: this machine drew the showing slowly (${w.overGoneMs} ms of the library's ${IDLE.idleMs}); a run alone or a faster machine tells more`);
           say(ofOver(w.first.held) > 0 && ofOver(w.again.held) >= ofOver(w.first.held), `${name}: the pictures marked ${OVER} are loaded again when the screens stand again (${ofOver(w.again.held)} textures of their own sizes held, ${ofOver(w.first.held)} by the same showing before the run${given(w.againWait)})`);
         }
         // The ledger tells the truth on the played page: neither page of this window ever held more.
@@ -336,7 +400,7 @@ try {
         if (!w.releasedWait.met || !w.againWait.met) patienceLeft = 0;
         // THE PLAYED ROW: the heavy ride, on this page, right after the screens were shown again.
         const heavyFrom = Date.now();
-        const h = await second.evaluate(heavyRide, { steps: STEPS, live: LIVE, level: m.level, far: FAR_HANDS, stop: STOP_SECONDS, from: w.againFrom, ...DOORS });
+        const h = await second.evaluate(heavyRide, { steps: STEPS, live: LIVE, level: m.level, far: FAR_HANDS, stop: STOP_SECONDS, from: w.againFrom, rest: SLOW_MS, oldMs: youngUnder(IDLE.idleMs), ...DOORS });
         const tookMs = Date.now() - heavyFrom;
         let b = null;
         if (h.counts.length > 0) { try { b = besideTheLand(h.counts, land, rows, LIVE); } catch (e) { h.fault ??= String(e.message ?? e); } }
@@ -350,13 +414,47 @@ try {
           say(most < plan.dangerBytes && most <= cardPeak && (!trips || most < TRIPWIRE.bytes), `${name}: beside its land a ride holds ${mb(b.highest.beside)} MB at the highest count of its heavy moments, on ${b.highest.at} (${mb(b.highest.held)} MB held in all, ${mb(b.highest.land)} MB of them the land's own sheets; by moment, in MB: ${kinds}); the most held in all, ${mb(most)} MB, stands under the danger line of ${plan.dangerMb} MB${trips ? `, under the tripwire of ${TRIPWIRE.mb} MB, which judges this window,` : ''} and within the ledger's peak of ${mb(cardPeak)} MB on the card; NOT COUNTED: the canvas's own buffers, the browser's, ${m.canvas.width} by ${m.canvas.height} px, ${mb(buffer)} MB a buffer`);
           // The highest, not a lucky low: the ride ended before the library could free a picture of the showing before it.
           const within = h.ms < IDLE.idleMs;
-          const took = `${name}: the heavy ride ended ${h.ms} ms after the showing before it began; the canvas library frees no picture before ${IDLE.idleMs} ms from its last draw`;
-          if (within || WRITE) say(within, within ? `${took}: none of that showing was freed under the ride, and the count is the highest` : `${took}: pictures of that showing may have been freed under the ride, the count is no highest and is not written (run the check again, alone)`);
-          else console.log(`picture-memory: NOTE  ${took}: pictures of that showing may have been freed under the ride, and this count may be lower than the highest; only more than the row says is a fault`);
-          if (stood) heavy.push({ window: name, [PLAYED_STATE]: b.highest.beside, at: b.highest.at, canvas: { width: m.canvas.width, height: m.canvas.height }, within });
-          measures[measures.length - 1].heavy = { stepped: h.stepped, ms: h.ms, tookMs, tabs: h.tabs ?? null, end: h.end ?? null, fault: h.fault ?? null, counts: h.counts.length, most, ...b };
+          // HOW LOW THE COUNT CAN READ (the lead's ruling of Dec 5, 2026, 2:16 AM MT: "say whether the played row
+          // can be lower by it and by how much at the most; a tripwire that reads low on a slow machine is the
+          // dangerous side"): each count carries the textures given back under the ride, since its first count,
+          // that were not young (tests/doorways/over-let-go.mjs): the library's freeing is among them and
+          // nothing of it is outside them. A machine that frees none of them holds at most so much more at that
+          // count; the highest of those sums is the most the row could be.
+          const olds = h.counts.map((c) => c.old ?? { textures: 0, bytes: 0 });
+          const atMost = Math.max(...h.counts.map((c, i) => c.liveBytes - heldOfFiles(c, land, rows).bytes + olds[i].bytes));
+          const mostAtMost = Math.max(...h.counts.map((c, i) => c.liveBytes + olds[i].bytes));
+          const lowBy = atMost - b.highest.beside;
+          const last = olds[olds.length - 1];
+          const low = `; under the ride ${last.textures} textures, ${last.bytes} bytes, were given back older than ${youngUnder(IDLE.idleMs)} ms since the page last bound them (the library's freeing is among them): the highest count beside the land could read low by ${lowBy} bytes at the most (${mb(atMost)} MB at the most; held in all ${mb(mostAtMost)} MB at the most)${SLOW_MS > 0 ? `; each count made slow by ${SLOW_MS} ms` : ''}`;
+          if (lowBy >= PAGE_GRAIN_BYTES) lastNotes.push(`${name}: the heavy ride's highest count beside the land could read low by ${mb(lowBy)} MB at the most (${lowBy} bytes; the ride ended ${h.ms} ms after the showing before it began)${trips && mostAtMost >= TRIPWIRE.bytes && most < TRIPWIRE.bytes ? `: THE TRIPWIRE of ${mb(TRIPWIRE.bytes)} MB could read low here: ${mb(most)} MB held in all, ${mb(mostAtMost)} MB at the most` : ''}`);
+          const took = `${name}: the heavy ride ended ${h.ms} ms after the showing before it began; the canvas library frees no picture before ${IDLE.idleMs} ms from its last draw${low}`;
+          // THE COUNT IS THE HIGHEST where the ride ended within the library's idle time, and also, on any
+          // machine, where no count with what was given back old under the ride put back stands over it (PICK, the lead's ruling of
+          // Dec 5, 2026, 2:16 AM MT, condition 2: the bytes are counted, not feared by the clock).
+          const highest = within || lowBy === 0;
+          if (highest || WRITE) say(highest, highest ? `${took}: ${within ? 'none of that showing was freed under the ride' : 'the ride outlasted the idle time, and nothing given back old under it could have raised a count over the highest'}, and the count is the highest` : `${took}: pictures of that showing may have been freed under the ride, the count is no highest and is not written (run the check again, alone)`);
+          else console.log(`picture-memory: NOTE  ${took}: pictures of that showing may have been freed under the ride, and this count may be lower than the highest by so much; only more than the row says is a fault`);
+          // THE TRIPWIRE CANNOT READ LOW (the same ruling: "a tripwire that reads low on a slow machine is the
+          // dangerous side"): its window is judged again on the most the ride could have held in all, the count
+          // with every byte given back old under the ride put back.
+          if (trips) say(mostAtMost < TRIPWIRE.bytes, `${name}: the most the heavy ride could have held in all on a machine that frees nothing under it, ${mb(mostAtMost)} MB (${mostAtMost} bytes: the highest count of ${most} bytes with what was given back old under the ride put back), stands under the tripwire of ${TRIPWIRE.mb} MB`);
+          if (stood) heavy.push({ window: name, [PLAYED_STATE]: b.highest.beside, at: b.highest.at, canvas: { width: m.canvas.width, height: m.canvas.height }, within: highest });
+          measures[measures.length - 1].heavy = { stepped: h.stepped, ms: h.ms, tookMs, tabs: h.tabs ?? null, end: h.end ?? null, fault: h.fault ?? null, counts: h.counts.length, most, old: last, atMost, mostAtMost, lowBy, ...b };
         } else measures[measures.length - 1].heavy = { stepped: h.stepped ?? null, ms: h.ms ?? null, tookMs, fault: h.fault ?? null, counts: h.counts.length };
       }
+    }
+    // THE BROWSER'S OWN PICTURES (the lead's ruling of Dec 5, 2026, 1:53 AM MT: the icons the page's head and
+    // its manifest name leave the base's count if "none of the six is sent to the card in the menus or in a
+    // ride, in the four windows"): a picture reaches the card only from bytes a page asked for, so one that
+    // no page of this window asked for, through every screen shown, the ride and the heavy ride, is on no card.
+    {
+      const own = browsersOwn().map((o) => ({ ...o, hold: holds.get(o.file) ?? null, asked: askedOf.get(o.file) ?? 0, browser: browserAsked.get(o.file) ?? 0 }));
+      const held = own.filter((o) => o.hold !== null);
+      const free = own.filter((o) => o.hold === null);
+      const sent = free.filter((o) => o.asked > 0);
+      const pictures = [...askedOf.keys()].filter((path) => rows.some((r) => r.file === path)).length;
+      say(sent.length === 0, `${name}: the browser's own pictures that no pack holds are never asked for by the page (${free.length} files named by the page's head or its manifest and by no pack's ${HOLD_FIELD}: ${free.map((o) => `${o.file} ${o.asked}`).join(', ') || 'none'}, each with the times a page of this window asked for it through the menus, the screens over a ride, the rides and the heavy ride; the browser asked for itself, as a page loaded: ${free.filter((o) => o.browser > 0).map((o) => `${o.file} ${o.browser}`).join(', ') || 'none'}; ${held.length} named there and held by a pack: ${held.map((o) => `${o.file} (${o.hold}) ${o.asked}`).join(', ') || 'none'}; the pages asked for ${pictures} of the ledger's ${rows.length} picture files in all)${sent.length ? `: SENT: ${sent.map((o) => o.file).join(', ')}` : ''}`);
+      measures[measures.length - 1].browsersOwn = own;
     }
     await context.close();
   }
@@ -397,5 +495,7 @@ try {
   await browser.close();
   await site.close();
 }
+// A slow machine is seen and not hidden: what it could not tell, and what it could read low.
+for (const note of lastNotes) console.log(`picture-memory: NOTE  ${note}`);
 console.log(`picture-memory: ${bad === 0 ? 'PASS' : 'FAIL'}`);
 process.exit(bad === 0 ? 0 : 1);
