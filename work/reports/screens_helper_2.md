@@ -48,6 +48,23 @@ for a touch), or by a drag, a wheel or the bar. LR501: "A land is always picked:
 picked, but out of sight on the upright phone from the fourth land on (the file's window holds two plaques whole
 and the third in part). Owner: G (`src/app/game.ts`).
 
+O1342, SECOND HALF (the sideways phone's lone red bar): AS COMPOSED, held by a test, no code moved: `ddff0efa`,
+`tests/ui/binders/hud-sideways-hand.test.ts`, 3 of 3 green (MEASURED): every file of the sideways hands and of
+Pause keeps of the HUD's own top pieces the health bar and its words alone (a red control: a hand of another
+window holds more); bound over a live ride the words say the rider's health of the most and stand on the bar.
+
+THE LOOK THAT WAS NOT DONE at the 8:44 AM hand-in (scratch, nothing committed): 144 pairs of stills by the
+capture's door, builds of main 5c604899 (before) and 4fe4fdb0 (after), four windows: land_view/level_locked, four
+main_menu tooltip moments and boss_warning/warning_giant at 100, 125 and 150 %; chest_peak_five, evolution_m1,
+evolution_m3, land_rule_la2, land_rule_la5, level_open, locked_row_tooltip, revive_prompt and world_map/fully_open
+at 125 and 150 %. MEASURED by a script: 98 pairs differ, 46 are the same to the pixel (boss_warning in all; the
+tooltips on the two phones; chest_peak_five on the iPad and the upright phone; evolution_m1 on the sideways phone).
+SEEN by me on 8 sheets cut to the box that differs (evolution_m1 and m3, chest_peak_five, world_map and land_rule_la5
+at 150 %, level_locked, a tooltip): the cards turned, the chest's five in their arc, the road and the path's dashes
+drawn by their points, the beams of the fifth land fanned, the tooltip's tail turned to its row. No fault seen of
+the change. NOT LOOKED AT: revive_prompt's sheet, the 125 % sheets, land_rule_la2. No picture of the plan stands at
+125 or 150 % in research/round7/compose/gallery/world_map (MEASURED by its tree), so those are judged by eye alone.
+
 O1456 (on the branch, in the same T48 sha if the painter's files have come): `f476e9b5` RED,
 `463f7ee3` GREEN: `SUPPLY_KINDS`, `supplyOf`, `SUPPLY_IDS` in `src/ui/item-art.ts`; `src/ui/binders/level_up.ts`
 names the two by `supplyOf`; the files `public/assets/items/pickup_heal.webp` and `pickup_gold.webp` are the
