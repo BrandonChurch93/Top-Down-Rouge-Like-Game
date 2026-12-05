@@ -669,6 +669,61 @@ describe('Bo4 Great Barrel (the stronger form; l.406 to l.415)', () => {
     expect(f.body.pos).toEqual(stood);
   });
 
+  it('its Landing ring carries the printed word fuse from the tick of the tell (l.409 "three fuse marks on its rim burn down one after another"; contract types.ts, DANGER_MARK_KINDS): the ring\'s own circle, the tick its tell began, and it keeps the word live and spent', () => {
+    const f = fixture(true);
+    before(f, 3);
+    const spot = at(middle(f), 7 / 3, 1);
+    stage(f, spot, at(spot, 1 / 2, kitCardNumber('Bo4', 'Tell', 'radius_L') + 1));
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'barrel' });
+    const told = f.state.clock.tick;
+    const rings = ringsOf(f, 'barrel');
+    expect(rings).toHaveLength(1);
+    const barrel = rings[0]!;
+    // The word, the ring's own circle (a copy: not the shape that hurts itself), and the tick it shows from.
+    expect(barrel.hazard.mark).toEqual({ kind: 'fuse', shape: { ...barrel.shape }, from: told });
+    expect(barrel.hazard.mark!.shape).not.toBe(barrel.hazard.shape);
+    // The tick its tell began (H6): the share of the tell that is spent is counted from it.
+    expect(barrel.hazard.tellAt).toBe(told);
+    // It is the one hazard of the fight that carries the word.
+    expect(f.state.hazards.filter((h) => h.mark?.kind === 'fuse').map((h) => h.id)).toEqual([barrel.hazard.id]);
+    const mark = JSON.stringify(barrel.hazard.mark);
+    until(f, () => barrel.hazard.phase === 'live', 'the barrel bursts');
+    expect(JSON.stringify(barrel.hazard.mark)).toBe(mark);
+    until(f, () => barrel.hazard.phase === 'spent', 'the burst is over');
+    expect(JSON.stringify(barrel.hazard.mark)).toBe(mark);
+  });
+
+  it('no ring of a Keg Lob, a Fuse Roll or a Powder Ring carries the word fuse: a whole loop of the stronger form before its Great Barrel', () => {
+    const f = fixture(true);
+    const seen = new Set<string>();
+    until(f, () => {
+      for (const h of f.state.hazards) {
+        if (h.owner !== 'boss') continue;
+        seen.add(h.attack);
+        if (h.attack !== kitCard('Bo4').name) expect(h.mark?.kind, h.attack).not.toBe('fuse');
+      }
+      park(f);
+      return own(f).attack === 'barrel';
+    }, 'the Great Barrel begins');
+    expect([...seen].sort()).toEqual([kitCard('Bo1').name, kitCard('Bo2').name, kitCard('Bo3').name, kitCard('Bo4').name].sort());
+  });
+
+  it('where a land\'s signature lays other rings for the Great Barrel, each of them carries the word', () => {
+    const twice: BombardierSeams = {
+      rings: (_state, _ctx, _fight, _body, attack, _nth, kitRings) => (attack === 'barrel' ? { rings: [...kitRings, ...kitRings.map((r) => ({ ...r }))] } : null),
+    };
+    const f = fixture(true, twice);
+    before(f, 3);
+    const spot = at(middle(f), 7 / 3, 1);
+    stage(f, spot, at(spot, 1 / 2, kitCardNumber('Bo4', 'Tell', 'radius_L') + 1));
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'barrel' });
+    const rings = ringsOf(f, 'barrel');
+    expect(rings).toHaveLength(2);
+    for (const r of rings) expect(r.hazard.mark).toEqual({ kind: 'fuse', shape: { ...r.shape }, from: f.state.clock.tick });
+  });
+
   /** Play a Great Barrel set at a spot with the rider at a place, to its burst: where the body stood on every tick of its run. */
   const barrelRun = (f: F, spot: Vec, rider: Vec, laid?: () => void) => {
     before(f, 3);
