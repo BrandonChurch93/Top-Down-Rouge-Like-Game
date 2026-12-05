@@ -1,0 +1,593 @@
+{
+ "canvas": {
+  "width": 1024,
+  "height": 800,
+  "footX": 512,
+  "footY": 740
+ },
+ "reference": {
+  "file": "passed-in/look-giant-glacial-ram-crop.png",
+  "measure": "width",
+  "px": 508,
+  "pxFrom": "original/t1_move.png"
+ },
+ "anchor": "mass",
+ "keys": {
+  "move-1": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044",
+   "sheetBox": [
+    579,
+    184,
+    1070,
+    556
+   ],
+   "factor": 1.0,
+   "box": [
+    268,
+    368,
+    491,
+    372
+   ],
+   "stance": 243.6
+  },
+  "move-2": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044",
+   "sheetBox": [
+    1112,
+    180,
+    1602,
+    544
+   ],
+   "factor": 1.0,
+   "box": [
+    268,
+    376,
+    490,
+    364
+   ],
+   "stance": 244.2
+  },
+  "move-3": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044",
+   "sheetBox": [
+    1650,
+    183,
+    2132,
+    559
+   ],
+   "factor": 1.0,
+   "box": [
+    269,
+    364,
+    482,
+    376
+   ],
+   "stance": 242.6
+  },
+  "entry-1": {
+   "sheet": "original/t1_entry.png",
+   "sheetSha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1",
+   "sheetBox": [
+    556,
+    163,
+    1042,
+    622
+   ],
+   "factor": 0.95849,
+   "box": [
+    281,
+    300,
+    466,
+    440
+   ],
+   "stance": 231.3
+  },
+  "entry-2": {
+   "sheet": "original/t1_entry.png",
+   "sheetSha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1",
+   "sheetBox": [
+    1034,
+    273,
+    1530,
+    637
+   ],
+   "factor": 0.95849,
+   "box": [
+    279,
+    391,
+    475,
+    349
+   ],
+   "stance": 233.0
+  },
+  "entry-3": {
+   "sheet": "original/t1_entry.png",
+   "sheetSha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1",
+   "sheetBox": [
+    1566,
+    237,
+    2062,
+    637
+   ],
+   "factor": 0.95849,
+   "box": [
+    275,
+    357,
+    475,
+    383
+   ],
+   "stance": 237.1
+  },
+  "rest-1": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "1bf16a254ed9eaf7974dcbac385cb5e71e9070050aaff8a3c9dbcb1d00d83e08",
+   "sheetBox": [
+    740,
+    147,
+    1384,
+    642
+   ],
+   "factor": 0.77439,
+   "box": [
+    265,
+    357,
+    499,
+    383
+   ],
+   "stance": 247.1
+  },
+  "rest-2": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "1bf16a254ed9eaf7974dcbac385cb5e71e9070050aaff8a3c9dbcb1d00d83e08",
+   "sheetBox": [
+    1454,
+    143,
+    2094,
+    631
+   ],
+   "factor": 0.77439,
+   "box": [
+    266,
+    362,
+    496,
+    378
+   ],
+   "stance": 246.1
+  },
+  "open-1": {
+   "sheet": "original/t1_opening.png",
+   "sheetSha256": "31d8cfaadd41db43627864bc0d3a105c0c849ace7199b31b64e88326dc46bcab",
+   "sheetBox": [
+    788,
+    181,
+    1425,
+    621
+   ],
+   "factor": 0.73304,
+   "box": [
+    276,
+    417,
+    467,
+    323
+   ],
+   "stance": 236.3
+  },
+  "open-2": {
+   "sheet": "original/t1_opening.png",
+   "sheetSha256": "31d8cfaadd41db43627864bc0d3a105c0c849ace7199b31b64e88326dc46bcab",
+   "sheetBox": [
+    1498,
+    178,
+    2131,
+    621
+   ],
+   "factor": 0.73304,
+   "box": [
+    279,
+    415,
+    464,
+    325
+   ],
+   "stance": 232.8
+  },
+  "flinch-1": {
+   "sheet": "original/t1_flinch.png",
+   "sheetSha256": "be44f4064139828251a1f7ae1558794f2b42c60869162397c36094b1f538b220",
+   "sheetBox": [
+    775,
+    117,
+    1276,
+    659
+   ],
+   "factor": 0.73304,
+   "box": [
+    324,
+    343,
+    367,
+    397
+   ],
+   "stance": 188.1
+  },
+  "flinch-2": {
+   "sheet": "original/t1_flinch.png",
+   "sheetSha256": "be44f4064139828251a1f7ae1558794f2b42c60869162397c36094b1f538b220",
+   "sheetBox": [
+    1381,
+    209,
+    2034,
+    695
+   ],
+   "factor": 0.73304,
+   "box": [
+    264,
+    384,
+    479,
+    356
+   ],
+   "stance": 247.8
+  },
+  "ram-tell-1": {
+   "sheet": "original/t1_ramtell.png",
+   "sheetSha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22",
+   "sheetBox": [
+    526,
+    271,
+    998,
+    618
+   ],
+   "factor": 1.04742,
+   "box": [
+    255,
+    377,
+    494,
+    363
+   ],
+   "stance": 257.5
+  },
+  "ram-tell-2": {
+   "sheet": "original/t1_ramtell.png",
+   "sheetSha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22",
+   "sheetBox": [
+    1051,
+    272,
+    1457,
+    609
+   ],
+   "factor": 1.04742,
+   "box": [
+    303,
+    387,
+    425,
+    353
+   ],
+   "stance": 209.4
+  },
+  "ram-tell-3": {
+   "sheet": "original/t1_ramtell.png",
+   "sheetSha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22",
+   "sheetBox": [
+    1513,
+    316,
+    2011,
+    601
+   ],
+   "factor": 1.04742,
+   "box": [
+    260,
+    441,
+    522,
+    299
+   ],
+   "stance": 252.5
+  },
+  "ram-strike-1": {
+   "sheet": "original/t1_ramstrike.png",
+   "sheetSha256": "6eb53fa656fdad376b20998722a3e123b5c75db59294f97b2ce9817241b5b8bd",
+   "sheetBox": [
+    655,
+    249,
+    1380,
+    652
+   ],
+   "factor": 0.80763,
+   "box": [
+    203,
+    415,
+    586,
+    325
+   ],
+   "stance": 309.2
+  },
+  "ram-strike-2": {
+   "sheet": "original/t1_ramstrike.png",
+   "sheetSha256": "6eb53fa656fdad376b20998722a3e123b5c75db59294f97b2ce9817241b5b8bd",
+   "sheetBox": [
+    1458,
+    111,
+    1940,
+    671
+   ],
+   "factor": 0.80763,
+   "box": [
+    296,
+    288,
+    389,
+    452
+   ],
+   "stance": 215.6
+  },
+  "breaker-tell-1": {
+   "sheet": "original/t1_breakertella.png",
+   "sheetSha256": "3ac5a6f323038ecb4bc5a7d11ce365c6a5f14b78e73cef2a9515164aa10d25b5",
+   "sheetBox": [
+    726,
+    169,
+    1400,
+    620
+   ],
+   "factor": 0.7697,
+   "box": [
+    237,
+    393,
+    519,
+    347
+   ],
+   "stance": 274.9
+  },
+  "breaker-tell-2": {
+   "sheet": "original/t1_breakertella.png",
+   "sheetSha256": "3ac5a6f323038ecb4bc5a7d11ce365c6a5f14b78e73cef2a9515164aa10d25b5",
+   "sheetBox": [
+    1491,
+    119,
+    2151,
+    610
+   ],
+   "factor": 0.7697,
+   "box": [
+    246,
+    362,
+    508,
+    378
+   ],
+   "stance": 265.8
+  },
+  "breaker-tell-3": {
+   "sheet": "original/t1_breakertellb.png",
+   "sheetSha256": "11b22cbd7ca4f25d21ef7a2d1501490d2bffc6590226f1fc8b9d9c4b9610dad5",
+   "sheetBox": [
+    712,
+    196,
+    1265,
+    659
+   ],
+   "factor": 0.82334,
+   "box": [
+    286,
+    359,
+    455,
+    381
+   ],
+   "stance": 226.3
+  },
+  "breaker-tell-4": {
+   "sheet": "original/t1_breakertellb.png",
+   "sheetSha256": "11b22cbd7ca4f25d21ef7a2d1501490d2bffc6590226f1fc8b9d9c4b9610dad5",
+   "sheetBox": [
+    1333,
+    235,
+    2016,
+    659
+   ],
+   "factor": 0.82334,
+   "box": [
+    214,
+    391,
+    562,
+    349
+   ],
+   "stance": 298.5
+  },
+  "breaker-strike-1": {
+   "sheet": "original/t1_breakerstrike.png",
+   "sheetSha256": "dde54a27cbb6e01e63cc157b8e4a1f1dbaf43aae8104a882576792b1f8c89f6d",
+   "sheetBox": [
+    687,
+    220,
+    1369,
+    616
+   ],
+   "factor": 0.79251,
+   "box": [
+    216,
+    426,
+    540,
+    314
+   ],
+   "stance": 295.8
+  },
+  "breaker-strike-2": {
+   "sheet": "original/t1_breakerstrike.png",
+   "sheetSha256": "dde54a27cbb6e01e63cc157b8e4a1f1dbaf43aae8104a882576792b1f8c89f6d",
+   "sheetBox": [
+    1437,
+    162,
+    2015,
+    652
+   ],
+   "factor": 0.79251,
+   "box": [
+    268,
+    352,
+    458,
+    388
+   ],
+   "stance": 243.9
+  },
+  "breaker-recovery-1": {
+   "sheet": "original/t1_breakerrecovery.png",
+   "sheetSha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f",
+   "sheetBox": [
+    576,
+    234,
+    1040,
+    571
+   ],
+   "factor": 1.04312,
+   "box": [
+    271,
+    388,
+    484,
+    352
+   ],
+   "stance": 240.8
+  },
+  "breaker-recovery-2": {
+   "sheet": "original/t1_breakerrecovery.png",
+   "sheetSha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f",
+   "sheetBox": [
+    1094,
+    242,
+    1599,
+    572
+   ],
+   "factor": 1.04312,
+   "box": [
+    241,
+    396,
+    527,
+    344
+   ],
+   "stance": 270.7
+  },
+  "breaker-recovery-3": {
+   "sheet": "original/t1_breakerrecovery.png",
+   "sheetSha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f",
+   "sheetBox": [
+    1661,
+    196,
+    2120,
+    572
+   ],
+   "factor": 1.04312,
+   "box": [
+    261,
+    348,
+    479,
+    392
+   ],
+   "stance": 251.4
+  },
+  "death-1": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8",
+   "sheetBox": [
+    573,
+    221,
+    1037,
+    596
+   ],
+   "factor": 1.016,
+   "box": [
+    262,
+    359,
+    471,
+    381
+   ],
+   "stance": 249.7
+  },
+  "death-2": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8",
+   "sheetBox": [
+    1071,
+    319,
+    1600,
+    585
+   ],
+   "factor": 1.016,
+   "box": [
+    233,
+    470,
+    537,
+    270
+   ],
+   "stance": 279.4
+  },
+  "death-3": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8",
+   "sheetBox": [
+    1632,
+    386,
+    2148,
+    574
+   ],
+   "factor": 1.016,
+   "box": [
+    242,
+    549,
+    524,
+    191
+   ],
+   "stance": 270.0
+  },
+  "ram-recovery-1": {
+   "sheet": "original/t2_ramrecovery.png",
+   "sheetSha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1",
+   "sheetBox": [
+    584,
+    150,
+    1084,
+    591
+   ],
+   "factor": 0.9603,
+   "box": [
+    260,
+    317,
+    480,
+    423
+   ],
+   "stance": 252.3
+  },
+  "ram-recovery-2": {
+   "sheet": "original/t2_ramrecovery.png",
+   "sheetSha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1",
+   "sheetBox": [
+    1124,
+    191,
+    1600,
+    592
+   ],
+   "factor": 0.9603,
+   "box": [
+    279,
+    355,
+    457,
+    385
+   ],
+   "stance": 233.2
+  },
+  "ram-recovery-3": {
+   "sheet": "original/t2_ramrecovery.png",
+   "sheetSha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1",
+   "sheetBox": [
+    1648,
+    207,
+    2168,
+    592
+   ],
+   "factor": 0.9603,
+   "box": [
+    262,
+    370,
+    499,
+    370
+   ],
+   "stance": 249.7
+  }
+ }
+}
