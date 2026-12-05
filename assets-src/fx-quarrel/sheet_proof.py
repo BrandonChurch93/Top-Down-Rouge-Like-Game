@@ -26,6 +26,7 @@ THE SCRIPT PROVES, on the drawn stills alone, before it writes a sheet:
     percentile of the contour's contrast, said pass or fail, never asserted.
 PNGs into proof/ and the numbers into proof/quarrel-measured.json. Nothing is repainted.
 """
+import re
 import json, os, re, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -65,7 +66,12 @@ def ratio(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def gauge(still, bare, contour):
+# the quarrel's length as a share of the plan's most (the sheet's pick Q1), read off the painter's own file
+QUARREL_LEN = float(re.search(r'^\s*len:\s*([0-9.]+),', open(os.path.join(ROOT, 'src', 'world', 'effects', 'dev', 'quarrel.ts')).read(), re.M).group(1))
+
+
+def gauge(still, bare, contour, near=None):
+    near = NEAR if near is None else near
     lum = linear(still)
     own = diff(still, bare)
     _, (iy, ix) = ndimage.distance_transform_edt(own, return_indices=True)
@@ -73,7 +79,7 @@ def gauge(still, bare, contour):
     h, w = lum.shape
     for y, x in contour:
         floor = lum[iy[y, x], ix[y, x]]
-        y0, y1, x0, x1 = max(0, y - NEAR), min(h, y + NEAR + 1), max(0, x - NEAR), min(w, x + NEAR + 1)
+        y0, y1, x0, x1 = max(0, y - near), min(h, y + near + 1), max(0, x - near), min(w, x + near + 1)
         part, mine = lum[y0:y1, x0:x1], own[y0:y1, x0:x1]
         out.append(float(ratio(part[mine], floor).max()) if mine.any() else 1.0)
     return np.array(out)
@@ -273,6 +279,21 @@ def main():
             ffl, fl = load(folder, facts, 'flights')
             fg, game = load(folder, facts, 'game')
             assert (fl != bare).any() and (game != bare).any() and (game != fl).any(), (window, lvl, 'equal pixel for pixel')
+            # THE PLACES OF THE FACTS ARE PROVED ON THE DRAWN STILL before one of them is used: the shadows of the flights along the row (free of the tail) lie on their ground points. A still caught in the camera's shake stands off them (SEEN Dec 5: the wide still of level 2.1 at tick 600, every shadow 5 px right and 5 px down): it is refused, another tick is asked
+            changed = np.abs(fl.astype(int) - bare.astype(int)).sum(axis=2) > 0
+            offs = []
+            for s in ffl['seen']['shots']:
+                if abs(np.sin(s['way'])) > 0.5:
+                    continue
+                gx, gy = s['groundPx']
+                hw, hh = int(s['r'] * px * setting('shot_shadow_w_share')) + 4, int(s['r'] * px * setting('shot_shadow_h_share')) + 4
+                x0, y0 = int(gx) - hw, int(gy) - hh
+                ys, xs = np.nonzero(changed[y0:y0 + 2 * hh, x0:x0 + 2 * hw])
+                if len(xs):
+                    offs.append((xs.mean() + 0.5 + x0 - gx, ys.mean() + 0.5 + y0 - gy))
+            assert offs, (window, lvl, 'no shadow of a flight along the row was found')
+            shift = [round(float(np.median([o[0] for o in offs])), 2), round(float(np.median([o[1] for o in offs])), 2)]
+            assert abs(shift[0]) <= 1 and abs(shift[1]) <= 1, (window, lvl, 'the still stands off the places its facts say (a shake of the camera?): another tick', shift)
             per = []
             for s in ffl['seen']['shots']:
                 g, pc, sh, (bx, by) = measure_flight(fl, bare, s, px, shadow_rgb)
@@ -281,13 +302,21 @@ def main():
                 full = np.zeros(fl.shape[:2], bool)
                 full[by:by + pc.shape[0], bx:bx + pc.shape[1]] = pc
                 contour = np.argwhere(full & ~ndimage.binary_erosion(full))
+                # the gauge is an EDGE's: of the missile and its two lines, not of the tail, which the rule fades to nothing (BALANCE-feel.md l.201: with the tail in, the 10th percentile read 1.0 to 1.2 on every floor, Dec 5)
+                ux, uy = np.cos(s['way']), np.sin(s['way'])
+                along = (contour[:, 1] + 0.5 - s['drawnPx'][0]) * ux + (contour[:, 0] + 0.5 - s['drawnPx'][1]) * uy
+                back = (setting('shot_body_max_len_L') * QUARREL_LEN / 2 + setting('shot_rim_dark_L') + setting('shot_rim_bright_L')) * px + 1
+                contour = contour[along >= -back]
                 gg = gauge(fl, bare, contour)
+                # a shot's edge is its TWO lines, the dark outside and the bright just inside it (l.200): on a dark floor the dark line is the floor's own depth and the bright one carries the shot, and it lies farther in than a body's gauge looks (2 px). Both are said: within 2 px, and within the two lines' own width
+                lines = int(np.ceil((setting('shot_rim_dark_L') + setting('shot_rim_bright_L')) * px))
+                g2 = gauge(fl, bare, contour, lines)
                 ring = ndimage.binary_dilation(full, iterations=8) & ~full
-                per.append({'way': round(s['way'], 3), 'floorOf255': round(float(np.median(bare[ring].mean(axis=1))), 1), 'floorLinear': round(float(np.median(linear(bare)[ring])), 4), 'p10': round(float(np.percentile(gg, 10)), 2), 'median': round(float(np.median(gg)), 2),
+                per.append({'way': round(s['way'], 3), 'floorOf255': round(float(np.median(bare[ring].mean(axis=1))), 1), 'floorLinear': round(float(np.median(linear(bare)[ring])), 4), 'p10': round(float(np.percentile(gg, 10)), 2), 'median': round(float(np.median(gg)), 2), 'linesPx': lines, 'p10Lines': round(float(np.percentile(g2, 10)), 2),
                             'fitFarthestPx': g.get('fitFarthestPx'), 'drawnPx': s['drawnPx'], 'groundPx': s['groundPx'], 'shadowW': g.get('shadow', {}).get('w'), 'shadowH': g.get('shadow', {}).get('h')})
             per.sort(key=lambda p: p['floorLinear'])
             pick = per[-1] if tag == 'pale' else per[0]
-            fm = {'level': lvl, 'window': window, 'pxPerL': px, 'tick': facts[0]['tick'], 'rideAs': facts[0].get('rideAs'), 'flights': len(per), 'worstP10': min(p['p10'] for p in per), 'allPass': all(p['p10'] >= GAUGE for p in per),
+            fm = {'level': lvl, 'window': window, 'pxPerL': px, 'tick': facts[0]['tick'], 'rideAs': facts[0].get('rideAs'), 'flights': len(per), 'worstP10': min(p['p10'] for p in per), 'allPass': all(p['p10'] >= GAUGE for p in per), 'linesPx': per[0]['linesPx'], 'worstP10Lines': min(p['p10Lines'] for p in per), 'allPassLines': all(p['p10Lines'] >= GAUGE for p in per), 'stillShiftPx': shift,
                   'fitFarthestPx': max(p['fitFarthestPx'] for p in per), 'fitWantedPx': round(setting('shot_fit_tolerance_L') * px, 2), 'shown': pick, 'floorsOf255': [per[0]['floorOf255'], per[-1]['floorOf255']]}
             out.setdefault(tag, {})[window] = fm
             floors.append((tag, window, fm, bare, fl, game, per))
@@ -374,24 +403,24 @@ def main():
     # SHEET 3: the palest and the darkest floor, the four windows, at 100 percent
     if floors:
         cw, ch = 300, 150
-        sheet = Image.new('RGB', (PAD + 4 * (2 * cw + PAD * 2), 130 + len({t for t, *_ in floors}) * (ch + 110) + 10), BG)
+        sheet = Image.new('RGB', (PAD + 4 * (2 * cw + PAD * 2), 130 + len({t for t, *_ in floors}) * (ch + 130) + 10), BG)
         d = ImageDraw.Draw(sheet)
         d.text((PAD, PAD), 'O1398, the QUARREL IN FLIGHT on the PALEST and the DARKEST floor the game shows, the four windows, at 100 percent. In each pair: LEFT the sheet\'s look, RIGHT what the game lays today.', font=f, fill=INK)
         d.text((PAD, PAD + 28), f'Main {main_sha}. The floors of lands 2 to 8 are the scene\'s stand-ins by code in the plan\'s median ground (GAME-PLAN-settings.md l.214 to l.221): palest LA5, darkest LA2. Flights that leave no bow, settled, laid by the dev page; of each window the flight on the palest (or darkest) floor under it.', font=small, fill=DIM)
-        d.text((PAD, PAD + 50), 'MEASURED by the plan\'s gauge for an edge (BALANCE-feel.md l.216): the 10th percentile over the missile\'s contour of the contrast of its best ink within 2 px against the nearest floor; 3.0:1 passes.', font=small, fill=INK)
+        d.text((PAD, PAD + 50), 'MEASURED by the plan\'s gauge for an edge (BALANCE-feel.md l.216): the 10th percentile over the missile\'s contour of the contrast of its best ink within 2 px against the nearest floor, and the same within the two lines of the shot (the dark and the bright one); 3.0:1 passes.', font=small, fill=INK)
         d.text((PAD, PAD + 72), LINE, font=small, fill=DIM)
         order = [a.split(':')[0] for a in args]
         for tag, window, fm, bare, fl, game, per in floors:
             j = 0 if tag == 'pale' else (1 if any(t == 'pale' for t, *_ in floors) else 0)
             i = order.index(window)
-            x, y = PAD + i * (2 * cw + PAD * 2), 130 + j * (ch + 110)
+            x, y = PAD + i * (2 * cw + PAD * 2), 130 + j * (ch + 130)
             p = fm['shown']
             cx, cy = (p['drawnPx'][0] + p['groundPx'][0]) / 2, (p['drawnPx'][1] + p['groundPx'][1]) / 2
             x0, y0 = max(0, min(fl.shape[1] - cw, int(cx - cw / 2))), max(0, min(fl.shape[0] - ch, int(cy - ch / 2)))
             sheet.paste(Image.fromarray(fl[y0:y0 + ch, x0:x0 + cw]), (x, y))
             sheet.paste(Image.fromarray(game[y0:y0 + ch, x0:x0 + cw]), (x + cw + 4, y))
             for k, line in enumerate((f'{tag.upper()} floor, level LA{fm["level"]}, {NAMES.get(window, window)}', f'{fm["pxPerL"]:.1f} px a L; floor {p["floorOf255"]:g} of 255', f'this flight: 10th percentile {p["p10"]}:1, median {p["median"]}:1',
-                                      f'all {fm["flights"]} flights of the window: worst {fm["worstP10"]}:1 ({"all pass" if fm["allPass"] else "NOT all pass"})', f'fit farthest {fm["fitFarthestPx"]} px ({fm["fitWantedPx"]} allowed); shadow {p["shadowW"]}x{p["shadowH"]} px')):
+                                      f'all {fm["flights"]} flights, worst: {fm["worstP10"]}:1 within 2 px ({"all pass" if fm["allPass"] else "NOT all"})', f'{fm["worstP10Lines"]}:1 within its two lines, {fm["linesPx"]} px ({"all pass" if fm["allPassLines"] else "NOT all"})', f'fit farthest {fm["fitFarthestPx"]} px ({fm["fitWantedPx"]} allowed); ' + (f'shadow {p["shadowW"]}x{p["shadowH"]} px' if p["shadowW"] else 'its shadow lies under its tail'))):
                 d.text((x, y + ch + 6 + k * 19), line, font=small, fill=INK)
         path = os.path.join(HERE, 'proof', f'Dusk Knight - O1398 quarrel in flight on the palest and the darkest floor, four windows, 100 percent - main {main_sha} - {sheet.width}x{sheet.height}.png')
         sheet.save(path, optimize=True)

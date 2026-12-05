@@ -89,9 +89,16 @@ export const CHARGE = {
    * round a turn, at `edgeAlpha` of the crescent's own paint: paint, never light, and not dimmed alone (it
    * follows the crescent's paint, so no edge stands where no crescent does).
    */
-  edgeCopies: 8,
+  edgeCopies: 16,
   edgeOut: 1,
-  edgeAlpha: 0.8,
+  edgeAlpha: 1,
+  /**
+   * With the edge the crescent's own paint stands this far from its rest toward full. The copies of the edge lie
+   * under the whole crescent, and a crescent at its rest's thin paint over them is a slate-grey blade (SEEN on the
+   * stills of Dec 5, 3:58 AM MT: one thing reads as another): the bodies' edge is a dark line round a body of its
+   * own colour, so the crescent over its edge is painted thicker.
+   */
+  edgeFill: 0.75,
   /** The middle of the pulse's first crescent as it was cut, a share of a turn clockwise on the screen from the right (assets-src/fx-pulse/pieces/index.json, firstMiddleDeg): a fact of the piece. */
   crescentAt: 47 / 360,
   /** Where on the crescent's radius its paint's middle lies, a share (the same file: nearestPx and farthestPx over radiusPx). */
@@ -169,7 +176,8 @@ export function chargePainter(book: FrameBook, settings: SettingsOf, words: () =
       const y = item.y - bodyL * CHARGE.shieldLift;
       const rot = item.angle - CHARGE.crescentAt * TURN;
       const rest = CHARGE.shieldRest;
-      const paint = hit ? rest + (1 - rest) * (1 - w.block) : rest;
+      const thin = hit ? rest + (1 - rest) * (1 - w.block) : rest;
+      const paint = w.edge !== false ? thin + (1 - thin) * CHARGE.edgeFill : thin;
       // U7: the dark edge first, under the crescent
       if (w.edge !== false) {
         const e = edgeAndShadow();

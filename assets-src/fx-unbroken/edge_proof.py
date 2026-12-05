@@ -105,7 +105,8 @@ def main():
         window, tick = arg.split(':')[0], int(arg.split(':')[1])
         folder = os.path.join(ROOT, 'out', 'work', f'edge{tag}_{window}')
         facts = json.load(open(os.path.join(folder, 'FACTS.json')))
-        ofs = [s for s in facts['stills'] if s['window'] == window and s['tick'] == tick]
+        # the charge's stills are told in the folder's own charge-<window>.json (FACTS.json holds the ride's word alone)
+        ofs = [s for s in json.load(open(os.path.join(folder, f'charge-{window}.json'))) if s['window'] == window and s['tick'] == tick]
         px = ofs[0]['pxPerL']
         pic = lambda what: np.asarray(Image.open(os.path.join(folder, f'charge-{window}-t{tick}-{what}.png')).convert('RGB'))
         bare, plain, edged = pic('bare'), pic('shield-ready-noedge'), pic('shield-ready')
@@ -118,7 +119,8 @@ def main():
         assert (np.abs(edged.astype(int) - bare.astype(int)).sum(axis=2) > 0).sum() > 0 and (np.abs(plain.astype(int) - bare.astype(int)).sum(axis=2) > 0).sum() > 0
         darker = (linear(edged) < linear(bare) - 1e-4) & with_edge
         assert darker.sum() > 0, (window, 'the edge paints nothing darker than the floor it lies on')
-        away = ndimage.distance_transform_edt(~crescent)
+        # how far the edge reaches is measured from the crescent's paint where it changes the floor AT ALL: on a pale floor the pale crescent changes it by less than the eye's mask asks (the fault this edge cures), and the edge beside such paint read as 5 and 6 px from the crescent (Dec 5)
+        away = ndimage.distance_transform_edt(~(np.abs(plain.astype(int) - bare.astype(int)).sum(axis=2) > 0))
         reach_px = float(away[with_edge].max())
         want_px = setting('edge_dark_L') * CHARGE['edgeOut'] * px
         assert reach_px <= want_px + ROOM, (window, 'the edge is painted far from the crescent', reach_px, want_px)
