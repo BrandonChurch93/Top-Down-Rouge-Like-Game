@@ -14,6 +14,8 @@ import type { Enemy, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Beat, BeatEnd, BeatNow, BeatSeams, BeatsOwn, Ground, Joint } from '../../../src/sim/boss/beat';
 import { PART_FORM, isPart, ownOf, partName } from '../../../src/sim/boss/role';
 import type { Frame, LoopOwn, Role, RoleName, Signature } from '../../../src/sim/boss/role';
+import { bombardier } from '../../../src/sim/boss/bombardier';
+import { marksman } from '../../../src/sim/boss/marksman';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerSeams } from '../../../src/sim/boss/runner';
 import { BLOCK_PART, skylord, skylordOwn } from '../../../src/sim/boss/skylord';
@@ -324,16 +326,39 @@ describe.each(CASES)('a beat that leaves out what was about to begin (Beat.skip)
   });
 });
 
+describe('every role of the kit answers whether its body is shut (Role.shut)', () => {
+  const ALL: { name: RoleName; make: (frame: Frame) => Role }[] = [
+    { name: 'Skylord', make: (frame) => skylord(frame) },
+    { name: 'Warlord', make: (frame) => warlord(frame) },
+    { name: 'Runner', make: (frame) => runner(frame) },
+    { name: 'Marksman', make: (frame) => marksman(frame) },
+    { name: 'Bombardier', make: (frame) => bombardier(frame) },
+  ];
+  it.each(ALL)('the $name with no signature: false before its loop and through its first ticks, whatever its body says of a target', (c) => {
+    const f = roleFixture(c.make, c.name);
+    f.answer = () => true;
+    expect(f.role.shut?.(f.state, f.ctx, f.fight, f.body)).toBe(false);
+    for (let k = 0; k < f.ctx.ticks(T.open); k++) {
+      tick(f);
+      expect(f.role.shut?.(f.state, f.ctx, f.fight, f.body)).toBe(false);
+    }
+    // A body that is no target for another cause is not shut by that.
+    f.body.targetable = false;
+    expect(f.role.shut?.(f.state, f.ctx, f.fight, f.body)).toBe(false);
+  });
+});
+
 describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
   /** A beat at the first attack's joint, once, that takes the body under and brings it up at a place. */
   function gone(toward: (f: F) => Vec) {
-    const was = { targetable: false, contact: false };
+    const was: { targetable: boolean; contact: boolean; pose: Enemy['pose'] } = { targetable: false, contact: false, pose: undefined };
     const seams: BeatSeams = {};
     const f = fixture(c, seams);
     seams.beat = (_state, _ctx, _fight, body, joint) => {
       if (joint.next !== c.first || joint.last === 'B') return null;
       was.targetable = body.targetable;
       was.contact = body.contact;
+      was.pose = body.pose;
       // The test gives its touch a danger, so that the going under is seen to take it.
       body.contact = true;
       return beatOf(body, { marks: [], under: { toward: toward(f) } });
@@ -347,7 +372,8 @@ describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
     const { f, was } = gone(middle);
     expect(was.targetable).toBe(true);
     const o = bag(f);
-    expect(o.inter!.under).toEqual({ ...middle(f), contact: true });
+    // What its body said of where it was is kept with it (the Skylord: 'air'; the others said nothing).
+    expect(o.inter!.under).toEqual({ ...middle(f), contact: true, ...(was.pose === undefined ? {} : { pose: was.pose }) });
     expect(JSON.parse(JSON.stringify(o.inter))).toEqual(o.inter);
     const stood = { ...f.body.pos };
     const tell = f.ctx.ticks(T.tell + extra(f));
@@ -366,6 +392,73 @@ describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
     expect(f.body.pos).toEqual(middle(f));
     // It came up there: it is not drawn riding the way between.
     expect(f.body.vel).toEqual({ x: 0, y: 0 });
+  });
+
+  it('the body says it is under the ground (contract 3, E3, Enemy.pose; the lead\'s order of Dec 4, 2026, 2:01 PM MT) on every tick it is under and on no other: at the tell\'s end, at a beat ended in its tell and at a Rise again it says what it said before', () => {
+    const { f, was } = gone(middle);
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    for (let k = 0; k < tell - 1; k++) {
+      expect(bag(f).inter!.under).not.toBeNull();
+      expect(f.body.pose).toBe('under');
+      tick(f);
+    }
+    expect(f.body.pose).toBe('under');
+    expect(JSON.parse(JSON.stringify(bag(f).inter))).toEqual(bag(f).inter);
+    tick(f);
+    expect(bag(f).inter).toMatchObject({ part: 'strike', under: null });
+    expect(f.body.pose).toBe(was.pose);
+    if (c.name === 'Skylord') expect(f.body.pose).toBe(skylordOwn(f.fight).air);
+
+    const ended = gone(middle);
+    expect(ended.f.body.pose).toBe('under');
+    ended.seams.beatTick = () => ({ openS: T.open, coins: 0, skip: 0, slowTo: null });
+    tick(ended.f);
+    expect(bag(ended.f).inter).toMatchObject({ part: 'stand', under: null });
+    // The Skylord stands open on the ground (the stand sets it down), and says nothing there.
+    expect(ended.f.body.pose).toBe(c.name === 'Skylord' ? undefined : ended.was.pose);
+    if (c.name === 'Skylord') expect(skylordOwn(ended.f.fight).air).toBe('ground');
+
+    const again = gone(middle);
+    expect(again.f.body.pose).toBe('under');
+    again.f.role.rest(again.f.state, again.f.ctx, again.f.fight, again.f.body, T.open);
+    expect(bag(again.f).inter).toBeNull();
+    expect(again.f.body.pose).toBe(again.was.pose);
+    if (c.name === 'Skylord') expect(again.f.body.pose).toBe(skylordOwn(again.f.fight).air);
+  });
+
+  it('the role says its body is shut (Role.shut; LA4-scorched-wastes.md l.187 "invulnerable while submerged") on every tick the beat holds it under and on no other: before the beat, at the tell\'s end, at a beat ended in its tell and at a Rise again it says false; the asking writes nothing', () => {
+    const shut = (g: F) => g.role.shut?.(g.state, g.ctx, g.fight, g.body);
+    const fresh = fixture(c, {});
+    expect(shut(fresh)).toBe(false);
+    run(c, fresh, () => bag(fresh).phase !== 'start', 'the loop');
+    expect(shut(fresh)).toBe(false);
+
+    const { f } = gone(middle);
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    for (let k = 0; k < tell - 1; k++) {
+      expect(bag(f).inter!.under).not.toBeNull();
+      expect(f.body.targetable).toBe(false);
+      expect(shut(f)).toBe(true);
+      tick(f);
+    }
+    const before = JSON.stringify(f.state);
+    expect(shut(f)).toBe(true);
+    expect(JSON.stringify(f.state)).toBe(before);
+    tick(f);
+    expect(bag(f).inter).toMatchObject({ part: 'strike', under: null });
+    expect(shut(f)).toBe(false);
+
+    const ended = gone(middle);
+    expect(shut(ended.f)).toBe(true);
+    ended.seams.beatTick = () => ({ openS: T.open, coins: 0, skip: 0, slowTo: null });
+    tick(ended.f);
+    expect(bag(ended.f).inter).toMatchObject({ part: 'stand', under: null });
+    expect(shut(ended.f)).toBe(false);
+
+    const again = gone(middle);
+    expect(shut(again.f)).toBe(true);
+    again.f.role.rest(again.f.state, again.f.ctx, again.f.fight, again.f.body, T.open);
+    expect(shut(again.f)).toBe(false);
   });
 
   it('a place beyond the ring wall: it comes up inside the wall', () => {

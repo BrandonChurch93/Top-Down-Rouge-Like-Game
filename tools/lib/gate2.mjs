@@ -878,6 +878,56 @@ export function readLevels(m) {
 }
 
 /**
+ * The blockout proof, (a2): the riders' second table, a rider who holds a weapon that lays a status, each
+ * such weapon on the levels where each state of an enemy is met.
+ * PICKS (kit/08-BUILD-ORDER.md l.120, "the blockout plays"; the lead's ruling passed on by the riders' mails
+ * of Dec 4, 2026, 8:59 AM and 1:38 PM MT: "the gate reads it as it reads levels.* (every ride reaches an
+ * end, none throws)"; bots/README.md, "The second table", for the shapes): the ride is the riders'
+ * `node bots/levels.mjs --holds status`, which writes out/work/bots/held.json with `rides`, one a weapon, a
+ * level, a window and a seed, each with `well` (it held its weapon and reached the level's own end), and
+ * `notWell`, the rides that are not, each with its `why`. Red: no such command (NOT BUILT); no record; a
+ * record of another commit; no ride; a ride that is not well, named with the record's why; a weapon, a level
+ * and a window of the record's own lists with no ride; a count that is not the rides'; a record that does not
+ * say pass and names no ride; a command that exits other than 0 while the record shows nothing red.
+ * The committed table (bots/out/held.md, made by path by the capture) is said as there or not committed and
+ * is not red either way, and is not held against this run: no ruling asks it, and the table's shape is the
+ * riders' to change. To undo: a fault where `m.table` is null, as readLevels has it.
+ * @param {{ built: boolean, command: { shown: string, code: number | null } | null, path: string, record: any, head: string, tablePath: string, table: string | null }} m
+ */
+export function readHeld(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: the riders have no second table yet (node bots/levels.mjs --holds status, which writes ${m.path} and the table ${m.tablePath}). Owner: the riders (H)` };
+  const ran = m.command ? `${m.command.shown} exit code ${m.command.code ?? 'none'}; ` : '';
+  if (m.record === null || m.record === undefined) return { state: 'FAIL', text: `${ran}there is no record ${m.path}: no ride was ridden` };
+  if (m.record.fault) return { state: 'FAIL', text: `${ran}${m.path} cannot be read (${m.record.fault})` };
+  const faults = [];
+  if (typeof m.record.commit === 'string' && m.head && m.record.commit !== m.head && !m.head.startsWith(m.record.commit) && !m.record.commit.startsWith(m.head)) faults.push(`the record is of commit ${m.record.commit}, not of ${m.head}`);
+  const rides = Array.isArray(m.record.rides) ? m.record.rides : [];
+  const names = (key) => (Array.isArray(m.record[key]) ? m.record[key].map(String) : []);
+  const weapons = names('weapons');
+  const levels = names('levels');
+  const windows = names('windows');
+  const place = (r) => `${r.weapon} on ${r.level} in ${r.window}`;
+  const same = (a, b) => a.weapon === b.weapon && a.level === b.level && a.window === b.window && a.seed === b.seed;
+  const listed = Array.isArray(m.record.notWell) ? m.record.notWell : [];
+  // Why a ride is not well: the record's own word where its list names the ride, else read of the ride itself.
+  const why = (r) => listed.find((n) => same(n, r))?.why ?? (r.thrown ? 'throws' : r.noEnd || r.end === null || r.end === undefined ? 'no end' : `its end: ${r.end}; the record's list does not name the ride`);
+  const notWell = rides.filter((r) => r.well !== true).map((r) => `${place(r)}, seed ${r.seed} (${String(why(r)).split('\n')[0].slice(0, 80)})`);
+  const ridden = new Set(rides.map(place));
+  const lacking = weapons.flatMap((weapon) => levels.flatMap((level) => windows.map((window) => place({ weapon, level, window })))).filter((p) => !ridden.has(p));
+  if (rides.length === 0) faults.push('the record holds no ride');
+  if (notWell.length) faults.push(`${plural(notWell.length, 'ride')} not well: ${list(notWell, 4)}`);
+  if (lacking.length) faults.push(`${lacking.length} ${lacking.length === 1 ? 'weapon and level' : 'weapons and levels'} of the record with no ride: ${list(lacking, 4)}`);
+  if (isCount(m.record.ridesCount) && m.record.ridesCount !== rides.length) faults.push(`the record counts ${plural(m.record.ridesCount, 'ride')} and holds ${rides.length}`);
+  if (m.record.pass !== true && rides.length > 0 && notWell.length === 0) faults.push('the record does not say pass and names no ride');
+  if (m.command && m.command.code !== 0 && faults.length === 0) faults.push(`${m.command.shown} exit code ${m.command.code ?? 'none'} and the record names no cause`);
+  const text = `${ran}${rides.length - notWell.length} of the ${rides.length} rides held their weapon and reached the level's own end` +
+    ` (${plural(weapons.length, 'weapon')}, ${plural(levels.length, 'level')}, the ${windows.length === 1 ? 'window' : 'windows'} ${windows.join(', ') || 'none'})` +
+    `; record ${m.path}; ${m.table === null ? `the table ${m.tablePath} is not committed (said, not red)` : `the committed table ${m.tablePath} is there (not held against this run)`}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 8)}` : ''}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', text };
+}
+
+/**
  * Whether a record of the headless browser is of this build: null when it is, else the words why not.
  * The same holding as the play proof's: the sum of dist/ of the fresh build (tools/lib/dist-sum.mjs).
  * @param {any} record @param {{ files: number, bytes: number, sha256: string } | null} fresh @param {string} [freshNote]
@@ -1110,20 +1160,104 @@ export function progressSection(text, heading) {
 }
 
 /**
- * The judged list present: `## Judged list` of kit/PROGRESS.md is written, and every view of every unit other
- * than the film is set in config/showcase.json with its seed, level, second and window, its replay committed
- * and passing M4.
- * PICKS (kit/08-BUILD-ORDER.md l.120, "judged list written"; the lead's ruling of Dec 3, 2026, 12:27 AM MT,
- * (3); config/showcase.json, unitsNote): the film's unit is the one with the id `film`; a view's replay is its
- * own field `replay` where it has one (a clip), else the committed replay of its seed and its level; a view
- * is set when its seed is a whole number, its level a level of the data, its second a number of zero or more
- * and its window a window of the config; nothing written and no view set reads NOT BUILT, a part FAIL.
- * The committed replays are the list the replay tools give (committedReplays of tools/lib/replay-run.mjs):
- * replays/, and the top folder judged/ of the judged views once that list holds it (the lead's mail of
- * Dec 3, 2026, 2:08 AM MT, 3: judged/ is allowed, written by tools/judged.mjs alone).
+ * How a view of the judged list stands in the config: of a ride or of a screen, set, set in part, or not set.
+ * A view of a ride is set by a whole seed, a level of the data, a second of zero or more and a window of the
+ * config; a view with no seed that holds a window of the config, a screen and a moment is set too, a view of a
+ * screen with no ride (the lead's rule of Dec 4, 2026, 3:27 PM and 3:33 PM MT, (c)).
+ * PICK (the same rule, which says when a view is set and when it is not, and nothing of one between): a view
+ * that names a seed or a screen and lacks another of its words is set in part, `part: true`, and the reader
+ * holds it a fault at every gate, so that a level misspelled does not turn a set view into one not due yet.
+ * To undo: read `part` as not set.
+ * @param {any} v the view @param {{ windows: string[], levels: string[] | null }} m `levels` null: not held against the data
+ * @returns {{ kind: 'ride' | 'screen' | null, set: boolean, part: boolean, lacks: string[] }}
+ */
+export function viewStands(v, m) {
+  if (v === null || typeof v !== 'object') return { kind: null, set: false, part: false, lacks: ['the view'] };
+  const has = (x) => x !== null && x !== undefined;
+  const windowLacks = typeof v.window !== 'string' || !m.windows.includes(v.window);
+  if (!has(v.seed) && has(v.screen)) {
+    const lacks = [];
+    if (typeof v.screen !== 'string' || v.screen === '') lacks.push('screen');
+    if (typeof v.moment !== 'string' || v.moment === '') lacks.push('moment');
+    if (windowLacks) lacks.push('window');
+    return { kind: 'screen', set: lacks.length === 0, part: lacks.length > 0, lacks };
+  }
+  const lacks = [];
+  if (!Number.isInteger(v.seed)) lacks.push('seed');
+  if (typeof v.level !== 'string' || (m.levels !== null && !m.levels.includes(v.level))) lacks.push('level');
+  if (typeof v.second !== 'number' || !(v.second >= 0)) lacks.push('second');
+  if (windowLacks) lacks.push('window');
+  return { kind: has(v.seed) ? 'ride' : null, set: lacks.length === 0, part: lacks.length > 0 && has(v.seed), lacks };
+}
+
+/**
+ * The views of a screen that are set, in the config's order, for the gate to open each on the built page.
+ * @param {{ units: Record<string, any>, film: string, windows: string[] }} m
+ * @returns {{ unit: string, view: string, screen: string, moment: string }[]}
+ */
+export function screenViews(m) {
+  const out = [];
+  for (const [unit, u] of Object.entries(m.units)) {
+    if (unit === m.film || u?.views === null || typeof u?.views !== 'object') continue;
+    for (const [view, v] of Object.entries(u.views)) {
+      const stands = viewStands(v, { windows: m.windows, levels: null });
+      if (stands.kind === 'screen' && stands.set) out.push({ unit, view, screen: v.screen, moment: v.moment });
+    }
+  }
+  return out;
+}
+
+/**
+ * The names the judged list gives its rows: a row is a line of a table, or an item of a list, that begins with
+ * `unit.view`, in code marks or bare.
+ * PICK (the lead's mail of Dec 4, 2026, 3:27 PM MT: "each row beginning with unit.view, so that (a) can be read
+ * by name"; 3:33 PM: "70 rows, each beginning unit.view in code marks"): a name in the words of a row or of a
+ * paragraph names no view. To undo: search the whole section for the name.
+ */
+const JUDGED_ROW = /^\s*(?:\|\s*|[-*]\s+|\d+\.\s+)`?([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)`?(?=\s|\||$)/;
+export function judgedNames(section) {
+  return String(section ?? '').split('\n').map((l) => JUDGED_ROW.exec(l)?.[1]).filter((n) => typeof n === 'string');
+}
+
+/** Why a view of a screen is not proved by the run of the views tool for it, or null when it is. */
+function screenFault(view, v, proof, head) {
+  if (!proof) return 'not opened: no run of the views tool for it';
+  if (proof.command.code !== 0) return `${proof.command.shown} exit code ${proof.command.code ?? 'none'}`;
+  const rec = proof.record;
+  if (rec === null || rec === undefined) return `no record ${proof.path}`;
+  if (rec.fault) return `${proof.path} cannot be read (${rec.fault})`;
+  if (typeof rec.commit === 'string' && head && rec.commit !== head) return `the record is of commit ${rec.commit}`;
+  if (rec.pass !== true) return 'the record does not say pass';
+  const found = (Array.isArray(rec.views) ? rec.views : []).find((x) => x?.name === view);
+  if (!found) return `the record holds no view ${view}`;
+  if (found.fault) return String(found.fault).split('\n')[0].slice(0, 160);
+  if (found.screen?.id !== v.screen || found.screen?.moment !== v.moment) return `"${found.screen?.id}/${found.screen?.moment}" stood, not ${v.screen}/${v.moment}`;
+  return null;
+}
+
+/**
+ * The judged list present, for the gate of phase N (the lead's rule of Dec 4, 2026, 3:27 PM and 3:33 PM MT,
+ * Decision 266 of kit/PROGRESS.md, which changes the lead's own Decision 125; kit/08-BUILD-ORDER.md l.120,
+ * "judged list written"; kit/07-QUALITY-BAR.md l.97, "The Builder sets the seed, the level, the second and the
+ * window of every view in the phase that first builds the unit"):
+ *  (a) WRITTEN: `## Judged list` of kit/PROGRESS.md does not read none and names every view of every unit other
+ *      than the film as `unit.view`; a name missing is a fault, and so is a name that is no view of the config.
+ *  (b) DUE: every view of a unit whose `builtInPhase` is N or less is set and proved.
+ *  (c) SET EARLY IS HELD ALL THE SAME: a view that is set, of whatever phase, has its proof. A view of a ride:
+ *      its replay (its own field `replay`, else the committed replay of its seed and its level) among the
+ *      committed replays (committedReplays of tools/lib/replay-run.mjs: replays/ and judged/) and passing M4.
+ *      A view of a screen: `node tools/views.mjs <unit> --only <view>` on the built page exits 0 and its record
+ *      says pass with the same screen and moment (the capture's line, as the lead took it at 3:33 PM).
+ *  (d) NOT DUE YET: a view of a later phase that is not set is no fault; it is printed with the phase that sets
+ *      it and what it waits on (its `waitsOn`).
+ * PICKS (the rule names no shape for these): the film's unit is the one with the id `film`; nothing written and
+ * no view set reads NOT BUILT, a part FAIL; a unit that names no `builtInPhase` is a fault and its views are
+ * read as due; the record of a view of a screen is of this commit; the line counts the views not due by their
+ * phase and names the first of each, and every one of them, a view a line, is `notDue` for the gate's log.
  * @param {{
- *   progress: string, units: Record<string, any>, film: string, windows: string[], levels: string[],
+ *   progress: string, units: Record<string, any>, film: string, windows: string[], levels: string[], phase: number, head?: string,
  *   replays: { file: string, seed: number, level: string }[], passes: Map<string, boolean> | null,
+ *   screens?: Record<string, { command: { shown: string, code: number | null }, path: string, record: any } | null>,
  * }} m
  */
 export function readJudged(m) {
@@ -1133,38 +1267,71 @@ export function readJudged(m) {
   if (body === null) faults.push('kit/PROGRESS.md has no section "## Judged list"');
   else if (!written) faults.push('kit/PROGRESS.md, Judged list, reads none');
   const units = Object.keys(m.units).filter((id) => id !== m.film);
-  let views = 0;
-  let set = 0;
-  let withReplay = 0;
-  const notSet = [];
-  const noReplay = [];
   const committed = new Set(m.replays.map((r) => r.file));
+  const all = [];
+  const count = { views: 0, set: 0, ride: 0, screen: 0, proved: 0, due: 0, dueSet: 0, dueProved: 0 };
+  const dueNotSet = [];
+  const inPart = [];
+  const noProof = [];
+  const notDue = [];
   for (const id of units) {
     const vs = m.units[id]?.views;
     if (vs === null || typeof vs !== 'object') { faults.push(`${id} has no views`); continue; }
+    const built = m.units[id].builtInPhase;
+    if (!isCount(built)) faults.push(`${id} names no builtInPhase: its views are read as due`);
+    const due = !isCount(built) || built <= m.phase;
     for (const [name, v] of Object.entries(vs)) {
-      views++;
-      const lacks = [];
-      if (v === null || typeof v !== 'object') { notSet.push(`${id}.${name} (the view)`); continue; }
-      if (!Number.isInteger(v.seed)) lacks.push('seed');
-      if (typeof v.level !== 'string' || !m.levels.includes(v.level)) lacks.push('level');
-      if (typeof v.second !== 'number' || !(v.second >= 0)) lacks.push('second');
-      if (typeof v.window !== 'string' || !m.windows.includes(v.window)) lacks.push('window');
-      if (lacks.length) { notSet.push(`${id}.${name} (${lacks.join(', ')})`); continue; }
-      set++;
-      const file = typeof v.replay === 'string' && v.replay !== '' ? v.replay : m.replays.find((r) => r.seed === v.seed && r.level === v.level)?.file ?? null;
-      if (file === null) noReplay.push(`${id}.${name} (no committed replay of seed ${v.seed} and level ${v.level})`);
-      else if (!committed.has(file)) noReplay.push(`${id}.${name} (${file} is not among the committed replays: replays/ and, for a judged view, judged/)`);
-      else if (!m.passes || m.passes.get(file) !== true) noReplay.push(`${id}.${name} (${file} does not pass M4)`);
-      else withReplay++;
+      const full = `${id}.${name}`;
+      all.push(full);
+      count.views++;
+      if (due) count.due++;
+      const stands = viewStands(v, { windows: m.windows, levels: m.levels });
+      if (!stands.set) {
+        if (stands.part) inPart.push(`${full} (${stands.lacks.join(', ')})`);
+        else if (due) dueNotSet.push(`${full} (${stands.lacks.filter((w) => w !== 'window').join(', ') || stands.lacks.join(', ')})`);
+        else notDue.push({ name: full, phase: built, waitsOn: typeof v?.waitsOn === 'string' && v.waitsOn !== '' ? v.waitsOn : null });
+        continue;
+      }
+      count.set++;
+      count[stands.kind]++;
+      if (due) count.dueSet++;
+      let fault = null;
+      if (stands.kind === 'screen') fault = screenFault(name, v, m.screens?.[full] ?? null, m.head);
+      else {
+        const file = typeof v.replay === 'string' && v.replay !== '' ? v.replay : m.replays.find((r) => r.seed === v.seed && r.level === v.level)?.file ?? null;
+        if (file === null) fault = `no committed replay of seed ${v.seed} and level ${v.level}`;
+        else if (!committed.has(file)) fault = `${file} is not among the committed replays: replays/ and, for a judged view, judged/`;
+        else if (!m.passes || m.passes.get(file) !== true) fault = `${file} does not pass M4`;
+      }
+      if (fault !== null) { noProof.push(`${full} (${fault})`); continue; }
+      count.proved++;
+      if (due) count.dueProved++;
     }
   }
-  if (notSet.length) faults.push(`${plural(notSet.length, 'view')} not set: ${list(notSet, 4)}`);
-  if (noReplay.length) faults.push(`${plural(noReplay.length, 'view')} without a committed replay that passes M4: ${list(noReplay, 3)}`);
-  const text = `kit/PROGRESS.md, Judged list: ${written ? 'written' : 'none'}; config/showcase.json: ${plural(views, 'view')} of the ${plural(units.length, 'unit')} other than the film, ${set} set with seed, level, second and window, ${withReplay} with a committed replay that passes M4` +
-    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 6)}` : ''}`;
-  if (!written && set === 0) return { state: 'NOT BUILT', text: `not built: ${text}. Owner: the lead (the list), the builders of each unit (the views), the riders (the replays)` };
-  return { state: faults.length ? 'FAIL' : 'PASS', text };
+  // (a) The names of the list against the views of the config.
+  const named = written ? new Set(judgedNames(body)) : new Set();
+  const everyView = new Set([...all, ...Object.entries(m.units).flatMap(([id, u]) => Object.keys(u?.views ?? {}).map((n) => `${id}.${n}`))]);
+  const missing = all.filter((n) => !named.has(n));
+  const over = [...named].filter((n) => !everyView.has(n));
+  if (written && missing.length) faults.push(`${plural(missing.length, 'view')} the list does not name: ${list(missing, 4)}`);
+  if (over.length) faults.push(`${plural(over.length, 'name')} of the list that ${over.length === 1 ? 'is no view' : 'are no views'} of the config: ${list(over, 4)}`);
+  if (dueNotSet.length) faults.push(`${plural(dueNotSet.length, 'view')} due at this gate and not set: ${list(dueNotSet, 4)}`);
+  if (inPart.length) faults.push(`${plural(inPart.length, 'view')} set in part: ${list(inPart, 4)}`);
+  if (noProof.length) faults.push(`${plural(noProof.length, 'view')} set without their proof: ${list(noProof, 3)}`);
+  // (d) The views not due yet, by the phase that sets them.
+  const phases = [...new Set(notDue.map((n) => n.phase))].sort((x, y) => x - y);
+  const waiting = phases.map((p) => {
+    const of = notDue.filter((n) => n.phase === p);
+    return `Phase ${p}: ${of.length} (${of[0].name} waits on: ${of[0].waitsOn ?? 'nothing named'}${of.length > 1 ? `, and ${of.length - 1} more` : ''})`;
+  });
+  const text = `kit/PROGRESS.md, Judged list: ${written ? `written, ${all.length - missing.length} of the ${plural(all.length, 'view')} named` : 'none'}` +
+    `; config/showcase.json: ${plural(count.views, 'view')} of the ${plural(units.length, 'unit')} other than the film, ${count.set} set (${count.ride} of a ride, ${count.screen} of a screen), ${count.proved} with their proof` +
+    ` (a ride's: a committed replay that passes M4; a screen's: the views tool draws it on the built page)` +
+    `; due at this gate (the units built in phase ${m.phase} or before): ${plural(count.due, 'view')}, ${count.dueSet} set, ${count.dueProved} proved` +
+    `${notDue.length ? `; ${plural(notDue.length, 'view')} not set and not due yet: ${waiting.join('; ')}` : ''}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 8)}` : ''}`;
+  if (!written && count.set === 0) return { state: 'NOT BUILT', text: `not built: ${text}. Owner: the lead (the list), the builders of each unit (the views), the riders and the capture (the proofs)`, notDue };
+  return { state: faults.length ? 'FAIL' : 'PASS', text, notDue };
 }
 
 // ===================================================================================================
