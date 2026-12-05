@@ -465,6 +465,29 @@ export function stepHz(): number {
 }
 
 /**
+ * THE THAW'S TWO TIMES, in whole ticks (the manager's BUILD-56 point 1: "THE ICE NEVER LEAVES A LIVING BODY IN
+ * ONE FRAME: IT BREAKS AND FALLS AWAY"; the plan is silent on how the ice leaves and gives the thaw no time).
+ * PICK 1 (BUILD-56 point 1 (c): the thaw is "the lesser of the two in every measure, smaller, weaker and
+ * shorter" than a death): the break and the fall last THAW_OF_DEATH of the SHORTEST death of the plan's clip
+ * table, a regular's (game-plan/ENEMIES-behaviours.md l.629, `3 over 0.30 s`), so that a thaw is over before
+ * any death of the table is.
+ * PICK 2 (BUILD-56 point 1 (d): "Under Reduce Motion the ice fades plainly and no piece flies, as the table's
+ * own rows do with their 0.15 s and 0.20 s opacity fades (GAME-PLAN-settings.md l.98, l.100, l.101, l.104)"):
+ * the plain fade lasts the one of those fades the plan names, `mark_preview_close_s` (GAME-PLAN-settings.md
+ * l.103, `fade in over the same 0.15 s`).
+ * `ticks`: the thaw's whole life, the longer of the two: for so long the scene lists the thaw's item.
+ */
+export const THAW_OF_DEATH = 0.8;
+export interface ThawTimes { breakTicks: number; fadeTicks: number; ticks: number }
+let thawTimesOf: ThawTimes | null = null;
+export function thawTimes(): ThawTimes {
+  if (thawTimesOf) return thawTimesOf;
+  const breakTicks = ticksOf(regularClipTable().deathS * THAW_OF_DEATH), fadeTicks = ticksOf(settingNumber('mark_preview_close_s'));
+  thawTimesOf = { breakTicks, fadeTicks, ticks: Math.max(breakTicks, fadeTicks) };
+  return thawTimesOf;
+}
+
+/**
  * The ice block over a frozen body (game-plan/GAME-PLAN-systems.md l.175, the status's own column: `an ice
  * block over the body for Freeze`), drawn by code: its colours and the two lines' widths in L.
  * PICK (the plan names the block and gives it no colour): the ice is the one colour the plan itself says sits

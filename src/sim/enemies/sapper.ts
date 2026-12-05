@@ -75,11 +75,13 @@ function blastBodies(state: State, ctx: Ctx, host: Host, centre: Vec, by: Enemy 
     const zone = zoneOf(o);
     // A Sapper this blast kills pops in its turn after the chain's delay (l.302): its hand reads the tick.
     if (o.role === ROLE) playOf(o).blastAt = tick;
-    host.hurt(o, zone.cls, by);
+    // R113: the blow comes from the blast's middle, also where no body is left to have dealt it (a Dead Fuse).
+    host.hurt(o, zone.cls, by, centre);
   }
   for (const o of struck) {
     if (o.gone || o.hp <= 0) continue;
-    ctx.modules.boss.damage(state, ctx, o, { enemyId: o.id, amount: host.raw(zoneOf(o).cls), weapon: null, source: 'enemy', crit: false });
+    // R113 (EnemyHit.from): the request names the blast's middle, a place of its own, for the boss to copy to its event.
+    ctx.modules.boss.damage(state, ctx, o, { enemyId: o.id, amount: host.raw(zoneOf(o).cls), weapon: null, source: 'enemy', crit: false, from: { x: centre.x, y: centre.y } });
   }
 }
 

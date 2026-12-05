@@ -1,0 +1,1080 @@
+{
+ "state": "BUILT: 15 takes made, 32 keys cut of 32 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la4_giant_sand_skitterer",
+ "name": "Giant Sand Skitterer",
+ "land": 4,
+ "landName": "Scorched Wastes",
+ "giantOf": "Swarmer",
+ "card": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "from": 201,
+  "to": 218,
+  "head": {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 201,
+   "quote": "### Giant Sand Skitterer"
+  }
+ },
+ "parent": {
+  "key": "EN16-1",
+  "name": "Sand Skitterer",
+  "where": "top left",
+  "sheet": "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+  "blob": "1cc3b9c4c7d559466542f218fc7104378f2f1ce3",
+  "seed": [
+   268,
+   289
+  ],
+  "box": [
+   55,
+   203,
+   492,
+   418
+  ],
+  "paintPx": 33041,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN16-1-sand-skitterer-cut.png",
+   "w": 437,
+   "h": 215,
+   "bytes": 103364,
+   "sha256": "9b77820538110f69ededdb6faecd6a0cc628920941998dad61a316be67c8a803"
+  },
+  "crop": {
+   "file": "passed-in/EN16-1-sand-skitterer-crop.png",
+   "w": 485,
+   "h": 263,
+   "bytes": 88526,
+   "sha256": "fd21d37de4668df7794aa14a670ac197304c80827bbf8c9de4cd8981cfccf0d3"
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-sand-skitterer-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "e49d71000dbfa9b3c43ad4c9616ad658e52d37dc034cfe909cd53771ac421d69",
+  "box": [
+   8,
+   130,
+   1530,
+   963
+  ],
+  "w": 1570,
+  "h": 881,
+  "bytes": 1059244,
+  "sha256": "22bec994918d522ce5c837a723f2875a4c6d1621db6b3f3149fbebf17f243b1b",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Walk",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 204,
+   "quote": "Travels at Walk with a rapid, clattering six-legged scuttle straight toward the knight, antennae sweeping ahead"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 208,
+   "quote": "Opening pose (held, and what breathes): 2 poses held and breathing"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 618,
+   "quote": "leans on its cleaver, snout down, sides heaving, shield dragging"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "line": 205,
+  "quote": "Painted apart: Twin gold-edged pincer mandibles"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "entry",
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 206,
+    "quote": "3 poses"
+   }
+  },
+  {
+   "clip": "rest",
+   "keys": [
+    "rest-1",
+    "rest-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 207,
+    "quote": "2 poses"
+   }
+  },
+  {
+   "clip": "opening",
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 208,
+    "quote": "2 poses"
+   }
+  },
+  {
+   "clip": "flinch",
+   "keys": [
+    "flinch-1",
+    "flinch-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 209,
+    "quote": "2 poses"
+   }
+  },
+  {
+   "clip": "death",
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 210,
+    "quote": "6 poses"
+   }
+  },
+  {
+   "clip": "hook-tell",
+   "keys": [
+    "hook-tell-1",
+    "hook-tell-2",
+    "hook-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 212,
+    "quote": "Tell (3 poses)"
+   }
+  },
+  {
+   "clip": "hook-strike",
+   "keys": [
+    "hook-strike-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 212,
+    "quote": "Strike (1 impact pose"
+   }
+  },
+  {
+   "clip": "hook-recovery",
+   "keys": [
+    "hook-recovery-1",
+    "hook-recovery-2",
+    "hook-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 212,
+    "quote": "Recovery (3 poses"
+   }
+  },
+  {
+   "clip": "cry-tell",
+   "keys": [
+    "cry-tell-1",
+    "cry-tell-2",
+    "cry-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 216,
+    "quote": "Tell (3 poses)"
+   }
+  },
+  {
+   "clip": "cry-strike",
+   "keys": [
+    "cry-strike-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 216,
+    "quote": "Strike (1 impact pose"
+   }
+  },
+  {
+   "clip": "cry-recovery",
+   "keys": [
+    "cry-recovery-1",
+    "cry-recovery-2",
+    "cry-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 216,
+    "quote": "Recovery (3 poses"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN16-1-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Sand Skitterer's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the scuttle, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 204,
+     "quote": "Travels at Walk with a rapid, clattering six-legged scuttle straight toward the knight, antennae sweeping ahead"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "three keys of the scuttle on a sheet of four figures (the body is broad); played move-1, move-2, move-3, move-2. The giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 206,
+     "quote": "3 poses. 1: long curved antennae and snapping mandibles burst through the sand wall. 2: broad cobalt-and-gold shell scrambles onto the arena floor. 3: halts wide-legged, mandibles clacking loud toward the knight"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 3,
+   "keys": [
+    "rest-1",
+    "rest-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 207,
+     "quote": "2 poses. 1: low braced stance, mandibles half-parted. 2: slight shell rise as legs shift weight"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 208,
+     "quote": "Opening pose (held, and what breathes): 2 poses held and breathing"
+    },
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 208,
+     "quote": "1: belly drops flat onto the sand, antennae drooping limp to the floor, wing-cases slightly parted and steaming. 2: abdomen heaves slowly while mandibles hang slack"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 3,
+   "keys": [
+    "flinch-1",
+    "flinch-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 209,
+     "quote": "2 poses. 1: front legs lift off the sand, antennae whipping backward. 2: claws dig back into the flagstones"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_hooktell",
+   "piece": "hook-tell",
+   "figures": 4,
+   "keys": [
+    "hook-tell-1",
+    "hook-tell-2",
+    "hook-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Hook, here Mandible Shear",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 212,
+     "quote": "Tell (3 poses): front legs plant wide and shell lowers; antennae sweep back out of the way as the twin gold-edged mandibles spread wide apart; head pulls back coiled, eyes gleaming"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_hookstrike",
+   "piece": "hook-strike",
+   "figures": 2,
+   "keys": [
+    "hook-strike-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Hook",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 212,
+     "quote": "Strike (1 impact pose across 0.10 s): mandibles snap violently inward crossing at centre across the Cone without feet lunging"
+    }
+   ],
+   "pick": "one key of the strike, the card's own count (`game-plan/ENEMIES-behaviours.md` l.108 gives the regular's move three; this card dresses it on one impact pose): the card, RULED by the lead (Dec 4, 2026, 3:53 PM MT).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_hookrecovery",
+   "piece": "hook-recovery",
+   "figures": 4,
+   "keys": [
+    "hook-recovery-1",
+    "hook-recovery-2",
+    "hook-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Hook",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 212,
+     "quote": "Recovery (3 poses across 0.50 s): head overextends forward; mandibles uncross slowly; front legs reset to Walk"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_crytell",
+   "piece": "cry-tell",
+   "figures": 4,
+   "keys": [
+    "cry-tell-1",
+    "cry-tell-2",
+    "cry-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of Warcry Rally, here Carapace Chitter",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 216,
+     "quote": "Tell (3 poses): rears high onto its four hind legs, cobalt belly exposed; drums its front legs rapidly against its gold-trimmed wing-cases; throws mandibles wide and vibrates its parted shell plates"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_crystrike",
+   "piece": "cry-strike",
+   "figures": 2,
+   "keys": [
+    "cry-strike-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the release of Warcry Rally",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 216,
+     "quote": "Strike (1 impact pose across 0.5 s): resonant tremor wave starts outward to 2.5 L (Hit)"
+    }
+   ],
+   "pick": "the tremor wave is the effects'; the key is the body at the instant it starts.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cryrecovery",
+   "piece": "cry-recovery",
+   "figures": 4,
+   "keys": [
+    "cry-recovery-1",
+    "cry-recovery-2",
+    "cry-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of Warcry Rally",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 216,
+     "quote": "Recovery (3 poses across 0.6 s): front legs drop onto the sand; wing-cases snap shut; lowers head to resume its scuttle"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_deatha",
+   "piece": "death-a",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the death, its first three keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 210,
+     "quote": "1: 0.12 s hitstop freeze with a dust ring. 2: gold shell ridge cracks down the centre. 3: antennae snap limp onto the floor. 4: giant scarab tips onto its side, legs curling tight. 5: shell plates flatten into sand-covered shards. 6: shards fade into desert grit over 1.0 s"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_deathb",
+   "piece": "death-b",
+   "figures": 4,
+   "keys": [
+    "death-4",
+    "death-5",
+    "death-6"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the death, its last three keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 210,
+     "quote": "1: 0.12 s hitstop freeze with a dust ring. 2: gold shell ridge cracks down the centre. 3: antennae snap limp onto the floor. 4: giant scarab tips onto its side, legs curling tight. 5: shell plates flatten into sand-covered shards. 6: shards fade into desert grit over 1.0 s"
+    }
+   ],
+   "pick": "the card's six poses as six keys on two sheets: the first is the body struck rigid for the hitstop, the last is the low remains the code fades; the dust ring, the dust and the fade are laid by code and by the effects, not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_hookrecovery",
+   "piece": "hook-recovery",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the tip of the last figure's antenna was cut off by the right edge of the picture. All four figures stand whole inside the picture, with a clear empty margin between the first figure and the left edge and between the last figure and the right edge; draw the figures a little smaller if that is what it takes."
+  }
+ ],
+ "built": {
+  "keys": 32,
+  "keyNames": [
+   "cry-recovery-1",
+   "cry-recovery-2",
+   "cry-recovery-3",
+   "cry-strike-1",
+   "cry-tell-1",
+   "cry-tell-2",
+   "cry-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4",
+   "death-5",
+   "death-6",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "hook-recovery-1",
+   "hook-recovery-2",
+   "hook-recovery-3",
+   "hook-strike-1",
+   "hook-tell-1",
+   "hook-tell-2",
+   "hook-tell-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "rest-1",
+   "rest-2"
+  ],
+  "sheets": [
+   "original/t1_cryrecovery.png",
+   "original/t1_crystrike.png",
+   "original/t1_crytell.png",
+   "original/t1_deatha.png",
+   "original/t1_deathb.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_hookstrike.png",
+   "original/t1_hooktell.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_rest.png",
+   "original/t2_hookrecovery.png"
+  ],
+  "clips": {
+   "move": 3,
+   "entry": 3,
+   "rest": 2,
+   "open": 2,
+   "flinch": 2,
+   "hook-tell": 3,
+   "hook-strike": 1,
+   "cry-tell": 3,
+   "cry-strike": 1,
+   "cry-recovery": 3,
+   "death": 6,
+   "hook-recovery": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-sand-skitterer-crop.png",
+   "measure": "width",
+   "px": 525,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "mass"
+ },
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 4, 2026, 2:00 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN16-1-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1536,
+   "h": 1024,
+   "bytes": 1936505,
+   "sha256": "e49d71000dbfa9b3c43ad4c9616ad658e52d37dc034cfe909cd53771ac421d69",
+   "kept": true,
+   "why": "KEPT as the first look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; heavier gold plates behind the head. The inside of the mouth is dark red, as the regular's is. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:00 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2138,
+   "h": 735,
+   "bytes": 832817,
+   "sha256": "9f5dceaa48e491ba45073274f952c4b00e0b4740940e1b898e3f1cd1857a8056",
+   "kept": true,
+   "why": "KEPT: three keys of the scuttle that differ in the legs' reach, the shell at one height; legs and antennae as thick and dark as the look's. MEASURED: the tool gave 2138x735 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2079,
+   "h": 756,
+   "bytes": 842823,
+   "sha256": "f4186a97d67dd89034f2d41ae595fee6b4a2ca29cff353b42b857f3635f73545",
+   "kept": true,
+   "why": "KEPT: low and thrust forward with the mandibles open; the scramble with the front tilted up; the halt, level and braced. In the scramble the antennae stand up and forward, not back over the shell: taken, the pose reads. MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:00 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2172,
+   "h": 724,
+   "bytes": 990127,
+   "sha256": "4bb1a52946ac89d16436ae696d4621e803f07e54f8879e5b194f5f8331d6212e",
+   "kept": true,
+   "why": "KEPT: the low braced stance and the same risen a little on straighter legs with the antennae wider. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1594373,
+   "sha256": "f51d64a56143b333b948e06a5a569e926810b07f875cae86b195734e6c64b5a1",
+   "kept": true,
+   "why": "KEPT: belly flat with the antennae's tips on the ground; then the wing-cases parted with a dark gap and the mandibles slack. Reads as spent and open. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1169855,
+   "sha256": "cee2c67679b30ba1a1016c5737106d8cb4972604dce8816223df884ca0f5b479",
+   "kept": true,
+   "why": "KEPT: the front knocked up with the two front legs curled in and the head thrown up; then down and braced on all six. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hooktell",
+   "piece": "hook-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hooktell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 892231,
+   "sha256": "65b9e84cc4947cff938a46b6d1cc7b15e5bac8ca900a5a1fa6f0e82e881815c8",
+   "kept": true,
+   "why": "KEPT: planted wide; the mandibles spread like open tongs with the antennae laid back; the held coil with the shell tilted up. Each a different silhouette. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookstrike",
+   "piece": "hook-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hookstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1068073,
+   "sha256": "77e058a9b45221804611ecf7329f69562b4639e29a101c71cbed6cd4ba11d98a",
+   "kept": true,
+   "why": "KEPT: the head shot forward and the mandibles shut to one point at the very front. The antennae are forward, not back as asked: taken for an impact pose of a tenth of a second. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookrecovery",
+   "piece": "hook-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hookrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 888151,
+   "sha256": "1359a1f72b79155fa042f62a02b41b3117a6287c8b1520b35e72cf4420d76707",
+   "kept": false,
+   "why": "NOT KEPT after all: the tip of the last figure's antenna is cut by the right edge of the tool's canvas (13 solid px on that edge, MEASURED by book.py); take 2 asks the same with a margin. AS BOOKED: KEPT: the head too far forward and down with the mandibles on the ground; lifting; level in the walking stance. None reads as a wind-up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; 13 solid pixels on a canvas edge."
+  },
+  {
+   "file": "t1_crytell",
+   "piece": "cry-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_crytell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1182375,
+   "sha256": "4a785577f629fc2d7f37723ac0143eac7e40440978b13d570e21c84064a9b635",
+   "kept": true,
+   "why": "KEPT: reared tall on the hind legs with the segmented belly in sight; the front legs struck on its own wing-cases; held with the head up, the mandibles open and the wing-cases parted. Much taller than any other key: the call's tell reads at once. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crystrike",
+   "piece": "cry-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_crystrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 971886,
+   "sha256": "baeecb60b2d29802e13099b9e3062f87e661ced380fd47ccbfc6c1618bd259cd",
+   "kept": true,
+   "why": "KEPT: come down hard, the front legs stamped far out in front, the mandibles wide, the antennae flung. The wing-cases are shut, not parted as asked: taken. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cryrecovery",
+   "piece": "cry-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cryrecovery",
+   "w": 2155,
+   "h": 730,
+   "bytes": 836442,
+   "sha256": "3bd6b1abd82519c606c08f37394f909db259463949beec63f8ec6cda309bd632",
+   "kept": true,
+   "why": "KEPT: the front legs loose and bent; the shell whole; the head lowered into the walking stance. MEASURED: the tool gave 2155x730 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_deatha",
+   "piece": "death-a",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_deatha",
+   "w": 2172,
+   "h": 724,
+   "bytes": 893195,
+   "sha256": "f4f55ce968f96defcdcfe50d1911cb5130d59a1b01d9ffcf1af3af9d1fb54bd6",
+   "kept": true,
+   "why": "KEPT: struck rigid on stiff straight legs; the middle ridge split by a dark crack; the antennae fallen flat with the legs giving way. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_deathb",
+   "piece": "death-b",
+   "take": 1,
+   "at": "Dec 4, 2026, 4:02 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_deathb",
+   "w": 2172,
+   "h": 724,
+   "bytes": 694365,
+   "sha256": "8b31f349b0e9ca0554cc7573183b747300ac062a42d6e64fe0fbe25159cfc5a9",
+   "kept": true,
+   "why": "KEPT: on its side with the pale underside toward the viewer and the legs curled; the shell fallen flat; a lower scatter of shell plates. MEASURED: the tool gave 2172x724 where 16:9 was asked; 6 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_hookrecovery",
+   "piece": "hook-recovery",
+   "take": 2,
+   "at": "Dec 4, 2026, 4:04 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-sand-skitterer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_hookrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 750983,
+   "sha256": "931e336a756ea377763a57c40698c7e38a7c11ad94627a9e4c002bb9d49cbe46",
+   "kept": true,
+   "why": "KEPT: all four figures whole with a margin; the head too far forward and down; lifting; level in the walking stance. None reads as a wind-up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "cry-recovery-1",
+  "cry-recovery-2",
+  "cry-recovery-3",
+  "cry-strike-1",
+  "cry-tell-1",
+  "cry-tell-2",
+  "cry-tell-3",
+  "death-1",
+  "death-2",
+  "death-3",
+  "death-4",
+  "death-5",
+  "death-6",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "hook-recovery-1",
+  "hook-recovery-2",
+  "hook-recovery-3",
+  "hook-strike-1",
+  "hook-tell-1",
+  "hook-tell-2",
+  "hook-tell-3",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "rest-1",
+  "rest-2"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

@@ -2,6 +2,169 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS 4 rev a: O430 (a level's two lesson beats) and O651's shot (Dec 4, 2026, 6:35 PM MT)
+
+Built on the joined head of trial/t42, 5e31edd518ab8d16a68fa4fbc59fb46dfb8a02d8, by two merges (0c5d24b8 of the
+cut 4948a563, 7d27e96b of the joined head; no rebase, no force). Two new test files of my own; NO file of the
+game is changed; src/data/MANIFEST.json NOT moved (MEASURED: `git diff --quiet 4948a563 HEAD -- src/data/MANIFEST.json`, exit 0).
+Named before building to the enemies' builder and the lead (4:44 PM MT); the lead's yes of 4:45 PM MT.
+
+- tests/sim/director/lesson-two-beats.test.ts (O430), 6 tests. LA1.2 and LA1.3, the first two levels of the
+  first land with two lesson minutes, ridden whole through both in the director's bed (driver.ts, makeBed),
+  seed 20261202. Asks: the second beat begins on its minute with its own role; the first beat's note is
+  cleared at it; the second role's first tell is noted the tick after it stood; one warning of the new role
+  at most; the new role and the Swarmer alone arrive; the role's debut lies in its beat.
+  MEASURED (the file's own printed lines): LA1.2: beat 1 Heavy Shieldbearer from tick 3600, no tell (10
+  arrive), beat 2 Skirmisher from 10800, first tell 11014, noted 11015. LA1.3: beat 1 Sapper, first tell 3812,
+  noted 3813; beat 2 Telegraphed Charger from 10800, first tell 11072, noted 11073. 11,881 ticks a ride.
+  RULE-OFFS, MEASURED by scratch mutations of src/sim/director/index.ts, each restored and compared by `cmp`:
+  the note not cleared at the new beat: 2 failed of 6; the first lesson alone begun: 3 failed of 6; the bound
+  `tick >= lessonUntil` of noteLessonTell dropped: 6 passed, so that bound is NOT ASKED by this file.
+  THE HEAVY SHIELDBEARER'S NO-TELL is the bed's, not the game's: MEASURED in the whole game's loop (a scratch
+  test, deleted), LA1.2, riders all and expected, seeds 0 and 1: its first tell stood inside its beat at ticks
+  3873, 3953, 3909, 4059. In the director's bed the knight stands still and it never comes to its card.
+- tests/sim/enemies/sand-ridges-shot.test.ts (O651, the shot), 10 tests. The real enemies' module, the real
+  weapons' module and the field's own barriers, stepped in the loop's order; the ridge laid by the rule's own
+  call a tell before the shot stands in its footprint; the test raises no barrier and moves no shot.
+  - A FINDING, pinned as built: a Skirmisher's live bolt in the footprint when the tell ends is a damage
+    shape within the way-out width of both tips (ridges.ts, tipOpen, asked again at the tell's end by
+    routeRound, the lead's PICK of Dec 3, 11:45 AM MT), so the ridge CRUMBLES: no crest on any tick, and the
+    bolt flies its whole way as with no ridge. MEASURED by a probe (scratch print in ridges.ts, restored): at
+    the tell's end overlapped false, clearOfSolids true, both tips shut. The same ridge with no Skirmisher on
+    the field rises and stops shots (the fifth test). So on the Sunscorched Sands an enemy's bolt crossing
+    the bracket at the tell's end cancels the ridge; a crest never rises on an enemy's shot.
+  - The Longbow's arrow: the crest rises on it; on the tick of the rise the arrow is shown with no stretch at
+    the place it stood, and is gone on the next; no arrow past that place and no hit on the foe behind while
+    the crest stands; arrows fly to the foe again after the crest's last tick.
+  RULE-OFFS, MEASURED the same way: weapons/frame.ts shotStop deaf to a stretch that begins inside a barrier:
+  2 failed of 10; ridges.ts tipOpen deaf to a live damage shape: 2 failed of 10; the ridge's barrier raised
+  with stopsShots false: 3 failed of 10. Each file restored, `cmp` equal.
+- PICKS: 5. Four stand from before (src/sim/enemies/flier.ts two, crow.ts, sapper.ts). One new, in
+  tests/sim/enemies/sand-ridges-shot.test.ts: ENEMIES-behaviours.md l.564 names the near edge and nothing of
+  a shot already inside when the crest rises; pinned as the build has it, the arrow ends where it stood.
+- MEASURED, ALONE (nothing beside them on this machine):
+  - WHOLE RUN 1, on 249e86399f7b0508f7c086bae66dbef82fd7504c (the bare cut 4948a563 and my two files),
+    `nice -n 15 npm test`, 5:14:12 to 5:53:48 PM MT: exit 1; 1092 files: 1087 passed, 5 failed; 17,325 tests:
+    17,210 passed, 16 failed, 78 skipped, 15 todo, 6 expected fail. The five files are the five the lead
+    named at 5:50 PM as the bare cut's own (tests/world/sheets/held and passed, tests/world/kit/ui_kit and
+    ui_kit.side, tests/ui/paint-hold-ride) and no other.
+  - WHOLE RUN 2, on 7d27e96bf1889967e556bb6222ee2806d56a1bb1 (run 1's sha merged with the joined head
+    5e31edd5), `nice -n 15 npm test`, 5:54:40 to 6:32:30 PM MT: exit 0; 1092 files: 1092 passed, 0 failed;
+    17,316 tests: 17,217 passed, 0 failed, 78 skipped, 15 todo, 6 expected fail.
+  - `npm run build` on 7d27e96b, 6:32:48 to 6:33:02 PM MT: exit 0, built in 6.68 s.
+  - `npx tsc --noEmit` on 7d27e96b: exit 0.
+  - The two files alone on 7d27e96b: 2 files passed, 16 tests passed, 19.83 s; the lesson file alone twice
+    before: 20.93 s and 20.07 s; the ridge file alone twice: 0.68 s and 0.79 s.
+  The sha handed in is this report's commit over 7d27e96b: it adds this file alone.
+- NOT DONE:
+  - O430: a tell that comes after a beat ended un-noted is not live in either ride (the bound above); the
+    first role standing in a tell inside the second beat before the second's own: 0 ticks in both rides.
+  - O651: the "small sand puff" has no event to ask (the row's own line). The Skirmisher's own stop at a
+    crest it began inside is not reached as built (the ridge crumbles first), so it is not asked. Of the
+    knight's floor-level shots the Longbow's alone is played; of the enemies', the Single Bolt alone.
+  - The row's other lines ask code, none built here.
+- QUESTION, with my pick: a bolt in the bracket at the tell's end cancels the ridge. My pick: leave it as
+  built (it is the route's test of l.561 as the lead picked it) and keep the pin; ridges.ts is the land
+  rules' and I laid no line in it.
+
+## THE LEAD'S ORDER OF 3:53 PM: the owed rows read, and the two tasks in their place (Dec 4, 2026, 4:43 PM MT)
+
+- TAKEN by the lead at 3:53 PM MT for the round after: HELPER ROWS 3 rev a 908839130bc21393fb679ae47abca3f23cc8df82.
+  This commit over it holds this section alone; it is no hand-in.
+- THE OWED ROWS. Read: work/OWED.md at agent/phase2-map d01a0c5c (rev 98; 734 open, 225 wait on nothing), by
+  `git show`. Of the 225, the rows of the weapons' and the enemies' folders (C 1, C2 1, D 23, D2 3), each read
+  whole, and every other row searched for the words of a test owed in those folders. The rows that wait on
+  nothing AND ask a test in the weapons' or the enemies' tests, as they stand on trial/t41 19c2c122:
+  - O430 (D's): "the lesson of a level with two beats (Lesson A and B) is played by no test of a ride of such
+    a level". STATED by grep: tests/sim/director/lesson.test.ts rides the first level alone ("this level has
+    one lesson minute with a beat"); no test of tests/ rides a level with a second lesson's beat.
+  - O651 (D's): "A ridge that rises on a body or on a shot already inside it: not played by a test". STATED by
+    reading tests/sim/enemies/sand-ridges.test.ts: the body is played now (l.340, l.377: the rider, a ground
+    body on the bracket at the tell's end); a shot inside the footprint when the crest rises is not. The
+    row's other lines are code not built (no test alone), and its "ride test with two lesson beats" is O430.
+  - O1125 (D2's), the Huntsman's walk: NOT standing: STATED by D2's report (ELITES 26, d2cbec92, "the
+    Huntsman's walk, a test alone"), in trial/t41 (tests/sim/enemies/elites/glamour-pair.test.ts l.185 on).
+  - O347 is mine and built (in cdebef39, landed with the round). O1155 (the grid) is D's by the lead's word of
+    9:25 AM. O1229 is the weapons' builder's mend. The rest of D's 23 ask code, a count or a hand-in.
+  TWO stand, fewer than three: so the lead's two tasks, below. MY PICK for after them: O430 and the shot of
+  O651, each a new test file of my own, red first, named to the enemies' builder and the lead before I build.
+- TASK 2, the scaffold's builder's 3e5dd274e7fad6e368d6922a40432b94cca83d52 ("A STORED RIDE: STATED not
+  moved; NOT MEASURED by a replay"). MEASURED: `nice -n 15 npm run replay` on that sha, detached in my clone,
+  ALONE, 3:55:58 to 4:26:25 PM MT: exit 0; "PASS 9 of 9 replays equal at every checkpoint and at the end, and
+  at 30, 60, 120 pictures a second"; 0 lines of FAIL (/tmp/sb-replay.raw). The nine: replays/ la1-1-all-seed-0,
+  la1-1-none-seed-0, la1-1-none-seed-3; judged/ la1-1-none-seed-20261202 in four windows, la1-1-none-seed-
+  20261203 in two. Mailed to the lead and to the scaffold's builder at 4:27 PM. The report's head 495aa3ce
+  over that sha: not replayed.
+- TASK 1, the live Lit Fuse on LA7.3 itself. MEASURED by the scratch copy of the wave test (never committed),
+  on 90883913 (the round's head 19c2c122 with my test), the all-upgrades rider, 4:26:57 to 4:42:03 PM for
+  seeds 28 to 155, with the 28 rides of 2:44 PM (seeds 0 to 27, on aff077ff, the same src/): 156 rides of
+  LA7.3, seeds 0 to 155. In their first fights 495 blasts of a Sapper: 475 Dead Fuses, 20 live. ONE SEED
+  CARRIES IT: seed 74, tick 15,480: a live Lit Fuse of a `helper` with the Duchess's body in its disk, zone
+  0, one hit of no weapon of 36.1248 (the test's own expects held on that tick). No other of the 156: the
+  next nearest live blast stood 2.39 L from her (reach 1.35 L and her hurt radius 0.8 L, read off the
+  hazard and the body). 11 Dead-Fuse cases beside it. The rider `expected`, 16 rides: none (above).
+  NOT PINNED as a test, my pick: 1 ride of 156 carries it, so a rev that moves LA7.3's rides would turn a
+  test of it red with about a quarter of an hour of rides to find the next seed, where LA7.8's test holds
+  the same rule on a live fuse with 8 seeds of 16. To pin it is one line: `ride(LEVEL, 74, true)`.
+- FOR THE SOUND (its mail of 4:16 PM, by the lead's order, "for your eyes"): answered at 4:29 PM, STATED from
+  the code, nothing run: the bed's EveryTickRider flees every body within a quarter of the view's width, so
+  no foe enters the Censer's circle, none stands on the Lance's or the Horn's facing, and no hit is taken for
+  a block; each of its 13 lines has a sender (censer.ts l.55 and l.30 to l.33; iron_bulwark.ts l.28, l.123;
+  unbroken_charge.ts l.130 to l.137; rider/index.ts l.1311).
+- NOT DONE: nothing of O430 or O651 is built. No whole run in this section (no code in it).
+
+## THE LIVE LIT FUSE OF A WAVE-BROUGHT SAPPER (the lead's yes of 2:47 PM; Dec 4, 2026, 3:36 PM MT)
+
+- THE BASE. a43dfa75: `git merge --no-ff origin/main` of a54155291fac91162d53f0ffaf8e611070722d58 (the
+  landing): no file under src/ over cdebef39. 5af1acb1: `git merge --no-ff origin/trial/t41` of
+  19c2c122991fa47588853dd9fd7093ef282a8f51, by the lead's mail of 2:56 PM MT ("ONE sha that holds 19c2c122 by
+  a merge"). No conflict in either. MEASURED: the tree of 5af1acb1 is the trial's own,
+  5666da173c516b3f5026df0cbe8d858ff2d03889 (`git rev-parse HEAD^{tree}`; `git diff --cached origin/trial/t41`
+  before the merge's commit: nothing). src/data/MANIFEST.json: not moved by me.
+- e00d284d032a924981703409d2980d9d4f684a18: ONE FILE over the trial's head,
+  tests/sim/enemies/sapper-boss-wave.test.ts (+46, -9). Its `ride` takes the level and a flag `lit`; a second
+  test rides LA7.8 (the Dread Spore Duchess's first fight, game-plan/ENEMIES-bosses.md l.1123), the
+  all-upgrades rider, nothing put, killed or set, and ends on the first tick a Sapper of the fight goes off
+  by its own Lit Fuse, alive, with the boss's body in the disk: one hit of no weapon of the zone's raw damage.
+  No line of src/. No number of the game typed (the seeds are names of rides; the limit is `RIDE_LIMIT_MS`
+  times the list's length).
+- WHY LA7.8. MEASURED by a scratch copy of the test (never committed; /tmp/live/zz_live.keep), on the list's
+  head aff077ff, 2:44 to 2:54 PM MT:
+  - LA7.3, rider `all`, seeds 0 to 27: 105 blasts of a Sapper in the fight, 100 Dead Fuses and 5 live; a
+    case on seeds 8, 12, 21, each a Dead Fuse; the 5 live blasts 2.39 L to 3.40 L from the Duchess, reach
+    1.35 L and her hurt radius 0.8 L (read off the hazards and the body, not typed anywhere).
+  - LA7.3, rider `expected`, seeds 0 to 15: no ride came out of its first fight (0 of 16); 11 blasts in it, no
+    case. Dropped.
+  - LA7.8, rider `all`, seeds 0 to 15: 111 blasts, 46 live; 13 ticks of a live Lit Fuse with the boss in the
+    disk, on seeds 2, 7, 9, 10, 11, 12, 13, 14 (8 of 16), each a `helper`, zone 0, hit 41.2368; 17 Dead-Fuse
+    cases beside them. The test's list holds those eight first (9, 14, 10, 13, the earliest ticks, in front).
+  aff077ff to 19c2c122 moves no file under src/, tests/sim/enemies/ or bots/ but bots/README.md (`git diff
+  --stat`), so the rides are the same: on e00d284d seed 9 brings the case at tick 14,152, the tick the
+  scratch copy named on aff077ff.
+- MEASURED, red first on the union (sapper.ts of c4e49921 put in place, 2:56 PM, restored, `cmp` byte for
+  byte): 2 failed of 2. "LA7.8, seed 9, tick 14152: one hit of no weapon for each blast that holds the boss's
+  body: expected +0 to be 1"; "LA7.3, seed 8, tick 13131: ..." the same. With my mend, 2:57 PM: 2 passed of 2
+  (13,687 ms and 18,532 ms).
+- MEASURED, whole run ALONE, `nice -n 15 npm test` on e00d284d, 2:58:16 to 3:34:22 PM MT: exit 0.
+  1,047 of 1,047 files passed; 16,569 tests passed, 0 failed, 6 expected fail, 78 skipped, 15 todo; 2,158 s
+  (/tmp/rows2f-whole.raw). No red file. Mine in it: sapper-boss-wave 2 of 2 (34,242 ms), sapper-boss-ride 18
+  of 18, sapper-boss 3 of 3, flier-root-push 7 of 7, crow-root-push 6 of 6, burrower-root-push 2 of 2.
+  Nothing beside the run but the wait on its log.
+- MEASURED: tsc 0 on the union with the test (2:56 PM). `npm run build`, alone, 3:34:42 to 3:34:59 PM: exit 0.
+  A first build at 3:34:29 was ended by my own tool after four seconds (exit 143, "Terminated", no word of
+  the disk); run again alone as the rule says.
+- MEASURED before the work, on the list's head aff077ff itself (detached, alone, 2:40 to 2:43 PM): tsc 0;
+  the quick list 131 of 131 files, 3,187 passed, 1 skipped; the wave test's first list stood.
+- STATED: over my mends the trial holds the enemies' later lines in flier.ts (a96daf14) and crow.ts
+  (21f53bbc); my tests pass with them (the whole run above).
+- NOT DONE: `npm run replay` not run on the union (a test file alone over the trial's head, whose nine rides
+  the capture made anew). No live Lit Fuse case on LA7.3 itself: none came in 28 rides.
+- KNOWN: the second test is a ride as the first is: a rev that moves LA7.8's rides may turn it red with "the
+  rides moved; pick seeds anew"; 8 of 16 seeds bring a case today.
+- PICKS: none new. The four of cdebef39 stand (flier.ts two, crow.ts one, sapper.ts one). Questions held for
+  the manager: none.
+- DISK: the two scratch worktrees removed at 12:49 PM; 12 GB free at 3:35 PM.
+
 ## ON THE LARGER TRIAL'S HEAD (the lead's 11:58 AM; Dec 4, 2026, 12:41 PM MT)
 
 - a10abb5ee491ad762e39cd2fa1f0c97f629d03a8: `git merge --no-ff origin/trial/t39` of

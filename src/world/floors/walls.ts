@@ -203,10 +203,39 @@ export function gatePainter(part: string): WorldPainter {
   };
 }
 
+/**
+ * THE WALL AND ITS FOOT (the lead's ruling of Dec 4, 2026, 1:25 PM MT; kit/REQUESTS.md R99, R116). The scene
+ * lists a map's walls after the marks and under every body, so a mark that laps onto a wall is covered by it;
+ * what a wall laid on the ground's side of its face (its thrown shade, the stones and flowers at its foot)
+ * covered a mark on ground a body can stand on (MEASURED Dec 4, 2026: opaque to 0.66 L inside on every side).
+ * So a wall is laid twice, by two painters and from two sets of frames of one part:
+ *  - THE WALL (`wallPainter`, the item as the scene lists it today): the ground beyond, the run, the corners.
+ *    Every picture and box of it ends on the bound: nothing of it lies inside the legal ground.
+ *  - ITS FOOT (`wallFootPainter`, the same item with the form MAP_WALL_FOOT, listed by the scene after the
+ *    ground and before the marks): each piece's foot (the frame `<piece>_foot`, cut from the piece on its face
+ *    line by assets-src/walls-la1/make.py, cut_at_face), the floor's small things at the foot, the corners'
+ *    feet. All of it on the ground's side of the face.
+ * A pack that predates the cut holds the pieces whole and no foot: then the wall lays them as before and the
+ * foot lays the small things alone.
+ */
+export const MAP_WALL_FOOT = 'foot';
+/** What make.py adds to a piece's name for its foot, and for the part of a corner under the face line that is the wall's. */
+export const FOOT_FRAMES = { foot: '_foot', side: '_side' } as const;
+
 /** The gates' painter of the game: beside the wall's pictures of the part walls-la1. */
 export const mapGate: WorldPainter = gatePainter(WALLS_PART);
 
+/** The wall's painter: the ground beyond, the run and the corners; nothing inside the legal ground (see MAP_WALL_FOOT). */
 export function wallPainter(part: string, hand: WallHand): WorldPainter {
+  return layer(part, hand, false);
+}
+
+/** The painter of a wall's foot: the pieces' feet, the floor's small things, the corners' feet; all inside the legal ground. */
+export function wallFootPainter(part: string, hand: WallHand): WorldPainter {
+  return layer(part, hand, true);
+}
+
+function layer(part: string, hand: WallHand, foot: boolean): WorldPainter {
   const name = (frame: string): string => `${part}/${frame}`;
   return (item: WorldItem, sink: WorldSink): void => {
     const side = hand.side(item);
@@ -248,7 +277,7 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     // 1r. Past a Bridge's rail lies no land: the river, lower than the deck. One box of the water's own colour
     // over the floor that lies there, and the river's tile side by side over it from the face line outward (the
     // rail's own picture holds the shade of the drop under its outer face). No thing of the land, no dusk.
-    if (rail && face !== null) {
+    if (!foot && rail && face !== null) {
       const r = WALL_LOOK.river;
       sink.add('box', item.x, item.y, right - left, bottom - top, 0, r.colour, 1);
       const tile = name(RAIL_FRAMES.river);
@@ -263,7 +292,7 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     }
     // The things of the land that stand past the wall, laid first so that the dusk lies over them: each past
     // the wall's own picture (the part of the run that lies outward of its anchor), its foot toward the field.
-    if (!rail && face !== null && y1 > y0) {
+    if (!foot && !rail && face !== null && y1 > y0) {
       const p = WALL_LOOK.past;
       const deep = !run ? 0 : along ? (side === 'y0' ? run.hL * run.ay : run.hL * (1 - run.ay)) : side === 'x0' ? run.wL * run.ax : run.wL * (1 - run.ax);
       const salt = WALL_LOOK.seamSalt + (side === 'x0' ? 5 : side === 'x1' ? 6 : side === 'y0' ? 7 : 8);
@@ -285,12 +314,12 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
       }
     }
     // The dusk: one box over the floor that lies there and over the things.
-    if (!rail && y1 > y0) sink.add('box', item.x, (y0 + y1) / 2, right - left, y1 - y0, 0, dusk.colour, dusk.alpha);
+    if (!foot && !rail && y1 > y0) sink.add('box', item.x, (y0 + y1) / 2, right - left, y1 - y0, 0, dusk.colour, dusk.alpha);
     if (face === null) return;
     // The steps into the dusk: each a box from `d` past the face to the wall's far side. The wall along x
     // lays, at each closed end, the corner's part of the same step (as far past the side's face as `d`).
     const outward = side === 'x0' || side === 'y0' ? -1 : 1;
-    for (let i = 0; !rail && i < dusk.steps; i++) {
+    for (let i = 0; !foot && !rail && i < dusk.steps; i++) {
       const d = dusk.fromL + i * dusk.stepL;
       if (along) {
         const far = outward < 0 ? top : bottom;
@@ -321,12 +350,17 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
       for (let i = first; o + i * step < (hi ?? to) - 1e-9; i++) {
         const at = o + i * step;
         if (at + step <= from) continue;
-        // Each run's own anchor (the pack's) lies on the face line: the wall outward of it, its shade inward.
+        // Each piece's own anchor (the pack's) lies on the face line: the wall outward of it, and inward its
+        // foot, a frame of its own with its anchor on the same point (as long along the run, by the same cut).
         let off = 0;
         for (const c of cut) {
           const len = (along ? c.f.wL : c.f.hL) * k;
-          if (along) sink.picture(c.frame, at + off, face, len, c.f.hL, 0, WHITE, 1, 0, c.f.ay);
-          else sink.picture(c.frame, face, at + off, c.f.wL, len, 0, WHITE, 1, c.f.ax, 0);
+          const frame = foot ? `${c.frame}${FOOT_FRAMES.foot}` : c.frame;
+          const f = foot ? frameInfo(frame) : c.f;
+          if (f) {
+            if (along) sink.picture(frame, at + off, face, len, f.hL, 0, WHITE, 1, 0, f.ay);
+            else sink.picture(frame, face, at + off, f.wL, len, 0, WHITE, 1, f.ax, 0);
+          }
           off += len;
         }
       }
@@ -335,7 +369,7 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     // 3. The foot, on the floor's side of the face: the small things.
     const a = Math.max(from, lo ?? from);
     const z = Math.min(to, hi ?? to);
-    if (run) {
+    if (foot && run) {
       const t = WALL_LOOK.tuft;
       const salt = WALL_LOOK.seamSalt + (side === 'x0' ? 1 : side === 'x1' ? 2 : side === 'y0' ? 3 : 4);
       for (let c = stepsTo(a, 0, t.cellL); c * t.cellL < z; c++) {
@@ -346,8 +380,8 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
         if (!f) continue;
         const at = (c + share8(h, 8)) * t.cellL;
         if (at < a + f.wL / 2 || at > z - f.wL / 2) continue;
-        // Against the wall's foot: its middle a little into the field from the face line, so that a part of
-        // it lies over the foot and breaks the straight line of the face.
+        // Against the wall's foot, all of it on the ground's side of the face line (look.ts, `inShare`): the
+        // wall is laid later and over the marks, and would cut what of it lay past the line.
         const inward = side === 'x0' || side === 'y0' ? 1 : -1;
         const out = share8(h, 16) * t.outL;
         const sx = (h & 1) === 0 ? f.wL : -f.wL;
@@ -364,8 +398,13 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
         const x = ends[e];
         const f = frameInfo(name(pair[e]!));
         if (x === null || x === undefined || !f) continue;
-        // The corner's own anchor (the pack's) lies on the legal ground's corner.
-        sink.picture(name(pair[e]!), x, face, f.wL, f.hL, 0, WHITE, 1, f.ax, f.ay);
+        // The corner's own anchor (the pack's) lies on the legal ground's corner: the wall's parts of it (the
+        // tower, and what lies under the face line past the side's face) or its foot, each on that point.
+        for (const more of foot ? [FOOT_FRAMES.foot] : ['', FOOT_FRAMES.side]) {
+          const frame = name(pair[e]! + more);
+          const g = frameInfo(frame);
+          if (g) sink.picture(frame, x, face, g.wL, g.hL, 0, WHITE, 1, g.ax, g.ay);
+        }
       }
     }
   };
@@ -373,3 +412,6 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
 
 /** The map wall's painter of the game: the part's pictures, the side by the item's own place (sideOf). */
 export const mapWall: WorldPainter = wallPainter(WALLS_PART, { side: sideOf });
+
+/** The painter of a map wall's foot in the game (the wall's item with the form MAP_WALL_FOOT). */
+export const mapWallFoot: WorldPainter = wallFootPainter(WALLS_PART, { side: sideOf });

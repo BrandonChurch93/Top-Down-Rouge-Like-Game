@@ -422,6 +422,36 @@ export interface WorldItem {
     readonly wedges?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
   } | undefined;
   /**
+   * kind hazard: THE LINE (R123; the lead's rulings of Dec 4, 2026, 4:36 and 4:57 PM MT and its order of
+   * 4:56 PM MT: "the item is listed a second time by the scene, after the last body's things and before the
+   * first health mark, to be painted as the pale edge alone"; the pale edge is the plan's, game-plan/
+   * GAME-PLAN-settings.md l.137, the last of the order of painting). On that SECOND item, and on it alone,
+   * `line` is true: a painter paints of it the mark's pale edge and nothing else of the mark. The second
+   * item is the first with this word: every field of the mark stands on it as on the first, the same
+   * numbers of the same picture (its places and sizes, `look`, `form`, `t`, `liveAt`, `endAt`, `mark`,
+   * `cut`, `hole`, `paintCut`, `maker`), so a painter keeps no memory of the first to paint the second.
+   * Absent: on a hazard's first listing, which is painted as it always was, and on every other kind; there
+   * is no false. Which hazards are listed a second time, and in which pictures, is the scene's to say by
+   * the ruling. A painter of the kind hazard reads the word from the rev that lists a second item: one that
+   * does not would paint the whole mark again, over the bodies. Where the edge is laid and where it is left
+   * out is the marks' painter's (see `maker`, and `laidBox` of the sink).
+   * PICK (GAME-PLAN-settings.md l.137 names the pale edge and no way to say it of an item; the order: "Flag
+   * or field: your pick"): a field of the item and not a bit of `WorldFlags`. A bit's value lives twice, in
+   * the scene and in `FLAG` of src/world/index.ts, and would ask a second file; this field stands alone. To
+   * undo: take the field out and give `WorldFlags` a bit.
+   */
+  readonly line?: true | undefined;
+  /**
+   * kind hazard (R123, as `line`: "the maker's id, optional (a boss's mark or a field's has none)"): the id
+   * of the body that laid the mark, the `id` of its own item of the kind enemy: the rules' `Hazard.ownerId`
+   * (src/sim/contract/types.ts) where `Hazard.owner` is 'enemies' and a body made it. On both listings of
+   * the hazard, the same number. Absent: on a boss's mark and on one of the field (no body of the row enemy
+   * made it), and on every other kind; a reader never takes an absent maker for the id 0. It is the id the
+   * sink's `laidBox` is asked with. The body may be gone from the picture while its mark still stands: the
+   * id is given all the same, and `laidBox` then answers null.
+   */
+  readonly maker?: number | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
@@ -494,6 +524,21 @@ export interface WorldSink {
    * or false, laid over. A frame the register does not hold is not drawn.
    */
   picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
+  /**
+   * A frame's SHAPE in one colour, made at the draw (the scene's builder's ask of Dec 4, 2026, 6:50 PM MT,
+   * built on its own sink for the flash of a struck body, the lead's order of 1:21 PM MT; the lead's ruling
+   * of 6:52 PM MT: the scene's own name and form): the frame's own alpha in the colour `colour` (0xRRGGBB,
+   * as `add` and `wash` name it) at the strength `alpha`, laid where and as `picture` lays the frame: the
+   * same frame by its name in the register, the same place, size, mirror, turn and anchor, and `add` as
+   * there. The numbers are `picture`'s own in `picture`'s order; where `picture` takes a tint, this takes
+   * the one colour every painted px of the frame is laid in, each at its own alpha times `alpha`. Nothing
+   * of the frame's own colours is seen. No picture is made of it and none is kept. A frame the register
+   * does not hold is not drawn.
+   * Absent: this sink cannot make it (a sink that measures; a sink that cuts a picture), and a painter then
+   * lays its stored frame by `picture`, as it did before the word. A painter asks `sink.shapeOf` before it
+   * calls it and never takes its absence for a fault.
+   */
+  shapeOf?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
   /**
    * A part of the wash of a mark that hurts the rider (kit/REQUESTS.md R28; game-plan/GAME-PLAN-settings.md,
    * "Marks that overlap"): the numbers of `add`, laid in the same place of the order, and counted. All the
@@ -575,6 +620,53 @@ export interface WorldSink {
    * lays as outside every mark.
    */
   inMark?(x: number, y: number): boolean;
+  /**
+   * Whether a box of the ground touches an enemy danger mark of this picture AS PAINTED (the lead's order
+   * of Dec 4, 2026, 3:33 PM MT on its ruling of 3:14 PM MT; the mapper's row O1258; asked by the bodies'
+   * builder for the ice's allowance, built on the sink's side by the scene's builder). The box is given in
+   * L on the ground by its lesser corner (`x0`, `y0`) and its greater (`x1`, `y1`), as `bounds` names its
+   * edges; the caller keeps x0 <= x1 and y0 <= y1.
+   * A mark as painted is R87's shape: the card's shape grown outward by `mark_paint_outset_L` on every
+   * side (game-plan/BALANCE-feel.md l.189), of every item of the kind hazard of this picture, from its
+   * tell on until it is gone. NOT a drawn missile and NOT a warning: here it parts from `inMark`, which
+   * asks a place and counts a missile's clear radius.
+   * PICK (BALANCE-feel.md l.189, "Clipping at walls is done after growing"; the order names the grown shape
+   * and not its cuts): the answer is never false where paint of a mark lies in the box, and may be true
+   * where the grown shape is cut away (`hole`, `paintCut`): a sink may answer by the grown shape whole. To
+   * undo: say the cuts are taken off, and the sink's builder takes them off.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture,
+   * before or after the marks are laid. Absent: the one who lays cannot say; the caller reads that as
+   * "cannot say", never as a no, and falls back to its own way.
+   */
+  markOver?(x0: number, y0: number, x1: number, y1: number): boolean;
+  /**
+   * The box on the ground about every picture laid SO FAR in this picture for one body (R123; the lead's
+   * rulings of Dec 4, 2026, 4:36 and 4:57 PM MT and its order of 4:56 PM MT, after the habit of `inMark`;
+   * built on the view's side by the scene's builder, asked by the marks' painter for a hazard's `line`).
+   * `id` is the `id` of an item of the kind enemy, the number a hazard's item gives as its `maker`. The
+   * answer holds the sink's PICTURES alone (what `picture` laid for that body's item), not the coded
+   * shadow nor any other shape of `add`, and only what was laid before the asking: a body's painter that
+   * has not yet laid, or lays more after, is not in it. As the scene lists a hazard's second item after
+   * the last body's things, the box is whole by then.
+   * null: no picture was laid for a body with that id in this picture (it is gone, off the view, drawn by
+   * the stand-in's shapes alone, or no body has that id). Absent: the one who lays cannot say, and the
+   * marks' painter then lays NO line for an item with a `maker`; an item without one never asks.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture.
+   * The box is the sink's own, used again at the next asking: read it, do not keep it.
+   */
+  laidBox?(id: number): LaidBox | null;
+}
+
+/**
+ * A box on the ground in L, y down the screen, by its lesser corner (`x0`, `y0`) and its greater (`x1`,
+ * `y1`), as `markOver` takes one and `bounds` names its edges: x0 <= x1 and y0 <= y1. The answer of
+ * `WorldSink.laidBox`.
+ */
+export interface LaidBox {
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
 }
 
 /**
@@ -600,6 +692,44 @@ export interface WorldPainter {
  * stand-in). The scene asks with the item's own `kind`, `look` and `form`.
  */
 export type LookFor = (kind: WorldKind, look: string, form: string) => WorldPainter | null;
+
+/**
+ * What a pack says of one frame that the scene must know to let a standing thing give way (the lead's
+ * order of Dec 4, 2026, 3:53 PM MT, on the scene's sheet 45c; the mapper's row O1259; the scene's form of
+ * 3:55 PM MT; the floors' builder's yes of 3:59 PM MT and its change of 4:04 PM MT, which the lead holds).
+ * The two words are keys of the frame's own record: baked by a make script into the part's part.json,
+ * carried untouched by the packer into the pack's frame record, and read by the frame's name wherever a
+ * pack is held, in node as in the browser (the standing reader `frameInfo` of src/world/sheets/pack.ts). A
+ * record that holds no `lies` says nothing of its frame: it is read as nothing, never as flat, and the
+ * scene's own marked pick stays (the last picture a solid's painter lays is the solid).
+ * Shares of the frame alone: no length in L is here. The frame is the frame AS PACKED (the record's `w` by
+ * `h`, the box `wL`, `hL`, `ax`, `ay` speak of), in its own upright, before any turn or mirror of the laying.
+ */
+export interface FrameStand {
+  /**
+   * 'flat': a picture painted on the ground (a shadow, a footing). 'stands': one that stands up from the
+   * ground. No third word.
+   */
+  readonly lies: 'flat' | 'stands';
+  /**
+   * The top of what stands, by column: K numbers for K equal strips across the frame's width, left to
+   * right; K is the list's length, and a reader reads it there. Each number is where the paint that HIDES
+   * begins in that strip, counted down from the frame's top row as a share of the frame's height: 0 = it
+   * begins at the top row; 1 = the strip holds none. Where the columns of one strip differ the strip's
+   * number is never above the LOWEST of their tops (never less than the greatest of their shares), so that
+   * what is called standing is never more than what is painted: by the floors' builder's rule of 4:24 PM
+   * MT it is the top of the longest run of rows that hide in EVERY column of the strip, 1 where no row
+   * does. A standing picture is taken as whole from that top down to its foot in every strip; its foot
+   * is the solid's own ground shape, and nothing of the foot is here.
+   * What hides (the alpha it begins at), what a column's top is where its paint is broken (the top of its
+   * longest run of hiding px, by the floors' builder's rule of 4:04 PM MT), K and the rounding are the
+   * baker's, said in its make script and held by its own test against the packed sheet's px.
+   * On a 'stands' frame alone; absent on a 'flat' one. Absent on a standing frame: the pack gives no top,
+   * and the reader keeps its own way (the frame's box). The list is the pack's own: read it, write nothing
+   * of it.
+   */
+  readonly top?: readonly number[];
+}
 
 /** What src/world/index.ts gives the scene. */
 export interface WorldRegister {

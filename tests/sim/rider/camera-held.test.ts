@@ -76,13 +76,13 @@ const SHAPES = [...planWindows(), ...composedWindows()];
 /** Every window, with the knight's room and without it. */
 const ALL: Window[] = SHAPES.flatMap((w) => [
   { ...w, name: `${w.name}, with the knight's room`, data: ROOMY, roomy: true },
-  { ...w, name: `${w.name}, the data without the setting`, data: BARE, roomy: false },
+  { ...w, name: `${w.name}, a data that asks no room`, data: BARE, roomy: false },
 ]);
 /** Those whose standard ring is held at the cap by the addendum's rule 1, summed in ./knight-room.ts. */
 const HELD = ALL.filter((w) => heldAtCap(w.data, baseOf(w), RING_R));
 /** Whether the outer ring alone fits a window at its cap, top to bottom. */
 const outerFits = (w: Window): boolean => (OUTER + OUTER) / (baseOf(w).h - baseOf(w).hudTop) <= CAP;
-/** The knight's room above the ring in a window's data (addendum 018, rule 1); none without the setting. */
+/** The knight's room above the ring in a window's data (addendum 018, rule 1); none in a data that asks none. */
 const roomOf = (w: Window): number => (w.roomy ? UP - BAND - BODY : 0);
 
 function fixture(w: Window, reduce = false): Fixture {

@@ -647,6 +647,25 @@ describe('the Warlord\'s loop (l.481, l.483)', () => {
     expect(f.body.pos).toEqual(stood);
   });
 
+  it.each<[string, (share: number) => number, number]>([
+    ['over 1', (share) => 1 + share, 0],
+    ['under 0', (share) => -share, 1],
+    ['no number (NaN)', () => Number.NaN, 1],
+  ])('warlord.banner_guard_share of %s (the lead\'s order of Dec 4, 2026, 2:02 PM MT): what is left of a hit on a guard at the banner is a share of it, never under nothing and never over the whole', (_name, of, left) => {
+    const f = fixture();
+    const real = f.ctx.data;
+    const share = of(n(f, 'warlord.banner_guard_share'));
+    (f.ctx as { data: typeof real }).data = { ...real, number: (asked) => (asked === 'warlord.banner_guard_share' ? share : real.number(asked)) };
+    until(f, () => own(f).guards.length > 1, 'the first guards');
+    const o = own(f);
+    expect(o.planted).toBe(true);
+    const near = f.state.enemies.find((e) => e.id === o.guards[0]!.id)!;
+    near.pos = { x: o.banner.x + n(f, 'warlord.banner_radius_L') / 2, y: o.banner.y };
+    tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(near.takenMult ?? 1).toBe(left);
+  });
+
   it('guards inside warlord.banner_radius_L of the planted banner take the damage less warlord.banner_guard_share; a guard farther off, and every guard in the Warlord\'s opening, takes it whole (l.477, l.483; Enemy.takenMult)', () => {
     const f = fixture();
     until(f, () => own(f).guards.length > 1, 'the first guards');
