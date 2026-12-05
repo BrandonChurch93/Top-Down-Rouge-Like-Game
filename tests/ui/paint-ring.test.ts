@@ -97,6 +97,40 @@ describe('the two lines of the focus ring (ringLines)', () => {
     expect(DARK).not.toBe(GOLD);
   });
 
+  // A ROUND CONTROL (the kit's own drawing, compose.py l.1399: `50%` where the element is a seal, an ellipse or a
+  // ring): the page says so and each line of the ring is round. The square of this file is made up.
+  const SQUARE: Rect = { x: FOCUS.x, y: FOCUS.y, width: FOCUS.height, height: FOCUS.height };
+  it('turns each line by half its own side round a round control: a circle round a square one', () => {
+    for (const width of WIDTHS) {
+      const { gold, dark } = paint.ringLines(SQUARE, width, true);
+      expect(gold.radius).toBeCloseTo(gold.rect.width / 2, NEAR);
+      expect(dark.radius).toBeCloseTo(dark.rect.width / 2, NEAR);
+    }
+  });
+
+  it('turns each line by half its shorter side round a round control that is not square', () => {
+    const { gold, dark } = paint.ringLines(FOCUS, WIDTHS[0]!, true);
+    expect(gold.radius).toBeCloseTo(Math.min(gold.rect.width, gold.rect.height) / 2, NEAR);
+    expect(dark.radius).toBeCloseTo(Math.min(dark.rect.width, dark.rect.height) / 2, NEAR);
+  });
+
+  it('keeps a round ring\'s lines where the other ring\'s are on the four sides, as wide and of the same dark', () => {
+    for (const width of WIDTHS) {
+      const round = paint.ringLines(SQUARE, width, true);
+      const other = paint.ringLines(SQUARE, width);
+      expect(round.gold.rect).toEqual(other.gold.rect);
+      expect(round.dark.rect).toEqual(other.dark.rect);
+      expect(round.gold.width).toBe(other.gold.width);
+      expect(round.dark.width).toBe(other.dark.width);
+      expect(round.dark.color).toBe(other.dark.color);
+      expect(round.gold.radius).toBeGreaterThan(other.gold.radius);
+    }
+  });
+
+  it('is not round where the page does not say the control is', () => {
+    expect(paint.ringLines(SQUARE, WIDTHS[0]!, false)).toEqual(paint.ringLines(SQUARE, WIDTHS[0]!));
+  });
+
   const rootOf = (painter: InstanceType<Paint['ScreenPainter']>): InstanceType<Pixi['Container']> => (painter as unknown as { root: InstanceType<Pixi['Container']> }).root;
   /** How many drawings the painter makes of a screen, with a control in focus and a ring or without. */
   const drawings = (items: Item[], focus: Rect | null, ring: { color: number; width: number } | null): number => {
@@ -133,6 +167,27 @@ describe('the two lines of the focus ring (ringLines)', () => {
     expect(out).toBeGreaterThan(edges(lines.gold, FOCUS).outer);
     expect(FOCUS.x - b.minX).toBeCloseTo(out, NEAR);
     expect(b.maxY - (FOCUS.y + FOCUS.height)).toBeCloseTo(out, NEAR);
+  });
+
+  /** The turn of each line the painter stroked in its last drawing, the dark's first. */
+  const turns = (painter: InstanceType<Paint['ScreenPainter']>): number[] => {
+    const drawn = rootOf(painter).children.at(-1);
+    if (!(drawn instanceof pixi.Graphics)) return [];
+    return drawn.context.instructions.filter((i) => i.action === 'stroke').map((i) => (i.data as unknown as { path: { instructions: { data: number[] }[] } }).path.instructions[0]!.data[4]!);
+  };
+  it('is stroked round by the painter where the page says the control in focus is round, and not where it does not', () => {
+    const painter = new paint.ScreenPainter(kit);
+    const width = WIDTHS[0]!;
+    painter.show(screen([plate(SQUARE)]), SQUARE, { color: GOLD, width, round: true });
+    const round = paint.ringLines(SQUARE, width, true);
+    expect(turns(painter)).toHaveLength(2);
+    expect(turns(painter)[0]).toBeCloseTo(round.dark.radius, NEAR);
+    expect(turns(painter)[1]).toBeCloseTo(round.gold.radius, NEAR);
+    painter.show(screen([plate(SQUARE)]), SQUARE, { color: GOLD, width });
+    const other = paint.ringLines(SQUARE, width);
+    expect(turns(painter)[0]).toBeCloseTo(other.dark.radius, NEAR);
+    expect(turns(painter)[1]).toBeCloseTo(other.gold.radius, NEAR);
+    expect(round.gold.radius).not.toBeCloseTo(other.gold.radius, NEAR);
   });
 
   // One painter, one screen, one control in focus: what the page says of the ring alone is another drawing

@@ -847,8 +847,12 @@ export interface RingLine { rect: Rect; radius: number; width: number }
  * the dark is a spread shadow of `dark_w` round that border; with a cut corner, "the line between the box
  * grown by" `offset + gold_w + dark_w` "and the box grown by" `offset + gold_w`. The ring's reach of LR515
  * (7 pt: 3 and 3 and 1) counts it so.
+ * `round`: the control is a round one (the kit's `50%` of compose.py l.1399: a seal, an ellipse, a ring), and
+ * each line turns by half its own shorter side: a circle round a square control. The page says it
+ * (`ScreenPainter.show`, the ring's `round`); a rectangle alone does not tell it.
  */
-export function ringLines(focus: Rect, width: number): { gold: RingLine; dark: RingLine & { color: number } } {
+export function ringLines(focus: Rect, width: number, round: boolean = false): { gold: RingLine; dark: RingLine & { color: number } } {
+  void round; // RED: named, nothing built.
   const grown = (by: number): Rect => ({ x: focus.x - by, y: focus.y - by, width: focus.width + by * 2, height: focus.height + by * 2 });
   // The gold's corner is the kit's: its outer edge round by the style's radius, offset and gold_w (compose.py l.1399), in the units of the width given.
   const gold: RingLine = { rect: grown(width), radius: ((styles.focus_ring.radius + styles.focus_ring.offset + styles.focus_ring.gold_w) * width) / styles.focus_ring.gold_w - width / 2, width };
@@ -904,7 +908,7 @@ export class ScreenPainter {
    * the ring where a control's tags stand on its edge; game-plan/SCREENS-run.md l.1282, the ring's picture
    * is still to draw): the ring passes under the tags, as the card's own edge does.
    */
-  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number } | null, over: readonly Item[] = []): void {
+  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number; /** The control in focus is a round one: the ring is round (`ringLines`). */ round?: boolean } | null, over: readonly Item[] = []): void {
     this.shown = [composed, focus, ring, over];
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
     // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
