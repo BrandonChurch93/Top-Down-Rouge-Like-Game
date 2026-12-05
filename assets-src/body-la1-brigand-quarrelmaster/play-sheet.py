@@ -28,7 +28,7 @@ import sheet as S    # noqa: E402
 
 SMALL = (-90, -200, 130, 50)      # a cell at 100 percent, from the feet
 LARGE = (-90, -165, 130, 45)      # a cell at 300 percent, from the feet
-WIDTH, LABEL, BACK = 2640, 22, (14, 14, 14)
+WIDTH, LABEL, BACK = 2640, 28, (14, 14, 14)
 WINDOW = 'wide window'
 
 
@@ -61,7 +61,7 @@ def row(cells, labels, per_row, zoom):
     w, h = cells[0].width * zoom, cells[0].height * zoom
     rows = (len(cells) + per_row - 1) // per_row
     out = Image.new('RGB', (WIDTH, rows * (h + LABEL)), BACK)
-    draw, font = ImageDraw.Draw(out), ImageFont.load_default(size=15)
+    draw, font = ImageDraw.Draw(out), ImageFont.load_default(size=15 if zoom == 1 else 19)
     gap = (WIDTH - per_row * w) // (per_row + 1)
     for k, (c, words) in enumerate(zip(cells, labels)):
         x, y = gap + (k % per_row) * (w + gap), (k // per_row) * (h + LABEL)
@@ -143,7 +143,7 @@ def pair(root, name, main):
              'The lane\'s mark is the scene\'s; it starts at his feet, the bow\'s mouth stands at his shoulder\'s height (the mouth\'s place is told to the effects\' painter).',
              *ride_words(f, main)]
     out = S.legend(body, 'Dusk Knight - WORK IN PROGRESS - Brigand Quarrelmaster at play in LA1.4: his aim on main today, and with the aim the scene will write', lines)
-    title = f'Dusk Knight - Work In Progress - Brigand Quarrelmaster at play, the aim without and with the scene\'s angle, {WINDOW}, 300 percent - {out.width}x{out.height}.jpg'
+    title = f'Dusk Knight - Work In Progress - Brigand Quarrelmaster at play, his aim without and with the angle of the scene, {WINDOW}, 300 percent - {out.width}x{out.height}.jpg'
     size = S.write(out, os.path.join(HERE, 'proof', title))
     json.dump({'sheet': title, 'bytes': size, 'main': main, 'stills': [cut['item'][1], cut['rules'][1]]}, open(os.path.join(HERE, 'proof', 'play-sheet-pair.json'), 'w'), indent=1)
     print(title, size)
