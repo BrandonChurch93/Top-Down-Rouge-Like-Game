@@ -2,6 +2,40 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE SEAT, THE SHEET FIRST (branch agent/screens-3-seat, 2d6080708; NOT a hand-in; written Sat Dec  5 09:47:30 MST 2026 by the machine's clock)
+
+The lead's ruling of Dec 5, 2026, 8:58 AM MT: the seat (b), BY THE PAINTER; a sheet before the hand-in. The branch stands on the rims' swap (78c68ade) in the kit's dropping child 9f1d3910, with the kit's rows 4e9bc58e (`seat`) and 512d412f (`icons`) merged; main 5c604899.
+
+WHAT IS BUILT (mine: src/ui/seat.ts, src/ui/kit-register.ts, src/ui/paint.ts, tests/ui/seat.test.ts, tests/ui/seat-moments.test.ts). The painter draws a word that carries an icon at its left, on a plate of the seat's `on`, for an icon of the seat's `icons`: the kit's socket at the plate's left end, the icon in the socket, one upright rule after it (the row's `rule_fill`), the word in the room after the rule (kept on its own middle while clear of the rule by `gap`, else by its align; always fitted). A helper line under such a word, on the same plate, is fitted in the same room. Every number is a word of the kit's row `button.seat`, read by name.
+
+THE BOUNDS, each red first:
+- (i) no layout file moves: tests/ui/seat-moments.test.ts holds the four screens' files to the sums of src/ui/layouts/MANIFEST.json (red seen with one byte added, restored).
+- (ii) the numbers are the row's: tests/ui/seat.test.ts (33 clauses), on a made-up row of other numbers and on the kit's own.
+- (iii) nothing drawn twice: where the layout lays the seat's part inside the plate, the painter draws none (seat.test.ts).
+- (iv) on the carried files, by the typeface's own widths: MEASURED 378 files of abandon_confirm, main_menu, resume_panel, save_notices in the four windows; 438 buttons seated in 219 files, 219 helper lines under a word; 75 words moved from their own middle, 0 made smaller; 0 faults (socket, icon, rule inside the plate and in order; word and line after the rule and inside the plate). And 2,985 files of the other 43 screens: 890 words with an icon at their left on a plate of the seat's and no note; 0 seated.
+- (v) no `button.seat` in the register, or its picture not loaded: drawn as today (seat.test.ts).
+
+TWO FAULTS OF MY OWN FOUND ON THE WAY, both cured red first:
+1. `on` alone seated every icon on those plates (Pause, Level up, the Store, Upgrades, the confirms; it asked a menus picture inside a ride). The notes name two icons only; the kit builder added the word `icons` at my ask (512d412f) and the painter seats those alone (356494fe3 red, fa4ea8209).
+2. FOUND ON THE SHEET'S FIRST STILLS: the kit's pack now carries the plates' OLD word `seat` (four numbers; button.gold, button.iron, button.warn) because `seat` joined the carried words. My reader took it for an ill-made seat and dropped the ROW: every iron and gold plate drawn flat, on Pause too. Cured: a row is never lost for its `seat`; the seat alone is unread and said (5be8a5200 red, 550365143). UNTIL THE KIT CARRIES ONE KIND UNDER THAT WORD, tests/ui/paint-kit.test.ts "has no row that cannot be drawn" is RED on the made pack (three faults said: gold, iron, warn). Asked of the kit builder at 9:42 AM MT.
+
+THE SHEETS (not committed; /tmp/seat/sheet, made by out/work/seat-sheet.py, which makes no sheet of a pair that does not differ nor of a "same" that does). BEFORE = the built page of 9f1d3910, AFTER = the built page of 2d6080708; same main 5c604899, same pack but the row. Stills by the capture door, `game.draw({ alpha: 1 })`, SwiftShader. STATED (a probe of mine, no test holds the px):
+- wide, Main Menu: saved 28,570 px differ, VIEW VICTORY 28,707, early locked 24,157.
+- wide, the Abandon confirm: 0 px differ: the two seated buttons lie under the Resume panel.
+- upright phone, all eight stills (Main Menu four moments, the confirm, the Resume panel two, Pause): 0 px differ: the layouts lay NO icon on LEVEL SELECT and UPGRADES there, so there is nothing to seat.
+- sideways phone: Main Menu saved 82,641 px; the confirm 18,106 (the seats dimmed behind it). iPad Main Menu saved 48,533.
+- Pause, the four windows: 0 px differ (after cure 2).
+
+MY OWN LIST OF FAULTS OF THE LOOK (the eye's, at 100 percent):
+1. On the iron plate (UPGRADES) the socket stands between the plate's two left studs and crowds them; on the sideways phone it touches their glow. The kit's `in`.
+2. The seated icon is about half its size of today (UPGRADES wide: about 24 px of 43); the crossed swords are hard to read on wide.
+3. LEVEL SELECT on the sideways phone and a little on the iPad: the word is pushed right by the rule and no longer stands over the middle of its helper line, which stays centred on the plate.
+4. The rule is one hair on wide and faint; on the gold plate (LEVEL SELECT early, locked) a gold rule on gold is hardly seen.
+5. The upright phone shows no seat at all (the planning's: no icon there), so the menus differ between windows.
+6. The socket's picture is the kit's working picture, NOT APPROVED.
+
+NOT RUN on 2d6080708: the quick list, the whole npm test. tsc 0, build 0 (3,680 files, 120,796,463 B). UNKNOWN: the look on a real card.
+
 ## THE GUARD rev 2 (7e35f3f3e), THE TEXTURES NAMED, THE STANDING HAND'S COST, PAUSE ON THE PAGE, THE LOST NET (Dec 5, 2026; written Sat Dec  5 02:13:35 MST 2026 by the machine's clock)
 
 All of it MEASURED on the built page of T45's join tree (origin/trial/t45 b36c46b95 = 19f0ea6e's tree b2d2519d), the test machine's software card (SwiftShader), the stored ride la1-1-all-seed-0, unless a line says STATED or UNKNOWN.
