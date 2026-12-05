@@ -2,6 +2,64 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 35, the hand-in for T48 (Dec 5, 2026, 11:18 AM MT), branch agent/elites, code rev 6eabccef02466f87780782491b748f922df624a1
+
+ONE sha; it holds main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47 landed) by a merge (e6baf76a). It rides T48 ONLY
+TOGETHER with D's clearAt cure (agent/enemies-t48 fbc8af8b, src/sim/enemies/hand.ts) and the roles' inLiveMark child:
+without the cure a neutral aura on the ground is a danger to clearAt. NOT called green: three files are red, see below.
+
+WHAT IT HOLDS over ELITES 33 (cd94dd0c, in T47):
+- ELITES 34 (report 5da759ce, code 36121b72): the spots, the auras as neutral marks, the aura through its Strike.
+- 91bf0a33 red (2 failed, 20 passed), 6db8edbc rule: the elite's Sand Ridge writes 'bracket' in Hazard.mark.kind.
+- 310231db red (2 failed, 16 passed), f81cb451 rule: Harmonic Cadence's pulse lays each living link to ITS OWN end
+  (o.ai.rallyUntil), so a frozen elite's shifted end is the one read (the mapper's O1559). bag.rallyUntil is read by
+  no rule now; kept, PICK as before.
+- 2ba98f1a red (6 failed, 2 passed), 5885ae27 rule: the ridge asks the way out again at its tell's end
+  (ridgeRouteOpen in packRidges): null crumbles it and says tellWayOut 'cancelled' once; a way raises it, 'begun' once.
+- 81f2f8b7 red (4 failed, 8 passed), 06ecd86e rule: THE LAY (ridgeSiteOpen in seedRidge): a site that would close the
+  knight in seeds nothing and tells nothing.
+- c3638e09 red (5 failed, 25 passed in two files), 3095286b rule (branch agent/elites-zone, merged by 6eabccef): the
+  Solar Standard's zone on the ground as a neutral aura hazard (effect 'none'); it takes no free site from a ridge
+  (seedRidge skips effect 'none') and counts as a danger in no count of mine. O1516 (Drowned Toll, Harmonic Cadence
+  name a neutral mark) is in 36121b72.
+- tests/sim/enemies/elites/ridge-way-out.test.ts, new, 12 cases, its limit a named 60,000 ms.
+
+MEASURED on 6eabccef:
+- before the run (9:56 AM MT): tsc --noEmit exit 0; ridge-way-out, sun-priestess, obsidian-scarab-guard, ridge-crest,
+  chime-caller: 107 passed, 0 failed (the four dead-end cases green on main's way-out reader).
+- WHOLE RUN 44, ALONE (nothing beside it on my machine), niced, 9:56:30 to about 11:07 AM MT: npm test exit 1.
+  Test files 1,287: 1,284 passed, 3 failed. Tests 21,212: 21,089 passed, 11 failed, 6 expected fail, 90 skipped,
+  16 todo. Duration 4,212.79 s. npm run build exit 0. No ENOSPC and no "No space" line in the log (the lead's note of
+  the full disk at 10:08 to 10:10 AM). Free disk after it: 9.2 G of 25 G.
+- THE THREE RED FILES, all readers of a stored ride, none of them mine, none retried:
+  tests/capture/players-ride.test.ts, 9 cases (each of the nine stored rides "passes the guard, played whole");
+  tests/sim/director/walls-ride.test.ts, 1 case (replays/la1-1-none-seed-3.json plays equal at every checkpoint);
+  tests/sim/integration/stored-rides.test.ts, 1 case (the shortest stored ride meets every checkpoint).
+- THE NINE STORED RIDES, node tools/replay.mjs on 6eabccef (11:07 to 11:16 AM MT, alone): 0 of 9 equal. First moved
+  checkpoint of each (so every later hash and the end hash move):
+  replays/la1-1-all-seed-0 24 of 129; replays/la1-1-none-seed-0 27 of 119; replays/la1-1-none-seed-3 18 of 45;
+  judged/la1-1-none-seed-20261202-ipad 39 of 118; -20261202-phone-sideways 21 of 115; -20261202-phone-upright 23 of
+  120; -20261202-wide 20 of 114; -20261203-phone-upright 24 of 125; -20261203-wide 24 of 124.
+
+WHY THEY MOVE (MEASURED on the old main 5c604899, before the merge; NOT measured again on 1fe21cdc): it is ELITES 34's
+rule alone, an elite's aura carried through its Strike (36121b72), as that report says. The three bot rides recorded
+anew on 36121b72's rules replayed equal at every checkpoint on a scratch join of 06ecd86e and 3095286b (never
+pushed), so nothing after ELITES 34 moved those three; the nine on 3095286b showed the same first moved checkpoint as
+on 36121b72. By reading, not by a run: the ridge and the zone are LA4's cards and Harmonic Cadence LA8's, and every
+stored ride is LA1.1. STATED until a trial holds it: with the nine recorded anew on this sha's rules the three files
+go green. I did not record them anew in the tree (replays/ and judged/ are not my folders).
+
+PICKS: 81, unchanged (play.ts 56, cards.ts 24, reads.ts 1). No new plan PICK in this rev.
+READ, not run: my folder holds no count of tell keys and no Math.ceil (the giants painter's wholeKeys). The Chime
+Caller cannot stand in a boss fight (game-plan/ENEMIES-elites.md l.19).
+
+NOT DONE:
+- the patch words (Troll Bile Pools, Briar Snags, Hex-Cross Root Glyph) on the contract's 461e781b: T49, red first,
+  with the stored rides whose end moves named.
+- field-cleared.test.ts "a Dire Wolf who withdraws over his live snag" stands on a denied way out and reds under the
+  rider field's ce278665 (the lead's row of 11:15 AM): T49, one child.
+- No whole run on this sha joined with fbc8af8b: the trial's.
+
 ## THE STATE AFTER ELITES 34, not a hand-in (Dec 5, 2026, 8:35 AM MT), branch agent/elites, head 06ecd86e63060a5ed8c304e0bf5ee6eafb62c20a
 
 FOR THE ROUND AFTER (T48). No whole run stands on any sha below. Base still main 5c604899 (T46): origin/main had not
