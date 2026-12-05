@@ -1,10 +1,11 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
 // With `bound` each moment is also opened as the road shows it (window.game.openLive: its binder's content laid
 // over the file, its controls live), with a still named `...--bound`: a binder's work, not the file as composed.
 // It reads the game through window.game (src/contracts/game.ts) and nothing inner.
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { decodePng } from '../../tools/lib/png.mjs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
@@ -32,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -1928,6 +1929,134 @@ try {
           `${tag}: the one action by ${input} loads the page again: a Title of a launch, no ride on hand, nothing halted: ${JSON.stringify({ pressed, launched, fresh, faults })}`);
         await context.close();
       }
+    }
+  }
+
+  // THE REVIEW DOOR OF THE PLAY COPY (the lead's order of Dec 5, 2026, 12:07 AM MT; row O1357; src/app/review-door.ts):
+  // "one word given at the BUILD of the play copy ... folded to a constant so the plain build holds none of it".
+  // The site is built a second time here with the word, beside dist/ (out/work/dist-review), and both are read:
+  // the plain build holds no line of the door and its fresh Title no MAIN MENU; the review copy's fresh Title
+  // leads to Main, every loaded land's last level takes START and RIDE OUT rides it, a land with no pack on the
+  // list takes no ENTER, and the first press of RIDE rides the level the plain page's rides.
+  if (only === null || only === 'review') {
+    const reviewAt = at('out', 'work', 'dist-review');
+    const source = readFileSync(at('src', 'app', 'review-door.ts'), 'utf8');
+    const word = /export const REVIEW_WORD = '([^']+)'/.exec(source)?.[1] ?? null;
+    const mark = /export const REVIEW_NAME = '([^']+)'/.exec(source)?.[1] ?? null;
+    const made = spawnSync(process.execPath, [at('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', reviewAt, '--emptyOutDir'], { cwd: at('.'), env: { ...process.env, [word ?? 'NONE']: '1' }, encoding: 'utf8' });
+    say(word !== null && mark !== null && made.status === 0, `review: the review copy is built with the word ${word}=1 into out/work/dist-review (vite's exit ${made.status})`);
+    /** The scripts of a built site that hold a text. */
+    const holding = (dir, text) => readdirSync(`${dir}/assets`).filter((f) => f.endsWith('.js') && readFileSync(`${dir}/assets/${f}`, 'utf8').includes(text));
+    const plainHolds = mark === null ? ['?'] : [...holding(at('dist'), mark), ...holding(at('dist'), 'review-door')];
+    const reviewHolds = mark === null || made.status !== 0 ? [] : holding(reviewAt, mark);
+    say(plainHolds.length === 0 && reviewHolds.length > 0, `review: the plain build holds no line of the door (no script of dist/ holds its line's name or names its file: ${plainHolds.length}); the review copy holds it in ${reviewHolds.join(', ') || 'none'}`);
+    // The lands the door opens: the lands whose pack is on the list `npm run art` wrote (src/world/sheets/packs.json).
+    const listed = JSON.parse(readFileSync(at('src', 'world', 'sheets', 'packs.json'), 'utf8')).packs;
+    if (made.status === 0) {
+      const reviewSite = await serveDist(reviewAt);
+      for (const [name] of windows) {
+        const open = async (base) => {
+          const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+          const page = await context.newPage();
+          const faults = [];
+          page.on('pageerror', (e) => faults.push(String(e.message)));
+          await page.goto(`${base}?mode=capture&scene=game&window=${name}`);
+          const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+          await run(async () => { await window.showcase.ready; await window.game.draw(); });
+          return { context, page, faults, run };
+        };
+        /** The Title as it stands: its live controls, and the words the screen shows. */
+        const titleOf = (at) => at.run(async () => {
+          const g = window.game;
+          await g.draw();
+          return { screen: g.screen(), live: g.controls().filter((c) => c.enabled).map((c) => c.id) };
+        });
+        /** RIDE pressed on the Title; the ride's level when it has begun (the page asks for the land first). */
+        const rideOf = (at) => at.run(async () => {
+          const g = window.game;
+          g.pressControl('menu.title.ride');
+          const TRIES = 600;
+          for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
+          return { level: g.state() === null ? null : String(g.state().meta.start.level), screen: g.screen().id };
+        });
+        const plain = await open(site.url);
+        const plainTitle = await titleOf(plain);
+        say(plainTitle.screen?.id === 'title' && plainTitle.live.includes('menu.title.ride') && !plainTitle.live.includes('menu.title.main_menu'),
+          `${name}: review: the plain build's fresh Title holds RIDE and no MAIN MENU: ${JSON.stringify(plainTitle).slice(0, 200)}`);
+        const plainRide = await rideOf(plain);
+        await plain.context.close();
+
+        const first = await open(reviewSite.url);
+        const reviewTitle = await titleOf(first);
+        say(reviewTitle.screen?.id === 'title' && reviewTitle.screen.moment === plainTitle.screen?.moment && reviewTitle.live.includes('menu.title.ride') && reviewTitle.live.includes('menu.title.main_menu'),
+          `${name}: review: the review copy's fresh Title is the same moment with RIDE and MAIN MENU: ${JSON.stringify(reviewTitle).slice(0, 200)}`);
+        await still(first.page, `review--${name}--title`);
+        const reviewRide = await rideOf(first);
+        say(plainRide.level !== null && reviewRide.level === plainRide.level && first.faults.length === 0,
+          `${name}: review: the first press of RIDE rides the level the plain page's rides: ${JSON.stringify({ plain: plainRide, review: reviewRide, faults: first.faults })}`);
+        await first.context.close();
+
+        // The walk of Level Select: every land of the World Map, by its plaque; ENTER where it takes a press.
+        const at2 = await open(reviewSite.url);
+        const lands = await at2.run(async () => {
+          const g = window.game;
+          g.pressControl('menu.title.main_menu');
+          await g.draw();
+          const main = g.screen().id;
+          g.pressControl('level_select');
+          await g.draw();
+          return { main, map: g.screen().id, all: g.controls().map((c) => c.id) };
+        });
+        // Each land as a player reaches it: the arrows bring the focus to its plaque (on the phones the map is
+        // moved to it), the plaque is in sight, a tap chooses it, and ENTER takes a press or does not.
+        const PLAQUE = 'menu.map.land.';
+        const plaques = (lands.all ?? []).filter((id) => id.startsWith(PLAQUE));
+        lands.lands = [];
+        for (const id of plaques) {
+          let seen = false;
+          for (let n = 0; n < (lands.all ?? []).length && !seen; n++) {
+            await at2.page.keyboard.press('ArrowRight');
+            seen = await at2.run(async (plaque) => { const g = window.game; await g.draw(); return g.focus() === plaque && g.controls().some((c) => c.id === plaque && c.enabled); }, id);
+          }
+          const enter = await at2.run(async (plaque) => { const g = window.game; g.pressControl(plaque); await g.draw(); return g.controls().some((c) => c.id === 'menu.map.enter' && c.enabled); }, id);
+          lands.lands.push({ code: id.slice(PLAQUE.length), seen, enter: enter === true });
+        }
+        delete lands.all;
+        await still(at2.page, `review--${name}--map`);
+        const opened = (lands.lands ?? []).filter((l) => l.enter).map((l) => l.code);
+        const wanted = (lands.lands ?? []).filter((l) => listed.includes(l.code.toLowerCase())).map((l) => l.code);
+        say(lands.main === 'main_menu' && lands.map === 'world_map' && wanted.length > 0 && JSON.stringify(opened) === JSON.stringify(wanted) && opened.length < (lands.lands ?? []).length && (lands.lands ?? []).every((l) => l.seen),
+          `${name}: review: MAIN MENU leads a fresh save to Main and LEVEL SELECT to the World Map; every land's plaque comes in sight by the arrows; ENTER takes a press on the lands whose pack is on the list (${wanted.join(', ')}) and on no other: ${JSON.stringify(lands).slice(0, 700)}`);
+        // The last land that opens, its last level: START opens the Loadout, RIDE OUT rides that level.
+        const last = opened[opened.length - 1] ?? null;
+        const rode = last === null ? { fault: 'no land opens' } : await at2.run(async (code) => {
+          const g = window.game;
+          g.pressControl(`menu.map.land.${code}`);
+          await g.draw();
+          g.pressControl('menu.map.enter');
+          await g.draw();
+          const SEAL = 'seal_';
+          const seals = g.controls().map((c) => c.id).filter((id) => id.startsWith(SEAL));
+          const seal = seals[seals.length - 1];
+          g.pressControl(seal);
+          await g.draw();
+          const land = g.screen();
+          const start = g.controls().some((c) => c.id === 'menu.land.start' && c.enabled);
+          g.pressControl('menu.land.start');
+          await g.draw();
+          const loadout = g.screen().id;
+          g.pressControl('menu.loadout.ride_out');
+          const TRIES = 600;
+          for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
+          await g.draw();
+          return { land, seal: seal.slice(SEAL.length), start, loadout, level: g.state() === null ? null : String(g.state().meta.start.level), screen: g.screen().id, world: g.world().held };
+        }, last);
+        say(rode.fault === undefined && rode.start === true && rode.loadout === 'loadout' && rode.level === `${last}.${rode.seal}` && at2.faults.length === 0,
+          `${name}: review: ${last}'s last level takes START on a fresh save, the Loadout opens and RIDE OUT rides it: ${JSON.stringify({ ...rode, faults: at2.faults }).slice(0, 300)}`);
+        await still(at2.page, `review--${name}--ride`);
+        await at2.context.close();
+      }
+      await reviewSite.close();
     }
   }
 } finally {
