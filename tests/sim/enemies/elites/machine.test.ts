@@ -243,9 +243,10 @@ describe('the elites\' hand', () => {
     // No solid: the lane is laid to its whole reach and the place past the wall-to-be is hurt.
     const open = lay();
     const atOpen = start(open, heading);
-    // The lane's far edge: its capsule is set in by its radius, so the edge is a radius past its last point.
+    // The lane's far edge: the lane is the contract's box (BUILD-36; row O785), laid here along the ground's
+    // x, so the edge is its middle plus its half length.
     // The far end of a lane; a holed shape's is its whole shape's (wholeOf: this reader fills).
-    const farOf = (of: Hazard['shape']): number => { const s = wholeOf(of); return s.kind === 'capsule' ? s.x1 + s.r : NaN; };
+    const farOf = (of: Hazard['shape']): number => { const s = wholeOf(of); return s.kind === 'box' ? s.x + s.hx : NaN; };
     expect(farOf(open.hazards()[0]!.shape)).toBeCloseTo(n('reach_L'));
     expect(run(open, atOpen)).toMatchObject({ nearHurt: true, pastHurt: true });
     // A solid of a class whose near edge stands on the lane's centre line at `wall`.

@@ -115,7 +115,23 @@ if (quiet && !packed) {
   for (const n of readdirSync(at(`assets-src/${FLOOR_PART}`))) symlinkSync(mended.has(n) ? at(`${QUIET_PIECES}/${n}`) : at(`assets-src/${FLOOR_PART}/${n}`), at(`${QUIET_SRC}/${FLOOR_PART}/${n}`));
   pack(['--src', QUIET_SRC, '--out', QUIET_OUT]);
 }
-const SHOWN_PACK = quiet ? QUIET_OUT : PACK_OUT;
+//   --offer <folder>  an offer for a sheet (assets-src/walls-la1/offer_gate.py): assets-src/ as it is but for the walls'
+//                    files found in <folder> (a folder under out/), laid under out/ by links and packed by the game's
+//                    own packer into <folder>-pack. The same frames under the same names: the game is not changed.
+const offer = typeof a.offer === 'string' ? a.offer.replace(/\/$/, '') : null;
+if (offer !== null && quiet) { console.error('walls still: --offer is not ridden with --quiet'); process.exit(1); }
+if (offer !== null) {
+  if (!offer.startsWith('out/') || !existsSync(at(`${offer}/offer.json`))) { console.error('walls still: --offer names a folder under out/ that offer_gate.py wrote'); process.exit(1); }
+  const SRC = `${offer}-src`;
+  rmSync(at(SRC), { recursive: true, force: true });
+  mkdirSync(at(`${SRC}/${WALLS_PART.split('/')[1]}`), { recursive: true });
+  for (const n of readdirSync(at('assets-src'))) if (`assets-src/${n}` !== WALLS_PART) symlinkSync(at(`assets-src/${n}`), at(`${SRC}/${n}`));
+  const offered = new Set(readdirSync(at(offer)).filter((n) => n.endsWith('.png') || n === 'part.json'));
+  for (const n of readdirSync(at(WALLS_PART))) symlinkSync(offered.has(n) ? at(`${offer}/${n}`) : at(`${WALLS_PART}/${n}`), at(`${SRC}/${WALLS_PART.split('/')[1]}/${n}`));
+  rmSync(at(`${offer}-pack`), { recursive: true, force: true });
+  pack(['--src', SRC, '--out', `${offer}-pack`]);
+}
+const SHOWN_PACK = offer !== null ? `${offer}-pack` : quiet ? QUIET_OUT : PACK_OUT;
 /** By window: the patches of worn earth the page darkened at the first picture (--earth), read from the page after it was drawn. */
 const earthPatches = {};
 let wallsPack = null;
@@ -241,7 +257,7 @@ try {
     await context.close();
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${packed ? ' --packed' : ''}${fieldAsked ? ' --field' : ''}`, field: fieldAsked, feet, earth, quiet, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${offer !== null ? ` --offer ${offer}` : ''}${packed ? ' --packed' : ''}${fieldAsked ? ' --field' : ''}`, field: fieldAsked, feet, earth, quiet, offer, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
   console.log(`walls still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
   failed = true;

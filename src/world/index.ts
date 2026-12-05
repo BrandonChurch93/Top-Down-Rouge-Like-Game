@@ -202,6 +202,14 @@ export interface WorldDoor {
   leave(level: string): void;
   /** The loads that failed, one line each (`<pack>: <why>`), oldest first: empty where every pack asked for stands. */
   faults(): readonly string[];
+  /**
+   * The sheets of a level that stand, the shared pack's first: for the one who holds the renderer to send to
+   * the card after `enter(level)` and before the land's first step, so that no sheet goes there in mid play
+   * (pipeline/art/PACK.md, The lay). Empty under Node and before a pack stands. The door sends nothing itself.
+   */
+  sheets(level: string): readonly Texture[];
+  /** The packs of a level that are on the door's list and do not stand, the shared pack's first: empty where all its pictures stand. */
+  missing(level: string): readonly string[];
 }
 
 /**
@@ -226,6 +234,8 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       if (!failed.includes(line)) failed.push(line);
       return false;
     });
+  /** The packs a level draws from: the shared one, then its land's (once where the level names the shared pack). */
+  const of = (level: string): readonly string[] => { const land = packOf(level); return land === SHARED ? [SHARED] : [SHARED, land]; };
   const ready = quiet(SHARED);
   // the field's painted numbers (the marks' painter, kit/REQUESTS.md R40): named once the shared pack stands,
   // and only where it holds the kit's digits; else the scene's stand-in digits show
@@ -235,5 +245,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     enter: (level) => Promise.all([entered(SHARED) ? true : quiet(SHARED), quiet(packOf(level))]).then(([, land]) => land),
     leave: (level) => { const pack = packOf(level); if (pack !== SHARED) leave(pack); },
     faults: () => failed,
+    sheets: (level) => of(level).flatMap((pack) => standing.get(pack)?.loaded.sheets ?? []),
+    missing: (level) => of(level).filter((pack) => packs.includes(pack) && !entered(pack)),
   };
 }
