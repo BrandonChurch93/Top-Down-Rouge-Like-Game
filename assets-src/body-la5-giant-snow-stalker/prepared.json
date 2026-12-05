@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "IN TAKES: 2 made, of look; no key is cut and no part.json stands",
  "id": "enemy_la5_giant_snow_stalker",
  "name": "Giant Snow Stalker",
  "land": 5,
@@ -51,18 +51,18 @@
  "drawn": false,
  "look": {
   "file": "passed-in/look-giant-snow-stalker-crop.png",
-  "of": "original/t1_look.png",
-  "ofSha256": "7f84702ca1f8be05be33e299803f4e1d5b753874c30c28412a197c96f8042235",
+  "of": "original/t2_look.png",
+  "ofSha256": "00d1ee3ce21b93a9ee49d53818ed1e4457e15ad77ebd69fe7805314a5433e293",
   "box": [
-   58,
-   53,
-   1494,
-   957
+   112,
+   16,
+   1514,
+   1003
   ],
-  "w": 1484,
-  "h": 952,
-  "bytes": 1469691,
-  "sha256": "87446af9c67bb464a3e15ae1b9a224cdb4ba84614f9e30117c9e02cf4645f667",
+  "w": 1450,
+  "h": 1035,
+  "bytes": 1498079,
+  "sha256": "89fb35c7debd70f568ad0b3ba52242332687a7962e9eac3e5bc508663505dfaa",
   "margin": 24,
   "paintOnEdge": {
    "left": 0,
@@ -551,6 +551,15 @@
    "background": "transparent"
   }
  ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try let the tail stream out level behind the body, so that the wolf itself was drawn small in the picture, and its coat was a pale grey close to the colour of snow. This figure's tail hangs DOWN, close against the back of its hind legs, and nothing reaches out behind its rump; its coat is dark slate grey and charcoal; and the body, from nose to rump, is drawn as large as the picture allows.",
+   "reworded": "the lead's ruling of Dec 4, 2026, 7:43 PM MT: ONE second take of the look, the tail low and close, the coat a shade darker, before any key of his; a sheet copies its look, so the look is asked in the words every sheet now carries"
+  }
+ ],
  "made": [
   {
    "file": "t1_look",
@@ -573,8 +582,32 @@
    "h": 1024,
    "bytes": 2271426,
    "sha256": "7f84702ca1f8be05be33e299803f4e1d5b753874c30c28412a197c96f8042235",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 4, 2026, 7:47 PM MT: its tail streams out behind where it was asked low and close, so the body is drawn smaller than the other two giants of its land, and its coat is near the snow's lightness (the painter's own fault list on the sheet of 7:38 PM MT); the lead ruled at 7:43 PM MT ONE second take, the tail low and close, the coat a shade darker, before any key of his. A sheet copies its look, so the look is taken again. It stays in original/ as the first look the lead saw, on the first sheet of proof/. AS BOOKED: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, standing in the low prowl the card names, the mane, the pale ruff and the frost-caked paws on it. NOT as asked: the tail streams out behind where it was asked low and close. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 4, 2026, 7:47 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN18-2-snow-stalker-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1536,
+   "h": 1024,
+   "bytes": 2270457,
+   "sha256": "00d1ee3ce21b93a9ee49d53818ed1e4457e15ad77ebd69fe7805314a5433e293",
    "kept": true,
-   "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, standing in the low prowl the card names, the mane, the pale ruff and the frost-caked paws on it. NOT as asked: the tail streams out behind where it was asked low and close. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+   "why": "KEPT as the look, a working picture: the ONE second take the lead ruled. The tail hangs down and curls in against the hind legs, nothing reaches out behind the rump, and the body from muzzle to rump fills the picture; the coat is dark slate grey with a charcoal back and mane, a pale ruff and muzzle; the paws oversized, pale with frost, dark-clawed; the fangs and both amber eyes read. SEEN: it reaches forward in a long low stalk, the near forepaw far out in front, more a stalking stride than a stand on four flat paws. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

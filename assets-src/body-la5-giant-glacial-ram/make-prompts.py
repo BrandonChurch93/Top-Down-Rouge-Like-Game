@@ -40,15 +40,11 @@ BODY = {
     'counts': [(208, 'Tell poses (3)', 'ram-tell'), (208, 'Strike poses (2)', 'ram-strike'), (208, 'Recovery poses (3, 0.90 s)', 'ram-recovery'),
                (209, 'Tell poses (4)', 'breaker-tell'), (209, 'Strike poses (2)', 'breaker-strike'), (209, 'Recovery poses (3, 1.2 s open)', 'breaker-recovery')],
     'maxFigures': 4,
-    'words': {
-        'who': ("a massive, shaggy mountain war-ram, heavy and high in the shoulders, with a long dark brown coat, a ridge of "
-                "jagged pale-cyan ice-crystal spines running down its back from the shoulders to the rump, two huge horns "
-                "coiled twice round beside the head, of pale blue-grey horn bound in broad riveted iron bands, with icicles "
-                "hanging from them, a riveted iron cuff above each cloven hoof, a short tail, bared teeth and two glowing "
-                "amber-orange eyes."),
-        'same': ("the same shaggy dark brown coat, ridge of pale-cyan ice-crystal spines down the back, two huge double-coiled "
-                 "horns bound in riveted iron bands with hanging icicles, iron cuffs above the four cloven hooves, short tail, "
-                 "amber-orange eyes and colours"),
+    # The words take 1 of the look was sent with (a take's prompt stays as it was sent). The look came with the bands
+    # and the cuffs rust-brown, as the approved regular EN19-1 wears them, where the card's word is iron; the lead ruled
+    # (Dec 4, 2026, 7:43 PM MT) that they stay as the approved picture wears them, so every sheet names them rust-brown
+    # iron, and every sheet asks for a clear margin above and below (the look stands whole by one pixel).
+    'lookAsked': {1: {
         'look': ("It is the same ram grown massive: shaggy, heavy and high in the shoulders, with a long dark brown coat, a "
                  "ridge of jagged pale-cyan ice-crystal spines running down its back from the shoulders to the rump, a riveted "
                  "iron cuff above each of its four cloven hooves, a short tail, bared teeth and two glowing amber-orange eyes. "
@@ -62,8 +58,34 @@ BODY = {
                  "pose says so. No snow, no ice on the ground, no steam and no breath are painted. Its coat is dark brown, "
                  "much darker than snow; its colours are dark brown, pale cyan ice, pale blue-grey horn and dark iron; there "
                  "is no magenta and no crimson anywhere on it and no blood. No marks, no signs and no letters on anything."),
-        'whole': ("Both horns, with their iron bands and their icicles, are as large as in image 1 in every pose and stand "
-                  "whole inside the picture; the ridge of ice spines stays on the back in every pose."),
+    }},
+    'words': {
+        'who': ("a massive, shaggy mountain war-ram, heavy and high in the shoulders, with a long dark brown coat, a ridge of "
+                "jagged pale-cyan ice-crystal spines running down its back from the shoulders to the rump, two huge horns "
+                "coiled twice round beside the head, of pale blue-grey horn bound in broad riveted bands of rust-brown iron, with "
+                "icicles hanging from them, a riveted cuff of rust-brown iron above each cloven hoof, a short tail, bared teeth and two glowing "
+                "amber-orange eyes."),
+        'same': ("the same shaggy dark brown coat, ridge of pale-cyan ice-crystal spines down the back, two huge double-coiled "
+                 "horns bound in riveted bands of rust-brown iron with hanging icicles, cuffs of rust-brown iron above the four "
+                 "cloven hooves, short tail, "
+                 "amber-orange eyes and colours"),
+        'look': ("It is the same ram grown massive: shaggy, heavy and high in the shoulders, with a long dark brown coat, a "
+                 "ridge of jagged pale-cyan ice-crystal spines running down its back from the shoulders to the rump, a riveted "
+                 "iron cuff above each of its four cloven hooves, a short tail, bared teeth and two glowing amber-orange eyes. "
+                 "New on the giant: its two horns are huge, each coiled twice round beside the head, of pale blue-grey horn "
+                 "bound in broad dark riveted iron bands, with a row of icicles hanging from the lower curve of each. It stands "
+                 "in a broad, square stance on all four hooves, flat on the ground, the legs straight and stiff, the head a "
+                 "little lowered and the horns carried level, glaring straight ahead, in the pose of image 1."),
+        'gear': ("In every figure: it is one ram with four legs, four cloven hooves each with its cuff of rust-brown iron, two horns and one "
+                 "short tail; it wears no saddle, no harness and no armour but the horn bands and the cuffs, and it has no "
+                 "rider. Only the two eyes glow, amber-orange; the ice spines on the back are pale and do not glow unless the "
+                 "pose says so. No snow, no ice on the ground, no steam and no breath are painted. Its coat is dark brown, "
+                 "much darker than snow; its colours are dark brown, pale cyan ice, pale blue-grey horn and rust-brown iron, as in image 1; there "
+                 "is no magenta and no crimson anywhere on it and no blood. No marks, no signs and no letters on anything."),
+        'whole': ("Both horns, with their rust-brown bands and their icicles, are as large as in image 1 in every pose and "
+                  "stand whole inside the picture; the ridge of ice spines stays on the back in every pose. Every pose is "
+                  "drawn small enough that a clear empty margin stands above its highest ice spine and below its lowest "
+                  "hoof: nothing of it comes near the picture's top or bottom edge."),
     },
     'pieces': [
         P('move', 'the mountain trot, its kind\'s gait', [(201, GAIT)],

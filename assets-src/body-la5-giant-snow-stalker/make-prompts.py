@@ -37,14 +37,10 @@ BODY = {
     'counts': [(194, 'Tell poses (3)', 'cutin-tell'), (194, 'Strike poses (2)', 'cutin-strike'), (194, 'Recovery poses (3, 0.60 s)', 'cutin-recovery'),
                (195, 'Tell poses (3 per pounce)', 'pounce-tell'), (195, 'Recovery poses (3, 1.0 s open after the third pounce)', 'pounce-recovery')],
     'maxFigures': 4,
-    'words': {
-        'who': ("a massive, lean mountain wolf, long in the body and low in its build, with a mottled ash-grey coat that "
-                "darkens to charcoal along the back and down the legs, a shaggy mane of dark-tipped fur bristling along the "
-                "neck and the back, a thick pale ruff on the chest, a long snarling muzzle with bared white fangs, pointed ears, "
-                "two glowing amber-orange eyes, a bushy dark-tipped tail, and oversized paws caked with pale frost, with dark "
-                "claws."),
-        'same': ("the same mottled ash-grey and charcoal coat, dark-tipped mane along the back, pale chest ruff, bared white "
-                 "fangs, amber-orange eyes, bushy tail, oversized frost-caked paws and colours"),
+    # The words take 1 of the look was sent with (a take's prompt stays as it was sent). The body's words below are
+    # those of the second take and of every sheet: the tail low and close, the coat a shade darker (the lead's ruling
+    # of Dec 4, 2026, 7:43 PM MT, on the painter's own question).
+    'lookAsked': {1: {
         'look': ("It is the same wolf grown massive: lean, long in the body and low in its build, with a mottled ash-grey coat "
                  "that darkens to charcoal along the back and down the legs, a thick pale ruff on the chest, a long snarling "
                  "muzzle with bared white fangs, pointed ears and two glowing amber-orange eyes. New on the giant: a shaggy "
@@ -58,8 +54,42 @@ BODY = {
                  "glows. No snow, no frost on the ground, no mist and no breath are painted. Its coat is ash grey and "
                  "charcoal, darker than snow everywhere but the chest ruff and the frost on the paws; there is no magenta "
                  "and no crimson anywhere on it and no blood. No marks, no signs and no letters on anything."),
-        'whole': ("Its coat is as dark as in image 1 in every pose, never paler; where the pose allows, all four legs stand "
-                  "clear of one another; the tail and both ears stand whole inside the picture."),
+    }},
+    'lookReworded': {2: "the lead's ruling of Dec 4, 2026, 7:43 PM MT: ONE second take of the look, the tail low and close, the "
+                        "coat a shade darker, before any key of his; a sheet copies its look, so the look is asked in the "
+                        "words every sheet now carries"},
+    'lookAgain': {2: "Mind this above all, since the last try got it wrong: the last try let the tail stream out level behind "
+                     "the body, so that the wolf itself was drawn small in the picture, and its coat was a pale grey close to "
+                     "the colour of snow. This figure's tail hangs DOWN, close against the back of its hind legs, and nothing "
+                     "reaches out behind its rump; its coat is dark slate grey and charcoal; and the body, from nose to rump, "
+                     "is drawn as large as the picture allows."},
+    'words': {
+        'who': ("a massive, lean mountain wolf, long in the body and low in its build, with a mottled dark slate-grey coat "
+                "that darkens to charcoal along the back and down the legs, a shaggy mane of dark-tipped fur bristling along "
+                "the neck and the back, a thick pale ruff on the chest, a long snarling muzzle with bared white fangs, pointed "
+                "ears, two glowing amber-orange eyes, a bushy dark-tipped tail carried low and close against its hind legs, "
+                "and oversized paws caked with pale frost, with dark claws."),
+        'same': ("the same mottled dark slate-grey and charcoal coat, dark-tipped mane along the back, pale chest ruff, bared "
+                 "white fangs, amber-orange eyes, bushy tail carried low and close, oversized frost-caked paws and colours"),
+        'look': ("It is the same wolf grown massive: lean, long in the body and low in its build, deep in the chest and thick "
+                 "in the neck, with a mottled dark slate-grey coat, a shade darker than image 1, that darkens to charcoal "
+                 "along the back and down the legs, a thick pale ruff on the chest, a long snarling muzzle with bared white "
+                 "fangs, pointed ears and two glowing amber-orange eyes. New on the giant: a shaggy mane of long dark-tipped "
+                 "fur bristling along the neck and the whole back, and oversized heavy paws caked with pale frost, with dark "
+                 "claws. Unlike image 1 it is not running: it stands in a low prowl with all four paws flat on the ground, "
+                 "set wide, the shoulders high and the head carried lower than the shoulders, the chin near the ground, the "
+                 "fangs bared. Its bushy tail is DOWN: it hangs straight down from the rump and curls in against the back of "
+                 "the hind legs, its tip beside the hocks; no part of the tail reaches out behind the hindquarters. From the "
+                 "nose to the rump the body alone fills the width of the picture."),
+        'gear': ("In every figure: it is one wolf with four legs, two ears and one tail; it wears nothing and carries nothing: "
+                 "no collar, no harness, no armour and no rider. Only the two eyes glow, amber-orange; nothing else on it "
+                 "glows. No snow, no frost on the ground, no mist and no breath are painted. Its coat is dark slate grey and "
+                 "charcoal, much darker than snow everywhere but the chest ruff and the frost on the paws; there is no magenta "
+                 "and no crimson anywhere on it and no blood. No marks, no signs and no letters on anything."),
+        'whole': ("Its coat is as dark as in image 1 in every pose, never paler; unless a pose says where the tail is, the "
+                  "tail is carried low and close against the hind legs as in image 1; where the pose allows, all four legs "
+                  "stand clear of one another; the two amber-orange eyes are painted large and bright enough to be seen "
+                  "from far off; the tail and both ears stand whole inside the picture."),
     },
     'pieces': [
         P('move', 'the lope, its kind\'s gait', [(187, GAIT)],

@@ -62,7 +62,9 @@ BODY = {
                  "blue, dark brown, rust-brown iron and pale ice; there is no magenta and no crimson anywhere on it and no "
                  "blood. No marks, no signs and no letters on anything."),
         'whole': ("Unless a pose says it is low, it stands as tall as in image 1; the broadsword is as long, as broad and as dark "
-                  "as in image 1 in every pose, never thinner and never paler, and it stands whole inside the picture."),
+                  "as in image 1 in every pose, never thinner and never paler, and it stands whole inside the picture. In "
+                  "every pose after the reference pose the broadsword is held CLEAR OF THE LEGS: the blade never lies across "
+                  "the shins, the knees or the boots, and both legs are seen whole, from the hip to the boot."),
     },
     'pieces': [
         P('move', 'the dead march, its kind\'s gait', [(173, GAIT)],
