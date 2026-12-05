@@ -751,8 +751,12 @@ function beginAct(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
     const sites = births(s, lookAt(state, host, e, bag, -1), lock);
     const body = bodyOf(e.body);
     bag.spots = host.promise && body ? host.promise(e, idOf(s.child, body.land), sites) : sites;
+    // Each circle is the contract's neutral 'spot' (R71, "a neutral broken circle where a body will stand";
+    // ENEMIES-behaviours.md l.378, "neutral broken circles"; ENEMIES-elites.md l.21, "marking only the exact
+    // count of circles that will actually spawn"; the lead's ruling of Dec 5, 2026, 5:55 AM MT, "The summons'
+    // circles carry the contract's 'spot'"): `lay` prints the word with the circle's own shape.
     for (const p of bag.spots) {
-      lay(state, ctx, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, ends: 0, make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
+      lay(state, ctx, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, ends: 0, neutral: 'spot', make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
     }
   }
   // An act that lays nothing on its first tick still tells.
