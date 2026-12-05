@@ -18,11 +18,12 @@ import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
 import type { Interlude } from './beat';
 import { laneBox, laneKept, laneTold } from './lane';
 import type { Lane } from './lane';
-import { isPart } from './role';
-import type { Frame, LoopOwn, Role, RoleName } from './role';
+import { footingOf, isPart } from './role';
+import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
 import type { BreakerLee, BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
+import { runnerGatePoints, runnerLeaves } from './runner';
 
 /** The attacks of the two loops, by a code name. */
 export type AttackName = 'hook' | 'warcry' | 'cutin' | 'pounce' | 'ram' | 'wallbreaker' | 'shove' | 'bulwark' | 'charge' | 'smash' | 'quake' | 'twin';
@@ -362,8 +363,21 @@ function pocketProps(solids: readonly Solid[], c: Vec, r: number, clear: number)
  * are wider than every ring, BALANCE-feel.md l.304 and l.306): between two walls nearer each other than the
  * ring with its band is wide, the middle is held to the line midway between them, as the field holds a thing
  * wider than its ground (src/sim/field/maps.ts, "put on the middle line").
+ * A RUNNER'S RING (the manager's BUILD-57, point 1 (c), work/manager/BUILD-57.md l.10: "A RUNNER'S RING IS NOT
+ * LOCKED WHERE A SOLID MAKES THE RUNNER LEAVE OUTSIDE THE DRAWN GAP OF A GATE. The ring slides as rule 2 of
+ * addendum 007 slides it from a pocket (the props stay, the knight is never moved); where no spot in the
+ * slide's reach is free, rule 4's way stands"): with `gates` handed in, a spot is free where no prop makes a
+ * pocket and neither gate is shut (shutGates), and the ring slides the shortest way to the nearest such spot,
+ * within the same reach and the same walls. The list of points grows by the edges of the ground where a gate
+ * is shut: each solid grown by the Runner's body and set off from the ring's middle as the gate's own place
+ * is, so the search ends as before. With no gates the answer is what it was, bit for bit.
+ * PICK (BUILD-57 l.10 names rule 4's way and no order between a pocket and a shut gate): where no spot in
+ * reach is free, the spot with the fewest props that make a pocket, of those the one with the fewest shut
+ * gates, the nearest of those: rule 4's own count first, so that no ring takes a pocket it did not take
+ * before for a gate's sake, and the knight's way out stays the first thing kept. To undo: the one comparison
+ * marked below.
  */
-export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number, ground: RingGround | null = null): Vec {
+export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number, ground: RingGround | null = null, gates: RingGates | null = null): Vec {
   // Where the middle may lie along each way for the ring to be whole inside the walls.
   const room = ground === null ? null : { x: wallRoom(ground.bounds.x0, ground.bounds.x1, r + ground.bandL), y: wallRoom(ground.bounds.y0, ground.bounds.y1, r + ground.bandL) };
   const inWalls = (p: Vec): boolean => room === null || (p.x >= room.x.lo - EDGE && p.x <= room.x.hi + EDGE && p.y >= room.y.lo - EDGE && p.y <= room.y.hi + EDGE);
@@ -379,7 +393,12 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
   }
   let best = first;
   let fewest = pocketProps(solids, best, r, clear);
-  if (fewest === 0) return best;
+  // The props a Runner's body is held by: a map's own edge holds it by the bounds (role.ts, the walls' seam).
+  const stood = gates === null ? solids : solids.filter((s) => s.class !== 'wall' && s.class !== 'gate');
+  const footing = gates === null ? null : { ...gates.footing, solids: stood };
+  const shutAt = (c: Vec): number => (gates === null || footing === null ? 0 : shutGates(gates, footing, c, r));
+  let shut = shutAt(best);
+  if (fewest === 0 && shut === 0) return best;
   const reach: Circle = { x: knight.x, y: knight.y, r: most };
   const edges: Edge[] = [reach];
   if (room !== null) {
@@ -393,6 +412,18 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
       if (inner > 0) edges.push({ x: end.x, y: end.y, r: inner });
     }
   }
+  if (gates !== null) {
+    // Where a gate is shut by a solid: the solid grown by the Runner's body (and, where the drawn gap is
+    // wider than the body, by so much less as well: the gate's edge lies between the two), set off from the
+    // ring's middle against the way to the gate's own place.
+    const out = r - gates.bodyR;
+    const slack = gates.halfGapL - gates.bodyR;
+    for (const solid of stood) {
+      const grown = grownEdges(solid.shape, gates.bodyR);
+      if (slack > 0 && gates.bodyR - slack > 0) grown.push(...grownEdges(solid.shape, gates.bodyR - slack));
+      for (const way of GATE_WAYS) for (const edge of grown) edges.push(setOff(edge, -way.x * out, -way.y * out));
+    }
+  }
   const spots: Vec[] = [];
   for (let i = 0; i < edges.length; i++) {
     spots.push(...nearestOnEdge(edges[i]!, knight));
@@ -402,12 +433,71 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
     const d = dist(spot, knight);
     if (d > reach.r + EDGE || !inWalls(spot)) continue;
     const count = pocketProps(solids, spot, r, clear);
-    if (count > fewest || (count === fewest && d >= nearest)) continue;
+    if (count > fewest) continue;
+    const closed = shutAt(spot);
+    // The order of the PICK above: the pockets, then the shut gates, then the nearest.
+    if (count === fewest && (closed > shut || (closed === shut && d >= nearest))) continue;
     best = { x: spot.x, y: spot.y };
     fewest = count;
+    shut = closed;
     nearest = d;
   }
   return best;
+}
+
+/**
+ * The ways from a ring's middle to its two gates' own places: the top of the screen is where y is least.
+ * The roles' own (runner.ts, runnerGatePoints: ENEMIES-bosses.md l.540 "two gates on opposite sides, at the
+ * top and the bottom of the ring (LR277)"); read here from that word at a ring of radius one about no place,
+ * so nothing of it is said twice.
+ */
+const GATE_WAYS: readonly Vec[] = ((): Vec[] => {
+  const of = runnerGatePoints({ x: 0, y: 0, r: 1 });
+  return [of.top, of.bottom];
+})();
+
+/** An edge moved by a way. */
+function setOff(edge: Edge, dx: number, dy: number): Edge {
+  return 'r' in edge ? { x: edge.x + dx, y: edge.y + dy, r: edge.r } : { p: { x: edge.p.x + dx, y: edge.p.y + dy }, e: edge.e };
+}
+
+/**
+ * How many of the two gates of a Runner's ring round `c` a solid shuts (BUILD-57, point 1 (c)): a gate is shut
+ * where the Runner passes the wall there, by the roles' own word (runner.ts, runnerLeaves, the place its ride
+ * for the gate is through on), with a part of its body outside the gate's drawn gap: farther from the place
+ * it passes at on bare ground than half the gap less its body.
+ */
+function shutGates(gates: RingGates, footing: Footing, c: Vec, r: number): number {
+  const ring = { x: c.x, y: c.y, r };
+  const bare: Footing = { ...footing, solids: [], bounds: null };
+  const room = gates.halfGapL - gates.bodyR;
+  let count = 0;
+  const points = runnerGatePoints(ring);
+  for (const gate of [points.top, points.bottom]) {
+    const open = runnerLeaves(bare, ring, gates.bodyR, gate);
+    const leaves = runnerLeaves(footing, ring, gates.bodyR, gate);
+    if (dist(leaves, open) > room + EDGE) count += 1;
+  }
+  return count;
+}
+
+/**
+ * The two gates of a Runner's ring as its lock reads them (the manager's BUILD-57, point 1 (c),
+ * work/manager/BUILD-57.md l.10): the Runner's body, half the width of a gate's drawn gap, and the footing the
+ * roles' own word of the Runner's way through a gate is asked on (runner.ts, runnerLeaves).
+ */
+export interface RingGates { bodyR: number; halfGapL: number; footing: Footing }
+
+/**
+ * The gates of a Runner's ring for a body of radius `bodyR`, on this tick's ground.
+ * PICK (work/manager/BUILD-57.md l.9, point 1 (b): "THE WIDTH is its painter's to state with the sheet, a
+ * marked pick under one name. The plan gives a ring's gate none"; no name of the data holds it yet): half the
+ * drawn gap is the Runner's own body radius, the narrowest gap that holds its body whole, so that a gate is
+ * open only where the Runner passes the wall at the gate's own point. To undo: this one line, once the data
+ * names the width.
+ */
+export function ringGates(state: State, bodyR: number): RingGates {
+  return { bodyR, halfGapL: bodyR, footing: footingOf(state) };
 }
 
 /**
@@ -438,7 +528,7 @@ function wallRoom(least: number | null, most: number | null, margin: number): { 
  * else the state's list near the view. way_out_clear_L and boss_arena_slide_keep_inside_L are read from the
  * data by name (the kit's wayOutClearL; here).
  */
-function lockSpot(state: State, ctx: Ctx, r: number): Vec {
+function lockSpot(state: State, ctx: Ctx, r: number, role: Role | null): Vec {
   const knight = state.rider.pos;
   const bounds = state.field.bounds;
   const ground: RingGround | null = bounds === undefined ? null : { bounds, bandL: proseNumber('boss_arena_band_L'), bodyR: ctx.data.number('rider_body_radius_L') };
@@ -448,7 +538,9 @@ function lockSpot(state: State, ctx: Ctx, r: number): Vec {
   const inside = ground === null ? keep : Math.min(keep, ground.bodyR);
   // With the slide off the props switched off, the ring still yields at a map wall (l.78 names the wall).
   const props = RING_SLIDES_OFF_PROPS ? ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * r - inside) ?? solidsOf(state) : [];
-  return ringSpot(props, knight, r, kitFor(state, ctx).wayOutClearL, keep, ground);
+  // A Runner's ring has two gates, and the lock keeps them open (BUILD-57, point 1 (c)); no other ring has one.
+  const gates = RING_SLIDES_OFF_PROPS && role !== null && role.role === RUNNER ? ringGates(state, role.bodySize(ctx.data, ctx.data.level(state.meta.start.level).land).bodyR) : null;
+  return ringSpot(props, knight, r, kitFor(state, ctx).wayOutClearL, keep, ground, gates);
 }
 
 /**
@@ -3385,7 +3477,7 @@ function play(state: State, ctx: Ctx): void {
   const tick = state.clock.tick;
   if (fight.stage === 'warning') {
     const ring = fight.ring!;
-    const spot = lockSpot(state, ctx, ring.r);
+    const spot = lockSpot(state, ctx, ring.r, roleFor(state, ctx, fight));
     ring.x = spot.x;
     ring.y = spot.y;
     glideRing(state, ctx, fight);
@@ -3503,7 +3595,7 @@ const unsaid: BossModule = {
     state.clock.held = 'warning';
     // The ring's radius is the role's own where a role plays the fight (role.ts, Role.ringR).
     const ringR = role ? role.ringR(ctx.data) : kit.ringR;
-    const spot = lockSpot(state, ctx, ringR);
+    const spot = lockSpot(state, ctx, ringR, role);
     const own: BossOwn = {
       kind,
       giant: kind === 'giant' ? giantOf(row.row) ?? '' : '',

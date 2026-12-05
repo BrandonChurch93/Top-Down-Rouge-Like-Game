@@ -2,6 +2,106 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## R119, the second ruling: the view of its own. On the joined head of trial/t42, 5e31edd5. Dec 4, 2026, 6:37 PM MT
+
+Ordered by the lead (6:16 PM MT, RULED: "1. THE PLATE BECOMES A VIEW OF ITS OWN ... the form's own floor, nothing of the screen before drawn under it, no dim layer, the panel in the form's own place ... BACK leads where it leads today, to the screen the press came from. 2. THE HEAD ... on one line: LAND NOT LOADED ... 3. THE NOTICE: This land could not be loaded. Nothing is lost. Two sentences, each on its own line where the width holds it. 4. ... a refusal loses nothing. At every door from which the view can open, by your own list of them, the stored save and a saved run are the same after the refusal as before the press, byte for byte, and after BACK the screen stands as it stood. One test a door. ... 5. FOCUS: when the view opens, TRY AGAIN holds the focus"; 6:26 PM MT, the head's width RULED YES). src/data/MANIFEST.json does not move. No whole run: "the trial's whole test judges" (the lead, 6:16 PM MT).
+
+### 1. What the rev holds
+
+- THE VIEW. `src/ui/land-refused.ts`: `plateView(form)` is the form's own file with the view's elements and none of another screen: the form's own floor (its first element, as the form lays it), the panel with its crest, head and rule, the notice, TRY AGAIN, BACK. No dim layer. `src/app/game.ts` lays it alone: the screen is `land_refused/plate`, its layout the carried `save_notices/unreadable` of the window's family and Text size; the screen the press came from is not laid, bound or drawn while the view stands, and its lists keep their places.
+- THE PANEL'S PLACE (pick 4 of R119, which stood at 6:06 PM MT): the form's third button is not laid, the panel is shorter by its row and stays about the form's panel's own middle; as wide as the form's; its crest, head row and rule are not moved in it.
+- THE HEAD: `LAND NOT LOADED`, one line, the form's size and style. Its box takes the width the words lack into the panel's padding about its own middle (PICK 3 below; RULED YES 6:26 PM MT).
+- THE NOTICE: `This land could not be loaded. Nothing is lost.` Each sentence starts a line (PICK 6 below).
+- BACK. `src/app/core.ts` `actOnPlate`: the view goes and nothing else is done; the screen the press came from was not touched while the view stood (its place, its view, its way back, a ride that ended under it). Before this rev BACK led to the Title from every door (and dropped an ended ride): that is the change the ruling's "to the screen the press came from" and "the screen stands as it stood" ask for; from the Title's door it is the same screen as before.
+- FOCUS: no code. The app's own rule (src/app/inputs/intents.ts, Focus: a new screen takes its first control that is not of the header) lands on TRY AGAIN, the first control of the view; proved by test in the four windows and from both doors, and on the built page by the keys.
+- RED FIRST: 814449c016bc15a088e7861e885fb9997a9d5a0e (tests only: tests/ui/land-refused.test.ts red at import; tests/app/land-gate.test.ts 7 red: the two Loadout doors, the five focus tests). Green: 2456354958a93d606474a3ea49df397aadd1f7af.
+
+### 2. MY LIST OF THE DOORS, and one test a door (tests/app/land-gate.test.ts, "the second ruling, 4")
+
+A press asks for a land at two places of src/app/core.ts (`atPress`): the ride deed (the Title's RIDE, the Loadout's RIDE OUT: the only two reducers that give one, src/ui/binders/title.ts l.74 and loadout.ts l.242) and Retry's own ride where the window's family holds no Loadout.
+1. THE TITLE'S RIDE (live only on a profile with nothing saved). Test: the store's bytes, `saves.run()`, `hasRun()`, the count of rides and the store's count of runs are the same before the press, while asked, after the refusal, after TRY AGAIN refused, after BACK; after BACK the screen, its view and every control with whether it takes a press are as before; a page opened on the bytes after finds what a page opened on the bytes before finds.
+2. THE LOADOUT'S RIDE OUT, a profile with a ride saved (a ride begun and left mid-ride on another page of the same store; `saves.run().kind` is `ready`). The same test; the saved ride is `ready` after it; BACK of the Loadout then leads to the Land view, as before.
+3. THE LOADOUT'S RIDE OUT after Retry on a ride that ended on this page (the same door, the other state of the store: a receipt written). The same test; the receipts are the same; BACK of the Loadout leads to the Land view.
+4. RETRY'S OWN RIDE: a door no window opens today. In each of the four reference windows Retry on a Defeat opens the Loadout and asks for no land (every family holds a Loadout). NOT TESTED as an open door: no test can open it without a family that holds no Loadout; its BACK is the same line as the others'.
+No door failed. Bytes are read from the memory door's map after `saves.retry()` (all asked of the store written).
+
+### 3. MEASURED
+
+- `npx tsc --noEmit` exit 0.
+- The quick list (`npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`): 327 files passed of 327; 4462 tests passed, 2 expected fail, 30 skipped, 0 failed; 510 s; exit 0.
+- `npm run build` exit 0; `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- `node tests/app/page-check.mjs only=refused stills`: 22 PASS, 0 FAIL, 1 NOTE (the 2048 device's OWED case, as before). New: in each of the four reference windows, by the keys the focus stands on TRY AGAIN (4 PASS).
+- Unit, the three files alone: tests/ui/land-refused.test.ts 30, tests/app/land-gate.test.ts 24, tests/app/world-ask.test.ts 6: 60 passed.
+- THE HEAD, MEASURED (a scratch test over the 12 files, not committed; the same numbers are asserted in tests/ui/land-refused.test.ts): the words 533.84 units on the computer, 419.45 on the ipad, 305.05 on both phones, against head boxes of 518, 408, 297. The padding left beside the head's box, and the rule's least (the frame's band 14.21 plus a quarter of S.pad_s, never under S.pad_s): computer 125 (least 17.01); ipad 30 (16.21); upright phone 27.5 (16.21); sideways phone 87 (16.21; 167 at Text 150). The same at 125 and 150.
+- THE NOTICE, MEASURED (the same scratch test): two lines, a sentence a line, in 11 of 12 files; on the upright phone at Text 150 three lines (`This land could not be` / `loaded.` by the record's breaker, then `Nothing is lost.`): the width does not hold the first sentence there.
+- SEEN in the four stills (out/work/screens/refused--<window>--plate-keys.png, scratch): the painted floor alone under the panel, nothing of the Title; the seal and laurels; the head on one line over the rule (the rule is narrower than the words); the two sentences centred, one under the other; TRY AGAIN in gold with the thin gold ring of the focus; BACK in iron.
+
+### 4. PICKS (3 new or changed, marked in the code; the ten of R119 stood at 6:06 PM MT)
+
+- 3 (changed; RULED YES 6:26 PM MT). src/ui/land-refused.ts `headOnOneLine`: the head keeps its size and one line and takes what lacks into the panel's padding about its own middle (BUILD-32 1 (g)). "Clear of the rivets" is read BY THE BOXES: the word's box meets none of the frame's four corner squares. Why said: the helper's `reachHead` asks that the word's rows share none with the corners' rows; by that reading the sideways phone at Text 100 fails by half a unit (the form's own head stands at 28.5 under a corner of 29), while the word's box is 87 units from the panel's edge, 58 beside the corner square. The least padding is held in every window. If the rows' reading is the rule, the sideways phone's head cannot widen at Text 100 and I stop there for your word.
+- 6 (new). src/ui/land-refused.ts `noticeRows`: the notice is laid a sentence an element, in the notice's own box, style and size, one under the other about the box's middle, each on the lines its words need (G3's `needOf`). Why: the form's notice (`break: sentence`) sets both sentences on ONE line wherever the whole notice fits (MEASURED: 5 of 12 files); "each sentence starts a line" is a mark of a key of the words' table (the data's `lineBreakRules.sentenceKeys`), and these words are no key yet. A stand-in: it goes when `menu.land.refused_notice` stands marked in the table (asked of the data builder, 6:29 PM MT).
+- 4 (kept, said again): the panel shorter by the unlaid third button's row, about the form's panel's middle.
+- For Phase 5 (named again, R119's pick 9): the dev switch's word `standins=ride`.
+
+### 5. NOT DONE
+
+- No page case opens the view from the Loadout: the built page's cases press the Title's RIDE; the Loadout's door is proved at the core.
+- After BACK the keys' focus stands on the first control of the screen the press came from, not on the button that was pressed (the app's rule for every screen that comes back; the Loadout's first control, not RIDE OUT). Not changed here.
+- Where Retry's own door stood open (no window today), an ended ride would be drawn by the scene under the view's floor; the floor covers the window (tested: laid there too).
+- The words are literals in src/ui/land-refused.ts until the data's keys are on a trial the lead names.
+- No whole run on this union (not owed by the ruling).
+
+## R119: no ride begins on stand-ins of a pack that exists. On the cut of trial/t42, 4948a563. Dec 4, 2026, 6:03 PM MT
+
+Ordered by the lead (2:58 PM MT, RULED: "(a) At the press that starts a level, every pack that level draws from (the common pack and the land's) must stand. A pack that does not stand is asked once more by the door, with no word. If it still does not stand the level does not start and nothing of a ride is written. (b) Then your plate of the kit's own parts stands over the screen before, with the working words THE LAND DID NOT LOAD / The game could not load this land's pictures. / TRY AGAIN, and Back to the Title by the back input. TRY AGAIN asks the door again, as often as pressed." (c) what is OWED stays a stand-in, no wait inside a ride; (d) one named dev switch; (e) the test). src/data/MANIFEST.json does not move.
+
+### 1. What the rev holds
+
+- THE DOOR'S SIDE. `src/app/world.ts`: `WorldBoot.ask(level)` begins the land, reads the door's `missing(level)` (the packs of the level that exist and do not stand), and where one is missing leaves the land and asks once more with no word; still missing, it leaves the land and answers false. Every asking after it asks the door twice again. A pack that does not stand because there is none (on no list, Node) is no refusal: the level rides on its stand-ins as the plan has it (c). The page's own `end()` between levels does not let go a land that is being asked for. `missing` is read from the door's own exports with no edit of src/world/ (PICK 10); a door that names its own keeps it.
+- THE CORE'S SIDE. `src/app/core.ts`: `onLandAsk(level)` is called at the press (the ride deed of the Title and of Loadout; Retry where the window's family holds no Loadout), and nothing begins: no run, no count, no save, no tick, and no control takes a press until the page answers by `landAnswer`. True: the ride begins as the press alone began it (same seed and start). False: `screen()` is `land_refused/plate`, `refused()` names the level; on the plate `land.try_again` asks again, as often as pressed, and `back` gives the Title (an ended ride under the plate is left, as its own way out leaves it). A core no page asks (Node, a tool) rides at once, as before.
+- THE PLATE. `src/ui/land-refused.ts`: no new form. The kit's recovery panel (src/ui/layouts/save_notices, the moment `unreadable`: framed panel, crest, head, rule, notice, gold button, iron button) is laid under the kit's dim layer AFTER the elements of the screen before, so the screen before stands under it and nothing of it takes a press (the composer's own rule for what a dim layer covers). The head takes two lines (its box grows by the lines' height, what stands under moves down), the form's third button is not laid, and the panel stays about its middle. The carried file is not changed.
+- THE PAGE. `src/app/game.ts`: the page asks `world.ask` and answers the core; while it is asked the picture that stands stays and nothing of it can be pressed (the page's own look for a screen that has not come, no new form); the plate's form is asked for like a sibling's file. `src/app/mode.ts`, `src/app/main.ts`: the one switch.
+- (d) THE SWITCH: `standins=ride` in the address (GAME_QUERY.standIns / .ride; `GameAsk.standIns`), every mode, off where the address does not name it; no control of the game sets it. TESTS THAT NEED IT: 0 (MEASURED: the whole run and the eleven page checks below are green without it; only the page check's own case 4 names it, to prove it). Why 0: see PICK 8.
+- RED FIRST: e351ed8ba (3 test files red: tests/app/world-ask.test.ts 6 of 6, tests/app/land-gate.test.ts and tests/ui/land-refused.test.ts at import; tsc 41 lines; page-check only=refused 9 FAIL). Green: c97e86ee5. Merge of the cut: 88f4f1d50.
+
+### 2. (e) THE TEST, MEASURED on the built page (`node tests/app/page-check.mjs only=refused`: 18 PASS, 0 FAIL, 1 NOTE)
+
+- A device answering 2048 (WebGL's MAX_TEXTURE_SIZE overridden to half the largest sheet of dist: 2048 against 4096): Ride by a click shows the plate; no run stands, none is counted, the land is left, the land's pack was asked for twice by the one press; the plate's controls are `land.try_again` and `back`, no third; TRY AGAIN asks twice more and the plate stays; Escape gives the Title as it stood before the press; Ride by Enter shows the plate too; the keys' focus on the plate is TRY AGAIN and Enter asks again; 0 page faults.
+- The plate in the four reference windows (driven page, the page's window the reference window's own size): two controls, each whole inside the window, no run. Stills SEEN in all four (out/work/screens/refused--<window>--plate.png, scratch, not committed): the head on two lines over the rule, the notice (two lines on the upright phone), the two buttons, the Title dimmed under it.
+- The land's pack.json lost once on the way (aborted once): the ride begins painted, one run counted, the pack asked for twice, and the plate was never the screen (every screen id the page showed is kept frame by frame).
+- A device that takes every sheet: the pack asked for once, the ride begins painted.
+- `standins=ride` on the 2048 device: the ride begins on its stand-ins, and the page's own list names the fault.
+- OWED (the ruling's third case): "with the round after's packs of at most 2048 px the same device rides painted". The case is written and runs by itself once no sheet of dist is larger than 2048; today it prints a NOTE (largest sheet 4096 px).
+
+### 3. MEASURED
+
+- The whole run, ALONE (beside it on this machine: two mails to peers at 5:12 PM and one read of the log at 5:45 PM; no other process), on 88f4f1d50273efefd7ac1ce36ce49102e26d4be6 (c97e86ee5 merged with the cut 4948a563), 5:11:26 PM to 6:01:56 PM MT: `npm test` exit 1: 1,088 files passed, 5 failed; 17,232 tests passed, 16 failed, 6 expected fail, 76 skipped, 15 todo; 2,281.05 s.
+- THE FIVE RED FILES, each named: tests/ui/paint-hold-ride.test.ts (12 tests), tests/world/kit/ui_kit.test.ts (1), tests/world/kit/ui_kit.side.test.ts (1), tests/world/sheets/held.test.ts (1), tests/world/sheets/passed.test.ts (1). They are the five the lead named at 5:50 PM MT as the bare cut's own pictures ("cured by this join"; "a whole run that is red in these five alone on the bare cut STANDS as handed in"). None is mine and none reads a file of this rev. NOT MEASURED by me: the same run on the joined head 5e31edd5.
+- `npm run build` exit 0. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- The page checks, PASS/FAIL: live 40/0, fresh 3/0, bar 7/0, menus 4/0, map 32/0, teach 33/0, fights 140/0, landrule 180/0, mouse 50/0, face 50/0, refused 18/0.
+- `npx tsc --noEmit` exit 0 on the union before the run.
+- Unit: tests/app/land-gate.test.ts 12, tests/app/world-ask.test.ts 6, tests/ui/land-refused.test.ts 18 (the form carried for every family at 100, 125 and 150; the head's words wider than the form's head box in all 12 files; in each the words each in its box, two controls, the panel inside the design box, the carried file unchanged; over the Title in the four windows only the plate's two controls take a press).
+
+### 4. PICKS (10 new, marked in the code)
+
+1. src/ui/land-refused.ts: THE FORM is the recovery panel of save_notices/unreadable under a dim layer over the screen before. Why not a prompt's panel: its two buttons side by side do not hold TRY AGAIN on the upright phone (MEASURED by a scratch probe: 9 of 12 files fit).
+2. src/ui/land-refused.ts: A BUTTON FOR THE WAY BACK. The ruling gives Back "by the back input"; a finger has none on this plate, so the panel's second button says BACK (the table's menu.common.back) and is the back input.
+3. src/ui/land-refused.ts: THE HEAD ON TWO LINES, its box grown as a pane's head grows (G3's needOf).
+4. src/ui/land-refused.ts: the form's third button is not laid; the panel is shorter by its row.
+5. src/ui/land-refused.ts: the head and the notice stand as literal text until the words' table holds them. The data's builder has laid `menu.land.refused_head` and `menu.land.refused_notice` in 35752cf7 (its mail of 5:58 PM MT; they reach a trial with the outline's union); the swap is a rev of its own then.
+6. src/app/core.ts: a tool's door is no press: `rideAt`, `startRun` and a ride played back begin at once.
+7. src/app/core.ts: Pause's Restart is not asked (the same level; its land stood for the ride it leaves).
+8. src/app/game.ts: `pressControl` is a tool's door too: it waits for no land, so the ride stands when the call returns. Why: six scripts press Ride by it and read or step at once (tests/doorways/lost-context-check.mjs, picture-memory-check.mjs, self-pause-probe.mjs, stand-in-check.mjs, K1's; tests/app/hidden-page-check.mjs and page-check.mjs, mine). A real click, tap, key or pad press is asked. A page that rode on stand-ins this way still says so in `standIns()` (id world.pack) and `world().faults`. If the lead says a tool's press is a press, those six need a wait or the switch.
+9. src/app/mode.ts: the switch is a word of the address in every mode; "off in the shipped build" is read as: the shipped page's own address names none.
+10. src/app/world.ts: `missing` is read from the door's exports (not entered and a fault line of the pack). Asked of the door's owner by mail: a word `missing(level)` of its own.
+
+### 5. NOT DONE
+
+- The ruling's third case (2048 px packs): owed until the sheets' packs land.
+- The words in the table (PICK 5) and in work/PICKS.md (the lead's file).
+- Brandon has not seen the plate: its form and its words are a working pick.
+- O463, O77, O285, O75: not begun; next, in that order. Then the kit's loader calls (G3's list of 4:10 PM), Resume and the fault's plate, the other turns of the carried layouts (a rev of its own, sheets before and after), the chest.
+
 ## R118: the boss's edge marker goes by the body's picture box, and a layout's turn of an icon is drawn. On trial/t41 19c2c122. Dec 4, 2026, 4:44 PM MT
 
 Ordered by the lead (2:47 PM MT, R118: "the marker is laid only while NO part of the body's picture box lies inside that same HUD-safe rectangle; where it is pinned stays as today. Red first, with a giant coming in at the upright phone's left side"; "SECOND, measure and say: in those stills the arrow stands left of the skull and points UP; by edge-marker.ts l.98 it should point left"). The branch is agent/screens-marker, cut from FACE's hand-in 22728558 (which holds trial/t41 19c2c122 by a merge). src/data/MANIFEST.json does not move (MEASURED: `git diff --name-only 19c2c122 HEAD | rg -c MANIFEST` gives nothing).

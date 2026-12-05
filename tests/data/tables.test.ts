@@ -136,9 +136,12 @@ describe('the settings the saves and the host check read by name', () => {
     const fromWords = (Object.keys(settings) as SettingName[]).filter((n) => settingsProv[n]!.source === 'prose');
     expect(fromWords.length).toBeGreaterThan(0);
     for (const name of fromWords) {
-      const s = settings[name], raw = s.raw as string, number = raw.split(' ')[0] as string;
-      const prov = settingsProv[name] as { words: string; numberInAWord?: boolean; wordInCodeMarks?: boolean };
+      const prov = settingsProv[name] as { words: string; numberInAWord?: boolean; wordInCodeMarks?: boolean; overridden?: { plan_value: string; new_value: string } };
+      // a value a line of pipeline/OVERRIDES.tsv lays over the plan's words: the words hold the plan's value of the
+      // line's record, as the plan writes it, and the data holds the line's new value
+      const s = settings[name], raw = (prov.overridden ? prov.overridden.plan_value : s.raw) as string, number = raw.split(' ')[0] as string;
       expect(prov.words, name).toContain(number);
+      if (prov.overridden) { expect(s.raw, name).toBe(prov.overridden.new_value); expect(settingNumber(name), name).toBe(Number(prov.overridden.new_value)); continue; }
       // a colour is held as the plan writes it; a number the plan writes as a word keeps the word as its raw text
       if ((s.kind as string) === 'colour') { expect(s.value, name).toBe(raw); expect(raw, name).toMatch(/^#[0-9A-Fa-f]{6}$/); continue; }
       if ((s.kind as string) === 'word' && prov.wordInCodeMarks) { expect(s.value, name).toBe(raw); expect(prov.words, name).toBe('`' + name + ' = ' + raw + '`'); continue; }
