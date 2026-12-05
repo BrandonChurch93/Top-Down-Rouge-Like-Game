@@ -174,4 +174,4 @@ export function plateElements(form: LayoutFile): LayoutElement[] {
 }
 
 /** The view, a screen of its own: the form's file with the view's elements and none of another screen. */
-export const plateView = (form: LayoutFile): LayoutFile => ({ ...form, elements: plateElements(form) });
+export const plateView = (form: LayoutFile, _from?: string): LayoutFile => ({ ...form, elements: plateElements(form) });
