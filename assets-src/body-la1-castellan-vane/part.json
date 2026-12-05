@@ -392,11 +392,6 @@
       "from": "original/t2_p3lastrec.png"
     },
     {
-      "name": "p3-v2-tell-1",
-      "file": "keys/p3-v2-tell-1.png",
-      "from": "original/t1_p3thrusttell.png"
-    },
-    {
       "name": "p3-v2-tell-3",
       "file": "keys/p3-v2-tell-3.png",
       "from": "original/t1_p3thrusttell.png"
@@ -407,9 +402,14 @@
       "from": "original/t1_p3thrusttell.png"
     },
     {
+      "name": "p3-v2-tell-1",
+      "file": "keys/p3-v2-tell-1.png",
+      "from": "original/t1_p3tellhead.png"
+    },
+    {
       "name": "p3-v2-tell-2",
       "file": "keys/p3-v2-tell-2.png",
-      "from": "original/t1_p3thrustmid.png"
+      "from": "original/t1_p3tellhead.png"
     },
     {
       "name": "p3-v2-strike-2",
@@ -857,11 +857,6 @@
       "from": "original/t2_p3lastrec.png"
     },
     {
-      "name": "edge-p3-v2-tell-1",
-      "file": "edge/p3-v2-tell-1.png",
-      "from": "original/t1_p3thrusttell.png"
-    },
-    {
       "name": "edge-p3-v2-tell-3",
       "file": "edge/p3-v2-tell-3.png",
       "from": "original/t1_p3thrusttell.png"
@@ -872,9 +867,14 @@
       "from": "original/t1_p3thrusttell.png"
     },
     {
+      "name": "edge-p3-v2-tell-1",
+      "file": "edge/p3-v2-tell-1.png",
+      "from": "original/t1_p3tellhead.png"
+    },
+    {
       "name": "edge-p3-v2-tell-2",
       "file": "edge/p3-v2-tell-2.png",
-      "from": "original/t1_p3thrustmid.png"
+      "from": "original/t1_p3tellhead.png"
     },
     {
       "name": "edge-p3-v2-strike-2",

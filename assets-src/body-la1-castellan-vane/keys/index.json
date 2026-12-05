@@ -151,7 +151,7 @@
   },
   "t5_p3rest.png": {
    "size": 1.025,
-   "agrees": 0.815,
+   "agrees": 0.83,
    "boxTall": 1.0162,
    "boxBroad": 1.0478,
    "row": "passed-in/p3-rest-3.json",
@@ -210,12 +210,22 @@
    "boxBroad": 1.0183,
    "row": "passed-in/p3-four.json"
   },
-  "t1_p3thrustmid.png": {
-   "size": 1.01,
-   "agrees": 0.746,
-   "boxTall": 1.0123,
-   "boxBroad": 1.0245,
-   "row": "passed-in/p3-four.json"
+  "t1_p3tellhead.png": {
+   "size": 1.045,
+   "agrees": 0.715,
+   "boxTall": 1.0602,
+   "boxBroad": 1.0414,
+   "row": "passed-in/p3-thrust-tell.json",
+   "sizeOfEach": {
+    "p3-v2-tell-1": {
+     "size": 1.05,
+     "agrees": 0.763
+    },
+    "p3-v2-tell-2": {
+     "size": 1.04,
+     "agrees": 0.648
+    }
+   }
   },
   "t1_p3thrust.png": {
    "size": 0.995,
@@ -1633,24 +1643,6 @@
    ],
    "stance": 138.5
   },
-  "p3-v2-tell-1": {
-   "sheet": "original/t1_p3thrusttell.png",
-   "sheetSha256": "a59df3e3c0c94fbc126d5a90a214144fab41fa50bb1f5185f264d9865047a19c",
-   "sheetBox": [
-    620,
-    242,
-    933,
-    660
-   ],
-   "factor": 1.25754,
-   "box": [
-    868,
-    574,
-    394,
-    526
-   ],
-   "stance": 132.5
-  },
   "p3-v2-tell-3": {
    "sheet": "original/t1_p3thrusttell.png",
    "sheetSha256": "a59df3e3c0c94fbc126d5a90a214144fab41fa50bb1f5185f264d9865047a19c",
@@ -1687,23 +1679,41 @@
    ],
    "stance": 175.0
   },
-  "p3-v2-tell-2": {
-   "sheet": "original/t1_p3thrustmid.png",
-   "sheetSha256": "59e7c3591417d7741bf0842d937e927e8b8dad4273d5e97a9f53233d9f0ac16e",
+  "p3-v2-tell-1": {
+   "sheet": "original/t1_p3tellhead.png",
+   "sheetSha256": "8909257003dc96a0d50846b9b79ef415e06305d5279f98ff8a1b703043d90439",
    "sheetBox": [
-    1085,
-    233,
-    1503,
-    656
+    564,
+    160,
+    917,
+    645
    ],
-   "factor": 1.26376,
+   "factor": 1.08225,
    "box": [
-    784,
-    565,
-    528,
-    535
+    864,
+    575,
+    382,
+    525
    ],
-   "stance": 216.5
+   "stance": 135.5
+  },
+  "p3-v2-tell-2": {
+   "sheet": "original/t1_p3tellhead.png",
+   "sheetSha256": "8909257003dc96a0d50846b9b79ef415e06305d5279f98ff8a1b703043d90439",
+   "sheetBox": [
+    1051,
+    173,
+    1523,
+    644
+   ],
+   "factor": 1.09266,
+   "box": [
+    780,
+    585,
+    516,
+    515
+   ],
+   "stance": 220.0
   },
   "p3-v2-strike-2": {
    "sheet": "original/t1_p3thrust.png",

@@ -515,15 +515,15 @@
   ],
   "p3-v2-tell-1": [
    987,
-   577,
-   1070,
-   680
+   578,
+   1058,
+   668
   ],
   "p3-v2-tell-2": [
-   998,
-   566,
-   1081,
-   668
+   985,
+   588,
+   1058,
+   678
   ],
   "p3-v2-tell-3": [
    1047,
@@ -708,5 +708,6 @@
   "p3-v4-recopen-2": "bowed, behind the axe",
   "death-2": "bowed, his chin behind his fist"
  },
- "restRetaken": "p3-rest-1 was cut anew from original/t5_p3rest.png (the lead's ruling of Dec 5, 2026, 12:11 PM MT); its box is read by the same eye on the new key, laid on a dark ground because its hair has no painted dark outline. The box of the rest as it was (951, 488, 1035, 586) stands in the hand-in b56c982f."
+ "restRetaken": "p3-rest-1 was cut anew from original/t5_p3rest.png (the lead's ruling of Dec 5, 2026, 12:11 PM MT); its box is read by the same eye on the new key, laid on a dark ground because its hair has no painted dark outline. The box of the rest as it was (951, 488, 1035, 586) stands in the hand-in b56c982f.",
+ "tellRetaken": "p3-v2-tell-1 and p3-v2-tell-2 were cut anew from original/t1_p3tellhead.png (the lead's ruling of Dec 5, 2026, 12:47 PM MT); their boxes are read by the same eye on the new keys, on a dark ground. The boxes as they were (987, 577, 1070, 680 and 998, 566, 1081, 668) stand in the hand-in 5e8e19c6."
 }

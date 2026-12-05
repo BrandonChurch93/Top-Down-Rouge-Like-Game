@@ -737,6 +737,41 @@ TAKES['t5_p3rest.png'] = 'passed-in/p3-rest-3.png'
 WHOLE['t5_p3rest.png'] = REST_SNUG
 
 
+# THE HEADS OF THE THRUST'S TELL (the lead's ruling of Dec 5, 2026, 12:47 PM MT: the six by the rest's road, p3-v2-tell-1 and -2 first): the row is head-row.py's
+# `p3-thrust-tell` (his walk's first key, the tell's first two keys with the walk's head laid on by code a little smaller, the tell's third key as it is).
+# The words on the face are new: the rest's take came softer in the face and with a smoother cap of hair, and a take softer than that one is thrown.
+TELL_MEND = ("Image 1 is a sprite sheet on a transparent background that shows the same man four times in one row, all four drawn at one scale: a grizzled old knight, "
+    "bare-headed, with cropped grey hair and a grey beard, in a battered blue-grey steel breastplate trimmed with brass over a long chain-mail shirt with mail sleeves, "
+    "mail leggings, steel knee plates and boots, a short torn dark-blue cloth at his hips, and a torn blue cloth with a white castle tower wrapped round his forward "
+    "upper arm. He wears no helmet and no cloak, and in both hands he holds a short broken halberd like a short spear. In FIGURE 1, the leftmost, he trudges to the "
+    "right, stooped, the broken halberd held low. In FIGURE 2 he stands braced with the broken halberd slanted across his breastplate, its hooked blade up beside his "
+    "forward shoulder. In FIGURE 3 he leans forward in a wide stance with the broken halberd nearly level, its blade pointing right. In FIGURE 4, the rightmost, he is "
+    "crouched low in a wide stance with the broken halberd level in both hands.\n\n"
+    "FIGURES 2 AND 3 ARE A ROUGH PASTE-UP: the head of figure 1 has been cut out and laid on the body of figure 2 and on the body of figure 3. Each pasted head is "
+    "exactly the right size and sits in exactly the right place. But the paste is rough: round the head there are cut edges and faint leftover bits of an older, "
+    "larger head, and the neck, the beard's tip and the mail collar do not join cleanly.\n\n"
+    "Redraw this sheet with exactly four figures in one row, each in the place where it stands in image 1, with clear empty space between them.\n\n"
+    "FIGURES 1 AND 4 STAY EXACTLY AS THEY ARE IN IMAGE 1: the same place, the same size, the same pose, nothing changed.\n\n"
+    "FIGURES 2 AND 3: paint each as one clean finished painting of the paste-up. THE HEAD KEEPS EXACTLY THE SIZE AND THE PLACE IT HAS IN IMAGE 1: do not make it "
+    "larger, do not make it broader, do not move it; the top of his hair, the back of his hair, the tip of his nose and the tip of his beard stay where they are in "
+    "image 1. THE BACK OF HIS SKULL lies close behind his ear, exactly as pasted: add no hair and no skull behind it or above it, and do not turn his face toward the "
+    "viewer: it stays in side view facing right. Where the paste leaves a gap between the head and the mail collar, it is THE COLLAR that is painted closer and snug "
+    "round his neck, never the head that is painted larger. THE HEAD IS PAINTED AS SHARP AS THE HEAD OF FIGURE 1 AND IN THE SAME HAND: the same rough tufts of cropped "
+    "grey hair, not a smooth cap; the same thin dark outline round the hair, the brow, the nose and the beard, as thin as in figure 1; the same hard small "
+    "brush strokes in the lean lined face and the short grey beard; nothing soft, nothing blurred. Mend only the join: clean away the cut edges and the leftover bits "
+    "round the head, so that outside his hair there is only empty transparent background, and paint a short neck that sits naturally inside the mail collar. THE BODY "
+    "STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the shoulders at the same height, the same breastplate, mail, belt, blue cloth, knee plates and boots at the "
+    "same size, the same stance with the boots where they are, the same arms and hands, the same short broken halberd in both hands at the same slant and the same "
+    "length, the same blue tower cloth on the forward upper arm. He is a tall, heavy man: his shoulders are broad and his head is small on them, just as in image 1.\n\n"
+    "Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same battered "
+    "blue steel and brass, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.\n\n"
+    "Fully transparent background. No ground, no floor, no cast shadow, no dust, no sparks, no motion lines, no speed streaks, no swing trail, no glow, no sparkle stars, "
+    "no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.\n\n"
+    "COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glints are amber, orange or gold.")
+TAKES['t1_p3tellhead.png'] = 'passed-in/p3-thrust-tell.png'
+WHOLE['t1_p3tellhead.png'] = TELL_MEND
+
+
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')
     have = json.load(open(path)) if os.path.exists(path) else {}

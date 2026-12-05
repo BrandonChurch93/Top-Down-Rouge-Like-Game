@@ -26,9 +26,13 @@ What it does, and nothing else:
                                               halberd's head or a banner's tail in a figure it was asked to leave, and
                                               the box moves with them (four sheets of the first cut parted by 4 to 8
                                               percent between tall and broad);
-     A RETAKE OF ONE KEY whose own cut figure was passed in with its body asked unchanged (keys.json, `sizeOf`;
-     rest-row.py) is cut by the size read on THAT figure, the same fit, so that the body under the new paint is
-     the size it was; figure 1 must still be found, and both sizes are written;
+     A RETAKE OF A KEY whose own cut figure was passed in with its body asked unchanged (keys.json, `sizeOf`;
+     rest-row.py, head-row.py) is cut by the size read on THAT figure, the same fit, so that the body under the new
+     paint is the size it was; figure 1 must still be found, and both sizes are written. `sizeOf` names one key, or
+     a list of keys of the sheet, each then cut by its own body. THE BODY ALONE is laid: the passed-in figure
+     without the upper BODY_FROM share of its height, because the head there was asked anew and a head that
+     differs pulls the fit (the thrust's tell: its second key read 0.995 with the head and 1.04 without, where a
+     probe of the silhouettes below the collar read 1.035; the rest's take reads 1.025 either way);
   4. sets each key on one canvas with its lowest paint on the foot's line (or the row keys.json names in `ground`)
      and the middle of its stance on the foot's column: the stance is read on the body alone (the largest piece of
      paint), in the lowest FOOT share of its height; where a planted butt, a blade on the ground or a cloak's hem
@@ -54,6 +58,7 @@ SMALL = 0.08        # a piece under this share of the largest is no figure of it
 FOOT = 0.12         # the stance is read in this lowest share of the body's height
 THIN = 0.05         # a run of columns in that share thinner than this share of the body's height is a pole's butt, no boot
 YARD_LOW, YARD_HIGH, YARD_STEP, YARD_SEEN = 0.90, 1.25, 0.005, 0.6
+BODY_FROM = 0.25    # `sizeOf`: the passed-in figure is laid without this upper share of its height (the head that was asked anew, and what stands above it)
 YARD_REDRAWN, YARD_TALL = 0.45, 0.03    # a yardstick keys.json names as redrawn: found down to the first, if its size lies within the second of its box's height
 FAMILY = 'assets-src/body-la1-siege-breaker-ogre/keys.json'     # the giants' painter's boss: the family's px a L
 CLASS, FAMILY_CLASS = 'Lord', 'Boss'
@@ -226,10 +231,24 @@ def main():
             print(f'{sheet}: its yardstick is not found (best at {size}, agrees {agrees:.2f}); its box came {tall:.3f} as tall and {broad:.3f} as broad as passed in', file=sys.stderr)
             bad += 1
             continue
-        if sh.get('sizeOf'):        # a retake of ONE key whose own figure was passed in, its body asked unchanged: the size is read on that body
+        own_size = {}
+        if isinstance(sh.get('sizeOf'), list):      # a retake of SEVERAL keys whose own figures were passed in, their bodies asked unchanged: each by its own body
+            for name in sh['sizeOf']:
+                at = sh['figures'].index(name)
+                ox_, oy_, ow, oh = row['boxes'][at]
+                osize, oagrees, oedge = yard(passed_in[row['file']].crop((ox_, oy_ + round(oh * BODY_FROM), ox_ + ow, oy_ + oh)), figs[at][1])
+                if oedge or oagrees < YARD_SEEN:
+                    print(f'{sheet}: the body of {name} is not found (best at {osize}, agrees {oagrees:.2f})', file=sys.stderr)
+                    bad += 1
+                    continue
+                own_size[name] = osize
+                yards[sheet].setdefault('sizeOfEach', {})[name] = {'size': osize, 'agrees': round(oagrees, 3)}
+            if len(own_size) != len(sh['sizeOf']):
+                continue
+        elif sh.get('sizeOf'):      # a retake of ONE key whose own figure was passed in, its body asked unchanged: the size is read on that body
             at = sh['figures'].index(sh['sizeOf'])
             ox_, oy_, ow, oh = row['boxes'][at]
-            own = passed_in[row['file']].crop((ox_, oy_, ox_ + ow, oy_ + oh))
+            own = passed_in[row['file']].crop((ox_, oy_ + round(oh * BODY_FROM), ox_ + ow, oy_ + oh))
             osize, oagrees, oedge = yard(own, figs[at][1])
             if oedge or oagrees < YARD_SEEN:
                 print(f'{sheet}: the body of {sh["sizeOf"]} is not found (best at {osize}, agrees {oagrees:.2f})', file=sys.stderr)
@@ -244,7 +263,7 @@ def main():
         for name, ((x0, y0, x1, y1), pic) in zip(sh['figures'], figs):
             if name in ('yardstick', 'unused'):
                 continue
-            write(name, pic, x0, y0, factor, spec['stance'].get(name), spec['ground'].get(name),
+            write(name, pic, x0, y0, k / (row['scale'] * own_size[name] * over) if name in own_size else factor, spec['stance'].get(name), spec['ground'].get(name),
                   {'sheet': 'original/' + sheet, 'sheetSha256': hashlib.sha256(raw).hexdigest(), 'sheetBox': [x0, y0, x1, y1],
                    **({'yardstickRedrawn': True} if redrawn else {})})
     json.dump({'canvas': cv, 'canvasOverApproved': round(k, 5), 'yardsticks': yards, 'keys': index},

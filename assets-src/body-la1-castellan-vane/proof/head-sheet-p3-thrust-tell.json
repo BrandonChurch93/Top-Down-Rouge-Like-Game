@@ -1,0 +1,249 @@
+{
+ "made_by": "head-sheet.py",
+ "case": "p3-thrust-tell",
+ "tree": "the working tree of agent/vane-head over 5e8e19c6",
+ "window": "wide",
+ "pxPerL": 80.0,
+ "keyToGame": 0.289,
+ "was": "5e8e19c6506b5751fd132c7212d89e8b36cbab6a",
+ "bound": 0.05,
+ "heads": {
+  "was:p3-v2-tell-1": {
+   "box": [
+    987,
+    577,
+    1070,
+    680
+   ],
+   "broad": 23.99,
+   "tall": 29.77,
+   "paint": 26.3,
+   "broadOver": 1.17,
+   "tallOver": 1.11,
+   "paintOver": 1.21
+  },
+  "p3-v2-tell-1": {
+   "box": [
+    987,
+    578,
+    1058,
+    668
+   ],
+   "broad": 20.52,
+   "tall": 26.01,
+   "paint": 22.25,
+   "broadOver": 1.0,
+   "tallOver": 0.97,
+   "paintOver": 1.03
+  },
+  "was:p3-v2-tell-2": {
+   "box": [
+    998,
+    566,
+    1081,
+    668
+   ],
+   "broad": 23.99,
+   "tall": 29.48,
+   "paint": 26.59,
+   "broadOver": 1.17,
+   "tallOver": 1.1,
+   "paintOver": 1.23
+  },
+  "p3-v2-tell-2": {
+   "box": [
+    985,
+    588,
+    1058,
+    678
+   ],
+   "broad": 21.1,
+   "tall": 26.01,
+   "paint": 23.12,
+   "broadOver": 1.03,
+   "tallOver": 0.97,
+   "paintOver": 1.07
+  },
+  "p3-move-1": {
+   "box": [
+    1082,
+    611,
+    1152,
+    704
+   ],
+   "broad": 20.23,
+   "tall": 26.88,
+   "paint": 21.39,
+   "broadOver": 0.99,
+   "tallOver": 1.0,
+   "paintOver": 0.99
+  },
+  "p3-v2-tell-3": {
+   "box": [
+    1047,
+    653,
+    1118,
+    749
+   ],
+   "broad": 20.52,
+   "tall": 27.74,
+   "paint": 22.54,
+   "broadOver": 1.0,
+   "tallOver": 1.03,
+   "paintOver": 1.04
+  },
+  "p3-move-2": {
+   "box": [
+    1032,
+    607,
+    1104,
+    700
+   ],
+   "broad": 20.81,
+   "tall": 26.88,
+   "paint": 21.96,
+   "broadOver": 1.01,
+   "tallOver": 1.0,
+   "paintOver": 1.01
+  },
+  "p3-guard-1": {
+   "box": [
+    1026,
+    660,
+    1097,
+    755
+   ],
+   "broad": 20.52,
+   "tall": 27.45,
+   "paint": 22.83,
+   "broadOver": 1.0,
+   "tallOver": 1.02,
+   "paintOver": 1.05
+  },
+  "p3-v2-strike-1": {
+   "box": [
+    1119,
+    673,
+    1192,
+    775
+   ],
+   "broad": 21.1,
+   "tall": 29.48,
+   "paint": 23.7,
+   "broadOver": 1.03,
+   "tallOver": 1.1,
+   "paintOver": 1.09
+  }
+ },
+ "walkMiddle": {
+  "broad": 20.52,
+  "tall": 26.88,
+  "paint": 21.67
+ },
+ "withinTheBound": {
+  "p3-v2-tell-1": true,
+  "p3-v2-tell-2": true
+ },
+ "readBy": "the boxes of heads.json, my eye: STATED; `paint` is the silhouette's own columns, read by this script",
+ "body": {
+  "p3-v2-tell-1": {
+   "size": 1.05,
+   "agrees": 0.763,
+   "boxWas": [
+    868,
+    574,
+    394,
+    526
+   ],
+   "boxIs": [
+    864,
+    575,
+    382,
+    525
+   ]
+  },
+  "p3-v2-tell-2": {
+   "size": 1.04,
+   "agrees": 0.648,
+   "boxWas": [
+    784,
+    565,
+    528,
+    535
+   ],
+   "boxIs": [
+    780,
+    585,
+    516,
+    515
+   ]
+  }
+ },
+ "figure1": 1.045,
+ "beside": [
+  {
+   "what": "was:p3-v2-tell-1",
+   "atL": -8.491,
+   "drawnPx": [
+    115,
+    153
+   ]
+  },
+  {
+   "what": "p3-v2-tell-1",
+   "atL": -6.735,
+   "drawnPx": [
+    112,
+    153
+   ]
+  },
+  {
+   "what": "was:p3-v2-tell-2",
+   "atL": -4.75,
+   "drawnPx": [
+    153,
+    156
+   ]
+  },
+  {
+   "what": "p3-v2-tell-2",
+   "atL": -2.523,
+   "drawnPx": [
+    150,
+    149
+   ]
+  },
+  {
+   "what": "p3-move-1",
+   "atL": 2.155,
+   "drawnPx": [
+    104,
+    143
+   ]
+  },
+  {
+   "what": "p3-v2-tell-3",
+   "atL": 4.007,
+   "drawnPx": [
+    160,
+    131
+   ]
+  }
+ ],
+ "clip": [
+  "p3-guard-1",
+  "p3-v2-tell-1",
+  "p3-v2-tell-2",
+  "p3-v2-tell-3",
+  "p3-v2-strike-1"
+ ],
+ "floor": {
+  "step": 59,
+  "seed": 0,
+  "level": "LA1.4"
+ },
+ "sheet": {
+  "file": "Dusk Knight - Castellan Vane Phase III, the thrust's tell keys 1 and 2 with heads retaken beside the keys as they were, the knight beside him, and the tell as it plays, wide window at 100 and 300 percent - 3638x2712.jpg",
+  "bytes": 2873311
+ }
+}
