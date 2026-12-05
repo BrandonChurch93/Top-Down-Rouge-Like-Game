@@ -1,5 +1,120 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## R133, THE M7 MEND AND THE GATE'S FIRST MINUTES, ONE REV FOR T46; THE WHOLE GATE ON d45fe8dc (Dec 4, 2026, 5:06 PM to Dec 5, 2026, 2:05 AM MT)
+
+### R133 (the lead's mail of Dec 5, 12:51 AM MT): a signed block that names its maker and no model
+
+- WHAT: `tools/marks.mjs` no longer fails a block that names no model where ALL of these hold: the picture is
+  kept (a row that does not drop it); the block was asked and is whole, is the file's and is signed; a word the
+  block says of its making (its service, its agent) holds a name of a maker of the terms table of `ASSETS.md`;
+  the row's cell Tool and model names at least one model of the terms table; every model the row names is of a
+  maker the block names. The picture's line then says: "the block names no model and names its maker (Google:
+  "Google C2PA Core Generator Library"); the row names `nano_banana_pro`, which the terms table gives that
+  maker". Every other block with no model fails as before, the fault opening with the same words ("its block
+  names no model") and then saying why: not signed or not whole; no maker of the terms table named; the row
+  names no model; the row names another maker's model. The refused maker's rule is untouched and still fails
+  first.
+- FILES, mine: tools/marks.mjs (`makerNames`, `makersNamed`, `rowModels`, `borneByRow`, one branch of `judge`,
+  `check` hands the terms table to `judge`, the head's rule 1), tests/tools/marks.test.ts (10 tests, the helper
+  `signed` lays a block with no agent), tools/GATE-2.md (four lines under "Beside the gate").
+- RED FIRST, MEASURED: `npx vitest run tests/tools/marks.test.ts` with the tests and without the code: 7
+  failed, 58 passed; with the code: 65 passed.
+- THE REAL CASE, MEASURED: `GIT_NO_LAZY_FETCH=1 node tools/marks.mjs --rev f6e81ca7` (the kit's rev on
+  agent/world-kit) before: exit 1, 11 faults, all "its block names no model" (title_ipad_t1 to t3,
+  title_tall_t1 to t7, title_wide_t1); after: exit 0, PASS, 659 pictures read, 483 with a block, 0 faults, and
+  11 lines that say the row's model stands for the file.
+- PICKS, 2, both in tools/marks.mjs: (1) at `rowModels`: a row names a model by the bare word in code marks or
+  by `model: x` / `model: "x"` as the call wrote it; this reading is used only where the block names no model.
+  (2) at `borneByRow`: the maker is read from what the block says of its making, not from the certificate it is
+  signed under (no root is held here, so its holder is not checked); a take with no row keeps the fault; a
+  judge given no terms table or no proof keeps it.
+- NOT DONE: a block that names a model its row writes as `model: x` is still held to the old reading (the bare
+  word); nothing of that was asked and nothing of it changed.
+
+### The M7 mend and the gate's first minutes (the lead's ruling of 1:06 AM MT, (a))
+
+- THE FAULT: M7 laid its copy by `git archive HEAD <five paths>`. In a blobless clone that asks the remote for
+  every blob of the tree. MEASURED twice: on the real tree (12:59 AM MT, a pack of 7,066 MB, 36,062 blobs, free
+  disk 543 MB until I deleted the pack) and on a made clone with the old code (`node /tmp/g/red-m7.mjs`:
+  "after: holds other/big.bin true": a blob nothing asks for was fetched).
+- THE MEND: `tools/lib/git-hold.mjs` (new): `entriesOf` lists the blobs of named paths from the commit's trees;
+  `missingOf` asks the clone which it lacks; `holdBlobs` fetches those alone, by name, in one call
+  (`git fetch origin --stdin`, no "have" lines, no gc); `layBlobs` lays a copy from what is held. Every call
+  carries GIT_NO_LAZY_FETCH=1. `tools/gate.mjs`: `textCheckLay` (the copy), `textCheckRun(root, first)` (the
+  check; given the first minutes' result it asks nothing of the remote, and a fault of the first minutes is
+  M7's, word for word). The plan's kept report is held too, and where its blob cannot be read the line says
+  "could not be read", no longer "is not in the commit".
+- THE FIRST MINUTES: before the build the gate now (1) lays M7's copy, (2) fetches by name the files
+  `npm run marks` reads from the commit and this clone did not check out, (3) reads the host's listing for M15.
+  Three notes open `gate: (first minutes, <clock>)`; a note is no line, the lines stay 38. M15 reads the
+  listing got there and asks the host no more.
+- RED FIRST, MEASURED: the old `textCheckRun` on the test's case fetched the blob nothing asks for (above);
+  tests/tools/git-hold.test.ts (10 tests, a made remote and blobless clones of it, the remote taken away for
+  the fifth hour's case): 10 passed with the mend. tests/tools/gate2.test.ts: one test's words turned (the
+  fault of a folder that is no clone names `git ls-tree`, not `git archive`).
+- ON THE REAL TREE, MEASURED: `node /tmp/g/first.mjs`: the copy 126 files, 13,026,124 bytes, 1.5 s; MARKS's
+  22 files held; the check exit 0, the fresh report equal to the build's kept one; free disk 10,065 MB before,
+  10,064 MB after. The first minutes in the gate itself (`node tools/gate.mjs --phase 2`, killed by hand once
+  the three notes had printed, 1:17 AM MT, NO GATE RUN): the copy, "22 files; 0 of their 22 blobs were not in
+  this clone", "the host's listing of the tree, for M15: 67075 files of commit f66c178ee (53928 tracked files
+  are not checked out in this clone)".
+- NOT DONE, and my question: M15 still reads PASS when the host's listing could not be read and says "NOT
+  MEASURED" in its text. MY PICK for T47: FAIL unless `--no-remote` was given.
+- NOT MEASURED: the mend in a whole gate. The next whole gate is its first.
+
+### The rev, MEASURED on 34bdf054 (main f66c178e and two commits) and on the hand-in's sha
+
+- tsc: `npx tsc --noEmit -p .` exit 0. tests/tools: 18 files, 379 passed, 0 failed.
+- The whole run, ALONE (nothing beside it but the poll of its own output file; two mails were sent):
+  `nice -n 15 npm test` with the JSON report, 1:19:37 to 1:58:24 AM MT, exit 0; 1,153 files; 18,400 passed
+  (6 of them expected failures), 0 failed, 77 skipped, 15 todo; vitest's own time 2,308 s.
+- `npm run build`: exit 0, 24 s; "outside addresses in dist/: 0 that could be loaded".
+- After the whole run ONE comment of tools/marks.mjs was reworded (the PICK at `rowModels`: where its count of
+  532 lines is of, MEASURED `rg -c '`model: ' ASSETS.md` on f66c178e: 532); tsc and tests/tools were run again
+  after it, the whole run was not.
+- src/data/MANIFEST.json does not move; the rev touches nothing of src/. Free disk at the hand-in: said in the
+  mail.
+
+### The whole gate on landed main d45fe8dc (the lead's order of Dec 4, 7:34 PM MT), MEASURED, alone
+
+- Pre-steps 7:41:24 to 8:03:27 PM (`npm run build` 0; `node tools/walk.mjs` 0; `node tools/playproof.mjs
+  --lands` 0). The gate, `npm run gate -- --phase 2 --play-record /tmp/g/play-t42.json`, 8:03:28 PM to
+  12:55:56 AM, 17,548 s, exit 1. 38 lines: 34 PASS, 3 FAIL (M5, M7, MARKS), 1 NOT DUE (M12.15).
+- M5 FAIL, a true red: `bots/run.mjs --check` exit 1; the committed table bots/out/LA1.1.md (last made on
+  c4e49921) names data 95cd29a3, the tree's data is e4a6165a; 60 of 60 rides ended, 60 of 60 replays exact.
+  RULED by the lead 12:51 AM: stands FAIL; the gate was a rehearsal; Phase 2 does not close on it.
+- M7 FAIL and MARKS FAIL, RED BY MY CLONE: blobs missing after my repack, and every call to the remote
+  answered 407 in the gate's fifth hour. At the foot, each alone after the blobs were fetched by name
+  (/tmp/g/foot-t42.txt): M7's check of record exit 0, 0 faults; `npm run marks` exit 0, PASS (598 pictures, 425
+  with a block, 425 whole, 259 of 259 shipped traced). The gate's print stands as printed.
+- M15 PASS in the gate with only 12,246 checked-out files sized (the listing answered 407); at the foot by the
+  host's listing: 66,174 files, the largest 17.236 MiB, none at or over 50.
+- The times: npm test 2,366 s (17,202 passed); M4's replay 1,814 s and determinism 772 s; LEVELS 7,062 s (80
+  of 80); HELD 1,450.3 s (64 of 64 rides); bots --check 1,798 s and its replays about 1,500 s; six screen
+  views 48.2 s. WALK 182 of 182; PLAY 9 of 9 by the capture's record (sha256 1db44633..., dist 3,655 files,
+  115,472,890 B, sum 56843d09..., equal to the lead's); LANDS 8 of 8; JUDGED PASS (70 of 70 named, 28 set, 28
+  proved, 42 not due until Phase 4); M10 1,098 of 1,356 cues; M8 17,498 touch things, 0 missed; M13 29 tests;
+  FLOOR 3 of 3.
+- THE DISK, MY FAULT: the foot's `git archive` fetched a pack of 7,066 MB; free disk 543 MB from about 12:59
+  to 1:01:37 AM; cured by deleting that pack (7,286 MB free then). The mend above is its cure in the gate.
+- WHAT THAT GATE DID NOT CHECK: as mailed 1:03 AM; in short, no pair of PLAY ridden by the gate itself (one
+  maker, the capture's), the sideways phone in no proof, M12.15 not due, 42 judged measures not due.
+
+### The gate on 46ced7fb: STOPPED BY HAND, unfinished
+
+- Begun 5:06:02 PM Dec 4, stopped 7:41:00 PM on the lead's order of 7:34 PM (the gate on d45fe8dc took its
+  place). M1 to M4 had printed PASS; pre-steps build 0, walk 0 (1,117 stills, 47 of 47 screens), lands 0 (8 of
+  8). It proves nothing as a gate.
+
+### For the scaffold's builder (the lead's order of 1:08 AM MT)
+
+- Two mails with the way to ride the whole gate on the main that lands T46: the pre-steps and the command word
+  for word, the play record's place, the disk, the blobs a blobless clone must hold, the 407 of the fifth
+  hour, what a line red by the clone looks like, the hours of each step. Its four questions answered (python
+  3.14.8 with uharfbuzz 0.57.0; no file of another commit is read; no word stops the gate after a line; the
+  sparse list read right). STATED there and true here: the hours I wrote over those two mails ("1:14", "1:20")
+  were not read from the clock; the true ones were about 1:10 and 1:13 AM. Said to the lead 1:38 AM.
+
 ## THE LINE HELD AND JUDGED BY THE RULE (a) TO (d) OVER trial/t41 19c2c122, AND GATE T40 ON THE LANDED MAIN c4e49921 (Dec 4, 2026, 10:31 AM to 4:17 PM MT)
 
 ### The line HELD (the lead's YES of 3:11 PM MT to my pick of 3:05 PM), for the round after t41

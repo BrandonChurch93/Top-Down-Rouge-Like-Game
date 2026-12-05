@@ -224,11 +224,12 @@ export function makersNamed(made, terms) {
 /**
  * The models of the terms table a row's cell `Tool and model` names, by the table's own names, each once in
  * the row's order.
- * PICK (ASSETS.md, the table Pictures: 532 rows of the main of Dec 5, 2026 write the model as the call wrote
- * it, `model: "gpt_image_2_6_flare"` or `model: nano_banana_pro`; the lead's mail of Dec 5, 2026, 12:51 AM MT,
- * R133, "the row's model"): a word in code marks names a model when it is the model, or is `model:` and the
- * model, with or without quote marks (signs evened out). This reading is used only where the file's block
- * names no model; the reading of a row against a model the file names is unchanged.
+ * PICK (ASSETS.md, the table Pictures: 532 lines of main f66c178e write the model as the call wrote it,
+ * `model: "gpt_image_2_6_flare"`, and the kit's Title rows of f6e81ca7 write `model: nano_banana_pro`; the
+ * lead's mail of Dec 5, 2026, 12:51 AM MT, R133, "the row's model"): a word in code marks names a model when
+ * it is the model, or is `model:` and the model, with or without quote marks (signs evened out). This
+ * reading is used only where the file's block names no model; the reading of a row against a model the file
+ * names is unchanged.
  * @param {string} cell @param {{ model: string, maker: string }[]} terms
  * @returns {string[]}
  */
