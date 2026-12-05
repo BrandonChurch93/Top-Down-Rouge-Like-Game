@@ -3,6 +3,112 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## THE THREE OWED MEASURES; R123 AS IT STANDS; ROWS TAKEN (written Dec 4, 11:03 PM MT by my clock)
+
+BRANCH agent/scene-r123 `e981ad194656c7ff5529f72682443957220ff9dc` (pushed; NOT a hand-in: R123's hand-in waits for
+the landed main of T44, as ordered). It holds R123 (18e09ea874740e6a3fd1cc4adc08215dbd44b011, switch OFF) and the two
+dev tools of the measures below. MANIFEST not moved by me. tsc 0 MEASURED on e981ad19 (`npx tsc --noEmit -p .`).
+
+### 1. THE FLASH: a real ride, the made flash beside the stored frames (owed since R116; the lead, 9:17 PM, point 3)
+
+- THE COMMAND: `node src/scenes/level/dev/flash-ride.mjs --steps 300 --scout 30 --kept`, 10:39:24 to 10:58:34 PM,
+  exit 0, on 18e09ea8 with the dev edits now in e981ad19. Facts: out/work/scene/flash/RIDE.json (git ignores it).
+- WHAT IT IS: the BUILT site (vite build, minified), LA1.1, seed 1, the dev rider, the knight kept alive by the
+  contract's own test switch; headless Chromium 159, SOFTWARE drawing (SwiftShader). Per window the ride is scouted
+  every 30 s for its fullest stop, ridden again to it, then 300 steps one by one; each step is the rules' step and
+  the scene's tick once, then ONE picture each way of the same state (stored frames; made flash), the order
+  alternating step by step; timed from outside the page.
+- MEASURED, worst step in ms, stored / made (median step; steps of the 300 with a flash, most shapes a picture):
+  - wide 1920x1080, cap row computer, from 660 s, 99 to 127 bodies: 358.629 / 394.307 (297.681 / 294.566; 285, 174)
+  - ipad 2048x1536, cap row ipad, from 570 s, 98 to 123 bodies: 650.166 / 497.543 (406.279 / 406.431; 137, 33)
+  - phoneUpright 1179x2556, cap row phone, from 270 s, 115 to 121 bodies: 475.280 / 514.162 (370.077 / 374.698; 75, 30)
+  - phoneSideways 2556x1179, cap row phone, from 270 s, 118 to 128 bodies: 483.688 / 486.956 (387.972 / 389.054; 52, 2)
+  - made over stored: worst step 1.099, 0.765, 1.082, 1.007; median step 0.990, 1.000, 1.012, 1.003.
+  - DRAW CALLS, most in a picture, stored / made: 75 / 75, 55 / 55, 23 / 23, 5 / 5; steps where the two counts
+    differ: 0 of 1,200. Stored flash frames still laid when the flash is made: 0. Page errors 0, outside calls 0.
+- WHAT IT SAYS, plainly: the two ways cost the same within this measure's noise. The medians lie within 1.2 % of
+  each other in every window; the worst steps swing both ways (the iPad's worst stored step, 650 ms, had NO flash
+  in its picture; the wide's two worst are different ticks), so the worst-step pair is the noise of a software
+  draw and not the flash. The made flash adds no draw call on any step.
+- FAULTS OF THE MEASURE, named:
+  - NOT AT THE CAP. The dev rider's ride of LA1.1 never fills a cap row: 127, 123, 121, 128 bodies at the most
+    against 450, 300, 220, 220. The order asked for "each window's cap"; a real ride that reaches it I do not have.
+    The made flash at the cap on a LAID crowd is R116's own measure (the report section of R116).
+  - SOFTWARE DRAWING: a picture costs 290 to 400 ms here, about all of it the software fill. On a graphics card:
+    UNKNOWN. The ratio is what this measure can carry; the milliseconds are not a frame time of the game.
+  - Light work ran beside it (file reads and writes under out/work/, one git fetch, two git shows, one low mail).
+    A thing I cannot explain and did not chase: phoneSideways shows 5 draw calls at the most and no flash frame
+    of a part kept, with 24 to 80 bodies painted. UNKNOWN why it is so few; both ways show the same 5.
+- MY READING FOR THE RULING (the lead's to make): nothing measured here speaks against the flash frames leaving
+  the packs; the proof that would settle it is one ride on a graphics card, which this machine does not have.
+
+### 2. markOver's cost (owed with R123's reader)
+
+- THE COMMAND: `npx vitest run --config out/work/scene/markover/vitest.config.ts`, 10:33 PM, on 18e09ea8; facts
+  out/work/scene/markover/COST.json, the same on ea488a24 in COST-old-ea488a24.json. A node measure, no picture.
+- MEASURED, ms a picture for every body asked once, at 0 / 1 / 8 / 32 marks (before, on ea488a24, in brackets):
+  - wide, 450 bodies: 0.006 / 0.082 / 0.657 / 1.463 (0.006 / 0.048 / 0.669 / 1.547); the worst holed mark 0.153 (0.155)
+  - ipad, 300 bodies: 0.008 / 0.042 / 0.440 / 1.077 (0.009 / 0.041 / 0.450 / 1.109)
+  - phone, 220 bodies: 0.006 / 0.028 / 0.325 / 0.779 (0.006 / 0.030 / 0.338 / 0.836)
+  - the fallback a painter would use without it (inMark asked 12 times a body): 1.4 to 10.3 ms.
+  - the yes-counts equal the fallback's but at 32 marks: wide 399 against 398, phone 200 against 194 (markOver
+    reads the whole box, the fallback 12 points of it).
+- R123's second listing costs markOver nothing measurable: in-mark.ts skips an item that says `line`.
+
+### 3. The under-knight pulse's draw calls, before R124 against now, at the cap rows (owed with R124)
+
+- THE COMMAND: `node src/scenes/level/dev/under-knight-calls.mjs`, 10:58:40 to 11:00:10 PM, exit 0, on 18e09ea8
+  with the dev edits; facts out/work/scene/r124/CALLS.json. The dev page's crowd at each window's own cap row
+  (450, 300, 220, 220 bodies, 24 hazards), the game's packs entered, the pulse's circle and the breath's sector
+  laid by hand at the knight as the rules lay them; 1, 2, 3 and 5 ticks on. No ride of the rules. Software drawing.
+- MEASURED, draw calls of a picture with neither shape / both listed over the knight (before R124) / as listed
+  now: 51 / 51 / 51 in every one of the 16 cases (four windows, four ages). Parts laid: before = now in all 16
+  (wide 3,977 to 3,981; ipad 2,940 to 2,944; phones 2,401 to 2,412), 3 to 7 over the picture with neither.
+- THE TWO STATES ARE TWO PICTURES, MEASURED by the script (it fails where they are one): pixels that differ,
+  before against now, at 2, 3, 5 ticks on: wide 1,299 / 1,487 / 1,424; ipad 1,974 / 2,245 / 2,185; phoneUpright
+  1,893 / 2,161 / 2,077; phoneSideways 1,892 / 2,153 / 2,090. At 1 tick on they differ in 0 pixels in all four
+  windows: the pulse's first tick paints nothing that the knight covers. I looked at no still of these.
+- R124 moved the pass and cost no draw call.
+
+### R123 as it stands (18e09ea8, in e981ad19; the hand-in follows on the main the lead names)
+
+- kinds.ts `MARK_LINE_LISTED = false` (addendum 029 rule 12; the flip is one word, on a tree that holds the marks'
+  reader and its mend 92cb7451 / 1d8973e3), `isLined(h)`, DrawItem `line` and `maker`; model.ts lists the second
+  item after the solids lower than every body and before the health marks; in-mark.ts skips `line`; table.ts the
+  stand-in's `hazardLine` and `PictureSink.laidBox?`; view.ts `LaidBoxes` (laid-box.ts), `LevelView.laidBox(id)`,
+  `LevelView.markLine` (to tell: screens_app_builder, contract_builder, at the hand-in).
+- MEASURED: tests/scenes/level/mark-line.test.ts, 11 tests; red first 9 of 11 failed; switch OFF, the quick list
+  86 files, 526 passed, 0 failed; tsc 0. With the switch ON by hand over main, 4 of the marks' tests red (the
+  marks' painter has mended them on agent/world-marks-dense 92cb7451: STATED by its mail of 10:44 PM, with its own
+  measure of 28 files, 1,070 passed on a scratch union with my 18e09ea8).
+- NOT DONE: the whole run (one, alone, on the hand-in's merge); rule 10's batches and frame time with the line
+  (main alone has no reader of `line`; a local never-pushed union is the place); a drawn still with the line.
+
+### The sweep's hit, ruled (the lead, 10:49 PM, point 1)
+
+- NO PLAYED PATH DRAWS THE STAND-IN KNIGHT'S WHITE GROUND RING (src/scenes/level/table.ts l.455): it is drawn by the
+  stand-in painter alone, which answers where no pack's painter is registered, on dev pages and in tests. STATED
+  (read: the app enters the common pack before the first picture and the knight's painter answers; no still made).
+
+### Rows taken (my mail to the lead, 10:51 PM)
+
+- THE ENEMY'S TURN (the lead 10:49 PM point 2; the mapper's O1330), for T45, red first, on the main that holds DV49:
+  an enemy's dead zone reads `enemy_mirror_deadzone_share`, the hold `enemy_mirror_hold_s`, the side locked while
+  `Enemy.act.state` is 'tell' or 'strike' (the contract has it: no seam is needed). PICK told: the wind-up's first
+  step is the last step the ordinary rule runs. The measure owed: the turns over the nine stored rides before and
+  after, and a Boar Raider's charge step by step.
+- O1217 (the bodies' builder; the lead ruled): no frozen item for a body in the pose under ground. T45, red first.
+- MARKS 23's row of the box's ends: mine; PICK told: laidBox for the maker of a standing mark answers the box about
+  every picture laid for that body since its mark first stood, grown and never shrunk, forgotten with the mark.
+  Built unless the lead says no. The graze named for Phase 3 is not mine.
+- Then, as ordered: O893 (the before-count is running now), O1194's three picks, R129.
+
+### A fault of my own, named
+
+- My count of Dec 3 of the figures under the top interface took a device pixel for a point. It is wrong on a
+  window whose device scale is not 1 (both phones, the iPad). The count is made again for O893 with the point
+  read from the window, before and after the cure; the Dec 3 numbers are withdrawn for those three windows.
+
 ## THE LORDS' STAGE READERS, FOR T44 (written Dec 4, 10:11 PM MT by my clock)
 
 THE SHA: agent/scene-stages `78a66a822308b4f6a5e4f3bf1b115987a9b81140` = R116 d9197d46 + the readers
