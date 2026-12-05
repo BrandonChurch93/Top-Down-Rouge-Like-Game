@@ -2,6 +2,27 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ON THE DRY JOIN: trial/t49-dry d9953bac with the riders' child 35ad3c59 (Dec 5, 2026, 3:39 PM MT), no rev of mine, nothing pushed
+
+The lead's ask of 3:27 PM. A scratch join 04ae434c on my machine alone (trial/t49-dry
+d9953bacfd6e4d44cd5cc7eb2373034e7e095be8, which holds the rides head a3db6945 and ELITES 38 49375849, merged with
+agent/riders-t49-rides 35ad3c594cdc8426ab7ce3409e14b966de6d5f93; a clean merge; the packs checked out; free disk
+7.7 G of 25 G). MEASURED alone, 3:28 to 3:39 PM MT:
+- tsc 0.
+- The three files red in run 47: 3 of 3 passed, 29 tests passed, 0 failed, 449.32 s: tests/capture/players-ride.test.ts
+  22 (the ten stored files played whole: replays/ all-seed-0, death-revive, death, none-seed-0 and the six of
+  judged/), tests/sim/director/walls-ride.test.ts 5, tests/sim/integration/stored-rides.test.ts 2.
+- tests/sim/enemies/elites: 46 files, 1,264 passed, 1 skipped, 0 failed.
+- The quick list: 218 files, 4,295 passed, 1 skipped, 0 failed (151.32 s).
+STATED, my own probe and no test: a print in ridge-way-out.test.ts (which rides the field's real barriers), taken
+out again: both crests of the Scarab-Guard read what 'ridge' and from = the tick of the raise (from 136 read at tick
+137; from 108 read at 109). A test of my folder that holds it can be green only over the field's 646feb69; my pick,
+asked of the lead: red first as a child after T49 lands.
+Before the lead's mail, also MEASURED alone on a scratch join 9be22078 (the rides head a3db6945 with 49375849),
+3:24 to 3:27 PM MT: tsc 0; my folder 46 files, 1,264 passed, 1 skipped; the quick list 217 files, 4,292 passed,
+1 skipped, 0 failed.
+NOT RUN on either join: whole npm test, build, the nine by tools/replay.mjs.
+
 ## WHOLE RUN 47 on ELITES 38 4937584916c3f0427a727a25f26c819c1fdfb63e (Dec 5, 2026, 3:23 PM MT), branch agent/elites, code rev 776bfe264cc6988bd717f07477d5063fe7e127e4
 
 The base it stood on: main c2535c66 (T48) with the contract's T49 words 35cd2309 merged, my own head; NOT the rides
