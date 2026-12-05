@@ -285,6 +285,30 @@ ROLL_2 = ("The figures, left to right:\n" + FIRST + "\n"
           "There is NO keg on the ground in this figure: it has rolled away.")
 
 
+# One more sheet (Dec 5, 2026, O1464): the hunting ears of Hold Still, the fuse burning short. Three keys of
+# one stand; they are laid after hold-1 and before the yelp (hold-2).
+HUNT = ("The figures, left to right:\n" + FIRST + "\n"
+        "Figures 2, 3 and 4 are one and the same stand, three moments of it: he has lost track of his enemy "
+        "and listens and sniffs for him, a keg with a lit fuse held up. In all three there is NO keg on the "
+        "ground; his boots stand apart on the ground line in exactly the same place and the same stance in "
+        "all three; his body, his legs, the frame on his back and both arms are in exactly the same pose in "
+        "all three: he stands still and puzzled, holding one keg up at shoulder height on the open near-side "
+        "paw, and the far-side paw holds the match cord low. Only his head, his ears and the keg's fuse "
+        "change from one to the next.\n"
+        "2. He listens: the snout lifted and turned up to the right, the nose wrinkled, the brow furrowed; of"
+        " his two small round ears the near one is turned forward to the right and the far one is turned back"
+        " to the left. The fuse cord on the keg's lid is long.\n"
+        "3. He sniffs to the left: the head turned back over his near shoulder so that the snout points to "
+        "the left, low, the nostrils flared, the eyes narrowed; both small round ears are swung back to the "
+        "left. The fuse cord on the keg's lid is half as long as in figure 2.\n"
+        "4. He sniffs to the right: the neck stretched forward and the snout pushed far out to the right and "
+        "a little down, the nostrils flared, the eyes wide and worried; of his two small round ears the near "
+        "one is turned back to the left and the far one is turned forward to the right, the other way round "
+        "than in figure 2. The fuse cord on the keg's lid is a short stub, almost burnt down to the lid, and "
+        "he has not noticed it.")
+
+
+
 PROMPTS = {
     't1_move.png': '\n\n'.join([WHO, sheet(5), MOVE, GEAR, SCALE]),
     't1_rest.png': '\n\n'.join([WHO, sheet(5), REST, GEAR, SCALE]),
@@ -298,6 +322,7 @@ PROMPTS = {
     't1_rollrec.png': '\n\n'.join([WHO, sheet(5), ROLL_REC, GEAR, SCALE]),
     't1_ring.png': '\n\n'.join([WHO, sheet(5), RING, GEAR, HELD, SCALE]),
     't1_blast.png': '\n\n'.join([WHO, sheet(5), BLAST, GEAR_BARE, SCALE]),
+    't1_hunt.png': '\n\n'.join([WHO, sheet(4), HUNT, GEAR, HELD, SCALE]),
 }
 
 if __name__ == '__main__':

@@ -966,7 +966,7 @@
   "body-la1-powder-badger": {
    "look": "enemy_la1_powder_badger",
    "form": "boss",
-   "frames": 84,
+   "frames": 90,
    "topPx": 571,
    "topFrame": "lob-tell-3",
    "sidePx": 305,
@@ -1015,9 +1015,12 @@
     "blast-1": [[1.756055, 0.910547]],
     "blast-2": [[1.521191, 0.787695]],
     "blast-3": [[1.521191, 0.68291]],
-    "blast-4": [[1.868066, 0.722656]]
+    "blast-4": [[1.868066, 0.722656]],
+    "hunt-1": [[1.759668, 0.809375]],
+    "hunt-2": [[1.756055, 0.802148]],
+    "hunt-3": [[1.756055, 0.820215]]
    },
-   "framesSha256": "a551886cf23d262bd671763d6ab05ecb971b80b8887860c33ab48533a055bacc"
+   "framesSha256": "e4ca6667ec3675c4f8f2585ffb409b1b0abc4344807d63dc5c90f34e4bed3c26"
   },
   "body-la1-skull-banner-warchief": {
    "look": "enemy_la1_skull_banner_warchief",

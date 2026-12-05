@@ -232,6 +232,42 @@
    "original": "assets-src/body-la1-powder-badger/original/t1_rollrec.png",
    "sha256": "f6e74c6c49c059488fee4eff901fc68d69969993a2cbb02c64673b91276f2d9b"
   },
+  "assets-src/body-la1-powder-badger/keys/hunt-1.png": {
+   "original": "assets-src/body-la1-powder-badger/original/t1_hunt.png",
+   "sha256": "0de305b6b4e79fa6529f549c4e80733a9367c8340c077d9599a495229e4fa08a"
+  },
+  "assets-src/body-la1-powder-badger/edge/hunt-1.png": {
+   "original": "assets-src/body-la1-powder-badger/original/t1_hunt.png",
+   "sha256": "0de305b6b4e79fa6529f549c4e80733a9367c8340c077d9599a495229e4fa08a"
+  },
+  "assets-src/body-la1-powder-badger/flash/hunt-1.png": {
+   "original": "assets-src/body-la1-powder-badger/original/t1_hunt.png",
+   "sha256": "0de305b6b4e79fa6529f549c4e80733a9367c8340c077d9599a495229e4fa08a"
+  },
+  "assets-src/body-la1-powder-badger/keys/hunt-2.png": {
+   "original": "assets-src/body-la1-powder-badger/original/t1_hunt.png",
+   "sha256": "0de305b6b4e79fa6529f549c4e80733a9367c8340c077d9599a495229e4fa08a"
+  },
+  "assets-src/body-la1-powder-badger/edge/hunt-2.png": {
+   "original": "assets-src/body-la1-powder-badger/original/t1_hunt.png",
+   "sha256": "0de305b6b4e79fa6529f549c4e80733a9367c8340c077d9599a495229e4fa08a"
+  },
+  "assets-src/body-la1-powder-badger/flash/hunt-2.png": {
+   "original": "assets-src/body-la1-powder-badger/original/t1_hunt.png",
+   "sha256": "0de305b6b4e79fa6529f549c4e80733a9367c8340c077d9599a495229e4fa08a"
+  },
+  "assets-src/body-la1-powder-badger/keys/hunt-3.png": {
+   "original": "assets-src/body-la1-powder-badger/original/t1_hunt.png",
+   "sha256": "0de305b6b4e79fa6529f549c4e80733a9367c8340c077d9599a495229e4fa08a"
+  },
+  "assets-src/body-la1-powder-badger/edge/hunt-3.png": {
+   "original": "assets-src/body-la1-powder-badger/original/t1_hunt.png",
+   "sha256": "0de305b6b4e79fa6529f549c4e80733a9367c8340c077d9599a495229e4fa08a"
+  },
+  "assets-src/body-la1-powder-badger/flash/hunt-3.png": {
+   "original": "assets-src/body-la1-powder-badger/original/t1_hunt.png",
+   "sha256": "0de305b6b4e79fa6529f549c4e80733a9367c8340c077d9599a495229e4fa08a"
+  },
   "assets-src/body-la1-powder-badger/keys/lob-rec-1.png": {
    "original": "assets-src/body-la1-powder-badger/original/t1_lobrec.png",
    "sha256": "9ef95a3795e4b6ab29e153af9f0c07ac169a1eb57c98803d08dbb5e6b264d377"
