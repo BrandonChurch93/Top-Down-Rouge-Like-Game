@@ -1356,7 +1356,7 @@ export interface Barrier extends Solid {
 /**
  * T49 (the lead's yes of Dec 5, 2026, 11:11 AM MT, on the scene's ask of 8:41 AM MT: "ONE optional word on
  * Barrier saying WHAT it is"; the names as the makers gave them, 11:14 to 11:18 AM MT): what a raised solid
- * is, for the scene (it hands the word on as the item's form) and the painters. A closed list, so that tsc
+ * is, for the scene (it hands the word on as the item's `what`, src/contracts/world.ts) and the painters. A closed list, so that tsc
  * holds the names: 'ridge', the Sand Ridge (ENEMIES-behaviours.md l.510; the enemies' and the elites');
  * 'block', the Skylord's fallen block (ENEMIES-bosses.md l.444); 'bramble', the Bramble Cutoff of the
  * Runner's land (boss-cards/LA2-blackwood-weald.md l.166 to l.168); 'stake', 'mirror', the Marksman's lands'
