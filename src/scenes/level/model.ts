@@ -29,6 +29,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, fallingBlock } from './skylord-blocks';
+import { MountLook } from './mount-look';
 import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
@@ -357,6 +358,8 @@ export class SceneModel {
    * fusion, by the marks' own count (stoodBefore), or -1; the rules' own tick of it, its slot and the slot's form.
    */
   private chargeBlock = { born: -1, tick: -1, slot: 0, form: '' };
+  /** The words of the mount's mutation in the knight's item (mount-look.ts; kit/REQUESTS.md R120). */
+  private readonly mountLook = new MountLook();
   /** The breath's items of the picture being listed (kinds.ts, BREATH_FROM_THE_MUZZLE): each takes the muzzle's point once the knight's item stands. */
   private readonly breaths: DrawItem[] = [];
   /** The hazards seen live: one that turns live is new to it. */
@@ -2384,6 +2387,8 @@ export class SceneModel {
 
     const r = this.item('rider', 0, rx, ry, this.riderR);
     r.size2 = MOUNT_HALF_LENGTH_L;
+    // The mount's mutation, a word a line (kit/REQUESTS.md R120; mount-look.ts).
+    r.look = this.mountLook.of(state.build.mutation);
     r.facing = rider.facing;
     r.value = rider.maxHp > 0 ? clamp01(rider.hp / rider.maxHp) : 0;
     // His moments (R9): how fast the rules move him, his last hit and the way it threw him, his last turn.
