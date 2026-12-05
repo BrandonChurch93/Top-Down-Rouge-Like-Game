@@ -2,8 +2,12 @@
 // assets-src/body-la1-warhorn-herald-tougher; the mapper's row O1431). The lead's ruling of Dec 5, 2026, 4:20 AM MT:
 // "the tier is painted by the body's own recipe with the same keys and the same size"; "a tougher tier gets no
 // larger body". The part's shape is the bodies' builder's word of Dec 5, 2026, 9:04 AM MT (O1438): a part of its
-// own folder `<the regular's part>-tougher`, the regular's pack, the same look id, form `tougher`, the same set
-// names and counts, the same canvas, anchor and size, every key with its edge frame. The plan's two gates
+// own folder `<the regular's part>-tougher`, the regular's pack, the same look id, the same set names and counts,
+// the same canvas, anchor and size, every key with its edge frame. THE FORM'S WORD is the pack's (pipeline/art/
+// PACK.md on main c2535c66, The groups, "A body's form"; the sheets' builder's mail of Dec 5, 2026, 2:13 PM MT): a
+// regular's tougher form is the form `regular` in the picture the level's list names from the tougher tier's
+// level on, and its part's look says that picture. That word of 9:04 AM said form `tougher`; no level's list
+// names such a form, so the group would have loaded late, at first sight, beside the plain one. The plan's two gates
 // (game-plan/ENEMIES-rosters.md, `Tougher tier from level 6`) are measured by make.py with the plan's own tool into
 // gates.json; what is held here is that record against the files as they lie, and no count or size is typed.
 import { createHash } from 'node:crypto';
@@ -11,6 +15,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import { levelAfter, needsOf } from '../../../src/world/sheets/levels';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
 // vitest's. This file decodes two bodies' keys (a few dozen small pictures a body) and rides no loop of the game.
@@ -23,7 +28,7 @@ const REGULARS = ['body-la1-brigand-crossbowman', 'body-la1-warhorn-herald'] as 
 const PAINT_ALPHA = 24;
 
 interface Frame { name: string; file: string; from?: string }
-interface Look { kind: string; look: string; form: string; sets: Record<string, string[]> }
+interface Look { kind: string; look: string; form: string; picture?: number; sets: Record<string, string[]> }
 interface Part { part: string; pack: string; size: { px: number; L: number }; anchor: number[]; frames: Frame[]; looks: Look[] }
 interface Gate { pairGreyPct: number; floorSepPct: number; taller: number; sha256: string; regularSha256: string; passes: boolean }
 interface Gates { lines: { pairGreyPct: number; floorSepPct: number; heightWithin: number }; keys: Record<string, Gate> }
@@ -56,9 +61,20 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
     expect(part().pack).toBe(first().pack);
   });
 
-  it('wears the regular\'s look id in the form `tougher`, the regular in the form `regular`', () => {
-    expect(part().looks.map((l) => [l.kind, l.look, l.form])).toEqual(first().looks.map((l) => [l.kind, l.look, 'tougher']));
-    expect(first().looks.map((l) => l.form)).toEqual(first().looks.map(() => 'regular'));
+  it('wears the regular\'s look id and form in the picture the level\'s list names for the tougher tier, the regular in no picture of its own', () => {
+    // the door's own list (src/world/sheets/levels.ts, needsOf), level by level of the pack's land: the picture it
+    // names for this look and form on the land's first level that shows him, and on its last
+    const { look, form } = first().looks[0]!;
+    const named: (number | null)[] = [];
+    for (let level: string | null = `${first().pack.toUpperCase()}.1`; level !== null; level = levelAfter(level)) {
+      const need = (needsOf(level) ?? []).find((n) => n.look === look && n.form === form);
+      if (need !== undefined) named.push(need.picture);
+    }
+    const plain = named[0], tougher = named[named.length - 1];
+    expect(typeof tougher).toBe('number');
+    expect(tougher).not.toBe(plain);
+    expect(part().looks.map((l) => [l.kind, l.look, l.form, l.picture])).toEqual(first().looks.map((l) => [l.kind, l.look, l.form, tougher]));
+    expect(first().looks.map((l) => [l.form, l.picture])).toEqual(first().looks.map(() => ['regular', undefined]));
   });
 
   it('plays the regular\'s sets, name for name and key for key', () => {

@@ -246,7 +246,8 @@
     {
       "kind": "enemy",
       "look": "enemy_la1_warhorn_herald",
-      "form": "tougher",
+      "form": "regular",
+      "picture": 2,
       "sets": {
         "move": [
           "move-1",

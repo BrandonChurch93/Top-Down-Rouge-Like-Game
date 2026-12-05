@@ -9,9 +9,12 @@ two gates, checked by research/round6/tools/tougher_check.py. The lead's ruling 
 mapper's row O1431): `the tier is painted by the body's own recipe with the same keys and the same size, and its
 sheet shows it beside the plain form on the palest and the darkest floor`; `a tougher tier gets no larger body`.
 The part's shape is the bodies' builder's word of Dec 5, 2026, 9:04 AM MT (O1438): a part of its own
-assets-src/<the regular's part>-tougher/, the regular's pack, the same look id, form `tougher`, the same set
-names and counts, the same canvas, anchor and size, every key with its edge frame, frames named as in the plain
-part. This script
+assets-src/<the regular's part>-tougher/, the regular's pack, the same look id, the same set names and counts,
+the same canvas, anchor and size, every key with its edge frame, frames named as in the plain part.
+THE FORM'S WORD is the pack's (pipeline/art/PACK.md, The groups, `A body's form`; the sheets' builder's mail of
+Dec 5, 2026, 2:13 PM MT): a regular's tougher form is the regular's own form in the picture the level's list
+names for the tougher tier, and its part's look says that picture. The 9:04 AM word said form `tougher`; no
+level's list names such a form, so the group would have loaded late, at first sight. This script
   1. reads own.json: the approved figure of the tougher form (cut off its approved sheet, passed-in/), which
      sheet of the tool here (original/, bytes untouched) stands for which sheet of the regular, and the picks;
   2. writes keys.json: the regular's own, with those sheets' names and the approved figure's name; the canvas,
@@ -19,7 +22,8 @@ part. This script
   3. cuts every key with the regular's own cut-keys.py;
   4. runs the regular's own colour pass on the keys where it has one (quarrel.py: the quarrel's crimson measured
      on every key, put back from the approved figure on the keys own.json names; danger.py: no danger colour);
-  5. writes part.json: the regular's, with this part's name and the form `tougher`;
+  5. writes part.json: the regular's, with this part's name, the regular's own form and the tougher tier's
+     picture, read by its name out of the door's own file (src/world/sheets/levels.ts) and never typed here;
   6. runs the regular's own derive.py on this folder: edge/, flash/, marks.json, each frame's `from`;
   7. THE GATES, on every key at its cut size, into gates.json, and stops with 1 where one does not hold:
        the same keys: the key names are the regular's, name for name;
@@ -27,7 +31,7 @@ part. This script
        the plan's two gates by the plan's own tool (read out of the tree by git, its own lines): the key against
        the regular's key of the same name, and against the land's approved floor picture.
 """
-import hashlib, importlib.util, json, os, shutil, subprocess, sys, tempfile
+import hashlib, importlib.util, json, os, re, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
 
@@ -40,6 +44,8 @@ REG = os.path.join(ROOT, 'assets-src', NAME[:-len('-tougher')])
 TOOL = 'research/round6/tools/tougher_check.py'
 PLAN = 'game-plan/ENEMIES-rosters.md'
 PASSES = ('quarrel', 'danger')      # the regular's colour pass, where it has one of these
+LEVELS = 'src/world/sheets/levels.ts'   # the door's list of what a level shows: the tougher tier's picture is named there
+PICTURE = 'TOUGHER'
 
 
 def sha(path):
@@ -48,6 +54,14 @@ def sha(path):
 
 def git_file(path):
     return subprocess.run(['git', '-C', ROOT, 'show', f'HEAD:{path}'], check=True, capture_output=True).stdout
+
+
+def picture():
+    """The picture of a regular's tougher form, as the level's list names it: the door's own line, read by its name."""
+    m = re.search(r'^const ' + PICTURE + r' = (\d+);$', open(os.path.join(ROOT, LEVELS)).read(), re.M)
+    if not m:
+        raise SystemExit(f'{LEVELS} no longer names the picture {PICTURE}: say so to the sheets\' builder before this part is made')
+    return int(m.group(1))
 
 
 def kept(path, suffix):
@@ -106,8 +120,14 @@ def main():
     part['part'] = NAME
     part['size']['pick'] = (f"The regular's own size, read from assets-src/{regular}/part.json and never typed here (the lead's ruling of "
                             f"Dec 5, 2026, 4:20 AM MT: the same keys and the same size; a tougher tier gets no larger body). There: " + part['size']['pick'])
-    for look in part['looks']:
-        look['form'] = 'tougher'
+    for i, look in enumerate(part['looks']):
+        # the regular's own form, in the tougher tier's picture; the order of the row's words is kept, the picture after the form
+        row = {}
+        for k, v in look.items():
+            row[k] = v
+            if k == 'form':
+                row['picture'] = picture()
+        part['looks'][i] = row
     for frame in part['frames']:
         frame.pop('from', None)
     with open(os.path.join(HERE, 'part.json'), 'w') as f:
