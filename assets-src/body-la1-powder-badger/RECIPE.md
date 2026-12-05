@@ -4,6 +4,8 @@ Kept by giants_painter (Q3B) by the lead's word of Dec 5, 2026, 3:44 AM MT (the 
 
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI), named in each call. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
+STATE, Dec 5, 2026, 7:20 AM MT: he is in the game's code (`src/world/bodies/big/badger.ts`, on 7a2e1240) and shown at play on three sheets of the game's own frames and on two first sheets (`proof/`); in no committed pack yet.
+
 STATE, Dec 5, 2026, 5:45 AM MT: 42 WHOLE KEYS cut from 11 kept sheets, their dark edges and white shapes derived, the part written (`part.json`: 84 frames, 18 sets). Every sheet was good at its first take but the Fuse Roll, whose first call the picture tool refused and gave no picture; asked again in milder words it was good. No look take: the approved body EN4-3 stands.
 
 ## The body in the plan
@@ -41,6 +43,25 @@ STATE, Dec 5, 2026, 5:45 AM MT: 42 WHOLE KEYS cut from 11 kept sheets, their dar
 2. `make-prompts.py`: `original/prompts.json`.
 3. `cut-keys.py`: the Quarrelmaster's script (`assets-src/body-la1-brigand-quarrelmaster/cut-keys.py`): each figure of a sheet scaled by the sheet's own scale figure to the approved figure's height (`keys.json`, `reference`), its boots on the canvas' foot; the walk's keys stand by their upper body on the mean of the clip's own keys (`steady`); a key whose boots the script cannot read alone, a keg on the ground beside them, is told its boots' columns (`stance`: the three keys of the Fuse Roll's tell). Writes `keys/` and `keys/index.json`.
 4. `make-part.py`: `part.json` (84 frames: 42 keys and their 42 edges; 18 sets). `derive.py`: `edge/` (the dark edge alone: the data's `edge_ivory_strength` is 0), `flash/` (the key's white shape, no frame of the part), `marks.json`.
+5. `first-sheet.py <window> <still> <px a L> <top strip's share> <the still in words>`: the first sheet of a window (`proof/`): rest and walk at the game's size on land 1's painted floor beside EN4-3. In the upright phone the darkest floor is not shown again at 300 percent: with it the file was 3,088,789 bytes, over the limit of a proof file.
+6. IN THE GAME (Dec 5, 2026, 6:48 AM MT, 7a2e12406a81d257f6e93e30946fc4f46b8df4a7): `src/world/bodies/big/badger.ts`, his clips on the Bombardier's kit, and his line in `src/world/bodies/big/index.ts`, held in WAITING until pack la1 holds his frames; `tests/world/bodies/big/badger.test.ts`.
+7. AT PLAY (Dec 5, 2026, 6:49 to 7:18 AM MT): `src/world/bodies/big/dev/window-moments.mjs --level LA1.5 --windows wide --no-stills` records a ride (seed 0; he is the level's first fight); `src/world/bodies/big/dev/still.mjs --replay <ride> --fight 0 --moment tell:<Bo1|Bo2|Bo3>:0.9 --clip <s> --lead 0.2 --pack kept` plays it again on a private pack made under `out/` from this tree's parts and writes the game's frames, one a step of the rules; `crop-clip.py <dir> <name>` cuts them round the body; `play-sheet.py clip <dir> <name> <main's sha> <frames at 100> <frames at 300> <what>` lays a sheet (`proof/play-sheet-*.json`: the frames, the ride, the sha256 of the clip's FACTS).
+
+## Proof (`proof/`), each a working picture, not approved; made on the tree 7a2e1240, which holds main 5c6048991dc6201c6fff1fdd63265e876e0c529c
+
+| File | Bytes | What it shows |
+|---|---|---|
+| `Dusk Knight - Work In Progress - Powder-Badger rest and walk, first sheet, wide window, at the game size on the painted floor of land 1 beside EN4-3, 100 percent and 300 - 1634x2601.jpg` | 1,643,590 | rest 1 to 3 and walk 1 to 4 beside EN4-3 at 64.92 px a L, on the palest and the darkest clean cut of the floor (339 cuts searched) |
+| `Dusk Knight - Work In Progress - Powder-Badger rest and walk, first sheet, upright phone, at the game size on the painted floor of land 1 beside EN4-3, 100 percent and 300 - 2402x2350.jpg` | 1,932,384 | the same at 96.44 px a L (251 cuts searched); 300 percent on the palest floor alone |
+| `Dusk Knight - Work In Progress - Powder-Badger at play, lob, wide window, the frames of the game at 100 percent and 300 - 2640x2196.jpg` | 2,109,185 | Keg Lob in the game: 18 frames at 100 percent, 8 at 300 |
+| `Dusk Knight - Work In Progress - Powder-Badger at play, roll, wide window, the frames of the game at 100 percent and 300 - 2640x2196.jpg` | 2,028,616 | Fuse Roll in the game: 16 frames at 100 percent, 8 at 300 |
+| `Dusk Knight - Work In Progress - Powder-Badger at play, ring, wide window, the frames of the game at 100 percent and 300 - 2640x2196.jpg` | 2,048,058 | Powder Ring and the opening in the game: 16 frames at 100 percent, 8 at 300 |
+
+- MEASURED by `first-sheet.py`: the approved figure's painted height is 120 px against the plan's 120.1 px in the wide window, 178 against 178.4 in the upright phone; the 7 keys are 7 different pictures; every cell differs from its bare floor.
+- MEASURED by `play-sheet.py`: no two neighbours of a row are one picture (the script stops otherwise). The clips: 180 frames (Keg Lob), 258 (Fuse Roll), 276 (Powder Ring), 60 a second, the rules standing still in none.
+- THE PACK of the three play sheets is a private one under `out/`, made from this tree's parts: the committed pack la1 does not hold his frames. No play sheet of the upright phone: NOT DONE.
+- SEEN (STATED, my eye, the three sheets at 100 and 300 percent): the dark edge alone, no pale line; a hit whitens him as one shape, kegs and frame with him. Keg Lob: the cocked keg in the windup, then a follow-through at each throw and the next keg pulled, lit and cocked between; the recovery pats the frame, looks, grins. Fuse Roll: the keg on its side under his paws, the kneel, the crouch, then the shove held through the strike; he stands, shades his eyes and claps. Powder Ring: a keg set down and a keg hoisted in turn, the crouch with both paws over the ears through the strike; the opening coughs, shakes off the soot and sits on a keg.
+- WHAT A FRESH EYE WOULD FAULT (STATED, my eye): (1) the scene's blue ring at his feet hides his boots and the keg he sits on in the opening; (2) the frame on his back keeps its three kegs whatever he throws (my pick, below); (3) in the Fuse Roll's strike he holds one key for the whole roll, more than two seconds on one pose with the breath alone; (4) the opening's sit is one key: the mopped brow and the second flame are not painted; (5) the keg he sets down in the Powder Ring's tell is in his paw and is no keg on the ground until the game's own lies there, which this body does not draw.
 
 ## PICKS
 

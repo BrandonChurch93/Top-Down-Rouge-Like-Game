@@ -34,6 +34,9 @@ CELL_W, CELL_H, FOOT = 1.1, 1.3, 0.9   # a cell in the plan's drawn lengths, and
 STEP, BLUE, DARK = 0.25, 30, 48          # the search of the floor's clean cuts, as first-sheet.py of the Brigand Quarrelmaster
 GREY = 16                                # and a pixel whose channels lie this close together is a mark's line or its pale wash, not the floor's
 WINDOWS = {'wide': 'wide window', 'phoneUpright': 'upright phone'}
+# the floors shown again at 300 percent: both in the wide window; the palest alone in the upright phone, whose sheet
+# with both is over the limit of a proof file (3,088,789 bytes, measured Dec 5, 2026, 7:06 AM MT)
+LARGE = {'wide': ('palest', 'darkest'), 'phoneUpright': ('palest',)}
 STATUS = ("Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a "
           "store or given a copyright line before Brandon's word in writing.")
 
@@ -134,7 +137,7 @@ def main():
         cells = [cell(floors[place], n) for n in order]
         rows.append(row_of(cells))
         half = (len(cells) + 1) // 2
-        for part_cells in (cells[:half], cells[half:]):
+        for part_cells in (cells[:half], cells[half:]) if place in LARGE[window] else ():
             big.append(row_of([c.resize((c.width * ZOOM, c.height * ZOOM), Image.NEAREST) for c in part_cells]))
     width = max(r.width for r in rows + big)
     sheet = Image.new('RGB', (width, sum(r.height for r in rows + big)), S.BAND)
@@ -145,14 +148,15 @@ def main():
     listed = ', '.join(f'{SAID[n.rsplit("-", 1)[0]]} {n.rsplit("-", 1)[1]}' for n in names)
     out = S.legend(sheet, f'{NAME}: FIRST SHEET, his rest and his walk at the game\'s size in the {WINDOWS[window]} on land 1\'s painted floor beside the approved {REF}. A WORKING PICTURE, not approved.', [
         f'ROWS 1 and 2: at 100 percent of the {WINDOWS[window]} ({px_l:.2f} px a L: {still_words}), on the palest and on the darkest clean cut of that still\'s floor. LEFT TO RIGHT: the approved {REF} (a cut of the approved sheet EN4, NOT a take, no edge laid on it); then {listed}.',
-        f'ROWS 3 to 6: the same at {ZOOM}00 percent, nearest pixel: rows 3 and 4 the palest floor ({REF} and the rest; then the walk), rows 5 and 6 the darkest.',
+        (f'ROWS 3 to 6: the same at {ZOOM}00 percent, nearest pixel: rows 3 and 4 the palest floor ({REF} and the rest; then the walk), rows 5 and 6 the darkest.' if len(LARGE[window]) == 2 else
+         f'ROWS 3 and 4: the palest floor again at {ZOOM}00 percent, nearest pixel ({REF} and the rest; then the walk). The darkest floor is not shown at {ZOOM}00 percent in this window: with it the file is over the limit of a proof file.'),
         f'SIZE: the plan\'s drawn length of the class {CLASS} is {drawn_l} L (game-plan/BALANCE-feel.md, the table Enemy class; read from src/data, not typed), taken along the approved figure\'s painted height, the top of the frame of kegs to the boots: {want:.1f} px here, the approved figure painted {got} px. The keys\' painted sizes here, width x height in px: ' + ', '.join(f'{n} {w}x{h}' for n, (w, h) in sizes.items()) + '.',
         'THE KEYS: cut by cut-keys.py from the tool\'s two sheets (original/t1_rest.png, original/t1_move.png, one take each, gpt_image_2_6_flare), each sheet scaled by its first figure, asked as an unchanged copy of the approved figure; every key whole (the frame of kegs, the match and the apron baked in); the dark edge alone baked over each by derive.py (no pale line: the data\'s edge_ivory_strength is 0).',
-        'NOT BUILT: laid on the floor by this script, not drawn by the game: no shadow, no flash, no code of his, in no pack. THE FLOOR IS the game\'s own pixels of land 1\'s painted floor.',
+        'NOT THE GAME\'S DRAWING: laid on the floor by this script: no shadow, no flash, in no committed pack; the game\'s own drawing of him is on the play sheets of this folder. THE FLOOR IS the game\'s own pixels of land 1\'s painted floor.',
         f'PROVED before this sheet was written: the {len(names)} keys are {len(seen)} different pictures; every cell differs from its bare floor; the approved figure\'s painted height is the plan\'s length within 1 px; {cuts} clean cuts of the floor searched, the palest and the darkest are two places.',
         STATUS,
     ])
-    stem = f'Dusk Knight - Work In Progress - {NAME} rest and walk, first sheet, {WINDOWS[window]}, at the game size on land 1\'s painted floor beside {REF}, 100 percent and 300'
+    stem = f'Dusk Knight - Work In Progress - {NAME} rest and walk, first sheet, {WINDOWS[window]}, at the game size on the painted floor of land 1 beside {REF}, 100 percent and 300'
     folder = os.path.join(HERE, 'proof')
     os.makedirs(folder, exist_ok=True)
     for old in os.listdir(folder):
