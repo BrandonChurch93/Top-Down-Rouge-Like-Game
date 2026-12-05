@@ -1,5 +1,79 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T48: THE GATE AND THE MAKER RIDE WITH GIT_NO_LAZY_FETCH=1 THEMSELVES; THE WHOLE TEST UNDER THE GATE'S M1 WORDS ON T47'S TREES (Dec 5, 2026, 7:29 to 11:44 AM MT)
+
+- WHY: the closing gate on main 5c604899 was launched with the word exported (the lead's ruling of 1:11 AM MT)
+  and read M1 FAIL at 7:22 AM MT by nine tests of tests/tools/git-hold.test.ts that every whole run without the
+  word had passed, mine among them. A run is the gate's run only with the word; until now that hung on the
+  launcher's own words.
+- WHAT: after its first minutes the gate sets the word for every step itself, whatever its caller exports
+  (`RIDDEN_WITH`, `rideEnvOf` of tools/lib/gate-record.mjs; `runWords` of tools/gate.mjs), and a note of the
+  first minutes says so and what the caller's environment said. The maker of a record holds, before its runs,
+  the same lists the gate's first minutes hold (`holdForRides` of tools/gate.mjs, one function for both, each
+  list said in a line) and rides with the word; the record says what its runs were ridden with (`riddenWith`),
+  and a record that does not say the word does not stand (`readHanded`), by name.
+- HOW THE LIST IS MADE, so that the next blob read by name is found by the tool and not by a red (the lead,
+  4:14 AM MT): the gate's steps that call git by name are listed in `gitReadList`; the first minutes hold each
+  list (`holdGitReads`), and from T48 the maker holds the same lists by the same function; every step rides
+  with git's trace on, and the gate's end note counts the calls and names a blob read by name that the first
+  minutes did not hold. A read outside the list shows there, on a green run, before a clone without the blob
+  meets it.
+- RED FIRST: 4 tests (the environment of a ride; a record without the word; the wiring of the gate and of the
+  maker; the three lists held by one function), then 452 passed in tests/tools (7:35 AM MT, before the merge).
+- PICK 1: `RIDDEN_WITH` (tools/lib/gate-record.mjs): the gate and the maker set the word themselves. To undo:
+  empty the list.
+- THE LEAD'S NEW RULE, MADE TRUE TWICE (orders of 7:40 and 8:44 AM MT): before a closing gate is launched on
+  a main, the whole npm test has ridden once under the gate's M1 words on that tree. THE WORDS, read from
+  tools/gate.mjs of the tree (`runWords`, `recordRuns` 'tests'): GIT_NO_LAZY_FETCH=1 exported; the first
+  minutes' lists held by the gate's own functions (0 blobs missing, 0 fetched, both times); `npm run build`,
+  then `npm test -- --reporter=default --reporter=json --outputFile.json=out/work/gate/phase-2-tests.json`,
+  both in the repo's root, stdin empty, with NO_COLOR=1 FORCE_COLOR=0
+  GIT_TRACE2_EVENT=<root>/out/work/gate/phase-2-git-trace.jsonl GIT_TRACE2_EVENT_BRIEF=1. No nice. The gate's
+  deep steps were NOT in these two runs.
+  - MEASURED on trial/t47 11bc7acd (tree 574ecb12), ALONE, npm test 7:41:58 to 8:43:40 AM MT: build exit
+    code 0 (18.2 s); npm test EXIT 1, 3,701.9 s: 1,283 files, 1,281 passed, 2 failed; 21,142 tests: 21,028
+    passed, 6 expected fails, 2 failed, 90 skipped, 16 todo. tests/tools/git-hold.test.ts 11 of 11 under the
+    word. The two reds, neither a time limit nor a tool's: tests/sim/weapons/steel_pulse_loop.test.ts l.303
+    ("expected 0 to be greater than 0": on LA2.10, seed 20261202, 21 bodies pushed in the locked ring, none
+    stopped at its wall, none in the air) and tests/sim/cards/outside-rides.test.ts l.155
+    (tests/world/floors/dev/block.ts and ring-wall.ts had no row). Both mailed at once (7:54, 8:36 AM); both
+    cured by their owners in the head below. My reading at 8:36 AM that src/scenes/level/dev/dim-proof.mjs
+    might be red too was WRONG: the test let it by.
+  - MEASURED on trial/t47b e540cad4 (tree 95ec2ed7, the tree of main 1fe21cdc), ALONE, npm test 8:46:18 to
+    9:49:30 AM MT: build exit code 0 (17.3 s); npm test EXIT 0, 3,791.6 s: 1,286 files, 1,286 passed;
+    21,180 tests: 21,068 passed, 6 expected fails, 0 failed, 90 skipped, 16 todo. git-hold 11 of 11;
+    steel_pulse_loop 8 of 8 (472.8 s, its limit 900,000 ms); outside-rides 38 of 38. No "timed out" in the
+    output. The longest file: tests/capture/players-ride.test.ts, 473.0 s.
+  - steel_pulse_loop.test.ts alone on e540cad4, both ways: with the word exit code 0, 8 of 8, 487.3 s;
+    without it exit code 0, 8 of 8, 489.7 s; the file's own line the same word for word. The word plays no
+    part. (A lone ride of it on 11bc7acd was ended unfinished at 8:45 AM on the lead's word: no figure.)
+- THE MERGE: main 1fe21cdc (T47's landing, tree 95ec2ed7) into agent/gate at 10:06 AM MT: dfd5ebd3 (tree
+  2628e948), no conflict; it differs from main in six files, all mine (tools/gate.mjs, tools/gate-record.mjs,
+  tools/lib/gate-record.mjs, tools/GATE-2.md, tests/tools/gate-record.test.ts, tests/tools/git-reads.test.ts).
+  src/data/MANIFEST.json is not moved.
+- MEASURED ON THE MERGE dfd5ebd3: `npx tsc --noEmit` exit 0; `GIT_NO_LAZY_FETCH=1 npx vitest run tests/tools`
+  20 files, 453 passed, 0 failed. THE WHOLE RUN, ALONE, by the rev's own maker with NO word exported by me
+  (`node tools/gate-record.mjs tests --maker tools_builder --out /tmp/g/record-tests-t48.json`), 10:07 to
+  11:44 AM MT: it held the lists first (seven lines, 0 blobs missing, 0 fetched) and said "every run is
+  ridden with GIT_NO_LAZY_FETCH=1, as the gate's own are: git fetches nothing by the way"; npm run build exit
+  code 0; npm test exit code 0, 3,761.2 s: 1,286 files, 1,286 passed; 21,184 tests: 21,072 passed, 6
+  expected fails, 0 failed, 90 skipped, 16 todo; git-hold 11 of 11, gate-record 55 of 55, git-reads 18 of 18.
+  The two deep steps after it: `SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts` exit code 0, 1,245.6 s, 7 of 7 passed;
+  `LORD_RIDE=all npx vitest run tests/sim/boss/lords/lord-ride-by-play.test.ts` exit code 0, 751.5 s, 63 passed,
+  14 skipped, 0 failed.
+  The record: PASS, 1,543,595 bytes, sha256 d4da102a…, `riddenWith` GIT_NO_LAZY_FETCH=1, the tree clean at
+  its end.
+  Beside it: reading files, three mails, copying two attachments; nothing that rides.
+- THE PROOF OF EQUALITY, where it stands (the lead's yes of 10:14 AM MT): the whole-length side is the
+  scaffold's closing gate on main 1fe21cdc (its phase-2.json and launch words come at its end; it is red by
+  npm run marks, and a step red on both sides is equal). The five records on tree 95ec2ed7: held is in hand
+  (riders_builder, 10:38:56 to 11:07:02 AM MT, PASS, 67,247 bytes, sha256 260e4b24…; 64 of 64 rides hold);
+  levels by the riders' builder not before about 4 PM; replay by the capture's builder; tests and programs by
+  me from noon. The twelve's record for --play-record is in hand (capture, sha256 64fba991…).
+- NOT DONE: the proof of equality; a gate by records with real records; the end note of the git reads and the
+  line PROGRAMS in a gate's own run (the scaffold's gate on 1fe21cdc is the first whole-length gate on T47's
+  tools); a gate started on the T48 tree past its first minutes; row O1255.
+
 ## T47, THE CURE OF tests/tools/git-hold.test.ts UNDER AN EXPORTED GIT_NO_LAZY_FETCH=1 (Dec 5, 2026, 7:25 to 7:28 AM MT)
 
 - WHY (the scaffold's builder, 7:23 AM MT, and the lead's order of 7:25 AM): the closing gate on main 5c604899

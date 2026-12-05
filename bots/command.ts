@@ -210,6 +210,15 @@ export function tableDifference(made: string, committed: string): { line: number
 /** The data set's hash as a table's head names it (bots/table.ts: "data <hash>"): the word and a sha256 in hex. Not a number of the game: the length of a sha256's hex. */
 const DATA_HASH = /\bdata ([0-9a-f]{64})\b/;
 const DATA_HASHES = new RegExp(DATA_HASH.source, 'g');
+
+/**
+ * The data set's hash a table's head names ("data <hash>", bots/table.ts), or null where the text names none.
+ * The lead's word of Dec 5, 2026, 3:39 AM MT: one test holds the committed table's data-set line to the tree's
+ * (tests/bots/table-data.test.ts), since the gate's M5 finds a table of another data set only after 60 rides.
+ */
+export function tableDataOf(text: string): string | null {
+  return DATA_HASH.exec(text)?.[1] ?? null;
+}
 /** How much of a differing line is shown, and how much of it before the first character that differs (the print's own shape, no number of the game). */
 const SHOWN_CHARS = 200;
 const SHOWN_BEFORE = 40;

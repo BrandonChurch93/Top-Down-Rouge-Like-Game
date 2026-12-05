@@ -41,12 +41,13 @@ import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { ANY, enter, entered, frame, frameInfo, lookFor, register, unregister } from '../../index';
 import { installField, installMarks } from '../../marks/index';
+import { bodyDef } from '../../../sim/enemies/bodies';
 import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
-import { bodyOfPlan, cardCooldownS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
+import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
@@ -54,6 +55,7 @@ import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, g
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as BIG_LINES } from '../big/index';
+import { LORDS as LORD_ROWS, LORD_FORM, lordBody, lordPainter } from '../lord';
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
 const PACK_BASE = '/out/work/bodies/pack/';
@@ -111,8 +113,12 @@ function pageBody(b: (typeof PAINTED)[number]) {
   const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), frameInfo) : null;
   // the body's own first card: a regular's Hook or Cut-in, an elite's own (its role's elite card stands first)
   const hook = body.clips.attacks.values().next().value!;
-  /** The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
-  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(cardCooldownS(hook.times.card));
+  /**
+   * The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). A card with
+   * no cooldown (played once in a life: the Lit Fuse) comes again on this page as soon as it has ended; the
+   * page's own, so that its strips show the card, not the rules' (whose body is gone at the blast).
+   */
+  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(cardCooldownOrNoneS(hook.times.card) ?? 0);
   /** The moment the page says a body is in, where the rules do not say yet: an attack every cycle, each body apart by its id. */
   const hookMoment = (id: number, now: number): Partial<Moment> => {
     const t = (((now + id * APART * cycle) % cycle) + cycle) % cycle;
@@ -300,6 +306,11 @@ function paint(mode: 'off' | 'on' | 'hook' | 'bare', page: PageHands = {}): void
       if (mode === 'off') unregister('enemy', b.id, form);
       else register('enemy', b.id, form, counted(b.part, handing(mode === 'hook' ? b.hooking : mode === 'bare' ? b.bare : b.real)));
     }
+  }
+  // The lords (../lord.ts): the game's own painter of each, counted so that `where` says his place and the key laid.
+  for (const l of LORD_ROWS) {
+    if (mode === 'off') unregister('enemy', l.id, LORD_FORM);
+    else register('enemy', l.id, LORD_FORM, counted(l.part, lordPainter(lordBody(l.id, l.part, l.land), frameInfo)));
   }
 }
 
@@ -732,6 +743,42 @@ function rideToTell(seconds: number, into: number, want: 'elite' | 'danger'): { 
  * hold no Freeze there. `null` ends it (standIn). What a proof says of such a picture it reads from the picture.
  */
 let staged: number | null = null;
+/**
+ * Ride on, a tick at a time, from where the run stands, until THE FIGHT'S BODY (state.boss, its `enemyId`) stands
+ * in another step of its fight than it stood in (BossFight.pose, the word the scene hands a painter as the
+ * item's `state`) or in another phase, then `more` ticks on while that step lasts; at most `seconds` more of the
+ * rules' clock. Nothing is drawn on the way. The step and the phase reached, the fight's card and its place in the
+ * level's list, the tick they began at and the tick the run stands at; null where the run ended or the time ran out. For a lord's stills in his own level
+ * (lord-still.mjs): the page looks, the rules are not touched.
+ */
+function rideToPose(seconds: number, more: number): { pose: string; phase: number; since: number; tick: number; id: number; open: boolean; hp: number; card: string; fight: number } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const said = (): string => { const f = sim.state.boss; return f ? `${f.pose ?? ''}/${f.phase ?? 1}` : ''; };
+  const from = said();
+  let since = -1;
+  let reached: { pose: string; phase: number; id: number; open: boolean; card: string; fight: number } | null = null;
+  for (let steps = 0; steps < 2 * seconds * hz; steps++) {
+    if (sim.state.run.end !== null) return null;
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const f = sim.state.boss;
+    if (reached === null) {
+      const now = said();
+      if (!f || now === from || (f.pose ?? '') === '') continue;
+      since = sim.state.clock.tick;
+      reached = { pose: f.pose ?? '', phase: f.phase ?? 1, id: f.enemyId, open: f.open, card: f.card, fight: f.fight };
+    }
+    // `more` ticks on, or sooner where the step is over before them (the still is then of the next step's first tick, and says the step asked)
+    if (sim.state.clock.tick - since >= more || said() !== `${reached.pose}/${reached.phase}`) {
+      const e = sim.state.enemies.find((x) => x.id === reached!.id);
+      return { ...reached, open: f?.open ?? reached.open, since, tick: sim.state.clock.tick, hp: e?.hp ?? 0 };
+    }
+  }
+  return null;
+}
+
 function standIn(id: number | null): void { staged = id; }
 function pictured(): State {
   const state = need().state;
@@ -765,6 +812,34 @@ function where(id: number): { x: number; y: number; px: number; py: number; pxPe
   if (!h) return null;
   const v = need().state.view, k = Math.max(width / v.w, height / v.h);
   return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, ...zoomOf(v), dead: h.dead, facing: h.facing, state: h.state, until: h.until, card: h.card, key: h.key };
+}
+
+/**
+ * THE LEVEL'S SOLIDS OF THE TICK THE RUN STANDS AT (state.field.solids: the rules' own list, read and not written), each
+ * with its shape in L and in px from the canvas' corner as the last picture's view lays the ground. For the outline's
+ * judge (assets-src/body-common/outline-judge.py): a place of the floor's still where a body's ground point would lie
+ * inside a solid grown by the body's radius is a place the rules forbid (game-plan/BALANCE-feel.md l.326), and no number
+ * of the judge is held against it. A solid a lord's ring cleared (`cleared`) stops no body and is said so.
+ */
+function solids(): { tick: number; pxPerL: number; solids: { id: number; class: string; cleared: boolean; shape: NonNullable<State['field']['solids']>[number]['shape']; px: { x: number; y: number; hx: number; hy: number; r: number } }[] } {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  return {
+    tick: st.clock.tick, pxPerL: k,
+    solids: (st.field.solids ?? []).map((o) => ({
+      id: o.id, class: o.class, cleared: o.clearedAt !== undefined, shape: o.shape,
+      px: { x: width / 2 + (o.shape.x - v.x) * k, y: height / 2 + (o.shape.y - v.y) * k, hx: o.shape.kind === 'capsule' ? o.shape.hx * k : 0, hy: o.shape.kind === 'capsule' ? o.shape.hy * k : 0, r: o.shape.r * k },
+    })),
+  };
+}
+/**
+ * The radius in L the rules stop a ground body of the data's id and form at (the same the rules give it: bodyDef of
+ * src/sim/enemies/bodies.ts for a regular, an elite and a named elite; a giant's and a boss's by the settings the
+ * rules read for them, src/sim/field/solids.ts l.587). Read by name; nothing typed.
+ */
+function groundRadius(id: string, form: string): number {
+  if (form === 'giant') return settingNumber('enemy_giant_body_radius_L');
+  if (form === 'boss') return settingNumber('enemy_boss_body_radius_L');
+  return bodyDef(buildData(), id as Parameters<typeof bodyDef>[1], form as EnemyForm).radius;
 }
 
 /** One picture on the canvas; what the scene's view counted for it. */
@@ -863,8 +938,10 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
   // a regular taller than the room over the feet (the Ogre-Knight, of the Heavy row): by its kept top (top.ts) and a tenth of an L
   const FOOT = 0.82, CLEAR = 0.1;
-  const tall = b.elite ? 0 : ((bodyTopL(b.id, b.forms[0]!) ?? 0) + CLEAR) / FOOT;
-  const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : Math.max(1, tall);
+  // an elite too: the elite of a Heavy stands over the room its length's share gives it (MEASURED Dec 5, 2026: the
+  // elite Ogre-Knight's head was cut by a cell of 1.29 L, his feet at 0.82 of it)
+  const tall = ((bodyTopL(b.id, b.forms[0]!) ?? 0) + CLEAR) / FOOT;
+  const grow = Math.max(b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : 1, tall);
   const CELL_W = Math.max(1.1 * grow, more.cellWL ?? 0), CELL_H = 1.0 * grow;
   let shapes = 0;
   const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
@@ -1546,7 +1623,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, standIn, where, show, png,
+  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

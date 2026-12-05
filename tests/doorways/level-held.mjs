@@ -8,30 +8,12 @@
 // In a tree without the table, or for a land whose pack names no group, a level loads its land whole, as before.
 // tests/doorways/level-held.test.ts holds these functions on made tables and rows.
 
-export const LEVELS = 'pipeline/art/LEVELS.tsv';
-export const GROUP_FIELD = 'group';
-/** The columns of the table that are read here, by their names in its header. */
-export const COLUMNS = Object.freeze({ level: 'level', bytes: 'bytes', names: 'names' });
+import { COLUMNS, LEVELS, levelsOf } from '../../src/app/doorways/level-table.mjs';
 
-/**
- * The table's rows: a Map of a level's id to the bytes the table says it loads and the groups it names. A line
- * that begins with `#` is a comment; the first other line is the header. A header without the three columns
- * and a row without its level or its bytes are a throw.
- */
-export function levelsOf(text) {
-  const lines = String(text).split('\n').filter((l) => l !== '' && !l.startsWith('#'));
-  if (lines.length === 0) throw new Error(`${LEVELS} holds no header.`);
-  const head = lines[0].split('\t');
-  const at = (name) => { const i = head.indexOf(name); if (i < 0) throw new Error(`${LEVELS} holds no column \`${name}\` (its header: ${head.join(', ')}).`); return i; };
-  const [level, bytes, names] = [at(COLUMNS.level), at(COLUMNS.bytes), at(COLUMNS.names)];
-  const found = new Map();
-  for (const line of lines.slice(1)) {
-    const cells = line.split('\t');
-    if (!cells[level] || !/^\d+$/.test(cells[bytes] ?? '')) throw new Error(`${LEVELS}: the row "${line.slice(0, 80)}" names no level or no bytes.`);
-    found.set(cells[level], { bytes: Number(cells[bytes]), names: (cells[names] ?? '').split(' ').filter((n) => n !== '') });
-  }
-  return found;
-}
+// The table's name, its columns and its reading are the ledger's too (src/app/doorways/level-table.mjs: a land's
+// row in the ledger's peak is its heaviest level): one reading, handed on here as it stood.
+export { COLUMNS, LEVELS, levelsOf };
+export const GROUP_FIELD = 'group';
 
 /**
  * The files of its land a level loads. `land` are the ledger's rows of the level's land (`file`, `bytes`);
@@ -55,4 +37,31 @@ export function levelFiles({ land, level, levels, groupOf }) {
   const files = grouped.filter((g) => g.group === null || mine.has(g.group)).map((g) => g.row);
   const rest = grouped.filter((g) => g.group !== null && !mine.has(g.group)).map((g) => g.row);
   return { files, rest, whole: rest.length === 0, groups: [...row.names], tableBytes: row.bytes };
+}
+
+/**
+ * THROUGH A CHANGE OF LEVEL THE HELD BYTES NEVER PASS THE HEAVIER OF THE TWO (the lead's ruling of Dec 5, 2026,
+ * 8:40 AM MT, and of 9:17 AM MT: "if the game holds two levels lists for even one step, the row must count
+ * that"). The ledger counts of a land its heaviest level alone; that holds only while no page holds the lists
+ * of two levels at once. The played check rides a change and hands in: `from` and `to`, each ride's `level`,
+ * the bytes it `heldBytes` in all and those of them its land's own sheets (`landBytes`); `samples`, what the
+ * page held after each picture drawn through the change (`at`, `heldBytes`, `landBytes`); `peakBytes`, the
+ * page's own peak through the change (counted at every texture made, so between two pictures too); and
+ * `grainBytes`, the grain of the count (the page's own lettering). The faults, by name:
+ * a picture at which the land's own sheets weigh more than the heavier of the two levels' (both lists held);
+ * and a peak that passes, by more than the grain, the most held in either ride or at a picture whose land is
+ * one level's (held between two pictures, where no picture shows it). What a screen of the change holds
+ * beside the land (Victory's own pictures) is no fault of the loader: such a picture is in the most held.
+ * What was not ridden is no pass: no picture read, or a ride after the change that holds nothing of its land.
+ */
+export function changeFaults({ from, to, samples, peakBytes, grainBytes = 0 }) {
+  const road = `from ${from.level} to ${to.level}`;
+  if (samples.length === 0) return [`${road}: no picture was read through the change: nothing is judged`];
+  if (!(to.landBytes > 0) || !(from.landBytes > 0)) return [`${road}: the ride of ${to.landBytes > 0 ? from.level : to.level} holds nothing of its land: nothing is judged`];
+  const heavier = Math.max(from.landBytes, to.landBytes);
+  const faults = [];
+  for (const s of samples) if (s.landBytes > heavier) faults.push(`${road}: at ${s.at} the land's own sheets hold ${s.landBytes} bytes, more than the heavier of the two levels' (${heavier}): the lists of both levels are held at once`);
+  const most = Math.max(from.heldBytes, to.heldBytes, ...samples.filter((s) => s.landBytes <= heavier).map((s) => s.heldBytes));
+  if (peakBytes > most + grainBytes) faults.push(`${road}: the page's peak through the change, ${peakBytes} bytes, passes the most held in either ride or at a picture read through it (${most} bytes${grainBytes > 0 ? `, and the grain of the count, ${grainBytes}` : ''}): more was held between two pictures than any picture shows`);
+  return faults;
 }
