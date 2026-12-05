@@ -3,6 +3,31 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 43, LORD 42 WITH THE LANDED MAIN (T46) BY A MERGE. No file of mine moved. Branch agent/lords-ride
+
+Written 6:22 AM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 6:08 AM MT): "EVERY BUILDER merges this main into its
+branch now (a merge, never rebase, never force) and names it in its next mail ... merge this main and say
+whether a file of yours moved. And the four whole rides (LORD_RIDE=all ...) on THIS main now, alone: their last
+lines to me; then delete the dk-t46 tree."
+
+- THE MERGE (MEASURED): 1101d3d20a8ff081681917806c05447009e5ed6e, parents LORD 42 51aa25fb and main
+  5c6048991dc6201c6fff1fdd63265e876e0c529c (tree d93120f2, T46). No conflict. Against main the merge differs in
+  two files alone: tests/sim/boss/lords/lord-ride-by-play.test.ts and this report. Between LORD 42 and the merge
+  no path of mine moved (src/sim/boss/lords, tests/sim/boss/lords, this report, ridges.ts, shards.ts: diff empty);
+  package.json and package-lock.json the same.
+- tsc --noEmit on the merge: exit 0 (MEASURED).
+- THE FOUR WHOLE RIDES on the merge, ALONE, started 6:09:04 AM MT (MEASURED), the command
+  `LORD_RIDE=all npx vitest run tests/sim/boss/lords/lord-ride-by-play.test.ts`, last lines word for word:
+  "Test Files  1 passed (1)" / "Tests  63 passed | 14 skipped (77)" / "Duration  756.40s"; exit 0, wall 760 s.
+  The 14 skipped are the short ride's clauses, which stand down when the whole rides run.
+- The file without the switch on the merge (MEASURED): 41 tests, 30 passed, 11 skipped, 0 failed, 7.2 s.
+- THE WHOLE RUN ON THIS MAIN'S TREE was mine, alone, on the child 958ffeb0 (tree d93120f2, the tree main now
+  has), 5:02:12 to 5:55 AM MT (MEASURED): 1231 files passed of 1231; 20344 passed, 6 expected fail, 79 skipped,
+  17 todo, 0 failed; 3187 s; tsc 0; build 0. That run did not hold the ride file (it is not on main).
+- NOT RUN on the merge: the whole npm test, the quick list, the build (tests alone since LORD 41's whole run; src
+  under the merge is main's, whole-run green as above).
+- The tree dk-t46 is deleted (git worktree remove, prune); disk 7.9 GB free after it (MEASURED).
+
 ## LORD 42, THE LETTER'S CLAUSE LEAVES THE FILE. Tests alone (no src). Branch agent/lords-ride, on LORD 41 98668e5b (holds main 739c642a)
 
 Written 4:27 AM MT, Dec 5 (clock read). THE RULING (the lead, Dec 5, 4:14 AM MT): "R118 STANDS as built. The letter of
