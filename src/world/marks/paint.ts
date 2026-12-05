@@ -12,6 +12,7 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
+import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
 import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
@@ -1301,17 +1302,62 @@ function entryMark(it: WorldItem, sink: WorldSink, broad: boolean): void {
 }
 
 /**
+ * THE GAPS OF A RING'S BAND: the clear way of each UNBARRED gate (kit/REQUESTS.md R115, ruled yes Dec 4,
+ * 2026, 1:19 PM MT: "The scene hands `fight.ring.gates` to a painter of `src/world/`; the band is not drawn
+ * between the jambs of an unbarred gate"), each as what cuts the band there.
+ * The scene's word (its rev for T48, kinds.ts, DrawItem.gates: the rules' own list, BossRing.gates, each
+ * `{ dir, open }`: the angle of the gate's middle from the ring's middle, and whether it is unbarred). The
+ * contract's item does not carry it yet, so it is read as a thing that may not be there and nothing of it
+ * is kept.
+ * PICK 55 (R115 names the jambs and no width; src/sim/contract/types.ts, BossRing.gates: "A gate's width is
+ * a named number of the data, not a field", and the data holds none yet): THE JAMBS ARE THE FLOORS'
+ * BUILDER'S, who paints the gate over this band (src/world/floors/ring-gate.ts: "The two jambs are straight
+ * and parallel, so the clear way is the pick at every depth of the wall"; src/world/floors/look.ts,
+ * RING_GATE.widthL: his pick under the one name `runner_ring_gate_width_L`). The gap is a straight slot of
+ * that width along the gate's own line from the ring's middle, through the band and one band's width past
+ * each of its faces (the edges' own lines lie inside the band), on the gate's side of the ring alone. So
+ * the band ends where his posts stand, whatever the width becomes. To undo: this function answers no gap.
+ * A list that is none, a gate that is no thing, a way that is no number, an `open` that is not `true`, a
+ * ring no wider than a gate: no gap, the band whole there (more is drawn, never a picture lost). It never
+ * throws.
+ */
+function gapsOf(it: WorldItem, r: number, bandL: number): Cutter[] {
+  const said: unknown = (it as { gates?: unknown }).gates;
+  if (!Array.isArray(said) || said.length === 0) return [];
+  const half = RING_GATE.widthL / 2;
+  if (!(half > 0) || !(r > half) || !(bandL > 0)) return [];
+  // Where the jambs meet the wall's inner face, along the gate's line; the slot from a band's width inside that.
+  const from = Math.max(0, Math.sqrt(r * r - half * half) - bandL);
+  const to = r + bandL * 2;
+  const out: Cutter[] = [];
+  for (const g of said as unknown[]) {
+    if (typeof g !== 'object' || g === null) continue;
+    const { dir, open } = g as { dir?: unknown; open?: unknown };
+    if (open !== true || typeof dir !== 'number' || !Number.isFinite(dir)) continue;
+    const ux = Math.cos(dir);
+    const uy = Math.sin(dir);
+    const mid = (from + to) / 2;
+    out.push(lessOf(sidesOf({ x: it.x + ux * mid, y: it.y + uy * mid, ux, uy, half: (to - from) / 2, wide: half })));
+  }
+  return out;
+}
+
+/**
  * The row `arena`: a boss's ring. A band of the plan's width outside the wall, a solid thing and no tell:
  * its dark and pale edges lie on the material alone and nothing is filled inside the ring. In the boss's
  * warning it is faint, at the plan's share of its strength (ENEMIES-bosses.md l.78), where the scene and the
  * rules place it; locked, it grows to its whole strength as the wall rises (`t`); when the boss is dead it
- * fades (`t`).
+ * fades (`t`). Between the jambs of an unbarred gate it is not drawn (R115; `gapsOf`): in every state alike.
  */
-export function arena(it: WorldItem, sink: WorldSink): void {
+export function arena(it: WorldItem, whole: WorldSink): void {
   const r = it.size;
   if (!(r > 0)) return;
-  const n = numbersFor(sink);
-  const w = widths(n, sink.pointL, false, sink.pixelL);
+  const n = numbersFor(whole);
+  const w = widths(n, whole.pointL, false, whole.pixelL);
+  // The gaps of its unbarred gates: every part of the band is laid less those, cut as a mark is cut by a wall.
+  const gaps = gapsOf(it, r, n.arenaBandL);
+  const lap = lapOf(whole);
+  const sink = gaps.length > 0 ? cutSink(whole, allOf(gaps), w.pale * STRIP.rimOff, lap, lap * STRIP.lapMost) : whole;
   const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
   const dead = it.form === 'dead';
   const locked = (it.flags & FLAG_SET) !== 0 && !dead;

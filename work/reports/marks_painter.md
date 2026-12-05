@@ -3,6 +3,39 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## R115: THE RING'S BAND IS NOT DRAWN BETWEEN THE JAMBS OF AN UNBARRED GATE; red first; rides T48 (Dec 5, 2026, 8:57 AM MT)
+
+The rule (kit/REQUESTS.md R115, ruled yes Dec 4, 1:19 PM MT; the lead: "it reaches you as a list of gaps when
+the scene hands the ring's gates; red first then"). The scene's rev for T48 (agent/scene-t48 861a9846, read
+only) hands `gates: readonly { dir, open }[]` on the items of kind `arena` and `arenaWall`.
+
+- RED FIRST: `tests/world/marks/arena-gates.test.ts` written before the painter. MEASURED 8:53 AM MT: 4 failed,
+  4 passed of 8 (failed: the floor shows between the jambs; the jambs straight and parallel; a barred gate
+  cuts nothing and of two the unbarred alone; gates that are none). After the build, MEASURED 8:54 AM MT:
+  7 passed, 1 failed (the cost: 78 parts for one gate against my bound of 60).
+- EDITED AFTER THE RED, one thing: `GATE_PARTS_MOST` 60 to 100. 60 was typed before the build with nothing
+  to stand on; the band is 35 parts whole and 113 with one gate (each of its five rings ends at the two
+  jambs in 16 straight pieces, as every round shape cut by a straight line does). I moved the bound and not
+  the painter: a gate stands open in a Runner's fight alone, and a cheaper end of its own would be a second
+  cutter beside the one every mark is cut by. Said in the test's header too.
+- THE PAINTER (`src/world/marks/paint.ts`, `gapsOf` and `arena`): the gap is a straight slot along the
+  gate's line from the ring's middle, the clear way wide, through the band and one band's width past each
+  face; the annulus, the ticks and both lines are laid through the same cutter a wall cuts a mark by. No end
+  line is drawn at a jamb (the floors' posts stand there). Gates that are none, an `open` that is not true,
+  a way that is no number, a ring no wider than a gate: no gap, the band whole; it never throws.
+- PICK 55 (R115 names the jambs and no width; src/sim/contract/types.ts, BossRing.gates: "A gate's width is
+  a named number of the data, not a field", and the data holds none): the width is read BY NAME from the
+  floors' builder's `RING_GATE.widthL` (src/world/floors/look.ts, his pick under `runner_ring_gate_width_L`),
+  because his gate is painted over this band and its jambs are where the band must end. No number typed in
+  my part. It is an import from another builder's folder (reading only; look.ts imports nothing): a question
+  for the hand-in, my pick yes. When the data names the width, both read it there.
+- NOT MEASURED, STATED: on a picture. No still was made: the scene on main hands no gates, so a lay by hand
+  would show my band alone without the floors' gate over it. The join of my band's end to his post (and his
+  open sill, laid at alpha 0.9 over where the band stood) is looked at when the scene's rev is on main.
+- MEASURED, each alone: the file, 8 passed; `npx tsc --noEmit` exit 0 (8:55 AM MT); the quick list
+  (tests/world/marks, the scene's standins, the floors' walls) 43 files, 1,289 passed, 0 failed (8:56 AM MT).
+  NOT RUN: the whole npm test, the build (they ride the T48 hand-in).
+
 ## FOR T48: the footprints' test reads the painter's two dress words; the two-patch join asked of the scene (Dec 5, 2026, 8:49 AM MT)
 
 - `tests/world/marks/footprints.test.ts`: `DRESS_WORDS` is `[PATCH.word, FUSE.word]` (it typed the two words
