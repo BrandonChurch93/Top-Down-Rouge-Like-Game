@@ -2,6 +2,86 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS 5 rev a: the Banner's skip out (O950), a crest rising on a shot inside, the late tell (Dec 4, 2026, 8:26 PM MT)
+
+Built on the cut of round t43, origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017, by one merge
+(95820b62, parents 70969457 and af162fd8; no conflict, no rebase, no force), as the lead's mail of 7:34 PM MT
+asks; it rides t44. src/data/MANIFEST.json NOT moved (MEASURED: `git diff --quiet af162fd8 HEAD --
+src/data/MANIFEST.json`, exit 0). Against the cut the branch changes two files of the game, both mine
+(src/sim/enemies/banner.ts, src/sim/weapons/rune_stones.ts), one test of mine and adds two test files.
+The three rows were named to the lead in one line at 6:54 PM MT; the third to the enemies' builder at 7:30 PM MT.
+
+- O950, THE BANNER'S SKIP COMES OUT. By a merge of my own unlanded agent/helper-enemies 85ff64c1 (05020c6d):
+  src/sim/enemies/banner.ts and tests/sim/enemies/banner-seek.test.ts no longer skip the seek where the data's
+  key is absent; the comments cite BUILD-43 item 8.
+  RED CONTROL, MEASURED (scratch: the key `seekWithin_L` renamed in src/data/views.json, restored, `cmp`
+  equal; `npx vitest run tests/sim/enemies/banner-seek.test.ts tests/sim/enemies/banner.test.ts`): with the
+  skip out, 2 files failed, 27 tests: 21 failed, 6 passed; the same control on 09ae74ea's two files (the skip
+  in): 28 tests: 1 failed, 10 passed, 17 skipped. So the absent key is now red and no longer silent.
+- A CREST THAT RISES ON A SHOT INSIDE IT, MY THREE WEAPONS: tests/sim/weapons/crest_rises_on_shot.test.ts,
+  14 tests, 652 ms alone. In the weapons' fixture the crest of a Sand Ridge (the data's own measures, the
+  field's own `raise` with stopsShots) is raised on a shot that stands in its footprint: Rime Glaive on its
+  way out and on its way back, The Wild Hunt's arrow, a Rune Stone that has hit nothing and one that has hit
+  a foe, each in the crest's near half, its middle and its far half; and a stone on the tick after it turned
+  at a foe where no barrier stood. Asked of each: it is gone on that tick, says `end` at the place it stood,
+  nothing of it is shown past that place, and the foe behind the crest takes no hit while the crest stands.
+  - RED FIRST, a7358a9b: 1 failed of 13. A FAULT OF MINE, MENDED (5c12cc11): a Rune Stone that had hit a foe
+    and stood in the far half of a crest when it rose flew on out of the far face and hit the foe behind it.
+    src/sim/weapons/rune_stones.ts let every leg that began inside a barrier go when the stone had a hit and
+    flew outward; that licence was meant for the one leg that begins at the edge the stone turned at. Now the
+    stone carries the word `edge` from that turn to its next stretch, read once and dropped, and only that
+    leg is let go. PICK in the file (ENEMIES-behaviours.md l.564 names the near edge and nothing of a shot
+    inside a rising barrier); to undo: read `s.taken.length > 0` in place of `turned`.
+  - RULE-OFFS, MEASURED by scratch mutations, each restored and `cmp` equal: weapons/frame.ts shotStop deaf
+    to a stretch that begins inside a barrier: 3 failed of 13; the stone's own stop deaf to it: 6 failed of
+    13; the word never laid: this file green, stops_shots.test.ts 1 failed of 19; the word laid at every
+    turn, a foe's too: 1 failed of 14 (the 14th test, written for it; before it this was not caught); the
+    mend taken off: 2 failed of 14.
+  - THE STORED RIDES DO NOT MOVE BY IT, MEASURED on 70969457 (the code of this rev on t42's joined head,
+    whose rides are of its data set): `node tools/replay.mjs replays/*.json judged/*.json`, 8:18:54 to
+    8:25:13 PM MT, exit 0, "9 of 9 replays equal at every checkpoint and at the end". On the cut itself the
+    nine rides are of the old data set and refuse the play (the lead's expected red), so there it is
+    UNKNOWN until the capture's builder has made them anew.
+  - NOT PLAYED: Cinder Hatchets and the Longbow are the weapons' builder's; the Longbow's arrow is asked in
+    tests/sim/enemies/sand-ridges-shot.test.ts, the hatchet nowhere by me.
+- THE LATE TELL: tests/sim/director/lesson-late-tell.test.ts, 3 tests, 6.2 s alone. The bound of
+  noteLessonTell (`tick >= lessonUntil`), which lesson-two-beats.test.ts left unasked. No line of
+  src/sim/director/ is touched.
+  - THE SCAN, MEASURED 7:13 to 7:29 PM MT (a scratch test, deleted): every level with a lesson's beat, 43
+    rides, seed 20261202, each one minute past its last beat. A beat with no tell in it and a tell of its role
+    after it is live in the Splitter's beat alone: LA4.5, LA5.5, LA6.5, LA8.5 (one beat) and LA3.3, LA7.3
+    (the second beat). The Heavy Shieldbearer's beat (the second level of every land), the Splitter's of
+    LA2.3 and the Flier's of LA2.4 and LA4.4 see no tell at all in the bed, in the beat or after it.
+  - THE RIDE: LA4.5, found by the plan's rows as the first level whose one lesson is the Splitter's. MEASURED
+    (the file's printed line): the beat from tick 3600 to 4680, 14 Splitters arrive in it, no tick of a tell
+    in it; the first tell after it on tick 5820, 225 ticks of a tell after it; the bag holds a note on 0
+    ticks; 6,900 ticks ridden.
+  - RED CONTROL, MEASURED (scratch: the bound taken out of director/index.ts, restored, `cmp` equal): this
+    file 1 failed of 3; lesson.test.ts and lesson-two-beats.test.ts green on it (15 passed), so nothing else
+    asked the bound.
+  - NOT ASKED: a tell written on the beat's last tick, which the director sees on the tick the beat ends; no
+    ride of the scan brings a first tell there.
+- PICKS: 7. Five stand from before: src/sim/enemies/flier.ts two, crow.ts, sapper.ts;
+  tests/sim/enemies/sand-ridges-shot.test.ts. Two NEW: src/sim/weapons/rune_stones.ts l.153
+  (the leg let go); tests/sim/weapons/crest_rises_on_shot.test.ts l.10 (the same line of the plan, the test's
+  side). banner.ts holds three older ones (l.22, l.151, l.227), landed with the Banner.
+- MEASURED, ALONE (nothing beside it on this machine), on 95820b62, `nice -n 15 npm test`, 7:39:26 to 8:17:26
+  PM MT: exit 1. Test Files 1,125: 1,122 passed, 3 failed. Tests 17,772: 17,667 passed, 5 failed, 79 skipped,
+  15 todo, 6 expected fail. THE THREE RED FILES ARE OF THE LEAD'S LIST FOR THE BARE CUT (7:34 PM MT) and of
+  its causes: tests/ui/words-made.test.ts, 3 tests (the three rides of replays/, a hash of the old data
+  set); tests/world/sheets/held.test.ts 1 and passed.test.ts 1 (149 frames of packs not made anew). Nothing
+  else is red. Of the same list, on this machine: tests/sim/integration/stored-rides.test.ts is 1 passed, 1
+  SKIPPED (the play, by its own skip for another data set); tests/doorways/picture-memory.test.ts 10 passed.
+  tsc 0 (`npx tsc --noEmit` on 95820b62, and again as a step of npm test). `nice -n 15 npm run build`, 8:17:49 to 8:18:04 PM MT, alone: exit 0.
+  A RUN THROWN AWAY: a whole run on 70969457 begun 7:32:37 PM MT was stopped by me at 7:37 PM MT, unfinished,
+  when the lead's mail moved the hand-in onto the cut.
+  Quick lists before it: on 5c12cc11, `npx vitest run tests/sim/weapons tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 70 files, 1,510 passed, 1 skipped, 430 s; on 95820b62 my nine files (the two new,
+  stops_shots, rune_stones, rune_stones.real, banner-seek, banner, engine-math, no-clock): 9 files, 146 passed.
+- NOT DONE: Cinder Hatchets on a rising crest (the weapons' builder's); the sand's puff; O861, O1048, O1077,
+  O1150 (each waits on another's hand, as the owed list says), O1148 q1 and q3 (the lead's), O1174 (the
+  weapons' builder's).
+
 ## HELPER ROWS 4 rev a: O430 (a level's two lesson beats) and O651's shot (Dec 4, 2026, 6:35 PM MT)
 
 Built on the joined head of trial/t42, 5e31edd518ab8d16a68fa4fbc59fb46dfb8a02d8, by two merges (0c5d24b8 of the
@@ -571,6 +651,7 @@ of src changed). Whole output: cutin-rule-off.txt.
 - A caution on the measure: a ride with the rule and a ride without part early (seed 20261202: 2,396
   kills on, 3,282 off), so a seed's pair is two different fights; the sums are the measure, and six
   seeds of one level are few.
+
 ## THE MANAGER'S ASK, BUILD-46 item 13: the fights where the evolved Snares deal nothing (Dec 4, 2026, 5:30 AM MT)
 
 Asked by the lead's mail of 4:46 AM MT; the mapper's row O1048. No src moved, nothing of tests/ committed:
