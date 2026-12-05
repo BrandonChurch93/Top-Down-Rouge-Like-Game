@@ -18,7 +18,8 @@ the first row at least half as wide as that to the bottom (the foot above it is 
 Writes passed-in/EN5-1-block-crop.png (the foot and the block on white with a margin, enlarged by ENLARGE with
 Lanczos so the picture tool reads the small stones; a crop of an approved picture, not a made one) and
 passed-in/EN5-1-block.json (the measures, in px of the approved sheet and as shares of the figure's width;
-`blockBox` is the block's box, left, top, right, bottom, in px of passed-in/EN5-1-crop-alpha.png).
+`blockBox` is the block's box, left, top, right, bottom, in px of passed-in/EN5-1-crop-alpha.png; `waistCols` the
+leg's own columns at its waist, from which grip.py reads where along the block's width the claws hold it).
 """
 import json, os
 from PIL import Image
@@ -55,6 +56,8 @@ for y in range(bottom - 1, int(rows[0]) - 1, -1):
     else:
         break
 waist = min(leg, key=lambda y: (width[y], y))
+wx = np.where(kept[waist])[0]
+waist_cols = [int(wx[0]), int(wx[-1]) + 1]   # the leg that reaches the block, at its waist
 main = kept
 part = main[waist:bottom]
 w2 = part.sum(1)
@@ -73,7 +76,7 @@ white.paste(img, (MARGIN, MARGIN), img)
 white = white.resize((white.width * ENLARGE, white.height * ENLARGE), Image.LANCZOS)
 white.save(os.path.join(HERE, 'passed-in', 'EN5-1-block-crop.png'))
 out = {'made_by': 'cut-block.py', 'figureWidthPx': fig_w, 'figureLeftPx': int(allx[0]),
-       'blockBox': [int(bx[0]), waist + first, int(bx[-1]) + 1, bottom], 'waistRow': waist, 'blockTopRow': waist + first, 'bottomRow': bottom,
+       'blockBox': [int(bx[0]), waist + first, int(bx[-1]) + 1, bottom], 'waistRow': waist, 'waistCols': waist_cols, 'blockTopRow': waist + first, 'bottomRow': bottom,
        'blockWidthPx': block_w, 'blockHeightPx': block_h,
        'blockWidthOfFigureWidth': round(block_w / fig_w, 4), 'blockHeightOfBlockWidth': round(block_h / block_w, 4)}
 json.dump(out, open(os.path.join(HERE, 'passed-in', 'EN5-1-block.json'), 'w'), indent=1)
