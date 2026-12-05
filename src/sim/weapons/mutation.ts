@@ -15,7 +15,7 @@ import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State
 import {
   addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
-  noteSmite, nums, ownList, ownNumber, push, pushed, show, smites,
+  noteSmite, nums, ownList, ownNumber, push, pushEnd, show, smites,
 } from './frame';
 import type { Books, Control, Fire, HitOptions, Kill } from './frame';
 
@@ -335,10 +335,17 @@ function steel(m: M, stage: number, own: JsonObject): void {
  * after its push; r the body's radius; from = until = that tick. A body the rule does not push gets none."
  * It is said when every line is through, so that the push read is the one that stands on the body.
  * PICK (the order's "the body's place after its push"; BALANCE-build.md l.112, "Simultaneous requests use the
- * longest"; SharedStatus.push, the owner applies it "in its next move"): the place is the body's place on
- * this tick plus the push that stands on it when the lines are through. The body's owner moves it in its next
- * move, and a wall or a crowd may stop it short of that place: the weapons do not see that move. To undo:
- * one line here.
+ * longest", "then clip displacement along the line away from the source against terrain or arena edges";
+ * SharedStatus.push, the owner applies it "in its next move"): the place is the body's place on this tick
+ * plus what the clip leaves of the push that stands on it when the lines are through (frame.ts, pushEnd):
+ * where its owner puts it by that push in its next move. MEASURED on the real loop
+ * (tests/sim/weapons/steel_pulse_loop.test.ts): before the clip was read here, 7 capsules of 68 on one ride
+ * ended past a body a solid stopped. What the body's own step of that move adds is not in it. To undo: one
+ * line here.
+ * PICK (the order's "A body the rule does not push gets none" names the rule, not the clip): a body the
+ * pulse pushed and the clip leaves nothing of (it stands against a solid on its way) keeps its capsule, to
+ * its own place: the rule pushed it, and its place after its push is where it stands. To undo: no capsule
+ * where the end is the body's place.
  * PICK (the order's "the body's radius"; the contract gives a body two, types.ts l.637): `radius`, the body's
  * size on the ground ("for crowding and contact"), not `hurtRadius`. To undo: one word here.
  */
@@ -346,9 +353,9 @@ function showPulsed(m: M): void {
   if (!m.pulse) return;
   const { f, at, bodies } = m.pulse;
   for (const e of bodies) {
-    const asked = pushed(f, e);
-    if (!asked) continue;
-    show(f, pulsedName(m.now, e.id), { kind: 'capsule', x0: at.x, y0: at.y, x1: e.pos.x + asked.x, y1: e.pos.y + asked.y, r: e.radius }, { from: m.now, until: m.now });
+    const end = pushEnd(f, e);
+    if (!end) continue;
+    show(f, pulsedName(m.now, e.id), { kind: 'capsule', x0: at.x, y0: at.y, x1: end.x, y1: end.y, r: e.radius }, { from: m.now, until: m.now });
   }
 }
 
