@@ -57,8 +57,23 @@ export function setOf(key, names) {
   }
   return part + name;
 }
-/** Clear pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter (pack_atlas.py: PAD). */
-export const PAD = 4;
+/**
+ * How far past a frame's edge a draw reads its sheet: one pixel. The game loads every sheet with linear
+ * filtering and no mipmaps (src/world/sheets/load.ts, `scaleMode: 'linear'`, `autoGenerateMipmaps` false but
+ * for the measure of PACK.md), and a linear read takes the pixels on either side of its point and no further,
+ * at every size a frame is drawn. tests/world/sheets/border.test.ts holds the load to this.
+ */
+export const FILTER_REACH = 1;
+/**
+ * Pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter
+ * (research/motion-test/tools/pack_atlas.py l.25, PAD, and l.76, extrude: the planning's atlas kept 4, and so
+ * did this packer until Dec 5, 2026).
+ * RULED (the lead, Dec 5, 2026, 1:50 PM MT, on the sheets' builder's pick and figures of 1:47 PM MT; PACK.md,
+ * The border): twice what a draw reads. Two frames then lie four times the reach apart. At 4 the Skull-Banner
+ * Warchief's frames put the ledger's peak over its limit; at this border no picture is smaller and he fits.
+ * To undo: the planning's 4 here and `npm run art`.
+ */
+export const PAD = 2 * FILTER_REACH;
 /** The shape of the JSON. Raised when a reader of an older JSON would read it wrong. */
 export const PACKER = 1;
 /** The pack every level draws from (src/world/index.ts, SHARED): it is never cut into groups. */
@@ -304,7 +319,7 @@ export function buildPart(part, target, root = ROOT) {
  * Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`.
  * @param {{ src: string, format?: string, root?: string, passed?: { part: string, why: string }[] | null }} o
  */
-export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
+export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad = PAD }) {
   const faults = [], warnings = [];
   const target = sharpest(root);
   const parts = [];
@@ -367,12 +382,12 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
       for (const group of [null, ...Object.keys(groups).sort()]) {
         const mine = packed.filter((f) => f.group === group);
         const names = new Set(mine.map((f) => f.key));
-        const laid = mine.length ? together(mine.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height, kind: f.key.slice(0, f.key.indexOf('/')), set: setOf(f.key, names) })), PAD, MAX_SIDE) : [];
+        const laid = mine.length ? together(mine.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height, kind: f.key.slice(0, f.key.indexOf('/')), set: setOf(f.key, names) })), pad, MAX_SIDE) : [];
         const byKey = new Map(mine.map((f) => [f.key, f]));
         for (const s of laid) {
           const sheet = blank(s.width, told(name, s.width, s.height, true));
           const index = json.sheets.length;
-          for (const [key, [x, y]] of [...s.at].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { place(sheet, byKey.get(key).img, x, y, PAD); info(byKey.get(key), index, x, y); }
+          for (const [key, [x, y]] of [...s.at].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { place(sheet, byKey.get(key).img, x, y, pad); info(byKey.get(key), index, x, y); }
           addSheet(sheet, group);
         }
         for (const f of alone.filter((o) => o.group === group).sort((a, b) => (a.key < b.key ? -1 : 1))) {

@@ -132,18 +132,48 @@ function pictured(json: Pick<PackJson, 'looks'>, row: PackJson['looks'][number],
 }
 
 /**
- * The groups of a pack that a level loads, in the pack's order of its looks: every group that holds a look
- * a need names (the form a need names, or every form). Null where the pack has no groups or the level names
- * none (`needsOf`): the pack is then loaded whole.
+ * A body the caller of the door says its level can show (the scene's `levelLooks`, src/scenes/level/: a plain
+ * reading of the director's `levelBodies`): the look and the form of a body's item and its picture (absent:
+ * the first), as the scene says them to a painter. src/world/ imports nothing of the rules, so the list comes
+ * in by the door (`enter(level, shown)`).
  */
-export function groupsOf(json: Pick<PackJson, 'groups' | 'looks'>, level: string): string[] | null {
+export interface Shown { readonly look: string; readonly form: string; readonly picture?: number | undefined }
+
+/**
+ * The parts a shown body's painter draws from, by the rule of a painter's line (src/world/sheets/pack.ts,
+ * groupOfLine): the pack's rows of that look in that very form; where the pack names no row of the form, the
+ * look's `regular` rows; where it has none, its first row. Of those, the row of the picture said (`pictured`).
+ * Empty for a look the pack does not hold: nothing is loaded for it and the scene lays its stand-in.
+ */
+function partsOfShown(json: Pick<PackJson, 'looks'>, shown: Shown): string[] {
+  const rows = json.looks.filter((l) => l.kind === BODY_KIND && l.look === shown.look);
+  const ofForm = rows.some((l) => l.form === shown.form) ? rows.filter((l) => l.form === shown.form)
+    : rows.some((l) => l.form === REGULAR) ? rows.filter((l) => l.form === REGULAR) : rows.slice(0, 1);
+  return ofForm.filter((l) => pictured(json, l, shown.picture ?? FIRST)).map((l) => l.part);
+}
+
+/**
+ * The groups of a pack that a level loads, in the pack's order of its looks: every group that holds a look
+ * a need names (the form a need names, or every form), JOINED to the groups of the bodies its caller says
+ * the level can show (`shown`; the scene's builder's seam of Dec 5, 2026, 12:13 PM MT, the lead's yes of
+ * 11:22 AM MT): a body of an event, a helper, a body a rule births, which the three readings of this file's
+ * head do not name, then stands at the level's start and does not come at its first sight in mid play.
+ * Nothing is taken away by the list: with none, or an empty one, the answer is the needs' own.
+ * Null where the pack has no groups or the level names none (`needsOf`): the pack is then loaded whole.
+ */
+export function groupsOf(json: Pick<PackJson, 'groups' | 'looks'>, level: string, shown: readonly Shown[] | null = null): string[] | null {
   if (!json.groups) return null;
   const needs = needsOf(level);
   if (needs === null) return null;
-  const out: string[] = [];
+  const parts = new Set<string>();
   for (const look of json.looks) {
     if (look.kind !== BODY_KIND) continue;
-    if (!needs.some((n) => n.look === look.look && (n.form === null || n.form === look.form) && pictured(json, look, n.picture))) continue;
+    if (needs.some((n) => n.look === look.look && (n.form === null || n.form === look.form) && pictured(json, look, n.picture))) parts.add(look.part);
+  }
+  for (const body of shown ?? []) for (const part of partsOfShown(json, body)) parts.add(part);
+  const out: string[] = [];
+  for (const look of json.looks) {
+    if (!parts.has(look.part)) continue;
     const group = groupOfPart(json, look.part);
     if (group !== null && !out.includes(group)) out.push(group);
   }
