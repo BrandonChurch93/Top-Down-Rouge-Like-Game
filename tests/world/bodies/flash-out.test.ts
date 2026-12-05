@@ -32,12 +32,13 @@ const ROOT = join(__dirname, '..', '..', '..');
 const TREE = process.env.DUSK_FLASH_ROOT ?? ROOT;
 
 const GIANTS = "the giants' painter's: ordered of it by the lead for T46 (the lead's mail of Dec 4, 2026, 11:12 PM MT)";
-const KNIGHTS = "the knight's painter's 25: they leave by his own change of this same round, T45 (the lead's ruling, the same mail)";
 /**
  * NOT YET: the parts whose makeable flash frames still stand in a pack by the lead's word, each with its reason.
- * A part off this list that names one is a fault. PICK: a name that no longer holds one is NOT a fault here (the
- * knight's two leave in this round by another hand, and a red for a kept promise would stop the union); the round
- * after takes such a name off.
+ * A part off this list that names one is a fault. PICK: a name that no longer holds one is NOT a fault here (a
+ * red for a kept promise would stop the union); the round after takes such a name off. The knight's two
+ * (`rider`, `mount-destrier`) stood here until his 25 left in this same change (agent/world-rider-26 170d2632):
+ * they are read as any part now, and the destrier's frost frames are kept BY MEASURE (their pictures are not
+ * the rule's shape of their plain frames, their boxes not the plain frames' own).
  */
 const NOT_YET: Readonly<Record<string, string>> = Object.fromEntries([
   ...[
@@ -49,7 +50,6 @@ const NOT_YET: Readonly<Record<string, string>> = Object.fromEntries([
     'body-la2-giant-barkskin-treant', 'body-la2-giant-briar-thrall', 'body-la2-giant-dire-wolf',
     'body-la3-giant-bog-drowned', 'body-la3-giant-marsh-leech', 'body-la3-giant-mire-troll',
   ].map((part) => [part, GIANTS] as const),
-  ...['mount-destrier', 'rider'].map((part) => [part, KNIGHTS] as const),
 ]);
 
 /** What of a frame's box a made flash shares with its plain frame (flash.ts: "The frame's box, its size in L and its anchor are the plain frame's own"). */
