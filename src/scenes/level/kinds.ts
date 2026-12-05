@@ -208,6 +208,13 @@ export interface DrawItem {
    */
   hole: { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number } | undefined;
   /**
+   * kinds hazard and warning, a mark made of a hazard (src/contracts/world.ts, WorldItem.paintCut; kit/REQUESTS.md
+   * R95 and R128; game-plan/BALANCE-feel.md l.189, "Clipping at walls is done after growing"): what cuts the
+   * mark's PAINT, said of the grown shape (PaintCut). Undefined: nothing cuts it. The object, its ring and
+   * its lists are the model's own, used again at the next picture: read at the picture and not kept.
+   */
+  paintCut: PaintCut | undefined;
+  /**
    * kind hazard: THE LINE (kit/REQUESTS.md R123; src/contracts/world.ts, WorldItem.line; the lead's rulings
    * of Dec 4, 2026, 4:36 and 4:57 PM MT): true on a danger mark's SECOND item and on it alone, the one the
    * model lists after the last body's things and before the first health mark (model.ts, list; isLined).
@@ -222,6 +229,20 @@ export interface DrawItem {
    * listings. Undefined on a boss's mark, on one of the field and on every other kind.
    */
   maker: number | undefined;
+}
+
+/** A wall's box in a mark's paint cut, said with all of `hole`'s fields and by its habit (WorldItem.paintCut, `boxes`). */
+export interface PaintBox { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number }
+
+/**
+ * What cuts a mark's paint (src/contracts/world.ts, WorldItem.paintCut), as the model fills it (model.ts,
+ * paintOf): the ring wall's inner face, the walls' boxes, the walls' shadow as wedges (wall-clip.ts,
+ * wallShadow). A part that is undefined cuts nothing.
+ */
+export interface PaintCut {
+  ring: { x: number; y: number; r: number } | undefined;
+  boxes: PaintBox[] | undefined;
+  wedges: readonly CutPiece[] | undefined;
 }
 
 /**
@@ -274,7 +295,7 @@ export function blankItem(): DrawItem {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, line: undefined, maker: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, line: undefined, maker: undefined,
   };
 }
 

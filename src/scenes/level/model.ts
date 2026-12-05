@@ -7,14 +7,14 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, solidGap, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
-import type { DrawItem, ItemKind, RingLook } from './kinds';
+import type { DrawItem, ItemKind, PaintBox, PaintCut, RingLook } from './kinds';
 import type { DeadBody } from './bodies';
 import { BodyMoments, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, topOver, turnedBoxOf } from './measure';
@@ -29,7 +29,7 @@ import { HIT_BY_ENEMY, MAP_GATE, NO_BLOW_ANGLE, hitNumbered, isMutationLine, sol
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { inPaintedMark, markOutsetL } from './in-mark';
-import { wallCut } from './wall-clip';
+import { wallCut, wallShadow } from './wall-clip';
 import { WALL_FOOT_FORM } from './wall-foot';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
@@ -324,6 +324,21 @@ export class SceneModel {
   private clipTick = -1;
   private clipSolids: readonly Solid[] | undefined = undefined;
   private readonly clips = new Map<number, { x: number; y: number; r: number; dir: number; half: number; cut: CutPiece[] | null }>();
+  /**
+   * What cuts a mark's paint (kinds.ts, PaintCut; paintOf): the ring wall's inner face of the tick as the
+   * rules hold it (null: no ring wall stands locked), each clipped hazard's shadow by its id (kept for the
+   * tick's pictures as `clips` is), and the objects handed on the items, taken again from the first at
+   * each picture (`cutsUsed`, `boxesUsed`).
+   */
+  private readonly ringFace = { x: 0, y: 0, r: 0 };
+  private ringLocked = false;
+  private readonly shadows = new Map<number, { x: number; y: number; whole: number; wedges: CutPiece[] | null }>();
+  private readonly cuts: PaintCut[] = [];
+  /** Each paint cut's own list of boxes, by its place in `cuts`: handed as its `boxes` where a wall is listed. */
+  private readonly cutLists: PaintBox[][] = [];
+  private cutsUsed = 0;
+  private readonly boxes: PaintBox[] = [];
+  private boxesUsed = 0;
   /**
    * The weapon's shapes the scene saw (kit/REQUESTS.md R24), by the shape's id: where it lay at the last tick
    * it was in the rules' list, how far it moved in that tick, and the tick it was last in the list.
@@ -1265,6 +1280,21 @@ export class SceneModel {
       this.clipSolids = state.field.solids;
       this.clipWallsNow = clipWalls(state);
       this.clips.clear();
+      this.shadows.clear();
+    }
+    // The ring wall's inner face, as the rules hold it (src/contracts/world.ts, WorldItem.paintCut, `ring`:
+    // "the ring wall's inner FACE as the rules hold it (BossRing: its centre `x`, `y` and its radius `r`),
+    // while a ring wall stands locked").
+    // PICK (the same line says "while a ring wall stands locked" and names no stage; the band of a fight
+    // that is dead is drawn falling, model.ts, ringDiedAt): no face from the stage `dead` on, as the band
+    // itself is listed locked only until then. Whole is more than hurts, never less. To undo: this one test.
+    const fight = state.boss;
+    this.ringLocked = fight !== null && fight.ring !== null && fight.ring.locked && fight.stage !== 'dead';
+    if (this.ringLocked) {
+      const ring = fight!.ring!;
+      this.ringFace.x = ring.x;
+      this.ringFace.y = ring.y;
+      this.ringFace.r = ring.r;
     }
   }
 
@@ -1314,6 +1344,8 @@ export class SceneModel {
     // are not touched (the pool is taken from where that picture left it, and given back).
     const listed = this.out;
     const used = this.used;
+    const cutsUsed = this.cutsUsed;
+    const boxesUsed = this.boxesUsed;
     const marks = this.markItems;
     marks.length = 0;
     this.out = marks;
@@ -1321,6 +1353,8 @@ export class SceneModel {
     for (const h of state.hazards) if (h.phase !== 'spent' && isGround(h, now)) this.hazard(h, now, STANDS_AT, false, state.enemies);
     this.out = listed;
     this.used = used;
+    this.cutsUsed = cutsUsed;
+    this.boxesUsed = boxesUsed;
 
     const rider = state.rider;
     const rx = rider.pos.x;
@@ -1526,7 +1560,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined; it.paintCut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined;
     it.line = undefined; it.maker = undefined;
     this.out.push(it);
@@ -1595,6 +1629,8 @@ export class SceneModel {
     // `flashNow` is `now` again, and the stamps of the hits their events' own ticks.
     const flashNow = now + this.stoodBefore + this.stoodFor(state);
     this.used = 0;
+    this.cutsUsed = 0;
+    this.boxesUsed = 0;
     this.out.length = 0;
 
     const rider = state.rider;
@@ -2454,6 +2490,8 @@ export class SceneModel {
     // stands, said as a box is said (footprint.ts, laneOf), beside the whole's or the footprint's own places.
     // A missile has none (footprint.ts, isShot: a holed shape is no missile).
     if (!shot) it.hole = holeOf(h.shape);
+    // What cuts the mark's paint at a ring wall's face and at the walls (paintOf; kit/REQUESTS.md R95, R128).
+    if (!shot) it.paintCut = this.paintOf(h, it, shape);
     it.form = h.phase;
     if (printed) it.mark = printed.kind;
     // The rules' two ticks of the mark (kit/REQUESTS.md R29): a painter reckons a live mark's age by them.
@@ -2530,6 +2568,87 @@ export class SceneModel {
       this.clips.set(h.id, kept);
     }
     return kept.cut ?? undefined;
+  }
+
+  /**
+   * WHAT CUTS A MARK'S PAINT (src/contracts/world.ts, WorldItem.paintCut; kit/REQUESTS.md R95 and R128; the
+   * lead's order of Dec 5, 2026, 12:38 AM MT: "ring, boxes, R128s few wedges"; game-plan/BALANCE-feel.md
+   * l.189: a mark is painted as "the card's shape grown outward by `mark_paint_outset_L` on every side ...
+   * Clipping at walls is done after growing"). `it` is the mark's item as it stands (its places, sizes and
+   * way), `shape` the geometry it says. Undefined where nothing cuts the paint.
+   * What is listed is chosen by THE CIRCLE ABOUT THE GROWN MARK, as the word says it: the circle about the
+   * item's `x`, `y` whose radius is the grown mark's farthest reach from there: a round mark's, a ring's and
+   * a sector's `size` and the outset; a lane's with round ends its length, its `size` and the outset; a
+   * lane's with square ends (its `x`, `y` lies on its middle line, half its spine from its middle) the way
+   * to its farther corners and the outset.
+   *  - `ring`: the ring wall's inner face (clipsFor), where that circle passes it.
+   *  - `boxes`: every wall of the tick (clipWalls) that the circle reaches, each as its own box.
+   *  - `wedges`: where the hazard carries the walls' clip and the item's place is the place it is shadowed
+   *    from (clipCentre; clipOf says why no other place): the walls' shadow, few wedges (wall-clip.ts,
+   *    wallShadow), once for the tick. Not given where no wall shortens a wedge: absent cuts nothing.
+   */
+  private paintOf(h: Hazard, it: DrawItem, shape: Shape['kind']): PaintCut | undefined {
+    const walls = this.clipWallsNow;
+    if (!this.ringLocked && walls.length === 0) return undefined;
+    let reach = it.size + this.markOutset;
+    if (shape === 'capsule') {
+      const long = Math.hypot(it.x2 - it.x, it.y2 - it.y);
+      reach = (it.size2 > 0 ? Math.hypot(long / 2 + it.size2, it.size) : long + it.size) + this.markOutset;
+    }
+    let cut: PaintCut | undefined;
+    const face = this.ringFace;
+    if (this.ringLocked && Math.hypot(it.x - face.x, it.y - face.y) + reach > face.r) {
+      cut = this.cutNext();
+      cut.ring = face;
+    }
+    for (let i = 0; i < walls.length; i++) {
+      const wall = walls[i]!;
+      if (solidGap(wall.shape, it.x, it.y, reach) > 0) continue;
+      cut ??= this.cutNext();
+      let box = this.boxes[this.boxesUsed];
+      if (!box) {
+        box = { x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0 };
+        this.boxes.push(box);
+      }
+      this.boxesUsed++;
+      boxOfSolid(wall.shape, box);
+      (cut.boxes ??= this.cutLists[this.cutsUsed - 1]!).push(box);
+    }
+    if (h.clip === 'walls' && shape !== 'capsule' && walls.length > 0) {
+      const centre = clipCentre(wholeOf(h.shape));
+      if (centre !== null && centre.x === it.x && centre.y === it.y) {
+        const whole = it.size + this.markOutset;
+        let kept = this.shadows.get(h.id);
+        if (!kept || kept.x !== it.x || kept.y !== it.y || kept.whole !== whole) {
+          let wedges = wallShadow(it.x, it.y, whole, walls);
+          // Every wedge at the whole length: no wall's shadow falls in the grown mark, and nothing is said.
+          if (wedges !== null && wedges.length > 0 && wedges.every((w) => w.r === whole)) wedges = null;
+          kept = { x: it.x, y: it.y, whole, wedges };
+          this.shadows.set(h.id, kept);
+        }
+        if (kept.wedges !== null) {
+          cut ??= this.cutNext();
+          cut.wedges = kept.wedges;
+        }
+      }
+    }
+    return cut;
+  }
+
+  /** The next paint cut of the picture, empty: the model's own object, used again at the next picture. */
+  private cutNext(): PaintCut {
+    let cut = this.cuts[this.cutsUsed];
+    if (!cut) {
+      cut = { ring: undefined, boxes: undefined, wedges: undefined };
+      this.cuts.push(cut);
+      this.cutLists.push([]);
+    }
+    this.cutLists[this.cutsUsed]!.length = 0;
+    this.cutsUsed++;
+    cut.ring = undefined;
+    cut.boxes = undefined;
+    cut.wedges = undefined;
+    return cut;
   }
 
   /**
@@ -2859,6 +2978,26 @@ function isFloorPaint(fx: { kind: string; look: string }): boolean {
  * The hole of a hazard's shape in the item's words (kinds.ts, DrawItem.hole), undefined for a whole shape.
  * It takes the wider type by name, so that it reads the hole before the flip of Hazard.shape as after it.
  */
+/**
+ * A wall's own box, as a mark's paint cut says one (src/contracts/world.ts, WorldItem.paintCut, `boxes`:
+ * "a capsule of the rules ... has `x`, `y` and `x2`, `y2` its spine's two ends, `size` = `r`, `size2` = half
+ * the spine and `r` ... and `angle` the spine's way; a round one has both ends at its middle, `size` =
+ * `size2` = `r` and `angle` 0"), written into `box`. The ends in `hole`'s order (footprint.ts, laneOf): the
+ * middle less the half spine first.
+ */
+function boxOfSolid(shape: SolidShape, box: PaintBox): void {
+  const hx = shape.kind === 'capsule' ? shape.hx : 0;
+  const hy = shape.kind === 'capsule' ? shape.hy : 0;
+  const half = Math.hypot(hx, hy);
+  box.x = shape.x - hx;
+  box.y = shape.y - hy;
+  box.x2 = shape.x + hx;
+  box.y2 = shape.y + hy;
+  box.size = shape.r;
+  box.size2 = half + shape.r;
+  box.angle = half > 0 ? Math.atan2(hy, hx) : 0;
+}
+
 function holeOf(shape: HazardShape): DrawItem['hole'] {
   if (!isHoled(shape)) return undefined;
   const box = laneOf(shape.hole)!;

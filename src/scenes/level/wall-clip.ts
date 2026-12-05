@@ -84,21 +84,18 @@ function metAt(solid: Solid, cx: number, cy: number, a: number, reach: number): 
 }
 
 /**
- * The cut of a round mark, a ring or a sector (its middle or its point `cx`, `cy` and its reach `r`, in L;
- * a sector's way `dir` and half angle `half`, in radians; a round mark and a ring give none) at the walls
- * among `solids` (those the contract's clipsMark says cut a mark; every other class is passed over). Null where no wall cuts it: the mark is whole and is
- * drawn as it is. Else the pieces that are left, in order (CutPiece); none where the middle itself stands in
- * a wall (a line from inside a solid is cut at once: src/sim/contract/solids.ts, firstHit).
- * A ring's and a sector's hole is not this function's: its reader leaves out what lies inside the hole.
+ * The walls among `solids` (clipsMark) that reach within `r` of (cx, cy), each as it is seen from there
+ * (Seen). Null where the place itself stands in one of them: a line from inside a solid is cut at once
+ * (src/sim/contract/solids.ts, firstHit).
  */
-export function wallCut(cx: number, cy: number, r: number, solids: readonly Solid[], dir = 0, half = PI): CutPiece[] | null {
+function seenFrom(cx: number, cy: number, r: number, solids: readonly Solid[]): Seen[] | null {
   const seen: Seen[] = [];
   for (let i = 0; i < solids.length; i++) {
     const solid = solids[i]!;
     if (!clipsMark(solid)) continue;
     const gap = solidGap(solid.shape, cx, cy);
     if (gap >= r) continue;
-    if (gap <= 0) return [];
+    if (gap <= 0) return null;
     const s = solid.shape;
     const mid = atan2(s.y - cy, s.x - cx);
     let lo = 0;
@@ -124,6 +121,20 @@ export function wallCut(cx: number, cy: number, r: number, solids: readonly Soli
     hi -= SIDE_HAIR;
     if (hi > lo) seen.push({ solid, mid, lo, hi, farLo: farLo < r ? farLo : r, farHi: farHi < r ? farHi : r });
   }
+  return seen;
+}
+
+/**
+ * The cut of a round mark, a ring or a sector (its middle or its point `cx`, `cy` and its reach `r`, in L;
+ * a sector's way `dir` and half angle `half`, in radians; a round mark and a ring give none) at the walls
+ * among `solids` (those the contract's clipsMark says cut a mark; every other class is passed over). Null where no wall cuts it: the mark is whole and is
+ * drawn as it is. Else the pieces that are left, in order (CutPiece); none where the middle itself stands in
+ * a wall (a line from inside a solid is cut at once: src/sim/contract/solids.ts, firstHit).
+ * A ring's and a sector's hole is not this function's: its reader leaves out what lies inside the hole.
+ */
+export function wallCut(cx: number, cy: number, r: number, solids: readonly Solid[], dir = 0, half = PI): CutPiece[] | null {
+  const seen = seenFrom(cx, cy, r, solids);
+  if (seen === null) return [];
   if (seen.length === 0) return null;
 
   // The ways at which a wall's silhouette lies, in order from the first: between two of them every wall is
@@ -199,6 +210,142 @@ export function wallCut(cx: number, cy: number, r: number, solids: readonly Soli
     }
   }
   return cutAny ? out : null;
+}
+
+/**
+ * How far along the way `a` from (cx, cy) one wall's body is left behind, in L: its far face on that way.
+ * `reach` where the body runs to `reach` or past it, and where the way does not meet it within `reach`.
+ * Asked of the contract's firstHit, with radius 0, from the far end of the way back to the place: a wall
+ * is a body with no dent, so a way lies in it over one stretch, from the face first met to this one.
+ */
+function leftAt(solid: Solid, cx: number, cy: number, a: number, reach: number): number {
+  ONE[0] = solid;
+  const hit = firstHit(ONE, cx + cos(a) * reach, cy + sin(a) * reach, cx, cy, 0);
+  return hit ? (1 - hit.t) * reach : reach;
+}
+
+/**
+ * THE WALLS' SHADOW of a mark's paint (src/contracts/world.ts, WorldItem.paintCut, `wedges`; kit/REQUESTS.md
+ * R95 and R128: "The scene hands the marks' painter few wedges for `paintCut` where a mark meets a wall's
+ * face"): about the mark's middle (a sector's point) `cx`, `cy`, out to `whole` (the item's size and the
+ * plan's outset of the paint), at the walls among `solids` (clipsMark). Null where no wall stands within
+ * `whole`: nothing to say. None where the middle itself stands in a wall. Else wedges once round (CutPiece):
+ * the first `from` in [0, TAU), each beginning where the one before it ends, the last `to` the first `from`
+ * and a whole turn.
+ * FEW: the word's own rule takes a wall's true body out of the paint by its box (`boxes`), so the paint ends
+ * on the wall's face whatever a wedge's `r` is between that face and the wall's far one. A wedge here is as
+ * wide as one `r` can serve: `r` is the reach to the first wall of the wedge's farthest-reaching way (so
+ * the paint is never ended short of a face: never less than what hurts), and the wedge is widened while that
+ * `r` still lies no farther than the wall's far face on each of its ways (so nothing is painted in the
+ * shadow behind the wall). A wall thicker than the stair of its face is one wedge, or a few.
+ * A way on which the first wall lies at `whole` or farther is "cut by no wall": `r` is `whole`. So is the
+ * slice in which a wall's face passes the rim: what of it lies in the wall is the box's to take.
+ * Where one `r` cannot serve a slice (a wall's end seen edge on, where the body is thinner than the stair
+ * of its face; two walls that cross in one slice with floor between them) the `r` stays the farthest face:
+ * a sliver of the shadow is painted there, as the stand-in's stair has it: more than hurts, never less.
+ * The faces are asked at the sides of the same thin slices as wallCut's (SLICES_A_TURN), by the same reason:
+ * a wall's near face between two ways never lies farther than at the farther of the two; its far face never
+ * nearer than the nearer of the two, less the slice's own bend (the straight stretch between the far
+ * face's two places lies in the wall, and is no nearer than that).
+ */
+export function wallShadow(cx: number, cy: number, whole: number, solids: readonly Solid[]): CutPiece[] | null {
+  const seen = seenFrom(cx, cy, whole, solids);
+  if (seen === null) return [];
+  if (seen.length === 0) return null;
+
+  const sides: Side[] = [];
+  for (const w of seen) sides.push({ at: turn(w.mid + w.lo), wall: w, first: true }, { at: turn(w.mid + w.hi), wall: w, first: false });
+  sides.sort((a, b) => a.at - b.at);
+
+  const round: CutPiece[] = [];
+  const lay = (from: number, to: number, reach: number): void => {
+    if (!(to > from)) return;
+    const last = round[round.length - 1];
+    if (last && last.to === from && last.r === reach) last.to = to;
+    else round.push({ from, to, r: reach });
+  };
+  // The wedge being widened: its two sides, the farthest near face of its slices and the nearest far face.
+  let open = false;
+  let wFrom = 0;
+  let wTo = 0;
+  let near = 0;
+  let far = 0;
+  const close = (): void => {
+    if (open) lay(wFrom, wTo, near);
+    open = false;
+  };
+  const slice = (from: number, to: number, nearest: number, behind: number): void => {
+    if (!(to > from)) return;
+    if (!(nearest < whole)) {
+      close();
+      lay(from, to, whole);
+      return;
+    }
+    const n = nearest > near ? nearest : near;
+    const f = behind < far ? behind : far;
+    if (open && n <= f) {
+      wTo = to;
+      near = n;
+      far = f;
+      return;
+    }
+    close();
+    open = true;
+    wFrom = from;
+    wTo = to;
+    near = nearest;
+    far = behind;
+  };
+  const step = TAU / SLICES_A_TURN;
+  const over: Seen[] = [];
+  const before: number[] = [];
+  const beforeFar: number[] = [];
+  for (let i = 0; i < sides.length; i++) {
+    const start = sides[i]!;
+    const end = sides[i + 1 < sides.length ? i + 1 : 0]!;
+    const a = start.at;
+    const b = i + 1 < sides.length ? end.at : end.at + TAU;
+    if (!(b > a)) continue;
+    const middle = (a + b) / 2;
+    over.length = 0;
+    for (const w of seen) {
+      const at = wrap(middle - w.mid);
+      if (at > w.lo && at < w.hi) over.push(w);
+    }
+    if (over.length === 0) {
+      close();
+      lay(a, b, whole);
+      continue;
+    }
+    const n = Math.ceil((b - a) / step);
+    const bend = cos((b - a) / n);
+    for (let k = 0; k <= n; k++) {
+      const at = k < n ? a + ((b - a) * k) / n : b;
+      let nearest = whole;
+      let behind = whole;
+      for (let j = 0; j < over.length; j++) {
+        const w = over[j]!;
+        // The way of a wall's own side grazes it: the body has no depth there, both faces at the tangent's length.
+        const grazed = (k === 0 && start.wall === w && start.first) || (k === n && end.wall === w && !end.first);
+        const d = grazed ? (k === 0 ? w.farLo : w.farHi) : metAt(w.solid, cx, cy, at, whole);
+        const f = grazed ? d : leftAt(w.solid, cx, cy, at, whole);
+        if (k > 0) {
+          const farther = d > before[j]! ? d : before[j]!;
+          if (farther < nearest) {
+            nearest = farther;
+            // A far face at the paint's reach or past it at both sides stays there: no shadow falls in the slice.
+            const nearer = f < beforeFar[j]! ? f : beforeFar[j]!;
+            behind = nearer < whole ? nearer * bend : whole;
+          }
+        }
+        before[j] = d;
+        beforeFar[j] = f;
+      }
+      if (k > 0) slice(a + ((b - a) * (k - 1)) / n, at, nearest, behind);
+    }
+  }
+  close();
+  return round;
 }
 
 /**
