@@ -106,8 +106,20 @@ is `ff2b34e5b1be60b2380acbaae2258fb1ccad1196`; this commit adds the report alone
   empty); THE PROBE (never committed) 7 errors, 0 in src/sim/boss less lords/; `node tools/picks.mjs` 2,032
   picks in 422 files, none new of mine (work/PICKS.md put back).
 - Free disk after the whole run: 8.3 G of 25 G (`df -h`, 3:38 AM).
-- NOT RUN: the gate; any ride in a browser. No stored ride was made again by me; the whole run's own replays
-  are green as part of the count above.
+- THE RIDES, after the whole run and alone: `npm run replay` (tools/replay.mjs --twice --all-rates) on
+  ff2b34e5's tree, 3:38:57 to 4:10:05 AM MT, EXIT 0: PASS 9 of 9 (replays/ three, judged/ six), each equal at
+  every checkpoint and at the end, played twice, and at 30, 60 and 120 pictures a second. Beside it: reads of
+  files and of its log, one `git fetch` of the mapper's branch, two mails; no test, no build, no edit of src.
+- A YES OF MINE, a PICK on the lead's word of 10:32 PM ("where a wrong pick costs little you build on your pick
+  and say so"), 4:01 AM MT to the weapons' builder: it may move ONE expect of tests/sim/boss/warlord-la1.test.ts
+  (l.183, `isBig` of the standard, to false) and the words of l.165 to l.168 and the title, in ITS rev, with the
+  lead's ruling of 3:53 AM MT on O1229 as the weapons' builder STATED it ("a part that is a THING is NOT big").
+  No other line of mine; I leave l.158 to l.196 alone until its sha is on main. MEASURED by rg on ff2b34e5:
+  nothing of src/sim/boss less lords/ calls `isBig`; the one hit is the comment at role.ts l.1443, which goes
+  stale with that mend and is mine to mend after it lands. To undo: say no, and I move the expect over its sha.
+- NOT RUN: the gate; any ride in a browser. No stored ride was made again by me. Every stored and judged ride is
+  of LA1.1 (MEASURED by the files' names: replays/ three, judged/ six), where the Keep's cart spills as before
+  and no cart of lands 2 to 8 is met.
 
 ### NOT DONE
 
