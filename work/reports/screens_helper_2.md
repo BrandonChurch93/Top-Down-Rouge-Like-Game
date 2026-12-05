@@ -6,6 +6,122 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### O1280: the sheet of the turned pieces of the carried layouts (Dec 5, 2026, 4:19 AM MT)
+
+ASKED by the lead's mail of 3:53 AM MT, point (2), on Decision 270 (a): find every turned piece of the carried
+layouts on trial/t46, draw each as it stands today in the four windows at 100 percent through the game's own
+page (`window.game.draw({ alpha: 1 })`), beside the plan's or the approved picture's piece, with my list of
+faults and my pick of a cure for each. NO CODE AND NO LAYOUT IS TOUCHED: this rev of the branch adds this section
+alone; the handed sha of T46 (78eb8aaf) is not moved by a line under `src/` or `tests/`.
+
+MADE ON the joined head of trial/t46 `7e959ab6802eceb2bc1645ef1c90c078322a1de7` (the lead's mail of 4:14 AM MT;
+it holds main 739c642a: MEASURED by `git merge-base --is-ancestor`). A first set made on the cut 7df387d3 was
+thrown away. `npm run build` on 7e959ab6: exit 0 (MEASURED, niced, alone). The tree was a detached checkout for
+drawing only; nothing was built on the trial's branch and nothing of it is pushed. `src/ui/layouts` on the trial
+is the same as on my head (MEASURED by name on 7df387d3; 7e959ab6 moves no file under `src/` over it).
+
+HOW A STILL IS MADE (scratch scripts, not committed): the built site served by `tools/browser.mjs`, the page at
+`?mode=capture&window=<wide|ipad|phoneUpright|phoneSideways>&scene=game`, `openScreen(id, moment)`,
+`await draw({ alpha: 1 })`, the canvas as PNG. 81 stills of 20 moments (`resume_panel/tile_name` has a file for
+the sideways phone alone) and the World map. For the land rules' notice over a live ride: `core.rideAt(level,
+true)`, stepped until the notice stands (as `tests/app/page-check.mjs` does), drawn two ticks after the
+meeting: 16 stills (LA4.1, LA5.1, LA7.1, LA8.1 in the four windows). The plan's pictures are the composing's own
+draws of the same layout files (`research/round7/compose/gallery/<screen>/<moment>_<shape>.webp`, read by
+`git show origin/main:`), of the same pixel size as the window, so each cut is the same box of both, 1 px a px
+(a row that is shown larger says so). The approved pictures (`references/approved`: UI13-4, UI14-1_m1/m3/m4,
+UI14-2_m1/m3/m4, UI12-1) stand whole under their sheets, scaled, and say so.
+
+THE TEN SHEETS (mailed to the lead; none committed; each a jpg under 3 MB, the largest 2,982,361 bytes). Each is
+named "Dusk Knight - turned pieces of the carried layouts, <piece>, the game beside the plan's picture, four
+windows at 100 percent, trial t46 7e959ab6 on main 739c642a.jpg", <piece> being: the chest's five cards; the
+evolution's two parts; the evolution's new card; the fusion's two parts; the fusion's new card; the tooltips'
+pointers, the FALLEN ring's points and the boss marker's arrow; the land view's dashed ways; the land rules'
+ground marks, no ride under them; the land rules' ground marks over a live ride; the World map's road.
+
+THE INVENTORY. Every figure here is of MY PROBE over `src/ui/layouts` (a script; STATED until a test holds it).
+3,539 elements carry `rotate`; none stands inside another turned element; no control stands in a turned piece;
+180 elements of words and 22 of role `read` stand inside one (the chest's, the evolution's and the fusion's).
+
+| kind | where | elements | turn, degrees | the game today |
+|---|---|---|---|---|
+| a part with children | chest/chest_peak_five, the five cards (`card.frame.dark`); the computer's and the sideways phone's files (6 with the text sizes); the iPad's and the upright phone's carry no tilt | 24 | -4.5, -1.75, 1.75, 4.5 (computer); -5.5, -2.5, 2.5, 5.5 (sideways phone); less at 125 and 150 | upright: FAULT 1 |
+| a group (no part of its own) | evolution and fusion, m1 and m2 "part 1", "part 2"; m3 "new card with its seal"; all four windows | 110 | -8, 8; 5 | upright: FAULT 2 |
+| a part alone | main_menu, `tooltip.pointer` of the six tooltip moments, the computer's and the iPad's files; resume_panel/tile_name, the sideways phone (the binder `resume_panel.ts` l.344 sets it) | 39 | 180 | unturned: FAULT 3 |
+| a plain fill | revive_prompt, the FALLEN ring's four points | 48 | 45 | unturned: FAULT 4 |
+| a part alone | land_view (level_open, level_cleared, level_locked), `path.dash`, "way N to M" | 678 | about 76 angles | unturned: FAULT 5 |
+| a plain fill | land_rules la4 (ridge footprint), la5 (three shard lines), la7 (cut-in lane), la8 (Cantor bolt line) | 72 | -22; -47, -12, 23; -14; 180 | unturned: FAULT 6 (la8's 180 shows no change) |
+| an icon alone | boss_warning, teach_captions: `icon.guide_arrow` | 48 | 90 | TURNED (R118; `compose.ts` l.1020 to l.1026): no fault |
+| a picture | the field's stand-in tiles (`art/field_*.jpg`), 22 screens | 2,520 | 180 | no fault to see: a picture is a plain plate, half a turn fills the same box, and a ride leaves the group out |
+
+NOT `rotate`, THE SAME FAMILY, FOUND ON THE WAY: 7,692 elements are a line by its points (`shape: line`,
+`points`): the borders, brackets and circles of the land rules' ground marks (1,140, land_rules la2, la4, la5,
+la7, la8) and the World map's road ("road piece N (STAND-IN by code)", 6,552 in 78 files). `flip` (11,405) is
+handled (O539) and was not looked at again.
+
+THE FAULTS, each with my pick of a cure. What a sheet shows is MEASURED by the still; the why is STATED from the
+code I read (`src/ui/compose.ts`, `src/ui/paint.ts`), which I did not change or run a test on.
+
+1. THE CHEST'S FIVE CARDS STAND SQUARE (computer, sideways phone). The fan of UI13-4 is lost. CURE K1.
+2. THE EVOLUTION'S AND THE FUSION'S TWO PARTS AND THE NEW CARD STAND SQUARE (four windows). The parts do not
+   lean into the vortex; the new card does not tilt. CURE K1.
+3. A TOOLTIP THAT HANGS UNDER ITS ROW POINTS INTO ITSELF (Main's locked rows, computer and iPad; the Resume
+   panel's tile name, sideways phone): the pointer is drawn unturned, point down, at the tooltip's top. CURE K2.
+4. THE FALLEN RING'S FOUR POINTS ARE SQUARES, not diamonds. Seen only where the page shows the prompt with no
+   ride under it: they lie in the field's stand-in group, which a ride leaves out. CURE K2 (or none: my pick is
+   K2, it costs nothing more).
+5. EVERY DASH OF THE LAND VIEW'S WAYS LIES FLAT: a way that climbs is a ladder of flat dashes, a slanted way a
+   stair. A player sees it on every land (the first minutes). CURE K2.
+6. THE LAND RULES' GROUND MARKS' FILLS ARE UNTURNED. CURE: none of their own; see 8 (over a ride they should
+   not be drawn at all), K2 turns them on the page with no ride.
+7. A LINE BY ITS POINTS IS NOT DRAWN AT ALL: the game reads no `points` (no line of `src/ui` or `src/app`
+   reads the field but the icons' strokes). The World map shows no road between its lands; the land rules' marks
+   have no border. CURE K3.
+8. THE LAND RULES' NOTICE PAINTS ITS FILE'S STAND-IN FIELD OVER THE LIVE FIELD (a player meets it on the first
+   ride of lands 4, 5, 7, 8, and, by the files, the shadows on lands 2, 3 and 6 too, which I did not draw; LA8.1 two ticks after its meeting, the
+   others about a minute in). While the notice stands, at fixed spots of the window: the unturned pink fills,
+   about a hundred ground shadows with no body, the rider's shadow, and a mount health bar whose fill is the
+   file's own (MY PROBE of the LA8 wide still: red from x 919 to 984 and dark from 985 to 1001 of 84 px, while
+   the HUD reads 100 / 100). MY PROBE of the wide stills: at 98 of 104 (LA4), 91 of 101 (LA5), 99 of 105 (LA7),
+   103 of 105 (LA8) of the file's crowd shadows the pixel is 0.55 to 0.70 of its neighbour (the file's
+   rgba(0,0,0,.38) gives 0.62). WHY (STATED): over a ride the composer leaves out a top-level `bleed` piece only
+   when it has children or a picture (`compose.ts` l.859); the land rules' files lay these pieces loose at the
+   top, where the HUD's files hold theirs in the field's group. CURE K4.
+
+THE CURES, my picks (PICK on `research/round7/compose/SCHEMA.md` l.54, "`rotate`: degrees clockwise about the
+box's centre", given to any element, and `compose.py` l.1287, a CSS turn of the element with its children):
+
+- K2, a piece alone: the composer tells the turn on the item of ANY element that carries `rotate`, not on the
+  lone icon alone (today's PICK at `compose.ts` l.1020 to l.1026); the painter already turns an item that is
+  not words about its box's middle (`paint.ts` l.1088, `turned()` l.1627). One clause, three kinds
+  (`path.dash`, `tooltip.pointer`, a plain fill), a test each, red first.
+- K1, a piece with children: every item laid inside a turned element carries that element's turn and the middle
+  of THAT element's box; the painter turns about the given middle and turns words too (today words stay
+  upright). The boxes the checks read stay the upright ones (SCHEMA.md l.606). No control and no second turn
+  stands inside one today (my probe), so no press box moves.
+- K3, a line by its points: the composer reads `shape: line` with `points`, `stroke`, `stroke_w`, `cap` and
+  gives a line item; the painter strokes it. The road is the file's own stand-in by code: drawn until the
+  painted road lands.
+- K4, the stand-in field under the land rules' notice: in the binder (`src/ui/binders/land_rules.ts`), with a
+  ride on, every top-level piece of the file that is `bleed`, has no `pin` and is no dim is hidden. PICK over
+  the two other ways (the files regrouped as the HUD's are: a layouts rev; or the composer's rule widened: it
+  would take the boss warning's edge and ring with it).
+- THE ORDER I pick: K4 (a player meets it), K2, K1, K3.
+
+NOT DONE, NOT LOOKED AT: the text sizes 125 and 150 (the same pieces; the chest's tilt is smaller there);
+land_view/level_locked; the four tooltip moments named "not_approved" (cannot_save_tooltip*, other_tab_tooltip*)
+warning_giant and teach_first_boss_alt; fusion_m2 and
+evolution_m2 beyond the wide window. No test was written or run for this: every count above is a probe's.
+A thing seen and not followed: the plan's picture of Main's tooltip shows a focus ring on the row above, the
+game's still none (the state of the capture, not a turn).
+
+WHOSE THE BUILD IS: asked of the third screens' helper by mail; the answer goes to the lead in one line.
+
+OWNED UP: my mail to the mapper of this morning was stamped "3:57 AM" by hand; the clock read 3:53 to 3:54 AM
+then. Every stamp since is read from the clock.
+
+Free disk after the work, my branch checked out whole again: 2.9 GB (the trial's `dist/` and the first set of
+stills removed).
+
 ### T46: the seal's star (d) and Settings' Sound (g), with KIT 30 (Dec 5, 2026, 2:32 AM MT)
 
 THE FIRST LINES. Holds main `739c642a341e7e1b8c9d7a00e1d868af4a47ebbf` (the landing of T45) and the kit builder's
