@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST_SCREEN, FOLDER, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenOfRule, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FIRST_SCREEN, FOLDER, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS } from '../../tools/lib/judged-find.mjs';
 import { FINAL_STAGE, SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
@@ -578,5 +578,62 @@ describe('the way-out reading of a ride', () => {
     expect(rides.find((r) => r.name === notRead.name)!.wayOut).toBeNull();
     expect(rides.find((r) => r.name === before.name)!.wayOut).toBeUndefined();
     expect(rideReadings('# nothing')).toEqual([]);
+  });
+});
+
+// The lead's rule of Dec 4, 2026, 3:27 PM MT, (c): "a view of a screen with no ride (window, screen, moment) is
+// set by those three, and its proof is that the view tool draws it on the built page"; his word of 3:33 PM MT:
+// "judged.mjs --check opens the six too, one command for all 28 set views". What the check opens is read here
+// with no browser: the page's answer is a made-up one.
+describe('the views of a screen that the check opens on the built page', () => {
+  const io = { read: (file: string) => readFileSync(join(ROOT, file), 'utf8') };
+  type ScreenView = { unit: string; view: string; rule: string; window: string | null; screen: string | null; moment: string | null; open: { id: string; moment: string } | null; fault: string | null };
+  const cfg = real();
+  const list = screenViews(cfg, io) as ScreenView[];
+
+  it('are every planned view of a screen, in the plan\'s order, each with the window, the screen and the moment the config holds', () => {
+    const planned = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => isScreenRule(rule)).map(([view, rule]) => ({ unit, view, rule })));
+    expect(planned.length).toBeGreaterThan(0);
+    expect(list.map((v) => ({ unit: v.unit, view: v.view, rule: v.rule }))).toEqual(planned);
+    for (const v of list) {
+      const held = cfg.units[v.unit]!.views[v.view] as { window?: unknown; screen?: unknown; moment?: unknown };
+      expect(v.fault, `${v.unit}.${v.view}`).toBeNull();
+      expect({ window: v.window, screen: v.screen, moment: v.moment }).toEqual({ window: held.window, screen: held.screen, moment: held.moment });
+      expect(windowNames).toContain(v.window);
+    }
+  });
+
+  it('are opened by the screen\'s id at the first moment the plan\'s lists give it, and the first screen as the page opens with nothing asked', () => {
+    for (const v of list) {
+      const id = screenOfRule(v.rule) as string | null;
+      if (id === null) expect(v.open, `${v.unit}.${v.view}`).toBeNull();
+      else expect(v.open).toEqual({ id, moment: firstMomentOf(io, id) });
+    }
+    expect(list.some((v) => v.open === null)).toBe(true);
+    expect(list.some((v) => v.open !== null)).toBe(true);
+  });
+
+  it('say so of a planned view the config holds no screen, no moment or no window of the config for, and of a moment that is not the list\'s first', () => {
+    const [named] = list.filter((v) => v.open !== null) as [ScreenView];
+    const without = (field: string, value?: unknown): ScreenView => {
+      const changed = structuredClone(cfg);
+      const view = changed.units[named.unit]!.views[named.view] as Record<string, unknown>;
+      if (value === undefined) delete view[field];
+      else view[field] = value;
+      return (screenViews(changed, io) as ScreenView[]).find((v) => v.unit === named.unit && v.view === named.view)!;
+    };
+    expect(without('screen').fault).toMatch(/holds no screen/);
+    expect(without('moment').fault).toMatch(/holds no moment/);
+    expect(without('window', 'no-such-window').fault).toMatch(/no window of the config/);
+    expect(without('screen', 'another_screen').fault).toContain(`the plan asks for the screen ${named.open!.id}`);
+    expect(without('moment', 'a_later_moment').fault).toContain(`the first moment of ${named.open!.id} in the plan's lists is ${named.open!.moment}`);
+  });
+
+  it('hold the page\'s answer against the config: the same screen and moment is no fault, another of either is named with both', () => {
+    const [v] = list as [ScreenView];
+    expect(screenFault(v, { screen: v.screen, moment: v.moment })).toBeNull();
+    expect(screenFault(v, { screen: 'another_screen', moment: v.moment })).toBe(`the config holds the screen ${v.screen}/${v.moment} in ${v.window}, and the built page stands on another_screen/${v.moment}`);
+    expect(screenFault(v, { screen: v.screen, moment: 'a_later_moment' })).toBe(`the config holds the screen ${v.screen}/${v.moment} in ${v.window}, and the built page stands on ${v.screen}/a_later_moment`);
+    expect(screenFault(v, { screen: v.screen, moment: null })).toContain('none');
   });
 });

@@ -100,6 +100,22 @@ test('lawful: every setting the plan\'s class table names for a body\'s health r
   for (const n of new Set(factors)) assert.ok(lineOf(n).length > 0, `${n} (${file}, the three factors): ${tableName} holds no line for it`);
 });
 
+// The lead's ruling of Dec 4, 2026, 2:02 PM MT: a share of a body's health that is no body's health is held too
+// (a standard's bar, a blast of its own, a spill at every part lost). The names are the plan's own: the
+// settings named a share whose own line of the plan says of whose health it is a share.
+test('lawful: every setting named a share that the plan\'s own line gives as a share of a body\'s health has a line', () => {
+  const OF_A_BODYS_HEALTH = /\bof (?:its|the [^|.;]*?'s) health\b/i;
+  const found = [];
+  for (const [n, s] of Object.entries(settings)) {
+    const p = prov[n];
+    if (!/share/.test(n) || !p?.file || !(s.kind === 'number' || (s.kind === 'list' && s.of === 'number'))) continue;
+    const text = recordText(p.file).split('\n')[p.line - 1] ?? '';
+    if (OF_A_BODYS_HEALTH.test(text)) found.push([n, p]);
+  }
+  assert.ok(found.length > 0, 'no line of the plan gives a share of a body\'s health');
+  for (const [n, p] of found) assert.ok(rows.some((r) => r.setting === n), `${n} (${p.file}:${p.line}, a share of a body's health): ${tableName} holds no line for it`);
+});
+
 test('lawful: a value is held or refused by each word of a rule; a list is held number by number; the faults of a line are named', () => {
   const head = LAWFUL_HEADER.join('\t') + '\n';
   const line = (o = {}) => [o.setting ?? 'a_setting', o.rule ?? 'above 0', o.why ?? 'why', o.by ?? 'who', o.date ?? 'a date'].join('\t') + '\n';

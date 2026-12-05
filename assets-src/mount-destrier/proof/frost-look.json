@@ -1,0 +1,569 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/frost-look.py. A LOOK: nothing of it is cut into the keys, part.json, the rig or the game.",
+ "takes": {
+  "take 1": {
+   "file": "original/t1_frost.png",
+   "model": "gpt_image_2_6_flare",
+   "pieceBox": [
+    1279,
+    388,
+    1547,
+    816
+   ],
+   "pieceHole": [
+    137.6,
+    245.5
+   ],
+   "hole": "painted dark",
+   "chinMask": null,
+   "headHole": [
+    836.7,
+    633.7
+   ],
+   "eyeToHolePx": 322.7
+  },
+  "take 2": {
+   "file": "original/t2_frost.png",
+   "model": "gpt_image_2_6_flare",
+   "pieceBox": [
+    1335,
+    398,
+    1615,
+    827
+   ],
+   "pieceHole": [
+    168.2,
+    224.6
+   ],
+   "hole": "open",
+   "chinMask": {
+    "pixelsTakenOff": 4129,
+    "parts": 1,
+    "lowestPaintBefore": 428,
+    "lowestPaintAfter": 366,
+    "rimRgb": [
+     22,
+     63,
+     83
+    ],
+    "rimPixelsPainted": 738
+   },
+   "headHole": [
+    874.8,
+    621.6
+   ],
+   "eyeToHolePx": 310.6
+  }
+ },
+ "offer": "take 2",
+ "keys": {
+  "gallop-1": {
+   "take 2": {
+    "nostrilFromAnchorL": [
+     0.4696,
+     -0.5047
+    ],
+    "turnDeg": 2.73,
+    "takePxAKeyPx": 6.828
+   },
+   "take 1": {
+    "nostrilFromAnchorL": [
+     0.4696,
+     -0.5047
+    ],
+    "turnDeg": -0.17,
+    "takePxAKeyPx": 7.095
+   }
+  },
+  "halt-1": {
+   "take 2": {
+    "nostrilFromAnchorL": [
+     0.4243,
+     -0.6593
+    ],
+    "turnDeg": -0.34,
+    "takePxAKeyPx": 6.403
+   },
+   "take 1": {
+    "nostrilFromAnchorL": [
+     0.4243,
+     -0.6593
+    ],
+    "turnDeg": -3.25,
+    "takePxAKeyPx": 6.654
+   }
+  }
+ },
+ "stills": [
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "paving a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "take": "take 2",
+   "wholeRigOnThePatch": true,
+   "differs": 427,
+   "frostPixels": 89,
+   "lighterPixels": 65,
+   "boxPx": [
+    10,
+    13
+   ],
+   "boxL": [
+    0.125,
+    0.163
+   ],
+   "middleFromNostrilPx": 1.8,
+   "frostRgb": [
+    156,
+    181,
+    191
+   ],
+   "lighterHalfRgb": [
+    178,
+    195,
+    203
+   ],
+   "floorRgb": [
+    178,
+    143,
+    95
+   ],
+   "frostOverFloorLuminance": 1.46
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "grass 2",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "take": "take 2",
+   "wholeRigOnThePatch": true,
+   "differs": 423,
+   "frostPixels": 89,
+   "lighterPixels": 66,
+   "boxPx": [
+    10,
+    13
+   ],
+   "boxL": [
+    0.125,
+    0.163
+   ],
+   "middleFromNostrilPx": 1.8,
+   "frostRgb": [
+    151,
+    178,
+    189
+   ],
+   "lighterHalfRgb": [
+    170,
+    195,
+    203
+   ],
+   "floorRgb": [
+    120,
+    117,
+    38
+   ],
+   "frostOverFloorLuminance": 2.5
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "paving a",
+   "which": "the palest",
+   "key": "halt-1",
+   "take": "take 2",
+   "wholeRigOnThePatch": true,
+   "differs": 430,
+   "frostPixels": 98,
+   "lighterPixels": 74,
+   "boxPx": [
+    10,
+    14
+   ],
+   "boxL": [
+    0.125,
+    0.175
+   ],
+   "middleFromNostrilPx": 1.41,
+   "frostRgb": [
+    139,
+    161,
+    169
+   ],
+   "lighterHalfRgb": [
+    179,
+    194,
+    202
+   ],
+   "floorRgb": [
+    183,
+    147,
+    102
+   ],
+   "frostOverFloorLuminance": 1.07
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 80,
+   "floor": "grass 2",
+   "which": "the darkest",
+   "key": "halt-1",
+   "take": "take 2",
+   "wholeRigOnThePatch": true,
+   "differs": 429,
+   "frostPixels": 97,
+   "lighterPixels": 74,
+   "boxPx": [
+    10,
+    14
+   ],
+   "boxL": [
+    0.125,
+    0.175
+   ],
+   "middleFromNostrilPx": 1.41,
+   "frostRgb": [
+    138,
+    158,
+    168
+   ],
+   "lighterHalfRgb": [
+    170,
+    193,
+    201
+   ],
+   "floorRgb": [
+    122,
+    119,
+    39
+   ],
+   "frostOverFloorLuminance": 1.91
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "paving a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "take": "take 2",
+   "wholeRigOnThePatch": true,
+   "differs": 546,
+   "frostPixels": 123,
+   "lighterPixels": 89,
+   "boxPx": [
+    12,
+    16
+   ],
+   "boxL": [
+    0.124,
+    0.166
+   ],
+   "middleFromNostrilPx": 1.41,
+   "frostRgb": [
+    149,
+    167,
+    176
+   ],
+   "lighterHalfRgb": [
+    185,
+    190,
+    197
+   ],
+   "floorRgb": [
+    177,
+    142,
+    97
+   ],
+   "frostOverFloorLuminance": 1.22
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "paving a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "take": "take 1",
+   "wholeRigOnThePatch": true,
+   "differs": 559,
+   "frostPixels": 134,
+   "lighterPixels": 72,
+   "boxPx": [
+    10,
+    18
+   ],
+   "boxL": [
+    0.104,
+    0.187
+   ],
+   "middleFromNostrilPx": 1.0,
+   "frostRgb": [
+    125,
+    137,
+    145
+   ],
+   "lighterHalfRgb": [
+    159,
+    157,
+    149
+   ],
+   "floorRgb": [
+    176,
+    141,
+    92
+   ],
+   "frostOverFloorLuminance": 0.84
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "grass 2",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "take": "take 2",
+   "wholeRigOnThePatch": true,
+   "differs": 548,
+   "frostPixels": 123,
+   "lighterPixels": 90,
+   "boxPx": [
+    12,
+    16
+   ],
+   "boxL": [
+    0.124,
+    0.166
+   ],
+   "middleFromNostrilPx": 1.41,
+   "frostRgb": [
+    148,
+    165,
+    174
+   ],
+   "lighterHalfRgb": [
+    166,
+    190,
+    197
+   ],
+   "floorRgb": [
+    119,
+    116,
+    38
+   ],
+   "frostOverFloorLuminance": 2.15
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "grass 2",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "take": "take 1",
+   "wholeRigOnThePatch": true,
+   "differs": 561,
+   "frostPixels": 135,
+   "lighterPixels": 77,
+   "boxPx": [
+    10,
+    18
+   ],
+   "boxL": [
+    0.104,
+    0.187
+   ],
+   "middleFromNostrilPx": 1.0,
+   "frostRgb": [
+    119,
+    133,
+    142
+   ],
+   "lighterHalfRgb": [
+    134,
+    142,
+    149
+   ],
+   "floorRgb": [
+    120,
+    117,
+    38
+   ],
+   "frostOverFloorLuminance": 1.33
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "paving a",
+   "which": "the palest",
+   "key": "halt-1",
+   "take": "take 2",
+   "wholeRigOnThePatch": true,
+   "differs": 511,
+   "frostPixels": 136,
+   "lighterPixels": 97,
+   "boxPx": [
+    12,
+    17
+   ],
+   "boxL": [
+    0.124,
+    0.176
+   ],
+   "middleFromNostrilPx": 1.8,
+   "frostRgb": [
+    135,
+    157,
+    168
+   ],
+   "lighterHalfRgb": [
+    180,
+    191,
+    198
+   ],
+   "floorRgb": [
+    184,
+    147,
+    103
+   ],
+   "frostOverFloorLuminance": 1.03
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "paving a",
+   "which": "the palest",
+   "key": "halt-1",
+   "take": "take 1",
+   "wholeRigOnThePatch": true,
+   "differs": 531,
+   "frostPixels": 151,
+   "lighterPixels": 86,
+   "boxPx": [
+    11,
+    18
+   ],
+   "boxL": [
+    0.114,
+    0.187
+   ],
+   "middleFromNostrilPx": 1.12,
+   "frostRgb": [
+    116,
+    129,
+    134
+   ],
+   "lighterHalfRgb": [
+    157,
+    163,
+    158
+   ],
+   "floorRgb": [
+    184,
+    147,
+    103
+   ],
+   "frostOverFloorLuminance": 0.67
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "grass 2",
+   "which": "the darkest",
+   "key": "halt-1",
+   "take": "take 2",
+   "wholeRigOnThePatch": true,
+   "differs": 512,
+   "frostPixels": 136,
+   "lighterPixels": 97,
+   "boxPx": [
+    12,
+    17
+   ],
+   "boxL": [
+    0.124,
+    0.176
+   ],
+   "middleFromNostrilPx": 1.8,
+   "frostRgb": [
+    135,
+    157,
+    168
+   ],
+   "lighterHalfRgb": [
+    164,
+    191,
+    198
+   ],
+   "floorRgb": [
+    121,
+    118,
+    38
+   ],
+   "frostOverFloorLuminance": 1.92
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 96.44,
+   "floor": "grass 2",
+   "which": "the darkest",
+   "key": "halt-1",
+   "take": "take 1",
+   "wholeRigOnThePatch": true,
+   "differs": 533,
+   "frostPixels": 150,
+   "lighterPixels": 86,
+   "boxPx": [
+    11,
+    18
+   ],
+   "boxL": [
+    0.114,
+    0.187
+   ],
+   "middleFromNostrilPx": 1.12,
+   "frostRgb": [
+    116,
+    129,
+    134
+   ],
+   "lighterHalfRgb": [
+    136,
+    149,
+    158
+   ],
+   "floorRgb": [
+    122,
+    119,
+    39
+   ],
+   "frostOverFloorLuminance": 1.23
+  }
+ ],
+ "mu6": {
+  "file": "references/approved/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png",
+  "frostBoxL": [
+   0.118,
+   0.192
+  ],
+  "stated": "marks by eye",
+  "atThePhonesSize": {
+   "boxPx": [
+    11,
+    18
+   ],
+   "lighterHalfRgb": [
+    151,
+    162,
+    166
+   ],
+   "floor": "grass 2"
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Destrier, frost rank 1 LOOK on the gallop and the halt beside the approved MU6-1 - 4730x4355.jpg",
+  "bytes": 2948258,
+  "quality": 84
+ },
+ "proved": "each of the 12 stills with the frost is not equal pixel for pixel to its still without; the frost's box and its middle are measured on the stills"
+}

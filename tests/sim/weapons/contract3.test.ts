@@ -330,7 +330,16 @@ describe('contract 3: the things on the field', () => {
     }
   });
 
-  it('a giant, a boss and a part take a hard body\'s slow for a root: `slow` is shown, `root` is neither told nor shown', () => {
+  /** A fight under way whose one bar the bodies named share (the contract's B10, BossFight.enemyIds). */
+  const oneBar = (fx: WeaponFixture, bodies: Enemy[]) => {
+    const now = fx.state.clock.tick;
+    fx.state.boss = {
+      fight: fx.state.fightsDone.length, last: false, card: 'test-card', enemyId: bodies[0]!.id, stage: 'fight', warningUntil: now, ring: null,
+      open: false, openUntil: now, own: {}, enemyIds: bodies.map((e) => e.id),
+    };
+  };
+
+  it('a giant, a boss and a part that is a body of the boss\'s bar take a hard body\'s slow for a root: `slow` is shown, `root` is neither told nor shown', () => {
     const r = checkRows('iron_snares')[0]!;
     for (const form of ['giant', 'boss', 'part'] as const) {
       const fx = weaponFixture('iron_snares', r.rank, r.form);
@@ -338,6 +347,9 @@ describe('contract 3: the things on the field', () => {
       // A boss's part (B15): the fixture's stub gives a giant and a boss to the boss module and leaves a
       // part the enemies'; contract 3A3 made an enemies' part a body of its own kind (the test below).
       for (const e of hard) e.owner = 'boss';
+      // The lead's order of Dec 4, 2026, 12:57 PM MT: a part that is a body takes what its owner's class
+      // takes; it says it is a body by the fight's one bar (B10). A part that is a thing: the test below.
+      if (form === 'part') oneBar(fx, hard);
       const seen = watch(fx, span(fx));
       expect(seen.fired.some((b) => b.beat === 'snap')).toBe(true);
       expect(seen.laid.filter((l) => l.status === 'root')).toEqual([]);
@@ -352,13 +364,20 @@ describe('contract 3: the things on the field', () => {
     expect(seen.shown.some((s) => [...s.values()].some((list) => list.includes('root')))).toBe(true);
   });
 
-  it('contract 3A3: a part of the enemies is hit like the elite that holds it: the same hits, statuses and pushes as on an elite, a root where a boss\'s part takes the slow', () => {
+  // Contract 3A3's pick ("an enemies' part is aimed at and hit like the elite that holds it") under the lead's
+  // order of Dec 4, 2026, 12:57 PM MT, which stands over it for a hold: on a part that is a thing NO push, NO
+  // root and NO Freeze is laid, nor a slow that stands in for one (nor a Chill: the weapons' pick, frame.ts,
+  // addChill). The hits, and every status that is no hold, are the elite's still.
+  it('contract 3A3 under the order of the holds: a part that is a thing is hit like the elite that holds it, the same hits and the same statuses but for the holds: no root, Freeze, Chill, slow or push on it, the enemies\' part and the boss\'s alike', () => {
+    const LAID_HOLDS: readonly LaidStatus[] = ['root', 'freeze', 'chill'];
+    const SHOWN_HOLDS: readonly ShownStatus[] = ['root', 'frozen', 'slow', 'chill'];
     for (const id of ['iron_snares', 'frost_horn', 'thunder_bell'] as const) {
       const r = checkRows(id)[0]!;
       const ride = (form: 'elite' | 'part', owner: Enemy['owner']) => {
         const fx = weaponFixture(id, r.rank, r.form);
         const bodies = field(fx, form);
         for (const e of bodies) e.owner = owner;
+        const fresh = bodies.map((e) => e.slowMult);
         const pushes: unknown[] = [];
         const seen = watch(fx, span(fx), () => {
           // The body's owner applies a push and clears it; here it is read and cleared before each tick.
@@ -367,9 +386,10 @@ describe('contract 3: the things on the field', () => {
         });
         return {
           hits: fx.hits.map((h) => [h.tick, h.enemyId, h.amount, h.kind, h.smite]),
-          laid: seen.laid.map((l) => [l.tick, l.id, l.status]),
+          laid: seen.laid.map((l) => [l.tick, l.id, l.status] as const),
           shown: seen.shown.map((m) => [...m.entries()]),
           slow: bodies.map((e) => e.slowMult),
+          fresh,
           pushes,
         };
       };
@@ -377,11 +397,19 @@ describe('contract 3: the things on the field', () => {
       const staff = ride('part', 'enemies');
       const standard = ride('part', 'boss');
       expect(elite.hits.length).toBeGreaterThan(0);
-      expect(staff).toEqual(elite);
-      if (id === 'iron_snares') {
-        expect(staff.laid.some((l) => l[2] === 'root')).toBe(true);
-        expect(standard.laid.some((l) => l[2] === 'root')).toBe(false);
+      // The elite's ride with every hold taken out of what was told and shown.
+      const noHoldsLaid = elite.laid.filter((l) => !LAID_HOLDS.includes(l[2]));
+      const noHoldsShown = elite.shown.map((tick) => tick.map(([e, list]) => [e, list.filter((m) => !SHOWN_HOLDS.includes(m))] as const).filter(([, list]) => list.length > 0));
+      for (const thing of [staff, standard]) {
+        expect(thing.hits).toEqual(elite.hits);
+        expect(thing.laid).toEqual(noHoldsLaid);
+        expect(thing.shown).toEqual(noHoldsShown);
+        expect(thing.slow).toEqual(thing.fresh);
+        expect(thing.pushes).toEqual([]);
       }
+      // The test's own teeth: the elite took the holds of these weapons.
+      if (id === 'iron_snares') expect(elite.laid.some((l) => l[2] === 'root')).toBe(true);
+      if (id === 'frost_horn') expect(elite.laid.some((l) => LAID_HOLDS.includes(l[2]))).toBe(true);
     }
   });
 });

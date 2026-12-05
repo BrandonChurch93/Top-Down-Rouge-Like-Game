@@ -3,6 +3,103 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 33, THE UNION'S TESTS OF R110 AND R111 IN THE REAL LOOP, AND THE LORDS' PROOF OF STATE 9 (R117), branch agent/lords-union (this section is the commit above 6910ca1eb85c3168a3bed7bebea23e51ff10b87c), Dec 4, 2026, 3:55 PM MT
+
+THE ORDERS (the lead, 2:25 PM MT): "the union's test kept in the tree, both probes, for the round after this
+one's, on aff077ff or the head I name in the landing mail, one sha with its whole list; say in its report that
+'every gate takes the hold away' is kept by the fixture's test alone and why." (2:33 PM MT, R117 point (3)):
+"The lords' builder proves state 9 with the clause in (the entrance, a phase break, dying, a card's own
+shield): a tick pays nothing there; its gate of LORD 32 may already hold it, then the proof is the hand-in ...
+it may ride in the same sha as the union's test." (2:56 PM MT): "A hand-in for it is ONE sha that holds
+19c2c122 by a merge (so it holds main), with a whole run alone on that union and every red file named."
+
+WHAT THE SHA IS: trial/t41 aff077ff, then cfecce86 (the two union tests and their ride), then cc011ea1, the
+merge of trial/t41's cut head 19c2c122991fa47588853dd9fd7093ef282a8f51 (it holds main a5415529), then
+6910ca1e (the proof of state 9; the ride learns to stop in the entrance and to keep the loop's events).
+Against 19c2c122 it differs by four files of tests/sim/boss/lords/ and this report. NO FILE UNDER src/ MOVES.
+
+THE FOUR FILES:
+- union-ride.ts: a lord's fight in the real loop, `createSim` with `buildModules()`; the level's fights before
+  his told done, the wave's clock one tick before his; the knight's own weapons taken away at the lock so
+  that nothing but the test hits him; the knight set to a share of his health before every tick.
+- union-gate-dots.test.ts (32 tests, the lords of lands 1 to 8, four each), R111 with the weapons' half: a
+  Bleed at its most stacks and a Burn laid by the weapons' own addBleed and addBurn stand on him (the teeth);
+  a hit that reaches a gate ends them inside the hit, at each gate of his; laid in the break they lay nothing
+  and through the break and their whole time after it his health does not fall; a status's own tick that
+  reaches the gate ends them from inside the weapons' own loop, his health on the gate's, phase II begins.
+- union-regen-held.test.ts (7 tests, the lord whose Fight order names F3 an entry card: land 5, phase II),
+  R110 with the rider's read, one rank of the healing upgrade: both switches on; before F3 every tick mends
+  by one tick's share (the teeth); the wait begins after the strike with the key on the fight; in the wait
+  no tick mends and none hurts; a hit of his whole health in the wait is turned away and the hold stands;
+  ridden inside, the hold ends on the tick the recovery begins and his health mends again; a Rise again in
+  the wait takes it away by the call and his health mends with the knight still outside.
+- tick-state9.test.ts (34 tests: four for each lord of lands 1 to 8, two for F3's wait), R117's proof, by
+  both doors (enemies.damage with kind 'status', the door a tick takes; boss.damage, the lords' own answer),
+  a tick of his whole health: at his lock it lands and reaches the gate (the teeth); in the entrance, every
+  tick until the ring locks, dealt 0 and his health whole; in each phase break, every tick, dealt 0, his
+  health on the gate's, the next phase begins; dying, with a Bleed and a Burn standing on him at the killing
+  hit and a tick by both doors on every tick of the death: dealt 0, one lordKilled, one bossKillTicks; in
+  F3's wait a Bleed and a Burn laid in the strike pay nothing while it stands and run out unpaid, and both
+  doors deal 0 on every tick.
+
+"EVERY GATE TAKES THE HOLD AWAY" IS KEPT BY THE FIXTURE'S TEST ALONE, AND WHY (said in
+union-regen-held.test.ts's head too): in the real loop no gate can be reached while the wait stands. The wait
+keeps F3's own shield (sovereign.ts, F3_WAIT_SHIELDS, on), which turns every hit away, and a status's tick
+is lost under it (BUILD-57 3 (b), state 9; proved in tick-state9.test.ts), so his health cannot fall to a
+gate until the knight stands inside, and on that tick the hold is gone already. The frame's cancel() takes
+the key away at a gate and at the death all the same, a guard for the day a switch is turned off: that is
+kept by tests/sim/boss/lords/sovereign-cards.test.ts alone, in the fixture. The real loop keeps the reason:
+"a hit of his whole health in the wait is turned away and the hold stands".
+
+WHY NO CODE FOR R117: the frame's own damage (src/sim/boss/lords/frame.ts, damageLord) reads no targetable.
+Its first line turns away a hit on a body gone, with no health left, or with the fight's stage not 'fight'
+(the entrance, the death's end); its next turns away steps 'warning', 'break', 'dying' and a card's shield
+(`LordOwn.shielded`). So with the enemies' clause in (agent/enemies-tick 47554172: a status's tick on a
+boss's body that is not a part goes on to boss.damage whatever targetable says) the four states answer
+nothing, as before it. PICK: the sha does not hold the clause (the lead: "THE CLAUSE NEVER RIDES ALONE");
+the tests are green with it and without it, so the sha can be taken by itself, and the boss's builder's
+union takes it with the clause.
+
+MEASURED:
+- on 6910ca1e: tsc --noEmit exit 0; THE WHOLE `npm test`, niced, ALONE (I only waited on it; two mails came
+  in and I ran nothing for them), 3:19:03 to 3:54:21 PM MT: plan-values --check passed; tsc passed; vitest
+  1,050 files: 1,050 passed, 0 failed; 16,642 tests passed, 0 failed, 6 expected fail, 77 skipped, 15 todo;
+  2,111.25 s. `npm run build`, niced, alone: exit 0.
+- WITH THE CLAUSE IN (a throwaway local union of 6910ca1e and agent/enemies-tick 47554172, never pushed,
+  deleted): tsc 0; the three test files 73 passed, 0 failed. THE TEETH there, each edit local and restored:
+  damageLord's line of the steps and the shield out, 10 of 34 of tick-state9 failed (the 8 breaks, the 2 of
+  the shield); its first line out too, 26 of 34 failed (all but the 8 teeth).
+- ON THE BOSS'S BUILDER'S UNION as I could lay it (6910ca1e, 47554172 and agent/boss-39 at 3ac379a0, which
+  holds its guard 82600c95, boss-2 dd02a81e and weapons-unseen fce2562b; all merged clean; never pushed,
+  deleted): tsc 0; lords, enemies, contract, the weapons' gate_dots, engine-math, no-clock: 237 files, 4,503
+  passed, 0 failed, 1 skipped; 176.53 s.
+- THE TEETH of the two union tests (on cfecce86, each edit local and restored): the gate's line of frame.ts
+  out, 24 of 32 of union-gate-dots failed; the weapons' endDots emptied, 24 of 32 failed;
+  F3_WAIT_HOLDS_MEND off, 6 of 7 of union-regen-held failed; the rider's read in rider.regen out, 1 of 7.
+- AN EARLIER WHOLE RUN, THROWN AWAY FOR THE HAND-IN and named: on cfecce86 (over aff077ff, before the head was
+  cut), niced, 2:31:50 to 3:11:52 PM MT, beside one mail I wrote to the boss's builder (no command, no read):
+  1,049 files, 1,046 passed, 3 failed (tests/world/kit/ui_kit.test.ts, tests/world/sheets/held.test.ts,
+  tests/world/sheets/passed.test.ts, one test each: the packs the sheets' 7f227947 brought into the cut
+  head; none is red on 6910ca1e); 16,604 passed, 3 failed; 2,394.91 s.
+
+PICKS (4):
+- the sha holds no clause; the proof is green with and without it (above). tests/sim/boss/lords/tick-state9.test.ts.
+- the basis of the Bleed and the Burn the tests lay is the lord's whole health (so that one tick crosses a
+  gate, or would be seen), and in F3's strike a basis so small that the gate is far (what stands above the
+  gate over the ticks of their whole life and the most stacks). Test's own amounts.
+  tests/sim/boss/lords/union-gate-dots.test.ts, tick-state9.test.ts.
+- the knight of the R110 test is set to a half of his health before every tick and carries one rank of
+  `up_healing` (the first ride's knight has no health by time). tests/sim/boss/lords/union-regen-held.test.ts.
+- the ride's cap of 20,000 ticks to reach a thing, and its seed. tests/sim/boss/lords/union-ride.ts.
+
+NOT DONE:
+- a whole npm test of the union with the clause and the boss's guard: the boss's builder's, by the lead's
+  point (5); I ran the list named above on it and no more.
+- the tests import the weapons' addBleed, addBurn and the type Fire (src/sim/weapons/frame.ts), as the
+  weapons' own tests do; a change of that shape moves these files. Told to the weapons' builder.
+- stored rides: not played on this sha by me beyond what the whole run plays; no file under src/ moves.
+- O132, the frame's soft shove (the lead, 3:33 PM MT), for the round after the next: not begun.
+
 ## Rev 32, BUILD-57'S TWO ORDERS FOR THE LORDS: F3'S WAIT HOLDS THE KNIGHT'S MENDING BY TIME (R110) AND A LORD'S GATE ENDS THE BLEED AND THE BURN ON HIM (R111), branch agent/lords-wait (this section is the commit above dea458d37c36327eb2577d306282e5b0c125aa58), Dec 4, 2026, 1:35 PM MT
 
 THE ORDERS (the manager's BUILD-57, read whole on origin/main 204ce03a, points 2 (b) and 5; the lead's mail
