@@ -262,15 +262,18 @@ const blockDev = {
   /**
    * THE RING AS THE RULES HOLD IT, read only (the sheet of the ring's wall laid by the game): its place, whether
    * it is locked, the tick the warning ends (the scene's wall rises from it: src/scenes/level/model.ts), the ticks
-   * the plan's rise of the wall takes (game-plan/ENEMIES-bosses.md l.83, by the data's own number) and its gates.
+   * the plan's rise of the wall takes (game-plan/ENEMIES-bosses.md l.83, by the data's own number), the ticks the
+   * band's fade takes once the boss is dead (the same line's `boss_arena_band_fades_s`: the scene breaks the wall
+   * over it) and its gates. The fight's `stage` says `dead` from the tick the boss died.
    */
-  ringNow(): { tick: number; stage: string; x: number; y: number; r: number; locked: boolean; warningUntil: number; riseTicks: number; gates: { dir: number; open: boolean }[] } | null {
+  ringNow(): { tick: number; stage: string; x: number; y: number; r: number; locked: boolean; warningUntil: number; riseTicks: number; fadeTicks: number; gates: { dir: number; open: boolean }[] } | null {
     const st = need().state;
     const b = st.boss;
     if (!b || !b.ring) return null;
     return {
       tick: st.clock.tick, stage: b.stage, x: b.ring.x, y: b.ring.y, r: b.ring.r, locked: b.ring.locked, warningUntil: b.warningUntil,
       riseTicks: Math.round(proseNumber('boss_arena_wall_rises_s') * settingNumber('sim_step_hz')),
+      fadeTicks: Math.round(proseNumber('boss_arena_band_fades_s') * settingNumber('sim_step_hz')),
       gates: (b.ring.gates ?? []).map((g) => ({ dir: g.dir, open: g.open })),
     };
   },
