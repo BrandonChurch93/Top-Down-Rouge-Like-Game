@@ -78,10 +78,15 @@ px under the outline), since the picture stands on the ground with no plate unde
 danger mark (game-plan/BALANCE-feel.md l.127: "paired with the lane's full ground danger mark"). The piece's box is `times` the picture's and a clear margin of whole px all round for the wider
 edge. (The app builder's sheet, WAY 2, which the lead picked, shows the chevrons so: shaded, on a dark edge
 wider than the icon's own.)
-TWO WORDS MORE OF `restyled`, OF NO ROW YET (KIT 43, the cures the lead asked to see on Dec 5, 2026, 2:26 PM MT;
+TWO WORDS MORE OF `restyled` (KIT 43, the cures the lead asked to see on Dec 5, 2026, 2:26 PM MT;
 assets-src/ui-kit/pieces/chevrons_cures.py lays them on a sheet): `edge`, the whole dark edge that many times as
 wide, the more of it all outside the shape; `pale`, a line of a colour just inside the dark edge, a share of the
-dark edge's width wide. Absent, the picture is as before, byte for byte (`--check`).
+dark edge's width wide. Absent, the picture is as it was in KIT 42, byte for byte.
+`edge` IS THE CHEVRONS' ROW'S WORD SINCE KIT 44 (the lead's ruling of Dec 5, 2026, 2:37 PM MT, on that sheet:
+"RULED: (a), your pick, the dark edge half again as wide"; "(c) gains nothing over (a); (d) reads at 96 px and
+stays thin at 56 px, not taken"): the edge inside the shape stays the picture's own, the edge outside it is twice
+that, and the clear margin grows to hold it. `pale` is no row's word: the lead's working pick of the pale line
+was changed by the same ruling.
 A piece is bound to its name in binds.json only after the lead has seen its take.
 Needs Pillow; a piece with `line_of`, a chest, a part of the divider and a restyled piece need numpy (`line_of`, `lid` and a restyled piece scipy too). Reads
 no clock and no random number.
@@ -180,7 +185,11 @@ PIECES = {
     # ui_kit.chevrons.test.ts holds both halves of that on the layouts and the window rule, and goes red if a
     # marker grows past it). The app's binder draws it at the marker's side at most (its builder's word of Dec 5,
     # 2026, 1:06 PM MT: the pulse is of strength alone, "the picture never grows").
-    'icon.chevrons.danger.png': {'take': 'original/redraw/mark.chevron.mark.png', 'restyled': {'fill': 'danger', 'times': 2}},
+    # KIT 44. `edge` 1.5: the lead's ruling of Dec 5, 2026, 2:37 PM MT, on the sheet of KIT 43 (the chevrons on a
+    # danger mark of their own colour, where the face and the mark's fill part by the dark edge alone): "RULED:
+    # (a), your pick, the dark edge half again as wide". The face is the same px as before; the cut grows by the
+    # wider margin alone (tests/world/kit/ui_kit.chevrons.test.ts, its last test).
+    'icon.chevrons.danger.png': {'take': 'original/redraw/mark.chevron.mark.png', 'restyled': {'fill': 'danger', 'times': 2, 'edge': 1.5}},
 }
 # A pixel more than half there is of the shape: what a row's or a column's width is counted by.
 HALF = 127
@@ -505,8 +514,8 @@ def restyled(spec):
     own = 2 * float(np.median(depth[outer & ~inner])) / fine
     # THE EDGE AS WIDE AGAIN OUTSIDE THE SHAPE: the whole shape grown by the edge's own width, on a canvas with a
     # clear margin of whole px that holds it.
-    # (`edge`, a cure looked at in KIT 43 and no row's word yet: the whole dark edge that many times as wide,
-    # the more of it all outside the shape; absent, 1.)
+    # (`edge`, a cure looked at in KIT 43 and the chevrons' row's word since KIT 44: the whole dark edge that
+    # many times as wide, the more of it all outside the shape; absent, 1.)
     wider = how.get('edge', 1)
     outside = (2 * wider - 1) * own
     margin = math.ceil(outside * times)
@@ -592,7 +601,7 @@ def main():
         if name in LID: print(f'pieces: {name}: its lid\'s rim set in iron: {LID[name]}')
         if spec.get('restyled'):
             _, edge, fill, own, margin = restyled(spec)
-            print(f'pieces: {name}: {spec["restyled"]["times"]} times the take\'s size and a clear margin of {margin} px; its edge #{"".join(f"{c:02x}" for c in edge)} (read on the take), {own:.2f} px wide on the take and as wide again outside it; its face the style {spec["restyled"]["fill"]}, #{"".join(f"{c:02x}" for c in fill)}, in the take\'s own light and shade')
+            print(f'pieces: {name}: {spec["restyled"]["times"]} times the take\'s size and a clear margin of {margin} px; its edge #{"".join(f"{c:02x}" for c in edge)} (read on the take), {own:.2f} px wide on the take and {2 * spec["restyled"].get("edge", 1) - 1:g} times as wide again outside it; its face the style {spec["restyled"]["fill"]}, #{"".join(f"{c:02x}" for c in fill)}, in the take\'s own light and shade')
         if spec.get('divider') == 'arm': print(f'pieces: {name}: its caps {caps(divider(spec))} px (the tip, the end with the gap)')
         if spec.get('plate'):
             read = plate_caps(Image.open(io.BytesIO(data)))

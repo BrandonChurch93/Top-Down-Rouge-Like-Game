@@ -4,6 +4,10 @@ it. Show me ONE small sheet of that worst case alone with three cures at 100 per
 the dark edge half again as wide; (b) the dark edge as it is with a pale line inside it, the pale of a danger
 marks line; (c) both ... No take; the kits own picture, by script"). NOT A STILL OF THE GAME, and NO PICTURE OF THE
 KIT IS CHANGED BY IT: the row `icon.chevrons.danger` stays as it is until the lead rules.
+SINCE KIT 44 THE LEAD HAS RULED (Dec 5, 2026, 2:37 PM MT: "(a), your pick, the dark edge half again as wide") and the
+row's picture IS (a): the row's own word `edge` is set aside here, so that "as it is" stays the picture the lead
+looked at (KIT 42's) and the sheet is made as it was made, and the script holds that its column (a) is the
+kit's piece.
 
 Run from the repo's root:
 
@@ -91,6 +95,7 @@ def main():
     make = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(make)
     words = make.PIECES[PIECE]
+    words = {**words, 'restyled': {k: v for k, v in words['restyled'].items() if k != 'edge'}}
     palette, pale, share = marks_pale()
     styles = json.loads((DATA / 'ui/styles.json').read_text())['treatments']
     ground = styles[words['restyled']['fill']]['color']
@@ -112,7 +117,8 @@ def main():
     ratios = f'against the face {ground}: the dark edge {edge} {contrast(edge, ground):.2f}:1; the mark\'s pale {pale} {contrast(pale, ground):.2f}:1; the {WORDS_PALE[0]} words\' pale {words_pale} {contrast(words_pale, ground):.2f}:1'
     print('chevrons_cures:', ratios)
     as_is = made[0][1]
-    if as_is.tobytes() != Image.open(HERE / PIECE).convert('RGBA').tobytes(): raise SystemExit('chevrons_cures: the picture as it is is not the kit\'s piece; no sheet written')
+    ruled = made[1][1]
+    if ruled.tobytes() != Image.open(HERE / PIECE).convert('RGBA').tobytes(): raise SystemExit('chevrons_cures: the picture of (a), the cure the lead ruled, is not the kit\'s piece; no sheet written')
     cell_w = cell_h = 0
     rows = []
     for window, side in windows:
