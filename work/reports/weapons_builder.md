@@ -47,7 +47,7 @@ Written at 01:54 MT (24-hour clock, read at the writing). src/data/MANIFEST.json
 
 ### NOT DONE
 
-- The body's own step of the tick after the pulse is not in the capsule's end (by the order: the place after its push). On the ride the body's place at the end of that tick lay a median of 0.04 L from the end (MEASURED in the scratch, before the mend, over the bodies moved whole).
+- The body's own step of the tick after the pulse is not in the capsule's end (by the order: the place after its push). On the ride the body's place at the end of that tick lay a median of 0.04 L from the unclipped end (MEASURED in the scratch, before the mend, over all the bodies of the ride's capsules, the 7 stopped short among them; not measured again after the mend).
 - A locked ring and a flier were not met on the ride: the ring's wall and the air are kept by the made cases of mutation.test.ts alone.
 - A landed flier and the Plunderer at its gate: PICK 2 above.
 - `isBig` on a thing: the lead's open point, unchanged.
