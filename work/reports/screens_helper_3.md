@@ -2,6 +2,41 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE RED CHECK OF THE RIDE'S LIST: tests/ui/ride-list.test.ts (Dec 4, 2026; written Fri Dec 4 18:38:10 MST 2026 by the machine's clock)
+
+Ruled by the lead, 6:25 PM MT (points 3 to 5): the app tells the ride with its list; nothing more is built in the
+loader for it; I write the played check, RED until the app tells the list, and it does NOT ride alone: the screens
+app builder merges it and turns it green, and one hand-in from the app holds both. One new file, nothing else
+moved; MANIFEST unmoved. On a head that holds the join (origin/trial/t42 425af596 is in it).
+
+WHAT IT PLAYS: every stored ride of replays/ (three today, read from the folder), by the app's own core from its
+file, a step a picture, in the iPad's window (`DK_RIDE_LIST_WINDOWS=all`: the four). WHAT IT RIDES: `kitOf` over the
+committed register on a stand-in for the network that notes each address asked; every step's screen composed as
+the page composes it and laid by the painter. The ride is told by the app's own line through `WorldBoot.holds`
+(`told`, THE ONE SEAM: my yes is given in the file for the app's builder to move that one line with the app's);
+the telling is awaited whole before the first step. WHAT IT COUNTS, from the telling's end to `run.end`: the
+pictures fetched while the ride stands (an overlay open), the standing pictures the page would paint twice
+(game.ts `draw`: the kit's count moved while what was asked came), the pictures fetched while the ride goes.
+
+MEASURED (my machine, niced, nothing beside; tsc 0):
+- RED, as it stands, 6:29:25 to 6:33:43 PM MT: 1 file, 12 tests, 9 failed, 3 passed (the three that hold the ride
+  is of this data and played whole). la1-1-all-seed-0: 39,096 pictures, 35 openings; the telling asked the network
+  for 0 pictures; 33 fetched while it stood (all at level_up/hand_standard), 13 standing pictures painted twice,
+  1 fetched while it went. la1-1-none-seed-0: 42,154 pictures, 26 openings; 28 fetched standing. la1-1-none-seed-3:
+  13,961 pictures, 16 openings; 27 fetched standing.
+- A FINDING OF THE CHECK, not known before: in all three rides ONE picture is fetched while the ride GOES:
+  assets/items/greatsword.webp at hud/hud_wave, step 0 (the HUD's own first picture asks the starting weapon's).
+  The list cures it with the rest.
+- THE CONTROL (`DK_RIDE_LIST=every`: the test tells the list itself, all 54 items' pictures), 6:33:58 to 6:38:02 PM
+  MT: 12 of 12 passed; the telling asked the network for 54; fetched standing none, painted twice none, fetched
+  going none, in the three rides.
+- The single pictures a ride's screens showed before its end: 34 (all-seed-0), 29 (none-seed-0), 28 (none-seed-3)
+  of the 54; standing pictures painted twice in the red run: 13, 10, 8. The lines are printed by name for the
+  app's builder.
+NOT RUN: the whole `npm test` (the check is red by its order and rides the app's hand-in), the build (no file of
+the site moved). STATED: a phone's time and whether the list has come by a phone's first frame are UNKNOWN; that
+is the page's check and the app builder's.
+
 ## THREE FINDINGS AFTER THE HAND-IN afa2cbe4, NOTHING BUILT (Dec 4, 2026, written 6:23 PM MT by the machine's clock)
 
 Asked by the lead, 5:04 and 6:09 PM MT; mailed in three mails headed 6:19, 6:23 and 6:25 PM MT. THOSE HEADS ARE
