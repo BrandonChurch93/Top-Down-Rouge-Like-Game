@@ -233,12 +233,15 @@ def under_the_floor(at_the_windows):
             for name, w in at_the_windows.items() for r in w['patches'] if r['band'] < FLOOR['value']]
 
 
-def stop_under_the_floor(at_the_windows):
+def stop_under_the_floor(at_the_windows, result=None):
     """THE BAKE STOPS HERE when a patch lies under the floor: no proof is written, so the rig baked before this run
     stands with no proof of its own (tests/world/rider/contrast.test.ts holds the proof to the rig), and the patches
-    go to the lead."""
+    go to the lead. What was measured is kept for him under out/ (never committed): out/work/rider/contrast-stopped.json."""
     low = under_the_floor(at_the_windows)
     if low:
+        if result is not None:
+            os.makedirs(os.path.join(ROOT, 'out/work/rider'), exist_ok=True)
+            json.dump(result, open(os.path.join(ROOT, 'out/work/rider/contrast-stopped.json'), 'w'), indent=1)
         sys.exit(f"THE BAKE STOPS: at the windows' own pixels on {FLOOR['land']} {len(low)} patch(es) lie under the marked floor of {FLOOR['value']} "
                  f"(assets-src/rider/contrast-marks.json). No proof is written. To the lead:\n  " + '\n  '.join(low))
 
@@ -278,7 +281,7 @@ def main():
     # ground, with no edge and no contact shadow (`before`, as this script always measured it)
     result['atTheWindows'] = {name: dict(pxPerL=px, patches=[dict({k: r[k] for k in ('patch', 'worstKey', 'after', 'before', 'passes')}, band=r['after'], bare=r['before']) for r in measure(build_floors(px), px)]) for name, px in sorted(set(windows.items()))}
     result['windowsFloor'] = FLOOR
-    stop_under_the_floor(result['atTheWindows'])
+    stop_under_the_floor(result['atTheWindows'], result)
     def verdict(rows):
         return dict(patches=len(rows), passing=sum(r['passes'] for r in rows), least=min((r['after'] for r in rows), default=None))
     result['summary'] = dict(
