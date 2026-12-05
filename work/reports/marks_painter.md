@@ -3,6 +3,133 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS 23: the pale line of a danger mark in the painter (addendum 029, R123), with its sheets (Dec 4, 2026, 9:00 to 10:19 PM MT)
+
+HANDED IN for T45 (it missed T44's cut of 10:20 PM MT; said to the lead by one line at 9:31 PM MT): the sha of
+this report's commit, which differs from ab7c301ce9c4e7128cbcb95e8abf428d5ef5ab53 (the sha of the whole run) by
+this file alone. It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 by a merge and MARKS 22 0be875cd under it.
+NOTHING CHANGES IN THE GAME: the scene on main lists no mark a second time and its sink has no `laidBox`
+(R123 is the scene's); the painter reads `line`, `maker` and `laidBox` and waits. Every line on the sheets is
+the game's own painter on the DEV PAGE'S STAND-IN, and each sheet says so on itself.
+
+- THE PAINTER (src/world/marks/paint.ts `lineOf`, hole.ts `boxHole`, index.ts the guard), by the addendum's rules:
+  rule 2: an item with `line` lays the mark's pale edge alone, the last stroke of the first listing a second
+  time, part for part (same card, widths, palette, hole, walls); no new number. rule 3: never the wash, the
+  front, the dark edge nor the first tick's accent. rule 4 and 6: no `maker`: the line whole, nothing asked;
+  a maker and a sink without `laidBox`: NO line; a maker and null: the line whole; a box: the line less that
+  box, and nothing where the grown mark lies whole inside it; the box is read at once and not kept. rule 7 (the
+  lead's ruling of 9:01 PM MT): a holed mark wears the outer edge in the palette's pale colour and the hole's
+  sides in the strip's thin ivory, as under the bodies. The line ends at a wall as the mark does (`paintCut`).
+  A throw of the sink's word lays nothing and stops no picture (the row's guard).
+- RED FIRST, MEASURED: tests/world/marks/line.test.ts 85 failed, 13 passed of 98 (9:04 PM MT), then 98 passed.
+  tests/world/marks/line-holed.test.ts: 1 file failed, "TypeError: holedStrip is not a function" (9:26 PM MT);
+  then one real red of my own layout (a body of the thin pack stood on the strip's end), mended; then 4 passed.
+  tests/world/marks/rim-over.test.ts: 3 tests more of the ORDER (the line above every body, its status marks
+  and its ice; under the health marks; a scene's own second item is not doubled by the page): written with
+  the dev page's change, not red first, said here.
+- THE DEV PAGE (dev/rim-over.ts, pack.ts, pack-state.ts, pack-places.ts, pack-still.mjs, still.mjs): the
+  stand-in lists the mark a second time and the GAME'S painter lays it; the old dev drawing of the line is
+  gone from the sheets. New: the lay `holed` (a ring with a strip cut out, under a thin pack, no maker).
+  New tools: dev/line-strip.py (the strip tick by tick and its count), dev/line-holed.py (rule 7's sheet and
+  its measure); dev/cure-sheet.py and cure-one.py lay the columns' and the rows' names on the sheet (the
+  lead's word of 6:52 PM MT).
+- PICKS, each marked in its file:
+  1. paint.ts l.519 (rule 4 names no box whose numbers are no numbers): such a box lays NO line; a box with
+     no width or no height cuts nothing.
+  2. paint.ts l.577 (rule 6, "warnings stay as built"): an item of the row `warning` that carries `line`
+     lays nothing.
+  3. index.ts l.53 (the contract, "An item with line is never painted as the mark's fill"): the guard's
+     plain circle after a throw is not laid for a line item.
+  4. dev/pack-places.ts l.206, the holed stand-in's layout (LA7-gloaming-glade.md l.53 is the plan's one
+     holed mark, a boss's; no land lays one under a pack): the strip from the ring's middle outward at the
+     bearing midway between two bodies; one body more on each long side of the strip. The sheet's own.
+  5. dev/line-strip.py l.54, l.60: "beside the box" is the 14 px about it and outside it; the line's end may
+     wear the box's outermost row of px as the page draws it (the page lays its green on whole px, the cut
+     lies inside a pixel), never deeper; ticks are laid on each other by the pan rounded to whole px.
+     The tool's own, none a number of the game.
+  6. dev/rim-over.ts l.14 (standing since the cure): the line right above the last body's things.
+- THE STRIP, the lead's ask of 6:52 PM MT (a) and rule 10, MEASURED on the stills (wide window, the stored
+  ride judged/la1-1-none-seed-20261202-wide.json, the Crossing Pair's lane, its maker the elite Gargoyle
+  Hound; 80 px to the L). THE TELL, 12 ticks (steps 38358 to 38369): the maker STANDS STILL by the rules on
+  all 11 steps from tick to tick while the camera pans 2 to 9.3 px a tick. Line pixels beside the box that
+  change place: least 10, median 64, most 78 a tick (of 216 to 244 there). THE WHOLE LINE IN THE SAME BAND
+  WITH NO BOX CUTTING IT: 12, 66, 75. THE CUT'S OWN SHARE: -3 to +4 px a tick. So what moves beside the
+  box is the line's own soft edge under a panning camera (the pan is not whole px), not the cut.
+  The line's ends move on the ground by at most 2 px. THE STRIKE, 6 ticks (steps 38370 to 38375), the maker
+  moving 0.0858 L a tick: 19 to 34 px change place (of 70 to 82), the whole line the same (share 0 to +2);
+  the ends move by at most 4 px.
+  DO THE ENDS JUMP WITH THE BOX? In these 18 ticks, NO: at most 4 px. BUT THE BOX DOES CHANGE WITH THE MAKER'S
+  FRAME: 5 px on one side at one tick of the tell (the maker standing), and -12 and +17 px on two sides at
+  one tick of the strike (130 x 71 to 136 x 72 px; 125 x 84 to 154 x 87 px). The line crossed none of those
+  sides on those ticks. An end on such a side would jump by that much. My pick: NAMED, nothing built; the
+  cure would be a box that holds every frame of the body's state, which is the scene's `laidBox`. The lead rules.
+  NOT MADE: the strip of the upright phone; a strip of the game (R123 not standing).
+- THE HOLED SHEET (rule 7; the dev page's stand-in, no maker), MEASURED on the stills: wide: the line changed
+  591 px (tell and strike, free) and 665 (held); as drawn (255, 158, 181) on 376 and 411 px (the palette's
+  pale) and (231, 230, 225) on 215 and 254 px (the ivory); PART FOR PART: 100.0% of the line's px wear the
+  very colour the bare mark's edge wears at that pixel; 0 px lost. The pale px lie 154.7 to 158.8 px from the
+  ring's middle (the reach's half width 162.5); the ivory in two straight lines 45.5 px apart, 3 px or fewer
+  across. Upright phone: 743, 743, 854 px; pale 539 and 627, ivory 204 and 227; 100.0%; pale at 186.7 to
+  190.9 px (half width 196.5); the ivory lines 55.0 px apart, 2 px or fewer across.
+- UNDER A HEALTH MARK (rule 10), MEASURED: wide: the line changed 0 px in the mark's box (254, 507) to
+  (304, 516), 30 px in the 12 rows above it and 30 below; phone: 0 px in (362, 548) to (424, 560), 35 above,
+  35 below. The line runs through the box and the mark hides it whole.
+- THE ONE SHEET by the painter, MEASURED (wide; phone in MADE.txt): on every row the line less its maker
+  changed 0 px inside the maker's box. Dense pack free and held: the whole line 904 px, the cure 901, the
+  cure lacks 0 px outside the box. Ride strike (step 38370): box 125 x 84 px, whole 724, cure 332; ride tell
+  (step 38369): box 136 x 72, whole 968, cure 791; outside the box the cure lacks 1 px and lays 3 and 22 px
+  more, each within 1 px of the whole line. Phone strike (step 38689): whole 1,057, cure 470, lacks 0, 2 more;
+  tell (step 31654): whole 1,293, cure 988, lacks 2, 27 more.
+- COST, MEASURED in node (parts laid / ms a paint, a scratch test deleted after; 48 px a L):
+  a ring of size 6.2, tell: the mark 151 / 0.04; the line whole 2 / 0.002; cut by a box 18 / 0.05.
+  a disk: 92 / 0.02; 1 / 0.001; 17 / 0.04. a cone: 42 / 0.01; 6 / 0.002; 22 / 0.03. a lane: 37 / 0.01;
+  8 / 0.004; 31 / 0.03. a holed ring: 578 / 0.69; 36 / 0.12; 53 / 0.16. Every part of a cut line is a
+  `tri` or a `box`. Batches and frame time in a browser, on the dev page and in the game: UNKNOWN, not
+  measured; owed when the scene's R123 stands (the lead's ruling (3) of 9:01 PM MT).
+- THE FAULTS THAT STAY (rule 11), in my own measures, by kit/FAULTS.md's kinds; no number of quality:
+  1. visible seam or edge: the cut is a box and ends square where the maker's picture does not. Line px taken
+     inside the box that lie BESIDE the maker as drawn: 78 of 394 (wide strike), 152 of 198 (wide tell), 106
+     of 589 (phone strike), 269 of 330 (phone tell). On the tell the lane's side stops in the air short of
+     the beast. A cut by the maker's own shape: named for the look sample of Phase 3, NOT BUILT (the lead, (c)).
+  2. empty or unfinished area; one thing reads as another: where the mark is about its maker's size the cut
+     takes 54% (wide: 392 of 724 px) and 56% (phone: 587 of 1,057 px) of the line; what is left is loose arcs,
+     and in the strike a small pink arc under the maker's ward ring.
+  3. visible seam or edge: under the dense pack a gap stands where nobody can tell the maker (the whole line loses 11 px inside the box of 44 x 51 px in the wide window, 9 px inside 53 x 61 px on the phone).
+     Named, NOTHING BUILT (the lead, (b)).
+  4. flicker or pop: the shimmer, answered above: the cut's own share is -3 to +4 px a tick; the box's
+     change with the maker's frame (5 to 17 px) is the fault that could show, and is named.
+  5. one thing reads as another: under a dense pack the line says where and not which (under the densest pack the tell's still and the strike's differ in 824 of 2,073,600 px in the wide window and 1,118 of 3,013,524 px on the phone, with the line and as built alike: the line adds no pixel of difference).
+  6. the floors of lands 2 to 8 and the palettes `red_green` and `blue_yellow`: NOT LOOKED AT (the sheets
+     are of land 1 in `default`).
+- A SMALL THING OF MINE, said by the lead and noted: my mail of the reading named 9:06 PM MT and reached the
+  lead at 9:00 PM MT. The clock is read at the writing.
+- THE SHEETS (8, assets-src/marks/proof/, each under 3 MB; MADE.txt's entry on top holds every number and
+  the tools' commands). PROVED before each was written: every pair of stills a sheet sets side by side
+  differs (differ.py; MADE.txt names the count of pairs and the least difference of each sheet). I looked at
+  each of the eight; two faults of my own making were mended first (the one sheet's rows wore file names;
+  the holed sheet's column names ran into each other).
+- NOT DONE: the line in the game (the scene's R123: the second item, `laidBox`, the switch of rule 9); the
+  strip and the cost measured in the game; the phone's strip; R115 (no gates handed yet); MARKS 22's
+  sheets again on T44's joined tree (when the lead mails its head).
+- Takes: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3, 2026; 2,566 working minutes at 10:19 PM MT, Dec 4.
+
+THE UNION, MEASURED on ab7c301ce9c4e7128cbcb95e8abf428d5ef5ab53 (tree 81284e6af11f4ff4f9613c96d4272faff10aabdf),
+ALONE on this machine (4 cores, niced 15; beside it only the writing of this file, no test, no still, no
+build): `nice -n 15 npm test`, started 9:37:20 PM MT, exit 0 at
+10:16:45 PM MT (39 min 25 s; vitest's own duration 2,353.72 s): plan-values --check passed, tsc --noEmit exit 0,
+vitest 1,131 of 1,131 files passed, 0 failed; 18,010 tests: 17,912 passed, 0 failed, 6 expected fail, 77
+skipped, 15 todo. NO RED FILE. `nice -n 15 npm run build`, after it and alone: exit 0 at 10:17:01 PM MT
+(dist/ 3,657 files, 119,274,201 bytes). Free space of the disk: 5.5 G before the run and 5.5 G after it (df).
+My own folders before the run, MEASURED 9:33 PM MT on 4ff15a304 (the same code): `npx vitest run
+tests/world/marks tests/world/standins`: 25 files, 1,047 passed, 0 failed.
+ASKED BY THE LEAD at 10:11 PM MT, answered in the hand-in's mail: the off-white of a harmless cue is laid by
+src/world/marks/paint.ts (`brokenMark`, l.655 on; the colour handed at l.596 and laid at strength 1 at l.663):
+the plan's setting `neutral_cue_inner_rgb` (#DEDFDD; GAME-PLAN-settings.md l.120), which every neutral form
+wears (spark, aura, spot, bracket, the plain neutral). One word brings it into the band, the colour: STATED by
+arithmetic from the lead's two figures (a ratio of (L + 0.05) / (ground + 0.05)), NOT MEASURED on a picture:
+#BEBFBD would read 2.0 to 2.2 to 1 on those grounds. It is the plan's word and not mine, and it would move
+every neutral cue on every land. No strength under 1 (LR290 (3): fading a cue is not a fix).
+
 ## MARKS 22: the paint of a mark stops at a wall (`paintCut`), with its sheet (Dec 4, 2026, 6:40 to 7:35 PM MT)
 
 HANDED IN for T44: the sha of this report's commit, which differs from 04fca554d61552e755ed72675447d57d0d7001d8
