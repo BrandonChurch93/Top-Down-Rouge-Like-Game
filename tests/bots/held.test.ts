@@ -11,11 +11,13 @@ import { MODEL_FILE, readModelSeeds } from '../../bots/plan';
 import { HELD_RECORD, HELD_STATUSES, HELD_TABLE, HOLDS_STATUS, heldLevels, heldPlan, heldRecordOf, heldResult, heldWell, printHeld, stateLines, statusWeapons, statusesOf, weaponsAsked } from '../../bots/held';
 import { GONE_BODY, GROUND_POSE, LEVELS_RECORD, LEVELS_RIDER, LEVELS_TABLE, MOVE_ACT, OWN_END, everyLevel, gatherRides, inState, levelRide, levelRides, levelsSetup, parseLevelsArgs, rideWindows, stateOf } from '../../bots/levels-ride';
 import type { LevelRide } from '../../bots/levels-ride';
-import { DoubleSim } from './doubles';
+import { DoubleSim, appRule } from './doubles';
 import type { DoubleScript } from './doubles';
 import { data, read } from './files';
 import { LOOP_MS, PACK_MS } from './limits';
 
+/** The app's window rule, as bots/levels.mjs hands it: every plan and ride of this file holds it (a ride without it throws). */
+const rule = appRule();
 const hz = data.stepHz;
 const seedFrom = readModelSeeds(read(MODEL_FILE)).value.from;
 const weapons = statusWeapons(data);
@@ -124,7 +126,7 @@ describe('the words and the choice of the second table', () => {
   }, PACK_MS);
 
   it('plans each weapon on each level in the wide window on each seed; the words name other levels, windows and seeds', () => {
-    const whole = heldPlan(parseLevelsArgs(['--holds', HOLDS_STATUS]), sims, { read });
+    const whole = heldPlan(parseLevelsArgs(['--holds', HOLDS_STATUS]), sims, { read }, { windowRule: rule });
     expect(whole.weapons).toEqual(weapons);
     expect(whole.levels).toEqual(heldLevels(data));
     expect(whole.windows.map((w) => w.name)).toEqual([WINDOW_NAME]);
@@ -132,11 +134,11 @@ describe('the words and the choice of the second table', () => {
     expect(whole.todo.every((ride) => ride.holds !== undefined && ride.seed === seedFrom)).toBe(true);
     for (const weapon of weapons) expect(whole.todo.filter((ride) => ride.holds === weapon).map((ride) => ride.level)).toEqual(heldLevels(data));
     const first = everyLevel(data)[0]!;
-    const windows = rideWindows(simIndex, { read }, data).map((w) => w.name);
-    const asked = heldPlan(parseLevelsArgs(['--holds', held, '--levels', first, '--windows', windows.join(','), '--seeds', '2']), sims, { read });
+    const windows = rideWindows(simIndex, { read }, data, rule).map((w) => w.name);
+    const asked = heldPlan(parseLevelsArgs(['--holds', held, '--levels', first, '--windows', windows.join(','), '--seeds', '2']), sims, { read }, { windowRule: rule });
     expect(asked.todo.length).toBe(windows.length * 2);
     expect(asked.todo.every((ride) => ride.holds === held && ride.level === first)).toBe(true);
-    expect(() => heldPlan(parseLevelsArgs([]), sims, { read })).toThrow(/rides with --holds/);
+    expect(() => heldPlan(parseLevelsArgs([]), sims, { read }, { windowRule: rule })).toThrow(/rides with --holds/);
   }, LOOP_MS);
 
   it('writes its table and its record beside the first table\'s, not over them', () => {
@@ -148,8 +150,8 @@ describe('the words and the choice of the second table', () => {
 });
 
 describe('one ride of a rider who holds a weapon', () => {
-  const setup = levelsSetup(sims, { read }, LEVELS_RIDER);
-  const window = rideWindows(simIndex, { read }, data)[0]!;
+  const setup = levelsSetup(sims, { read }, LEVELS_RIDER, undefined, '', rule);
+  const window = rideWindows(simIndex, { read }, data, rule)[0]!;
   const level = heldLevels(data)[0]!;
 
   it('names a body\'s state by its role, its pose and what its card does, and counts none on the ground that only moves', () => {
@@ -189,7 +191,7 @@ describe('one ride of a rider who holds a weapon', () => {
   }, LOOP_MS);
 
   it('says so of a ride whose build never took the weapon', () => {
-    const ride = levelRide(levelsSetup(neverSims, { read }, LEVELS_RIDER), level, window, seedFrom, held);
+    const ride = levelRide(levelsSetup(neverSims, { read }, LEVELS_RIDER, undefined, '', rule), level, window, seedFrom, held);
     expect(ride.end!.route).toBe(OWN_END);
     expect(ride.held).toMatchObject({ weapon: held, since: null, rank: 0, form: '', laid: {} });
     expect(heldWell(ride)).toBe(false);
@@ -214,7 +216,7 @@ describe('one ride of a rider who holds a weapon', () => {
         };
       },
     } as SimApi;
-    const ride = levelRide(levelsSetup(real, { read }, LEVELS_RIDER), level, window, seedFrom, held);
+    const ride = levelRide(levelsSetup(real, { read }, LEVELS_RIDER, undefined, '', rule), level, window, seedFrom, held);
     expect(ride.thrown!.message).toBe(STOP);
     expect(ride.held!.since).not.toBeNull();
     expect(ride.held!.since!).toBeLessThanOrEqual(ride.ticks);
@@ -229,7 +231,7 @@ describe('the table and the record', () => {
   const first = everyLevel(data)[0]!;
   const words = ['--holds', `${held},${other}`, '--levels', first, '--out', 'x/held.md'];
   const args = parseLevelsArgs(words);
-  const options = { buildCommit: 'abc1234', rules: 'The rules of the test.' };
+  const options = { buildCommit: 'abc1234', rules: 'The rules of the test.', windowRule: rule };
   const plan = heldPlan(args, sims, { read }, options);
   const rides = levelRides(plan, null);
   const files = io();

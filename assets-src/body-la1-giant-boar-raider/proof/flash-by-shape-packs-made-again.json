@@ -1,0 +1,111 @@
+{
+ "body": "Giant Boar Raider",
+ "before": "BEFORE, caad0704: the painter asks the pack for the stored flash frame",
+ "after": "AFTER, 965039a9 and the packs made again without the flash frames (not committed: the sheets builder's)",
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA1.1",
+   "seed": "0",
+   "step": 18465,
+   "ride": "66e112c27db9",
+   "box": [
+    1206,
+    493,
+    1415,
+    681
+   ],
+   "counts": {
+    "on": {
+     "box": 20,
+     "boxPx": 39292,
+     "most": 1,
+     "whole": 1557,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-wide-s18465-wide.png",
+     "beforeSha256": "526b4b9beada",
+     "after": "la1-1-none-seed-0-wide-s18465-wide.png",
+     "afterSha256": "9a7281563551"
+    },
+    "reduced": {
+     "box": 74,
+     "boxPx": 39292,
+     "most": 1,
+     "whole": 1611,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-wide-s18465-wide-flashing-reduced.png",
+     "beforeSha256": "ebb139ac2299",
+     "after": "la1-1-none-seed-0-wide-s18465-wide-flashing-reduced.png",
+     "afterSha256": "c253e4e1deed"
+    },
+    "off": {
+     "box": 100,
+     "boxPx": 39292,
+     "most": 1,
+     "whole": 1637,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-wide-s18465-wide-flashing-off.png",
+     "beforeSha256": "dedda5e26092",
+     "after": "la1-1-none-seed-0-wide-s18465-wide-flashing-off.png",
+     "afterSha256": "b6d81d03028c"
+    }
+   },
+   "pxPerL": 64.918
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA1.1",
+   "seed": "0",
+   "step": 18594,
+   "ride": "90313ea99a18",
+   "box": [
+    80,
+    1066,
+    391,
+    1344
+   ],
+   "counts": {
+    "on": {
+     "box": 107,
+     "boxPx": 86458,
+     "most": 1,
+     "whole": 2926,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-phone-upright-s18594-phoneUpright.png",
+     "beforeSha256": "550e18be6529",
+     "after": "la1-1-none-seed-0-phone-upright-s18594-phoneUpright.png",
+     "afterSha256": "f256618321a3"
+    },
+    "reduced": {
+     "box": 206,
+     "boxPx": 86458,
+     "most": 1,
+     "whole": 3025,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-phone-upright-s18594-phoneUpright-flashing-reduced.png",
+     "beforeSha256": "214888d40a5a",
+     "after": "la1-1-none-seed-0-phone-upright-s18594-phoneUpright-flashing-reduced.png",
+     "afterSha256": "ce984ee57d40"
+    },
+    "off": {
+     "box": 259,
+     "boxPx": 86458,
+     "most": 1,
+     "whole": 3078,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-phone-upright-s18594-phoneUpright-flashing-off.png",
+     "beforeSha256": "119b1c6a6d4d",
+     "after": "la1-1-none-seed-0-phone-upright-s18594-phoneUpright-flashing-off.png",
+     "afterSha256": "9a884ff4a0a5"
+    }
+   },
+   "pxPerL": 96.442
+  }
+ ]
+}
