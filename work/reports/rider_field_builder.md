@@ -2,6 +2,24 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 6:20 PM MT: B DROP 1, the whole run alone on the cut's head (trial/t42 4948a563)
+
+Branch agent/rider-field-drop = ef048047 + the merge b4ebced2 of origin/trial/t42 4948a563 (no conflict; the
+merge commit carries the trailer). It holds the trays' rev f78f7d8c (in the cut), B PART 1 dba69c81 (a part is no
+body to the mount), b0f45399 (red first, 3 red of 4) and 5942ce9c (field.drop handed a part lays nothing).
+src/data/MANIFEST.json: not moved by me (git diff 4948a563 b4ebced2 names only my paths and the report).
+
+MEASURED, the whole run ALONE on b4ebced2 in the second clone (nice -n 15), 5:39:08 PM to 6:19:53 PM MT; beside it
+I read and edited R125's files in the other clone and used git, and ran no test, no tsc, no build and no node:
+- `npm test`: plan-values and tsc 0; vitest 1,092 files: 1,087 passed, 5 failed; tests 17,205 passed, 16 failed,
+  6 expected fail, 78 skipped, 15 todo (17,320); 2,433.94 s.
+- THE 5 RED FILES, 16 tests, are the five the lead named at 5:50 PM as the bare cut's own pictures, cured by the
+  join 5e31edd5 and not counted: tests/world/sheets/held.test.ts (1), tests/world/sheets/passed.test.ts (1),
+  tests/world/kit/ui_kit.test.ts (1), tests/world/kit/ui_kit.side.test.ts (1), tests/ui/paint-hold-ride.test.ts
+  (12). No other file red; none of mine.
+- `npm run build`: exit 0 (6:20:11 PM MT).
+PICKS: 0 new. NOT DONE: no run on the joined head 5e31edd5 (not owed, the lead's mail of 5:50 PM).
+
 ## Dec 4, 2026, 4:43 PM MT: B DROP 1 (field.drop handed a part lays nothing) and the two stills (iPad, sideways phone)
 
 Branch agent/rider-field-drop = the trays' rev f78f7d8c + the merge 7f16ce73 of B PART 1 (6bb906c7: dba69c81 and
