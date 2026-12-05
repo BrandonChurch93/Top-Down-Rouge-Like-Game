@@ -30,9 +30,19 @@ two mails): 29 passed, 6 failed; 464 tests, 447 passed, 16 failed, 1 todo.
   (game-interface, view, views), tests/config, tests/scenes/level (forms-held, marks-under-rider, no-wait),
   tests/sim/boss (run-stop, warlord-stored-rides), tests/tools (gate-record, gate, gate2),
   tests/ui/paint-warm, tests/world/effects/measure.
+- RED, NOT a reader of a stored ride, and missed by my first list of 35 (a slip, mended here): the
+  rider's field builder's tests/sim/rider/ridge-ride.test.ts, 2 of 2 (seeds 20261202 and 20261203: "no
+  solid in its tell, read by the way out as the solid it will be"; "expected null not to be null"). MEASURED
+  on 5bcaa0c5 alone, 11:23:15 to 11:23:18 AM. It is the red the lead ruled on at 8:24 AM: my rule stands
+  and the cure is the reader's (src/sim/rider/way-out.ts, his ce278665); STATED cured there, not run by me.
 NOT RUN on this sha: the whole npm test (the lead's ruling of 10:14 and 10:19 AM: the rule's own whole run
-of 7:07 to 8:14 AM on 7d691d11 stands, 1,236 files, 9 failed; 20,472 tests, 13 failed, each named in that
-rev's section below); npm run build; the bots' rides; the played check.
+of 7:07:13 to 8:14:51 AM on 7d691d11 stands: 1,236 files, 9 failed; 20,472 tests, 13 failed); npm run
+build; the bots' rides; the played check. The 13 of that run, read again from its log now: sound/count 1
+and sound/deaf 1 and boss/elites-t0 2 (D PACK 2's, cured on main by T47, green above);
+ui/ride-list 2, ui/words-made 2, scenes/level/marks-under-rider 1, director/walls-ride 1,
+integration/stored-rides 1 (readers of a stored ride); rider/ridge-ride 2. That run had no
+capture/players-ride and no results-line-row red: both are red above on main 1fe21cdc's tree;
+marks-under-rider is green above.
 STATED, as before: a mixed block of heavy and light no longer holds 0.90 at every tick; an anchored
 lighter body and a heavier walker overlap while its card lasts (PICK in pack.ts).
 
