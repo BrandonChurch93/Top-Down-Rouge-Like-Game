@@ -313,7 +313,12 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       break;
     case 'enemyBeat':
       if (event.beat === SNAP) memory.snapped[event.id] = event.tick;
-      out.push(signal('enemyBeat', event.body, event.beat));
+      {
+        // The beat's key holds no form: the signal carries the form of the body that said it, where the sound
+        // saw it come (a body says its split before it falls, so it is known still: src/sound/low.ts).
+        const said = memory.bodies[event.id];
+        out.push(said ? { ...signal('enemyBeat', event.body, event.beat), form: said.form } : signal('enemyBeat', event.body, event.beat));
+      }
       break;
     case 'hazardEnded':
       // game-plan/SOUND.md l.453, E066: "A bolt, javelin, glob or bolt of light that missed ends at a wall or at

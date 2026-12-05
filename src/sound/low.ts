@@ -13,7 +13,7 @@ const FALL_OF_A_FORM: TriggerName = 'enemyKilled.form';
 /**
  * HIS RULING (the lead's mail of Dec 4, 2026, 11:57 PM MT, point 3: "the elite Splitters death goes at the rate
  * too"). An elite card played where its body falls has no beat of an attack to key a line on (Backlog Brood: its
- * regular, Split, sounds at the fall), and a fall's key holds no form. The data's row names it
+ * regular, Split, sounds as the body falls), and neither a fall's key nor a body's beat's holds a form. The data's row names it
  * (views.eliteMoveSounds.onDeath, read through eliteMoveDeathLines; game-plan/SOUND.md l.157,
  * game-plan/ENEMIES-behaviours.md l.349 to l.351): card by card the regular's cues, each with the regular's own
  * lines of the fall. Cue id to those lines, in the data's order; nothing of it is derived here.
@@ -32,8 +32,15 @@ export const ELITE_FALL_CUES: readonly string[] = /* @__PURE__ */ (() => Object.
 /** The cues whose lines of an elite's fall a signal fits, each once, in the data's order. */
 export const eliteFallCuesFitting: (signal: Signal) => string[] = /* @__PURE__ */ readerOf(eliteFallLines, 'The lines of the falls of the elite forms');
 
-/** True of a signal that says its moment is an elite's: the fall of a body of that form. */
-const ofAnElite = (signal: Signal): boolean => signal.trigger === FALL_OF_A_FORM && signal.key === ELITE;
+/**
+ * True of a signal that says its moment is an elite's: the fall of a body of that form, or a beat of its own
+ * that a body of that form said. HIS RULING (the lead's mail of Dec 5, 2026, 7:03 AM MT: "E076 and E077 hang on
+ * enemyBeat body|split in the datas table"): the rules say a Splitter's split and then its fall, two events of
+ * one tick (src/sim/enemies/splitter.ts, `died`), so the split's moment holds no fall; the beat's signal
+ * carries the body's form (src/sound/signals.ts). Where the lines of the data's row hang, on the fall or on the
+ * beat, is the data's: both are read here.
+ */
+const ofAnElite = (signal: Signal): boolean => (signal.trigger === FALL_OF_A_FORM && signal.key === ELITE) || signal.form === ELITE;
 
 /**
  * The cues the signals of one moment ask for at the rate, each once, by two readers of lines: `moves`, the
