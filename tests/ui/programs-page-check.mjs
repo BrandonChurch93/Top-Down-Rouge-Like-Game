@@ -46,11 +46,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard } from './programs-made.mjs';
+import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard, scaleOf, SMALL_SIDE } from './programs-made.mjs';
 
 // The command's own numbers (none of the game's).
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
-const SIDE = Number(arg('side', '240'));
+const SIDE = Number(arg('side', String(SMALL_SIDE)));
 const EVERY = Math.max(1, Number(arg('every', '1')));
 const STEPS = arg('steps', null) === null ? null : Number(arg('steps', '0'));
 const NET_JUDGED = arg('net', 'told') === 'judged';
@@ -117,15 +117,23 @@ async function ride(name) {
     await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
     // The window's family as the game tells it, then the small copy that the game tells the same family of.
     const small = smallOf(win, SIDE);
-    const family = await page.evaluate(async ({ small }) => {
+    // First at one pixel a point (as every ride of this command before Dec 5, 2026, 11:43 AM MT); where that is
+    // another family's (the iPad's copy), with the window's own points kept (programs-made.mjs `scaleOf`).
+    const own = await page.evaluate(async () => {
       await window.showcase.ready;
-      const own = window.showcase.layout().family;
-      for (const touch of [false, true]) {
-        window.showcase.setWindow({ ...small, touch });
-        if (window.showcase.layout().family === own) return { own, small: own, touch };
+      const lay = window.showcase.layout();
+      return { family: lay.family, pxPerPt: lay.pxPerUnit / lay.scale };
+    });
+    const family = await page.evaluate(({ small, own, scales }) => {
+      for (const deviceScale of scales) {
+        for (const touch of [false, true]) {
+          window.showcase.setWindow({ ...small, touch, deviceScale });
+          if (window.showcase.layout().family === own) return { own, small: own, touch, deviceScale };
+        }
       }
-      return { own, small: window.showcase.layout().family, touch: null };
-    }, { small });
+      return { own, small: window.showcase.layout().family, touch: null, deviceScale: null };
+    }, { small, own: own.family, scales: [1, scaleOf(win, small, own.pxPerPt)] });
+    if (family.deviceScale !== null && family.deviceScale !== 1) tell(`${name}: its small copy keeps the window's points: ${family.deviceScale.toFixed(4)} px a point (at one px a point it is another family's)`);
     if (family.small !== family.own) { say(false, `${name}: its small copy of ${small.width} by ${small.height} is of the family ${family.small}, the window of ${family.own}: nothing was ridden`); return; }
     const info = await page.evaluate(async ({ ride, keep }) => {
       const replay = await window.showcase.loadReplay(ride);

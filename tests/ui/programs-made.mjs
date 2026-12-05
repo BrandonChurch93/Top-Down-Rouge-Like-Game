@@ -323,3 +323,17 @@ export function smallOf(win, side) {
   if (long <= side) return { width: win.width, height: win.height };
   return { width: Math.max(1, Math.round((win.width * side) / long)), height: Math.max(1, Math.round((win.height * side) / long)) };
 }
+
+/** The longer side of the small copy where the command names none, in pixels: the command's own, no number of the game. */
+export const SMALL_SIDE = 240;
+
+/**
+ * The small copy's pixels of a point: the window's own (`pxPerPt`), made smaller as its sides are, so the copy
+ * is the same window IN POINTS and the window rule gives it the window's own family (LR515: the iPad's family
+ * is given only from a scale up; a copy told at one pixel a point was a small window of points, and of another
+ * family: found Dec 5, 2026, 11:43 AM MT, `--window=ipad` rode nothing).
+ */
+export function scaleOf(win, small, pxPerPt) {
+  const long = Math.max(win.width, win.height);
+  return (pxPerPt * Math.max(small.width, small.height)) / long;
+}
