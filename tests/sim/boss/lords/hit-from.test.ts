@@ -10,13 +10,21 @@
 // the boss's frame holds its own in tests/sim/boss/hit-from.test.ts and reads no lord. Asked here through the
 // module's own door (boss.damage), as hit-flags.test.ts asks the request's marks, for the lord of each land
 // and on each way his frame says a hit: one that leaves him above the gate, one the gate cuts short, one in
-// an opening, the one that kills him. The places are the test's own, read off the body. No number of the
-// game is typed.
+// an opening, the one that kills him. The places are the test's own, read off the body.
+//
+// And the whole way, in the REAL loop (union-ride.ts: createSim with buildModules(), no stand-in): a Siege
+// Sapper put against the lord of each land and killed through the enemies' own door; its Dead Fuse
+// (ENEMIES-behaviours.md l.305, "Heavy to enemies only") strikes the lord by the enemies' request
+// (src/sim/enemies/sapper.ts, blastBodies: the request names the blast's middle) and the event the lords'
+// frame says for it names that middle. A made case, as tests/sim/enemies/sapper-boss-ride.test.ts makes it for
+// the boss's other fights: a lord's fight brings no Sapper of its own. No number of the game is typed.
 import { describe, expect, it, vi } from 'vitest';
 import type { Enemy, EnemyHit, EnemyHitResult, SimEvent, Vec } from '../../../../src/sim/contract/index';
+import { bodyId } from '../../../../src/sim/enemies/index';
 import { hasLord } from '../../../../src/sim/boss/lords/index';
 import { TEST_WEAPON, enter, events, kit, lordBody, lordFixture, own, rideRound, toPhase, until } from './helpers';
 import type { LordFixture } from './helpers';
+import { lordRide } from './union-ride';
 
 /**
  * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
@@ -143,4 +151,51 @@ describe("R113, the lords' frame: `enemyHit.from` is the place a foe's blow came
     expect(a.out.killed).toBe(true);
     holdsPlace(f, a.said, blast, was, 'the killing hit');
   });
+});
+
+/** The Sapper's body by its names in the catalogue (the land's code and the shown name): names, no number. */
+const SAPPER_LAND = 'LA1';
+const SAPPER = 'Siege Sapper';
+
+describe("R113 in the real loop: a Sapper's Dead Fuse against a lord's body says the blast's middle", () => {
+  for (const land of LANDS) {
+    it(`land ${land}: an elite Sapper killed against the lord pops at once; the lord's hit of no weapon says the place it popped at`, () => {
+      const r = lordRide(land, 1);
+      const { state, ctx } = r;
+      // A tick on which a hit lands on him: a card's tell, a target, no shield of a card's own up.
+      r.until(() => r.own().step === 'tell' && !r.own().shielded && r.body().targetable, 'a tell with no shield');
+      const body = r.body();
+      // The Sapper at his rim, on the line from his middle to the knight: the made case.
+      const dx = state.rider.pos.x - body.pos.x;
+      const dy = state.rider.pos.y - body.pos.y;
+      const d = Math.hypot(dx, dy);
+      expect(d).toBeGreaterThan(0);
+      const at: Vec = { x: body.pos.x + (dx / d) * body.radius, y: body.pos.y + (dy / d) * body.radius };
+      const sapper = ctx.modules.enemies.spawn(state, ctx, { body: bodyId(r.sim.data, SAPPER_LAND, SAPPER), form: 'elite', pos: at, hpMult: 1, hp: null, slot: -1 });
+      sapper.pos = { ...at };
+      sapper.prev = { ...at };
+      const lordAt = { ...body.pos };
+      const hp = body.hp;
+      const said = r.events.length;
+      // Killed through the enemies' own door by a weapon of the knight's: the Dead Fuse is the enemies' from there.
+      ctx.modules.enemies.damage(state, ctx, { enemyId: sapper.id, amount: sapper.hp, weapon: r.slot.item, crit: false });
+      expect(body.hp, 'the Dead Fuse reaches the lord').toBeLessThan(hp);
+      r.step();
+      const hits = r.events.slice(said).filter((e): e is HitEvent => e.type === 'enemyHit' && e.id === body.id);
+      expect(hits).toHaveLength(1);
+      const e = hits[0]!;
+      expect([e.weapon, e.source]).toEqual([null, 'enemy']);
+      expect(e.amount).toBeCloseTo(hp - body.hp);
+      // The place the blow came from: where the Sapper popped, a place of the event's own.
+      expect(e.from).toEqual(at);
+      expect(e.from).not.toBe(sapper.pos);
+      expect(e.pos).toEqual(lordAt);
+      // The spark's way (the contract's README: "atan2 of `pos` less `from`"): from the knight's side into the lord.
+      expect(Math.hypot(e.pos.x - e.from!.x, e.pos.y - e.from!.y)).toBeCloseTo(body.radius);
+      expect((e.pos.x - e.from!.x) * dx + (e.pos.y - e.from!.y) * dy).toBeLessThan(0);
+      // The Sapper's own hit, the knight's, says no place of a foe's blow.
+      const own_ = r.events.slice(said).filter((x): x is HitEvent => x.type === 'enemyHit' && x.id === sapper.id);
+      expect(own_.every((x) => !('from' in x) && !('source' in x))).toBe(true);
+    });
+  }
 });
