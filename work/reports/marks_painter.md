@@ -3,6 +3,45 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, B2, the lead's point 6: does any other mark of mine ask the scene a new shape every frame? NO, by a count (Dec 5, 2026, 5:39 AM MT)
+
+The lead's ruling of 5:37 AM MT on sheet 4 (8dca72d9; the look stands, picks 42 to 46 taken, C3 yes, C1 a
+row of Phase 3's look list with its cure `FUSE.stitchStep` 0, to be looked at IN MOTION once the word is
+wired; no hand-in now), point 6: "say in the report whether the caltrop patch's arc or any other mark of
+yours asks the scene the same way, by a count and not by reading."
+
+**MEASURED, `tests/world/marks/shapes-asked.test.ts` (new; 34 tests, 34 passed, alone, 5:38 AM MT; tsc exit
+0 after it).** Every mark of this part is laid over its whole life at 158 moments and at 1,572, and the
+distinct shapes the scene would keep for it are counted (its key `<shape>:<p0>:<p1>` of an `annulus` and
+a `sector`). A mark that asks by the moment has more of them the finer its life is cut. NONE DOES: every
+count is the same at both.
+
+| The mark over its life | shapes asked, at 158 and at 1,572 moments |
+|---|---|
+| a disk: tell, strike | 4, 3 |
+| a ring: tell, strike | 39, 5 |
+| a cone: tell, strike | 9, 9 |
+| a ring with its gap, tell | 35 |
+| a lane, square ends and round ends, tell | 3, 2 |
+| an event's ring with its gap, and its landing ring, tell | 39, 4 |
+| the pale line above the bodies: of a disk, of a cone | 1, 3 |
+| THE CALTROP PATCH, lying: alone, and one of a cast of four | 3, 3 |
+| the Great Barrel's ring with its fuse marks, tell | 32 |
+| an entry mark; a solid's tell; a neutral mark (plain, spark, aura, spot, bracket), tell and live | 0 each |
+| a boss's ring: warning, fight, dead | 5, 5, 5 |
+
+The patch's arc and the cast's one arc are straight pieces (`arcLine`): they ask none. The 39 and 35 of a
+ring's tell are the steps its advancing fill is held to, not moments. A test of each row holds the two
+counts equal and under the scene's 96, and one test holds that every row lays paint (none counts 0 for
+laying nothing). NOT red first: a measure and a guard written after the fact; that it WOULD be red on the
+fuse marks' first cut is STATED (the same count in fuse.test.ts was red there: 4,357).
+
+**What the count shows beside the question, STATED (a sum of rows; no scene was run).** The scene keeps 96
+such shapes (`src/scenes/level/view.ts` l.64) and lets ALL go once it holds more. One mark stays under it;
+three different big marks told at once do not (a ring 39 + a ring with its gap 35 + the Great Barrel 32 =
+106; rings of other sizes ask other shapes). That is as it was before this rev and costs remaking shapes,
+not a wrong picture; whether it costs a frame is not measured. The scene's, not mine: named here.
+
 ## LAND 1, B2: the fuse marks' SECOND SHEET: cord, ash, bead, caps (Dec 5, 2026, 5:11 to 5:35 AM MT)
 
 For the lead's ruling of 5:11 AM MT on sheet 3 (31df349f): "THE THREE LONG ARCS STAY ... with four mends
