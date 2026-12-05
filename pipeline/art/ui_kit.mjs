@@ -141,7 +141,16 @@ export function titlePaintingAt(family, root = ROOT) {
 function titleStoodFor(root) {
   return { ...Object.fromEntries(familiesOf(root).map((family) => [titlePaintingAt(family, root), TITLE_ROW(family)])), [TITLE_RIDER_AT]: TITLE_RIDER };
 }
-export const STOOD_FOR = { ...DEFEAT_STOOD_FOR, ...titleStoodFor(ROOT) };
+/**
+ * `STOOD_FOR` IS THE DEFEAT'S LIST ALONE, as it stood before KIT 31: the app's binder holds its own list to it
+ * (src/ui/binders/results.ts `ART_OF`; tests/app/defeat-art.test.ts: "the binder reads the kit's own list of the
+ * placeholders that stand for a part"), and KIT 31 had laid the Title's placeholders into the same name, which
+ * turned that test red (MEASURED in the whole run on 6e3ec117, Dec 5, 2026: 2 failed). The Title's are a list
+ * of their own, `TITLE_STOOD_FOR`, for the binder that will lay them (R132); the kit reads both (`EVERY_STOOD_FOR`).
+ */
+export const STOOD_FOR = DEFEAT_STOOD_FOR;
+export const TITLE_STOOD_FOR = titleStoodFor(ROOT);
+export const EVERY_STOOD_FOR = { ...STOOD_FOR, ...TITLE_STOOD_FOR };
 /**
  * KIT 29, PARTS DRAWN FOR AN ELEMENT'S ROLE (the lead's question of Dec 4, 2026, 11:03 PM MT, (B): the probe of
  * T44 found that Settings, Sound draws a name and a value and no slider, track or switch). A carried layout asks
@@ -617,7 +626,7 @@ export function asksOf(root = ROOT) {
       const walk = (e) => {
         standIn(e, screen);
         if (typeof e.part === 'string') add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
-        else if (typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name)) add(STOOD_FOR[e.name], 'part', undefined, screen);
+        else if (typeof e.name === 'string' && Object.hasOwn(EVERY_STOOD_FOR, e.name)) add(EVERY_STOOD_FOR[e.name], 'part', undefined, screen);
         roled(e, screen);
         if (typeof e.icon === 'string') icon(e, screen);
         for (const c of e.children ?? []) walk(c);
@@ -651,8 +660,8 @@ export function asksOf(root = ROOT) {
         standIn(e, screen);
         roled(e, screen);
         if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
-        // A placeholder that stands for a part (STOOD_FOR: the Title's painting and its rider) asks that part on a screen outside the order too.
-        else if (e.part === undefined && typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name)) add(STOOD_FOR[e.name], 'part', undefined, screen);
+        // A placeholder that stands for a part (EVERY_STOOD_FOR: the Title's painting and its rider) asks that part on a screen outside the order too.
+        else if (e.part === undefined && typeof e.name === 'string' && Object.hasOwn(EVERY_STOOD_FOR, e.name)) add(EVERY_STOOD_FOR[e.name], 'part', undefined, screen);
         else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
         else if (typeof e.part === 'string' && held.has(e.part)) asks.get(e.part).bare = true;
         if (typeof e.icon === 'string') icon(e, screen);
@@ -914,8 +923,8 @@ export function holdsOf(root, parts) {
       const moment = at > 0 ? stem.slice(0, at) : stem;
       const stands = runScreens.has(screen) || (over.has(screen) && (over.get(screen) === null || over.get(screen).includes(moment)));
       const walk = (e) => {
-        // A placeholder that stands for a part (STOOD_FOR) holds that part's picture where it stands, as the part will.
-        const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name) ? STOOD_FOR[e.name] : e.part;
+        // A placeholder that stands for a part (EVERY_STOOD_FOR) holds that part's picture where it stands, as the part will.
+        const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(EVERY_STOOD_FOR, e.name) ? EVERY_STOOD_FOR[e.name] : e.part;
         // An icon named by a path into the record's part pictures holds that part's picture (iconName), as asksOf reads it.
         // An element that asks a part by its role alone (ROLED) holds the role's part's pictures, every state's.
         const byRole = roledOf(e);

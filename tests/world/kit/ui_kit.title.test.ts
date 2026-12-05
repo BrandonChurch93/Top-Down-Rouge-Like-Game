@@ -6,7 +6,7 @@
 // on agent/screens-3-ring b2f2ada87: a row whose `window` does not hold the window's family is not loaded at all),
 // so that a window fetches and decodes ONE painting; and the default rider's cut on clear, `art.title.rider`, is a
 // row of every window ("the rider IS a layer", game-plan/SCREENS-menus.md l.86, l.116, l.624; LR382). All are held
-// `menus`: no ride holds one. The placeholders of the carried layouts stand for the rows (STOOD_FOR) until the
+// `menus`: no ride holds one. The placeholders of the carried layouts stand for the rows (TITLE_STOOD_FOR) until the
 // screens name them (kit/REQUESTS.md R132).
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
 
-const { HOLDS, LAYOUTS, ROOT, SIDE_MOST, SRC, STOOD_FOR, build, sizeOf } = kitScript;
+const { HOLDS, LAYOUTS, ROOT, SIDE_MOST, SRC, STOOD_FOR, TITLE_STOOD_FOR, build, sizeOf } = kitScript;
 /** Read as it stands, so that the file fails in its tests and not at its head while the name is not there. */
 const WINDOW_KEY = (kitScript as unknown as { WINDOW_KEY?: string }).WINDOW_KEY;
 
@@ -106,7 +106,7 @@ describe('the Title\'s painting, working pictures, each a row of its window\'s f
       // no ride holds a painting: the weakest word of the three
       expect(row.hold, name).toBe(HOLDS.at(-1));
       // the placeholder that stands for it stands in layouts of that family alone
-      expect((STOOD_FOR as Record<string, string>)[paintingAt(family)], name).toBe(name);
+      expect((TITLE_STOOD_FOR as Record<string, string>)[paintingAt(family)], name).toBe(name);
       const at = standing(paintingAt(family));
       expect([...at.shapes], name).toEqual([family]);
       expect(row.asked_by, name).toEqual([...at.screens].sort());
@@ -142,7 +142,9 @@ describe('the Title\'s painting, working pictures, each a row of its window\'s f
     expect(existsSync(take)).toBe(true);
     if (existsSync(join(ROOT, APPROVED))) expect(readFileSync(take).equals(readFileSync(join(ROOT, APPROVED)))).toBe(true);
     // the layer's box in every family is of the cut's shape (the cut is laid whole, not pulled out of shape)
-    expect((STOOD_FOR as Record<string, string>)[RIDER_AT]).toBe(RIDER);
+    expect((TITLE_STOOD_FOR as Record<string, string>)[RIDER_AT]).toBe(RIDER);
+    // The Defeat's list holds none of the Title's: the app's binder holds its own list to it (tests/app/defeat-art.test.ts).
+    expect(Object.keys(STOOD_FOR as Record<string, string>).filter((n) => Object.hasOwn(TITLE_STOOD_FOR as Record<string, string>, n))).toEqual([]);
     const at = standing(RIDER_AT);
     expect([...at.shapes].sort()).toEqual([...FAMILIES].sort());
     expect(row.asked_by).toEqual([...at.screens].sort());

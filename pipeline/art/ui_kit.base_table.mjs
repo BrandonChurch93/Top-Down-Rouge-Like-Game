@@ -21,7 +21,7 @@
 // Reads no clock and no random number.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { LAYOUTS, OVER_A_RUN, RIDE_OVER, ROOT, SRC, STOOD_FOR, build, iconName, roledOf, sizeOf } from './ui_kit.mjs';
+import { LAYOUTS, OVER_A_RUN, RIDE_OVER, ROOT, SRC, EVERY_STOOD_FOR, build, iconName, roledOf, sizeOf } from './ui_kit.mjs';
 import { HOW, KINDS, drawsOf } from './ui_kit.base_draws.mjs';
 
 const OUT_FILE = 'BASE-TABLE.md';
@@ -125,7 +125,7 @@ async function table(root = ROOT) {
       const when = whenOf(screen, at > 0 ? stem.slice(0, at) : stem);
       if (when === null) continue;
       const walk = (e) => {
-        const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name) ? STOOD_FOR[e.name] : e.part;
+        const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(EVERY_STOOD_FOR, e.name) ? EVERY_STOOD_FOR[e.name] : e.part;
         const byRole = roledOf(e);
         const built = e.part === undefined && typeof e.role === 'string' && Object.hasOwn(BUILT_FOR_ROLE, e.role) ? BUILT_FOR_ROLE[e.role] : [];
         for (const [name, state] of [[stood, e.state], [typeof e.icon === 'string' ? iconName(e.icon, ids) : undefined, undefined], ...(byRole ? byRole.states.map((st) => [byRole.part, st]) : []), ...built.map((b) => [b, undefined])]) {
