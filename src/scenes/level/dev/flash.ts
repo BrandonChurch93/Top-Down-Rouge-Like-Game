@@ -54,11 +54,30 @@ const mode = {
   sheet: '' as '' | 'stored' | 'made',
   /** The first frame of `pairs` the sheet lays. */
   from: 0,
+  /**
+   * The sheet's frames each in a cell of its own, none over another: what ONE flash frame differs by. Without
+   * it the sheet lays a frame on every body where the body stands, shapes over shapes (a harder thing than
+   * the order's: what each layer differs by adds up where see-through shapes lie over each other).
+   */
+  apart: false,
   /** The scene's sink as the scene made it: the page's patch (which counts, and makes) is taken off. For the times of today. */
   bare: false,
 };
 const laid = { stored: 0, made: 0, keptPart: 0, bodies: 0, sheet: 0 };
 let pairs: { flash: string; key: string }[] = [];
+
+/** The ground the crowd stands on, in L: the least and the greatest place of a body the page has seen. */
+const ground = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+/** The cells of the sheet laid apart: so many across the crowd's ground, as many down as keep a cell square. */
+const CELLS_ACROSS = 12;
+/** A frame laid apart fills this share of its cell at the most, by its diagonal, so that no turn takes it out. */
+const CELL_FILL = 0.9;
+/** The sizes of a frame laid apart, as shares of the largest that fits its cell. */
+const FITS = [1, 0.5, 0.73, 0.31];
+function cells(): { across: number; down: number; side: number } {
+  const side = (ground.x1 - ground.x0) / CELLS_ACROSS;
+  return { across: CELLS_ACROSS, down: Math.max(1, Math.floor((ground.y1 - ground.y0) / side)), side };
+}
 
 /** The sheet's variants, by the body's place in the list: the page's own. */
 const SCALES = [1, 0.5, 1.37, 2.2];
@@ -97,10 +116,12 @@ function wrap(painter: WorldPainter): WorldPainter {
     laid.bodies++;
     if (mode.sheet !== '') {
       if (pairs.length === 0) return;
+      const grid = mode.apart ? cells() : null;
+      if (grid && laid.sheet >= grid.across * grid.down) return;
       const n = laid.sheet++;
       const p = pairs[(mode.from + n) % pairs.length]!;
       const f = frameInfo(p.key)!;
-      const k = SCALES[n % SCALES.length]!;
+      const k = grid ? (grid.side * CELL_FILL * FITS[n % FITS.length]!) / Math.hypot(f.wL, f.hL) : SCALES[n % SCALES.length]!;
       const sx = f.wL * k * (n % 2 === 0 ? 1 : -1);
       const sy = f.hL * k;
       const rot = TURNS[n % TURNS.length]!;
@@ -108,12 +129,22 @@ function wrap(painter: WorldPainter): WorldPainter {
       const alpha = ALPHAS[n % ALPHAS.length]!;
       const add = n % ADD_EVERY === 0;
       const s = sink as PictureSink;
+      // Apart: the frame's middle on the middle of its cell. Else where the body stands, by the frame's own anchor.
+      const HALF = 0.5;
+      const x = grid ? ground.x0 + ((n % grid.across) + HALF) * grid.side : item.x;
+      const y = grid ? ground.y0 + (Math.floor(n / grid.across) + HALF) * grid.side : item.y;
+      const ax = grid ? HALF : f.ax;
+      const ay = grid ? HALF : f.ay;
       // Under the shape, the key's own picture, so that a batch holds pictures and shapes among each other.
-      sink.picture(p.key, item.x, item.y, sx, sy, rot, 0xffffff, 1, f.ax, f.ay);
-      if (mode.sheet === 'made' && s.shapeOf) s.shapeOf(p.key, item.x, item.y, sx, sy, rot, tint, alpha, f.ax, f.ay, add);
-      else sink.picture(p.flash, item.x, item.y, sx, sy, rot, tint, alpha, f.ax, f.ay, add);
+      sink.picture(p.key, x, y, sx, sy, rot, 0xffffff, 1, ax, ay);
+      if (mode.sheet === 'made' && s.shapeOf) s.shapeOf(p.key, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
+      else sink.picture(p.flash, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
       return;
     }
+    if (item.x < ground.x0) ground.x0 = item.x;
+    if (item.x > ground.x1) ground.x1 = item.x;
+    if (item.y < ground.y0) ground.y0 = item.y;
+    if (item.y > ground.y1) ground.y1 = item.y;
     if (!mode.strike) { painter(item, sink); return; }
     const it = item as { flags: number };
     const before = it.flags;
@@ -163,22 +194,19 @@ function zero(): void {
 }
 
 const flashDev = {
-  /** The pairs of the packs held: each stored flash frame of a whole key with the key's own frame. */
-  async pairs(dirs: readonly string[]): Promise<{ flashFrames: number; pairs: number; parts: number; other: number; byPart: Record<string, number> }> {
+  /** The pairs among the frames named (the proof script reads the packs' lists): each stored flash frame of a whole key with the key's own frame, as the packs held have them. */
+  pairs(names: readonly string[]): { flashFrames: number; pairs: number; parts: number; other: number; byPart: Record<string, number> } {
     pairs = [];
     let flashFrames = 0, parts = 0, other = 0;
     const byPart: Record<string, number> = {};
-    for (const dir of dirs) {
-      const json = await (await fetch(`${dir}pack.json`)).json() as { frames: Record<string, unknown> };
-      for (const name of Object.keys(json.frames).sort()) {
-        const at = name.indexOf(FLASH);
-        if (at < 0) continue;
-        flashFrames++;
-        const key = keyOf(name);
-        if (key !== null) { pairs.push({ flash: name, key }); byPart[name.slice(0, at)] = (byPart[name.slice(0, at)] ?? 0) + 1; }
-        else if (PART_LAYERS.some((p) => name.slice(at + FLASH.length).startsWith(p))) parts++;
-        else other++;
-      }
+    for (const name of [...names].sort()) {
+      const at = name.indexOf(FLASH);
+      if (at < 0) continue;
+      flashFrames++;
+      const key = keyOf(name);
+      if (key !== null) { pairs.push({ flash: name, key }); byPart[name.slice(0, at)] = (byPart[name.slice(0, at)] ?? 0) + 1; }
+      else if (PART_LAYERS.some((p) => name.slice(at + FLASH.length).startsWith(p))) parts++;
+      else other++;
     }
     return { flashFrames, pairs: pairs.length, parts, other, byPart };
   },
@@ -193,9 +221,13 @@ const flashDev = {
     }
     return done;
   },
-  set(strike: boolean, made: boolean, sheet: '' | 'stored' | 'made' = '', from = 0, bare = false): void {
+  set(strike: boolean, made: boolean, sheet: '' | 'stored' | 'made' = '', from = 0, bare = false, apart = false): void {
     if (bare && made) throw new Error('The flash page cannot make a shape with its patch taken off');
-    mode.strike = strike; mode.made = made; mode.sheet = sheet; mode.from = from; mode.bare = bare;
+    mode.strike = strike; mode.made = made; mode.sheet = sheet; mode.from = from; mode.bare = bare; mode.apart = apart;
+  },
+  /** The cells of a sheet laid apart, as the crowd's ground gives them (after a picture of the crowd). */
+  cells(): { across: number; down: number; side: number } {
+    return cells();
   },
   /** The canvas as it stands, as a PNG data address: asked in the call that drew it. */
   still(name: string, alpha: number): { url: string; facts: Record<string, number> } {

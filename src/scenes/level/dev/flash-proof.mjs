@@ -32,7 +32,9 @@ const level = 'LA1.1';
 const OUT = 'out/work/scene/flash';
 const SITE = at(`${OUT}/site`);
 const PAGE = '/src/scenes/level/dev/flash.html';
-const PACKS = ['/assets/common/', '/assets/la1/'];
+// The packs the level holds: the shared one and its land's (their lists are read here, from the files the page is served).
+const PACKS = ['common', 'la1'];
+const frameNames = PACKS.flatMap((p) => Object.keys(JSON.parse(readFileSync(at(`public/assets/${p}/pack.json`), 'utf8')).frames));
 const STILL_KIND = 'png';
 
 const rules = await openRules();
@@ -50,7 +52,7 @@ await build({
 // What the server says a file is, by the end of its name (the packs' sheets are the one kind of picture it serves).
 const TYPES = Object.fromEntries([['html', 'text/html; charset=utf-8'], ['js', 'text/javascript; charset=utf-8'], ['json', 'application/json'], ['webp', 'image/webp']].map(([end, type]) => [`.${end}`, type]));
 const server = createServer((req, res) => {
-  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  const path = decodeURIComponent(new URL(req.url, 'http://127.0.0.1/').pathname);
   const dir = path.startsWith('/assets/') ? at('public') : SITE;
   let file = normalize(join(dir, path));
   if (!file.startsWith(dir + sep)) { res.writeHead(403).end(); return; }
@@ -91,7 +93,7 @@ try {
     await page.waitForFunction(() => Boolean(window.sceneDev) && Boolean(window.flashDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the flash page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const world = await page.evaluate((lv) => window.sceneDev.enterWorld(lv), level);
     if (!world.shared || !world.land || world.faults.length) fail(`${name}: the world did not load: ${JSON.stringify(world.faults)}`);
-    const pairs = await page.evaluate((dirs) => window.flashDev.pairs(dirs), PACKS);
+    const pairs = await page.evaluate((list) => window.flashDev.pairs(list), frameNames);
     const wrapped = await page.evaluate(() => window.flashDev.wrap());
     if (wrapped.some((w) => w.startsWith('NO PAINTER'))) fail(`${name}: ${wrapped.filter((w) => w.startsWith('NO PAINTER')).join(', ')}`);
     const load = await page.evaluate(([r]) => window.sceneDev.load('cap', r, 0), [row]);
@@ -124,26 +126,38 @@ try {
     if (crowd.made.made === 0 || crowd.made.stored !== 0) fail(`${name}: ${crowd.made.made} shapes made, ${crowd.made.stored} whole keys left stored`);
     if (w.crowd.texturesMadeByTheFirstMadePicture || w.crowd.texturesFilledByIt || w.crowd.frameBuffersMadeByIt) fail(`${name}: the made picture asked the card for a texture or a frame buffer`);
 
-    // The sheet: every stored flash frame of a whole key beside its key, stored and made.
-    const sheet = await page.evaluate(([n, bodies]) => {
+    // The sheet: every stored flash frame of a whole key over its key, stored and made. APART: each in a cell of
+    // its own, none over another: what one flash frame differs by, the order's term. STACKED: one on every body
+    // where it stands, shapes over shapes: harder than the order's (the layers' differences add up), said, not judged.
+    const sheets = await page.evaluate(([n]) => {
       const f = window.flashDev;
-      const out = { passes: 0, pixelsDiffering: 0, most: 0, overOne: 0, sheetAgainstCrowd: 0, laidStored: 0, laidMade: 0, drawsStored: [], drawsMade: [] };
-      for (let from = 0; from < n; from += bodies) {
-        f.set(false, false, 'stored', from); const s = f.shot('sheet stored', 0.5);
-        f.set(false, false, 'made', from); const m = f.shot('sheet made', 0.5);
-        const c = f.compare('sheet stored', 'sheet made');
-        out.passes++;
-        out.pixelsDiffering += c.differ; out.overOne += c.overOne; out.most = Math.max(out.most, c.most);
-        out.sheetAgainstCrowd += f.compare('sheet stored', 'plain').differ;
-        out.laidStored += s.sheet; out.laidMade += m.sheet;
-        out.drawsStored.push(s.draws); out.drawsMade.push(m.draws);
-      }
+      const run = (apart, each) => {
+        const out = { passes: 0, framesAPass: each, pixelsDiffering: 0, most: 0, overOne: 0, sheetAgainstCrowd: 0, laidStored: 0, laidMade: 0, drawsStored: [], drawsMade: [] };
+        for (let from = 0; from < n; from += each) {
+          f.set(false, false, 'stored', from, false, apart); const s = f.shot('sheet stored', 0.5);
+          f.set(false, false, 'made', from, false, apart); const m = f.shot('sheet made', 0.5);
+          const c = f.compare('sheet stored', 'sheet made');
+          out.passes++;
+          out.pixelsDiffering += c.differ; out.overOne += c.overOne; out.most = Math.max(out.most, c.most);
+          out.sheetAgainstCrowd += f.compare('sheet stored', 'plain').differ;
+          out.laidStored += s.sheet; out.laidMade += m.sheet;
+          out.drawsStored.push(s.draws); out.drawsMade.push(m.draws);
+        }
+        return out;
+      };
+      const grid = f.cells();
+      f.set(false, false, 'stored', 0, false, true);
+      const each = f.shot('sheet stored', 0.5).sheet;
+      const out = { cells: grid, apart: run(true, each), stacked: run(false, f.shot('plain again', 0.5).bodies || 1) };
       f.set(false, false);
       return out;
-    }, [pairs.pairs, load.enemies]);
-    w.sheet = sheet;
-    if (sheet.most > 1) fail(`${name}: the sheet, stored against made: a channel differs by ${sheet.most} of 255 (${sheet.overOne} pixels over 1)`);
+    }, [pairs.pairs]);
+    w.sheet = sheets;
+    const sheet = sheets.apart;
+    if (sheet.laidMade < pairs.pairs || sheet.laidStored !== sheet.laidMade) fail(`${name}: the sheet laid apart holds ${sheet.laidMade} frames made, ${sheet.laidStored} stored, of ${pairs.pairs}`);
+    if (sheet.most > 1) fail(`${name}: the sheet laid apart, stored against made: a channel differs by ${sheet.most} of 255 (${sheet.overOne} pixels over 1)`);
     if (sheet.sheetAgainstCrowd === 0) fail(`${name}: the sheet's picture is the crowd's: the sheet was not drawn`);
+    if (sheets.stacked.most > 1) console.log(`flash proof: SAID ${name}: the STACKED sheet (shapes over shapes, not the order's term), stored against made: a channel differs by ${sheets.stacked.most} of 255 in ${sheets.stacked.overOne} pixels`);
 
     // The times: one picture a call, from outside; the modes in turns of TURN pictures.
     // `today`: the scene's sink as the scene made it. `todayThroughThePatch`: today's stored frames laid through the
@@ -185,7 +199,7 @@ try {
 
     if (a.stills) {
       w.stills = {};
-      for (const [label, set] of [['unstruck', [false, false]], ['stored', [true, false]], ['made', [true, true]], ['sheet-stored', [false, false, 'stored', 0]], ['sheet-made', [false, false, 'made', 0]]]) {
+      for (const [label, set] of [['unstruck', [false, false]], ['stored', [true, false]], ['made', [true, true]], ['sheet-stored', [false, false, 'stored', 0, false, true]], ['sheet-made', [false, false, 'made', 0, false, true]]]) {
         const got = await page.evaluate(([l, s]) => { window.flashDev.set(...s); return window.flashDev.still(`still ${l}`, 0.5); }, [label, set]);
         const bytes = pngBytes(got.url);
         const file = `${OUT}/${name}-${label}.${STILL_KIND}`;
@@ -201,7 +215,7 @@ try {
     if (errors.length) fail(`${name}: the page said: ${errors.join(' | ')}`);
     if (outside.length) fail(`${name}: asked of another site: ${outside.join(', ')}`);
     facts.windows[name] = w;
-    console.log(`flash proof: ${name} ${width}x${height}, cap row ${row}, ${load.enemies} bodies: stored ${w.crowd.flashPicturesStored} flash pictures (+${w.crowd.partFramesKeptStored} of parts), made ${w.crowd.shapesMade} shapes (+${w.crowd.partFramesKeptMade} of parts kept stored); stored against made ${crowd.storedAgainstMade.differ} px differ, most ${crowd.storedAgainstMade.most} of 255; unstruck against stored ${crowd.plainAgainstStored.differ} px; sheet ${sheet.laidMade} frames in ${sheet.passes} passes: ${sheet.pixelsDiffering} px differ, most ${sheet.most}; draw calls unstruck ${crowd.plain.draws}, stored ${crowd.stored.draws}, made ${crowd.made.draws}; a picture ${w.timeMs.today.median} ms today, ${w.timeMs.made.median} ms made (worst ${w.timeMs.today.worst}, ${w.timeMs.made.worst}); textures made by the made way ${end.texturesMade - crowd.mid.texturesMade}, programs ${end.programs - crowd.mid.programs}`);
+    console.log(`flash proof: ${name} ${width}x${height}, cap row ${row}, ${load.enemies} bodies: stored ${w.crowd.flashPicturesStored} flash pictures (+${w.crowd.partFramesKeptStored} of parts), made ${w.crowd.shapesMade} shapes (+${w.crowd.partFramesKeptMade} of parts kept stored); stored against made ${crowd.storedAgainstMade.differ} px differ, most ${crowd.storedAgainstMade.most} of 255; unstruck against stored ${crowd.plainAgainstStored.differ} px; sheet apart ${sheet.laidMade} frames in ${sheet.passes} passes: ${sheet.pixelsDiffering} px differ, most ${sheet.most}; stacked ${sheets.stacked.laidMade} in ${sheets.stacked.passes}: ${sheets.stacked.pixelsDiffering} px, most ${sheets.stacked.most}; draw calls unstruck ${crowd.plain.draws}, stored ${crowd.stored.draws}, made ${crowd.made.draws}; a picture ${w.timeMs.today.median} ms today, ${w.timeMs.made.median} ms made (worst ${w.timeMs.today.worst}, ${w.timeMs.made.worst}); textures made by the made way ${end.texturesMade - crowd.mid.texturesMade}, programs ${end.programs - crowd.mid.programs}`);
     await context.close();
   }
 } finally {
