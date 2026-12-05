@@ -34,8 +34,9 @@ STEM = 'Dusk Knight - Ice of a Freeze over a danger mark, the tick on which the 
 # the sheet's own framing, no number of the game: the margin round the bodies that turn (px of the window), a body's
 # crop (px about its feet: to a side, upward, downward) and how many times it is enlarged
 MARGIN, SIDE, UP, DOWN, TIMES = 220, 70, 100, 40, 4
-# whose data set the stored rides are of (the head they were made on), named on the sheet: the round's cut
-RIDES_OF = ("the round's cut origin/trial/t42", '425af596')
+# whose data set the stored rides are of (the head they were made on), named on the sheet: the join that stores
+# them anew on this round's data has not happened
+RIDES_OF = ('the trial of the round before, origin/trial/t42', '425af596')
 
 
 def differ(a, b):
@@ -84,15 +85,23 @@ def main():
     held = sum(r['heldBodyTicks'] for r in rides)
     plain = sum(r['plainBodyTicks'] for r in rides)
     missile = sum(r['plainByMissileAloneBodyTicks'] for r in rides)
+    places = sum(r['plainByPlacesBodyTicks'] for r in rides)
+    box_only = sum(r['plainByBoxNotByPlaces'] for r in rides)
+    places_only = sum(r['plainByPlacesNotByBox'] for r in rides)
     turns = sum(r['turns'] for r in rides)
     at = most['at']
+    # a ride that does not end as stored (the rules' code of the tree is not the code it was stored on), named on the sheet
+    fell = [r for r in rides if not r['endsAsStored']]
+    if any(r['ride'] == most['ride'] for r in fell):
+        sys.exit('STOPPED: the ride of the pair does not end as stored')
+    short = '' if not fell else ' NOT AS STORED TO ITS END: ' + ', '.join(f"{os.path.basename(r['ride'])[:-5]} ({r['heldBodyTicks']} held body ticks in it)" for r in fell) + ": the rules' code of this round is not the code that ride was stored on; the ride of the pair ends as stored."
     lines = [
         "THE ORDER (the lead's ruling of Dec 4, 2026, 4:12 PM MT, point 3): \"the largest count of held bodies whose look changes in one tick on the stored rides, and one still pair of that tick; if a whole pack turns pale in one tick at a mark's first tick, name it to me with the pair before the hand-in\". The look: over a live danger mark a held body wears NO cluster, the row before its feet at a half and its wash at the whole strength; clear of every mark the cluster and the wash at half. The switch is at once both ways.",
-        f"MEASURED, headless, on the {len(rides)} stored rides (replays/ and judged/, each played on the real loop as stored and ending as stored: {sum(1 for r in rides if r['endsAsStored'])} of {len(rides)}), every held body painted by its own painter into a sink that answers inMark as the scene's does: {held:,} held body ticks, of them {plain:,} with the ice over a mark; a body held on two ticks running whose look is not the same on both: {turns} in all the rides. THE MOST IN ONE TICK: {most['count']} of the {at['held']} held on that tick ({most['ride']}, tick {at['tick']}: {at['toPlain']} to the pale look, {at['back']} back; marks first listed on that tick: {at['marksFirstListedOnThisTick']}). NO WHOLE PACK TURNS IN ONE TICK on these rides. By ride, the most in a tick: {'; '.join(f"{os.path.basename(r['ride'])[:-5]} {r['mostTurns']} (most held on a tick {r['heldMost']})" for r in rides)}.",
-        f"THE FALLBACK'S KNOWN FAULT (the ice pale by a drawn missile alone, no mark under it): {missile} held body ticks on these rides.",
+        f"MEASURED, headless, on the {len(rides)} stored rides (replays/ and judged/, each played on the real loop as stored and ending as stored: {sum(1 for r in rides if r['endsAsStored'])} of {len(rides)}), every held body painted by its own painter into a sink that answers markOver (a box of the ground against the marks' paint) and inMark as the scene's own sink does (src/scenes/level/view.ts): {held:,} held body ticks, of them {plain:,} with the ice over a mark; a body held on two ticks running whose look is not the same on both: {turns} in all the rides. THE MOST IN ONE TICK: {most['count']} of the {at['held']} held on that tick ({most['ride']}, tick {at['tick']}: {at['toPlain']} to the pale look, {at['back']} back; marks first listed on that tick: {at['marksFirstListedOnThisTick']}). NO WHOLE PACK TURNS IN ONE TICK on these rides. By ride, the most in a tick: {'; '.join(f"{os.path.basename(r['ride'])[:-5]} {r['mostTurns']} (most held on a tick {r['heldMost']})" for r in rides)}.",
+        f"THE FALLBACK BESIDE IT (a sink with inMark alone, 12 places a body: the game before the scene's markOver): the same bodies on the same ticks, {places:,} with the ice over a mark; pale by the box and not by places {box_only}, by places and not by the box {places_only}. THE FALLBACK'S KNOWN FAULT (the ice pale by a drawn missile alone, no mark under it): {missile} held body ticks on these rides; by the box a missile changes no look (the script stops on one).",
         "TOP ROW: left the tick before, right the tick of the turn, the same part of the wide window at 100 percent. BOTTOM ROW: each body that turned, before and after, enlarged without smoothing.",
-        "BUILT: the lay BOTH and the switch over a mark (src/world/bodies/ice.ts), on the tree named below; the stills are the real level of land 1, the game's own painted floor and marks, this folder's painters, the ride as stored. NOT BUILT on this page: the knight and the weapons' effects are the scene's stand-ins (their painters are not this folder's); the scene's answer by a box (markOver): the sink answers by places (inMark) here.",
-        f"THE DATA SET: the stored rides are of the data set of {RIDES_OF[0]} ({RIDES_OF[1]}) and the loop refuses them on any other; for this measure and these stills alone src/data of {RIDES_OF[1]} lay over the tree, uncommitted ({M['dataSet'][:12]}). The code that draws is the tree's.",
+        "BUILT: the lay BOTH and the switch over a mark (src/world/bodies/ice.ts), asked of the scene's own markOver (the scene builder's agent/scene-r124 9b1c7fc6, merged into the tree named below); the stills are the real level of land 1, the game's own painted floor and marks, this folder's painters, the scene's own sink, the ride as stored. NOT BUILT on this page: the knight and the weapons' effects are the scene's stand-ins (their painters are not this folder's).",
+        f"THE DATA SET: the stored rides are of the data set of {RIDES_OF[0]} ({RIDES_OF[1]}) and the loop refuses them on any other; for this measure and these stills alone src/data of {RIDES_OF[1]} lay over the tree, uncommitted ({M['dataSet'][:12]}). The code that draws and the rules' code are the tree's." + short,
         f"MEASURED: the two stills differ in {whole:,} px of the window, in {area:,} px of the part shown, and each body's pair differs (least {min(pairs[2:]):,} px).",
         LP.STATUS,
     ]
