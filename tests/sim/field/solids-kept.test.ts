@@ -215,6 +215,28 @@ describe('R125 (2): on every level of the land the kept reading and a fresh buil
     expect(a.window.every((list) => list.length > 0)).toBe(true);
   });
 
+  it('the kept lists are handed out as a build laid them: the pillars and then the walls and gates, each in id order, on every yard', () => {
+    for (const level of COURTS) {
+      const f = fixture(level);
+      const whole = field.solidsNear(f.state, f.ctx, { x: 0, y: 0 }, SPAN + SPAN);
+      const pillars = whole.filter((s) => s.class === 'pillar');
+      const edges = whole.filter((s) => s.class !== 'pillar');
+      expect(whole, `level ${level}`).toEqual([...pillars, ...edges]);
+      expect(pillars.map((s) => s.id)).toEqual(Array.from({ length: PILLARS }, (_v, n) => n));
+      expect(edges.map((s) => s.id)).toEqual(edges.map((s) => s.id).sort((p, q) => p - q));
+      expect(new Set(whole.map((s) => s.id)).size).toBe(whole.length);
+      // The list near the view is in the same order as far as it reaches.
+      f.state.view.x = 0;
+      f.state.view.y = BODY - HALF;
+      field.solidsWindow(f.state, f.ctx);
+      const ids = whole.map((s) => s.id);
+      const seen = (f.state.field.solids ?? []).map((s) => ids.indexOf(s.id));
+      expect(seen.length).toBeGreaterThan(0);
+      expect(seen).toEqual([...seen].sort((p, q) => p - q));
+      expect(seen).not.toContain(-1);
+    }
+  });
+
   it('a fresh build is a fresh build: after forgetSolids the builders run again, once, at the next ask', () => {
     const f = fixture(COURTS[0]!);
     expect(built(() => { field.solidsNear(f.state, f.ctx, PLACES[0]!, HALF); field.solidsNear(f.state, f.ctx, PLACES[0]!, HALF); })).toEqual(NEVER);
