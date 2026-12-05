@@ -7,6 +7,7 @@
 // setting's name). Nothing of the rules is touched.
 //   node src/world/bodies/dev/lord-still.mjs --seed <seed> --level LA1.10 [--windows wide,phoneUpright]
 //        [--within 1500] [--out out/work/bodies/lord] [--card <the fight's card>] [--each 2] [--nopack]
+//        [--steps tell,strike,recovery] [--stop 3]
 // Writes <out>/lord-<window>-<nn>-p<phase>-<step>[-<k>].png and <out>/LORD.json (each still: its tick, the step,
 // the phase, the tick the step began, the lord's place in px, the px a L, the key his painter laid).
 import { spawnSync } from 'node:child_process';
@@ -31,6 +32,10 @@ const TIMED = { break: { setting: 'lord_phase_break_s', shares: [0.1, 0.5, 0.9] 
 const EACH = typeof a.each === 'string' ? Number(a.each) : 1;
 /** Only the fight of this card (BossFight.card, the data's name of it): every fight of the level where none is named. */
 const CARD = typeof a.card === 'string' ? a.card : null;
+/** --steps tell,strike,recovery: only the stills of those steps (the fight's poses); every step where none is named. */
+const STEPS = typeof a.steps === 'string' ? a.steps.split(',') : null;
+/** --stop 3: the window's ride ends after that many stills (a look at his first cards, not the whole fight). */
+const STOP = typeof a.stop === 'string' ? Number(a.stop) : Infinity;
 
 if (!a.nopack) {
   const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
@@ -78,10 +83,12 @@ try {
       stills.push({ file, window: name, width, height, capRow: row, seed, level, ...step, at: shot.at });
     };
     for (;;) {
+      if (n >= STOP) break;
       const step = await page.evaluate(([w, i]) => window.bodiesDev.rideToPose(w, i), [within, INTO]);
       if (!step) break;
       said.push(`${step.since}:${step.fight}:p${step.phase}-${step.pose}${step.open ? '(open)' : ''}`);
       if (CARD !== null && step.card !== CARD) continue;
+      if (STEPS !== null && !STEPS.includes(step.pose)) continue;
       const key = `${step.fight}-p${step.phase}-${step.pose}${step.open ? '-open' : ''}`;
       seen[key] = (seen[key] ?? 0) + 1;
       if (seen[key] > EACH) continue;
