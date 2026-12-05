@@ -10,6 +10,7 @@ import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksO
 import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim } from '../ui/binders/chest';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
+import { momentOf as foundMoment } from '../ui/binders/found_banner';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
 import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
 import { lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
@@ -360,6 +361,8 @@ export function createCore(options: CoreOptions): Core {
    * rule 9); the moment after the last of them is the card at rest.
    */
   const REVEAL_MOMENTS = ['transformation.moment_1_s', 'transformation.moment_2_s', 'transformation.moment_3_s'] as const;
+  /** The step of a reveal at which its second moment shows (the evolution's beam, R024). */
+  const BEAM_MOMENT = REVEAL_MOMENTS.indexOf('transformation.moment_2_s');
   let menu: ScreenNow = at('title', 'first_ride');
   let fixed: ScreenNow | null = null;
   /** The way back: the screens left to come to this one, the opener last (game-plan/SCREENS-menus.md l.569, "Parent and Back"). */
@@ -418,6 +421,10 @@ export function createCore(options: CoreOptions): Core {
   const formsOf = (family: Family, now: boolean): FormsState => options.forms?.(family, store.textSizePct(), now) ?? 'held';
   /** A Skip pressed on a chest's reveal that the rules have not taken yet. */
   let skipOwed = false;
+  /** The chest whose summary has been said to the sound (F1, R021): once a chest, as its panel first stands. */
+  let summarySaid: number | null = null;
+  /** The banner of the weapon found has been said to the sound in this ride (F1, R003). */
+  let bannerSaid = false;
   /** While the step of `away` runs: where its checkpoint's reason is kept, in place of the save's `checkpoint`. */
   let leaving: { why: string | null } | null = null;
   /** What `away` gave last, until the rules step again by any other road. */
@@ -605,10 +612,13 @@ export function createCore(options: CoreOptions): Core {
     carry = 0;
     relay = null;
     skipOwed = false;
+    summarySaid = null;
+    bannerSaid = false;
     bar = barMemoAtStart(data.level(start.level).fights);
     cues.reset();
     store.countRun();
     sounds.runBegins(start);
+    bannerCue(sim.state);
     core.onRun?.();
   }
 
@@ -1169,6 +1179,10 @@ export function createCore(options: CoreOptions): Core {
         if (next === reveal) return 'none';
         ui.reveal = next;
         ui.revealLeft = 0;
+        // Skip landed on the card at rest (R025: "It plays also when Skip on Moments 1 to 3 lands on the card at
+        // rest"); CONTINUE left the reveal and the summary's panel appears (R021).
+        if (next !== null) sounds.app('evolveShow', 'card');
+        else summaryCue(state);
         return 'screen';
       }
       if (control === 'run.chest.collect') return send({ type: 'prompt', prompt: 'chestCollect' });
@@ -1211,6 +1225,54 @@ export function createCore(options: CoreOptions): Core {
     const length = REVEAL_MOMENTS[next.step];
     ui.reveal = next;
     ui.revealLeft = atRest(next) || length === undefined ? 0 : ticksOf(data.number(length));
+    // R024, "Evolution moment 2 ... On the flash and through the beam": as that moment begins, of an evolution
+    // (a fusion's second moment is the rules' own cue). R025: "As the larger card springs out and settles".
+    // PICK (src/data/sound.json R025 `plays_when` names no kind of change; its trigger is `app.evolveShow`): the
+    // card at rest is said of a fusion as of an evolution, the two being one reveal here (kit/addenda/012 rule 9).
+    if (next.step === BEAM_MOMENT && madeChange(state)?.kind === 'evolve') sounds.app('evolveShow', 'beam');
+    if (atRest(next)) sounds.app('evolveShow', 'card');
+  }
+
+  // THE CUES OF THE CHEST SHOW THAT NEED NO LENGTH (F1; the lead's ruling of Dec 5, 2026, 7:12 to 7:19 AM MT).
+  // Each is said through the sound's door with the trigger and key of the pairing (src/data/sound-triggers.json),
+  // where src/data/sound.json says it plays. The show's own moments (R013 to R020) and their lengths ride T49.
+  /** The chest that stands open and its stage, as plain facts: the rules change the overlay itself in place. */
+  type ChestAt = { id: number; stage: 'reveal' | 'choice' | 'summary' } | null;
+  const chestAt = (state: State): ChestAt => { const open = state.run.overlay; return open !== null && open.kind === 'chest' ? { id: open.chestId, stage: open.stage } : null; };
+  /**
+   * After a step: R004 ("The player presses Skip, or Quick Chests is on: the show jumps to the summary") where the
+   * chest left its reveal or opened past it; R005 ("The chest opens while an evolution or fusion is ready: each
+   * is shown as a choice") where its choice first stands.
+   * PICK (src/data/sound.json R004 `plays_when`; the rules end a reveal at a press alone, src/sim/chests/index.ts
+   * l.331 on): every end of the reveal is a skip today. When the show ends by itself (T49) that end says none.
+   */
+  function chestCues(before: ChestAt, state: State): void {
+    const now = chestAt(state);
+    if (now === null) return;
+    const fresh = before === null || before.id !== now.id;
+    if (now.stage !== 'reveal' && (fresh || before.stage === 'reveal')) sounds.app('chestShow', 'skip');
+    if (now.stage === 'choice' && (fresh || before.stage !== 'choice')) sounds.app('chestShow', 'ready');
+  }
+  /**
+   * R021, "As the summary panel with names, ranks and stat tags appears": once a chest, when its summary stands
+   * with no reveal of a change over it.
+   * PICK (src/data/sound.json R021 `plays_when`): a Redraw lays the same panel again and says none. A replay
+   * holds no CONTINUE (it is no input of the rules, exact-rules D7), so a replayed chest whose change was
+   * revealed says no summary: its reveal stands at rest until the chest is collected.
+   */
+  function summaryCue(state: State): void {
+    const now = chestAt(state);
+    if (now === null || now.stage !== 'summary' || summarySaid === now.id) return;
+    const reveal = ui.reveal ?? null;
+    if (reveal !== null && reveal.chestId === now.id) return;
+    summarySaid = now.id;
+    sounds.app('chestShow', 'summary');
+  }
+  /** R003, "A level opens that lends a found weapon not yet bought: the banner shows the weapon's name and fades": once a ride, as the banner first shows. */
+  function bannerCue(state: State): void {
+    if (bannerSaid || foundMoment(state, ui) === null) return;
+    bannerSaid = true;
+    sounds.app('weaponRevealed');
   }
 
   /** The ends of a slider's groove, as shares of it: none and all. */
@@ -1355,6 +1417,7 @@ export function createCore(options: CoreOptions): Core {
       else if (tick >= open.inputFrom) bodies.push({ type: 'skip' });
     }
     const hadOverlay = state.run.overlay;
+    const chestBefore = chestAt(state);
     const report = sim.step(bodies);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
@@ -1379,6 +1442,7 @@ export function createCore(options: CoreOptions): Core {
     }
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
     if (sim !== null) revealStep(state, report.events);
+    if (sim !== null) { chestCues(chestBefore, state); summaryCue(state); bannerCue(state); }
     // The Runner that got away is the event's alone (the fight's record is gone with it): kept for its notice.
     if (sim !== null) ui.gotAway = gotAwayOf(report.events, state, ui.gotAway);
     if (sim !== null) revealLoan(state);
