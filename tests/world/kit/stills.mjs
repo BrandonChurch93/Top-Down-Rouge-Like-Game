@@ -50,10 +50,19 @@ const AS = AS_AT < 0 ? null : process.argv[AS_AT + 1].split(',').map((pair) => {
 // as thick as the line that stands in for it today.
 const LINE_OF_AT = process.argv.indexOf('--line-of');
 const LINE_OF = LINE_OF_AT < 0 ? null : process.argv[LINE_OF_AT + 1];
+// `--trial <file>` (with `--as`): rows of a part bound in NO row of the game are read beside the register for
+// this trial alone, so that the game's own painter draws a working picture before it is bound (the lead's ruling
+// of Dec 4, 2026, 11:29 PM MT, on the Title's painting: "the four files are bound in NO row of the game: the
+// working sheet first [...] drawn by the games own painter through your tools trial, nothing of src touched").
+// The file gives `parts`: a name, and a row as the register's with `from`, the picture's place in the tree. The
+// register the page is built with is answered with these rows added, and a row's `file` is answered with the
+// bytes of its `from`. Nothing is written under public/ and nothing of src/ is read otherwise than the page does.
+const TRIAL_AT = process.argv.indexOf('--trial');
+const TRIAL = TRIAL_AT < 0 ? null : JSON.parse(readFileSync(at(process.argv[TRIAL_AT + 1]), 'utf8')).parts;
 const AS_LINE = { layout: 'src/ui/layouts/teach_captions/teach_first_chest_summary_computer.json', element: 'Greatsword picture tile' };
 const BY_CODE = ['fill', 'stroke', 'stroke_w', 'cut'];
-const FLAGS = ['--wordless', '--whole', '--without', '--as', '--line-of'];
-const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1));
+const FLAGS = ['--wordless', '--whole', '--without', '--as', '--line-of', '--trial'];
+const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1));
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
 const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
@@ -66,6 +75,13 @@ const FROM_SOURCE = WHOLE !== null || WITHOUT !== null || AS !== null;
 // its picture is there). A file that fails is said, never passed over.
 const REGISTER = 'public/assets/ui/kit/register.json';
 const register = existsSync(at(REGISTER)) ? JSON.parse(readFileSync(at(REGISTER), 'utf8')) : { parts: {}, fonts: {} };
+if (TRIAL !== null) for (const [name, row] of Object.entries(TRIAL)) {
+  if (register.parts[name] !== undefined) throw new Error(`--trial names ${name}, a part the register holds already`);
+  if (!existsSync(at(row.from))) throw new Error(`--trial names ${row.from} for ${name}, no file of the tree`);
+  register.parts[name] = row;
+}
+const TRIAL_FILES = new Map(TRIAL === null ? [] : Object.values(TRIAL).map((row) => [`/assets/ui/${row.file}`, row.from]));
+const KINDS = { '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const kitFiles = new Set([...Object.values(register.parts), ...Object.values(register.fonts)].map((row) => row.file));
 const WAIT_MS = 20000;
 const STEP_MS = 100;
@@ -146,8 +162,19 @@ async function serveWhole() {
     plugins: [{
       name: 'kit-whole-amount',
       enforce: 'pre',
+      // (`--trial`: a trial row's file, answered with the bytes of its picture in the tree, ahead of the page's own files.)
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const from = TRIAL_FILES.get(decodeURIComponent((req.url ?? '').split('?')[0]));
+          if (from === undefined) { next(); return; }
+          res.setHeader('Content-Type', KINDS[from.slice(from.lastIndexOf('.'))] ?? 'application/octet-stream');
+          res.end(readFileSync(at(from)));
+        });
+      },
       transform(code, id) {
         const file = id.split('?')[0];
+        // (`--trial`: the register the page is built with, with the trial's rows beside its own.)
+        if (TRIAL !== null && file.endsWith(`/${REGISTER}`)) { const own = JSON.parse(code); return { code: JSON.stringify({ ...own, parts: { ...own.parts, ...TRIAL } }), map: null }; }
         if (!file.endsWith('.json') || !file.includes('/src/ui/layouts/')) return null;
         // (`--as` first: it may read the line of a child that `--without` leaves out.)
         let whole = AS !== null ? asOf(code) : { text: code, changed: 0 };
