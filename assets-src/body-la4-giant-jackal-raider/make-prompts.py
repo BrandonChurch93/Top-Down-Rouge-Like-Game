@@ -32,14 +32,11 @@ BODY = {
                (233, 'Recovery (3 poses', 'cutin-recovery'), (237, 'Tell (3 poses', 'pounce-tell'),
                (237, 'Recovery (3 poses', 'pounce-recovery')],
     'maxFigures': 4,
-    'words': {
-        'who': ("a huge jackal-headed desert raider, lean, hunched and long-limbed, with pale grey-and-cream fur, tall "
-                "pointed ears, a long snarling muzzle with a band of cracked pale war paint across the snout, bright amber "
-                "eyes, a bushy grey-tipped tail, a tattered indigo waist-wrap with gold trim, a ragged blue neck scarf, a "
-                "pale bone skull trophy strapped to the shoulder nearer the viewer, wrapped shins and clawed feet, and one "
-                "heavy notched curved bronze-gold scimitar in each hand."),
-        'same': ("the same pale grey-and-cream fur, tall ears, war-painted snout, bushy tail, indigo waist-wrap, blue "
-                 "scarf, bone skull trophy on the near shoulder, two heavy notched bronze-gold scimitars and colours"),
+    # The words take 1 of the look was sent with (a take's prompt stays as it was sent). The body's words below are
+    # those of the second take and of every sheet: more upright, the tail high and close (the lead's ruling of
+    # Dec 4, 2026, 3:53 PM MT); the blades broad, in deep shaded bronze with one bright edge, and the war paint a
+    # broad band of deep indigo (the painter's judgement on the reference ground, taken by the lead at 4:00 PM MT).
+    'lookAsked': {1: {
         'look': ("It is the same jackal-headed raider grown huge: lean, hunched and long-limbed, with pale grey-and-cream "
                  "fur, tall pointed ears, a long snarling muzzle with bared teeth, bright amber eyes, a bushy grey-tipped "
                  "tail, a tattered indigo waist-wrap with gold trim, a ragged blue neck scarf, a pale bone skull trophy "
@@ -55,6 +52,45 @@ BODY = {
                  "dust and no grit are painted. Its colours are pale grey, cream, indigo, blue, bone and bronze-gold; there "
                  "is no magenta and no crimson anywhere on it, and the war paint is bone-white, not red. No marks, no signs "
                  "and no letters on anything."),
+    }},
+    'lookReworded': {2: "the lead's ruling of Dec 4, 2026, 3:53 PM and 4:00 PM MT: his keys are asked more upright, tail high "
+                        "and close, the blades broad in deep shaded bronze with one bright edge, the war paint a broad band of "
+                        "deep indigo; a sheet copies its look, so the look is asked in the words every sheet now carries"},
+    'lookAgain': {2: "Mind this above all, since the last try got it wrong: the last try stood hunched and low, with its tail and "
+                     "its blades stretched out to the sides, so that it was wider than it was tall, and its blades were thin "
+                     "and pale. This figure stands upright and is clearly TALLER than it is wide; its tail is up, close behind "
+                     "its back; its two blades are broad and dark."},
+    'words': {
+        'who': ("a huge jackal-headed desert raider, lean and long-limbed, standing upright and tall, with pale grey-and-cream "
+                "fur, tall pointed ears, a long snarling muzzle with a broad band of cracked deep indigo war paint across the "
+                "snout, bright amber eyes, a bushy grey-tipped tail carried high and close behind its back, a tattered indigo "
+                "waist-wrap with gold trim, a ragged blue neck scarf, a pale bone skull trophy strapped to the shoulder nearer "
+                "the viewer, wrapped shins and clawed feet, and one heavy, broad, notched curved scimitar of deep shaded "
+                "bronze in each hand."),
+        'same': ("the same pale grey-and-cream fur, tall ears, indigo war paint on the snout, bushy tail, indigo waist-wrap, "
+                 "blue scarf, bone skull trophy on the near shoulder, two heavy broad scimitars of deep shaded bronze and "
+                 "colours"),
+        'look': ("It is the same jackal-headed raider grown huge: lean and long-limbed, with pale grey-and-cream fur, tall "
+                 "pointed ears, a long snarling muzzle with bared teeth, bright amber eyes, a bushy grey-tipped tail, a "
+                 "tattered indigo waist-wrap with gold trim, a ragged blue neck scarf, a pale bone skull trophy strapped to "
+                 "the shoulder nearer the viewer, wrapped shins and clawed feet. New on the giant: a broad band of cracked, "
+                 "flaking deep indigo war paint across the top of the snout, the colour of its waist-wrap, and its two curved "
+                 "scimitars are heavier and much broader, of deep shaded bronze, dark, with one bright cutting edge and "
+                 "notches along it. Unlike image 1 it stands UPRIGHT and tall: the legs nearly straight, the back straight, "
+                 "the chest out and the head carried high, so that the figure is clearly taller than it is wide. Its tail is "
+                 "raised high and curled up close behind its back, not streaming out. It holds one scimitar in each hand, "
+                 "close to the body: one low in front of the thigh with its point down and forward, the other raised upright "
+                 "beside the far shoulder with its point up."),
+        'gear': ("In every figure: it holds two scimitars, one in each hand, each a heavy, broad curved blade of deep shaded "
+                 "bronze with one bright cutting edge and notches along it, unless the pose says a blade has left the hand; "
+                 "it has no shield and no other weapon; the indigo waist-wrap, the blue scarf and the bone skull trophy on "
+                 "the near shoulder stay on it; it has one tail, two ears and no rider. Only the two eyes are bright, amber; "
+                 "nothing else on it glows. No sand, no dust and no grit are painted. Its colours are pale grey, cream, "
+                 "indigo, blue, bone and deep bronze; there is no magenta and no crimson anywhere on it, and the war paint "
+                 "is deep indigo, not red and not white. No marks, no signs and no letters on anything."),
+        'whole': ("Unless a pose says it is low, it stands upright and tall as in image 1, with its tail carried high and "
+                  "close behind its back; the two scimitars are as broad and as dark as in image 1 in every pose, never "
+                  "thinner and never paler."),
     },
     'pieces': [
         P('move', 'the lope, the card\'s gait', [(225, 'Travels at Run with low, loping forward bounds, tail streaming flat behind and twin curved scimitars held ready')],
@@ -73,12 +109,13 @@ BODY = {
           sheetNote="In the keys of the run a foot that is off the ground stands only a little above the ground line.",
           pick='three keys of the bound (gathered, the bound, the landing); the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624).'),
         P('pace', 'the walk it rests at', [(225, 'Travels at Run with low, loping forward bounds, tail streaming flat behind and twin curved scimitars held ready')],
-          B("These three are keys of its slow stalking walk, hunched, one scimitar low and forward and one cocked back; "
+          B("These three are keys of its slow stalking walk, upright and tall, one scimitar low and forward and one cocked back, "
+            "the tail carried high in a curl close behind the back in all three; "
             "the feet stay on or close to the ground line and the head stays at the same height:",
             ('pace-1', "Walk one: the leg nearer the viewer set forward, its clawed foot flat on the ground line, the far "
-                       "leg back with its heel lifted; the tail hanging in a low curve."),
+                       "leg back with its heel lifted."),
             ('pace-2', "Walk two, passing: standing on the near leg under the body, the far leg lifted a little and bent, "
-                       "passing the standing leg; the tail swung a little to the other side."),
+                       "passing the standing leg; the tip of the raised tail swung a little to the other side."),
             ('pace-3', "Walk three, the opposite step of figure 2: the far leg set forward, flat on the ground line, the "
                        "near leg back behind the body with its heel lifted, its clawed foot clearly in sight at the rear.")),
           gait='Walk',
@@ -91,17 +128,17 @@ BODY = {
             ('entry-2', "Entry two, on all fours: landed low on both feet and on the knuckles of both hands, which "
                         "still grip the scimitars flat against the ground line, the back level, the head up, the "
                         "indigo wrap flared up behind it."),
-            ('entry-3', "Entry three, the snarl: sprung up into a low crouched prowling stance, the knees bent, the "
+            ('entry-3', "Entry three, the snarl: sprung upright into a prowling stance, tall, the knees only a little bent, the "
                         "jaws wide open in a snarl with the teeth bared, the ears forward, both scimitars held out "
                         "low to its sides.")),
           pick='three keys, the card\'s three poses.'),
         P('rest', 'the rest between attacks', [(228, '1: hunched stalking stance, left scimitar low forward, right scimitar cocked back. 2: subtle weight shift from heel to toe')],
           B("These two are its rest between attacks; it stands in the same place in both, at the same height.",
-            ('rest-1', "Rest one: the hunched stalking stance, the weight on the heels, one scimitar held low and "
-                       "forward, the other cocked back behind the shoulder, the tail hanging to one side."),
+            ('rest-1', "Rest one: the upright stalking stance, tall, the weight on the heels, one scimitar held low and "
+                       "forward, the other cocked back behind the shoulder, the tail raised high and close behind the back."),
             ('rest-2', "Rest two, the weight shifts: the same stance with the weight rolled forward onto the toes, "
-                       "both heels a little off the ground line, the head pushed a little forward, the tail swung to "
-                       "the other side.")),
+                       "both heels a little off the ground line, the head pushed a little forward, the tip of the "
+                       "raised tail swung to the other side.")),
           pick='two keys, the card\'s two poses; the sway of the tail, the rags and the glint of the eyes between them are small motion by code.'),
         P('opening', 'the opening pose, winded', [(229, OPENING), (229, '1: drops back onto its haunches, both scimitar tips dragging in the sand, jaws wide and tongue lolling. 2: ribs heave visibly, ears pinned flat, tail curled slack on the floor')],
           B("These two are the same winded, spent pose, breathing in and breathing out; it is open and does not guard "
@@ -141,7 +178,7 @@ BODY = {
             ('cutin-strike-2', "The impact: the front foot landed, both arms torn outward and apart so that the two "
                                "scimitars are flung wide to either side of the body in an open cross-slash, the "
                                "blades against the empty background, the jaws open.")),
-          pick='two keys, the card\'s own count (`game-plan/ENEMIES-behaviours.md` l.157 gives the regular\'s move three; this card dresses it on a travel pose and an impact pose): a QUESTION to the lead, my pick the card.'),
+          pick='two keys, the card\'s own count (`game-plan/ENEMIES-behaviours.md` l.157 gives the regular\'s move three; this card dresses it on a travel pose and an impact pose): the card, RULED by the lead (Dec 4, 2026, 3:53 PM MT).'),
         P('cutin-recovery', 'the recovery of the inherited Giant Cut-in', [(233, 'Recovery (3 poses across 0.60 s): clawed feet skid apart throwing grit; haunches swing back under; head whips toward the knight')],
           B("These three are the recovery after the lunge; it is open, and none of the three looks like a wind-up: the "
             "blades are never crossed.",
@@ -150,7 +187,7 @@ BODY = {
                                  "wide and low."),
             ('cutin-recovery-2', "Recovery two, the haunches swing under: the rear leg stepped in under the hips, the "
                                  "body rising, the arms dropping so that both scimitars hang at its sides."),
-            ('cutin-recovery-3', "Recovery three, the head whips round: standing hunched, the head turned sharply "
+            ('cutin-recovery-3', "Recovery three, the head whips round: standing upright, the head turned sharply "
                                  "back over the near shoulder toward the left, the ears forward, the scimitars low.")),),
         P('pounce-tell', 'the wind-up of Pounce Chain, here Dune-Pack Zigzag', [(237, 'Tell (3 poses before lunge 1): drops belly almost to the sand; claws dig deep launching pits; twin scimitars sweep back along the ribs')],
           B("These three are the wind-up of a chain of three lunges; it stays in one place, lower than in any other "

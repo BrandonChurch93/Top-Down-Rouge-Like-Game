@@ -597,7 +597,7 @@ export function solidSeenThroughShare(): number {
  * is behind it (the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 5: "Q2, the share 0.40 above the foot:
  * KEEP for (a) and (b). For (c), the knight: show his cell at 0.40 and at 0.25, side by side; I pick from
  * the sheet").
- * PICK (until the lead picks from the sheet): the same share as for a mark and a body. To undo: this function.
+ * RULED from the sheet (the lead, Dec 4, 2026, 3:53 PM MT, Q1: 0.40): the same share as for a mark and a body.
  */
 export function solidOverKnightShare(): number {
   return solidSeenThroughShare();
