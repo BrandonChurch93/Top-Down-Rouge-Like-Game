@@ -32,8 +32,9 @@ const body = (id: number): WorldItem => item('enemy', { id, x: id, y: 0, size: 0
 function sinkOf(box: LaidBox | null = BOX): { sink: WorldSink; parts: Part[]; pictures: number[] } {
   const parts: Part[] = [];
   const pictures: number[] = [];
+  const add: WorldSink['add'] = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
   const sink = {
-    add(shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) { parts.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); },
+    add,
     picture(_frame: unknown, x: number) { pictures.push(x); },
     laidBox: (id: number) => (id === MAKER ? box : null),
     now: 1, pointL: POINT_L,
