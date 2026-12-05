@@ -174,7 +174,7 @@ describe('the fact on the real field in the real loop: a barrier raised inside a
             const until = state.clock.tick + ctx.ticks(standS);
             const { x, y } = state.rider.pos;
             const near: BarrierAsk = { shape: solidCircle(x + R * TWO * TWO, y, R), until, owner: 'boss', what: what! };
-            const far: BarrierAsk = { shape: solidCapsule(x + state.view.w, y, R * TWO * TWO, R * TWO, 0), until: until + ctx.ticks(standS), owner: 'enemies' };
+            const far: BarrierAsk = { shape: solidCapsule(x + state.view.w, y, R * TWO * TWO, R * TWO, 0), until: until + ctx.ticks(standS) * TWO, owner: 'enemies' };
             seen(state.clock.tick, raise(state, ctx, near), raise(state, ctx, far));
           }
           real.field.cleanUp(state, ctx);
@@ -188,7 +188,8 @@ describe('the fact on the real field in the real loop: a barrier raised inside a
     let told = { tick: -1, near: -1, far: -1 };
     const makers = withRaise(Math.round(A_WHILE_S * data.stepHz), A_WHILE_S, (tick, near, far) => { told = { tick, near, far }; });
     const run = sim.createSim(structuredClone(start), cfg.seed, CAP_ROW, makers(), { data, buildCommit: '' });
-    // The run stands for three such lengths: the raise after one, the near barrier's end after two.
+    // The run stands for three such lengths: the raise after one, the near barrier's end after two; the far
+    // barrier is raised for three (its end a whole length past the run's), so it stands at the run's last step.
     const steps = Math.round(A_WHILE_S * data.stepHz) * (TWO + 1);
     const stood: { near: number[]; far: number[] } = { near: [], far: [] };
     for (let step = 0; step < steps; step++) {
@@ -212,10 +213,11 @@ describe('the fact on the real field in the real loop: a barrier raised inside a
     expect(near).toMatchObject({ what, owner: 'boss', tick: told.tick, step: stood.near[0], inViewStep: stood.near[0], endStep: stood.near.at(-1)! + 1 });
     expect(far).toMatchObject({ what: null, owner: 'enemies', tick: told.tick, step: stood.far[0], inViewStep: null, endStep: null });
     expect(near.until).toBe(told.tick + Math.round(A_WHILE_S * data.stepHz));
-    // And the same state gives the finders the fact: after the raise's step both stand, one in the view.
+    // And the same state gives the finders the fact: after the raise's step both stand, one in the view (in the
+    // field's order, the newest first: the far one was raised second).
     const again = sim.createSim(structuredClone(file.start), file.seed, file.capRow, makers(), { data, buildCommit: file.buildCommit ?? '' });
     for (let step = 0; step < near.step; step++) again.step([]);
-    expect(factsOf(again.state, near.step)).toMatchObject({ barriers: `${told.near}:${what},${told.far}:`, barriersInView: 1 });
+    expect(factsOf(again.state, near.step)).toMatchObject({ barriers: `${told.far}:,${told.near}:${what}`, barriersInView: 1 });
   });
 
   it('a run of the real rules alone, where no maker raises one, holds none', () => {

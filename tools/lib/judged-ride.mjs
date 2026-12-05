@@ -332,7 +332,9 @@ export function raiseBook() {
         raise.endStep = step;
         open.delete(id);
       }
-      for (const b of now) {
+      // The field lays the newest barrier first (src/sim/field/barriers.ts, raiseBarrier), so two raised in one
+      // step are read from the list's end: the list of raises is in the order they were raised.
+      for (const b of [...now].reverse()) {
         let raise = open.get(b.id);
         if (raise === undefined) {
           raise = { id: b.id, what: b.what, owner: b.owner, step, tick: b.from, until: b.until, x: b.x, y: b.y, inViewStep: null, endStep: null };
