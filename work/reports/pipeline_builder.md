@@ -2,6 +2,16 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 2:50 AM MT: DV57, the words a player reads held clean by a test (tests alone; no move of src/data)
+
+DOES NOT MOVE src/data/MANIFEST.json (data set d9acfedf). One file, tests/data/words-clean.test.ts, 9 tests, on top of DV56 3033ad23.
+
+- WHY: the lead's word of 2:20 AM MT, "a figure of a builder's own probe is STATED until a test holds it". My read of the 808 strings (the block of 1:45 AM MT below) was a scratch script; this test holds it from now on.
+- WHAT IT HOLDS: every string of src/data/text.json (808 today; 172 with a blank, 8 with a plural): not empty; no code mark, bold mark, backslash, tag or planning word (LR and a number, TODO, PROPOSAL); no doubled space, no space at an edge, no space before a stop; its blanks read: each `{name}` a name, each plural of the form the page fills (`{n, plural, one {..} other {..}}`, src/ui/words.ts `fill`) with a branch `other`. Every line of the 72 rank cards (157 lines) names a string of the data and fills exactly the blanks of that string, so no `{name}` reaches a level-up card raw.
+- NO RED FIRST, said plainly: the data was clean, so the test stood green at its first run (2:49 AM MT, 9 passed). That each rule bites is held by five tests that lay the fault into a string of the data found by its shape (a code mark, a bold mark, a backslash, a tag, the empty string; a doubled space, a space at either edge, a space before a stop; a brace lost, a brace too many, a blank of two words; a plural with no `other`) and expect its name.
+- NOT IN IT: the long dash (my scratch read looked for one and found none; no line of the plan I know forbids it, so no rule is invented); spelling (a scratch read of words one letter from a commoner word of the same strings found 61 pairs, each a true word: walls, cranks, shore, hound; STATED, no test); whether each caller of a string passes every blank (the screens' own tests); `pack`, a blank two strings use (`menu.packs.added`, `menu.packs.removed`) and the table of placeholders does not name (the table gives the longest fill for the fit; the screens', not looked into).
+- MEASURED: tsc 0; the test 9 passed.
+
 ## Dec 5, 2026, 2:44 AM MT: DV56, the guard of the reads by place (tests alone; no move of src/data)
 
 DOES NOT MOVE src/data/MANIFEST.json: the data set stays d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a (MEASURED: `npm run data` 0 settings differ, 203 node tests pass; data:check 0). On top of T46's one data sha c688b97e, which holds main 739c642a; no merge added.
