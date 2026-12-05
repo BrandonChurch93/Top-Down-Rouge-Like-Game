@@ -4,7 +4,9 @@
 // is what the built site does not do yet on this branch: it names the painted bodies (`installBodies()`, which
 // names the big ones after the regulars, and `installBig()`, the pack's own door) and enters the packs made of
 // assets-src/ under out/work/. The page reads no clock. On `window.bigDev`:
-//   load(base, more)  the painters named, the packs entered: the bodies' own and the further ones named (`more`);
+//   load(base, more, standing)  the painters named, the packs entered: the bodies' own and the further ones named
+//                 (`more`); told which packs stand in `base` (`standing`, dev/standing.mjs), a body's pack that does
+//                 not stand is named (`absent`) and not entered, and `pick` refuses a body of such a pack by name;
 //   says(mode)    who tells the giant its moment: 'item' (the scene's item alone, as the built site has it
 //                 today: entry, walk, rest, opening, flinch, death), 'rules' (the page hands the painter the
 //                 fight's own state of the rules, state.boss.own: its phase, the tick it ends, its attack and
@@ -33,6 +35,7 @@ import type { GameCalls } from '../../../../capture/game-interface';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../contracts/world';
 import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
+import { packsToEnter } from './packs';
 import { LINES as BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, ogreBody } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment } from '../index';
 import { partKeys } from '../plan';
@@ -49,6 +52,8 @@ const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)
   giantBody(GIANT_SKITTERER_PART), flankerGiantBody(GIANT_JACKAL_PART), heavyGiantBody(GIANT_GOLEM_PART)];
 let GIANT: BigBody = ALL[0]!;
 let LINE = BODIES.find((b) => b.look === GIANT.id)!;
+/** The bodies' packs that do not stand in the folder the page was given (`load`): none until it is told. */
+let ABSENT: string[] = [];
 /** The named elites the page can show; while one is picked, `ELITE` holds it and the page's calls speak of it. */
 const ELITES: readonly EliteBody[] = [captainBody(CAPTAIN_PART), houndmasterBody(HOUNDMASTER_PART)];
 let ELITE: EliteBody | null = null;
@@ -76,6 +81,8 @@ function info(): Record<string, unknown> {
 function pick(look: string): Record<string, unknown> {
   const body = ALL.find((b) => b.id === look), elite = ELITES.find((b) => b.id === look);
   if (!body && !elite) throw new Error(`The page holds no big body "${look}"`);
+  const line = BODIES.find((b) => b.look === look);
+  if (line && ABSENT.includes(line.pack)) throw new Error(`The pack "${line.pack}" of "${look}" does not stand in the folder the page was given: it has no painted look here`);
   says('item');
   if (body) GIANT = body;
   ELITE = elite ?? null;
@@ -83,13 +90,15 @@ function pick(look: string): Record<string, unknown> {
   return info();
 }
 
-async function load(base: string, more: readonly string[] = []): Promise<{ named: number; big: number; entered: string[] }> {
+async function load(base: string, more: readonly string[] = [], standing?: readonly string[]): Promise<{ named: number; big: number; entered: string[]; absent: string[] }> {
   await game.ready;
   const named = installBodies();
   const big = installBig();
-  const packs = ['common', ...new Set([...BODIES.map((b) => b.pack), ...more])];
-  for (const name of packs) await enter(name, base);
-  return { named, big, entered: packs.filter((n) => entered(n)) };
+  // told which packs stand in `base`, the bodies' packs that do not are named and not entered (dev/packs.ts)
+  const packs = packsToEnter(BODIES, more, standing);
+  ABSENT = [...packs.absent];
+  for (const name of packs.enter) await enter(name, base);
+  return { named, big, entered: packs.enter.filter((n) => entered(n)), absent: [...packs.absent] };
 }
 
 /** The fight's own state of the rules, as plain data. */
