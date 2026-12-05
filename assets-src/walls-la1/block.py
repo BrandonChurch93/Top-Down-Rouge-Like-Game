@@ -19,8 +19,9 @@ piece left out"): original/fallen_chunk_t1.png (take 11), its left chunk whole a
 one joined part of the take's paint with the loose stones at its foot (the smaller parts that lie in its box,
 widened). ITS LIP OF THROWN EARTH IS CUT BY SCRIPT (the lead's ruling of Dec 5, 2026, 12:17 PM MT on the
 thirty-fifth sheet: "Q1 YES (the pictures own lip of earth cut from the two standing frames by script, so the
-solids shared shadow shows"): lip() below, and the clods of earth beside it go with it; what stands is the masonry
-and its loose stones, and the body, the scale and the pivot are read on the masonry alone. THE HEAPS, by the lead's ruling of 9:02 AM MT ("ONE TAKE for the
+solids shared shadow shows"): masonry() below, and the clods of earth beside it go with it; what stands is the
+masonry and its loose stones. The body, the scale and the pivot are read on the take's own part, its lip with it,
+as before the cut (the lip is where the take set the ground): the cut moves neither the block's size nor its place. THE HEAPS, by the lead's ruling of 9:02 AM MT ("ONE TAKE for the
 three heaps ...: this chunk's own stone (its grey, its green moss), no piece larger than two of its bricks"):
 original/fallen_heaps_t1.png (take 12): one row of four pictures told apart by the clear columns between them, the
 first the chunk again (painted there to set the take's scale; it is not cut), then the heap of broken pieces, the
@@ -215,7 +216,10 @@ def cut(px_per_l, across, write, said):
     said['lip'] = {}
     for name, b in zip(BLOCKS, blocks):
         own, freed, lip_px = masonry(a, lab, b)
-        body, h, cols, wide, m = body_of(own)
+        # THE BODY, THE SCALE AND THE PIVOT ARE READ ON THE TAKE'S OWN PART, ITS LIP WITH IT, as before the cut: the
+        # lip is where the take set the ground, so the cut moves neither the block's size nor its place, and the
+        # solids' shared shadow lies where the lip lay.
+        body, h, cols, wide, m = body_of(lab == b[5])
         own |= freed
         rows, columns = np.flatnonzero(own.any(axis=1)), np.flatnonzero(own.any(axis=0))
         x0, y0, x1, y1 = int(columns[0]), int(rows[0]), int(columns[-1]) + 1, int(rows[-1]) + 1
@@ -235,6 +239,7 @@ def cut(px_per_l, across, write, said):
         low = int(np.flatnonzero(widths >= wide / 2)[-1]) + 1
         ax = m[0] + (cols[0] + cols[-1] + 1) / 2 - x0
         ay = m[1] + low - FOOT_FLAT * (wide / 2) - y0
+        assert 0 <= ay < y1 - y0, 'the pivot lies in the picture'
         said['lip'][name] = {'cutPx': int(lip_px), 'looseStones': stones + ndimage.label(freed)[1], 'clodsCut': clods, 'earthShareLeft': earth_share(piece)}
         write(name, piece, k, (ax, ay), {'bodyPx': int(wide), 'bodyL': across, 'bodyRows': [int(h * BODY_ROWS[0]) + m[1] - y0, int(h * BODY_ROWS[1]) + m[1] - y0], 'lowRow': m[1] + low - y0, **stone(piece)}, TAKE)
         if name == BLOCKS[0]:
@@ -250,7 +255,7 @@ def cut(px_per_l, across, write, said):
     assert len(runs) == 1 + len(HEAPS), f'the heaps\' take holds {len(runs)} pictures, not {1 + len(HEAPS)}'
     chunk = max((q for q in found if runs[0][0] <= q[0] and q[2] <= runs[0][1]), key=lambda q: q[4])
     assert chunk[4] >= BIG, 'the heaps\' take holds no chunk at its left'
-    wide = body_of(masonry(a, lab, chunk)[0])[3]
+    wide = body_of(lab == chunk[5])[3]
     kh = across * px_per_l / wide
     said['heapScale'] = round(float(kh), 5)
     said['heapChunkBodyPx'] = int(wide)
