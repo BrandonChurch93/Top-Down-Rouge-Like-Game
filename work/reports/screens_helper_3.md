@@ -2,6 +2,67 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## CURE (B) OF THE 2048 PX PACKS: each sheet of a land on the card before its first step, 038090687941ba723ab4de6e671ad3553b458b78 (Dec 4, 2026; written Fri Dec  4 21:21:55 MST 2026 by the machine's clock)
+
+Asked by the sheets builder, 7:34 PM MT; ruled by the lead, 7:36 PM MT, on a loan no wider than: in
+src/app/world.ts the optional word `sheets?` on WorldDoor and the sending inside WorldBoot.begin; in
+src/app/game.ts the one new line after the stage is made; one new test file tests/app/world-card.test.ts.
+Branch `agent/screens-3-card`: 792e69ab (the late asks) + the cut of t43 (af162fd8, then 2e2aa8ec, by merges).
+It rides t44 as one piece with the sheets builder's 2048 lay. MANIFEST unmoved.
+
+- RED 545743b12: `WorldDoor.sheets?(level)`, the type `ToCard` and an empty `WorldBoot.card` named, nothing built;
+  tests/app/world-card.test.ts 7 of 12 red.
+- BUILT 83fb512e: `WorldBoot.card(send)` keeps the renderer's call (and sends at once where a land has answered
+  already); `begin` sends every sheet the door names for the level when the door has answered and before its own
+  promise settles, so the page's wait for the land holds the sending; a sheet that cannot be sent goes to the
+  card at its first drawing, as before; a door without `sheets` and a page without the call work as today. In
+  game.ts one line: `world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); })`.
+- 038090687 is 83fb512e and the cut's newest head (addendum 029, two files of kit/addenda): no code after 83fb512e.
+
+MEASURED (my machine, niced; tsc 0):
+- tests/app/world-card.test.ts 12 of 12 on 83fb512e; tests/app/world-ask 6 and world-boot 12 green beside it.
+- THE WHOLE `npm test` on 038090687, alone but for clock reads and one read of its own log, 8:40:38 to 9:20:49 PM
+  MT: plan-values and tsc passed; 1,126 files, 4 failed, 1,122 passed; tests 20 failed, 17,680 passed, 6 expected
+  fail, 78 skipped, 15 todo. The four red files are of the cut, none of this piece: tests/ui/ride-list.test.ts 15
+  (red by its order until the app tells the list, and on the bare cut for the stored rides' data set too),
+  tests/ui/words-made.test.ts 3, tests/world/sheets/held.test.ts 1, tests/world/sheets/passed.test.ts 1 (the three
+  on the lead's list of 7:34 PM MT). Nothing else red. The run crossed the minute the shared disk stood at 0 B
+  (8:42 to 8:43:40 PM MT, the lead's mail): no line of its log names the disk, and it ended on those reds alone.
+- Build 0, 9:21 PM MT: 3,655 files, 114,098,486 B; hostcheck PASS.
+
+MEASURED ON THE TWO HEADS JOINED, as scratch and never committed (a merge of agent/world-sheets-8 into a head of
+the cut conflicts in public/assets/la1, public/assets/common and pipeline/PICTURE-MEMORY.tsv, which are the
+sheets builder's to remake): the sheets builder's f73df0e5 with this piece's two files of src/app laid on it by
+hand, tsc 0, dist built from it, the tree put back after.
+- tests/doorways/picture-memory-check.mjs, 8:28:29 to 8:32:52 PM MT: PASS, every line. The played peak with the
+  menus shown and the land then loaded: wide 247.8 MB, iPad 238.0, upright phone 223.5, sideways phone 223.4 (the
+  sheets builder's four numbers to the tenth), under the line of 300 and the iPad's tripwire of 290.
+- The check names no step and no frame, so a scratch probe beside it does (the built page, the stored ride
+  la1-1-all-seed-0 whole, 39,096 steps to Victory, a picture every 30 steps, 1,305 pictures; every texImage2D,
+  texSubImage2D, bufferData and bufferSubData of WebGL 2 timed):
+  - WIDE, 8:33:14 to 8:39:44 PM MT: nine pictures of 1,024 px or more on both sides went to the card in the wait
+    for the land (518.4 ms from the ride's asking to the land's answer): 2048x1780 18.8 ms, 2048x2024 30.1,
+    2048x2048 30.3, 2048x2040 12.3, 2048x2028 31.0, 2048x2024 26.5, 2048x2016 25.0, 2048x1832 22.2, 1094x1094
+    12.6. In the first picture: none. After it: no sheet of the land at any step. Longest frame 1,211.3 ms at
+    step 3240 on the HUD (2 buffer calls, 0.1 ms; uploads 0.1 ms); mean frame 270.3 ms; peak 189.5 MB.
+  - IPAD, 8:17:33 to 8:27:04 PM MT: the same nine at step 0 and none after. That run counted the wait for the
+    land into its first picture (the probe's flaw, cured before the wide run); a short second run on the iPad,
+    8:27:56 PM MT, split them: nine in the wait (504 ms), none in the first picture (845 ms), none in the second.
+    Longest frame 1,378.7 ms at step 420 on Level up (4 buffer calls, 0 ms; uploads 56.5 ms); mean 408.8 ms; peak
+    194.5 MB.
+  - THE STALL the sheets builder measured (two calls of bufferSubData holding 43.6 s at one step): NOT SEEN. The
+    longest single buffer call of either ride is 0.2 ms. What this does not prove: a picture was drawn every 30
+    steps, not every step, and two windows of four were ridden; its cause stays UNKNOWN.
+- A FINDING, not a sheet of the land and not cured here: at the first Level up (step 420) pictures of the kit go
+  to the card in the frame that first draws them (wide: 1536x1024 12.7 ms, 1439x917 8.6, 1530x969 6.8 and four
+  smaller; iPad 56.5 ms of uploads in all). They are held by the loader and not fetched (no late ask), but the
+  library lays a held picture on the card at its first drawing. The same call cures it: the kit's held pictures
+  of a ride sent through `card` at the telling. It needs a word of the kit or of the app; asked of the lead.
+
+NOT DONE: after a lost drawing context the sheets are not sent again (the library lays each at its next drawing);
+the wrapper of R119 in world.ts (the app builder's) gives a door without `missing` no `sheets` (the real door
+has both); the phones' numbers are of this machine's windows, a phone itself UNKNOWN.
+
 ## THE LOADER'S COUNT OF LATE ASKS: Kit.late, 5968fed87dab53e85621b713d47188d639f239db (Dec 4, 2026; written Fri Dec  4 19:26:00 MST 2026 by the machine's clock)
 
 Ruled by the lead, 6:32 PM MT: "a number in your loader of the single pictures FETCHED between a ride's telling and
