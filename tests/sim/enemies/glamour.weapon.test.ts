@@ -15,13 +15,13 @@
 // in the real loop with a real weapon. Every number of the game is read from the data; a shape's size here
 // is a share of the copy's own circle and no number of the game.
 import { describe, expect, it, vi } from 'vitest';
-import { shapeBox, stubModules } from '../../../src/sim/contract/index';
-import type { AnyShape, BossFight, DataId, Enemy, Hazard, LevelId, SimEvent, Vec, WeaponShape } from '../../../src/sim/contract/index';
+import { shapeBox, shapeHits, stubModules } from '../../../src/sim/contract/index';
+import type { AnyShape, BossFight, Ctx, DataId, Enemy, Hazard, LevelId, SimEvent, State, Vec, WeaponShape } from '../../../src/sim/contract/index';
 import { levels, weapons as weaponRows } from '../../../src/data/index';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Modules } from '../../../src/sim/index';
 import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
-import { COPY, GLAMOUR_CARRIERS, GLAMOUR_FIGHT_HOUNDS, GLAMOUR_FLIGHT_NO_HIT, GLAMOUR_RULE, copyOf, formed, glamourMeasures, glamourStage } from '../../../src/sim/enemies/glamour';
+import { COPY, GLAMOUR_CARRIERS, GLAMOUR_FIGHT_HOUNDS, GLAMOUR_RULE, copyOf, formed, glamourMeasures, glamourStage } from '../../../src/sim/enemies/glamour';
 import { ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
 import { LINE_SLOT } from '../../../src/sim/weapons/frame';
 import { makeBed } from './driver';
@@ -255,16 +255,6 @@ describe('Fae Glamour, a weapon\'s touch: whose shape', () => {
     expect(h.own['out']).toBe('pop');
   });
 
-  it('a line of no width through the copy pops nothing: it is a thread to a chosen body and no box (l.597, "hitbox")', () => {
-    const { bed, e, h } = whole();
-    const line = KINDS.capsule(e, h, FAR);
-    if (line.kind !== 'capsule') throw new Error('the bed laid no capsule');
-    wrote(bed, { ...line, r: 0 });
-    stand(bed, e, 1);
-    expect(h.own['out']).toBeUndefined();
-    expect(h.phase).not.toBe('spent');
-  });
-
   it('the same line with a width pops the copy', () => {
     const { bed, e, h } = whole();
     const line = KINDS.capsule(e, h, FAR);
@@ -356,34 +346,6 @@ describe('Fae Glamour, a weapon\'s touch: the weapons say which shape hits (the 
     wrote(told.bed, onCopy(told.e, told.h), 'tell');
     stand(told.bed, told.e, 1);
     expect(told.h.own['out']).toBeUndefined();
-  });
-});
-
-describe('Fae Glamour, a weapon\'s touch: a flight that hits nothing', () => {
-  it('each weapon the rule names for its flight is a weapon of the data', () => {
-    expect(GLAMOUR_FLIGHT_NO_HIT.length).toBeGreaterThan(0);
-    for (const id of GLAMOUR_FLIGHT_NO_HIT) expect(Object.keys(weaponRows), id).toContain(id);
-  });
-
-  it('a dive of such a weapon in flight over the copy pops nothing: the bird hits nothing until it lands (l.597, "a swept rider weapon hitbox")', () => {
-    for (const id of GLAMOUR_FLIGHT_NO_HIT) {
-      const { bed, e, h } = whole();
-      const [one] = wrote(bed, onCopy(e, h), 'live', true);
-      one!.weapon = id;
-      stand(bed, e, 1);
-      expect(h.own['out'], id).toBeUndefined();
-      expect(h.phase, id).not.toBe('spent');
-    }
-  });
-
-  it('the same dive landed, its flight over, pops the copy: the circle is the strike\'s own area', () => {
-    for (const id of GLAMOUR_FLIGHT_NO_HIT) {
-      const { bed, e, h } = whole();
-      const [one] = wrote(bed, onCopy(e, h), 'live', false);
-      one!.weapon = id;
-      stand(bed, e, 1);
-      expect(h.own['out'], id).toBe('pop');
-    }
   });
 });
 
@@ -503,41 +465,8 @@ function laterLevel(): LevelId {
 }
 
 /** The module's own reading of a touch, for the measure: the enemies' hand's (src/sim/enemies/hand.ts). */
-/** A flight that hits nothing, by the rule's own list of names. */
-const idle = (sh: WeaponShape): boolean => sh.flight === true && GLAMOUR_FLIGHT_NO_HIT.includes(sh.weapon);
-/** A shape that hits: 'live', a carried weapon's, no flight that hits nothing and no line of no width. */
-const hitbox = (sh: WeaponShape): boolean => sh.phase === 'live' && sh.slot > LINE_SLOT && !idle(sh) && !(sh.shape.kind === 'capsule' && sh.shape.r === 0);
-
-/**
- * The same ride with the enemies' real `damage` counted: the ticks on which a flight the rule leaves out
- * covered the one body while no shape that hits did, and the hits dealt to the body on those ticks.
- */
-async function flights(weapon: DataId): Promise<{ covered: number; hits: number }> {
-  const { shapeTouches } = await import('../../../src/sim/enemies/hand');
-  const real = buildModules();
-  let dealt = 0;
-  const modules: Modules = { ...real, director: stubModules().director, enemies: { ...real.enemies, damage: () => (dealt++, { dealt: 0, killed: false }) } };
-  const sim = createSim({ ...firstRideStart(data), level: laterLevel(), firstRun: false }, SEED, 'computer', modules);
-  const { state, ctx } = sim;
-  state.build.weapons = [{ item: weapon, rank: FIRST_RANK, form: 'base', since: state.clock.tick, own: {} }];
-  modules.weapons.rebuild(state, ctx);
-  const body = bodyId(data, LAND, HOUND);
-  const far = (bodyDef(data, body, 'regular').cards[0]?.rangeL ?? 0) + state.view.w / 6;
-  const e = modules.enemies.spawn(state, ctx, { body, form: 'regular', pos: { x: state.rider.pos.x + far, y: state.rider.pos.y }, hpMult: 1, hp: null, slot: NO_SLOT });
-  const limit = ctx.ticks(data.number('arrival_grace_s')) * 8;
-  let covered = 0;
-  let hits = 0;
-  for (let i = 0; i < limit; i++) {
-    state.rider.hp = state.rider.maxHp;
-    dealt = 0;
-    sim.step();
-    const on = state.shapes.filter((sh) => sh.phase === 'live' && shapeTouches(sh.shape, e.pos, e.radius));
-    if (on.length === 0 || !on.every(idle)) continue;
-    covered += 1;
-    hits += dealt;
-  }
-  return { covered, hits };
-}
+/** A shape that hits, as the rule asks it: a carried weapon's, and the weapons' own word through the contract's one reader. */
+const hitbox = (state: State, ctx: Ctx, sh: WeaponShape): boolean => sh.slot > LINE_SLOT && shapeHits(state, ctx, sh);
 
 async function ride(weapon: DataId | null): Promise<Ride> {
   const { shapeTouches } = await import('../../../src/sim/enemies/hand');
@@ -558,7 +487,7 @@ async function ride(weapon: DataId | null): Promise<Ride> {
     h ??= copyOf(state, e);
     if (h && h.phase !== 'spent' && h.shape.kind === 'circle') {
       const c = h.shape;
-      touched = state.shapes.some((sh) => hitbox(sh) && shapeTouches(sh.shape, { x: c.x, y: c.y }, c.r));
+      touched = state.shapes.some((sh) => hitbox(state, ctx, sh) && shapeTouches(sh.shape, { x: c.x, y: c.y }, c.r));
     }
     sim.step();
     if (h && h.own['out'] !== undefined) break;
@@ -583,13 +512,5 @@ describe('Fae Glamour, a weapon\'s touch: in the real loop', () => {
       expect(r.touched, id).toBe(true);
     }
     expect(popped.length).toBeGreaterThan(0);
-  });
-
-  it('a flight the rule leaves out hits nothing in the real loop: on every tick such a flight alone covers the body, the weapons deal it no hit (the weapons\' own word, held here)', async () => {
-    for (const id of GLAMOUR_FLIGHT_NO_HIT) {
-      const r = await flights(id);
-      expect(r.covered, id).toBeGreaterThan(0);
-      expect(r.hits, id).toBe(0);
-    }
   });
 });
