@@ -5,8 +5,8 @@ where the game lays the block falling and cracked").
 
   WAS: the pictures of agent/world-floors 857ac0ab packed into out/work/floors/assets-before (the three files of that
        tree checked out, packed, checked out back; `make.py --check` 0 after it);  NOW: the tree's own, out/work/floors/assets.
-  node tests/world/floors/dev/block-game-still.mjs --windows wide,phoneUpright --ends 3 --after 36 --pack <pack> --packed --out out/work/floors/crack-{was,now}
-  node tests/world/floors/dev/block-game-still.mjs --windows wide,phoneUpright --ends 3 --after 36 --packed --bare --out out/work/floors/crack-bare
+  node tests/world/floors/dev/block-game-still.mjs --windows wide,phoneUpright --ends 3 --after 36 --laned 24,48,66,84 --pack <pack> --packed --out out/work/floors/crack-{was,now}
+  node tests/world/floors/dev/block-game-still.mjs --windows wide,phoneUpright --ends 3 --after 36 --laned 24,48,66,84 --packed --bare --out out/work/floors/crack-bare
   node tests/world/floors/dev/block-game-still.mjs --windows wide,phoneUpright --level 7 --held --pack <pack> --packed --out out/work/floors/held-{was,now}
   node tests/world/floors/dev/block-game-still.mjs --windows wide,phoneUpright --level 7 --held --packed --bare --out out/work/floors/held-bare
   python3 assets-src/walls-la1/proof39.py "<a fresh eye would fault>" "<what is seen>"
@@ -31,8 +31,8 @@ IT PROVES BEFORE IT WRITES, for each window:
     against the drawn block's edge (MEASURED on the still);
   - THE CRACKS: on the still of a block a lane ended at, the whole block's frame (the files of WAS for WAS, of NOW
     for NOW) is laid on the bare still at the place, moved by up to NUDGE px to where it fits best, and the px of
-    the still as built that are darker than it by more than DARK of 255 are counted; the same reading on the still of
-    the whole block is the reading's own noise; asserted: NOW counts more px than WAS, and each is read cracked
+    the still as built that are darker than it by more than each of DARKS of 255 are counted; the same reading on the still of
+    the whole block is the reading's own noise; asserted: NOW counts more px than WAS at each, and each is read cracked
     (proof37.nearer).
 It writes proof/thirty-ninth-sheet.json beside the pages."""
 import io, json, os, subprocess, sys
@@ -54,12 +54,13 @@ ZOOM = 3
 # The script's own, none a number of the game, in L about the block's place (left, up, right, down).
 HELD = (1.4, 2.2, 1.4, 1.6)
 CLOSE = (1.0, 1.0, 1.0, 0.9)
-NUDGE, DARK = 2, 20              # px each way a frame is moved to where it fits a still best; a px is a crack's where it is darker than the whole block's by more than this of 255
-LATE = 2                         # the cracked block is read so many ticks before its end
+NUDGE, DARKS = 2, (20, 60)       # px each way a frame is moved to where it fits a still best; a px is counted where it is darker than the whole block's by more than each of these of 255 (the second: as dark as a crack)
+LATE = 66                        # the cracked block is read so many ticks after a lane ended at it
 ALIKE = 1.5                      # px: the two edges of the box moved alike to within this
 MAIN = 'c2535c667522c30a533a7c697ab913909764f26d'
 WAS = '857ac0abd0fe6524ddc4529c8902ca966e7060b2'
 SCENE = 'f58369b810eed3802ad4f40a2295a1e0617b539b'
+KEY = 'px_darker_than_the_whole_block_by_more_than'
 RING_BLOCK, RING_RIDER = (255, 0, 255), (0, 255, 255)
 
 
@@ -109,8 +110,8 @@ def one_ride(rides, win, kind):
 
 def cracks(now, bare, tick, x, y, part):
     """The px of the still as built that are darker than the whole block's frame laid on the bare still at the place
-    (moved by up to NUDGE px each way to where it fits best over the frame's own px), by more than DARK of 255 (the
-    mean of the three channels), counted over the px the frame covers by more than half."""
+    (moved by up to NUDGE px each way to where it fits best over the frame's own px), by more than each of DARKS of 255
+    (the mean of the three channels), counted over the px the frame covers by more than half."""
     cx, cy = now.px(tick, x, y)
     X0, Y0, X1, Y1 = now.box(tick, x, y, p37.REACH)
     a, b = now.pic(tick)[Y0:Y1, X0:X1].astype(np.float32), bare.pic(tick)[Y0:Y1, X0:X1].astype(np.float32)
@@ -125,8 +126,8 @@ def cracks(now, bare, tick, x, y, part):
             built = a[y0:y0 + h, x0:x0 + w]
             solid = alpha[..., 0] > 0.5
             fit = float(np.abs(comp - built).max(axis=2)[solid].mean())
-            if best is None or fit < best[0]: best = (fit, int(((comp.mean(axis=2) - built.mean(axis=2) > DARK) & solid).sum()), int(solid.sum()))
-    return {'px_darker_than_the_whole_block': best[1], 'of_the_px_the_frame_covers': best[2], 'of_100': round(100 * best[1] / best[2], 1)}
+            if best is None or fit < best[0]: best = (fit, [int(((comp.mean(axis=2) - built.mean(axis=2) > d) & solid).sum()) for d in DARKS], int(solid.sum()))
+    return {'px_darker_than_the_whole_block_by_more_than': dict(zip(map(str, DARKS), best[1])), 'of_the_px_the_frame_covers': best[2]}
 
 
 def ringed(r, tick, x, y, reach, zoom, rings):
@@ -189,10 +190,9 @@ def main():
         assert not np.array_equal(was.pic(t), now.pic(t)), (win, 'whole: WAS and NOW are equal')
         w['crack']['whole'] = {'tick': t, 'block': n, 'x': blk['x'], 'y': blk['y']} | {side: {'box': p37.box_of(r, bare, t, blk['x'], blk['y']), 'reading': cracks(r, bare, t, blk['x'], blk['y'], parts[side]),
                                                                                     'nearer': p37.nearer(r, bare, t, blk['x'], blk['y'], parts[side])} for side, r in (('was', was), ('now', now))}
-        # the block a lane ended at, at the still LATE (the script's own) ticks before its end: the lane's own mark has gone from over it
-        late = [(g, int(s.split('-')[0][1:])) for s, g in sorted(now.by.items()) if s.endswith(f'-end-{LATE}')]
-        g, bn = next(((g, n) for g, n in late if next(b for b in g['sky']['blocks'] if b['id'] == n)['lanedAt'] >= 0), (None, None))
-        assert g is not None, (win, 'no lane ended at a block the ride followed to its end')
+        # the block a lane ended at, LATE (the script's own) ticks after: the lane's own mark no longer lies over it
+        g, bn = next(((g, int(s.split('-')[0][1:])) for s, g in sorted(now.by.items()) if s.endswith(f'-laned+{LATE}')), (None, None))
+        assert g is not None, (win, 'no lane ended at a block')
         blk = next(b for b in g['sky']['blocks'] if b['id'] == bn)
         t = g['fight']['tick']
         assert blk['lanedAt'] >= 0 and not np.array_equal(was.pic(t), now.pic(t)), (win, 'cracked: WAS and NOW are equal')
@@ -202,7 +202,7 @@ def main():
         for side in ('was', 'now'):
             assert c[side]['nearer']['block_cracked'] < c[side]['nearer']['block_whole'], (win, side, 'the block a lane ended at is not read cracked', c[side])
             assert w['crack']['whole'][side]['nearer']['block_whole'] < w['crack']['whole'][side]['nearer']['block_cracked'], (win, side, 'the whole block is not read whole')
-        assert c['now']['reading']['px_darker_than_the_whole_block'] > c['was']['reading']['px_darker_than_the_whole_block'], (win, 'the cracks are not more', c)
+        for d in map(str, DARKS): assert c['now']['reading']['px_darker_than_the_whole_block_by_more_than'][d] > c['was']['reading']['px_darker_than_the_whole_block_by_more_than'][d], (win, d, 'the cracks are not more', c)
     os.makedirs('/tmp/g/p39', exist_ok=True)
     json.dump(numbers, open('/tmp/g/p39/numbers.json', 'w'), indent=1)
 
@@ -216,9 +216,8 @@ def main():
                 f"NOW {a['now']['upper_edge_over_the_place_L']} L over and {a['now']['lower_edge_under_the_place_L']} L under: the picture moved down {h['the_picture_moved_down_L']} L, both edges alike; the rules' solid reaches {a['the_block_by_the_rules']['r']} L each way. "
                 f"THE HELD KNIGHT (his place by the rules, STATED; the edge MEASURED): from above he is held {-a['the_knight_under_the_blocks_place_L']} L over the block's place, the ground between his place and the picture's upper edge WAS {a['ground_between_the_knights_place_and_the_pictures_upper_edge_L_was']} L, NOW {a['ground_between_the_knights_place_and_the_pictures_upper_edge_L_now']} L; "
                 f"from below (tick {b['tick']}) he is held {b['the_knight_under_the_blocks_place_L']} L under it, the ground between the picture's lower edge and his place WAS {b['ground_between_the_pictures_lower_edge_and_the_knights_place_L_was']} L, NOW {b['ground_between_the_pictures_lower_edge_and_the_knights_place_L_now']} L. "
-                f"THE CRACKS ({c['level']}, {c['px_per_L']} px a L; the three rides are one at all {c['stills']} stills): the block {cc['block']} at tick {cc['tick']}, {cc['ticks_after_the_lane_ended_at_it']} ticks after a lane ended at it and {LATE} before its end, the px of the still darker than the whole block's frame laid at the place by more than {DARK} of 255: "
-                f"WAS {cc['was']['reading']['px_darker_than_the_whole_block']:,} of {cc['was']['reading']['of_the_px_the_frame_covers']:,} ({cc['was']['reading']['of_100']} of 100), NOW {cc['now']['reading']['px_darker_than_the_whole_block']:,} of {cc['now']['reading']['of_the_px_the_frame_covers']:,} ({cc['now']['reading']['of_100']} of 100); "
-                f"the same reading on the whole block {cw['block']} at tick {cw['tick']} (the reading's own noise): WAS {cw['was']['reading']['px_darker_than_the_whole_block']:,}, NOW {cw['now']['reading']['px_darker_than_the_whole_block']:,}. "
+                f"THE CRACKS ({c['level']}, {c['px_per_L']} px a L; the three rides are one at all {c['stills']} stills): the block {cc['block']} at tick {cc['tick']}, {cc['ticks_after_the_lane_ended_at_it']} ticks after a lane ended at it, the px of the still darker than the whole block's frame laid at the place (of the {cc['now']['reading']['of_the_px_the_frame_covers']:,} px the frame covers): " + '; '.join(
+                    f"by more than {d} of 255: WAS {cc['was']['reading'][KEY][d]:,}, NOW {cc['now']['reading'][KEY][d]:,} (the same reading on the whole block {cw['block']} at tick {cw['tick']}, the reading's own noise: WAS {cw['was']['reading'][KEY][d]:,}, NOW {cw['now']['reading'][KEY][d]:,})" for d in map(str, DARKS)) + '. ' +
                 f"Each is read as its picture (how far each standing frame laid on the bare still stands from the still as built, of 255): the cracked block WAS whole {cc['was']['nearer']['block_whole']}, cracked {cc['was']['nearer']['block_cracked']}; NOW whole {cc['now']['nearer']['block_whole']}, cracked {cc['now']['nearer']['block_cracked']}; "
                 f"the whole block WAS whole {cw['was']['nearer']['block_whole']}, cracked {cw['was']['nearer']['block_cracked']}; NOW whole {cw['now']['nearer']['block_whole']}, cracked {cw['now']['nearer']['block_cracked']}.")
 
@@ -237,7 +236,7 @@ def main():
          f"which is later than the 9:28 PM main of Dec 4. This script ran on the tree {here}. WAS: the pack made from the block's three files as they stand in agent/world-floors {WAS} (the last tree before the cures); NOW: the pack made from the tree's own files. "
          "THE BLOCK IS LAID BY THE GAME: the rules raise it, the scene lists the item, the game's own painter lays it; the page lays nothing and names no painter (in the BARE ride alone it switches the painters of a raised solid off). "
          f"THE STILLS RIDE NO COMMITTED REPLAY: the page's own ride of the real rules by inputs alone, seed {fw['seed']}, the knight kept alive by the rules' own test switch. THE HELD KNIGHT: {fw['made'].split('--out')[0].strip()}: at the first block that lies he rides to a place under it and straight at it until the rules' solid holds him, then round it and at it from above. "
-         f"THE CRACKS: {fc['made'].split('--out')[0].strip()}: he rides round the boss until the third block's end; a lane ended at the third. Each still is drawn at the whole tick by the page's own scene (alpha 1, not window.game.draw()). {fw['browser']}, {fw['drawing']}."),
+         f"THE CRACKS: {fc['made'].split('--out')[0].strip()}: he rides round the boss until the third block's end; a lane ended at the third, which the rules then shattered. Each still is drawn at the whole tick by the page's own scene (alpha 1, not window.game.draw()). {fw['browser']}, {fw['drawing']}."),
         ('PROVED AND MEASURED BY THIS SCRIPT ON THE STILLS (PNG)', "What the game laid of a block is read back from the DRAWN picture: the px of a still that differ from the bare still of the same tick. " + ' '.join(said(w) for w in WINDOWS)),
         ('THE MARGINS AND THE RINGS', "No tick is drawn in a margin. Every panel is cut about the block's place as the rules hold it, the same cut WAS and NOW, and is the still itself at 100 percent, or tripled (nearest px) where it says 300 percent. "
          "ON THE PANELS THAT SAY SO THIS SCRIPT DREW RINGS OVER THE STILL: magenta, the block's place and radius by the rules (the solid that holds the knight); cyan, the knight's place and his radius by the rules. The rings are not the game's."),
