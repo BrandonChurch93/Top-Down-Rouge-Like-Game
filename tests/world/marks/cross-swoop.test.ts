@@ -24,10 +24,10 @@ import { hazard } from '../../../src/world/marks/paint';
 import { STRIP } from '../../../src/world/marks/numbers';
 import { hazardById, rideTo, roleFixture, ticks, until, untilPhase } from '../../sim/boss/role-helpers';
 import { reader, recorder, type Part } from './raster';
-import { READ_LIMIT_MS } from './limits';
+import { RIDE_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
-vi.setConfig({ testTimeout: READ_LIMIT_MS });
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 const n = paintNumbers();
 const w = widths(n, 0, true, 0);

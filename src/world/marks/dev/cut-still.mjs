@@ -3,6 +3,7 @@
 //   node src/world/marks/dev/cut-still.mjs --rows <name>=<how>,... [--windows wide,phoneUpright] [--out <dir>]
 // A row is a name and how its state is made:
 //   <name>=wall:<tell|live>          the page's own map wall with three marks at it (dev/cut-state.ts)
+//   <name>=clipped:<tell|live>       that wall with one disc that carries the walls' clip
 //   <name>=own:<file.json>           a state the rules wrote (dev/cut-ticks.mjs --dump), its own view
 //   <name>=ring:<file.json>          a state the rules wrote, the window's view laid about its ring's middle
 // A file may hold `{window}` in its name: the window's name in the words of the rides' files (wide,
@@ -27,7 +28,7 @@ if (typeof a.rows !== 'string') { console.error('cut still: --rows <name>=<how>,
 const rows = a.rows.split(',').map((word) => {
   const [name, how] = word.split('=');
   const [kind, rest] = (how ?? '').split(/:(.*)/s);
-  if (!name || !['wall', 'own', 'ring'].includes(kind) || !rest) { console.error(`cut still: "${word}" is no row: <name>=wall:<tell|live>, <name>=own:<file> or <name>=ring:<file>`); process.exit(1); }
+  if (!name || !['wall', 'clipped', 'own', 'ring'].includes(kind) || !rest) { console.error(`cut still: "${word}" is no row: <name>=wall:<tell|live>, <name>=clipped:<tell|live>, <name>=own:<file> or <name>=ring:<file>`); process.exit(1); }
   return { name, kind, rest };
 });
 /** A window's name in the words of the rides' files. */
@@ -72,7 +73,7 @@ try {
     for (const row of rows) {
       let asked;
       let from = null;
-      if (row.kind === 'wall') asked = { lay: 'wall', marks: row.rest };
+      if (row.kind === 'wall' || row.kind === 'clipped') asked = { lay: 'wall', marks: row.rest, clipped: row.kind === 'clipped' };
       else {
         from = row.rest.replace('{window}', rideName(name));
         const read = JSON.parse(readFileSync(at(from), 'utf8'));
@@ -88,7 +89,7 @@ try {
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
         facts.push({ file, row: row.name, how: row.kind, from, window: name, width, height, show, handed, ...loaded, bytes: bytes.length, sha256: sha });
-        console.log(`cut still: ${file} ${width}x${height}, ${loaded.hazards.length} hazards (${loaded.hazards.map((h) => `${h.attack} ${h.phase}`).join(', ')}), ${loaded.enemies} bodies; handed the word: ${handed.items} items, ${handed.rings} rings, ${handed.boxes} boxes; ${bytes.length} bytes, sha256 ${sha}`);
+        console.log(`cut still: ${file} ${width}x${height}, ${loaded.hazards.length} hazards (${loaded.hazards.map((h) => `${h.attack} ${h.phase}`).join(', ')}), ${loaded.enemies} bodies; handed the word: ${handed.items} items, ${handed.rings} rings, ${handed.boxes} boxes, ${handed.wedges} wedges; ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
     if (outside.length) { failed = true; console.error(`cut still: ${outside.length} requests to another site were refused: ${outside.slice(0, 3).join(', ')}`); }

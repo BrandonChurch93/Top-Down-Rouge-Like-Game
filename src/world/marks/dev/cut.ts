@@ -37,7 +37,7 @@ const land = await door.enter('LA1');
 type Show = 'whole' | 'cut' | 'bare';
 let show: Show = 'whole';
 /** How many items were handed the word, and how many of each part, since the last load. */
-const handed = { items: 0, rings: 0, boxes: 0 };
+const handed = { items: 0, rings: 0, boxes: 0, wedges: 0 };
 
 const over = (base: WorldPainter): WorldPainter => (it, sink) => {
   if (show === 'bare') return;
@@ -47,6 +47,7 @@ const over = (base: WorldPainter): WorldPainter => (it, sink) => {
   handed.items++;
   if (cut.ring) handed.rings++;
   handed.boxes += cut.boxes?.length ?? 0;
+  handed.wedges += cut.wedges?.length ?? 0;
   base({ ...it, paintCut: cut } as WorldItem, sink);
 };
 register('hazard', ANY, ANY, over(hazard));
@@ -59,6 +60,7 @@ function load(asked: CutAsked, how: Show) {
   handed.items = 0;
   handed.rings = 0;
   handed.boxes = 0;
+  handed.wedges = 0;
   const v = state.view;
   scene.reset();
   if (asked.lay === 'wall') {
@@ -93,13 +95,14 @@ const cutDev = {
   faults: (): readonly string[] => door.faults(),
   load,
   /** What the last picture handed: asked after `png`. */
-  handed: (): { items: number; rings: number; boxes: number } => ({ ...handed }),
+  handed: (): { items: number; rings: number; boxes: number; wedges: number } => ({ ...handed }),
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
   png(): string {
     if (!shown) throw new Error('Nothing is loaded: call cutDev.load first');
     handed.items = 0;
     handed.rings = 0;
     handed.boxes = 0;
+    handed.wedges = 0;
     scene.draw(shown, 0.5);
     stage.renderer.render(top);
     finish(stage);
@@ -112,9 +115,9 @@ declare global {
 }
 window.cutDev = cutDev;
 
-// Opened by hand: ?lay=wall&marks=tell&show=cut
+// Opened by hand: ?lay=wall&marks=tell&show=cut (and &clipped for the one clipped disc)
 const q = new URLSearchParams(window.location.search);
 if (q.get('lay') === 'wall') {
-  load({ lay: 'wall', marks: (q.get('marks') ?? 'tell') as 'tell' | 'live' }, (q.get('show') ?? 'cut') as Show);
+  load({ lay: 'wall', marks: (q.get('marks') ?? 'tell') as 'tell' | 'live', clipped: q.has('clipped') }, (q.get('show') ?? 'cut') as Show);
   cutDev.png();
 }

@@ -9,12 +9,16 @@
 //     lies clear of that circle", a capsule by `hole`'s habit;
 //   - "that circle": "the circle about the item's `x`, `y` whose radius is the grown mark's farthest reach
 //     from there".
-// NOT READ HERE: `wedges`, the walls' shadow of a hazard that carries the walls' clip (the scene's own
-// geometry, src/scenes/level/wall-clip.ts): a page that asks this file shows no shadow, and an item whose
-// hazard carries the clip is handed on with none (painted to the walls' bodies, more than hurts).
+//   - `wedges`: "only where the hazard carries the walls' clip and its shape has a centre to be shadowed from
+//     (clip.ts, clipCentre ...): the walls' SHADOW alone, about the item's own `x`, `y` ... They go ONCE ROUND
+//     for every shape with a centre". Asked of the scene's own geometry as it stands today
+//     (src/scenes/level/wall-clip.ts, wallCut, read here and not changed), once round with the grown reach
+//     (`size` and the outset). A STAND-IN in that too: the scene will say how it works the grown mark's
+//     shadow; this is its stair of the rules' shape asked with a longer reach.
 // It reads no clock and types no number of the game: the paint's outset is the painter's own word.
 import type { WorldItem } from '../../../contracts/world';
-import { clipWalls } from '../../../sim/contract/index';
+import { wallCut } from '../../../scenes/level/wall-clip';
+import { clipCentre, clipWalls } from '../../../sim/contract/index';
 import type { State } from '../../../sim/contract/index';
 import { paintNumbers } from '../numbers';
 
@@ -59,6 +63,10 @@ export function paintCutOf(state: State, it: WorldItem): PaintCut | undefined {
       : { x: s.x, y: s.y, x2: s.x, y2: s.y, size: s.r, size2: s.r, angle: 0 };
     if (fromSpine(it.x, it.y, box) < reach + box.size) boxes.push(box);
   }
-  if (!faced && boxes.length === 0) return undefined;
-  return { ...(faced ? { ring: faced } : {}), ...(boxes.length > 0 ? { boxes } : {}) };
+  const hazard = state.hazards.find((h) => h.id === it.id);
+  const shadowed = it.kind === 'hazard' && hazard && hazard.clip === 'walls' && clipCentre(hazard.shape) !== null;
+  // A copy: the scene's pieces are its own, and the word's lists are not to be kept by who reads them.
+  const wedges = shadowed ? wallCut(it.x, it.y, it.size + paintNumbers().outsetL, clipWalls(state))?.map((w) => ({ from: w.from, to: w.to, r: w.r })) : undefined;
+  if (!faced && boxes.length === 0 && !wedges) return undefined;
+  return { ...(faced ? { ring: faced } : {}), ...(boxes.length > 0 ? { boxes } : {}), ...(wedges ? { wedges } : {}) };
 }

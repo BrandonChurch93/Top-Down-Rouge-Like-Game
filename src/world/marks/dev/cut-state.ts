@@ -13,6 +13,9 @@
 //     face on it", half of camera_wall_overscan_L its radius), and three marks whose paint passes the south
 //     wall's face: the pack's ring, the pack's lane and the land's smallest cone turned to the wall
 //     (dev/pack-places.ts). A STAND-IN: the marks are no attack's, laid where the sheet wants them.
+//     With `clipped` one mark alone stands at that wall: a disc that carries the walls' clip (the key of the
+//     director's Ring, src/sim/director/index.ts), so wide that it reaches past the wall's far side, where
+//     the walls' shadow alone (the word's `wedges`) ends the paint.
 // It reads no clock and types no number of the game: WALL's shares are the page's own layout.
 import { settingNumber } from '../../../data/index';
 import { addHazard, makeFixture, viewOf } from '../../../sim/contract/index';
@@ -25,6 +28,8 @@ const WALL = {
   across: [-0.31, 0.02, 0.33],
   /** How far before the face a mark's middle stands, as a share of its own radius (or of its half height, the lane). */
   before: 0.55,
+  /** The clipped disc: its radius as a share of the wall's thickness, and how far before the face its middle stands, as a share of that radius. */
+  disc: { wide: 1.9, before: 0.25 },
   /** The wall solids' ids: under zero, where no solid of the field has one (the scene's own habit, kinds.ts, MAP_WALL_IDS). */
   ids: [-11, -12],
 } as const;
@@ -37,6 +42,8 @@ export interface CutAsked {
   view?: 'own' | 'ring';
   /** `wall`: the marks in their tell (half run) or in their strike. */
   marks?: 'tell' | 'live';
+  /** `wall`: one disc that carries the walls' clip, in place of the three marks. */
+  clipped?: boolean;
 }
 
 export interface CutState { state: State; tick: number }
@@ -73,9 +80,14 @@ export function cutState(asked: CutAsked, aspect: number): CutState {
     solids.push({ id: WALL.ids[i]!, class: 'wall', shape: { kind: 'capsule', x: v.x, y: side * (half + r), hx: v.w, hy: 0, r } });
   }
   const live = asked.marks === 'live';
-  const lay = (shape: Shape, cls: DamageClass, attack: string): void => {
-    addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: cls, phase: live ? 'live' : 'tell', shape, liveAt: live ? 0 : tick * 2, endAt: tick * 4, once: false, own: {} });
+  const lay = (shape: Shape, cls: DamageClass, attack: string, clip = false): void => {
+    addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: cls, phase: live ? 'live' : 'tell', shape, liveAt: live ? 0 : tick * 2, endAt: tick * 4, once: false, own: {}, ...(clip ? { clip: 'walls' as const } : {}) });
   };
+  if (asked.clipped) {
+    const wide = WALL.disc.wide * past;
+    lay({ kind: 'circle', x: v.x, y: half - WALL.disc.before * wide, r: wide }, 'Graze', 'wall disc clipped', true);
+    return { state, tick };
+  }
   const at = WALL.across.map((share) => v.x + share * v.w);
   const ring = packRing(0, 0);
   lay({ kind: 'ring', ...packRing(at[0]!, half - WALL.before * ring.rOuter) }, 'Heavy', 'wall ring');

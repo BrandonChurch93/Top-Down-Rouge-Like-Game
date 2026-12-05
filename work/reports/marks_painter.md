@@ -3,6 +3,74 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS 22: the paint of a mark stops at a wall (`paintCut`), with its sheet (Dec 4, 2026, 6:40 to 7:35 PM MT)
+
+WHOLE RUN AND HAND-IN: see the lines "THE UNION" at the end of this entry.
+Nothing changes in the game until the scene fills `WorldItem.paintCut` (no item carries the word today): the
+painter with no word paints as before (MEASURED: the 24 files of tests/world/marks and standins.test.ts green).
+
+- WHAT IT HOLDS (the lead's ruling of Dec 4, 8:53 AM MT; src/contracts/world.ts, WorldItem.paintCut):
+  `src/world/marks/walls.ts` (new): `wallsOf(it, centred, whole, tol)` reads the word into cutters: the ring
+  wall's face (paint inside it), each box's TRUE body (its capsule, the round ends too), and the walls' shadow
+  (the wedges, once round about the item's `x`, `y`); null where the wedges are an empty list (nothing
+  painted). `hole.ts`: the hole's sink made general (`Cutter`, `cutSink`, `allOf`), so the hole, the ring, the
+  boxes and the shadow cut the same pieces in one pass. `paint.ts`: `cutsOf`; the item's `cut` is not read.
+  NO EDGE LINE where the paint ends at a wall (the ruling); a hazard that hurts nobody carries no line as before.
+- RED FIRST, MEASURED: tests/world/marks/paint-cut.test.ts 106 failed, 10 passed of 116 (6:44 PM MT), then
+  green; 117 tests with the stair's ceiling. tests/world/marks/cross-swoop.test.ts (3 tests: the Skylord's
+  fixture at the Cross Swoop's first tell, both lanes cut at the ring's face) was written AFTER the code: not
+  red first, said in the file.
+- PICK, a QUESTION with my pick (src/contracts/world.ts, paintCut, "one with less ends at a wall and carries no
+  rim line; no side of a wedge carries a line"): I read it of the wedge's own END and of its SIDES. The grown
+  rim's lines that lie BEFORE the wall inside a short wedge (a cone's two side lines, the round behind its
+  origin, a ring's inner rim) stand up to the wall. Else a cone that points at a wall would wear no edge at all.
+- COST, MEASURED in node (parts laid / ms a paint; tell at 0.8, 48 px a L; the ring `ring.Heavy`, size 6.2):
+  uncut 142 / 0.04; ring wall 708 / 0.71; a stair of 90 wedges (29 short) 803 / 1.37; a wall's box 1,214 / 1.00;
+  a hole 540 / 0.50. A disc: uncut 108; ring wall 413 / 0.41; stair 296 / 1.06; box 392; hole 359 / 0.44. The
+  worst case of the test: 1,737 parts (a ring across two walls, one round). The test's ceilings: 2,500 parts
+  (every case), 1,200 (the stair). Every cut piece is a `tri` or a `box`: no new dynamic shape (the scene keeps
+  96, src/scenes/level/view.ts l.61). In the game's frame: UNKNOWN (the scene fills no word yet).
+- ROUND CUTS lie off the true round by at most `tol` (the pale line's width times STRIP.rimOff), to the side of
+  MORE paint, never less. Lanes read no wedges (the contract: a capsule or a box carries boxes alone).
+- THE SHEET (two files, assets-src/marks/proof/, MADE.txt's entry on top holds every number and the tool's
+  rule): each row one moment drawn with no word and with the word; the column names and the row names are
+  laid on it. dev/cut.html, cut.ts, cut-state.ts, cut-of.ts (the page's STAND-IN for the scene's filling),
+  cut-still.mjs, cut-ticks.mjs (scans a ride for marks a wall would cut), cut-sheet.py.
+  MEASURED on the drawn stills (cut-sheet.py; PROVED first: the three stills of every row differ, each two):
+  - RING WALL, the stored ride's Quake Stomp (tell): painted past the face with no word 170,959 px (wide) and
+    226,321 px (upright phone), with the word 6 and 919 px; the farthest painted pixel 286.56 and 291.70 px
+    past the face with no word, 0.13 and 1.52 px with it.
+  - RING WALL, the Cross Swoop, BOTH LANES (the Skylord's fixture, first tell): past the face with no word
+    35,066 px (wide) and 41,823 px (phone), with the word 377 and 472 px; farthest 70.46 and 84.75 px against
+    1.29 and 1.38 px.
+  - MAP WALL (a dev stand-in of the Bridge; three marks, and one disc that carries the walls' clip and reaches
+    behind the wall): in the wall's body and behind it NOT ONE pixel is painted with no word or with it (0 and
+    0 on all four stills; on the phone 170,955 px of the still lie behind the walls). The scene's own wall and
+    the ground behind it cover what a mark paints there. So at this wall the cut changes nothing the eye sees.
+  - BEFORE THE WALL the two stills differ in 303 to 1,758 px; all but 0 to 17 of them are the other still's
+    picture one pixel aside (a cut round's line lies a pixel off the whole round's); the rest are single
+    pixels at the lines' edges. No seam inside a fill was found by this measure.
+- THE RIDES, MEASURED by dev/cut-ticks.mjs: judged/la1-1-none-seed-20261202-wide.json, 44,355 steps: the ring
+  wall stands locked on 7,267; a mark's paint passes its face on 23 marks (Breaker Charge, Quake Stomp, Warcry
+  Rally, Giant Hook; the Quake Stomp 4.43 L past it by the circle about the grown mark); a wall that cuts a
+  mark on 0 steps; no hazard carries the walls' clip. The upright phone's ride: 45,299 steps, locked on 8,291.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no picture gets a number):
+  - visible seam or edge: at a ring wall the fill now ends flush on the band with no line of its own (ruled
+    so); where a rim runs slantwise into the face its dark line ends in a small stair.
+  - flicker or pop: a mark handed the word wears its round lines one pixel aside of the same mark with no word.
+    At the tick the word first comes (the ring wall locks while a mark stands) a line may hop a pixel. NOT
+    MEASURED tick to tick: UNKNOWN whether it is seen in motion.
+  - empty or unfinished area: the map wall's two rows show no change. The box cut and the shadow are held by
+    the tests alone; the eye has no proof of them on this stand-in.
+- NOT DONE: (1) the scene's filling of `paintCut` (the scene's, R95): nothing changes in the game until then.
+  (2) "the holed fill as one part": waits for the one-part door. (3) A map wall of a stored ride: the tools ride
+  the data's first level alone (an Open Field); the map wall's rows and the Cross Swoop's are fixture states
+  with the page's stand-in. (4) A gate, a wall kind other than the Bridge's, a wall whose picture is narrower
+  than its body: UNKNOWN whether a mark shows in or behind it. (5) The walls' shadow on the page is the scene's
+  wallCut of today asked with the grown reach: a stand-in for what the scene will hand. (6) The cost in the
+  game's frame. (7) ASK for the scene (one line for kit/REQUESTS.md, through the lead): hand few wedges, since
+  each short wedge costs pieces (the 90-wedge stair: 1.37 ms a paint in node).
+
 ## THE CURE'S ONE SHEET: the pale line less its maker, on the outline's bodies (Dec 4, 2026, 5:45 to 6:35 PM MT)
 
 Not a hand-in. No whole run was made (the lead, 5:45 PM MT: "no whole run on it, nothing handed in from it").
