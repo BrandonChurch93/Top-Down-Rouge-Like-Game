@@ -1,61 +1,21 @@
 {
   "note": "The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: no ride asked for it (its sender is not there yet, or no ride reaches its act yet). The list only falls: a line is removed in the rev that brings its sender or its ride. Made with SOUND_OWED_WRITE=1.",
   "bosses": {
-    "LA1 Powder-Badger": [
-      "B031 attackBeat enemy_la1_powder_badger|Powder Ring|recovery"
-    ],
     "LA2 Giant Briar Thrall": [
       "B114 attackBeat enemy_la2_giant_briar_thrall|Briar Snags|tell"
     ],
-    "LA3 Marsh-Gas Ferryman": [
-      "B132 bossBeat enemy_la3_marsh_gas_ferryman|B132",
-      "B136 bossBeat enemy_la3_marsh_gas_ferryman|B136"
-    ],
-    "LA3 Toadback Smuggler": [
-      "B150 bossBeat enemy_la3_toadback_smuggler|B150",
-      "B153 bossBeat enemy_la3_toadback_smuggler|B153",
-      "B559 bossBeat enemy_la3_toadback_smuggler|B559"
-    ],
-    "LA3 Drowned Bell-Captain": [
-      "B148 bossBeat enemy_la3_drowned_bell_captain|B148"
-    ],
-    "LA4 Gold-Thief on a Sand Strider": [
-      "B201 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B201",
-      "B660 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B660"
-    ],
     "LA4 Great Roc": [
-      "B179 bossBeat enemy_la4_great_roc|B179",
-      "B182 bossBeat enemy_la4_great_roc|B182"
-    ],
-    "LA5 Mammoth Bull": [
-      "B233 bossBeat enemy_la5_mammoth_bull|B233"
+      "B179 bossBeat enemy_la4_great_roc|B179"
     ],
     "LA5 Giant Glacial Ram": [
       "B247 bossBeat enemy_la5_giant_glacial_ram|B247"
-    ],
-    "LA6 Ember Wyrm": [
-      "B429 bossBeat enemy_la6_ember_wyrm|B429"
-    ],
-    "LA7 Death's-Head Moth": [
-      "B319 bossBeat enemy_la7_deaths_head_moth|B319"
     ],
     "LA7 Giant Gloam Hound": [
       "B347 bossBeat enemy_la7_giant_gloam_hound|B347",
       "B611 bossBeat enemy_la7_giant_gloam_hound|B611"
     ],
-    "LA7 Spore Duchess": [
-      "B306 attackBeat enemy_la7_spore_duchess|Powder Ring|recovery"
-    ],
     "LA7 Giant Blackthorn Knight": [
       "B613 bossBeat enemy_la7_giant_blackthorn_knight|B613"
-    ],
-    "LA7 Hollow Herald": [
-      "B320 bossBeat enemy_la7_hollow_herald|B320",
-      "B321 bossBeat enemy_la7_hollow_herald|B321",
-      "B324 bossBeat enemy_la7_hollow_herald|B324"
-    ],
-    "LA8 Arbiter of Rays": [
-      "B368 bossBeat enemy_la8_arbiter_of_rays|B368"
     ],
     "LA8 Smoke-Chain Bearer": [
       "B668 bossBeat enemy_la8_smoke_chain_bearer|B668"
