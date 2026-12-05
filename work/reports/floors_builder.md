@@ -2,6 +2,18 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 5:49 PM MT, Dec 4: THE HAND-IN 7f21b959451aa0c8e085bb7ec48650b9a8606884: the tops by column, the deck's six quiet twins, the upper gate's mend, on origin/trial/t42 by a merge. The whole run.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE SHA: 7f21b959451aa0c8e085bb7ec48650b9a8606884, a merge of a0899758736d7d1f2dd25fc451b5426e82f79f1c (the floors) with origin/trial/t42 4948a5630b9fe8a3116990682119e64438316e43 (the lead's mail of 4:56 PM), no conflict. It holds 9afb20b0 and trial/t41 19c2c122. Outside the floors' folders the tree differs from t42 in ASSETS.md alone (MEASURED, `git diff`); src/data/MANIFEST.json does not move.
+- ONE WHOLE RUN, ALONE, on that sha, niced: 5:04:36 to 5:45:37 PM MT (the build to 5:45:49 PM). Nothing ran beside it on my machine but reads of its own log. MEASURED: 1,093 files, 1,088 passed, 5 failed; tests 17,213 passed, 16 failed, 6 expected fail, 77 skipped, 15 todo; 2,451.68 s. `npm run build` exit 0. tsc 0 and marks PASS (598 pictures) before the run. No time-limit red.
+- THE FIVE RED FILES, each named:
+  1. tests/world/sheets/held.test.ts (1 test) and 2. tests/world/sheets/passed.test.ts (1 test): the land's pack under public/assets/ is older than this tree (the upper run's two pieces, the six twins, `lies` and `top`); green when the sheets' builder packs this sha. The lead's mail of 4:56 PM names both as not counted on the bare head.
+  3. tests/world/kit/ui_kit.test.ts (1 test): 11 files under public/assets/ui/ "not what the sources give now"; 4. tests/world/kit/ui_kit.side.test.ts (1 test): 9 pictures under public/assets/ui/kit/ wider than the side (2056 to 2083 px); 5. tests/ui/paint-hold-ride.test.ts (12 tests): each miss is `assets/ui/kit/floor.iron.webp`. All three read the interface kit's pictures under public/assets/ui/, which on the bare t42 are not yet the round's packs (the kit's sources moved with 6132407b, KIT 27, which t42 holds). STATED from what the reds print; NOT MEASURED on the bare t42 (no second tree: the disk is short). No file of the kit, of src/ui or of public/assets/ is touched by this branch.
+- WHAT THE REV HOLDS since 9afb20b0: the tops by column and `lies` in three part.json (6e221ffe); the deck's six quiet twins, the field's six byte for byte as before (6e221ffe); the still of G1 north (df664c8a); the count, red first (ee3bc165); the upper gate's mend (d5202a71); the seventeenth sheet (a0899758). The blocks below hold each.
+- IT LANDS ONLY WITH ITS PACK AND R116 (the lead's mails of 3:53 and 4:00 PM).
+
 ## 5:03 PM MT, Dec 4: THE UPPER GATE'S DARK UPRIGHT LINES MENDED BY SCRIPT, WITH A COUNT (the lead's mail of 4:38 PM, fault 3 of my still). No take. The seventeenth sheet.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
