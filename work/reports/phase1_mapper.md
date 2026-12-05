@@ -1,5 +1,28 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 109, PUSHED, NOT handed in: the lead's rulings of 8:22 PM MT laid; nothing landed since rev 108 (Dec 4, 2026, 8:34 PM MT)
+
+- `src/data/MANIFEST.json`: NOT moved by a commit of mine. My branch holds the cut's, as in rev 108.
+- `agent/phase2-map` 9c9802256485be3b26b7a4c7c8081410438e3e79 (OWED rev 109, written 8:31 PM MT) over 4e9d6b4a7e656d39f6c087feb6e167f18ff44cea (rev 108, handed in 8:13 PM MT, TAKEN by the lead for T44 at 8:22 PM MT, STATED). One commit, the one path `work/OWED.md`; no merge: main d45fe8dc and the cut `trial/t43` af162fd8 did not move (MEASURED at the fetch of 8:23 PM MT). Main at the push: d45fe8dc611af1ea67b7b7bef1cdad44a11a66a1 (MEASURED by `git ls-remote origin main`, compared by script with the file's line).
+- PICK: rev 109 is pushed and NOT handed in. The plan line: the lead's mail of 7:34 PM MT (ONE sha on the cut for T44 and one mail with the counts) and of 8:22 PM MT (OWED 108 TAKEN for T44; NEW FOR YOUR NEXT REV; No answer owed). Rev 108 is the one sha taken; the next hand-in is made at the next landing or on the lead's word. No mail to the lead for this rev.
+- NO WHOLE RUN (the lead's word: no whole run for a rev of the list alone). Nothing run by me on the cut. `agent/parts` holds no new code: nothing measured anew on it.
+- ONE FETCH, at 8:23 PM MT: 18 heads of other owners moved, six of them new branches (lords-stages, rider-field-receipt, riders-r, screens-3-card, screens-ride-list, world-sheets-t43); no trial branch moved.
+- COUNTS (MEASURED by the script that writes the file): rev 109 holds 737 open rows of 1,297 ids; rev 108 held 732 of 1,292. 0 closed, 5 new (O1293 to O1297), 2 under another wait, none of them under nothing; 18 older rows changed.
+- BY WAIT (MEASURED, the same script): the lead 246, nothing 222, another owner 150, not owed 54, Brandon 47, CONTRACT 4 8, UNKNOWN 6, the data 4, CONTRACT 3 0.
+- LAID FROM THE LEAD'S MAIL OF 8:22 PM MT (STATED by the lead; its measures by git are the lead's, not made again by me):
+  - THE THREE COME APART (ruled 8:21 PM MT, changing Decision 270 (d)): the floors' 7f21b959 and its pack, the sheets' 24523517, land with `trial/t43`; R116 lands apart, in T44. O1260 and O1267 close at that landing, under the lead's condition (its look at a still of the joined head at the Courtyard's upper wall). O1267 moves from another owner to the lead.
+  - NEW O1293, F's, under nothing: R116, the walls' feet listed under the danger marks, for T44, F's first piece after R124's hand-in; the gap of main meanwhile named in it (a wall without its cast shade and the small things at its foot). NOT BEGUN by F's report of 6:48 PM MT.
+  - O1182 RULED (8:04 PM MT): the lords' switch is not on in T44; it goes on in the round that holds the field's mend and the scene's lines; the flip is LORD 36. The row moves from the lead to another owner (B, F; then L1). MEASURED: `agent/rider-field-receipt` d6617fb2 is two commits over the cut; that it is the mend is by its subjects alone.
+  - O1288 noted: the copy for Brandon's play stands on d45fe8dc since 7:28 PM MT; the tools' builder's whole gate on it runs alone since 7:41 PM MT (end estimated about 11:45 PM MT); the proof by play waits on the capture's builder's hand-in.
+  - O1236 stays closed: the lead measured its six shas under a711675f by ancestry.
+  - NEW O1294, Q3B's, on the lead: land 5's giants, 352e356d handed in for T44; no key cut. Q3B's whole run that stands is of cd471f3d, 3 red files of 1,124, all three on the lead's list of the expected red (STATED by Q3B); the run of 352e356d itself is in no line I hold.
+  - NEW O1295, Q3B's, under nothing: the Golem's flinch sheet, one new take ordered by the lead.
+- LAID FROM REPORTS: NEW O1296 (Q3's, on the lead): the ice's take 3, nothing cut, asked of the lead with Q3's pick. NEW O1297 (Q4's, under nothing): FLASH 1, the knight's white shape made at the draw, built on the cut with the contract's 47764598; its whole run and hand-in are in no line I hold. Q1's WORLD 26 (the join's packs 24523517; the 2048 lay one piece for t44; four sheets over addendum 028's rule meanwhile) noted in O1238, O1199, O1267, O1287. H's RIDERS-R 0111db56 and the contract's df1855d6 noted in O1287.
+- UNKNOWN, named and not placed: Q4 saw no hurt's outline in one still of the iPad's ride, says it is not Q4's and of unknown cause; it stands in O1297 and has no row of its own.
+- READ: L1's notes and H's section whole; Q1's, Q3B's, Q3's and Q4's at the sections their rows quote; one changed line of Q6's. `kit/REQUESTS.md` l.132 on the cut.
+- MAILED (low, once, each at most 10 lines): F its new row O1293; Q3B its new row O1295; Q4 its new row O1297.
+- NOT DONE: nothing closed in this rev (the cut has not landed); the lead's measures not made again; no run on the cut; `isBig`, the 54 held rows and addendum 029 are owed by the lead, by its mail.
+
 ## OWED rev 108, PUSHED and handed in by mail for T44: the list made anew against main d45fe8dc and the cut `trial/t43` af162fd8 (Dec 4, 2026, 8:12 PM MT)
 
 - `src/data/MANIFEST.json`: NOT moved by a commit of mine. My branch holds the cut's, which four commits of the data's move over main (dcebc288, ed7bf36b, 35752cf7, 7107c1ad; MEASURED by `git log` of that path over d45fe8dc); the merge of the cut brought it. The landing of `trial/t42` did not move it over 1ef7bfec (MEASURED by `git diff --name-only`).
