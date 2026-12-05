@@ -166,6 +166,7 @@ describe('the elite form of a regular\'s move: the regular\'s sound at the plan\
     /** The cards whose regular's move sounds at no beat of an attack: the data lays no line for them. */
     const atFall = cards.filter((card) => card.lines === 0);
     expect(atFall.map((card) => card.card)).toEqual((['Backlog Brood, elite Splitter on death'] satisfies EliteMoveCard[]));
+    expect(view.onDeath.order, 'the data\'s row of the cards played at a death names the same cards').toEqual(atFall.map((card) => card.card));
     // The second reading of which cues those are: the cues of the list named by the regular's attack (the
     // pairing's maker reads them so: tests/sound/gen/pairing-gen.ts, "Split on a fall").
     const named = CUE_IDS.filter((cue) => atFall.some((card) => String(soundCues[cue as keyof typeof soundCues]?.['name']).startsWith(`${card.regularAttack} `)));
