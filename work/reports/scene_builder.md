@@ -3,6 +3,161 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE T49: THE HAND-IN (agent/scene-t49 `f58369b810eed3802ad4f40a2295a1e0617b539b`; written Dec 5, 2:48 PM MT by my clock)
+
+It holds main `c2535c667522c30a533a7c697ab913909764f26d` (T48) by the merge `c5dbf3114e563d5a5a5046c2c916c92a5f154d0c`
+(a merge, no rebase, no force; tsc 0 at the merge). src/data/MANIFEST.json is not moved by me.
+
+### The whole run, as it is
+MEASURED, `nice -n 15 npm test` then `nice -n 15 npm run build` on f58369b8, 1:40:16 PM to 2:45:31 PM MT, ALONE (beside it I
+wrote text into a draft of this report under out/work/ at 1:40 PM and received mails; nothing else ran):
+- the plan-values check and `tsc --noEmit`: passed (vitest ran after them).
+- vitest: **1,386 files: 1,385 passed, 1 failed. 22,527 tests: 22,403 passed, 1 failed, 6 expected fail, 102 skipped,
+  15 todo.** 3,889.05 s.
+- THE ONE RED IS MY CHECKOUT'S, NOT THE REV'S: tests/world/kit/ui_kit.portraits.test.ts (KIT 39, O1502, new with T48), its
+  row "ships each body as portraits/make.py cut it ...", `ENOENT ... references/approved/MANIFEST.sha256` at l.117 after
+  18 ms (no time limit). My sparse checkout holds nothing of references/. I took that ONE file into it
+  (`git sparse-checkout add /references/approved/MANIFEST.sha256`, 25,923 B; not all of references/) and ran the file
+  alone at 2:46 PM: 1 file, 6 passed, 0 failed, 5.38 s. No second whole run was made. A builder with a sparse checkout
+  without references/ meets the same red from T48 on.
+- `npm run build`: exit 0 (2:45:31 PM); dist/ 3,720 files, 133,508,658 B; paths not relative 0; outside addresses 0.
+- Before it, the quick list on f58369b8, 1:34 to 1:40 PM, alone: 218 files, 2,714 passed, 0 failed, 0 skipped
+  (out/work/scene/t49/quick6.json).
+- PICKS of src|tests/scenes/level: 170 (`node tools/picks.mjs`, 1:34 PM; work/PICKS.md checked out again).
+- Free disk after the run: 4,395 MB (`df -m .`, 2:45 PM).
+
+### NOT DONE
+- Zoom sheet no. 2 (four windows, HUD on, the app's page, at the rule's value at 0:05, 2:00, 6:00): waits on the rider
+  field builder's rule.
+- The contract's T49 words (Barrier.what/from, barrierEnded, wholeOverFoes, Hazard.mouth/flown/mark fuse/tellAt,
+  BossFight.entryMarks, WorldItem.lanedAt/what): not adopted; its one sha is not handed yet.
+- `roundBlockRadius` stays until the roles' builder's footprint (agent/boss-2 e1320166) is on main.
+- The kegs; the gust's row (the lead's 2:46 PM: T50, one child over main after T49); R115; the ice's form.
+- The app's call `door.enter(level, levelLooks(level))`: the screens' builder's or the app's (T50).
+- O1633, numbers on numbers (the second eye's a2, a3, a5): NOT cured; O1633's number through ANOTHER body's pill: a new row.
+
+### QUESTIONS, each with my pick
+1. O1633, a number that would lie on another number: my pick, a number whose laid box would cross a laid number's box
+   is moved up clear of it (laidBoxOf; the plan settles no rule for numbers that pile). Nothing built until the word.
+2. The faded number of crop a6 reads as lying under the pack: a look to rule; my pick, it stands (the order is right).
+3. O1524: the hard edge and the bright tip are the plan's sentence (BALANCE-weapons.md l.1208 to 1210): they stand; the
+   greenish ring is UNKNOWN and the effects' painter's.
+
+### Told to other parts in this rev
+- R120 moves the knight's item's `look` (the knight's painter, 11:54 AM). The breath's `x2`, `y2` (the effects' painter).
+- levelLooks (the sheets' builder and the screens' builder, 1:34 PM).
+
+## AFTER T48 LANDED (main c2535c66 merged at 1:20 PM MT, merge c5dbf311)
+- O1636, a held body is laid by its feet (e50dcb47). The second eye's stills b1, b2 (1:21 PM, tree 839ab0a2 = main 1fe21cdc) show the lead's condition: the Giant's soles lower than a frozen hound's feet, the hound over his chest. Cause read in the code: winds(e) put a body in its tell or strike over the pack, and the rules hold a frozen body with its act as it was. Cure: winds(e, now) is 0 while now < e.stunUntil. RED FIRST 1:25 PM, 2 failed of 4 (held-red.log); 4 of 4 after. PICK: a held body warns of nothing (ENEMIES-behaviours.md l.81). UNKNOWN: whether that is all the still shows (no ride made).
+- O1633, the second eye's six crops judged, one line each to the mapper at 1:27 PM: a1, a4 the 1fe21cdc fault (cured STATED on 5cf6bc27); a2, a3, a5 numbers on numbers, the scene's, NOT cured, no cure picked; a6 no fault of order, a faded number reads as under the pack.
+- The sinking row takes the floors' PIKE_SINK_TICKS (86060d5b): red first 1:27 PM, "expected 30 to be 9". Departure.blast read plainly, blastOf gone.
+- The two wrappers hand cutFoot on (cecf09fd): thinBy the twelfth number; cutBy and layCut with every piece (PictureSink.part's sixteenth, the scene's own) and with the whole picture where the sink cannot cut; view.ts holds a piece's box to the rows over the cut. RED FIRST 1:30 PM, 3 failed of 4; the view test's own share and count were wrong (I had 1/4 and "more than one piece": at 1/4 the foot and the whole ramp go and one piece is left), changed to the foot and half a ramp step, and red again without the cure at 1:32 PM (3 failed of 4, wrapped-red2.log); 4 of 4 with it.
+- levelLooks(level) (f58369b8): a plain reading of levelBodies; adds `picture` alone. 3 of 3. Told to the sheets' builder and the screens' builder at 1:34 PM.
+- MEASURED: quick list on f58369b8, 1:34 to 1:40 PM, alone: 218 files, 2,714 passed, 0 failed, 0 skipped (quick6.json). PICKS of src|tests/scenes/level: 170 (node tools/picks.mjs, 1:34 PM; work/PICKS.md checked out again).
+- NEW PICKS since 5cf6bc27: cut = a step larger than the drift's most in one tick; shake x smaller of 1 and zoom; a held body is laid by its feet. GONE: BARRIER_SINK_TICKS stand-in; blastOf stand-in.
+
+## THE FIELD'S ZOOM PICKS, BUILT GUARDED (1c3a58c5, 1:12 PM MT Dec 5)
+- (a) THE CUT. kinds.ts `FIELD_ZOOM_RATE`, `fieldDriftPerTick(table?)`: absent 0, not a number throws, else value x stepSeconds(). model.ts: SceneModel(driftPerTick = fieldDriftPerTick()); stepped = |zoom - before| > CUT.sameZoom + driftPerTick. Reason (the lead's, 1:01 PM): unexempt, each start of a drift laid a cross-fade and a ring's step during a drift got none.
+- (b) THE SHAKE. amplitudeL x min(ZOOM_NONE, view.zoom); roll left.
+- MEASURED: red first 1:04 PM, 4 failed of 7 (out/work/scene/t49/zoom-red.log); green 7 of 7 at 1:12 PM; quick list 1:06 to 1:11 PM alone: 196 files, 2,429 passed, 0 failed, 0 skipped (quick5.json); after it two PICK comment lines only, tsc 0, 4 files 36 passed.
+- PICKS: cut = step larger than the drift's most in one tick (BALANCE-feel.md l.178); shake x smaller of 1 and zoom (BALANCE-feel.md l.177).
+- NOT RUN: whole npm test, build, PICKS count.
+
+## ADDED 12:59 PM Dec 5 (to fold into the T49 hand-in's report)
+- O1633 part 1 (42ef5277) and part 2 (98f8aa6b first form, 5cf6bc27 final): tests number-follows.test.ts, number-beside.test.ts (6); red first 12:22, 12:24, 12:25, 12:37 PM; sheets out/work/scene/number/ (12, all looked at; 36 cases proved to differ, 10,254 to 35,407 px); mailed 12:59 PM. Faults that remain: another body's pill, numbers on numbers. PICKS: judged each picture; side right/left.
+- O1636 closed as planned unless the second eye's still shows the Giant's feet lower.
+- The zoom's door and script (66b1efea), sheets mailed 12:58 PM; report on agent/scene-32 8288880f. Picks offered: cut = a step larger than the drift's most in one tick; shake times min(1, zoom). NOT BUILT.
+- Read for T49: floors' 8041524f (falling), enemies' 8a8c67e9 (Departure.blast writer), seam levelLooks(level) proposed to the sheets' builder 12:13 PM.
+- 12:35 PM mails: screens app builder + lead (HUD see-through; bodyBox not exported, bodyTopL the truer top; mounted boss width UNKNOWN).
+- Slip: my first zoom labels broke standins.test (no letter drawn in the scene's folder): found by running the test before the commit, labels taken out.
+
+## SCENE T49, rev 1 (agent/scene-t49), Dec 5, 2026
+
+Order of the work, mine (the lead's 9:54 AM: "the blocks drop and the early end are the round after"): the
+mapper's rows first (O1546, O1519), then the Skylord's block (its fall, `lanedAt`, the bag's end), then,
+once T48 is main, the words that land with it.
+
+### What it holds
+1. O1546 (the marks' painter's finding): past its set number (view.ts, DYNAMIC_SHAPES_KEPT) the view lets go
+   only of the made shapes the LAST PICTURE DID NOT ASK FOR; a shape asked for in every picture is made once
+   and stands. Before, all were destroyed at once and the standing ones made anew.
+   Test, red first (11:25 AM, 1 failed of 1): tests/scenes/level/dynamic-shapes.test.ts.
+2. THE SKYLORD'S BLOCK, read from its bag by name (src/scenes/level/skylord-blocks.ts):
+   - the falling block: kind solid, look barrier, form '', state `falling` (BARRIER_FALLING), where it will
+     lie, as wide and as long, form `falling` too (listed only where a painter of that form answers: the
+     foot's habit, so a painter of every form never draws it standing), `stateSince` the strike's first tick, `until` the tick it lands, `t` the share
+     of the fall; id the hazard's; over every body and the shots, under the weapons' shapes; for a painter
+     alone (the stand-in lays nothing: its warning is the landing ring).
+   - `lanedAt` on the item of a block that lies (and its foot's) and on its kept item once gone.
+   - the kept item's `state` of a block is the bag's word (`gone[n].ended`: shattered; spent and taken: spent).
+   Test, red first (11:32 AM, 1 failed of 1): tests/scenes/level/skylord-blocks.test.ts, a ride of LA1.4's
+   Skylord on real modules (72,000 steps): 693 ticks with a falling block, 77 landings held to the block that
+   then lay, 11,474 ticks with a lying block (5,642 laned), 2,280 with a gone one (2,250 shattered, 30 spent).
+
+3. R112, R122, THE BREATH FROM THE MUZZLE (6041fa61): the breath's sector (mutation_frost) carries in `x2`,
+   `y2` its own point moved by (the muzzle of the knight's painter, `muzzleAt` of src/world/rider/index.ts,
+   less the knight's shown place), live and kept; only where a painter answers for the rider and before the
+   run's end. Test, red first (11:46 AM, 3 failed of 3): tests/scenes/level/muzzle.test.ts.
+4. R120, THE MOUNT'S MUTATION IN THE KNIGHT'S LOOK (ee4adef5; src/scenes/level/mount-look.ts): the rider's
+   item's `look` is `<line><stage>` of build.mutation (the element lowercased; '' with none). Test, red first
+   (11:49 AM, 2 failed of 4): tests/scenes/level/rider-mutation.test.ts. THIS MOVES THE KNIGHT'S ITEM'S LOOK:
+   told to the knight's painter (11:54 AM).
+5. THE DEV DOOR OF THE BREATH (0b30efed): `loadBreath` and src/scenes/level/dev/breath-still.mjs; it proves
+   control and now differ before a sheet is written.
+6. THE SHATTERED ROW SINKS WHERE IT STOOD (d0b1e02d; the lead's ruling (4) of 9:29 AM): the kept item of a
+   ROW (a barrier with a spine) that ended before its time stands among the bodies by its ground anchor, in
+   the place of the order it stood in, for BARRIER_SINK_TICKS, with `brokenAt`, `state` shattered, `t` the
+   share of the sinking; no foot, no ticks of a standing one, gives way to nothing. A round block and a row
+   whose time ran out lie flat as before. Test: tests/scenes/level/shattered-row.test.ts, written with the
+   code and shown red by the undo (12:00 PM, 1 failed of 4); barrier-end.test.ts's row moved to it.
+   The new words of (C) of the contract's sentence mailed to the contract builder (12:02 PM).
+7. O1608, THE SAPPER KEPT AT ITS BLAST (95c9dd1c): a record of state.departed that carries `blast`
+   (Departure.blast, T48) keeps the body's own item (enemy; its look, form, side, card and aim) at the place
+   it left: `state` strike, `stateSince` the tick it left, `until` strikeUntil; then recover until
+   recoverUntil; no `deadAt`. Test, red first (12:05 PM, 2 failed of 3): tests/scenes/level/sapper-blast.test.ts
+   (the record laid by the test's hand). The writer is the enemies' builder's, agent/enemies-t49 8a8c67e9
+   (his mail of 12:07 PM, STATED; not a hand-in). Told to the bodies' builder (a mail stamped 12:08 PM; see the slip below).
+
+### The readings of fight.own, each by name (the lead's order of 11:22 AM)
+`fight.own.skylord`: `attack`, `phase`, `hazard`; `blocks[n].id`, `blocks[n].solid`, `blocks[n].lanedAt`;
+`gone[n].id`, `gone[n].lanedAt`, `gone[n].ended`. On the hazard of `hazard`: `liveAt`, `endAt`, its shape, and
+its bag's `footprint`. (Standing from before: `own.warlord` and `own.skylord` `phase`, `attack`, `from`,
+`until`, `marks`; a giant's flat `marks`, `attack`, `hazard`; `ringShown`.)
+
+### PICKS new in this rev
+- skylord-blocks.ts, roundBlockRadius: a round block's radius while it falls is half of card S2's `across_L`,
+  read from the data (the bag says no size of a round block before it lies). Asked of the roles' builder: the
+  round block's footprint in the hazard's bag.
+- model.ts, the falling block's place in the list: over the shots, under the knight's weapons' shapes.
+
+- model.ts, the breath's second place: the sector's own point moved by the muzzle's offset from the knight's
+  shown place (no line of the plan says the breath's start).
+- model.ts, the muzzle is read only where a painter answers for the rider and before the run's end.
+- mount-look.ts: the words of the mount's look (`<line><stage>`), and their order where two lines stand.
+- gone-barriers.ts, BARRIER_SINK_TICKS: a stand-in for the floors' PIKE_SINK_TICKS until it is on main.
+- model.ts: the shattered row stands where it stood (the ruling names the sinking, not the place).
+- model.ts: the body kept at its blast is laid with the dead, under every living body.
+- model.ts: the body kept at its blast is listed only where a painter answers for it.
+- skylord-blocks.ts: form `falling` on the falling block.
+
+### Stills looked at
+out/work/scene/breath/ (dev page, wide, main 1fe21cdc; a control over now, proved to differ, 901 to 1,128
+px): stage 1 the horse's face pale, stage 3 a pale crest too, the body brown; the fall plume at the cone's
+near upper side stands slightly nearer the nose in "now" and is still a few pixels off it (the effects'
+painter's breath does not read x2, y2 yet: STATED by him, 11:55 AM); two grey discs with spikes in the cut
+are demo bodies with no painter at LA1.1 (stand-ins), in both pictures.
+
+### Needs
+- The contract's WorldItem has no `lanedAt` and no word `falling` (asked of the contract builder, 11:39 AM).
+- The floors' painter does not read `falling` at 16d9ce3e: it would draw a whole standing block for the
+  fall's ticks. The two must land in one round (told to the floors' builder, 11:39 AM).
+
+### A slip of mine
+Two mails (to the bodies' builder and the enemies' builder, of the Sapper's item) carry the time 12:08 PM,
+which I did not read from the clock: the clock read 12:06 PM before them and 12:07 PM after, and the
+enemies' builder's answer is stamped 12:07 PM. They left at 12:06 or 12:07 PM. The two mails of 12:02 PM
+(the contract builder, the floors' builder) were stamped between a reading of 12:01 and one of 12:02.
+
 ## THE FIELD'S ZOOM: THE SHEETS AND THE LIST (the lead's order of Dec 5, 12:39 PM MT; written Dec 5, 12:58 PM MT by my clock)
 
 NOTHING OF THE GAME IS BUILT. agent/scene-t49 `66b1efea94cb0cd5228664012ffac595a35848b4` (on main `1fe21cdc`; not a
