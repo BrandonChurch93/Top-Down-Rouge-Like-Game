@@ -174,17 +174,30 @@ def stone(rgba, look, grass_mean, px_per_l=None):
 
 LUM = np.array([0.2126, 0.7152, 0.0722])
 
-def quiet(rgba, share, body_alpha):
-    """`rgba` (uint8, a kept piece) with each px drawn toward the piece's own MIDDLE COLOUR by `share` (0 to
-    1): the dark joints rise, the bright faces fall, the hue and the outline stay. The middle colour is the
-    median, channel by channel, of the px whose alpha is `body_alpha` or more. Alpha is not touched, so the
-    piece keeps its size, its place and its edge to the px. Gives the picture and what was read: the middle
-    colour and the spread of the body's luminance (its 5th to its 95th of a hundred) before and after."""
+def quiet(rgba, share, body_alpha, fine_px=0.0):
+    """`rgba` (uint8, a kept piece) drawn toward the piece's own MIDDLE COLOUR by `share` (0 to 1): the hue and
+    the outline stay. The middle colour is the median, channel by channel, of the px whose alpha is
+    `body_alpha` or more. Alpha is not touched, so the piece keeps its size, its place and its edge to the px.
+    `fine_px` 0: EACH PX goes `share` of the way (the lead's ruling of Dec 4, 2026, 4:00 PM MT: the dark joints
+    rise, the bright faces fall). `fine_px` over 0 (the lead's pick of Dec 5, 2026, 12:51 AM MT on the
+    twenty-fourth sheet, (c)): the piece is parted in two by a soft blur of `fine_px` px, laid over the px
+    that hold any paint so that the piece's edge takes no colour from outside; THE LARGE (the blur: a stone's
+    face against its neighbour's, the patch's shade) goes `share` of the way, THE FINE (the piece less its
+    blur: a joint's dark line, a face's lit edge, the grain) is laid back WHOLE.
+    Gives the picture and what was read: the middle colour and the spread of the body's luminance (its 5th to
+    its 95th of a hundred) before and after."""
     a = np.asarray(rgba).astype(np.float64)
     body = a[..., 3] >= body_alpha
     mid = np.median(a[..., :3][body], axis=0)
     b = a.copy()
-    b[..., :3] = a[..., :3] + (mid - a[..., :3]) * share
+    if fine_px > 0:
+        from scipy import ndimage
+        w = (a[..., 3] > 0).astype(np.float64)
+        den = np.maximum(ndimage.gaussian_filter(w, fine_px), 1e-6)
+        low = np.stack([ndimage.gaussian_filter(a[..., c] * w, fine_px) / den for c in range(3)], axis=-1)
+        b[..., :3] = mid + (low - mid) * (1.0 - share) + (a[..., :3] - low)
+    else:
+        b[..., :3] = a[..., :3] + (mid - a[..., :3]) * share
     q = np.clip(np.rint(b), 0, 255).astype(np.uint8)
     assert (q[..., 3] == np.asarray(rgba)[..., 3]).all(), 'the alpha moved'
     def spread(rgb):

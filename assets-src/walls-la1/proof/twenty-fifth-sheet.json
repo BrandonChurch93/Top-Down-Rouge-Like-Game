@@ -1,0 +1,723 @@
+{
+  "made": "python3 assets-src/walls-la1/proof20.py",
+  "windows": {
+    "wide": {
+      "left": {
+        "size": [
+          1920,
+          1080
+        ],
+        "level": "LA1.3",
+        "seed": 20261202,
+        "tick": 220,
+        "rider": {
+          "x": -14.527999999999968,
+          "y": 0
+        },
+        "view": {
+          "x": -7.5,
+          "y": -0.5400000000000009,
+          "w": 24,
+          "h": 13.5
+        },
+        "bodies": 10,
+        "pictures_drawn": 229,
+        "sha256": {
+          "now": "c349e559478fa86a692dedfe951b716c74b44d7c815cc44f51fb9c5bbe347076",
+          "shade": "80ede18b74da8db8feb3eb9206096a700364f17bae4050e9b2811d58061cbf35",
+          "way": "7bc920ebed320cf6c88e0af6fd8c01c7f7a72b17f67de66d45003bd7b5f80162"
+        },
+        "stills_made": {
+          "now": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --side --own-view --feet",
+          "shade": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --side --own-view --feet --offer out/work/floors/side-shade --packed",
+          "way": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --side --own-view --feet --offer out/work/floors/side-way --packed"
+        },
+        "px_that_differ": 12938,
+        "px_that_differ_lesser_from_now": 8483,
+        "px_that_differ_offer_from_lesser": 7905,
+        "box_of_all_that_differs": [
+          45,
+          502,
+          145,
+          689
+        ],
+        "ladder_lines_read": 10,
+        "ladder_read_in_column": 139,
+        "far_side_rows": [
+          502,
+          622
+        ],
+        "far_side_high_px": 121,
+        "far_side_high_px_of_the_run_file": 121,
+        "shown": {
+          "box": [
+            0,
+            395,
+            300,
+            795
+          ],
+          "cut": [
+            20,
+            480,
+            170,
+            710
+          ]
+        }
+      },
+      "right": {
+        "size": [
+          1920,
+          1080
+        ],
+        "level": "LA1.3",
+        "seed": 20261202,
+        "tick": 220,
+        "rider": {
+          "x": 14.533333333333301,
+          "y": 0
+        },
+        "view": {
+          "x": 7.5,
+          "y": -0.5400000000000009,
+          "w": 24,
+          "h": 13.5
+        },
+        "bodies": 10,
+        "pictures_drawn": 234,
+        "sha256": {
+          "now": "5cefce867b1430af9df4e82c51dba069c56fed30dc03accff0909da59efc3c50",
+          "shade": "dc9d35c6840d04180ac3e9fa84813530780df948476740119bec78b1b4405985",
+          "way": "0b37001d98f61782a1bf49bf15f7ea64f1448a990151d871832607649f6e99f4"
+        },
+        "stills_made": {
+          "now": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --corner right --side --own-view --feet",
+          "shade": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --corner right --side --own-view --feet --offer out/work/floors/side-shade --packed",
+          "way": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --corner right --side --own-view --feet --offer out/work/floors/side-way --packed"
+        },
+        "px_that_differ": 9788,
+        "px_that_differ_lesser_from_now": 5321,
+        "px_that_differ_offer_from_lesser": 7922,
+        "box_of_all_that_differs": [
+          1809,
+          503,
+          1884,
+          662
+        ],
+        "ladder_lines_read": 10,
+        "ladder_read_in_column": 1882,
+        "far_side_rows": [
+          503,
+          623
+        ],
+        "far_side_high_px": 121,
+        "far_side_high_px_of_the_run_file": 121,
+        "shown": {
+          "box": [
+            1620,
+            382,
+            1920,
+            782
+          ],
+          "cut": [
+            1770,
+            467,
+            1920,
+            697
+          ]
+        }
+      }
+    },
+    "phoneUpright": {
+      "left": {
+        "size": [
+          1179,
+          2556
+        ],
+        "level": "LA1.3",
+        "seed": 20261202,
+        "tick": 220,
+        "rider": {
+          "x": -14.522666666666636,
+          "y": 0
+        },
+        "view": {
+          "x": -13.387498379849866,
+          "y": 0.7950918137966294,
+          "w": 12.22500324030027,
+          "h": 26.503060459887607
+        },
+        "bodies": 10,
+        "pictures_drawn": 351,
+        "sha256": {
+          "now": "f770e1bd5f32113fa0ccd02a6477eaccb6d0b0f755dad806e9a2ea2170cb1b37",
+          "shade": "0c13138e7d9b002c97c253802933a0ca796777535649726b6bc1eecf9f5aa2c0",
+          "way": "ad3d156d24f1e7b9c25c675e60f5c2655007272f14b8d994ed9f9d6a27ebb1d2"
+        },
+        "stills_made": {
+          "now": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --side --own-view --feet",
+          "shade": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --side --own-view --feet --offer out/work/floors/side-shade --packed",
+          "way": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --side --own-view --feet --offer out/work/floors/side-way --packed"
+        },
+        "px_that_differ": 18784,
+        "px_that_differ_lesser_from_now": 12322,
+        "px_that_differ_offer_from_lesser": 11514,
+        "box_of_all_that_differs": [
+          54,
+          1096,
+          176,
+          1322
+        ],
+        "ladder_lines_read": 10,
+        "ladder_read_in_column": 168,
+        "far_side_rows": [
+          1096,
+          1241
+        ],
+        "far_side_high_px": 146,
+        "far_side_high_px_of_the_run_file": 121,
+        "shown": {
+          "box": [
+            0,
+            1009,
+            300,
+            1409
+          ],
+          "cut": [
+            40,
+            1094,
+            190,
+            1324
+          ]
+        }
+      },
+      "right": {
+        "size": [
+          1179,
+          2556
+        ],
+        "level": "LA1.3",
+        "seed": 20261202,
+        "tick": 220,
+        "rider": {
+          "x": 14.527999999999968,
+          "y": 0
+        },
+        "view": {
+          "x": 13.387498379849866,
+          "y": 0.7950918137966294,
+          "w": 12.22500324030027,
+          "h": 26.503060459887607
+        },
+        "bodies": 9,
+        "pictures_drawn": 236,
+        "sha256": {
+          "now": "c01acfa859efa040421298404ccc46d8b036cdaba1124d493823385ce28b9b22",
+          "shade": "1c88a7988d1dce8b9eaed0f8d7cee038360b15b7a061e1ccd8ad5a566f5d806b",
+          "way": "61197f13e958ee00b78076bd45fa0ef34d0999cde269a38b5e1f4f40272762aa"
+        },
+        "stills_made": {
+          "now": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --corner right --side --own-view --feet",
+          "shade": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --corner right --side --own-view --feet --offer out/work/floors/side-shade --packed",
+          "way": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --corner right --side --own-view --feet --offer out/work/floors/side-way --packed"
+        },
+        "px_that_differ": 14181,
+        "px_that_differ_lesser_from_now": 7732,
+        "px_that_differ_offer_from_lesser": 11467,
+        "box_of_all_that_differs": [
+          1046,
+          1104,
+          1136,
+          1296
+        ],
+        "ladder_lines_read": 16,
+        "ladder_read_in_column": 1130,
+        "far_side_rows": [
+          1104,
+          1249
+        ],
+        "far_side_high_px": 146,
+        "far_side_high_px_of_the_run_file": 121,
+        "shown": {
+          "box": [
+            879,
+            1000,
+            1179,
+            1400
+          ],
+          "cut": [
+            1016,
+            1085,
+            1166,
+            1315
+          ]
+        }
+      }
+    }
+  },
+  "offer": {
+    "pick": {
+      "way": {
+        "face_from_px": 3,
+        "line_px": 2,
+        "foot_shade": 0.5
+      }
+    },
+    "walls": [
+      {
+        "far_side_rows_px": [
+          1675,
+          1796
+        ],
+        "far_side_columns_px": [
+          12,
+          104
+        ],
+        "far_side_from": {
+          "file": "run_top.png",
+          "rows_px": [
+            18,
+            139
+          ],
+          "columns_px": [
+            1875,
+            1967
+          ]
+        },
+        "far_side_px_not_solid_in_the_kept_file": 8,
+        "threshold_rows_px": [
+          1796,
+          1872
+        ],
+        "iron_px_before_the_side": 990,
+        "shade_deep_px": 69.5,
+        "shade_lean_px": 31.3,
+        "shade_from_px": 61.1,
+        "shade_lines": 0,
+        "shade_stripes_read": 1,
+        "foot_shade_rows_px": 27
+      },
+      {
+        "far_side_rows_px": [
+          1675,
+          1796
+        ],
+        "far_side_columns_px": [
+          12,
+          104
+        ],
+        "far_side_from": {
+          "file": "run_top.png",
+          "rows_px": [
+            18,
+            139
+          ],
+          "columns_px": [
+            1875,
+            1967
+          ]
+        },
+        "far_side_px_not_solid_in_the_kept_file": 8,
+        "threshold_rows_px": [
+          1796,
+          1872
+        ],
+        "iron_px_before_the_side": 990,
+        "shade_deep_px": 69.5,
+        "shade_lean_px": 31.3,
+        "shade_from_px": 61.1,
+        "shade_lines": 0,
+        "shade_stripes_read": 1,
+        "foot_shade_rows_px": 27
+      }
+    ],
+    "part": {
+      "frames": 44,
+      "frames_added": 0,
+      "moved": {},
+      "else_moved": []
+    },
+    "differ": {
+      "run_left.png": {
+        "size_px": [
+          176,
+          3547
+        ],
+        "px_that_differ": 19179,
+        "columns_px": [
+          12,
+          134
+        ],
+        "rows_px": [
+          1675,
+          1904
+        ],
+        "alpha_px_that_differ": 4704
+      },
+      "run_left_1.png": {
+        "size_px": [
+          104,
+          887
+        ],
+        "px_that_differ": 8316,
+        "columns_px": [
+          12,
+          103
+        ],
+        "rows_px": [
+          788,
+          886
+        ],
+        "alpha_px_that_differ": 99
+      },
+      "run_left_1_foot.png": {
+        "size_px": [
+          72,
+          887
+        ],
+        "px_that_differ": 1915,
+        "columns_px": [
+          7,
+          30
+        ],
+        "rows_px": [
+          798,
+          886
+        ],
+        "alpha_px_that_differ": 1915
+      },
+      "run_left_2.png": {
+        "size_px": [
+          104,
+          886
+        ],
+        "px_that_differ": 6280,
+        "columns_px": [
+          12,
+          103
+        ],
+        "rows_px": [
+          0,
+          95
+        ],
+        "alpha_px_that_differ": 22
+      },
+      "run_left_2_foot.png": {
+        "size_px": [
+          72,
+          886
+        ],
+        "px_that_differ": 2668,
+        "columns_px": [
+          7,
+          30
+        ],
+        "rows_px": [
+          0,
+          130
+        ],
+        "alpha_px_that_differ": 2668
+      },
+      "run_right.png": {
+        "size_px": [
+          111,
+          3547
+        ],
+        "px_that_differ": 14599,
+        "columns_px": [
+          19,
+          110
+        ],
+        "rows_px": [
+          1675,
+          1869
+        ],
+        "alpha_px_that_differ": 121
+      },
+      "run_right_1.png": {
+        "size_px": [
+          104,
+          887
+        ],
+        "px_that_differ": 8316,
+        "columns_px": [
+          12,
+          103
+        ],
+        "rows_px": [
+          788,
+          886
+        ],
+        "alpha_px_that_differ": 99
+      },
+      "run_right_2.png": {
+        "size_px": [
+          104,
+          886
+        ],
+        "px_that_differ": 6283,
+        "columns_px": [
+          12,
+          103
+        ],
+        "rows_px": [
+          0,
+          95
+        ],
+        "alpha_px_that_differ": 22
+      }
+    },
+    "files_made": 52,
+    "files_that_differ_from_the_kept": {
+      "run_left.png": "06bd6870e48afbb74b9acbcb76270d15f298c2f0388dc3d8e2796c3c3eba5c6c",
+      "run_left_1.png": "0f783b745e181d89a4702b88746f430ac5d441ccdda0daf2650e859f70f0d92a",
+      "run_left_1_foot.png": "cc9d17eba9d8e5fffdd6b0014b121808153ee4407222faed8bc4aabbaa7970bf",
+      "run_left_2.png": "ed4214b75a74a636815ff112eef11f2ca296432235bc0d80622593e16d6487d2",
+      "run_left_2_foot.png": "0f574da02a9f06140fbadb30c590eb7e4664ff32c6fc0258dd7b0dcb73768a32",
+      "run_right.png": "7402acfff71aa02796780b22cad0edc446033eecbe901c040ff7e812ebf0bc2b",
+      "run_right_1.png": "b61e85fc5309a6b54ec8b221a2ae75224ac13051468f84e650fa96d97e2a9bb3",
+      "run_right_2.png": "629643bb35b48b83607288ce604484b3afe949dee75cb095d1a9ff5577b88cb8"
+    },
+    "part_json_moves": false
+  },
+  "lesser_offer": {
+    "pick": {
+      "way": {
+        "face_from_px": 3,
+        "line_px": 2,
+        "foot_shade": 0.5
+      }
+    },
+    "walls": [
+      {
+        "far_side": false,
+        "far_side_rows_px": [
+          1675,
+          1796
+        ],
+        "far_side_columns_px": [
+          12,
+          104
+        ],
+        "far_side_from": {
+          "file": "run_top.png",
+          "rows_px": [
+            18,
+            139
+          ],
+          "columns_px": [
+            1875,
+            1967
+          ]
+        },
+        "far_side_px_not_solid_in_the_kept_file": 8,
+        "threshold_rows_px": [
+          1796,
+          1872
+        ],
+        "iron_px_before_the_side": 990,
+        "shade_deep_px": 69.5,
+        "shade_lean_px": 31.3,
+        "shade_from_px": 61.1,
+        "shade_lines": 0,
+        "shade_stripes_read": 1,
+        "foot_shade_rows_px": 27
+      },
+      {
+        "far_side": false,
+        "far_side_rows_px": [
+          1675,
+          1796
+        ],
+        "far_side_columns_px": [
+          12,
+          104
+        ],
+        "far_side_from": {
+          "file": "run_top.png",
+          "rows_px": [
+            18,
+            139
+          ],
+          "columns_px": [
+            1875,
+            1967
+          ]
+        },
+        "far_side_px_not_solid_in_the_kept_file": 8,
+        "threshold_rows_px": [
+          1796,
+          1872
+        ],
+        "iron_px_before_the_side": 990,
+        "shade_deep_px": 69.5,
+        "shade_lean_px": 31.3,
+        "shade_from_px": 61.1,
+        "shade_lines": 0,
+        "shade_stripes_read": 1,
+        "foot_shade_rows_px": 27
+      }
+    ],
+    "part": {
+      "frames": 44,
+      "frames_added": 0,
+      "moved": {},
+      "else_moved": []
+    },
+    "differ": {
+      "run_left.png": {
+        "size_px": [
+          176,
+          3547
+        ],
+        "px_that_differ": 12628,
+        "columns_px": [
+          62,
+          134
+        ],
+        "rows_px": [
+          1677,
+          1904
+        ],
+        "alpha_px_that_differ": 4583
+      },
+      "run_left_1.png": {
+        "size_px": [
+          104,
+          887
+        ],
+        "px_that_differ": 4029,
+        "columns_px": [
+          62,
+          103
+        ],
+        "rows_px": [
+          790,
+          886
+        ],
+        "alpha_px_that_differ": 0
+      },
+      "run_left_1_foot.png": {
+        "size_px": [
+          72,
+          887
+        ],
+        "px_that_differ": 1915,
+        "columns_px": [
+          7,
+          30
+        ],
+        "rows_px": [
+          798,
+          886
+        ],
+        "alpha_px_that_differ": 1915
+      },
+      "run_left_2.png": {
+        "size_px": [
+          104,
+          886
+        ],
+        "px_that_differ": 4016,
+        "columns_px": [
+          62,
+          103
+        ],
+        "rows_px": [
+          0,
+          95
+        ],
+        "alpha_px_that_differ": 0
+      },
+      "run_left_2_foot.png": {
+        "size_px": [
+          72,
+          886
+        ],
+        "px_that_differ": 2668,
+        "columns_px": [
+          7,
+          30
+        ],
+        "rows_px": [
+          0,
+          130
+        ],
+        "alpha_px_that_differ": 2668
+      },
+      "run_right.png": {
+        "size_px": [
+          111,
+          3547
+        ],
+        "px_that_differ": 8050,
+        "columns_px": [
+          69,
+          110
+        ],
+        "rows_px": [
+          1677,
+          1869
+        ],
+        "alpha_px_that_differ": 0
+      },
+      "run_right_1.png": {
+        "size_px": [
+          104,
+          887
+        ],
+        "px_that_differ": 4029,
+        "columns_px": [
+          62,
+          103
+        ],
+        "rows_px": [
+          790,
+          886
+        ],
+        "alpha_px_that_differ": 0
+      },
+      "run_right_2.png": {
+        "size_px": [
+          104,
+          886
+        ],
+        "px_that_differ": 4021,
+        "columns_px": [
+          62,
+          103
+        ],
+        "rows_px": [
+          0,
+          95
+        ],
+        "alpha_px_that_differ": 0
+      }
+    },
+    "files_made": 52,
+    "files_that_differ_from_the_kept": {
+      "run_left.png": "698c0b1879fe9e0479183bbfa4de455ae5e958cc5a7f90f95e534e3ec938c997",
+      "run_left_1.png": "8efeeba2cc882a5ccae108b6fc3f9ec18bf736c609484afb00c6109dcf39294c",
+      "run_left_1_foot.png": "cc9d17eba9d8e5fffdd6b0014b121808153ee4407222faed8bc4aabbaa7970bf",
+      "run_left_2.png": "d98360be3de1b1fb3da54ac250518b0eed6a04f9a2c9d5681278baea4ef8547d",
+      "run_left_2_foot.png": "0f574da02a9f06140fbadb30c590eb7e4664ff32c6fc0258dd7b0dcb73768a32",
+      "run_right.png": "0adcab2b8b58039e485dd9494669d8479bf7cbfa878b2e9864ef31a12edce065",
+      "run_right_1.png": "5dfd2cbb3fe5da1a883006324653aaa6fcc73c2b74167cfbb42cd5090a48457f",
+      "run_right_2.png": "d431b81fe5148fed780b1c2360f9bd1a79d5b93a7ac14cd43ed038d58348b123"
+    },
+    "part_json_moves": false
+  },
+  "make_py": "every file it makes is the tree's, byte for byte: nothing of the game is cut",
+  "run_px_a_L": 98.532,
+  "tree": "a0e0e58c3f60a47a1604a828168e1a0d95abb6aa",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "sheet": {
+    "file": "Dusk Knight - Working - The side walls' gates as they are beside two offers from the kept gate's parts, the tree holds main f66c178e - twenty-fifth sheet - 2266x4056.jpg",
+    "bytes": 2645997,
+    "quality": 92,
+    "size": [
+      2266,
+      4056
+    ]
+  }
+}

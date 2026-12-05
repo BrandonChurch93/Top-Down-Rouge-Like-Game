@@ -317,7 +317,7 @@ describe('the sound\'s folder', () => {
   });
 
   it('counts with nothing of the app or the browser: the count, the signals and the pairing import only the data, the contract and each other', () => {
-    for (const name of ['count.ts', 'signals.ts', 'pairing.ts', 'triggers.ts', 'ends.ts', 'match.ts', 'loops.ts', 'lines.ts']) {
+    for (const name of ['count.ts', 'signals.ts', 'pairing.ts', 'elite.ts', 'low.ts', 'triggers.ts', 'ends.ts', 'match.ts', 'loops.ts', 'lines.ts']) {
       const from = [...code(name).matchAll(/from '([^']+)'/g)].map((m) => m[1]!);
       for (const path of from) expect(path.startsWith('./') || path === '../sim/contract/index' || path === '../data/index', `${name}: ${path}`).toBe(true);
     }

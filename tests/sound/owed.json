@@ -1,10 +1,6 @@
 {
   "note": "The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: no ride asked for it (its sender is not there yet, or no ride reaches its act yet). The list only falls: a line is removed in the rev that brings its sender or its ride. Made with SOUND_OWED_WRITE=1.",
   "bosses": {
-    "LA1 Skull-Banner Warchief": [
-      "B051 bossBeat enemy_la1_skull_banner_warchief|B051",
-      "B052 bossBeat enemy_la1_skull_banner_warchief|B052"
-    ],
     "LA2 Giant Briar Thrall": [
       "B114 attackBeat enemy_la2_giant_briar_thrall|Briar Snags|tell"
     ],

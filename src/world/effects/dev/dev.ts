@@ -20,14 +20,14 @@
 import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import type { SettingName } from '../../../data/index';
-import { settingNumber, settingNumbers } from '../../../data/index';
+import { proseNumber, settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import { LIFE_S } from '../../../scenes/level/standin-style';
 import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
 import { isGround, isShot } from '../../../scenes/level/footprint';
-import { inMark } from '../../../scenes/level/in-mark';
+import { hazardsOf, inMark, markOver } from '../../../scenes/level/in-mark';
 import type { DrawItem } from '../../../scenes/level/kinds';
 import { LANDS } from '../../floors/index';
 import { GROUND_LAYER } from '../../../scenes/level/view';
@@ -38,12 +38,12 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unre
 import type { WorldDoor } from '../../index';
 import { PAINTED, bodyLines } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { bodyBoxOf, deathPainter } from '../index';
+import { bodyBoxOf, deathPainter, pennantFacts, pulseRadiusL } from '../index';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 import { MUTATION_BLIGHT, MUTATION_FIRE, rotBurst, trailFire } from '../mutations';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
-import { STATUS_KIND, STATUS_LOOKS } from '../status';
+import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant } from '../status';
 import { STRIKE, SWING_KIND } from '../swing';
 import { SMITE } from '../smite';
 import { ticksOf } from '../../../sim/contract/ticks';
@@ -51,11 +51,14 @@ import { views } from '../../../data/index';
 import { NEUTRAL_CLASS } from '../../../sim/enemies/reads';
 import { NEUTRAL_LOOK, warning as marksWarning } from '../../marks/paint';
 import { aura as bannerAura, pennant as bannerPennant, unfolded as bannerUnfolded } from './banner';
-import { RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded as rallyUnfolded } from '../banner';
+import { AURA, AURA_LIFTED, RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded as rallyUnfolded } from '../banner';
 import type { BoneWord, PulseWord } from './banner';
 import { enemyAttackNumber } from '../../../data/index';
 import type { RingLook } from '../rings';
 import { laidOnBareFloor } from './measure';
+import { CHARGE_LOOK, CHARGE_WORDS, chargePainter } from './unbroken';
+import type { ChargeWords } from './unbroken';
+import { lanceTimes } from '../../../sim/weapons/knight_lance';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -138,6 +141,8 @@ let held: number[] = [];
  * alone and was gone again at its draw, so a still of `censer1` or `censerEvolved` showed the ride's own circle.
  */
 let stood: { tick: number; shapes: unknown[] } | null = null;
+/** `chargeHere`: the words the sheet's painter of the Unbroken Charge reads (dev/unbroken.ts). */
+let chargeWords: ChargeWords = CHARGE_WORDS;
 /** The bodies the last `pulseHere` laid a capsule by (dev alone). */
 let pulsedBodies: { id: number; x: number; y: number; r: number }[] = [];
 
@@ -182,14 +187,40 @@ type BannerAs = 'mine' | 'built' | 'aura' | 'game';
  * `neutral`) to the game's painter with the look and the shape word the seam will carry. `built`: left to the
  * marks' painter, as the game paints it today. `none`: not painted at all (the still a measure is taken against).
  */
-let ridden: { as: 'game' | 'built' | 'none'; skin: 'circle' | 'octagon' } = { as: 'built', skin: 'circle' };
+let ridden: { as: 'game' | 'flat' | 'lifted' | 'built' | 'none'; skin: 'circle' | 'octagon' } = { as: 'built', skin: 'circle' };
 const gameRally = rallyAura();
+/** The game's painter with a look of the page's own: the ends never lifted (the lead's ruling of Dec 5, 2026, 12:24 AM MT: a clip, "ends lifted left and flat right (AURA.raised nothing)"). */
+const flatRally = rallyAura({ ...AURA, raised: 0 });
+/** The look that lost that clip (banner.ts, AURA_LIFTED): from the ruling of Dec 5, 2026, 2:05 AM MT the game's own painter is the flat one, and the clip's lifted side is this. */
+const liftedRally = rallyAura(AURA_LIFTED);
+/**
+ * WHAT THE GAME'S PAINTER ASKS OF THE SINK for the stand-in outline, a picture (the lead, Dec 5, 2026, 12:35 AM
+ * MT: "name the cost in calls a picture at the worst crowd"): the boxes and the places (a box of no size) it
+ * asked `markOver` for since the count was last read (`asksSeen`). The sink is not changed: the painter is
+ * handed one that hands every call on.
+ */
+const asked = { boxes: 0, places: 0, yes: 0 };
+function counting(sink: WorldSink): WorldSink {
+  const over = sink.markOver;
+  if (!over) return sink;
+  const out = Object.create(sink) as WorldSink & { markOver: NonNullable<WorldSink['markOver']> };
+  for (const name of ['add', 'picture'] as const) { const f = (sink as unknown as Record<string, unknown>)[name]; if (typeof f === 'function') (out as unknown as Record<string, unknown>)[name] = (f as (...a: unknown[]) => unknown).bind(sink); }
+  out.markOver = (x0, y0, x1, y1) => {
+    if (x0 === x1 && y0 === y1) asked.places++; else asked.boxes++;
+    const yes = over.call(sink, x0, y0, x1, y1);
+    if (yes) asked.yes++;
+    return yes;
+  };
+  return out;
+}
 /** The page's line for the look `neutral`: the Banner's outlines to the painter asked for, every other mark of the look to the marks' painter as before. */
 function routeNeutral(): void {
   register('warning', NEUTRAL_LOOK, ANY, (it, sink) => {
     if (it.id === BANNER_ID && bannered && bannered.as === 'mine') bannerAura(it, sink, bannered.skin, bannered.bone);
-    else if (it.id === BANNER_ID && bannered && bannered.as === 'game') gameRally(asSeam(it, bannered.skin), sink);
+    else if (it.id === BANNER_ID && bannered && bannered.as === 'game') gameRally(asSeam(it, bannered.skin), counting(sink));
     else if (it.id !== BANNER_ID && ridden.as === 'game' && rallyIds.has(it.id)) gameRally(asSeam(it, ridden.skin), sink);
+    else if (it.id !== BANNER_ID && ridden.as === 'flat' && rallyIds.has(it.id)) flatRally(asSeam(it, ridden.skin), sink);
+    else if (it.id !== BANNER_ID && ridden.as === 'lifted' && rallyIds.has(it.id)) liftedRally(asSeam(it, ridden.skin), sink);
     else if (it.id !== BANNER_ID && ridden.as === 'none' && rallyIds.has(it.id)) return;
     else marksWarning(it, sink);
   });
@@ -198,6 +229,23 @@ function asSeam(it: WorldItem, skin: 'circle' | 'octagon'): WorldItem { return {
 let bannered: { tick: number; hazard: MarkCopy; on: boolean; skin: 'circle' | 'octagon'; bone: BoneWord; as: BannerAs } | null = null;
 /** `pennantsHere`: the bodies the page lays the sheet's pennant over, right after each body's own picture; `pulse`: the share of the refresh's pulse gone, -1 for none. */
 let pennants: { ids: number[]; pulse: number; on: boolean; bone: BoneWord; as: PulseWord } | null = null;
+/**
+ * `pennantsBy`: who paints the pennants of `pennantsHere`: `sheet` the sheet's painter (dev/banner.ts), `game`
+ * the game's own (../status.ts, rallyPennant) through a STAND-IN OF ITS SEAM: until the scene lists an item of
+ * the kind `status` and the look `rallied`, the page hands the body's own item to the painter with that kind
+ * and look, right after the body's picture, or right after its ice where the body is shown frozen (the last
+ * of its marks, as the seam asks); `stateSince` the tick a pulse of the share asked began.
+ */
+let pennantsBy: 'sheet' | 'game' = 'sheet';
+const gamePennant = rallyPennant(pennantFacts());
+function layGamePennant(item: WorldItem, sink: WorldSink): void {
+  if (!pennants) return;
+  const since = pennants.pulse >= 0 ? (sink.now ?? 0) - Math.round(pennants.pulse * pennantFacts().pulseTicks) : undefined;
+  gamePennant({ ...item, kind: STATUS_KIND as WorldKind, look: RALLIED_LOOK, stateSince: since } as WorldItem, sink);
+}
+/** The ids of the bodies shown to the scene as frozen (`iceHere`), for a still alone; none in a ride. */
+let iced: number[] = [];
+const FROZEN_LOOK = 'frozen';
 /** The lines of the bodies' painters the page has laid its pennant behind, so that none is wrapped twice. */
 const pennantLines = new Set<string>();
 /** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
@@ -209,7 +257,7 @@ function shownState(): State {
   const st1 = marked && marked.on && marked.tick === real.clock.tick ? ({ ...st0, hazards: [...st0.hazards, marked.hazard] } as unknown as State) : st0;
   // the Banner's stand-in is laid FIRST of the two, as the rules would have laid an outline whose tell began before the mark's
   const st = bannered && bannered.on && bannered.tick === real.clock.tick ? ({ ...st1, hazards: [bannered.hazard as unknown as State['hazards'][number], ...st1.hazards] } as unknown as State) : st1;
-  if (!held.length && !striking && !bare) return st;
+  if (!held.length && !iced.length && !striking && !bare) return st;
   const now = st.clock.tick;
   const at = st.rider.pos;
   // `bare`: the hit shape of a regular's Hook is not shown to the scene, as the scene's next rev lists none (kit/REQUESTS.md R72)
@@ -218,6 +266,7 @@ function shownState(): State {
   const hook = HOOK_CARD.split(',')[0]!.trim();
   const hazards = bare ? st.hazards.filter((h) => !(h.owner === 'enemies' && h.attack === hook && regular(h.ownerId))) : st.hazards;
   return { ...st, hazards, enemies: st.enemies.map((e) => {
+    if (iced.includes(e.id)) return { ...e, stunUntil: now + ticksOf(settingNumber('status_freeze_s')), shown: [...((e as unknown as { shown?: string[] }).shown ?? []).filter((w) => w !== FROZEN_LOOK), FROZEN_LOOK] };
     if (held.includes(e.id)) return { ...e, stunUntil: now + 1 };
     if (striking && striking.ids.includes(e.id)) {
       const dx = at.x - e.pos.x, dy = at.y - e.pos.y, d = Math.hypot(dx, dy) || 1;
@@ -655,6 +704,35 @@ const effectsDev = {
     return pad.toDataURL('image/png');
   },
   /**
+   * THE SCENE'S OWN ANSWER TO `sink.markOver`, for every pixel of the picture last shown: whether a box of the
+   * ground `halfPx` pixels each way about the pixel's middle touches an enemy danger mark AS PAINTED
+   * (src/scenes/level/in-mark.ts, markOver, on the model's own list, as view.ts answers a painter): a PNG,
+   * white where yes. 0: the place alone. For the measure of whose a gap beside a mark is.
+   */
+  markOverMask(halfPx = 0): string {
+    const st = shownState(), v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const marks = hazardsOf((scene as unknown as { model: { out: DrawItem[] } }).model.out, []);
+    const pad = document.createElement('canvas');
+    pad.width = canvas.width; pad.height = canvas.height;
+    const g = pad.getContext('2d')!;
+    const data = g.createImageData(pad.width, pad.height);
+    const sx = width / pad.width, sy = height / pad.height;
+    const h = halfPx / k;
+    for (let py = 0; py < pad.height; py++) {
+      const y = v.y + ((py + 0.5) * sy - height / 2) / k;
+      for (let px = 0; px < pad.width; px++) {
+        const o = (py * pad.width + px) * 4;
+        const x = v.x + ((px + 0.5) * sx - width / 2) / k;
+        const yes = marks.length > 0 && markOver(marks, x - h, y - h, x + h, y + h);
+        data.data[o] = data.data[o + 1] = data.data[o + 2] = yes ? 255 : 0;
+        data.data[o + 3] = 255;
+      }
+    }
+    g.putImageData(data, 0, 0);
+    return pad.toDataURL('image/png');
+  },
+  /**
    * THE BANNER'S OUTLINE AS A STAND-IN (the lead's order of Dec 4, 2026, 9:11 PM MT, row O36: a sheet, nothing
    * built into the game). `card`: the heading of the Banner's card in the data (views, behaviourAttacks): its
    * reach `range_L` and its tell `tell_s` are read there by name. The bearer is a STAND-IN: the living enemy
@@ -698,7 +776,13 @@ const effectsDev = {
    * The Banner's outlines THE RIDE lays, painted by the game's painter through the stand-in of R129's seam
    * (`game`), or left as the game paints them today (`built`). `skin`: the shape word the seam would carry.
    */
-  ralliesAs(as: 'game' | 'built' | 'none', skin: 'circle' | 'octagon' = 'circle'): void { ridden = { as, skin }; routeNeutral(); },
+  /** What the game's painter asked of `markOver` for the stand-in outline since this was last read, and the danger marks the picture last shown lists (each ask costs the scene a distance a mark at the least). The count starts anew. */
+  asksSeen(): { boxes: number; places: number; yes: number; marks: number } {
+    const out = { ...asked, marks: hazardsOf((scene as unknown as { model: { out: DrawItem[] } }).model.out, []).length };
+    asked.boxes = asked.places = asked.yes = 0;
+    return out;
+  },
+  ralliesAs(as: 'game' | 'flat' | 'lifted' | 'built' | 'none', skin: 'circle' | 'octagon' = 'circle'): void { ridden = { as, skin }; routeNeutral(); },
   /** The Banner's outlines of the ride standing in the state now: where, how large, how far through the tell. */
   ralliesNow(): { id: number; attack: string; by: number; body: string; phase: string; px: number; py: number; rL: number; rPx: number; share: number; unfolded: number; tellAt: number; liveAt: number; endAt: number }[] {
     const st = need().state, v = st.view;
@@ -744,10 +828,39 @@ const effectsDev = {
       pennantLines.add(key);
       register('enemy', it.look, it.form, (item, sink) => {
         before(item, sink);
-        if (pennants && pennants.on && pennants.ids.includes(item.id)) bannerPennant(item, sink, sizeOf(sink), facts.beatTicks, pennants.pulse, pennants.bone, pennants.as);
+        if (!pennants || !pennants.on || !pennants.ids.includes(item.id)) return;
+        if (pennantsBy === 'sheet') bannerPennant(item, sink, sizeOf(sink), facts.beatTicks, pennants.pulse, pennants.bone, pennants.as);
+        else if (!iced.includes(item.id)) layGamePennant(item, sink);
       });
     }
     return out;
+  },
+  /** Who paints the pennants of `pennantsHere` from now on: the sheet's painter or the game's (see `pennantsBy`). */
+  pennantsAs(by: 'sheet' | 'game'): string {
+    pennantsBy = by;
+    if (by === 'game' && !pennantLines.has('status|frozen')) {
+      const ice = lookFor(STATUS_KIND as WorldKind, FROZEN_LOOK, '');
+      if (ice) {
+        pennantLines.add('status|frozen');
+        register(STATUS_KIND as WorldKind, FROZEN_LOOK, '', (item, sink) => {
+          ice(item, sink);
+          if (pennants && pennants.on && pennantsBy === 'game' && pennants.ids.includes(item.id)) layGamePennant(item, sink);
+        });
+      }
+    }
+    return pennantsBy;
+  },
+  /**
+   * For a still of a body in its ice where no ride of the page freezes one: the bodies named are SHOWN to the
+   * scene as frozen for this tick, in a copy of the state (the rules' word `frozen` in the copy's
+   * Enemy.shown and its `stunUntil` the freeze's time past now, as a Freeze writes them, src/sim/weapons/frame.ts);
+   * the scene is ticked once more on that copy so that it sees the hold begin; the state of the rules is not
+   * written. An empty list ends it. Answers the ids.
+   */
+  iceHere(ids: number[]): number[] {
+    iced = [...ids];
+    if (iced.length) scene.tick(shownState(), []);
+    return iced;
   },
   /** The pennants of `pennantsHere` shown or not. */
   pennantsShown(on: boolean): boolean { if (pennants) pennants.on = on; return pennants !== null && pennants.on; },
@@ -849,6 +962,57 @@ const effectsDev = {
     const kept = (st.shapes ?? []).filter((sh) => !(mine && (sh as unknown as { weapon: string }).weapon === 'censer'));
     scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, []);
     stood = mine ? { tick: now, shapes: [...kept, ...shapes] } : null;
+    return laid;
+  },
+  /**
+   * THE UNBROKEN CHARGE, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the mapper's row O961; dev/unbroken.ts).
+   * The scene is shown, in a copy of the list for this tick, the shapes the rules lay for the fusion
+   * (src/sim/weapons/unbroken_charge.ts: the lane `lane@`, the wave's circle `wave@`, their wind-ups `tell@`
+   * and `waveTell@`), each `share` of its own life gone, with the data's numbers and no growth of the mount's
+   * power; the state of the rules is not written. `parts`: `thrust` (the couched lane), `jab`, `wave`,
+   * `tells` (both wind-ups), `shield` (a sector of phase `armed` at the knight on his facing: a shape the
+   * rules do NOT lay today, the sheet's offer of a seam). `as`: `fusion` the fusion's shapes under the sheet's
+   * painter; `parents` the Lance's couched lane and the Bulwark's wave as their own rules lay them (the last
+   * rank's numbers; the wave's front where its rule has it at this share), under the game's own painters;
+   * `rule` the fusion's shapes with no painter named, as the game shows them today. Answers what was laid.
+   */
+  chargeHere(parts: string[], share: number, words: Partial<ChargeWords> = {}, as: 'fusion' | 'parents' | 'rule' = 'fusion'): { what: string; weapon: string; phase: string; from: number; until: number; shape: unknown }[] {
+    const st = need().state;
+    const now = st.clock.tick, at = st.rider.pos, facing = st.rider.facing;
+    chargeWords = { ...CHARGE_WORDS, ...words };
+    if (as === 'rule') unregister('shape', CHARGE_LOOK, ANY);
+    else register('shape', CHARGE_LOOK, ANY, chargePainter(frameInfo, effects, () => chargeWords, settingNumber('rider_body_radius_L'), pulseRadiusL()));
+    const last = (name: SettingName): number => settingNumbers(name).at(-1) ?? 0;
+    // a life of `ticks` whose share `share` is gone at the end of this tick
+    const life = (ticks: number): { from: number; until: number } => { const n = Math.max(1, ticks); const into = Math.min(n - 1, Math.max(0, Math.round(share * n) - 1)); return { from: now - into, until: now - into + n - 1 }; };
+    const mine = as === 'parents' ? null : CHARGE_LOOK;
+    const laid: { what: string; weapon: string; phase: string; from: number; until: number; shape: unknown }[] = [];
+    const lay = (what: string, weapon: string, phase: string, span: { from: number; until: number }, shape: unknown): void => { laid.push({ what, weapon, phase, ...span, shape }); };
+    const half = settingNumber('w_lance_lane_width_L') / 2;
+    const lane = (length: number): unknown => ({ kind: 'capsule', x0: at.x, y0: at.y, x1: at.x + facing * length, y1: at.y, r: half });
+    const hitTicks = (couched: boolean): number => { const t = lanceTimes(couched); return ticksOf(t.to) - ticksOf(t.from); };
+    const waveTicks = ticksOf(settingNumber('w_bulwark_hit_s'));
+    for (const what of parts) {
+      if (what === 'thrust') lay(what, mine ?? 'knight_lance', 'live', life(hitTicks(true)), lane(mine ? settingNumber('f_unbroken_couch_length_L') : last('w_lance_couch_length_L')));
+      if (what === 'jab') lay(what, mine ?? 'knight_lance', 'live', life(hitTicks(false)), lane(last('w_lance_jab_length_L')));
+      if (what === 'wave') {
+        const span = life(waveTicks);
+        const whole = mine ? settingNumber('f_unbroken_wave_radius_L') : last('w_bulwark_radius_L');
+        // the Bulwark's own rule lists the front as it stands on the tick (iron_bulwark.ts l.74); the fusion's lists the whole circle (unbroken_charge.ts l.113)
+        const start = Math.min(proseNumber('w_bulwark_wave_from_L'), whole);
+        const r = mine ? whole : start + ((whole - start) * (now - span.from + 1)) / waveTicks;
+        lay(what, mine ?? 'iron_bulwark', 'live', span, { kind: 'circle', x: at.x, y: at.y, r });
+      }
+      if (what === 'tells' && mine) {
+        lay('tell', mine, 'tell', life(ticksOf(lanceTimes(true).from)), lane(settingNumber('f_unbroken_couch_length_L')));
+        lay('waveTell', mine, 'tell', life(ticksOf(settingNumber('w_bulwark_windup_s'))), { kind: 'circle', x: at.x, y: at.y, r: settingNumber('f_unbroken_wave_radius_L') });
+      }
+      if (what === 'shield' && mine) lay(what, mine, 'armed', { from: now, until: now }, { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: settingNumber('rider_body_radius_L'), dir: facing === 1 ? 0 : Math.PI, halfAngle: Math.PI / 2 });
+    }
+    const shapes = laid.map((l, i) => ({ id: Number.MAX_SAFE_INTEGER - 300 - i, slot: 0, weapon: l.weapon, form: 'base', from: l.from, until: l.until, phase: l.phase, shape: l.shape }));
+    const all = [...(st.shapes ?? []), ...shapes];
+    scene.tick({ ...st, shapes: all } as unknown as State, []);
+    stood = shapes.length ? { tick: now, shapes: all } : null;
     return laid;
   },
   /**
