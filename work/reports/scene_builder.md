@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## THE SCENE'S ONE SHA FOR T47: THE RAISED SOLID DRAWN, R88, R131, THE CHARGE'S SEAMS, THE AIM, THE SHOT AT ITS HEIGHT (written Dec 5, 5:45 AM MT by my clock)
+## THE SCENE'S ONE SHA FOR T47: THE RAISED SOLID DRAWN, R88, R131, THE CHARGE'S SEAMS, THE AIM, THE SHOT AT ITS HEIGHT (written Dec 5, 5:44 AM MT by my clock)
 
 ### 1. THE HAND-IN: agent/scene-t47 `009e34b51496aaaee462f00b7224c4dba73d0afe`
 
