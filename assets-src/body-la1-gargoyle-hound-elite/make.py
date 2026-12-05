@@ -129,11 +129,15 @@ def main():
         look['form'] = 'elite'
         for clip in own_clips:
             look['sets'][clip] = sorted((k for k in names if clip_of(k) == clip), key=lambda k: int(k.rsplit('-', 1)[1]))
-    # the frames in the order of the regular's clips, each key with its outline pair and its flash
+    # the frames in the order of the regular's clips, each key with its outline pair. Its flash (flash/, written
+    # below by derive.py as before) is named for NO pack: the draw makes it from the key's own frame
+    # (src/world/bodies/flash.ts; the lead's ruling of Dec 4, 2026, 11:12 PM MT;
+    # tests/world/bodies/flash-out.test.ts). The flash of the two layers of a head that travels stays named
+    # (crest.py: the draw cannot make it).
     in_order = [k for keys in part['looks'][0]['sets'].values() for k in keys]
     if sorted(in_order) != names:
         raise SystemExit(f'the sets of part.json name {sorted(set(in_order) ^ set(names))} apart from the keys cut')
-    part['frames'] = [{'name': pre + k, 'file': f'{sub}/{k}.png'} for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')) for k in in_order]
+    part['frames'] = [{'name': pre + k, 'file': f'{sub}/{k}.png'} for sub, pre in (('keys', ''), ('edge', 'edge-')) for k in in_order]
     with open(os.path.join(HERE, 'part.json'), 'w') as f:
         json.dump(part, f, indent=2)
         f.write('\n')
