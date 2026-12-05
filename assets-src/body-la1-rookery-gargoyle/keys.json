@@ -1,0 +1,84 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right), and how each is set on the keys' one canvas. 'cal' is the pose asked as an unchanged copy of EN2-3; it sets the sheet's scale and is no key. 'unused' is a pose of a kept sheet that is no key. reference.lengthPx: the width of EN2-3's paint on the approved sheet (tail tip to the far wing's tip: the side the plan's drawn length is laid along for this body, RECIPE.md, SIZE) by the cutter's own rule (passed-in/EN2-3-crop-alpha.png; columns that hold more than one pixel over the cutter's alpha): the cutter measures it anew at every run and stops if this number is not its measure. THE SCALE: one factor a sheet, so that its scale figure is as wide as that. calAt, A PICK: on t2_move.png no figure is an unchanged copy of EN2-3 (its first is the top of the stroke), so the sheet's scale figure is its third (counted from 0: 2), the wings level, the pose nearest the approved one; it is also the key move-3. THE SETTING, `set`, a key: 'hang' (the wingbeats: the body holds still and the wings move, so each figure is laid where its BODY lies, found by the cutter's own match of the scale figure's trunk, legs and head against it; a key set by its lowest paint would throw the body up when the wings pass under it); 'air' (a pose in flight whose body turns: the middle of its paint's weight on the scale figure's); 'ground' (a pose that stands or lies on the ground: its lowest paint on the foot line, the middle of its weight on the foot column). In flight the foot line is the lowest talon of the approved pose: the code lifts the key over its shadow by the height it reckons (src/world/bodies/clip.ts, flightOf).",
+ "reference": {
+  "key": "EN2-3",
+  "lengthPx": 544
+ },
+ "canvas": {
+  "width": 1280,
+  "height": 1024,
+  "footX": 640,
+  "footY": 900
+ },
+ "sheets": {
+  "t2_move.png": [
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "unused",
+   "move-5",
+   "move-6"
+  ],
+  "t1_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3"
+  ],
+  "t1_windup.png": [
+   "cal",
+   "windup-1",
+   "windup-2",
+   "windup-3"
+  ],
+  "t1_strike.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3"
+  ],
+  "t1_recovery.png": [
+   "cal",
+   "recovery-1",
+   "recovery-2",
+   "recovery-3"
+  ],
+  "t1_hitdeath.png": [
+   "cal",
+   "hit-1",
+   "hit-2",
+   "death-1",
+   "death-2",
+   "death-3"
+  ]
+ },
+ "calAt": {
+  "t2_move.png": 2
+ },
+ "set": {
+  "move-1": "hang",
+  "move-2": "hang",
+  "move-3": "hang",
+  "move-4": "hang",
+  "move-5": "hang",
+  "move-6": "hang",
+  "arrival-1": "air",
+  "arrival-2": "air",
+  "arrival-3": "air",
+  "windup-1": "air",
+  "windup-2": "air",
+  "windup-3": "air",
+  "strike-1": "air",
+  "strike-2": "ground",
+  "strike-3": "ground",
+  "recovery-1": "ground",
+  "recovery-2": "ground",
+  "recovery-3": "air",
+  "hit-1": "air",
+  "hit-2": "air",
+  "death-1": "air",
+  "death-2": "air",
+  "death-3": "ground"
+ }
+}

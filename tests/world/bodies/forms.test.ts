@@ -31,8 +31,8 @@ const item = (look: string, form: string, over: Record<string, unknown> = {}): W
   ({ kind: 'enemy', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: 0, ...over }) as unknown as WorldItem;
 
 describe('the forms a painted regular comes in', () => {
-  it('holds the seven painted regulars of land 1', () => {
-    expect(REGULARS.map((b) => b.id)).toEqual(['enemy_la1_boar_raider', 'enemy_la1_gargoyle_hound', 'enemy_la1_ogre_knight', 'enemy_la1_brigand_crossbowman', 'enemy_la1_warhorn_herald', 'enemy_la1_battering_rammer', 'enemy_la1_siege_sapper']);
+  it('holds the eight painted regulars of land 1', () => {
+    expect(REGULARS.map((b) => b.id)).toEqual(['enemy_la1_boar_raider', 'enemy_la1_gargoyle_hound', 'enemy_la1_ogre_knight', 'enemy_la1_brigand_crossbowman', 'enemy_la1_warhorn_herald', 'enemy_la1_battering_rammer', 'enemy_la1_siege_sapper', 'enemy_la1_rookery_gargoyle']);
   });
 
   it.each(REGULARS.map((b) => [b.id, b] as const))('%s: is named as a regular, as an event\'s body and as a boss\'s helper, a line a form', (_id, b) => {

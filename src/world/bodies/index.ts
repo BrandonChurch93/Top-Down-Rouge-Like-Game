@@ -3,6 +3,7 @@
 // the line stands only while that pack's textures stand, so a body whose sheet is not loaded keeps the scene's
 // stand-in, and every body not named here stays a stand-in and still flags itself.
 import * as world from '../index';
+import { poseAt } from './clip';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { FROZEN_ITEM, THAWED_ITEM, frozenMarkOf, thawMarkOf } from './ice';
 import { LORDS, LORD_FORM, lordBody, lordPainter } from './lord';
@@ -76,6 +77,15 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // In the three forms, as the Ogre-Knight.
   // NOT THIS PAINTER'S: the blast's circle on the ground (a mark of the ground).
   { id: 'enemy_la1_siege_sapper', pack: 'la1', part: 'body-la1-siege-sapper', forms: ['regular', 'event', 'helper'] },
+  // THE ROOKERY GARGOYLE, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT and his yes to
+  // the look of 8:27 AM MT. A 1x regular of Light health at a Run (game-plan/ENEMIES-rosters.md, Land 1, 8.
+  // Rookery Gargoyle, `First met: Level 4`), the first Flier: it plays the Flier's column of the clip table
+  // (plan.ts, flierClipTable; game-plan/ENEMIES-behaviours.md l.622 to l.629) with the one card of its role
+  // `Dive, Flier` (l.438 to l.447), is drawn its own drawn length over its ground point while it flies and comes
+  // down over the dive (clip.ts, flightOf; regular.ts), and idles on its six wingbeats (its part holds no idle key).
+  // In the three forms, as the Ogre-Knight.
+  // NOT THIS PAINTER'S: the landing ring of the Dive (a mark of the ground). The shadow under it is the shared one.
+  { id: 'enemy_la1_rookery_gargoyle', pack: 'la1', part: 'body-la1-rookery-gargoyle', forms: ['regular', 'event', 'helper'] },
 ];
 
 /** One line of the register as a body's folder hands it over: the painter is made once the frames can be asked. */
@@ -114,7 +124,8 @@ export interface DeathBox { readonly left: number; readonly right: number; reado
 
 /** The first key of a death, as the frames name it (clip.ts, frameOf). */
 const FIRST_DEATH_KEY = 'death-1';
-const DEATH_TICKS = new Map<string, number>();
+/** A part's death as its painter plays it: its length, and how far over its place the body is drawn on its first tick (a Flier's lift, 0 of a body of the ground). */
+const DEATHS = new Map<string, { ticks: number; liftL: number }>();
 
 /**
  * The seam of the strike at a death (the manager's BUILD-47, point 2, ruled (b): "the flash and the splash at
@@ -136,14 +147,19 @@ export function deathBoxL(look: string, form: string, frames: FrameBook | undefi
   if (!b || !frames) return null;
   const f = frames(`${b.part}/${FIRST_DEATH_KEY}`);
   if (!f) return null;
-  let ticks = DEATH_TICKS.get(b.part);
-  if (ticks === undefined) {
-    ticks = regularBody(b.id, b.part, b.elite === true).clips.death.ticks;
-    DEATH_TICKS.set(b.part, ticks);
+  let death = DEATHS.get(b.part);
+  if (death === undefined) {
+    const body = regularBody(b.id, b.part, b.elite === true);
+    // A Flier dies in the air (clip.ts, flightOf: every death falls from the flight's height): its picture
+    // stands its pose's lift of its drawn length over its place on the tick of its death, as the painter lays it.
+    const lift = poseAt(body.clips, { id: 0, deadAt: 0 }, 0).lift ?? 0;
+    death = { ticks: body.clips.death.ticks, liftL: lift * body.drawnL };
+    DEATHS.set(b.part, death);
   }
-  // the anchor is a share of the frame and may lie off the paint (pack.ts, FrameInfo): no side under 0
+  // the anchor is a share of the frame and may lie off the paint (pack.ts, FrameInfo): no side under 0. A
+  // Flier's picture ends over its place: its box reaches down to the place (its shadow) and no further.
   const side = (l: number): number => Math.max(0, l);
-  return { left: side(f.wL * f.ax), right: side(f.wL * (1 - f.ax)), up: side(f.hL * f.ay), down: side(f.hL * (1 - f.ay)), ticks };
+  return { left: side(f.wL * f.ax), right: side(f.wL * (1 - f.ax)), up: side(f.hL * f.ay + death.liftL), down: side(f.hL * (1 - f.ay) - death.liftL), ticks: death.ticks };
 }
 
 /** What the sheets add to src/world/index.ts (PACK, step 2): read where it stands, so this file builds before and after. */
