@@ -203,7 +203,11 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
       // (missile or lines)"): the painted quarrel is slim, so its hugging lines leave the disk's sides bare. Under the
       // look `fitted` the same two lines also stand as a ring about the missile's middle, the least ring that carries
       // the fit: its outer edge `shot_fit_tolerance_L` inside the disk's.
-      const ringOut = r - settingNumber('shot_fit_tolerance_L');
+      // MEASURED on the stills of Dec 5, 4:48 AM MT with the edge at exactly that place: the disk's farthest pixel read 3.0
+      // to 4.0 px from paint in the wide window where 3.2 are allowed (a still is read by its pixels' middles: half a
+      // pixel is lost at each end). So the ring's outer edge stands one whole device pixel farther out than the rule's
+      // least: the fit then holds on the drawn picture and not only in the sums.
+      const ringOut = r - settingNumber('shot_fit_tolerance_L') + (px > 0 ? px : 0);
       const ring = look() === 'fitted' && ringOut > bright + dark;
       if (ring) sink.add('annulus', at.x, at.y, ringOut, ringOut, 0, n.palette.rim, 1, (ringOut - dark) / ringOut);
       hug(n.palette.rim, bright + dark);
