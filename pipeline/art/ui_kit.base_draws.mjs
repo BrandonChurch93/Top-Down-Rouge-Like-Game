@@ -56,6 +56,16 @@ const FILM_TIMES = 2;
 export const KINDS = ['judged', 'stores', 'film'];
 /** The word of a place that is a line of words with the icon beside it (the line's box, not the icon's). */
 export const WORDS = 'words';
+/**
+ * A PLATE DRAWN WITH NO RUN LEFT (the lead's yes of Dec 5, 2026, 5:12 AM MT: "the test that lists every place
+ * where a plate of the kit is drawn with no run left"). The painter's rule (src/ui/kit-register.ts `lay`: "A box
+ * smaller than its corners draws them smaller, so no corner lies over another") gives a plate the scale of its
+ * box's height, and a smaller one where the box is narrower than its two caps at that scale: then the caps are
+ * squeezed and meet, the last column of the left against the first of the right, with nothing of the run between
+ * (found on the sheet of the enlarged pictures: a step in the gold band of the plain dark pill). `NONE`: the run
+ * left in px of the picture under which there is none (the sum is of floats; no size of the game).
+ */
+const NONE = 1e-6;
 
 /** The windows the game is shown or recorded in, each as the window rule lays it. */
 function windowsOf(root, W) {
@@ -90,6 +100,7 @@ function windowsOf(root, W) {
  * (of the surest kind of measure there is for it, HOW); `windows` holds the same for each window by its name,
  * `rect` is the box of the element that draws it there, in px of the window, where the page gives it a place, and
  * `places` every layout that gives it a place (its largest there), by the window's name and the layout's.
+ * `noRun`: every place a composed page draws a plate with no run left between its caps ({ part, file, window, kind, layout, rect: the element's box in px of the window }).
  */
 export async function drawsOf(root, made) {
   const server = await createServer({ configFile: join(root, 'vite.config.ts'), root, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null, ws: false }, optimizeDeps: { noDiscovery: true, include: [] } });
@@ -105,6 +116,8 @@ export async function drawsOf(root, made) {
     const windows = windowsOf(root, W);
     const fileOf = (address) => address.slice(K.PACK.length);
     const draws = new Map();
+    // (Every place a composed page draws a plate with no run left: NONE above. A turned plate is not read: none is drawn so.)
+    const noRun = [];
     const sizes = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes;
     let how = HOW[0];
     const keep = (file, scale, win, layout, shown, rect, words = false) => {
@@ -133,6 +146,7 @@ export async function drawsOf(root, made) {
       const l = K.lay(register, piece, rect);
       const box = place ?? undefined;
       if (l.kind === 'slices') keep(fileOf(l.address), l.scale, win, layout, undefined, box, words);
+      if (l.kind === 'slices' && how === HOW[0] && register.parts[l.part].kind === 'plate' && register.parts[l.part].turned !== true && !(l.width - l.cut.left - l.cut.right > NONE)) noRun.push({ part: l.part, file: fileOf(l.address), window: win.name, kind: win.kind, layout, rect: [rect.x, rect.y, rect.width, rect.height] });
       else if (l.kind === 'whole') { const row = register.parts[l.part]; const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size; keep(fileOf(l.address), Math.max(l.width / w, l.height / h), win, layout, undefined, box, words); }
       else if (l.kind === 'tiles') tiled(l.address, l.tiles, win, layout, box);
       const floor = K.floorOf(register, piece, rect);
@@ -205,7 +219,7 @@ export async function drawsOf(root, made) {
         }
       }
     }
-    return { windows: windows.map((w) => ({ name: w.name, kind: w.kind, family: w.family, pxPerUnit: w.lay.pxPerUnit, width: w.spec.width, height: w.spec.height })), draws };
+    return { windows: windows.map((w) => ({ name: w.name, kind: w.kind, family: w.family, pxPerUnit: w.lay.pxPerUnit, width: w.spec.width, height: w.spec.height })), draws, noRun };
   } finally {
     await server.close();
   }

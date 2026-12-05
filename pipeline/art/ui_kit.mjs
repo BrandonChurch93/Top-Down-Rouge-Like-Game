@@ -246,6 +246,21 @@ export const OFFERED = {
   'well.art.field.chosen': ['STAND-IN: a gold line drawn by code over the iron rim, with the tool\'s glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code'],
   'well.art.field.locked': ['STAND-IN for `well.art.locked` on a tile whose rim is drawn by code'],
 };
+/**
+ * THE KIT'S OWN CAPS OVER THE RECORD'S (the lead's yes of Dec 5, 2026, 5:12 AM MT: "THE PILLS: YES, equal caps
+ * (44 and 44, 98 and 98), the kit's word over the record's, said in the register, WITH the test that lists every
+ * place where a plate of the kit is drawn with no run left"). The record gives the two plain dark pills a short
+ * left cap and a long right one (44 and 165 px of 381; 98 and 367 of 847: the shares of the riveted pill), so a
+ * box narrower than 2.9 times its height leaves the run nothing: the painter draws both caps smaller across and
+ * they meet (src/ui/kit-register.ts `lay`), a step in the gold band and the right end steeper than the left. The
+ * Level up's tags, the first hand's lesson, the Banish prompt and the World map's BACK plate are such boxes
+ * (pipeline/art/ui_kit.no_run.mjs, MEASURED Dec 5, 2026: 561 places). The picture is one shape mirrored: its
+ * right corner is as long as its left (tests/world/kit/ui_kit.no_run.test.ts holds it on the pixels). So the
+ * register gives a row named here THE RIGHT CAP AS SHORT AS THE LEFT, the record's own shorter cap twice, its run
+ * what they leave, and says the record's caps beside them (`caps_record`, `caps_says`). No number is typed.
+ */
+export const OWN_CAPS = ['pill.dark.plain', 'pill.dark.plain.h160'];
+const OWN_CAPS_SAYS = 'the right cap as short as the left: the record\'s caps left a box under 2.9 times its height no run, and the two caps met';
 /** The kinds a bind may give its row (binds.json, `kind`), each with what it must carry; none given is a piece. */
 export const BOUND_KINDS = { piece: [], plate: ['caps'], frame: ['slice', 'slice_pt'] };
 /** The screen of an awaited name: the folder of the record's layout that names it. */
