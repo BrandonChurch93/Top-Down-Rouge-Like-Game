@@ -6,6 +6,79 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LANDRULES rev 24: R89, the four land-rule calls answered for the giants of LA7 and LA8 (Dec 5, 2026, 12:49 AM MT)
+
+`src/data/MANIFEST.json` not moved by me. This entry stands on agent/land-rules-grace alone (the report's
+lineage); the rev is on agent/land-rules-giants.
+
+THE ORDER (the lead, Dec 4, 10:49 PM MT, STATED): "R89, the four land-rule calls for LA7 and LA8: YOUR PICK
+YES, ORDERED. Write them as you named them, for T45; the sha to me and to the phase 1 mapper", and to say
+whether the four calls rest on the seam and who builds its answer.
+
+THE SHAS. Red: 7b7c14f25f4e90fca705b55212e57f2cc72da2c5 (11:07 PM; the two new test files, 28 of 34 and 9
+of 20 red on main aad6367d, tsc 0). Mend: ee6f6f428a00aa93c1e316ee161573e3df56e3fb. HANDED IN:
+16548ad2a646d59e5cbd0a26671cf13a73579d8f (tree a6b3ce1dd2c0e9c67dae5acbab17092b6f45350f), a merge of the
+mend and main f66c178ee9f7fc7c641195aee51167059aedc21a (T44). TAKEN FOR T45 by the lead (12:00 AM, and
+12:24 AM for the one red below).
+
+WHAT IT HOLDS.
+- `src/sim/enemies/ruleland.ts`: `isGiant` (owner 'boss', form 'giant'), `giantName` (the catalogue row's
+  shown name), `giantInCard` (a hazard of the boss's for that body, not spent, with no effect key, told at
+  or after a tick), `giantWay` (the contract's clip of a ground body against the solids).
+- `src/sim/enemies/glamour.ts`: the Giant Gloam Hound carries the copy at its inherited Giant Cut-in. It is
+  offered past the grace and in view and only where the module answers `landRuleStart`; the start asks the
+  way out (`hasRoom`) and takes no place of the land; a giant's copy carries `own.giant` and is swept when
+  its body is gone or dead.
+- `src/sim/enemies/formation.ts`: the Giant Dawn Lancer is the ram's part; its axis by the Giant Ram's own
+  range names of the data, the cap and the parallel lanes shared with the regulars; plain at once where no
+  axis is legal. The Giant Marble Acolyte is given no word at its Giant Hook.
+- Tests: `tests/sim/enemies/glamour.giant.test.ts` (34), `tests/sim/enemies/formation.giant.test.ts` (20).
+  They ask through a stand-in of the door's four lines where the module answers none, taken off after each
+  test. One expect of my own was loosened after the red commit (the copyStep beat carries more keys than
+  the four I named); said in the mend's message.
+
+THE SEAM (the lead's question). YES: all four calls rest on it. My rules reach a giant only through
+`EnemiesModule.landRuleAim`, `landRuleStart`, `landRuleCarry`, `landRuleEnded`. The answer (the door, four
+lines in `src/sim/enemies/index.ts`) is the enemies builder's; the asking is the boss builder's.
+MEASURED by read (count 0 of the four names in `src/sim/enemies/index.ts` and `src/sim/boss/index.ts`):
+neither stands on main f66c178e, boss-39 d85666ab, D SLOT 1 cc260154, ELITES 30 06c51521. So this rev alone
+moves no ride. RULED (the lead, 12:00 AM): the door and the asking land in ONE round. D took the door
+(12:32 AM, red first in his next rev, the round after T45); J builds the asking when named.
+
+MEASURED.
+- Whole npm test ALONE on ee6f6f42 (tree 7538dfe4361635b796e7b71df97a78ae4f0acc93, on main aad6367d),
+  11:11:32 to 11:54:21 PM MT with the build, 2.6 G free before: exit 0; 1,127 of 1,127 files; 17,816 tests:
+  17,718 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo (2,532.85 s); build 0.
+- On the merge 16548ad2: tsc 0; my five files and the contract's land-rule-seam test: 6 files, 179 passed.
+- Whole npm test ALONE on 16548ad2, 11:57:28 PM to 12:42:34 AM MT with the build, 2.4 G free before and
+  after: EXIT 1 by one file; 1,153 of 1,154 files passed; 18,526 tests: 18,427 passed, 1 failed, 6 expected
+  fail, 77 skipped, 15 todo (2,660.71 s); build 0.
+- THE ONE RED, not on a path of mine: `tests/world/kit/ui_kit.side.test.ts`, "the kit's own script finds
+  every narrowed file whole ...": 61,509 ms in the whole run against the file's READS_MS of 60,000. Run
+  again alone, 12:42:41 to 12:43:55 AM MT: 11 of 11 passed, that test 55,801 ms. A time-limit red under
+  load; alone it stands 4,199 ms under its limit on this machine. The row went to the kit's builder (low).
+
+PICKS (9 and 1 limit; glamour.ts, formation.ts, ruleland.ts, the two test files), each with its plan line
+in the source: (1) the rule's note in the giant's `ai` under the rule's own key (the lead: STANDS; the row
+to the contract builder); (2) no place of the land for a giant's step, the way out alone; (3) the copy's
+side by the body's number; (4) facing = `Enemy.facing`, else to the rider; (5) "in a card" read from the
+boss's hazards; (6) the gate on `landRuleStart`; (7) the Giant Ram's own range names; (8) plain at once,
+never held; (9) no say at the Giant Hook; FILE_LIMIT_MS 240,000 in each new test file.
+
+NOT DONE: the door (D); the asking (J); the giant's body turned to the copy (the boss's facing); a file of
+one giant at its entrance (no moment in the seam); a weapon's touch on the copy.
+
+J'S ROW (12:06 AM, answered): where an aim my rule turned fails the boss's second check, the giant may
+rest; my rule does not expect the tell laid (nothing is counted without a hazard of the boss's, and the
+next aim clears the note). My pick for the build: fall back to the plain aim first (l.609).
+
+A FAULT OF MINE: I wrote "12:26 AM" in a low line to J without reading the clock; it was about 12:06 AM.
+Set right in a second line to him.
+
+NEXT, by D's lines of 12:33 AM (the lead's ruling, STATED by D): the Horse-Thief's hounds of land 7 (form
+'helper') get no copy today (`carriesGlamour`), against game-plan/boss-cards/LA7-gloaming-glade.md l.199;
+my line in glamour.ts, red first, for the round after T45, on a branch over the handed sha.
+
 ## O958 read, not built: do the land rules' marks outlive a middle boss's clearing; the 4:12 PM asks (Dec 4, 2026, 9:33 PM MT)
 
 No file of src or of tests changed. `src/data/MANIFEST.json` not moved by me. This entry stands on
