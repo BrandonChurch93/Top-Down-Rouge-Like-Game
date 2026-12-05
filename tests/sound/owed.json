@@ -4,10 +4,6 @@
     "LA1 Powder-Badger": [
       "B031 attackBeat enemy_la1_powder_badger|Powder Ring|recovery"
     ],
-    "LA1 Skull-Banner Warchief": [
-      "B051 bossBeat enemy_la1_skull_banner_warchief|B051",
-      "B052 bossBeat enemy_la1_skull_banner_warchief|B052"
-    ],
     "LA2 Giant Briar Thrall": [
       "B114 attackBeat enemy_la2_giant_briar_thrall|Briar Snags|tell"
     ],
