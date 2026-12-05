@@ -2,7 +2,7 @@
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
-import { addHazard } from '../../../../src/sim/contract/index';
+import { addHazard, isDangerMarkKind, neutralMarkStrays } from '../../../../src/sim/contract/index';
 import type { Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { restSite } from '../../../../src/sim/enemies/landrule';
@@ -107,6 +107,12 @@ describe('Bile-Belly Troll: the Troll Bile Pools (ENEMIES-elites.md l.177)', () 
     expect(first.h.tellAt).toBe(first.at);
     expect(first.h.own['stays']).toBe(true);
     expect(first.h.effect).toBeUndefined();
+    // The word of its footprint, written by its maker (the contract's types.ts, DANGER_MARK_KINDS: "'patch':
+    // lingering ground, printed as a disc"; the lead's ruling of Dec 5, 2026, 7:52 AM MT: the Troll Bile Pools
+    // are patches): a copy of its own circle, from the tick its tell began.
+    expect(first.h.mark).toEqual({ kind: 'patch', shape: first.shape, from: first.at });
+    expect(first.h.mark?.shape, 'a copy, not the shape that hurts').not.toBe(first.h.shape);
+    expect([isDangerMarkKind('patch'), neutralMarkStrays(first.h)]).toEqual([true, false]);
   });
 
   it('it is laid as the strike ends, hurts nothing in its tell and whoever stands in it while it is live', () => {
@@ -143,6 +149,14 @@ describe('Bile-Belly Troll: the Troll Bile Pools (ENEMIES-elites.md l.177)', () 
       if (s.shape.kind !== 'circle') throw new Error('a pool is a circle');
       expect(s.shape.x).toBeCloseTo(want[i]!.x);
       expect(s.shape.y).toBeCloseTo(want[i]!.y);
+      // Each pool of the wake prints its own disc under the word 'patch'.
+      expect(s.h.mark).toEqual({ kind: 'patch', shape: s.shape, from: s.at });
+      // PICK (ENEMIES-elites.md l.177, "each legal pool locks a ... Landing ring", "Graze once per rider
+      // overlap"; the contract's "the patches of one cast share Hazard.group"): the pools of one wake name NO
+      // group. Hazard.group is the word of one shared hit (H2), and the rider keeps a staying hazard's overlap
+      // by its group: under one number a rider who walks from one pool of the wake into the next would be
+      // grazed once for the two. Each pool is its own tell and its own Graze. To undo: one number a wake.
+      expect(s.h.group).toBeUndefined();
     });
   });
 
