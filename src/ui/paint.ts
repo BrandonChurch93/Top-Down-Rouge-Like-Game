@@ -892,8 +892,18 @@ export function wordLabel(item: Item & { kind: 'text' }, face: string): string {
   return JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing, item.unit ?? 0]);
 }
 
-/** A line of the focus ring: the rounded rectangle its middle runs on, and how wide it is drawn. */
-export interface RingLine { rect: Rect; radius: number; width: number }
+/** A line of the focus ring: the rounded rectangle its middle runs on, and how wide it is drawn. With `cut` the corners are cut and not rounded: so far in from each corner along both sides (`octagonOf`). */
+export interface RingLine { rect: Rect; radius: number; width: number; cut?: number }
+
+/** How much a corner's cut grows for each unit its box grows by, so that the cut's line moves out as far as the sides do (compose.py l.1402, `g = 2 - 2 ** 0.5`): plane geometry, no number of the game. */
+const CUT_GROWS = 2 - Math.SQRT2;
+
+/** The eight corners of a box whose four corners are cut at 45 degrees, `cut` in from each corner along both sides (compose.py `octagon`, the same order): x and y in turn, the first right of the top left corner. */
+export function octagonOf(rect: Rect, cut: number): number[] {
+  const c = Math.max(0, cut);
+  const [x0, y0, x1, y1] = [rect.x, rect.y, rect.x + rect.width, rect.y + rect.height];
+  return [x0 + c, y0, x1 - c, y0, x1, y0 + c, x1, y1 - c, x1 - c, y1, x0 + c, y1, x0, y1 - c, x0, y0 + c];
+}
 /**
  * THE TWO LINES OF THE FOCUS RING (the lead's order of Dec 4, 2026, 7:40 PM MT: "the focus ring's dark line of
  * 1 ... as the kit's style has it, drawn by your painter in src/ui/paint.ts from the rectangle and width the
@@ -908,8 +918,15 @@ export interface RingLine { rect: Rect; radius: number; width: number }
  * `round`: the control is a round one (the kit's `50%` of compose.py l.1399: a seal, an ellipse, a ring), and
  * each line turns by half its own shorter side: a circle round a square control. The page says it
  * (`ScreenPainter.show`, the ring's `round`); a rectangle alone does not tell it.
+ * `cut` (the lead's ruling of Dec 4, 2026, 11:12 PM MT, fault 4 of the ring's sheet; compose.py l.1400 to l.1406,
+ * ruling 25 (d): "the focus ring of an element with cut corners is cut with it: the same two lines at the same
+ * distances, each as thick along the cut as along the sides"): the control's own cut, in the units of `focus`,
+ * never more than half its shorter side. Each line's middle is then a box of eight corners, its cut the
+ * control's and what the middle lies outside the control times `CUT_GROWS`; the control is `focus` less what the
+ * page grew it by (the style's offset less half the line: src/app/focus-ring.ts `ringAt`). A cut comes before
+ * `round`, as in the kit (l.1400 is asked first). The page says it (`ScreenPainter.show`, the ring's `cut`).
  */
-export function ringLines(focus: Rect, width: number, round: boolean = false): { gold: RingLine; dark: RingLine & { color: number } } {
+export function ringLines(focus: Rect, width: number, round: boolean = false, cut: number = 0): { gold: RingLine; dark: RingLine & { color: number } } {
   const grown = (by: number): Rect => ({ x: focus.x - by, y: focus.y - by, width: focus.width + by * 2, height: focus.height + by * 2 });
   // The gold's corner is the kit's: its outer edge round by the style's radius, offset and gold_w (compose.py l.1399), in the units of the width given.
   const gold: RingLine = { rect: grown(width), radius: ((styles.focus_ring.radius + styles.focus_ring.offset + styles.focus_ring.gold_w) * width) / styles.focus_ring.gold_w - width / 2, width };
@@ -917,6 +934,13 @@ export function ringLines(focus: Rect, width: number, round: boolean = false): {
   // The dark line's middle: past the gold's outer half and its own inner half.
   const past = width / 2 + line / 2;
   const dark: RingLine & { color: number } = { rect: grown(width + past), radius: gold.radius + past, width: line, color: parsePaint(styles.focus_ring.dark)!.color };
+  if (cut > 0) {
+    // The control: the page's rectangle less what the page grew it by, so the gold's inner edge is the style's offset outside it.
+    const grew = (styles.focus_ring.offset * width) / styles.focus_ring.gold_w - width / 2;
+    const own = Math.min(cut, (Math.min(focus.width, focus.height) - grew * 2) / 2);
+    for (const one of [gold, dark]) one.cut = Math.max(0, own + (focus.x - one.rect.x + grew) * CUT_GROWS);
+    return { gold, dark };
+  }
   if (round) for (const one of [gold, dark]) one.radius = Math.min(one.rect.width, one.rect.height) / 2;
   return { gold, dark };
 }
@@ -1040,7 +1064,7 @@ export class ScreenPainter {
    * the ring where a control's tags stand on its edge; game-plan/SCREENS-run.md l.1282, the ring's picture
    * is still to draw): the ring passes under the tags, as the card's own edge does.
    */
-  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number; /** The control in focus is a round one: the ring is round (`ringLines`). */ round?: boolean } | null, over: readonly Item[] = []): void {
+  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number; /** The control in focus is a round one: the ring is round (`ringLines`). */ round?: boolean; /** The control in focus has cut corners: its cut, in the units of `focus` (`ringLines`). */ cut?: number } | null, over: readonly Item[] = []): void {
     this.shown = [composed, focus, ring, over];
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
     // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
@@ -1070,10 +1094,13 @@ export class ScreenPainter {
     if (composed === null) { this.drain(); this.spill(laid); return; }
     this.lay(composed.items);
     if (focus !== null && ring !== null) {
-      const { gold, dark } = ringLines(focus, ring.width, ring.round === true);
+      const { gold, dark } = ringLines(focus, ring.width, ring.round === true, ring.cut ?? 0);
       const f = new Graphics();
-      if (dark.width > 0) f.roundRect(dark.rect.x, dark.rect.y, dark.rect.width, dark.rect.height, dark.radius).stroke({ color: dark.color, width: dark.width });
-      f.roundRect(gold.rect.x, gold.rect.y, gold.rect.width, gold.rect.height, gold.radius).stroke({ color: ring.color, width: gold.width });
+      // A line's middle: a box of eight corners where the control is cut (mitred, so the line is as thick along the cut as along the sides), else a rounded box.
+      const trace = (line: RingLine): Graphics => (line.cut !== undefined ? f.poly(octagonOf(line.rect, line.cut), true) : f.roundRect(line.rect.x, line.rect.y, line.rect.width, line.rect.height, line.radius));
+      const join = (line: RingLine): { join?: 'miter' } => (line.cut !== undefined ? { join: 'miter' } : {});
+      if (dark.width > 0) trace(dark).stroke({ color: dark.color, width: dark.width, ...join(dark) });
+      trace(gold).stroke({ color: ring.color, width: gold.width, ...join(gold) });
       this.root.addChild(f);
       this.lay(over);
     }

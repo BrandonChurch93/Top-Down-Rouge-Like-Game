@@ -293,11 +293,11 @@ describe('the two lines of the focus ring (ringLines)', () => {
     expect(paint.octagonOf(box, c)).toEqual([box.x + c, box.y, box.x + box.width - c, box.y, box.x + box.width, box.y + c, box.x + box.width, box.y + box.height - c, box.x + box.width - c, box.y + box.height, box.x + c, box.y + box.height, box.x, box.y + box.height - c, box.x, box.y + c]);
   });
 
-  /** The shapes the painter stroked in its last drawing, the dark's first: each shape's name and what it was given. */
+  /** The shapes the painter stroked in its last drawing, the dark's first: each shape's name and what it was given (the library's own move to a path's beginning is no shape). */
   const shapes = (painter: InstanceType<Paint['ScreenPainter']>): { action: string; data: unknown[] }[] => {
     const drawn = rootOf(painter).children.at(-1);
     if (!(drawn instanceof pixi.Graphics)) return [];
-    return drawn.context.instructions.filter((i) => i.action === 'stroke').flatMap((i) => (i.data as unknown as { path: { instructions: { action: string; data: unknown[] }[] } }).path.instructions);
+    return drawn.context.instructions.filter((i) => i.action === 'stroke').flatMap((i) => (i.data as unknown as { path: { instructions: { action: string; data: unknown[] }[] } }).path.instructions).filter((step) => step.action !== 'moveTo');
   };
 
   it('is stroked by the painter as two boxes of eight corners where the page says the control\'s cut', () => {
