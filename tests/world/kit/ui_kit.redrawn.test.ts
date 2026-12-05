@@ -20,7 +20,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { REDRAWN, REDRAWN_STATUS, ROOT, SRC, TRIM_PX, build, sizeOf, withoutRim } from '../../../pipeline/art/ui_kit.mjs';
+import { REDRAWN, REDRAWN_STATUS, ROOT, SRC, TRIM_PX, asRimmed, build, rimmed, sizeOf, withoutRim } from '../../../pipeline/art/ui_kit.mjs';
 import { REDRAW } from '../../../pipeline/art/ui_kit.trim.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
@@ -72,6 +72,8 @@ const kit = read<{ rows: Record<string, { original?: string; sha256?: string; si
 const made = build(ROOT) as Built;
 /** The kit with no picture painted again: every row as the record gives it (its trims as they are). */
 const bare = build(ROOT, { redrawn: {} }) as Built;
+/** The same kit with the shape of today laid beside a rim, as it shipped until the painter's swap: the shapes as made. */
+const beside = build(ROOT, { maskBeside: true }) as Built;
 const parts = made.register.parts;
 const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).toString('utf8')) as { frames: Record<string, { w?: number; h?: number; from?: string[] }>; originals: Record<string, string> };
 const whole = (v: number): number => Math.max(1, Math.ceil(v - HAIR));
@@ -164,8 +166,9 @@ describe('the five pictures a judged window draws larger than they were cut, pai
       const before = bare.register.parts[name]!;
       // A row whose picture is not painted again is the row it was, whole, and ships the file it shipped.
       if (!FIVE.includes(name)) {
-        // (but for the words of its rim: the build without the five holds no rims, a rim being made of the track as shipped)
-        expect(withoutRim(row), `${name} is not painted again`).toEqual(before);
+        // (but for the words of its rim: the build without the five holds no rims, a rim being made of the track as shipped;
+        // and but for the shape of today, which a row with a rim ships no more: `asRimmed`)
+        expect(withoutRim(row), `${name} is not painted again`).toEqual(asRimmed(before, row));
         expect(Buffer.from(made.files.get(row.file)!).equals(Buffer.from(bare.files.get(row.file)!)), `${name}: ${row.file} ships as before`).toBe(true);
         continue;
       }
@@ -173,7 +176,7 @@ describe('the five pictures a judged window draws larger than they were cut, pai
       // But for its px, its take and its status, the row it was: its kind, a number in pt, who asks it, when it is held.
       const MOVED = ['size', 'frame', 'redrawn', 'status', 'take', 'from', ...(TRIM_PX as string[])];
       const rest = (r: Part): Record<string, unknown> => Object.fromEntries(Object.entries(r).filter(([k]) => !MOVED.includes(k)));
-      expect(rest(withoutRim(row) as Part), `${name}: but for its px, its take and its status (and its rim's words: see above), the row it was`).toEqual(rest(before));
+      expect(rest(withoutRim(row) as Part), `${name}: but for its px, its take and its status (and its rim's words: see above), the row it was`).toEqual(rest(asRimmed(before, row) as Part));
       expect(row.trimmed, `${name} is no trimmed picture`).toBeUndefined();
       for (const k of TRIM_PX as string[]) {
         const was = (before as unknown as Record<string, unknown>)[k];
@@ -225,11 +228,17 @@ describe('the five pictures a judged window draws larger than they were cut, pai
       expect(m.mask !== undefined, `${name}: a mask where the record's row has a well, and nowhere else`).toBe(Array.isArray(kit[name]!.well));
       expect(TRACKS.includes(name), name).toBe(m.mask !== undefined);
       if (!m.mask) { expect(row.well_mask, name).toBeUndefined(); continue; }
-      const ships = made.files.get(row.well_mask!);
-      expect(ships, `${name}: ${row.well_mask} ships`).toBeDefined();
+      // Since the painter's swap a track with a rim ships its shape no more (ui_kit.mjs, MASK_BESIDE_RIM): the shape
+      // is still made, the rim's grown shape being made of it, and is held here as the build lays it when told to
+      // lay it beside the rim. The shipped row then says none.
+      const shaped = beside.register.parts[name]!;
+      expect(row.well_mask, `${name}: the shape of a track with a rim ships no more`).toBe(rimmed(row) ? undefined : shaped.well_mask);
+      expect(made.files.has(shaped.well_mask!), `${name}: ${shaped.well_mask} ships only where the row names it`).toBe(row.well_mask !== undefined);
+      const ships = beside.files.get(shaped.well_mask!);
+      expect(ships, `${name}: ${shaped.well_mask} is made`).toBeDefined();
       expect(Buffer.from(ships!).equals(readFileSync(join(ROOT, SRC, m.mask.file))), `${name}: its mask is the made file, byte for byte`).toBe(true);
       expect(sha(ships!), name).toBe(m.mask.sha256);
-      expect(sizeOf(ships!, row.well_mask!), `${name}: the mask's size is the picture's`).toEqual(row.size);
+      expect(sizeOf(ships!, shaped.well_mask!), `${name}: the mask's size is the picture's`).toEqual(row.size);
       expect(m.mask.size, name).toEqual(row.size);
       expect(row.well, name).toEqual(m.mask.well);
       expect(row.well!.every((v) => Number.isInteger(v) && v >= 1), `${name}: a rim all round its well`).toBe(true);

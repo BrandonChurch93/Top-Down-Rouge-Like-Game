@@ -3,12 +3,17 @@
 //
 // The masks are made by assets-src/ui-kit/wells/make.py with the record's own measure; this file holds what the
 // register and the shipped files say of them, read from the files themselves. No number of a well is typed here.
+//
+// SINCE THE PAINTER'S SWAP TO THE RIMS (row O1446; ui_kit.mjs, MASK_BESIDE_RIM) a track with a rim ships its shape no
+// more: the painter draws it by `rim` and `well_under`. The shapes are still made, each rim's grown shape being made
+// of one, and this file holds them AS MADE: the kit built as it shipped until the swap, the shape laid beside the
+// rim (`maskBeside`). What ships now is held by tests/world/kit/ui_kit.rims.test.ts, and by the last test here.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { BUILT, BUILT_AS, BUILT_LIST, NARROW, REDRAWN, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '../../../pipeline/art/ui_kit.mjs';
+import { BUILT, BUILT_AS, BUILT_LIST, MASK_BESIDE_RIM, NARROW, REDRAWN, ROOT, SRC, WELLS, WELL_FILE, asksOf, build, rimmed } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -21,7 +26,7 @@ type Part = { file: string; size: [number, number]; kind: string; caps?: [number
 type Well = { file: string; sha256: string; size: [number, number]; of: string; of_sha256: string; record_well: number[]; well: number[]; turned?: boolean; dropped_px: number; closed_px: number; cut_px: number };
 
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
-const made = build(ROOT);
+const made = build(ROOT, { maskBeside: true });
 const register = made.register as { parts: Record<string, Part>; by_code: Record<string, Record<string, unknown>>; lacking: { name: string }[] };
 const parts = register.parts;
 const byCode = register.by_code;
@@ -369,6 +374,23 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
     const maker = readFileSync(join(ROOT, SRC, 'wells/make.py'), 'utf8');
     expect(maker).not.toMatch(/^\s*(WELL_)?LIFT\s*=\s*\d/m);
     expect(maker).toContain("exec('class Tool:\\n' + text, scope)");
+  });
+
+  it('ships the shape of a track only where the track has no rim: a track with a rim says none on its row and its file is not in the pack', () => {
+    const shipped = build(ROOT) as { register: { parts: Record<string, Part & { rim?: string; well_under?: string; under?: number }> }; files: Map<string, Uint8Array>; faults: string[] };
+    expect(shipped.faults).toEqual([]);
+    let withRim = 0, without = 0;
+    for (const name of tracks) {
+      const row = shipped.register.parts[name]!;
+      const has = rimmed(row) as boolean;
+      if (has) withRim += 1; else without += 1;
+      expect(row.well_mask, name).toBe(has && !MASK_BESIDE_RIM ? undefined : WELL_FILE(name));
+      expect(shipped.files.has(WELL_FILE(name)), name).toBe(!(has && !MASK_BESIDE_RIM));
+      // The well's bounds stay on the row either way: the composer lays the fill's box by them.
+      expect(row.well, name).toEqual(parts[name]!.well);
+    }
+    expect(withRim).toBeGreaterThan(0);
+    expect(without).toBeGreaterThan(0);
   });
 });
 

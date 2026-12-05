@@ -15,7 +15,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { LARGER_CUT, ROOT, SRC, TRIM_PX, build, sizeOf, withoutRim } from '../../../pipeline/art/ui_kit.mjs';
+import { LARGER_CUT, ROOT, SRC, TRIM_PX, asRimmed, build, picturesOf, rimmed, sizeOf, withoutRim } from '../../../pipeline/art/ui_kit.mjs';
 import { MEASURED_AS_CUT } from '../../../pipeline/art/ui_kit.trim.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
@@ -103,8 +103,9 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
       const before = bare.register.parts[name]!;
       // A row whose picture is not trimmed is the row it was, whole, and ships the file it shipped.
       if (!a) {
-        // (but for the words of its rim: the build without the trim holds no rims, a rim being made of the track as shipped)
-        expect(withoutRim(row), `${name} is not trimmed`).toEqual(before);
+        // (but for the words of its rim: the build without the trim holds no rims, a rim being made of the track as shipped;
+        // and but for the shape of today, which a row with a rim ships no more: `asRimmed`)
+        expect(withoutRim(row), `${name} is not trimmed`).toEqual(asRimmed(before, row));
         expect(Buffer.from(made.files.get(row.file)!).equals(Buffer.from(bare.files.get(row.file)!)), `${name}: ${row.file} ships as before`).toBe(true);
         continue;
       }
@@ -178,12 +179,14 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
     let tracks = 0;
     const left = new Set((asked!.left ?? []).map((l) => l.file));
     for (const [name, row] of Object.entries(parts)) {
-      if (typeof row.well_mask !== 'string') continue;
+      // A track: a row with a shape of its well, or with a rim (whose shape of today ships no more since the
+      // painter's swap; the build without the trim holds no rim, so a rim's two pictures are held to the plan alone).
+      if (typeof row.well_mask !== 'string' && !rimmed(row)) continue;
       tracks += 1;
-      for (const file of [row.file, row.well_mask]) {
+      for (const file of (picturesOf(row) as (string | undefined)[]).filter((f): f is string => typeof f === 'string')) {
         expect(asked!.rows[file], `${name}: ${file} is not in the plan`).toBeUndefined();
         expect(index!.rows[file], `${name}: ${file} is not in the index`).toBeUndefined();
-        expect(Buffer.from(made.files.get(file)!).equals(Buffer.from(bare.files.get(file)!)), `${name}: ${file} ships as before any trim`).toBe(true);
+        if (file === row.file || file === row.well_mask) expect(Buffer.from(made.files.get(file)!).equals(Buffer.from(bare.files.get(file)!)), `${name}: ${file} ships as before any trim`).toBe(true);
       }
       expect(row.trimmed, name).toBeUndefined();
       expect(row.well, name).toEqual(bare.register.parts[name]!.well);

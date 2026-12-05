@@ -450,9 +450,17 @@ export const picturesOf = (row) => [row.file, row.well_mask, ...RIM_FILES.map(([
  * ruling of Dec 5, 2026, 7:48 AM MT, "then file and todays well_mask of the six leave in one child", and its
  * condition of 8:07 AM MT: the swap and the dropping ride one round). A row without a rim keeps its `well_mask`.
  */
-export const MASK_BESIDE_RIM = true;
+export const MASK_BESIDE_RIM = false;
 /** A row without the words of its rim: what it is in a build given other pictures than the kit ships, which holds no rims. */
 export const withoutRim = (row) => Object.fromEntries(Object.entries(row).filter(([word]) => word !== 'under' && !RIM_FILES.some(([w]) => w === word)));
+/** Whether a row of the register has a rim: both of its pictures and `under`. */
+export const rimmed = (row) => typeof row.under === 'number' && RIM_FILES.every(([word]) => typeof row[word] === 'string');
+/**
+ * The row a build WITHOUT rims gives (no trim, or none painted again: a rim is made of the track as shipped), as the
+ * shipped row `row` must hold it but for its rim's words: the same, and without the shape of today where the shipped
+ * row has a rim and that shape ships no more beside it (MASK_BESIDE_RIM).
+ */
+export const asRimmed = (before, row, beside = MASK_BESIDE_RIM) => (rimmed(row) && !beside ? Object.fromEntries(Object.entries(before).filter(([word]) => word !== 'well_mask')) : before);
 /**
  * The bands of the frames (KIT 13; the lead's order of Dec 3, 2026, 3:35 PM MT, and its ruling of 3:44 PM MT, on
  * the third screens agent's question: "THE BAND IS AS DRAWN ... band_pt is a list of four numbers in pt in the

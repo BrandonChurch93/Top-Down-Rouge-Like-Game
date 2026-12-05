@@ -170,7 +170,8 @@ export async function drawsOf(root, made) {
               continue;
             }
             if (item.piece !== undefined) laid(item.piece, item.rect, win, layout);
-            if (item.well !== undefined) { const shape = K.wellShape(register, item.well.piece, item.well.rect); if (shape !== null && shape.kind === 'slices') keep(fileOf(shape.address), shape.scale, win, layout); else if (shape !== null) { const row = register.parts[shape.part]; keep(fileOf(shape.address), shape.width / row.size[0], win, layout); } }
+            // A well's shape, and the rim of a track that has one (the painter lays the rim as the track is laid: `rimOf`).
+            if (item.well !== undefined) for (const shape of [K.wellShape(register, item.well.piece, item.well.rect), K.rimOf(register, item.well.piece, item.well.rect)]) { if (shape !== null && shape.kind === 'slices') keep(fileOf(shape.address), shape.scale, win, layout); else if (shape !== null) { const row = register.parts[shape.part]; keep(fileOf(shape.address), shape.width / row.size[0], win, layout); } }
           }
           // A picture the layout holds only as a stand-in (OFFERED): laid in the stand-in's own box.
           const k = win.lay.pxPerUnit;
