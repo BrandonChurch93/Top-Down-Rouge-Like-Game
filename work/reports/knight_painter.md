@@ -1,5 +1,18 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, 6:57 PM MT: FROST 5 TAKEN FOR t43; THE FLASH ORDERED, WAITING FOR THE CUT'S HEAD (the lead's mail of 6:56 PM)
+
+- THE LEAD'S RULING, kept here: FROST 5 e6a4ec28 TAKEN for t43, laid after the bodies' union. Q1: NO second whole run. Q2: NO merge by me; the cut merges. The two reds of the ledger (picture-memory, picture-forecast) are cured at the cut by the sheets' builder; a forecast's limit failed there goes to the lead. The sheet of the ranks: not looked at yet, the lead's word owed.
+- NEXT, ORDERED: (1) THE FLASH, on t43's cut WHEN THE LEAD NAMES ITS HEAD: lay `sink.shapeOf` where the sink has it and the stored flash frame where it has not, red first; the frost's flash frames stay stored; both ways stand this round, no frame leaves a pack before the lead rules on the built page's measure. One line to the lead when (1) begins. (2) then the NOT DONE list in my order.
+- NOT BEGUN: no head named yet. READ ONLY, to be ready: `agent/scene-flash 8edd9c24` (`PictureSink.shapeOf`, src/scenes/level/table.ts); my two places are `ring`'s `lay` and `over` in `src/world/rider/index.ts`.
+- MEASURED on my own files (the keys and their `flash-` frames of `part.json`, alpha against alpha, anchor against anchor): rider 9 of 9 flash frames have their key's size, alpha and anchor exactly (knight, fall-1, fall-2, cape-1 to 3, cape-hang-1 to 3); mount-destrier 16 exactly (horse gallop-1 to 6, halt-1, halt-2, rear-1, rear-2, mane-1 to 3, tail-1 to 3) and 30 not (the frost's, ranks 1 to 3, by design). The same counts as the scene builder's.
+
+## Dec 4, 2026, 6:50 PM MT: THE SCENE'S WORD FOR THE FLASH (the scene builder's mail of 6:50 PM), NOTHING BUILT
+
+- STATED by the scene builder: `agent/scene-flash 8edd9c24` (holds trial/t42 425af596) gives the sink a word, `shapeOf?(frame, x, y, sx, sy, rot, rgb, alpha, ax?, ay?, add?)` (src/scenes/level/table.ts, PictureSink; the scene's PICK of a name): a frame's own alpha in one colour, laid as `picture` lays the frame. Rider 9 and mount-destrier 16 flash frames are made at the draw; the 10 `mount-destrier/flash-frost-1-horse-*` stay stored.
+- MY SIDE, ONLY WHEN THE LEAD ORDERS IT: where `src/world/rider/` lays `rider/flash-<key>` or `mount-destrier/flash-<key>` of a whole key, lay `sink.shapeOf('<part>/<key>', the same numbers)` when the sink has the word, else the stored frame as today. Not built.
+- ANSWERED to the scene builder (6:50 PM by the machine's clock; my mail's own words say 6:51 PM, written a minute ahead; low): the frost's flash frames are not the frost frames' shape by design (`frostcut.py` l.13: the white shape of the horse with its frost less the horse's own). MEASURED on rank 1's halt-1: the frost frame 1,501 px of alpha, its flash 1,552 px, 245 of them where the frost frame is empty. They stay stored; ranks 2 and 3 bring 20 more of the kind.
+
 ## Dec 4, 2026, 6:39 PM MT: FROST 5, THE HAND-IN ON THE JOINED HEAD OF trial/t42, ONE WHOLE RUN ALONE (the lead's mails of 5:43 and 5:50 PM)
 
 Start: 5:52 PM MT (the merge). Written at 6:39 PM MT by the machine's clock; about 47 working minutes, 40 of them the whole run. Takes: none since FROST 5 (the frost's takes: 6 made in all, 3 cut: 2, 5, 6). No frame changed.
