@@ -6,6 +6,108 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### K5: on Victory and on Defeat a mutation line's row of Damage by weapon lays no empty dark box (Dec 5, 2026, 6:58 AM MT)
+
+ORDERED by the lead's mails of Dec 5, 4:54 AM and 5:35 AM MT (pick (b), RULED: "On a results row with no picture
+of its own (a mutation's line) the picture's place is left EMPTY: no dark box, no plate, no ring; the row's rule,
+name and total stand where the others' do").
+
+WHAT IT HOLDS (two commits over K4's 71d16127):
+- `d3d807c5` RED: `tests/ui/binders/results-line-row.test.ts`, new, mine (first import `../fit/limit-loop`).
+- `2f376616` THE CURE, `src/ui/binders/results.ts` (the lead's order of 4:54 AM): in the rows' loop a kid with a
+  picture, on a row whose thing is no item with a picture (`ITEM_IDS`, src/ui/item-art.ts), is hidden instead
+  of being handed the stem of a picture that is not there. PICK marked in the code with the ruling. Nothing else
+  of the row is touched. The same commit ends the test (below).
+
+THE TEST, two cases:
+1. EVERY CARRIED FILE of Victory and Defeat whose damage rows hold a picture (MEASURED: 60 files, 300 rows of a
+   line bound): a list of one weapon and then the lines; the weapon's row keeps its own picture; a line's row
+   shows no picture, its damage per second is hidden, every other piece of it stands as carried (name, box,
+   hidden); composing the bound file equals composing it with the lines' pictures taken out (no plate laid).
+2. THE PAGE, by the app's own core (`makeCore`, `composed(core)` of tests/app/helpers.ts), the stored ride
+   `replays/la1-1-all-seed-0.json` played as the page plays one, in each of the four windows:
+   DEFEAT, the ride ended by End the run at the first step a line has dealt damage (MEASURED: step 5,834; the
+   list is the ride's own, five entries, Steel the fifth; 0 weapons taken out);
+   VICTORY, the ride played to its Clear (MEASURED: `victory_first_clear`; the ride's list holds eight entries
+   and the files six places, Holy and Steel are the seventh and eighth, so the test takes the ride's two weapons
+   of least damage out of the list, SAID PLAINLY in the test and here: entries are taken out, no figure changed).
+   What the page composes equals composing the bound file with the lines' pictures taken out, at each stand of
+   each list that scrolls (the phones), and each line's word and total are among the words drawn.
+   OWNED UP: the test as first committed red (d3d807c5) read the page at the list's top only and asked for the
+   weapon's picture in every file; on the upright phone the rows under the list's box are not laid, so two of
+   its own clauses were wrong. 2f376616 mends them (each stand of the list is read). MEASURED again red on the
+   mended test with the cure put aside: both cases fail ("expected [ 'art/cache/mutation_fire.webp' ] to deeply
+   equal []"; "expected [ …(83) ] to deeply equal [ …(82) ]").
+
+THE THREE THINGS ASKED, each MEASURED:
+1. THE NUMBER. After K5 a line's row shows its name and its TOTAL ALONE. The damage per second is not told of
+   it: the binder tells it from the slot that holds the weapon (`heldS`), and no slot holds a line, so the
+   piece is hidden (it was hidden before K5 too; game-plan/GAME-PLAN-text.md l.303: "Optional value in the
+   existing results row when known"). Held by case 1 (every piece with a text key of a line's row is hidden;
+   the total's box is the carried one, so the total stands in the others' column). On the stills (below) every
+   pixel that differs between before and after lies in the picture's place of a line's row (the script proves
+   it: the count inside the place's box equals the whole count), so nothing is added or left in the place of
+   the damage per second: it is the row's own ground, no gap closed and no mark.
+2. THE NAME. Left as it is (src/ui/words.ts l.87 to l.90). The six rows read, in the data's order of the lines:
+   Fire, Storm, Steel, Blight, Frost, Holy. Held by case 1: each is `card.element.<line>`, no two are alike, and
+   none is the shown name of any item with a picture (54 names: the weapons, their evolved forms, the fusions,
+   the relics; `ITEM_IDS`). So no line's
+   row shares a name with a weapon's row. NEAR, said plainly: the weapon Blight Curse and the line Blight can
+   stand in one list (they do in the stored ride's whole list), and Frost Horn beside Frost; the words differ.
+   CLIPPED: none, looked at on stills of the built page in the four windows with all six lines in the list (a
+   list put in by hand for this measure alone, each line given one of the ride's own six greatest figures).
+3. THE MARK (my (a)), NOT BUILT. ONE ROW FOR THE MAPPER, mine and the kit's builder's: "The element's mark on a
+   mutation line's results row. The six rows `icon.element.<line>` of the kit's register are of hold `menus`
+   (asked_by `stable`); Victory and Defeat are drawn at the time `over` (`over_screens`), which lets the
+   pictures of `menus` go (src/ui/kit-register.ts, `LET_GO`). To show the mark, the kit's builder moves those
+   six rows' hold so that they are held at `over`; the results' binder (src/ui/binders/results.ts) then shows
+   the mark in the picture's place of the line's row. Judged with the screens' unit of Phase 4." MEASURED in
+   the built register (dist/assets/ui/kit/register.json of 19c3e549): the six rows are of hold `menus`.
+
+STILLS (the built page, `npm run build` then the true still door `g.draw({ alpha: 1 })` twice; before = 19c3e549,
+K4's code; after = the cure; both on main 739c642a; mailed, not committed, each under 3 MB):
+- "Dusk Knight - Victory, a mutation line's row of Damage by weapon, before and after K5, four windows at 100
+  percent, agent screens-2 on main 739c642a.jpg" and the same of Defeat. Made by a script that PROVES each pair
+  differs and that every differing pixel is in the cut. MEASURED px that differ, Victory: wide 507, iPad 613,
+  upright phone 1,676, sideways phone 1,730; Defeat: 312, 428, 838, 837. On the phones the list was wheeled to
+  its end (the lines stand under the list's box at its top).
+- "Dusk Knight - Victory, the six mutation lines' names ... after K5 ...jpg": the six names, after only.
+LOOKED AT by me first: before, a dark square stands left of Holy and of Steel in every window; after, the
+place is the row's own ground and the name, total and row plate stand where they did.
+
+A FAULT SEEN, NOT K5'S AND NOT MENDED HERE (one line to the lead 5:48 AM, its YES 5:49 AM): on the two phones,
+when the list Damage by weapon is wheeled off its top, the thin gold rule between a row's picture and its name
+is drawn on no row (weapons' rows too; before K5 and after it). It is mended red first with the turn (K2, K1,
+K3), a commit of its own. So on the phones' stills here, wheeled, no row shows its rule: that is this fault.
+
+MEASURED:
+- THE WHOLE RUN (`npm test`), on `2f3766161df74fa7db23c0b552b85a448c4d1392`, ALONE and niced, 5:50:46 to 6:55:43 AM MT
+  (beside it on my machine: file reads, the writing of this text outside the repo, my mails; no test, build,
+  browser or tree-wide git call): plan-values passed, tsc 0, vitest 1,233 files, 1,232 passed, 1 failed; tests
+  20,327 passed, 2 failed, 79 skipped, 6 expected fail, 17 todo. THE ONE RED FILE is
+  tests/sim/weapons/made_7e_grid.test.ts, its two cells of the Plunderer under a Freeze: the join's, cured on
+  main 5c604899 (the lead's mails of 4:49 and 6:08 AM), not mine and not run alone. Free disk at its end 2.4 GB.
+- Before it, on the same tree: tsc 0; the new file 2 of 2; the quick list 5 files, 19 passed (results-line-row,
+  results_rows, item-binding, limits, limits3); `npm run build` 0 (on the cure's src, before the test's last
+  edit, which is no part of the build).
+- THE MERGE OF MAIN: `65331ccb1b00e0e8c78623dc73cfdb5974175e7f` = 2f376616 + main
+  `5c6048991dc6201c6fff1fdd63265e876e0c529c` (the landing of T46), a merge, no rebase. By name it differs from
+  2f376616 in four files, none mine (src/sim/enemies/plunderer.ts, tests/sim/enemies/plunderer.test.ts,
+  tests/sim/weapons/made_7e_grid.test.ts, work/reports/enemies_builder.md). MEASURED on it: tsc 0; 5 files, 12
+  passed (results-line-row, results_rows, land-rule-field, limits, limits3); `npm run build` 0. NO whole run on
+  the merged tree. BUILD-27: `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/
+  PLAN.md` prints nothing.
+- HANDED IN for T47 at 6:48 AM MT as 2f376616 (the lead's mail of 6:44 AM asked it so); the whole run's
+  figures mailed 6:57 AM.
+- NAMED for T47's join: the new test plays the stored ride `replays/la1-1-all-seed-0.json`; where a round moves
+  the real rides it is green only after that ride is recorded anew (it must reach its Clear and a line must
+  deal damage in it).
+- The time limit of the page case is named (`TWO_RIDES_MS`, twice `RIDES_LOOP_MS` of tests/ui/fit/patience.ts);
+  MEASURED 43.4 s alone, and it passed inside the whole run.
+
+NOT DONE: the mark of the element (3 above); the rule lost in a wheeled list (above); K2, K1, K3 and the after
+sheet; text sizes 125 and 150 on stills (the test's first case holds their files).
+
 ### K4 (O1280, fault 8): the land's rule notice paints nothing of its file's stand-in field over a live ride (Dec 5, 2026, 5:28 AM MT)
 
 ORDERED by the lead's ruling of Dec 5, 4:22 AM MT: "(8) AT ONCE as its own small rev, the binder alone, RED FIRST
