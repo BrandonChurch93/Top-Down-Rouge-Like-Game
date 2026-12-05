@@ -11,11 +11,11 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
-import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
+import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
-import { TURN, along, dist, gateAngle, inShape, lane, laneBox } from './geometry';
+import { TURN, along, dist, gateAngle, inShape, lane, laneBox, unitOf } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 import { LORD_ROLE, clearSolids, owe, shows } from './seam';
@@ -1541,10 +1541,43 @@ function showsFight(state: State, ctx: Ctx): void {
   const fight = state.boss;
   if (!isLordFight(fight)) return;
   shows(ctx.data, fight);
+  const body = enemyById(state, fight.enemyId);
+  if (body && !body.gone) showsAct(lordOwn(fight), body);
   const lord = lordOf(ctx, lordOwn(fight).land);
   if (!lord.shown) return;
-  const body = enemyById(state, fight.enemyId);
   if (body) lord.shown(ctxOf(state, ctx, fight, body));
+}
+
+/** The state a step says in Enemy.act (contract 3, E15: 'move' is "no attack"). */
+const ACT_STATE: Record<LordStep, EnemyAct['state']> = {
+  warning: 'move',
+  approach: 'move',
+  tell: 'tell',
+  strike: 'strike',
+  recovery: 'recover',
+  rest: 'move',
+  wait: 'move',
+  break: 'move',
+  dying: 'move',
+};
+
+/**
+ * Contract 3 (E15; kit/REQUESTS.md R7; the bodies builder's ask, the lead's mails of Dec 5, 2026, 9:15 and
+ * 10:05 AM MT: "body.act = {state, since, until, card, dir} as the boss modules showFight has it"): what the
+ * lord's card does now, on his body, for the scene's item. `since` is the first tick of the step now running
+ * and `until` the tick it ends, the bag's own, which a Freeze that holds the step has already moved on
+ * (frozen); `dir` is the aim locked at his last tell.
+ * PICK (the contract's E15 has four states and a lord nine steps; src/sim/boss/index.ts, showFight, "'move' in
+ * every other", with that phase's own `since` and `until`): a card's tell, strike and recovery say 'tell',
+ * 'strike' and 'recover' with the card's code, the word his hazards carry (lay, Hazard.own.card); every other
+ * step says 'move' with no card, and its two ticks are that step's, so that an entrance, a rest, a break and
+ * the death can be drawn by their share played. To undo: this function and its one call.
+ */
+function showsAct(own: LordOwn, body: Enemy): void {
+  const state = ACT_STATE[own.step];
+  const dir = unitOf(own.aim);
+  // The sum with nought makes a plain zero of either zero (a minus zero is hashed as zero).
+  body.act = { state, since: own.from, until: own.until, card: state === 'move' ? '' : own.card, dir: { x: dir.x + 0, y: dir.y + 0 } };
 }
 
 /** The lord's marks as they stand now, for the beats (beats.ts): none where no lord fights. */

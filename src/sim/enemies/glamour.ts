@@ -249,6 +249,23 @@ export function glamourStage(e: Enemy): GlamourStage {
   return note ? STAGES[note.st]! : 'none';
 }
 
+/**
+ * True on a tick a regular or an elite is held: a Freeze or a stun, as the weapons write one
+ * (Enemy.stunUntil), read as the module's own `think` reads it before it lets the body stand still.
+ * "When a regular or an elite freezes, its body and all its clocks stop ... At the thaw the body, clocks and
+ * marks resume from the same point" (BALANCE-build.md l.94, LR80); the lead's order of Dec 5, 2026, 4:49 AM
+ * MT: "every clock of a body stands while THAT body is held".
+ * PICK (l.594 and l.595 name the showing and the 0.25 s of the outline and nothing of a Freeze; l.597 names
+ * the step alone under one): the showing is an act of the body and the threading in is a clock of the body.
+ * So a held body is shown no copy, and an outline begun does not thread in while its body is held. A copy
+ * that stands whole stays as it is: it moves with a body that does not move. To undo: the two askings of
+ * this function in `tick`. A giant is the boss's to hold (LR80 names "a regular or an elite") and is never
+ * held here.
+ */
+function held(state: State, e: Enemy): boolean {
+  return !isGiant(e) && state.clock.tick < e.stunUntil;
+}
+
 /** A body's copy while it stands; undefined when it has none. */
 export function copyOf(state: State, e: Enemy): Hazard | undefined {
   const note = e.ai[KEY] as Note | undefined;
@@ -530,6 +547,14 @@ function tick(state: State, ctx: Ctx, host: Host): void {
   // A giant is offered a copy only where the module answers the seam (GLAMOUR_GIANTS, the PICK).
   const seam = ctx.modules.enemies.landRuleStart !== undefined;
   all.sort((a, b) => a.onScreenTick - b.onScreenTick || a.id - b.id);
+  // "When a regular or an elite freezes, its body and all its clocks stop" (BALANCE-build.md l.94, LR80):
+  // the outline's threading in is a clock of the body (the PICK, `held`), and stands on a tick the body is
+  // held.
+  for (const e of all) {
+    if (!held(state, e)) continue;
+    const h = copyOf(state, e);
+    if (h && !formed(state, h)) h.own['formedAt'] = (h.own['formedAt'] as number) + 1;
+  }
   for (const e of all) look(state, ctx, host, e);
   const own = ruleCap(state, ctx, 'LandRule.FaeGlamourCap');
   const cap = inLesson(state) ? Math.min(lessonCap(), own) : own;
@@ -537,7 +562,8 @@ function tick(state: State, ctx: Ctx, host: Host): void {
   for (const e of all) {
     if (ruleInPlay(state, GLAMOUR_RULE) >= cap) return;
     const note = noteOf(e);
-    if (STAGES[note.st] !== 'none' || inCard(state, e)) continue;
+    // A held body shows nothing new (LR80, the PICK, `held`): it asks again on the first tick it is free.
+    if (STAGES[note.st] !== 'none' || inCard(state, e) || held(state, e)) continue;
     if (isGiant(e) ? !seam || e.hp <= 0 || !(host.graceOver?.(e) ?? true) || !inView(state, e.pos, e.radius) : !host.mayStart(e)) continue;
     const off = beside(state, e);
     const at = { x: e.pos.x + off.x, y: e.pos.y + off.y };

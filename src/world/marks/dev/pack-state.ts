@@ -9,6 +9,13 @@ import { landCodeOf } from '../../../scenes/level/lands';
 import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
 import type { CapName } from './pack-places';
 import { slabBoard, slabCard } from './slabs';
+import { layPatches, patchCard, patchRow } from './patch-lay';
+import { barrelCard, layBarrel } from './barrel-lay';
+import { layTrail } from './trail-lay';
+import { blockCard, layBlock } from './block-lay';
+import { callCard, layCall } from './entry-lay';
+import type { EntryHow } from './entry-hand';
+import { layRoar } from './gust-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -41,6 +48,21 @@ export function placeBoar(state: State, x: number, y: number): Enemy {
   });
 }
 
+/**
+ * The lay `barrel`, the page's own and no number of the game: how far the ring's middle lies right of the
+ * rider and above him, in its radius; the bearings of the bodies on its rim, in turns from 3 o'clock
+ * clockwise on the screen; and how far from its middle their feet stand, in its radius (on its painted rim).
+ */
+const BARREL = { right: 0.4, up: 0.55, bodies: [-1 / 8, 1 / 12, 1 / 4, 11 / 20], out: 1.12 } as const;
+
+/**
+ * The lay `block`, the page's own and no number of the game: how far the ring's middle lies from the window's
+ * middle, in its radius, to the left in a wide window and up in an upright one (the rider rides out the
+ * other way, and the view stays where it is); and the bearings of the pack's bodies on its rim, in turns
+ * from 3 o'clock clockwise on the screen, with how far from its middle their feet stand, in its radius.
+ */
+const BLOCK = { aside: 0.9, bodies: [3 / 8, 5 / 8], out: 1, inside: [1 / 8], in: 0.45 } as const;
+
 export interface Asked {
   /** The land whose floor is shown, by its code. */
   land: string;
@@ -58,11 +80,103 @@ export interface Asked {
    * outer line and a body on each long side of the strip (addendum 029 rule 7's sheet: pack-places.ts),
    * or the Dawn Archon's slabs of the Marble Sentence and no body: two boards of four, the gate-aligned
    * and the diagonal, as the rules lay them (dev/slabs.ts; the mapper's row O1313). Asked `live`, they
-   * stand at the strike's first tick: the first pair live, the second still told (ENEMIES-lords.md l.700).
+   * stand at the strike's first tick: the first pair live, the second still told (ENEMIES-lords.md l.700),
+   * or the densest pack at the cap with a mark of EVERY body, the land's smallest, each at its maker's
+   * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
+   * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust';
   cap?: CapName;
+  /**
+   * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
+   * window's middle, the rider beside them): the share of their live time that is gone at the still (0 where
+   * left out), and whether they carry the painter's word of lingering ground (they do where left out; false:
+   * the picture as the game draws them today). Bodies asked: three of the pack's stand on the patches.
+   */
+  spent?: number;
+  word?: boolean;
+  /**
+   * Of the lay `patch` alone: where the row's middle lies on the ground, in L from the window's middle (left
+   * out: where the first pack would stand, as before), so that a sheet can show the patches on a pale and
+   * on a dark piece of a land's floor; and two words the page reads, not the state (dev/patch-cast.ts):
+   * `cast`, the live patches are handed the discs of their cast by hand (the scene hands none yet); `offer`,
+   * the stripes are a sheet's offer and not the fixture's.
+   */
+  place?: { x: number; y: number };
+  cast?: boolean;
+  offer?: boolean;
+  /**
+   * Of the lay `barrel` alone (dev/barrel-lay.ts: the Great Barrel's ring about `place`, left out: a place
+   * of the lay's own that keeps the whole ring in a wide and in an upright window with the rider inside it):
+   * the time left to the burst at the still, in fuse marks (left out: all the card counts; more: a first
+   * loop's longer tell). `first`: the first frame of a first loop's tell instead (game-plan/ENEMIES-bosses.md
+   * l.146: "The first loop of a boss's first fight in a run plays every tell 0.2 s longer"), by the data's
+   * names. `word` as above. Bodies asked: four of the pack's stand on the fuse marks' line.
+   */
+  left?: number;
+  first?: boolean;
+  /**
+   * Of the lay `trail` alone (dev/trail-lay.ts: the Fox's flight in its locked ring, a stand-in for its body,
+   * and its dust trail as the fight keeps it; no other body and no mark of danger): how many strides of its
+   * Run the Runner has ridden along the trail (0 where left out), and whether the rider is planted on the
+   * trail (the view is then his). `word` false: no trail is handed to the painter: the picture as the game
+   * draws the fight today (the page reads it, not the state: dev/trail-hand.ts).
+   */
+  ridden?: number;
+  on?: boolean;
+  /** Of the lay `trail` alone: the Runner's stand-in is gone: the floor and the ring alone. */
+  nobody?: boolean;
+  /**
+   * Of the lay `block` alone (dev/block-lay.ts: the Block Drop's ring about the place the rider stood on when
+   * it locked; the rider rides out of it at his own speed): the share of the tell that is run at the still
+   * (0 where left out); `first` as above; `stays`: the rider stands where the ring locked on him; `aloft`:
+   * the Skylord's stand-in hovers over the ring's middle. `word` as above. Bodies asked: three of the pack's,
+   * two on the rim and one inside. Marks `none`: the rider (and the stand-in) with no ring.
+   */
+  share?: number;
+  stays?: boolean;
+  aloft?: boolean;
+  /**
+   * Of the lay `entry` alone (dev/entry-lay.ts: a boss's call in its locked ring, a stand-in for its body and
+   * the call's entry marks in its role's bag; `marks` 'tell' at the `share` of its tell run, or 'live': its
+   * strike's first tick; `pack` other than 'none': a body of the pack on each mark, the helpers as they
+   * step in): which call, and where the rider stands, in the ring's radius from its middle (left out: the
+   * lay's own place). The window looks at the ring's middle, or (`near`) at the rider.
+   * `word` false: the role's bag keeps no mark at all (the sheet's proof of what the game draws of them today).
+   * `how`, read by the page and not the state (dev/entry-hand.ts): how the marks are handed to the painter;
+   * left out: none is handed, the picture as the game draws the call today.
+   */
+  call?: 'arms' | 'rookery';
+  riderAt?: { x: number; y: number };
+  near?: boolean;
+  how?: EntryHow;
+  /**
+   * Of the lay `gust` alone (dev/gust-lay.ts: the Warlord's Rallying Roar in its locked ring, a stand-in for
+   * its body on the banner's foot; `marks` 'tell' at the `share` of its tell run, or 'live' with the gust's
+   * front at the `share` of its way; `pack` other than 'none': bodies of the pack in the gust's way, the
+   * guards; `nobody`: no stand-in; `near`: the window on the rider). `gust`, read by the page and not the
+   * state (dev/gust-hand.ts): the gust is handed to the painter; left out: the picture as the game draws
+   * the Roar today.
+   */
+  gust?: boolean;
 }
+
+/**
+ * The lay `entry`, the page's own and no number of the game: where the rider stands, in the ring's radius from
+ * its middle (off the line to any mark, and clear of every mark by more than the card's length).
+ */
+const ENTRY = { rider: { x: 0.3, y: 0.42 } } as const;
+
+/**
+ * The lay `gust`, the page's own and no number of the game: where the Warlord stands with its banner and
+ * where the rider stands, in the ring's radius from its middle (the banner off the middle, so that the gust
+ * meets the wall on one side first); the guards, each a bearing in turns about the banner and how far from
+ * it, a share of the gust's reach.
+ */
+const ROAR = {
+  stand: { x: -0.22, y: -0.12 }, rider: { x: 0.5, y: 0.42 },
+  guards: [[0.02, 0.3], [0.2, 0.5], [0.36, 0.22], [0.55, 0.42], [0.72, 0.34], [0.88, 0.62]],
+} as const;
 
 /** What `packState` builds: the state, the tick of the still, and the middle of each pack on the ground. */
 export interface PackState { state: State; tick: number; at: { x: number; y: number }[] }
@@ -114,6 +228,20 @@ export function packState(asked: Asked, aspect: number): PackState {
         if (near) cone.ownerId = near.id;
       }
     }
+  } else if (asked.lay === 'every') {
+    // The cap of bodies where the densest pack stands, and of each body one mark: the land's smallest (the
+    // Raking Pair's cone, a Graze as above), laid about its maker's own place as the dense cone is laid
+    // about the pack's middle, and its maker's by the rules' word (Hazard.ownerId). With no body asked the
+    // same marks are laid and nobody made them.
+    const c = at[0]!;
+    if (!asked.cap) throw new Error('The heaviest load of lines is asked with the name of its cap (cap_phone, cap_ipad or cap_computer)');
+    for (const p of densePlaces(c.x, c.y, settingNumber(asked.cap))) {
+      const maker = asked.pack === 'none' ? null : placeBoar(state, p.x, p.y);
+      if (maker) hold(maker);
+      lay({ kind: 'sector', ...denseCone(p.x, p.y) }, 'Graze', 'every cone');
+      const cone = state.hazards[state.hazards.length - 1];
+      if (maker && cone && asked.marks !== 'none') cone.ownerId = maker.id;
+    }
   } else if (asked.lay === 'bar') {
     const c = at[0]!;
     lay({ kind: 'ring', ...packRing(c.x, c.y) }, 'Heavy', 'pack ring');
@@ -140,6 +268,91 @@ export function packState(asked: Asked, aspect: number): PackState {
         }
       });
     }
+  } else if (asked.lay === 'patch') {
+    // The row lies across the window where the first pack would stand, level with the screen: its first
+    // patch farthest from the rider, the row toward him (card M3: "toward the rider").
+    const card = patchCard();
+    const c = at[0]!;
+    const half = ((card.count - 1) * card.spacingL) / 2;
+    const mid = asked.place ?? (v.w >= v.h ? c : { x: 0, y: c.y });
+    const row = patchRow(card, { x: mid.x - half, y: mid.y }, 0);
+    if (asked.marks !== 'none') layPatches(state, card, row, tick, asked.marks === 'live', asked.spent ?? 0, asked.word !== false);
+    if (asked.pack !== 'none') {
+      // A body on a patch's middle, one where two patches overlap and one on a patch's rim.
+      hold(placeHound(state, row[1]!.x, row[1]!.y));
+      hold(placeHound(state, (row[2]!.x + row[3]!.x) / 2, row[2]!.y));
+      hold(placeHound(state, row[0]!.x, row[0]!.y - card.radiusL));
+    }
+    return { state, tick, at: row };
+  } else if (asked.lay === 'barrel') {
+    const card = barrelCard();
+    // The ring's middle: up and to the right of the rider by shares of its radius, so that the rider stands
+    // inside it (card Bo4, "What the rider does: leave the ring") and its whole rim is in both windows.
+    const spot = asked.place ?? { x: card.radiusL * BARREL.right, y: -card.radiusL * BARREL.up };
+    const left = asked.first ? (card.tellS + settingNumber('boss_first_loop_extra_tell_s')) / card.markS : asked.left ?? card.marks;
+    if (asked.marks !== 'none') layBarrel(state, card, spot, tick, asked.marks === 'live', left, asked.word !== false);
+    if (asked.pack !== 'none') {
+      // A body on the rim at each of four bearings: with the time of one mark and a half left, on the mark
+      // that stands, in a gap, on the burning end and on a burnt mark.
+      for (const turn of BARREL.bodies) hold(placeHound(state, spot.x + Math.cos(turn * Math.PI * 2) * card.radiusL * BARREL.out, spot.y + Math.sin(turn * Math.PI * 2) * card.radiusL * BARREL.out));
+    }
+    return { state, tick, at: [spot] };
+  } else if (asked.lay === 'block') {
+    const card = blockCard();
+    const wide = v.w >= v.h;
+    const spot = asked.place ?? (wide ? { x: -card.radiusL * BLOCK.aside, y: 0 } : { x: 0, y: -card.radiusL * BLOCK.aside });
+    const laid = layBlock(state, card, {
+      spot, tick, live: asked.marks === 'live', share: asked.share ?? 0, first: asked.first === true, word: asked.word !== false,
+      stays: asked.stays === true, way: wide ? { x: 1, y: 0 } : { x: 0, y: 1 }, aloft: asked.aloft === true,
+    }, asked.marks !== 'none');
+    if (asked.pack !== 'none') {
+      const turn = Math.PI * 2;
+      for (const b of BLOCK.bodies) hold(placeHound(state, spot.x + Math.cos(b * turn) * card.radiusL * BLOCK.out, spot.y + Math.sin(b * turn) * card.radiusL * BLOCK.out));
+      for (const b of BLOCK.inside) hold(placeHound(state, spot.x + Math.cos(b * turn) * card.radiusL * BLOCK.in, spot.y + Math.sin(b * turn) * card.radiusL * BLOCK.in));
+    }
+    // The ring's middle, then the rider's place: the sheet reads the picture there.
+    return { state, tick, at: [spot, laid.rider] };
+  } else if (asked.lay === 'entry') {
+    const card = callCard(asked.call ?? 'arms');
+    const r = settingNumber('boss_arena_radius_L');
+    const off = asked.riderAt ?? ENTRY.rider;
+    const rider = { x: off.x * r, y: off.y * r };
+    const laid = layCall(state, card, { middle: { x: 0, y: 0 }, rider, tick, live: asked.marks === 'live', share: asked.share ?? 0, body: asked.nobody !== true, kept: asked.word !== false });
+    if (asked.pack !== 'none') {
+      // A helper on each mark, as it steps in (bodies of the pack, laid by hand: the land's own guards and Fliers are the roles').
+      laid.marks.forEach((m, k) => hold(k % 2 === 0 ? placeHound(state, m.x, m.y) : placeBoar(state, m.x, m.y)));
+    }
+    const look = asked.near ? rider : { x: 0, y: 0 };
+    state.view.x = look.x;
+    state.view.y = look.y;
+    // The ring's middle, the rider's place, then every mark: the sheet reads the picture there.
+    return { state, tick, at: [{ x: 0, y: 0 }, rider, ...laid.marks] };
+  } else if (asked.lay === 'gust') {
+    const r = settingNumber('boss_arena_radius_L');
+    const rider = { x: ROAR.rider.x * r, y: ROAR.rider.y * r };
+    const stand = { x: ROAR.stand.x * r, y: ROAR.stand.y * r };
+    const laid = layRoar(state, { middle: { x: 0, y: 0 }, stand, rider, tick, live: asked.marks === 'live', share: asked.share ?? 0, body: asked.nobody !== true });
+    const guards: { x: number; y: number }[] = [];
+    if (asked.pack !== 'none') {
+      // The guards (bodies of the pack, laid by hand: the land's own guards are the roles'), inside the ring.
+      ROAR.guards.forEach(([turn, share], k) => {
+        const a = turn * Math.PI * 2;
+        const g = { x: stand.x + Math.cos(a) * share * laid.reach, y: stand.y + Math.sin(a) * share * laid.reach };
+        if (Math.hypot(g.x, g.y) >= r) return;
+        guards.push(g);
+        hold(k % 2 === 0 ? placeHound(state, g.x, g.y) : placeBoar(state, g.x, g.y));
+      });
+    }
+    const look = asked.near ? rider : { x: 0, y: 0 };
+    state.view.x = look.x;
+    state.view.y = look.y;
+    // The ring's middle, the rider's place, the banner's foot, a point of the ring wall, then every guard: the
+    // sheet reads the picture there.
+    return { state, tick, at: [{ x: 0, y: 0 }, rider, stand, { x: r, y: 0 }, ...guards] };
+  } else if (asked.lay === 'trail') {
+    const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
+    // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.
+    return { state, tick, at: [{ x: laid.runner.pos.x, y: laid.runner.pos.y }, ...laid.trail.map((p) => ({ x: p.x, y: p.y }))] };
   } else if (asked.lay === 'holed') {
     const c = at[0]!;
     const strip = holedStrip(c.x, c.y);
@@ -163,5 +376,5 @@ export function packState(asked: Asked, aspect: number): PackState {
       }
     }
   }
-  return { state, tick, at: dense || asked.lay === 'bar' || asked.lay === 'holed' ? at.slice(0, 1) : at };
+  return { state, tick, at: dense || asked.lay === 'bar' || asked.lay === 'holed' || asked.lay === 'every' ? at.slice(0, 1) : at };
 }
