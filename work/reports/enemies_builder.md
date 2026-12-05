@@ -1,5 +1,94 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 9:23 PM MT. D MARCH 1 (agent/enemies-march): R126, the exact cut of the march; the beat not built
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). For T44. Code tip
+93449ca8d6884964825d0e8eca8cdb16318e3007; this report is the one commit over it. The branch was cut from
+origin/trial/t43 af162fd8 and holds the trial's head 2e2aa8ecd5be0c9187137b35f86f0a2883ee8afd by a merge
+(93449ca8: an addendum of the kit alone came with it, no path of mine). Commits: d0e6deb0 (the tests, red),
+bd88922c (the mend, and test (a) moved, see 3), 93449ca8 (the merge).
+
+THE RULING (the lead, 7:56 PM MT, on my measures of 7:55 PM MT): "R126 is the exact cut of the march; the beat
+and its row ev_no_place_retry_s are not built and not asked of the data."
+
+1. WHAT IS BUILT (src/sim/director/index.ts, freeOutward and the new pastWalls; nothing else of the rules).
+   The march walks a blocked place outward a body's radius a step and asks field.freePlace at each point. A
+   point whose centre is past a wall of state.field.bounds, on a way that does not lead back across that
+   wall, is never free and neither is any point after it: the field holds a thing inside the walls before it
+   looks at a solid. There the field is no longer asked; the march is walked to its end by the same sums (the
+   same additions in the same order), so the place given is the place given before, to the last bit. A field
+   with no freePlace (the stubs) is asked nothing and cuts nothing, as before. No draw, no setting, no
+   event's tick, no place moves.
+2. THE LAW IT STANDS ON, named by the lead to the field's builder: on the real field a place whose centre is
+   past a bound is never given back unmoved. Test (c) holds it on every walled level of the game; it reds if
+   the field's hold changes.
+3. THE TESTS, tests/sim/director/march.test.ts (7), red first (d0e6deb0; red measured again on the last form
+   of the tests with the mend stashed: 3 red on their own clauses, 4 green):
+   - (a) a waiting second in the corner of a Courtyard's top wall and its left, on the real loop with every
+     real module: two rides of one level and seed step for step, the stampede due in the one and no event in
+     the other, so what the one asks of the field over the other is the waiting event's. Each step it is
+     asked with a new draw of `spawn.event` and waits unsaid; over the second the field is asked no more than
+     bodies x arcs x lays x the second's steps (ev_stampede_size's `to`, EDGES_CLOCKWISE.length, the two lays
+     of eventFits, stepHz: no typed number). Red without the mend: 53,659 asks against 9,600; with it 1,296.
+     TWO THINGS MOVED FROM WHAT I WROTE AT 7:55 PM, both said here: the rider stands in the corner and not at
+     the wall's middle, because at the middle in the bed's view (18 by 18) a lane along the wall is found
+     within the second (step 47), so the wait ends; and the bound is held by the second's steps together, not
+     by each step alone, because a body whose place a wall holds on a way along that wall is still asked at
+     each point of its march (at the wall's middle: 24 to 211 asks a step after the cut, 432 to 630 before).
+   - (a1) a centre past a wall, walked on away from it: 0 asks (7 before). (a2) a place inside that a wall
+     holds, walked out through it: asked only while its centre is not past (1; 7 before).
+   - (b) THE PLAIN MARCH AS THE JUDGE (the lead's (i)), kept in the test alone: on every level of the game with
+     walls (all eight lands; a level is walled where the field wrote bounds with an edge), over places at
+     each wall (seven offsets across the face, two along it), 8 ways and every body radius of the enemies'
+     classes: the place equal by Object.is on x and y, and the same object where the place itself is free.
+   - (c) the law of 2. (d) a field with no such word, walls on the state: the place as it is.
+4. THE STORED RIDES (the lead's (iii)). MEASURED 8:10 to 8:33 PM MT by a throwaway test (not committed): none
+   of the nine stored rides (replays/ 3, judged/ 6) is of this trial's data set (the loop refuses each by
+   name, as the cut's expected red says), so none replays against its file on the cut or on my sha. Played by
+   their inputs on this tree's data, each of the nine gives the same end hash and the same hash at every
+   checkpoint with the cut's director and with mine (48 to 128 checkpoints a ride). All nine are LA1.1, an
+   Open Field: the cut never acts in them. So also four rides of walled levels, 8:34 to 8:42 PM MT, the cut's
+   director against the committed one, equal end hashes: LA1.3 seed 0 at the top wall (355de9276d867427,
+   48,876 steps, clear at tick 48,573, 4 windows closed with no place), LA1.5 seed 0 (e5d7f43304fc96e5),
+   LA1.6 seed 7 at the left wall (ea3cf8c75ff5ad30, 50,000 steps), LA2.9 seed 3 at the bottom wall
+   (b0c8378d74049244, 50,000 steps, 4 windows closed).
+5. THE MEASURES BEHIND THE RULING (7:37 to 7:54 PM MT, throwaway tests on origin/trial/t43 af162fd8, each ride
+   alone; the field builder's own ride: LA1.3, seed 0, view 24 by 13.5 with hudTop 2.59375 and hudTray
+   3.4875, firstRun false, steered up).
+   - 14,437 waiting steps, all the stampede's; 647 asks of field.freePlace a step before, 66 after; 8.88 of
+     9.34 million asks were the march of a place past a wall. The plain march and the cut run side by side
+     over 924,468 marches: no place differed.
+   - Time, the step timed whole: a waiting step 2.19 ms before, 1.55 ms after; any other step 0.70 to 0.72.
+     With every module's call timed (the wrappers add to each): enemies.move 0.80 against 0.39 and
+     weapons.fire 0.16 against 0.10 in a waiting step, with 61.7 bodies alive against 31.9 in the other steps
+     after the first wait; the director's own 0.42 against 0.13; field.freePlace 0.08.
+   - Why not the beat (LA1.3, seed 20261202, the bed's view, 48 draws probed a step: two sizes, two bodies,
+     twelve bearings): the draws that fit are 0 of 48 at the wall, 6 to 8 from 0.5 to 2 L off it, 24 at 4 L, 48
+     only from 10.3 L. STATED from that curve, not ridden: a rider 1 L off a wall is told in about 7 steps
+     today and in about 200 at a beat of 30 steps.
+   - A FAULT OF MY MAIL OF 7:55 PM, corrected: I wrote the stampede's share at the wall as 0 of 48. That held
+     in that ride's view at its place; in the bed's 18 by 18 view at the top wall's middle a lane along the
+     wall is found (3, above). The curve's other numbers stand as measured.
+6. UNKNOWN, logged by the lead's word and not profiled: where the director's own 0.29 ms over lies in a
+   waiting step (four lays a step).
+
+MEASURED on 93449ca8, the whole run ALONE (nothing beside it on the machine: I read three mails and polled
+the wait), niced: `npm test` 8:43:09 PM to 9:21:28 PM MT, 2,292 s of vitest: plan-values held, tsc 0;
+1,124 files: 1,121 passed, 3 failed; 17,763 tests: 17,658 passed, 5 failed, 6 expected fail, 79 skipped, 15
+todo. THE THREE RED FILES are of the cut's expected red (the lead's mail of 7:34 PM MT), not mine and not
+touched: tests/ui/words-made.test.ts (3: the three stored rides in the window ipad), tests/world/sheets/
+held.test.ts (1), tests/world/sheets/passed.test.ts (1). The stored-rides test and the replay proofs did not
+red here: they skip by name where no stored ride is of the tree's data set. `npm run build` after it, alone:
+EXIT 0. tests/sim/director/march.test.ts in that run: 7 passed, 3.1 s. The run began 31 s before the end of
+the disk's 0 B window (8:42 to 8:43:40 PM MT, the lead's mail of 8:57 PM): nothing in it failed for the disk
+or reads oddly. Before it, alone: tests/sim/director, 32 files, 462 passed, 1 todo, 294 s (on bd88922c).
+PICKS: 168 in 23 files of mine (the count's command as before; no PICK added or taken by this rev; I did not
+search why the count read 169 at D FROM 1).
+
+NOT DONE: the beat (ruled out); a second exact cut in the lays (the lead: not now); O1100 question 2 (the
+event-only flock's role place, ruled 8:57 PM MT: a rev of its own after this one); R89 (waits the lead's
+order); O1035's count (the script is gone, not counted again); ENEMIES 29 and O878 (not begun).
+
 ## Dec 4, 2026, 3:31 PM MT. D FROM 1 (agent/enemies-grace, over D GRACE 2 6fed38f9): R113 enemyHit.from at the enemies' senders, R97 enemies.promisedBirths and the director's reading of it, two cases more of the grace
 
 MANIFEST NOT MOVED BY ME (the merges bring main's and the trial's; no path of src/data/ is in a commit of
