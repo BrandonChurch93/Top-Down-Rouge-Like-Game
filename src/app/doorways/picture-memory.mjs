@@ -48,6 +48,7 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { forecastLines, forecastsOf } from './picture-forecast.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const LEDGER = 'pipeline/PICTURE-MEMORY.tsv';
@@ -194,7 +195,7 @@ export function holdsOf(dir, read = (p) => readFileSync(p)) {
 }
 
 /** The ledger's rows and sums of the pictures under a folder. */
-export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read) } = {}) {
+export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [] } = {}) {
   const rows = pictureFiles(dir).map((file) => {
     const packed = new Uint8Array(read(join(dir, file)));
     const size = pictureSize(packed);
@@ -203,7 +204,9 @@ export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = la
     // What the kit keeps of a picture of the menus, or of one marked over or asked, while it is released: the file itself, byte for byte.
     return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: KEPT.includes(group) ? packed.length : 0 };
   });
-  return sum(rows, plan, codes);
+  // The forecast of each land whole (src/app/doorways/picture-forecast.mjs) rides with the measure and judges
+  // nothing: it is no part of a sum, of the peak or of a fault. Only the shipped folder itself has one.
+  return { ...sum(rows, plan, codes), forecasts };
 }
 
 /** The sums and the faults of a list of rows (kept apart from the files, so a test can hand it rows). */
@@ -273,6 +276,8 @@ export function ledgerText(m) {
     `# kept\tthe files of the ${MENUS}, as fetched\t${keptRows(m, MENUS).length} files\t${mb(keptSum(m, MENUS))} MB`,
     ...[OVER, ASKED].filter((word) => keptRows(m, word).length > 0).map((word) => `# kept\tthe files marked ${word}, as fetched\t${keptRows(m, word).length} files\t${mb(keptSum(m, word))} MB`),
     `# peak\t${m.peakWords}\t${mb(m.peakBytes)} MB\tof ${m.plan.dangerMb} MB`,
+    // What the ledger counts beside a land: its peak less the heavier of the menus and a land.
+    ...(m.forecasts ?? []).flatMap((f) => forecastLines(f, { besideBytes: m.peakBytes - (m.groups.find((g) => g.group === m.peakWith)?.bytes ?? 0), dangerMb: m.plan.dangerMb })),
   ];
   return out.join('\n') + '\n';
 }

@@ -63,6 +63,159 @@ boss.damage was handed it, `isTick(hit)` true for a tick of a status; a tick is 
 `struck` (a fallen block), `rung` (the clapper) or `hit` (the body); the standard's `struck` sums it.
 `died()` of the Marksman and the Skylord set the body where it is next seen. `rideGoal` (`role.ts`),
 `runnerLeaves` and `runnerGatePoints` (`runner.ts`): the place a ride ends on, told beforehand.
+`shut?(state, ctx, fight, body)` (THE SECOND SHA, below): true while the plan calls the body invulnerable
+(a beat holds it under, `Beat.under`); a reading, it writes nothing; every role of the kit answers it
+(`Beats.shut(fight)` in `beat.ts`). `Enemy.pose` (contract 3, E3) is written by the roles since THE SECOND
+SHA: the Skylord says 'air' while its bag's `air` is 'air', 'out' while it is 'out', nothing on the ground;
+`Beat.under` says 'under' from the tick the body goes under to the tick it comes up, and then what the body
+said before. A signature never writes `Enemy.pose`.
+
+## THE SECOND SHA: the weapons' mend, the body's pose, the shares held, Role.shut (Dec 4, 2026, 3:44 PM MT)
+
+For the round after, by the lead's mails of 2:01, 2:02, 2:03, 2:39 and 2:56 PM MT. ONE sha: the hand-in
+of 1:53 PM (`8bc59882d191a80dcf7a8d40b3dd213f9bf59985`) + the weapons' handed sha by a merge + main by a
+merge + the trial's head by a merge + the builds below. THE HAND-IN is the sha of this report's commit, in
+my mail; the code under it is `9796127714a357d71df51468a414554d3ce3e30e`. `src/data/MANIFEST.json` does not
+move (MEASURED: `git diff origin/trial/t41 HEAD -- src/data` is empty).
+
+**What it holds**, oldest first (each build red first and its own commit; counts MEASURED at the commit):
+
+| Commit | What |
+| --- | --- |
+| `279bb1952` | Merge of the weapons' `8de7f8192ca703b025298ac110127d48c98a79c7`. |
+| `b8b0c1c65` | The standard's case (one topple pays no kill effect by a bar of its own) is green over the mend; `warlord-la1.test.ts` l.172 moved over it (2 files, 30 passed, 1 todo). |
+| `5b366762f`, `3e5a33bc4` | The Skylord's body says `Enemy.pose` (red: 1 failed, 26 passed). |
+| `f4c50ef4b`, `9685c92b2` | A body a beat takes under says 'under' (red: 3 failed, 103 passed, 2 todo). |
+| `23774e68c`, `f227ae9f5` | The Runner's count of spills ends by its own bound (red: 2 failed, 48 passed). |
+| `0971d0f1c`, `64503caf3` | Three shares held in the code (red: 7 failed, 101 passed, 2 todo). |
+| `ded253888` | Merge of main `a54155291fac91162d53f0ffaf8e611070722d58`. |
+| `271f3199b`, `dd02a81e2` | `Role.shut`, the boss's builder's ask of 2:37 PM (red: 8 failed, 106 passed, 2 todo; green: 114 passed, 2 todo). |
+| `979612771` | Merge of trial/t41 `19c2c122991fa47588853dd9fd7093ef282a8f51`. No conflict in any of the three merges. |
+
+### MEASURED
+
+- THE WHOLE RUN, alone, niced (`nice -n 15`), on `9796127714a357d71df51468a414554d3ce3e30e` (it holds
+  19c2c122 by a merge, so the head is the union), 2:58:13 to 3:35:08 PM MT: `npm test` exit 0;
+  plan-values --check passed; `tsc --noEmit` clean; vitest **1,049 of 1,049 files passed; 16,637 passed,
+  6 expected fail, 77 skipped, 15 todo, 0 failed**; 2,206.06 s. `npm run build` exit 0 at 3:35:22 PM
+  (dist/ 3,655 files). No red file to name.
+- TWO RUNS THROWN AWAY, both stopped by my own hand for a new base, neither worked beside: on
+  `64503caf` (over 0592589f), 2:22:28 to 2:43:59 PM, stopped at the landing mail (red so far: bar-view's
+  five, the trial's own); on a scratch union of `dd02a81e` with trial/t41 `aff077ff`, 2:52:32 to 2:57:39 PM,
+  stopped at the mail that named 19c2c122 (red so far: one case of a pack test, "holds what lies in
+  public/assets/ui/ ... to the sources as they are now"; the sheets' packs came with 19c2c122, and the
+  whole run above holds it green).
+- Quick list (tests/sim/boss, engine-math, no-clock, tests/sound): on `64503caf`, 2:17:01 to 2:22:12 PM,
+  202 of 202 files, 3,482 passed, 10 skipped, 9 todo; on the scratch union with `aff077ff`, 2:47:07 to
+  2:52:12 PM, 206 of 206 files, 3,551 passed, 10 skipped, 9 todo.
+- THE NINE STORED RIDES (the capture's `56127fd8`, in 19c2c122), `node tools/replay.mjs` on the three of
+  replays/ and the six of judged/, 3:36:41 to 3:42:49 PM: **9 of 9 equal at every checkpoint and at the
+  end. None moves** (all nine are LA1.1, the Breaker's; no role of mine is in them). UNKNOWN: a stored ride
+  of a land of my roles; there is none.
+- The sound's owed tool (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`): 4 passed, the tree
+  clean after it. THE PROBE (never committed, `git checkout src/sim/contract` after): 7 errors overall, 0
+  in src/sim/boss (the seven: contract/modules.ts 1, world/rider/dev/level.ts 1, contract3c.test.ts 1,
+  integration/solid-to-be.test.ts 2, integration/solid-to-be.ts 2).
+
+### THE ORDER OF 2:01 PM: the body's pose
+
+`skylord.ts`: one setter `aloft(own, body, air)` writes the bag's `air` and the body's pose together;
+seventeen writes go through it or beside it (sixteen calls and the fight's begin). The message of commit
+`3e5a33bc` says "sixteen"; seventeen is the count. The test (`skylord.test.ts`, "says where its body is")
+rides a whole loop and the Pass's breath and holds, on every tick, pose === 'air' while own.air is 'air',
+'out' while 'out', and no pose on the ground.
+
+THE READERS OF `Enemy.pose`, read by `git grep` on 0592589f, on 8de7f819 and on this head:
+
+- Code that reads it: `src/sim/enemies/ridges.ts` l.206 (`overlapped`, the Sand Ridges of LA4);
+  `src/sim/enemies/elites/play.ts` l.1430 (the Burrower's crest; l.160 reads 'under' of the Burrower alone);
+  the enemies' own writer (`index.ts` setPose, for bodies of owner 'enemies' only);
+  `tests/sim/enemies/land-rules-ride.test.ts` l.117.
+- Comments only: `contract/hits.ts` l.8, `contract/solids.ts` l.37, `weapons/frame.ts` l.1091 to 1094,
+  `rider/index.ts` l.1927. `src/world`, `src/scenes`, `src/app`, `src/ui` read `BossFight.pose`, never
+  `Enemy.pose`.
+
+What changes once the pose is said, one line each:
+
+- A HIT on him: nothing. The weapons read `Enemy.targetable`, written as before.
+- A PUSH: nothing. No push reads the pose.
+- A SOLID: he is held by none today and by none after (the Skylord reads no solid: `holdInRing` and
+  `inWalls`). What changes: a ridge (LA4's land rule, the Burrower's crest) whose tell ends under him while
+  he is in the air or out of the view now RISES, where today it crumbles; on the ground he is counted as
+  today.
+- HIS SHADOW and the scene: no reader, nothing drawn moves.
+- No STOP case: no hit that lands today is taken from the rider, and he passes no solid that holds him today.
+
+Any other body aloft or under the ground in a role of mine:
+
+- `Beat.under` (`beat.ts`; used by SIGNS A's Sand Strider in `runner-la4.ts`, LA4 being the land of the
+  Sand Ridges): writes 'under' from the tick the body goes under to the tick it comes up, and then what the
+  body said before (`Interlude.under.pose`). Edge, NAMED and UNKNOWN (not measured in a fight): a ridge may
+  now rise over a Strider under the ground, where today it crumbles.
+- The Marksman's unseen leap (LA7 "through the arches (unseen ...)"): says NO pose. She is on the ground
+  behind arches, neither aloft nor under. QUESTION 2 below.
+
+### THE ORDER OF 2:02 PM: the shares
+
+- `runner.ts`: `partsLost(from, lost, parts, whole)` and `spillPays(kit, own, pouches, coins)`; the loop
+  runs under `Number.isFinite(parts)` and ends at the first part that pays nothing or adds no gold. The
+  test (`runner.test.ts`, "the Runner's gold on a share the plan does not hold"): 0, 1e-9 and NaN, each
+  under a counter of turns; at the plan's own share nothing moves.
+- `warlord.ts`: `heldShare` holds `warlord.banner_guard_share` between nothing and the whole (over the
+  whole: a guard takes nothing; under nothing or NaN: the whole); the standard with a bar not above nothing
+  is no target and has no body (`tend`).
+- `bombardier.ts`: a blast of its own takes health only where the loss is above nothing and under the
+  body's health; under nothing or NaN it takes none and adds none.
+- NAMED, not mine: `boss_kill_proc_every_share` at 0 is `src/sim/weapons/frame.ts` l.555, the weapons'.
+- NAMED for the data's bounds, NOT held in the code (a count read as a loop's bound, a pace read as a
+  divisor): the Marksman's `c.count`; the Runner's caltrop `c.count`, the spill's pouches and coins; the
+  Warlord's `kit.call.marks` and its guards; the Skylord's count of fliers; the Bombardier's
+  `kit.helperCap`; `bombardier.ts` l.873 `length / kit.runLs` and `skylord.ts` l.647
+  `lane.length / kit.swoop.paceLs` (a pace of 0 gives ticks without end, and is not JSON-safe);
+  `/ kit.helperCap` and `/ kit.call.marks` at 0.
+
+### THE ASK OF 2:37 PM: Role.shut
+
+`role.ts`: `shut?(state, ctx, fight, body): boolean`, true while the plan calls the body invulnerable
+(LA4-scorched-wastes.md l.187 "invulnerable while submerged"). `beat.ts`: `Beats.shut(fight)` is
+`Interlude.under` not null; false with no bag yet. The five roles answer with it. A method: no state and no
+stored ride moves by it (MEASURED: the test compares the state's JSON before and after the asking). The
+ruling R117 I hold as STATED by the boss's builder; the lead's own mail of it did not come to me. The
+frame's side (a status's tick on a body that is no target and is shut deals nothing) is his.
+
+### PICKS (3 new, each a comment that opens with the word and cites its plan line)
+
+1. `src/sim/boss/skylord.ts` l.514: 'out' is written while the bag's `air` is 'out' (ENEMIES-bosses.md
+   l.433 "it climbs steeply out of the view; its shadow shrinks to a spot"; E3 names 'out' for a boss that
+   climbs out). The order names 'air' alone. QUESTION 1.
+2. `src/sim/boss/runner.ts` l.1311: a share that makes no whole count of parts (0, NaN) spills nothing
+   (l.545 "each time it loses a fifth of its health").
+3. `src/sim/boss/warlord.ts` l.1046: a standard whose bar is not above nothing is no target and has no body
+   (LA1 l.148, l.149).
+
+### QUESTIONS, each with my pick (built on the pick)
+
+1. The Skylord out of the view: 'out', or 'air' as the order's words say? PICK 'out' (E3's own word for it).
+   No reader tells the two apart today.
+2. The Marksman's unseen leap: a pose? PICK none.
+
+### CORRECTIONS to my own words
+
+- Commit `3e5a33bc`: "sixteen" writes; SEVENTEEN.
+- Merge commit `279bb1952`: "l.172 red on this merge alone" is STATED (the weapons' builder's run), not
+  measured by me.
+- The standard's case red (25 kill effects by one topple) was MEASURED on a scratch on `8d7e6e2a`'s tree
+  at 1:10 PM; on this sha it is green.
+
+### NOT DONE
+
+- The real-frame case of a tick (`tests/sim/boss/tick-no-hit.test.ts`, `it.todo`): waits for the boss's
+  builder's frame handing `hit` at `role.hit` (his 428cfa38) on a head I may build on.
+- `tests/sim/boss/still-knight.test.ts`: NOT touched by any commit after 8bc59882; its merge is the boss's
+  builder's.
+- The boss's builder's mover of 2:52 PM (the killing hit said after `died()`): UNKNOWN whether a test of
+  mine reads that order; his union's run tells, and I move the line he names.
+- O895; SIGNS A's A2 and A3 (O857): open as before.
 
 ## AFTER BUILD-57: a tick is no hit, the two died(), runnerLeaves, the lead's check on the still knight (Dec 4, 2026, 1:53 PM MT)
 

@@ -2,6 +2,141 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## For the round after: agent/weapons holds trial/t41 19c2c122 by a merge, and the Burrower on the real loop comes on green (O1196) (Dec 4, 2026)
+
+Written at 15:58 MT (24-hour clock, read at the writing). src/data/MANIFEST.json MOVES in this sha by the merge of the round's head alone (the trial's own data set e4a6165a, as the lead names it); no line of mine moves it. No PICK new. No line of src/ moved by me. By the lead's mail of 3:20 PM MT ("one sha holding 19c2c122 by a merge; your whole run alone on that union, red files named").
+
+### The sha
+
+- CODE AND TESTS, MEASURED: 9b0ec15d30c667e2881fc43f742443596d061ad3 (tree e5a38f03) = my tip f73b5b1e (the mend 8de7f819 and its report) + a merge of origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 (no conflict; 184facdf) + a merge of my scratch branch agent/weapons-burrower 83c4a41c (one file, tests/sim/weapons/burrower_loop.test.ts, 3 tests; described in the section below). The commit over it holds this report alone.
+- The trailer stands once as the last line of each of the two merges and of every commit of mine.
+
+### The whole run, ALONE (nothing beside it on my machine), niced, 15:22:37 to 15:57:50 MT, on 9b0ec15d
+
+- `npm test`: the plan-values check passed, tsc passed, vitest: 1,050 files, 1,049 passed, 1 failed; 16,613 tests passed, 1 failed, 6 expected fail, 78 skipped, 15 todo; 2,095 s; exit 1 by that one test alone.
+- THE ONE RED, not mine and named before: tests/sim/boss/warlord-la1.test.ts l.172 ("the standard carries the contract's form of a part ... the weapons' readers that sort by form read it as they read its boss": `stepped(part)`, expected false to be true). It is red by my mend 03ef9b59 (the form part leaves `stepped`, the lead's order of 1:01 PM MT); its owner, the roles' builder, said yes at 1:07 PM MT and moves the line in its second sha, with which my mend rides (the lead's order of 2:03 PM MT). The elites' builder measured the same one red on its union of t41 and 8de7f819 (its mail of 3:38 PM MT, STATED).
+- tests/bots/bar-view.test.ts is green on this base (in the 1,049).
+- tests/sim/weapons: 66 files passed of 66 (counted in the log); burrower_loop.test.ts 3 of 3, 14.3 s.
+- `npm run build`: exit 0, 18 s.
+
+### Rows of work/OWED.md rev 98 (origin/agent/phase2-map d01a0c5c), as I read them for the lead
+
+- O1196: its last part, the rule on the real loop, is this sha's burrower_loop.test.ts. Left of the row: nothing of mine; the elite Burrower on the real loop is not asked by my file.
+- O53 (plays) and O54 (M1), the cards' rows that wait on me: PAID. tests/sim/weapons/registry.test.ts keeps that every weapon of the data has its file, and every fusion (3 tests, green in the whole run). MEASURED on 9b0ec15d, 15:22 MT: `npx vitest run tests/sim/cards/armoury.real.test.ts tests/sim/chests/fusions.real.test.ts tests/sim/cards/loan.real.test.ts tests/sim/weapons/registry.test.ts`: 4 files, 189 tests passed, 0 skipped (141, 13, 32, 3).
+- O358 (M10): PAID, STATED by the code on this sha's base: the enemies copy `shockSpent` from the request to enemyHit (src/sim/enemies/index.ts, damage, both sends) and the boss does (src/sim/boss/index.ts, "Contract 3A2 (EnemyHit.shockSpent)"). The lords': tests/sim/boss/lords/hit-flags.test.ts names it; not read by me.
+- O1229: built (03ef9b59, in 8de7f819), taken by the lead; in this sha.
+- O16 waits on the painter's measure, the data's setting and the rider's read; O19 on the lead's eye; O1060 on the lead's word; O21, O25, O693 not owed.
+
+### NOT DONE
+
+- The reds of states 5 and 6 (origin/agent/weapons-unseen fce2562b) are NOT in this sha: they are red until R117's union (the enemies' clause, the boss's guard, the lords' proof), which the boss's builder runs.
+- No ride (npm run bots, the play proof): none asked. Stored rides: no line of src/ is mine in this sha; the merge brings the trial's own.
+- The lords' builder's three test files that build a `Fire` as my gate_dots.test.ts does (its mail of 3:55 PM MT): nothing moved by me; the shape and addBleed, addBurn stand as they were.
+
+## On the round's head trial/t41 aff077ff: LA6.5 seed 3 ends clear; the reds of states 5 and 6 on the real loop; the Burrower on the real loop (Dec 4, 2026)
+
+Written at 14:33 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. No PICK new. No line of src/ moved; agent/weapons holds no new code (its tip before this report: 8de7f819, taken by the lead at 2:03 PM MT for the round after). By the lead's mails of 2:03 PM and 2:16 PM MT.
+
+### LA6.5 seed 3 on origin/trial/t41 aff077ff5f5a473d03c4adea86be2084a12bbd67 (tree c9a6f6f9, MEASURED by `git rev-parse HEAD^{tree}`)
+
+- MEASURED, 14:17 to 14:18 MT, a scratch worktree detached at that sha, the scratch ride of the earlier section (never committed), rider all, the evolved Snares carried from tick 0: `MAW_LEVEL=LA6.5 MAW_RIDERS=all MAW_SEEDS=3 nice -n 10 npx vitest run tests/sim/weapons/zz_maw3.test.ts`, exit 0, 70.7 s. THE RIDE ENDS: `end clear at tick 41649 (694 s)`. On bcbf43ea and on trial/tg a736b981 the same ride had no end at the step guard (tick 287,090).
+- The three fights, each to its end: the Ruin Arbalester from 213 s, 24.0 s; THE ASHEN TITHE-RIDER (the Runner) from 450 s, 37.8 s, last stage gone; the Marshal of Ruin from 671 s, 22.1 s, last stage dead.
+- MEASURED, 14:18 to 14:19 MT, a second ride of the same seed that writes the fight's state every 60 ticks from tick 26,940: the Runner's warning stands to tick 27,002, its fight from there, the fight's state is null from tick 29,280; no throw.
+- The sums of that ride (the Snares 129,590 of 614,234 in all) are a by-product with the rider all; they are not O1060's measure and close no row (BUILD-48 8).
+- NOT MEASURED: any other seed or level on this head.
+
+### The reds of states 5 and 6 (BUILD-57 point 3 (a), (d), (e)), on the real loop
+
+- THE FILE: tests/sim/weapons/unseen_ticks.test.ts, 6 tests, on a scratch branch that is RED BY DESIGN and no hand-in: origin/agent/weapons-unseen fce2562b7aaf8004a218c98bbb6e5c4c8932a6ef (= 8de7f819 + that one file). By the lead's ruling of 12:34 PM MT it comes onto agent/weapons only with the mend's sha under it.
+- THE BED: createSim with every real module of the registry (the real boss and its role, the real enemies' damage, the weapons' real statuses). The level is the first of the data with a plain fight of the role that is not the level's last (the Marksman: LA7.5 fight 0; the Skylord: LA1.5 fight 1); the wave's clock is put one tick before the fight; the knight carries no weapon and his health is made whole each tick; a Bleed (the Greatsword's first check row) or a Burn (the Fireball's) is laid by addBleed or addBurn while the body is a target and laid again at its expiry.
+- WHAT IT ASKS, a state: (1) a Bleed and (2) a Burn: every tick that comes due while the body is no target lands, as large as basis x share x status_dot_tick_s, and lowers the health by that; no tick due is lost; (3) a Bleed whose one tick is the body's whole health, laid on the last tick before its first stretch out of sight: one bossKilled and one enemyKilled on that tick, at the place the roles' died() sets (state 5: where the twin left alone is next seen; state 6: where the twin is on that tick), the boss's chest there, and it pays what a kill in the open pays (a third ride).
+- MEASURED on 8de7f819: tsc exit 0; 6 of 6 red ("the tick due at 496", "the tick due at 406": nothing landed; no bossKilled), 2.4 s.
+- MEASURED on a scratch union 8de7f819 + origin/agent/boss-39 a2fdf53b664f3788e5c54c73fefc47d0b38e5518 (the boss's builder's, holds the roles' 8bc59882; NOT HANDED IN by its owner at this writing): tsc exit 0; 6 of 6 red, 1.4 s. With a STAND-IN of mine in the first line of enemies.damage (a status tick on the fight's own body passes whether it is a target or not; in a scratch worktree, never committed, NO MEND): 6 of 6 green, 2.4 s, 14:20 MT. On 8de7f819 with the stand-in alone: 5 of 6 green, red only state 5's death place (the roles' died() is not there).
+- THE MEND IS NOT WRITTEN, and it is not mine. The enemies' builder (mail of 2:11 PM MT): its one clause hands every status tick on a boss's body that is not a part on to boss.damage; alone it makes states 4, 8 and 9 pay too, so it lands with or after the boss's guard. The boss's builder (mail of 2:09 PM MT): boss.damage reads neither `targetable` nor the hit's kind; a tick handed on is taken in 5 and 6 and also in 4, 8 and 9; its pick, if the lead wants the frame to refuse, is a word of the role's on the body that the frame reads. Both wait for the lead's word. The frame's die() calls the role's died() first on agent/boss-39 (39f13e3b), STATED by its builder.
+- ONE THING NOT HELD by anyone (the boss's builder's own line): the killing hit's `enemyHit` is said at the body's place before died() moves it. My file does not ask the place of that event.
+- STATES 4, 8 AND 9 are not asked by my file (a tick there must NOT land; the keeper of that is the boss's with its guard).
+- DOES A STORED RIDE MOVE: UNKNOWN (no replay ridden; no line of src/ is mine here).
+
+### The Burrower on the real loop (BUILD-55 point 5)
+
+- THE FILE: tests/sim/weapons/burrower_loop.test.ts, 3 tests, on a scratch branch that is RED ON ITS BASE and no hand-in: origin/agent/weapons-burrower 83c4a41c0816ae6f78982dc266a2ca525d559c72 (= 8de7f819 + that one file). It comes onto agent/weapons when main holds the enemies' rev 3771747e (the lead's landing mail).
+- THE BED: createSim with every real module; the level is the first of the data on which a Burrower is met, by the roster's Behaviour and its "First met" (LA2.5, the Root Creeper), ridden from its first tick; the body followed is the first plain Burrower the director brings; the knight carries no weapon, is steered as the integration bed steers, his health made whole each tick; the status is laid above ground by addBleed or addBurn.
+- WHAT IT ASKS: (1) a Bleed and (2) a Burn: every tick due with the body under the soil (Enemy.pose 'under', no target) lands, as large as the settings make it, and lowers its health by that; no tick due is lost; nothing else dies. (3) a killing Bleed laid on the last tick the body is a target: one enemyKilled on the tick it comes due under the soil, credited, by the Bleed's weapon, at the place the twin left alone is on that tick; one gem comes to lie there; the body is on the field no more, nothing lands on it after, no mark on the ground is its own; and it pays what the same Bleed's kill above ground pays (a third ride).
+- MEASURED on 8de7f819 (no rev of the enemies' under it): tsc exit 0; 3 of 3 red ("the tick due at 3955": nothing landed; no enemyKilled), 9.4 s.
+- MEASURED on a scratch union origin/trial/t41 aff077ff + 8de7f819 (a merge without a conflict, never pushed): tsc exit 0; 3 of 3 green, 12.1 s, 14:24 MT. The whole of tests/sim/weapons with it on that union, alone, niced, 14:25 to 14:32 MT: 66 files passed, 1,474 tests passed, 1 skipped, exit 0, 423 s.
+- NOT ASKED by it: the elite Burrower on the real loop (its Double Break); that a blow still misses under the soil (the enemies' own keeper, tests/sim/enemies/under-ground-death.test.ts).
+
+### NOT DONE
+
+- No whole run (npm test, npm run build) of anything in this section: no rev is handed in here. The whole run of the union of my mend 8de7f819 with the roles' second sha is the roles' builder's, by the lead's order of 2:03 PM MT.
+- The mend of states 5 and 6 (the enemies' clause and the boss's guard): not mine, not written.
+- The two files on agent/weapons: they wait, one for the mend's sha, one for main to hold 3771747e.
+- origin/main moved to aa5e28e7 (pictures' landings; MEASURED: it holds neither fe8a4e1b nor 3771747e); not merged, no mail of the lead's names it to me.
+
+## The lead's two orders of 12:57 and 1:01 PM MT: no hold on a part that is a thing; a part pays no kill effect by a bar of its own (Dec 4, 2026)
+
+Written at 14:02 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. Over my R111 hand-in 53cb6523 (taken by the lead at 1:22 PM MT); base the trial's head 0592589f and the contract's contract-wait 20c8e6c2.
+
+### The revs
+
+- cf697a95, RED FIRST: tests/sim/weapons/part_bar.test.ts (11) and part_thing.test.ts (32), new; in frame.ts the signatures alone, so that tsc stands (`stepped(e, state?)`, `killEffects(e, before, killed, state?)`, the state unread). MEASURED on it: `npx tsc --noEmit` exit 0; part_bar 6 failed, 5 passed (the five are keeping tests: a boss's own bar and a part of the one bar pay as before); part_thing 17 failed, 15 passed (the fifteen keep: a part that is a body takes what its boss takes; Bleed, Burn, Rot, Shock, Smite on a thing; a push on a boss's part was none already).
+- 03ef9b59, THE MEND: src/sim/weapons/frame.ts, censer.ts, blight_curse.ts.
+  - `ofTheBar(state, e)`: a part among state.boss.enemyIds (the contract's B10) is a body of the fight's one bar. Every other part is a thing with a bar of its own.
+  - `stepped`: a boss and a giant of the boss module's, as before; a part only where the state is given and says it is of the one bar. `killEffects` and the frame's note read the state; the Censer's count and the Curse's read it too. A departed record of a part is never counted by steps (the boss's frame takes its parts off with no credit: src/sim/boss/index.ts, die, STATED).
+  - `freeze`, `freezeFrom` (weapons.freeze, the Phial's), `root`, `push` and `addChill` pass a thing by before anything is written: no rootUntil, no frozenUntil, no freezeImmuneUntil, no slow, no stun, no push, no Chill, no statusLaid.
+- 8ee92355: tests/sim/weapons/contract3.test.ts, TWO TESTS OF MY OWN MOVED UNDER THE ORDER. MEASURED on 03ef9b59: both red (2 of 259), because contract 3A3's pick ("an enemies' part is aimed at and hit like the elite that holds it") gave the staff the elite's root and the boss's part the hard body's slow. Now: (1) "a giant, a boss and a part take a hard body's slow for a root" is asked of a part that is a body of the fight's one bar (the same expects, none cut); (2) the 3A3 test asks of the enemies' part and of the boss's part that are things: the elite's hits to the last number, every status told and shown but the holds, slowMult untouched, no push. I FOUND THESE TWO ONLY AFTER I HAD STARTED A WHOLE RUN of 03ef9b59 (13:27:39): I had run six files and not my folder before it. That run was stopped at 13:28 and is thrown away; no number of it is used.
+- This report's commit is the tip.
+
+### PICKS (two, both marked in frame.ts)
+
+1. How a part says it is a thing: the contract's B10, state.boss.enemyIds; a part not among them is a thing (the lead's order of 12:57 PM MT, "a word that stands already if one does (your pick)"; his yes of 1:22 PM MT). The plan has no word for it (game-plan/BALANCE-build.md l.98 to l.106 has no row for a part). To undo: a word of the contract's on Enemy, read in `ofTheBar` alone. A's two cautions (mail of 1:11 PM MT): the list is written at the end of boss.move (the Warden's second body is made inside boss.move and listed in the same call: STATED, src/sim/boss/index.ts move); a part that is a body with a bar of its own, if one is ever written, needs a word then.
+2. No Chill on a thing (point (ii) below). To undo: one condition of `addChill`.
+
+### ASKED BY THE LEAD, one line each
+
+(i) DOES IT CROSS A WEAPON'S CARD: one card pays on a held target, the Frostfire Maelstrom's shatter (game-plan/BALANCE-weapons.md l.1115, "a foe still Frozen when it is hit shatters: that hit deals 1.5 x damage"; frostfire_maelstrom.ts reads `frozen`): a thing is never Frozen, so it never shatters. The card's own count is not crossed: l.1116, "The script counts a shatter on 40 percent of fire hits on ordinary foes ... and none on bosses". Before this rev a standard, a slab or a clapper hard-froze (a part lays no hazard of its own, so LR67's committed tell never held it) and paid the shatter. The cards that freeze or root what they hit (Iron Snares l.607, "root and Bleed what steps in"; Maw of the Pit's pull; Stormward Snares l.1020; Frost Horn; Longbow's freeze row; Rime Glaive; the Wild Hunt; the mount's frost line; the Phial) keep their hit and their Bleed, Burn, Shock, Rot on a thing and lay no hold on it: none of them says "all it hits" of a thing that does not walk. No weapon reads a root, a Chill or a slow off a body (STATED: `frozen` is the one reader, by rg).
+(ii) ROT, SHOCK, CHILL AND SMITE ON A PART, my pick, built:
+- Rot STANDS: BALANCE-build.md l.90, "All non-scripted damage gains the strongest unexpired bonus"; the table l.98 to l.106 gives Rot Full to every recipient.
+- Shock STANDS: l.88, "First landed direct weapon damage consumes the visible charge"; Full to every recipient.
+- Smite ACTS: l.89, "Elites, giants, bosses and lords all qualify"; the contract's B15, "A reader that sorts by form treats a part as the boss's"; 3A3 for the elite's.
+- Chill NOT LAID on a thing; on a part that is a body as on its boss: l.87, Chill is "0.12 move-speed loss" by the stack and its stacks are consumed into a Freeze; the order says no Freeze "nor a slow that stands in for one", and what is shown must be true: a thing does not walk.
+These three marks that stand are true of a thing: each raises what a hit takes off its bar.
+
+### What the tests keep
+
+part_bar.test.ts (11): through the frame's note (Halo, the mount's lines), a part with a bar of its own struck through one whole raise and the raise after: none; a boss's own bar: one for each step, its death the last; a part of the one bar struck alone: the steps of the one bar; the boss and that part struck in turn: the steps of one bar, not of two; the boss struck beside a part with a bar of its own: the boss's alone; `stepped` and `killEffects` say so; a part of no fight has a bar of its own; the Censer (the Thurible's heal): none from such a part, as before from a boss and from a part of the one bar; the Curse (Pestilence): the same three.
+part_thing.test.ts (32): for the enemies' part and for the boss's part with a bar of its own, each of eight holds (a root; a Freeze; a Freeze under a tell of its own; the Phial's; a push; a pull; a stack of Chill; the stacks that make a Freeze): nothing in the bag, no stun, slowMult as on an untouched body through the hold's whole life, no mark of a hold shown, no statusLaid; the regular beside it takes the word. Bleed and Burn are laid and tick; Rot and Shock stand, Smite acts. A part that is a body: its bag, stun, speed and marks are the boss's own under each of the eight; a part of a fight that is over is a thing.
+The bodies' damage in part_bar is the test's stand-in of the boss's. NOT KEPT HERE: the real standard on the real loop (the roles' case, J2's), the real staff (the elites' keeper, D2's).
+
+### MEASURED
+
+- THE WHOLE RUN of 8ee92355ba26f7c7f2cda57058f018b4f4c050b0, ALONE and niced, 13:29:59 to 14:01:54 MT (`RIDE_FACTS=/tmp/f14.txt nice -n 15 npm test`, then `nice -n 15 npm run build`). Beside it on my machine I ran only: readings of files (rg, sed, grep of the run's own log), the writing of this report's draft in /tmp, and mails; no test, no tsc, no build, no git.
+  - `npm test`: exit 1, by TWO files, neither mine to move: tests/bots/bar-view.test.ts, 5 failed of 17 (the lead's mail of 12:31 PM MT; mended in eeb09f67, not merged by me as ordered), and tests/sim/boss/warlord-la1.test.ts, 1 failed of 21 (l.172, the roles'; red by the lead's order of 1:01 PM MT, below). The plan-values check passed and `tsc --noEmit` passed. vitest: 995 of 997 files passed; 14,785 passed, 6 failed, 6 expected fail, 58 skipped, 13 todo (14,868); 1,895.15 s.
+  - The weapons' files: 65 of 65 green, 1,471 passed and 1 skipped (part_bar 11, part_thing 32, contract3 259).
+  - `npm run build`: exit 0 (built in 4.76 s; dist holds 3,649 files, 107.54 MiB).
+- No time-limit red in it.
+- THROWN AWAY: the whole run of 03ef9b59 begun 13:27:39 and stopped by me at 13:28 (the two tests of my own, above).
+
+- By the elites' builder (its mail of 1:30 PM MT, not run by me): its keeper of the planted Chime-Staff over 03ef9b59: tests/sim/enemies/elites/module.test.ts 42 of 42 (3 red before the mend).
+
+### NOT MINE TO MOVE, red by the order
+
+- tests/sim/boss/warlord-la1.test.ts, ONE test ("the standard carries the contract's form of a part ..."), l.172, `expect(stepped(part)).toBe(true)`: the roles'. Its owner said yes at 1:07 PM MT: it merges this rev, moves the line and adds the lead's case on its side. I touched no file of the roles'.
+
+### Does it move a stored ride
+
+- MEASURED: the 30 rides' facts of this whole run (`sort /tmp/f14.txt`) are identical, line for line, to those of 9d14d078's and 9b1782f0's whole runs (`cmp`: same). No ride of the weapons' own tests moves.
+- STATED: the nine stored rides are all LA1.1; a ride moves only where a hold was laid on a part that is a thing, or a kill effect was paid by a part's own bar (the Warchief's standard is LA1's, so a stored ride with a Warchief struck at its standard could move).
+- `npm run replay` alone: NOT RUN by me on this rev. UNKNOWN whether a stored ride moves beyond what the whole run's own tests read (they are green but for the two files named).
+
+### NOT DONE
+
+- The real standard struck through a raise on the real loop, and the real staff: the roles' and the elites' sides, over this rev.
+- The two reds of states 5 and 6 on the real loop (a scratch union, with the enemies' and the roles' mend under them).
+- The Burrower on the real loop (waits for the enemies' rev on my base).
+- The ride of LA6.5 seed 3 on the Runner's whole mend (waits for the lead's sha).
+- BUILD-53 7 (e): no cell of the gate's hole written by me (nothing asked of me yet).
+
 ## BUILD-57 point 5: a lord's gate ends old Bleed and Burn, the weapons' half (R111); no Bleed and no Burn laid on a body that is not targetable (Dec 4, 2026)
 
 Written at 13:22 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. No PICK new (the one reading taken, that the laying is refused on every body not targetable and not on a lord alone, is the lead's yes of 12:34 PM MT). Base: the trial's head 0592589f, my 790d581c (taken by the lead at 12:48 PM MT for the round after), and the contract's row.

@@ -47,8 +47,11 @@ function bossBody(bed: Bed, from: Enemy, d: number): Enemy {
   return o;
 }
 
-/** The hit a blast hands the boss for a body: the zone's raw damage, of no weapon, said to be an enemy's. */
-const hitOf = (o: Enemy, raw: number): EnemyHit => ({ enemyId: o.id, amount: raw, weapon: null, source: 'enemy', crit: false });
+/**
+ * The hit a blast hands the boss for a body: the zone's raw damage, of no weapon, said to be an enemy's, from
+ * the blast's middle (R113; EnemyHit.from, for the boss to copy to its event): the place of the Sapper `by`.
+ */
+const hitOf = (o: Enemy, raw: number, by: Enemy): EnemyHit => ({ enemyId: o.id, amount: raw, weapon: null, source: 'enemy', crit: false, from: { x: by.pos.x, y: by.pos.y } });
 const hitsOn = (bed: Bed, o: Enemy): EnemyHit[] => bed.calls.bossHits.filter((h) => h.id === o.id).map((h) => h.hit);
 /** The raw damage a hazard carries (Hazard.raw): the blast's own. */
 function rawOf(h: Hazard): number {
@@ -78,8 +81,8 @@ describe('O192, a Sapper\'s live blast on the boss\'s bodies (ENEMIES-behaviours
     expect(bed.calls.bossHits).toEqual([]);
     // S1: the impact tick.
     bed.step();
-    expect(hitsOn(bed, inside)).toEqual([hitOf(inside, raw)]);
-    expect(hitsOn(bed, rim)).toEqual([hitOf(rim, raw)]);
+    expect(hitsOn(bed, inside)).toEqual([hitOf(inside, raw, e)]);
+    expect(hitsOn(bed, rim)).toEqual([hitOf(rim, raw, e)]);
     expect(hitsOn(bed, outside)).toEqual([]);
     expect(hitsOn(bed, hidden)).toEqual([]);
     expect(hitsOn(bed, gone)).toEqual([]);
@@ -104,8 +107,8 @@ describe('O192, a Sapper\'s live blast on the boss\'s bodies (ENEMIES-behaviours
     expect((core + inCore.hurtRadius + outer) / 2).toBeGreaterThan(core + inCore.hurtRadius);
     while (bed.state.clock.tick < k.until) bed.step();
     bed.step(bed.ctx.ticks(num(DEEP, 'strike_s')));
-    expect(hitsOn(bed, inCore)).toEqual([hitOf(inCore, raws[0]!)]);
-    expect(hitsOn(bed, inOuter)).toEqual([hitOf(inOuter, raws[1]!)]);
+    expect(hitsOn(bed, inCore)).toEqual([hitOf(inCore, raws[0]!, e)]);
+    expect(hitsOn(bed, inOuter)).toEqual([hitOf(inOuter, raws[1]!, e)]);
   }, RIDE_LIMIT_MS);
 });
 
@@ -119,7 +122,7 @@ describe('O192, a Dead Fuse on the boss\'s bodies (ENEMIES-behaviours.md l.302, 
     enemies.kill(bed.state, bed.ctx, e.id, null);
     const pop = bed.state.hazards.find((h) => h.ownerId === e.id && h.attack === DEAD.split(',')[0]!.trim())!;
     expect(pop.class).toBe(classesOf(DEAD)[0]);
-    expect(hitsOn(bed, inside)).toEqual([hitOf(inside, rawOf(pop))]);
+    expect(hitsOn(bed, inside)).toEqual([hitOf(inside, rawOf(pop), e)]);
     expect(hitsOn(bed, outside)).toEqual([]);
     // Past the time the live blast would have come: no second hit.
     while (bed.state.clock.tick <= until) bed.step();

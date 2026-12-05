@@ -43,6 +43,9 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 MOUNT = os.path.join(ROOT, 'assets-src', 'mount-destrier')
 RIDER = HERE
 MARKS = json.load(open(os.path.join(HERE, 'rig-marks.json')))
+import sys  # noqa: E402
+sys.path.insert(0, MOUNT)
+import frostcut  # noqa: E402  (assets-src/mount-destrier/frostcut.py: the frost's frames)
 LINES = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
 SOLID = 127  # half of a byte: the paint that counts as a shape when the sheets are cut apart
 
@@ -564,12 +567,40 @@ def main():
 
     # ---- the horse's outline: hidden where the tail's root lies under the rump, so the rig keeps one outline
     reach = max(roots)
+    horses = {}
     for name in horse_cut:
         im, _, _ = horse_cut[name]
         yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]].astype(float)
         far = np.hypot(xx - docks[name][0], yy - docks[name][1])
-        save(edge_of(im, horse_px, np.clip(reach - far + 0.5, 0, 1)), MOUNT, 'edge', f'horse-{name}.png'); GAPS[f'horse-{name}.png'] = edge_of.gap
+        hide = np.clip(reach - far + 0.5, 0, 1)
+        edge = edge_of(im, horse_px, hide)
+        save(edge, MOUNT, 'edge', f'horse-{name}.png'); GAPS[f'horse-{name}.png'] = edge_of.gap
         save(flash_of(im), MOUNT, 'flash', f'horse-{name}.png')
+        horses[name] = (im, edge, dict((n, a) for n, a, _ in mount_frames)[f'horse-{name}'], hide)
+
+    # ---- THE FROST (MU6) on the horse's nose: one small frame a key and a rank, laid over the horse and its edge
+    # (assets-src/mount-destrier/frostcut.py; the lead's ruling of Dec 4, 2026, 1:01 PM MT). The union of horse and
+    # frost wears the same edge by the same call, so the rig keeps one outline
+    frost_marks = json.load(open(os.path.join(MOUNT, 'frost-marks.json')))
+    frost_more, frost_proof = [], dict(
+        note='MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/frostcut.py). MEASURED on the cut frames: per key the middle of the dark paint of the eye and of the nostril on the horse key, the middle of the open hole of the frost frame (in the key\'s px), how far the two lie apart, and how many pixels of the frame laid over the key and its edge differ by more than seamLevels of 255 from the horse and frost under their one edge. changedOutsideTheFrame: pixels of that picture which differ from the key under its own edge and lie outside the frame.',
+        holeWithinPx=frost_marks['cut']['holeWithinPx'], seamLevels=frost_marks['cut']['seamLevels'], ranks={})
+    shutil.rmtree(os.path.join(MOUNT, 'frost'), ignore_errors=True)
+    frost_index = {}
+    for rank, about in sorted(frost_marks['cut']['ranks'].items()):
+        take = frost_marks['takes'][about['take']]['file']
+        cut_frames, measures, take_box = frostcut.cut_rank(MOUNT, frost_marks, rank, horses, edge_of, horse_px)
+        take_rel = os.path.relpath(os.path.join(MOUNT, take), ROOT).replace(os.sep, '/')
+        for name, (frame, flash, anchor) in cut_frames.items():
+            save(frame, MOUNT, 'frost', f'{rank}-horse-{name}.png')
+            save(flash, MOUNT, 'frost', f'flash-{rank}-horse-{name}.png')
+            frost_more.append((f'frost-{rank}-horse-{name}', f'frost/{rank}-horse-{name}.png', anchor, take))
+            frost_more.append((f'flash-frost-{rank}-horse-{name}', f'frost/flash-{rank}-horse-{name}.png', anchor, take))
+            frost_index[f'frost-{rank}-horse-{name}'] = dict(sheet=take_rel, box=take_box, scale=round(1 / measures[name]['takePxAKeyPx'], 5), sheetSha256=sha(os.path.join(MOUNT, take)))
+        frost_proof['ranks'][rank] = dict(take=take, takeSha256=sha(os.path.join(MOUNT, take)), keys=measures)
+    with open(os.path.join(MOUNT, 'frost', 'index.json'), 'w') as f:
+        json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each frost frame (and its white shape `flash-`): the tool\'s untouched take its frost is cut from, that take\'s sha256, the frost\'s box on the take and how much it was scaled.', keys=frost_index), f, indent=1)
+        f.write('\n')
 
     # ---- the knight with his lance: the tool's own pixels
     km = MARKS['knight']
@@ -700,10 +731,17 @@ def main():
 
     # ---- what the pack and the code read
     line = 'game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; '
-    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames], more=aura_pieces(horse_px),
+    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames], more=aura_pieces(horse_px) + frost_more,
                pick=line + f'{horse_px} px is the standing horse (key {hm["markKey"]}) from rump to muzzle on the tool\'s sheet, measured by assets-src/rider/build-rig.py; mane and tail are scaled to it there.')
     write_part(RIDER, 'rider', knight_px, rider_frames, rider_index, with_edge=[f[0] for f in rider_frames],
                pick=line + f'the knight stands {knight_l:.3f} L from helm to foot on the approved KN1-1 (rig-marks.json, approved), which is {km["footY"] - km["helmTop"][1]} px on the tool\'s sheet, so {knight_px:.1f} px are 1 L; measured by assets-src/rider/build-rig.py, which scales the cape to it.')
+    stood = sorted(os.path.join(MOUNT, d, f) for d in ('keys', 'edge', 'frost') for f in os.listdir(os.path.join(MOUNT, d)) if f.endswith('.png') and (d == 'frost' or f.startswith('horse-')))
+    frost_proof['madeFrom'] = dict(what='the horse keys, their edges and the frost frames, each path with its sha256, a line a file, sorted', files=len(stood),
+                                   sha256=hashlib.sha256('\n'.join(f"{os.path.relpath(p, ROOT).replace(os.sep, '/')} {sha(p)}" for p in stood).encode()).hexdigest())
+    os.makedirs(os.path.join(MOUNT, 'proof'), exist_ok=True)
+    with open(os.path.join(MOUNT, 'proof', 'frost-cut.json'), 'w') as f:
+        json.dump(frost_proof, f, indent=1)
+        f.write('\n')
     rig = dict(
         note='MADE BY assets-src/rider/build-rig.py from the pictures and rig-marks.json. Never edit by hand. Places in L from the rider\'s place on the ground, x toward the muzzle, y down the screen; turns in radians, clockwise on the screen.',
         gallop=[k for k in hm['keys'] if k.startswith('gallop')], halt=[k for k in hm['keys'] if k.startswith('halt')],
@@ -734,9 +772,10 @@ def write_part(folder, part, px, frames, index, with_edge, pick, more=()):
                 continue
             out.append(dict(name=pre + name, file=f'{sub}/{name}.png', anchor=anchor, **{'from': src}))
             marks[f'{rel}/{sub}/{name}.png'] = dict(original=sheet_rel, sha256=digest)
-    for name, file, anchor in more:
-        out.append(dict(name=name, file=file, anchor=anchor, **{'from': AURA_SHEET}))
-        marks[f'{rel}/{file}'] = dict(original=f'{rel}/{AURA_SHEET}', sha256=sha(os.path.join(folder, AURA_SHEET)))
+    for name, file, anchor, *own in more:
+        src = own[0] if own else AURA_SHEET                 # a piece of the aura comes from the rings' sheet; a frost frame names its take
+        out.append(dict(name=name, file=file, anchor=anchor, **{'from': src}))
+        marks[f'{rel}/{file}'] = dict(original=f'{rel}/{src}', sha256=sha(os.path.join(folder, src)))
     manifest = dict(part=part, pack='common', size=dict(px=round(px, 2), L=1, pick=pick), frames=out)
     json.dump(manifest, open(os.path.join(folder, 'part.json'), 'w'), indent=2)
     json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each key: the tool\'s untouched sheet it was cut from, that sheet\'s sha256, its box on the sheet and how much it was scaled.', keys=index), open(os.path.join(folder, 'keys', 'index.json'), 'w'), indent=1)
