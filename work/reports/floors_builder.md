@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## 9:54 AM MT, Dec 5: T48, THE THIRTY-THIRD SHEET: the pike row laid by the GAME on the lord's ward (wide and upright phone), made on a scratch tree; a fault of the rules found on the way (V3 raises no row when its tips hit). No whole run yet, no hand-in yet: T47 is not landed.
+## 9:53 AM MT, Dec 5: T48, THE THIRTY-THIRD SHEET: the pike row laid by the GAME on the lord's ward (wide and upright phone), made on a scratch tree; a fault of the rules found on the way (V3 raises no row when its tips hit). No whole run yet, no hand-in yet: T47 is not landed.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
