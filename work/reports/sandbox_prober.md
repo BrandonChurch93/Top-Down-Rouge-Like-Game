@@ -2,6 +2,31 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 1:41 PM MT: the six more draw calls of T48 named: the two bars of the HUD, three each
+
+A probe of mine (not committed), MEASURED once, alone 1:34 to 1:40 PM: the draw-cost check's own hundred
+(the iPad's window, judged/la1-1-none-seed-20261202-ipad.json, steps 30,898 to 30,997, drawn as the check
+draws them) on the build of main c2535c66 and on a build of T47's main 1fe21cdc made for it (in my clone, the
+tree swapped and swapped back, the build deleted after). Every drawElements logged with its index count, its
+target (the canvas or a texture) and the picture its program reads first. STATED until a test holds it.
+
+- The count by the frame is the check's: T48 20 to 45, T47 14 to 39, SIX MORE IN EACH OF THE HUNDRED, frame
+  by frame. Of them into a texture: T48 11 or 13 a frame, T47 5 or 7: all six are drawn into textures.
+- WHERE: the two bars of the HUD. T47 drew each bar's well in three calls (the XP bar: 54 indices from
+  bar.xp.track.well.png, 2048 by 52, into a texture; 30 into it; 6 onto the canvas from a 256 by 32 texture;
+  the health bar the like from 943 by 130, into 512 by 64). T48 draws each in six: a nine-part picture more
+  (54 indices from bar.xp.track.well.under.png, 146 by 52; bar.health.track.well.under.png, 168 by 130) and
+  two passes of 6 indices more into textures; the texture the bar is put together in is twice as high (256
+  by 64; 512 by 128: 163,840 bytes more in all).
+- WHO: the rims' swap of the kit, landed in T48 (pipeline/PICTURE-MEMORY.tsv on T47 holds
+  bar.*.track.well.png; on T48 bar.*.track.rim.png and bar.*.track.well.under.png; the merge named in
+  src/ui/paint.ts's history: "the rims' swap 78c68ade", branch agent/screens-3-rims). Which builder owns the
+  row is the mapper's to say.
+- WHAT IT COSTS: UNKNOWN apart from the whole frame's 5.2 to 6.8 in a hundred of the entry below, one
+  measure in software drawing, where a pass into a texture is dear; on a graphics card not measured. No
+  fault a player meets by these figures. THE ROW: a bar's well laid in one picture, or put together once and
+  kept while its fill does not move, would give the six back.
+
 ## Dec 5, 2026, 1:33 PM MT: after T48's landing: the draw cost on main c2535c66, the played check on the landing head, the 3,981,312 bytes named
 
 Branch `agent/packs-t49`, a child of main c2535c667522c30a533a7c697ab913909764f26d (T48, landed 1:14 PM; its
