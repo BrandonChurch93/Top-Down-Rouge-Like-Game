@@ -60,6 +60,17 @@ MEASURED on 36121b72:
   hash and end. The scratch was restored; nothing of it is committed. So this rev moves every stored ride that meets a
   Rally, and none of them at its end.
 
+THE FIRST CHECKPOINT EACH OF THE NINE MOVES AT on 36121b72 (the stored files as on main 5c604899; asked by the lead,
+7:54 AM MT): all-seed-0 24 of 128; none-seed-0 22 of 117; none-seed-3 21 of 48; 20261202-ipad 23 of 121;
+20261202-phone-sideways 17 of 121; 20261202-phone-upright 32 of 118; 20261202-wide 26 of 125; 20261203-phone-upright
+19 of 125; 20261205-wide 21 of 122. Against T47's rules it is MEASURED for the three bot rides alone (the same three).
+
+FAULT OF THIS REV, found 7:59 AM MT by reading for the Solar zone: the enemies' clearAt (src/sim/enemies/hand.ts
+l.303-309) refuses ground under any live hazard whatever its effect, so for an aura's live ticks (the Rally: 12) a
+Splitter's children and a Summoner's spots under the ring are moved or skipped. MEASURED on my bed in scratch (not
+committed): clear in the tell, not clear on the 12 live ticks, clear after. Not mine to cure; mailed its owner with my
+pick (clearAt skips effect 'none') and the lead, 8:00 AM MT.
+
 NOT RUN: the judged six cannot be recorded anew by me (their inputs are a player's); a browser; the scene's reader of
 the marks; the count by card on this rev.
 
