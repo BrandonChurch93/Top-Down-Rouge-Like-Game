@@ -219,6 +219,13 @@ function besideMoment(elite: EliteBody, b: { state: string; card: number; share:
 
 let asked = 0;
 function says(mode: 'off' | 'item' | 'rules'): void {
+  // The shown body's PARTS (a line of its look under another form: the Warchief's standard): each by its own
+  // painter whenever the body has one, and off with it. A part's line waits for its pack as its body's does
+  // (../index.ts, WAITING), so the game's own installBig does not name it here.
+  for (const part of BODIES.filter((l) => l.look === LINE.look && l.form !== LINE.form)) {
+    if (mode === 'off') unregister('enemy', part.look, part.form);
+    else paint(part.pack, 'enemy', part.look, part.form, part.painter(frameInfo));
+  }
   if (mode === 'off') { unregister('enemy', LINE.look, LINE.form); return; }
   const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : painterOf(GIANT, fromRules);
   /** Under `rules` a layered body's item carries the rules' aim; under `item` it is the scene's own, as it stands. */
