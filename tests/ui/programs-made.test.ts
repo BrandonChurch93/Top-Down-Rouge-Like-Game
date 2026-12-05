@@ -9,7 +9,7 @@
 // file (tests/ui/fit/limit-files.ts), none stands on vitest's own.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
-import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, said, lineOfSaid, SAID_LETTERS, smallOf, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
+import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, smallOf, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
 
 /** A stand-in of the card: its three calls answer what they were given, and count. */
 function card(): { scope: Record<string, unknown>; gl: Record<string, (...a: unknown[]) => unknown>; calls: string[] } {
@@ -370,5 +370,85 @@ describe('a line said under a head of the console', () => {
     const line = lineOfSaid({ type: 'warning', text: 'at a (b.js:1:2)', when: 'before', under: 'A  Warning: of this' });
     expect(line.indexOf('A Warning: of this')).toBeGreaterThan(-1);
     expect(line.indexOf('A Warning: of this')).toBeLessThan(line.indexOf('at a (b.js:1:2)'));
+  });
+});
+
+// The lead's mail of Dec 5, 2026, 2:43 AM MT: "If any of your figures is to be told Brandon as MEASURED, it needs
+// a line of a test that holds it: say which clause of your guard could hold the first hit's picture against
+// its neighbours", and "say whether your guard's page can be run once with the browser's real card". The
+// guard TELLS the time of the driven pictures (a time on a card is told, not judged).
+describe('the time of the ride\'s pictures, told', () => {
+  /** Pictures of one screen, one a step from the first step given, of the times given. */
+  const pictures = (screen: string, from: number, times: readonly number[]): { step: number; ms: number; screen: string }[] => times.map((ms, n) => ({ step: from + n, ms, screen }));
+
+  it('the middle of a list is its median: the middle one of an odd count, the mean of the two middle ones of an even count, 0 of none', () => {
+    expect(middle([9, 1, 5])).toBe(5);
+    expect(middle([1, 9, 5, 3])).toBe(4);
+    expect(middle([])).toBe(0);
+  });
+
+  it('the pictures around one are as many before it and after it as the name says, and never the picture itself', () => {
+    const rows = pictures('a', 1, Array.from({ length: AROUND * 4 }, (_, n) => n));
+    const at = AROUND * 2;
+    expect(aroundOf(rows, at)).toEqual([...rows.slice(at - AROUND, at), ...rows.slice(at + 1, at + 1 + AROUND)].map((row) => row.ms));
+  });
+
+  it('at the ride\'s first picture the pictures around it are those after it alone', () => {
+    const rows = pictures('a', 1, Array.from({ length: AROUND * 2 }, (_, n) => n));
+    expect(aroundOf(rows, 0)).toEqual(rows.slice(1, 1 + AROUND).map((row) => row.ms));
+  });
+
+  it('each screen is told once, in the order of its first picture, with the count of its pictures and their median', () => {
+    const rows = [...pictures('a', 1, [3, 1, 2]), ...pictures('b', 4, [7, 9]), ...pictures('a', 6, [5, 4])];
+    const told = timesByScreen(rows);
+    expect(told.map((row) => [row.screen, row.pictures, row.median])).toEqual([['a', 5, 3], ['b', 2, 8]]);
+  });
+
+  it('a screen\'s longest picture is told with its step and with the median of the pictures around it, of whatever screen', () => {
+    const rows = [...pictures('a', 1, [1, 1, 1, 1, 1, 50, 2, 2, 2, 2, 2]), ...pictures('b', 12, [4])];
+    const a = timesByScreen(rows)[0]!;
+    expect([a.longest.ms, a.longest.step]).toEqual([50, 6]);
+    expect(a.around).toBe(middle([1, 1, 1, 1, 1, 2, 2, 2, 2, 2]));
+  });
+
+  it('the picture of a step is found with the median of those around it; a step no picture was drawn at gives nothing', () => {
+    const rows = pictures('a', 10, [1, 1, 1, 1, 1, 50, 3, 3, 3, 3, 3]);
+    expect(timeAt(rows, 15)).toEqual({ step: 15, ms: 50, screen: 'a', around: 2 });
+    expect(timeAt(rows, 99)).toBeNull();
+  });
+
+  it('the line of a screen tells its name, its count, its median, its longest picture with its step, and the median around that', () => {
+    const line = lineOfTimes({ screen: 'named', pictures: 41, median: 13, longest: { ms: 57, step: 133 }, around: 17 });
+    for (const part of ['named', '41', '13 ms', '57 ms', 'step 133', '17 ms']) expect(line).toContain(part);
+  });
+
+  it('the line of a step\'s picture tells its ms against the median of the pictures around it', () => {
+    const line = lineOfTimeAt({ step: 133, ms: 57, screen: 'named', around: 17 });
+    for (const part of ['step 133', '57 ms', '17 ms']) expect(line).toContain(part);
+  });
+});
+
+describe('the card\'s own notes and its name', () => {
+  // MEASURED Dec 5, 2026 on the build machine with --gpu: the browser's driver says on the page's console
+  // "[.WebGL-0x...]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  // a note of the driver on how fast it is, said because the driven drive waits for each picture's end.
+  const note = { type: 'warning', text: '[.WebGL-0x16fc042cd600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels', when: 'before' };
+
+  it('a note of the card\'s driver on its speed is no fault of the page: it is told apart', () => {
+    expect(driverNote(note)).toBe(true);
+    expect(said([note])).toEqual([]);
+  });
+
+  it('an error the card\'s driver says of a call of the page is a fault still', () => {
+    const fault = { type: 'warning', text: '[.WebGL-0x16fc042cd600]GL_INVALID_OPERATION: glDrawElements: no buffer', when: 'inside' };
+    expect(driverNote(fault)).toBe(false);
+    expect(said([fault])).toEqual([fault]);
+  });
+
+  it('a card\'s name that names a software card is known for one, whatever was asked for', () => {
+    expect(softwareCard('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)')).toBe(true);
+    expect(softwareCard('Mesa llvmpipe (LLVM 15.0.7, 256 bits)')).toBe(true);
+    expect(softwareCard('ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)')).toBe(false);
+    expect(softwareCard(null)).toBe(false);
   });
 });
