@@ -1,4 +1,4 @@
-// THE AURA'S OWN COLOUR IN THE PAINTER, on a table that holds the name (aura-colour.test.ts says what is
+// THE AURA'S OWN COLOUR IN THE PAINTER, on picks that hold the name (aura-colour.test.ts says what is
 // asked and by whom). The data of this file alone is the game's with one word more, a colour nobody has, so
 // that the test sees which parts of which family wear it: the aura's pale inside and nothing else.
 import { describe, expect, it, vi } from 'vitest';
@@ -11,7 +11,8 @@ const OWN = vi.hoisted(() => ({ name: 'neutral_aura_inner_rgb', word: '#0123AB',
 
 vi.mock('../../../src/data/index', async (original) => {
   const data = await original<typeof import('../../../src/data/index')>();
-  return { ...data, settings: { ...data.settings, [OWN.name]: { kind: 'colour', parsed: true, raw: OWN.word, value: OWN.word } } };
+  const picks = { order: [...data.views.picks.order.filter((n) => n !== OWN.name), OWN.name], values: { ...data.views.picks.values, [OWN.name]: { value: OWN.word, source: 'the test\'s own' } } };
+  return { ...data, views: { ...data.views, picks } };
 });
 
 const { AURA_INNER_NAME, NEUTRAL } = await import('../../../src/world/marks/numbers');
