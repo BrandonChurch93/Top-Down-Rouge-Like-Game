@@ -3,6 +3,58 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE LAND'S ONE DUST AT THREE LIFTS: a sheet first, to the lead first; nothing wired, no figure of the game moved (Dec 5, 2026, 9:33 AM MT)
+
+The order (the lead, 9:22 AM MT, on the trail's second sheet f9652302): "THE SHAPE IS RIGHT ... BUT E1 IS MY
+FAULT AND IT IS NOT LEFT: ... on bare earth a dust of the earths own tone is not seen ... ORDER, a sheet
+first, nothing wired: THE LANDS ONE DUST AT THREE LIFTS toward white and lit (the fifth of today, two fifths,
+three fifths), each as the Foxs trail on the bare earth by the paving, on the palest and on the darkest place,
+AND the gusts puff beside it at the same lift, wide and upright phone at 100 percent, with 300 percent of the
+bare earth alone; the shape as built, no edge, no cast shade, no stronger round heart. I pick the lift by eye
+... Say on the sheet at which lift it begins to read as chalk or flour rather than dust."
+His other answers of that mail, kept here: Q1 (leave E1) NO; Q2 (the far end half an L short) "YOUR PICK, as
+ruled"; PICK 47 rewritten and PICK 56 YES; my point 9 (nothing tells a mark's painter the land) is "a question
+for the contract at land 2, noted for the mapper"; the gust's hang behind the front "next as you say, red
+first", its third sheet made AFTER the lift is picked and on it.
+
+- WHAT WAS BUILT: tools only, all under `src/world/marks/dev/`. `toward.mjs` (new): a plugin of the dev
+  page's server that hands `numbers.ts` with the ONE figure `DUST_TONE.pale` replaced; the file on disk is
+  not touched and still holds a fifth. `trail-still.mjs` and `gust-still.mjs` take `--toward <share>` and
+  `--only <shots>`, write the share into FACTS.json and fault if the figure was not met in the file.
+  `dust-sheet.py` (new) and `dust-faults.txt` (new). NO painter, NO number and NO test of the game moved.
+- THE STILLS: 54 (for each of the three lifts: 14 of the trail, 4 of the gust; LA1, wide and upright phone),
+  made 9:24 to 9:26 AM MT ALONE on my machine, software drawn, exit 0.
+- THE SHEET'S OWN PROOFS (the tool's lines, in `assets-src/marks/proof/dust-read.txt`): MEASURED by the
+  script: the 12 stills of a window differ, each from each (66 pairs a window; the least 2,139 px wide, the
+  trail by the wall at 0.2 against 0.4); and ONLY THE DUST MOVED: the five stills with no dust handed differ
+  between the lifts in no pixel by 6 levels or more. The places are found by the script from the puffs of
+  the palest lift and read at every lift from the same pixels.
+- THE TOOL'S FIGURES (STATED: read off stills, no test holds them), wide / upright phone:
+  lift 0.2: the dust's middle tone (198,158,92) / (193,157,91); barest earth 1.40 / 1.44 to 1; palest place
+  1.51 / 1.56; darkest 1.92 / 1.88; the gust's puff on its barest earth 1.42 / 1.44.
+  lift 0.4: (203,171,112) / (199,169,109); 1.63 / 1.67; 1.78 / 1.81; 2.28 / 2.21; gust 1.67 / 1.67.
+  lift 0.6: (208,182,132) / (205,180,127); 1.88 / 1.92; 2.07 / 2.07; 2.65 / 2.56; gust 1.94 / 1.92.
+- WHAT I SAW (both sheets looked at, the cells at their own size): at 0.2 the trail on the earth is found
+  only by looking for it; at 0.4 it is found at once and is still a warm tan; AT 0.6 IT TURNS TO FLOUR:
+  cream, as pale as the paving's stones (a probe of mine, STATED: luminance 184 of 255 against the stones'
+  182; 174 at 0.4), spilt flour on the grass, white pebbles by the body on the phone, and the gust's puffs
+  read as petals. MY PICK: 0.4.
+- MY LIST OF FAULTS (on the sheet, F1 to F7): F1 today's lift is not seen (the lead's E1); F2 on a paving
+  stone the trail is weak at every lift but 0.6; F3 the lift shows the lap of two lobes as a paler lens
+  (weak at 0.4, plain at 0.6); F4 the gust's puffs turn to petals at 0.6; F5 one tone is stronger on grass
+  than on earth; F6 the phone's barest earth is half grass; F7 a stand-in body, stills only.
+- A BOUND THAT MUST MOVE WITH THE PICK, said before it is built round: `tests/world/marks/dust.test.ts`
+  l.26 `TAN_LEAST = 0.45` holds the dust warm by (red - blue) / red. The road's tan a fifth toward white
+  stands at 0.47; at two fifths 0.34; at three fifths 0.22. So ANY lift over about a quarter is red on that
+  line as it stands. My pick when the lift is ruled: the bound is restated from the ruling (the dust warmer
+  than grey by a named least that the ruled lift meets with room, and still redder than blue channel for
+  channel), edited BEFORE the figure moves and said in the file.
+- MEASURED on this tree, each ALONE: tsc exit 0 (9:31 AM MT); the quick list (`npx vitest run
+  tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`) 44 files, 1,301
+  passed, 0 failed, 0 skipped (9:32 AM MT).
+- NOT RUN: the whole `npm test`; `npm run build` (no source of the game moved in this rev; they ride the
+  T48 hand-in). NOT DONE: the gust's hang (next, red first); the gust's third sheet (after the pick).
+
 ## ONE DUST FOR A LAND, AND THE FOX'S TRAIL DRAWN OUT: red first; the second sheet, to the lead first; nothing wired (Dec 5, 2026, 9:20 AM MT)
 
 The rulings (the lead, 8:54 AM MT): (b) "YES, ONE DUST TONE FOR A LAND, read from that lands road and named

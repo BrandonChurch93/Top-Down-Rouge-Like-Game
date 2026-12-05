@@ -20,6 +20,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
+import { toward } from './toward.mjs';
 
 const a = args();
 const cfg = config();
@@ -41,8 +42,16 @@ const SHOTS = [
   ['on-today', { on: true, word: false }, 0],
 ];
 
+// `--toward <share>`: the land's one dust served at another lift toward white, for a sheet alone (dev/toward.mjs).
+// `--only <shot,shot>`: those shots alone.
+const lift = toward(a.toward);
+if (typeof a.only === 'string') {
+  const only = a.only.split(',');
+  for (const o of only) if (!SHOTS.some((s) => s[0] === o)) { console.error(`trail still: there is no shot "${o}"`); process.exit(1); }
+  SHOTS.splice(0, SHOTS.length, ...SHOTS.filter((s) => only.includes(s[0])));
+}
 const server = await createServer({
-  configFile: false, root: ROOT, logLevel: 'error',
+  configFile: false, root: ROOT, logLevel: 'error', plugins: lift.plugins,
   server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
   optimizeDeps: { entries: ['src/world/marks/dev/pack.html'] },
   cacheDir: at('out/work/marks/.vite-pack'),
@@ -94,7 +103,9 @@ try {
     if (errors.length) { failed = true; console.error(`trail still: errors of the page: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, toward: lift.share, stills: facts }, null, 1) + '\n');
+  if (!lift.hit()) { failed = true; console.error('trail still: --toward was asked and the figure was not met in the source served'); }
+  if (lift.share !== null) console.log(`trail still: the land's dust served ${lift.share} toward white (numbers.ts on the disk is untouched)`);
   console.log(`trail still: browser ${version}, drawn in ${drawing}; ${facts.length} stills in ${OUT}/`);
 } catch (e) {
   failed = true;
