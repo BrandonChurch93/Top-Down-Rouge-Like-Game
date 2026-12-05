@@ -1,0 +1,220 @@
+// THE RAISED SOLIDS OF LAND 1: a barrier of the field (src/sim/field/barriers.ts), which the scene lists as a
+// solid of the look `barrier` (look.ts, RAISED). Land 1 raises two: CASTELLAN VANE'S PIKE ROW, a barrier with a
+// spine, and THE BATTLEMENT GARGOYLE'S FALLEN BLOCK, a round one. The lead's rulings of Dec 5, 2026, 9:02 AM MT;
+// the item's words agreed with the scene's builder (its mail of that day, stamped 9:14 AM MT).
+//
+// THE PIKE ROW (look.ts, PIKE_ROW; the pictures are the knights' painter's part, the laying is this file's):
+//   - CLUMPS side by side on the row's spine, one row deep: the row's whole length (its spine and a radius past
+//     each end) over the part's pitch rounded UP, spread evenly, each clump upright with its foot anchor on the
+//     spine, the higher on the screen first. Past the row's ends nothing: the gap between two rows stays bare.
+//   - THE RISE by the part's keys from the tick the row came (`since`; none: it stands whole); THE SINKING, the
+//     same keys last to first, over the last ticks before its end (`until`) while it still blocks, or, after an
+//     early end, from the tick it went (the scene's kept item, `brokenAt`, `state` shattered). A row whose time
+//     ran out has sunk already: its kept item lays nothing.
+//   - THE BAND, a flat piece under each clump, in the scene's slot under every body (the item of the form
+//     `foot`): from the clump's first tick to its last, fading in over the part's first ticks and out over its
+//     last. After an early end the scene keeps no foot (its T48): the band then lies with the sinking clumps.
+//   - THE RIDER'S FOOTPRINT (game-plan/ENEMIES-lords.md, V3's Strike: "that segment stays non-solid to the
+//     rider until they leave its footprint once"): while the item says `passing`, a clump whose foot touches
+//     the item's `hole` (a square about the knight's drawn place) is not laid, nor its band; once he has left
+//     (`stateSince`, the hole kept as it last stood) those clumps rise by the keys from that tick.
+//   - Where the pack holds none of the part's frames: a plain flat row by shapes (look.ts), so that a solid
+//     that stops a body is never unseen.
+// THE FALLEN BLOCK (look.ts, FALLEN_BLOCK; the walls' part): one picture over the plan's contact shadow, as every
+// solid of this painter (solids.ts), its ground pivot on the place the rules hold: whole, and cracked from the
+// tick a lane first ended at it (`lanedAt`: the scene hands no such word yet, a need; without it the block
+// stays whole). Gone (the scene's kept item, flat under every mark and body): a heap with its middle on the
+// place, by the share of the show that is spent, no shadow.
+// It reads the item and the moment of the rules (the sink's `now`) and changes nothing; it keeps nothing
+// between two pictures.
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { ANY, frameInfo, paint, register, unregister } from '../index';
+import { PACK } from './layout';
+import { FALLEN_BLOCK, PIKE_ROW, RAISED, SOLID_SHADOW, WALL_LOOK } from './look';
+import { plainWall } from './solids';
+import { shadowOf } from './things';
+
+const WHITE = 0xffffff;
+
+/** The ticks of the sinking: the rise's keys, each for the part's ticks a key (the scene reads it for its kept item). */
+export const PIKE_SINK_TICKS: number = PIKE_ROW.rise.length * PIKE_ROW.keyTicks;
+
+const named = (part: string, frame: string): string => `${part}/${frame}`;
+const clamp01 = (v: number): number => (v <= 0 ? 0 : v >= 1 ? 1 : v);
+
+/** One clump of a row: its foot on the spine, its number from the row's first end, and the tick it came (none: it stood from the first). */
+interface Clump { readonly x: number; readonly y: number; readonly n: number; readonly born: number | undefined }
+
+/**
+ * The clumps of a row as they stand at this picture, the higher on the screen first. A clump whose foot (its
+ * stretch of the spine, half a step either way, the row's radius across) touches the rider's square is left out
+ * while he passes; once he has left, it is born at the tick he left.
+ */
+function clumpsOf(item: WorldItem): Clump[] {
+  const half = Math.hypot(item.x2, item.y2);
+  const ux = item.x2 / half, uy = item.y2 / half;
+  const len = 2 * (half + item.size);
+  const count = Math.max(1, Math.ceil(len / PIKE_ROW.pitchL - 1e-9));
+  const step = len / count;
+  const hole = item.hole;
+  const out: Clump[] = [];
+  for (let n = 0; n < count; n++) {
+    const along = -len / 2 + (n + 0.5) * step;
+    const x = item.x + ux * along, y = item.y + uy * along;
+    let born = item.since;
+    if (hole !== undefined) {
+      // The square's own frame: `size2` along its `angle`, `size` across (the contract's hole).
+      const c = Math.cos(hole.angle), s = Math.sin(hole.angle);
+      const dx = x - (hole.x + hole.x2) / 2, dy = y - (hole.y + hole.y2) / 2;
+      const reachAlong = Math.abs(ux * c + uy * s) * step / 2 + Math.abs(-ux * s + uy * c) * item.size;
+      const reachAcross = Math.abs(-ux * s + uy * c) * step / 2 + Math.abs(ux * c + uy * s) * item.size;
+      const inside = Math.abs(dx * c + dy * s) <= hole.size2 + reachAlong && Math.abs(-dx * s + dy * c) <= hole.size + reachAcross;
+      if (inside) {
+        if (item.state === RAISED.passing) continue;
+        if (item.stateSince !== undefined) born = item.stateSince;
+      }
+    }
+    out.push({ x, y, n, born });
+  }
+  return out.sort((a, b) => a.y - b.y || a.x - b.x);
+}
+
+/** The ticks left of a row at `now`: to its end while it stands; of the sinking after an early end; none where neither is said. */
+function leftOf(item: WorldItem, now: number): number | undefined {
+  if (item.brokenAt !== undefined) return item.state === RAISED.shattered ? item.brokenAt + PIKE_SINK_TICKS - now : 0;
+  return item.until === undefined ? undefined : item.until - now;
+}
+
+/** The key a clump shows: 0 and up the rise's keys, their count the clump that stands; -1 none (before it came, at and after its end). */
+function keyOf(c: Clump, now: number, left: number | undefined): number {
+  let key: number = PIKE_ROW.rise.length;
+  if (c.born !== undefined) {
+    if (now < c.born) return -1;
+    key = Math.min(key, Math.floor((now - c.born) / PIKE_ROW.keyTicks));
+  }
+  if (left !== undefined) {
+    if (left <= 0) return -1;
+    key = Math.min(key, Math.ceil(left / PIKE_ROW.keyTicks) - 1);
+  }
+  return key;
+}
+
+/** How much of a clump's band is there: in over the first ticks from its coming, out over the last before its end. */
+function bandOf(c: Clump, now: number, left: number | undefined): number {
+  let share = 1;
+  if (c.born !== undefined) share = Math.min(share, clamp01((now - c.born) / PIKE_ROW.bandTicks));
+  if (left !== undefined) share = Math.min(share, clamp01(left / PIKE_ROW.bandTicks));
+  if (c.born !== undefined && now < c.born) return 0;
+  return share;
+}
+
+function bands(sink: WorldSink, clumps: readonly Clump[], now: number, left: number | undefined): void {
+  for (const c of clumps) {
+    const alpha = bandOf(c, now, left);
+    if (alpha <= 0) continue;
+    const frame = named(PIKE_ROW.part, PIKE_ROW.band[c.n % PIKE_ROW.band.length]!);
+    const f = frameInfo(frame);
+    if (f) sink.picture(frame, c.x, c.y, f.wL, f.hL, 0, WHITE, alpha, f.ax, f.ay);
+  }
+}
+
+function pikes(sink: WorldSink, clumps: readonly Clump[], now: number, left: number | undefined): void {
+  for (const c of clumps) {
+    const key = keyOf(c, now, left);
+    if (key < 0) continue;
+    const frame = named(PIKE_ROW.part, PIKE_ROW.rise[key] ?? PIKE_ROW.stand);
+    const f = frameInfo(frame);
+    if (f) sink.picture(frame, c.x, c.y, f.wL, f.hL, 0, WHITE, 1, f.ax, f.ay);
+  }
+}
+
+/** A row: does the pack hold the part's pictures? (The clump that stands tells it: the part is packed whole or not at all.) */
+const pikesHeld = (): boolean => frameInfo(named(PIKE_ROW.part, PIKE_ROW.stand)) !== null;
+
+function row(item: WorldItem, sink: WorldSink): void {
+  const now = sink.now ?? 0;
+  const gone = item.brokenAt !== undefined;
+  if (!pikesHeld()) {
+    // The plain row: while it blocks, a flat over the solid; gone, nothing is left of it.
+    if (!gone) plainWall(item, sink);
+    return;
+  }
+  const left = leftOf(item, now);
+  if (left !== undefined && left <= 0) return;
+  const clumps = clumpsOf(item);
+  // After an early end the scene keeps no foot: the band lies here, under every clump of the row.
+  if (gone) bands(sink, clumps, now, left);
+  pikes(sink, clumps, now, left);
+}
+
+/** The tick a lane first ended at a block, where the scene hands it (no word of the contract yet: a need of the floors). */
+function lanedAt(item: WorldItem): number | undefined {
+  return (item as WorldItem & { readonly lanedAt?: number | undefined }).lanedAt;
+}
+
+function blockOf(item: WorldItem, sink: WorldSink): void {
+  const now = sink.now ?? 0;
+  if (item.brokenAt !== undefined) {
+    // Gone: a heap by the share of the show that is spent, fading at its end.
+    if (item.t >= 1) return;
+    const steps = item.state === RAISED.shattered ? FALLEN_BLOCK.shattered : FALLEN_BLOCK.spent;
+    const at = steps.find((s) => item.t < s.until) ?? steps[steps.length - 1]!;
+    const frame = named(FALLEN_BLOCK.part, FALLEN_BLOCK.heaps[at.heap]!);
+    const f = frameInfo(frame);
+    if (!f) return;
+    const alpha = item.t <= FALLEN_BLOCK.fadeFrom ? 1 : (1 - item.t) / (1 - FALLEN_BLOCK.fadeFrom);
+    sink.picture(frame, item.x, item.y, f.wL, f.hL, 0, WHITE, alpha, f.ax, f.ay);
+    return;
+  }
+  const laned = lanedAt(item);
+  const frame = named(FALLEN_BLOCK.part, laned !== undefined && now >= laned ? FALLEN_BLOCK.cracked : FALLEN_BLOCK.whole);
+  const f = frameInfo(frame);
+  if (!f) {
+    // No picture of it in the pack: a plain round over the solid, in the plain wall's colours.
+    const p = WALL_LOOK.plain;
+    sink.add('disc', item.x, item.y, item.size, item.size, 0, p.edge, 1);
+    sink.add('disc', item.x, item.y, item.size * (1 - p.edgeShare), item.size * (1 - p.edgeShare), 0, p.colour, 1);
+    return;
+  }
+  shadowOf(sink, item.x, item.y, item.size + item.size, SOLID_SHADOW.wide);
+  sink.picture(frame, item.x, item.y, f.wL, f.hL, 0, WHITE, 1, f.ax, f.ay);
+}
+
+/** A raised solid that has a spine is a row; one with none is round (the scene's words: `x2`, `y2` its half spine, 0 and 0 round). */
+const long = (item: WorldItem): boolean => item.x2 !== 0 || item.y2 !== 0;
+
+/** A raised solid where it stands among the bodies, and where it lies once it is gone. The foot's item is not its own. */
+export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  if (item.form === RAISED.foot) return;
+  if (long(item)) row(item, sink); else blockOf(item, sink);
+};
+
+/** A raised solid's foot, under every body: a row's band. A block has none (its heaps are its kept item). */
+export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  if (!long(item) || item.brokenAt !== undefined || !pikesHeld()) return;
+  const now = sink.now ?? 0;
+  const left = leftOf(item, now);
+  if (left !== undefined && left <= 0) return;
+  bands(sink, clumpsOf(item), now, left);
+};
+
+/**
+ * Name the painters of a raised solid for as long as land 1's pack stands (index.ts, paintFloors): another
+ * land's raised things take their own land's pictures (the lead's ruling of Dec 5, 2026, 9:02 AM MT, (7)).
+ */
+export function paintRaisedSolids(): void {
+  paint(PACK, 'solid', RAISED.look, ANY, paintRaised);
+  paint(PACK, 'solid', RAISED.look, RAISED.foot, paintRaisedFoot);
+}
+
+/** Name them outright, with no pack (a test, a dev page). */
+export function registerRaised(): void {
+  register('solid', RAISED.look, ANY, paintRaised);
+  register('solid', RAISED.look, RAISED.foot, paintRaisedFoot);
+}
+
+/** Take them back (a test, a dev page). */
+export function unregisterRaised(): void {
+  unregister('solid', RAISED.look, ANY);
+  unregister('solid', RAISED.look, RAISED.foot);
+}

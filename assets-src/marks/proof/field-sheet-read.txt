@@ -1,0 +1,80 @@
+The read of dev/field-sheet.py off the stills of dev/patch-still.mjs (34 stills, Chromium 159.0.8154.6 headless, software drawing), Dec 5, 2026, 4:40 to 4:41 AM MT, the working tree of agent/world-marks-dense over d8f95746 (main 739c642a merged). A tool's figures: STATED, held by no test.
+field sheet: LA1, the ground that wide, phoneUpright all show about the rider, a box of a row's size, the mean lightness of the bare floor (0 to 255), 702 places read:
+  darkest: the row's middle at x -1.0 L, y +4.2 L of the rider: 121.4
+  palest: the row's middle at x +2.2 L, y -2.4 L of the rider: 128.3
+field sheet: LA1 wide: READ the painted radius of the last patch: 92.5 px = 1.156 L (the still has 80.00 px to one L)
+field sheet: LA1 wide: differ: none and tell: 86404 of 111652 px differ
+field sheet: LA1 wide: differ: none and field-00: 86204 of 111652 px differ
+field sheet: LA1 wide: differ: none and field-50: 86204 of 111652 px differ
+field sheet: LA1 wide: differ: none and field-90: 86204 of 111652 px differ
+field sheet: LA1 wide: differ: none and live-50: 86404 of 111652 px differ
+field sheet: LA1 wide: differ: none and field-bodies-50: 86204 of 111652 px differ
+field sheet: LA1 wide: differ: tell and field-00: 83191 of 111652 px differ
+field sheet: LA1 wide: differ: tell and field-50: 77366 of 111652 px differ
+field sheet: LA1 wide: differ: tell and field-90: 77426 of 111652 px differ
+field sheet: LA1 wide: differ: tell and live-50: 73758 of 111652 px differ
+field sheet: LA1 wide: differ: tell and field-bodies-50: 77437 of 111652 px differ
+field sheet: LA1 wide: differ: field-00 and field-50: 10855 of 111652 px differ
+field sheet: LA1 wide: differ: field-00 and field-90: 14932 of 111652 px differ
+field sheet: LA1 wide: differ: field-00 and live-50: 33565 of 111652 px differ
+field sheet: LA1 wide: differ: field-00 and field-bodies-50: 16080 of 111652 px differ
+field sheet: LA1 wide: differ: field-50 and field-90: 4216 of 111652 px differ
+field sheet: LA1 wide: differ: field-50 and live-50: 26592 of 111652 px differ
+field sheet: LA1 wide: differ: field-50 and field-bodies-50: 5594 of 111652 px differ
+field sheet: LA1 wide: differ: field-90 and live-50: 27975 of 111652 px differ
+field sheet: LA1 wide: differ: field-90 and field-bodies-50: 9810 of 111652 px differ
+field sheet: LA1 wide: differ: live-50 and field-bodies-50: 29842 of 111652 px differ
+field sheet: LA1 wide: differ: pale-none and pale-fixture-50: 86102 of 111652 px differ
+field sheet: LA1 wide: differ: pale-none and pale-offer-50: 86106 of 111652 px differ
+field sheet: LA1 wide: differ: pale-fixture-50 and pale-offer-50: 47520 of 111652 px differ
+field sheet: LA1 wide: differ: dark-none and dark-fixture-50: 86212 of 111652 px differ
+field sheet: LA1 wide: differ: dark-none and dark-offer-50: 86212 of 111652 px differ
+field sheet: LA1 wide: differ: dark-fixture-50 and dark-offer-50: 47585 of 111652 px differ
+field sheet: LA1 wide: READ the bare floor's mean lightness (0 to 255) in each row's cut: the first row's 129.5, the palest place's 128.4, the darkest place's 121.2
+field sheet: LA1 wide: READ field-50: between the stripes the still keeps 0.65 of the bare floor's light and shade in a patch's middle and 0.65 in the middle of an overlap (boxes of 22 x 44 px, 4 and 3 of them)
+field sheet: LA1 wide: READ live-50: between the stripes the still keeps 0.65 of the bare floor's light and shade in a patch's middle and 0.42 in the middle of an overlap (boxes of 22 x 44 px, 4 and 3 of them)
+field sheet: LA1 wide: READ the field against the patches painted alone, both at half the time: 3 px of those boxes differ in the patches' middles, 1992 of 2904 in the overlaps' middles
+field sheet: LA1 wide: READ the arc: its radius 79.6 px = 0.994 L about a patch's middle, 0.162 L inside the painted outline; its colour #FF9EB5; pixels of that colour at that radius about any patch: 2166 just laid, 1107 at half the time (0.511 of the line left, 0.500 of the time), 91 at nine tenths (0.042 of the line, 0.100 of the time); 970 in the patches painted alone at half the time; 0 on the bare floor
+field sheet: LA1 wide: READ pale-fixture-50: the strongest wave of the mark in a square of 92 px in the last patch: 12.05 px = 0.151 L across, 0.590 of the square's change
+field sheet: LA1 wide: READ pale-offer-50: the strongest wave of the mark in a square of 92 px in the last patch: 24.11 px = 0.301 L across, 0.579 of the square's change
+field sheet: LA1 wide: READ dark-fixture-50: the strongest wave of the mark in a square of 92 px in the last patch: 12.05 px = 0.151 L across, 0.670 of the square's change
+field sheet: LA1 wide: READ dark-offer-50: the strongest wave of the mark in a square of 92 px in the last patch: 24.11 px = 0.301 L across, 0.667 of the square's change
+field sheet: LA1 wide: wrote out/field-wide.png, 2054 x 1650, 1713030 B
+field sheet: LA1 phoneUpright: READ the painted radius of the last patch: 112.5 px = 1.167 L (the still has 96.44 px to one L)
+field sheet: LA1 phoneUpright: differ: none and tell: 125570 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: none and field-00: 125428 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: none and field-50: 125428 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: none and field-90: 125428 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: none and live-50: 125570 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: none and field-bodies-50: 125428 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: tell and field-00: 120922 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: tell and field-50: 112370 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: tell and field-90: 112458 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: tell and live-50: 107197 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: tell and field-bodies-50: 112466 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: field-00 and field-50: 15939 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: field-00 and field-90: 21820 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: field-00 and live-50: 48962 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: field-00 and field-bodies-50: 23523 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: field-50 and field-90: 6077 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: field-50 and live-50: 38699 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: field-50 and field-bodies-50: 8121 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: field-90 and live-50: 40691 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: field-90 and field-bodies-50: 14198 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: live-50 and field-bodies-50: 43390 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: pale-none and pale-fixture-50: 125177 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: pale-none and pale-offer-50: 125180 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: pale-fixture-50 and pale-offer-50: 69016 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: dark-none and dark-fixture-50: 125392 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: dark-none and dark-offer-50: 125392 of 160146 px differ
+field sheet: LA1 phoneUpright: differ: dark-fixture-50 and dark-offer-50: 69191 of 160146 px differ
+field sheet: LA1 phoneUpright: READ the bare floor's mean lightness (0 to 255) in each row's cut: the first row's 125.1, the palest place's 128.4, the darkest place's 121.2
+field sheet: LA1 phoneUpright: READ field-50: between the stripes the still keeps 0.65 of the bare floor's light and shade in a patch's middle and 0.65 in the middle of an overlap (boxes of 26 x 54 px, 4 and 3 of them)
+field sheet: LA1 phoneUpright: READ live-50: between the stripes the still keeps 0.65 of the bare floor's light and shade in a patch's middle and 0.42 in the middle of an overlap (boxes of 26 x 54 px, 4 and 3 of them)
+field sheet: LA1 phoneUpright: READ the field against the patches painted alone, both at half the time: 3 px of those boxes differ in the patches' middles, 2854 of 4212 in the overlaps' middles
+field sheet: LA1 phoneUpright: READ the arc: its radius 96.1 px = 0.996 L about a patch's middle, 0.171 L inside the painted outline; its colour #FF9EB5; pixels of that colour at that radius about any patch: 2869 just laid, 1437 at half the time (0.501 of the line left, 0.500 of the time), 144 at nine tenths (0.050 of the line, 0.100 of the time); 1266 in the patches painted alone at half the time; 0 on the bare floor
+field sheet: LA1 phoneUpright: READ pale-fixture-50: the strongest wave of the mark in a square of 112 px in the last patch: 14.42 px = 0.150 L across, 0.589 of the square's change
+field sheet: LA1 phoneUpright: READ pale-offer-50: the strongest wave of the mark in a square of 112 px in the last patch: 29.35 px = 0.304 L across, 0.574 of the square's change
+field sheet: LA1 phoneUpright: READ dark-fixture-50: the strongest wave of the mark in a square of 112 px in the last patch: 14.42 px = 0.150 L across, 0.670 of the square's change
+field sheet: LA1 phoneUpright: READ dark-offer-50: the strongest wave of the mark in a square of 112 px in the last patch: 29.35 px = 0.304 L across, 0.669 of the square's change
+field sheet: LA1 phoneUpright: wrote out/field-phoneUpright.png, 2486 x 1931, 2171310 B

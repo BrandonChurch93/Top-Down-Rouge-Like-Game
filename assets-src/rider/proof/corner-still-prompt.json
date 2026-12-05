@@ -1,0 +1,276 @@
+{
+ "mode": "prompt",
+ "main": "f66c178e",
+ "tree": "The stills: the game's own page (npm run view) on a tree of main f66c178e alone, after npm run art. The rides: my own, by the rules of the same main (src/sim, src/ui and bots are main's), handed the app's view.",
+ "windows": [
+  {
+   "window": "wide",
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80.0,
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "step": 11512,
+   "tick": 11170,
+   "standStep": 120,
+   "stillSha256": "3d6e7433a2df7be25ca952ba524913e7e3a760167457abbdf12553d46b9c059d",
+   "replaySha256": "e56e88649bea5a51b8c00e770aeceb6a20eebc3d7c0e955eca55ee6333b88212",
+   "plume": [
+    967,
+    481
+   ],
+   "hisBox": [
+    863,
+    473,
+    1071,
+    609
+   ],
+   "groundPoint": [
+    967,
+    593.0
+   ],
+   "plumeRed": [
+    [
+     202.8,
+     32.2,
+     17.5
+    ],
+    [
+     201.9,
+     32.1,
+     17.6
+    ]
+   ],
+   "plumeRedApart": 0.9,
+   "plumeRedPx": [
+    62,
+    64
+   ],
+   "differsInHisBoxPx": 17984,
+   "nearestChangedPxL": 0.0,
+   "changedWithin4LPx": 130716,
+   "lumInHisBox": [
+    94.5,
+    84.9
+   ],
+   "cut": [
+    623,
+    249,
+    1311,
+    937
+   ],
+   "whole": {
+    "file": "Dusk Knight - The knight whole under the Revive prompt in the open, the game's own page, on main f66c178e, wide window - 1920x1080.jpg",
+    "bytes": 921547,
+    "quality": 92
+   }
+  },
+  {
+   "window": "ipad",
+   "size": [
+    2048,
+    1536
+   ],
+   "pxPerL": 98.534,
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "step": 11271,
+   "tick": 10970,
+   "standStep": 120,
+   "stillSha256": "7e029d40f6f6d998bacd8c55afb76a1a6cf8692647f4c2f063630468960319e9",
+   "replaySha256": "2521ce769dbae20d6480f0c3cdaec4eae3a99504d17b1c57fde634fccc58b8bc",
+   "plume": [
+    1002,
+    697
+   ],
+   "hisBox": [
+    873,
+    687,
+    1130,
+    854
+   ],
+   "groundPoint": [
+    1002,
+    834.9
+   ],
+   "plumeRed": [
+    [
+     198.8,
+     31.8,
+     17.0
+    ],
+    [
+     202.2,
+     32.6,
+     17.4
+    ]
+   ],
+   "plumeRedApart": 3.4,
+   "plumeRedPx": [
+    100,
+    95
+   ],
+   "differsInHisBoxPx": 12604,
+   "nearestChangedPxL": 0.28,
+   "changedWithin4LPx": 195714,
+   "lumInHisBox": [
+    92.8,
+    90.2
+   ],
+   "cut": [
+    579,
+    411,
+    1425,
+    1257
+   ],
+   "whole": {
+    "file": "Dusk Knight - The knight whole under the Revive prompt in the open, the game's own page, on main f66c178e, iPad - 2048x1536.jpg",
+    "bytes": 1257993,
+    "quality": 92
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "size": [
+    1179,
+    2556
+   ],
+   "pxPerL": 96.442,
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "step": 11112,
+   "tick": 10791,
+   "standStep": 120,
+   "stillSha256": "d9546ab39b2d1e25a1c6e702ddd5c64eb590b456765f08e1d6dc96068a766f53",
+   "replaySha256": "681e930219698691ab6333769557eaa66a779012ef28d9287524b0214cac410c",
+   "plume": [
+    567,
+    1078
+   ],
+   "hisBox": [
+    441,
+    1068,
+    692,
+    1232
+   ],
+   "groundPoint": [
+    567,
+    1213.0
+   ],
+   "plumeRed": [
+    [
+     197.9,
+     31.6,
+     17.0
+    ],
+    [
+     200.6,
+     32.4,
+     17.3
+    ]
+   ],
+   "plumeRedApart": 2.6,
+   "plumeRedPx": [
+    101,
+    97
+   ],
+   "differsInHisBoxPx": 0,
+   "nearestChangedPxL": 1.01,
+   "changedWithin4LPx": 149368,
+   "lumInHisBox": [
+    97.0,
+    97.0
+   ],
+   "cut": [
+    153,
+    799,
+    981,
+    1627
+   ],
+   "whole": {
+    "file": "Dusk Knight - The knight whole under the Revive prompt in the open, the game's own page, on main f66c178e, upright phone - 1179x2556.jpg",
+    "bytes": 1205725,
+    "quality": 92
+   }
+  },
+  {
+   "window": "phoneSideways",
+   "size": [
+    2556,
+    1179
+   ],
+   "pxPerL": 96.442,
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "step": 11042,
+   "tick": 10741,
+   "standStep": 120,
+   "stillSha256": "2b1dd62e1cc8a4d34e75baa93b1feca0ef7ea5e3e14831f5d6f16ed21e0f648b",
+   "replaySha256": "e9b068a8b48084fc54c60f40e3ff339fc60917114e241ac6cd0ec02db946adc1",
+   "plume": [
+    1256,
+    504
+   ],
+   "hisBox": [
+    1130,
+    494,
+    1381,
+    658
+   ],
+   "groundPoint": [
+    1256,
+    639.0
+   ],
+   "plumeRed": [
+    [
+     201.0,
+     32.0,
+     17.3
+    ],
+    [
+     202.9,
+     32.7,
+     17.4
+    ]
+   ],
+   "plumeRedApart": 1.9,
+   "plumeRedPx": [
+    99,
+    91
+   ],
+   "differsInHisBoxPx": 27897,
+   "nearestChangedPxL": 0.0,
+   "changedWithin4LPx": 241756,
+   "lumInHisBox": [
+    96.6,
+    87.5
+   ],
+   "cut": [
+    842,
+    225,
+    1670,
+    1053
+   ],
+   "whole": {
+    "file": "Dusk Knight - The knight whole under the Revive prompt in the open, the game's own page, on main f66c178e, sideways phone - 2556x1179.jpg",
+    "bytes": 1201880,
+    "quality": 92
+   }
+  }
+ ],
+ "sheet": {
+  "file": "Dusk Knight - The knight whole under the Revive prompt in the open, close looks in the four windows on main f66c178e - 1740x2238.jpg",
+  "bytes": 1842964,
+  "quality": 92
+ }
+}

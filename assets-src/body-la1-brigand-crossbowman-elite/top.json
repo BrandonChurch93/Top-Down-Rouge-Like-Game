@@ -1,0 +1,8 @@
+{
+ "part": "body-la1-brigand-crossbowman-elite",
+ "topL": 1.6334,
+ "at": "body-la1-brigand-crossbowman-elite/edge-hit-2 as it is packed",
+ "posesL": 1.6251,
+ "framesL": 1.6334,
+ "made": "BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts, from public/assets/la1/pack.json (npm run art) and the painter's poses; never typed by hand"
+}
