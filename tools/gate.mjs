@@ -8,8 +8,8 @@
 //                     --replays-only` both exit 0;
 //               M5    `npm run bots -- --check` exits 0, and every replay of that run plays again exactly;
 //               PLAY  the record of `node tools/playproof.mjs --gate 1` is of this commit's built site and holds
-//                     the nine pairs, each passed with its replay equal and a still kept. The gate never runs
-//                     the nine pairs itself: it reads NOT GREEN, with the command, when the record is missing
+//                     the pairs (nine at Phase 1; every window of the capture's with every input since),
+//                     each passed with its replay equal and a still kept. The gate never runs the pairs itself: it reads NOT GREEN, with the command, when the record is missing
 //                     or of another build.
 //   --phase 2   the same lines as phase 1 (the play proof's record is phase-2.json, and a call never answered
 //               fails it), and the lines of kit/08-BUILD-ORDER.md l.120 as the lead ruled them on Dec 3, 2026,
@@ -36,7 +36,7 @@
 // proof does not exist yet) or NOT DUE (a later phase owns it; not red). The exit code is 0 only when no line
 // is red. The log and the record go to out/work/gate/phase-N.log and phase-N.json.
 //
-// No number of the game is typed here. The names of the nine pairs are the capture's own lists (WINDOWS and
+// No number of the game is typed here. The names of the pairs are the capture's own lists (WINDOWS and
 // INPUTS of tools/playproof.mjs); the level the riders ride is read from the record their run wrote.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -63,7 +63,7 @@ import {
 export const PHASES = ['0', '1', '2'];
 /** The folder the riders' command writes a run into: out/work/bots/<level>/ (bots/README.md). */
 export const BOTS_OUT = 'out/work/bots';
-/** The record of the nine pairs and the command that makes it. */
+/** The record of the pairs and the command that makes it. */
 export const PLAY_RECORD = `${PLAYPROOF_OUT}/phase-1.json`;
 export const PLAY_COMMAND = 'node tools/playproof.mjs --gate 1';
 /** The same two for a phase: the play proof names its record by the phase (gateRecord of tools/playproof.mjs). */
@@ -568,7 +568,7 @@ export function readM5(m) {
   return { state: faults.length ? 'FAIL' : 'PASS', text };
 }
 
-/** The nine pairs of Phase 1, by the capture's own names: <window>-<input>. */
+/** The pairs, by the capture's own names: <window>-<input> (nine at Phase 1; twelve with the sideways phone). */
 export function expectedPairs(windows = WINDOWS, inputs = INPUTS) {
   return windows.flatMap((w) => inputs.map((i) => `${w}-${i}`));
 }
@@ -985,13 +985,20 @@ function probe(kind, m, differ) {
   const h = handed[kind];
   if (!h || h.faults.length) return;
   const c = probeCommand(kind, { scripts: scriptsNow, ...m });
-  if (!c) { h.probe = { shown: 'no probe', faults: ['the record names nothing the gate could ride again'], text: '' }; return; }
+  if (!c) {
+    // The tests have no probe; of every other kind a record that names nothing to ride again is no record of the run.
+    if (kind !== 'tests') h.probe = { shown: 'no probe', faults: ['the record names nothing the gate could ride again'], text: '' };
+    return;
+  }
   if (c.reads) rmSync(at(c.reads), { force: true });
   const r = runWords(`the probe of the record: ${c.shown}`, c.argv);
   const faults = differ(r, c.reads ? readRecord(c.reads) : null);
   if (r.code !== 0 && faults.length === 0) faults.push(`the probe ended with exit code ${r.code ?? 'none'}`);
   h.probe = { shown: c.shown, faults, text: `${c.shown}, exit code ${r.code} (${r.seconds.toFixed(1)} s), equal to the record in all it rode again` };
-  log.push(`===== the probe of --${kind}-record, ${mt()}: ${faults.length ? `DIFFERS: ${faults.join('; ')}` : 'equal'}`);
+  // Said at once, in a note: the lines the record stands for may be hours away.
+  const note = `(records, ${mt()}) the probe of --${kind}-record (${c.shown}), exit code ${r.code}, ${r.seconds.toFixed(1)} s: ${faults.length ? `DIFFERS from the record: ${faults.join('; ')}` : 'equal to the record in all it rode again'}`;
+  console.log(`gate: ${note}`);
+  log.push(`===== ${note}`);
 }
 /** Whether this tree holds a commit (it is HEAD or behind it); null where the clone does not know the commit. */
 function holdsCommit(commit) {
@@ -1390,7 +1397,7 @@ if (two) {
     log.push(`===== HELD, ${mt()}`, JSON.stringify(p2.held?.record ? { ...p2.held.record, states: undefined, rides: (p2.held.record.rides ?? []).map((r) => ({ ...r, held: undefined })) } : null, null, 1));
     say('HELD', read.state, read.text);
   }
-  // (b) In the headless browser, on the built site: the walk, the nine pairs, a ride a land. Read, never run here.
+  // (b) In the headless browser, on the built site: the walk, the pairs, a ride a land. Read, never run here.
   {
     const screens = existsSync(at(P.walk.screens)) ? readdirSync(at(P.walk.screens), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : [];
     const windows = Object.keys(cfg.windows).filter((k) => cfg.windows[k] !== null && typeof cfg.windows[k] === 'object');

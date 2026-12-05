@@ -177,6 +177,14 @@ export function countsWords(lines) {
     `${held.length ? ` (${held.map((l) => `${l.id} by ${l.held.join(' and ')}`).join('; ')})` : ''}`;
 }
 
+/** How many characters of a value a difference says before it cuts it short (a line of the gate stays a line). */
+export const SAID_AT_MOST = 120;
+/** A value as a difference says it: whole when short, else its beginning and its length. */
+function said(value) {
+  const text = JSON.stringify(value) ?? 'nothing';
+  return text.length <= SAID_AT_MOST ? text : `${text.slice(0, SAID_AT_MOST)}... (${text.length} characters)`;
+}
+
 /**
  * The probe of the stored rides: one file played again by the gate, held against the record's result of the
  * same file in everything the result says (its hash, its end, its checkpoints, each proof's words).
@@ -190,7 +198,7 @@ export function probeReplay(record, probe, file) {
   if (!was) return [`the record holds no result of ${file}`];
   const out = [];
   for (const key of [...new Set([...Object.keys(was), ...Object.keys(now)])].filter((k) => k !== 'file')) {
-    if (JSON.stringify(was[key]) !== JSON.stringify(now[key])) out.push(`${file}: ${key} is ${JSON.stringify(now[key])} here, and the record says ${JSON.stringify(was[key])}`);
+    if (JSON.stringify(was[key]) !== JSON.stringify(now[key])) out.push(`${file}: ${key} is ${said(now[key])} here, and the record says ${said(was[key])}`);
   }
   return out;
 }
@@ -219,7 +227,7 @@ export function probeRides(record, probe) {
     if (!was) { out.push(`${name(now)}: the record holds no such ride`); continue; }
     for (const key of RIDE_KEYS) {
       if (!(key in was) || !(key in now)) continue;
-      if (JSON.stringify(was[key]) !== JSON.stringify(now[key])) out.push(`${name(now)}: ${key} is ${JSON.stringify(now[key])} here, and the record says ${JSON.stringify(was[key])}`);
+      if (JSON.stringify(was[key]) !== JSON.stringify(now[key])) out.push(`${name(now)}: ${key} is ${said(now[key])} here, and the record says ${said(was[key])}`);
     }
   }
   return out;

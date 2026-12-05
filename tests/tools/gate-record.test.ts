@@ -401,3 +401,13 @@ describe('the one maker of a record, tools/gate-record.mjs', () => {
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });
+
+describe('what a probe says of a difference', () => {
+  it('cuts a long value short and says how long it was, so that a line of the gate stays a line', () => {
+    const long = Array.from({ length: 40 }, (_, i) => ({ proof: `proof ${i}`, pass: true }));
+    const [said] = rec.probeReplay({ results: [{ file: 'replays/a.json', lines: long }] }, { results: [{ file: 'replays/a.json', lines: [...long, { proof: 'one more', pass: false }] }] }, 'replays/a.json');
+    expect(said.length).toBeLessThan(2 * rec.SAID_AT_MOST + 200);
+    expect(said).toContain(`(${JSON.stringify(long).length} characters)`);
+    expect(rec.probeReplay({ results: [{ file: 'f', hash: 'aa' }] }, { results: [{ file: 'f', hash: 'bb' }] }, 'f')).toEqual(['f: hash is "bb" here, and the record says "aa"']);
+  });
+});
