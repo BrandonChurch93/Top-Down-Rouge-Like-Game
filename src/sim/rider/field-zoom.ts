@@ -20,19 +20,21 @@
  * is 1.00 keeps neither from its first tick, and its state is that of a build without this rule, to the bit
  * (the lead's ruling: the rule lands with the start at 1.00 in the data and is proved to move nothing).
  *
- * THE NAMES ARE READ GUARDED (the lead's word of 12:45 PM MT: "the names read guarded and the rule off"):
- * a data that does not hold `field_zoom_start` has no such rule, and its start is 1.00.
+ * THE START VALUE AND THE CROWD'S COUNT ARE THE CONTRACT'S (src/sim/contract/state.ts; the lead's order of
+ * 1:06 PM MT): fieldZoomStart(start, data) is the row the ride gave (RunStart.fieldZoomStart), else the
+ * setting, else 1.00 where the data holds no such setting (the name read guarded there: a data without it
+ * has no such rule); makeState lays the view of tick 0 at it. crowdInBase(state, x, y) counts the bodies.
+ * The other six names are read only while the value is under 1.00.
  *
  * NODE AND THE BROWSERS (the lead's word of 12:46 PM MT): the filter's factor is made as the catch-up's is
  * in the camera's step, 1 - exp(-step / time) with the core's exp (src/core/math.ts); the rest is sums,
  * products and one division of doubles. No sine, no call of the machine's own.
  */
 import { exp } from '../../core/math';
-import { ZOOM_NONE, stepSeconds } from '../contract/index';
+import { ZOOM_NONE, crowdInBase, fieldZoomStart, stepSeconds } from '../contract/index';
 import type { Ctx, SimData, State } from '../contract/index';
 
 type Name = Parameters<SimData['number']>[0];
-const START = 'field_zoom_start' as Name;
 const HOLD_S = 'field_zoom_hold_s' as Name;
 const FULL_SHARE = 'field_zoom_full_share' as Name;
 const CROWD_LO = 'field_zoom_crowd_lo' as Name;
@@ -46,12 +48,6 @@ export interface FieldZoomKept {
   field?: number;
   /** The smoothed count of the crowd. Absent: none counted yet. */
   crowd?: number;
-}
-
-/** The field's value at a level's first tick: the data's start, never over 1.00; 1.00 where the data has no such setting. */
-export function fieldZoomStart(data: SimData): number {
-  if (!(START in data.tables.settings)) return ZOOM_NONE;
-  return Math.min(ZOOM_NONE, data.number(START));
 }
 
 /** The smooth step from the start value to 1.00 over a share of the way; 1.00 to the bit at the whole way. */
@@ -78,20 +74,14 @@ export function fieldZoomStep(state: State, ctx: Ctx, kept: FieldZoomKept): numb
   const was = kept.field;
   if (was === undefined) return ZOOM_NONE;
   const data = ctx.data;
-  const start = fieldZoomStart(data);
+  const start = fieldZoomStart(state.meta.start, data);
   const step = stepSeconds();
 
   const hold = data.number(HOLD_S);
   const full = data.number(FULL_SHARE) * data.level(state.meta.start.level).lengthS;
   const floor = widened(start, shareOf(state.clock.wave * step, hold, full));
 
-  const view = state.view;
-  const halfW = view.base.w / 2;
-  const halfH = view.base.h / 2;
-  let count = 0;
-  for (const e of state.enemies) {
-    if (!e.gone && Math.abs(e.pos.x - view.x) <= halfW && Math.abs(e.pos.y - view.y) <= halfH) count += 1;
-  }
+  const count = crowdInBase(state, state.view.x, state.view.y);
   const before = kept.crowd ?? 0;
   const crowd = before + (count - before) * (1 - exp(-step / data.number(SMOOTH_S)));
   const crowded = widened(start, shareOf(crowd, data.number(CROWD_LO), data.number(CROWD_HI)));

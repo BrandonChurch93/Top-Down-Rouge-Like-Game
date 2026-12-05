@@ -4,8 +4,8 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { fieldZoomStart, fieldZoomStep } from './field-zoom';
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { fieldZoomStep } from './field-zoom';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -1734,19 +1734,17 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, graceUntil: 0, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() },
       cam: { fx: 0, fy: 0, zoom: ZOOM_NONE, onX: 0, onY: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onXFrom: 0, onXTo: 0, onYFrom: 0, onYTo: 0, easeAt: 0, ax: 0, ay: 0 },
     };
-    // THE FIELD'S ZOOM (kit/addenda/031; field-zoom.ts): the level starts at the field's start value, and
-    // the rectangle shown is the window's sides times it from the state's first tick, before any step: no
-    // reader of the first tick (the spawning, the far removal) sees a rectangle of 1.00. A start of 1.00
-    // keeps no key and writes the view the contract made.
-    const startZoom = fieldZoomStart(ctx.data);
+    // THE FIELD'S ZOOM (kit/addenda/031; field-zoom.ts): the level starts at the field's start value, the
+    // contract's fieldZoomStart: the row the ride gave, else the setting, else 1.00. makeState has laid the
+    // view of tick 0 at it (zoom, and w and h the window's sides times it), so that no reader of the first
+    // tick (the spawning, the far removal) sees a rectangle of 1.00; the camera's own part starts from the
+    // same value here. A start of 1.00 keeps no key.
+    const startZoom = fieldZoomStart(state.meta.start, ctx.data);
     if (startZoom < ZOOM_NONE) {
       own.cam.field = startZoom;
       own.cam.zoom = startZoom;
       own.cam.zoomFrom = startZoom;
       own.cam.zoomTo = startZoom;
-      state.view.zoom = startZoom;
-      state.view.w = state.view.base.w * startZoom;
-      state.view.h = state.view.base.h * startZoom;
     }
     r.own = own as unknown as State['rider']['own'];
     // The run starts with the knight at his rest place in the window (BALANCE-feel.md l.172).
