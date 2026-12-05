@@ -15,13 +15,21 @@
 // It gives the window as the ride takes it (its cap row, its box), the view of the run's start and the teller
 // whose word is handed to the rules before each step.
 export function rideViewOf(mods, io, data, level, windowName) {
-  const { levels, sim, hudTop, rule } = mods;
+  const { levels, bar, sim, hudTop, rule } = mods;
   const textPct = rule.textScales()[0] * 100;
+  // the window's whole view by the app's one call, under a kind of bar (bots/levels.mjs, `viewOf`)
+  const viewOf = (name, size, d, kind) => {
+    const win = rule.referenceWindow(name, size);
+    return hudTop.windowView(win, rule.layoutWindow(win), d, textPct, kind);
+  };
   const windowRule = {
     shareOf: (name, size) => hudTop.hudTopShareOf(rule.referenceWindow(name, size), textPct),
     familyOf: (name, size) => rule.layoutWindow(rule.referenceWindow(name, size)).family,
+    viewOf,
   };
   const window = levels.rideWindows(sim, io, data, windowRule).find((w) => w.name === windowName);
   if (!window) throw new Error(`config/showcase.json holds no window "${windowName}"`);
-  return { window, start: window.view, teller: undefined };
+  // the strip of the level's first bar at the start, the next kind's as the app's step() tells it (bots/bar-view.ts)
+  const barView = bar.barViewOf(hudTop, data, level, (kind) => viewOf(window.name, window.box, data, kind));
+  return { window, start: barView.start, teller: barView.teller() };
 }

@@ -15,12 +15,14 @@
 // him as a wall does (a diagonal ride of LA1.3 stops at one, 11 L short of the corner): the facts carry the rules' own
 // bounds, and the still's script proves which walls hold him. --steer none: the stick is never touched; he stands where the
 // level begins, in the open, and the ride needs no wall (the still of the Revive prompt in the open, row O907).
+// THE VIEW THE RULES ARE HANDED IS THE APP'S (ride-view.mjs; tests/world/rider/ride-view.test.ts): windowView, with the tray's foot.
 // It types no number of the game and reaches no rule and no pixel: a dev tool of the proof.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { args, at } from '../../../../tools/lib.mjs';
 import { openTs } from '../../../../tools/load-ts.mjs';
+import { rideViewOf } from './ride-view.mjs';
 
 const a = args();
 if (typeof a.level !== 'string' || typeof a.out !== 'string') {
@@ -45,17 +47,15 @@ try {
   const { stepHz } = await ts.load('src/sim/contract/ticks.ts');
   const grid = await ts.load('src/sim/contract/inputs.ts');
   const io = { read: (file) => fs.readFileSync(at(file), 'utf8') };
-  const textPct = rule.textScales()[0] * 100;
-  const windowRule = {
-    shareOf: (name, size) => hudTop.hudTopShareOf(rule.referenceWindow(name, size), textPct),
-    familyOf: (name, size) => rule.layoutWindow(rule.referenceWindow(name, size)).family,
-  };
+  const bar = await ts.load('bots/bar-view.ts');
   const file = JSON.parse(io.read(from));
   const data = sim.buildData();
-  const window = levels.rideWindows(sim, io, data, windowRule).find((w) => w.name === windowName);
-  if (!window) throw new Error(`config/showcase.json holds no window "${windowName}"`);
+  // THE VIEW IS THE APP'S (ride-view.mjs: windowView, the tray's foot and the parts over the field with it), and the
+  // rules are told the next bar's view as the app's step() tells it: a ride drawn by the game's page under its real
+  // interface must have been told of that interface, or the camera stands where no player's stands.
+  const { window, start: view, teller: tell } = rideViewOf({ levels, bar, sim, hudTop, rule }, io, data, a.level, windowName);
   const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: at('.'), encoding: 'utf8' }).trim();
-  const start = { ...structuredClone(file.start), level: a.level, firstRun: false, view: window.view };
+  const start = { ...structuredClone(file.start), level: a.level, firstRun: false, view };
   const made = sim.createSim(start, file.seed, window.capRow, sim.buildModules(), { data, buildCommit: commit });
   const hz = stepHz();
   const whole = sim.STEER_GRID ?? grid.STEER_GRID;
@@ -64,11 +64,12 @@ try {
   let phase = 0;
   const state = made.state;
   let played = 0, stood = 0, wallStep = ways.length ? null : 0, promptStep = null, riseStep = null, last = { x: NaN, y: NaN, tick: -1 };
-  const facts = { level: a.level, window: windowName, from, seed: file.seed, capRow: window.capRow, view: window.view, steer: ways, holds: [], hz: stepHz(), startAt: { x: state.rider.pos.x, y: state.rider.pos.y } };
+  const facts = { level: a.level, window: windowName, from, seed: file.seed, capRow: window.capRow, view, steer: ways, holds: [], hz: stepHz(), startAt: { x: state.rider.pos.x, y: state.rider.pos.y } };
   while (played < limit && state.run.end === null && (riseStep === null || state.clock.tick < facts.riseTick + after)) {
     const overlay = state.run.overlay;
     const due = overlay !== null && state.run.gateTick >= overlay.inputFrom;
-    const given = [];
+    const told = tell?.(state) ?? null;   // the app's word of the next bar's view, before the step (bots/play.ts)
+    const given = told === null ? [] : [told];
     if (played === 0 && UP !== null) given.push(UP);
     if (due && overlay.kind === 'hand') given.push({ type: 'pick', position: 0 });
     else if (due && overlay.kind === 'chest') given.push({ type: 'prompt', prompt: 'chestCollect' });
