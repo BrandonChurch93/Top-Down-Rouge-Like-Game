@@ -253,6 +253,14 @@ export interface Core {
   under(): ScreenNow;
   /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
   landAnswer(stands: boolean): void;
+  /**
+   * The page's loop has thrown in a ride (src/app/ride-fault.ts; the manager's BUILD-55, point 2). RED: not built.
+   */
+  halt(): void;
+  /** True from `halt` on. */
+  halted(): boolean;
+  /** Called where the plate's one action is taken: the page launches anew. */
+  onRelaunch: (() => void) | null;
   /** Called with the account's export code where a banner's Export code is pressed: the page hands it to the player. */
   onExport: ((code: string) => void) | null;
 }
@@ -1454,6 +1462,9 @@ export function createCore(options: CoreOptions): Core {
       go();
     },
     onExport: null,
+    halt() { /* RED: not built */ },
+    halted: () => false,
+    onRelaunch: null,
     // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
     screen: () => (wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
