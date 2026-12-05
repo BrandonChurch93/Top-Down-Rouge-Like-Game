@@ -27,6 +27,7 @@ import type { DimMode } from './dim';
 import { hazardsOf, inMark, markOutsetL, markOver, shotClearL } from './in-mark';
 import { FlatPicture } from './flat-picture';
 import { GrownBoxes, LaidBoxes } from './laid-box';
+import { StoodPictures, standsWhole } from './stood-cut';
 import type { LaidBox } from '../../contracts/world';
 
 /** The name of the scene's one picture that no pixel shows (LevelView, `warm`; R134): the scene's child, after the field and before the frame. */
@@ -276,6 +277,16 @@ export class LevelView implements LevelScene {
   /** Whether the item being laid is a body (the kind `enemy`), and its id: its pictures are noted (noteLaid). */
   private bodyLaying = false;
   private bodyId = 0;
+  /**
+   * What the standing solids laid at full strength (stood-cut.ts; the lead's ruling of Dec 5, 2026, 7:43 AM
+   * MT: "no line where a raised solid stands"): of the tick's picture, and of the picture before a cut apart,
+   * as the bodies' boxes are kept. `stood`: of the one being laid. `solidLaying`: whether the item being
+   * laid is such a solid, so that its pictures and its shapes are noted.
+   */
+  private readonly stoodWorld = new StoodPictures();
+  private readonly stoodGhost = new StoodPictures();
+  private stood = this.stoodWorld;
+  private solidLaying = false;
   private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']> } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
@@ -653,6 +664,8 @@ export class LevelView implements LevelScene {
     this.marksGathered = false;
     this.laid = layer === this.ghost ? this.laidGhost : this.laidWorld;
     this.laid.reset();
+    this.stood = layer === this.ghost ? this.stoodGhost : this.stoodWorld;
+    this.stood.reset();
     const grown = layer === this.ghost ? null : this.grown;
     if (grown) grown.begin();
     layer.dimWritten = false;
@@ -673,13 +686,16 @@ export class LevelView implements LevelScene {
       this.item = i;
       this.bodyLaying = it.kind === 'enemy';
       this.bodyId = it.id;
+      this.solidLaying = standsWhole(it);
+      if (this.solidLaying) this.stood.begin();
       // A mark with a maker stands in this picture: its maker's box is kept from picture to picture (GrownBoxes).
       if (grown && it.kind === 'hazard' && it.maker !== undefined) grown.stands(it.maker);
       // The ground looks are laid in their one layer (R70), everything else in the picture's own.
       if (ground) this.into = this.groundOf(layer);
       else this.into = layer;
       if (listed && !this.run) this.beginRun(layer, ground);
-      layItem(it, this.sink, this.onPainter);
+      // A mark's line is laid less what the standing solids laid before it (stood-cut.ts).
+      layItem(it, it.line === true ? this.stood.lineSink(this.sink) : this.sink, this.onPainter);
       // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
       if (grown && this.bodyLaying && grown.has(it.id)) {
         const box = this.laid.of(it.id);
@@ -688,6 +704,7 @@ export class LevelView implements LevelScene {
     }
     if (this.run) this.endRun();
     this.bodyLaying = false;
+    this.solidLaying = false;
     // After the last part of a layer that wrote the dim's bit, the bit is cleared.
     if (layer.ground && layer.ground.dimWritten) {
       this.into = layer.ground;
@@ -871,6 +888,8 @@ export class LevelView implements LevelScene {
 
   private part(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number, mark: number): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
+    // A standing solid's shape (a stand-in's solid is shapes alone), for the cut of a mark's line (stood-cut.ts).
+    if (this.solidLaying) this.stood.shape(shape, x, y, sx, sy, rot, alpha);
     const ctx = shape === 'annulus' || shape === 'sector' ? this.dynamicShape(shape, p0, p1) : this.shapes[shape];
     if (!ctx) throw new Error(`The scene has no shape "${shape}"`);
     const layer = this.into;
@@ -1099,9 +1118,10 @@ export class LevelView implements LevelScene {
     pic.flat = flat;
     const anchor = texture.defaultAnchor;
     pic.anchor.set(ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5);
-    if (this.bodyLaying) {
+    if (this.bodyLaying || (this.solidLaying && !add)) {
       // A body's picture, for `sink.laidBox` (R123): the stretch the frame holds of the picture (a trimmed
       // frame's `trim`, as `piece` holds a piece to it), about the picture's place, mirrored where it is.
+      // A standing solid's, for the cut of a mark's line (stood-cut.ts): the same stretch.
       const w = texture.orig.width;
       const h = texture.orig.height;
       const trim = texture.trim;
@@ -1113,7 +1133,8 @@ export class LevelView implements LevelScene {
       const v0 = trim ? trim.y : 0;
       const u1 = trim ? trim.x + trim.width : w;
       const v1 = trim ? trim.y + trim.height : h;
-      this.laid.note(this.bodyId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
+      if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
+      else this.stood.picture(x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
     }
     pic.position.set(x, y);
     // The whole frame at the width and the height asked, in L, whatever its pixels; a negative one mirrors.
@@ -1233,6 +1254,7 @@ export class LevelView implements LevelScene {
     const ox = (u0 - px) * kx;
     const oy = (v0 - py) * ky;
     if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
+    else if (this.solidLaying && !add) this.stood.picture(x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
     if (rot === 0) pic.position.set(x + ox, y + oy);
     else {
       const c = Math.cos(rot);

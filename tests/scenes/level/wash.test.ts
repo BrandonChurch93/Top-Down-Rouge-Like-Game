@@ -10,6 +10,7 @@ import { GROUND_SHAPE_LOOKS, isGroundShape, riderRadius } from '../../../src/sce
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { rowOf } from '../../../src/scenes/level/table';
+import { StoodPictures, standsWhole } from '../../../src/scenes/level/stood-cut';
 import { WashGate, WASH_TURN, washDepth } from '../../../src/scenes/level/wash';
 import type { WashGl } from '../../../src/scenes/level/wash';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
@@ -250,22 +251,42 @@ describe('the count of the washes of the danger marks (R28)', () => {
 });
 
 describe('the view\'s turns of the wash\'s gate (R28)', () => {
-  /** What the table lays for the demo scene through a sink that counts: each part, and whether it is a wash and of which thing. */
+  /**
+   * What the table lays for the demo scene through a sink that counts: each part, and whether it is a wash
+   * and of which thing. A mark's line is laid as the view lays it: less what the standing solids laid
+   * before it (src/scenes/level/stood-cut.ts; the lead's ruling of Dec 5, 2026, 7:43 AM MT), with the
+   * screen's two lengths of the window, which the cut's measures are summed from.
+   */
   function expected(name: string): { wash: boolean; item: number }[] {
     const dev = demoScene(aspectOf(name));
     const model = new SceneModel();
     model.tick(dev.state, dev.events);
+    // The window's point and pixel in L, read from a picture of the view's own.
+    const size = windowPx(name);
+    const probe = new viewModule.LevelView();
+    probe.resize(size.width, size.height);
+    probe.tick(dev.state, dev.events);
+    probe.draw(dev.state, 0.5);
+    const lengths = { pointL: probe.pointL(), pixelL: probe.pixelL() };
+    probe.destroy();
+    const stood = new StoodPictures();
     const out: { wash: boolean; item: number }[] = [];
     const list = copy(model.list(dev.state, 0.5));
     list.forEach((item, i) => {
       const rec = recorder();
       const washed: boolean[] = [];
       const add = rec.sink.add;
-      rowOf(item.kind).parts(item, {
+      const sink = {
         ...rec.sink,
-        add: (...a) => { washed.push(false); add(...a); },
-        wash: (...a) => { washed.push(true); add(...a); },
-      });
+        ...lengths,
+        add: (...a: Parameters<typeof add>) => { washed.push(false); add(...a); },
+        wash: (...a: Parameters<typeof add>) => { washed.push(true); add(...a); },
+      };
+      rowOf(item.kind).parts(item, item.line === true ? stood.lineSink(sink) : sink);
+      if (standsWhole(item)) {
+        stood.begin();
+        for (const p of rec.parts) stood.shape(p.shape, p.x, p.y, p.sx, p.sy, p.rot, p.alpha);
+      }
       rec.parts.forEach((p, k) => { if (p.sx !== 0 && p.sy !== 0 && p.alpha > 0) out.push({ wash: washed[k]!, item: i }); });
     });
     return out;
