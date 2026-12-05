@@ -624,6 +624,34 @@ export interface WorldSink {
    * "cannot say", never as a no, and falls back to its own way.
    */
   markOver?(x0: number, y0: number, x1: number, y1: number): boolean;
+  /**
+   * The box on the ground about every picture laid SO FAR in this picture for one body (R123; the lead's
+   * rulings of Dec 4, 2026, 4:36 and 4:57 PM MT and its order of 4:56 PM MT, after the habit of `inMark`;
+   * built on the view's side by the scene's builder, asked by the marks' painter for a hazard's `line`).
+   * `id` is the `id` of an item of the kind enemy, the number a hazard's item gives as its `maker`. The
+   * answer holds the sink's PICTURES alone (what `picture` laid for that body's item), not the coded
+   * shadow nor any other shape of `add`, and only what was laid before the asking: a body's painter that
+   * has not yet laid, or lays more after, is not in it. As the scene lists a hazard's second item after
+   * the last body's things, the box is whole by then.
+   * null: no picture was laid for a body with that id in this picture (it is gone, off the view, drawn by
+   * the stand-in's shapes alone, or no body has that id). Absent: the one who lays cannot say, and the
+   * marks' painter then lays NO line for an item with a `maker`; an item without one never asks.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture.
+   * The box is the sink's own, used again at the next asking: read it, do not keep it.
+   */
+  laidBox?(id: number): LaidBox | null;
+}
+
+/**
+ * A box on the ground in L, y down the screen, by its lesser corner (`x0`, `y0`) and its greater (`x1`,
+ * `y1`), as `markOver` takes one and `bounds` names its edges: x0 <= x1 and y0 <= y1. The answer of
+ * `WorldSink.laidBox`.
+ */
+export interface LaidBox {
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
 }
 
 /**
