@@ -9,19 +9,20 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingWord } from '../../../src/data/index';
 import { PACK, installEffects } from '../../../src/world/effects/index';
 import { AURA, BONE, RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded } from '../../../src/world/effects/banner';
+import type { AuraLook } from '../../../src/world/effects/banner';
 
 type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number; p0: number; p1: number };
-type Asks = { markOver?: (x0: number, y0: number, x1: number, y1: number) => boolean; inMark?: (x: number, y: number) => boolean };
+type Asks = { markOver?: (x0: number, y0: number, x1: number, y1: number) => boolean; inMark?: (x: number, y: number) => boolean; now?: number };
 
 /** A length of a line of the cue, in L: a sink with no point and no pixel hands the data's own. */
-function run(item: Partial<WorldItem>, asks: Asks = {}): Part[] {
+function run(item: Partial<WorldItem>, asks: Asks = {}, look?: AuraLook): Part[] {
   const parts: Part[] = [];
   const sink = {
     ...asks,
     add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0 = 0, p1 = 0) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); },
     picture: () => { throw new Error('the outline lays no picture of a pack'); },
   };
-  rallyAura()({ id: 7, kind: 'warning', look: RALLY_LOOK, form: 'tell', x: 10, y: -4, size: REACH, t: 1, shape: 'circle', ...item } as unknown as WorldItem, sink as unknown as WorldSink);
+  (look ? rallyAura(look) : rallyAura())({ id: 7, kind: 'warning', look: RALLY_LOOK, form: 'tell', x: 10, y: -4, size: REACH, t: 1, shape: 'circle', ...item } as unknown as WorldItem, sink as unknown as WorldSink);
   return parts;
 }
 
@@ -175,5 +176,52 @@ describe('the formation skin', () => {
       const corner = REACH * Math.sin(Math.PI / AURA.sides);
       expect(s.sx / 2).toBeLessThan(corner * AURA.sideOf + 1e-9);
     }
+  });
+});
+
+describe('the end of the tell (the lead, Dec 5, 2026, 12:24 AM MT: "THE POP at the tells end ... a fade of two or three ticks inside the rules own hold")', () => {
+  // the rules hold the outline for its tell alone (src/sim/enemies/banner.ts: liveAt and endAt are one tick), and
+  // the scene hands a warning the tick its tell ends (src/contracts/world.ts, liveAt: "in the tell, liveAt - sink.now is the time left")
+  const LIVE = 500;
+  const strengths = (left: number): number[] => [...new Set(run({ t: 0.9, liveAt: LIVE }, { now: LIVE - left }).map((p) => p.alpha))];
+  it('goes out over its last ticks, a step a tick, and is whole before them', () => {
+    expect(Number.isInteger(AURA.fade)).toBe(true);
+    expect(AURA.fade).toBeGreaterThanOrEqual(2);
+    expect(AURA.fade).toBeLessThanOrEqual(3);
+    for (const left of [AURA.fade + 1, AURA.fade + 2, 40]) expect(strengths(left)).toEqual([AURA.strength]);
+    let before = AURA.strength;
+    for (let left = AURA.fade; left >= 1; left--) {
+      const now = strengths(left);
+      expect(now).toHaveLength(1);
+      expect(now[0]).toBeCloseTo((AURA.strength * left) / (AURA.fade + 1), 9);
+      expect(now[0]!).toBeLessThan(before);
+      expect(now[0]!).toBeGreaterThan(0);
+      before = now[0]!;
+    }
+  });
+  it('lays the same parts while it goes out: the strength alone moves', () => {
+    const whole = run({ t: 0.9, liveAt: LIVE }, { now: LIVE - 40 }), going = run({ t: 0.9, liveAt: LIVE }, { now: LIVE - 1 });
+    expect(going.map((p) => ({ ...p, alpha: 0 }))).toEqual(whole.map((p) => ({ ...p, alpha: 0 })));
+  });
+  it('does not fade where the scene names no tick or no time: an item with no liveAt, a sink with no now', () => {
+    expect([...new Set(run({ t: 0.9 }, { now: LIVE - 1 }).map((p) => p.alpha))]).toEqual([AURA.strength]);
+    expect([...new Set(run({ t: 0.9, liveAt: LIVE }).map((p) => p.alpha))]).toEqual([AURA.strength]);
+  });
+  it('fades a lifted end and its shadow with the rest, each by the same share', () => {
+    const early = run({ t: AURA.unfold * 0.3, liveAt: LIVE }, { now: LIVE - 40 }), late = run({ t: AURA.unfold * 0.3, liveAt: LIVE }, { now: LIVE - 2 });
+    expect(late).toHaveLength(early.length);
+    for (let i = 0; i < early.length; i++) expect(late[i]!.alpha).toBeCloseTo((early[i]!.alpha * 2) / (AURA.fade + 1), 9);
+  });
+});
+
+describe('a look handed to the painter (the dev page\'s clip of the lead\'s ruling of Dec 5, 2026, 12:24 AM MT: the ends lifted beside the ends flat)', () => {
+  it('paints by the look it is handed, and by AURA where it is handed none', () => {
+    const t = AURA.unfold * 0.3;
+    expect(run({ t }, {}, AURA)).toEqual(run({ t }));
+    const flat = run({ t }, {}, { ...AURA, raised: 0 });
+    expect(flat.filter((p) => p.shape !== 'sector')).toHaveLength(0);
+    expect(run({ t }).filter((p) => p.shape !== 'sector').length).toBeGreaterThan(0);
+    // the flat line itself is the same line
+    expect(flat).toEqual(run({ t }).filter((p) => p.shape === 'sector'));
   });
 });
