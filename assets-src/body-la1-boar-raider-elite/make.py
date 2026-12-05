@@ -13,8 +13,10 @@ The elite of a body is that body at the Elite class's drawn length (game-plan/BA
   2. copies, byte for byte, every other untouched file of the tool the regular's keys were cut from
      (original/), and checks each copy's sha256 against its source;
   3. writes keys.json (the regular's, with its sheets of a clip the elite owns replaced by the elite's own)
-     and cuts every key anew with the regular's own cut-keys.py, then checks that each key the elite shares
-     with its regular is the regular's file byte for byte;
+     and cuts every key anew with the regular's own cut-keys.py (and runs the regular's own script named by
+     own.json `afterCut`, where its keys are mended after the cut), then checks that each key the elite shares
+     with its regular is the regular's file byte for byte, and then runs this folder's own script named by
+     own.json `afterShared`, where the elite's keys are toned at the cut (tone.py);
   4. writes part.json: the regular's, with this part's name, the form `elite`, the Elite's length, read from
      the plan's table and never typed, and the frames and sets of the keys it holds;
   5. runs the regular's own derive.py on this folder, so that edge/ holds the outline pair at the plan's widths
@@ -94,6 +96,16 @@ def main():
     shared = sorted(k for names in sheets.values() for k in names if k not in ('cal', 'unused'))
     sheets.update(own['sheets'])
     spec['sheets'] = sheets
+    if own.get('rearHeel'):
+        # an own sheet set by the rear boot's heel, as the regular's of that clip is (cut-keys.py of a body
+        # whose card stamps within its stance); a sheet the elite left out is named no longer
+        spec['rearHeel'] = [s for s in spec.get('rearHeel', []) if s in sheets] + list(own['rearHeel'])
+    if own.get('quarrel') is not None:
+        # a regular whose keys.json names, key by key, where its quarrel lies (the Brigand Crossbowman's `quarrel`:
+        # on, off, putBack): the regular's names of a clip the elite owns are left out, and the elite's own
+        # names (own.json, `quarrel`) stand in their place
+        spec['quarrel'] = {k: [n for n in names if clip_of(n) not in own_clips] + list(own['quarrel'].get(k, []))
+                           for k, names in spec['quarrel'].items()}
     if own['sheets']:
         spec['note'] += (f" This elite's own sheets ({', '.join(sorted(own['sheets']))}; own.json) hold its own keys of "
                          f"{', '.join(sorted(own_clips))}; every other key is its regular's.")
@@ -107,10 +119,33 @@ def main():
     except SystemExit as e:
         if e.code:
             raise
+    # a regular whose keys are mended after the cut by a script of its own (own.json, `afterCut`: the Brigand
+    # Crossbowman's quarrel.py, "after cut-keys.py, before derive.py") has that script run on this folder too, so
+    # that a key the elite shares is the regular's file as the game loads it; `copies` names what such a script
+    # reads from beside it (a file of the regular's folder, copied byte for byte and checked)
+    for rel in own.get('copies', []):
+        copy(rel)
+    for name in own.get('afterCut', []):
+        after = module(name)
+        after.HERE = HERE
+        try:
+            after.main()
+        except SystemExit as e:
+            if e.code:
+                raise
     for k in shared:
         rel = f'keys/{k}.png'
         if sha(os.path.join(REG, rel)) != sha(os.path.join(HERE, rel)):
             raise SystemExit(f'{rel}: cut anew here, it is not the regular\'s file')
+    # an elite whose keys are set toward its approved rim form at the cut (own.json, `afterShared`: a script of
+    # THIS folder, the elite Brigand Crossbowman's tone.py) has it run here: after each shared key was shown to be
+    # the regular's file, before the edge frames are made from the keys. Such a script keeps its own record of
+    # the bytes it changed (toned.json), and tests/world/bodies/keys.test.ts holds a shared key by that record.
+    for name in own.get('afterShared', []):
+        spec_ = importlib.util.spec_from_file_location(name.replace('-', '_'), os.path.join(HERE, name + '.py'))
+        after = importlib.util.module_from_spec(spec_)
+        spec_.loader.exec_module(after)
+        after.main()
     index = json.load(open(os.path.join(HERE, 'keys', 'index.json')))
     names = sorted(index['keys'])
     part = json.load(open(os.path.join(REG, 'part.json')))
@@ -143,6 +178,14 @@ def main():
         f.write('\n')
     derive = module('derive')
     derive.HERE, derive.PART, derive.PX_PER_L = HERE, part, part['size']['px'] / part['size']['L']
+    derive.HERE, derive.PART, derive.PX_PER_L = HERE, part, part['size']['px'] / part['size']['L']
+    cue = spec.get(getattr(derive, 'CUE', ''))
+    if cue and cue.get(derive.CUE_SWITCH) is True:
+        # the regular's derive.py keeps the inner strip of the dark edge off the crimson of a danger's cue (its
+        # own words, CUE) and reads the plan's danger colour through a script that stands beside it, not here:
+        # it is handed what it would have read, the regular's tool, this folder's boxes and the entry's red
+        derive._cue.update(tool=module('look-sheet').danger_tool(), red=cue['red'],
+                           boxes=json.load(open(os.path.join(HERE, cue['boxes'])))['keys'])
     derive.main()
     marks_path = os.path.join(HERE, 'marks.json')
     marks = json.load(open(marks_path))
