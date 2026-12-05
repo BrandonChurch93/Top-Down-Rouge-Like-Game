@@ -1,3 +1,28 @@
+## THE HELD CHILD: A HELD CARD WEARS `Held` IN THE PLACE OF `New` (the lead's ruling of Dec 5, 12:46 PM MT; game-plan/GAME-PLAN-text.md l.145), over agent/screens-t49 64aff6bb. Written 1:17 PM MT, Dec 5 (clock read).
+
+src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves (the one src file is src/ui/binders/level_up.ts): no sha owed to the sheets' painter.
+
+HOLDS: 64aff6bb (taken for T49: the second child and the chest's marker on main 1fe21cdc), then two commits: the red f844b1cd2014d4c17d7f2ceda07bc6d705cd953a and the cure 03c536f79621675a64ce02e8709a9c3a2a7cb0ed, then this report. No merge of a newer main (none named).
+
+RED FIRST: f844b1cd2, tests/app/held-tag.test.ts. MEASURED on 64aff6bb's src: 13 failed of 13 (`npx vitest run tests/app/held-tag.test.ts`). The card picked by Hold in this hand is held through the app's own controls (`run.card.tool_hold`, then the card, one step); the card kept from the last hand is the rules' own (`itemCard`, held). A new weapon the door tells nothing more of wore `Weapon, New, Held`.
+
+THE CURE: 03c536f79.
+- src/ui/binders/level_up.ts `tagsOf`: on a held card the tag `New` is not worn, whatever room the card has. The rank words under the name still read `New` (`run.card.rank_new`; the binder's line of them is not touched and the test asks it).
+- tests/app/card-fit.test.ts: its row of a new held card is the kind and `Held` (it asked for `New` between them, the fault).
+- tests/app/hand-told.test.ts: `New` is not counted on a held card. Its last line asked that some card of its made builds would bear MORE than the count; since the cure none does (the door tells no stage and Evolve Ready of one pick in these builds), so that line is gone and the yield is asked of `tagsOf` itself in tests/app/held-tag.test.ts with a stage the door tells (5 tests more: 18 in the file).
+
+PICK (1, marked in src/ui/binders/level_up.ts `tagsOf`): the plan's row names `run.card.badge_new` alone, and l.142 (`Found`) says nothing of a held card: the loan's `Found` is NOT taken off a held card; it stays beside `Held` where the card has room and yields first where it has none. To undo: `held && fresh !== null` in the one line. UNKNOWN whether the rules can hold the loan at all (hand.ts l.179 pins it on the first hand; not followed further).
+
+MEASURED on the cure's tree (the working tree of 03c536f79, before the commit; nothing of src or tests changed after):
+- `npx tsc --noEmit`: 0 lines.
+- THE QUICK LIST (`npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`, niced, 12:56:22 to 1:12:28 PM): 418 files passed, 0 failed; 5,941 tests passed, 0 failed, 2 expected fail, 32 skipped; 965.11 s. Beside it on this machine: file reads, two mails and the writing of two scripts under /tmp; no page, no build, no other test.
+- `npm run build`: exit 0, "outside addresses in dist/: 0 that could be loaded". `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT MEASURED: the whole npm test and the page check on this sha (owed on T48's main with the rest of the T49 line). Free space 3.0 G of 25 G.
+
+THE CROP (attached to the mail, not committed; /tmp/held/crop.mjs proves, /tmp/held/crop.py lays out): the first hand of a first ride by the road in the four windows at Text size 100 percent, its new relic (Troll's Heart) held by the page's own controls after ONE Hold was lent to the state (a first ride begins with none), before (the build of 64aff6bb) and after, through `window.showcase.gamePng()`. MEASURED: 4 pairs proven different, the same hand in each pair, 8,539 / 15,072 / 24,502 / 24,550 points differ (wide, iPad, upright phone, sideways phone), each in one box over the held card. SEEN: before `Relic, New, Held`; after `Relic, Held`; the rank line reads `New` in both.
+
+NOT DONE: nothing of this child. The rows of the second child's NOT DONE stand as they were.
+
 ## THE SECOND CHILD: THE HAND, THE HUD'S SLOT, THE FUSION'S STRIP AND THE ARMOURY READ THE RULES' OWN DOOR (the lead's ruling of Dec 5, 9:46 AM MT, "the binder works out NO rule"; O1576), WITH THE CHEST'S MARKER UNDER IT BY A MERGE: branch agent/screens-t49
 
 src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat be04b5f0 HEAD -- src/data/MANIFEST.json src/ui/layouts src/data/ui assets-src/ui-kit`: nothing). No layout, kit part or style moves: nothing for the sheets' painter. Written 12:43 PM MT, Dec 5 (clock read).
