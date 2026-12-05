@@ -13,8 +13,9 @@ import { attackCards, type AttackMarkShape } from '../../data/index';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, STRIP, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
-import { holeOf, holedSink, sideLines } from './hole';
+import { allOf, cutSink, holeOf, lessOf, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
+import { wallsOf } from './walls';
 import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -458,23 +459,44 @@ function lapOf(sink: WorldSink): number {
 }
 
 /**
- * A danger mark of an item, whole or holed (R81; src/contracts/world.ts, WorldItem.hole; hole.ts). A holed
- * one is the same mark laid through a sink that cuts the hole's rectangle out of every piece, so nothing of
- * it lies inside the hole, in its tell and in its strike; then the hole's two long sides are drawn with the
- * strip's thin ivory line wherever the mark's paint lies beside them (LA7-gloaming-glade.md l.53; numbers.ts,
- * STRIP). The line lies inside the hole, flush with the side: the danger's paint ends where the line begins.
+ * What cuts the paint of an item, for the mark's own shapes and for the line of a hole's sides: the walls
+ * (R95; src/contracts/world.ts, WorldItem.paintCut; walls.ts) and the hole (R81; WorldItem.hole; hole.ts).
+ * `walls` null: nothing of the mark is painted. The item's `cut` is not read: `paintCut` says where the paint
+ * of the grown shape ends (the contract: "a painter that reads it reads `cut` no more"; the lead's ruling of
+ * Dec 4, 2026, 8:53 AM MT).
+ */
+function cutsOf(it: WorldItem, centred: boolean, n: PaintNumbers, tol: number): { walls: Cutter[] | null; all: Cutter[]; hole: ReturnType<typeof holeOf> } {
+  const walls = it.paintCut ? wallsOf(it, centred, it.size + n.outsetL, tol) : NO_CUT;
+  const hole = holeOf(it);
+  return { walls, hole, all: hole ? [...(walls ?? NO_CUT), lessOf(sidesOf(hole))] : (walls ?? NO_CUT) };
+}
+const NO_CUT: Cutter[] = [];
+
+/**
+ * A danger mark of an item, whole or cut (R81, R95; src/contracts/world.ts, WorldItem.hole and
+ * WorldItem.paintCut; hole.ts, walls.ts). A cut one is the same mark laid through a sink that takes the
+ * hole's rectangle, the ground outside the ring wall's face, the walls' shadow and the walls' bodies out of
+ * every piece, so nothing of it lies there, in its tell and in its strike. No line is laid where the paint
+ * ends at a wall (the lead's ruling of Dec 4, 2026, 8:53 AM MT): the mark's own lines end there with the
+ * rest. A holed one then has its hole's two long sides drawn with the strip's thin ivory line wherever the
+ * mark's paint lies beside them (LA7-gloaming-glade.md l.53; numbers.ts, STRIP), and that line is cut by the
+ * walls as the mark is. The line lies inside the hole, flush with the side: the danger's paint ends where
+ * the line begins.
  */
 function dangerOf(it: WorldItem, sink: WorldSink): void {
   const card = cardFor(it);
-  const hole = holeOf(it);
-  if (!hole) {
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
+  const tol = w.pale * STRIP.rimOff;
+  const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol);
+  if (!walls) return;
+  if (all.length === 0) {
     paintDanger(card, it.t, it.form === 'live', sink, strikesNow(it, sink));
     return;
   }
-  const n = numbersFor(sink);
-  const w = widths(n, sink.pointL, true, sink.pixelL);
-  paintDanger(card, it.t, it.form === 'live', holedSink(sink, hole, w.pale * STRIP.rimOff, lapOf(sink), lapOf(sink) * STRIP.lapMost), strikesNow(it, sink));
-  sideLines(layer(sink, STRIP.line, 1), hole, card, n.outsetL, w.pale);
+  const lap = lapOf(sink);
+  paintDanger(card, it.t, it.form === 'live', cutSink(sink, allOf(all), tol, lap, lap * STRIP.lapMost), strikesNow(it, sink));
+  if (hole) sideLines(layer(walls.length > 0 ? cutSink(sink, allOf(walls), tol, lap, lap * STRIP.lapMost) : sink, STRIP.line, 1), hole, card, n.outsetL, w.pale);
 }
 
 /** The row `hazard`: a danger mark in its tell or its strike. */
@@ -495,15 +517,19 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
   if (it.look === ENTRY_LOOK || it.look === SOLID_LOOK || it.look === NEUTRAL_LOOK) {
-    // A mark that hurts nobody is cut by its hole as every mark is, and carries no line: the strip's line
-    // says where the safe ground begins in a mark that hurts, and here nothing hurts.
-    const hole = holeOf(it);
-    const into = hole ? holedSink(sink, hole, widths(numbersFor(sink), sink.pointL, false, sink.pixelL).pale * STRIP.rimOff, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink;
-    if (it.look === ENTRY_LOOK) {
+    // A mark that hurts nobody is cut by its hole and by the walls as every mark is, and carries no line: the
+    // strip's line says where the safe ground begins in a mark that hurts, and here nothing hurts.
+    const entry = it.look === ENTRY_LOOK;
+    const card = entry ? null : cardFor(it);
+    const n = numbersFor(sink);
+    const tol = widths(n, sink.pointL, false, sink.pixelL).pale * STRIP.rimOff;
+    const { walls, all } = cutsOf(it, !card || card.kind !== 'lane', n, tol);
+    if (!walls) return;
+    const into = all.length > 0 ? cutSink(sink, allOf(all), tol, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink;
+    if (!card) {
       entryMark(it, into);
       return;
     }
-    const card = cardFor(it);
     brokenMark(card, into, it.look === SOLID_LOOK ? SOLID.tan : NEUTRAL.inner, formOf(it, card), it.t, it.form === 'live');
     return;
   }
