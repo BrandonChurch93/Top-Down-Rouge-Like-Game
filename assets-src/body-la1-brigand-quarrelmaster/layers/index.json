@@ -139,5 +139,39 @@
   ],
   "wholeManTallerThanScaleFigureByBow": 0.9538,
   "touchesTheSheetsEdge": false
+ },
+ "crank": {
+  "handlePixels": 2045,
+  "shaftDeg": -19.2,
+  "frames": {
+   "bow-1": {
+    "file": "layers/bow.png",
+    "across": 1,
+    "differs": 0
+   },
+   "bow-2": {
+    "file": "layers/bow-2.png",
+    "across": 0.5,
+    "differs": 2665
+   },
+   "bow-3": {
+    "file": "layers/bow-3.png",
+    "across": -0.5,
+    "differs": 2830
+   },
+   "bow-4": {
+    "file": "layers/bow-4.png",
+    "across": -1,
+    "differs": 3315
+   }
+  },
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
  }
 }

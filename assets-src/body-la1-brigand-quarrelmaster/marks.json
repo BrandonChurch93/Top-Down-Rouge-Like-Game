@@ -1,92 +1,286 @@
 {
  "made_by": [
   "cut-keys.py",
+  "cut-layers.py",
+  "turn-crank.py",
   "derive.py"
  ],
  "files": {
   "assets-src/body-la1-brigand-quarrelmaster/keys/move-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/edge/move-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/flash/move-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/keys/move-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/edge/move-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/flash/move-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/keys/move-3.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/edge/move-3.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/flash/move-3.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/keys/move-4.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/edge/move-4.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/flash/move-4.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_move.png",
-   "sha256": "edf34bdd910f2f52e1f8714c9acfc0a2e061355b15061d0d3b29e1af6f5d0563"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png",
+   "sha256": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8"
   },
   "assets-src/body-la1-brigand-quarrelmaster/keys/rest-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_rest.png",
-   "sha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
   },
   "assets-src/body-la1-brigand-quarrelmaster/edge/rest-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_rest.png",
-   "sha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
   },
   "assets-src/body-la1-brigand-quarrelmaster/flash/rest-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_rest.png",
-   "sha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
   },
   "assets-src/body-la1-brigand-quarrelmaster/keys/rest-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_rest.png",
-   "sha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
   },
   "assets-src/body-la1-brigand-quarrelmaster/edge/rest-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_rest.png",
-   "sha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
   },
   "assets-src/body-la1-brigand-quarrelmaster/flash/rest-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_rest.png",
-   "sha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
   },
   "assets-src/body-la1-brigand-quarrelmaster/keys/rest-3.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_rest.png",
-   "sha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
   },
   "assets-src/body-la1-brigand-quarrelmaster/edge/rest-3.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_rest.png",
-   "sha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
   },
   "assets-src/body-la1-brigand-quarrelmaster/flash/rest-3.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_rest.png",
-   "sha256": "2a15382641ee59b6ae4d9c59ada3c3eaaf18c855c62c79236f9f14e633a19aff"
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/flinch-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/flinch-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/flinch-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png",
+   "sha256": "ba6cec98a34c3c35c02119703ef09e3b5f726918695bf09e0bf77b19d053b3ad"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/entry-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_entry.png",
+   "sha256": "9476933b3430403e069ff0cb836796e5e41607ca49287b72c93ed04b4d48a70c"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/entry-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_entry.png",
+   "sha256": "9476933b3430403e069ff0cb836796e5e41607ca49287b72c93ed04b4d48a70c"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/entry-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_entry.png",
+   "sha256": "9476933b3430403e069ff0cb836796e5e41607ca49287b72c93ed04b4d48a70c"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/entry-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_entry.png",
+   "sha256": "9476933b3430403e069ff0cb836796e5e41607ca49287b72c93ed04b4d48a70c"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/entry-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_entry.png",
+   "sha256": "9476933b3430403e069ff0cb836796e5e41607ca49287b72c93ed04b4d48a70c"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/entry-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_entry.png",
+   "sha256": "9476933b3430403e069ff0cb836796e5e41607ca49287b72c93ed04b4d48a70c"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/entry-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_entry.png",
+   "sha256": "9476933b3430403e069ff0cb836796e5e41607ca49287b72c93ed04b4d48a70c"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/entry-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_entry.png",
+   "sha256": "9476933b3430403e069ff0cb836796e5e41607ca49287b72c93ed04b4d48a70c"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/entry-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_entry.png",
+   "sha256": "9476933b3430403e069ff0cb836796e5e41607ca49287b72c93ed04b4d48a70c"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/death-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_death.png",
+   "sha256": "32126b92933185058d0ff34f0da445a9c781b1443fba06f00e4fe87a3cee45e6"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/death-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_death.png",
+   "sha256": "32126b92933185058d0ff34f0da445a9c781b1443fba06f00e4fe87a3cee45e6"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/death-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_death.png",
+   "sha256": "32126b92933185058d0ff34f0da445a9c781b1443fba06f00e4fe87a3cee45e6"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/death-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_death.png",
+   "sha256": "32126b92933185058d0ff34f0da445a9c781b1443fba06f00e4fe87a3cee45e6"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/death-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_death.png",
+   "sha256": "32126b92933185058d0ff34f0da445a9c781b1443fba06f00e4fe87a3cee45e6"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/death-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_death.png",
+   "sha256": "32126b92933185058d0ff34f0da445a9c781b1443fba06f00e4fe87a3cee45e6"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/death-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_death.png",
+   "sha256": "32126b92933185058d0ff34f0da445a9c781b1443fba06f00e4fe87a3cee45e6"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/death-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_death.png",
+   "sha256": "32126b92933185058d0ff34f0da445a9c781b1443fba06f00e4fe87a3cee45e6"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/death-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_death.png",
+   "sha256": "32126b92933185058d0ff34f0da445a9c781b1443fba06f00e4fe87a3cee45e6"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/open-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png",
+   "sha256": "b88d9a860cea52e18bbf87a6d93d868c512045a00a401f1c2ef1f074ac44a87f"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/open-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png",
+   "sha256": "b88d9a860cea52e18bbf87a6d93d868c512045a00a401f1c2ef1f074ac44a87f"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/open-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png",
+   "sha256": "b88d9a860cea52e18bbf87a6d93d868c512045a00a401f1c2ef1f074ac44a87f"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/open-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png",
+   "sha256": "b88d9a860cea52e18bbf87a6d93d868c512045a00a401f1c2ef1f074ac44a87f"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/open-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png",
+   "sha256": "b88d9a860cea52e18bbf87a6d93d868c512045a00a401f1c2ef1f074ac44a87f"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/open-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png",
+   "sha256": "b88d9a860cea52e18bbf87a6d93d868c512045a00a401f1c2ef1f074ac44a87f"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/layers/body.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png",
+   "sha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/brace-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png",
+   "sha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/brace-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png",
+   "sha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bow-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/bow-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bow-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/bow-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bow-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/bow-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-4.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bow-4.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/bow-4.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-down.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png",
+   "sha256": "29ec9f7cbb047ed46781ecae53f788e44c02b9a3f44018a4bd9f5e3032100fde"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bowdown-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png",
+   "sha256": "29ec9f7cbb047ed46781ecae53f788e44c02b9a3f44018a4bd9f5e3032100fde"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/bowdown-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png",
+   "sha256": "29ec9f7cbb047ed46781ecae53f788e44c02b9a3f44018a4bd9f5e3032100fde"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/layers/hood.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png",
+   "sha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/hood-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png",
+   "sha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/hood-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png",
+   "sha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea"
   }
  }
 }

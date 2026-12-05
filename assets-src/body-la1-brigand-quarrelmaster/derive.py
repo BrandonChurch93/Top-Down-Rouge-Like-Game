@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Makes, from each cut key (keys/), the two frames the code lays over it: the outline pair and the flash.
+"""Makes, from each cut key and each cut layer (the frames of part.json), the two frames the code lays over it: the
+outline pair and the flash; and first the hood (layers/hood.png), the braced stance's own pixels inside the outline
+layers.json names (`hood`), which the painter lays over a raised bow.
 
 Run: python3 assets-src/body-la1-brigand-quarrelmaster/derive.py
 
@@ -9,17 +11,21 @@ Run: python3 assets-src/body-la1-brigand-quarrelmaster/derive.py
                    The pale line is laid at the data's strength (src/data/settings.json, edge_ivory_strength,
                    0 to 1): its share of a pixel is multiplied by it; the dark edge does not move.
   flash/<key>.png  the key's own shape in white (its alpha, nothing else), for the hit flash.
+  layers/hood.png  the pixels of layers/body.png inside the hood's outline, nothing changed; its edge (edge/hood-1.png)
+                   is the braced stance's own edge inside that outline grown by the edge's width outside the paint, so
+                   the hood laid over the bow wears the dark edge the body wears there and no line where the outline
+                   runs through his paint.
 
 No number is typed here: the widths, the colours and the contour's alpha are read from
 src/world/bodies/plan-lines.json (made from game-plan/ by plan-lines.mjs) and the size from part.json.
-It ends by writing the mark's trail (the lead's mail of Dec 3, 1:30 AM MT): on each frame of part.json the word
-`from`, the tool's untouched file its key was cut from (keys/index.json, `sheet`), which the pack hashes into
-pack.json; and marks.json, each made file with that original's path and sha256.
+It ends by writing the mark's trail (the lead's mail of Dec 3, 1:30 AM MT): marks.json, each made file with the path
+and sha256 of the tool's untouched file it was cut from (the word `from` of its frame of part.json, which
+make-part.py writes and the pack hashes into pack.json).
 Not done: the plan's line on narrow gaps (no dark in ground bracketed by paint within two pixels).
 """
 import json, os
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -64,14 +70,34 @@ def main():
     dark, pale = np.array(rgb('edge_dark_rgb'), float), np.array(rgb('edge_ivory_rgb'), float)
     for sub in ('edge', 'flash'):
         os.makedirs(os.path.join(HERE, sub), exist_ok=True)
-    names = sorted(n[:-4] for n in os.listdir(os.path.join(HERE, 'keys')) if n.endswith('.png'))
-    for name in names:
-        im = np.array(Image.open(os.path.join(HERE, 'keys', name + '.png')).convert('RGBA'))
+    plain = [f for f in PART['frames'] if not f['name'].startswith('edge-')]
+    hood = next((f for f in plain if f['name'] == 'hood-1'), None)
+    hood_mask = None
+    if hood is not None:
+        # the hood: the braced stance's own pixels inside the outline; written before its edge is made
+        body = Image.open(os.path.join(HERE, 'layers', 'body.png')).convert('RGBA')
+        mask = Image.new('L', body.size, 0)
+        ImageDraw.Draw(mask).polygon([tuple(p) for p in json.load(open(os.path.join(HERE, 'layers.json')))['hood']['polygon']], fill=255)
+        hood_mask = np.array(mask) > 0
+        px = np.array(body)
+        px[~hood_mask] = 0
+        Image.fromarray(px, 'RGBA').save(os.path.join(HERE, 'layers', 'hood.png'), optimize=True)
+    names = []
+    for frame in plain:
+        name = frame['name']
+        names.append(name)
+        # the hood's edge is the body's own edge there, not the edge of the cut-out
+        src = 'layers/body.png' if name == 'hood-1' else frame['file']
+        im = np.array(Image.open(os.path.join(HERE, src)).convert('RGBA'))
         a = im[..., 3].astype(float)
         m = a >= level
         # the signed distance to the contour in pixels: above 0 inside the paint
         s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
         cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory) * pale_share
+        if name == 'hood-1':
+            near = ndimage.binary_dilation(hood_mask, iterations=int(np.ceil(outside)) + 1)
+            cd, ci = cd * near, ci * near
+            im = np.array(Image.open(os.path.join(HERE, frame['file'])).convert('RGBA'))
         total = np.clip(cd + ci, 0, 1)
         out = np.zeros_like(im)
         w = np.maximum(cd + ci, 1e-9)[..., None]
@@ -91,26 +117,19 @@ def main():
 
 
 def trail(names):
-    """Each made file's original: `from` on the frames of part.json, and marks.json (path and sha256)."""
+    """Each made file's original: marks.json (path and sha256), by the word `from` of the frames of part.json."""
     import hashlib
-    index = json.load(open(os.path.join(HERE, 'keys', 'index.json')))['keys']
     part_dir = os.path.relpath(HERE, ROOT).replace(os.sep, '/')
     marks = {}
-    for name in names:
-        sheet = index[name]['sheet']
-        sha = hashlib.sha256(open(os.path.join(HERE, sheet), 'rb').read()).hexdigest()
-        if sha != index[name]['sheetSha256']:
-            raise SystemExit(f'{name}: {sheet} is not the file keys/index.json names (sha256 differs)')
-        for sub in ('keys', 'edge', 'flash'):
-            marks[f'{part_dir}/{sub}/{name}.png'] = {'original': f'{part_dir}/{sheet}', 'sha256': sha}
     for frame in PART['frames']:
-        key = os.path.basename(frame['file'])[:-4]
-        frame['from'] = index[key]['sheet']
-    with open(os.path.join(HERE, 'part.json'), 'w') as f:
-        json.dump(PART, f, indent=2)
-        f.write('\n')
+        if frame['name'].startswith('edge-'):
+            continue
+        sheet = frame['from']
+        sha = hashlib.sha256(open(os.path.join(HERE, sheet), 'rb').read()).hexdigest()
+        for path in (frame['file'], f"edge/{frame['name']}.png", f"flash/{frame['name']}.png"):
+            marks[f'{part_dir}/{path}'] = {'original': f'{part_dir}/{sheet}', 'sha256': sha}
     with open(os.path.join(HERE, 'marks.json'), 'w') as f:
-        json.dump({'made_by': ['cut-keys.py', 'derive.py'], 'files': marks}, f, indent=1)
+        json.dump({'made_by': ['cut-keys.py', 'cut-layers.py', 'turn-crank.py', 'derive.py'], 'files': marks}, f, indent=1)
         f.write('\n')
 
 

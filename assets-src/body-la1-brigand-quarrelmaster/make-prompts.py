@@ -313,6 +313,72 @@ COUNT = ("Check before finishing. The bolt heads: count them in figure 1, in fig
          "crossbow's back end, whole.")
 
 
+# The body keys WITHOUT the bow and without the arms (Dec 5, 2026; the lead's word of 4:17 AM MT: "rest, entry and
+# flinch asked again without the bow", and of 4:34 AM MT: the level layer is the one bow layer from 45 down to 90 up).
+# In the game the bow layer with both arms is laid over each of these at the key's shoulder.
+BARE = ("WITHOUT THE CROSSBOW AND WITHOUT HIS ARMS. There is no crossbow, no crank handle and no bolt anywhere in "
+        "these figures (the bolts in the quiver on his hip stay). There is no arm in them: no upper arm, no elbow, no "
+        "forearm, no leather bracer, no glove, no hand. The cloak's ragged shoulder mantle lies closed over both "
+        "shoulders like a short cape and nothing comes out from under it. Everything the crossbow and the arms hide "
+        "in figure 1 is painted whole: the front of his chest in the brown leather jerkin under the cloak's "
+        "gold-edged collar, his belly, the whole broad studded belt with its brass buckle, and the front of the cloak "
+        "hanging from the shoulders down to the hips. He looks like the same brigand with his cloak drawn round him.")
+
+SCALE_BARE = ("One scale: his hood, his head, his body and his boots are exactly the same size in every figure as in "
+              "figure 1; he is never drawn larger or smaller from figure to figure.")
+
+WHY_BARE = ("These pictures are the body layers of a paper-doll game sprite: in the game the crossbow, with the two "
+            "arms that hold it, is laid over the body as its own layer. So after figure 1 the body is painted "
+            "in each pose " + BARE)
+
+BARE_REST = ("The pictures, left to right:\n" + FIRST + "\n"
+             "Figures 2 to 5 are the armless body in his resting stance and in his flinch. In all four he keeps the "
+             "braced wide stance, the build and the height of figure 1: knees a little bent, shoulders a little "
+             "hunched, and the top of his hood at exactly the same height as the top of figure 1's hood, never "
+             "higher. He does not stand up tall.\n"
+             "2. Rest one: the stance of figure 1, the boots in the same places; the hooded head lifted a little and "
+             "turned to watch to the right, eyes narrowed over the mask.\n"
+             "3. Rest two, a half step sideways: the weight on the rear leg, the front boot lifted a little off the "
+             "ground and swung toward the viewer in a small careful side step, the cloak's hem swaying with it; the "
+             "head still watching to the right.\n"
+             "4. Rest three: both boots down again in the stance of figure 1; the hooded head bent down a little, "
+             "looking down in front of his own chest; the shoulders sunk a little as he breathes out.\n"
+             "5. The flinch, as a blow from the right strikes him: the boots stay where they are; his head and the "
+             "green hood are snapped back and up, away from the right, the chin lifted, the shoulders thrown back, "
+             "the back arched a little, the cloak's hem kicked forward.")
+
+BARE_WALK = ("The pictures, left to right:\n" + FIRST + "\n"
+             "Figures 2 to 5 are the armless body in the four keys of his wary walk toward the right. From the belt "
+             "up all four are the same: the body of figure 1, the hooded head watching to the right. Only the legs "
+             "differ, and the ragged hem of the cloak sways a little differently in each. The knees stay a little "
+             "bent in all four and the top of the hood reaches almost the same height in all five figures: he never "
+             "crouches low and never stands tall.\n"
+             "2. Contact A: the leg on the viewer's side is the front leg, its boot planted out to the right, heel "
+             "down; the far-side leg trails behind to the left, its heel lifted.\n"
+             "3. Passing A: he stands on the leg of the viewer's side, directly under the body; the far-side leg is "
+             "lifted and bent, passing beside it, its boot off the ground. The feet are close together.\n"
+             "4. Contact B, the opposite of figure 2: the leg on the viewer's side has stayed behind and is now the "
+             "trailing leg, stretched back to the LEFT with its heel lifted, so that the near boot stands at the far "
+             "left of the figure; the far-side leg is planted in front, to the RIGHT, and of it only the shin and a "
+             "darker boot show past the near thigh.\n"
+             "5. Passing B: he stands on the far-side leg under the body; the leg of the viewer's side is lifted in "
+             "front of him, the knee raised and bent, its boot clear off the ground.\n"
+             "The stride of figures 2 and 4 is equally wide, a measured step and not a lunge.")
+
+BARE_ENTRY = ("The pictures, left to right:\n" + FIRST + "\n"
+              "Figures 2 to 4 are the armless body in the keys of his arrival, in order: he vaults in from the left, "
+              "lands, and rises.\n"
+              "2. The vault: he is in the air, in mid-leap toward the right, both boots clear off the ground line by "
+              "the height of his own shin, the knees tucked up under him, the body leaning forward, the hooded head "
+              "looking ahead to the right; the ragged green and gold cloak flares up and out behind him to the left "
+              "like a spread wing.\n"
+              "3. The landing: he has landed in a deep crouch, both boots flat on the ground line, the knees bent so "
+              "far that his hips are level with his knees, the back rounded, the hooded head down; the cloak is "
+              "still settling, its hem lifted a little behind him.\n"
+              "4. He rises: coming up out of the crouch, the legs half straightened in a wide stance, the chest "
+              "lifting, the head lifting to look to the right.")
+
+
 PROMPTS = {
     't1_move.png': '\n\n'.join([WHO, sheet(5), MOVE, GEAR]),
     't1_rest.png': '\n\n'.join([WHO, sheet(4), REST, GEAR]),
@@ -327,6 +393,9 @@ PROMPTS = {
     't1_aim_down.png': '\n\n'.join([WHO, layers(3), WHY, AIM_DOWN, GEAR_LAYER, SCALE]),
     't2_aim_up.png': '\n\n'.join([WHO, layers(3), WHY, AIM_UP_2, GEAR_LAYER, COUNT, SCALE]),
     't2_aim_down.png': '\n\n'.join([WHO, layers(3), WHY, AIM_DOWN_2, GEAR_LAYER, COUNT, SCALE]),
+    't1_bare_rest.png': '\n\n'.join([WHO, layers(5), WHY_BARE, BARE_REST, SCALE_BARE]),
+    't1_bare_walk.png': '\n\n'.join([WHO, layers(5), WHY_BARE, BARE_WALK, SCALE_BARE]),
+    't1_bare_entry.png': '\n\n'.join([WHO, layers(4), WHY_BARE, BARE_ENTRY, SCALE_BARE]),
 }
 
 if __name__ == '__main__':

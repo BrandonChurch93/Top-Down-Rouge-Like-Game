@@ -1,15 +1,47 @@
 #!/usr/bin/env python3
-"""Writes part.json from keys.json and keys/index.json: every key, its edge and its flash as a frame, each with the
-tool's untouched file it was cut from; the sets the painter asks by clip. Run after cut-keys.py, before derive.py.
+"""Writes part.json from keys.json, keys/index.json, layers.json and layers/index.json: every key and every layer
+as a frame with its edge, each with the tool's untouched file it was cut from; the sets the painter asks by clip;
+and the layers' numbers the painter reads (src/world/bodies/big/layers.json).
+Run after cut-keys.py, cut-layers.py and turn-crank.py, before derive.py.
+
 The size is the class's drawn length, read from the plan's table by its row, not typed: game-plan/BALANCE-feel.md,
-table Enemy class, row Boss, column Drawn length (L)."""
-import json, os, re
+table Enemy class, row Boss, column Drawn length (L).
+
+THE FRAMES
+  <clip>-<n>     a body key: without bow and arms (move, rest, flinch, entry, brace), or whole with the bow baked in
+                 (keys.json, `whole`: death, open). Its anchor is the part's: the feet.
+  brace-1        the braced stance he shoots from: layers/body.png.
+  bow-<n>        the level layer, the crossbow with both arms, in the four pictures of the crank's turn. ITS ANCHOR IS
+                 THE SHOULDER (layers/index.json, bow.pivot), so the painter turns it about that point.
+  bowdown-1      the layer of a steep aim down the screen, the same anchor.
+  hood-1         the braced stance's own hood again (derive.py cuts it by the outline of layers.json), laid over the
+                 bow so that a raised bow passes behind his head. The feet's anchor: it lies where the body lies.
+  edge-<frame>   the dark edge of each.
+
+THE LAYERS' NUMBERS (src/world/bodies/big/layers.json, this part's row), in L of the picture's own space (x toward his
+facing, y down) and radians (0 toward his facing, above 0 down the screen):
+  pivotL         the shoulder from the feet, in the braced stance
+  keys           the shoulder's place in each other body key that wears the bow, as a move from the braced stance's:
+                 by how far the hood's top stands from the braced stance's hood top (the middle of the highest eighth
+                 of the key's paint), MEASURED here on the cut keys
+  level, down    each layer's painted aim and its mouth from the shoulder as painted (the middle bolt's tip)
+  handOver, ease, rest, kick, dip, tip   the picks of layers.json, in radians
+  crankTurn      the frames of one turn of the crank, in order
+"""
+import json, math, os
+import numpy as np
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 SPEC = json.load(open(os.path.join(HERE, 'keys.json')))
 INDEX = json.load(open(os.path.join(HERE, 'keys', 'index.json')))['keys']
+LSPEC = json.load(open(os.path.join(HERE, 'layers.json')))
+LAYERS = json.load(open(os.path.join(HERE, 'layers', 'index.json')))
 BODY_ID, FORM, CLASS = 'enemy_la1_brigand_quarrelmaster', 'boss', 'Boss'
+OUT = 'src/world/bodies/big/layers.json'
+TOP_SHARE = 0.12     # the hood's top: the middle of the paint of the highest eighth of a key, about
+FIRM = 128
 
 
 def drawn_length():
@@ -26,18 +58,35 @@ def drawn_length():
     raise SystemExit('the plan gives no drawn length for ' + CLASS)
 
 
+def hood_top(path):
+    a = np.asarray(Image.open(path).convert('RGBA'))[..., 3] > FIRM
+    ys = np.where(a.any(axis=1))[0]
+    y0, tall = int(ys[0]), int(ys[-1]) + 1 - int(ys[0])
+    xs = np.where(a[y0:y0 + int(tall * TOP_SHARE)].any(axis=0))[0]
+    return np.array([(int(xs[0]) + int(xs[-1]) + 1) / 2, y0])
+
+
 def main():
     L, line = drawn_length()
+    px_l = SPEC['reference']['heightPx'] / L
+    whole = SPEC.get('whole', [])
     names = [n for sheet in SPEC['sheets'].values() for n in sheet if n not in ('cal', 'unused')]
-    frames, sets = [], {}
-    # The key's white shape (flash/<key>.png) is no frame of the part since Dec 4, 2026, 11:18 PM MT (the lead's ruling): the
-    # painters make it at the draw from the key's own frame (src/world/bodies/big/shape.ts), so no sheet holds it. The file
-    # is still written beside the key and held to the key byte for byte (tests/world/bodies/big/flash.test.ts).
-    for sub, pre in (('keys', ''), ('edge', 'edge-')):
-        for n in names:
-            frames.append({'name': pre + n, 'file': f'{sub}/{n}.png', 'from': INDEX[n]['sheet']})
-    for n in names:
-        sets.setdefault(n.rsplit('-', 1)[0], []).append(n)
+    pivot = LAYERS['bow']['pivot']
+    plain = [{'name': n, 'file': f'keys/{n}.png', 'from': INDEX[n]['sheet']} for n in names]
+    plain.append({'name': 'brace-1', 'file': 'layers/body.png', 'from': LAYERS['body']['sheet']})
+    for name, made in LAYERS['crank']['frames'].items():
+        plain.append({'name': name, 'file': made['file'], 'from': LAYERS['bow']['sheet'], 'anchor': pivot})
+    plain.append({'name': 'bowdown-1', 'file': 'layers/bow-down.png', 'from': LAYERS['bowDown']['sheet'], 'anchor': LAYERS['bowDown']['pivot']})
+    plain.append({'name': 'hood-1', 'file': 'layers/hood.png', 'from': LAYERS['body']['sheet']})
+    frames = list(plain)
+    for f in plain:
+        edge = {'name': 'edge-' + f['name'], 'file': f"edge/{f['name']}.png", 'from': f['from']}
+        if 'anchor' in f:
+            edge['anchor'] = f['anchor']
+        frames.append(edge)
+    sets = {}
+    for f in plain:
+        sets.setdefault(f['name'].rsplit('-', 1)[0], []).append(f['name'])
     for keys in sets.values():
         keys.sort(key=lambda n: int(n.rsplit('-', 1)[1]))   # a clip's keys by their number, whichever sheet holds them
     part = {
@@ -54,7 +103,41 @@ def main():
     with open(os.path.join(HERE, 'part.json'), 'w') as f:
         json.dump(part, f, indent=2)
         f.write('\n')
+
+    # the layers' numbers for the painter
+    foot = np.array([SPEC['canvas']['footX'], SPEC['canvas']['footY']], float)
+    brace_top = hood_top(os.path.join(HERE, 'layers', 'body.png'))
+    moves = {}
+    for n in names:
+        if n.rsplit('-', 1)[0] in whole:
+            continue
+        d = (hood_top(os.path.join(HERE, 'keys', n + '.png')) - brace_top) / px_l
+        moves[n] = [round(float(d[0]), 4), round(float(d[1]), 4)]
+
+    def layer(row):
+        p, tip, start = np.array(row['pivot'], float), np.array(row['mouth'], float), np.array(row['lineFrom'], float)
+        along = tip - start
+        m = (tip - p) / px_l
+        return {'paintedRad': round(math.atan2(along[1], along[0]), 5), 'mouthL': [round(float(m[0]), 4), round(float(m[1]), 4)]}
+
+    aims, rad = LSPEC['aims'], math.radians
+    row = {
+        'pivotL': [round(float(v), 4) for v in (np.array(pivot, float) - foot) / px_l],
+        'keys': moves,
+        'level': layer(LAYERS['bow']), 'down': layer(LAYERS['bowDown']),
+        'handOverRad': round(rad(LSPEC['handOverAt']['down']), 5), 'easeRad': round(rad(LSPEC['ease']['overDeg']), 5),
+        'restRad': round(rad(aims['restLowDeg']), 5), 'kickRad': round(rad(aims['kickDeg']), 5),
+        'dipRad': round(rad(aims['dipDeg']), 5), 'tipRad': round(rad(aims['tipDeg']), 5),
+        'crankTurn': [f'bow-{k}' for k in LAYERS['crank']['turn']],
+    }
+    out = os.path.join(ROOT, OUT)
+    kept = json.load(open(out)) if os.path.exists(out) else {'note': 'MADE BY assets-src/<part>/make-part.py of each body painted in layers, from its layers.json and layers/index.json. Never edit by hand.', 'parts': {}}
+    kept['parts'][os.path.basename(HERE)] = row
+    with open(out, 'w') as f:
+        json.dump(kept, f, indent=1)
+        f.write('\n')
     print(len(frames), 'frames,', len(sets), 'sets,', L, 'L at line', line)
+    print(json.dumps(row))
 
 
 if __name__ == '__main__':

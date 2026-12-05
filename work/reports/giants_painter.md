@@ -1,3 +1,17 @@
+## Dec 5, 2026, the Brigand Quarrelmaster cut in layers (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:47 AM MT of Dec 5 (3,015 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. No code of the game changed but one new file of numbers, `src/world/bodies/big/layers.json`, which nothing reads yet; no test was run on this sha; it is handed for no landing and no mail goes with it.
+- The lead's ruling of 4:34 AM MT on the third sheet (78bf33e6bd0fd95576849f37536995ed4dc40ebb): up the screen one layer (the level layer from 45 down to 90 up; body, bow, hood), the up layer not used; the easing down as laid; no third take of an aim; next the crank's layer, then rest, entry and flinch without the bow, the death and the opening cut whole.
+- A LOOK FINDING FOR PHASE 3, by the lead's words: at 75 and 90 up no arm shows under the raised bow (a fresh eye may read the bow as standing on his hood); its cure, if Brandon's eye asks, is a small layer of two raised forearms under the hood at steep aims, one take, not now.
+- MADE: takes 14, 15 and 16 (`gpt_image_2_6_flare`, 4:36 AM MT), the body without bow and arms at rest and struck, walking, entering; each good at its first take. Takes of this boss: 16.
+- MEASURED: `part.json` holds 46 frames in 10 sets (move 4, rest 3, flinch 1, entry 3, death 3, open 2, brace 1, bow 4, bowdown 1, hood 1) and the dark edge of each; the pale line at strength 0. The handle lifted by `turn-crank.py` is 2,045 px of the canvas; the three turned pictures differ from the layer as painted in 2,665, 2,830 and 3,315 px. The shoulder in the braced stance: 0.25 L behind the feet's middle, 1.50 L above.
+- MY PICK, a question to the lead at the next hand-in: the crank by NO take; the handle painted on the level layer is turned by script, four frames of the level layer. To undo: one take.
+- NOT DONE: the painter and its tests; a picture of the layers in the game; the keys of Fall Back and of the Crank Wind; the flinch's second and third key and the entry's fourth are the code's on the layers, not yet written; the stronger form; the mouth's place is not yet told to the effects' painter.
+
 ## Dec 5, 2026, the Brigand Quarrelmaster's third sheet (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 4:32 AM MT of Dec 5 (3,000 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
