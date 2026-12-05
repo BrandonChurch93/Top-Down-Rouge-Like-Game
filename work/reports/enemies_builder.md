@@ -1,6 +1,41 @@
 # Report of /root/enemies_builder (D), newest on top
 
-## Dec 4, 2026, 9:23 PM MT. D MARCH 1 (agent/enemies-march): R126, the exact cut of the march; the beat not built
+## Dec 4, 2026, 10:02 PM MT. D MARCH 1, THE HAND-IN (agent/enemies-march): R126 on the landed main, by merges; the second whole run alone, all green
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine; the merges bring the trial's and main's).
+For T44. What is built, its tests and the measures behind it stand as in the section below; this section
+names what came after 9:22 PM MT. (The heading below read 9:23 PM MT; the clock I had read was 9:22:45 PM.)
+
+1. THE TRIAL'S HEAD MOVED during the first whole run to the join e19d8229b12ffb97d7d5cd726feb5cdfbeaec1f9 (the
+   stored rides made anew on it). Merged as a1aaff6e6ea02f1f7635cbd9970a0fced7a60e74. T43 landed at 9:28 PM
+   MT as main e72159e3 (the tree of e19d8229); main then moved to aad6367d97d430eb96b43568613295a3f8cc0951
+   (the lead's update 27: kit/CLOCK.json, kit/PROGRESS.md, kit/REQUESTS.md and five files of work/lead/; no
+   path of src/ or tests/). Merged as dabb0e3ed70b1600ba5576e856cb1a7b2ac1d7f4, whose message names e72159e3:
+   it holds e72159e3 and aad6367d both. Not amended (never rewritten); said here instead.
+2. MEASURED on a1aaff6e, THE SECOND WHOLE RUN, ALONE (nothing beside it on the machine: I read mails and
+   polled the wait), niced: `npm test` 9:23:49 PM to 10:00:48 PM MT, 2,219 s of vitest: 1,126 files, 1,126
+   passed, 0 failed; 17,769 tests: 17,670 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo. `npm run
+   build` after it, alone: EXIT 0. The three red files of the first run (the cut's expected red) are green on
+   the join.
+3. MEASURED on dabb0e3e (the handed tree; over a1aaff6e it differs by the eight files of 1 alone): `npx tsc
+   --noEmit` 0; tests/tools (the tests that read the kit's files), 10:01:41 PM MT: 17 files, 358 passed, 1
+   skipped, 14 s. The whole run was NOT run again on dabb0e3e: STATED, not measured, that three files of the
+   kit and five of work/lead/ move no other test.
+4. THE STORED RIDES (the lead's (iii)), MEASURED in the whole run of 2: the nine stored rides of the trial
+   (replays/ 3, judged/ 6, made anew on the join) replay equal on my sha at every checkpoint and at the end
+   (tests/capture/judged-ride.test.ts and the stored-rides tests green; none red, none skipped for its data
+   set). All nine are LA1.1, an Open Field, where the cut never acts; the four walled rides of the section
+   below (bare against mine, equal end hashes) are the measure where it does.
+5. DISK: 8.1 GB free of 25 GB at 10:01 PM MT (df). No clone or tree made for this rev beyond /tmp/wtm.
+
+PICKS: 168 in 23 files of mine; none added or taken by this rev.
+
+NOT DONE, in the lead's order of 8:57 PM and 9:30 PM MT: O1100 question 2 (the event's slot, a rev of its
+own, next); O1171 (enemyHit copies the request's source); the O1191 measure (a brood's circle laid before a
+ring locks); the O224 line (Cinder Fall never at a called guard's death). Also as below: the beat (ruled
+out), the second exact cut (not now), R89, O1035's count, ENEMIES 29, O878.
+
+## Dec 4, 2026, 9:22 PM MT. D MARCH 1 (agent/enemies-march): R126, the exact cut of the march; the beat not built
 
 MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). For T44. Code tip
 93449ca8d6884964825d0e8eca8cdb16318e3007; this report is the one commit over it. The branch was cut from
