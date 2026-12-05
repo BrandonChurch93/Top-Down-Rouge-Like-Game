@@ -1,4 +1,98 @@
+## Dec 5, 2026, the Brigand Quarrelmaster in the game: his painter, his sheets at play, the box of a dying big body (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 5:36 AM MT of Dec 5 (3,064 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. Boss 1 of the standing order of 3:44 AM MT. Made on main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (the merge-base of this sha and origin/main, read at 5:32 AM MT).
+- MADE: `src/world/bodies/big/layered.ts` (the painter of a body in layers: shadow, body key and its dark edge, weapon and its dark edge, hood, the flash over body and weapon) and `src/world/bodies/big/quarrelmaster.ts` (his clips on the Marksman's kit; the bow about the shoulder by the item's `angle`); his line in `src/world/bodies/big/index.ts`, held in WAITING until pack la1 holds his frames; `keys.json`, `tops.json`; the dev tools told a layered body (`dev/dev.ts`, `dev/still.mjs`: `--pack kept`, the mode `rules` gives the item the angle of the body's own act.dir).
+- O1098, ORDERED at 3:53 AM MT: `bigDeathBoxL(look, form, size?, frames)` in `src/world/bodies/big/index.ts`: the box of a dying big body's first death key about the item's place at facing 1, in L, scaled by size over the painted radius, and the ticks its death lasts; null for a look or form that is not mine, for a body in WAITING and where the pack holds no such key. It stands for /root/bodies_builder to read as its `bodyTopL` reads my TOPS; its own `deathBoxL` answers null for a big body today. MY PICK: the box is the first death key's, though through the hitstop the body holds the pose of the tick it died.
+- MEASURED, tests: `npx vitest run tests/world/bodies/big` on 03cf63614dac9a21471635373c01a3b20b7ecb60: 523 passed, 12 failed, 21 skipped of 556 in 22 files; `quarrelmaster.test.ts` 26 of 26, `death-box.test.ts` 5 of 5. The 12 reds are the ones this folder has shown since the committed pack fell behind the parts: 11 of `top.test.ts` ("holds every frame of the committed sheet, and the sheet reaches it") and 1 of `packed.test.ts` (the Houndmaster's line); none is the Quarrelmaster's. `npx tsc --noEmit -p .` exit 0, no line; `keys.mjs --check` and `tops.mjs --check` both say the files are the parts' (19 parts).
+- MEASURED, at play: a ride of LA1.4 recorded on this tree and played again in the wide window, his first fight; three clips of the game's own frames, one a step of the rules (300, 300 and 180 frames); four sheets under `assets-src/body-la1-brigand-quarrelmaster/proof/`, each proved before it was written (no two neighbours of a row one picture; the pair's two stills differ in 4,601 px of 430x280). The pack is a private one under `out/` made from this tree's parts: the committed pack la1 does not hold his frames.
+- SEEN (STATED, my eye, on the clips and the sheets at 100 and 300 percent): at rest the bow lies low; a tell swings it to the aim in one move, no pop; the strike kicks; in the Tracking Burst the bow stands at each new line; a hit whitens body and bow as one shape; the Fall Back reads as a leap and a landing crouch; the opening reads as a man bent over his crank. The blue ring at his feet in the opening is the scene's and hides his boots.
+- THE AIM SHOWS IN THE GAME ONLY ONCE THE SCENE WRITES IT: main's scene gives the item no angle today, so on main his bow lies level in every tell (the pair sheet shows both). /root/scene_builder's be19d5d4043cad33a40f4be0b5b98acaa076afc9 (agent/scene-t47) writes it; not on main at 5:32 AM MT.
+- THE LEAD'S TWO CODE LINES of 4:17 AM MT: (a) the facing is the scene's (its `facing_flip_deadzone`), the painter turns nothing over; (b) the hand-over is not crossed back and forth because the rules lock a tell's aim and the bow at rest and walking is held low whatever the aim.
+- A LOOK FINDING FOR PHASE 3, by the lead's words: at 75 and 90 up no arm shows under the raised bow (a fresh eye may read the bow as standing on his hood); its cure, if Brandon's eye asks, is a small layer of two raised forearms under the hood at steep aims, one take, not now.
+- MY PICKS, each a question to the lead (the recipe's PICKS, first line, names them with the card's lines): the crank by no take; rest 30 degrees low, kick 12, dip 15, the jam's tip 40; the shoulder by the hood's top; walking with the bow low against the card's l.50; the Fall Back on the entry's keys, the bag not painted; the crank's spin in the Bolt Fan's recovery alone; the jam by the flinch's key and a tipped bow; no turn drawn between two lines of a burst; the top a bound for every aim.
+- THE CARD'S PROPS AND MARKS I LEAVE, and whose I think each is: the stakes (the floors'); the bolts, the lines on the floor, the landing rings, the caltrop patch, the death's spray, the crank's glint (the effects'). The lane's mark starts at his feet while the bow's mouth is at shoulder height: the effects' painter has the mouth's place (told at 5:09 AM MT).
+- TAKES of the Quarrelmaster: 16, all `gpt_image_2_6_flare`; none since 4:36 AM MT.
+- NOT DONE: no death, flinch or jam shown at play (none came in the clips; the keys are on the dev page's strip); the upright phone at play; his stronger form (the Bolt Wall's keys); the forearms' layer; the Houndmaster's sheet at play and the Rammer's flash frames (both wait on the main that follows T46 by name).
+
+## Dec 5, 2026, the Brigand Quarrelmaster cut in layers (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:47 AM MT of Dec 5 (3,015 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. No code of the game changed but one new file of numbers, `src/world/bodies/big/layers.json`, which nothing reads yet; no test was run on this sha; it is handed for no landing and no mail goes with it.
+- The lead's ruling of 4:34 AM MT on the third sheet (78bf33e6bd0fd95576849f37536995ed4dc40ebb): up the screen one layer (the level layer from 45 down to 90 up; body, bow, hood), the up layer not used; the easing down as laid; no third take of an aim; next the crank's layer, then rest, entry and flinch without the bow, the death and the opening cut whole.
+- A LOOK FINDING FOR PHASE 3, by the lead's words: at 75 and 90 up no arm shows under the raised bow (a fresh eye may read the bow as standing on his hood); its cure, if Brandon's eye asks, is a small layer of two raised forearms under the hood at steep aims, one take, not now.
+- MADE: takes 14, 15 and 16 (`gpt_image_2_6_flare`, 4:36 AM MT), the body without bow and arms at rest and struck, walking, entering; each good at its first take. Takes of this boss: 16.
+- MEASURED: `part.json` holds 46 frames in 10 sets (move 4, rest 3, flinch 1, entry 3, death 3, open 2, brace 1, bow 4, bowdown 1, hood 1) and the dark edge of each; the pale line at strength 0. The handle lifted by `turn-crank.py` is 2,045 px of the canvas; the three turned pictures differ from the layer as painted in 2,665, 2,830 and 3,315 px. The shoulder in the braced stance: 0.25 L behind the feet's middle, 1.50 L above.
+- MY PICK, a question to the lead at the next hand-in: the crank by NO take; the handle painted on the level layer is turned by script, four frames of the level layer. To undo: one take.
+- NOT DONE: the painter and its tests; a picture of the layers in the game; the keys of Fall Back and of the Crank Wind; the flinch's second and third key and the entry's fourth are the code's on the layers, not yet written; the stronger form; the mouth's place is not yet told to the effects' painter.
+
+## Dec 5, 2026, the Brigand Quarrelmaster's third sheet (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:32 AM MT of Dec 5 (3,000 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. No code of the game changed; no test was run on this sha; it is handed for no landing.
+- The lead's ruling of 4:27 AM MT on the second sheet (f811943c680d770f317504e5213de9bf1261c82a): hand-over up at 30 and down at 45, yes; takes 12 and 13, yes; the hood a third small layer, yes; the steps at 75 and 90 up shown again with the retake, the mouth's jump named, the easing my pick.
+- MADE: takes 12 and 13 (`gpt_image_2_6_flare`): the two painted aims again. `third-sheet.py`: four sheets under `assets-src/body-la1-brigand-quarrelmaster/proof/`, made on the tree 70279b4876eae785a724f2e031be1d2f6b9abdea (it holds main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf).
+- MEASURED: the mouth's jump at the hand-over, the level layer to the second take: up 0.172 L (the first take 0.31), down 0.064 L (the first take 0.19). The bow's head across: the level layer 203 px of the canvas, the second take up 150, down 168: the retakes did not cure the size. The second take up has four bolt heads again; its crank is in the layer. The second take down has five heads and no crank.
+- FOUND (STATED, my eye): up the screen the LEVEL layer with the hood laid over it keeps his face, the bow's full size and five heads at every step from 30 to 90: one layer, no hand-over, no pop. At 75 and 90 up the bow stands above his hood, held over his head. Down the screen the hand-over at 45 stands; at 75 and 90 the bow lies across his shins.
+- MY PICKS, each a question to the lead: up the screen one layer (the level layer, the hood over the bow at every aim), the up layer not used; the easing down by a shift that fades over 15 degrees.
+- TAKES of the Quarrelmaster: 13 (the walk 1, the rest 2, the entry 1, the flinch 1, the death 1, the opening 1, the body layer 1, the bow layer 1, the aim up 2, the aim down 2).
+- NOT DONE: nothing cut for the game; no crank layer; no key but the walk and the rest; no code of his; no ride of his fight; the Houndmaster's sheet at play and the Rammer's flash frames (both wait on the main that follows T46 by name).
+
+## Dec 5, 2026, the Brigand Quarrelmaster's second sheet (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:25 AM MT of Dec 5 (2,993 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. No code of the game changed; no test was run on this sha; it is handed for no landing.
+- The lead's ruling of 4:17 AM MT on the pivot proof (183452695b6e2b7af851e2d9ab747f8e90338294): the level layer turns 30 up to 30 down; the two spare takes for the bow aimed up and aimed down on the same body; then the second sheet at steps of 15 from 30 to 90 either way.
+- MADE: two takes (`gpt_image_2_6_flare`, one each): the bow with both arms painted aiming up the screen and aiming down it, each lifted off a whole man of its own sheet. `cut-layers.py` lays both on the keys' canvas about the level layer's pivot; `handover-proof.py` lays the level layer and the painted aim at 30, 45, 60, 75 and 90 degrees up and down, on the palest and the darkest floor, both windows at 100 percent and the wide at 300: four sheets under `assets-src/body-la1-brigand-quarrelmaster/proof/`, made on the tree d4eb31e2b3aa27ff9489af1d4606a8544f8f6ea3 (it holds main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf).
+- THE HAND-OVER I FIND (STATED, my eye): up at 30, down at 45. The level layer fails at 45 up (the stock on his mask) and at 60 down (the crank over his shoulder, the bow across his thigh).
+- MEASURED: the painted bows' heads are 154 px (up) and 166 px (down) across on the canvas, the level bow's 203; the mouth jumps 0.31 L at the hand-over up and 0.19 L at the hand-over down; the up layer shows four bolt heads; neither painted layer holds a crank.
+- STATED: over the upright body the up layer's arms hide his head; on the sheet the body's hood is laid again over the layer (a polygon of mine), and his face is seen at every step.
+- TAKES of the Quarrelmaster: 11 (the walk 1, the rest 2, the entry 1, the flinch 1, the death 1, the opening 1, the body layer 1, the bow layer 1, the aim up 1, the aim down 1).
+- MY PICKS, each a question to the lead: the hand-over up at 30 and down at 45; the two painted aims taken again, one take each, at the level bow's size with five heads, a crank and the head upright (I build on it); the hood kept as a small layer of its own over the up layer; a rider over a mount as two layers at the run (told to /root/knight_painter at 4:17 AM MT).
+- From /root/scene_builder at 4:19 AM MT (STATED, its sha be19d5d4043cad33a40f4be0b5b98acaa076afc9, not handed in): an enemy's item holds its aim in `angle`, radians, 0 to the right, clockwise positive, not mirrored by `facing`; 0 also where there is no aim.
+- NOT DONE: nothing cut for the game; no crank layer; no key but the walk and the rest; no code of his; no ride of his fight; the Houndmaster's sheet at play (waits on the main that follows T46 by name); the Rammer's flash frames out of his part.json (the same).
+
+## Dec 5, 2026, the Brigand Quarrelmaster's pivot proof (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:13 AM MT of Dec 5 (2,981 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. No code changed; no test was run on this sha; it is handed for no landing.
+- The lead's ruling of 4:02 AM MT on the first sheet (0ca32d437197e63f1f6b577883237a49ccd0bba2): his size by his height, yes; the bow apart, on a pivot at the shoulder (the card's l.50), not my three painted aims; the proof of the pivot first.
+- MADE: two takes (`gpt_image_2_6_flare`, one each, both good at the first): the body without bow and arms, and the bow with both arms and a cap of the cloak. `cut-layers.py` lays both on the keys' canvas; `pivot-proof.py` turns the bow to -90, -60, -30, 0, 30, 60 and 90 degrees over the body, mirrored, at 100 and 300 percent on land 1's painted floor in the wide window and the upright phone, a lane's mark along each line: five sheets under `assets-src/body-la1-brigand-quarrelmaster/proof/`.
+- WHERE IT BREAKS (STATED, my eye): stands at -30, 0, 30; reads at 60 down but for the crank; breaks at -60 and -90 (the stock covers his head) and at 90 (the bow across his own legs). Nothing was laid between 30 and 60.
+- MEASURED: the pivot 0.25 L behind his feet's middle and 1.50 L above them; the mouth 1.16 L from it; at a level aim the mouth is 0.89 L before his feet and 1.27 L above them.
+- HELD, not cut: five takes made between 4:00 and 4:02 AM MT before the ruling came (the rest again, the entry, the flinch, the death, the opening), the bow whole in each.
+- Takes of this boss: 9 (the walk 1, the rest 2, the entry 1, the flinch 1, the death 1, the opening 1, the body layer 1, the bow layer 1).
+- PICKS, each a question to the lead: the level layer turns between 30 up and 30 down, and two painted layers more (up, down) take the rest, the hand-over found on a second sheet; the line on the floor stays the sim's. NOT DONE: the crank as its own layer; any key; any code.
+
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
+
+## Dec 5, 2026, the Brigand Quarrelmaster's first sheet (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 3:59 AM MT of Dec 5 (2,967 working minutes by the clock). MEASURED is what I ran or read on the files; STATED is another's word or a size I did not ride. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ORDER (the lead, 3:44 AM MT, O1162): land 1's Brigand Quarrelmaster, Powder-Badger and Skull-Banner Warchief are mine, each from first sheet to last; first the Quarrelmaster's rest and walk at the game's size on land 1's painted floor beside his approved body, wide and upright phone, 100 and 300 percent, with my own list of faults.
+- MADE: `assets-src/body-la1-brigand-quarrelmaster/`: the approved EN4-2 cut off the approved sheet EN4 (blob f76ea39734c295f3d71a07c89f5e2e79b8474cb8); 2 takes, both `gpt_image_2_6_flare` named in the call (the walk: the scale figure and 4 keys; the rest: the scale figure and 3 keys), both kept; 7 keys cut, the dark edge alone baked (the data's `edge_ivory_strength` is 0); `part.json` of 14 frames; two sheets under `proof/`, a window a sheet. No look take: his approved body stands.
+- MEASURED: wide window 64.92 px a L, the plan's length 120.1 px, the approved figure 120 px, the rest keys 127 to 131 px tall, the walk's 116 to 123; upright phone 96.44 px a L, the plan's 178.4 px, the approved 178, the rest 188 to 194, the walk 172 to 181. Both sheets PROVED by their script: 7 keys, 7 different pictures; every cell differs from its bare floor.
+- STATED: that his own fight is drawn at those sizes (they are the sizes of the fights I rode on LA1.1, LA1.2 and LA4.1; no ride of his fight was made).
+- MY FAULTS, in the order I would mend them: the bow aims one way (the card paints it apart on a pivot, l.50); he stands 6 to 9 percent taller at rest than in the walk; the bow is drawn slimmer at rest and its five heads cannot be counted at 100 percent of the wide window; the walk reads as a march on the spot; the crank does not tick; no shadow, no flash, no code: laid by a script. The whole list: the part's `RECIPE.md`.
+- PICKS (each in `RECIPE.md` with its line): his size by his height (`game-plan/BALANCE-feel.md` l.241; `game-plan/boss-cards/LA1-borderland-keep.md` l.14); the bow whole in the keys, three aims for the tells (l.50); the walk set by the upper body.
+- NOT DONE: every other key of his card; his code; a ride of his own fight; no test was run on this sha, and it is handed in for no landing. The regular Rammer's 27 flash frames leave `part.json` after T46's main (piece (a) of three, the lead's word of 3:53 AM MT); the box of a dying big body (O1098) goes with this boss's hand-in.
+- THE REGULAR RAMMER'S MISSING LINE, settled with the bodies' builder at 3:53 AM MT: one row of PAINTED in `src/world/bodies/index.ts`, the bodies' builder's, red first, for T47, with `assets-src/body-la1-battering-rammer/top.json` written by its test and committed in its sha by my yes.
 
 ## Dec 5, 2026, THE SIX GIANTS OF LANDS 4 AND 5 AT PLAY WITH THE DARK EDGE, ON MAIN 739c642a; THE HOUNDMASTER'S COST; THE WAITING ROW OUT (branch agent/world-giants)
 

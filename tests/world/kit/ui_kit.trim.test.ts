@@ -1,0 +1,252 @@
+// THE TRIM (the lead's ruling of Dec 5, 2026, 2:12 AM MT): "TRIM THE 51 TO THEIR WIDEST DRAW, for T47, ONE sha on
+// T46's landed main: no picture under its widest draw of the table (round up so every slice of binds.json stays a
+// whole px), the slices scaled with it, --check of the table before and after"; and of 2:18 AM MT, (a): "the four
+// icons (resume, restart, quit, close) cut again from their 1254 px takes at their widest draw, in the trims' rev:
+// free and exact".
+//
+// No size is typed here: what is asked is read from the plan pipeline/art/ui_kit.trim.mjs writes from the game's
+// own composer (assets-src/ui-kit/trim/asked.json), what is made from the index assets-src/ui-kit/trim/make.py
+// writes, and both are held to the kit as it is built. THE MEASURE ITSELF (that no trimmed picture is drawn larger
+// than cut in any window) needs the game's composer through vite and is no test of `npm test`: it is the plan's
+// own `--check` (`node pipeline/art/ui_kit.trim.mjs --check`), run by the kit's builder before every hand-in, as
+// the base's table is (the lead, Dec 5, 2026, 2:12 AM MT: "YES while --check is in your list before every hand-in").
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { LARGER_CUT, ROOT, SRC, TRIM_PX, build, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
+import { MEASURED_AS_CUT } from '../../../pipeline/art/ui_kit.trim.mjs';
+
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). */
+const READS_MS = 60_000;
+const ASKED = 'trim/asked.json';
+const INDEX = 'trim/trim.json';
+/** Less than this of a px is no px more (the plan's own hair). */
+const HAIR = 1e-6;
+/** The eight the lead names as the largest of the trim (its mail of 2:12 AM MT), by the file each ships as. */
+const NAMED = ['plate.row', 'card.frame.evolved', 'chest.front.open', 'card.frame.dark', 'stepper.plate', 'chest.front.closed', 'divider', 'card.frame.gold'];
+/** The four icons the lead names to be cut again from their takes (its mail of 2:18 AM MT, (a)). */
+const ICONS = ['icon.resume', 'icon.restart', 'icon.quit', 'icon.close'];
+
+type Sides = { left: number; top: number; right: number; bottom: number };
+type Numbers = { slice?: Sides; caps?: [number, number]; well?: number[] };
+type Line = [number, number];
+type Larger = { row: string; own: { size: [number, number]; caps: [number, number]; original: string; sha256: string } };
+type Asked = { of: string; of_sha256: string; from: [number, number]; scale: number; x: Line[]; y: Line[]; size: [number, number]; rows?: Record<string, Numbers> };
+type Made = Asked & { file: string; sha256: string; well?: number[] };
+type Part = { file: string; kind: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; slice?: Sides; slice_pt?: number; caps?: [number, number]; well?: number[]; well_mask?: string; from?: string; status?: string; trimmed?: { from: [number, number]; of: string; scale: number; before: Numbers; says: string }; narrowed?: unknown; hold?: string };
+
+const read = <T>(path: string): T | null => (existsSync(join(ROOT, SRC, path)) ? (JSON.parse(readFileSync(join(ROOT, SRC, path), 'utf8')) as T) : null);
+const asked = read<{ rows: Record<string, Asked>; recut: Record<string, { high: number; scale: number }>; left?: { file: string; why: string }[] }>(ASKED);
+const index = read<{ rows: Record<string, Made> }>(INDEX);
+const made = build(ROOT) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
+const bare = build(ROOT, { trim: {} }) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
+const parts = made.register.parts;
+const whole = (v: number): number => Math.max(1, Math.ceil(v - HAIR));
+
+describe('the pictures cut wider than any window draws them', { timeout: READS_MS }, () => {
+  it('have a plan, written from the measure, that names the eight largest and the icons cut again', () => {
+    expect(asked, `${SRC}/${ASKED} (run pipeline/art/ui_kit.trim.mjs)`).not.toBeNull();
+    const files = Object.keys(asked!.rows);
+    expect(files.length).toBeGreaterThan(0);
+    for (const name of NAMED) expect(files.some((f) => f.slice('kit/'.length, f.lastIndexOf('.')) === name), `${name} is one of the plan's`).toBe(true);
+    for (const name of ICONS) expect(asked!.recut[name]?.high, `${name} is cut again at a height of the measure`).toBeGreaterThan(0);
+  });
+
+  it('the kit builds with no fault, with its trims and without', () => {
+    expect(made.faults).toEqual([]);
+    expect(bare.faults).toEqual([]);
+  });
+
+  it('every picture of the plan ships at the size the plan asks, made of the file the kit shipped before', () => {
+    expect(index, `${SRC}/${INDEX} (run ${SRC}/trim/make.py)`).not.toBeNull();
+    for (const [file, a] of Object.entries(asked!.rows)) {
+      const m = index!.rows[file];
+      expect(m, `${file} is made`).toBeDefined();
+      const ships = made.files.get(file);
+      expect(ships, `${file} ships`).toBeDefined();
+      expect(sizeOf(ships!, file), `${file} as it ships`).toEqual(a.size);
+      expect(Buffer.from(ships!).equals(readFileSync(join(ROOT, SRC, m!.file))), `${file} is the made file, byte for byte`).toBe(true);
+      // What it was made of is what the kit ships with no trim: the original, or its narrowed file.
+      const was = bare.files.get(file)!;
+      expect(sizeOf(was, file), `${file} before`).toEqual(a.from);
+      expect(Buffer.from(was).equals(readFileSync(join(ROOT, a.of))), `${file} was made of ${a.of}`).toBe(true);
+    }
+    expect(Object.keys(index!.rows).sort()).toEqual(Object.keys(asked!.rows).sort());
+  });
+
+  it('no stretch of a picture between two of its cuts holds fewer px than its widest draw, every cut on a whole px, and none grows', () => {
+    for (const [file, a] of Object.entries(asked!.rows)) {
+      expect(a.scale, `${file}: drawn smaller than cut`).toBeLessThan(1);
+      for (const lines of [a.x, a.y]) {
+        expect(lines[0]).toEqual([0, 0]);
+        for (let i = 1; i < lines.length; i += 1) {
+          const [was, now] = [lines[i]![0] - lines[i - 1]![0], lines[i]![1] - lines[i - 1]![1]];
+          expect(Number.isInteger(lines[i]![1]) && now >= 1, `${file}: a cut on a whole px`).toBe(true);
+          expect(now, `${file}: a stretch of ${was} px drawn at ${a.scale} holds its draw`).toBeGreaterThanOrEqual(whole(was * a.scale));
+          expect(now, `${file}: a stretch of ${was} px does not grow`).toBeLessThanOrEqual(was);
+        }
+      }
+      expect([a.x[a.x.length - 1]![0], a.y[a.y.length - 1]![0]]).toEqual(a.from);
+      expect([a.x[a.x.length - 1]![1], a.y[a.y.length - 1]![1]]).toEqual(a.size);
+      expect(a.size[0] * a.size[1], `${file} is smaller`).toBeLessThan(a.from[0] * a.from[1]);
+    }
+  });
+
+  it('every row of a trimmed picture gives its size and its cuts in the made file\'s px, each cut where the plan lays it, and says what it was', () => {
+    let rows = 0;
+    for (const [name, row] of Object.entries(parts)) {
+      const a = asked!.rows[row.file];
+      const before = bare.register.parts[name]!;
+      // A row whose picture is not trimmed is the row it was, whole, and ships the file it shipped.
+      if (!a) {
+        expect(row, `${name} is not trimmed`).toEqual(before);
+        expect(Buffer.from(made.files.get(row.file)!).equals(Buffer.from(bare.files.get(row.file)!)), `${name}: ${row.file} ships as before`).toBe(true);
+        continue;
+      }
+      rows += 1;
+      // A trimmed row is the row it was but for its px: its size, its frame and the numbers given in px of its
+      // picture (TRIM_PX), each of which it says as it was (`trimmed.before`). Nothing else of it moves: not its
+      // original, its status, its kind, a number in pt (slice_pt, band_pt), who asks it or what it stands for.
+      const PX = ['size', 'frame', 'trimmed', ...(TRIM_PX as string[])];
+      const rest = (r: Part): Record<string, unknown> => Object.fromEntries(Object.entries(r).filter(([k]) => !PX.includes(k)));
+      expect(rest(row), `${name}: but for its px, the row it was`).toEqual(rest(before));
+      for (const k of TRIM_PX as string[]) {
+        const was = (before as unknown as Record<string, unknown>)[k];
+        // A word in a number's place (a middle the record calls its `own`) is no px: it stays as it is.
+        if (typeof was === 'string') { expect((row as unknown as Record<string, unknown>)[k], `${name}: ${k}`).toBe(was); continue; }
+        expect((row.trimmed?.before as Record<string, unknown> | undefined)?.[k], `${name}: ${k} as it was`).toEqual(was);
+        expect((row as unknown as Record<string, unknown>)[k] === undefined, `${name}: ${k} is given where it was`).toBe(was === undefined);
+      }
+      const [w, h] = a.size;
+      expect(row.size, name).toEqual(a.size);
+      expect(row.frame, name).toEqual({ x: 0, y: 0, w, h });
+      expect(row.trimmed?.from, name).toEqual(a.from);
+      expect(row.trimmed?.of, name).toBe(a.of);
+      expect(row.trimmed?.says ?? '', name).toContain('not byte for byte its original');
+      // The original it is traced to does not move, nor its status, nor a number in pt.
+      expect(row.from, name).toBe(before.from);
+      expect(row.status, name).toBe(before.status);
+      expect(row.slice_pt, name).toBe(before.slice_pt);
+      const at = (lines: Line[], v: number): number => lines.find(([was]) => was === v)![1];
+      if (before.slice) {
+        const s = before.slice;
+        expect(row.slice, `${name}: its slices`).toEqual({ left: at(a.x, s.left), top: at(a.y, s.top), right: w - at(a.x, a.from[0] - s.right), bottom: h - at(a.y, a.from[1] - s.bottom) });
+        expect(row.trimmed?.before.slice, name).toEqual(s);
+        for (const v of Object.values(row.slice!)) expect(Number.isInteger(v) && v >= 1, `${name}: a slice of a whole px`).toBe(true);
+      }
+      if (before.caps) {
+        const c = before.caps;
+        expect(row.caps, `${name}: its caps`).toEqual([at(a.x, c[0]), w - at(a.x, a.from[0] - c[1])]);
+        expect(row.trimmed?.before.caps, name).toEqual(c);
+      }
+      if (before.well) {
+        expect(row.trimmed?.before.well, name).toEqual(before.well);
+        expect(row.well!.every((v) => Number.isInteger(v) && v >= 0), `${name}: its well in whole px`).toBe(true);
+        expect(row.well![0]! + row.well![2]! < w && row.well![1]! + row.well![3]! < h, `${name}: its well inside its picture`).toBe(true);
+      }
+    }
+    expect(rows).toBeGreaterThan(0);
+  });
+
+  it('a picture a test of the screens measures in px of its cut is left as it is, and the plan says why: the page\'s frame', () => {
+    // tests/ui/binders/codex_bestiary.test.ts holds the band of panel.frame as tests/ui/binders/codex_band.json
+    // measured it, "in px of the picture" as cut (1439 by 917), against the row's top slice: a trim of the frame
+    // (to 0.952 of its sides, 395,500 B loaded) turned that test red (MEASURED, Dec 5, 2026, 4:12 AM MT).
+    expect(Object.keys(MEASURED_AS_CUT)).toEqual(['kit/panel.frame.webp']);
+    const asked = JSON.parse(readFileSync(join(ROOT, SRC, ASKED), 'utf8')) as { rows: Record<string, unknown>; left: { file: string; why: string }[] };
+    const index = JSON.parse(readFileSync(join(ROOT, SRC, INDEX), 'utf8')) as { rows: Record<string, unknown> };
+    for (const [file, why] of Object.entries(MEASURED_AS_CUT as Record<string, string>)) {
+      expect(asked.rows[file], file).toBeUndefined();
+      expect(index.rows[file], file).toBeUndefined();
+      expect(asked.left.find((l) => l.file === file)?.why, file).toBe(why);
+      const rows = Object.entries(parts).filter(([, row]) => row.file === file);
+      expect(rows.length, file).toBeGreaterThan(0);
+      for (const [name, row] of rows) {
+        expect(row.trimmed, name).toBeUndefined();
+        expect(sizeOf(made.files.get(file)!, file), name).toEqual(row.size);
+        expect(row.size, name).toEqual(bare.register.parts[name]!.size);
+      }
+    }
+  }, READS_MS);
+
+  it('no track with a well\'s mask is trimmed, nor its mask: the plan leaves both and says why', () => {
+    let tracks = 0;
+    const left = new Set((asked!.left ?? []).map((l) => l.file));
+    for (const [name, row] of Object.entries(parts)) {
+      if (typeof row.well_mask !== 'string') continue;
+      tracks += 1;
+      for (const file of [row.file, row.well_mask]) {
+        expect(asked!.rows[file], `${name}: ${file} is not in the plan`).toBeUndefined();
+        expect(index!.rows[file], `${name}: ${file} is not in the index`).toBeUndefined();
+        expect(Buffer.from(made.files.get(file)!).equals(Buffer.from(bare.files.get(file)!)), `${name}: ${file} ships as before any trim`).toBe(true);
+      }
+      expect(row.trimmed, name).toBeUndefined();
+      expect(row.well, name).toEqual(bare.register.parts[name]!.well);
+    }
+    expect(tracks).toBeGreaterThan(0);
+    // What the plan leaves, it leaves with its reason, and ships as before any trim.
+    for (const l of asked!.left ?? []) {
+      expect(l.why.length, l.file).toBeGreaterThan(0);
+      expect(index!.rows[l.file], l.file).toBeUndefined();
+    }
+    expect(left.size).toBeGreaterThan(0);
+  });
+
+  it('the icons cut again from their takes ship at the height of their widest draw, and are no row of the trims', () => {
+    for (const [name, r] of Object.entries(asked!.recut)) {
+      const row = parts[name]!;
+      expect(row, name).toBeDefined();
+      expect(row.size[1], `${name}: its height`).toBe(r.high);
+      expect(row.trimmed, `${name} is made from its take, not trimmed`).toBeUndefined();
+      expect(asked!.rows[row.file], `${name} is not in the plan of the trims`).toBeUndefined();
+    }
+  });
+
+  it('a plate the record cuts at two heights is taken at the larger: the level\'s plate is the record\'s plate.level.h145, its row and its file, and its row says so', () => {
+    // The lead's yes of Dec 5, 2026, 2:18 AM MT, (b): "plate.level from the record's h145 cut if the two side by
+    // side are one plate". (That they are one plate is MEASURED by assets-src/ui-kit/proof_trim.py on the two files.)
+    expect(LARGER_CUT).toEqual({ 'plate.level': 'plate.level.h145' });
+    const kit = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as { rows: Record<string, { size: [number, number]; caps: [number, number]; source: string; original: string; larger_cut?: Larger }> }).rows;
+    for (const [name, of] of Object.entries(LARGER_CUT as Record<string, string>)) {
+      const row = kit[name]!;
+      const said = row.larger_cut;
+      expect(said?.row, `${name}: the kit's row says which row of the record it is`).toBe(of);
+      // The larger cut: wider and higher than the name's own row of the record, of one shape and one share of caps, each within a px of the smaller.
+      const own = said!.own;
+      expect(row.size[0] > own.size[0] && row.size[1] > own.size[1], `${name}: ${row.size.join(' x ')} against ${own.size.join(' x ')}`).toBe(true);
+      expect(Math.abs(row.size[0] / row.size[1] - own.size[0] / own.size[1]), `${name}: one shape`).toBeLessThan(1 / own.size[1]);
+      for (const i of [0, 1]) expect(Math.abs(row.caps[i]! / row.size[1] - own.caps[i]! / own.size[1]), `${name}: one share of caps`).toBeLessThan(1 / own.size[1]);
+      // Its file is the record's file of the larger cut, and no file of the name's own cut is taken.
+      expect(row.source.endsWith('.plate_h145.png'), row.source).toBe(true);
+      expect(sizeOf(readFileSync(join(ROOT, SRC, row.original)), row.original)).toEqual(row.size);
+      // The name's own cut stays in the kit beside it, the bytes the row names.
+      const kept = readFileSync(join(ROOT, SRC, own.original));
+      expect(sizeOf(kept, own.original), own.original).toEqual(own.size);
+      expect(createHash('sha256').update(kept).digest('hex'), own.original).toBe(own.sha256);
+      // The larger cut is no row of its own: the name alone is laid, and its row of the register says so and names the larger file.
+      expect(kit[of], `${of} is no row of the kit`).toBeUndefined();
+      expect(parts[of], `${of} is no row of the register`).toBeUndefined();
+      const part = parts[name]!;
+      expect((part as unknown as { larger_cut?: Larger }).larger_cut, name).toEqual(said);
+      expect(part.from, name).toBe(`${SRC}/${row.original}`);
+      // No window draws it larger than the larger cut: it is one of the trimmed, made of that file, no higher than it.
+      expect(part.trimmed?.from, `${name}: trimmed from the larger cut`).toEqual(row.size);
+      expect(part.size[1], name).toBeLessThan(row.size[1]);
+      expect(part.size[1], `${name}: more px than its own cut had`).toBeGreaterThan(own.size[1]);
+    }
+  });
+
+  // THIS TEST'S TIME: a limit of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT). The script's check makes the
+  // pixels and encodes nothing (as narrow/make.py's since KIT 30); the measure is written beside the limit below.
+  const TRIM_CHECK_MS = READS_MS;
+  const pillow = spawnSync('python3', ['-c', 'import PIL, numpy'], { encoding: 'utf8' }).status === 0;
+  it.skipIf(!pillow)('the kit\'s own script finds every trimmed file whole, pixel for pixel, where python3 with Pillow answers', () => {
+    const ran = spawnSync('python3', [join(ROOT, SRC, 'trim/make.py'), '--check'], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+    expect(ran.status, `${ran.stdout}${ran.stderr}`).toBe(0);
+    expect(ran.stdout).toContain('whole');
+  }, TRIM_CHECK_MS);
+});

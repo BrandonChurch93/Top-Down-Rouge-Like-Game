@@ -308,33 +308,10 @@ export function strongerForm(state: State, ctx: Ctx, fight: BossFight): boolean 
 // The card's words
 
 /**
- * The one measure of a unit in a field of a kit card, for a length the plan's words give and the data does
- * not name yet (asked of the data agent Dec 3, 2026; WAITS for a name). Throws when the field holds none of
- * that unit, or several: a reading must be one number.
- */
-export function cardMeasure(code: KitCardCode, field: string, unit: string): number {
-  const found = (kitCard(code).fields[field]?.measures ?? []).filter((m) => m.unit === unit);
-  if (found.length !== 1) throw new Error(`the card ${code} holds ${found.length} measures in ${unit} in ${field}`);
-  return found[0]!.value;
-}
-
-/**
- * A number the plan's words give in a field of a kit card and the data does not name yet, read off the
- * card's own words in the data: the number that stands where the pattern's one group is ("in steps of 0.5 L").
- * WAITS for a name of the data.
- */
-export function cardWords(code: KitCardCode, field: string, pattern: RegExp): number {
-  const raw = kitCard(code).fields[field]?.raw ?? '';
-  const found = raw.match(pattern)?.[1];
-  const value = found === undefined ? NaN : Number(found);
-  if (!Number.isFinite(value)) throw new Error(`the card ${code} names no number in ${field} by ${pattern}`);
-  return value;
-}
-
-/**
- * A number of a role's own words in the plan (not of a card) that the data may name later: its value when
- * a setting of that name stands in the data, null while none does. What needs it stays off until then
- * (WAITS for the data agent; no stand-in is typed).
+ * A number of a role's own words in the plan (not of a card), read by its name: its value when a setting
+ * of that name stands in the data, null on a data set that holds none. What needs it is off there; no
+ * stand-in is typed. The names the five roles' own files read so (`bombardier.*`, `warlord.*`) are all
+ * in src/data/settings.json on main 739c642a; a signature's file answers for the names it reads.
  */
 export function namedOrNull(data: SimData, name: string): number | null {
   try {
@@ -347,18 +324,6 @@ export function namedOrNull(data: SimData, name: string): number | null {
 
 /** The count words of the plan's cards, in order from one: a list of words, no number of the game. */
 const COUNT_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-
-/**
- * A count the plan writes as a word in a field of a kit card ("Up to three Fliers"), read off the card's own
- * words in the data: the word that stands where the pattern's one group is. WAITS for a name of the data.
- */
-export function cardCount(code: KitCardCode, field: string, pattern: RegExp): number {
-  const raw = kitCard(code).fields[field]?.raw ?? '';
-  const word = raw.match(pattern)?.[1]?.toLowerCase();
-  const at = word === undefined ? -1 : COUNT_WORDS.indexOf(word);
-  if (at < 0) throw new Error(`the card ${code} names no count in ${field} by ${pattern}`);
-  return at + 1;
-}
 
 /**
  * A count the plan writes as a word in the name of a sound cue ("last five seconds"), read off the cue's own
