@@ -476,8 +476,10 @@ export interface Build {
  * is the word of `phase` below. That word is not yet kept by every shape (the weapons' builder's word,
  * by the land rules' builder's mail of Dec 5, 2026, 4:26 AM MT): some 'live' shapes are pictures and hit nothing (a
  * mutation line's pushed path, flash and searched circle; a thread of no width; a dive in flight), and the
- * record carries no word that says which shape hits, so the reader keeps guards of its own for them
- * (glamour.ts, `hitbox`). A second reader is named here before it reads
+ * record carries no word that says which shape hits. The lead's ruling of 4:39 AM MT: no word more on the
+ * record; a reader asks `shapeHits(state, ctx, shape)` of shapes.ts, which asks the weapons
+ * (WeaponsModule.shapeHits) and is the word of `phase` where they say nothing. Until the reader asks it,
+ * it keeps guards of its own (glamour.ts, `hitbox`). A second reader is named here before it reads
  * (tests/sim/contract/shapes-one-reader.test.ts).
  *  - `id`: a whole number that is the shape's own for its whole life, so the scene follows a shot from tick
  *    to tick and keys a fade on it. The weapons give it; it is not one of NextIds.
@@ -870,8 +872,23 @@ export type HazardShape = AnyShape | HoledShape;
  * events (Stampede, Crow Sweep)"; l.127, the attack-entry chevrons): the Crow Sweep's band carries it
  * (src/sim/enemies/crow.ts, lockSweep) and the Skylord's swoop (src/sim/boss/skylord.ts, laneMark), and the
  * screens' reader lays the HUD-safe attack-entry chevron by it (the lead's word of Dec 3, 2026, 9:56 PM MT).
+ * 'patch' and 'fuse' (the lead's rulings of Dec 5, 2026, 4:45 and 5:11 AM MT; the scene's builder's
+ * sentences of 6:06 and 6:23 AM MT, "a word the MAKER of a hazard writes (Hazard.mark.kind); the scene
+ * writes it on no hazard of its own choosing and reads no card to find one"):
+ *  - 'patch': lingering ground, a hazard that stays and lands again (Hazard.again), printed as a disc. The
+ *    patches of one cast share Hazard.group, and the scene hands a painter the cast's discs together
+ *    (src/contracts/world.ts, WorldItem.cast).
+ *  - 'fuse': the Great Barrel's Landing ring (ENEMIES-bosses.md l.409), a round mark whose tell a painter
+ *    shows as three fuses burning down.
+ * Nobody writes either word in this cut: each is written by its hazard's maker, in the maker's own rev,
+ * and the hash moves with it there (a mark is state).
+ * PICK (ENEMIES-bosses.md l.409 and the patches' cards name the looks and no list of them; R71 above leaves
+ * "a danger word on it is not ruled here" for a hazard with an effect): both words stand in THIS list, at
+ * its end, and a patch that slows (an effect) carries 'patch' all the same, the one word for the footprint
+ * whether it hurts or not: whether a hazard can hurt is asked of Hazard.effect, never of the word. To
+ * undo: a third list for footprints that stand with or without an effect.
  */
-export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
