@@ -3,6 +3,34 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-S: THE REPORT OF T43'S MEASURES OVER MAIN e72159e3, AND THE REPLAY PROOF OF T43 (Dec 4, 2026, 9:31 PM MT)
+
+The rev: a merge of main e72159e37b65f10ae78241cfa8d759b338da1fe3 (t43 landed) into my branch and this entry.
+Against main it moves this report alone (`git diff --stat origin/main HEAD`: 1 file); no code, no ride;
+src/data/MANIFEST.json does not move. It carries the entry below (the gate hunt, R125's cut case, the long
+rides, LA1.8), which was pushed at 8:29 PM and not handed in.
+
+THE REPLAY PROOF OF ROUND T43, by the lead's order of 8:47 PM. MEASURED, alone on my machine, on a detached
+checkout of the trial head e19d8229b12ffb97d7d5cd726feb5cdfbeaec1f9 (tree 5aff8961d0b77909e91933ee79cbac50d8ee15f3,
+now main's own tree) in my sparse clone, after `npm ci` (exit 0): `npm run -s replay`
+(node tools/replay.mjs --twice --all-rates), 8:47:40 to 9:19:02 PM, exit 0. Its last line: "replay: PASS  9 of 9
+replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second; record:
+out/work/replay/replay.json". Data set 51ca9190.
+
+| ride | steps | checkpoints | end | end hash |
+|---|---|---|---|---|
+| replays/la1-1-all-seed-0.json | 39,096 | 128 | clear at tick 38,165 | c40bb3989ddd3d08 |
+| replays/la1-1-none-seed-0.json | 42,154 | 117 | clear at tick 41,466 | 60716384da053b5a |
+| replays/la1-1-none-seed-3.json | 13,961 | 48 | death at tick 13,578 | 36e1e3991e81ce4a |
+| judged/la1-1-none-seed-20261202-ipad.json | 46,521 | 121 | clear at tick 45,852 | 8f205ed0b8303bb3 |
+| judged/la1-1-none-seed-20261202-phone-sideways.json | 47,043 | 121 | clear at tick 46,375 | 005c2cdd99d48ff8 |
+| judged/la1-1-none-seed-20261202-phone-upright.json | 45,299 | 118 | clear at tick 44,650 | 56c82bb2226b4008 |
+| judged/la1-1-none-seed-20261202-wide.json | 44,355 | 125 | clear at tick 43,606 | ae510b7c9e04a80a |
+| judged/la1-1-none-seed-20261203-phone-upright.json | 39,063 | 125 | clear at tick 38,170 | 6685624c94e88e59 |
+| judged/la1-1-none-seed-20261205-wide.json | 39,090 | 122 | clear at tick 38,198 | 531f7735f60f1c5d |
+
+PICKS: 0 new. NOT DONE: R126's measure (no sha yet); the three rides anew on t44's join (when its head is named).
+
 ## AT T43'S CUT: THE GATE HUNT, R125'S CUT CASE, THE LONG RIDES, LA1.8 (Dec 4, 2026, 8:29 PM MT)
 
 No code. All of it MEASURED on the bare cut origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 by scratch
