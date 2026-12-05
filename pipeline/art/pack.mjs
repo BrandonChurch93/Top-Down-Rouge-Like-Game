@@ -514,6 +514,21 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
   faults.push(...foreign(out, want.keys()));
   if (list !== null && (!existsSync(list) || readFileSync(list, 'utf8') !== listText(want.keys()))) faults.push(`${rel(list)} does not name the packs of ${rel(out)} (${[...want.keys()].sort().join(', ') || 'none'}); run npm run art`);
   let sheets = 0, frames = 0, bytes = 0;
+  // What the check reads of assets-src/: each file ONCE, its hash kept by its path (an original stands behind
+  // every frame of its part, so before Dec 5, 2026 the frames of one part read the same originals over and
+  // over). `read` counts each reading and its bytes, so a test holds that no file is read twice.
+  const read = { files: 0, bytes: 0 };
+  const hashes = new Map();
+  const hashOf = (path) => {
+    let h = hashes.get(path);
+    if (h === undefined) {
+      const b = readFileSync(path);
+      read.files++; read.bytes += b.length;
+      h = sha256(b);
+      hashes.set(path, h);
+    }
+    return h;
+  };
   for (const [name, list] of [...want].sort()) {
     const dir = join(out, name);
     if (!mine(dir)) { if (!existsSync(dir) || !readdirSync(dir).length) faults.push(`${rel(dir)}/pack.json is not there; run npm run art`); continue; }
@@ -522,8 +537,8 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     // the sources: each one named by a manifest stands in the JSON with its hash of now, and no other
     const now = {};
     for (const p of list) {
-      now[rel(p.manifest)] = sha256(readFileSync(p.manifest));
-      for (const f of p.frames) now[rel(join(p.dir, f.src))] = sha256(readFileSync(join(p.dir, f.src)));
+      now[rel(p.manifest)] = hashOf(p.manifest);
+      for (const f of p.frames) now[rel(join(p.dir, f.src))] = hashOf(join(p.dir, f.src));
     }
     for (const [file, hash] of Object.entries(now)) {
       if (!json.sources[file]) faults.push(`${rel(dir)}: the source ${file} is not in pack.json; run npm run art`);
@@ -532,7 +547,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     for (const file of Object.keys(json.sources)) if (!now[file]) faults.push(`${rel(dir)}: pack.json names the source ${file}, which no manifest names now; run npm run art`);
     // the mark: every original a manifest names stands in the JSON with its hash of now, and no other
     const marks = {};
-    for (const p of list) for (const f of p.frames) for (const o of f.from) marks[rel(join(p.dir, o))] = sha256(readFileSync(join(p.dir, o)));
+    for (const p of list) for (const f of p.frames) for (const o of f.from) marks[rel(join(p.dir, o))] = hashOf(join(p.dir, o));
     const kept = json.originals ?? {};
     for (const [file, hash] of Object.entries(marks)) {
       if (!kept[file]) faults.push(`${rel(dir)}: the original ${file} is not in pack.json; run npm run art`);
@@ -567,7 +582,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
       if (!s || f.x < 0 || f.y < 0 || f.x + f.w > s.width || f.y + f.h > s.height) faults.push(`${rel(dir)}: the frame ${key} lies outside its sheet`);
     }
   }
-  return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes };
+  return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes, read };
 }
 
 function main() {
