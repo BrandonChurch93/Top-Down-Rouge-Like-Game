@@ -14,8 +14,15 @@ import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
 
 /** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
+export interface ParamLike {
+  value: number;
+  /** The value holds from a time of the context on (an AudioParam has it). */
+  setValueAtTime?(value: number, at: number): unknown;
+  /** The value runs in a straight line to a new one, reached at a time of the context (an AudioParam has it). */
+  linearRampToValueAtTime?(value: number, at: number): unknown;
+}
 export interface GainLike {
-  gain: { value: number };
+  gain: ParamLike;
   connect(to: unknown): unknown;
 }
 export interface SourceLike {
@@ -23,7 +30,8 @@ export interface SourceLike {
   loop: boolean;
   connect(to: unknown): unknown;
   start(): void;
-  stop(): void;
+  /** Stops the voice: at once, or at a time of the context. */
+  stop(at?: number): void;
   /**
    * How fast the buffer is played (an AudioBufferSourceNode has it). The engine sets it on the voice of a cue
    * that plays low (src/sound/elite.ts) and leaves every other voice at the browser's own.
@@ -37,6 +45,8 @@ export interface SourceLike {
 }
 export interface ContextLike {
   readonly state: string;
+  /** The context's own time in seconds, which runs with the sound it plays (an AudioContext has it). */
+  readonly currentTime?: number;
   readonly destination: unknown;
   resume(): Promise<void>;
   createGain(): GainLike;
@@ -65,6 +75,12 @@ export const planLevels = (): SoundLevels => ({
   musicPct: settingNumber('audio_music_pct'),
 });
 
+/** What the engine is held to beside the volumes. A thing left out is not held. */
+export interface SoundBudget {
+  /** The length of the ramp by which a loop ends, in seconds. With none a loop ends at once. */
+  rampS?: number;
+}
+
 /** The names of what may cover the sound: a thing over the whole screen (an ad, a store sheet), the page in the background. */
 export const COVER = { fullScreen: 'fullScreen', background: 'background' } as const;
 
@@ -84,7 +100,7 @@ export class SoundEngine {
   private readonly shots = new Map<string, SourceLike[]>();
   private levels: SoundLevels;
 
-  constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels()) {
+  constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = {}) {
     this.levels = { ...levels };
   }
 
