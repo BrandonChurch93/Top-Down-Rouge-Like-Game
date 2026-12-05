@@ -2,6 +2,17 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 7:05 AM MT: T46's main merged (29dbbcab, DV61 for T47), its whole run alone green; the union of T47 read
+
+DOES NOT MOVE src/data/MANIFEST.json (data set d9acfedf).
+
+- THE MERGE: 29dbbcab9e08ac67c9e913c5b42ef1a01b03260d = DV61 17da2615 merged with main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46's landing of 5:59 AM MT), a merge commit with the trailer once, pushed 6:01 AM MT, handed in 6:10 AM MT, TAKEN for T47 (the lead's mail of 6:15 AM MT). Against main it differs in five files, all mine: tests/data/literal-reads, quiet-names, shortest-tell, words-clean (.test.ts) and this report (MEASURED, git diff --name-only). No file of mine moved by the merge.
+- MEASURED on 29dbbcab (5:59 to 6:01 AM MT): `npm run data` 0 differing, 203 node tests passed, data set d9acfedf; data:check 0; plan-values 0; touch-wordings 0; tsc 0; measure-places 0 moved of 747; assets-rows 633 rows, 0 twice; the quick list 80 files passed, 679 tests passed, 1 skipped, 0 failed; literal reads 625 and 560 calls, 0 faults.
+- ADDENDA at this merge: none (029 is still the newest file of kit/addenda/).
+- THE WHOLE RUN ALONE on 29dbbcab (not owed: the rev touches no src), 6:01:19 to 7:04 AM MT, MEASURED, GREEN: data:check 0, plan-values 0, touch-wordings 0, tsc 0; `npm test` exit 0: 1,235 files passed, 0 failed; 20,370 tests passed, 6 expected fail, 80 skipped, 17 todo (20,473); 3,711 s by vitest's own count; build 0 (0 paths not relative, 0 outside addresses that could be loaded); hostcheck PASS. The head was 29dbbcab at its start and its end. Beside it on my machine: clock reads, two git reads with GIT_NO_LAZY_FETCH=1 (rev-parse, diff --name-only), my notes and two mails; no other run. It took 62 minutes where the run of DV56 took about 44: the tree is larger (1,235 files); I did not measure why further. The known red of rule 9 (tests/world/kit/ui_kit.icon.test.ts) did not show. Free disk after it 8.9 GB of 25.
+- THE UNION OF T47, trial/t47 967c59379856ebc2b65d4579ca44dd50a3b15830 (the lead's mail of 7:03 AM MT; 23 merges on main 5c604899), MEASURED 7:04 to 7:05 AM MT on a detached checkout, the tree clean after: data:check 0; plan-values 0; touch-wordings 0; tests/data 59 files and 276 tests passed (literal reads 640 and 561 calls, 0 faults); `npm run data` 0 differing, 203 node tests passed, data set d9acfedf; src/data/MANIFEST.json the same blob as main's (a60067c7); measure-places 0 moved of 747; assets-rows 669 rows, 0 twice; no new file of kit/addenda/. Under src/data, pipeline/ and tests/data it differs from main in pipeline/art/ (10 files), pipeline/PICTURE-MEMORY (2) and my four test files alone. NOT RUN by me on it: tsc, build, the whole npm test.
+- NOT DONE: unchanged (the block of DV61 below, and the older list).
+
 ## Dec 5, 2026, 5:16 AM MT: DV61, the reads the rules make through their own object of the data resolve too (tests alone; no move of src/data); trial/t46's head 13025607 read
 
 DOES NOT MOVE src/data/MANIFEST.json (data set d9acfedf). The same file as DV60, tests/data/literal-reads.test.ts, now 7 tests; commit aa7d852ae655738b634cda5d01c90ef7b9b3dc35 on top of DV60 ea8e72aa; it holds main 739c642a.
