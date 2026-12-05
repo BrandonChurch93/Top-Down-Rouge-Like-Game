@@ -19,7 +19,7 @@
 // three counts stand in digits made of bars: pale, the numbers in the view; amber, the pairs of them that
 // meet; red, the numbers the cap let go since the ride's start. The top strip is not drawn on this page: its
 // lower edge is the game's (src/ui/hud-top.ts) and is shown by a tick in the gap at each cell's left.
-// The pictures go to out/work/scene/number-stack/ (git ignores it) with FACTS.json.
+// The pictures go to out/work/scene/number-stack/ (git ignores it) with FACTS-<windows>.json.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -171,7 +171,7 @@ try {
         const { boxes, ...counts } = got;
         void boxes;
         row.cells[key] = { word: cell.word, unstacked: cell.unstacked, ...counts };
-        console.log(`number stack still: ${name}, ${key}: tick ${got.tick} (${got.clockS.toFixed(2)} s), ${got.inView} bodies in the view of ${got.live} alive; ${got.numbersInView} numbers in the view (${got.numbers} listed), ${got.meeting} pairs of them meet; the cap let go ${got.letGo} since the ride's start`);
+        console.log(`number stack still: ${name}, ${key}: tick ${got.tick} (${got.clockS.toFixed(2)} s), ${got.inView} bodies in the view of ${got.live} alive; ${got.numbersInView} numbers in the view (${got.numbers} listed), ${got.meeting} pairs of them meet${cell.unstacked ? '' : ` (${got.meetingFaded} with one half faded or more, ${got.meetingWalked} of two at their own places whose bodies walked them together, ${got.meetingStack} with one the stack laid)`}; the cap let go ${got.letGo} since the ride's start`);
         if (cell.unstacked && got.letGo !== 0) fail(`${name}, ${key}: the control let a number go: it is not the picture before the ruling`);
         if (cell.word === 'off' && got.numbers !== 0) fail(`${name}: the word off lists ${got.numbers} numbers`);
       }
@@ -275,7 +275,7 @@ try {
     facts.windows.push(row);
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify(facts, null, 1));
+  writeFileSync(at(`${OUT}/FACTS-${names.join('-')}.json`), JSON.stringify(facts, null, 1));
 } catch (e) {
   fail(String(e && e.stack ? e.stack : e));
 } finally {

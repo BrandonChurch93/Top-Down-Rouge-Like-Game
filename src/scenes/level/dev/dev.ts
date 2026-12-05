@@ -18,13 +18,13 @@ import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim } from '../view';
 import type { LevelView } from '../view';
 import { install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
-import { MAP_GATE, MAP_WALL, shotLiftL } from '../kinds';
+import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
 import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
-import { laidBoxOf } from '../measure';
+import { laidBoxOf, laidStrongest } from '../measure';
 import type { LaidBox } from '../measure';
 import { rowOf } from '../table';
 import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './demo-state';
@@ -1565,15 +1565,20 @@ function numbersOf(word: string, unstacked: boolean): { pxPerPt: number; bigPt: 
  * many pairs of numbers in the view meet, how many the stack's cap let go since the ride's start, the strip's
  * lower edge in pixels, and each number's box in pixels of the canvas.
  */
-function numbersNow(): { tick: number; clockS: number; overlay: string; live: number; inView: number; numbers: number; numbersInView: number; meeting: number; letGo: number; edgePx: number; boxes: number[][] } {
+function numbersNow(): { tick: number; clockS: number; overlay: string; live: number; inView: number; numbers: number; numbersInView: number; meeting: number; meetingFaded: number; meetingWalked: number; meetingStack: number; letGo: number; edgePx: number; boxes: number[][]; list: { id: number; value: number; born: number; owner: number; anchor: number; ox: number; oy: number; faded: boolean; own: boolean; meets: number[] }[] } {
   const st = need();
   const v = st.view;
-  const model = (scene as unknown as { model: { numbersLetGo: number; list(state: State, alpha: number): readonly DrawItem[] } }).model;
+  const model = (scene as unknown as { model: { numbersLetGo: number; effects: { kind: string; id: number; value: number; born: number; strength: number; owner: number; anchor: number; ox: number; oy: number }[]; list(state: State, alpha: number): readonly DrawItem[] } }).model;
   const win = referenceWindow('the dev page', { width, height });
   const pts = fieldNumbersPt(layoutWindow(win));
   const px = Math.max(width / v.w, height / v.h);
   const point = win.deviceScale / px;
   const boxes: number[][] = [];
+  // Beside each box: whether the number is half faded or more (the ruling's (a) lets a new one be born onto
+  // it), and whether it stands at its own place over its own body (the stack laid it by no other).
+  const faded: boolean[] = [];
+  const own: boolean[] = [];
+  const list: ReturnType<typeof numbersNow>['list'] = [];
   let numbers = 0;
   const into: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
   for (const it of model.list(st, 1)) {
@@ -1583,19 +1588,36 @@ function numbersNow(): { tick: number; clockS: number; overlay: string; live: nu
     if (!b) continue;
     const box = [width / 2 + (it.x + b.x0 - v.x) * px, height / 2 + (it.y + b.y0 - v.y) * px, width / 2 + (it.x + b.x1 - v.x) * px, height / 2 + (it.y + b.y1 - v.y) * px];
     // In the view: any of it stands on the canvas.
-    if (box[2]! > 0 && box[0]! < width && box[3]! > 0 && box[1]! < height) boxes.push(box);
+    if (!(box[2]! > 0 && box[0]! < width && box[3]! > 0 && box[1]! < height)) continue;
+    boxes.push(box);
+    const fx = model.effects.find((e) => e.kind === 'number' && e.id === it.id);
+    faded.push(fx !== undefined && fx.strength > 0 && laidStrongest() <= fx.strength * NUMBER_HALF_FADED);
+    own.push(fx === undefined || (fx.anchor === fx.owner && fx.ox === 0 && fx.oy === 0));
+    list.push({ id: it.id, value: it.value, born: fx ? fx.born : -1, owner: fx ? fx.owner : -1, anchor: fx ? fx.anchor : -1, ox: fx ? fx.ox : 0, oy: fx ? fx.oy : 0, faded: faded[faded.length - 1]!, own: own[own.length - 1]!, meets: [] });
   }
   let meeting = 0;
+  // Of the pairs that meet: one of the two is half faded or more (the ruling's own leave); else both stand
+  // at their own places (their bodies walked them together: nothing moves a number, the ruling's (c)); else
+  // one of them was laid by the stack and meets all the same.
+  let meetingFaded = 0;
+  let meetingWalked = 0;
+  let meetingStack = 0;
   for (let i = 0; i < boxes.length; i++) for (let k = i + 1; k < boxes.length; k++) {
     const p = boxes[i]!;
     const q = boxes[k]!;
-    if (p[0]! < q[2]! && q[0]! < p[2]! && p[1]! < q[3]! && q[1]! < p[3]!) meeting++;
+    if (!(p[0]! < q[2]! && q[0]! < p[2]! && p[1]! < q[3]! && q[1]! < p[3]!)) continue;
+    meeting++;
+    list[i]!.meets.push(list[k]!.id);
+    list[k]!.meets.push(list[i]!.id);
+    if (faded[i] || faded[k]) meetingFaded++;
+    else if (own[i] && own[k]) meetingWalked++;
+    else meetingStack++;
   }
   const live = st.enemies.filter((e) => !e.gone);
   return {
     tick: st.clock.tick, clockS: st.clock.tick / settingNumber('sim_step_hz'), overlay: st.run.overlay ? st.run.overlay.kind : 'none', live: live.length,
     inView: live.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length,
-    numbers, numbersInView: boxes.length, meeting, letGo: model.numbersLetGo, edgePx: v.base.hudTop * v.zoom * px, boxes,
+    numbers, numbersInView: boxes.length, meeting, meetingFaded, meetingWalked, meetingStack, letGo: model.numbersLetGo, edgePx: v.base.hudTop * v.zoom * px, boxes, list,
   };
 }
 
