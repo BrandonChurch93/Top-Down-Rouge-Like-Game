@@ -109,8 +109,9 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
     // painter's ask: "mutation_blight is listed with the ground looks ... so that the blight puff lies in your
     // one capped layer"; BALANCE-weapons.md l.1211, "never draw above this opacity anywhere").
     expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), mutationId('blight'), censer.id].sort());
-    const UNDER = ['ground', 'solid', 'prop', 'arena', 'warning', 'hazard'];
-    const OVER = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'health', 'rider', 'shot'];
+    // A solid that stands lies among the bodies (R93; solid-anchor.test.ts): over a shape of the ground.
+    const UNDER = ['ground', 'prop', 'arena', 'warning', 'hazard'];
+    const OVER = ['gem', 'coin', 'pickup', 'chest', 'solid', 'enemy', 'health', 'rider', 'shot'];
     for (const name of PHASE_1_WINDOWS) {
       const dev = demoScene(aspectOf(name));
       const state = dev.state;

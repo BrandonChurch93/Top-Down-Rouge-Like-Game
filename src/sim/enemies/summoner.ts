@@ -48,6 +48,18 @@ export function inSummonGrace(state: State, e: Enemy): boolean {
   return s !== null && state.clock.tick < s.graceUntil;
 }
 
+/**
+ * A tick the body is held on (a Freeze or a stun; the module's standStill): a summon's grace is a clock of
+ * the body ("use touch and Hook only after 0.60 s grace on appearance", l.369) and stands with it, as the
+ * arrival's does (BALANCE-build.md l.94, LR80: "its body and all its clocks stop ... At the thaw the body,
+ * clocks and marks resume from the same point"; the lead's yes, Dec 4, 2026, 1:19 PM MT). A grace that has
+ * ended takes nothing; a body no Summoner added has none.
+ */
+export function holdSummon(state: State, e: Enemy): void {
+  const s = summonOf(e);
+  if (s !== null && state.clock.tick < s.graceUntil) s.graceUntil += 1;
+}
+
 /** The card a body plays: the ring's cards for the body the ring's card names, by its form. */
 export function summonerCard(ctx: Ctx, e: Enemy): string {
   const fairy = FAIRY.includes(rosterBody(ctx.data, e.body).name);
