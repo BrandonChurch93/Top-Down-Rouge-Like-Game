@@ -1046,6 +1046,7 @@ try {
         };
         await shoot('bare', null);
         if (a.strayspart !== 'coins') {
+          // --legpiece <part/frame>: another frame of the pack for the knife (a take's sheet beside the quarrel; default the game's LEG_PIECE)
           // THE LEG: the root, the aim into the window's long side; the Fox fled straight away (`straight`) or a radian off it (`turned`)
           const aim = tall ? Math.PI / 2 : 0;
           const root = tall ? at(0, -0.15) : at(-0.15, 0);
@@ -1053,7 +1054,7 @@ try {
             for (const share of [0.2, 0.5, 0.8, 1]) {
               // the lanes alone at this share (their fill is of the tick): what the knives' own pixels are cut against
               await shoot(`leg-${word}-s${share}-lanes`, { legs: [{ root, aim, flee, share }], kegs: false });
-              for (const look of word === 'straight' ? ['both', 'pieces', 'streak'] : ['both']) await shoot(`leg-${word}-s${share}-${look}`, { legs: [{ root, aim, flee, share, look }] });
+              for (const look of word === 'straight' ? ['both', 'pieces', 'streak'] : ['both']) await shoot(`leg-${word}-s${share}-${look}`, { legs: [{ root, aim, flee, share, look, ...(typeof a.legpiece === 'string' ? { piece: a.legpiece } : {}) }] });
             }
           }
         }

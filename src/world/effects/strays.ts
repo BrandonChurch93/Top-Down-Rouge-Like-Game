@@ -170,10 +170,10 @@ export function legAt(l: FlickLeg): { x: number; y: number; way: number; flown: 
   return out;
 }
 
-/** The leg: each knife as the pack's painted missile with NO line of a shot about it, its shadow under it, and (by the look) a pale streak behind it. */
-export function flickLeg(sink: WorldSink, book: FrameBook, l: FlickLeg, look: LegLook): void {
+/** The leg: each knife as the pack's painted missile with NO line of a shot about it, its shadow under it, and (by the look) a pale streak behind it. `pieceName`: another frame of the pack for the knife (a sheet's trial; the game passes none and lays LEG_PIECE). */
+export function flickLeg(sink: WorldSink, book: FrameBook, l: FlickLeg, look: LegLook, pieceName: string = LEG_PIECE): void {
   if (!(l.t > 0) || l.t > 1 || !(l.size > 0)) return;
-  const piece = book(LEG_PIECE);
+  const piece = book(pieceName);
   const es = edgeAndShadow();
   const len = piece ? piece.wL : l.size * 4;
   const thick = (piece ? piece.hL : l.size / 2) * LEG.streakWide;
@@ -190,7 +190,7 @@ export function flickLeg(sink: WorldSink, book: FrameBook, l: FlickLeg, look: Le
         sink.add('box', d.x - cos * back, y - sin * back, step, thick * (1 - (1 - LEG.endWide) * mid), d.way, LEG.steel, LEG.streakAlpha * (1 - mid));
       }
     }
-    if (look !== 'streak' && piece) sink.picture(LEG_PIECE, d.x, y, piece.wL, piece.hL, d.way, WHITE, 1, piece.ax, piece.ay);
+    if (look !== 'streak' && piece) sink.picture(pieceName, d.x, y, piece.wL, piece.hL, d.way, WHITE, 1, piece.ax, piece.ay);
     else if (look !== 'streak') sink.add('box', d.x, y, len, l.size, d.way, es.darkRgb, 1);
   }
 }

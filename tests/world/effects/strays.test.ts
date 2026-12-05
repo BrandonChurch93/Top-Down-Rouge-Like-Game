@@ -193,6 +193,23 @@ describe('the leg of the knives from the hand to the root', () => {
       expect(s.pics).toHaveLength(0);
     }
   });
+  it('lays another frame of the pack where one is named (a take\'s trial on a sheet), by that frame\'s own size, and the game\'s piece where none is', () => {
+    const OTHER = 'fx-knife/knife';
+    const other: FrameBook = (name) => (name === OTHER ? { ...PIECE, wL: PIECE.wL * 0.9, hL: PIECE.hL * 2 } : name === LEG_PIECE ? PIECE : undefined);
+    const a = sinkOf(), b = sinkOf();
+    flickLeg(a.sink, other, leg(0.6), 'both', OTHER);
+    flickLeg(b.sink, other, leg(0.6), 'both');
+    expect(a.pics).toHaveLength(3);
+    for (const p of a.pics) { expect(p.frame).toBe(OTHER); expect(p.sx).toBeCloseTo(PIECE.wL * 0.9, 12); expect(p.sy).toBeCloseTo(PIECE.hL * 2, 12); }
+    for (const p of b.pics) { expect(p.frame).toBe(LEG_PIECE); expect(p.sx).toBeCloseTo(PIECE.wL, 12); }
+    // the same places: the piece changes the picture, never where the leg is
+    a.pics.forEach((p, i) => { expect(p.x).toBe(b.pics[i]!.x); expect(p.y).toBe(b.pics[i]!.y); });
+    // a named frame the pack does not hold: the code's dark box, never nothing
+    const c = sinkOf();
+    flickLeg(c.sink, held, leg(0.6), 'pieces', OTHER);
+    expect(c.pics).toHaveLength(0);
+    expect(c.parts.filter((p) => p.shape === 'box')).toHaveLength(3);
+  });
   it('where the pack holds no missile a knife is a dark box of the code, never nothing (a leg is seen in every land)', () => {
     const s = sinkOf();
     flickLeg(s.sink, none, leg(0.5), 'pieces');
