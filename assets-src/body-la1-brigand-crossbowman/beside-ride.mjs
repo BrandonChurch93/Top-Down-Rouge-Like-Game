@@ -38,6 +38,7 @@ const from = typeof a.replay === 'string' ? a.replay : 'replays/la1-1-all-seed-0
 const windowName = typeof a.window === 'string' ? a.window : 'wide';
 const limit = typeof a.limit === 'string' ? Number(a.limit) : 14000;
 const BOAR = 'enemy_la1_boar_raider';
+const HOUND = 'enemy_la1_gargoyle_hound';   // the land's winged body: a moment also says the nearest one in the window (`hound`, `houndL`), for the Herald's banner sheet
 const TWO = { crossbowman: 'enemy_la1_brigand_crossbowman', herald: 'enemy_la1_warhorn_herald' };
 const EVERY = 3;                 // a moment is read on each third step
 const APART_L = [0.9, 2.2];      // beside: no nearer (they would stand in each other), no further
@@ -98,7 +99,14 @@ try {
               if (best === null || away < APART_L[0] || away > APART_L[1]) continue;
               const crowd = state.enemies.filter((o) => alive(o) && o !== e && o !== best && Math.min(Math.hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y), Math.hypot(o.pos.x - best.pos.x, o.pos.y - best.pos.y)) <= CROWD_L).length;
               const riderL = Math.min(Math.hypot(r.x - e.pos.x, r.y - e.pos.y), Math.hypot(r.x - best.pos.x, r.y - best.pos.y));
-              facts.moments.push({ which: name, step: played, tick: state.clock.tick, body: said(e), boar: said(best), apartL: away, crowd, riderL, rider: { x: r.x, y: r.y }, view: v, hudFootL: foot });
+              let hound = null, houndL = Infinity;
+              for (const h of state.enemies) {
+                if (!alive(h) || h.body !== HOUND || h.form !== 'regular' || !inside(h.pos, v, foot)) continue;
+                const d = Math.hypot(h.pos.x - e.pos.x, h.pos.y - e.pos.y);
+                if (d < houndL) { houndL = d; hound = h; }
+              }
+              facts.moments.push({ which: name, step: played, tick: state.clock.tick, body: said(e), boar: said(best), apartL: away, crowd, riderL, rider: { x: r.x, y: r.y }, view: v, hudFootL: foot,
+                hound: hound === null ? null : said(hound), houndL: hound === null ? null : houndL });
             }
           }
         }
