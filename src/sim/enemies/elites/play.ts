@@ -1327,6 +1327,11 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell',
     shape: { kind: 'capsule', x0: tips[0]!.x, y0: tips[0]!.y, x1: tips[1]!.x, y1: tips[1]!.y, r },
     liveAt: at, endAt: at + ridge.solid, once: false, raw: 0, effect: 'solid', tellAt: tick,
+    // "0.70 s neutral broken tan bracket bounds a 1.50 L ridge" (ENEMIES-behaviours.md l.562): the contract's
+    // neutral word for it (../../contract/types.ts, NEUTRAL_MARK_KINDS, 'bracket'), which the hazard's maker
+    // writes (the lead's ruling of Dec 5, 2026, 7:52 AM MT). The shape that is drawn is the ridge's own
+    // footprint, a copy; it stands on the one hazard from its tell's first tick to its crest's last.
+    mark: { kind: 'bracket', shape: { kind: 'capsule', x0: tips[0]!.x, y0: tips[0]!.y, x1: tips[1]!.x, y1: tips[1]!.y, r }, from: tick },
     own: { elite: true, form: 'ridge', harm: false, g: 0, flock: 0, m: { k: 'stand' }, ridge: packed, stays: true, body: e.body, rule: RIDGES },
   });
   ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: RIDGES, class: 'none', beat: 'tell', pos: { x: mid.x, y: mid.y }, liveAt: at });
