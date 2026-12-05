@@ -75,4 +75,19 @@ describe('the bytes of picture memory the page makes itself', () => {
     // A grain that is no whole number of bytes of one or more is a throw, never a judging by nothing.
     for (const bad of [0, -1, 0.5, Number.NaN]) expect(() => overTheRow([{ window: 'a', shown: 1, ride: 1 }], row, bad)).toThrow('grain');
   }, OWN_MS);
+
+  // RULED (the lead's mail of Dec 4, 2026, 8:33 PM MT): "what stands BESIDE THE LAND at its highest count ...
+  // as a measured row, as the row of the page is".
+  it('the played row is judged as the page\'s is, by its own one name: over by a whole grain or more, and a window the row does not name', () => {
+    const grain = 100;
+    const row = { windows: { a: { beside: 1000, at: 'x/y' }, b: { beside: 500, at: 'x/y' } } };
+    expect(overTheRow([{ window: 'a', beside: 1099 }, { window: 'b', beside: 0 }], row, grain, ['beside'])).toEqual([]);
+    expect(overTheRow([{ window: 'a', beside: 1100 }, { window: 'c', beside: 1 }], row, grain, ['beside'])).toEqual([
+      { window: 'a', state: 'beside', measured: 1100, row: 1000 },
+      { window: 'c', state: 'beside', measured: 1, row: null },
+    ]);
+    // No row at all: every window is told. A count without its bytes is a throw.
+    expect(overTheRow([{ window: 'a', beside: 1 }], null, grain, ['beside'])).toEqual([{ window: 'a', state: 'beside', measured: 1, row: null }]);
+    expect(() => overTheRow([{ window: 'a', shown: 1, ride: 1 }], row, grain, ['beside'])).toThrow('beside');
+  }, OWN_MS);
 });

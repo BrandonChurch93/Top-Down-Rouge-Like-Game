@@ -67,12 +67,15 @@ export const STATES = ['shown', 'ride'];
  * across a rounding edge would still turn the line red, which is the fault the ruling takes away. And only
  * more is a fault: a row that says more than is made counts too much into the peak, never too little; the
  * played check prints it beside.
+ * `states` are the names of the bytes judged, the two of the page's row where none are given; the played row
+ * (the lead's ruling of Dec 4, 2026, 8:33 PM MT: "a measured row, as the row of the page is") is judged by
+ * its own one name.
  */
-export function overTheRow(measured, row, grain = 1) {
+export function overTheRow(measured, row, grain = 1, states = STATES) {
   if (!Number.isInteger(grain) || grain < 1) throw new Error(`The grain of the judging is no whole number of bytes of one or more: ${grain}`);
   const over = [];
   for (const m of measured) {
-    for (const state of STATES) {
+    for (const state of states) {
       if (!Number.isFinite(m[state])) throw new Error(`The count of window ${m.window} names no bytes of \`${state}\`.`);
       const says = row?.windows?.[m.window]?.[state];
       if (!Number.isFinite(says)) over.push({ window: m.window, state, measured: m[state], row: null });

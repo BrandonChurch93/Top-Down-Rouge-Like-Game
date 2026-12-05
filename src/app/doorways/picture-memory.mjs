@@ -54,6 +54,15 @@
 // menus with what the page makes while they stand and each land with what the page makes in a ride. The
 // played check holds the row to the page: a window that makes more than the record says is red there.
 // PICK (the same line, "about"): a megabyte is the decimal one, the lower and so the stricter line.
+// THE PLAYED ROW (RULED, the lead's mail of Dec 4, 2026, 8:33 PM MT): "the played check rides the heavy moments
+// (a level up, a chest, Pause and Settings, Defeat) in each of the four windows and writes what stands BESIDE
+// THE LAND at its highest count into the ledger as a measured row, as the row of the page is, judged against
+// 290 MB on the iPad; the sum stays the ceiling and nothing is taken out of it by hand." The same record holds
+// it, under `played`: by judged window, the bytes held beside the land's own sheets at the highest count of
+// that ride, the moment it stood on, and the canvas's size (its own buffers are the browser's and in no count
+// here: the row names them so). The row moves no sum and no peak. It is judged of its own: the record must
+// hold it, with the window of the tripwire, and that window's bytes with the ledger's heaviest land must stand
+// under the tripwire.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -114,12 +123,85 @@ export function readPageRow(file = join(ROOT, PAGE_RECORD)) {
   return existsSync(file) ? pageRow(JSON.parse(readFileSync(file, 'utf8'))) : null;
 }
 
-/** The record's text for the bytes measured, by window (what the played check writes with --write). */
-export function pageRecordText(windows) {
+/**
+ * The played row of the record: what a ride held beside its land at the highest count of its heavy moments.
+ * `PLAYED` is its key in the record, `PLAYED_STATE` the name of the bytes of a window.
+ */
+export const PLAYED = 'played';
+export const PLAYED_STATE = 'beside';
+/**
+ * The tripwire the played row is judged against, and the judged window it is the tripwire of. RULED (the
+ * lead's mails of Dec 4, 2026: 6:25 PM MT, "the peak judges against your line of 300 and the tripwire of
+ * 290"; 8:22 PM MT, "the iPads tripwire 290 judges the PLAYED peak"; 8:33 PM MT, "judged against 290 MB on
+ * the iPad"). No file of the plan or of src/data names it: it stands here by those words alone. The window is
+ * named as tools/config.json names it.
+ */
+export const TRIPWIRE = Object.freeze({ window: 'ipad', mb: 290, bytes: 290 * BYTES_A_MB });
+
+/**
+ * The played row, from the record's parsed text: by window the bytes beside the land, the moment of that count
+ * and the canvas's size; and the heaviest window (the first of equals). Null where the record holds no such
+ * row. A row that names no window, or a window without its bytes, its moment or its canvas, is a throw: what
+ * was not measured is not under the tripwire, and the canvas is named or the row is not whole.
+ */
+export function playedRow(record) {
+  const windows = record?.[PLAYED];
+  if (windows === undefined || windows === null) return null;
+  const names = typeof windows === 'object' ? Object.keys(windows) : [];
+  if (names.length === 0) throw new Error(`${PAGE_RECORD}: \`${PLAYED}\` names no window.`);
+  const row = { windows: {}, heaviest: null };
+  for (const name of names) {
+    const of = windows[name];
+    const bytes = of?.[PLAYED_STATE];
+    if (!Number.isFinite(bytes) || bytes < 0) throw new Error(`${PAGE_RECORD}: \`${PLAYED}\`, window ${name} names no bytes of \`${PLAYED_STATE}\`.`);
+    if (typeof of.at !== 'string' || of.at === '') throw new Error(`${PAGE_RECORD}: \`${PLAYED}\`, window ${name} names no moment of its highest count (\`at\`).`);
+    const { width, height } = of.canvas ?? {};
+    if (!(Number.isInteger(width) && width > 0 && Number.isInteger(height) && height > 0)) throw new Error(`${PAGE_RECORD}: \`${PLAYED}\`, window ${name} names no canvas (\`canvas\`: width, height): its buffers are not counted, and the row says of what size they are.`);
+    row.windows[name] = { [PLAYED_STATE]: bytes, at: of.at, canvas: { width, height } };
+    if (row.heaviest === null || bytes > row.heaviest.bytes) row.heaviest = { window: name, bytes, at: of.at };
+  }
+  return row;
+}
+
+/** The played row as the tree's record gives it; null where no record stands or it holds no such row. */
+export function readPlayedRow(file = join(ROOT, PAGE_RECORD)) {
+  return existsSync(file) ? playedRow(JSON.parse(readFileSync(file, 'utf8'))) : null;
+}
+
+/** The heaviest land of a measure (the first of equals), by the ledger's own groups. */
+const heaviestLand = (m, codes) => codes.map((code) => m.groups.find((g) => g.group === code)).filter(Boolean).reduce((a, b) => (a === null || b.bytes > a.bytes ? b : a), null);
+
+/**
+ * The judging of the played row: what the tripwire's window held beside its land, with the ledger's heaviest
+ * land. `m` is a measure with its `played` row (null: none). The bytes with the land, the tripwire in bytes,
+ * and the faults: no row, no window of the tripwire in it, or the two at or over the tripwire.
+ */
+export function playedJudged(m, codes = landCodes()) {
+  const tripBytes = TRIPWIRE.bytes;
+  const land = heaviestLand(m, codes);
+  const of = m.played?.windows?.[TRIPWIRE.window] ?? null;
+  const faults = [];
+  if (!m.played) faults.push(`${PAGE_RECORD} holds no row \`${PLAYED}\`: what a ride holds beside its land in its heavy moments is not measured (node tests/doorways/picture-memory-check.mjs --write makes it)`);
+  else if (of === null) faults.push(`${PAGE_RECORD}: \`${PLAYED}\` names no window ${TRIPWIRE.window}: the tripwire of ${TRIPWIRE.mb} MB judges that window, and it was not measured`);
+  const bytes = of === null ? null : of[PLAYED_STATE] + (land?.bytes ?? 0);
+  if (bytes !== null && bytes >= tripBytes) faults.push(`the played row: ${TRIPWIRE.window} held ${mb(of[PLAYED_STATE])} MB beside its land at ${of.at}; with the heaviest land (${land?.group ?? 'none'}, ${mb(land?.bytes ?? 0)} MB) that is ${mb(bytes)} MB, at or over the tripwire of ${TRIPWIRE.mb} MB`);
+  return { window: TRIPWIRE.window, of, land, bytes, tripBytes, faults };
+}
+
+/**
+ * The record's text for the bytes measured, by window (what the played check writes with --write). `played`
+ * is the played row by window (`beside`, `at`, `canvas`); without it the record holds the page's row alone.
+ */
+export function pageRecordText(windows, played = null) {
   const row = pageRow({ windows });
+  const ride = played === null ? null : playedRow({ [PLAYED]: played });
   return JSON.stringify({
     what: `The textures the page makes itself (the words, and whatever else is of no picture file), in bytes, by judged window: \`${PAGE_STATES[0]}\` while the menus stand with every screen shown, \`${PAGE_STATES[1]}\` in a ride begun after that. Made by \`node tests/doorways/picture-memory-check.mjs --write\` on the built page; never edited by hand. ${LEDGER} counts the heaviest window of each state.`,
     windows: row.windows,
+    ...(ride === null ? {} : {
+      [`${PLAYED}_what`]: `What a ride begun after the menus were shown holds beside its land's own sheets, in bytes, at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), by judged window: \`${PLAYED_STATE}\`, the moment of that count (\`at\`) and the canvas's size in px. The canvas's own buffers are the browser's and are NOT in the count. Made by the same command; never edited by hand. ${LEDGER} prints it as a row and judges the window ${TRIPWIRE.window} with the heaviest land against the tripwire of ${TRIPWIRE.mb} MB; it moves no sum and no peak.`,
+      [PLAYED]: ride.windows,
+    }),
   }, null, 2) + '\n';
 }
 
@@ -244,7 +326,7 @@ export function holdsOf(dir, read = (p) => readFileSync(p)) {
 }
 
 /** The ledger's rows and sums of the pictures under a folder. */
-export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [], page = resolve(dir) === join(ROOT, SHIPS) ? readPageRow() : null } = {}) {
+export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [], page = resolve(dir) === join(ROOT, SHIPS) ? readPageRow() : null, played = resolve(dir) === join(ROOT, SHIPS) ? readPlayedRow() : null } = {}) {
   const rows = pictureFiles(dir).map((file) => {
     const packed = new Uint8Array(read(join(dir, file)));
     const size = pictureSize(packed);
@@ -255,7 +337,8 @@ export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = la
   });
   // The forecast of each land whole (src/app/doorways/picture-forecast.mjs) rides with the measure and judges
   // nothing: it is no part of a sum, of the peak or of a fault. Only the shipped folder itself has one.
-  return { ...sum(rows, plan, codes, page), forecasts };
+  // The played row rides with the measure too and moves no sum: playedJudged judges it of its own.
+  return { ...sum(rows, plan, codes, page), forecasts, played };
 }
 
 /** The sums and the faults of a list of rows (kept apart from the files, so a test can hand it rows). */
@@ -326,6 +409,25 @@ function besideWords(keptBytes, peakWith, { beside = {}, keptOnlyMenus = true, p
 const keptRows = (m, group) => m.rows.filter((r) => r.group === group && (r.kept ?? 0) > 0);
 const keptSum = (m, group) => keptRows(m, group).reduce((n, r) => n + r.kept, 0);
 
+/** The bytes of one buffer of a canvas: its pixels at the ledger's bytes a pixel. */
+const canvasBytes = (canvas) => canvas.width * canvas.height * BYTES_A_PIXEL;
+
+/** The played row's lines of the ledger: the windows as measured, and the judging against the tripwire. */
+function playedLines(m) {
+  const judged = playedJudged(m);
+  const each = Object.entries(m.played.windows).map(([name, of]) => `${name} ${mb(of[PLAYED_STATE])} MB at ${of.at}`).join(', ');
+  const canvases = Object.entries(m.played.windows).map(([name, of]) => `${name} ${of.canvas.width} by ${of.canvas.height} px, ${mb(canvasBytes(of.canvas))} MB a buffer`).join(', ');
+  const out = [`# ${PLAYED}\twhat a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (${PAGE_RECORD}); it moves no sum and no peak\t${each}\tNOT COUNTED: the canvas's own buffers, the browser's (${canvases}, at ${BYTES_A_PIXEL} bytes a pixel; how many of them the browser holds is UNKNOWN)`];
+  if (judged.of !== null) out.push(`# ${PLAYED}\tjudged: ${judged.window} ${mb(judged.of[PLAYED_STATE])} MB beside its land, with the heaviest land (${judged.land?.group ?? 'none'}, ${mb(judged.land?.bytes ?? 0)} MB)\t${mb(judged.bytes)} MB\tof the tripwire of ${TRIPWIRE.mb} MB`);
+  return out;
+}
+
+/** What the tripwire's window held beside its land, for the forecast's line of it; null where the row does not hold it. */
+function playedOfTripwire(m) {
+  const of = m.played?.windows?.[TRIPWIRE.window];
+  return of ? { bytes: of[PLAYED_STATE], window: TRIPWIRE.window, tripwireMb: TRIPWIRE.mb } : null;
+}
+
 /** The ledger file's text. */
 export function ledgerText(m) {
   const out = [
@@ -340,8 +442,9 @@ export function ledgerText(m) {
     ...[OVER, ASKED].filter((word) => keptRows(m, word).length > 0).map((word) => `# kept\tthe files marked ${word}, as fetched\t${keptRows(m, word).length} files\t${mb(keptSum(m, word))} MB`),
     ...(m.page ? [`# page\tthe textures the page makes itself, as the played check measured them (${PAGE_RECORD})\twith the menus shown ${mb(m.page[PAGE_STATES[0]].bytes)} MB (${m.page[PAGE_STATES[0]].window})\tin a ride ${mb(m.page[PAGE_STATES[1]].bytes)} MB (${m.page[PAGE_STATES[1]].window})`] : []),
     `# peak\t${m.peakWords}\t${mb(m.peakBytes)} MB\tof ${m.plan.dangerMb} MB`,
+    ...(m.played ? playedLines(m) : []),
     // What the ledger counts beside a land: its peak less the heavier of the menus and a land.
-    ...(m.forecasts ?? []).flatMap((f) => forecastLines(f, { besideBytes: m.peakBytes - (m.groups.find((g) => g.group === m.peakWith)?.bytes ?? 0), dangerMb: m.plan.dangerMb })),
+    ...(m.forecasts ?? []).flatMap((f) => forecastLines(f, { besideBytes: m.peakBytes - (m.groups.find((g) => g.group === m.peakWith)?.bytes ?? 0), dangerMb: m.plan.dangerMb, played: playedOfTripwire(m) })),
   ];
   return out.join('\n') + '\n';
 }
@@ -452,6 +555,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const check = process.argv.includes('--check');
   const faults = [...m.faults];
   if (m.page === null) faults.push(`${PAGE_RECORD} does not exist: the textures the page makes itself are not measured (node tests/doorways/picture-memory-check.mjs --write makes it)`);
+  faults.push(...playedJudged(m).faults);
   if (check) {
     if (!existsSync(file)) faults.push(`${LEDGER} does not exist`);
     else if (readFileSync(file, 'utf8') !== text) faults.push(`${LEDGER} is not current: make it again`);
@@ -462,6 +566,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const own = m.pageBytes > 0 ? `, the page's own textures ${mb(m.pageBytes)} MB` : '';
   const beside = m.peakWith === null ? `the base alone${kept}${own}` : `the base ${mb(of(BASE).bytes)} MB${kept}${own} and ${m.peakWith === MENUS ? 'the menus' : m.peakWith} ${mb(of(m.peakWith).bytes)} MB`;
   console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB (${beside}; the menus ${of(MENUS).files} pictures, ${mb(of(MENUS).bytes)} MB); sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
+  { const j = playedJudged(m); if (j.bytes !== null) console.log(`picture-ledger: played: ${j.window} held ${mb(j.of[PLAYED_STATE])} MB beside its land at ${j.of.at}; with the heaviest land (${j.land?.group ?? 'none'}, ${mb(j.land?.bytes ?? 0)} MB) ${mb(j.bytes)} MB of the tripwire of ${TRIPWIRE.mb} MB`); }
   console.log(`picture-ledger: ${faults.length === 0 ? 'PASS' : 'FAIL'}`);
   process.exit(faults.length === 0 ? 0 : 1);
 }
