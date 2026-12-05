@@ -941,6 +941,11 @@ function refresh(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): v
   const live = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
   if (live.length === 0) return;
   host.link(e, live, bag.rallyUntil, false);
+  // The contract's Enemy.rallyRefreshedAt (R130; types.ts: "the tick on which a rally's refresh last passed over
+  // this linked body ... Written by the body's owner alone ..., on the tick of the refresh"; the lead's order of
+  // Dec 4, 2026, 11:03 PM MT; the enemies' builder's line of Dec 5, 1:25 AM MT): on EVERY living link of this
+  // rally, its boost used or not. Host.unlink takes it off beside rallyUntil (../index.ts): no line here.
+  for (const o of live) o.rallyRefreshedAt = state.clock.tick;
   // CONTRACT 3, V2: 'cadence', "once a cast, on the tick of its refresh pulse (l.554)" (events.ts, ENEMY_BEATS;
   // SOUND.md l.577: "every 1.50 s while the rally holds"): sent when the pulse finds a link to refresh.
   ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'cadence' });
