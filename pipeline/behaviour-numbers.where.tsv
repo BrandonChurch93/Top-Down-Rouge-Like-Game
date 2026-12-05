@@ -270,3 +270,4 @@ Fairy-ring Rank Raise, LA7 elite Summoner	diskRadius_L	Tell#L0
 Fairy-ring Rank Raise, LA7 elite Summoner	strike_s	Strike#s0
 Fairy-ring Rank Raise, LA7 elite Summoner	childGrace_s	Strike#s1
 Fairy-ring Rank Raise, LA7 elite Summoner	recovery_s	Recovery#s0
+Back Kick, Plunderer	burstWithin_L	Behaviour/Once within ([\d.]+) L of the rider, can Sprint/

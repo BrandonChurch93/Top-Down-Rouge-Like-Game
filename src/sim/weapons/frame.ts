@@ -7,9 +7,9 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { firstHit, LAID_STATUSES, leftOf, SHOWN_STATUSES } from '../contract/index';
+import { firstHit, fliersSolids, LAID_STATUSES, leftOf, SHOWN_STATUSES, solidsOf } from '../contract/index';
 import type {
-  AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, SolidHit, State, Tick, Vec,
+  AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, Solid, SolidHit, State, Tick, Vec,
   WeaponBeat, WeaponShape,
 } from '../contract/index';
 
@@ -1158,6 +1158,65 @@ export function push(f: Fire, e: Enemy, from: Vec, distance: number): boolean {
 export function pushed(f: Pick<Fire, 'now'>, e: Enemy): Vec | undefined {
   const asked = bag(e).push;
   return asked && asked.tick === f.now ? { x: asked.x, y: asked.y } : undefined;
+}
+
+/**
+ * The place a body's owner puts it by the push that stands on it on this tick, or none: the body's place
+ * plus what the clip leaves of the push (BALANCE-build.md l.112, "then clip displacement along the line away
+ * from the source against terrain or arena edges"). For a rule that shows where a pushed body goes (R114).
+ * The clip is the owner's to apply, in its next move (SharedStatus.push): this reads what it will leave, with
+ * the contract's own tools (firstHit, solidsOf, fliersSolids, the fight's ring) and moves nothing. It is kept
+ * equal to the owner's move by tests/sim/weapons/steel_pulse_loop.test.ts, on the real loop.
+ * PICK (BALANCE-build.md l.112 names the clip and no door of the contract tells its outcome; the contract is
+ * frozen): the reading is the enemies' own, place for place (src/sim/enemies/clip.ts, clipShare, with its
+ * two PICKs: the body stops where its circle first meets a solid and does not slide, and a solid it touches
+ * and leaves does not stop it; the wall of a locked ring holds its centre within the ring's radius less its
+ * own, while the fight is not dead, and a body outside the wall may be pushed inward only). To undo: the
+ * unclipped place, `e.pos` plus `pushed`.
+ * PICK (the contract shows a body in the air by Enemy.pose and no other word that a body flies): a body
+ * whose pose is 'air' is stopped by the solids that stop a flier; every other body by all of them. Two
+ * things the owner knows and this does not: a flier that has landed (its owner still clips it as a flier),
+ * and the escaping Plunderer at its gate. To undo: a word of the contract for either.
+ */
+export function pushEnd(f: Pick<Fire, 'now' | 'state'>, e: Enemy): Vec | undefined {
+  const asked = pushed(f, e);
+  if (!asked) return undefined;
+  const share = Math.min(ringLeaves(f.state, e, asked), solidsLeave(e.pose === 'air' ? fliersSolids(solidsOf(f.state)) : solidsOf(f.state), e, asked));
+  return { x: e.pos.x + asked.x * share, y: e.pos.y + asked.y * share };
+}
+
+/** The share of a push a body may take before its circle meets a solid on the push's line (pushEnd). */
+function solidsLeave(solids: readonly Solid[], e: Enemy, asked: Vec): number {
+  if (solids.length === 0 || (asked.x === 0 && asked.y === 0)) return 1;
+  let left = solids;
+  // Each pass sets one solid aside (the one the body stands against and leaves), so the passes end.
+  for (let pass = 0; pass <= solids.length; pass++) {
+    const met = firstHit(left, e.pos.x, e.pos.y, e.pos.x + asked.x, e.pos.y + asked.y, e.radius);
+    if (met === null) return 1;
+    if (met.t > 0 || !(met.nx * asked.x + met.ny * asked.y > 0)) return met.t;
+    const leaving = met.solid;
+    left = left.filter((s) => s !== leaving);
+  }
+  return 1;
+}
+
+/** The share of a push a body may take before it meets the wall of a locked ring (pushEnd). */
+function ringLeaves(state: State, e: Enemy, asked: Vec): number {
+  const fight = state.boss;
+  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return 1;
+  const ring = fight.ring;
+  const most = Math.max(0, ring.r - e.radius);
+  const px = e.pos.x - ring.x;
+  const py = e.pos.y - ring.y;
+  // |p + t d| = most: a t^2 + 2 b t + c = 0.
+  const a = asked.x * asked.x + asked.y * asked.y;
+  if (a === 0) return 1;
+  const b = px * asked.x + py * asked.y;
+  const c = px * px + py * py - most * most;
+  if (c > 0 && b >= 0) return 0;
+  const disc = b * b - a * c;
+  if (disc < 0) return Math.min(1, -b / a);
+  return Math.max(0, Math.min(1, (-b + Math.sqrt(disc)) / a));
 }
 
 /**

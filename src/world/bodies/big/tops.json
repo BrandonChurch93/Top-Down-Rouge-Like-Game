@@ -4,7 +4,7 @@
   "body-la1-giant-boar-raider": {
    "look": "enemy_la1_giant_boar_raider",
    "form": "giant",
-   "frames": 99,
+   "frames": 66,
    "topPx": 624,
    "topFrame": "edge-hook-tell-3",
    "sidePx": 356,
@@ -46,12 +46,12 @@
     "death-2": [[1.769731, 0.798864]],
     "death-3": [[1.058781, 0.860021]]
    },
-   "framesSha256": "2cd2ed57b8c9efd2aec648769f48ab85360f31f90c5a5135bb04fdfe04e19f08"
+   "framesSha256": "5f905b9ca4b0e2277c499fa51440070a02d7c4b812ad01fa601d093e1b55516b"
   },
   "body-la1-siege-breaker-ogre": {
    "look": "enemy_la1_siege_breaker_ogre",
    "form": "boss",
-   "frames": 159,
+   "frames": 106,
    "topPx": 845,
    "topFrame": "edge-smash-tell-3",
    "sidePx": 326,
@@ -113,12 +113,12 @@
     "death-2": [[1.098437, 0.823828]],
     "death-3": [[0.729883, 0.71543]]
    },
-   "framesSha256": "5644b86fc0205a0759b03953bbb7b3eb780b7b6e770c87d0d8fc4420fc2f0b90"
+   "framesSha256": "927b3cf86298697eca0e43b126f56edf65ab7fddbfbba55310a6112105990b7e"
   },
   "body-la1-ironclad-captain": {
    "look": "enemy_la1_ironclad_captain",
    "form": "namedElite",
-   "frames": 168,
+   "frames": 126,
    "topPx": 514,
    "topFrame": "rim-rally-strike-3",
    "sidePx": 233,
@@ -169,12 +169,12 @@
     "death-3": [[0.924064, 0.624465]],
     "death-4": [[0.462032, 0.826604]]
    },
-   "framesSha256": "d58c3e0ceab583fd7248277cca4e323b32cd35c152847eafaf8db7321f7a39af"
+   "framesSha256": "1c3b970ac0dcb40f66e2cbd05734770f6eff52e6f99dfa6439cbe23c74f1ccd6"
   },
   "body-la1-giant-gargoyle-hound": {
    "look": "enemy_la1_giant_gargoyle_hound",
    "form": "giant",
-   "frames": 111,
+   "frames": 74,
    "topPx": 554,
    "topFrame": "edge-pounce-tell-2",
    "sidePx": 404,
@@ -220,12 +220,12 @@
     "flinch-2": [[1.043233, 0.817895]],
     "flinch-3": [[1.029323, 0.876316]]
    },
-   "framesSha256": "f81cd0f6c105f29a9ab4b90b735d8ff9ccfda65ec924950de92a6a22d87fd1e8"
+   "framesSha256": "01d8d5bea7914c5705263681cc1772ce0f1e4e70931c9846c8d2d078dce57020"
   },
   "body-la1-giant-battering-rammer": {
    "look": "enemy_la1_giant_battering_rammer",
    "form": "giant",
-   "frames": 105,
+   "frames": 70,
    "topPx": 604,
    "topFrame": "edge-breaker-tell-1",
    "sidePx": 310,
@@ -269,12 +269,12 @@
     "ram-recovery-2": [[1.34125, 0.844063]],
     "ram-recovery-3": [[2.077396, 0.790104]]
    },
-   "framesSha256": "5e26e42822a867a55430010dbf39872f1669a9c4f0f51d2d4e7d2205366d6c69"
+   "framesSha256": "a632415863dc0750ea4a7e9abef862bfba2181799d54b2765c521fc75a5c584a"
   },
   "body-la2-giant-briar-thrall": {
    "look": "enemy_la2_giant_briar_thrall",
    "form": "giant",
-   "frames": 111,
+   "frames": 74,
    "topPx": 640,
    "topFrame": "edge-hook-tell-4",
    "sidePx": 383,
@@ -320,12 +320,12 @@
     "death-2": [[1.215913, 0.89887]],
     "death-3": [[0.975518, 1.334369]]
    },
-   "framesSha256": "25418736b9a681ddfd3faa6be9f1f080269121c12684603750c9fee7d3a1f398"
+   "framesSha256": "e82a113c86146a6d8cbe2957aab3907cfec4cc679e84d5a7411ef10a5854d982"
   },
   "body-la2-giant-dire-wolf": {
    "look": "enemy_la2_giant_dire_wolf",
    "form": "giant",
-   "frames": 126,
+   "frames": 84,
    "topPx": 385,
    "topFrame": "edge-rest-3",
    "sidePx": 369,
@@ -376,12 +376,12 @@
     "death-2": [[0.670841, 0.885234]],
     "death-3": [[0.612056, 0.895607]]
    },
-   "framesSha256": "1ae126bd64bd48a15230fc0ba528a9ce3d7a2dbaf15a4ba45c93eabdecbcc109"
+   "framesSha256": "24443400b78c62692fe215b9e72b135b83d189a6e2f8e483cb485423926eb2a6"
   },
   "body-la2-giant-barkskin-treant": {
    "look": "enemy_la2_giant_barkskin_treant",
    "form": "giant",
-   "frames": 111,
+   "frames": 74,
    "topPx": 586,
    "topFrame": "edge-slam-tell-4",
    "sidePx": 288,
@@ -427,12 +427,12 @@
     "slam-strike-1": [[1.806753, 0.874545]],
     "slam-strike-2": [[1.595325, 0.879351]]
    },
-   "framesSha256": "220ac0e3e94716f0c3c36dada376395729beedb84f5c7bb367aa80047ab682d4"
+   "framesSha256": "944417bba48b4aad7651752b5162d50c336b732b4fc54f8eefd23ff740f4afc5"
   },
   "body-la1-houndmaster": {
    "look": "enemy_la1_houndmaster",
    "form": "namedElite",
-   "frames": 168,
+   "frames": 126,
    "topPx": 578,
    "topFrame": "rim-lash-tell-3",
    "sidePx": 362,
@@ -483,12 +483,12 @@
     "death-3": [[0.911335, 0.799118]],
     "death-4": [[0.618892, 1.111965]]
    },
-   "framesSha256": "41d33b29c7253ebee054f08944ff9337f5c1bd3213fb595f6d5ef1e9d3a8b358"
+   "framesSha256": "0565986986edcbc65d189916c3489ea9d0c6e45590f8a604ddc27c77442ea622"
   },
   "body-la3-giant-bog-drowned": {
    "look": "enemy_la3_giant_bog_drowned",
    "form": "giant",
-   "frames": 111,
+   "frames": 74,
    "topPx": 626,
    "topFrame": "edge-cry-tell-4",
    "sidePx": 383,
@@ -534,12 +534,12 @@
     "death-2": [[1.106146, 0.925]],
     "death-3": [[0.859479, 1.106146]]
    },
-   "framesSha256": "d73c6341c58bff635f209df34a90a11e470d42d4ea6e20b7c2c13ac255df7f9a"
+   "framesSha256": "668b85a8c7cf0c42a2c7eee43aba7a46af2f7e1acb4faf4758197959ccb06a9f"
   },
   "body-la3-giant-marsh-leech": {
    "look": "enemy_la3_giant_marsh_leech",
    "form": "giant",
-   "frames": 126,
+   "frames": 84,
    "topPx": 443,
    "topFrame": "edge-cutin-tell-2",
    "sidePx": 421,
@@ -590,12 +590,12 @@
     "death-2": [[0.718191, 0.988923]],
     "death-3": [[0.496341, 1.015244]]
    },
-   "framesSha256": "af13c0ca0ecd0d8ea9dd466b236a601aa7deab2c5ae7d9a68a90db94ad9163c9"
+   "framesSha256": "d952f2e904cac1605e088c39cfe9ef0b1db1cbcbb5cb29abb9a37148adf68c78"
   },
   "body-la3-giant-mire-troll": {
    "look": "enemy_la3_giant_mire_troll",
    "form": "giant",
-   "frames": 111,
+   "frames": 74,
    "topPx": 582,
    "topFrame": "edge-shove-tell-4",
    "sidePx": 325,
@@ -641,12 +641,12 @@
     "death-2": [[1.547124, 0.908628]],
     "death-3": [[1.35885, 1.215597]]
    },
-   "framesSha256": "ad914e4269edd411d929515b848cfd031d2e3131ae4501e461693a593f227cee"
+   "framesSha256": "cbfde2ccbd0986e1cff762952cfddcd103228c32efa3451b326cb66cf4b2bfa6"
   },
   "body-la4-giant-sand-skitterer": {
    "look": "enemy_la4_giant_sand_skitterer",
    "form": "giant",
-   "frames": 96,
+   "frames": 64,
    "topPx": 502,
    "topFrame": "edge-cry-tell-3",
    "sidePx": 283,
@@ -687,12 +687,12 @@
     "hook-recovery-2": [[1.004286, 0.919714]],
     "hook-recovery-3": [[1.032476, 0.930286]]
    },
-   "framesSha256": "70729cf747c93ebae6bd536325b187f0befa2bb931906b684a0feccd2665569f"
+   "framesSha256": "719ea490006e063e1fedcce86cb17b7e719127070cd71fd150545ee7c8924cec"
   },
   "body-la4-giant-jackal-raider": {
    "look": "enemy_la4_giant_jackal_raider",
    "form": "giant",
-   "frames": 114,
+   "frames": 76,
    "topPx": 577,
    "topFrame": "edge-cutin-recovery-3",
    "sidePx": 433,
@@ -739,12 +739,12 @@
     "death-5": [[0.703982, 0.857876]],
     "death-6": [[0.510796, 0.851327]]
    },
-   "framesSha256": "dbaa28c2842d54bc6ed4f0d252c06d6356e430df1346ed4938aa8165d0a9b61c"
+   "framesSha256": "88c9f0dd7087734bed916240b9a1c2fe87c0e3a205779f25ebbb2bc98919e408"
   },
   "body-la4-giant-sandstone-golem": {
    "look": "enemy_la4_giant_sandstone_golem",
    "form": "giant",
-   "frames": 99,
+   "frames": 66,
    "topPx": 557,
    "topFrame": "edge-slam-tell-3",
    "sidePx": 328,
@@ -786,12 +786,12 @@
     "flinch-1": [[1.912864, 1.149515]],
     "flinch-2": [[1.674879, 0.996845]]
    },
-   "framesSha256": "90adc52b0360f1f46f3f0ca58008f00a32f8c2a334af7ac142fb22b77547f8b2"
+   "framesSha256": "ad31fe160e74bec0e9d217f3a955b6e1ed9cad39a7dbeba33bc17fd62220efd7"
   },
   "body-la5-giant-frost-draugr": {
    "look": "enemy_la5_giant_frost_draugr",
    "form": "giant",
-   "frames": 87,
+   "frames": 58,
    "topPx": 569,
    "topFrame": "edge-hook-tell-3",
    "sidePx": 503,
@@ -829,12 +829,12 @@
     "cry-recovery-2": [[1.862907, 0.85186]],
     "cry-recovery-3": [[1.867209, 1.066977]]
    },
-   "framesSha256": "35529629539574c2da106947dc3381bba8726856a8295a8dfdd6288142b6e3cc"
+   "framesSha256": "f2d42ce0f032a505bc03ed31ebb7ee4b63b1789708fe0324398b6e7ab0bd6fed"
   },
   "body-la5-giant-snow-stalker": {
    "look": "enemy_la5_giant_snow_stalker",
    "form": "giant",
-   "frames": 105,
+   "frames": 70,
    "topPx": 328,
    "topFrame": "edge-pounce-tell-2",
    "sidePx": 307,
@@ -878,12 +878,12 @@
     "cutin-recovery-2": [[1.199074, 0.826029]],
     "cutin-recovery-3": [[1.210494, 0.985905]]
    },
-   "framesSha256": "b0b673139533c2f09f8d3340de77f9d86ffec23b9a4746a37e8d2135d89adebd"
+   "framesSha256": "bf103f4bb018894463002b83b4b789a93c69fbd84130ffbd29df4d3996a84cd1"
   },
   "body-la5-giant-glacial-ram": {
    "look": "enemy_la5_giant_glacial_ram",
    "form": "giant",
-   "frames": 96,
+   "frames": 64,
    "topPx": 454,
    "topFrame": "edge-ram-strike-2",
    "sidePx": 312,
@@ -924,7 +924,7 @@
     "ram-recovery-2": [[1.40935, 0.855807]],
     "ram-recovery-3": [[1.351083, 0.917717]]
    },
-   "framesSha256": "949032ed7321e14221d47b16f76a7ed3fa07dd8ae08ce27504924b58e9536e9e"
+   "framesSha256": "9544185e9f82ed75ec9e9ba8cbf2f11c1e86538a21258ece2b3f5f31ae09c045"
   }
  }
 }
