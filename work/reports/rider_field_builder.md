@@ -2,6 +2,112 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 7:18 PM MT: the profile of the Bridge (levels 5 and 8) at the top wall: no waiting step; nothing built
+
+The lead's ruling of 7:14 PM MT: the Bridge's and the Open Field's pieces are kept "only if a profile of level 5
+or 8 shows them". The profile, MEASURED 7:14 to 7:18 PM MT on R125's code (6c4766f6's tree), each ride alone on
+the machine, one after the other, by a throwaway test that is not committed: the real loop with every call of
+every module timed (each module's own time, calls it makes of another taken off; the wrappers add a little to
+every call, so the times are for the shares and not for a step's true length). The ride: seed 0, the wide view
+(w 24, h 13.5, hudTop 2.59375, hudTray 3.4875), cap row computer, kept alive, steered straight up at step 0,
+prompts answered with the first card. A waiting step = one with 100 or more asks of field.freePlace.
+
+| level | steps | end | waiting steps | most asks a step | a waiting step | of it field.freePlace | any other step | of it the field, all told |
+|---|---|---|---|---|---|---|---|---|
+| LA1.5, Bridge | 49,259 | clear, tick 48,616 | 244 | 354 | 1.56 ms | 0.47 ms | 1.41 ms | 0.065 ms |
+| LA1.8, Bridge | 80,000 (cut there) | none by tick 79,780 | 0 | 24 | none | none | 0.30 ms | 0.046 ms |
+| LA1.3, Courtyard, after R125 | 48,876 | clear, tick 48,573 | 14,560 | 995 | 2.45 ms | 0.78 ms | 0.75 ms | 0.042 ms |
+
+- THE BRIDGE DOES NOT SHOW IT. A stampede that is due finds its place on a map that is endless along X: 244
+  steps of 49,259 on level 5 reach 100 asks (the mean of those 119 asks), none on level 8, and a step with them
+  costs 0.15 ms more than one without. The field's whole share of a common step on a Bridge is 0.05 to 0.07 ms.
+  So by the ruling nothing is built: the PICK at KEPT stands, the Bridge and the Open Field made from the place.
+- An ask of freePlace costs about 3.9 microseconds on the Bridge (0.47 ms over 119 asks) against about 1.2 on a
+  yard after R125 (0.78 ms over 643): dearer by the ask, and too rare to show.
+- THE YARD AFTER R125, where a waiting step's time now lies (the mean of 14,560 steps): the enemies 0.89 ms
+  (0.38 in any other step), field.freePlace 0.78 ms for 643 asks, the director's own 0.44 ms (0.15), the
+  weapons 0.18, the rider 0.08. The 643 asks are the director's (the lead named them to its owner, 7:14 PM).
+  Not built by me: a cheaper ask (it would give back at most part of the 0.78 ms, and the asks themselves go
+  when the director stops asking each step).
+- This ride of LA1.3 is not R125's measured ride: its start is not the first ride's (firstRun false), so its
+  end and hash differ from that entry's; the waiting steps are the same count.
+- UNKNOWN, not searched: why the kept-alive knight who stands at the top wall of LA1.8 has no end by tick
+  79,780 (LA1.5 clears at 48,616). A throwaway rider's ride, read by nobody; named in case it is a finding.
+PICKS: 0 new. Nothing committed but this entry; 6c4766f6 stands as handed in.
+
+## Dec 4, 2026, 7:11 PM MT: R125, a yard's walls, gates and pillars are built once a level and kept
+
+Branch agent/rider-field-kept = B DROP 1 117a06c7 + the merge 1cd8b8f1 of origin/trial/t42 425af596 (which holds
+the joined head 5e31edd5 and three files of record over it; no conflict, trailer) + four commits, all in
+src/sim/field/solids.ts and tests/sim/field/solids-kept.test.ts. src/data/MANIFEST.json: not moved.
+
+- 354e2dab, RED FIRST: the builders' counter (`BUILDS`, for a test alone) and `forgetSolids` (keeping nothing
+  yet), and the test file. MEASURED before the mend: 8 red of 23 (a ride of level 3 on the real loop built the
+  pillars and the walls 1,788 times, level 6 1,784, level 9 1,818; the grid of asks 16,400 times).
+- 9c34532f, RED FIRST: the ride answers its prompts (first card, first choice), is kept alive, and is held to the
+  top wall (his y is his radius off the wall's face) and past his way to it. MEASURED: still 8 red of 23.
+- eb4e4bd9, RED FIRST: the order a build lays a yard's solids in (pillars 0 to count-1, then walls and gates by
+  id; the list near the view in the same order). MEASURED: green on the old build, 8 red of 24.
+- 62231037, THE MEND. The Courtyard's branch of wallsOfMap is its own builder, `courtyardEdges` (every wall and
+  gate, whole, in id order). `keptOf(state, ctx)` keeps its list and the pillars' in a WeakMap beside the state,
+  never in it (no hash, save or replay holds it; a state taken up from a save builds its own at its first ask).
+  solidsOfCells and wallsOfMap, and so solidsNear, solidsWindow, freePlace, freePlaceAlong and clearSolids, take
+  the kept lists; each solid is handed out as a copy (its shape too), key for key as built, and the kept ones are
+  frozen. Built at field.init (solidsWindow). MEASURED: 24 of 24 green; tsc 0.
+
+THE TESTS, by the row's numbers:
+1. Built once a level: at the make of the level's field, and not again over a ride on the real loop to the top
+   wall and along it (levels 3, 6, 9; the asks of the three readers counted and more than the steps); each level
+   and the same level made twice builds its own once; a Bridge or Open Field level builds none.
+2. Kept against fresh, on all ten levels of land 1, two seeds: solidsNear (1,089 places x 5 reaches), freePlace
+   and freePlaceAlong (x 5 radii, a mark's to a lord's), and the list near the view, equal and byte for byte in
+   JSON. The fresh build is the same level asked after forgetSolids before every ask.
+   STATED LIMIT: that is the same builders run anew, so it holds the keeping (nothing stale, nothing written
+   through), not the new builder against the old code. What holds old against new: the order test, the field's
+   own tests as they were, the stored rides, and the measured ride's equal hash (below).
+3. The stored rides: no test of mine; tests/sim/integration/stored-rides.test.ts as it is, green (below).
+4. Inside a level: a ring's clearing over a whole yard clears nothing and builds nothing; on an Open Field and a
+   Bridge it is laid on at once as before; a barrier raised and lowered is given and gone with nothing built;
+   asked with another data (walls twice as deep) the list is made anew once, the answers are that data's, and
+   back on the first data once more.
+TEETH (local edits of solids.ts, restored, never committed; MEASURED, 1 red each): the kept edges reversed (the
+order test); never made anew on another data (the data test); handed out uncopied (the reader's-own test).
+
+WHICH SOLIDS CHANGE INSIDE A LEVEL (STATED, read): none of a yard's walls, gates or pillars. A lord's ring clears
+props alone, and a yard has none (clearSolids leaves pillars); the marks of what was cleared are the state's
+(state.field.own.cleared) and are laid on at each ask, as before. A breakable is no solid. A gate's solid is the
+same barred or open (who may pass reads passableBy). A barrier is the state's and is read from it at each ask.
+So the kept list is made anew at one change alone: another data than it was built from. With a test.
+
+PICK, 1 (src/sim/field/solids.ts, at KEPT): the Bridge's stretches, gates and props and the Open Field's props
+are made from the place asked, as before: R125 names "the map's walls and a Courtyard's pillars", the Bridge is
+"endless along X" (BALANCE-feel.md l.306) and has no whole list. To undo: keep them piece by piece in the same
+record. NOT MINE AND NOT TOUCHED: src/data/views.ts (courtyardPillars), src/data being the lead's; it is now
+read once a level.
+
+MEASURED, THE WAITING STEP (a throwaway test, never committed; vitest, alone on the machine, the two runs one
+after the other, between 6:21 and 6:27 PM MT). The ride: LA1.3, seed 0, the wide view (w 24, h 13.5, hudTop 2.59375,
+hudTray 3.4875), cap row computer, the first ride's start kept alive, steered straight up at step 0, prompts
+answered with the first card, to the level's end. Both runs: 48,789 steps, clear at tick 48,486, 5,122 kills,
+state hash 1738e1861bb52ee9, the knight at y -17.64. A waiting step = one with 100 or more asks of
+field.freePlace: 14,560 of them, the first at step 7,380, median 640 asks, most 1,008.
+| | a waiting step, mean (median) | any other step, mean (median) | the ride | builders run in the ride |
+|---|---|---|---|---|
+| before (9c34532f) | 5.54 ms (5.37) | 0.78 ms (0.56) | 107.3 s | 9,564,643 each |
+| after (62231037's code) | 2.20 ms (2.06) | 0.73 ms (0.52) | 57.0 s | 0 |
+What is left of a waiting step is the asks themselves (640 a step, the director's; not mine) at about 2.3
+microseconds each with the director's own laying. The riders' builder's cut case was not asked for.
+
+MEASURED before the whole run, on 62231037: tsc 0; tests/sim/field, tests/sim/integration/stored-rides.test.ts and
+tests/sim/director/walls-ride.test.ts: 25 of 25 files, 316 passed, 0 failed (255.78 s).
+MEASURED, THE WHOLE RUN ALONE on 62231037 in the second clone (nice -n 15), 6:33:51 PM to 7:10:56 PM MT; beside it
+I wrote this entry and used git, and ran no test, no tsc, no build and no node:
+- `npm test`: plan-values and tsc 0; vitest 1,093 of 1,093 files passed; tests 17,236 passed, 0 failed, 6
+  expected fail, 78 skipped, 15 todo (17,335); 2,214.34 s. The stored rides' proofs green in it.
+- `npm run build`: exit 0 (7:11:09 PM MT).
+NOT DONE: the Bridge's and the Open Field's solids are not kept (the PICK above; offered as a next row if the
+profile shows them). The asks themselves (the director asking every step) are not mine.
+
 ## Dec 4, 2026, 6:20 PM MT: B DROP 1, the whole run alone on the cut's head (trial/t42 4948a563)
 
 Branch agent/rider-field-drop = ef048047 + the merge b4ebced2 of origin/trial/t42 4948a563 (no conflict; the
