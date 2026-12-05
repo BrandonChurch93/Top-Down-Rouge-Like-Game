@@ -3,6 +3,59 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Notes, O1182'S OPEN HALF: THE LORDS' SWITCH FOR THE STAGES 'break' AND 'dying', MEASURED WITH IT ON; no code, no rev (branch agent/lords-stages, cut from origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017 for this file alone), Dec 4, 2026, 8:02 PM MT
+
+THE ROW (the mapper's OWED rev 107, O1182, asked of L1): "Does the lords' switch for the two stages of a fight
+go on, and in which rev?" The switch is src/sim/boss/lords/seam.ts, LORD_WRITES_BREAK_AND_DYING_STAGES, off.
+The contract's README ("The readers of a fight's stage"): "the switch turns when the seven stand".
+
+THE ANSWER, MY PICK: NOT YET, and not by the lords alone. With it on, no test of any other owner goes red,
+but two readers outside my folder do not hold the two words: the field's receipt (MEASURED, a fault it would
+make) and the scene's ring (READ, not run). It goes on in the round in which those lines hold 'break' and
+'dying' with 'fight'; the flip with my own 20 tests turned round is then one small rev of mine (LORD 36).
+
+MEASURED, the switch turned on by hand on LORD 35's tree (14462d4d's tree; never committed, put back by git
+checkout), tsc exit 0, then the whole `npx vitest run`, niced, alone, 7:22:19 PM to 8:00:28 PM MT:
+10 of 1,093 files red, 20 tests failed, 17,310 passed, 6 expected fail, 77 skipped, 15 todo. Every red file is
+of tests/sim/boss/lords, and every red test is one that holds the word 'fight' itself through a break or a
+death:
+- contract3.test.ts, 4 tests ("the stage stays 'fight' through a break and the death while the switch is
+  off"; its first line holds the switch itself false);
+- vane-fight, warden-fight, baron-fight, pharaoh-fight, queen-fight, sovereign-fight, monarch-fight,
+  archon-fight .test.ts, 1 test each ("locks victory at zero in the last phase, plays his death ..."; "expected
+  'dying' to be 'fight'", lord-suite.ts l.178, vane-fight.test.ts l.196);
+- tick-state9.test.ts, 8 tests (its loop of the death rides while the stage is 'fight': 0 ticks asked).
+GREEN with it on (the same run): tests/ui/bar-kinds.test.ts (14 tests), tests/sim/field/settle.test.ts (16),
+tests/sim/integration/stored-rides.test.ts (2: no stored ride moved), tests/sim/boss/warlord-stored-rides
+.test.ts, the enemies' ridge tests and the elites' ridge-crest.test.ts, every file of tests/scenes.
+
+THE SEVEN READERS OF THE README, AS THEY STAND (the lines read on trial/t43 af162fd8 as well: the same):
+- G's five (the bar's body, the ring's flag, the bar's place, the warning mark, the marker of a fight): STAND.
+  READ: src/ui/bind.ts, STANDING_STAGES = 'fight', 'break', 'dying', and `bossStands`; src/ui/flow.ts `lordIn`
+  reads the stage or the pose. MEASURED: bar-kinds.test.ts green with the switch on.
+- B's one, src/sim/field/index.ts l.635 (`boss.stage === 'fight'`, the fight a loss ended in, for Defeat and
+  the receipt): DOES NOT STAND. MEASURED by a probe (not committed), lands 1 and 5, the real loop, the field's
+  own `endRun(state, ctx, 'endRun')` in a break and in the death: with the switch off the receipt holds the
+  fight (card, the lord's health, his whole health) in all three of fight, break, death; with it on the
+  receipt's fight is null in the break and in the death (6 of 6 cases as said). An End the run in a lord's
+  break would lose the fight on the Defeat's receipt.
+- F's one, src/scenes/level/model.ts l.643 (`fight.stage === 'fight'`: where the ring was last drawn locked,
+  kept for the band's fade): reads 'fight' alone. READ, not run: in a break and a death the place is not
+  taken anew.
+- AN EIGHTH LINE, not in the README's list, F's: model.ts l.1671, `it.form = fight.stage`, the arena item's
+  form; src/scenes/level/table.ts l.1387 has ARENA_STAGES = 'warning', 'fight', 'dead'. READ, not run: with
+  the switch on the ring's item would say the form 'break' or 'dying', which that table does not name. No
+  test of tests/scenes went red with it on, so no test rides a lord's break through that line.
+READERS THAT ALREADY HOLD 'dying' AND NEVER SEE IT OF A LORD TODAY (READ): src/sim/enemies/ridges.ts l.288
+(mine, `atBoundary`) and src/sim/enemies/elites/play.ts l.1154 (D2's copy of it): "a fight that is over
+('dying', 'dead')". With the switch off a lord's death shows the stage 'fight' and the clock held 'fight'
+(MEASURED by the probe), so for a lord the boundary falls at 'dead', the death's seconds later than the
+comment says. With it on it falls at the death's start. Their tests are green either way (MEASURED).
+The boss's own files (src/sim/boss/index.ts, `stage === 'fight'` at nine lines) are J's role fights: no lord's
+fight is theirs. UNKNOWN: whether any of them is reached with a lord's fight; no test went red.
+
+NOT DONE: nothing built. tests/app/page-check.mjs (G's ride on the built page) was not run with the switch on.
+
 ## Rev 35, RULE 6 OF ADDENDUM 008 IN THE REAL LOOP AT THE LOCKS WITH THE KNIGHT OVER A LORD'S BODY, branch agent/lords-over (this section is the commit above 14462d4d138bb1552da4fa0597a5d681b0dd4ff6), Dec 4, 2026, 7:18 PM MT
 
 THE ORDER (the lead, 6:32 PM MT): "as LORD 35, its own sha on a head that holds the joined head: rule 6 of
