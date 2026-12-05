@@ -6614,39 +6614,39 @@
           "cues": {
             "E076": [
               {
-                "key": "enemy_la2_bramble_pod",
-                "trigger": "enemyKilled.body"
+                "key": "enemy_la2_bramble_pod|split",
+                "trigger": "enemyBeat"
               },
               {
-                "key": "enemy_la4_sand_wraith",
-                "trigger": "enemyKilled.body"
+                "key": "enemy_la4_sand_wraith|split",
+                "trigger": "enemyBeat"
               },
               {
-                "key": "enemy_la5_frost_revenant",
-                "trigger": "enemyKilled.body"
+                "key": "enemy_la5_frost_revenant|split",
+                "trigger": "enemyBeat"
               },
               {
-                "key": "enemy_la6_ember_husk",
-                "trigger": "enemyKilled.body"
+                "key": "enemy_la6_ember_husk|split",
+                "trigger": "enemyBeat"
               },
               {
-                "key": "enemy_la7_glamour_changeling",
-                "trigger": "enemyKilled.body"
+                "key": "enemy_la7_glamour_changeling|split",
+                "trigger": "enemyBeat"
               },
               {
-                "key": "enemy_la8_shattered_idol",
-                "trigger": "enemyKilled.body"
+                "key": "enemy_la8_shattered_idol|split",
+                "trigger": "enemyBeat"
               }
             ],
             "E077": [
               {
-                "key": "enemy_la3_leech_broodmother",
-                "trigger": "enemyKilled.body"
+                "key": "enemy_la3_leech_broodmother|split",
+                "trigger": "enemyBeat"
               }
             ]
           },
           "regular": "Split, Splitter on death",
-          "trigger": "enemyKilled.body",
+          "trigger": "enemyBeat",
           "words": "Two separate split or chitter cues, the second quieter from beneath the crust."
         }
       },

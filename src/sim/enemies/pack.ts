@@ -25,6 +25,16 @@
 // is doing: a body in a tell, a strike or a recovery is anchored (l.248) and the walker gives way to it.
 // To undo: packStep's call in index.ts, pursue.
 //
+// PICK (ENEMIES-behaviours.md l.26, "Heavy weight pushes light weight, never the other way around", names no
+// weights; l.24 names the sizes: "regular 1x, heavy 1.4x, elite 1.8x, boss 2.5x, lord 3x"): a body's weight
+// is its size, read from its body circle: every regular up to the Medium's circle is one weight (the Fodder,
+// the Light and the Medium are all "regular 1x"), and a wider circle is heavier by its width. A walker gives
+// way to the bodies of its own weight and to the heavier, and not to a lighter one: its stride is its own
+// and the separation parts the pair, the lighter body taking the whole parting and the heavier none (index.ts,
+// separate; a pair of one weight shares it as before). A lighter body that is anchored (l.248: in a tell, a
+// strike or a recovery) is moved by nothing and turns no heavier walker either: the two overlap while its
+// card lasts. To undo: `weightOf`'s line in packStep and the shares in separate.
+//
 // PICK (BALANCE-feel.md l.248 keeps the centres "at least" the distance apart and names no pair that already
 // stands nearer, as a push, a birth or a hand's own move can leave one): the walk brings such a pair no
 // nearer than it stands, and walks apart freely; the separation parts it as before. To undo: `keep` below.
@@ -47,6 +57,8 @@ const ROUNDINGS = powInt(2, 5);
 export interface Pack {
   bodies: Enemy[];
   factor: number;
+  /** The widest body circle of a "regular 1x" (the Fodder's, the Light's, the Medium's): one weight. */
+  light: number;
   cell: number;
   cx: number[];
   cy: number[];
@@ -83,7 +95,8 @@ export function openPack(ctx: Ctx, all: Enemy[]): Pack {
   const factor = ctx.data.number('enemy_sep_factor');
   let cell = 0;
   for (const e of all) cell = Math.max(cell, e.radius * 2 * factor);
-  const pack: Pack = { bodies: all, factor, cell, cx: [], cy: [], grid: new Map(), now: -1, nx: [], ny: [], nk: [] };
+  const light = oneWeight(ctx);
+  const pack: Pack = { bodies: all, factor, light, cell, cx: [], cy: [], grid: new Map(), now: -1, nx: [], ny: [], nk: [] };
   if (cell <= 0) return pack;
   for (let i = 0; i < all.length; i++) {
     pack.cx.push(cellOf(pack, all[i]!.pos.x));
@@ -106,6 +119,14 @@ export function packMoved(pack: Pack, i: number): void {
   pack.cy[i] = cy;
   addTo(pack, i);
 }
+
+/** The widest body circle of a "regular 1x" (the header's PICK): every circle up to it is one weight. */
+export function oneWeight(ctx: Ctx): number {
+  return Math.max(ctx.data.number('enemy_fodder_body_radius_L'), ctx.data.number('enemy_light_body_radius_L'), ctx.data.number('enemy_medium_body_radius_L'));
+}
+
+/** A body's weight in the crowd (the header's PICK): its body circle, the regulars' circles (up to `light`) all one. */
+export const weightOf = (light: number, radius: number): number => (radius > light ? radius : light);
 
 /**
  * True for a body the crowd does not hold: one that left the field, or a Burrower under the soil (index.ts, separate).
@@ -145,6 +166,7 @@ export function packStep(pack: Pack, was: Vec, to: Vec, solids: readonly Solid[]
   const y0 = cellOf(pack, to.y - reach);
   const y1 = cellOf(pack, to.y + reach);
   const { nx, ny, nk } = pack;
+  const mine = weightOf(pack.light, e.radius);
   let n = 0;
   let x = to.x;
   let y = to.y;
@@ -156,7 +178,8 @@ export function packStep(pack: Pack, was: Vec, to: Vec, solids: readonly Solid[]
       for (const j of list) {
         if (j === i) continue;
         const o = pack.bodies[j]!;
-        if (outOfCrowd(o)) continue;
+        // Heavy weight pushes light weight (l.26): a lighter body turns no stride of a heavier one.
+        if (outOfCrowd(o) || weightOf(pack.light, o.radius) < mine) continue;
         const ox = o.pos.x;
         const oy = o.pos.y;
         const want = (e.radius + o.radius) * pack.factor;
