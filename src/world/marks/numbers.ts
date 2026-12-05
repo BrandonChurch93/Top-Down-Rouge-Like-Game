@@ -400,6 +400,9 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 //   `asOpen`, `asFilled`: the names by which a look is asked whatever the lever says, for the sheet that
 //     sets them side by side: `word` or `train`, a point, `asOpen` or `asFilled`.
 //   `fillOf`: what a filled chevron's lighter edge holds in is `Bright interior motion` at so much strength.
+//   `fillUnder`: the body reaches so far of the edge's breadth under its edge, which is laid after it at full
+//     strength: the third sheet's stills showed single pixels of the floor between a body and an edge that
+//     ended on one line (tests/world/marks/chevron-seam.test.ts). No look of its own: nothing of it shows.
 // PICK 62 (the filled chevron's size; no line of the plan sizes it, and the approved pictures are read by
 // eye: STATED): the chevron is `fillBroadOf` of the painted breadth broad from the outside of one arm's end
 // to the outside of the other's, an arm `fillLineOf` of that breadth across itself, the arms the fixture's
@@ -452,7 +455,7 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 export const CHEVRON = {
   word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55,
   train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
-  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, fillOf: 0.55, runOf: 1, asOpen: 'open', asFilled: 'filled',
+  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, fillOf: 0.55, fillUnder: 0.5, runOf: 1, asOpen: 'open', asFilled: 'filled',
   groupOf: 3, asThrees: 'threes', asLead: 'lead',
 } as const;
 

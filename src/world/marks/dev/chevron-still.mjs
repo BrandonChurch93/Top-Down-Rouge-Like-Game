@@ -27,6 +27,13 @@
 //   today-NN              the same tick as the game draws the lane today
 //   bodies-<look>-NN, bodies-today-NN   with the bodies, at the tell's first tick (a Charge lane's) and its half
 // With `--clip --look <look>` the film is of that look: clip-<land>-<window>-<lane>-<look>.mp4.
+// The swept look is no more (the lead's ruling of 3:13 PM MT: dropped).
+// THE THIRD SHEET'S STILLS (`--ways`; the lead's ruling of Dec 5, 2026, 3:13 PM MT: "THE THIRD SHEET lays on the
+// crossing, in the sharp shape ...: (a) the whole train as built, (b) the train in groups of three with a gap as
+// long as a group, (c) the lead three alone"; and his point (2): "show the Cut-in at tell 0, 50 and 100 so that
+// the travel is seen"), to out/work/marks/chevron3/ where no `--out` is given: for a Stampede lane the filled
+// train's ways `whole`, `threes`, `lead`, for a Charge lane the lane's two `open` and `filled`:
+//   floor, <way>-NN, today-NN, bodies-<way>-NN, bodies-today-NN   as the second sheet's, at this sheet's shares
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The PNGs go to out/work/marks/chevron/ (git ignores it), with FACTS.json beside them: for each still the
 // window, the pixels to one L, the places on the screen of the lane's middle, its first end, the rider and
@@ -45,9 +52,14 @@ const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`chevron still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 const lands = typeof a.lands === 'string' ? a.lands.split(',') : ['LA1'];
 const lanes = typeof a.lanes === 'string' ? a.lanes.split(',') : ['charge', 'stampede'];
-const OUT = typeof a.out === 'string' ? a.out : a.looks ? 'out/work/marks/chevron2' : 'out/work/marks/chevron';
+const OUT = typeof a.out === 'string' ? a.out : a.ways ? 'out/work/marks/chevron3' : a.looks ? 'out/work/marks/chevron2' : 'out/work/marks/chevron';
 // The second sheet's looks of each lane, and the name the page is asked each by (dev/chevron-hand.ts, chevronWordOf).
-const LOOKS = { charge: { open: 'two.open', filled: 'two.filled', swept: 'two.swept' }, stampede: { open: 'train.open', filled: 'train.filled' } };
+const LOOKS = a.ways
+  ? { charge: { open: 'two.open', filled: 'two.filled' }, stampede: { whole: 'train.filled', threes: 'train.threes', lead: 'train.lead' } }
+  : { charge: { open: 'two.open', filled: 'two.filled' }, stampede: { open: 'train.open', filled: 'train.filled' } };
+// The third sheet's shares of a lane's tell: a crossing's close together at the entry, where the train grows.
+const WAY_SHARES = { charge: [0, 25, 50, 75, 100], stampede: [0, 5, 10, 15, 20, 25, 30, 50, 75, 100] };
+const WAY_TODAY = { charge: [0, 50, 100], stampede: [0, 50, 100] };
 // The shares at which the second sheet's looks are shot with the bodies: a Charge lane's maker stands on its first end.
 const WITH_BODIES = { charge: [0, 50], stampede: [50] };
 const PAGE = '/src/world/marks/dev/pack.html';
@@ -67,9 +79,9 @@ SHOTS.push(['live-b', { marks: 'live', pack: 'none', word: false }]);
 function looksShots(lane) {
   const shots = [['floor', { marks: 'none', pack: 'none' }]];
   const nn = (pc) => String(pc).padStart(2, '0');
-  for (const pc of SHARES) {
+  for (const pc of a.ways ? WAY_SHARES[lane] : SHARES) {
     for (const [look, name] of Object.entries(LOOKS[lane])) shots.push([`${look}-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, chevrons: name }]);
-    shots.push([`today-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, word: false }]);
+    if (!a.ways || WAY_TODAY[lane].includes(pc)) shots.push([`today-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, word: false }]);
   }
   for (const pc of WITH_BODIES[lane]) {
     for (const [look, name] of Object.entries(LOOKS[lane])) shots.push([`bodies-${look}-${nn(pc)}`, { marks: 'tell', pack: 'free', share: pc / 100, chevrons: name }]);
@@ -138,7 +150,7 @@ try {
           console.log(`chevron clip: ${file} ${width}x${height}, ${frames.length} pictures at ${hz} a second (${tell + 1} of the tell, ${held} of the strike's first tick), ${shas.size} unlike`);
           continue;
         }
-        for (const [shot, ask] of a.looks ? looksShots(lane) : SHOTS) {
+        for (const [shot, ask] of a.looks || a.ways ? looksShots(lane) : SHOTS) {
           const before = await page.evaluate(() => window.packDev.chevronsHanded());
           const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'lane', lane, ...ask });
           const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));

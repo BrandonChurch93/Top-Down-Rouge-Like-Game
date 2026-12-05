@@ -286,7 +286,9 @@ function sharp(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale
   const uy = Math.sin(turn);
   const at: Place = (a, b) => [card.x + ux * a - uy * b, card.y + uy * a + ux * b];
   const edge = w.pale;
-  for (const off of behind) whole(fill, at, turn, point - off - edge / SIN, half - edge, thick - (edge / SIN) * 2);
+  // The body reaches under the inner part of its edge (the edge is laid after it at full strength): no bare seam between the two.
+  const under = edge * CHEVRON.fillUnder;
+  for (const off of behind) whole(fill, at, turn, point - off - under / SIN, half - under, thick - (under / SIN) * 2);
   for (const off of behind) ring(dark, at, turn, point - off + nose, grown, thick + nose * 2, s);
   for (const off of behind) ring(pale, at, turn, point - off, half, thick, edge);
   return true;

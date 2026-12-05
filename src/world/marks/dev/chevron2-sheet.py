@@ -78,7 +78,9 @@ PAPER = (26, 26, 28)
 BOX = (255, 255, 255)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-LOOKS = {"charge": ["open", "filled", "swept"], "stampede": ["open", "filled"]}
+# The swept look is no more (the lead's ruling of Dec 5, 2026, 3:13 PM MT: dropped): the stills hold none; what
+# this tool says and reads of it below is of the sheet as it was mailed.
+LOOKS = {"charge": ["open", "filled"], "stampede": ["open", "filled"]}
 NAME = {
     "charge": {"open": "OPEN (the thin two, as built)", "filled": "FILLED (the two)", "swept": "FILLED OVER A FAINT SWEPT WASH"},
     "stampede": {"open": "THE TRAIN, OPEN", "filled": "THE TRAIN, FILLED"},
