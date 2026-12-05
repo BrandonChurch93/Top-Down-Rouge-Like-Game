@@ -2,7 +2,7 @@
 
 Kept by bodies_builder (Q3; the lead's order of Dec 5, 2026, 3:44 AM MT, row O1162: "bodies_builder ... the Rookery Gargoyle and the Battlement Gargoyle"). Newest take last within its piece. Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
-STATE (Dec 5, 2026, 1:59 PM MT): THE LOOK (take 1), THE REFERENCE WITHOUT THE BLOCK (take 2) AND THE BLOCK ALONE (take 4; take 3 not kept), on the lead's ruling of Dec 5, 2026, 1:52 PM MT. No key cut, no part, in no pack, no line of code.
+STATE (Dec 5, 2026, 2:06 PM MT): THE LOOK (take 1), THE REFERENCE WITHOUT THE BLOCK (take 2), THE BLOCK ALONE (take 4; take 3 not kept) AND THE FIRST SHEET OF KEYS, THE HOVER'S FOUR WING STATES (take 5), on the lead's ruling of Dec 5, 2026, 1:52 PM MT. No key cut, no part, in no pack, no line of code.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -19,7 +19,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - Passed in, in this order: (1) `passed-in/EN5-1-crop.png` (680x829; the paint is 632x781: the Gargoyle cut off the approved sheet by the sheet's own alpha with the 28 loose pieces of rubble under its block laid back, on white with a margin; by `cut-approved.py`; a crop of an approved picture, not a made one); (2) the approved sheet EN5 (git blob `7bac9d2f6652796691093d3d663d726818642a08`). Nothing else; no rejected direction; no working picture.
 - The prompt, whole: `original/prompts.json`.
 
-## Takes: 4 made, 3 kept (the look, the reference without the block, the block alone); 12 left of the lead's 16. No piece is at 12 takes.
+## Takes: 5 made, 4 kept (the look, the reference without the block, the block alone, the hover); 11 left of the lead's 16. No piece is at 12 takes.
 
 The lead's word for them: the order of Dec 5, 2026, 3:44 AM MT (one take of the look a body); his ruling of Dec 5, 2026, 1:52 PM MT ("TAKES: 16 for this boss, the look is the first"; "one take for the gargoyle without his block as the reference of every key sheet, one take for the block alone").
 
@@ -29,6 +29,7 @@ The lead's word for them: the order of Dec 5, 2026, 3:44 AM MT (one take of the 
 | `t2_ref.png` | THE REFERENCE OF EVERY KEY SHEET: the gargoyle of EN5-1 without his block, the hind talons curled closed and empty; one figure | 2 | 1254x1254, 1,553,472; Dec 5, 2026, 1:57 PM MT | `1f296faa96ad295ee7561099bab11637aac26a5a890188e7b7bd51f5a53272bb` | KEPT as the reference (no key is cut from it). Looked at whole at its full size: one gargoyle, one wing seen (the far wing hidden, as approved), the whole tail with its barb, both hind feet whole with the claws hooked down; no block, no rubble; no letter, no number, no crimson. Faults: the thumb-spike stands a little taller and the moss is a little greener than approved. |
 | `not-kept/t3_block.png` | the block alone, asked from the whole figure EN5-1 | 3 | 1254x1254, 1,118,510; Dec 5, 2026, 1:57 PM MT | `4195ab2b61a6440e2cf2b4f5e27c385c24e69874f715987094d9cd838b0571c5` | NOT KEPT: not the approved block (no crenellation on its top edge, the stones a third larger, taller than wide where the approved is as wide as tall). The whole figure passed in leaves the block too small for the tool to read. |
 | `t4_block.png` | THE BLOCK ALONE, asked from `passed-in/EN5-1-block-crop.png` (the foot and the block of EN5-1, cut by `cut-block.py`, enlarged three times): the talons taken away, the stones they hid painted in | 4 | 1254x1254, 951,308; Dec 5, 2026, 1:59 PM MT | `d215eb9817b9f69ad7b1febda21253616aaf2e920a0ed5fb5f1bc6c5cb313629` | KEPT, not yet cut. Looked at whole at its full size: the crenellated chunk of EN5-1 at its tilt, the wedge under it, nothing holding it, no rubble; no letter, no number, no crimson. Faults: the stones are a little larger and fewer than approved and the outline heavier (it was asked from an enlarged crop); its size in the game is set by script to the approved share (below), not by this picture. |
+| `t5_hover.png` | THE HOVER, four states of one wingbeat, the body a tracing of the reference in all four: wing up (the reference's pose), wing level, wing down, wing folding up; no block (laid by the painter) | 5 | 2172x724, 1,249,889; Dec 5, 2026, 2:03 PM MT | `05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd` | KEPT, not yet cut. Looked at whole at its full size: four gargoyles, the four wing places plainly apart (497, 391, 374, 378 px tall), ONE wing in every figure (no far wing anywhere), both hind feet whole and clear with the talons curled, the head and body alike in all four; no block, no rubble, no letter, no number, no crimson. Faults: THE TAIL is half covered by the wing in figures 3 and 4 (the barb alone shows; asked: whole in every figure); the wing is a little shorter for the body than on the reference (the tail's barb, not the wingtip, is the leftmost paint of figure 1); the hind foot is larger than the approved one, so a block laid under it shows less of its top. |
 
 ## The look sheet
 

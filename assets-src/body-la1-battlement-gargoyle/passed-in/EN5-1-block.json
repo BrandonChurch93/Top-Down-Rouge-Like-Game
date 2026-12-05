@@ -1,6 +1,13 @@
 {
  "made_by": "cut-block.py",
  "figureWidthPx": 632,
+ "figureLeftPx": 0,
+ "blockBox": [
+  144,
+  538,
+  360,
+  741
+ ],
  "waistRow": 483,
  "blockTopRow": 538,
  "bottomRow": 741,

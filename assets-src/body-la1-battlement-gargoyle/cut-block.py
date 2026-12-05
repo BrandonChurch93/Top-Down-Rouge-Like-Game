@@ -17,7 +17,8 @@ the foot and the block. Within that, THE BLOCK'S OWN WIDTH is the widest row and
 the first row at least half as wide as that to the bottom (the foot above it is narrower than that).
 Writes passed-in/EN5-1-block-crop.png (the foot and the block on white with a margin, enlarged by ENLARGE with
 Lanczos so the picture tool reads the small stones; a crop of an approved picture, not a made one) and
-passed-in/EN5-1-block.json (the measures, in px of the approved sheet and as shares of the figure's width).
+passed-in/EN5-1-block.json (the measures, in px of the approved sheet and as shares of the figure's width;
+`blockBox` is the block's box, left, top, right, bottom, in px of passed-in/EN5-1-crop-alpha.png).
 """
 import json, os
 from PIL import Image
@@ -71,7 +72,8 @@ white = Image.new('RGB', (img.width + 2 * MARGIN, img.height + 2 * MARGIN), (255
 white.paste(img, (MARGIN, MARGIN), img)
 white = white.resize((white.width * ENLARGE, white.height * ENLARGE), Image.LANCZOS)
 white.save(os.path.join(HERE, 'passed-in', 'EN5-1-block-crop.png'))
-out = {'made_by': 'cut-block.py', 'figureWidthPx': fig_w, 'waistRow': waist, 'blockTopRow': waist + first, 'bottomRow': bottom,
+out = {'made_by': 'cut-block.py', 'figureWidthPx': fig_w, 'figureLeftPx': int(allx[0]),
+       'blockBox': [int(bx[0]), waist + first, int(bx[-1]) + 1, bottom], 'waistRow': waist, 'blockTopRow': waist + first, 'bottomRow': bottom,
        'blockWidthPx': block_w, 'blockHeightPx': block_h,
        'blockWidthOfFigureWidth': round(block_w / fig_w, 4), 'blockHeightOfBlockWidth': round(block_h / block_w, 4)}
 json.dump(out, open(os.path.join(HERE, 'passed-in', 'EN5-1-block.json'), 'w'), indent=1)
