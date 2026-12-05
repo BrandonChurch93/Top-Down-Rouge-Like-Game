@@ -1,5 +1,28 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 124, HANDED IN: the lead's batch of 3:53 AM MT laid; the table of land 1 and its painters (Dec 5, 2026, 4:17 AM MT)
+
+- `src/data/MANIFEST.json`: NOT moved by me. `agent/phase2-map` holds main's files but for `work/OWED.md` and `work/LAND1.md` (MEASURED by `git diff --name-only origin/main HEAD`).
+- MAIN 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf is held by both my branches; main at the push: 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (MEASURED by `git ls-remote origin main`). No merge and no fetch were made for this rev; the heads are those of the fetch of 3:46 AM MT.
+- `agent/phase2-map` b9869bf15bc273b09ae5b167e58a7b86940838bf (OWED rev 124, written Dec 5, 2026, 4:12 AM MT, pushed 4:17 AM MT), one commit over rev 123 5bfe1f6e908656c6f8e7c663fa533b717f7d378d, which the lead took for T47 in place of rev 122 until this rev (its mail of 4:07 AM MT, STATED). `work/LAND1.md` is under it as it stood at c240f876: not cut again in this rev.
+- NOT RUN: `npm test`, tsc, the build, the parts' three steps (no file of the parts moved; the lead: no whole run for a rev of the list alone). The list is written by my script, which ended with exit 0.
+- COUNTS (MEASURED by the script that writes the file): 758 open rows of 1,430 ids; 13 closed in this rev, 659 before it; 11 new (O1420 to O1430); 16 moved to another wait.
+- BY WAIT (MEASURED, the same script): CONTRACT 3 0, CONTRACT 4 8, the data 2, another owner 166, the lead 175, Brandon 55, nothing 288, UNKNOWN 5, not owed 59.
+- THE BATCH (the lead's mail of 3:53 AM MT), each line quoted whole on its row. CLOSED as ruled: O446, O761, O1353, O1088, O1363, O1144. CLOSED, the pick standing and built: O850, O341, O409, O413, O545, O382. TO NOTHING: O632 (A), O611 (B), O1229 (C), O1192, O642 (D), O1098 (Q3B), O1082 (F). TO ANOTHER OWNER: O706 (D: the three callers; the batch's line named O574, which is WEAPONS 9 and closed, and the lead's mail of 4:07 AM MT says so on the row), O814 (DATA's one line), O1336 (F), O1164 (D's list, then H), O1223 (F's seam, then Q7), O1280 (G2's sheet, then the build), O592 (A's field), O1130 (G). O1402, O1407 ruled yes, as they stood. O1217 with the lead (its requests line). O1305, O1383, O336 as they stand.
+- THE TWO THINGS MORE: the regular Rammer held, three pieces for T47 (O1161, O1210, O1143; MEASURED: the seventh line of `pipeline/art/held.json` on `trial/t46` 7df387d3 names his part); the level that loads its own bodies (O1355) with two rows under it (O1420 G3's one call, O1421 D's one word).
+- THE TABLE OF LAND 1: O1215 says the table is made (c240f876) and read whole by the lead, and waits on my next cut; O1162 closed as ruled at 3:50 AM MT; the painters are rows: O1422 (Q3B: three role bosses), O1423 (Q4: the Fox, Vane, a lord's props), O1176 (Q3), O1424 (Q2: the ring's wall and its gates), O1398 (Q7: every thing in flight, dust, puffs, glints), O1425 (Q8: the map's paintings), O1426 (the tougher tier).
+- THE MARKS' PAINTER'S TABLE (its mail of 3:55 AM MT; its report at 7d9b0f11 NOT READ): O1427 (F: a raised barrier is not drawn; STATED by the marks' painter, held by no test), O1428 (the table and its six asks, with the lead); O591, O628 built by its word.
+- THE LEAD'S MAIL OF 4:07 AM MT: O1429 (T1: the list of proven blobs names every blob a gate line reads by `git show`, T47; gate line M3). MY OWN: O1430 (`parts/PARTS.json` counts every part a stand-in; mended by me after T46 lands, red first; gate line M2).
+- G2'S ANSWER (3:57 AM MT): none of its code waits on O139's four; the lesson-showing rules are G3's binder's by its word: O139 stays on G3's answer alone.
+- PICKS (plan line: the lead's order of the list, "A line you cannot place is UNKNOWN, never guessed", and its mail of 12:48 PM MT, "you build on your pick unless I say no"), in `work/OWED.md`:
+  - All six of O850, O341, O409, O413, O545, O382 are closed: each pick is what is built by my reading of the row (O545 by one file read on main).
+  - A ruled row goes under nothing where the ruling leaves its owner alone to build, and to another owner where the ruling names another to go first.
+  - O139 stays, on G3's answer for the lesson-showing rules alone.
+  - The row of 2:20 AM MT that the ruling on O1336 names is taken to be O1398.
+  - O1426 (the tougher tier) stands under no owner named and waits on the lead for whose its look is; my pick: each body's own painter.
+- OWNERS MAILED ONCE with this rev: G3 (the question of O139; O1420), T1 (O1418, O1429), D (O1192, O642, O1421; O706, O1164), F (O1427, O1082; O1223, O1336), Q3B (O1422, O1161, O1098), Q4 (O1423), Q2 (O1424), Q8 (O1425), A (O632, O1419; O592), Q3 (O1176, O1143), Q7 (O1398; O1223), DATA (O814; O139), between 4:17 AM and 4:17 AM MT by the clock read after the sending. Not mailed, the lead's own batch lines carrying their rows: B, C, G2, G, H.
+- NOT DONE: the marks' painter's table row by row; the 13 reports of the fetch of 3:02 AM MT and the 18 of 3:46 AM MT (owed in the landing rev, the lead's word); the next cut of `work/LAND1.md`; the six rows under nothing that name T45, read again only after T46 lands; the mend of `parts/PARTS.json`, which begins when T46's main stands.
+
 ## OWED rev 123, HANDED IN: rev 122 taken for T46; fourteen mails; update 28's rows; T46's list as it is cut (Dec 5, 2026, 4:05 AM MT)
 
 - `src/data/MANIFEST.json`: NOT moved by me. `agent/phase2-map` holds main's files but for `work/OWED.md` and `work/LAND1.md` (MEASURED by `git diff --name-only origin/main HEAD`).
