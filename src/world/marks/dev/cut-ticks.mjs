@@ -4,7 +4,7 @@
 // (state.boss.ring) and against the walls that cut a mark (src/sim/contract/clip.ts, clipWalls), by the
 // contract's own circle: the circle about the hazard's place whose radius is the grown mark's farthest reach.
 // A step is listed where that circle passes the ring's face or reaches a wall's body; how far it passes is
-// said in L (`past`), the deepest first. The cut sheet's stills are taken at these steps (still.mjs --cut).
+// said in L (`past`), the deepest first. The cut sheet's stills are taken at such a step (--dump, then dev/cut-still.mjs).
 //   node src/world/marks/dev/cut-ticks.mjs --replay <file> [--attack <word>] [--kept <n>] [--out <file.json>]
 //        [--dump <step> --state <file.json>]
 // `--dump <step> --state <file>`: the rules' state after that step is written as JSON (`{ state }`), for the
