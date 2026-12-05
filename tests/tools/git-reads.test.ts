@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { gitReadList, offTheList, pathsNamedIn, tracedReads } from '../../tools/lib/git-hold.mjs';
-import { gitReadsOf, gitReadsWords, startLinesOf } from '../../tools/gate.mjs';
+import { gitReadsOf, gitReadsWords, holdForRides, holdForRidesWords, startLinesOf } from '../../tools/gate.mjs';
 
 /** The time limit of every test of this file, in milliseconds: none reads a pack or rides the loop. */
 const FILE_LIMIT_MS = 60 * 1000;
@@ -189,6 +189,31 @@ describe('git\'s own trace of a real call, as the gate turns it on', () => {
       expect(off.offTheList).toMatchObject([{ object: 'HEAD:a.txt', sha: blob, sub: 'show', calls: 2, missing: false }]);
       expect(gitReadsOf({ root: repo, trace, held: new Set([blob]) }).offTheList).toEqual([]);
       expect(gitReadsOf({ root: repo, trace: join(dir, 'no-such-trace'), held: new Set() }).fault).toContain('no trace');
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});
+
+describe('what is held of the commit before a ride, by the gate and by the maker of a record alike', () => {
+  it('asks for the same three lists, throws nothing in a repo that holds none of them, and says each in a line', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'git-holds-'));
+    try {
+      const quiet = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null' };
+      const git = (...words: string[]) => execFileSync('git', words, { cwd: dir, env: quiet, stdio: ['ignore', 'pipe', 'pipe'] }).toString('utf8');
+      execFileSync('git', ['init', '-q', dir], { env: quiet });
+      writeFileSync(join(dir, 'a.txt'), 'a line\n');
+      git('add', 'a.txt');
+      git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'one');
+      const held = await holdForRides(dir, { plan: { commit: 'HEAD', model: 'game-plan/model/' }, paths: { data: 'src/data/' } }, false);
+      expect(Object.keys(held).sort()).toEqual(['fault', 'm7', 'marks', 'reads']);
+      expect(held.fault).toBeNull();
+      expect(held.m7.fault).not.toBeNull();
+      expect(held.reads.map((r: { row: { step: string } }) => r.row.step)).toEqual(['M3', 'M3', 'M2', 'LEVELS', 'HELD']);
+      const words = holdForRidesWords(held);
+      expect(words).toHaveLength(2 + held.reads.length);
+      expect(words[0]).toBe(held.m7.shown);
+      expect(words[1]).toContain('npm run marks reads from the commit');
+      expect(words[2]).toContain('what M3 reads from commit HEAD by name and this clone did not check out');
+      expect(words.at(-1)).toContain('what HELD reads from commit HEAD by name');
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });
