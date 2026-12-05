@@ -25,7 +25,7 @@ import { blankItem } from '../../../src/scenes/level/kinds';
 import { lookFor } from '../../../src/world/index';
 import { PIKE_SINK_TICKS as SINK_FROM_INDEX } from '../../../src/world/floors/index';
 import { FALLEN_BLOCK, PIKE_ROW, RAISED, SOLID_SHADOW } from '../../../src/world/floors/look';
-import { PIKE_SINK_TICKS, paintRaised, paintRaisedFoot, registerRaised, unregisterRaised } from '../../../src/world/floors/raised';
+import { PIKE_SINK_TICKS, paintRaised, paintRaisedFalling, paintRaisedFoot, registerRaised, unregisterRaised } from '../../../src/world/floors/raised';
 import { WALLS_PART } from '../../../src/world/floors/walls';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { READ_MS } from './limits';
@@ -355,6 +355,102 @@ describe('the fallen block of land 1: one chunk that fell, whole, cracked, then 
   });
 });
 
+// THE FALLING BLOCK (the lead's ruling of Dec 5, 2026, 9:29 AM MT, (5): "solid item, look barrier, state falling,
+// over the bodies until it lands"; game-plan/ENEMIES-bosses.md l.444, card S2: "Strike, 0.15 s: the block lands.
+// Heavy."). THE ITEM'S WORDS, the scene's builder's mails of 11:39 and 11:41 AM MT: (solid, barrier), `form` and
+// `state` 'falling', at the place it will lie, `size` its radius, `x2`, `y2` its half spine (0, 0: round),
+// `stateSince` the tick the fall began, `until` the tick it lands, `t` the share of the fall that is spent (0 to
+// under 1). The scene of this tree lists none yet (its T49): the items here are the test's own, by those words.
+describe('the falling block of land 1: the whole block coming down over its place, never one that stands', () => {
+  const R = 0.5;
+  const at = { x: -3, y: 4 };
+  const size = (name: string): { wL: number; hL: number; ax: number; ay: number } => (partPack().frames[block(name)] as { wL: number; hL: number; ax: number; ay: number });
+  const falling = (t: number, more: More = {}): WorldItem => raised(at.x, at.y, R, 0, 0, { form: RAISED.falling, state: RAISED.falling, stateSince: 200, until: 209, t, ...more });
+  const fall = (t: number, now = 204): Laid[] => laidFor(paintRaisedFalling, falling(t), now);
+  const STEPS = 20;
+
+  it('lays one picture, the whole block at the pack\'s size, straight over its place: from the look\'s height at the fall\'s first tick down to the place, faster with every step', { timeout: READ_MS }, () => {
+    const f = size(FALLEN_BLOCK.whole);
+    const up: number[] = [];
+    for (let i = 0; i < STEPS; i++) {
+      const pics = pictures(fall(i / STEPS));
+      expect(pics.length, `at ${i / STEPS}`).toBe(1);
+      const p = pics[0]!;
+      expect([p.what, p.x, p.sx, p.sy, p.rot, p.ax, p.ay]).toEqual([block(FALLEN_BLOCK.whole), at.x, f.wL, f.hL, 0, f.ax, f.ay]);
+      up.push(at.y - p.y);
+    }
+    expect(up[0]).toBeCloseTo(FALLEN_BLOCK.fall.fromL, 9);
+    for (let i = 1; i < STEPS; i++) expect(up[i]!, `step ${i}`).toBeLessThan(up[i - 1]!);
+    for (let i = 2; i < STEPS; i++) expect(up[i - 1]! - up[i]!, `step ${i} falls farther than the one before`).toBeGreaterThan(up[i - 2]! - up[i - 1]!);
+    // No jump at the landing: a hair before it lands the block is at its place, within a hundredth of its height.
+    expect(at.y - pictures(fall(0.999))[0]!.y).toBeLessThan(FALLEN_BLOCK.fall.fromL / 100);
+    for (const l of pictures(fall(0.999))) expect(l.alpha).toBe(1);
+  });
+
+  it('comes out of the air: clear at the fall\'s first tick, whole from the look\'s share on, and never fainter again', { timeout: READ_MS }, () => {
+    let before = -1;
+    for (let i = 0; i < STEPS; i++) {
+      const a = pictures(fall(i / STEPS))[0]!.alpha;
+      expect(a).toBeGreaterThanOrEqual(before);
+      expect(a).toBeGreaterThan(0);
+      if (i / STEPS >= FALLEN_BLOCK.fall.fadeIn) expect(a).toBe(1);
+      before = a;
+    }
+    expect(pictures(fall(0))[0]!.alpha).toBeLessThan(1);
+  });
+
+  it('lays its shadow on the ground at the place, under the block, growing to the lying block\'s own as it lands', { timeout: READ_MS }, () => {
+    const lying = laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 209, until: 500 }), 300).filter((l) => l.kind === 'shape');
+    const widest = (laid: Laid[]): number => Math.max(...laid.map((l) => l.sx));
+    const darkest = (laid: Laid[]): number => Math.max(...laid.map((l) => l.alpha));
+    let w = 0, a = 0;
+    for (let i = 0; i < STEPS; i++) {
+      const laid = fall(i / STEPS);
+      const pic = pictures(laid)[0]!;
+      const shadow = laid.slice(0, laid.indexOf(pic));
+      expect(shadow.length, `at ${i / STEPS}`).toBeGreaterThan(0);
+      expect(laid.length).toBe(shadow.length + 1);
+      for (const s of shadow) expect([s.kind, s.x, s.y]).toEqual(['shape', at.x, at.y]);
+      expect(widest(shadow)).toBeGreaterThanOrEqual(w);
+      expect(darkest(shadow)).toBeGreaterThanOrEqual(a);
+      w = widest(shadow); a = darkest(shadow);
+    }
+    const under = (t: number): Laid[] => fall(t).filter((l) => l.kind === 'shape');
+    expect(widest(under(0))).toBeCloseTo(widest(lying) * FALLEN_BLOCK.fall.shadowFrom, 9);
+    expect(widest(under(0))).toBeLessThan(widest(lying));
+    // No jump at the landing: the shadow a hair before is the lying block's, to a hundredth.
+    expect(widest(under(0.999)) / widest(lying)).toBeGreaterThan(0.99);
+    expect(darkest(under(0.999)) / darkest(lying)).toBeGreaterThan(0.99);
+    expect(widest(under(0.999))).toBeLessThanOrEqual(widest(lying) + 1e-9);
+  });
+
+  it('moves by the share the scene hands and by nothing else: the same at any tick of the rules, held at its ends where the share runs out of 0 to 1', { timeout: READ_MS }, () => {
+    expect(fall(0.4, 3)).toEqual(fall(0.4, 90000));
+    expect(fall(-0.5)).toEqual(fall(0));
+    expect(pictures(fall(1.5))[0]!.y).toBe(at.y);
+  });
+
+  it('is never laid as a block that stands: the painter of every form lays nothing of an item whose state or form is falling', { timeout: READ_MS }, () => {
+    expect(laidFor(paintRaised, falling(0.5), 204)).toEqual([]);
+    expect(laidFor(paintRaised, falling(0.5, { form: '' }), 204)).toEqual([]);
+    expect(laidFor(paintRaisedFoot, falling(0.5), 204)).toEqual([]);
+  });
+
+  it('leaves no falling block unseen where the pack holds no picture of it: the plain round by shapes, over its place', () => {
+    const laid = laidFor(paintRaisedFalling, falling(0.5), 204, false);
+    expect(laid.length).toBeGreaterThan(0);
+    for (const l of laid) expect([l.kind, l.what, l.x]).toEqual(['shape', 'disc', at.x]);
+    const body = laid.filter((l) => l.y < at.y);
+    expect(body.length).toBeGreaterThan(0);
+    expect(Math.max(...body.map((l) => l.sx))).toBeCloseTo(R, 9);
+  });
+
+  it('lays nothing of a long one that falls: land 1 has no long block, and a row of pikes never falls', { timeout: READ_MS }, () => {
+    expect(laidFor(paintRaisedFalling, raised(at.x, at.y, R, 1, 0, { form: RAISED.falling, state: RAISED.falling, t: 0.5 }), 204)).toEqual([]);
+    expect(laidFor(paintRaised, raised(at.x, at.y, R, 1, 0, { form: RAISED.falling, state: RAISED.falling, t: 0.5 }), 204)).toEqual([]);
+  });
+});
+
 describe('the painters of a raised solid are named for the scene\'s look, standing and under the bodies', () => {
   it('answers for (solid, barrier) in every form and for its foot, and for no other solid', () => {
     expect(lookFor('solid', RAISED.look, '')).toBeNull();
@@ -362,9 +458,13 @@ describe('the painters of a raised solid are named for the scene\'s look, standi
     try {
       expect(lookFor('solid', RAISED.look, '')).toBe(paintRaised);
       expect(lookFor('solid', RAISED.look, RAISED.foot)).toBe(paintRaisedFoot);
+      // The falling block's own painter, named as the foot's is: the scene lists the item where one answers (its mail of 11:41 AM MT).
+      expect(lookFor('solid', RAISED.look, RAISED.falling)).toBe(paintRaisedFalling);
+      expect(RAISED.falling).toBe('falling');
       expect(lookFor('solid', 'small', '')).toBeNull();
     } finally { unregisterRaised(); }
     expect(lookFor('solid', RAISED.look, '')).toBeNull();
     expect(lookFor('solid', RAISED.look, RAISED.foot)).toBeNull();
+    expect(lookFor('solid', RAISED.look, RAISED.falling)).toBeNull();
   });
 });
