@@ -1,0 +1,153 @@
+{
+ "keys": 23,
+ "factor": 0.1382716049382716,
+ "pxPerL": 80,
+ "lengthL": 0.7,
+ "cell": [
+  106,
+  88
+ ],
+ "readBack": {
+  "move-1": {
+   "heightPx": 56,
+   "widthPx": 62,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -0.6
+  },
+  "move-2": {
+   "heightPx": 57,
+   "widthPx": 55,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -4.6
+  },
+  "move-3": {
+   "heightPx": 55,
+   "widthPx": 64,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -1.1
+  },
+  "move-4": {
+   "heightPx": 57,
+   "widthPx": 52,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -3.6
+  },
+  "idle-1": {
+   "heightPx": 57,
+   "widthPx": 57,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -1.6
+  },
+  "idle-2": {
+   "heightPx": 59,
+   "widthPx": 54,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -1.1
+  },
+  "hit-1": {
+   "heightPx": 60,
+   "widthPx": 48,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": 1.4
+  },
+  "hit-2": {
+   "heightPx": 56,
+   "widthPx": 56,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -1.6
+  },
+  "arrival-1": {
+   "heightPx": 54,
+   "widthPx": 54,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": 1.9
+  },
+  "arrival-2": {
+   "heightPx": 54,
+   "widthPx": 56,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -3.6
+  },
+  "arrival-3": {
+   "heightPx": 56,
+   "widthPx": 57,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -2.1
+  },
+  "windup-1": {
+   "heightPx": 47,
+   "widthPx": 54,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -0.1
+  },
+  "windup-2": {
+   "heightPx": 41,
+   "widthPx": 55,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -2.6
+  },
+  "windup-3": {
+   "heightPx": 38,
+   "widthPx": 49,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -1.6
+  },
+  "strike-1": {
+   "heightPx": 42,
+   "widthPx": 52,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -3.1
+  },
+  "strike-2": {
+   "heightPx": 46,
+   "widthPx": 49,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -0.6
+  },
+  "strike-3": {
+   "heightPx": 42,
+   "widthPx": 54,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -1.6
+  },
+  "recovery-1": {
+   "heightPx": 51,
+   "widthPx": 47,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": 0.9
+  },
+  "recovery-2": {
+   "heightPx": 56,
+   "widthPx": 46,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": 3.4
+  },
+  "recovery-3": {
+   "heightPx": 57,
+   "widthPx": 57,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -1.6
+  },
+  "death-1": {
+   "heightPx": 58,
+   "widthPx": 57,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": 3.9
+  },
+  "death-2": {
+   "heightPx": 43,
+   "widthPx": 51,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": 3.4
+  },
+  "death-3": {
+   "heightPx": 24,
+   "widthPx": 64,
+   "bootsBottomFromAnchorPx": 0.0,
+   "legsMiddleFromAnchorPx": -1.1
+  }
+ },
+ "sheet": "Dusk Knight - The Brigand Crossbowman, his 23 keys as cut at the game's size on land 1's floor and at 300 percent - 2058x3688.jpg",
+ "bytes": 2088645,
+ "quality": 92
+}
