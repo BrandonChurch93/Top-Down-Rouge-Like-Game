@@ -2,6 +2,17 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 9:55 AM MT: T47's main merged (8c0130a6); nothing of the data moves; three rows of the map closed by my word
+
+DOES NOT MOVE src/data/MANIFEST.json (data set d9acfedf).
+
+- THE MERGE: 8c0130a6c5706d120c59e5812eb3b38499f1ca91 = my head 74cdc46e merged with main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47's landing of 9:53 AM MT), a merge commit with the trailer once. DV61 29dbbcab is an ancestor of that main (MEASURED, git merge-base --is-ancestor). Against main my branch differs in this report alone. The first try of the merge, with GIT_NO_LAZY_FETCH=1, stopped for a blob the clone did not hold and left one file of judged/ deleted in the work tree; I restored it and merged without the flag (no run stood beside it).
+- MEASURED on 8c0130a6 (9:54 to 9:55 AM MT): `npm run data` 0 differing, 203 node tests passed, data set d9acfedf; data:check 0; plan-values 0; touch-wordings 0; tsc 0; measure-places 0 moved of 747; assets-rows 669 rows, 0 twice; the quick list 82 files passed, 749 tests passed, 1 skipped, 0 failed; literal reads 640 and 561 calls, 0 faults. NOT RUN on it: the whole npm test, build (the branch differs from main by a report).
+- ADDENDA at this merge: none (029 is still the newest file of kit/addenda/). Of my folders T47 moved pipeline/PICTURE-MEMORY (2 files, not mine) and pipeline/art/ (not mine) and brought my four test files.
+- trial/t47's later head dea696f3 (not asked), MEASURED 9:03 AM MT: data:check 0, tests/data 59 files and 276 tests passed, src/data equal to main's.
+- THE MAP'S ROWS, my word to the mapper (low mail, about 7:15 AM MT; MY FAULT: I stamped that mail 7:20 AM without reading the clock, the clock read 7:15:59 after it; mended by a second mail): O140 closes (src/sound/pairing-ahead.json on main is `{}`; the ends are held to the data's view by tests/sound/ends.test.ts); O490 closes (`ettin.chunk.count` not owed: src/sim/boss/breaker-la5.ts l.212 walks the three bearings by their own names); O428's four lefts: the Overrides view is built (`views.cardOverrides`), the lesson-showing rules are row O139, the 8 word-valued appendix rows are row O1074, and the numbers only research/round6/tools/mark_paint.py holds are MY PICK not owed by the data (no line of game-plan/ and no addendum gives them; a painter asks by an addendum, as 027 and 029 did): the lead's yes or no. O1448 (`regular_move_pose_rate_per_s`): my pick unchanged, no view until the bodies' builder asks one.
+- A look for a fault of the first ten minutes in the words (STATED, a probe of mine): of the 808 strings of text.json none holds a stray mark, a double space, an edge space or a doubled stop; every blank is a placeholder of text.json or of packs-text.json.
+
 ## Dec 5, 2026, 7:05 AM MT: T46's main merged (29dbbcab, DV61 for T47), its whole run alone green; the union of T47 read
 
 DOES NOT MOVE src/data/MANIFEST.json (data set d9acfedf).
