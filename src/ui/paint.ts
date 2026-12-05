@@ -25,7 +25,7 @@
 // LIT (the record's `hl`, src/ui/lit.ts): a word in one colour whose item carries `hl` is drawn twice at one
 // place, in its own colour and in the `hl` colour, and each is shown where its letters are (`LitWord`): no
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
-import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
+import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
@@ -89,9 +89,10 @@ export interface Kit {
    * in `faults`; it is not fetched again at every drawing of a screen that asks for it (the HUD is drawn many
    * times a second), but when the holding turns (`hold`: a ride begun or left), as a part's picture that failed
    * is. Absent on a kit that loads nothing of its own.
-   * A picture asked for is kept until the next ride is told with its list (`hold`): over a ride and in the
-   * menus it stays. One asked for in a ride that is not of the ride's list is loaded all the same (the screen
-   * is not left bare; the played check counts it), and goes at the next ride's telling.
+   * A picture asked for is kept until a ride is told with its list or a ride is left (`hold`,
+   * `RIDE_LEFT_FREES_SINGLES`): over a ride it stays, and in the menus what their screens asked for. One asked
+   * for in a ride that is not of the ride's list is loaded all the same (the screen is not left bare; the
+   * played check counts it), and goes when the ride is left or told again.
    * PICK (pipeline/art/PACK.md, The single pictures: "picture memory if all 54 are held at once ... this is the
    * worst case and the ledger's row (`pipeline/PICTURE-MEMORY.tsv`, group `base`) until the screens' hold is
    * measured"): a ride told with no list keeps every picture asked for, through the ride and after it, as the
@@ -100,12 +101,76 @@ export interface Kit {
   ask?(address: string): void;
   /** Settles when every picture asked for so far has come or failed (a still taken after it shows them). */
   asked?(): Promise<void>;
+  /**
+   * THE LATE ASKS (the lead's ruling of Dec 4, 2026, 6:32 PM MT: "a number in your loader of the single
+   * pictures FETCHED between a ride's telling and its end, each still served as today (never a hole); the
+   * played check and any test that plays a ride read it as zero"): the address of every single picture a screen
+   * asked for (`ask`) while the word held was a ride's and the kit neither held it nor had it on its way, in
+   * their order, since the kit was made. Each is fetched and served as before. With a list wide enough it is
+   * empty; a ride told with no list counts every single picture it shows first.
+   * COUNTED: a fetch `ask` begins in a ride, each address once a telling (a picture that failed is not fetched
+   * again at every drawing, so it is counted once). NOT COUNTED: a picture of the register's rows; a picture of
+   * the ride's list, which comes with the telling; a picture asked for outside a ride (the menus, the time
+   * over a ride); a picture the kit holds that the library lays on the card again in the frame it is drawn
+   * (`CARD_FREED_AT_RIDE`: that is no fetch and the kit does not see it). Absent on a kit that loads nothing.
+   */
+  late?(): readonly string[];
+  /**
+   * THE RIDE'S PICTURES ARE SENT TO THE CARD AT ITS TELLING (the lead's ruling of Dec 4, 2026, 9:22 PM MT: "A
+   * picture that goes to the card inside a ride is a wait inside a ride; the ride's held kit pictures are sent
+   * through card at the telling"). The page gives the renderer's call here once, when its stage is made. From
+   * then a ride's telling (`hold` with the word of a ride) sends every picture the ride can show before it
+   * settles: the pictures of the rows of a ride, and, where the ride is told with its list, the single
+   * pictures of the list. MEASURED before it (the built page, the stored ride la1-1-all-seed-0, software GL):
+   * at the first Level up seven pictures of the kit went to the card in that frame, 33 ms of it in the wide
+   * window and 56.5 ms on the iPad; no fetch and no late ask, the library lays a held picture on the card in
+   * the frame that first draws it.
+   * WHAT IS SENT STAYS ON THE CARD WHILE THE RIDE IS HELD: READ in pixi.js 8.23.0 (GCSystem, `gcMaxUnusedTime`
+   * a minute, `gcFrequency` half of one): the library unloads from the card a picture not drawn for a minute
+   * whose source says `autoGarbageCollect`, and lays it again in the frame that next draws it, which would be
+   * the same wait a minute into a ride. So each picture sent has that word off from the telling until the
+   * word after it (`over`, `menus`, a ride told again), where it is given back as it was.
+   * The single pictures of a ride's list are therefore no longer freed from the card at the telling
+   * (`CARD_FREED_AT_RIDE`): what is freed is what the ride cannot show, the rows of over and, in a ride told
+   * with no list, every single picture. NOT SENT: a picture of over; a single picture of a ride told with no
+   * list; one asked for after the telling (`late`). A call that throws stops neither the pictures after it
+   * nor the telling: the library lays that picture at its first drawing, as before. Absent on a kit that
+   * loads nothing; a kit given no call sends nothing and holds as before.
+   */
+  card?(send: (picture: Texture) => void): void;
 }
 
 /** The word of a ride: the time its list of single pictures is told with. */
 const RIDE: Hold = 'run';
 /** The word of the time over a ride: what a ride told with no list still holds (the pick at `Kit.hold`). */
 const OVER_RIDE: Hold = 'over';
+/** The word of the menus: everything outside a ride. */
+const MENUS: Hold = 'menus';
+
+/**
+ * A RIDE LEFT LETS ITS SINGLE PICTURES GO (the lead's order of Dec 4, 2026, 11:27 PM MT: "at menus a picture
+ * goes only if it is neither held nor in wanted; the ride's list sits in wanted and is narrowed only when the
+ * NEXT ride is told with a list, so after a run is left 122.4 MB of the ride's single pictures stay held ...
+ * THE CURE: at a word that is not a ride's the loader empties wanted first"; the 122.4 MB is the sheets
+ * builder's count, STATED there). On: where the word of `Kit.hold` turns to the menus' from a ride's time (a
+ * ride, or the time over one), every single picture asked for is asked for no more and the kit lets go each
+ * it holds: the ride's list and what a screen asked for beside it. A screen of the menus asks again for what
+ * it shows (`Kit.ask`) and has it of the bytes kept, with no network. Off: they stay until the next ride is
+ * told with its list, as before.
+ * PICK (src/app/world.ts `holds`, the app's own word: "`run` after `over` with the same list (a screen behind
+ * the pause is shut): the ride's pictures never went", so that telling is not waited for; the order's "a word
+ * that is not a ride's" would take the time over a ride in): the time OVER a ride lets none of them go. A
+ * screen behind a pause would otherwise cost the ride its whole list, loaded again inside the ride it goes
+ * back to, and Defeat and Victory would be drawn bare of the build they show. What the order names, the
+ * pictures held after a run is left, is the menus' time.
+ * PICK (the same order names no place in the call): they go when the menus' own pictures have come, the last
+ * thing before the call settles, so the screen that is left keeps its pictures until the menus can be drawn;
+ * the menus' pictures and the ride's are held together for that while, as they were through all the menus
+ * before this. What the painters ask for while they draw that screen again without them is not fetched back.
+ * NOT CURED HERE: a ride begun from the time over a ride with no menus between (the next land from Victory)
+ * still holds the old list until the new ride is told, which the app does after the land has answered.
+ */
+export const RIDE_LEFT_FREES_SINGLES = true;
 
 /**
  * THE SWITCH of the card's copy (the lead's ruling of Dec 4, 2026, 5:04 PM MT: "the freeing hangs on ONE named
@@ -311,10 +376,21 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let last = ready;
   let at: Hold | null = null;
   let turns = 0;
+  // THE RIDE'S PICTURES ON THE CARD (`Kit.card`): the page's call, and each picture the ride told holds there with the library's word of it as it was.
+  let toCard: ((picture: Texture) => void) | null = null;
+  const onCard = new Map<Texture, boolean>();
+  const sendAll = (): void => {
+    if (toCard === null) return;
+    for (const picture of onCard.keys()) {
+      try { toCard(picture); } catch { /* the library lays it in the frame that first draws it */ }
+    }
+  };
   const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
       const turned = word !== at;
+      // A RIDE LEFT (`RIDE_LEFT_FREES_SINGLES`): the word turns to the menus' from a ride's time.
+      const left = RIDE_LEFT_FREES_SINGLES && turned && word === MENUS && at !== null;
       at = word;
       if (turned) turns += 1;
       if (io === null) { if (turned) spillAll(); return; }
@@ -326,20 +402,39 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         for (const address of [...wanted.keys()]) if (!list.has(address)) wanted.delete(address);
         for (const address of list) if (!wanted.has(address)) wanted.set(address, load(io, address));
       }
-      const gone = [...textures.keys()].filter((address) => !held.has(address) && !wanted.has(address));
-      if (gone.length > 0) {
+      // A ride left asks for none of its single pictures any more: one still on its way is not held when it comes.
+      if (left) wanted.clear();
+      const letGo = async (): Promise<void> => {
+        const gone = [...textures.keys()].filter((address) => !held.has(address) && !wanted.has(address));
+        if (gone.length === 0) return;
         for (const address of gone) textures.delete(address);
         stamp += 1;
-        for (const redraw of [...watchers]) redraw();
+        // The screen that is left is drawn again without them; what that drawing asks for is not fetched back.
+        leaving = left;
+        try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
-      }
+      };
+      if (!left) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
-      // The card's copy of what a going ride never draws (`CARD_FREED_AT_RIDE`): the picture stays the kit's.
-      if (frees && word === RIDE) {
+      // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn.
+      if (left) await letGo();
+      // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
+      for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
+      onCard.clear();
+      if (word === RIDE) {
         const rides = new Set(heldIn(register, RIDE));
-        for (const [address, texture] of textures) if (!rides.has(address) && !texture.destroyed) texture.source.unload();
+        for (const [address, texture] of textures) {
+          if (texture.destroyed) continue;
+          // What the ride can show, the rows of a ride and the single pictures of its list, stays on the card through it.
+          if (rides.has(address) || (asked !== undefined && wanted.has(address))) {
+            onCard.set(texture, texture.source.autoGarbageCollect);
+            texture.source.autoGarbageCollect = false;
+          // The card's copy of what a going ride never draws (`CARD_FREED_AT_RIDE`): the picture stays the kit's.
+          } else if (frees) texture.source.unload();
+        }
+        sendAll();
       }
     });
     return last;
@@ -347,12 +442,22 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
   // The pictures asked for (`Kit.ask`): each is on its way, has come, or failed and waits for the next `hold`.
   const wanted = new Map<string, Promise<void>>();
+  // THE LATE ASKS (`Kit.late`): what a screen asked for inside a ride that the kit neither held nor had on its way.
+  const late: string[] = [];
+  // True while the painters draw the screen a ride is left from, its single pictures gone (`hold`).
+  let leaving = false;
   const ask = (address: string): void => {
-    if (io === null || wanted.has(address)) return;
+    if (io === null || leaving || wanted.has(address)) return;
+    if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
   };
   const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked };
+  const card = (send: (picture: Texture) => void): void => {
+    toCard = send;
+    // A ride told before the page had its renderer is sent now.
+    sendAll();
+  };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card };
 }
 
 /**
@@ -769,6 +874,106 @@ export function wordLabel(item: Item & { kind: 'text' }, face: string): string {
   return JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing, item.unit ?? 0]);
 }
 
+/** A line of the focus ring: the rounded rectangle its middle runs on, and how wide it is drawn. */
+export interface RingLine { rect: Rect; radius: number; width: number }
+/**
+ * THE TWO LINES OF THE FOCUS RING (the lead's order of Dec 4, 2026, 7:40 PM MT: "the focus ring's dark line of
+ * 1 ... as the kit's style has it, drawn by your painter in src/ui/paint.ts from the rectangle and width the
+ * app's game.ts gives"). `focus` and `width` are the page's: the gold line is `width` wide and its middle runs
+ * `width` outside `focus`, as before. The dark line is the style's `focus_ring.dark`, `dark_w` wide where the
+ * gold is `gold_w` (so it is in the units the page gave the width in), and it lies against the gold's OUTER
+ * edge, its corner round the same middle. READ in the kit's own drawing of the ring (research/round7/compose/
+ * compose.py l.1399 to l.1408): the gold is a border from `offset` to `offset + gold_w` outside the control and
+ * the dark is a spread shadow of `dark_w` round that border; with a cut corner, "the line between the box
+ * grown by" `offset + gold_w + dark_w` "and the box grown by" `offset + gold_w`. The ring's reach of LR515
+ * (7 pt: 3 and 3 and 1) counts it so.
+ * `round`: the control is a round one (the kit's `50%` of compose.py l.1399: a seal, an ellipse, a ring), and
+ * each line turns by half its own shorter side: a circle round a square control. The page says it
+ * (`ScreenPainter.show`, the ring's `round`); a rectangle alone does not tell it.
+ */
+export function ringLines(focus: Rect, width: number, round: boolean = false): { gold: RingLine; dark: RingLine & { color: number } } {
+  const grown = (by: number): Rect => ({ x: focus.x - by, y: focus.y - by, width: focus.width + by * 2, height: focus.height + by * 2 });
+  // The gold's corner is the kit's: its outer edge round by the style's radius, offset and gold_w (compose.py l.1399), in the units of the width given.
+  const gold: RingLine = { rect: grown(width), radius: ((styles.focus_ring.radius + styles.focus_ring.offset + styles.focus_ring.gold_w) * width) / styles.focus_ring.gold_w - width / 2, width };
+  const line = (width * styles.focus_ring.dark_w) / styles.focus_ring.gold_w;
+  // The dark line's middle: past the gold's outer half and its own inner half.
+  const past = width / 2 + line / 2;
+  const dark: RingLine & { color: number } = { rect: grown(width + past), radius: gold.radius + past, width: line, color: parsePaint(styles.focus_ring.dark)!.color };
+  if (round) for (const one of [gold, dark]) one.radius = Math.min(one.rect.width, one.rect.height) / 2;
+  return { gold, dark };
+}
+
+/**
+ * EVERY PROGRAM OF THE PAINTER IS MADE BEFORE A RIDE (the lead's ruling of Dec 4, 2026, 11:29 PM MT: "(a) every
+ * program made before a ride (colour matrix, blur, mask, unbatched shape; at the painter's first show on the
+ * Title): YES, yours, paint.ts, red first, moves no picture"; the packs' order, NO WAIT INSIDE A RIDE: "nothing
+ * a ride can show ... is loaded or made at its first showing").
+ * MEASURED before it (the built page, the stored ride la1-1-all-seed-0, the software card, by the clock): the
+ * first Level up's second picture took 847 ms of script in the wide window, 949 on the iPad and 1,095 on the
+ * upright phone; 649, 829 and 975 ms of it were the making of ONE program of the card, the colour matrix's
+ * (a part in a state, an inked icon), which the painter first asked for there. Live it was made at the first
+ * picture of a Pause instead (384 ms), with the program of a shape the library does not batch. The program
+ * itself is 14 to 50 ms (the same card, a canvas a quarter the size): the rest is its first question to the
+ * card, which the library asks at once and which waits for every picture still in the card's queue.
+ * On: at the first drawing of a renderer that draws a painter's root (the library's `Container.onRender`, which
+ * gives the renderer), the painter gives that renderer `warmPicture` to draw into a texture of its own, off
+ * the screen, in the turn after that drawing; both are let go then. Once a renderer. Nothing of it is a child
+ * of a painter's root and nothing is drawn onto the canvas, so no picture of a screen moves. Off: each program
+ * is made in the frame that first draws a thing of its kind, as before.
+ * NOT CURED HERE: a card that loses its programs (a lost context) makes each again at its first use.
+ */
+export const PROGRAMS_BEFORE_A_RIDE = true;
+
+/** What the painter asks of the page's renderer: a thing drawn into a texture (the library's own `render`). */
+export interface DrawsOff { render(options: { container: Container; target: Texture }): void }
+
+/** The side of the texture the programs' picture is drawn into, in px, and the side of its things (a size of this drawing alone, no number of the game). */
+const WARM_PX = 16;
+const WARM_THING_PX = 4;
+
+/**
+ * One of each thing the painter draws by a program of the card other than the library's batch: a part under a
+ * colour matrix and a blur (`inState`, an icon's ink), a thing masked by a picture's alpha (`Shaped`, `Faded`,
+ * a lit word), and a shape the library does not batch (a screen's many shapes in one `Graphics`).
+ */
+export function warmPicture(): Container {
+  const picture = new Container();
+  const thing = (): Sprite => {
+    const one = new Sprite(Texture.WHITE);
+    one.position.set(WARM_THING_PX, WARM_THING_PX);
+    one.setSize(WARM_THING_PX, WARM_THING_PX);
+    return one;
+  };
+  const inState = thing();
+  inState.filters = [new ColorMatrixFilter(), new BlurFilter({ strength: 1 })];
+  const masked = thing();
+  const by = thing();
+  masked.addChild(by);
+  masked.addEffect(new AlphaMask({ mask: by }));
+  const shape = new Graphics();
+  shape.context.batchMode = 'no-batch';
+  shape.rect(WARM_THING_PX, WARM_THING_PX, WARM_THING_PX, WARM_THING_PX).fill({ color: WHOLE });
+  picture.addChild(inState, masked, shape);
+  return picture;
+}
+
+/** The renderers that have drawn the programs' picture: each once. */
+const WARMED = new WeakSet<object>();
+
+/** The first drawing of a renderer: the programs' picture is drawn by it in the turn after (never inside a drawing). */
+function warm(renderer: unknown): void {
+  if (!PROGRAMS_BEFORE_A_RIDE || typeof renderer !== 'object' || renderer === null || WARMED.has(renderer)) return;
+  WARMED.add(renderer);
+  if (typeof (renderer as Partial<DrawsOff>).render !== 'function') return;
+  queueMicrotask(() => {
+    const picture = warmPicture();
+    const target = RenderTexture.create({ width: WARM_PX, height: WARM_PX });
+    try { (renderer as DrawsOff).render({ container: picture, target }); } catch { /* each program is made at its first use, as before */ }
+    picture.destroy({ children: true });
+    target.destroy(true);
+  });
+}
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -794,6 +999,8 @@ export class ScreenPainter {
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
     this.turn = kit.turn?.() ?? 0;
     PAINTERS.add(this);
+    // The renderer that draws this root makes the painter's programs at its first drawing (`PROGRAMS_BEFORE_A_RIDE`).
+    this.root.onRender = warm;
   }
 
   /**
@@ -815,10 +1022,11 @@ export class ScreenPainter {
    * the ring where a control's tags stand on its edge; game-plan/SCREENS-run.md l.1282, the ring's picture
    * is still to draw): the ring passes under the tags, as the card's own edge does.
    */
-  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number } | null, over: readonly Item[] = []): void {
+  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number; /** The control in focus is a round one: the ring is round (`ringLines`). */ round?: boolean } | null, over: readonly Item[] = []): void {
     this.shown = [composed, focus, ring, over];
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
-    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp()]);
+    // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
+    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring]);
     if (key === this.key) return;
     this.key = key;
     const put = (child: Container): void => {
@@ -844,8 +1052,10 @@ export class ScreenPainter {
     if (composed === null) { this.drain(); this.spill(laid); return; }
     this.lay(composed.items);
     if (focus !== null && ring !== null) {
+      const { gold, dark } = ringLines(focus, ring.width, ring.round === true);
       const f = new Graphics();
-      f.roundRect(focus.x - ring.width, focus.y - ring.width, focus.width + ring.width * 2, focus.height + ring.width * 2, ring.width * 2).stroke({ color: ring.color, width: ring.width });
+      if (dark.width > 0) f.roundRect(dark.rect.x, dark.rect.y, dark.rect.width, dark.rect.height, dark.radius).stroke({ color: dark.color, width: dark.width });
+      f.roundRect(gold.rect.x, gold.rect.y, gold.rect.width, gold.rect.height, gold.radius).stroke({ color: ring.color, width: gold.width });
       this.root.addChild(f);
       this.lay(over);
     }

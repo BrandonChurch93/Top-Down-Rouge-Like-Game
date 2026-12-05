@@ -27,6 +27,7 @@ import { readEliteTrimNumbers, EliteTrimNumberError } from './elitetrimnumbers.m
 import { readBestiaryWords, BestiaryWordError } from './bestiarywords.mjs';
 import { readBestiaryClasses, BestiaryClassError } from './bestiaryclasses.mjs';
 import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
+import { readRunnerStrongerSpill, RunnerStrongerSpillError } from './runnerstrongerspill.mjs';
 import { readUnlocks, UnlockError } from './unlocks.mjs';
 import { readPicks, PickError } from './picks.mjs';
 import { readWordPicks, WordPickError } from './wordpicks.mjs';
@@ -36,6 +37,8 @@ import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readComposeDefaults, ComposeDefaultError } from './composedefaults.mjs';
 import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
+import { readRosterRaises, RosterRaiseError } from './rosterraises.mjs';
+import { readEliteMoveSounds, EliteMoveSoundError } from './elitemovesounds.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
@@ -50,7 +53,7 @@ import { readProseSettings } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
 import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
-import { readSoundEnds } from './soundends.mjs';
+import { readSoundEnds, SoundEndError, triggersThatWait } from './soundends.mjs';
 import { readWindowPromise } from './windowpromise.mjs';
 import { makeGroundMarks } from './groundmarks.mjs';
 import { readEliteNumbers } from './elitenumbers.mjs';
@@ -384,6 +387,20 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof RosterChildError) throw new BuildError(e.message); throw e; }
+  // How many bodies a land's Summoner raises in one cast, and which, by the body's own line and the rows of
+  // pipeline/roster-raises.where.tsv (views.rosterRaises).
+  const rosterRaises = (() => {
+    const raisesWhere = 'pipeline/roster-raises.where.tsv';
+    if (!views.values.summonerRaiseCount) throw new BuildError('view rosterRaises: the view summonerRaiseCount is not made before it');
+    try {
+      const r = readRosterRaises({ path: raisesWhere, text: fs.readFileSync(path.join(root, raisesWhere), 'utf8') }, firstRun.rosters.values, firstRun.rosters.provenance, views.values.summonerRaiseCount);
+      views.values.rosterRaises = r.value;
+      views.provenance.rosterRaises = r.provenance;
+      views.counts.views++;
+      views.names = Object.keys(views.values).sort(cmp);
+      return r;
+    } catch (e) { if (e instanceof RosterRaiseError) throw new BuildError(e.message); throw e; }
+  })();
   // What the table of the land rules gives beside each cap: the shares, the starts a minute, the levels and the
   // numbers of the review (views.landRuleTargets).
   try {
@@ -502,6 +519,25 @@ export function buildData(root, opt = {}) {
     } catch (e) { if (e instanceof RunnerLandError) throw new BuildError(e.message); throw e; }
     views.values.runnerLands = r.value;
     views.provenance.runnerLands = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // What the stronger Runner's own card spills as it recovers, by land: the names of the settings, by the rows
+  // of pipeline/runner-stronger-spill.where.tsv (views.runnerStrongerSpill).
+  const runnerStrongerSpill = (() => {
+    const spillWhere = 'pipeline/runner-stronger-spill.where.tsv';
+    const linesOf = (file) => {
+      const md = firstRun.byPath.get(file);
+      if (!md) throw new BuildError(`view runnerStrongerSpill: the plan holds no file ${file}`);
+      return md.lines;
+    };
+    let r;
+    try {
+      r = readRunnerStrongerSpill({ path: spillWhere, text: fs.readFileSync(path.join(root, spillWhere), 'utf8') }, runnerLands, levels.cards.values, levels.cards.provenance, { value: kitCards.values, provenance: kitCards.provenance }, settings, linesOf);
+    } catch (e) { if (e instanceof RunnerStrongerSpillError) throw new BuildError(e.message); throw e; }
+    views.values.runnerStrongerSpill = r.value;
+    views.provenance.runnerStrongerSpill = r.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
     return r;
@@ -718,6 +754,22 @@ export function buildData(root, opt = {}) {
   const soundEndsWhere = 'pipeline/sound-ends.where.tsv', soundPlan = `${planDir}/SOUND.md`;
   const soundEnds = readSoundEnds({ rows: cues.rows, order: cues.order, prov: cues.provenance, musicOrder: music.order }, soundTriggers.value,
     { path: soundPlan, text: readSource(soundPlan) }, { path: soundEndsWhere, text: fs.readFileSync(path.join(root, soundEndsWhere), 'utf8') }, kitCards.values);
+  // A trigger no line names waits on no one: it leaves (the lead's ruling of Dec 4, 2026, 11:03 PM MT, O1324).
+  for (const name of triggersThatWait(soundTriggers.value, soundEnds.value)) throw new SoundEndError(`${soundWhere}:${soundTriggers.provenance.triggers[name].line}: the trigger "${name}" is named by no line that starts a cue and by no end of a loop: a row that waits on no one leaves the list`);
+  // The sound of an elite form's move: the rate of the plan's line (game-plan/SOUND.md, section 5.3) and, beside
+  // the lines of the sound triggers, the lines of each elite card made of its regular's (views.eliteMoveSounds).
+  const eliteMoveSounds = (() => {
+    const eliteSoundsWhere = 'pipeline/elite-move-sounds.where.tsv', cardsFile = `${planDir}/ENEMIES-behaviours.md`;
+    try {
+      const r = readEliteMoveSounds({ path: eliteSoundsWhere, text: fs.readFileSync(path.join(root, eliteSoundsWhere), 'utf8') }, { path: soundPlan, text: readSource(soundPlan) },
+        { path: cardsFile, text: readSource(cardsFile) }, behaviourNumbers.behaviourField.lines, soundTriggers.value, soundEnds.value.loops);
+      views.values.eliteMoveSounds = r.value;
+      views.provenance.eliteMoveSounds = r.provenance;
+      views.counts.views++;
+      views.names = Object.keys(views.values).sort(cmp);
+      return r;
+    } catch (e) { if (e instanceof EliteMoveSoundError) throw new BuildError(e.message); throw e; }
+  })();
 
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;
@@ -894,6 +946,9 @@ export function buildData(root, opt = {}) {
   counts.bestiaryWords = bestiaryWords.counts;
   counts.bestiaryClasses = bestiaryClasses.counts;
   counts.runnerLands = runnerLands.counts;
+  counts.runnerStrongerSpill = runnerStrongerSpill.counts;
+  counts.rosterRaises = rosterRaises.counts;
+  counts.eliteMoveSounds = eliteMoveSounds.counts;
   counts.unlocks = unlocks.counts;
   counts.picks = picks.counts;
   counts.bossSignatures = bossSignatures.counts;
