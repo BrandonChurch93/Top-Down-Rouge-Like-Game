@@ -13,7 +13,7 @@
 // the very state these stills draw (dev/rides-cover.mjs --dense). It reads no clock.
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { levels } from '../../../data/index';
+import { kitCardDurationS, kitCardNumber, levels, settingNumber } from '../../../data/index';
 import type { State } from '../../../sim/contract/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import { install } from '../../index';
@@ -134,6 +134,11 @@ const packDev = {
   entriesHanded,
   /** How many gusts the page handed the painter since it began (dev/gust-hand.ts). */
   gustsHanded,
+  /** The Rallying Roar's times by the data's names, for the clip of its gust: the rules' ticks in a second, and how many its tell and its strike last (dev/gust-lay.ts lays them so). */
+  roarTicks(): { hz: number; tell: number; strike: number } {
+    const hz = settingNumber('sim_step_hz');
+    return { hz, tell: Math.max(1, Math.round(kitCardNumber('W2', 'Tell', 'time_s') * hz)), strike: Math.max(1, Math.round(kitCardDurationS('W2', 'Strike') * hz)) };
+  },
   /** How many marks the page laid with the block's shadow under the wash since it began (dev/block-under.ts). */
   shadesTurned,
   /** How many second items of a danger mark (R123) reached the page while a view was set. */

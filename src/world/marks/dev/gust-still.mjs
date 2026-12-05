@@ -12,11 +12,20 @@
 //   bare-NN, bare-today-NN   the same pair with no guards
 //   near-NN, near-today-NN   the same pair, the window on the rider: the game's camera follows the knight
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
+// THE CLIP (`--clip`; the lead's ruling of Dec 5, 2026, 7:54 AM MT, (c): "ONE short clip of the front crossing
+// the ring at the games speed, wide and upright phone"): no stills; for each land and window one film,
+// clip-<land>-<window>.mp4, a picture for each tick of the rules at the rules' ticks in a second: the last
+// half second of the tell, the whole strike (the front from the banner to the end of its way, a tick a
+// picture), half a second after it with nothing handed. The pictures are handed to ffmpeg as they are drawn
+// (none is kept but every `--keep`th of the strike, clip-<land>-<window>-NNN.png, for the sheet's strip).
+// THE BODIES STAND STILL in it: every picture is the lay at one tick of the rules, only the Roar's clock runs.
+// No film is committed.
 // The PNGs go to out/work/marks/gust/ (git ignores it), with FACTS.json beside them: for each still the
 // window, the pixels to one L, the places on the screen of the ring's middle, the rider, the banner's foot,
 // a point of the ring wall and each guard, and how many gusts the page handed, for the sheet (dev/gust-sheet.py), which reads
 // everything it says of the gust from the stills.
 import { createHash } from 'node:crypto';
+import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
@@ -78,6 +87,32 @@ try {
     const world = await page.evaluate(() => ({ shared: window.packDev.shared, land: window.packDev.land, faults: window.packDev.faults() }));
     if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
     for (const land of lands) {
+      if (a.clip) {
+        const { hz, tell, strike } = await page.evaluate(() => window.packDev.roarTicks());
+        const lead = Math.round(hz / 2);
+        const keep = Number(a.keep) > 0 ? Number(a.keep) : 6;
+        const frames = [];
+        for (let k = lead; k >= 1; k--) frames.push(['tell', { marks: 'tell', pack: 'free', share: Math.max(0, 1 - k / tell), gust: true }]);
+        for (let k = 0; k <= strike; k++) frames.push([`strike ${k}`, { marks: 'live', pack: 'free', share: k / strike, gust: true }, k]);
+        for (let k = 0; k < lead; k++) frames.push(['after', { marks: 'live', pack: 'free', share: 1 }]);
+        const file = `${OUT}/clip-${land}-${name}.mp4`;
+        // An even picture for the film's coding: a column or a row of the floor's edge is repeated where the window is odd.
+        const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(hz), '-c:v', 'png', '-i', '-', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0:color=black', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', at(file)], { stdio: ['pipe', 'inherit', 'inherit'] });
+        const done = new Promise((yes, no) => { ff.on('close', (code) => (code === 0 ? yes() : no(new Error(`ffmpeg ended with ${code}`)))); ff.on('error', no); });
+        const shas = new Set();
+        for (const [what, ask, k] of frames) {
+          await page.evaluate((q) => window.packDev.load(q), { land, lay: 'gust', ...ask });
+          const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
+          shas.add(createHash('sha256').update(bytes).digest('hex'));
+          if (!ff.stdin.write(bytes)) await new Promise((yes) => ff.stdin.once('drain', yes));
+          if (k !== undefined && k % keep === 0) writeFileSync(at(`${OUT}/clip-${land}-${name}-${String(k).padStart(3, '0')}.png`), bytes);
+        }
+        ff.stdin.end();
+        await done;
+        facts.push({ file, land, window: name, width, height, clip: true, hz, tellTicks: tell, strikeTicks: strike, lead, frames: frames.length, unlike: shas.size, keep });
+        console.log(`gust clip: ${file} ${width}x${height}, ${frames.length} pictures at ${hz} a second (${lead} of the tell, ${strike + 1} of the strike, ${lead} after), ${shas.size} unlike`);
+        continue;
+      }
       for (const [shot, ask] of SHOTS) {
         const before = await page.evaluate(() => window.packDev.gustsHanded());
         const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'gust', ...ask });
@@ -98,7 +133,7 @@ try {
     if (errors.length) { failed = true; console.error(`gust still: errors of the page: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/${a.clip ? 'CLIP-FACTS' : 'FACTS'}.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
   console.log(`gust still: browser ${version}, drawn in ${drawing}; ${facts.length} stills in ${OUT}/`);
 } catch (e) {
   failed = true;

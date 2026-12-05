@@ -3,6 +3,100 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, the Roar's gust, THE SECOND SHEET and THE CLIP: the road's tan, each puff drawn out; red first, on a dev lay; NOTHING WIRED (Dec 5, 2026, 8:36 AM MT)
+
+The ruling (the lead, 7:54 AM MT, on sheet 8, aed8da79, (c)): "NOT as is. Before any clip, two changes, each
+red first where a test can hold it: (1) the dust in the tan of land 1s road ... not grey-white; (2) each puff
+DRAWN OUT along the gusts way, longer than it is broad and thinning at its tail, of unlike sizes and depths,
+so that no still reads as pebbles or as a ring ... Then ONE short clip of the front crossing the ring at the
+games speed, wide and upright phone". Built on 0941037c (which holds main 5c604899, T46). One commit.
+
+**WHAT IS BUILT** (all code, no picture; `src/world/marks/gust.ts`, `numbers.ts` GUST).
+- (2) A PUFF IS DRAWN OUT: a thin tail its whole length, a head at the end that leads, a paler heart in the
+  head; all three turned along the way from the banner (`tiltDeg` off it at the most). Longer than broad,
+  narrower and fainter toward the banner, no part round. Lengths `puffL`, breadths `broadOf` of the length,
+  strengths `deepOf`: unlike in one still. The three to five round discs with stepped rims are gone
+  (`lobes`, `lobeOfPuff`, `steps`, `stepIn`, `stepAlpha`, `lightOfLobe` taken out of GUST).
+- SEPARATED as before, now asked of the drawn-out shapes: each puff as a stretch with round ends (`apart`),
+  at `askAt` + 1 fronts the two share. The places lie closer (`alongL`, `asideOf`, `apartL`).
+- Whole or nothing at the ring wall and where it is faint: no head without its tail.
+- (1) THE TONES, PICK 54: `road` (205, 151, 78), the tan of land 1's floor's take
+  (assets-src/floor-la1/make.py l.112 to l.113, read in this tree); `dust` that tan a fifth toward white
+  (`dustPale`); `light`, the heart, the dust lit by one factor a channel (`heartLift`), so it stays warm.
+- Unchanged: lifted where the front finds it, carried slower than the front, gone at the front's back;
+  whole within the card's depth; the straws; the tell (its flecks take the new tones, and stay round).
+- NOTHING WIRED: no builder lists the gust; the game draws none.
+
+**PICK 54** (numbers.ts): the tones above. WHY NOT THE ROAD'S TAN ITSELF (STATED, by eye on three wide stills,
+no test): the land's dense earth (176, 137, 69) with the take's tan as its heart is NOT SEEN on land 1's
+floor; a twelfth toward white is still unseen at 300 percent; a fifth is the least seen at 100 percent. The
+trail and the dust of a blow keep the old tones (PICK 48) until the lead rules on sheet 5.
+**PICK 52** rewritten for the new fields (`headOf`, `tailBroadOf`, `heartOf`, `heartOut`, the three alphas,
+`broadOf`, `deepOf`, `tiltDeg`, `askAt`).
+
+**RED FIRST, and every edit of a test after its red.**
+- `tests/world/marks/gust-wisps.test.ts`, 8 tests, written before the painter (only `tiltDeg` added to
+  GUST). RED 8:15 AM MT on the first sheet's painter: 5 failed, 3 passed of 8 (passed at red: the strike is
+  laid in those tones alone; unlike depths; no ring: the old painter held them). GREEN 8:16 AM MT: 8 of 8.
+  NO EDIT of it after its red (the file's time is 8:15:04 AM). Its own bounds are the test's (a puff at
+  least twice as long as broad, the tail at most 0.8 of the head's breadth, the longest at least 1.6 times
+  the shortest, a tone's weakest channel at least 0.45 short of its strongest, and so on).
+- `tests/world/marks/gust.test.ts` (the first sheet's 18): THREE EDITS with the new shape, each said in the
+  file (8:17 AM MT): (6) a disc is no longer asked round; (7) `things()` groups parts where they touch as
+  laid (rims, `outline` of raster.ts), not by rounds; (8) SEPARATED is asked between rims. The numbers of
+  GUST its bounds read were not changed.
+- A TONE THAT FAILED AND WAS CHANGED, not the test: the first seen tone (the tan a quarter toward white,
+  the heart two fifths) failed the tan's bound (0.44 against 0.45); the pick became a fifth and a heart LIT
+  rather than whitened. The bound stands as written.
+
+**MEASURED** (this rev's tree, each run ALONE, niced): `npx tsc --noEmit` exit 0. The quick list
+(`tests/world/marks`, `tests/scenes/level/standins.test.ts`, `tests/world/floors/walls.test.ts`): 42 files,
+1,279 passed, 0 failed, 0 skipped. NOT RUN: the whole `npm test`, `npm run build` (they ride the T48
+hand-in). Free disk 3.8 GB of 25.
+
+**THE SHEETS AND THE CLIP** (`assets-src/marks/proof/`; made by `dev/gust-still.mjs` and
+`dev/gust2-sheet.py` of this rev; the first sheet's stills beside them were made at aed8da79).
+- `Dusk Knight - Marks Roar gust second sheet wide on main 5c604899 - 2812x2370.png` (2,040,559 B) and
+  `... phone upright on main 5c604899 - 3094x3159.png` (2,653,807 B); `gust2-sheet-read.txt`.
+- MEASURED by the sheet's maker: the stills set side by side differ, each from each (231 pairs of 22, each
+  window; it writes no sheet where two are one: it refused once, the clip's last tick IS the strike at 100
+  hundredths, so that picture is shown once). The two sets are of one lay: their stills with nothing
+  handed are one, pixel for pixel.
+- STATED (a tool's figures off the stills, wide, at 55 hundredths; the first sheet, then now): litter 6,890,
+  5,791 px in 37, 66 things; mean colour (181, 160, 114), now (188, 156, 89) on a floor of (141, 126, 47);
+  the weakest channel short of the strongest by 0.37, now 0.53; contrast to the floor 1.52, now 1.57 to 1;
+  10 of 37 things, now 60 of 65, lie within 30 degrees of the way from the banner; now the middle one is
+  2.9 times as long as broad (the tool does not tell a straw from a puff: no such figure of the first
+  sheet is given).
+- THE CLIP (NOT committed: no film is): `clip-LA1-wide.mp4` 1920x1080 (1,148,406 B) and
+  `clip-LA1-phoneUpright.mp4` 1180x2556 (1,451,886 B; one black column added: the film's coding wants an
+  even width), each 121 pictures at 60 a second, a picture a tick of the rules: 30 of the tell's end, 61 of
+  the strike (the card's one second, the front from the banner to 6 L), 30 after with nothing handed; 89
+  unlike. THE BODIES STAND STILL in it (each picture is the dev lay at one tick; only the Roar's clock
+  runs). I have not watched it move: I read pictures, one at a time. The pictures are the dev page's own
+  (`packDev.png`: the scene drawn and read in one call), not `window.game.draw()`.
+
+**MY OWN FAULTS OF IT** (`dev/gust2-faults.txt`, on the sheets): H1 the tan asked and the eye pull apart (a
+pale warm sand, paler than the road); H2 at 300% a puff is a teardrop with a hard edge: a seed or a grain of
+rice; H3 STILL a round of short dashes pointing outward in any one still (the card's 0.4 L holds all of it
+at one distance); H4 the litter in the air is gone at once on the strike's last tick; H5 small and faint at
+100% (16 to 30 px, contrast 1.57 to 1); H6 the tell's flecks are still round; H7 uneven; H8 under bodies.
+
+**QUESTIONS, each with my pick** (to the lead with the mail):
+- (a) Is this the gust? PICK: rule on the clip; if it reads as a ring of dashes that grows (H3), let a puff
+  outlive the front's back and hang behind it, thinning: that draws outside the card's 0.4 L and wants your
+  word. One number if it is only too faint: `heartLift` or `puffL`.
+- (b) The Fox's trail and a blow's dust to the same tan? PICK: yes, in a rev of its own after your word on
+  sheet 5.
+
+**ALSO** (the lead's ruling of 8:19 AM MT on sheet 9): the word of the entry mark was told to the scene's
+builder in the lead's name at 8:21 AM MT; his answer (8:30 AM MT, for reading: agent/scene-t48 afd46191) says
+it is built so, with both calls' marks listed (STATED by him; his test 3 of 3). OWED, next, a rev of its
+own: the notch's code and its pick taken out; the broad line kept, OFF (`ENTRY_BROAD.inGame` false), the
+ready answer if the mark is too faint on a phone: one flag.
+
+Takes: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3, 2026.
+
 ## LAND 1, the entry marks' SECOND sheet: drawn inward, turned in, the broad line; red first, on a dev lay; NOTHING WIRED (Dec 5, 2026, 8:09 AM MT)
 
 The rulings (the lead on sheet 7: 7:30 AM MT (a), (b); 7:36 AM MT; said again 7:54 AM MT: "The entry marks

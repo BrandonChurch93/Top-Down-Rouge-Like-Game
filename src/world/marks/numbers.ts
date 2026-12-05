@@ -523,17 +523,26 @@ export const TRAIL = {
 //     can: `apartL`: SEPARATED: a place whose litter would lie nearer than this to litter lifted before it,
 //     while both are in the air, is bare. So the front wears as much litter as can lie apart, and which
 //     places are bare is the floor's own, the same at every tick.
-//   `puffL`: a puff's breadth, least and most: under the front's depth, so that a puff lies WHOLE in the
-//     front (a test holds it) and has room to fall back through it.
+//   `puffL`: a puff's LENGTH along the gust's way, least and most: under the front's depth, so that a puff
+//     lies WHOLE in the front (a test holds it) and has room to fall back through it. `broadOf`: its breadth,
+//     a share of its length, least and most. `tiltDeg`: how far its long way may be turned off the gust's
+//     way, either side. `deepOf`: how strong it is at its strongest, a share of the alphas below, least and
+//     most ("of unlike sizes and depths").
 //   `drift`: THINGS IN MOTION: a puff is lifted as the front reaches its place and is carried out with it,
 //     slower than the front by this share of the front's own way, so it falls back through the front's
 //     depth and is gone at its back; the next litter is lifted ahead. No puff rides the front all the way:
 //     nothing of one shape travels over the floor (LR328 (7)).
 //   `rise`, `fall`: a thing's strength over its life: it comes over the first share of it and thins over
 //     the last, so the front has no edge ahead and none behind (l.502 "no line and no edge").
-//   `lobes` (fewest, most), `lobeOfPuff`, `steps`, `stepIn`, `stepAlpha`, `lightOfLobe`, `lightAlpha`: a
-//     puff's discs, as the trail's (PICK 47), a step fewer and no shade under it: thin and pale (l.500).
-//     A lobe is never less than half its puff across (so the lobes of one puff touch and it is one thing).
+//   `headOf`, `tailBroadOf`, `heartOf`, `heartOut`, `tailAlpha`, `headAlpha`, `lightAlpha`: A PUFF IS DRAWN
+//     OUT ALONG THE GUST'S WAY (the lead's ruling of Dec 5, 2026, 7:54 AM MT, (c)(2): "each puff DRAWN OUT
+//     along the gusts way, longer than it is broad and thinning at its tail, of unlike sizes and depths, so
+//     that no still reads as pebbles or as a ring"): a thin tail its whole length (so much of its breadth),
+//     a head at the end that leads (so much of its length, its whole breadth), a paler heart in the head
+//     (so much of the puff's length and of its breadth; so far toward the head's leading end, a share of
+//     the room). No part of it is round and no shade lies under it: thin and pale (l.500). It was three to
+//     five round discs with stepped rims (the first sheet, aed8da79): pebbles, the lead's eye said.
+//   `askAt`: at how many fronts between two places' first and last shared one `apartL` is asked (and the two).
 //   `strawEvery`, `strawL`, `strawThinL`, `strawAlpha`, `strawTurns`: one place in so many holds a straw
 //     and no puff; a straw's length, its thickness and strength, and how many turns it tumbles in its life.
 //   `footL`, `footFlecks`, `footStraws`, `footTurns`, `fleckL`, `fleckAlpha`: THE TELL: so many flecks of
@@ -550,21 +559,47 @@ export const TRAIL = {
 //   THE FIRST NUMBERS were smaller and fewer (puffs 0.14 to 0.26 L, a place in 1.1 L): the first stills
 //     (Dec 5, 2026) showed some 2,500 px of litter in two million, specks a fresh eye does not see. These
 //     are the second: broader puffs, the places close, the bare ones left to `apartL`.
-//   The tones: `dust` and `light` are the trail's (PICK 48: the game's own dust, so that the gust, the trail
-//     and the dust of a blow are one dust). `straw`: the lightest tenth of land 1's floor inside the ring
+//   The tones: `dust`, `light`: PICK 54 below. `straw`: the lightest tenth of land 1's floor inside the ring
 //     (196, 153, 87, MEASURED Dec 5, 2026 on the dev still out/work/marks/entry/LA1-wide-arms-nobody.png of
 //     main 5c604899, a tool's reading) a third of the way to the neutral cue's off-white: within the land's
 //     palette (LR328 (8)) and paler than the floor it lies on. LAND 1's litter alone: the seven other
 //     lands' (dead leaves, marsh mist, sand, powder snow, ash, petals, stone dust) are not built.
+// PICK 54 (the lead's ruling of Dec 5, 2026, 7:54 AM MT, (c)(1): "the dust in the tan of land 1s road, the
+// trails own tones, as the plan says road dust and straw, not grey-white"; no file of src/data names a
+// land's palette, and the trail is not drawn on land 1's floor today, so "the trail's own tones" is read as
+// the tones of the trodden earth, the road):
+//   `road`: land 1's road as its floor was made: the take's tan, (205, 151, 78), which the floor's maker
+//     leads to the land's dense earth, (176, 137, 69) (assets-src/floor-la1/make.py l.102 to l.103 and
+//     l.112 to l.113, read in this tree). No picture is read at the game's run: the tone is written here.
+//   `dustPale`: the dust is that tan so far toward white; `heartLift`: its heart is the dust LIT, each
+//     channel raised by one factor, so it stays as warm as the dust and does not grey.
+//   WHY NOT THE ROAD'S TAN ITSELF: three stills of Dec 5, 2026 (STATED, by eye): the dense earth and the
+//     take's tan as they are cannot be seen on land 1's floor, a third of which IS that earth; a twelfth
+//     toward white is still unseen at 300 percent. A fifth is the least that a wisp is seen at 100
+//     percent. A test holds that both tones are warm (red over green over blue), far from a grey, and not
+//     the trail's two (gust-wisps.test.ts).
+//   The gust's dust was the trail's (PICK 48, "one dust"): the trail and the dust of a blow keep theirs
+//     until the lead rules on the trail's sheet (sheet 5).
+/** Land 1's road: the tan of the floor's take before it is led to the land's dense earth (assets-src/floor-la1/make.py l.112 to l.113, "(205,151,78)"). */
+const ROAD_LA1 = 0xcd974e;
+/** A tone lit: each of its three channels raised by one factor (so its hue and its warmth stay), none past the full. */
+function lifted(rgb: number, by: number): number {
+  const c = (shift: number): number => Math.min(0xff, Math.round(((rgb >> shift) & 0xff) * by));
+  return (c(16) << 16) | (c(8) << 8) | c(0);
+}
+/** PICK 54: how far the gust's dust is the road's tan led toward white, and how far its heart is lit. */
+const GUST_TONE = { pale: 0.2, lift: 1.12 } as const;
+const GUST_DUST = mixRgb(ROAD_LA1, 0xffffff, GUST_TONE.pale);
 export const GUST = {
   look: 'gust', card: 'W2',
-  rowL: 0.08, alongL: 0.25, asideOf: 0.2, fewest: 3, apartL: 0.08,
-  puffL: [0.26, 0.36], drift: 0.9, rise: 0.15, fall: 0.3,
-  lobes: [2, 4], lobeOfPuff: [0.55, 0.75], steps: 2, stepIn: 0.6, stepAlpha: 0.42, lightOfLobe: 0.8, lightAlpha: 0.35,
+  rowL: 0.08, alongL: 0.18, asideOf: 0.3, fewest: 3, apartL: 0.06,
+  puffL: [0.2, 0.38], broadOf: [0.3, 0.45], deepOf: [0.6, 1], drift: 0.9, rise: 0.15, fall: 0.3,
+  headOf: 0.72, tailBroadOf: 0.6, heartOf: [0.45, 0.5], heartOut: 0.5, tailAlpha: 0.6, headAlpha: 0.8, lightAlpha: 0.9, askAt: 3,
   strawEvery: 4, strawL: 0.22, strawThinL: 0.035, strawAlpha: 0.9, strawTurns: 0.75,
   footL: 0.35, footOff: 0.35, footFlecks: 8, footStraws: 4, footTurns: 1.5, fleckL: 0.11, fleckAlpha: 0.7,
+  tiltDeg: 10, dustPale: GUST_TONE.pale, heartLift: GUST_TONE.lift,
   faint: 0.03, underLeast: 0.12, underMost: 0.6, bareMostL: 2.25, thingEveryL: 0.7, partsMost: 900,
-  dust: TRAIL.dust, light: TRAIL.light, straw: mixRgb(0xc49957, NEUTRAL.inner, 1 / 3),
+  road: ROAD_LA1, dust: GUST_DUST, light: lifted(GUST_DUST, GUST_TONE.lift), straw: mixRgb(0xc49957, NEUTRAL.inner, 1 / 3),
 } as const;
 
 /** What the kit says of the gust: where it starts, how far it goes and how deep its front is; null where it names none (never a throw). */

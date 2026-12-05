@@ -27,6 +27,10 @@
 // as its two sizes (the first reading took them for halves: the first stills showed the straws at half
 // size); (5) "a thing in so much of the round" asks by a name of its own (`thingEveryL`), not by the
 // places' spacing. No bound of the first fifteen was loosened but (5)'s, and (1)'s way of finding.
+// EDITS WITH THE DRAWN-OUT PUFFS (Dec 5, 2026, 8:17 AM MT; the lead's ruling of 7:54 AM MT on sheet 8; the new
+// rule is held by gust-wisps.test.ts, red first at 8:15 AM MT: 5 failed, 3 passed of 8), each marked where it
+// stands: (6) a disc is no longer asked to be round; (7) a thing is its parts where they touch AS LAID, and
+// (8) two things' distance is taken between their rims as laid, not between rounds about their parts.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { kitCardNumber, settingNumber } from '../../../src/data/index';
@@ -34,7 +38,7 @@ import { paintNumbers } from '../../../src/world/marks/index';
 import { warning } from '../../../src/world/marks/paint';
 import { GUST, gustCard } from '../../../src/world/marks/numbers';
 import { gust } from '../../../src/world/marks/gust';
-import { inPart, item, recorder, type Part } from './raster';
+import { inPart, item, outline, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
@@ -45,6 +49,8 @@ const POINT_L = 1 / 80;
 const AT = { x: 1.3, y: -0.7 };
 const HAIR = 1e-6;
 const TURN = Math.PI * 2;
+/** The points a part's rim is read at where the distance of two things is asked. */
+const RIM_POINTS = 96;
 
 // The kit's, by the names the role reads them by (src/sim/boss/warlord.ts, roar).
 const FROM = kitCardNumber('W2', 'Tell', 'from_L');
@@ -69,13 +75,21 @@ const bearing = (p: Part): number => (Math.atan2(p.y - AT.y, p.x - AT.x) + TURN)
 const key = (p: Part): string => `${p.shape}:${p.x}:${p.y}:${p.sx}:${p.sy}:${p.rot}:${p.colour}:${p.alpha}`;
 /** The fronts a strike is asked at: every tenth of an L from the gust's start to well past its end. */
 const FRONTS = Array.from({ length: Math.round((TO + 2 - FROM) * 10) + 1 }, (_, k) => FROM + k / 10);
+/** Whether two parts touch: a point of one's rim, or its middle, lies in the other. */
+function touch(a: Part, b: Part): boolean {
+  if (Math.hypot(a.x - b.x, a.y - b.y) > reach(a) + reach(b)) return false;
+  return inPart(b, a.x, a.y) || inPart(a, b.x, b.y) || outline(a).some((q) => inPart(b, q.x, q.y)) || outline(b).some((q) => inPart(a, q.x, q.y));
+}
+// CHANGED WITH THE DRAWN-OUT PUFFS (Dec 5, 2026, 8:17 AM MT; the lead's ruling of 7:54 AM MT): as first
+// written two parts were one thing where their ROUNDS met (a part taken as round as its longest reach). A
+// puff is now drawn out, far longer than broad, and two lie side by side nearer than their lengths: a thing
+// is its parts where they TOUCH as they are laid (./raster, outline).
 /** The things of a picture: its parts gathered where two of them touch or overlap. */
 function things(parts: readonly Part[]): Part[][] {
   const of = parts.map((_, i) => i);
   const root = (i: number): number => (of[i] === i ? i : (of[i] = root(of[i]!)));
   for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
-    const a = parts[i]!, b = parts[j]!;
-    if (Math.hypot(a.x - b.x, a.y - b.y) <= reach(a) + reach(b)) of[root(i)] = root(j);
+    if (root(i) !== root(j) && touch(parts[i]!, parts[j]!)) of[root(i)] = root(j);
   }
   const by = new Map<number, Part[]>();
   parts.forEach((p, i) => by.set(root(i), [...(by.get(root(i)) ?? []), p]));
@@ -114,12 +128,15 @@ describe('the gust reads the kit by name, and is no danger mark (l.500: "no dang
     expect([...new Set(rec.parts.map((p) => p.colour))].sort()).toEqual([GUST.dust, GUST.light, GUST.straw].sort());
   });
 
-  it('no ring line, no band edge, no fill, no glow (l.500): small discs and thin short straws alone, none broader than a puff', () => {
+  // CHANGED WITH THE DRAWN-OUT PUFFS (Dec 5, 2026, 8:17 AM MT): as first written a disc was round (its two
+  // sizes one) and none broader than a puff; a puff's parts are now drawn out (gust-wisps.test.ts holds how),
+  // so a disc is asked to be no longer than a puff and no broader than it is long.
+  it('no ring line, no band edge, no fill, no glow (l.500): small drawn-out discs and thin short straws alone, none longer than a puff', () => {
     for (const f of FRONTS) {
       for (const p of paint(strike(f))) {
         expect(['disc', 'box']).toContain(p.shape);
         if (p.shape === 'disc') {
-          expect(p.sx).toBe(p.sy);
+          expect(p.sy).toBeLessThanOrEqual(p.sx);
           expect(p.sx * 2).toBeLessThanOrEqual(GUST.puffL[1] + HAIR);
         } else {
           // A straw: its length and its thickness (a box is as long and as thick as its sizes say).
@@ -173,10 +190,17 @@ describe('the front (l.502: "its front of separated puffs is 0.4 L deep and has 
   it('SEPARATED: no two things lie nearer than the painter\'s least between them', () => {
     for (const f of [1, 2, 3.3, 4.6, TO]) {
       const all = things(paint(strike(f)));
+      // CHANGED WITH THE DRAWN-OUT PUFFS (Dec 5, 2026, 8:17 AM MT): as first written the distance was taken
+      // between the parts' ROUNDS (the cautious side for a round puff). Two drawn-out puffs lie side by side
+      // nearer than their lengths, so it is taken between the rims as they are laid (so many points a rim:
+      // a reading a hair long at the most, the rim's own bend between two points).
+      const rims = all.map((t) => t.flatMap((p) => outline(p, RIM_POINTS)));
+      const mid = all.map((t) => ({ x: t.reduce((s2, p) => s2 + p.x, 0) / t.length, y: t.reduce((s2, p) => s2 + p.y, 0) / t.length }));
       for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+        // Two things farther apart than two puffs' lengths are not asked point by point.
+        if (Math.hypot(mid[i]!.x - mid[j]!.x, mid[i]!.y - mid[j]!.y) > GUST.puffL[1] * 2 + GUST.apartL) continue;
         let least = Infinity;
-        for (const a of all[i]!) for (const b of all[j]!) least = Math.min(least, Math.hypot(a.x - b.x, a.y - b.y) - reach(a) - reach(b));
-        // A straw's reach is half its length whichever way it lies, so this is the cautious side.
+        for (const a of rims[i]!) for (const b of rims[j]!) least = Math.min(least, Math.hypot(a.x - b.x, a.y - b.y));
         expect(least, `front ${f}: between two things`).toBeGreaterThanOrEqual(GUST.apartL - HAIR);
       }
     }

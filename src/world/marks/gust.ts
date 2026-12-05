@@ -15,7 +15,10 @@
 //
 // THE LITTER LIES WHERE IT LAY, AND IS LIFTED AS THE FRONT REACHES IT. The floor about the banner holds
 // places in rows (a row in `rowL` of the way out, a place in `alongL` of the row's round), each with a
-// number of its own (trail.ts, `grain`): its bearing, whether it holds a puff of dust or a straw, how broad.
+// number of its own (trail.ts, `grain`): its bearing, whether it holds a puff of dust or a straw, how long,
+// how broad, how far turned off the gust's way and how strong. A PUFF IS DRAWN OUT ALONG THE GUST'S WAY (the
+// lead's ruling of Dec 5, 2026, 7:54 AM MT): longer than broad, a head that leads and a thin tail toward
+// the banner, in the tan of land 1's road (PICK 54); no part of it is round.
 // A place is lifted on the tick the front reaches it: its litter stands just inside the front, is carried
 // out slower than the front (`drift`), so it falls back through the front's depth, thinning, and is gone at
 // the front's back. Every part lies WHOLE between the rules' front and the card's depth behind it: nothing
@@ -34,13 +37,47 @@ const TURN = Math.PI * 2;
 /** How far a straw reaches from its middle, whichever way it lies (the sink's `box` is as long and as thick as its two sizes say). */
 const STRAW_REACH = Math.hypot(GUST.strawL, GUST.strawThinL) / 2;
 
-/** A place of the floor's litter: the front that lifts it, its bearing, half its breadth, how far the front goes in its life, and what it is. */
-interface Home { readonly b: number; readonly th: number; readonly h: number; readonly span: number; readonly straw: boolean; readonly row: number; readonly at: number }
+/**
+ * A place of the floor's litter: the front that lifts it, its bearing, half its length, how far the front
+ * goes in its life, and what it is. A puff besides: half its breadth, how far its long way is turned off the
+ * gust's, and how strong it is at its strongest (its depth).
+ */
+interface Home { readonly b: number; readonly th: number; readonly h: number; readonly span: number; readonly straw: boolean; readonly row: number; readonly at: number; readonly side: number; readonly tilt: number; readonly deep: number }
 
 let homes: { of: GustRead; all: Home[] } | null = null;
 
 /** How far a place's litter stands from the banner when the front is at `front` (it is alive from `b` to `b + span`). */
 const standsAt = (p: Home, front: number): number => p.b - p.h + GUST.drift * (front - p.b);
+
+/** How far a point lies from a stretch between two points. */
+function toStretch(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+  const vx = bx - ax, vy = by - ay;
+  const len2 = vx * vx + vy * vy;
+  const t = len2 > 0 ? Math.min(1, Math.max(0, ((px - ax) * vx + (py - ay) * vy) / len2)) : 0;
+  return Math.hypot(px - ax - vx * t, py - ay - vy * t);
+}
+
+/**
+ * How far apart two places' litter lies when the front is at `front`, at the least. Each is taken as broad
+ * as a stretch along its long way with a round end of half its breadth: a puff's drawn-out shape lies whole
+ * in that; a straw tumbles, so it is taken as the round it turns in.
+ */
+function apart(p: Home, q: Home, front: number): number {
+  const ends = (o: Home): [number, number, number, number, number] => {
+    const c = standsAt(o, front);
+    const mx = Math.cos(o.th) * c, my = Math.sin(o.th) * c;
+    const half = o.straw ? 0 : o.h - o.side;
+    const ux = Math.cos(o.th + o.tilt) * half, uy = Math.sin(o.th + o.tilt) * half;
+    return [mx - ux, my - uy, mx + ux, my + uy, o.straw ? o.h : o.side];
+  };
+  const [ax, ay, bx, by, ra] = ends(p);
+  const [cx, cy, dx, dy, rb] = ends(q);
+  // Two stretches that cross lie on each other.
+  const turn = (x1: number, y1: number, x2: number, y2: number, x3: number, y3: number): number => (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1);
+  const cross = turn(ax, ay, bx, by, cx, cy) * turn(ax, ay, bx, by, dx, dy) < 0 && turn(cx, cy, dx, dy, ax, ay) * turn(cx, cy, dx, dy, bx, by) < 0;
+  const least = cross ? 0 : Math.min(toStretch(ax, ay, cx, cy, dx, dy), toStretch(bx, by, cx, cy, dx, dy), toStretch(cx, cy, ax, ay, bx, by), toStretch(dx, dy, ax, ay, bx, by));
+  return least - ra - rb;
+}
 
 /** The places about the banner, the bare ones left out: read once from the card. */
 function homesOf(card: GustRead): Home[] {
@@ -54,25 +91,30 @@ function homesOf(card: GustRead): Home[] {
     for (let i = 0; i < n; i++) {
       const me = { x: j, y: i };
       const straw = Math.floor(grain(me, 1) * GUST.strawEvery) === 0;
-      const h = straw ? STRAW_REACH : (GUST.puffL[0] + (GUST.puffL[1] - GUST.puffL[0]) * grain(me, 2)) / 2;
+      // A puff's length along the gust's way, and its breadth a share of that: unlike sizes.
+      const long = GUST.puffL[0] + (GUST.puffL[1] - GUST.puffL[0]) * grain(me, 2);
+      const h = straw ? STRAW_REACH : long / 2;
       const p: Home = {
         // Lifted somewhere in its row's share of the way out; never before the gust starts.
         b: card.fromL + (j + grain(me, 3)) * GUST.rowL,
         th: ((i + turn + GUST.asideOf * (grain(me, 4) * 2 - 1)) / n) * TURN,
         h, span: (card.deepL - 2 * h) / (1 - GUST.drift), straw, row: j, at: i,
+        side: straw ? STRAW_REACH : (long * (GUST.broadOf[0] + (GUST.broadOf[1] - GUST.broadOf[0]) * grain(me, 8))) / 2,
+        tilt: straw ? 0 : (grain(me, 5) * 2 - 1) * GUST.tiltDeg * (Math.PI / 180),
+        deep: GUST.deepOf[0] + (GUST.deepOf[1] - GUST.deepOf[0]) * grain(me, 9),
       };
       // No room yet (its litter would lie across the banner's foot), or lifted beyond the gust's reach.
       if (!(p.span > 0) || p.b - 2 * h < card.fromL || p.b > card.toL) continue;
-      // Separated: bare where it would lie too near litter lifted before it and still in the air. Two that
-      // are both in the air only draw apart (both are carried outward), so the tick it is lifted decides.
+      // Separated: bare where it would lie too near litter lifted before it and still in the air, at any
+      // front the two share (asked at the first, the last and between: both are carried outward on their
+      // own bearings, so they draw apart or keep their distance).
       let free = true;
       for (let k = all.length - 1; k >= 0 && free; k--) {
         const q = all[k]!;
         if (q.row < j - Math.ceil(card.deepL / (1 - GUST.drift) / GUST.rowL) - 1) break;
-        const front = Math.max(p.b, q.b);
-        if (front > Math.min(p.b + p.span, q.b + q.span)) continue;
-        const a = standsAt(p, front), c = standsAt(q, front);
-        if (Math.sqrt(Math.max(0, a * a + c * c - 2 * a * c * Math.cos(p.th - q.th))) < p.h + q.h + GUST.apartL) free = false;
+        const from = Math.max(p.b, q.b), to = Math.min(p.b + p.span, q.b + q.span);
+        if (from > to) continue;
+        for (let s = 0; s <= GUST.askAt && free; s++) if (apart(p, q, from + ((to - from) * s) / GUST.askAt) < GUST.apartL) free = false;
       }
       if (free) all.push(p);
     }
@@ -126,7 +168,7 @@ export function gust(it: WorldItem, sink: WorldSink): void {
   if (card === null || !Number.isFinite(front) || !(front > card.fromL) || front > card.toL + card.deepL) return;
   const ring = it.size2 > 0 && Number.isFinite(it.size2) && Number.isFinite(it.x2) && Number.isFinite(it.y2) ? { x: it.x2, y: it.y2, r: it.size2 } : null;
   const straws: Home[] = [];
-  const lights: { x: number; y: number; r: number; w: number }[] = [];
+  const lights: { x: number; y: number; long: number; broad: number; way: number; w: number }[] = [];
   for (const p of homesOf(card)) {
     if (front < p.b || front > p.b + p.span) continue;
     const c = standsAt(p, front);
@@ -136,26 +178,28 @@ export function gust(it: WorldItem, sink: WorldSink): void {
       straws.push(p);
       continue;
     }
-    const w = strength((front - p.b) / p.span);
-    const me = { x: p.row, y: p.at };
+    // Whole or not at all at the ring wall: no tail is left where its head is cut.
     const mx = it.x + Math.cos(p.th) * c, my = it.y + Math.sin(p.th) * c;
-    const first = grain(me, 5) * TURN;
-    // So many lobes, each of its own size, evenly round the puff's middle from a bearing of its own: no two
-    // puffs are one shape.
-    const lobes = GUST.lobes[0] + Math.min(GUST.lobes[1] - GUST.lobes[0], Math.floor(grain(me, 8) * (GUST.lobes[1] - GUST.lobes[0] + 1)));
-    for (let k = 0; k < lobes; k++) {
-      const r = p.h * (GUST.lobeOfPuff[0] + (GUST.lobeOfPuff[1] - GUST.lobeOfPuff[0]) * grain(me, 10 + k));
-      const a = first + (TURN * k) / lobes;
-      const x = mx + Math.cos(a) * (p.h - r), y = my + Math.sin(a) * (p.h - r);
-      for (let s = 0; s < GUST.steps; s++) {
-        const rs = r * (1 - (s * GUST.stepIn) / GUST.steps);
-        add(sink, ring, 'disc', x, y, rs, rs, 0, GUST.dust, GUST.stepAlpha * w);
-      }
-      lights.push({ x, y, r: r * GUST.lightOfLobe, w });
-    }
+    if (ring !== null && Math.hypot(mx - ring.x, my - ring.y) + p.h > ring.r) continue;
+    const w = strength((front - p.b) / p.span) * p.deep;
+    // Whole or not at all where it is faint, too: no head without its tail.
+    if (!(Math.min(GUST.tailAlpha, GUST.headAlpha, GUST.lightAlpha) * w >= GUST.faint)) continue;
+    // DRAWN OUT ALONG THE GUST'S WAY (the lead's ruling of Dec 5, 2026, 7:54 AM MT): its long way runs from
+    // the banner outward, a little off it. A thin tail the whole length; a head, broader and shorter, at
+    // the end that leads; a paler heart in the head. So it is longer than broad, narrower and thinner of
+    // dust toward the banner, and no part of it is round.
+    const way = p.th + p.tilt;
+    const ux = Math.cos(way), uy = Math.sin(way);
+    const long = p.h * 2;
+    add(sink, null, 'disc', mx, my, p.h, p.side * GUST.tailBroadOf, way, GUST.dust, GUST.tailAlpha * w);
+    const head = (long * GUST.headOf) / 2;
+    const hx = mx + ux * (p.h - head), hy = my + uy * (p.h - head);
+    add(sink, null, 'disc', hx, hy, head, p.side, way, GUST.dust, GUST.headAlpha * w);
+    const heart = (long * GUST.heartOf[0]) / 2;
+    lights.push({ x: hx + ux * (head - heart) * GUST.heartOut, y: hy + uy * (head - heart) * GUST.heartOut, long: heart, broad: p.side * GUST.heartOf[1], way, w });
   }
   // The dust first, then its paler hearts, then the straws: a straw is never under dust.
-  for (const l of lights) add(sink, ring, 'disc', l.x, l.y, l.r, l.r, 0, GUST.light, GUST.lightAlpha * l.w);
+  for (const l of lights) add(sink, null, 'disc', l.x, l.y, l.long, l.broad, l.way, GUST.light, GUST.lightAlpha * l.w);
   for (const p of straws) {
     const q = (front - p.b) / p.span;
     const c = standsAt(p, front);
