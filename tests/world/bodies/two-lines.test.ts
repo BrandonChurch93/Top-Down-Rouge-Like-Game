@@ -16,7 +16,7 @@ import { FLAG } from '../../../src/world/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { num } from '../../../src/sim/enemies/reads';
 import { PAINTED, bodyLines, deathBoxL } from '../../../src/world/bodies/index';
-import { bodyOfPlan, drawnLengthL, regularClipTable } from '../../../src/world/bodies/plan';
+import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, regularClipTable, stepHz } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { SHADOW_FRAME, regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import { BODY_TEST_LIMIT_MS } from './limit';
@@ -28,6 +28,9 @@ const TWO = [
   { id: 'enemy_la1_brigand_crossbowman', part: 'body-la1-brigand-crossbowman', name: 'Brigand Crossbowman', role: 'Skirmisher', className: 'Light', card: 'Single Bolt, Skirmisher' },
   { id: 'enemy_la1_warhorn_herald', part: 'body-la1-warhorn-herald', name: 'Warhorn Herald', role: 'War Banner', className: 'Medium', card: 'Rally, War Banner' },
 ] as const;
+
+/** The lead's own word for a weak tell (Dec 5, 2026, 2:15 AM MT: "a tell that passes in 4 steps is weak whatever is painted"): the test's, no number of the game. */
+const WEAK_STEPS = 4;
 
 interface Part { part: string; pack: string; size: { px: number; L: number }; anchor: [number, number]; frames: { name: string; file: string }[]; looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[] }
 const partOf = (part: string): Part => JSON.parse(readFileSync(`assets-src/${part}/part.json`, 'utf8')) as Part;
@@ -123,6 +126,44 @@ for (const B of TWO) {
       // and a hit's flash is made at the draw from the plain frame (flash.ts): written down under its flash name, never asked of the book
       expect(laid.some((f) => f.startsWith(`${B.part}/flash-`))).toBe(true);
       expect(laid).toContain(flashNameOf(`${B.part}/hit-1`));
+    });
+
+    // THE TELL'S HOLD (the lead, Dec 5, 2026, 2:15 AM MT: "say by measure whether your W3 holds for the plan's time before
+    // release ... and how many steps the kneel shows; a tell that passes in 4 steps is weak whatever is painted"). The plan
+    // (game-plan/ENEMIES-animation.md l.46 to l.48): the keys are max(3, ceil(T / 0.35)); "The last key, the wound-up pose
+    // the rider reads the strike from, is reached at 0.8 T and held to T"; the others evenly from 0 to that. And
+    // game-plan/BALANCE-feel.md l.123: "provided the warning appears on frame 1 of the tell: the wind-up's first key".
+    // MEASURED here by the painter itself, a step of the rules at a time: the key it lays at every step of the tell.
+    it('shows a key of his wind-up at every step of the tell, the first at its first step, the last held from the plan\'s share of it to the release', () => {
+      const part = partOf(B.part);
+      const named = new Set(part.frames.map((f) => `${B.part}/${f.name}`));
+      const book: FrameBook = (name) => (name === SHADOW_FRAME ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 / 2 } : named.has(name) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 } : null);
+      const paint = regularPainter(body, book);
+      const a = body.clips.attacks.get(B.card)!;
+      const m = codeMotionOfRegular();
+      const keys = t.tellKeys;
+      const steps: number[] = [];
+      for (let now = 0; now < a.times.tell; now++) {
+        const laid: string[] = [];
+        paint(item(B.id, { state: 'tell', until: a.times.tell, card: B.card }), withWord({ now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame) => { laid.push(frame); } }));
+        const whole = laid.filter((f) => /\/[a-z]+-\d+$/.test(f) && !f.includes('/edge-') && !f.includes('/flash-'));
+        // one whole key a step, and it is a key of the wind-up: the walk is gone at the tell's first step
+        expect(whole.map((f) => f.replace(/-\d+$/, ''))).toEqual([`${B.part}/windup`]);
+        steps.push(Number(/-(\d+)$/.exec(whole[0]!)![1]));
+      }
+      const held = (k: number): number => steps.filter((s) => s === k).length;
+      expect(steps[0]).toBe(1);
+      expect(steps).toEqual([...steps].sort((x, y) => x - y));
+      expect(new Set(steps).size).toBe(keys);
+      // the last key is reached at the plan's share of the tell, at the first whole step at or after it, and held to the release
+      const reached = Math.ceil(m.tellLastKeyShare * a.times.tell);
+      expect(steps.indexOf(keys)).toBe(reached);
+      expect(held(keys)).toBe(a.times.tell - reached);
+      // the hold in seconds is the plan's own: the rest of the tell after its share, to a step's length
+      expect(Math.abs(held(keys) / stepHz() - (1 - m.tellLastKeyShare) * num(B.card, 'tell_s'))).toBeLessThan(1 / stepHz());
+      // and it is more than the four steps the lead names as weak
+      expect(held(keys)).toBeGreaterThan(WEAK_STEPS);
+      if (process.env.BODIES_SAY) console.log(`MEASURED ${B.name}, "${B.card}": the tell ${a.times.tell} steps (${num(B.card, 'tell_s')} s at ${stepHz()} steps a second); ${Array.from({ length: keys }, (_, k) => `W${k + 1} ${held(k + 1)} steps (${(held(k + 1) / stepHz()).toFixed(3)} s)`).join(', ')}; W${keys} reached at step ${reached}`);
     });
 
     it('says the box of his death, once his frames stand', () => {
