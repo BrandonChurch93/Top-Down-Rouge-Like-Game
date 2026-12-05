@@ -329,26 +329,6 @@ function nearest(ax: number, ay: number, bx: number, by: number): number {
 const NO_SHAPES: readonly WeaponShape[] = [];
 
 /**
- * True when a weapon's shape that hits touches a circle (l.594, "a rider or weapon touch pops it"; l.597, "a
- * swept rider weapon hitbox touching that circle ... pops it immediately, even if the hit would not damage
- * the real carrier"; l.600, "Ride through or strike the outline before the step finishes").
- * The weapons' hitboxes are the contract's State.shapes (contract 3, W1: "one shape of a weapon as it stands
- * on this tick ... a swing, a field on the ground, a shot in flight"; `phase`: "'tell' before it can hit,
- * 'armed' while it waits, 'live' while it hits"), written whole by the weapons at the end of their step.
- * PICK (the map's row O580, open since the rule's first rev: no word of the contract tells a rule of a
- * weapon's sweep, and the copy is no body a weapon aims at): the rule READS that list and writes nothing to
- * it, so "the copy does not absorb or deflect a weapon" (l.597) holds by itself; a shape in phase 'live'
- * is a hitbox, one in its tell or armed is none, and a flight that hits nothing is none
- * (GLAMOUR_FLIGHT_NO_HIT); a mutation line's shape is the knight's weapon too. The
- * contract's comment says no rule reads the list: the sentence is the contract builder's (mailed Dec 5,
- * 2026, 3:11 AM MT). To undo: the one call of this in `look`.
- * PICK (the enemies' step stands before the weapons', src/sim/contract/modules.ts, step 6 and step 7): the
- * list read on a tick is the one written on the tick before, so it is asked against where the copy stood
- * then, and the pop comes one tick after the touch. To undo: a call of the frame's after the weapons' step.
- * A sector is read by the bearing of the circle's centre, as the enemies' hand reads every shape
- * (hand.ts, shapeTouches).
- */
-/**
  * The weapons whose shape in flight is no hitbox though the list calls it 'live'.
  * PICK (l.597, "a swept rider weapon hitbox": a shape that hits nothing is none): the Storm Falcons' dive
  * is written 'live' with `flight` from the tick the bird leaves its circle, and the bird hits nothing
@@ -359,11 +339,46 @@ const NO_SHAPES: readonly WeaponShape[] = [];
  */
 export const GLAMOUR_FLIGHT_NO_HIT: readonly string[] = ['storm_falcons'];
 
+/** True for a shape of the list that is a rider weapon's hitbox on its tick (the PICK at `weaponTouched`). */
+function hitbox(sh: WeaponShape): boolean {
+  if (sh.phase !== 'live' || sh.slot < 0) return false;
+  if (sh.shape.kind === 'capsule' && sh.shape.r <= 0) return false;
+  return !(sh.flight === true && GLAMOUR_FLIGHT_NO_HIT.includes(sh.weapon));
+}
+
+/**
+ * True when a weapon's shape that hits touches a circle (l.594, "a rider or weapon touch pops it"; l.597, "a
+ * swept rider weapon hitbox touching that circle ... pops it immediately, even if the hit would not damage
+ * the real carrier"; l.600, "Ride through or strike the outline before the step finishes").
+ * The weapons' hitboxes are the contract's State.shapes (contract 3, W1: "one shape of a weapon as it stands
+ * on this tick ... a swing, a field on the ground, a shot in flight"; `phase`: "'tell' before it can hit,
+ * 'armed' while it waits, 'live' while it hits"), written whole by the weapons at the end of their step.
+ * PICK (the map's row O580, open since the rule's first rev: no word of the contract tells a rule of a
+ * weapon's sweep, and the copy is no body a weapon aims at): the rule READS that list and writes nothing to
+ * it, so "the copy does not absorb or deflect a weapon" (l.597) holds by itself. The contract's comment
+ * says no rule reads the list: the sentence is the contract builder's (mailed Dec 5, 2026, 3:11 AM MT).
+ * To undo: the one call of `weaponTouched` in `look`.
+ * PICK (l.597, "a swept rider weapon hitbox"; the record carries no name of a shape, so the rule reads
+ * what it holds): a shape is a rider weapon's hitbox when
+ *  - its phase is 'live' (the contract: "'live' while it hits"; one in its tell or armed is none);
+ *  - a carried weapon laid it, its slot an index of build.weapons: a mutation line's shape (the contract's
+ *    slot below every index) is the mount's and pops nothing. The weapons' builder's word (Dec 5, 2026,
+ *    3:56 AM MT): of the lines' 'live' shapes some are pictures and no box (an enemy's pushed path, a flash
+ *    on a chosen body, a circle searched), and nothing in the record tells them from a line's own box. To
+ *    undo: the day the record says which shape hits, read that word in place of the slot;
+ *  - it has a width: a capsule of no radius is a thread to a chosen body, which it alone strikes (the
+ *    Blight Curse's thread; the same word);
+ *  - it is no flight that hits nothing (GLAMOUR_FLIGHT_NO_HIT above).
+ * A field that stands 'live' between its beats pops the copy on any tick ("even if the hit would not
+ * damage the real carrier", l.597; the weapons' builder's pick too).
+ * PICK (the enemies' step stands before the weapons', src/sim/contract/modules.ts, step 6 and step 7): the
+ * list read on a tick is the one written on the tick before, so it is asked against where the copy stood
+ * then, and the pop comes one tick after the touch. To undo: a call of the frame's after the weapons' step.
+ * A sector is read by the bearing of the circle's centre, as the enemies' hand reads every shape
+ * (hand.ts, shapeTouches).
+ */
 function weaponTouched(state: State, at: Vec, r: number): boolean {
-  for (const sh of state.shapes ?? NO_SHAPES) {
-    if (sh.phase !== 'live' || (sh.flight === true && GLAMOUR_FLIGHT_NO_HIT.includes(sh.weapon))) continue;
-    if (shapeTouches(sh.shape, at, r)) return true;
-  }
+  for (const sh of state.shapes ?? NO_SHAPES) if (hitbox(sh) && shapeTouches(sh.shape, at, r)) return true;
   return false;
 }
 
