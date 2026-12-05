@@ -22,8 +22,8 @@ import { nameOf, words } from '../../../src/ui/words';
 import showcase from '../../../config/showcase.json';
 import { WINDOW_NAMES as NAMED, composed, layoutFile, makeCore } from '../../app/helpers';
 import { RIDES_LOOP_MS } from '../fit/patience';
+import { carried } from './g2-kit';
 import { LANDS, atTick, rideOn, startOn, uiWith } from './run_screens_helpers';
-import { everyFile } from './screens3_helpers';
 
 const SCREEN = screens[0];
 const SKIP = 'run.card.tool_skip';
@@ -86,7 +86,7 @@ describe('the land\'s rule notice and its file\'s stand-in field (O1280, fault 8
   }, RIDES_LOOP_MS);
 
   it('every file of the notice, at every Text size: with a ride on its land the binder hides each loose piece and lays the rest as it lays the file without them; with no ride it changes nothing', () => {
-    const files = everyFile(SCREEN);
+    const files = carried(SCREEN);
     expect(RULED.length).toBeGreaterThan(0);
     for (const land of RULED) {
       const mine = files.filter((f) => f.moment === ruleMoment(land));
