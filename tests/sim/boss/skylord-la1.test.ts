@@ -12,7 +12,7 @@ import { kitCardNumber } from '../../../src/data/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
 import { stoneOnStone } from '../../../src/sim/boss/skylord-la1';
-import { NEAR, awayFrom, cardLane, events, hazardById, inside, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
+import { NEAR, awayFrom, cardLane, events, hazardById, inside, momentNamed, momentsSince, phaseLog, rideTo, roleFixture, standing, tick, tickSaid, timesSaid, until, untilPhase } from './role-helpers';
 import type { Hazard } from '../../../src/sim/contract/index';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
@@ -346,5 +346,37 @@ describe('Stone on Stone, the stronger form (LA1 l.126): a block can stop either
     expect(own(f).blocks).toHaveLength(0);
     expect(far(f.body.pos, block)).toBeCloseTo(f.body.radius + block.r, 9);
     expect(f.fight.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'gargoyle.block_crash_open_s')));
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The crash's moment (the contract's `bossBeat`; the lead's order of Dec 4, 2026, 8:58 PM MT). It is named
+// by the plan's own words of its cue (game-plan/sound/cues.tsv); no cue's id is typed here.
+describe('Stone on Stone, the crash\'s moment (LA1 l.122; game-plan/sound/cues.tsv, gargoyle_crash)', () => {
+  const CRASH = /gargoyle_crash/;
+
+  it('"It crashes into it, the block shatters": said once, on the tick the dive ends against the block, and on no tick of the tell, the dive or the stand', () => {
+    const f = gargoyle();
+    const word = momentNamed(f.body.body, CRASH);
+    const { h } = bait(f);
+    until(f, () => f.state.clock.tick === h.endAt - 1, 'the last tick of the dive');
+    expect(timesSaid(momentsSince(f, 0), word)).toBe(0);
+    expect(timesSaid(tickSaid(f), word)).toBe(1);
+    expect(own(f).crashed).toBe(true);
+    const after = f.ctx.events.length;
+    until(f, () => own(f).phase !== 'perch', 'the stand ends');
+    expect(timesSaid(momentsSince(f, after), word)).toBe(0);
+  });
+
+  it('a dive that ends against no block says none: the role with no signature, through the same block; and the Keep\'s own Swoop from wall to wall', () => {
+    const f = plain();
+    const word = momentNamed(f.body.body, CRASH);
+    bait(f);
+    until(f, () => own(f).phase === 'perch', 'the perch');
+    expect(own(f).crashed).toBe(false);
+    expect(timesSaid(momentsSince(f, 0), word)).toBe(0);
+    const g = gargoyle();
+    until(g, () => own(g).loop >= 1 || own(g).crashed, 'a loop with the rider where he stands');
+    if (!own(g).crashed) expect(timesSaid(momentsSince(g, 0), word)).toBe(0);
   });
 });

@@ -1,6 +1,6 @@
 // What the director reads of a level from the data: the taught roles and their bodies, the minute plan with
 // its profiles and shares, the budget of a moment, the growth of health, the elite slots.
-import { goldRunnerTimesS, landMult, minuteRows, views } from '../../data/index';
+import { goldRunnerTimesS, landMult, minuteRows, roleCaps, views } from '../../data/index';
 import type { MinuteRow, SettingName } from '../../data/index';
 import type { DataId, EnemyForm, LevelData, SimData } from '../contract/index';
 import { eliteSlotBodies } from './plan';
@@ -264,6 +264,17 @@ export interface MinutePlan {
   lessonRole: string | null;
   /** The row of the minute, or null past the last one. */
   row: MinuteRow | null;
+  /**
+   * The most roles a block of this level may hold (ENEMIES-behaviours.md l.649: "three roles in an ordinary
+   * block, four only in late capstone blocks on levels 8 to 10"), by the data's view of that line.
+   */
+  roleCap: number;
+}
+
+/** The most roles a block of a level may hold (l.649): the capstone levels' count on them, the ordinary one elsewhere. */
+export function blockRoles(level: LevelData): number {
+  const caps = roleCaps();
+  return caps.capstoneLevels.from <= level.level && level.level <= caps.capstoneLevels.to ? caps.capstoneBlockRoles : caps.ordinaryBlockRoles;
 }
 
 /**
@@ -282,7 +293,7 @@ export interface MinutePlan {
  * laid on the slots as written. To undo: lay every profile on the slots as written.
  */
 export function minutePlan(data: SimData, level: LevelData, minute: number): MinutePlan {
-  const none: MinutePlan = { profile: '', slots: [], lessonBeat: false, lessonRole: null, row: null };
+  const none: MinutePlan = { profile: '', slots: [], lessonBeat: false, lessonRole: null, row: null, roleCap: blockRoles(level) };
   const names = profilesByMinute(data, level)[minute];
   const at = resolvedRows(data, level).find((r) => r.row.startS === minute * S_PER_MIN);
   if (!names || !at) return none;
@@ -296,7 +307,7 @@ export function minutePlan(data: SimData, level: LevelData, minute: number): Min
   at.slots.forEach((b, i) => {
     if (b !== null && share[i]! > 0) slots.push({ role: b.role, body: b.id, hpClass: b.hpClass, share: share[i]!, nth: i + 1 });
   });
-  return { profile, slots, lessonBeat: at.lessonRole !== null, lessonRole: at.lessonRole, row: at.row };
+  return { profile, slots, lessonBeat: at.lessonRole !== null, lessonRole: at.lessonRole, row: at.row, roleCap: blockRoles(level) };
 }
 
 /** The lesson's one companion (l.646, "with a familiar Swarmer as its only companion"; l.648). */
@@ -312,12 +323,14 @@ export interface LiveNow {
   gold: boolean;
   /** A scripted event is in play: its warning runs, or a body it brought lives. */
   scripted: boolean;
+  /** The event-only flock is active (l.649): a body of a Crow Sweep lives, from its forming outside an edge. */
+  flock: boolean;
   /** The row's last quiet seconds run (l.668). */
   quiet: boolean;
 }
 
 /** Nothing of it: the shares stand as the minute's plan gives them. */
-export const LIVE_NONE: LiveNow = { lessonBeat: false, eventLesson: false, gold: false, scripted: false, quiet: false };
+export const LIVE_NONE: LiveNow = { lessonBeat: false, eventLesson: false, gold: false, scripted: false, flock: false, quiet: false };
 
 /**
  * The shares of a minute's slots on a tick, a share a slot of `plan.slots` (ENEMIES-behaviours.md l.647: "Then
@@ -333,6 +346,14 @@ export const LIVE_NONE: LiveNow = { lessonBeat: false, eventLesson: false, gold:
  *    while a lesson's beat runs.
  *  - l.661, l.666 (the row's `event`): the slot the row's event takes, while that event is in play: a gold
  *    event's is "the last occupied non-Swarmer slot", a scripted event's the slot of the row's number.
+ *  - l.649 ("An event-only flock or fleeing loot target takes one role place while active"), as the lead
+ *    ruled it on Dec 4, 2026, 8:57 PM MT (the mapper's row O1100, question 2): while the flock is active in
+ *    a minute whose sending slots already fill the block's count (`roleCap`), it replaces a slot: "the rows
+ *    optional slot if it has one, else its last slot that is no lesson slot; never the first slot unless it
+ *    is the only one. That slot is zero for the events active time, the shares are made anew by l.647 ...,
+ *    and the slot returns when the event ends". The event does not wait for a block with room. The bodies
+ *    of that slot already on the field are not touched (l.645, "Previously living bodies retain their
+ *    scripts").
  *
  * PICK (l.658 says "after the lesson beat" and names no beat): no beat of a lesson runs, whichever lesson's.
  * To undo: drop the line of `afterLessonBeat`.
@@ -342,6 +363,18 @@ export const LIVE_NONE: LiveNow = { lessonBeat: false, eventLesson: false, gold:
  * names one.
  * PICK (l.661, "the last occupied non-Swarmer slot"): the last slot of the minute that holds a body and a
  * share and whose role is not the Swarmer's.
+ * PICK (l.649 and the ruling say "a minute whose slots already fill the blocks count" and not which slots
+ * count): the slots that send on this tick, after the clauses above. A slot another clause already holds at
+ * nought has made the room, and the flock takes no second one. To undo: count `plan.slots.length`.
+ * PICK (the ruling, "the rows optional slot if it has one", of a row with two, and of one whose optional
+ * slot does not send): the last optional slot that sends; with none sending, the "else". To undo: one line
+ * of flockSlot.
+ * PICK (the ruling, "no lesson slot"; l.646, "The lesson slot itself may debut that role"): a slot the row
+ * writes with a lesson's name (minuteRule().lessons), whether or not this level has a lesson left for it.
+ * To undo: ask `s.role === plan.lessonRole` in flockSlot.
+ * PICK (the ruling, "never the first slot unless it is the only one", says nothing of the block when the
+ * first slot is all that is left to give): no slot is given and the block holds one place over its count
+ * for the flock's time; the flock does not wait (the ruling). No minute of the game's rows comes to it.
  */
 export function liveShares(plan: MinutePlan, live: LiveNow): number[] {
   const row = plan.row;
@@ -360,8 +393,31 @@ export function liveShares(plan: MinutePlan, live: LiveNow): number[] {
       : plan.slots.reduce((last, s, i) => (s.role !== LESSON_COMPANION ? i : last), -1);
     if (at >= 0) weights[at] = 0;
   }
+  if (live.flock && weights.filter((w) => w > 0).length + roleCaps().eventRolePlaces > plan.roleCap) {
+    const at = flockSlot(plan, row, weights);
+    if (at >= 0) weights[at] = 0;
+  }
   const sum = weights.reduce((a, b) => a + b, 0);
   return weights.map((w) => (sum > 0 ? w / sum : 0));
+}
+
+/**
+ * The slot of `plan.slots` the event-only flock replaces in a full block (liveShares, the clause of l.649), or
+ * -1: among the slots that send, the row's optional slot (the last of them), else the last slot the row
+ * writes with no lesson's name; never the first of the minute's slots unless it is the only one.
+ */
+function flockSlot(plan: MinutePlan, row: MinuteRow, weights: readonly number[]): number {
+  const lessons: readonly string[] = minuteRule().lessons;
+  let optional = -1;
+  let last = -1;
+  plan.slots.forEach((s, i) => {
+    const written = row.slots[s.nth - 1];
+    if (weights[i]! <= 0 || written === undefined) return;
+    if (written.optional) optional = i;
+    if (!written.alternatives.some((a) => lessons.includes(a.role))) last = i;
+  });
+  const at = optional >= 0 ? optional : last;
+  return at === 0 && plan.slots.length > 1 ? -1 : at;
 }
 
 /** A level's rows, read once a level (the data never changes under a run). */

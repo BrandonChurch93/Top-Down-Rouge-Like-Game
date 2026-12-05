@@ -213,7 +213,7 @@ const words = (s, plus = 0) => (s.low === s.high ? mb(s.low + plus) : `${mb(s.lo
  * The forecast's lines of the ledger, each a comment that begins `# forecast`. `besideBytes` is what the
  * ledger counts beside a land (its peak less the heavier of the menus and a land), `dangerMb` the plan's line.
  */
-export function forecastLines(f, { besideBytes, dangerMb }) {
+export function forecastLines(f, { besideBytes, dangerMb, played = null }) {
   const head = `# forecast\t${f.code}`;
   const out = [`${head}\tevery body the plan lists for the land, at the pack's scale (${f.pxPerL} px a L) and, as sheets, at its fill today (${f.fill.toFixed(3)} of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger`];
   out.push(`${head}\t${MEASURED}\tground\t${f.ground.parts.join(', ')}\t${f.ground.frames} frames\t${mb(f.ground.bytes)} MB`);
@@ -227,6 +227,8 @@ export function forecastLines(f, { besideBytes, dangerMb }) {
   out.push(`${head}\t${FORECAST}\tthe land's own pack\tthe ground, the regulars, the elite forms and the named elites\tas sheets ${words(f.land.sheets)} MB`);
   for (const l of f.levels) out.push(`${head}\t${FORECAST}\tlevel ${l.level}\tthe land's own pack and ${l.big.join(', ')}\tas sheets ${words(l.sheets)} MB\twith the flash made at the draw ${words(l.noFlash)} MB${l.unknown.length > 0 ? `\t${UNKNOWN} and in no sum: ${l.unknown.join(', ')}` : ''}`);
   if (f.heaviest) out.push(`${head}\t${FORECAST}\tthe heaviest level, ${f.heaviest.level}, beside the ${mb(besideBytes)} MB this ledger counts beside a land\t${words(f.heaviest.sheets, besideBytes)} MB of ${dangerMb} MB\twith the flash made at the draw ${words(f.heaviest.noFlash, besideBytes)} MB of ${dangerMb} MB`);
+  // Beside what a ride was MEASURED to hold beside its land (the played row of the ledger), of that row's tripwire.
+  if (f.heaviest && played) out.push(`${head}\t${FORECAST}\tthe heaviest level, ${f.heaviest.level}, beside the ${mb(played.bytes)} MB the played ride held beside its land (${played.window})\t${words(f.heaviest.sheets, played.bytes)} MB of the tripwire of ${played.tripwireMb} MB\twith the flash made at the draw ${words(f.heaviest.noFlash, played.bytes)} MB of the tripwire of ${played.tripwireMb} MB`);
   return out;
 }
 
