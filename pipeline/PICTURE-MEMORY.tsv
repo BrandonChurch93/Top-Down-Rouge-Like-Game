@@ -366,6 +366,16 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA1	MEASURED	eliteForm	Gargoyle Hound	171 frames	4.7 MB	body-la1-gargoyle-hound-elite
 # forecast	LA1	MEASURED	eliteForm	Ogre-Knight	171 frames	8.3 MB	body-la1-ogre-knight-elite
 # forecast	LA1	MEASURED	eliteForm	Brigand Crossbowman	62 frames	3.7 MB	body-la1-brigand-crossbowman-elite
+# forecast	LA1	FORECAST	tougherForm	Boar Raider	47 frames	0.3 to 0.6 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper, Warhorn Herald, Battering Rammer, at 0.55 L
+# forecast	LA1	FORECAST	tougherForm	Gargoyle Hound	47 frames	0.5 to 1.0 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper, Warhorn Herald, Battering Rammer, at 0.7 L
+# forecast	LA1	FORECAST	tougherForm	Ogre-Knight	47 frames	1.1 to 2.2 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper, Warhorn Herald, Battering Rammer, at 1.05 L
+# forecast	LA1	FORECAST	tougherForm	Brigand Crossbowman	47 frames	0.5 to 1.0 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper, Warhorn Herald, Battering Rammer, at 0.7 L
+# forecast	LA1	FORECAST	tougherForm	Siege Sapper	47 frames	0.5 to 1.0 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper, Warhorn Herald, Battering Rammer, at 0.7 L
+# forecast	LA1	FORECAST	tougherForm	Warhorn Herald	47 frames	0.6 to 1.2 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper, Warhorn Herald, Battering Rammer, at 0.78 L
+# forecast	LA1	FORECAST	tougherForm	Battering Rammer	47 frames	1.1 to 2.2 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper, Warhorn Herald, Battering Rammer, at 1.05 L
+# forecast	LA1	FORECAST	tougherForm	Rookery Gargoyle	47 frames	0.5 to 1.0 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper, Warhorn Herald, Battering Rammer, at 0.7 L
+# forecast	LA1	FORECAST	tougherForm	Carrion Crow-Swarm	47 frames	0.3 to 0.6 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper, Warhorn Herald, Battering Rammer, at 0.55 L
+# forecast	LA1	FORECAST	tougherForm	Camp Looter	47 frames	0.5 to 1.0 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper, Warhorn Herald, Battering Rammer, at 0.7 L
 # forecast	LA1	MEASURED	namedElite	Ironclad Captain	126 frames	6.9 MB	body-la1-ironclad-captain
 # forecast	LA1	MEASURED	namedElite	Houndmaster	126 frames	8.8 MB	body-la1-houndmaster
 # forecast	LA1	MEASURED	giant	Giant Boar Raider	66 frames	7.2 MB	body-la1-giant-boar-raider
@@ -378,20 +388,20 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA1	FORECAST	boss	Battlement Gargoyle	76 frames	5.9 to 6.1 MB	as Siege-Breaker Ogre, Brigand Quarrelmaster, at 1.85 L
 # forecast	LA1	FORECAST	boss	Skull-Banner Warchief	76 frames	5.9 to 6.1 MB	as Siege-Breaker Ogre, Brigand Quarrelmaster, at 1.85 L
 # forecast	LA1	MEASURED	lord	Castellan Vane	186 frames	28.6 MB	body-la1-castellan-vane
-# forecast	LA1	FORECAST	whole	the frames 158.3 to 160.4 MB, 133.6 MB of them MEASURED	as sheets 206.0 to 208.7 MB
-# forecast	LA1	FORECAST	the land's own pack	the ground, the regulars, the elite forms and the named elites	as sheets 95.8 to 97.5 MB
-# forecast	LA1	FORECAST	level 1	the land's own pack and Giant Boar Raider, Siege-Breaker Ogre	as sheets 116.2 to 117.8 MB	with the flash made at the draw 110.2 to 111.8 MB
-# forecast	LA1	FORECAST	level 2	the land's own pack and Giant Gargoyle Hound, Brigand Quarrelmaster	as sheets 107.4 to 109.0 MB	with the flash made at the draw 101.3 to 103.0 MB
-# forecast	LA1	FORECAST	level 3	the land's own pack and Siege-Breaker Ogre, Fox Plunder-Rider, Powder-Badger	as sheets 122.1 to 124.2 MB	with the flash made at the draw 116.1 to 118.2 MB
-# forecast	LA1	FORECAST	level 4	the land's own pack and Brigand Quarrelmaster, Giant Battering Rammer, Battlement Gargoyle	as sheets 118.6 to 120.5 MB	with the flash made at the draw 112.6 to 114.5 MB
-# forecast	LA1	FORECAST	level 5	the land's own pack and Powder-Badger, Battlement Gargoyle, Siege-Breaker Ogre	as sheets 122.1 to 124.2 MB	with the flash made at the draw 116.1 to 118.2 MB
-# forecast	LA1	FORECAST	level 6	the land's own pack and Fox Plunder-Rider, Brigand Quarrelmaster, Skull-Banner Warchief	as sheets 115.7 to 117.9 MB	with the flash made at the draw 109.7 to 111.8 MB
-# forecast	LA1	FORECAST	level 7	the land's own pack and Battlement Gargoyle, Fox Plunder-Rider, Powder-Badger	as sheets 118.7 to 121.1 MB	with the flash made at the draw 112.7 to 115.1 MB
-# forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 119.1 to 121.0 MB	with the flash made at the draw 113.0 to 114.9 MB
-# forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 118.7 to 121.1 MB	with the flash made at the draw 112.7 to 115.1 MB
-# forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 151.6 to 153.5 MB	with the flash made at the draw 145.6 to 147.5 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 151.2 MB this ledger counts beside a land	302.8 to 304.7 MB of 300 MB	with the flash made at the draw 296.8 to 298.7 MB of 300 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 113.3 MB the played ride held beside its land (ipad)	264.9 to 266.8 MB of the tripwire of 290 MB	with the flash made at the draw 258.9 to 260.8 MB of the tripwire of 290 MB
+# forecast	LA1	FORECAST	whole	the frames 164.0 to 171.9 MB, 133.6 MB of them MEASURED	as sheets 213.5 to 223.7 MB
+# forecast	LA1	FORECAST	the land's own pack	the ground, the regulars, their elite forms and tougher forms, and the named elites	as sheets 103.3 to 112.5 MB
+# forecast	LA1	FORECAST	level 1	the land's own pack and Giant Boar Raider, Siege-Breaker Ogre	as sheets 123.6 to 132.9 MB	with the flash made at the draw 117.6 to 126.8 MB
+# forecast	LA1	FORECAST	level 2	the land's own pack and Giant Gargoyle Hound, Brigand Quarrelmaster	as sheets 114.8 to 124.0 MB	with the flash made at the draw 108.8 to 118.0 MB
+# forecast	LA1	FORECAST	level 3	the land's own pack and Siege-Breaker Ogre, Fox Plunder-Rider, Powder-Badger	as sheets 129.5 to 139.3 MB	with the flash made at the draw 123.5 to 133.2 MB
+# forecast	LA1	FORECAST	level 4	the land's own pack and Brigand Quarrelmaster, Giant Battering Rammer, Battlement Gargoyle	as sheets 126.1 to 135.5 MB	with the flash made at the draw 120.0 to 129.5 MB
+# forecast	LA1	FORECAST	level 5	the land's own pack and Powder-Badger, Battlement Gargoyle, Siege-Breaker Ogre	as sheets 129.5 to 139.3 MB	with the flash made at the draw 123.5 to 133.2 MB
+# forecast	LA1	FORECAST	level 6	the land's own pack and Fox Plunder-Rider, Brigand Quarrelmaster, Skull-Banner Warchief	as sheets 123.2 to 132.9 MB	with the flash made at the draw 117.1 to 126.9 MB
+# forecast	LA1	FORECAST	level 7	the land's own pack and Battlement Gargoyle, Fox Plunder-Rider, Powder-Badger	as sheets 126.2 to 136.1 MB	with the flash made at the draw 120.1 to 130.1 MB
+# forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 126.5 to 136.0 MB	with the flash made at the draw 120.5 to 130.0 MB
+# forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 126.2 to 136.1 MB	with the flash made at the draw 120.1 to 130.1 MB
+# forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 159.1 to 168.6 MB	with the flash made at the draw 153.1 to 162.6 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 151.2 MB this ledger counts beside a land	310.3 to 319.7 MB of 300 MB	with the flash made at the draw 304.2 to 313.7 MB of 300 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 113.3 MB the played ride held beside its land (ipad)	272.4 to 281.8 MB of the tripwire of 290 MB	with the flash made at the draw 266.3 to 275.8 MB of the tripwire of 290 MB
 # forecast	LA4	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.760 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA4	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA4	UNKNOWN	regular	Sand Skitterer	no frames known	in no sum	the pack holds no body of its kind
@@ -408,6 +418,16 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA4	UNKNOWN	eliteForm	Jackal Raider	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA4	UNKNOWN	eliteForm	Sandstone Golem	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA4	UNKNOWN	eliteForm	Sun-Cult Archer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	tougherForm	Sand Skitterer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	tougherForm	Jackal Raider	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	tougherForm	Sandstone Golem	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	tougherForm	Sun-Cult Archer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	tougherForm	Cinder Scarab	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	tougherForm	Dune Scorpion	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	tougherForm	Sand Wraith	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	tougherForm	Mirage Priest	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	tougherForm	Desert Roc-Chick	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA4	UNKNOWN	tougherForm	Dune Wyrmling	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA4	UNKNOWN	namedElite	Obsidian Scarab-Guard	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA4	UNKNOWN	namedElite	Sun-Priestess	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA4	MEASURED	giant	Giant Jackal Raider	76 frames	6.3 MB	body-la4-giant-jackal-raider
@@ -420,8 +440,8 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA4	UNKNOWN	boss	Great Roc	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA4	UNKNOWN	boss	Sand-Khan of the Jackals	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA4	UNKNOWN	lord	Pharaoh of Dust	no frames known	in no sum	the pack holds no body of its kind
-# forecast	LA4	FORECAST	whole	the frames 18.9 MB, 18.9 MB of them MEASURED	as sheets 24.8 MB	UNKNOWN and in no sum: Sand Skitterer, Jackal Raider, Sandstone Golem, Sun-Cult Archer, Cinder Scarab, Dune Scorpion, Sand Wraith, Mirage Priest, Desert Roc-Chick, Dune Wyrmling, Sand Skitterer, Jackal Raider, Sandstone Golem, Sun-Cult Archer, Obsidian Scarab-Guard, Sun-Priestess, Giant Dune Scorpion, Gold-Thief on a Sand Strider, Jackal Sun-Archer, Cinder Dung-Roller, Great Roc, Sand-Khan of the Jackals, Pharaoh of Dust
-# forecast	LA4	FORECAST	the land's own pack	the ground, the regulars, the elite forms and the named elites	as sheets 0.0 MB
+# forecast	LA4	FORECAST	whole	the frames 18.9 MB, 18.9 MB of them MEASURED	as sheets 24.8 MB	UNKNOWN and in no sum: Sand Skitterer, Jackal Raider, Sandstone Golem, Sun-Cult Archer, Cinder Scarab, Dune Scorpion, Sand Wraith, Mirage Priest, Desert Roc-Chick, Dune Wyrmling, Sand Skitterer, Jackal Raider, Sandstone Golem, Sun-Cult Archer, Sand Skitterer, Jackal Raider, Sandstone Golem, Sun-Cult Archer, Cinder Scarab, Dune Scorpion, Sand Wraith, Mirage Priest, Desert Roc-Chick, Dune Wyrmling, Obsidian Scarab-Guard, Sun-Priestess, Giant Dune Scorpion, Gold-Thief on a Sand Strider, Jackal Sun-Archer, Cinder Dung-Roller, Great Roc, Sand-Khan of the Jackals, Pharaoh of Dust
+# forecast	LA4	FORECAST	the land's own pack	the ground, the regulars, their elite forms and tougher forms, and the named elites	as sheets 0.0 MB
 # forecast	LA4	FORECAST	level 1	the land's own pack and Giant Jackal Raider, Giant Dune Scorpion	as sheets 8.2 MB	with the flash made at the draw 8.2 MB	UNKNOWN and in no sum: Giant Dune Scorpion
 # forecast	LA4	FORECAST	level 2	the land's own pack and Gold-Thief on a Sand Strider, Giant Sand Skitterer	as sheets 6.0 MB	with the flash made at the draw 6.0 MB	UNKNOWN and in no sum: Gold-Thief on a Sand Strider
 # forecast	LA4	FORECAST	level 3	the land's own pack and Jackal Sun-Archer, Cinder Dung-Roller, Great Roc	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Jackal Sun-Archer, Cinder Dung-Roller, Great Roc
@@ -450,6 +470,16 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA5	UNKNOWN	eliteForm	Snow Stalker	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA5	UNKNOWN	eliteForm	Icebound Huskarl	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA5	UNKNOWN	eliteForm	Rime Javelineer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA5	UNKNOWN	tougherForm	Frost Draugr	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA5	UNKNOWN	tougherForm	Snow Stalker	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA5	UNKNOWN	tougherForm	Icebound Huskarl	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA5	UNKNOWN	tougherForm	Rime Javelineer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA5	UNKNOWN	tougherForm	Shatter Wisp	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA5	UNKNOWN	tougherForm	Glacial Ram	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA5	UNKNOWN	tougherForm	Frost Revenant	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA5	UNKNOWN	tougherForm	Runecarver	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA5	UNKNOWN	tougherForm	Crag Wyvern	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA5	UNKNOWN	tougherForm	Ice Burrower	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA5	UNKNOWN	namedElite	Frost Giant Jarl	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA5	UNKNOWN	namedElite	Blizzard Caller	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA5	MEASURED	giant	Giant Frost Draugr	58 frames	7.2 MB	body-la5-giant-frost-draugr
@@ -462,8 +492,8 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA5	UNKNOWN	boss	Icebound Mortarman	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA5	UNKNOWN	boss	Crag Wyvern Matriarch	no frames known	in no sum	the pack holds no body of its kind
 # forecast	LA5	UNKNOWN	lord	The Winter Sovereign	no frames known	in no sum	the pack holds no body of its kind
-# forecast	LA5	FORECAST	whole	the frames 17.9 MB, 17.9 MB of them MEASURED	as sheets 23.4 MB	UNKNOWN and in no sum: Frost Draugr, Snow Stalker, Icebound Huskarl, Rime Javelineer, Shatter Wisp, Glacial Ram, Frost Revenant, Runecarver, Crag Wyvern, Ice Burrower, Frost Draugr, Snow Stalker, Icebound Huskarl, Rime Javelineer, Frost Giant Jarl, Blizzard Caller, Frostbow Draugr, Mammoth Bull, Avalanche Ettin, Draugr Sled-Robber, Icebound Mortarman, Crag Wyvern Matriarch, The Winter Sovereign
-# forecast	LA5	FORECAST	the land's own pack	the ground, the regulars, the elite forms and the named elites	as sheets 0.0 MB
+# forecast	LA5	FORECAST	whole	the frames 17.9 MB, 17.9 MB of them MEASURED	as sheets 23.4 MB	UNKNOWN and in no sum: Frost Draugr, Snow Stalker, Icebound Huskarl, Rime Javelineer, Shatter Wisp, Glacial Ram, Frost Revenant, Runecarver, Crag Wyvern, Ice Burrower, Frost Draugr, Snow Stalker, Icebound Huskarl, Rime Javelineer, Frost Draugr, Snow Stalker, Icebound Huskarl, Rime Javelineer, Shatter Wisp, Glacial Ram, Frost Revenant, Runecarver, Crag Wyvern, Ice Burrower, Frost Giant Jarl, Blizzard Caller, Frostbow Draugr, Mammoth Bull, Avalanche Ettin, Draugr Sled-Robber, Icebound Mortarman, Crag Wyvern Matriarch, The Winter Sovereign
+# forecast	LA5	FORECAST	the land's own pack	the ground, the regulars, their elite forms and tougher forms, and the named elites	as sheets 0.0 MB
 # forecast	LA5	FORECAST	level 1	the land's own pack and Giant Frost Draugr, Frostbow Draugr	as sheets 9.4 MB	with the flash made at the draw 9.4 MB	UNKNOWN and in no sum: Frostbow Draugr
 # forecast	LA5	FORECAST	level 2	the land's own pack and Giant Snow Stalker, Mammoth Bull	as sheets 6.5 MB	with the flash made at the draw 6.5 MB	UNKNOWN and in no sum: Mammoth Bull
 # forecast	LA5	FORECAST	level 3	the land's own pack and Avalanche Ettin, Draugr Sled-Robber, Icebound Mortarman	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Avalanche Ettin, Draugr Sled-Robber, Icebound Mortarman
