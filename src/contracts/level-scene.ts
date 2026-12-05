@@ -86,14 +86,14 @@ export interface LevelScene {
    * Whether the scene still holds a picture of a body of this look and form (the words its item of the kind
    * `enemy` says: WorldItem.look, WorldItem.form): true while a living body of the last `tick()`'s state wears
    * them, or while a dead body, a body kept at its own blast, an elite going off, a body leaving through a
-   * gate or a burst of them is not yet spent in the scene's memory, or while the cross-fade of a cut still
-   * shows the picture before it. Said from the scene's memory as of its last `tick()`, not from its last
+   * gate or a burst of them, or a number over one of them, is not yet spent in the scene's memory, or while
+   * the cross-fade of a cut still shows the picture before it. Said from the scene's memory as of its last `tick()`, not from its last
    * picture: a body off the view counts. False before a first tick and after a `reset()`. Its reader is the
    * one who lets a fight's sheets go (the sheets' door's caller): only where this is false for every look of
    * that fight, and only after the scene's `tick()` and before its `draw()` of that tick, never between a
    * `draw()` and the render. Absent on a scene that keeps no such memory: the caller then lets nothing go
-   * before the level's end. (The scene's ask of Dec 5, 2026, 2:53 PM MT, in its words; the lead's yes of
-   * 2:55 PM MT.)
+   * before the level's end. (The scene's ask of Dec 5, 2026, 2:53 PM MT, in its words, with its number of
+   * 3:08 PM MT: a damage number reads its body's painter at every picture; the lead's yes of 2:55 PM MT.)
    */
   held?(look: string, form: string): boolean;
   setDiagnostic(name: SceneDiagnostic): void;

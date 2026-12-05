@@ -68,7 +68,7 @@ describe("the scene's contract: the optional word that says a look's picture is 
     for (const bound of [
       // Who: the living and every unspent thing of the scene's memory.
       'a living body of the last `tick()`\'s state wears them',
-      'a dead body, a body kept at its own blast, an elite going off, a body leaving through a gate or a burst of them is not yet spent',
+      'a dead body, a body kept at its own blast, an elite going off, a body leaving through a gate or a burst of them, or a number over one of them, is not yet spent',
       'the cross-fade of a cut still shows the picture before it',
       // From what.
       'Said from the scene\'s memory as of its last `tick()`, not from its last picture: a body off the view counts.',
