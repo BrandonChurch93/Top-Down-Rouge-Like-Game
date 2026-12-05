@@ -4,10 +4,11 @@
 // marks painter as warning, look entry, as a giant's". Before the cure the scene read a giant's flat bag
 // alone (model.ts, wallMarks), so the Warlord's Call to Arms and the Skylord's Rookery Call drew NO entry
 // mark: the helpers stepped in unannounced.
-// The ruling of 7:36 AM MT: "The RULES mark stays exactly ON the ring wall ... The DRAWING lies inward:
-// wallMarks hands the look's entry mark with its middle ONE DRAWN RADIUS inward from the rules point along
-// the line to the ring's middle (fight.ring holds the middle), whole on the floor, its outer edge at the
-// wall point; the angle turned IN as ruled at 7:30."
+// WHERE IT IS DRAWN is the marks' painter's (the lead's ruling of Dec 5, 2026, 8:19 AM MT, on the marks'
+// painter's sheet 9, carried by the marks' painter's mail of 8:21 AM MT; it stands over the ruling of 7:36
+// AM MT, by which the scene moved the mark): "the scene hands the rules point, the ring and the turning;
+// the painter shifts and turns; never both." So each item lies AT the rules' point on the wall, names the
+// ring (`x2`, `y2` its middle, `size2` its wall's radius) and is not turned.
 // PLAINLY: each ride is the real loop with every real module (tests/sim/boss/warlord-ride.ts, its recipe:
 // the wave's clock is put one tick before the role's fight and the fights before it are marked done), with
 // the integration bed's rider. THE TEST'S HAND, and nothing else: the knight's health is filled before
@@ -20,7 +21,6 @@ import { addHazard, ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { entryAngle, entryMarkDrawnL } from '../../../src/scenes/level/entry-marks';
 import { ENTRY_MARK_LOOK, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -29,7 +29,7 @@ import { ANY, unregister } from '../../../src/world/index';
 import { MARK_ROWS, installMarks } from '../../../src/world/marks/index';
 import { fightOf } from '../../sim/boss/role-helpers';
 import { BED_SEEDS, EveryTickRider, data, start } from '../../sim/integration/bed';
-import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
 /** This file's own time limit, in milliseconds: it rides the real loop to a boss's call. */
 const RIDE_MS = 240_000;
@@ -51,32 +51,20 @@ afterEach(() => {
   installed = false;
 });
 
-/**
- * Where the scene is to draw a rules mark: one drawn radius inward along the line to the ring's middle. The
- * drawn radius is the scene's word of the marks' part (entry-marks.ts); the way in is the test's own sum.
- */
-function drawnAt(mark: { x: number; y: number }, ring: { x: number; y: number }, pointL: number): { x: number; y: number; drawn: number } {
-  const dx = ring.x - mark.x;
-  const dy = ring.y - mark.y;
-  const d = Math.hypot(dx, dy);
-  const drawn = entryMarkDrawnL(riderRadius(), pointL);
-  return { x: mark.x + (dx / d) * drawn, y: mark.y + (dy / d) * drawn, drawn };
-}
-
-function held(list: readonly DrawItem[], marks: readonly { x: number; y: number }[], ring: { x: number; y: number; r: number }, what: string, pointL = 0): void {
+function held(list: readonly DrawItem[], marks: readonly { x: number; y: number }[], ring: { x: number; y: number; r: number }, what: string): void {
   const got = entries(list);
   expect(got.length, what).toBe(marks.length);
   marks.forEach((mark, k) => {
     const it = got[k]!;
-    const at = drawnAt(mark, ring, pointL);
-    // The rules point is on the wall; the drawing is moved off it, by more than the mark's own size.
-    expect(at.drawn, `${what}, mark ${k}: the drawn radius`).toBeGreaterThan(it.size);
-    expect(Math.hypot(it.x - at.x, it.y - at.y), `${what}, mark ${k}: its place`).toBeLessThan(NEAR);
-    expect(it.angle, `${what}, mark ${k}: turned in`).toBe(entryAngle(mark.x, mark.y, ring.x, ring.y));
+    // The rules' point itself, number for number: the scene moves nothing.
+    expect([it.x, it.y], `${what}, mark ${k}: at the rules' point`).toEqual([mark.x, mark.y]);
+    // The ring, named: its middle and its wall, which the point lies on.
+    expect([it.x2, it.y2, it.size2], `${what}, mark ${k}: the ring`).toEqual([ring.x, ring.y, ring.r]);
+    expect(it.size2, `${what}, mark ${k}`).toBeGreaterThan(0);
+    expect(Math.abs(Math.hypot(it.x - it.x2, it.y - it.y2) - it.size2), `${what}, mark ${k}: on the wall`).toBeLessThan(NEAR);
+    // A call's mark stands: no turning, and no facing of the scene's.
+    expect(it.angle, `${what}, mark ${k}: not turned`).toBe(0);
     expect(it.size, `${what}, mark ${k}`).toBe(riderRadius());
-    // Whole on the floor: its middle one drawn radius inside the rules point, so its drawn edge reaches that point and no farther.
-    expect(Math.abs(Math.hypot(it.x - mark.x, it.y - mark.y) - at.drawn), `${what}, mark ${k}: its outer edge at the rules point`).toBeLessThan(NEAR);
-    expect(Math.hypot(it.x - ring.x, it.y - ring.y) + at.drawn, `${what}, mark ${k}: inside the wall`).toBeLessThan(Math.hypot(mark.x - ring.x, mark.y - ring.y) + NEAR);
   });
 }
 
@@ -141,55 +129,46 @@ function rideToCall(role: 'Warlord' | 'Skylord', key: string): void {
 }
 
 describe('the entry marks of a role\'s call are handed to the marks\' painter as a giant\'s are (the lead\'s order of Dec 5, 2026, 7:30 AM MT)', () => {
-  it('the Warlord\'s Call to Arms, ridden on real modules: every mark of own.warlord.marks at every tick of the tell, drawn inward and turned in, none before and none after', () => {
+  it('the Warlord\'s Call to Arms, ridden on real modules: every mark of own.warlord.marks at every tick of the tell, at the rules\' point with the ring named, none before and none after', () => {
     rideToCall('Warlord', WARLORD_KEY);
   }, RIDE_MS);
 
-  it('the Skylord\'s Rookery Call, ridden on real modules: every mark of own.skylord.marks at every tick of the tell, drawn inward and turned in, none before and none after', () => {
+  it('the Skylord\'s Rookery Call, ridden on real modules: every mark of own.skylord.marks at every tick of the tell, at the rules\' point with the ring named, none before and none after', () => {
     rideToCall('Skylord', SKYLORD_KEY);
   }, RIDE_MS);
 
-  it('a giant\'s marks are drawn inward and turned in as well, and the marks\' painter lays every piece of each inside the ring\'s wall, with and without a screen (the ruling of 7:36 AM MT: "whole on the floor")', () => {
+  it('a giant\'s marks are handed the same way, at the rules\' point with the ring named, and the marks\' painter answers each (the ruling of 8:19 AM MT, (c): "the giants\' Warcry Rally mark the same way")', () => {
     installMarks();
     installed = true;
     for (const window of PHASE_1_WINDOWS) {
-      for (const screen of [false, true]) {
-        const state = demoScene(aspectOf(window)).state;
-        const fight = state.boss!;
-        const ring = fight.ring!;
-        const boss = state.enemies.find((e) => e.id === fight.enemyId)!;
-        const tick = state.clock.tick;
-        const call = addHazard(state, {
-          ownerId: boss.id, owner: 'boss', attack: 'warcry', class: 'Graze', phase: 'tell',
-          shape: { kind: 'circle', x: boss.pos.x, y: boss.pos.y, r: ring.r / 2 }, liveAt: tick + 2, endAt: tick + 4, once: false, own: {},
-        });
-        // As many marks as the windows of phase 1, evenly round the wall: the test's own count, no number of the game.
-        const n = PHASE_1_WINDOWS.length;
-        const marks = Array.from({ length: n }, (_, k) => ({ x: ring.x + Math.cos((k * 2 * Math.PI) / n) * ring.r, y: ring.y + Math.sin((k * 2 * Math.PI) / n) * ring.r }));
-        fight.own = { attack: 'warcry', hazard: call.id, marks };
-        const model = new SceneModel();
-        const px = windowPx(window);
-        if (screen) model.setScreen(px.width, px.height);
-        model.tick(state, []);
-        const list = copy(model.list(state, 0));
-        // One point of the screen in L at this picture, as the view sums it (view.ts, lay).
-        const cam = model.camera;
-        const pointL = screen ? 1 / Math.max(px.width / cam.w, px.height / cam.h) : 0;
-        const what = `${window}${screen ? ', on its screen' : ', no screen'}, a giant's call`;
-        held(list, marks, ring, what, pointL);
-        // The drawn picture: every piece the marks' painter lays for a mark has its middle inside the wall.
-        // Laid at the rules point itself, as before this rev, pieces of the same mark lie beyond it.
-        entries(list).forEach((it, k) => {
-          const reach = (item: DrawItem): number => {
-            const rec = recorder();
-            expect(layItem(item, screen ? { ...rec.sink, pointL } : rec.sink), `${what}, mark ${k}: the marks' painter answers`).toBe(true);
-            expect(rec.parts.length, `${what}, mark ${k}`).toBeGreaterThan(0);
-            return Math.max(...rec.parts.map((p) => Math.hypot(p.x - ring.x, p.y - ring.y)));
-          };
-          expect(reach(it), `${what}, mark ${k}: drawn inward`).toBeLessThan(ring.r);
-          expect(reach({ ...it, x: marks[k]!.x, y: marks[k]!.y }), `${what}, mark ${k}: at the rules point`).toBeGreaterThan(ring.r);
-        });
-      }
+      const state = demoScene(aspectOf(window)).state;
+      const fight = state.boss!;
+      const ring = fight.ring!;
+      const boss = state.enemies.find((e) => e.id === fight.enemyId)!;
+      const tick = state.clock.tick;
+      const call = addHazard(state, {
+        ownerId: boss.id, owner: 'boss', attack: 'warcry', class: 'Graze', phase: 'tell',
+        shape: { kind: 'circle', x: boss.pos.x, y: boss.pos.y, r: ring.r / 2 }, liveAt: tick + 2, endAt: tick + 4, once: false, own: {},
+      });
+      // As many marks as the windows of phase 1, evenly round the wall: the test's own count, no number of the game.
+      const n = PHASE_1_WINDOWS.length;
+      const marks = Array.from({ length: n }, (_, k) => ({ x: ring.x + Math.cos((k * 2 * Math.PI) / n) * ring.r, y: ring.y + Math.sin((k * 2 * Math.PI) / n) * ring.r }));
+      fight.own = { attack: 'warcry', hazard: call.id, marks };
+      const model = new SceneModel();
+      model.tick(state, []);
+      const list = copy(model.list(state, 0));
+      const what = `${window}, a giant's call`;
+      held(list, marks, ring, what);
+      entries(list).forEach((it, k) => {
+        const rec = recorder();
+        expect(layItem(it, rec.sink), `${what}, mark ${k}: the marks' painter answers`).toBe(true);
+        expect(rec.parts.length, `${what}, mark ${k}`).toBeGreaterThan(0);
+      });
+      // With no ring the mark names none and lies where the rules have it.
+      fight.ring = null;
+      const bare = entries(copy(model.list(state, 0)));
+      expect(bare.length, what).toBe(n);
+      bare.forEach((it, k) => expect([it.x, it.y, it.x2, it.y2, it.size2, it.angle], `${what}, mark ${k}: no ring`).toEqual([marks[k]!.x, marks[k]!.y, 0, 0, 0, 0]));
     }
   }, TEST_MS);
 });

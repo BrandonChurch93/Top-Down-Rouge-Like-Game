@@ -64,6 +64,8 @@ describe.each(CALLS)('$code: the spawn marks of a lord\'s calling card are liste
           expect(it!.form, what).toBe(h.phase);
           expect(it!.mark, what).toBe(h.mark!.kind);
           expect(it!.angle, what).toBe(spawnMarkTurn(it!.t));
+          // It names no ring (the marks' painter draws a mark with no ring where it lies, turned by its angle alone).
+          expect(it!.size2, what).toBe(0);
           expect(it!.angle, what).toBeGreaterThanOrEqual(before.get(h.id) ?? 0);
           before.set(h.id, it!.angle);
           if (h.phase === 'tell') tells += 1;

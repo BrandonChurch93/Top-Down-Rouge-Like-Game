@@ -5,7 +5,6 @@ import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
 import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
-import { entryAngle, entryMarkDrawnL } from '../../../src/scenes/level/entry-marks';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { DRAW_TABLE, rowOf, standInCases } from '../../../src/scenes/level/table';
@@ -418,18 +417,15 @@ describe('the model of a level\'s scene', () => {
     model.tick(dev.state, []);
     const wall = (): DrawItem[] => copy(model.list(dev.state, 0)).filter((it) => it.kind === 'warning' && it.look === ENTRY_MARK_LOOK && it.size === riderRadius());
     const seen = wall();
-    // The rules' points stand on the wall; each is drawn one drawn radius inward on the line to the ring's
-    // middle, its outer edge at the wall point, and turned so that its notch faces the middle (the lead's
-    // rulings of Dec 5, 2026, 7:30 AM and 7:36 AM MT). The model was told no screen: no point of the screen.
-    const drawn = entryMarkDrawnL(riderRadius());
-    seen.forEach((it, k) => {
-      const m = marks[k]!;
-      const way = Math.atan2(ring.y - m.y, ring.x - m.x);
-      expect(it.x).toBeCloseTo(m.x + Math.cos(way) * drawn);
-      expect(it.y).toBeCloseTo(m.y + Math.sin(way) * drawn);
-      expect(Math.hypot(it.x - ring.x, it.y - ring.y) + drawn).toBeCloseTo(ring.r);
-      expect(it.angle).toBeCloseTo(entryAngle(it.x, it.y, ring.x, ring.y));
-    });
+    // Each lies at the rules' point on the wall and names the ring, its middle and its wall, and stands
+    // unturned: the marks' painter draws it inward and turns a gap to the wall (the lead's ruling of Dec 5,
+    // 2026, 8:19 AM MT: "the scene hands the rules point, the ring and the turning; the painter shifts and
+    // turns; never both").
+    expect(seen.map((it) => [it.x, it.y])).toEqual(marks.map((m) => [m.x, m.y]));
+    for (const it of seen) {
+      expect(Math.hypot(it.x - ring.x, it.y - ring.y)).toBeCloseTo(ring.r);
+      expect([it.x2, it.y2, it.size2, it.angle]).toEqual([ring.x, ring.y, ring.r, 0]);
+    }
     // The entry mark has a word of its own (R27): no event's mark wears it, and every entry mark does. Each
     // carries the call's two ticks (R29).
     expect(seen.length).toBe(n);

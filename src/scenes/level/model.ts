@@ -31,7 +31,7 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER, BEAT_ESCAPE, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
-import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, entryAngle, entryMarkDrawnL, spawnMarkTurn } from './entry-marks';
+import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
 import { inPaintedMark, markOutsetL } from './in-mark';
 import { wallCut } from './wall-clip';
 import { WALL_FOOT_FORM } from './wall-foot';
@@ -1895,7 +1895,7 @@ export class SceneModel {
       this.hazard(h, now, a, false, state.enemies);
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
     }
-    if (fight) this.wallMarks(state, fight, now, a, this.pointLOf(cam));
+    if (fight) this.wallMarks(state, fight, now, a);
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
     // 2026, 9:02 AM MT: "those two looks before the bodies"; kinds.ts, GROUND_SHAPE_LOOKS): under every body,
@@ -2558,9 +2558,9 @@ export class SceneModel {
    *    own"; skylord.ts l.1290, callFliers at the tell's end). A NEW READING OF fight.own, ordered by name:
    *    the role's bag under the role's own key (WARLORD_KEY, SKYLORD_KEY), its `phase` 'tell', `attack`
    *    'call', `from`, `until` and `marks` (src/sim/boss/role.ts, LoopOwn). A need of the contract.
-   * Where each is drawn and how it is turned: entry-marks.ts (the lead's rulings of 7:30 and 7:36 AM MT).
+   * What each is handed with: entryMarks.
    */
-  private wallMarks(state: State, fight: BossFight, now: number, alpha: number, pointL: number): void {
+  private wallMarks(state: State, fight: BossFight, now: number, alpha: number): void {
     for (const key of ROLE_CALL_KEYS) {
       const bag = fight.own[key];
       if (bag === undefined || bag === null || typeof bag !== 'object' || Array.isArray(bag)) continue;
@@ -2569,7 +2569,7 @@ export class SceneModel {
       const until = bag['until'];
       if (bag['phase'] !== ROLE_CALL.phase || bag['attack'] !== ROLE_CALL.attack || !Array.isArray(marks) || typeof from !== 'number' || typeof until !== 'number') continue;
       const span = until - from;
-      this.entryMarks(fight, marks, ROLE_CALL.phase, span > 0 ? clamp01((now + alpha - from) / span) : 1, until, until, pointL);
+      this.entryMarks(fight, marks, ROLE_CALL.phase, span > 0 ? clamp01((now + alpha - from) / span) : 1, until, until);
       return;
     }
     const marks = fight.own['marks'];
@@ -2584,32 +2584,38 @@ export class SceneModel {
       const span = call.liveAt - from;
       t = span > 0 ? clamp01((now + alpha - from) / span) : 1;
     }
-    this.entryMarks(fight, marks, call.phase, t, call.liveAt, call.endAt, pointL);
+    this.entryMarks(fight, marks, call.phase, t, call.liveAt, call.endAt);
   }
 
   /**
-   * One `warning` of the look `entry` for each rules point of a call, the size the knight's radius. The
-   * rules point stays on the wall; the mark is drawn with its middle one drawn radius inward along the line
-   * to the ring's middle, and turned so that its notch faces that middle (entry-marks.ts). With no ring, or
-   * a point on the ring's middle, it is drawn where the rules have it.
+   * One `warning` of the look `entry` for each rules point of a call, the size the knight's radius, AT the
+   * rules' point on the ring's wall, and with it the ring: `x2`, `y2` its middle and `size2` its wall's
+   * radius. The lead's ruling of Dec 5, 2026, 8:19 AM MT (on the marks' painter's sheet 9, (b) and (c), as
+   * the marks' painter's mail of 8:21 AM MT carries it; it stands over the ruling of 7:36 AM MT, by which
+   * the scene moved the mark itself): "the scene hands the rules point, the ring and the turning; the
+   * painter shifts and turns; never both." The marks' painter draws the mark one of its own drawn radii
+   * toward the ring's middle and turns a gap to the wall. `angle` is the mark's turning alone: nought, a
+   * mark of a call stands. With no ring the mark names none (`size2` nought) and is drawn where it lies.
    */
-  private entryMarks(fight: BossFight, marks: readonly Json[], form: string, t: number, liveAt: number, endAt: number, pointL: number): void {
+  private entryMarks(fight: BossFight, marks: readonly Json[], form: string, t: number, liveAt: number, endAt: number): void {
     const ring = fight.ring;
-    const inward = entryMarkDrawnL(this.riderR, pointL);
     for (let k = 0; k < marks.length; k++) {
       const m = marks[k];
       if (m === null || m === undefined || typeof m !== 'object' || Array.isArray(m)) continue;
       const x = m['x'];
       const y = m['y'];
       if (typeof x !== 'number' || typeof y !== 'number') continue;
-      const d = ring ? Math.hypot(ring.x - x, ring.y - y) : 0;
-      const it = ring && d > 0 ? this.item('warning', k, x + ((ring.x - x) / d) * inward, y + ((ring.y - y) / d) * inward, this.riderR) : this.item('warning', k, x, y, this.riderR);
+      const it = this.item('warning', k, x, y, this.riderR);
       it.look = ENTRY_MARK_LOOK;
       it.form = form;
       it.t = t;
       it.liveAt = liveAt;
       it.endAt = endAt;
-      if (ring && d > 0) it.angle = entryAngle(x, y, ring.x, ring.y);
+      if (ring) {
+        it.x2 = ring.x;
+        it.y2 = ring.y;
+        it.size2 = ring.r;
+      }
     }
   }
 
