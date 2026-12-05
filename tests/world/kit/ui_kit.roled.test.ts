@@ -106,8 +106,10 @@ describe('a part drawn for an element\'s role', { timeout: READS_MS }, () => {
       }
       for (const screen of roled(role).screens) expect(row!.asked_by ?? [], `${r.part} is asked by ${screen}`).toContain(screen);
       // The well's picture of a track is held with its track: the fill is laid in it in a ride too.
-      const well = (row as { well_mask?: string }).well_mask;
-      if (role === 'slider') { expect(typeof well, `${r.part}: the well the slider's fill is laid in`).toBe('string'); expect(made.files.has(well!), `${well} is written`).toBe(true); }
+      // (Since the painter's swap a track with a rim is drawn by its grown shape and its rim, and its shape of today
+      // ships no more: ui_kit.mjs, `picturesOf`, MASK_BESIDE_RIM.)
+      const wells = (kitScript.picturesOf(row) as (string | undefined)[]).slice(1).filter((f): f is string => typeof f === 'string');
+      if (role === 'slider') { expect(wells.length, `${r.part}: the well the slider's fill is laid in`).toBeGreaterThan(0); for (const well of wells) expect(made.files.has(well), `${well} is written`).toBe(true); }
     }
   });
 

@@ -1,0 +1,234 @@
+// An enemy's shot in flight, IN THE GAME (the lead's ruling of Dec 5, 2026, 6:15 AM MT: "YES, build arrowed ...
+// Built in your own part with what the scene hands a shot today"; src/world/effects/shots.ts, shotPainter).
+// The plan: game-plan/BALANCE-feel.md l.196 to l.207, "The shot in flight". Every part the painter asks of the
+// sink is read back here; the item is the scene's of today (src/scenes/level/model.ts, hazard: the head, the
+// place it was, the disk's radius, the release). The numbers of the items are the test's own, none of the game.
+import { describe, expect, it } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { settingNumber } from '../../../src/data/index';
+import { PACK, installEffects } from '../../../src/world/effects/index';
+import { PAINTED, QUARREL, SHOTS_KEPT, roundShot, shotFactsOf, shotPainter } from '../../../src/world/effects/shots';
+import type { FrameBook } from '../../../src/world/effects/steel';
+import { paintNumbers } from '../../../src/world/marks/numbers';
+
+type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
+type Pic = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number };
+
+/** The test's own: a disk's radius in L, a ground place, a step of a tick in L, a release tick. */
+const R = 0.11;
+const AT = { x: 4, y: -3 };
+const STEP = 0.15;
+const RELEASE = 100;
+/** A way that is neither along x nor along y, in radians. */
+const WAY = 0.6;
+
+function shot(over: Partial<WorldItem> = {}): WorldItem {
+  return { kind: 'shot', id: 9, x: AT.x, y: AT.y, x2: AT.x - Math.cos(WAY) * STEP, y2: AT.y - Math.sin(WAY) * STEP, size: R, size2: 0, angle: 0, arc: 0, facing: 1, look: 'capsule.Hit', form: 'live', t: 0, value: 0, flags: 0, liveAt: RELEASE, ...over } as unknown as WorldItem;
+}
+
+function sinkOf(now: number, pixelL?: number): { sink: WorldSink; parts: Part[]; pics: Pic[] } {
+  const parts: Part[] = [], pics: Pic[] = [];
+  const sink = {
+    now, pixelL,
+    add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha }); },
+    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number) => { pics.push({ frame, x, y, sx, sy, rot, tint, alpha }); },
+  };
+  return { sink: sink as unknown as WorldSink, parts, pics };
+}
+
+/** A book that holds no frame (the pack before the sheets' builder packs the quarrel) and one that holds the piece. */
+const none: FrameBook = () => null;
+const held: FrameBook = (name) => (name === PAINTED ? { wL: 0.3, hL: 0.05, ax: 0.5, ay: 0.5 } : null) as ReturnType<FrameBook>;
+
+const palette = paintNumbers().palette;
+const OWN = [QUARREL.shaft, QUARREL.head, QUARREL.vane] as number[];
+const DANGER = [palette.rim, palette.bright, palette.core] as number[];
+const tris = (p: Part[]): Part[] => p.filter((x) => x.shape === 'tri');
+const tail = (p: Part[]): Part[] => p.filter((x) => x.shape === 'box' && x.colour === palette.core);
+const tailLen = (p: Part[]): number => tail(p).reduce((sum, x) => sum + x.sx, 0);
+
+describe('an enemy\'s shot in the game', () => {
+  it('is named by installEffects for the kind shot, in every look and every form, the last line of all (RED before the build: no line named the kind)', () => {
+    const lines: string[] = [];
+    const n = installEffects({ paint: (pack, kind, look, form) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: none, ANY: '*' });
+    expect(n).toBe(lines.length);
+    expect(lines.filter((l) => l.split('|')[1] === 'shot')).toEqual([`${PACK}|shot|*|*`]);
+    expect(lines.at(-1)).toBe(`${PACK}|shot|*|*`);
+  });
+
+  it('is the arrow of the sheet: a shadow on the ground point, the missile lifted by the flight height, turned along its way, with the two lines and its own dark paint', () => {
+    const { sink, parts, pics } = sinkOf(RELEASE + 5);
+    shotPainter(none)(shot(), sink);
+    // the shadow: discs on the ground point itself
+    const shadow = parts.filter((p) => p.shape === 'disc');
+    expect(shadow.length).toBe(QUARREL.shadowDiscs);
+    for (const d of shadow) { expect(d.x).toBe(AT.x); expect(d.y).toBe(AT.y); }
+    // the arrow: a head and vanes, each laid as both lines and once in its own paint, all turned along the way
+    const own = parts.filter((p) => OWN.includes(p.colour));
+    expect(own.map((p) => p.shape).sort()).toEqual(['box', 'tri', 'tri']);
+    for (const p of own) expect(p.rot).toBeCloseTo(WAY, 12);
+    expect(tris(parts).some((p) => p.colour === palette.rim)).toBe(true);
+    expect(tris(parts).some((p) => p.colour === palette.bright)).toBe(true);
+    // lifted: the shaft's middle lies on the line through the point over the ground place by the flight height
+    const shaft = own.find((p) => p.shape === 'box')!;
+    const lift = settingNumber('shot_flight_height_L');
+    const off = { x: shaft.x - AT.x, y: shaft.y - (AT.y - lift) };
+    expect(off.x * Math.sin(WAY) - off.y * Math.cos(WAY)).toBeCloseTo(0, 12);
+    // no longer than the plan's most (l.203)
+    expect(shaft.sx).toBeLessThanOrEqual(settingNumber('shot_body_max_len_L'));
+    // the pack holds no piece: no picture is asked for, the arrow stands by code alone
+    expect(pics).toEqual([]);
+  });
+
+  it('carries no danger colour on the missile\'s own paint, and its own paint lies over the two lines (l.200)', () => {
+    const { sink, parts } = sinkOf(RELEASE + 5);
+    shotPainter(none)(shot(), sink);
+    for (const c of OWN) expect(DANGER).not.toContain(c);
+    const lastLine = Math.max(...parts.map((p, i) => (p.colour === palette.rim || p.colour === palette.bright ? i : -1)));
+    const firstOwn = parts.findIndex((p) => OWN.includes(p.colour));
+    expect(firstOwn).toBeGreaterThan(lastLine);
+    // the dark rim under the bright line
+    const firstBright = parts.findIndex((p) => p.colour === palette.bright && p.alpha === 1 && p.shape !== 'disc');
+    const lastRim = Math.max(...parts.map((p, i) => (p.colour === palette.rim ? i : -1)));
+    expect(firstBright).toBeGreaterThan(lastRim);
+  });
+
+  it('lays the painted quarrel once inside the arrow where the pack holds the piece, at its own size, over the arrow\'s paint, untinted', () => {
+    const { sink, parts, pics } = sinkOf(RELEASE + 5);
+    shotPainter(held)(shot(), sink);
+    expect(pics.map((p) => p.frame)).toEqual([PAINTED]);
+    const pic = pics[0]!;
+    expect(pic.rot).toBeCloseTo(WAY, 12);
+    expect([pic.sx, pic.sy]).toEqual([0.3, 0.05]);
+    expect(pic.tint).toBe(0xffffff);
+    // the arrow's own paint still stands under it: no floor shows between the piece and its lines
+    expect(parts.filter((p) => OWN.includes(p.colour)).length).toBe(3);
+  });
+
+  it('holds its lines to whole device pixels: the dark never under two, the bright never fewer than the plain dark (the lead\'s rulings of Dec 5, 4:27 AM and 5:11 AM MT)', () => {
+    for (const pixelL of [1 / 60, 1 / 97, 1 / 131]) {
+      const { sink, parts } = sinkOf(RELEASE + 5, pixelL);
+      shotPainter(none)(shot(), sink);
+      const box = (c: number): Part => parts.find((p) => p.shape === 'box' && p.colour === c)!;
+      const own = box(QUARREL.shaft), bright = box(palette.bright), rim = box(palette.rim);
+      const brightPx = (bright.sy - own.sy) / 2 / pixelL, darkPx = (rim.sy - bright.sy) / 2 / pixelL;
+      expect(brightPx).toBeCloseTo(Math.round(brightPx), 9);
+      expect(darkPx).toBeCloseTo(Math.round(darkPx), 9);
+      expect(Math.round(darkPx)).toBeGreaterThanOrEqual(2);
+      expect(Math.round(brightPx)).toBeGreaterThanOrEqual(Math.max(2, Math.round(settingNumber('shot_rim_dark_L') / pixelL)));
+    }
+  });
+});
+
+describe('the way of a shot, read from the item of today', () => {
+  it('is the line from the place it was to its head', () => {
+    const seen = new Map();
+    expect(shotFactsOf(shot(), RELEASE + 5, seen)!.way).toBeCloseTo(WAY, 12);
+    const back = shot({ id: 10, x2: AT.x + STEP, y2: AT.y });
+    expect(Math.abs(shotFactsOf(back, RELEASE + 5, seen)!.way)).toBeCloseTo(Math.PI, 12);
+  });
+
+  it('is kept where the two places meet (a picture at the very start of a tick): the arrow does not pop to a round', () => {
+    const painter = shotPainter(none);
+    const a = sinkOf(RELEASE + 5.5);
+    painter(shot(), a.sink);
+    // the next tick's first picture: the head on the place it was
+    const b = sinkOf(RELEASE + 6);
+    painter(shot({ x: AT.x + 1, y: AT.y + 1, x2: AT.x + 1, y2: AT.y + 1 }), b.sink);
+    expect(tris(b.parts).length).toBe(tris(a.parts).length);
+    for (const p of tris(b.parts)) expect(p.rot).toBeCloseTo(WAY, 12);
+  });
+
+  it('is not told for a shot never seen with a way: it is drawn round, the collision disk itself with the two lines as its edge, lifted, over its shadow', () => {
+    const { sink, parts, pics } = sinkOf(RELEASE);
+    shotPainter(held)(shot({ x2: AT.x, y2: AT.y }), sink);
+    expect(tris(parts)).toEqual([]);
+    expect(pics).toEqual([]);
+    expect(parts.every((p) => p.shape === 'disc')).toBe(true);
+    const lift = settingNumber('shot_flight_height_L');
+    const up = parts.filter((p) => p.y === AT.y - lift);
+    expect(up.map((p) => p.colour)).toEqual([palette.rim, palette.bright, QUARREL.head]);
+    // the fit holds by itself: the rim's outer edge is the disk's
+    expect(up[0]!.sx).toBe(R);
+    expect(up[1]!.sx).toBeLessThan(up[0]!.sx);
+    expect(up[2]!.sx).toBeLessThan(up[1]!.sx);
+    expect(parts.filter((p) => p.y === AT.y).length).toBe(QUARREL.shadowDiscs);
+    // and the same by the function's own name
+    const again = sinkOf(RELEASE);
+    roundShot(shot({ x2: AT.x, y2: AT.y }), again.sink);
+    expect(again.parts).toEqual(parts);
+  });
+
+  it('is not carried over to another shot of the same id (another release)', () => {
+    const painter = shotPainter(none);
+    painter(shot(), sinkOf(RELEASE + 5.5).sink);
+    const b = sinkOf(RELEASE + 400);
+    painter(shot({ liveAt: RELEASE + 400, x2: AT.x, y2: AT.y }), b.sink);
+    expect(tris(b.parts)).toEqual([]);
+  });
+
+  it('remembers no more than SHOTS_KEPT shots, the oldest dropped first', () => {
+    const seen = new Map();
+    for (let id = 0; id <= SHOTS_KEPT; id++) shotFactsOf(shot({ id }), RELEASE + 5, seen);
+    expect(seen.size).toBe(SHOTS_KEPT);
+    const meet = { x2: AT.x, y2: AT.y };
+    expect(shotFactsOf(shot({ id: 0, ...meet }), RELEASE + 6, seen)).toBeNull();
+    expect(shotFactsOf(shot({ id: SHOTS_KEPT, ...meet }), RELEASE + 6, seen)!.way).toBeCloseTo(WAY, 12);
+  });
+});
+
+describe('the tail of a shot', () => {
+  it('is never longer than the flight for a shot seen from its release, and grows to the plan\'s length', () => {
+    const painter = shotPainter(none);
+    const most = settingNumber('shot_tail_len_L');
+    const from = { x: AT.x, y: AT.y };
+    let before = -1;
+    // the first tick: the place it was is the bowman's; then a step a tick, the place it was following the head
+    for (let tick = 0; tick < 12; tick++) {
+      const flown = STEP * (tick + 0.5);
+      const head = { x: from.x + Math.cos(WAY) * flown, y: from.y + Math.sin(WAY) * flown };
+      const was = { x: from.x + Math.cos(WAY) * STEP * tick, y: from.y + Math.sin(WAY) * STEP * tick };
+      const s = sinkOf(RELEASE + tick + 0.5);
+      painter(shot({ x: head.x, y: head.y, x2: was.x, y2: was.y }), s.sink);
+      const len = tailLen(s.parts);
+      expect(len).toBeLessThanOrEqual(flown + 1e-9);
+      expect(len).toBeCloseTo(Math.min(most, flown), 9);
+      expect(len).toBeGreaterThanOrEqual(before);
+      before = len;
+    }
+    expect(before).toBeCloseTo(most, 9);
+  });
+
+  it('is whole for a shot first seen later than its first two ticks; it is the palette\'s core, fading to nothing, with no rim', () => {
+    const { sink, parts } = sinkOf(RELEASE + 30);
+    shotPainter(none)(shot(), sink);
+    const t = tail(parts);
+    expect(t.length).toBe(QUARREL.tailPieces);
+    expect(tailLen(parts)).toBeCloseTo(settingNumber('shot_tail_len_L'), 9);
+    for (let i = 1; i < t.length; i++) expect(t[i]!.alpha).toBeLessThan(t[i - 1]!.alpha);
+    expect(t[0]!.alpha).toBeLessThanOrEqual(settingNumber('shot_tail_alpha'));
+    // the tail lies under the lines: laid before the first of them
+    const firstRim = parts.findIndex((p) => p.colour === palette.rim);
+    expect(parts.indexOf(t.at(-1)!)).toBeLessThan(firstRim);
+  });
+});
+
+describe('the painter and the clock', () => {
+  it('lays the same parts for the same item and the same moment, twice over and from a fresh painter: nothing of a clock, nothing random', () => {
+    const one = sinkOf(RELEASE + 5.25), two = sinkOf(RELEASE + 5.25), three = sinkOf(RELEASE + 5.25);
+    const painter = shotPainter(held);
+    painter(shot(), one.sink);
+    painter(shot(), two.sink);
+    shotPainter(held)(shot(), three.sink);
+    expect(two.parts).toEqual(one.parts);
+    expect(three.parts).toEqual(one.parts);
+    expect(three.pics).toEqual(one.pics);
+  });
+
+  it('lays nothing for a shot of no size', () => {
+    const { sink, parts, pics } = sinkOf(RELEASE + 5);
+    shotPainter(held)(shot({ size: 0 }), sink);
+    expect(parts).toEqual([]);
+    expect(pics).toEqual([]);
+  });
+});

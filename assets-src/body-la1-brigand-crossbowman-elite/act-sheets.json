@@ -1,0 +1,56 @@
+{
+ "note": "What act-proof.py shows of this elite, a sheet a row: the clips asked of the bodies' dev page (src/world/bodies/dev/still.mjs --play --clips), the sets of part.json they play in order, the keys shown enlarged, and a still every so many ticks. The sheet's own layout: no number of the game. The strike's four keys share the card's strike ticks, which are fewer than three a key, so the attack is read at every tick. The hit and the death are read at every tick too: the hit's three keys stand a few ticks each.",
+ "regulars": "Its recovery is cut from its regular's own sheet (make.py); every other clip is its own.",
+ "sheets": {
+  "attack": {
+   "clips": [
+    "card"
+   ],
+   "sets": [
+    "windup",
+    "strike",
+    "recovery"
+   ],
+   "big": [
+    "windup-4",
+    "strike-1"
+   ],
+   "every": 1,
+   "what": "its own wind-up and strike of 4 keys each, then its regular's recovery",
+   "file": "its attack's keys"
+  },
+  "stand": {
+   "clips": [
+    "idle",
+    "arrival"
+   ],
+   "sets": [
+    "idle",
+    "arrival"
+   ],
+   "big": [
+    "idle-2",
+    "arrival-4"
+   ],
+   "every": 3,
+   "what": "its own idle of 3 keys and arrival of 4"
+  },
+  "fall": {
+   "clips": [
+    "hit",
+    "death"
+   ],
+   "sets": [
+    "hit",
+    "death"
+   ],
+   "big": [
+    "hit-2",
+    "death-1",
+    "death-3"
+   ],
+   "every": 1,
+   "what": "its own hit of 3 keys and death of 4"
+  }
+ }
+}

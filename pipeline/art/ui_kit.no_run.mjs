@@ -28,10 +28,8 @@ import { drawsOf } from './ui_kit.base_draws.mjs';
  * the test: either the layout's box grows, or the kit's caps are set shorter (ui_kit.mjs `OWN_CAPS`).
  */
 export const KNOWN = {
-  'badge.iron': {
-    screens: ['abandon_confirm', 'buy_confirm', 'loadout', 'outfitter', 'stable'],
-    why: 'the layouts\' own stand-in, drawn in a square box: "`badge` (iron face) drawn square with `icon.tick` stands in for a tick badge; the kit has none. OWED by the kit: a square tick badge" (the layouts\' note; work/LAND1.md at c240f876, section 5); it goes when the tick badge is painted (a take after the five redrawn, the lead\'s yes of Dec 5, 2026, 5:12 AM MT)',
-  },
+  // (KIT 36: `badge.iron`, the long badge the layouts drew in a square box on five screens, is no place of this list
+  // now: the square tick badge stands in its row, and a square box leaves it a run. tests/world/kit/ui_kit.badge.test.ts.)
   'strip.parchment': {
     screens: ['fusion'],
     why: 'Fusion\'s parchment strip at Text size 125 or 150 alone, where its box grows higher and not wider (the record\'s caps are 210 and 37 px of 771: the left holds the strip\'s curl); it waits with the pictures that are soft at those sizes alone (the lead\'s (c) of Dec 5, 2026, 5:03 AM MT: a look finding for Phase 3)',

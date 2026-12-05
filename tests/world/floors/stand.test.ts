@@ -19,6 +19,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+import { FALLEN_BLOCK } from '../../../src/world/floors/look';
 import { SOLIDS } from '../../../src/world/floors/solids';
 import { FOOT_FRAMES, RAIL_FRAMES, WALLS_PART, WALL_FRAMES } from '../../../src/world/floors/walls';
 import { THINGS } from '../../../src/world/floors/things';
@@ -102,12 +103,14 @@ const standing: Record<string, (f: Frame) => boolean> = {
   [FLOOR]: (f) => f.name.startsWith('solid_'),
   // a prop of the rules stands in a body's way while it is whole: its still picture
   [PROPS]: (f) => THINGS.some((t) => t.kind === 'prop' && t.frame === `${PROPS}/${f.name}`),
-  [WALLS_PART]: (f) => !f.name.endsWith(FOOT_FRAMES.foot) && (wallRuns.some((r) => f.name.startsWith(`${r}_`)) || (Object.values(WALL_FRAMES.corner).flat() as string[]).includes(f.name)),
+  // a wall's and a rail's piece, a corner's tower, and the gargoyle's fallen block whole and cracked (raised.ts: it stands among the bodies)
+  [WALLS_PART]: (f) => !f.name.endsWith(FOOT_FRAMES.foot) && (wallRuns.some((r) => f.name.startsWith(`${r}_`)) || (Object.values(WALL_FRAMES.corner).flat() as string[]).includes(f.name) || f.name === FALLEN_BLOCK.whole || f.name === FALLEN_BLOCK.cracked),
 };
 const flat: Record<string, (f: Frame) => boolean> = {
   [FLOOR]: () => false,
   [PROPS]: () => false,
-  [WALLS_PART]: (f) => f.name.endsWith(FOOT_FRAMES.foot),
+  // a wall's foot, and a heap of the fallen block shattered
+  [WALLS_PART]: (f) => f.name.endsWith(FOOT_FRAMES.foot) || (FALLEN_BLOCK.heaps as readonly string[]).includes(f.name),
 };
 
 describe('the top of what stands, by column, and the word flat or stands, in each frame\'s record of part.json', () => {
@@ -135,7 +138,7 @@ describe('the top of what stands, by column, and the word flat or stands, in eac
     }
     // each wall's piece that stands has its foot, which lies flat (the cut of Dec 4, 2026, 1:25 PM MT)
     const walls = parts[WALLS_PART]!.frames;
-    const feet = walls.filter((f) => f.lies === 'flat');
+    const feet = walls.filter((f) => f.lies === 'flat' && !(FALLEN_BLOCK.heaps as readonly string[]).includes(f.name));     // a heap of the fallen block lies flat and is no foot
     expect(feet.length).toBeGreaterThan(0);
     for (const f of feet) expect(walls.find((w) => w.name === f.name.slice(0, -FOOT_FRAMES.foot.length))?.lies, f.name).toBe('stands');
   });
