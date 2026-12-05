@@ -228,6 +228,9 @@ const ELEMENT_KEY = 'card.element.';
  * How wide the pill of an element's word is: as the file draws that word where a card of it does; else as the
  * file's pill of the word nearest in length, a letter's share wider or narrower by each letter of difference
  * (the stand-in face's share, as the foot's words are told; not a value of the game).
+ * PICK (research/round7/compose/look/level_up/RULES.md l.107, "the element (`Steel`, `Holy`) on `pill.pale`":
+ * the composed files draw two of the six words, and no file of the plan tells the pill's width of the other
+ * four): the width by the letters, as above, until the composer's own widths of the six words stand in the files.
  */
 function pillWidth(key: string, pattern: LayoutElement, form: CardForm): number {
   const known = form.pillWidths[key];

@@ -1,3 +1,40 @@
+## A WEAPON'S CARD SHOWS ITS ELEMENT (the lead's order of Dec 5, 9:24 AM MT, a fault of the first ten minutes), a child of its own over the touch lists (8bf8363c): branch agent/screens-card-element
+
+src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json src/ui/layouts src/data/ui assets-src/ui-kit`: nothing). No layout, kit part or style moves: nothing for the sheets' painter.
+
+THE FAULT (READ, then MEASURED red): src/ui/binders/level_up.ts bound a card's name, picture, rank, lines and foot, and left the head's pill as the PLACE's sample had it: the sample's word where the place's sample was a weapon (hidden by an older line), none where it was a relic. So a weapon's card never showed the element the rules hold for it.
+
+RED FIRST: e82e789c9, tests/app/card-element.test.ts, 12 of 13 red ("0 pills of an element"): every weapon of the data in every place of every hand's file (5 moments, 4 families, 3 Text sizes) shows `card.element.<element>` of `factsOf(id).element`; a relic and a Supplies card show none; the pill crosses no line of its head; the head keeps the file's own form. No item, word, size or place is typed in it.
+
+THE CURE: 57dcdf34c. The binder reads the element FROM THE SAME PLACE THE RULES READ IT: `factsOf` of src/sim/weapons/recipes.ts (the door the weapons' own module reads; no layering rule forbids it: src/ui already reads src/sim for the cards; no second copy of the table). `layElement` lays the head by what the card IS, not by what the place's sample was, in the two forms the composed files hold (read from the file's own cards, `CardForm.heads`): UNDER the name on the iPad and the computer (name, pill, rank words, pips; the head's middle kept, as RULES.md l.97, P2C-33), BESIDE the name on the phones (the name as wide as the pill leaves it). The pill is the file's own `pill.pale` with its style: no new form.
+
+A SECOND FAULT, SEEN on the iPad's still of the first cure and cured in the same child: `Knight's Lance` takes two lines on the iPad at 100% (the card's own form: RULES.md l.25, point 12; l.86, "a name that does not hold on one line takes two"), the place's sample name had one, and the pill lay on the name's second line (before the cure the empty pill's room hid it). RED: bccb9233f, 3 of 13 (computer at 100%, iPad at 100% and 125%: "the name takes 2 lines, 60 high, in a box 30 high"). CURE: 611be8924: where the pill stands under the name the name's box is as high as the lines the card's own name takes (the faces' own widths, src/ui/own-words.ts `needOf`, G3's seam; the page lays the screen again when the table comes, src/app/game.ts l.461), the head's middle kept.
+
+THE TWO HEIGHTS THAT REMAIN (READ: research/round7/compose/look/level_up/RULES.md and the files; SEEN on the sheet): THE COMPOSED LAYOUTS' OWN, not a fault. (1) A weapon's head holds four lines (name, element, rank words, pips), a relic's three (name, rank words, pips): l.87 point 10 and l.107 point 30 give the element to a weapon alone; both heads are centred in one head's room and the cards' rules stand level (l.97, P2C-33; computer: weapon's name at y 26.5, relic's at 46, head's middle 98 in both). (2) On the phones each row is as high as its own card needs ("the cards hug their words", l.85, correction 14 (b)). What WAS a fault is cured: the head stayed the place's sample's, so a weapon in a relic's place stood at the relic's height with no pill, and a relic in a weapon's place kept the pill's empty room.
+
+THE SHEET: /tmp/element/element-on-card--main-5c604899.jpg (mailed, not committed; 1,618,442 B; bodies of main 5c604899): the first hand of a first ride by the game's own road (Title, Ride, the ride's own steps to its first Level Up) through `window.showcase.gamePng()`, four windows at 100%, before (the binder of e82e789c9) and after, and the heads of a weapon's card and the relic's side by side. Made by /tmp/element/sheet.mjs, which PROVES each pair differs before it writes. MEASURED, the same hand [knight_lance, blight_curse, relic_trolls_heart] in every pair: wide 6,284 points differ, box [501,499,568,36] of 1920x1080; ipad 32,931, box [332,742,924,166] of 2048x1536; phoneUpright 16,555, box [890,758,154,568] of 1179x2556; phoneSideways 16,572, box [890,264,154,417] of 2556x1179.
+
+MEASURED ON 611be8924 (the sha handed in holds one comment more, the PICK's mark, and this report: `npx tsc --noEmit` 0 and card-element 13 of 13 run again on it):
+- `npx tsc --noEmit` exit 0.
+- tests/ui and tests/app whole, niced, alone (9:36 to 9:44 AM MT): Test Files 207 passed (207); Tests 2366 passed; exit 0; 478 s.
+- the rest of the quick list (tests/packs, doorways, capture, world, engine-math, no-clock), niced, alone: Test Files 186 passed (186); Tests 3201 passed, 2 expected fail, 32 skipped; exit 0; 252 s.
+- `npm run build` exit 0 (0 outside addresses); `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT RUN: the whole `npm test` and the page cases (the lead's order: tests/ui whole and tsc for this child; the whole run is the union's, after T47's landing mail). Free space 3.6G.
+
+PICK (1, marked): src/ui/binders/level_up.ts `pillWidth`: the composed files draw two of the six words on a pill (Steel and Holy); the width of the other four is the file's pill of the word nearest in length, a letter's share wider or narrower by each letter (the stand-in face's share). Easiest to undo: one function.
+
+THE SAME HIDING ON THE OTHER SCREENS THAT SHOW A WEAPON (READ, nothing built):
+- Chest's cards (chest, 96 files): NOT FOUND: no file holds an element's key or a pale pill; nothing is hidden, the composed cards ask none.
+- Evolution reveal (48 files) and Fusion reveal (48): NOT FOUND, the same.
+- Evolve or Fuse choice (36 files): NOT FOUND: its only badge is the kind (Evolve, Fuse).
+- Pause (24 files): NOT FOUND: its rows hold name, rank, damage, partner line; no element's place.
+- Results' rows (victory, defeat): NOT FOUND: no element's place; a mutation line's row is named by its element's word (src/ui/words.ts l.88, a PICK marked there).
+- Armoury: SHOWN, not hidden, but by a SECOND READER: src/ui/binders/codex_armoury.ts l.123 reads the element from the plan's table (`planTable('GAME-PLAN-systems')`), not from `factsOf`: the page and the rules could differ there. My pick: it moves to `factsOf` with the hand's second child; not built without the lead's word.
+- Banish confirm: the same binder, cured by the same lines (`bindBanish` hands the file's cards to the form); tests/ui is green over it, the element on its card is NOT asserted by a test of its own.
+- HUD: src/ui/bind.ts l.160 to l.162 hides every slot's ready frame and star always (told at 9:41; ruled at 9:46 to the door `slotReady`).
+
+NOT DONE: the tags Mutation and Evolve Ready and the mount's line (the second child, on the cards builder's door, ruled 9:46 AM MT); the Armoury's reader; a test of the Banish confirm's pill.
+
 ## A FINGER ON A CONTROL INSIDE A LIST THAT SCROLLS ACTS AT THE LIFT AND DRAGS THE LIST ONCE IT LEAVES ITS LANDING (the lead's order of 4:14 AM MT, ruled 4:45 AM MT), a rev of its own over the layouts rev b7d0a527, FOR T48. Dec 5, 2026, 8:20 AM MT
 
 src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json`: nothing). No file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit/ moves: nothing for the sheets' painter. The sha holds main 5c604899 by the layouts rev's merge; T47's landed main is merged into it when the lead names it.
