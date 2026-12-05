@@ -1029,8 +1029,11 @@ try {
       const dWay = await stands();
       await pointer('pointerup', { x: mid.x - pull, y: mid.y - pull });
       const dUp = await stands();
-      say(dHeld.moment === d0.moment && dWay.moment === d0.moment && dUp.moment === d0.moment && dUp.id === 'world_map' && movedBy(d0, dWay) > 0 && movedBy(dWay, dUp) === 0,
-        `${name}: taps: a finger set down on a land and drawn ${Math.round(pull)} px up and to the left drags the list (the lands move by ${movedBy(d0, dWay)} px at most, each ${JSON.stringify(Object.fromEntries(Object.keys(d0.lands).filter((id) => dWay.lands[id] !== undefined).map((id) => [id.split('.').pop(), [d0.lands[id][0] - dWay.lands[id][0], d0.lands[id][1] - dWay.lands[id][1]]])))}) and picks nothing (the moment at the press ${dHeld.moment}, on the way ${dWay.moment}, at the lift ${dUp.moment}; it opened at ${d0.moment})`);
+      // The land under the finger goes with it one way (the list's), never farther than the finger went.
+      const own = dWay.lands[land.id] === undefined ? null : [d0.lands[land.id][0] - dWay.lands[land.id][0], d0.lands[land.id][1] - dWay.lands[land.id][1]];
+      say(dHeld.moment === d0.moment && dWay.moment === d0.moment && dUp.moment === d0.moment && dUp.id === 'world_map' && movedBy(d0, dWay) > 0 && movedBy(dWay, dUp) === 0
+        && own !== null && own[0] * own[1] === 0 && own[0] + own[1] > 0 && own[0] + own[1] <= Math.round(pull),
+        `${name}: taps: a finger set down on a land and drawn ${Math.round(pull)} px up and to the left drags the list (the land under the finger goes ${JSON.stringify(own)} px with it, the boxes of the lands to press by ${movedBy(d0, dWay)} px at most) and picks nothing (the moment at the press ${dHeld.moment}, on the way ${dWay.moment}, at the lift ${dUp.moment}; it opened at ${d0.moment})`);
 
       // A finger that only trembles (one pixel of the canvas) has tapped: the list has not moved and the land is picked at the lift.
       await anew();
