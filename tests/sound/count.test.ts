@@ -116,9 +116,9 @@ describe('the cues and their triggers', () => {
   });
 
   it('the sources of the cues add up, and a count is printed for the report', () => {
-    const by = { rules: cuesFrom('rules').length, contract3: cuesFrom('contract3').length, app: cuesFrom('app').length, scene: cuesFrom('scene').length };
+    const by = { rules: cuesFrom('rules').length, app: cuesFrom('app').length, scene: cuesFrom('scene').length };
     const only = (source: string) => CUE_IDS.filter((cue) => sourcesOf(cue).join() === source).length;
-    console.log(`SOUND cues ${CUE_IDS.length}; with a trigger of today's rules ${by.rules}; waiting ${cuesWaiting().length}: only CONTRACT 3 ${only('contract3')}, only the app ${only('app')}, only the scene ${only('scene')}, mixed ${cuesWaiting().length - only('contract3') - only('app') - only('scene')}`);
+    console.log(`SOUND cues ${CUE_IDS.length}; with a trigger of today's rules ${by.rules}; waiting ${cuesWaiting().length}: only the app ${only('app')}, only the scene ${only('scene')}, mixed ${cuesWaiting().length - only('app') - only('scene')}`);
     expect(by.rules).toBe(CUES_OF_TODAY.length);
     expect(by.rules + cuesWaiting().length).toBe(CUE_IDS.length);
   });
