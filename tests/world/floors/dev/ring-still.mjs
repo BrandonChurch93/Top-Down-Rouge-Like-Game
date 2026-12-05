@@ -4,6 +4,8 @@
 //   node tests/world/floors/dev/ring-still.mjs --map                       the floor of each level, whole, for places.py
 //   node tests/world/floors/dev/ring-still.mjs --windows wide,phoneUpright  the stills, from out/work/floors/ring/places.json
 //   --looks   the three looks of the wall side by side (to out/work/floors/ring-looks/)
+//   --built   THE BUILD'S OWN PAINTER (src/world/floors/ring-wall.ts) behind the seam: standing, the rise and the
+//             break at shares the page lays into its copy of the arena's item (to out/work/floors/ring-built/)
 //   --only boss|runner   one subject        --floors pale,dark        --packed   the packs under out/ are kept as they are
 // EVERY PICTURE IS DRAWN AT THE WHOLE TICK (alpha 1) by the page's own scene, after the scene was ticked with
 // that tick: not by window.game.draw(). It packs assets-src/ into out/work/floors/assets/ and the working cut
@@ -23,7 +25,9 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
 const PACK_OUT = 'out/work/floors/assets';
 const RING_SRC = 'out/work/floors/ring-src';
 const RING_OUT = 'out/work/floors/assets-ring';
-const OUT = a.looks ? 'out/work/floors/ring-looks' : 'out/work/floors/ring';
+const OUT = a.built ? 'out/work/floors/ring-built' : a.looks ? 'out/work/floors/ring-looks' : 'out/work/floors/ring';
+/** The shares of the rise and of the break the build's stills show (the rider's way: which pictures, not a number of the game). */
+const SHARES = { rise: [0.15, 0.35, 0.55, 0.75], fall: [0.15, 0.35, 0.6, 0.85] };
 const PAGE = '/tests/world/floors/dev/ring-wall.html';
 /**
  * THE SUBJECTS, the rider's way (no number of the game): the level of the first land whose first boss is the
@@ -130,7 +134,46 @@ try {
       if (rode.end !== 'fight') { failed = true; console.error(`ring still: ${tag}: no locked fight was reached (${rode.end})`); await context.close(); continue; }
       const ring = rode.fight.ring;
       const more = { window: name, width, height, subject, floor, seed, level: started.level, keptAlive: started.keptAlive, place, door };
-      if (a.looks) {
+      if (a.built) {
+        // THE BUILD'S PAINTER (the lead's word of Dec 5, 2026, 4:59 AM MT: "the rise and the break"): one tick, one
+        // view; the wall as the arena's item has it, then the rise and the break at shares laid by the page (said
+        // on each still), then no wall. The same ride, tick and view as --looks, so C lies beside it.
+        let under = null, lay = null;
+        if (subject === 'boss') await page.evaluate(([n]) => window.ringDev.ticks(n), [WAY.afterLockTicks]);
+        else {
+          under = { x: ring.x, y: ring.y - ring.r + WAY.underGateL };
+          await page.evaluate(([g, n, s]) => window.ringDev.rideTo(g, n, s), [under, WAY.nearL, rode.clockS + 12]);
+        }
+        const waited = await calm(page, under);
+        const fight = await page.evaluate(() => window.ringDev.fightNow());
+        const at2 = await page.evaluate(() => window.ringDev.ticks(0));
+        const bodies = await page.evaluate(() => window.ringDev.bodiesNow());
+        const f = { ...more, fight, rider: { x: at2.x, y: at2.y }, tick: at2.tick, clockS: at2.clockS, bodies, waitedTicks: waited };
+        await page.evaluate(() => window.ringDev.wall(true));
+        const states = subject === 'runner' ? [['barred', 'none'], ['open-top', 'top'], ['open-bottom', 'bottom']] : [['standing', null]];
+        for (const [state, open2] of states) {
+          if (open2 !== null) {
+            const where = open2 === 'top' ? { x: fight.ring.x, y: fight.ring.y - fight.ring.r } : { x: fight.ring.x, y: fight.ring.y - fight.ring.r + fight.boss.radius * 2.5 };
+            lay = { gates: open2, runnerAt: where, laid: await page.evaluate(([o, w]) => window.ringDev.gate({ open: o, at: w, others: true }), [open2, where]) };
+          }
+          await page.evaluate(() => window.ringDev.built({}));
+          await still(page, `${tag}-built-${state}`, { ...f, state, built: { form: null, t: null }, ...(lay ? { standIn: lay } : {}) });
+        }
+        // the Runner's ring: the rise and the break with both gates barred
+        if (lay) lay = { gates: 'none', runnerAt: lay.runnerAt, laid: await page.evaluate(([w]) => window.ringDev.gate({ open: 'none', at: w, others: true }), [{ x: fight.ring.x, y: fight.ring.y - fight.ring.r + fight.boss.radius * 2.5 }]) };
+        for (const t of SHARES.rise) {
+          await page.evaluate(([t2]) => window.ringDev.built({ t: t2 }), [t]);
+          await still(page, `${tag}-built-rise-${String(t).replace('.', '_')}`, { ...f, state: 'rise', built: { form: null, t }, ...(lay ? { standIn: lay } : {}) });
+        }
+        for (const t of SHARES.fall) {
+          await page.evaluate(([t2]) => window.ringDev.built({ form: 'dead', t: t2 }), [t]);
+          await still(page, `${tag}-built-fall-${String(t).replace('.', '_')}`, { ...f, state: 'fall', built: { form: 'dead', t }, ...(lay ? { standIn: lay } : {}) });
+        }
+        await page.evaluate(() => window.ringDev.wall(false));
+        await still(page, `${tag}-bare`, { ...f, state: 'bare', ...(lay ? { standIn: lay } : {}) });
+        await page.evaluate(() => window.ringDev.built(false));
+        if (subject === 'runner') await page.evaluate(() => window.ringDev.gate(false));
+      } else if (a.looks) {
         // THE LOOKS SIDE BY SIDE (the lead's word of Dec 5, 2026, 4:39 AM MT): the twenty-seventh sheet's wall,
         // the same with take 10's banners, and the uneven picket with them (and each picket without a banner, for the
         // script that reads the banners back from the picture); one tick, one view, the wall alone differs.
@@ -198,7 +241,7 @@ try {
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   const file = a.map ? 'MAP.json' : `FACTS${typeof a.tag === 'string' ? `-${a.tag}` : ''}.json`;
-  writeFileSync(at(`${OUT}/${file}`), JSON.stringify({ made: `node tests/world/floors/dev/ring-still.mjs ${process.argv.slice(2).join(' ')}`, tree, browser: version, drawing, alpha: 1, seed, way: WAY, subjects: SUBJECTS, facts }, null, 1));
+  writeFileSync(at(`${OUT}/${file}`), JSON.stringify({ made: `node tests/world/floors/dev/ring-still.mjs ${process.argv.slice(2).join(' ')}`, tree, browser: version, drawing, alpha: 1, seed, way: WAY, subjects: SUBJECTS, shares: SHARES, facts }, null, 1));
   console.log(`ring still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
   failed = true;

@@ -35,6 +35,8 @@ import { ANY, FLAG, enter, frameInfo, install, lay, lookFor, register } from '..
 import type { WorldDoor } from '../../../../src/world/index';
 import { hudTopShareOf } from '../../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../../src/ui/window-rule';
+import { RING_WALL_KIND, paintRingWall } from '../../../../src/world/floors/ring-wall';
+import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { RING_WALL, ringWall } from './ring-look';
 import type { RingGates, RingLook } from './ring-look';
 
@@ -54,7 +56,7 @@ let run: Sim | null = null;
 let door: WorldDoor | null = null;
 let shown: State | null = null;
 /** The page's switch of the working wall, and what the painter was handed and laid at the last picture. */
-const wall = { on: true, laid: 0, rings: 0, gates: 'none' as RingGates, look: { banners: 'grey', picket: 'neat' } as RingLook };
+const wall = { on: true, laid: 0, rings: 0, gates: 'none' as RingGates, look: { banners: 'grey', picket: 'neat' } as RingLook, built: null as null | { form: string | null; t: number | null } };
 
 function need(): Sim {
   if (!run) throw new Error('No run is started: call ringDev.startRun first');
@@ -188,7 +190,22 @@ const ringDev = {
     if (marks !== null) register('arena', ANY, ANY, (item, sink) => {
       marks(item, sink);
       wall.rings++;
-      if (!wall.on || (item.flags & FLAG.set) === 0 || item.form === 'dead') return;
+      if (!wall.on) return;
+      if (wall.built !== null) {
+        // THE BUILD'S OWN PAINTER (src/world/floors/ring-wall.ts) behind the seam: the scene lists no item of
+        // the wall yet (its round T48), so the page hands the painter A COPY OF THE ARENA'S ITEM under the
+        // wall's own kind, with the gates of the state shown; where `built` names a form or a share, the page
+        // lays that into the copy (a stand-in: the still says so). The picture is the painter's alone.
+        const b = wall.built;
+        const gates = now().boss?.ring?.gates;
+        const dead = b.form === 'dead';
+        const copy = { ...item, kind: RING_WALL_KIND, form: b.form ?? item.form, t: b.t ?? item.t, flags: dead ? 0 : item.flags, ...(gates && gates.length > 0 ? { gates } : {}) } as unknown as WorldItem;
+        const counted = { add: sink.add.bind(sink), picture: (...a: Parameters<WorldSink['picture']>) => { wall.laid++; sink.picture(...a); }, pixelL: sink.pixelL } as unknown as WorldSink;
+        wall.gates = gatesOf(now());
+        paintRingWall(copy, counted);
+        return;
+      }
+      if ((item.flags & FLAG.set) === 0 || item.form === 'dead') return;
       wall.gates = gatesOf(now());
       wall.laid += ringWall(sink, { x: item.x, y: item.y, r: item.size }, bandL, wall.gates, wall.look);
     });
@@ -206,6 +223,15 @@ const ringDev = {
   look(banners: RingLook['banners'], picket: RingLook['picket']): RingLook {
     wall.look = { banners, picket };
     return wall.look;
+  },
+  /**
+   * THE BUILD'S PAINTER for the next pictures (`false`: the working looks of ring-look.ts again). `form` and
+   * `t` named: A STAND-IN, the page lays that form ('dead': the break) and that share of the rise or of the
+   * break into its copy of the arena's item; not named: the arena's item's own.
+   */
+  built(lay: { form?: string; t?: number } | false): { form: string | null; t: number | null } | null {
+    wall.built = lay === false ? null : { form: lay.form ?? null, t: lay.t ?? null };
+    return wall.built;
   },
   /** The working wall on or off for the next pictures. */
   wall(on: boolean): boolean {

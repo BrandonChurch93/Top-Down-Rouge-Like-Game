@@ -45,7 +45,10 @@ SMALL = 300                          # px: a joined part smaller than this is no
 STAKE_L = 0.8                        # PICK: how tall a stake stands, in L
 BANNER_L = 0.8                       # PICK: how wide a banner's spar is, in L (take 7's four, the twenty-seventh sheet's)
 BLUE_L = 1.0                         # PICK: how wide a spar of take 10's banners is, in L
-BLUE_LEFT_OUT = (4,)                 # PICK: of take 10's six, in reading order, the ones not cut (the pale cross: it reads as a flag of the world)
+BLUE_LEFT_OUT = (2, 4)               # of take 10's six, in reading order, the ones not cut: the upright bar's (the lead's pick of Dec 5, 2026,
+                                     # 4:59 AM MT: "leave out the upright bar's (torn up its middle it reads as a pair of legs at 100 percent") and
+                                     # the pale cross (PICK: it reads as a flag of the world)
+GAME = 'ring_'                       # a piece's name in the walls' own part, for the game (make.py, build): `ring_<name>`
 FOOT_ROWS = 6                        # px of the take: the rows over a piece's lowest row its foot is read in
 POST_ROWS = (16, 6)                  # px of the take: the rows over a gate's lowest row its posts' feet are read in
 
@@ -98,24 +101,10 @@ def foot(piece, rows):
     return (xs.min() + xs.max() + 1) / 2
 
 
-def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else 'out/work/floors/ring-src'
-    assert out.startswith('out/'), 'the working cut is written under out/ alone'
-    walls = json.load(open(os.path.join(HERE, 'part.json')))
-    s = settings()
-    px_per_l = walls['size']['px'] / s[walls['size']['setting']]['value']
-    clear_l = look_number('RING_GATE', 'widthL')
-    folder = os.path.join(ROOT, out, PART)
-    shutil.rmtree(folder, ignore_errors=True)
-    os.makedirs(os.path.join(folder, 'original'))
-    frames, said = [], {'pxPerL': px_per_l, 'stakeL': STAKE_L, 'bannerL': BANNER_L, 'clearL': clear_l, 'pieces': {}}
-
-    def write(name, piece, k, anchor, src):
-        im = scaled(piece, k)
-        Image.fromarray(im, 'RGBA').save(os.path.join(folder, f'{name}.png'))
-        frames.append({'name': name, 'file': f'{name}.png', 'anchor': [round(anchor[0] * k, 3), round(anchor[1] * k, 3)], 'from': src})
-        said['pieces'][name] = {'px': [im.shape[1], im.shape[0]], 'L': [round(im.shape[1] / px_per_l, 4), round(im.shape[0] / px_per_l, 4)], 'scale': round(k, 5)}
-
+def cut(px_per_l, clear_l, write, said, game):
+    """Every piece of the three takes, each handed to `write(name, piece, k, anchor, src)`: the piece as the
+    take holds it (RGBA, cleaned), the share it is scaled by, its anchor in px of the piece, its take. `game`:
+    the pieces the game's part holds (no banner of take 7)."""
     # THE STAKES' TAKE: the upper row twelve stakes, the lower row four banners and what is left of a broken stake.
     a = clean(np.asarray(Image.open(os.path.join(HERE, STAKES)).convert('RGBA')))
     boxes = parts(a)
@@ -132,6 +121,7 @@ def main():
         write(f'stake_{i}', p, k, (foot(p, FOOT_ROWS), p.shape[0]), [STAKES])
     kb = BANNER_L * px_per_l / float(np.median([b[2] - b[0] for b in banners]))
     for i, b in enumerate(banners):
+        if game: break                 # take 7's four are the twenty-seventh sheet's alone: the game hangs take 10's
         p = a[b[1]:b[3], b[0]:b[2]]
         write(f'banner_{i}', p, kb, (p.shape[1] / 2, 0), [STAKES])
     # TAKE 10'S BANNERS: six, in reading order (the upper row, then the lower), each one joined part with what
@@ -195,6 +185,45 @@ def main():
         face = soft[1] if inner == 'right' else soft[0]
         write(name, q, ko, (face, q.shape[0]), [GATE])
         said['gate'][name] = {'postPx': fr[1] - fr[0], 'scale': round(ko, 5), 'facePx': face, 'footPx': list(fr)}
+
+
+
+def build(mk, ppl):
+    """FOR THE GAME (make.py calls it; the lead's word of Dec 5, 2026, 4:59 AM MT: "THE CUT AND THE BUILD behind
+    the seam"): the ring's pieces as files (name -> RGBA), their frames for the walls' part.json and their facts
+    for make.json. The same cut as the working one, at the walls' own px a L, each name behind GAME."""
+    files, frames = {}, []
+    said = {'stakeL': STAKE_L, 'blueL': BLUE_L, 'clearL': look_number('RING_GATE', 'widthL'), 'pieces': {},
+            'sha256': {t: mk.sha(os.path.join(HERE, t)) for t in (STAKES, GATE, BANNERS)}}
+
+    def write(name, piece, k, anchor, src):
+        im = scaled(piece, k)
+        files[f'{GAME}{name}.png'] = im
+        frames.append({'name': f'{GAME}{name}', 'file': f'{GAME}{name}.png', 'anchor': [round(float(anchor[0] * k), 3), round(float(anchor[1] * k), 3)], 'from': src[0]})
+        said['pieces'][f'{GAME}{name}'] = {'px': [im.shape[1], im.shape[0]], 'L': [round(im.shape[1] / ppl, 4), round(im.shape[0] / ppl, 4)], 'scale': round(k, 5)}
+    cut(ppl, said['clearL'], write, said, True)
+    said['memory_B'] = int(sum(im.shape[0] * im.shape[1] * 4 for im in files.values()))
+    return files, frames, said
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else 'out/work/floors/ring-src'
+    assert out.startswith('out/'), 'the working cut is written under out/ alone'
+    walls = json.load(open(os.path.join(HERE, 'part.json')))
+    s = settings()
+    px_per_l = walls['size']['px'] / s[walls['size']['setting']]['value']
+    clear_l = look_number('RING_GATE', 'widthL')
+    folder = os.path.join(ROOT, out, PART)
+    shutil.rmtree(folder, ignore_errors=True)
+    os.makedirs(os.path.join(folder, 'original'))
+    frames, said = [], {'pxPerL': px_per_l, 'stakeL': STAKE_L, 'bannerL': BANNER_L, 'clearL': clear_l, 'pieces': {}}
+
+    def write(name, piece, k, anchor, src):
+        im = scaled(piece, k)
+        Image.fromarray(im, 'RGBA').save(os.path.join(folder, f'{name}.png'))
+        frames.append({'name': name, 'file': f'{name}.png', 'anchor': [round(anchor[0] * k, 3), round(anchor[1] * k, 3)], 'from': src})
+        said['pieces'][name] = {'px': [im.shape[1], im.shape[0]], 'L': [round(im.shape[1] / px_per_l, 4), round(im.shape[0] / px_per_l, 4)], 'scale': round(k, 5)}
+    cut(px_per_l, clear_l, write, said, False)
 
     # THE STAND-IN RUNNER (proof13.py, runner): the sheet's own alpha, without its neighbour's part.
     en5 = subprocess.run(['git', 'show', f'HEAD:{EN5}'], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': ''}).stdout
