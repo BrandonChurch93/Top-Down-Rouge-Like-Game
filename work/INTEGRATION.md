@@ -1239,3 +1239,30 @@ STATED, not measured:
 - A FAULT OF MINE in a comment, for the next rev: `FrameStand.top` says a strip's share "is the LOWEST of their tops"; the floors bake "the top of the longest run of rows that hide in every column of the strip, 1 where none", which lies at or below the lowest top. The type is right; the sentence and the README are to be brought in line.
 
 NOT MEASURED: the nine stored rides by `tools/replay.mjs` on this tree. NOT DONE: the flip of `Hazard.shape` and `LaidShape.shape` to `HazardShape`; BUILD-58's lines in the docs of R97, R110, R111 (BUILD-58 is on main `46ced7fb` since 4:39 PM MT, not on this tree).
+
+## R123 on the cut's head: a hazard's `line` and `maker`, the sink's `laidBox`, and the mend of `FrameStand.top`'s sentence (`agent/contract-line`; Dec 4, 2026, 5:48 PM MT)
+
+The lead's order of 4:56 PM MT (its rulings of 4:36 and 4:57 PM MT). The branch is the taken hand-in `6a12b79e`, then the comment's mend `5126f53a`, then a merge of the cut's head `origin/trial/t42` `4948a563` (`cfeac724`, no conflict), then four commits, each word red first. Over `4948a563` it moves five paths: `src/contracts/world.ts` (lent by the order), `src/sim/contract/README.md`, `tests/sim/contract/world-hazard-line.test.ts`, `tests/sim/contract/world-laid-box.test.ts`, this file. `src/data/MANIFEST.json` does not move: it is `4948a563`'s own.
+
+| What | Where | The letter |
+|---|---|---|
+| `WorldItem.line?: true`, kind hazard: on the hazard's SECOND listing alone (after the last body's things, before the first health mark): the pale edge alone is painted of it. The second item is the first with this word | `world.ts`, after `paintCut` | the order; GAME-PLAN-settings.md l.137 (the pale edge) |
+| `WorldItem.maker?: number`, kind hazard, both listings: the id of the body that laid the mark (`Hazard.ownerId` where `Hazard.owner` is 'enemies' and a body made it). Absent on a boss's mark and a field's | `world.ts`, after `line` | the order |
+| `WorldSink.laidBox?(id: number): LaidBox \| null`, with `LaidBox { x0, y0, x1, y1 }` in L: the box about every picture the view has laid so far in this picture for that body (the sink's pictures alone, not the coded shadow); null where none; absent, the sink cannot say and no line is laid for an item with a maker | `world.ts`, after `markOver` | the order |
+| `FrameStand.top`'s sentence: a strip's top is never above the lowest of its columns' tops; it is the top of the longest run of rows that hide in every column of the strip (comments only, `5126f53a`) | `world.ts`, the README | the floors' builder's mail of 4:24 PM MT |
+
+The names were mailed to the lead, the scene's builder and the marks' painter at 4:57 PM MT before anything was built; no one has said no. No module of the rules, no scene and no painter fills or reads the three words in this rev: no ride and no picture can move by it.
+
+MEASURED on `060fe5ea` (the code of this hand-in; it holds `4948a563`, so the tree is the union):
+- Red first: before `line` and `maker` stood, `npx tsc --noEmit -p .` gave 14 lines, all of `world-hazard-line.test.ts`; before `laidBox` stood, 11 lines, all of `world-laid-box.test.ts`. After each: exit 0.
+- `tests/sim/contract`, `tests/sim/loop`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`, `tests/tools/picks.test.ts`: 54 files, 474 passed, 0 failed.
+- The whole run, ALONE, niced, 5:00:42 to 5:40:31 PM MT: `npm test` exit 1; 1,092 files: 1,087 passed, 5 failed; 17,315 tests: 17,200 passed, 16 failed, 6 expected fail, 78 skipped, 15 todo (2,381.00 s). Beside it: two clock reads, no mail sent.
+- The five red files, none of them mine and none reached by the five paths above (types, comments and two test files of the contract): `tests/ui/paint-hold-ride.test.ts` (12 of 18: the screens ask `assets/ui/kit/floor.iron.webp`, which the ride has let go); `tests/world/kit/ui_kit.test.ts` (1: eleven files of `public/assets/ui/` are "not what the sources give now"); `tests/world/kit/ui_kit.side.test.ts` (1: nine pictures of `public/assets/ui/kit/` over the side); `tests/world/sheets/held.test.ts` and `tests/world/sheets/passed.test.ts` (1 each: `public/assets/common`, the sources of `assets-src/fx-frost/` "changed since the pack; run npm run art"). The kit and the packs are not made anew on the cut's head.
+- The same five files run on the cut's head `4948a563` itself, 5:41:07 to 5:42:32 PM MT: 5 of 5 red, the same 16 tests failed, 46 passed, 1 expected fail. Not alone: I read a mail and edited one test file in my second worktree beside it; every one of the 16 is a list that is not empty, none a time limit.
+- `npm run build`, alone, 5:40:48 to 5:41:02 PM MT: exit 0; 3,655 files, 115,477,603 bytes; paths not relative in `index.html` 0; outside addresses 0, the font's licence text aside (2 addresses, counted as the licence's).
+
+PICK, one, marked in `world.ts` over `line` (GAME-PLAN-settings.md l.137 names the pale edge and no way to say it of an item; the order: "Flag or field: your pick"): a field of the item and not a bit of `WorldFlags`, whose values live twice (the scene, and `FLAG` of `src/world/index.ts`). To undo: take the field out and give `WorldFlags` a bit.
+
+STATED, not measured: that the scene lists the second item and builds the view's side of `laidBox`, and that the marks' painter paints the line: neither is on this tree. A painter of the kind hazard that does not read `line` would paint the whole mark twice from the rev that lists a second item: the scene's builder and the marks' painter have that sentence by mail and in the word's comment.
+
+NOT MEASURED: the nine stored rides by `tools/replay.mjs` on this tree (the shortest is played inside the whole run by `tests/sim/integration/stored-rides.test.ts`, green there; the other eight are not played; the rides made anew are the capture's `f7bb568b`, not on this tree). NOT DONE: the flip of `Hazard.shape` and `LaidShape.shape` to `HazardShape` (on the lead's order).
