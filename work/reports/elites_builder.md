@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## WHOLE RUN 47 on ELITES 38 4937584916c3f0427a727a25f26c819c1fdfb63e (Dec 5, 2026, 3:24 PM MT), branch agent/elites, code rev 776bfe264cc6988bd717f07477d5063fe7e127e4
+## WHOLE RUN 47 on ELITES 38 4937584916c3f0427a727a25f26c819c1fdfb63e (Dec 5, 2026, 3:23 PM MT), branch agent/elites, code rev 776bfe264cc6988bd717f07477d5063fe7e127e4
 
 The base it stood on: main c2535c66 (T48) with the contract's T49 words 35cd2309 merged, my own head; NOT the rides
 head (a3db6945), nothing of DV64, nothing of the field's 646feb69.
