@@ -412,6 +412,13 @@
   ]
  },
  "ground": {},
+ "mirrored": {
+  "say": "Keys turned left for right about the foot's column by cut-keys.py once they are laid on the canvas, no take (the lead, Dec 5, 2026, 2:04 PM MT: in the Banner's clip of Phase II the halberd changed sides from key to key, right, left, right, right, left, `a pop a player meets in every Banner, so it IS cured, cheapest first: ... MIRRORED by script in the clip, no take (the game mirrors every body for its facing already, so a mirrored light is no new fault)`; and of 2:23 PM MT on the trial's sheet (mirror-sheet.py): `the mirror is the lesser fault`). Mirrored, the halberd stands on our right and the banner on our left through the clip's six keys. What it costs, rows of the Phase 3 look list and no cure now: his face turns away in these two keys, and their light falls from the other side than it was painted. The two were told apart from tells 1, 3 and 4 and the recovery by eye on the sheet; no script finds a halberd's side.",
+  "keys": [
+   "p2-v6-tell-2",
+   "p2-v6-strike-1"
+  ]
+ },
  "thrown": {
   "say": "Takes that are no key since the heads were asked anew (the nine thrown before stand in RECIPE.md's table); the files lie in original/ untouched.",
   "t3_p3rest.png": "the first take (passed-in/p3-rest.png, words alone asked the walk's head): the head came smaller by a part only, still broader than the bound",

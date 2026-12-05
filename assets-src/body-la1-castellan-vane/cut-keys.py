@@ -41,12 +41,18 @@ What it does, and nothing else:
   5. the three keys named in `approved` are the approved picture's own figures (original/approved-EN6.png, the
      approved picture byte for byte), made smaller by the canvas's factor alone: no take stands between the approved
      picture and the opening pose of a phase;
-  6. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256, and the
+  6. A KEY keys.json NAMES IN `mirrored` is turned left for right about the foot's column once it is laid on its
+     canvas (the lead's words of Dec 5, 2026, 2:04 PM and 2:23 PM MT on the halberd that changed sides in the
+     Banner's clip: `MIRRORED by script in the clip, no take`; `the mirror is the lesser fault`). The foot's
+     column must be the canvas's middle, or the cut stops: only then does a mirror move no ground point. The
+     index says `mirrored` on such a key; its box and its stance are the mirrored ones, its `sheetBox` is the
+     figure on the sheet as the tool drew it;
+  7. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256, and the
      yardstick's measure).
 No colour is changed and nothing is painted in.
 """
 import hashlib, io, json, os, re, subprocess, sys
-from PIL import Image
+from PIL import Image, ImageOps
 import numpy as np, cv2
 from scipy import ndimage
 
@@ -174,6 +180,9 @@ def main():
     k = ref['heightPx'] / (body['bottom'] - body['top'])              # canvas px over one px of the approved picture
     os.makedirs(os.path.join(HERE, 'keys'), exist_ok=True)
     index, yards, bad = {}, {}, 0
+    mirrored = spec.get('mirrored', {}).get('keys', [])
+    if mirrored and cv['footX'] * 2 != cv['width']:
+        stop('keys.json names mirrored keys, and the foot\'s column is not the canvas\'s middle: a mirror would move his ground point')
 
     def write(name, pic, x0, y0, factor, stance, ground, extra):
         nonlocal bad
@@ -188,9 +197,14 @@ def main():
             return
         canvas = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
         canvas.paste(pic, (ox, oy))
+        turned = name in mirrored
+        if turned:      # left for right about the foot's column, which is the canvas's middle
+            canvas = ImageOps.mirror(canvas)
+            ox, st = cv['width'] - ox - w, w - st
         canvas.save(os.path.join(HERE, 'keys', name + '.png'), optimize=True)
         index[name] = {**extra, 'factor': round(factor, 5), 'box': [ox, oy, w, h], 'stance': round(float(st), 1),
-                       **({'stanceNamed': stance} if stance else {}), **({'groundNamed': ground} if ground is not None else {})}
+                       **({'stanceNamed': stance} if stance else {}), **({'groundNamed': ground} if ground is not None else {}),
+                       **({'mirrored': True} if turned else {})}
 
     rows, passed_in = {}, {}
     for sh in spec['sheets'].values():
@@ -271,7 +285,10 @@ def main():
     for sheet, y in yards.items():
         what = f"the body of {y['sizeOf']}" if 'sizeOf' in y else 'yardstick'
         print(f"{sheet:22s} {what} {y['size']:.3f} of the passed-in size (agrees {y['agrees']:.2f}); its box {y['boxTall']:.3f} tall, {y['boxBroad']:.3f} broad")
-    print(f'{len(index)} keys written; the yardsticks came at {min(y["size"] for y in yards.values())} to {max(y["size"] for y in yards.values())} of the passed-in size')
+    for name in mirrored:
+        if name not in index:
+            stop(f'keys.json names {name} as mirrored, and the cut wrote no such key')
+    print(f'{len(index)} keys written, {len(mirrored)} of them mirrored about the foot\'s column; the yardsticks came at {min(y["size"] for y in yards.values())} to {max(y["size"] for y in yards.values())} of the passed-in size')
     sys.exit(1 if bad else 0)
 
 

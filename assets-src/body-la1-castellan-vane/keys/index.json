@@ -1035,12 +1035,13 @@
    ],
    "factor": 1.40056,
    "box": [
-    786,
+    778,
     391,
     436,
     709
    ],
-   "stance": 214.5
+   "stance": 221.5,
+   "mirrored": true
   },
   "p2-v6-strike-1": {
    "sheet": "original/t3_p2heads.png",
@@ -1053,12 +1054,13 @@
    ],
    "factor": 1.39392,
    "box": [
-    758,
+    637,
     155,
     605,
     945
    ],
-   "stance": 242.0
+   "stance": 363.0,
+   "mirrored": true
   },
   "p2-v6-rec-1": {
    "sheet": "original/t1_p2banner.png",
