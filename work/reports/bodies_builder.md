@@ -8,7 +8,7 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
-## Dec 5, 2026, 2:46 AM MT, THE JUDGE SAYS WHAT IT READ, AND THE GUARD'S LIST: 18f555d18654d00909978298a9c0e4ce3297041d (taken for T46 by the lead's word of 2:29 AM MT) and, over it for T47, the judge's rev named in the mail. Branch agent/world-bodies-lines. No painting, no take, NO FRAME ADDED OR TAKEN
+## Dec 5, 2026, 2:45 AM MT, THE JUDGE SAYS WHAT IT READ, AND THE GUARD'S LIST: 18f555d18654d00909978298a9c0e4ce3297041d (taken for T46 by the lead's word of 2:29 AM MT) and, over it for T47, the judge's rev named in the mail. Branch agent/world-bodies-lines. No painting, no take, NO FRAME ADDED OR TAKEN
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -33,7 +33,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 
 **Measured on the judge's rev.** The quick list (tests/world/bodies, tests/world/rider, tests/engine-math.test.ts, tests/no-clock.test.ts): 67 files passed, 981 tests passed, 35 skipped, 0 failed; tsc 0. NOT RUN: the whole `npm test`, `npm run build`, the played picture-memory check (the rev touches no file of src/; two scripts of assets-src/, one test, one proof file). Free space 3.2 GB at 2:44 AM MT.
 
-**Takes (made, kept), unmoved:** Boar Raider 15, 8; Gargoyle Hound 14, 7; Boar elite 7, 6; Hound elite 17, 8; Ogre-Knight 9 made, working; the ice 3 made, 0 approved. Tripwire nowhere. **Working minutes:** start Dec 3, 12:53 AM MT; 2,503 at 2:46 AM MT Dec 5.
+**Takes (made, kept), unmoved:** Boar Raider 15, 8; Gargoyle Hound 14, 7; Boar elite 7, 6; Hound elite 17, 8; Ogre-Knight 9 made, working; the ice 3 made, 0 approved. Tripwire nowhere. **Working minutes:** start Dec 3, 12:53 AM MT; 2,502 at 2:45 AM MT Dec 5.
 
 ## Dec 5, 2026, 2:12 AM MT, THE BRIGAND CROSSBOWMAN'S AND THE WARHORN HERALD'S LINES, THE HAND-IN (for T46, by the lead's words of 12:18 and 12:55 AM MT): 1d0173401b615bb5c49a870627bfb2f41174380b and the report's commit over it. Branch agent/world-bodies-lines, cut from 43cc7c3b (taken for T46). No painting, no take; 92 FRAMES ARE ADDED TO LAND 1'S PACK (46 a body, the knight's painter's), none of mine
 
