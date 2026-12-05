@@ -25,6 +25,12 @@ const MINE: [string, string][] = [
   // before they are packed (rule 7 of kit/addenda/027-the-outlines-pale-line.md), and held as the five are, so
   // a bake of theirs after the judge's run is red here until the judge has run again
   ['body-la1-brigand-crossbowman', 'regular'], ['body-la1-warhorn-herald', 'regular'],
+  // the giants' painter's regular Battering Rammer, whose line of the register is this folder's too (the lead's
+  // order of Dec 5, 2026, 3:44 AM MT): judged before he is packed, and held as the others
+  ['body-la1-battering-rammer', 'regular'],
+  // the two elites and the Siege Sapper of the hand-in of T48 (the lead's words of Dec 5, 2026, 4:45 AM and
+  // 9:15 AM MT: "the outline judge with him (rule 7)", "the outline judge ... before he is packed")
+  ['body-la1-ogre-knight-elite', 'elite'], ['body-la1-brigand-crossbowman-elite', 'elite'], ['body-la1-siege-sapper', 'regular'],
 ];
 interface Place { worst: number; best: number; patches: number[] }
 interface Cut { sidePx: number; sideL: number; midPx: number; placePx: [number, number] }
@@ -53,8 +59,14 @@ const NAMED_WHOLE = [
   'body-la1-boar-raider.regular, wide',
   'body-la1-warhorn-herald.regular, phoneUpright', 'body-la1-warhorn-herald.regular, phoneSideways',
 ];
-/** The same of a body pressed against a solid of the level from every side (the judge's walk round each solid): none. */
-const NAMED_TOUCHING: string[] = [];
+/**
+ * The same of a body pressed against a solid of the level from every side (the judge's walk round each solid).
+ * One, NAMED to the lead with the hand-in of T48 (rule 7 of kit/addenda/027-the-outlines-pale-line.md): the Siege
+ * Sapper on the upright phone, at one of the 21 places round the level's small solid (id 5), a gap of 0.04 L from
+ * it: 1.96 beside the gate 2.0 (MEASURED by the judge on 80a6fc1f, Dec 5, 2026). On the open floor he holds the gate
+ * in all four windows (the lowest 2.36). PICK: packed as he is, a row of the Phase 3 look list.
+ */
+const NAMED_TOUCHING: string[] = ['body-la1-siege-sapper.regular, phoneUpright'];
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
 const config = JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const settings = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8')) as Record<string, { value: unknown }>;

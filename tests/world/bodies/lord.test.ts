@@ -3,7 +3,7 @@
 // sheets' builder in the lead's name, Dec 5, 2026, 9:02 AM MT.
 // What is held: his line of the register (the look of the data, the scene's form of a lord, land 1's pack); the
 // key of every step of his fight, by his phase, from the sets his part holds; the plan's times of the gates', the
-// death's and the recoveries' keys; and WHAT HE SHOWS TODAY, while the rules write no `act` on a lord's body.
+// death's and the recoveries' keys; and WHAT HE SHOWS since the rules write `act` on a lord's body (the lords' builder's 487ace88).
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
@@ -225,24 +225,56 @@ describe('the steps that need no card', () => {
   });
 });
 
-describe('WHAT HE SHOWS TODAY: the rules write no `act` on a lord\'s body, so his item says his step and his phase and neither the card nor the step\'s ticks', () => {
-  // ASKED of the lead for kit/REQUESTS.md (Dec 5, 2026, 9:14 AM MT; carried by the lead at 9:15 AM MT to the lords'
-  // builder): that the lords' frame writes body.act {state, since, until, card} as the boss module does
-  // (src/sim/boss/index.ts). THE DAY IT DOES, THE NEXT TEST GOES RED: turn it, and take the steps the item then
-  // times off HELD_WITHOUT_ACT in src/world/bodies/lord.ts (the lead's condition of Dec 5, 2026, 9:15 AM MT).
-  it('TODAY: in his tell the lord\'s body carries no `act`', () => {
+describe('WHAT HE SHOWS SINCE THE RULES WRITE `act` ON A LORD\'S BODY: his item says the card and the step\'s two ticks, and his attacks\' keys show', () => {
+  // ASKED of the lead for kit/REQUESTS.md (Dec 5, 2026, 9:14 AM MT) and BUILT by the lords' builder (agent/lords-act
+  // 487ace88, mailed 10:10 AM MT; src/sim/boss/lords/frame.ts, showsAct): body.act {state, since, until, card, dir}
+  // from the warning's first tick to his last. Until that sha this file held `TODAY: in his tell the lord's body
+  // carries no act`, which went red by design on the merge and is turned here (the lead's condition of 9:15 AM MT
+  // and his word of 10:05 AM MT: "move tests/world/bodies/lord.test.ts from the held keys to the shown keys").
+  /** His item as the scene fills it (src/scenes/level/model.ts): `state` the fight's pose; `stateSince`, `until` and `card` his act's. */
+  const shown = (f: ReturnType<typeof lordFixture>, pose: string): Record<string, unknown> => {
+    const act = rulesBody(f).act!;
+    return { state: pose, stateSince: act.since, until: act.until, card: act.card };
+  };
+
+  it('in the real rules of his level the tell, the strike and the recovery each carry the card and the step\'s two ticks, and his painter lays that card\'s keys of the phase where it held the guard', () => {
     const f = lordFixture({ land: VANE.land });
     enter(f);
-    untilStep(f, 'tell');
-    expect(rulesBody(f).act).toBeUndefined();
+    for (const [step, state, set] of [['tell', 'tell', 'tell'], ['strike', 'strike', 'strike'], ['recovery', 'recover', 'rec']] as const) {
+      untilStep(f, step);
+      const act = rulesBody(f).act;
+      expect(act?.state, step).toBe(state);
+      expect(act!.until, step).toBeGreaterThan(act!.since);
+      expect(Object.keys(section.cardHeading), step).toContain(act!.card);
+      const now = f.state.clock.tick, name = `p1-${act!.card.toLowerCase()}-${set}`;
+      expect(now, step).toBeGreaterThanOrEqual(act!.since);
+      expect(now, step).toBeLessThan(act!.until);
+      expect(SETS[name], name).toBeGreaterThan(0);
+      // the step's first key on its first tick, and never the guard he was held in
+      expect(keyAt(shown(f, step), act!.since), step).toBe(`${name}-1`);
+      expect(keyAt(shown(f, step), now), step).toMatch(new RegExp(`^${name}-\\d+$`));
+      // the tell whole: every key of the card's tell, in order, to the release
+      if (step === 'tell') expect(keysOver(shown(f, step), act!.since, act!.until)).toEqual(Array.from({ length: SETS[name]! }, (_, k) => `${name}-${k + 1}`));
+    }
   });
 
-  it('names the key he is held in through each step the item does not time: the phase\'s guard through tell, strike and recovery', () => {
+  it('where he walks, rests, breaks or dies his act says `move` and no card, with the step\'s two ticks', () => {
+    const f = lordFixture({ land: VANE.land });
+    enter(f);
+    untilStep(f, 'rest');
+    const act = rulesBody(f).act;
+    expect(act?.state).toBe('move');
+    expect(act!.card).toBe('');
+    expect(act!.until).toBeGreaterThan(act!.since);
+    expect(keyAt(shown(f, 'rest'), f.state.clock.tick)).toBe('p1-rest-1');
+  });
+
+  it('names the key he is held in through a step whose item does not say the card or the two ticks (an item of a scene without them): the phase\'s guard through tell, strike and recovery', () => {
     expect(HELD_WITHOUT_ACT).toEqual({ tell: 'guard', strike: 'guard', recovery: 'guard' });
     for (const phase of [1, 2, 3]) {
       const picture = phase === 1 ? undefined : phase;
       for (const state of Object.keys(HELD_WITHOUT_ACT)) expect(keyAt({ state, picture }, 77), `${state}, phase ${phase}`).toBe(`p${phase}-guard-1`);
-      // his opening is seen today all the same: the scene's flag says it, and the phase holds its open key
+      // his opening is seen all the same: the scene's flag says it, and the phase holds its open key
       expect(keyAt({ state: 'recovery', picture, flags: FLAG.open }, 77)).toBe(`p${phase}-open-1`);
     }
   });
