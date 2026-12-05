@@ -505,6 +505,22 @@ function inWalls(state: State, at: Vec, r: number): Vec {
   return x === held.x && y === held.y ? held : { x, y };
 }
 
+/**
+ * Where the Skylord is, written in one place: the bag's word (`air`) and with it the body's own word for
+ * the scene and for whoever moves a thing by it (CONTRACT 3, E3, `Enemy.pose`, "'air' above its shadow (a
+ * Flier, a boss aloft)", "written by the body's owner"; the lead's order of Dec 4, 2026, 2:01 PM MT: "the
+ * body's pose is to say 'air' while own.air is 'air' and not else"). On the ground the body says nothing,
+ * which E3 reads as the ground, as every ground body of the enemies does.
+ * PICK (ENEMIES-bosses.md l.433 "it climbs steeply out of the view; its shadow shrinks to a spot"; E3 names
+ * 'out' for "a boss that climbs out", and the order names 'air' alone): out of the view the body says 'out'.
+ * Whether a weapon reaches it and whether its touch hurts stay Enemy.targetable and Enemy.contact (E3).
+ */
+function aloft(own: SkylordOwn, body: Enemy, air: SkylordOwn['air']): void {
+  own.air = air;
+  if (air === 'ground') delete body.pose;
+  else body.pose = air;
+}
+
 /** The part of a lane inside a map's walls, from `from` to `to` along it; null with no wall, or no part inside. */
 function insidePart(lane: Lane, bounds: Bounds | null): { from: number; to: number } | null {
   if (bounds === null || !(lane.length > 0)) return null;
@@ -721,13 +737,13 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         case 'recovery':
           if (!instead) return liftNow(state, ctx, fight, body);
           // What stood in the recovery's place is over: "it takes off again" (l.456), and the land's rest follows.
-          own.air = 'air';
+          aloft(own, body, 'air');
           return restNow(state, ctx, fight, body);
         case 'opening':
           if (!instead) return beginStep(state, ctx, fight, body, orderOf(own).length);
           own.loop += 1;
           bt.fresh(fight);
-          own.air = 'air';
+          aloft(own, body, 'air');
           return beginStep(state, ctx, fight, body, 0);
         default:
           // An attack, by its name.
@@ -753,7 +769,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       own.crashed = false;
       if (fight.open) setOpen(state, ctx, fight, false, state.clock.tick);
       // Out of the view in a dive's wind-up (l.433): it is in the view again.
-      own.air = 'air';
+      aloft(own, body, 'air');
       body.targetable = true;
       return word;
     },
@@ -763,12 +779,12 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     },
     stride: (state, ctx, _fight, body) => (kitFor(state, ctx).flyLs * body.slowMult) / ctx.data.stepHz,
     arrived(_state, _ctx, fight, body) {
-      skylordOwn(fight).air = 'ground';
+      aloft(skylordOwn(fight), body, 'ground');
       body.targetable = true;
     },
-    lifted(_state, _ctx, fight) {
+    lifted(_state, _ctx, fight, body) {
       // "Pushes off into a low beat ... Climbs to flight rest" (LA5-frostpeak-pass.md l.102): it takes off.
-      skylordOwn(fight).air = 'air';
+      aloft(skylordOwn(fight), body, 'air');
     },
     plain(state, ctx, fight, body, next) {
       if (next === 'perch' || next === 'flight' || next === 'rest' || next === 'opening' || next === 'recovery') return false;
@@ -828,7 +844,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.dive = 0;
     // "it flies to above the rider, hovers" (l.443): above the place the mark locked on.
     own.goal = { x: rider.x, y: rider.y };
-    own.air = 'air';
+    aloft(own, body, 'air');
     body.targetable = true;
     // A drum that still rolls when the next block is locked halts where it is, lying as it was dropped.
     haltRoll(state, ctx, fight, body);
@@ -973,7 +989,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.asked = false;
     bt.count(fight, 'call');
     own.dive = 0;
-    own.air = 'ground';
+    aloft(own, body, 'ground');
     body.targetable = true;
     own.goal = { x: body.pos.x, y: body.pos.y };
     // PICK (l.453 "Edge markers show where the helpers will enter" names no places; the frame's pick for card
@@ -994,7 +1010,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
   /** The Swoop's wind-up: out of the view, no weapon reaches it; its shadow slides to the lane's start (l.433). */
   function climb(own: SkylordOwn, body: Enemy, start: Vec): void {
     own.goal = { x: start.x, y: start.y };
-    own.air = 'out';
+    aloft(own, body, 'out');
     body.targetable = false;
   }
 
@@ -1041,7 +1057,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       own.until = state.clock.tick;
       // The ring's middle, or the place inside the map's walls nearest it (inWalls).
       own.goal = { ...inWalls(state, { x: fight.ring!.x, y: fight.ring!.y }, body.radius) };
-      own.air = 'air';
+      aloft(own, body, 'air');
       return;
     }
     const attack = order[step]!;
@@ -1083,7 +1099,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.stop = -1;
     body.pos.x = at.x + 0;
     body.pos.y = at.y + 0;
-    own.air = 'ground';
+    aloft(own, body, 'ground');
     own.dive = 0;
     // A crash is the signature's own: no beat is asked in its place.
     perchNow(state, ctx, fight, body, openS, crash === null);
@@ -1187,7 +1203,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         own.until = hazard ? hazard.endAt : tick;
         if (own.attack === 'swoop' || own.attack === 'cross') {
           // The dive: it is in the view again, and can be hit (l.421).
-          own.air = 'air';
+          aloft(own, body, 'air');
           body.targetable = true;
         }
         if (own.attack === 'call') callFliers(state, ctx, fight);
@@ -1263,7 +1279,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         return beginStep(state, ctx, fight, body, own.step + 1);
       case 'recovery':
         // "it takes off again" (l.456); the land's rest follows (l.425).
-        own.air = 'air';
+        aloft(own, body, 'air');
         return restNow(state, ctx, fight, body);
       case 'flight':
       case 'rest':
@@ -1274,7 +1290,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         setOpen(state, ctx, fight, false, tick);
         own.loop += 1;
         bt.fresh(fight);
-        own.air = 'air';
+        aloft(own, body, 'air');
         return beginStep(state, ctx, fight, body, 0);
     }
   }
@@ -1342,7 +1358,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       }
       case 'toMiddle':
         if (stepToward(body, own.goal, stride)) {
-          own.air = 'ground';
+          aloft(own, body, 'ground');
           own.phase = 'opening';
           own.from = tick;
           own.until = tick + ctx.ticks(kit.openingS);
@@ -1402,6 +1418,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         asked: false,
         ...beatsOwn(),
       });
+      // It comes in flying (l.417), and its body says so from the fight's first moment (aloft).
+      aloft(skylordOwn(fight), body, 'air');
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
@@ -1458,10 +1476,15 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       // The place before the loop's first: the rest's end begins the place after it.
       own.step = -1;
       own.rose = true;
-      own.air = 'air';
+      aloft(own, body, 'air');
       body.targetable = true;
       body.vel.x = 0;
       body.vel.y = 0;
+    },
+
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
     },
 
     /**
@@ -1507,7 +1530,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     died(state, ctx, fight, body) {
       const mine = skylordOwn(fight);
       if (mine.air === 'out') {
-        mine.air = 'air';
+        aloft(mine, body, 'air');
         body.targetable = true;
       }
       for (const block of skylordOwn(fight).blocks) {
