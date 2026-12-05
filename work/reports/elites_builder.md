@@ -2,6 +2,22 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## WHOLE RUN 47 on ELITES 38 4937584916c3f0427a727a25f26c819c1fdfb63e (Dec 5, 2026, 3:24 PM MT), branch agent/elites, code rev 776bfe264cc6988bd717f07477d5063fe7e127e4
+
+The base it stood on: main c2535c66 (T48) with the contract's T49 words 35cd2309 merged, my own head; NOT the rides
+head (a3db6945), nothing of DV64, nothing of the field's 646feb69.
+MEASURED, alone on this machine (nothing beside it but the wait and the clock), 2:14:24 PM to 3:23:10 PM MT:
+- npm test: plan-values --check passed, tsc 0, vitest 1,385 files: 1,382 passed, 3 failed; tests 22,438 passed,
+  11 failed, 6 expected fail, 101 skipped, 15 todo (22,571); 4,080.62 s. Exit 1.
+- npm run build: exit 0.
+- Free disk after it: 8.1 G of 25 G.
+The three red files are the same three of runs 44 and 45, each a stored ride's middle checkpoints (the cause READ
+before: ELITES 34's neutral aura hazard on the list during a Strike; every end hash equal, 52 of 1,009 middle
+checkpoints differ, measured on 43177d56 and ff3d30ae): tests/capture/players-ride.test.ts 9 (the nine la1-1
+files), tests/sim/director/walls-ride.test.ts 1, tests/sim/integration/stored-rides.test.ts 1. They stand until the
+riders record anew. No time-limit red, no ENOSPC.
+NOT RUN on this sha: the nine by tools/replay.mjs (the three files above play them), anything on the rides head.
+
 ## ELITES 38, the word ridge in the ask, a child for T49 (Dec 5, 2026, 2:14 PM MT), branch agent/elites-ridge-what (also agent/elites), code rev 776bfe264cc6988bd717f07477d5063fe7e127e4
 
 Over 61772215 (ELITES 37 9003a4bd with main c2535c66 merged): be47be6d the merge of the contract's T49 words
