@@ -17,7 +17,7 @@ frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md
   a652f79d's). RULED, the lead, 10:05 AM MT (STATED): "7f486875, is TAKEN for T48 in a652f79ds place".
 - REV 28: agent/land-rules-rev28 94ca9288ce1e65c040fa4b4132d7a257c4fbba1e = 7f486875 + merge c8aac7f1 (the
   giants' two real-loop files, 291d787d) + red 9a63c9c1528154683e6c775aaac91d8382a61140 + mend 94ca9288.
-  Mailed 11:27 AM MT; the lead's taking is not yet said (UNKNOWN as I write).
+  Mailed 11:27 AM MT; taken for T48 by the lead at 11:29 AM MT (the ruling stands below).
 - THE ROW (the mapper's O1510; my probe of 8:38 AM, STATED then, MEASURED now by
   tests/sim/enemies/formation.giant.loop.test.ts): the boss's one hazard of a Giant Ram leaves the list
   part of the way through the run, so the rule stopped counting the Ram while it still travelled. In the real
@@ -49,6 +49,11 @@ frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md
   my machine of about 13.7 minutes. CAUSE UNKNOWN. STATED by the pace of the log at my four reads (175 lines
   of passes at 10:21:55, 526 at 10:30:13, 1,121 at 10:59:01, 1,944 at 11:08:38): it fell between 10:30 and
   10:59 AM, not in the window of 10:08 to 10:10 AM the lead named for the builders' disk.
+- FOR THE NEXT READER: the three are NOT flaky tests. One stall of the machine of about 13.7 minutes
+  (MEASURED: each of the three lost 825 to 837 s at once; the run 822 s longer than rev 27's; 13 of 13 green
+  alone after), its cause UNKNOWN. RULED, the lead, 11:29 AM MT (STATED): "LANDRULES rev 28: TAKEN FOR T48
+  on your two lines"; "that is one stall of a machine and not a fault a test found"; "no precedent for a red
+  of the code"; "THE JUDGE is the whole run on the joined head, on another machine."
 - A SLIP OF MINE, mended before any push: the giants' merge was first committed on my local
   agent/land-rules-forming (the new branch's name was taken); I named the commit agent/land-rules-rev28
   and set the local branch back to 7f486875, the sha on the remote. Nothing was forced.
