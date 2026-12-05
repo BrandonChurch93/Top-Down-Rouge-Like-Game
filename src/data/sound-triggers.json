@@ -2205,7 +2205,7 @@
     ],
     "B221": [
       {
-        "key": "enemy_la5_avalanche_ettin|Quake Stomp|strike",
+        "key": "enemy_la5_avalanche_ettin|Two-Head Quarrel|strike",
         "trigger": "attackBeat"
       }
     ],

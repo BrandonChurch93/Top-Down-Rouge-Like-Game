@@ -159,6 +159,30 @@ describe('the sound triggers', () => {
     expect(carried).toBe(atBeat.size);
   }, READS_MADE_DATA_MS);
 
+  it('starts a boss cue that a signatureBeat row names at that beat of the signature of its own card, in one line', () => {
+    // The sound owner's line of Dec 5, 2026, 1:09 PM MT (the ice chunks' landing, "not the landing of the stomp
+    // itself"): the cues are the ones a signatureBeat row of the where file names; no id, body, attack or beat is typed here.
+    const whereLines = readFileSync(join(process.cwd(), prov.where), 'utf8').split('\n');
+    const rows = whereLines.map((l, i) => ({ cells: l.split('\t'), line: i + 1 })).filter((r) => r.cells[0] === 'signatureBeat');
+    expect(rows.length).toBeGreaterThan(0);
+    const signatures = views.bossSignatures.bosses as unknown as Record<string, { name: string; shown: string }>;
+    for (const row of rows) {
+      const [, id, name, trigger, beat] = row.cells as [string, string, string, string, string];
+      expect(String((soundCues as Record<string, Record<string, string | number | null>>)[id]!['name']), id).toBe(name);
+      const lines = soundTriggerLines(id);
+      expect(lines.length, id).toBe(1);
+      expect(lines[0]!.trigger, id).toBe(trigger);
+      const parts = lines[0]!.key.split(SOUND_KEY_JOIN);
+      expect(parts.length, id).toBe(3);
+      const signature = signatures[parts[0]!];
+      expect(signature, `${id}: ${parts[0]}`).toBeDefined();
+      expect(parts[1], id).toBe(signature!.name);
+      expect(parts[2], id).toBe(beat);
+      expect(name.startsWith(signature!.shown), id).toBe(true);
+      expect(prov.cues[id]!.whereLines, id).toEqual([row.line]);
+    }
+  }, READS_MADE_DATA_MS);
+
   it('keys a signature named first, before a bracket with a kit card, by the signature; and a strike only when a signature marks it by the cue (O868, O881)', () => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
     const signatures = new Set(Object.values((views as unknown as { bossSignatures: { bosses: Record<string, { name: string }> } }).bossSignatures.bosses).map((b) => b.name));

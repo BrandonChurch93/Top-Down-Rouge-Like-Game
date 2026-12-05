@@ -1835,8 +1835,11 @@
     "B221": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the strike of the attacks named",
-      "line": 533
+      "how": "by the signatureBeat row of the where file, that beat of the signature of the cue's own card (view bossSignatures), in the place of the attack the words name",
+      "line": 533,
+      "whereLines": [
+        338
+      ]
     },
     "B222": {
       "field": "plays_when",

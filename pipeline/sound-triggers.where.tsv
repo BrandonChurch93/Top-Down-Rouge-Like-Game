@@ -335,3 +335,4 @@ beat	E096	Geometric Formation: a file marches in step	attackBeat	tell
 beat	A059	LA4 Scorched Wastes land rule, Sand Ridges: the ridge crumbles after 2.00 s	attackBeat	recovery
 atBeat	E076	Split on a fall: a hard shell breaks open	enemyBeat	split
 atBeat	E077	Split on a fall: a brood comes out	enemyBeat	split
+signatureBeat	B221	Avalanche Ettin (LA5): ice-chunk crack and shatter	attackBeat	strike
