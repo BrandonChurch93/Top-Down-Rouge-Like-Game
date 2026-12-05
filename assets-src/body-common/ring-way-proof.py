@@ -51,6 +51,7 @@ FLOORS = ['palest', 'darkest']
 WAYS = ['built', 'gold', 'half']
 PAIRS = (('built', 'gold'), ('built', 'half'), ('gold', 'half'))
 ZOOM = 3
+ROOM = 8    # the sheet's own: the floor shown round the two bodies, in px of the still (the stills are cut to it so that a part stays under 3 MB)
 CORE = 90   # the script's own: the line's core is read as the 90th of 100 of the pixels the lever changes (most of them are the line's soft sides)
 HEADS = {
     'built': '1. AS BUILT: the gold rim, then the bone-white ring',
@@ -138,6 +139,9 @@ def main():
             if differs(ims['built'], Image.fromarray(under)).all():
                 sys.exit(f'STOPPED, no sheet written: {name}, {floor}: the floor under the still is not the floor it stands on')
             # the pixels the lever changes are the ring's light line as it shows; the floor's own is read under the same pixels
+            # what the sheet shows of a still: the two bodies (every pixel that is not the floor's own, in any way) and ROOM px of floor round them
+            ys, xs = np.where(np.any([differs(ims[w], Image.fromarray(under)) for w in WAYS], axis=0))
+            m['shown'] = [max(0, int(xs.min()) - ROOM), max(0, int(ys.min()) - ROOM), min(s0['width'], int(xs.max()) + 1 + ROOM), min(s0['height'], int(ys.max()) + 1 + ROOM)]
             m['ringPx'] = int(ring.sum())
             m['floorUnderRing'] = float(np.median(lightness(under[ring])))
             for w in WAYS:
@@ -165,17 +169,18 @@ def main():
     for name in ride['windows']:
         s0 = by[('built', name, FLOORS[0])]
         cam = {'pxPerL': s0['pxPerL'], 'zoom': s0['zoom'], 'basePxPerL': s0['pxPerL'] * s0['zoom']}
-        wide = s0['width'] * ZOOM
+        shown = {f: tuple(measures[f'{name}/{f}']['shown']) for f in FLOORS}
+        wide = max(b[2] - b[0] for b in shown.values()) * ZOOM
         rows = [P.label(f"{S.WINDOWS.get(name, name).upper()} {s0['windowWidthPx']}x{s0['windowHeightPx']}, {S.scale([cam])}. In each picture: LEFT the veteran, RIGHT the same elite plain. Each picture at 100 percent, then the same picture at {ZOOM}00 percent.", size=P.SMALL + 4)]
         for floor in FLOORS:
             cells = []
             for w in WAYS:
-                im = still(by[(w, name, floor)])
+                im = still(by[(w, name, floor)]).crop(shown[floor])
                 cells.append(P.under([P.label(f'{HEADS[w]}. The {floor} place of the floor.', width=wide), P.label('100 percent', size=P.SMALL - 2), centred(im, wide), P.label(f'{ZOOM}00 percent', size=P.SMALL - 2), P.big(im, ZOOM)], gap=4))
             rows.append(P.beside(cells))
         cells = []
         for w in WAYS:
-            cells.append(P.under([P.label(f'{HEADS[w]}. IN GREY, the palest place, {ZOOM}00 percent (a sheet\'s own view: the game draws no grey).', width=wide), P.big(grey(still(by[(w, name, FLOORS[0])])), ZOOM)], gap=4))
+            cells.append(P.under([P.label(f'{HEADS[w]}. IN GREY, the palest place, {ZOOM}00 percent (a sheet\'s own view: the game draws no grey).', width=wide), P.big(grey(still(by[(w, name, FLOORS[0])]).crop(shown[FLOORS[0]])), ZOOM)], gap=4))
         rows.append(P.beside(cells))
         blocks[name] = P.under(rows)
     main_of = S.main_of()
