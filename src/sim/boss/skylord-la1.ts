@@ -20,12 +20,16 @@
 //
 // WAITS FOR CONTRACT 3: the fallen block as a solid (skylord.ts, the same wait). The blocks stand in the
 // Skylord's bag and stop nobody yet; the lane ends at them all the same.
+import { sayMoment } from './beats';
 import type { Signature } from './role';
 import { skylordOwn } from './skylord';
 import type { Block, SkylordSeams } from './skylord';
 
 /** The key of fight.own this signature would keep its state under; it has none. */
 export const STONE_ON_STONE_KEY = 'skylord.la1';
+
+/** The moment of the crash, by its cue of the plan's sound list (beats.ts, sayMoment). */
+const CRASH = 'B043';
 
 /**
  * How far along a lane, from its start, the dive runs before it meets a block; null when it meets none.
@@ -72,6 +76,9 @@ export function stoneOnStone(): Signature<SkylordSeams> {
        * place): where its dive ended, the front of its body at the lane's end, against the block.
        */
       crashed(_state, ctx, _fight, body, lane) {
+        // "It crashes into it, the block shatters" (l.122; game-plan/sound/cues.tsv, gargoyle_crash,
+        // "signature or counter moment: Stone on Stone"): on the tick its dive ends against the block.
+        sayMoment(ctx, body, CRASH);
         const back = lane.length > 0 ? Math.min(body.radius, lane.length) / lane.length : 0;
         return {
           at: { x: lane.x1 - (lane.x1 - lane.x0) * back + 0, y: lane.y1 - (lane.y1 - lane.y0) * back + 0 },

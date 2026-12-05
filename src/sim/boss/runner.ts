@@ -51,8 +51,9 @@ import { addHazard } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
+import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideGoal, rideToward, samePlace, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -161,6 +162,22 @@ function ofLandCard(data: SimData, land: number, ending: string): number {
 export function runnerGates(open: 'top' | 'bottom' | null = null): { dir: number; open: boolean }[] {
   return [{ dir: -TAU / 4 + 0, open: open === 'top' }, { dir: TAU / 4, open: open === 'bottom' }];
 }
+
+
+// The moments of every Runner that no attack's beat carries (beats.ts, sayMoment): the words the data's sound
+// triggers key them by, each named here once.
+/** The escape bar comes to a whole second left, in its last seconds. */
+const LAST = 'lastSeconds';
+/** A Sprint burst begins. */
+const SPRINT = 'sprint';
+/** The Gold-Thief's own sound of its Sprint (LA4), on the same tick. */
+const SPRINT_HISS = 'B196';
+/** A fifth of its health is lost and its chest spills. */
+const COINS = 'coins';
+/** The escape bar is empty: the gate unbars and the bar says Escaping. */
+const GATE = 'gate';
+/** The seconds of the bar's end in which it ticks: the count word of the cue's own name ("last five seconds"), read from the data. */
+const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, /last (\w+) seconds/))();
 
 /**
  * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
@@ -697,7 +714,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     go(state, ctx, fight, body, next, instead) {
       const own = runnerOwn(fight);
       // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).
-      if (own.leaving) return toGate(state, ctx, fight);
+      if (own.leaving) return toGate(state, ctx, fight, body);
       switch (next) {
         case 'run':
           return beginStep(state, ctx, fight, body, Math.max(0, own.step));
@@ -917,7 +934,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const own = runnerOwn(fight);
     own.attack = '';
     // "No opening while it is running for the gate" (l.550).
-    if (own.leaving) return toGate(state, ctx, fight);
+    if (own.leaving) return toGate(state, ctx, fight, body);
     if (bt.joint(state, ctx, fight, body, 'opening')) return;
     phase(state, ctx, own, 'opening', kitFor(state, ctx).openingS);
     setOpen(state, ctx, fight, true, own.until);
@@ -927,7 +944,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
   function after(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = runnerOwn(fight);
     own.attack = '';
-    if (own.leaving) return toGate(state, ctx, fight);
+    if (own.leaving) return toGate(state, ctx, fight, body);
     if (own.step + 1 >= orderOf(own).length) return open(state, ctx, fight, body);
     restNow(state, ctx, fight, body);
   }
@@ -947,8 +964,10 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * (`sayFight`). Where both are shut the farthest unbars, as l.542 has it, and the ride ends on the nearest
    * free place to it. To undo: the one line that takes `other`.
    */
-  function toGate(state: State, ctx: Ctx, fight: BossFight): void {
+  function toGate(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = runnerOwn(fight);
+    // The gate unbars once a fight: its moment is said on that tick (GATE).
+    if (own.gate === null) sayMoment(ctx, body, GATE);
     const ring = fight.ring!;
     const tick = state.clock.tick;
     const rider = state.rider.pos;
@@ -980,11 +999,17 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           case 'caltrop': {
             // "the caltrops land in the rings and stay ... Recovery: none; the run goes on" (l.558, l.559): the
             // patches lie on their own clock and what follows the attack follows at once.
+            let landed = false;
             for (const id of own.hazards) {
               const h = state.hazards.find((x) => x.id === id);
-              if (h) own.patches.push({ id, until: h.endAt });
+              if (!h) continue;
+              own.patches.push({ id, until: h.endAt });
+              landed = true;
             }
             own.hazards = [];
+            // The family's cue of the caltrops (role.ts, sayCaltrops): "the patch is thrown and lands"
+            // (game-plan/sound/cues.tsv), on the tick "the caltrops land in the rings" (l.558).
+            if (landed) sayCaltrops(ctx, body);
             return after(state, ctx, fight, body);
           }
           case 'flick':
@@ -1115,12 +1140,22 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     // named by the data since DV15), on its way to the gate too (l.542 "with its usual Sprint bursts").
     own.sinceBurst += 1;
     if (own.burstLeft > 0) own.burstLeft -= 1;
+    let bursts = false;
     if (own.sinceBurst >= ctx.ticks(kit.burstEveryS)) {
       own.sinceBurst = 0;
       own.burstLeft = ctx.ticks(kit.burstS);
+      bursts = true;
     }
     // Its gait; a slow of the weapons slows it (LR67).
     const pace = seamsFor(state)?.pace?.(state, ctx, fight, body) ?? own.pace;
+    /**
+     * The burst's moment (game-plan/sound/cues.tsv, "every 5.0 s it bursts to Sprint for 1.0 s, kicking up
+     * dust"; the Gold-Thief's own, "release or travel of Sprint"), on the tick a burst begins.
+     * PICK (l.541 names no burst of a Runner that a land's signature holds to a gait of its own): it is said
+     * only where the body rides the burst at Sprint on this tick; a burst whose time passes under another
+     * gait (RunnerSeams.pace, `own.pace`) kicks up no dust and says nothing.
+     */
+    if (bursts && (pace ?? null) === null) sayMoment(ctx, body, SPRINT, SPRINT_HISS);
     const stride = ((pace ?? (own.burstLeft > 0 ? kit.sprintLs : kit.runLs)) * body.slowMult) / ctx.data.stepHz;
     if (own.phase === 'gate' && own.gate) {
       // It rides for the gate (l.542) and is through it when its body stands at the wall there: where a
@@ -1254,8 +1289,21 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         landingClock(state, own);
         if (own.phase === 'gone') return;
         // The escape clock (l.542): it runs on every live tick on which the Runner can be hit (LR63).
+        const lived = own.lived;
         if (own.phase !== 'start' && body.targetable) own.lived += 1;
         if (!own.leaving && own.lived >= ctx.ticks(kit.escapeS)) own.leaving = true;
+        /**
+         * The escape bar's last seconds (game-plan/sound/cues.tsv, "Runner: escape bar, last five seconds,
+         * one tick": "one tick each time the bar's clock steps, faster as the bar empties"; SOUND.md l.169
+         * "the escape bar's tick is played by the bar's clock, one tick a step").
+         * PICK (the cue's row and SOUND.md l.169 name no length of a step of the bar's clock): a step is a
+         * whole second of the bar's own time (`runner.escape_s` is told in seconds, l.542), so the moment is
+         * said on the tick the bar comes to each whole second left, from the count of seconds the cue's
+         * name holds down to one; on a tick the bar stands (LR63) nothing is said. "faster as the bar
+         * empties" names no rate: not built (a test marked todo holds its place).
+         */
+        const left = ctx.ticks(kit.escapeS) - own.lived;
+        if (own.lived > lived && left > 0 && left <= LAST_SECONDS * ctx.data.stepHz && left % ctx.data.stepHz === 0) sayMoment(ctx, body, LAST);
         // The helpers (l.546), at runner.helpers_at_s (named by the data since DV15).
         if (!own.helped && !own.leaving && own.lived >= ctx.ticks(kit.helpersAtS)) {
           own.helped = true;
@@ -1267,7 +1315,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'run' && own.phase !== 'gate' && tick >= own.until) next(state, ctx, fight, body);
         // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).
-        if (own.leaving && (own.phase === 'run' || own.phase === 'rest' || own.phase === 'opening')) toGate(state, ctx, fight);
+        if (own.leaving && (own.phase === 'run' || own.phase === 'rest' || own.phase === 'opening')) toGate(state, ctx, fight, body);
         // The land's signature may make it shy while it flees with no attack under way. "It never takes
         // away a tell" (l.674): an attack under way is played out first.
         if (!own.leaving && (own.phase === 'run' || own.phase === 'rest')) {
@@ -1361,6 +1409,13 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
             own.spills = partsLost(own.spills, lost, parts, body.maxHp);
             break;
           }
+          /**
+           * The spill's moment (game-plan/sound/cues.tsv, the family coin_spill: "the Runner loses a fifth
+           * of its health"; "A spray of coins spills from a chest onto hard ground"), once a spill.
+           * PICK (l.545 "past the cap a coin event ... spills nothing" names no sound of a fifth lost past
+           * the cap): the moment is the spill's, said for a fifth whose spill paid and for no other.
+           */
+          sayMoment(ctx, body, COINS);
         }
       }
       // The land's signature hears every hit that leaves it alive (beat.ts).
