@@ -2,6 +2,74 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 1:33 PM MT: after T48's landing: the draw cost on main c2535c66, the played check on the landing head, the 3,981,312 bytes named
+
+Branch `agent/packs-t49`, a child of main c2535c667522c30a533a7c697ab913909764f26d (T48, landed 1:14 PM; its
+tree is b004ab62's, f13f8d0b). This entry moves this file alone.
+
+### The draw cost on the landed main of T48 (the owed row)
+
+MEASURED, alone 1:19:45 to 1:31:47 PM (`node tests/doorways/draw-cost-check.mjs`, exit 0 in 722 s; its own
+tsc and build), on main c2535c66. Headless Chrome 159, software drawing, 4 CPUs; the iPad's window;
+judged/la1-1-none-seed-20261202-ipad.json, steps 30,898 to 30,997, 164 to 172 bodies; the state equal to
+Node's at the last step in all 3 runs. Disk 7.1 GB free of 25.
+
+| tree | draw calls a frame | the frame at the 95th (3 runs; the middle) | the mean of the measures | by the body | the frame, mean | the step, mean of each run | the step: median, 95th, worst | over the step's own time, of 300 |
+|---|---|---|---|---|---|---|---|---|
+| main c2535c66, T48 | 30.22 (20 to 45) | 573.00, 537.30, 554.30; 554.30 ms | 554.87 ms | 3.30 ms | 471.42, 453.16, 455.67 ms | 3.78, 3.42, 3.52 ms (3.57) | 3.20, 5.70, 23.70 ms | 1 (run 1; 0 and 0) |
+| main 1fe21cdc, T47 (the entry of 11:40 AM) | 24.22 (14 to 39) | 526.70, 543.80, 487.60; 526.70 ms | 519.37 ms | 3.09 ms | 449.10, 443.52, 435.46 ms | 3.94, 4.13, 4.14 ms (4.07) | 3.70, 6.30, 14.00 ms | 0 |
+
+- THE DRAW CALLS ARE SIX MORE IN EVERY FRAME (the least, the median, the most and the mean each by 6.00;
+  drawElements 3,022 over the 100 where T47 had 2,422): one in four more. WHO DRAWS THEM IS UNKNOWN (not
+  probed): something of T48 that is drawn in every frame of this ride, the same count whatever stands on the
+  field.
+- The frame at the 95th reads 5.2 in a hundred over T47's by the middle and 6.8 by the mean of the three; the
+  three runs stand 6.6 in a hundred apart. The share of the six draw calls in it is UNKNOWN (one measure;
+  the builders share the host).
+- The step of the rules is lighter: its mean 3.57 ms where T47 had 4.07 (12 in a hundred less), the median
+  3.20 for 3.70, the 95th 5.70 for 6.30: the enemies' cure of T48's first piece reads so (STATED as its
+  cause; no test of mine holds it). ONE step of the 300 went over its own time (23.70 ms, in run 1; none in
+  runs 2 and 3; T47 had none, its worst 14.00): UNKNOWN whether the rules' or the machine's.
+- By the lead's ruling of 8:13 AM this row is recorded as it was and holds no landing. NOT RUN: a second
+  measure; `--slow`; `--gpu`; `--beside`.
+
+### The played check on the landing head b004ab62 (the line mailed 12:40 PM)
+
+MEASURED, alone 12:21:51 to 12:39:28 PM, WITHOUT `--write`, all four windows, dist the build of 98c31bf0
+(no file under src differs): the ledger `--check` PASS before and after; the check exit 0: 112 PASS, 0 FAIL
+(9 lines more than a `--write` ride: the rows judged); the tree clean after it. The heavy ride beside its
+land stood 0 bytes apart from the written row in every window (wide 107,497,476; ipad 113,264,640; upright
+118,597,620; sideways 115,550,196): the count is the same to the byte on a second ride. The change by Next:
+the limit 205,340,932, the peak 198,870,148, held between two pictures 3,981,312 bytes (told, not judged);
+by Retry limit and peak 189,563,140, between two pictures 0.
+
+### The 3,981,312 bytes, named (a row, no fault a player meets)
+
+A probe of mine (not committed; /tmp on my machine), MEASURED once on the dist of 98c31bf0, the iPad's
+window, the same road by Next, with every texture made and let go in the first second of the ride begun
+logged with its caller. STATED until a test holds it.
+
+- The lead's clue (1152 by 864 by 4) does not hold: the page's canvas in the iPad's window is 2048 by 1536,
+  and no thing of 1152 by 864 is held at any of the 28 pictures of the record. The sum is a chance.
+- In the first picture of the ride begun (teach_captions): 10 pictures are let go first by a pack's unload
+  (4,500,600 bytes; 1712x414 the largest; WHICH pack is UNKNOWN: my mail of 12:44 PM called them the land's,
+  wrongly: the land's own were gone at the Loadout); the new land is loaded and the new screen's words are
+  made, 52 textures, and the count stands at 198,870,148; THEN 40 textures are let go, 5,980,160 bytes: 37
+  idle word textures of the library's pool (64x64 to 1024x256; `_dropTextures`, 5,193,728 bytes) and 3 glows
+  of 256x256 (the painter's `drain`, 786,432 bytes); 14 more are made after (1,998,848 bytes); the count
+  settles at 194,888,836. The peak less that is 3,981,312.
+- WHO AND WHEN: src/ui/paint.ts, `show`: it lays the new screen, then `drain()`, then `spill(laid)`; `spill`
+  lets every idle texture go at the first new screen after a turn of the holding ("the words of the screen
+  that stood at the turn lie idle only now"). The painter's order by design, held through one laying, never
+  across a picture.
+- THE ROW (for the mapper, under the owner of src/ui/paint.ts, whom I do not know): at a turn of the holding
+  the left screen's idle words and glows (6.0 MB on this road) are let go after the next screen's are made;
+  letting them go before the laying would lower the peak through a change of level by up to 6.0 MB. Worth
+  little: 198.9 of the 290 MB.
+
+OWED: a lord's Victory as a second test of the change (after T48: now); the enemies' cure measured again by
+its own check; `npm run seams` (the lead ran the store seams 7 of 7 on b004ab62).
+
 ## Dec 5, 2026, 12:22 PM MT: T48b: the played check on the trial's head, one clause mended, the played row written
 
 Branch `agent/packs-t48b`, a plain child of trial/t48 98c31bf066807e97d26aa4d96061d89ae910d6db, three commits:
