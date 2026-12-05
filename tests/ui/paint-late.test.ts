@@ -170,13 +170,17 @@ describe('the single pictures fetched inside a ride are counted by the loader', 
     expect(kit.late?.()).toEqual([TWO, THREE]);
   });
 
-  it('the card\'s copy freed at the telling is no fetch: a picture of the list is still the kit\'s, and drawing it counts nothing', async () => {
+  // Since `Kit.card` (the lead's ruling of Dec 4, 2026, 9:22 PM MT) a picture of a ride's list is not freed from
+  // the card; what is freed there is a single picture of a ride told with no list, and that is what is held here.
+  it('the card\'s copy freed at the telling is no fetch: a single picture of a ride told with no list is still the kit\'s, and drawing it counts nothing', async () => {
     const freed: string[] = [];
     const fetched: string[] = [];
     const io = ioOf(fetched);
     const kit = paint.kitOf(MADE_UP, { load: (address) => io.load(address).then((texture) => { texture.source.on('unload', () => { freed.push(address); }); return texture; }), unload: io.unload });
     await kit.ready;
-    await kit.hold!(RUN, [ONE]);
+    kit.ask!(ONE);
+    await kit.asked!();
+    await kit.hold!(RUN);
     expect(freed).toContain(ONE);
     const after = fetched.length;
     await drawn(kit, ONE);
