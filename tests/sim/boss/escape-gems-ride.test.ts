@@ -354,10 +354,11 @@ describe('the gems of a Runner that got away, on a level\'s real field in a play
 // ring's: its caller holds the place to those" (src/sim/contract/modules.ts); the real field's own reads
 // every solid of solidsNear, and since the walls' seam a map's wall and its gates stand in that list, so it
 // keeps a gem the knight's way from the wall's face, where freePlace lets a thing lie against it. The call
-// is the field's, not this folder's: the law is held below as WANTED and NOT SO TODAY (it.fails: the day the
-// field's call reads no wall that test turns red and is made a plain one), beside the control that shows
-// the seat, the same rides on a field with no such call (the frame's own walk by freePlace), where every gem
-// lies at the first place.
+// is the field's, not this folder's: the law was held below as WANTED and NOT SO TODAY (it.fails) until the
+// field's call read no wall. THE MEND IS THE FIELD'S (B ALONG 1, 8b81c94a, Dec 4, 2026: freePlaceAlong reads
+// no wall or gate of a map, as freePlace): with it the law holds and the test is a plain one (the lead's
+// order of 9:45 PM MT), beside the control that shows the seat, the same rides on a field with no such call
+// (the frame's own walk by freePlace), where every gem lies at the first place.
 describe('the first place where a gem may lie (addendum 012, rule 10), on the real field in a played escape', () => {
   const early = (walled: boolean, walkAlone: boolean): { rides: number; gems: number; by: number } => {
     const sum = { rides: 0, gems: 0, by: 0 };
@@ -379,7 +380,7 @@ describe('the first place where a gem may lie (addendum 012, rule 10), on the re
     expect(got.gems).toBe(0);
   }, RIDES_MS);
 
-  it.fails('WANTED BY RULE 10, NOT SO TODAY: on a field with a map\'s wall every gem lies at the first place of its way where one may', () => {
+  it('RULE 10, SO SINCE THE FIELD\'S MEND (B ALONG 1, 8b81c94a): on a field with a map\'s wall every gem lies at the first place of its way where one may', () => {
     const got = early(true, false);
     console.log(`ESCAPE RIDE, THE FIRST PLACE on the fields with a map's wall: ${got.rides} escapes, ${got.gems} gems past a place where one may lie, by at most ${got.by.toFixed(3)} L`);
     expect(got.rides).toBeGreaterThan(0);
