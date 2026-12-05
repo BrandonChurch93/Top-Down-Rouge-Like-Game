@@ -25,6 +25,7 @@ import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
 import { laidBoxOf, laidStrongest } from '../measure';
+import { MOUNT_BAR_ID, mountBar } from '../mount-bar';
 import type { LaidBox } from '../measure';
 import { rowOf } from '../table';
 import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './demo-state';
@@ -1621,6 +1622,83 @@ function numbersNow(): { tick: number; clockS: number; overlay: string; live: nu
   };
 }
 
+/** What mountBarOf moved, as the ride left it: put back by mountBarBack before the ride goes on. */
+let barKept: { hp: number; rider: { x: number; y: number; px: number; py: number }; view: { x: number; y: number }; enemies: Enemy[]; places: { x: number; y: number; px: number; py: number }[] } | null = null;
+
+/**
+ * THE HEALTH BAR UNDER THE MOUNT ON A RIDE, FOR ITS SHEET (mount-bar-still.mjs; the lead's ruling of Dec 5,
+ * 2026, 3:17 PM MT: "A SHEET FIRST, nothing wired: the bar both ways (over and under a pack that presses
+ * him), at full, half and a tenth of health, on the palest and the darkest floor of land 1"). It is the
+ * page's hand on the state for ONE picture, as viewAt is: the bar's way (null: none, the setting off), the
+ * knight's health as a share of his whole (null: the ride's own), the knight, every body and the view moved
+ * by (dx, dy) L from where the ride left them (so that he stands on another floor with the same pack about
+ * him), and whether the bodies are listed. mountBarBack() puts all of it back, and the run is ridden on
+ * only after it. The screen shake is set to nothing while it holds (the picture stands where the facts say).
+ * Gives the bar's box and the knight's place in pixels of the canvas, how many living bodies' rounds meet
+ * the bar's box (the pack that presses him), and the tick.
+ */
+function mountBarOf(way: string | null, hpShare: number | null, dx = 0, dy = 0, bodies = true): { tick: number; clockS: number; overlay: string; pxPerL: number; x: number; y: number; bar: number[] | null; radiusL: number; pressing: number; live: number; hpShare: number; inside: boolean; nearL: number } {
+  const st = need();
+  const me = st.rider;
+  if (!barKept) {
+    barKept = {
+      hp: me.hp, rider: { x: me.pos.x, y: me.pos.y, px: me.prev.x, py: me.prev.y }, view: { x: st.view.x, y: st.view.y }, enemies: st.enemies,
+      places: st.enemies.map((e) => ({ x: e.pos.x, y: e.pos.y, px: e.prev.x, py: e.prev.y })),
+    };
+  }
+  const k = barKept;
+  me.hp = hpShare === null ? k.hp : me.maxHp * hpShare;
+  me.pos.x = k.rider.x + dx; me.pos.y = k.rider.y + dy; me.prev.x = k.rider.px + dx; me.prev.y = k.rider.py + dy;
+  st.view.x = k.view.x + dx; st.view.y = k.view.y + dy;
+  k.enemies.forEach((e, i) => {
+    const p = k.places[i]!;
+    e.pos.x = p.x + dx; e.pos.y = p.y + dy; e.prev.x = p.px + dx; e.prev.y = p.py + dy;
+  });
+  st.enemies = bodies ? k.enemies : [];
+  (scene as unknown as { model: { mountBarDev: string | null } }).model.mountBarDev = way;
+  (scene as LevelView).setScreenShake(0);
+  const v = st.view;
+  const px = Math.max(width / v.w, height / v.h);
+  const plan = mountBar();
+  let bar: number[] | null = null;
+  let pressing = 0;
+  if (plan) {
+    const b = laidBoxOf({ ...blankItem(), kind: 'health', id: MOUNT_BAR_ID, size: plan.radius, value: 1 }, 0, null, { x0: 0, y0: 0, x1: 0, y1: 0 });
+    if (b) {
+      const x0 = me.pos.x + b.x0, x1 = me.pos.x + b.x1, y0 = me.pos.y + plan.below + b.y0, y1 = me.pos.y + plan.below + b.y1;
+      bar = [width / 2 + (x0 - v.x) * px, height / 2 + (y0 - v.y) * px, width / 2 + (x1 - v.x) * px, height / 2 + (y1 - v.y) * px];
+      for (const e of k.enemies) {
+        if (e.gone) continue;
+        const nx = Math.min(Math.max(e.pos.x, x0), x1);
+        const ny = Math.min(Math.max(e.pos.y, y0), y1);
+        if (Math.hypot(e.pos.x - nx, e.pos.y - ny) < e.radius) pressing++;
+      }
+    }
+  }
+  return {
+    tick: st.clock.tick, clockS: st.clock.tick / settingNumber('sim_step_hz'), overlay: st.run.overlay ? st.run.overlay.kind : 'none', pxPerL: px,
+    x: width / 2 + (me.pos.x - v.x) * px, y: height / 2 + (me.pos.y - v.y) * px, bar, radiusL: plan ? plan.radius : 0, pressing,
+    live: k.enemies.filter((e) => !e.gone).length, hpShare: me.maxHp > 0 ? me.hp / me.maxHp : 0,
+    // The nearest thing of the field to the knight's place that is no floor (a prop, a solid, a chest), edge to middle, in L.
+    nearL: Math.min(
+      ...st.field.props.map((p) => Math.hypot(p.pos.x - me.pos.x, p.pos.y - me.pos.y) - p.radius),
+      ...(st.field.solids ?? []).map((o) => Math.hypot(o.shape.x - me.pos.x, o.shape.y - me.pos.y) - o.shape.r - (o.shape.kind === 'capsule' ? Math.hypot(o.shape.hx, o.shape.hy) : 0)),
+      ...st.field.chests.map((c) => Math.hypot(c.pos.x - me.pos.x, c.pos.y - me.pos.y)),
+      Infinity,
+    ),
+    // The whole view on the map's legal ground (an edge the map does not have bounds nothing).
+    inside: ((b) => !b || ((b.x0 === null || v.x - v.w / 2 >= b.x0) && (b.x1 === null || v.x + v.w / 2 <= b.x1) && (b.y0 === null || v.y - v.h / 2 >= b.y0) && (b.y1 === null || v.y + v.h / 2 <= b.y1)))(st.field.bounds),
+  };
+}
+
+/** The ride's own state put back after mountBarOf, the bar gone, the shake the setting's start. */
+function mountBarBack(): void {
+  if (!barKept || !shown) return;
+  mountBarOf(null, null, 0, 0, true);
+  (scene as LevelView).setScreenShake(null);
+  barKept = null;
+}
+
 /** How many of the nearest regulars viewAt names: the page's own, no number of the game. */
 const NEAR_KEPT = 8;
 
@@ -1682,6 +1760,8 @@ const sceneDev = {
   loadNumbers,
   numbersOf,
   numbersNow,
+  mountBarOf,
+  mountBarBack,
   viewAt,
   viewBack,
   loadWallFoot,
