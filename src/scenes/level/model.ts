@@ -98,6 +98,14 @@ interface Effect {
   angle: number;
   /** A burst: the mutation line whose circle the rules laid about the fallen body on the tick of its death (lineAbout). Else absent. */
   line?: string;
+  /**
+   * A number whose body is on the field (O1633; the lead's ruling of Dec 5, 2026, 12:21 PM MT: "while its
+   * body lives a numbers foot starts at the pills top over the BODYS own place, never the blows"): the body's
+   * place of the tick before, as `x`, `y` are its place of this tick (tick, followBodies). Absent: the number
+   * stands still at `x`, `y` (its body is gone, or the hit had none).
+   */
+  px?: number;
+  py?: number;
 }
 
 /** The centre of the picture, in L. */
@@ -749,6 +757,7 @@ export class SceneModel {
       this.ringDiedAt = -1;
     }
     for (const e of events) this.onEvent(state, e);
+    this.followBodies(state);
     // A body that perished at its own live blast (Departure.blast, T48; O1608): kept for its card's strike
     // and recovery (bodies.ts, BlastBody), before the look below forgets the body. The record stays in the
     // state for two ticks; the keeper takes it once.
@@ -1246,6 +1255,28 @@ export class SceneModel {
     fx.overLook = look;
     fx.overForm = form;
     fx.overR = radius;
+  }
+
+  /**
+   * Every number of a body that is on the field takes the body's place of this tick and of the tick before
+   * (Effect.px; O1633): its item then stands at the body's shown place at every picture, so the height it
+   * starts at (numberLift, measured from the body's own place) is over the health mark wherever the body has
+   * walked or been thrown. A number whose body is gone stays where the body was last seen.
+   */
+  private followBodies(state: State): void {
+    for (const fx of this.effects) {
+      if (fx.kind !== 'number' || fx.owner < 0) continue;
+      const body = enemyById(state, fx.owner);
+      if (body && !body.gone) {
+        fx.px = body.prev.x;
+        fx.py = body.prev.y;
+        fx.x = body.pos.x;
+        fx.y = body.pos.y;
+      } else {
+        fx.px = undefined;
+        fx.py = undefined;
+      }
+    }
   }
 
   /** A ring of the scene's own. `life`: its ticks, the ring's one life where none is said (the chest's alone says one). */
@@ -3108,7 +3139,7 @@ export class SceneModel {
   private effect(fx: Effect, now: number, alpha: number, rx: number, ry: number): DrawItem | null {
     if (now - fx.born >= fx.life) return null;
     const t = clamp01((now - fx.born + alpha) / fx.life);
-    const it = this.item(fx.kind, fx.id, fx.follow ? rx : fx.x, fx.follow ? ry : fx.y, fx.size);
+    const it = this.item(fx.kind, fx.id, fx.follow ? rx : fx.px !== undefined ? lerp(fx.px, fx.x, alpha) : fx.x, fx.follow ? ry : fx.py !== undefined ? lerp(fx.py, fx.y, alpha) : fx.y, fx.size);
     it.x2 = fx.x2;
     it.y2 = fx.y2;
     it.look = fx.look;
