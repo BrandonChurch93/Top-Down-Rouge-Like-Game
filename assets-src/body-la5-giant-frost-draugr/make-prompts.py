@@ -16,6 +16,14 @@ DEATH = ('1. Broadsword slips from numb fingers and plants upright in the snow, 
          'extinguishing. 3. Fractures into a short fading spray of ice splinters and snow dust that clears cleanly, leaving no '
          'pool and no loose limbs')
 
+# The lead's ruling of Dec 4, 2026, 8:57 PM MT: "Two words go with every sheet asked from it: blue-skinned (the plan's
+# word, l.172) and the blade clear of both legs. A sheet that tangles again is not kept." The seven sheets asked before
+# the ruling was read (rest take 2, move, entry, opening, flinch, hook-tell, hook-strike) carry the same in their own
+# words ("dark slate-blue frozen skin"; "the broadsword is held CLEAR OF THE LEGS"); every sheet asked after it, and
+# every take again, carries the two by their letter.
+RULED_WORDS = ("It is blue-skinned in every pose: the bare skin of its face, arms, chest and legs is the same deep, dark "
+               "slate blue as in image 1, never brown and never paler. The blade stands clear of both legs in every pose.")
+
 BODY = {
     'id': 'enemy_la5_giant_frost_draugr', 'name': 'Giant Frost Draugr', 'land': 5, 'landName': 'Frostpeak Pass',
     'giantOf': 'Swarmer',
@@ -116,7 +124,8 @@ BODY = {
                         "above the head, raking, the fingers spread, the broadsword swung forward and level at the hip, "
                         "its point toward the right."),
             ('entry-3', "Entry three, planted: both boots set wide apart and flat on the ground line, the shoulders rolled "
-                        "forward, the head pushed forward and level, the broadsword low at the knee, the free hand raised.")),
+                        "forward, the head pushed forward and level, the broadsword held as in image 1, down and back "
+                        "behind the rear boot, the free hand raised.")),
           pick='three keys, the card\'s three poses.'),
         P('rest', 'the rest between attacks', [(176, '1. Hunched forward guard stance, notched broadsword held low at the right knee, clawed left hand raised, cyan eyes fixed ahead. 2. Slow ragged chest heave as ice crackles along the pauldrons, sword tip dipping slightly, eyes steady')],
           B("These two are its rest between attacks; it stands in the same place in both.",
@@ -134,9 +143,11 @@ BODY = {
         P('opening', 'the opening pose, winded', [(177, OPENING)],
           B("These two are the same winded, spent pose, breathing in and breathing out; it is open and does not guard "
             "itself, and it stands in the same place in both.",
-            ('opening-1', "Winded, breath in: both knees bent heavy, the broadsword stood upright in front of it with its "
-                          "point in the ground line and the sword hand resting on its hilt, the free hand gripping its own "
-                          "knee-guard, the back bent, the helm sagging low, the two eyes dim, the chest full."),
+            ('opening-1', "Winded, breath in: both knees bent heavy, the broadsword stood upright a short step ahead of "
+                          "the leading boot with its point in the ground line, the whole blade against the empty "
+                          "background in front of the figure and covering no part of either leg, the sword arm reaching "
+                          "forward with the hand resting on its hilt, the free hand gripping its own knee-guard, the back "
+                          "bent, the helm sagging low, the two eyes dim, the chest full."),
             ('opening-2', "Winded, breath out: the same pose with the chest hollow and the shoulders dropped, the head "
                           "hung lower between them so that the helm hides the face, the eyes two faint dim points.")),
           pick='two keys of the card\'s one held pose: the breath in and the breath out ("chest heaves"); the frost vapour is the effects\'.'),
@@ -146,7 +157,8 @@ BODY = {
                          "head back, the sword arm flung out wide and high behind it so that the broadsword stands out "
                          "against the empty background, the free hand thrown up."),
             ('flinch-2', "Flinch two, the boot stomps: the leading boot stamped down flat and far forward, the knee bent, "
-                         "the body leaned in over it, the broadsword hauled back down in front of the body to the guard.")),
+                         "the body leaned in over it, the broadsword hauled back down to the guard of image 1, beside "
+                         "the hip of the rear leg, its blade down and back behind the rear boot.")),
           pick='two keys, the card\'s two poses.'),
         P('hook-tell', 'the wind-up of the inherited Giant Hook', [(180, 'Tell poses (3): 1. Shifts back onto the right heel, drawing the notched broadsword far behind the hip while the clawed left hand points down the cone, cyan eyes locked. 2. Shoulders twist tight with ice crackling off the blade edge, knees bent low, eyes narrowed. 3. Held coiled slash poise at the rear edge of the cone, sword blade gleaming pale cyan, eyes fierce')],
           B("These three are the wind-up of one heavy sweeping cut of the broadsword toward the right; the boots stay planted "
@@ -170,19 +182,25 @@ BODY = {
         P('hook-recovery', 'the recovery of the inherited Giant Hook', [(180, 'Recovery poses (3, 0.50 s): 1. Sword follows through across the left hip, snow kicking up, eyes tracking. 2. Hauls the heavy blade back to the right side, shoulders rolling, eyes steady. 3. Resumes hunched guard stance, left claw raised, cyan eyes locked')],
           B("These three are the recovery after the cut; it is open, and none of the three looks like a wind-up: the "
             "broadsword is never behind the head and never drawn back behind the hip.",
-            ('hook-recovery-1', "Recovery one, the follow-through: the broadsword swung on past the body and down, its "
-                                "point on the ground line in front of the leading boot on the far side, the body bent "
-                                "over it, the free hand out behind for balance."),
+            ('hook-recovery-1', "Recovery one, the follow-through: the broadsword swung on past the body and down, both "
+                                "arms reaching forward and low, its point on the ground line well ahead of the leading "
+                                "boot, the whole blade against the empty background in front of the figure, the body "
+                                "bent over it, the rear leg stretched out behind for balance."),
             ('hook-recovery-2', "Recovery two, hauling it back: the body half risen, both hands dragging the broadsword "
-                                "back across the front of the thighs, the blade low and level, the shoulders rolling."),
-            ('hook-recovery-3', "Recovery three: the guard stance again, the broadsword low at the knee, the clawed free "
-                                "hand raised, a little lower and more hunched than image 1.")),
+                                "back level at the height of the belt, above the thighs, its point still toward the "
+                                "right, the shoulders rolling."),
+            ('hook-recovery-3', "Recovery three: the guard stance again, the broadsword down and back behind the rear "
+                                "boot as in image 1, the clawed free hand raised, a little lower and more hunched than "
+                                "image 1.")),
+          sheetNote=RULED_WORDS,
           pick='three keys, the card\'s three poses.'),
         P('cry-tell', 'the wind-up of Warcry Rally', [(181, 'Tell poses (3): 1. Plants the broadsword hilt-up in the snow, throwing both shoulders back and spreading the clawed left hand wide, cyan eyes flaring. 2. Tilts the nasal helm skyward, ribcage swelling under the ragged hides, ice dust shaking loose, eyes burning bright. 3. Held peak roar crouch with frost mist swirling around the boots and jaw stretched wide, sword steady, cyan eyes blazing')],
           B("These three are the wind-up of its war cry; it stands in the same place in all three, and in all three the "
-            "broadsword stands upright in front of it, its point in the ground line and its hilt up, and each pose is a "
-            "clearly different silhouette from the one before.",
-            ('cry-tell-1', "Cry one, the sword planted: the sword hand on the hilt of the upright broadsword, both "
+            "broadsword stands upright a short step ahead of its leading boot, its point in the ground line and its hilt "
+            "up, the whole blade against the empty background in front of the figure and covering no part of either leg, "
+            "and each pose is a clearly different silhouette from the one before.",
+            ('cry-tell-1', "Cry one, the sword planted: the sword arm reaching forward, its hand on the hilt of the "
+                           "upright broadsword, both "
                            "shoulders thrown back, the chest out, the clawed free hand flung out wide to the side, the "
                            "fingers spread."),
             ('cry-tell-2', "Cry two, the helm to the sky: the head tipped far back so that the nasal helm points up, the "
@@ -190,34 +208,68 @@ BODY = {
             ('cry-tell-3', "Cry three, held: a deep crouch behind the upright broadsword, the knees wide, the head "
                            "thrust forward and the jaw stretched wide open, the eyes very bright, the free hand clawed "
                            "open beside the head.")),
+          again={2: "Mind this above all, since the last try got it wrong: the last try stood the upright broadsword in "
+                    "front of the rear leg, so that the blade covered the rear boot and part of the rear leg. Set aside "
+                    "the words 'ahead of its leading boot': in every pose of this sheet after the reference pose the "
+                    "planted broadsword stands BEHIND the figure, at the left of it, a clear step to the left of the "
+                    "rear boot, upright, its point in the ground line, with clear empty background between the blade and "
+                    "the rear boot from the hilt down to the ground; the sword arm reaches back and out to its hilt. "
+                    "The blade touches and covers no boot, no shin, no knee and no thigh, and both legs are seen whole. "
+                    "The broadsword stands in that same place in all three poses."},
+          sheetNote=RULED_WORDS,
           pick='three keys, the card\'s three poses; the ice dust and the frost mist are the effects\', not painted.'),
         P('cry-strike', 'the release of Warcry Rally', [(181, 'Strike pose (1): 1. Releases a booming dead warcry as the Shockwave ring expands from 0 to 2.5 L, clawed hand sweeping outward, cyan eyes bright')],
           B("This one is the war cry itself.",
-            ('cry-strike-1', "The cry: risen to its full height behind the upright broadsword, the jaw wide open, the "
-                             "head forward, the clawed free hand swept far out and level toward the right, the fingers "
-                             "spread, the sword hand on the hilt.")),
+            ('cry-strike-1', "The cry: risen to its full height, the broadsword standing upright a short step ahead "
+                             "of its leading boot with its point in the ground line, the whole blade against the empty "
+                             "background and covering no part of either leg, the sword arm reaching forward with the "
+                             "hand on its hilt, the jaw wide open, the head forward, the clawed free hand swept far up "
+                             "and out above the hilt toward the right, the fingers spread.")),
+          again={2: "Mind this above all, since the last try got it wrong: the last try stood the upright broadsword in "
+                    "front of the rear leg, so that the blade covered the rear boot and part of the rear leg. Set aside "
+                    "the words 'ahead of its leading boot': in every pose of this sheet after the reference pose the "
+                    "planted broadsword stands BEHIND the figure, at the left of it, a clear step to the left of the "
+                    "rear boot, upright, its point in the ground line, with clear empty background between the blade and "
+                    "the rear boot from the hilt down to the ground; the sword arm reaches back and out to its hilt. "
+                    "The blade touches and covers no boot, no shin, no knee and no thigh, and both legs are seen whole. "
+                    "The clawed free hand still sweeps far up and out toward the right."},
+          sheetNote=RULED_WORDS,
           pick='the ring is the effects\'; the key is the body at the instant it starts.'),
         P('cry-recovery', 'the recovery of Warcry Rally', [(181, 'Recovery poses (3, 0.6 s): 1. Head drops forward as frost breath clears, right hand gripping the sword hilt again, eyes scanning the entering Draugr. 2. Pulls the broadsword clear of the snow, boots squaring up, eyes tracking the rider. 3. Settles back into guard stance, cyan eyes steady')],
           B("These three are its recovery after the cry; it stands in the same place in all three.",
-            ('cry-recovery-1', "Recovery one, the head drops: the head dropped forward and the jaw shut, both hands on "
-                               "the hilt of the upright broadsword, leaning on it, the shoulders sunk."),
-            ('cry-recovery-2', "Recovery two, the sword pulled clear: the broadsword lifted out, held upright in front "
-                               "of the chest with its point just off the ground line, the boots stepped square under "
-                               "the hips, the head up."),
-            ('cry-recovery-3', "Recovery three: the guard stance again, the broadsword low at the knee, the clawed free "
-                               "hand raised, as image 1.")),
+            ('cry-recovery-1', "Recovery one, the head drops: the broadsword still upright a short step ahead of the "
+                               "leading boot, its blade covering no part of either leg; the head dropped forward and "
+                               "the jaw shut, both arms reaching forward with both hands on its hilt, leaning on it, "
+                               "the shoulders sunk."),
+            ('cry-recovery-2', "Recovery two, the sword pulled clear: the broadsword lifted out of the ground and "
+                               "carried level in the sword hand at the height of the belt, its point toward the right, "
+                               "above the thighs, the boots stepped square under the hips, the head up."),
+            ('cry-recovery-3', "Recovery three: the guard stance again, the broadsword down and back behind the rear "
+                               "boot, the clawed free hand raised, as image 1.")),
+          again={2: "Mind this above all, since the last try got it wrong: the last try stood the upright broadsword in "
+                    "front of the rear leg, so that the blade covered the rear boot and part of the rear leg. Set aside "
+                    "the words 'ahead of its leading boot': in every pose of this sheet after the reference pose the "
+                    "planted broadsword stands BEHIND the figure, at the left of it, a clear step to the left of the "
+                    "rear boot, upright, its point in the ground line, with clear empty background between the blade and "
+                    "the rear boot from the hilt down to the ground; the sword arm reaches back and out to its hilt. "
+                    "The blade touches and covers no boot, no shin, no knee and no thigh, and both legs are seen whole. "
+                    "In recovery one the broadsword still stands planted there: the sword hand alone on its hilt, the "
+                    "body sagging back toward it, the free hand hanging, the head dropped forward. In recovery two it "
+                    "is lifted out and carried level at the height of the belt, above the thighs."},
+          sheetNote=RULED_WORDS,
           pick='three keys, the card\'s three poses.'),
         P('death', 'the death', [(179, DEATH)],
           B("These three are its death; the snow, the ice splinters and the dust are not painted.",
             ('death-1', "Death one, onto the knees: pitched forward onto both knees, both hands open and empty, the "
-                        "broadsword standing upright by itself beside it with its point in the ground line, the head "
+                        "broadsword standing upright by itself a step behind it, apart from the body, with its point in the ground line, the head "
                         "falling forward, the eyes dim."),
             ('death-2', "Death two, face down: fallen flat on its face and chest on the ground line, the arms out in "
                         "front, long pale cracks running across the dark skin of the back and the arms, the eyes dark; "
-                        "the broadsword still standing upright beside it."),
+                        "the broadsword still standing upright where it was."),
             ('death-3', "Death three, the last of it: the same body lying face down, lower and smaller, cracked through "
                         "into a few large pieces that still lie together in its shape, the broadsword fallen flat on "
                         "the ground line beside it.")),
+          sheetNote=RULED_WORDS,
           pick='three keys, the card\'s three poses: the last is the low remains the code fades; the spray of ice splinters, the snow dust and the fade are laid by code and by the effects, not painted into a key ("leaving no pool and no loose limbs": the pieces lie together and fade with the body).'),
     ],
 }

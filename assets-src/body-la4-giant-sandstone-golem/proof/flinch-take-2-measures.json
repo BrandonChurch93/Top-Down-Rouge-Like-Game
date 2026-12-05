@@ -1,0 +1,177 @@
+{
+ "marks": {
+  "rest-1": {
+   "head": [
+    477,
+    355,
+    553,
+    355
+   ],
+   "shield": [
+    632,
+    380,
+    646,
+    617
+   ],
+   "foot": [
+    536,
+    712,
+    687,
+    712
+   ]
+  },
+  "flinch-1": {
+   "head": [
+    446,
+    349,
+    524,
+    349
+   ],
+   "shield": [
+    664.8,
+    377.7,
+    705.5,
+    599
+   ],
+   "foot": [
+    505.4,
+    712.5,
+    657.1,
+    712.5
+   ]
+  },
+  "flinch-2": {
+   "head": [
+    490,
+    395,
+    567.5,
+    395
+   ],
+   "shield": [
+    636.5,
+    414,
+    669.5,
+    637
+   ],
+   "foot": [
+    544,
+    712,
+    701,
+    712
+   ]
+  },
+  "rest-2": {
+   "head": [
+    514,
+    360,
+    590,
+    360
+   ],
+   "shield": [
+    644,
+    407,
+    663,
+    634.5
+   ],
+   "foot": [
+    533,
+    712,
+    676,
+    712
+   ]
+  }
+ },
+ "px": {
+  "rest-1": {
+   "head": 76.0,
+   "shield": 237.4,
+   "foot": 151.0
+  },
+  "flinch-1": {
+   "head": 78.0,
+   "shield": 225.0,
+   "foot": 151.7
+  },
+  "flinch-2": {
+   "head": 77.5,
+   "shield": 225.4,
+   "foot": 157.0
+  },
+  "rest-2": {
+   "head": 76.0,
+   "shield": 228.3,
+   "foot": 143.0
+  }
+ },
+ "flinchAgainstTheRests": {
+  "flinch-1": {
+   "head": {
+    "px": 78.0,
+    "ofRest1": 1.026,
+    "ofRest2": 1.026,
+    "ofTheirMean": 1.026
+   },
+   "shield": {
+    "px": 225.0,
+    "ofRest1": 0.948,
+    "ofRest2": 0.986,
+    "ofTheirMean": 0.966
+   },
+   "foot": {
+    "px": 151.7,
+    "ofRest1": 1.005,
+    "ofRest2": 1.061,
+    "ofTheirMean": 1.032
+   }
+  },
+  "flinch-2": {
+   "head": {
+    "px": 77.5,
+    "ofRest1": 1.02,
+    "ofRest2": 1.02,
+    "ofTheirMean": 1.02
+   },
+   "shield": {
+    "px": 225.4,
+    "ofRest1": 0.949,
+    "ofRest2": 0.987,
+    "ofTheirMean": 0.968
+   },
+   "foot": {
+    "px": 157.0,
+    "ofRest1": 1.04,
+    "ofRest2": 1.098,
+    "ofTheirMean": 1.068
+   }
+  }
+ },
+ "grid": "50 px lines; the marks read on a 10 px grid at 4 and 6 times",
+ "cut": {
+  "tool": "a trial copy of dev/build.py with one more factor a key; NOT in the tree",
+  "sheetFactor": 0.63482,
+  "flinch-1": 1.1,
+  "flinch-2": 1.0,
+  "pxAL": 222.7,
+  "trialKeys": "proof/flinch-take-2-trial/ (flinch-1, flinch-2 and their edge frames as the trial cut them; keys/ holds take 1)"
+ },
+ "flinch1ByTheSheetsOneFactor": {
+  "head": {
+   "px": 70.9,
+   "ofTheirMean": 0.933
+  },
+  "shield": {
+   "px": 204.5,
+   "ofTheirMean": 0.878
+  },
+  "foot": {
+   "px": 137.9,
+   "ofTheirMean": 0.938
+  }
+ },
+ "theRestsApart": {
+  "head": 1.0,
+  "shield": 1.04,
+  "foot": 1.056
+ },
+ "readingError": "about 2 px a mark"
+}

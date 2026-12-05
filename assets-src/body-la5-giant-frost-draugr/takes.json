@@ -25,5 +25,140 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "KEPT as the look, a working picture for the lead's eye before any more of his keys: the same frozen corpse warrior, the broadsword held low in the sword hand with the blade down and back BEHIND the body; both legs are seen whole from the hip to the boot and the blade crosses no part of either. SEEN: he leans further forward and stands wider than in take 1, so the figure is nearly as wide as tall (1186 by 1194 px); the skin is more mottled, brown with pale ice, where take 1 was a more even slate blue. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figure stands apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_rest",
+  "piece": "rest",
+  "take": 2,
+  "at": "Dec 4, 2026, 8:56 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the rest asked again from the look's take 2. SEEN: in the reference pose and in both rests the blade hangs down and back behind the rear boot and crosses no part of either leg; both legs are seen whole; rest two stands a little taller with the chest swelled. FAULT, named: in rest two a soft grey smear lies on the ground line between the blade's point and the rear boot (a cast shadow, asked away). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:57 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: three keys of the dead march, the broadsword trailing down and back behind the body in all three, clear of the legs. FAULT, named: in the passing key the far knee is lifted higher than \"just off the ground line\"; the two steps differ by which leg leads and are near one another in silhouette. MEASURED: the tool gave 2103x748 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:57 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: rising hunched with the blade dragged along the ground behind; at full height with the claw flung up; planted with the blade behind the rear boot. NAMED: in entry two the broadsword is level at the belt as its card asks (\"broadsword swinging forward\"), so the blade lies across the hides at the hips, above the knees; shins, knees and boots are seen whole. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:57 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: both knees bent, the broadsword stood upright at the figure's left with the sword hand on its hilt, the free hand on its own knee-guard, the helm sagging; in the breath out the helm hides the face. The blade stands against the empty background and covers no leg. MEASURED: the tool gave 1914x822 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:57 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: snapped back with the sword flung high behind it against the empty background; then the leading boot stamped down and the blade back behind the rear boot, clear of the legs. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hooktell",
+  "piece": "hook-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:57 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: three clearly different silhouettes: the blade drawn back level with the free hand pointing; the shoulders twisted with the blade up behind the far shoulder; the blade raised high in both hands. The blade crosses no leg in any. MEASURED: the tool gave 2054x766 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hookstrike",
+  "piece": "hook-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:57 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: the cleave, lunged over the leading knee, the blade level at the very front of the figure against the empty background. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hookrecovery",
+  "piece": "hook-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:59 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. Carries the two ruled words by their letter. SEEN: the follow-through with the blade low ahead of the leading boot against the empty background; the blade hauled back level at the belt, above the thighs; the guard again with the blade behind the rear boot. NAMED: in the follow-through the sword hand and the cross-guard stand in front of the leading shin; the blade itself lies on empty background. MEASURED: the tool gave 2129x738 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_crytell",
+  "piece": "cry-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:59 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT (the lead's ruling of Dec 4, 2026, 8:57 PM MT: \"A sheet that tangles again is not kept\"). Carries the two ruled words by their letter. SEEN: the broadsword was asked upright a short step ahead of the leading boot; it stands upright in front of the REAR leg instead (the sword hand is the rear hand), and the blade covers the rear boot in the first two poses and the rear knee and shin in the crouch. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_crystrike",
+  "piece": "cry-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:59 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT (the same ruling). Carries the two ruled words by their letter. SEEN: the cry itself reads well, the claw swept up and out; the upright blade stands in front of the rear boot and covers it. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cryrecovery",
+  "piece": "cry-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:59 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT. Carries the two ruled words by their letter. SEEN: in recovery one the upright broadsword stands between the two legs in front of the body, where the cry's own sheet stands it beside the rear leg: the sword would jump between the cry and its recovery, and the blade touches the inner side of a leg. Recoveries two and three read well. MEASURED: the tool gave 2080x756 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:59 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. Carries the two ruled words by their letter. SEEN: onto both knees with the hands empty and the broadsword standing upright by itself a step behind; face down with the sword still upright; the low remains with the sword fallen flat along the ground line in front of them. FAULT, named: the last key shows the body lower and smaller but hardly cracked into pieces. MEASURED: the tool gave 2048x768 where 16:9 was asked; 6 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_crytell",
+  "piece": "cry-tell",
+  "take": 2,
+  "at": "Dec 4, 2026, 9:00 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. Carries the two ruled words by their letter. SEEN: the broadsword stands planted upright behind the figure, a clear step to the left of the rear boot, with empty background between blade and boot in all; the shoulders thrown back with the claw flung wide; the helm tipped to the sky; the deep crouch with the jaw wide open. FAULT, named: the first figure is not the unchanged reference pose: it already stands with the sword planted, so the sheet is scaled by that figure's height (it stands as the look stands) and its breadth is not the look's. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_crystrike",
+  "piece": "cry-strike",
+  "take": 2,
+  "at": "Dec 4, 2026, 9:00 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. Carries the two ruled words by their letter. SEEN: risen to full height with the jaw wide open and the claw swept far up and out to the right; the broadsword planted upright behind it, clear of the rear boot. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_cryrecovery",
+  "piece": "cry-recovery",
+  "take": 2,
+  "at": "Dec 4, 2026, 9:00 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. Carries the two ruled words by their letter. SEEN: the head dropped with the sword hand on the hilt of the sword still planted behind it, where the cry's own sheets stand it; the sword lifted out and carried level at the belt; the guard again with the blade behind the rear boot. NAMED: in recovery two the level blade lies across the hides at the hips, above the knees; shins, knees and boots are seen whole. MEASURED: the tool gave 2089x753 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
  }
 ]

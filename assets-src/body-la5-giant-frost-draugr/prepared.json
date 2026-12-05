@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 3 made, of look, rest; no key is cut and no part.json stands",
+ "state": "IN TAKES: 18 made, of cry-recovery, cry-strike, cry-tell, death, entry, flinch, hook-recovery, hook-strike, hook-tell, look, move, opening, rest; no key is cut and no part.json stands",
  "id": "enemy_la5_giant_frost_draugr",
  "name": "Giant Frost Draugr",
  "land": 5,
@@ -543,6 +543,24 @@
    "piece": "rest",
    "take": 2,
    "adds": "Mind this above all, since the last try got it wrong: the last try copied a reference pose whose blade lay across its own legs, and in both rests the blade crossed a knee, a shin or a boot. Image 1 now holds the broadsword down and back BEHIND the body, free of the legs. In rest one the broadsword hangs exactly as in image 1, low beside the knee of the rear leg, its blade pointing down and back behind the rear boot and not in front; in rest two only its point dips to touch the ground line behind the rear heel. In both rests the blade crosses no part of either leg and both legs are seen whole."
+  },
+  {
+   "file": "t2_crytell",
+   "piece": "cry-tell",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try stood the upright broadsword in front of the rear leg, so that the blade covered the rear boot and part of the rear leg. Set aside the words 'ahead of its leading boot': in every pose of this sheet after the reference pose the planted broadsword stands BEHIND the figure, at the left of it, a clear step to the left of the rear boot, upright, its point in the ground line, with clear empty background between the blade and the rear boot from the hilt down to the ground; the sword arm reaches back and out to its hilt. The blade touches and covers no boot, no shin, no knee and no thigh, and both legs are seen whole. The broadsword stands in that same place in all three poses."
+  },
+  {
+   "file": "t2_crystrike",
+   "piece": "cry-strike",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try stood the upright broadsword in front of the rear leg, so that the blade covered the rear boot and part of the rear leg. Set aside the words 'ahead of its leading boot': in every pose of this sheet after the reference pose the planted broadsword stands BEHIND the figure, at the left of it, a clear step to the left of the rear boot, upright, its point in the ground line, with clear empty background between the blade and the rear boot from the hilt down to the ground; the sword arm reaches back and out to its hilt. The blade touches and covers no boot, no shin, no knee and no thigh, and both legs are seen whole. The clawed free hand still sweeps far up and out toward the right."
+  },
+  {
+   "file": "t2_cryrecovery",
+   "piece": "cry-recovery",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try stood the upright broadsword in front of the rear leg, so that the blade covered the rear boot and part of the rear leg. Set aside the words 'ahead of its leading boot': in every pose of this sheet after the reference pose the planted broadsword stands BEHIND the figure, at the left of it, a clear step to the left of the rear boot, upright, its point in the ground line, with clear empty background between the blade and the rear boot from the hilt down to the ground; the sword arm reaches back and out to its hilt. The blade touches and covers no boot, no shin, no knee and no thigh, and both legs are seen whole. In recovery one the broadsword still stands planted there: the sword hand alone on its hilt, the body sagging back toward it, the free hand hanging, the head dropped forward. In recovery two it is lifted out and carried level at the height of the belt, above the thighs."
   }
  ],
  "made": [
@@ -616,6 +634,351 @@
    "sha256": "295e04ad23c10d007a5a94cb9a71da7ebc190291bc09200207551a907e4ddf73",
    "kept": true,
    "why": "KEPT as the look, a working picture for the lead's eye before any more of his keys: the same frozen corpse warrior, the broadsword held low in the sword hand with the blade down and back BEHIND the body; both legs are seen whole from the hip to the boot and the blade crosses no part of either. SEEN: he leans further forward and stands wider than in take 1, so the figure is nearly as wide as tall (1186 by 1194 px); the skin is more mottled, brown with pale ice, where take 1 was a more even slate blue. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figure stands apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_rest",
+   "piece": "rest",
+   "take": 2,
+   "at": "Dec 4, 2026, 8:56 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_rest",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1349371,
+   "sha256": "7e9c342179239e87b7e609ce6f17cacab0710be68d5e1aa3c01116b899a1aaed",
+   "kept": true,
+   "why": "KEPT: the rest asked again from the look's take 2. SEEN: in the reference pose and in both rests the blade hangs down and back behind the rear boot and crosses no part of either leg; both legs are seen whole; rest two stands a little taller with the chest swelled. FAULT, named: in rest two a soft grey smear lies on the ground line between the blade's point and the rear boot (a cast shadow, asked away). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:57 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2103,
+   "h": 748,
+   "bytes": 1307125,
+   "sha256": "42bc013c44d03cbe36fff640350f9ba494771a4cddac79d4a89a0860ea21daa4",
+   "kept": true,
+   "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: three keys of the dead march, the broadsword trailing down and back behind the body in all three, clear of the legs. FAULT, named: in the passing key the far knee is lifted higher than \"just off the ground line\"; the two steps differ by which leg leads and are near one another in silhouette. MEASURED: the tool gave 2103x748 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:57 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1283140,
+   "sha256": "14d91309bcf93c545e030b910ac0d0d6be916aed64069d3987a3fba3f8631b4f",
+   "kept": true,
+   "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: rising hunched with the blade dragged along the ground behind; at full height with the claw flung up; planted with the blade behind the rear boot. NAMED: in entry two the broadsword is level at the belt as its card asks (\"broadsword swinging forward\"), so the blade lies across the hides at the hips, above the knees; shins, knees and boots are seen whole. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:57 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1914,
+   "h": 822,
+   "bytes": 1497362,
+   "sha256": "49b79f06eed00c22d62a231cf2d5e0208961c9d5d2a2a0ba8bd0761e9e1a46b0",
+   "kept": true,
+   "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: both knees bent, the broadsword stood upright at the figure's left with the sword hand on its hilt, the free hand on its own knee-guard, the helm sagging; in the breath out the helm hides the face. The blade stands against the empty background and covers no leg. MEASURED: the tool gave 1914x822 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:57 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1408760,
+   "sha256": "791ea6176ef4b3b6f23993202304a9ccd043825607b4872af879a06368db8ca5",
+   "kept": true,
+   "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: snapped back with the sword flung high behind it against the empty background; then the leading boot stamped down and the blade back behind the rear boot, clear of the legs. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hooktell",
+   "piece": "hook-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:57 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hooktell",
+   "w": 2054,
+   "h": 766,
+   "bytes": 1425598,
+   "sha256": "40b32ae1b71aad3486f2e06e5e50794b41b5d2f3224bf07148f3a73452cc24bf",
+   "kept": true,
+   "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: three clearly different silhouettes: the blade drawn back level with the free hand pointing; the shoulders twisted with the blade up behind the far shoulder; the blade raised high in both hands. The blade crosses no leg in any. MEASURED: the tool gave 2054x766 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookstrike",
+   "piece": "hook-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:57 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hookstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1035832,
+   "sha256": "e7fa041a0e8e28488e1bdaad09f0525ded83a57205379b232ddfedc5f6316175",
+   "kept": true,
+   "why": "Asked before the lead's ruling of 8:57 PM MT was read, so it carries the two ruled words in its own (\"dark slate-blue frozen skin\"; \"the broadsword is held CLEAR OF THE LEGS\"). KEPT. SEEN: the cleave, lunged over the leading knee, the blade level at the very front of the figure against the empty background. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookrecovery",
+   "piece": "hook-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:59 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hookrecovery",
+   "w": 2129,
+   "h": 738,
+   "bytes": 1197895,
+   "sha256": "6957ab536bc6f2549a97cde63feae92886d94135dc7ef5f59c31fe389f9a972f",
+   "kept": true,
+   "why": "KEPT. Carries the two ruled words by their letter. SEEN: the follow-through with the blade low ahead of the leading boot against the empty background; the blade hauled back level at the belt, above the thighs; the guard again with the blade behind the rear boot. NAMED: in the follow-through the sword hand and the cross-guard stand in front of the leading shin; the blade itself lies on empty background. MEASURED: the tool gave 2129x738 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crytell",
+   "piece": "cry-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:59 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_crytell",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1114002,
+   "sha256": "22b9bcb4ccc7dcf5f2a040a6554926506816b1402a2d578269e96c01299bcd65",
+   "kept": false,
+   "why": "NOT KEPT (the lead's ruling of Dec 4, 2026, 8:57 PM MT: \"A sheet that tangles again is not kept\"). Carries the two ruled words by their letter. SEEN: the broadsword was asked upright a short step ahead of the leading boot; it stands upright in front of the REAR leg instead (the sword hand is the rear hand), and the blade covers the rear boot in the first two poses and the rear knee and shin in the crouch. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crystrike",
+   "piece": "cry-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:59 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_crystrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1469119,
+   "sha256": "82b4bb9c414802ca56e58566fca37761845d7df573355dac640f3f269c4d6bdf",
+   "kept": false,
+   "why": "NOT KEPT (the same ruling). Carries the two ruled words by their letter. SEEN: the cry itself reads well, the claw swept up and out; the upright blade stands in front of the rear boot and covers it. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cryrecovery",
+   "piece": "cry-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:59 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cryrecovery",
+   "w": 2080,
+   "h": 756,
+   "bytes": 1463197,
+   "sha256": "a021faba1b364dc2775d9acecf9919e0b769d5958577b16e1d05306a63465dd5",
+   "kept": false,
+   "why": "NOT KEPT. Carries the two ruled words by their letter. SEEN: in recovery one the upright broadsword stands between the two legs in front of the body, where the cry's own sheet stands it beside the rear leg: the sword would jump between the cry and its recovery, and the blade touches the inner side of a leg. Recoveries two and three read well. MEASURED: the tool gave 2080x756 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:59 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1546050,
+   "sha256": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152",
+   "kept": true,
+   "why": "KEPT. Carries the two ruled words by their letter. SEEN: onto both knees with the hands empty and the broadsword standing upright by itself a step behind; face down with the sword still upright; the low remains with the sword fallen flat along the ground line in front of them. FAULT, named: the last key shows the body lower and smaller but hardly cracked into pieces. MEASURED: the tool gave 2048x768 where 16:9 was asked; 6 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_crytell",
+   "piece": "cry-tell",
+   "take": 2,
+   "at": "Dec 4, 2026, 9:00 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_crytell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1722828,
+   "sha256": "9c185168427f37e4cd6315601a9ed852307d42a246a13044f4a5892626d248be",
+   "kept": true,
+   "why": "KEPT. Carries the two ruled words by their letter. SEEN: the broadsword stands planted upright behind the figure, a clear step to the left of the rear boot, with empty background between blade and boot in all; the shoulders thrown back with the claw flung wide; the helm tipped to the sky; the deep crouch with the jaw wide open. FAULT, named: the first figure is not the unchanged reference pose: it already stands with the sword planted, so the sheet is scaled by that figure's height (it stands as the look stands) and its breadth is not the look's. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_crystrike",
+   "piece": "cry-strike",
+   "take": 2,
+   "at": "Dec 4, 2026, 9:00 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_crystrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1549359,
+   "sha256": "e139fcf23a149ac88b27b0b20144197b04489aa9627268c7b5933712df7114a9",
+   "kept": true,
+   "why": "KEPT. Carries the two ruled words by their letter. SEEN: risen to full height with the jaw wide open and the claw swept far up and out to the right; the broadsword planted upright behind it, clear of the rear boot. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_cryrecovery",
+   "piece": "cry-recovery",
+   "take": 2,
+   "at": "Dec 4, 2026, 9:00 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-frost-draugr-crop.png",
+    "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_cryrecovery",
+   "w": 2089,
+   "h": 753,
+   "bytes": 1442382,
+   "sha256": "6cbce59fb7d5cd74ef1c0ab5f8ae86e15bdd88609fd05765fd4b24288f7a7d01",
+   "kept": true,
+   "why": "KEPT. Carries the two ruled words by their letter. SEEN: the head dropped with the sword hand on the hilt of the sword still planted behind it, where the cry's own sheets stand it; the sword lifted out and carried level at the belt; the guard again with the blade behind the rear boot. NAMED: in recovery two the level blade lies across the hides at the hips, above the knees; shins, knees and boots are seen whole. MEASURED: the tool gave 2089x753 where 16:9 was asked; 4 figures stand apart (islands of paint of 4,000 px or more); no solid pixel on a canvas edge."
   }
  ],
  "keys": [
