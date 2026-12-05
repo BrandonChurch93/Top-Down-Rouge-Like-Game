@@ -38,6 +38,12 @@ spec = importlib.util.spec_from_file_location('outline_proof', os.path.join(HERE
 O = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(O)
 
+# the floors' own maker (assets-src/body-ice/painted-proof.py, `floors`): its search of a still for the palest and the darkest
+# cut is called here for the cuts a L larger and a L smaller, and typed nowhere again
+spec = importlib.util.spec_from_file_location('painted_proof', os.path.join(ROOT, 'assets-src', 'body-ice', 'painted-proof.py'))
+P = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(P)
+
 OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'judge')
 LINE = 3.0   # STATED: game-plan/BALANCE-feel.md l.217, the number reported
 GATE = 2.0   # PICK of the lead's, Dec 4, 2026, 2:47 PM MT: the gate of a body with the dark edge alone
@@ -52,6 +58,17 @@ SAME = 4
 # body with no made rim 2. PICK of the judge's own, marked: 6 for a body of the form `elite` (the 5 measured and one more);
 # the 4 stands for every other. To undo: this line and its use below.
 SAME_MADE_RIM = 6
+# THE WHOLE FLOOR (the lead, Dec 5, 2026, 2:15 AM MT: "a gate held by 0.08 on an unkept cut is not held"): the two places of a
+# cut are two places; a body stands anywhere. So the same laying and the same sum are made at every place of a grid over the
+# WHOLE still of the window's painted floor (the picture the cut was taken from, by its sha256), and the lowest is the body's
+# number of that window: no cut's size or place can move it. The judge's own, no number of the game: the grid's step in L, and
+# how near the still's middle a body's box may come (the knight's stand-in and his marks stand there: painted-proof.py CLEAR_L).
+SWEEP_STEP_L = 0.5
+SWEEP_CLEAR_L = 2.0
+# THE CUT A L LARGER AND A L SMALLER (the lead, the same mail: "say which of the five would fall under 2.0 on a floor cut 1 L
+# larger or smaller"): the same search of the same still at the cut's side less this and more this, the nine patches laid on
+# each as on the cut itself. They gate as the cut does. The judge's own, no number of the game.
+BESIDE_L = 1.0
 
 
 def edges_sha(part):
@@ -89,7 +106,33 @@ def main():
     M = {'tree': S.tree(), 'browser': said['browser'], 'drawing': said['drawing'], 'seed': said['seed'], 'strength': strength,
          'line': LINE, 'gate': GATE, 'reachPx': O.REACH, 'bare': O.BARE, 'patches': O.GRID * O.GRID, 'windows': said['windows'], 'floors': O.FLOORS,
          'land': floors[said['windows'][0]][O.FLOORS[0]]['land'], 'notJudged': {'why': 'not of the land whose painted floor this is', 'bodies': said.get('notOfLand', [])}, 'floorPictures': {w: {f: floors[w][f]['pictureSha256'] for f in O.FLOORS} for w in said['windows']}, 'bodies': {}}
-    under_gate, under_line, worst_check, count = [], [], 0, 0
+    under_gate, under_line, worst_check, count, sweeps, besides, under_whole = [], [], 0, 0, 0, 0, []
+    # the whole still of each window's painted floor, the picture its cuts were taken from, by its sha256
+    stills, beside = {}, {}
+    for window in said['windows']:
+        one = floors[window][O.FLOORS[0]]
+        raw = open(os.path.join(ROOT, one['picture']), 'rb').read()
+        if hashlib.sha256(raw).hexdigest() != one['pictureSha256'] or any(floors[window][f]['pictureSha256'] != one['pictureSha256'] for f in O.FLOORS):
+            sys.exit(f"STOPPED: {one['picture']} is not the floor's still its cuts name")
+        stills[window] = np.asarray(Image.open(io.BytesIO(raw)).convert('RGB'), dtype=np.float64)
+        if any('cutL' not in floors[window][f] or 'midPx' not in floors[window][f] for f in O.FLOORS):
+            sys.exit(f"STOPPED: {said['floors']} does not say its cut's side in L and its middle: the judge's floors are made by `python3 assets-src/body-ice/painted-proof.py floors <folder>` and by no other script (a cut of another side moves every number: MEASURED Dec 5, 2026, the ice's cut of 7.0 L against this one's)")
+        cut_l = floors[window][O.FLOORS[0]]['cutL']
+        beside[window] = {}
+        for name, side_l in (('smaller', cut_l - BESIDE_L), ('larger', cut_l + BESIDE_L)):
+            side, _, rows = P.places(stills[window], one['pxPerL'], side_l)
+            if not rows:
+                sys.exit(f'STOPPED: {window}: no cut of {side_l:g} L lies in the still')
+            beside[window][name] = {'sideL': side_l, 'sidePx': side, 'cuts': {f: {'placePx': [x, y], 'px': stills[window][y:y + side, x:x + side]} for f, (_, x, y) in (('palest', rows[-1]), ('darkest', rows[0]))}}
+    # WHAT WAS READ, so that a moved number names its cause (the lead, Dec 5, 2026, 2:15 AM MT): the floor's cut of each window
+    # and place (its side in px and in L, its corner in the still), and the tick the bodies were read at
+    M['tick'] = said.get('tick', 0)
+    M['cuts'] = {w: {f: {'sidePx': floors[w][f]['sidePx'], 'sideL': floors[w][f]['cutL'], 'midPx': floors[w][f]['midPx'], 'placePx': floors[w][f]['placePx'], 'file': floors[w][f]['file']} for f in O.FLOORS} for w in said['windows']}
+    M['besideL'] = BESIDE_L
+    M['cutsBeside'] = {w: {n: {'sideL': b['sideL'], 'sidePx': b['sidePx'], **{f: b['cuts'][f]['placePx'] for f in O.FLOORS}} for n, b in beside[w].items()} for w in said['windows']}
+    M['whole'] = {'stepL': SWEEP_STEP_L, 'clearL': SWEEP_CLEAR_L, 'what': "every place of the grid over the whole still of the window's painted floor where the body's box lies inside the still and clear of its middle; the lowest is the window's number"}
+    for w in said['windows']:
+        print('READ ' + S.WINDOWS[w] + ', tick ' + str(M['tick']) + ': ' + '; '.join(f"the {f} cut {M['cuts'][w][f]['sidePx']} px a side ({M['cuts'][w][f]['sideL']:.2f} L) at ({M['cuts'][w][f]['placePx'][0]}, {M['cuts'][w][f]['placePx'][1]}) of the still" for f in O.FLOORS))
     worst_at = ''
     over_same = []
     for b in said['bodies']:
@@ -110,6 +153,15 @@ def main():
             w_rec = {'pxPerL': ones[(body, 'pair', 'sbe', window, 'black')]['pxPerL'], 'contourPx': int(contour.sum()), 'edgeFrames': ones[(body, 'pair', 'sbe', window, 'black')]['edges']}
             if w_rec['edgeFrames'] < 1:
                 sys.exit(f'STOPPED: {body}, {window}: the painter laid no frame of the outline')
+            def number(under, y, x):
+                """The plan's sum for the body laid with its box's corner at (y, x) of the picture `under`: what is laid, and the 10th of 100 of its contour's contrasts."""
+                laid = np.clip(np.round(k + under[y:y + a.shape[0], x:x + a.shape[1]] * (1 - a[..., None])), 0, 255)
+                L = O.lum(laid)
+                hi = ndimage.maximum_filter(np.where(ink, L, -1.0), size=2 * O.REACH + 1)
+                lo = ndimage.minimum_filter(np.where(ink, L, 9.0), size=2 * O.REACH + 1)
+                c = np.maximum(O.ratio(hi, L[iy, ix]), O.ratio(lo, L[iy, ix]))[contour]
+                return laid, float(np.percentile(c, 10))
+
             for floor in O.FLOORS:
                 whole = np.asarray(Image.open(os.path.join(ROOT, floors[window][floor]['file'])).convert('RGB'), dtype=np.float64)
                 h, w = a.shape
@@ -118,7 +170,7 @@ def main():
                 for gy in range(O.GRID):
                     for gx in range(O.GRID):
                         y, x = round(gy * (whole.shape[0] - h) / (O.GRID - 1)), round(gx * (whole.shape[1] - w) / (O.GRID - 1))
-                        laid = np.clip(np.round(k + whole[y:y + h, x:x + w] * (1 - a[..., None])), 0, 255)
+                        laid, p10 = number(whole, y, x)
                         if (y, x) == (cy, cx):
                             here = float(np.abs(laid - pic(ones[(body, 'pair', 'sbe', window, floor)])).max())
                             if here > worst_check:
@@ -127,11 +179,7 @@ def main():
                             worst_check = max(worst_check, rec['check'])
                             if here > (SAME_MADE_RIM if b['form'] == 'elite' else SAME):
                                 over_same.append(f'{body}, {S.WINDOWS[window]}, the {floor} place: {here:.0f} of 255')
-                        L = O.lum(laid)
-                        hi = ndimage.maximum_filter(np.where(ink, L, -1.0), size=2 * O.REACH + 1)
-                        lo = ndimage.minimum_filter(np.where(ink, L, 9.0), size=2 * O.REACH + 1)
-                        c = np.maximum(O.ratio(hi, L[iy, ix]), O.ratio(lo, L[iy, ix]))[contour]
-                        p10s.append(float(np.percentile(c, 10)))
+                        p10s.append(p10)
                 worst = min(p10s)
                 count += 1
                 w_rec[floor] = {'worst': worst, 'best': max(p10s), 'patches': p10s}
@@ -139,15 +187,53 @@ def main():
                     under_gate.append(f'{body}, {S.WINDOWS[window]}, the {floor} place: {worst:.2f}')
                 if worst < LINE:
                     under_line.append(f'{body}, {window}, {floor}')
+            # the cut a L smaller and a L larger, by the same search of the same still: the nine patches on each, the worst
+            w_rec['beside'] = {}
+            for name, cut in beside[window].items():
+                w_rec['beside'][name] = {}
+                for floor in O.FLOORS:
+                    under = cut['cuts'][floor]['px']
+                    h, w = a.shape
+                    nine = [number(under, round(gy * (under.shape[0] - h) / (O.GRID - 1)), round(gx * (under.shape[1] - w) / (O.GRID - 1)))[1] for gy in range(O.GRID) for gx in range(O.GRID)]
+                    w_rec['beside'][name][floor] = min(nine)
+                    besides += 1
+                    if min(nine) < GATE:
+                        under_gate.append(f"{body}, {S.WINDOWS[window]}, the {floor} place of the cut a L {name} ({cut['sideL']:g} L): {min(nine):.2f}")
+            # the whole floor of the window: every place of the grid where the body's box lies inside the still and clear of its middle
+            still = stills[window]
+            pxl = w_rec['pxPerL']
+            step, clear = max(1, round(SWEEP_STEP_L * pxl)), SWEEP_CLEAR_L * pxl
+            h, w = a.shape
+            H, W = still.shape[:2]
+            found = []
+            for y in range(0, H - h + 1, step):
+                for x in range(0, W - w + 1, step):
+                    if x < W / 2 + clear and x + w > W / 2 - clear and y < H / 2 + clear and y + h > H / 2 - clear:
+                        continue
+                    found.append((number(still, y, x)[1], x, y))
+            if not found:
+                sys.exit(f'STOPPED: {body}, {window}: no place of the whole floor holds its box')
+            found.sort()
+            w_rec['whole'] = {'worst': found[0][0], 'atPx': [found[0][1], found[0][2]], 'boxPx': [w, h], 'places': len(found), 'under': sum(1 for f in found if f[0] < GATE), 'best': found[-1][0]}
+            sweeps += 1
+            w_rec['whole']['underAt'] = [[f[1], f[2], f[0]] for f in found if f[0] < GATE]
+            if found[0][0] < GATE:
+                under_whole.append(f'{body}, {window}')
+                print(f"NAMED {body}, {S.WINDOWS[window]}, the whole floor: {found[0][0]:.2f} at ({found[0][1]}, {found[0][2]}) of the still, {w_rec['whole']['under']} of {len(found)} places under the gate")
             rec['windows'][window] = w_rec
         M['bodies'][body] = rec
-        print(f"MEASURED {body} (laying against the game's still: {rec['check']:.0f} of 255): " + '; '.join(f"{S.WINDOWS[w]} " + ', '.join(f"{f} {rec['windows'][w][f]['worst']:.2f}" for f in O.FLOORS) for w in said['windows']))
+        print(f"MEASURED {body} (laying against the game's still: {rec['check']:.0f} of 255): " + '; '.join(f"{S.WINDOWS[w]} " + ', '.join(f"{f} {rec['windows'][w][f]['worst']:.2f}" for f in O.FLOORS) + ', a L smaller ' + '/'.join(f"{rec['windows'][w]['beside']['smaller'][f]:.2f}" for f in O.FLOORS) + ', a L larger ' + '/'.join(f"{rec['windows'][w]['beside']['larger'][f]:.2f}" for f in O.FLOORS) + f", the whole floor {rec['windows'][w]['whole']['worst']:.2f} ({rec['windows'][w]['whole']['places']} places)" for w in said['windows']))
     if over_same:
         sys.exit(f'STOPPED: the measure\'s own laying parts from the game\'s own still of the middle patch by more than {SAME} of 255 in a channel ({SAME_MADE_RIM} for an elite with its made rim):\n  ' + '\n  '.join(over_same))
     M['same'], M['sameMadeRim'], M['checkWorstAt'] = SAME, SAME_MADE_RIM, worst_at
     M['checkWorst'], M['numbers'], M['underLine'], M['underGate'] = worst_check, count, under_line, under_gate
     low = min((r['windows'][w][f]['worst'], b, w, f) for b, r in M['bodies'].items() for w in said['windows'] for f in O.FLOORS)
     M['lowest'] = {'worst': low[0], 'body': low[1], 'window': low[2], 'floor': low[3]}
+    lw = min((r['windows'][w]['whole']['worst'], b, w) for b, r in M['bodies'].items() for w in said['windows'])
+    M['lowestWhole'] = {'worst': lw[0], 'body': lw[1], 'window': lw[2], 'atPx': M['bodies'][lw[1]]['windows'][lw[2]]['whole']['atPx']}
+    M['sweeps'], M['besides'], M['underGateWhole'] = sweeps, besides, under_whole
+    lb = min((r['windows'][w]['beside'][n][f], b, w, n, f) for b, r in M['bodies'].items() for w in said['windows'] for n in ('smaller', 'larger') for f in O.FLOORS)
+    M['lowestBeside'] = {'worst': lb[0], 'body': lb[1], 'window': lb[2], 'cut': lb[3], 'floor': lb[4]}
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
     with open(os.path.join(HERE, 'proof', 'outline-judge.json'), 'w') as f:
         json.dump(M, f, indent=1)
@@ -155,6 +241,9 @@ def main():
     print(f"MEASURED, the standing pale line at the strength {strength}: {len(M['bodies'])} bodies, {count} numbers (a body, a window, a place of the floor; each the worst of {O.GRID * O.GRID} patches); "
           f"the lowest {low[0]:.2f} ({low[1]}, {S.WINDOWS[low[2]]}, the {low[3]} place); under the reported line {LINE:g}: {len(under_line)}; under the gate {GATE:g}: {len(under_gate)}; "
           f"the laying against the game's own still: at most {worst_check:.0f} of 255")
+    print(f"MEASURED, the cut a L smaller and a L larger: {besides} numbers; the lowest {lb[0]:.2f} ({lb[1]}, {S.WINDOWS[lb[2]]}, the {lb[4]} place of the cut a L {lb[3]})")
+    print(f"MEASURED, the whole floor: {len(under_whole)} of {sweeps} (a body, a window) hold a place under the gate {GATE:g}, NAMED above and in the file (underGateWhole): the judge does not stop on them, its test holds their list")
+    print(f"MEASURED, the whole floor: {sweeps} numbers (a body, a window), each the lowest of every place of a grid {SWEEP_STEP_L:g} L apart over the window's whole still; the lowest {lw[0]:.2f} ({lw[1]}, {S.WINDOWS[lw[2]]}, at ({M['lowestWhole']['atPx'][0]}, {M['lowestWhole']['atPx'][1]}) of the still)")
     if under_gate:
         sys.exit('UNDER THE GATE, not to be packed before the lead has looked:\n  ' + '\n  '.join(under_gate))
 
