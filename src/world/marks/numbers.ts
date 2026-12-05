@@ -688,52 +688,35 @@ export function dropCard(): DropRead | null {
 // three widths of the dark edge (6 px there); a cue's arcs start 8 degrees on.
 export const CUE = { arcs: 3, arcDeg: 70, firstDeg: 8, widthInDarks: 3 } as const;
 
-// PICK 51 (research/round6/tools/mark_paint.py l.375 and l.376, fixture FX9-4: "Cut an arrival notch into the
-// outer lip of one arc, not a fourth arc", `s.poly([s.radius(.36, 37), s.radius(.265, 44), s.radius(.36,
-// 51)], ink=0)` on the arcs of l.373 and l.374, 18 px wide at 96.4 px to the L from 8 degrees on;
-// game-plan/LEAD-RULINGS.md l.219, LR162: "The spawn mark has three separated arcs and a hollow lip notch";
-// l.415, LR328 (10): the dashed entry mark and the neutral spawn mark "name one mark ... drawn as LR162
-// words it"; GAME-PLAN-settings.md l.186 "a hollow arrival notch"): THE NOTCH OF THE ENTRY MARK, as shares
-// of the mark's own line, so that a mark of any size wears the same notch.
-//   `arc`: the arc that wears it, counted from the first (the fixture's: the first).
-//   `mouth`: its breadth at the lip, a share of the arc's turn (14 of 70 degrees).
-//   `deep`: how far its tip lies under the lip, a share of the line's width (0.36 L less 0.265 L of a line
-//     18 px wide at 96.4 px to the L; the fixture's polygon starts 0.01 L outside the lip, which cuts nothing).
-//   It stands at the arc's MIDDLE (the fixture's stands a degree beside it: 44 of 8 to 78).
-//   `steps`: the stairs its two sides are laid in (boxes alone: no new shape is asked of the scene), an odd
-//     count so that one stands under the tip; the painter's own, no line gives it.
-//   `least`: the thinnest the pale line is laid under the notch, a share of the dark edge's width; thinner,
-//     it is left out (under the tip): the painter's own, no line gives it.
-// The graphite edge runs round it (LR162, "Use neutral paired edges on floor segments"; the fixture makes
-// its edges from the cut shape, so its pale line dips under the notch and parts at the tip): the pale line
-// keeps the dark edge's width from the notch's sides, thinner the deeper the notch, and is gone under the tip.
-//   `inGame`: whether the game's own entry marks wear it. FALSE until the lead's yes (his ruling of Dec 5,
-//     2026, 3:56 AM MT, point 3: "TO ME FIRST, each: I look before one is wired into the game"): the entry
-//     mark is in the game since MARKS 6, so a notch built straight into it would be wired unseen. Until then
-//     the notch is asked by hand (paint.ts, entryNotched: the test and the sheet's dev page).
-// To undo it: the branch of the arc `NOTCH.arc` in paint.ts (entryMark) and this line; the three whole arcs
-// come back.
-export const NOTCH = { arc: 0, mouth: 14 / 70, deep: (0.36 - 0.265 - 0.01) / (18 / 96.4), steps: 7, least: 1 / 4, inGame: false } as const;
-
-// PICK 53 (the lead's rulings of Dec 5, 2026: 7:30 AM MT, sheet 7 (a): "the notch does NOT go into the game
-// as built; a second sheet with the entry marks line broad enough for the pale to run whole under the
-// notch"; (b) "turned IN, the notch faces the rings middle, the way the helper steps"; 7:36 AM MT: "The
-// DRAWING lies inward: the dashed circle is drawn with its middle ONE OF ITS OWN DRAWN RADII inward from the
-// rules point along the line to the rings middle, so that it stands whole on the floor and its outer edge
-// touches the wall at the rules point ... The drawn radius is yours and the looks, named in your part,
-// typed nowhere in the rules"): THE ENTRY MARK OF THE SECOND SHEET.
-//   `paleUnderTip`: THE BROAD LINE: the line is as broad as leaves, under the notch's tip, the two dark edges
-//     and between them so many of the plan's least pale lines (the paint's own `pale` width): the pale then
-//     runs whole under the notch. No breadth is typed: it follows from the dark edge, the pale's least and
-//     the notch's depth (NOTCH.deep). The painter's own: no line of the plan gives it.
-//   `inGame`: whether the game's own entry marks wear the broad line. FALSE until the lead has looked at the
-//     second sheet; until then it is asked by hand (paint.ts, entryNotched: the test and the dev page).
+// PICK 51 IS TAKEN OUT (the arrival notch of the entry mark, LR162's "hollow lip notch", built by hand for
+// sheets 7 and 9 and never in the game): the lead's ruling of Dec 5, 2026, 8:19 AM MT on sheet 9: "the notch
+// at 100 percent is a nick nobody reads ... The notch is dropped: take its code and its pick out, so that
+// nothing unused rides." The entry mark is three whole arcs. Its code stood last in 3df22434.
+//
+// PICK 53 (the lead's rulings of Dec 5, 2026: 7:36 AM MT: "The DRAWING lies inward: the dashed circle is drawn
+// with its middle ONE OF ITS OWN DRAWN RADII inward from the rules point along the line to the rings middle,
+// so that it stands whole on the floor and its outer edge touches the wall at the rules point ... The drawn
+// radius is yours and the looks, named in your part, typed nowhere in the rules"; 8:19 AM MT on sheet 9:
+// "(a) ... INWARD, TURNED IN, TODAYS LINE, NO NOTCH ... KEEP the broad line in the code, OFF
+// (ENTRY_BROAD.inGame false), named in your report as the ready answer if Brandons eye finds the mark too
+// faint on his phone: one flag, no new work"): THE ENTRY MARK.
 // THE INWARD DRAWING needs no number: where an entry mark's item names the ring (`x2`, `y2` its middle,
 // `size2` its wall, more than nought) the item's `x`, `y` are the rules' point and the mark is drawn one of
 // its own drawn radii (paint.ts, entryDrawn: the item's `size` and the line's breadth) toward the ring's
-// middle, its first arc's middle (the notch) turned to the ring's middle, the item's `angle` on from there.
-// No item names a ring today: nothing of the game moves.
-export const ENTRY_BROAD = { paleUnderTip: 1, inGame: false } as const;
+// middle, its first arc's middle turned to the ring's middle (so a GAP lies at the wall, where the helper
+// steps in), the item's `angle` on from there. An item that names no ring is drawn where it lies.
+// THE BROAD LINE, KEPT AND OFF: the line of the second sheet (0941037c, cells 9, 10 and 13), which the lead
+// found "loud, white as road paint" beside a danger mark.
+//   `inGame`: whether the game's own entry marks wear it. FALSE. THE ONE FLAG: true, and every entry mark
+//     of the game wears the broad line (drawn inward by the same rule: its drawn radius is its own).
+//   `pale`, `left`: its breadth, as it stood on that sheet: the two dark edges and so many of the plan's
+//     least pale lines (the paint's own `pale` width), over `left`. No breadth is typed. `left` is what the
+//     dropped notch left of the line under its tip (the fixture's polygon, mark_paint.py l.376: 0.36 L less
+//     0.265 L, less the 0.01 L it starts outside the lip, of a line 18 px wide at 96.4 px to the L): the
+//     line was made so broad that the pale ran whole under the notch. The notch is gone; the breadth the
+//     lead saw stays, so that the flag shows what the sheet showed. By hand: paint.ts, entryByHand (the
+//     tests and the dev page).
+export const ENTRY_BROAD = { pale: 1, left: 1 - (0.36 - 0.265 - 0.01) / (18 / 96.4), inGame: false } as const;
 
 // PICK 17 (research/round6/tools/mark_paint.py l.358 to l.364, fixture FX9-3, "Sand Ridges open corner
 // bracket", the plate's footprint of l.90 and l.505: each corner piece runs along the long side from 0.43 to
@@ -785,7 +768,8 @@ export const AURA = { segments: 12, segmentDeg: 17, firstDeg: 5, from: 0.5 } as 
 // which CUE holds): the spot's three arcs turn by `turn` of a whole turn over the tell while their radius
 // draws in to `close` of the footprint's; in the strike they stand there. The fixture's notch in one arc's
 // outer lip (mark_paint.py l.375; GAME-PLAN-settings.md l.186, "a hollow arrival notch") is NOT painted: the
-// line is three dark edges wide and holds no bite that keeps its two edges.
+// line is three dark edges wide and holds no bite that keeps its two edges (and the lead dropped it on
+// sheet 9, Dec 5, 2026, 8:19 AM MT: "a nick nobody reads").
 export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no

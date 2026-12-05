@@ -6,31 +6,23 @@
 //   today    no mark is handed: the call as the game draws it today
 //   bare     the same with no mark in the role's bag: the sheet's proof of what the game draws of them
 //   nobody   today without the boss's STAND-IN: the sheet reads the stand-in from the picture
-//   plain    the marks handed by hand, the three whole arcs
-//   notch    with the arrival notch, not turned (the angle nought, as the scene hands it)
-//   in out   THE OFFER, a sheet's alone: each mark turned so that its notch faces the ring's middle; out
-//            through the wall (arms alone)
-//   in-plain out-plain
-//            the same turns with no notch: the sheet reads a turned notch as what differs between the two
-//   near     as `in`, the window on the rider and not on the ring's middle: the game's camera follows the knight
-//   live-in live-today
-//            the strike's first tick, a body of the pack on each mark (the helpers as they step in), the
-//            marks handed as `in`; and the same with none handed
-// THE SECOND SHEET (`--set second`; the lead's rulings of Dec 5, 2026, 7:30 and 7:36 AM MT; to
-// out/work/marks/entry2/): of each call today, nobody, and by hand (dev/entry-hand.ts):
-//   in            the first sheet's offer: on the wall, today's line, the notch turned in
-//   inward        drawn inward of the rules' point, today's line, the notch
-//   inward-plain  drawn inward, today's line, no notch: what the game's own row lays of an item that names the ring
-//   second        drawn inward, the BROAD line, the notch
-//   second-plain  drawn inward, the BROAD line, no notch
-//   near          as `second`, the window on the rider;  near-today  the same window, none handed
-//   live-second live-plain live-today
-//                 the strike's first tick, a body of the pack on each rules' point
+// and by hand (dev/entry-hand.ts; three whole arcs: the arrival notch of sheets 7 and 9 is taken out, the
+// lead's ruling of Dec 5, 2026, 8:19 AM MT; the shots that laid it stood last in 3df22434):
+//   plain    on the rules' point on the wall, the angle nought: as the game lays a giant's today
+//   inward   the ring named: drawn inward of the rules' point and turned in, today's line (the ruling's (a):
+//            what the game lays once the scene names the ring)
+//   broad    the same with the BROAD line, kept in the code and OFF (ENTRY_BROAD.inGame): what the one flag shows
+//   near near-broad near-today
+//            as `inward`, as `broad` and with none handed, the window on the rider and not on the ring's
+//            middle: the game's camera follows the knight
+//   live-inward live-broad live-today
+//            the strike's first tick, a body of the pack on each rules' point (the helpers as they step in)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The PNGs go to out/work/marks/entry/ (git ignores it), with FACTS.json beside them: for each still the
 // window, the pixels to one L, the places on the screen of the ring's middle, the rider and each mark, and
-// how many marks the page handed, for the sheet (dev/entry-sheet.py), which reads everything it says of the
-// marks from the stills.
+// how many marks the page handed, for a sheet, which reads everything it says of the marks from the stills (the
+// makers of sheets 7 and 9, dev/entry-sheet.py and dev/entry2-sheet.py, went with the notch: they stand in
+// the trees of 7c3548c3 and 0941037c).
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -42,35 +34,21 @@ const cfg = config();
 const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`entry still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 const lands = typeof a.lands === 'string' ? a.lands.split(',') : ['LA1'];
-const SECOND = a.set === 'second';
-const OUT = typeof a.out === 'string' ? a.out : SECOND ? 'out/work/marks/entry2' : 'out/work/marks/entry';
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/entry';
 const PAGE = '/src/world/marks/dev/pack.html';
 // The shots: the asking of the page for each.
 const SHOTS = [];
 for (const [call, short] of [['arms', 'arms'], ['rookery', 'rook']]) {
   const base = { call, marks: 'tell', pack: 'none', share: 0.5 };
-  if (SECOND) {
-    SHOTS.push([`${short}-today`, { ...base }]);
-    SHOTS.push([`${short}-nobody`, { ...base, nobody: true }]);
-    for (const how of ['in', 'inward', 'inward-plain', 'second', 'second-plain']) SHOTS.push([`${short}-${how}`, { ...base, how }]);
-    SHOTS.push([`${short}-near`, { ...base, how: 'second', near: true }]);
-    SHOTS.push([`${short}-near-today`, { ...base, near: true }]);
-    SHOTS.push([`${short}-live-second`, { call, marks: 'live', pack: 'free', share: 1, how: 'second' }]);
-    SHOTS.push([`${short}-live-plain`, { call, marks: 'live', pack: 'free', share: 1, how: 'second-plain' }]);
-    SHOTS.push([`${short}-live-today`, { call, marks: 'live', pack: 'free', share: 1 }]);
-    continue;
-  }
   SHOTS.push([`${short}-today`, { ...base }]);
   SHOTS.push([`${short}-bare`, { ...base, word: false }]);
   SHOTS.push([`${short}-nobody`, { ...base, nobody: true }]);
-  SHOTS.push([`${short}-plain`, { ...base, how: 'plain' }]);
-  SHOTS.push([`${short}-notch`, { ...base, how: 'notch' }]);
-  SHOTS.push([`${short}-in`, { ...base, how: 'in' }]);
-  SHOTS.push([`${short}-in-plain`, { ...base, how: 'in-plain' }]);
-  if (call === 'arms') SHOTS.push([`${short}-out`, { ...base, how: 'out' }]);
-  if (call === 'arms') SHOTS.push([`${short}-out-plain`, { ...base, how: 'out-plain' }]);
-  SHOTS.push([`${short}-near`, { ...base, how: 'in', near: true }]);
-  SHOTS.push([`${short}-live-in`, { call, marks: 'live', pack: 'free', share: 1, how: 'in' }]);
+  for (const how of ['plain', 'inward', 'broad']) SHOTS.push([`${short}-${how}`, { ...base, how }]);
+  SHOTS.push([`${short}-near`, { ...base, how: 'inward', near: true }]);
+  SHOTS.push([`${short}-near-broad`, { ...base, how: 'broad', near: true }]);
+  SHOTS.push([`${short}-near-today`, { ...base, near: true }]);
+  SHOTS.push([`${short}-live-inward`, { call, marks: 'live', pack: 'free', share: 1, how: 'inward' }]);
+  SHOTS.push([`${short}-live-broad`, { call, marks: 'live', pack: 'free', share: 1, how: 'broad' }]);
   SHOTS.push([`${short}-live-today`, { call, marks: 'live', pack: 'free', share: 1 }]);
 }
 

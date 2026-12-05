@@ -1,25 +1,22 @@
-// THE ENTRY MARKS OF CALL TO ARMS AND ROOKERY CALL (the lead's ruling of Dec 5, 2026, 3:56 AM MT, point 3:
-// "build each of yours red first on a dev lay that hands the word by hand, a sheet each, IN THE ORDER A
-// PLAYER MEETS THEM: ... the entry marks of Call to Arms and Rookery Call").
-// Written BEFORE the painter (red first): the notch did not stand when it was first run (5 of 8 red at
-// 6:53 AM MT; the report says every edit made after that red).
-//
-// The mark is painted since MARKS 6 as three separated arcs (the look `entry`, kit/REQUESTS.md R27). What
-// the plan gives it beside them and the painter did not lay:
-//   game-plan/LEAD-RULINGS.md l.219, LR162: "The spawn mark has three separated arcs and a hollow lip notch";
-//   l.415, LR328 (10): "`dashed entry marks (FX9-2)` ... and `neutral spawn mark` (LR162) name one mark, the
-//     picture `FX9-2`, drawn as LR162 words it";
-//   game-plan/GAME-PLAN-settings.md l.186: "exactly three broad, separated arcs with a hollow arrival notch";
-//   research/round6/tools/mark_paint.py l.375: "Cut an arrival notch into the outer lip of one arc, not a
-//     fourth arc", and its polygon on the next line (numbers.ts, NOTCH, PICK 51).
-// And a mark that can be TURNED in place (game-plan/ENEMIES-lords.md l.119: "The arcs turn slowly in place"):
-// by the item's `angle`, which the scene leaves at nought today, so that nothing of today turns.
-// No picture is read. The item's place and size are the test's.
+// THE ENTRY MARKS OF CALL TO ARMS AND ROOKERY CALL: THREE WHOLE ARCS, NO NOTCH.
+// The lead's ruling of Dec 5, 2026, 8:19 AM MT on the second sheet (0941037c): "(a) YES your pick, cell 8 and
+// 12: INWARD, TURNED IN, TODAYS LINE, NO NOTCH. ... KEEP the broad line in the code, OFF (ENTRY_BROAD.inGame
+// false) ... one flag, no new work. The notch is dropped: take its code and its pick out, so that nothing
+// unused rides."
+// THIS FILE WAS THE NOTCH'S (written before its painter, Dec 5, 2026, 6:53 AM MT: LR162's "hollow lip notch",
+// asked by hand, never in the game). It is REWRITTEN for the ruling, before the code was taken out (red
+// first; the report says the red and every edit after it): the notch's own tests are gone with it (one
+// notch in one arc, its V, the pale under it, the notch that tells it from a plain circle); what they held
+// of the mark beside the notch stays (three arcs that never close, turned by the item's angle, no
+// countdown, no throw), now asked of the game's own row.
+// The mark drawn INWARD of the rules' point is entry-inward.test.ts's. No picture is read.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { paintNumbers } from '../../../src/world/marks/index';
-import { ENTRY_LOOK, NEUTRAL_LOOK, entryNotched, warning, widths } from '../../../src/world/marks/paint';
-import { CUE, NEUTRAL, NOTCH } from '../../../src/world/marks/numbers';
+import * as paintAll from '../../../src/world/marks/paint';
+import * as numbersAll from '../../../src/world/marks/numbers';
+import { ENTRY_LOOK, NEUTRAL_LOOK, warning, widths } from '../../../src/world/marks/paint';
+import { CUE, ENTRY_BROAD, NEUTRAL } from '../../../src/world/marks/numbers';
 import { inPart, item, reader, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
@@ -44,11 +41,14 @@ const n = paintNumbers();
 function entry(more: Partial<WorldItem> = {}): WorldItem {
   return item('warning', { x: AT.x, y: AT.y, size: 0.35, look: ENTRY_LOOK, form: 'tell', t: 0.3, ...more });
 }
-/** The mark with its notch asked by hand (paint.ts, entryNotched), or (`game`) as the game's own row lays it. */
-function paint(it2: WorldItem, now = 0, game = false): { parts: Part[]; dark: number; wide: number } {
+/** The door by hand (paint.ts, `entryByHand`: the mark with the broad line asked or not): looked up by its name, so that this file reads before the door stands. */
+type ByHand = (it2: WorldItem, sink: ReturnType<typeof recorder>['sink'], broad: boolean) => void;
+const byHand = (): ByHand => (paintAll as unknown as Record<string, ByHand>)['entryByHand']!;
+/** The mark as the game's own row lays it, or (`broad` given) by hand with the broad line asked or not. */
+function paint(it2: WorldItem, now = 0, broad?: boolean): { parts: Part[]; dark: number; wide: number } {
   const got = recorder(POINT_L, now);
-  if (game) warning(it2, got.sink);
-  else entryNotched(it2, got.sink, true);
+  if (broad === undefined) warning(it2, got.sink);
+  else byHand()(it2, got.sink, broad);
   const w = widths(n, got.sink.pointL, false, got.sink.pixelL);
   return { parts: got.parts, dark: w.dark, wide: w.dark * CUE.widthInDarks };
 }
@@ -102,63 +102,32 @@ function paleRuns(parts: readonly Part[], size: number, dark: number): number {
   }
   return runsThere;
 }
-/** The middle of an arc, in degrees, and the notch's half mouth. */
+/** The middle of an arc, in degrees. */
 const midOf = (i: number, turned = 0): number => CUE.firstDeg + (360 * i) / CUE.arcs + CUE.arcDeg / 2 + turned;
-const HALF_MOUTH = (CUE.arcDeg * NOTCH.mouth) / 2;
 
-describe('the entry mark of a boss\'s call wears the spawn mark\'s hollow lip notch (LR162, LR328 (10))', () => {
-  it('ONE notch, in the outer lip of one arc, "not a fourth arc": at the lip the floor shows at the first arc\'s middle and at no other arc\'s; at the inner lip that arc is whole', () => {
-    for (const size of SIZES) {
-      const { parts, wide } = paint(entry({ size }));
-      const lip = size + wide * (1 - LIP_IN);
-      const inner = size + wide * IN;
-      expect(on(parts, lip, midOf(0)), `size ${size}: the lip at the notch`).toBe(false);
-      for (let i = 1; i < CUE.arcs; i++) expect(on(parts, lip, midOf(i)), `size ${size}: the lip of arc ${i}`).toBe(true);
-      // The arc is not parted: its inner lip runs whole under the notch.
-      for (let d = -CUE.arcDeg / 2 + 1; d <= CUE.arcDeg / 2 - 1; d += STEP_DEG) expect(on(parts, inner, midOf(0) + d), `size ${size}: the inner lip at ${d}`).toBe(true);
-      // A walk round the lip meets the three gaps between the arcs and the notch; round the inner lip the three alone.
-      expect(gaps(parts, lip), `size ${size}: the lip`).toBe(CUE.arcs + 1);
-      expect(gaps(parts, inner), `size ${size}: the inner lip`).toBe(CUE.arcs);
-    }
+describe('the entry mark of a boss\'s call is three WHOLE arcs: no notch (the lead, Dec 5, 2026, 8:19 AM MT)', () => {
+  it('nothing of the notch rides: numbers.ts names no NOTCH, paint.ts no door for one; the door by hand asks the broad line alone', () => {
+    expect('NOTCH' in numbersAll).toBe(false);
+    expect('entryNotched' in paintAll).toBe(false);
+    expect(typeof byHand()).toBe('function');
+    // The door takes the item, the sink and the broad line's word: no word of a notch.
+    expect(byHand().length).toBeLessThanOrEqual(3);
   });
 
-  it('it is a V cut from the lip: its mouth the share named of the arc\'s turn, its tip the share named of the line\'s width deep, narrower the deeper', () => {
-    const { parts, wide } = paint(entry());
-    const size = 0.35;
-    const lip = size + wide * (1 - LIP_IN);
-    // The mouth: bare between its two sides, laid beyond them.
-    for (let d = -HALF_MOUTH * 0.9; d <= HALF_MOUTH * 0.9; d += STEP_DEG) expect(on(parts, lip, midOf(0) + d), `the mouth at ${d}`).toBe(false);
-    for (const d of [-HALF_MOUTH * 1.15, HALF_MOUTH * 1.15]) expect(on(parts, lip, midOf(0) + d), `beside the mouth at ${d}`).toBe(true);
-    // The tip: bare just above it, laid just below it.
-    const deep = wide * NOTCH.deep;
-    expect(on(parts, size + wide - deep * 0.8, midOf(0)), 'above the tip').toBe(false);
-    expect(on(parts, size + wide - deep * 1.1, midOf(0)), 'below the tip').toBe(true);
-    // Narrower the deeper: half way down, the sides have closed in.
-    const half = size + wide - deep * 0.5;
-    expect(on(parts, half, midOf(0))).toBe(false);
-    for (const d of [-HALF_MOUTH * 0.8, HALF_MOUTH * 0.8]) expect(on(parts, half, midOf(0) + d), `half way down at ${d}`).toBe(true);
-  });
-
-  it('the graphite edge runs round the notch (LR162 "neutral paired edges"): the pale line is whole to the mouth, dips under the notch\'s two sides the dark edge\'s width from them, and is gone under the tip, where the graphite alone is left', () => {
-    for (const size of SIZES) {
-      const { parts, dark, wide } = paint(entry({ size }));
-      const r = size + wide / 2;
-      const deep = wide * NOTCH.deep;
-      // Under the tip: graphite from the inner lip to the tip, no pale.
-      for (let q = IN; q < 1 - NOTCH.deep - LIP_IN; q += 0.05) expect(top(parts, size + wide * q, midOf(0)), `size ${size}: under the tip at ${q}`).toBe(NEUTRAL.outer);
-      // Beside the mouth the pale line is whole at the line's middle.
-      for (const d of [-HALF_MOUTH * 1.2, HALF_MOUTH * 1.2]) expect(top(parts, r, midOf(0) + d), `size ${size}: beside the notch at ${d}`).toBe(NEUTRAL.inner);
-      // Under the notch's sides, near the mouth's ends: pale just above the inner dark edge, graphite the dark
-      // edge's width deep between it and the notch.
-      for (const sign of [-1, 1]) {
-        const d = sign * HALF_MOUTH * (1 - 1 / NOTCH.steps);
-        const left = wide - deep / NOTCH.steps;
-        expect(top(parts, size + dark * 1.2, midOf(0) + d), `size ${size}: the pale under the side at ${d}`).toBe(NEUTRAL.inner);
-        expect(top(parts, size + left - dark * 0.5, midOf(0) + d), `size ${size}: the edge under the side at ${d}`).toBe(NEUTRAL.outer);
-        expect(top(parts, size + dark * 0.5, midOf(0) + d), `size ${size}: the inner edge at ${d}`).toBe(NEUTRAL.outer);
+  it('every arc is whole at its outer lip: the floor shows at no arc\'s middle, and a walk round the lip or the inner lip meets the three gaps alone; in the game\'s row and by hand, thin and broad', () => {
+    for (const size of SIZES) for (const broad of [undefined, false, true]) {
+      const { parts, wide, dark } = paint(entry({ size }), 0, broad);
+      const who = `size ${size}, ${broad === undefined ? 'the game\'s row' : broad ? 'by hand, broad' : 'by hand, thin'}`;
+      expect(parts.length, who).toBeGreaterThan(0);
+      // Thin: the cue's width. Broad: asked at the cue's width from the inner lip, which a broader line holds too.
+      for (let i = 0; i < CUE.arcs; i++) {
+        expect(on(parts, size + wide * (1 - LIP_IN), midOf(i)), `${who}: arc ${i} at the lip`).toBe(true);
+        expect(top(parts, size + wide / 2, midOf(i)), `${who}: arc ${i}, the pale line`).toBe(NEUTRAL.inner);
       }
-      // The other arcs' pale lines are whole at their middles.
-      for (let i = 1; i < CUE.arcs; i++) expect(top(parts, r, midOf(i)), `size ${size}: arc ${i}`).toBe(NEUTRAL.inner);
+      expect(gaps(parts, size + wide * (1 - LIP_IN)), `${who}: round the lip`).toBe(CUE.arcs);
+      expect(gaps(parts, size + wide * IN), `${who}: round the inner lip`).toBe(CUE.arcs);
+      // The pale line in as many runs as arcs: none is parted.
+      if (broad !== true) expect(paleRuns(parts, size, dark), `${who}: the pale line's runs`).toBe(CUE.arcs);
     }
   });
 
@@ -185,15 +154,15 @@ describe('the entry mark of a boss\'s call wears the spawn mark\'s hollow lip no
     for (const turn of [third, 37, -111.5]) {
       const { parts, wide } = paint(entry({ angle: turn * RAD }));
       const lip = 0.35 + wide * (1 - LIP_IN);
-      expect(on(parts, lip, midOf(0, turn)), `turned ${turn}: the notch`).toBe(false);
-      for (let i = 1; i < CUE.arcs; i++) expect(on(parts, lip, midOf(i, turn)), `turned ${turn}: arc ${i}`).toBe(true);
-      expect(gaps(parts, lip)).toBe(CUE.arcs + 1);
+      for (let i = 0; i < CUE.arcs; i++) {
+        expect(on(parts, lip, midOf(i, turn)), `turned ${turn}: arc ${i}`).toBe(true);
+        expect(on(parts, lip, midOf(i, turn) + 180 / CUE.arcs), `turned ${turn}: the gap after arc ${i}`).toBe(false);
+      }
+      expect(gaps(parts, lip)).toBe(CUE.arcs);
     }
-    // A third of a turn lays the arcs on themselves and moves the notch alone to the next arc.
-    const { parts, wide } = paint(entry({ angle: third * RAD }));
-    const lip = 0.35 + wide * (1 - LIP_IN);
-    expect(on(parts, lip, midOf(0))).toBe(true);
-    expect(on(parts, lip, midOf(1))).toBe(false);
+    // A turn that is no third of a round moves the arcs: where an arc's middle stood the floor may show.
+    const { parts, wide } = paint(entry({ angle: (180 / CUE.arcs) * RAD }));
+    expect(on(parts, 0.35 + wide * (1 - LIP_IN), midOf(0))).toBe(false);
   });
 
   it('it has no countdown (LR161 "Neutral effects have no countdown to damage"): the same parts at any share, in the tell and live, at any tick', () => {
@@ -203,34 +172,33 @@ describe('the entry mark of a boss\'s call wears the spawn mark\'s hollow lip no
     expect(JSON.stringify(paint(entry(), 977).parts)).toBe(base);
   });
 
-  it('the notch is the entry mark\'s alone: a plain neutral circle of the same size wears its pale line in three runs, the entry mark in four (the notch parts one), so the two are told apart', () => {
+  it('with no notch the entry mark and a plain neutral circle of the same size wear the pale line alike: in three runs each', () => {
     const got = recorder(POINT_L);
     warning(item('warning', { x: AT.x, y: AT.y, size: 0.35, look: NEUTRAL_LOOK, shape: 'circle', form: 'tell', t: 0.3 } as Partial<WorldItem>), got.sink);
     const w = widths(n, got.sink.pointL, false, got.sink.pixelL);
     expect(got.parts.length).toBeGreaterThan(0);
     expect(paleRuns(got.parts, 0.35, w.dark)).toBe(CUE.arcs);
     const mine = paint(entry());
-    expect(paleRuns(mine.parts, 0.35, mine.dark)).toBe(CUE.arcs + 1);
+    expect(paleRuns(mine.parts, 0.35, mine.dark)).toBe(CUE.arcs);
   });
 
-  it('the game\'s own row wears the notch only on the word of numbers.ts (NOTCH.inGame, false until the lead has looked: "TO ME FIRST ... before one is wired into the game"): till then the three whole arcs, turned by the angle all the same; asked off by hand, the same three', () => {
+  it('THE BROAD LINE IS KEPT, OFF: the game\'s row lays today\'s line (ENTRY_BROAD.inGame false), part for part what the door by hand lays thin; asked broad by hand the line is broader', () => {
+    expect(ENTRY_BROAD.inGame).toBe(false);
     for (const turn of [0, 37]) {
-      const { parts, wide } = paint(entry({ angle: turn * RAD }), 0, true);
-      const lip = 0.35 + wide * (1 - LIP_IN);
-      expect(parts.length).toBeGreaterThan(0);
-      expect(on(parts, lip, midOf(0, turn)), `turned ${turn}`).toBe(!NOTCH.inGame);
-      expect(gaps(parts, lip)).toBe(CUE.arcs + (NOTCH.inGame ? 1 : 0));
-      const off = recorder(POINT_L);
-      entryNotched(entry({ angle: turn * RAD }), off.sink, false);
-      expect(gaps(off.parts, lip)).toBe(CUE.arcs);
-      if (!NOTCH.inGame) expect(JSON.stringify(off.parts)).toBe(JSON.stringify(parts));
+      const game = paint(entry({ angle: turn * RAD }));
+      expect(JSON.stringify(paint(entry({ angle: turn * RAD }), 0, false).parts)).toBe(JSON.stringify(game.parts));
+      const broad = paint(entry({ angle: turn * RAD }), 0, true);
+      // Beyond today's outer lip the thin line shows the floor and the broad one is laid.
+      const beyond = 0.35 + game.wide * (1 + IN);
+      expect(on(game.parts, beyond, midOf(0, turn)), `turned ${turn}: today's`).toBe(false);
+      expect(on(broad.parts, beyond, midOf(0, turn)), `turned ${turn}: the broad`).toBe(true);
     }
   });
 
   it('a size or an angle that is no number, a mark of no size: nothing is thrown (a throw must never stop the picture)', () => {
     for (const more of [{ size: NaN }, { size: 0 }, { size: -1 }, { angle: NaN }, { angle: Infinity }, { size: 1e-6 }] as Partial<WorldItem>[]) {
       expect(() => paint(entry(more)), JSON.stringify(more)).not.toThrow();
-      expect(() => paint(entry(more), 0, true), JSON.stringify(more)).not.toThrow();
+      for (const broad of [false, true]) expect(() => paint(entry(more), 0, broad), JSON.stringify(more)).not.toThrow();
     }
     // An angle that is no number is nought: the fixture's bearings.
     expect(JSON.stringify(paint(entry({ angle: NaN })).parts)).toBe(JSON.stringify(paint(entry()).parts));

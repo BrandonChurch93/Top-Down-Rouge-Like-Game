@@ -7,12 +7,24 @@
 //     rings middle, so that it stands whole on the floor and its outer edge touches the wall at the rules
 //     point ... The drawn radius is yours and the looks, named in your part, typed nowhere in the rules."
 // Written BEFORE the painter (red first; the report says the red's figures and every edit made after it).
+// EDITED WITH THE NOTCH TAKEN OUT (Dec 5, 2026, 8:41 AM MT; the lead's ruling of 8:19 AM MT on sheet 9: "The
+// notch is dropped: take its code and its pick out"; "KEEP the broad line in the code, OFF"): the door by
+// hand is `entryByHand` (the broad line asked or not; no word of a notch), and every place that laid the
+// mark with a notch lays it whole. What each test holds of the INWARD drawing, the turning and the broad
+// line's breadth is as it was written, but for these, each marked where it stands:
+//   (a) "turned IN" asked that the lip showed the floor at the notch: it asks now that the first arc's
+//       middle is LAID there, and the arc's two ends as before;
+//   (b) the broad line's first test asked what the notch left under its tip: it asks now the breadth's rule
+//       by its new names (ENTRY_BROAD.pale, ENTRY_BROAD.left: the same number as before) and the pale's
+//       breadth at an arc's middle;
+//   (c) "ONE run of pale on the notched arc" is asked of the first arc, whole;
+//   (d) the loops over notched and whole lay the whole mark alone; NOTCH.inGame is asked no more.
 // No picture is read. The ring, the points on its wall and the sizes are the test's.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { paintNumbers } from '../../../src/world/marks/index';
-import { ENTRY_LOOK, entryDrawn, entryNotched, warning, widths } from '../../../src/world/marks/paint';
-import { CUE, ENTRY_BROAD, NEUTRAL, NOTCH } from '../../../src/world/marks/numbers';
+import { ENTRY_LOOK, entryByHand, entryDrawn, warning, widths } from '../../../src/world/marks/paint';
+import { CUE, ENTRY_BROAD, NEUTRAL } from '../../../src/world/marks/numbers';
 import { inPart, item, reader, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
@@ -53,15 +65,15 @@ function entry(deg: number, more: Partial<WorldItem> = {}): WorldItem {
   return item('warning', { x: p.x, y: p.y, x2: RING.x, y2: RING.y, size2: RING.r, size: 0.5, look: ENTRY_LOOK, form: 'tell', t: 0.3, ...more });
 }
 interface Laid { parts: Part[]; dark: number; pale: number; at: { x: number; y: number; r: number; angle: number } }
-function paint(it2: WorldItem, notched: boolean, broad: boolean): Laid {
+function paint(it2: WorldItem, broad: boolean): Laid {
   const got = recorder(POINT_L, 0);
-  entryNotched(it2, got.sink, notched, broad);
+  entryByHand(it2, got.sink, broad);
   const w = widths(n, got.sink.pointL, false, got.sink.pixelL);
   return { parts: got.parts, dark: w.dark, pale: w.pale, at: entryDrawn(it2, got.sink, broad) };
 }
 /** The breadth of the line: today's, and the broad one by its rule (numbers.ts, ENTRY_BROAD). */
 const thinOf = (dark: number): number => dark * CUE.widthInDarks;
-const broadOf = (dark: number, pale: number): number => (dark * 2 + pale * ENTRY_BROAD.paleUnderTip) / (1 - NOTCH.deep);
+const broadOf = (dark: number, pale: number): number => (dark * 2 + pale * ENTRY_BROAD.pale) / ENTRY_BROAD.left;
 /** The colour on top at `r` and `deg` about a middle: the last part laid there; -1 where the floor shows. */
 function top(parts: readonly Part[], mid: { x: number; y: number }, r: number, deg: number): number {
   const x = mid.x + Math.cos(deg * RAD) * r;
@@ -103,7 +115,7 @@ describe('the entry mark is DRAWN inward of the rules\' point on the ring wall (
   it('its middle lies one of its own drawn radii from the rules\' point, on the line to the ring\'s middle; the drawn radius is the item\'s size and the line\'s breadth', () => {
     for (const broad of [false, true]) for (const size of SIZES) for (const deg of BEARINGS) {
       const it2 = entry(deg, { size });
-      const { at, dark, pale } = paint(it2, true, broad);
+      const { at, dark, pale } = paint(it2, broad);
       const who = `${broad ? 'broad' : 'thin'}, size ${size}, at ${deg}`;
       expect(at.r, `${who}: the drawn radius`).toBeCloseTo(size + (broad ? broadOf(dark, pale) : thinOf(dark)), 9);
       expect(Math.hypot(at.x - it2.x, at.y - it2.y), `${who}: from the rules' point`).toBeCloseTo(at.r, 9);
@@ -113,7 +125,7 @@ describe('the entry mark is DRAWN inward of the rules\' point on the ring wall (
 
   it('the paint stands where it says: every part within the drawn radius of that middle and reaching it, none beyond the ring wall', () => {
     for (const broad of [false, true]) for (const size of SIZES) for (const deg of BEARINGS) {
-      const { parts, at, dark, pale } = paint(entry(deg, { size }), false, broad);
+      const { parts, at, dark, pale } = paint(entry(deg, { size }), broad);
       const who = `${broad ? 'broad' : 'thin'}, size ${size}, at ${deg}`;
       const wide = broad ? broadOf(dark, pale) : thinOf(dark);
       const read = reader(parts);
@@ -138,7 +150,7 @@ describe('the entry mark is DRAWN inward of the rules\' point on the ring wall (
   it('its outer edge touches the wall at the rules\' point in a GAP of the dashed circle: the helper steps in between two arcs, the gap\'s middle on the point', () => {
     for (const broad of [false, true]) for (const deg of BEARINGS) {
       const it2 = entry(deg);
-      const { parts, at, dark, pale } = paint(it2, true, broad);
+      const { parts, at, dark, pale } = paint(it2, broad);
       const who = `${broad ? 'broad' : 'thin'}, at ${deg}`;
       const wide = broad ? broadOf(dark, pale) : thinOf(dark);
       expect(reader(parts)(it2.x, it2.y), `${who}: on the rules' point`).toBe(0);
@@ -151,20 +163,17 @@ describe('the entry mark is DRAWN inward of the rules\' point on the ring wall (
     }
   });
 
-  it('turned IN: the notch, the first arc\'s middle, faces the ring\'s middle; the item\'s angle turns it on from there', () => {
+  // EDITED (a), Dec 5, 2026, 8:41 AM MT: as first written the lip showed the floor at the notch.
+  it('turned IN: the first arc\'s middle faces the ring\'s middle; the item\'s angle turns it on from there', () => {
     for (const broad of [false, true]) for (const deg of BEARINGS) for (const angle of [0, 0.6]) {
       const it2 = entry(deg, { angle });
-      const notched = paint(it2, true, broad);
-      const whole = paint(it2, false, broad);
+      const whole = paint(it2, broad);
       const who = `${broad ? 'broad' : 'thin'}, at ${deg}, angle ${angle}`;
-      const wide = broad ? broadOf(notched.dark, notched.pale) : thinOf(notched.dark);
-      const lip = notched.at.r - wide * LIP_IN;
+      const wide = broad ? broadOf(whole.dark, whole.pale) : thinOf(whole.dark);
+      const lip = whole.at.r - wide * LIP_IN;
       const facing = pointAt(deg).inDeg + angle / RAD;
-      expect(notched.at.angle, `${who}: the turn it says`).toBeCloseTo(whole.at.angle, 9);
-      // The notch: at the lip the floor shows where the whole arc is laid.
-      expect(top(notched.parts, notched.at, lip, facing), `${who}: the lip at the notch`).toBe(-1);
-      expect(top(whole.parts, whole.at, lip, facing), `${who}: the lip of the whole arc`).not.toBe(-1);
-      // The arc it is cut into has its middle there: laid as far to one side as to the other.
+      expect(top(whole.parts, whole.at, lip, facing), `${who}: the lip of the first arc at its middle`).not.toBe(-1);
+      // The arc has its middle there: laid as far to one side as to the other.
       for (const side of [-1, 1]) {
         expect(top(whole.parts, whole.at, lip, facing + side * (CUE.arcDeg / 2 - 1)), `${who}: the arc's end, side ${side}`).not.toBe(-1);
         expect(top(whole.parts, whole.at, lip, facing + side * (CUE.arcDeg / 2 + 2)), `${who}: past the arc's end, side ${side}`).toBe(-1);
@@ -173,36 +182,39 @@ describe('the entry mark is DRAWN inward of the rules\' point on the ring wall (
   });
 });
 
-describe('the BROAD line: the pale runs whole under the notch (the lead, Dec 5, 2026, 7:30 AM MT, (a))', () => {
-  it('the line is as broad as leaves, under the notch\'s tip, the two dark edges and the plan\'s least pale line between them', () => {
+describe('the BROAD line, kept and OFF (the lead, Dec 5, 2026, 7:30 AM MT (a) and 8:19 AM MT (a))', () => {
+  // EDITED (b), Dec 5, 2026, 8:41 AM MT: as first written it asked what the notch left under its tip.
+  it('the line is as broad as its rule says (the two dark edges and the plan\'s least pale line, over ENTRY_BROAD.left): broader than today\'s, the pale between the dark edges', () => {
     for (const size of SIZES) {
-      const { parts, at, dark, pale } = paint(entry(BEARINGS[0]!, { size }), true, true);
+      const { parts, at, dark, pale } = paint(entry(BEARINGS[0]!, { size }), true);
       const wide = broadOf(dark, pale);
       const facing = pointAt(BEARINGS[0]!).inDeg;
       expect(wide, `size ${size}: broader than today's`).toBeGreaterThan(thinOf(dark));
-      // Under the tip: what is left of the line, and the pale in it.
-      const left = wide * (1 - NOTCH.deep);
-      expect(across(parts, at, size, size + wide, facing, NEUTRAL.inner), `size ${size}: the pale under the tip`).toBeGreaterThanOrEqual(pale * ENTRY_BROAD.paleUnderTip * (1 - THIN_BY));
-      expect(across(parts, at, size, size + wide, facing, NEUTRAL.outer) + across(parts, at, size, size + wide, facing, NEUTRAL.inner), `size ${size}: the line under the tip`).toBeLessThanOrEqual(left * (1 + THIN_BY));
+      expect(wide * ENTRY_BROAD.left, `size ${size}: the rule`).toBeCloseTo(dark * 2 + pale * ENTRY_BROAD.pale, 9);
+      // At the first arc's middle: the pale is the line's breadth but for the two dark edges; the line is no broader than said.
+      expect(across(parts, at, size, size + wide, facing, NEUTRAL.inner), `size ${size}: the pale`).toBeGreaterThanOrEqual((wide - dark * 2) * (1 - THIN_BY));
+      const far = size + wide * (1 + IN);
+      expect(across(parts, at, size, far, facing, NEUTRAL.outer) + across(parts, at, size, far, facing, NEUTRAL.inner), `size ${size}: the line`).toBeLessThanOrEqual(wide * (1 + THIN_BY));
     }
   });
 
-  it('ONE run of pale on the notched arc, from end to end, never thinner than the plan\'s least pale line', () => {
+  // EDITED (c), Dec 5, 2026, 8:41 AM MT: "the notched arc" is the first arc, whole.
+  it('ONE run of pale on the first arc, from end to end, never thinner than the plan\'s least pale line', () => {
     for (const size of SIZES) for (const deg of BEARINGS) {
-      const { parts, at, dark, pale } = paint(entry(deg, { size }), true, true);
+      const { parts, at, dark, pale } = paint(entry(deg, { size }), true);
       const wide = broadOf(dark, pale);
       const facing = pointAt(deg).inDeg;
       // The pale line stops short of the arc's two ends by the dark edge's width: asked a degree inside that.
       const short = (dark / (size + wide / 2)) / RAD + 1;
       for (let d = -CUE.arcDeg / 2 + short; d <= CUE.arcDeg / 2 - short; d += STEP_DEG) {
-        expect(across(parts, at, size, size + wide, facing + d, NEUTRAL.inner), `size ${size}, at ${deg}: the pale at ${d}`).toBeGreaterThanOrEqual(pale * ENTRY_BROAD.paleUnderTip * (1 - THIN_BY));
+        expect(across(parts, at, size, size + wide, facing + d, NEUTRAL.inner), `size ${size}, at ${deg}: the pale at ${d}`).toBeGreaterThanOrEqual(pale * ENTRY_BROAD.pale * (1 - THIN_BY));
       }
     }
   });
 
-  it('the graphite keeps the dark edge\'s width on both sides of the pale, under the notch too (LR162 "neutral paired edges")', () => {
+  it('the graphite keeps the dark edge\'s width on both sides of the pale (LR162 "neutral paired edges")', () => {
     for (const size of SIZES) {
-      const { parts, at, dark, pale } = paint(entry(BEARINGS[1]!, { size }), true, true);
+      const { parts, at, dark, pale } = paint(entry(BEARINGS[1]!, { size }), true);
       const wide = broadOf(dark, pale);
       const facing = pointAt(BEARINGS[1]!).inDeg;
       const short = (dark / (size + wide / 2)) / RAD + 1;
@@ -227,16 +239,18 @@ describe('the BROAD line: the pale runs whole under the notch (the lead, Dec 5, 
   });
 
   it('three arcs of the same turn as today\'s: broad or thin, a walk round the line\'s middle meets the three gaps alone', () => {
-    for (const broad of [false, true]) for (const notched of [false, true]) {
-      const { parts, at, dark, pale } = paint(entry(BEARINGS[2]!), notched, broad);
+    // EDITED (d), Dec 5, 2026, 8:41 AM MT: no notched mark is laid; the outer lip is walked too.
+    for (const broad of [false, true]) {
+      const { parts, at, dark, pale } = paint(entry(BEARINGS[2]!), broad);
       const wide = broad ? broadOf(dark, pale) : thinOf(dark);
-      expect(bare(parts, at, at.r - wide * (1 - IN)).length, `${broad ? 'broad' : 'thin'}, ${notched ? 'notched' : 'whole'}: the inner lip`).toBe(CUE.arcs);
+      expect(bare(parts, at, at.r - wide * (1 - IN)).length, `${broad ? 'broad' : 'thin'}: the inner lip`).toBe(CUE.arcs);
+      expect(bare(parts, at, at.r - wide * LIP_IN).length, `${broad ? 'broad' : 'thin'}: the outer lip`).toBe(CUE.arcs);
     }
   });
 
   it('no colour but the neutral cue\'s two, no wash, nothing filled', () => {
-    for (const notched of [false, true]) {
-      const { parts, at } = paint(entry(BEARINGS[3]!), notched, true);
+    for (const broad of [false, true]) {
+      const { parts, at } = paint(entry(BEARINGS[3]!), broad);
       for (const p of parts) {
         expect([NEUTRAL.outer, NEUTRAL.inner]).toContain(p.colour);
         expect(p.alpha).toBe(1);
@@ -251,7 +265,7 @@ describe('nothing of today moves', () => {
   const plain = (it2: WorldItem, game: boolean, broad = false): Part[] => {
     const got = recorder(POINT_L, 0);
     if (game) warning(it2, got.sink);
-    else entryNotched(it2, got.sink, false, broad);
+    else entryByHand(it2, got.sink, broad);
     return got.parts;
   };
 
@@ -271,8 +285,7 @@ describe('nothing of today moves', () => {
     }
   });
 
-  it('the game\'s row lays the thin line with no notch until the lead has looked (NOTCH.inGame, ENTRY_BROAD.inGame), drawn inward where the ring is named', () => {
-    expect(NOTCH.inGame).toBe(false);
+  it('the game\'s row lays today\'s line: the broad one is kept OFF (ENTRY_BROAD.inGame false); drawn inward where the ring is named', () => {
     expect(ENTRY_BROAD.inGame).toBe(false);
     const it2 = entry(BEARINGS[1]!);
     expect(plain(it2, true)).toEqual(plain(it2, false));

@@ -12,41 +12,30 @@
 // (kinds.ts, riderRadius), `form` the call's phase, `t` the share of its tell run. Every other item goes as
 // it came.
 //
-// HOW (`EntryHow`), the sheet's own:
-//   'plain'  the three whole arcs: the entry mark as the game's row lays it today (a giant's);
-//   'notch'  with LR162's arrival notch, asked by hand (paint.ts, entryNotched), at the fixture's bearings:
-//            the item's angle nought, as the scene hands it;
-//   'in'     THE OFFER, a sheet's alone: each mark turned by its angle so that its notch faces the ring's
-//            middle, the way the helper steps;
-//   'out'    the same, the notch facing out through the wall, where the helper comes from;
-//   'in-plain', 'out-plain'  the mark turned as 'in' and as 'out' with NO notch: the sheet's measure reads a
-//            turned notch as what differs between the two (dev/entry-sheet.py).
-// THE SECOND SHEET (the lead's rulings of Dec 5, 2026, 7:30 and 7:36 AM MT; numbers.ts, PICK 53): the item
-// names the RING (`x2`, `y2` its middle, `size2` its wall) and keeps the rules' point on the wall as its
-// place, so the painter draws the mark one of its own drawn radii inward and turns it in itself:
-//   'second'        the BROAD line with the notch;
-//   'second-plain'  the BROAD line with no notch;
-//   'inward'        today's line with the notch, drawn inward (what the broad line is set beside);
-//   'inward-plain'  today's line, no notch, drawn inward: what the game's own row lays today of an item
-//                   that names the ring.
+// HOW (`EntryHow`), the page's own. The marks are three whole arcs (the arrival notch of sheets 7 and 9 is
+// taken out: the lead's ruling of Dec 5, 2026, 8:19 AM MT; the pages that laid it stood last in 3df22434):
+//   'plain'   the item names no ring: drawn on the rules' point on the wall, the angle nought, as the game's
+//             row lays a giant's today;
+//   'inward'  the item names the RING (`x2`, `y2` its middle, `size2` its wall) and keeps the rules' point
+//             on the wall as its place: the painter draws the mark one of its own drawn radii inward and
+//             turns it in itself (the lead's ruling of 7:36 AM MT; numbers.ts, PICK 53). TODAY'S LINE: what
+//             the game lays once the scene names the ring;
+//   'broad'   the same with the BROAD line, which is kept in the code and OFF (ENTRY_BROAD.inGame): what the
+//             one flag would show.
 // No file of the game reads this one.
 import type { WorldItem, WorldPainter } from '../../../contracts/world';
 import { settingNumber } from '../../../data/index';
 import type { State } from '../../../sim/contract/index';
-import { CUE } from '../numbers';
-import { ENTRY_LOOK, entryNotched } from '../paint';
+import { ENTRY_LOOK, entryByHand } from '../paint';
 import { marksOf } from './entry-lay';
 import { overOwnArena } from './own-arena';
 
-export type EntryHow = 'plain' | 'notch' | 'in' | 'out' | 'in-plain' | 'out-plain' | 'second' | 'second-plain' | 'inward' | 'inward-plain';
+export type EntryHow = 'plain' | 'inward' | 'broad';
 
 let state: State | null = null;
 let how: EntryHow = 'plain';
 let own: WorldPainter | null = null;
 let handed = 0;
-
-/** The bearing of the notch's middle on a mark that is not turned (numbers.ts, CUE and NOTCH: the first arc's middle). */
-const NOTCH_AT = ((CUE.firstDeg + CUE.arcDeg / 2) * Math.PI) / 180;
 
 const over: WorldPainter = (it, sink) => {
   if (own === null) return;
@@ -55,17 +44,15 @@ const over: WorldPainter = (it, sink) => {
   const laid = marksOf(state);
   if (!laid) return;
   const size = settingNumber('rider_body_radius_L');
+  // The ring is named and the painter draws inward and turns in by itself.
+  const ringed = how !== 'plain';
   laid.marks.forEach((m, k) => {
-    const inward = Math.atan2(laid.ring.y - m.y, laid.ring.x - m.x);
-    const angle = how === 'in' || how === 'in-plain' ? inward - NOTCH_AT : how === 'out' || how === 'out-plain' ? inward + Math.PI - NOTCH_AT : 0;
     handed++;
-    // The second sheet's: the ring is named and the painter draws inward and turns in by itself.
-    const ringed = how === 'second' || how === 'second-plain' || how === 'inward' || how === 'inward-plain';
-    entryNotched({
+    entryByHand({
       kind: 'warning', id: k, x: m.x, y: m.y, x2: ringed ? laid.ring.x : 0, y2: ringed ? laid.ring.y : 0, size, size2: ringed ? laid.ring.r : 0,
-      angle: ringed ? 0 : angle, arc: 0, facing: 1,
+      angle: 0, arc: 0, facing: 1,
       look: ENTRY_LOOK, form: laid.live ? 'live' : 'tell', t: laid.t, value: 0, flags: 0,
-    } as unknown as WorldItem, sink, how === 'notch' || how === 'in' || how === 'out' || how === 'second' || how === 'inward', how === 'second' || how === 'second-plain');
+    } as unknown as WorldItem, sink, how === 'broad');
   });
 };
 

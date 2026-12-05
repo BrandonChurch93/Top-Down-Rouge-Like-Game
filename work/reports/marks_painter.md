@@ -3,6 +3,66 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE ENTRY MARK: THE NOTCH TAKEN OUT, THE BROAD LINE KEPT AND OFF; red first; rides T48 (Dec 5, 2026, 8:45 AM MT)
+
+The ruling (the lead, 8:19 AM MT, on sheet 9, 0941037c): "(a) YES your pick, cell 8 and 12: INWARD, TURNED IN,
+TODAYS LINE, NO NOTCH. ... KEEP the broad line in the code, OFF (ENTRY_BROAD.inGame false), named in your
+report as the ready answer if Brandons eye finds the mark too faint on his phone: one flag, no new work. The
+notch is dropped: take its code and its pick out, so that nothing unused rides." Built on 3df22434 (which
+holds main 5c604899, T46). One commit. No sheet, no mail of its own: it rides the T48 hand-in.
+
+**THE READY ANSWER IF THE ENTRY MARK IS TOO FAINT ON A PHONE: ONE FLAG.** `src/world/marks/numbers.ts`,
+`ENTRY_BROAD.inGame`: `false` today. Set `true` and every entry mark of the game wears the broad line of
+sheet 9 (cells 9, 10 and 13 of `assets-src/marks/proof/Dusk Knight - Marks entry marks second sheet ...`),
+drawn inward by the same rule (its drawn radius is its own). No other line changes. The breadth is the
+sheet's own, no new number: the two dark edges and one of the plan's least pale lines, over `ENTRY_BROAD.left`
+(what the dropped notch left of the line under its tip: the same number as before, moved into ENTRY_BROAD so
+that the flag shows what the lead saw). Two tests would then be red by design and say so in their names:
+entry.test.ts "THE BROAD LINE IS KEPT, OFF" and entry-inward.test.ts "the game's row lays today's line".
+
+**WHAT IS TAKEN OUT.**
+- `numbers.ts`: `NOTCH` and PICK 51 (a note of where it went stands in its place; its code stood last in
+  3df22434). PICK 53 rewritten: the inward drawing and the broad line, kept and off; `ENTRY_BROAD` is now
+  `{ pale, left, inGame }` (was `{ paleUnderTip, inGame }`).
+- `paint.ts`: the notch's branch of `entryMark` (the V laid as stairs, the pale parted under it) and its
+  `notched` word everywhere; `entryNotched(it, sink, notched, broad)` is `entryByHand(it, sink, broad)`:
+  the door of the tests and the dev page, which nothing of the game calls. `entryDrawn` turns the FIRST
+  ARC'S MIDDLE to the ring's middle (the same bearing as before: the notch stood there), so a gap lies at
+  the wall, where the helper steps in.
+- Dev: `entry-hand.ts` hands `plain` (on the wall, as a giant's today), `inward` (the ring named, today's
+  line: the ruling's (a)) or `broad`; `entry-still.mjs` has one set of shots (today, bare, nobody, plain,
+  inward, broad, near, near-broad, near-today, live-inward, live-broad, live-today). DELETED with the
+  notch: `dev/entry-sheet.py`, `dev/entry2-sheet.py`, `dev/entry-faults.txt`, `dev/entry2-faults.txt`
+  (the makers of sheets 7 and 9, which set a notch beside none). The sheets stay in `proof/`; their makers
+  stand in the trees of 7c3548c3 and 0941037c.
+
+**RED FIRST** (MEASURED, 8:40 AM MT, `nice -n 15 npx vitest run tests/world/marks/entry.test.ts`, on
+3df22434's code): entry.test.ts REWRITTEN before the code was touched (it was the notch's own file, 9 tests;
+now 8): 4 failed, 4 passed. Failed: "nothing of the notch rides" (NOTCH was there), "every arc is whole ...
+by hand", "THE BROAD LINE IS KEPT, OFF", "nothing is thrown" (no door `entryByHand`). Passed: what the mark
+already held beside the notch (three arcs that never close, turned by the angle, no countdown, the pale in
+three runs as a plain circle's). After the code: 8 of 8.
+**EDITS OF A TEST AFTER ITS RED** (entry-inward.test.ts, 12 tests, first red at 7:51 AM MT for sheet 9;
+edited 8:41 to 8:42 AM MT, each marked in the file): the door's name and `ENTRY_BROAD`'s field names; (a)
+"turned IN" asked the floor at the lip where the notch was: now the first arc's middle is LAID there, its
+ends as before; (b) the broad line's first test asked what the notch left under its tip: now the breadth's
+rule and the pale's breadth at an arc's middle; (c) "the notched arc" is the first arc, whole; (d) loops
+over notched and whole lay the whole mark (the outer lip is walked too); `NOTCH.inGame` is asked no more.
+What it holds of the inward drawing (the middle one drawn radius in, the lip touching the wall at the
+rules' point, whole inside the ring) is untouched. entry.test.ts was not edited after its red.
+
+**MEASURED on this rev's tree, each alone, nothing beside it:** `npx tsc --noEmit` exit 0 (8:43 AM MT);
+`nice -n 15 npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`:
+42 files, 1,278 passed, 0 failed (8:45 AM MT; one fewer than 3df22434's 1,279: entry.test.ts 9 to 8);
+`node src/world/marks/dev/entry-still.mjs --lands LA1 --windows wide`: exit 0, 24 stills, no fault of the
+page (the pictures deleted again; one looked at: plain, inward and broad beside today, three whole arcs, a
+gap at the wall). NOT RUN: the whole `npm test`, `npm run build` (they come with the T48 hand-in).
+**STATED:** that the broad line as the flag lays it is the sheet's line to the pixel (the rule and the number
+are the same; no still of this rev was set against the sheet's).
+**NOT DONE:** nothing of the game moves until the scene names the ring (its rev afd46191 on agent/scene-t48
+does, for reading; it waits for T47's landing). The giants' Warcry Rally goes inward in that same rev.
+Free disk 3.8 GB of 25.
+
 ## LAND 1, the Roar's gust, THE SECOND SHEET and THE CLIP: the road's tan, each puff drawn out; red first, on a dev lay; NOTHING WIRED (Dec 5, 2026, 8:36 AM MT)
 
 The ruling (the lead, 7:54 AM MT, on sheet 8, aed8da79, (c)): "NOT as is. Before any clip, two changes, each
