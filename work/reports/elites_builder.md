@@ -2,6 +2,36 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 37, the patch word, the child after ELITES 36 for T49 (Dec 5, 2026, 1:12 PM MT), branch agent/elites-patch (also agent/elites), code rev ff3d30ae78933fe7007a1d919a2a0aeb074ea805
+
+ONE sha over ELITES 36 (43177d56): the merge of the contract's 461e781b (ec9e887f), the red (6ae64554), the rule
+(ff3d30ae), reports. It holds main 1fe21cdc by a merge (origin/main read 1:11 PM MT: still 1fe21cdc). What it holds
+is in the block below (THE PATCH WORD). NOT called green: the same three files are red.
+
+MEASURED:
+- WHOLE RUN 45 on 6f8be87a (ff3d30ae's code; the commit over it is the report), ALONE, niced, 11:47:46 AM to about
+  12:54 PM MT: npm test exit 1. Test files 1,293: 1,290 passed, 3 failed. Tests 21,239: 21,116 passed, 11 failed,
+  6 expected fail, 90 skipped, 16 todo. Duration 3,953.90 s. npm run build exit 0. tsc 0 before the run. No ENOSPC
+  line. Free disk 9.1 G of 25 G. Beside it I read two JSON records of earlier replays and wrote two mails; I ran
+  no test, no build and no replay.
+- The 3 red files and their 11 cases are the ones of whole run 44, name for name (tests/capture/players-ride.test.ts
+  9, tests/sim/director/walls-ride.test.ts 1, tests/sim/integration/stored-rides.test.ts 1): the stored rides'
+  checkpoints in the middle.
+- THE TWO HEADS, HASH FOR HASH (the lead's question of 12:14 PM), each of the nine played whole and every played
+  checkpoint written down (tick, why, hash; a script of mine over tools/lib/replay-run.mjs playFile, not in the
+  tree), alone, 12:54 to 1:10 PM MT, the tree at 6f8be87a and then at 43177d56: 1,009 of 1,009 played checkpoints
+  EQUAL between ELITES 36 (43177d56) and the patch word (ff3d30ae); the end hash and the count of steps equal for
+  each of the nine; 52 of the 1,009 differ from the recorded on each head, the same 52. So the patch word moves
+  nothing of the nine beyond ELITES 36.
+- A SUM OF MINE MENDED: the nine hold 1,009 checkpoints, not 1,029 as I wrote and mailed at 11:48 AM (129 + 119 +
+  45 + 118 + 115 + 120 + 114 + 125 + 124). The 52 and each ride's own figures stand.
+
+PICKS: 82 (play.ts 57, cards.ts 24, reads.ts 1): one new, the pools of one wake name no group (ENEMIES-elites.md
+l.177); the contract's builder mended his sentence to it (agent/contract-t49 546e8090, 11:56 AM MT, STATED).
+NOT RUN: nothing on trial/t49-rides 3a564dc9; no run on a join with the enemies' 94de1f29 or the rider field's
+21f1a76b beyond my folder's tests of 11:21 AM (on 64bbec02, before the patch word).
+NOT DONE: 'ridge' in the field.raise ask (the contract's T49 word BARRIER_WHATS; not handed in yet by its builder).
+
 ## A CORRECTION to ELITES 35 and 36, and THE PATCH WORD, not a hand-in (Dec 5, 2026, 11:47 AM MT), branch agent/elites-patch, code rev ff3d30ae78933fe7007a1d919a2a0aeb074ea805
 
 THE CORRECTION (mailed to the lead 11:39 AM MT; his answer 11:40 AM: the ruling stands, the bar is every hash a test
@@ -10,7 +40,7 @@ an inference, not a measure, and it is WRONG. The replay prints the first checkp
 MEASURED: for all nine the played END hash and the played end (route, tick, gold, level, kills) are EQUAL to the
 recorded ones, on 6eabccef (the replay's record of 11:07 to 11:16 AM, read again) and on ff3d30ae (replay 11:29 to
 11:37 AM, alone). What differs is checkpoints in the middle. THE COUNT, MEASURED on ff3d30ae, alone, 11:38 to
-11:46 AM MT (a script of mine over tools/lib/replay-run.mjs, playFile; not in the tree), 52 of 1,029 in all:
+11:46 AM MT (a script of mine over tools/lib/replay-run.mjs, playFile; not in the tree), 52 of 1,009 (first written here as 1,029: a sum of mine, wrong; mended 1:12 PM MT) in all:
 - replays/la1-1-all-seed-0: 1 of 129 (24)
 - replays/la1-1-none-seed-0: 5 of 119 (27, 28, 29, 43, 62)
 - replays/la1-1-none-seed-3: 1 of 45 (18)
