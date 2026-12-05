@@ -6,6 +6,96 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### T46: the seal's star (d) and Settings' Sound (g): NOT HANDED IN, red by one file that waits on the kit (Dec 5, 2026, 12:46 AM MT)
+
+FOLLOWED, where SCHEMA.md and the record's compose.py differ: the switch is drawn as both have it (SCHEMA.md
+l.189, compose.py l.1308 to l.1311). The slider's track is SCHEMA.md's `bar.groove.track` (l.193 to l.195), not
+compose.py's `slider.track` (l.1314, its kit switch of Dec 1), and its fill lies in the track's well by SCHEMA.md
+l.544, not in compose.py's box (l.1316: two units lower than the groove, one clear of its top): the lead's ruling
+of Dec 4, 2026, 11:48 PM MT on a sheet of both ("RULED: B, bar.groove.track, with the fill laid in the groove's
+well as the bars' fills are"), because on `slider.track`, a bright gold tube, the filled part did not read as
+filled. It goes to Brandon once with that sheet, and his word replaces it.
+
+Holds main `f66c178ee9f7fc7c641195aee51167059aedc21a` (the landing of T44) by a merge. Code sha
+`018dd246e7d63086bbdb4d6c7a9c3f01edb3fc96`; the handed sha adds this section alone. `src/data/MANIFEST.json` not
+moved. No file of `src/ui/layouts`, `kit_parts.json`, `styles.json` or `assets-src/ui-kit/` is touched, so the
+sheets' painter owes nothing for it. Both edits are in files of G's, by the lead's ruling of 11:12 PM MT and G's
+yes of 11:14 PM MT, each inside its one clause.
+
+(d) The level's seal under a hand with no level-up waiting (row O1342's first half).
+- Red first: `tests/ui/binders/hud-seal.test.ts` (5 tests; a133b2cd), then the mend (95b47ca3).
+- `src/ui/bind.ts`: `laySealStar(elements, count)`, called from `bindHud`'s count clause when none waits. It
+  copies the HUD's own `level seal star` (the files `layouts/hud/hud_wave_*.json` of the same family, whose
+  `level seal` has the same part, box and pin) and lays it before the hidden count. No number is typed.
+- Nothing is laid where the file holds no seal, holds a star already, no HUD file of the family matches, or the
+  matches differ. MEASURED where nothing is laid as composed: the hands of the sideways phone (their HUD is the
+  health bar alone) and the upright phone's files of Text size 150 of the hand and of banish.
+
+(g) Settings, Sound: the slider and the switch (row O1340).
+- Red first twice: `tests/ui/binders/slider-toggle.test.ts` as the record has it (d38d6e3f, mend 08349d16), then
+  red again by the ruling of 11:48 PM MT (9810dc3a, mend 04f82845). 4 tests.
+- `src/ui/compose.ts`, one branch beside the stepper's arrows, for an element with a `role` and no part:
+  `roledPieces` gives a switch its `toggle.track` in the state off or on and `knob.round` at its left or right;
+  a slider its `bar.groove.track` as high as the family's groove, `bar.fill.gold` in the groove's well from the
+  well's left end to the knob's middle, and `knob.round` at the value. The fill's item names its track (`well`),
+  so the painter cuts it to the well's shape as it cuts a bar's. Sizes by name from
+  `rules.json shapes.<family>.sizes`.
+- `tests/ui/binders/g2-kit.ts`: `composedOf` takes more options of `compose` (the kit's `well`).
+- The kit of main f66c178e holds no `toggle.track` picture (KIT 29, 8d6a64a1, waits on T45): there the switch's
+  track is the stand-in face. KIT 29's `slider.track` is asked for by nothing after this rev.
+
+THE DEPARTURE'S RECORD. The lead asked it written "where the kit's record of departures stands". MEASURED:
+`rg -i depart` over `assets-src/ui-kit/`, `pipeline/art/ui_kit.mjs`, `src/ui/` and `ASSETS.md` finds no such
+record. The nearest is the kit builder's `assets-src/ui-kit/RECIPE.md`, where KIT 17 wrote a like departure
+(a frame that names no band though the record's row says one). It is not my file. The departure stands in
+`src/ui/compose.ts` at `TOGGLE_TRACK`'s note, with how to undo it, and here.
+
+FAULTS I SEE on the sheet of Settings' Sound, mine first:
+1. A pale hairline lies under the fill, between it and the groove's lower rim, and one dark pixel at the fill's
+   lower left corner (seen enlarged on the upright phone). UNKNOWN whether the bars of the HUD show the same.
+2. At the value none the groove's left end is hidden by the knob, so the bar seems to begin at the knob.
+3. The built right end and the mirrored one differ little: both are pointed; the built point's rim is thinner
+   (2,831 to 16,851 pixels differ a window). At 100 percent I cannot tell them apart without the enlarged pair.
+4. Sideways phone: the switch's row lies under the list's window as composed, and is reached by scrolling.
+5. The sheet's corners of wide, iPad and sideways phone leave out the rows' names; the whole stills hold them.
+
+MEASURED on `018dd246` (Dec 4, 11:57 PM to Dec 5, 12:37 AM MT, 2026):
+- `npx tsc --noEmit -p .`: 0.
+- Whole `npm test`, niced, ALONE (nothing else ran on this machine), exit 1: 1,154 files, 1,153 passed, 1 FAILED;
+  18,483 tests, 18,373 passed, 12 FAILED, 6 expected fail, 77 skipped, 15 todo; 2,401.73 s.
+- THE RED: `tests/ui/paint-hold-ride.test.ts`, 12 of 18, three clauses in the four windows, each with the same
+  list: `settings/group_sound`, `settings/group_display` and `settings/group_controls_*` ask
+  `assets/ui/kit/bar.groove.track.png` and `bar.groove.track.well.png`. The register of main f66c178e holds the
+  groove with hold "menus": no screen of a ride named it before. Settings stands over a pause, so in a ride the
+  kit would have let the groove go and the slider's track would be its stand-in. It is a true fault of this rev
+  on this main, not the test's.
+- THE CURE IS THE KIT'S, MEASURED on a scratch tree that is never pushed (KIT 29 8d6a64a1 merged with 018dd246;
+  ONE word of `pipeline/art/ui_kit.mjs` l.129 changed, `ROLED.slider.part` from `slider.track` to
+  `bar.groove.track`; `node pipeline/art/ui_kit.mjs`): the register's row of `bar.groove.track` says hold "run",
+  asked by codex_achievements, save_notices, settings; `toggle.track` hold "run"; `slider.track` has no row.
+  The quick list on it (tests/ui, tests/app, tests/tools, tests/packs, tests/world/kit, the two single files),
+  niced, alone: 233 files, 232 passed, 1 failed; 2,641 passed, 3 failed, 1 expected fail, 2 skipped; 432.94 s.
+  `paint-hold-ride` is green there. The one red is the kit's own `tests/world/kit/ui_kit.roled.test.ts` (3 of 4),
+  which types `slider.track` and the two screens that ask it. Told to the kit builder at 12:43 AM MT with my
+  pick: a KIT 30 on KIT 29 with that word.
+- `npm run build`: exit 0. `node tools/hostcheck.mjs`: PASS.
+- BUILD-27: `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
+- Free disk: 3.1G.
+
+WHAT I DO NEXT: when a main holds the kit's rev with the groove held in a ride and its register made anew, I
+merge it, run the whole `npm test` alone and hand in one sha. Until then nothing of this is handed in. (d) alone
+is green in every file of the whole run; it stays in the one rev with (g) as the lead ordered.
+
+SHEETS (attached to the mail, not committed; each script stops if a pair it calls different is the same picture):
+- The seal, before and after, four windows: 469 (wide), 903 (iPad), 692 (upright phone) pixels differ, all inside
+  the seal; sideways phone 0, as it must be.
+- Settings' Sound, before and after, four windows, with ONE row of the right end mirrored (scratch, not in the
+  rev). Before = `bind.ts` and `compose.ts` of main f66c178e in this tree; after = 018dd246.
+- The sheet of both tracks side by side (A `slider.track`, B `bar.groove.track`) is the one mailed to the lead
+  at 11:47 PM MT, a scratch of main aad6367d with KIT 29; my copy of it is gone from my disk.
+
+PICKS: 0. NOT DONE: the mirrored right end (the lead picks by eye); a cure of fault 1.
+
 ### The probe of T44, the reading (Dec 4, 2026, 11:12 PM MT); no rev, 5dd9cfd2 stands as handed
 
 The lead's job of 11:03 PM MT: eight things a fresh eye saw on the built page of trial/t44 a3d67a98; read each
