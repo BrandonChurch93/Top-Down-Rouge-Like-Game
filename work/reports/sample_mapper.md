@@ -6,6 +6,76 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LANDRULES rev 26: a weapon's touch pops the Fae Glamour copy, the map's row O580 (Dec 5, 2026; HANDED IN 5:18 AM MT for T47)
+
+`src/data/MANIFEST.json` not moved by me. This entry stands on agent/land-rules-grace alone (the report's
+lineage); the rev is on agent/land-rules-weapon.
+
+HANDED IN (5:18 AM MT): b1c2db72a386d030982870add0a2cec823d432b9 on agent/land-rules-weapon, 7 commits over
+5eecc884 (rev 25, which holds main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf by a merge; origin/main read
+5:17 AM MT: unmoved). The trailer once on each (MEASURED by git log's trailers).
+- MEASURED whole run ALONE on b1c2db72 (nothing beside it), 4:25:40 to 5:17:26 AM MT: `npm test` exit 0,
+  1,202 of 1,202 files, 19,824 tests (19,723 passed, 0 failed, 6 expected fail, 80 skipped, 15 todo;
+  3,068.51 s); tsc 0; `npm run build` exit 0. 2.2 G free before, 2.1 G after. Log /tmp/whole30.log.
+- MEASURED whole run ALONE on 12820410 (the rev before the weapons' builder's word), 3:32:11 to 4:22:57 AM
+  MT: exit 0, 1,202 of 1,202 files, 19,821 tests (19,720 passed, 0 failed, 6 expected fail, 80 skipped, 15
+  todo; 3,008.63 s); build 0. Log /tmp/whole29.log. Not handed in: mended on.
+- THROWN AWAY: a whole run on 1e359868, begun 3:20:52 AM, stopped by me at 3:30:03 AM MT to mend the
+  falcons' flight before it ended (the weapons' helper's mail). No count of it is used.
+- NOT RUN by me on b1c2db72: the whole gate; the replay check at 30, 60 and 120 pictures a second; the page
+  checks that stand outside `npm test`. No ride of replays/ or judged/ was added.
+
+THE ORDER (STATED). The lead, 3:08 AM MT: "NEXT, your own pick of what is nearest of your list for T47".
+My pick, O580; the lead, 3:19 AM: "YES, your pick. The copy's rule reads state.shapes"; the contract's
+builder, 3:17 AM: "FIT, MY PICK IS YES" (it rewords its two sentences, types.ts l.452 and README l.382, and
+adds a scan test that names my rule as the one reader, T47). The lead, 4:27 AM, on the turned pick below:
+"YES until the record can tell a line's picture from its box".
+
+WHAT IT HOLDS (two paths, both mine).
+- `src/sim/enemies/glamour.ts`: `weaponTouched(state, at, r)`, called in `look` before the rider's sweep,
+  against where the copy stood at the last tick's end: a hitbox of the contract's `State.shapes` that
+  touches the copy's circle pops it (`game-plan/ENEMIES-behaviours.md` l.594, l.597, l.598, l.600). The
+  list is read and never written. `hitbox(sh)`: phase 'live'; a carried weapon's (slot >= 0); a capsule
+  with a width; no flight of a weapon named in `GLAMOUR_FLIGHT_NO_HIT` (exported: the Storm Falcons).
+- `tests/sim/enemies/glamour.weapon.test.ts`, new, 30 tests: 27 on the enemies' bed with the list written
+  by hand, 3 in the real loop (createSim, every real module but the director; the enemies' `damage`
+  dealing nothing).
+- Red first, each: e1a8e7cf (17 of 22 red) then 8713d8a4; 1e359868 (the mutation line, red against
+  e1a8e7cf's rule); f28daec9 (1 of 27 red: the falcons' dive) then 12820410; a492059a (2 of 30 red: the
+  mutation line turned, the line of no width) then b1c2db72.
+
+PICKS (5).
+1. The rule reads State.shapes (l.597; no word of the contract told a rule of a weapon's sweep). To undo:
+   the one call in `look`.
+2. What a hitbox is: 'live', slot >= 0, a capsule with r > 0 (l.597, "a swept rider weapon hitbox"). A
+   mutation line's shape pops nothing: TURNED at 4:25 AM from my first pick, on the weapons' builder's
+   word that some of the lines' 'live' shapes are pictures, which the record cannot tell from a box.
+3. The Storm Falcons' dive in flight is left out by name (the weapons' helper's word, 3:30 AM; MEASURED by
+   a test of mine in the real loop: on every tick such a flight alone covers the body, no hit is dealt).
+4. The list is read one tick late (the enemies' step 6 stands before the weapons' step 7).
+5. `FILE_LIMIT_MS` 240,000 in the new test file (the lead's rule of Dec 4, 1:22 AM).
+
+STATED, NOT MEASURED BY ME. Which 'live' shapes hit: the weapons' helper for its six files (3:30 AM), the
+weapons' builder for the rest (3:56 AM, "read line by line on 3fa5cd1b, no test made for it"). My probe,
+no test beyond "at least one": a still knight, one Gloam Hound, each weapon at its first rank, 7 of 18 pop
+the copy (censer, cinder_hatchets, fireball, frost_horn, plague_mire, pyre_nova, rime_glaive), measured on
+8713d8a4 and not again after the two mends.
+
+A FAULT OF MINE, mended by mail. To the contract's builder at 3:21 AM I wrote "no mutation line lays a
+shape today, MEASURED": it was a cut-off search (the output stopped at 20 lines). mutation.ts lays shapes
+on main 739c642a (l.351, l.555, l.582, l.596). Withdrawn by mail at 4:26 AM.
+
+NOT DONE.
+- The flails' ball crossing a copy inside one tick: the shape is the circle at the tick's end, the hit is
+  the capsule of the path (the weapons' builder's note). Not mended.
+- A field that stands 'live' between its beats (the mire's pool, the censer's smoke, the evolved snare)
+  pops the copy on any tick: left so by the weapons' builder's pick and mine (l.597, "even if the hit
+  would not damage the real carrier").
+- A mutation line's true box (pulse, wing, sparks, breath, the fire's trail) pops no copy. THE REQUEST, laid
+  in the hand-in on the lead's word: let a WeaponShape say whether it can hit on its tick; the rule then
+  reads that word in place of slot, width and name.
+- "its hounds' copies cannot be pinned" (LA7-gloaming-glade.md l.196): the boss side's, as in rev 25.
+
 ## LANDRULES rev 25: the Hob Horse-Thief's hounds carry Fae Glamour (Dec 5, 2026; built 1:38 AM MT, HANDED IN 3:08 AM MT for T46)
 
 `src/data/MANIFEST.json` not moved by me. This entry stands on agent/land-rules-grace alone (the report's
