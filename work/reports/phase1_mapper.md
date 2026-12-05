@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 135, HANDED IN (12:03 PM MT, Dec 5, 2026): the weapons' helper's whole list of 11:53 AM MT laid; it rides the round after T48 unless the lead takes it
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- `agent/phase2-map` b87f0ca9c3972a7e1c9d5e6236159774b79de28c (OWED rev 135, written 11:58 AM, pushed 12:03 PM MT): one commit over rev 134 f82b841de1a2aa5cb3419b9b0106f07d1cbb3730, `work/OWED.md` alone. It holds main 1fe21cdc332245c9fd7e1812825e96689e230025; no merge, no fetch.
+- NOT RUN for rev 135: `npm test`, tsc, the build (the lead: no whole run for a rev of the list alone). No still, sheet, crop or page looked at; the helper's long form on `agent/helper-rows2` d635b498 not read. The list is written by my script, which ended with exit 0.
+- COUNTS of rev 135 (MEASURED by the script that writes the list): 909 open of 1,637 ids; 0 closed, 6 new (O1632 to O1637), 0 moved.
+- BY WAIT (MEASURED, the same script): nothing 334, the lead 244, another owner 188, not owed 62, Brandon 57, UNKNOWN 14, CONTRACT 4 8, the data 2.
+- LAID: the weapons' helper's whole list, a second eye on 62 distinct stills of the phone and the iPad made on main 1fe21cdc (its seeing and its counts, STATED), quoted on each row it names.
+- FIVE MORE LOOKS OF THE FIRST TEN MINUTES THE LIST DID NOT HOLD, each waiting on the lead with my pick, said to the lead in one line at 11:54 AM MT: O1632 the lesson's words under two marker boxes on the iPad (under the apps' builder by its finder's word); O1633 a damage number on an elite's health bar, numbers piled, a number half under a body (pick: the scene's builder); O1634 LEVEL UP's title left of its seal (pick: the apps' builder); O1635 blank white pennants over a pack, whether meant not known (pick: the effects' painter says first); O1636 the Giant half under frozen bodies (pick: the scene's builder).
+- ONE ROW, LOW, OWNER UNKNOWN: O1637 flat cream curls of dust behind the horse; small gold arrowheads beside the knight on the first road. Not put to the lead: low by its finder's word.
+- SEEN AGAIN, on the iPad too, each laid on its row: O1597, O1501, O1502, O1128, O1549, O1624, O1371, O877, O1615, O1503, O1454. MORE OF TWO ROWS: O1622 the chest's plate also stands in mid-field and points at a chest in view (beside O657); O1631 the spike also stands off a letter of the game's name on the Title and the Menu, both windows. O1630: the helper lowered the danger marks' look as ruled.
+- NOT LAID: the four things the helper withdrew on reading.
+- O1572: `trial/t48-cut` stands on the remote at cb6d1ac3 (MEASURED by `git ls-remote` at 11:56 AM MT; what it holds not read).
+- A FAULT OF MINE, in a mail and not in the list: my line of 11:54 AM MT said each new look would lie under my pick's owner; four lie under no owner named with my pick on the row, as O1622 did, nobody having named an owner.
+- PICKS in rev 135 (plan line: the lead's order of the list, "A line you cannot place is UNKNOWN, never guessed", and its mail of 12:48 PM MT, Dec 4, "you build on your pick unless I say no"): `work/OWED.md` O1633, O1634, O1635, O1636 (an owner picked for each, binding nobody); O1632 (laid under the apps' builder by its finder's word).
+- NOT DONE: the child of PARTS 5, which waits on T48's landed main (O1430); the reports pushed since the fetch of 9:53 AM MT are not read.
+
 ## OWED rev 134, HANDED IN (11:55 AM MT, Dec 5, 2026): the lead's mails of 11:40 and 11:46 AM MT laid; rev 133 is taken for T48; this rev rides the round after it unless the lead takes it
 
 - `src/data/MANIFEST.json`: NOT MOVED by me.
