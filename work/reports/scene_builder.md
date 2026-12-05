@@ -3,6 +3,164 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## THE FLASH MADE AT THE DRAW, THE PROOF (written Dec 4, 6:48 PM MT by my clock)
+
+ORDERED: the lead, 1:21 PM, moved to the front at 4:17 PM and its terms said again at 4:19 PM: "the body's layer
+alone; no texture memory of its own; no pixel further than 1 of 255 from today's stored flash frame on the kinds
+drawn today; the worst tick's frame time and its draw calls before and after, on the built page; red first";
+"say which way ... and what it costs in batches a flashing body. No look changes."
+
+THE SHA: agent/scene-flash `8edd9c245dbb6b944853136c98678e7ed053f263` = SCENE 45c f78aca0a + the flash (82844a30, 5a66b7c1) merged with
+trial/t42's joined head 425af596e6babe54958e0d45224100337bb146eb (it holds 5e31edd5, the lead's 5:50 PM: "a
+hand-in for the round after is made on a head that holds this one"), by two merges (the cut 4948a563 first), the
+proof page's mend between them. src/data/MANIFEST.json not moved by me. Files: src/scenes/level/ and
+tests/scenes/level/ alone.
+
+### The answer in five lines
+- WHICH WAY: a shader on the body's own batch. No filter, no picture made, no texture, no frame buffer.
+- BATCHES A FLASHING BODY: 0. MEASURED in the four windows at their cap rows, every body struck: 51 draw calls a
+  picture with today's stored frames, 51 with the shapes made at the draw (51 with nobody struck).
+- THE PICTURE: no pixel further than 1 of 255 from today's, on the crowd and on every stored flash frame of a
+  whole key (360 frames), each drawn both ways and read back from the canvas.
+- TEXTURE MEMORY OF ITS OWN: none. The card was asked for 0 textures, 0 texture fills and 0 frame buffers by the
+  made way; for 1 program (the engine's batch program with one line more).
+- TIME: a picture at the cap, made over today: by the median 0.999 to 1.017 in the four windows, by the worst
+  picture 1.006 to 1.058 (table below). Two runs of the same mode spread as far (see THE TIME); software drawing,
+  see UNKNOWN. I do not call it free: I call it not told apart from today's by this machine.
+
+### What is built (src/scenes/level/flat-picture.ts, view.ts, table.ts)
+- A picture of the scene is a Sprite of the scene's own kind (`FlatPicture`) with one word, `flat`. The scene's own
+  pipe hands it to the ENGINE'S OWN batcher as the engine's sprite pipe does, with one number more on its four
+  corners (the corner's rounding number, 0 or 1 for the engine, 2 for the word). A batcher that holds such a
+  picture draws with the engine's own batch program and one line more: `if (vFlat > 0.5) outColor = vec4(outColor.a);` (the picture's colour is its
+  alpha: a white shape, premultiplied); the engine's tint and strength apply after it as to any picture.
+- The sink's word (PICK: the scene's own name until the contract's stands): `shapeOf?(frame, x, y, sx, sy, rot,
+  rgb, alpha, ax?, ay?, add?)`: the frame's own alpha in one colour, laid where and as `picture` lays the frame.
+  Absent on a measuring sink and on the sink that cuts a giving solid's picture: the painter then lays its stored
+  frame, as today.
+- WHAT OF THE ENGINE IS REACHED, said plainly (pixi.js 8.23.0, each a name its types declare): a pipe of one's own
+  (`ExtensionType.WebGLPipes`), `BatchableSprite`, `renderPipes.batch.addToBatch`, the element's `_batcher` and the
+  batcher's `shader`, and an override of `collectRenderablesSimple` (marked internal by the engine) so that a
+  renderer made before the file was loaded is given the pipe. A step of the engine's version must re-run the
+  test and this proof.
+- Once a batcher has held a shape it keeps the word's program (pictures without the word are drawn by it as by
+  the engine's own: the line is one test a pixel). The times below hold that cost.
+
+### RED FIRST (MEASURED)
+- 4:37 PM, `npx vitest run tests/scenes/level/flat-picture.test.ts`: the module not there: the file failed, its tests not run.
+- 4:38 PM, the module there, the view unwired: 2 failed of 6 ("sink.shapeOf is not a function"), 4 passed.
+- 4:40 PM, wired: 7 passed of 7; tsc 0. (out/work/scene/flash-red.json, flash-red2.json, flash-green.json)
+
+### THE PROOF (MEASURED, `node src/scenes/level/dev/flash-proof.mjs --pictures 40`, on this sha, alone)
+THE PAGE: my dev page of the flash (src/scenes/level/dev/flash.html), BUILT by the pinned Vite as the site is
+(target es2022, minified) into out/work/scene/flash/site and served from there with the packs of public/assets;
+Chromium 159.0.8154.6, drawing by software (SwiftShader). NOT the game's own dist: the game's page cannot show the made way until the
+bodies' painters lay the word, so on this page a patch of the page's own turns each stored flash frame of a whole
+key the painters lay into `shapeOf` of the key's frame. The painters are the world's own, unchanged.
+THE STATE: the dev crowd at the window's event cap (the cap row of the window, read from the rules), every body
+carrying the flash bit (set by the page round the painter's call), the land's packs loaded (LA1.1).
+
+| window | bodies | flash pictures today: whole keys + parts of keys | shapes made | draw calls: unstruck / stored / made | crowd, stored against made | the sheet laid APART (frames in passes), stored against made | the sheet STACKED, stored against made (said, not the order's term) | ms a picture, median: today / made | worst: today / made | the scene's draw alone, ms: today / today through the page's patch / made | asked of the card by the made way: textures / fills / frame buffers / programs |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| wide 1920x1080, row computer | 450 | 442 + 400 | 442 (+ 400 kept stored) | 51 / 51 / 51 | 975 px, most 1 | 360 in 5: 812 px, most 1 | 450 in 1: 1215 px, most 1 (0 px over 1) | 411.848 / 412.4 | 478.279 / 491.923 | 2.242 / 2.616 / 2.805 | 0 / 0 / 0 / 1 |
+| ipad 2048x1536, row ipad | 300 | 295 + 250 | 295 (+ 250 kept stored) | 51 / 51 / 51 | 1135 px, most 1 | 432 in 4: 1036 px, most 1 | 600 in 2: 2969 px, most 2 (1 px over 1) | 542.289 / 551.36 | 594.568 / 598.285 | 1.948 / 1.873 / 2.305 | 0 / 0 / 0 / 1 |
+| phoneUpright 1179x2556, row phone | 220 | 216 + 200 | 216 (+ 200 kept stored) | 51 / 51 / 51 | 723 px, most 1 | 440 in 2: 402 px, most 1 | 440 in 2: 2299 px, most 1 (0 px over 1) | 483.063 / 482.626 | 527.044 / 557.767 | 1.451 / 1.613 / 1.411 | 0 / 0 / 0 / 1 |
+| phoneSideways 2556x1179, row phone | 220 | 216 + 200 | 216 (+ 200 kept stored) | 51 / 51 / 51 | 857 px, most 1 | 360 in 6: 1351 px, most 1 | 440 in 2: 2141 px, most 1 (0 px over 1) | 479.878 / 483.312 | 557.922 / 569.444 | 1.554 / 1.75 / 1.669 | 0 / 0 / 0 / 1 |
+
+- "stored against made": both pictures read back from the canvas (gl.readPixels), every pixel, every channel.
+  The control of the reading: the same picture drawn twice differs in 0 pixels; the struck crowd differs from
+  the unstruck one in 342239 pixels (wide): the flash is in the picture that is compared.
+- THE SHEET: in the painter's place a body lays one key and over it that key's flash, stored or made, mirrored
+  every second, at three turns, five colours, four strengths, every seventh added: all 360 stored flash frames of
+  a whole key in the two packs (body-la1-boar-raider-elite 31, body-la1-boar-raider 23, body-la1-gargoyle-hound-elite 31, body-la1-gargoyle-hound 23, body-la1-giant-battering-rammer 35, body-la1-giant-boar-raider 33, body-la1-giant-gargoyle-hound 37, body-la1-ironclad-captain 42, body-la1-ogre-knight 27, body-la1-siege-breaker-ogre 53, mount-destrier 16, rider 9).
+  APART (the order's term, one flash frame against its made shape): each frame in a cell of its own
+  (12 across the crowd's ground), none over another, at four sizes: no pixel over 1 of 255 in any window. The
+  table's count is of the frames laid in all passes of a window: a pass holds as many cells as the page
+  fits, so a count over 360 lays some frames twice; the script fails where fewer than 360 are laid.
+  STACKED (harder than the order's, said plainly): a frame on every body where the body stands, at 0.5 to 2.2
+  times its size, see-through shapes over see-through shapes: wide most 1 (0 px over 1), ipad most 2 (1 px over 1), phoneUpright most 1 (0 px over 1), phoneSideways most 1 (0 px over 1).
+  MEASURED: no single frame differs by 2 (the sheet laid apart), and in the crowd as the painters draw it
+  (every body struck, bodies over bodies) no pixel does. STATED, my reading: where a stacked pixel reaches 2,
+  the layers' differences of 1 have added up. So a place of the game where see-through flash shapes lie over
+  each other (the player's `flashing` at reduced, a fading body) may show 2 in a rare pixel: NOT MEASURED there.
+- WHY 1 AND NOT 0 (STATED, my reading, not measured): the shape is read from the key's place in the sheet and the
+  stored frame from its own; the same alpha read at another place of a sheet rounds differently in the last bit.
+- THE TIME is of 40 pictures a mode, each timed from outside the page (the page reads no clock), the modes taken
+  in turns of ten, a call into the page (0.9 ms) taken off. made over today, median: wide 1.001, ipad 1.017, phoneUpright 0.999, phoneSideways 1.007.
+- The worst of the 40, made over today: wide 1.029, ipad 1.006, phoneUpright 1.058, phoneSideways 1.021: all four
+  above 1 in this run. THE SPREAD OF THE MEASURE ITSELF (MEASURED): the run before this one (on 0b888a62, 60
+  pictures a mode, same script) gave by the median wide 426.5 over 422.3, ipad 560.2 over 564.2, phoneUpright
+  494.8 over 496.7, phoneSideways 492.6 over 490.4, and by the worst 511.8 over 492.7, 654.1 over 618.7, 563.4
+  over 591.1, 574.7 over 537.5 (above and below 1); the stills' run of this sha (10 pictures, wide) gave today's
+  worst 518.751 against made 431.665, where this run has 478.279 against 491.923. So today's own worst moves by
+  8 of 100 between two runs, and no ratio above is further from 1 than that. STATED, my reading: a cost of the
+  way, if there is one, is below what this machine can tell; it is not shown to be none.
+- The scene's draw alone (the table's last but one column: the scene's own work before the card's, in ms) is
+  2.242 today, 2.616 today through the page's patch, 2.805 made on the wide window; on the phone upright 1.451,
+  1.613, 1.411. The patch is the page's (it reads each frame's name); the painters' own call would not pay it.
+- "The worst tick" here is the crowd at the cap with EVERY body struck at once: a state the page makes, harder
+  than any tick of a ride. The worst tick of a real ride is NOT MEASURED (see NOT DONE).
+
+### The packs, read as files (MEASURED, `python3 out/work/scene/flash/files.py`, public/assets at this sha)
+- common and la1 hold 474 flash frames. 360 are of a whole key: each has its key's box, and its alpha is
+  its key's alpha exactly (0 of 255 apart in all 360), all white. These are the frames the made way replaces.
+- 104 are of a PART of a key (the two elites' `flash-head-` and `flash-nohead-`, 26 + 26 each): they are NOT the
+  shape of the frame of their name (`head-`, `nohead-` hold the outline too; all but one have another box, and
+  that one's alpha differs). The made way cannot make them from a frame the pack holds. On this page they stay
+  stored (400 of the 842 flash pictures of the wide crowd: the elites' rim rings while a head travels).
+- 10 more have another box than the frame of their name (mount-destrier: `flash-frost-1-horse-*`, new with this
+  cut's common pack, each a pixel or two smaller than `frost-1-horse-*`): kept stored too, by the same rule (the
+  page makes a shape only where the stored frame and the key have one box). The page counted 10 such.
+- STATED, not mine: the sheets' builder counted la1 alone at an earlier pack (work/reports/sheets_builder.md).
+
+### THE STILL PAIR (out/work/scene/flash/wide-PAIR.png, made by out/work/scene/flash/pair.py, which PROVES before it lays)
+MEASURED by the script on the whole stills (1920x1080): unstruck against stored 342239 px differ; stored
+against made 975 px differ, most 1 of 255, 0 over 1; the sheet stored against made
+255 px, most 1. The place shown (420x300 px at 1020, 420, three times as large) is the
+cell the flash changes most, picked by the script.
+WHAT I SEE, looked at by me: top row, the crowd unstruck (boars, hounds, two elites with their gold rim, gems,
+two red marks, a health bar; some bodies already white: my reading, STATED, bodies the dev crowd's own fight has just hit); beside
+it every body a flat white shape, the elites' gold rim still round them; the stored cell and the made cell look
+the same to my eye, shape for shape. Bottom row, the sheet: large bodies with their flash over them in white, red
+and pale blue at several strengths; stored and made look the same. FAULTS SEEN: none between stored and made. The
+first cell of the bottom row is left empty.
+
+### What it needs of others (no build of mine)
+- THE BODIES' BUILDER and THE KNIGHT'S PAINTER: where they lay `<part>/flash-<key>` of a whole key today, lay
+  `sink.shapeOf('<part>/<key>', ...)` with the same numbers when the sink has the word, else the stored frame.
+  Until they do, the game draws as today: nothing of this rev changes a picture of the game.
+- THE CONTRACT'S BUILDER: the word's name on WorldSink (mine: `shapeOf`).
+- THE 104 PART FRAMES AND THE 10 OF THE HORSE'S FROST: a decision, not mine. Either they stay stored, or the pack gains the two parts WITHOUT the
+  outline as keys (then they are made too), or the rim and the hit are laid from the whole key while a head
+  travels (a look change: not taken, "No look changes").
+- THE SHEETS' BUILDER: by the lead's 4:19 PM (3), no flash frame leaves a part.json before the lead's word.
+
+### PICKS (new, 1), NOT DONE, UNKNOWN
+- PICK: the sink's word is the scene's own (`PictureSink.shapeOf`, table.ts) until the contract names it.
+- One PICK fewer in kinds.ts: `solidOverKnightShare` is RULED (the lead, 3:53 PM, Q1: 0.40); the comment says so.
+- FAULT 5 of 45c cured: the dev page names its icon (`data:,`). Not measured again by the probe.
+- NOT DONE: the worst tick of a real ride on the game's own built page, before and after (it needs the painters'
+  side); the player's `flashing` at `reduced` on the crowd (the tint goes the same way: a colour and a strength,
+  covered by the sheet's colours and strengths, not by the painter's own call); lands 2 to 8 (no packs of theirs
+  hold flash frames I could read); the memory of a going ride after the frames leave (the lead's own figures).
+- UNKNOWN: the time on a graphics card. This machine draws by software (SwiftShader), where a picture costs
+  411.848 ms; the ratio made over today is what the table can say, not the milliseconds.
+- A commit of this branch before the tip (5a66b7c1) is RED in tests/scenes/level/standins.test.ts (the proof
+  script named an address and the page asked for the packs' lists itself); mended in the tip. The tip is the hand-in.
+
+### THE WHOLE RUN (MEASURED, on 8edd9c245dbb6b944853136c98678e7ed053f263, the main clone, niced, node_modules a real folder)
+- `nice -n 15 npm test; nice -n 15 npm run build`: started 6:07:02 PM, npm test exit 0 at 6:47:18 PM, build exit 0 at 6:47:37 PM.
+- vitest: 1091 files passed of 1091; 17208 tests passed, 0 failed, 6 expected fail, 78 skipped, 15 todo (17307); 2404 s. tsc 0 (in npm test). The plan-values check 0.
+- build: dist 3655 files, 115474654 B.
+- ALONE but for light work of mine, said plainly: I read files (rg, sed), mended one sentence of the scratch report script and read two mails beside it; no test, no build, no browser, no proof beside it.
+- The quick list before it (6:06 PM): tsc 0; `npx vitest run tests/scenes/level tests/no-clock.test.ts`: 79 files, 476 tests passed, 0 failed.
+- THROWN AWAY: a first whole run on 0b888a62 (the union with the bare cut 4948a563), started 5:28:03 PM, was KILLED by me at 5:55 PM, unfinished, because the lead's 5:50 PM asks for a head that holds the joined t42. No number of it is used.
+- PICKS of the scene: 126 (`node tools/picks.mjs`, then the count of `src|tests/scenes/level` lines; work/PICKS.md checked out again, in no commit): one new (table.ts, `shapeOf`), one fewer (kinds.ts, ruled).
+
+### NOT BEGUN (the mapper's O1282 names them for the round after t42; said so that no line of mine reads as done)
+R112 and R122 (the mutation rows; the line's far end `muzzleAt`), R115 (a ring's gates handed to a painter), R120 (the rider's mutation in `look`), R123 (the second listing with `line` and `maker`, `laidBox`), R124 (the pulse's circle and the breath's sector under the knight; the capsule stays by the lead's 5:34 PM), markOver over the contract's word (agent/scene-round-c ea488a24, its quick list not run), R116 (the wall's foot). Next in my order: R124 as a rev of its own over this sha.
+- THE GIANT'S BOX (the lead's 4:56 PM (2)), my pick: YES, the box should follow the picture's own width, read from the view's `laidBox` of R123 through a door on the scene; built with R123. Until then the box stays as it is: a strip of him beside the marker at 0.5 L outside the window is a named fault.
+
 ## SCENE 45c, the hand-in on the union with trial/t41 (written Dec 4, 4:31 PM MT by my clock)
 
 THE SHA: agent/scene-45c `f78aca0a5ba3dd6bc803235fba44cf86514c6cd9` = 45c `a7bd0f99d8d145ced3a70e32692e22ed2f536040`
