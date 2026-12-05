@@ -38,6 +38,7 @@ import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-ma
 import { inPaintedMark, markOutsetL } from './in-mark';
 import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
+import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
 import { muzzleAt } from '../../world/rider/index';
@@ -564,9 +565,13 @@ export class SceneModel {
     return this.guideArrows ? this.cued : NO_BODIES;
   }
 
+  /** The Rallying Roar's gust from tick to tick (roar-gust.ts). */
+  private readonly roarGust = new RoarGust();
+
   /** Forget everything of a run. */
   reset(): void {
     this.cued.length = 0;
+    this.roarGust.reset();
     this.effects = [];
     this.nextEffectId = 1;
     this.flashAt.clear();
@@ -745,6 +750,7 @@ export class SceneModel {
     // The flash's own count at this tick of the world : an event of this tick is stamped by it. A mark of
     // the scene's own (Effect) is born by the same count.
     const flashTick = now + this.stoodBefore;
+    this.roarGust.tell(state.boss, now);
     // The rules' view of this tick and of the one before: a picture between two ticks lies between the two.
     const v = state.view;
     const before = this.viewNow;
@@ -2106,6 +2112,7 @@ export class SceneModel {
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
     }
     if (fight) this.wallMarks(state, fight, now, a);
+    if (fight) this.gust(state, fight, now, a);
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
     // 2026, 9:02 AM MT: "those two looks before the bodies"; kinds.ts, GROUND_SHAPE_LOOKS): under every body,
@@ -2924,6 +2931,52 @@ export class SceneModel {
         it.size2 = ring.r;
       }
     }
+  }
+
+  /**
+   * THE RALLYING ROAR'S GUST (the lead's ruling of Dec 5, 2026, 9:29 AM MT, (2), and his order of 2:46 PM
+   * MT; card W2, game-plan/ENEMIES-bosses.md l.497 to l.504): one `warning` of the look `gust`, the marks'
+   * painter's row (src/world/marks/gust.ts), at the banner's foot. In the Roar's tell: `form` 'tell', `t`
+   * the share of the tell run, `size` the radius of the body that stands on the foot (nought: the banner
+   * stands alone), `liveAt` the tell's end. In its strike: `form` 'live', `size` how far the gust's front
+   * is from the banner (RoarGust.frontAt), `x2`, `y2`, `size2` the ring's middle and its wall, `endAt` the
+   * strike's end. What of fight.own is read, by name: roar-gust.ts, roarOf.
+   * WITH NO PAINTER OF THE LOOK NOTHING IS LISTED: the stand-in of a `warning` is a ring of its `size`, and
+   * a ring that grows is what the gust must never be (LEAD-RULINGS.md l.415, LR328 (2): "never a line or
+   * band that travels").
+   * PICK (ENEMIES-bosses.md l.500, "litter stirring at the banner's foot", says not what stands on the
+   * foot; the marks' painter's word is "the radius of the body that stands on the foot"): the Warlord's own
+   * radius where its circle holds the banner's foot, else nought.
+   */
+  private gust(state: State, fight: BossFight, now: number, alpha: number): void {
+    const roar = roarOf(fight);
+    if (roar === null) return;
+    const form = roar.strikes ? GUST_LIVE : GUST_TELL;
+    if (lookFor('warning', GUST_LOOK, form) === null) return;
+    if (roar.strikes) {
+      const it = this.item('warning', GUST_ID, roar.x, roar.y, this.roarGust.frontAt(roar, now, alpha));
+      it.look = GUST_LOOK;
+      it.form = form;
+      it.t = 1;
+      it.liveAt = roar.from;
+      it.endAt = roar.until;
+      const ring = fight.ring;
+      if (ring) {
+        it.x2 = ring.x;
+        it.y2 = ring.y;
+        it.size2 = ring.r;
+      }
+      return;
+    }
+    let on = 0;
+    for (const e of state.enemies) if (e.id === fight.enemyId && Math.hypot(e.pos.x - roar.x, e.pos.y - roar.y) <= e.radius) on = e.radius;
+    const it = this.item('warning', GUST_ID, roar.x, roar.y, on);
+    it.look = GUST_LOOK;
+    it.form = form;
+    const span = roar.until - roar.from;
+    it.t = span > 0 ? clamp01((now + alpha - roar.from) / span) : 1;
+    it.liveAt = roar.until;
+    it.endAt = roar.until;
   }
 
   /** The ring's wall, listed right after the ring's own item with all it carries (kinds.ts, `arenaWall`). */
