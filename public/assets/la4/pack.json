@@ -7,9 +7,9 @@
   {
    "file": "la4-0.webp",
    "width": 2048,
-   "height": 2040,
-   "bytes": 2109258,
-   "sha256": "18cf9c4113d30829e495126a25bf6c7c766b3d0df79f87508d593a76d598d5d3"
+   "height": 2041,
+   "bytes": 2109262,
+   "sha256": "bef6c7935836850bef076fa88e2b679627825e2a56b22801f931bc4eb8fbf5c2"
   },
   {
    "file": "la4-1.webp",
@@ -4931,5 +4931,5 @@
   "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978",
   "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d"
  },
- "memoryBytes": 35684352
+ "memoryBytes": 35692544
 }

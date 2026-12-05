@@ -315,6 +315,18 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
     if (!r.faults.length) parts.push(r.part);
   }
   const packs = new Map();
+  // TOLD BY ITS SIZE: the played check (tests/doorways/picture-memory-check.mjs, land-held.mjs) tells a land's
+  // sheets on the card by the sizes that are theirs and no other picture's. So a sheet laid here never takes
+  // the size of a sheet of a pack made before it: it is made a clear row taller until its size is free. Two
+  // sheets of ONE pack may share a size. A sheet at the full side and a file that stands alone cannot be made
+  // taller: such a pair is named as a warning, and the check is then the one to be cured.
+  const sizesOfOthers = new Map();
+  const told = (pack, width, height, grows) => {
+    let h = height;
+    while (grows && sizesOfOthers.has(`${width}x${h}`) && h < MAX_SIDE) h += 1;
+    if (sizesOfOthers.has(`${width}x${h}`)) warnings.push(`${pack}: a sheet of ${width} by ${h} has the size of a sheet of ${sizesOfOthers.get(`${width}x${h}`)}; the played check cannot tell the two by size`);
+    return h;
+  };
   if (faults.length) return { packs, faults, warnings, parts, target };
   const encode = format === 'png' ? encodePng : encodeWebp;
   for (const name of [...new Set(parts.map((p) => p.pack))].sort()) {
@@ -345,13 +357,14 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
       const laid = packed.length ? together(packed.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height, kind: f.key.slice(0, f.key.indexOf('/')), set: setOf(f.key, names) })), PAD, MAX_SIDE) : [];
       const byKey = new Map(packed.map((f) => [f.key, f]));
       for (const s of laid) {
-        const sheet = blank(s.width, s.height);
+        const sheet = blank(s.width, told(name, s.width, s.height, true));
         const index = json.sheets.length;
         for (const [key, [x, y]] of [...s.at].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { place(sheet, byKey.get(key).img, x, y, PAD); info(byKey.get(key), index, x, y); }
         addSheet(sheet);
       }
       for (const f of alone.sort((a, b) => (a.key < b.key ? -1 : 1))) {
         if (f.img.width > MAX_SIDE || f.img.height > MAX_SIDE) throw new Error(`the frame ${f.key} is ${f.img.width} by ${f.img.height}, over ${MAX_SIDE} a side`);
+        told(name, f.img.width, f.img.height, false);
         info(f, addSheet(f.img, f.lossy, f.repeat), 0, 0);
       }
     } catch (e) { faults.push(`${name}: ${e.message}`); continue; }
@@ -361,6 +374,7 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
     // what the sheets take once loaded, 4 bytes a pixel and no mipmaps: a line for the ledger of picture memory (game-plan/STORES.md l.175)
     json.memoryBytes = json.sheets.reduce((n, sh) => n + sh.width * sh.height * 4, 0);
     files.set('pack.json', Buffer.from(JSON.stringify(json, null, 1) + '\n'));
+    for (const sh of json.sheets) sizesOfOthers.set(`${sh.width}x${sh.height}`, name);
     packs.set(name, { files, json });
   }
   return { packs, faults, warnings, parts, target };

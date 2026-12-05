@@ -59,6 +59,22 @@ describe('the lay of the sheets: 2048 px a side, a key\'s layers on one sheet, a
     for (const json of packs) expect(overSide(json, WEBGL2_PROMISE), json.pack).toBeNull();
   });
 
+  it('gives no sheet of a pack the size of a sheet of another pack, so that a sheet on the card is told by its size (below the full side)', () => {
+    // The played check (tests/doorways/picture-memory-check.mjs, land-held.mjs) tells a land's sheets on the card
+    // by the sizes that are theirs and no other picture's. Two sheets of ONE pack may share a size (they are
+    // counted together); at the full side two packs cannot be kept apart by a row and are named by the packer.
+    const seen = new Map<string, string>();
+    for (const json of packs) {
+      const mine = new Set<string>();
+      for (const s of json.sheets) {
+        const size = `${s.width}x${s.height}`;
+        if (s.width < MAX_SIDE || s.height < MAX_SIDE) expect(seen.get(size), `${json.pack}/${s.file} ${size}`).toBeUndefined();
+        mine.add(size);
+      }
+      for (const size of mine) seen.set(size, json.pack);
+    }
+  });
+
   it('names the layers of a key, and takes a name for a layer only where the key it lies on is a frame', () => {
     expect(LAYERS).toContain('edge-');
     expect(LAYERS).toContain('flash-');
