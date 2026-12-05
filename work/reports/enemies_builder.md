@@ -1,5 +1,77 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 5, 2026, 4:47 AM MT. D THAW 1 (agent/enemies-thaw): the Plunderer's burst and rest stand in a Freeze (LR80), the red of T46's join
+
+MANIFEST NOT MOVED. Cut from D NEXT 1 bbe89568c8f9327d0867c2f8de70b8fc036b038d (the rev of mine that is in
+the join 7e959ab6802eceb2bc1645ef1c90c078322a1de7); two commits and this report; no merge in it. The lead's
+order of 4:30 AM MT, changed in one point at 4:44 AM MT (cell 2 is the cell's fault, not the rule's).
+
+1. THE FAULT. BALANCE-build.md l.94 (LR80): "When a regular or an elite freezes, its body and all its clocks
+   stop ... At the thaw the body, clocks and marks resume from the same point." The Plunderer's burst and the
+   rest after it (ENEMIES-behaviours.md l.488) are two steps of the level's clock in his bag (burstUntil,
+   restUntil); the hand's hold shifted neither. With DV55's two settings (in the join, not on main) burstOf
+   is no longer null, so a Looter frozen inside a burst thawed at a Run where his twin still Sprinted.
+2. RED FIRST, 0eaa2a1e6ae19fb43b74482929d71628d5743c26: tests/sim/enemies/plunderer.test.ts, two cases (frozen
+   inside the burst, frozen inside the rest), each with a named limit (RIDE_LIMIT_MS). A twin and a frozen
+   body on the hands' bed, the rider trailing each; the freeze is status_freeze_s; from the thaw the frozen
+   body's place is the twin's, step for step, through what is left of the stage, the rest and the next burst
+   (burst + rest + burst steps, 252 on the join's data: more than the 60 ordered); the next burst begins on
+   the same step of both rides; each clock stands later by the held steps. The body has kicked in this life
+   (a stand-in of the test), so the ride is its flight alone. MEASURED red 2 of 2 on bbe89568's tree (the
+   data names no burst there: the stand-in lengths are the card's recovery and its tougher rest) and red
+   2 of 2 on the join with the cure taken out ("expected 210 to be 255", "expected 168 to be 213").
+3. THE CURE, 029efd63ed4050bf0a20816a2dff2019ddbd683b: src/sim/enemies/plunderer.ts, hold: each of the two
+   clocks that is still under way on a held tick is moved a tick; one that is over is not moved, so a freeze
+   gives no step of a Sprint and takes none of a rest. No other file of src.
+4. MEASURED (the scratch merge of this branch into 7e959ab6, clean, not pushed; tsc 0 there and on the branch):
+   - tests/sim/enemies/plunderer.test.ts: 16 passed, 0 failed (on the branch's own tree too).
+   - tests/sim/weapons/made_7e_grid.test.ts with it, alone, 4:37:26 to 4:40:34 AM MT: 624 tests, 623 passed,
+     1 failed. The grid's two lines:
+     GREEN "LA1 Plunderer (Camp Looter): Freeze by frost_horn in the state 'walking' (step 28, the body put
+     1/16 of the view before the rider)".
+     RED, as it stands: "LA1 Plunderer (Camp Looter): Freeze by frostfire_maelstrom in the state 'walking'
+     (step 170, the rider riding at it): after the thaw it does not resume from the same point: 1 steps on
+     it is 0.0733 L off the twin". The cell's fault (the lead, 4:44 AM; the weapons' helper mends its file).
+     My probe of that cell (STATED, a scratch copy of the grid that prints, not committed): the twin stands
+     at 12.1441 with the rider riding up behind it; in the frozen ride the rider passes the body in the
+     Freeze, and at the thaw it Sprints back the other way, its burst still under way (burstUntil 209 at
+     the Freeze, 253 at the thaw: moved by the 44 held steps). The clocks are where they stopped; the
+     field is not.
+   - my own files that freeze a Plunderer or ride one, on the same merge, 4:45:48 to 4:46:12 AM MT, alone:
+     tests/sim/enemies/control-grid.test.ts (the enemies' grid, the real loop), grace-freeze.test.ts,
+     gate.test.ts, plunderer-wayout.test.ts (the weapons' helper's), plunderer.test.ts,
+     tests/engine-math.test.ts, tests/no-clock.test.ts: 7 files, 1,273 passed, 0 failed.
+   NOT RUN: a whole run (the lead cuts the round on this sha and runs it); npm run build.
+5. (a) "THE ESCAPE'S CLOCK IS THE LEVEL'S AND RUNS ON" (gold_runner_escape_s under a Freeze): A PICK OF MINE,
+   NOT RULED, and until this rev not marked: the line is of the hand's first commit (b10854294, wave 0) and
+   no ruling names it. ENEMIES-behaviours.md l.488 ("Start `gold_runner_escape_s` on first visible entry ...
+   Do not escape before that clock expires") says nothing of a freeze. Now marked PICK in hold's comment, not
+   moved. MY PICK for the ruling: by LR80's letter it stands with the body (seenAt moved a tick on each held
+   tick while it is set): one line and one test; a frozen Looter is then on the field the freeze's length
+   longer, which is the player's gain.
+   (b) EVERY OTHER CLOCK OF A BODY OF MINE THAT IS A STEP OF THE LEVEL'S CLOCK KEPT IN A BAG AND NOT SHIFTED
+   BY A FREEZE (STATED: one grep of my files for a field set from the tick, each read against the hand's
+   hold and the module's standStill; held by no test):
+   - plunderer.ts seenAt: the escape's clock, above.
+   - banner.ts linkUntil and refreshAt (the Banner's own), the linked body's rally.until and index.ts
+     ai.rallyUntil: the Rally's link and the elite's refresh run on whether the Banner or the linked body
+     is frozen (hold's comment: "A link runs by the clock of the field, held or not"; not marked PICK).
+   - splitter.ts bornAt: a Split child's childGrace_s (no touch) and rise_s run on while the child is
+     frozen (hold's comment: "a child's grace runs on"; not marked PICK). The Summoner's child differs:
+     its grace stands (index.ts holdSummon).
+   - crow.ts: the flock's band (the hazard's liveAt, endAt, own.launch): marked PICK, the band is the
+     flock's and goes on; the bird's own recovery stands.
+   - index.ts ai.far: the tick a body was first found far behind (the delay before it is brought near)
+     runs on.
+   SHIFTED, for the list's other side: ai.until, ai.cds, the hazard of ai.hz, the arrival grace
+   (graceHeld), a Summoner's child's grace, a land rule's step (index.ts standStill); the Burrower's dig
+   and travel; the Flier's touchdown; the crow's recovery; the Sapper's outer zone; the Skirmisher's and
+   the Summoner's other marks; now the Plunderer's burst and rest.
+   STAMPS THAT COUNT NOTHING DOWN and are not of the list: ai.place, ai.began, ai.ask, ai.way (the budget's
+   and the way-out's), the Sapper's blastAt (a same-tick mark), onScreenTick, spawnTick.
+   NOT READ: src/sim/enemies/elites/ and the land rules' files (not mine).
+6. PICKS: 172 in 23 files of mine at this sha (one more: the escape's clock, plunderer.ts hold).
+
 ## Dec 5, 2026, 12:31 AM MT. D NEXT 1 (agent/enemies-next): the Plunderer's burst tests (O1331), the Burrower out of the separation, the O1298 measure pinned, postOf from the contract (O649); O224, O1302 and O1303 read
 
 MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). Cut from D SLOT 1

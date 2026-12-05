@@ -13,6 +13,7 @@ import type { FrameBook } from '../../../src/world/bodies/regular';
 import { read } from '../../../src/world/bodies/plan-lines.mjs';
 import kept from '../../../src/world/bodies/plan-lines.json';
 import { BODY_TEST_LIMIT_MS } from './limit';
+import { withWord } from './made';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
@@ -21,7 +22,8 @@ const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id:
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined };
 function sink(now: number): { laid: Laid[]; sink: WorldSink } {
   const laid: Laid[] = [];
-  return { laid, sink: { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, ax, ay }); } } };
+  // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
+  return { laid, sink: withWord({ now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, ax, ay }); } }) };
 }
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
 

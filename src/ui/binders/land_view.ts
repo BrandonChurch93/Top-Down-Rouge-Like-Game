@@ -201,6 +201,12 @@ export interface LandView {
   level: number;
   /** The levels cleared of the land. */
   cleared: readonly number[];
+  /**
+   * Every level of the land takes START whatever was cleared: the mark of the review door of the play copy
+   * (src/app/review-door.ts; the lead's order of Dec 5, 2026, 12:07 AM MT). No view of the plain build holds it.
+   * The lane's look is the account's still (`frontierOf`).
+   */
+  open?: boolean;
 }
 
 const levelsOf = (code: string): number[] => (LANDS_KEPT.find((l) => l.code === code)?.levels ?? []).map((l) => l.level);
@@ -212,7 +218,7 @@ export function frontierOf(view: Pick<LandView, 'land' | 'cleared'>): number {
   const all = levelsOf(view.land);
   return all.find((n) => !view.cleared.includes(n)) ?? all.length + 1;
 }
-export const isOpenLevel = (view: LandView, level: number): boolean => levelsOf(view.land).includes(level) && level <= frontierOf(view);
+export const isOpenLevel = (view: LandView, level: number): boolean => levelsOf(view.land).includes(level) && (view.open === true || level <= frontierOf(view));
 /**
  * The composed moment of a view: a level won shows `menu.land.cleared`; the level to win next does not; a
  * level past it shows the lock line in START's place (game-plan/SCREENS-menus.md l.581, LR243).

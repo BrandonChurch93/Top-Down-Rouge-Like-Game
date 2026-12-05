@@ -27,6 +27,11 @@ function sink(now: number): { laid: Laid[]; sink: WorldSink } {
   return { laid, sink: { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha }); } } as WorldSink };
 }
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
+/** A sink that has the contract's word `shapeOf`, as the scene's has: a shape made at the draw is a lay like a picture. */
+function worded(now: number): { laid: Laid[]; sink: WorldSink } {
+  const s = sink(now);
+  return { laid: s.laid, sink: { ...s.sink, shapeOf: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number) => { s.laid.push({ frame, x, y, sx, sy, rot, tint, alpha }); } } as WorldSink };
+}
 
 describe('the painter of a big painted body', () => {
   it('lays the shadow, the key and the outline pair in that order, on the body\'s place', () => {
@@ -203,14 +208,16 @@ describe('the painter of a big painted body', () => {
     const asked = new Set<string>();
     const book: FrameBook = (name) => { asked.add(name); return held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null; };
     const paint = bigPainter(body, book);
+    // the sink has the word, as the scene's has: the hit's shape is asked of the key's own frame (shape.ts) and no
+    // stored shape is asked of the book, which holds none since the part's flash frames left it (flash.test.ts)
     const states: [string, string | undefined][] = [['entry', undefined], ['approach', undefined], ['rest', undefined], ['opening', undefined], ['wallStun', undefined], ['wrongFoot', undefined]];
     for (const a of body.clips.attacks) for (const state of ['tell', 'strike', 'recovery']) states.push([state, a.names[0]]);
     for (const [state, card] of states) for (let now = 0; now < 130; now++) {
-      const s = sink(now);
+      const s = worded(now);
       paint(item({ state, until: 130, card, flags: FLAG.flash, hitAt: now % 2 ? 0 : undefined }), s.sink);
       expect(s.laid.length, `${state} at ${now}`).toBe(4);
     }
-    for (let now = 0; now < 60; now++) { const s = sink(now); paint(item({ deadAt: 0, flags: FLAG.flash }), s.sink); expect(s.laid.length).toBe(4); }
+    for (let now = 0; now < 60; now++) { const s = worded(now); paint(item({ deadAt: 0, flags: FLAG.flash }), s.sink); expect(s.laid.length).toBe(4); }
     for (const name of asked) expect(held.has(name), name).toBe(true);
     // and every painted key is one a state shows
     const keys = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));

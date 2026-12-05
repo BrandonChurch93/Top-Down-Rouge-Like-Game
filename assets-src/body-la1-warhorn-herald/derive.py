@@ -43,7 +43,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 LINES = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
 SETTINGS = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))
 PALE_STRENGTH = 'edge_ivory_strength'
-PART = json.load(open(os.path.join(HERE, 'part.json.offer')))
+PART = json.load(open(os.path.join(HERE, 'part.json')))
 PX_PER_L = PART['size']['px'] / PART['size']['L']
 
 
@@ -179,7 +179,7 @@ def trail(names):
     for frame in PART['frames']:
         key = os.path.basename(frame['file'])[:-4]
         frame['from'] = index[key]['sheet']
-    with open(os.path.join(HERE, 'part.json.offer'), 'w') as f:
+    with open(os.path.join(HERE, 'part.json'), 'w') as f:
         json.dump(PART, f, indent=2)
         f.write('\n')
     with open(os.path.join(HERE, 'marks.json'), 'w') as f:

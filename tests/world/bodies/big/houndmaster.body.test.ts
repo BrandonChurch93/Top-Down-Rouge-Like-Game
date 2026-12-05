@@ -113,7 +113,7 @@ describe('the Houndmaster\'s pose', () => {
       expect(Math.abs(p.tilt), JSON.stringify(s)).toBeLessThanOrEqual(m.tiltRad + 1e-12);
       expect(elitePoseAt(C, at(s), now)).toEqual(p);
     }
-    for (const f of asked) for (const pre of ['', 'edge-', 'flash-', 'rim-']) expect(held.has(`${pre}${f}`), `${pre}${f}`).toBe(true);
+    for (const f of asked) for (const pre of ['', 'edge-', 'rim-']) expect(held.has(`${pre}${f}`), `${pre}${f}`).toBe(true);
     // and every key of the part is asked for by some moment: none is painted for nothing
     const keys = part.frames.map((f) => f.name).filter((n) => !/^(edge|flash|rim)-/.test(n));
     expect([...asked].sort()).toEqual(keys.sort());
