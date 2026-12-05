@@ -8,7 +8,7 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
-## Dec 4, 2026, 6:38 PM MT, THE UNION'S HAND-IN: 5b8b0fe628176cce3484e1ace6f156ff002d9a94, whole run alone, green (the lead's word of 5:53 PM MT: "YOUR PICK STANDS"). No painting, no take
+## Dec 4, 2026, 6:37 PM MT, THE UNION'S HAND-IN: 5b8b0fe628176cce3484e1ace6f156ff002d9a94, whole run alone, green (the lead's word of 5:53 PM MT: "YOUR PICK STANDS"). No painting, no take
 
 - src/data/MANIFEST.json MOVES against origin/trial/t42 5e31edd5: the data set is 42c2043df8394e9ff6e3fe86de088d57d09980bb43bfa50d122ee61b4d1994f9 (DV42, DV43 and DV44).
 - THE SHA: 5b8b0fe628176cce3484e1ace6f156ff002d9a94 (branch agent/world-bodies-dv44) = b5cc6cfb (the entry of 5:52 PM MT below: the union with the sheets' (A) 846458d1) + the data's agent/data-views 5470c4ab053ba560b8ef704b2585657f1eb70e65 (DV44, merged as 4e40ef33) + the joined head origin/trial/t42 5e31edd518ab8d16a68fa4fbc59fb46dfb8a02d8 (the round's packs, the nine stored rides anew, the stored-rides test), each by a merge, no conflict. This entry lies over it as one commit of this file alone on agent/world-bodies.
@@ -17,7 +17,8 @@
 - THE FIRST WHOLE RUN (22034707, on the bare cut, 5:03 to 5:46 PM MT; 3 red files of the cut's own kit pictures) stands as the entry below says it; it is not the hand-in's.
 - THE JUDGE, run AGAIN on 5b8b0fe6 after the whole run (6:34 to 6:36 PM MT, clean tree, the packs as committed): 10 bodies, 80 numbers, the lowest 2.20 (the Boar Raider, wide, the palest place), 0 under the gate 2.0, 80 under the reported 3.0; every number the same as in the committed assets-src/body-common/proof/outline-judge.json (MEASURED: the two files differ in the line TREE alone; the committed file is left as it lies, so the sha holds).
 - The thaw's paths, what stays out, the sizes and the takes: as the entry of 5:52 PM MT below. The data's DV45 is NOT in this union (the lead, 5:53 PM MT: it rides the next round's cut beside this sha). The knight's later tip 388f9887 is NOT in it.
-- Working minutes at 6:38 PM MT: 2,015 (start Dec 3, 12:53 AM MT).
+- Working minutes at 6:37 PM MT: 2,014 (start Dec 3, 12:53 AM MT).
+- MENDED at 6:37 PM MT: this entry's first commit (464852a9) named 6:38 PM in its heading, written at 6:36 PM before the clock was read for it. And the tip of origin/trial/t42 that 5b8b0fe6 merged is 425af596e6babe54958e0d45224100337bb146eb, which is the joined head 5e31edd5 and the lead's kit/CLOCK.json, kit/PROGRESS.md and kit/REQUESTS.md over it (3 files, no code; MEASURED by `git diff --stat 5e31edd5 425af596`); the merge's message names 5e31edd5.
 - Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ## Dec 4, 2026, 5:52 PM MT, THE OUTLINE'S UNION AND THE THAW: one union, one whole run alone, one sha (the lead's rulings of 2:47, 2:56, 3:33, 4:34, 4:56 and 5:17 PM MT). No painting, no take
