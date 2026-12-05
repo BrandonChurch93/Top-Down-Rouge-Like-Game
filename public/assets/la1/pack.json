@@ -7,16 +7,16 @@
   {
    "file": "la1-0.webp",
    "width": 2048,
-   "height": 2048,
-   "bytes": 4509198,
-   "sha256": "7edc0e580ba6fe3bafb355dce73d761043ed2ea0d75b8fb5e80410f95bb05b56"
+   "height": 2024,
+   "bytes": 4506020,
+   "sha256": "1daf7ba2191648db7f2a003bab719654de6578b9d746298d3b2215f9a7183cca"
   },
   {
    "file": "la1-1.webp",
    "width": 2048,
-   "height": 1080,
-   "bytes": 1975944,
-   "sha256": "ba08cbc6fef6019094d8ed0b4feb84f1aa85ace73de417f7f94129369a2ace9c"
+   "height": 1176,
+   "bytes": 2159842,
+   "sha256": "d8c8c2b78c1c1a9253801b576699c01c9691ef5dd77357c4a1cf90ff3bb0b36d"
   },
   {
    "file": "la1-2.webp",
@@ -16304,7 +16304,7 @@
   },
   "floor-la1/flowers_yellow": {
    "sheet": 0,
-   "x": 1353,
+   "x": 1448,
    "y": 368,
    "w": 57,
    "h": 45,
@@ -16318,8 +16318,8 @@
   },
   "floor-la1/paving_a": {
    "sheet": 0,
-   "x": 1597,
-   "y": 1617,
+   "x": 800,
+   "y": 1709,
    "w": 206,
    "h": 104,
    "wL": 2.090639,
@@ -16332,8 +16332,8 @@
   },
   "floor-la1/paving_a_quiet": {
    "sheet": 0,
-   "x": 1811,
-   "y": 1617,
+   "x": 1014,
+   "y": 1709,
    "w": 206,
    "h": 104,
    "wL": 2.090639,
@@ -16346,8 +16346,8 @@
   },
   "floor-la1/paving_b": {
    "sheet": 0,
-   "x": 1596,
-   "y": 1729,
+   "x": 1228,
+   "y": 1709,
    "w": 211,
    "h": 97,
    "wL": 2.141383,
@@ -16360,8 +16360,8 @@
   },
   "floor-la1/paving_b_quiet": {
    "sheet": 0,
-   "x": 1815,
-   "y": 1729,
+   "x": 1447,
+   "y": 1741,
    "w": 211,
    "h": 97,
    "wL": 2.141383,
@@ -16374,8 +16374,8 @@
   },
   "floor-la1/paving_c": {
    "sheet": 0,
-   "x": 1794,
-   "y": 1383,
+   "x": 1597,
+   "y": 1507,
    "w": 234,
    "h": 109,
    "wL": 2.374804,
@@ -16389,7 +16389,7 @@
   "floor-la1/paving_c_quiet": {
    "sheet": 0,
    "x": 1597,
-   "y": 1500,
+   "y": 1624,
    "w": 234,
    "h": 109,
    "wL": 2.374804,
@@ -16416,8 +16416,8 @@
   },
   "floor-la1/paving_d_quiet": {
    "sheet": 0,
-   "x": 4,
-   "y": 1843,
+   "x": 1228,
+   "y": 1814,
    "w": 169,
    "h": 91,
    "wL": 1.715136,
@@ -16430,8 +16430,8 @@
   },
   "floor-la1/paving_e": {
    "sheet": 0,
-   "x": 1897,
-   "y": 1834,
+   "x": 906,
+   "y": 1821,
    "w": 138,
    "h": 80,
    "wL": 1.400525,
@@ -16444,8 +16444,8 @@
   },
   "floor-la1/paving_e_quiet": {
    "sheet": 0,
-   "x": 181,
-   "y": 1843,
+   "x": 1052,
+   "y": 1821,
    "w": 138,
    "h": 80,
    "wL": 1.400525,
@@ -16458,7 +16458,7 @@
   },
   "floor-la1/paving_f": {
    "sheet": 0,
-   "x": 327,
+   "x": 4,
    "y": 1843,
    "w": 149,
    "h": 72,
@@ -16472,7 +16472,7 @@
   },
   "floor-la1/paving_f_quiet": {
    "sheet": 0,
-   "x": 484,
+   "x": 161,
    "y": 1843,
    "w": 149,
    "h": 72,
@@ -16486,8 +16486,8 @@
   },
   "floor-la1/solid_long_a": {
    "sheet": 0,
-   "x": 1596,
-   "y": 1834,
+   "x": 1666,
+   "y": 1741,
    "w": 293,
    "h": 93,
    "wL": 2.973579,
@@ -16713,8 +16713,8 @@
   },
   "floor-la1/solid_medium_rubble": {
    "sheet": 0,
-   "x": 234,
-   "y": 1104,
+   "x": 1696,
+   "y": 1383,
    "w": 216,
    "h": 116,
    "wL": 2.192127,
@@ -16902,7 +16902,7 @@
   },
   "floor-la1/solid_small_pillar": {
    "sheet": 0,
-   "x": 1794,
+   "x": 1697,
    "y": 1244,
    "w": 145,
    "h": 131,
@@ -16975,8 +16975,8 @@
   },
   "floor-la1/solid_small_stump": {
    "sheet": 0,
-   "x": 458,
-   "y": 1104,
+   "x": 1839,
+   "y": 1507,
    "w": 137,
    "h": 109,
    "wL": 1.390377,
@@ -17011,7 +17011,7 @@
   "floor-la1/stones_a": {
    "sheet": 0,
    "x": 1747,
-   "y": 575,
+   "y": 712,
    "w": 50,
    "h": 33,
    "wL": 0.507437,
@@ -17024,8 +17024,8 @@
   },
   "floor-la1/stones_b": {
    "sheet": 0,
-   "x": 1053,
-   "y": 1857,
+   "x": 1984,
+   "y": 1485,
    "w": 54,
    "h": 51,
    "wL": 0.548032,
@@ -17039,7 +17039,7 @@
   "floor-la1/stones_c": {
    "sheet": 0,
    "x": 1982,
-   "y": 1500,
+   "y": 1700,
    "w": 61,
    "h": 58,
    "wL": 0.619073,
@@ -17052,8 +17052,8 @@
   },
   "floor-la1/stones_d": {
    "sheet": 0,
-   "x": 1947,
-   "y": 1303,
+   "x": 1982,
+   "y": 1624,
    "w": 61,
    "h": 68,
    "wL": 0.619073,
@@ -17136,8 +17136,8 @@
   },
   "props-la1/chest_boss": {
    "sheet": 0,
-   "x": 1678,
-   "y": 1436,
+   "x": 1405,
+   "y": 1846,
    "w": 64,
    "h": 52,
    "wL": 0.644722,
@@ -17151,7 +17151,7 @@
   "props-la1/chest_boss_open": {
    "sheet": 0,
    "x": 1976,
-   "y": 288,
+   "y": 381,
    "w": 67,
    "h": 82,
    "wL": 0.675278,
@@ -17164,8 +17164,8 @@
   },
   "props-la1/chest_elite": {
    "sheet": 0,
-   "x": 1418,
-   "y": 368,
+   "x": 1684,
+   "y": 366,
    "w": 54,
    "h": 45,
    "wL": 0.543889,
@@ -17178,8 +17178,8 @@
   },
   "props-la1/chest_elite_open": {
    "sheet": 0,
-   "x": 1976,
-   "y": 467,
+   "x": 1596,
+   "y": 1422,
    "w": 58,
    "h": 71,
    "wL": 0.586667,
@@ -17192,8 +17192,8 @@
   },
   "props-la1/chest_war": {
    "sheet": 0,
-   "x": 1684,
-   "y": 366,
+   "x": 1353,
+   "y": 368,
    "w": 87,
    "h": 46,
    "wL": 0.883056,
@@ -17206,8 +17206,8 @@
   },
   "props-la1/chest_war_open": {
    "sheet": 0,
-   "x": 966,
-   "y": 1857,
+   "x": 643,
+   "y": 1843,
    "w": 79,
    "h": 57,
    "wL": 0.803611,
@@ -17220,8 +17220,8 @@
   },
   "props-la1/coin": {
    "sheet": 0,
-   "x": 1747,
-   "y": 516,
+   "x": 1992,
+   "y": 742,
    "w": 30,
    "h": 24,
    "wL": 0.3025,
@@ -17234,8 +17234,8 @@
   },
   "props-la1/crate": {
    "sheet": 0,
-   "x": 1932,
-   "y": 1100,
+   "x": 1920,
+   "y": 1372,
    "w": 109,
    "h": 105,
    "wL": 1.109167,
@@ -17298,7 +17298,7 @@
   "props-la1/crate_break_0": {
    "sheet": 0,
    "x": 1839,
-   "y": 1500,
+   "y": 1624,
    "w": 135,
    "h": 109,
    "wL": 1.365833,
@@ -17311,8 +17311,8 @@
   },
   "props-la1/crate_break_1": {
    "sheet": 0,
-   "x": 820,
-   "y": 1857,
+   "x": 497,
+   "y": 1843,
    "w": 138,
    "h": 58,
    "wL": 1.396389,
@@ -17402,8 +17402,8 @@
   },
   "props-la1/food_barrel_break_1": {
    "sheet": 0,
-   "x": 641,
-   "y": 1857,
+   "x": 318,
+   "y": 1843,
    "w": 171,
    "h": 71,
    "wL": 1.738611,
@@ -17416,8 +17416,8 @@
   },
   "props-la1/gem_tier0": {
    "sheet": 0,
-   "x": 1542,
-   "y": 368,
+   "x": 1769,
+   "y": 674,
    "w": 19,
    "h": 30,
    "wL": 0.189444,
@@ -17430,8 +17430,8 @@
   },
   "props-la1/gem_tier1": {
    "sheet": 0,
-   "x": 1747,
-   "y": 470,
+   "x": 1992,
+   "y": 696,
    "w": 36,
    "h": 38,
    "wL": 0.369722,
@@ -17444,8 +17444,8 @@
   },
   "props-la1/gem_tier2": {
    "sheet": 0,
-   "x": 1992,
-   "y": 546,
+   "x": 1513,
+   "y": 368,
    "w": 46,
    "h": 44,
    "wL": 0.464444,
@@ -17458,8 +17458,8 @@
   },
   "props-la1/pickup_food": {
    "sheet": 0,
-   "x": 1480,
-   "y": 368,
+   "x": 1984,
+   "y": 1544,
    "w": 54,
    "h": 45,
    "wL": 0.543889,
@@ -17472,8 +17472,8 @@
   },
   "props-la1/pickup_horn": {
    "sheet": 0,
-   "x": 1982,
-   "y": 1566,
+   "x": 1850,
+   "y": 1334,
    "w": 58,
    "h": 40,
    "wL": 0.583611,
@@ -17486,8 +17486,8 @@
   },
   "props-la1/pickup_keg": {
    "sheet": 0,
-   "x": 1597,
-   "y": 1436,
+   "x": 1967,
+   "y": 1766,
    "w": 73,
    "h": 54,
    "wL": 0.7425,
@@ -17514,8 +17514,8 @@
   },
   "props-la1/pouch": {
    "sheet": 0,
-   "x": 1747,
-   "y": 420,
+   "x": 1992,
+   "y": 646,
    "w": 35,
    "h": 42,
    "wL": 0.354444,
@@ -17670,8 +17670,8 @@
   },
   "walls-la1/corner_ul_foot": {
    "sheet": 0,
-   "x": 1947,
-   "y": 1213,
+   "x": 1850,
+   "y": 1244,
    "w": 70,
    "h": 82,
    "wL": 0.71046,
@@ -17726,7 +17726,7 @@
   "walls-la1/corner_ur_foot": {
    "sheet": 0,
    "x": 1976,
-   "y": 378,
+   "y": 471,
    "w": 37,
    "h": 81,
    "wL": 0.375529,
@@ -17740,8 +17740,8 @@
   },
   "walls-la1/rail_low_0": {
    "sheet": 0,
-   "x": 801,
-   "y": 1436,
+   "x": 4,
+   "y": 1403,
    "w": 788,
    "h": 145,
    "wL": 7.997745,
@@ -17856,8 +17856,8 @@
   },
   "walls-la1/rail_low_1": {
    "sheet": 0,
-   "x": 4,
-   "y": 1403,
+   "x": 899,
+   "y": 1269,
    "w": 789,
    "h": 145,
    "wL": 8.007894,
@@ -17972,8 +17972,8 @@
   },
   "walls-la1/rail_low_2": {
    "sheet": 0,
-   "x": 4,
-   "y": 1556,
+   "x": 800,
+   "y": 1422,
    "w": 788,
    "h": 145,
    "wL": 7.997745,
@@ -18088,8 +18088,8 @@
   },
   "walls-la1/rail_top_0": {
    "sheet": 0,
-   "x": 4,
-   "y": 1709,
+   "x": 801,
+   "y": 1575,
    "w": 788,
    "h": 126,
    "wL": 7.997745,
@@ -18205,7 +18205,7 @@
   "walls-la1/rail_top_0_foot": {
    "sheet": 0,
    "x": 4,
-   "y": 1942,
+   "y": 1970,
    "w": 788,
    "h": 49,
    "wL": 7.997745,
@@ -18219,8 +18219,8 @@
   },
   "walls-la1/rail_top_1": {
    "sheet": 0,
-   "x": 800,
-   "y": 1589,
+   "x": 4,
+   "y": 1575,
    "w": 789,
    "h": 126,
    "wL": 8.007894,
@@ -18335,8 +18335,8 @@
   },
   "walls-la1/rail_top_1_foot": {
    "sheet": 0,
-   "x": 820,
-   "y": 1935,
+   "x": 497,
+   "y": 1913,
    "w": 789,
    "h": 49,
    "wL": 8.007894,
@@ -18350,8 +18350,8 @@
   },
   "walls-la1/rail_top_2": {
    "sheet": 0,
-   "x": 800,
-   "y": 1723,
+   "x": 4,
+   "y": 1709,
    "w": 788,
    "h": 126,
    "wL": 7.997745,
@@ -18467,7 +18467,7 @@
   "walls-la1/rail_top_2_foot": {
    "sheet": 0,
    "x": 800,
-   "y": 1992,
+   "y": 1970,
    "w": 788,
    "h": 49,
    "wL": 7.997745,
@@ -18478,6 +18478,314 @@
     "assets-src/walls-la1/original/rail_run_t1.png"
    ],
    "lies": "flat"
+  },
+  "walls-la1/ring_blue_0": {
+   "sheet": 0,
+   "x": 1772,
+   "y": 1842,
+   "w": 99,
+   "h": 79,
+   "wL": 1.004793,
+   "hL": 0.801804,
+   "ax": 0.498152,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la1/original/ring_banners_t1.png"
+   ]
+  },
+  "walls-la1/ring_blue_1": {
+   "sheet": 0,
+   "x": 1666,
+   "y": 1842,
+   "w": 98,
+   "h": 80,
+   "wL": 0.994643,
+   "hL": 0.811954,
+   "ax": 0.501051,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la1/original/ring_banners_t1.png"
+   ]
+  },
+  "walls-la1/ring_blue_2": {
+   "sheet": 0,
+   "x": 800,
+   "y": 1821,
+   "w": 98,
+   "h": 82,
+   "wL": 0.994643,
+   "hL": 0.832253,
+   "ax": 0.502143,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la1/original/ring_banners_t1.png"
+   ]
+  },
+  "walls-la1/ring_blue_3": {
+   "sheet": 0,
+   "x": 1879,
+   "y": 1842,
+   "w": 99,
+   "h": 79,
+   "wL": 1.004793,
+   "hL": 0.801804,
+   "ax": 0.498152,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la1/original/ring_banners_t1.png"
+   ]
+  },
+  "walls-la1/ring_broken_loose": {
+   "sheet": 0,
+   "x": 1992,
+   "y": 803,
+   "w": 42,
+   "h": 21,
+   "wL": 0.426276,
+   "hL": 0.213138,
+   "ax": 0.499667,
+   "ay": 1.023238,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_broken_lying": {
+   "sheet": 0,
+   "x": 1992,
+   "y": 774,
+   "w": 48,
+   "h": 21,
+   "wL": 0.487172,
+   "hL": 0.213138,
+   "ax": 0.499958,
+   "ay": 1.023238,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_broken_stump": {
+   "sheet": 0,
+   "x": 1769,
+   "y": 628,
+   "w": 15,
+   "h": 38,
+   "wL": 0.152241,
+   "hL": 0.385678,
+   "ax": 0.508733,
+   "ay": 0.993526,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_gate_barred": {
+   "sheet": 0,
+   "x": 234,
+   "y": 1104,
+   "w": 346,
+   "h": 118,
+   "wL": 3.5117,
+   "hL": 1.197632,
+   "ax": 0.498673,
+   "ay": 1.000076,
+   "from": [
+    "assets-src/walls-la1/original/ring_gate_t1.png"
+   ]
+  },
+  "walls-la1/ring_gate_open_left": {
+   "sheet": 0,
+   "x": 1932,
+   "y": 1100,
+   "w": 99,
+   "h": 128,
+   "wL": 1.004793,
+   "hL": 1.299126,
+   "ax": 0.915626,
+   "ay": 0.998992,
+   "from": [
+    "assets-src/walls-la1/original/ring_gate_t1.png"
+   ]
+  },
+  "walls-la1/ring_gate_open_right": {
+   "sheet": 0,
+   "x": 1932,
+   "y": 1236,
+   "w": 99,
+   "h": 128,
+   "wL": 1.004793,
+   "hL": 1.299126,
+   "ax": 0.074626,
+   "ay": 0.998992,
+   "from": [
+    "assets-src/walls-la1/original/ring_gate_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_0": {
+   "sheet": 0,
+   "x": 1747,
+   "y": 366,
+   "w": 14,
+   "h": 80,
+   "wL": 0.142092,
+   "hL": 0.811954,
+   "ax": 0.494857,
+   "ay": 1.0041,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_1": {
+   "sheet": 0,
+   "x": 1992,
+   "y": 560,
+   "w": 14,
+   "h": 78,
+   "wL": 0.142092,
+   "hL": 0.791655,
+   "ax": 0.509214,
+   "ay": 0.998962,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_10": {
+   "sheet": 0,
+   "x": 1769,
+   "y": 366,
+   "w": 14,
+   "h": 79,
+   "wL": 0.142092,
+   "hL": 0.801804,
+   "ax": 0.502071,
+   "ay": 1.004101,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_11": {
+   "sheet": 0,
+   "x": 1747,
+   "y": 454,
+   "w": 16,
+   "h": 79,
+   "wL": 0.162391,
+   "hL": 0.801804,
+   "ax": 0.4205,
+   "ay": 0.993937,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_2": {
+   "sheet": 0,
+   "x": 1747,
+   "y": 628,
+   "w": 14,
+   "h": 76,
+   "wL": 0.142092,
+   "hL": 0.771356,
+   "ax": 0.494857,
+   "ay": 1.004105,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_3": {
+   "sheet": 0,
+   "x": 1976,
+   "y": 288,
+   "w": 14,
+   "h": 85,
+   "wL": 0.142092,
+   "hL": 0.862701,
+   "ax": 0.487714,
+   "ay": 0.994659,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_4": {
+   "sheet": 0,
+   "x": 2021,
+   "y": 558,
+   "w": 17,
+   "h": 78,
+   "wL": 0.17254,
+   "hL": 0.791655,
+   "ax": 0.378,
+   "ay": 0.996385,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_5": {
+   "sheet": 0,
+   "x": 1998,
+   "y": 288,
+   "w": 14,
+   "h": 82,
+   "wL": 0.142092,
+   "hL": 0.832253,
+   "ax": 0.487714,
+   "ay": 0.994305,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_6": {
+   "sheet": 0,
+   "x": 2021,
+   "y": 471,
+   "w": 14,
+   "h": 79,
+   "wL": 0.142092,
+   "hL": 0.801804,
+   "ax": 0.509214,
+   "ay": 1.001557,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_7": {
+   "sheet": 0,
+   "x": 1747,
+   "y": 541,
+   "w": 14,
+   "h": 79,
+   "wL": 0.142092,
+   "hL": 0.801804,
+   "ax": 0.494857,
+   "ay": 0.993937,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_8": {
+   "sheet": 0,
+   "x": 2020,
+   "y": 288,
+   "w": 14,
+   "h": 81,
+   "wL": 0.142092,
+   "hL": 0.822103,
+   "ax": 0.516429,
+   "ay": 0.999148,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
+  },
+  "walls-la1/ring_stake_9": {
+   "sheet": 0,
+   "x": 1769,
+   "y": 541,
+   "w": 14,
+   "h": 79,
+   "wL": 0.142092,
+   "hL": 0.801804,
+   "ax": 0.487714,
+   "ay": 0.993937,
+   "from": [
+    "assets-src/walls-la1/original/ring_stakes_t1.png"
+   ]
   },
   "walls-la1/river": {
    "sheet": 0,
@@ -18802,9 +19110,9 @@
    ]
   },
   "walls-la1/run_low_1": {
-   "sheet": 0,
-   "x": 899,
-   "y": 1269,
+   "sheet": 1,
+   "x": 512,
+   "y": 4,
    "w": 887,
    "h": 159,
    "wL": 9.002537,
@@ -18932,7 +19240,7 @@
   "walls-la1/run_low_2": {
    "sheet": 1,
    "x": 512,
-   "y": 171,
+   "y": 338,
    "w": 886,
    "h": 159,
    "wL": 8.992388,
@@ -19060,7 +19368,7 @@
   "walls-la1/run_low_3": {
    "sheet": 1,
    "x": 512,
-   "y": 4,
+   "y": 171,
    "w": 887,
    "h": 159,
    "wL": 9.002537,
@@ -19368,7 +19676,7 @@
   "walls-la1/run_top_0": {
    "sheet": 1,
    "x": 512,
-   "y": 338,
+   "y": 505,
    "w": 887,
    "h": 139,
    "wL": 9.002537,
@@ -19495,8 +19803,8 @@
   },
   "walls-la1/run_top_0_foot": {
    "sheet": 1,
-   "x": 4,
-   "y": 926,
+   "x": 898,
+   "y": 946,
    "w": 887,
    "h": 70,
    "wL": 9.002537,
@@ -19511,7 +19819,7 @@
   "walls-la1/run_top_1": {
    "sheet": 1,
    "x": 512,
-   "y": 485,
+   "y": 652,
    "w": 887,
    "h": 139,
    "wL": 9.002537,
@@ -19638,8 +19946,8 @@
   },
   "walls-la1/run_top_1_foot": {
    "sheet": 1,
-   "x": 899,
-   "y": 926,
+   "x": 898,
+   "y": 1024,
    "w": 887,
    "h": 70,
    "wL": 9.002537,
@@ -19653,8 +19961,8 @@
   },
   "walls-la1/run_top_2": {
    "sheet": 1,
-   "x": 512,
-   "y": 779,
+   "x": 4,
+   "y": 946,
    "w": 886,
    "h": 139,
    "wL": 8.992388,
@@ -19782,7 +20090,7 @@
   "walls-la1/run_top_2_foot": {
    "sheet": 1,
    "x": 899,
-   "y": 1004,
+   "y": 1102,
    "w": 886,
    "h": 70,
    "wL": 8.992388,
@@ -19797,7 +20105,7 @@
   "walls-la1/run_top_3": {
    "sheet": 1,
    "x": 512,
-   "y": 632,
+   "y": 799,
    "w": 887,
    "h": 139,
    "wL": 9.002537,
@@ -19925,7 +20233,7 @@
   "walls-la1/run_top_3_foot": {
    "sheet": 1,
    "x": 4,
-   "y": 1004,
+   "y": 1102,
    "w": 887,
    "h": 70,
    "wL": 9.002537,
@@ -22142,7 +22450,7 @@
   "assets-src/walls-la1/corner_ul_foot.png": "d1df6be323637847d2aebc850b04db6faadbebfa89747ad19831dde3525a75cc",
   "assets-src/walls-la1/corner_ur.png": "d8cb8ec1ef71608d52684482b689af4b6f277fc5356ee9993ac9fcf168539843",
   "assets-src/walls-la1/corner_ur_foot.png": "146968cf27a6bdb75a12c350eeceee38cd9c2c4314d1a84b4ac1d77ab289f3b0",
-  "assets-src/walls-la1/part.json": "84fbe14b2307dc4a2afcf3fa8e4a918b09f0b17d477f6baeb435cf6f507c7d7a",
+  "assets-src/walls-la1/part.json": "31330c6b9cda1eaa1293011707864bb828f2514760d2081b53177e9ebf0f9c48",
   "assets-src/walls-la1/rail_low_0.png": "f95d9182d2a5c9c6a34540834411a4ea70cc96d08ce110c5a1818b648f6f8874",
   "assets-src/walls-la1/rail_low_1.png": "0ecdb47929076ad6641a9a2c0e4a0723f4c11ef9937a10dbf41f40a87a716ef4",
   "assets-src/walls-la1/rail_low_2.png": "62bba7e25ce5b924d69e633317a2df01945e57a596024fb97d461b9a658fb3bd",
@@ -22152,6 +22460,28 @@
   "assets-src/walls-la1/rail_top_1_foot.png": "f3cacf5e33bb3e0091596f7ea4e1ed93a06cf1c539b19737719a7df5fdd2902a",
   "assets-src/walls-la1/rail_top_2.png": "5a58f60f7e52f5b3d666adc77cb52f2e2a72dcd03d4d2fe4ba06ef2b062e0a5a",
   "assets-src/walls-la1/rail_top_2_foot.png": "2d2dedd84728e7c0381390753f136d508200072ad77df56fd23e577fb4d3d0e8",
+  "assets-src/walls-la1/ring_blue_0.png": "60b68a8895aa751fb2f53b7668b70f289aa299ddb71dc8a935b7042869aaefac",
+  "assets-src/walls-la1/ring_blue_1.png": "f1cb5fce29b40ffdb9a4f34b027bc4c64ee898951b958ad07604aec1013a42d1",
+  "assets-src/walls-la1/ring_blue_2.png": "e4a02fbc33548ef7f7af57c1954abc33fddeca77330a9e8988bb05a48b01a621",
+  "assets-src/walls-la1/ring_blue_3.png": "6b09f84377451df85a4406129294648b59b106620f9fdcdceef557faabb7b4ad",
+  "assets-src/walls-la1/ring_broken_loose.png": "8daa5c5812ccc95417655243083135ee21587a020a7a446da796cd2759064196",
+  "assets-src/walls-la1/ring_broken_lying.png": "5cd930d0b0d50cbc159b51d8e6184ccce7483b04c411aa54d5eb0260e7723993",
+  "assets-src/walls-la1/ring_broken_stump.png": "d59009f05c7710635c5b59490dd470df2c84b257eac8178511c03e41ec4034f2",
+  "assets-src/walls-la1/ring_gate_barred.png": "ca79cad8222d191a5dde72cfdcabbde879ab78f2f465ef2304f8c8b7b35d9ed0",
+  "assets-src/walls-la1/ring_gate_open_left.png": "7b0c50756881f1f4672efabbd954e5c1c99401f50dc92de60721b303001028f5",
+  "assets-src/walls-la1/ring_gate_open_right.png": "8129f9c5912e53257dc0ab78578f947dfb913af7aae3d3f8e47fc54167b45597",
+  "assets-src/walls-la1/ring_stake_0.png": "dc82f0bf8e9dce0f8c1cca5852fe69491c0e8419d7c26de317bbce246a99df3d",
+  "assets-src/walls-la1/ring_stake_1.png": "8cdb344e35122e44c658b30fce04c3d883ac762734a3c38ea40d680d405d2c17",
+  "assets-src/walls-la1/ring_stake_10.png": "8efdc036b050df9a6d555fd505ebb822a32caef7cbe1c0c5c2271cce9571472a",
+  "assets-src/walls-la1/ring_stake_11.png": "a618acd6ac9ca8bc152242a0a2ff3eb15f704bd88e9dffe2fa2a1bafe2a4823f",
+  "assets-src/walls-la1/ring_stake_2.png": "26d890ea062223e3dffc54cefcd0948dbe145f0a4c1fd79c79f3695d05f551fa",
+  "assets-src/walls-la1/ring_stake_3.png": "3de97e563ee7bd43bda08a6ac5d51044688b6da8a2411978c2fad734c6eb5bbd",
+  "assets-src/walls-la1/ring_stake_4.png": "0e3a103cd4be734828ad05c53f9f20bd7b4b1b3a267be30d9921c4fcf29d34ce",
+  "assets-src/walls-la1/ring_stake_5.png": "92a4f2d4687900315e454eea645617a16fd03904380003216acb6fddcb91a49b",
+  "assets-src/walls-la1/ring_stake_6.png": "65ea2cb3cd56e9ba8b8ecc4ee1c131b59cfda9d301f4b3bce493cb3be5d74b76",
+  "assets-src/walls-la1/ring_stake_7.png": "2e4e1cbc0a487a2828ae02985a6ab7c8a85d25f24ace3ea02389bac6a720c466",
+  "assets-src/walls-la1/ring_stake_8.png": "0904c2523750d4150c9e1f177afefe763cbfd32b452369add4729c9be0b8cc2d",
+  "assets-src/walls-la1/ring_stake_9.png": "59d548767a1d7d46964368869048ff8ed0570b5773b92bcf0ec9cba40cb44d7d",
   "assets-src/walls-la1/river.png": "20e2ac3cb4512b807ef29079475f1f5c18cb62f16f162121bc677b256729bb4e",
   "assets-src/walls-la1/run_left_0.png": "495476ca4661e9406411b13834c76b1024412d010c56b62b289a255fb30c2fd3",
   "assets-src/walls-la1/run_left_0_foot.png": "ff21c7e488b711b5d8db095728ca98e87132c69360e89a4a94ffe9462042bd6a",
@@ -22335,6 +22665,9 @@
   "assets-src/props-la1/original/prop_food_barrel_t1.png": "00e06af032fedd005314bd83230de52f0cf6a50b8c64629115641c5a5f83566b",
   "assets-src/walls-la1/original/bridge_look_t1.png": "ff9085c617a0c1d6d0b48e94bf80f0eeeb263d8ef042d24c741b84cd44270fe6",
   "assets-src/walls-la1/original/rail_run_t1.png": "a15be58fc833df6e0d47c6d1a6cbdc8b5aaa8244066c97bad0a33e5f7ff0c17b",
+  "assets-src/walls-la1/original/ring_banners_t1.png": "94364c8aa1972dbbf28af6e1acbe8e587739654dbe90464cdc3599ede62792ca",
+  "assets-src/walls-la1/original/ring_gate_t1.png": "37f7ccc7c854dd31ce8696a80945e87070090995d2c95185f2b4b8cf52956fd2",
+  "assets-src/walls-la1/original/ring_stakes_t1.png": "de83efd6f59e6992d8aad49489ddfad686dd36594a3eea5335871dbb2daa112f",
   "assets-src/walls-la1/original/wall_corner_t1.png": "2af6a445a25749a9407dd805ff6f4bfba091de8270a6cb3d8cedbf1c45d7047c",
   "assets-src/walls-la1/original/wall_run_left_t1.png": "882dcd3af84d1c3b37bd248610cd948cb21c7b46a1c84e20d1c5840106efdd75",
   "assets-src/walls-la1/original/wall_run_top_t1.png": "a0507bf32b446110e1021ed2e185bc79ed00d303877e798a071be340ecb94593"
@@ -22458,5 +22791,5 @@
    "memoryBytes": 1667072
   }
  },
- "memoryBytes": 112520336
+ "memoryBytes": 113110160
 }
