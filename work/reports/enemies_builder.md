@@ -1,5 +1,110 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 5, 2026, 6:26 AM MT. D PACK 2 (agent/enemies-pack): the freeze clocks, the Dead Fuse's spark, O1192, on T46's join child
+
+MANIFEST NOT MOVED against main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed; `git diff` of
+src/data/MANIFEST.json against it: 0 lines); no commit of mine touches src/data/. The commit of the whole run
+is eaff782c60385352dcb3162596dd98f59b8b8559 (tree 71ce68a03ffe7dc058b4cf9c115d3a3dd956a27e) = D PACK 1
+de68bf27 + D THAW 1 f2e9b361 (merge aa9b4ef7) + eight commits of this rev (head 8be4e2e5) + the merge of
+T46's join child 958ffeb0 (ordered by the lead, 5:12 AM MT). Over it: the merge of main fb17ae59 (main's
+tree is the child's, so the tree is the SAME 71ce68a0, MEASURED by rev-parse; tsc 0 on it) and this report.
+It takes D PACK 1's place for T47.
+
+1. THE CLOCKS OF A FROZEN BODY STAND WITH IT (BALANCE-build.md l.94, LR80; LEAD-RULINGS.md l.106; the lead's
+   ruling of 4:49 AM MT: "every clock of a body stands while THAT body is held"). New file
+   tests/sim/enemies/freeze-clocks.test.ts, one clause a case, each red before its mend:
+   (a) the Plunderer's escape clock (plunderer.ts, hold: seenAt): red 2666a19e (1,206 against 1,251, the
+       freeze's 45 ticks), mend 7834e30a. The PICK of D THAW 1 is gone; the comment names the ruling.
+   (b) a Split child's rise and grace (splitter.ts, hold: bornAt): same two commits.
+   (c) the far removal's delay (index.ts, standStill: ai.far): same two commits.
+   (d) a linked body's link end stands with the linked body (index.ts, standStill: ai.rallyUntil,
+       Enemy.rallyUntil, and the Banner hand's record ai.rally.until): red ccf7374b, mend 8bceae08.
+   (e) the Banner's refresh and its record of its links' end stand with the Banner (banner.ts, hold:
+       refreshAt, linkUntil): same two commits. WITH IT, and why: the Marching Rally's refresh now lays each
+       live link again to THAT link's own end, not to the Banner's record (l.428 "no new link"): else a
+       frozen Banner's late pulse would lengthen every link, and a frozen linked body would lose its stand.
+       play.linkUntil is read by no rule after this (kept so that the bag keeps its keys; shifted as ruled).
+   (f) THE CROW'S BAND, said and not moved: it times the flock's crossing (liveAt, the end of the stampede's
+       warning; endAt, the tick it reaches the far edge; own.launch, the tick the head row leaves) and is the
+       FLOCK's, one hazard a sweep, of no one bird. It goes on; a held bird falls behind (crow.ts, hold).
+       RULED to stand by the manager's BUILD-57 point 10 (c) (work/manager/BUILD-57.md l.62, "The other two
+       picks stand", of the lead's mail 43 point 7): the comment says so now, in the code and in the grid.
+   STILL NOT SHIFTED IN MY FILES, by reading (STATED): stamps alone (ai.place, began, ask, way, wayNext;
+   the Sapper's blastAt; onScreenTick; spawnTick; rallyRefreshedAt).
+2. THE SAME IN THE FILES OF OTHERS, by reading with rg, NOT RUN, none mended (each to its owner):
+   THE ELITES' BUILDER, src/sim/enemies/elites/play.ts (its hold, l.2039, shifts until, start, cds, later,
+   refreshAt and its marks):
+   - EliteBag.rallyUntil (l.58; written l.891; read l.940 and l.943) is not shifted while refreshAt is: a
+     frozen elite's late pulse lays every live link again to the elite's own unshifted end (l.943), which
+     also takes back the stand my standStill now gives a frozen linked body; and a pulse that comes after
+     that end is dropped (l.940). The cure of banner.ts (each link's own end) is the like.
+   - Zone.until (l.78, l.897, the planted rally zone) and Site.until (l.75; l.1221, l.1321, l.1465, a
+     site's rest) are not shifted: they read as the ground's, not the body's (l.2078 "whether their bodies
+     think on this tick or are held"), as a land rule's placed effect is (ruled as built, Dec 4, 12:48 PM).
+   THE SAMPLE MAPPER (the land rules' files):
+   - glamour.ts l.450, the copy's own.formedAt (read l.217): the copy's forming is not shifted when its
+     carrier is frozen; the step is (ai.ruleStep; l.597). Whether the forming is the body's clock: its owner's.
+   - shards.ts l.116 to l.135 (a ray's liveAt, endAt): a placed effect of the land, ruled as built.
+     formation.ts Note.at and glamour.ts Note.seen are stamps; Note.left is a count that stands with the
+     step. ruleland.ts: no clock found.
+   THE FIRST LORDS' BUILDER (ridges.ts is its, the land rules' builder's word of 5:21 AM MT): a ridge's
+   liveAt and endAt: a placed effect of the land, ruled as built.
+3. THE DEAD FUSE'S SPARK (O1433; the lead's order of 4:20 AM MT; ENEMIES-behaviours.md l.303). Red 222fb2b5
+   (tests/sim/enemies/sapper.test.ts, 1 of 14: the pop of a direct kill and a link's wait carry no mark),
+   mend 5722ae1f: sapper.ts writes mark { kind 'spark', shape, from } on the pop, a hazard with effect
+   'none' (the contract's rule of the neutral words, types.ts l.859). 1 PICK: the mark's shape is the pop's
+   own disk (l.303 names no size). DOES A RIDE MOVE BY IT: no rule reads the mark (rg of src/sim: the scene
+   alone), so no hit, body, drop or event moves (STATED by reading); the State of a ride in which a Sapper
+   dies before its blast holds one key more from that tick, so such a ride's hash moves. The stored rides
+   are red on this rev by the pack mend already, so the whole run cannot show the spark's share apart.
+   NOT LOOKED AT: the spark as the scene paints it (src/world/marks/paint.ts l.700; a look, the scene's).
+4. O1192: tests/sim/enemies/control-grid.test.ts names its four readings RULED, each with its ruling, and
+   holds no PICK (2ed28790, comments only): the arrival grace in a Freeze (BUILD-57 10 (c), against the
+   pick, built in D GRACE); a root still holding at a tell's end and the crow's band (BUILD-57 10 (c), "The
+   other two picks stand"); a land rule's placed effect (the lead, Dec 4, 12:48 PM MT, as built).
+5. O642: BUILT BEFORE, nothing new: ENEMIES 18 8c76bd0e wrote mark.kind 'none' on a regular's own blows
+   (index.ts l.1209; reads.ts unmarked; tests/sim/enemies/mark-none.test.ts). I found no blow left by rg.
+6. THE PACK, ONE TEST MORE (8be4e2e5; the lead's ruling of 4:54 AM MT, point 3): a stride that would end on
+   another body's very place is not taken, the body keeps the place it had (pack.ts l.174). As built: green
+   at once; shown red with the line made to answer another place, and it reaches the line (a throw there).
+
+MEASURED, the whole run, ALONE (nothing beside it on this machine; I wrote this report's draft in /tmp and
+read the run's own output file, no more), `nice -n 15 npm test` on eaff782c, 5:13:39 to 6:25:24 AM MT
+(4,296 s): 1,235 files: 1,226 passed, 9 failed; 20,469 tests: 20,354 passed, 12 failed, 6 expected fail, 80
+skipped, 17 todo. `npm run build` after it: exit 0 (6:25:48 AM MT). tsc 0 on eaff782c and on fb17ae59. Disk
+free after it: 7.1 GB.
+THE TWELVE REDS, each named, and no other:
+ BY DESIGN, readers of a stored ride (the pack mend moves every real ride; recorded anew at T47's join), 7:
+  tests/sim/director/walls-ride.test.ts 1; tests/sim/integration/stored-rides.test.ts 1;
+  tests/ui/ride-list.test.ts 2; tests/ui/words-made.test.ts 2; and NEW ON THIS MAIN, not in D PACK 1's ten:
+  tests/scenes/level/marks-under-rider.test.ts 1 (the stored ride la1-1-none-seed-3.json, l.141: "expected 0
+  to be greater than 0"; the scene's builder's file).
+ CURED ON ANOTHER BRANCH, 3: tests/sim/boss/elites-t0.test.ts 2 (the boss's builder's mend 2cd8a1a0 in J 56
+  8b1ec86e: 5 of 5 on its union with de68bf27, MEASURED by it, its mail of 5:05 AM MT);
+  tests/sound/count.test.ts l.168, 1 (the Crossing Pair in the count's own list: cured in the sound's
+  06aecf9b, 14 of 14 on its join with de68bf27, MEASURED by it, its mail of 4:55 AM MT).
+ THE WEAPONS' HELPER'S, 1: tests/sim/enemies/sapper-boss-wave.test.ts l.158 (named by the lead for T47).
+ NEW, THE SOUND'S, 1: tests/sound/deaf.test.ts l.215, "no word outside the list is strange": the word
+  `enemyBeat 2 split` (the Splitter's beat 'split', a sender that stood before this rev: I added and moved
+  none, so tests/sound/owed.json is not touched). The file's rides now go beyond a land's first level
+  (the sound's c252d94e, in main with T46) and on this tree one of them reaches a Split; no line of the
+  sound names the beat and tests/sound/deaf.json does not hold it. UNKNOWN: whether the same ride reaches
+  it on main without the pack mend, and which level it is (the file's rides are made at its import; I ran
+  it on no other tree). Mailed to the sound's builder at once.
+ A TIME, not a red: tests/sound/deaf.test.ts was the last file of the run by about 20 minutes on one core
+  (its 64 rides are made at the file's import, under no time limit). UNKNOWN whether the pack mend makes
+  them longer; NOT RUN on main alone.
+MEASURED BEFORE THE MERGE, my quick list alone on 8be4e2e5, 5:00:01 to 5:11:50 AM MT: 180 files, 178 passed,
+2 failed (walls-ride's stored ride; sapper-boss-wave l.158); 4,207 tests, 4,204 passed, 1 skipped.
+PICKS: 175 in 24 files under src/sim/enemies and src/sim/director without the elites' and the land rules'
+files (git grep -c): against D PACK 1 with D THAW 1, the escape clock's PICK and the crow's are gone (ruled)
+and the spark's shape is new.
+NOT DONE: no still of the spark; the cost test of the pack (ruled yes, 4:54 AM MT: a ratio, turn about, five
+rounds, the middle one) and "heavy pushes light" (one later rev): T48. O1421, O706, O1164, O1380's second
+cue, the pipeline's four stand-ins: T48. The elites' rallyUntil and the Glamour copy's forming (point 2)
+are their owners'.
+QUESTIONS: none new.
+
 ## Dec 5, 2026, 4:48 AM MT. D PACK 1 (agent/enemies-pack): the pack mend, R89's door, R130's fill; ten named reds; the crowd pair
 
 MANIFEST NOT MOVED. Cut from D NEXT 1 bbe89568c8f9327d0867c2f8de70b8fc036b038d; holds main
