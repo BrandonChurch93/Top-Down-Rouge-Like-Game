@@ -3,6 +3,75 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 37, THREE LOOKS (no src, no test; the report alone). Branch agent/lords-seen, on LORD 36 14a96d77 (holds main f66c178e)
+
+Written 12:44 AM MT, Dec 5 (clock read). THE ORDER (the lead, 12:28 AM MT, Dec 5): "(1) THE EDGE MARKERS of l.137: on the
+upright phone, a ride of LA1.10 in which the knight is steered away until the lord stands beyond a side edge,
+then beyond the top: do HUD-safe edge markers show for the lord, for a gate and for a lane, each yes or no
+with a still ... (2) THE FLIP ON THE OTHER TWO WINDOWS: the same five moments ... on the iPad and the sideways
+phone, LA1.10, on your handed tree; BROKEN or PLAIN each. (3) ONE LORD MORE: the lord of land 2, wide and
+upright phone, break and death alone, through the tools door if the land loads there ... No whole run for
+these: stills and counts."
+
+HOW, MEASURED: the built page of this tree (`git diff 07d95417 14a96d77 -- src` is empty, so the build of the
+whole run's tree stands), `?mode=capture&window=<name>&scene=game`, by tools/browser.mjs; the ride begun by
+`core.rideAt(level, true)` (the rules' kept-alive switch), the fight called by hand (`state.due.bossWarning`),
+the knight steered by `steer` inputs, a still by the canvas's own picture after `draw()`. The probes are not
+in the repo (/tmp/edge_probe.mjs, /tmp/flip_probe.mjs). Nothing ran beside them but each other. Three sheets
+went to the lead by mail; each name says main f66c178e and tree 14a96d77.
+
+(1) THE EDGE MARKERS, upright phone (window 1179 x 2556). MEASURED in the state: the view is 12.23 x 26.5 L at
+zoom 1 (the plan's row l.147 writes 12.23 x 22.26: another phone's shape), it follows the knight, and
+`view.base.hudTop` is 6.58 L in the lord's fight and 5.96 L in the Runner's.
+- THE LORD beyond a side edge: YES. Sheet panel A, tick 696: his centre 3.64 L beyond the left edge, one
+  dark plate with a pale arrow and a skull pinned at the left border at his height. (Stills at 0.64, 1.64,
+  2.64, 3.64 and 4.64 L out; the most in the ride 5.23 L.)
+- THE LORD beyond the top: YES. Panel C, tick 11186: his feet 0.04 L beyond the window's top and 6.62 L above
+  the foot of his block; the plate stands under the block, arrow up. In 12,000 ticks of a ride steered for
+  it (along the north rim, then straight south on his tell) 0.04 L is the most his feet went past the
+  window's top: the ring is 16 L across and the window 26.5 L high. Under the block he is in plain sight
+  between the HUD's plates while the marker shows (the HUD-safe rectangle's top is the block's foot, R118).
+- A LANE: NO chevron of its own to the eye. Panels B (tick 1007, his thrust told from 2.09 L beyond the left
+  edge) and D (tick 1378, from under the block): where the lane comes in, one plate is seen, his marker's. In
+  B's crop the lower edge of a second plate shows under it. READ in src/ui/edge-marker.ts and src/app/game.ts
+  l.364 to l.365: the chevron is laid first and the marker after it, each pinned where the lane's middle line
+  and his body meet the border, which for a lane that starts at him is the same spot. The plate is the dark
+  one with a pale arrow (edge-marker.ts l.151, a PICK of its owner: "the composed marker's guide arrow on its
+  backing"); the plan's l.127 says "pulsing danger-coloured attack-entry chevrons". UNKNOWN: a chevron seen by
+  itself (no card of Vane's phase I comes in away from him; V3 Pike Wall of phase II was not ridden here).
+- A GATE: LA1.10 holds none (a lord's ring has no exit gate; the plan's l.127 and l.405 name "Runner exit
+  gate"). So one ride of the Runner, LA1.3 (the first `runner` of barKindFights), panel E, tick 393: the knight
+  at the west wall, both gates (the ring's north and south points, `ring.gates` dir -pi/2 and pi/2, both
+  barred) 2.31 L beyond the right edge: the Runner's marker shows (YES), no gate mark (NO). MEASURED by rg:
+  src/ui/edge-marker.ts holds no word "gate". The plan: BALANCE-feel.md l.127 "both Runner exit gate edge
+  marks during a `9 L` Runner fight", l.405 "Runner exit gate", and the table's l.147 "Yes (boss / gates /
+  lanes)". Whose: the app's (G) by work/CAMERA.md l.41 ("G: ... The edge marker of a boss out of view on the
+  HUD-safe border (l.405)"); I found no file called the kits table, so that reading is mine.
+
+(2) THE FLIP ON THE IPAD (2048 x 1536) AND THE SIDEWAYS PHONE (2556 x 1179), LA1.10, MEASURED: the ride's
+turns are the wide window's and the upright phone's to the tick (fight 181, break 64689 to 64809 and 130095 to
+130215, dying 195237, dead 195417, Victory 195489; the two lists of turns are equal by diff). LOOKED AT, five
+moments a window (fight 211, break 64749, dying 195297, dead 195417, dead later 195446): PLAIN, all ten. The
+ring is kept through the break and the death and is pale 29 ticks after `dead`; the bar says Guarded in the
+break and Level clear from the killing hit.
+SEEN there, not the flip's: on the iPad the zoom is 1.25 and the view 25.98 x 19.49 L with `hudTop` 3.81 L,
+so the clear height under the lord's block is 14.73 L and 1.77 L of the ring's floor lies under the block
+(the knight near the ring's middle); the plan's l.144 writes "1.21x ... Yes" and no markers. The lord's block
+is the first "deeper block" of work/CAMERA.md's ruling 6. MEASURED `hudTop` in a lord's fight: wide 3.18 L,
+iPad 3.81 L, upright phone 6.58 L, sideways phone 3.56 L (the boss's, STATED there: 2.59, 3.21, 5.96, 2.94).
+On the sideways phone the ring is cut top and bottom, as the plan's l.149 writes.
+
+(3) THE LORD OF LAND 2, The Horned Warden, LA2.10 (its third fight), wide and upright phone. The land loads
+through `core.rideAt`: no fault of the page, `world().painted` false (grey stand-in ground and props).
+MEASURED: fight 181, break 73351 to 73471 and 147469 to 147589, dying 221389, dead 221569, Victory 221641,
+equal on the two windows by diff; his health 36,540, the gates at 24,360 and 12,180. LOOKED AT, break (73411)
+and death (221449, 221569, 221598) on each window: PLAIN, all eight, as land 1's lord.
+ONE FAULT SEEN, the app's: the name "The Horned Warden" is wider than its plate on both windows, its first
+and last letters over the plate's ends; "Castellan Vane" fits.
+
+NOT DONE: a chevron seen by itself; the lanes of phases II and III on the upright phone; land 2's lord on the
+iPad and the sideways phone; any other lord.
+
 ## LORD 36, THE FLIP: the switch LORD_WRITES_BREAK_AND_DYING_STAGES on; and the timed rider (O1289's end). Branch agent/lords-flip (holds main f66c178e, the landing of T44, by a merge)
 
 THE ORDER (the lead, 8:04 PM MT, and 10:14 PM MT once both readers' shas were named: the rider field's
