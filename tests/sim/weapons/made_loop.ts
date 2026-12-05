@@ -2,7 +2,8 @@
 // (the weapons' builder's rows of Dec 4, 2026, 9:32 PM MT, by the lead's order of 9:30 PM MT): THE REAL
 // LOOP (createSim, sim.step) with every module of the registry (buildModules) but the director, whose place
 // the contract's stub takes, so that the bodies of a case are the ones the test puts and no crowd comes.
-// The rider is the real one and is handed no input: he stands where the run starts him. The knight carries
+// The rider is the real one and is handed no input: he stands where the run starts him (a case of the grid
+// that says so has him ride straight on: one steering input, made_7e_grid.test.ts). The knight carries
 // one weapon, the one asked for, or none. What the test's hand does besides, and nothing else:
 //   - the rider's health is made whole before every step and so is the health of each body put (a case
 //     asks what a control does, not who lives);
@@ -13,7 +14,7 @@
 // No number of the game is typed here.
 import { rosters } from '../../../src/data/index';
 import { stubModules } from '../../../src/sim/contract/index';
-import type { DataId, Enemy, LevelId, SimEvent, Slot, Vec } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, InputBody, LevelId, SimEvent, Slot, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import type { Modules, Sim } from '../../../src/sim/index';
 import { bodyId } from '../../../src/sim/enemies/index';
@@ -94,12 +95,15 @@ export function put(m: Made, body: DataId, pos: Vec, hpMult: number = WHOLE): En
   return e;
 }
 
-/** One step of the loop with no input; the health of the rider and of every body put made whole before it. */
-export function step(m: Made): SimEvent[] {
+/**
+ * One step of the loop; the health of the rider and of every body put made whole before it. No input is handed
+ * in but where a case's rider rides (`inputs`: his steering, logged when it changes as the page logs it).
+ */
+export function step(m: Made, inputs: InputBody[] = []): SimEvent[] {
   const { state } = m.sim;
   state.rider.hp = state.rider.maxHp;
   for (const e of m.put) if (!e.gone) e.hp = e.maxHp;
-  return m.sim.step().events;
+  return m.sim.step(inputs).events;
 }
 
 /** What the weapons' module hands the carried weapon's tick (src/sim/weapons/index.ts, fireOf), made for this tick. */

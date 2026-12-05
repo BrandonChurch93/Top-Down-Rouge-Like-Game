@@ -46,6 +46,12 @@ GATE = 2.0   # PICK of the lead's, Dec 4, 2026, 2:47 PM MT: the gate of a body w
 # game blends rounds once; an elite lays the most (its rim's pictures, the outline, the body): MEASURED 4 of 255 at the most
 # (proof/outline-measures.json, checkWorst, and here), 1 to 2 for a body that wears no rim. Over it the judge STOPS: its stills are not the game's.
 SAME = 4
+# AN ELITE OF THE BODIES' PAINTER since the flash frames left the packs (Dec 5, 2026): its rim is laid as its key's shape made
+# and laid 12 times round each of 2 lines (regular.ts, RIM_STEPS), 24 blended pictures more that each round once, where the
+# stored layers were a few. MEASURED Dec 5, 2026, 1:05 AM MT: the Gargoyle Hound elite 5 of 255, the Boar Raider elite 3, every
+# body with no made rim 2. PICK of the judge's own, marked: 6 for a body of the form `elite` (the 5 measured and one more);
+# the 4 stands for every other. To undo: this line and its use below.
+SAME_MADE_RIM = 6
 
 
 def edges_sha(part):
@@ -84,6 +90,8 @@ def main():
          'line': LINE, 'gate': GATE, 'reachPx': O.REACH, 'bare': O.BARE, 'patches': O.GRID * O.GRID, 'windows': said['windows'], 'floors': O.FLOORS,
          'land': floors[said['windows'][0]][O.FLOORS[0]]['land'], 'notJudged': {'why': 'not of the land whose painted floor this is', 'bodies': said.get('notOfLand', [])}, 'floorPictures': {w: {f: floors[w][f]['pictureSha256'] for f in O.FLOORS} for w in said['windows']}, 'bodies': {}}
     under_gate, under_line, worst_check, count = [], [], 0, 0
+    worst_at = ''
+    over_same = []
     for b in said['bodies']:
         body = f"{b['look']}.{b['form']}"
         # the part a body's pictures come from: the folder its frames are named for (a giant's look is the plan's id, its part the painter's)
@@ -112,8 +120,13 @@ def main():
                         y, x = round(gy * (whole.shape[0] - h) / (O.GRID - 1)), round(gx * (whole.shape[1] - w) / (O.GRID - 1))
                         laid = np.clip(np.round(k + whole[y:y + h, x:x + w] * (1 - a[..., None])), 0, 255)
                         if (y, x) == (cy, cx):
-                            rec['check'] = max(rec['check'], float(np.abs(laid - pic(ones[(body, 'pair', 'sbe', window, floor)])).max()))
+                            here = float(np.abs(laid - pic(ones[(body, 'pair', 'sbe', window, floor)])).max())
+                            if here > worst_check:
+                                worst_at = f'{body}, {S.WINDOWS[window]}, the {floor} place'
+                            rec['check'] = max(rec['check'], here)
                             worst_check = max(worst_check, rec['check'])
+                            if here > (SAME_MADE_RIM if b['form'] == 'elite' else SAME):
+                                over_same.append(f'{body}, {S.WINDOWS[window]}, the {floor} place: {here:.0f} of 255')
                         L = O.lum(laid)
                         hi = ndimage.maximum_filter(np.where(ink, L, -1.0), size=2 * O.REACH + 1)
                         lo = ndimage.minimum_filter(np.where(ink, L, 9.0), size=2 * O.REACH + 1)
@@ -128,9 +141,10 @@ def main():
                     under_line.append(f'{body}, {window}, {floor}')
             rec['windows'][window] = w_rec
         M['bodies'][body] = rec
-        print(f"MEASURED {body}: " + '; '.join(f"{S.WINDOWS[w]} " + ', '.join(f"{f} {rec['windows'][w][f]['worst']:.2f}" for f in O.FLOORS) for w in said['windows']))
-    if worst_check > SAME:
-        sys.exit(f'STOPPED: the measure\'s own laying parts from the game\'s own still of the middle patch by {worst_check:.0f} of 255 in a channel (more than {SAME})')
+        print(f"MEASURED {body} (laying against the game's still: {rec['check']:.0f} of 255): " + '; '.join(f"{S.WINDOWS[w]} " + ', '.join(f"{f} {rec['windows'][w][f]['worst']:.2f}" for f in O.FLOORS) for w in said['windows']))
+    if over_same:
+        sys.exit(f'STOPPED: the measure\'s own laying parts from the game\'s own still of the middle patch by more than {SAME} of 255 in a channel ({SAME_MADE_RIM} for an elite with its made rim):\n  ' + '\n  '.join(over_same))
+    M['same'], M['sameMadeRim'], M['checkWorstAt'] = SAME, SAME_MADE_RIM, worst_at
     M['checkWorst'], M['numbers'], M['underLine'], M['underGate'] = worst_check, count, under_line, under_gate
     low = min((r['windows'][w][f]['worst'], b, w, f) for b, r in M['bodies'].items() for w in said['windows'] for f in O.FLOORS)
     M['lowest'] = {'worst': low[0], 'body': low[1], 'window': low[2], 'floor': low[3]}

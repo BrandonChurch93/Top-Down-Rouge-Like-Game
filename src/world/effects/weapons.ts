@@ -56,6 +56,8 @@ export interface ShapePainters {
   bell(settings: SettingsOf): WorldPainter;
   censer(settings: SettingsOf): WorldPainter;
   curse(settings: SettingsOf): WorldPainter;
+  /** The Unbroken Charge's wave (unbroken.ts): it reads what is left of its shape's light itself. */
+  unbrokenWave(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -207,12 +209,25 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * a mark (game-plan/BALANCE-weapons.md l.1206: "Greatsword (Crimson Oath circle), Knight's Lance (Sunderlance
  * line and burst), Fireball, Pyre Nova, Frost Horn, Iron Bulwark, Thunder Bell, ... Censer, ..."): seven looks,
  * eight pictures (the Lance's thrust and its Sunder burst are one look).
+ * AND THE UNBROKEN CHARGE (the same line: "The six fusions do the same"; the lead's ruling of Dec 5, 2026, 2:05 AM MT
+ * on the look's sheet, its Q4): its thrust and its wave, one look.
  * PICK (the same line): the Greatsword is listed WHOLE, every cut and every form, where the plan's words in
  * brackets name the Crimson Oath circle alone: a painter is named a look, in every form (index.ts), and a cut's
  * arc across a mark is as bright a shape as the round. To undo: name the Greatsword's evolved form a painter of
  * its own in index.ts and say the word on that one alone.
  */
-export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer'];
+export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge'];
+
+/** The Unbroken Charge's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1206, so it is listed above). */
+export const UNBROKEN_CHARGE = 'unbroken_charge';
+
+/** The Unbroken Charge's two shapes, each to its painter: the thrust's capsule, the wave's circle; no other shape is drawn. */
+function chargeOf(thrust: WorldPainter, wave: WorldPainter): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape === 'capsule') thrust(item, sink);
+    else if (item.shape === 'circle') wave(item, sink);
+  };
+}
 
 /** The painter, saying the word of a listed look (WorldPainter.dimInMark). It lays what it laid: the scene's sink does the dimming. */
 export function listed(painter: WorldPainter): WorldPainter {
@@ -243,6 +258,11 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     { look: 'censer', painter: only('circle', whileListed(of.censer(settings))) },
     // a thread a strike, from where the curse leaves to the body struck, on the strike's one tick
     { look: 'blight_curse', painter: curseOf(of.curse(settings), facts) },
+    // THE UNBROKEN CHARGE (the fusion of the Lance and the Bulwark; the mapper's row O961; the lead's rulings of
+    // Dec 5, 2026, 2:05 AM MT on the look's sheet): a capsule a thrust, THE LANCE'S OWN, untinted; a circle the
+    // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.
+    // The shield has no shape of the rules yet (the two seams asked of the scene by the lead on that day).
+    { look: UNBROKEN_CHARGE, painter: notTell(chargeOf(fading(settings, of.lance), of.unbrokenWave(settings))) },
   ];
   return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { look: l.look, painter: listed(l.painter) } : l));
 }

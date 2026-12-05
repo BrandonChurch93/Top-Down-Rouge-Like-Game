@@ -120,7 +120,7 @@ export interface RunnerKit extends RoleKit {
   /**
    * The longest it can be out of reach in one go; nothing when it is always hittable (LR63). Null where the
    * land's card names no such setting: there the Runner is always hittable.
-   * PICK (boss-cards/LA2-wild-hunt-forest.md l.172 and boss-cards/LA3-rotwood-marsh.md l.173: "unreachable
+   * PICK (boss-cards/LA2-blackwood-weald.md l.172 and boss-cards/LA3-blighted-mire.md l.173: "unreachable
    * time is zero (LR63)", with no setting's name, where the other lands' cards write
    * `<runner>.unreachable_max_s` = 0): a card with no such name gives no time out of reach, and no number
    * is typed for it. Asked of the data agent by SIGNS A (`hart.unreachable_max_s`); when the names land they
@@ -176,6 +176,16 @@ const SPRINT_HISS = 'B196';
 const COINS = 'coins';
 /** The escape bar is empty: the gate unbars and the bar says Escaping. */
 const GATE = 'gate';
+/** The Toadback Smuggler's throat pulse (LA3): a rest or an opening begins. */
+const THROAT = 'B150';
+/** The Smuggler's box chain (LA3): the stronger form's added attack begins. */
+const BOX_CHAIN = 'B153';
+/** The Smuggler's pouches drop behind it (LA3): a coin event that pays. */
+const POUCHES = 'B559';
+/** The Gold-Thief's pouch and coins drop behind it (LA4): a coin event that pays. */
+const PURSE = 'B660';
+/** The Gold-Thief passes the gate (LA4). */
+const THROUGH = 'B201';
 /** The seconds of the bar's end in which it ticks: the count word of the cue's own name ("last five seconds"), read from the data. */
 const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, /last (\w+) seconds/))();
 
@@ -577,6 +587,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const things = pouches + coins;
     if (!spillPays(kit, own, pouches, coins)) return;
     own.spilt += gold;
+    // The land's own sound of a coin event that pays (game-plan/sound/cues.tsv): the Smuggler's "each fifth of
+    // health lost (and the R4 recovery): two pouches drop behind it, no coins", the Gold-Thief's "each fifth
+    // of health lost: one pouch and five coins drop behind it (also the five coins of the collapse and of the
+    // sledge thump)". Every coin event of a Runner is paid here, so each is said here once.
+    sayMoment(ctx, body, POUCHES, PURSE);
     const back = own.head + TAU / 2;
     for (let k = 0; k < things; k++) {
       const u = unitOf(back + ((k + 1 / 2) / things - 1 / 2) * (TAU / 2));
@@ -695,6 +710,16 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     own.attack = '';
     if (bt.joint(state, ctx, fight, body, 'rest')) return;
     phase(state, ctx, own, 'rest', kitFor(state, ctx).restS);
+    throat(ctx, body);
+  }
+
+  /**
+   * The Toadback Smuggler's throat pulse (game-plan/sound/cues.tsv: "the rest (`front toes tap with throat
+   * pulse`) and the opening (`throat pumps`)"; LA3-blighted-mire.md l.155, l.156). Named here once.
+   * PICK (the cue's row names no tick of the rest or of the opening): the tick each begins, once.
+   */
+  function throat(ctx: Ctx, body: Enemy): void {
+    sayMoment(ctx, body, THROAT);
   }
 
   // -------------------------------------------------------------------------------------------------
@@ -877,6 +902,10 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     if (!frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [mark])) return plainInstead(state, ctx, fight, body);
     own.aim = dir + 0;
     const liveAt = tell(state, ctx, own, 'cart', tellS);
+    // PICK (game-plan/sound/cues.tsv, the Smuggler's box chain, "Dread (stronger) form only: added attack R4",
+    // names no tick of the attack; LA3-blighted-mire.md l.167, its tell "chains stretch broad behind chest"):
+    // the tick the tell begins.
+    sayMoment(ctx, body, BOX_CHAIN);
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: mark,
       liveAt, endAt: liveAt + Math.max(1, ctx.ticks(c.strikeS)), once: false, raw: frame.raw(state, ctx, c.class), own: {},
@@ -938,6 +967,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     if (bt.joint(state, ctx, fight, body, 'opening')) return;
     phase(state, ctx, own, 'opening', kitFor(state, ctx).openingS);
     setOpen(state, ctx, fight, true, own.until);
+    throat(ctx, body);
   }
 
   /** What follows an attack: the land's rest, or after the loop's last attack the opening (l.550). */
@@ -1179,6 +1209,9 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       // It heads the way it rode: straight for the gate where no prop is about.
       own.head = (footing.solids.length === 0 ? straight : angleTo(stood, body.pos, straight)) + 0;
       if (through) {
+        // "the escape: third key pose, as it passes the gate" (game-plan/sound/cues.tsv, the Gold-Thief's gate
+        // escape; LA4-scorched-wastes.md l.193 "3, darts through the gate"): the tick it is through.
+        sayMoment(ctx, body, THROUGH);
         own.escaped = true;
         own.phase = 'gone';
         own.from = tick;
