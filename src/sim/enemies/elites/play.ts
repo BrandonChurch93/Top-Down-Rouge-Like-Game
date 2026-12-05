@@ -539,7 +539,7 @@ function hiddenLate(state: State, ctx: Ctx, bag: EliteBag, cards: Card[], due: r
   for (const l of due) {
     const m = cards[l.card]!.acts[l.act]!.marks[l.mark]!;
     if (m.cls === null || m.tell <= 0 || hid.includes(l.cast) || spentBefore(bag, m, l.cast)) continue;
-    if (!shown(state, ctx, shaped(state, m, l.lock).shape)) hid.push(l.cast);
+    if (!paintedOf(state, m, l.lock).every((shape) => shown(state, ctx, shape))) hid.push(l.cast);
   }
   return hid;
 }
@@ -1067,7 +1067,29 @@ function boxRound(s: AnyShape): { x0: number; y0: number; x1: number; y1: number
  */
 function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boolean {
   if (!card.whole) return true;
-  return askedOf(state, act, lock, state.clock.tick).every((asked) => shown(state, ctx, asked.shape));
+  // The marks `askedOf` asks the rider's way out for on the act's first tick, each by what it puts on the ground.
+  for (const m of act.marks) {
+    if (m.cls === null || m.ends > 0 || m.asks === true) continue;
+    if (!paintedOf(state, m, lock).every((shape) => shown(state, ctx, shape))) return false;
+  }
+  return true;
+}
+
+/**
+ * What a mark puts on the ground to be read, were it laid on this tick: the shape it is told with, and with it
+ * the footprint it prints where it prints one of its own (`printedOf`; `lay` writes it as Hazard.mark.shape).
+ * A rush, a lash and a strip print "their card's rectangle as the contract's box" (BUILD-36; the lead's order
+ * of Dec 3, 2026, 5:27 PM MT, point 1), square at its ends, and the shape that is told and hurts is the
+ * stand-in inside it, round at its ends (./cards.ts `lane`). The card's shape is the rectangle ("Charge lane",
+ * "Fissure strip": ENEMIES-elites.md l.86, l.109, l.252), so "the full hurt shape" of ENEMIES-behaviours.md
+ * l.37 is read by it: along the ground's axes the two fill one box; on a slant the rectangle's corners lie
+ * past the stand-in's round ends, and a lane whose corner alone lies under the strip is not whole to be read
+ * (the mapper's row O925: the second measure found one such start, a Glamour Spear-Vault). A shot prints the
+ * ground its disk sweeps, which is the shape it is told with: one shape.
+ */
+function paintedOf(state: State, m: Mark, lock: Lock): HazardShape[] {
+  const laid = shaped(state, m, lock);
+  return printedOf(m.form, laid.motion) !== null && laid.line ? [laid.shape, rect(laid.line)] : [laid.shape];
 }
 
 /**
