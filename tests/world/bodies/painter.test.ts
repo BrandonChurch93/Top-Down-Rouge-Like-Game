@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG, lookFor } from '../../../src/world/index';
 import { bodyLines, installBodies, PAINTED } from '../../../src/world/bodies/index';
-import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineNumber, LINES_IN_DATA, regularClipTable, veteranRing } from '../../../src/world/bodies/plan';
+import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineInData, lineNumber, LINES_IN_DATA, LINES_OF_PROSE, regularClipTable, veteranRing } from '../../../src/world/bodies/plan';
 import { enemyAttackNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { attackOf } from '../../../src/world/bodies/clip';
 import { mixRgb, regularBody, regularPainter, SHADOW_FRAME, veteranBit } from '../../../src/world/bodies/regular';
@@ -391,7 +391,13 @@ describe('the painter of a regular painted body', () => {
   });
 
   it('reads from src/data every line the plan gives in prose (DV16, DV31; O173), and the scripts\' copy of them says the same', () => {
-    expect([...LINES_IN_DATA].sort()).toEqual(Object.keys(kept.values).sort());
+    expect([...LINES_IN_DATA, ...LINES_OF_PROSE].sort()).toEqual(Object.keys(kept.values).sort());
+    // TODAY: the lord's six lines (ENEMIES-lords.md l.38, l.43, l.45) stand in the plan's prose alone; the day
+    // the data names one, this goes red and the name is moved to LINES_IN_DATA.
+    for (const name of LINES_OF_PROSE) {
+      expect(lineInData(name), `${name} is named by src/data now: move it to LINES_IN_DATA`).toBe(false);
+      expect(lineNumber(name), name).toBe(kept.values[name].value);
+    }
     for (const name of LINES_IN_DATA) {
       const line = kept.values[name].value;
       if (typeof line === 'string') {

@@ -5,6 +5,7 @@
 import * as world from '../index';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { FROZEN_ITEM, THAWED_ITEM, frozenMarkOf, thawMarkOf } from './ice';
+import { LORDS, LORD_FORM, lordBody, lordPainter } from './lord';
 import type { FrameBook } from './regular';
 import { regularBody, regularPainter } from './regular';
 
@@ -92,13 +93,20 @@ export interface BodyLine {
  */
 const BIG = import.meta.glob<{ BODIES?: readonly BodyLine[] }>('./big/index.ts', { eager: true });
 
-/** Every line `installBodies()` names: the regulars' here, then the big bodies'. */
+/**
+ * Every line `installBodies()` names: the regulars' here, then the lords' (lord.ts: a lord's body in the scene's
+ * form of it, by his phase), then the big bodies'.
+ */
 export function bodyLines(): BodyLine[] {
   const own = PAINTED.flatMap((b) => {
     const body = regularBody(b.id, b.part, b.elite === true);
     return b.forms.map((form): BodyLine => ({ pack: b.pack, look: b.id, form, painter: (frames) => regularPainter(body, frames) }));
   });
-  return [...own, ...Object.values(BIG).flatMap((m) => m.BODIES ?? [])];
+  const lords = LORDS.map((l): BodyLine => {
+    const body = lordBody(l.id, l.part, l.land);
+    return { pack: l.pack, look: l.id, form: LORD_FORM, painter: (frames) => lordPainter(body, frames) };
+  });
+  return [...own, ...lords, ...Object.values(BIG).flatMap((m) => m.BODIES ?? [])];
 }
 
 /** A dying body's own picture on the tick of its death, in L from its place at facing 1, and how long it dies. */

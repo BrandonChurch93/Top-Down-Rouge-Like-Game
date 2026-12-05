@@ -26,6 +26,17 @@ export const LINES_IN_DATA = [
   'veteran_ring_phone_width_px', 'ice_rgb',
 ] as const satisfies readonly (LineName & SettingName)[];
 /**
+ * The lines the data does NOT name yet, read from the plan's prose (plan-lines.mjs says each one's file and line):
+ * the times and shares of a lord's keys (game-plan/ENEMIES-lords.md l.38, l.43, l.45), added Dec 5, 2026 for
+ * Castellan Vane's painter (lord.ts) and asked of the data's painter under these names. On the day the data names
+ * one, `lineNumber` reads it there with no edit here, and tests/world/bodies/painter.test.ts goes red until the
+ * name is moved to the list above.
+ */
+export const LINES_OF_PROSE = [
+  'lord_gate_key_every_s', 'lord_death_key_every_s', 'lord_recovery_key_2_pct', 'lord_recovery_key_3_pct',
+  'lord_open_key_2_pct', 'lord_open_guard_pct',
+] as const satisfies readonly LineName[];
+/**
  * Whether src/data holds a line under its own name (O173): then the code reads it there, with no edit of this
  * file on the day the data names another (the rim's, the ring's and the ice's lines are asked of the data's
  * painter under these names); tests/world/bodies/plan-names.test.ts holds the two to one value.
