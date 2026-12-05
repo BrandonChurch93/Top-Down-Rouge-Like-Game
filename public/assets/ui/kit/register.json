@@ -3107,6 +3107,36 @@
       ],
       "hold": "run"
     },
+    "icon.chevrons.danger": {
+      "file": "kit/icon.chevrons.danger.png",
+      "size": [
+        128,
+        96
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 42. THE ATTACK-ENTRY CHEVRONS' PICTURE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 12:32 PM MT: \"the attack-entry chevrons at the windows border (BALANCE-feel.md l.127, pulsing danger-coloured chevrons) are to be drawn from the kits icon.chevrons, the double chevron, in the styles danger colour ... with a dark edge and no box; my pick of his WAY 2. The painter inks only register rows with ink true and icon.chevrons is not one. YOURS: the row he needs, your pick how (the row made inkable, or a danger row of its own with the dark edge painted in), a working look, NOT APPROVED; and the cut large enough for the largest place it is drawn\"). PICK: a row of its own with the dark edge painted in: an inked row is one colour, so its edge would be the painter's to draw by code, and the kit's own light and shade would be lost. No tool's take, nothing generated: the kit's own picture of the double chevron (the row `icon.chevrons`) drawn anew by pieces/make.py (`restyled`) at twice its size, its face in the colour of the style `fill_of` names (src/data/ui/styles.json, `treatments`, read by name at the making) in the picture's own light and shade, its own dark edge as wide again outside the shape, on a clear ground with a margin of whole px for the wider edge. It points right, as icon.chevrons does. Laid by the binder's code on the screens of live play (pipeline/art/ui_kit.mjs `LAID_BY_CODE`); no layout names it.",
+      "take": "original/redraw/mark.chevron.mark.png",
+      "fill_of": "danger",
+      "from": "assets-src/ui-kit/original/redraw/mark.chevron.mark.png",
+      "asked_by": [],
+      "awaited_by": [
+        "hud",
+        "boss_bar",
+        "boss_warning",
+        "teach_captions",
+        "post_revive",
+        "found_banner",
+        "land_rules"
+      ],
+      "hold": "run"
+    },
     "icon.close": {
       "file": "kit/icon.close.png",
       "size": [
