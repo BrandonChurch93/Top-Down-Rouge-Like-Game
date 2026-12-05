@@ -163,6 +163,15 @@ export interface RunStart {
    */
   view: ViewSize;
   /**
+   * The zoom this ride's field starts at, in the place of the setting `field_zoom_start` (the lead's order
+   * of Dec 5, 2026, 1:06 PM MT, (2): the working copy lets Brandon pick the start by playing). Absent in a
+   * ride that gives none: the setting stands. Given: a row of the setting `field_zoom_start_choices`, else
+   * makeState throws; read by fieldZoomStart(start, data) of state.ts alone. It stands for the whole ride
+   * and has no input. The start is hashed whole, so a ride that gave a row says so by its hash; a ride that
+   * gave none says the setting's value by its view.
+   */
+  fieldZoomStart?: number;
+  /**
    * Ruling O10: the riders' "model's way" (a hit waived by a draw, behind a switch of bots/). Off by default,
    * never on in a run started from a screen; a run that uses it says so here and so in its replay file.
    */
@@ -1776,8 +1785,10 @@ export interface State {
   /**
    * The logical camera rectangle, in L (work/CAMERA.md): the centre x, y and the sides w, h of the rectangle
    * really shown, which every reader of the view reads. `base` is the window at 1.00x with its top HUD strip,
-   * written by the loop from the start and from the input `view`. `zoom` is 1 outside a ring fight (ZOOM_NONE);
-   * w = base.w x zoom and h = base.h x zoom. The rider's step 5 writes x, y, w, h and zoom on every tick; the
+   * written by the loop from the start and from the input `view`. `zoom` is 1 where the window itself is
+   * shown (ZOOM_NONE), over 1 where a ring fight widens the view, and under 1 where the field is shown
+   * closer (the field zoom: tick 0 stands at fieldZoomStart of state.ts, the rule that widens it is the
+   * rider's); w = base.w x zoom and h = base.h x zoom. The rider's step 5 writes x, y, w, h and zoom on every tick; the
    * loop writes w and h too, from the base and the zoom that stands, whenever it writes the base, so they
    * are never stale. A reader that wants the window and not the zoom (a weapon's radial cap) reads `base`.
    * R82: `base.hudOver` is the HUD's parts over the field at 1.00x (HudRect), the key absent where there is
