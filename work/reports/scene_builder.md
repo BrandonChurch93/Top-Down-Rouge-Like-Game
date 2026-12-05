@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## R124 AND markOver, ONE HAND-IN FOR T44 (written Dec 4, 8:29 PM MT by my clock)
+## R124 AND markOver, ONE HAND-IN FOR T44 (written Dec 4, 8:26 PM MT by my clock)
 
 THE SHA: agent/scene-r124 `9b1c7fc6db1c868a9ff1759fc68fc3bd659c451f` = R124 `52ffa16c0f89cb96c75d2da809be7897809959d1`
 (over the flash 8edd9c24) + the merge of the cut origin/trial/t43 af162fd867bc8706cc4cddd8f743ac5f4a58e017
