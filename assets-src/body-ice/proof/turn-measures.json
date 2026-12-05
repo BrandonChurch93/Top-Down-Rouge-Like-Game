@@ -1,9 +1,10 @@
 {
- "tree": "TREE: 6c31d086c3baa9c4e70d70b9e561f74f3a258da2, with 4 uncommitted file(s) of src/ or assets-src/",
+ "tree": "TREE: aae00eed5157fd4e6a0606b3440eac170f2ea417, with 9 uncommitted file(s) of src/ or assets-src/",
  "dataSet": "e4a6165a44535914f82ed41eb6250cc2d880b0d7cd6f6656d74f5ac3866e1109",
+ "by": "markOver (a box of the ground), as the scene's sink answers; the fallback (inMark alone, places) beside it",
  "packs": {
   "common": [
-   "65f0998c927b9f98e3b37869ba7b83ab9bb62dabf5082d76d042d8e43b5cde32"
+   "d95511e997c7512834b9778f6659719b66d0dbf31fb1b5080ce6363f6a61d8ec"
   ],
   "items": [
    "351452cee04ecd3a8ce40970ad6feff101de21f6d7b7731ad148810dabb4639d",
@@ -62,8 +63,8 @@
    "8167429e06e7a5e9f9ce58a18f8f700c4236cb4045bd5c760c5d0592479d92c9"
   ],
   "la1": [
-   "6a829077eacf574cc52a4263ddc46abc4a186be8c962a972aad3a898f327e60a",
-   "e05e6e57c23bedb9cb145753aee7141e3a35bc6725648f2bf1e9d017512dd344",
+   "52093160a56c2022f2fabd555551c100fe05270707760be623311dd236abf616",
+   "b252b22a648d31608d968e12c4f743d4edef73f74e42f064adf745760543b1d3",
    "5f656fe1a55da3e91bd4b3277731256dd0c1521eaa5220f41945fc7f4fdcefe8"
   ],
   "ui": [
@@ -87,8 +88,8 @@
    "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
    "cc15102526c51141e5e68caedb20eb2dd1b4eb9c9ef66f76ad399198f9b07068",
    "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
-   "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
-   "c5f6b803c04d76412b90c4429c319939ffc7d6504a1b51ce797f00d621439e14",
+   "2fadeb86570a9e98b9993e32ebeb455796af83e9c80eba0c3c6de51293222072",
+   "9dfeac8c130f22cc2a18928f243bcdd99c176d809809f5c34a3b7c0d22359719",
    "beab44c4619b9c280be50f23ecbc4fdae37950224a04d93e77c57f7f5f44a0e4",
    "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
    "47ba09588e09bb06de609a51dcccf9c1335728291680e2be9e6b0b84a21c00af",
@@ -96,14 +97,14 @@
    "65491230117b2bc2961233a92e63c413e277b091ea4f46a82b6365ee569d4ff3",
    "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
    "7ffaf1b8a703ae8ba8ba62cb64b120eda290039cab69febf2888da676238b5a6",
-   "bd7dffdb39d529597a51cd6c31712e03c5b5c611ae2e1d4b55e239061cb9ee03",
-   "58a566a07741fec590998e6bc9755341e50b31f554d930e207214c879d28aca1",
+   "8a96ef05bac32fcb490c059867427ce48ea97829c18154118f0c2a8b2c2fa33a",
+   "078a0767a26f49a568b94b8c75466167cdfea84bbeda0535fb0ba723e0e2fc63",
    "db5a208eae09f247088faf96e8b6203214e69a822885aac9d5422571ce975151",
-   "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba",
+   "c9e55b47945d63b17d0c907219e51781e8ecaf53922e29c4d893ba6dda3b0c8c",
    "221c702ec2537985cf1495fef69a78d19a7bc0d2c343eb46001fb096e00cae4c",
    "abfdc615ae2903b6c964dc99f88c1fc46d212c356efdda3ace9d1bf600001b42",
-   "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7",
-   "4dc9156c69622ebbb3b0e86d80437d15b38d63206530d33565a09a6b3b8c76af",
+   "03a018d238b8abb62c8f05a26a9da74ffe4cd8f4454fdae6fef030c6611a7130",
+   "27f36dfd3fa27bf1849641a31bdbfe3f84d73949e445dd8b97af8ce5c336a0e5",
    "388094166ca67fbb9cead947d8cac08387008c0d5fb8884ed74ed93ef5c6e594",
    "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
    "07e4eb47d4c12de0b7e47a0f3e2576fe7797ea4031faca58735617fe15329855",
@@ -242,7 +243,7 @@
    "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef",
    "d371004f9db76746b6a91a56c481974a02c0b4f1cfe9b2ad73beff207baf23cd",
    "e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0",
-   "6e80507e9e757d379b91f68981891d72a0fd9e3f7a0131c923195f1f013559f1",
+   "3281464cf8034f0358e865e1683836505057c72cfbdc83a7279f6e73f60dbe84",
    "2d7230fef9819afa22b946534b51e2e9bfc47d13597dbc5b588466ab1ff43d1d",
    "d1221c03f7cb45004d0cfb9a8b5b8b98503edac468f6e739ef96a8967d356408",
    "661a3e56bd40c03538ce97dbc06d866b8bee930f0492a4ff55066cc2e2f5b748",
@@ -253,11 +254,11 @@
    "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
    "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
    "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
-   "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
+   "57392dd8613192eed4a74ed2ef994bcb92a4fc5de9b3d6d386c463c98a62575b",
    "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75",
    "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
    "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d",
-   "aabca1620604f6f91e14cb9f9abc5146c66e505fc798b83e6f22d6df516f7b93",
+   "7587faf1aeed6c8356774585ef2ddd2a6b6f88cecfcb1cb205fe110e54059da9",
    "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
    "0c61bd142bcf059dc37ac3168003cf3f1b4cf75f4fd0d29b925079ce38027419",
    "bc15d1a9b2cc93f8e2b81b25fffa9d375313e16effdb52fc21f46b7d1ab5532a",
@@ -274,12 +275,15 @@
   {
    "ride": "replays/la1-1-all-seed-0.json",
    "stored": true,
-   "steps": 39146,
-   "ticksWithHeld": 3469,
-   "heldMost": 47,
-   "heldMostTick": 25916,
-   "heldBodyTicks": 16247,
-   "plainBodyTicks": 340,
+   "steps": 39096,
+   "ticksWithHeld": 3489,
+   "heldMost": 57,
+   "heldMostTick": 26065,
+   "heldBodyTicks": 19189,
+   "plainBodyTicks": 317,
+   "plainByPlacesBodyTicks": 317,
+   "plainByBoxNotByPlaces": 0,
+   "plainByPlacesNotByBox": 0,
    "turns": 2,
    "turnsToPlain": 2,
    "turnsBack": 0,
@@ -309,6 +313,9 @@
    "heldMostTick": 10139,
    "heldBodyTicks": 5823,
    "plainBodyTicks": 231,
+   "plainByPlacesBodyTicks": 231,
+   "plainByBoxNotByPlaces": 0,
+   "plainByPlacesNotByBox": 0,
    "turns": 2,
    "turnsToPlain": 2,
    "turnsBack": 0,
@@ -338,6 +345,9 @@
    "heldMostTick": -1,
    "heldBodyTicks": 0,
    "plainBodyTicks": 0,
+   "plainByPlacesBodyTicks": 0,
+   "plainByBoxNotByPlaces": 0,
+   "plainByPlacesNotByBox": 0,
    "turns": 0,
    "turnsToPlain": 0,
    "turnsBack": 0,
@@ -356,6 +366,9 @@
    "heldMostTick": 2691,
    "heldBodyTicks": 1243,
    "plainBodyTicks": 92,
+   "plainByPlacesBodyTicks": 92,
+   "plainByBoxNotByPlaces": 0,
+   "plainByPlacesNotByBox": 0,
    "turns": 0,
    "turnsToPlain": 0,
    "turnsBack": 0,
@@ -374,6 +387,9 @@
    "heldMostTick": 41626,
    "heldBodyTicks": 59,
    "plainBodyTicks": 20,
+   "plainByPlacesBodyTicks": 20,
+   "plainByBoxNotByPlaces": 0,
+   "plainByPlacesNotByBox": 0,
    "turns": 0,
    "turnsToPlain": 0,
    "turnsBack": 0,
@@ -392,6 +408,9 @@
    "heldMostTick": 25894,
    "heldBodyTicks": 4952,
    "plainBodyTicks": 105,
+   "plainByPlacesBodyTicks": 105,
+   "plainByBoxNotByPlaces": 0,
+   "plainByPlacesNotByBox": 0,
    "turns": 0,
    "turnsToPlain": 0,
    "turnsBack": 0,
@@ -410,6 +429,9 @@
    "heldMostTick": -1,
    "heldBodyTicks": 0,
    "plainBodyTicks": 0,
+   "plainByPlacesBodyTicks": 0,
+   "plainByBoxNotByPlaces": 0,
+   "plainByPlacesNotByBox": 0,
    "turns": 0,
    "turnsToPlain": 0,
    "turnsBack": 0,
@@ -417,7 +439,7 @@
    "mostTurnsAt": null,
    "plainByMissileAloneBodyTicks": 0,
    "heldNotPainted": 0,
-   "endsAsStored": true
+   "endsAsStored": false
   },
   {
    "ride": "judged/la1-1-none-seed-20261203-phone-upright.json",
@@ -428,6 +450,9 @@
    "heldMostTick": 24715,
    "heldBodyTicks": 5936,
    "plainBodyTicks": 59,
+   "plainByPlacesBodyTicks": 59,
+   "plainByBoxNotByPlaces": 0,
+   "plainByPlacesNotByBox": 0,
    "turns": 0,
    "turnsToPlain": 0,
    "turnsBack": 0,
@@ -438,14 +463,17 @@
    "endsAsStored": true
   },
   {
-   "ride": "judged/la1-1-none-seed-20261203-wide.json",
+   "ride": "judged/la1-1-none-seed-20261205-wide.json",
    "stored": true,
-   "steps": 39069,
-   "ticksWithHeld": 238,
-   "heldMost": 41,
-   "heldMostTick": 26366,
-   "heldBodyTicks": 6026,
-   "plainBodyTicks": 59,
+   "steps": 39090,
+   "ticksWithHeld": 357,
+   "heldMost": 59,
+   "heldMostTick": 33619,
+   "heldBodyTicks": 8766,
+   "plainBodyTicks": 0,
+   "plainByPlacesBodyTicks": 0,
+   "plainByBoxNotByPlaces": 0,
+   "plainByPlacesNotByBox": 0,
    "turns": 0,
    "turnsToPlain": 0,
    "turnsBack": 0,
@@ -473,5 +501,36 @@
    ],
    "marksFirstListedOnThisTick": 1
   }
+ },
+ "pair": {
+  "sheet": "Dusk Knight - Ice of a Freeze over a danger mark, the tick on which the most held bodies turn on the stored rides, before and after, wide at 100 percent - 2258x1845.jpg",
+  "stills": [
+   {
+    "what": "before",
+    "tick": 8062,
+    "steps": 8262,
+    "held": 17,
+    "sha256": "9b53cbb12eacbc3fdbacb646a86a30c48088f782c2c85bd7ece2957249a7eb62"
+   },
+   {
+    "what": "after",
+    "tick": 8063,
+    "steps": 8263,
+    "held": 17,
+    "sha256": "d9eda7d875b0e9e4e6a00bb09ed0aa30d080b8380da67b4d966c3eb993d5e8f8"
+   }
+  ],
+  "differPx": {
+   "window": 2067438,
+   "partShown": 404511,
+   "bodies": [
+    19595,
+    19515
+   ]
+  },
+  "window": "wide",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "sheetTree": "TREE: b61ac2b8f5b6b94ab161b4a44677802c4b1296eb, with 9 uncommitted file(s) of src/ or assets-src/ (the 9 are src/data of 425af596, the rides' data set; the measure and the stills were made on aae00eed, one commit of this sheet's script before)"
  }
 }
