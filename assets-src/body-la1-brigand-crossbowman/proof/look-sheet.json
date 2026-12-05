@@ -1,0 +1,226 @@
+{
+ "sheet": "Dusk Knight - The Brigand Crossbowman, first sheet, the walk at the game's size on land 1's floor beside the approved figure - 2400x3725.jpg",
+ "bytes": 2757661,
+ "quality": 90,
+ "sheetFactor": 1.0150375939849625,
+ "gameFactor": 0.1382716049382716,
+ "L": 0.7,
+ "pxPerL": 80,
+ "lengthPx": 405,
+ "figures": [
+  {
+   "name": "approved EN1-4",
+   "w": 419,
+   "h": 405,
+   "soldier": 405,
+   "over": 0,
+   "feetRow": null,
+   "danger": {
+    "box": [
+     381,
+     85,
+     416,
+     113
+    ],
+    "inside": 106,
+    "outside": 13,
+    "body": 69224,
+    "share": 0.018779614006702878
+   }
+  },
+  {
+   "name": "cal",
+   "w": 416,
+   "h": 405,
+   "soldier": 405,
+   "over": 0,
+   "feetRow": 618,
+   "danger": {
+    "box": [
+     378,
+     88,
+     415,
+     117
+    ],
+    "inside": 172,
+    "outside": 6,
+    "body": 73236,
+    "share": 0.008192692118630182
+   }
+  },
+  {
+   "name": "move-1 near step",
+   "w": 444,
+   "h": 404,
+   "soldier": 404,
+   "over": 0,
+   "feetRow": 616,
+   "danger": {
+    "box": [
+     405,
+     89,
+     443,
+     118
+    ],
+    "inside": 191,
+    "outside": 8,
+    "body": 73156,
+    "share": 0.010935535021050906
+   }
+  },
+  {
+   "name": "move-2 rise",
+   "w": 391,
+   "h": 406,
+   "soldier": 406,
+   "over": 0,
+   "feetRow": 617,
+   "danger": {
+    "box": [
+     352,
+     90,
+     389,
+     119
+    ],
+    "inside": 170,
+    "outside": 17,
+    "body": 67204,
+    "share": 0.025296113326587703
+   }
+  },
+  {
+   "name": "move-3 far step",
+   "w": 465,
+   "h": 392,
+   "soldier": 392,
+   "over": 0,
+   "feetRow": 605,
+   "danger": {
+    "box": [
+     428,
+     88,
+     463,
+     117
+    ],
+    "inside": 169,
+    "outside": 18,
+    "body": 72547,
+    "share": 0.02481150150936634
+   }
+  },
+  {
+   "name": "move-4 drop",
+   "w": 375,
+   "h": 405,
+   "soldier": 405,
+   "over": 0,
+   "feetRow": 617,
+   "danger": {
+    "box": [
+     337,
+     89,
+     374,
+     117
+    ],
+    "inside": 175,
+    "outside": 4,
+    "body": 64519,
+    "share": 0.006199724112277004
+   }
+  }
+ ],
+ "readBack": [
+  [
+   "palest",
+   "approved EN1-4",
+   56,
+   56
+  ],
+  [
+   "palest",
+   "move-1",
+   56,
+   56
+  ],
+  [
+   "palest",
+   "move-2",
+   56,
+   56
+  ],
+  [
+   "palest",
+   "move-3",
+   54,
+   54
+  ],
+  [
+   "palest",
+   "move-4",
+   56,
+   56
+  ],
+  [
+   "darkest",
+   "approved EN1-4",
+   56,
+   56
+  ],
+  [
+   "darkest",
+   "move-1",
+   56,
+   56
+  ],
+  [
+   "darkest",
+   "move-2",
+   56,
+   56
+  ],
+  [
+   "darkest",
+   "move-3",
+   54,
+   54
+  ],
+  [
+   "darkest",
+   "move-4",
+   56,
+   56
+  ]
+ ],
+ "takeBoxes": [
+  [
+   21,
+   219,
+   431,
+   618
+  ],
+  [
+   412,
+   218,
+   849,
+   616
+  ],
+  [
+   869,
+   217,
+   1254,
+   617
+  ],
+  [
+   1201,
+   219,
+   1659,
+   605
+  ],
+  [
+   1679,
+   218,
+   2048,
+   617
+  ]
+ ]
+}

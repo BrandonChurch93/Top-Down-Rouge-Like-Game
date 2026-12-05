@@ -21,13 +21,17 @@
  *  - card B4 (l.289, l.292, l.296): a run of the stronger Breaker's Twin Charge into a map's wall, in a
  *    Courtyard's corner and at the Bridge's rail, ends there with its Wall Stun, the Ogre whole inside;
  *  - no level with a map's wall holds a giant today (the data), so a giant's lunge meets none.
+ *  - row O1153: the way-out check for a fight whose body is gone. The frame plays no tick of such a fight,
+ *    so that arm is reached through the frame's hand to a role alone (FRAME.wayOut); asked there, it counts
+ *    no place nearer a map's wall than half of way_out_clear_L.
  *
  * Every number of the game is read by name; the grains and the tolerance are the test's.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { levels, proseNumber } from '../../../src/data/index';
 import { solidGap, solidsOf } from '../../../src/sim/contract/index';
-import type { Bounds, LevelId, Solid, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, Bounds, LevelId, Solid, Vec } from '../../../src/sim/contract/index';
+import { FRAME } from '../../../src/sim/boss/index';
 import { boundsOf, mapShape } from '../../../src/sim/field/maps';
 import { freePlace, solidsNear, solidsWindow } from '../../../src/sim/field/solids';
 import { bossBody, bossFixture, own, rideTo, tick, until, warn } from './helpers';
@@ -440,5 +444,80 @@ describe('a giant at a map\'s wall', () => {
     expect(walled).toBeGreaterThan(0);
     expect(met).toEqual([]);
     console.log(`READING giants on walled fields: ${walled} levels with a map's wall, ${met.length} of them with a giant`);
+  });
+});
+
+describe('a fight whose boss is gone (row O1153: the way-out check\'s arm for a boss that is gone)', () => {
+  /**
+   * A Breaker's fight in the Courtyard's corner, played from the lock until its first tell is laid, with the
+   * Ogre's body gone from the lock's tick (`gone`) or not. What is read: the ticks played, the hazards laid in
+   * them, and whether a way-out check was run (the frame writes what its last check found, own.way).
+   */
+  function fromTheLock(gone: boolean, ticks: number | null): { ticks: number; hazards: number; checked: boolean; phase: string } {
+    const w = COURTYARD!;
+    const fight = w.fights.find((x) => x.kind === 'Breaker')!.fight;
+    const f = lockAt(w, fight, cornerOf(w.bounds));
+    const laid = f.state.hazards.length;
+    const way = own(f).way;
+    bossBody(f).gone = gone;
+    const limit = ticks ?? f.ctx.ticks(f.data.number('level_length_s'));
+    let played = 0;
+    while (played < limit && (ticks !== null || own(f).phase !== 'tell')) {
+      step(f);
+      played += 1;
+    }
+    return { ticks: played, hazards: f.state.hazards.length - laid, checked: own(f).way !== way, phase: own(f).phase };
+  }
+
+  it('tells nothing and checks no way out: the frame plays no tick of a fight whose body is gone, so that arm of the check is reached by no fight of the game', () => {
+    // The control: with its body the Ogre tells, on a check that found a way.
+    const live = fromTheLock(false, null);
+    expect(live.phase).toBe('tell');
+    expect(live.hazards).toBeGreaterThan(0);
+    expect(live.checked).toBe(true);
+    // The same fight with its body gone, for twice those ticks: nothing is laid and no check is run.
+    const dead = fromTheLock(true, live.ticks + live.ticks);
+    expect(dead.ticks).toBe(live.ticks + live.ticks);
+    expect(dead.hazards).toBe(0);
+    expect(dead.checked).toBe(false);
+    expect(dead.phase).not.toBe('tell');
+  });
+
+  /**
+   * The frame's hand to a role (FRAME.wayOut) asked for a fight whose body is gone, the knight's edge on a
+   * map's wall and no mark near him: the place the check counted (own.way), with the field's walls in the
+   * list or not.
+   */
+  function askedAtTheWall(walls: boolean): { found: boolean; place: Vec | null; knight: Vec } {
+    const w = COURTYARD!;
+    const fight = w.fights.find((x) => x.kind === 'Breaker')!.fight;
+    const f = lockAt(w, fight, cornerOf(w.bounds), walls);
+    const ring = f.state.boss!.ring!;
+    const knight: Vec = { x: w.bounds.x1! - BODY, y: ring.y };
+    rideTo(f, knight);
+    sight(f, walls);
+    bossBody(f).gone = true;
+    // A mark nowhere near: four radii of the ring from its middle, away from the wall. A tell long enough to
+    // cross the ring at the no-upgrades pace, with the plan's margin.
+    const far: AnyShape = { kind: 'circle', x: ring.x - ring.r * 4, y: ring.y, r: BODY };
+    const tellS = DATA.number('boss_reach_margin_s') + ring.r / DATA.number('knight_ride_speed_L_s');
+    const found = FRAME.wayOut(f.state, f.ctx, f.state.boss!, knight, tellS, [far]);
+    const way = own(f).way;
+    return { found, place: way ? { ...way.place } : null, knight };
+  }
+
+  it('asked through the frame\'s hand to a role, the check for a fight whose body is gone counts no place nearer a map\'s wall than half of way_out_clear_L (l.144)', () => {
+    const w = COURTYARD!;
+    // The case is one a wall decides: his own place, his edge on the wall, is nearer it than the disk's half.
+    expect(BODY).toBeLessThan(CLEAR / 2);
+    const got = askedAtTheWall(true);
+    expect(got.found).toBe(true);
+    expect(insideWalls(w.bounds, got.knight)).toBeLessThan(CLEAR / 2 - EPS_L);
+    expect(insideWalls(w.bounds, got.place!), `the way out at (${got.place!.x}, ${got.place!.y})`).toBeGreaterThanOrEqual(CLEAR / 2 - EPS_L);
+    // The control: with no wall in the list the same check counts his own place, that near the bound.
+    const bare = askedAtTheWall(false);
+    expect(bare.found).toBe(true);
+    expect(bare.place).toEqual(bare.knight);
+    console.log(`READING a way out asked for a fight whose body is gone (${w.level}): with the field's walls the place is ${insideWalls(w.bounds, got.place!).toFixed(3)} L inside them (half of way_out_clear_L is ${(CLEAR / 2).toFixed(3)}); with none it is his own place, ${insideWalls(w.bounds, bare.place!).toFixed(3)} L inside`);
   });
 });

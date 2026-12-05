@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { musicList, soundCues } from '../../src/data/index';
 import type { SimEvent } from '../../src/sim/index';
 import {
-  ANY, CUES_OF_TODAY, CUE_IDS, KEY_JOIN, OWN_TRACKS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
+  ANY, CUES_OF_TODAY, CUE_IDS, KEY_JOIN, OWN_TRACKS, SoundCounter, TRIGGERS, TRIGGER_NAMES, TRIGGER_SOURCES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
 } from '../../src/sound/index';
 import type { TriggerFacts } from '../../src/sound/index';
 import { EVENT_NAMES, madeFor, theRest } from './events';
@@ -110,10 +110,15 @@ describe('the cues and their triggers', () => {
     expect(pairing.S023!.map((p) => p.trigger)).toEqual(['runEnded']);
   });
 
+  it('names no source that no trigger comes from (the map\'s row O217: a dead word of the sound\'s files)', () => {
+    const dead = TRIGGER_SOURCES.filter((source) => !TRIGGER_NAMES.some((name) => sourceOf(name) === source));
+    expect(dead, `a source of src/sound/triggers.ts that no trigger has: ${dead.join(', ')}`).toEqual([]);
+  });
+
   it('the sources of the cues add up, and a count is printed for the report', () => {
-    const by = { rules: cuesFrom('rules').length, contract3: cuesFrom('contract3').length, app: cuesFrom('app').length, scene: cuesFrom('scene').length };
+    const by = { rules: cuesFrom('rules').length, app: cuesFrom('app').length, scene: cuesFrom('scene').length };
     const only = (source: string) => CUE_IDS.filter((cue) => sourcesOf(cue).join() === source).length;
-    console.log(`SOUND cues ${CUE_IDS.length}; with a trigger of today's rules ${by.rules}; waiting ${cuesWaiting().length}: only CONTRACT 3 ${only('contract3')}, only the app ${only('app')}, only the scene ${only('scene')}, mixed ${cuesWaiting().length - only('contract3') - only('app') - only('scene')}`);
+    console.log(`SOUND cues ${CUE_IDS.length}; with a trigger of today's rules ${by.rules}; waiting ${cuesWaiting().length}: only the app ${only('app')}, only the scene ${only('scene')}, mixed ${cuesWaiting().length - only('app') - only('scene')}`);
     expect(by.rules).toBe(CUES_OF_TODAY.length);
     expect(by.rules + cuesWaiting().length).toBe(CUE_IDS.length);
   });
