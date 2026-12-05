@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## PARTS 5, THE CHILD ON T48'S LANDED MAIN, HANDED IN FOR T49 (1:25 PM MT, Dec 5, 2026; block written 1:25 PM MT)
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- `agent/parts` dd53ebc01f5bed4e69e3762121caa0c069d2baed: one commit, `parts/PARTS.json` alone, over 48a4ef0e0aac7814c5dc349a9a58761a164ee362, the merge of main c2535c667522c30a533a7c697ab913909764f26d (T48's landing; the lead's mail to me of 1:19 PM MT, STATED) into `agent/parts` (parents bd950681 and c2535c66). Main did not hold PARTS 5 (MEASURED by `git merge-base --is-ancestor` of 05fa448f). The merge went with no conflict.
+- A PICK (plan line: the lead's mail to me of 11:46 AM MT, Dec 5, "as ONE child on T48s landed main"): a clean merge and one child of it, not the states folded into the merge commit. Said to the lead in the hand-in.
+- THE STATES MOVED, by the line `node pipeline/parts.mjs --painted` printed on the merged tree: `body:enemy_la1_battering_rammer`, `body:enemy_la1_brigand_quarrelmaster`, `body:enemy_la1_castellan_vane`, `body:enemy_la1_siege_sapper`, each stand-in to built. After it (MEASURED by the same line): the bodies a pack of `public/assets` paints are 21, 0 of them counted a stand-in and free to move, 8 held a stand-in by the giants' painter's test (`tests/world/bodies/big/prepared.test.ts`) and left.
+- OVER MAIN (MEASURED by `git diff --stat origin/main`): 6 files, all mine: `parts/PARTS.json`, `pipeline/parts.mjs`, `tests/tools/parts-painted.test.ts`, `tests/tools/parts.test.ts`, `work/reports/phase1_mapper.md`, `work/reports/phase1_mapper-held.md`.
+- MEASURED on the tree of dd53ebc0 (the merge with the states moved, before the commit), niced, alone on my machine, 1:24 PM MT: `npx tsc --noEmit` exit 0; `npx vitest run` of 13 files that read the register: 13 passed, 251 tests passed, 0 failed, 1 skipped; `npm run parts -- --check` exit 0; the M2 line PASS. The 13: `tests/tools/parts-painted.test.ts`, `parts.test.ts`, `gate2.test.ts`, `review.test.ts`; `tests/scenes/level/parts.test.ts`, `standins.test.ts`; `tests/world/bodies/big/prepared.test.ts`; `tests/ui/compose-stand-in-piece.test.ts`, `paint-hold.test.ts`, `kit_lacking.test.ts`, `paint-kit.test.ts`, `paint-glyph.test.ts`, `paint-code.test.ts`.
+- NOT RUN: the whole `npm test`, the build, the gate. No whole run stands under this sha.
+- MY TREE IS THIN, for the disk: of the 27 folders of `assets-src` that T48 moved, only the json, ts and mjs files are checked out, not the pictures (sparse checkout; the commits hold everything). A first run of tsc on a tree without those json files was red (tests of others import them); with them it is 0. A test that reads those pictures would be false on my tree; none of the 13 does, by a search of their words for `assets-src`.
+- DISK: 2.5 GB free after the merge (MEASURED 1:24 PM MT); one tree.
+- NOT DONE: `work/LAND1.md`'s table is not made anew for the four bodies; OWED's landing rev for T48 and the ten mails of 12:11 to 1:19 PM MT.
+
 ## OWED rev 135, HANDED IN (12:03 PM MT, Dec 5, 2026): the weapons' helper's whole list of 11:53 AM MT laid; it rides the round after T48 unless the lead takes it
 
 - `src/data/MANIFEST.json`: NOT MOVED by me.
