@@ -594,6 +594,35 @@ export const TRAIL = {
 //     the room). No part of it is round and no shade lies under it: thin and pale (l.500). It was three to
 //     five round discs with stepped rims (the first sheet, aed8da79): pebbles, the lead's eye said.
 //   `askAt`: at how many fronts between two places' first and last shared one `apartL` is asked (and the two).
+//   `sectors`: the round is kept in so many shares by bearing, so a place's litter is asked against the
+//     litter near its bearing alone (a way of working: it changes no answer, only how many are asked).
+//   THE HANG (the lead's ruling of Dec 5, 2026, 8:54 AM MT, on sheet 10: "a puff may outlive the fronts
+//     back, as a look alone, inside these bounds ...: (1) nothing is ever drawn ahead of the fronts leading
+//     edge ...; (2) at every tick the strongest puff lies inside the cards 0.4 L; (3) behind that band a puff
+//     is at most half the bands strength and thins to nothing by 1.0 L behind the bands back, slowing as it
+//     falls behind (dust that hangs, not a second front); (4) no line, edge, fill, glow or danger colour ...
+//     THE PLANS WORD OF 0.4 L STANDS FOR THE FRONT; the hang behind it is the leads ruling of today"; the
+//     card W2 is not edited). `hangL`: THE RULING'S 1.0 L: the dust is gone by so far behind the band's
+//     back. `hangMost`: THE RULING'S HALF: behind the band a puff is at most this share of the band's
+//     strongest at that tick (the painter holds it at every tick, whatever the band holds).
+//     PICK 57 (the ruling gives the two bounds, not how the dust falls between them): `hangOf`: a puff that
+//     hangs thins in the band to this share of its own strength and no further, and from there to nothing
+//     as it falls behind, evenly with its distance. Two fifths, under the ruling's half: with a puff's tail
+//     and head laid one over the other the place is covered 0.48 where the band's most covered is 0.99 (the
+//     painter's own reading; the test holds only "at most half"), so it is under half as the eye meets
+//     it too, not only part for part. SLOWING: behind the band a puff's
+//     way out slows evenly from the band's `drift` to rest, over just so much of the front's way that it
+//     comes to rest as it lies `hangL` behind the band's back (no number of its own). ONLY THE DUST HANGS:
+//     the paler heart and the straws are the front's and are gone at its back as before. A PUFF HANGS ONLY
+//     WHERE IT STAYS APART (`apartL`) FROM WHAT HANGS ALREADY (asked in the order the puffs leave the band,
+//     every `hangAskL` of the front's way while the two lie abreast), so no two hanging puffs touch or lap;
+//     a puff that would is gone at the band's back as before. THE BAND'S OWN LITTER IS NOT ASKED: a puff
+//     lifted in the band where one still hangs lies over it for the ticks it takes the band to pass (asked
+//     of all litter, one puff in ten or fewer hung in the middle of the room, and the fault of the sheet
+//     stood). THE FRONT ITSELF is the same litter in the same places as on the sheet the lead took: a puff
+//     that hangs is only the stronger at the band's back, where it thins to `hangOf` and not to nothing.
+//     PAST THE CARD'S REACH (the rules hand no such front: warlord.ts) the hang goes with the band's last
+//     litter, over the stretch in which the band empties (its depth less the shortest puff).
 //   `strawEvery`, `strawL`, `strawThinL`, `strawAlpha`, `strawTurns`: one place in so many holds a straw
 //     and no puff; a straw's length, its thickness and strength, and how many turns it tumbles in its life.
 //   `footL`, `footFlecks`, `footStraws`, `footTurns`, `fleckL`, `fleckAlpha`: THE TELL: so many flecks of
@@ -619,7 +648,8 @@ export const GUST = {
   look: 'gust', card: 'W2',
   rowL: 0.08, alongL: 0.18, asideOf: 0.3, fewest: 3, apartL: 0.06,
   puffL: [0.2, 0.38], broadOf: [0.3, 0.45], deepOf: [0.6, 1], drift: 0.9, rise: 0.15, fall: 0.3,
-  headOf: 0.72, tailBroadOf: 0.6, heartOf: [0.45, 0.5], heartOut: 0.5, tailAlpha: 0.6, headAlpha: 0.8, lightAlpha: 0.9, askAt: 3,
+  headOf: 0.72, tailBroadOf: 0.6, heartOf: [0.45, 0.5], heartOut: 0.5, tailAlpha: 0.6, headAlpha: 0.8, lightAlpha: 0.9, askAt: 3, sectors: 90,
+  hangL: 1, hangMost: 0.5, hangOf: 0.4, hangAskL: 0.03,
   strawEvery: 4, strawL: 0.22, strawThinL: 0.035, strawAlpha: 0.9, strawTurns: 0.75,
   footL: 0.35, footOff: 0.35, footFlecks: 8, footStraws: 4, footTurns: 1.5, fleckL: 0.11, fleckAlpha: 0.7,
   tiltDeg: 10,

@@ -27,6 +27,11 @@
 // (LR328 (7)). A place whose litter would touch litter lifted before it wears none (`apartL`): the puffs
 // are separated, and which places are bare is the floor's own, the same at every tick: nothing comes or
 // goes because a neighbour did.
+// THE DUST HANGS BEHIND THE FRONT (the lead's ruling of Dec 5, 2026, 8:54 AM MT; numbers.ts, GUST, the hang,
+// PICK 57): a still of the front alone was a dotted ring that grows. A puff that can stay apart from all
+// other litter is not gone at the front's back: its dust (not its paler heart) is left behind, at most half
+// as strong as the front's strongest at that tick, slowing to rest and thinning to nothing by `hangL` behind
+// the front's back. Nothing is ever ahead of the rules' front, and the strongest puff is always in it.
 // It reads no clock and no chance and keeps no memory but the places (read once from the kit's card). It
 // never throws: an item that is no gust lays nothing.
 import type { WorldItem, WorldSink } from '../../contracts/world';
@@ -44,12 +49,32 @@ const STRAW_REACH = Math.hypot(GUST.strawL, GUST.strawThinL) / 2;
  * goes in its life, and what it is. A puff besides: half its breadth, how far its long way is turned off the
  * gust's, and how strong it is at its strongest (its depth).
  */
-interface Home { readonly b: number; readonly th: number; readonly h: number; readonly span: number; readonly straw: boolean; readonly row: number; readonly at: number; readonly side: number; readonly tilt: number; readonly deep: number }
+interface Home { readonly b: number; readonly th: number; readonly h: number; readonly span: number; readonly straw: boolean; readonly row: number; readonly at: number; readonly side: number; readonly tilt: number; readonly deep: number; hangs: boolean }
 
 let homes: { of: GustRead; all: Home[] } | null = null;
 
-/** How far a place's litter stands from the banner when the front is at `front` (it is alive from `b` to `b + span`). */
-const standsAt = (p: Home, front: number): number => p.b - p.h + GUST.drift * (front - p.b);
+/**
+ * How far the front goes while a puff hangs. Behind the band its way out slows evenly from the band's drift
+ * to rest; in so much of the front's way it has fallen `hangL` behind the band's back, and is at rest there.
+ */
+const HANG_RUN = GUST.hangL / (1 - GUST.drift / 2);
+/** How far a hanging puff is carried out, and how far it has fallen behind the band's back, `s` of the front's way after it left the band. */
+const carried = (s: number): number => {
+  const u = Math.min(1, Math.max(0, s / HANG_RUN));
+  return GUST.drift * HANG_RUN * (u - (u * u) / 2);
+};
+const fallen = (s: number): number => s - carried(s);
+
+/**
+ * How far a place's litter stands from the banner when the front is at `front`: in the band from `b` to
+ * `b + span`, carried out with the front; behind the band (a puff that hangs) slowing to rest.
+ */
+const standsAt = (p: Home, front: number): number => {
+  const out = p.b + p.span;
+  return front <= out ? p.b - p.h + GUST.drift * (front - p.b) : p.b - p.h + GUST.drift * p.span + carried(front - out);
+};
+/** The last front at which a place's litter is in the air. */
+const endsAt = (p: Home): number => p.b + p.span + (p.hangs ? HANG_RUN : 0);
 
 /** How far a point lies from a stretch between two points. */
 function toStretch(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
@@ -81,11 +106,38 @@ function apart(p: Home, q: Home, front: number): number {
   return least - ra - rb;
 }
 
+/** The share of the round a bearing lies in. */
+const sectorOf = (th: number): number => Math.floor((((th % TURN) + TURN) % TURN) / TURN * GUST.sectors) % GUST.sectors;
+/** The least turn between two bearings. */
+const turnBetween = (a: number, b: number): number => Math.abs(((((a - b) % TURN) + TURN * 1.5) % TURN) - TURN / 2);
+/**
+ * Whether two places' litter can come near at all: both lie no nearer the banner than `least` and each
+ * within its half length of its bearing's line, so two bearings far enough apart keep them apart whatever
+ * the front. It only spares asking: it never says "apart" of two that are not.
+ */
+const farApart = (p: Home, q: Home, least: number): boolean => least * Math.sin(Math.min(turnBetween(p.th, q.th), TURN / 4)) - p.h - q.h >= GUST.apartL;
+/** How many shares of the round either side of a bearing hold litter that could come near, no nearer the banner than `least`. */
+const sectorsNear = (least: number): number => {
+  const reach = GUST.puffL[1] + STRAW_REACH + GUST.apartL;
+  return least > reach ? Math.ceil((Math.asin(reach / least) / TURN) * GUST.sectors) + 1 : GUST.sectors;
+};
+
 /** The places about the banner, the bare ones left out: read once from the card. */
 function homesOf(card: GustRead): Home[] {
   if (homes !== null && homes.of === card) return homes.all;
   const all: Home[] = [];
+  const bySector: Home[][] = Array.from({ length: GUST.sectors }, () => []);
+  /** The litter in the shares of the round about a bearing, as far round as `least` asks. */
+  const near = (th: number, least: number): Home[] => {
+    const k = sectorsNear(least);
+    if (k * 2 + 1 >= GUST.sectors) return all;
+    const out: Home[] = [];
+    const mid = sectorOf(th);
+    for (let d = -k; d <= k; d++) out.push(...bySector[(mid + d + GUST.sectors) % GUST.sectors]!);
+    return out;
+  };
   const rows = Math.ceil((card.toL - card.fromL) / GUST.rowL);
+  const bandRows = Math.ceil(card.deepL / (1 - GUST.drift) / GUST.rowL) + 1;
   for (let j = 0; j < rows; j++) {
     const mid = card.fromL + (j + 0.5) * GUST.rowL;
     const n = Math.max(GUST.fewest, Math.floor((TURN * mid) / GUST.alongL));
@@ -104,21 +156,55 @@ function homesOf(card: GustRead): Home[] {
         side: straw ? STRAW_REACH : (long * (GUST.broadOf[0] + (GUST.broadOf[1] - GUST.broadOf[0]) * grain(me, 8))) / 2,
         tilt: straw ? 0 : (grain(me, 5) * 2 - 1) * GUST.tiltDeg * (Math.PI / 180),
         deep: GUST.deepOf[0] + (GUST.deepOf[1] - GUST.deepOf[0]) * grain(me, 9),
+        hangs: false,
       };
       // No room yet (its litter would lie across the banner's foot), or lifted beyond the gust's reach.
       if (!(p.span > 0) || p.b - 2 * h < card.fromL || p.b > card.toL) continue;
       // Separated: bare where it would lie too near litter lifted before it and still in the air, at any
       // front the two share (asked at the first, the last and between: both are carried outward on their
-      // own bearings, so they draw apart or keep their distance).
+      // own bearings, so they draw apart or keep their distance). Asked of the litter near its bearing
+      // alone: no litter in the air lies nearer the banner than this place's own, less the front's depth.
       let free = true;
-      for (let k = all.length - 1; k >= 0 && free; k--) {
-        const q = all[k]!;
-        if (q.row < j - Math.ceil(card.deepL / (1 - GUST.drift) / GUST.rowL) - 1) break;
+      const least = Math.max(0, p.b - card.deepL);
+      for (const q of near(p.th, least)) {
+        if (q.row < j - bandRows) continue;
         const from = Math.max(p.b, q.b), to = Math.min(p.b + p.span, q.b + q.span);
-        if (from > to) continue;
+        if (from > to || farApart(p, q, Math.min(standsAt(p, from), standsAt(q, from)))) continue;
         for (let s = 0; s <= GUST.askAt && free; s++) if (apart(p, q, from + ((to - from) * s) / GUST.askAt) < GUST.apartL) free = false;
+        if (!free) break;
       }
-      if (free) all.push(p);
+      if (free) {
+        all.push(p);
+        bySector[sectorOf(p.th)]!.push(p);
+      }
+    }
+  }
+  // WHICH PUFFS HANG: one that stays apart from all else that hangs, from the band's back until it is gone.
+  // Asked in the order they leave the band, so each is asked against those that hang already. What hangs
+  // longer goes slower: once two lie one behind the other by `apartL` they only draw apart, so a pair is
+  // asked only while the two lie abreast. The band's own litter is not asked: it is the same litter in the
+  // same places with or without the hang (a puff lifted where one still hangs lies over it for a few ticks:
+  // the front's dust over what it left).
+  const leaving = all.filter((p) => !p.straw).sort((p, q) => p.b + p.span - (q.b + q.span) || p.row - q.row || p.at - q.at);
+  for (const p of leaving) {
+    const out = p.b + p.span;
+    p.hangs = true;
+    // Nothing that is in the air while it hangs lies nearer the banner than the hang's depth behind it.
+    for (const q of near(p.th, Math.max(0, standsAt(p, out) - p.h - GUST.hangL))) {
+      if (q === p || !q.hangs) continue;
+      const from = out, to = Math.min(out + HANG_RUN, endsAt(q));
+      if (from > to || farApart(p, q, Math.min(standsAt(p, from), standsAt(q, from)))) continue;
+      for (let f = from; ; f = Math.min(to, f + GUST.hangAskL)) {
+        const cp = standsAt(p, f), cq = standsAt(q, f);
+        // One behind the other, far enough: they only draw apart from here.
+        if (Math.abs(cp - cq) - p.h - q.h >= GUST.apartL) break;
+        if (apart(p, q, f) < GUST.apartL) {
+          p.hangs = false;
+          break;
+        }
+        if (f >= to) break;
+      }
+      if (!p.hangs) break;
     }
   }
   homes = { of: card, all };
@@ -169,36 +255,64 @@ export function gust(it: WorldItem, sink: WorldSink): void {
   const front = it.size;
   if (card === null || !Number.isFinite(front) || !(front > card.fromL) || front > card.toL + card.deepL) return;
   const ring = it.size2 > 0 && Number.isFinite(it.size2) && Number.isFinite(it.x2) && Number.isFinite(it.y2) ? { x: it.x2, y: it.y2, r: it.size2 } : null;
+  // Past the card's reach the hang goes with the band's last litter (the rules hand no such front).
+  const k = GUST.hangOf * Math.max(0, Math.min(1, 1 - (front - card.toL) / Math.max(card.deepL - GUST.puffL[0], GUST.faint)));
   const straws: Home[] = [];
-  const lights: { x: number; y: number; long: number; broad: number; way: number; w: number }[] = [];
+  const dusts: { p: Home; c: number; w: number; light: number; hung: boolean }[] = [];
+  /** The band's strongest puff at this front: what hangs is held to a share of it. */
+  let strongest = 0;
   for (const p of homesOf(card)) {
-    if (front < p.b || front > p.b + p.span) continue;
+    if (front < p.b || front > endsAt(p)) continue;
     const c = standsAt(p, front);
     // Nothing of the gust lies beyond the card's reach.
     if (c + p.h > card.toL) continue;
+    const hung = front > p.b + p.span;
     if (p.straw) {
       straws.push(p);
       continue;
     }
     // Whole or not at all at the ring wall: no tail is left where its head is cut.
-    const mx = it.x + Math.cos(p.th) * c, my = it.y + Math.sin(p.th) * c;
-    if (ring !== null && Math.hypot(mx - ring.x, my - ring.y) + p.h > ring.r) continue;
-    const w = strength((front - p.b) / p.span) * p.deep;
+    if (ring !== null && Math.hypot(it.x + Math.cos(p.th) * c - ring.x, it.y + Math.sin(p.th) * c - ring.y) + p.h > ring.r) continue;
+    if (hung) {
+      // Behind the band: thinner with its distance behind the band's back, nothing at `hangL`.
+      dusts.push({ p, c, w: p.deep * k * Math.max(0, 1 - fallen(front - p.b - p.span) / GUST.hangL), light: 0, hung });
+      continue;
+    }
+    const q = (front - p.b) / p.span;
+    // A puff that hangs thins in the band to its hanging strength and no further; its paler heart, and a
+    // puff that does not hang, thin to nothing at the band's back.
+    const light = strength(q) * p.deep;
+    const w = p.hangs ? Math.min(1, q / GUST.rise, k + ((1 - k) * (1 - q)) / GUST.fall) * p.deep : light;
     // Whole or not at all where it is faint, too: no head without its tail.
     if (!(Math.min(GUST.tailAlpha, GUST.headAlpha, GUST.lightAlpha) * w >= GUST.faint)) continue;
-    // DRAWN OUT ALONG THE GUST'S WAY (the lead's ruling of Dec 5, 2026, 7:54 AM MT): its long way runs from
-    // the banner outward, a little off it. A thin tail the whole length; a head, broader and shorter, at
-    // the end that leads; a paler heart in the head. So it is longer than broad, narrower and thinner of
-    // dust toward the banner, and no part of it is round.
-    const way = p.th + p.tilt;
-    const ux = Math.cos(way), uy = Math.sin(way);
-    const long = p.h * 2;
-    add(sink, null, 'disc', mx, my, p.h, p.side * GUST.tailBroadOf, way, DUST.dust, GUST.tailAlpha * w);
-    const head = (long * GUST.headOf) / 2;
-    const hx = mx + ux * (p.h - head), hy = my + uy * (p.h - head);
-    add(sink, null, 'disc', hx, hy, head, p.side, way, DUST.dust, GUST.headAlpha * w);
-    const heart = (long * GUST.heartOf[0]) / 2;
-    lights.push({ x: hx + ux * (head - heart) * GUST.heartOut, y: hy + uy * (head - heart) * GUST.heartOut, long: heart, broad: p.side * GUST.heartOf[1], way, w });
+    strongest = Math.max(strongest, w);
+    dusts.push({ p, c, w, light, hung });
+  }
+  const lights: { x: number; y: number; long: number; broad: number; way: number; w: number }[] = [];
+  // What hangs first (it lies under the band's litter), then the band's.
+  for (const pass of [true, false]) {
+    for (const d of dusts) {
+      if (d.hung !== pass) continue;
+      const p = d.p;
+      // At most so much of the band's strongest at this tick; nothing hangs where the band is empty.
+      const w = d.hung ? Math.min(d.w, GUST.hangMost * strongest) : d.w;
+      if (!(Math.min(GUST.tailAlpha, GUST.headAlpha) * w >= GUST.faint)) continue;
+      const mx = it.x + Math.cos(p.th) * d.c, my = it.y + Math.sin(p.th) * d.c;
+      // DRAWN OUT ALONG THE GUST'S WAY (the lead's ruling of Dec 5, 2026, 7:54 AM MT): its long way runs from
+      // the banner outward, a little off it. A thin tail the whole length; a head, broader and shorter, at
+      // the end that leads; a paler heart in the head. So it is longer than broad, narrower and thinner of
+      // dust toward the banner, and no part of it is round.
+      const way = p.th + p.tilt;
+      const ux = Math.cos(way), uy = Math.sin(way);
+      const long = p.h * 2;
+      add(sink, null, 'disc', mx, my, p.h, p.side * GUST.tailBroadOf, way, DUST.dust, GUST.tailAlpha * w);
+      const head = (long * GUST.headOf) / 2;
+      const hx = mx + ux * (p.h - head), hy = my + uy * (p.h - head);
+      add(sink, null, 'disc', hx, hy, head, p.side, way, DUST.dust, GUST.headAlpha * w);
+      if (d.hung) continue;
+      const heart = (long * GUST.heartOf[0]) / 2;
+      lights.push({ x: hx + ux * (head - heart) * GUST.heartOut, y: hy + uy * (head - heart) * GUST.heartOut, long: heart, broad: p.side * GUST.heartOf[1], way, w: d.light });
+    }
   }
   // The dust first, then its paler hearts, then the straws: a straw is never under dust.
   for (const l of lights) add(sink, null, 'disc', l.x, l.y, l.long, l.broad, l.way, DUST.light, GUST.lightAlpha * l.w);

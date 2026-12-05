@@ -14,6 +14,7 @@ import { kitCardNumber } from '../../../src/data/index';
 import { GUST, landDust } from '../../../src/world/marks/numbers';
 import { gust } from '../../../src/world/marks/gust';
 import { inPart, item, outline, recorder, type Part } from './raster';
+import { frontOf } from './gust-read';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
@@ -57,6 +58,12 @@ const ACROSS_STEPS = 240;
 const DEEP = kitCardNumber('W2', 'Strike', 'deep_L');
 
 const strike = (front: number, more: Partial<WorldItem> = {}): WorldItem => item('warning', { look: GUST.look, form: 'live', ...AT, size: front, t: 1, ...more });
+// EDITED WITH THE HANG (Dec 5, 2026, after the painter's hang was built; the lead's ruling of 8:54 AM MT on
+// sheet 10; gust-hang.test.ts holds what hangs): a puff's shape, size and depth are asked of the FRONT'S
+// puffs, the picture less what hangs (./gust-read): a puff that hangs has no paler heart and may lie under the
+// front's litter for a few ticks, so gathered by touch it would be read as one puff with it. No bound is
+// moved. The tones and "no ring" ask the whole picture as before.
+const front = (f: number): Part[] => frontOf(paint(strike(f)), AT, f, DEEP);
 function paint(it2: WorldItem): Part[] {
   const rec = recorder(POINT_L, 0);
   gust(it2, rec.sink);
@@ -140,7 +147,7 @@ describe('(2) each puff drawn out along the gust\'s way, longer than it is broad
   it('no part of a puff is round ("pebbles"): each is longer than broad, and all of one puff lie one way', () => {
     let seen = 0;
     for (const f of STILLS) {
-      for (const puff of puffs(paint(strike(f)))) {
+      for (const puff of puffs(front(f))) {
         const way = puff[0]!.rot;
         for (const p of puff) {
           seen++;
@@ -156,7 +163,7 @@ describe('(2) each puff drawn out along the gust\'s way, longer than it is broad
   it('a puff is at least twice as long as broad, and its long way is the gust\'s: from the banner outward, a little off it at the most', () => {
     let seen = 0;
     for (const f of STILLS) {
-      for (const puff of puffs(paint(strike(f)))) {
+      for (const puff of puffs(front(f))) {
         const r = read(puff);
         seen++;
         expect(r.long, `front ${f}: long ${r.long.toFixed(3)} broad ${r.broad.toFixed(3)}`).toBeGreaterThanOrEqual(r.broad * LONG_LEAST);
@@ -168,7 +175,7 @@ describe('(2) each puff drawn out along the gust\'s way, longer than it is broad
 
   it('it thins at its tail: toward the banner it is narrower and holds less dust than toward the front', () => {
     for (const f of STILLS) {
-      for (const puff of puffs(paint(strike(f)))) {
+      for (const puff of puffs(front(f))) {
         const r = read(puff);
         const tail = breadthAt(puff, r, NEAR_TAIL), head = breadthAt(puff, r, 1 - NEAR_HEAD);
         expect(head.broad, `front ${f}`).toBeGreaterThan(0);
@@ -182,7 +189,7 @@ describe('(2) each puff drawn out along the gust\'s way, longer than it is broad
 describe('of unlike sizes and depths, so that no still reads as pebbles or as a ring', () => {
   it('unlike sizes: in one still the longest puff is well longer than the shortest, and many lengths are met', () => {
     for (const f of STILLS) {
-      const longs = puffs(paint(strike(f))).map((p) => read(p).long);
+      const longs = puffs(front(f)).map((p) => read(p).long);
       expect(Math.max(...longs) / Math.min(...longs), `front ${f}`).toBeGreaterThanOrEqual(SIZES_APART);
       expect(new Set(longs.map((l) => l.toFixed(2))).size, `front ${f}: lengths met`).toBeGreaterThanOrEqual(SIZES_LEAST);
     }
@@ -190,7 +197,7 @@ describe('of unlike sizes and depths, so that no still reads as pebbles or as a 
 
   it('unlike depths: in one still the heads stand at unlike distances behind the front, and the puffs are of unlike strengths', () => {
     for (const f of STILLS) {
-      const all = puffs(paint(strike(f))).map(read);
+      const all = puffs(front(f)).map(read);
       const behind = all.map((r) => f - Math.hypot(r.head.x - AT.x, r.head.y - AT.y));
       expect(Math.max(...behind) - Math.min(...behind), `front ${f}: the heads' spread`).toBeGreaterThanOrEqual(DEEP * DEPTH_SPREAD);
       const strong = all.map((r) => r.strong);

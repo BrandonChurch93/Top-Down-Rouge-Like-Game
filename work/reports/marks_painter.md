@@ -3,6 +3,54 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE GUST'S DUST HANGS BEHIND THE FRONT: red first; nothing wired; the dust still at a fifth (Dec 5, 2026, 9:50 AM MT)
+
+The order (the lead, 8:54 AM MT on sheet 10, and 9:35 AM MT: "the gusts hang first as you began it (red first,
+on the fifth: right, its tests read the dust by name)"): a puff may outlive the front's back, as a look alone,
+inside four bounds, each held by a test written red first: (1) nothing ahead of the front's leading edge;
+(2) at every tick the strongest puff inside the card's 0.4 L; (3) behind the band at most half the band's
+strength, nothing by 1.0 L behind the band's back, slowing as it falls behind; (4) no line, edge, fill, glow
+or danger colour. The card W2 is not edited; the hang is the lead's ruling, to be logged by him.
+
+- RED FIRST, MEASURED 9:38 AM MT: `tests/world/marks/gust-hang.test.ts`, 8 failed and 6 passed of 14, before
+  any line of the painter moved (`GUST.hangL`, `hangMost`, `hangOf` were not named; no dust hung). One of the
+  eight ("no part farther behind than the hang's 1.0 L") was red only because the number was not there. The
+  six green were held already: nothing ahead, the strongest in the band, hearts and straws in the band, no
+  second front, the parts' bound, nothing past the end.
+- EDITS OF THAT TEST AFTER ITS RED, each said in the file: (1) the least of hanging parts (20), the spread
+  wider than the card's depth and the far half of the hang are asked from 3 L out; at 2 L only that some dust
+  hangs (there 12 parts hang and the spread is 0.18 L: the gust is a third of a second old); (2) "as the eye
+  meets it" reads places BEHIND the band's back along each hanging part, not each part's middle (the middle of
+  a puff that has just left the band lies in the band, under the front's own litter); (3) one test ADDED with
+  the painter: no two hanging puffs touch or lap. Now 15 tests.
+- EDITS OF OLDER TESTS AFTER THE PAINTER, no bound moved, each said in its file: `gust.test.ts` (edit (9)) and
+  `gust-wisps.test.ts` ask what they asked of THE FRONT'S litter (`tests/world/marks/gust-read.ts`, new:
+  the picture less the dust that reaches behind the band's back); "nothing ahead" is still asked of every part.
+- THE PAINTER (`src/world/marks/gust.ts`): which puffs hang is settled once with the places (in the order
+  they leave the band, each against those that hang already); a hanging puff thins in the band to `hangOf` of
+  its strength, not to nothing, then falls behind slowing evenly to rest at `hangL`, thinning evenly with its
+  distance, and is capped at `hangMost` of the band's strongest of that tick. Hung dust is drawn first, under
+  the band's. Only dust hangs: no heart, no straw.
+- NUMBERS, named once in `numbers.ts` GUST: `hangL` 1 and `hangMost` 0.5 are THE RULING'S; PICK 57 `hangOf`
+  0.4 (the ruling gives the two bounds, not how the dust falls between them; the lead's mail 8:54 AM MT, (3));
+  `hangAskL` 0.03 and `sectors` 90 are ways of working. The slowing has no number of its own.
+- MEASURED 9:50 AM: the three gust files 40 passed, then with the added test gust-hang 15 passed; tsc exit 0,
+  ALONE; the quick list (tests/world/marks, standins, walls) 45 files, 1,317 passed, 0 failed, ALONE.
+  NOT RUN: the whole npm test, the build, any still or sheet of the hang (the third sheet is made on 0.4).
+- STATED, my own probes (deleted), no test holds them: 363 places, 323 puffs, of which 271 hang (52 refused:
+  within `apartL` of an earlier hanger); parts of dust behind the band at fronts 2..6: 12, 47, 81, 124, 169;
+  most parts 535 at front 6 (the bound 900 IS held by a test). Against the paints of f9652302 at fronts 0.5 to
+  6.25: of 4,137 old parts none is missing or moved, 3,579 are the same, 558 are stronger (hangers at the
+  band's back, by 0.29 at most), 1,751 parts are new (the hang).
+- A FAULT FOUND AND CURED ON THE WAY, STATED (a probe): the FIRST paint of a gust built its places in 498 ms
+  in f9652302 (every place asked against every other): a half-second hitch at the first gust of a fight. No
+  player met it: the gust is not wired. Now 68 ms (places asked by bearing; same answers), a paint about
+  0.7 ms. 68 ms is still four frames: named, not cured; it could be built at load if the scene asks.
+- WHAT A FRESH EYE MAY FAULT (to be looked at on the third sheet, not yet seen): (a) a puff lifted in the band
+  where one still hangs lies over it for a few ticks (the band's litter is not asked against the hang; asked
+  of all litter one puff in ten or fewer hung and the ring stood); (b) near the banner and with a ring that
+  empties the band the cap binds and the hang is fainter there; (c) at 2 L little hangs yet.
+
 ## THE LAND'S ONE DUST AT THREE LIFTS: a sheet first, to the lead first; nothing wired, no figure of the game moved (Dec 5, 2026, 9:33 AM MT)
 
 The order (the lead, 9:22 AM MT, on the trail's second sheet f9652302): "THE SHAPE IS RIGHT ... BUT E1 IS MY
