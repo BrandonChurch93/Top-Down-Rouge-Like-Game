@@ -76,6 +76,59 @@ signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for t
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
 
+## FOR T49, IN HAND, NOT HANDED IN: the standard's way; the round block's footprint; asks that wait (Dec 5, 2026, 11:49 AM MT)
+
+Children of 1b78035d (taken for T48) on agent/boss-2. NOT a hand-in: no whole run yet; the one sha comes after
+T48's main is joined, with the fuse of the Great Barrel (the lead's ruling of 11:02 AM MT) and one whole run
+and `npm run replay` for all of it.
+
+**THE STANDARD KEEPS THE SIDE IT HAD WHEN IT WAS PLANTED (the giants painter's ask of 11:15 AM MT; the lead's
+YES of 11:09 AM MT as the painter says it: I hold no mail of the lead's on it, built as a pick of small cost).**
+- src/sim/boss/warlord.ts, `tend`: the standard part's `facing` (Enemy.facing, E4) is written on the tick it
+  comes to stand planted: the Warlord's own `facing` where told, else the side the rider stands on from him
+  (his aim where the two are one place). Held on every other tick, in his hands and lying toppled too. One
+  word in the part's own bag, `stands`. No rule reads either; no number typed.
+- ONE PICK beyond the ask's line (it names the tick the body is made; the body lives on through the Roar,
+  the Muster Line and a topple): the side is taken EACH time it comes to stand planted (the body made, a
+  planting after it was held up, standing again after it lay). Told to the painter, 11:19 AM MT.
+- RED FIRST: 225b27a9, tests/sim/boss/warlord-standard-facing.test.ts (new), MEASURED 6
+  failed of 6. MEND a9ea851e: 6 of 6; tests/sim/boss/warlord*: 17 files, 384 passed, 0 failed. A fault of the
+  test's own mended with it and said in the commit: two sign checks asked a sine at a half turn to be nought.
+- MEASURED, the quick list on a9ea851e, 11:19:01 to 11:44:38 AM MT, exit 0: 327 files, 6,633 passed, 0
+  failed, 22 skipped, 11 todo.
+- It is state (a body's facing and bag): a stored ride that meets a Warlord with a standard moves. The nine
+  are LA1.1 (a Giant, the Breaker): none, by reading; MEASURED by the replay at the hand-in.
+
+**THE ROUND BLOCK'S FOOTPRINT (the scene builder's ask of 11:39 AM MT).**
+- src/sim/boss/skylord.ts: the bag of a Block Drop's hazard holds `footprint` for every block, the very
+  shape of the block that then lies (`blockShape`): the circle for a round one, the capsule for a long one
+  as before.
+- ONE EXPECTATION CHANGED, by the ask: tests/sim/boss/skylord-log.test.ts asked the bag of a round block's
+  ring to be `{}`; it now asks the circle, and that the block that then lies has that very shape.
+- RED FIRST: 0440e19f, MEASURED 1 failed, 6 passed of 7. MEND b0e28ff1: tests/sim/boss/
+  skylord*, tests/scenes/level, tests/world/marks: 141 files, 2,014 passed, 0 failed, 1 todo.
+- It is state (a hazard's bag): a stored ride that meets a Block Drop moves; none of the nine, by reading.
+- TOLD: the scene builder, 11:49 AM MT.
+
+**THE LEAD'S QUESTION OF 11:19 AM MT (a hazard of effect none that is live on main today and that the
+Warlord of land 8 must still see): I know none; silence was my yes.** By reading main 1fe21cdc, STATED: the
+enemies' makers of an `effect: 'none'` hazard (banner.ts l.254, summoner.ts l.165, sapper.ts l.218,
+landrule.ts l.214) lay it with `liveAt` equal to `endAt`, and enemies/index.ts l.2175 to l.2176 turns it
+live and spent in the same pass, before the boss's step; skirmisher.ts l.79, glamour.ts l.550 and
+landrule.ts l.393 lay it with `liveAt` never. The Briar Snag (landrule.ts l.288) is `slow`, which still
+holds the side. lords/frame.ts l.354 is a lord's fight.
+
+**ASKS THAT WAIT.**
+- The Fox Plunder-Rider's three words (the giants painter, 11:41 AM MT): `gored`, `shied`, `spilled` as the
+  word the scene reads (fight.pose). fight.pose is written in the boss builder's file (index.ts showFight
+  l.3656, `fight.pose = bag.phase`). MY PICK: LoopOwn gains `pose?: string` (role.ts), runner.ts writes and
+  clears it; ONE line of the boss builder's, `bag.pose ?? bag.phase`. Asked of him 11:50 AM MT; NOT built.
+- The contract's T49 words (agent/contract-t49 727df096, not a hand-in yet): mine to write when it is on
+  main, each red first: Barrier.what 'block' (skylord.ts) and 'bramble' (runner.ts; my word in the place of
+  'caltrops', taken), Hazard.mouth and flown of my roles' shots, BossFight.entryMarks of the Warlord's and
+  the Skylord's calls.
+- The fuse (Hazard.mark.kind 'fuse' on the Great Barrel's Landing ring): after 461e781b is on main.
+
 ## THE ROLLING KEG'S TWO FACTS; inLiveMark skips a harmless hazard; the checkpoint reading; ONE sha on T47's main, for T48 (Dec 5, 2026, 11:01 AM MT)
 
 Branch agent/boss-2. THE CODE'S SHA: 9123f012656e98cb8a70bee90eda8abe5e2826a7; the hand-in is the commit of
