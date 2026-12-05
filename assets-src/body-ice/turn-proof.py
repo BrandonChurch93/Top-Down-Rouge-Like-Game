@@ -35,7 +35,7 @@ STEM = 'Dusk Knight - Ice of a Freeze over a danger mark, the tick on which the 
 # crop (px about its feet: to a side, upward, downward) and how many times it is enlarged
 MARGIN, SIDE, UP, DOWN, TIMES = 220, 70, 100, 40, 4
 # where the stored rides were made anew (the join of the round's trial: its head, and the two heads the rides name)
-RIDES_OF = ("the join of the round's trial, origin/trial/t43", 'e19d8229', 'replays/ on af162fd8, judged/ on 24523517')
+RIDES_OF = ("the join of the round's trial, origin/trial/t44", 'a3d67a98', 'replays/ on 6b1cfa2b, judged/ on b0b36a82')
 
 
 def differ(a, b):
@@ -112,7 +112,7 @@ def main():
         if f.startswith(STEM):
             os.remove(os.path.join(PROOF, f))
     sheet = S.legend(P.under([top, P.beside(cells)], gap=P.GAP // 2), "ICE OF A FREEZE OVER A DANGER MARK: the tick on which the most held bodies turn on the stored rides, before and after, wide window", lines)
-    file = f'{STEM}, wide at 100 percent - {sheet.width}x{sheet.height}.jpg'
+    file = f'{STEM}, wide at 100 percent, {S.main_of()} - {sheet.width}x{sheet.height}.jpg'
     size = S.write(sheet, os.path.join(PROOF, file))
     print(f'{file}  {size} bytes')
     M['pair'] = {'sheet': file, 'stills': [{k: s[k] for k in ('what', 'tick', 'steps', 'held', 'sha256')} for s in T['stills']], 'differPx': {'window': whole, 'partShown': area, 'bodies': pairs[2:]}, 'window': T['window'], 'browser': T['browser'], 'drawing': T['drawing'], 'sheetTree': S.tree()}

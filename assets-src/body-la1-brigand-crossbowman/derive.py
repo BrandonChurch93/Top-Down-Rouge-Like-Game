@@ -46,7 +46,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 LINES = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
 SETTINGS = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))
 PALE_STRENGTH = 'edge_ivory_strength'
-PART = json.load(open(os.path.join(HERE, 'part.json.offer')))
+PART = json.load(open(os.path.join(HERE, 'part.json')))
 # THE DANGER'S CUE (the lead's ruling of Dec 4, 2026, 9:45 PM MT): "the inner strip of the dark edge is not laid over
 # the crimson of a danger's cue on a body; the outer strip always stands, so the silhouette stays closed"; "one place
 # of derive.py, switched on by a named entry in that body's own data (this body alone today), not a colour sweep
@@ -252,7 +252,7 @@ def trail(names):
     for frame in PART['frames']:
         key = os.path.basename(frame['file'])[:-4]
         frame['from'] = index[key]['sheet']
-    with open(os.path.join(HERE, 'part.json.offer'), 'w') as f:
+    with open(os.path.join(HERE, 'part.json'), 'w') as f:
         json.dump(PART, f, indent=2)
         f.write('\n')
     with open(os.path.join(HERE, 'marks.json'), 'w') as f:
