@@ -9,8 +9,8 @@
 import * as world from '../index';
 import * as bodies from '../bodies/index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
-import { enemyAttackNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
-import type { EnemyAttackCard } from '../../data/index';
+import { behaviourAttackNumber, enemyAttackNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import type { BehaviourAttackCard, EnemyAttackCard } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { KEEP } from '../floors/look';
@@ -24,7 +24,8 @@ import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 import { WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
 import type { BodyBox, BodyBoxOf, FrostStage } from './mutations';
-import { STATUS_KIND, STATUS_LOOKS, statusMark } from './status';
+import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant, statusMark } from './status';
+import type { PennantFacts } from './status';
 import type { StatusFacts, StatusLook } from './status';
 import { SWING_KIND, hookSwing } from './swing';
 import type { HookLook, SwingFacts } from './swing';
@@ -335,6 +336,16 @@ export function mutationLines(book: FrameBook): ShapeLine[] {
 export function statusFacts(): StatusFacts {
   return { iconL: proseNumber('status_icon_L'), iconMinPt: settingNumber('status_icon_min_pt'), beatTicks: ticksOf(settingNumber('status_freeze_s')), waveRadiusL: settingNumber(BULWARK_PART_SETTING), untargetableShare: settingNumber('edge_contour_alpha_pct') / PER_CENT };
 }
+/** The elite Banner's card: the refresh's pulse is its alone (game-plan/ENEMIES-behaviours.md l.428, l.430). */
+export const MARCH_CARD: BehaviourAttackCard = 'Marching Rally, elite War Banner';
+/**
+ * The numbers of the data the pennant needs (status.ts, rallyPennant): the marks' own, and the ticks the
+ * refresh's pulse is shown for. PICK (l.428 "one harmless bone pulse" names no length): the card's own
+ * `strike_s`, the time its release takes: the one short time the card holds. To undo: the name below.
+ */
+export function pennantFacts(): PennantFacts {
+  return { ...statusFacts(), pulseTicks: ticksOf(behaviourAttackNumber(MARCH_CARD, 'strike_s')) };
+}
 /** The painter of one of the three marks of a body (the scene's kind `status`, kit/REQUESTS.md R62). */
 export function statusPainter(look: StatusLook, book: FrameBook): WorldPainter {
   return statusMark(look, book, statusFacts());
@@ -413,7 +424,10 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // mapper's row O36). The look is the scene's from kit/REQUESTS.md R129 on; on a tree before it the Banner's
   // hazard is listed under the look `neutral`, no item carries this look and the line answers nothing.
   paint(PACK, 'warning', RALLY_LOOK, any, rallyAura());
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + STATUS_LOOKS.length + 1 + 1;
+  // The pennant of a body the Rally stands on (status.ts; RULED 5 and 6 of the same mail). The look is the
+  // scene's when it lists it; on a tree before it no item carries this look and the line answers nothing.
+  paint(PACK, STATUS_KIND as WorldKind, RALLIED_LOOK, any, rallyPennant(pennantFacts()));
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1;
 }
 
 export { PART };
