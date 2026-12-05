@@ -6,13 +6,41 @@ import type { Setting } from '../../data/index';
 import type { Ctx, Derived, State } from '../contract/index';
 import { PERCENT, num } from './frame';
 
-/** The total bonus of one carried relic at its rank: the columns of its row (Rank 1 to Rank 5). Zero when not carried. */
-function relicParts(state: State, relic: string): number[] {
-  const slot = state.build.relics.find((s) => s.item === relic);
-  if (!slot || slot.rank < 1) return [];
+/** A relic's row of the data: its total bonus at each rank, in the columns "Rank <n>". */
+function relicRow(relic: string): Record<string, unknown> {
   const s = (settings as Record<string, Setting | undefined>)[relic];
   if (!s || s.kind !== 'columns') throw new Error(`The data holds no relic row ${relic}`);
-  const cell = (s.value as Record<string, unknown>)[`Rank ${slot.rank}`];
+  return s.value as Record<string, unknown>;
+}
+
+/** The first rank of each relic's row, read once: the lowest of its columns "Rank <n>". */
+const firstRanks = new Map<string, number>();
+function firstRank(relic: string): number {
+  const known = firstRanks.get(relic);
+  if (known !== undefined) return known;
+  const ranks = Object.keys(relicRow(relic)).map((name) => /^Rank (\d+)$/.exec(name)).filter((m) => m !== null).map((m) => Number(m[1]));
+  if (ranks.length === 0) throw new Error(`The relic row ${relic} holds no rank`);
+  const first = Math.min(...ranks);
+  firstRanks.set(relic, first);
+  return first;
+}
+
+/**
+ * A RELIC HELD (the mapper's row O1625): a slot of a relic at or above the first rank of the relic's own row.
+ * game-plan/BALANCE-build.md l.7: "Rank 1 gives its listed bonus immediately and opens the matching
+ * evolution ... A rank not owned gives zero"; game-plan/GAME-PLAN-systems.md l.138: "A rank 5 weapon with
+ * its relic owned can evolve at a chest". The one word for both: the bonus (relicParts) and the evolution
+ * (recipes.ts, readyIn). An item with no relic row in the data throws.
+ */
+export function relicHeld(slot: { item: string; rank: number }): boolean {
+  return slot.rank >= firstRank(slot.item);
+}
+
+/** The total bonus of one carried relic at its rank: the columns of its row. Zero when not held. */
+function relicParts(state: State, relic: string): number[] {
+  const slot = state.build.relics.find((s) => s.item === relic);
+  if (!slot || !relicHeld(slot)) return [];
+  const cell = relicRow(relic)[`Rank ${slot.rank}`];
   if (typeof cell === 'number') return [cell];
   if (Array.isArray(cell) && cell.every((x) => typeof x === 'number')) return cell as number[];
   throw new Error(`The relic row ${relic} holds no numbers for rank ${slot.rank}`);

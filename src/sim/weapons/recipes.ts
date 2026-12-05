@@ -4,6 +4,7 @@
 import { catalogue, firstRun, fusions, proseNumber, settings, weapons as weaponRows } from '../../data/index';
 import type { Build, Ctx, DataId, Recipe, SimEventBody, Slot, State, Tick } from '../contract/index';
 import { num } from './frame';
+import { relicHeld } from './stats';
 
 interface WeaponFacts { relic: DataId; element: string; evolvedId: DataId }
 
@@ -56,7 +57,8 @@ export function readyIn(build: Build): Recipe[] {
     const slot = carried(build, id);
     const f = factsOf(id);
     if (!slot || !f || slot.form !== 'base' || slot.rank < cap) continue;
-    if (!build.relics.some((r) => r.item === f.relic && r.rank >= 1)) continue;
+    // "its relic owned" (GAME-PLAN-systems.md l.138): the one word of stats.ts.
+    if (!build.relics.some((r) => r.item === f.relic && relicHeld(r))) continue;
     out.push({ into: f.evolvedId, kind: 'evolve', from: [id, f.relic] });
   }
   for (const id of catalogue['Armoury and build IDs (Fusion ID)']!.order) {
