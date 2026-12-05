@@ -1,3 +1,72 @@
+## THE REVIEW DOOR OF THE PLAY COPY (O1357), THE HAND-IN FOR T46, stacked on the fault plate. Dec 5, 2026, 3:04 AM AM MT
+
+src/data/MANIFEST.json DOES NOT MOVE against main 739c642a (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json`: nothing). FILES OF THE MERGE OF MAIN THAT ARE MINE and that both sides had changed, all joined by git with no conflict: src/app/game.ts, tests/app/helpers.ts, tests/app/page-check.mjs (the door's), and from the fault plate under it src/app/focus-ring.ts, src/app/world.ts, src/app/ride-list.ts, src/app/inputs/intents.ts, src/ui/land-refused.ts, tests/app/focus-ring.test.ts, tests/app/land-gate.test.ts, tests/app/ride-pictures.test.ts, tests/ui/land-refused.test.ts, tests/ui/ride-list.test.ts. Against main the sha differs in 17 files: the fault plate's, the door's and this report.
+
+THE BRANCH: agent/screens-review-door, stacked on the fault plate 81ad991f (taken for T46). The code measured whole is 98e5d7128f7daa7d473938365a796b6d5e68a686; the sha handed in is this report's commit over it, and under the report the merge 29c275071 of main 739c642a (T45 landed). Every commit of `git rev-list origin/main..HEAD` ends with the trailer once (MEASURED by a loop over the 17).
+
+### What it holds, in the commits' order
+
+- 82f9b7ec4 RED (tests/app/review-door.test.ts: 16 failed, 8 passed), 919a06c34 GREEN (24 passed): the door. ONE WORD AT THE BUILD: `VITE_REVIEW_COPY=1 npm run build`. The page reads it as a constant of the build (src/app/main.ts) and asks for src/app/review-door.ts only behind it; no file is fetched, no word stands in the address. With the word a fresh account IN MEMORY finds every level of every loaded land open to START in Level Select; a land with no pack beside the page takes no ENTER, and the land's own door still answers LAND NOT LOADED. Nothing is written: the door is three rows laid over the road's own (Title, World Map, Land view), a mark on two views that their binders honour (`MapView.open`, `LandView.open`), and what it lays on the Title and on Main after their binders. The Title and Main say the line.
+- 98e5d7128: the page check's case `review` (the seventeenth): the play copy is built a second time with the word beside dist/ (out/work/dist-review) and both sites are read in the four windows.
+
+### MEASURED
+
+- THE THREE TESTS OF THE ORDER, tests/app/review-door.test.ts, 24 passed: (1) with no door a fresh save's views hold level 1 of land 1 open alone, a fresh Title holds RIDE and no MAIN MENU and says no line (four windows), a save that has ridden and won nothing opens nothing more; (2) with the door every level of the loaded lands takes START from a fresh save, opens the Loadout of that level and RIDE OUT rides it, and a land with no pack takes no ENTER; (3) walked to the Loadout of the last level of every loaded land and back, the store is byte for byte a page's that never pressed, and the first press of RIDE rides level 1 as without the word (the same start, the same state, the same bytes kept).
+- THE PLAIN BUILD HOLDS NONE OF IT (the page check's case `review`): no script of dist/ holds the line's name or names the door's file (0 files); the review copy holds it in one script of its own. The plain build grew 184 B against the fault plate's (119,142,828 B to 119,143,012 B, 3657 files both): the inert hooks (the core's `review`, the game's one line after the binder, the two binders' `open`). So "byte for byte the plain build's" is true of what the game does and shows (the tests of (1)), NOT of the bytes of the script against the build before this rev.
+- THE DATA'S ROW: the line is said by `menu.review.open_levels` where the data holds it, else by a stand-in of the same words (src/app/review-door.ts `REVIEW_LINE_STAND_IN`). With the data builder's c1976a59 rows laid on my tree and not committed, tests/app/review-door.test.ts: 24 passed (4.19 s); taken off again.
+- THE WHOLE RUN, ALONE, on 98e5d712: begun 1:57:30 AM MT, ended 2:58:59 AM MT (the log's own two dates). Beside it on my machine: no test, no build, no page, no edit of the tree; reads of files and of the log, python reads of the layouts, drafts written in /tmp, light git reads with GIT_NO_LAZY_FETCH=1, one `git fetch origin main` at 2:41 AM, and short mails. Free space at its end: 4.4 GB (`df -h /`).
+  - `npm test`, niced: Test Files 2 failed | 1161 passed (1163); Tests 6 failed | 18524 passed | 6 expected fail | 77 skipped | 15 todo (18628); 2475.86 s. tsc inside it passed.
+  - THE 2 RED FILES, 3 tests each, ONE CAUSE, NOT OF THIS REV, the fault plate's two: tests/ui/ride-list.test.ts and tests/ui/words-made.test.ts ("is of this tree's data": the stored rides' data set against the tree's, which held DV48 and DV49 ahead of main f66c178e). CURED BY THE MERGE OF MAIN 739c642a: see AFTER THE MERGE below.
+  - `npm run build`: exit 0. `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+  - THE WHOLE PAGE CHECK, seventeen cases, each alone after the other, every exit code 0, 709 PASS, 0 FAIL: live 40 (40 s), fresh 3 (18 s), bar 7 (11 s), menus 5 (17 s), map 32 (99 s), teach 33 (65 s), fights 140 (252 s), landrule 180 (137 s), mouse 50 (46 s), face 50 (54 s), refused 26 (21 s), list 2 (4 s), fault 84 (299 s), devices 11 (11 s), locks 12 (11 s), save 12 (17 s), review 22 (84 s).
+- AFTER THE MERGE of main 739c642a (29c275071), run one after another from 2:59 AM MT, the last two beside each other: tsc 0; the door's test tests/app/review-door.test.ts 1 file, 25 passed, 0 failed; `npm run build` 0; hostcheck's last line `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`; the page case `review` exit 0, 22 PASS, 0 FAIL (with T45's packs the door opens LA1, LA4, LA5); THE FAULT PLATE'S CONDITION: tests/ui/ride-list.test.ts and tests/ui/words-made.test.ts 2 files, 18 passed, 0 failed, 283.26 s. The page case and the two files ran beside each other, not alone: both green, no time-limit red to run again.
+- NOT RUN ON THE MERGE: the whole npm test, and the sixteen other page cases. The whole run above is of the tree before the merge (the lead's word of 2:25 AM MT: enough for the cut).
+
+### HOW THE DOOR IS OPENED, AND WHO SEES THAT A PLAYER'S PAGE HAS NONE (the lead's condition of 2:25 AM MT)
+
+It is opened by the build alone: `VITE_REVIEW_COPY=1 npm run build`. No press, no address, no file and no setting of a built page opens it. `npm run build` with no word gives the page a player gets: its first screen is the fresh Title with RIDE alone. SEEN BY THE PAGE CHECK, case `review` (in the whole run and on the merge): no script of dist/ holds the door's line or names its file, and the plain page's fresh Title holds RIDE and no MAIN MENU in the four windows. NOT SEEN BY HOSTCHECK: hostcheck reads dist/ for outside addresses, paths and sizes and knows nothing of the door; it passed on the plain dist/. A copy built with the word says so on its Title and on Main in one line.
+
+### THE SHEETS
+
+/tmp/sheet/review-door--four-windows--t100--919a06c3.jpg and ...--t150--919a06c3.jpg, mailed with the hand-in: the Title, Main, the World Map with land 4 chosen and land 4's lane with level 7 chosen, in the four windows, from the review copy built at 919a06c3 (the door's code did not move after it). They show no body of the field. No sheet of two states.
+
+MY OWN LIST OF ITS FAULTS (SEEN on the sheets):
+1. In a land's lane the levels past the one to win next keep their locked seal (the small padlock) and the fog over them, and START answers on every one: the look says shut, the panel says open. Pick 4 below; QUESTION 1.
+2. On the upright phone MAIN MENU stands over RIDE (under RIDE the design box does not hold it); the focus opens on RIDE and goes to MAIN MENU after it, so the order of the focus is not the order of the eye there.
+3. On the phones the World Map is a list that scrolls: land 4's plaque is out of sight when the map opens. MEASURED in the case `review`: the arrows bring every land's plaque in sight in all four windows; a finger drags the list (the case `map`).
+4. On the upright phone the line stands under the lettering, far from the two buttons; elsewhere under the buttons.
+5. A first ride of land 4's last level from a fresh account shows the first ride's lessons (teach_captions): the account has seen none. True of the account; a reviewer meets them on any level he starts first.
+
+### PICKS (marked PICK in src/app/review-door.ts l.16 to l.28 and src/app/main.ts)
+
+1. A LOADED LAND is a land whose pack is on the list `npm run art` wrote (src/world/sheets/packs.json). Today la1 and la4; with T45's main la5 as well.
+2. MAIN IS REACHED from a fresh save's Title (the lead's pick): the returning Title's own MAIN MENU under RIDE by the kit's least gap where the design box holds it, else over RIDE.
+3. THE LINE stands in the first band that holds it clear of every control and word: under the leading button's column; under the lettering; under the column at the design box's width; beside the wallet; under the rider.
+4. WHAT A LEVEL LOOKS LIKE is not changed: seals, fog and the knight as the account has them.
+5. main.ts: every game page of the review copy holds the door (the live page and the capture page of the game), no other mode.
+
+### NOT DONE, NOT MEASURED
+
+- MAIN FILES WITH NO BAND FOR THE LINE, counted by the test: 9 of 192 (cannot_save_saved_not_approved on the upright phone at 125 and 150; cannot_save_view_victory_not_approved and other_tab_view_victory_not_approved on the sideways phone at all three sizes; second_tab on the upright phone at 150). READ: the `saved` and the victory moments are not reached today (the core's account gives no kept ride). The Title holds the line in all 72 files.
+- The review copy as a whole site (`VITE_REVIEW_COPY=1 npm run build`, which also copies replays/) was not built by tools/build.mjs here: the case builds it by vite alone into out/work/dist-review. hostcheck was run on the plain dist/ alone.
+- No ride of land 4 was played past its first steps under the door; no sound was listened to.
+
+### QUESTIONS, each with my pick (I build on the pick)
+
+1. The locked seals and the fog of a lane under the door: my pick, they stay as the account has them ("nothing else changes"); the other reading (every seal of a loaded land wears the open look) is one line in the land view's binder.
+2. The unasked Pauses the deaf moment covers: the lead named three (stall, lost focus, controller lost). A window's side changed and a profile taken by another page also pause unasked: my pick, not deaf, until ruled.
+
+### ASKED OF ME AND ANSWERED HERE (the lead, 1:21 AM MT, point 3)
+
+- THE SHADE OF A PANEL OVER A STILLED FIELD: the plan asks one. game-plan/SCREENS-run.md l.24 and l.25 (Pause, every window: "True play-view scale dimmed behind modal"), l.747 and l.756 (Pause: "dimmed ... battlefield"), l.394 and l.400 (the level-up hand), l.453 to l.595 (the chest). The composed Pause and Defeat lay the kit's `dim layer` over the field. So the fault plate's "no dim layer" (its pick 2) is to be built with the ring's rev, T47: the form's own dim layer under the plate, red first.
+- A RIDDEN SAVE'S FRESH TITLE BEING returning_main after BACK TO TITLE: it follows the plan. game-plan/SCREENS-menus.md l.539 ("`RIDE` on first launch, `MAIN MENU` on returning Title") and l.575 ("Returning Title offers Main"). No cure; marked in the ring's rev where the plate's test reads the Title.
+- THE RING on the panel's gold inner line: the ring's rev, T47.
+- THE REVIVE PROMPT'S PATCH (the lead, 1:33 AM MT): row O1381, mine, T47 with O1372 and before O1371.
+
+### NEXT, by the lead's order of 2:05 AM MT
+
+The layouts and the widths' table held before a ride's first step (the net gone inside a ride), red first; then the why-line with the deaf moment (O1365); then T47's rows as mailed.
+
 # Screens and the app (agent G, /root/screens_app_builder): reports, newest on top
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
