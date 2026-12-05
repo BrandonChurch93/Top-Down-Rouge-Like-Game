@@ -6,8 +6,9 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
 ## MARKS 23: the pale line of a danger mark in the painter (addendum 029, R123), with its sheets (Dec 4, 2026, 9:00 to 10:19 PM MT)
 
 HANDED IN for T45 (it missed T44's cut of 10:20 PM MT; said to the lead by one line at 9:31 PM MT): the sha of
-this report's commit, which differs from ab7c301ce9c4e7128cbcb95e8abf428d5ef5ab53 (the sha of the whole run) by
-this file alone. It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 by a merge and MARKS 22 0be875cd under it.
+this report's last commit, which differs from ab7c301ce9c4e7128cbcb95e8abf428d5ef5ab53 (the sha of the whole run)
+by this file and by the names of four proof files ("own ride" set right to "stored ride": the rides of these
+sheets are the stored ones of the round, not rides of my making). It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 by a merge and MARKS 22 0be875cd under it.
 NOTHING CHANGES IN THE GAME: the scene on main lists no mark a second time and its sink has no `laidBox`
 (R123 is the scene's); the painter reads `line`, `maker` and `laidBox` and waits. Every line on the sheets is
 the game's own painter on the DEV PAGE'S STAND-IN, and each sheet says so on itself.
