@@ -2,15 +2,14 @@
 // of the nearest group of eligible regulars within 3.50 L, or follows the rider at Slow until a group forms.
 // Stop outside the rider's 1.25 L circle if allies block retreat; inside that circle move directly away in a
 // free direction." One test a clause. Every expected number is the data's by its name: the two measures of
-// the line (`seekWithin_L`, `riderCircle_L`, on each of the Banner's two cards from the data's DV33 on), the
+// the line (`seekWithin_L`, `riderCircle_L`, on each of the Banner's two cards: the data's DV33), the
 // card's own, a gait's stride as the host gives it.
-// A tree whose data does not yet name the two measures holds no number for them and none is typed here:
-// there the clauses wait (skipped, by `NAMED`), and the first test says what the hand does meanwhile.
+// No clause is skipped: a name lost from the data is red here (num throws), in the tests and in the hand.
 import { describe, expect, it } from 'vitest';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
 import { banner } from '../../../src/sim/enemies/banner';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { has, num } from '../../../src/sim/enemies/reads';
+import { num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 
@@ -48,25 +47,7 @@ const ally = (bed: HandBed, pos: Vec) => bed.put(LAND, ALLY, 'regular', pos);
 const think = (bed: HandBed, e: Enemy) => banner.think(bed.state, bed.ctx, e, bed.host);
 const speedOf = (bed: HandBed, e: Enemy) => far(e.vel, { x: 0, y: 0 }) / bed.data.stepHz;
 
-/** True where the data names both measures of the line on both cards. */
-const NAMED = [RALLY, MARCH].every((card) => has(card, 'seekWithin_L') && has(card, 'riderCircle_L'));
-
-describe('The War Banner\'s two measures of l.410 in the data', () => {
-  it('are named on both cards or on neither; with neither the Banner is the module\'s to move, the rider at its very place or an ally a hair outside its aura', () => {
-    for (const card of [RALLY, MARCH]) for (const name of ['seekWithin_L', 'riderCircle_L']) expect(has(card, name), `${card}: ${name}`).toBe(NAMED);
-    if (NAMED) return;
-    for (const form of ['regular', 'elite'] as const) {
-      const bed = makeHandBed([banner]);
-      const e = bed.put(LAND, BANNER, form, { x: 0, y: 0 });
-      bed.rider(e.pos);
-      ally(bed, { x: aura(form) + hair(bed, e), y: 0 });
-      expect(think(bed, e), form).toBe('free');
-      expect(e.pos).toEqual({ x: 0, y: 0 });
-    }
-  });
-});
-
-describe.skipIf(!NAMED)('The War Banner\'s seeking (ENEMIES-behaviours.md l.410)', () => {
+describe('The War Banner\'s seeking (ENEMIES-behaviours.md l.410)', () => {
   it('reads the two measures of its line by name, on each of its two cards, and the circle lies inside the range', () => {
     for (const form of ['regular', 'elite'] as const) {
       expect(circle(form), form).toBeGreaterThan(0);
