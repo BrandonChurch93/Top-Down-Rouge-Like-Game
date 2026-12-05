@@ -226,6 +226,111 @@ describe('a card of a named elite begins only with its whole painted shape in th
   }
 });
 
+// THE RECTANGLE A LANE PRINTS (O925; BUILD-36, the lead's order of Dec 3, 2026, 5:27 PM MT, point 1: "a lane, a
+// lash and a strip print their card's rectangle as the contract's box"). The shape such a card is told with and
+// asked its way out for is the stand-in inside that rectangle (a capsule, round at its ends); the mark on the
+// ground is the rectangle (Hazard.mark.shape), square at its ends. Along the ground's axes the two fill one box.
+// On a slant the rectangle's corners lie past the stand-in's round ends, and the card's shape, "the full hurt
+// shape" of l.37, is the rectangle: "Charge lane", "Fissure strip" (ENEMIES-elites.md l.86, l.109, l.252). The
+// second measure of O925 (32 rides) found one such start: a Glamour Spear-Vault whose printed lane alone lay
+// under the top strip. So each card that prints a rectangle is played on a slant, and the window is laid between
+// the stand-in's paint and the rectangle's.
+
+/** An eighth of a turn: a count of the test, not of the game (the slant on which a rectangle's corners lie farthest past a round end). */
+const EIGHTH = Math.PI / 4;
+/** The play with the rider turned an eighth of a turn round the body (the bed lays the body at the ground's origin). */
+const slant = (p: Play): Play => ({
+  ...p,
+  rider: (n) => {
+    const s = p.rider(n);
+    return { x: s.x * Math.cos(EIGHTH) - s.y * Math.sin(EIGHTH), y: s.x * Math.sin(EIGHTH) + s.y * Math.cos(EIGHTH) };
+  },
+});
+/** The marks that hurt which the card lays on the tick it begins, each as it is printed on the ground: its footprint where it says one, its shape where it says none. */
+function printOf(p: Play): Box[] {
+  const bed = set(p);
+  expect(begins(bed, p.heading), `${p.heading} begins in the open`).toBe(true);
+  return hurts(bed, p.heading).map((h) => boxOf(h.mark?.shape ?? h.shape));
+}
+/** How far `a` lies past `b` on a side, outward. */
+const past = (side: Side, a: Box, b: Box): number => (side === 'x0' || side === 'y0' ? b[side] - a[side] : a[side] - b[side]);
+/** The sides on which the printed paint lies past the paint of the shapes the card is told with. */
+const pastOn = (p: Play): Side[] => {
+  const told = round(toldOf(p));
+  const print = round(printOf(p));
+  return SIDES.filter((side) => past(side, print, told) > 0);
+};
+/** The cards that begin on the slant and whose printed footprint lies past their told shape there. */
+const PRINTS = BOUND.map(slant).filter((p) => begins(set(p), p.heading) && pastOn(p).length > 0);
+
+describe('a card whose mark prints its card\'s rectangle begins only with that whole painted rectangle in the window, clear of the top strip and of the HUD\'s parts (ENEMIES-behaviours.md l.37; BUILD-36; O925)', () => {
+  it('the cards held here: a rush, a lash and a strip are among them, and the Spear-Vault the measure found', () => {
+    const names = PRINTS.map((p) => p.heading);
+    expect(names).toContain('Glamour Spear-Vault, Huntsman of the Glade');
+    expect(names).toContain('Chain-Collar Lash, Houndmaster');
+    expect(names).toContain('Horn-Toss Fissure, Obsidian Scarab-Guard');
+    // Along the ground's axes no card's print lies past its told shape: the cases above never met it.
+    for (const p of BOUND) expect(pastOn(p), p.heading).toEqual([]);
+  }, LIMIT_MS);
+
+  for (const p of PRINTS) {
+    describe(`${p.heading}, on a slant`, () => {
+      /** The told shapes' paint and the print's paint, and a side of the window between the two and one as far past the print. */
+      const lines = (side: Side): { between: number; beyond: number } => {
+        const told = grown(round(toldOf(p)), PAINT);
+        const print = grown(round(printOf(p)), PAINT);
+        const gap = half(past(side, print, told));
+        expect(gap).toBeGreaterThan(0);
+        return { between: inward(print, side, gap), beyond: inward(print, side, -gap) };
+      };
+
+      for (const side of pastOn(p)) {
+        it(`the window's side ${side} holds the stand-in's paint and cuts the printed rectangle's: no tell begins; with the rectangle whole in sight it begins`, () => {
+          const l = lines(side);
+          const bed = set(p);
+          const whole = open(bed);
+          show(bed.state, sideAt(whole, side, l.between));
+          expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
+          expect(hurts(bed, p.heading), 'no mark of it is laid').toEqual([]);
+          expect(bed.keys().st, 'no wind-up').toBe('move');
+          expect(bed.held, 'no place of the land\'s count is taken').toBe(false);
+          show(bed.state, sideAt(whole, side, l.beyond));
+          expect(begins(bed, p.heading), 'with the rectangle whole in sight it begins').toBe(true);
+        }, LIMIT_MS);
+      }
+
+      if (pastOn(p).includes('y0')) {
+        it('the top strip lies over the printed rectangle alone: no tell begins; above it, it begins', () => {
+          const l = lines('y0');
+          const bed = set(p);
+          const whole = open(bed);
+          show(bed.state, sideAt(whole, 'y0', l.between), l.between - whole.y0);
+          // The window itself holds the whole print: only the strip hides a part.
+          expect(bed.state.view.y - half(bed.state.view.h)).toBeLessThan(l.beyond);
+          expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
+          expect(hurts(bed, p.heading)).toEqual([]);
+          show(bed.state, sideAt(whole, 'y0', l.beyond), l.beyond - whole.y0);
+          expect(begins(bed, p.heading)).toBe(true);
+        }, LIMIT_MS);
+
+        it('a part of the HUD lies over the printed rectangle alone: no tell begins; clear of it, it begins', () => {
+          const l = lines('y0');
+          const bed = set(p);
+          const whole = open(bed);
+          // The part: from the window's upper left corner across its whole width, down to between the two paints.
+          const part = (h: number): HudRect[] => [{ part: 'weapons', x: 0, y: 0, w: whole.x1 - whole.x0, h }];
+          show(bed.state, whole, 0, part(l.between - whole.y0));
+          expect(begins(bed, p.heading), 'the card does not begin').toBe(false);
+          expect(hurts(bed, p.heading)).toEqual([]);
+          expect(bed.held, 'no place of the land\'s count is taken').toBe(false);
+          show(bed.state, whole, 0, part(l.beyond - whole.y0));
+          expect(begins(bed, p.heading)).toBe(true);
+        }, LIMIT_MS);
+      }
+    });
+  }
+});
+
 // THE TELLS THAT BEGIN LATER IN A CARD (O925, the second stage; BUILD-44, 3: "then the rest card by card, each
 // with its count"). A card under way begins tells after its first: a later act (a second lunge, a second orb, a
 // veteran's added strike), a mark with a tell of its own laid when a strike ends (the Sun-Priestess's split, "the
