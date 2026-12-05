@@ -15,6 +15,7 @@ import { LAYOUTS, LEAVES, ROOT, SRC, asksOf, build } from '../../../pipeline/art
 const READS_MS = 60_000;
 
 type Part = { file: string; states?: Record<string, string>; default_state?: string; left_out?: Record<string, string>; hold?: string };
+type Ask = { name: string; what: string; states: string[]; screens: string[]; bare?: boolean };
 type El = { part?: string; state?: string; children?: El[] };
 const made = build(ROOT) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
 const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).toString('utf8')) as { sheets: { file: string }[]; originals: Record<string, string> };
@@ -80,12 +81,12 @@ describe('a state that leaves the pack', { timeout: READS_MS }, () => {
 
   it('is a fault of the build by name where a layout asks it after all', () => {
     for (const l of LEAVES) {
-      const asks = asksOf(ROOT);
-      const a = asks.get(l.part) as { states: string[] };
-      const again = build(ROOT, { asks: new Map([...asks, [l.part, { ...a, states: [...a.states, l.state].sort() }]]) }) as { faults: string[] };
+      const asks = asksOf(ROOT) as Map<string, Ask>;
+      const a = asks.get(l.part)!;
+      const again = build(ROOT, { asks: new Map<string, Ask>([...asks, [l.part, { ...a, states: [...a.states, l.state].sort() }]]) }) as { faults: string[] };
       const said = again.faults.filter((f) => f.includes(l.part) && f.includes(l.state) && f.includes('LEAVES'));
       expect(said.length, again.faults.join('\n')).toBe(1);
-      const bare = build(ROOT, { asks: new Map([...asks, [l.part, { ...a, bare: true }]]) }) as { faults: string[] };
+      const bare = build(ROOT, { asks: new Map<string, Ask>([...asks, [l.part, { ...a, bare: true }]]) }) as { faults: string[] };
       expect(bare.faults.filter((f) => f.includes(l.part) && f.includes('LEAVES')).length, bare.faults.join('\n')).toBe(1);
     }
   });
