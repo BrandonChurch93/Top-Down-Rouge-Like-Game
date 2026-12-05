@@ -2,6 +2,120 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 33, the Shield-Wall Rally's ring prints the contract's neutral mark 'aura' (Dec 5, 2026, 5:52 AM MT), branch agent/elites, code rev badd43f10df898b03878bb4c76dee96e5f2a84b0
+
+THE ORDER (the lead, Dec 5, 2026, 4:20 AM MT): "the Rally's footprint names its mark 'aura' through the contract's
+own field, as frame.ts writes 'spot'. Read the plan's lines and the contract's comment first; if the plan and the
+contract differ, say so and build the plan. RED FIRST ... Any other elite's move of lands 1 to 8 whose card names a
+neutral aura, spark or bracket: LIST them in your report with file and line; build none but land 1's in this sha."
+
+THE PLAN AND THE CONTRACT AGREE. The plan (game-plan/ENEMIES-elites.md): "No red danger mark. Broken warm
+bone-gold circle, radius 3.00 L, expands with notched shield-rim ticks under all danger marks for 0.90 s" (l.43);
+"broken bone-gold aura ring locks at 3.00 L" (l.44); "Bone-gold aura 3.00 L, 0.90 s, buff" (l.568); its base's
+"None; broken neutral aura" (ENEMIES-behaviours.md l.784, l.785). The contract (src/sim/contract/types.ts, R71,
+NEUTRAL_MARK_KINDS): "'aura': a broken neutral aura about a body (... ENEMIES-elites.md l.568, the Captain's rally
+aura)"; "a neutral kind stands only on a hazard that has an effect"; "the maker of a hazard with an effect writes
+`mark` with one of these words and the shape that is drawn".
+
+THIS SHA HOLDS ELITES 32 (85e245a6, the Cadence's rallyRefreshedAt) and main 739c642a by ELITES 32's merge. No
+file of mine moved in T46's join (MEASURED: git diff 739c642a origin/trial/t46 over my two folders, empty, at
+4:21 AM MT), so it stands off main 739c642a as ordered.
+
+THE CHAIN, on ELITES 32 (abca9f98):
+- b46c8fd9529dccf3cb49f59a562fbd0330bf6950: the test alone. MEASURED on it: ironclad-captain.test.ts 1 failed
+  ("expected undefined to deeply equal { kind: 'aura', ... }": the ring carries no mark), 2 passed.
+- badd43f10df898b03878bb4c76dee96e5f2a84b0: the rule. MEASURED: ironclad-captain.test.ts 3 passed; tsc 0. THE CODE
+  REV of whole run 42.
+
+WHAT CHANGED (src/sim/enemies/elites/, two files):
+- cards.ts: `Mark.neutral`, the look of a mark that never hurts, a word of the contract's NeutralMarkKind;
+  `rallyCard` takes it as its last word (`look`, null by default); the Captain's card names 'aura'.
+- play.ts `lay`: a mark with no class and a word writes Hazard.mark { kind: the word, shape: a copy of its own
+  shape, from: the tick its tell began }, beside effect 'none'. A neutral mark with no word is laid as before,
+  with no mark.
+- WHO WROTE THE TWO FILES LAST before this (git log -1 on b46c8fd9): cards.ts ea3d1872 (mine, ELITES 31, O785);
+  play.ts 85e245a6 (mine, ELITES 32). Both are this builder's commits.
+
+THE TEST (tests/sim/enemies/elites/ironclad-captain.test.ts, one new case): on the tell's first tick the Rally's
+one hazard is in its tell with effect 'none', the card's circle about his feet, the tell as long as the card says;
+its mark is { 'aura', the ring's shape (a copy, not the same object), from the tell's first tick }; the contract's
+isNeutralMarkKind says yes and neutralMarkStrays says no; on the tell's last tick the mark stands as written.
+
+FOCUSED RUNS, MEASURED on badd43f1:
+- The quick list (tests/sim/enemies and five files beside): 142 files passed, 3,729 passed, 1 skipped, exit 0.
+  A first run of it is THROWN AWAY: 141 of 142 files, a worker ended by SIGTERM in sapper-boss-wave.test.ts
+  when my shell stopped the detached job; run again in the foreground, green as above.
+- tsc 0 (in npm test). npm run build exit 0.
+
+STORED AND JUDGED RIDES: ALL NINE MOVE, and each plays to the same end.
+- Where the Captain stands: he is the first elite slot of LA1.1 (a scratch read of the director's
+  eliteSlotBodies('LA1', 1): Ironclad Captain first; a probe's read, STATED), and all nine stored rides are of
+  LA1.1: replays/ (3) and judged/ (6).
+- MEASURED 4:36 AM MT, the rules of ELITES 32 (85e245a6) under `node tools/replay.mjs replays/*.json
+  judged/*.json`: 9 of 9 equal at every checkpoint and at the end. So ELITES 32 alone moves none of the nine.
+- MEASURED 4:42 AM MT, badd43f1, the same command: 0 of 9 equal. Each fails at one checkpoint named by the
+  tool (the first that differs): replays all-seed-0 checkpoint 24 of 128; none-seed-0 22 of 117; none-seed-3 21
+  of 48; judged 20261202 ipad 23 of 121, phone-sideways 17 of 121, phone-upright 32 of 118, wide 26 of 125;
+  20261203 phone-upright 19 of 125; 20261205 wide 21 of 122. Each of the nine plays to the same steps, the same
+  end tick, the same end (route, gold, level, kills) and the SAME END HASH as on 85e245a6: the ride itself does
+  not change, the state's text does while a Rally's ring stands (its hazard now carries a mark).
+- They are not mine to record (replays/, judged/): the capture's builder's, once a round.
+
+WHOLE RUN 42, alone and niced (nothing beside it on my machine but the clock and the log's tail), on badd43f1,
+4:48:44 to 5:43:11 AM MT, MEASURED:
+- npm test EXIT 1: plan-values --check ok, tsc 0; test files 1,200: 1,198 passed, 2 FAILED; tests 19,780:
+  19,677 passed, 2 failed, 6 expected fail, 80 skipped, 15 todo; vitest's own time 3,229 s.
+- THE TWO RED, both readers of the stored ride replays/la1-1-none-seed-3.json:
+  tests/sim/integration/stored-rides.test.ts ("the shortest stored ride of this tree's data set, played anew,
+  meets every checkpoint of its file with the same hash") and tests/sim/director/walls-ride.test.ts ("WALLS: the
+  stored ride replays/la1-1-none-seed-3.json of LA1.1 plays equal at every checkpoint and at its end").
+- npm run build exit 0. Free disk after it: 9.9 G. src/data/MANIFEST.json: not moved by me.
+- THE PROOF THAT THE TWO ARE THE STORED RIDE AND NOTHING ELSE (MEASURED 5:43 to 5:51 AM MT, a scratch, NOT
+  committed, restored after by git checkout): `node bots/run.mjs --record replays` on badd43f1 recorded 3 of 3
+  (each ends as its line says: the same steps and end tick as before); with those files the two red files and
+  tests/bots/replays.test.ts: 3 files passed, 11 tests passed. The judged six were not recorded anew by me
+  (tools/judged.mjs rides in a window; not mine).
+
+THE OTHER NEUTRAL LOOKS OF THE NAMED ELITES, lands 1 to 8, NONE BUILT in this sha (line numbers on badd43f1):
+- AURA, two cards whose plan says aura:
+  - LA3 Coven Mire-Witch, Drowned Toll: "one broken bone-green aura circle (3.00 L radius)" (ENEMIES-elites.md
+    l.207; l.573 "3.00 L bone-green aura"). cards.ts l.923 (its neutral mark, laid by play.ts `lay`).
+  - LA8 Chime Caller, Harmonic Cadence: "Crisp geometric octagonal broken bone-gold aura, radius 3.40 L" (l.552).
+    cards.ts l.1391 (rallyCard; one word more).
+- A RING THE PLAN DOES NOT CALL AN AURA, two rally cards (which word, if any, is not mine to pick):
+  - LA2 Alpha Dire Wolf, Pack Snarl: "Broken warm-ivory howl ring, radius 3.20 L" (l.120; l.570 "Warm-ivory
+    ring"). cards.ts l.804.
+  - LA4 Sun-Priestess, Solar Standard: "Broken warm bone-gold sunburst ring, radius 3.20 L, unfolds radially
+    around her planted staff point" (l.273); the zone after it is "a fixed ground aura zone" (l.275). cards.ts
+    l.1022.
+- BRACKET, one: the Sand Ridge an LA4 elite seeds, the land's rule's "0.70 s neutral broken tan bracket bounds a
+  1.50 L ridge" (ENEMIES-behaviours.md l.562; ENEMIES-elites.md l.26 "with the exact mark"; l.243, l.254 the
+  Obsidian Scarab Guard's two cards). play.ts l.1318 to l.1323: a hazard of effect 'solid' with no mark.
+- SPARK: none. No card of ENEMIES-elites.md names a neutral spark (the one hit of the word, l.479, is a
+  wind-up key of the Countess's rim, no ground mark).
+- BESIDE THE THREE WORDS ASKED, the contract's fourth, SPOT ("a neutral broken circle where a body will stand"):
+  every summon's circles are laid with no word at play.ts l.755 (one place for all): LA1 Houndmaster, Kennel
+  Call (l.75; cards.ts l.736); LA2 Elder Briar Witch, Briar Ring Call (l.152; cards.ts l.850); LA3 Coven
+  Mire-Witch, Drowned Toll (l.207; cards.ts l.918); LA5 Blizzard Caller, Drift Summon (l.350; cards.ts l.1133);
+  LA6 Brimstone Warlock, Cinder Muster (l.416; cards.ts l.1204); LA7 Armillary Countess (l.473, "one neutral
+  broken spawn circle per clamped Redcap"; cards.ts l.1251). The Kennel Call is land 1's: NOT built, since the order names the
+  aura, the spark and the bracket and the Rally alone (my pick; a question to the lead).
+- Not of the four words: the slow patches (Briar Snag, the Hex-Cross Root Glyph), hazards of effect 'slow' with
+  no mark (play.ts l.1463): the plan's "Neutral broken amber circle" (ENEMIES-behaviours.md l.791) has no word in
+  NEUTRAL_MARK_KINDS.
+
+PICKS: none new. 81 lines say PICK in my folder as before.
+
+NOT DONE:
+- No picture looked at: the marks' painter looks at the aura after this sha (the lead's word).
+- The judged six not recorded anew; the riders' nine replays' own check not run beyond tools/replay.mjs above.
+- The other cards of the list above.
+
+QUESTIONS:
+- The summons' circles as 'spot' (one line at play.ts l.755 for six elites, land 1's Kennel Call among them):
+  my pick: a rev of their own, red first, with the two auras of LA3 and LA8, in the round the capture's builder
+  records the rides anew (they move the rides again).
+
 ## ELITES 32, R130: the Chime Caller's Cadence writes the contract's Enemy.rallyRefreshedAt on the tick of its pulse (Dec 5, 2026, 3:10 AM MT), branch agent/elites, code rev 85e245a644f7a01888c7d69ff18578e68b62c79d
 
 THE ORDER (the lead, Dec 4, 2026, 11:03 PM MT): "the contract has a new word, Enemy.rallyRefreshedAt ... Your play.ts
