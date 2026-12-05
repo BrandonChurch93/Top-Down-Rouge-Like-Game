@@ -4,7 +4,7 @@ Kept by giants_painter (Q3B) by the lead's word of Dec 5, 2026, 3:44 AM MT, with
 
 The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI), named in the call. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-STATE, Dec 5, 2026, 8:22 AM MT: 4 KEYS cut from 1 kept sheet, their dark edges and white shapes derived, the part written (`part.json`: 8 frames, 2 sets: `stand` 3, `lie` 1). Good at its first take.
+STATE, Dec 5, 2026, 9:59 AM MT: 4 KEYS cut from 1 kept sheet, their dark edges and white shapes derived, the part written (`part.json`: 8 frames, 2 sets: `stand` 3, `lie` 1). Good at its first take.
 
 ## What it is in the plan and in the rules
 
@@ -33,7 +33,7 @@ STATE, Dec 5, 2026, 8:22 AM MT: 4 KEYS cut from 1 kept sheet, their dark edges a
 
 - A PART OF ITS OWN, AT HIS SCALE (mine): `part.json` names the Warchief's look with the form `part`, the rules' own word, and carries his size (the px his body stands tall, the class's drawn length): the standard is drawn at the scale of his keys, not by its target circle.
 - THREE PLANTED KEYS (the banner hanging, rippling out, rippling back with the jaw open) and ONE TOPPLED (lying to the right of its foot). The stronger form's three-tier standard (EN10-2) is NOT DONE.
-- The banner hangs to the same side whichever way he faces: a planted pole does not turn (the painter's file says how).
+- WHERE THE POLE IS DRAWN (mine; `src/world/bodies/big/standard.ts`, `standardPainter`): the rules plant the standard on the very spot the Warchief stands on and hold it at his place through the Roar; drawn on that spot the pole stood through his middle and the banner hid his head (SEEN on the clips of his fight, Dec 5, 2026, where the standard was drawn on the rules' place: the pole on the line of his place). So the pole's foot is drawn on the rim of the standard's own target circle (the data's `warchief.standard_radius_L`), on the side the item faces, mirrored with it: before his boots, where the entry's planted keys hold it (the skull's middle 0.43 to 0.53 L before the mark of his feet, MEASURED on entry-3 and entry-4), and inside its own target. WHAT A FRESH EYE WOULD FAULT: a standing body faces the rider, so the planted pole changes sides when the knight rides past it. The cure is the rules' word (the part told to face the way he faced when he planted it), asked of the lead. To undo: `side` 0 in the painter.
 
 ## The prompt, whole
 
