@@ -10,7 +10,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { GIANTS, giantOf, kitOf } from '../../../src/sim/boss/kit';
 import type { GiantOf } from '../../../src/sim/boss/kit';
-import { hashState } from '../../../src/sim/contract/index';
+import { boss } from '../../../src/sim/boss/index';
+import { addHazard, hashState } from '../../../src/sim/contract/index';
 import type { Ctx, Enemy, Hazard, LaidShape, LandRuleEnd, LandRuleStart, LevelId, State, Vec } from '../../../src/sim/contract/index';
 import { at, bossBody, bossFixture, enter, own, rideTo, tick, until } from './helpers';
 import type { BossFixture } from './helpers';
@@ -49,6 +50,9 @@ const STRIDE = 1 / 64;
 /** The turn a double gives an aim, in radians: the test's own. */
 const TURN = Math.PI / 12;
 
+/** The name the double's rule gives its mark: the test's own word, no rule of the game. */
+const RULE = 'the test\'s rule';
+
 /** What a double was asked, in order, with the tick. */
 interface Asked { tick: number; word: 'carry' | 'start' | 'aim' | 'ended' }
 interface Door {
@@ -57,6 +61,8 @@ interface Door {
   carry: number;
   start: LandRuleStart;
   aim: (plain: Vec) => Vec | null;
+  /** Where the rule lays its own mark for the body as it answers 'step' (Fae Glamour's copy); null: it lays none. */
+  copy: Vec | null;
   /** What the asking handed over. */
   aims: { tick: number; card: string; plain: Vec }[];
   ends: { tick: number; end: LandRuleEnd }[];
@@ -66,7 +72,7 @@ interface Door {
 
 /** The double of the door on the fixture's own module of the enemies (an object of the fixture: nothing to take off). */
 function door(f: BossFixture): Door {
-  const d: Door = { asked: [], carry: 0, start: 'none', aim: (plain) => plain, aims: [], ends: [], ready: [] };
+  const d: Door = { asked: [], carry: 0, start: 'none', aim: (plain) => plain, copy: null, aims: [], ends: [], ready: [] };
   const now = (s: State): number => s.clock.tick;
   Object.assign(f.ctx.modules.enemies, {
     landRuleCarry(s: State, _c: Ctx, body: Enemy): boolean {
@@ -86,6 +92,15 @@ function door(f: BossFixture): Door {
       const far = ready();
       body.pos = stood;
       d.ready.push({ tick: now(s), feet, far, back: { ...body.pos } });
+      // A mark of the enemies' for this body, as a rule lays its copy (a hazard of owner 'enemies' whose
+      // ownerId is the body's, that hurts nobody): no time of it is ever due.
+      if (d.start === 'step' && d.copy !== null) {
+        addHazard(s, {
+          ownerId: body.id, owner: 'enemies', attack: RULE, class: 'Graze', phase: 'tell',
+          shape: { kind: 'circle', x: d.copy.x, y: d.copy.y, r: body.radius }, liveAt: Number.MAX_SAFE_INTEGER, endAt: Number.MAX_SAFE_INTEGER,
+          once: false, raw: 0, effect: 'none', tellAt: now(s), own: {},
+        });
+      }
       return d.start;
     },
     landRuleAim(s: State, _c: Ctx, _body: Enemy, card: string, plain: Vec): Vec | null {
@@ -184,9 +199,8 @@ describe.each(GIANTS.map((kind) => [kind] as const))('R89: the giant made of the
     const f = giant(kind);
     const d = door(f);
     toSlot(f);
-    // The tick the slot began: the start alone. No carry is asked there: a step holds the slot it began in
-    // (the slot waits a tick for each of its ticks), so none is under way where a slot begins.
-    expect(d.asked.filter((a) => a.tick === f.state.clock.tick).map((a) => a.word)).toEqual(['start']);
+    // The tick the slot began: the carry first, as on every tick the body is between its cards, then the start.
+    expect(d.asked.filter((a) => a.tick === f.state.clock.tick).map((a) => a.word)).toEqual(['carry', 'start']);
     // Out of range: no aim is taken, so none is asked.
     outOfRange(f);
     expect(words(f, d)).toEqual(['carry', 'start']);
@@ -239,12 +253,20 @@ describe.each(GIANTS.map((kind) => [kind] as const))('R89: the giant made of the
     // The ticks the slot has left: they wait for every tick the rule holds the body, this one among them
     // (ENEMIES-behaviours.md l.596, "The step adds time").
     const left = own(f).until - f.state.clock.tick;
+    // Every clock of a held body stands (the lead's ruling of Dec 5, 2026): the pose shown is as far played
+    // and has as far to go after a held tick as before it.
+    const shown = (): { played: number; toGo: number } => ({ played: f.state.clock.tick - bossBody(f).act!.since, toGo: bossBody(f).act!.until - f.state.clock.tick });
+    const pose = shown();
+    const faced = own(f).face;
     expect(words(f, d)).toEqual(['carry', 'start']);
     expect(bossBody(f).pos).toEqual(before);
     expect(bossBody(f).vel).toEqual({ x: 0, y: 0 });
     expect(own(f).phase).toBe('approach');
     expect(told(f)).toHaveLength(0);
     expect(own(f).until - f.state.clock.tick).toBe(left);
+    expect(shown()).toEqual(pose);
+    // The rule laid no mark for the body: there is nothing to turn to on this tick.
+    expect(own(f).face).toBe(faced);
     // The carry: the body is the rule's. The boss walks it nowhere, tells nothing and asks nothing else;
     // it is turned the way the rule moved it, at the step's speed.
     d.start = 'none';
@@ -259,6 +281,7 @@ describe.each(GIANTS.map((kind) => [kind] as const))('R89: the giant made of the
       expect(own(f).phase).toBe('approach');
       expect(told(f)).toHaveLength(0);
       expect(own(f).until - f.state.clock.tick).toBe(left);
+      expect(shown()).toEqual(pose);
     }
     // The first false: the card from where it stands, with its full tell (l.596).
     const from = { ...bossBody(f).pos };
@@ -376,6 +399,84 @@ describe.each(GIANTS.map((kind) => [kind] as const))('R89: the giant made of the
     for (const x of d.ends) expect(x.end.card).toBe(HEADING[kind]);
   });
 
+  it('the carry is asked first on every tick the body is between its cards, once, and on no tick of a card', () => {
+    const f = giant(kind);
+    const d = door(f);
+    toSlot(f);
+    let between = 0;
+    let cards = 0;
+    let loops = 0;
+    const seen = new Set<string>();
+    until(f, () => {
+      if (!inCard(f)) inRange(f);
+      // The phase the tick finds the body in.
+      const found = own(f).phase;
+      const card = inCard(f);
+      const said = words(f, d);
+      seen.add(found);
+      expect(said.filter((w) => w === 'carry')).toHaveLength(card ? 0 : 1);
+      if (card) cards += 1;
+      else {
+        expect(said[0]).toBe('carry');
+        between += 1;
+      }
+      if (own(f).phase === 'opening' && found !== 'opening') loops += 1;
+      return loops === LOOPS;
+    }, 'the loops');
+    expect(between).toBeGreaterThan(0);
+    expect(cards).toBeGreaterThan(0);
+    // The walk up, the recovery, the rest and the opening were all among them.
+    for (const phase of ['approach', 'recovery', 'rest', 'opening']) expect([...seen]).toContain(phase);
+  });
+
+  it('on \'step\' the body is turned to the mark the rule laid for it on that same tick', () => {
+    const f = giant(kind);
+    const d = door(f);
+    toSlot(f);
+    inRange(f);
+    // A place off the way to the rider by the test's own turn, the body's own breadth away.
+    const body = bossBody(f);
+    const way = Math.atan2(f.state.rider.pos.y - body.pos.y, f.state.rider.pos.x - body.pos.x) + TURN;
+    d.copy = at(body.pos, way, body.radius + body.radius);
+    d.start = 'step';
+    expect(words(f, d)).toEqual(['carry', 'start']);
+    expect(Math.cos(own(f).face - way)).toBeCloseTo(1);
+    expect(bossBody(f).act!.dir.x).toBeCloseTo(Math.cos(way));
+    expect(bossBody(f).act!.dir.y).toBeCloseTo(Math.sin(way));
+  });
+
+  it('a step that a Rise again cuts is carried to its end before the rest runs: the body is the rule\'s until its first false, in whatever place of the loop', () => {
+    const f = giant(kind);
+    const d = door(f);
+    toSlot(f);
+    inRange(f);
+    d.start = 'step';
+    tick(f);
+    d.start = 'none';
+    d.carry = CARRIED;
+    expect(words(f, d)).toEqual(['carry']);
+    // The knight falls and rises again: the loop begins anew from its rest (ENEMIES-bosses.md l.196).
+    boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+    expect(own(f).phase).toBe('rest');
+    const left = own(f).until - f.state.clock.tick;
+    const carried = d.carry;
+    expect(carried).toBeGreaterThan(0);
+    for (let i = 1; i <= carried; i++) {
+      const before = { ...bossBody(f).pos };
+      expect(words(f, d)).toEqual(['carry']);
+      // The rule's stride and nothing of the boss's own walk.
+      expect(bossBody(f).pos.x).toBeCloseTo(before.x + STRIDE);
+      expect(bossBody(f).pos.y).toBe(before.y);
+      expect(own(f).phase).toBe('rest');
+      expect(own(f).until - f.state.clock.tick).toBe(left);
+    }
+    // The first false: the rest's own tick, and its clock runs. No card follows the step: the loop began anew.
+    expect(words(f, d)).toEqual(['carry']);
+    expect(own(f).phase).toBe('rest');
+    expect(own(f).until - f.state.clock.tick).toBe(left - 1);
+    expect(told(f)).toHaveLength(0);
+  });
+
   it.each([IN_RANGE, ...NEARER, BEYOND].map((share) => [share] as const))('with a door that answers as if no rule stood, the fight is the fight with no door, tick for tick (the rider kept at %f of the far end)', (share) => {
     const a = giant(kind);
     const b = giant(kind);
@@ -404,7 +505,7 @@ describe.each(GIANTS.map((kind) => [kind] as const))('R89: the giant made of the
     for (const word of share > 1 ? (['carry', 'start'] as const) : (['start', 'aim', 'ended'] as const)) expect(d.asked.filter((x) => x.word === word).length).toBeGreaterThan(0);
   });
 
-  it('in the place of its added attack the inherited card asks its aim alone, and its end is said', () => {
+  it('in the place of its added attack the inherited card asks its aim and no start, and its end is said', () => {
     // The Warcry Rally is played at any range (card G1): the giant made of the Swarmer is not sent to its Hook
     // there from these places.
     const swapped: number[] = [];
@@ -417,10 +518,11 @@ describe.each(GIANTS.map((kind) => [kind] as const))('R89: the giant made of the
       }, 'the place of the added attack');
       if (own(f).attack !== ATTACK[kind]) continue;
       swapped.push(share);
-      // The tick the place began: no slot, so no carry and no start; the aim where it is taken.
+      // The tick the place began: the carry first (the body stood between its cards), no start (the place is
+      // no slot), and the aim where it is taken.
       const began = f.state.clock.tick;
       expect(own(f).phase).toBe('tell');
-      expect(d.asked.filter((x) => x.tick === began).map((x) => x.word)).toEqual(['aim']);
+      expect(d.asked.filter((x) => x.tick === began).map((x) => x.word)).toEqual(['carry', 'aim']);
       expect(d.aims.at(-1)!.card).toBe(HEADING[kind]);
       const ends = d.ends.length;
       until(f, () => own(f).phase === 'recovery', 'the recovery');
@@ -430,8 +532,8 @@ describe.each(GIANTS.map((kind) => [kind] as const))('R89: the giant made of the
     expect(swapped.length).toBe(kind === 'Swarmer' ? 0 : kind === 'Heavy' ? 1 : NEARER.length);
   });
 
-  it.each([IN_RANGE, ...NEARER, BEYOND].map((share) => [share] as const))('through the place of its added attack neither the start nor the carry is asked (the rider kept at %f of the far end)', (share) => {
-    // The place is no slot of the inherited card (addendum 010, rule 4): no step stands in it.
+  it.each([IN_RANGE, ...NEARER, BEYOND].map((share) => [share] as const))('through the place of its added attack the start is never asked (the rider kept at %f of the far end)', (share) => {
+    // The place is no slot of the inherited card (addendum 010, rule 4): no step begins in it.
     const f = giant(kind);
     const d = door(f);
     const place = (): boolean => own(f).step === ADDED_PLACE && own(f).phase !== 'opening';
@@ -448,7 +550,7 @@ describe.each(GIANTS.map((kind) => [kind] as const))('R89: the giant made of the
     }, 'the end of the place');
     expect(ticks).toBeGreaterThan(1);
     const there = d.asked.filter((x) => x.tick >= began && x.tick < f.state.clock.tick).map((x) => x.word);
-    expect(there.filter((w) => w === 'start' || w === 'carry')).toEqual([]);
+    expect(there.filter((w) => w === 'start')).toEqual([]);
   });
 });
 
