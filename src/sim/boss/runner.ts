@@ -14,8 +14,8 @@
 //
 // Named by the data since DV15 (main d8ad8b5b): `runner.burst_s` (l.541 "it bursts to Sprint for 1.0 s") and
 // `runner.helpers_at_s` (l.546 "let loose at 15 s").
-// WAITS FOR THE DATA AGENT: the name of the coins the stronger form's cart spills in a land other than the
-// Keep (CART_COINS below).
+// Named by the data since DV47 (main 739c642a): what the stronger form's cart spills as it thumps down, land
+// by land (the view `runnerStrongerSpill`; `runnerKit`, the cart).
 //
 // ON CONTRACT 3:
 // - The two gates in the ring wall and the gate that unbars: `fight.ring.gates` (B6 (b)), written by this
@@ -45,8 +45,7 @@
 //   a gate a prop stands on (role.ts, freeSpot). Whether a Bridge's gates, which face its walls at every
 //   lock, go left and right is asked of the manager.
 import { TAU } from '../../core/math';
-import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
-import type { SettingName } from '../../data/index';
+import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerStrongerSpill } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
@@ -61,14 +60,6 @@ export const RUNNER_KEY = 'runner';
 
 /** The helpers, by the roster's word for their behaviour (l.546 "the land's Pack Flankers"; l.105). */
 const HELPER = 'Pack Flanker';
-
-/**
- * The setting that names the coins the stronger form's cart spills as it thumps down (card R4, Recovery,
- * l.593 "spilling extra coins"), by land: the land's own card names it (LA1-borderland-keep.md l.181,
- * `fox.cart_thump.coins`). A name of the data, no number. WAITS: the cards of the other lands name theirs,
- * and the data gives no one way to find it; a land with no name here spills no extra coins.
- */
-const CART_COINS: Record<number, SettingName> = { 1: 'fox.cart_thump.coins' };
 
 export type RunnerAttack = 'caltrop' | 'flick' | 'gore' | 'cart';
 
@@ -136,7 +127,7 @@ export interface RunnerKit extends RoleKit {
   caltrop: Card & { class: DamageClass; withinL: number; count: number; radiusL: number; spacingL: number; lifeS: number };
   flick: Card & { class: DamageClass; withinL: number; count: number; fan: number; wideL: number; strikeS: number };
   gore: Card & { class: DamageClass; withinL: number; wideL: number; longL: number; travelS: number; leadingL: number };
-  cart: Card & { class: DamageClass; withinL: number; reachL: number; halfAngle: number; strikeS: number; coins: number };
+  cart: Card & { class: DamageClass; withinL: number; reachL: number; halfAngle: number; strikeS: number; pouches: number; coins: number };
 }
 
 const cache = new WeakMap<SimData, Map<number, RunnerKit>>();
@@ -278,7 +269,11 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
   const rest = data.numbers('boss_rest_by_land_s')[land - 1];
   if (rest === undefined) throw new Error(`boss_rest_by_land_s holds no rest for land ${land}`);
   const ride = data.number('knight_ride_speed_L_s');
-  const cartCoins = CART_COINS[land];
+  // What the stronger form's cart spills as it thumps down (card R4, Recovery, l.593 "spilling extra coins"),
+  // by the land's own card: the data's view names the settings (LA1-borderland-keep.md l.181,
+  // `fox.cart_thump.coins`; LA2-blackwood-weald.md l.172 "Shrine Swing recovery uses the same spill", the
+  // kit health spill's pouches and coins both). Names of the data, no number; a word the card leaves out is none.
+  const cartSpill = runnerStrongerSpill(`LA${land}`).settings;
   const kit: RunnerKit = {
     entryS: proseNumber('boss_entry_s'),
     bodyR: data.number('enemy_boss_body_radius_L'),
@@ -355,7 +350,8 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
       // "Cone of 120 degrees" (l.590).
       halfAngle: rad(kitNumber('R4', 'Tell', 'cone_deg')) / 2,
       strikeS: kitCardDurationS('R4', 'Strike'),
-      coins: cartCoins === undefined ? 0 : data.number(cartCoins),
+      pouches: cartSpill.pouches === undefined ? 0 : data.number(cartSpill.pouches),
+      coins: cartSpill.coins === undefined ? 0 : data.number(cartSpill.coins),
     },
   };
   byLand.set(land, kit);
@@ -1062,7 +1058,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         if (own.attack === 'flick') return phase(state, ctx, own, 'recovery', kit.flick.recoveryS);
         if (own.attack === 'cart') {
           // "then thumps down, spilling extra coins (counted in runner.trail_gold_cap)" (l.593).
-          spill(state, ctx, fight, body, 0, kit.cart.coins);
+          spill(state, ctx, fight, body, kit.cart.pouches, kit.cart.coins);
           return phase(state, ctx, own, 'recovery', kit.cart.recoveryS);
         }
         // Wheel and Gore: "Recovery: the opening" (l.581).
