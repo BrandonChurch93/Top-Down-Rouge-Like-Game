@@ -301,4 +301,5 @@ def main():
         print(f'PROVEN: {os.path.basename(out)} ({n} B)')
 
 
-main()
+if __name__ == '__main__':   # hit-flashing.py reads this file's readings and words by name
+    main()
