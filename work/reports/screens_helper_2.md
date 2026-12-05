@@ -6,6 +6,75 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### O78 (Dec 4, 2026, 11:06 PM MT): my four binders ask the data what opens a thing (`unlockOf`)
+
+Holds main `aad6367d97d430eb96b43568613295a3f8cc0951` by a merge (`a6bb46ab`; before it main e72159e3 by
+`52f60a75`). `src/data/MANIFEST.json` not moved. Code sha `a6bb46ab5ec760c795fbe28c9e157026b9f494fb`; the
+handed sha adds this section alone.
+
+What changed (row O78 of work/OWED.md; the mapper's rev 105 put the value in `src/data/views.ts`):
+- `src/ui/binders/store.ts`: a row's lock is `unlockOf(id)`: its kind by `LOCK_KINDS` (exported; the data's
+  five kinds `views.unlocks.kinds` to the lock's kinds), a lord's land by `opens.land`, an achievement by
+  `opens.achievement`. The reading of the cell's first words and its PICK comment are gone.
+- `src/ui/binders/stable.ts`: a mount's land is `unlockOf(id).land`.
+- `src/ui/binders/loadout.ts`: `STARTERS` is the weapons in the catalogue's order whose `unlockOf(id).starter`
+  is true; the pattern of the cell's word is gone.
+- `src/ui/binders/mount_won.ts`: `landOfMount` is `unlockOf(id).land`, `MOUNTS` is `dataTableIds('mounts')`;
+  the read of the catalogue's cell and the pattern of a land's code are gone.
+- `tests/ui/binders/data-tables.test.ts`: two tests. One of values (each item's lock against `unlockOf`, each
+  mount's land in the Stable and in Mount won, the starters, the mounts' order). One of the four sources (each
+  holds `unlockOf(`, none holds `views.unlocks.cell` nor the pattern of `views.unlocks.starterWord`).
+
+Red first, MEASURED: `b0de3acd` (2 tests red: store, stable, loadout), mend `66f6c4ba`; then
+`926c7161` (1 test red: mount_won named as the fourth), mend `3048898c`.
+
+MEASURED:
+- Whole `npm test` on `a6bb46ab`, niced, alone (nothing beside it), 10:27 to 11:06 PM MT: 1,125 files passed;
+  17,666 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo; exit 0 (plan-values --check and tsc in it).
+- Before it, whole `npm test` on `66f6c4ba` (three binders, main e72159e3), alone, 9:44 to 10:24 PM MT: the
+  same counts, exit 0.
+- `npx tsc --noEmit -p .` 0; `npm run build` exit 0; `node tools/hostcheck.mjs` PASS (on `a6bb46ab`).
+- BUILD-27: `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints
+  nothing. Free disk 3.5 GB after the run.
+
+A fault of mine, said plainly: my note of 9:30 PM held Mount won's binder as another owner's. `git log` shows
+it is G2's (f7b3a79f8 and after), so it is mended here; that cost a second whole run.
+
+NOT DONE, and whose:
+- `src/ui/binders/codex_armoury.ts` l.33 (`const OPENED = 'Opened by'`) is G3's (commits SCREENS-3 / G3). Not
+  touched.
+- `src/ui/binders/evolution.ts` l.9 holds the two words in a sentence of a comment ("Opened by its id with no
+  reveal held"); it reads no cell. Nothing to swap.
+- `tests/ui/binders/store.test.ts` l.60 still reads the catalogue's cell: a test's own second reading of the
+  plan against the lock, left as it is.
+
+PICKS: none new (one PICK comment of store.ts went with the reading it marked).
+
+### The look goes on (Dec 4, 2026, 4:23 PM MT): Text 150%, the Loadout and the Outfitter live; no new rev, a379c83e stands as handed
+
+No file of the game or of a test changed after a379c83e; this section alone is added. All of it MEASURED by
+looking at stills of the build of 01b6161c with the packs, bound live from a fresh save, made by a scratch walk
+outside the repo (presses of the controls by id; nothing committed), after the whole run had ended.
+
+- **The UNKNOWN of MEDALLION 1 is read: no fault.** Composing the 24 carried Loadout files: in each of the 13
+  that tell fewer than four starter tiles' pictures, the pickers are a list that scrolls and the starter tiles
+  lie below its window (`unseen`, cut by it); they are reached by moving the list. The 11 others hold them in
+  sight.
+- **Text 150%, the four windows:** Main with each lock tip, the World Map, the Land view, the Loadout, the Buy
+  prompt over it, Upgrades (a rank and Revive), the Store (weapons with the medallion filled, armour, dyes),
+  Settings (sound, display, controls). No word cut, no control under another, nothing of mine a player would
+  call broken. Lists that do not fit scroll with their thumb shown (Upgrades' rows, Revive's words on the
+  sideways phone, Settings' rows).
+- **Upgrades, computer 150%:** the row MIGHT lies on one line (name, price, squares above the price) and the
+  rows under it on two. STATED by the planning's own file `refund_none_computer_t150.json` (the same row, the
+  same boxes): the composer keeps a row on one line where its name and its value fit. As composed; not mine to
+  change.
+- **Loadout and Outfitter, 100%, the four windows:** as composed; the rider, the mounts and the looks are
+  stand-ins (art owed), the four starter weapons show their pictures, a starter not owned opens the Buy prompt
+  with the weapon's picture in it.
+- **Not looked at:** Text 125% live; a save with gold, bought things, a found weapon or an earned door (the
+  walk is a fresh save's).
+
 ### MEDALLION 1 (Dec 4, 2026, 4:16 PM MT): the Store's medallion and the Buy prompt's thing were empty; O469's condition held by a test
 
 For the round after t41 (the lead's mails of 2:39, 2:56, 3:20 and 3:27 PM MT). The code is

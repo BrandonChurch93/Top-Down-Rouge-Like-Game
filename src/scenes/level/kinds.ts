@@ -207,6 +207,50 @@ export interface DrawItem {
    * Undefined: the mark is whole. Read at the picture and not kept.
    */
   hole: { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number } | undefined;
+  /**
+   * kind hazard: THE LINE (kit/REQUESTS.md R123; src/contracts/world.ts, WorldItem.line; the lead's rulings
+   * of Dec 4, 2026, 4:36 and 4:57 PM MT): true on a danger mark's SECOND item and on it alone, the one the
+   * model lists after the last body's things and before the first health mark (model.ts, list; isLined).
+   * Of it a painter paints the mark's pale edge and nothing else. Every other field stands on it as on the
+   * first. Undefined on the first listing and on every other kind; there is no false.
+   */
+  line: true | undefined;
+  /**
+   * kind hazard (R123; src/contracts/world.ts, WorldItem.maker): the id of the body that laid the mark, the
+   * `id` of its own item of the kind enemy: the rules' Hazard.ownerId where Hazard.owner is 'enemies' and a
+   * body made it (src/sim/contract/types.ts, Hazard.ownerId: "or -1 for one of the field"). On both
+   * listings. Undefined on a boss's mark, on one of the field and on every other kind.
+   */
+  maker: number | undefined;
+}
+
+/**
+ * THE ONE SWITCH of the line (kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 9: "One named switch in
+ * the scene. With it off the scene lists no mark a second time and the picture is as addendum 025 has it. It
+ * is on from the round in which the line lands"; rule 13: Brandon's word `no line over the bodies` turns it
+ * off, "with no painting and no bake").
+ * PICK (the same addendum, rule 12: "the marks' painter's line rides the same round or the next. Until it
+ * lands a mark is as built"; rule 9 says the round and not who turns it): OFF in this rev. The marks'
+ * painter of the tree this rev is built on does not read `line` yet (src/world/marks/paint.ts), and with the
+ * switch on it would paint every such mark whole a second time, over the bodies; src/contracts/world.ts,
+ * WorldItem.line, says so. To undo: this one word, on the tree that holds the marks' painter's reader.
+ * Everything of the listing is built and tested with the switch on (tests/scenes/level/mark-line.test.ts
+ * turns it on by SceneModel.markLine and LevelView.markLine).
+ */
+export const MARK_LINE_LISTED: boolean = false;
+
+/**
+ * Whether a mark of the rules is listed a second time as its line (addendum 029, rule 6: "A mark on the
+ * ground (the scene's kind `hazard`) whose maker is a body of the enemies' module, and a mark that no body
+ * made (a land's own ground effect). A mark made by a giant, a boss or a lord gets no line above the bodies
+ * until its maker can be named and its box asked"): a hazard the enemies' module owns, a body's or the
+ * field's (src/sim/contract/types.ts, Hazard.owner, and Hazard.ownerId: "or -1 for one of the field"); a
+ * giant's, a boss's and a lord's are the boss module's (`owner: 'boss'`) and are not. Holed or whole alike
+ * (rule 7). The model asks it of a hazard it lists with the kind `hazard`: a shot in flight and an event's
+ * warning are never asked (rule 6). The switch is the model's to read (model.ts, SceneModel.markLine).
+ */
+export function isLined(h: Hazard): boolean {
+  return h.owner === 'enemies';
 }
 
 /**
@@ -230,7 +274,7 @@ export function blankItem(): DrawItem {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, line: undefined, maker: undefined,
   };
 }
 

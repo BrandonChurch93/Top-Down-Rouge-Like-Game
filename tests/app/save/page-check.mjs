@@ -34,7 +34,19 @@ rmSync(out, { recursive: true, force: true });
 await build({ configFile: false, root: at('tests', 'app', 'save', 'page'), base: './', logLevel: 'warn', build: { outDir: out, emptyOutDir: true, target: 'es2022' } });
 
 const site = await serveDist(out);
-const { browser, version } = await launch({});
+// The browser that drives the check (OWED O511: Take over in a second browser). With no word it is the
+// machine's Chromium, found by tools/browser.mjs. SAVE_CHECK_BROWSER=firefox or =webkit names another
+// engine of playwright-core, from playwright's own cache on this machine (put there by a hand:
+// `npx playwright-core install firefox`; this check downloads nothing). No number of the game.
+const ENGINE = process.env.SAVE_CHECK_BROWSER ?? 'chromium';
+const ENGINES = ['chromium', 'firefox', 'webkit'];
+if (!ENGINES.includes(ENGINE)) throw new Error(`SAVE_CHECK_BROWSER names no engine of ${ENGINES.join(', ')}: ${ENGINE}`);
+const otherEngine = async (name) => {
+  const engine = (await import('playwright-core'))[name];
+  const started = await engine.launch({ headless: true });
+  return { browser: started, version: `${name} ${started.version()}` };
+};
+const { browser, version } = ENGINE === 'chromium' ? await launch({}) : await otherEngine(ENGINE);
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`save page-check: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 /** A seed of the check: no number of the game. */
@@ -79,9 +91,10 @@ try {
   // 2. The page hidden in a run pauses and saves; the page ended while hidden; opened again.
   await page.evaluate(() => window.saveCheck.watch());
   const before = await page.evaluate(() => window.saveCheck.state());
-  const cdp = await context.newCDPSession(page);
   let hiddenBy = 'the window minimised';
   try {
+    // The protocol that minimises a window is Chromium's own: another engine has none and puts the page away.
+    const cdp = await context.newCDPSession(page);
     const { windowId } = await cdp.send('Browser.getWindowForTarget');
     await cdp.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'minimized' } });
     await page.waitForFunction(() => document.hidden, null, { timeout: 3000 });
@@ -359,12 +372,18 @@ try {
   // the holder's; and the old tab says the count of its last account write, which the taker waits for
   // before it copies the account (rule 3), so the write of 9a is brought. Both halves are run again here
   // with the same count, and no taking may be LATE.
-  // THE LIMIT, said before the count: this is Chromium, headless, on one machine. A tab that runs tasks
-  // (9a) and a tab whose thread is held busy (9b) are bounded here; a tab the browser itself freezes is not
-  // made here (see 6), and no other browser is run.
+  // THE LIMIT, said before the count: this is one engine, headless, on one machine (Chromium where none is
+  // named; SAVE_CHECK_BROWSER names another, see the top). A tab that runs tasks (9a) and a tab whose thread
+  // is held busy (9b) are bounded here; a tab the browser itself freezes is not made here (see 6).
   const takingsArg = process.argv.find((a) => a.startsWith('--takings='));
   /** The takings of 9a (the lead's N); `--takings=<n>` runs fewer. No number of the game. */
-  const TAKINGS = takingsArg === undefined ? 500 : Number(takingsArg.slice('--takings='.length));
+  // In another engine than Chromium fewer are made where none is asked. MEASURED Dec 4, 2026, Firefox 159.0
+  // (playwright's build 1572), headless, a machine of 8 GB: the browser's own main process grows through 9a
+  // (1,930 MB at 120 takings, the pages' own processes standing at 106 to 162 MB each; it falls back after
+  // 9a), and at 500 takings the system ended it once at 6,923 MB, in 9b. Why it grows is UNKNOWN (the pages
+  // opened and closed, by the count; not the save's page, by its processes). `--takings=500` asks the whole.
+  const OTHER_ENGINE_TAKINGS = 120;
+  const TAKINGS = takingsArg !== undefined ? Number(takingsArg.slice('--takings='.length)) : ENGINE === 'chromium' ? 500 : OTHER_ENGINE_TAKINGS;
   /** 9a: the taker asks this many ms after the old tab's loop began, one after another: 0 to OFFSETS - 1. */
   const OFFSETS = 21;
   /** 9a: the old tab's loop gives up after this long if nobody took its claim. */
@@ -471,8 +490,18 @@ try {
   const HALF = 0.5;
   const SILENCES = { through: (WAITED_S + HALF * REPLY_S) * MS_PER_S, within: (WAITED_S - HALF * REPLY_S) * MS_PER_S };
   const silentRuns = [];
+  // A taking of the silence THROUGH in which the taker's Take over outlasted the old tab's silence measures
+  // no silence through: its ground is gone. In Chromium such a taking stands in the list and its line is red,
+  // as before. In another engine it is said, with how long the Take over took, and made again, AGAIN_MOST
+  // times at the most; a taking that still outlasts it stands in the list and the line is red.
+  // MEASURED Dec 4, 2026, Firefox 159.0 (playwright's build 1572), headless: in 2 of 5 runs one taking of 26,
+  // among the first after 9a, outlasted the silence; in the one caught with its row the old tab's change was
+  // refused all the same (answered false), the taker held its own wallet and the launch was offered it.
+  // Why the taker was slow there is UNKNOWN (the browser's main process is at its largest after 9a).
+  const AGAIN_MOST = 3;
+  const outlasted = [];
   for (const [silence, SILENT_MS] of Object.entries(SILENCES)) {
-    for (let i = 0; i < TURNS * REPEATS; i++) {
+    for (let i = 0, again = 0; i < TURNS * REPEATS; i++) {
       await holding(oldTab, taker);
       const turns = i % TURNS;
       const own = mark;
@@ -486,16 +515,27 @@ try {
       }, [own, turns, SILENT_MS]);
       // The old tab's task is under way before the taker asks.
       await new Promise((done) => setTimeout(done, OFFSETS));
+      const askedAt = performance.now();
       const took = await taker.evaluate(() => window.saveCheck.takeOver());
+      const tookS = (performance.now() - askedAt) / MS_PER_S;
       const holds = (await taker.evaluate(() => window.saveCheck.state())).gold;
       const stillSilent = await Promise.race([silent.then(() => false), new Promise((done) => setTimeout(() => done(true), 0))]);
       const answered = await silent;
       await oldTab.waitForFunction(() => window.saveCheck.state().status === 'elsewhere');
+      if (ENGINE !== 'chromium' && silence === 'through' && stillSilent !== true && again < AGAIN_MOST) {
+        // Its ground is gone: said, and made again with the same turns (the tabs change their parts as after any taking).
+        outlasted.push({ turns, tookS: Number(tookS.toFixed(2)), silentS: SILENT_MS / MS_PER_S, answered, tookStatus: took.status, holds, own });
+        [oldTab, taker] = [taker, oldTab];
+        again += 1;
+        i -= 1;
+        continue;
+      }
+      again = 0;
       const launch = await launchNow();
       const next = await taker.evaluate((g) => window.saveCheck.gold(g), own + 1);
       const after = await taker.evaluate(() => window.saveCheck.state());
       const launchAfter = await launchNow();
-      silentRuns.push({ silence, turns, own, answered, tookStatus: took.status, holds, stillSilent, launch, sameRide: launch.hash === took.hash, next, after: after.status, late: launch.gold !== holds, lateAfter: launchAfter.gold !== own + 1 });
+      silentRuns.push({ silence, turns, own, answered, tookStatus: took.status, tookS: Number(tookS.toFixed(2)), holds, stillSilent, launch, sameRide: launch.hash === took.hash, next, after: after.status, late: launch.gold !== holds, lateAfter: launchAfter.gold !== own + 1 });
       [oldTab, taker] = [taker, oldTab];
     }
   }
@@ -504,17 +544,26 @@ try {
   const table = (runs) => [...Array(TURNS).keys()].map((turns) => `${turns}: ${writtenAt(runs, turns)} of ${REPEATS}`).join(', ');
   const lateB = silentRuns.filter((r) => r.late || r.lateAfter).length;
   console.log(`save page-check: MEASURE (not judged)  O669, 9b, the old tab falls silent with a wallet change under way: ${lateB} LATE of ${silentRuns.length} takings (a launch offered a wallet other than the taker's, after the taking or after the taker's next change); ${version}, headless; silent through the whole taking: ${of('through').length} takings, the old tab's change answered true in ${of('through').filter((r) => r.answered === true).length} (by turns ${table(of('through'))}); silent within the taker's count: ${of('within').length} takings, answered true in ${of('within').filter((r) => r.answered === true).length} (by turns ${table(of('within'))})`);
+  if (outlasted.length > 0) console.log(`save page-check: MEASURE (not judged)  9b, ${version}: ${outlasted.length} taking(s) of the silence through were made again, the taker's Take over having outlasted the old tab's silence (no silence through was measured in them): ${JSON.stringify(outlasted).slice(0, 1500)}`);
   say(lateB === 0, `9b, addendum 021: no taking of ${silentRuns.length} is LATE: every launch is offered the wallet the taker holds, after the taking and after the taker's next change${lateB ? ' (LATE: ' + lateB + ')' : ''}`);
   say(silentRuns.every((r) => r.tookStatus === 'saved' && r.sameRide && r.next === true && r.after === 'saved'),
     `9b: every taker took the claim and writes ("saved"), its next change of the wallet is written, and every launch is offered the taker's ride`);
   const through = of('through');
   const refused = through.filter((r) => r.answered === false);
   const written = through.filter((r) => r.answered === true);
+  /** The takings of the silence through that the guard's line does not hold for, said with the line when it fails. */
+  const notSo = through.filter((r) => r.stillSilent !== true || (r.answered === false && (r.holds === r.own || r.launch.gold !== r.holds)));
   say(through.every((r) => r.stillSilent === true) && refused.length > 0 && refused.every((r) => r.holds !== r.own && r.launch.gold === r.holds),
-    `9b, silent through the whole taking, the guard: an old tab that falls silent BEFORE its question to the browser is sent (${refused.length} takings) is refused by the answer when it runs again (its change answered false); every taker took the claim while the old tab was still silent, and a launch is offered the taker's wallet`);
+    `9b, silent through the whole taking, the guard: an old tab that falls silent BEFORE its question to the browser is sent (${refused.length} takings) is refused by the answer when it runs again (its change answered false); every taker took the claim while the old tab was still silent, and a launch is offered the taker's wallet${notSo.length ? '; NOT SO in ' + notSo.length + ': ' + JSON.stringify(notSo).slice(0, 1500) : ''}`);
   // WHAT IS LOST (addendum 021, rule 4), said plainly: this write was answered true to the old tab's page.
   // GREEN WHILE IT IS LOST THIS WAY AND NO OTHER: on the old tab's own name, the taker's wallet standing.
-  say(written.length > 0 && written.every((r) => r.holds !== r.own && r.launch.gold === r.holds),
+  // THE GROUND OF THE LINE IS CHROMIUM'S (some change is written so: MEASURED there). In another engine the
+  // window may not open at all, and then nothing is lost this way: the line says so and holds what stands.
+  // MEASURED Dec 4, 2026, Firefox 159.0 (playwright's build 1572), headless, OWED O511: of 26 changes of a
+  // tab silent through the whole taking none was answered true; each was refused when the tab ran again.
+  if (ENGINE !== 'chromium' && written.length === 0) say(refused.length === through.length,
+    `9b, silent through the whole taking, in ${version}: NOTHING IS LOST THIS WAY (rule 4's window did not open): no change of the old tab was answered true to its page (0 of ${through.length} takings; by turns ${table(through)}); each was refused when the tab ran again (${refused.length})`);
+  else say(written.length > 0 && written.every((r) => r.holds !== r.own && r.launch.gold === r.holds),
     `9b, silent through the whole taking, LOST (rule 4): an old tab that falls silent AFTER its question is sent and before the answer's task (${written.length} takings; by turns ${table(through)}): the answer names it the holder, it runs again after the taking and its change is written under its own name (answered true to its page); no page reads that name: the taker's wallet stands, a launch is offered it, and the taker's next change is written. The old tab's change is lost whole`);
   const within = of('within');
   const brought = within.filter((r) => r.answered === true);

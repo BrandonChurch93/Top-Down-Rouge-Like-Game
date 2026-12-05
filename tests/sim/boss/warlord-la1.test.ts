@@ -19,7 +19,7 @@ import { STANDARD, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import { isBig, killEffects, smites, stepped } from '../../../src/sim/weapons/frame';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { standardOwn, strikeTheStandard, STRIKE_THE_STANDARD_KEY } from '../../../src/sim/boss/warlord-la1';
-import { at, events, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
+import { at, events, momentNamed, momentsSince, phaseLog, rideTo, roleFixture, standing, tick, tickSaid, timesSaid, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<WarlordKit>;
@@ -596,5 +596,51 @@ describe('Strike the Standard, Never (LA1 l.151)', () => {
     expect(f.calls.xp).toHaveLength(0);
     expect(f.calls.chests).toHaveLength(0);
     expect(f.calls.placed).toHaveLength(0);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The standard's moments (the contract's `bossBeat`; the lead's order of Dec 4, 2026, 8:58 PM MT). Each is
+// named by the plan's own words of its cue (game-plan/sound/cues.tsv); no cue's id is typed here.
+describe('Strike the Standard, its moments (LA1 l.149; game-plan/sound/cues.tsv, standard_topple and warchief_heave)', () => {
+  const TOPPLE = /standard_topple/;
+  const HEAVE = /warchief_heave/;
+
+  it('"it topples": said once, by the hit that empties the standard\'s bar, and by no hit short of it; "it heaves the pole upright": said once, on the tick the heave begins at the standard, and on no tick of its run there or of the heave', () => {
+    const f = chief();
+    const topple = momentNamed(f.body.body, TOPPLE);
+    const heave = momentNamed(f.body.body, HEAVE);
+    untilPhase(f, 'tell', 'call');
+    // A hit short of the bar.
+    strike(f, full(f) / [f, f].length);
+    expect(own(f).toppled).toBe(false);
+    expect(timesSaid(momentsSince(f, 0), topple)).toBe(0);
+    const from = f.ctx.events.length;
+    strike(f, full(f));
+    expect(own(f).toppled).toBe(true);
+    expect(timesSaid(momentsSince(f, from), topple)).toBe(1);
+    expect(timesSaid(momentsSince(f, 0), heave)).toBe(0);
+    // The run to the standard: nothing of either; the heave's first tick: the heave.
+    const ran = f.ctx.events.length;
+    until(f, () => {
+      if (own(f).phase === 'raise') return true;
+      expect(timesSaid(momentsSince(f, ran), heave)).toBe(0);
+      return false;
+    }, 'the heave');
+    expect(timesSaid(momentsSince(f, ran), heave)).toBe(1);
+    expect(f.fight.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'warchief.raise_open_s')));
+    const raised = f.ctx.events.length;
+    until(f, () => own(f).phase !== 'raise', 'the heave ends');
+    expect(timesSaid(momentsSince(f, raised), heave)).toBe(0);
+    expect(timesSaid(momentsSince(f, from), topple)).toBe(1);
+    expect(tickSaid(f).filter((m) => m === topple || m === heave)).toEqual([]);
+  });
+
+  it('the role with no signature topples no standard: a whole loop says neither', () => {
+    const f = plain();
+    const topple = momentNamed(f.body.body, TOPPLE);
+    const heave = momentNamed(f.body.body, HEAVE);
+    until(f, () => own(f).loop >= 1, 'a loop');
+    expect(momentsSince(f, 0).filter((m) => m === topple || m === heave)).toEqual([]);
   });
 });
