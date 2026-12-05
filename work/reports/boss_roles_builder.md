@@ -71,6 +71,34 @@ SHA: the Skylord says 'air' while its bag's `air` is 'air', 'out' while it is 'o
 `Beat.under` says 'under' from the tick the body goes under to the tick it comes up, and then what the body
 said before. A signature never writes `Enemy.pose`.
 
+## FOR T45: the main f66c178e (T44) and SOUND 30 fde4f47d joined to fe1d565e, ONE sha (Dec 5, 2026, 12:12 AM MT)
+
+By the lead's mails of 11:50 PM and 11:57 PM. No code of mine is new here: the lands' 17 senders are not in this sha.
+
+- MERGES (no rebase, no force): 3bba5804344cda12cd69013bfb99ea67e414b5f6 = fe1d565e + main f66c178ee9f7fc7c641195aee51167059aedc21a, no conflict;
+  a14fd7140a8beef736ad9cab7cae34c9057a8074 = 3bba5804 + SOUND 30 fde4f47d90bfd127dbe8b0de371137c1d2075eaa, ONE conflict.
+- WHAT MOVED (MEASURED by `git diff --stat` / `--name-only`). By main: 417 files; of src/sim/boss NONE; of tests/sim/boss and tests/sound six,
+  none mine: escape-gems-ride, lords/over-loop, signs-la1-loop (new), skylord-la6-ride (new), sound/count, sound/ends. By SOUND 30: tests/sound/acts.ts,
+  arms.ts, deaf.json (new), deaf.test.ts (new), owed.json, and the sound's report. No file of mine moved by either merge.
+- THE CONFLICT, tests/sound/owed.json, the block LA4 Jackal Sun-Archer: mine took B428 out, the sound's took B172 out. Both removals stand. The file was
+  written by the sound's own tool on the joined tree (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`, 4 passed), then read by the plain run
+  (6 passed). MEASURED by reading the three files' lines: joined 28, mine (fe1d565e) 31, the sound's 57; none added against either parent; against mine
+  B172, B261, B590 go (the sound's own); the joined set is exactly the lines both parents hold.
+- MEASURED on a14fd714, nothing beside it (12:03:03 to 12:11:50 AM MT): tsc --noEmit EXIT 0; `vitest run tests/sim/boss tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts` EXIT 0: 232 files passed, 0 failed; 4,135 passed, 0 failed, 10 skipped, 11 todo of 4,156 (519.23 s).
+  No whole run and no build on this sha (the lead's word: none where the merge moves no file of mine); the last whole run alone is the one on 83192418.
+- THROWN AWAY: a first run on 3bba5804 (tsc EXIT 0 at 11:51:11 PM; vitest begun 11:51:11 PM, killed at 12:00:59 AM unfinished) when the order of 11:57 PM
+  asked for the second merge; nothing is claimed from it but the tsc.
+- Free disk 8.6 G of 25 G (12:03 AM).
+- CORRECTIONS to the section below. (a) Its Q6 is ruled (11:50 PM): a sender whose tick stands in a signature's file is ONE ROW to that file's owner, no
+  edit of mine. (b) My mails of last night to the sound and to the mapper carried "11:50 PM MT" without a fresh read of the clock; the clock stood at 11:49 PM.
+- ROWS SENT at 11:52 PM (low): to J (runnerGateShut; the one call `role.entry?.(...)` in runLoop, answered YES at 11:59 PM, built after my sha that holds
+  the word; the Powder Ring's 'recovery' through `sayBeat` from bombardier.ts, answered YES with the card's own class and a test of exactly once);
+  to the scene (B668 is the scene's); to the mapper (the re-supply, l.370 against the cue B010's row); to SIGNS B (B319 on Lost in the Dust key 3; answered at
+  midnight: export `blink` from skylord.ts, they call it).
+- NOT DONE, next: the lands' 17 senders (red 864de1e4 on a side branch, 18 failed of 25 with src stashed; the mend unmeasured, in no handed sha), the
+  Powder Ring's recovery (B031, B306), the export of `blink`, the pipeline's CART_COINS gap once DV47 is on main.
+
 ## THE OTHER GATE UNBARS (the ruling of 10:11 PM) and THE SENDERS, land 1 and every body's six (the order of 8:58 PM) (Dec 4, 2026, 11:48 PM MT)
 
 Code sha `83192418289755c0210532c8cbd805fa721cdefe` (the whole run and the build are of it); the hand-in is the

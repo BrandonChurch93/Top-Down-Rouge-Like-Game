@@ -9,8 +9,8 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
-import { addHazard, clipsMark, enemyById, firstHit, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
-import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
+import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
+import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, HazardShape, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
 import { ruleCap, ruleInPlay } from '../landrule';
@@ -511,14 +511,46 @@ function askedOf(state: State, act: Act, lock: Lock, tick: number, late = false)
   return out;
 }
 
+/** The mark is not laid on this tick whatever else holds: a mark of the group it waits on has landed (`lay` below says each line). */
+function spentBefore(bag: EliteBag, m: Mark, cast: number): boolean {
+  if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return true;
+  return m.ends > 0 && bag.landed.includes(`${cast}:${m.ends}`);
+}
+
+/**
+ * THE TELLS THAT BEGIN LATER IN A CARD (the mapper's row O925, the second stage; ENEMIES-behaviours.md l.37: "A
+ * tell starts only when the full hurt shape is readable ... Attack attempts ... obscured by UI ... do not enter
+ * wind-up", and it names no first tell). A mark that is due now with a tell of its own begins a tell on this
+ * tick: the Sun-Priestess's split ("the orb pauses 0.76 s projecting its two locked perpendicular 2.20 L Bolt
+ * lines", ENEMIES-elites.md l.286), the Jarl's splinters ("0.78 s tell", l.309), a veteran's Cinder Burst ("a
+ * separately warned ... Landing ring (0.80 s tell", l.411), a veteran Countess's inward ring. The casts of the
+ * marks due whose tell the window does not show whole (`shown`), each shape as it would lie laid now.
+ * The card's first asking read these shapes too, where their place was known (`askedOf`), in the window as it
+ * stood on the card's first tick; the window goes with the rider, so the tell is asked again when it begins.
+ * PICK (l.37 says what does not begin and not what becomes of the rest; each card says what its tell does when
+ * its own check fails: "if Stage 2 re-probe fails, the orb fades harmlessly", l.286; "if route check fails, the
+ * shockwave finishes cleanly without splinters", l.309): a tell the window hides is as one its own check
+ * refused: none of its marks is laid, the card goes on to its end, and nothing of it waits for the window. The
+ * marks of one cast that are due on one tick are one tell ("its two locked ... lines", "locks 3 narrow ...
+ * lines"): all of them or none. To undo: the line of `hid` in `tend`.
+ */
+function hiddenLate(state: State, ctx: Ctx, bag: EliteBag, cards: Card[], due: readonly EliteBag['later'][number][]): number[] {
+  const hid: number[] = [];
+  for (const l of due) {
+    const m = cards[l.card]!.acts[l.act]!.marks[l.mark]!;
+    if (m.cls === null || m.tell <= 0 || hid.includes(l.cast) || spentBefore(bag, m, l.cast)) continue;
+    if (!paintedOf(state, m, l.lock).every((shape) => shown(state, ctx, shape))) hid.push(l.cast);
+  }
+  return hid;
+}
+
 /** Lay one mark of a card as a hazard in its tell. */
 function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
   // "Direct rider impact, a solid boundary wall, or an LA4 Sand Ridge stops the orb cleanly as a harmless
   // termination with NO Stage 2 split" (l.286).
-  if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return;
   // A mark that follows a shot to its end on the floor (l.411, "wherever Orb 3 terminates on visible floor
   // (wall or 5.20 L max range ...)") is not laid when the shot landed on the rider.
-  if (m.ends > 0 && bag.landed.includes(`${cast}:${m.ends}`)) return;
+  if (spentBefore(bag, m, cast)) return;
   const tick = state.clock.tick;
   const laid = shaped(state, m, lock);
   const sweep = laid.motion;
@@ -636,11 +668,15 @@ function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards
     // "Re-checking `EscapeGap` ...; if route check fails, the shockwave finishes cleanly without splinters"
     // (l.309): the marks that ask for themselves are asked together, once, on the tick they would be laid.
     const asks = due.find((l) => cards[l.card]!.acts[l.act]!.marks[l.mark]!.asks === true);
-    const shut = asks !== undefined && !hasRoom(host, e, askedOf(state, cards[asks.card]!.acts[asks.act]!, asks.lock, tick, true));
+    // A tell that begins now, later in its card, begins whole in the window or not at all (`lateShown`): asked
+    // before the way out, so that a tell the window hides asks the frame nothing.
+    const hid = hiddenLate(state, ctx, bag, cards, due);
+    const shut = asks !== undefined && !hid.includes(asks.cast) && !hasRoom(host, e, askedOf(state, cards[asks.card]!.acts[asks.act]!, asks.lock, tick, true));
     for (const l of due) {
       const card = cards[l.card]!;
       const m = card.acts[l.act]!.marks[l.mark]!;
       if (shut && m.asks === true) continue;
+      if (m.tell > 0 && hid.includes(l.cast)) continue;
       lay(state, ctx, e, host, bag, card, m, l.lock, l.cast, false, flockOf(card.acts[l.act]!.marks, l.mark));
     }
   }
@@ -1020,16 +1056,60 @@ function boxRound(s: AnyShape): { x0: number; y0: number; x1: number; y1: number
  * contract lacks it. To undo: the line of `top`.
  * PICK (l.37 and the ruling name no margin past the paint): the painted outline itself: a painted fan that
  * touches the edge from inside begins.
+ * THE HUD'S PARTS OVER THE FIELD (the mapper's row O925; the manager's BUILD-44, 2 and 3; R82): "obscured by
+ * UI" is also a part of the HUD that lies over the field under the strip (the rows of slots). The contract
+ * hands them on the ground now (`hudOverGround`: every member is taken and no name read, as the module's own
+ * guard of a body reads them, ../index.ts `underHud`), and no painted shape of the act lies under one.
+ * PICK (l.37 gives "obscured" no measure, and the parts are rectangles): the box round the painted shape
+ * against each rectangle, a box that only touches one being clear, as the module's guard reads a body's box.
+ * The box is never less than the shape: where a corner of the box lies under a part and the shape's own
+ * outline does not, the card waits though nothing of it is hidden. To undo: the loop over `parts`.
  */
 function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boolean {
   if (!card.whole) return true;
+  // The marks `askedOf` asks the rider's way out for on the act's first tick, each by what it puts on the ground.
+  for (const m of act.marks) {
+    if (m.cls === null || m.ends > 0 || m.asks === true) continue;
+    if (!paintedOf(state, m, lock).every((shape) => shown(state, ctx, shape))) return false;
+  }
+  return true;
+}
+
+/**
+ * What a mark puts on the ground to be read, were it laid on this tick: the shape it is told with, and with it
+ * the footprint it prints where it prints one of its own (`printedOf`; `lay` writes it as Hazard.mark.shape).
+ * A rush, a lash and a strip print "their card's rectangle as the contract's box" (BUILD-36; the lead's order
+ * of Dec 3, 2026, 5:27 PM MT, point 1), square at its ends, and the shape that is told and hurts is the
+ * stand-in inside it, round at its ends (./cards.ts `lane`). The card's shape is the rectangle ("Charge lane",
+ * "Fissure strip": ENEMIES-elites.md l.86, l.109, l.252), so "the full hurt shape" of ENEMIES-behaviours.md
+ * l.37 is read by it: along the ground's axes the two fill one box; on a slant the rectangle's corners lie
+ * past the stand-in's round ends, and a lane whose corner alone lies under the strip is not whole to be read
+ * (the mapper's row O925: the second measure found one such start, a Glamour Spear-Vault). A shot prints the
+ * ground its disk sweeps, which is the shape it is told with: one shape.
+ */
+function paintedOf(state: State, m: Mark, lock: Lock): HazardShape[] {
+  const laid = shaped(state, m, lock);
+  return printedOf(m.form, laid.motion) !== null && laid.line ? [laid.shape, rect(laid.line)] : [laid.shape];
+}
+
+/**
+ * One shape that hurts, as it is painted, is whole in what the window shows on this tick: inside the rectangle
+ * shown, below the top strip, under no part of the HUD (`inFull` above says each line and its PICKS).
+ * It is asked of every tell this hand begins, the first of a card and each that begins later in it (the
+ * mapper's row O925, the second stage; BUILD-44, 3 "then the rest card by card"; ENEMIES-behaviours.md l.37
+ * names no first tell: "A tell starts only when the full hurt shape is readable"): `lateShown` for a mark laid
+ * with a tell of its own while its card is under way, `layPools` for a Troll's pool, the chain for the finish a
+ * rush links into, `died` for the ring of a felled veteran.
+ */
+function shown(state: State, ctx: Ctx, shape: HazardShape): boolean {
   const v = state.view;
   const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
   const paint = ctx.data.number('mark_paint_outset_L');
-  for (const asked of askedOf(state, act, lock, state.clock.tick)) {
-    // The box round the whole shape, a hole filled (wholeOf: its reach is what the window must show).
-    const b = boxRound(wholeOf(asked.shape));
-    if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
+  // The box round the whole shape, a hole filled (wholeOf: its reach is what the window must show).
+  const b = boxRound(wholeOf(shape));
+  if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
+  for (const p of hudOverGround(state)) {
+    if (b.x1 + paint > p.x && b.x0 - paint < p.x + p.w && b.y1 + paint > p.y && b.y0 - paint < p.y + p.h) return false;
   }
   return true;
 }
@@ -1120,6 +1200,13 @@ function layPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   for (const p of order) {
     if (poolsInPlay(state, pool) >= cap || laid === most) return;
     if (!siteFree(state, ctx, bag, p, pool.r)) continue;
+    // A pool is a tell of its own ("each legal pool locks a fixed 1.00 L diameter crimson acid-crest Landing
+    // ring with a 0.74 s tell", l.177; a veteran's spill, "separately warned", l.192), so it begins whole in
+    // the window or not at all (ENEMIES-behaviours.md l.37; O925, the second stage; `shown`).
+    // PICK (l.177 names the spots "skipped by cap or site checks" and l.37 none of them): a spot whose
+    // painted ring the window does not show whole is a spot skipped, as one its site refuses, and the next
+    // spot of the order is asked. To undo: this line.
+    if (!shown(state, ctx, { kind: 'circle', x: p.x, y: p.y, r: pool.r })) continue;
     const liveAt = tick + pool.tell;
     const endAt = liveAt + pool.live;
     // "Obeying `LandRule.SiteRest` 1.50 s, no overlap and `EscapeGap` 2.1 L" (l.177): a pool that would
@@ -1748,11 +1835,14 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         bag.until = from + (next.rest ?? card.rest);
         k.st = 'recover';
         k.until = bag.until;
-      } else if (card.chain && look.d <= card.chain.within && hasRoom(host, e, askedOf(state, cards[card.chain.to]!.acts[0]!, lockOn(state, e), from + card.chain.rest))) {
+      } else if (card.chain && look.d <= card.chain.within && inFull(state, ctx, cards[card.chain.to]!, cards[card.chain.to]!.acts[0]!, lockOn(state, e)) && hasRoom(host, e, askedOf(state, cards[card.chain.to]!.acts[0]!, lockOn(state, e), from + card.chain.rest))) {
         // "0.25 s pivot beat if linking straight into X-Cleave Finish (only if rider is within 2.50 L and
         // safe route holds); otherwise 0.68 s standalone Recovery" (l.376). PICK (the finish locks when its
         // pivot is over, the choice of the pivot is made here): the way out is asked on this tick, of the
         // finish as it would lie were it locked now. To undo: ask it on the tick the chain begins.
+        // The finish's tell is a tell (ENEMIES-behaviours.md l.37; O925, the second stage): its whole shape
+        // in the window is asked here as the way out is, of the finish as it would lie were it locked now,
+        // and again on the tick it locks (the 'chain' below).
         bag.st = 'chain';
         bag.until = from + card.chain.rest;
         k.st = 'recover';
@@ -1777,8 +1867,17 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         recover(state, ctx, e, host, bag, card, tick);
       }
     } else if (bag.st === 'chain' && tick >= bag.until) {
-      bag.first = bag.card;
-      beginCard(state, ctx, e, host, bag, cards, card.chain!.to, lockOn(state, e));
+      // The finish locks now, and its tell begins whole in the window or not at all (ENEMIES-behaviours.md
+      // l.37; O925, the second stage; `inFull`).
+      // PICK (l.376 gives the rush two ends, the pivot into the finish or "otherwise 0.68 s standalone
+      // Recovery", and no third for a finish refused when its pivot is over): the rush ends in its standalone
+      // Recovery, counted from the tick its strike ended, the pivot's beat a part of it. To undo: `from` here.
+      const lock = lockOn(state, e);
+      const to = cards[card.chain!.to]!;
+      if (inFull(state, ctx, to, to.acts[0]!, lock)) {
+        bag.first = bag.card;
+        beginCard(state, ctx, e, host, bag, cards, card.chain!.to, lock);
+      } else recover(state, ctx, e, host, bag, card, bag.until - card.chain!.rest);
     } else if (bag.st === 'recover' && tick >= bag.until) {
       // "`Cooldown` 7.50 s after zone expires" (l.272): a card whose effect stays counts its cooldown from the
       // later of its recovery's end and the effect's end.
@@ -2070,6 +2169,15 @@ export const elites: Hand = {
       const h = hazardOf(state, rec.id);
       if (h) h.phase = 'spent';
     }
+    // The ring is a tell ("warns a 1.10 L radius double-rimmed crimson Landing ring (0.90 s tell", l.390), so
+    // it begins whole in the window or not at all (ENEMIES-behaviours.md l.37; O925, the second stage;
+    // `shown`): asked before the place and the way out, so that a ring the window hides asks the frame nothing.
+    // PICK (l.390: "skipped cleanly on arena clear, withdrawal or blocked exit, leaving ordinary death art
+    // harmless", and "a visible Level 6 Dread Champion"; l.37 names no card): a ring whose paint the window
+    // does not show whole is skipped as cleanly, and never waits. The ring is read whole, not as the walls
+    // cut it (`clip`): a ring a wall cuts short of the window's edge is skipped though its drawn part is
+    // shown. To undo: this line.
+    if (!shown(state, ctx, shape)) return;
     const follow = host.follow;
     const init: Omit<Hazard, 'id'> = {
       ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: d.cls, phase: 'tell', shape,
