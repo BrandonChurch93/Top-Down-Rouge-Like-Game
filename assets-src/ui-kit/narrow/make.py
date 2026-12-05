@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The kit's pictures that are wider than the most a side may be, baked narrower: for every original of kit.json
-whose file is over `SIDE_MOST` of pipeline/art/ui_kit.mjs, a file of the same name in this folder that is exactly
-that wide. Nothing is generated: the original is read, and the original is never written.
+whose file is over `SIDE_MOST` of pipeline/art/ui_kit.mjs (the data's setting `shipped_picture_side_max_px`, read
+from src/data/settings.json by the name the script gives; addendum 028, rule 7), a file of the same name in this
+folder that is exactly that wide. Nothing is generated: the original is read, and the original is never written.
 
     python3 assets-src/ui-kit/narrow/make.py            writes the narrowed pictures, the masks and narrow.json
     python3 assets-src/ui-kit/narrow/make.py --check    writes nothing; exit 1 when a file or narrow.json is not
@@ -42,7 +43,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(SRC))
 SCRIPT = 'pipeline/art/ui_kit.mjs'
-SIDE_NAME = 'SIDE_MOST'
+SIDE_NAME = 'SIDE_NAME'
+DATA = 'src/data/settings.json'
 FOLDER = 'narrow'
 INDEX = 'narrow.json'
 WELLS = 'wells/wells.json'
@@ -59,10 +61,13 @@ def sha256(b):
 
 def side():
     text = open(os.path.join(ROOT, SCRIPT), encoding='utf8').read()
-    m = re.search(r'^export const %s = (\d+);' % SIDE_NAME, text, re.M)
+    m = re.search(r"^export const %s = '([a-z_]+)';" % SIDE_NAME, text, re.M)
     if not m:
         raise SystemExit(f'{SCRIPT} names no {SIDE_NAME}')
-    return int(m.group(1))
+    row = json.load(open(os.path.join(ROOT, DATA), encoding='utf8')).get(m.group(1))
+    if not row or row.get('kind') != 'number' or row.get('unitInValue') != 'px' or not isinstance(row.get('value'), int):
+        raise SystemExit(f'{DATA} holds no {m.group(1)} that is a whole number of px')
+    return row['value']
 
 
 def encode(img, ext):

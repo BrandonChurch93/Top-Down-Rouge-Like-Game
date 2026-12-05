@@ -35,8 +35,18 @@ const veteran = (): Bed => {
 const cards = (bed: Bed) => eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, true).filter((c) => c.elite === NAME);
 const death = (bed: Bed) => cards(bed).find((c) => c.death !== null)!.death!;
 const rings = (bed: Bed): Hazard[] => bed.state.hazards.filter((h) => h.own['stays'] === true && h.phase !== 'spent');
-/** The i-th of a row of places far from the rider, the rings of which stand clear of one another. */
-const far = (bed: Bed, i: number) => ({ x: bed.state.rider.pos.x + eliteNumber(RUSH, 'range_L') * (i + 2), y: bed.state.rider.pos.y });
+/**
+ * The i-th of a column of places far from the rider, the rings of which stand clear of one another and each
+ * whole in the window: two of his rush's ranges ahead of the rider, the first level with him and each two
+ * after it a range farther up and down the column. (They stood in a row away from him, all but the first
+ * past the window's side: a ring the window does not show whole is skipped now, ENEMIES-behaviours.md l.37,
+ * the mapper's row O925, ./cards-window.test.ts.)
+ */
+const far = (bed: Bed, i: number) => {
+  const range = eliteNumber(RUSH, 'range_L');
+  const steps = Math.ceil(i / 2);
+  return { x: bed.state.rider.pos.x + range + range, y: bed.state.rider.pos.y + (i % 2 === 1 ? steps : -steps) * range };
+};
 const put = (bed: Bed, i: number): Enemy => bed.put(idByName(NAME).id, 'namedElite', far(bed, i));
 /** He is in the tell of a card of his, its place held. */
 const inTell = (bed: Bed): Enemy => {
