@@ -98,8 +98,10 @@ export interface PictureSink extends PartSink {
    * turn, a box of the ground). The scene's own, for a standing solid that gives way (layItem; give-way.ts):
    * no word of src/contracts/world.ts, and no painter is handed it. Absent: a sink that cannot cut a
    * picture; the whole picture is then laid at the least strength of its pieces.
+   * `cutFoot`: the picture's own twelfth number (src/contracts/world.ts, WorldSink.picture), handed on with each
+   * of its pieces: of the box only what lies over the cut is laid. Absent or 0: the box whole.
    */
-  part?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number): void;
+  part?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number, cutFoot?: number): void;
   /**
    * A frame's SHAPE in one colour, made at the draw (the lead's order of Dec 4, 2026, 1:21 PM MT, the flash of
    * a struck body made at the draw; flat-picture.ts): the frame's own alpha in the colour `rgb` at the
@@ -1361,12 +1363,12 @@ function strengthOf(g: GiveWay, part: GivePart, c: number): number {
  * the whole picture at the least strength of the columns (in the solid's own place) or the greatest (the
  * part laid after the knight): never more of a solid over what lies behind it than its columns say.
  */
-function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean | undefined): void {
+function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean | undefined, cutFoot: number | undefined): void {
   const over = part === 'over';
   if (!s.part || rot !== g.rot) {
     let k = strengthOf(g, part, 0);
     for (let c = 1; c < g.n; c++) k = over ? Math.max(k, strengthOf(g, part, c)) : Math.min(k, strengthOf(g, part, c));
-    if (k > 0) s.picture(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, add);
+    if (k > 0) s.picture(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, add, cutFoot);
     return;
   }
   // From the frame of `g` (turned about the solid's place) to the picture's own (turned about its place):
@@ -1392,18 +1394,18 @@ function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: nu
     c = to;
     if (whole) {
       // Whole from top to bottom: one piece.
-      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x0, -Infinity, x1, Infinity);
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x0, -Infinity, x1, Infinity, cutFoot);
       continue;
     }
     // The foot, whole, in the solid's own place.
-    if (!over) s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x0, line, x1, Infinity);
+    if (!over) s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x0, line, x1, Infinity, cutFoot);
     // The ramp over it, from the foot up.
     for (let i = 1; i <= FOOT_RAMP_STEPS; i++) {
       const strength = over ? rampOver(k, i) : rampUnder(k, i);
-      if (strength > 0 && step > 0) s.part(frame, x, y, sx, sy, rot, tint, alpha * strength, ax, ay, lay, x0, line - i * step, x1, line - (i - 1) * step);
+      if (strength > 0 && step > 0) s.part(frame, x, y, sx, sy, rot, tint, alpha * strength, ax, ay, lay, x0, line - i * step, x1, line - (i - 1) * step, cutFoot);
     }
     // The rest, at the column's strength.
-    if (k > 0) s.part(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, lay, x0, -Infinity, x1, line - FOOT_RAMP_STEPS * step);
+    if (k > 0) s.part(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, lay, x0, -Infinity, x1, line - FOOT_RAMP_STEPS * step, cutFoot);
   }
 }
 
@@ -1424,10 +1426,12 @@ function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
     // `picture`, which is cut (PictureSink.shapeOf, absent). No solid's painter lays a shape today.
     sink.shapeOf = undefined;
     sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => { if (made.part !== 'over') s.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1); };
-    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => {
+    // The twelfth number, `cutFoot` (src/contracts/world.ts, WorldSink.picture), is handed on with the picture
+    // and with every piece of it: a picture that sinks (the floors' pike row) sinks where it gives way too.
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
       made.seen++;
-      if (made.seen >= made.give.pictures) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
-      else if (made.part !== 'over') s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
+      if (made.seen >= made.give.pictures) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+      else if (made.part !== 'over') s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
     };
     made.sink = sink as PictureSink;
     cutters.set(s, made);
@@ -1455,8 +1459,8 @@ function thinBy(s: PictureSink, left: number): PictureSink {
     const sink = Object.create(s) as { add: PictureSink['add']; wash: PictureSink['wash']; picture: PictureSink['picture']; part: PictureSink['part']; shapeOf: PictureSink['shapeOf'] };
     sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.add(shape, x, y, sx, sy, rot, colour, alpha * made.left, p0, p1);
     if (s.wash) sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.wash!(shape, x, y, sx, sy, rot, colour, alpha * made.left, p0, p1);
-    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * made.left, ax, ay, add);
-    if (s.part) sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => made.into.part!(frame, x, y, sx, sy, rot, tint, alpha * made.left, ax, ay, add, x0, y0, x1, y1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * made.left, ax, ay, add, cutFoot);
+    if (s.part) sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => made.into.part!(frame, x, y, sx, sy, rot, tint, alpha * made.left, ax, ay, add, x0, y0, x1, y1, cutFoot);
     if (s.shapeOf) sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => made.into.shapeOf!(frame, x, y, sx, sy, rot, rgb, alpha * made.left, ax, ay, add);
     made.sink = sink as PictureSink;
     thinners.set(s, made);

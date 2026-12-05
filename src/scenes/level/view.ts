@@ -302,15 +302,20 @@ export class LevelView implements LevelScene {
   private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']> } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
-    // The twelfth number, `cutFoot` (cutFootOf below): the contract's word on agent/contract-t48, read here
-    // before it is on main; a call with eleven numbers is as it was.
+    // The twelfth number, `cutFoot` (cutFootOf below; src/contracts/world.ts, WorldSink.picture): a call with
+    // eleven numbers is as it was.
     picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add = false, cutFoot?: number) => {
       if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
       else this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false);
     },
     // A frame's shape in one colour, made at the draw (table.ts, PictureSink.shapeOf; flat-picture.ts).
     shapeOf: (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add, true),
-    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1),
+    // A piece of a picture that is cut at its foot (table.ts, layCut hands the picture's `cutFoot` on): of the
+    // box only what lies over the cut.
+    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => {
+      if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot, x0, y0, x1, y1);
+      else this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1);
+    },
     // Of the list that is being laid (kit/REQUESTS.md R50; in-mark.ts).
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
     markOver: (x0, y0, x1, y1) => markOver(this.marksLaying(), x0, y0, x1, y1, this.markOutset),
@@ -1240,19 +1245,24 @@ export class LevelView implements LevelScene {
    * lies when the frame is drawn whole ... 1 or more: nothing is drawn." Laid as a piece (`piece`): the
    * frame's rows from its top down to the cut, every column, so nothing is moved, scaled or stretched.
    * A frame that lies turned in its sheet is laid whole, as a piece of it is ("more is seen, never less").
-   * A wrapper of the scene that hands a painter's call on (table.ts: a solid that gives way, a dimmed
-   * thing) does not say the number yet, and the frame is then whole: the contract's own leave, until the
-   * word is on main.
+   * A wrapper of the scene that hands a painter's call on (table.ts: a solid that gives way, a thing that
+   * thins) hands the number on with it; a solid that gives way with each of its pieces, whose box (x0, y0) to
+   * (x1, y1), of the picture's own frame, is then held to the rows that stay. No box: the whole frame.
    */
-  private cutFootOf(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, cutFoot: number): void {
+  private cutFootOf(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, cutFoot: number, x0 = -Infinity, y0 = -Infinity, x1 = Infinity, y1 = Infinity): void {
     if (cutFoot >= 1 || sx === 0 || sy === 0) return;
     const texture = frameOf(name);
     if (!texture || !(texture.height > 0)) return;
     const h = texture.orig.height;
     const py = (ay ?? texture.defaultAnchor?.y ?? 0.5) * h;
     const ky = sy / h;
-    // The rows that stay, on the picture's own ground: from the frame's top to the cut (a mirrored picture runs the other way; `piece` holds the box to the frame).
-    this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, -Infinity, y - py * ky, Infinity, y + (h * (1 - cutFoot) - py) * ky);
+    // The rows that stay, on the picture's own ground: from the frame's top to the cut (a mirrored picture runs the other way).
+    const top = y - py * ky;
+    const cut = y + (h * (1 - cutFoot) - py) * ky;
+    const from = Math.max(Math.min(top, cut), Math.min(y0, y1));
+    const to = Math.min(Math.max(top, cut), Math.max(y0, y1));
+    if (!(to > from)) return;
+    this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, from, x1, to);
   }
 
   /**
