@@ -9,7 +9,7 @@
 import * as world from '../index';
 import * as bodies from '../bodies/index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
-import { behaviourAttackNumber, enemyAttackNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { behaviourAttackNumber, enemyAttackNumber, kitCardNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
 import type { BehaviourAttackCard, EnemyAttackCard } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
@@ -30,6 +30,8 @@ import type { StatusFacts, StatusLook } from './status';
 import { SWING_KIND, hookSwing } from './swing';
 import type { HookLook, SwingFacts } from './swing';
 import { RALLY_LOOK, rallyAura } from './banner';
+import { KEGS, KEG_KIND, KEG_LOOKS, kegBlastLife, kegPainter } from './kegs';
+import type { KegFacts } from './kegs';
 import { shotPainter } from './shots';
 import { unbrokenWave } from './unbroken';
 import { shapeLines } from './weapons';
@@ -380,6 +382,26 @@ export function hookSwingPainter(book: FrameBook, look?: HookLook): WorldPainter
 /** The painter of the scene's `trace`: nothing (see `installEffects`). */
 export const noTrace: WorldPainter = () => undefined;
 
+/**
+ * What the kegs' painters need of the game's numbers (kegs.ts, KegFacts), each read by name: the plan's shadow of a
+ * shot; the paw over the Powder-Badger's ground point (a boss's body radius, by the look's pick K0); the ticks of the
+ * Keg Lob's strike (game-plan/ENEMIES-bosses.md l.377, Card Bo1 Strike, "0.15 s"); the breadth of the Fuse Roll's
+ * lane (l.386, Card Bo2 Tell), which is the breadth the rules hurt with on the keg's way (src/sim/boss/bombardier.ts).
+ */
+export function kegFacts(): KegFacts {
+  return {
+    shadowAlpha: settingNumber('shot_shadow_alpha'),
+    pawUpL: KEGS.pawRadii * settingNumber('enemy_boss_body_radius_L'),
+    strikeTicks: Math.max(1, ticksOf(kitCardNumber('Bo1', 'Strike', 'time_s'))),
+    laneWideL: kitCardNumber('Bo2', 'Tell', 'wide_L'),
+  };
+}
+
+/** The ticks the scene lists a keg's blast for (the look `keg_blast`; its `t` is the share of them that is spent). */
+export function kegBlastLifeTicks(): number {
+  return kegBlastLife(kegFacts().strikeTicks);
+}
+
 /** What the sheets give (src/world/index.ts): read where it stands, so this file builds before and after. */
 interface Sheets {
   paint?(pack: string, kind: WorldKind, look: string, form: string, painter: WorldPainter): void;
@@ -416,6 +438,13 @@ export function installEffects(register: Sheets = world as Sheets): number {
   paint(PACK, 'trace', any, any, noTrace);
   // The field's small lights.
   for (const look of RING_LOOKS) paint(PACK, 'ring', look, any, ringPainter(look, frameInfo));
+  // The Powder-Badger's kegs (kegs.ts; the lead's rulings of Dec 5, 2026, 8:21, 9:10 and 9:29 AM MT; the kind and the
+  // four looks are the scene builder's words of 10:12 AM, from the scene's T49 on: on a tree before it no item carries
+  // them and the lines answer nothing). PICK: the lines are named for the pack every land shares although the kegs'
+  // frames lie in land 1's (assets-src/fx-keg/part.json): a line of a look outranks the death's line of every look
+  // above, so a keg is never painted as a death where its frames do not stand; there each painter finds no frame
+  // and lays nothing, and the rules' own ring and lane stand as the scene draws them.
+  for (const look of KEG_LOOKS) paint(PACK, KEG_KIND, look, any, kegPainter(look, frameInfo, kegFacts) as WorldPainter);
   // The three marks of a body the scene laid by its own code (R62). The kind is a word of the contract from
   // SCENE 29 on; on a tree before it no item of the kind is listed and the lines answer nothing.
   for (const look of STATUS_LOOKS) paint(PACK, STATUS_KIND as WorldKind, look, any, statusPainter(look, frameInfo));
@@ -434,7 +463,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
 }
 
 export { PART };

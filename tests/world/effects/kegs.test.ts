@@ -1,0 +1,366 @@
+// THE BOMBARDIER'S KEGS (src/world/effects/kegs.ts): the keg in the air, the keg set on the ground, the blast and
+// the rolling keg. The lead's rulings of Dec 5, 2026 (9:10 AM MT: "the splinters turned and mirrored by the blast's
+// own id so that two blasts side by side are never the same picture"; 9:29 AM: "the rolling keg a quarter larger
+// than the standing one ... WITH ONE BOUND: its drawn breadth is never broader than the breadth the rules hurt with
+// on its way ... end on the light at the lid's upper rim and no spark over the lid"). Every part the painters ask
+// of the sink is read back here. The numbers of the things are the test's own, none of the game.
+import { describe, expect, it } from 'vitest';
+import type { WorldSink } from '../../../src/contracts/world';
+import { kitCardNumber, settingNumber } from '../../../src/data/index';
+import { ticksOf } from '../../../src/sim/contract/ticks';
+import { PACK, installEffects, kegBlastLifeTicks, kegFacts } from '../../../src/world/effects/index';
+import { KEGS, KEG_FLASH, KEG_KIND, KEG_LOOKS, KEG_PART, kegPainter, KEG_PUFFS, KEG_ROLL_FRAMES, KEG_SPLINTERS, blastSeed, blastSplinters, kegBlast, kegBlastLife, kegLob, kegLobAt, kegRoll, kegRollAt, kegRollBroadest, kegRollScale, kegRollView, kegSet } from '../../../src/world/effects/kegs';
+import type { FrameBook } from '../../../src/world/effects/steel';
+
+type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
+type Pic = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean };
+
+function sinkOf(now: number, flashing?: string): { sink: WorldSink; parts: Part[]; pics: Pic[] } {
+  const parts: Part[] = [], pics: Pic[] = [];
+  const sink = {
+    now, flashing,
+    add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha }); },
+    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, _ax?: number, _ay?: number, add?: boolean) => { pics.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true }); },
+  };
+  return { sink: sink as unknown as WorldSink, parts, pics };
+}
+
+/** The test's own sizes of the pictures, in L: a standing keg, a view side on (broader than tall), a view end on (taller than broad). */
+const STAND = { wL: 0.4, hL: 0.45, ax: 0.5, ay: 1 };
+const SIDE = { wL: 0.44, hL: 0.37, ax: 0.5, ay: 0.5 };
+const END = { wL: 0.41, hL: 0.45, ax: 0.5, ay: 0.5 };
+const held: FrameBook = (name) => {
+  if (name === `${KEG_PART}/stand-1`) return STAND;
+  if (name.startsWith(`${KEG_PART}/side-`)) return SIDE;
+  if (name.startsWith(`${KEG_PART}/end-`)) return END;
+  if (name.startsWith(`${KEG_PART}/splinter-`)) return { wL: 0.1, hL: 0.2, ax: 0.5, ay: 0.5 };
+  if ((KEG_PUFFS as readonly string[]).includes(name)) return { wL: 2, hL: 2.2, ax: 0.5, ay: 0.5 };
+  if (name.startsWith('fx-steel/spark-')) return { wL: 1, hL: 1, ax: 0.5, ay: 0.5 };
+  return null;
+};
+const none: FrameBook = () => null;
+const SHADOW = 0.3;
+const RING = 1.4;
+const STRIKE = 9;
+const TURN = Math.PI * 2;
+const sparks = (p: Pic[]): Pic[] => p.filter((x) => x.frame.startsWith('fx-steel/'));
+const splinters = (p: Pic[]): Pic[] => p.filter((x) => x.frame.startsWith(`${KEG_PART}/splinter-`));
+const key = (p: Pic[]): string => JSON.stringify(p.map((x) => [x.frame, Math.round(x.x * 1e4), Math.round(x.y * 1e4), Math.round(x.sx * 1e4), Math.round(x.rot * 1e4)]));
+
+describe('the keg in the air and the keg set on the ground', () => {
+  it('lays nothing and answers false while the pack holds no keg', () => {
+    const { sink, parts, pics } = sinkOf(0);
+    expect(kegLob(sink, none, { id: 1, from: { x: 0, y: 0, up: 1 }, to: { x: 3, y: 1 }, ringL: RING, share: 0.5 }, SHADOW)).toBe(false);
+    expect(kegSet(sink, none, { id: 1, at: { x: 0, y: 0 } }, SHADOW)).toBe(false);
+    expect(kegBlast(sink, none, { id: 1, at: { x: 0, y: 0 }, ringL: RING, ago: 1, strikeTicks: STRIKE })).toBe(false);
+    expect(kegRoll(sink, none, { id: 1, front: { x: 0, y: 0 }, way: 0, rolled: 0, laneWideL: 1 }, SHADOW)).toBe(false);
+    expect(parts.length + pics.length).toBe(0);
+  });
+
+  it('leaves at the height it was thrown from, lands on the ring\'s middle on its foot, and is highest and largest half way', () => {
+    const lob = { id: 1, from: { x: 1, y: 2, up: 0.8 }, to: { x: 4, y: 3 }, ringL: RING };
+    const a = kegLobAt({ ...lob, share: 0 }), m = kegLobAt({ ...lob, share: 0.5 }), z = kegLobAt({ ...lob, share: 1 });
+    expect([a.x, a.y, a.height, a.scale]).toEqual([1, 2 - 0.8, 0.8, 1]);
+    expect([z.x, z.y, z.height, z.scale]).toEqual([4, 3, 0, 1]);
+    expect(m.height).toBeCloseTo(0.4 + KEGS.peakOfRing * RING, 9);
+    expect(m.scale).toBeCloseTo(1 + KEGS.nearer, 9);
+    // a whole number of turns: it lands as it stands
+    expect(Number.isInteger(KEGS.turns)).toBe(true);
+    expect(Math.abs(Math.sin(z.rot))).toBeLessThan(1e-9);
+    expect(Math.cos(z.rot)).toBeCloseTo(1, 9);
+    // thrown to the left it turns the other way
+    expect(kegLobAt({ ...lob, to: { x: -4, y: 3 }, share: 0.25 }).rot).toBeCloseTo(-kegLobAt({ ...lob, share: 0.25 }).rot, 9);
+  });
+
+  it('draws the standing keg about its middle on the arc, its shadow on the ring\'s middle growing with the tell, the fuse and its light by code', () => {
+    const lob = { id: 1, from: { x: 1, y: 2, up: 0.8 }, to: { x: 4, y: 3 }, ringL: RING };
+    const early = sinkOf(0), late = sinkOf(0);
+    expect(kegLob(early.sink, held, { ...lob, share: 0.1 }, SHADOW)).toBe(true);
+    expect(kegLob(late.sink, held, { ...lob, share: 0.9 }, SHADOW)).toBe(true);
+    for (const [s, share] of [[early, 0.1], [late, 0.9]] as const) {
+      const at = kegLobAt({ ...lob, share });
+      const keg = s.pics.find((p) => p.frame === `${KEG_PART}/stand-1`)!;
+      expect([keg.x, keg.y]).toEqual([at.x, at.y]);
+      expect(keg.sx).toBeCloseTo(STAND.wL * at.scale, 9);
+      expect(keg.rot).toBe(at.rot);
+      const discs = s.parts.filter((p) => p.shape === 'disc' && p.x === 4 && p.y === 3);
+      expect(discs.length).toBe(KEGS.shadowDiscs);
+      expect(s.parts.filter((p) => p.shape === 'box').length).toBe(1);
+      expect(s.parts.filter((p) => p.colour === KEGS.flameWarm).length).toBe(1);
+      expect(sparks(s.pics).length).toBe(1);
+    }
+    const breadth = (p: Part[]): number => Math.max(...p.filter((x) => x.shape === 'disc' && x.x === 4 && x.y === 3).map((x) => x.sx));
+    expect(breadth(late.parts)).toBeGreaterThan(breadth(early.parts));
+  });
+
+  it('set on the ground it stands on its foot at its place, upright, with its shadow, its fuse and its light', () => {
+    const { sink, parts, pics } = sinkOf(0);
+    expect(kegSet(sink, held, { id: 2, at: { x: 5, y: 6 } }, SHADOW)).toBe(true);
+    const keg = pics.find((p) => p.frame === `${KEG_PART}/stand-1`)!;
+    // the frame's own anchor (its foot) on the ground point
+    expect(keg.x).toBe(5);
+    expect(keg.y + STAND.hL / 2).toBeCloseTo(6, 9);
+    expect(keg.rot).toBe(0);
+    expect(parts.filter((p) => p.shape === 'disc' && p.x === 5 && p.y === 6).length).toBe(KEGS.shadowDiscs);
+    expect(parts.filter((p) => p.shape === 'box').length).toBe(1);
+  });
+
+  it('alone (a sheet\'s measuring still) it is the keg\'s own picture and nothing else', () => {
+    const { sink, parts, pics } = sinkOf(0);
+    kegSet(sink, held, { id: 2, at: { x: 5, y: 6 } }, SHADOW, true);
+    kegLob(sink, held, { id: 1, from: { x: 1, y: 2, up: 0.8 }, to: { x: 4, y: 3 }, ringL: RING, share: 0.4 }, SHADOW, true);
+    kegRoll(sink, held, { id: 3, front: { x: 0, y: 0 }, way: 0.3, rolled: 1, laneWideL: 1 }, SHADOW, true);
+    expect(parts.length).toBe(0);
+    expect(pics.length).toBe(3);
+  });
+
+  it('under flashing off the light stands still and no spark is laid; reduced: the spark is plain paint, not added light', () => {
+    const off = sinkOf(4, 'off'), reduced = sinkOf(4, 'reduced'), on = sinkOf(4);
+    for (const s of [off, reduced, on]) kegSet(s.sink, held, { id: 2, at: { x: 5, y: 6 } }, SHADOW);
+    expect(sparks(off.pics).length).toBe(0);
+    expect(off.parts.filter((p) => p.colour === KEGS.flameWarm).length).toBe(1);
+    expect(sparks(reduced.pics).map((p) => [p.add, p.alpha])).toEqual([[false, KEGS.flashReduced]]);
+    expect(sparks(on.pics).map((p) => [p.add, p.alpha])).toEqual([[true, 1]]);
+    const warmAt = (now: number, flashing?: string): number => { const s = sinkOf(now, flashing); kegSet(s.sink, held, { id: 2, at: { x: 5, y: 6 } }, SHADOW); return s.parts.find((p) => p.colour === KEGS.flameWarm)!.sx; };
+    expect(warmAt(0)).not.toBe(warmAt(KEGS.flameBeat));
+    expect(warmAt(0, 'off')).toBe(warmAt(KEGS.flameBeat, 'off'));
+  });
+});
+
+describe('the blast', () => {
+  const blast = (id: number, ago: number, flashing?: string): Pic[] => { const s = sinkOf(0, flashing); kegBlast(s.sink, held, { id, at: { x: 0, y: 0 }, ringL: RING, ago, strikeTicks: STRIKE }); return s.pics; };
+
+  it('lives the strike\'s time times the look\'s lives and lays nothing after', () => {
+    const life = kegBlastLife(STRIKE);
+    expect(life).toBe(STRIKE * KEGS.blastLives);
+    expect(blast(1, life - 1).length).toBeGreaterThan(0);
+    const s = sinkOf(0);
+    expect(kegBlast(s.sink, held, { id: 1, at: { x: 0, y: 0 }, ringL: RING, ago: life, strikeTicks: STRIKE })).toBe(false);
+    expect(kegBlast(s.sink, held, { id: 1, at: { x: 0, y: 0 }, ringL: RING, ago: -1, strikeTicks: STRIKE })).toBe(false);
+    expect(s.pics.length).toBe(0);
+  });
+
+  it('throws every splinter of the part once, each its own way', () => {
+    for (const id of [0, 1, 7, 12345]) {
+      const list = blastSplinters(id);
+      expect(list.map((s) => s.piece).sort((a, b) => a - b)).toEqual(Array.from({ length: KEG_SPLINTERS }, (_, i) => i + 1));
+      expect(new Set(list.map((s) => Math.round((((s.way % TURN) + TURN) % TURN) * 1e6))).size).toBe(KEG_SPLINTERS);
+    }
+    expect(splinters(blast(3, 4)).length).toBe(KEG_SPLINTERS);
+  });
+
+  it('two blasts side by side are never the same picture: no two of sixty ids that follow each other lay the same splinters or the same smoke (the draft of the sheets turned a blast by its id modulo 2 and 3: six pictures in all)', () => {
+    for (const from of [0, 1000, 9007199254740000]) {
+      const seen = new Map<string, number>();
+      for (let id = from; id < from + 60; id++) {
+        for (const ago of [0, STRIKE, STRIKE * 3]) {
+          const all = blast(id, ago);
+          const k = `${ago}:${key(splinters(all))}`;
+          expect(seen.has(k), `ids ${seen.get(k)} and ${id} at ${ago}`).toBe(false);
+          seen.set(k, id);
+          const smoke = `smoke${ago}:${key(all.filter((p) => (KEG_PUFFS as readonly string[]).includes(p.frame)))}`;
+          expect(seen.has(smoke), `smoke of ids ${seen.get(smoke)} and ${id} at ${ago}`).toBe(false);
+          seen.set(smoke, id);
+        }
+      }
+    }
+  });
+
+  it('neighbours are mirrored against each other and stand at least a fifth of a turn apart', () => {
+    for (let id = 0; id < 200; id++) {
+      const a = blastSeed(id), b = blastSeed(id + 1);
+      expect(a.mirror).toBe(-b.mirror);
+      const apart = Math.abs(Math.atan2(Math.sin(a.turn - b.turn), Math.cos(a.turn - b.turn)));
+      expect(apart).toBeGreaterThan(TURN / 5);
+    }
+    // the same id is the same picture on every tick and on every machine
+    expect(blastSeed(41)).toEqual(blastSeed(41));
+    expect(key(blast(41, 5))).toBe(key(blast(41, 5)));
+  });
+
+  it('flashes with the strike alone: none after it, none under flashing off, plain paint at the reduced share under reduced', () => {
+    expect(sparks(blast(1, 0)).map((p) => p.add)).toEqual([true]);
+    expect(sparks(blast(1, STRIKE)).length).toBe(0);
+    expect(sparks(blast(1, 0, 'off')).length).toBe(0);
+    expect(sparks(blast(1, 0, 'reduced')).map((p) => [p.add, p.alpha <= KEGS.flashReduced])).toEqual([[false, true]]);
+    // and the smoke and the splinters stand under every setting
+    expect(splinters(blast(1, 0, 'off')).length).toBe(KEG_SPLINTERS);
+  });
+
+  it('keeps every splinter inside the ring and thins the smoke to nothing at the end', () => {
+    const life = kegBlastLife(STRIKE);
+    for (const id of [2, 3]) for (let ago = 0; ago < life; ago++) for (const p of splinters(blast(id, ago))) expect(Math.hypot(p.x, p.y / KEGS.splinterFlat)).toBeLessThanOrEqual(RING * (KEGS.splinterTo + KEGS.hop / KEGS.splinterFlat) + 1e-9);
+    const last = blast(2, life - 1).filter((p) => (KEG_PUFFS as readonly string[]).includes(p.frame));
+    expect(Math.max(...last.map((p) => p.alpha))).toBeLessThan(0.1);
+  });
+});
+
+describe('the rolling keg', () => {
+  const ways16 = Array.from({ length: 16 }, (_, i) => (TURN * i) / 16);
+
+  it('rolls end on to the left and to the right, side on up and down, and is never turned more than an eighth of a turn', () => {
+    expect(kegRollView(0, 0)).toEqual({ view: 'end', frame: 0, rot: 0, fuse: 0 });
+    expect(kegRollView(Math.PI, 0).view).toBe('end');
+    expect(kegRollView(Math.PI / 2, 0)).toEqual({ view: 'side', frame: 0, rot: 0, fuse: -1 });
+    expect(kegRollView(-Math.PI / 2, 0).fuse).toBe(1);
+    for (const w of ways16) expect(Math.abs(kegRollView(w, 0).rot)).toBeLessThanOrEqual(Math.PI / 4 + 1e-9);
+  });
+
+  it('shows its frames one after the other as it rolls on, and the other way about when it rolls back or up', () => {
+    const on = [0, 1, 2, 3].map((s) => kegRollView(0, s).frame), back = [0, 1, 2, 3].map((s) => kegRollView(Math.PI, s).frame);
+    expect(on).toEqual([0, 1, 2, 0]);
+    expect(back).toEqual([0, 2, 1, 0]);
+    expect(KEG_ROLL_FRAMES).toBe(3);
+    // by the way rolled: a frame on after each share of a turn of its own girth
+    const scale = kegRollScale(kegRollBroadest(held), 5);
+    const stepL = Math.PI * SIDE.hL * scale * KEGS.rollStepOfTurn;
+    const frameAt = (rolled: number): string => kegRollAt(held, { id: 1, front: { x: 0, y: 0 }, way: 0, rolled, laneWideL: 5 })!.name;
+    expect(frameAt(stepL * 0.5)).toBe(`${KEG_PART}/end-1`);
+    expect(frameAt(stepL * 1.5)).toBe(`${KEG_PART}/end-2`);
+    expect(frameAt(stepL * 2.5)).toBe(`${KEG_PART}/end-3`);
+    expect(frameAt(stepL * 3.5)).toBe(`${KEG_PART}/end-1`);
+  });
+
+  it('is a quarter larger than the standing keg where the lane has room, and the bound wins where it has not: never broader than the breadth the rules hurt with, on sixteen ways', () => {
+    const broadest = kegRollBroadest(held);
+    expect(broadest).toBe(Math.max(SIDE.wL, SIDE.hL, END.wL, END.hL));
+    expect(kegRollScale(broadest, 1)).toBe(KEGS.rollLarger);
+    expect(KEGS.rollLarger).toBe(1.25);
+    const tight = 0.4;
+    expect(kegRollScale(broadest, tight)).toBeCloseTo(tight / broadest, 12);
+    for (const lane of [1, tight]) for (const w of ways16) {
+      const d = kegRollAt(held, { id: 1, front: { x: 0, y: 0 }, way: w, rolled: 0.3, laneWideL: lane })!;
+      // across its way: the side view lies with its breadth across, the end view with its breadth along
+      const across = d.view === 'side' ? d.wL : d.hL;
+      expect(across).toBeLessThanOrEqual(lane + 1e-9);
+      expect(Math.max(d.wL, d.hL)).toBeLessThanOrEqual(lane + 1e-9);
+    }
+  });
+
+  it('is set back from the front edge by half its drawn length along its way, so that its front stands on the point the rules hand', () => {
+    for (const w of ways16) {
+      const front = { x: 3, y: -2 };
+      const d = kegRollAt(held, { id: 1, front, way: w, rolled: 0, laneWideL: 1 })!;
+      const along = (front.x - d.ground.x) * Math.cos(w) + (front.y - d.ground.y) * Math.sin(w);
+      const beside = -(front.x - d.ground.x) * Math.sin(w) + (front.y - d.ground.y) * Math.cos(w);
+      expect(along).toBeCloseTo((d.view === 'side' ? d.hL : d.wL) / 2, 9);
+      expect(beside).toBeCloseTo(0, 9);
+      expect(d.y).toBeCloseTo(d.ground.y - d.hL * KEGS.rollLift, 9);
+    }
+  });
+
+  it('end on: the light at the lid\'s upper rim and no spark over the lid; side on: the stub out of the keg\'s end with its light and its spark', () => {
+    const end = sinkOf(0), side = sinkOf(0);
+    kegRoll(end.sink, held, { id: 1, front: { x: 0, y: 0 }, way: 0, rolled: 0, laneWideL: 1 }, SHADOW);
+    kegRoll(side.sink, held, { id: 1, front: { x: 0, y: 0 }, way: Math.PI / 2, rolled: 0, laneWideL: 1 }, SHADOW);
+    expect(sparks(end.pics).length).toBe(0);
+    expect(end.parts.filter((p) => p.shape === 'box').length).toBe(0);
+    const d = kegRollAt(held, { id: 1, front: { x: 0, y: 0 }, way: 0, rolled: 0, laneWideL: 1 })!;
+    const warm = end.parts.find((p) => p.colour === KEGS.flameWarm)!;
+    // over the lid's middle, in the picture's upper half
+    expect(warm.x).toBeCloseTo(d.x, 9);
+    expect(warm.y).toBeLessThan(d.y + (KEGS.endLid - KEGS.endRim) * d.hL + 1e-9);
+    expect(warm.y).toBeGreaterThan(d.y - d.hL / 2);
+    expect(sparks(side.pics).length).toBe(1);
+    expect(side.parts.filter((p) => p.shape === 'box').length).toBe(1);
+    expect(side.parts.filter((p) => p.colour === KEGS.flameWarm).length).toBe(1);
+  });
+});
+
+describe('the blast\'s flash, by whose pieces (the lead, Dec 5, 2026, 9:10 AM MT)', () => {
+  const flash = (by: 'warm' | 'steel' | 'fire', flashing?: string): { parts: Part[]; pics: Pic[] } => {
+    const was = KEG_FLASH.by;
+    KEG_FLASH.by = by;
+    const book: FrameBook = (name) => (name === 'fx-fireball/blast' ? { wL: 3, hL: 3, ax: 0.5, ay: 0.5 } : held(name));
+    const s = sinkOf(0, flashing);
+    try { kegBlast(s.sink, book, { id: 1, at: { x: 0, y: 0 }, ringL: RING, ago: 0, strikeTicks: STRIKE }); } finally { KEG_FLASH.by = was; }
+    return s;
+  };
+  const glow = (p: Part[]): Part[] => p.filter((x) => x.shape === 'disc' && (x.colour === KEGS.flameWarm || x.colour === KEGS.flamePale));
+
+  it('the game stands on the powder\'s flash: the steel spark over a glow in the fuse\'s two colours, no piece of another part', () => {
+    expect(KEG_FLASH.by).toBe('warm');
+    const w = flash('warm');
+    expect(sparks(w.pics).length).toBe(1);
+    expect(glow(w.parts).some((x) => x.colour === KEGS.flameWarm)).toBe(true);
+    expect(glow(w.parts).some((x) => x.colour === KEGS.flamePale)).toBe(true);
+    expect(w.pics.every((x) => x.frame.startsWith('fx-steel/') || x.frame.startsWith(`${KEG_PART}/`))).toBe(true);
+    // the glow is smaller than the spark over it and lies inside the ring
+    const across = Math.abs(sparks(w.pics)[0]!.sx);
+    for (const g of glow(w.parts)) { expect(Math.abs(g.sx)).toBeLessThan(across); expect(Math.abs(g.sx)).toBeLessThan(2 * RING); }
+  });
+
+  it('the steel spark alone lays no glow; the Fireball\'s blast lays neither (the sheet\'s two others, named by the dev page alone)', () => {
+    const st = flash('steel');
+    expect(sparks(st.pics).length).toBe(1);
+    expect(glow(st.parts).length).toBe(0);
+    const fi = flash('fire');
+    expect(sparks(fi.pics).length).toBe(0);
+    expect(glow(fi.parts).length).toBe(0);
+    expect(fi.pics.filter((x) => x.frame === 'fx-fireball/blast').length).toBe(1);
+  });
+
+  it('under flashing off the powder\'s flash lays nothing; reduced: its spark is plain paint at the reduced share', () => {
+    const off = flash('warm', 'off');
+    expect(sparks(off.pics).length).toBe(0);
+    expect(glow(off.parts).length).toBe(0);
+    const red = flash('warm', 'reduced');
+    expect(sparks(red.pics).map((x) => [x.add, x.alpha <= KEGS.flashReduced])).toEqual([[false, true]]);
+  });
+});
+
+describe('the kegs in the game: the lines of index.ts and the facts read by name', () => {
+  it('installEffects names one line a look on the kind burst, in every form, for the shared pack (RED before the build: no line named a keg)', () => {
+    const lines: string[] = [];
+    const n = installEffects({ paint: (pack, kind, look, form) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: none, ANY: '*' });
+    expect(n).toBe(lines.length);
+    expect(KEG_KIND).toBe('burst');
+    expect([...KEG_LOOKS]).toEqual(['keg_lob', 'keg_set', 'keg_blast', 'keg_roll']);
+    expect(lines.filter((l) => l.includes('|keg_'))).toEqual(KEG_LOOKS.map((l) => `${PACK}|${KEG_KIND}|${l}|*`));
+    // and the death's line of every look stands beside them, so a keg's own line is the more exact one
+    expect(lines).toContain(`${PACK}|burst|*|*`);
+  });
+
+  it('reads its facts by name: the plan\'s shadow of a shot, a boss\'s body radius, the Keg Lob\'s strike and the Fuse Roll\'s lane', () => {
+    const f = kegFacts();
+    expect(f.shadowAlpha).toBe(settingNumber('shot_shadow_alpha'));
+    expect(f.pawUpL).toBe(KEGS.pawRadii * settingNumber('enemy_boss_body_radius_L'));
+    expect(f.strikeTicks).toBe(Math.max(1, ticksOf(kitCardNumber('Bo1', 'Strike', 'time_s'))));
+    expect(f.laneWideL).toBe(kitCardNumber('Bo2', 'Tell', 'wide_L'));
+    expect(kegBlastLifeTicks()).toBe(kegBlastLife(f.strikeTicks));
+    expect(kegBlastLifeTicks()).toBeGreaterThan(f.strikeTicks);
+  });
+
+  const FACTS = { shadowAlpha: SHADOW, pawUpL: 1.2, strikeTicks: STRIKE, laneWideL: 1 };
+  const item = (o: Record<string, number>): never => ({ id: 7, x: 3, y: 2, x2: 0, y2: 0, size: RING, angle: 0, t: 0, ...o }) as never;
+  const laid = (f: (sink: WorldSink) => void, now = 5): string => { const s = sinkOf(now); f(s.sink); return JSON.stringify([s.parts, s.pics]); };
+
+  it('each look\'s painter is its own thing on the scene\'s item: the lob from x2, y2 at the paw\'s height, the blast at t of its life, the roll by its front point, its heading and the L flown', () => {
+    expect(laid((s) => kegPainter('keg_lob', held, () => FACTS)(item({ x2: -4, y2: 1, t: 0.4 }), s)))
+      .toBe(laid((s) => { kegLob(s, held, { id: 7, from: { x: -4, y: 1, up: FACTS.pawUpL }, to: { x: 3, y: 2 }, ringL: RING, share: 0.4 }, SHADOW); }));
+    expect(laid((s) => kegPainter('keg_set', held, () => FACTS)(item({}), s)))
+      .toBe(laid((s) => { kegSet(s, held, { id: 7, at: { x: 3, y: 2 } }, SHADOW); }));
+    const life = kegBlastLife(STRIKE);
+    expect(laid((s) => kegPainter('keg_blast', held, () => FACTS)(item({ t: 0.5 }), s)))
+      .toBe(laid((s) => { kegBlast(s, held, { id: 7, at: { x: 3, y: 2 }, ringL: RING, ago: 0.5 * life, strikeTicks: STRIKE }); }));
+    expect(laid((s) => kegPainter('keg_roll', held, () => FACTS)(item({ angle: 1.1, flown: 2.5 }), s)))
+      .toBe(laid((s) => { kegRoll(s, held, { id: 7, front: { x: 3, y: 2 }, way: 1.1, rolled: 2.5, laneWideL: FACTS.laneWideL }, SHADOW); }));
+    // every one of them lays something
+    for (const look of KEG_LOOKS) expect(laid((s) => kegPainter(look, held, () => FACTS)(item({ t: 0.5, flown: 1 }), s))).not.toBe('[[],[]]');
+  });
+
+  it('where the pack holds no keg (another land) every painter lays nothing', () => {
+    for (const look of KEG_LOOKS) expect(laid((s) => kegPainter(look, none, () => FACTS)(item({ t: 0.5, flown: 1 }), s))).toBe('[[],[]]');
+  });
+
+  it('alone (a sheet\'s measuring still) no blast is laid and the others lay their keg\'s picture and nothing else', () => {
+    expect(laid((s) => kegPainter('keg_blast', held, () => FACTS, true)(item({ t: 0.5 }), s))).toBe('[[],[]]');
+    for (const look of ['keg_lob', 'keg_set', 'keg_roll'] as const) {
+      const s = sinkOf(5);
+      kegPainter(look, held, () => FACTS, true)(item({ t: 0.5, flown: 1 }), s.sink);
+      expect(s.parts.length).toBe(0);
+      expect(s.pics.length).toBe(1);
+      expect(s.pics[0]!.frame.startsWith(`${KEG_PART}/`)).toBe(true);
+    }
+  });
+});

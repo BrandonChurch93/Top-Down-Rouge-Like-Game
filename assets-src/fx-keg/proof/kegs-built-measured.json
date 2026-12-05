@@ -1,0 +1,1479 @@
+{
+ "main": "1fe21cdc",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "set": {
+    "groundPx": [
+     1785.6,
+     270
+    ],
+    "saidSizePx": [
+     31.2,
+     35.06
+    ],
+    "measuredSizePx": [
+     31.0,
+     35.0
+    ],
+    "sizeOffPx": [
+     -0.2,
+     -0.1
+    ],
+    "middleOffAcrossPx": -0.1,
+    "footUnderGroundPointPx": 0.0
+   },
+   "lob": [
+    {
+     "share": 0.05,
+     "saidPx": [
+      86.4,
+      259.5
+     ],
+     "saidSizePx": [
+      32.7,
+      36.7
+     ],
+     "measuredSizePx": [
+      33.6,
+      37.7
+     ],
+     "sizeOffPx": [
+      1.0,
+      1.0
+     ],
+     "middleOffPx": [
+      0.0,
+      -0.0
+     ],
+     "heightPx": 125.25,
+     "scale": 1.0475
+    },
+    {
+     "share": 0.25,
+     "saidPx": [
+      194.4,
+      279.6
+     ],
+     "saidSizePx": [
+      37.0,
+      41.6
+     ],
+     "measuredSizePx": [
+      37.0,
+      41.0
+     ],
+     "sizeOffPx": [
+      -0.0,
+      -0.6
+     ],
+     "middleOffPx": [
+      -0.1,
+      0.1
+     ],
+     "heightPx": 206.4,
+     "scale": 1.1875
+    },
+    {
+     "share": 0.45,
+     "saidPx": [
+      413.76,
+      208.54
+     ],
+     "saidSizePx": [
+      38.9,
+      43.7
+     ],
+     "measuredSizePx": [
+      39.9,
+      44.7
+     ],
+     "sizeOffPx": [
+      1.0,
+      0.9
+     ],
+     "middleOffPx": [
+      -0.0,
+      0.0
+     ],
+     "heightPx": 230.21,
+     "scale": 1.2475
+    },
+    {
+     "share": 0.65,
+     "saidPx": [
+      744.48,
+      462.13
+     ],
+     "saidSizePx": [
+      38.3,
+      43.0
+     ],
+     "measuredSizePx": [
+      39.1,
+      43.9
+     ],
+     "sizeOffPx": [
+      0.8,
+      0.8
+     ],
+     "middleOffPx": [
+      0.0,
+      0.0
+     ],
+     "heightPx": 196.67,
+     "scale": 1.2275
+    },
+    {
+     "share": 0.85,
+     "saidPx": [
+      1186.56,
+      386.96
+     ],
+     "saidSizePx": [
+      35.2,
+      39.5
+     ],
+     "measuredSizePx": [
+      36.2,
+      40.4
+     ],
+     "sizeOffPx": [
+      1.0,
+      0.8
+     ],
+     "middleOffPx": [
+      -0.0,
+      0.1
+     ],
+     "heightPx": 105.79,
+     "scale": 1.1275
+    },
+    {
+     "share": 1,
+     "saidPx": [
+      1660.8,
+      810
+     ],
+     "saidSizePx": [
+      31.2,
+      35.1
+     ],
+     "measuredSizePx": [
+      31.0,
+      35.0
+     ],
+     "sizeOffPx": [
+      -0.2,
+      -0.1
+     ],
+     "middleOffPx": [
+      -0.3,
+      0.5
+     ],
+     "heightPx": 0,
+     "scale": 1
+    }
+   ],
+   "lobUnlikePx": 11901,
+   "blastTwoIdsOnOneSpot": [
+    {
+     "ageOfLife": 0.04,
+     "agoTicks": 2,
+     "lifeTicks": 45,
+     "ids": [
+      41,
+      42
+     ],
+     "unlikePx": 18583,
+     "ownPx": [
+      69690,
+      69690
+     ],
+     "ownShapesUnlikePx": 0,
+     "ownShapesUnlikeWhenOneIsMirroredPx": 276,
+     "ofPx": 112896
+    },
+    {
+     "ageOfLife": 0.3,
+     "agoTicks": 14,
+     "lifeTicks": 45,
+     "ids": [
+      41,
+      42
+     ],
+     "unlikePx": 14616,
+     "ownPx": [
+      12986,
+      12980
+     ],
+     "ownShapesUnlikePx": 3288,
+     "ownShapesUnlikeWhenOneIsMirroredPx": 340,
+     "ofPx": 112896
+    },
+    {
+     "ageOfLife": 0.55,
+     "agoTicks": 25,
+     "lifeTicks": 45,
+     "ids": [
+      41,
+      42
+     ],
+     "unlikePx": 20477,
+     "ownPx": [
+      17646,
+      17538
+     ],
+     "ownShapesUnlikePx": 5806,
+     "ownShapesUnlikeWhenOneIsMirroredPx": 1896,
+     "ofPx": 112896
+    },
+    {
+     "ageOfLife": 0.8,
+     "agoTicks": 36,
+     "lifeTicks": 45,
+     "ids": [
+      41,
+      42
+     ],
+     "unlikePx": 24429,
+     "ownPx": [
+      20687,
+      20501
+     ],
+     "ownShapesUnlikePx": 7794,
+     "ownShapesUnlikeWhenOneIsMirroredPx": 2766,
+     "ofPx": 112896
+    }
+   ],
+   "flash": {
+    "warm": {
+     "unlikeWithoutPx": 45069,
+     "reachPx": [
+      270.0,
+      216.0
+     ],
+     "ringAcrossPx": 224
+    },
+    "steel": {
+     "unlikeWithoutPx": 18180,
+     "reachPx": [
+      170.0,
+      200.0
+     ],
+     "ringAcrossPx": 224
+    },
+    "fire": {
+     "unlikeWithoutPx": 26738,
+     "reachPx": [
+      188.0,
+      190.0
+     ],
+     "ringAcrossPx": 224
+    },
+    "warm unlike steel px": 45049,
+    "warm unlike fire px": 45067,
+    "steel unlike fire px": 27011
+   },
+   "roll": {
+    "ways": [
+     {
+      "wayDeg": 0.0,
+      "frame": "fx-keg/end-3",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       40.24,
+       43.96
+      ],
+      "measuredSizePx": [
+       40.0,
+       44.0
+      ],
+      "middleOffPx": [
+       -0.3,
+       -0.4
+      ],
+      "breadthAcrossWayPx": 44.0,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.55,
+      "farthestFromLaneMiddlePx": 35.6,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": -0.4
+     },
+     {
+      "wayDeg": 22.5,
+      "frame": "fx-keg/end-1",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       40.38,
+       43.69
+      ],
+      "measuredSizePx": [
+       41.3,
+       44.6
+      ],
+      "middleOffPx": [
+       -0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 44.6,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.558,
+      "farthestFromLaneMiddlePx": 34.4,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": -4.6
+     },
+     {
+      "wayDeg": 45.0,
+      "frame": "fx-keg/end-2",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       40.38,
+       43.82
+      ],
+      "measuredSizePx": [
+       40.6,
+       44.1
+      ],
+      "middleOffPx": [
+       -0.1,
+       0.2
+      ],
+      "breadthAcrossWayPx": 44.1,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.552,
+      "farthestFromLaneMiddlePx": 31.2,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": -9.3
+     },
+     {
+      "wayDeg": 67.5,
+      "frame": "fx-keg/side-3",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       43.13,
+       36.24
+      ],
+      "measuredSizePx": [
+       44.0,
+       37.2
+      ],
+      "middleOffPx": [
+       -0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 44.0,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.55,
+      "farthestFromLaneMiddlePx": 26.2,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": -9.5
+     },
+     {
+      "wayDeg": 90.0,
+      "frame": "fx-keg/side-1",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       43.13,
+       35.97
+      ],
+      "measuredSizePx": [
+       43.0,
+       36.0
+      ],
+      "middleOffPx": [
+       0.1,
+       -0.4
+      ],
+      "breadthAcrossWayPx": 43.0,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.537,
+      "farthestFromLaneMiddlePx": 21.6,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": -11.2
+     },
+     {
+      "wayDeg": 112.5,
+      "frame": "fx-keg/side-2",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       43.27,
+       35.97
+      ],
+      "measuredSizePx": [
+       44.2,
+       36.9
+      ],
+      "middleOffPx": [
+       0.0,
+       -0.0
+      ],
+      "breadthAcrossWayPx": 44.2,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.553,
+      "farthestFromLaneMiddlePx": 26.2,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": -9.5
+     },
+     {
+      "wayDeg": 135.0,
+      "frame": "fx-keg/side-3",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       43.13,
+       36.24
+      ],
+      "measuredSizePx": [
+       43.4,
+       37.1
+      ],
+      "middleOffPx": [
+       -0.4,
+       0.0
+      ],
+      "breadthAcrossWayPx": 43.4,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.543,
+      "farthestFromLaneMiddlePx": 29.8,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": -7.3
+     },
+     {
+      "wayDeg": 157.5,
+      "frame": "fx-keg/end-1",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       40.38,
+       43.69
+      ],
+      "measuredSizePx": [
+       41.3,
+       44.6
+      ],
+      "middleOffPx": [
+       0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 44.6,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.558,
+      "farthestFromLaneMiddlePx": 34.4,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": -4.6
+     },
+     {
+      "wayDeg": 180.0,
+      "frame": "fx-keg/end-1",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       40.38,
+       43.69
+      ],
+      "measuredSizePx": [
+       41.0,
+       44.0
+      ],
+      "middleOffPx": [
+       -0.1,
+       0.3
+      ],
+      "breadthAcrossWayPx": 44.0,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.55,
+      "farthestFromLaneMiddlePx": 34.8,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": 0.4
+     },
+     {
+      "wayDeg": 202.5,
+      "frame": "fx-keg/end-3",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       40.24,
+       43.96
+      ],
+      "measuredSizePx": [
+       41.2,
+       44.9
+      ],
+      "middleOffPx": [
+       -0.0,
+       -0.0
+      ],
+      "breadthAcrossWayPx": 44.9,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.561,
+      "farthestFromLaneMiddlePx": 34.6,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": 5.5
+     },
+     {
+      "wayDeg": 225.0,
+      "frame": "fx-keg/end-2",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       40.38,
+       43.82
+      ],
+      "measuredSizePx": [
+       40.6,
+       44.1
+      ],
+      "middleOffPx": [
+       -0.3,
+       0.0
+      ],
+      "breadthAcrossWayPx": 44.1,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.552,
+      "farthestFromLaneMiddlePx": 31.3,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": 9.7
+     },
+     {
+      "wayDeg": 247.5,
+      "frame": "fx-keg/side-1",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       43.13,
+       35.97
+      ],
+      "measuredSizePx": [
+       44.1,
+       37.0
+      ],
+      "middleOffPx": [
+       -0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 44.1,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.551,
+      "farthestFromLaneMiddlePx": 26.2,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": 10.5
+     },
+     {
+      "wayDeg": 270.0,
+      "frame": "fx-keg/side-3",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       43.13,
+       36.24
+      ],
+      "measuredSizePx": [
+       43.0,
+       36.0
+      ],
+      "middleOffPx": [
+       0.1,
+       0.4
+      ],
+      "breadthAcrossWayPx": 43.0,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.537,
+      "farthestFromLaneMiddlePx": 21.6,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": 10.4
+     },
+     {
+      "wayDeg": 292.5,
+      "frame": "fx-keg/side-2",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       43.27,
+       35.97
+      ],
+      "measuredSizePx": [
+       44.2,
+       36.9
+      ],
+      "middleOffPx": [
+       -0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 44.2,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.553,
+      "farthestFromLaneMiddlePx": 26.3,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": 10.5
+     },
+     {
+      "wayDeg": 315.0,
+      "frame": "fx-keg/side-1",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       43.13,
+       35.97
+      ],
+      "measuredSizePx": [
+       43.4,
+       36.4
+      ],
+      "middleOffPx": [
+       0.1,
+       0.1
+      ],
+      "breadthAcrossWayPx": 43.4,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.543,
+      "farthestFromLaneMiddlePx": 29.2,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": 7.7
+     },
+     {
+      "wayDeg": 337.5,
+      "frame": "fx-keg/end-2",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       40.38,
+       43.82
+      ],
+      "measuredSizePx": [
+       41.3,
+       44.8
+      ],
+      "middleOffPx": [
+       0.0,
+       -0.0
+      ],
+      "breadthAcrossWayPx": 44.8,
+      "laneWidePx": 80,
+      "breadthOfLane": 0.559,
+      "farthestFromLaneMiddlePx": 34.5,
+      "laneHalfPx": 40.0,
+      "foremostPastFrontPx": 5.5
+     }
+    ],
+    "broadestAcrossWayPx": 44.9,
+    "broadestAtDeg": 202.5,
+    "laneWidePx": 80,
+    "scale": 1.25,
+    "farthestFromLaneMiddlePx": 35.6,
+    "farthestAtDeg": 0.0,
+    "laneHalfPx": 40.0,
+    "standingKegPx": [
+     31.2,
+     35.06
+    ]
+   },
+   "realFight": [
+    {
+     "tick": 12940,
+     "things": [
+      "lob",
+      "lob",
+      "lob"
+     ],
+     "unlikeBarePx": 5829
+    },
+    {
+     "tick": 12975,
+     "things": [
+      "blast",
+      "blast",
+      "lob"
+     ],
+     "unlikeBarePx": 56301
+    },
+    {
+     "tick": 13225,
+     "things": [
+      "roll"
+     ],
+     "unlikeBarePx": 3831,
+     "roll": {
+      "wayDeg": 16.0,
+      "view": "end",
+      "breadthAcrossWayPx": 44.7,
+      "laneWidePx": 80,
+      "foremostPastFrontPx": -3.2,
+      "hindmostBehindFrontPx": 44.4,
+      "rulesHurt": "capsule"
+     }
+    },
+    {
+     "tick": 13296,
+     "things": [
+      "blast"
+     ],
+     "unlikeBarePx": 104965
+    },
+    {
+     "tick": 13450,
+     "things": [
+      "dropped",
+      "dropped",
+      "dropped",
+      "dropped"
+     ],
+     "unlikeBarePx": 6580
+    },
+    {
+     "tick": 13514,
+     "things": [
+      "blast",
+      "blast",
+      "blast",
+      "blast"
+     ],
+     "unlikeBarePx": 230475
+    }
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "set": {
+    "groundPx": [
+     412.65,
+     2377.08
+    ],
+    "saidSizePx": [
+     37.61,
+     42.26
+    ],
+    "measuredSizePx": [
+     37.0,
+     42.0
+    ],
+    "sizeOffPx": [
+     -0.6,
+     -0.3
+    ],
+    "middleOffAcrossPx": -0.1,
+    "footUnderGroundPointPx": -0.1
+   },
+   "lob": [
+    {
+     "share": 0.05,
+     "saidPx": [
+      160.64,
+      116.11
+     ],
+     "saidSizePx": [
+      39.4,
+      44.3
+     ],
+     "measuredSizePx": [
+      40.3,
+      45.2
+     ],
+     "sizeOffPx": [
+      0.9,
+      0.9
+     ],
+     "middleOffPx": [
+      0.0,
+      -0.0
+     ],
+     "heightPx": 150.99,
+     "scale": 1.0475
+    },
+    {
+     "share": 0.25,
+     "saidPx": [
+      331.59,
+      144.17
+     ],
+     "saidSizePx": [
+      44.7,
+      50.2
+     ],
+     "measuredSizePx": [
+      45.0,
+      50.0
+     ],
+     "sizeOffPx": [
+      0.3,
+      -0.2
+     ],
+     "middleOffPx": [
+      0.1,
+      0.2
+     ],
+     "heightPx": 248.82,
+     "scale": 1.1875
+    },
+    {
+     "share": 0.45,
+     "saidPx": [
+      266.75,
+      369.15
+     ],
+     "saidSizePx": [
+      46.9,
+      52.7
+     ],
+     "measuredSizePx": [
+      47.9,
+      53.6
+     ],
+     "sizeOffPx": [
+      1.0,
+      0.9
+     ],
+     "middleOffPx": [
+      0.0,
+      -0.0
+     ],
+     "heightPx": 277.52,
+     "scale": 1.2475
+    },
+    {
+     "share": 0.65,
+     "saidPx": [
+      626.34,
+      791.06
+     ],
+     "saidSizePx": [
+      46.2,
+      51.9
+     ],
+     "measuredSizePx": [
+      47.1,
+      52.8
+     ],
+     "sizeOffPx": [
+      1.0,
+      1.0
+     ],
+     "middleOffPx": [
+      -0.0,
+      -0.0
+     ],
+     "heightPx": 237.09,
+     "scale": 1.2275
+    },
+    {
+     "share": 0.85,
+     "saidPx": [
+      372.86,
+      1409.9
+     ],
+     "saidSizePx": [
+      42.4,
+      47.6
+     ],
+     "measuredSizePx": [
+      43.3,
+      48.6
+     ],
+     "sizeOffPx": [
+      0.9,
+      1.0
+     ],
+     "middleOffPx": [
+      0.0,
+      -0.0
+     ],
+     "heightPx": 127.53,
+     "scale": 1.1275
+    },
+    {
+     "share": 1,
+     "saidPx": [
+      884.25,
+      2083.14
+     ],
+     "saidSizePx": [
+      37.6,
+      42.3
+     ],
+     "measuredSizePx": [
+      38.0,
+      42.0
+     ],
+     "sizeOffPx": [
+      0.4,
+      -0.3
+     ],
+     "middleOffPx": [
+      -0.2,
+      -0.1
+     ],
+     "heightPx": 0,
+     "scale": 1
+    }
+   ],
+   "lobUnlikePx": 17168,
+   "blastTwoIdsOnOneSpot": [
+    {
+     "ageOfLife": 0.04,
+     "agoTicks": 2,
+     "lifeTicks": 45,
+     "ids": [
+      41,
+      42
+     ],
+     "unlikePx": 27007,
+     "ownPx": [
+      96402,
+      96402
+     ],
+     "ownShapesUnlikePx": 0,
+     "ownShapesUnlikeWhenOneIsMirroredPx": 7404,
+     "ofPx": 163216
+    },
+    {
+     "ageOfLife": 0.3,
+     "agoTicks": 14,
+     "lifeTicks": 45,
+     "ids": [
+      41,
+      42
+     ],
+     "unlikePx": 21247,
+     "ownPx": [
+      18912,
+      18905
+     ],
+     "ownShapesUnlikePx": 4779,
+     "ownShapesUnlikeWhenOneIsMirroredPx": 813,
+     "ofPx": 163216
+    },
+    {
+     "ageOfLife": 0.55,
+     "agoTicks": 25,
+     "lifeTicks": 45,
+     "ids": [
+      41,
+      42
+     ],
+     "unlikePx": 29817,
+     "ownPx": [
+      25707,
+      25587
+     ],
+     "ownShapesUnlikePx": 8446,
+     "ownShapesUnlikeWhenOneIsMirroredPx": 3110,
+     "ofPx": 163216
+    },
+    {
+     "ageOfLife": 0.8,
+     "agoTicks": 36,
+     "lifeTicks": 45,
+     "ids": [
+      41,
+      42
+     ],
+     "unlikePx": 35598,
+     "ownPx": [
+      30148,
+      29923
+     ],
+     "ownShapesUnlikePx": 11333,
+     "ownShapesUnlikeWhenOneIsMirroredPx": 4243,
+     "ofPx": 163216
+    }
+   ],
+   "flash": {
+    "warm": {
+     "unlikeWithoutPx": 65502,
+     "reachPx": [
+      325.0,
+      259.0
+     ],
+     "ringAcrossPx": 270.04
+    },
+    "steel": {
+     "unlikeWithoutPx": 26429,
+     "reachPx": [
+      205.0,
+      241.0
+     ],
+     "ringAcrossPx": 270.04
+    },
+    "fire": {
+     "unlikeWithoutPx": 38896,
+     "reachPx": [
+      227.0,
+      229.0
+     ],
+     "ringAcrossPx": 270.04
+    },
+    "warm unlike steel px": 65482,
+    "warm unlike fire px": 65492,
+    "steel unlike fire px": 39283
+   },
+   "roll": {
+    "ways": [
+     {
+      "wayDeg": 0.0,
+      "frame": "fx-keg/end-3",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       48.51,
+       53
+      ],
+      "measuredSizePx": [
+       48.0,
+       53.0
+      ],
+      "middleOffPx": [
+       -0.2,
+       -0.1
+      ],
+      "breadthAcrossWayPx": 53.0,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.55,
+      "farthestFromLaneMiddlePx": 42.5,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": -0.4
+     },
+     {
+      "wayDeg": 22.5,
+      "frame": "fx-keg/end-1",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       48.68,
+       52.66
+      ],
+      "measuredSizePx": [
+       49.6,
+       53.6
+      ],
+      "middleOffPx": [
+       0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 53.6,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.556,
+      "farthestFromLaneMiddlePx": 41.4,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": -5.6
+     },
+     {
+      "wayDeg": 45.0,
+      "frame": "fx-keg/end-2",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       48.68,
+       52.83
+      ],
+      "measuredSizePx": [
+       49.1,
+       52.6
+      ],
+      "middleOffPx": [
+       -0.3,
+       0.0
+      ],
+      "breadthAcrossWayPx": 52.6,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.546,
+      "farthestFromLaneMiddlePx": 37.5,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": -11.3
+     },
+     {
+      "wayDeg": 67.5,
+      "frame": "fx-keg/side-3",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       52,
+       43.69
+      ],
+      "measuredSizePx": [
+       53.0,
+       44.6
+      ],
+      "middleOffPx": [
+       -0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 53.0,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.549,
+      "farthestFromLaneMiddlePx": 31.5,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": -11.6
+     },
+     {
+      "wayDeg": 90.0,
+      "frame": "fx-keg/side-1",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       52,
+       43.36
+      ],
+      "measuredSizePx": [
+       52.0,
+       43.0
+      ],
+      "middleOffPx": [
+       -0.4,
+       0.4
+      ],
+      "breadthAcrossWayPx": 52.0,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.539,
+      "farthestFromLaneMiddlePx": 26.4,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": -12.8
+     },
+     {
+      "wayDeg": 112.5,
+      "frame": "fx-keg/side-2",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       52.17,
+       43.36
+      ],
+      "measuredSizePx": [
+       53.2,
+       44.3
+      ],
+      "middleOffPx": [
+       0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 53.2,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.551,
+      "farthestFromLaneMiddlePx": 31.5,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": -11.5
+     },
+     {
+      "wayDeg": 135.0,
+      "frame": "fx-keg/side-3",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       52,
+       43.69
+      ],
+      "measuredSizePx": [
+       51.9,
+       44.1
+      ],
+      "middleOffPx": [
+       0.1,
+       -0.1
+      ],
+      "breadthAcrossWayPx": 51.9,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.538,
+      "farthestFromLaneMiddlePx": 35.2,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": -9.2
+     },
+     {
+      "wayDeg": 157.5,
+      "frame": "fx-keg/end-1",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       48.68,
+       52.66
+      ],
+      "measuredSizePx": [
+       49.6,
+       53.6
+      ],
+      "middleOffPx": [
+       0.0,
+       -0.0
+      ],
+      "breadthAcrossWayPx": 53.6,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.556,
+      "farthestFromLaneMiddlePx": 41.5,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": -5.6
+     },
+     {
+      "wayDeg": 180.0,
+      "frame": "fx-keg/end-1",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       48.68,
+       52.66
+      ],
+      "measuredSizePx": [
+       49.0,
+       53.0
+      ],
+      "middleOffPx": [
+       -0.3,
+       0.1
+      ],
+      "breadthAcrossWayPx": 53.0,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.55,
+      "farthestFromLaneMiddlePx": 42.2,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": 0.4
+     },
+     {
+      "wayDeg": 202.5,
+      "frame": "fx-keg/end-3",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       48.51,
+       53
+      ],
+      "measuredSizePx": [
+       49.5,
+       53.9
+      ],
+      "middleOffPx": [
+       0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 53.9,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.559,
+      "farthestFromLaneMiddlePx": 41.7,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": 6.6
+     },
+     {
+      "wayDeg": 225.0,
+      "frame": "fx-keg/end-2",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       48.68,
+       52.83
+      ],
+      "measuredSizePx": [
+       49.1,
+       53.3
+      ],
+      "middleOffPx": [
+       0.1,
+       -0.1
+      ],
+      "breadthAcrossWayPx": 53.3,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.553,
+      "farthestFromLaneMiddlePx": 38.0,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": 11.4
+     },
+     {
+      "wayDeg": 247.5,
+      "frame": "fx-keg/side-1",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       52,
+       43.36
+      ],
+      "measuredSizePx": [
+       53.0,
+       44.3
+      ],
+      "middleOffPx": [
+       -0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 53.0,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.549,
+      "farthestFromLaneMiddlePx": 31.5,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": 12.5
+     },
+     {
+      "wayDeg": 270.0,
+      "frame": "fx-keg/side-3",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       52,
+       43.69
+      ],
+      "measuredSizePx": [
+       52.0,
+       44.0
+      ],
+      "middleOffPx": [
+       -0.4,
+       -0.2
+      ],
+      "breadthAcrossWayPx": 52.0,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.539,
+      "farthestFromLaneMiddlePx": 26.4,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": 13.5
+     },
+     {
+      "wayDeg": 292.5,
+      "frame": "fx-keg/side-2",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       52.17,
+       43.36
+      ],
+      "measuredSizePx": [
+       53.2,
+       44.3
+      ],
+      "middleOffPx": [
+       0.0,
+       0.0
+      ],
+      "breadthAcrossWayPx": 53.2,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.551,
+      "farthestFromLaneMiddlePx": 31.6,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": 12.5
+     },
+     {
+      "wayDeg": 315.0,
+      "frame": "fx-keg/side-1",
+      "view": "side",
+      "scale": 1.25,
+      "saidSizePx": [
+       52,
+       43.36
+      ],
+      "measuredSizePx": [
+       52.6,
+       43.4
+      ],
+      "middleOffPx": [
+       -0.1,
+       0.0
+      ],
+      "breadthAcrossWayPx": 52.6,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.546,
+      "farthestFromLaneMiddlePx": 35.6,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": 9.2
+     },
+     {
+      "wayDeg": 337.5,
+      "frame": "fx-keg/end-2",
+      "view": "end",
+      "scale": 1.25,
+      "saidSizePx": [
+       48.68,
+       52.83
+      ],
+      "measuredSizePx": [
+       49.6,
+       53.7
+      ],
+      "middleOffPx": [
+       -0.0,
+       -0.0
+      ],
+      "breadthAcrossWayPx": 53.7,
+      "laneWidePx": 96.44,
+      "breadthOfLane": 0.557,
+      "farthestFromLaneMiddlePx": 41.5,
+      "laneHalfPx": 48.22,
+      "foremostPastFrontPx": 6.5
+     }
+    ],
+    "broadestAcrossWayPx": 53.9,
+    "broadestAtDeg": 202.5,
+    "laneWidePx": 96.44,
+    "scale": 1.25,
+    "farthestFromLaneMiddlePx": 42.5,
+    "farthestAtDeg": 0.0,
+    "laneHalfPx": 48.22,
+    "standingKegPx": [
+     37.61,
+     42.26
+    ]
+   },
+   "realFight": [
+    {
+     "tick": 12940,
+     "things": [
+      "lob",
+      "lob",
+      "lob"
+     ],
+     "unlikeBarePx": 6232
+    },
+    {
+     "tick": 12975,
+     "things": [
+      "blast",
+      "blast",
+      "lob"
+     ],
+     "unlikeBarePx": 82210
+    },
+    {
+     "tick": 13225,
+     "things": [
+      "roll"
+     ],
+     "unlikeBarePx": 5555,
+     "roll": {
+      "wayDeg": 16.0,
+      "view": "end",
+      "breadthAcrossWayPx": 53.7,
+      "laneWidePx": 96.44,
+      "foremostPastFrontPx": -4.0,
+      "hindmostBehindFrontPx": 53.5,
+      "rulesHurt": "capsule"
+     }
+    },
+    {
+     "tick": 13296,
+     "things": [
+      "blast"
+     ],
+     "unlikeBarePx": 18903
+    },
+    {
+     "tick": 13450,
+     "things": [
+      "dropped",
+      "dropped",
+      "dropped",
+      "dropped"
+     ],
+     "unlikeBarePx": 9543
+    },
+    {
+     "tick": 13514,
+     "things": [
+      "blast",
+      "blast",
+      "blast",
+      "blast"
+     ],
+     "unlikeBarePx": 186093
+    }
+   ]
+  }
+ }
+}

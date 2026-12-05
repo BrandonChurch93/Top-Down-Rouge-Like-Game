@@ -869,6 +869,71 @@ try {
       await w.context.close();
     }
   }
+  // THE KEGS AS BUILT, BY THE GAME'S OWN PAINTERS (the lead's order of Dec 5, 2026, 9:10 AM MT: "lob and blast built at T49 ON THE NEW STANDING
+  // KEG"; src/world/effects/kegs.ts, kegPainter; dev.ts, kegsAs('game'), kegsHere). --kegsbuilt 450[,..] makes the stills of each tick, the
+  // places as shares of the window's own half sides so that every window holds them: `bare`; six kegs in the air at six shares of the tell
+  // (the last one landed) with their rings (`lob`), the rings alone (`lob-rings`) and the kegs' own pictures alone (`lob-alone`); a keg set on
+  // the ground (`set`, `set-alone`, in the same stills); two blasts of neighbouring ids at four ages each (`blast`; `blast-rings` without
+  // them; `same-<id>-a<age>`: each id alone on ONE spot at each age); the flash of one young blast by the game's pieces and by the two
+  // others (`flash-warm`, `flash-steel`, `flash-fire`); sixteen
+  // rolling kegs on sixteen ways (`roll`, `roll-alone`). Nothing of the rules' state is written.
+  if (typeof a.kegsbuilt === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.kegsbuilt.split(',').map(Number).sort((x, y) => x - y);
+    const by = 'the dev page: stand-in Landing rings shown to the scene in a copy of the state; each keg laid by THE GAME\'S OWN PAINTER (src/world/effects/kegs.ts, kegPainter) on an item shaped as the scene will hand it from its T49 on (dev.ts, kegsAs, kegsHere); not of a ride, no Badger stands here';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const said = await w.page.evaluate(() => window.effectsDev.kegsAs('game'));
+      console.log(`effects still: ${name}: the kegs by the painters of the ${said}`);
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const halfW = w.width / got.pxPerL / 2, halfH = w.height / got.pxPerL / 2, tall = w.height > w.width;
+        const at = (fx, fy) => ({ dx: fx * halfW, dy: fy * halfH });
+        const shoot = async (what, opts, flash = '') => {
+          const shot = await w.page.evaluate(([o, fl]) => { const flashBy = window.effectsDev.kegFlashAs(fl); const laid = window.effectsDev.kegsHere(o); const counts = window.effectsDev.show(1); return { laid, flashBy, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts, flash]);
+          const file = save(`kegsbuilt-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, laid: shot.laid, flashBy: shot.flashBy, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        // six kegs in the air, the last one landed, and one keg set on the ground
+        const shares = [0.05, 0.25, 0.45, 0.65, 0.85, 1];
+        const spots = tall ? shares.map((_, i) => at(i % 2 ? 0.5 : -0.3, -0.62 + 0.25 * i)) : shares.map((_, i) => at(-0.72 + 0.29 * i, i % 2 ? 0.5 : -0.05));
+        const from = tall ? at(-0.75, -0.8) : at(-0.92, -0.3);
+        const lobs = spots.map((sp, i) => ({ ...sp, share: shares[i] }));
+        const sets = [tall ? at(-0.3, 0.86) : at(0.86, -0.5)];
+        await shoot('lob-rings', { from, lobs, sets, kegs: false });
+        await shoot('lob', { from, lobs, sets });
+        await shoot('lob-alone', { from, lobs, sets, alone: true });
+        // two blasts of neighbouring ids (as two rings of one Keg Lob are), each at four ages: side by side at the same age
+        const ages = [0.04, 0.3, 0.55, 0.8], ids = [41, 42];
+        const blasts = [];
+        ids.forEach((id, r) => ages.forEach((share, c) => blasts.push({ ...(tall ? at(r ? 0.5 : -0.5, -0.68 + 0.45 * c) : at(-0.72 + 0.48 * c, r ? 0.5 : -0.45)), share, id })));
+        await shoot('blast-rings', { from, blasts, kegs: false });
+        await shoot('blast', { from, blasts });
+        // the two neighbouring ids on ONE spot, a still each at each age: what is unlike between them is the id's doing alone
+        for (const share of ages) for (const id of ids) await shoot(`same-${id}-a${share}`, { from, blasts: [{ ...at(0, 0), share, id }] });
+        // the flash of one young blast, by the game's pieces and by the two others
+        const young = [{ ...at(0, 0), share: 0.06, id: ids[0] }];
+        await shoot('flash-rings', { from, blasts: young, kegs: false });
+        for (const fl of ['warm', 'steel', 'fire']) await shoot(`flash-${fl}`, { from, blasts: young }, fl === 'warm' ? '' : fl);
+        // sixteen rolling kegs on sixteen ways, each rolled a little farther than the one before it
+        const rolls = [];
+        let i = 0;
+        for (const fy of [-0.66, -0.22, 0.22, 0.66]) for (const fx of [-0.66, -0.22, 0.22, 0.66]) { rolls.push({ ...at(fx, fy), way: (i * 2 * Math.PI) / 16, rolled: 0.4 + 0.17 * i }); i++; }
+        await shoot('roll', { rolls });
+        await shoot('roll-alone', { rolls, alone: true });
+        await w.page.evaluate(() => { window.effectsDev.kegsHere(null); window.effectsDev.kegFlashAs(''); });
+      }
+      writeFileSync(`${OUT}/kegsbuilt-${name}.json`, JSON.stringify(facts));
+      await w.page.evaluate(() => window.effectsDev.kegsAs('draft'));
+      await w.context.close();
+    }
+  }
   // THE KEGS OF A REAL FIGHT, THE KEGS' SHEET 2, NOTHING OF THEM IN THE GAME (the lead's ruling of Dec 5, 2026, 8:21 AM MT and his word of
   // 8:25 AM MT: the Powder-Badger is called on land 1's level 5, first fight; dev.ts, watchKegs, kegsRide; dev/kegs.ts, draft 2).
   // --kegsride scan:<to> rides to that tick and writes every ring and rolling keg the page saw of his bag (kegsride-scan-<window>.json);
@@ -879,6 +944,8 @@ try {
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      // --kegsby game: the kegs by the GAME's own painters (src/world/effects/kegs.ts; dev.ts, kegsAs)
+      if (a.kegsby === 'game') console.log(`effects still: ${name}: the kegs by the painters of the ${await w.page.evaluate(() => window.effectsDev.kegsAs('game'))}`);
       if (a.kegsride.startsWith('scan:')) {
         const to = Number(a.kegsride.slice(5));
         const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [to]);

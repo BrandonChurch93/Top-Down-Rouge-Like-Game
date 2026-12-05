@@ -8,6 +8,7 @@ import { settingWord } from '../../../src/data/settings';
 import { KEEP } from '../../../src/world/floors/look';
 import { ANY, lookFor } from '../../../src/world/index';
 import { DEATH_AND_HIT_LINES, GUARD, PACK, STONE, deathFacts, dustKept, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
+import { KEG_KIND, KEG_LOOKS } from '../../../src/world/effects/kegs';
 import { RING_LOOKS } from '../../../src/world/effects/rings';
 import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS } from '../../../src/world/effects/status';
 import { SWING_KIND } from '../../../src/world/effects/swing';
@@ -419,14 +420,17 @@ describe('installEffects', () => {
     const pennant = `${PACK}|${STATUS_KIND}|${RALLIED_LOOK}|${ANY}`;
     // and after it the one line of an enemy's shot in flight (shots.test.ts), the last of all
     const shot = `${PACK}|shot|${ANY}|${ANY}`;
-    const tail = rings.length + marks.length + 1 + 1 + 1 + 1;
+    // and between the lights and the marks the Powder-Badger's four kegs on the kind `burst`, a line a look (kegs.test.ts)
+    const kegs = KEG_LOOKS.map((look) => `${PACK}|${KEG_KIND}|${look}|${ANY}`);
+    const tail = rings.length + kegs.length + marks.length + 1 + 1 + 1 + 1;
     const weapons = lines.slice(DEATH_AND_HIT_LINES, -1 - tail);
     expect(weapons.length).toBeGreaterThan(0);
     expect(weapons.every((l) => l.startsWith(`${PACK}|shape|`) && l.endsWith(`|${ANY}`))).toBe(true);
     // and the scene's line from the knight to a hit, which stood for the weapons, is laid no more
     expect(lines.at(-1 - tail)).toBe(`${PACK}|trace|${ANY}|${ANY}`);
     // then the field's small lights, the marks of a body, the swing, the Banner's outline, its pennant, and last the shot
-    expect(lines.slice(-tail, -marks.length - 4)).toEqual(rings);
+    expect(lines.slice(-tail, -kegs.length - marks.length - 4)).toEqual(rings);
+    expect(lines.slice(-kegs.length - marks.length - 4, -marks.length - 4)).toEqual(kegs);
     expect(lines.slice(-marks.length - 4, -4)).toEqual(marks);
     expect(lines.at(-4)).toBe(swing);
     expect(lines.at(-3)).toBe(outline);
