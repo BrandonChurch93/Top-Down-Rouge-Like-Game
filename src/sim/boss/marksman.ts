@@ -1123,6 +1123,11 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       seamsFor(state)?.ended?.(state, ctx, fight, body, 'died');
     },
 
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
+    },
+
     /** A hit on the Marksman's own body goes to its signature's `hit` (beat.ts). */
     hit(state, ctx, fight, body, dealt, hit) {
       const own = marksmanOwn(fight);
