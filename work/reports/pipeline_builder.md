@@ -2,6 +2,29 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, about 1:35 AM MT: DV53 and DV54 (on top of the one sha for T45, 9bd68100), and a pre-measure of the Plunderer's three rows
+
+MOVES src/data/MANIFEST.json (two steps, both pushed before this block): c1976a59 (DV53) to data set 383371bbcd78c3096cb5b315dba0987f953bf2b6dff3d523d2d93dde7825e716, ff77e164 (DV54) to data set e41af46fb4ae37d055d0781037dc6a5fbf50465b3ca437128beb9f39f561bb01. 9bd68100 (handed in for T45, data set 0f26f690...) is not touched. NEITHER IS A HAND-IN YET: the one sha of the round after T45 comes after T45's main is named, with one whole run alone.
+
+### DV53 (c1976a59): the word `menu.review.open_levels` (the lead's order of Dec 5, 12:06 AM MT)
+- "Review copy: every loaded level is open." Row 10 of pipeline/words.picks.tsv, a marked pick; its source names the lead's ruling of Dec 5, 2026, 12:03 AM MT (a review tool's line, in no plan file). PICK (mine): it is no sentence key of views.lineBreakRules. The data's rules do not forbid it: a word no plan line gives stays out of settings.json, and this is a word of text.json that stands as a marked pick, as `menu.fault.*` and `run.pause.stalled` do.
+- Red first 12:36:25 AM MT (tests/data/word-picks.test.ts 1 failed, 2 passed; the node test 1 fail, 2 pass). After (MEASURED): strings 808; data:check 0, plan-values 0, touch-wordings 0, tsc 0; the quick list 74 files, 617 passed, 1 skipped.
+
+### DV54 (ff77e164): `views.eliteMoveSounds.onDeath`, accessor `eliteMoveDeathLines(cue)`
+- THE PLAN (game-plan/ENEMIES-behaviours.md l.352, Backlog Brood, Sound): "Two separate split or chitter cues, the second quieter from beneath the crust." The regular's move Split is sounded at a death (enemyKilled.body: E076, six lines; E077, one line), not at attackBeat, so DV52 gave the card no line. DV54 gives it: `onDeath` = { order, cards: { "Backlog Brood...": { regular, trigger, cues, words } } }, with file, line 352 and how it was read; `counts.onDeathCards` 1.
+- New rows of pipeline/elite-move-sounds.where.tsv: death, deathTrigger, deathSound. The reader stops by name when the regular's move has no line at the death trigger or the card's Sound line no longer reads so.
+- `soundTriggers.cues` holds no new line (tests/sound/pairing.test.ts holds the pairing equal to it).
+- NOT BUILT, said: a line of its own for the second, quieter cue "from beneath the crust". No signal of the rules names that moment and "quieter" has no number; it needs a signal of the sim (the enemies' row). No line was invented.
+- Red first 12:39:43 AM MT (tests/data/elite-move-sounds.test.ts 1 failed, 4 passed; pipeline/tests/elitemovesounds.test.mjs 3 fail, 1 pass). After (MEASURED): 203 node tests pass; data:check 0, plan-values 0, touch-wordings 0, tsc 0; the quick list with tests/sound/pairing and the links 76 files, 637 passed, 1 skipped (12:42 AM MT).
+- UNKNOWN: a whole run on c1976a59 or ff77e164 alone (none was run; the scratch union below holds both).
+
+### A PRE-MEASURE, NOT A HAND-IN: the Plunderer's three rows over the enemies' bbe89568
+- A LOCAL scratch union, never pushed (9cc50762 = ff77e164 + a merge of origin/agent/enemies-next bbe89568 + the rows `plunderer_burst_s` 0.70 s, `plunderer_burst_rest_s` 2.80 s (game-plan/ENEMIES-behaviours.md l.488) and `burstWithin_L` on Back Kick, Plunderer; data set d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a; 1,284 settings).
+- Red first 12:43:12 AM MT (tests/data/role-names.test.ts 2 failed, 5 passed). Focus run of tests/sim/enemies, tests/sim/director and tests/data: 222 files, 4,301 passed, 1 skipped (12:44:09 to 12:50:44 AM MT).
+- WHOLE RUN ALONE, 12:50:57 to 1:29:55 AM MT (MEASURED): data:check 0, plan-values 0, touch-wordings 0, tsc 0, build 0, hostcheck PASS; npm test 1,159 files: 1,158 passed, 1 failed; tests 18,410 passed, 3 failed, 6 expected fail, 79 skipped, 14 todo; 2,296.15 s. Disk 9.8 GB free of 25.
+- The one red file: tests/ui/words-made.test.ts (la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3 in the window ipad): "expected 'c3806d43...' to be 'd9acfedf...'": the stored rides carry main's data set; it is the join's. No other file reds with the burst on.
+- WHY IT IS NOT PUSHED: the lead's ruling that this branch merges main only. The rows are laid again on T45's main when the lead names it (my pick, mailed 1:30 AM MT).
+
 ## Dec 5, 2026, about 12:45 AM MT: THE ONE SHA FOR T45: DV47, DV48, DV49, DV50, DV51, DV52 and ASSETS, on main f66c178e (T44 landed 11:49 PM MT, Dec 4)
 
 MOVES src/data/MANIFEST.json: data set 0f26f690aa414b238079a1200558ddea38d8d498f8df19a8e9507e328f521504 (main f66c178e holds DV46's c3806d43db8c1acad837e150093b2448d58c543cf01c38be113b73402ab7cc70). This block was written BEFORE the whole run of the hand-in, so that the handed-in sha holds it; the whole run's counts are in the hand-in mail, not here (said so that no count below is taken for it).
