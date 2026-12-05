@@ -1,0 +1,211 @@
+{
+ "main": "739c642a",
+ "tree": "The tree of the floor's stills: main 739c642a with the bodies' and the knight's branches of this night merged over it (822105f3).",
+ "take": "original/t4_move.png",
+ "takeSha256": "911a4be7aea4d7a0c9fdcbc1c5dc597f0d4304b295186a495c9e628d0bb40213",
+ "stepHz": 60,
+ "gait": "Run",
+ "keys": [
+  "move-1",
+  "move-2",
+  "move-3",
+  "move-4"
+ ],
+ "posesPerS": 11,
+ "burstGait": "Sprint",
+ "burstPosesPerS": 14,
+ "ticksAKey": 5.454545454545454,
+ "loopS": 0.36363636363636365,
+ "groundLs": {
+  "Run": 3.2,
+  "Sprint": 4.4,
+  "Walk": 2.4
+ },
+ "factor": 1.3257,
+ "groundRow": 580,
+ "riderShiftTakePx": {
+  "move-1": [
+   0,
+   0
+  ],
+  "move-2": [
+   2,
+   1
+  ],
+  "move-3": [
+   22,
+   1
+  ],
+  "move-4": [
+   -12,
+   3
+  ]
+ },
+ "mate": {
+  "body": "Boar Raider",
+  "part": "assets-src/body-la1-boar-raider",
+  "gait": "Walk",
+  "keys": 4,
+  "posesPerS": 8,
+  "files": [
+   "keys/move-1.png",
+   "keys/move-2.png",
+   "keys/move-3.png",
+   "keys/move-4.png"
+  ]
+ },
+ "windows": {
+  "wide": {
+   "pxPerL": 80.0,
+   "step": 59,
+   "seed": 0,
+   "level": "LA1.4",
+   "capRow": "computer",
+   "handedView": {
+    "w": 24,
+    "h": 13.5,
+    "hudTop": 2.59375,
+    "hudOver": [
+     {
+      "part": "weapons",
+      "x": 0.25,
+      "y": 1.4375,
+      "w": 5.775,
+      "h": 1.0625
+     },
+     {
+      "part": "relics",
+      "x": 0.25,
+      "y": 2.5875000000000004,
+      "w": 5.775,
+      "h": 0.9
+     }
+    ],
+    "hudTray": 3.4875000000000003
+   },
+   "replaySha256": "cef60ff79573a65920ccca364caa5409a4e378f9d19af4181a5aed3f048e07ec",
+   "secondRideEqual": true,
+   "cell": [
+    304,
+    208
+   ],
+   "drawnPx": {
+    "move-1": [
+     151,
+     148
+    ],
+    "move-2": [
+     148,
+     153
+    ],
+    "move-3": [
+     160,
+     156
+    ],
+    "move-4": [
+     142,
+     162
+    ]
+   },
+   "liftPx": {
+    "move-1": 14.3,
+    "move-2": 9.0,
+    "move-3": 6.4,
+    "move-4": 0.0
+   },
+   "riderRisePx": {
+    "move-1": 0.0,
+    "move-2": -0.4,
+    "move-3": -0.4,
+    "move-4": -1.5
+   },
+   "legsShiftPx": {
+    "move-1": 0.0,
+    "move-2": 0.8,
+    "move-3": 8.3,
+    "move-4": -4.5
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.442,
+   "step": 59,
+   "seed": 0,
+   "level": "LA1.4",
+   "capRow": "phone",
+   "handedView": {
+    "w": 12.22500324030027,
+    "h": 26.503060459887607,
+    "hudTop": 5.956967227779902,
+    "hudOver": [
+     {
+      "part": "weapons",
+      "x": 0.49771005558474385,
+      "y": 3.515077267567253,
+      "w": 4.790459285003159,
+      "h": 0.9020994757473481
+     },
+     {
+      "part": "relics",
+      "x": 0.49771005558474385,
+      "y": 4.479390500262694,
+      "w": 4.790459285003159,
+      "h": 0.7465650833771157
+     }
+    ]
+   },
+   "replaySha256": "ba8f3816c157d54b2db9e260e97e5fc9523541b5651ac360ea923175397427a5",
+   "secondRideEqual": true,
+   "cell": [
+    366,
+    251
+   ],
+   "drawnPx": {
+    "move-1": [
+     183,
+     178
+    ],
+    "move-2": [
+     179,
+     185
+    ],
+    "move-3": [
+     193,
+     188
+    ],
+    "move-4": [
+     172,
+     195
+    ]
+   },
+   "liftPx": {
+    "move-1": 17.3,
+    "move-2": 10.9,
+    "move-3": 7.7,
+    "move-4": 0.0
+   },
+   "riderRisePx": {
+    "move-1": 0.0,
+    "move-2": -0.5,
+    "move-3": -0.5,
+    "move-4": -1.8
+   },
+   "legsShiftPx": {
+    "move-1": 0.0,
+    "move-2": 0.9,
+    "move-3": 10.0,
+    "move-4": -5.4
+   }
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Fox Plunder-Rider, the gallop as a loop tick by tick at the game's rate and size on land 1's floor beside a Boar Raider, wide and upright phone at 100 percent on main 739c642a - 3032x2803.jpg",
+  "bytes": 2937922
+ },
+ "film": {
+  "name": "Dusk Knight - The Fox Plunder-Rider, the gallop as a loop, 3 s at the game's size and at 300 percent beside the Boar Raider, wide window - 1234x636.mp4",
+  "bytes": 2736966,
+  "frames": 180,
+  "differentPictures": 16,
+  "committed": false
+ }
+}

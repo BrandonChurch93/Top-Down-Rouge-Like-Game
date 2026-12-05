@@ -331,3 +331,71 @@ export const RING_WALL = {
   rise: { each: 0.4, banner: 0.25 },
   fall: { by: 0.4, fadeFrom: 0.5 },
 } as const;
+
+/**
+ * THE RAISED SOLIDS (a barrier of the field, src/sim/field/barriers.ts): the scene's own words for them, named
+ * here so that the floors' painter and its tests say them once.
+ *  - `look`: the look of a raised solid's item (src/scenes/level/kinds.ts, BARRIER: its class).
+ *  - `foot`: the form of the item the scene lists once more under every body (kit/REQUESTS.md R116's habit; the
+ *    scene's builder's mail of Dec 5, 2026, stamped 9:14 AM MT, (4)).
+ *  - `passing`, `shattered`: the words of `state` (the same mail, (2): the rider stands in it; the scene's
+ *    gone-barriers.ts, BARRIER_END: it went before its own time). Every other end is drawn as one whose time ran out.
+ */
+export const RAISED = { look: 'barrier', foot: 'foot', passing: 'passing', shattered: 'shattered' } as const;
+
+/**
+ * THE PIKE ROW OF LAND 1 (Castellan Vane's Pike Wall; game-plan/ENEMIES-lords.md, V3; the lead's rulings of Dec
+ * 5, 2026, 8:29 AM and 9:02 AM MT: "THE PIKES ARE THE KNIGHTS' PAINTER'S PART", "the laying by code is yours":
+ * "clumps side by side on the row's spine one row deep, the gap bare; the band as a flat layer under every body
+ * from rise-1's first tick to the sinking's last, fading in over rise-1's three ticks and out over the
+ * sinking's last three"). The pictures and every word below are the knights' painter's part's
+ * (assets-src/body-la1-castellan-vane-pikes/, RECIPE.md "For whoever lays it", part.json, keys/index.json; its
+ * mail of Dec 5, 2026, 8:58 AM MT), copied here and held to that part by a test (tests/world/floors/
+ * raised.test.ts) wherever the part stands on the tree; none is a number of the plan:
+ *  - `part`, `rise`, `stand`, `band`: the part and its frames: the three keys of the rise (the sinking is the
+ *    same keys last to first), the clump that stands, the three flat pieces of the band (clump n takes
+ *    band (n mod 3) + 1).
+ *  - `keyTicks`: the ticks of the rules a key of the rise and of the sinking is shown.
+ *  - `pitch`: the step from clump to clump AT MOST, in px of the part's canvas (`px`, keys/index.json,
+ *    clumpPitchPx), beside the part's size (`sizePx` px are `sizeL` L: part.json, the lead's ruling of 8:29 AM
+ *    MT); `pitchL`: the same step in L. A row takes its length over that step rounded UP, spread evenly: the
+ *    clumps' bar runs off both sides of a clump and joins the next.
+ *  - `bandTicks`: the ticks the band fades in over from a clump's first tick, and out over before its last (the
+ *    lead's word: rise-1's three, the sinking's last three).
+ * A PICK of the floors: `plain`, the row where the pack holds none of the part's frames (so that a solid that
+ * stops a body is never unseen): a flat along the spine in the plain wall's colours (WALL_LOOK.plain).
+ */
+const PIKE_PITCH = { px: 129.27, sizePx: 324, sizeL: 1.17 } as const;
+export const PIKE_ROW = {
+  part: 'body-la1-castellan-vane-pikes',
+  rise: ['rise-1', 'rise-2', 'rise-3'],
+  stand: 'stand-1',
+  band: ['band-1', 'band-2', 'band-3'],
+  keyTicks: 3,
+  pitch: PIKE_PITCH,
+  pitchL: PIKE_PITCH.px * PIKE_PITCH.sizeL / PIKE_PITCH.sizePx,
+  bandTicks: 3,
+} as const;
+
+/**
+ * THE BATTLEMENT GARGOYLE'S FALLEN BLOCK OF LAND 1 (game-plan/boss-cards/LA1-borderland-keep.md l.121 to
+ * l.125; the lead's ruling of Dec 5, 2026, 9:02 AM MT: "the five pictures in land 1's pack, whole on landing,
+ * cracked from the step a lane ends at it, then chunks, stones and grit as its life runs out, the contact
+ * shadow as every solid of your painter"). Its frames in the walls' part (assets-src/walls-la1/block.py through
+ * make.py), and the look values the plan does not name, PICKS of the floors:
+ *  - `shattered`: a block that went before its time (a dive ended against it, l.122, l.125 "the block bursting
+ *    into chunks"): which heap lies over which share of the scene's show of a gone barrier (`t`): each heap
+ *    until its share, the last to the end.
+ *  - `spent`: a block whose time ran out, and one taken by a signature (the lead's yes of 9:14 AM MT: "A block
+ *    taken by a signature drawn as spent"): it crumbles, no burst: stones, then grit.
+ *  - `fadeFrom`: the share of that show from which what lies fades to nothing at its end.
+ */
+export const FALLEN_BLOCK = {
+  part: 'walls-la1',
+  whole: 'block_whole',
+  cracked: 'block_cracked',
+  heaps: ['block_heap_chunks', 'block_heap_stones', 'block_heap_grit'],
+  shattered: [{ heap: 0, until: 1 / 3 }, { heap: 1, until: 2 / 3 }, { heap: 2, until: 1 }],
+  spent: [{ heap: 1, until: 1 / 2 }, { heap: 2, until: 1 }],
+  fadeFrom: 0.8,
+} as const;

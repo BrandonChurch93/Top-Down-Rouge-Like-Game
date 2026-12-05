@@ -8,7 +8,7 @@ import { noteBody } from '../ice';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
-import type { BigClips, BigMoment } from './big';
+import type { BigClips, BigMoment, BigPose } from './big';
 import { bigMomentOf, bigPoseAt } from './big';
 import { layShape } from './shape';
 
@@ -22,6 +22,11 @@ export interface BigBody {
   readonly radiusL: number;
   /** The share of the shared shadow's frame it wears. */
   readonly shadowShare: number;
+  /**
+   * The pose of a moment, where the body's clips alone do not say it (./badger.ts: a pose that stands on a key
+   * of another clip, the throws of a Keg Lob). Absent: `bigPoseAt` of its clips.
+   */
+  readonly poseAt?: ((at: BigMoment, now: number) => BigPose) | undefined;
 }
 
 const WHITE = 0xffffff;
@@ -34,7 +39,7 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
   const look = edgeAndShadow(), tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
-    const pose = bigPoseAt(body.clips, at, now);
+    const pose = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
     if (pose.alpha <= 0) return;
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;

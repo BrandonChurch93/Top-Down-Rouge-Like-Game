@@ -1,0 +1,243 @@
+{
+ "takes": [
+  "original/t1_move.png"
+ ],
+ "tree": "TREE: 1cf076749c05c96c7d0e0a8467a716e2a75d0df9, with 1 uncommitted file(s) of src/ or assets-src/",
+ "drawnL": 0.7,
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "planPx": 56.0,
+   "approvedPx": 56,
+   "cellPx": 95,
+   "cutsSearched": 2928,
+   "floor": {
+    "palest": {
+     "atPx": [
+      1752,
+      864
+     ],
+     "luminance": 0.27798399531593393
+    },
+    "darkest": {
+     "atPx": [
+      1008,
+      984
+     ],
+     "luminance": 0.18784330402614502
+    }
+   },
+   "still": "out/work/bodies/floor-painted-wide.png",
+   "stillSha256": "a398f5116050f742e9867dd7da288c67b0dcad584e55372715db87412b0ab505",
+   "takePx": {
+    "original/t1_move.png": [
+     [
+      56,
+      40
+     ],
+     [
+      51,
+      47
+     ],
+     [
+      55,
+      39
+     ],
+     [
+      51,
+      30
+     ],
+     [
+      51,
+      34
+     ],
+     [
+      52,
+      30
+     ],
+     [
+      53,
+      41
+     ]
+    ]
+   }
+  },
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "planPx": 69.0,
+   "approvedPx": 69,
+   "cellPx": 117,
+   "cutsSearched": 2959,
+   "floor": {
+    "palest": {
+     "atPx": [
+      464,
+      870
+     ],
+     "luminance": 0.27443724025388416
+    },
+    "darkest": {
+     "atPx": [
+      319,
+      87
+     ],
+     "luminance": 0.18647785435212993
+    }
+   },
+   "still": "out/work/bodies/floor-painted-ipad.png",
+   "stillSha256": "1a49b99217d168db85cb78b0e6db57ed13a15962918ee3276447088be4393022",
+   "takePx": {
+    "original/t1_move.png": [
+     [
+      69,
+      49
+     ],
+     [
+      63,
+      58
+     ],
+     [
+      68,
+      48
+     ],
+     [
+      63,
+      38
+     ],
+     [
+      63,
+      42
+     ],
+     [
+      64,
+      36
+     ],
+     [
+      65,
+      51
+     ]
+    ]
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "planPx": 67.5,
+   "approvedPx": 68,
+   "cellPx": 115,
+   "cutsSearched": 2856,
+   "floor": {
+    "palest": {
+     "atPx": [
+      203,
+      2349
+     ],
+     "luminance": 0.2856782030500638
+    },
+    "darkest": {
+     "atPx": [
+      841,
+      2349
+     ],
+     "luminance": 0.18019129832688632
+    }
+   },
+   "still": "out/work/bodies/floor-painted-phoneUpright.png",
+   "stillSha256": "ea19fbedcc4bc124de6e06cea1fa3f87a8d3abc87d17abe68a4df1fa62086019",
+   "takePx": {
+    "original/t1_move.png": [
+     [
+      68,
+      48
+     ],
+     [
+      61,
+      57
+     ],
+     [
+      66,
+      47
+     ],
+     [
+      62,
+      37
+     ],
+     [
+      62,
+      41
+     ],
+     [
+      62,
+      36
+     ],
+     [
+      64,
+      50
+     ]
+    ]
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "planPx": 67.5,
+   "approvedPx": 68,
+   "cellPx": 115,
+   "cutsSearched": 2856,
+   "floor": {
+    "palest": {
+     "atPx": [
+      2233,
+      986
+     ],
+     "luminance": 0.2773600643841301
+    },
+    "darkest": {
+     "atPx": [
+      1305,
+      899
+     ],
+     "luminance": 0.1874688374604438
+    }
+   },
+   "still": "out/work/bodies/floor-painted-phoneSideways.png",
+   "stillSha256": "a9a32e95f042b8dbcd32d0095a66bb8cef9d08c1f081eeb5fc1905839f2552f8",
+   "takePx": {
+    "original/t1_move.png": [
+     [
+      68,
+      48
+     ],
+     [
+      61,
+      57
+     ],
+     [
+      66,
+      47
+     ],
+     [
+      62,
+      37
+     ],
+     [
+      62,
+      41
+     ],
+     [
+      62,
+      36
+     ],
+     [
+      64,
+      50
+     ]
+    ]
+   }
+  }
+ },
+ "sheet": "Dusk Knight - Rookery Gargoyle look, take 1, at the game size on land 1's painted floor beside EN2-3, four windows at 100 percent and wide at 300 (main 5c604899) - 2370x2180.jpg",
+ "bytes": 1279178
+}

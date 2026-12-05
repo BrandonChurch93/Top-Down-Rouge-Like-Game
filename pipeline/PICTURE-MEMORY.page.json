@@ -2,34 +2,34 @@
   "what": "The textures the page makes itself (the words, and whatever else is of no picture file), in bytes, by judged window: `shown` while the menus stand with every screen shown, `ride` in a ride begun after that. Made by `node tests/doorways/picture-memory-check.mjs --write` on the built page; never edited by hand. pipeline/PICTURE-MEMORY.tsv counts the heaviest window of each state.",
   "windows": {
     "wide": {
-      "shown": 26589268,
+      "shown": 27020372,
       "ride": 1720340
     },
     "ipad": {
-      "shown": 28245076,
-      "ride": 1867796
+      "shown": 27849812,
+      "ride": 1998868
     },
     "phoneUpright": {
-      "shown": 10245192,
-      "ride": 1769480
+      "shown": 10343496,
+      "ride": 1835016
     },
     "phoneSideways": {
-      "shown": 27550792,
+      "shown": 27841608,
       "ride": 1835016
     }
   },
   "played_what": "What a ride begun after the menus were shown holds beside its land's own sheets, in bytes, at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), by judged window: `beside`, the moment of that count (`at`) and the canvas's size in px. The canvas's own buffers are the browser's and are NOT in the count. Made by the same command; never edited by hand. pipeline/PICTURE-MEMORY.tsv prints it as a row and judges the window ipad with the heaviest land against the tripwire of 290 MB; it moves no sum and no peak.",
   "played": {
     "wide": {
-      "beside": 105419440,
-      "at": "end_run_confirm/end_run_confirm",
+      "beside": 107497476,
+      "at": "pause/pause_build",
       "canvas": {
         "width": 1920,
         "height": 1080
       }
     },
     "ipad": {
-      "beside": 110745264,
+      "beside": 113264640,
       "at": "end_run_confirm/end_run_confirm",
       "canvas": {
         "width": 2048,
@@ -37,7 +37,7 @@
       }
     },
     "phoneUpright": {
-      "beside": 116888228,
+      "beside": 118597620,
       "at": "leave_prompt/leave_prompt",
       "canvas": {
         "width": 1179,
@@ -45,7 +45,7 @@
       }
     },
     "phoneSideways": {
-      "beside": 113971876,
+      "beside": 115550196,
       "at": "end_run_confirm/end_run_confirm",
       "canvas": {
         "width": 2556,

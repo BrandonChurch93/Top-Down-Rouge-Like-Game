@@ -1,5 +1,5 @@
 {
-  "note": "Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file's px. `recut`: the pieces made again from their takes, each with the height of its widest draw. Read by assets-src/ui-kit/trim/make.py and assets-src/ui-kit/pieces/make.py.",
+  "note": "Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut, and the pictures outside the base that BESIDE_THE_BASE names (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file's px. `recut`: the pieces made again from their takes, each with the height of its widest draw. `redrawn`: the pictures painted again larger, by the file each ships as: the kept take it is made of (`take`), the record's picture it stands for (`of`, `from`), the largest scale a judged window draws that picture at and where (`scale`, `widest`), the record's cut lines and where each comes to lie, the made size, and the numbers of each row in the made file's px. Read by assets-src/ui-kit/trim/make.py, assets-src/ui-kit/pieces/make.py and assets-src/ui-kit/redrawn/make.py.",
   "windows": [
     "1920 x 1080",
     "2048 x 1536",
@@ -10,6 +10,15 @@
     "3840 x 2160"
   ],
   "recut": {
+    "button.seat": {
+      "high": 236,
+      "scale": 1,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "abandon_confirm/abandon_computer",
+        "how": "stand-in"
+      }
+    },
     "icon.close": {
       "high": 86,
       "scale": 1,
@@ -56,7 +65,338 @@
       }
     }
   },
+  "redrawn": {
+    "kit/bar.escape.track.png": {
+      "take": "original/takes/bar_escape_track_t1.png",
+      "take_sha256": "09082bd6381d9deea134468df96aabe988ad7cd492420e70289b3bd96c29cbe7",
+      "of": "assets-src/ui-kit/original/redraw/bar.escape.track.track.png",
+      "of_sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+      "from": [
+        698,
+        44
+      ],
+      "scale": 1.8181818181818181,
+      "widest": {
+        "window": "2048 x 1536",
+        "layout": "boss_bar/bar_runner_escaping_ipad",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          110
+        ],
+        [
+          638,
+          1161
+        ],
+        [
+          698,
+          1271
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          44,
+          80
+        ]
+      ],
+      "size": [
+        1271,
+        80
+      ],
+      "rows": {
+        "bar.escape.track": {
+          "caps": [
+            110,
+            110
+          ],
+          "well": [
+            24,
+            13,
+            24,
+            13
+          ],
+          "clear_from": [
+            29,
+            29
+          ],
+          "run": 1051
+        }
+      }
+    },
+    "kit/bar.groove.track.png": {
+      "take": "original/takes/bar_groove_track_t1.png",
+      "take_sha256": "2bcb4714d6690ecc9ab921e5b8b961092c412b64d6280f5d22c9735bb3325f73",
+      "of": "assets-src/ui-kit/original/redraw/bar.groove.track.track.png",
+      "of_sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
+      "from": [
+        515,
+        30
+      ],
+      "scale": 2.433333333333333,
+      "widest": {
+        "window": "2048 x 1536",
+        "layout": "codex_achievements/list_save_a_ipad_t125",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          73
+        ],
+        [
+          485,
+          1181
+        ],
+        [
+          515,
+          1254
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          73
+        ]
+      ],
+      "size": [
+        1254,
+        73
+      ],
+      "rows": {
+        "bar.groove.track": {
+          "caps": [
+            73,
+            73
+          ],
+          "well": [
+            24,
+            15,
+            24,
+            17
+          ],
+          "clear_from": [
+            27,
+            27
+          ],
+          "run": 1108
+        }
+      }
+    },
+    "kit/icon.castle.png": {
+      "take": "original/takes/icon_castle_t2.png",
+      "take_sha256": "cca5f608bfa6d8b6c417558a3ed6f1354f89a5d44c8afa420b33946b107e1273",
+      "of": "assets-src/ui-kit/original/redraw/icon.menu.castle.png",
+      "of_sha256": "6fdb837cae2abd5283a38c158d5e9dd4c1f5498e33d9e88e3544c6975d92b1f1",
+      "from": [
+        45,
+        39
+      ],
+      "scale": 2,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "abandon_confirm/abandon_sideways_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          90
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          39,
+          78
+        ]
+      ],
+      "size": [
+        90,
+        78
+      ],
+      "rows": {
+        "icon.castle": {}
+      }
+    },
+    "kit/icon.coin.png": {
+      "take": "original/takes/icon_coin_t2.png",
+      "take_sha256": "7bb376eb41251f6add1a9b5532e37a3fdb47f54662bb1f968450c33ef20ea048",
+      "of": "assets-src/ui-kit/original/redraw/icon.coin_stack.png",
+      "of_sha256": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d",
+      "from": [
+        58,
+        42
+      ],
+      "scale": 2.1785714285714284,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "buy_confirm/focus_trap_upright_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          127
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          42,
+          92
+        ]
+      ],
+      "size": [
+        127,
+        92
+      ],
+      "rows": {
+        "icon.coin": {}
+      }
+    },
+    "kit/icon.crossed_swords.png": {
+      "take": "original/takes/icon_crossed_swords_t2.png",
+      "take_sha256": "0c54934aa7def4dbf20419fb0b18a076ff7744d1abe754e32c555865210d5149",
+      "of": "assets-src/ui-kit/original/redraw/icon.menu.crossed_swords.png",
+      "of_sha256": "dc0b5642311b4d06568162ef4f46df32db32f3884a98098e22fcf4a6997f4634",
+      "from": [
+        45,
+        42
+      ],
+      "scale": 1.8571428571428572,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "abandon_confirm/abandon_sideways_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          84
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          42,
+          78
+        ]
+      ],
+      "size": [
+        84,
+        78
+      ],
+      "rows": {
+        "icon.crossed_swords": {}
+      }
+    }
+  },
   "rows": {
+    "kit/badge.iron.png": {
+      "of": "assets-src/ui-kit/pieces/badge.iron.png",
+      "of_sha256": "f2fd546ef0727b1b446512405639e02aa2a2eb7a47ded69f813bacf48797c0c7",
+      "from": [
+        1151,
+        1061
+      ],
+      "scale": 0.06786050895381715,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "stable/earned_mount_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          215,
+          15
+        ],
+        [
+          936,
+          64
+        ],
+        [
+          1151,
+          79
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          1061,
+          72
+        ]
+      ],
+      "size": [
+        79,
+        72
+      ],
+      "rows": {
+        "badge": {
+          "caps": [
+            15,
+            15
+          ]
+        },
+        "badge.iron": {
+          "caps": [
+            15,
+            15
+          ]
+        }
+      }
+    },
     "kit/bar.boss.notch.webp": {
       "of": "assets-src/ui-kit/original/bar.boss.notch.notch.webp",
       "of_sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
@@ -1311,7 +1651,7 @@
       "widest": {
         "window": "1290 x 2796",
         "layout": "save_notices/cannot_save_banner_upright_phone",
-        "how": "role"
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [
@@ -2266,8 +2606,8 @@
       "scale": 0.8977621191361648,
       "widest": {
         "window": "1290 x 2796",
-        "layout": "save_notices/cannot_save_banner_upright_phone",
-        "how": "role"
+        "layout": "settings/group_danger_upright_phone",
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [
@@ -2310,7 +2650,7 @@
       "widest": {
         "window": "1290 x 2796",
         "layout": "save_notices/cannot_save_banner_upright_phone",
-        "how": "role"
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [

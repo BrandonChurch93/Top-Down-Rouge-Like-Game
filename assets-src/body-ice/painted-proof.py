@@ -120,6 +120,26 @@ def luminance(a):
     return float((lin @ np.array([0.2126, 0.7152, 0.0722])).mean())
 
 
+def places(a, px_per_l, cut_l):
+    """Every cut of `cut_l` L a side of the still `a` (STEP of a cut apart, none nearer than CLEAR_L to the still's
+    middle), by the mean linear luminance of its middle (MID_L a side): the cut's side and its middle's in px, and
+    the cuts as (luminance, x, y) from the darkest to the palest. The one search of the floors' list and of the
+    judge's cuts a L larger and smaller (assets-src/body-common/outline-judge.py)."""
+    h, w = a.shape[:2]
+    side = min(round(cut_l * px_per_l), w, h)
+    mid = round(MID_L * px_per_l)
+    step, clear = max(1, round(side * STEP)), CLEAR_L * px_per_l
+    rows = []
+    for y in range(0, h - side + 1, step):
+        for x in range(0, w - side + 1, step):
+            mx, my = x + (side - mid) // 2, y + (side - mid) // 2
+            if mx < w / 2 + clear and mx + mid > w / 2 - clear and my < h / 2 + clear and my + mid > h / 2 - clear:
+                continue
+            rows.append((luminance(a[my:my + mid, mx:mx + mid]), x, y))
+    rows.sort()
+    return side, mid, rows
+
+
 def floors(out):
     """THE SHEET'S FLOOR (the lead, Dec 4, 2026, 8:04 AM MT): land 1's painted floor as the game's own window draws
     it at the run's first tick (still.mjs --floor painted): of each window's still the cut of CUT_L a side whose
@@ -135,25 +155,14 @@ def floors(out):
         if hashlib.sha256(raw).hexdigest() != s['sha256']:
             sys.exit(f"STOPPED: {s['file']} is not the still its list names")
         a = np.asarray(Image.open(io.BytesIO(raw)).convert('RGB'))
-        h, w = a.shape[:2]
-        side = min(round(CUT_L * s['pxPerL']), w, h)
-        mid = round(MID_L * s['pxPerL'])
-        step, clear = max(1, round(side * STEP)), CLEAR_L * s['pxPerL']
-        rows = []
-        for y in range(0, h - side + 1, step):
-            for x in range(0, w - side + 1, step):
-                mx, my = x + (side - mid) // 2, y + (side - mid) // 2
-                if mx < w / 2 + clear and mx + mid > w / 2 - clear and my < h / 2 + clear and my + mid > h / 2 - clear:
-                    continue
-                rows.append((luminance(a[my:my + mid, mx:mx + mid]), x, y))
-        rows.sort()
+        side, mid, rows = places(a, s['pxPerL'], CUT_L)
         if not rows or rows[0][1:] == rows[-1][1:] or not rows[-1][0] > rows[0][0]:
             sys.exit(f"STOPPED: {s['window']}: the palest place and the darkest are one")
         made[s['window']] = {}
         for floor, (l, x, y) in (('palest', rows[-1]), ('darkest', rows[0])):
             rel = f"{out}/floor-{floor}-{s['window']}.png"
             Image.fromarray(a[y:y + side, x:x + side]).save(os.path.join(ROOT, rel))
-            made[s['window']][floor] = {'file': rel, 'land': 'LA1', 'picture': s['file'], 'pictureSha256': s['sha256'], 'placePx': [x, y], 'luminance': l, 'pxPerL': s['pxPerL'], 'zoom': s['zoom'], 'sidePx': side, 'midPx': mid, 'cutsSearched': len(rows)}
+            made[s['window']][floor] = {'file': rel, 'land': 'LA1', 'picture': s['file'], 'pictureSha256': s['sha256'], 'placePx': [x, y], 'luminance': l, 'pxPerL': s['pxPerL'], 'zoom': s['zoom'], 'sidePx': side, 'cutL': CUT_L, 'midPx': mid, 'cutsSearched': len(rows)}
             print(f"MEASURED {s['window']}: {len(rows)} cuts of {side} px searched; the {floor} at ({x}, {y}) of the still, mean linear luminance of its middle {l:.4f}")
     json.dump({**made, 'procedure': {'from': PAINTED, 'seed': said['seed'], 'what': "land 1's painted floor as the game's own window draws it at the run's first tick, the knight's stand-in left out"}}, open(os.path.join(ROOT, out, 'floors.json'), 'w'), indent=1)
 

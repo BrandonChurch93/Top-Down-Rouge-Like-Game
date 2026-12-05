@@ -1,0 +1,361 @@
+{
+ "note": "Made by assets-src/ui-kit/portraits/make.py; never edited by hand. For each portrait: `of`, the body it is a square of (a file of this folder, or the kit's piece); `body`, that body's size; `at` and `side`, the square in px of the body (it may pass the body's edge: clear there); `head`, the head's box [x, y, w, h] in px of the PORTRAIT, read from the carried layouts' crops; `crops`, how many different crops the layouts give; `tiles_on` and `whole_on`, the screens whose layouts lay the body cropped in a tile and whole.",
+ "outer": 0.1,
+ "cache_long": 640,
+ "portraits": {
+  "portrait.knight.png": {
+   "of": "../pieces/art.title.rider.png",
+   "body": [
+    792,
+    543
+   ],
+   "at": [
+    302,
+    8
+   ],
+   "side": 251,
+   "head": [
+    25,
+    30,
+    200,
+    191
+   ],
+   "crops": 2,
+   "tiles_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "loadout"
+   ],
+   "whole_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "land_view",
+    "loadout",
+    "main_menu",
+    "outfitter",
+    "resume_panel",
+    "save_notices",
+    "store",
+    "title",
+    "world_map"
+   ],
+   "tile": "KN1-1",
+   "name": "Knight's Plate",
+   "take": "original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+   "take_sha256": "9799eff584000e587fc8eba8e3ea0305ed82b750c59b2fe2b574df1187328e38"
+  },
+  "portrait.mount_destrier.png": {
+   "of": "picture.mount_destrier.png",
+   "body": [
+    515,
+    401
+   ],
+   "at": [
+    275,
+    74
+   ],
+   "side": 187,
+   "head": [
+    19,
+    22,
+    149,
+    144
+   ],
+   "crops": 9,
+   "tiles_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "loadout"
+   ],
+   "whole_on": [
+    "banish_confirm",
+    "boss_bar",
+    "boss_warning",
+    "chest",
+    "controller_lost",
+    "credits",
+    "end_run_confirm",
+    "evolution",
+    "evolve_fuse_choice",
+    "found_banner",
+    "fusion",
+    "hud",
+    "land_rules",
+    "leave_prompt",
+    "level_up",
+    "pause",
+    "post_revive",
+    "restart_confirm",
+    "revive_prompt",
+    "settings",
+    "stable",
+    "teach_captions",
+    "title",
+    "victory"
+   ],
+   "tile": "MO1-1",
+   "name": "Destrier",
+   "take": "original/picked/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png",
+   "take_sha256": "7deaf9efa834270b911fc239049f550585f8d942ba48654f25533f0245bc25fe"
+  },
+  "portrait.mount_giant_boar.png": {
+   "of": "picture.mount_giant_boar.png",
+   "body": [
+    522,
+    409
+   ],
+   "at": [
+    294,
+    110
+   ],
+   "side": 205,
+   "head": [
+    24,
+    21,
+    157,
+    164
+   ],
+   "crops": 10,
+   "tiles_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "loadout"
+   ],
+   "whole_on": [
+    "mount_won",
+    "stable"
+   ],
+   "tile": "MO7-1",
+   "name": "Giant Boar",
+   "take": "original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png",
+   "take_sha256": "996d9dacc5e3d57bffcb79dffa36ba1b962b98fb4873c1d2b4952d7eba88e7a1"
+  },
+  "portrait.mount_war_wolf.png": {
+   "of": "picture.mount_war_wolf.png",
+   "body": [
+    514,
+    358
+   ],
+   "at": [
+    316,
+    110
+   ],
+   "side": 184,
+   "head": [
+    23,
+    19,
+    139,
+    147
+   ],
+   "crops": 10,
+   "tiles_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "loadout"
+   ],
+   "whole_on": [
+    "mount_won",
+    "stable"
+   ],
+   "tile": "MO4-1",
+   "name": "War Wolf",
+   "take": "original/picked/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png",
+   "take_sha256": "d53e97519e980fa5b01c4f2cc85c9a5cca8a366adb8615ab9b5722a33bb2398d"
+  },
+  "portrait.mount_aurochs.png": {
+   "of": "picture.mount_aurochs.png",
+   "body": [
+    539,
+    403
+   ],
+   "at": [
+    330,
+    114
+   ],
+   "side": 195,
+   "head": [
+    20,
+    23,
+    156,
+    149
+   ],
+   "crops": 9,
+   "tiles_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "loadout"
+   ],
+   "whole_on": [
+    "mount_won",
+    "stable"
+   ],
+   "tile": "MO2-2",
+   "name": "Aurochs",
+   "take": "original/picked/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png",
+   "take_sha256": "9de5437e07ef0c5724a7655e11dc9ca897fb3007481c53a7d19acfd7ae32fb53"
+  },
+  "portrait.mount_sabre_cat.png": {
+   "of": "picture.mount_sabre_cat.png",
+   "body": [
+    495,
+    400
+   ],
+   "at": [
+    286,
+    123
+   ],
+   "side": 170,
+   "head": [
+    21,
+    17,
+    129,
+    136
+   ],
+   "crops": 10,
+   "tiles_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "loadout"
+   ],
+   "whole_on": [
+    "mount_won",
+    "stable"
+   ],
+   "tile": "MO9-3",
+   "name": "Sabre Cat",
+   "take": "original/picked/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png",
+   "take_sha256": "0c7ca93848c70d5e952e9100f465966ca38a4eec6bbc17747de2b36255ed4a69"
+  },
+  "portrait.mount_war_bear.png": {
+   "of": "picture.mount_war_bear.png",
+   "body": [
+    506,
+    437
+   ],
+   "at": [
+    318,
+    140
+   ],
+   "side": 209,
+   "head": [
+    21,
+    35,
+    167,
+    140
+   ],
+   "crops": 10,
+   "tiles_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "loadout"
+   ],
+   "whole_on": [
+    "mount_won",
+    "stable"
+   ],
+   "tile": "MO5-3",
+   "name": "War Bear",
+   "take": "original/picked/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png",
+   "take_sha256": "c8afbf007a6a180e53e3bfed033370c7d5b13b08e2d285d4db9a01d6caf9d2c5"
+  },
+  "portrait.mount_wingless_drake.png": {
+   "of": "picture.mount_wingless_drake.png",
+   "body": [
+    539,
+    390
+   ],
+   "at": [
+    339,
+    60
+   ],
+   "side": 238,
+   "head": [
+    23,
+    52,
+    190,
+    134
+   ],
+   "crops": 9,
+   "tiles_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "loadout"
+   ],
+   "whole_on": [
+    "mount_won",
+    "stable"
+   ],
+   "tile": "MO14-2",
+   "name": "Wingless Drake",
+   "take": "original/picked/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png",
+   "take_sha256": "cac187e0254ea83d9285146a62b275a977b9907d3cf0fa16dcccc211e83dbb56",
+   "reduced": 0.4247
+  },
+  "portrait.mount_ninth.png": {
+   "of": "picture.mount_ninth.png",
+   "body": [
+    539,
+    383
+   ],
+   "at": [
+    365,
+    0
+   ],
+   "side": 227,
+   "head": [
+    41,
+    22,
+    145,
+    181
+   ],
+   "crops": 10,
+   "tiles_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "loadout"
+   ],
+   "whole_on": [
+    "mount_won",
+    "stable"
+   ],
+   "tile": "MO15-1",
+   "name": "White Hart",
+   "take": "original/picked/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp",
+   "take_sha256": "9636e0d9f3904046d0b67521efaf6ef3334baf94e4e000eec7b123c4002f58b7",
+   "working": true,
+   "reduced": 0.3812
+  },
+  "portrait.mount_gryphon.png": {
+   "of": "picture.mount_gryphon.png",
+   "body": [
+    523,
+    411
+   ],
+   "at": [
+    311,
+    104
+   ],
+   "side": 177,
+   "head": [
+    18,
+    19,
+    141,
+    140
+   ],
+   "crops": 11,
+   "tiles_on": [
+    "abandon_confirm",
+    "buy_confirm",
+    "loadout"
+   ],
+   "whole_on": [
+    "mount_won",
+    "stable"
+   ],
+   "tile": "MO12-3",
+   "name": "Gryphon",
+   "take": "original/picked/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png",
+   "take_sha256": "2dbba21461f54e0ef26d4f674cc44387bcc52c5f6d1a7fc1a4161b7fe9d3ef49"
+  }
+ }
+}

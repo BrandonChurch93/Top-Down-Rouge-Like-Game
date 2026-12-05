@@ -319,6 +319,16 @@ export function noteDeparture(state: State, enemy: Enemy, credit: boolean, weapo
   return record;
 }
 
+/**
+ * T48, Departure.blast: true when a leaving carries a blast whose ticks are out of their order (the
+ * leaving's tick, then the strike's end, then the recovery's; each may equal the one before). False for a
+ * leaving with no blast. The bed asks it of every record of every ride.
+ */
+export function blastStrays(record: Departure): boolean {
+  const blast = record.blast;
+  return blast !== undefined && !(record.tick <= blast.strikeUntil && blast.strikeUntil <= blast.recoverUntil);
+}
+
 const HELPER_FORM: EnemyForm = 'helper';
 
 /**

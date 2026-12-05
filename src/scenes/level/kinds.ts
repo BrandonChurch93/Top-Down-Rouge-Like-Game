@@ -3,14 +3,14 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
-  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'swing', 'health', 'rider',
+  'ground', 'solid', 'prop', 'arena', 'arenaWall', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'swing', 'health', 'rider',
   'shot', 'shape', 'trace', 'spark', 'burst', 'ring', 'number',
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
@@ -73,7 +73,12 @@ export interface DrawItem {
   facing: 1 | -1;
   /** The row inside the kind: a body's look, a hazard's shape, a gem's tier, a pickup's kind, a ring's cause. */
   look: string;
-  /** An enemy's form; a hazard's phase (`tell` or `live`); a chest's source; a damage class where it colours. */
+  /**
+   * An enemy's form; a hazard's phase (`tell` or `live`); a chest's source; a damage class where it colours.
+   * A status mark: the form of the body it stands on (the lead's ruling of Dec 5, 2026, 7:43 AM MT), but the
+   * ice (STATUS_FROZEN), which says '' while the bodies' painter names its ice for that form alone
+   * (src/world/bodies/ice.ts, FROZEN_ITEM.form): a need of the bodies' part.
+   */
   form: string;
   /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */
   t: number;
@@ -132,6 +137,14 @@ export interface DrawItem {
    * the order. `over`: the part over its foot once more, laid right after the knight where he is behind it.
    */
   givePart: GivePart | undefined;
+  /**
+   * kind enemy, on a body that left through a gate alone (gate-leaving.ts; the lead's order of Dec 5, 2026,
+   * 3:53 AM MT, O1082: "thinning under the gate over his last steps"): the share of his picture the scene
+   * takes away, his `t`. The scene thins every part laid for the item by it itself (table.ts, layItem), a
+   * stand-in's and a painter's alike: a painter draws him whole and reads nothing for it. Undefined on
+   * every other item. Not a word of src/contracts/world.ts.
+   */
+  thins: number | undefined;
   /**
    * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
    * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
@@ -222,22 +235,75 @@ export interface DrawItem {
    * listings. Undefined on a boss's mark, on one of the field and on every other kind.
    */
   maker: number | undefined;
+  /**
+   * kinds hazard and warning, on a mark of the printed kind `patch` (MARK_PATCH) alone: the discs of its
+   * cast, every live patch of the same cast with a printed circle, this one among them, in the order of
+   * their ids, each as the place and the radius its own item carries. One cast is one hit of the rules
+   * (src/sim/contract/types.ts, Hazard.group: "hazards of one cast share one hit"), so a painter may draw
+   * the discs as ONE ground with one edge and no edge inside it (the marks' painter's ask of Dec 5, 2026,
+   * 4:30 AM MT; the lead's order of 4:22 AM MT). The same array stands on every item of the cast, on both
+   * listings (`line`). Undefined on a patch in its tell, on a patch that is alone (no cast, or no second
+   * live disc of it), on a patch whose footprint is no circle and on every other item.
+   */
+  cast: readonly CastDisc[] | undefined;
+  /**
+   * kinds arena and arenaWall: the ring's gates as the rules hold them (src/sim/contract/types.ts,
+   * BossRing.gates, B6 (b): "each at the angle `dir` from the ring's centre and open or barred"), in the
+   * rules' own order, for the floors' painter of the wall (its ask of Dec 5, 2026, 4:39 AM MT). While the
+   * fight lives: the state's own array of this tick, in the warning too. After the boss's death: the gates
+   * as they stood at the last tick the scene saw the ring locked. Undefined where the rules tell none ("a
+   * wall with no gate") and on every other kind. A reader reads it and never writes it.
+   */
+  gates: readonly RingGate[] | undefined;
+  /**
+   * kind shot (shot-flights.ts; the effects' painter's ask by the mapper's row O1398): the bow's mouth, the
+   * place the scene first saw the missile leave from, in L. With it `angle` says the missile's way (in
+   * radians as a sector's `dir`; the way of its last step where it stands for a tick) and `flown` the
+   * length of the way behind its head in this picture, in L. Undefined, with `flown`, on a missile the
+   * scene has seen at no tick yet (a state shown by hand) and on every other kind. A reader reads the
+   * place and never writes it.
+   */
+  from: { readonly x: number; readonly y: number } | undefined;
+  flown: number | undefined;
 }
+
+/** A gate of a boss's ring (DrawItem.gates): the angle of its middle from the ring's centre, and whether it is open. */
+export interface RingGate {
+  dir: number;
+  open: boolean;
+}
+
+/** One disc of a cast (DrawItem.cast): a live patch's printed circle, in L. */
+export interface CastDisc {
+  x: number;
+  y: number;
+  r: number;
+}
+
+/**
+ * The printed kind of a patch (DrawItem.cast). Held as a plain word until the rules' contract lists it
+ * among the words of HazardMark.kind (src/sim/contract/types.ts, HAZARD_MARK_KINDS, has no `patch` on this
+ * base: the contract's builder writes it, its mail of Dec 5, 2026, 6:16 AM MT); a hazard's printed kind is
+ * compared with it as a string, so the scene compiles on both trees. To undo: the type, in this one line.
+ */
+export const MARK_PATCH: string = 'patch';
 
 /**
  * THE ONE SWITCH of the line (kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 9: "One named switch in
  * the scene. With it off the scene lists no mark a second time and the picture is as addendum 025 has it. It
  * is on from the round in which the line lands"; rule 13: Brandon's word `no line over the bodies` turns it
  * off, "with no painting and no bake").
- * PICK (the same addendum, rule 12: "the marks' painter's line rides the same round or the next. Until it
- * lands a mark is as built"; rule 9 says the round and not who turns it): OFF in this rev. The marks'
- * painter of the tree this rev is built on does not read `line` yet (src/world/marks/paint.ts), and with the
- * switch on it would paint every such mark whole a second time, over the bodies; src/contracts/world.ts,
- * WorldItem.line, says so. To undo: this one word, on the tree that holds the marks' painter's reader.
- * Everything of the listing is built and tested with the switch on (tests/scenes/level/mark-line.test.ts
- * turns it on by SceneModel.markLine and LevelView.markLine).
+ * ON (the lead's rulings of Dec 5, 2026, 3:13 and 3:25 AM MT: "THE FLIP of MARK_LINE_LISTED: YES ... as ONE
+ * sha OF ITS OWN (the switch, its red-first test and your stills)"), on the main T46 landed (5c604899): the
+ * marks' painter of that tree reads `line` (src/world/marks/paint.ts, lineOf: of the second item it paints
+ * the pale edge alone, cut by the maker's `laidBox`; src/contracts/world.ts, WorldItem.line). It was OFF
+ * while the painter of the tree did not read the word (rule 12: "Until it lands a mark is as built"), since
+ * it would then have painted every such mark whole a second time, over the bodies.
+ * To undo (rule 13): this one word; tests/scenes/level/mark-line-on.test.ts holds it ON and
+ * mark-line.test.ts holds the listing with the switch either way (SceneModel.markLine, LevelView.markLine).
+ * Its cost on a real card is UNKNOWN: no measure of it is in the tree.
  */
-export const MARK_LINE_LISTED: boolean = false;
+export const MARK_LINE_LISTED: boolean = true;
 
 /**
  * Whether a mark of the rules is listed a second time as its line (addendum 029, rule 6: "A mark on the
@@ -272,9 +338,9 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, line: undefined, maker: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
   };
 }
 
@@ -547,6 +613,16 @@ export const STATUS_MARKS = [
   { look: 'gold', flag: FLAG.carriesGold },
 ] as const;
 /**
+ * The status marks that lie on the ground UNDER their body: listed right before the body's own item and not
+ * after it (the lead's order of Dec 5, 2026, 9:03 AM MT, (1), on the effects painter's O1445: his ring "at
+ * the giants heels is drawn OVER the boots because the status item is listed after its body. ASKED: the
+ * slowed item listed UNDER its body, as a mark on the ground").
+ * PICK (the order names "under its body" and no place among the other bodies): right before its own body,
+ * so it lies under him and under every body before him, and over the bodies behind him, as his own picture
+ * does. To undo: empty this list.
+ */
+export const STATUS_UNDER: readonly string[] = ['slowed'];
+/**
  * The look of the status item of a frozen body (kit/REQUESTS.md R78; the lead's word of Dec 3, 2026, 12:48 PM
  * MT: "list the frozen body's fact for the bodies' painter ... no new word of the contract if what stands
  * can say it"): the row `status` says it. A body whose rules' `Enemy.shown` holds this word (E14,
@@ -732,6 +808,12 @@ export function solidGivesS(): number {
  *    The depth reads the view's size, strip and zoom and never its place: a wall does not change as the
  *    camera moves.
  */
+/**
+ * The beat the rules send when an escape ends (src/sim/contract/events.ts, ENEMY_BEATS; SOUND.md, E034; the
+ * enemies' plunderer.ts, escapes): on a walled field, the tick a body's middle is past a gate's line.
+ */
+export const BEAT_ESCAPE: EnemyBeat = 'escape';
+
 export const MAP_WALL: SolidClass = 'wall';
 export const MAP_GATE: SolidClass = 'gate';
 export const MAP_WALL_IDS = { x0: -1, x1: -2, y0: -3, y1: -4 } as const;

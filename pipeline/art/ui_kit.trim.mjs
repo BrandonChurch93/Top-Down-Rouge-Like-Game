@@ -34,11 +34,24 @@
 // THE ICONS CUT AGAIN FROM THEIR TAKES (`RECUT`): a piece that assets-src/ui-kit/pieces/make.py reduces once from
 // a take is not trimmed (that would be a second reduction) and not enlarged: it is made again from the take at
 // the height of its widest draw, which this script gives pieces/make.py under `recut`.
+//
+// THE PICTURES PAINTED AGAIN LARGER (`REDRAWN`; the lead's ruling of Dec 5, 2026, 5:03 AM MT, (a): "redraw the
+// five met at the page's own Text size (icon.castle, icon.crossed_swords, icon.coin, bar.groove.track with its
+// well mask, bar.escape.track), each at its widest judged draw and no wider"). The reverse of a trim, by the same
+// measure and the same plan: a picture of the record that a JUDGED window draws larger than it is cut is made
+// from a kept take at the size of its widest draw in the four judged windows (`judged`, any Text size the
+// carried layouts hold; MY PICK, said with the rev: not the page's own Text size alone, so that the new picture
+// is itself drawn soft in no judged window), its cut lines where the record's lay. The size of a whole picture
+// is taken by its HEIGHT (the page lays an icon by its height and gives it the width its picture's proportions
+// ask, src/ui/beside.ts `iconWidth`), a whole px, and its width is the record's proportion of that, rounded up:
+// so the plan does not move when it is made again on its own result. The measure is taken on the kit built
+// with NO trim and NO redrawn picture: against the record's own cut. The plan stands in asked.json under
+// `redrawn`, by the file the picture ships as; assets-src/ui-kit/redrawn/make.py makes the pictures.
 // Reads no clock and no random number.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { ROOT, SRC, TRIM, build, sizeOf } from './ui_kit.mjs';
+import { REDRAWN, ROOT, SRC, TRIM, build, sizeOf } from './ui_kit.mjs';
 import { drawsOf } from './ui_kit.base_draws.mjs';
 
 export const ASKED = 'trim/asked.json';
@@ -46,8 +59,25 @@ export const ASKED = 'trim/asked.json';
 const BASE = 'run';
 /** Less than this of a px is no px more (a scale is a quotient of two sizes). */
 const HAIR = 1e-6;
+/** A box of the page is compared to this many places of a px. */
+const BOX_PLACES = 4;
 /** The pieces made from a take by one reduction (assets-src/ui-kit/pieces/make.py, its last branch): made again at their widest draw. */
-export const RECUT = ['icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume'];
+export const RECUT = ['button.seat', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume'];
+// (KIT 36, `button.seat`, the round seat of a button's icon: offered ahead of the layouts, ui_kit.mjs `OFFERED`.
+// Until a layout lays it the measure lays it in its stand-in's own box, a button's whole box
+// (ui_kit.base_draws.mjs, HOW `stand-in`), so it is made as high as the tallest of those buttons is drawn: no
+// window can draw it under its cut. From the day a layout lays it, it is made at its own widest draw.)
+/**
+ * The pictures painted again larger, each with its kept take (the tool's file, untouched, under original/takes/;
+ * the words of each call, the model and the measures of each take: assets-src/ui-kit/RECIPE.md, KIT 34).
+ */
+export const REDRAW = {
+  'bar.escape.track': 'original/takes/bar_escape_track_t1.png',
+  'bar.groove.track': 'original/takes/bar_groove_track_t1.png',
+  'icon.castle': 'original/takes/icon_castle_t2.png',
+  'icon.coin': 'original/takes/icon_coin_t2.png',
+  'icon.crossed_swords': 'original/takes/icon_crossed_swords_t2.png',
+};
 /**
  * A TRACK WITH A WELL'S MASK IS LEFT AS IT IS, AND ITS MASK (MY PICK, Dec 5, 2026, said to the lead with the rev):
  * the two wells were ruled pixel by pixel (KIT 6 rev 4: the stub cut, the mask white and whole or clear, its
@@ -65,7 +95,15 @@ const MASKED = 'a track with a well\'s mask: its well was ruled pixel by pixel, 
  * table then goes; a request for kit/REQUESTS.md is with the lead).
  */
 export const MEASURED_AS_CUT = { 'kit/panel.frame.webp': 'a test of the screens holds its band in px of the picture as cut (tests/ui/binders/codex_band.json): it stays as it is until that test reads the row\'s own px' };
-const NOTE = 'Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file\'s px. `recut`: the pieces made again from their takes, each with the height of its widest draw. Read by assets-src/ui-kit/trim/make.py and assets-src/ui-kit/pieces/make.py.';
+/**
+ * A PICTURE OUTSIDE THE BASE THAT IS TRIMMED BY THE SAME PLAN (KIT 36): the square tick badge is a plate made of
+ * its take as the tool drew it, 1151 by 1061 px (assets-src/ui-kit/pieces/make.py), held with the menus, and the
+ * page draws it no taller than a small part of that. Shipped whole it would be loaded at more than four megabytes
+ * and laid many times smaller than it is cut; it is reduced once, by the plan of a plate (its height a whole px,
+ * each cap and its run made by itself), to its widest draw of every window.
+ */
+export const BESIDE_THE_BASE = ['kit/badge.iron.png'];
+const NOTE = 'Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut, and the pictures outside the base that BESIDE_THE_BASE names (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file\'s px. `recut`: the pieces made again from their takes, each with the height of its widest draw. `redrawn`: the pictures painted again larger, by the file each ships as: the kept take it is made of (`take`), the record\'s picture it stands for (`of`, `from`), the largest scale a judged window draws that picture at and where (`scale`, `widest`), the record\'s cut lines and where each comes to lie, the made size, and the numbers of each row in the made file\'s px. Read by assets-src/ui-kit/trim/make.py, assets-src/ui-kit/pieces/make.py and assets-src/ui-kit/redrawn/make.py.';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const whole = (v) => Math.max(1, Math.ceil(v - HAIR));
@@ -80,7 +118,7 @@ const at = (lines, v) => {
 };
 
 /** The plan of one file: null where nothing of it would be smaller. `rows` are the register's rows (no trim) that draw it. */
-export function planOf(W, H, rows, scale) {
+export function planOf(W, H, rows, scale, { larger = false } = {}) {
   const frames = rows.filter(([, r]) => r.kind === 'frame' && r.slice);
   const plates = rows.filter(([, r]) => r.kind === 'plate' && Array.isArray(r.caps));
   const xs = new Set([0, W]), ys = new Set([0, H]);
@@ -92,17 +130,24 @@ export function planOf(W, H, rows, scale) {
   for (const v of ys) if (v < 0 || v > H) throw new Error(`a cut at ${v} px lies outside a height of ${H}`);
   // The one scale: the measure the game scales the picture by, a whole px.
   const [by, of] = frames.length > 0 ? ['the top slice of a frame', frames[0][1].slice.top] : plates.length > 0 ? ['the height of a plate', H] : ['the longer side of a whole picture', Math.max(W, H)];
-  const k = whole(of * scale) / of;
-  if (!(k < 1)) return null;
-  const lines = (set) => {
+  // (A whole picture painted again larger is taken by its height: see the head, REDRAWN.)
+  const whole1 = frames.length === 0 && plates.length === 0;
+  const k = larger && whole1 ? whole(H * scale) / H : whole(of * scale) / of;
+  if (larger ? !(k > 1) : !(k < 1)) return null;
+  // A whole picture painted again larger: its width is the whole px nearest the record's proportions, and never
+  // under its widest draw. A line of words lays an icon by its width to its height, so the word beside it stays
+  // where it stood (MEASURED on the stills of KIT 34: the coin made a px wider than its proportions moved the
+  // price beside it; assets-src/ui-kit/RECIPE.md, KIT 34).
+  const across = (v) => { const n = Math.max(1, Math.round(v)); return larger && whole1 && n >= W * scale - HAIR ? n : whole(v); };
+  const lines = (set, step) => {
     const places = [...set].sort((a, b) => a - b);
     const out = [[0, 0]];
-    for (let i = 1; i < places.length; i++) out.push([places[i], out[i - 1][1] + whole((places[i] - places[i - 1]) * k)]);
+    for (let i = 1; i < places.length; i++) out.push([places[i], out[i - 1][1] + step((places[i] - places[i - 1]) * k)]);
     return out;
   };
-  const x = lines(xs), y = lines(ys);
+  const x = lines(xs, across), y = lines(ys, whole);
   const [W2, H2] = [x[x.length - 1][1], y[y.length - 1][1]];
-  if (W2 >= W && H2 >= H) return null;
+  if (!larger && W2 >= W && H2 >= H) return null;
   const X = (v) => at(x, v), Y = (v) => at(y, v);
   const near = (v) => Math.round(v);
   const sides = (four) => [near(X(four[0])), near(Y(four[1])), W2 - near(X(W - four[2])), H2 - near(Y(H - four[3]))];
@@ -125,12 +170,12 @@ export function planOf(W, H, rows, scale) {
     for (const v of [...Object.values(n.slice ?? {}), ...(n.caps ?? []), ...(n.middle ?? [])]) if (!Number.isInteger(v)) throw new Error(`${name}: a cut comes to lie at ${v} px, no whole px`);
     numbers[name] = n;
   }
-  return { by, x, y, size: [W2, H2], rows: numbers };
+  return { by: larger && whole1 ? 'the height of a whole picture' : by, x, y, size: [W2, H2], rows: numbers };
 }
 
 /** The plan of the whole kit, measured on the kit with no trim. */
 export async function planOfKit(root = ROOT) {
-  const made = build(root, { trim: {} });
+  const made = build(root, { trim: {}, redrawn: {} });
   if (made.faults.length > 0) throw new Error(`the kit has faults: ${made.faults[0]}`);
   const parts = made.register.parts;
   const { windows, draws } = await drawsOf(root, made);
@@ -152,10 +197,27 @@ export async function planOfKit(root = ROOT) {
     if (!row || !d) throw new Error(`${name}: a piece cut again from its take, and the page draws none of that name`);
     recut[name] = { high: whole(row.size[1] * d.all.scale), scale: d.all.scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how } };
   }
+  // The pictures painted again larger: the plan of each, against the record's cut, in the judged windows.
+  const redrawn = {};
+  for (const [name, take] of Object.entries(REDRAW)) {
+    const row = parts[name];
+    const d = row ? draws.get(row.file) : undefined;
+    if (!row || !d?.judged) throw new Error(`${name}: a picture painted again larger, and no judged window draws one of that name`);
+    if (row.turned === true || row.narrowed || row.kind === 'frame') throw new Error(`${name}: a picture painted again larger is a whole picture or a plate, as the record lays it, not turned and not narrowed`);
+    const f = of.get(row.file);
+    const from = made.sources.get(row.file);
+    const bytes = made.files.get(row.file);
+    const [W, H] = sizeOf(bytes, row.file);
+    const scale = d.judged.scale;
+    const plan = planOf(W, H, f.rows, scale, { larger: true });
+    if (plan === null) throw new Error(`${name}: a picture painted again larger, and no judged window draws it larger than it is cut (${scale})`);
+    const takeBytes = readFileSync(join(root, SRC, take));
+    redrawn[row.file] = { take, take_sha256: sha256(takeBytes), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
+  }
   const rows = {};
   const left = [];
   for (const [file, f] of [...of].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    if (f.hold !== BASE || recutFiles.has(file) || maskOf.has(file)) continue;
+    if ((f.hold !== BASE && !BESIDE_THE_BASE.includes(file)) || recutFiles.has(file) || maskOf.has(file) || Object.hasOwn(redrawn, file)) continue;
     const d = draws.get(file);
     if (!d) continue;
     const scale = d.all.scale;
@@ -170,7 +232,7 @@ export async function planOfKit(root = ROOT) {
     const row = { of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
     rows[file] = row;
   }
-  return { asked: { note: NOTE, windows: windows.map((w) => w.name), recut, rows, ...(left.length > 0 ? { left } : {}) }, made };
+  return { asked: { note: NOTE, windows: windows.map((w) => w.name), recut, redrawn, rows, ...(left.length > 0 ? { left } : {}) }, made };
 }
 
 const json = (o) => `${JSON.stringify(o, null, 2)}\n`;
@@ -195,16 +257,21 @@ async function main(argv) {
     writeFileSync(path, json(asked));
     const files = Object.values(asked.rows);
     const sum = (list, f) => list.reduce((s, r) => s + f(r), 0);
-    console.log(`trim: ${files.length} pictures asked smaller, ${(asked.left ?? []).length} left as they are (${(asked.left ?? []).map((l) => l.file).join(', ')}), ${sum(files, (r) => r.from[0] * r.from[1] * 4)} bytes loaded now, ${sum(files, (r) => r.size[0] * r.size[1] * 4)} after; ${Object.keys(asked.recut).length} pieces cut again from their takes: ${Object.entries(asked.recut).map(([n, r]) => `${n} ${r.high} px high`).join(', ')}`);
+    console.log(`trim: ${files.length} pictures asked smaller, ${(asked.left ?? []).length} left as they are (${(asked.left ?? []).map((l) => l.file).join(', ')}), ${sum(files, (r) => r.from[0] * r.from[1] * 4)} bytes loaded now, ${sum(files, (r) => r.size[0] * r.size[1] * 4)} after; ${Object.keys(asked.recut).length} pieces cut again from their takes: ${Object.entries(asked.recut).map(([n, r]) => `${n} ${r.high} px high`).join(', ')}; ${Object.keys(asked.redrawn).length} pictures painted again larger: ${Object.entries(asked.redrawn).map(([f, r]) => `${f} ${r.from.join(' x ')} at ${r.scale.toFixed(3)} to ${r.size.join(' x ')}`).join(', ')}`);
     return;
   }
   // --check: the kit as it is built now, with its trims, in every window.
   const faults = [];
   if (!existsSync(path)) faults.push(`${SRC}/${ASKED} is not there`);
-  const asked = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : { rows: {}, recut: {} };
+  const asked = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : { rows: {}, recut: {}, redrawn: {} };
+  const again = existsSync(join(ROOT, SRC, REDRAWN)) ? JSON.parse(readFileSync(join(ROOT, SRC, REDRAWN), 'utf8')) : { rows: {} };
   const index = existsSync(join(ROOT, SRC, TRIM)) ? JSON.parse(readFileSync(join(ROOT, SRC, TRIM), 'utf8')) : { rows: {} };
   const bare = (rows) => JSON.stringify(Object.fromEntries(Object.entries(rows).map(([f, r]) => { const { file: _f, sha256: _s, well: _w, ...rest } = r; return [f, { ...rest, rows: rest.rows && Object.fromEntries(Object.entries(rest.rows).map(([n, v]) => { const { well: _well, ...numbers } = v; return [n, numbers]; })) }]; })));
   if (bare(asked.rows) !== bare(index.rows)) faults.push(`${SRC}/${TRIM} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/trim/make.py)`);
+  // (A redrawn row of the index holds, past the plan, its file, its mask and what was done to the take: the plan's own keys are held.)
+  const plain = (rows, keys) => JSON.stringify(Object.fromEntries(Object.entries(rows ?? {}).map(([f, r]) => [f, Object.fromEntries(keys.map((k) => [k, k === 'rows' ? Object.fromEntries(Object.entries(r.rows ?? {}).map(([n, v]) => { const { well: _well, ...numbers } = v; return [n, numbers]; })) : r[k]]))])));
+  const PLAN = ['take', 'take_sha256', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'rows'];
+  if (plain(asked.redrawn, PLAN) !== plain(again.rows, PLAN)) faults.push(`${SRC}/${REDRAWN} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/redrawn/make.py)`);
   const made = build(ROOT);
   for (const f of made.faults) faults.push(f);
   const parts = made.register.parts;
@@ -217,13 +284,38 @@ async function main(argv) {
     most = Math.max(most, d.all.scale);
     if (d.all.scale > 1 + HAIR) faults.push(`${file} is drawn at ${d.all.scale.toFixed(4)} times its cut (${d.all.window}; ${d.all.layout}): under its widest draw (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/trim/make.py or ${SRC}/pieces/make.py)`);
   }
+  // A picture painted again larger is held to the judged windows, as it was ordered: under its draw in none of them.
+  let mostRedrawn = 0;
+  for (const file of Object.keys(again.rows ?? {})) {
+    const d = draws.get(file);
+    if (!d?.judged) { faults.push(`${file} is painted again larger, and no judged window draws it`); continue; }
+    mostRedrawn = Math.max(mostRedrawn, d.judged.scale);
+    if (d.judged.scale > 1 + HAIR) faults.push(`${file} is drawn at ${d.judged.scale.toFixed(4)} times its cut in a judged window (${d.judged.window}; ${d.judged.layout}): painted again, and under its widest judged draw (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/redrawn/make.py)`);
+  }
+  // NO BOX MOVES WITH THEM: every place the page gives a picture of the kit is the same box with the pictures painted
+  // again as with the record's in their place (the lead: "a player must not tell the new from the old but by its
+  // sharpness"). The page is composed once more, on the kit built with none painted again.
+  let placesHeld = 0;
+  if (Object.keys(again.rows ?? {}).length > 0) {
+    const boxes = (ds) => {
+      const out = new Map();
+      for (const [file, d] of ds) for (const [key, p] of Object.entries(d.places ?? {})) out.set(`${file} ${key}`, p.rect.map((v) => v.toFixed(BOX_PLACES)).join(', '));
+      return out;
+    };
+    const [with_, without] = [boxes(draws), boxes((await drawsOf(ROOT, build(ROOT, { redrawn: {} }))).draws)];
+    placesHeld = with_.size;
+    const other = [...new Set([...with_.keys(), ...without.keys()])].filter((k) => with_.get(k) !== without.get(k));
+    if (other.length > 0) faults.push(`${other.length} places of the page are laid in another box with the pictures painted again than with the record's (the first: ${other[0]}: [${without.get(other[0]) ?? 'no place'}] with the record's, [${with_.get(other[0]) ?? 'no place'}] with them)`);
+  }
   for (const [name, r] of Object.entries(asked.recut ?? {})) if (parts[name] && parts[name].size[1] !== r.high) faults.push(`${name} is ${parts[name].size[1]} px high, and ${SRC}/${ASKED} asks ${r.high} (run ${SRC}/pieces/make.py and the kit's --take)`);
   // What the measure would ask now, where it is not what stands: said, and no fault while nothing is under its draw.
   const now = (await planOfKit(ROOT)).asked;
   const moved = Object.keys({ ...now.rows, ...asked.rows }).filter((f) => JSON.stringify(now.rows[f]?.size) !== JSON.stringify(asked.rows[f]?.size));
+  // A picture painted again is held to its plan: the plan is of the record's cut and the judged windows, and does not stand on its own result.
+  for (const f of Object.keys({ ...now.redrawn, ...asked.redrawn })) if (JSON.stringify(now.redrawn[f]?.size) !== JSON.stringify(asked.redrawn?.[f]?.size)) faults.push(`${f}: the measure asks it painted again at ${now.redrawn[f]?.size?.join(' x ') ?? 'no size'}, and ${SRC}/${ASKED} holds ${asked.redrawn?.[f]?.size?.join(' x ') ?? 'no row of it'} (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/redrawn/make.py)`);
   if (moved.length > 0) console.log(`trim: NOTE: the measure would now ask another size of ${moved.length} pictures (${moved.slice(0, 6).join(', ')}${moved.length > 6 ? ', ...' : ''}); none is a fault while no picture is under its widest draw`);
   for (const f of faults) console.error(`trim: FAULT: ${f}`);
-  console.log(`trim: ${Object.keys(index.rows).length} trimmed pictures and ${Object.keys(asked.recut ?? {}).length} pieces cut again, the largest drawn at ${most.toFixed(4)} times its cut${faults.length === 0 ? ', whole' : ''}`);
+  console.log(`trim: ${Object.keys(index.rows).length} trimmed pictures and ${Object.keys(asked.recut ?? {}).length} pieces cut again, the largest drawn at ${most.toFixed(4)} times its cut; ${Object.keys(again.rows ?? {}).length} painted again larger, the largest drawn at ${mostRedrawn.toFixed(4)} times its cut in a judged window; ${placesHeld} places the page gives a picture of the kit compared with them and with the record's${faults.length === 0 ? ': no box moved, whole' : ''}`);
   if (faults.length > 0) process.exitCode = 1;
 }
 

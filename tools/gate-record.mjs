@@ -26,15 +26,15 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { args, at, config, mt } from './lib.mjs';
-import { dataHashOf, lastLineOf, printFile, recordNeeds, recordRuns, RECORDS_OF_THE_BUILT_PAGE, wordsOf } from './gate.mjs';
-import { equalGates, makeRecord, RECORD_KINDS } from './lib/gate-record.mjs';
+import { dataHashOf, holdForRides, holdForRidesWords, lastLineOf, printFile, recordNeeds, recordRuns, RECORDS_OF_THE_BUILT_PAGE, wordsOf } from './gate.mjs';
+import { equalGates, makeRecord, RECORD_KINDS, RIDDEN_WITH, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 
 /** Where a record is written when no --out names another place. @param {string} kind */
 export const recordPath = (kind) => `out/work/gate/record-${kind}.json`;
 
 const plain = (text) => String(text ?? '').replace(/\u001b\[[0-9;]*m/g, '');
 
-function main() {
+async function main() {
   const a = args();
   const kind = String(a._[0] ?? '');
   const say = (text) => console.log(`gate-record: ${text}`);
@@ -63,8 +63,12 @@ function main() {
   const scripts = JSON.parse(readFileSync(at('package.json'), 'utf8')).scripts ?? null;
   const runs = recordRuns(kind, { scripts, exists: (p) => existsSync(at(p)) });
   if (!runs) { say(`FAIL  this tree has no run of the kind ${kind} yet`); return 2; }
-  const env = { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' };
+  // A record's runs are ridden as the gate's own are: with what the gate holds of the commit before a ride
+  // (holdForRides) held here too, and then with git fetching nothing by the way (RIDDEN_WITH).
+  const env = rideEnvOf(process.env);
   say(`${kind}, at commit ${commit}, tree ${tree}, data ${dataHash ?? 'not read'}, ${mt()}; this run must be alone on its machine`);
+  for (const line of holdForRidesWords(await holdForRides(at('.'), cfg))) say(`held before the run, as in the gate's first minutes: ${line}`);
+  say(`every run is ridden with ${riddenWithWords(RIDDEN_WITH)}, as the gate's own are: git fetches nothing by the way`);
   if (RECORDS_OF_THE_BUILT_PAGE.includes(kind)) {
     const build = spawnSync('npm', ['run', 'build'], { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env });
     say(`npm run build exit code ${build.status}`);
@@ -76,7 +80,7 @@ function main() {
     for (const f of run.files) rmSync(at(f), { force: true });
     const began = mt();
     const t0 = process.hrtime.bigint();
-    const r = spawnSync(run.argv[0], run.argv.slice(1), { cwd: at('.'), encoding: 'utf8', maxBuffer: 1024 * 1024 * 1024, env: { ...env, ...(run.env ?? {}) } });
+    const r = spawnSync(run.argv[0], run.argv.slice(1), { cwd: at('.'), encoding: 'utf8', maxBuffer: 1024 * 1024 * 1024, env: rideEnvOf(env, run.env) });
     const seconds = Number(process.hrtime.bigint() - t0) / 1e9;
     const stdout = plain(r.stdout);
     const stderr = plain(r.stderr);
@@ -87,7 +91,7 @@ function main() {
   });
   // The tree must be as clean at the end as at the start: a run that moved a tracked file is no record of this tree.
   const after = git('status', '--porcelain').split('\n').filter(Boolean);
-  const record = makeRecord({ kind, maker, commit, tree, dirty: after.length > 0, dataHash, node: process.version, root: at('.'), made: mt(), commands, files });
+  const record = makeRecord({ kind, maker, commit, tree, dirty: after.length > 0, dataHash, node: process.version, root: at('.'), made: mt(), riddenWith: RIDDEN_WITH, commands, files });
   const text = `${JSON.stringify(record)}\n`;
   mkdirSync(dirname(at(out)), { recursive: true });
   writeFileSync(at(out), text);
@@ -101,4 +105,4 @@ function main() {
   return red.length ? 1 : 0;
 }
 
-if (process.argv[1] && at(process.argv[1]) === at('tools/gate-record.mjs')) process.exit(main());
+if (process.argv[1] && at(process.argv[1]) === at('tools/gate-record.mjs')) process.exit(await main());

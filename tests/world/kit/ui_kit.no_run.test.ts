@@ -89,6 +89,9 @@ describe('a plate of the kit drawn with no run left between its caps', { timeout
     for (const name of OWN_CAPS) expect(got.byPart[name], name).toBeUndefined();
     // Every place is a known one: its part and its screen stand in KNOWN with their reason.
     for (const [part, row] of Object.entries(KNOWN)) expect(row.why.length, part).toBeGreaterThan(0);
+    // And every known part is still met: a row of KNOWN whose places are cured goes (KIT 36, `badge.iron`).
+    for (const part of Object.keys(KNOWN)) expect(got.byPart[part], part).toBeDefined();
+    expect(got.byPart['badge.iron']).toBeUndefined();
     expect(got.unknown.map((p) => `${p.part} in ${p.layout}, window ${p.window}`)).toEqual([]);
   }, COMPOSES_ALL_MS);
 });

@@ -39,7 +39,9 @@ const BEFORE = 6;
 const BODIES = [
   { part: 'body-la1-brigand-crossbowman', short: 'crossbowman', name: 'the Brigand Crossbowman', level: 'LA1.2' },
   { part: 'body-la1-warhorn-herald', short: 'herald', name: 'the Warhorn Herald', level: 'LA1.4' },
-].filter((b) => typeof a.body !== 'string' || a.body === b.short);
+  // the regular Battering Rammer (the lead's order of Dec 5, 2026, 3:44 AM MT; ENEMIES-rosters.md, Land 1, 7. Battering Rammer, `First met: Level 3`): asked by --body rammer alone
+  { part: 'body-la1-battering-rammer', short: 'rammer', name: 'the Battering Rammer', level: 'LA1.3', asked: true },
+].filter((b) => (typeof a.body === 'string' ? a.body === b.short : !b.asked));
 
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }

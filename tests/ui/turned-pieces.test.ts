@@ -1,0 +1,121 @@
+// A piece that is turned (K2 of O1280; the lead's ruling of Dec 5, 2026, 4:22 AM MT: "(3) to (6) a piece alone
+// is turned"). The record gives `rotate` to any element (research/round7/compose/SCHEMA.md; compose.py l.1287,
+// `transform:rotate(<deg>)` on the element, about the middle of its box), and the carried files turn the dashes
+// of a land's way, a tooltip's pointer, the points of the FALLEN ring and the marks of a land's rule; the
+// composer told the turn of an icon that stands alone and of nothing else, and the painter laid a plain shape
+// in a Graphics it shared with its neighbours, where no turn reaches it.
+// What is held here: every element of the carried files that carries a turn and has no children tells it on
+// each item it lays, about the middle of its own box, and no other item of its file is moved by it; and the
+// painter draws a plain shape that carries a turn alone, turned about the middle of its box.
+// The counts are the build's own (the lead: "let K2's and K3's tests hold the counts they cure"), not numbers
+// of the game; the made-up boxes of the painter's cases are none either.
+import './fit/limit-files';
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { Item } from '../../src/ui/compose';
+import { NO_KIT } from '../../src/ui/kit-register';
+import type { Kit } from '../../src/ui/paint';
+import type { Rect } from '../../src/ui/window-rule';
+import { RIDES_LOOP_MS } from './fit/patience';
+import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
+import { at, middle, roundAt, turnedOf, upright } from './turned-kit';
+
+/** The test's own patience, not a number of the game: a screen's files are composed three times for each turned element. */
+const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
+/** The elements of the carried files that carry a turn (G2's count of Dec 5, 2026, held here by the lead's order). */
+const TURNED = 3539;
+/** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
+const GROUPS = 134;
+
+describe('the composer tells the turn of a piece that stands alone', () => {
+  const seen = { turned: 0, groups: 0, alone: 0 };
+
+  it('the carried files hold the turned elements counted', () => {
+    for (const screen of screenFolders()) for (const { file } of layoutsOf(screen)) for (const { el } of everyElement(file)) {
+      if (el.rotate === undefined || el.rotate === 0) continue;
+      seen.turned += 1;
+      if (el.children !== undefined && el.children.length > 0) seen.groups += 1;
+    }
+    expect([seen.turned, seen.groups]).toEqual([TURNED, GROUPS]);
+  }, WALK_MS);
+
+  it.each(screenFolders())('%s: each turned element with no children tells its turn on every item it lays, about the middle of its box; no other item is moved', (screen) => {
+    const { turned } = turnedOf(screen, false);
+    const counts = { elements: 0, 'that lay nothing': 0, items: 0, 'told the turn': 0, 'round on the middle': 0, 'not told': 0, 'others moved': 0 };
+    for (const t of turned) {
+      const where = `${t.file} > ${t.who}`;
+      counts.elements += 1;
+      expect(t.alone.length, where).toBe(t.plain.length);
+      if (t.mine.length === 0) { counts['that lay nothing'] += 1; continue; }
+      const centre = middle(t.plain[t.mine[0]!]!.rect);
+      t.alone.forEach((item, i) => {
+        const was = t.plain[i]!;
+        if (!t.mine.includes(i)) { if (JSON.stringify(item) !== JSON.stringify(was)) counts['others moved'] += 1; return; }
+        counts.items += 1;
+        expect(upright(item), where).toEqual(was);
+        const told = (item as { turn?: number }).turn;
+        if (told === t.turn && at(middle(item.rect), centre)) counts['told the turn'] += 1;
+        else if (told === undefined && roundAt(item, centre)) counts['round on the middle'] += 1;
+        else counts['not told'] += 1;
+      });
+    }
+    seen.alone += counts.elements;
+    if (counts.elements > 0) console.log(`turned pieces, ${screen}: ${tally(counts)}`);
+    expect([counts['not told'], counts['others moved']], tally(counts)).toEqual([0, 0]);
+  }, WALK_MS);
+
+  it('the walk met every turned element that has no children', () => {
+    expect(seen.alone).toBe(TURNED - GROUPS);
+  });
+});
+
+describe('the painter draws a plain shape that carries a turn alone, turned about the middle of its box', () => {
+  type Pixi = typeof import('pixi.js');
+  type Paint = typeof import('../../src/ui/paint');
+  let pixi: Pixi;
+  let paint: Paint;
+  let kit: Kit;
+
+  beforeAll(async () => {
+    // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none.
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    pixi = await import('pixi.js');
+    paint = await import('../../src/ui/paint');
+    kit = { register: NO_KIT, texture: () => undefined, face: () => paint.STAND_IN_FACE, stamp: () => 0, ready: Promise.resolve(), faults: () => [] };
+  });
+
+  const BOX: Rect = { x: 100, y: 60, width: 48, height: 30 };
+  const MID = middle(BOX);
+  const QUARTER = 90; // degrees: a unit of the turn
+  const INK = { color: 0, alpha: 1 };
+  const plain = (kind: 'rect' | 'ellipse' | 'ring', turn?: number): Item => ({ kind, rect: BOX, fill: kind === 'ring' ? null : INK, stroke: kind === 'ring' ? INK : null, strokeW: 1, radius: 0, alpha: 1, ...(turn === undefined ? {} : { turn }) });
+  type Holder = { constructor: unknown; label: string; children: Holder[]; updateLocalTransform(): void; localTransform: { apply(p: { x: number; y: number }): { x: number; y: number } } };
+  const shown = (items: Item[]) => {
+    const painter = new paint.ScreenPainter(kit);
+    painter.show({ items, controls: [], scrolls: [] }, null, null);
+    return painter;
+  };
+
+  it.each(['rect', 'ellipse', 'ring'] as const)('a %s: a holder labelled with the turn that holds the shape alone; a corner of the box goes round its middle', (kind) => {
+    const painter = shown([plain(kind, QUARTER)]);
+    expect(painter.root.children.length).toBe(1);
+    const holder = painter.root.children[0] as unknown as Holder;
+    expect([holder.constructor, holder.label]).toEqual([pixi.Container, `turn:${QUARTER}`]);
+    expect(holder.children.map((kid) => kid.constructor)).toEqual([pixi.Graphics]);
+    holder.updateLocalTransform();
+    // A quarter clockwise on the screen (y down): (dx, dy) from the middle goes to (-dy, dx).
+    const corner = holder.localTransform.apply({ x: BOX.x, y: BOX.y });
+    expect(at(corner, { x: MID.x + BOX.height / 2, y: MID.y - BOX.width / 2 })).toBe(true);
+    expect(at(holder.localTransform.apply(MID), MID)).toBe(true);
+    painter.destroy();
+  });
+
+  it('the shapes before and after a turned one are laid as before: those that follow one another share one Graphics, and the turned one stands between in its order', () => {
+    const painter = shown([plain('rect'), plain('ellipse'), plain('rect', QUARTER), plain('ring'), plain('rect')]);
+    const kids = painter.root.children as unknown as Holder[];
+    expect(kids.map((kid) => [kid.constructor, kid.label === `turn:${QUARTER}`])).toEqual([[pixi.Graphics, false], [pixi.Container, true], [pixi.Graphics, false]]);
+    painter.destroy();
+    const none = shown([plain('rect'), plain('ellipse'), plain('ring')]);
+    expect(none.root.children.map((kid) => kid.constructor)).toEqual([pixi.Graphics]);
+    none.destroy();
+  });
+});

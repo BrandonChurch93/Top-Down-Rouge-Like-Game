@@ -1,6 +1,69 @@
 {
   "note": "Written by `python3 assets-src/ui-kit/trim/make.py`; never by hand. Every picture of asked.json made smaller once: `file` in this folder with its sha256, made of `of` (untouched), each block between two cut lines by itself (`x`, `y`: px of the file, px of the made file). `rows` are the numbers of each row that draws the picture, in the made file's px. The rest is the plan's own (pipeline/art/ui_kit.trim.mjs).",
   "rows": {
+    "kit/badge.iron.png": {
+      "of": "assets-src/ui-kit/pieces/badge.iron.png",
+      "of_sha256": "f2fd546ef0727b1b446512405639e02aa2a2eb7a47ded69f813bacf48797c0c7",
+      "from": [
+        1151,
+        1061
+      ],
+      "scale": 0.06786050895381715,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "stable/earned_mount_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          215,
+          15
+        ],
+        [
+          936,
+          64
+        ],
+        [
+          1151,
+          79
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          1061,
+          72
+        ]
+      ],
+      "size": [
+        79,
+        72
+      ],
+      "rows": {
+        "badge": {
+          "caps": [
+            15,
+            15
+          ]
+        },
+        "badge.iron": {
+          "caps": [
+            15,
+            15
+          ]
+        }
+      },
+      "file": "trim/badge.iron.png",
+      "sha256": "7d208433265bc00f0cbac9e0a4a02520db87d2e594ef89420ea13ea6feaa3344"
+    },
     "kit/bar.boss.notch.webp": {
       "of": "assets-src/ui-kit/original/bar.boss.notch.notch.webp",
       "of_sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
@@ -1305,7 +1368,7 @@
       "widest": {
         "window": "1290 x 2796",
         "layout": "save_notices/cannot_save_banner_upright_phone",
-        "how": "role"
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [
@@ -2298,8 +2361,8 @@
       "scale": 0.8977621191361648,
       "widest": {
         "window": "1290 x 2796",
-        "layout": "save_notices/cannot_save_banner_upright_phone",
-        "how": "role"
+        "layout": "settings/group_danger_upright_phone",
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [
@@ -2344,7 +2407,7 @@
       "widest": {
         "window": "1290 x 2796",
         "layout": "save_notices/cannot_save_banner_upright_phone",
-        "how": "role"
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [

@@ -1404,8 +1404,10 @@ export type { Beat, BeatEnd, BeatMark, BeatNow, BeatSeams, Ground, Joint } from 
  * frame's `boss.damage` lowers its health by the hit and never removes it; its role reads what it lost.
  * Its form is the contract's word `'part'` (CONTRACT 3, B15; src/sim/contract/types.ts, EnemyForm: "a boss's
  * part that is a target and is neither the boss nor a helper ... A reader that sorts by form treats a part as
- * the boss's: aimed at and hit like the boss, drawn by its `body`"). So the weapons read it as a hard body
- * and a big one for their aim, as they read its boss (src/sim/weapons/frame.ts, `isBig`: no push moves it).
+ * the boss's: aimed at and hit like the boss, drawn by its `body`"). So the weapons read it as a hard body,
+ * as they read its boss (src/sim/weapons/frame.ts, `hardBody`), and no hold and no push moves it (`thing`).
+ * It is NOT big (the lead's ruling of Dec 5, 2026, 3:53 AM MT, O1229; src/sim/weapons/frame.ts, `isBig`): the
+ * big-first weapons and the flash's order read bodies, and a part is big only as a body of the fight's one bar.
  * A part that is a thing is not its boss in two things, by the lead's rulings of Dec 4, 2026: it pays no
  * kill effect by a bar of its own (1:01 PM MT; the weapons' `stepped`), and it takes no Smite (4:28 PM MT,
  * on BALANCE-build.md l.89; the weapons' `smites`): "a part says for itself whether it takes Smite, and the

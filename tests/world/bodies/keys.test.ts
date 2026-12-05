@@ -12,19 +12,62 @@ import { BODY_TEST_LIMIT_MS } from './limit';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
+/**
+ * THE BLAST'S KEYS ARE OWED: the Sapper's strike and recovery are his blast, drawn where `no body [is] left to hit
+ * or push` (game-plan/ENEMIES-behaviours.md l.284 to l.286: 3 / 3 / 3), and the rules take his body off the field
+ * on the strike's first tick, so no item stands to draw them on. The lead's word of Dec 5, 2026, 8:24 AM MT: his,
+ * in his part, 3 and 3, `Not painted before the item exists`. A part named here holds NO strike and NO recovery;
+ * the day they are painted the name comes off and the plan's count holds it as every other body.
+ */
+const BLAST_OWED: readonly string[] = ['body-la1-siege-sapper'];
+
 /** Moments looked at in one tick of the rules: a count of this test's looking, not a number of the game. */
 const STEPS = 4;
 
 /** Each body: its part, its look, its class in the plan's table, and which side of the approved key stands for the drawn length. */
 const BODIES = [
-  { name: 'Boar Raider', part: 'body-la1-boar-raider', look: 'enemy_la1_boar_raider', className: 'Fodder', side: 'heightPx', form: 'regular', of: '' },
-  { name: 'Gargoyle Hound', part: 'body-la1-gargoyle-hound', look: 'enemy_la1_gargoyle_hound', className: 'Light', side: 'lengthPx', form: 'regular', of: '' },
+  { name: 'Boar Raider', part: 'body-la1-boar-raider', look: 'enemy_la1_boar_raider', className: 'Fodder', side: 'heightPx', form: 'regular', of: '', own: [], heavy: false },
+  { name: 'Gargoyle Hound', part: 'body-la1-gargoyle-hound', look: 'enemy_la1_gargoyle_hound', className: 'Light', side: 'lengthPx', form: 'regular', of: '', own: [], heavy: false },
   // a Size: 1.4x regular: the Heavy row of the size table (BALANCE-feel.md l.244), the Heavy column of the clip table
-  { name: 'Ogre-Knight', part: 'body-la1-ogre-knight', look: 'enemy_la1_ogre_knight', className: 'Heavy', side: 'heightPx', form: 'regular', of: '' },
-  // the elite of each: the regular's keys at the Elite's length and the elite's own death (assets-src/<part>/make.py, own.json)
-  { name: 'elite Boar Raider', part: 'body-la1-boar-raider-elite', look: 'enemy_la1_boar_raider', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-boar-raider' },
-  { name: 'elite Gargoyle Hound', part: 'body-la1-gargoyle-hound-elite', look: 'enemy_la1_gargoyle_hound', className: 'Elite', side: 'lengthPx', form: 'elite', of: 'body-la1-gargoyle-hound' },
+  { name: 'Ogre-Knight', part: 'body-la1-ogre-knight', look: 'enemy_la1_ogre_knight', className: 'Heavy', side: 'heightPx', form: 'regular', of: '', own: [], heavy: true },
+  // the Siege Sapper: a Size: 1x regular of Light health (the row Light, BALANCE-feel.md l.236, l.244), upright.
+  // His strike and recovery are the Lit Fuse's blast (BLAST_OWED, below).
+  { name: 'Siege Sapper', part: 'body-la1-siege-sapper', look: 'enemy_la1_siege_sapper', className: 'Light', side: 'heightPx', form: 'regular', of: '', own: [], heavy: false },
+  // the elite of each: the regular's keys at the Elite's length and the elite's own keys (assets-src/<part>/make.py,
+  // own.json). `own`: the clips the elite's own sheets hold. An elite's keys are its own in every clip but the
+  // recovery, whose count is the regular's (4 / 4 / 3); the elite of a Heavy (`heavy`; ENEMIES-behaviours.md l.620:
+  // `A heavy elite uses the elite counts and heavy poses`) keeps besides the clips whose Heavy count IS the Elite's
+  // (the walk, the hit, the death), so every clip of his is counted by the column Elite
+  { name: 'elite Boar Raider', part: 'body-la1-boar-raider-elite', look: 'enemy_la1_boar_raider', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-boar-raider', own: ['arrival', 'death', 'hit', 'idle', 'move', 'strike', 'windup'], heavy: false },
+  { name: 'elite Gargoyle Hound', part: 'body-la1-gargoyle-hound-elite', look: 'enemy_la1_gargoyle_hound', className: 'Elite', side: 'lengthPx', form: 'elite', of: 'body-la1-gargoyle-hound', own: ['arrival', 'death', 'hit', 'idle', 'move', 'strike', 'windup'], heavy: false },
+  { name: 'elite Ogre-Knight', part: 'body-la1-ogre-knight-elite', look: 'enemy_la1_ogre_knight', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-ogre-knight', own: ['arrival', 'idle', 'strike', 'windup'], heavy: true },
+  // the elite of the Brigand Crossbowman (the regular is the knight's painter's body and is held by tests/world/bodies/two-lines.test.ts)
+  { name: 'elite Brigand Crossbowman', part: 'body-la1-brigand-crossbowman-elite', look: 'enemy_la1_brigand_crossbowman', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-brigand-crossbowman', own: ['arrival', 'death', 'hit', 'idle', 'move', 'strike', 'windup'], heavy: false },
 ] as const;
+
+/**
+ * HEAD_OWED: the elites whose head or crest layer is OWED and not yet cut, each with its reason and its date
+ * (the way of NOT_YET in tests/world/bodies/flash-out.test.ts). game-plan/ENEMIES-animation.md l.32 stands
+ * (`Elite | As its regular, plus head or crest`): this is no exemption and no pick. The lead's ruling of
+ * Dec 5, 2026, 7:25 AM MT: a listed elite is drawn whole (src/world/bodies/regular.ts, headShift: null where
+ * the part has no head of its own) until its layer is cut by code after the picture memory's ledger has passed
+ * with the layer in; THE LIST IS EMPTY BEFORE THE FIRST LAND IS CALLED FINISHED, or the departure is Brandon's.
+ * A listed part that holds a head layer is red: it comes off the list in the sha that cuts its layer.
+ */
+const HEAD_OWED: Readonly<Record<string, string>> = {
+  'body-la1-brigand-crossbowman-elite': "Dec 5, 2026, 7:25 AM MT, the lead: owed; cut by code after T47's main, once the ledger's check passes with the elite Ogre-Knight and him packed and his layer in (about 109 frames more, STATED)",
+};
+
+/**
+ * TONED: the elites whose keys are set toward their approved rim form at the cut, ALL of them, by one step of
+ * their recipe (assets-src/<part>/tone.py with the two figures of tone.json: the lead's word of Dec 5, 2026,
+ * 8:24 AM MT, `all 31 keys toned toward EN11-2 at the cut ... as ONE step of the recipe ... so that a later
+ * take is toned the same way`). The step writes toned.json: its figures and, key by key, the sha256 of the key
+ * as cut and as toned. A listed part with no such record, a key off the record and a part toned off this list
+ * are red.
+ */
+const TONED: readonly string[] = ['body-la1-brigand-crossbowman-elite'];
+interface Toned { power: number; gain: number; keys: Record<string, { cut: string; toned: string }> }
 
 interface Part {
   part: string;
@@ -89,7 +132,17 @@ describe(`the ${B.name}'s keys`, () => {
     if (B.of === '') expect(names).toHaveLength(whole.length);
   });
 
-  it.skipIf(B.of === '')('holds, as an elite, the head of every key as a layer of its own, cut by code from that key (ENEMIES-animation.md l.32)', () => {
+  it('stands on the list of owed head layers only as an elite that holds none yet, with a reason and a date (HEAD_OWED)', () => {
+    const why = HEAD_OWED[B.part];
+    if (why === undefined) return;
+    expect(B.of, 'only an elite owes a head layer').not.toBe('');
+    expect(why).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M MT, \S/);
+    // a listed part that holds its layer is red: take it off the list in the sha that cuts the layer
+    expect(existsSync(join(PART, 'crest.json')), `${B.part} holds crest.json: take it off HEAD_OWED`).toBe(false);
+    expect(part.frames.filter((f) => f.file.startsWith('crest/') || /\/(flash-)?(no)?head-/.test(f.name)).map((f) => f.name), `${B.part} holds head frames: take it off HEAD_OWED`).toEqual([]);
+  });
+
+  it.skipIf(B.of === '' || HEAD_OWED[B.part] !== undefined)('holds, as an elite, the head of every key as a layer of its own, cut by code from that key (ENEMIES-animation.md l.32)', () => {
     const crest = read<{ still: string[]; heads: Record<string, [number, number, number, number, number?]> }>('crest.json');
     const keys = Object.keys(index.keys);
     expect(Object.keys(crest.heads).sort()).toEqual(keys.slice().sort());
@@ -161,17 +214,24 @@ describe(`the ${B.name}'s keys`, () => {
   it('has the count of keys the plan gives a regular for each clip, and an elite for a clip of its own', () => {
     const set = part.looks[0]!.sets;
     // a clip of the part's own sheets is counted by the column Elite, every other by the column Regular; a
-    // body of the Heavy row by the column Heavy (the Ogre-Knight)
-    const column = (clip: string): string => (B.className === 'Heavy' ? 'Heavy (1.4x moves use planted weight)' : ownClips.has(clip) ? 'Elite' : 'Regular');
+    // body of the Heavy row by the column Heavy (the Ogre-Knight), and his elite by the column Elite in every clip
+    const column = (clip: string): string => (B.className === 'Heavy' ? 'Heavy (1.4x moves use planted weight)' : ownClips.has(clip) || B.heavy ? 'Elite' : 'Regular');
     expect(set.move).toHaveLength(leading(clipRow('Move', column('move'))));
     expect(set.idle).toHaveLength(leading(clipRow('Idle or waiting', column('idle'))));
     expect(set.arrival).toHaveLength(leading(clipRow('Arrival', column('arrival'))));
     expect(set.hit).toHaveLength(leading(clipRow('Hit', column('hit'))));
     expect(set.death).toHaveLength(leading(clipRow('Death', column('death'))));
-    // an elite's keys are its own in every clip but the recovery, whose count is the regular's (4 / 4 / 3)
-    if (B.of !== '') expect([...ownClips].sort()).toEqual(['arrival', 'death', 'hit', 'idle', 'move', 'strike', 'windup']);
+    // the clips of an elite's own sheets are the ones named for it above, and no other
+    if (B.of !== '') expect([...ownClips].sort()).toEqual([...B.own]);
     const attack = (clip: string): number[] => clipRow('Wind-up / Strike / Recovery', column(clip)).split(',')[0]!.split('/').map((n) => Number.parseInt(n.trim(), 10));
-    expect([set.windup!.length, set.strike!.length, set.recovery!.length]).toEqual([attack('windup')[0], attack('strike')[1], attack('recovery')[2]]);
+    if (BLAST_OWED.includes(B.part)) {
+      // the wind-up by the plan's count; no key of the blast yet, in the sets or in the folder
+      expect(set.windup).toHaveLength(attack('windup')[0]!);
+      expect([set.strike, set.recovery]).toEqual([undefined, undefined]);
+      expect(Object.keys(index.keys).filter((k) => /^(strike|recovery)-/.test(k))).toEqual([]);
+    } else {
+      expect([set.windup!.length, set.strike!.length, set.recovery!.length]).toEqual([attack('windup')[0], attack('strike')[1], attack('recovery')[2]]);
+    }
     for (const names of Object.values(set)) for (const n of names) expect(index.keys[n], n).toBeDefined();
   });
 
@@ -213,8 +273,11 @@ describe(`the ${B.name}'s keys`, () => {
     const regular = JSON.parse(readFileSync(join('assets-src', B.of, 'keys/index.json'), 'utf8')) as Index;
     // every key of the regular that is of no clip of the elite's own, and no other
     expect(shared.slice().sort()).toEqual(Object.keys(regular.keys).filter((k) => !ownClips.has(clipOf(k))).sort());
-    const files = [...shared.map((k) => `keys/${k}.png`), ...new Set(shared.map((k) => index.keys[k]!.sheet))];
-    for (const f of files) expect(sha(join(PART, f)), f).toBe(sha(join('assets-src', B.of, f)));
+    // a toned part's shared key is its regular's file AS CUT (the step's record says which bytes it toned);
+    // the tool's files are the regular's byte for byte either way
+    const toned = TONED.includes(B.part) ? read<Toned>('toned.json') : undefined;
+    for (const k of shared) expect(toned ? toned.keys[k]?.cut : sha(join(PART, `keys/${k}.png`)), k).toBe(sha(join('assets-src', B.of, `keys/${k}.png`)));
+    for (const f of new Set(shared.map((k) => index.keys[k]!.sheet))) expect(sha(join(PART, f)), f).toBe(sha(join('assets-src', B.of, f)));
     for (const k of shared) expect(index.keys[k], k).toEqual(regular.keys[k]);
     // its own keys come from its own sheets, which the regular does not hold
     for (const [k, key] of Object.entries(index.keys)) {
@@ -223,5 +286,42 @@ describe(`the ${B.name}'s keys`, () => {
       expect(existsSync(join('assets-src', B.of, key.sheet)), key.sheet).toBe(false);
     }
   });
+
+  it.skipIf(B.of === '')('is toned at the cut where the list TONED names it, every key by the recipe\'s one step, and nowhere else', () => {
+    const sha = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex');
+    if (!TONED.includes(B.part)) {
+      for (const f of ['tone.json', 'toned.json']) expect(existsSync(join(PART, f)), f).toBe(false);
+      return;
+    }
+    const step = read<{ power: number; gain: number }>('tone.json'), toned = read<Toned>('toned.json');
+    expect({ power: toned.power, gain: toned.gain }).toEqual({ power: step.power, gain: step.gain });
+    // lighter and stronger, never the other way: the approved rim form is the paler and the more coloured
+    expect(step.power).toBeGreaterThan(0);
+    expect(step.power).toBeLessThan(1);
+    expect(step.gain).toBeGreaterThan(1);
+    expect(Object.keys(toned.keys).sort()).toEqual(Object.keys(index.keys).sort());
+    for (const [k, was] of Object.entries(toned.keys)) {
+      expect(sha(join(PART, `keys/${k}.png`)), k).toBe(was.toned);
+      expect(was.toned, k).not.toBe(was.cut);
+    }
+  });
 });
 }
+
+describe('the list of parts whose blast is owed (BLAST_OWED)', () => {
+  it('names bodies of this file alone, each a regular', () => {
+    for (const part of BLAST_OWED) expect(BODIES.filter((b) => b.part === part && b.of === '').map((b) => b.part), part).toEqual([part]);
+  });
+});
+
+describe('the list of toned elites (TONED)', () => {
+  it('names only parts of this file\'s bodies, each an elite', () => {
+    for (const part of TONED) expect(BODIES.filter((b) => b.part === part && b.of !== '').map((b) => b.part), part).toEqual([part]);
+  });
+});
+
+describe('the list of owed head layers (HEAD_OWED)', () => {
+  it('names only parts of this file\'s bodies, each an elite', () => {
+    for (const part of Object.keys(HEAD_OWED)) expect(BODIES.filter((b) => b.part === part && b.of !== '').map((b) => b.part), part).toEqual([part]);
+  });
+});

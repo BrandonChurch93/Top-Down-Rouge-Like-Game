@@ -14,7 +14,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { MAP_WALL, MAP_WALL_IDS, blankItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
-import { RING_WALL, WALL_LOOK } from '../../../src/world/floors/look';
+import { FALLEN_BLOCK, RING_WALL, WALL_LOOK } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
 import { FOOT_FRAMES, MAP_WALL_FOOT, RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { lookFor } from '../../../src/world/index';
@@ -356,6 +356,9 @@ describe('the map wall is IN the game: the switch', () => {
     for (let k = 0; k < RING_WALL.stakes; k++) named.push(`${ring.stake}${k}`);
     for (let k = 0; k < RING_WALL.blues; k++) named.push(`${ring.blue}${k}`);
     named.push(ring.barred, ring.openLeft, ring.openRight, ...ring.broken);
+    // THE GARGOYLE'S FALLEN BLOCK (the lead's ruling of Dec 5, 2026, 9:02 AM MT: "the five pictures in land 1's
+    // pack"; raised.ts, raised.test.ts): the chunk whole and cracked, and its three heaps.
+    named.push(FALLEN_BLOCK.whole, FALLEN_BLOCK.cracked, ...FALLEN_BLOCK.heaps);
     expect([...names].sort()).toEqual([...named].sort());
     for (const f of part.frames) {
       expect(existsSync(join(dir, f.file)), f.file).toBe(true);
