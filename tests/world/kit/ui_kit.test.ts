@@ -532,10 +532,11 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // KIT 39: the mounts' bodies for the Stable and the ten head portraits, each a cut of a picked picture's byte copy (PLACED; ui_kit.portraits.test.ts).
     // KIT 42: the attack-entry chevrons are one more, drawn anew from the kit's own picture in a style's colour (ui_kit.chevrons.test.ts).
     const RESTYLED = ['icon.chevrons.danger'];
+    // KIT 46: the elite's edge marker is one more, the guide arrow's kept take in the rim's two colours (ui_kit.elite_arrow.test.ts).
     const PORTRAITS = Object.keys(PLACED as Record<string, unknown>);
     const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
     const PICKED = [...CUT, 'art.title.rider', ...PORTRAITS];
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {

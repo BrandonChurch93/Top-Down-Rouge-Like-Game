@@ -3713,6 +3713,19 @@
       ],
       "sha256": "7a485ce4a2f54037638030e04fc24d7a031953d8dc6bd28848b2432d8a59c0e2"
     },
+    "icon.guide_arrow.elite": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 46, O1629. THE ELITE'S EDGE MARKER'S PICTURE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 2:51 PM MT: \"the kits guide arrow in the rims gold with the dark line outside\", no box and no plate, \"at the chest markers height\"; his ruling of 4:08 PM MT after his look at the sheet of KIT 45: \"the gold arrow alone reads on the darkest and the palest floor and is not taken for the chests or the bosss marker; laid off it is a ghost. YOUR FOUR PICKS STAND: (1) no take; (2) a row icon.guide_arrow.elite; (3) the arrow laid WHOLE, never off; (4) the takes own dark edge (LR175s 1 px was written for the rim on a body; for this marker the takes edge stands, and I log the change of LR175 in Update 29)\"). No tool's take is made for it, nothing generated anew: the kept take of the guide arrow (the row `icon.guide_arrow`'s, gpt_image_2_6_flare, RECIPE.md, Takes) drawn in two colours by pieces/make.py (`gilded`): its lit face in the colour the plan's table names elite_rim_gold_rgb, in the take's own light and shade, its dark edge in elite_rim_dark_rgb, as wide as the take draws it (src/data/settings.json, read by name at the making; game-plan/LEAD-RULINGS.md l.96, LR70: \"The elite's edge arrow is the same gold\"; l.232, LR175). One quarter turn so it points up as `icon.guide_arrow` does, its inside set whole, cut to its drawn box, reduced once into a square as high as the page draws the chest's marker at its largest (trim/asked.json `recut`, by pipeline/art/ui_kit.trim.mjs `RECUT_AS`). Not inked: the binder lays it whole, in its own colours, turned to the side it points to, in a square box as high as the chest's marker, with no backing and never in the disabled look. Laid by the binder's code on the screens of live play (pipeline/art/ui_kit.mjs `LAID_BY_CODE`); no layout names it.",
+      "original": "pieces/icon.guide_arrow.elite.png",
+      "take": "original/takes/icon_guide_arrow_t1.png",
+      "take_sha256": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
+      "size": [
+        112,
+        112
+      ],
+      "sha256": "4057ab00d6d5c54e2433a1dfcea2b126f8769f898deb05572e4be9289f56d6db"
+    },
     "icon.arrow": {
       "kind": "glyph",
       "by_code": true,

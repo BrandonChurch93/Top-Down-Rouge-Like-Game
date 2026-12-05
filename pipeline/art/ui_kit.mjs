@@ -349,9 +349,16 @@ export function placedAt(e, mark, screen) {
  * double chevron, in the styles danger colour ... with a dark edge and no box"). The screens are those of live
  * play, on each of which the chevrons are laid (src/ui/flow.ts l.60, `LIVE_SCREENS`; the app builder's word of
  * Dec 5, 2026, 1:06 PM MT: "name the seven"); tests/world/kit/ui_kit.chevrons.test.ts holds this list to that one.
+ * `icon.guide_arrow.elite` (KIT 46, O1629): the elite's edge marker, the kit's guide arrow in the rim's gold on
+ * the rim's dark (game-plan/LEAD-RULINGS.md l.96, LR70: "The elite's edge arrow is the same gold"; the lead's
+ * ruling of Dec 5, 2026, 4:08 PM MT: "a row icon.guide_arrow.elite; ... the arrow laid WHOLE, never off"). The
+ * binder lays the guide markers on every screen of live play, where it lays the chevrons (src/app/game.ts, the
+ * edge markers' pass; src/ui/edge-marker.ts `guideMarkers`); tests/world/kit/ui_kit.elite_arrow.test.ts holds
+ * this list to `LIVE_SCREENS`.
  */
 export const LAID_BY_CODE = {
   'icon.chevrons.danger': { screens: ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'], by: 'src/ui/flow.ts LIVE_SCREENS; game-plan/BALANCE-feel.md l.127' },
+  'icon.guide_arrow.elite': { screens: ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'], by: 'src/ui/flow.ts LIVE_SCREENS; src/ui/edge-marker.ts guideMarkers; game-plan/LEAD-RULINGS.md l.96' },
 };
 /**
  * THE KIT'S OWN CAPS OVER THE RECORD'S (the lead's yes of Dec 5, 2026, 5:12 AM MT: "THE PILLS: YES, equal caps

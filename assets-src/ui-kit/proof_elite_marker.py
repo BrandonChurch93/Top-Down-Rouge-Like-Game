@@ -67,7 +67,11 @@ LAND = ROOT / 'public/assets/la1'
 LAYOUTS = ROOT / 'src/ui/layouts'
 DATA = ROOT / 'src/data'
 TAKE = 'original/takes/icon_guide_arrow_t1.png'
-PART = 'icon.guide_arrow.elite'
+# SINCE KIT 46 the kit holds the row `icon.guide_arrow.elite` (the lead's ruling of Dec 5, 2026, 4:08 PM MT, on
+# this sheet; made by pieces/make.py `gilded`, which holds what `gold_arrow` below does). The stills tool's trial
+# takes no part the register holds already, so the trial's part has a name of its own from then on; the sheet of
+# KIT 45 under proof/ was made under the row's later name and stands as the record of the look.
+PART = 'trial.guide_arrow.elite'
 # The composed markers: the layout that holds each and the word its element's name starts with (src/ui/edge-marker.ts).
 CHEST = ('hud', 'hud_chest_arrow', 'chest edge marker')
 BOSS = ('boss_warning', 'warning_giant', 'boss edge marker')

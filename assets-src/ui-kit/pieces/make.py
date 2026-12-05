@@ -87,8 +87,20 @@ dark edge's width wide. Absent, the picture is as it was in KIT 42, byte for byt
 stays thin at 56 px, not taken"): the edge inside the shape stays the picture's own, the edge outside it is twice
 that, and the clear margin grows to hold it. `pale` is no row's word: the lead's working pick of the pale line
 was changed by the same ruling.
+A PIECE IN TWO COLOURS OF THE PLAN'S TABLE (`gilded`, KIT 46; the lead's order of Dec 5, 2026, 2:51 PM MT, for
+O1629, the elite's edge marker: "the kits guide arrow in the rims gold with the dark line outside"; his ruling of
+4:08 PM MT after the look at KIT 45's sheet: "(1) no take; (2) a row icon.guide_arrow.elite; (3) the arrow laid
+WHOLE, never off; (4) the takes own dark edge"). The take is the row `icon.guide_arrow`'s, taken as that row
+takes it (a quarter turn, its inside set whole, cut to its drawn box). Its whole px are parted into its dark edge
+and its lit face where their lights part best (`parted`). COLOUR: the face is the colour named `face`, each px by
+the take's own shade (its light over the face's middle light, so the face's middle colour is the named colour);
+the edge is the colour named `edge`; between the two the take's own soft px mix them. Both colours are read by
+name from src/data/settings.json (game-plan/LEAD-RULINGS.md l.232, LR175). SHAPE: the take's, px for px: the
+edge is as wide as the take draws it and nothing is grown (the ruling's (4)). Then the one reduction every piece
+has, to the height the trim's plan asks (pipeline/art/ui_kit.trim.mjs `RECUT_AS`: the height the page draws the
+chest's marker at its largest, beside which the binder lays this arrow in a square box).
 A piece is bound to its name in binds.json only after the lead has seen its take.
-Needs Pillow; a piece with `line_of`, a chest, a part of the divider and a restyled piece need numpy (`line_of`, `lid` and a restyled piece scipy too). Reads
+Needs Pillow; a gilded piece numpy and scipy; a piece with `line_of`, a chest, a part of the divider and a restyled piece need numpy (`line_of`, `lid` and a restyled piece scipy too). Reads
 no clock and no random number.
 """
 import io, json, os, sys
@@ -190,11 +202,18 @@ PIECES = {
     # (a), your pick, the dark edge half again as wide". The face is the same px as before; the cut grows by the
     # wider margin alone (tests/world/kit/ui_kit.chevrons.test.ts, its last test).
     'icon.chevrons.danger.png': {'take': 'original/redraw/mark.chevron.mark.png', 'restyled': {'fill': 'danger', 'times': 2, 'edge': 1.5}},
+    # KIT 46, O1629. The elite's edge marker: the guide arrow's kept take in the rim's gold on the rim's dark
+    # (game-plan/LEAD-RULINGS.md l.96, LR70: "The elite's edge arrow is the same gold"; l.232, LR175: the two
+    # colours' names). No take is made for it (the lead's ruling of Dec 5, 2026, 4:08 PM MT, (1)); the edge is
+    # the take's own (the same ruling, (4)). Its height is the trim's (`recut`, by the chest's marker).
+    'icon.guide_arrow.elite.png': {'take': 'original/takes/icon_guide_arrow_t1.png', 'quarter_turns': 1, 'square': True, 'gilded': {'face': 'elite_rim_gold_rgb', 'edge': 'elite_rim_dark_rgb'}},
 }
 # A pixel more than half there is of the shape: what a row's or a column's width is counted by.
 HALF = 127
 # The styles of the game's words and signs: a restyled piece reads its fill there by name.
 STYLES = os.path.join(os.path.dirname(os.path.dirname(SRC)), 'src', 'data', 'ui', 'styles.json')
+# The plan's table of settings: a gilded piece reads its two colours there by name.
+SETTINGS = os.path.join(os.path.dirname(os.path.dirname(SRC)), 'src', 'data', 'settings.json')
 # A restyled piece's shapes are enlarged this many times past the piece's size before they are cut at their half
 # and reduced by whole squares (a way of drawing, no size of the game).
 FINER = 8
@@ -542,6 +561,44 @@ def restyled(spec):
     return Image.fromarray(out, 'RGBA'), edge, fill, own, margin
 
 
+def named_colour(name):
+    """A colour of the plan's table (src/data/settings.json), by its name: (r, g, b)."""
+    row = json.load(open(SETTINGS, encoding='utf8'))[name]
+    if row.get('kind') != 'colour': raise SystemExit(f'pieces: {name} of src/data/settings.json is no colour')
+    value = row['value']
+    return tuple(int(value[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def gilded(im, how):
+    """A take's picture (its inside whole, cut to its drawn box) in two named colours: its lit face in `face`
+    by the take's own shade, its dark edge in `edge`, as wide as the take draws it. Returns (the picture, the
+    face's colour, the edge's colour, the edge's width as a share of the picture's longer side)."""
+    import numpy as np
+    from scipy import ndimage
+    face_rgb, edge_rgb = named_colour(how['face']), named_colour(how['edge'])
+    a = np.asarray(im.convert('RGBA'), dtype=np.float64)
+    alpha = a[..., 3] / 255
+    light = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+    whole = a[..., 3] == 255
+    cut = parted(np.round(light[whole]))
+    edge = whole & (light < cut)
+    lit = whole & ~edge
+    low = float(np.median(light[edge]))
+    # The face, soft at its rim as the take is: nothing at the dark px' middle light, whole at the cut.
+    face = np.clip((light - low) / (cut - low), 0, 1) * (alpha > 0)
+    # The face's light and shade: each px's light over the face's middle light; a px of the edge takes the nearest
+    # face px's, so the edge does not darken the face's rim.
+    near = ndimage.distance_transform_edt(~lit, return_distances=False, return_indices=True)
+    shade = (light / float(np.median(light[lit])))[near[0], near[1]]
+    out = np.zeros(a.shape, dtype=np.uint8)
+    for c in range(3): out[..., c] = np.round(edge_rgb[c] + (np.clip(face_rgb[c] * shade, 0, 255) - edge_rgb[c]) * face)
+    out[..., 3] = a[..., 3]
+    # The edge's width: twice the middle depth of its px under the shape's outline, as a share of the longer side.
+    depth = ndimage.distance_transform_edt(alpha > 0.5)
+    own = 2 * float(np.median(depth[edge])) / max(im.size)
+    return Image.fromarray(out, 'RGBA'), face_rgb, edge_rgb, own
+
+
 def make(spec):
     if spec.get('chest'): return png(CHESTS[spec['take']])
     if spec.get('restyled'): return png(restyled(spec)[0])
@@ -565,6 +622,7 @@ def make(spec):
     a = im.getchannel('A').point(lambda v: 255 if v >= WHOLE else v)
     im.putalpha(a)
     im = im.crop(a.point(lambda v: 255 if v > DRAWN else 0).getbbox())
+    if spec.get('gilded'): im = gilded(im, spec['gilded'])[0]
     high = HIGH.get(spec['name'], ICON)
     k = high / (max(im.size) if spec.get('square') else im.height)
     if spec.get('line_of'): k *= line(Image.open(os.path.join(SRC, spec['line_of']))) / line(im)
@@ -602,6 +660,12 @@ def main():
         if spec.get('restyled'):
             _, edge, fill, own, margin = restyled(spec)
             print(f'pieces: {name}: {spec["restyled"]["times"]} times the take\'s size and a clear margin of {margin} px; its edge #{"".join(f"{c:02x}" for c in edge)} (read on the take), {own:.2f} px wide on the take and {2 * spec["restyled"].get("edge", 1) - 1:g} times as wide again outside it; its face the style {spec["restyled"]["fill"]}, #{"".join(f"{c:02x}" for c in fill)}, in the take\'s own light and shade')
+        if spec.get('gilded'):
+            take = Image.open(os.path.join(SRC, spec['take']))
+            for _ in range(spec.get('quarter_turns', 0)): take = take.transpose(Image.ROTATE_90)
+            _, face, edge, own = gilded(drawn(lifted(take)), spec['gilded'])
+            hexed = lambda c: '#' + ''.join(f'{v:02x}' for v in c)
+            print(f'pieces: {name}: its face {hexed(face)} ({spec["gilded"]["face"]}), its edge {hexed(edge)} ({spec["gilded"]["edge"]}), the take\'s own, {own * size[1]:.1f} px wide at this size')
         if spec.get('divider') == 'arm': print(f'pieces: {name}: its caps {caps(divider(spec))} px (the tip, the end with the gap)')
         if spec.get('plate'):
             read = plate_caps(Image.open(io.BytesIO(data)))
