@@ -30,7 +30,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { kitCardNumber } from '../../../src/data/index';
 import { paintNumbers } from '../../../src/world/marks/index';
 import { GUST, landDust } from '../../../src/world/marks/numbers';
-import { gust } from '../../../src/world/marks/gust';
+import { gust, gustSettleReachL } from '../../../src/world/marks/gust';
 import { item, outline, recorder, reader, type Part } from './raster';
 import { hanging } from './gust-read';
 import { READ_LIMIT_MS } from './limits';
@@ -90,6 +90,13 @@ const inBand = (p: Part, f: number): boolean => !behind(p, f) && away(p) + reach
 const fallen = (p: Part, f: number): number => f - DEEP - (away(p) - reach(p));
 /** Every front from the gust's start to past its end, a fine step apart. */
 const FINE = Array.from({ length: Math.round((TO + DEEP + 0.2 - FROM) / FINE_L) + 1 }, (_, k) => FROM + k * FINE_L);
+/**
+ * The fronts OF THE STRIKE: within the card's reach. RESTATED Dec 5, 2026, BEFORE the painter's settle (PICK 58,
+ * gust-settle.test.ts; mailed to the lead 11:27 AM MT): the ruling's (2) and (3) speak of the band, and past the
+ * card's reach there is none; a front carried on past it is the settle's, asked there. As first written the two
+ * tests that now read STRIKE read FINE, to 0.2 L past the reach and its depth.
+ */
+const STRIKE = FINE.filter((f) => f <= TO + HAIR);
 /** The stills: fronts where the gust is well under way, within the card's reach. */
 const STILLS = [2, 3, 4, 5, TO];
 /** The ring of gust.test.ts: the banner stands off its middle, so the gust goes past the wall on one side. */
@@ -127,7 +134,7 @@ describe('(2) at every tick the strongest puff lies inside the card\'s 0.4 L', (
   it('the strongest part of dust, and every part as strong, lies whole in the band; so with a ring', () => {
     let seen = 0;
     for (const more of [{}, RING]) {
-      for (const f of FINE) {
+      for (const f of STRIKE) {
         const dust = paint(strike(f, more)).filter(isDust);
         if (dust.length === 0) continue;
         seen++;
@@ -180,7 +187,7 @@ describe('(3) behind the band: dust that hangs, at most half the band\'s strengt
   it('a part that reaches behind the band is at most half as strong as the strongest that lies whole in it; none hangs where the band is empty', () => {
     let seen = 0;
     for (const more of [{}, RING]) {
-      for (const f of FINE) {
+      for (const f of STRIKE) {
         const dust = paint(strike(f, more)).filter(isDust);
         const band = dust.filter((p) => inBand(p, f));
         const most = band.length > 0 ? Math.max(...band.map((p) => p.alpha)) : 0;
@@ -319,8 +326,9 @@ describe('the hang is cheap and steady', () => {
     expect(most).toBeLessThanOrEqual(GUST.partsMost);
   });
 
-  it('nothing is left once the front is past the card\'s reach by its depth, and nothing before the gust starts', () => {
-    expect(paint(strike(TO + DEEP + HAIR))).toEqual([]);
+  // RESTATED Dec 5, 2026, BEFORE the painter's settle (PICK 58): it read "past the card's reach by its depth".
+  it('nothing is left once the front is past the settle\'s reach, and nothing before the gust starts', () => {
+    expect(paint(strike(gustSettleReachL()! + HAIR))).toEqual([]);
     expect(paint(strike(FROM))).toEqual([]);
   });
 });

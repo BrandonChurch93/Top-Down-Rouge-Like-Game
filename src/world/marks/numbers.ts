@@ -629,8 +629,18 @@ export const TRAIL = {
 //     of all litter, one puff in ten or fewer hung in the middle of the room, and the fault of the sheet
 //     stood). THE FRONT ITSELF is the same litter in the same places as on the sheet the lead took: a puff
 //     that hangs is only the stronger at the band's back, where it thins to `hangOf` and not to nothing.
-//     PAST THE CARD'S REACH (the rules hand no such front: warlord.ts) the hang goes with the band's last
-//     litter, over the stretch in which the band empties (its depth less the shortest puff).
+//     PAST THE CARD'S REACH, THE SETTLE (PICK 58, the marks painter's; the lead's yes of Dec 5, 2026,
+//     11:29 AM MT: "my bounds (2) and (3) of 8:54 AM stand word for word for every tick OF THE STRIKE and no
+//     paint of the strike moves, held by a test; past the cards reach nothing is lifted anew, nothing lies
+//     beyond the reach or ahead of the carried front, what hung at the strikes last tick thins by the same
+//     rule and is never stronger than it was"): the rules hand no front past the reach (warlord.ts); the
+//     scene may carry the item's size on after the strike's last tick, as a look alone. The band then
+//     empties at the reach. THE GUST IS SPENT THERE: a puff that hangs is carried no farther (dust at rest)
+//     and thins by the hang's own rule as the carried front leaves it behind, held to `hangMost` of the
+//     band's strongest AT THE STRIKE'S LAST TICK, until the carried front is the reach, the band's depth and
+//     `hangL` past it (gust.ts, `gustSettleReachL`: no number of its own). It was: the hang went with
+//     the band's last litter over the stretch in which the band empties, and at the strike's last tick,
+//     with no front handed on, all of it was gone at once (G3 of the third sheet, H4 of the second: a pop).
 //   `strawEvery`, `strawL`, `strawThinL`, `strawAlpha`, `strawTurns`: one place in so many holds a straw
 //     and no puff; a straw's length, its thickness and strength, and how many turns it tumbles in its life.
 //   `footL`, `footFlecks`, `footStraws`, `footTurns`, `fleckL`, `fleckAlpha`: THE TELL: so many flecks of

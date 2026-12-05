@@ -3,6 +3,51 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE GUST'S DUST SETTLES AFTER THE STRIKE (PICK 58): red first; ONE child that can be left out; nothing wired (Dec 5, 2026, 11:37 AM MT)
+
+THE FAULT (G3 of the third sheet, H4 of the second): at the strike's last tick about 41 in 100 of the drawn
+litter is dust that hangs, and when the rules stop handing the front all of it is gone on the next tick.
+A RULE THAT COULD NOT HOLD AS WRITTEN, said to the lead at 11:27 AM MT before it was built round: his bounds
+of 8:54 AM (2) "at every tick the strongest puff lies inside the cards 0.4 L" and (3) "at most half the bands
+strength" leave nothing to draw once the band is past the card's reach. THE LEAD, 11:29 AM MT: "YOUR PICK 58,
+THE SETTLE: YES, built red first as ONE child that can be left out ... my bounds (2) and (3) of 8:54 AM stand
+word for word for every tick OF THE STRIKE and no paint of the strike moves, held by a test; past the cards
+reach nothing is lifted anew, nothing lies beyond the reach or ahead of the carried front, what hung at the
+strikes last tick thins by the same rule and is never stronger than it was." The scene's piece is NOT built
+until he has seen the third sheet and the clips (about 12:30 PM).
+
+- THE SCENE BUILDER'S YES (11:23 AM MT; STATED by him, not built: about 20 lines and one test): after the
+  strike's last tick he keeps listing the item, form 'live', its size carried on by the size's own last step
+  a tick, up to a reach I name. THE NAME: `gustSettleReachL()` in `src/world/marks/gust.ts` (the card's reach,
+  its depth and `GUST.hangL`: no number of its own; null where the kit names no gust). `stateSince` is not
+  needed by the painter: a size past the card's reach is the settle.
+- RED FIRST, MEASURED: `tests/world/marks/gust-settle.test.ts`, 9 tests, 11:29 AM MT on the hang's painter:
+  4 failed, 5 passed (the reach not named; a tick after the strike's last 0.059 of the hang's weight left
+  where 0.081 is asked; nothing hanging once the band has emptied, twice). With the lines RESTATED BEFORE THE
+  PAINTER in `gust-hang.test.ts` (the two tests of (2) and (3) read the fronts of the strike, `STRIKE`, where
+  they read `FINE` to 0.2 L past the reach and its depth; "nothing is left once the front is past the
+  settle's reach") and in `gust.test.ts` (the same line): 11:30 AM MT, 6 failed, 44 passed of 50 in the
+  gust's four files.
+- THE PAINTER (`gust.ts`): a size past the card's reach lifts nothing anew and lays nothing beyond the reach.
+  THE GUST IS SPENT AT ITS REACH: a puff that hangs is carried no farther from there (or from where it
+  leaves the band, if later); it rests and thins by the hang's own rule as the carried front leaves it
+  behind, held to half the band's strongest AT THE STRIKE'S LAST TICK. MY FIRST WAY WAS WORSE AND IS NOT
+  KEPT: carried on by the hang's own slowing, the newest dust (nearest the reach) crossed the reach and was
+  cut there, 38 parts in one tick (a tick's loss of 0.29 of the hang where my test allows a quarter).
+- ONE EDIT AFTER THE RED, marked in the file: the twenty parts are asked through the first half of the whole
+  settle (from the strike's last tick to the named reach), not of the ticks after the band's back is at the
+  reach: the band is empty two ticks after the strike's last and the dust gone some ten ticks after it.
+- NO PAINT OF THE STRIKE MOVES, held by a test: the sum of every part laid at every front of the strike, a
+  tick apart, open floor and ring (22,715 parts), was read before the painter's settle and is the same after.
+- STATED (a probe of mine, deleted; no test holds the figures but the bounds): parts and the hang's weight a
+  tick from the strike's last (front 6.0) on: 535 parts, then 279, 178, 164, 146, 124, 106, 72, 38, 8, 2, 0;
+  the hang's weight 0.135, 0.122, 0.106, 0.086, 0.067, 0.049, 0.035, 0.021, 0.009, 0.001, 0: the most lost in
+  a tick is 15 in 100 of what hung at the strike's last tick. The named reach is 7.4 L (14 ticks at the
+  strike's speed); the dust is in fact gone 11 ticks after the strike's last.
+- MEASURED 11:36 AM MT, each alone: tsc exit 0; the quick list with outside-rides.test.ts 47 files, 1,371
+  passed, 0 failed. NOT RUN: the whole npm test, the build.
+- NAMED, NOT CURED: the band itself is cut at the reach in two ticks (it was one): the front's own end.
+
 ## THE GUST'S THIRD SHEET: the hang and the lift, with the clip and the trail's cell (Dec 5, 2026, 11:20 AM MT)
 
 Asked by the lead at 8:54 AM MT ("THEN A THIRD SHEET WITH THE CLIP, wide and upright phone, and I rule on the

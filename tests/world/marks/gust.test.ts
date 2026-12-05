@@ -45,7 +45,7 @@ import { kitCardNumber, settingNumber } from '../../../src/data/index';
 import { paintNumbers } from '../../../src/world/marks/index';
 import { warning } from '../../../src/world/marks/paint';
 import { GUST, gustCard, landDust } from '../../../src/world/marks/numbers';
-import { gust } from '../../../src/world/marks/gust';
+import { gust, gustSettleReachL } from '../../../src/world/marks/gust';
 import { inPart, item, outline, recorder, type Part } from './raster';
 import { frontOf } from './gust-read';
 import { READ_LIMIT_MS } from './limits';
@@ -294,7 +294,9 @@ describe('things in motion, never a line or band that travels (LR328 (2), (7))',
     expect(paint(strike(0.6)).length).toBeGreaterThan(0);
     expect(paint(strike(TO)).length).toBeGreaterThan(0);
     for (const f of FRONTS) for (const p of paint(strike(f))) expect(away(p) + reach(p), `front ${f}`).toBeLessThanOrEqual(TO + HAIR);
-    expect(paint(strike(TO + DEEP + HAIR))).toEqual([]);
+    // RESTATED Dec 5, 2026, BEFORE the painter's settle (PICK 58, gust-settle.test.ts): it read "past the
+    // card's reach by its depth"; dust that hangs may settle a little longer, within the reach.
+    expect(paint(strike(gustSettleReachL()! + HAIR))).toEqual([]);
   });
 
   it('nothing is laid beyond the ring wall where the scene hands the ring (l.502: "to the ring wall")', () => {

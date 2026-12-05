@@ -32,6 +32,14 @@
 // other litter is not gone at the front's back: its dust (not its paler heart) is left behind, at most half
 // as strong as the front's strongest at that tick, slowing to rest and thinning to nothing by `hangL` behind
 // the front's back. Nothing is ever ahead of the rules' front, and the strongest puff is always in it.
+// THE DUST SETTLES AFTER THE STRIKE (PICK 58, the lead's yes of Dec 5, 2026, 11:29 AM MT; numbers.ts, GUST,
+// the settle): a `size` carried on past the card's reach (the scene's, after the strike's last tick; the
+// rules hand no such front) lifts nothing anew and lays nothing beyond the reach. THE GUST IS SPENT AT ITS
+// REACH: a puff that hangs is carried no farther from there (or from where it leaves the band, if that is
+// later): it rests, and falls behind the carried front as fast as that goes on, thinning by the hang's own
+// rule to nothing at `hangL` behind the band's back, held to half the band's strongest at the strike's last
+// tick. All is gone when the carried front is `gustSettleReachL()`. The paints of the strike are the same
+// as before it.
 // It reads no clock and no chance and keeps no memory but the places (read once from the kit's card). It
 // never throws: an item that is no gust lays nothing.
 import type { WorldItem, WorldSink } from '../../contracts/world';
@@ -64,6 +72,16 @@ const carried = (s: number): number => {
   return GUST.drift * HANG_RUN * (u - (u * u) / 2);
 };
 const fallen = (s: number): number => s - carried(s);
+
+/**
+ * THE SETTLE'S REACH, the one word the scene reads (it types no number): how far a front carried on after
+ * the strike's last tick is still painted: the card's reach, its depth and the hang's length past it, by
+ * when the last puff that left the band lies `hangL` behind the band's back. Null where the kit names no gust.
+ */
+export function gustSettleReachL(): number | null {
+  const card = gustCard();
+  return card === null ? null : card.toL + card.deepL + GUST.hangL;
+}
 
 /**
  * How far a place's litter stands from the banner when the front is at `front`: in the band from `b` to
@@ -243,6 +261,23 @@ function foot(it: WorldItem, sink: WorldSink): void {
   }
 }
 
+/** The band's strongest puff at the strike's last tick (the front at the card's reach), as the strike lays it there. */
+function bandMost(card: GustRead, it: WorldItem, ring: { x: number; y: number; r: number } | null): number {
+  const front = card.toL;
+  let most = 0;
+  for (const p of homesOf(card)) {
+    if (p.straw || front < p.b || front > p.b + p.span) continue;
+    const c = standsAt(p, front);
+    if (c + p.h > card.toL) continue;
+    if (ring !== null && Math.hypot(it.x + Math.cos(p.th) * c - ring.x, it.y + Math.sin(p.th) * c - ring.y) + p.h > ring.r) continue;
+    const q = (front - p.b) / p.span;
+    const w = p.hangs ? Math.min(1, q / GUST.rise, GUST.hangOf + ((1 - GUST.hangOf) * (1 - q)) / GUST.fall) * p.deep : strength(q) * p.deep;
+    if (!(Math.min(GUST.tailAlpha, GUST.headAlpha, GUST.lightAlpha) * w >= GUST.faint)) continue;
+    most = Math.max(most, w);
+  }
+  return most;
+}
+
 /** The row `warning`, the look `gust`. */
 export function gust(it: WorldItem, sink: WorldSink): void {
   if (!Number.isFinite(it.x) || !Number.isFinite(it.y)) return;
@@ -253,20 +288,23 @@ export function gust(it: WorldItem, sink: WorldSink): void {
   if (it.form !== 'live') return;
   const card = gustCard();
   const front = it.size;
-  if (card === null || !Number.isFinite(front) || !(front > card.fromL) || front > card.toL + card.deepL) return;
+  if (card === null || !Number.isFinite(front) || !(front > card.fromL) || front > card.toL + card.deepL + GUST.hangL) return;
   const ring = it.size2 > 0 && Number.isFinite(it.size2) && Number.isFinite(it.x2) && Number.isFinite(it.y2) ? { x: it.x2, y: it.y2, r: it.size2 } : null;
-  // Past the card's reach the hang goes with the band's last litter (the rules hand no such front).
-  const k = GUST.hangOf * Math.max(0, Math.min(1, 1 - (front - card.toL) / Math.max(card.deepL - GUST.puffL[0], GUST.faint)));
+  const k = GUST.hangOf;
   const straws: Home[] = [];
   const dusts: { p: Home; c: number; w: number; light: number; hung: boolean }[] = [];
   /** The band's strongest puff at this front: what hangs is held to a share of it. */
   let strongest = 0;
   for (const p of homesOf(card)) {
     if (front < p.b || front > endsAt(p)) continue;
-    const c = standsAt(p, front);
+    const out = p.b + p.span;
+    const hung = front > out;
+    // THE SETTLE (PICK 58): the gust is spent at the card's reach: from there, or from where it leaves the
+    // band if that is later, a hanging puff is carried no farther.
+    const spent = hung && front > card.toL ? Math.max(card.toL, out) : front;
+    const c = standsAt(p, spent);
     // Nothing of the gust lies beyond the card's reach.
     if (c + p.h > card.toL) continue;
-    const hung = front > p.b + p.span;
     if (p.straw) {
       straws.push(p);
       continue;
@@ -274,8 +312,9 @@ export function gust(it: WorldItem, sink: WorldSink): void {
     // Whole or not at all at the ring wall: no tail is left where its head is cut.
     if (ring !== null && Math.hypot(it.x + Math.cos(p.th) * c - ring.x, it.y + Math.sin(p.th) * c - ring.y) + p.h > ring.r) continue;
     if (hung) {
-      // Behind the band: thinner with its distance behind the band's back, nothing at `hangL`.
-      dusts.push({ p, c, w: p.deep * k * Math.max(0, 1 - fallen(front - p.b - p.span) / GUST.hangL), light: 0, hung });
+      // Behind the band: thinner with its distance behind the band's back, nothing at `hangL`. At rest (the
+      // settle) it falls behind as fast as the carried front goes on.
+      dusts.push({ p, c, w: p.deep * k * Math.max(0, 1 - (fallen(spent - out) + front - spent) / GUST.hangL), light: 0, hung });
       continue;
     }
     const q = (front - p.b) / p.span;
@@ -288,6 +327,9 @@ export function gust(it: WorldItem, sink: WorldSink): void {
     strongest = Math.max(strongest, w);
     dusts.push({ p, c, w, light, hung });
   }
+  // THE SETTLE (PICK 58): past the card's reach the band empties and is gone; what hangs is held to the
+  // band's strongest as it stood at the strike's last tick.
+  if (front > card.toL) strongest = bandMost(card, it, ring);
   const lights: { x: number; y: number; long: number; broad: number; way: number; w: number }[] = [];
   // What hangs first (it lies under the band's litter), then the band's.
   for (const pass of [true, false]) {
