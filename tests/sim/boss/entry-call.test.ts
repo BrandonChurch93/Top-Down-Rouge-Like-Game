@@ -83,7 +83,7 @@ for (const land of levels) {
 }
 
 /** One fight on the real loop: through the warning and the entry to LOOP_TICKS of its loop. Its calls, and the moments said tick by tick. */
-function play(row: Row): { calls: Call[]; said: { tick: number; moment: string }[] } {
+function play(row: Row): { calls: Call[]; said: { tick: number; moment: string }[]; offClock: number[] } {
   const level = data.level(row.id);
   const sim = createSim({ ...firstRideStart(data), level: row.id, firstRun: false }, 1, 'computer', buildModules());
   const state = sim.state;
@@ -92,15 +92,22 @@ function play(row: Row): { calls: Call[]; said: { tick: number; moment: string }
   const rider = new AwayRider(1, 'far');
   kept.calls.length = 0;
   const said: { tick: number; moment: string }[] = [];
+  const seen = new Set<unknown>();
+  const offClock: number[] = [];
   const cap = 4 * sim.ctx.ticks(data.number('boss_warning_s')) + sim.ctx.ticks(ENTRY_WITHIN_S) + LOOP_TICKS;
   for (let i = 0; i < cap; i += 1) {
     state.rider.hp = state.rider.maxHp;
-    const tick = state.clock.tick;
     const stepped = sim.step(rider.inputs(state));
-    for (const e of stepped.events) if (e.type === 'bossBeat') said.push({ tick, moment: e.moment });
+    // The tick a module reads while the step is played is the one the state holds after it (TICK_AFTER, held below).
+    for (const e of stepped.events) if (e.type === 'bossBeat') said.push({ tick: state.clock.tick, moment: e.moment });
+    const last = kept.calls[kept.calls.length - 1];
+    if (last !== undefined && !seen.has(last)) {
+      seen.add(last);
+      if (last.tick !== state.clock.tick) offClock.push(last.tick - state.clock.tick);
+    }
     if (kept.calls.filter((c) => c.word === 'move').length >= LOOP_TICKS) break;
   }
-  return { calls: kept.calls.map((c) => ({ word: c.word, tick: c.tick, fight: c.fight, body: c.body })), said };
+  return { calls: kept.calls.map((c) => ({ word: c.word, tick: c.tick, fight: c.fight, body: c.body })), said, offClock };
 }
 
 describe('the frame calls a role\'s `entry` on every tick of the entry (role.ts; ENEMIES-bosses.md l.227)', () => {
@@ -120,6 +127,7 @@ describe('the frame calls a role\'s `entry` on every tick of the entry (role.ts;
       const entries = got.calls.filter((c) => c.word === 'entry');
       expect(begins.length, `${where}: the fight begins once`).toBe([row].length);
       expect(moves.length, `${where}: the loop is reached`).toBeGreaterThan(0);
+      expect(got.offClock, `${where}: a call's tick is the one the state holds after its step`).toEqual([]);
       const from = begins[0]!.tick;
       const to = moves[0]!.tick;
       expect(to, `${where}: the entry has a length`).toBeGreaterThan(from);

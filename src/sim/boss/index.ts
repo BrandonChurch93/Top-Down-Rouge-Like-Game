@@ -644,8 +644,13 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   own.until = state.clock.tick + ctx.ticks(size.entryS);
   // A role lays its own bag on the tick its body stands in the ring (role.ts, `begin`); a Breaker's signature
   // lays its state (breaker.ts, `begin`).
-  if (role) role.begin(state, ctx, fight, body);
-  else if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
+  // The tick the body stands in the ring is the entry's first (`own.until` is counted from it) and the loop
+  // is not played on it, so the role's `entry` is asked here for that tick, after its `begin` (runLoop asks
+  // it on the others): a moment on the first entry key is not lost.
+  if (role) {
+    role.begin(state, ctx, fight, body);
+    role.entry?.(state, ctx, fight, body);
+  } else if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -2957,6 +2962,11 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       boss.prev.y = boss.pos.y;
       boss.vel.x = 0;
       boss.vel.y = 0;
+      // A tick of the entry is the role's to speak in (role.ts, `entry`, optional: "a tick of the entry,
+      // before the role's loop is played"; ENEMIES-bosses.md l.227, "each entry key is held
+      // `boss_entry_key_s`"): asked on every tick of the entry; on its first, the tick the body is laid, it is
+      // asked where `begin` is (the loop is not played on that tick).
+      role.entry?.(state, ctx, fight, boss);
       return;
     }
     own.phase = 'role';
