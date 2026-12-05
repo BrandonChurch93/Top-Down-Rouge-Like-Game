@@ -11,8 +11,8 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
-import { FROST, KNIGHT, MOUNT, riderPainter } from '../../../src/world/rider/index';
-import type { FrameBook } from '../../../src/world/rider/index';
+import { CAPE, FLASH_LINE, FROST, KNIGHT, MOUNT, riderPainter } from '../../../src/world/rider/index';
+import type { FrameBook, Proof } from '../../../src/world/rider/index';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
 // vitest's. This file's tests read carried files and ride no loop.
@@ -33,7 +33,7 @@ const book: FrameBook = (name) => {
 };
 type Word = 'has' | 'none' | 'cannot';
 /** What the painter lays for an item: `has` a sink with the word, `none` one without, `cannot` one that names it undefined (the scene's sink that cuts a picture, src/scenes/level/table.ts, `cutBy`). */
-const paint = (over: Partial<WorldItem>, now: number, word: Word, sinceEnd?: number): Laid[] => {
+const paint = (over: Partial<WorldItem>, now: number, word: Word, sinceEnd?: number, proof?: Proof): Laid[] => {
   const laid: Laid[] = [];
   const sink: WorldSink = {
     now,
@@ -42,7 +42,7 @@ const paint = (over: Partial<WorldItem>, now: number, word: Word, sinceEnd?: num
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { laid.push({ by: 'picture', frame, x, y, sx, sy, rot, colour: tint, alpha, ax, ay, add: add === true }); },
     ...(word === 'none' ? {} : word === 'cannot' ? { shapeOf: undefined } : { shapeOf: (frame, x, y, sx, sy, rot, colour, alpha, ax, ay, add) => { laid.push({ by: 'shapeOf', frame, x, y, sx, sy, rot, colour, alpha, ax, ay, add: add === true }); } }),
   } as WorldSink;
-  riderPainter(book)(item(over), sink);
+  (proof ? riderPainter(book, CAPE, true, FLASH_LINE, proof) : riderPainter(book))(item(over), sink);
   return laid;
 };
 const frost = (l: Laid): boolean => l.frame.split('/')[1]!.startsWith(`${FLASH}${FROST}-`);
@@ -102,6 +102,14 @@ describe('the white shapes of the knight and the Destrier, made at the draw wher
   it('lays the stored frames for a sink that names the word and cannot (undefined, as the scene\'s sink that cuts a picture)', () => {
     for (const w of WAYS) {
       const got = paint({ ...w.over, look: COLD }, w.now, 'cannot', w.sinceEnd);
+      expect(got.filter((l) => l.by === 'shapeOf'), w.name).toEqual([]);
+      expect(got, w.name).toEqual(paint({ ...w.over, look: COLD }, w.now, 'none', w.sinceEnd));
+    }
+  });
+
+  it('lays the stored frames under a sink that has the word when a proof page asks for them (Proof, `stored`: the two ways side by side on one page); the game asks for none', () => {
+    for (const w of WAYS) {
+      const got = paint({ ...w.over, look: COLD }, w.now, 'has', w.sinceEnd, { stored: true });
       expect(got.filter((l) => l.by === 'shapeOf'), w.name).toEqual([]);
       expect(got, w.name).toEqual(paint({ ...w.over, look: COLD }, w.now, 'none', w.sinceEnd));
     }
