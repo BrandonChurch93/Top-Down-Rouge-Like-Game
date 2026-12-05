@@ -105,6 +105,11 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
   // PixiJS keeps the first `data` it was given for a name: the measure's load with mipmaps goes under a name of its own.
   const names = urls.map((src) => (mipmaps ? `${src}#mipmaps` : src));
   const sheets = await Promise.all(urls.map((src, i) => Assets.load<Texture>({ alias: names[i]!, src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } })));
+  // A sheet is never let go while its pack stands: the engine lets the card's copy of a picture go when nothing
+  // drew it for a minute of the machine's clock and sends it anew at its next use, a picture seconds long in
+  // mid play (PACK.md, The lay). A picture of an image answers true whatever `data` asks, so the word is set here,
+  // on the source itself; release() below lets the sheet go with its pack.
+  for (const s of sheets) s.source.autoGarbageCollect = false;
   const textures = new Map<string, Texture>();
   for (const [name, f] of Object.entries(json.frames)) {
     const sheet = sheets[f.sheet];
