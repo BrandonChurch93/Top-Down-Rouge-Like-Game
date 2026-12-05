@@ -342,6 +342,35 @@ export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner
 // (hole.ts, `sharp`), so that long thin pieces meet side to side and not corner to side.
 export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, lap: 1 / 8, lapMost: 4 } as const;
 
+// THE LANE'S WAY A: TWO TRAVELLING CHEVRONS (FX6-2 and FX6-4; game-plan/ENEMIES-behaviours.md l.48: "A:
+// travelling chevrons, FX6-2/4 | Chevrons point along the attack path and reach the far rim at release";
+// l.131, an elite's Cut-in: "two chevrons slide down the line and stop at the far rim"; l.115, the Crow
+// Sweep: "moving chevrons cover the crossing"; GAME-PLAN-settings.md l.103: "Fixed footprint with moving Way
+// A chevrons/ticks or Way B advancing fill"; l.136: "The fixtures are those of research/round6/tools/
+// mark_paint.py (function fixture): a lane's chevrons ... A glyph's own size (a chevron's arms, a tick's
+// length) and every line weight are not scaled"). The mapper's row O1630 ("a danger lane has no sign of its
+// way"), the lead's order of Dec 5, 2026, 11:58 AM MT: "the lanes travelling chevrons as a SHEET FIRST (way
+// A ...; no arrowhead, the plan has no line for one)". The numbers are the fixture's own, in L:
+//   `count`: two (mark_paint.py l.284 and l.285: "s.chevron(x, 0, ...)" and "s.chevron(x - .24, 0, ...)").
+//   `gapL`: the second stands so far behind the first (l.285, ".24").
+//   `armL`, `clearL`: an arm reaches so far to each side of the lane's middle line, and no nearer the edge
+//     than so far (l.284: "min(.24, half - .12)"; settings l.136: "What the fixture keeps at a set distance
+//     from the shape's edge keeps that distance, in L, from the painted outline").
+//   `back`, `tip`: a chevron's two arm ends lie so many arms behind the fixture's place of it and its point
+//     so many ahead (l.253 to l.255: "(x - s * .65, y - s), (x + s * .55, y), (x - s * .65, y + s)").
+//   `word`: the item's `mark` that says a lane's tell wears them. MINE UNTIL RULED, as PATCH.word is: no
+//     builder writes it, so no lane of the game wears a chevron: every lane wears way B's band (the pick of
+//     MARKS 1: the level's cards name no way).
+// PICK 59 (where the two stand along the lane; the fixture's is a sheet's three stages, "f = .10 + .80 * t"
+// of a card's length, l.270, which at release stands a tenth short of the far end, against l.48 "reach the
+// far rim at release" and l.131 "stop at the far rim"; settings l.137: "All of it lies inside the two edge
+// lines"): the lead chevron's point runs evenly with the tell from where the two first stand whole inside
+// the two edge lines at the attacker's end to where the point's surround touches the far rim's edge lines,
+// so the two are whole and inside the lines at every share of the tell and the point is at the far rim at
+// release. A lane too short or too thin to hold the two whole wears way B's band: never a tell without a
+// front. To undo: the fixture's share in paint.ts, laneChevrons.
+export const CHEVRON = { word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55 } as const;
+
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;
 // the outline and stripes hold"; GAME-PLAN-settings.md l.136: the fixtures "are those of
 // research/round6/tools/mark_paint.py (function `fixture`): ... a lingering patch's stripes and draining arc.

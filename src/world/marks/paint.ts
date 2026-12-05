@@ -10,12 +10,13 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
 import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
+import { laneChevrons } from './chevrons';
 import { gust } from './gust';
 import { trail } from './trail';
 import { wallsOf } from './wall-cut';
@@ -240,8 +241,9 @@ function formOf(it: WorldItem, card: Card): Form {
  * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
  * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
  * `shade`: the falling block's shadow (shadeOf), laid on the wash and under the front and the edges.
+ * `wayA`: a lane's tell wears the two travelling chevrons in place of the band (wayAOf; chevrons.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA = false): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const p = live ? 1 : t < 0 ? 0 : t > 1 ? 1 : t;
@@ -250,7 +252,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
   // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
   if (shade) blockShade(card, shade, sink);
-  front(card, p, live, sink, n, w, under);
+  front(card, p, live, sink, n, w, under, wayA);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
@@ -673,6 +675,15 @@ function patchOf(it: WorldItem, card: Card): card is Extract<Card, { kind: 'roun
 }
 
 /**
+ * Whether an item is a lane whose tell wears way A's two travelling chevrons: it carries the word of them
+ * (numbers.ts, CHEVRON.word: mine until ruled; no builder writes it) and is in its tell. The strike of such
+ * a lane is the whole footprint filled, as every lane's. A mark that is no lane is never one.
+ */
+function wayAOf(it: WorldItem, card: Card): boolean {
+  return it.mark === CHEVRON.word && it.form !== 'live' && card.kind === 'lane';
+}
+
+/**
  * The share of a live mark's time that is spent (src/contracts/world.ts, WorldItem.liveAt: "the share of its
  * live time that is spent is that over `endAt - liveAt`"). PICK (no line says what a patch wears where its
  * item or its sink says no clock): 0, the arc whole, so a patch never tells less time than is left.
@@ -684,13 +695,16 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA = false): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   const pale = layer(sink, n.palette.bright, 1);
   const line = w.pale;
   const around = line + w.surround * 2;
   if (card.kind === 'lane') {
+    // Way A (chevrons.ts): the footprint is fixed and two chevrons travel it; where the lane cannot hold
+    // them whole it wears way B's band, as every lane without the word does.
+    if (wayA && !live && laneChevrons(card, p, dark, pale, n.outsetL, w)) return;
     laneFront(card, p, live, core, dark, pale, w, under);
     if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
     return;
@@ -934,7 +948,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const about = cast ? middleOf(cast.discs) : null;
   const paint = (into: WorldSink): void => {
     if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card));
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {
