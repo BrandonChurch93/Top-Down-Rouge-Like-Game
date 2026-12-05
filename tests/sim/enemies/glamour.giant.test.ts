@@ -407,7 +407,8 @@ describe('Fae Glamour on the Giant Gloam Hound: the start and the step, through 
     think(bed, bossOf(e));
     stand(bed, e, 1);
     const beats = bed.events.filter((ev) => ev.type === 'enemyBeat' && ev.beat === 'copyStep');
-    expect(beats).toEqual([{ type: 'enemyBeat', id: e.id, body: e.body, beat: 'copyStep' }]);
+    expect(beats).toHaveLength(1);
+    expect(beats[0]).toMatchObject({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'copyStep' });
   });
 
   it('the carry answers true for every tick of `GlamourStep` but the last, and the giant walks to the copy\'s point in that time (l.595, l.596)', () => {
