@@ -1,5 +1,15 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 5, 2026, 9:15 AM MT (clock read at writing): VANE 3 (the form's word and one row of the ledger, for the sheets' builder's pack)
+
+### VANE 3, `agent/body-vane` (over 57b5e080; one word of Vane's `make-part.py` and `part.json`, one row of `ASSETS.md`, this report; no key, no picture, no code of the game, no test)
+- THE ORDER (the sheets' builder, Dec 5, 9:12 AM MT, on his scratch pack of 57b5e080; the bodies' builder's fact of 9:04 AM MT): (1) `tests/doorways/rights.test.ts` M12.13 red on his pack: `assets-src/body-la1-castellan-vane/original/approved-EN6.png` has no row in `ASSETS.md`; (2) the scene's item of a lord says form `boss` (`src/contracts/world.ts`, the forms of an enemy; `src/scenes/level/bodies.ts`), my part said `lord`.
+- THE ROW: one row at the table's end for `original/approved-EN6.png`: the approved picture EN6 itself, byte for byte (sha256 `60df8fc1a135d251d52ec361e98c67c2b45d89a41497c8b36cc512fc1cf0c6eb`, the same as its line of `references/approved/MANIFEST.sha256`), from which the three keys p1-open-1, p2-open-1, p3-open-1 are cut; no take of mine. What was passed in and its prompt are UNKNOWN to me and said so in the row.
+- THE WORD: `assets-src/body-la1-castellan-vane/make-part.py` l.13, FORM `boss`; `part.json` written again by it: MEASURED one line differs from 57b5e080's (the look's `form`), 186 frames, 47 sets, 2.2 L as before. No key changes, so the pack's count stands.
+- MEASURED: the reader of the ledger (`tools/marks.mjs`, `rowsOf`) reads the new row at l.720 with that file; its `check` on that file and the row: no fault, `the row names it (gpt-image-2.6-flare)`, the file's own block made Nov 27, 2026, 11:15 PM MT. NOT RUN by me: `tests/doorways/rights.test.ts` (it reads the pack, which is the sheets' builder's), no whole run, no tsc (no code of the game and no test is changed).
+- NOT MINE, said to both: `tests/world/bodies/outline-guard.test.ts` is red on the pike part (cut keys, no baked outline); the sheets' builder asks the bodies' builder to name it on that test's list. MY WORD: yes, no edge is baked on the pikes (a wall the floors' builder lays, kind `solid`, no body; the dark outline alone is ruled for bodies).
+- TAKES: none in this block. Vane stands at 41 made, 32 kept; the pikes at 2 made, 2 kept.
+
 ## Dec 5, 2026, 8:57 AM MT (clock read at writing): VANE 2 (the eight cures, the tells brought to the plan's count, the pike row at its ruled height with its band; both parts' part.json for the sheets' builder)
 
 ### VANE 2, `agent/body-vane` (over 4c9be1bb; pictures, scripts of the two parts' folders and their words; no code of the game, no test, no frame of a pack)
