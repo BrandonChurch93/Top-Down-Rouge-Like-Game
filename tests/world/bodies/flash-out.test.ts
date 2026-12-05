@@ -1,0 +1,222 @@
+// THE FLASH FRAMES THE DRAW CAN MAKE LEAVE THE PACKS (the lead's ruling of Dec 4, 2026, 11:12 PM MT, on the bodies'
+// builder's pick of 11:09 PM MT: "your 135 makeable frames leave part.json in ONE change with the knights 25, red
+// first (a test red while a pack names a flash frame that flashFrom can make) ...; derive.py and make.py keep
+// writing flash/ in assets-src; ... the 104 travelling-head layers STAY stored"). The draw makes a flash from its
+// plain frame since the sink's word `shapeOf` (src/world/bodies/flash.ts; src/contracts/world.ts), so a pack that
+// still holds such a frame holds a second picture of a key that nothing of the game reads.
+// BY DISCOVERY, no part typed but for the list of the parts whose turn is ruled for later: this file walks every
+// pack.json under public/assets/ that holds frames with a box, and every part.json under assets-src/.
+// A FLASH FRAME THE DRAW CAN MAKE is told BY NAME AND BY MEASURE:
+//   by name: `<part>/flash-<key>`, where flashFrom gives the plain frame `<part>/<key>` (not a layer of FLASH.stored)
+//   and that plain frame stands beside it (in the same pack; among the frames of the same part.json);
+//   by measure, in a pack: the flash frame's box is the plain frame's own (BOX: its px, its L, its anchor), as the
+//   rule of flash.ts says of a made flash; a flash of another box (the mount's frost) is no plain frame's shape;
+//   by measure, in assets-src: the rule of flash.ts (flashOf) on the plain frame's file gives the flash's file,
+//   no byte off. A file this folder's reader does not read (png.ts) is counted as makeable: the test never passes
+//   a frame it could not measure. A part of the list NOT_YET is counted by name alone, its pictures unread.
+// THE CONTROL (not run by `npm test`): DUSK_FLASH_ROOT=<another checkout> walks that tree; on main aad6367d (11:12 PM
+// MT, Dec 4) this file is red by the bodies' builder's 135 frames in assets-src/ and in the first land's pack.
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { deflateSync } from 'node:zlib';
+import { describe, expect, it, vi } from 'vitest';
+import { FLASH, flashFrom, flashOf } from '../../../src/world/bodies/flash';
+import { readPng } from './png';
+
+/** This file's own time limit (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number of ms, at least 60,000 where a pack or pictures are read). No number of the game. */
+const FLASH_OUT_LIMIT_MS = 120_000;
+vi.setConfig({ testTimeout: FLASH_OUT_LIMIT_MS });
+
+const ROOT = join(__dirname, '..', '..', '..');
+const TREE = process.env.DUSK_FLASH_ROOT ?? ROOT;
+
+const GIANTS = "the giants' painter's: ordered of it by the lead for T46 (the lead's mail of Dec 4, 2026, 11:12 PM MT)";
+/**
+ * NOT YET: the parts whose makeable flash frames still stand in a pack by the lead's word, each with its reason.
+ * A part off this list that names one is a fault. PICK: a name that no longer holds one is NOT a fault here (a
+ * red for a kept promise would stop the union); the round after takes such a name off. The knight's two
+ * (`rider`, `mount-destrier`) stood here until his 25 left in this same change (agent/world-rider-26 170d2632):
+ * they are read as any part now, and the destrier's frost frames are kept BY MEASURE (their pictures are not
+ * the rule's shape of their plain frames, their boxes not the plain frames' own).
+ */
+const NOT_YET: Readonly<Record<string, string>> = Object.fromEntries([
+  ...[
+    // in a pack today (the first land's, the fourth's)
+    'body-la1-giant-battering-rammer', 'body-la1-giant-boar-raider', 'body-la1-giant-gargoyle-hound', 'body-la1-ironclad-captain', 'body-la1-siege-breaker-ogre',
+    'body-la4-giant-jackal-raider', 'body-la4-giant-sand-skitterer', 'body-la4-giant-sandstone-golem',
+    // named for a pack in assets-src/ and in no pack yet
+    'body-la1-battering-rammer', 'body-la1-houndmaster',
+    'body-la2-giant-barkskin-treant', 'body-la2-giant-briar-thrall', 'body-la2-giant-dire-wolf',
+    'body-la3-giant-bog-drowned', 'body-la3-giant-marsh-leech', 'body-la3-giant-mire-troll',
+  ].map((part) => [part, GIANTS] as const),
+]);
+
+/** What of a frame's box a made flash shares with its plain frame (flash.ts: "The frame's box, its size in L and its anchor are the plain frame's own"). */
+const BOX = ['w', 'h', 'wL', 'hL', 'ax', 'ay'] as const;
+type Boxed = Partial<Record<(typeof BOX)[number], number>>;
+/** One part's flash frames in one place: those the draw can make, those it cannot (stored layers, another box or shape). */
+interface FlashFound { at: string; part: string; makeable: string[]; kept: string[] }
+
+const isFlash = (frame: string): boolean => frame.startsWith(FLASH.prefix);
+const dirs = (path: string): string[] => (existsSync(path) ? readdirSync(path, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort() : []);
+
+/** Every pack under `<root>/public/assets/` whose frames have a box, part by part. */
+function walkPacks(root: string): FlashFound[] {
+  const found: FlashFound[] = [];
+  for (const pack of dirs(join(root, 'public/assets'))) {
+    const file = join(root, 'public/assets', pack, 'pack.json');
+    if (!existsSync(file)) continue;
+    const frames = (JSON.parse(readFileSync(file, 'utf8')) as { frames?: Record<string, Boxed> }).frames ?? {};
+    const by = new Map<string, FlashFound>();
+    for (const [name, box] of Object.entries(frames)) {
+      const cut = name.indexOf('/');
+      if (cut < 0 || !isFlash(name.slice(cut + 1)) || box.w === undefined) continue;
+      const part = name.slice(0, cut);
+      let f = by.get(part);
+      if (!f) by.set(part, (f = { at: `public/assets/${pack}`, part, makeable: [], kept: [] }));
+      const from = flashFrom(name), plain = from === null ? undefined : frames[from];
+      (plain !== undefined && BOX.every((k) => plain[k] === box[k]) ? f.makeable : f.kept).push(name.slice(cut + 1));
+    }
+    found.push(...[...by.values()].sort((a, b) => a.part.localeCompare(b.part)));
+  }
+  return found;
+}
+
+/** Every part.json under `<root>/assets-src/`: the flash frames it names for a pack. */
+function walkSource(root: string): FlashFound[] {
+  const found: FlashFound[] = [];
+  for (const dir of dirs(join(root, 'assets-src'))) {
+    const file = join(root, 'assets-src', dir, 'part.json');
+    if (!existsSync(file)) continue;
+    const said = JSON.parse(readFileSync(file, 'utf8')) as { part?: string; frames?: { name: string; file: string }[] };
+    const frames = new Map((said.frames ?? []).map((f) => [f.name, f.file] as const));
+    const part = said.part ?? dir;
+    const f: FlashFound = { at: `assets-src/${dir}/part.json`, part, makeable: [], kept: [] };
+    for (const [name, flashFile] of frames) {
+      if (!isFlash(name)) continue;
+      const from = flashFrom(`${part}/${name}`)?.slice(part.length + 1);
+      const plainFile = from === undefined ? undefined : frames.get(from);
+      let made = plainFile !== undefined;
+      // a part not yet out is counted by name alone (its pictures are not read: the giants' are large and many)
+      if (plainFile !== undefined && NOT_YET[part] === undefined) {
+        try {
+          const plain = readPng(join(root, 'assets-src', dir, plainFile)), flash = readPng(join(root, 'assets-src', dir, flashFile));
+          made = plain.width === flash.width && plain.height === flash.height && Buffer.compare(flashOf(plain.rgba), flash.rgba) === 0;
+        } catch { made = true; }
+      }
+      (made ? f.makeable : f.kept).push(name);
+    }
+    if (f.makeable.length + f.kept.length > 0) found.push(f);
+  }
+  return found;
+}
+
+const faults = (found: readonly FlashFound[]): string[] => found.filter((f) => f.makeable.length > 0 && NOT_YET[f.part] === undefined).map((f) => `${f.at}: ${f.part} names ${f.makeable.length} flash frames the draw can make (${f.makeable.slice(0, 3).join(', ')}, ...)`);
+const line = (what: string, found: readonly FlashFound[]): string => `flash out: ${what}: ${found.length} parts with flash frames; makeable ${found.reduce((n, f) => n + f.makeable.length, 0)} (${found.filter((f) => f.makeable.length > 0).map((f) => `${f.part} ${f.makeable.length}`).join(', ') || 'none'}); kept ${found.reduce((n, f) => n + f.kept.length, 0)} (${found.filter((f) => f.kept.length > 0).map((f) => `${f.part} ${f.kept.length}`).join(', ') || 'none'})`;
+
+describe('the flash frames the draw can make, by discovery', () => {
+  const source = walkSource(TREE);
+
+  it('the list of the parts not yet out gives each a reason', () => {
+    for (const [part, why] of Object.entries(NOT_YET)) expect(why.trim().length, `${part}: no reason`).toBeGreaterThan(0);
+  });
+
+  it('no part.json under assets-src/ names for a pack a flash frame the draw can make, but for the parts not yet out', () => {
+    console.info(line('assets-src/', source));
+    expect(faults(source)).toEqual([]);
+  });
+
+  it('no pack under public/assets/ names a flash frame the draw can make, but for the parts not yet out', () => {
+    const found = walkPacks(TREE);
+    console.info(line('public/assets/', found));
+    expect(faults(found)).toEqual([]);
+  });
+
+  it('the layers the draw cannot make (FLASH.stored) stay named for the pack by the parts that have them', () => {
+    const layered = source.filter((f) => f.kept.some((n) => FLASH.stored.some((l) => n.startsWith(`${FLASH.prefix}${l}`))));
+    expect(layered.length).toBeGreaterThan(0);
+  });
+});
+
+// THE TEST BITES: a tree made here, in the machine's folder for such, with the fault in it.
+describe('the walk on a tree with a makeable flash frame in it', () => {
+  const crc = (buf: Buffer): number => {
+    let c = ~0;
+    for (const b of buf) {
+      c ^= b;
+      for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+    }
+    return ~c >>> 0;
+  };
+  const chunk = (kind: string, body: Buffer): Buffer => {
+    const head = Buffer.alloc(8);
+    head.writeUInt32BE(body.length, 0);
+    head.write(kind, 4, 'latin1');
+    const tail = Buffer.alloc(4);
+    tail.writeUInt32BE(crc(Buffer.concat([head.subarray(4), body])), 0);
+    return Buffer.concat([head, body, tail]);
+  };
+  /** A PNG of one row of pixels, each [red, green, blue, clearness]. */
+  const png = (pixels: readonly (readonly [number, number, number, number])[]): Buffer => {
+    const ihdr = Buffer.alloc(13);
+    ihdr.writeUInt32BE(pixels.length, 0);
+    ihdr.writeUInt32BE(1, 4);
+    ihdr[8] = 8;
+    ihdr[9] = 6;
+    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(Buffer.from([0, ...pixels.flat()]))), chunk('IEND', Buffer.alloc(0))]);
+  };
+  const FULL = 0xff;
+
+  it('names the flash that is its plain frame\'s shape, and passes a stored layer, a flash of another shape or box, and a part not yet out', () => {
+    const root = mkdtempSync(join(tmpdir(), 'dusk-flash-out-'));
+    try {
+      const put = (path: string, data: Buffer | string): void => {
+        mkdirSync(join(root, path, '..'), { recursive: true });
+        writeFileSync(join(root, path), data);
+      };
+      const key = png([[90, 60, 40, FULL], [9, 9, 9, 40], [0, 0, 0, 0]]);
+      const shape = png([[FULL, FULL, FULL, FULL], [FULL, FULL, FULL, 40], [0, 0, 0, 0]]);
+      const wider = png([[FULL, FULL, FULL, FULL], [FULL, FULL, FULL, FULL], [FULL, FULL, FULL, 9]]);
+      const frames = (names: readonly string[]) => names.map((name) => ({ name, file: `${name}.png` }));
+      // a part with a makeable flash, a stored layer's flash and a flash that is another shape than its plain frame
+      put('assets-src/in/part.json', JSON.stringify({ part: 'in', frames: frames(['move-1', `${FLASH.prefix}move-1`, 'head-move-1', `${FLASH.prefix}head-move-1`, 'frost-1', `${FLASH.prefix}frost-1`]) }));
+      for (const n of ['move-1', 'head-move-1', 'frost-1']) put(`assets-src/in/${n}.png`, key);
+      put(`assets-src/in/${FLASH.prefix}move-1.png`, shape);
+      put(`assets-src/in/${FLASH.prefix}head-move-1.png`, shape);
+      put(`assets-src/in/${FLASH.prefix}frost-1.png`, wider);
+      // a part whose flash stands in its folder and is named for no pack
+      put('assets-src/out/part.json', JSON.stringify({ part: 'out', frames: frames(['move-1']) }));
+      put(`assets-src/out/${FLASH.prefix}move-1.png`, shape);
+      // a part not yet out
+      const later = Object.keys(NOT_YET)[0]!;
+      put(`assets-src/${later}/part.json`, JSON.stringify({ part: later, frames: frames(['move-1', `${FLASH.prefix}move-1`]) }));
+      put(`assets-src/${later}/move-1.png`, key);
+      put(`assets-src/${later}/${FLASH.prefix}move-1.png`, shape);
+      const box = { sheet: 0, x: 0, y: 0, w: 3, h: 1, wL: 1, hL: 1, ax: 0.5, ay: 1 };
+      put('public/assets/p/pack.json', JSON.stringify({ frames: {
+        'in/move-1': box, [`in/${FLASH.prefix}move-1`]: { ...box, x: 3 }, 'in/head-move-1': box, [`in/${FLASH.prefix}head-move-1`]: box,
+        'in/frost-1': box, [`in/${FLASH.prefix}frost-1`]: { ...box, ax: 0.6 }, 'out/move-1': box, [`${later}/move-1`]: box, [`${later}/${FLASH.prefix}move-1`]: box,
+      } }));
+      put('public/assets/whole/pack.json', JSON.stringify({ frames: { [`in/${FLASH.prefix}whole`]: { sheet: 0 } } }));
+
+      const source = walkSource(root);
+      expect(source.map((f) => [f.part, f.makeable, f.kept])).toEqual([
+        [later, [`${FLASH.prefix}move-1`], []],
+        ['in', [`${FLASH.prefix}move-1`], [`${FLASH.prefix}head-move-1`, `${FLASH.prefix}frost-1`]],
+      ].sort((a, b) => (a[0] as string).localeCompare(b[0] as string)));
+      expect(faults(source)).toHaveLength(1);
+      expect(faults(source)[0]).toContain('assets-src/in/part.json');
+
+      const packs = walkPacks(root);
+      expect(packs.map((f) => [f.at, f.part, f.makeable, f.kept])).toEqual([
+        ['public/assets/p', later, [`${FLASH.prefix}move-1`], []],
+        ['public/assets/p', 'in', [`${FLASH.prefix}move-1`], [`${FLASH.prefix}head-move-1`, `${FLASH.prefix}frost-1`]],
+      ].sort((a, b) => (a[1] as string).localeCompare(b[1] as string)));
+      expect(faults(packs)).toHaveLength(1);
+      expect(faults(packs)[0]).toContain('public/assets/p: in');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
