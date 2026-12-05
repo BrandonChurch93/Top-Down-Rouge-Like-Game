@@ -5389,6 +5389,28 @@
     ],
     "status": "PROPOSAL (LR14; drawn `BEST TIME 8:21` is MEASURED, retired)"
   },
+  "menu.land.refused_back_loadout": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The button of the way back on the full view of a land that did not load (the view of `menu.land.refused_head`), when the press that asked for the land came from the loadout (`menu.loadout.title`); one line",
+    "line": 5,
+    "pick": "PICK: the words of the way back on the full view of a land that did not load, where it leads to the loadout. No line of the plan gives these words (the plan's own word of the way back, menu.common.back, is BACK, and names no place). They are the screens' builder's, ruled by the lead: its yes of Dec 4, 2026, 7:40 PM MT to the screens' builder (\"BACK on the view of a land not loaded says where it leads\", as the screens' builder's mail of 7:42 PM MT carries it) and its mail of 8:03 PM MT to the data's builder (\"My yes of 7:40 PM to the screens app builder is the ruling: they are working words until Brandons word\"); the key's name is the screens' builder's pick. To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.land.refused_back_title": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The button of the way back on the full view of a land that did not load (the view of `menu.land.refused_head`), when the press that asked for the land came from the title screen; one line",
+    "line": 4,
+    "pick": "PICK: the words of the way back on the full view of a land that did not load, where it leads to the title screen. No line of the plan gives these words (the plan's own word of the way back, menu.common.back, is BACK, and names no place). They are the screens' builder's, ruled by the lead: its yes of Dec 4, 2026, 7:40 PM MT to the screens' builder (\"BACK on the view of a land not loaded says where it leads\", as the screens' builder's mail of 7:42 PM MT carries it) and its mail of 8:03 PM MT to the data's builder (\"My yes of 7:40 PM to the screens app builder is the ruling: they are working words until Brandons word\"); the key's name is the screens' builder's pick. To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.land.refused_head": {
     "file": "pipeline/words.picks.tsv",
     "fills": "Head of the full view of a land that did not load, the recovery panel's own (the form `save_notices`, the moment `unreadable`); one line, as the row of `menu.save.incompatible_title`",
