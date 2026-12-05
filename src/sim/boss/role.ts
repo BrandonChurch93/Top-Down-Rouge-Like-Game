@@ -22,10 +22,11 @@
 //
 // No number of the game is typed here.
 import { TAU, atan2, cos, hypot, sin } from '../../core/math';
-import { kitCard, proseNumber } from '../../data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, kitCard, proseNumber, soundCues, soundTriggers } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidGap, solidNormal, solidsOf } from '../contract/index';
-import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, EnemyHit, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, DataId, Enemy, EnemyForm, EnemyHit, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import { sayMoment } from './beats';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -352,6 +353,66 @@ export function cardCount(code: KitCardCode, field: string, pattern: RegExp): nu
   return at + 1;
 }
 
+/**
+ * A count the plan writes as a word in the name of a sound cue ("last five seconds"), read off the cue's own
+ * name in the data: of the cue the data keys to this moment of every body, the word that stands where the
+ * pattern's one group is. Nothing (0) where the data holds no such cue or its name no such word.
+ */
+export function momentCount(moment: string, pattern: RegExp): number {
+  for (const [cue, lines] of Object.entries(soundTriggers.cues)) {
+    if (!lines.some((l) => l.trigger === 'bossBeat' && l.key === SOUND_KEY_ANY + SOUND_KEY_JOIN + moment)) continue;
+    const name = String((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['name'] ?? '');
+    const at = COUNT_WORDS.indexOf(name.match(pattern)?.[1]?.toLowerCase() ?? '');
+    if (at >= 0) return at + 1;
+  }
+  return 0;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The moments of a family's cue whose bodies more than one role plays (beats.ts, sayMoment: a cue is named at
+// one place of the folder; the lead's ruling of Dec 4, 2026, 8:58 PM MT). Each is sent for a body the data
+// keys the cue to, for no other; the roles call these where the moment is theirs.
+
+/**
+ * The family caltrop (game-plan/sound/cues.tsv: "small spikes scattered on the ground (Marksman Fall Back,
+ * Runner Caltrop Spill)", "the patch is thrown and lands"): said on the tick the caltrops land in their rings.
+ */
+export function sayCaltrops(ctx: Ctx, body: { id: number; body: DataId }): void {
+  sayMoment(ctx, body, 'B428');
+}
+
+/** The ticks a cue of the plan's sound list plays, by its own length there; 0 where the list holds no such cue or names no length. */
+export function cueTicks(ctx: Ctx, cue: string): number {
+  const s = Number((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['length_s'] ?? 0);
+  return Number.isFinite(s) && s > 0 ? ctx.ticks(s) : 0;
+}
+
+/**
+ * Whether this tick is the one on which the cue of a thing that falls begins: of a thing thrown or let go
+ * on `from` that lands on `landsAt` (`from` null on a tick after the throw's, where the asker keeps no tick
+ * of the throw: the throw's own tick was asked with it).
+ * PICK (game-plan/sound/cues.tsv, the cues of a falling thing, "between the throw or drop and the landing",
+ * name no tick between the two; the cues' own rows: "ending just before it lands", "cut just before it
+ * lands"): the cue begins its own length before the thing lands, so that it ends as the thing lands; on
+ * the tick of the throw where the fall is shorter than the cue.
+ */
+export function fallBegins(ctx: Ctx, cue: string, tick: Tick, from: Tick | null, landsAt: Tick): boolean {
+  const at = landsAt - cueTicks(ctx, cue);
+  return tick === (from === null ? at : Math.max(from, at));
+}
+
+/** The family falling_whistle's own word. */
+const FALL = 'B437';
+
+/**
+ * The family falling_whistle (game-plan/sound/cues.tsv: "a thrown or dropped thing falls toward its mark",
+ * "between the throw or drop and the landing"): said on the tick its fall's cue begins (`fallBegins`), of a
+ * thing thrown or let go on `from` that lands on `landsAt`. A role calls it on every tick of the fall.
+ */
+export function sayFall(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, from: Tick | null, landsAt: Tick): void {
+  if (fallBegins(ctx, FALL, tick, from, landsAt)) sayMoment(ctx, body, FALL);
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Geometry (angles in radians, atan2(y, x); y grows down the screen)
 
@@ -613,6 +674,11 @@ export function stepToward(body: Enemy, to: Vec, stride: number): boolean {
 
 /** No measure of the game: the rounding two bodies that touch may differ by (as the frame's own EDGE). */
 const EDGE = 1 / (1 << 30);
+
+/** True where two places are one, to the rounding two bodies that touch may differ by. */
+export function samePlace(a: Vec, b: Vec): boolean {
+  return dist(a, b) <= EDGE;
+}
 
 /** No measure of the game: how many times a place is put clear of a solid and back inside the wall (freeSpot). */
 const FREE_TRIES = 8;
