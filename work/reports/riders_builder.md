@@ -3,6 +3,36 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-Y: THE THREE STORED RIDES MADE ANEW ON T46'S UNION (Dec 5, 2026, 3:36 AM MT)
+
+The lead's order of 3:24 AM MT: the stored rides of replays/ made anew as ONE child of origin/trial/t46
+7df387d3a573f131ad1c649fbabc48c720e5b5c9 (tree 564597d4). This commit holds the three rides, replays/README.md and
+this entry. src/data/MANIFEST.json does not move (the tree's data set is
+d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a).
+
+MEASURED, 3:24:46 to 3:28:19 AM MT, nothing beside it on my machine: `nice -n 10 node bots/run.mjs --record replays`,
+exit 0, "3 of 3 replays recorded into replays/", 210.0 s of wall time; each run played again from its file by the
+command itself (checkReplay) with no failure.
+
+MEASURED, 3:28:25 to 3:36:30 AM MT, nothing beside it: `nice -n 10 node tools/replay.mjs --twice --all-rates --json
+/tmp/t36/rp46.json` on the three files by name: exit 0, 15 of 15 proof lines pass, "replay: PASS  3 of 3 replays
+equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second".
+
+NO RIDE ENDS ANOTHER WAY (MEASURED against the files of the union's head): each of the three holds the same inputs
+to the letter, the same count of steps and checkpoints and the same end; every checkpoint's hash moves (0 of 117,
+48 and 128 are equal), as the lead's mail says it must (the data set, and the camera's ease in the state).
+- la1-1-none-seed-0: clear at tick 41,466, 42,154 steps, 117 checkpoints; end hash 287e6cda9a4be482 (was 9d6fde40ab8e982a).
+- la1-1-none-seed-3: death at tick 13,578, 13,961 steps, 48 checkpoints; end hash 38207e8d6a972975 (was f4d189466bac7f15).
+- la1-1-all-seed-0: clear at tick 38,165, 39,096 steps, 128 checkpoints; end hash e5114d937fdd7b30 (was 7eb3d578450aa408).
+
+NOT MEASURED: the six judged rides of judged/ (the capture's, made anew by its builder; on this child they are of
+the old data set), so 45 of 45 is the join's to measure; `npm test`, `npm run build` (no code moves).
+
+STATED (by grep of tests/, tools/ and bots/, not run): no vitest file holds the data-set line of bots/out/LA1.1.md
+to the tree's data set. tests/bots/check.test.ts reads the committed table as its sample and finds its hash in it;
+tests/sim/cards/tools.real.test.ts names the table in a comment. The gate's M5 (`npm run bots -- --check`) alone
+compares them. So the join is not red by a test for the old table.
+
 ## RIDERS-X: THE CHECK NAMES EVERY LINE; THE APP'S VIEW AND BAR ARE OWED (Dec 5, 2026, 2:47 AM MT)
 
 The lead's two orders of 1:06 AM and 1:24 AM MT, as ONE rev for T46, made on main 739c642a (T45 landed; no merge
