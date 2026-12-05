@@ -127,8 +127,10 @@ describe('the chevrons\' two looks behind one lever', () => {
 
   // WRITTEN ANEW Dec 5, 2026, 3:25 PM MT for the sharp filled chevron (the header): it asked the filled look's
   // line the broader and its points by their round parts.
-  it('the two looks differ on every lane: the open one round thin lines at full strength, the filled one with no round part and a fill; and a lane\'s filled two are the train\'s step apart', () => {
-    for (const [, r] of Object.entries(LANES)) {
+  it('the two looks differ on every lane: the open one round thin lines at full strength, the filled one with no round part and a fill; and a long lane\'s filled two are the train\'s step apart', () => {
+    // EDITED Dec 5, 2026, 3:27 PM MT (the ruling's point (2), chevron-near.test.ts): the step is asked of the
+    // crossing alone; a short lane's two stand near, by that file's law.
+    for (const [name, r] of Object.entries(LANES)) {
       const open = frontOf(r, 0.5, CHEVRON.word + OPEN);
       const filled = frontOf(r, 0.5, CHEVRON.word + FILLED);
       expect(open.some((p) => p.shape === 'disc')).toBe(true);
@@ -137,7 +139,7 @@ describe('the chevrons\' two looks behind one lever', () => {
       expect(filled.some((p) => p.colour === n.palette.bright && p.alpha < 1)).toBe(true);
       const got = tipsOf(r, filled);
       expect(got.length).toBe(CHEVRON.count);
-      expect(Math.abs(got[0]! - got[1]! - stepOf(r))).toBeLessThan(POINT_L);
+      if (name === 'crossing') expect(Math.abs(got[0]! - got[1]! - stepOf(r))).toBeLessThan(POINT_L);
     }
   });
 

@@ -422,13 +422,23 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 //     that point which touches the far rim's lines at release (PICK 59 of the sharp shape).
 // The round filled chevron of the second sheet (one broad pale line, round at the point and at the ends) is
 // no longer built.
+//   `runOf`: a lane's filled two stand a step apart where the lead one then still travels so many steps
+//     from the tell's first frame to release.
+// PICK 65 (the second sheet's fault D2, "the filled two hardly travel"; the lead's ruling of 3:13 PM MT,
+// point (2): "your pick: on a lane too short for the step the two stand as near as their surrounds let";
+// no line of the plan says when a lane is too short): too short is a lane on which the lead, with the two a
+// step apart, would travel less than `runOf` steps (1: it travels at least as far as the two stand apart).
+// There the second's surround's front lies on the back of the first's: from point to point an arm's breadth
+// along the lane and the surround twice over the lean's sine. On a lane as broad as an elite's Cut-in
+// (0.52 L, game-plan/ENEMIES-behaviours.md l.132) the full step holds from a length of about 2.05 L (a
+// reckoning from the numbers above: STATED until a sheet reads it); the Cut-in is 1.50 L.
 // PICK 63 IS OUT (the lead's ruling of Dec 5, 2026, 3:13 PM MT on the second sheet: "THE SWEPT WASH: NO,
 // dropped, as you read D4 and D5 (two clocks in one lane); PICK 63 comes out with it"): no faint swept wash
 // lies under the chevrons, its number and its name are gone, and the word that asked it is no word of way A.
 export const CHEVRON = {
   word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55,
   train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
-  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, fillOf: 0.55, asOpen: 'open', asFilled: 'filled',
+  filled: false as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, fillOf: 0.55, runOf: 1, asOpen: 'open', asFilled: 'filled',
 } as const;
 
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;

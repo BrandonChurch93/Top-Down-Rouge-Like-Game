@@ -30,7 +30,8 @@
 //     the painted breadth broad, an arm a named share of that across itself. Inside its outline, all round,
 //     a pale line of the rim's own breadth at full strength; what that holds in is the pale colour at a
 //     named strength, laid once; outside the outline, all round, the dark surround with sharp corners. No
-//     part is round. One unit is one chevron; a lane wears two (l.131).
+//     part is round. One unit is one chevron; a lane wears two (l.131), a step apart, or on a short lane as
+//     near as their surrounds let (PICK 65).
 // The lane's wash and its two edges are the lane's own and are not laid here. No band is laid under the
 // chevrons (the footprint is fixed: they alone say how far the tell has run; the faint swept wash of the
 // second sheet is dropped, the lead's ruling of Dec 5, 2026, 3:13 PM MT).
@@ -251,9 +252,12 @@ function sharp(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale
   const back = len - farAt(grown) + grown / TAN + thick + nose;
   // From one unit to the next of a train, and from one to the other of a lane's two.
   const step = CHEVRON.stepOf * painted * 2;
-  // A lane's own: so many, all whole inside the lines at the tell's first frame.
+  // A lane's own: so many, all whole inside the lines at the tell's first frame. They stand a step apart
+  // where the lead one then still travels the named count of steps; on a lane too short for that, as near
+  // as their surrounds let: the second's surround's front on the back of the first's (PICK 65).
   const own = ask.train ? 1 : CHEVRON.count;
-  const from = back + step * (own - 1);
+  const gap = ask.train || far - back - step >= CHEVRON.runOf * step ? step : thick + nose * 2;
+  const from = back + gap * (own - 1);
   if (!(far >= from) || !Number.isFinite(from) || !Number.isFinite(far) || !Number.isFinite(step)) return false;
   const point = from + (far - from) * (p > 0 ? (p < 1 ? p : 1) : 0);
   // A train: one again at every step behind the lead one, each whole inside the lines at the attacker's
@@ -264,8 +268,8 @@ function sharp(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale
   const uy = Math.sin(turn);
   const at: Place = (a, b) => [card.x + ux * a - uy * b, card.y + uy * a + ux * b];
   const edge = w.pale;
-  for (let j = 0; j < units; j++) whole(fill, at, turn, point - step * j - edge / SIN, half - edge, thick - (edge / SIN) * 2);
-  for (let j = 0; j < units; j++) ring(dark, at, turn, point - step * j + nose, grown, thick + nose * 2, s);
-  for (let j = 0; j < units; j++) ring(pale, at, turn, point - step * j, half, thick, edge);
+  for (let j = 0; j < units; j++) whole(fill, at, turn, point - gap * j - edge / SIN, half - edge, thick - (edge / SIN) * 2);
+  for (let j = 0; j < units; j++) ring(dark, at, turn, point - gap * j + nose, grown, thick + nose * 2, s);
+  for (let j = 0; j < units; j++) ring(pale, at, turn, point - gap * j, half, thick, edge);
   return true;
 }
