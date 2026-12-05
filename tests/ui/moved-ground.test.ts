@@ -68,7 +68,7 @@ describe('a ground that fades goes with its box', () => {
 
   it.each(screenFolders())('%s: at rest and with every list and window at its end, each ground lies in its own box', (screen) => {
     const counts = { files: 0, 'that move': 0, 'grounds at rest': 0, 'grounds moved': 0, 'astray at rest': 0, 'astray moved': 0 };
-    for (const { file } of layoutsOf(screen)) {
+    for (const { file, name } of layoutsOf(screen)) {
       counts.files += 1;
       const grounds = groundsOf(file);
       const rest = composedOf(file);
@@ -79,7 +79,7 @@ describe('a ground that fades goes with its box', () => {
       if (lists.length === 0 || grounds.length === 0) continue;
       counts['that move'] += 1;
       const end = composedOf(file, file.elements, { scroll: Object.fromEntries(lists.map((sc) => [sc.name, sc.over])) });
-      expect(end.scrolls.some((sc) => sc.at > 0), file.name).toBe(true);
+      expect(end.scrolls.some((sc) => sc.at > 0), name).toBe(true);
       const atEnd = astray(end, grounds);
       counts['grounds moved'] += atEnd.grounds;
       counts['astray moved'] += atEnd.astray;

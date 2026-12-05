@@ -741,6 +741,24 @@ function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
 /** A hair of a layout point: what a sum of floats may lose, not a number of the game. */
 const HAIR = 1e-3;
 
+/**
+ * An item carried with the list or the window that holds it: its box, the part of it in sight, its track's well
+ * and its fading ground (a `glow`, the layers of a `wash`), each told in device px where the item stands. A
+ * ground left behind lay off its box: a hairline rule moved further than its own length was past its fade's
+ * ends and drawn clear, and the fog of a map that pans stayed on the glass (O1488; tests/ui/moved-ground.test.ts).
+ * NOT BUILT: the `fade` of a window that stands inside a moved list (one object on every item of the window, by
+ * which the painter groups them): no carried file holds such a window.
+ */
+function carry(item: Item, dx: number, dy: number): void {
+  const moved = <T extends { x: number; y: number }>(p: T): T => ({ ...p, x: p.x + dx, y: p.y + dy });
+  item.rect = moved(item.rect);
+  if (item.clip !== undefined) item.clip = moved(item.clip);
+  if (item.kind === 'text') return;
+  if (item.well !== undefined) item.well = { ...item.well, rect: moved(item.well.rect) };
+  if (item.glow !== undefined) item.glow = { ...item.glow, centre: moved(item.glow.centre) };
+  if (item.wash !== undefined) item.wash = { ...item.wash, layers: item.wash.layers.map((layer) => 'centre' in layer ? { ...layer, centre: moved(layer.centre) } : { ...layer, from: moved(layer.from), to: moved(layer.to) }) };
+}
+
 function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
   const kept: Item[] = [];
   for (const item of items.splice(from)) {
@@ -1109,12 +1127,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const over = Math.max(0, bottom - (rect.y + rect.height));
       if (over >= 1) {
         const at = Math.min(over, Math.max(0, options.scroll?.[el.name] ?? 0));
-        for (let i = from; i < items.length; i++) {
-          const item = items[i]!;
-          item.rect = { ...item.rect, y: item.rect.y - at };
-          if (item.clip !== undefined) item.clip = { ...item.clip, y: item.clip.y - at };
-          if (item.kind !== 'text' && item.well !== undefined) item.well = { ...item.well, rect: { ...item.well.rect, y: item.well.rect.y - at } };
-        }
+        for (let i = from; i < items.length; i++) carry(items[i]!, 0, -at);
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = { ...found[i]!.drawn, y: found[i]!.drawn.y - at };
         // The one scroll bar of a list that scrolls (LEAD-RULINGS.md l.391, LR304: "a dark track and a gold thumb with
         // no arrow caps"), by the record's rule (research/round7/compose/SCHEMA.md l.157; compose.py l.1438): at the
@@ -1159,12 +1172,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         if (lead === undefined) moved.push({ name, axis: told, units, scale, over });
         const by = told === 'y' ? { x: 0, y: -at } : { x: -at, y: 0 };
         const shift = (r: Rect): Rect => ({ ...r, x: r.x + by.x, y: r.y + by.y });
-        for (let i = from; i < items.length; i++) {
-          const item = items[i]!;
-          item.rect = shift(item.rect);
-          if (item.clip !== undefined) item.clip = shift(item.clip);
-          if (item.kind !== 'text' && item.well !== undefined) item.well = { ...item.well, rect: shift(item.well.rect) };
-        }
+        for (let i = from; i < items.length; i++) carry(items[i]!, by.x, by.y);
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = shift(found[i]!.drawn);
         const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
         if (bar !== null) items.push(...bar.items);
