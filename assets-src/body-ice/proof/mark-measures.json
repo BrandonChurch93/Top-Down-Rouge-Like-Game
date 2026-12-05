@@ -1,11 +1,11 @@
 {
- "tree": "TREE: 512072d2ee4469f502f859ae377601b39f8153fe, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: b3224a63c0e73daae87a8e582feddadb6543c110, no uncommitted file of src/ or assets-src/",
  "marksTree": "e85c4596a99ffab226aae7244aeb7173a2d5d81f",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "near": 8,
  "sources": {
-  "src/world/bodies/ice.ts": "996d80fa611b039e91dde014ce1237a0d75b3c683e149ab531aa157e6b1ad577",
+  "src/world/bodies/ice.ts": "5d2495053dcaca4332653f6edd42dddfb8d5b5dcc35fba4e468b50895f360e26",
   "src/world/bodies/regular.ts": "4400efb3997ab051cc266f662a91a2b61c5fad21b19fcbb884f0175b5aad5707",
   "assets-src/body-ice/pieces/index.json": "fecd422237251abbc26527c9bf1bc8271c5bf0a8d60ed8e6aebd28f37acbbf73",
   "assets-src/body-ice/part.json": "b8a1973ad93323deea5ecfcd535b6869394236e0a7142895051e39f51bc96de6"
