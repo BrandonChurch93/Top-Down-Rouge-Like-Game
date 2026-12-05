@@ -1,5 +1,5 @@
 {
-  "note": "What the rules say and the sound has no name for, when this list was made. `words`: a trigger, the part of its key and the word there, of a signal that no line of the pairing or of the ends fitted on the rides of tests/sound/deaf.test.ts (the first level of each land and the levels the plan's review samples), where no line names that word at any trigger; and the beats of the contract's closed lists (ENEMY_BEATS, ATTACK_BEATS) that no line names, ridden or not. `cards`: the attack cards of the data whose name no line of attackBeat names. Made by SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts, never by hand; both lists may only fall.",
+  "note": "What the rules say and the sound has no name for, when this list was made. `words`: a trigger, the part of its key and the word there, of a signal that no line of the pairing or of the ends fitted on the rides of tests/sound/deaf.test.ts (the first level of each land and the levels the plan's review samples), where no line names that word at any trigger; and the words of the contract's closed lists (ATTACK_BEATS, ENEMY_BEATS, LAID_STATUSES) that no line names, ridden or not. `cards`: the attack cards of the data whose name no line of attackBeat names. Made by SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts, never by hand; both lists may only fall.",
   "words": [
     "enemySpawned.form 1 event",
     "enemySpawned.form 1 giant",
@@ -10,6 +10,7 @@
     "enemyKilled.form 1 event",
     "enemyKilled.form 1 giant",
     "lastGone.form 1 giant",
+    "statusLaid 1 root",
     "attackBeat 2 Buck the Downdraft",
     "attackBeat 2 Slab Shard",
     "attackBeat 3 preview",
