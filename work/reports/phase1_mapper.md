@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 129, IN WORK, NOT A HAND-IN (7:48 AM MT, Dec 5, 2026): the 24 reports of the 7:35 AM fetch are all read; rev 129 waits on T47's landing
+
+- Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`, 7:48 AM MT); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote at the same call (MEASURED; not fetched, nothing of it read by me); the lead's mail of 7:40 AM MT named the join 11bc7acd and said the riders' table is merged before the landing (STATED).
+- OF THE 24 REPORTS: 21 are laid in the working files; 3 are read with nothing owed laid from them (the lords, the data, the capture: its guard is stated at the landing under the row that holds it).
+- LAID SINCE THE 7:42 AM BLOCK: the cards and chests, the effects, the enemies, the giants, the kit, the rider's field, the prober, the second screens' helper, the sheets, the tools, the weapons, the weapons' helper, the marks (three dev lays, nothing wired, on the rows of the entry marks, the falling block's shadow and the Fox's trail; one new row for the two kinds of mark that join the contract's list in T48), the floors (the raised solid's sheet, the fallen block's sheet, the ring's wall built behind the seam and not drawn in the game).
+- Counts of the last green run of the working chain (MEASURED by the script, NOT a pushed rev): 874 open of 1,564 ids; 7 closed, 61 new, 33 moved. By what a row waits on: nothing 332, the lead 228, another owner 176, not owed 60, Brandon 57, UNKNOWN 11, CONTRACT 4 8, the data 2.
+- NOT DONE: rev 129 itself (after the landing: the fetch, the rows closed by RULE G2 by ancestry, the merge of main, the hand-in by full sha); the owners' mails of the rows that wait on nothing (once, with the rev); PARTS 5's join with T47's main and its hand-in.
+
 ## OWED rev 129, IN WORK, NOT A HAND-IN (7:42 AM MT, Dec 5, 2026): a fetch at 7:35 AM MT moved 24 reports more; 8 of them are laid, with the lead's mail of 7:40 AM MT
 
 - Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. Nothing of rev 129 is pushed: it is the landing rev (the lead, 6:52 AM MT, STATED).
