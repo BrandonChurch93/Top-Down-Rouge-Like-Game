@@ -4,7 +4,7 @@
 // (kit/REQUESTS.md R31). What stands only in research/round6/tools/mark_paint.py (the shockwave's law, the
 // band's material, the cue's arcs, the ring's ticks) and what is measured off an approved picture stays
 // below once each, as a PICK with its file and line.
-import { planTable, proseNumber, settingFlag, settingNumber, settingWord } from '../../data/index';
+import { planTable, proseNumber, settingFlag, settingNumber, settingWord, views } from '../../data/index';
 
 /** The four colours of a danger palette (GAME-PLAN-settings.md l.195 on, the table `danger_mark_palette`). */
 export interface DangerPalette {
@@ -287,7 +287,26 @@ const rgb = (word: string): number => {
   if (!/^#[0-9A-Fa-f]{6}$/.test(word)) throw new Error(`The marks read no colour in "${word}"`);
   return parseInt(word.slice(1), 16);
 };
-export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner: rgb(settingWord('neutral_cue_inner_rgb')), bandWarning: 0x62584d, band: 0x6e644f } as const;
+// THE AURA'S OWN COLOUR (the lead's mail of Dec 4, 2026, 10:32 PM MT, answer 3: "The War Banner cue colour:
+// YES your pick: a colour word of the aura own in the data, warm bone, read by name, no strength under 1").
+// The plan words the aura's line "A broken, warm bone outline" (game-plan/ENEMIES-behaviours.md l.415) and
+// "Broken warm bone-gold circle" (ENEMIES-elites.md l.43) and gives it no value; the cue's off-white
+// (GAME-PLAN-settings.md l.120) stood MEASURED at 2.8 to 3.1:1 on land 1's floor, over the band of
+// LEAD-RULINGS.md LR290 (3), 1.5:1 to 2.5:1.
+// PICK 33 (no line of the plan names the word or gives it a value): the name `neutral_aura_inner_rgb` and
+// its value are mine, laid by the pipeline's builder as a PICK of the data's picks and no setting (its mail of
+// Dec 4, 2026, 10:44 PM MT: agent/data-views 7de59484, pipeline/picks.where.tsv; "a word no line of the plan
+// gives stays out of settings.json"), read here from `views.picks` by its name. To undo: the word below.
+// Until the picks hold the name, or where its word is no colour, the aura wears the cue's off-white: nothing
+// throws (the lead's ruling: "a throw in a painter must never stop the picture").
+export const AURA_INNER_NAME = 'neutral_aura_inner_rgb';
+/** The aura's pale inside as the data's picks hold it under AURA_INNER_NAME (src/data/views.ts, PickValue), else the cue's off-white. */
+export function auraInnerOf(picks: Readonly<Record<string, unknown>>): number {
+  const held = picks[AURA_INNER_NAME] as { value?: unknown } | null | undefined;
+  const word = held && typeof held === 'object' ? held.value : undefined;
+  return typeof word === 'string' && /^#[0-9A-Fa-f]{6}$/.test(word) ? rgb(word) : rgb(settingWord('neutral_cue_inner_rgb'));
+}
+export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner: rgb(settingWord('neutral_cue_inner_rgb')), aura: auraInnerOf(views.picks.values), bandWarning: 0x62584d, band: 0x6e644f } as const;
 
 // The line of a holed mark's hole (R81; game-plan/boss-cards/LA7-gloaming-glade.md l.53: "The strip's edges
 // are drawn with a thin ivory line, never the danger colour").

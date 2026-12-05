@@ -379,6 +379,18 @@ def axis_of(im):
     return c + d * np.percentile(t, 1), c + d * np.percentile(t, 99), np.percentile(across, 95) - np.percentile(across, 5), d, n
 
 
+def lance_of(im, anchor, px_per_l):
+    """The lance's point on the knight's own key, in L from his seat (the key's anchor), x ahead of him, y down the
+    picture: the key's foremost column and, in its `lance.frontCols` foremost columns, the middle of the paint:
+    the tip of the blade (rig-marks.json, `lance`, where it is told). Measured on the key as cut;
+    assets-src/rider/lance-measure.py marks the point on a sheet for the eye and reads it back from the game's
+    own pictures."""
+    solid = im[..., 3] > SOLID
+    front = int(np.nonzero(solid.any(0))[0].max())
+    rows = np.nonzero(solid[:, front - MARKS['lance']['frontCols'] + 1:front + 1].any(1))[0]
+    return [round(float(front - anchor[0]) / px_per_l, 4), round(float((int(rows.min()) + int(rows.max())) / 2 - anchor[1]) / px_per_l, 4)]
+
+
 def muzzle_of(im, anchor, poll, px_per_l, rearing):
     """The muzzle's point of a key of the horse, in L from the rider's place (the key's anchor), x toward the
     muzzle, y down the picture: the foremost column of the head and, in its `muzzle.frontCols` foremost columns,
@@ -681,6 +693,8 @@ def main():
     b = knight[1]
     rider_index = {'knight': dict(sheet=km['sheet'], box=[int(b[1].start), int(b[0].start), int(b[1].stop), int(b[0].stop)], scale=1)}
     collar_l = [round(float(v), 4) for v in (np.array(km['collar'], float) - np.array(km['seat'], float)) / knight_px]
+    # the lance's point on his key, from his seat: the anchor as part.json carries it
+    lance_l = lance_of(kimg, rider_frames[0][1], knight_px)
 
     # ---- the knight's fall in the death moment: a later sheet, scaled so that its lance is as long as his
     fm = MARKS['fall']
@@ -827,7 +841,7 @@ def main():
     rig = dict(
         note='MADE BY assets-src/rider/build-rig.py from the pictures and rig-marks.json. Never edit by hand. Places in L from the rider\'s place on the ground, x toward the muzzle, y down the screen; turns in radians, clockwise on the screen.',
         gallop=[k for k in hm['keys'] if k.startswith('gallop')], halt=[k for k in hm['keys'] if k.startswith('halt')],
-        states=rig_states, mane=mm['keys'], tail=tm['keys'], cape=cm['keys'], capeHang=gm['keys'], collar=collar_l,
+        states=rig_states, mane=mm['keys'], tail=tm['keys'], cape=cm['keys'], capeHang=gm['keys'], collar=collar_l, lance=lance_l,
         haltTurn=dict(tail=MARKS['halt']['tailTurn'], swing=MARKS['halt']['swing'], cape=round(cape_fall, 4)),
         rear=rear_keys, fall=list(fm['keys']), fallPlay={k: v for k, v in fm['play'].items() if k != 'note'},
         look={k: v for k, v in MARKS['look'].items() if k != 'note'},
