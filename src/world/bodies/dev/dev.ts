@@ -824,7 +824,13 @@ type IceMode = keyof typeof ICE_LAYS;
  *   alone (THE FALLBACK the lead named on Dec 4, 2026, 3:14 PM MT: "the cluster at 25 in 100 over a mark"; the probe of the row
  *   before the feet): columns of a sheet and a measure's own, NOT BUILT.
  */
-type IceLever = { tall?: boolean; wash?: number; washOnMark?: 'half'; drop?: string[]; see?: number; thin?: { pieces: string[]; see: number; ids?: number[] }[]; take?: 3 };
+/**
+ * `broad` (with `take`): the take's cluster stands AS BROAD AS THE BODY'S BOX OF ICE at its own shape, so higher than the game's lay
+ * stands it (upward the box is not the bound: the lead, Dec 4, 2026, 1:35 PM MT), its foot line where the game lays it.
+ * `seeBehind`: the cluster at this opacity in place of ../ice.ts GLASS.seeBehind (the panes and the row as they are).
+ * Both are the page's alone, for the sheet the lead asked on Dec 4, 2026, 7:53 PM MT: NOT BUILT, nothing cut.
+ */
+type IceLever = { tall?: boolean; wash?: number; washOnMark?: 'half'; drop?: string[]; see?: number; thin?: { pieces: string[]; see: number; ids?: number[] }[]; take?: 3; broad?: boolean; seeBehind?: number };
 /** The cluster the game laid behind one body: the piece, its height and breadth in L, the ice's box's breadth and height, whether its breadth was pressed (its shape not kept). */
 type TallSaid = { id: number; piece: string; highL: number; wideL: number; boxWL: number; boxHL: number; pressed: boolean };
 /**
@@ -853,7 +859,7 @@ const ICE_ROOM_L = 0.12;
  * BODIES). The three modes of one body give stills of one size with the body at one place: the room is the
  * widest of them (`bare`, the frozen body with no ice, is the fourth: the proof measures the ice against it). Gives the PNG, the shapes the ice cost, and the block's box in px of the still (before its lean).
  */
-async function iceStill(look: string, formAsked: string, mode: IceMode, px: number, floor: string, win: StripWindow, facing: 1 | -1 = 1, more: { count?: number; gapL?: number; painted?: boolean; norim?: boolean; places?: { x: number; y: number }[]; origin?: { x: number; y: number }; thaw?: { tick: number; reduce?: boolean; bare?: boolean }; ids?: number[]; among?: { at: number; look: string; form: string }; lay?: IceLever; marks?: IceMarks } = {}): Promise<{ url: string; width: number; height: number; shapes: number; frames: string[]; tall: TallSaid[]; gaveWay: number[]; markPx: number; box: { x: number; y: number; w: number; h: number }; place: { x: number; y: number }; floorAt: { x: number; y: number }; lean: number; darkPx: number }> {
+async function iceStill(look: string, formAsked: string, mode: IceMode, px: number, floor: string, win: StripWindow, facing: 1 | -1 = 1, more: { count?: number; gapL?: number; painted?: boolean; norim?: boolean; places?: { x: number; y: number }[]; origin?: { x: number; y: number }; thaw?: { tick: number; reduce?: boolean; bare?: boolean }; ids?: number[]; among?: { at: number; look: string; form: string }; lay?: IceLever; roomOf?: IceLever[]; noshadow?: boolean; marks?: IceMarks } = {}): Promise<{ url: string; width: number; height: number; shapes: number; frames: string[]; tall: TallSaid[]; gaveWay: number[]; markPx: number; box: { x: number; y: number; w: number; h: number }; place: { x: number; y: number }; floorAt: { x: number; y: number }; lean: number; darkPx: number }> {
   const big = BIG_LINES.find((l) => l.look === look && l.form === formAsked);
   const smallAsked = big ? null : BODIES.find((x) => (x.part === look || x.id === look) && x.forms.includes(formAsked)) ?? null;
   if (!big && !smallAsked) throw new Error(`"${look}", "${formAsked}" is no painted body of the bodies' nor of the giants' painter`);
@@ -884,8 +890,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
   const withPainted = mode === 'painted' || mode === 'held' || mode === 'glass' || more.painted === true;
   if (withPainted) { await loadPaintedIce(1); await loadPaintedIce(2); }
   /** `more.lay.take`: the third take's pieces stand for the clusters (takeFrames), nothing cut: the bodies' painter's bodies alone. */
-  const taken = more.lay?.take === 3;
-  if (taken) {
+  if ([more.lay, ...(more.roomOf ?? [])].some((l) => l?.take === 3)) {
     if (big) throw new Error("the third take is laid behind the bodies' painter's bodies alone");
     await loadPaintedIce(3);
   }
@@ -910,6 +915,8 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
     /** `more.ids`: the bodies' ids, place by place (the ice changes its pieces by the id; a pack of the scene's has the rules' ids): else the place's own count. */
     const id = more.ids?.[n] ?? n;
     const facing = faceOf(n);
+    /** The lever in force lays the third take's pieces for the clusters. */
+    const taken = lever?.take === 3;
     const other = amongBody !== null && n === more.among!.at ? amongBody : null;
     const small = other ?? smallAsked;
     const form = other !== null ? more.among!.form : formAsked;
@@ -957,6 +964,16 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
     // `built`: the picture in the game's own order (a rimmed body stands IN its crystal: shapes, pictures, shapes). Any other look: the
     // body with nothing of the game's ice (no shape, no veil), and the look laid over it round the same box.
     let laid = 0, clusters = 0;
+    // `broad`: the breadth of this body's box of ice and its middle, asked of the game's own painter in a pass that draws nothing
+    // (the cluster is laid before the body tells its box)
+    let broad: { cx: number; bw: number } | null = null;
+    if (as === 'built' && taken && lever?.broad === true) {
+      const keep = { lever, saying };
+      lever = undefined; saying = false;
+      const stood = paintInto(x, y, 'built', { add: () => {}, picture: () => {} }, n);
+      lever = keep.lever; saying = keep.saying;
+      broad = { cx: stood.box.cx, bw: stood.box.w * (1 + 2 * ICE.pad) };
+    }
     let said: TallSaid | null = null;
     const sink = {
       now, widthPx: win.widthPx, pixelL: 1 / px,
@@ -972,8 +989,22 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
       },
       picture: (name: string, x0: number, y0: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean) => {
         if (more.norim === true && isRim(name, tint)) return;
+        if (more.noshadow === true && name.includes('shadow')) return;
         if (as === 'wash' && isGlass(name)) return;
         if (as === 'built' && lever !== undefined) {
+          if (name.startsWith(`${GLASS.part}/cluster-`)) {
+            // as broad as the box at its own shape: higher by as much as it is broader, between the box's two sides
+            if (broad !== null) {
+              const by = broad.bw / Math.abs(sx), mirrored = sx < 0, a = ax ?? HALF_UNIT;
+              sy *= by;
+              sx = (mirrored ? -1 : 1) * broad.bw;
+              x0 = broad.cx - broad.bw * HALF_UNIT + (mirrored ? 1 - a : a) * broad.bw;
+            }
+            if (lever.seeBehind !== undefined) {
+              if (!(lever.seeBehind > 0) || lever.seeBehind > 1) throw new Error('the cluster is laid at an opacity above 0 and at most 1');
+              alpha *= lever.seeBehind / GLASS.seeBehind;
+            }
+          }
           if (lever.drop !== undefined && lever.drop.some((d) => name.startsWith(`${GLASS.part}/${d}`))) return;
           // the wash at a share of its strength
           if (lever.wash !== undefined && isVeil(name, tint)) alpha *= lever.wash;
@@ -1062,6 +1093,20 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
         x0 = Math.min(x0, x - side); x1 = Math.max(x1, x + side); y0 = Math.min(y0, y - ay * h0); y1 = Math.max(y1, y + (1 - ay) * h0);
       },
     }, n);
+  }
+  // `more.roomOf`: the room of the same bodies under each of these levers too, so that the columns of a sheet are of one size
+  for (const other of more.roomOf ?? []) {
+    const keep = lever;
+    lever = other;
+    for (let n = 0; n < count; n++) paintInto(spots[n]!.x, spots[n]!.y, 'built', {
+      add: (c) => reach(c.x, c.y, Math.hypot(c.sx, c.sy) * HALF_UNIT),
+      picture: (name, x, y, sx, sy, _rot, _tint, _alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
+        if (name.includes('shadow')) { reach(x - (ax - HALF_UNIT) * sx, y - (ay - HALF_UNIT) * sy, Math.max(Math.abs(sx), Math.abs(sy)) * HALF_UNIT); return; }
+        const w0 = Math.abs(sx), h0 = Math.abs(sy), side = Math.max(ax, 1 - ax) * w0;
+        x0 = Math.min(x0, x - side); x1 = Math.max(x1, x + side); y0 = Math.min(y0, y - ay * h0); y1 = Math.max(y1, y + (1 - ay) * h0);
+      },
+    }, n);
+    lever = keep;
   }
   // a thaw: the room of the held still and of every tick of the thaw, so that the stills of a strip are of one size with the body's first place at one place
   if (more.thaw !== undefined) {
