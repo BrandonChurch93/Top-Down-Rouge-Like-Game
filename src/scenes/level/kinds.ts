@@ -605,6 +605,18 @@ export function barAtTopShows(state: State, id: number): boolean {
   return fight.enemyIds !== undefined ? fight.enemyIds.includes(id) : fight.enemyId === id;
 }
 
+/**
+ * The class of a RAISED solid (src/sim/contract/types.ts, Barrier; Contract 3, S1): a solid another module
+ * lays for a time, which blocks and never hurts (the Battlement Gargoyle's fallen block, Castellan Vane's
+ * pike rows, a Sand Ridge). It stands in state.field.barriers, and each live one is an item of the kind
+ * `solid` with this look (model.ts; the lead's order of Dec 5, 2026, 3:56 AM MT: "A RAISED SOLID IS NOT
+ * DRAWN ... a live barrier is an item of the list at its place").
+ * It is not in SOLID_CLASSES: that list is read by the floors' painter's test and is not widened here. A
+ * painter named for ('solid', BARRIER) is asked as for every item; with none it is drawn by the stand-in
+ * of a solid of its shape (table.ts, SHAPED_SOLIDS).
+ */
+export const BARRIER: SolidClass = 'barrier';
+
 /** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
 export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
 
@@ -643,6 +655,16 @@ export function solidAnchorY(shape: { readonly y: number }): number {
  * setting, by the like rule. To undo: this function.
  */
 export function solidSeenThroughShare(): number {
+  return settingNumber('effect_in_mark_alpha');
+}
+
+/**
+ * The share of its opacity a listed weapon's picture is drawn at inside an enemy danger mark and round a
+ * drawn enemy missile (kit/REQUESTS.md R88; game-plan/BALANCE-weapons.md l.1210, `effect_in_mark_alpha`:
+ * "inside an enemy danger mark, the listed weapons draw at this share of their opacity (after
+ * `vfx_brightness_pct`); the mark itself is never dimmed"). The view lays it (view.ts, dim.ts).
+ */
+export function listedInMarkShare(): number {
   return settingNumber('effect_in_mark_alpha');
 }
 

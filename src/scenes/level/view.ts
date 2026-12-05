@@ -18,10 +18,12 @@ import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
-import { frame as worldFrame } from '../../world/index';
-import { endGateTick, groundAlphaMax, groundShownAt, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
+import { frame as worldFrame, lookFor } from '../../world/index';
+import { endGateTick, groundAlphaMax, groundShownAt, isGroundShape, listedInMarkShare, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
+import { DIM_MODES, DIM_TURN, turnDim } from './dim';
+import type { DimMode } from './dim';
 import { hazardsOf, inMark, markOutsetL, markOver, shotClearL } from './in-mark';
 import { FlatPicture } from './flat-picture';
 import { GrownBoxes, LaidBoxes } from './laid-box';
@@ -58,6 +60,12 @@ function canMakeACanvas(): boolean {
 export const GROUND_LAYER = 'ground looks';
 
 /** True for an item of the list that is laid in the ground looks' layer. */
+/** Whether a list holds a danger mark or a drawn enemy missile at all (in-mark.ts, inMark: what counts). */
+function holdsMark(list: readonly DrawItem[]): boolean {
+  for (const it of list) if ((it.kind === 'hazard' && it.line !== true) || it.kind === 'shot') return true;
+  return false;
+}
+
 function isGroundLook(it: DrawItem): boolean {
   return it.kind === 'shape' && isGroundShape(it.look);
 }
@@ -77,6 +85,51 @@ let groundCapped = true;
 export function setGroundCapped(on: boolean): void {
   groundCapped = on;
 }
+
+/**
+ * Whether the listed weapons' pictures are held down inside a danger mark and round a drawn missile (dim.ts;
+ * kit/REQUESTS.md R88): the game's is true.
+ */
+let inMarkDim = true;
+
+/**
+ * For a dev page's and a test's red control (the picture with the dim off against the picture with it on):
+ * false lays every listed part once, whole, as before R88. Nothing of the game calls it.
+ */
+export function setInMarkDim(on: boolean): void {
+  inMarkDim = on;
+}
+
+/**
+ * Whether a thing of the list is a listed look (src/contracts/world.ts, WorldPainter.dimInMark; R88): its
+ * painter says the word. A stand-in (no painter) is never listed.
+ */
+export function isListed(it: DrawItem): boolean {
+  return lookFor(it.kind, it.look, it.form)?.dimInMark === true;
+}
+
+/** The name of a dim turn's node: `DIM_TURN`, a space, and the turn's word (dim.ts, DIM_MODES). */
+const DIM_LABELS = Object.fromEntries(DIM_MODES.map((mode) => [mode, `${DIM_TURN} ${mode}`])) as Record<DimMode, string>;
+
+/** A turn of the dim at a place of the order (dim.ts): a node with no pixel of its own, before the place's shape. */
+interface DimTurn {
+  node: RenderContainer;
+  mode: DimMode;
+}
+
+/** A part of a run of listed parts as it was asked, kept to be laid a second time at the share (LevelView, endRun). */
+interface Kept {
+  /** 0: a shape (part). 1: a picture, or its shape in one colour (picture). 2: a piece of a picture (piece). */
+  how: 0 | 1 | 2;
+  name: string;
+  x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number;
+  p0: number; p1: number;
+  ax: number | undefined; ay: number | undefined; add: boolean; flat: boolean;
+  x0: number; y0: number; x1: number; y1: number;
+}
+
+/** What the dim did in the last picture laid, for a dev page's measure and a test: nothing of the game reads it. */
+export const dimFacts = { runs: 0, relaid: 0, stencilParts: 0, turns: 0 };
 
 /** No list: between two pictures nothing is being laid. */
 const NO_ITEMS: readonly DrawItem[] = [];
@@ -142,6 +195,10 @@ interface Layer {
    * place's shape among the box's children, and only one of the two shows. Empty until a painter lays a picture.
    */
   pics: (FlatPicture | undefined)[];
+  /** The dim's turn of a place of the order, where one ever stood there (dim.ts). Empty until a listed look meets a mark. */
+  dims: (DimTurn | undefined)[];
+  /** Whether the picture being laid has written the dim's bit into this layer's own stencil yet. */
+  dimWritten: boolean;
   /** The texture of a place's own for a piece of a picture (piece): made at the place's first piece, no picture's memory of its own. */
   cuts: (Texture | undefined)[];
   used: number;
@@ -165,7 +222,7 @@ interface Layer {
 }
 
 function makeLayer(most = 0): Layer {
-  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], cuts: [], used: 0, shown: 0, pictures: 0, most, grounded: false };
+  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], dims: [], dimWritten: false, cuts: [], used: 0, shown: 0, pictures: 0, most, grounded: false };
 }
 
 export class LevelView implements LevelScene {
@@ -596,16 +653,30 @@ export class LevelView implements LevelScene {
     this.laid.reset();
     const grown = layer === this.ghost ? null : this.grown;
     if (grown) grown.begin();
+    layer.dimWritten = false;
+    if (layer.ground) layer.ground.dimWritten = false;
+    dimFacts.runs = 0; dimFacts.relaid = 0; dimFacts.stencilParts = 0; dimFacts.turns = 0;
+    // The dim (dim.ts; R88) is laid where the picture holds a mark or a missile at all.
+    // PICK (R88 names the picture; the picture before a cut, shown for the cross-fade's `cut_fade_s` under
+    // Reduce motion, is a second picture over it that goes out): the dim is laid in the tick's own picture
+    // alone; in the fading one the listed looks are whole. To undo: drop the layer's check.
+    const dims = inMarkDim && layer === this.world && holdsMark(list);
+    this.dimMarks = list;
     for (let i = 0; i < list.length; i++) {
-      this.item = i;
       const it = list[i]!;
+      // A run of listed things that follow each other in one layer is laid twice, about the dim's bit.
+      const ground = isGroundLook(it);
+      const listed = dims && isListed(it);
+      if (this.run && (!listed || this.runGround !== ground)) this.endRun();
+      this.item = i;
       this.bodyLaying = it.kind === 'enemy';
       this.bodyId = it.id;
       // A mark with a maker stands in this picture: its maker's box is kept from picture to picture (GrownBoxes).
       if (grown && it.kind === 'hazard' && it.maker !== undefined) grown.stands(it.maker);
       // The ground looks are laid in their one layer (R70), everything else in the picture's own.
-      if (isGroundLook(it)) this.into = this.groundOf(layer);
+      if (ground) this.into = this.groundOf(layer);
       else this.into = layer;
+      if (listed && !this.run) this.beginRun(layer, ground);
       layItem(it, this.sink, this.onPainter);
       // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
       if (grown && this.bodyLaying && grown.has(it.id)) {
@@ -613,8 +684,18 @@ export class LevelView implements LevelScene {
         if (box) grown.grow(it.id, it.x, it.y, box);
       }
     }
-    if (grown) grown.end();
+    if (this.run) this.endRun();
+    this.bodyLaying = false;
+    // After the last part of a layer that wrote the dim's bit, the bit is cleared.
+    if (layer.ground && layer.ground.dimWritten) {
+      this.into = layer.ground;
+      this.dimTurn('clear');
+    }
     this.into = layer;
+    if (layer.dimWritten) this.dimTurn('clear');
+    this.dimMarks = NO_ITEMS;
+    if (layer === this.world) this.lastList = list;
+    if (grown) grown.end();
     this.laying = NO_ITEMS;
     this.marksGathered = false;
     this.bodyLaying = false;
@@ -669,7 +750,7 @@ export class LevelView implements LevelScene {
       layer.parts.push(g);
       this.addPart(layer, g);
     }
-    const next = layer.turns[at]?.node ?? g;
+    const next = layer.turns[at]?.node ?? layer.dims[at]?.node ?? g;
     const head = ground.head!;
     if (box.children[box.getChildIndex(next) - 1] !== ground.box) {
       if (ground.box.parent === box) box.removeChild(head.node, ground.box);
@@ -692,6 +773,8 @@ export class LevelView implements LevelScene {
       if (pic) pic.visible = false;
       const turn = layer.turns[i];
       if (turn) turn.node.visible = false;
+      const dim = layer.dims[i];
+      if (dim) dim.node.visible = false;
     }
     if (from === 0 && layer.tail) layer.tail.node.visible = false;
     if (from === 0 && layer.ground) {
@@ -737,7 +820,8 @@ export class LevelView implements LevelScene {
     if (!turn) {
       turn = this.makeTurn();
       layer.turns[at] = turn;
-      layer.box.addChildAt(turn.node, layer.box.getChildIndex(g));
+      // Before the place's dim turn, where one stands there: the gate is shut before the dim turns.
+      layer.box.addChildAt(turn.node, layer.box.getChildIndex(layer.dims[at]?.node ?? g));
       if (!layer.tail) {
         layer.tail = this.makeTurn(true);
         layer.box.addChild(layer.tail.node);
@@ -788,6 +872,12 @@ export class LevelView implements LevelScene {
     const ctx = shape === 'annulus' || shape === 'sector' ? this.dynamicShape(shape, p0, p1) : this.shapes[shape];
     if (!ctx) throw new Error(`The scene has no shape "${shape}"`);
     const layer = this.into;
+    if (this.run) {
+      // A listed look's part (dim.ts): kept as asked for its second laying; no wash is counted inside a run
+      // (the wash's count and the dim's test are one test of the card: a listed look is no danger mark).
+      mark = 0;
+      if (this.keeping) this.keep(0, shape, x, y, sx, sy, rot, colour, alpha, p0, p1, undefined, undefined, false, false, 0, 0, 0, 0);
+    }
     if (layer.most > 0) {
       // In the ground looks' layer: no wash, and the part's strength over the most the layer is shown at.
       mark = 0;
@@ -804,6 +894,11 @@ export class LevelView implements LevelScene {
     if (mark !== layer.gate || layer.turns[layer.used]) this.gateAt(layer, layer.used, g, mark);
     const pic = layer.pics[layer.used];
     if (pic) pic.visible = false;
+    const dim = layer.dims[layer.used];
+    if (dim) dim.node.visible = false;
+    // A part laid for the dim's bit alone is no part of the layer's size (the ground looks' layer is drawn
+    // into a texture of the size of its parts).
+    g.measurable = !this.stencilling;
     layer.used++;
     g.position.set(x, y);
     g.scale.set(sx, sy);
@@ -812,6 +907,171 @@ export class LevelView implements LevelScene {
     g.tint = this.diagnostic === 'standins' && !this.painting ? flagged(colour) : colour;
     g.alpha = alpha;
     g.visible = true;
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The dim of the listed looks inside a mark and round a missile (dim.ts; kit/REQUESTS.md R88)
+
+  /** The run of listed parts being laid (null: none), whether it lies in the ground looks' layer, and whether its parts are being kept. */
+  private run: Kept[] | null = null;
+  private runGround = false;
+  private keeping = false;
+  /** The parts kept, pooled from picture to picture. */
+  private readonly keptPool: Kept[] = [];
+  private keptUsed = 0;
+  /** True while the marks are laid for the dim's bit alone. */
+  private stencilling = false;
+  /** The list whose marks and missiles the bit is written from: the one being laid. */
+  private dimMarks: readonly DrawItem[] = NO_ITEMS;
+  private readonly dimShare = listedInMarkShare();
+  /**
+   * What the marks are laid through for the bit: every shape a mark's painter (or its stand-in) lays, wash
+   * and edge alike, at full strength and in no colour that is seen (the colour is off); a part the painter
+   * lays at no strength is not laid. No picture: a mark's paint is shapes, and a picture's box is not its paint.
+   */
+  private stencilSink: PictureSink | null = null;
+  private stencilSinkNow(): PictureSink {
+    const lay = (shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, _colour: number, alpha: number, p0 = 0, p1 = 0): void => {
+      if (alpha > 0) this.part(shape, x, y, sx, sy, rot, WHITE, 1, p0, p1, 0);
+    };
+    const none = (): void => undefined;
+    const sink = this.stencilSink ?? ({ ...this.sink, add: lay, wash: lay, picture: none, shapeOf: none, part: none } as unknown as PictureSink);
+    this.stencilSink = sink;
+    // The picture's own measures and moment, as the picture's sink holds them now.
+    for (const key of Object.keys(sink)) if (!(key in this.sink)) delete (sink as unknown as Record<string, unknown>)[key];
+    Object.assign(sink, this.sink, { add: lay, wash: lay, picture: none, shapeOf: none, part: none });
+    return sink;
+  }
+
+  private keep(how: Kept['how'], name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean, x0: number, y0: number, x1: number, y1: number): void {
+    let k = this.keptPool[this.keptUsed];
+    if (!k) {
+      k = { how, name, x, y, sx, sy, rot, colour, alpha, p0, p1, ax, ay, add, flat, x0, y0, x1, y1 };
+      this.keptPool.push(k);
+    } else {
+      k.how = how; k.name = name; k.x = x; k.y = y; k.sx = sx; k.sy = sy; k.rot = rot; k.colour = colour; k.alpha = alpha;
+      k.p0 = p0; k.p1 = p1; k.ax = ax; k.ay = ay; k.add = add; k.flat = flat; k.x0 = x0; k.y0 = y0; k.x1 = x1; k.y1 = y1;
+    }
+    this.keptUsed++;
+    this.run!.push(k);
+  }
+
+  /** A place of the order that holds no pixel and turns the dim when the picture is drawn. */
+  private dimTurn(mode: DimMode): void {
+    const layer = this.into;
+    const at = layer.used;
+    let g = layer.parts[at];
+    if (!g) {
+      g = new Graphics(this.shapes.disc);
+      layer.parts.push(g);
+      this.addPart(layer, g);
+    }
+    g.visible = false;
+    // The wash's gate, where it stands open, is shut before the dim turns: the two are one test of the card.
+    if (layer.gate !== 0 || layer.turns[at]) this.gateAt(layer, at, g, 0);
+    const pic = layer.pics[at];
+    if (pic) pic.visible = false;
+    let d = layer.dims[at];
+    if (!d) {
+      const made: DimTurn = { node: new RenderContainer((renderer) => this.turnDimNow(renderer, made)), mode };
+      layer.dims[at] = made;
+      layer.box.addChildAt(made.node, layer.box.getChildIndex(g));
+      d = made;
+    }
+    d.mode = mode;
+    // The node's name says its turn (a test and a dev page read the order of a picture by it).
+    d.node.label = DIM_LABELS[mode];
+    d.node.visible = true;
+    layer.used++;
+    dimFacts.turns++;
+  }
+
+  /**
+   * Before the first listed thing of a run: where the layer's own stencil does not hold the bit of this
+   * picture yet, the marks and the missiles' rounds are laid for it; then the run's first laying begins.
+   * The ground looks' layer has a stencil of its own where it is drawn into its own texture (the cap's
+   * filter); where it is not (a dev page's control), the picture's own is written once more with the same.
+   */
+  private beginRun(own: Layer, ground: boolean): void {
+    const layer = this.into;
+    if (!layer.dimWritten) {
+      layer.dimWritten = true;
+      this.dimTurn('write');
+      const before = layer.used;
+      const body = this.bodyLaying;
+      const item = this.item;
+      this.bodyLaying = false;
+      this.stencilling = true;
+      const sink = this.stencilSinkNow();
+      const clear = this.shotClear;
+      for (const it of this.dimMarks) {
+        // A mark's second item (kinds.ts, DrawItem.line) is the mark the first already said (in-mark.ts, inMark).
+        if (it.kind === 'hazard') { if (it.line !== true) layItem(it, sink); }
+        else if (it.kind === 'shot') this.part('discBig', it.x, it.y, clear, clear, 0, WHITE, 1, 0, 0, 0);
+      }
+      this.stencilling = false;
+      this.bodyLaying = body;
+      this.item = item;
+      dimFacts.stencilParts += layer.used - before;
+      this.dimTurn('written');
+      // Where the ground looks' layer is drawn into the picture's own target, its clearing at the end is the picture's.
+      if (ground && !own.dimWritten && !groundCapped) own.dimWritten = true;
+    }
+    this.dimTurn('out');
+    this.run = [];
+    this.runGround = ground;
+    this.keeping = true;
+    dimFacts.runs++;
+  }
+
+  /** After the last listed thing of a run: the run laid a second time where the bit is set, at the share. */
+  private endRun(): void {
+    const run = this.run!;
+    this.keeping = false;
+    const body = this.bodyLaying;
+    this.bodyLaying = false;
+    this.dimTurn('in');
+    const share = this.dimShare;
+    for (const k of run) {
+      if (k.how === 0) this.part(k.name as ShapeName, k.x, k.y, k.sx, k.sy, k.rot, k.colour, k.alpha * share, k.p0, k.p1, 0);
+      else if (k.how === 1) this.picture(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, k.alpha * share, k.ax, k.ay, k.add, k.flat);
+      else this.piece(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, k.alpha * share, k.ax, k.ay, k.add, k.x0, k.y0, k.x1, k.y1);
+    }
+    dimFacts.relaid += run.length;
+    this.dimTurn('off');
+    this.bodyLaying = body;
+    this.run = null;
+  }
+
+  /**
+   * The dim turned, as the picture is drawn (dim.ts). Where a mask about the scene holds the stencil the bit
+   * is neither written nor read and the listed parts are drawn whole. After a turn that leaves the stencil's
+   * test off PixiJS forgets the comparison it last set, as after the wash's gate (turnGate).
+   */
+  private turnDimNow(renderer: Renderer, turn: DimTurn): void {
+    const pixi = renderer as WebGLRenderer;
+    const gl = pixi.gl;
+    if (!gl) return;
+    const targets = renderer.renderTarget;
+    // The buffer of the stencil, where the layer is drawn into a texture that has none yet.
+    if (turn.mode === 'write') targets.ensureDepthStencil();
+    const mode = (targets.getGpuRenderTarget(targets.renderTarget) as { stencilMode?: STENCIL_MODES }).stencilMode;
+    const held = mode !== undefined && mode !== STENCIL_MODES.DISABLED && mode !== STENCIL_MODES.NONE;
+    if (!turnDim(gl, turn.mode, held)) return;
+    pixi.stencil.resetState();
+    this.believed.data = pixi.state.stateId;
+    pixi.state.forceState(this.believed);
+  }
+
+  /** The list of the last picture laid, kept for `inMarkOf` alone. */
+  private lastList: readonly DrawItem[] = NO_ITEMS;
+
+  /**
+   * What `sink.inMark` answered a painter of the last picture laid at a place of the ground, in L (in-mark.ts;
+   * R50, R87): for a dev page's measure of the dim against it (dev/dim-proof.mjs). Nothing of the game calls it.
+   */
+  inMarkOf(x: number, y: number): boolean {
+    return inMark(this.lastList, x, y, this.shotClear);
   }
 
   /** A new place's shape, last among the box's children but for the node that closes the gate after all. */
@@ -831,6 +1091,7 @@ export class LevelView implements LevelScene {
     const texture = frameOf(name);
     // A frame the register does not hold is not drawn (a painter is registered only once its frames stand).
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
+    if (this.run && this.keeping) this.keep(1, name, x, y, sx, sy, rot, tint, alpha, 0, 0, ax, ay, add, flat, 0, 0, 0, 0);
     const pic = this.sprite(texture, alpha, add, false);
     // Its shape in one colour (`tint`), and not its picture: the frame's own texture and one word (flat-picture.ts).
     pic.flat = flat;
@@ -881,6 +1142,8 @@ export class LevelView implements LevelScene {
     }
     g.visible = false;
     if (layer.gate !== 0 || layer.turns[at]) this.gateAt(layer, at, g, 0);
+    const dim = layer.dims[at];
+    if (dim) dim.node.visible = false;
     let wears = texture;
     if (own) {
       let cut = layer.cuts[at];
@@ -924,6 +1187,7 @@ export class LevelView implements LevelScene {
       this.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false);
       return;
     }
+    if (this.run && this.keeping) this.keep(2, name, x, y, sx, sy, rot, tint, alpha, 0, 0, ax, ay, add, false, x0, y0, x1, y1);
     const anchor = texture.defaultAnchor;
     const w = texture.orig.width;
     const h = texture.orig.height;

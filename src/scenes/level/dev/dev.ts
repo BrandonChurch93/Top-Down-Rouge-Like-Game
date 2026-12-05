@@ -2,7 +2,7 @@
 // with the dev rider (ride.ts), shows it through the scene on
 // the one render path of the build, and gives dev/still.mjs a small interface on `window.sceneDev`.
 // It reads no clock: the still script times the draws from outside the page.
-import { Container } from 'pixi.js';
+import { Container, Point } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber, settingNumbers } from '../../../data/index';
 import { addHazard, solidCapsule, solidCircle } from '../../../sim/contract/index';
@@ -13,7 +13,7 @@ import { referenceWindow, textScales } from '../../../ui/window-rule';
 import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
-import { GROUND_LAYER, setGroundCapped } from '../view';
+import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim } from '../view';
 import type { LevelView } from '../view';
 import { install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
@@ -667,6 +667,107 @@ function groundOpacity(over: number): Record<string, number> {
   return out;
 }
 
+/** The look of the dim's probe (dimProbe): no weapon of the game bears it. */
+const DIM_PROBE = 'the dim\'s probe';
+/** The probe's colour, full in two channels and empty in one: no picture of the game lays it whole. */
+const PROBE_RGB = [255, 0, 255] as const;
+const PROBE_COLOUR = (PROBE_RGB[0] << 16) | (PROBE_RGB[1] << 8) | PROBE_RGB[2];
+
+/** The loaded state drawn with the dim off or on (view.ts, setInMarkDim), and every pixel of the canvas read from the card. */
+function readDim(on: boolean): Uint8Array {
+  setInMarkDim(on);
+  scene.draw(need(), 0);
+  stage.renderer.render(top);
+  finish(stage);
+  const px = new Uint8Array(width * height * 4);
+  stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+  return px;
+}
+
+/** Whether the middle of a pixel of the canvas lies in a mark as `sink.inMark` answered the last picture's painters (view.ts, inMarkOf). */
+function pixelInMark(box: Container, at: Point, x: number, y: number): boolean {
+  at.set(x + 1 / 2, y + 1 / 2);
+  const l = box.toLocal(at, top);
+  return (scene as LevelView).inMarkOf(l.x, l.y);
+}
+
+/**
+ * R88's measure on the loaded state (dev/dim-proof.mjs): the picture with the dim off and with it on, pixel
+ * by pixel. `differIn`, `differOut`: the pixels that differ, inside a mark as `sink.inMark` answers and
+ * outside one; `sameIn`: the pixels inside a mark that are the same (no listed look lies there);
+ * `darkerIn`, `brighterIn`: of those that differ inside, the ones where the sum of the three channels fell
+ * and rose; `most`: the greatest change of a channel. The dim is left on, as the game has it.
+ */
+function dimCompare(): Record<string, number> {
+  const off = readDim(false);
+  const on = readDim(true);
+  const box = scene.root.children[0] as Container;
+  const at = new Point();
+  const out = { pixels: width * height, inAll: 0, differIn: 0, differOut: 0, sameIn: 0, darkerIn: 0, brighterIn: 0, most: 0 };
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    // The graphics card counts the rows from the bottom.
+    const i = ((height - 1 - y) * width + x) * 4;
+    const d = Math.max(Math.abs(off[i]! - on[i]!), Math.abs(off[i + 1]! - on[i + 1]!), Math.abs(off[i + 2]! - on[i + 2]!));
+    const inside = pixelInMark(box, at, x, y);
+    if (inside) out.inAll++;
+    if (d === 0) { if (inside) out.sameIn++; continue; }
+    if (d > out.most) out.most = d;
+    if (!inside) { out.differOut++; continue; }
+    out.differIn++;
+    const fell = off[i]! + off[i + 1]! + off[i + 2]! - on[i]! - on[i + 1]! - on[i + 2]!;
+    if (fell > 0) out.darkerIn++;
+    else if (fell < 0) out.brighterIn++;
+  }
+  return out;
+}
+
+/**
+ * R88's probe on the loaded state (dev/dim-proof.mjs): one more shape of the knight's weapons, of a look
+ * of the page's own whose painter says the word (WorldPainter.dimInMark) and lays one flat round of the
+ * probe's colour, whole, over the whole window. With the dim off every pixel the probe shows on is the
+ * probe's colour; with the dim on such a pixel is dimmed where the card's stencil says "in a mark". That is
+ * set against `sink.inMark`'s answer for the pixel's middle (R87): `bothIn`, `bothOut` where the two agree,
+ * `stencilOnly` and `inMarkOnly` where they do not, `notProbe` where something lies over the probe.
+ * `png`: the picture with the probe and the dim on. The probe is taken away after, the dim left on.
+ */
+function dimProbe(): Record<string, number | string> {
+  const state = need();
+  const painter: WorldPainter = Object.assign((it: Parameters<WorldPainter>[0], sink: Parameters<WorldPainter>[1]) => {
+    const r = state.view.w + state.view.h;
+    sink.add('discBig', it.x, it.y, r, r, 0, PROBE_COLOUR, 1);
+  }, { dimInMark: true as const });
+  register('shape', DIM_PROBE, 'base', painter);
+  const tick = state.clock.tick;
+  const kept = state.shapes;
+  const probe: WeaponShape = {
+    id: kept.reduce((most, s) => Math.max(most, s.id), 0) + 1, slot: 0, weapon: DIM_PROBE, form: 'base', from: tick, until: tick + 1, phase: 'live',
+    shape: { kind: 'circle', x: state.view.x, y: state.view.y, r: state.view.w + state.view.h },
+  };
+  state.shapes = [...kept, probe];
+  scene.tick(state, []);
+  const off = readDim(false);
+  const on = readDim(true);
+  const png = canvas.toDataURL('image/png');
+  const box = scene.root.children[0] as Container;
+  const at = new Point();
+  const out = { pixels: width * height, bothIn: 0, bothOut: 0, stencilOnly: 0, inMarkOnly: 0, notProbe: 0 };
+  const isProbe = (px: Uint8Array, i: number): boolean => px[i] === PROBE_RGB[0] && px[i + 1] === PROBE_RGB[1] && px[i + 2] === PROBE_RGB[2];
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const i = ((height - 1 - y) * width + x) * 4;
+    if (!isProbe(off, i)) { out.notProbe++; continue; }
+    const dimmed = !isProbe(on, i);
+    const inside = pixelInMark(box, at, x, y);
+    if (dimmed && inside) out.bothIn++;
+    else if (!dimmed && !inside) out.bothOut++;
+    else if (dimmed) out.stencilOnly++;
+    else out.inMarkOnly++;
+  }
+  state.shapes = kept;
+  unregister('shape', DIM_PROBE, 'base');
+  scene.tick(state, []);
+  return { ...out, png };
+}
+
 function need(): State {
   if (!shown) throw new Error('No dev scene is loaded: call sceneDev.load or sceneDev.startRun first');
   return shown;
@@ -1050,6 +1151,11 @@ const sceneDev = {
   loadGround,
   enterWorld,
   loadGroundCap,
+  /** R88: the dim of the listed looks inside a mark, on (the game's) or off (view.ts, setInMarkDim), and what it did in the last picture. */
+  setInMarkDim,
+  dimFacts: (): typeof dimFacts => ({ ...dimFacts }),
+  dimCompare,
+  dimProbe,
   groundOpacity,
   setGroundCapped,
   zoom,

@@ -1736,6 +1736,22 @@ export class SceneModel {
       }
     }
 
+    // The RAISED solids (kinds.ts, BARRIER; Contract 3, S1; the lead's order of Dec 5, 2026, 3:56 AM MT): each
+    // live barrier of the field, which stands in a list of its own beside the level's solids. A barrier in
+    // the list is live (the field takes it off at its `until`). It stands: laid among the bodies by its
+    // ground anchor, as every solid that stands is.
+    // PICK (BUILD-57, point 9, names "a prop" that gives way to a mark, a body and the knight behind it, and
+    // the giving is worked from a painter's picture, of which a barrier has none yet): a barrier gives way
+    // to nothing. To undo: walk the barriers in decideGives beside the solids.
+    const barriers = state.field.barriers;
+    if (barriers !== undefined) {
+      for (const b of barriers) {
+        const sh = b.shape;
+        const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
+        if (seen(sh.x, sh.y, half + sh.r)) this.stand(b);
+      }
+    }
+
     // The props that broke (R17): each where it stood, for a painter alone, under the ones that stand. The
     // stand-in has no break of its own: its prop is gone at the tick it broke, as it was.
     for (const b of this.brokenProps.broken) {
@@ -2616,8 +2632,8 @@ export class SceneModel {
    *    picture alone. PICK (the marks' painter has no case for a seam, and a look added to WARNING_LOOKS
    *    with no case of his is red in his test): the look `neutral` with the shape `capsule`, which he draws
    *    as a neutral lane's broken sides. To undo both: a look of the seam's own when he has its case.
-   *  - A solid prop (pikes) is a solid of the field's list when the field laid it (LordProp.barrier) and is
-   *    drawn there; a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14, not
+   *  - A solid prop (pikes) is a raised solid of the field when the field laid it (LordProp.barrier): it
+   *    stands in state.field.barriers and is drawn from there (list: the raised solids); a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14, not
    *    drawn by the scene: NOT DONE). Neither is laid here.
    *  - Every other prop.
    *    PICK (the order says "the props" and names no rule for a kind the scene has no word for; the
