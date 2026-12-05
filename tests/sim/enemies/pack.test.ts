@@ -167,4 +167,35 @@ describe('the pack: a pursuing crowd keeps the separation\'s room', () => {
     });
     expect(parted).toBe(true);
   });
+
+  it('heavy weight pushes light weight: a heavy body is not held by a lighter one in its way, and a body of the lighter one\'s own weight in the same place is', { timeout: RIDE_LIMIT_MS }, () => {
+    // ENEMIES-behaviours.md l.26: "Heavy weight pushes light weight, never the other way around."
+    const land = probe.data.tables.rosters.find((l) => l.code === LAND)!;
+    const heavyId = bodyId(probe.data, LAND, land.bodies.find((b) => b.fields['Behaviour']?.raw === 'Heavy Shieldbearer')!.name);
+    const heavyDef = bodyDef(probe.data, heavyId, 'regular');
+    expect(heavyDef.radius).toBeGreaterThan(settingNumber('enemy_medium_body_radius_L'));
+    const went: number[] = [];
+    for (const body of [heavyId, SWARMER]) {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      const def = bodyDef(probe.data, body, 'regular');
+      const stride = gaitSpeed(probe.data, def.gait) / probe.data.stepHz;
+      // A light body stands on the walker's line, far from the rider; the walker one stride outside its distance.
+      const far = bed.state.view.w;
+      const light = planted(bed, { x: rider.x + far, y: rider.y });
+      const walker = bed.put(body, 'regular', { x: light.pos.x + (def.radius + R) * FACTOR + stride, y: rider.y });
+      const from = walker.pos.x;
+      // The first stride ends at the distance; each one after it would come under it.
+      bed.step(ticksFor(R + R), () => expect(moving(walker)).toBe(true));
+      went.push(from - walker.pos.x);
+      // Neither is turned off the line.
+      expect(walker.pos.y).toBe(rider.y);
+      if (body === SWARMER) expect(light.pos).toEqual({ x: rider.x + far, y: rider.y });
+      else expect(light.pos.x).toBeLessThan(rider.x + far);
+    }
+    // The heavy went on past the place a body of the light one's weight is held at, and pushed the light one before it.
+    const heavyStride = gaitSpeed(probe.data, heavyDef.gait) / probe.data.stepHz;
+    expect(went[1]).toBeCloseTo(STRIDE);
+    expect(went[0]).toBeGreaterThan(heavyStride + heavyStride);
+  });
 });
