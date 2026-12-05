@@ -199,3 +199,39 @@ export function barPlaces(cx: number, cy: number, r: number = packRadius()): { e
   }
   return { elite: { x: ring.x - line, y: ring.y + BAR.under * r }, behind };
 }
+
+// A HOLED MARK UNDER BODIES, for the sheet addendum 029 rule 7 owes ("a holed mark wears the line on its
+// outer edge and on the hole's edge alike: one sheet of it with your hand-in").
+//
+// PICKS, all the sheet's own and none a number of the game (the plan's one holed mark is a boss's, LA7-
+// gloaming-glade.md l.53, "clipped at the stone ... and left unfilled behind it, in a strip", and no land
+// with a pack lays it): the pair page's ring with a strip cut out of it, from the ring's middle outward
+// past its outer line as painted, at the bearing midway between two bodies of the thin pack; the thin
+// pack's bodies on the ring's outer line as painted, and one body more on each long side of the strip, in
+// the middle of the ring's band, so that the outer edge's line and the hole's line each cross bodies.
+// To undo: any other layout; what the sheet says it measures on the stills.
+export const HOLED = {
+  /** The strip's bearing from the ring's middle, in turns: midway between the thin pack's first body and its second. */
+  bearing: THIN.first + 1 / (THIN.bodies + THIN.bodies),
+  /** Half the strip's width, in the body's radius. */
+  half: 1.25,
+  /** How far past the ring's outer line as painted the strip ends, in the body's radius. */
+  past: 2,
+} as const;
+
+/** The strip cut out of the ring about (cx, cy): the two ends of its middle line and half its width, in L. */
+export function holedStrip(cx: number, cy: number, r: number = packRadius()): { x0: number; y0: number; x1: number; y1: number; half: number } {
+  const ring = packRing(cx, cy, r);
+  const a = HOLED.bearing * Math.PI * 2;
+  const far = ring.rOuter + settingNumber('mark_paint_outset_L') + HOLED.past * r;
+  return { x0: ring.x, y0: ring.y, x1: ring.x + Math.cos(a) * far, y1: ring.y + Math.sin(a) * far, half: HOLED.half * r };
+}
+
+/** The places of the two bodies on the strip's long sides, in the middle of the ring's band. */
+export function holedPlaces(cx: number, cy: number, r: number = packRadius()): { x: number; y: number }[] {
+  const ring = packRing(cx, cy, r);
+  const a = HOLED.bearing * Math.PI * 2;
+  const mid = (ring.rInner + ring.rOuter) / 2;
+  const half = HOLED.half * r;
+  return [1, -1].map((side) => ({ x: ring.x + Math.cos(a) * mid - Math.sin(a) * half * side, y: ring.y + Math.sin(a) * mid + Math.cos(a) * half * side }));
+}

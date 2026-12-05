@@ -144,7 +144,7 @@ describe('R50: a place inside a drawn enemy danger mark, or near a drawn enemy m
       const state = bare();
       mark(state, box, 'tell');
       const list = new SceneModel().list(state, 0);
-      expect(list.filter((it) => it.kind === 'hazard').length).toBe(1);
+      expect(list.filter((it) => it.kind === 'hazard' && it.line !== true).length).toBe(1);
       let inside = 0;
       let border = 0;
       let outside = 0;
@@ -198,7 +198,7 @@ describe('R50: a place inside a drawn enemy danger mark, or near a drawn enemy m
     const round: Shape = { kind: 'circle', x: 0, y: 0, r };
     mark(state, round, 'tell');
     const list = new SceneModel().list(state, 0);
-    expect(list.filter((it) => it.kind === 'hazard').length).toBe(1);
+    expect(list.filter((it) => it.kind === 'hazard' && it.line !== true).length).toBe(1);
     const outset = markOutsetL();
     expect(inMark(list, 0, 0)).toBe(true);
     expect(inMark(list, r, 0)).toBe(true);
