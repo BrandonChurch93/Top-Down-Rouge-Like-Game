@@ -33,9 +33,19 @@ OLD = {
     'p3-v2-tell-2': {'blob': 'c8db37dcb74a34d144c728952a37d2684430acad', 'ear': (1017, 618),
                      'outline': [(1000, 634), (996, 612), (999, 591), (1009, 577), (1027, 567), (1048, 564), (1065, 572), (1076, 587), (1082, 605), (1084, 624),
                                  (1082, 641), (1076, 655), (1067, 668), (1054, 674), (1042, 670), (1032, 660), (1024, 650), (1016, 642), (1006, 640)]},
+    'p3-v2-recopen-1': {'blob': 'a3d63027b1d80551d08b29e385b98303bcd71759', 'ear': (992, 577),
+                        # traced a few px OUTSIDE his dark outline: the first row, traced on it, left a ring of the old head round the laid one, and the
+                        # take painted the head out to that ring (original/t1_p3recopenhead.png, thrown)
+                        'outline': [(969, 594), (961, 576), (961, 554), (968, 535), (982, 523), (1002, 516), (1022, 517), (1038, 526), (1050, 539), (1057, 555), (1061, 570),
+                                    (1059, 582), (1062, 596), (1063, 611), (1056, 624), (1040, 626), (1028, 618), (1016, 608), (1004, 602), (990, 598), (980, 596)]},
 }
 ROWS = {        # PICK: `at`, the laid head's size over the walk's
     'p3-thrust-tell': [('key', 'p3-move-1'), ('laid', 'p3-v2-tell-1', 'p3-move-1', 0.87), ('laid', 'p3-v2-tell-2', 'p3-move-2', 0.87), ('key', 'p3-v2-tell-3')],
+    # the thrust's open recovery, asked twice in one take (the head of each walk key laid on), as the rest's third row did: the better of the two is the key
+    'p3-thrust-recopen': [('key', 'p3-move-1'), ('laid', 'p3-v2-recopen-1', 'p3-move-1', 0.87), ('laid', 'p3-v2-recopen-1', 'p3-move-2', 0.87), ('key', 'p3-move-2')],
+    'p3-thrust-recopen-2': [('key', 'p3-move-1'), ('laid', 'p3-v2-recopen-1', 'p3-move-1', 0.87), ('laid', 'p3-v2-recopen-1', 'p3-move-2', 0.87), ('key', 'p3-move-2')],
+    # the second take came a hair over the bound from 0.87 (the tool broadens a laid head by a share that changes from take to take): two smaller sizes in one row
+    'p3-thrust-recopen-3': [('key', 'p3-move-1'), ('laid', 'p3-v2-recopen-1', 'p3-move-1', 0.83), ('laid', 'p3-v2-recopen-1', 'p3-move-2', 0.80), ('key', 'p3-move-2')],
 }
 LIKE = RR.LIKE
 

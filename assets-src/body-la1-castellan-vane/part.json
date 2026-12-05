@@ -424,7 +424,7 @@
     {
       "name": "p3-v2-recopen-1",
       "file": "keys/p3-v2-recopen-1.png",
-      "from": "original/t1_p3thrust.png"
+      "from": "original/t3_p3recopenhead.png"
     },
     {
       "name": "gate1-3",
@@ -889,7 +889,7 @@
     {
       "name": "edge-p3-v2-recopen-1",
       "file": "edge/p3-v2-recopen-1.png",
-      "from": "original/t1_p3thrust.png"
+      "from": "original/t3_p3recopenhead.png"
     },
     {
       "name": "edge-gate1-3",

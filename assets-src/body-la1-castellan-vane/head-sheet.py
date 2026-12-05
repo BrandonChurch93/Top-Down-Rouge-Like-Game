@@ -44,12 +44,21 @@ CASES = {
         keys=['p3-v2-tell-1', 'p3-v2-tell-2'],
         left=['was:p3-v2-tell-1', 'p3-v2-tell-1', 'was:p3-v2-tell-2', 'p3-v2-tell-2'], right=['p3-move-1', 'p3-v2-tell-3'],
         clip=['p3-guard-1', 'p3-v2-tell-1', 'p3-v2-tell-2', 'p3-v2-tell-3', 'p3-v2-strike-1'],
-        title="Phase III, the Gate Thrust's tell, its first two keys with their heads retaken",
+        title="Phase III, the Gate Thrust's tell, its first two keys with their heads retaken", besideSay="the walk's first key and the tell's third", playSay="the tell as it plays",
         clipSay="guard, TELL 1, TELL 2, tell 3, strike 1",
         what="Castellan Vane Phase III, the thrust's tell keys 1 and 2 with heads retaken beside the keys as they were, the knight beside him, and the tell as it plays, wide window at 100 and 300 percent"),
+    'p3-thrust-recopen': dict(
+        was='832f95f635bb8e45e53d9de8a7b9b84ed26b6459',          # VANE TELL 1
+        keys=['p3-v2-recopen-1'],
+        left=['was:p3-v2-recopen-1', 'p3-v2-recopen-1'], right=['p3-move-1', 'p3-rest-1'],
+        clip=['p3-v2-strike-2', 'p3-v2-rec-1', 'p3-v2-recopen-1', 'p3-guard-1'],
+        title="Phase III, the Gate Thrust's open recovery with its head retaken", besideSay="the walk's first key and the rest", playSay="the thrust's end as it plays",
+        clipSay="strike 2, recovery 1, THE OPEN RECOVERY, guard",
+        what="Castellan Vane Phase III, the thrust's open recovery with its head retaken beside the key as it was, the knight beside him, and the thrust's end as it plays, wide window at 100 and 300 percent"),
 }
 WORDS = {'p3-move-1': "the walk's first key", 'p3-move-2': "the walk's second key", 'p3-v2-tell-1': 'tell 1', 'p3-v2-tell-2': 'tell 2', 'p3-v2-tell-3': 'tell 3 (not retaken)',
-         'p3-guard-1': 'the guard', 'p3-v2-strike-1': 'strike 1'}
+         'p3-guard-1': 'the guard', 'p3-v2-strike-1': 'strike 1', 'p3-v2-recopen-1': 'the open recovery', 'p3-rest-1': 'the rest (retaken before)', 'p3-v2-strike-2': 'strike 2',
+         'p3-v2-rec-1': 'recovery 1'}
 # the sheet's own picks (PICKS, mine), no number of the game
 KNIGHT_L = (1.45, 1.75)                                          # the room kept for the knight, left and right of his feet, in L
 GAP_L, ABOVE_L, BELOW_L, EDGE_L = 0.3, 2.25, 0.55, 0.3            # between two figures; the patch over and under the feet; its margin at the sides
@@ -193,6 +202,8 @@ def main():
     s_was, s_now = strip(then), strip(now)
 
     yards = index['yardsticks'][index['keys'][case['keys'][0]]['sheet'].split('/')[-1]]
+    own = {k: yards.get('sizeOfEach', {}).get(k) or dict(size=yards['size'], agrees=yards['agrees']) for k in case['keys']}      # `sizeOf` a list, or one key
+    figure1 = yards.get('yardstickSize', yards['size'])
     f_t, f_h, f_b, f_s = (ImageFont.truetype(LS.BOLD, 30), ImageFont.truetype(LS.BOLD, 20), ImageFont.truetype(LS.FONT, 18), ImageFont.truetype(LS.FONT, 15))
     wide = 2 * M + max(big.width, s_was.width)
     probe = ImageDraw.Draw(Image.new('RGB', (10, 10)))
@@ -208,8 +219,8 @@ def main():
         + '; '.join(f"{WORDS[k]} was {head['was:' + k]['paint']:.1f} ({pct(head['was:' + k]['paintOver'])}), is {head[k]['paint']:.1f} ({pct(head[k]['paintOver'])})" for k in case['keys']) + '.',
         "THE BODY UNDER IT: the take was passed each key as it was cut, with the walk's head laid on by code a little smaller (head-row.py), and asked to keep the body. Each key is cut by the size the tool drew ITS OWN BODY at "
         "(the passed-in figure laid without its head): "
-        + ', '.join(f"{WORDS[k]} {yards['sizeOfEach'][k]['size']} (the fit agrees {yards['sizeOfEach'][k]['agrees']})" for k in case['keys'])
-        + f"; the sheet's figure 1 came at {yards['size']}. The keys' boxes on the canvas: "
+        + ', '.join(f"{WORDS[k]} {own[k]['size']} (the fit agrees {own[k]['agrees']})" for k in case['keys'])
+        + f"; the sheet's figure 1 came at {figure1}. The keys' boxes on the canvas: "
         + ', '.join(f"{WORDS[k]} was {index_was['keys'][k]['box'][2]} by {index_was['keys'][k]['box'][3]} px and is {index['keys'][k]['box'][2]} by {index['keys'][k]['box'][3]}" for k in case['keys']) + '.',
         FAULTS[case_name],
     ]
@@ -218,7 +229,7 @@ def main():
               "Proven before writing: each retaken key differs from what it was; no two figures laid are equal; each figure beside the knight is read back as tall as its factor says, its lowest paint where it was laid; the clip's two "
               "strips are equal in every cell but the retaken keys'.",
               f"Tree: {tree}. {LS.STATUS}"]
-    title = LS.wrap(probe, f"Dusk Knight: Castellan Vane, {case['title']}, beside the keys as they were, the walk's first key and the tell's third; the knight beside him; the tell as it plays. Wide window, 100 and 300 percent", f_t, wide - 2 * M)
+    title = LS.wrap(probe, f"Dusk Knight: Castellan Vane, {case['title']}, beside the keys as they were, {case['besideSay']}; the knight beside him; {case['playSay']}. Wide window, 100 and 300 percent", f_t, wide - 2 * M)
     says_l = [l for para in says for l in LS.wrap(probe, para, f_b, wide - 2 * M) + ['']]
     foot_l = [l for para in foot_w for l in LS.wrap(probe, para, f_s, wide - 2 * M)]
     blocks = [(f"SIDE BY SIDE, 100 percent ({per:.0f} px a L), in the order named under the larger one", patch, [], 1), (f"THE SAME, {BIG * 100} percent, no smoothing", big, labels, BIG),
@@ -249,8 +260,8 @@ def main():
     rec = dict(made_by='head-sheet.py', case=case_name, tree=tree, window=WINDOW, pxPerL=round(per, 3), keyToGame=round(f, 5), was=was, bound=BOUND,
                heads={n: rnd(head[n]) for n in names}, walkMiddle=dict(broad=round(mid_b, 2), tall=round(mid_t, 2), paint=round(mid_p, 2)), withinTheBound=within,
                readBy='the boxes of heads.json, my eye: STATED; `paint` is the silhouette\'s own columns, read by this script',
-               body={k: dict(size=yards['sizeOfEach'][k]['size'], agrees=yards['sizeOfEach'][k]['agrees'], boxWas=index_was['keys'][k]['box'], boxIs=index['keys'][k]['box']) for k in case['keys']},
-               figure1=yards['size'], beside=rec_f, clip=case['clip'], floor=dict(step=facts['floor']['step'], seed=facts['seed'], level=facts['level']),
+               body={k: dict(size=own[k]['size'], agrees=own[k]['agrees'], boxWas=index_was['keys'][k]['box'], boxIs=index['keys'][k]['box']) for k in case['keys']},
+               figure1=figure1, beside=rec_f, clip=case['clip'], floor=dict(step=facts['floor']['step'], seed=facts['seed'], level=facts['level']),
                sheet=dict(file=name, bytes=os.path.getsize(os.path.join(out, name))))
     json.dump(rec, open(os.path.join(out, f'head-sheet-{case_name}.json'), 'w'), indent=1)
     print('written', name, rec['sheet']['bytes'], 'B; within the bound:', within)
@@ -262,7 +273,12 @@ FAULTS = {'p3-thrust-tell': "WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAUL
           "tabard's hem, the mail's rings); in tell 1 the pike's blade stands further in than it was (the key's box is 12 px of the key narrower, near 3.5 px of the game). Flicker or pop: both figures stand a little left of where "
           "they stood on the anchor (6 and 4 px of the key by my fit of new over old below the collar, under 2 px of the game), so the body may step a pixel between the guard and tell 1. Blurry where it should be sharp: at 300 "
           "percent both faces read as sharp as the retaken rest's, brow and eye apart; the hair of tell 1 is a little smoother than the walk's. The second reading puts tell 2 further out than the box does because in that key "
-          "it takes in the fore collar under the beard; the box is the measure the bound is laid on."}
+          "it takes in the fore collar under the beard; the box is the measure the bound is laid on.",
+          'p3-thrust-recopen': "WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; my eye, STATED). Does not match the approved picture: the key as it was held his head raised with the mouth open, the gasp of the "
+          "open recovery; the walk's head laid on is bowed with the mouth shut, so the gasp is gone (the road ruled for these keys lays the walk's head on). One thing reads as another: right of the beard the far shoulder's "
+          "edge, which the larger head covered, came as a black spur about 4 by 6 px of the game with no steel in it. Flicker or pop, not this cure's: recovery 1, the key before it in the clip, holds a head 22.5 by 30.3 px "
+          "(+10 percent broad, +13 percent tall) and is not one of the seven; beside the retaken key the head now shrinks at that change of key. Blurry where it should be sharp: at 300 percent the face reads as sharp as the "
+          "retaken rest's. The second reading takes in that spur and the fore collar; the box is the measure the bound is laid on."}
 
 if __name__ == '__main__':
     main()

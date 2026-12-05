@@ -772,6 +772,40 @@ TAKES['t1_p3tellhead.png'] = 'passed-in/p3-thrust-tell.png'
 WHOLE['t1_p3tellhead.png'] = TELL_MEND
 
 
+# THE HEAD OF THE THRUST'S OPEN RECOVERY (the lead's word of Dec 5, 2026, 1:04 PM MT: `p3-v2-recopen-1 alone next`): the row is head-row.py's `p3-thrust-recopen`
+# (his walk's two keys at the ends, the open recovery twice between them, once with each walk key's head laid on by code a little smaller). The words are
+# TELL_MEND's, but for the lines that say what each figure does; each swap is checked to have found its line.
+def swapped(text, pairs):
+    for old, new in pairs:
+        if text.count(old) != 1:
+            raise SystemExit(f'make-prompts.py: a line to swap was found {text.count(old)} times: {old[:60]}')
+        text = text.replace(old, new)
+    return text
+
+
+RECOPEN_MEND = swapped(TELL_MEND, [
+    ("In FIGURE 2 he stands braced with the broken halberd slanted across his breastplate, its hooked blade up beside his "
+     "forward shoulder. In FIGURE 3 he leans forward in a wide stance with the broken halberd nearly level, its blade pointing right. In FIGURE 4, the rightmost, he is "
+     "crouched low in a wide stance with the broken halberd level in both hands.",
+     "In FIGURE 2 and in FIGURE 3, which show one and the same pose, he stands upright and spent with his feet apart, the broken halberd hanging low in his rear hand, "
+     "its hooked blade down near the ground on the right, his forward hand empty and open at his side. In FIGURE 4, the rightmost, he trudges to the right again, "
+     "stooped, the broken halberd held low in both hands."),
+    ("the same short broken halberd in both hands at the same slant and the same length,", "the same short broken halberd hanging in his rear hand at the same slant and the same length, the same empty forward hand,"),
+])
+TAKES['t1_p3recopenhead.png'] = 'passed-in/p3-thrust-recopen.png'
+WHOLE['t1_p3recopenhead.png'] = RECOPEN_MEND
+# the second take: the row with the old head taken off whole (head-row.py, `p3-thrust-recopen-2`); the first painted the head out to a ring the first row left,
+# with a gold streak over the hair
+RECOPEN_MEND_2 = swapped(RECOPEN_MEND, [
+    ("nothing soft, nothing blurred.", "nothing soft, nothing blurred. His hair is grey all over: no band, no ring, no circlet and no gold or orange line in it or over it."),
+])
+TAKES['t2_p3recopenhead.png'] = 'passed-in/p3-thrust-recopen-2.png'
+WHOLE['t2_p3recopenhead.png'] = RECOPEN_MEND_2
+# the third take: the same words, the row with the heads laid smaller still (head-row.py, `p3-thrust-recopen-3`)
+TAKES['t3_p3recopenhead.png'] = 'passed-in/p3-thrust-recopen-3.png'
+WHOLE['t3_p3recopenhead.png'] = RECOPEN_MEND_2
+
+
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')
     have = json.load(open(path)) if os.path.exists(path) else {}

@@ -760,15 +760,14 @@
    "widthPx": {
     "least": 19.1,
     "middle": 21.0,
-    "most": 25.4
+    "most": 22.5
    },
    "heightPx": {
     "least": 24.9,
-    "middle": 27.5,
+    "middle": 27.3,
     "most": 30.3
    },
    "off": [
-    "p3-v2-recopen-1",
     "p3-v2-rec-1"
    ],
    "byKey": {
@@ -782,7 +781,7 @@
      "widthPx": 19.1,
      "heightPx": 27.2,
      "widthOverMiddle": 0.91,
-     "heightOverMiddle": 0.989
+     "heightOverMiddle": 0.995
     },
     "p3-rest-1": {
      "box": [
@@ -794,7 +793,7 @@
      "widthPx": 21.4,
      "heightPx": 26.9,
      "widthOverMiddle": 1.021,
-     "heightOverMiddle": 0.979
+     "heightOverMiddle": 0.984
     },
     "p3-move-1": {
      "box": [
@@ -806,7 +805,7 @@
      "widthPx": 20.2,
      "heightPx": 26.9,
      "widthOverMiddle": 0.966,
-     "heightOverMiddle": 0.979
+     "heightOverMiddle": 0.984
     },
     "p3-move-2": {
      "box": [
@@ -818,7 +817,7 @@
      "widthPx": 20.8,
      "heightPx": 26.9,
      "widthOverMiddle": 0.993,
-     "heightOverMiddle": 0.979
+     "heightOverMiddle": 0.984
     },
     "p3-guard-1": {
      "box": [
@@ -830,7 +829,7 @@
      "widthPx": 20.5,
      "heightPx": 27.5,
      "widthOverMiddle": 0.979,
-     "heightOverMiddle": 1.0
+     "heightOverMiddle": 1.005
     },
     "p3-flinch-1": {
      "box": [
@@ -842,7 +841,7 @@
      "widthPx": 29.2,
      "heightPx": 23.7,
      "widthOverMiddle": 1.393,
-     "heightOverMiddle": 0.863
+     "heightOverMiddle": 0.868
     },
     "p3-flinch-2": {
      "box": [
@@ -854,7 +853,7 @@
      "widthPx": 24.9,
      "heightPx": 32.7,
      "widthOverMiddle": 1.186,
-     "heightOverMiddle": 1.189
+     "heightOverMiddle": 1.196
     },
     "p3-v2-tell-1": {
      "box": [
@@ -866,7 +865,7 @@
      "widthPx": 20.5,
      "heightPx": 26.0,
      "widthOverMiddle": 0.979,
-     "heightOverMiddle": 0.947
+     "heightOverMiddle": 0.952
     },
     "p3-v2-tell-2": {
      "box": [
@@ -878,7 +877,7 @@
      "widthPx": 21.1,
      "heightPx": 26.0,
      "widthOverMiddle": 1.007,
-     "heightOverMiddle": 0.947
+     "heightOverMiddle": 0.952
     },
     "p3-v2-tell-3": {
      "box": [
@@ -890,7 +889,7 @@
      "widthPx": 20.5,
      "heightPx": 27.7,
      "widthOverMiddle": 0.979,
-     "heightOverMiddle": 1.011
+     "heightOverMiddle": 1.016
     },
     "p3-v2-strike-1": {
      "box": [
@@ -902,7 +901,7 @@
      "widthPx": 21.1,
      "heightPx": 29.5,
      "widthOverMiddle": 1.007,
-     "heightOverMiddle": 1.074
+     "heightOverMiddle": 1.079
     },
     "p3-v2-strike-2": {
      "box": [
@@ -914,19 +913,19 @@
      "widthPx": 22.0,
      "heightPx": 26.6,
      "widthOverMiddle": 1.048,
-     "heightOverMiddle": 0.968
+     "heightOverMiddle": 0.974
     },
     "p3-v2-recopen-1": {
      "box": [
-      965,
-      522,
-      1053,
-      617
+      971,
+      541,
+      1044,
+      631
      ],
-     "widthPx": 25.4,
-     "heightPx": 27.5,
-     "widthOverMiddle": 1.214,
-     "heightOverMiddle": 1.0
+     "widthPx": 21.1,
+     "heightPx": 26.0,
+     "widthOverMiddle": 1.007,
+     "heightOverMiddle": 0.952
     },
     "p3-v2-rec-1": {
      "box": [
@@ -938,7 +937,7 @@
      "widthPx": 22.5,
      "heightPx": 30.3,
      "widthOverMiddle": 1.076,
-     "heightOverMiddle": 1.105
+     "heightOverMiddle": 1.111
     },
     "p3-v4-tell-1": {
      "box": [
@@ -950,7 +949,7 @@
      "widthPx": 19.7,
      "heightPx": 29.2,
      "widthOverMiddle": 0.938,
-     "heightOverMiddle": 1.063
+     "heightOverMiddle": 1.069
     },
     "p3-v4-tell-2": {
      "box": [
@@ -962,7 +961,7 @@
      "widthPx": 20.2,
      "heightPx": 28.0,
      "widthOverMiddle": 0.966,
-     "heightOverMiddle": 1.021
+     "heightOverMiddle": 1.026
     },
     "p3-v4-tell-3": {
      "box": [
@@ -974,7 +973,7 @@
      "widthPx": 20.2,
      "heightPx": 28.6,
      "widthOverMiddle": 0.966,
-     "heightOverMiddle": 1.042
+     "heightOverMiddle": 1.048
     },
     "p3-v4-tell-4": {
      "box": [
@@ -986,7 +985,7 @@
      "widthPx": 19.9,
      "heightPx": 28.0,
      "widthOverMiddle": 0.952,
-     "heightOverMiddle": 1.021
+     "heightOverMiddle": 1.026
     },
     "p3-v4-tell-5": {
      "box": [
@@ -998,7 +997,7 @@
      "widthPx": 19.1,
      "heightPx": 28.6,
      "widthOverMiddle": 0.91,
-     "heightOverMiddle": 1.042
+     "heightOverMiddle": 1.048
     },
     "p3-v4-strike-1": {
      "box": [
@@ -1010,7 +1009,7 @@
      "widthPx": 20.8,
      "heightPx": 27.2,
      "widthOverMiddle": 0.993,
-     "heightOverMiddle": 0.989
+     "heightOverMiddle": 0.995
     },
     "p3-v4-strike-2": {
      "box": [
@@ -1022,7 +1021,7 @@
      "widthPx": 21.7,
      "heightPx": 28.6,
      "widthOverMiddle": 1.034,
-     "heightOverMiddle": 1.042
+     "heightOverMiddle": 1.048
     },
     "p3-v4-strike-3": {
      "box": [
@@ -1034,7 +1033,7 @@
      "widthPx": 22.8,
      "heightPx": 24.6,
      "widthOverMiddle": 1.09,
-     "heightOverMiddle": 0.895
+     "heightOverMiddle": 0.899
     },
     "p3-v4-recopen-1": {
      "box": [
@@ -1046,7 +1045,7 @@
      "widthPx": 21.1,
      "heightPx": 29.5,
      "widthOverMiddle": 1.007,
-     "heightOverMiddle": 1.074
+     "heightOverMiddle": 1.079
     },
     "p3-v4-recopen-2": {
      "box": [
@@ -1058,7 +1057,7 @@
      "widthPx": 22.5,
      "heightPx": 26.9,
      "widthOverMiddle": 1.076,
-     "heightOverMiddle": 0.979
+     "heightOverMiddle": 0.984
     },
     "p3-v4-rec-1": {
      "box": [
@@ -1070,7 +1069,7 @@
      "widthPx": 21.4,
      "heightPx": 27.2,
      "widthOverMiddle": 1.021,
-     "heightOverMiddle": 0.989
+     "heightOverMiddle": 0.995
     },
     "p3-v5-tell-1": {
      "box": [
@@ -1082,7 +1081,7 @@
      "widthPx": 21.1,
      "heightPx": 26.6,
      "widthOverMiddle": 1.007,
-     "heightOverMiddle": 0.968
+     "heightOverMiddle": 0.974
     },
     "p3-v5-tell-2": {
      "box": [
@@ -1094,7 +1093,7 @@
      "widthPx": 21.4,
      "heightPx": 26.6,
      "widthOverMiddle": 1.021,
-     "heightOverMiddle": 0.968
+     "heightOverMiddle": 0.974
     },
     "p3-v5-tell-3": {
      "box": [
@@ -1106,7 +1105,7 @@
      "widthPx": 21.4,
      "heightPx": 27.5,
      "widthOverMiddle": 1.021,
-     "heightOverMiddle": 1.0
+     "heightOverMiddle": 1.005
     },
     "p3-v5-tell-4": {
      "box": [
@@ -1118,7 +1117,7 @@
      "widthPx": 21.4,
      "heightPx": 26.9,
      "widthOverMiddle": 1.021,
-     "heightOverMiddle": 0.979
+     "heightOverMiddle": 0.984
     },
     "p3-v5-strike-1": {
      "box": [
@@ -1130,7 +1129,7 @@
      "widthPx": 19.9,
      "heightPx": 28.6,
      "widthOverMiddle": 0.952,
-     "heightOverMiddle": 1.042
+     "heightOverMiddle": 1.048
     },
     "p3-v5-strike-2": {
      "box": [
@@ -1142,7 +1141,7 @@
      "widthPx": 19.7,
      "heightPx": 24.9,
      "widthOverMiddle": 0.938,
-     "heightOverMiddle": 0.905
+     "heightOverMiddle": 0.91
     },
     "p3-v5-rec-1": {
      "box": [
@@ -1154,7 +1153,7 @@
      "widthPx": 21.7,
      "heightPx": 28.0,
      "widthOverMiddle": 1.034,
-     "heightOverMiddle": 1.021
+     "heightOverMiddle": 1.026
     },
     "death-1": {
      "box": [
@@ -1166,7 +1165,7 @@
      "widthPx": 19.4,
      "heightPx": 29.8,
      "widthOverMiddle": 0.924,
-     "heightOverMiddle": 1.084
+     "heightOverMiddle": 1.09
     },
     "death-2": {
      "box": [
@@ -1178,7 +1177,7 @@
      "widthPx": 22.3,
      "heightPx": 25.4,
      "widthOverMiddle": 1.062,
-     "heightOverMiddle": 0.926
+     "heightOverMiddle": 0.931
     },
     "death-3": {
      "box": [
@@ -1190,7 +1189,7 @@
      "widthPx": 22.3,
      "heightPx": 34.7,
      "widthOverMiddle": 1.062,
-     "heightOverMiddle": 1.263
+     "heightOverMiddle": 1.27
     },
     "death-4": {
      "box": [
@@ -1202,7 +1201,7 @@
      "widthPx": 20.8,
      "heightPx": 30.1,
      "widthOverMiddle": 0.993,
-     "heightOverMiddle": 1.095
+     "heightOverMiddle": 1.101
     },
     "death-5": {
      "box": [
@@ -1214,7 +1213,7 @@
      "widthPx": 19.4,
      "heightPx": 29.5,
      "widthOverMiddle": 0.924,
-     "heightOverMiddle": 1.074
+     "heightOverMiddle": 1.079
     },
     "death-6": {
      "box": [
@@ -1226,11 +1225,11 @@
      "widthPx": 20.5,
      "heightPx": 17.3,
      "widthOverMiddle": 0.979,
-     "heightOverMiddle": 0.632
+     "heightOverMiddle": 0.635
     }
    }
   }
  ],
  "sheet": "Dusk Knight - Castellan Vane, his head in every key of each phase in the order of play at 300 percent, the helm's width measured key by key - 1660x2101.jpg",
- "bytes": 1243078
+ "bytes": 1242339
 }

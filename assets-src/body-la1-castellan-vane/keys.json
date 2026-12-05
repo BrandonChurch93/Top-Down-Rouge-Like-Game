@@ -300,8 +300,20 @@
     "yardstick",
     "p3-v2-strike-2",
     "p3-v2-rec-1",
-    "p3-v2-recopen-1"
-   ]
+    "unused"
+   ],
+   "say": "its fourth figure was p3-v2-recopen-1 until Dec 5, 2026, 1:07 PM MT; that key's head stood a fifth broader than the walk's (the head strip) and the key is now cut from t3_p3recopenhead.png"
+  },
+  "t3_p3recopenhead.png": {
+   "row": "passed-in/p3-thrust-recopen-3.json",
+   "figures": [
+    "yardstick",
+    "p3-v2-recopen-1",
+    "unused",
+    "unused"
+   ],
+   "sizeOf": "p3-v2-recopen-1",
+   "say": "the lead's word of Dec 5, 2026, 1:04 PM MT (p3-v2-recopen-1 alone next), the third take of three: the key's own figure passed in twice with a walk key's head laid on by code at two sizes (head-row.py), the key cut by the size of its own body; the second figure is the key; the third, laid smaller, is not used"
   },
   "t2_gates.png": {
    "row": "passed-in/p2-five.json",
@@ -367,6 +379,8 @@
   "say": "Takes that are no key since the heads were asked anew (the nine thrown before stand in RECIPE.md's table); the files lie in original/ untouched.",
   "t3_p3rest.png": "the first take (passed-in/p3-rest.png, words alone asked the walk's head): the head came smaller by a part only, still broader than the bound",
   "t4_p3rest.png": "the second take (passed-in/p3-rest-2.png, the walk's head laid on at its own size): the tool painted it broader again, with a heavy outline, over the bound",
-  "t1_p3thrustmid.png": "it held p3-v2-tell-2 alone; that key's head stood a sixth broader than the walk's (the head strip) and the key is now cut from t1_p3tellhead.png: no key is cut from this take any more"
+  "t1_p3thrustmid.png": "it held p3-v2-tell-2 alone; that key's head stood a sixth broader than the walk's (the head strip) and the key is now cut from t1_p3tellhead.png: no key is cut from this take any more",
+  "t1_p3recopenhead.png": "the first take of the open recovery's head (passed-in/p3-thrust-recopen.png): the row left a ring of the old head round the laid one and the tool painted the head out to it, broader than the bound, with a gold streak over the hair",
+  "t2_p3recopenhead.png": "the second take (passed-in/p3-thrust-recopen-2.png, the old head taken off whole): clean, but cut as the key its head read 21.7 px broad in the wide window by my box, a hair over the bound's 21.5"
  }
 }
