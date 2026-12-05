@@ -3,6 +3,160 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 34, O132 (THE SOFT SHOVE OF A LORD'S BODY) AND R113'S PART OF THE LORDS (enemyHit.from), branch agent/lords-shove (this section is the commit above 4da69d0cd3ee0b88cc48a336223c51ef47dd63cf), Dec 4, 2026, 5:49 PM MT
+
+THE ORDERS (the lead, 3:33 PM MT): "O132, the soft shove of the lord's body (the frame's read of
+rider.shoveWay; the rider's side landed long ago). RULED ... no lord's card changes; a lord who steps onto the
+knight is parted by the frame's soft shove, yours. Red first: a lord walked onto a still knight, and a knight
+ridden into a still lord, are parted within the card's own bounds and neither is thrown; the ride's stored
+hashes named if they move." (4:28 PM MT): "R113's part of the lords ... a lord's hit by an enemy's blast says
+from; a test that holds it; no stored ride may move. One sha with your soft shove (LORD 34) or its own, your
+pick." (4:56 PM MT): "a hand-in from now on builds on origin/trial/t42 by a merge."
+
+WHAT THE SHA IS: LORD 33 4368ede8, then 92085b05 (shove.test.ts and the ride's `Way` as a place), 74df6e3b
+(merge of main c6df503f), ca737bf3 (R113, RED FIRST: the test alone, 11 of 12 red), 95c26b5b (the frame's
+line), 89bc3bba (merge of origin/trial/t42 4948a5630b9fe8a3116990682119e64438316e43, no conflict), 4da69d0c
+(R113 in the real loop, 8 tests). Against origin/trial/t42 it differs by FOUR FILES and this report:
+src/sim/boss/lords/frame.ts (7 lines: one of code, six of comment), tests/sim/boss/lords/hit-from.test.ts
+(new), tests/sim/boss/lords/shove.test.ts (new), tests/sim/boss/lords/union-ride.ts.
+src/data/MANIFEST.json DOES NOT MOVE.
+
+### O132: what was found, and why no line of src/ moves for it
+
+MEASURED in the real loop (createSim with buildModules(), the lord of each of the lands 1 to 8 from his lock,
+9,000 ticks a ride, his gates struck at ticks 2,500 and 5,000; at 92085b05, and green again on this head):
+- The soft shove of a lord's body IS on the tree already. The rider's `shoveOff` (src/sim/rider/index.ts)
+  takes a body solid by `standOf` (src/sim/rider/stand.ts: form 'boss' or hpClass 'Lord'), at the pace
+  max(`enemy_sep_push_L_s`, the body's speed toward him), and does nothing in the grace of a hit (`phasing`).
+  The frame's part stands too: it writes `body.vel` as its step over the tick, `walk()` stops at the rim,
+  and `wayOutOf` reads `riders.shoveWay` (on main since 4972807e, "LORD 009 1"). So "red first" was not
+  possible for most clauses: the tests were green as written. The hand-in is the proof and its teeth.
+- THE ONE HOLE: the Walk's stop at the rim was kept by no test. With it taken out by hand,
+  tests/sim/boss/lords stayed green (68 files, 1,094 tests, at 92085b05's parent). By the real cards the Walk
+  never reaches the rim (a ranged card is ready at its range from his middle, far outside the rim), so the
+  fifth ride of shove.test.ts tells every card of his it is not ready (given back in `finally`); he then
+  walks to the rim and stops. That test is red with the stop out (tooth T2).
+- The sample mapper's "96 ticks" (the Monarch's A1 Furnace Lance, land 6) and land 8's 1: the still knight is
+  hit by the card's own mark and the body crosses him inside the grace of that hit; outside the grace the
+  shove parts them. Still, hurt knight, ticks of overlap: land 1: 78 (the V4 strike, all in the grace),
+  land 2: 243, land 6: 107; lands 3, 4, 5, 7, 8: 0. No tell begins with a still knight under the body on any
+  land. Hits by the touch of the lord's body: 0 (land 2's three 'contact' hits are the W4 helper wolves').
+- A still knight no mark hurts, in a charge's way (V4, W1, A1): carried at the lord's front, as deep as
+  0.35 L at a tick's end for up to 39 ticks (at the ring's wall the shove goes round), his step up to 0.193 L
+  a tick (the lord's 0.164 the tick before), clear 4 ticks into the recovery. Land 4's D3, which moves in its
+  tell at 0.048 L a tick, pushes a still knight ahead of him for 84 ticks.
+- A knight ridden at the lord's middle, hurt: in the grace he rides to the very middle; when the grace ends
+  he is put out at the soft step: the longest run 21 ticks on every land (the bound, ceil(reach / soft
+  step), is 22). Tells begun with him over the body: 3 on land 1, 1 on land 2; the frame's
+  `own.way.clear.at` equals the rider's `shoveWay` place in 4 of 4.
+- The greatest step of a lord in one tick on any card: 0.168 L (V4); no card places him in one frame. The
+  lord is never moved by the rider's step; both stay in the ring; a still knight's `vel` is zero every tick.
+
+tests/sim/boss/lords/shove.test.ts (99 tests, about 45 s in the whole run): five rides a land ('still, hurt',
+'still, unhurt', 'ridden in, unhurt', 'ridden in, hurt', 'still, unhurt, never in range'), kept; it wraps
+`sim.modules.rider.move` and `sim.modules.boss.move` to read both steps of a tick. Three describes:
+- "a lord walked onto a still knight": the body says its step as its speed; the Walk stops at the rim; the
+  overlap shrinks by the soft step outside the grace on open floor; no tell begins with the still knight
+  under him; the body's touch hurts nothing; two tests that the rides hold the case.
+- "a knight ridden into a still lord": held at the rim; an overlap only shrinks; put out at the soft pace
+  after a grace within ceil(reach / soft step) ticks; the frame's way begins at shoveWay's place; the case.
+- "neither is thrown": the lord not moved, both in the ring; a still knight given no speed; the knight's
+  step no more than his own stride and twice the pace, and in the grace no more than his own stride.
+
+THE TEETH of O132 (MEASURED at 92085b05, each a local edit, restored by `git checkout`, never committed; NOT
+run again on this head, where rider/index.ts differs by the read of one setting's name alone): T1 the
+frame's two vel lines out: 8 of 99 red; T2 the Walk's stop out: 9; T3 the frame does not read shoveWay: 3;
+T4 the rider's shove a whole step in one frame: 15; T5 the shove moves nothing: 24; T6 a Lord's body no
+stand to the knight: 32; T7 the shove gives the knight a speed: 4; T8 the shove moves the lord: 27. No fault
+was laid for "the body's touch hurts nothing".
+
+### R113, the lords' part
+
+RED FIRST (ca737bf3): tests/sim/boss/lords/hit-from.test.ts, 11 of its 12 tests red, each on "expected
+undefined to deeply equal" the blast's place. Then frame.ts, emitHit (95c26b5b): on a hit that says source
+'enemy' and names a place the event carries a copy of it; absent on a foe's hit with no place and on every
+hit of the knight's, whatever its request holds (the contract's README, "The place a foe's blow came from").
+- The fixture's 12 tests, by the module's door (boss.damage), the lord of each land: a foe's blast says its
+  place, a place of the event's own (not the request's object, not `pos`, not the body's; the request moved
+  after the hit moves nothing said); a foe's hit with no place and the knight's hit say none; the hit the
+  gate cuts short, the hit in an opening and the killing hit say it; a hit in the break says nothing.
+- The real loop's 8 tests (4da69d0c, on the union with t42, whose src/sim/enemies/sapper.ts names the
+  blast's middle in its request): an elite Siege Sapper put at the lord's rim and killed through the
+  enemies' own door; its Dead Fuse reaches the lord and the lord's one enemyHit of no weapon says the place
+  it popped at, its `pos` the lord's, the way between them the body's radius long.
+- THE TEETH (MEASURED on this head, local edits, restored): T9 the request's own object handed on: 11 of 12
+  red (before the real loop's tests were written); T10 the knight's hit says `from` too: 8 of 12; T11 the
+  lords' line out: 19 of 20; T12 the Sapper's request names no place (a local edit of the enemies'
+  sapper.ts, restored): 8 of 20, the real loop's eight.
+- NO STORED RIDE MOVES. MEASURED in the whole run: tests/sim/integration/stored-rides.test.ts 11 of 11, the
+  shortest stored ride played anew meets every checkpoint of its file with the same hash and its end (not
+  skipped); tests/sim/boss/warlord-stored-rides.test.ts 4 of 4; the walls' stored ride plays equal. STATED by
+  the read: a checkpoint's hash is `hashState(state)` and the state holds no list of events, so a key of an
+  event can move no hash; and no stored ride is of a lord's fight with a Sapper in it (UNKNOWN beyond the
+  rides the tests play: the other eight are the replay tool's, which I did not run).
+
+### MEASURED on 4da69d0cd3ee0b88cc48a336223c51ef47dd63cf (the union with origin/trial/t42 4948a563)
+
+- THE WHOLE `npm test`, ALONE and niced, 5:04:36 to 5:45:50 PM MT: plan-values --check passed, tsc passed,
+  vitest 1,092 files: 1,087 passed, 5 FAILED; 17,428 tests: 17,314 passed, 16 failed, 6 expected fail,
+  77 skipped, 15 todo; 2,466 s. Exit 1.
+- THE FIVE RED FILES, 16 tests, all of pictures and packs, none of the rules:
+  tests/ui/paint-hold-ride.test.ts (12: screens ask assets/ui/kit/floor.iron.webp),
+  tests/world/kit/ui_kit.side.test.ts (1: nine pictures of public/assets/ui/kit/ over the side),
+  tests/world/kit/ui_kit.test.ts (1: those nine, register.json and pack.json "not what the sources give
+  now"), tests/world/sheets/held.test.ts (1) and tests/world/sheets/passed.test.ts (1) (69 lines each: "the
+  source ... has changed since the pack; run npm run art").
+- THE SAME FIVE FILES ON THE BARE HEAD origin/trial/t42 4948a563 (this clone, detached, alone, 5:46:15 to
+  5:47:39 PM MT): 5 of 5 files failed, the same 16 tests failed, 46 passed, 1 expected fail. So the reds are
+  the cut's own (the round's packs are not yet made on it; the lead's mail of 4:56 PM MT names held and
+  passed), not this rev's: none of them reads a file this rev moves.
+- tests/sim/boss/lords in that run: 69 files, all passed (shove.test.ts 99, hit-from.test.ts 20).
+- `npm run build`, alone and niced, after it: exit 0.
+- The quick list on 89bc3bba (lords, the boss's hit-from, enemies, contract, the weapons' gate_dots,
+  engine-math, no-clock): 243 files, 4,667 passed, 0 failed, 1 skipped, 192 s.
+- THROWN AWAY, both named: a whole run on 74df6e3b, 4:26:45 to 4:31:30 PM MT, stopped by me when the row
+  R113 came (I would have worked beside it); a whole run on 95c26b5b, 4:36:54 to 4:58:08 PM MT, stopped by
+  me when the cut origin/trial/t42 was mailed (a hand-in builds on it). Neither is counted.
+
+### PICKS (7)
+
+1. "Within the card's own bounds" (the lead's mail names no measure; ENEMIES-lords.md l.28, addendum 008
+   rule 2): read as the card's place (the lord goes where his card puts him, the knight's step moves him
+   nowhere, both stay in the ring) and its time (a still knight his own step set him on is clear before his
+   next tell begins). shove.test.ts.
+2. "Neither is thrown" (no measure named; addendum 008 rule 2, "a pace, never a step in one frame"): the lord
+   is not moved; the knight is given no speed; no step of his is over his own stride and twice the pace of
+   the tick (the soft pace, or the lord's step of the tick before). shove.test.ts.
+3. "Open floor" in the tests: his circle farther from the ring's wall than a tick's most movement (at the
+   wall the shove goes round, BALANCE-feel.md l.250, "tangent slide"). shove.test.ts.
+4. The two levers of the rides: the unhurt knight (his safety raised before each tick, BALANCE-feel.md l.251,
+   the grace) and the lord never in range (every card's `ready` false for that ride, given back).
+   shove.test.ts.
+5. A ride's length, 9,000 ticks, and a gate every 2,500: the test's own numbers, no line of the plan.
+   shove.test.ts.
+6. R113 in ONE sha with the shove (the lead's "your pick"): one whole run on one union.
+   tests/sim/boss/lords/hit-from.test.ts, src/sim/boss/lords/frame.ts.
+7. The real loop's case of R113 is a made one (ENEMIES-behaviours.md l.305, "Heavy to enemies only"; a
+   lord's fight brings no Sapper of its own): an elite Siege Sapper of land 1's catalogue put at the rim of
+   the lord of each land, as tests/sim/enemies/sapper-boss-ride.test.ts makes it. hit-from.test.ts.
+
+### NOT DONE
+
+- Rule 6 of addendum 008 ("a rider who rides the check's way reaches the counted place before the strike,
+  and is not hit") in the real loop at the four locks found with the knight over a lord's body.
+- The eight other stored rides played by the replay tool on this head (the capture's builder makes the
+  round's rides on the joined head).
+- The teeth T1 to T8 run again on the union with t42.
+- O132, O444, O374 are the mapper's to close, not mine.
+
+### SEEN, NOT MINE TO RULE
+
+- origin/trial/t42 brings the sample mapper's f6ff4a86 into my folder: src/sim/boss/lords/archon.ts and
+  late.ts and tests/sim/boss/lords/archon-cards.test.ts (the Dawn Archon's R4 slab laid as the contract's
+  box, O526). It is in the lead's cut, so I read it as ruled; I hold those lines as mine from this rev on.
+- A knight no mark hurts, standing in a charge's way, is carried at the lord's front (up to 39 ticks above);
+  by the rider's pace pick this is the shove, not a throw. My pick: build nothing.
+
 ## Rev 33, THE UNION'S TESTS OF R110 AND R111 IN THE REAL LOOP, AND THE LORDS' PROOF OF STATE 9 (R117), branch agent/lords-union (this section is the commit above 6910ca1eb85c3168a3bed7bebea23e51ff10b87c), Dec 4, 2026, 3:55 PM MT
 
 THE ORDERS (the lead, 2:25 PM MT): "the union's test kept in the tree, both probes, for the round after this
