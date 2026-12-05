@@ -76,10 +76,40 @@ signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for t
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
 
-## THE ROLLING KEG'S TWO FACTS; inLiveMark skips a harmless hazard; the checkpoint reading; the replay on T47's head (Dec 5, 2026, 9:36 AM MT)
+## THE ROLLING KEG'S TWO FACTS; inLiveMark skips a harmless hazard; the checkpoint reading; ONE sha on T47's main, for T48 (Dec 5, 2026, 11:01 AM MT)
 
-Branch agent/boss-2, children of 2162ff7a (the hand-in taken for T47). NOT YET joined to the landed main of
-T47 and NOT YET whole-run: this section is rewritten in the hand-in's commit with what was then run.
+Branch agent/boss-2. THE CODE'S SHA: 9123f012656e98cb8a70bee90eda8abe5e2826a7; the hand-in is the commit of
+this report over it (words of work/reports alone). It holds main 1fe21cdc332245c9fd7e1812825e96689e230025
+(T47 landed) by the merge 2e3d46d5. Against that main it moves seven files: src/sim/boss/bombardier.ts,
+role.ts (words), warlord-la8.ts; tests/sim/boss/bombardier-roll-place.test.ts and
+warlord-la8-live-mark.test.ts (new), lands-moments.test.ts; this report.
+
+**MEASURED on 9123f012, the whole run ALONE (nothing beside it on this machine), nice 15.**
+- `npm test`, 9:56:00 to 10:59:04 AM MT, exit 0: 1,288 files, 1,288 passed, 0 failed; 21,194 tests: 21,083
+  passed, 0 failed, 6 expected fail, 90 skipped, 15 todo. tsc --noEmit inside it and alone before it: 0 errors.
+  Against the lead's figure for main (1,286 files, 21,180 tests): two files more (mine), 15 tests more, one
+  todo less (below).
+- `npm run build`, after it, alone: exit 0, ended 10:59:21 AM MT; dist 3,683 files.
+- The disk's two minutes at nought (10:08 to 10:10 AM MT, the lead's mail of 10:14 AM MT) fell inside this
+  run: it shows no red, no ENOSPC and no "No space" (rg on the log: none).
+- After it: picks 2,111 in 448 files (work/PICKS.md put back); the sound's owed tool (SOUND_OWED_WRITE=1): 4
+  passed of 4 and tests/sound/owed.json NOT moved (git status clean: this rev builds no sender); the probe
+  (never committed): 7 errors, none in src/sim/boss; the trailer once on each of my seven commits.
+- Free disk at the hand-in: 7.6G of 25 G.
+- THROWN AWAY: a quick list on 9aa2ac68 (before the merge), begun 9:37:21 AM MT, killed by me at 9:54:30 AM MT
+  when main landed (the tree was to move under it); 305 files had passed and none had failed.
+- NOT RUN: `npm run replay` on this sha (the nine stored rides are all LA1.1, a Giant and the Breaker: no
+  Bombardier, no Hierarch, so by reading none moves; UNKNOWN by a run); the riders' table; the captures; the
+  played check; the whole gate. The quick list was not run apart: the whole run holds its files.
+
+**TWO SMALL THINGS MORE in 9123f012.**
+- src/sim/boss/role.ts, PART_FORM's comment (words only): a part that is a thing is a hard body for the
+  weapons and is NOT big since the lead's ruling of 3:53 AM MT (O1229; src/sim/weapons/frame.ts `isBig`,
+  `hardBody`, `thing`, on main since T47). The old words said it was big.
+- tests/sim/boss/lands-moments.test.ts: the todo "the frame calls a role's `entry` on every tick of the
+  entry" is met on main (the boss builder's 2cd8a1a0; tests/sim/boss/entry-call.test.ts holds it on the real
+  loop with a moment of an entry key said through the frame) and is now a comment. No check taken away: a
+  todo held nothing. MEASURED: that file 40 passed, 0 failed, 1 todo.
 
 **A CORRECTION of the section below.** The quick list on 7425e608 was still running when that section was
 written. It ended green at 7:01:25 AM MT: MEASURED 318 files, 6,470 passed, 0 failed, 11 skipped, 12 todo of
@@ -109,7 +139,7 @@ on e540cad43e974fe3707873db992d507f640df081 (tree 95ec2ed75f66872c2250c07b6f375c
   tests/sim). One test holds the whole KIT's roll by toEqual (tests/sim/boss/bombardier.test.ts l.192,
   `k.roll`, the kit and not the bag): it does not move. MEASURED: tests/sim/boss/bombardier*, 13 files, 297
   passed, 0 failed.
-- UNKNOWN until the whole run: a test outside tests/sim/boss that holds a Bombardier's state whole.
+- MEASURED by the whole run above: no test outside tests/sim/boss reddens with the three fields in the bag.
 
 **THE ROLLING KEG'S TWO FACTS (the lead's ruling of 8:49 AM MT on the scene builder's ask).**
 - src/sim/boss/bombardier.ts, the bag `fight.own.bombardier.roll` gains `heading`, `fx`, `fy` (its words at
