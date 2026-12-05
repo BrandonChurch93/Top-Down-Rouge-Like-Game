@@ -868,6 +868,11 @@ export class SceneModel {
     this.shakeShare = (pct / whole) * this.shakeBy.share;
   }
 
+  /** The word of the Damage numbers in force (setDamageNumbers). */
+  damageNumbers(): string {
+    return this.numbers;
+  }
+
   /** After each tick of the rules, with the events of that tick. */
   tick(state: State, events: readonly SimEvent[]): void {
     const now = state.clock.tick;

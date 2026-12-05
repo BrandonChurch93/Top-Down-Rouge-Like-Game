@@ -529,6 +529,11 @@ export class LevelView implements LevelScene {
     this.model.setDamageNumbers(word);
   }
 
+  /** The word of the Damage numbers in force (setDamageNumbers; the setting's start where none was handed): for a test that sets it in Settings and reads it on the field. */
+  fieldDamageNumbers(): string {
+    return this.model.damageNumbers();
+  }
+
   tick(state: State, events: readonly SimEvent[]): void {
     // A ride's first step is taken: the cap's program was made by the pictures before it (warmCap).
     this.warmCap.visible = false;

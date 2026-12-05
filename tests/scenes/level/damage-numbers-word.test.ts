@@ -5,12 +5,19 @@
 // Dec 5, 2026, 3:10 PM MT; mailed to the lead in one line as a player's fault). The door is the scene's own,
 // as setFlashing is: setDamageNumbers(word | null).
 // No number of the game is typed: the words are the setting's own, the amount a setting of the plan.
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { DAMAGE_NUMBERS_WORDS, damageNumbersWord } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { aspectOf, copy, PHASE_1_WINDOWS } from './run';
+
+type ViewModule = typeof import('../../../src/scenes/level/view');
+let viewModule: ViewModule;
+beforeAll(async () => {
+  vi.stubGlobal('navigator', { userAgent: 'node', maxTouchPoints: 0 });
+  viewModule = await import('../../../src/scenes/level/view');
+});
 
 /** A test's own limit: a demo state and its lists, nothing rides the loop. */
 const TEST_MS = 60_000;
@@ -52,5 +59,19 @@ describe('the player\'s Damage numbers word is taken by the scene and decides wh
   it('it is the player\'s word and stands through reset(); a word that is none of the three throws', () => {
     for (const word of DAMAGE_NUMBERS_WORDS) expect(numbered(word, true), `${word}, after reset()`).toEqual(READING[word]);
     expect(() => new SceneModel().setDamageNumbers('no word of the setting')).toThrow(/damage_numbers/);
+  }, TEST_MS);
+
+  it('the view says the word in force (fieldDamageNumbers): the start, each word told, the start again at null, the same after a reset', () => {
+    const scene = new viewModule.LevelView();
+    expect(scene.fieldDamageNumbers()).toBe(damageNumbersWord());
+    for (const word of DAMAGE_NUMBERS_WORDS) {
+      scene.setDamageNumbers(word);
+      expect(scene.fieldDamageNumbers()).toBe(word);
+      scene.reset();
+      expect(scene.fieldDamageNumbers(), `${word}, after reset()`).toBe(word);
+    }
+    scene.setDamageNumbers(null);
+    expect(scene.fieldDamageNumbers()).toBe(damageNumbersWord());
+    scene.destroy();
   }, TEST_MS);
 });
