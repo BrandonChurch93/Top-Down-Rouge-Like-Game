@@ -4,8 +4,6 @@
 //
 //   rules      an event of the contract (src/sim/contract/events.ts: every name of SimEvent, the events
 //              CONTRACT 3 added among them), or a thing told from those events and the run's start alone;
-//   contract3  an event the contract does not carry yet: none since CONTRACT 3 was cut; the word stays for
-//              the next ask;
 //   app        a move of the screens (the pause, a press, a screen that stands), which the rules do not report;
 //   scene      a thing only the picture knows (a drawn prop in view).
 //
@@ -15,7 +13,9 @@ import type { SimEvent } from '../sim/contract/index';
 
 type EventType = SimEvent['type'];
 
-export type TriggerSource = 'rules' | 'contract3' | 'app' | 'scene';
+/** Every word of where a trigger comes from; tests/sound/count.test.ts holds that each is some trigger's. */
+export const TRIGGER_SOURCES = ['rules', 'app', 'scene'] as const;
+export type TriggerSource = (typeof TRIGGER_SOURCES)[number];
 
 export interface TriggerFacts {
   source: TriggerSource;
