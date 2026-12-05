@@ -4,7 +4,7 @@
 // It reads no clock: the still script times the draws from outside the page.
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { settingNumber } from '../../../data/index';
+import { settingNumber, settingNumbers } from '../../../data/index';
 import { addHazard, solidCapsule, solidCircle } from '../../../sim/contract/index';
 import type { AnyShape, Hazard, Shape, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
@@ -16,7 +16,7 @@ import { createLevelScene } from '../index';
 import { GROUND_LAYER, setGroundCapped } from '../view';
 import type { LevelView } from '../view';
 import { install as installWorld, lookFor } from '../../../world/index';
-import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
+import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
@@ -434,6 +434,51 @@ function loadGround(row: string, count: number): Record<string, number | string>
   return { look: GROUND_SHAPE_LOOKS[0]!, count, x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px, r: r * PLACE.round * px, colour: COLOUR.weapon[slot]!, asked: ALPHA.tellFill, most: groundAlphaMax(), pxPerL: px };
 }
 
+/** The rows of the list of R124 as the scene has them: kept so that the red control can empty the list and fill it again. */
+const UNDER_ROWS = [...SHAPES_UNDER_THE_KNIGHT];
+
+/**
+ * For the stills of the knight over his own steel pulse and frost breath (kit/REQUESTS.md R124;
+ * under-knight-still.mjs): the demo state with no hazard and, as the only shapes of the knight's weapons, the
+ * pulse's circle and the breath's sector at the knight as the rules lay them (src/sim/weapons/mutation.ts:
+ * one tick each, the pulse's radius the second number of `mutation_steel_ironclad`, the breath's length and
+ * angle the second and third of `mutation_frost_winter_crown`), then `age` ticks with the shapes gone from
+ * the rules' list, so that the scene lists them kept. `shapes` false lays neither: the picture to hold the
+ * others against. `under` false is the RED CONTROL: the list of R124 emptied on this page alone, which is
+ * the list's own way back (kinds.ts, "To undo: an empty list"), so both shapes are listed over the knight as
+ * before R124. Gives the knight's place and the two reaches in px of the canvas, and whether a painter of
+ * src/world/ answers for each look now.
+ */
+function loadUnderKnight(row: string, age: number, shapes: boolean, under: boolean): Record<string, number | boolean> {
+  const list = SHAPES_UNDER_THE_KNIGHT as (typeof UNDER_ROWS)[number][];
+  list.length = 0;
+  if (under) list.push(...UNDER_ROWS);
+  load('demo', row, 0);
+  const state = need();
+  const tick = state.clock.tick;
+  const { x, y } = state.rider.pos;
+  const [, radius] = settingNumbers('mutation_steel_ironclad');
+  const [, length, angle] = settingNumbers('mutation_frost_winter_crown');
+  state.hazards = [];
+  state.shapes = [];
+  if (shapes) {
+    state.shapes.push({ id: 1, slot: 0, weapon: UNDER_ROWS[0]![0], form: 'base', from: tick, until: tick, phase: 'live', shape: { kind: 'circle', x, y, r: radius! } });
+    state.shapes.push({ id: 2, slot: 0, weapon: UNDER_ROWS[1]![0], form: 'base', from: tick, until: tick, phase: 'live', shape: { kind: 'sector', x, y, rInner: 0, rOuter: length!, dir: state.rider.facing === 1 ? 0 : Math.PI, halfAngle: (angle! * Math.PI) / 360 } });
+  }
+  scene.tick(state, []);
+  state.shapes = [];
+  for (let i = 0; i < age; i++) {
+    state.clock.tick++;
+    scene.tick(state, []);
+  }
+  const v = state.view;
+  const px = Math.max(width / v.w, height / v.h);
+  return {
+    x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px, pxPerL: px, pulsePx: radius! * px, breathPx: length! * px, riderPx: riderRadius() * px,
+    pulsePainted: lookFor('shape', UNDER_ROWS[0]![0], 'base') !== null, breathPainted: lookFor('shape', UNDER_ROWS[1]![0], 'base') !== null,
+  };
+}
+
 /**
  * For the measure of the ground effects' cap (dev/ground-cap.mjs; the lead's order of Dec 3, 2026, 2:51 PM
  * MT): the game's packs entered on this page, as the app enters them at boot and at a level's start
@@ -823,6 +868,7 @@ const sceneDev = {
   loadNeutral,
   loadPoint,
   loadClip,
+  loadUnderKnight,
   /** Takes a hazard off the state in hand (point-still.mjs: the same picture with and without its mark). */
   dropHazard(id: number): void {
     const state = need();
