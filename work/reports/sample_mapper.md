@@ -6,6 +6,45 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LANDRULES rev 26 MERGED with T46's main and RIDING T47: eff87435 (Dec 5, 2026, 7:22 AM MT)
+
+`src/data/MANIFEST.json` not moved by me. The lead, 6:08 AM MT (STATED): "T46 HAS LANDED at 5:59 AM MT, Dec 5:
+main = 5c6048991dc6201c6fff1fdd63265e876e0c529c"; "EVERY BUILDER merges this main into its branch now (a merge,
+never rebase, never force)". 6:15 AM: "eff87435 TAKEN for T47 in b1c2db72s place, on b1c2db72s whole run and
+this merges tsc (your pick YES)". 7:03 AM: "T47 IS CUT at 7:00 AM MT: trial/t47
+967c59379856ebc2b65d4579ca44dd50a3b15830 ... YOUR hand-in rides: eff87435."
+
+- agent/land-rules-weapon eff87435a4cab43af403cff9f18d54ef9ea283dc: a merge of b1c2db72 and main 5c604899,
+  merged clean, the trailer once on the merge commit. MEASURED: it differs from that main by two paths, by
+  name (`src/sim/enemies/glamour.ts`, `tests/sim/enemies/glamour.weapon.test.ts`); tsc 0; my 7 test files
+  221 of 221.
+- DID A FILE OF MINE MOVE IN T46: none by another hand. MEASURED by git ls-tree: main's `glamour.ts` and
+  `glamour.hounds.test.ts` are my rev 25's (5eecc884) blobs; `formation.ts` and `ruleland.ts` did not move.
+- WHOLE RUN ALONE on eff87435, MEASURED, 6:10:05 to 7:17:42 AM MT (no other test, build or tree beside it; I
+  read its log and the process list five times, nothing more): npm test exit 0; 1,232 of 1,232 files;
+  20,476 tests (20,380 passed, 0 failed, 6 of the passed expected fails, 79 skipped, 17 todo); 4,023.24 s;
+  tsc 0; npm run build 0. Disk 2,015 M free at the start, 1,932 M at the end (68 M under the 2 G bar at the
+  end; no "No space left" in the log). It ended after the cut; the rev rode the cut on b1c2db72's whole
+  run, by the lead's YES.
+- SEEN, not mine, no fault called: `tests/sound/deaf.test.ts` was the last file standing, one process at
+  full work for 17:55 by ps at 7:16 AM, green at about 7:17. Its rides run where the file is read (l.141),
+  outside any test, so no test's time limit covers them. My whole run grew from 51:46 (b1c2db72) to 67:37 on
+  this main; how much of that is this file is UNKNOWN (not timed alone). Named to the lead at 7:18 AM.
+
+ROWS that came by mail while the run stood (none built yet):
+- The enemies' builder, 6:29 AM MT (STATED, by its reading, not run): the copy's `own.formedAt`
+  (`glamour.ts`, set where the copy is laid, read by `formed`) is not shifted while its carrier is frozen or
+  stunned; the step is (`ai.ruleStep`, the module's standStill). MEASURED by my reading of eff87435: so it
+  is; the rule's `tick` writes `formedAt` once and nothing moves it. The plan: BALANCE-build.md l.94 (LR80),
+  "When a regular or an elite freezes, its body and all its clocks stop"; ENEMIES-behaviours.md l.595 names
+  the 0.25 s of the outline and says nothing of a freeze inside it. MY PICK for T48, to be put to the lead:
+  the outline's threading in is a clock of the body (it is the body's own show, and the copy "matches the
+  carrier's approach gait"), so it stands while a regular or an elite is held; a giant's is the boss's.
+- The contract's builder, 6:17 AM MT (STATED): its a10a0c03 (in T47) names `weaponTouched` of `glamour.ts`
+  the one reader of `state.shapes`, held by `tests/sim/contract/shapes-one-reader.test.ts`; for T48 it
+  builds `shapeHits(state, ctx, shape)` (`src/sim/contract/shapes.ts`) and I ask it in place of `hitbox`'s
+  three guesses. My read of the list stays. No second file of mine reads the list.
+
 ## LANDRULES rev 27, BEGUN and not handed in: the two giants in the real loop (Dec 5, 2026, 5:33 AM MT)
 
 `src/data/MANIFEST.json` not moved by me. Tests only; no line of src. Branch agent/land-rules-giant-loop
