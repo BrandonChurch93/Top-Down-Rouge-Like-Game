@@ -6,6 +6,7 @@ import type { HandCard, State } from '../../sim/contract/index';
 import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import { needOf } from '../own-words';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
 import { bodyLines, partnerItems, partnerLine } from '../card-lines';
@@ -69,7 +70,7 @@ const HAIR = 1 / 100;
 /** The head of a card of the file as the file holds it: its name's box and how the name is set, its element's pill where it has one, its rank words' box. */
 interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined }
 
-interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
+interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
 
 /** The foot rule lies under the body (the upright forms), not beside it (the sideways phone's row). */
 function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
@@ -114,6 +115,7 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
     statHeight: parts.find((k) => / stat \d+$/.test(k.name))?.box?.[HEIGHT], descLines: parts.find((k) => / description$/.test(k.name))?.lines, footLine,
     pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths,
     drawn: (el, size) => sizeAt(el, file, size),
+    need: (el) => needOf(el, file),
   };
 }
 
@@ -252,8 +254,28 @@ function pillWidth(key: string, pattern: LayoutElement, form: CardForm): number 
  * BESIDE THE NAME (the two phones): the pill at the end of the name's line; the name is as wide as the pill
  * and the gap before it leave. A pill that goes gives the name its width back.
  * Where the place's sample is of the card's own kind only the word and the pill's width change.
+ * THE NAME'S LINES, where the pill stands under the name: the name's box is as high as the lines the card's own
+ * name takes in it (the faces' widths, src/ui/own-words.ts `needOf`; the composed cards hold a name of two lines
+ * so: RULES.md l.86, "a name that does not hold on one line takes two"), the head centred as before, so the pill
+ * never lies on a name's second line. Where the widths are not told yet the box stands as the file has it, and
+ * the page lays the screen again when they come (src/app/game.ts `widthsOwed`). Beside the name (the phones) the
+ * name's box stands as the file has it: there a second line would ask the row itself to grow.
  */
 function layElement(card: LayoutElement, p: ReturnType<typeof cardParts>, key: string | null, form: CardForm): void {
+  const laid = layPill(card, p, key, form);
+  if (!laid.under) return;
+  const name = p['name'];
+  const box = boxOf(name);
+  const need = name === undefined ? null : form.need(name);
+  if (name === undefined || box === undefined || need === null || Math.abs(need.height - box[HEIGHT]) <= HAIR) return;
+  const more = need.height - box[HEIGHT];
+  name.box = [box[X], box[Y] - more / 2, box[WIDTH], need.height];
+  name.lines = Math.max(name.lines ?? 1, need.lines);
+  for (const line of [laid.pill, p['rankWords'], p['rank']]) if (line?.box !== undefined) line.box = line.box.map((v, i) => (i === Y ? v + more / 2 : v));
+}
+
+/** The pill of `layElement`, laid or taken off: the pill that shows (if one does), and whether the head's lines stand one under the other. */
+function layPill(card: LayoutElement, p: ReturnType<typeof cardParts>, key: string | null, form: CardForm): { pill: LayoutElement | undefined; under: boolean } {
   const name = p['name'];
   const nameBox = boxOf(name);
   const own = p['kind'];
@@ -273,18 +295,21 @@ function layElement(card: LayoutElement, p: ReturnType<typeof cardParts>, key: s
     for (const line of [p['rankWords'], p['rank']]) if (line?.box !== undefined) line.box = line.box.map((v, i) => (i === Y ? v + down : v));
   };
   const beside = (pill: Box, of: Box): boolean => pill[Y] < of[Y] + of[HEIGHT] - HAIR;
-
   if (key === null) {
-    if (own === undefined) return;
+    if (own === undefined) {
+      // A card without a pill in a place without one: its form is the form of the file's card with a pill whose name is set as its own.
+      const of = like(form.heads.filter((h) => h.pill?.box !== undefined));
+      return { pill: undefined, under: of !== undefined && of.align === name?.align && !beside(of.pill!.box as Box, of.name) };
+    }
     own.hidden = true;
-    if (name === undefined || nameBox === undefined || ownBox === undefined) return;
-    if (beside(ownBox, nameBox)) { name.box = [nameBox[X], nameBox[Y], ownBox[X] + ownBox[WIDTH] - nameBox[X], nameBox[HEIGHT]]; return; }
+    if (name === undefined || nameBox === undefined || ownBox === undefined) return { pill: undefined, under: false };
+    if (beside(ownBox, nameBox)) { name.box = [nameBox[X], nameBox[Y], ownBox[X] + ownBox[WIDTH] - nameBox[X], nameBox[HEIGHT]]; return { pill: undefined, under: false }; }
     const rankWords = boxOf(p['rankWords']);
-    if (rankWords === undefined) return;
+    if (rankWords === undefined) return { pill: undefined, under: true };
     const plain = like(form.heads.filter((h) => h.pill === undefined && h.rankWords !== undefined));
     const kept = plain === undefined ? ownBox[Y] - endOfName : plain.rankWords![Y] - (plain.name[Y] + plain.name[HEIGHT]);
     spread(-(rankWords[Y] - endOfName - kept) / 2);
-    return;
+    return { pill: undefined, under: true };
   }
 
   if (own !== undefined && ownBox !== undefined) {
@@ -297,11 +322,13 @@ function layElement(card: LayoutElement, p: ReturnType<typeof cardParts>, key: s
       const x = ownBox[X] + ownBox[WIDTH] - width;
       own.box = [x, ownBox[Y], width, ownBox[HEIGHT]];
       name.box = [nameBox[X], nameBox[Y], x - gap - nameBox[X], nameBox[HEIGHT]];
-    } else own.box = [ownBox[X] + (ownBox[WIDTH] - width) / 2, ownBox[Y], width, ownBox[HEIGHT]];
-    return;
+      return { pill: own, under: false };
+    }
+    own.box = [ownBox[X] + (ownBox[WIDTH] - width) / 2, ownBox[Y], width, ownBox[HEIGHT]];
+    return { pill: own, under: nameBox !== undefined };
   }
   const from = like(form.heads.filter((h) => h.pill?.box !== undefined));
-  if (from === undefined || name === undefined || nameBox === undefined) return;
+  if (from === undefined || name === undefined || nameBox === undefined) return { pill: undefined, under: false };
   const pill = structuredClone(from.pill!);
   const sample = pill.box as Box;
   pill.name = `${card.name.replace(/^card /, '')} kind`;
@@ -310,7 +337,8 @@ function layElement(card: LayoutElement, p: ReturnType<typeof cardParts>, key: s
   delete pill.vars;
   delete pill.hidden;
   const width = pillWidth(key, pill, form);
-  if (beside(sample, from.name)) {
+  const under = !beside(sample, from.name);
+  if (!under) {
     const gap = sample[X] - (from.name[X] + from.name[WIDTH]);
     const x = nameBox[X] + nameBox[WIDTH] - width;
     pill.box = [x, nameBox[Y] + sample[Y] - from.name[Y], width, sample[HEIGHT]];
@@ -327,6 +355,7 @@ function layElement(card: LayoutElement, p: ReturnType<typeof cardParts>, key: s
     pill.box = [middle - width / 2, endOfName - down + over, width, sample[HEIGHT]];
   }
   card.children = [...kids(card), pill];
+  return { pill, under };
 }
 
 function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found = false): void {
