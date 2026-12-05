@@ -49,7 +49,7 @@ import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
-import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture } from './ice-painted';
+import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as BIG_LINES } from '../big/index';
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
@@ -61,6 +61,24 @@ const bareFrames: FrameBook = (name) => (name.includes('/edge-') ? null : frameI
 /** The page's packs without the painted ice's pieces (../ice.ts, GLASS): a painter handed this book lays the ice of code, as the game does where its shared pack holds no piece. */
 const codeFrames: FrameBook = (name) => (name.startsWith(`${GLASS.part}/`) ? null : frameInfo(name));
 const isGlass = (name: string): boolean => name.startsWith(`${GLASS.part}/`);
+/**
+ * TAKE 3 STANDING FOR THE CLUSTERS, NOTHING CUT (./ice-painted.ts, TAKE3; IceLever.take): the page's packs, but each
+ * of the three clusters of the game's lay (GLASS.behind, in their order) is told by the size of the take's piece of
+ * that place, its foot's middle as the cut piece's own. A painter handed this book lays the game's own lay round
+ * the take's shapes; the page's sink then draws the take's piece for the name (takeName).
+ */
+const takeFrames: FrameBook = (name) => {
+  const n = (GLASS.behind as readonly string[]).indexOf(name.slice(GLASS.part.length + 1));
+  const cut = frameInfo(name);
+  if (!name.startsWith(`${GLASS.part}/`) || n < 0 || cut === null) return cut;
+  const p = takeCluster(n);
+  // as high as the cut piece of that name stands in the pack, its breadth by the take's own shape: the lay reads the shape alone
+  return { wL: cut.hL * (p.w / p.h), hL: cut.hL, ax: cut.ax, ay: cut.ay };
+};
+const takeName = (name: string): string => {
+  const n = (GLASS.behind as readonly string[]).indexOf(name.slice(GLASS.part.length + 1));
+  return name.startsWith(`${GLASS.part}/`) && n >= 0 ? takeCluster(n).name : name;
+};
 
 /** The game's own way in: the painters named by `installBodies`, the packs entered by the sheets' `enter`. */
 async function load(): Promise<{ named: number; entered: string[]; pxPerL: number }> {
@@ -80,6 +98,8 @@ function pageBody(b: (typeof PAINTED)[number]) {
   const bare = regularPainter(body, bareFrames);
   /** The same body with the ice of code, whatever the page's packs hold (the sheets set it beside the painted ice). */
   const code = regularPainter(body, codeFrames);
+  /** The same body with the third take's pieces standing for the clusters (takeFrames): a sheet's alone, nothing cut. */
+  const take = regularPainter(body, takeFrames);
   /** The same body as a veteran (LR202), for the strip of the veteran ring: no line of the register is one yet. */
   const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), frameInfo) : null;
   // the body's own first card: a regular's Hook or Cut-in, an elite's own (its role's elite card stands first)
@@ -93,7 +113,7 @@ function pageBody(b: (typeof PAINTED)[number]) {
     return a.state === 'move' ? {} : { state: a.state, until: now + a.left, card: hook.card };
   };
   const hooking: WorldPainter = (it, s) => real({ ...it, ...hookMoment(it.id, s.now ?? 0) } as WorldItem, s);
-  return { ...b, elite: b.elite === true, body, real, bare, code, veteran, hook, cycle, hooking };
+  return { ...b, elite: b.elite === true, body, real, bare, code, take, veteran, hook, cycle, hooking };
 }
 const BODIES = PAINTED.map(pageBody);
 /** A body by its part, or by its id (the regular, which stands first). */
@@ -804,7 +824,7 @@ type IceMode = keyof typeof ICE_LAYS;
  *   alone (THE FALLBACK the lead named on Dec 4, 2026, 3:14 PM MT: "the cluster at 25 in 100 over a mark"; the probe of the row
  *   before the feet): columns of a sheet and a measure's own, NOT BUILT.
  */
-type IceLever = { tall?: boolean; wash?: number; washOnMark?: 'half'; drop?: string[]; see?: number; thin?: { pieces: string[]; see: number; ids?: number[] }[] };
+type IceLever = { tall?: boolean; wash?: number; washOnMark?: 'half'; drop?: string[]; see?: number; thin?: { pieces: string[]; see: number; ids?: number[] }[]; take?: 3 };
 /** The cluster the game laid behind one body: the piece, its height and breadth in L, the ice's box's breadth and height, whether its breadth was pressed (its shape not kept). */
 type TallSaid = { id: number; piece: string; highL: number; wideL: number; boxWL: number; boxHL: number; pressed: boolean };
 /**
@@ -863,6 +883,12 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
   /** `more.painted`: the painted piece's room is counted in every mode's still, so that the stills of the sheet that sets it beside the game's ice are of one size. */
   const withPainted = mode === 'painted' || mode === 'held' || mode === 'glass' || more.painted === true;
   if (withPainted) { await loadPaintedIce(1); await loadPaintedIce(2); }
+  /** `more.lay.take`: the third take's pieces stand for the clusters (takeFrames), nothing cut: the bodies' painter's bodies alone. */
+  const taken = more.lay?.take === 3;
+  if (taken) {
+    if (big) throw new Error("the third take is laid behind the bodies' painter's bodies alone");
+    await loadPaintedIce(3);
+  }
   /** The page's own, for a measure alone (`more.norim`): the same still without the elite's rim (the rim is the body's shape laid in the rim's colours: neither the veil's nor a hit's white stands in a still of a held body). */
   const isRim = (name: string, tint: number): boolean => name.includes('/flash-') && !isVeil(name, tint);
   type Call = { shape: 'box' | 'tri'; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
@@ -887,7 +913,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
     const other = amongBody !== null && n === more.among!.at ? amongBody : null;
     const small = other ?? smallAsked;
     const form = other !== null ? more.among!.form : formAsked;
-    const painter: WorldPainter = other !== null ? other.real : painterAsked;
+    const painter: WorldPainter = taken ? small!.take : other !== null ? other.real : painterAsked;
     const codePainter: WorldPainter = other !== null ? other.code : codePainterAsked;
     /**
      * THE THAW (`more.thaw`; ../ice.ts, thawMarkOf; BUILD-56 point 1), `thawTick` ticks after the hold's end (0: the thaw's own tick): the
@@ -969,13 +995,13 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
         if (as === 'built' && name.startsWith(`${GLASS.part}/cluster-`)) {
           clusters++;
           if (saying) {
-            const p = frameInfo(name);
+            const p = (taken ? takeFrames : frameInfo)(name);
             said = { id, piece: name.slice(GLASS.part.length + 1), highL: Math.abs(sy), wideL: Math.abs(sx), boxWL: 0, boxHL: 0, pressed: p !== null && Math.abs(sx) / Math.abs(sy) < (p.wL / p.hL) * (1 - PRESSED_BY) };
           }
         }
         if (isVeil(name, tint)) veiled = true;
         else if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) own = { name, x: x0, y: y0, sx, sy, rot, alpha };
-        if (as === 'built' || as === 'code' || as === 'wash' || as === 'held' || as === 'glass' || !isVeil(name, tint)) out.picture(name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
+        if (as === 'built' || as === 'code' || as === 'wash' || as === 'held' || as === 'glass' || !isVeil(name, tint)) out.picture(taken && as === 'built' ? takeName(name) : name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
       },
     } as unknown as WorldSink;
     const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned, speed: 0 } as WorldItem;
