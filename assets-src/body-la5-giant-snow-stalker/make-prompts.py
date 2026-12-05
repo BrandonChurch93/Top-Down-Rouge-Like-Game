@@ -18,6 +18,11 @@ POUNCE = ('Strike poses (2 per pounce, 3 beats): 1. Travel pose: full-stretch le
           'bared, eyes blazing. 2. Impact pose: snapping bite-and-rake touchdown into a 0.15 s spring crouch (or skid on the '
           'third pounce), amber eyes bright')
 
+RULED_LIGHT = ("The coat is the same dark slate grey with a charcoal back in every figure of the sheet, never an overall paler "
+               "grey. In every pose a paler light, a soft cool grey, lies along the top line of the back, over the near "
+               "shoulder and down the front of each near leg, so that the back, the shoulder and the near legs each read "
+               "apart from the dark coat around them when the figure is seen very small.")
+
 BODY = {
     'id': 'enemy_la5_giant_snow_stalker', 'name': 'Giant Snow Stalker', 'land': 5, 'landName': 'Frostpeak Pass',
     'giantOf': 'Pack Flanker',
@@ -103,6 +108,8 @@ BODY = {
                        "straight out behind."),
             ('move-3', "The landing: both forepaws set down wide on the ground line under the chest, the shoulders "
                        "taking the weight, the hind legs swinging forward under the belly just off the ground.")),
+          again={2: "Mind this above all, since the last try got it wrong: in the last try the coat changed from figure to "
+                    "figure, dark in the first two and an overall paler grey in the last two. " + RULED_LIGHT},
           gait='Run',
           sheetNote="In the keys of the run a paw that is off the ground stands only a little above the ground line.",
           pick='three keys of the lope (gathered, the spring, the landing); the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624).'),
@@ -151,7 +158,13 @@ BODY = {
                          "pulled in, the head up and the jaws snapping shut at the air, the eyes wide."),
             ('flinch-2', "Flinch two, the claws dig in: down again on all four paws, the hind legs bent hard and braced "
                          "far back, the body low, the head low and forward, glaring.")),
-          pick='two keys, the card\'s two poses.'),
+          pick='two keys, the card\'s two poses.',
+          again={2: "Mind this above all, since the last try got it wrong: in the last try flinch one sat upright on its "
+                    "haunches like a begging dog, the back standing straight up and the forepaws dangling. Flinch one "
+                    "stays long and low: it skids BACKWARD, the hindquarters dropped almost onto the ground line, the "
+                    "back sloping up only gently from the rump to the shoulders, both forelegs stretched stiff out in "
+                    "front with the forepaws just off the ground line, the head jerked up and back and the jaws "
+                    "snapping at the air. The figure is as long as image 1 and only a little taller."}),
         P('cutin-tell', 'the wind-up of the inherited Giant Cut-in', [(194, 'Tell poses (3): 1. Drops chest flat onto the snow, haunches bunched high, ears pinned back and amber eyes locked down the lane. 2. Hind claws dig deep furrows into the crust, fangs bared wide, tail straight behind, eyes burning. 3. Held coiled spring crouch vibrating with breath mist, muzzle pointed straight down the filled lane, amber eyes fierce')],
           B("These three are the wind-up of a pounce toward the right; it stays in one place, and each pose is a clearly "
             "different silhouette from the one before.",
@@ -183,7 +196,11 @@ BODY = {
                                  "the side."),
             ('cutin-recovery-3', "Recovery three: the low prowling stance of image 1, the head turned back over the "
                                  "near shoulder toward the left.")),
-          pick='three keys, the card\'s three poses.'),
+          pick='three keys, the card\'s three poses.',
+          again={2: "Mind this above all, since the last try got it wrong: in the last try the coat grew paler from figure "
+                    "to figure, and the last two figures were turned toward the camera. Every figure here has exactly "
+                    "the dark slate coat of image 1, as dark as image 1, and every body is seen from the same side as "
+                    "image 1; only the head turns, and only a little."}),
         P('pounce-tell', 'the wind-up of Pounce Chain', [(195, 'Tell poses (3 per pounce): 1. Pivots sharply on the forepaws to face the rider\'s new bearing, haunches dropping low, amber eyes locking. 2. Haunches coil tight with snow kicking from the hind claws, jaws parting wide, eyes burning orange. 3. Held taut spring poise at the back of the filled lane, dorsal mane bristling, amber eyes fierce')],
           B("These three are the wind-up of one pounce of a chain of three; it stays in one place, and each pose is a "
             "clearly different silhouette from the one before and from the wind-up of its single pounce: the chest never "
@@ -231,6 +248,15 @@ BODY = {
           pick='three keys, the card\'s three poses: the last is the low remains the code fades; the spray of frost fur, the mist and the fade are laid by code and by the effects, not painted into a key.'),
     ],
 }
+
+# The lead's ruling of Dec 4, 2026, 8:22 PM MT on what the sheets ask (no change of the look): the tail low and close
+# unless a pose says where it is; the eyes large and bright (both in `whole` already); AND a paler light along the
+# back, the shoulder and the near legs, so the drawing inside the coat reads at the game's size. It is asked of every
+# sheet that was not yet taken when it was ruled, as the sheet's note; the lope (t1_move, taken at 8:20 PM MT, before
+# the ruling) is asked it as the last paragraph of its second take, so its first take's prompt stays as it was sent.
+for piece in BODY['pieces']:
+    if piece['piece'] != 'move':
+        piece['sheetNote'] = (RULED_LIGHT + ' ' + piece.get('sheetNote', '')).strip()
 
 if __name__ == '__main__':
     plan = prepare(BODY, HERE)

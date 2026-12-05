@@ -25,6 +25,18 @@ import { parseTsv } from './util.mjs';
 
 export class SoundEndError extends Error {}
 
+/**
+ * The triggers of the list that wait: named by no line that starts a cue and by no end of a loop. Such a row
+ * is told by no one (the lead's ruling of Dec 4, 2026, 11:03 PM MT, row O1324 of the mapper: the word of a
+ * contract not yet written leaves the data); the build stops on it (pipeline/lib/build.mjs).
+ */
+export function triggersThatWait(triggers, ends) {
+  const named = new Set();
+  for (const lines of Object.values(triggers.cues)) for (const l of lines) named.add(l.trigger);
+  for (const lines of Object.values(ends.ends)) for (const l of lines) named.add(l.trigger);
+  return triggers.triggers.map((x) => x.name).filter((name) => !named.has(name));
+}
+
 const HEADER = ['kind', 'cue', 'name', 'value', 'plan_line'];
 const KINDS = ['takenBy', 'lastsAs', 'endedBy', 'endedByMoment', 'whileLordLives', 'cutAtLock', 'weaponEnd', 'weaponLast', 'riderStops'];
 /** The kinds whose row carries a value. */
@@ -105,8 +117,7 @@ export function readSoundEnds(cues, triggers, plan, where, kitCards) {
       case 'scene.propInView': return ['while the rider is near the drawn prop', [pair('scene.propOutOfView', start.key), RUN_ENDS]];
       case 'ringLocked':
       case 'ringLocked.land': return ['from ring lock to the boss\'s death, or the ring\'s fall without one', [pair('bossKilled', ANY), pair('ringFell'), RUN_ENDS]];
-      case 'ringLocked.lord':
-      case 'lordRingLocked': return ['from ring lock to the last hit on the lord', [pair('lordKilled', start.key), RUN_ENDS]];
+      case 'ringLocked.lord': return ['from ring lock to the last hit on the lord', [pair('lordKilled', start.key), RUN_ENDS]];
       case 'app.goldCount': return ['while a gold figure is counting', [pair('app.goldCount', W.end)]];
       case 'enemySpawned.body': { const t = hand('takenBy', cue); return [t ? 'the last body of the kind is gone, or the loop that takes its place starts' : 'the last body of the kind is gone', [pair('lastGone.body', first), ...(t ? [pair('bossBeat', first, t.value)] : []), RUN_ENDS]]; }
       case 'enemySpawned.form': return ['the last body of the form is gone', [pair('lastGone.form', first), RUN_ENDS]];

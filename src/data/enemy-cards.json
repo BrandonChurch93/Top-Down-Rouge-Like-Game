@@ -633,7 +633,9 @@
             }
           ],
           "raw": "1.40 L wide, straight from entry edge to the opposite camera boundary sampled at lock. `crow_sweep_travel_rate` is 8.00 L per 1.15 s regardless of viewport; crossing time is the locked distance divided by that speed. Front band depth 0.45 L; it slides inside the printed lane and deals Graze. S1 wingbeats burst out; S2 flat wing silhouette stretched along travel; S3 upsweep; loop S1 to S3 across the crossing at `crow_sweep_pose_rate_per_s` 11 painted frames/s.",
-          "settings": []
+          "settings": [
+            "crow_sweep_pose_rate_per_s"
+          ]
         },
         "Tell": {
           "measures": [],
@@ -4135,7 +4137,9 @@
             }
           ],
           "raw": "Introduce the new regular on its own and keep its introductory form plain. From minute 3, show the tougher version of one previously learned role at a time. `tier_first_beat_s` 18 s prevents two recolours from being introduced together. The tougher forms preserve the silhouette, pose, shape family, basic counter and any retained push; repaint one visible secondary material edge so they do not read only through colour. Changes are in each card.",
-          "settings": []
+          "settings": [
+            "tier_first_beat_s"
+          ]
         },
         "Levels 1 to 3": {
           "measures": [],

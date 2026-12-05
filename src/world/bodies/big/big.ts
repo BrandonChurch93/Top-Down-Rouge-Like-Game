@@ -204,6 +204,8 @@ const TREMBLES_A_HOLD = 3;
 const HUNCH_SHARE = 1 / 2;
 /** The recoil of a hit, where the flinch keys do not show: half the limit, gone by the flinch's end. */
 const RECOIL_SHARE = 1 / 2;
+/** The shares that say how far off its painting a key is ever drawn: src/world/bodies/big/top.ts reads them for a body's one top. */
+export const BIG_SHARES = { breath: BREATH_SHARE, walkLean: WALK_LEAN_SHARE, load: LOAD_SHARE, tremble: TREMBLE_SHARE, recoil: RECOIL_SHARE } as const;
 /**
  * Longest holds in one breath of a body that holds one key (the opening; a strike of one key). PICK
  * (ENEMIES-bosses.md l.219: "Every hold has small motion (breath ...), so no picture stands frozen longer than"

@@ -33,11 +33,12 @@ import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kit
 import { addHazard, enemyById, wholeOf } from '../contract/index';
 import type { BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
+import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
 import { angleTo, chord, dist, flownPart, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, isTick, seamsOf } from './role';
+import { addPart, fadePart, fallBegins, isTick, sayFall, seamsOf } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -45,6 +46,17 @@ export const SKYLORD_KEY = 'skylord';
 
 /** The land's regular the Skylord calls (l.421 "the land's Fliers"), by the roster's word for its behaviour. */
 const HELPER_BEHAVIOUR = 'Flier';
+
+// The moments of the Skylord that no attack's beat carries (beats.ts, sayMoment), each named here once by
+// its cue of the plan's sound list; each is said for a body the data keys it to, for no other.
+/** The Battlement Gargoyle's block falls toward its ring. */
+const BLOCK_FALL = 'B543';
+/** The rest after a Block Drop: the Battlement Gargoyle tears a new block free; the Hollowmoon Owl strips a new log free. */
+const NEW_BLOCK = 'B544';
+const NEW_LOG = 'B642';
+/** The flight of the stronger form's body, a loop: the Battlement Gargoyle's four wings, the Seraph's eight. */
+const FOUR_WINGS = 'B045';
+const EIGHT_WINGS = 'B391';
 
 export type SkylordAttack = 'drop' | 'swoop' | 'call' | 'cross';
 
@@ -1164,6 +1176,24 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     hazard.shape = flownPart(rollLine(roll), wide, rollAlong(roll, tick - 1), rollAlong(roll, tick));
   }
 
+  /**
+   * "then a falling whoosh" (l.442): of the block of a Block Drop that has locked, the body's own cue of its
+   * fall and the family's of a dropped thing (role.ts, sayFall), each on the tick its fall's cue begins
+   * (role.ts, fallBegins): the block is over the ring from the lock ("the block's shadow grows inside it as
+   * the fill closes") and "lands" at the strike's end (l.444). A drop whose mark is gone before it lands (a
+   * Rise again) says nothing more.
+   */
+  function blockFalls(state: State, ctx: Ctx, own: SkylordOwn, body: Enemy): void {
+    if (own.attack !== 'drop' || (own.phase !== 'tell' && own.phase !== 'strike')) return;
+    const hazard = state.hazards.find((h) => h.id === own.hazard);
+    if (!hazard) return;
+    const tick = state.clock.tick;
+    // The lock's tick is the tell's first (own.from); in the strike it is past, and was asked in the tell.
+    const from = own.phase === 'tell' ? own.from : null;
+    if (fallBegins(ctx, BLOCK_FALL, tick, from, hazard.endAt)) sayMoment(ctx, body, BLOCK_FALL);
+    sayFall(ctx, body, tick, from, hazard.endAt);
+  }
+
   /** The drum halts where it is on this tick, the kit's block from here; the lane of a block that has not landed is taken off. */
   function haltRoll(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = skylordOwn(fight);
@@ -1183,6 +1213,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.phase = 'flight';
     own.from = tick;
     own.until = tick + ctx.ticks(kitFor(state, ctx).drop.flightS);
+    // PICK (l.425 "rest (it flies to the ring wall and tears a new block from it, 1.2 s ...)" and the cues'
+    // "the rest after S2 Block Drop (1.2 s, every loop)" name no tick of the rest): the tick the rest begins.
+    sayMoment(ctx, body, NEW_BLOCK, NEW_LOG);
     // The place of the ring's wall, or the place inside the map's walls nearest it (inWalls).
     own.goal = { ...inWalls(state, wallNear(fight, body, own.aim), body.radius) };
   }
@@ -1420,6 +1453,10 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       });
       // It comes in flying (l.417), and its body says so from the fight's first moment (aloft).
       aloft(skylordOwn(fight), body, 'air');
+      // The stronger form's flight is its own loop, "the whole fight ... in place of" the plain form's
+      // (game-plan/sound/cues.tsv, gargoyle_second_wings; seraph_eight_wings "while the Dread form flies and
+      // rests"): said once, as the fight begins.
+      if (skylordOwn(fight).strong) sayMoment(ctx, body, FOUR_WINGS, EIGHT_WINGS);
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
@@ -1444,6 +1481,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         }
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'toMiddle' && tick >= own.until) next(state, ctx, fight, body);
+        blockFalls(state, ctx, own, body);
         act(state, ctx, fight, body);
       });
     },
