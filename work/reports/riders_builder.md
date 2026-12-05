@@ -3,6 +3,28 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-Z: THE TABLE AT THE GATE MADE ANEW ON T46'S DATA SET (Dec 5, 2026, 4:09 AM MT)
+
+The table ruling (row O1370) and the lead's word of 3:39 AM MT: bots/out/LA1.1.md made anew on the data set d9acfedf
+as ONE child of RIDERS-Y f86741c7. This commit holds the table and this entry. src/data/MANIFEST.json does not move.
+
+MEASURED, 3:37:30 to 4:08:54 AM MT on f86741c7, nothing beside it on my machine: `node bots/run.mjs --level LA1.1
+--seeds 20 --out bots/out/LA1.1.md`: exit 0, "bots: PASS  60 of 60 rides reached an end without error; the table
+was not compared (no --check)", 1,882.0 s of wall time.
+
+MEASURED by my own compare of the table against the one of the union's head (data 0f26f690), commits taken out: two
+lines differ of 286: line 3 (the data set's hash) and line 11 (the words "The tree holds main 739c642a", before
+f66c178e). Every reading of every row, every clear and every time stands.
+
+THE THREE LINES (MEASURED from the 60 replay files of out/work/bots/LA1.1/, each of data d9acfedf, build f86741c74):
+- cleared: none 19 of 20, expected 19 of 20, all 20 of 20;
+- fell: none and expected on seed 3, death at tick 13,578;
+- the median time of a clear (end tick over the step rate): none and expected 11:08 (10:38 to 12:57), all 10:34
+  (10:23 to 11:03).
+
+NOT DONE at this commit: `npm run bots -- --check` on it with the 320 level rides (run after the mail; its last line
+follows). OWED IN T47: one vitest that holds the table's data-set line to the tree's, red first.
+
 ## RIDERS-Y: THE THREE STORED RIDES MADE ANEW ON T46'S UNION (Dec 5, 2026, 3:36 AM MT)
 
 The lead's order of 3:24 AM MT: the stored rides of replays/ made anew as ONE child of origin/trial/t46
