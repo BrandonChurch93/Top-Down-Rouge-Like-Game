@@ -207,6 +207,15 @@ export function bossChargePoseRate(): number {
 }
 
 /**
+ * Poses a second of a boss that rides at Run (the Runner: game-plan/boss-cards/LA1-borderland-keep.md l.158, "a
+ * boar at Run with Sprint bursts"). PICK (no line gives a boss's run a rate of its own): the regular's rate at
+ * the gait Run, as the walk's and the charge's above; in a burst the Sprint's (bossChargePoseRate).
+ */
+export function bossRunPoseRate(): number {
+  return regularClipTable().movePoseRate.Run;
+}
+
+/**
  * The share of the shared shadow's frame a boss wears. PICK (the same row Boss, "As regular"; game-plan/
  * BALANCE-feel.md l.222 gives the one shadow of every enemy): as wide as the body is drawn, as
  * /root/bodies_builder's painter lays a regular's (its drawn length over the shadow's width) and as a giant of

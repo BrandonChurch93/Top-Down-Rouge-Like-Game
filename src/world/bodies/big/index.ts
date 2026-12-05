@@ -19,6 +19,7 @@ import { GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
 import { BADGER_PART, badgerBody } from './badger';
 import { elitePainter } from './elite';
+import { FOX_PART, foxBody, saddleRiseL } from './fox';
 import { GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
 import { GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
 import { GIANT_GOLEM_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
@@ -104,6 +105,7 @@ function badgerOnce(): BigBody {
 }
 
 const warchiefOnce = once(() => warchiefBody(WARCHIEF_PART));
+const foxOnce = once(() => foxBody(FOX_PART));
 let standard: StandardBody | null = null;
 function standardOnce(): StandardBody {
   standard ??= standardBody(STANDARD_PART);
@@ -132,6 +134,7 @@ const QUARRELMASTER = partKeys(QUARRELMASTER_PART);
 const BADGER = partKeys(BADGER_PART);
 const WARCHIEF = partKeys(WARCHIEF_PART);
 const STANDARD = partKeys(STANDARD_PART);
+const FOX = partKeys(FOX_PART);
 
 /** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
 export const LINES: readonly BodyLine[] = [
@@ -158,6 +161,8 @@ export const LINES: readonly BodyLine[] = [
   { pack: WARCHIEF.pack, look: WARCHIEF.look, form: WARCHIEF.form, painter: (frames: FrameBook) => bigPainter(warchiefOnce(), frames) },
   // his standard: a part of the boss, of his look under the rules' form `part`, laid as an item of its own (./standard.ts)
   { pack: STANDARD.pack, look: STANDARD.look, form: STANDARD.form, painter: (frames: FrameBook) => standardPainter(standardOnce(), frames) },
+  // the Fox Plunder-Rider: the rider's layer over the galloping boar, and whole baked keys (./fox.ts; BigPose.over)
+  { pack: FOX.pack, look: FOX.look, form: FOX.form, painter: (frames: FrameBook) => bigPainter(foxOnce(), frames) },
 ];
 
 /** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
@@ -179,6 +184,7 @@ export const WAITING: readonly WaitingLine[] = [
   { look: BADGER.look, form: BADGER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
   { look: WARCHIEF.look, form: WARCHIEF.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
   { look: STANDARD.look, form: STANDARD.form, why: 'the pack la1 on disk was made before its part stood: it holds none of its frames' },
+  { look: FOX.look, form: FOX.form, why: 'the pack la1 on disk was made before his laying code stood: it holds none of his frames' },
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
 
@@ -221,6 +227,11 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   { part: WARCHIEF_PART, keys: WARCHIEF, radiusL: () => warchiefOnce().radiusL, deathTicks: () => deathTicks(warchiefOnce().clips), topL: () => partWholeTopL(WARCHIEF_PART) },
   // the standard stands as painted, by no squash and no lean (./standard.ts); it has no death of its own: no death key, no death box
   { part: STANDARD_PART, keys: STANDARD, radiusL: () => standardOnce().radiusL, deathTicks: () => 0, topL: () => partReach(STANDARD_PART).topL },
+  // the rider's keys ride over the boar's by the saddle (./fox.ts): every key with both limits whole, and over it the saddle's highest rise, stretched by the whole squash limit
+  {
+    part: FOX_PART, keys: FOX, radiusL: () => foxOnce().radiusL, deathTicks: () => deathTicks(foxOnce().clips),
+    topL: () => partWholeTopL(FOX_PART) + saddleRiseL(FOX_PART) * (1 + codeMotionOfBig().squashShare),
+  },
 ];
 const topOf = (line: (typeof TOP_LINES)[number]): number => (line.topL ? line.topL() : partTopL(line.part));
 
@@ -293,6 +304,8 @@ export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
 export { quarrelmasterBody, QUARRELMASTER_PART } from './quarrelmaster';
 export { warchiefBody, WARCHIEF_PART } from './warchief';
+export { foxBody, saddlesOf, saddleRiseL, FOX_PART } from './fox';
+export type { Saddles, SaddledPart } from './fox';
 export { standardBody, standardPainter, standardKeyAt, rippleOf, STANDARD_PART } from './standard';
 export type { StandardBody } from './standard';
 export { badgerBody, BADGER_PART } from './badger';
@@ -307,7 +320,7 @@ export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, e
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';
 export { bigPainter } from './painter';
 export type { BigBody } from './painter';
-export { bigPoseAt, bigMomentOf, attackOf } from './big';
+export { bigPoseAt, bigMomentOf, attackOf, deathShares } from './big';
 export { deathTicks };
 export type { BigMoment, BigPose, BigClips, BigAttack, BigOwnClip, BigPace } from './big';
 export { drawnTopL, keyMotion, keyTopL, partReach, partTopL } from './top';

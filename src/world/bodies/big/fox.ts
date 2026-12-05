@@ -1,0 +1,244 @@
+// The Fox Plunder-Rider, the Runner of Borderland Keep (game-plan/boss-cards/LA1-borderland-keep.md, the section
+// Fox Plunder-Rider (Runner); the approved picture is EN5-3). His part is the knight's painter's
+// (assets-src/body-la1-fox-plunder-rider/, FOX 7); this file is the laying, by the lead's word of Dec 5, 2026.
+//
+// TWO LAYERS AT THE RUN (the card, l.159: "Painted apart: the fox (rides on its own layer and twists round)"; the
+// lead's ruling of 4:27 AM MT): the boar's eight keys of the gallop under, a rider key over them, set by the
+// saddle of the boar's key (./saddles.json, made from the part's own layers.json). The rider's keys are his riding
+// clip, his rest, and the tells, the strike and the recoveries of Caltrop Spill and Knife Flick: he plays them
+// while the boar gallops on. EVERY OTHER CLIP IS ONE BAKED KEY, boar, fox and chest in one picture: the entry,
+// Wheel and Gore (where the boar plants), Head Off, the opening pose, the flinch, the escape, the death.
+// The big bodies' painter lays both (./painter.ts; BigPose.over).
+//
+// The item says (src/scenes/level/model.ts): `state`, the word of the role's bag (src/sim/boss/runner.ts,
+// RunnerPhase: start, run, tell, strike, recovery, rest, opening, gate, gone, beat) or the fight's (entry);
+// `stateSince`, `until`; `card`, the code of the card played while its tell, strike or recovery runs.
+//
+// THREE WORDS THE RULES DO NOT SAY YET (asked in one line for kit/REQUESTS.md, of the roles' builder). This
+// painter keeps no memory, and the item says `opening` with no card both after Wheel and Gore and after a shy,
+// and `rest` with no card after Caltrop Spill, whose strike and recovery the rules give no time ("Recovery:
+// none; the run goes on"). So the card's keys of what FOLLOWS an attack are played on a word of their own:
+//   `gored`    the opening that follows Wheel and Gore: its recovery's three keys, "into the opening pose";
+//   `shied`    the opening of a shy: Head Off's four keys, "into the opening pose";
+//   `spilled`  the rest that follows Caltrop Spill: its strike's key and its recovery's three, over the gallop.
+// Until a word comes, an opening shows the opening pose from its first tick and a rest shows the rest: nothing
+// false is shown, and eleven painted keys wait (tests/world/bodies/big/fox.test.ts names them).
+import { runnerKit } from '../../../sim/boss/runner';
+import { buildData } from '../../../sim/contract/data';
+import { ticksOf } from '../../../sim/contract/ticks';
+import type { Clip } from '../clip';
+import { keyAt } from '../clip';
+import { stepHz } from '../plan';
+import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
+import { BIG_SHARES, bigPoseAt, even, recoiled } from './big';
+import { cardAttack, need } from './cards';
+import type { BigBody } from './painter';
+import type { PartName } from './plan';
+import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from './plan';
+import saddlesJson from './saddles.json';
+
+/** The part of assets-src/ that holds his keys. Its id, pack and form are the part's own (keys.json). */
+export const FOX_PART = 'body-la1-fox-plunder-rider' satisfies PartName;
+
+/** What saddles.json keeps of a part painted as a rider over a mount. */
+export interface Saddles {
+  /** The first word of every clip of the rider's layer, and the clip of the mount's run. */
+  readonly rider: string;
+  readonly mount: string;
+  /** The riding clip's keys in the order they are played, one turn to a turn of the mount's loop. */
+  readonly ride: readonly string[];
+  /** How far the rider's layer is laid from the feet of each key of the mount, in L, above 0 down the screen. */
+  readonly down: Readonly<Record<string, number>>;
+}
+export type SaddledPart = keyof typeof saddlesJson.parts;
+export function saddlesOf(part: SaddledPart): Saddles {
+  return saddlesJson.parts[part];
+}
+
+/** The words the Runner's bag gives its attacks, and each one's kit card (src/sim/boss/runner.ts). */
+const CALTROP = 'caltrop';
+const FLICK = 'flick';
+const GORE = 'gore';
+const CODES = { [CALTROP]: 'R1', [FLICK]: 'R2', [GORE]: 'R3' } as const;
+/** The bag's words of the Runner's own phases (runner.ts, RunnerPhase), and the three asked for (the head of this file). */
+const REST = 'rest';
+const OPENING = 'opening';
+const GATE = 'gate';
+const GONE = 'gone';
+const GORED = 'gored';
+const SHIED = 'shied';
+const SPILLED = 'spilled';
+
+/**
+ * The share of an opening its lead-in may take. PICK, the code's own and no number of the game (the card orders
+ * the keys "into the opening pose" and times none; ENEMIES-bosses.md, Opening: "one held pose for
+ * `boss_opening_s`"): the first half, so that the held pose stands for the other half at the least. To undo:
+ * another share here.
+ */
+const LEAD_SHARE = 1 / 2;
+/** Longest holds in one breath of a held pose, as the opening breathes (./big.ts, HOLDS_A_BREATH: the code's own). */
+const HOLDS_A_BREATH = 4;
+const TURN = 2 * Math.PI;
+/** The golden section: two bodies of neighbouring ids stand apart by it in a loop (./big.ts, the code's own). */
+const APART_SHARE = (Math.sqrt(5) - 1) / 2;
+const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), hi);
+function phased(now: number, id: number, ticks: number): number {
+  const own = ((id * APART_SHARE) % 1) * ticks;
+  return (((now + own) % ticks) + ticks) % ticks;
+}
+
+/**
+ * The Wheel and Gore's strike over its travel: the charge's one key, then the impact from the tick the lane's
+ * leading edge is all that is left of it (the card: "travel pose, the charge; impact pose, the tusks at the
+ * lane's leading edge"), as the Ogre's Charge ends (./ogre.ts, chargeStrike).
+ */
+function goreStrike(keys: number, travel: number, lengthL: number, edgeL: number): Clip {
+  const run = Math.max(1, travel);
+  if (keys !== 2 || !(lengthL > 0)) return even(keys, run);
+  return { name: 'strike', starts: [0, clamp(run - Math.round((run * edgeL) / lengthL), 0, run)], ticks: run, loop: false };
+}
+
+/** A lead-in's keys over the first share of an opening of `open` ticks: even, the last standing to the share's end. */
+function leadIn(keys: number, open: number): Clip {
+  return even(keys, Math.max(1, open * LEAD_SHARE));
+}
+
+/** His body of a part: the clips of his poses on the times of the kit of his land, and the pose of a moment. */
+export function foxBody(part: PartName = FOX_PART): BigBody {
+  const keys = partKeys(part), id = keys.look, land = landOf(id);
+  const saddles = saddlesOf(part as SaddledPart);
+  const kit = runnerKit(buildData(), land), times = bigTimes(land), m = codeMotionOfBig();
+  const n = (clip: string) => need(keys.clips, clip, part);
+  const rider = saddles.rider, mount = saddles.mount;
+  const card = (word: keyof typeof CODES, prefix: string, c: { name: string; tellS: number; recoveryS: number }, strikeS: number | null): BigAttack =>
+    cardAttack(word, prefix, { name: c.name, code: CODES[word], tellS: c.tellS, strikeS, recoveryS: c.recoveryS }, n, times);
+  const gore: BigAttack = {
+    ...card(GORE, GORE, kit.gore, kit.gore.travelS),
+    strike: goreStrike(n('gore-strike'), ticksOf(kit.gore.travelS), kit.gore.longL, kit.gore.leadingL),
+  };
+  const clips: BigClips = {
+    entry: even(n('entry'), n('entry') * times.entryKey),
+    // the boar's gallop at the Run's rate; in a burst the Sprint's (`sprint` below)
+    move: even(n(mount), (n(mount) * stepHz()) / bossRunPoseRate(), true),
+    // "Rest (while running): 1, the run cycle; 2, the fox glancing back; 3, the fox adjusting the chest": the
+    // riding key and the rest's two, spread evenly over the land's rest (ENEMIES-bosses.md, Rest)
+    rest: even(1 + n(`${rider}-rest`), times.rest),
+    flinch: even(n('flinch'), times.flinch),
+    openKeys: n('open'),
+    deathKeys: n('death'),
+    // the rider's two attacks are keys of his layer; Wheel and Gore is baked
+    attacks: [card(CALTROP, `${rider}-caltrop`, kit.caltrop, null), card(FLICK, `${rider}-knife`, kit.flick, kit.flick.strikeS), gore],
+    times,
+    motion: m,
+  };
+  const sprint = even(n(mount), (n(mount) * stepHz()) / bossChargePoseRate(), true);
+  const fast = (kit.runLs + kit.sprintLs) / 2;
+  for (let k = 1; k <= n(mount); k++) if (saddles.down[`${mount}-${k}`] === undefined) throw new Error(`saddles.json names no saddle for ${mount}-${k} of ${part}`);
+  for (const frame of saddles.ride) {
+    const cut = frame.lastIndexOf('-'), nth = Number(frame.slice(cut + 1));
+    if (!(nth >= 1 && nth <= n(frame.slice(0, cut)))) throw new Error(`The part ${part} holds no key ${frame}; the Fox's riding clip plays it`);
+  }
+  const escape = n('escape'), spill = n(`${rider}-caltrop-strike`) + n(`${rider}-caltrop-recovery`);
+  const headOff = n('headoff'), goreBack = n('gore-recovery');
+  const breath = HOLDS_A_BREATH * times.hold;
+  const still = (t: number): number => m.squashShare * BIG_SHARES.breath * Math.sin((TURN * t) / breath);
+
+  /**
+   * The boar's key of the gallop at a moment, and the rider's key over it: `over` undefined is the riding clip,
+   * a rider key for each half of the boar's loop (the part's `ridePlay`).
+   * PICK (the eight keys hold the trunk's rise and fall as painted, FOX 3: the code adds no bob of its own, which
+   * would fight the painted one): no squash; the lean of a body that goes where it looks, as a walk leans.
+   */
+  const riding = (at: BigMoment, now: number, clip: string, key: number, t: number, over?: string): BigPose => {
+    const c = at.speed !== undefined && at.speed > fast ? sprint : clips.move;
+    const u = phased(now, at.id, c.ticks), under = keyAt(c, u);
+    const ride = saddles.ride[clamp(Math.floor((u / c.ticks) * saddles.ride.length), 0, saddles.ride.length - 1)]!;
+    const frame = `${mount}-${under + 1}`;
+    return { frame, clip, key, t, squash: 0, tilt: m.tiltRad * BIG_SHARES.walkLean, alpha: 1, over: { frame: over ?? ride, dy: saddles.down[frame] ?? 0 } };
+  };
+
+  /** A baked key held: breathing, so that no picture stands frozen. */
+  const held = (frame: string, clip: string, key: number, t: number): BigPose => ({ frame, clip, key, t, squash: still(t), tilt: 0, alpha: 1 });
+
+  const living = (at: BigMoment, now: number): BigPose => {
+    const word = at.state, left = at.until !== undefined ? at.until - now : undefined;
+    const since = at.stateSince !== undefined ? Math.max(now - at.stateSince, 0) : 0;
+    // The entry, by the fight's own clock.
+    if (word === 'entry') return bigPoseAt(clips, at, now);
+    // An attack's own three phases, where the rules give them time.
+    if ((word === 'tell' || word === 'strike' || word === 'recovery' || word === 'recover') && left !== undefined) {
+      if (at.card === CODES[GORE] && word !== 'recovery' && word !== 'recover') return bigPoseAt(clips, at, now);
+      const layered = (at.card === CODES[CALTROP] && word === 'tell') || at.card === CODES[FLICK];
+      if (layered) {
+        // the rider's key of the card's clip, by the card's own times; the boar gallops on under it
+        const p = bigPoseAt(clips, { ...at, hitAt: undefined }, now);
+        return recoiled(clips, riding(at, now, p.clip, p.key, p.t, p.frame), at, now);
+      }
+      // PICK (Cart Fishtail, R4, is the stronger form's, and the stronger form is not painted): he rides on; the
+      // rules' own mark tells the attack. A false tell of another card would be worse than none.
+      return recoiled(clips, riding(at, now, 'ride', 0, since), at, now);
+    }
+    // The opening, and its two lead-ins (the head of this file).
+    if (word === OPENING || word === GORED || word === SHIED) {
+      const lead = word === GORED ? goreBack : word === SHIED ? headOff : 0;
+      if (lead > 0 && at.stateSince !== undefined && at.until !== undefined) {
+        const c = leadIn(lead, at.until - at.stateSince), prefix = word === GORED ? 'gore-recovery' : 'headoff';
+        if (since < c.ticks) {
+          const key = keyAt(c, since);
+          return recoiled(clips, held(`${prefix}-${key + 1}`, prefix, key, since), at, now);
+        }
+      }
+      return bigPoseAt(clips, { ...at, state: OPENING }, now);
+    }
+    // THE ESCAPE (the card: "1, the fox points at the gate; 2, the boar's full Sprint; 3, through the gate, the
+    // fox waving its tail"). The rules give the ride to the gate no end beforehand (runner.ts: it rides until it
+    // is through). PICK: the first key stands one hold; then he gallops, the boar's eight keys under the riding
+    // clip, since one key carried across the ring would slide; the third key is the word `gone`, the tick he is
+    // through. The second key, "the boar's full Sprint", is the gallop itself and is not laid: named in the report.
+    if (word === GATE) {
+      if (at.stateSince !== undefined && since < times.hold) return recoiled(clips, held('escape-1', 'escape', 0, since), at, now);
+      return recoiled(clips, riding(at, now, 'ride', 0, since), at, now);
+    }
+    if (word === GONE) return held(`escape-${escape}`, 'escape', escape - 1, since);
+    // The flinch's three baked keys, where he rides or rests (./big.ts: never over a tell, a strike, a recovery,
+    // the opening or the entry).
+    if (at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
+      const t = now - at.hitAt, key = keyAt(clips.flinch, t);
+      return { frame: `flinch-${key + 1}`, clip: 'flinch', key, t, squash: 0, tilt: 0, alpha: 1 };
+    }
+    // The rest that follows Caltrop Spill: the strike's key and the recovery's three, evenly over the rest.
+    if (word === SPILLED && at.stateSince !== undefined && at.until !== undefined && at.until > at.stateSince) {
+      const c = even(spill, at.until - at.stateSince), key = keyAt(c, clamp(since, 0, c.ticks)), strikes = n(`${rider}-caltrop-strike`);
+      const frame = key < strikes ? `${rider}-caltrop-strike-${key + 1}` : `${rider}-caltrop-recovery-${key - strikes + 1}`;
+      return riding(at, now, key < strikes ? `${rider}-caltrop-strike` : `${rider}-caltrop-recovery`, key < strikes ? key : key - strikes, since, frame);
+    }
+    // The rest while running: the riding key, the glance back, the chest.
+    if ((word === REST || word === SPILLED) && left !== undefined) {
+      const c = clips.rest, t = (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks, key = keyAt(c, t);
+      return riding(at, now, REST, key, t, key === 0 ? undefined : `${rider}-rest-${key}`);
+    }
+    // The run (the bag's `run` and `start`, a beat, and a moment that says no state): the riding clip.
+    return riding(at, now, 'ride', 0, since);
+  };
+
+  const poseAt = (item: BigMoment, now: number): BigPose => {
+    // no entry is played twice: the fight's own word says the entry, so the tick he came on screen is left out
+    const at = { ...item, since: undefined };
+    if (at.deadAt === undefined) return living(at, now);
+    const t = Math.max(now - at.deadAt, 0);
+    // the hitstop: the picture of the tick he died (./big.ts, bigPoseAt)
+    if (t < times.deathHitstop) return { ...living({ ...at, deadAt: undefined }, at.deadAt), clip: 'hitstop', t };
+    return bigPoseAt(clips, at, now);
+  };
+  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt };
+}
+
+/**
+ * How far the rider's layer is ever laid above its painted place, in L: the highest saddle of the mount's keys.
+ * The body's one top adds it to the highest key (./index.ts).
+ */
+export function saddleRiseL(part: SaddledPart): number {
+  let up = 0;
+  for (const down of Object.values(saddlesOf(part).down)) up = Math.max(up, -down);
+  return up;
+}
