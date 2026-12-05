@@ -3,6 +3,140 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 41, THE TEST THAT HOLDS THE RIDE BY PLAY. Tests alone (no src). Branch agent/lords-ride, on LORD 40 8aeced74 (holds main 739c642a)
+
+Written 4:12 AM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 2:40 AM MT): "THE TEST THAT HOLDS THE RIDE BY
+PLAY, tests alone, no src, so that your figures stop being a probe's ... plays LA1.10's fight through the app's
+own door with the app's windowView in the four windows, and holds, each by name: (1) the strip's share and the
+ring's fit figures you mailed ... (2) BALANCE-feel.md l.137 ... (3) the phases' steps and the break and dying
+stages ... Red first wherever you expect a figure not to hold; a figure that fails is reported, not bent. Say
+the file's run time alone; if it is over two minutes it goes behind the slow list's switch."
+
+THE FILE: tests/sim/boss/lords/lord-ride-by-play.test.ts (one file, new; no other path touched but this report).
+
+WHAT IT PLAYS (MEASURED, by reading my own file and its runs). The lord's level found in the data (LA1.10), by
+makeCore(window) and Core.rideAt(level, true) in wide, ipad, phoneUpright, phoneSideways. BY PLAY means: nothing
+of the state is written by the test; the waves run on the level's clock, each giant comes at its own time and
+is ridden at until it falls, every hand, chest and change is answered by a press of a control the screen shows
+(a card first), the core's own rule tells the strip, the lord comes at his own time. In his fight the knight
+kites west, east, north, south, leaving an end when the lord is near or after one crossing's wait.
+- The knight is kept alive by the rules' test switch (rideAt's second word) and stands still in the waves
+  between fights. Both are the test's rider, not a player's whole play; said here so nobody reads more into it.
+- THE FIRST KITE STALLED, and I changed the kite, not the game: with no wait limit the knight stood at an end
+  and the lord of phase II never came near on wide (147,603 steps under the block, the ride ran out at 216,000
+  steps) and sideways (ran out in phase III). A rider who stands and waits is no fault of the lord's; the
+  second kite cleared the level in all four windows.
+
+THE SWITCH. MEASURED: one whole ride by play is about three minutes of one core (the first, the iPad's, 190 s;
+wide alone 180 s), so the four go behind the file's own switch, as the long measures of tests/sim/boss do
+(RUNNER_RING=all, ESCAPE_RIDE=all, FOX_TRAIL=all): `LORD_RIDE=all npx vitest run
+tests/sim/boss/lords/lord-ride-by-play.test.ts`; `LORD_RIDE_WINDOWS=ipad,phoneUpright` narrows it. I found no
+one switch named a slow list in the repo (searched tests, tools, package.json, vite.config.ts, AGENTS.md and
+work/ of origin/main for the word): PICK, the folder's own way; say if another switch is meant.
+- Without the switch the suite rides THE SHORT RIDE, a stand-in and called one in every title: the fights
+  before the lord's marked over in state.fightsDone, the block told by the app's own rule, the lord called by
+  state.due.bossWarning (the stand-in of ipad-lord-camera.test.ts), then twelve crossings' worth of ticks of
+  the same kite, all in phase I. It holds clause (1) and clause (2) over its span; clause (3) and the strips'
+  telling are held by the whole ride alone, so IN AN ORDINARY `npm test` CLAUSE (3) IS NOT RUN.
+
+RUN TIMES OF THE FILE ALONE (MEASURED, nothing else running):
+- without the switch: 45 tests, 30 passed, 4 expected fail, 11 skipped; vitest 6.40 s, wall 7.8 s.
+- LORD_RIDE=all: 85 tests, 63 passed, 8 expected fail, 14 skipped, 0 failed; vitest 696.37 s, wall 11 min 38 s.
+  The skipped are the upright phone's named case in the three other windows and the by-play clauses on the
+  short rides.
+
+CLAUSE (1), THE FIGURES, each from the function that gives it to the game (hudTopShare; windowView through
+viewInputOf; ringFit) and, at the tick the ring locks, from the state. MEASURED by the test's printed lines:
+
+| Window | Lord's block | Told strip of window, L | Clear, L | Need | Cap | Zoom | Fits side to side / top to bottom | Level's first strip (dread), L |
+|---|---|---|---|---|---|---|---|---|
+| wide | 24.72 per cent | 3.338 of 13.5 | 10.1620 | 1.6532 | 1.25 | 1.25 | yes / no | 3.18125 |
+| ipad | 26.89 per cent | 4.191 of 15.588 | 11.3970 | 1.4741 | 1.25 | 1.25 | yes / no | 3.8058 |
+| phoneUpright | 23.83 per cent | 6.315 of 26.503 | 20.1880 | 1.3742 | 1 | 1 | no / yes | 6.5791 |
+| phoneSideways | 31.42 per cent | 3.842 of 12.225 | 8.3830 | 2.0041 | 1.25 | 1.25 | yes / no | 3.5617 |
+
+- THE IPAD'S MAILED FIGURES HOLD: block 26.89 per cent, clear 11.3970 L, need 1.4741 over the cap
+  boss_camera_max_zoom_out, the ring fitting only under a strip of 2.148 L or less. They stand once in the file
+  (MAILED, as strings, digit for digit) and are compared with what the functions give. PICK: a report's
+  figures typed once in a test, by the order's own words ("the figures you mailed"); the cap is read by name.
+- From the game, in all four windows, short ride and whole ride: at the lock the state's view base equals the
+  told view and the zoom equals ringFit's; one zoom on every tick of the fight after the lock.
+- The strips by play (whole ride): the level begins under its first bar's strip (dread) as windowView gives it,
+  UNROUNDED (a run's start is handed the view as it is; an input `view` is whole thousandths of L: that is why
+  3.18125 and 3.338 differ in digits); the lord's strip is told 92 ticks after the first tick with no fight on
+  hand in all four windows, before his warning. LORD 39 wrote "91 ticks after the 2nd giant's fight ends":
+  counted from another tick, UNKNOWN which; the test holds more than boss_camera_ease_s and no more than two
+  ticks over it.
+- The ticks of these rides are not LORD 39's play ride's (another rider): the iPad here warning 60148, lock
+  60328, break 66475; there 60436, 60616, 66033.
+
+CLAUSE (2), THE MARKER, as the page lays it (src/app/game.ts: bossMarker on the view's own strip while the
+screen is boss_bar; the file repeats those three lines as `laidMarker`). Four bands by the lord's picture box
+(pictureBox) against the window on the ground and its HUD-clear rectangle. MEASURED, steps / steps with a
+marker, whole rides by play:
+
+| Window | beyond the window | under the block, in the window | wholly in clear view | astride, no part in the HUD-safe rectangle | astride, a part in it |
+|---|---|---|---|---|---|
+| wide | 55 / 55 (top) | 4298 / 4298 (top) | 7716 / 0 | 186 / 186 | 5214 / 0 |
+| ipad | 0 | 4500 / 4500 (top) | 12385 / 0 | 198 / 198 | 6638 / 0 |
+| phoneUpright | 2436 / 2436 (left, right) | 6651 / 6651 (top) | 7447 / 0 | 3173 / 3173 | 6894 / 0 |
+| phoneSideways | 0 | 21754 / 21754 (top) | 26615 / 0 | 5009 / 5009 | 5309 / 0 |
+
+- HELD GREEN: a marker at every step of `beyond` and of `under`, every one inside the HUD-safe rectangle in the
+  window's pixels; none at any step of `clear`; the screen is the boss's bar at every step he stands (0 off it).
+- THE FIGURE THAT DOES NOT HOLD, REPORTED, NOT BENT: the order's letter ("any part of the lord's body outside
+  the window or under the top block") asks a marker at every step of `astride`. None is laid while a part of
+  his picture is inside the HUD-safe rectangle: 5214, 6638, 6894 and 5309 steps of the four whole rides. That
+  is R118 as built (the lead's ruling of Dec 4, 2:47 PM MT, src/ui/edge-marker.ts bossMarker: "the marker is
+  laid only while NO part of the body's picture box lies inside that same HUD-safe rectangle"). The clause is
+  written as the letter has it and marked `it.fails` (WANTED BY THE ORDER'S LETTER, NOT SO TODAY), the way
+  tests/sim/rider/prev-at-rest.test.ts marks its own; beside it a green clause holds R118's own two halves.
+  QUESTION with my pick below.
+- THE UPRIGHT PHONE'S PHASE I, by name: the lord in the window and wholly under the block. Whole ride: 1237
+  steps, ticks 62067 to 66597 (the lock at 60831), a marker at each, at the top border, HUD-safe. Short ride:
+  594 steps from tick 1450 (the lock at 273), and beyond the left side from tick 727. The probe's 1202 and 1473
+  were ticks of another kite (LORD 39's edge probe: the lord called at once, side then top); these rides do not
+  repeat that kite, so those two ticks themselves are still a probe's: STATED. What the test holds is the case.
+- NOT HELD: clearOfHud (a marker that would lie over a HUD part goes under it): it wants the page's laid
+  screen, which the core under Node does not give. No picture is made by this test: where the marker is DRAWN
+  on the canvas is the page's; the test holds the element the page is handed.
+
+CLAUSE (3), by play, all four windows (MEASURED): warning/1, fight/1, break/2, fight/2, break/3, fight/3,
+dying/3, dead/3 and no other turn; the warning lord_entry_warning_s long, each break lord_phase_break_s, the
+dying lord_death_s, by name; at each break's first tick the lord's health is gateHealth's of the phase before
+(src/sim/boss/lords/numbers.ts), at the dying none; the run ends `clear`.
+
+| Window | warning | fight I | break | fight II | break | fight III | dying | dead | steps of the ride |
+|---|---|---|---|---|---|---|---|---|---|
+| wide | 60516 | 60696 | 65078 | 65198 | 73047 | 73167 | 77993 | 78173 | 79369 |
+| ipad | 60148 | 60328 | 66475 | 66595 | 77140 | 77260 | 83877 | 84057 | 85209 |
+| phoneUpright | 60651 | 60831 | 67532 | 67652 | 80396 | 80516 | 87260 | 87440 | 88636 |
+| phoneSideways | 62885 | 63065 | 83462 | 83582 | 102616 | 102736 | 121582 | 121762 | 122833 |
+
+RUNS (MEASURED) on the tree of 4b5d6eac (the test's commit; this report is the one file after it):
+- The file alone, without the switch and with LORD_RIDE=all: as above, 0 failed in both.
+- tsc --noEmit: exit 0.
+- The quick list (tests/sim/boss/lords, tests/sim/rider/camera.test.ts, tests/ui/edge-marker.test.ts,
+  tests/engine-math.test.ts, tests/no-clock.test.ts): 76 files passed; 1348 passed, 4 expected fail, 11
+  skipped, 0 failed; 111 s.
+- THE WHOLE `nice -n 15 npm test`, ALONE (3:26 to 4:11 AM MT, nothing else running on this machine by me):
+  plan-values check passed, tsc 0, 1202 files passed, 0 failed; 19714 tests passed, 10 expected fail, 91
+  skipped, 15 todo, 0 failed; vitest 2662 s, wall 44 min 30 s. Main was 739c642a before and after it (fetched).
+- `npm run build`: exit 0 (after the whole run, the same tree).
+
+PICKS (3): the switch LORD_RIDE=all in the folder's own way; MAILED typed once as the mail's digits; `it.fails`
+for the letter of clause (2) against R118. Plan lines: BALANCE-feel.md l.137, l.176, l.405; ENEMIES-lords.md
+l.38, l.43.
+
+QUESTION: the letter of clause (2) against R118. My pick: R118 stands (it is your ruling and src of the app's
+builder, none of mine); the `it.fails` clause stays as the record of the letter and turns red the day a marker
+is laid for a lord astride the border.
+
+NOT DONE / NOT RUN: the four whole rides by play are not part of `npm test` (the switch); no picture
+was made and no browser was opened for this rev (the test rides the core under Node, where no canvas is); the
+probe's two ticks 1202 and 1473 are not re-ridden; clearOfHud is not held; lands 2 to 8 are not ridden by this
+file (the lord's level of the first land alone); the text sizes other than the first are not ridden.
+
 ## LORD 40, THE STILLS ANEW AT ALPHA 1 ON MAIN 739c642a; THE IPAD'S LORD BY PLAY. Report alone (no src, no test). Branch agent/lords-stills, on LORD 39b c0191c6f (holds main 739c642a)
 
 Written 2:37 AM MT, Dec 5 (clock read). THE ORDERS (the lead, Dec 5). 2:20 AM MT: "a still made by
