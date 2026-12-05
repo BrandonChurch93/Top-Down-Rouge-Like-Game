@@ -1,5 +1,36 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, A BIG BODY LOOKED AT WITH THE PALE LINE AT STRENGTH 0; MY DEV PAGE ENTERS THE PACKS THAT STAND (branches agent/world-giants and agent/world-giants-outline)
+
+Start: 2:32 AM MT of Dec 3. Written at 7:30 PM MT of Dec 4 (2,458 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 3:53 PM MT: "A big body at edge strength 0: look at one when the bodies' builder's union stands and say what you see."
+- NOT DONE of the block below: `still.mjs` of my folder ended on "The pack .../la2/pack.json did not load" since the packer passes la2 and la3 by.
+
+### A. The dev page's mend (d1c3d60e8d16a6dc909ef8dac19b2868a332955e red first, then 11b164a71499d345b4b8cbc4f397c0d2a7918f52)
+
+- RED FIRST: `tests/world/bodies/big/dev-packs.test.ts`, seen red on d1c3d60e (the module not written). Then `src/world/bodies/big/dev/packs.ts` (`packsToEnter`: the common pack, the bodies' packs that stand, the further ones asked for; the others named; the common pack or a pack asked for by name absent: refused by name) and `dev/standing.mjs` (the folders that hold a pack.json). dev.ts `load` takes the standing packs and `pick` refuses a body of an absent pack by name; still.mjs, hit.mjs, ring.mjs and state.mjs tell the page.
+- MEASURED on 11b164a7: tsc 0; `npx vitest run tests/world/bodies/big`: 17 files, 315 passed, 18 skipped (7 new tests). `still.mjs --fight 0 --moment tell:hook:0.5 --nth seen`: exit 0, "packs entered common, la1, la4", la2 and la3 said absent. NOT RUN since the mend: hit.mjs, ring.mjs, state.mjs (their one changed line passes `node --check` and tsc; the page's side is the same `load`).
+
+### B. The look (f291128bf0263952ee6574aa571f66ea2338d903)
+
+- The outline's branch brought onto the union: agent/world-giants-outline 2a4555f13a71485119c4bcadb4e79d0298e0c6d3 = the sheets' builder's c156742063380ab7ee84b6f8370c5727a41b0e44 (it holds the bodies' union on the cut, its packs and my 83ee3bdb) with agent/world-giants 11b164a7 merged, no conflict. MEASURED on it: tsc 0; tests/world/bodies/big 18 files, 333 passed, 18 skipped; `edge_ivory_strength` 0 in its data. Sent to the bodies' builder. NOT RUN by me: a whole run of it, the outline's judge.
+- Two stills of the game itself, the Giant Boar Raider in his Giant Hook's tell, each with the packs made of its own tree's assets-src/: on 11b164a7 from the committed replay la1-1-none-seed-0; on 2a4555f1 from that tree's own ride (`node bots/run.mjs --level LA1.1 --seeds 1 --rider none`, seed 0, "equal at 117 of 117 checkpoints and at the end": the union's data set is another and the committed replay is refused there by name).
+- MEASURED by `src/world/bodies/big/dev/edge-proof.py` (new; it refuses two stills that are not of the same step, tick, body, place and view): both at step 18656, tick 18396; 4,803 pixels differ, all inside the body's box (356 by 357 px; the knight stands inside it), 0 outside. One sheet under the Giant's `proof/` (1,311,443 bytes), one bullet on top of "In the level" of his RECIPE.md.
+- SEEN by me on the sheet and on two cuts of it at their own size: at strength 0 the pale band is gone from the Giant and from the knight and the dark edge stands whole round both. On land 1's grass and inside the red mark of his own tell he reads at once at 100 percent: the cleaver, the shield's rim and his head part from the ground by the dark edge and their own light. His dark legs and boots part from the ground less than before where the weapon's ring lies over them. He no longer looks cut out and laid on. UNKNOWN: the same on a dark ground; the bodies' builder's judge on him; the other twelve big bodies, of which no still at strength 0 was made.
+
+### C. The whole run (f291128b)
+
+- f291128b = 7f74f851 (the hand-in of 6:37 PM MT), then d1c3d60e, 11b164a7 and the sheet with its script. Against origin/trial/t42 425af596 it differs in files of my folders and in ASSETS.md (my rows) alone. src/data/MANIFEST.json DOES NOT MOVE.
+- MEASURED, THE WHOLE RUN of f291128b (`nice -n 10 npm test` in /tmp/wt, alone, 6:51:49 PM to 7:29:39 PM MT): exit 1; 1,092 files, 1,090 passed, 2 failed; 17,344 tests: 17,244 passed, 2 failed, 6 expected fail, 77 skipped, 15 todo; 2,262.38 s. The two reds are `tests/world/sheets/held.test.ts` and `tests/world/sheets/passed.test.ts`, one test each: the two of the missing la4 pack, the same two as on 66817c37 and 7f74f851, RULED by the lead at 6:52 PM MT "nothing on your side". No other red, no time-limit red.
+- Beside it ran, nothing of it written into the run's tree: reads, text edits under /tmp, light reads of git blobs, small cuts of pictures by Python under /tmp, three remote calls of `generate_image` (land 5's looks, the block above this one when it stands) and scratch builds of their sheet under /tmp.
+
+### NOT DONE
+
+- (c) of the mail of 1:52 PM stays where it is. Land 3's two faults stay owed with land 3. No pack of land 4 on agent/world-giants; the looks are judged again on land 4's floor when it stands. The thaw's two words on `noteBody`: nothing before the scene's sha is named.
+
 ## Dec 4, 2026, LAND 4'S THREE GIANTS: EVERY KEY CUT, THE THREE IN CODE, THEIR EDGE FRAMES AT STRENGTH 0 ON THE OUTLINE'S BRANCH; THE QUAKE CLEAR IN THE IPAD AND THE UPRIGHT PHONE; THE UNION WITH THE JOINED HEAD OF trial/t42 (branches agent/world-giants and agent/world-giants-outline)
 
 Start: 2:32 AM MT of Dec 3. Written at 6:35 PM MT of Dec 4 (2,403 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. Every key of land 4 is a WORKING PICTURE: what Brandon has not seen is not approved.
