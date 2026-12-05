@@ -10,6 +10,8 @@ export interface LoadedPack {
   readonly json: PackJson;
   /** The frames' textures by name (`<part>/<frame>`). */
   readonly textures: ReadonlyMap<string, Texture>;
+  /** The sheets themselves, in the pack's order: what goes to the card (the door's `sheets`). Empty once released. */
+  readonly sheets: readonly Texture[];
   /** Milliseconds are not measured here (no clock in src/): pipeline/art/measure.mjs times a load from outside. */
   release(): void;
 }
@@ -117,12 +119,15 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
     textures.set(name, new Tex({ source: sheet.source, frame: new Rectangle(f.x, f.y, f.w, f.h), defaultAnchor: { x: f.ax, y: f.ay }, label: name }));
   }
   let released = false;
+  const whole = [...sheets];
   return {
     json,
     textures,
+    sheets: whole,
     release() {
       if (released) return;
       released = true;
+      whole.length = 0;
       for (const t of textures.values()) t.destroy(false);
       textures.clear();
       for (const name of names) void Assets.unload(name);
