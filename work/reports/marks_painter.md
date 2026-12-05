@@ -3,6 +3,111 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1: every prop and mark of the cards against what the game draws on trial/t46 7df387d3 (Dec 5, 2026, 3:45 to 3:56 AM MT)
+
+For the lead's order of 3:44 AM MT, part (1). Tree read: `trial/t46` 7df387d3a573f131ad1c649fbabc48c720e5b5c9
+(detached, nothing changed, left again). Cards: `game-plan/boss-cards/LA1-borderland-keep.md` (the Ogre l.18
+to l.44, the Quarrelmaster l.46 to l.71, the Badger l.73 to l.100, the Gargoyle l.102 to l.127, the Warchief
+l.129 to l.154, the Fox l.156 to l.183, the giants l.185 to l.222, Pictures this land still needs l.224 to
+l.234) and Castellan Vane (`game-plan/ENEMIES-lords.md` l.48 to l.125).
+
+EVERY ROW IS STATED (read, with `rg`) BUT ONE: the undrawn barrier (row F below) is STATED (my own probe, run
+once on 7df387d3; no test holds it). NOT RUN: no boss fight was played, no still was made, no ride was run;
+tsc, the whole `npm test` and the build were not run for this table (no code is changed).
+
+HOW A THING REACHES THE PICTURE (src/scenes/level/model.ts): `list()` reads the state's enemies, hazards,
+field (solids, props, pickups, gems, coins, chests), the fight's ring, pose and stage, and the scene's own
+effects. `hazard()` l.2402 makes of every hazard an item `hazard` (look `<shape>.<class>`, a danger mark), a
+`shot` (a live `once` capsule, footprint.ts l.58) or a `warning` (look `solid`, `neutral` or an event's shape).
+`wallMarks()` l.2361 lists a call's entry marks from the bag of the GIANTS' module alone
+(`fight.own['marks']` where `fight.own['attack'] === 'warcry'`). Beside that the scene reads `fight.own` for
+the Shockwave's gap (l.2482) and nothing else: a role's bag under its own key (`warlord`, `skylord`,
+`runner.la1`, `marksman.la1`, `bombardier.la1`) has NO reader in src/scenes, src/world, src/ui or src/app.
+A hazard's item carries its printed kind (`it.mark`, l.2458) and no card or attack name (`it.card` is written
+for a body alone, l.2003): a painter cannot tell a caltrop patch from a Landing ring.
+
+### The table
+
+P = PAINTED (a painter of src/world draws it), S = STAND-IN (the scene's shape), N = NOTHING is drawn.
+"generic" = the danger mark of its shape, the same for every card: wash, front, dark and pale edge
+(src/world/marks/paint.ts `CARD_OF` l.115, `paintDanger` l.240, `hazard` l.557; rows `MARK_ROWS`
+src/world/marks/index.ts l.73).
+
+| # | Thing (card, line) | Level | Drawn | What draws it, file and line | Whose | Missing of the card |
+|---|---|---|---|---|---|---|
+| 1 | Ogre: Charge lane, Quake / Shockwave ring with its gap, Smash ring (l.29 to l.34) | 1 | P generic | paint.ts l.557; the gap by model.ts l.2482 | mine | nothing named |
+| 2 | Ogre shuffle dust, a puff a step (l.37, l.233) | 1 | N | sim only: src/sim/boss/breaker-la1.ts; no reader | PICK: the effects painter's, listed by the scene | all |
+| 3 | Ogre Wrong Foot and Wall Stun (l.41, l.42) | 1 | P as clips of the body | src/world/bodies/big/ogre.ts l.22, l.58 | the bodies' painter's | whether key 1 holds "dust under the boot" and the splinters: UNKNOWN (no sheet opened) |
+| 4 | Quarrelmaster: Bolt lines of a volley, as tells (l.57 to l.60) | 2 | P generic, round ends (`boltLine`) | paint.ts l.68 to l.96; sim marksman.ts l.402 | mine | nothing named |
+| 5 | Bolts in flight | 2 | S: a bright head and a tail | src/scenes/level/table.ts `shot` l.802, row l.1270; STAND-INS.md l.19 | owner NOT NAMED ("the painted part of src/world"); PICK: the effects painter's | the painted bolt |
+| 6 | Fall Back: four Landing rings (FX6-7) (l.61) | 2 | P generic circle | paint.ts l.557; sim marksman.ts l.660, l.711 | mine | nothing |
+| 7 | "then the striped caltrop patch" (l.61, l.233), lingering | 2 | P as the SAME generic live circle | the same; `lingering` marksman.ts l.713 | mine | the stripes, the caltrops: the item says no card (see above) |
+| 8 | Crank-spin glint on the gear (l.65, l.233) | 2 | N | sim only: marksman-la1.ts l.24 (`crankSpins`, `fight.own['marksman.la1']`) | PICK: the bodies' painter's (it is on the body), else the effects' | all |
+| 9 | Badger: Lob rings, Fuse Roll lane (l.85 to l.89) | 3 | P generic | paint.ts l.557; sim bombardier.ts l.984 (mark `lane`) | mine | nothing named of the mark |
+| 10 | Kegs in the air, the rolling keg (l.233) | 3 | N | sim bombardier.ts (`kegs`, `roll`): hazards alone, no body | PICK: the effects painter's (a thing that flies), its shadow mine | all |
+| 11 | Great Barrel: "One large Landing ring with three fuse marks burning in turn" (l.90), fuse states (l.233) | 3 | P generic circle | paint.ts l.557; the fuse: sim bombardier.ts l.235, l.490 (`marks`, `markS`), read by src/scenes/test/model.ts alone | mine | the three fuse marks; the barrel's body and its states: N |
+| 12 | Hoof-dust puffs under the horse, the hunting ears, the sputtering fuse (l.93, l.233) | 3 | N | sim only: bombardier-la1.ts l.29 (`fight.own['bombardier.la1']`) | puffs: PICK the effects painter's; ears and fuse: the bodies' | all |
+| 13 | Fox: knives' lines (round ends), Gore lane, kick cone (l.167 to l.172) | 3 | P generic | paint.ts l.557; sim runner.ts l.685, l.850, l.900 | mine | nothing named |
+| 14 | Knives in flight | 3 | S, as row 5 | table.ts l.802 | as row 5 | the painted knife |
+| 15 | Fox: "Five Landing rings behind it, then the striped caltrop patch" (l.169) | 3 | P generic circle, as row 7 | sim runner.ts l.629 | mine | the stripes |
+| 16 | Head Off: "a faint dust trail (neutral ...)" of the next 1.5 s (l.175, l.233, K4) | 3 | N | sim only: runner-la1.ts l.27 (`fight.own['runner.la1'].trail`) | mine to paint, the scene's to list | all: THE SIGNATURE CANNOT BE READ BY THE PLAYER |
+| 17 | Fox's coins, chest and spill (l.160) | 3 | P where they are the field's coins and chests | src/world/floors/things.ts l.115 | the floors' builder's | the spill as a picture: UNKNOWN |
+| 18 | Gargoyle: Swoop lane (`stampede`), Cross Swoop's two lanes, the second a preview (l.115, l.118) | 4 | P generic; the preview drawn at t 0 | paint.ts l.557; sim skylord.ts l.944, l.989, l.999; model.ts l.2499 | mine | a preview has no look of its own (the scene's PICK, model.ts l.2502) |
+| 19 | Block Drop: "Landing ring FX6-6 with the block's shadow growing inside it" (l.116) | 4 | P generic circle | sim skylord.ts l.855 | mine | the growing shadow |
+| 20 | The falling block in the air (l.233) | 4 | N | no body, no item | PICK: the effects painter's, its shadow mine (row 19) | all |
+| F | THE FALLEN BLOCK, a solid that stops the knight (l.121, K2) | 4 | N. A FAULT | sim skylord.ts l.261 raises it by `field.raise` into `state.field.barriers` (src/sim/field/barriers.ts l.54); the scene lists `state.field.solids` alone (model.ts l.1683), has no row for the class `barrier` (kinds.ts l.599) and no painter is of it (src/world/floors/solids.ts l.129) | the scene's to list, the floors' builder's to paint | all. MY PROBE: a barrier laid by hand 2 L from the knight on the demo scene: `solidsOf` holds it, the list has 89 items before and after, none at its place |
+| 21 | "the lane mark ends at the block and the block's face shows a bright crack" (l.121, l.233) | 4 | lane: P (the sim shortens it); crack: N | sim skylord-la1.ts l.16 (`stop`, `secondStop`) | crack: PICK the effects painter's | the crack glint |
+| 22 | Rookery Call: Shockwave ring + "dashed grey entry marks" (l.117) | 4 | ring: P generic; entry marks: N | sim skylord.ts l.1034 (`own.marks` under `skylord`), l.1061; no reader | ring mine; the marks mine to paint (the look `entry` stands, paint.ts l.128), the scene's to list | the entry marks |
+| 23 | Gargoyle's ground shadow, sliding and shrinking (l.105, l.115) | 4 | S: the stand-in's own shadow under a silhouette | table.ts l.319 `shadow` | the bodies' painter's | the body is a stand-in |
+| 24 | Warchief: Call to Arms, "Dashed grey entry marks at four points of the ring" (l.142) | 6 | N | sim warlord.ts l.530 (`own.marks` under `warlord`); no reader | mine to paint (`entry`), the scene's to list | all |
+| 25 | Rallying Roar: the neutral gust, "separated thin pale puffs and straw, no ring line ..." (l.143) | 6 | N | sim warlord.ts l.23, l.375 (`gust`, the bag) | mine to paint, the scene's to list | all |
+| 26 | "pale gold rim glow on the guards" (l.143, K3) | 6 | N | sim warlord.ts l.378, l.387 (the bag) | PICK: the bodies' painter's (a rim on a body) | all: THE SIGNATURE'S REASON CANNOT BE SEEN |
+| 27 | Scimitar Reave cone, Muster Line lanes beside the aisle (l.144, l.145) | 6 | P generic | sim warlord.ts l.740, l.765 | mine | nothing named |
+| 28 | The standard: its body and its TARGET BAR (l.233, K3) | 6 | body: S (a silhouette, no form mark); bar: N | sim role.ts l.1477 `addPart` (form `part`); table.ts l.314 `part() {}`; `FORMS_WITH_HEALTH` (kinds.ts l.580) holds no `part`, model.ts l.2088 | body: the bodies' painter's; bar: mine (`health`, index.ts l.98) once the scene lists it | the bar |
+| 29 | Giant Boar: Hook cone, Warcry ring and six entry marks (l.195) | 1 | P: generic, and the entry marks by `entry` | model.ts l.2361; paint.ts l.128 | mine | nothing named |
+| 30 | Giant Hound's Cut-in and Pounce lanes; Giant Rammer's Ram, Wall Breaker lane and end ring | giants | P generic | sim src/sim/boss/index.ts l.1705, l.1823, l.2174 | mine | nothing named |
+| 31 | Edge markers of a lane off the screen | all | P by the UI | src/ui/edge-marker.ts l.164, l.172 | the UI's | not read further |
+| 32 | Arena wall: "Sharpened stakes and torn blue banners, rising and breaking into gems" (l.234) | all | P as a band of code (rows `arena`, `ring`) | src/world/marks/index.ts l.73 | mine | stakes and banners: no picture (I generate none: kit/03 l.114) |
+| 33 | Vane V1, V5 cones; V2, V4 lanes; V3 two Stampede rows | lord | P generic | sim src/sim/boss/lords/vane.ts l.49 | mine | V1/V5 "a bright edge sweeps through the fill in the blade's direction", V2/V4 the chevrons, V3 "iron teeth ticking upward" |
+| 34 | Vane V3: the standing pike rows, solids (lords l.88) | lord | N. THE SAME FAULT AS F | vane.ts l.69 `standProp ... solid: true` → frame.ts l.493 `field.raise`; model.ts `lordProps` skips a solid ("is a solid of the field's list ... and is drawn there", l.2548: it is not) | the scene's to list, the floors' builder's or mine to paint | all |
+| 35 | Vane V6: two neutral spawn marks, "three separated arcs and a hollow lip notch ... turn slowly" (lords l.118) | lord | P: the neutral mark `spot` | sim src/sim/boss/lords/frame.ts l.339 `neutralMark`; paint.ts l.142, l.151 | mine | the turning, the notch |
+| 36 | The bodies: the Ogre and the three giants | 1, giants | P | src/world/bodies/big/index.ts l.1 to l.6 | the bodies' painter's | (not asked) |
+| 37 | The bodies: Quarrelmaster, Badger, Gargoyle, Warchief, Fox, Vane | 2, 3, 4, 6, lord | S: the scene's silhouette | table.ts l.323 `enemy`; no module of src/world/bodies names them (`rg`) | the bodies' painter's | (not asked) |
+
+### What I count
+
+Of the card's own list (l.233, ten things): PAINTED as the thing itself 0; drawn as a generic mark that does
+not say what it is 2 (caltrop patch, great barrel's ring); NOTHING 8 (Ogre shuffle dust, hoof-dust puffs and
+fuse, crank-spin glint, block crack glint, standard target bar, neutral dust trail, falling block, rolling
+keg). Every DANGER mark of every card is drawn, as the generic mark of its shape.
+
+### The fault (one, twice): a raised solid is not drawn
+
+A barrier (CONTRACT 3, S1) stops the knight and is on no list of the picture: the Gargoyle's fallen block
+(level 4, its signature's whole point) and Vane's pike wall. By reading it is every barrier of the game (a Sand
+Ridge of land 4, a lord's wall). Not of the first ten minutes by the levels the lead names (level 4).
+
+### What I ask of the scene, a line each for kit/REQUESTS.md (my picks; nothing built on them yet)
+
+1. List each live barrier (`state.field.barriers`) as a `solid` with a class or look of its own and its owner's card.
+2. A hazard's item says its card or attack (`Hazard.card` ?? `Hazard.attack`), so that a family's own picture can be laid on the generic mark (caltrop stripes, the block's shadow, the fuse marks).
+3. The entry marks of a role's call (`fight.own.warlord.marks`, `fight.own.skylord.marks`) listed as the giants' are (`warning`, look `entry`).
+4. The Fox's trail (`fight.own['runner.la1'].trail`) listed as a `warning` of the look `neutral` with a shape word of its own.
+5. The Roar's gust (`fight.own.warlord.gust`, a radius about the banner) listed as a `warning` neutral ring with a word of its own.
+6. A `health` item for the standard (a part with a bar), and for no other part.
+
+### What is mine to paint, in the order a player meets it (part 2)
+
+Level 2: the caltrop patch's stripes (needs ask 2). Level 3: the Great Barrel's three fuse marks (ask 2, and
+the fuse's state: a seventh ask when I build it), the Fox's stripes (ask 2), the dust trail (ask 4). Level 4:
+the block's shadow in the Block Drop ring (ask 2), the Rookery's entry marks (ask 3). Level 6: the Call's entry
+marks (ask 3), the gust (ask 5), the standard's bar (ask 6). What I can build before the scene answers: each
+painter and its red test on a dev lay that hands the word by hand, a sheet each in the wide window and the
+upright phone on the palest and the darkest floor; in the game each waits on its ask.
+O591 (`solid`) and O628 (`neutral`): both built (MARKS 14); on land 1 the look `neutral` is used by V6's spawn
+marks (row 35) and would be by rows 16 and 25; no card of land 1 lays a `solid` warning (STATED: `rg "effect: '"
+src/sim` gives `none` and `slow` alone).
+
 ## The pale line measured IN THE GAME on main 739c642a (T45 landed), its switch set true by hand (Dec 5, 2026, 2:20 to 3:10 AM MT)
 
 For the lead's word of Dec 4, 11:50 PM MT ("then the line measured in the game when the scenes R123 has
