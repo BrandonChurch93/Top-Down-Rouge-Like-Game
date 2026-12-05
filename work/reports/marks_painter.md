@@ -3,6 +3,32 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE LAND'S DUST LIFTED TO TWO FIFTHS: the bound restated first, then the one figure (Dec 5, 2026, 9:53 AM MT)
+
+The ruling (the lead, 9:35 AM MT, on the sheet of three lifts fb2c30cd): "THE LIFT IS 0.4 (two fifths toward
+white), your pick and mine. It is the lands ONE tone for the gust and the trail both; DUST_TONE.pale is the
+one figure that moves. A LEADS RULING, to be logged by me under Decisions ... THE BOUND: YES your pick,
+restated BEFORE the figure moves and said in the commit: the dust stays warm by (red - blue) / red at least
+0.30 ... it must pass the ruled lift (0.34) with room and must still REFUSE three fifths (0.22) ... add the
+second half as its own line (at 0.6 the bound is red)."
+
+- THE BOUND FIRST: `TAN_LEAST` 0.45 to 0.30 in `tests/world/marks/dust.test.ts` and in
+  `tests/world/marks/gust-wisps.test.ts`, each saying whose word and why, BEFORE the figure moved. Two tests
+  added in dust.test.ts: the lift is the lead's two fifths; and, its own line, three fifths toward white is
+  REFUSED by the bound while two fifths passes with room on both sides (the test's own `ROOM_LEAST`, a tenth
+  of the way between the two).
+- RED FIRST, MEASURED 9:51 AM MT, the figure still a fifth: dust.test.ts and gust-wisps.test.ts 1 failed
+  ("the lift is the lead's": 0.2 is not 0.4), 14 passed of 15. The restated bound and the flour line were
+  green at a fifth, as they must be.
+- THEN THE FIGURE: `DUST_TONE.pale` 0.2 to 0.4 in `src/world/marks/numbers.ts`, and nothing else of the game.
+  Land 1's dust is now (225, 193, 149), its lit heart (252, 216, 167).
+- MY OWN MEASURE OF 0.30 (STATED, a sum by hand, no test holds the figures but the two sides): warmth at two
+  fifths 0.338 (the heart 0.337), at three fifths 0.217 (the heart 0.192); the bound turns red between lifts
+  0.46 and 0.47. It is a third of the way from the ruled lift to the flour: not too near either: 0.30 KEPT.
+- MEASURED 9:53 AM: dust, gust-wisps, gust, gust-hang and the trail's files 65 passed; tsc exit 0, ALONE; the
+  quick list 45 files, 1,319 passed, 0 failed, ALONE. NOT RUN: the whole npm test, the build.
+- NOT EDITED: the plan, the card W2. `dev/toward.mjs` still serves any other lift for a sheet.
+
 ## THE GUST'S DUST HANGS BEHIND THE FRONT: red first; nothing wired; the dust still at a fifth (Dec 5, 2026, 9:50 AM MT)
 
 The order (the lead, 8:54 AM MT on sheet 10, and 9:35 AM MT: "the gusts hang first as you began it (red first,

@@ -22,8 +22,29 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 const POINT_L = 1 / 80;
 const AT = { x: 1.3, y: -0.7 };
 const FRONTS = [2, 3, 4, 5];
-/** "not grey-white" (the ruling of 7:54 AM MT): how much of its strongest channel a tan's weakest falls short by, at the least. */
-const TAN_LEAST = 0.45;
+/**
+ * "not grey-white" (the ruling of 7:54 AM MT): how much of its strongest channel a tan's weakest falls short by,
+ * at the least: (red - blue) / red.
+ * RESTATED Dec 5, 2026, BEFORE the lift moved (the lead's mail of 9:35 AM MT on the three-lifts sheet fb2c30cd:
+ * "THE BOUND: YES your pick, restated BEFORE the figure moves and said in the commit: the dust stays warm by
+ * (red - blue) / red at least 0.30. Why 0.30: it must pass the ruled lift (0.34) with room and must still
+ * REFUSE three fifths (0.22), so the test goes on saying what it said, that the dust is dust and not flour").
+ * It was 0.45, which a fifth passed (0.47) and the ruled two fifths would not (0.34).
+ */
+const TAN_LEAST = 0.3;
+/** "with room": the bound lies no nearer the ruled lift's warmth or the flour's than this share of the way between them. */
+const ROOM_LEAST = 1 / 10;
+/** The lift the lead ruled on that sheet: "THE LIFT IS 0.4 (two fifths toward white)". */
+const LIFT_RULED = 2 / 5;
+/** The lift at which the sheet read as flour (src/world/marks/dev/dust-faults.txt): the bound must refuse it. */
+const LIFT_FLOUR = 3 / 5;
+/** The road's tan a share of the way toward white, by the test's own sum. */
+const towardWhite = (rgb: number, share: number): number => {
+  const ch = (shift: number): number => Math.round(((rgb >> shift) & 255) * (1 - share) + 255 * share);
+  return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+};
+/** How warm a tone is: (red - blue) / red. */
+const warmth = (rgb: number): number => ((rgb >> 16 & 255) - (rgb & 255)) / (rgb >> 16 & 255);
 
 /** The land's dust as the numbers name it: asked as a thing that may not be there yet. */
 interface Dust { readonly road: number; readonly dust: number; readonly light: number }
@@ -70,6 +91,24 @@ describe('one dust tone for a land, named once (the lead, Dec 5, 2026, 8:54 AM M
       expect(light[c]!).toBeGreaterThanOrEqual(dust[c]!);
     }
     expect(la1.light).not.toBe(la1.dust);
+  });
+
+  // The two below were written Dec 5, 2026, with the bound's restating and BEFORE the figure moved (the first
+  // red at a fifth, the second green: the report says the run).
+  it('the lift is the lead\'s: land 1\'s dust is its road two fifths of the way toward white', () => {
+    expect(numbers.DUST_TONE.pale).toBeCloseTo(LIFT_RULED, 12);
+    const la1 = landDust!('LA1');
+    expect(la1.dust).toBe(towardWhite(la1.road, LIFT_RULED));
+  });
+
+  it('the bound still says the dust is dust and not flour: three fifths toward white is refused, and the ruled lift passes with room', () => {
+    const la1 = landDust!('LA1');
+    expect(warmth(towardWhite(la1.road, LIFT_FLOUR))).toBeLessThan(TAN_LEAST);
+    expect(warmth(towardWhite(la1.road, LIFT_RULED))).toBeGreaterThan(TAN_LEAST);
+    // Room on both sides: the bound lies nearer neither than a tenth of the way between the two.
+    const ruled = warmth(towardWhite(la1.road, LIFT_RULED)), flour = warmth(towardWhite(la1.road, LIFT_FLOUR));
+    expect((ruled - TAN_LEAST) / (ruled - flour)).toBeGreaterThan(ROOM_LEAST);
+    expect((TAN_LEAST - flour) / (ruled - flour)).toBeGreaterThan(ROOM_LEAST);
   });
 
   it('named ONCE: neither the gust\'s numbers nor the trail\'s hold a dust tone of their own', () => {

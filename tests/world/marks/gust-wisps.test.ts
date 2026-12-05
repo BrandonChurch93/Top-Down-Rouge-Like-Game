@@ -50,8 +50,14 @@ const DEPTH_SPREAD = 1 / 4;
 const STRENGTHS_APART = 1.5;
 /** "or as a ring": at no one distance from the banner is more than this share of the round under dust. */
 const ROUND_MOST = 1 / 3;
-/** "not grey-white": how much of its strongest channel a tan's weakest channel falls short by, at the least. */
-const TAN_LEAST = 0.45;
+/**
+ * "not grey-white": how much of its strongest channel a tan's weakest channel falls short by, at the least.
+ * RESTATED Dec 5, 2026, BEFORE the lift moved, as in tests/world/marks/dust.test.ts and for its reason (the
+ * lead's mail of 9:35 AM MT: "the dust stays warm by (red - blue) / red at least 0.30 ... it must pass the
+ * ruled lift (0.34) with room and must still REFUSE three fifths (0.22)"; that it refuses three fifths is held
+ * there). It was 0.45.
+ */
+const TAN_LEAST = 0.3;
 /** The steps a breadth is counted in, across a puff. */
 const ACROSS_STEPS = 240;
 

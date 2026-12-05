@@ -526,13 +526,21 @@ function lifted(rgb: number, by: number): number {
 //     each channel raised by one factor, so it stays as warm as the dust and does not grey.
 //   WHY NOT THE ROAD'S TAN ITSELF: three stills of Dec 5, 2026 (STATED, by eye): the dense earth and the
 //     take's tan as they are cannot be seen on land 1's floor, a third of which IS that earth; a twelfth
-//     toward white is still unseen at 300 percent. A fifth is the least that a wisp is seen at 100 percent.
+//     toward white is still unseen at 300 percent. A fifth was the least that a wisp is seen at 100 percent
+//     on the grass, and it stood on the gust's second sheet.
+//   THE LIFT IS TWO FIFTHS (the lead's ruling of Dec 5, 2026, 9:35 AM MT, on the sheet of three lifts,
+//     fb2c30cd: "THE LIFT IS 0.4 (two fifths toward white), your pick and mine. It is the lands ONE tone
+//     for the gust and the trail both; DUST_TONE.pale is the one figure that moves. A LEADS RULING"): at a
+//     fifth the Fox's trail was not seen on the bare earth by the paving (his fault E1); at three fifths
+//     the sheet read as flour (src/world/marks/dev/dust-faults.txt). The dust stays warm, (red - blue) /
+//     red at least 0.30, which two fifths passes (0.34) and three fifths does not (0.22): held by
+//     tests/world/marks/dust.test.ts, restated before this figure moved.
 //   LANDS 2 TO 8 are not here: their floors are not built. PICK 56 (the ruling's "lands 2 to 8 when their
 //   floors are built" names no answer until then): until a land's road is read, `landDust` answers
 //   land 1's for it (never a throw; a picture in the wrong tan, never a picture lost), and the painters
 //   ask with no land: no item and no sink names the land to a mark's painter today (a question for the
 //   contract when land 2's floor is built).
-export const DUST_TONE = { pale: 0.2, lift: 1.12 } as const;
+export const DUST_TONE = { pale: 0.4, lift: 1.12 } as const;
 export interface LandDust { readonly road: number; readonly dust: number; readonly light: number }
 function dustFrom(road: number): LandDust {
   const dust = mixRgb(road, 0xffffff, DUST_TONE.pale);
