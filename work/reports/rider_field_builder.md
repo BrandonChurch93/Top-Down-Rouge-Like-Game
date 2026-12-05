@@ -2,6 +2,71 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 11:10 AM MT: B HEAVY 1, the hand-in: the whole run on ce278665 with T47's main in it (for T49, with the enemies' 7d691d11, by the lead's ruling of 10:19 AM MT); this commit is report-only over the measured sha
+
+MEASURED sha: agent/rider-field-heavy ce2786651969020b1c0957ee3ab117d943f6e83b = d721105e + the merge of main
+1fe21cdc332245c9fd7e1812825e96689e230025 (f09b7d96, T47 landed) + one commit of tests/sim/rider/heavy-hold.test.ts.
+src/data/MANIFEST.json not moved. No path of another owner touched; no expect moved.
+
+THE HEAVY-HOLD TEST ON T47's MAIN (MEASURED). On the merge f09b7d96, 9:54:10 to 9:59:30 AM MT, `npx tsc --noEmit` 0 and
+`npx vitest run tests/sim/rider tests/sim/field tests/sim/weapons/made_7e_grid.test.ts`: 74 files, 73 passed, 1 failed;
+2,074 passed, 1 failed, 6 expected fail. The red: heavy-hold, WALKED, seed 20261203, the first way of the stick
+(heldAt -1). Cause (a probe copy of the test, deleted): the Golem's circle held his place at tick 285 and on that
+tick a hit of the knight's own weapons knocked it 0.458 L off (its radius 0.34); the scene's wait ended there and
+called the place not held. Cured in the SCENE alone (ce278665): the wait goes on until the Golem walks back; no
+expect moved, no clause dropped. MEASURED after: tsc 0; heavy-hold 4 of 4 (WALKED seed 20261203: held at ticks 281
+to 303 at 0.000 L, out in 23 ticks of 40, still 0, least 0.200 of a stride, on each of the eight ways).
+
+THE WHOLE RUN, ALONE (dk-run, a detached checkout of ce278665; nothing beside it on this machine: no test, tsc,
+build or node; file reads and git with GIT_NO_LAZY_FETCH=1 only). MEASURED, 10:09:09 to 11:07:45 AM MT:
+`npm test` EXIT 1: Test Files 6 failed, 1,284 passed (1,290); Tests 11 failed, 21,082 passed, 8 expected fail,
+91 skipped, 16 todo (21,208); vitest's duration 3,504.08 s. The plan-values check and tsc of it passed (vitest ran).
+`npm run build` EXIT 0, ended 11:08:01 AM MT. No ENOSPC and no "No space left" in the log (the shared disk's two
+minutes of 10:08 to 10:10 AM left no line in it). Free disk after: 1.5 GB of 25.
+
+THE ELEVEN REDS, each traced. TEN read one of the FOUR stored rides that move with this rev alone:
+| the ride | where it moves (node tools/replay.mjs) | the test files that read it and red |
+| replays/la1-1-none-seed-0.json | checkpoint 34 of 119 (step 11,538) | tests/capture/players-ride.test.ts; tests/ui/ride-list.test.ts (played 16,244 steps of 41,837); tests/ui/words-made.test.ts (the same) |
+| replays/la1-1-none-seed-3.json | checkpoint 36 of 45 (step 11,560) | tests/capture/players-ride.test.ts; tests/ui/ride-list.test.ts (12,590 of 13,375); tests/ui/words-made.test.ts (the same); tests/sim/director/walls-ride.test.ts (index 35); tests/sim/integration/stored-rides.test.ts (39 checkpoints of 45) |
+| judged/la1-1-none-seed-20261202-phone-sideways.json | checkpoint 31 of 115 (step 11,378) | tests/capture/players-ride.test.ts |
+| judged/la1-1-none-seed-20261203-phone-upright.json | checkpoint 30 of 125 (step 9,544) | tests/capture/players-ride.test.ts |
+THE ELEVENTH IS NOT A STORED RIDE, said plainly: tests/sim/enemies/elites/field-cleared.test.ts, "a Dire Wolf who
+withdraws over his live snag" ("The elite left the field before a patch of his in its live", l.162). It is the
+test's OWN ride on the real loop (the first level of the Wolf's land, the bed's first seed, the knight standing),
+and this rev moves it. MEASURED 11:08 AM MT in the first clone, the file alone: with this rev 1 failed, 6 passed;
+with main's src/sim/rider/way-out.ts laid over it (and taken off again) 7 passed. THE TRACE (a probe copy of the
+test that prints each asking of the way out, deleted): at tick 361 the Alpha Dire Wolf stands 0.426 L from the
+standing knight (its radius 0.43: its circle over his place) and a card of another body asks the way out with one
+shape laid. On main the answer is null (the old probe slowed every bearing under an Elite) and the card is denied;
+two ticks on, at 363, the Wolf's follow-up "Briar Snags" takes the land's free place (src/sim/enemies/index.ts,
+followUp) and its patch goes live, which the test waits for. With this rev the answer at 361 is a way (place
+1.158, -0.298, at tick 373), the card begins and holds the place, followUp gives the Wolf none at 363 (no asking
+is made), and no patch of his comes before he leaves. It is the cure doing what it was ruled to do (a card denied
+where the knight has a way is a fault); the test's scene stood on the denial. With BOTH revs (the local union
+bfaf9bb1e, never pushed) the same test is red the same way (MEASURED 11:10 AM MT: 1 failed, 6 passed). The cure
+is in the elites' builder's test (its ride or its wait), not in a file of mine; told to him and to the lead.
+
+THE STORED RIDES, by `node tools/replay.mjs replays/*.json judged/*.json` (MEASURED, each run alone):
+- THIS REV ALONE on T47's main, 10:01:14 to 10:06:54 AM MT: 5 of 9 equal; the four of the table move.
+- BOTH REVS (bfaf9bb1e = ce278665 + the enemies' 7d691d11, a local merge, never pushed), 10:07:16 to 10:09:01 AM MT:
+  tsc 0; ridge-ride, way-out-heavy, heavy-hold and tests/sim/enemies/pack.test.ts 4 files, 29 passed; replay 0 of 9
+  equal, ALL NINE move: replays/la1-1-all-seed-0 at checkpoint 22 of 129 (no end), none-seed-0 at 26 of 119,
+  none-seed-3 at 18 of 45; judged 20261202-ipad at 17 of 118, 20261202-phone-sideways at 19 of 115,
+  20261202-phone-upright at 19 of 120, 20261202-wide at 20 of 114, 20261203-phone-upright at 22 of 125,
+  20261203-wide at 20 of 124 (the eight others end in a death on the old inputs).
+- WHY FOUR AND NOT THE TWO OF T46: no change of mine. src/sim/rider and src/sim/field are byte-equal from 157dc1a9
+  to ce278665 (`git diff --stat 157dc1a96 ce2786651 -- src/sim/rider src/sim/field`: empty). The nine rides are
+  T47's own, made anew at its join on T47's game (judged/...20261205-wide is gone, ...20261203-wide is new): other
+  rides, another count. The only src diff of this branch from main 1fe21cdc is src/sim/rider/way-out.ts.
+- STATED: the table of the sixty rides of LA1.1 is not replayed here; it is made anew with the nine.
+
+PICKS: one, as before (src/sim/rider/way-out.ts, paceAt: a bearing into a Heavy or an Elite is ridden straight at
+the slide's speed; taken by the lead at 8:24 AM MT). No new pick.
+
+NOT DONE: the stored rides (not mine: made anew by their owners on trial/t49-rides); the elites' test (its
+owner's); the 20 test files that name replays/ or judged/ were MEASURED green on d721105e (T46's rides, 8:27:40 to
+8:35:55 AM MT: 20 files, 304 passed, 1 todo) and are superseded by this whole run; no ride of the riders made.
+
 ## Dec 5, 2026, 8:22 AM MT: B HEAVY 1, the way out reads a Heavy as his own step does; the knight's own ride out measured (for T48; NOT yet handed in: the whole run waits for T47's main)
 
 Branch `agent/rider-field-heavy`, cut from B DOOR 1 bd3c651c20d78ec6148b3f57f9270613651a2467. Since the cut:
