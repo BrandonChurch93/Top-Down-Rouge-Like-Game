@@ -6,6 +6,60 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LANDRULES rev 28, handed in for T48 with a whole run that is NOT green: the giant's Ram counted to its end; rev 27 on T47's main (Dec 5, 2026, 11:27 AM MT)
+
+`src/data/MANIFEST.json` not moved by me. Two shas, both pushed, each holding main
+1fe21cdc332245c9fd7e1812825e96689e230025 (T47) by a merge, no rebase, no force, the trailer once on each commit.
+
+- REV 27 ON T47's MAIN: agent/land-rules-forming 7f486875c16060849a4478c73303f6555af1ad2c = a652f79d + that
+  main. Mailed 9:56 AM MT. MEASURED: tsc 0; it differs from that main by my five paths, by name; 10 files,
+  252 of 252. No file of mine moved in T47. NOT RUN on it: the whole npm test (the run that stands is
+  a652f79d's). RULED, the lead, 10:05 AM MT (STATED): "7f486875, is TAKEN for T48 in a652f79ds place".
+- REV 28: agent/land-rules-rev28 94ca9288ce1e65c040fa4b4132d7a257c4fbba1e = 7f486875 + merge c8aac7f1 (the
+  giants' two real-loop files, 291d787d) + red 9a63c9c1528154683e6c775aaac91d8382a61140 + mend 94ca9288.
+  Mailed 11:27 AM MT; the lead's taking is not yet said (UNKNOWN as I write).
+- THE ROW (the mapper's O1510; my probe of 8:38 AM, STATED then, MEASURED now by
+  tests/sim/enemies/formation.giant.loop.test.ts): the boss's one hazard of a Giant Ram leaves the list
+  part of the way through the run, so the rule stopped counting the Ram while it still travelled. In the real
+  loop (LA8, the Giant Dawn Lancer, 60 s): 17 Rams on the rule's axis, 16 ended by the boss's word, 565
+  ticks between a tell and its end uncounted before the mend, 0 after; 0 counted after their end.
+- THE MEND, `src/sim/enemies/formation.ts` alone: a giant's note holds its lane (none, asked, laid;
+  LANE_STAGES, written for no other body); the rule's `tick` looks once, on the tick after an axis was
+  given, for the boss's card told no earlier (laid) or not (the start was refused: none); `inPattern` of a
+  giant is the hazard standing or the lane laid; the rule answers `ended` (LandRule.ended, said by the boss
+  as its recovery begins, R89) and closes the lane. `giantAim`'s own guard stays the hazards alone.
+- PICK (1 new in src, at LANE_STAGES; ENEMIES-behaviours.md l.605, "each announced or travelling axis Bolt or
+  Ram, each through the end of its pattern", names the end and not who says it; the seam says an end "never
+  for a cancelled one"): a Ram cut short says no end and stays counted until the giant is gone or is asked
+  its next aim with no hazard of its own standing. To undo: the `laid` stage and `ended`.
+- TESTS: formation.giant.test.ts 33 (11 new or changed were red first on 9a63c9c1; one old test, "the
+  pattern is over when the card's hazard is spent", is replaced: it held the fault);
+  formation.giant.loop.test.ts 2 (one new, red first); glamour.giant.loop.test.ts 3. The two loop files'
+  limit is 240,000 ms (the lead's rule 1; a PICK). MEASURED on 94ca9288: tests/sim/enemies and the
+  contract's shapes-one-reader, 147 files, 3,786 passed, 1 skipped, 138.62 s; tsc 0.
+- THE WHOLE RUN, ALONE, 10:04:49 to 11:24:17 AM MT (MEASURED): exit 1; 1,289 files, 1,286 passed, 3 failed;
+  21,217 tests, 21,099 passed, 1 failed, 6 expected fail, 95 skipped, 16 todo; 4,729.12 s; build 0. No "No
+  space left" and no ENOSPC in the log. Beside it: the clock, df and reads of its log only. Disk 1,667 M free
+  at its start, 1,464 M after.
+- THE THREE REDS, none in a file of mine, each a time limit, each run again alone (the three together,
+  11:24:41 to 11:27:00 AM, 13 of 13 green): tests/app/reveal-flag.test.ts 830,483 ms in the run (one test
+  over its 240,000) against 3,821 ms alone; tests/ui/kit_lacking.test.ts 830,661 ms (a hook over 10,000)
+  against 8,131 ms; tests/sim/director/lesson-late-tell.test.ts 970,315 ms (a hook over 240,000) against
+  133,327 ms. Each lost about 825 to 837 s at once and the run is 822 s longer than rev 27's: one stall of
+  my machine of about 13.7 minutes. CAUSE UNKNOWN. STATED by the pace of the log at my four reads (175 lines
+  of passes at 10:21:55, 526 at 10:30:13, 1,121 at 10:59:01, 1,944 at 11:08:38): it fell between 10:30 and
+  10:59 AM, not in the window of 10:08 to 10:10 AM the lead named for the builders' disk.
+- A SLIP OF MINE, mended before any push: the giants' merge was first committed on my local
+  agent/land-rules-forming (the new branch's name was taken); I named the commit agent/land-rules-rev28
+  and set the local branch back to 7f486875, the sha on the remote. Nothing was forced.
+- NOT DONE: the contract's `shapeHits` door in glamour.ts: for T49, on the main that holds the contract's
+  461e781b (agreed with its builder, 11:10 AM). A Ram cut short (the PICK above). The boss builder's row
+  of 11:16 AM (STATED, its probe): a rider pressed on the ring's wall is never given the grid's Ram, since
+  `giantWay(...) >= 1` reads 0.91 to 0.93 there; my pick, leave it this round. The rows of rev 26 stand
+  (the flails' ball inside one tick, O1506; fields live between beats; the hounds' pinned copies, the
+  boss's side). O1509 stands: where the turned aim fails the boss's check and the plain Ram runs, the note
+  holds one lane too many, now through the end of that Ram.
+
 ## LANDRULES rev 27, handed in FOR T48: a held carrier and its outline (Dec 5, 2026, 8:36 AM MT)
 
 `src/data/MANIFEST.json` not moved by me. Branch agent/land-rules-forming
