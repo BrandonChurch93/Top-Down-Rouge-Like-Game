@@ -28,11 +28,19 @@
 // its owner put the body.
 // WHICH LAND (the lead's order of Dec 5, 2026, 7:55 AM MT: "a seed or a level whose ride on 11bc7acd shows
 // both", "the test still demands BOTH witnesses on the real loop"): RING_LAND below. The asking is not moved.
+// THE HAND'S RIDES, THE WALL'S OWN BED (the lead's ruling of Dec 5, 2026, 8:11 AM MT: "the knight steered by
+// the tests hand to a pulses reach inside the locked rings wall, ON THE REAL LOOP (no rule stubbed, the real
+// ring, the real births; only the input is the tests), so that the walls witness does not hang on one body
+// of one seed"): the last level of the first ride's land, once with each seed of the bed. Until a ring stands
+// locked the knight is the bed's rider; from then on the test's hand steers him (RingHand below), and nothing
+// else is the test's. The wall's witness is asked of these rides together; the second ride keeps what it
+// showed more than once at its picking: bodies pushed in the locked ring, and a body in the air.
 // No number of the game is typed here: every one is read from the data or from the ride.
 import { describe, expect, it, vi } from 'vitest';
 import { catalogue, levels, rosters, settingNumber } from '../../../src/data/index';
 import { sharedStatus, ticksOf } from '../../../src/sim/contract/index';
-import type { Enemy, LevelId, Vec } from '../../../src/sim/contract/index';
+import { STEER_GRID } from '../../../src/sim/contract/index';
+import type { Enemy, InputBody, LevelId, State, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import type { Modules, WeaponsModule } from '../../../src/sim/index';
 import { weapons } from '../../../src/sim/weapons/index';
@@ -57,14 +65,20 @@ const STEEL = mutationId(LINE);
 /** The plan's word of the role whose first level is ridden (ENEMIES-behaviours.md l.460; the roster's Behaviour). */
 const ROLE = 'Burrower';
 
-/** The first level of the data on which a Burrower is met: the first land whose roster holds one, at the level its row names. */
-function theLevel(): LevelId {
+/** The first land of the data whose roster holds a Burrower, and the level its row names as the first on which one is met. */
+function theFirst(): { land: number; level: number } {
   for (const land of rosters) {
     const body = land.bodies.find((b) => b.fields['Behaviour']?.raw === ROLE);
     const met = body?.fields['First met']?.level;
-    if (met !== undefined) return `LA${land.number}.${met}` as LevelId;
+    if (met !== undefined) return { land: land.number, level: met };
   }
   throw new Error(`no roster of the data holds a ${ROLE}`);
+}
+
+/** The first level of the data on which a Burrower is met: the first land whose roster holds one, at the level its row names. */
+function theLevel(): LevelId {
+  const first = theFirst();
+  return `LA${first.land}.${first.level}` as LevelId;
 }
 
 /**
@@ -89,12 +103,18 @@ function theLevel(): LevelId {
  */
 const RING_LAND = 7;
 
-/** The last level of RING_LAND by the data: its boss's ring is the one this file asks of. */
-function theLastLevel(): LevelId {
-  const rows = levels.find((l) => l.number === RING_LAND)?.levels;
-  if (rows === undefined || rows.length === 0) throw new Error(`land ${RING_LAND} has no levels in the data`);
-  return `LA${RING_LAND}.${rows[rows.length - 1]!.level}` as LevelId;
+/** The last level of a land by the data: its boss locks a ring. */
+function lastLevelOf(land: number): LevelId {
+  const rows = levels.find((l) => l.number === land)?.levels;
+  if (rows === undefined || rows.length === 0) throw new Error(`land ${land} has no levels in the data`);
+  return `LA${land}.${rows[rows.length - 1]!.level}` as LevelId;
 }
+
+/** The last level of RING_LAND by the data: its boss's ring is the one the second ride asks of. */
+const theLastLevel = (): LevelId => lastLevelOf(RING_LAND);
+
+/** The last level of the first ride's land: where the test's hand rides (the header). No pick: the land is the first ride's. */
+const theHandsLevel = (): LevelId => lastLevelOf(theFirst().land);
 
 /** What the rounding may leave: a bound of the arithmetic, no number of the game. */
 const ROUND = 1e-9;
@@ -140,6 +160,7 @@ interface Shove {
 
 interface Ridden {
   level: LevelId;
+  seed: number;
   shoves: Shove[];
   /** The pulses of the ride (the line's circle), and every capsule the line listed, by tick. */
   pulses: number; capsules: number;
@@ -167,14 +188,55 @@ function watch(e: Enemy, s: Shove): () => void {
   return () => { Object.defineProperty(e, 'pos', { configurable: true, enumerable: true, writable: true, value: pos }); };
 }
 
-/** Ride the level whole. `probed`: the bodies the pulse pushed are watched (the header); the twin is not. */
-function ride(probed: boolean, level: LevelId): Ridden {
+/**
+ * THE TEST'S HAND IN THE RING (the header; the lead's ruling of Dec 5, 2026, 8:11 AM MT): the bed's rider until
+ * a ring stands locked and a pulse of the ride has shown its reach (the radius of the line's circle, read
+ * from the ride's own shapes). From then on, while no overlay is open, he steers to the place on his own
+ * bearing from the ring's centre that lies a pulse's reach inside the wall, and stands there.
+ * Only the input is the test's: the ring, the births and every rule are the game's.
+ */
+class RingHand {
+  private readonly bed: EveryTickRider;
+  /** The reach of a pulse, as the ride's last pulse showed it; null while none was seen. */
+  private reach: number | null = null;
+
+  constructor(seed: number) {
+    this.bed = new EveryTickRider(seed);
+  }
+
+  inputs(state: State): InputBody[] {
+    for (const w of state.shapes) if (w.weapon === STEEL && w.shape.kind === 'circle') this.reach = w.shape.r;
+    const fight = state.boss;
+    const ring = fight !== null && fight.stage !== 'dead' && fight.ring !== null && fight.ring.locked ? fight.ring : null;
+    if (state.run.overlay !== null || ring === null || this.reach === null) return this.bed.inputs(state);
+    const at = state.rider.pos;
+    const ox = at.x - ring.x;
+    const oy = at.y - ring.y;
+    const out = Math.hypot(ox, oy);
+    // His place: on his bearing from the centre (at the centre itself, along the first axis), a reach inside the wall.
+    const stand = Math.max(0, ring.r - this.reach);
+    const dx = ring.x + (out > 0 ? ox / out : 1) * stand - at.x;
+    const dy = ring.y + (out > 0 ? oy / out : 0) * stand - at.y;
+    const d = Math.hypot(dx, dy);
+    if (!(d > 0)) return [{ type: 'steer', x: 0, y: 0 }];
+    // At full tilt beyond his own body's radius of the place, slower within it.
+    const tilt = Math.min(1, d / data.number('rider_body_radius_L'));
+    // `+ 0` so that no minus zero goes into an input (the bed's own rider).
+    return [{ type: 'steer', x: Math.round((dx / d) * tilt * STEER_GRID) + 0, y: Math.round((dy / d) * tilt * STEER_GRID) + 0 }];
+  }
+}
+
+/**
+ * Ride the level whole. `probed`: the bodies the pulse pushed are watched (the header); the twin is not.
+ * `hand`: the knight is the test's hand's from the tick a ring stands locked (RingHand); else the bed's rider throughout.
+ */
+function ride(probed: boolean, level: LevelId, seed: number = SEED, hand = false): Ridden {
   const modules: Modules = { ...buildModules(), weapons: carrying() };
   const row = data.level(level);
-  const sim = createSim({ ...start, level, firstRun: false }, SEED, 'computer', modules);
+  const sim = createSim({ ...start, level, firstRun: false }, seed, 'computer', modules);
   const state = sim.state;
-  const bed = new EveryTickRider(SEED);
-  const out: Ridden = { level, shoves: [], pulses: 0, capsules: 0, stray: 0, end: '', hash: '', threw: null };
+  const bed = hand ? new RingHand(seed) : new EveryTickRider(seed);
+  const out: Ridden = { level, seed, shoves: [], pulses: 0, capsules: 0, stray: 0, end: '', hash: '', threw: null };
   // The steps of the gate (a reward's pause is a step and no tick): twice the level's ticks at the most, as the bed.
   const cap = 2 * ticksOf(row.lengthS);
   let open: { e: Enemy; s: Shove; done: () => void }[] = [];
@@ -237,6 +299,9 @@ let ringRide: Ridden | undefined;
 const probed = (): Ridden => (probedRide ??= ride(true, theLevel()));
 const twin = (): Ridden => (twinRide ??= ride(false, theLevel()));
 const inRing = (): Ridden => (ringRide ??= ride(true, theLastLevel()));
+/** The hand's rides, one a seed of the bed, each ridden once. */
+const handRides: (Ridden | undefined)[] = [];
+const byHand = (): Ridden[] => BED_SEEDS.map((seed, i) => (handRides[i] ??= ride(true, theHandsLevel(), seed, true)));
 
 /** The shoves whose body lived to take its push in the tick after the pulse: its owner wrote it a place by the push. */
 const taken = (r: Ridden): Shove[] => r.shoves.filter((s) => s.put !== null && s.stood !== null);
@@ -259,6 +324,8 @@ function offEnds(r: Ridden): string[] {
 }
 /** A shove in words, for a red. */
 const say = (s: Shove): string => `tick ${s.tick}, body ${s.body} (${s.who})`;
+/** The shoves of a ride whose body its owner stopped short at the wall of the locked ring: not the whole push, and its place is on the wall. */
+const stoppedAtWall = (r: Ridden): Shove[] => taken(r).filter((s) => s.ring !== null && !whole(s) && atWall(s));
 
 describe('R114 on the real loop: the Steel pulse\'s capsules against the bodies\' real places', () => {
   it('the probe moves nothing: the twin ride without it lists the same capsules and ends in the same state', () => {
@@ -311,22 +378,21 @@ describe('R114 on the real loop: the Steel pulse\'s capsules against the bodies\
     // The ride's facts, for the report (no assertion).
     const wholes = taken(r).filter(whole).length;
     const none = taken(r).filter((s) => went(s) === 0).length;
-    console.log(`R114, ${r.level}, seed ${SEED}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${taken(r).length} (whole ${wholes}, stopped short ${taken(r).length - wholes}, of them not moved at all ${none}); gone before their move ${r.shoves.filter((s) => s.gone && s.put === null).length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
+    console.log(`R114, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${taken(r).length} (whole ${wholes}, stopped short ${taken(r).length - wholes}, of them not moved at all ${none}); gone before their move ${r.shoves.filter((s) => s.gone && s.put === null).length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
     expect(off).toEqual([]);
   });
 });
 
 describe('R114 on the real loop, in a boss\'s locked ring and with a flier: the same ride on a land\'s last level', () => {
   // The probe is the first ride's own (its twin ride above shows that it moves nothing); no second twin is ridden.
-  it('the ride has what is asked: a body its owner stopped at the wall of the locked ring, and a body in the air', () => {
+  // The body stopped at the ring's wall is asked of the hand's rides below (the lead's ruling of Dec 5, 2026,
+  // 8:11 AM MT: on this ride it stood on one body of one seed); what this ride shows of it is printed.
+  it('the ride has what is asked: bodies pushed in the locked ring, and a body in the air', () => {
     const r = inRing();
     expect(r.threw).toBeNull();
     expect(r.level).not.toBe(probed().level);
     const moved = taken(r);
-    const ringed = moved.filter((s) => s.ring !== null);
-    expect(ringed.length).toBeGreaterThan(0);
-    // Stopped short by the ring's wall: not the whole push, and the body's place is on the wall.
-    expect(ringed.filter((s) => !whole(s) && atWall(s)).length).toBeGreaterThan(0);
+    expect(moved.filter((s) => s.ring !== null).length).toBeGreaterThan(0);
     expect(moved.filter((s) => s.pose === 'air').length).toBeGreaterThan(0);
   });
 
@@ -348,7 +414,46 @@ describe('R114 on the real loop, in a boss\'s locked ring and with a flier: the 
     // The ride's facts, for the report (no assertion).
     const moved = taken(r);
     const ringed = moved.filter((s) => s.ring !== null);
-    console.log(`R114, ${r.level}, seed ${SEED}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${moved.length} (whole ${moved.filter(whole).length}); in a locked ring ${ringed.length}, of them stopped at its wall ${ringed.filter((s) => !whole(s) && atWall(s)).length}; in the air ${moved.filter((s) => s.pose === 'air').length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
+    console.log(`R114, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${moved.length} (whole ${moved.filter(whole).length}); in a locked ring ${ringed.length}, of them stopped at its wall ${ringed.filter((s) => !whole(s) && atWall(s)).length}; in the air ${moved.filter((s) => s.pose === 'air').length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
     expect(off).toEqual([]);
+  });
+});
+
+describe('R114 on the real loop, the knight steered by the test\'s hand a pulse\'s reach inside the locked ring\'s wall: the wall\'s own bed', () => {
+  // The probe is the first ride's own (its twin ride above shows that it moves nothing); no twin is ridden here.
+  it('the rides have what is asked: bodies pushed in the locked ring on each, and a body its owner stopped at the ring\'s wall', () => {
+    const rides = byHand();
+    expect(rides.length).toBeGreaterThan(1);
+    for (const r of rides) {
+      expect(r.threw).toBeNull();
+      expect(r.level).toBe(theHandsLevel());
+      expect(taken(r).filter((s) => s.ring !== null).length).toBeGreaterThan(0);
+    }
+    // Asked of the rides together, so that the witness does not hang on one seed; each ride's own count is printed below.
+    expect(rides.flatMap(stoppedAtWall).length).toBeGreaterThan(0);
+  });
+
+  it('each capsule is one pushed body\'s, on the pulse\'s tick alone, on the hand\'s rides as on the bed\'s', () => {
+    for (const r of byHand()) {
+      expect(r.stray).toBe(0);
+      expect(r.capsules).toBe(r.shoves.length);
+      const off: string[] = [];
+      for (const s of r.shoves) {
+        const c = s.capsule;
+        if (c.x0 !== s.knight.x || c.y0 !== s.knight.y || c.r !== s.radius || c.from !== s.tick || c.until !== s.tick || askedOf(s) === 0) off.push(say(s));
+      }
+      expect(off).toEqual([]);
+    }
+  });
+
+  it('THE CAPSULE\'S END is where its owner puts the body, on the hand\'s rides: stopped at the ring\'s wall as moved whole', () => {
+    for (const r of byHand()) {
+      const off = offEnds(r);
+      // The ride's facts, for the report (no assertion).
+      const moved = taken(r);
+      const walled = stoppedAtWall(r);
+      console.log(`R114, the hand's ride, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${moved.length} (whole ${moved.filter(whole).length}); in a locked ring ${moved.filter((s) => s.ring !== null).length}, of them stopped at its wall ${walled.length} (of them moved at all ${walled.filter((s) => went(s) > 0).length}; bodies ${new Set(walled.map((s) => s.body)).size}); in the air ${moved.filter((s) => s.pose === 'air').length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
+      expect(off).toEqual([]);
+    }
   });
 });
