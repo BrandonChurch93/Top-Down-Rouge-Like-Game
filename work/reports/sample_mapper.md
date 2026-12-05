@@ -6,6 +6,51 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## O958 read, not built: do the land rules' marks outlive a middle boss's clearing; the 4:12 PM asks (Dec 4, 2026, 9:33 PM MT)
+
+No file of src or of tests changed. `src/data/MANIFEST.json` not moved by me. This entry stands on
+agent/land-rules-grace alone; nothing is handed in.
+
+THE ASK (the lead, 9:30 PM MT, STATED): "row O958, one line, read not built: do the land rules marks
+outlive the clearing of the field at a boss warning (src/sim/enemies/index.ts, fieldClears)".
+
+THE ANSWER, on main e72159e37b65f10ae78241cfa8d759b338da1fe3: NO for Fae Glamour (LA7) and Geometric
+Formation (LA8).
+- MEASURED (read): both rules keep their records in two places only: the carrier's own bag (`e.ai` in
+  glamour.ts and formation.ts) and hazards a carrier owns (the copy; the bracket, owned by the file's first
+  body). Both hazards carry the effect 'none' and no `own.stays`; neither rule holds a record on the state.
+- MEASURED (read): `enemies.remove` goes through `leave`, which spends a body's hazards but for those with
+  `own.stays`. `fieldClears`' four calls (shotsCleared, effectsCleared, broodsCleared, blastsCleared) and
+  the boss's `clearField` (which spends the enemies' hazards with no effect) touch neither of ours.
+- MEASURED (a probe of 2 tests that I did not keep; the tree put back clean): a Gloam Hound, a Will-o'-Wisp
+  and a Glamour Changeling with a copy shown, removed by 'clearedOnScreen', 'silent' and 'withdrawn': the
+  copy is spent on that same tick and no hazard is left. A whole file of Acolytes removed by
+  'clearedOnScreen' in id order and in reverse: the bracket is spent on that tick, `formationInPlay` goes
+  from 1 to 0, no bracket is left.
+- MEASURED (read): an elite carrier withdrawn keeps its one-copy note by `LandRule.keep` (rev 20).
+- A READING, no fault by my pick: a copy spent by a removal carries no `own.out` word (the bracket is given
+  'gone' two ticks later by the rule's own tick). PICK (ENEMIES-behaviours.md l.598 names "pop, use, source
+  death or exit" and no word for a removal): left as it is. To undo: `leave` or the rule's tick writes one.
+- UNKNOWN: a lord's warning. `fieldClears` is not asked in it; that the lords' frame spends every hazard
+  there is STATED by the comment over `fieldClears`, not measured by me.
+
+THE 4:12 PM ASKS (the lead, STATED):
+- The slab that lays no mark of its own: asked of the scene's builder at 9:33 PM MT (what the scene paints
+  for a box with no `Hazard.mark`), no answer yet; the row sent to the mapper at 9:33 PM MT. The lords'
+  folder is the lords' builder's to change now (the lead's mail of 6:32 PM MT), so a key the scene wants
+  goes to it as a row.
+- The next row of mine that waits on nothing: NONE of my ten in OWED rev 109 (origin/agent/phase2-map
+  9c980225). O131 waits on the contract; O132, O374 and O444 on the lords' builder's shove (2bd22129, with
+  the lead); O375 on the data's names; O525 on the ball's painted keys; O580 on the contract, then the
+  weapons; O373, O504 and O608 are not owed.
+
+QUESTION sent with my pick: R89's four land-rule calls for LA7 and LA8 are built on the lead's order, when
+the enemies' door stands, not before.
+
+A FINDING OF ANOTHER AGENT, not mine to judge: the weapons' helper (6:35 PM MT) named a finding in "your
+ridges.ts". `src/sim/enemies/ridges.ts` is not mine (my rules are LA7 and LA8; its commits are "Sand
+Ridges" and "Lords", MEASURED by git log).
+
 ## LORD 5-8 rev 23 (branch agent/lords-58-slabs): the Dawn Archon's R4 Marble Sentence, a slab is the whole square (O526); my rows of OWED rev 98 ruled (Dec 4, 2026, 4:10 PM MT)
 
 THE HAND-IN: origin/agent/lords-58-slabs f6ff4a86d7206a22ca71e091bcbbec30f5c13502. It holds this round's
