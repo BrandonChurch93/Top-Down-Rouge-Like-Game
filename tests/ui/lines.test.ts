@@ -115,6 +115,39 @@ describe('the composer lays a line by its two points', () => {
   it('the walk met the lines counted', () => {
     expect(met).toBe(LINES);
   });
+
+  // The record's box lies evenly round the two points: the middle of a line is the middle of its box, wherever
+  // a list or a window that is moved has carried the box.
+  let carried = 0;
+  it.each(screenFolders())('%s: at rest and with every list and window at its end, each line lies in the middle of its own box', (screen) => {
+    const counts = { 'files that move': 0, 'lines at rest': 0, 'lines moved': 0, 'astray at rest': 0, 'astray moved': 0 };
+    const tell = (items: readonly Item[], all: 'lines at rest' | 'lines moved', lost: 'astray at rest' | 'astray moved'): void => {
+      for (const item of items) {
+        const line = lineOf(item);
+        if (line === undefined) continue;
+        counts[all] += 1;
+        if (!near((line.from.x + line.to.x) / 2, item.rect.x + item.rect.width / 2) || !near((line.from.y + line.to.y) / 2, item.rect.y + item.rect.height / 2)) counts[lost] += 1;
+      }
+    };
+    for (const { file, name } of layoutsOf(screen)) {
+      if (!everyElement(file).some(({ el }) => isLine(el))) continue;
+      const rest = composedOf(file);
+      tell(rest.items, 'lines at rest', 'astray at rest');
+      const lists = rest.scrolls.filter((sc) => sc.over > 0);
+      if (lists.length === 0) continue;
+      counts['files that move'] += 1;
+      const end = composedOf(file, file.elements, { scroll: Object.fromEntries(lists.map((sc) => [sc.name, sc.over])) });
+      expect(end.scrolls.some((sc) => sc.at > 0), name).toBe(true);
+      tell(end.items, 'lines moved', 'astray moved');
+    }
+    carried += counts['lines moved'];
+    if (counts['lines at rest'] > 0) console.log(`lines moved, ${screen}: ${tally(counts)}`);
+    expect([counts['astray at rest'], counts['astray moved']], tally(counts)).toEqual([0, 0]);
+  }, WALK_MS);
+
+  it('the walk met lines that a moved window carried', () => {
+    expect(carried).toBeGreaterThan(0);
+  });
 });
 
 describe('the painter strokes a line from end to end', () => {
