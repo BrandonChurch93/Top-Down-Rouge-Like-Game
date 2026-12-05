@@ -46,6 +46,7 @@ import type { WorldDoor } from '../../../../src/world/index';
 import { hudTopShareOf } from '../../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../../src/ui/window-rule';
 import { isLordFight, lordOwn } from '../../../../src/sim/boss/lords/frame';
+import { SKYLORD_KEY, skylordOwn } from '../../../../src/sim/boss/skylord';
 import { PLACE, measure, named } from '../../../../src/sim/boss/lords/numbers';
 import { ridgeMeasures } from '../../../../src/sim/enemies/ridges';
 import { BLOCK, fallenBlock } from './block-look';
@@ -180,6 +181,32 @@ const blockDev = {
     const found = levels[0]!.levels.find((l) => l.fights.some((x) => x.lord === true));
     if (!found) throw new Error('the first land has no level with the lord\'s fight');
     return found.level;
+  },
+  /**
+   * The number of the first level of the first land whose row holds a fight of the Skylord's role in its plain
+   * form (the Battlement Gargoyle, whose Block Drop leaves the fallen block). Read only; the data's own words.
+   */
+  skylordLevel(): number {
+    const found = levels[0]!.levels.find((l) => l.fights.some((x) => x.role === 'Skylord' && !x.strongerForm));
+    if (!found) throw new Error('the first land has no level with a plain Skylord\'s fight');
+    return found.level;
+  },
+  /**
+   * THE SKYLORD'S BAG AS THE RULES HOLD IT, read only (the sheet of the fallen block laid by the game; the lead's
+   * yes of Dec 5, 2026, 11:19 AM MT): the attack under way, the blocks that lie (with the tick a lane first ended
+   * at each, `lanedAt`, -1 while none has) and the blocks that went, each with the tick and the kind of its end.
+   * null while the fight under way is not a Skylord's.
+   */
+  sky(): { tick: number; attack: string; air: string; blocks: { id: number; x: number; y: number; r: number; until: number; lanedAt: number; solid: number }[]; gone: { id: number; at: number; ended: string; lanedAt: number }[] } | null {
+    const st = need().state;
+    const b = st.boss;
+    if (!b || b.stage !== 'fight' || b.own[SKYLORD_KEY] === undefined) return null;
+    const own = skylordOwn(b);
+    return {
+      tick: st.clock.tick, attack: own.attack, air: own.air,
+      blocks: own.blocks.map((q) => ({ id: q.id, x: q.x, y: q.y, r: q.r, until: q.until, lanedAt: q.lanedAt ?? -1, solid: q.solid ?? -1 })),
+      gone: (own.gone ?? []).map((q) => ({ id: q.id, at: q.at, ended: q.ended, lanedAt: q.lanedAt ?? -1 })),
+    };
   },
   /**
    * THE FIGHT AS THE RULES HOLD IT, read only (the sheet of the pike row laid by the game; the lead's order of Dec
