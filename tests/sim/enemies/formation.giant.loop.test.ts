@@ -7,11 +7,14 @@
 // little off the giant's row, within the rule's bound to the side, runs along a grid axis and not at him.
 // The knight is steered off the row by the rider's own module and then left; his health is made whole before
 // every step; he carries no weapon. Every number of the game is read from the data.
+// THE COUNT (l.605, "each announced or travelling axis Bolt or Ram, each through the end of its pattern"):
+// a Ram the rule gave its axis is one place of the rule's cap on every tick from its tell until the boss
+// says its end (EnemiesModule.landRuleEnded, heard here by a wrap of the door that hands every word on).
 import { describe, expect, it, vi } from 'vitest';
 import { STEER_GRID, buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { InputBody, LevelId, Vec } from '../../../src/sim/index';
 import { levels } from '../../../src/data/index';
-import { FORMATION_GIANTS, GRID_AXES, formationMeasures } from '../../../src/sim/enemies/formation';
+import { FORMATION_GIANTS, GRID_AXES, formationInPlay, formationMeasures, inPattern } from '../../../src/sim/enemies/formation';
 
 /**
  * The time limit of one test of this file, in the machine's milliseconds (the lead's rule of Dec 4, 2026,
@@ -100,6 +103,84 @@ function ride(): { reached: boolean; lanes: Lane[] } {
   return { reached, lanes };
 }
 
+/** What the rule's count read of the giant's ruled Rams over one ride. */
+interface Counted {
+  reached: boolean;
+  /** Rams the boss told on the tick the rule gave an axis. */
+  ruled: number;
+  /** Of those, the Rams whose end the boss said within the ride. */
+  ended: number;
+  /** Ticks between such a Ram's tell and its end said on which the rule did not count it. */
+  gaps: number;
+  /** Ticks of those on which no hazard of the boss's stood for the body: the Ram travelled past its hurt. */
+  bare: number;
+  /** Ends said after which the rule still counted the Ram on that tick. */
+  stale: number;
+}
+
+/** One ride: the rule's count of the giant's Rams, tick by tick. */
+function counted(): Counted {
+  const level = fightOf();
+  const row = data.level(level.id);
+  const modules = buildModules();
+  let saidAt = -1;
+  const door = modules.enemies.landRuleEnded!;
+  modules.enemies.landRuleEnded = (s, c, b, end) => {
+    saidAt = s.clock.tick;
+    door.call(modules.enemies, s, c, b, end);
+  };
+  const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, SEED, 'computer', modules);
+  const { state, ctx } = sim;
+  state.build.weapons = [];
+  modules.weapons.rebuild(state, ctx);
+  state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < level.fight);
+  state.clock.wave = ctx.ticks(row.fights[level.fight]!.atS) - 1;
+  const span = ctx.ticks(SPAN_S);
+  const cap = 4 * ctx.ticks(data.number('boss_warning_s')) + span;
+  const off = OFF_SHARE * formationMeasures().ramSide;
+  const seen = new Set<number>();
+  const out: Counted = { reached: false, ruled: 0, ended: 0, gaps: 0, bare: 0, stale: 0 };
+  let fought = 0;
+  let row0: number | null = null;
+  let open = false;
+  for (let i = 0; i < cap && fought < span; i++) {
+    state.rider.hp = state.rider.maxHp;
+    const fight = state.boss;
+    const body = fight !== null && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
+    if (out.reached && body === undefined) break;
+    let inputs: InputBody[] = [];
+    if (body !== undefined) {
+      row0 ??= state.rider.pos.y;
+      inputs = [{ type: 'steer', x: 0, y: state.rider.pos.y - row0 < off ? STEER_GRID : 0 }];
+    }
+    const before = saidAt;
+    sim.step(inputs);
+    if (fight === null || body === undefined) continue;
+    out.reached = true;
+    fought += 1;
+    const note = body.ai['formation'] as { at: number } | undefined;
+    for (const h of state.hazards) {
+      if (h.owner !== 'boss' || h.ownerId !== body.id || seen.has(h.id)) continue;
+      seen.add(h.id);
+      if (h.shape.kind !== 'capsule' || note === undefined || note.at < 0 || h.tellAt !== note.at) continue;
+      out.ruled += 1;
+      open = true;
+    }
+    if (saidAt !== before) {
+      if (open) {
+        out.ended += 1;
+        if (inPattern(state, body) || formationInPlay(state) > 0) out.stale += 1;
+      }
+      open = false;
+    }
+    if (open && !inPattern(state, body)) {
+      out.gaps += 1;
+      if (!state.hazards.some((h) => h.owner === 'boss' && h.ownerId === body.id && h.phase !== 'spent')) out.bare += 1;
+    }
+  }
+  return out;
+}
+
 describe('Geometric Formation, the Giant Dawn Lancer in the real loop', () => {
   it('a Ram told while the knight stands a little off the giant\'s row runs along a grid axis and not at him (l.605, "Pick the legal axis with least perpendicular distance to the rider")', () => {
     const r = ride();
@@ -111,5 +192,14 @@ describe('Geometric Formation, the Giant Dawn Lancer in the real loop', () => {
     expect(turned.length).toBeGreaterThan(0);
     // Every lane is the rule's axis or the plain aim at the knight: no third way.
     for (const l of r.lanes) expect(GRID_AXES.some((a) => along(l.dir, a)) || sine(l.dir, l.plain) <= AWAY).toBe(true);
+  });
+  it('a Ram the rule gave its axis is in the rule\'s count on every tick from its tell until the boss says its end, and on none after (l.605, "each announced or travelling axis Bolt or Ram, each through the end of its pattern")', () => {
+    const c = counted();
+    expect(c.reached).toBe(true);
+    console.log(`READING the giant's Ram in the rule's count: ${c.ruled} Rams on the rule's axis, ${c.ended} ended by the boss's word, ${c.gaps} ticks between a tell and its end uncounted (${c.bare} of them with no hazard standing), ${c.stale} counted after their end`);
+    expect(c.ruled).toBeGreaterThan(0);
+    expect(c.ended).toBeGreaterThan(0);
+    expect(c.gaps).toBe(0);
+    expect(c.stale).toBe(0);
   });
 });
