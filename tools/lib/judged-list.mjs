@@ -6,8 +6,19 @@
 // the config's own (every unit that has a view), the windows' plain names are `windows.<name>.name`.
 import { kindOf, replayOfView, viewLacks } from './views-read.mjs';
 
-/** The columns of the table, in the order of the lead's order of Dec 3, 2026, 1:30 AM MT. */
-export const COLUMNS = ['Unit', 'View', 'What it shows', 'Seed', 'Level', 'Second', 'Window', 'Replay'];
+/**
+ * The column that says the phase that sets a row's view: the phase that first builds its unit (kit/07-QUALITY-BAR.md
+ * l.97, "in the phase that first builds the unit"), read from the unit's `builtInPhase` in the config. The lead's
+ * rule of Dec 4, 2026, 3:27 PM MT, (d): "a view of a later phase that is not set is printed with the phase that
+ * sets it and what it waits on"; his word of 3:33 PM MT: "the list prints a column Set in phase from builtInPhase".
+ */
+export const PHASE_COLUMN = 'Set in phase';
+/**
+ * The columns of the table, in the order of the lead's order of Dec 3, 2026, 1:30 AM MT, with the phase's column.
+ * PICK (the lead's word of Dec 4, 2026, 3:33 PM MT, names the column and no place for it): it stands before the
+ * last, so that the last cell stays the replay or what the view waits on.
+ */
+export const COLUMNS = ['Unit', 'View', 'What it shows', 'Seed', 'Level', 'Second', 'Window', PHASE_COLUMN, 'Replay'];
 /** What a row with no value yet reads, before the name of who it waits on. */
 export const NOT_SET = 'not set: waits on ';
 /**
@@ -59,6 +70,8 @@ export function judgedRows(cfg, env) {
         unit, view: entry.name, viewWord: viewWord(entry.name), kind: entry.kind, shows: typeof view.shows === 'string' ? view.shows : NONE,
         window: windowName, windowWord: windowName === null ? NONE : (cfg.windows?.[windowName]?.name ?? windowName),
         seed: null, level: null, second: null, lengthSeconds: null, screen: null, moment: null, replay: null, end: null, limit: null,
+        // The phase that first builds the unit, as the config holds it; a unit that names none says none.
+        phase: Number.isInteger(u?.builtInPhase) ? u.builtInPhase : null,
         set: false, state: NONE,
       };
       const lacks = viewLacks(entry, names);
@@ -125,7 +138,8 @@ export function rowCells(row) {
   // says the limit in its row.
   const after = [row.end === null ? null : endWords(row.end), row.limit ?? null].filter((words) => words !== null);
   const shows = after.length === 0 ? row.shows : `${row.shows}${row.shows === NONE ? '' : '. '}${after.join(' ')}`;
-  return [code(row.unit), row.viewWord, shows, row.seed === null ? NONE : String(row.seed), row.level ?? NONE, second, window, replay].map(cell);
+  const phase = row.phase === null || row.phase === undefined ? NONE : String(row.phase);
+  return [code(row.unit), row.viewWord, shows, row.seed === null ? NONE : String(row.seed), row.level ?? NONE, second, window, phase, replay].map(cell);
 }
 
 /**

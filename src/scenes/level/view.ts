@@ -7,8 +7,8 @@
 // registered no Sprite is ever made and the level draws as it did before the seam.
 //
 // STAND-IN: every part here wears stand-in art (table.ts, standins.ts).
-import { AlphaFilter, Container, Graphics, RenderContainer, Sprite, State as DrawState, STENCIL_MODES } from 'pixi.js';
-import type { GraphicsContext, Renderer, Texture, WebGLRenderer } from 'pixi.js';
+import { AlphaFilter, Container, Graphics, Rectangle, RenderContainer, Sprite, State as DrawState, STENCIL_MODES, Texture } from 'pixi.js';
+import type { GraphicsContext, Renderer, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
 import { SceneModel, shareOf } from './model';
@@ -118,6 +118,8 @@ interface Layer {
    * place's shape among the box's children, and only one of the two shows. Empty until a painter lays a picture.
    */
   pics: (Sprite | undefined)[];
+  /** The texture of a place's own for a piece of a picture (piece): made at the place's first piece, no picture's memory of its own. */
+  cuts: (Texture | undefined)[];
   used: number;
   shown: number;
   /** How many of the parts shown are pictures. */
@@ -139,7 +141,7 @@ interface Layer {
 }
 
 function makeLayer(most = 0): Layer {
-  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], used: 0, shown: 0, pictures: 0, most, grounded: false };
+  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], cuts: [], used: 0, shown: 0, pictures: 0, most, grounded: false };
 }
 
 export class LevelView implements LevelScene {
@@ -164,10 +166,11 @@ export class LevelView implements LevelScene {
   /** The list a painter is called with a part of, for `sink.inMark`; none between two pictures. */
   private laying: readonly DrawItem[] = NO_ITEMS;
   private readonly shotClear = shotClearL();
-  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean } = {
+  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
+    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1),
     // Of the list that is being laid (kit/REQUESTS.md R50; in-mark.ts).
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
     pointL: 0,
@@ -662,6 +665,22 @@ export class LevelView implements LevelScene {
     const texture = frameOf(name);
     // A frame the register does not hold is not drawn (a painter is registered only once its frames stand).
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
+    const pic = this.sprite(texture, alpha, add, false);
+    const anchor = texture.defaultAnchor;
+    pic.anchor.set(ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5);
+    pic.position.set(x, y);
+    // The whole frame at the width and the height asked, in L, whatever its pixels; a negative one mirrors.
+    pic.scale.set(sx / texture.width, sy / texture.height);
+    pic.rotation = rot;
+    pic.tint = tint;
+  }
+
+  /**
+   * The pooled Sprite of this place of the order, shown, at the strength `alpha` (held under the ground
+   * layer's most where that layer is being laid), laid over or added. `own`: it wears the place's own
+   * texture (a piece of a picture, `piece`), which the caller sets; else `texture`.
+   */
+  private sprite(texture: Texture, alpha: number, add: boolean, own: boolean): Sprite {
     const layer = this.into;
     // PICK (game-plan/BALANCE-weapons.md l.1211, "ground effects ... never draw above this opacity anywhere,
     // so a ground danger mark under them reads"; the plan says nothing of a picture that adds light): a
@@ -678,26 +697,98 @@ export class LevelView implements LevelScene {
     }
     g.visible = false;
     if (layer.gate !== 0 || layer.turns[at]) this.gateAt(layer, at, g, 0);
+    let wears = texture;
+    if (own) {
+      let cut = layer.cuts[at];
+      if (!cut) {
+        cut = new Texture({ source: texture.source, frame: new Rectangle(0, 0, 1, 1), orig: new Rectangle(0, 0, 1, 1), dynamic: true });
+        layer.cuts[at] = cut;
+      }
+      wears = cut;
+    }
     let pic = layer.pics[at];
     if (!pic) {
-      pic = new Sprite(texture);
+      pic = new Sprite(wears);
       layer.pics[at] = pic;
       layer.box.addChildAt(pic, layer.box.getChildIndex(g) + 1);
-    } else if (pic.texture !== texture) {
-      pic.texture = texture;
+    } else if (pic.texture !== wears) {
+      pic.texture = wears;
     }
     layer.used++;
     layer.pictures++;
-    const anchor = texture.defaultAnchor;
-    pic.anchor.set(ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5);
-    pic.position.set(x, y);
-    // The whole frame at the width and the height asked, in L, whatever its pixels; a negative one mirrors.
-    pic.scale.set(sx / texture.width, sy / texture.height);
-    pic.rotation = rot;
-    pic.tint = tint;
     pic.alpha = alpha;
     pic.blendMode = add ? 'add' : 'normal';
     pic.visible = true;
+    return pic;
+  }
+
+  /**
+   * A piece of a picture (table.ts, PictureSink.part): what of the frame, laid as `picture` lays it, lies in
+   * the box from (x0, y0) to (x1, y1), in L, of the picture's own frame (the ground turned by `rot` about
+   * (x, y): the box's sides run along the picture's). A Sprite of this place of the order that wears
+   * the place's own texture: the frame's own source, and of it the stretch the box leaves. No picture is
+   * made and none is kept: the texture is a window on the sheet the frame lies in.
+   * Two pieces that meet at a bound meet in the picture too: each is drawn from the same pixels of the
+   * sheet, with its edge at the same place of the ground.
+   * A frame that lies turned in its sheet is laid whole (no pack of the game turns one today).
+   */
+  private piece(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number): void {
+    if (sx === 0 || sy === 0 || alpha <= 0) return;
+    const texture = frameOf(name);
+    if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
+    if (texture.rotate !== 0) {
+      this.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
+      return;
+    }
+    const anchor = texture.defaultAnchor;
+    const w = texture.orig.width;
+    const h = texture.orig.height;
+    // One pixel of the frame in L, across and down: negative where the picture is mirrored.
+    const kx = sx / w;
+    const ky = sy / h;
+    const px = (ax ?? anchor?.x ?? 0.5) * w;
+    const py = (ay ?? anchor?.y ?? 0.5) * h;
+    // The box in the frame's own pixels, from its top left; a mirrored picture runs the other way.
+    let u0 = px + (x0 - x) / kx;
+    let u1 = px + (x1 - x) / kx;
+    if (u0 > u1) { const t = u0; u0 = u1; u1 = t; }
+    let v0 = py + (y0 - y) / ky;
+    let v1 = py + (y1 - y) / ky;
+    if (v0 > v1) { const t = v0; v0 = v1; v1 = t; }
+    // Held to what the frame holds of the picture: a trimmed frame is the stretch `trim` of the whole.
+    const trim = texture.trim;
+    const tx = trim ? trim.x : 0;
+    const ty = trim ? trim.y : 0;
+    const tw = trim ? trim.width : w;
+    const th = trim ? trim.height : h;
+    if (u0 < tx) u0 = tx;
+    if (u1 > tx + tw) u1 = tx + tw;
+    if (v0 < ty) v0 = ty;
+    if (v1 > ty + th) v1 = ty + th;
+    if (!(u1 > u0) || !(v1 > v0)) return;
+    const pic = this.sprite(texture, alpha, add, true);
+    const cut = pic.texture;
+    if (cut.source !== texture.source) cut.source = texture.source;
+    cut.frame.x = texture.frame.x + (u0 - tx);
+    cut.frame.y = texture.frame.y + (v0 - ty);
+    cut.frame.width = u1 - u0;
+    cut.frame.height = v1 - v0;
+    cut.orig.width = u1 - u0;
+    cut.orig.height = v1 - v0;
+    cut.update();
+    pic.anchor.set(0, 0);
+    // The piece's own corner about the picture's place, turned with the picture.
+    const ox = (u0 - px) * kx;
+    const oy = (v0 - py) * ky;
+    if (rot === 0) pic.position.set(x + ox, y + oy);
+    else {
+      const c = Math.cos(rot);
+      const sn = Math.sin(rot);
+      pic.position.set(x + ox * c - oy * sn, y + ox * sn + oy * c);
+    }
+    pic.scale.set(kx, ky);
+    pic.rotation = rot;
+    pic.tint = tint;
   }
 
   private dynamicShape(shape: DynamicShape, p0: number, p1: number): GraphicsContext {
@@ -766,6 +857,8 @@ export class LevelView implements LevelScene {
     if (this.destroyed) return;
     this.destroyed = true;
     this.root.destroy({ children: true });
+    // The places' own textures (piece): windows on the packs' sheets, which are not this view's to destroy.
+    for (const own of [this.world, this.ghost]) for (const layer of own.ground ? [own, own.ground] : [own]) for (const cut of layer.cuts) if (cut) cut.destroy(false);
     for (const ctx of Object.values(this.shapes)) ctx.destroy();
     for (const ctx of this.dynamic.values()) ctx.destroy();
     this.dynamic.clear();

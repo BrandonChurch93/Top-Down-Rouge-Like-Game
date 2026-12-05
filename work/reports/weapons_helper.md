@@ -2,6 +2,58 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE LIVE LIT FUSE OF A WAVE-BROUGHT SAPPER (the lead's yes of 2:47 PM; Dec 4, 2026, 3:36 PM MT)
+
+- THE BASE. a43dfa75: `git merge --no-ff origin/main` of a54155291fac91162d53f0ffaf8e611070722d58 (the
+  landing): no file under src/ over cdebef39. 5af1acb1: `git merge --no-ff origin/trial/t41` of
+  19c2c122991fa47588853dd9fd7093ef282a8f51, by the lead's mail of 2:56 PM MT ("ONE sha that holds 19c2c122 by
+  a merge"). No conflict in either. MEASURED: the tree of 5af1acb1 is the trial's own,
+  5666da173c516b3f5026df0cbe8d858ff2d03889 (`git rev-parse HEAD^{tree}`; `git diff --cached origin/trial/t41`
+  before the merge's commit: nothing). src/data/MANIFEST.json: not moved by me.
+- e00d284d032a924981703409d2980d9d4f684a18: ONE FILE over the trial's head,
+  tests/sim/enemies/sapper-boss-wave.test.ts (+46, -9). Its `ride` takes the level and a flag `lit`; a second
+  test rides LA7.8 (the Dread Spore Duchess's first fight, game-plan/ENEMIES-bosses.md l.1123), the
+  all-upgrades rider, nothing put, killed or set, and ends on the first tick a Sapper of the fight goes off
+  by its own Lit Fuse, alive, with the boss's body in the disk: one hit of no weapon of the zone's raw damage.
+  No line of src/. No number of the game typed (the seeds are names of rides; the limit is `RIDE_LIMIT_MS`
+  times the list's length).
+- WHY LA7.8. MEASURED by a scratch copy of the test (never committed; /tmp/live/zz_live.keep), on the list's
+  head aff077ff, 2:44 to 2:54 PM MT:
+  - LA7.3, rider `all`, seeds 0 to 27: 105 blasts of a Sapper in the fight, 100 Dead Fuses and 5 live; a
+    case on seeds 8, 12, 21, each a Dead Fuse; the 5 live blasts 2.39 L to 3.40 L from the Duchess, reach
+    1.35 L and her hurt radius 0.8 L (read off the hazards and the body, not typed anywhere).
+  - LA7.3, rider `expected`, seeds 0 to 15: no ride came out of its first fight (0 of 16); 11 blasts in it, no
+    case. Dropped.
+  - LA7.8, rider `all`, seeds 0 to 15: 111 blasts, 46 live; 13 ticks of a live Lit Fuse with the boss in the
+    disk, on seeds 2, 7, 9, 10, 11, 12, 13, 14 (8 of 16), each a `helper`, zone 0, hit 41.2368; 17 Dead-Fuse
+    cases beside them. The test's list holds those eight first (9, 14, 10, 13, the earliest ticks, in front).
+  aff077ff to 19c2c122 moves no file under src/, tests/sim/enemies/ or bots/ but bots/README.md (`git diff
+  --stat`), so the rides are the same: on e00d284d seed 9 brings the case at tick 14,152, the tick the
+  scratch copy named on aff077ff.
+- MEASURED, red first on the union (sapper.ts of c4e49921 put in place, 2:56 PM, restored, `cmp` byte for
+  byte): 2 failed of 2. "LA7.8, seed 9, tick 14152: one hit of no weapon for each blast that holds the boss's
+  body: expected +0 to be 1"; "LA7.3, seed 8, tick 13131: ..." the same. With my mend, 2:57 PM: 2 passed of 2
+  (13,687 ms and 18,532 ms).
+- MEASURED, whole run ALONE, `nice -n 15 npm test` on e00d284d, 2:58:16 to 3:34:22 PM MT: exit 0.
+  1,047 of 1,047 files passed; 16,569 tests passed, 0 failed, 6 expected fail, 78 skipped, 15 todo; 2,158 s
+  (/tmp/rows2f-whole.raw). No red file. Mine in it: sapper-boss-wave 2 of 2 (34,242 ms), sapper-boss-ride 18
+  of 18, sapper-boss 3 of 3, flier-root-push 7 of 7, crow-root-push 6 of 6, burrower-root-push 2 of 2.
+  Nothing beside the run but the wait on its log.
+- MEASURED: tsc 0 on the union with the test (2:56 PM). `npm run build`, alone, 3:34:42 to 3:34:59 PM: exit 0.
+  A first build at 3:34:29 was ended by my own tool after four seconds (exit 143, "Terminated", no word of
+  the disk); run again alone as the rule says.
+- MEASURED before the work, on the list's head aff077ff itself (detached, alone, 2:40 to 2:43 PM): tsc 0;
+  the quick list 131 of 131 files, 3,187 passed, 1 skipped; the wave test's first list stood.
+- STATED: over my mends the trial holds the enemies' later lines in flier.ts (a96daf14) and crow.ts
+  (21f53bbc); my tests pass with them (the whole run above).
+- NOT DONE: `npm run replay` not run on the union (a test file alone over the trial's head, whose nine rides
+  the capture made anew). No live Lit Fuse case on LA7.3 itself: none came in 28 rides.
+- KNOWN: the second test is a ride as the first is: a rev that moves LA7.8's rides may turn it red with "the
+  rides moved; pick seeds anew"; 8 of 16 seeds bring a case today.
+- PICKS: none new. The four of cdebef39 stand (flier.ts two, crow.ts one, sapper.ts one). Questions held for
+  the manager: none.
+- DISK: the two scratch worktrees removed at 12:49 PM; 12 GB free at 3:35 PM.
+
 ## ON THE LARGER TRIAL'S HEAD (the lead's 11:58 AM; Dec 4, 2026, 12:41 PM MT)
 
 - a10abb5ee491ad762e39cd2fa1f0c97f629d03a8: `git merge --no-ff origin/trial/t39` of
