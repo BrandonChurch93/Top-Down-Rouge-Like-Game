@@ -1,0 +1,711 @@
+{
+ "readBy": "my eye, on a grid of the key's own pixels laid over the key three times enlarged, each box then drawn back over its key and looked at again (three boxes were moved by that second look). No script found a box. STATED, good to about three of the key's pixels.",
+ "whatIsBoxed": {
+  "I": "the closed helm's steel shell: the back of the skull to the visor's tip, the top of the dome (the gold socket and the plume left out) to the visor's lowest point",
+  "II": "the open helm's shell: its back to the brim's tip, the top of the gold comb band (the black tuft left out) to the cheek guard's lowest point (face and beard left out)",
+  "III": "the bare head: the back of the hair to the nose's tip, the top of the hair to the beard's tip"
+ },
+ "orderSay": "each phase as keys.json lists its clips and as the fight plays them: the entry (Phase I alone), the phase's opening, rest, walk, guard and flinch, then each verb (tell, strike, the recovery's opening, recovery), then the gate into the next phase, and at the end of Phase III his death.",
+ "apart": {
+  "p1-flinch-1": "thrown back",
+  "p1-flinch-2": "bowed",
+  "p2-flinch-1": "thrown back",
+  "p2-flinch-2": "bowed",
+  "p3-flinch-1": "thrown back",
+  "p3-flinch-2": "bowed",
+  "gate1-3": "visor up, arm over",
+  "gate2-1": "behind the shaft",
+  "gate2-2": "helm off",
+  "gate2-3": "helm off",
+  "p2-v3-tell-2": "behind the shaft",
+  "p3-v4-strike-3": "pitched forward",
+  "p3-v4-recopen-2": "bowed behind axe",
+  "death-1": "bowed",
+  "death-2": "bowed, chin hid",
+  "death-3": "bowed to us",
+  "death-4": "bowed",
+  "death-5": "bowed",
+  "death-6": "lying on his arm"
+ },
+ "order": [
+  {
+   "phase": "I",
+   "what": "the closed helm",
+   "keys": [
+    "entry-1",
+    "p1-open-1",
+    "p1-rest-1",
+    "p1-move-1",
+    "p1-move-2",
+    "p1-guard-1",
+    "p1-flinch-1",
+    "p1-flinch-2",
+    "p1-v1-tell-1",
+    "p1-v1-tell-2",
+    "p1-v1-tell-3",
+    "p1-v1-tell-4",
+    "p1-v1-strike-1",
+    "p1-v1-strike-2",
+    "p1-v1-rec-1",
+    "p1-v2-tell-1",
+    "p1-v2-tell-2",
+    "p1-v2-tell-3",
+    "p1-v2-strike-1",
+    "p1-v2-strike-2",
+    "p1-v2-recopen-1",
+    "p1-v2-rec-1",
+    "gate1-1",
+    "gate1-2",
+    "gate1-3"
+   ]
+  },
+  {
+   "phase": "II",
+   "what": "the open helm",
+   "keys": [
+    "p2-open-1",
+    "p2-rest-1",
+    "p2-move-1",
+    "p2-move-2",
+    "p2-guard-1",
+    "p2-flinch-1",
+    "p2-flinch-2",
+    "p2-v2-tell-1",
+    "p2-v2-tell-2",
+    "p2-v2-tell-3",
+    "p2-v2-strike-1",
+    "p2-v2-strike-2",
+    "p2-v2-recopen-1",
+    "p2-v2-rec-1",
+    "p2-v3-tell-1",
+    "p2-v3-tell-2",
+    "p2-v3-tell-3",
+    "p2-v3-tell-4",
+    "p2-v3-strike-1",
+    "p2-v3-rec-1",
+    "p2-v3-rec-2",
+    "p2-v6-tell-1",
+    "p2-v6-tell-2",
+    "p2-v6-tell-3",
+    "p2-v6-tell-4",
+    "p2-v6-strike-1",
+    "p2-v6-rec-1",
+    "gate2-1",
+    "gate2-2",
+    "gate2-3"
+   ]
+  },
+  {
+   "phase": "III",
+   "what": "the bare head",
+   "keys": [
+    "p3-open-1",
+    "p3-rest-1",
+    "p3-move-1",
+    "p3-move-2",
+    "p3-guard-1",
+    "p3-flinch-1",
+    "p3-flinch-2",
+    "p3-v2-tell-1",
+    "p3-v2-tell-2",
+    "p3-v2-tell-3",
+    "p3-v2-strike-1",
+    "p3-v2-strike-2",
+    "p3-v2-recopen-1",
+    "p3-v2-rec-1",
+    "p3-v4-tell-1",
+    "p3-v4-tell-2",
+    "p3-v4-tell-3",
+    "p3-v4-tell-4",
+    "p3-v4-tell-5",
+    "p3-v4-strike-1",
+    "p3-v4-strike-2",
+    "p3-v4-strike-3",
+    "p3-v4-recopen-1",
+    "p3-v4-recopen-2",
+    "p3-v4-rec-1",
+    "p3-v5-tell-1",
+    "p3-v5-tell-2",
+    "p3-v5-tell-3",
+    "p3-v5-tell-4",
+    "p3-v5-strike-1",
+    "p3-v5-strike-2",
+    "p3-v5-rec-1",
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6"
+   ]
+  }
+ ],
+ "boxes": {
+  "entry-1": [
+   966,
+   510,
+   1039,
+   593
+  ],
+  "p1-open-1": [
+   976,
+   503,
+   1051,
+   590
+  ],
+  "p1-rest-1": [
+   970,
+   513,
+   1042,
+   595
+  ],
+  "p1-move-1": [
+   990,
+   540,
+   1066,
+   622
+  ],
+  "p1-move-2": [
+   1006,
+   522,
+   1083,
+   608
+  ],
+  "p1-guard-1": [
+   985,
+   560,
+   1065,
+   644
+  ],
+  "p1-flinch-1": [
+   980,
+   549,
+   1069,
+   615
+  ],
+  "p1-flinch-2": [
+   1023,
+   591,
+   1096,
+   693
+  ],
+  "p1-v1-tell-1": [
+   1035,
+   550,
+   1109,
+   646
+  ],
+  "p1-v1-tell-2": [
+   1011,
+   585,
+   1095,
+   680
+  ],
+  "p1-v1-tell-3": [
+   1041,
+   512,
+   1130,
+   598
+  ],
+  "p1-v1-tell-4": [
+   1027,
+   616,
+   1113,
+   715
+  ],
+  "p1-v1-strike-1": [
+   1024,
+   569,
+   1100,
+   658
+  ],
+  "p1-v1-strike-2": [
+   1159,
+   665,
+   1223,
+   750
+  ],
+  "p1-v1-rec-1": [
+   970,
+   583,
+   1036,
+   666
+  ],
+  "p1-v2-tell-1": [
+   998,
+   501,
+   1074,
+   587
+  ],
+  "p1-v2-tell-2": [
+   1034,
+   552,
+   1117,
+   637
+  ],
+  "p1-v2-tell-3": [
+   1041,
+   567,
+   1121,
+   652
+  ],
+  "p1-v2-strike-1": [
+   1132,
+   616,
+   1207,
+   699
+  ],
+  "p1-v2-strike-2": [
+   1188,
+   642,
+   1260,
+   719
+  ],
+  "p1-v2-recopen-1": [
+   876,
+   538,
+   948,
+   621
+  ],
+  "p1-v2-rec-1": [
+   1079,
+   558,
+   1151,
+   637
+  ],
+  "gate1-1": [
+   1021,
+   543,
+   1097,
+   634
+  ],
+  "gate1-2": [
+   1031,
+   504,
+   1107,
+   594
+  ],
+  "gate1-3": [
+   970,
+   490,
+   1048,
+   587
+  ],
+  "p2-open-1": [
+   1043,
+   601,
+   1121,
+   689
+  ],
+  "p2-rest-1": [
+   978,
+   487,
+   1058,
+   577
+  ],
+  "p2-move-1": [
+   1066,
+   585,
+   1140,
+   677
+  ],
+  "p2-move-2": [
+   1034,
+   573,
+   1110,
+   666
+  ],
+  "p2-guard-1": [
+   1029,
+   592,
+   1105,
+   685
+  ],
+  "p2-flinch-1": [
+   798,
+   480,
+   871,
+   573
+  ],
+  "p2-flinch-2": [
+   1083,
+   614,
+   1170,
+   701
+  ],
+  "p2-v2-tell-1": [
+   1002,
+   479,
+   1091,
+   588
+  ],
+  "p2-v2-tell-2": [
+   1022,
+   598,
+   1101,
+   688
+  ],
+  "p2-v2-tell-3": [
+   1053,
+   568,
+   1137,
+   670
+  ],
+  "p2-v2-strike-1": [
+   1139,
+   590,
+   1219,
+   684
+  ],
+  "p2-v2-strike-2": [
+   1149,
+   646,
+   1224,
+   735
+  ],
+  "p2-v2-recopen-1": [
+   864,
+   521,
+   942,
+   602
+  ],
+  "p2-v2-rec-1": [
+   1040,
+   586,
+   1117,
+   679
+  ],
+  "p2-v3-tell-1": [
+   999,
+   467,
+   1080,
+   570
+  ],
+  "p2-v3-tell-2": [
+   1052,
+   503,
+   1116,
+   607
+  ],
+  "p2-v3-tell-3": [
+   1027,
+   645,
+   1110,
+   731
+  ],
+  "p2-v3-tell-4": [
+   1064,
+   615,
+   1138,
+   710
+  ],
+  "p2-v3-strike-1": [
+   991,
+   532,
+   1077,
+   628
+  ],
+  "p2-v3-rec-1": [
+   948,
+   532,
+   1029,
+   627
+  ],
+  "p2-v3-rec-2": [
+   977,
+   480,
+   1065,
+   572
+  ],
+  "p2-v6-tell-1": [
+   992,
+   546,
+   1068,
+   629
+  ],
+  "p2-v6-tell-2": [
+   944,
+   540,
+   1005,
+   604
+  ],
+  "p2-v6-tell-3": [
+   979,
+   565,
+   1058,
+   643
+  ],
+  "p2-v6-tell-4": [
+   962,
+   538,
+   1040,
+   615
+  ],
+  "p2-v6-strike-1": [
+   930,
+   504,
+   996,
+   576
+  ],
+  "p2-v6-rec-1": [
+   1041,
+   595,
+   1120,
+   692
+  ],
+  "gate2-1": [
+   1049,
+   583,
+   1129,
+   668
+  ],
+  "gate2-2": [
+   992,
+   529,
+   1067,
+   623
+  ],
+  "gate2-3": [
+   1060,
+   539,
+   1144,
+   637
+  ],
+  "p3-open-1": [
+   1130,
+   685,
+   1196,
+   779
+  ],
+  "p3-rest-1": [
+   951,
+   488,
+   1035,
+   586
+  ],
+  "p3-move-1": [
+   1082,
+   611,
+   1152,
+   704
+  ],
+  "p3-move-2": [
+   1032,
+   607,
+   1104,
+   700
+  ],
+  "p3-guard-1": [
+   1026,
+   660,
+   1097,
+   755
+  ],
+  "p3-flinch-1": [
+   970,
+   557,
+   1071,
+   639
+  ],
+  "p3-flinch-2": [
+   1015,
+   637,
+   1101,
+   750
+  ],
+  "p3-v2-tell-1": [
+   987,
+   577,
+   1070,
+   680
+  ],
+  "p3-v2-tell-2": [
+   998,
+   566,
+   1081,
+   668
+  ],
+  "p3-v2-tell-3": [
+   1047,
+   653,
+   1118,
+   749
+  ],
+  "p3-v2-strike-1": [
+   1119,
+   673,
+   1192,
+   775
+  ],
+  "p3-v2-strike-2": [
+   1159,
+   682,
+   1235,
+   774
+  ],
+  "p3-v2-recopen-1": [
+   965,
+   522,
+   1053,
+   617
+  ],
+  "p3-v2-rec-1": [
+   1071,
+   592,
+   1149,
+   697
+  ],
+  "p3-v4-tell-1": [
+   1140,
+   668,
+   1208,
+   769
+  ],
+  "p3-v4-tell-2": [
+   1110,
+   680,
+   1180,
+   777
+  ],
+  "p3-v4-tell-3": [
+   1100,
+   710,
+   1170,
+   809
+  ],
+  "p3-v4-tell-4": [
+   1138,
+   719,
+   1207,
+   816
+  ],
+  "p3-v4-tell-5": [
+   1164,
+   713,
+   1230,
+   812
+  ],
+  "p3-v4-strike-1": [
+   1223,
+   701,
+   1295,
+   795
+  ],
+  "p3-v4-strike-2": [
+   1129,
+   679,
+   1204,
+   778
+  ],
+  "p3-v4-strike-3": [
+   910,
+   673,
+   989,
+   758
+  ],
+  "p3-v4-recopen-1": [
+   1015,
+   690,
+   1088,
+   792
+  ],
+  "p3-v4-recopen-2": [
+   1115,
+   662,
+   1193,
+   755
+  ],
+  "p3-v4-rec-1": [
+   970,
+   606,
+   1044,
+   700
+  ],
+  "p3-v5-tell-1": [
+   978,
+   641,
+   1051,
+   733
+  ],
+  "p3-v5-tell-2": [
+   991,
+   649,
+   1065,
+   741
+  ],
+  "p3-v5-tell-3": [
+   1026,
+   594,
+   1100,
+   689
+  ],
+  "p3-v5-tell-4": [
+   997,
+   636,
+   1071,
+   729
+  ],
+  "p3-v5-strike-1": [
+   1135,
+   682,
+   1204,
+   781
+  ],
+  "p3-v5-strike-2": [
+   999,
+   634,
+   1067,
+   720
+  ],
+  "p3-v5-rec-1": [
+   1137,
+   633,
+   1212,
+   730
+  ],
+  "death-1": [
+   1094,
+   749,
+   1161,
+   852
+  ],
+  "death-2": [
+   1041,
+   659,
+   1118,
+   747
+  ],
+  "death-3": [
+   1051,
+   750,
+   1128,
+   870
+  ],
+  "death-4": [
+   1029,
+   751,
+   1101,
+   855
+  ],
+  "death-5": [
+   1101,
+   888,
+   1168,
+   990
+  ],
+  "death-6": [
+   1147,
+   993,
+   1218,
+   1053
+  ]
+ },
+ "apartSay": {
+  "gate1-3": "the visor is raised and his arm lies before the helm: what shows is boxed",
+  "gate2-1": "the helm is behind the shaft and his gauntlet",
+  "gate2-2": "the helm is off: his bare head is boxed, as in Phase III",
+  "gate2-3": "the helm is off: his bare head is boxed, as in Phase III",
+  "p3-v4-recopen-2": "bowed, behind the axe",
+  "death-2": "bowed, his chin behind his fist"
+ }
+}

@@ -1,0 +1,1239 @@
+{
+ "made_by": "head-strip.py",
+ "window": "wide",
+ "pxPerL": 80.0,
+ "keyToGame": 0.289,
+ "times": 3,
+ "readBy": "my eye, on a grid of the key's own pixels laid over the key three times enlarged, each box then drawn back over its key and looked at again (three boxes were moved by that second look). No script found a box. STATED, good to about three of the key's pixels.",
+ "whatIsBoxed": {
+  "I": "the closed helm's steel shell: the back of the skull to the visor's tip, the top of the dome (the gold socket and the plume left out) to the visor's lowest point",
+  "II": "the open helm's shell: its back to the brim's tip, the top of the gold comb band (the black tuft left out) to the cheek guard's lowest point (face and beard left out)",
+  "III": "the bare head: the back of the hair to the nose's tip, the top of the hair to the beard's tip"
+ },
+ "offShare": 0.1,
+ "phases": [
+  {
+   "phase": "I",
+   "what": "the closed helm",
+   "keys": 25,
+   "counted": 22,
+   "apart": {
+    "p1-flinch-1": "thrown back",
+    "p1-flinch-2": "bowed",
+    "gate1-3": "visor up, arm over"
+   },
+   "widthPx": {
+    "least": 18.5,
+    "middle": 22.0,
+    "most": 25.7
+   },
+   "heightPx": {
+    "least": 22.3,
+    "middle": 24.6,
+    "most": 28.6
+   },
+   "off": [
+    "p1-v1-tell-1",
+    "p1-v1-tell-2",
+    "p1-v1-tell-3",
+    "p1-v1-tell-4",
+    "p1-v1-strike-2",
+    "p1-v1-rec-1"
+   ],
+   "byKey": {
+    "entry-1": {
+     "box": [
+      966,
+      510,
+      1039,
+      593
+     ],
+     "widthPx": 21.1,
+     "heightPx": 24.0,
+     "widthOverMiddle": 0.961,
+     "heightOverMiddle": 0.976
+    },
+    "p1-open-1": {
+     "box": [
+      976,
+      503,
+      1051,
+      590
+     ],
+     "widthPx": 21.7,
+     "heightPx": 25.1,
+     "widthOverMiddle": 0.987,
+     "heightOverMiddle": 1.024
+    },
+    "p1-rest-1": {
+     "box": [
+      970,
+      513,
+      1042,
+      595
+     ],
+     "widthPx": 20.8,
+     "heightPx": 23.7,
+     "widthOverMiddle": 0.947,
+     "heightOverMiddle": 0.965
+    },
+    "p1-move-1": {
+     "box": [
+      990,
+      540,
+      1066,
+      622
+     ],
+     "widthPx": 22.0,
+     "heightPx": 23.7,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 0.965
+    },
+    "p1-move-2": {
+     "box": [
+      1006,
+      522,
+      1083,
+      608
+     ],
+     "widthPx": 22.3,
+     "heightPx": 24.9,
+     "widthOverMiddle": 1.013,
+     "heightOverMiddle": 1.012
+    },
+    "p1-guard-1": {
+     "box": [
+      985,
+      560,
+      1065,
+      644
+     ],
+     "widthPx": 23.1,
+     "heightPx": 24.3,
+     "widthOverMiddle": 1.053,
+     "heightOverMiddle": 0.988
+    },
+    "p1-flinch-1": {
+     "box": [
+      980,
+      549,
+      1069,
+      615
+     ],
+     "widthPx": 25.7,
+     "heightPx": 19.1,
+     "widthOverMiddle": 1.171,
+     "heightOverMiddle": 0.776
+    },
+    "p1-flinch-2": {
+     "box": [
+      1023,
+      591,
+      1096,
+      693
+     ],
+     "widthPx": 21.1,
+     "heightPx": 29.5,
+     "widthOverMiddle": 0.961,
+     "heightOverMiddle": 1.2
+    },
+    "p1-v1-tell-1": {
+     "box": [
+      1035,
+      550,
+      1109,
+      646
+     ],
+     "widthPx": 21.4,
+     "heightPx": 27.7,
+     "widthOverMiddle": 0.974,
+     "heightOverMiddle": 1.129
+    },
+    "p1-v1-tell-2": {
+     "box": [
+      1011,
+      585,
+      1095,
+      680
+     ],
+     "widthPx": 24.3,
+     "heightPx": 27.5,
+     "widthOverMiddle": 1.105,
+     "heightOverMiddle": 1.118
+    },
+    "p1-v1-tell-3": {
+     "box": [
+      1041,
+      512,
+      1130,
+      598
+     ],
+     "widthPx": 25.7,
+     "heightPx": 24.9,
+     "widthOverMiddle": 1.171,
+     "heightOverMiddle": 1.012
+    },
+    "p1-v1-tell-4": {
+     "box": [
+      1027,
+      616,
+      1113,
+      715
+     ],
+     "widthPx": 24.9,
+     "heightPx": 28.6,
+     "widthOverMiddle": 1.132,
+     "heightOverMiddle": 1.165
+    },
+    "p1-v1-strike-1": {
+     "box": [
+      1024,
+      569,
+      1100,
+      658
+     ],
+     "widthPx": 22.0,
+     "heightPx": 25.7,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.047
+    },
+    "p1-v1-strike-2": {
+     "box": [
+      1159,
+      665,
+      1223,
+      750
+     ],
+     "widthPx": 18.5,
+     "heightPx": 24.6,
+     "widthOverMiddle": 0.842,
+     "heightOverMiddle": 1.0
+    },
+    "p1-v1-rec-1": {
+     "box": [
+      970,
+      583,
+      1036,
+      666
+     ],
+     "widthPx": 19.1,
+     "heightPx": 24.0,
+     "widthOverMiddle": 0.868,
+     "heightOverMiddle": 0.976
+    },
+    "p1-v2-tell-1": {
+     "box": [
+      998,
+      501,
+      1074,
+      587
+     ],
+     "widthPx": 22.0,
+     "heightPx": 24.9,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.012
+    },
+    "p1-v2-tell-2": {
+     "box": [
+      1034,
+      552,
+      1117,
+      637
+     ],
+     "widthPx": 24.0,
+     "heightPx": 24.6,
+     "widthOverMiddle": 1.092,
+     "heightOverMiddle": 1.0
+    },
+    "p1-v2-tell-3": {
+     "box": [
+      1041,
+      567,
+      1121,
+      652
+     ],
+     "widthPx": 23.1,
+     "heightPx": 24.6,
+     "widthOverMiddle": 1.053,
+     "heightOverMiddle": 1.0
+    },
+    "p1-v2-strike-1": {
+     "box": [
+      1132,
+      616,
+      1207,
+      699
+     ],
+     "widthPx": 21.7,
+     "heightPx": 24.0,
+     "widthOverMiddle": 0.987,
+     "heightOverMiddle": 0.976
+    },
+    "p1-v2-strike-2": {
+     "box": [
+      1188,
+      642,
+      1260,
+      719
+     ],
+     "widthPx": 20.8,
+     "heightPx": 22.3,
+     "widthOverMiddle": 0.947,
+     "heightOverMiddle": 0.906
+    },
+    "p1-v2-recopen-1": {
+     "box": [
+      876,
+      538,
+      948,
+      621
+     ],
+     "widthPx": 20.8,
+     "heightPx": 24.0,
+     "widthOverMiddle": 0.947,
+     "heightOverMiddle": 0.976
+    },
+    "p1-v2-rec-1": {
+     "box": [
+      1079,
+      558,
+      1151,
+      637
+     ],
+     "widthPx": 20.8,
+     "heightPx": 22.8,
+     "widthOverMiddle": 0.947,
+     "heightOverMiddle": 0.929
+    },
+    "gate1-1": {
+     "box": [
+      1021,
+      543,
+      1097,
+      634
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.3,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.071
+    },
+    "gate1-2": {
+     "box": [
+      1031,
+      504,
+      1107,
+      594
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.0,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.059
+    },
+    "gate1-3": {
+     "box": [
+      970,
+      490,
+      1048,
+      587
+     ],
+     "widthPx": 22.5,
+     "heightPx": 28.0,
+     "widthOverMiddle": 1.026,
+     "heightOverMiddle": 1.141
+    }
+   }
+  },
+  {
+   "phase": "II",
+   "what": "the open helm",
+   "keys": 30,
+   "counted": 24,
+   "apart": {
+    "p2-flinch-1": "thrown back",
+    "p2-flinch-2": "bowed",
+    "p2-v3-tell-2": "behind the shaft",
+    "gate2-1": "behind the shaft",
+    "gate2-2": "helm off",
+    "gate2-3": "helm off"
+   },
+   "widthPx": {
+    "least": 17.6,
+    "middle": 22.7,
+    "most": 25.7
+   },
+   "heightPx": {
+    "least": 18.5,
+    "middle": 26.6,
+    "most": 31.5
+   },
+   "off": [
+    "p2-v2-tell-1",
+    "p2-v2-tell-3",
+    "p2-v2-recopen-1",
+    "p2-v3-tell-1",
+    "p2-v3-rec-2",
+    "p2-v6-tell-2",
+    "p2-v6-tell-3",
+    "p2-v6-tell-4",
+    "p2-v6-strike-1"
+   ],
+   "byKey": {
+    "p2-open-1": {
+     "box": [
+      1043,
+      601,
+      1121,
+      689
+     ],
+     "widthPx": 22.5,
+     "heightPx": 25.4,
+     "widthOverMiddle": 0.994,
+     "heightOverMiddle": 0.957
+    },
+    "p2-rest-1": {
+     "box": [
+      978,
+      487,
+      1058,
+      577
+     ],
+     "widthPx": 23.1,
+     "heightPx": 26.0,
+     "widthOverMiddle": 1.019,
+     "heightOverMiddle": 0.978
+    },
+    "p2-move-1": {
+     "box": [
+      1066,
+      585,
+      1140,
+      677
+     ],
+     "widthPx": 21.4,
+     "heightPx": 26.6,
+     "widthOverMiddle": 0.943,
+     "heightOverMiddle": 1.0
+    },
+    "p2-move-2": {
+     "box": [
+      1034,
+      573,
+      1110,
+      666
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.968,
+     "heightOverMiddle": 1.011
+    },
+    "p2-guard-1": {
+     "box": [
+      1029,
+      592,
+      1105,
+      685
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.968,
+     "heightOverMiddle": 1.011
+    },
+    "p2-flinch-1": {
+     "box": [
+      798,
+      480,
+      871,
+      573
+     ],
+     "widthPx": 21.1,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.93,
+     "heightOverMiddle": 1.011
+    },
+    "p2-flinch-2": {
+     "box": [
+      1083,
+      614,
+      1170,
+      701
+     ],
+     "widthPx": 25.1,
+     "heightPx": 25.1,
+     "widthOverMiddle": 1.108,
+     "heightOverMiddle": 0.946
+    },
+    "p2-v2-tell-1": {
+     "box": [
+      1002,
+      479,
+      1091,
+      588
+     ],
+     "widthPx": 25.7,
+     "heightPx": 31.5,
+     "widthOverMiddle": 1.134,
+     "heightOverMiddle": 1.185
+    },
+    "p2-v2-tell-2": {
+     "box": [
+      1022,
+      598,
+      1101,
+      688
+     ],
+     "widthPx": 22.8,
+     "heightPx": 26.0,
+     "widthOverMiddle": 1.006,
+     "heightOverMiddle": 0.978
+    },
+    "p2-v2-tell-3": {
+     "box": [
+      1053,
+      568,
+      1137,
+      670
+     ],
+     "widthPx": 24.3,
+     "heightPx": 29.5,
+     "widthOverMiddle": 1.07,
+     "heightOverMiddle": 1.109
+    },
+    "p2-v2-strike-1": {
+     "box": [
+      1139,
+      590,
+      1219,
+      684
+     ],
+     "widthPx": 23.1,
+     "heightPx": 27.2,
+     "widthOverMiddle": 1.019,
+     "heightOverMiddle": 1.022
+    },
+    "p2-v2-strike-2": {
+     "box": [
+      1149,
+      646,
+      1224,
+      735
+     ],
+     "widthPx": 21.7,
+     "heightPx": 25.7,
+     "widthOverMiddle": 0.955,
+     "heightOverMiddle": 0.967
+    },
+    "p2-v2-recopen-1": {
+     "box": [
+      864,
+      521,
+      942,
+      602
+     ],
+     "widthPx": 22.5,
+     "heightPx": 23.4,
+     "widthOverMiddle": 0.994,
+     "heightOverMiddle": 0.88
+    },
+    "p2-v2-rec-1": {
+     "box": [
+      1040,
+      586,
+      1117,
+      679
+     ],
+     "widthPx": 22.3,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.981,
+     "heightOverMiddle": 1.011
+    },
+    "p2-v3-tell-1": {
+     "box": [
+      999,
+      467,
+      1080,
+      570
+     ],
+     "widthPx": 23.4,
+     "heightPx": 29.8,
+     "widthOverMiddle": 1.032,
+     "heightOverMiddle": 1.12
+    },
+    "p2-v3-tell-2": {
+     "box": [
+      1052,
+      503,
+      1116,
+      607
+     ],
+     "widthPx": 18.5,
+     "heightPx": 30.1,
+     "widthOverMiddle": 0.815,
+     "heightOverMiddle": 1.13
+    },
+    "p2-v3-tell-3": {
+     "box": [
+      1027,
+      645,
+      1110,
+      731
+     ],
+     "widthPx": 24.0,
+     "heightPx": 24.9,
+     "widthOverMiddle": 1.057,
+     "heightOverMiddle": 0.935
+    },
+    "p2-v3-tell-4": {
+     "box": [
+      1064,
+      615,
+      1138,
+      710
+     ],
+     "widthPx": 21.4,
+     "heightPx": 27.5,
+     "widthOverMiddle": 0.943,
+     "heightOverMiddle": 1.033
+    },
+    "p2-v3-strike-1": {
+     "box": [
+      991,
+      532,
+      1077,
+      628
+     ],
+     "widthPx": 24.9,
+     "heightPx": 27.7,
+     "widthOverMiddle": 1.096,
+     "heightOverMiddle": 1.043
+    },
+    "p2-v3-rec-1": {
+     "box": [
+      948,
+      532,
+      1029,
+      627
+     ],
+     "widthPx": 23.4,
+     "heightPx": 27.5,
+     "widthOverMiddle": 1.032,
+     "heightOverMiddle": 1.033
+    },
+    "p2-v3-rec-2": {
+     "box": [
+      977,
+      480,
+      1065,
+      572
+     ],
+     "widthPx": 25.4,
+     "heightPx": 26.6,
+     "widthOverMiddle": 1.121,
+     "heightOverMiddle": 1.0
+    },
+    "p2-v6-tell-1": {
+     "box": [
+      992,
+      546,
+      1068,
+      629
+     ],
+     "widthPx": 22.0,
+     "heightPx": 24.0,
+     "widthOverMiddle": 0.968,
+     "heightOverMiddle": 0.902
+    },
+    "p2-v6-tell-2": {
+     "box": [
+      944,
+      540,
+      1005,
+      604
+     ],
+     "widthPx": 17.6,
+     "heightPx": 18.5,
+     "widthOverMiddle": 0.777,
+     "heightOverMiddle": 0.696
+    },
+    "p2-v6-tell-3": {
+     "box": [
+      979,
+      565,
+      1058,
+      643
+     ],
+     "widthPx": 22.8,
+     "heightPx": 22.5,
+     "widthOverMiddle": 1.006,
+     "heightOverMiddle": 0.848
+    },
+    "p2-v6-tell-4": {
+     "box": [
+      962,
+      538,
+      1040,
+      615
+     ],
+     "widthPx": 22.5,
+     "heightPx": 22.3,
+     "widthOverMiddle": 0.994,
+     "heightOverMiddle": 0.837
+    },
+    "p2-v6-strike-1": {
+     "box": [
+      930,
+      504,
+      996,
+      576
+     ],
+     "widthPx": 19.1,
+     "heightPx": 20.8,
+     "widthOverMiddle": 0.841,
+     "heightOverMiddle": 0.783
+    },
+    "p2-v6-rec-1": {
+     "box": [
+      1041,
+      595,
+      1120,
+      692
+     ],
+     "widthPx": 22.8,
+     "heightPx": 28.0,
+     "widthOverMiddle": 1.006,
+     "heightOverMiddle": 1.054
+    },
+    "gate2-1": {
+     "box": [
+      1049,
+      583,
+      1129,
+      668
+     ],
+     "widthPx": 23.1,
+     "heightPx": 24.6,
+     "widthOverMiddle": 1.019,
+     "heightOverMiddle": 0.924
+    },
+    "gate2-2": {
+     "box": [
+      992,
+      529,
+      1067,
+      623
+     ],
+     "widthPx": 21.7,
+     "heightPx": 27.2,
+     "widthOverMiddle": 0.955,
+     "heightOverMiddle": 1.022
+    },
+    "gate2-3": {
+     "box": [
+      1060,
+      539,
+      1144,
+      637
+     ],
+     "widthPx": 24.3,
+     "heightPx": 28.3,
+     "widthOverMiddle": 1.07,
+     "heightOverMiddle": 1.065
+    }
+   }
+  },
+  {
+   "phase": "III",
+   "what": "the bare head",
+   "keys": 38,
+   "counted": 28,
+   "apart": {
+    "p3-flinch-1": "thrown back",
+    "p3-flinch-2": "bowed",
+    "p3-v4-strike-3": "pitched forward",
+    "p3-v4-recopen-2": "bowed behind axe",
+    "death-1": "bowed",
+    "death-2": "bowed, chin hid",
+    "death-3": "bowed to us",
+    "death-4": "bowed",
+    "death-5": "bowed",
+    "death-6": "lying on his arm"
+   },
+   "widthPx": {
+    "least": 19.1,
+    "middle": 21.1,
+    "most": 25.4
+   },
+   "heightPx": {
+    "least": 24.9,
+    "middle": 27.9,
+    "most": 30.3
+   },
+   "off": [
+    "p3-rest-1",
+    "p3-v2-tell-1",
+    "p3-v2-tell-2",
+    "p3-v2-recopen-1",
+    "p3-v5-strike-2"
+   ],
+   "byKey": {
+    "p3-open-1": {
+     "box": [
+      1130,
+      685,
+      1196,
+      779
+     ],
+     "widthPx": 19.1,
+     "heightPx": 27.2,
+     "widthOverMiddle": 0.904,
+     "heightOverMiddle": 0.974
+    },
+    "p3-rest-1": {
+     "box": [
+      951,
+      488,
+      1035,
+      586
+     ],
+     "widthPx": 24.3,
+     "heightPx": 28.3,
+     "widthOverMiddle": 1.151,
+     "heightOverMiddle": 1.016
+    },
+    "p3-move-1": {
+     "box": [
+      1082,
+      611,
+      1152,
+      704
+     ],
+     "widthPx": 20.2,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.959,
+     "heightOverMiddle": 0.964
+    },
+    "p3-move-2": {
+     "box": [
+      1032,
+      607,
+      1104,
+      700
+     ],
+     "widthPx": 20.8,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.986,
+     "heightOverMiddle": 0.964
+    },
+    "p3-guard-1": {
+     "box": [
+      1026,
+      660,
+      1097,
+      755
+     ],
+     "widthPx": 20.5,
+     "heightPx": 27.5,
+     "widthOverMiddle": 0.973,
+     "heightOverMiddle": 0.984
+    },
+    "p3-flinch-1": {
+     "box": [
+      970,
+      557,
+      1071,
+      639
+     ],
+     "widthPx": 29.2,
+     "heightPx": 23.7,
+     "widthOverMiddle": 1.384,
+     "heightOverMiddle": 0.85
+    },
+    "p3-flinch-2": {
+     "box": [
+      1015,
+      637,
+      1101,
+      750
+     ],
+     "widthPx": 24.9,
+     "heightPx": 32.7,
+     "widthOverMiddle": 1.178,
+     "heightOverMiddle": 1.171
+    },
+    "p3-v2-tell-1": {
+     "box": [
+      987,
+      577,
+      1070,
+      680
+     ],
+     "widthPx": 24.0,
+     "heightPx": 29.8,
+     "widthOverMiddle": 1.137,
+     "heightOverMiddle": 1.067
+    },
+    "p3-v2-tell-2": {
+     "box": [
+      998,
+      566,
+      1081,
+      668
+     ],
+     "widthPx": 24.0,
+     "heightPx": 29.5,
+     "widthOverMiddle": 1.137,
+     "heightOverMiddle": 1.057
+    },
+    "p3-v2-tell-3": {
+     "box": [
+      1047,
+      653,
+      1118,
+      749
+     ],
+     "widthPx": 20.5,
+     "heightPx": 27.7,
+     "widthOverMiddle": 0.973,
+     "heightOverMiddle": 0.995
+    },
+    "p3-v2-strike-1": {
+     "box": [
+      1119,
+      673,
+      1192,
+      775
+     ],
+     "widthPx": 21.1,
+     "heightPx": 29.5,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.057
+    },
+    "p3-v2-strike-2": {
+     "box": [
+      1159,
+      682,
+      1235,
+      774
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.6,
+     "widthOverMiddle": 1.041,
+     "heightOverMiddle": 0.953
+    },
+    "p3-v2-recopen-1": {
+     "box": [
+      965,
+      522,
+      1053,
+      617
+     ],
+     "widthPx": 25.4,
+     "heightPx": 27.5,
+     "widthOverMiddle": 1.205,
+     "heightOverMiddle": 0.984
+    },
+    "p3-v2-rec-1": {
+     "box": [
+      1071,
+      592,
+      1149,
+      697
+     ],
+     "widthPx": 22.5,
+     "heightPx": 30.3,
+     "widthOverMiddle": 1.068,
+     "heightOverMiddle": 1.088
+    },
+    "p3-v4-tell-1": {
+     "box": [
+      1140,
+      668,
+      1208,
+      769
+     ],
+     "widthPx": 19.7,
+     "heightPx": 29.2,
+     "widthOverMiddle": 0.932,
+     "heightOverMiddle": 1.047
+    },
+    "p3-v4-tell-2": {
+     "box": [
+      1110,
+      680,
+      1180,
+      777
+     ],
+     "widthPx": 20.2,
+     "heightPx": 28.0,
+     "widthOverMiddle": 0.959,
+     "heightOverMiddle": 1.005
+    },
+    "p3-v4-tell-3": {
+     "box": [
+      1100,
+      710,
+      1170,
+      809
+     ],
+     "widthPx": 20.2,
+     "heightPx": 28.6,
+     "widthOverMiddle": 0.959,
+     "heightOverMiddle": 1.026
+    },
+    "p3-v4-tell-4": {
+     "box": [
+      1138,
+      719,
+      1207,
+      816
+     ],
+     "widthPx": 19.9,
+     "heightPx": 28.0,
+     "widthOverMiddle": 0.945,
+     "heightOverMiddle": 1.005
+    },
+    "p3-v4-tell-5": {
+     "box": [
+      1164,
+      713,
+      1230,
+      812
+     ],
+     "widthPx": 19.1,
+     "heightPx": 28.6,
+     "widthOverMiddle": 0.904,
+     "heightOverMiddle": 1.026
+    },
+    "p3-v4-strike-1": {
+     "box": [
+      1223,
+      701,
+      1295,
+      795
+     ],
+     "widthPx": 20.8,
+     "heightPx": 27.2,
+     "widthOverMiddle": 0.986,
+     "heightOverMiddle": 0.974
+    },
+    "p3-v4-strike-2": {
+     "box": [
+      1129,
+      679,
+      1204,
+      778
+     ],
+     "widthPx": 21.7,
+     "heightPx": 28.6,
+     "widthOverMiddle": 1.027,
+     "heightOverMiddle": 1.026
+    },
+    "p3-v4-strike-3": {
+     "box": [
+      910,
+      673,
+      989,
+      758
+     ],
+     "widthPx": 22.8,
+     "heightPx": 24.6,
+     "widthOverMiddle": 1.082,
+     "heightOverMiddle": 0.881
+    },
+    "p3-v4-recopen-1": {
+     "box": [
+      1015,
+      690,
+      1088,
+      792
+     ],
+     "widthPx": 21.1,
+     "heightPx": 29.5,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.057
+    },
+    "p3-v4-recopen-2": {
+     "box": [
+      1115,
+      662,
+      1193,
+      755
+     ],
+     "widthPx": 22.5,
+     "heightPx": 26.9,
+     "widthOverMiddle": 1.068,
+     "heightOverMiddle": 0.964
+    },
+    "p3-v4-rec-1": {
+     "box": [
+      970,
+      606,
+      1044,
+      700
+     ],
+     "widthPx": 21.4,
+     "heightPx": 27.2,
+     "widthOverMiddle": 1.014,
+     "heightOverMiddle": 0.974
+    },
+    "p3-v5-tell-1": {
+     "box": [
+      978,
+      641,
+      1051,
+      733
+     ],
+     "widthPx": 21.1,
+     "heightPx": 26.6,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 0.953
+    },
+    "p3-v5-tell-2": {
+     "box": [
+      991,
+      649,
+      1065,
+      741
+     ],
+     "widthPx": 21.4,
+     "heightPx": 26.6,
+     "widthOverMiddle": 1.014,
+     "heightOverMiddle": 0.953
+    },
+    "p3-v5-tell-3": {
+     "box": [
+      1026,
+      594,
+      1100,
+      689
+     ],
+     "widthPx": 21.4,
+     "heightPx": 27.5,
+     "widthOverMiddle": 1.014,
+     "heightOverMiddle": 0.984
+    },
+    "p3-v5-tell-4": {
+     "box": [
+      997,
+      636,
+      1071,
+      729
+     ],
+     "widthPx": 21.4,
+     "heightPx": 26.9,
+     "widthOverMiddle": 1.014,
+     "heightOverMiddle": 0.964
+    },
+    "p3-v5-strike-1": {
+     "box": [
+      1135,
+      682,
+      1204,
+      781
+     ],
+     "widthPx": 19.9,
+     "heightPx": 28.6,
+     "widthOverMiddle": 0.945,
+     "heightOverMiddle": 1.026
+    },
+    "p3-v5-strike-2": {
+     "box": [
+      999,
+      634,
+      1067,
+      720
+     ],
+     "widthPx": 19.7,
+     "heightPx": 24.9,
+     "widthOverMiddle": 0.932,
+     "heightOverMiddle": 0.891
+    },
+    "p3-v5-rec-1": {
+     "box": [
+      1137,
+      633,
+      1212,
+      730
+     ],
+     "widthPx": 21.7,
+     "heightPx": 28.0,
+     "widthOverMiddle": 1.027,
+     "heightOverMiddle": 1.005
+    },
+    "death-1": {
+     "box": [
+      1094,
+      749,
+      1161,
+      852
+     ],
+     "widthPx": 19.4,
+     "heightPx": 29.8,
+     "widthOverMiddle": 0.918,
+     "heightOverMiddle": 1.067
+    },
+    "death-2": {
+     "box": [
+      1041,
+      659,
+      1118,
+      747
+     ],
+     "widthPx": 22.3,
+     "heightPx": 25.4,
+     "widthOverMiddle": 1.055,
+     "heightOverMiddle": 0.912
+    },
+    "death-3": {
+     "box": [
+      1051,
+      750,
+      1128,
+      870
+     ],
+     "widthPx": 22.3,
+     "heightPx": 34.7,
+     "widthOverMiddle": 1.055,
+     "heightOverMiddle": 1.244
+    },
+    "death-4": {
+     "box": [
+      1029,
+      751,
+      1101,
+      855
+     ],
+     "widthPx": 20.8,
+     "heightPx": 30.1,
+     "widthOverMiddle": 0.986,
+     "heightOverMiddle": 1.078
+    },
+    "death-5": {
+     "box": [
+      1101,
+      888,
+      1168,
+      990
+     ],
+     "widthPx": 19.4,
+     "heightPx": 29.5,
+     "widthOverMiddle": 0.918,
+     "heightOverMiddle": 1.057
+    },
+    "death-6": {
+     "box": [
+      1147,
+      993,
+      1218,
+      1053
+     ],
+     "widthPx": 20.5,
+     "heightPx": 17.3,
+     "widthOverMiddle": 0.973,
+     "heightOverMiddle": 0.622
+    }
+   }
+  }
+ ],
+ "sheet": "Dusk Knight - Castellan Vane, his head in every key of each phase in the order of play at 300 percent, the helm's width measured key by key - 1660x2101.jpg",
+ "bytes": 1249697
+}
