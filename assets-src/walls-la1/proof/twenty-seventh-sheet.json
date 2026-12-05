@@ -1,0 +1,778 @@
+{
+  "made": "python3 assets-src/walls-la1/proof25.py",
+  "tree": "2638de4a0c5ac4a36dbf3a8669a29a078b4dbe6f",
+  "stills_tree": "2638de4a0c5ac4a36dbf3a8669a29a078b4dbe6f",
+  "main": "739c642a341e7e1b8c9d7a00e1d868af4a47ebbf",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills_made": "node tests/world/floors/dev/ring-still.mjs --packed",
+  "alpha": 1,
+  "seed": 20261202,
+  "places": {
+    "made": "python3 assets-src/walls-la1/ring_places.py",
+    "tree": "2638de4a0c5ac4a36dbf3a8669a29a078b4dbe6f",
+    "lightness": "relative luminance of the drawn px, 0 to 1",
+    "radii": {
+      "boss": 6,
+      "runner": 9
+    },
+    "boss": {
+      "pale": {
+        "x": -5.2,
+        "y": 7.3,
+        "lightness": 0.24689,
+        "px": 52258
+      },
+      "dark": {
+        "x": 2.3,
+        "y": 5.3,
+        "lightness": 0.20545,
+        "px": 52252
+      },
+      "ground": {
+        "mean": 0.21855,
+        "p01": 0.05685,
+        "p99": 0.4072
+      },
+      "read": "the wall's ground on the upper and the lower arc"
+    },
+    "runner": {
+      "pale": {
+        "x": 1.3,
+        "y": -3.2,
+        "lightness": 0.24815,
+        "px": 27694
+      },
+      "dark": {
+        "x": -5.2,
+        "y": -2.7,
+        "lightness": 0.20147,
+        "px": 27921
+      },
+      "ground": {
+        "mean": 0.21855,
+        "p01": 0.05685,
+        "p99": 0.4072
+      },
+      "read": "the ground about the upper gate"
+    }
+  },
+  "cut": {
+    "pxPerL": 98.52777777777777,
+    "stakeL": 0.8,
+    "bannerL": 0.8,
+    "clearL": 2.7,
+    "stakes": {
+      "count": 12,
+      "medianTallPx": 392.5,
+      "scale": 0.20082,
+      "bannerL": 0.8,
+      "bannerScale": 0.36919
+    },
+    "gate": {
+      "clearPx": 922,
+      "postPx": 130.0,
+      "scale": 0.28853,
+      "postL": 0.3807,
+      "gate_open_left": {
+        "postPx": 132,
+        "scale": 0.28416,
+        "facePx": 319,
+        "footPx": [
+          175,
+          307
+        ]
+      },
+      "gate_open_right": {
+        "postPx": 132,
+        "scale": 0.28416,
+        "facePx": 26,
+        "footPx": [
+          40,
+          172
+        ]
+      }
+    },
+    "runner": {
+      "from": "references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png",
+      "box": [
+        1120,
+        330,
+        1672,
+        870
+      ],
+      "px": [
+        540,
+        519
+      ]
+    }
+  },
+  "pieces": {
+    "stake_0": {
+      "px": [
+        14,
+        80
+      ],
+      "L": [
+        0.1421,
+        0.812
+      ],
+      "scale": 0.20082
+    },
+    "stake_1": {
+      "px": [
+        14,
+        78
+      ],
+      "L": [
+        0.1421,
+        0.7917
+      ],
+      "scale": 0.20082
+    },
+    "stake_2": {
+      "px": [
+        14,
+        76
+      ],
+      "L": [
+        0.1421,
+        0.7714
+      ],
+      "scale": 0.20082
+    },
+    "stake_3": {
+      "px": [
+        14,
+        85
+      ],
+      "L": [
+        0.1421,
+        0.8627
+      ],
+      "scale": 0.20082
+    },
+    "stake_4": {
+      "px": [
+        17,
+        78
+      ],
+      "L": [
+        0.1725,
+        0.7917
+      ],
+      "scale": 0.20082
+    },
+    "stake_5": {
+      "px": [
+        14,
+        82
+      ],
+      "L": [
+        0.1421,
+        0.8323
+      ],
+      "scale": 0.20082
+    },
+    "stake_6": {
+      "px": [
+        14,
+        79
+      ],
+      "L": [
+        0.1421,
+        0.8018
+      ],
+      "scale": 0.20082
+    },
+    "stake_7": {
+      "px": [
+        14,
+        79
+      ],
+      "L": [
+        0.1421,
+        0.8018
+      ],
+      "scale": 0.20082
+    },
+    "stake_8": {
+      "px": [
+        14,
+        81
+      ],
+      "L": [
+        0.1421,
+        0.8221
+      ],
+      "scale": 0.20082
+    },
+    "stake_9": {
+      "px": [
+        14,
+        79
+      ],
+      "L": [
+        0.1421,
+        0.8018
+      ],
+      "scale": 0.20082
+    },
+    "stake_10": {
+      "px": [
+        14,
+        79
+      ],
+      "L": [
+        0.1421,
+        0.8018
+      ],
+      "scale": 0.20082
+    },
+    "stake_11": {
+      "px": [
+        16,
+        79
+      ],
+      "L": [
+        0.1624,
+        0.8018
+      ],
+      "scale": 0.20082
+    },
+    "banner_0": {
+      "px": [
+        82,
+        84
+      ],
+      "L": [
+        0.8323,
+        0.8526
+      ],
+      "scale": 0.36919
+    },
+    "banner_1": {
+      "px": [
+        78,
+        85
+      ],
+      "L": [
+        0.7917,
+        0.8627
+      ],
+      "scale": 0.36919
+    },
+    "banner_2": {
+      "px": [
+        80,
+        89
+      ],
+      "L": [
+        0.812,
+        0.9033
+      ],
+      "scale": 0.36919
+    },
+    "banner_3": {
+      "px": [
+        78,
+        90
+      ],
+      "L": [
+        0.7917,
+        0.9134
+      ],
+      "scale": 0.36919
+    },
+    "broken_lying": {
+      "px": [
+        48,
+        21
+      ],
+      "L": [
+        0.4872,
+        0.2131
+      ],
+      "scale": 0.20082
+    },
+    "broken_stump": {
+      "px": [
+        15,
+        38
+      ],
+      "L": [
+        0.1522,
+        0.3857
+      ],
+      "scale": 0.20082
+    },
+    "broken_loose": {
+      "px": [
+        42,
+        21
+      ],
+      "L": [
+        0.4263,
+        0.2131
+      ],
+      "scale": 0.20082
+    },
+    "gate_barred": {
+      "px": [
+        346,
+        118
+      ],
+      "L": [
+        3.5117,
+        1.1976
+      ],
+      "scale": 0.28853
+    },
+    "gate_open_left": {
+      "px": [
+        99,
+        128
+      ],
+      "L": [
+        1.0048,
+        1.2991
+      ],
+      "scale": 0.28416
+    },
+    "gate_open_right": {
+      "px": [
+        99,
+        128
+      ],
+      "L": [
+        1.0048,
+        1.2991
+      ],
+      "scale": 0.28416
+    },
+    "runner_standin": {
+      "px": [
+        540,
+        519
+      ],
+      "L": [
+        5.4807,
+        5.2676
+      ],
+      "scale": 1.0
+    }
+  },
+  "for_the_game": {
+    "pictures": 22,
+    "bytes_of_the_png_files": 247184,
+    "bytes_of_picture_memory": 440208,
+    "stakes": 12,
+    "banners": 4,
+    "gate": 3,
+    "broken": 3
+  },
+  "drawn_length_of_a_boss_L": 1.85,
+  "clear_way_L": 2.7,
+  "differ_over": 10,
+  "edge_px": 1.5,
+  "windows": {
+    "wide": {
+      "pale": {
+        "boss": {
+          "level": "LA1.3",
+          "card": "Siege-Breaker Ogre",
+          "tick": 12870,
+          "clock_s": 214.5,
+          "ring": {
+            "x": -5.1249620959184305,
+            "y": 7.19461859266801,
+            "r": 6
+          },
+          "rider": {
+            "x": -5.1249620959184305,
+            "y": 7.19461859266801
+          },
+          "px_that_differ_with_the_wall": 91188,
+          "wall_px": 87834,
+          "wall_px_inside_the_solid_edge": 0,
+          "floor_between_the_inner_faces_px": 792,
+          "floor_between_the_inner_faces_L": 12.2,
+          "twice_the_radius_px": 779.0,
+          "floor_lightness_under_the_wall": 0.2171,
+          "px_per_L": 64.918,
+          "wall_pictures_laid": 316
+        },
+        "runner": {
+          "level": "LA1.6",
+          "card": "Fox Plunder-Rider",
+          "tick": 12869,
+          "clock_s": 214.48333333333332,
+          "ring": {
+            "x": 1.535839776127088,
+            "y": -3.3079965620276246,
+            "r": 9
+          },
+          "rider": {
+            "x": 1.5271740954625004,
+            "y": -8.91328108376128
+          },
+          "px_that_differ_barred_from_unbarred": 15081,
+          "wall_px_inside_the_solid_edge_unbarred": 0,
+          "wall_px_inside_the_solid_edge_barred": 0,
+          "clear_way_at_the_feet_px": 174,
+          "clear_way_at_the_feet_L": 2.719,
+          "clear_way_by_the_rules_px": 172.8,
+          "inner_faces_columns": [
+            873,
+            1046
+          ],
+          "narrowest_px": 163,
+          "narrowest_L": 2.547,
+          "narrowest_row_over_the_feet_L": 0.859,
+          "feet_row": 246,
+          "runner_open": {
+            "columns": [
+              901,
+              1018
+            ],
+            "rows": [
+              184,
+              297
+            ],
+            "width_px": 118,
+            "width_L": 1.844
+          },
+          "runner_barred": {
+            "columns": [
+              901,
+              1018
+            ],
+            "rows": [
+              280,
+              393
+            ],
+            "width_px": 118,
+            "width_L": 1.844
+          },
+          "runner_in_the_unbarred_gate_free_px": [
+            28,
+            28
+          ],
+          "drawn_length_of_a_boss_px": 118.4,
+          "floor_lightness_about_the_gate": 0.239,
+          "px_per_L": 64.0,
+          "wall_pictures_laid": {
+            "barred": 404,
+            "unbarred": 405
+          }
+        }
+      },
+      "dark": {
+        "boss": {
+          "level": "LA1.3",
+          "card": "Siege-Breaker Ogre",
+          "tick": 12870,
+          "clock_s": 214.5,
+          "ring": {
+            "x": 1.512734822010179,
+            "y": 4.843845695666285,
+            "r": 6
+          },
+          "rider": {
+            "x": 2.242677132780896,
+            "y": 5.167672911102881
+          },
+          "px_that_differ_with_the_wall": 89564,
+          "wall_px": 86372,
+          "wall_px_inside_the_solid_edge": 0,
+          "floor_between_the_inner_faces_px": 792,
+          "floor_between_the_inner_faces_L": 12.2,
+          "twice_the_radius_px": 779.0,
+          "floor_lightness_under_the_wall": 0.2114,
+          "px_per_L": 64.918,
+          "wall_pictures_laid": 316
+        },
+        "runner": {
+          "level": "LA1.6",
+          "card": "Fox Plunder-Rider",
+          "tick": 12866,
+          "clock_s": 214.43333333333334,
+          "ring": {
+            "x": -5.117891214146078,
+            "y": -2.657373338924074,
+            "r": 9
+          },
+          "rider": {
+            "x": -5.117891214146078,
+            "y": -8.257373338924063
+          },
+          "px_that_differ_barred_from_unbarred": 14913,
+          "wall_px_inside_the_solid_edge_unbarred": 0,
+          "wall_px_inside_the_solid_edge_barred": 0,
+          "clear_way_at_the_feet_px": 173,
+          "clear_way_at_the_feet_L": 2.703,
+          "clear_way_by_the_rules_px": 172.8,
+          "inner_faces_columns": [
+            834,
+            1006
+          ],
+          "narrowest_px": 163,
+          "narrowest_L": 2.547,
+          "narrowest_row_over_the_feet_L": 0.859,
+          "feet_row": 246,
+          "runner_open": {
+            "columns": [
+              861,
+              979
+            ],
+            "rows": [
+              184,
+              297
+            ],
+            "width_px": 119,
+            "width_L": 1.859
+          },
+          "runner_barred": {
+            "columns": [
+              861,
+              979
+            ],
+            "rows": [
+              280,
+              393
+            ],
+            "width_px": 119,
+            "width_L": 1.859
+          },
+          "runner_in_the_unbarred_gate_free_px": [
+            27,
+            27
+          ],
+          "drawn_length_of_a_boss_px": 118.4,
+          "floor_lightness_about_the_gate": 0.198,
+          "px_per_L": 64.0,
+          "wall_pictures_laid": {
+            "barred": 404,
+            "unbarred": 405
+          }
+        }
+      }
+    },
+    "phoneUpright": {
+      "pale": {
+        "boss": {
+          "level": "LA1.3",
+          "card": "Siege-Breaker Ogre",
+          "tick": 12870,
+          "clock_s": 214.5,
+          "ring": {
+            "x": -5.1249620959184305,
+            "y": 7.19461859266801,
+            "r": 6
+          },
+          "rider": {
+            "x": -5.1249620959184305,
+            "y": 7.19461859266801
+          },
+          "px_that_differ_with_the_wall": 207900,
+          "wall_px": 200771,
+          "wall_px_inside_the_solid_edge": 0,
+          "floor_lightness_under_the_wall": 0.2211,
+          "px_per_L": 96.442,
+          "wall_pictures_laid": 316
+        },
+        "runner": {
+          "level": "LA1.6",
+          "card": "Fox Plunder-Rider",
+          "tick": 12869,
+          "clock_s": 214.48333333333332,
+          "ring": {
+            "x": 1.535839776127088,
+            "y": -3.3079965620276246,
+            "r": 9
+          },
+          "rider": {
+            "x": 1.5271740954625004,
+            "y": -8.91328108376128
+          },
+          "px_that_differ_barred_from_unbarred": 34371,
+          "wall_px_inside_the_solid_edge_unbarred": 0,
+          "wall_px_inside_the_solid_edge_barred": 0,
+          "clear_way_at_the_feet_px": 260,
+          "clear_way_at_the_feet_L": 2.696,
+          "clear_way_by_the_rules_px": 260.4,
+          "inner_faces_columns": [
+            459,
+            718
+          ],
+          "narrowest_px": 245,
+          "narrowest_L": 2.54,
+          "narrowest_row_over_the_feet_L": 0.861,
+          "feet_row": 883,
+          "runner_open": {
+            "columns": [
+              500,
+              677
+            ],
+            "rows": [
+              790,
+              960
+            ],
+            "width_px": 178,
+            "width_L": 1.846
+          },
+          "runner_barred": {
+            "columns": [
+              500,
+              677
+            ],
+            "rows": [
+              934,
+              1105
+            ],
+            "width_px": 178,
+            "width_L": 1.846
+          },
+          "runner_in_the_unbarred_gate_free_px": [
+            41,
+            41
+          ],
+          "drawn_length_of_a_boss_px": 178.4,
+          "floor_lightness_about_the_gate": 0.2388,
+          "px_per_L": 96.442,
+          "wall_pictures_laid": {
+            "barred": 404,
+            "unbarred": 405
+          }
+        }
+      },
+      "dark": {
+        "boss": {
+          "level": "LA1.3",
+          "card": "Siege-Breaker Ogre",
+          "tick": 12870,
+          "clock_s": 214.5,
+          "ring": {
+            "x": 1.512734822010179,
+            "y": 4.843845695666285,
+            "r": 6
+          },
+          "rider": {
+            "x": 2.242677132780896,
+            "y": 5.167672911102881
+          },
+          "px_that_differ_with_the_wall": 196969,
+          "wall_px": 190538,
+          "wall_px_inside_the_solid_edge": 0,
+          "floor_lightness_under_the_wall": 0.2107,
+          "px_per_L": 96.442,
+          "wall_pictures_laid": 316
+        },
+        "runner": {
+          "level": "LA1.6",
+          "card": "Fox Plunder-Rider",
+          "tick": 12866,
+          "clock_s": 214.43333333333334,
+          "ring": {
+            "x": -5.117891214146078,
+            "y": -2.657373338924074,
+            "r": 9
+          },
+          "rider": {
+            "x": -5.117891214146078,
+            "y": -8.257373338924063
+          },
+          "px_that_differ_barred_from_unbarred": 34190,
+          "wall_px_inside_the_solid_edge_unbarred": 0,
+          "wall_px_inside_the_solid_edge_barred": 0,
+          "clear_way_at_the_feet_px": 260,
+          "clear_way_at_the_feet_L": 2.696,
+          "clear_way_by_the_rules_px": 260.4,
+          "inner_faces_columns": [
+            460,
+            719
+          ],
+          "narrowest_px": 245,
+          "narrowest_L": 2.54,
+          "narrowest_row_over_the_feet_L": 0.871,
+          "feet_row": 883,
+          "runner_open": {
+            "columns": [
+              500,
+              678
+            ],
+            "rows": [
+              789,
+              960
+            ],
+            "width_px": 179,
+            "width_L": 1.856
+          },
+          "runner_barred": {
+            "columns": [
+              500,
+              678
+            ],
+            "rows": [
+              934,
+              1104
+            ],
+            "width_px": 179,
+            "width_L": 1.856
+          },
+          "runner_in_the_unbarred_gate_free_px": [
+            40,
+            41
+          ],
+          "drawn_length_of_a_boss_px": 178.4,
+          "floor_lightness_about_the_gate": 0.2022,
+          "px_per_L": 96.442,
+          "wall_pictures_laid": {
+            "barred": 404,
+            "unbarred": 405
+          }
+        }
+      }
+    }
+  },
+  "pages": [
+    {
+      "file": "Dusk Knight - Working - The ring's wall and its gates of land 1, a working look, the tree holds main 739c642a - twenty-seventh sheet, page 1 of 4 - 2054x3916.jpg",
+      "bytes": 2910200,
+      "quality": 92,
+      "size": [
+        2054,
+        3916
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The ring's wall and its gates of land 1, a working look, the tree holds main 739c642a - twenty-seventh sheet, page 2 of 4 - 2096x2070.jpg",
+      "bytes": 1258735,
+      "quality": 92,
+      "size": [
+        2096,
+        2070
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The ring's wall and its gates of land 1, a working look, the tree holds main 739c642a - twenty-seventh sheet, page 3 of 4 - 2384x3869.jpg",
+      "bytes": 2611790,
+      "quality": 92,
+      "size": [
+        2384,
+        3869
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The ring's wall and its gates of land 1, a working look, the tree holds main 739c642a - twenty-seventh sheet, page 4 of 4 - 2720x2475.jpg",
+      "bytes": 1665045,
+      "quality": 92,
+      "size": [
+        2720,
+        2475
+      ]
+    }
+  ],
+  "seen": "A BOSS'S RING: the wall reads at once as a palisade of sharpened stakes standing round the fight, on the palest and on the darkest place alike (the Courtyard's floor is one fine mix; the two places differ little, and the wall is darker than both). Across the top it is a fence seen from its front, tips up, feet on the band; down the sides the stakes close into a narrow ribbon of tips; across the bottom they stand in front of the band and hang down the screen from the solid edge. The white line of the marks' band shows whole inside the wall all the way round, and the floor inside it is untouched. Eight torn banners hang on it, to each side of the highest and of the lowest point. The Ogre stands with his back against the wall and is drawn over it. A RUNNER'S GATE: barred, it is two thick iron-bound posts with three rails and a lashed cross between them, plainly shut; unbarred, the rails are gone, the two posts stand apart and the bars lean against their outer sides. The Runner (a stand-in at a Boss's drawn length) passes between the posts with room to each side; the knight, the Ogre and the Runner each stand taller than a stake; the gate's posts stand taller than the stakes and lower than the Runner. On the upright phone, where a stake is drawn at the cut's own size, the wood's cracks and lashings are sharp; on the wide window they are finer and softer.",
+  "fault": "ONE THING READS AS ANOTHER: the stakes stand even and neat, close to one height, so the wall reads as a tidy picket fence more than as a rough war palisade; the barred gate reads as a farm gate with rails rather than as a barred gap; down the sides the wall narrows to a thin ribbon. DOES NOT MATCH THE PLAN'S WORDS: the banners are slate grey-blue, small and few: \"torn blue banners\" is weak, and they are hard to tell from shade on the dark place. FLAT OR PLASTIC MATERIAL: the gate's posts are rendered smoother and rounder than the stakes (two takes, two hands). BLURRY WHERE IT SHOULD BE SHARP: on the wide window a stake is drawn at about two thirds of its cut's size and its lashings blur. VISIBLE SEAM OR EDGE: on the wide window the camera fits the band's outer edge, so the lowest stakes of a boss's ring are cut by the window's lower edge; between a gate's post and the first stake the bare band shows as a step, and the gate's feet stand above the stakes' feet. PARTS PASS THROUGH EACH OTHER: the wall lies under every body, gem and mark, so a gem lying outside lies on the stakes, the Ogre at the wall stands on them, and a helper coming in over the upper wall would be drawn over stakes he is behind; the unbarred gate's iron brackets stand a little into the clear way above the feet (measured: the narrowest row). EMPTY OR UNFINISHED: the wall hides the outer half of the marks' band on the upper arc and most of it at the lowest point; the banners' spars lie level on a wall that slopes; the wall neither rises nor breaks here; the Runner is a stand-in, not the game's picture; the Open Field's and the Bridge's floors, the iPad and the sideways phone are not shown. FLICKER OR POP, MOTION: UNKNOWN, a sheet holds stills."
+}
