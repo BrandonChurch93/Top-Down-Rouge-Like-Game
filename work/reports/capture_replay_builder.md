@@ -1,5 +1,41 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## THE SIX OF judged/ FOR THE JOIN OF t43 (HANDED IN, TAKEN); THE NINE OF t42 TAKEN, ITS TEST TURNED BY ITS OWNER; t42's LEVELS RIDE, written Dec 4, 2026, 9:48 PM MT (sandbox clock, TZ=America/Boise)
+
+Orders: the lead's mails of 5:41 PM (the nine of t42 stand as made; the stored-rides test is turned by the contract's builder), 7:34 PM (t43 is cut; the stored rides anew on the sheets' sha; then the play proof of main d45fe8dc), 7:58 PM twice (the sheets' sha 24523517; my part is the six of judged/ and config/showcase.json, nothing under replays/), 8:47 PM (53c31d74 taken; the table of t42 still wanted). src/data/MANIFEST.json does not move.
+
+### The six on the join of t43
+- HANDED IN 8:41 PM, TAKEN 8:47 PM (STATED by the lead: in the joined head 24a8cb97; origin/trial/t43 = e19d8229): agent/capture-t43 = 53c31d749680cfda619308a85b7f87e58e95e5db, one child of the sheets' builder's 24523517af6a0f802b56daa0c7e3bf6142ce9194, tree b5cdf748364174ed4a42f32ab110db3d2e2f6a9b. MEASURED from the index: 8 paths, all M (config/showcase.json, judged/README.md, the six rides); nothing under replays/.
+- Made by `node tools/judged.mjs --set all` on the built tree of 24523517 with a real node_modules, 8:02:22 to 8:20 PM, exit 0, "PASS 6 units set from 6 rides". The data set moved (DV45) from e4a6165a4453 to 51ca9190b72ed0083b78e8dff02190c5e8e7d1b4d1490f01a4f98c28b34143a4. No view moved; arsenal still1 stays on seed 20261205 (20261203 wide a death at step 24,468, 20261204 a clear at 40,088, both lack the view).
+- MEASURED steps and ends, equal to t42's in inputs, steps and ends (every hash moved): seed 20261202 ipad 46,521 steps, clear at tick 45,852; phone-sideways 47,043, clear 46,375; phone-upright 45,299, clear 44,650; wide 44,355, clear 43,606; seed 20261203 phone-upright 39,063, clear 38,170; seed 20261205 wide 39,090, clear 38,198.
+- MEASURED, `node tools/replay.mjs --twice --all-rates`, 8:20:45 to 8:33 PM, exit 0 each: the six in two processes, "PASS 3 of 3" twice; on the union in my working copy (the riders' builder's three of 0111db56 laid by path, in no commit of mine) the three of replays/, "PASS 3 of 3". `node tools/judged.mjs --check`, exit 0, 8:27 PM: "PASS 22 views ...; 6 of 6 views of a screen stand on the built page".
+- MEASURED, ALONE (t42's LA1.1 table run held by SIGSTOP), 8:33:14 to 8:40:11 PM, on that union: the 29 test files that read the rides: 29 passed; 455 tests passed, 1 skipped, 1 todo. tsc 0. No whole run of mine on this tree.
+- Said plainly of "beside": the setter ran beside the end of t42's levels ride and beside t42's LA1.1 table run; the replays and the check ran beside each other and that run.
+- The carry test on the tree of 24523517: 0 missing of 3,914.
+
+### The nine of t42 (the block below): how it ended
+- STATED by the lead, 5:41 and 5:50 PM: f7bb568b was taken as it is; the red test was turned by its owner (the contract's builder's 1d835617, a child of f7bb568b); the joined head 5e31edd5 landed as main d45fe8dc611af1ea67b7b7bef1cdad44a11a66a1 at 7:24 PM. The parting of seed 20261203 was taken as measured; kit/PROGRESS.md l.485 is the lead's to mend; the two ends in tools/judged.mjs are not wanted now.
+- The mapper's three rows: my word mailed 5:50 PM (O1248: `node tools/judged.mjs --check`, b472cf4f, tools/judged.mjs l.235 and l.272; O1140 and O1249 stay open).
+
+### t42's levels ride (for the table of the main landed at 7:24 PM)
+- MEASURED on the tree of f7bb568b: `nice node bots/levels.mjs --jobs 3`, 5:39:27 to 8:06:15 PM, exit 0: "320 rides in 8806.0 s of wall time, 3 side by side. levels: PASS 80 of 80 levels reached their own end in every ride; 0 of 320 rides threw; 0 sound cues fired that the list does not name". Beside it from 8:02 PM: the setter of t43.
+- `node bots/run.mjs --out bots/out/LA1.1.md`, 8:06:24 to 9:26:50 PM (held by SIGSTOP for the 29 files and for the play proof), exit 0: "PASS 60 of 60 rides reached an end without error; ... M10: 1098 cues fired in 320 rides of the levels, 177 not reached, 0 outside the list".
+- HANDED IN 9:48 PM (files by path, no code): agent/capture-t42-bots = d0de2cab89b5276acf90700e3774674a6d5fb246, one child of f7bb568b, tree a6674a0e3bc2e9b3ce675dbea5c907d82894fafd, 2 paths (bots/out/levels.md, bots/out/LA1.1.md). MEASURED, ALONE, 9:26:58 to 9:32:19 PM: tests/bots, tests/tools/gate.test.ts, tests/tools/gate2.test.ts, tests/sim/cards/tools.real.test.ts: 21 files, 399 tests passed.
+- MEASURED against the table of the cut 4948a563: 80 rows, every tick moved, no level's end moved; the fights met moved in 7 levels (LA1.6, LA2.3, LA3.5, LA4.7, LA7.5, LA8.5 from 3 of 3 to 2 of 3; LA1.7 from 2 of 3 to 3 of 3).
+- A FAULT OF MINE: two commits of the same tree were pushed first with a sentence in the message that was not exact (14314595 on agent/capture-t42, fb7391e6 on agent/capture-t42-table: they said how main d45fe8dc differs from this tree less exactly than git shows). Neither is handed in; no force was used, so they stay on their branches.
+- Said plainly: LA1.1.md names data e4a6165a and build 4948a5630; main is e72159e3 with data 51ca9190 since 9:28 PM. UNKNOWN whether M5's `--check` takes it there; not run. T44 moves the data set again.
+
+### The play proof of main d45fe8dc611af1ea67b7b7bef1cdad44a11a66a1
+- MEASURED: `node tools/playproof.mjs --gate 2`, 8:40:36 to 9:19:46 PM, exit 0: "GATE 2 PASS 9 of 9 pairs passed; the real-frames leg: 2 of 2 green, the first-second rule NOT JUDGED: a software card (no --gpu)"; commit d45fe8dc, tree ee8b0a7bdf06c39a763d5724ae44558e6bba1ba9, not dirty; my own build, dist 3,655 files, 115,472,890 B, sum 56843d097946e9f040cbbecf0eeb3791e8a78b59eb7f5746972afdc4d998aa6c, equal to the lead's (the lead's copy stands on another machine); this run 2,343 s. 12 rides (9 returning, 3 first launches), LA1.1 seed 0, all to Clear, each equal to its headless replay, 0 inputs the rider never gave.
+- The record out/work/playproof/phase-2.json, 50,172 B, sha256 1db446334efa7f9dfb83476275063bddf1d0beb6bc079eac4171e95e6c5eac93: mailed to the tools' builder and to the lead at 9:21 PM, to the lead with three stills (Screenshots 64 to 66).
+- ALONE: yes; t42's LA1.1 run was held by SIGSTOP; beside it only reads of a second or less.
+- NOT PLAYED by the gate: the sideways phone (the proof's grid has three windows). MEASURED apart, alone, 9:33:50 to 9:47:31 PM, on the same build: `node tools/playproof.mjs --live --level LA1.1 --seeds 0 --windows phoneSideways`, exit 0, "PASS 3 of 3": keyboard, touch and controller to Clear (41,289, 42,002, 41,361 steps), each equal to its headless replay. What it costs to put it in the gate was said to the lead at 9:48 PM (one word of WINDOWS, the words "nine" of tests, tools/GATE-2.md and a ruling, about 17 minutes more of the gate's 60).
+
+### NOT DONE
+- The six of judged/ and config/showcase.json anew on T44's join (DV46 moves the data set): when the lead names its head.
+- The sideways phone in the gate's grid: no word yet.
+- The 42 views of a ride not set; the painter's second stretch; BUILD-55's two films (when asked).
+
 ## THE NINE STORED RIDES ON trial/t42 (PUSHED, NOT HANDED IN: one test of another's is red on them); THE SEED'S MOVE OF arsenal still1; WHERE SEED 20261203 PARTS; THE PLAY PROOF OF MAIN 46ced7fb, written Dec 4, 2026, 5:40 PM MT (sandbox clock, TZ=America/Boise)
 
 Orders: the lead's mails of 4:42 PM (the play proof of 46ced7fb), 4:56 and 5:00 PM (the nine made anew on 4948a563 as one commit, the levels' table as the second child), 5:22 PM (the setter's move taken as made; two things with it). src/data/MANIFEST.json does not move.
