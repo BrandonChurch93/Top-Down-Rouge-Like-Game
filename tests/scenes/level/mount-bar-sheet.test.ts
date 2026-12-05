@@ -4,8 +4,10 @@
 // dark surround of the enemy health mark (the marks painters painter ..., not painted anew); the fill ...
 // emptying from the right as the HUDs bar does; no number; shown through the whole ride while the setting is
 // on ..., gone with the knight when he falls. THE ONE THING I DO NOT RULE BLIND: whether it is drawn over
-// the bodies near him or under them. A SHEET FIRST, nothing wired"). The scene lists it for the sheet's page
-// alone (SceneModel.mountBarDev); the game lists none until the lead rules.
+// the bodies near him or under them. A SHEET FIRST, nothing wired"). RULED on the sheet at 4:23 PM MT: over
+// the bodies; the game lists it so (mount-bar-door.test.ts holds the setting's door and the panels). This
+// file holds the bar's place and length, and the two ways of the sheet's page (SceneModel.mountBarDev: `under`
+// is the way turned down, kept so that the sheet can be made again).
 // No number of the game is typed: the shadow's width and height are the plan's settings, the mark's measures
 // the marks' painter's own answers.
 import { readFileSync } from 'node:fs';
@@ -38,13 +40,14 @@ afterAll(() => {
   drop(COMMON);
 });
 
-/** The list of one picture of the demo scene, the bar laid the way named (null: as the game is). */
+/** The list of one picture of the demo scene, the bar laid the way named (null: as the game is; 'none': the player shows none). */
 function listed(way: string | null, hpShare = 1): { items: DrawItem[]; bars: DrawItem[]; rider: { x: number; y: number } } {
   const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
   const state = dev.state;
   state.rider.hp = state.rider.maxHp * hpShare;
   const model = new SceneModel();
-  model.mountBarDev = way;
+  if (way === 'none') model.setMountHealthBar(false);
+  else { model.setMountHealthBar(true); model.mountBarDev = way; }
   model.tick(state, dev.events);
   const items = copy(model.list(state, 1));
   return { items, bars: items.filter((it) => it.kind === 'health' && it.id === MOUNT_BAR_ID), rider: { ...state.rider.pos } };
@@ -53,9 +56,11 @@ function listed(way: string | null, hpShare = 1): { items: DrawItem[]; bars: Dra
 /** An enemy's body or its health mark; not the striking part of a winding body, which the stand-in lays as a second item over the knight (model.ts, winders). */
 const isBody = (it: DrawItem): boolean => (it.kind === 'enemy' && !it.windPart) || (it.kind === 'health' && it.id !== MOUNT_BAR_ID);
 
-describe('the health bar under the mount, a sheet\'s stand-in (nothing wired)', () => {
-  it('the game lists none: no setting is read, the bar is the sheet page\'s alone', () => {
-    expect(listed(null).bars).toEqual([]);
+describe('the health bar under the mount: its place, its length, and the two ways of the sheet', () => {
+  it('the game lists it over the bodies, as the sheet\'s way `over` did; the sheet\'s page is told nothing by the game', () => {
+    expect(listed(null).bars.length).toBe(1);
+    expect(listed(null).items).toEqual(listed('over').items);
+    expect(listed('none').bars).toEqual([]);
     expect(new SceneModel().mountBarDev).toBeNull();
     expect([...MOUNT_BAR_WAYS].sort()).toEqual(['over', 'under']);
     expect(() => { const m = new SceneModel(); m.mountBarDev = 'a word of no way'; m.tick(demoScene(aspectOf(PHASE_1_WINDOWS[0])).state, []); m.list(demoScene(aspectOf(PHASE_1_WINDOWS[0])).state, 1); }).toThrow(/mount/);
@@ -95,7 +100,7 @@ describe('the health bar under the mount, a sheet\'s stand-in (nothing wired)', 
     expect(at).toBeGreaterThan(lastBody);
     expect(at).toBeLessThan(knight);
     // Nothing else of the list moves for it.
-    const bare = listed(null).items;
+    const bare = listed('none').items;
     for (const items of [under, over]) expect(items.filter((it) => !(it.kind === 'health' && it.id === MOUNT_BAR_ID))).toEqual(bare);
   }, TEST_MS);
 

@@ -39,6 +39,12 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 // The script's own framing (no number of the game): the first second searched, the crowd the order asks for,
 // the most steps searched, the quality of the whole sheets' packing, the part's size in pixels.
 const FROM_S = typeof a.from === 'string' ? Number(a.from) : 240;
+// --evolve <seconds>: THE PAGE'S HAND, said on the sheet's name: at that second of every ride of this script
+// the knight's first base weapon is given the form `evolved` (dev.ts, evolveHeld; the lead's ruling of Dec
+// 5, 2026, 4:26 PM MT: the proof under big_hits "with an evolved weapon in the hand"). --only <sheet>: one
+// sheet alone.
+const EVOLVE_S = typeof a.evolve === 'string' ? Number(a.evolve) : null;
+const ONLY = typeof a.only === 'string' ? a.only : null;
 const CROWD = typeof a.crowd === 'string' ? Number(a.crowd) : 100;
 const MOST_STEPS = 60000;
 const QUALITY = 0.92;
@@ -52,7 +58,7 @@ const CELLS = [
   { key: 'off', word: 'off', unstacked: false },
 ];
 // A sheet's tick may be named outright, in seconds of the ride's clock (--stop-all, --stop-big).
-const SHEETS = [{ name: 'all', arg: 'stop-all', cells: ['all-asbuilt', 'all-cure'] }, { name: 'big_hits-and-off', arg: 'stop-big', cells: ['big-asbuilt', 'big-cure', 'off'] }];
+const SHEETS = [{ name: 'all', arg: 'stop-all', cells: ['all-asbuilt', 'all-cure'] }, { name: 'big_hits-and-off', arg: 'stop-big', cells: ['big-asbuilt', 'big-cure', 'off'] }].filter((s) => ONLY === null || s.name === ONLY);
 const OUT = 'out/work/scene/number-stack';
 const PAGE = '/src/scenes/level/dev/index.html';
 
@@ -94,11 +100,22 @@ try {
     await page.waitForFunction(() => Boolean(window.sceneDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the dev page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const world = await page.evaluate((lv) => window.sceneDev.enterWorld(lv), level);
     if (!world.shared || world.faults.length) fail(`${name}: the packs did not stand (shared ${world.shared}, land ${world.land}; ${world.faults.join(' | ') || 'no fault given'})`);
-    const begin = (cell) => page.evaluate(([r, s, word, unstacked]) => {
-      const told = window.sceneDev.numbersOf(word, unstacked);
-      window.sceneDev.startRun(r, s, window.sceneDev.composedHudShare(), true);
-      return told;
-    }, [ROW_OF[name], seed, cell.word, cell.unstacked]);
+    const begin = async (cell) => {
+      const told = await page.evaluate(([r, s, word, unstacked, evolveS]) => {
+        const told = window.sceneDev.numbersOf(word, unstacked);
+        window.sceneDev.startRun(r, s, window.sceneDev.composedHudShare(), true);
+        if (evolveS === null) return { told, evolved: null };
+        window.sceneDev.rideTo('clock', evolveS);
+        return { told, evolved: window.sceneDev.evolveHeld() };
+      }, [ROW_OF[name], seed, cell.word, cell.unstacked, EVOLVE_S]);
+      if (EVOLVE_S !== null) {
+        if (!told.evolved) fail(`${name}, ${cell.key}: no base weapon is held at ${EVOLVE_S} s: nothing was evolved`);
+        else if (!evolvedTold) { evolvedTold = true; console.log(`number stack still: ${name}: THE PAGE'S HAND: at the tick ${told.evolved.tick} the weapon ${told.evolved.item} (rank ${told.evolved.rank}) was given the form evolved, in every ride of this window`); }
+        row.evolved = told.evolved;
+      }
+      return told.told;
+    };
+    let evolvedTold = false;
     const row = { window: name, width, height, capRow: ROW_OF[name], search: null, cells: {}, sheets: [] };
 
     // The ticks: found by two rides of their own, unstacked, one under each word, read at EVERY tick from
@@ -171,7 +188,7 @@ try {
         const { boxes, ...counts } = got;
         void boxes;
         row.cells[key] = { word: cell.word, unstacked: cell.unstacked, ...counts };
-        console.log(`number stack still: ${name}, ${key}: tick ${got.tick} (${got.clockS.toFixed(2)} s), ${got.inView} bodies in the view of ${got.live} alive; ${got.numbersInView} numbers in the view (${got.numbers} listed), ${got.meeting} pairs of them meet${cell.unstacked ? '' : ` (${got.meetingFaded} with one half faded or more, ${got.meetingWalked} of two at their own places whose bodies walked them together, ${got.meetingStack} with one the stack laid)`}; the cap let go ${got.letGo} since the ride's start`);
+        console.log(`number stack still: ${name}, ${key}: tick ${got.tick} (${got.clockS.toFixed(2)} s), ${got.inView} bodies in the view of ${got.live} alive; ${got.numbersInView} numbers in the view (${got.numbers} listed), ${got.meeting} pairs of them meet${cell.unstacked ? '' : ` (${got.meetingFaded} with one half faded or more, ${got.meetingWalked} of two at their own places whose bodies walked them together, ${got.meetingStack} with one the stack laid)`}; the cap let go ${got.letGo} since the ride's start; ${got.onMark} numbers in the view lie on a health mark`);
         if (cell.unstacked && got.letGo !== 0) fail(`${name}, ${key}: the control let a number go: it is not the picture before the ruling`);
         if (cell.word === 'off' && got.numbers !== 0) fail(`${name}: the word off lists ${got.numbers} numbers`);
       }
@@ -265,7 +282,7 @@ try {
         made.differ.forEach((n, k) => { if (n === 0) { same = true; fail(`${what}: the cell ${sheet.cells[k + 1]} is the cell ${sheet.cells[k]}, pixel for pixel: no sheet is written`); } });
         if (same) { row.sheets.push({ sheet: sheet.name, part, cells: sheet.cells, box: made.box, differ: made.differ, written: false }); continue; }
         console.log(`number stack still: ${what}: PROVED to differ, each cell from the one before it: ${made.differ.join(', ')} of ${made.px} px; the numbers in it, cell by cell: ${made.inBox.map((b) => `${b.numbers} (${b.meeting} pairs meet)`).join(', ')}`);
-        const file = `${OUT}/${LETTER_OF[name]}${part ? 'p' : 'w'}-stack-main${main}-${name}-tick${stops[`${sheet.name}:tick`]}-${sheet.name}-${part ? 'PART' : 'WHOLE'}.${part ? CROP_KIND : WHOLE_KIND}`;
+        const file = `${OUT}/${LETTER_OF[name]}${part ? 'p' : 'w'}-stack-main${main}-${name}${seed === 1 ? "" : `-seed${seed}`}-tick${stops[`${sheet.name}:tick`]}-${sheet.name}${EVOLVE_S === null ? '' : `-evolvedAt${EVOLVE_S}s-byThePagesHand`}-${part ? 'PART' : 'WHOLE'}.${part ? CROP_KIND : WHOLE_KIND}`;
         row.sheets.push({ sheet: sheet.name, tick: stops[`${sheet.name}:tick`], part, cells: sheet.cells, box: made.box, differ: made.differ, inBox: made.inBox, size: made.size, written: true, ...keep(file, made.sheet) });
       }
     }
@@ -275,7 +292,7 @@ try {
     facts.windows.push(row);
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS-${names.join('-')}.json`), JSON.stringify(facts, null, 1));
+  writeFileSync(at(`${OUT}/FACTS-${names.join('-')}${seed === 1 ? "" : `-seed${seed}`}${EVOLVE_S === null ? '' : `-evolvedAt${EVOLVE_S}s`}${ONLY === null ? '' : `-${ONLY}`}.json`), JSON.stringify(facts, null, 1));
 } catch (e) {
   fail(String(e && e.stack ? e.stack : e));
 } finally {

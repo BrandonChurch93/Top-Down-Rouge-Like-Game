@@ -1566,7 +1566,7 @@ function numbersOf(word: string, unstacked: boolean): { pxPerPt: number; bigPt: 
  * many pairs of numbers in the view meet, how many the stack's cap let go since the ride's start, the strip's
  * lower edge in pixels, and each number's box in pixels of the canvas.
  */
-function numbersNow(): { tick: number; clockS: number; overlay: string; live: number; inView: number; numbers: number; numbersInView: number; meeting: number; meetingFaded: number; meetingWalked: number; meetingStack: number; letGo: number; edgePx: number; boxes: number[][]; list: { id: number; value: number; born: number; owner: number; anchor: number; ox: number; oy: number; faded: boolean; own: boolean; meets: number[] }[] } {
+function numbersNow(): { tick: number; clockS: number; overlay: string; live: number; inView: number; numbers: number; numbersInView: number; meeting: number; meetingFaded: number; meetingWalked: number; meetingStack: number; letGo: number; onMark: number; edgePx: number; boxes: number[][]; list: { id: number; value: number; born: number; owner: number; anchor: number; ox: number; oy: number; faded: boolean; own: boolean; meets: number[] }[] } {
   const st = need();
   const v = st.view;
   const model = (scene as unknown as { model: { numbersLetGo: number; effects: { kind: string; id: number; value: number; born: number; strength: number; owner: number; anchor: number; ox: number; oy: number }[]; list(state: State, alpha: number): readonly DrawItem[] } }).model;
@@ -1582,7 +1582,14 @@ function numbersNow(): { tick: number; clockS: number; overlay: string; live: nu
   const list: ReturnType<typeof numbersNow>['list'] = [];
   let numbers = 0;
   const into: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  // The health marks of the picture, as they are laid: a number whose box meets one lies on it.
+  const marks: number[][] = [];
   for (const it of model.list(st, 1)) {
+    if (it.kind === 'health') {
+      const m = laidBoxOf(it, point, pts, into);
+      if (m) marks.push([width / 2 + (it.x + m.x0 - v.x) * px, height / 2 + (it.y + m.y0 - v.y) * px, width / 2 + (it.x + m.x1 - v.x) * px, height / 2 + (it.y + m.y1 - v.y) * px]);
+      continue;
+    }
     if (it.kind !== 'number') continue;
     numbers++;
     const b = laidBoxOf(it, point, pts, into);
@@ -1615,11 +1622,29 @@ function numbersNow(): { tick: number; clockS: number; overlay: string; live: nu
     else meetingStack++;
   }
   const live = st.enemies.filter((e) => !e.gone);
+  const onMark = boxes.filter((p) => marks.some((q) => p[0]! < q[2]! && q[0]! < p[2]! && p[1]! < q[3]! && q[1]! < p[3]!)).length;
   return {
+    onMark,
     tick: st.clock.tick, clockS: st.clock.tick / settingNumber('sim_step_hz'), overlay: st.run.overlay ? st.run.overlay.kind : 'none', live: live.length,
     inView: live.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length,
     numbers, numbersInView: boxes.length, meeting, meetingFaded, meetingWalked, meetingStack, letGo: model.numbersLetGo, edgePx: v.base.hudTop * v.zoom * px, boxes, list,
   };
+}
+
+/**
+ * THE PAGE'S HAND ON THE BUILD, FOR THE NUMBERS' SHEET (number-stack-still.mjs, --evolve; the lead's ruling of
+ * Dec 5, 2026, 4:26 PM MT: the proof "under big_hits with an evolved weapon in the hand"): the first weapon
+ * of the ride's build that is still in its base form is given the form `evolved`, the one line the rules'
+ * own recipe writes for it (src/sim/weapons/recipes.ts, makeRecipe: "The slot keeps the base weapon's id ...
+ * with form 'evolved'"). No relic is asked and no rank: it is not the rules' evolving, and a script that
+ * calls it says so on its sheet. Gives what it changed, or null where no base weapon is held.
+ */
+function evolveHeld(): { item: string; rank: number; tick: number } | null {
+  const st = need();
+  const slot = st.build.weapons.find((w) => w.form === 'base');
+  if (!slot) return null;
+  slot.form = 'evolved';
+  return { item: String(slot.item), rank: slot.rank, tick: st.clock.tick };
 }
 
 /** What mountBarOf moved, as the ride left it: put back by mountBarBack before the ride goes on. */
@@ -1655,7 +1680,9 @@ function mountBarOf(way: string | null, hpShare: number | null, dx = 0, dy = 0, 
     e.pos.x = p.x + dx; e.pos.y = p.y + dy; e.prev.x = p.px + dx; e.prev.y = p.py + dy;
   });
   st.enemies = bodies ? k.enemies : [];
+  // The sheet's cells: a way lists the bar that way; null lists none (the player's word off, as the setting writes it).
   (scene as unknown as { model: { mountBarDev: string | null } }).model.mountBarDev = way;
+  (scene as LevelView).setMountHealthBar(way !== null);
   (scene as LevelView).setScreenShake(0);
   const v = st.view;
   const px = Math.max(width / v.w, height / v.h);
@@ -1696,6 +1723,7 @@ function mountBarBack(): void {
   if (!barKept || !shown) return;
   mountBarOf(null, null, 0, 0, true);
   (scene as LevelView).setScreenShake(null);
+  (scene as LevelView).setMountHealthBar(null);
   barKept = null;
 }
 
@@ -1760,6 +1788,7 @@ const sceneDev = {
   loadNumbers,
   numbersOf,
   numbersNow,
+  evolveHeld,
   mountBarOf,
   mountBarBack,
   viewAt,

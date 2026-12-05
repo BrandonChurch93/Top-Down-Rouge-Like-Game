@@ -42,7 +42,7 @@ import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './ro
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
 import { muzzleAt } from '../../world/rider/index';
-import { MOUNT_BAR_ID, mountBar, mountBarWay } from './mount-bar';
+import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
 import { bodyTopL } from '../../world/bodies/top';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
@@ -510,12 +510,13 @@ export class SceneModel {
    */
   numbersUnstacked = false;
   /**
-   * The health bar under the mount, for the SHEET'S page alone (mount-bar.ts; the lead's ruling of Dec 5,
-   * 2026, 3:17 PM MT: "A SHEET FIRST, nothing wired"): `under` lists it before every enemy's body, `over`
-   * after every enemy's body and health mark and before the knight's own item. Null, the game: none is
-   * listed and the setting is read by no one. A word of neither throws at the picture.
+   * The health bar under the mount, for the SHEET'S page alone (mount-bar.ts): `under` lists it before every
+   * enemy's body, the way the lead's ruling of Dec 5, 2026, 4:23 PM MT turned down; `over` is the game's.
+   * Null, the game: over the bodies. A word of neither throws at the picture.
    */
   mountBarDev: string | null = null;
+  /** Whether the player shows the health bar under the mount (setMountHealthBar); the setting's start until it is handed. */
+  private mountBarOn = mountBarAtStart();
   /** How many numbers the stack's cap let go since reset() (stackNumbers; the ruling's (b) and (d)). */
   numbersLetGo = 0;
   /** The numbers born in the tick being taken, in the order of their hits (number; emptied by stackNumbers). */
@@ -874,6 +875,21 @@ export class SceneModel {
     if (pct === null) { this.shakeShare = this.shakeBy.share; return; }
     if (!(pct >= 0 && pct <= whole)) throw new Error(`The screen_shake_pct is from 0 to ${whole}, got ${pct}`);
     this.shakeShare = (pct / whole) * this.shakeBy.share;
+  }
+
+  /**
+   * The player's Health bar under mount (game-plan/GAME-PLAN-settings.md l.32, `show_mount_health_bar`), as
+   * the one who shows the scene hands it: true lists the bar from the next picture on, false lists none.
+   * Null, or never called: the setting's start. It is the player's and stands through reset(). A need of the
+   * contract (src/contracts/level-scene.ts) and of the screens' app, as setDamageNumbers.
+   */
+  setMountHealthBar(on: boolean | null): void {
+    this.mountBarOn = on === null ? mountBarAtStart() : on;
+  }
+
+  /** Whether the health bar under the mount is shown (setMountHealthBar). */
+  mountHealthBar(): boolean {
+    return this.mountBarOn;
   }
 
   /** The word of the Damage numbers in force (setDamageNumbers). */
@@ -1482,12 +1498,21 @@ export class SceneModel {
     fx.overR = radius;
   }
 
-  /** The sheet's stand-in of the health bar under the mount (mountBarDev; mount-bar.ts): one `health` item under the knight's shown place, gone with him when he falls. */
+  /**
+   * The health bar under the mount (mount-bar.ts): one `health` item of the look MOUNT_BAR_LOOK under the
+   * knight's shown place, with the share of his health left. None where the player shows none, where the
+   * pack held has no health mark, in the death moment (the run ended by death, and no health left), and
+   * while the Revive prompt is up (mount-bar.ts, the PICKS on the two panels: a level-up hand hides nothing).
+   */
   private mountBarItem(state: State, rx: number, ry: number): void {
+    if (!this.mountBarOn) return;
     const rider = state.rider;
-    const bar = rider.hp > 0 ? mountBar() : null;
+    if (!(rider.hp > 0) || riderWord(state) === RIDER_STATE.down) return;
+    if (state.run.overlay !== null && state.run.overlay.kind === OVERLAY_REVIVE) return;
+    const bar = mountBar();
     if (!bar) return;
     const it = this.item('health', MOUNT_BAR_ID, rx, ry + bar.below, bar.radius);
+    it.look = MOUNT_BAR_LOOK;
     it.value = rider.maxHp > 0 ? clamp01(rider.hp / rider.maxHp) : 0;
   }
 
@@ -2956,7 +2981,10 @@ export class SceneModel {
     // To undo: the two lines change places.
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underKnight);
     for (const fx of this.effects) if (isTakeRing(fx)) this.effect(fx, flashNow, a, rx, ry);
-    if (this.mountBarDev !== null && mountBarWay(this.mountBarDev) === 'over') this.mountBarItem(state, rx, ry);
+    // THE HEALTH BAR UNDER THE MOUNT (mount-bar.ts; the lead's ruling of Dec 5, 2026, 4:23 PM MT: "listed above
+    // the bodies and under the damage numbers"): after every enemy's body and health mark, the shapes under
+    // the knight and the rings of a take, and before the knight's own item; the numbers are listed last.
+    if (this.mountBarDev === null || mountBarWay(this.mountBarDev) === 'over') this.mountBarItem(state, rx, ry);
 
     const r = this.item('rider', 0, rx, ry, this.riderR);
     r.size2 = MOUNT_HALF_LENGTH_L;

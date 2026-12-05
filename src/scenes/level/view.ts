@@ -445,6 +445,20 @@ export class LevelView implements LevelScene {
     this.model.setScreenShake(pct);
   }
 
+  /**
+   * The player's Health bar under mount, as the setting writes it (model.ts, setMountHealthBar;
+   * game-plan/GAME-PLAN-settings.md l.32); null takes it back to the setting's start. Handed by the one who
+   * shows the scene, as the Damage numbers are. Not in the contract of the scene yet (asked of the contract's builder).
+   */
+  setMountHealthBar(on: boolean | null): void {
+    this.model.setMountHealthBar(on);
+  }
+
+  /** Whether the field shows the health bar under the mount (setMountHealthBar). */
+  fieldMountHealthBar(): boolean {
+    return this.model.mountHealthBar();
+  }
+
   /** The shake of the last picture: its most move in L, and what it moved and rolled the picture by. */
   shake(): { x: number; y: number; roll: number; amplitudeL: number } {
     return { ...this.model.shake };
