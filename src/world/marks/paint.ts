@@ -13,7 +13,7 @@ import { attackCards, type AttackMarkShape } from '../../data/index';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, STRIP, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
-import { allOf, cutSink, holeOf, lessOf, sideLines, sidesOf, type Cutter } from './hole';
+import { allOf, boxHole, cutSink, holeOf, lessOf, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
 import { wallsOf } from './wall-cut';
 import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Card, type Lay } from './shapes';
@@ -499,8 +499,66 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   if (hole) sideLines(layer(walls.length > 0 ? cutSink(sink, allOf(walls), tol, lap, lap * STRIP.lapMost) : sink, STRIP.line, 1), hole, card, n.outsetL, w.pale);
 }
 
-/** The row `hazard`: a danger mark in its tell or its strike. */
+/**
+ * THE PALE LINE of a danger mark (kit/addenda/029-the-pale-line-of-a-danger-mark.md; kit/REQUESTS.md R123;
+ * src/contracts/world.ts, WorldItem.line and WorldItem.maker, WorldSink.laidBox): the item the scene lists a
+ * second time, after the last body's things and before the first health mark. Of it the mark's pale edge
+ * alone is laid, the last stroke of `paintDanger` a second time, part for part: the same card, the same
+ * widths, the same colour of the palette in use, cut by the same hole and the same walls, so it changes
+ * with every setting that changes the edge under the bodies and holds no number of its own (rule 2).
+ * Never the wash, the front, the dark edge nor the accent of a strike's first tick (rule 3).
+ * A holed mark wears the line on its outer edge and on the hole's sides alike (rule 7), each as it is worn
+ * under the bodies: the outer edge in the palette's pale colour, the hole's sides in the strip's thin ivory
+ * (the lead's ruling of Dec 4, 2026, 9:01 PM MT: "above the bodies each edge wears what it wears under
+ * them, part for part").
+ * THE MAKER (rule 4; rule 6): an item with no `maker` (no body made the mark) wears the line whole and asks
+ * nothing. One with a maker asks the sink's `laidBox` of it: a sink without the word, NO line; null (the
+ * maker is gone from the picture), the line whole; a box, the line less that box, by the cut of a holed
+ * mark (hole.ts), so where the grown mark lies whole inside the box nothing is laid. The box is the sink's
+ * own: it is read here at once and not kept.
+ * PICK (rule 4, "NO line for a mark with a maker where the sink lacks the word"; the addendum names no box
+ * whose numbers are no numbers): such a box says as little of where the maker stands as no word does, so
+ * NO line is laid; a box with no width or no height holds no body and cuts nothing. To undo: paint the line
+ * whole for it, in the one test of tests/world/marks/line.test.ts that names it.
+ * A throw of the sink's word is caught by the row's guard (index.ts), which lays nothing for a line.
+ */
+function lineOf(it: WorldItem, sink: WorldSink): void {
+  let box: Cutter | null = null;
+  if (it.maker !== undefined) {
+    if (!sink.laidBox) return;
+    const b = sink.laidBox(it.maker);
+    if (b) {
+      if (!Number.isFinite(b.x0) || !Number.isFinite(b.y0) || !Number.isFinite(b.x1) || !Number.isFinite(b.y1)) return;
+      const h = boxHole(b.x0, b.y0, b.x1, b.y1);
+      if (h) box = lessOf(sidesOf(h));
+    }
+  }
+  const card = cardFor(it);
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
+  const tol = w.pale * STRIP.rimOff;
+  const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol);
+  if (!walls) return;
+  const lap = lapOf(sink);
+  // What cuts the mark under the bodies cuts its line, in the same order; the maker's box after them.
+  const less = (cutters: Cutter[]): WorldSink => {
+    const by = box ? [...cutters, box] : cutters;
+    return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost) : sink;
+  };
+  stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+  if (hole) sideLines(layer(less(walls), STRIP.line, 1), hole, card, n.outsetL, w.pale);
+}
+
+/**
+ * The row `hazard`: a danger mark in its tell or its strike; and, of the item the scene lists a second time
+ * with `line` (R123), the mark's pale line alone, never the mark (the contract: "An item with line is never
+ * painted as the mark's fill").
+ */
 export function hazard(it: WorldItem, sink: WorldSink): void {
+  if (it.line) {
+    lineOf(it, sink);
+    return;
+  }
   dangerOf(it, sink);
 }
 
@@ -516,6 +574,11 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
  * family's own form.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
+  // PICK (addendum 029 rule 6: the line is for the row hazard, "warnings stay as built"; the contract: `line`
+  // is absent on every other kind, and "an item with line is never painted as the mark's fill"): an item of
+  // this row that carries the word all the same lays nothing, so no warning is ever painted whole above the
+  // bodies. To undo: take this line out, and the one test of line.test.ts that names it.
+  if (it.line) return;
   if (it.look === ENTRY_LOOK || it.look === SOLID_LOOK || it.look === NEUTRAL_LOOK) {
     // A mark that hurts nobody is cut by its hole and by the walls as every mark is, and carries no line: the
     // strip's line says where the safe ground begins in a mark that hurts, and here nothing hurts.
