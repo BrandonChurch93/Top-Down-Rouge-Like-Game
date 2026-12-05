@@ -41,6 +41,18 @@ export function holeOf(it: WorldItem): Hole | null {
   return { x, y, ux, uy, half: b.size2, wide: b.size };
 }
 
+/**
+ * A box on the ground by its lesser corner and its greater, as a hole to cut by (the contract's LaidBox,
+ * kit/REQUESTS.md R123: the box about a maker's pictures, which a mark's pale line never enters), or null
+ * where it holds no ground: no width or no height.
+ */
+export function boxHole(x0: number, y0: number, x1: number, y1: number): Hole | null {
+  const half = (x1 - x0) / 2;
+  const wide = (y1 - y0) / 2;
+  if (!(half > 0) || !(wide > 0)) return null;
+  return { x: x0 + half, y: y0 + wide, ux: 1, uy: 0, half, wide };
+}
+
 /** A flat list of corners, x then y, in order round a shape with no dent. */
 export type Poly = number[];
 

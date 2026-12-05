@@ -44,6 +44,7 @@ import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, pro
 import { addHazard, enemyById } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
+import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
@@ -58,6 +59,9 @@ export const CLAPPER = 'clapper';
 
 /** The key of fight.own this role keeps its state under. */
 export const WARLORD_KEY = 'warlord';
+
+/** The moment it heaves its fallen standard upright, by its cue of the plan's sound list (beats.ts, sayMoment). */
+const HEAVE = 'B052';
 
 /**
  * The guards, by the roster's word for the behaviour of each (l.477 "Keep: two Ogre-Knights, two Boar
@@ -1294,6 +1298,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           own.aim = angleTo(state.rider.pos, body.pos, own.aim);
           phase(state, ctx, own, 'raise', own.raiseS);
           setOpen(state, ctx, fight, true, own.until);
+          // "the Warchief heaves the fallen pole upright with its back to the rider, open" (game-plan/sound/
+          // cues.tsv, warchief_heave): on the tick the heave begins. Said for a body the data keys it to.
+          sayMoment(ctx, body, HEAVE);
         }
         break;
       case 'rest':
