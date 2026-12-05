@@ -5,6 +5,21 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 44, CURE (a) BUILT: THE CHEVRONS' DARK EDGE HALF AGAIN AS WIDE (written 2:51 PM MT, Dec 5, 2026); HOLDS MAIN c2535c667522c30a533a7c697ab913909764f26d (T48); a child of the taken hand-in 0b8af97e; FOR T50; NOT A HAND-IN YET: the whole `npm test` and the build are NOT RUN on it
+
+FIRST: no test of `npm test` holds the base's table; `node pipeline/art/ui_kit.base_table.mjs --check` was run on this tree after the remake (in the 18 checks): "base table: 118 files, 59850576 bytes loaded, whole".
+
+- THE RULING (the lead, 2:37 PM MT, on KIT 43's sheet): "RULED: (a), your pick, the dark edge half again as wide ... Build (a) for T50, red first where a test holds the cut (134 by 102 for 128 by 96, 54,672 B loaded), and tell the apps builder the 0.90 of a box by mail yourself."
+- RED FIRST, d7165e19: tests/world/kit/ui_kit.chevrons.test.ts, a fifth test (the dark px outside the icon's shape at least twice those inside it, under three times; the painted px within a px of each side). MEASURED red 2:41 PM MT on KIT 42's picture: 1,627 outside against 1,558 inside; 1 failed, 4 passed of 5. The test's rule for a face was changed in that commit (it called the edge a face once the dark px were the larger part); the four older tests pass under it on KIT 42's picture.
+- GREEN, 500689c7 (sources) and 7717df58 (the pack, public/assets/ui alone): `pieces/make.py`, the row's word `edge` 1.5. The picture: `assets-src/ui-kit/pieces/icon.chevrons.danger.png`, 134 x 102, 11,729 B, sha256 7a485ce4a2f54037638030e04fc24d7a031953d8dc6bd28848b2432d8a59c0e2 (KIT 42's: 128 x 96, 11,743 B). Margin 7 px for 4; the face the same px; the edge outside the shape twice the icon's own. MEASURED: 5 of 5; 3,680 px outside against 1,558 inside (the test's own count).
+- THE BASE TABLE: 118 files, 59,850,576 B loaded for 59,845,056 (54,672 for 49,152, as the lead's mail has it).
+- MEASURED on this tree, nothing heavy beside: the 18 checks exit 0 (2:46:45 to 2:48:36 PM MT; tsc --noEmit among them, and plan-values --check); the kit's list (tests/world/kit and the nine files beside it, engine-math and no-clock among them): 32 files passed; 411 tests: 410 passed, 1 expected fail (2:48:52 to 2:50:04 PM MT).
+- `pieces/chevrons_cures.py` sets the row's `edge` aside and holds its column (a) to the kit's piece; run again (2:44 PM MT) it wrote KIT 43's sheet byte for byte (sha256 a947e12e...6503f20d). The sheet in proof/ is not changed.
+- ASSETS.md: one row added for the file that stands in KIT 42's place (KIT 42's row stays: rows are not rewritten). RECIPE.md: KIT 44. binds.json: the row's `why`.
+- MAILED to the app's builder (2:50 PM MT): the cut 134 x 102, the chevrons 0.90 of a box laid to the cut's sides (0.94 before), the sha; and my pick that the lead's still ("the marker of (a) over a real danger mark and on the darkest floor of land 1, wide and upright phone at 100 percent") is his, with his drawing of the row.
+- NOT RUN: the whole `npm test`, `npm run build`, the ledger's making, `npm run marks`, the trial's fresh clone. NOT MADE: the still of the game (the game does not draw the row on this main). PICK: the whole run is made once, on the main of T49 when it lands and is merged here (a run on T48's main would be made again then).
+- Free disk 2.6 GB (2,658 MB, read 2:51 PM MT); no new tree.
+
 ## KIT 43, THE CHEVRONS' CURE SHEET (written 2:35 PM MT, Dec 5, 2026); HOLDS MAIN c2535c66 (T48); a child of the taken hand-in 0b8af97e; FOR T50; NOT A HAND-IN: a sheet for the lead's ruling, no picture of the kit changed
 
 FIRST: no test of `npm test` holds the base's table; nothing of the kit's pack moves in this commit (`pieces/make.py --check` "pieces: 16 checked, 0 faults": the piece is byte for byte as before), so the table was not made again.
