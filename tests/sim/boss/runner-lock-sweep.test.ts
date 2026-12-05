@@ -17,7 +17,9 @@
 // the ring's middle than the radius less his body; and the gates never cost a pocket (rule 4's own count
 // comes first): the spot with the gates has no more props that make a pocket than the spot without, and
 // where it has as many, no more shut gates; and a map's own edge in the list of solids moves no ring (the
-// walls' seam: the ring reads a map's wall by the bounds).
+// walls' seam: the ring reads a map's wall by the bounds); and what the ruling on a gate left shut rests on:
+// on the Open Field a free spot is found at every place, and on the Walled Courtyard a gate is left shut by
+// the map's wall alone. The other counts are printed and not held.
 //
 // The sizes: the suite sweeps a coarse lattice; the whole measure runs with RUNNER_LOCK=all in the
 // environment (`RUNNER_LOCK=all npx vitest run tests/sim/boss/runner-lock-sweep.test.ts`).
@@ -30,7 +32,7 @@ import { levels, proseNumber } from '../../../src/data/index';
 import { ringGates, ringSpot } from '../../../src/sim/boss/index';
 import type { RingGates, RingGround } from '../../../src/sim/boss/index';
 import { runnerGatePoints, runnerLeaves } from '../../../src/sim/boss/runner';
-import { mapShape, wallsOf } from '../../../src/sim/field/maps';
+import { OPEN_FIELD, WALLED_COURTYARD, mapShape, wallsOf } from '../../../src/sim/field/maps';
 import { AwayRider } from '../integration/bed';
 
 const data = buildData();
@@ -214,5 +216,17 @@ describe('BUILD-57 1 (d): the locks of a Runner\'s ring that find no spot with b
       );
     }
     expect(asked).toBeGreaterThan(0);
+    // What the ruling on a gate left shut rests on (the lead, Dec 4, 2026, 6:52 PM MT: "A gate left shut by a
+    // map's wall alone stands as rule 5 has it, the walls first; nothing built"). Held at every size of the
+    // sweep, with no count typed:
+    // - the Open Field has no wall: a spot with both gates open and no pocket is found at every place;
+    // - on the Walled Courtyard a gate is left shut by the map's wall alone and by no solid that stands.
+    const open = byShape.get(OPEN_FIELD);
+    const yard = byShape.get(WALLED_COURTYARD);
+    expect(open?.places ?? 0, 'the data holds a Runner on an Open Field').toBeGreaterThan(0);
+    expect(yard?.places ?? 0, 'the data holds a Runner on a Walled Courtyard').toBeGreaterThan(0);
+    expect(open!.none, 'Open Field: places with no free spot').toBe(0);
+    expect(yard!.shutLeft, 'Walled Courtyard: a gate is left shut somewhere, or the pin holds nothing').toBeGreaterThan(0);
+    expect(yard!.shutLeft - yard!.byWall, 'Walled Courtyard: gates left shut by a solid that stands').toBe(0);
   }, SWEEP_MS);
 });
