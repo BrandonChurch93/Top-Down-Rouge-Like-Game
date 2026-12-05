@@ -3,6 +3,106 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T50, THE TWO SHEETS FOR A RULING: THE NUMBERS' STACK AND THE MOUNT'S HEALTH BAR (written Dec 5, 4:20 PM MT by my clock; NOT a hand-in: no whole run yet)
+
+Branch agent/scene-t50, sha d5f9221ca933bc3515dbe1e14e30e55a1735063b (holds main c2535c66 by ancestry, MEASURED:
+`git merge-base --is-ancestor origin/main HEAD`). tsc 0 at that sha (MEASURED, `npx tsc --noEmit -p .`). No whole
+run on it: the rev is not handed in. Every picture is under out/work/scene/ (git ignores it); none is committed.
+All stills are of the scene's dev page: THE FIELD ALONE, no HUD (the page has none).
+
+### A. The numbers' stack (the lead's ruling of 2:55 PM), as built beside the cure
+
+Built red first: f2530833 (the stack), 264c6beb (a stack moves as one), ef4824ad (the readers). Script:
+`node src/scenes/level/dev/number-stack-still.mjs --windows ipad|phoneUpright --main c2535c66`, LA1.1, seed 1, the
+knight kept alive, the same tick of the same ride in both cells. On each cell in bars: pale = numbers in view,
+amber = pairs whose laid boxes meet, red = let go by the cap since the ride's start. MEASURED by the script:
+
+| window | setting | tick | bodies in view | as built: numbers, pairs that meet | cure: numbers, pairs that meet | let go | PROVED to differ |
+|---|---|---|---|---|---|---|---|
+| iPad | all | 40823 (680.38 s) | 100 of 109 | 38, 37 | 31, 4 | 238 | 71,583 px |
+| iPad | big_hits | 40823 | 100 of 109 | 3, 3 | 3, 2 | (the same ride) | 2,467 px; off beside it 50,720 px |
+| upright phone | all | 33507 (558.45 s) | 101 of 104 | 20, 4 | 20, 2 | 147 | 23,186 px |
+| upright phone | big_hits | 33506 | 101 | 1, 0 | 1, 0 | | THE SAME pixel for pixel: the script refused the sheet, none exists |
+
+- The pairs that still meet in the cure, split by the reader (numbersNow): iPad `all` 4, every one two numbers at
+  their OWN places whose bodies walked them together after they were born; iPad big_hits 2 (1 walked, 1 with a
+  number the stack laid); phone `all` 2 (1 with a number more than half faded, which the ruling lets lie; 1 walked).
+- SEEN, iPad `all`: as built is one heap about the knight in which no figure can be read; in the cure each figure
+  can be read, a few still touch, and the figures two steps up stand far from the body they belong to. A figure
+  still lies on the knight himself, as before. The values differ between the two cells: after the cap lets a
+  body's figure go, that body's next hit starts a new small figure (the sum starts anew).
+- Only 2 ticks of that ride had 100 bodies in the upright phone's view; under big_hits 58 of the iPad's 160
+  crowded ticks had any number in view and 1 had two that meet.
+- The second eye's four crops: whether they were made under big_hits is STATED only (I did not make them).
+- Files (out/work/scene/number-stack/): Bp-stack-mainc2535c66-ipad-tick40823-all-PART.png 1,545,770 B;
+  Bp-...-big_hits-and-off-PART.png 1,533,156 B; Dp-stack-mainc2535c66-phoneUpright-tick33507-all-PART.png
+  1,386,188 B. The WHOLE-window sheets are jpeg; the iPad big_hits one is 3,354,195 B, over the proof's limit,
+  and is not attached.
+
+### B. The health bar under the mount (the lead's ruling of 3:17 PM: a sheet first, nothing wired)
+
+Built: dfbaf187 (src/scenes/level/mount-bar.ts, `SceneModel.mountBarDev`, null in the game: NOTHING is listed on
+a ride; tests/scenes/level/mount-bar-sheet.test.ts, 4 tests, red first), d5f9221c (the page's doors mountBarOf
+and mountBarBack, the script). Script: `node src/scenes/level/dev/mount-bar-still.mjs --main c2535c66`.
+
+What the stand-in is (PICKS, each in mount-bar.ts): the marks painter's paintHealth AS IT IS (his word, 3:52 PM),
+called with the radius whose mark is as long as the knight's contact shadow (contact_shadow_w_L): 0.2743 L; its
+top on the shadow's lower edge (contact_shadow_h_L / 2 under his place). Height, groove, gold rim and the fill's
+red are the ENEMY mark's own (one scale; no length-only painter is built; the red is NOT measured against the
+HUD's). `under` = listed before every enemy body; `over` = after every enemy body and enemy health mark, under
+the knight's own item.
+
+How the sheet is made: a ride of the real rules (LA1.1, seed 1, kept alive, numbers at the setting's start), every
+tick from 600 s to 680 s read for the one at which the most living bodies' rounds meet the bar's box; at that
+tick the knight, every body and the view are moved together onto another place of the ground (the page's hand,
+put back after). The floors are MEASURED: the mean light of the drawn ground about the bar, the bodies not
+listed, at each place of a grid of 2.5 L steps out to 15 L that lies on the legal ground and is clear of every
+prop, solid and chest by 4 L; the palest and the darkest of them. Two rows (palest, darkest; the row's mean
+colour at its left), seven cells: off, UNDER at full, half, a tenth, OVER at full, half, a tenth. Over a cell in
+bars: pale = the health asked, red = the fill's drawn length in hundredths of the full cell's, amber = the share
+of the bar's pixels shown under the pack.
+
+MEASURED by the script (each cell PROVED to differ from the one before it; counts are pixels of the whole window):
+
+| window | tick | bodies on the bar's box | bar's box px | floors' light of 255 (palest, darkest; places read) | under: shown of the bar's px | under: as over paints them | fill read back at 100, 50, 10 |
+|---|---|---|---|---|---|---|---|
+| wide | 37759 (629.32 s) | 2 | 60.0 by 10.8 | 133.1, 110.3 (71) | 62 of 100 | 6 of 100 | 100, 50.9, 11.3 |
+| iPad | 40793 (679.88 s) | 3 | 73.9 by 13.4 | 136.6, 112.0 (78) | 78 of 100 | 24 of 100 | 100, 49.2, 9.2 |
+| upright phone | 40641 (677.35 s) | 1 | 72.3 by 13.1 | 131.0, 106.8 (70) | 99.7 of 100 | 93 of 100 | 100, 49.2, 9.5 |
+| sideways phone | 36175 (602.92 s) | 5 | 72.3 by 13.1 | 135.2, 111.3 (66) | 50 of 100 | 5 to 7 of 100 | 100, 50.8, 9.5 |
+
+Differ, cell from the one before it (px): wide palest 352, 72, 86, 550, 154, 126; iPad palest 759, 160, 201, 817,
+262, 208; upright phone palest 880, 253, 200, 502, 255, 200; sideways phone palest 443, 163, 48, 875, 217, 182
+(the darkest rows within a few px of these; the logs out/work/scene/t50/mountbar-still-*.log).
+
+SEEN, each sheet looked at:
+- wide at 100 and at 300 (A-...-at100.png 783,883 B, A-...-at300.png 272,925 B): OVER reads at once at every
+  health: a red fill on a dark groove in a thin gold rim with pointed ends. UNDER: a wolf lies across the right
+  two thirds of the bar; what shows is a red stub at the left and a sliver of the rim, the same at full, half and
+  a tenth to the eye. At 300 the bar's own height is about a third of the wolf's body.
+- iPad (B, 799,737 B): UNDER shows the left half, the right half is under a wolf. OVER reads.
+- upright phone (D, 769,275 B): only ONE body meets the bar in the whole stretch, so UNDER and OVER are nearly
+  one picture there; it is no proof of a pack. A white beast shape stands beside the bar (a body in its hit flash).
+- sideways phone (C, 784,595 B): five bodies; UNDER leaves a red speck, nothing to read; OVER reads. An enemy's
+  own health mark is in view at the cell's lower right, larger than the knight's bar (its radius UNKNOWN: not read).
+- FAULTS SEEN: (1) OVER, the bar lies on the back of the wolf that stands under the horse and can be taken for
+  that wolf's own health mark. (2) UNDER, the health cannot be read while a pack presses from below, which is
+  when it matters. (3) The two floors of LA1.1 that the grid found differ little (both are grass, one with pale
+  paving): light 131 to 137 against 107 to 112 of 255; the bar reads on both. A floor paler or darker than
+  these further from the ride's place is UNKNOWN. (4) The white outline about the knight is the rider's own
+  picture at that tick, not the sheet's.
+- A place of the first run was dropped: before the grid was held clear of props the darkest place on wide had a
+  prop over the bar (the under cells showed 102 px against 343 on the palest, and two cells were one, so the
+  script refused the sheet). The rule of 4 L came from that.
+
+My pick for the ruling: OVER the bodies, as an enemy's health mark is over them; fault (1) is the price.
+
+### Rows taken since (no code yet)
+
+Floors sheet 37 (the Block Drop's falling item), FX 40 (great_burst, great_barrel in the bodies' depth order, one
+test that a keg set off early draws its blast on the barrel's tick), Marks 27 (chevrons way b, in threes), the
+gust settle (after T49 lands), zoom sheet 2 (when the field rule is handed to me).
+
 ## WHEN A DEAD FIGHT'S LAST PICTURE IS OFF THE FIELD (the sheets' builder's question of 2:33 PM; written Dec 5, 2:51 PM MT by my clock)
 
 Read on agent/scene-t49 f58369b8 (src = main c2535c66 + the scene's T49). STATED = read in the code, not run. The tick
