@@ -5,6 +5,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingWord } from '../../data/settings';
 import { ANY, paint, register, unregister } from '../index';
 import { PACK, TILE_L, UNDER, deckOf, floor, type Deck } from './layout';
+import { paintRingWalls } from './ring-wall';
 import { paintSolids } from './solids';
 import { paintThings } from './things';
 
@@ -52,6 +53,8 @@ export function paintFloors(): void {
   paintThings();
   // the solid props that stand on it (solids.ts): the pillar, the tower, the wall
   paintSolids();
+  // the wall of a boss's ring (ring-wall.ts): its stakes, banners and gates, for the wall's own kind
+  paintRingWalls();
 }
 
 /** Name it outright, with no pack (a test, a dev page that brings its own textures). */
