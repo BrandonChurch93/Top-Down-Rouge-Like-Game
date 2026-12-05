@@ -248,14 +248,28 @@ describe('Obsidian Scarab-Guard: the Sand Ridge (ENEMIES-elites.md l.243, l.254)
       const solid = bedFor(heading);
       const blocked = (p: Vec, r: number): Vec => (Math.hypot(p.x - w.tips[0]!.x, p.y - w.tips[0]!.y) < r + w.r ? { x: p.x, y: p.y - n('ridgeLong_L') } : p);
       expect(ride(solid, heading, { freePlace: blocked }).seen.length).toBe(0);
-      // A mark of another body, pending over its middle: one that never hurts, so that it is no damage shape
-      // off a tip and the footprint's own rule is what refuses.
+      // A mark of another body, pending over its middle: one that slows and never hurts, so that it is no damage
+      // shape off a tip and the footprint's own rule is what refuses.
+      const over = (bed: EliteBed, effect: 'slow' | 'none', phase: 'tell' | 'live'): void => {
+        addHazard(bed.state, {
+          ownerId: NEVER, owner: 'enemies', attack: 'another', class: eliteClass(heading)!, phase, effect,
+          shape: { kind: 'circle', x: w.mid.x, y: w.mid.y, r: w.r }, liveAt: phase === 'live' ? bed.state.clock.tick : NEVER, endAt: NEVER, once: true, own: { harm: false },
+          ...(effect === 'none' ? { mark: { kind: 'aura' as const, shape: { kind: 'circle' as const, x: w.mid.x, y: w.mid.y, r: w.r }, from: bed.state.clock.tick } } : {}),
+        });
+      };
       const marked = bedFor(heading);
-      addHazard(marked.state, {
-        ownerId: NEVER, owner: 'enemies', attack: 'another', class: eliteClass(heading)!, phase: 'tell', effect: 'none',
-        shape: { kind: 'circle', x: w.mid.x, y: w.mid.y, r: w.r }, liveAt: NEVER, endAt: NEVER, once: true, own: { harm: false },
-      });
+      over(marked, 'slow', 'tell');
       expect(ride(marked, heading).seen.length).toBe(0);
+      // A neutral mark takes no site from a ridge (the lead's ruling of Dec 5, 2026, 7:54 AM MT, its condition
+      // (1): "a neutral aura must NOT take a free site from a ridge"; ENEMIES-behaviours.md l.562, "clear of
+      // current marks and solids": a ring that hurts nobody, slows nobody and blocks nothing is no mark of that
+      // line, as the regulars' ridge reads it, ../ridges.ts): under one in its tell, and under one that lies
+      // live (a zone's ring), the ridge is laid where the card puts it.
+      for (const phase of ['tell', 'live'] as const) {
+        const neutral = bedFor(heading);
+        over(neutral, 'none', phase);
+        expect(ride(neutral, heading).seen.length).toBe(1);
+      }
       // The cap (ENEMIES-elites.md l.26, one count with the regulars'; ./ridge-crest.test.ts): as many ridges of
       // the rule's as the level's cap (../landrule ruleCap), standing elsewhere; one less leaves room.
       const full = bedFor(heading);
