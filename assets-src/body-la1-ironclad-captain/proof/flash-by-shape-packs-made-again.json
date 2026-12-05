@@ -1,0 +1,111 @@
+{
+ "body": "Ironclad Captain",
+ "before": "BEFORE, caad0704: the painter asks the pack for the stored flash frame",
+ "after": "AFTER, 965039a9 and the packs made again without the flash frames (not committed: the sheets builder's)",
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA1.1",
+   "seed": "0",
+   "step": 5626,
+   "ride": "66e112c27db9",
+   "box": [
+    721,
+    450,
+    896,
+    639
+   ],
+   "counts": {
+    "on": {
+     "box": 75,
+     "boxPx": 33075,
+     "most": 1,
+     "whole": 2523,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-wide-s5626-wide.png",
+     "beforeSha256": "27800b69d58b",
+     "after": "la1-1-none-seed-0-wide-s5626-wide.png",
+     "afterSha256": "346cc27defa6"
+    },
+    "reduced": {
+     "box": 101,
+     "boxPx": 33075,
+     "most": 1,
+     "whole": 2549,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-wide-s5626-wide-flashing-reduced.png",
+     "beforeSha256": "8becb49efadc",
+     "after": "la1-1-none-seed-0-wide-s5626-wide-flashing-reduced.png",
+     "afterSha256": "3658402093ae"
+    },
+    "off": {
+     "box": 109,
+     "boxPx": 33075,
+     "most": 1,
+     "whole": 2557,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-wide-s5626-wide-flashing-off.png",
+     "beforeSha256": "b2a24d056722",
+     "after": "la1-1-none-seed-0-wide-s5626-wide-flashing-off.png",
+     "afterSha256": "7d6918ec6502"
+    }
+   },
+   "pxPerL": 80.0
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA1.1",
+   "seed": "0",
+   "step": 6035,
+   "ride": "90313ea99a18",
+   "box": [
+    679,
+    767,
+    889,
+    994
+   ],
+   "counts": {
+    "on": {
+     "box": 190,
+     "boxPx": 47670,
+     "most": 1,
+     "whole": 3668,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-phone-upright-s6035-phoneUpright.png",
+     "beforeSha256": "2bfab3ab7efa",
+     "after": "la1-1-none-seed-0-phone-upright-s6035-phoneUpright.png",
+     "afterSha256": "847e5b8343ae"
+    },
+    "reduced": {
+     "box": 216,
+     "boxPx": 47670,
+     "most": 1,
+     "whole": 3694,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-phone-upright-s6035-phoneUpright-flashing-reduced.png",
+     "beforeSha256": "ac404378f7eb",
+     "after": "la1-1-none-seed-0-phone-upright-s6035-phoneUpright-flashing-reduced.png",
+     "afterSha256": "e74e3ad6c80e"
+    },
+    "off": {
+     "box": 231,
+     "boxPx": 47670,
+     "most": 1,
+     "whole": 3709,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-phone-upright-s6035-phoneUpright-flashing-off.png",
+     "beforeSha256": "d5e8fc684d4e",
+     "after": "la1-1-none-seed-0-phone-upright-s6035-phoneUpright-flashing-off.png",
+     "afterSha256": "5e76853adfdd"
+    }
+   },
+   "pxPerL": 96.442
+  }
+ ]
+}
