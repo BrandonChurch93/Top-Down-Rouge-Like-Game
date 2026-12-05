@@ -3,6 +3,180 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## THE SCENE'S ONE SHA FOR T47: THE RAISED SOLID DRAWN, R88, R131, THE CHARGE'S SEAMS, THE AIM, THE SHOT AT ITS HEIGHT (written Dec 5, 5:45 AM MT by my clock)
+
+### 1. THE HAND-IN: agent/scene-t47 `009e34b51496aaaee462f00b7224c4dba73d0afe`
+
+- Made from the T46 hand-in 279c7f307980d47c9653542ae2f07c1874197911 (which holds the landed main of T45,
+  739c642a341e7e1b8c9d7a00e1d868af4a47ebbf, by a merge). origin/main read
+  739c642a at 5:44 AM by my clock (`git fetch origin main`; `git merge-base --is-ancestor origin/main HEAD`:
+  yes): T46 HAS NOT LANDED, so this sha is handed in on the main of T45, as the lead's mail of 4:45 AM foresaw.
+  No merge was needed and none was made; when T46's main lands I merge it (never rebase, never force) and say
+  what was run on the merge.
+- src/data/MANIFEST.json is NOT moved (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json`
+  is empty). Nothing outside src/scenes/level/ and tests/scenes/level/ is written (MEASURED:
+  `git diff --name-only 279c7f307 HEAD | rg -v "^(src|tests)/scenes/level/"` gives nothing).
+- MEASURED, the whole run, ALONE: `nice -n 15 npm test` then `nice -n 15 npm run build` on 009e34b5
+  (out/work/scene/t47/whole.log), START 4:45:13 AM, TEST EXIT 0 at 5:33:40 AM, BUILD EXIT 0 at 5:33:55 AM:
+  1,216 files passed of 1,216; 19,799 tests passed, 0 FAILED, 81 skipped, 6 expected fail, 15 todo (19,901);
+  the plan-values check and tsc --noEmit 0 (they are the first two parts of `npm test`); the build 0.
+  Duration 2,896.90 s. tests/world/kit/ui_kit.icon.test.ts did not red.
+- MEASURED, the quick list before it (4:40 to 4:45 AM, out/work/scene/t47/quick.json), on 009e34b5: 1,928
+  tests passed, 0 failed, 0 skipped.
+- Free space of the disk: 4.0 GB free of 25 GB (`df -h /home/user`, 5:44 AM). No new clone, worktree
+  or node_modules was made.
+- Light work beside the whole run, said plainly: this report's text was written while it ran, and three
+  `git` readings (log, rev-parse, fetch of main with GIT_NO_LAZY_FETCH=1). No browser, no vite, no vitest.
+- PICKS: 142 under src/scenes/level and tests/scenes/level (`node tools/picks.mjs`, then
+  `git checkout -- work/PICKS.md`; 135 on 279c7f30). COME (8): the shot's height has no easing from a muzzle
+  (kinds.ts, shotLiftL); the shot's shadow is laid with its missile (table.ts, shot); an enemy's item says its
+  act's aim in `angle` (model.ts); a raised solid gives way to nothing (model.ts); the block's life (kinds.ts);
+  the ghost layer of a cut is not dimmed (view.ts); a lord's body has the form `boss` (bodies.ts); the guarded
+  spark's ticks in the painter's words (model.ts). GONE (1): the data names the hitstop and the fall of a
+  boss's death now (bodies.ts).
+
+### 2. WHAT IT HOLDS, a line a thing, each red first
+
+| Thing | Order | Red first | Test | Sha |
+|---|---|---|---|---|
+| A RAISED SOLID IS DRAWN: each seen barrier of `state.field.barriers` is an item `solid` of the look `barrier`, at its place, among the bodies by its ground anchor; it leaves the list on the step it leaves the rules (`lowerBarrier`, and `barriersStep` at `until`) | lead 3:56 and 3:59 AM | 6 of 6 | barrier.test.ts | a7e1cdbf |
+| R88: the listed looks dimmed inside a mark as painted and about a drawn missile, by one bit of the stencil | T47 list; O1223 | 9 of 14 | dim.test.ts, dim-view.test.ts | a7e1cdbf |
+| R131: the pennant's item `status/rallied` | T47 list | 5 of 8 | (7407d387) | 7407d387 |
+| The Charge's two seams (O961): `shape/unbroken_charge/sector/block`; an armed shape listed as any shape | T47 list; effects' painter 2:08 AM | 7 of 10 | (7407d387) | 7407d387 |
+| A dead giant listed for the data's hitstop and fall (R21) | T45's rest | 1 of 11 | (7407d387) | 7407d387 |
+| A wind-up's first step takes the aim's side | lead 3:24 AM | red first | enemy-mirror.test.ts | 6e2029ec |
+| No enemy's bar under the Revive prompt | lead 2:15 AM | red first | no-bar-under-revive.test.ts | 6e2029ec |
+| The spark's two words: the struck body's `form` and its radius in `size2` | lead 2:58 AM | red first | spark-body.test.ts | 6e2029ec |
+| An enemy's item says the aim of its act in `angle` | giants' painter 4:14 AM, on the lead's 4:02 AM | 1 of 4 | enemy-aim.test.ts | be19d5d4 |
+| A shot in flight drawn the plan's `shot_flight_height_L` up the screen, over a shadow on its ground point | T47 list | 4 of 5, and 1 of dim-view, 1 of in-mark | shot-height.test.ts | 8ec0702d |
+| An old sentence of kinds.ts on R71 mended | lead 4:22 AM, point 2 | (words) | - | 8ec0702d |
+
+O642 (the lead's 3:53 AM: "your test holds that no cone is drawn at the Hook"): STATED, held already by
+tests/scenes/level/hazard-mark.test.ts l.100 to l.134 (a hazard of the mark kind `none` is listed as nothing
+at all, every shape, a missile neither); nothing new built.
+
+### 3. THE RAISED SOLID
+
+- CAUSE (STATED, by reading, as the marks' painter found it): model.ts listed `state.field.solids` alone; a
+  barrier stands in `state.field.barriers`.
+- THE LOOK IT WEARS until its painters' pictures stand: the stand-in of a solid of its shape, a round one as
+  a Small solid, one with a spine as a Long solid (table.ts, SHAPED_SOLIDS; PICK). A painter registers
+  ('solid', 'barrier'): the floors' builder for the fallen block, the knight's painter for Vane's pikes (the
+  lead, 3:59 AM). `barrier` is NOT in SOLID_CLASSES: no floor painter is asked for it by that list.
+- PICK: a raised solid gives way to nothing (BUILD-57 point 9 names a prop).
+- STILLS, made by out/work/scene/barrier/still.mjs on the scene's dev page (door `loadBarriers`), from main
+  739c642a and this branch, the demo crowd, row computer:
+  out/work/scene/barrier/barrier-main739c642a-{wide,ipad,phoneUpright,phoneSideways}{,-none}.png and the
+  sheet sheet-barrier-main739c642a.png. MEASURED by the script: each pair (none, with) differs, in all four
+  windows; errors none. A stand-in laid on a dev page: read back from the DRAWN picture (the pixel at the
+  long's middle 179,171,149 in all four).
+- SEEN, all four windows: a pale grey long bar up and left of the knight and a pale grey round up and right
+  of him, flat, with a darker rim and a small middle mark: they read as plain stone, not as a wall of the
+  keep. FAULTS: a stand-in, no height, no painted face; on phoneUpright a pale round thing of the demo lies
+  over the round's right edge (it is in the control too); nothing shows that the long one is pikes.
+
+### 4. R88, THE DIM INSIDE A MARK
+
+- HOW: one bit of the picture's stencil (src/scenes/level/dim.ts, DIM_BIT; the wash's count keeps the other
+  seven). Before the first listed thing of a picture that holds a mark or a missile, the marks' own shapes
+  (as painted) and a round of `shot_clear_radius_L` about each drawn missile are laid for the bit; every run
+  of listed things is laid twice, as asked where the bit is not set and at `effect_in_mark_alpha` where it
+  is. A picture with no mark and no missile makes no turn at all (dimFacts.runs 0).
+- PICK: the ghost layer of a cut (the picture before a cut, shown for the cross-fade) is not dimmed.
+- THE PROOF ON THE PIXELS IS MY OWN PROBE: `node src/scenes/level/dev/dim-proof.mjs` (PASS; 8 min 1 s; run on
+  009e34b5; log out/work/scene/dim/proof.log). NO TEST HOLDS THESE FIGURES: they are STATED by the lead's
+  rule of 2:20 AM until one does; what the tests hold is the laying (the turns, the two runs, the shares).
+  Software card (the machine's Chromium), ride LA1.1 seed 20261202 at tick 4922 (lance 1, censer 1, holy
+  mutation 2), the cap crowd, row computer:
+
+| Window | differ outside a mark | differ inside | darker | brighter | probe: stencil only | probe: inMark only | draw+render off | on |
+|---|---|---|---|---|---|---|---|---|
+| wide 1920x1080 | 0 | 8,029 | 6,214 | 1,630 | 12 | 347 | 406.1 ms | 451.7 ms |
+| ipad 2048x1536 | 0 | 13,251 | 10,338 | 2,583 | 9 | 504 | 598.3 ms | 665.7 ms |
+| phoneUpright 1179x2556 | 0 | 13,403 | 10,490 | 2,626 | 16 | 519 | 576.9 ms | 628.9 ms |
+| phoneSideways 2556x1179 | 0 | 10,567 | 8,094 | 2,235 | 60 | 510 | 561.5 ms | 620.5 ms |
+
+- READ: nothing changes outside a mark. "Brighter" inside: a DARK listed part dimmed lets the mark under it
+  show (the dim is a lower alpha, not a darker colour). "Stencil only" and "inMark only" are the edge pixels
+  where the laid shape and `inMark`'s answer differ: under 0.1% of the pixels inside, at the outline.
+- COST: about +9 to +12% of draw and render on the software card with about 1,500 mark parts laid for the
+  bit; draw() alone +0.3 to +0.5 ms. ON A REAL CARD: UNKNOWN. The memory figure of Dec 4 is STATED.
+- STILLS (main 739c642a and this branch; the names say the ride, not the main: the three sheets below say
+  it): out/work/scene/dim/dim-LA1.1-20261202-<window>-{control-off,on,probe}.png, the crop
+  crop-wide-off-on.png, and sheet-dim-main739c642a-{ipad,phoneUpright,phoneSideways}-off-on-probe.png (the
+  script proves off, on and probe differ in each).
+- SEEN, all four windows: OFF, the lance's flame lies bright over the red lane mark right of the knight and
+  hides it. ON, the flame is whole up to the mark's edge and faint inside it, the mark and the bodies in it
+  readable through it. PROBE (a listed magenta sheet over all): whole outside, thinned exactly inside each
+  mark's painted outline; sparks, numbers and the white bursts lie over it, undimmed, as they are not listed.
+  FAULTS: the cut at the mark's edge is hard (the flame steps from bright to faint on one line); on
+  phoneUpright the flame's tip past the mark's far edge is bright again, a small detached flare; a greenish
+  ring under the flame shows through inside the mark.
+
+### 5. THE SHOT AT ITS HEIGHT
+
+- WHAT: the item says the ground point as before (the rules' place). The stand-in lays a shadow on it (as wide
+  as the disk, `shot_shadow_h_share` as tall, `contact_shadow_rgb`, `shot_shadow_alpha`) and the missile and
+  its tail `shot_flight_height_L` up the screen. `inMark` and the dim's round are about the DRAWN missile
+  (BALANCE-feel.md l.206). Every number read from the data.
+- PICKS: no easing of the height from a muzzle (l.204: no painter names a muzzle in this tree); the shadow is
+  laid with its missile, so over a body it passes (l.205 asks it with the contact shadows).
+- NOT DONE of this row: the drawn release point (the effects' painter, 4:30 AM: release.json of the knight's
+  painter, agent/bodies-q4-sheet 822105f3, not on main); the sight glint on W3; the tail of
+  `shot_tail_len_L` (the tail is still the last tick's travel); the two rim lines; the shadow as an item of
+  its own among the contact shadows; the item's way, travel and owner's attack (the effects' painter's ask
+  O1398: rows of kit/REQUESTS.md follow from the lead).
+- STILLS: out/work/scene/shot/shot-main739c642a-<window>{,-none}.png, sheet-shot-main739c642a.png (door
+  `loadShot`; MEASURED by the script: each pair differs; the drawn pixel at the missile's place 255,247,214
+  in all four, at the ground point about 80,78,30, darker than the grass). SEEN, all four: a small pale round
+  over a small flat dark oval on the grass, right of the knight; it reads as a thing in the air. FAULTS: a
+  plain ball, no bolt, no tail in this still (it is laid at the tick's start), no rim.
+
+### 6. NAMED, as the rules ask
+
+- (a) THREE MAILS BORE STAMPS NOT READ FROM THE CLOCK: "3:24 AM" to the pipeline builder, "3:27 AM" (a mend)
+  to the lead, "3:40 AM" to the knight's painter; mended at 3:33 AM. Every stamp since is read.
+- (b) NEW WORDS ANOTHER PART READS: the spark's `form` and `size2` (effects' painter, contract's builder); the
+  status look `rallied`; the shape state `block` of `unbroken_charge`/`sector`; the wash's count is 7 bits;
+  the solid look `barrier`; an enemy item's `angle` (giants' painter); the dim's turns in the view.
+- (c) The 3:13 AM mail's PICKS line was mended at 3:23 AM (4 come, 2 gone).
+- (d) NEED: the weapons' rules lay no `armed` shape of the Charge. MY PICK: src/sim/weapons/unbroken_charge.ts
+  shows a sector at the knight, dir his facing, phase `armed`.
+- (e) THE AIM'S COUNT (MEASURED earlier, out/work/scene/aim/count-aim3.log): wind-ups begun against their
+  aim over the nine stored rides, before 18, now 0.
+- (f) THREE LINES OF src/contracts/world.ts that follow and are not mine: an enemy item's `angle` (built,
+  PICK), `cast` (T48), `gates` (T48).
+- (g) O1336: I give the quarrel no look at its end in this sha, so I am not yet a reader of an elite shot's end.
+
+### 7. THE FIVE ASKS OF THE MARKS' PAINTER'S TABLE (the lead, 3:56 AM), a line each, NOTHING BUILT
+
+1. A hazard's item says its card: the seam is the contract's (R71's word); my item hands the printed kind on
+   in `mark` today. Settled with the marks' painter at 4:27 AM as the word `patch` with `cast`: mine, T48.
+2. A role's entry marks listed as the giants' are: the seam is the roles' builder's and the contract's (a
+   field of the fight the scene may read; I read no bag by guessing). Mine to list once it stands: T48 or after.
+3. The Fox's dust trail as a neutral warning with its own word: the roles' builder lays a hazard with an
+   effect and a mark word (R71's neutral kinds, a new word); I list it as any neutral; the marks' painter
+   paints. Round after the word.
+4. The Roar's gust: the same seam as 3.
+5. A health item for the standard: mine (FORMS_WITH_HEALTH has no part); MY PICK: an item `health` of the
+   prop's id where the rules give the standard a health; T48, after the cast.
+
+### 8. NOT DONE, AND WHAT WAS NOT RUN
+
+- THE FLIP OF `MARK_LINE_LISTED`: not made. It is ordered as a sha of its own on T46's LANDED main, and main
+  read 739c642a (T45) when this run began. It follows on the landed main, test turned red first, a still of
+  each window by the door that draws true.
+- The Crossbowman's sight glint and release point (section 5). The field under a standing Level up hand
+  (MY PICK stands: a door of the view that says "this picture's list equals the last one's"; not built).
+- T48 after this: O1082 (the Plunderer through a gate), `patch` and `cast`, `gates`, the standard's health.
+- NOT RUN: `npm run bots`, the play proof, the closing gate, a real card, any ride of a boss fight with a
+  raised block (the barrier is proved on the demo state and by the field's own step, not in a played fight).
+- MEASURED AFTER THE WHOLE RUN, alone, the guard of the card's programs on the page this sha built:
+  `node tests/ui/programs-page-check.mjs` (out/work/scene/t47/guard.log), exit 0, PASS: wide (computer, 240 by
+  135), 39,096 steps of 39,096, 39,100 pictures, 605 s (10 min 9 s of the clock): 8 programs made before the
+  ride's first step, no program of the card made inside the ride. So the dim's turns make no program in a
+  ride. The other six stored rides: NOT RUN.
+
 ## THE SCENE'S ONE SHA FOR T46 ON THE LANDED MAIN OF T45: R134, O1378'S GUARD, O893, O1217, THE TURN, THE BOX'S ENDS (written Dec 5, 3:22 AM MT by my clock)
 
 ### 1. THE HAND-IN: agent/scene-r134 `279c7f307980d47c9653542ae2f07c1874197911`
