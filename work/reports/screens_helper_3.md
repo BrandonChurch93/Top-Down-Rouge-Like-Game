@@ -32,6 +32,10 @@ WHAT IS BUILT.
   13.63. At d7e893cc2: 35 of 35.
 
 MEASURED on d7e893cc2: tsc 0. The quick list (tests/ui, tests/app, tests/packs, tests/doorways, tests/world/kit, tests/world/sheets and the four named files), niced, nothing beside it, 05:58:08 to 06:07:58 MST: 255 files, 254 passed, 1 FAILED; 2,767 tests passed, 1 failed, 1 expected fail, 2 skipped. THE ONE RED is the kit's pack again, not a clause of this rev: tests/world/kit/ui_kit.test.ts, "holds what lies in public/assets/ui/, where it lies there, to the sources as they are now": public/assets/ui is not made anew on this tree (the join's making); the same file, the same clause as on 6ac870c6 and on KIT 31's own tree.
+THEN MAIN 5c604899 (T46 landed) merged in: 44ca8834c. MEASURED on 44ca8834c: tsc 0; the same quick list, niced,
+nothing beside it, 06:08:59 to 06:19:28 MST: 260 files, 259 passed, 1 FAILED; 2,836 tests passed, 1 failed, 1
+expected fail, 2 skipped; the one red the same clause of tests/world/kit/ui_kit.test.ts (the pack under public/
+not made anew: the Title's five files not there, and the files KIT 32 made smaller not what the sources give now).
 NOT RUN: a whole `npm test` of this sha (the lead asked the kit's part and tsc for T47's cut; the whole run goes
 alone next and its numbers are mailed); build and hostcheck of this sha.
 
