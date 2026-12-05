@@ -38,7 +38,7 @@ clock and the free space while it ran), niced (nice -n 15): start 10:07:53 AM MT
   tests/ui/item-art.test.ts 16 green (its mail of 11:07 AM).
 
 PICKS: 3. Two in src/ui/compose.ts (the inner turn; points, dash and cap by the cast), one in src/ui/item-art.ts
-(`supplyOf`'s names, references/planning ART-INDEX l.107 and l.116). All are of earlier commits; none new since.
+(`supplyOf`'s names, research/round7/compose/art/ART-INDEX.md l.107 and l.116). All are of earlier commits; none new since.
 
 NOT DONE: the look round's sheet of revive_prompt and the 125 % sheets were made but not looked at; land_rule_la2
 not looked at. The ride-list's line for the two supply pictures is G's (asked 9:02 AM). The purple PLACEHOLDER boxes
