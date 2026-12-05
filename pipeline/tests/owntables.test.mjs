@@ -190,7 +190,8 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
     if (!colour && !named && !coded) assert.equal(s.kind, 'number');
     assert.equal(s.parsed, true);
     assert.ok(planRaw.startsWith(number), name);
-    if (s.unitInValue) assert.ok(after.startsWith(` ${s.unitInValue}`), name);
+    // the unit stands after a space; the sign of a share in hundredths stands on the number ("8% height")
+    if (s.unitInValue) assert.ok(after.startsWith(` ${s.unitInValue}`) || (s.unitInValue === '%' && after.startsWith('%')), name);
     if (why.startsWith('PICK: ')) {
       assert.equal(p.nameIsAPick, why, name);
       // the plan itself names no such setting: no line of the plan holds the name in code marks
@@ -247,6 +248,11 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
   assert.throws(() => read(swap(pastColour, pastColour[2].replace('<anycolour>', passed))), (e) => e instanceof ProseSettingError && /hold a number/.test(e.message));
   assert.throws(() => read(swap(pastColour, pastColour[2].replace('<anycolour>', ''))), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
   assert.throws(() => read(swap(other, other[2].replace('<any>', String(settings[other[0]].value)))), (e) => e instanceof ProseSettingError && /hold a number/.test(e.message));  // a named value: figures where the row asks for a word of the plan, and a word with a capital that is no setting of the plan
+  // a share the plan writes in hundredths keeps its sign; a name that says percent itself keeps the bare number
+  const shares = rows.filter((r) => r[0].endsWith('_share') && r[2].includes('<n>%')), pcts = rows.filter((r) => r[0].endsWith('_pct') && r[2].includes('<n>%'));
+  assert.ok(shares.length > 0 && pcts.length > 0, 'a share in hundredths and a percent by name');
+  for (const r of shares) { assert.equal(settings[r[0]].unitInValue, '%', r[0]); assert.equal(settings[r[0]].raw, `${settings[r[0]].value}%`, r[0]); }
+  for (const r of pcts) { assert.equal(settings[r[0]].unitInValue, undefined, r[0]); assert.equal(settings[r[0]].raw, String(settings[r[0]].value), r[0]); }
   const named = rows.find((r) => r[2].includes('<k>'));
   assert.ok(named, 'a row with <k>');
   assert.equal(read(whereTxt).provenance[named[0]].namedValue, String(settings[named[0]].value).toLowerCase());

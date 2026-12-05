@@ -148,7 +148,9 @@ describe('state 9: a status\'s tick pays nothing on a lord in his entrance, in a
         r.strike();
         expect(r.own().step).toBe('dying');
         let asked = 0;
-        for (let i = 0; i < wholeLife(r) && r.state.boss !== null && r.state.boss.stage === 'fight' && r.state.run.end === null; i++) {
+        // seam.ts, LORD_WRITES_BREAK_AND_DYING_STAGES (on since LORD 36): the stage is 'dying' from the killing hit.
+        expect(r.state.boss!.stage).toBe('dying');
+        for (let i = 0; i < wholeLife(r) && r.state.boss !== null && r.state.boss.stage === 'dying' && r.state.run.end === null; i++) {
           for (const door of DOORS) expect(tickBy(r, door), door).toEqual(NOTHING);
           asked += 1;
           r.step();

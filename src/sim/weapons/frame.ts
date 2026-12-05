@@ -651,7 +651,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };
   if (smote) {
     sent.smite = true;
-    if (!smitten.includes(e.id)) smitten.push(e.id);
+    noteSmite(e);
   }
   if (options.plain) {
     const rotted = rotOn(f.state, e) > 0;
@@ -830,6 +830,14 @@ function laid(f: Layer, e: Enemy, status: LaidStatus): void {
 
 /** The bodies a hit took the Smite bonus on in this call of fire: Smite is a flag of the hit (BLD l.89), shown on its tick. */
 let smitten: number[] = [];
+
+/**
+ * A hit of this call of fire took the Smite bonus on the body: it shows `smite` on this tick (showStatuses).
+ * For a hit that is not the frame's own `hit`: the Holy line's flash (mutation.ts, strike).
+ */
+export function noteSmite(e: Enemy): void {
+  if (!smitten.includes(e.id)) smitten.push(e.id);
+}
 
 /**
  * Bleed: `stacks` entries, each with its own timer. At the full count the stack earliest to expire is
@@ -1133,6 +1141,10 @@ export function push(f: Fire, e: Enemy, from: Vec, distance: number): boolean {
   const dx = e.pos.x - from.x;
   const dy = e.pos.y - from.y;
   const len = hypot(dx, dy);
+  // PICK (game-plan/BALANCE-build.md l.112, "clip displacement along the line away from the source", names no
+  // way for a body that stands on the source's very point): there is no such line, so no push is asked of it
+  // and none stands (the weapons' helper's finding 8 of Dec 4, 2026: a Burrower that comes up on the standing
+  // knight's point under the Pyre). To undo: give a way here in place of the return.
   if (len === 0) return false;
   const s = bag(e);
   const asked = { x: (dx / len) * d, y: (dy / len) * d, tick: f.now };
@@ -1170,6 +1182,15 @@ function dotTick(state: State, ctx: Ctx, e: Enemy, d: Pick<Dot, 'basis' | 'weapo
  * The statuses of every body for this tick: the ticks of Bleed and Burn (a tick at the expiry is paid before
  * the mark ends), the ends of the marks, and the two fields the contract gives the weapons: slowMult (the
  * greatest single slow; Chill's own stacks add) and stunUntil.
+ * PICK (game-plan/BALANCE-build.md l.94, l.108 "A root lasts its full authored time", l.110; the plan counts
+ * seconds and names no tick; the weapons' helper's findings 2 and 3 of Dec 4, 2026): a control of L ticks
+ * that a weapon lays in step 7 of tick N stands until tick N + L, read as every clock of the build is
+ * (`until > tick`). The bodies' move of tick N is made before step 7, so a Freeze holds the L - 1 moves of
+ * the ticks N + 1 to N + L - 1, and the next move is L ticks after the last. This turn stands before the
+ * weapons' in step 7, so a root, a Chill or a slow laid on tick N is written to slowMult by the turn of
+ * N + 1 and a walk reads it from N + 2; it leaves slowMult a tick late the same way, so it holds L - 1 walks
+ * as a Freeze does, one tick later. To undo: lay `until` a tick later where a control is laid; write slowMult
+ * again after the weapons' turn (src/sim/weapons/index.ts, fire).
  */
 export function tickStatuses(state: State, ctx: Ctx): void {
   const now = state.clock.tick;

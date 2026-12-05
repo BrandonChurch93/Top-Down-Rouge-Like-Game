@@ -94,7 +94,7 @@ declare global {
 window.packDev = packDev;
 
 // Opened by hand: ?land=LA5&pack=held&marks=tell (and &lay=dense&cap=cap_computer for the densest pack;
-// &lay=thin for the thin pack; &line=pale or &line=whole for the cure's line)
+// &lay=thin for the thin pack; &lay=slabs&pack=none for the Archon's slabs; &line=pale or &line=whole for the cure's line)
 const q = new URLSearchParams(window.location.search);
 if (q.has('land')) {
   load({
