@@ -61,12 +61,24 @@ export const ROWS: readonly Row[] = [
     reason: 'The dev page of the effects: a first ride\'s start, or a replay\'s start with its view changed to the page\'s own field unless the page is asked for the ride as recorded.',
   },
   {
+    file: 'src/world/marks/dev/block-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['place'],
+    reason: 'The lay of the sheet of the falling block\'s shadow (card S2): on pack-state.ts\'s state it lays the Block Drop\'s ring by hand and places the rider under it.',
+  },
+  {
     file: 'src/world/marks/dev/cut-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare', 'place'],
     reason: 'The states of the sheet of the paint cut at walls (MARKS 22): a fixture with the view held at a wall and the rider placed in it.',
   },
   {
     file: 'src/world/marks/dev/cut.ts', owner: 'the marks\' painter (Q6)', sets: ['wave'],
     reason: 'The dev page of the cut: it draws a state at a tick it names, and writes the tick, the wave\'s clock and the gate\'s tick for the scene\'s model.',
+  },
+  {
+    file: 'src/world/marks/dev/entry-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['boss', 'place'],
+    reason: 'The lay of the sheet of the entry marks (cards W1 and S3): it lays a boss\'s fight with its call in the role\'s bag by hand and places the rider in the ring.',
+  },
+  {
+    file: 'src/world/marks/dev/gust-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['boss', 'place'],
+    reason: 'The lay of the sheet of the Rallying Roar\'s gust (card W2): it lays the Warlord\'s fight with the Roar in the role\'s bag by hand and places the rider in the ring.',
   },
   {
     file: 'src/world/marks/dev/pack-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare'],
@@ -83,6 +95,10 @@ export const ROWS: readonly Row[] = [
   {
     file: 'src/world/marks/dev/rides-cover.mjs', owner: 'the marks\' painter (Q6)', sets: ['wave'],
     reason: 'The measure of how much of a mark the bodies cover: its stored rides are played from their whole starts; its --dense state is pack-state.ts\'s, with the tick and the wave\'s clock written for the scene\'s model.',
+  },
+  {
+    file: 'src/world/marks/dev/trail-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['boss', 'place'],
+    reason: 'The lay of the sheet of the Fox\'s dust trail: it lays the Runner\'s fight and its path by hand and places the rider on it.',
   },
   {
     file: 'src/world/rider/dev/level.ts', owner: 'the knight\'s painter (Q4)', sets: ['start', 'fights', 'wave'],

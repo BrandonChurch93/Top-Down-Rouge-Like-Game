@@ -3,6 +3,39 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE HAND-IN FOR T48: sheet 6 (the falling block's shade and rim) on main 1fe21cdc, with the four rows of the outside rides' list (Dec 5, 2026, 11:08 AM MT)
+
+- THE SHA is this commit: the child, with the four rows, of 93bc322b (the merge of main
+  1fe21cdc332245c9fd7e1812825e96689e230025, T47 landed, into 33cecdf8). No file of the marks moved in the merge.
+- WHAT IT HOLDS OVER MAIN (all handed in or shown before; nothing new but the rows): the falling block's
+  shadow deeper and its rim (33cecdf8, sheet 6, with its test); the ring's band not drawn between the jambs of
+  an unbarred gate (R115, 81e0aac4, PICK 55); the footprints' test on the two dress words (903453bb); the entry
+  marks inward, turned in, no notch, the broad line kept OFF (b5307bb3, 0941037c); the Great Barrel's fuses and
+  the patch's one field with the two-patch join; the Roar's gust as on its SECOND sheet (3df22434) and the
+  Fox's trail as on its FIRST sheet, both unwired. NOT in it: the land's one dust, the trail drawn out, the
+  lift to two fifths, the gust's hang (agent/world-marks-dense, for T49).
+- THE WHOLE RUN, MEASURED on 93bc322b, ALONE on my machine (beside it: text edits, file reads and three
+  mails; no still, no tsc, no sheet), niced: 9:59:17 to 11:07:18 AM MT, exit 1: 1,299 files, 1,298 passed,
+  1 failed; 21,376 tests: 21,263 passed, 1 failed, 6 expected fail, 90 skipped, 16 todo; 4,068 s. tsc 0 in it.
+  `npm run build` on 93bc322b, alone, 11:07 AM: exit 0. Free disk 3.9 GB before and after. No ENOSPC in
+  the log (the shared disk's two minutes at 10:08 AM did not touch this machine).
+- THE ONE RED, NAMED: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside
+  the players' way, or sets a state by hand, is listed" (1 of 38). T47's new guard wants a row in
+  tests/sim/cards/outside-rides.list.ts for each dev file that sets a state by hand; my four dev lays were
+  never on main and had none: src/world/marks/dev/block-lay.ts (place), entry-lay.ts, gust-lay.ts and
+  trail-lay.ts (boss, place), as the test printed them. They ride nothing and write no replay.
+- THE CURE, by the list's owner's yes (the cards builder, 10:49 AM MT) and the lead's ruling (10:50 AM MT:
+  "you carry the four rows ... yourself, in ONE commit on your own branch over 93bc322b ... Do not stop or
+  restart your whole run for it"): the four rows in his list, each in the path's order with its owner, the
+  sets the test received and its reason; nothing else of the list touched. MEASURED on the child, 11:08 AM:
+  tests/sim/cards/outside-rides.test.ts alone 42 passed, 0 failed (38 and the four rows); tsc exit 0, alone.
+  NOT RUN on the child: the whole npm test and the build (it differs from 93bc322b by the list and this
+  report alone).
+- STORED RIDES: no file that reads a stored ride was red.
+- QUESTIONS, each with my pick, built on: (1) PICK 55: the band's gap at an unbarred gate reads
+  `RING_GATE.widthL` from the floors' numbers, an import across folders: YES. (2) `ENTRY_BROAD.inGame` false
+  stays the ready flag for a faint entry mark: YES. (3) `DROP.softFrom` 2: YES.
+
 ## THE FALLING BLOCK'S SHADOW: THE DEEPER SHADE AND THE RIM THAT FIRMS; red first; rides T48 (Dec 5, 2026, 9:03 AM MT)
 
 The ruling (the lead, 8:55 AM MT, on sheet 6): "(1) YOUR B1: YES TO THE OFFER, the deeper shade (1.8 times, 63
