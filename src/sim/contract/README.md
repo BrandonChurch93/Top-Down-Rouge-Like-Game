@@ -996,3 +996,45 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 
 - A comment alone; no type, no field and no state moved. For kind enemy, `angle` is the aim of the body's act (`EnemyAct.dir`) in radians on the state's ground, not mirrored by `facing`, standing in every state of an act; 0 where there is no act or the way has no length.
 - The scene fills it (STATED: its rev `be19d5d4` on `agent/scene-t47`, not run here); the painters read it. No test of mine holds it: the sentence says what the scene's rev does, and the scene's tests are its holders.
+
+### The reader of a weapon's shape: `WeaponsModule.shapeHits`, `shapeHits` (Dec 5, 2026, 7:11 AM MT; O580, the lead's ruling of 4:39 AM MT: "a READER behind a door of the contract ... state and shape in; is a hit box out, its module fills it, and the glamour's rule and the land rules read it in place of their three guesses; no module of the rules imports another")
+
+- THE DOOR: `WeaponsModule.shapeHits?(state, shape): boolean` (`modules.ts`, beside `endDots`). True for a box of a rider's weapon that hits as it stands in `state.shapes`; a field between its beats stays true; false for a picture that hits nothing whatever its `phase` says, and for a shape in its tell or armed. The weapons fill it. It reads and writes nothing.
+- THE ONE WAY TO IT: `shapeHits(state, ctx, shape)` (`shapes.ts`) = the door's answer where the weapons give one, else `shape.phase === 'live'`. A rule that is not the weapons' asks this and keeps no guess of its own.
+- PICK (`game-plan/ENEMIES-behaviours.md` l.597 names "a swept rider weapon hitbox" and no way to know one where the weapons say nothing): an absent door reads as the word of `phase`. The weapons' builder's pick was true for every shape; told to it at 6:17 AM MT. To undo: the right side of the `??`.
+- No state, no event, no hashed key. Not filled in this cut: the weapons fill the door and the land rules' builder asks `shapeHits` in place of `hitbox`'s guards of `glamour.ts`, each in its own rev.
+- Held by `tests/sim/contract/weapons-shape-hits.test.ts` (5 tests).
+
+### Two words more of a hazard's footprint: `patch`, `fuse` (Dec 5, 2026, 7:11 AM MT; the lead's rulings of 4:45 and 5:11 AM MT; the scene's builder's sentences of 6:06 and 6:23 AM MT)
+
+- The scene's word is that the MAKER of a hazard writes them in `Hazard.mark.kind`, so they are words of the rules' list: both stand at the end of `DANGER_MARK_KINDS` (so in `HAZARD_MARK_KINDS`). `patch`: lingering ground printed as a disc; `fuse`: the Great Barrel's Landing ring (`game-plan/ENEMIES-bosses.md` l.409).
+- PICK (the plan names the looks and no list of them; R71 leaves a danger word on a hazard with an effect unruled): both in the danger list; a patch that slows carries `patch` beside its effect. Whether a hazard can hurt is asked of `Hazard.effect`, never of the word. To undo: a third list.
+- `patch` says the footprint and nothing of how it lands (the enemies' builder's word of 7:14 AM MT: the Lingering Bile and the Acid pool stay and land once, the Briar Snag slows and never lands): once or staying, with a group or its cast alone, all carry it.
+- Nobody writes either word in this cut. A mark is state: the rev of a maker that writes one moves the hash of the rides that hold such a hazard.
+- `tests/world/marks/footprints.test.ts` l.20 (the marks' painter's) is red at tsc on a tree that holds the two words without its two rows, as it was built to be: this rev stands on the marks' painter's sha that holds them.
+- Held by `tests/sim/contract/mark-patch-fuse.test.ts` (5 tests).
+
+### Words of `src/contracts/world.ts` for T48: `cast`, `gates`, the kind `arenaWall`, the marks `patch` and `fuse`, the flag `leaving` (Dec 5, 2026, 7:11 AM MT; lent by the lead by name, 4:45 and 6:15 AM MT; the scene's builder's words written as sent)
+
+- `WorldItem.cast?`: on a live patch that shares its group with another live patch, the printed discs of every live patch of the cast, the same array on each item and each line, so a painter lays one wash.
+- `WorldItem.gates?`: the ring's gates as the rules hold them (`BossFight.ring.gates`), the state's own array. PICK (`game-plan/ENEMIES-bosses.md` l.540): one field on BOTH kinds, `arena` and `arenaWall`; the scene's yes of 6:06 AM MT.
+- The kind `arenaWall`: its sentence stands at `gates`. THE ONE LINE OF `WorldKind` IS NOT IN THIS REV: the lead lent it to the scene's builder (6:15 AM MT), whose `KINDS_ARE_THE_SEAMS` (`src/scenes/level/kinds.ts`) is red at tsc on a tree that holds the member without the scene's own kind and row.
+- `mark`: the scene's sentences for `patch` and `fuse`. `WorldFlags.leaving`: also on a body the rules took off the field through a gate (O1082).
+- Comments and two optional fields; no state moved. The scene fills, the painters read; each holds its own. The form is held by `tests/sim/contract/world-cast-gates.test.ts` (6 tests).
+- Red first for the three files: tsc 26 errors; vitest 5 of 15 red.
+
+### `Departure.blast`: the strike and the recovery of a body that perished at its own live blast (Dec 5, 2026, 9:21 AM MT; the lead's ruling of 8:29 AM MT; the words agreed with the enemies' builder, 8:55 AM MT)
+
+- `Departure.blast?: { strikeUntil: Tick; recoverUntil: Tick }` (`types.ts`): written by the body's owner on the record `noteDeparture` gave back, on the tick the body leaves, for a body that perished at its own LIVE blast (the Sapper's Lit Fuse and Deep Fuse). Absent on every other leaving; a Sapper killed before its blast (the Dead Fuse) carries none. `noteDeparture` never writes it and takes no new argument.
+- Both are world ticks, read as every `Until` of the contract: the card's strike is shown on every tick before `strikeUntil` (the blast ring's own `Hazard.endAt`), its recovery from `strikeUntil` and before `recoverUntil`. So `tick <= strikeUntil <= recoverUntil`; `blastStrays(record)` of `state.ts` says when not, and the bed asks it of every record of every ride.
+- Who reads it: the scene, to keep an item at `pos` for the strike and the recovery. The record still leaves `state.departed` after its two ticks: the reader keeps the two ticks it read.
+- A state key, hashed where given: the enemies' rev that writes it moves the rides that hold such a death. Not written by anyone in this cut.
+- Held by `tests/sim/contract/departure-blast.test.ts` (4 tests). Red first: tsc 15 errors, all in that file; vitest 3 of 4 red.
+
+### `cutFoot`, a twelfth number of `WorldSink.picture` (Dec 5, 2026, 10:00 AM MT; the lead's ruling of 9:15 AM MT, `src/contracts/world.ts` lent by name at 9:54 AM MT; the floors' builder's words of 9:59 AM MT, written as sent)
+
+- `picture(frame, x, y, sx, sy, rot, tint, alpha, ax?, ay?, add?, cutFoot?: number)`: the share of the whole frame's height that is not drawn, taken from the frame's own foot, before the mirror and the turn; what is left lies exactly where it lies in the whole frame. 0 or absent: whole. 1 or more: nothing.
+- Who says it: a painter (the floors' first: a stake of the ring's wall rising out of the ground). Who reads it: the sink of the draw, the scene's (`src/scenes/level/view.ts`), which holds it into 0 to 1. A sink that measures, counts or hands a call on may leave it unread: the frame whole, more seen and never less.
+- Not on `add`, `shapeOf` or `wash`; no field of `WorldItem`; no state. NOT BUILT in this cut: no sink reads it and no painter says it; the scene's sink and the floors' painter each in its own rev.
+- Held by `tests/sim/contract/world-cut-foot.test.ts` (3 tests; the form alone). Red first: tsc 16 lines of error, all in that file.
+- `shapeOf` keeps `picture`'s first eleven and not this one (a flash is laid whole): its sentence says so, and the clause of `tests/sim/contract/world-shape-of.test.ts` that held the two lists equal now holds `shapeOf`'s equal to `picture`'s without its last (it was red at tsc with the word, l.69, and is my own test of my own sentence).
