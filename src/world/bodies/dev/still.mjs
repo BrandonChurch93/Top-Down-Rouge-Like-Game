@@ -199,7 +199,12 @@ try {
           for (const [ground, floor] of GROUNDS) {
             const more = { ...(floor ? { floor: `data:image/png;base64,${readFileSync(at(floors[floor].file)).toString('base64')}` } : { noShadow: true }), ...(typeof a.cell === 'string' ? { cellWL: Number(a.cell) } : {}) };
             const st = await page.evaluate(([mo, px, g, part, w, mr]) => window.bodiesDev.strip([mo], px, 1, g, 1, part, false, w, mr), [m, cam.pxPerL, GROUND, a.part, win, more]);
-            if (st.frames.length !== 1) { failed = true; console.error(`bodies still: ${name}: ${clip}, tick ${Object.values(m)[0]}, on ${ground}: the painter laid ${st.frames.length} keys, not one (is the part in the pack the page reads, out/work/bodies/pack?)`); }
+            // an elite whose head travels is laid as two layers of the one key (nohead-<key>, head-<key>; the head's
+            // may be the next key's, where it travels to): the key of the moment is the body's
+            const whole = (f) => f.replace(/\/(?:nohead|head)-/, '/');
+            const layered = st.frames.length === 2 && /\/nohead-/.test(st.frames[0]) && /\/head-/.test(st.frames[1]);
+            if (layered) st.frames = [whole(st.frames[0])];
+            if (st.frames.length !== 1) { failed = true; console.error(`bodies still: ${name}: ${clip}, tick ${Object.values(m)[0]}, on ${ground}: the painter laid ${st.frames.length} keys, not one (${st.frames.join(', ')}; is the part in the pack the page reads, out/work/bodies/pack?)`); }
             const file = `${OUT}/play-${name}-${clip}-${String(k + 1).padStart(2, '0')}-${ground}.${STILL_KIND}`;
             plays.push({ file, window: name, width: st.width, height: st.height, capRow: row, body: b.id, part: b.part, clip, tick: Object.values(m)[0], key: st.frames[0] ?? null, ground: floor ? null : GROUND, floor, shadow: floor !== null, footPx: st.cell.footL * cam.pxPerL, cellL: st.cell, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, st.url) });
           }
