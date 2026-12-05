@@ -26,7 +26,7 @@ export type RiderItemForm = '' | 'safetyRing';
 
 /** The kinds of things a level's scene lists, in the order of their layers from the ground up. */
 export type WorldKind =
-  | 'ground' | 'solid' | 'prop' | 'arena' | 'warning' | 'hazard' | 'gem' | 'coin' | 'pickup' | 'chest' | 'enemy' | 'status' | 'swing' | 'health' | 'rider'
+  | 'ground' | 'solid' | 'prop' | 'arena' | 'arenaWall' | 'warning' | 'hazard' | 'gem' | 'coin' | 'pickup' | 'chest' | 'enemy' | 'status' | 'swing' | 'health' | 'rider'
   | 'shot' | 'shape' | 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
 /**

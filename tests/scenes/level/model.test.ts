@@ -14,7 +14,7 @@ const ALPHAS = [0, 0.25, 0.5, 1];
 
 /** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62), and a solid that stands lies among them by its anchor (R93; solid-anchor.test.ts); the scene's own marks may lie among each other, the numbers are last. */
 const LAYER: Record<ItemKind, number> = {
-  ground: 0, solid: 8, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shot: 11, shape: 12,
+  ground: 0, solid: 8, prop: 1, arena: 2, arenaWall: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shot: 11, shape: 12,
   trace: 13, spark: 13, burst: 13, ring: 13, number: 14,
 };
 

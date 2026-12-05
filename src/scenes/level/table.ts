@@ -1280,6 +1280,9 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   solid: { standIns: ['level.solid.small', 'level.solid.medium', 'level.solid.long'], parts: solid },
   prop: { standIns: ['level.prop'], parts: prop },
   arena: { standIns: ['level.arena'], parts: arena },
+  // The ring's wall as a kind of its own (kinds.ts, ARENA_WALL; the floors' painter's ask): no stand-in. With
+  // no painter nothing is laid: the stand-in's wall is the line of the row `arena`, as before the kind was.
+  arenaWall: { standIns: [], parts: nothing },
   warning: { standIns: ['level.warning'], parts: (it, s) => { warning(it, s); holeEdge(it, s); } },
   hazard: { standIns: ['level.hazard'], parts: (it, s) => { hazard(it, s); if (it.line !== true || (it.hole !== undefined && lineStands(it, s))) holeEdge(it, s); } },
   gem: { standIns: ['level.gem'], parts: gem },
@@ -1499,6 +1502,8 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
 
 const PHASES = ['tell', 'live'] as const;
 const ARENA_STAGES = ['warning', 'fight', 'dead'] as const;
+/** The stage with no wall (model.ts: the wall is listed only while the ring is locked or the fight is dead). */
+const ARENA_WARNING: (typeof ARENA_STAGES)[number] = 'warning';
 
 function pairs(looks: readonly string[], forms: readonly string[]): [string, string][] {
   const out: [string, string][] = [];
@@ -1540,6 +1545,7 @@ export function casesOf(kind: ItemKind, land?: string): [string, string][] {
     case 'solid': return pairs(land === undefined ? SOLID_CLASSES : SOLID_CLASSES.filter((cls) => cls !== UNLISTED_SOLID), ['']);
     case 'prop': return pairs(PROP_LOOKS, ['']);
     case 'arena': return pairs([''], ARENA_STAGES);
+    case 'arenaWall': return pairs([''], ARENA_STAGES.filter((stage) => stage !== ARENA_WARNING));
     case 'warning': return pairs(WARNING_LOOKS, PHASES);
     case 'hazard': return pairs([...HAZARD_ROWS.keys()], PHASES);
     case 'gem': return pairs(Array.from({ length: gemTiers() }, (_, tier) => gemLook(tier)), ['']);
