@@ -667,6 +667,35 @@ function groundOpacity(over: number): Record<string, number> {
   return out;
 }
 
+/**
+ * The demo state with two RAISED solids laid by hand as the field lays them (src/sim/field/barriers.ts; kinds.ts,
+ * BARRIER; the lead's order of Dec 5, 2026, 3:56 AM MT): a round one, as the Battlement Gargoyle's fallen
+ * block is, and a long one, as a row of Castellan Vane's pikes is, right and left of the knight. Their
+ * lengths are the page's own, in the knight's radii, no number of the game. Gives their places in px.
+ */
+function loadBarriers(row: string): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = settingNumber('rider_body_radius_L');
+  const { x, y } = state.rider.pos;
+  const until = state.clock.tick + devMarkTicks();
+  const round = { x: x + r * BARRIER_AT.away, y: y - r * BARRIER_AT.up, r: r * BARRIER_AT.round };
+  const long = { x: x - r * BARRIER_AT.away, y: y - r * BARRIER_AT.up, hx: r * BARRIER_AT.spine, hy: 0, r: r * BARRIER_AT.thick };
+  state.field.barriers = [
+    { id: -2, class: 'barrier', shape: { kind: 'capsule', ...long }, until, owner: 'boss' },
+    { id: -1, class: 'barrier', shape: { kind: 'circle', ...round }, until, owner: 'boss' },
+  ];
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (n: number): number => width / 2 + (n - v.x) * px;
+  const sy = (n: number): number => height / 2 + (n - v.y) * px;
+  return { roundX: sx(round.x), roundY: sy(round.y), roundPx: round.r * px, longX: sx(long.x), longY: sy(long.y), longHalfPx: (long.hx + long.r) * px, longThickPx: long.r * px, barriers: state.field.barriers.length };
+}
+/** Where the page's two barriers lie and how large they are, in the knight's radii: the page's own. */
+const BARRIER_AT = { away: 9, up: 5, round: 2, spine: 3, thick: 0.75 } as const;
+
 /** The look of the dim's probe (dimProbe): no weapon of the game bears it. */
 const DIM_PROBE = 'the dim\'s probe';
 /** The probe's colour, full in two channels and empty in one: no picture of the game lays it whole. */
@@ -1149,6 +1178,7 @@ const sceneDev = {
     state.hazards = state.hazards.filter((h) => h.id !== id);
   },
   loadGround,
+  loadBarriers,
   enterWorld,
   loadGroundCap,
   /** R88: the dim of the listed looks inside a mark, on (the game's) or off (view.ts, setInMarkDim), and what it did in the last picture. */
