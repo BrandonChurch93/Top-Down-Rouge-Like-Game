@@ -5389,6 +5389,26 @@
     ],
     "status": "PROPOSAL (LR14; drawn `BEST TIME 8:21` is MEASURED, retired)"
   },
+  "menu.land.refused_head": {
+    "file": "pipeline/words.picks.tsv",
+    "line": 2,
+    "pick": "PICK: the head of the plate of a land that did not load. No line of the plan gives these words. They are the lead's, in its ruling R119 (b) of Dec 4, 2026, 2:58 PM MT, as the screens' builder's file src/ui/land-refused.ts carries it (agent/screens-refused c97e86ee, l.1 to 4): \"with the working words THE LAND DID NOT LOAD / The game could not load this land's pictures. / TRY AGAIN [...] The words are a working pick until Brandon's word\"; the key's name is the screens' builder's pick (its mail of 5:12 PM MT); laid here as a marked pick by the lead's word of 5:51 PM MT (\"Lay them as marked picks citing my word of 2:58 PM\"). To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.land.refused_notice": {
+    "file": "pipeline/words.picks.tsv",
+    "line": 3,
+    "pick": "PICK: the notice of the plate of a land that did not load. No line of the plan gives these words. They are the lead's, in its ruling R119 (b) of Dec 4, 2026, 2:58 PM MT, as the screens' builder's file src/ui/land-refused.ts carries it (agent/screens-refused c97e86ee, l.1 to 4): \"with the working words THE LAND DID NOT LOAD / The game could not load this land's pictures. / TRY AGAIN [...] The words are a working pick until Brandon's word\"; the key's name is the screens' builder's pick (its mail of 5:12 PM MT); laid here as a marked pick by the lead's word of 5:51 PM MT (\"Lay them as marked picks citing my word of 2:58 PM\"). To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.land.start": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "",

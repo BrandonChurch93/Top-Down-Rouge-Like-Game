@@ -2470,6 +2470,8 @@
     "menu.land.level": "LEVEL {level}",
     "menu.land.level_lock": "Win the level before",
     "menu.land.longest": "Longest survived {clock}",
+    "menu.land.refused_head": "THE LAND DID NOT LOAD",
+    "menu.land.refused_notice": "The game could not load this land's pictures.",
     "menu.land.start": "START",
     "menu.loadout.equipped": "Equipped",
     "menu.loadout.mount": "MOUNT",

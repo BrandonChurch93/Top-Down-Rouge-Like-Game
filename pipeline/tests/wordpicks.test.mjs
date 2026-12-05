@@ -1,0 +1,55 @@
+// pipeline/words.picks.tsv: the words no line of the plan gives, laid by a ruling as marked picks (the lead's
+// rulings of Dec 4, 2026, 2:58 PM and 5:51 PM MT). Each row is a string of text.json beside the plan's, with the
+// row as its source. No key and no word of the game is typed here: both are the table's rows.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, loadData } from './helpers.mjs';
+import { WORD_PICKS_HEADER, WordPickError, readWordPicks } from '../lib/wordpicks.mjs';
+
+const tableName = 'pipeline/words.picks.tsv';
+const tableText = fs.readFileSync(path.join(ROOT, tableName), 'utf8');
+const text = loadData('text.json'), prov = loadData('provenance/text.json');
+const picked = Object.keys(prov).filter((k) => prov[k].source === 'pick');
+const planStrings = Object.fromEntries(Object.entries(text.strings).filter(([k]) => !picked.includes(k)));
+const refuses = (f, re) => assert.throws(f, (e) => e instanceof WordPickError && re.test(e.message), String(re));
+
+test('word picks: every row of the table is a string of the data with the row as its source, marked a pick, and no key of the plan', () => {
+  const r = readWordPicks({ path: tableName, text: tableText }, planStrings, new Set(Object.keys(text.rankCards)));
+  assert.ok(r.order.length > 0, 'a row');
+  assert.deepEqual([...picked].sort(), [...r.order].sort());
+  const lines = tableText.split('\n');
+  for (const key of r.order) {
+    assert.equal(text.strings[key], r.strings[key], key);
+    assert.deepEqual(prov[key], r.provenance[key], key);
+    const p = prov[key], cells = lines[p.line - 1].split('\t');
+    assert.equal(p.file, tableName, key);
+    assert.deepEqual([cells[0], cells[1]], [key, text.strings[key]], key);
+    assert.ok(p.status.startsWith('PICK') && p.pick.startsWith('PICK: ') && p.pick === cells[2], key);
+    assert.ok(!Object.hasOwn(planStrings, key), key);
+  }
+  // every other string of the data is the plan's, as before
+  for (const k of Object.keys(planStrings)) assert.ok(prov[k].file !== tableName && prov[k].source !== 'pick', k);
+});
+
+test('word picks: the reader stops by name', () => {
+  const head = WORD_PICKS_HEADER.join('\t') + '\n';
+  const row = (o = {}) => [o.key ?? 'zz.test.words', o.words ?? 'Some words.', o.source ?? 'PICK: a test'].join('\t') + '\n';
+  const made = (t, known = {}, cards = new Set()) => readWordPicks({ path: 'a.tsv', text: t }, known, cards);
+  assert.deepEqual(made(head + row()).strings, { 'zz.test.words': 'Some words.' });
+  assert.deepEqual(made(head).order, []);
+  refuses(() => made(head.replace('words', 'word') + row()), /the header must be/);
+  refuses(() => made(head + row().replace(/\t[^\t]*\n$/, '\n')), /a row needs/);
+  refuses(() => made(head + row({ words: '' })), /a row needs/);
+  refuses(() => made(head + row({ key: 'Words' })), /is no text key/);
+  refuses(() => made(head + row({ key: 'words' })), /is no text key/);
+  refuses(() => made(head + row() + row()), /stands on two rows/);
+  refuses(() => made(head + row({ source: 'a test' })), /must open "PICK: "/);
+  refuses(() => made(head + row({ words: 'A {blank} word' })), /holds a blank/);
+  refuses(() => made(head + row({ words: '`Words`' })), /code mark/);
+  // a pick does not outlive the plan's own word: a key the plan holds now is refused, same words or other
+  refuses(() => made(head + row(), { 'zz.test.words': 'Some words.' }), /the plan holds the key zz\.test\.words now/);
+  refuses(() => made(head + row(), { 'zz.test.words': 'Other words.' }), /the plan holds the key zz\.test\.words now/);
+  refuses(() => made(head + row(), {}, new Set(['zz.test.words'])), /the plan holds the key zz\.test\.words now/);
+});
