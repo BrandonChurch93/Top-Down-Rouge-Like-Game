@@ -72,12 +72,6 @@ interface Piece {
   shade: boolean; shadeY: number; up: number;
 }
 
-/**
- * `WorldSink.picture` with its twelfth number. THE CAST GOES when the contract's T48 lands on main (the word
- * is in its 461e781b0cae4a9db5f65cb1a41830b628561fb8; the lead, Dec 5, 2026, 10:27 AM MT: this use rides T49).
- */
-type CutPicture = (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number, ay: number, add: boolean, cutFoot: number) => void;
-
 /** How near the ring's middle the box of a picture laid at (x, y) comes. */
 function nearest(f: FrameInfo, x: number, y: number, cx: number, cy: number): number {
   const x0 = x - f.ax * f.wL, y0 = y - f.ay * f.hL;
@@ -221,8 +215,7 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   const sh = RING_WALL.shade;
   for (const p of pieces) if (p.shade) sink.add('disc', p.x, p.shadeY, wide * sh.wide, wide * sh.deep, 0, sh.colour, sh.alpha * p.up);
   // Every piece is its picture at its own size, always: what does not stand yet, and what is sunk, is cut from its foot.
-  const cutting = sink as unknown as { picture: CutPicture };
-  for (const p of pieces) cutting.picture(p.frame, p.x, p.y, p.f.wL, p.f.hL, 0, WHITE, p.alpha, p.f.ax, p.f.ay, false, p.cut);
+  for (const p of pieces) sink.picture(p.frame, p.x, p.y, p.f.wL, p.f.hL, 0, WHITE, p.alpha, p.f.ax, p.f.ay, false, p.cut);
 };
 
 /**

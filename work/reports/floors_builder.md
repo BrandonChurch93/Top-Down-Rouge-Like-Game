@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 1:19 PM MT, Dec 5: T49 (4): main c2535c66 (T48 landed, 1:14 PM MT) merged; THE RING'S CAST IS GONE: `sink.picture` takes the cut foot by the contract's own word.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- The merge: 918cb3b858100ab1195d93c72b1851b794c4f8b4 (main c2535c667522c30a533a7c697ab913909764f26d into agent/world-floors; no conflict; src/data/MANIFEST.json equal before and after on my side).
+- `src/world/floors/ring-wall.ts`: the type `CutPicture` and the cast `sink as unknown as { picture: CutPicture }` removed; the call is `sink.picture(..., false, p.cut)` (src/contracts/world.ts l.605 holds `cutFoot?: number`). Nothing else moves. The cast of `lanedAt` in raised.ts STAYS until the contract's T49 is on main.
+- MEASURED on this tree (1:17 PM MT): `npx vitest run tests/world/floors tests/no-clock.test.ts tests/sim/cards/outside-rides.test.ts`: 14 files, 194 tests passed, 0 failed, 0 skipped; `tsc --noEmit` 0. NO WHOLE RUN, no build: owed at the T49 hand-in. Not mailed by itself (no progress note): it goes with the next mail.
+- Housekeeping: the scratch branch of the stills (89694948) and its stills under out/ deleted (815 MB); free disk 6.6 GB.
+
 ## 1:15 PM MT, Dec 5: T49 (3): THE RING'S WALL BY THE CUT FOOT (the feet level, the rise no squash), red first; THE THIRTY-EIGHTH SHEET: the wall laid by the game, before and after (two pages). The Runner's gates never rise in the game: they stand whole after the rise (the rules' row, said to the lead).
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
