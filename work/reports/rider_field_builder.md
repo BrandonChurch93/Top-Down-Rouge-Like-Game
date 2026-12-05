@@ -2,6 +2,117 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 3:09 AM MT: B EASE 1, the held edge eases to the strip's new foot; with the tests-only (a)+(b) (for T46 if whole by the cut, else T47)
+
+Branch `agent/rider-field-corner`, holds main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (T45 landed) by the merge
+708e93caf97ae8bdcb41b7d0ac66f6854b24ac15. Since B CORNER 1 5c1054de: M src/sim/rider/index.ts; A
+tests/sim/rider/camera-foot-ease.test.ts; M tests/sim/rider/camera-tray-windows.test.ts, M
+tests/sim/rider/camera-tray.test.ts ((b), 8e6e4bb9); M tests/sim/field/receipt-stages.test.ts ((a), words of
+the header alone). No data; src/data/MANIFEST.json not moved.
+
+THE ORDER (the lead, 2:05 AM MT): "the camera held at the top wall jumps 25.46 px on the upright phone and
+7.99 px on the iPad in ONE step when the top strip changes its height ... CURE IT BY AN EASE of the held edge
+to the strip's new foot, red first on LA1.3 in the four windows (the jump in px a step, before and after; no
+step may move the held camera more than the rider's own fastest step does), the rider never under the strip
+while it eases." The ticks and the seed came from the lords' builder (2:05 AM; LORD 39 (5)).
+
+THE CAUSE (STATED, read): camera() handed heldAtEdge the contract's hudFoot anew each step; an input `view`
+with another strip (the app's rule, src/ui/hud-top.ts barOwedNow, tells the kind of the bar ahead once the
+camera's way back from a fight is over) moved the held rectangle by the whole change on the next step.
+
+THE CURE (src/sim/rider/index.ts, heldFoot; one call in camera()): the hold reads a foot of its own, kept in
+the rider's camera (cam.foot: told, w, h, and from, at only while an ease runs). When the told foot moves,
+the hold goes from the foot it stood under to the new one over boss_camera_ease_s by the zoom's own smooth
+step, counted like the zoom's from the tick before the step that sees the change; at the end it is the told
+foot to the bit and the two keys of the ease are deleted. A change in the middle of an ease starts a new one
+from where the hold stands (no jump). The first tick's hold in init (the lords' builder's UNKNOWN, l.1665) is
+as it was: there is nothing to ease from. The middle line of a window taller than the map reads the same
+eased foot.
+
+RED FIRST (faffb26a0, the test alone on main f66c178e's rules): `npx vitest run
+tests/sim/rider/camera-foot-ease.test.ts`: 3 failed, 11 passed of 14. The reds, the held camera's greatest
+step: ipad bar to captioned 16.98 px (0.1723 L), phoneUpright bar to dread 59.99 px (0.6221 L),
+phoneSideways bar to captioned 13.53 px (0.1403 L), against his fastest step 0.0667 L. With the cure
+(4a42802af): 14 passed of 14.
+
+THE JUMP IN PX A STEP, before and after, on LA1.3's own telling (bar to runner, after the Ogre). These
+figures are my probe's (the test file's own ride with a print, not committed): STATED until a test holds
+them; what the test holds is the limit (clause 2) and the first step under half the change (clause 3).
+| window | px a L | before: the one step | after: the greatest step | after: the first step |
+| wide 1920 x 1080 | 80.00 | none (the tray's foot under every kind) | none | none |
+| ipad 2048 x 1536 | 98.53 | 8.01 px (0.0813 L) | 0.13 px (0.0014 L) | 0.03 px |
+| phoneUpright 1179 x 2556 | 96.44 | 25.47 px (0.2641 L) | 0.42 px (0.0044 L) | 0.01 px |
+| phoneSideways 2556 x 1179 | 96.44 | 4.46 px (0.0463 L) | 0.07 px (0.0008 L) | 0.00 px |
+The lords' builder's 25.46 px and 7.99 px are met (its ride on the page; mine the fixture, the loop's own
+write setViewBase with the app's input viewInputOf read back). Over every pair of kinds the greatest step
+after is 1.00 px (phoneUpright bar to dread, 0.0104 L); his fastest step is 6.43 px there.
+
+THE TEST (tests/sim/rider/camera-foot-ease.test.ts, 14 tests, TEST_LIMIT_MS; no typed number): the four
+windows of config/showcase.json, every kind of bar to every other whose feet differ by more than the input's
+grid, held at the Walled Courtyard's top wall: (1) the level's own telling moves the foot, by more than his
+fastest step in some window; (2) no step moves the held camera more than his fastest step
+(build.derived.mountSpeed by the step's time); (3) the change's own step moves it by less than half the
+change; (4) it ends where a run begun under the new view is held, to the bit (toBe), boss_camera_ease_s after,
+and does not move after; (5) his body is never above the new foot in any pair, and no part of the painted
+knight as he rides (knightReach().plain) on the level's own telling; (6) a window that changes its sides has
+the hold of its new foot on the same step, every window to every other; (7) Reduce motion: on the new foot at
+the change's own step.
+
+THE RIDER UNDER THE STRIP WHILE IT EASES, said whole. To a shallower foot the wall stands farther under the
+told foot than the overscan and he is clear. To a deeper foot the wall stands under the told foot by the
+overscan less what is left of the way, so his pivot is 1.86 L less that under it:
+- his body: clear in every pair of the four windows (the test's clause 5; the least 1.2361 L on LA1.3's own).
+- his paint as he rides (reach 1.3770): clear while the change is no more than 0.4830 L. On LA1.3's own
+  telling the least is 0.2191 L (phoneUpright). In ONE pair of all it is not: phoneUpright bar to dread
+  (0.6221 L deeper), the plume's tip 0.1388 L over the told foot's line at the first tick and over it for
+  about 27 ticks (probe and sum, STATED). LA1.3 is told no such pair.
+- his paint in a hit (1.6198) or a fall (1.6884), at the top wall in the ease's first ticks: over the told
+  foot's line by up to 0.02 L and 0.09 L on phoneUpright's bar to runner (sum, STATED; not ridden).
+Both limits of the order cannot hold together there: a camera that may move no more than 0.0667 L a step
+cannot clear 0.26 L in the step the strip is told. What stands over him in that time is the strip's room,
+told ahead of the next fight's bar (STATED of src/ui/hud-top.ts: the kind AHEAD is told out of a fight; I did
+not read what the page paints in that room between fights). QUESTION to the lead, asked in the hand-in's mail (3:09 AM) with my pick: leave it; the cure, if one is
+wanted, is the app's (show the deeper bar the ease's time after it is told).
+
+PICKS: 3, all in src/sim/rider/index.ts at heldFoot: (1) the ease's time and curve are the camera's own
+(boss_camera_ease_s, the zoom's smooth step), the order naming a limit and no time; (2) a window that changes
+its sides (more than one unit of the input's grid, VIEW_UNITS_PER_L) is held under its new foot on the same
+step with no ease; (3) Reduce motion steps at once, as the zoom toward a fight does.
+
+HASHES. The rider's own state gains `cam.foot` on a map with bounds, from the first tick: the state hash of
+every ride on a Walled Courtyard or a Bridge (levels 3, 5, 6, 8, 9) differs from the same ride before, at
+every checkpoint; and its view differs in the ease's time after a told strip. On a map with no bounds
+heldFoot is not called and nothing is written. STORED RIDES: the nine of replays/ and judged/ are all LA1.1
+(Open Field; read by a script over the nine files: level LA1.1, no input `view` in any), so none is moved
+(STATED of the code). `node tools/replay.mjs` over the nine was started on the cure and NOT run to its end: I
+merged main under it and killed it, so its result is thrown away.
+
+(a) tests/sim/field/receipt-stages.test.ts, the header's words: the lords' switch
+LORD_WRITES_BREAK_AND_DYING_STAGES stands on since LORD 36 (MEASURED on main 739c642a: `git show
+origin/main:src/sim/boss/lords/seam.ts`, l.133, `= true`). No clause moved.
+(b) 8e6e4bb9: clause (4) of camera-tray-windows.test.ts and R96 (e) of camera-tray.test.ts count the knight's
+paint from the window's OWN foot (ownFootTop; `viewIn(w, true).hudTray`), not from what the rules were told.
+MEASURED on f66c178e at 1:26 AM: the two files 153 passed, tsc 0. THE MUTATION (the view handed short of the
+tray: clause 4 `on(shape, trayless(w.view))`, (e) `on(shape, w, false)`): 20 red of 153 (12 in
+camera-tray-windows, 8 of 8 in camera-tray; the least 0.36 L), put back; the same mutation on the clauses as
+they stood at 5c1054de: 0 red.
+
+MEASURED on 708e93ca (the merge of main 739c642a; dk-run, a fresh checkout of the pushed sha):
+- WHOLE RUN ALONE (rule 2: nothing beside it on the machine but file reads, git and a python read of nine JSON
+  files in the other clone): `nice -n 15 npm test`, 2:23:06 to 3:08:50 AM MT, exit 0: Test Files 1,201 passed
+  (1,201); Tests 19,718 passed, 0 failed, 6 expected fail, 81 skipped, 15 todo (19,820); Duration 2,672.51 s;
+  tsc 0 inside it. `npm run build` exit 0, ended 3:09:07 AM. Logs /tmp/o-box/union19.log, union19-build.log.
+- In it: tests/sim/rider/camera-foot-ease.test.ts 14 passed; camera-tray-windows.test.ts 106 passed (the ONE
+  RUN of CORNER 1's file on T45's landed main the lead asked: 1 file, 106 passed, 0 failed, here inside the
+  whole run and not alone); camera-tray.test.ts 47 passed; the receipt's stages file green with the rest.
+- Before the merge, on the cure over f66c178e: `npx vitest run tests/sim/rider tests/sim/field`: 68 files, 1,396
+  passed, 4 expected fail; tsc 0.
+- Free disk after the run: 2.3 GB of 25 (df). I deleted /tmp/rf-trial (1.2 GB) and two dist folders before it.
+
+NOT DONE: `node tools/replay.mjs` to its end on this sha; the real loop's ride of LA1.3 with the Ogre killed
+(the lords' builder's ride on the page) was not ridden by me: the test's change is the loop's own write on
+the fixture; no still.
+
 ## Dec 5, 2026, 1:22 AM MT: B CORNER 1, the guard of the upper corners, fallen and risen (tests only, for T46; R135's reading)
 
 Branch `agent/rider-field-corner`, cut from main f66c178ee9f7fc7c641195aee51167059aedc21a. One file moves:
