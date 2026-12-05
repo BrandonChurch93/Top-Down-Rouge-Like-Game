@@ -74,6 +74,13 @@ export interface Role<K extends RoleKit = RoleKit> {
   bodySize(data: SimData, land: number): { bodyR: number; hurtR: number };
   begin(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   move(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /**
+   * A tick of the entry, before the role's loop is played: for the frame to call on every tick from the one
+   * `begin` was called on until the entry ends (ENEMIES-bosses.md l.227), so that a role can say a moment its
+   * plan names by an entry key. ASKED of the frame (index.ts, the boss builder's): until it calls this, a
+   * moment of an entry key is not said in a fight.
+   */
+  entry?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   rest(state: State, ctx: Ctx, fight: BossFight, body: Enemy, seconds: number): void;
   /**
    * A hit that lowered the health of a body of the fight (the boss's own, or a part's) and left the boss
@@ -379,6 +386,31 @@ export function momentCount(moment: string, pattern: RegExp): number {
  */
 export function sayCaltrops(ctx: Ctx, body: { id: number; body: DataId }): void {
   sayMoment(ctx, body, 'B428');
+}
+
+/** The words the plan counts a key pose by ("third entry pose"). */
+const ORDER_WORDS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+
+/**
+ * The entry key a cue of the plan's sound list plays on, read off the cue's own row in the data ("third entry
+ * pose", "Entry key 3"); 0 where the list holds no such cue or its row names no entry key.
+ */
+export function entryKeyOf(cue: string): number {
+  const when = String((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['plays_when'] ?? '');
+  const word = when.match(/(\w+) entry pose/i)?.[1]?.toLowerCase() ?? '';
+  if (ORDER_WORDS.includes(word)) return ORDER_WORDS.indexOf(word) + 1;
+  const n = Number(when.match(/entry key (\d+)/i)?.[1] ?? 0);
+  return Number.isInteger(n) && n > 0 ? n : 0;
+}
+
+/**
+ * Whether this tick is the first of the entry key the cue's row names, of an entry begun on `from`: "each
+ * entry key is held `boss_entry_key_s`" (ENEMIES-bosses.md l.227), one after another from the tick the ring
+ * locks.
+ */
+export function entryKeyBegins(ctx: Ctx, cue: string, tick: Tick, from: Tick): boolean {
+  const key = entryKeyOf(cue);
+  return key > 0 && tick === from + ctx.ticks((key - 1) * ctx.data.number('boss_entry_key_s'));
 }
 
 /** The ticks a cue of the plan's sound list plays, by its own length there; 0 where the list holds no such cue or names no length. */

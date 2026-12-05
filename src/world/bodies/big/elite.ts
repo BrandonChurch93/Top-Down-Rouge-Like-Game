@@ -23,6 +23,7 @@ import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook, Line } from '../regular';
 import { SHADOW_FRAME, eliteLines, mixRgb, veteranBit } from '../regular';
 import { boxOf } from './painter';
+import { layShape } from './shape';
 
 /** The three clips of one card of an elite, with the card's times in ticks as the rules count them. */
 export interface EliteAttack {
@@ -242,7 +243,7 @@ export const eliteRingSteps = RING_STEPS;
 export interface EliteBody {
   /** The body's id in the data, the item's `look`. */
   readonly id: string;
-  /** The part of the sheets that holds its keys: frames are `<part>/<clip>-<n>`, `<part>/edge-...`, `<part>/flash-...`, `<part>/rim-...`. */
+  /** The part of the sheets that holds its keys: frames are `<part>/<clip>-<n>`, `<part>/edge-...`, `<part>/rim-...` and, in a pack that still stores a key's white shape, `<part>/flash-...` (shape.ts). */
   readonly part: string;
   readonly clips: EliteClips;
   /** The radius the keys were painted for, in L: a body the rules made larger is drawn larger by the same share. */
@@ -303,6 +304,9 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
       const over = frames(name);
       if (over) sink.picture(name, x, y, over.wL * scale * item.facing, over.hL * scale * tall, rot, tint, a, over.ax, over.ay);
     };
+    // His white shape in one colour: the key's own, made at the draw where the sink has the word (shape.ts,
+    // layShape; the contract's WorldSink.shapeOf), so no second picture of the key is asked of the sheets.
+    const shape = (rgb: number, a: number, x = item.x, y = item.y): void => layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], x, y, rot, rgb, a);
     // The veteran ring (LR202), under the body: his white shape in the line's colour, laid round him, the dark
     // line's turn first and farthest out, the light line's inside it; the body, its outline pair and his
     // painted rim go over both, so the edge reads gold, dark, light, dark from the body out. A line's reach
@@ -320,7 +324,7 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
           // as he dies the ring draws in to the rim and goes dark; as he arrives it comes in whole, with the rim
           const r = (look.darkOutsideL + body.rimL) * scale + past * (dying ? stands : 1);
           const rgb = dying ? mixRgb(line.rgb, line.dark, 1 - stands) : line.rgb;
-          for (const [dx, dy] of RING_ROUND) lay(`${body.part}/flash-${pose.frame}`, rgb, dying ? 1 : stands, item.x + dx * r, item.y + dy * r);
+          for (const [dx, dy] of RING_ROUND) shape(rgb, dying ? 1 : stands, item.x + dx * r, item.y + dy * r);
         }
       }
     }
@@ -332,8 +336,8 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     // where the moment gives the hit's tick, else for the flag's length; under off nothing.
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
-      if (hit === 'white') lay(`${body.part}/flash-${pose.frame}`, WHITE, alpha);
-      else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) lay(`${body.part}/flash-${pose.frame}`, tint.rgb, alpha * tint.alpha);
+      if (hit === 'white') shape(WHITE, alpha);
+      else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) shape(tint.rgb, alpha * tint.alpha);
     }
     // A stunned elite tells the box of the key he stands in (src/world/bodies/ice.ts, noteBody): the scene's
     // `frozen` item right after him lays the ice block round it. No ice is laid here.
