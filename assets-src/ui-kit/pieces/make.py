@@ -78,6 +78,10 @@ px under the outline), since the picture stands on the ground with no plate unde
 danger mark (game-plan/BALANCE-feel.md l.127: "paired with the lane's full ground danger mark"). The piece's box is `times` the picture's and a clear margin of whole px all round for the wider
 edge. (The app builder's sheet, WAY 2, which the lead picked, shows the chevrons so: shaded, on a dark edge
 wider than the icon's own.)
+TWO WORDS MORE OF `restyled`, OF NO ROW YET (KIT 43, the cures the lead asked to see on Dec 5, 2026, 2:26 PM MT;
+assets-src/ui-kit/pieces/chevrons_cures.py lays them on a sheet): `edge`, the whole dark edge that many times as
+wide, the more of it all outside the shape; `pale`, a line of a colour just inside the dark edge, a share of the
+dark edge's width wide. Absent, the picture is as before, byte for byte (`--check`).
 A piece is bound to its name in binds.json only after the lead has seen its take.
 Needs Pillow; a piece with `line_of`, a chest, a part of the divider and a restyled piece need numpy (`line_of`, `lid` and a restyled piece scipy too). Reads
 no clock and no random number.
@@ -501,17 +505,29 @@ def restyled(spec):
     own = 2 * float(np.median(depth[outer & ~inner])) / fine
     # THE EDGE AS WIDE AGAIN OUTSIDE THE SHAPE: the whole shape grown by the edge's own width, on a canvas with a
     # clear margin of whole px that holds it.
-    margin = math.ceil(own * times)
+    # (`edge`, a cure looked at in KIT 43 and no row's word yet: the whole dark edge that many times as wide,
+    # the more of it all outside the shape; absent, 1.)
+    wider = how.get('edge', 1)
+    outside = (2 * wider - 1) * own
+    margin = math.ceil(outside * times)
     pad = margin * FINER
-    grown = ndimage.distance_transform_edt(~np.pad(outer, pad)) <= own * fine
+    grown = ndimage.distance_transform_edt(~np.pad(outer, pad)) <= outside * fine
     size = (im.width * times + 2 * margin, im.height * times + 2 * margin)
     def reduced(shape):
         return np.asarray(Image.fromarray(shape.astype(np.uint8) * 255, 'L').resize(size, Image.BOX), dtype=np.float64) / 255
     whole_shape, its_face = reduced(grown), reduced(np.pad(inner, pad))
     lightness = np.pad(enlarged(shade, (im.width * times, im.height * times)), margin, mode='edge')
+    # (`pale`, a cure looked at in KIT 43 and no row's word yet: a line of the colour `colour` just inside the
+    # dark edge, `share` of the whole dark edge's width wide, laid on the face's rim; absent, no line.)
+    line = None
+    if how.get('pale'):
+        reach = how['pale']['share'] * 2 * wider * own * fine
+        line = reduced(np.pad(inner & (ndimage.distance_transform_edt(inner) <= reach), pad))
+        pale = tuple(int(how['pale']['colour'][i:i + 2], 16) for i in (1, 3, 5))
     out = np.zeros((size[1], size[0], 4), dtype=np.uint8)
     for c in range(3):
         faced = np.clip(fill[c] * lightness, 0, 255)
+        if line is not None: faced = faced + (pale[c] - faced) * line
         out[..., c] = np.round(edge[c] + (faced - edge[c]) * its_face)
     out[..., 3] = np.round(whole_shape * 255)
     return Image.fromarray(out, 'RGBA'), edge, fill, own, margin

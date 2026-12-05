@@ -5,6 +5,18 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 43, THE CHEVRONS' CURE SHEET (written 2:35 PM MT, Dec 5, 2026); HOLDS MAIN c2535c66 (T48); a child of the taken hand-in 0b8af97e; FOR T50; NOT A HAND-IN: a sheet for the lead's ruling, no picture of the kit changed
+
+FIRST: no test of `npm test` holds the base's table; nothing of the kit's pack moves in this commit (`pieces/make.py --check` "pieces: 16 checked, 0 faults": the piece is byte for byte as before), so the table was not made again.
+
+- THE ORDER (the lead, 2:26 PM MT): the worst case alone, the chevrons on a ground of their own colour, with three cures at 100 percent, wide and upright phone: (a) the dark edge half again as wide; (b) a pale line inside it, "the pale of a danger marks line"; (c) both. "My working pick is (b); say yours with the sheet."
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - KIT 43 the attack-entry chevrons on a ground of their own colour, three cures and one more, a look by script, not a still of the game - 1405x522.png`, by `assets-src/ui-kit/pieces/chevrons_cures.py`. MEASURED by the script before it wrote: every pair of the five columns differs in both windows (20 pairs, 3,734 to 33,142 bytes).
+- MEASURED by the script, contrast against the face #ff9d8c: the dark edge 9.20:1; the mark's pale (#ff9eb5, the palette `default`'s `Bright interior motion`, read by name) 1.03:1; the kit's red words' pale edge (#ffd9cc, read by name) 1.54:1.
+- SO: (b) as worded changes almost nothing that is seen: the mark's pale is all but the face's colour. One column more, (d): (b) with the kit's red words' pale.
+- MY PICK: (a). Its cost: the cut 134 x 102 (margin 7 px), 54,672 B loaded for 49,152; the chevrons 120 of 134 px of the cut's width, so 0.90 of a box laid to the cut's sides where they are 0.94 now. NOT BUILT: the row stays as at KIT 42 until the lead rules.
+- MEASURED on this tree: `pieces/make.py --check` 0 faults; tests/world/kit/ui_kit.chevrons.test.ts and ui_kit.test.ts: 2 files passed; 33 tests: 32 passed, 1 expected fail. NOT RUN: the kit's list, the whole `npm test`, the build, the marks tool (two scripts' words and a sheet; nothing of the pack moves).
+- STATED, not seen in a still: a danger mark in the game is laid in the palette's colours over the floor (src/world/marks/numbers.ts), not in the style's #ff9d8c; the sheet's flat ground is the worst ground, not the game's.
+
 ## THE HAND-IN FOR T49, SECOND: KIT 42 ON THE MAIN OF T48, THE WHOLE RUN MEASURED (written 2:31 PM MT, Dec 5, 2026); HOLDS MAIN c2535c667522c30a533a7c697ab913909764f26d (T48); a child of 799f1fbb, whose code it is: this sha adds this block alone
 
 FIRST: no test of `npm test` holds the base's table; `ui_kit.base_table.mjs --check` was run on this tree before the whole run (in the 18 checks, after the merge and the remake): "base table: 118 files, 59845056 bytes loaded, whole".
