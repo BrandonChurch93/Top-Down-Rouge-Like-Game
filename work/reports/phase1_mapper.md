@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## PARTS ON THE REHEARSAL JOIN OF T49: two bodies the round paints are counted stand-in; the mend rehearsed, not committed (4:34 PM MT, Dec 5, 2026)
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- THE ORDER (the lead's mail to me of 4:25 PM MT, STATED): "on the pushed rehearsal join trial/t49-dry2 067608705551b79cd64afc4f0d00eefcd40db3fa (23 pieces, packs made anew; read only): run that file, name me in ONE line which bodies it means, and prepare the mend."
+- MEASURED on the tree of `trial/t49-dry2` 067608705551b79cd64afc4f0d00eefcd40db3fa, checked out detached in my one tree (thin: no pictures of `assets-src`), niced, nothing else of mine running, 4:28 PM MT: `npx vitest run tests/tools/parts-painted.test.ts`: 1 file, 5 passed, 1 failed ("counts no body a pack paints a stand-in, but for those another owner's test holds there"). The two it names: `body:enemy_la1_rookery_gargoyle` (pack la1, form regular) and `body:enemy_la1_skull_banner_warchief` (pack la1, forms boss and part). Neither is held by another owner's test; the 8 held giants stand as they were. `node pipeline/parts.mjs --painted`: 23 bodies painted by a pack, 2 counted a stand-in and free to move, 8 held.
+- THE MEND, REHEARSED ON THAT TREE AND TAKEN BACK (`git checkout -- parts/PARTS.json`), nothing committed: `npm run parts -- --state body:enemy_la1_rookery_gargoyle=built body:enemy_la1_skull_banner_warchief=built` (by state after it: built 15, stand-in 2295). MEASURED after it, 4:29 PM MT, niced, alone: the file 6 of 6; my 13 files that read the register 13 passed, 251 tests passed, 0 failed, 1 skipped; `npx tsc --noEmit` exit 0; `npm run parts -- --check` exit 0.
+- A FINDING BESIDE IT, told to the lead at 4:29 PM MT (MEASURED on that tree, `src/world/bodies/big/index.ts` read): the Skull-Banner Warchief and his Standard still have their lines in the list `WAITING`, though the pack la1 of that tree holds their looks; a body named in that list is drawn as its stand-in. The Brigand Quarrelmaster's line is gone from the list there. Whether the pack holds every frame of the two: not measured by me.
+- RULED (the lead's mail to me of 4:29 PM MT, STATED): "YOUR PICK STANDS: move BOTH to built as the test asks, and lay the Warchiefs WAITING line as a row of the giants painter". The child is made on the head the lead names, one commit, `parts/PARTS.json` alone.
+- THE THIN HEALTH BAR UNDER THE MOUNT (the lead's question of 3:17 PM MT): it has no row of its own in OWED rev 139 (MEASURED by a search of the 1,671 rows); answered at 4:30 PM MT; a row in rev 140.
+- NOT RUN: the whole `npm test`, the build. DISK: 2.2 GB free (MEASURED 4:34 PM MT); one tree.
+- OWED rev 140 is in the making: the mails of 2:43 to 4:29 PM MT; not owed before the trial is cut, by the lead's mail of 2:49 PM MT.
+
 ## OWED rev 139, HANDED IN (2:37 PM MT, Dec 5, 2026): the lead's eight rows of 2:26 PM MT; LAND 1's fifth cut corrected, a fault of mine; the contract's sha was mailed
 
 - `src/data/MANIFEST.json`: NOT MOVED by me.
