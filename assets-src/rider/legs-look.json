@@ -1,0 +1,13 @@
+{
+ "note": "THE LEGS, A LOOK (the lead's order of Dec 4, 2026, 4:19 PM MT): the levers of the two cures of assets-src/rider/edgelook.py. THE PAINTER'S PICKS FOR A SHEET; nothing is built from them and no number of the game is here. A width is counted in widths of the plan's dark edge (edge_dark_L, src/world/bodies/plan-lines.json), so no length is typed.",
+ "thin": {
+  "halfWidthEdges": 3.25,
+  "pick": "PICK (the painter's, for the look): a body is thin where a disc of 3.25 dark edges' radius cannot enter the paint, that is where it is under 6.5 edges wide. MEASURED on the keys: the Destrier's lower legs and hooves are 3.0 to 6.2 edges wide (0.062 to 0.128 L on halt-1), its thighs 7 and more.",
+  "halfShare": 0.5
+ },
+ "warm": {
+  "darkUnder": 0.12,
+  "rgb": "#2A1810",
+  "pick": "PICK (the painter's, for the look): the paint counts as dark under a relative luminance of 0.12 (the horse's coat; the armour, the cape's red and the gold are lighter), and the warm dark brown is #2A1810: about the palest warm brown whose own contrast against the ground stays within the share that the iPad's least band (2.70) has above the marked floor (2.5)."
+ }
+}

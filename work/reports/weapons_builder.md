@@ -2,6 +2,61 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## No Smite on a part that is a thing (`smites`), and R114: one capsule a body the Steel pulse pushes; on origin/trial/t42 by a merge (Dec 4, 2026)
+
+Written at 17:49 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED by this sha (MEASURED: `git diff --name-only 4948a563 2192021e` names six files, all of src/sim/weapons and tests/sim/weapons; `git diff --name-only a56a0717 2192021e -- src/data/MANIFEST.json` names none). By the lead's orders of 4:00 PM MT (BUILD-57 4 (e), no Smite on the planted staff; R114), his widening of 4:28 PM MT (no Smite on EVERY part that is a thing; "THE WORD ... the default is NO"), his reading of the word at 4:32 PM MT ("That is the ruling as I meant it"), and his mail of 4:56 PM MT ("a hand-in from now on builds on origin/trial/t42 by a merge").
+
+### The sha
+
+- CODE AND TESTS, MEASURED: 2192021e78a87e2b3d3ed754d37c5bd27a4df241 (tree 032c4d06) = a56a0717 (taken) + six commits of mine + one merge of origin/trial/t42 4948a5630b9fe8a3116990682119e64438316e43 (no conflict). The commit that holds this report is the same tree plus this file alone.
+- The commits, in order: 8da65b15 (red first: Smite on a part that says an ordinary class; R114), 916ed270 (red first: contract3's part under Smite), 0a94bddb (the first mend, by the part's class word, and R114), efec6fde (words only), cf20edde (red first: the widening, every thing), f0653b33 (the mend of the widening: `smites(state, e)`), 2192021e (the merge of t42).
+- The trailer stands once as the last line of every commit of mine and of the merge (the merge's message was amended before any push, to carry it; nothing pushed was rewritten).
+- Files of src/ moved by me: src/sim/weapons/frame.ts, src/sim/weapons/mutation.ts. Tests: tests/sim/weapons/part_smite.test.ts (new), part_thing.test.ts, contract3.test.ts, mutation.test.ts. No file outside my folders.
+
+### (1) Smite on a part: what is built
+
+- `smites(state, e)`, exported by src/sim/weapons/frame.ts. A part takes Smite only as a body of the fight's one bar (the contract's B10, BossFight.enemyIds: the Hammer Warden's second body), where it is its boss. Every other part is a thing (the planted staff, the standard, the slab, the clapper) and takes none: no bonus, no `smite` on the hit sent, `smite` never shown. Every other form as it was. Read by `hit` (every weapon) and by the lines' `strike` (the Holy line's flash).
+- PICK (the ruling names no word; the contract is frozen): the word that stands already for the holds, `ofTheBar` (the lead's yes of 1:22 PM MT). Default NO; nothing is written where a part is made. To undo: a word of the contract's on Enemy, read in `smites` alone. The lead read it at 4:32 PM MT.
+- `isBig` is NOT moved: it still says true of a part for its other readers (the aim of the weapons that take the big first, the Holy flash's order, the shares of a hold). No order moves them. STATED.
+- THE FIRST MEND (0a94bddb), by the part's own class word (Enemy.hpClass: Fodder, Light, Medium, Heavy take none), stood for 20 minutes and is replaced whole by the widening; the tests of it that said "a boss's part takes Smite as before" were moved by the lead's ruling of 4:28 PM MT, which changes his own of 2:03 PM MT. The elites' builder wrote `Light` on the staff for that first word (its a96fcbb4); no reader of mine needs it now; told at 4:31 PM MT.
+- Red first, MEASURED: on 8da65b15, part_smite 7 red of 11, mutation's flash 1, part_thing 1; on 916ed270 contract3's 1 ("expected [ Array(24) ] to deeply equal []"); on the widening's red commit 12 red of 365 in the four files (every thing of the boss's, every thing that says no ordinary word, the body of the bar that says Light, the Censer's shown, the flash, contract3). After the mend: 365 of 365.
+- tests moved, each by the ruling and none weakened: part_thing.test.ts "Rot and Shock stand on it ... Smite" now asks the plain hit and no flag on both kinds of thing, and the bonus on an elite beside it (its teeth); contract3.test.ts's part that is a thing now rides the Censer at a row that Smites beside the three weapons it rode, and asks of the staff and of the standard the elite's hits one for one with each Smite hit plain, and `smite` never shown (where no hit of the elite's is a Smite, the hits equal to the last digit, as before).
+- The elites' keeper (tests/sim/enemies/elites/module.test.ts on its a96fcbb4, five cases under my addRot, addShock, addChill and hit): MEASURED on a scratch union with f0653b33, 16:31 MT: 47 passed of 47.
+
+### (2) R114: what is built
+
+- On the tick the Steel line's pulse goes off (stage 3, a hit that removed rider health, off its cooldown), state.shapes lists, beside the pulse's circle, one capsule for each body the pulse pushes: weapon `mutation_steel`, x0,y0 the knight's place, x1,y1 the body's place plus the push that stands on it, r the body's `radius`, from = until = that tick, an id of its own. A body the rule does not push gets none: out of the radius, behind a wall, a giant, a boss, a boss's part, a thing, a body whose push the lines' cap has spent.
+- The listing is mine (state.shapes is the weapons'; frame.ts `show`). mutation.ts: `steel` notes the bodies its push was asked of and taken by; `showPulsed` says the capsules when every line is through. frame.ts: `push` now answers whether the body is one the push moves; `pushed(f, e)` reads the push that stands on a body on this tick.
+- PICK 1 (the order's "the body's place after its push"; BALANCE-build.md l.112, "Simultaneous requests use the longest"; SharedStatus.push, the owner applies it "in its next move"): the place is the body's place on this tick plus the push that stands on it when the lines are through (so a longer push of the same tick, the Holy line's wings, moves the capsule's end with it). The owner moves the body in its next move, and a wall or a crowd may stop it short: the weapons do not see that move. To undo: one line of `showPulsed`.
+- PICK 2 (the order's "the body's radius"; the contract gives a body two, types.ts l.637): `radius`, the size on the ground, not `hurtRadius`. To undo: one word.
+- The effects' painter reads it as built (STATED, its ee418a7d, src/world/effects/mutations.ts l.698 to l.722: a capsule under the look mutation_steel, x, y the knight's place, x2, y2 the body's place, size the body's radius).
+- Red first, MEASURED on 8da65b15: 5 red of the 6 new tests and the old test of the pulse (its list of shapes now names the capsule); the sixth (the cap spent: none) was green before and after, a keeper. After the mend: mutation.test.ts 57 of 57.
+- `addBleed`, `addBurn` and the shape of `Fire` are not moved (the lords' builder's files).
+
+### The whole run, ALONE (nothing beside it on my machine), niced, 17:06:53 to 17:46:45 MT, on 2192021e
+
+- `npm test`: the plan-values check passed, tsc passed, vitest: 1,091 files, 1,086 passed, 5 failed; 17,218 tests passed, 16 failed, 6 expected fail, 78 skipped, 15 todo; 2,369 s; exit 1 by those five files alone. `npm run build`: exit 0.
+- THE FIVE RED FILES, none mine, each red THE SAME on the bare head origin/trial/t42 4948a563 on my machine (MEASURED 17:47 to 17:48 MT, the five files alone on a detached checkout of the head: 5 failed of 5 files, 16 tests failed, 46 passed, at the same lines):
+  - tests/world/sheets/held.test.ts l.79 (1 test) and tests/world/sheets/passed.test.ts l.36 (1 test): the two the lead's mail of 4:56 PM MT names for the bare head (the round's packs are not on it yet).
+  - tests/world/kit/ui_kit.test.ts l.494 (1 test, "holds what lies in public/assets/ui/ ... to the sources as they are now") and tests/world/kit/ui_kit.side.test.ts l.103 (1 test, "no PNG or WebP under public/assets/ui/ is over the side"): the kit's. Cause UNKNOWN to me; not read further.
+  - tests/ui/paint-hold-ride.test.ts l.309, l.327, l.335 (12 tests of 18, "asks no picture the ride has let go"): the screens'. Cause UNKNOWN to me; not read further.
+- Green in it: tests/sim/weapons 68 files of 68 (counted in the log), with unseen_ticks.test.ts 6 of 6 (the reds of states 5 and 6 came on in t42 by the boss's union and are green there), burrower_loop 3 of 3, part_smite 17, part_thing 32, mutation 57, contract3 259; tests/sim/boss/warlord-la1.test.ts 25 of 25; tests/sim/enemies/elites/module.test.ts 42 of 42 (t42's own); tests/bots (bar-view, lane-ride, run, held, bands, solids, elites, policy): no stored ride moved by R114 or by Smite.
+- BEFORE IT, the same code without t42: the whole run of f0653b33 over trial/t41 19c2c122, ALONE, 16:31:54 to 17:06:00 MT: 1,051 files, 1,050 passed, 1 failed (tests/sim/boss/warlord-la1.test.ts l.172, the roles', mended by its 514490ea in t42), 16,637 tests passed; 2,026 s; build exit 0.
+- THROWN AWAY: the whole run of efec6fde (the first mend), begun 16:18:23, stopped by me at 16:29 when the widening came (11 minutes in); and a folder run begun 16:09:51 that ended with exit 143 after 43 s (killed, cause UNKNOWN), run again alone: tests/sim/weapons on 0a94bddb 67 files, 1,492 passed, 1 skipped, 420 s.
+
+### Asked of me by others in this stretch
+
+- The sound's builder (4:16 PM MT): 13 lines of its arms' rides asked for by nothing. Answered 4:19 PM MT, STATED by the code: no sender is missing; each needs a state the bed's EveryTickRider does not ride into (he turns away from bodies). Its mail of 5:43 PM MT: with a rider who rides at the nearest body, 13 to 0 (its SOUND 27 a7990f9b; MEASURED by it, not by me).
+- The roles' builder: the word `smites(state, e)` for its warlord-la1.test.ts l.156, mailed 4:31 PM MT.
+- The lead (5:22 PM MT, nothing asked yet): the stored ride wide LA1.1 seed 20261203 dies on t42 at step 24,468; which hand-in moved it is UNKNOWN. Not looked at by me; this sha is not in t42.
+
+### NOT DONE
+
+- No ride (npm run bots, the play proof): none asked.
+- `isBig` still says true of a part that is a thing for the aim of the weapons that take the big first and for the Holy flash's order of the strongest: the ruling names Smite alone. If a thing is to stand out of those too, it is one more read of `ofTheBar`; not built, not asked.
+- The Holy line's flash sends `smite` on its hit to a body that qualifies and that body does not show `smite` on that tick (mutation.ts `strike` does not note it for `showStatuses`, as before this stretch). Not asked; not moved. A fault of my own ground to name: STATED by the code, not measured.
+- Whether the push's place in the capsule is where the body ends after its owner's move (walls, crowd): not measured on the real loop.
+
 ## For the round after: agent/weapons holds trial/t41 19c2c122 by a merge, and the Burrower on the real loop comes on green (O1196) (Dec 4, 2026)
 
 Written at 15:58 MT (24-hour clock, read at the writing). src/data/MANIFEST.json MOVES in this sha by the merge of the round's head alone (the trial's own data set e4a6165a, as the lead names it); no line of mine moves it. No PICK new. No line of src/ moved by me. By the lead's mail of 3:20 PM MT ("one sha holding 19c2c122 by a merge; your whole run alone on that union, red files named").
