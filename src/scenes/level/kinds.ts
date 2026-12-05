@@ -109,6 +109,14 @@ export interface DrawItem {
   clearedAt: number | undefined;
   /** kind prop: the tick it broke (src/contracts/world.ts, WorldItem.brokenAt). */
   brokenAt: number | undefined;
+  /**
+   * A raised solid that is a block of the Skylord (skylord-blocks.ts; the floors' builder's ask of Dec 5,
+   * 2026, 11:20 AM MT, on the lead's yes of 11:19 AM MT): the first tick a lane ended at it, as the rules
+   * hold it in fight.own.skylord (`blocks[n].lanedAt` while it lies, `gone[n].lanedAt` once it is gone).
+   * Undefined while no lane has ended at it and on every other thing. The contract's item has no such word
+   * yet (a need): its painter reads it from the scene's item.
+   */
+  lanedAt: number | undefined;
   /** kinds hazard, warning and shot: the rules' two ticks of the mark (src/contracts/world.ts, WorldItem.liveAt; kit/REQUESTS.md R29). */
   liveAt: number | undefined;
   /**
@@ -338,7 +346,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
   };

@@ -28,6 +28,7 @@ import { landCodeOf } from './lands';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
+import { BARRIER_FALLING, SkylordBlocks, fallingBlock } from './skylord-blocks';
 import { BARRIER, BEAT_ESCAPE, HIT_BY_ENEMY, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
@@ -471,6 +472,9 @@ export class SceneModel {
   private readonly props = new PropSounds();
   private readonly brokenProps = new BrokenProps();
   private readonly goneBarriers = new GoneBarriers();
+  /** Which barrier is which block of the Skylord, and the fight of the list being made (skylord-blocks.ts). */
+  private readonly skylordBlocks = new SkylordBlocks();
+  private fightNow: BossFight | null = null;
   private readonly shotFlights = new ShotFlights();
   /** The bodies that left through a gate and are drawn on (gate-leaving.ts; O1082). */
   private readonly gateLeavers = new GateLeavers();
@@ -532,6 +536,8 @@ export class SceneModel {
     this.props.reset();
     this.brokenProps.reset();
     this.goneBarriers.reset();
+    this.skylordBlocks.reset();
+    this.fightNow = null;
     this.shotFlights.reset();
     this.gateLeavers.reset();
     this.riderFlashUntil = 0;
@@ -753,6 +759,7 @@ export class SceneModel {
     this.props.tick(state);
     this.brokenProps.tick(state);
     this.goneBarriers.tick(state);
+    this.skylordBlocks.tick(state, (id) => this.barrierKept(state, id));
     this.shotFlights.tick(state);
     this.sideAt = now;
     this.sideRiderX = state.rider.pos.x;
@@ -1298,6 +1305,14 @@ export class SceneModel {
     return this.veterans && form === 'namedElite' ? FLAG.veteran : 0;
   }
 
+  /** Whether the scene still lists the barrier `id`: it stands in the field, or it went and its show runs (gone-barriers.ts). */
+  private barrierKept(state: State, id: number): boolean {
+    const barriers = state.field.barriers;
+    if (barriers !== undefined) for (const b of barriers) if (b.id === id) return true;
+    for (const b of this.goneBarriers.gone) if (b.id === id) return true;
+    return false;
+  }
+
   /** Takes a solid into the standing ones of the picture being listed: its record, with what it keeps to give way by. */
   private stand(so: Solid): void {
     const n = this.standing.length;
@@ -1530,6 +1545,9 @@ export class SceneModel {
     if (so.class === BARRIER) {
       it.since = this.goneBarriers.raisedAt(so.id);
       it.until = (so as Barrier).until;
+      // A block of the Skylord: the first tick a lane ended at it (skylord-blocks.ts; the floors' ask).
+      const words = this.skylordBlocks.wordsOf(this.fightNow, so.id);
+      if (words !== null) it.lanedAt = words.lanedAt;
       // The rider's segment (wall-foot.ts, BARRIER_PASSING; game-plan/ENEMIES-lords.md l.87; the floors'
       // builder's words of Dec 5, 2026, 9:05 AM MT): while the rules say the knight passes it, the word and
       // his footprint as a hole, a square about his drawn place, in the hole's own habit; after it, the
@@ -1631,7 +1649,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined;
     it.line = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined;
     this.out.push(it);
@@ -1701,6 +1719,7 @@ export class SceneModel {
     const flashNow = now + this.stoodBefore + this.stoodFor(state);
     this.used = 0;
     this.out.length = 0;
+    this.fightNow = state.boss;
 
     const rider = state.rider;
     const rx = lerp(rider.prev.x, rider.pos.x, a);
@@ -1858,6 +1877,13 @@ export class SceneModel {
       it.brokenAt = b.at;
       it.t = clamp01((now + a - b.at) / BARRIER_GONE_TICKS);
       it.state = b.state;
+      // A block of the Skylord: the bag's own word of its end stands over the scene's reading of the two
+      // ticks, and the first tick a lane ended at it is carried on (skylord-blocks.ts).
+      const words = this.skylordBlocks.wordsOf(state.boss, b.id);
+      if (words !== null) {
+        it.lanedAt = words.lanedAt;
+        if (words.ended !== undefined) it.state = words.ended;
+      }
     }
 
     // The props that broke (R17): each where it stood, for a painter alone, under the ones that stand. The
@@ -2448,6 +2474,28 @@ export class SceneModel {
 
     // Shots over the rider.
     for (const h of state.hazards) if (h.phase !== 'spent' && isShot(h)) this.hazard(h, now, a, true, state.enemies);
+
+    // The block of the Skylord's Block Drop while it falls (skylord-blocks.ts; the lead's ruling of Dec 5,
+    // 2026, 9:29 AM MT, (5): "solid item, look barrier, state falling, over the bodies until it lands"): a
+    // solid of the look `barrier` where it will lie, as wide and as long as it will lie, with the word
+    // `falling`, the tick its fall began (`stateSince`), the tick it lands (`until`) and the share of the
+    // fall that is spent (`t`). For a painter alone, as a barrier's end is: the stand-in has no fall of a
+    // block, its warning is the landing ring.
+    // PICK (the ruling says "over the bodies" and names no place among what else lies over them): over the
+    // shots, as a thing that comes down from above every one of them, and under the knight's weapons'
+    // shapes and the scene's own marks, so that none hides where a weapon hits. To undo: move this block.
+    const falls = fallingBlock(state);
+    if (falls !== null && now + a < falls.lands && seen(falls.x, falls.y, Math.hypot(falls.hx, falls.hy) + falls.r) && lookFor('solid', BARRIER, '')) {
+      const it = this.item('solid', falls.id, falls.x, falls.y, falls.r);
+      it.look = BARRIER;
+      it.x2 = falls.hx;
+      it.y2 = falls.hy;
+      it.state = BARRIER_FALLING;
+      it.stateSince = falls.from;
+      it.until = falls.lands;
+      const span = falls.lands - falls.from;
+      it.t = span > 0 ? clamp01((now + a - falls.from) / span) : 0;
+    }
 
     // The knight's weapons' shapes (R24), over the shots: those of the rules' list in its order (slot order),
     // then those that left it, kept on for the scene's short time. The shapes that lie on the ground are not
