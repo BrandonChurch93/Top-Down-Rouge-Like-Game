@@ -207,7 +207,7 @@ describe('the Ogre\'s painter', () => {
     const item = (over: Record<string, unknown>): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: body.id, form: 'boss', t: 0, value: 1, flags: FLAG.flash, ...over } as WorldItem);
     const lay = (it: WorldItem, now: number): number => {
       let n = 0;
-      paint(it, { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: () => { n += 1; } } as WorldSink);
+      paint(it, { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: () => { n += 1; }, shapeOf: () => { n += 1; } } as WorldSink); // the sink has the word, as the scene's has: the hit's shape is made of the key's own frame (shape.ts), the part holds no stored one
       return n;
     };
     const states: [string, string | undefined, number][] = [['entry', undefined, clips.entry.ticks], ['approach', undefined, clips.move.ticks], ['rest', undefined, clips.rest.ticks], ['opening', undefined, times.opening]];

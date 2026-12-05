@@ -310,7 +310,9 @@ describe('the Captain\'s painter', () => {
     const paint = elitePainter(body, book);
     const moments: Record<string, unknown>[] = [{}, { speed: 0 }, { since: 0 }, { hitAt: 0 }, { deadAt: 0 }];
     C.attacks.forEach((_, k) => { for (const state of ['tell', 'strike', 'recover']) moments.push({ state, until: 130, card: k }); });
-    for (const mo of moments) for (let now = 0; now < 130; now++) paint(item({ ...mo, flags: FLAG.flash }), sink(now).sink);
+    // the sink has the word, as the scene's has: his shapes are made of the key's own frame (shape.ts) and no stored
+    // shape is asked of the book, which holds none since the part's flash frames left it (flash.test.ts)
+    for (const mo of moments) for (let now = 0; now < 130; now++) paint(item({ ...mo, flags: FLAG.flash }), { ...sink(now).sink, shapeOf: () => undefined } as WorldSink);
     for (const name of asked) expect(held.has(name), name).toBe(true);
     // every frame but the rim of the arrival's keys that show before the rim comes in
     const n = C.arrival.starts.length;

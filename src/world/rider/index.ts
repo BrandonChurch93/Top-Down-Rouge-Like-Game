@@ -706,12 +706,6 @@ export interface Proof {
   ring?: boolean;
   /** A plan that is not the data's: the tests' own, and a proof page's where the data holds no width of the aura yet. */
   plan?: RiderPlan;
-  /**
-   * The white shapes laid as their stored `flash-` frames though the sink has `shapeOf`: a proof page's word, for
-   * the two ways side by side on one page (the lead's order of Dec 4, 2026, 6:56 PM MT: `Both ways stand this
-   * round`, the measure of the built page). The game gives none.
-   */
-  stored?: boolean;
 }
 
 /** A colour moved a share of the way from white to `to`, channel by channel: the gold of the ring and of a fleck, whose pieces are painted pale. */
@@ -844,17 +838,20 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     }
     // every layer's own shape (its `flash-` frame, the key in white) laid RING_LAYS times round its place, `far`
     // outside it, in one colour: the stuff of the aura and of the hurt's outline, on his own picture and under it
-    // THE WHITE SHAPE OF A LAYER, MADE AT THE DRAW WHERE THE SINK CAN (the lead's order of Dec 4, 2026, 6:56 PM MT:
-    // `lay sink.shapeOf where the sink has it and your stored flash frame where it has not ... Your 10 frost-horse
-    // flash frames stay stored. Both ways stand this round`; src/contracts/world.ts, `WorldSink.shapeOf`). The
-    // `flash-` frame of a WHOLE key is that key's own alpha in white, of the key's size and anchor (MEASURED by
-    // build-rig.py, assets-src/rider/proof/flash-shape.json), so a sink that has the word is given the key's own
-    // name and the same numbers; a sink without it, or one that names it undefined, is given the stored frame as
-    // before. `whole` false: a layer whose white shape is not its own alpha (the frost's: the horse-with-frost's
-    // shape less the horse's own), always the stored frame.
+    // THE WHITE SHAPE OF A LAYER, MADE AT THE DRAW (src/contracts/world.ts, `WorldSink.shapeOf`; the lead's order
+    // of Dec 4, 2026, 6:56 PM MT, and its ruling of 11:03 PM MT: `THE 25 FLASH FRAMES: YES. Out of the PACK, the
+    // files kept in assets-src`). The white shape of a WHOLE key is that key's own alpha in white, of the key's
+    // size and anchor (MEASURED by build-rig.py, assets-src/rider/proof/flash-shape.json), so the sink is given the
+    // key's own name and the key's numbers and makes the shape; no pack holds a `flash-` frame of a whole key, and
+    // a sink without the word, or one that names it undefined, is laid none. `whole` false: a layer whose white
+    // shape is not its own alpha (the frost's: the horse-with-frost's shape less the horse's own), a stored frame
+    // of the pack laid by `picture` under every sink.
     const shape = (part: string, key: string, x: number, y: number, rot: number, tint: number, share: number, add: boolean | undefined, whole: boolean): void => {
-      const made = whole && !proof.stored && sink.shapeOf ? frames(`${part}/${key}`) : null;
-      if (made && sink.shapeOf) { sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add); return; }
+      if (whole) {
+        const made = sink.shapeOf ? frames(`${part}/${key}`) : null;
+        if (made && sink.shapeOf) sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add);
+        return;
+      }
       const name = `${part}/flash-${key}`;
       const f = frames(name);
       if (f) sink.picture(name, x, y, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add);

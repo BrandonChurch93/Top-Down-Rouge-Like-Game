@@ -9,7 +9,7 @@
 // file (tests/ui/fit/limit-files.ts), none stands on vitest's own.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
-import { FIRST_STEP, KEEP, TAIL_LETTERS, judge, lineOf, newWords, recorder, smallOf, tailOf, wordsOf, type Made, type Seen } from './programs-made.mjs';
+import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, smallOf, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
 
 /** A stand-in of the card: its three calls answer what they were given, and count. */
 function card(): { scope: Record<string, unknown>; gl: Record<string, (...a: unknown[]) => unknown>; calls: string[] } {
@@ -161,5 +161,189 @@ describe('the small copy of a window', () => {
   it('is a whole number of pixels each way and never larger than the window', () => {
     expect(smallOf({ width: 1001, height: 2003 }, 250)).toEqual({ width: 125, height: 250 });
     expect(smallOf({ width: 300, height: 200 }, 900)).toEqual({ width: 300, height: 200 });
+  });
+});
+
+// REV 2 (the lead's ruling of Dec 5, 2026, 1:47 AM MT, point (4)): "the guard is not red on textures as such;
+// ADD the one clause ...: no texture from a picture file is sent after the ride's first step ..., and the
+// words' bytes of each hand told and not judged". And the files asked of the net (measured on the page at
+// 1:53 AM MT: a ride's screen asks its layout of the net at its first showing).
+
+/** A stand-in of a page whose card takes textures: the kinds of picture a page has, each a class of its own. */
+function sender(): { scope: Record<string, unknown>; gl: Record<string, (...a: unknown[]) => unknown>; seen: Seen; kinds: Record<string, new (w: number, h: number) => object> } {
+  class Picture { constructor(public width: number, public height: number) {} }
+  class HTMLCanvasElement extends Picture {}
+  class OffscreenCanvas extends Picture {}
+  class ImageBitmap extends Picture {}
+  class HTMLImageElement extends Picture {}
+  class Context {
+    texImage2D(...a: unknown[]): number { return a.length; }
+    texSubImage2D(...a: unknown[]): number { return a.length; }
+    compressedTexImage2D(...a: unknown[]): number { return a.length; }
+    linkProgram(): void {}
+    shaderSource(): void {}
+    attachShader(): void {}
+  }
+  const scope: Record<string, unknown> = { WebGL2RenderingContext: Context, HTMLCanvasElement, OffscreenCanvas, ImageBitmap, HTMLImageElement };
+  recorder(scope, KEEP);
+  return { scope, gl: new Context() as unknown as Record<string, (...a: unknown[]) => unknown>, seen: scope[KEEP] as Seen, kinds: { HTMLCanvasElement, OffscreenCanvas, ImageBitmap, HTMLImageElement } };
+}
+
+const sent = (step: number, kind: string, over: Partial<Sent> = {}): Sent => ({ step, ended: false, screen: 'a', showing: 0, kind, from: 'X', width: 2, height: 3, bytes: 2 * 3 * DOT_BYTES, level: 0, ...over });
+const asked = (step: number, name: string, over: Partial<Asked> = {}): Asked => ({ step, ended: false, screen: 'a', name, how: 'script', bytes: 5, ...over });
+
+describe('the recorder of the textures the card is sent', () => {
+  it('a texture sent from a decoded picture or an image of the page is a picture file\'s, kept with its size, its step and its screen', () => {
+    const { gl, seen, kinds } = sender();
+    seen.step = 4;
+    seen.screen = 'b';
+    gl.texImage2D(0, 0, 0, 0, 0, new kinds.ImageBitmap(8, 4));
+    gl.texSubImage2D(0, 1, 0, 0, 0, 0, new kinds.HTMLImageElement(2, 2));
+    expect(seen.sends).toEqual([
+      { step: 4, ended: false, screen: 'b', showing: 0, kind: FILE, from: 'ImageBitmap', width: 8, height: 4, bytes: 8 * 4 * DOT_BYTES, level: 0 },
+      { step: 4, ended: false, screen: 'b', showing: 0, kind: FILE, from: 'HTMLImageElement', width: 2, height: 2, bytes: 2 * 2 * DOT_BYTES, level: 1 },
+    ]);
+  });
+
+  it('a texture sent from a canvas of either kind is words', () => {
+    const { gl, seen, kinds } = sender();
+    gl.texImage2D(0, 0, 0, 0, 0, new kinds.HTMLCanvasElement(5, 2));
+    gl.texSubImage2D(0, 0, 0, 0, 0, 0, new kinds.OffscreenCanvas(3, 3));
+    expect(seen.sends.map((s) => [s.kind, s.from, s.bytes])).toEqual([[WORDS, 'HTMLCanvasElement', 5 * 2 * DOT_BYTES], [WORDS, 'OffscreenCanvas', 3 * 3 * DOT_BYTES]]);
+  });
+
+  it('a texture sent from bytes, or from nothing, is neither, and its size is the call\'s', () => {
+    const { gl, seen } = sender();
+    gl.texImage2D(0, 0, 0, 6, 5, 0, 0, 0, new Uint8Array(1));
+    gl.texImage2D(0, 0, 0, 7, 2, 0, 0, 0, null);
+    gl.texSubImage2D(0, 0, 0, 0, 4, 3, 0, 0, new Uint8Array(1));
+    expect(seen.sends.map((s) => [s.kind, s.width, s.height])).toEqual([[BYTES, 6, 5], [EMPTY, 7, 2], [BYTES, 4, 3]]);
+  });
+
+  it('a packed texture is a picture file\'s, and its bytes are the bytes sent', () => {
+    const { gl, seen } = sender();
+    gl.compressedTexImage2D(0, 0, 0, 16, 8, 0, new Uint8Array(40));
+    expect(seen.sends.map((s) => [s.kind, s.width, s.height, s.bytes])).toEqual([[FILE, 16, 8, 40]]);
+  });
+
+  it('the card still gets every texture and the page every answer', () => {
+    const { gl, kinds } = sender();
+    expect(gl.texImage2D(0, 0, 0, 0, 0, new kinds.ImageBitmap(1, 1))).toBe(6);
+    expect(gl.texSubImage2D(0, 0, 0, 0, 1, 1, 0, 0, null)).toBe(9);
+    expect(gl.compressedTexImage2D(0, 0, 0, 1, 1, 0, new Uint8Array(1))).toBe(7);
+  });
+
+  it('a send carries the showing the rider told last: a screen shown again is another showing', () => {
+    const { gl, seen, kinds } = sender();
+    gl.texImage2D(0, 0, 0, 0, 0, new kinds.HTMLCanvasElement(1, 1));
+    seen.showing = 3;
+    gl.texImage2D(0, 0, 0, 0, 0, new kinds.HTMLCanvasElement(1, 1));
+    expect(seen.sends.map((s) => s.showing)).toEqual([0, 3]);
+  });
+
+  it('the names of the kinds are the judge\'s own, though the recorder is laid as its own text', () => {
+    const scope: Record<string, unknown> = { WebGL2RenderingContext: class { texImage2D(): void {} }, HTMLCanvasElement: class { width = 1; height = 1; } };
+    // eslint-disable-next-line @typescript-eslint/no-implied-eval
+    new Function('scope', 'keep', `(${String(recorder)})(scope, keep);`)(scope, KEEP);
+    const gl = new (scope.WebGL2RenderingContext as new () => Record<string, (...a: unknown[]) => unknown>)();
+    gl.texImage2D(0, 0, 0, 0, 0, new (scope.HTMLCanvasElement as new () => object)());
+    gl.texImage2D(0, 0, 0, 0, 0, { width: 1, height: 1 });
+    gl.texImage2D(0, 0, 0, 1, 1, 0, 0, 0, new Uint8Array(1));
+    gl.texImage2D(0, 0, 0, 1, 1, 0, 0, 0, null);
+    expect((scope[KEEP] as Seen).sends.map((s) => s.kind)).toEqual([WORDS, FILE, BYTES, EMPTY]);
+  });
+});
+
+describe('the recorder of the files the page asks of the net', () => {
+  /** A stand-in of the page's own list of what it asked for. */
+  function net(): { scope: Record<string, unknown>; seen: Seen; rows: { name: string; initiatorType: string; decodedBodySize: number }[]; room: number[] } {
+    const rows: { name: string; initiatorType: string; decodedBodySize: number }[] = [];
+    const room: number[] = [];
+    const scope: Record<string, unknown> = { performance: { getEntriesByType: (type: string) => (type === 'resource' ? [...rows] : []), setResourceTimingBufferSize: (n: number) => { room.push(n); } } };
+    recorder(scope, KEEP);
+    return { scope, seen: scope[KEEP] as Seen, rows, room };
+  }
+
+  it('a look keeps every file asked since the look before, each once, with the step and the screen told last', () => {
+    const { seen, rows } = net();
+    rows.push({ name: 'http://h/a.js', initiatorType: 'script', decodedBodySize: 9 });
+    seen.look();
+    seen.step = 6;
+    seen.screen = 'b';
+    rows.push({ name: 'http://h/b.webp', initiatorType: 'fetch', decodedBodySize: 70 });
+    seen.look();
+    seen.look();
+    expect(seen.asks).toEqual([
+      { step: 0, ended: false, screen: null, name: 'http://h/a.js', how: 'script', bytes: 9 },
+      { step: 6, ended: false, screen: 'b', name: 'http://h/b.webp', how: 'fetch', bytes: 70 },
+    ]);
+  });
+
+  it('asks the page for room to keep every file: more than a page of the game asks for', () => {
+    const { room, rows } = net();
+    expect(room.length).toBe(1);
+    expect(room[0]).toBeGreaterThan(rows.length);
+    expect(Number.isInteger(room[0])).toBe(true);
+  });
+
+  it('a page that keeps no such list is left as it is: a look keeps nothing and throws nothing', () => {
+    const scope: Record<string, unknown> = {};
+    recorder(scope, KEEP);
+    const seen = scope[KEEP] as Seen;
+    seen.look();
+    expect(seen.asks).toEqual([]);
+  });
+});
+
+describe('the judge of the textures and of the files', () => {
+  it('sorts what was kept as the programs are sorted: before the ride\'s first step, inside the ride, after its end', () => {
+    const rows = [sent(0, FILE), sent(FIRST_STEP, FILE), sent(FIRST_STEP + 8, FILE, { ended: true })];
+    const sorted = sortOf(rows);
+    expect([sorted.before, sorted.inside, sorted.after]).toEqual([[rows[0]], [rows[1]], [rows[2]]]);
+  });
+
+  it('the line of a texture sent tells its step, its screen, what it was sent from, its size and its bytes', () => {
+    const line = lineOfSend(sent(31, FILE, { screen: 'b', from: 'ImageBitmap', width: 640, height: 320, bytes: 640 * 320 * DOT_BYTES }));
+    for (const part of ['31', 'b', 'ImageBitmap', '640', '320', megabytes(640 * 320 * DOT_BYTES)]) expect(line).toContain(part);
+  });
+
+  it('the line of a file asked tells its step, its screen, its name without the page\'s address, how it was asked and its bytes', () => {
+    const line = lineOfAsk(asked(77, 'http://127.0.0.1:4000/assets/one-two.js', { screen: 'b', how: 'script', bytes: 1234 }));
+    for (const part of ['77', 'b', 'assets/one-two.js', 'script', '1234']) expect(line).toContain(part);
+    expect(line).not.toContain('127.0.0.1');
+  });
+
+  it('megabytes are told to two places', () => {
+    expect(megabytes(MEGABYTE)).toBe('1.00 MB');
+    expect(megabytes(MEGABYTE + MEGABYTE / 2)).toBe('1.50 MB');
+  });
+});
+
+describe('the words of each showing, told and not judged', () => {
+  it('the words sent inside the ride are told a showing a row: its screen, its first and last step, its sends and its bytes', () => {
+    const rows = [
+      sent(FIRST_STEP, WORDS, { screen: 'a', showing: 1, bytes: 10 }),
+      sent(FIRST_STEP + 2, WORDS, { screen: 'a', showing: 1, bytes: 5 }),
+      sent(FIRST_STEP + 3, WORDS, { screen: 'b', showing: 2, bytes: 7 }),
+      sent(FIRST_STEP + 9, WORDS, { screen: 'a', showing: 3, bytes: 1 }),
+    ];
+    expect(wordsShown(rows)).toEqual([
+      { screen: 'a', showing: 1, from: FIRST_STEP, to: FIRST_STEP + 2, sends: 2, bytes: 15 },
+      { screen: 'b', showing: 2, from: FIRST_STEP + 3, to: FIRST_STEP + 3, sends: 1, bytes: 7 },
+      { screen: 'a', showing: 3, from: FIRST_STEP + 9, to: FIRST_STEP + 9, sends: 1, bytes: 1 },
+    ]);
+  });
+
+  it('only words count: a picture file, bytes and an empty texture are none', () => {
+    expect(wordsShown([sent(FIRST_STEP, FILE), sent(FIRST_STEP, BYTES), sent(FIRST_STEP, EMPTY)])).toEqual([]);
+  });
+
+  it('words sent before the ride\'s first step or after its end are of no showing of the ride', () => {
+    expect(wordsShown([sent(0, WORDS), sent(FIRST_STEP + 4, WORDS, { ended: true })])).toEqual([]);
+  });
+
+  it('the line of a showing tells its screen, its steps, its sends and its bytes', () => {
+    const line = lineOfShowing({ screen: 'b', showing: 2, from: 419, to: 433, sends: 46, bytes: 3 * MEGABYTE });
+    for (const part of ['b', '419', '433', '46', megabytes(3 * MEGABYTE)]) expect(line).toContain(part);
   });
 });

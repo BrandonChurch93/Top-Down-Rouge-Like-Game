@@ -65,7 +65,7 @@ const playedOut = (source: FakeSource): void => {
 const browserFits = (context: AudioContext): ContextLike => context;
 
 const BUFFER = { name: 'a decoded buffer of a test' };
-const NONE = { end: [], cut: [], fire: [] };
+const NONE = { end: [], cut: [], fire: [], low: [] };
 
 describe('what cuts a cue played once', () => {
   it('is the file the maker makes', () => {
@@ -191,9 +191,9 @@ describe('what cuts a cue played once', () => {
     const moment = (cue: string): SimEvent => ({ type: 'bossBeat', id: 0, body, moment: cue, tick: 0 });
     const counter = new SoundCounter(start);
     const buds = [CREAK, CREAK];
-    for (const bud of buds) expect(counter.eventMoves(moment(bud))).toEqual({ end: [], cut: [], fire: [CREAK] });
+    for (const bud of buds) expect(counter.eventMoves(moment(bud))).toEqual({ end: [], cut: [], fire: [CREAK], low: [] });
     for (let crush = 1; crush <= buds.length + 1; crush++) {
-      expect(counter.eventMoves(moment(PUFF))).toEqual({ end: [], cut: [CREAK], fire: [PUFF] });
+      expect(counter.eventMoves(moment(PUFF))).toEqual({ end: [], cut: [CREAK], fire: [PUFF], low: [] });
       expect(counter.cutShort()[CREAK]).toBe(Math.min(crush, buds.length));
       expect(counter.counts()[PUFF]).toBe(crush);
     }
