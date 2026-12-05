@@ -3,7 +3,7 @@
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded	bytes_kept
-base	assets/common/common-0.webp	4096	1240	20316160	0
+base	assets/common/common-0.webp	4096	1232	20185088	0
 base	assets/items/blight_curse.webp	354	432	611712	0
 base	assets/items/cathedral_of_dawn.webp	432	432	746496	0
 base	assets/items/censer.webp	326	414	539856	0
@@ -78,8 +78,8 @@ base	assets/ui/kit/bar.boss.dread.floor.png	1909	38	290168	0
 base	assets/ui/kit/bar.boss.dread.png	1875	152	1140000	0
 base	assets/ui/kit/bar.boss.dread.well.png	1875	152	1140000	0
 base	assets/ui/kit/bar.boss.notch.webp	192	1054	809472	0
-base	assets/ui/kit/bar.boss.track.png	2074	94	779824	0
-base	assets/ui/kit/bar.boss.track.well.png	2074	94	779824	0
+base	assets/ui/kit/bar.boss.track.png	2048	94	770048	0
+base	assets/ui/kit/bar.boss.track.well.png	2048	94	770048	0
 base	assets/ui/kit/bar.boss.twin.png	22	108	9504	0
 base	assets/ui/kit/bar.escape.track.png	698	44	122848	0
 base	assets/ui/kit/bar.escape.track.well.png	698	44	122848	0
@@ -87,14 +87,14 @@ menus	assets/ui/kit/bar.groove.track.png	515	30	61800	15414
 menus	assets/ui/kit/bar.groove.track.well.png	515	30	61800	282
 base	assets/ui/kit/bar.health.track.png	943	130	490360	0
 base	assets/ui/kit/bar.health.track.well.png	943	130	490360	0
-base	assets/ui/kit/bar.xp.track.webp	2056	52	427648	0
-base	assets/ui/kit/bar.xp.track.well.png	2056	52	427648	0
+base	assets/ui/kit/bar.xp.track.webp	2048	52	425984	0
+base	assets/ui/kit/bar.xp.track.well.png	2048	52	425984	0
 menus	assets/ui/kit/base.knight.png	123	45	22140	8681
-base	assets/ui/kit/box.block.webp	2078	229	1903448	0
+base	assets/ui/kit/box.block.webp	2048	229	1875968	0
 menus	assets/ui/kit/button.danger.c.t1.webp	1589	300	1906800	280698
 menus	assets/ui/kit/button.danger.png	676	204	551616	175965
-base	assets/ui/kit/button.disabled.png	2083	210	1749720	0
-base	assets/ui/kit/button.disabled.run970.webp	2080	214	1780480	0
+base	assets/ui/kit/button.disabled.png	2048	210	1720320	0
+base	assets/ui/kit/button.disabled.run970.webp	2048	214	1753088	0
 menus	assets/ui/kit/button.dock.png	1112	240	1067520	298206
 base	assets/ui/kit/button.gold.png	842	300	1010400	0
 base	assets/ui/kit/button.iconbox.pause.png	250	245	245000	0
@@ -119,7 +119,7 @@ base	assets/ui/kit/divider.arm.png	961	155	595820	0
 base	assets/ui/kit/divider.star.png	143	155	88660	0
 base	assets/ui/kit/divider.webp	1393	211	1175692	0
 menus	assets/ui/kit/field.text.png	969	154	596904	145452
-over	assets/ui/kit/floor.iron.webp	1536	1024	6291456	1617060
+base	assets/ui/kit/floor.iron.webp	1536	1024	6291456	0
 base	assets/ui/kit/floor.parchment.webp	1530	969	5930280	0
 over	assets/ui/kit/flourish.rule.png	1185	72	341280	48038
 over	assets/ui/kit/frame.page.corners.t2.png	1500	800	4800000	203825
@@ -243,11 +243,11 @@ base	assets/ui/kit/seal.star.pale.png	115	120	55200	0
 base	assets/ui/kit/seal.star.wax.png	115	120	55200	0
 base	assets/ui/kit/section.pill.png	800	120	384000	0
 over	assets/ui/kit/section.strip.gold.png	864	108	373248	137078
-base	assets/ui/kit/section.strip.iron.webp	2078	214	1778768	0
+base	assets/ui/kit/section.strip.iron.webp	2048	214	1753088	0
 base	assets/ui/kit/slot.hud.final.png	440	440	774400	0
 base	assets/ui/kit/slot.hud.png	220	220	193600	0
 base	assets/ui/kit/slot.webp	414	414	685584	0
-base	assets/ui/kit/stepper.plate.webp	2080	236	1963520	0
+base	assets/ui/kit/stepper.plate.webp	2048	236	1933312	0
 base	assets/ui/kit/strip.parchment.png	771	93	286812	0
 base	assets/ui/kit/tab.selected.png	677	192	519936	0
 base	assets/ui/kit/tab.unselected.png	671	192	515328	0
@@ -258,8 +258,8 @@ over	assets/ui/kit/tooltip.webp	759	314	953304	111940
 menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
 menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
-# sum	base	162 files	129.7 MB
-# sum	over	35 files	27.7 MB
+# sum	base	163 files	135.7 MB
+# sum	over	34 files	21.4 MB
 # sum	asked	0 files	0.0 MB
 # sum	menus	55 files	28.2 MB
 # sum	LA1	3 files	118.0 MB
@@ -271,5 +271,52 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
 # kept	the files of the menus, as fetched	55 files	7.5 MB
-# kept	the files marked over, as fetched	35 files	4.6 MB
-# peak	the base, the pictures marked over, the kept bytes of the let-go files and LA1	287.5 MB	of 300 MB
+# kept	the files marked over, as fetched	34 files	3.0 MB
+# peak	the base, the pictures marked over, the kept bytes of the let-go files and LA1	285.6 MB	of 300 MB
+# forecast	LA1	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.818 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
+# forecast	LA1	MEASURED	ground	floor-la1, props-la1, walls-la1	80 frames	24.7 MB
+# forecast	LA1	MEASURED	regular	Boar Raider	69 frames	0.6 MB	body-la1-boar-raider
+# forecast	LA1	MEASURED	regular	Gargoyle Hound	69 frames	0.7 MB	body-la1-gargoyle-hound
+# forecast	LA1	MEASURED	regular	Ogre-Knight	81 frames	3.4 MB	body-la1-ogre-knight
+# forecast	LA1	FORECAST	regular	Brigand Crossbowman	73 frames	0.7 to 1.4 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, at 0.7 L
+# forecast	LA1	FORECAST	regular	Siege Sapper	73 frames	0.7 to 1.4 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, at 0.7 L
+# forecast	LA1	FORECAST	regular	Warhorn Herald	73 frames	0.9 to 1.7 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, at 0.78 L
+# forecast	LA1	FORECAST	regular	Battering Rammer	73 frames	1.6 to 3.1 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, at 1.05 L
+# forecast	LA1	FORECAST	regular	Rookery Gargoyle	73 frames	0.7 to 1.4 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, at 0.7 L
+# forecast	LA1	FORECAST	regular	Carrion Crow-Swarm	73 frames	0.5 to 0.9 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, at 0.55 L
+# forecast	LA1	FORECAST	regular	Camp Looter	73 frames	0.7 to 1.4 MB	as Boar Raider, Gargoyle Hound, Ogre-Knight, at 0.7 L
+# forecast	LA1	MEASURED	eliteForm	Boar Raider	202 frames	8.6 MB	body-la1-boar-raider-elite
+# forecast	LA1	MEASURED	eliteForm	Gargoyle Hound	202 frames	5.9 MB	body-la1-gargoyle-hound-elite
+# forecast	LA1	FORECAST	eliteForm	Ogre-Knight	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Brigand Crossbowman	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Siege Sapper	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Warhorn Herald	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Battering Rammer	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Rookery Gargoyle	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Carrion Crow-Swarm	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	FORECAST	eliteForm	Camp Looter	202 frames	5.9 to 8.6 MB	as Boar Raider, Gargoyle Hound, at 1.35 L
+# forecast	LA1	MEASURED	namedElite	Ironclad Captain	168 frames	9.1 MB	body-la1-ironclad-captain
+# forecast	LA1	FORECAST	namedElite	Houndmaster	168 frames	9.1 MB	as Ironclad Captain, at 1.35 L
+# forecast	LA1	MEASURED	giant	Giant Boar Raider	99 frames	10.8 MB	body-la1-giant-boar-raider
+# forecast	LA1	MEASURED	giant	Giant Gargoyle Hound	111 frames	7.9 MB	body-la1-giant-gargoyle-hound
+# forecast	LA1	MEASURED	giant	Giant Battering Rammer	105 frames	12.1 MB	body-la1-giant-battering-rammer
+# forecast	LA1	MEASURED	boss	Siege-Breaker Ogre	159 frames	12.6 MB	body-la1-siege-breaker-ogre
+# forecast	LA1	FORECAST	boss	Brigand Quarrelmaster	159 frames	12.6 MB	as Siege-Breaker Ogre, at 1.85 L
+# forecast	LA1	FORECAST	boss	Fox Plunder-Rider	159 frames	12.6 MB	as Siege-Breaker Ogre, at 1.85 L
+# forecast	LA1	FORECAST	boss	Powder-Badger	159 frames	12.6 MB	as Siege-Breaker Ogre, at 1.85 L
+# forecast	LA1	FORECAST	boss	Battlement Gargoyle	159 frames	12.6 MB	as Siege-Breaker Ogre, at 1.85 L
+# forecast	LA1	FORECAST	boss	Skull-Banner Warchief	159 frames	12.6 MB	as Siege-Breaker Ogre, at 1.85 L
+# forecast	LA1	FORECAST	lord	Castellan Vane	159 frames	17.9 MB	as Siege-Breaker Ogre, at 2.2 L
+# forecast	LA1	FORECAST	whole	the frames 239.5 to 266.3 MB, 96.5 MB of them MEASURED	as sheets 292.7 to 325.5 MB
+# forecast	LA1	FORECAST	the land's own pack	the ground, the regulars, the elite forms and the named elites	as sheets 140.6 to 173.4 MB
+# forecast	LA1	FORECAST	level 1	the land's own pack and Giant Boar Raider, Siege-Breaker Ogre	as sheets 169.2 to 202.0 MB	with the flash made at the draw 121.1 to 141.5 MB
+# forecast	LA1	FORECAST	level 2	the land's own pack and Giant Gargoyle Hound, Brigand Quarrelmaster	as sheets 165.8 to 198.5 MB	with the flash made at the draw 118.8 to 139.2 MB
+# forecast	LA1	FORECAST	level 3	the land's own pack and Siege-Breaker Ogre, Fox Plunder-Rider, Powder-Badger	as sheets 186.9 to 219.7 MB	with the flash made at the draw 132.9 to 153.3 MB
+# forecast	LA1	FORECAST	level 4	the land's own pack and Brigand Quarrelmaster, Giant Battering Rammer, Battlement Gargoyle	as sheets 186.3 to 219.1 MB	with the flash made at the draw 132.5 to 152.9 MB
+# forecast	LA1	FORECAST	level 5	the land's own pack and Powder-Badger, Battlement Gargoyle, Siege-Breaker Ogre	as sheets 186.9 to 219.7 MB	with the flash made at the draw 132.9 to 153.3 MB
+# forecast	LA1	FORECAST	level 6	the land's own pack and Fox Plunder-Rider, Brigand Quarrelmaster, Skull-Banner Warchief	as sheets 186.9 to 219.7 MB	with the flash made at the draw 132.9 to 153.3 MB
+# forecast	LA1	FORECAST	level 7	the land's own pack and Battlement Gargoyle, Fox Plunder-Rider, Powder-Badger	as sheets 186.9 to 219.7 MB	with the flash made at the draw 132.9 to 153.3 MB
+# forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 186.9 to 219.7 MB	with the flash made at the draw 132.9 to 153.3 MB
+# forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 186.9 to 219.7 MB	with the flash made at the draw 132.9 to 153.3 MB
+# forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 193.3 to 226.1 MB	with the flash made at the draw 137.2 to 157.6 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 167.6 MB this ledger counts beside a land	361.0 to 393.7 MB of 300 MB	with the flash made at the draw 304.8 to 325.2 MB of 300 MB

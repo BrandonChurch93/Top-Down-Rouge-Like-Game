@@ -6,11 +6,12 @@ import type { Intent } from './intents';
 
 /** The places of the standard mapping (W3C Gamepad, "Standard Gamepad"): names of buttons, not numbers of the game. */
 export const PAD = { a: 0, b: 1, x: 2, y: 3, lb: 4, rb: 5, menu: 9, up: 12, down: 13, left: 14, right: 15 } as const;
-export const PAD_AXES = { leftX: 0, leftY: 1 } as const;
+export const PAD_AXES = { leftX: 0, leftY: 1, rightX: 2, rightY: 3 } as const;
 
 export interface PadLike { connected: boolean; axes: readonly number[]; buttons: readonly { pressed: boolean }[] }
 
-export interface PadRead { steer: { x: number; y: number }; intents: Intent[]; active: boolean }
+/** `aim`: the right stick's lean after the dead zone, nothing inside it (BALANCE-feel.md l.281: the radial dead zone "on both sticks"); the page's facing reads it (src/app/inputs/face.ts). */
+export interface PadRead { steer: { x: number; y: number }; aim: { x: number; y: number }; intents: Intent[]; active: boolean }
 
 /**
  * `ride`: the D-pad steers and LB and RB are no tabs. Elsewhere the D-pad and the stick (neutral-reset) move the focus.
@@ -39,13 +40,16 @@ export class PadReader {
       if (d > 0) { x /= d; y /= d; }
     }
     const active = len > 0 || pad.buttons.some((b) => b.pressed);
+    const ax = pad.axes[PAD_AXES.rightX] ?? 0;
+    const ay = pad.axes[PAD_AXES.rightY] ?? 0;
+    const aim = Math.sqrt(ax * ax + ay * ay) < dead ? { x: 0, y: 0 } : { x: ax, y: ay };
     if (this.back) {
       // A controller that comes back: a button or a lean held at that moment is no press and no focus step until
       // it has been at rest (the lead's ruling of Dec 2, 11:18 PM MT). It still steers: a hold is a hold.
       this.back = false;
       this.stickWas = len > 0 ? 1 : 0;
       this.was = pad.buttons.map((b) => b.pressed);
-      return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, intents, active };
+      return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, aim, intents, active };
     }
     if (fresh(PAD.menu)) intents.push({ kind: 'pause' });
     if (fresh(PAD.b)) intents.push({ kind: ride ? 'pause' : 'back' });
@@ -67,7 +71,7 @@ export class PadReader {
     // (neutral-reset)"): a stick that was leaning when a screen opened moves no focus until it has been at rest.
     this.stickWas = len > 0 ? 1 : 0;
     this.was = pad.buttons.map((b) => b.pressed);
-    return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, intents, active };
+    return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, aim, intents, active };
   }
   /** The controller went away: nothing is held any more, and what is held when it comes back is not fresh. */
   forget(): void { this.was = []; this.stickWas = 0; this.back = true; }

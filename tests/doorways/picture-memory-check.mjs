@@ -12,6 +12,9 @@
 // "Loaded per land and released": the run is then left and ridden again, and the proof holds when the bytes of
 // the ledger's group of the level's land are loaded with the run, given back when the run is left (the count of
 // textures given back is the group's files at least) and loaded again by the next ride with no second copy held.
+// Given back and loaded again are judged by the land's own files (tests/doorways/land-held.mjs): the textures
+// the page holds in the sizes that are the land's sheets' and no other picture's, all of them in the run, none
+// when it is left, as many as the files in the next ride, and their bytes the group's to the byte.
 // The menus' hold (the lead's ruling of Dec 3, 2026, 12:03 PM MT: a picture whose pack marks it `hold: "menus"`
 // is released when a land is loaded and loaded again when the menus stand): the same proof by the page's own
 // count, on a second page of each window. The count keeps the sizes of the textures held, and the pictures of
@@ -30,6 +33,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { BASE, LEDGER, MENUS, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
+import { heldOfFiles } from './land-held.mjs';
 
 ensureBuilt();
 const plan = planLine();
@@ -112,9 +116,15 @@ try {
     const landBytes = land.reduce((n, r) => n + r.bytes, 0);
     const of = `the ledger's group ${land[0]?.group ?? 'none'} of level ${m.level}: ${land.length} files, ${mb(landBytes)} MB`;
     say(land.length > 0 && m.run.liveBytes - m.title.liveBytes >= landBytes, `${name}: the land's sheets are loaded with the run (${mb(m.title.liveBytes)} MB held on the Title, ${mb(m.run.liveBytes)} MB in the run; ${of})`);
-    const freed = m.run.liveBytes - m.left.liveBytes;
-    say(land.length > 0 && m.left.runStands === false && freed >= landBytes && m.left.released - m.run.released >= land.length, `${name}: the land's sheets are released when the run is left (${m.left.released - m.run.released} textures given back, ${mb(freed)} MB${freed === landBytes ? ', the group to the byte' : ''}; ${mb(m.left.liveBytes)} MB held after)`);
-    say(land.length > 0 && m.again.runStands === true && m.again.liveBytes - m.left.liveBytes >= landBytes && m.again.liveBytes <= m.run.liveBytes && m.again.peakBytes < plan.dangerBytes, `${name}: the next ride loads the land again and holds no second copy (${mb(m.again.liveBytes)} MB held, ${mb(m.run.liveBytes)} MB in the first ride; the peak of the whole ${mb(m.again.peakBytes)} MB)`);
+    // The land is judged by ITS OWN FILES (tests/doorways/land-held.mjs): the textures held in the sizes that are
+    // the land's sheets' and no other picture's, each at its file's bytes. The page's whole held bytes do not
+    // tell it: the page makes textures of its own (the words) and lets them go in its own time (the third
+    // screens' agent's loader, Dec 4, 2026: the screen shown after the ride makes its lettering anew).
+    const [inRun, whenLeft, inNext] = [m.run, m.left, m.again].map((snap) => heldOfFiles(snap, land, rows));
+    const whole = land.length > 0 && inRun.told === land.length;
+    const freed = inRun.bytes - whenLeft.bytes;
+    say(whole && m.left.runStands === false && inRun.textures === land.length && whenLeft.textures === 0 && freed === landBytes && m.left.released - m.run.released >= land.length, `${name}: the land's sheets are released when the run is left (${m.left.released - m.run.released} textures given back; of the land's own ${inRun.told} sizes ${inRun.textures} textures held in the run and ${whenLeft.textures} after, ${mb(freed)} MB${freed === landBytes ? ', the group to the byte' : ''}; ${mb(m.left.liveBytes)} MB held after, of files and of the page's own)`);
+    say(whole && m.again.runStands === true && inNext.textures === land.length && inNext.bytes === landBytes && m.again.liveBytes <= m.run.liveBytes && m.again.peakBytes < plan.dangerBytes, `${name}: the next ride loads the land again and holds no second copy (${inNext.textures} textures of the land's own sizes, ${mb(inNext.bytes)} MB; ${mb(m.again.liveBytes)} MB held in all, ${mb(m.run.liveBytes)} MB in the first ride; the peak of the whole ${mb(m.again.peakBytes)} MB)`);
     // The menus' hold, by the page's own count, on a page of its own (the lines above stay as they were). The
     // page shows only what a screen asks, so the menus are made to stand: every moment that has a layout
     // (window.game.moments(), no list typed here) is shown, all of them in the first window and the first
