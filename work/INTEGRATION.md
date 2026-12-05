@@ -1274,3 +1274,14 @@ The floors' builder's probe found the rules' bodies at other places in the uprig
 What would be a fault, and is held: one window and one seed giving two rides.
 
 `tests/sim/integration/window-own-ride.test.ts` (4 tests, real modules, every window of the table of `BALANCE-feel.md` l.55, the bed's first seed, no input): each window lays a body before the level ends; each ride made twice hashes the same at every tick with every body at the same place; any two windows have bodies at other places and another hash; every first body is laid outside its own window. No code moved for it: it was green when written (MEASURED: 4 of 4).
+
+## The join of T48 run whole, and T49's words with the field zoom's door (`agent/contract-t49`; Dec 5, 2026, 1:28 PM MT)
+
+THE JOIN'S WHOLE RUN (the lead's order of 11:54 AM MT), MEASURED on `refs/heads/trial/t48` `98c31bf066807e97d26aa4d96061d89ae910d6db` in a worktree of exactly that sha, node_modules by `npm ci`, niced, alone: `npm test` 11:59:33 AM to 1:02:58 PM MT, exit 1; 1,374 files, 1,373 passed, 1 failed; 22,484 tests: 22,360 passed, 1 failed, 6 expected fail, 102 skipped, 15 todo; 3,788.75 s. The one red is of this machine and not of the join: `tests/world/kit/ui_kit.portraits.test.ts` l.117 reads `references/approved/MANIFEST.sha256`, which this sparse checkout left out (`ENOENT`); with that one file in place the file alone is 6 of 6 (1:03:14 to 1:03:24 PM), and the lead's own 6 of 6 of 12:30 PM stands beside it. So 0 failed is not measured as one run. `npm run build` 1:03:28 to 1:03:51 PM: exit 0, 3,720 files, 133,500,944 bytes, outside addresses 0, the font's licence text aside (2 addresses, counted as the licence's). The run worktree's sparse list holds that one file of `references/` from here on (the lead's ruling of 12:30 PM MT). T48 landed at 1:14 PM MT as main `c2535c66`.
+
+T49's words (the README of `src/sim/contract/`, "The words of T49"): a barrier's `what`, `from` and the event `barrierEnded`; a shot's `mouth` and `flown`; `BossFight.entryMarks`; `WorldPainter.wholeOverFoes`; the item of a raised solid with `WorldItem.lanedAt` and `what`. Nobody writes or reads them at this cut but the stub field.
+
+The field zoom (the README's last section): `fieldZoomStart`, `fieldZoomChoices`, `RunStart.fieldZoomStart`, tick 0 made at the start value, `crowdInBase`. STATED, not measured here: that the rider's rule reads the two doors (it is built on `agent/rider-field-zoom`), that the data carries the two settings (addendum 032), that the app gives the key.
+
+PICKS new in this section: `events.ts`, `barrierEnded` an event and not the barrier kept in the list; `types.ts`, `BARRIER_ENDS` two words for an early end (`game-plan/boss-cards/LA1-borderland-keep.md` l.122); `state.ts`, `crowdInBase`'s rectangle is closed.
+
