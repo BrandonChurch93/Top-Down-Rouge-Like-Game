@@ -3,6 +3,109 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE LANE'S CHEVRONS, THE THIRD SHEET: the sharp shape, the crossing in three ways, the Cut-in's near two (Dec 5, 2026, 3:54 PM MT)
+
+The lead, 3:13 PM MT: "(4) YES: sharp and notched as the approved FX6-2 and FX6-4 show (a pointed tip, a notched
+tail, the arms ends cut, the lighter edge inside the fill), red first. The dark surround STAYS ... (2) D2: ... on a
+lane too short for the step the two stand as near as their surrounds let; say on the sheet from which lane length
+the full step holds, and show the Cut-in at tell 0, 50 and 100 ... (3) THE SWEPT WASH: NO, dropped ... PICK 63
+comes out with it. AND U2 ...: 17 pale arrows across the whole window is the brightest thing on the field ... THE
+THIRD SHEET lays on the crossing, in the sharp shape, the whole window and the 100 percent row, wide and upright:
+(a) the whole train as built, (b) the train in groups of three with a gap as long as a group, (c) the lead three
+alone ...; under each the count of pieces in the window and the lanes share of pixels. ... The reduced-motion step
+(settings l.103) as a line of words on that sheet (what you will build), no build."
+A SHEET TO THE LEAD FIRST: NOT a hand-in. NOTHING IS WIRED. THE LEVER (CHEVRON.filled) STANDS AT OPEN.
+
+OWNED: my mail of the estimate was stamped "3:21 PM MT" and sent before 3:19 PM by the clock: A STAMP AHEAD OF
+THE CLOCK. The estimate was 5:45 PM MT.
+
+WHAT IS BUILT, each red first, each a rev (branch agent/world-marks-dense, over fd6cb17a, the second sheet):
+- 58e9b9a2 THE SWEPT WASH IS OUT, PICK 63 with it (CHEVRON.sweptOf and its word gone). RED on fd6cb17a: 6 failed,
+  26 passed of 32 (tests/world/marks/chevron-look.test.ts).
+- 22cfbee7 THE SHARP SHAPE (PICK 64, the lead's ruling (4); the approved FX6-2, FX6-4): a filled chevron is two
+  straight arms that meet in a point, a notch behind, each arm's end cut along the lane; the body the bright at
+  CHEVRON.fillOf, a pale line of the rim's breadth at full strength inside the outline, the dark surround at the
+  weight it has today outside, mitred. No part is round. RED on 58e9b9a2: 33 failed, 1 passed of 34
+  (chevron-sharp.test.ts). The round shape's 16 tests were taken out of chevron-look.test.ts and its last two
+  written anew (said in its header): the round filled chevron of the second sheet is no longer built.
+- ea82c378 THE NEAR TWO (PICK 65, the ruling's (2)): a lane's filled two stand a step apart only where the lead
+  then still travels CHEVRON.runOf steps in the tell; on a shorter lane the second's surround's front stands on
+  the back of the first's. A train is not touched. RED on 22cfbee7: 7 failed, 4 passed of 11 (chevron-near.test.ts).
+- 670b49dc THE THREE WAYS BY NAME (PICK 66: what the gap measures; CHEVRON.groupOf, asThrees, asLead): (a) the
+  whole train, (b) threes: CHEVRON.groupOf a step apart, then bare lane as long as the group from its lead point
+  to its hindmost arm ends, (c) the lead groupOf alone. Names for the sheet's page only: the plain words and the
+  lever are not touched. RED on ea82c378: 11 failed, 4 passed of 15 (chevron-ways.test.ts). SAID: before the
+  painter was touched I added a `want.length > 0` check to that file, because its per-lane tests would have been
+  green for nothing on a lane that asked no chevron.
+- a7b5babe THE BODY REACHES UNDER ITS EDGE (CHEVRON.fillUnder), found on this sheet's first stills: at 8 times
+  single pixels of the floor showed between a chevron's body and its lighter edge, four or five to a chevron.
+  RED on 670b49dc: 13 failed of 13 (the number not yet named); with the number named and the painter untouched
+  12 failed, 1 passed (chevron-seam.test.ts; ONE tidying edit after the red, said in its header). On the re-shot
+  stills I find none at the same spot at 8 times. With it the tools: dev/chevron-still.mjs `--ways`,
+  dev/chevron3-sheet.py.
+- this commit: the sheets, dev/chevron3-fill.py (the strip of body strengths), the two lists of faults
+  (dev/chevron3-faults-crossing.txt, -cutin.txt), the sheet tool's titles and words.
+
+MEASURED on this commit's code (3:52 to 3:53 PM MT, alone on the machine, niced): tsc 0; the quick list (tests/world/marks, tests/scenes/level/standins.test.ts,
+tests/world/floors/walls.test.ts, tests/sim/cards/outside-rides.test.ts): 55 files, 1,524 passed, 0 failed, 0 skipped.
+THE WHOLE `npm test` AND `npm run build`: NOT RUN (a sheet, not a hand-in). The last whole run stands on 5e681017.
+A red a whole run would find outside the quick list is NOT EXCLUDED: src/world/marks/chevrons.ts, paint.ts and
+numbers.ts changed, and of the files that draw a lane only tests/world/marks and the three named beside it ran.
+
+THE SHEETS (assets-src/marks/proof/, each under 3 MB, each LOOKED AT by me whole before the mail):
+`Dusk Knight - Marks lane chevrons third sheet <what> on main c2535c66 - <W>x<H>.png`:
+crossing whole window wide 2254x2642 (2,512,153 B) and upright phone 1899x2642 (2,313,644 B); crossing 100
+percent row wide 2368x2642 (2,369,515 B) and upright phone 2498x2642 (1,882,072 B); Cut-in near two wide
+2869x1929 (1,399,206 B) and upright phone 2707x2022 (1,606,031 B); body strengths wide 2217x882 (246,930 B).
+The crossing is two sheets a window because one sheet of both rows was 4.1 MB (wide) and 3.4 MB (phone).
+EVERY PAIR SET SIDE BY SIDE DIFFERS, MEASURED by the sheet's script (differ.py; it refuses an equal pair):
+171 pairs on each wide crossing sheet, 210 on each phone one, 36 on each Cut-in sheet, 3 on the strip. The
+script REFUSED the first crossing sheets: at the entry the three ways are ONE picture pixel for pixel (wide to
+the tell 25, phone to the tell 20; (b) and (c) one picture at wide 30, phone 25 and 30). Those are shown ONCE and
+said so under the picture; that is fault X3, not a tool's slip. The figures: proof/chevron3-sheet-read.txt.
+
+READ FROM THE STILLS (the tool's figures: STATED, no test holds them): pieces in the window and the chevrons'
+share in 100 of the lane's pixels, at the tell 50 / 75 / 100 of 100:
+  wide   (a) 8, 7.8 / 12, 12.6 / 16, 15.9    (b) 5, 5.3 / 8, 7.8 / 9, 8.6     (c) 3, 3.2 / 3, 3.2 / 2, 1.9
+  phone  (a) 9, 8.1 / 14, 12.7 / 17, 16.1    (b) 6, 5.7 / 9, 8.5 / 10, 9.3    (c) 3, 2.9 / 3, 2.9 / 2, 1.7
+The lead point goes 26.6 px a tick on the wide window, 33.8 on the phone; the crossing's tell is 90 ticks.
+THE CUT-IN (1.50 L long): the lead point at 0.82, 1.36 and 1.86 L along at the tell 0, 50, 100: it travels 1.05 L,
+84 px on the wide window (1.9 px a tick), 101 px on the phone (2.4); the two are 16.3 in 100 of the lane's
+pixels; the tell is 43 ticks. THE FULL STEP HOLDS FROM A LANE 2.13 L LONG (a probe of the painter's law on a lane
+as broad as the Cut-in's: STATED; chevron-near.test.ts holds the law, not this figure); the Cut-in is the one
+Charge lane laid, so a lane's two a full step apart are on no sheet in the sharp shape.
+THE BODY'S STRENGTH (the strip, CHEVRON.fillOf set by hand for the stills and set back): 0.35 stands 71 levels of
+255 off its edge, 0.55 (as built) 49, 0.75 27.
+
+THE REDUCED-MOTION STEP (settings l.103), WORDS ONLY, NOT BUILT: the chevrons do not slide; the lead point stands
+at the place it has at 0 in 100 of the tell, then at 50, then at 90, each held until the next (the three numbers
+read from the settings by name), and at release the strike is the whole fill at the same event as with motion.
+No strength changes at a step. One law for the lane's two and for the train in whichever way is ruled. The word
+of reduced motion is the scene's to hand (one line for kit/REQUESTS.md).
+
+WHAT A FRESH EYE WOULD FAULT (no number, rule 6; the whole lists are on the sheets):
+crossing: X1 loud: (a) still a band of arrows right across the screen; (b) about half of it; (c) never more than
+three. X2 empty: (c) leaves the crossing bare behind its three for the last half of the tell, against l.115
+"moving chevrons cover the crossing". X3 the entry is the same sight in all three. X4 does not match the
+approved: FX6-4's edge is ivory with a red glow and no dark surround (the surround is ruled to stay). X5 NOT SEEN
+IN MOTION. X6 a chevron comes in whole at the attacker's end where that end is in the window: not shown.
+X7 stepped slanted lines at 300%. X8 bodies hide little, and the stand-ins are few. X9 cost (probe): a sharp
+filled chevron is 70 of the painter's parts; on a 24 L crossing at release (a) 1,050, (b) 630, (c) 210.
+Cut-in: N1 the travel is small (1.05 L in 43 ticks). N2 near one another the two read as ONE double arrow.
+N3 the full step is never worn in land 1. N4 the maker stands on the two at the tell's first tick. N5 loud on a
+lane 1.50 L long. N6 the edge against the approved. N7 the first half of the lane never wears a chevron's point.
+
+QUESTIONS, each with my pick: (i) which way on a crossing: MY PICK (b). (ii) CHEVRON.fillOf: MY PICK stays 0.55.
+(iii) a clip of (b) and (c) with the camera still, on the lead's word: none made.
+
+PICKS (in the code, each marked with its line; I list none in work/PICKS.md before the lead's word): 61 the
+train, 62 the filled size and the lever, 64 the sharp shape, 65 the near two, 66 what the threes' gap measures;
+CHEVRON.fillUnder is a named number of the same look. PICK 63 is OUT.
+NOT DONE: the reduced-motion step; the wiring (the way from the data's table, ENEMIES-behaviours.md l.48, handed
+by the scene: one line for kit/REQUESTS.md once the look is ruled); a clip; the Bolt's track (next, red first).
+Takes: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3; working minutes 3,504 at this writing.
+Free space after the stills were deleted: 4.1 GB (df).
+
 ## THE LANE'S CHEVRONS, THE SECOND SHEET: the train, the two looks behind one lever, the swept wash (Dec 5, 2026, 3:08 PM MT)
 
 The lead, 12:43 PM MT: "QUESTION 1 YES: the train on a crossing ..., red first, the second Stampede sheet.

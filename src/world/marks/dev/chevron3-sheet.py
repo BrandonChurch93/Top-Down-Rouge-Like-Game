@@ -59,7 +59,9 @@ STRONG = 40
 PIECE_PX = 12
 MOST_BYTES = 2_900_000
 GUTTER = 12
-LABEL = 52
+# The most lines of a title and of the words under a picture: the tool writes no sheet that would cut words off.
+TITLE_MOST = 4
+LINES_MOST = 9
 PANEL = 640
 PANEL_MOST = 5200
 # A crossing's cut at 100%, in L along the lane and across it; the margin about a short lane, in L.
@@ -322,7 +324,7 @@ def main(argv):
 
         def where(n):
             c = chev["filled"][n]
-            return f"the lead point {c['point']:.2f} L along the lane ({(c['point'] - chev['filled'][shares[0]]['point']) * ppl:+.0f} px from the tell {shares[0]}), {count('filled', n)}" if c else "no chevron"
+            return f"the lead point {c['point']:.2f} L along the lane ({(c['point'] - chev['filled'][shares[0]]['point']) * ppl:+.0f} px from the tell {shares[0]}); the two are {c['px'] / lane_px * 100:.1f} in 100 of the lane's pixels" if c else "no chevron"
 
         rows.append([(big(pic["filled"][n], tight), f"{BIG * 100}%, tell {n} in 100 run: THE FILLED TWO, NEAR: {where(n)}") for n in shares])
         rows.append([(cut(pic["filled"][n], tight), f"100%, tell {n}: THE FILLED TWO: {where(n)}") for n in shares] + [(cut(today[n], tight), f"100%, tell {n}: TODAY (way B's band)") for n in todays if n in shares and n == half])
@@ -392,7 +394,7 @@ def main(argv):
         words += f" AGAINST THE BARE FLOOR at the tell {half}: today's band {band[0]} px, {band[1]:.0f} levels of 255 on the mean; " + "; ".join(f"{NAME[look][:3]} {paint[look][0]} px, {paint[look][1]:.0f} levels" for look in looks) + "."
     else:
         c = chev["filled"]
-        words += "THE FILLED TWO: " + "; ".join(f"tell {n}: " + (f"the lead point {c[n]['point']:.2f} L along the lane from its first end, the hindmost paint {c[n]['tail']:.2f} L, {count('filled', n)}" if c[n] else "none") for n in every) + "."
+        words += "THE FILLED TWO: " + "; ".join(f"tell {n}: " + (f"the lead point {c[n]['point']:.2f} L along the lane from its first end, the hindmost paint {c[n]['tail']:.2f} L, {c[n]['px'] / lane_px * 100:.1f} in 100 of the lane's pixels (the two's surrounds touch: they hang together as one piece)" if c[n] else "none") for n in every) + "."
         if "filled" in step:
             s = step["filled"]
             words += f" THE TRAVEL: the lead point goes {s[3]:.2f} L ({s[3] * ppl:.0f} px) from the tell {s[1]} to the tell {s[2]}, {s[0]:.1f} px a tick; the tell is {run} ticks."
@@ -409,27 +411,37 @@ def main(argv):
                 say(line.strip(), small, 3)
 
     grid_w = max(sum(im.width for im, _ in cells) + GUTTER * (len(cells) - 1) for cells in rows)
-    top = 66
+    width_px = GUTTER * 3 + grid_w + PANEL
+    title = wrap(arg(argv, "--title", f"The lane's chevrons, the third sheet, {part}, {land}, {window}"), head, width_px - GUTTER * 2)
+    if len(title) > TITLE_MOST:
+        raise SystemExit(f"{who}: the title is {len(title)} lines, more than {TITLE_MOST}")
+    top = 18 + len(title) * 24
     y = top
     lay = []
+    k = 0
     for cells in rows:
         x = GUTTER
         tall_ = max(im.height for im, _ in cells)
+        said_ = []
         for im, said in cells:
-            lay.append((im, said, x, y))
+            k += 1
+            words_ = wrap(f"{k}. {said}", small, im.width)
+            if len(words_) > LINES_MOST:
+                raise SystemExit(f"{who}: the words under picture {k} are {len(words_)} lines, more than {LINES_MOST}")
+            said_.append(words_)
+            lay.append((im, words_, x, y))
             x += im.width + GUTTER
-        y += tall_ + LABEL + GUTTER
-    width_px = GUTTER * 3 + grid_w + PANEL
+        y += tall_ + 6 + max(len(q) for q in said_) * 16 + GUTTER
     height = max(y, top + ty + GUTTER)
     sheet = Image.new("RGB", (width_px, height), PAPER)
     pen = ImageDraw.Draw(sheet)
-    for q, part_ in enumerate(wrap(arg(argv, "--title", f"The lane's chevrons, the third sheet, {part}, {land}, {window}"), head, width_px - GUTTER * 2)[:2]):
+    for q, part_ in enumerate(title):
         pen.text((GUTTER, 10 + q * 24), part_, fill=INK, font=head)
     sheet.paste(panel.crop((0, 0, PANEL, ty)), (GUTTER * 2 + grid_w, top))
     # The words stand UNDER each picture.
-    for k, (im, said, x, yq) in enumerate(lay):
+    for im, words_, x, yq in lay:
         sheet.paste(im, (x, yq))
-        for q, part_ in enumerate(wrap(f"{k + 1}. {said}", small, im.width)[:3]):
+        for q, part_ in enumerate(words_):
             pen.text((x, yq + im.height + 3 + q * 16), part_, fill=INK, font=small)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     sheet.save(out, optimize=True)
