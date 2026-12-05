@@ -3,6 +3,32 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE GUST'S SETTLE: THE HAND-IN's whole run on the union with main c2535c66 (T48 landed) (Dec 5, 2026, 2:33 PM MT)
+
+The lead, 1:19 PM MT: "T48 LANDED at 1:14 PM MT: main = c2535c667522c30a533a7c697ab913909764f26d ... MERGE
+this main into your branch ...; nothing here asks you to stop a run in progress ... A T49 hand-in is ONE sha
+that holds this main, with its whole run said as it is."
+
+- THE FIRST WHOLE RUN, STOPPED BY ME: started 1:06 PM MT on e1d36405 (the union with main 1fe21cdc), stopped
+  at 1:20 PM MT, 14 minutes in, no red met till then: a run on a union that the hand-in would not be. NOT a
+  measure of anything.
+- 5e68101764ee07a70d34197e13d6bef17bbcccf0: the merge of main c2535c66 into e1d36405 (fetched first; no file
+  of my folders in the merge; no change of package.json). Pushed and read back by ls-remote.
+- MEASURED on 5e681017, each alone on this machine (nothing beside it; gc off):
+  - 1:22 PM MT: tsc --noEmit 0; the quick list (tests/world/marks, tests/scenes/level/standins.test.ts,
+    tests/world/floors/walls.test.ts, tests/sim/cards/outside-rides.test.ts) 49 files, 1,404 passed, 0 failed.
+  - THE WHOLE `npm test` (niced, GIT_NO_LAZY_FETCH=1), 1:22 PM to 2:28 PM MT: exit 0 (the plan's values'
+    check and tsc 0 are its first two steps); 1,379 files: 1,379 passed, 0 failed, 0 skipped; tests 22,432
+    passed, 0 failed, 6 expected fail, 101 skipped, 15 todo; 3,954 s. NO RED FILE.
+  - `npm run build`, 2:29 to 2:32 PM MT: exit 0; dist/ holds 3,720 files, 133,504,739 bytes.
+  - Free space after both: 3.2 GB.
+- THE HAND-IN is the commit of this section: it differs from 5e681017, the sha of the run, by this report
+  file alone.
+- NOT REMADE on c2535c66: the two sheets and the two clips (made from 33ab6f23, on main 1fe21cdc, as their
+  names say; the merge moved no file of the painter). NOT SEEN AT SPEED by me: the clips (four frames of the
+  wide one looked at). NOT WIRED: the scene's piece waits on the lead's look.
+- Working minutes: 3,422 at 2:32 PM MT. Takes: 0 made, 0 kept.
+
 ## THE GUST'S SETTLE, RULED: two children (the carried front on a named third, PICK 60; the band rests and thins), their sheet and clips (Dec 5, 2026, 1:06 PM MT)
 
 The lead, 12:11 PM MT, on the settle's first sheet (15bdf057) and its two clips: "(1) YES: the carried front
