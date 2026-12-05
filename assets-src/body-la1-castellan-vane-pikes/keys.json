@@ -1,0 +1,18 @@
+{
+ "what": "Castellan Vane's pike row (game-plan/ENEMIES-lords.md, V3 Pike Wall: \"Paint a separate pike row rising, standing and sinking\"). The part is ONE CLUMP of five pikes; the laying code sets clumps side by side along the row (the lead, Dec 5, 2026, 7:16 AM MT: \"THE CLUMP AS THE PART, laid by code side by side: YES for a run that lies across the window\").",
+ "sheet": "original/t1_look.png",
+ "figures": ["rise-1", "rise-2", "rise-3", "stand-1"],
+ "canvas": {"width": 400, "height": 900, "footX": 200, "footY": 800},
+ "groundY": 762,
+ "groundSay": "The ground line of the take, read by eye at 300 percent: where the five shafts go into the chips (the take's y 762; the collar of chips lies from about 728 to 808, so a little under half of it lies behind the line and the rest before it). It is the part's anchor: the row's spine. To undo: this number.",
+ "yardRow": 20,
+ "yardSay": "The four figures are held to ONE scale by the pitch of their five pikes, measured on the row this many px over the ground line; a figure whose pitch parts from the standing figure's is scaled by the share.",
+ "sets": {"rise": ["rise-1", "rise-2", "rise-3"], "stand": ["stand-1"]},
+ "setsSay": "The sinking is the rise's three keys from last to first: not painted anew, so not a set of its own.",
+ "ground": {
+  "rise-1": "the front half of the collar of broken paving lies before the ground line",
+  "rise-2": "the front half of the collar of broken paving lies before the ground line",
+  "rise-3": "the front half of the collar of broken paving lies before the ground line",
+  "stand-1": "the front half of the collar of broken paving lies before the ground line"
+ }
+}

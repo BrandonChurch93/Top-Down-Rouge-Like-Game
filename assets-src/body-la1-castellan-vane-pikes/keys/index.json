@@ -1,0 +1,70 @@
+{
+ "sheet": "original/t1_look.png",
+ "canvas": {
+  "width": 400,
+  "height": 900,
+  "footX": 200,
+  "footY": 800
+ },
+ "groundY": 762,
+ "keys": {
+  "rise-1": {
+   "box": [
+    41,
+    638,
+    372,
+    850
+   ],
+   "factor": 1.0775,
+   "pitchPx": 57.37,
+   "highPx": 162,
+   "underPx": 50,
+   "widePx": 331
+  },
+  "rise-2": {
+   "box": [
+    40,
+    433,
+    360,
+    849
+   ],
+   "factor": 1.0338,
+   "pitchPx": 57.38,
+   "highPx": 367,
+   "underPx": 49,
+   "widePx": 320
+  },
+  "rise-3": {
+   "box": [
+    42,
+    275,
+    358,
+    846
+   ],
+   "factor": 0.9935,
+   "pitchPx": 57.38,
+   "highPx": 525,
+   "underPx": 46,
+   "widePx": 316
+  },
+  "stand-1": {
+   "box": [
+    42,
+    81,
+    359,
+    847
+   ],
+   "factor": 1.0,
+   "pitchPx": 57.38,
+   "highPx": 719,
+   "underPx": 47,
+   "widePx": 317
+  }
+ },
+ "reference": {
+  "heightPx": 719,
+  "say": "the standing clump from its ground line to its tallest tip, on the canvas"
+ },
+ "clumpPitchPx": 286.9,
+ "clumpPitchSay": "five times the pitch of the standing clump's pikes: clumps laid this far apart stand as one even row"
+}
