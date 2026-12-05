@@ -2,6 +2,85 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 6:20 PM MT: B DROP 1, the whole run alone on the cut's head (trial/t42 4948a563)
+
+Branch agent/rider-field-drop = ef048047 + the merge b4ebced2 of origin/trial/t42 4948a563 (no conflict; the
+merge commit carries the trailer). It holds the trays' rev f78f7d8c (in the cut), B PART 1 dba69c81 (a part is no
+body to the mount), b0f45399 (red first, 3 red of 4) and 5942ce9c (field.drop handed a part lays nothing).
+src/data/MANIFEST.json: not moved by me (git diff 4948a563 b4ebced2 names only my paths and the report).
+
+MEASURED, the whole run ALONE on b4ebced2 in the second clone (nice -n 15), 5:39:08 PM to 6:19:53 PM MT; beside it
+I read and edited R125's files in the other clone and used git, and ran no test, no tsc, no build and no node:
+- `npm test`: plan-values and tsc 0; vitest 1,092 files: 1,087 passed, 5 failed; tests 17,205 passed, 16 failed,
+  6 expected fail, 78 skipped, 15 todo (17,320); 2,433.94 s.
+- THE 5 RED FILES, 16 tests, are the five the lead named at 5:50 PM as the bare cut's own pictures, cured by the
+  join 5e31edd5 and not counted: tests/world/sheets/held.test.ts (1), tests/world/sheets/passed.test.ts (1),
+  tests/world/kit/ui_kit.test.ts (1), tests/world/kit/ui_kit.side.test.ts (1), tests/ui/paint-hold-ride.test.ts
+  (12). No other file red; none of mine.
+- `npm run build`: exit 0 (6:20:11 PM MT).
+PICKS: 0 new. NOT DONE: no run on the joined head 5e31edd5 (not owed, the lead's mail of 5:50 PM).
+
+## Dec 4, 2026, 4:43 PM MT: B DROP 1 (field.drop handed a part lays nothing) and the two stills (iPad, sideways phone)
+
+Branch agent/rider-field-drop = the trays' rev f78f7d8c + the merge 7f16ce73 of B PART 1 (6bb906c7: dba69c81 and
+its report entry; the report's two top entries kept both, newest on top) + b0f45399 + 5942ce9c.
+
+- b0f45399, RED FIRST: tests/sim/field/drop-part.test.ts, 4 tests. MEASURED before the mend: 3 red of 4 (a Light
+  part laid a gem; an Elite part laid a gem; a part said to carry gold laid a coin). The control (a body with
+  those words at that place leaves its gem, an elite its gem and pouch) green before and after.
+- 5942ce9c, THE MEND: src/sim/field/index.ts, field.drop: form 'part' returns with 'helper', 'giant', 'boss' (after
+  the reservations are lifted, as for those). The lead's word of 4:38 PM quoted in the comment, his and not a pick.
+- MEASURED on 5942ce9c: tsc 0; quick list (rider, field, contract, loop) 110 of 110 files, 1,728 passed, 0
+  failed, 4 expected fail (ended 4:42 PM; beside it a build for the stills ran in the second clone).
+- NOT DONE: the whole run (owed on the next cut's head, origin/trial/t42, once pushed: the lead's mail of 4:39 PM).
+
+THE STILLS (side branch agent/rider-field-still dbc26bfd, tests/sim/rider/still/, never to land):
+- tray-on-s600-ipad.jpg (2048 x 1536): LA1.3, seed 0, steered straight up, step 600, the iPad's own view by the
+  app's windowView under the bar (w 20.78, h 15.59 L, hudTop 3.207, hudTray 4.019), cap row ipad.
+- tray-on-s540-phoneSideways.jpg (2556 x 1179): the same ride in the sideways phone's own view (w 26.50, h 12.23
+  L, hudTop 2.940, hudTray 3.702), cap row phone, step 540 (at step 555 a level-up opens in this window).
+- Made by `npm run view` in the second clone on 127fea87 from replays written by a throwaway test (not committed).
+- SEEN (by eye, not counted): in both, the knight stands at the north gate, whole, under the foot of the two rows
+  of slots; above the wall the outside ground is painted to the window's top (ruins, flagstones), no void; the
+  tray lies over the outside ground and ends just above the wall's top, not over the knight. The painted iron gate shows.
+
+## Dec 4, 2026, 4:37 PM MT: B PART 1, a part is no body to the mount (the lead's order of 4:08 PM)
+
+Branch agent/rider-field-part, over f322eb73 (not over the trays' rev: the order names f322eb73).
+
+- 289f806c, RED FIRST: tests/sim/rider/stand-part.test.ts, 7 tests. MEASURED before the mend: 5 red of 7
+  (`expected 'small' to be 'none'`; a Light part slowed him to speed times rider_small_crowd_mult; an Elite part
+  slid him at rider_heavy_block_mult, no part of his speed toward it). The two green before the mend are the
+  bodies with those words (unchanged) and the control.
+- dba69c81, THE MEND: src/sim/rider/stand.ts, standOf: `if (form === 'part') return 'none'` before every other
+  reading; the ruling is quoted in the comment as the lead's, not a pick. One line of code.
+- The cases: a part with the word Light and one with Elite, both none; every class word standOf reads, for a part
+  of the enemies and of the boss, none; a body with those words unchanged (Light small, Elite heavy, by word or by
+  form, a child Light small); riding: no slowing (Light), no slide (Elite), and for every word his step whole on
+  every tick until he is through the part; the control: the same circle at the same place with the form of a
+  body slows him (Light) and is slid round (Elite).
+- standOf's readers, all mended by the one line: src/sim/rider/index.ts l.622 (the bodies about his step), l.712
+  and l.818 (the solid inside and the shove, 'solid' only), l.1165 (the mount's bump); way-out.ts l.225, l.275,
+  l.317.
+
+OTHER LINES OF MINE THAT READ A PART'S CLASS WORD (STATED, read):
+1. src/sim/field/index.ts l.553, the keg: a part takes its owner's pair (the enemies' the elite's, the boss's the
+   boss's), but one whose word is Lord takes the lord's. Light and Elite read the same there: the staff's own
+   word moves nothing.
+2. src/sim/field/index.ts l.936, field.drop: the gem's name is `xp_<word>` for a body that is no elite by form.
+   Handed a part with the word Light it would lay an xp_light gem (with Elite an xp_elite gem: that setting
+   stands). STATED: the enemies never hand it a part (src/sim/enemies/index.ts paysNothing, and `!isPart(e)` at the
+   clearing). Not changed. My pick if asked: a part returns at the top of drop, red first.
+3. src/sim/rider/index.ts l.596, kindOf: a hit whose maker's word is Lord is a lord's. A part with Light or Elite
+   reads as before (a tell of the enemies).
+Not reading it: the camera and the trays (no body read), the shove (standOf alone), land() l.1320 (form 'boss').
+
+MEASURED: tsc 0; quick list (tests/sim/rider, field, contract, loop) on dba69c81: 108 of 108 files, 1,646 passed,
+0 failed, 4 expected fail (ended 4:36 PM). On a local union of dba69c81 with origin/agent/elites 66ce5b5b (second
+clone, never pushed; merge clean): tsc 0; the elites' case "to the rider's mount it is no body: it never blocks
+riding ..." green; in that file 1 other red, "a hit marked with Smite lands on it plain ..." (not the mount's;
+the elites' and the weapons' matter). No whole run (the order: it rides the elites' hand-in with its whole run).
+src/data/MANIFEST.json not moved. PICKS: none new.
 ## Dec 4, 2026, 4:33 PM MT: B TRAY 2, the showcase windows' own trays in the rider's tests (over the screens' rev)
 
 Branch agent/rider-field-trays. Holds f322eb73 (B ROOM 2 and 3; holds trial/t41 19c2c122, so main a5415529), the merge
