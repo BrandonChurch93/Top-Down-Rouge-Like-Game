@@ -12085,6 +12085,80 @@
       "coins"
     ]
   },
+  "runnerStrongerSpill": {
+    "byLand": {
+      "LA1": {
+        "event": "cart_thump",
+        "same": false,
+        "settings": {
+          "coins": "fox.cart_thump.coins"
+        }
+      },
+      "LA2": {
+        "attack": "Shrine Swing",
+        "same": true,
+        "settings": {
+          "coins": "hart.spill.coins",
+          "pouches": "hart.spill.pouches"
+        }
+      },
+      "LA3": {
+        "attack": "Sea-Chest Swing",
+        "same": true,
+        "settings": {
+          "coins": "smuggler.spill.coins",
+          "pouches": "smuggler.spill.pouches"
+        }
+      },
+      "LA4": {
+        "event": "sledge_thump",
+        "same": false,
+        "settings": {
+          "coins": "goldthief.sledge_thump.coins"
+        }
+      },
+      "LA5": {
+        "event": "fishtail",
+        "same": false,
+        "settings": {
+          "coins": "sled.fishtail.coins"
+        }
+      },
+      "LA6": {
+        "event": "whip",
+        "same": false,
+        "settings": {
+          "coins": "tithe_rider.whip.coins"
+        }
+      },
+      "LA7": {
+        "event": "coffer_thump",
+        "same": false,
+        "settings": {
+          "coins": "horsethief.coffer_thump.coins"
+        }
+      },
+      "LA8": {
+        "event": "lid_slam",
+        "same": false,
+        "settings": {
+          "coins": "chariot.lid_slam.coins"
+        }
+      }
+    },
+    "card": "R4",
+    "field": "Recovery",
+    "order": [
+      "LA1",
+      "LA2",
+      "LA3",
+      "LA4",
+      "LA5",
+      "LA6",
+      "LA7",
+      "LA8"
+    ]
+  },
   "splitterChildren": {
     "count": 2,
     "setting": "splitter_children",

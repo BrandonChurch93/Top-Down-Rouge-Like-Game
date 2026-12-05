@@ -27,6 +27,7 @@ import { readEliteTrimNumbers, EliteTrimNumberError } from './elitetrimnumbers.m
 import { readBestiaryWords, BestiaryWordError } from './bestiarywords.mjs';
 import { readBestiaryClasses, BestiaryClassError } from './bestiaryclasses.mjs';
 import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
+import { readRunnerStrongerSpill, RunnerStrongerSpillError } from './runnerstrongerspill.mjs';
 import { readUnlocks, UnlockError } from './unlocks.mjs';
 import { readPicks, PickError } from './picks.mjs';
 import { readWordPicks, WordPickError } from './wordpicks.mjs';
@@ -506,6 +507,25 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
+  // What the stronger Runner's own card spills as it recovers, by land: the names of the settings, by the rows
+  // of pipeline/runner-stronger-spill.where.tsv (views.runnerStrongerSpill).
+  const runnerStrongerSpill = (() => {
+    const spillWhere = 'pipeline/runner-stronger-spill.where.tsv';
+    const linesOf = (file) => {
+      const md = firstRun.byPath.get(file);
+      if (!md) throw new BuildError(`view runnerStrongerSpill: the plan holds no file ${file}`);
+      return md.lines;
+    };
+    let r;
+    try {
+      r = readRunnerStrongerSpill({ path: spillWhere, text: fs.readFileSync(path.join(root, spillWhere), 'utf8') }, runnerLands, levels.cards.values, levels.cards.provenance, { value: kitCards.values, provenance: kitCards.provenance }, settings, linesOf);
+    } catch (e) { if (e instanceof RunnerStrongerSpillError) throw new BuildError(e.message); throw e; }
+    views.values.runnerStrongerSpill = r.value;
+    views.provenance.runnerStrongerSpill = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // What opens each entry of the store and each mount, in parts, and the charge of each single purchase
   // (views.unlocks), by the rows of pipeline/unlocks.where.tsv.
   const unlocks = (() => {
@@ -894,6 +914,7 @@ export function buildData(root, opt = {}) {
   counts.bestiaryWords = bestiaryWords.counts;
   counts.bestiaryClasses = bestiaryClasses.counts;
   counts.runnerLands = runnerLands.counts;
+  counts.runnerStrongerSpill = runnerStrongerSpill.counts;
   counts.unlocks = unlocks.counts;
   counts.picks = picks.counts;
   counts.bossSignatures = bossSignatures.counts;

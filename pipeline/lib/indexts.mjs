@@ -229,6 +229,8 @@ export interface RoleCaps { lessonRegularRoles: number; ordinaryBlockRoles: numb
 export interface CardOverride { body: string; land: string; shown: string; attack: string; kitCard: string; name: string; value: { raw: string; kind: 'number'; value: number; unitInValue?: string } | { raw: string; kind: 'word'; value: string }; isSetting: boolean; inPlaceOfSetting: boolean }
 /** The charge a single purchase gives: the setting's name and its number. */
 export interface SingleCharge { chargeSetting: string; charges: number }
+/** What the stronger Runner's own card spills as it recovers: the names of the settings (a spill's word each); same when it is the kit health spill, the Runner's event when the card names a spill of its own. */
+export interface RunnerStrongerSpill { same: boolean; event?: string; attack?: string; settings: { pouches?: SettingName; coins?: SettingName } }
 export interface RunnerLand { boss: string; runner: string; unreachable_max_s: number; spill: { pouches: number; coins: number }; events: Record<string, { pouches?: number; coins?: number }> }
 /** The two sentences of a Bestiary entry: the body by the catalogue's id, its shown name, land and kind, and which of the plan's three places holds the words (rosters, lords or text). */
 export interface BestiaryEntryWords { id: string; name: string; land: string; kind: string; from: 'rosters' | 'lords' | 'text'; lore: string; healthCaps?: string }
@@ -340,6 +342,7 @@ export interface Views {
   eliteTrimNumbers: { order: string[]; names: string[]; elites: Record<string, EliteTrimMeasures> };
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
   runnerLands: { role: string; names: string[]; spillWords: string[]; order: string[]; byLand: Record<string, RunnerLand> };
+  runnerStrongerSpill: { card: string; field: string; order: string[]; byLand: Record<string, RunnerStrongerSpill> };
   picks: { order: string[]; values: Record<string, PickValue> };
   bossSignatures: { order: string[]; bosses: Record<string, BossSignature> };
   roleCaps: RoleCaps;
@@ -524,6 +527,12 @@ export function singleCharge(id: string): SingleCharge {
 /** What the Runner of a land spills and how long it can be out of reach, by the land's code (LA1 to LA8). Throws for a land the plan holds no Runner of. */
 export function runnerLand(land: string): RunnerLand {
   const e = (views.runnerLands.byLand as Record<string, RunnerLand | undefined>)[land];
+  if (e === undefined) throw new Error('the plan holds no Runner of the land ' + land);
+  return e;
+}
+/** What the stronger Runner's own card spills as it recovers, by the land's code (LA1 to LA8): the names of the settings, no number. Throws for a land the plan holds no Runner of. */
+export function runnerStrongerSpill(land: string): RunnerStrongerSpill {
+  const e = (views.runnerStrongerSpill.byLand as Record<string, RunnerStrongerSpill | undefined>)[land];
   if (e === undefined) throw new Error('the plan holds no Runner of the land ' + land);
   return e;
 }

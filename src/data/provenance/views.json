@@ -16475,6 +16475,86 @@
       ]
     }
   },
+  "runnerStrongerSpill": {
+    "byLand": {
+      "LA1": {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Fox Plunder-Rider (Runner)",
+        "how": "the name at place 2 of 2 in the round brackets, as the subject with \"the stronger form's\" stands at place 2 of the subjects joined by and that \"each\" spill",
+        "line": 181,
+        "sentence": "The Head Off spray and the stronger form's cart thump each drop five coins (`fox.headoff.coins` = 5, `fox.cart_thump.coins` = 5)."
+      },
+      "LA2": {
+        "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+        "heading": "Reliquary Hart (Runner)",
+        "how": "the sentence ends \"recovery uses the same spill\": the settings of the kit health spill, the pattern's names that end in a spill's word on the Runner's first part; \"Shrine Swing\" stands beside R4 in a row of the Runner's tables",
+        "line": 172,
+        "sentence": "Shrine Swing recovery uses the same spill."
+      },
+      "LA3": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "heading": "Toadback Smuggler (Runner)",
+        "how": "the sentence ends \"recovery uses the same spill\": the settings of the kit health spill, the pattern's names that end in a spill's word on the Runner's first part; \"Sea-Chest Swing\" stands beside R4 in a row of the Runner's tables",
+        "line": 173,
+        "sentence": "Sea-Chest Swing recovery uses the same spill."
+      },
+      "LA4": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "heading": "Gold-Thief on a Sand Strider (Runner)",
+        "how": "the name at place 2 of 2 in the round brackets, as the subject with \"the stronger form's\" stands at place 2 of the subjects joined by and that \"each\" spill",
+        "line": 194,
+        "sentence": "The Burrow Collapse spray and the stronger form's Sledge Tail-Whip thump each drop five coins (`goldthief.collapse.coins` = 5, `goldthief.sledge_thump.coins` = 5)."
+      },
+      "LA5": {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "heading": "Draugr Sled-Robber (Runner)",
+        "how": "the one name in code marks in the round brackets after \"the stronger form's\"",
+        "line": 164,
+        "sentence": "The stronger form's Runner Fishtail (R4) spills five coins (`sled.fishtail.coins` = 5)."
+      },
+      "LA6": {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "heading": "Ashen Tithe-Rider (Runner)",
+        "how": "the one name in code marks in the round brackets after \"the stronger form's\"",
+        "line": 163,
+        "sentence": "Each Molten Tithe Spill (R1) puddle cools into one coin (`tithe_rider.trail_puddle.coins` = 1, up to five coins per spill), and the stronger form's Chest-Chain Whip (R4) spills five coins (`tithe_rider.whip.coins` = 5)."
+      },
+      "LA7": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "heading": "Hob Horse-Thief (Runner)",
+        "how": "the one name in code marks in the round brackets after \"the stronger form's\"",
+        "line": 198,
+        "sentence": "The stronger form's coffer thump at the end of Coffer Swing drops five coins (`horsethief.coffer_thump.coins` = 5)."
+      },
+      "LA8": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "heading": "Treasury Chariot (Runner)",
+        "how": "the one name in code marks in the round brackets after \"the stronger form's\"",
+        "line": 203,
+        "sentence": "The stronger form's lid slam at the end of Coffer Flare drops five coins (`chariot.lid_slam.coins` = 5)."
+      }
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "how": "the kit card and its field are the one field of the bosses' kit cards that holds the words of the row \"kit\" of pipeline/runner-stronger-spill.where.tsv; for a land, the one bullet of its Runner's card whose label bears the words of the row \"label\", read one of two ways (the rows \"named\" and \"each\", or the row \"same\"); a value is the name of a setting, never a number",
+    "kit": {
+      "card": "R4",
+      "field": "Recovery",
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 593,
+      "words": "spilling extra coins"
+    },
+    "line": 593,
+    "where": {
+      "file": "pipeline/runner-stronger-spill.where.tsv",
+      "lines": {
+        "each": 5,
+        "kit": 2,
+        "label": 3,
+        "named": 4,
+        "same": 6
+      }
+    }
+  },
   "splitterChildren": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text: the count, and in brackets the count where the roster names it",
