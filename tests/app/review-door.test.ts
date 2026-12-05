@@ -329,5 +329,103 @@ describe('the review door: the Title and Main say it in one plain line, and a fr
   }, RIDES_LOOP_MS);
 });
 
+// ---- Level Select of a loaded land says it too (the lead's order of Dec 5, 2026, 6:25 AM MT) ----------------------
+// "under the review word the door's one line is laid on Level Select of a loaded land too, by the same rule of
+// bands as your pick 3 (inside the design box, clear of the lane, the seals, the panel and every control; where
+// no band holds it, it is not laid and you say in which window), the same key".
+
+const LAND = 'land_view';
+/**
+ * The things of a Land view the line stands clear of, in the file's own units: every boxed thing at the file's
+ * top but the ground the whole screen stands on (a thing that bleeds and covers the whole design box: the
+ * backdrop, the fog over it); a thing that bleeds with no look of its own (the lane's dashes) by its children.
+ */
+function landThings(file: LayoutFile): { who: string; box: Box }[] {
+  const d = designBox(file.shape);
+  const whole = (b: Box): boolean => b[X] <= d.x && b[Y] <= d.y && b[X] + b[W] >= d.x + d.width && b[Y] + b[H] >= d.y + d.height;
+  const out: { who: string; box: Box }[] = [];
+  for (const el of file.elements) {
+    if (el.box === undefined || el.hidden === true || el.name === REVIEW_NAME) continue;
+    const box = el.box as unknown as Box;
+    if (el.bleed === true && whole(box)) continue;
+    const kids = (el.children ?? []).filter((kid) => kid.box !== undefined);
+    if (el.bleed === true && el.picture === undefined && el.part === undefined && kids.length > 0) {
+      for (const kid of kids) out.push({ who: `${el.name} / ${kid.name}`, box: [box[X] + kid.box![X]!, box[Y] + kid.box![Y]!, kid.box![W]!, kid.box![H]!] });
+      continue;
+    }
+    out.push({ who: el.name, box });
+  }
+  return out;
+}
+/** The door, told the Land view of a land as the road tells it (src/app/core.ts asks the road's row for the view). */
+function doorAt(code: string) {
+  const laid = reviewDoor();
+  laid.roads[LAND]!.view(emptyKept(), { land: code }, WHERE);
+  return laid;
+}
+
+describe('the review door: Level Select of a loaded land says it in the same line', () => {
+  it('in every file of the Land view, of every loaded land, the line stands inside the design box, fits its box, and lies on nothing of the lane, the seals, the header, the panel or a control', () => {
+    const none: string[] = [];
+    let files = 0;
+    for (const l of LOADED) {
+      const laid = doorAt(l.code);
+      for (const held of layoutsOf(LAND)) {
+        const at = momentOfName(held.name);
+        if (at === null) continue;
+        files += 1;
+        const before = JSON.stringify(held.file);
+        const out = laid.lay(held.file, { id: LAND, moment: at.moment }, siblingOf(LAND, held));
+        const lines = out.elements.filter((el) => el.name === REVIEW_NAME);
+        if (lines.length === 0) { none.push(`${l.code}: ${held.name}`); continue; }
+        expect(lines, held.name).toHaveLength(1);
+        const line = lines[0]!;
+        const box = line.box as unknown as Box;
+        const d = designBox(held.file.shape);
+        expect(box[X] >= d.x && box[Y] >= d.y && box[X] + box[W] <= d.x + d.width && box[Y] + box[H] <= d.y + d.height, `${held.name}: inside the design box`).toBe(true);
+        expect(judge(line, out, said).fits, `${held.name}: the words fit`).toBe(true);
+        expect(line.text_key, held.name).toBe(REVIEW_LINE);
+        expect(line.size, held.name).toBe(shapes[held.file.shape]!.label_min);
+        expect(landThings(out).filter((w) => hits(box, w.box)).map((w) => w.who), `${held.name}: under the line`).toEqual([]);
+        // Nothing else of the file moves, and the file itself is not changed.
+        expect(out.elements.filter((el) => el.name !== REVIEW_NAME), held.name).toEqual(held.file.elements);
+        expect(JSON.stringify(held.file), held.name).toBe(before);
+      }
+    }
+    expect(files).toBe(LOADED.length * layoutsOf(LAND).length);
+    console.log(`review door: Level Select: the line stands in ${files - none.length} of ${files} files; no band holds it in ${none.length}: ${none.join(', ')}`);
+    expect(none, 'the files in which no band holds the line').toEqual([]);
+  }, READS_FILES_MS);
+
+  it('the Land view of a land that is not loaded says nothing, and a door that was told no Land view says nothing', () => {
+    for (const held of layoutsOf(LAND)) {
+      const at = momentOfName(held.name);
+      if (at === null) continue;
+      for (const l of NOT_LOADED) expect(doorAt(l.code).lay(held.file, { id: LAND, moment: at.moment }, siblingOf(LAND, held)), `${l.code}: ${held.name}`).toBe(held.file);
+      expect(reviewDoor().lay(held.file, { id: LAND, moment: at.moment }, siblingOf(LAND, held)), held.name).toBe(held.file);
+    }
+  }, READS_FILES_MS);
+
+  it.each(WINDOWS)('%s: on the page\'s own composing Level Select of every loaded land shows the line at every Text size, over no control, on a level that is open and on one past it; the World Map shows none', (window) => {
+    const shows = (core: Core) => composed(core).items.filter((item) => item.kind === 'text' && item.text === said);
+    const rect = (r: { x: number; y: number; width: number; height: number }): Box => [r.x, r.y, r.width, r.height];
+    for (const scale of textScales()) for (const l of LOADED) {
+      const core = door(window);
+      core.setTextSize(scale * PER_CENT);
+      toLand(core, l.code);
+      for (const level of [l.levels[0]!.level, l.levels.at(-1)!.level]) {
+        expect(core.act(land.sealControl(level)), `${l.code}, ${scale}: seal ${level}`).not.toBe('none');
+        const lines = shows(core);
+        expect(lines, `${l.code}, ${scale}, level ${level}: the line`).toHaveLength(1);
+        const at = rect(lines[0]!.rect);
+        expect(composed(core).controls.filter((c) => hits(at, rect(c.hit))).map((c) => c.id), `${l.code}, ${scale}, level ${level}: controls under the line`).toEqual([]);
+      }
+      expect(core.act(BACK)).toBe('screen');
+      expect(core.screen().id).toBe('world_map');
+      expect(shows(core), `${l.code}, ${scale}: the World Map`).toHaveLength(0);
+    }
+  }, RIDES_LOOP_MS);
+});
+
 const PER_CENT = 100; // a unit, not a number of the game
 const WHERE = { family: 'computer', moments: layoutsOf('main_menu').map((h) => momentOfName(h.name)).filter((m) => m !== null && m.family === 'computer').map((m) => m!.moment), paused: false, bindings: {} as never };
