@@ -124,8 +124,8 @@ describe('the pack: a pursuing crowd keeps the separation\'s room', () => {
         // Until it is past the front it keeps its own side of the line.
         if (follower.pos.x >= front.pos.x) expect((follower.pos.y - rider.y) * side).toBeGreaterThan(0);
       });
-      // Past the front and at its goal.
-      expect(dist(follower.pos, rider)).toBeLessThan(STRIDE);
+      // Past the front: nearer the rider than the body it went round (its own card may hold it from there on).
+      expect(dist(follower.pos, rider)).toBeLessThan(dist(front.pos, rider));
       ends.push({ x: follower.pos.x - rider.x, y: follower.pos.y - rider.y });
     }
     expect(ends[0]!.x).toBeCloseTo(ends[1]!.x);

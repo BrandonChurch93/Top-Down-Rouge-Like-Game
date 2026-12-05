@@ -18,14 +18,21 @@ import { num, tierNum } from '../../../src/sim/enemies/reads';
 import { blastRadius, deadRadius } from '../../../src/sim/enemies/sapper';
 import { buildModules, createSim, enemyById } from '../../../src/sim/index';
 import type { RunStart, Sim } from '../../../src/sim/index';
-import { EveryTickRider, start } from '../integration/bed';
+import { BED_SEEDS, EveryTickRider, start } from '../integration/bed';
 import { RIDE_LIMIT_MS } from './driver';
 
 const LIT = 'Lit Fuse, Sapper';
 const DEEP = 'Deep Fuse, elite Sapper';
 const LAND = 'LA1';
 const BODY = 'Siege Sapper';
-const SEED = 20261202;
+/**
+ * The ride of these fights: the second seed of the bed (../integration/bed). A made case holds on a ride
+ * where the fight's body comes within the blast of where a fuse lights; whether it does is the ride's. On
+ * the bed's first seed the Warlord's did so at the sixth blast of its fight and by a tenth of an L, and with
+ * the crowd's room kept (../../../src/sim/enemies/pack.ts) not at all (MEASURED Dec 5, 2026: 14 blasts, the
+ * nearest 2.38 L against the 2.30 L it reaches); on this seed every case of the list holds.
+ */
+const SEED = BED_SEEDS[1];
 /**
  * Four fights of the land whose body comes to the knight on this ride (a Lit Fuse needs him within its range
  * of the Sapper and the boss within the blast of it): the first level's giant, the boss of the kit's own

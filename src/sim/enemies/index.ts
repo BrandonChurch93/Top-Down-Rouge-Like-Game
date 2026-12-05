@@ -30,6 +30,8 @@ import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnde
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, marked } from './reads';
+import { openPack, packMoved, packStep } from './pack';
+import type { Pack } from './pack';
 import { onPost, outward, postOf } from './post';
 import type { Post } from './post';
 import { holdSummon, inSummonGrace, isSummon } from './summoner';
@@ -350,6 +352,8 @@ interface Book {
 const ofLesson = (b: Book, e: Enemy): boolean => b.beat !== '' && e.role === b.beat && !isElite(e);
 
 let book: Book | null = null;
+/** The crowd of the tick's thought (./pack.ts): open while the bodies think, and for no longer. */
+let pack: Pack | null = null;
 
 /** True for a land rule's follow-up that holds a place of the land's count on a tick (Host.follow, l.519). */
 const holdsPlace = (h: Hazard, tick: number): boolean => h.owner === 'enemies' && h.own['place'] === true && h.phase !== 'spent' && tick < h.endAt;
@@ -1434,11 +1438,18 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
     const stepLen = Math.min(reach, d);
     // Straight at the goal where the way is clear; round a solid that stands in it (wayRound), sliding
     // along its edge (moveRound).
-    const way = wayRound(solids, e, ai, to, (to.x - e.pos.x) / d, (to.y - e.pos.y) / d, d);
+    const sx = (to.x - e.pos.x) / d;
+    const sy = (to.y - e.pos.y) / d;
+    const way = wayRound(solids, e, ai, to, sx, sy, d);
     const ux = way.x;
     const uy = way.y;
-    e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, ux * stepLen, uy * stepLen);
-    e.vel = { x: ux * stepLen / dt, y: uy * stepLen / dt };
+    const was = e.pos;
+    const laid = moveRound(solids, was.x, was.y, e.radius, ux * stepLen, uy * stepLen);
+    // The room of the crowd (./pack.ts): the stride as it was laid where it comes under no body's distance,
+    // else turned along the body ahead, or not taken where the turn has no room.
+    const held = pack ? packStep(pack, was, laid, solids, ux === sx && uy === sy ? to : null, way) : laid;
+    e.pos = held;
+    e.vel = held === laid ? { x: ux * stepLen / dt, y: uy * stepLen / dt } : { x: (held.x - was.x) / dt, y: (held.y - was.y) / dt };
     const r = dist(e.pos, state.rider.pos);
     if (r > 0) {
       ai.fx = (state.rider.pos.x - e.pos.x) / r;
@@ -2164,14 +2175,19 @@ export const enemies: EnemiesModule = {
           active.set(name, (active.get(name) ?? 0) + 1);
         }
       });
+      const crowd = openPack(ctx, all);
+      pack = crowd;
       all.forEach((e, i) => {
         // A body another body's card took from the field on this tick (a blast, a death) thinks no more.
         if (e.gone) return;
         const def = bodyDef(ctx.data, e.body, e.form);
         const hand = hands[i];
+        crowd.now = i;
         if (hand) thinkHand(state, ctx, e, def, hand, host);
         else think(state, ctx, e, def, active, host);
+        packMoved(crowd, i);
       });
+      pack = null;
       const mine = all.filter((e) => !e.gone);
       separate(ctx, mine);
       holdGap(state, ctx, mine);
@@ -2204,6 +2220,7 @@ export const enemies: EnemiesModule = {
       shotsNoted(state, 'move');
     } finally {
       book = null;
+      pack = null;
     }
   },
 
