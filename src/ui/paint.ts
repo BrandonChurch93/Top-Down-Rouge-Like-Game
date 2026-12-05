@@ -114,6 +114,29 @@ export interface Kit {
    * (`CARD_FREED_AT_RIDE`: that is no fetch and the kit does not see it). Absent on a kit that loads nothing.
    */
   late?(): readonly string[];
+  /**
+   * THE RIDE'S PICTURES ARE SENT TO THE CARD AT ITS TELLING (the lead's ruling of Dec 4, 2026, 9:22 PM MT: "A
+   * picture that goes to the card inside a ride is a wait inside a ride; the ride's held kit pictures are sent
+   * through card at the telling"). The page gives the renderer's call here once, when its stage is made. From
+   * then a ride's telling (`hold` with the word of a ride) sends every picture the ride can show before it
+   * settles: the pictures of the rows of a ride, and, where the ride is told with its list, the single
+   * pictures of the list. MEASURED before it (the built page, the stored ride la1-1-all-seed-0, software GL):
+   * at the first Level up seven pictures of the kit went to the card in that frame, 33 ms of it in the wide
+   * window and 56.5 ms on the iPad; no fetch and no late ask, the library lays a held picture on the card in
+   * the frame that first draws it.
+   * WHAT IS SENT STAYS ON THE CARD WHILE THE RIDE IS HELD: READ in pixi.js 8.23.0 (GCSystem, `gcMaxUnusedTime`
+   * a minute, `gcFrequency` half of one): the library unloads from the card a picture not drawn for a minute
+   * whose source says `autoGarbageCollect`, and lays it again in the frame that next draws it, which would be
+   * the same wait a minute into a ride. So each picture sent has that word off from the telling until the
+   * word after it (`over`, `menus`, a ride told again), where it is given back as it was.
+   * The single pictures of a ride's list are therefore no longer freed from the card at the telling
+   * (`CARD_FREED_AT_RIDE`): what is freed is what the ride cannot show, the rows of over and, in a ride told
+   * with no list, every single picture. NOT SENT: a picture of over; a single picture of a ride told with no
+   * list; one asked for after the telling (`late`). A call that throws stops neither the pictures after it
+   * nor the telling: the library lays that picture at its first drawing, as before. Absent on a kit that
+   * loads nothing; a kit given no call sends nothing and holds as before.
+   */
+  card?(send: (picture: Texture) => void): void;
 }
 
 /** The word of a ride: the time its list of single pictures is told with. */
@@ -325,6 +348,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let last = ready;
   let at: Hold | null = null;
   let turns = 0;
+  // THE RIDE'S PICTURES ON THE CARD (`Kit.card`): the page's call, and each picture the ride told holds there with the library's word of it as it was.
+  let toCard: ((picture: Texture) => void) | null = null;
+  const onCard = new Map<Texture, boolean>();
+  const sendAll = (): void => {
+    if (toCard === null) return;
+    for (const picture of onCard.keys()) {
+      try { toCard(picture); } catch { /* the library lays it in the frame that first draws it */ }
+    }
+  };
   const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
@@ -350,10 +382,21 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
-      // The card's copy of what a going ride never draws (`CARD_FREED_AT_RIDE`): the picture stays the kit's.
-      if (frees && word === RIDE) {
+      // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
+      for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
+      onCard.clear();
+      if (word === RIDE) {
         const rides = new Set(heldIn(register, RIDE));
-        for (const [address, texture] of textures) if (!rides.has(address) && !texture.destroyed) texture.source.unload();
+        for (const [address, texture] of textures) {
+          if (texture.destroyed) continue;
+          // What the ride can show, the rows of a ride and the single pictures of its list, stays on the card through it.
+          if (rides.has(address) || (asked !== undefined && wanted.has(address))) {
+            onCard.set(texture, texture.source.autoGarbageCollect);
+            texture.source.autoGarbageCollect = false;
+          // The card's copy of what a going ride never draws (`CARD_FREED_AT_RIDE`): the picture stays the kit's.
+          } else if (frees) texture.source.unload();
+        }
+        sendAll();
       }
     });
     return last;
@@ -369,7 +412,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     wanted.set(address, load(io, address));
   };
   const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late };
+  const card = (send: (picture: Texture) => void): void => {
+    toCard = send;
+    // A ride told before the page had its renderer is sent now.
+    sendAll();
+  };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card };
 }
 
 /**
@@ -786,6 +834,30 @@ export function wordLabel(item: Item & { kind: 'text' }, face: string): string {
   return JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing, item.unit ?? 0]);
 }
 
+/** A line of the focus ring: the rounded rectangle its middle runs on, and how wide it is drawn. */
+export interface RingLine { rect: Rect; radius: number; width: number }
+/**
+ * THE TWO LINES OF THE FOCUS RING (the lead's order of Dec 4, 2026, 7:40 PM MT: "the focus ring's dark line of
+ * 1 ... as the kit's style has it, drawn by your painter in src/ui/paint.ts from the rectangle and width the
+ * app's game.ts gives"). `focus` and `width` are the page's: the gold line is `width` wide and its middle runs
+ * `width` outside `focus`, as before. The dark line is the style's `focus_ring.dark`, `dark_w` wide where the
+ * gold is `gold_w` (so it is in the units the page gave the width in), and it lies against the gold's OUTER
+ * edge, its corner round the same middle. READ in the kit's own drawing of the ring (research/round7/compose/
+ * compose.py l.1399 to l.1408): the gold is a border from `offset` to `offset + gold_w` outside the control and
+ * the dark is a spread shadow of `dark_w` round that border; with a cut corner, "the line between the box
+ * grown by" `offset + gold_w + dark_w` "and the box grown by" `offset + gold_w`. The ring's reach of LR515
+ * (7 pt: 3 and 3 and 1) counts it so.
+ */
+export function ringLines(focus: Rect, width: number): { gold: RingLine; dark: RingLine & { color: number } } {
+  const grown = (by: number): Rect => ({ x: focus.x - by, y: focus.y - by, width: focus.width + by * 2, height: focus.height + by * 2 });
+  // The gold's corner is the kit's: its outer edge round by the style's radius, offset and gold_w (compose.py l.1399), in the units of the width given.
+  const gold: RingLine = { rect: grown(width), radius: ((styles.focus_ring.radius + styles.focus_ring.offset + styles.focus_ring.gold_w) * width) / styles.focus_ring.gold_w - width / 2, width };
+  const line = (width * styles.focus_ring.dark_w) / styles.focus_ring.gold_w;
+  // The dark line's middle: past the gold's outer half and its own inner half.
+  const past = width / 2 + line / 2;
+  return { gold, dark: { rect: grown(width + past), radius: gold.radius + past, width: line, color: parsePaint(styles.focus_ring.dark)!.color } };
+}
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -861,8 +933,10 @@ export class ScreenPainter {
     if (composed === null) { this.drain(); this.spill(laid); return; }
     this.lay(composed.items);
     if (focus !== null && ring !== null) {
+      const { gold, dark } = ringLines(focus, ring.width);
       const f = new Graphics();
-      f.roundRect(focus.x - ring.width, focus.y - ring.width, focus.width + ring.width * 2, focus.height + ring.width * 2, ring.width * 2).stroke({ color: ring.color, width: ring.width });
+      if (dark.width > 0) f.roundRect(dark.rect.x, dark.rect.y, dark.rect.width, dark.rect.height, dark.radius).stroke({ color: dark.color, width: dark.width });
+      f.roundRect(gold.rect.x, gold.rect.y, gold.rect.width, gold.rect.height, gold.radius).stroke({ color: ring.color, width: gold.width });
       this.root.addChild(f);
       this.lay(over);
     }
