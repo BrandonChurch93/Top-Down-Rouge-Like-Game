@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 129, IN WORK, NOT A HAND-IN (7:12 AM MT, Dec 5, 2026): 23 of the 24 reports of the fetch of 6:09 AM MT laid on my machine, nothing of it pushed yet
+
+- `src/data/MANIFEST.json`: not moved by me since the merges of main 5c604899.
+- WHERE IT STANDS: `agent/phase2-map` is still 79d644daa85cafdb028e384174f88c0b36982c80 (OWED rev 128, taken by the lead for T47 at 6:52 AM MT). Rev 129 is being laid in my working files; no commit of it exists.
+- LAID SO FAR, a report a line, each read at its branch's head of the fetch of 6:09 AM MT (STATED by its owner unless said): the boss roles'; the riders'; the cards and chests'; the core math's; the sample mapper's; the boss's; the rider field's; the elites'; the data's; the capture's; the lords'; the screens' app's; the scene's; the enemies'; the sandbox prober's; the second and the third screens helpers'; the bodies' and the giants' painters'; the kit's; the effects'; the floors'; the marks'. NOT LAID YET: the knight's painter's.
+- COUNTS SO FAR (MEASURED by the script that writes the list; they move until the rev is written): 862 open of 1,546 ids; 1 closed, 43 new, 24 moved since rev 128. BY WAIT: nothing 331, the lead 220, another owner 175, not owed 60, Brandon 56, UNKNOWN 10, CONTRACT 4 8, the data 2.
+- THE ONE ROW CLOSED: O1440, its cure 029efd63 under main 5c604899 (MEASURED by ancestry; RULE G2).
+- THE LEAD'S MAIL OF 7:03 AM MT is held and not laid yet: the union of T47, `trial/t47` 967c59379856ebc2b65d4579ca44dd50a3b15830, with its 23 shas; what stays out of it for T48; and two rows for rev 129 (whether the scene draws the barrier of the Hart's wall; the two sound cues that hang on the data's table). T47 has not landed by any line I hold; no fetch since 6:09 AM MT, so no sha of the union is read by me.
+- NOT RUN: `npm test`, tsc, the build, the parts' three steps (no file of the parts moved; no whole run for a rev of the list alone). No still and no page looked at.
+- NOT DONE: the knight's painter's report; the two rows of the lead's mail; the rev's writing, its push and its hand-in; after T47 lands: the fetch, the rows that close by RULE G2, the four rows that name T45, the rows to read again, `work/LAND1.md` on the landed tree (O1215), and the mend of `parts/PARTS.json` on T47's join for T48, red first.
+
 ## OWED rev 128, HANDED IN (6:50 AM MT, Dec 5, 2026): the three things without an owner, each with what the plan's art list names; and rev 127, the landing rev of T46, with both merges of main 5c604899
 
 - `src/data/MANIFEST.json`: MOVED ON MY BRANCHES BY THE MERGES OF MAIN 5c604899 ALONE (fc170054 on `agent/phase2-map`, f984ff95 on `agent/parts`): the landing of `trial/t46` moves twelve files of `src/data/` over 739c642a, that file among them (MEASURED by `git diff --name-only 739c642a 5c604899 -- src/data`). No commit of mine touches it.
