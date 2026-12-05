@@ -1,0 +1,464 @@
+{
+  "note": "Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. Every picture of trim/asked.json `redrawn` painted again larger: `file` in this folder with its sha256, made of the kept take `take` (the tool's file, untouched) for the record's picture `of` (untouched). `box`: the drawn box of the take, in its px. `stretch`: the take's width over its height against the record's. `tone`: where the made picture's colours were set to the record's, the one rule laid on every pixel (`rule`: for each channel of the record, the weights of the made picture's red, green and blue and a constant), the mean of the shape before and after and the record's, and the mean difference from the record before and after, of 255. `mask`: the well of a track, read on the made picture by the record's measure (wells/wells.json `measure`), with its bounds. `rows` are the numbers of each row that draws the picture, in the made file's px. The rest is the plan's own (pipeline/art/ui_kit.trim.mjs).",
+  "rows": {
+    "kit/bar.escape.track.png": {
+      "take": "original/takes/bar_escape_track_t1.png",
+      "take_sha256": "09082bd6381d9deea134468df96aabe988ad7cd492420e70289b3bd96c29cbe7",
+      "of": "assets-src/ui-kit/original/redraw/bar.escape.track.track.png",
+      "of_sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+      "from": [
+        698,
+        44
+      ],
+      "scale": 1.8181818181818181,
+      "widest": {
+        "window": "2048 x 1536",
+        "layout": "boss_bar/bar_runner_escaping_ipad",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          110
+        ],
+        [
+          638,
+          1161
+        ],
+        [
+          698,
+          1271
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          44,
+          80
+        ]
+      ],
+      "size": [
+        1271,
+        80
+      ],
+      "rows": {
+        "bar.escape.track": {
+          "caps": [
+            110,
+            110
+          ],
+          "well": [
+            24,
+            12,
+            22,
+            13
+          ],
+          "clear_from": [
+            29,
+            29
+          ],
+          "run": 1051
+        }
+      },
+      "box": [
+        0,
+        283,
+        2172,
+        424
+      ],
+      "stretch": 0.971,
+      "tone": {
+        "rule": [
+          [
+            2.947738,
+            -3.08012,
+            2.51638,
+            -6.410121
+          ],
+          [
+            2.20534,
+            -2.418068,
+            2.462781,
+            -3.648441
+          ],
+          [
+            0.765881,
+            -0.905619,
+            1.367545,
+            -1.500625
+          ]
+        ],
+        "before": [
+          64.8,
+          49.0,
+          14.1
+        ],
+        "after": [
+          68.8,
+          55.3,
+          23.0
+        ],
+        "record": [
+          69.6,
+          55.7,
+          23.8
+        ],
+        "off_before": 12.1,
+        "off_after": 11.08
+      },
+      "file": "redrawn/bar.escape.track.png",
+      "sha256": "7503236a8aeef024d401a33243a071d0876ef89fd2179f6238f5144a7eb76d0a",
+      "mask": {
+        "file": "redrawn/bar.escape.track.well.png",
+        "sha256": "e4ab143be05bf0304d1d787bd6701cb9a2076dd629bb6d49a0c593275a9700ad",
+        "size": [
+          1271,
+          80
+        ],
+        "measure": {
+          "file": "research/round7/compose/compose.py",
+          "blob": "a014e7210122e8c5e56dff3b9df29787f8adf28a",
+          "lines": [
+            582,
+            620
+          ],
+          "sha256": "62d84beb2385b03e6f2f2e1f9b325374ffab3df535c207993cda9078ed29384f",
+          "method": "well",
+          "lift": 30
+        },
+        "measure_well": [
+          24,
+          12,
+          22,
+          13
+        ],
+        "well": [
+          24,
+          12,
+          22,
+          13
+        ],
+        "dropped_px": 0,
+        "closed_px": 0,
+        "cut_px": 0
+      }
+    },
+    "kit/bar.groove.track.png": {
+      "take": "original/takes/bar_groove_track_t1.png",
+      "take_sha256": "2bcb4714d6690ecc9ab921e5b8b961092c412b64d6280f5d22c9735bb3325f73",
+      "of": "assets-src/ui-kit/original/redraw/bar.groove.track.track.png",
+      "of_sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
+      "from": [
+        515,
+        30
+      ],
+      "scale": 2.433333333333333,
+      "widest": {
+        "window": "2048 x 1536",
+        "layout": "codex_achievements/list_save_a_ipad_t125",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          73
+        ],
+        [
+          485,
+          1181
+        ],
+        [
+          515,
+          1254
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          73
+        ]
+      ],
+      "size": [
+        1254,
+        73
+      ],
+      "rows": {
+        "bar.groove.track": {
+          "caps": [
+            73,
+            73
+          ],
+          "well": [
+            22,
+            15,
+            22,
+            15
+          ],
+          "clear_from": [
+            27,
+            27
+          ],
+          "run": 1108
+        }
+      },
+      "box": [
+        0,
+        298,
+        2171,
+        425
+      ],
+      "stretch": 0.9958,
+      "tone": {
+        "rule": [
+          [
+            3.764354,
+            -4.720565,
+            2.744884,
+            6.223821
+          ],
+          [
+            3.208559,
+            -4.354801,
+            2.970434,
+            4.565158
+          ],
+          [
+            2.074902,
+            -3.175951,
+            2.573239,
+            4.161484
+          ]
+        ],
+        "before": [
+          99.8,
+          74.7,
+          33.0
+        ],
+        "after": [
+          117.3,
+          97.1,
+          58.8
+        ],
+        "record": [
+          123.3,
+          100.1,
+          60.7
+        ],
+        "off_before": 20.08,
+        "off_after": 8.06
+      },
+      "file": "redrawn/bar.groove.track.png",
+      "sha256": "663dd0a6d77e1ea104f817c921232dac5eb911a74faee6523e49a1cc1cdb3d17",
+      "mask": {
+        "file": "redrawn/bar.groove.track.well.png",
+        "sha256": "1be4840413473757518ebbfc49294d70e1839b08140dbf0b57834c3ee8b95604",
+        "size": [
+          1254,
+          73
+        ],
+        "measure": {
+          "file": "research/round7/compose/compose.py",
+          "blob": "a014e7210122e8c5e56dff3b9df29787f8adf28a",
+          "lines": [
+            582,
+            620
+          ],
+          "sha256": "62d84beb2385b03e6f2f2e1f9b325374ffab3df535c207993cda9078ed29384f",
+          "method": "well",
+          "lift": 30
+        },
+        "measure_well": [
+          22,
+          15,
+          22,
+          15
+        ],
+        "well": [
+          22,
+          15,
+          22,
+          15
+        ],
+        "dropped_px": 0,
+        "closed_px": 9,
+        "cut_px": 0
+      }
+    },
+    "kit/icon.castle.png": {
+      "take": "original/takes/icon_castle_t1.png",
+      "take_sha256": "74e6a9c4015af41120ecb7a254d887e6f34fcad61b1dc89943f88a30166b508e",
+      "of": "assets-src/ui-kit/original/redraw/icon.menu.castle.png",
+      "of_sha256": "6fdb837cae2abd5283a38c158d5e9dd4c1f5498e33d9e88e3544c6975d92b1f1",
+      "from": [
+        45,
+        39
+      ],
+      "scale": 2,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "abandon_confirm/abandon_sideways_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          90
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          39,
+          78
+        ]
+      ],
+      "size": [
+        90,
+        78
+      ],
+      "rows": {
+        "icon.castle": {}
+      },
+      "box": [
+        7,
+        29,
+        1230,
+        1175
+      ],
+      "stretch": 0.9249,
+      "file": "redrawn/icon.castle.png",
+      "sha256": "544f8e85b592f4904ff06d3bba1c24fd5d6b76afee9f9fb2312ab2628095068e"
+    },
+    "kit/icon.coin.png": {
+      "take": "original/takes/icon_coin_t1.png",
+      "take_sha256": "5f52eccf66620ab0c0ae2ea3a4d2438f9504a20c0d0e97170aa6bfe70a50c331",
+      "of": "assets-src/ui-kit/original/redraw/icon.coin_stack.png",
+      "of_sha256": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d",
+      "from": [
+        58,
+        42
+      ],
+      "scale": 2.1785714285714284,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "buy_confirm/focus_trap_upright_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          128
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          42,
+          92
+        ]
+      ],
+      "size": [
+        128,
+        92
+      ],
+      "rows": {
+        "icon.coin": {}
+      },
+      "box": [
+        2,
+        0,
+        1474,
+        1045
+      ],
+      "stretch": 1.02,
+      "file": "redrawn/icon.coin.png",
+      "sha256": "d383c6123b640ff1c0b8269ec30d9a951a9f4ddab0969359a81c2fa5c7ede42f"
+    },
+    "kit/icon.crossed_swords.png": {
+      "take": "original/takes/icon_crossed_swords_t1.png",
+      "take_sha256": "3ead41ea8e83ecce1cf266f98621ccc5a64b117ba902e4f554d23f2de71cf374",
+      "of": "assets-src/ui-kit/original/redraw/icon.menu.crossed_swords.png",
+      "of_sha256": "dc0b5642311b4d06568162ef4f46df32db32f3884a98098e22fcf4a6997f4634",
+      "from": [
+        45,
+        42
+      ],
+      "scale": 1.8571428571428572,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "abandon_confirm/abandon_sideways_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          84
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          42,
+          78
+        ]
+      ],
+      "size": [
+        84,
+        78
+      ],
+      "rows": {
+        "icon.crossed_swords": {}
+      },
+      "box": [
+        11,
+        16,
+        1288,
+        1181
+      ],
+      "stretch": 1.0231,
+      "file": "redrawn/icon.crossed_swords.png",
+      "sha256": "cd1d8069dde67b4073dfa5be24222cadbbc0aae683b101c71796b4d9cf126364"
+    }
+  }
+}

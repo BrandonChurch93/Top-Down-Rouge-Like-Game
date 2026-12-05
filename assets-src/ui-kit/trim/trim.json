@@ -1305,7 +1305,7 @@
       "widest": {
         "window": "1290 x 2796",
         "layout": "save_notices/cannot_save_banner_upright_phone",
-        "how": "role"
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [
@@ -2298,8 +2298,8 @@
       "scale": 0.8977621191361648,
       "widest": {
         "window": "1290 x 2796",
-        "layout": "save_notices/cannot_save_banner_upright_phone",
-        "how": "role"
+        "layout": "settings/group_danger_upright_phone",
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [
@@ -2344,7 +2344,7 @@
       "widest": {
         "window": "1290 x 2796",
         "layout": "save_notices/cannot_save_banner_upright_phone",
-        "how": "role"
+        "how": "composed"
       },
       "by": "the longer side of a whole picture",
       "x": [
