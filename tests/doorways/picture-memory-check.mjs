@@ -37,10 +37,14 @@
 // card's copy of the kit's rows of over and of every single picture"). Three lines for the pictures the ledger
 // groups under that word, told by the sizes no other picture has: held while the screens that stand over a
 // ride are shown; NONE held once the ride has begun, BY THE KIT; held again when the screens are shown after
-// it. The kit's letting go is told from the library's by the clock alone: just before the ride the check shows
-// every moment of the screens the kit's register names over a ride, so each of those pictures was drawn then,
-// and the line asks that none is held before the library's idle time has passed since that showing began.
-// Until then the library has freed none of them. (The lines of 4:12 PM MT waited for the count alone and were
+// it. The kit's letting go is told from the library's BY EACH PICTURE'S OWN CLOCK (the lead's ruling of Dec 5,
+// 2026, 2:16 AM MT; tests/doorways/over-let-go.mjs): just before the ride the check shows every moment of the
+// screens the kit's register names over a ride, whole, and then a short showing of them again that closes
+// itself at a quarter of the library's idle time; the page's count notes of every texture given back how
+// long before that the page last bound it, and a picture given back young cannot be the library's. Red if
+// one is held when the wait ended; red if none can be told. No machine's speed is in it: until Dec 5 the
+// line asked that the WHOLE showing and the wait end within the idle time, and was red on a slower machine
+// with nothing held (Decision 285). (The lines of 4:12 PM MT, Dec 4, waited for the count alone and were
 // green by the library's freeing after 61 to 68 s: no proof of the kit.)
 // TWO NUMBERS A WINDOW (the lead's mail of Dec 4, 2026, 4:38 PM MT: "your measure names both numbers a window,
 // the peak at the ride's start and the held after 60 s"; found by the third screens' agent: "the canvas library
