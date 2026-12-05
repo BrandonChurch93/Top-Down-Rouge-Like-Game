@@ -149,14 +149,17 @@ describe('the flock\'s role place on the real loop of the director and the enemi
     expect(before.length).toBeGreaterThan(0);
     // The sweep falls due: its flock forms.
     own.next['stampede'] = 0;
-    const formed = bed.events.length;
+    // `formed`: the events before the step the flock forms in.
+    let formed = bed.events.length;
     let guard = bed.sim.ctx.ticks(data.number('ev_min_gap_s'));
-    while (!flockLives() && guard-- > 0) bed.steps(1);
+    while (!flockLives() && guard-- > 0) {
+      formed = bed.events.length;
+      bed.steps(1);
+    }
     expect(flockLives()).toBe(true);
     own.next['stampede'] = level.lengthS;
     // While a body of the flock lives: told active, the slot at nought, none of its bodies born.
     let active = 0;
-    const during = bed.events.length;
     let asked = bed.sim.ctx.ticks(S_PER_MIN);
     while (flockLives() && asked-- > 0) {
       expect(liveNow(bed.state, bed.sim.ctx, level).flock).toBe(true);
@@ -165,9 +168,8 @@ describe('the flock\'s role place on the real loop of the director and the enemi
     }
     expect(active).toBeGreaterThan(0);
     expect(flockLives()).toBe(false);
-    // The step the flock formed in is none of the slot's time: the waves of that step ran after the event.
-    expect(arrivalsOf(formed)).toBe(arrivalsOf(bed.events.length));
-    expect(arrivalsOf(during)).toBe(0);
+    // From the step the flock formed in (the events of a step run before its waves) no body of the slot was born.
+    expect(arrivalsOf(formed)).toBe(0);
     // l.645: the bodies of the slot that lived when the flock came were not taken off the field by it.
     for (const id of before) expect(mine(bed.state).some((e) => e.id === id)).toBe(true);
     // The event ended: the slot returns within the minute.
