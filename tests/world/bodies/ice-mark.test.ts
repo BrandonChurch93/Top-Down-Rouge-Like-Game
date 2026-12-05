@@ -224,6 +224,27 @@ describe('THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE (the lead, Dec 4
     expect(both.pics.filter(isCluster)).toHaveLength(1);
   });
 
+  it('THE CONTRACT\'S WORD (src/contracts/world.ts, WorldSink.markOver, the contract\'s builder\'s 8e3f8ba7): the ice asks the sink\'s own `markOver`, with no shape of its own laid over the contract; where the sink has it, a place that `inMark` alone says yes to (a drawn missile, a warning) takes no cluster; where it is absent the sink "cannot say" and the places are asked', () => {
+    // the contract holds the word: this line is a fault of tsc on a tree whose WorldSink has no markOver
+    const word: NonNullable<WorldSink['markOver']> = (x0, y0, x1, y1) => x0 > x1 || y0 > y1;
+    expect(word(0, 0, 1, 1)).toBe(false);
+    // and the ice reads it off the sink as the contract types it: no type of its own for a sink that can say more
+    const source = readFileSync(resolve('src/world/bodies/ice.ts'), 'utf8');
+    expect(source).toMatch(/sink\.markOver\(/);
+    expect(source).not.toMatch(/type\s+\w+\s*=\s*WorldSink\s*&/);
+    expect(source).not.toMatch(/sink as (?!unknown)/);
+    // a missile beside the ice: inMark says yes at every place, markOver says no mark is there: the cluster stands, the wash at its half
+    const missile = held(40, { over: () => false, at: () => true });
+    expect(missile.boxes).toHaveLength(1);
+    expect(missile.places).toHaveLength(0);
+    expect(missile.pics.filter(isCluster)).toHaveLength(1);
+    // absent: cannot say, never a no: the places are asked, and a yes there takes the cluster (the fallback, its known fault with it)
+    const absent = held(40, { at: () => true });
+    expect(absent.boxes).toHaveLength(0);
+    expect(absent.places.length).toBeGreaterThan(0);
+    expect(absent.pics.filter(isCluster)).toHaveLength(0);
+  });
+
   it('ONE TEST A TICK: the same body asked again in the same tick (its ice under it and over it, the scene\'s frozen item after it) is answered from the first ask; the next tick asks anew', () => {
     const s = sink(40, { at: () => false });
     const [cx, cy, w, h] = [3, 4 - BODIES[0]!.hL / 2, BODIES[0]!.wL, BODIES[0]!.hL];
