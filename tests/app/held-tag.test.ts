@@ -1,0 +1,162 @@
+// ON A HELD CARD `Held` STANDS IN THE PLACE OF `New`, ALWAYS (game-plan/GAME-PLAN-text.md l.145, the row of
+// `run.card.badge_held`: "The card picked by Hold in this hand, and the card kept by Hold from the last hand. On a
+// held card `Held` stands in the place of `New` (`run.card.badge_new`), always; the rank line still reads `New`
+// (`run.card.rank_new`), and a card never wears more than three tags"; the lead's ruling of Dec 5, 2026,
+// 12:46 PM MT: "a held card wears Held and NOT the tag New; as built is a fault against the plan").
+//
+// Two held cards are met: the card picked by Hold in this hand, through the app's own controls; and the card kept
+// from the last hand, as the rules make it (`itemCard` with its held word). What else a card tells is asked of the
+// rules' door on the same state (`cardTold`). No item, rank, word or place is typed here.
+import '../ui/fit/limit-loop';
+import { describe, expect, it } from 'vitest';
+import { settingNumber, weapons } from '../../src/data/index';
+import { itemCard } from '../../src/sim/cards/hand';
+import { cardTold } from '../../src/sim/cards/told';
+import type { HandCard, Slot, State } from '../../src/sim/contract/index';
+import { factsOf } from '../../src/sim/weapons/recipes';
+import { MOST_TAGS } from '../../src/ui/binders/level_up';
+import { bound } from '../../src/ui/bound';
+import type { RunUi } from '../../src/ui/flow';
+import type { LayoutElement } from '../../src/ui/layouts';
+import { FAMILIES, textScales } from '../../src/ui/window-rule';
+import { layoutFile, makeCore, toHand } from './helpers';
+
+/** The keys of the text (game-plan/GAME-PLAN-text.md l.141 to l.151, l.137). */
+const NEW = 'run.card.badge_new';
+const HELD = 'run.card.badge_held';
+const MUTATION = 'run.card.badge_mutation';
+const READY = 'run.card.badge_evolve_ready';
+const RANK_NEW = 'run.card.rank_new';
+/** The moment a hand with a held card is shown at, and the moment of a plain hand (src/ui/flow.ts). */
+const HELD_MOMENT = 'hand_held_card';
+const PLAIN_MOMENT = 'hand_standard';
+const X = 0;
+
+const kidsOf = (el: LayoutElement): LayoutElement[] => el.children ?? [];
+const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== undefined;
+
+function cardsOf(elements: LayoutElement[]): LayoutElement[] {
+  const out: LayoutElement[] = [];
+  const walk = (el: LayoutElement): void => { if (el.role === 'row' && el.name.startsWith('card ')) out.push(el); for (const k of kidsOf(el)) walk(k); };
+  for (const el of elements) walk(el);
+  return out;
+}
+/** The keys of a card's shown tags, left to right. */
+const tagKeys = (card: LayoutElement): (string | undefined)[] => kidsOf(card).filter((k) => k.name.startsWith('badge ') && shown(k)).sort((a, b) => a.box![X]! - b.box![X]!).map((k) => k.text_key);
+/** The key of the words under a card's name. */
+const rankKey = (card: LayoutElement): string | undefined => kidsOf(card).find((k) => / rank words$/.test(k.name) && shown(k))?.text_key;
+
+function handOf(state: State): HandCard[] {
+  const overlay = state.run.overlay;
+  if (overlay === null || overlay.kind !== 'hand') throw new Error('The overlay is not a hand.');
+  return overlay.cards;
+}
+function setHand(state: State, cards: HandCard[]): void {
+  const overlay = state.run.overlay;
+  if (overlay === null || overlay.kind !== 'hand') throw new Error('The overlay is not a hand.');
+  overlay.cards = cards;
+}
+
+/**
+ * What a held card wears: what it is, `Mutation` and `Evolve Ready` as the door tells, `Held`; never `New`. Where
+ * that is more than the binder's count, `Mutation` yields (the mount's line at the card's foot says it).
+ */
+function wornHeld(state: State, c: HandCard): string[] {
+  const told = cardTold(state, c);
+  const keys = [`run.card.badge_${c.kind}`, ...(told.mount === null ? [] : [MUTATION]), ...(told.ready ? [READY] : []), HELD];
+  if (keys.length > MOST_TAGS) keys.splice(keys.indexOf(MUTATION), 1);
+  return keys;
+}
+
+describe('the card picked by Hold in this hand', () => {
+  it('wears Held in the place of New, and its rank line still reads New', () => {
+    const core = makeCore();
+    toHand(core);
+    const state = core.state()!;
+    const ui: RunUi = core.ui();
+    // A Hold to spend, where the ride began with none: one charge is a count of the made state, not a value of the game.
+    state.charges.hold = Math.max(state.charges.hold, [HELD].length);
+    // The hand: new weapons as the rules make their cards, as many as the hand shows; among them one whose pick the
+    // door tells nothing more of (no stage of the mount, not Evolve Ready), so that New has room beside Held.
+    const own = state.build.weapons.map((w) => w.item);
+    const fresh = Object.keys(weapons).filter((id) => !own.includes(id)).map((id) => itemCard(state, id, false, false));
+    const bare = fresh.find((c) => cardTold(state, c).mount === null && !cardTold(state, c).ready);
+    expect(bare, 'a new weapon the door tells nothing more of').toBeDefined();
+    const shownCards = handOf(state).length;
+    setHand(state, [bare!, ...fresh.filter((c) => c !== bare)].slice(0, shownCards));
+    const place = 0;
+    const before = cardsOf(bound('level_up', layoutFile('level_up', PLAIN_MOMENT, FAMILIES[0]!), state, ui, true).elements)[place]!;
+    // Not held yet: the card of a new item wears New.
+    expect(tagKeys(before)).toContain(NEW);
+    expect(core.act('run.card.tool_hold')).toBe('screen');
+    expect(core.act(`card:${place}`)).toBe('input');
+    core.step();
+    expect(core.screen()).toEqual({ id: 'level_up', moment: HELD_MOMENT });
+    const c = handOf(core.state()!)[place]!;
+    expect(c.held, 'the rules hold the card').toBe(true);
+    expect(c.isNew).toBe(true);
+    for (const family of FAMILIES) for (const scale of textScales()) {
+      const card = cardsOf(bound('level_up', layoutFile('level_up', HELD_MOMENT, family, scale), core.state()!, core.ui(), true).elements)[place]!;
+      const where = `${family} at ${scale}`;
+      expect(tagKeys(card), where).toEqual(wornHeld(core.state()!, c));
+      expect(tagKeys(card), where).not.toContain(NEW);
+      expect(rankKey(card), where).toBe(RANK_NEW);
+    }
+  });
+});
+
+describe('the card kept by Hold from the last hand', () => {
+  const core = makeCore();
+  toHand(core);
+  const state = core.state()!;
+  const ui: RunUi = core.ui();
+  const began = structuredClone(state.build);
+  const OWN = began.weapons[0]!.item;
+  const FIRST = began.weapons[0]!.rank;
+  const CAP = settingNumber('rank_cap');
+  const RELIC = factsOf(OWN)!.relic;
+  const slot = (item: string, rank: number): Slot => ({ item, rank, form: 'base', since: state.clock.tick, own: {} });
+  const carry = (carried: Slot[], relics: Slot[] = []): void => { Object.assign(state.build, structuredClone(began), { weapons: structuredClone(carried), relics: structuredClone(relics) }); };
+  /** The builds a kept card is met over, and the kept cards of each, as the rules make them. */
+  const scenes: { what: string; weapons: Slot[]; relics: Slot[]; items: () => string[] }[] = [
+    { what: 'new weapons', weapons: [slot(OWN, FIRST)], relics: [], items: () => Object.keys(weapons).filter((id) => id !== OWN) },
+    { what: 'the relic of a weapon at its last rank (New, Evolve Ready and Held would be four)', weapons: [slot(OWN, CAP)], relics: [], items: () => [RELIC] },
+    { what: 'the carried weapon at the rank before its last, its relic carried', weapons: [slot(OWN, CAP - FIRST)], relics: [slot(RELIC, FIRST)], items: () => [OWN] },
+  ];
+
+  for (const family of FAMILIES) for (const scale of textScales()) {
+    it(`${family} at ${scale}: the kind, Held, and Mutation or Evolve Ready where the door tells; never New beside Held; the rank line of a new item still reads New`, () => {
+      const found: string[] = [];
+      const seen = { cards: 0, fresh: 0, ready: 0, mutation: 0 };
+      const file = layoutFile('level_up', HELD_MOMENT, family, scale);
+      const places = cardsOf(file.elements).length;
+      for (const scene of scenes) {
+        carry(scene.weapons, scene.relics);
+        for (const item of scene.items()) {
+          const kept = itemCard(state, item, true, false);
+          const plain = itemCard(state, item, false, false);
+          // The kept card in the first place, the same item not held beside it.
+          setHand(state, Array.from({ length: places }, (_, i) => (i === 0 ? kept : plain)));
+          const cards = cardsOf(bound('level_up', file, state, ui, true).elements);
+          const where = `${scene.what}, ${item}`;
+          const keys = tagKeys(cards[0]!);
+          seen.cards += 1;
+          if (kept.isNew) seen.fresh += 1;
+          if (keys.includes(READY)) seen.ready += 1;
+          if (keys.includes(MUTATION)) seen.mutation += 1;
+          if (keys.includes(NEW)) found.push(`${where}: New beside Held (${keys.join(', ')})`);
+          if (JSON.stringify(keys) !== JSON.stringify(wornHeld(state, kept))) found.push(`${where}: wears ${keys.join(', ')}; the plan's are ${wornHeld(state, kept).join(', ')}`);
+          if (kept.isNew && rankKey(cards[0]!) !== RANK_NEW) found.push(`${where}: the rank line reads ${rankKey(cards[0]!)}`);
+          // The same item not held wears New where it is new: Held alone takes New's place.
+          for (const card of cards.slice(1).filter(shown)) if (tagKeys(card).includes(NEW) !== plain.isNew) found.push(`${where}: not held, New ${tagKeys(card).includes(NEW) ? 'shown' : 'not shown'} on an item ${plain.isNew ? 'new' : 'carried'}`);
+        }
+      }
+      carry(began.weapons, began.relics);
+      expect(found).toEqual([]);
+      // The scenes met what they are for: a new kept card, one the door calls Evolve Ready.
+      expect(seen.fresh).toBeGreaterThan(0);
+      expect(seen.ready).toBeGreaterThan(0);
+      expect(seen.cards).toBeGreaterThanOrEqual(scenes.length);
+    });
+  }
+});
