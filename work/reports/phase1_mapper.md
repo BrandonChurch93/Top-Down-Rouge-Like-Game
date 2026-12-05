@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 129, IN WORK, NOT A HAND-IN (9:48 AM MT, Dec 5, 2026): two mails more laid; still waiting on T47's landing
+
+- Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote (MEASURED by the same call; not fetched).
+- LAID SINCE THE 9:22 AM BLOCK, in the working files:
+  - the second screens' helper's mail stamped 9:29 AM MT (its own line says 9:31): its test of O1342's second half is added to the closed row (STATED); O1456, one clause red until the sheets' painter's two files (STATED); one new row, O1567, the new card's empty picture well on the reveal of an evolution and of a fusion on the iPad and the upright phone, built and not handed in by its word (the row the lead's mail of 9:13 AM MT held until the helper answered); O1566 (the World Map on a phone) moved under the apps' builder and widened, a PICK of mine on the helper's word of the lead's order of 9:29 AM MT, which is in no mail to me; the reveal's three placeholder boxes stated on O512, which held them already (PICK: no new row);
+  - the knight's painter's mail of 9:30 AM MT: O1501, the picture is cut by its word and the row moves under the sheets' builder (PICK, the owner whose work comes next; not closed); three new rows under the knight's painter, all waiting on the lead: O1568 (the plinth's turn shows two of its eight stops), O1569 (he holds the lance whatever weapon is chosen; the plan's line it names MEASURED on main), O1570 (three faults of the picture for Phase 3's look list, one row: a PICK).
+- Counts of the last green run of the working chain (MEASURED by the script, NOT a pushed rev): 879 open of 1,570 ids; 8 closed, 67 new, 38 moved.
+- NOT DONE: as the 7:48 AM block has it.
+
 ## OWED rev 129, IN WORK, NOT A HAND-IN (9:22 AM MT, Dec 5, 2026): three mails more laid; still waiting on T47's landing
 
 - Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. `trial/t47` is dea696f3d56bf051638c0e1415a22a098a4fcaee on the remote (MEASURED by the same call; not fetched).
