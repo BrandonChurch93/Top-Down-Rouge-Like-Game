@@ -2,6 +2,93 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 8:40 AM MT: the step, the picture and the frame of T47's join beside main (plain and slowed fourfold), and the loader at a change of level
+
+Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs (Intel Xeon, 2.90 GHz); every measure
+named here ALONE on the machine (beside each: its own log read, text written, mails). Disk 8.3 GB free of 25.
+
+1. WHY: the riders' builder MEASURED the plain loop of a ride 13 to 15 in a hundred slower on T47's rules (the
+   lead's mail of 7:40 AM); the cause, by the weapons builder's profile, is the new pack rule
+   (src/sim/enemies/pack.ts, `packStep` from `pursue`, once a pursuing body a step, walking its neighbours).
+   The lead asked what a player meets: the draw cost, the step and the picture, main and the join side by side.
+2. THE PLAIN MEASURE, MEASURED (`node tests/doorways/draw-cost-check.mjs`, own tsc 0 and build 0, the iPad's
+   window 2048x1536, 3 runs of 100 pictures, one a step, round the densest step of
+   judged/la1-1-none-seed-20261202-ipad.json; the state equal to Node's at the last step in all 12 runs).
+   The join's page: 11bc7acd (src and public equal to 0d29d5a0 by git; the rides recorded anew).
+
+   | tree, measure | bodies in the hundred | draw calls a frame | the frame at the 95th (3 runs; the middle) | by the body | the step, mean of each run | the step at the 95th | the step's worst | the picture, mean |
+   |---|---|---|---|---|---|---|---|---|
+   | main 5c604899, 6:50:17 to 7:01:42 AM | 153 to 156 (step 42,201) | 22.88 | 466.50, 483.80, 454.90; 466.50 ms | 3.02 ms | (not kept) | 4.1, 4.5, 4.1 ms | (not kept) | (not kept) |
+   | main 5c604899, 7:32:21 to 7:43:47 AM | the same | 22.88 | 449.90, 470.30, 443.40; 449.90 ms | 2.91 ms | 2.66, 2.99, 2.89 ms | 4.0, 4.0, 4.2 ms | 4.3, 14.7, 15.4 ms | 396.5, 400.5, 394.6 ms |
+   | join 11bc7acd, 7:44:20 to 7:56:59 AM | 164 to 172 (step 30,948) | 24.22 | 494.00, 484.70, 494.00; 494.00 ms | 2.94 ms | 3.68, 3.61, 3.90 ms | 5.3, 4.9, 6.1 ms | 9.4, 9.3, 8.0 ms | 428.3, 419.0, 425.9 ms |
+   | join 11bc7acd, 7:57:44 to 8:10:33 AM | the same | 24.22 | 492.80, 499.80, 495.10; 495.10 ms | 2.95 ms | 3.88, 3.96, 3.71 ms | 5.9, 6.1, 4.9 ms | 12.8, 12.8, 9.3 ms | 428.7, 432.3, 427.3 ms |
+
+   - "By the body" is the frame at the 95th over the middle of the bodies in the hundred (154.5 and 168): the
+     lead's reading of 8:13 AM, so that a fuller field and a dearer body are told apart.
+   - THE MEAN OF THE MEASURES A SIDE: main 458.20 ms (2.97 ms a body), the join 494.55 ms (2.94 ms a body):
+     +7.9 in a hundred by the frame, and no worse by the body. The four pairings: +5.9, +6.1, +9.8 and +10.05
+     in a hundred; the last (495.10 over 449.90) is over the rule's tenth by a twentieth of one in a hundred,
+     and the lead ruled at 8:13 AM that it is recorded as it was and holds no landing (addendum 028, rule 4,
+     is the lead's own and no gate).
+   - Main's two measures stand 3.7 in a hundred apart, the join's two 0.2: so the 7.1 in a hundred of main over
+     T45's main (the entry below) is the machine's in part.
+   - THE STEP is over a tenth: mean 2.85 ms on main (the three runs' mean) against 3.79 on the join (six
+     runs), +33 in a hundred; by the body about +24 (a sum of mine). It is 4 ms of a frame of 430 here, since
+     the picture is the software card's.
+   - THIS ROW IS A TRIPWIRE, NOT THE PLAN'S PASS LINE: game-plan/STORES.md l.207 to 209 (PROPOSAL, S4) holds a
+     real device to "95 of every 100 pictures within 16.7 ms" at the EVENT CAP of the window's row (l.196:
+     phone 220, iPad 300). The densest stored ride stands at about 170 bodies, far under the iPad's 300. For
+     the step alone the plan has no line (NONE FOUND; game-plan/BALANCE-feel.md l.412, LR86, clamps a frame's
+     time and the steps a picture).
+3. THE SLOWED MEASURE, STATED (a probe copy of the tool, not committed, held by no test: the ride is taken to
+   the hundred at the machine's pace, then the browser's own CPU throttle, Emulation.setCPUThrottlingRate 4,
+   stands for the 20 warming pictures and the hundred; the same rides and steps; 3 runs a tree; the state
+   equal to Node's in all 6). Join 8:10:45 to 8:24:40 AM; main 8:24:47 to 8:37:00 AM.
+
+   | tree | bodies | the step: mean (the runs) | median | 95th (the runs) | worst | steps over a sixtieth of a second, of 300 (the runs) |
+   |---|---|---|---|---|---|---|
+   | main 5c604899 | 153 to 156 | 12.85 ms (12.87, 12.34, 13.34) | 12.2 ms | 19.5 ms (19.8, 19.0, 19.2) | 27.6 ms | 32 (13, 10, 9) |
+   | join 11bc7acd | 164 to 172 | 17.84 ms (18.48, 17.85, 17.18) | 16.3 ms | 28.4 ms (29.9, 27.2, 25.4) | 52.6 ms | 128 (51, 38, 39) |
+
+   - The join over main: mean +39 in a hundred, 95th +46; by the body 83 against 106 millionths of a second.
+   - The throttle slowed the step 4.5 times on main and 4.7 on the join, not 4.0.
+   - What it does not say: which phone is a quarter of this machine is UNKNOWN; no real device is measured;
+     the picture is not read (the card is software here).
+   - The cure is ordered of the enemies' builder for the round after (the lead, 7:59 AM); its proof is this
+     measure again, plain and slowed, beside main's.
+   - OWED TO THE TOOL (the lead, 8:13 AM, "no rev of the tool now"): print the frame by the body and the mean
+     of the measures a side beside the plain figure; a switch for the throttle.
+4. THE LOADER AT A CHANGE OF LEVEL (the lead's three of 8:25 AM; a first answer mailed 8:40 AM).
+   - READ, STATED from the code of 11bc7acd: src/app/world.ts `begin` leaves the level before (the land's
+     pack released whole) and enters the new for its level; `ahead` asks the next level's lacking sheet files
+     by a plain fetch into the browser's cache, not decoded, no texture (src/world/sheets/load.ts
+     `fetchAhead`); src/world/index.ts `bring` lets the groups not wanted go before it asks for the lacking.
+   - MEASURED on a page, STATED until a test holds it (a probe with the played check's own count; level A
+     begun by `core.rideAt`, then level B over it; the game's own Victory and next-level press not ridden),
+     8:38:46 to 8:39:22 AM:
+
+   | window | A to B | held in A | held in B | the peak through the change | the land's files in A, in B |
+   |---|---|---|---|---|---|
+   | ipad | LA1.1 to LA1.2 | 177.0 MB | 172.2 MB | 177.0 MB | 10 files 77.6 MB, 11 files 72.8 MB |
+   | ipad | LA1.4 to LA1.5 | 184.5 MB | 187.1 MB | 187.1 MB | 13 files 85.2 MB, 13 files 85.2 MB |
+   | ipad | LA1.9 to LA1.10 | 164.2 MB | 184.6 MB | 184.6 MB | 11 files 64.8 MB, 13 files 85.2 MB |
+   | upright phone | LA1.1 to LA1.2 | 176.9 MB | 172.1 MB | 176.9 MB | the same |
+   | upright phone | LA1.4 to LA1.5 | 184.4 MB | 188.1 MB | 188.1 MB | the same |
+   | upright phone | LA1.9 to LA1.10 | 164.1 MB | 184.5 MB | 184.5 MB | the same |
+
+   - One level's list alone, never two: the peak is the heavier of the two levels'.
+   - THE HEAVIEST MOMENT, a sum (the played peak beside the land of 7:28 AM + the heaviest level of the table,
+     LA1.5 and LA1.10, 85,191,824 B; with the lord Castellan Vane + 34.07 MB on LA1.10, STATED by the sheets
+     builder): ipad 195.9 and 230.0 of the tripwire 290; upright phone 202.1 and 236.2; sideways phone 199.2
+     and 233.3; wide 190.6 and 224.7. The ledger's peak by the heaviest level: 230.2 and 264.3 of 300 (the
+     land whole: 258.1 and 292.2).
+   - MY PICK for the row's rule (the lead rules it): a land's row in the ledger's peak is its heaviest level
+     by pipeline/art/LEVELS.tsv; held by the played check, red first, with two new lines a window (the
+     table's heaviest level is ridden too; through a change of level the held bytes never pass the heavier
+     of the two).
+5. NOT RUN: a real device; a denser level than LA1.1's stored rides (none is stored); npm test and npm run
+   seams on any tree here.
+
 ## Dec 5, 2026, 7:32 AM MT: the two ledger files of T47's join (one child of the merge of the two packs), what moved in them, and the Title's paintings on the built page
 
 Headless Chrome 159.0.8154.6, drawn in software (SwiftShader), 4 CPUs; the run named here ALONE on the machine.
