@@ -95,7 +95,7 @@ import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, ME
 import { DOORS, HEAVY, besideTheLand, heavyRide } from './heavy-ride.mjs';
 import { heldOfFiles } from './land-held.mjs';
 import { CHANGE, DRAWS, RIDE_MS, SECONDS_AFTER, changeRide, levelRide } from './level-change.mjs';
-import { GROUP_FIELD, LEVELS, changeFaults, levelFiles, levelsOf } from './level-held.mjs';
+import { GROUP_FIELD, LEVELS, changeFaults, changeTold, levelFiles, levelsOf } from './level-held.mjs';
 import { liveScreens } from './live-screens.mjs';
 import { SEEN_SHARE, clockScript, givenBack, overLetGo, shortShowing, youngUnder } from './over-let-go.mjs';
 import { madeByThePage, overTheRow } from './page-made.mjs';
@@ -540,16 +540,18 @@ try {
           const [from, to] = [side(c.from), side(c.to)];
           const samples = c.samples.map((x) => ({ at: `${x.at} (${x.screen})`, heldBytes: x.liveBytes, landBytes: ofLand(x).bytes }));
           const faults = changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES });
+          // The figures of the clause, and the told one: what the peak holds over the most a picture shows (no judge).
+          const told = changeTold({ from, to, samples, peakBytes: c.peakBytes });
           const most = samples.reduce((a, b) => (b.heldBytes > a.heldBytes ? b : a));
           const least = samples.reduce((a, b) => (b.landBytes < a.landBytes ? b : a));
           const same = word === 'Retry';
           const road = c.pressed !== false && c.rode !== false && c.runStands && c.to.level !== null && (c.to.level === c.from.level) === same;
           say(road, `${name}: a change of level is ridden by the game's own road (${WON.name}, ${WON.file.steps} steps: ${c.from.level} to its end, on ${c.result}; ${press} pressed, then ${c.after}; ${CHANGE.rideOut} pressed, then a ride of ${c.to.level ?? 'no level'}${same ? ', the same level' : ', another level'})`);
-          say(road && faults.length === 0, `${name}: through the change by ${word}, from ${from.level} to ${to.level}, the page never holds the lists of two levels (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(least.landBytes)} MB at the least, on ${least.at}, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes)${faults.length ? `: ${faults.join('; ')}` : ''}`);
+          say(road && faults.length === 0, `${name}: through the change by ${word}, from ${from.level} to ${to.level}, the page never holds the lists of two levels (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(least.landBytes)} MB at the least, on ${least.at}, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the heavier level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length ? `: ${faults.join('; ')}` : ''}`);
           // With the land's heaviest level in the place of the heavier of the two ridden: what the ledger's row stands for.
           const withHeaviest = c.peakBytes - Math.max(from.landBytes, to.landBytes) + counted.bytes;
           say(road && c.peakBytes <= cardPeak && withHeaviest <= cardPeak && withHeaviest < TRIPWIRE.bytes, `${name}: the peak through the change by ${word}, ${mb(c.peakBytes)} MB, stands under the ledger's peak (${mb(cardPeak)} MB on the card), and with the land's heaviest level ${counted.level} in the place of the heavier of the two ridden it is ${mb(withHeaviest)} MB, under the tripwire of ${TRIPWIRE.mb} MB`);
-          (measures[measures.length - 1].changes ??= []).push({ by: word, ride: WON.name, from, to, peakBytes: c.peakBytes, most, least, withHeaviest, samples });
+          (measures[measures.length - 1].changes ??= []).push({ by: word, ride: WON.name, from, to, peakBytes: c.peakBytes, most, least, told, withHeaviest, samples });
         }
       }
     }

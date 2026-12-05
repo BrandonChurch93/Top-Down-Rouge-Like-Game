@@ -8,3 +8,5 @@ export function levelFiles<T extends LandFile>(ask: { land: T[]; level: string |
 export interface ChangeRide { level: string; heldBytes: number; landBytes: number }
 export interface ChangeSample { at: string; heldBytes: number; landBytes: number }
 export function changeFaults(ask: { from: ChangeRide; to: ChangeRide; samples: readonly ChangeSample[]; peakBytes: number; grainBytes?: number }): string[];
+export interface ChangeTold { heavierBytes: number; besideBytes: number; besideAt: string; limitBytes: number; mostBytes: number; mostAt: string; betweenBytes: number }
+export function changeTold(ask: { from: ChangeRide; to: ChangeRide; samples: readonly ChangeSample[]; peakBytes: number }): ChangeTold;
