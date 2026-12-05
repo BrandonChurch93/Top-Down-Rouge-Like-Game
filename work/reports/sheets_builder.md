@@ -12,6 +12,16 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## T47'S JOIN: ONE CHILD ON trial/t47 967c5937 (the lead's mails of 6:39, 6:46, 6:52 and 7:03 AM MT, Dec 5; written 7:09 AM MT, clock read)
+
+- THE CHILD: agent/world-sheets-t47-join 92c6506f5e575d3f2b7ec800f32458b661e99584, one commit on trial/t47 967c59379856ebc2b65d4579ca44dd50a3b15830; mailed 7:08 AM. Five files: public/assets/la1/la1-0.webp, la1-1.webp, pack.json; pipeline/art/held.json; pipeline/art/LEVELS.tsv. My sheets ride T47 inside the prober's ONE sha 0f33fe4e (my 7cc8ec13, its window child and the mend of the played check: the lead's 6:52 AM).
+- MEASURED: land 1 anew on the T47 lay with the ring's 22 pictures of WALLS 11 (99453ecd): 1,273 frames, 16 sheets, 21,929,862 bytes in files, 113,110,160 bytes of picture memory (589,824 more, all on the base, 31,001,744: to the byte what the scratch pack said at 6:44 AM). common 230 frames, la4 206, la5 192: as they stood. The heaviest level, LA1.5 and LA1.10: 85,191,824 bytes.
+- The `passed` row for body-la1-brigand-quarrelmaster (the giants' Q3B 606c737d, 110 sources; packed in T48), written by the file: held.json has no tool.
+- MEASURED on the child: tsc 0; `art --check` 0, whole (44 parts, 4 packs, 23 sheets, 1,901 frames, 33,235,946 bytes; items 54 pictures); 14 files, 155 tests passed, 0 failed (held 3, passed 3, walls 23, ring-wall 10, groups 24, pack 20, items 16, repeat 17, door 8, loader 8, lay 7, side 7, keep 6, stand 3); rights.test.ts 5 of 5.
+- NOT TOUCHED: public/assets/ui (the kit's builder's child on the same head), packs.json (the run did not change it), pipeline/PICTURE-MEMORY.tsv (the prober's, after; the ledger's --check says it is not current on this child). Read by --check, no file written: peak 278.4 MB of 300; the iPad's played row with the land whole 245.7 of 290.
+- NOT RUN: build, whole run, npm run kit, the played check. Free disk 1,779 MB.
+- TO THE ENEMIES' BUILDER (O1421, T48), 7:08 AM: (body, form) is my key; the tier is mine by tier2_from_level; `by` kept, `of` unread; the data alone; the word re-exported where the world may read it (my pick: src/sim/contract/index.ts) and a second word that takes the level's name as the app gives it; what a boss's card bears is a gap today.
+
 ## T47, Dec 5, 2026: a level loads its own bodies (agent/world-sheets-t47)
 
 Written 6:45 AM MT, Dec 5 (clock read). HANDED IN at 6:38 AM as 7cc8ec136beadbd139dbc4d5d8d60fb65caf94dc: main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed) merged in; main's tree is the tree of the child 958ffeb09d6b4f09bee8ae7524d18659d20110e7 this branch stood on by the lead's word of 4:49 AM, so the merge's tree is 36921b45's own (40624bda) and nothing moved. Commits: 40baa5cf (the tests, red: SAID PLAINLY, written after the code and committed before it) and 36921b45 (the code and the packs).
