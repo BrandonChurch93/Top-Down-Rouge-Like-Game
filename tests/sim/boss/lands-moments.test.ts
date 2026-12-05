@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from 'vitest';
 // times slower. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
-import { kitCardNumber, kitNumber, levels } from '../../../src/data/index';
+import { kitCard, kitCardNumber, kitNumber, levels } from '../../../src/data/index';
 import type { RoleName } from '../../../src/sim/boss/role';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
@@ -18,7 +18,7 @@ import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { MarksmanKit } from '../../../src/sim/boss/marksman';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
-import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import { skylord, skylordBlink, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { warlord } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
@@ -138,6 +138,45 @@ describe('the Bombardier of the lands (game-plan/sound/cues.tsv; cards Bo1, Bo3,
     expect(ticksOf(rows, word)).toEqual(begins(rows, 'tell', 'barrel'));
     const g = inLand(land, false);
     expect(ticksOf(play(g, park(g), () => loops(g) > 1), word)).toEqual([]);
+  });
+
+  /**
+   * The Powder Ring's 'recovery' (game-plan/sound/cues.tsv: "recovery of Bo3 Powder Ring, first key"; card Bo3,
+   * ENEMIES-bosses.md l.400 "Recovery: straight into the opening"): the role shows no recovery of that card
+   * for the frame's look to say, so the role says the beat itself, on the tick the strike ends.
+   */
+  function ringRecovery(land: number, strong: boolean): void {
+    const f = inLand(land, strong);
+    const name = kitCard('Bo3').name;
+    const barrel = kitCard('Bo4').name;
+    const beats: { tick: number; attack: string; cls: string; hazard: number }[] = [];
+    const classes = new Set<string>();
+    let seen = f.ctx.events.length;
+    const rows = play(f, park(f), () => loops(f) > 1, (row) => {
+      for (const e of f.ctx.events.slice(seen)) {
+        if (e.type === 'attackBeat' && e.beat === 'recovery' && e.id === f.body.id) beats.push({ tick: row.tick, attack: e.attack, cls: e.class, hazard: e.hazard });
+      }
+      seen = f.ctx.events.length;
+      for (const h of f.state.hazards) if (h.attack === name) classes.add(h.class);
+    });
+    // The ticks a Powder Ring's strike ended on: the first row after its strike that is no strike of it.
+    const ended = rows.filter((r, i) => i > 0 && rows[i - 1]!.attack === 'ring' && rows[i - 1]!.phase === 'strike' && !(r.attack === 'ring' && r.phase === 'strike')).map((r) => r.tick);
+    expect(ended.length).toBeGreaterThan(1);
+    expect([...classes]).toHaveLength([name].length);
+    const ring = beats.filter((b) => b.attack === name);
+    // Exactly once a Powder Ring, on that tick; the class is the card's own, and the beat lays no hazard.
+    expect(ring.map((b) => b.tick)).toEqual(ended);
+    expect(ring.every((b) => b.cls === [...classes][0] && b.hazard < 0)).toBe(true);
+    // "Recovery: none for the barrel" (l.412): the Great Barrel says none.
+    expect(beats.filter((b) => b.attack === barrel)).toEqual([]);
+  }
+
+  it.each(landsOf('Bombardier', false))('land %i, the plain form: one Powder Ring says its \'recovery\' exactly once, on the tick its strike ends, with the card\'s own class', (land) => {
+    ringRecovery(land, false);
+  });
+
+  it.each(landsOf('Bombardier', true))('land %i, the stronger form: one Powder Ring says its \'recovery\' exactly once, on the tick its strike ends; the Great Barrel says none', (land) => {
+    ringRecovery(land, true);
   });
 });
 
@@ -354,6 +393,17 @@ describe('the Skylord of the lands (game-plan/sound/cues.tsv; l.227, cards S1 to
     const g = inLand(land, false);
     expect(entry(g).filter((t) => t.said.includes(word))).toEqual([]);
     expect(ticksOf(play(g, park(g), () => loops(g) > 1), word)).toEqual([]);
+  });
+  it.each(withWord(EYES, true))('land %i, the eye-spots are ONE call of the role\'s file (`skylordBlink`) for the signature\'s key: it says them once on the stronger form\'s body, nothing on the plain form\'s', (land) => {
+    const f = inLand(land, true);
+    const word = momentNamed(f.body.body, EYES);
+    const from = f.ctx.events.length;
+    skylordBlink(f.ctx, f.body);
+    expect(momentsSince(f, from)).toEqual([word]);
+    const g = inLand(land, false);
+    const at = g.ctx.events.length;
+    skylordBlink(g.ctx, g.body);
+    expect(momentsSince(g, at)).toEqual([]);
   });
   it.todo('the eye-spots on "Lost in the Dust key 3" (LA7-gloaming-glade.md l.141): the key\'s tick stands in the signature\'s file and the plan names no time of a key of that stand');
 
