@@ -721,6 +721,53 @@ function loadShot(row: string): Record<string, number> {
   const sy = (n: number): number => height / 2 + (n - v.y) * px;
   return { hazard: shot.id, groundX: sx(at.x), groundY: sy(at.y), drawnY: sy(at.y - shotLiftL()), radiusPx: at.r * px, liftPx: shotLiftL() * px };
 }
+/**
+ * The demo state with TWO danger marks in their tell laid by hand and bodies stood on their pale edges, for
+ * the stills of the line over the bodies (R123; kit/addenda/029-the-pale-line-of-a-danger-mark.md): left, a
+ * round mark no body made (the enemies' module's, of the field: its line whole) with three bodies on its
+ * edge; right, a round mark a body made, that body on its edge (its line less the maker's laid box, rule 4)
+ * and one other body on it. Each body stands with its feet a little past the edge, its picture across it. It is no ride of the rules; the lengths are the page's own, in the knight's
+ * radii, no number of the game. Gives the two marks' places and reach in px. The switch is the page's
+ * view's (sceneDev.markLine).
+ */
+function loadLined(row: string): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = settingNumber('rider_body_radius_L');
+  const tick = state.clock.tick;
+  const span = devMarkTicks();
+  state.hazards = [];
+  const reach = r * LINE_AT.reach;
+  const left = { x: state.rider.pos.x - r * LINE_AT.away, y: state.rider.pos.y - r * LINE_AT.up };
+  const right = { x: state.rider.pos.x + r * LINE_AT.away, y: state.rider.pos.y - r * LINE_AT.up };
+  const bodies = state.enemies.filter((e) => e.form === 'regular' && !e.gone).slice(0, LINE_AT.leftTurns.length + LINE_AT.rightTurns.length);
+  const stand = (e: (typeof bodies)[number], c: { x: number; y: number }, turn: number): void => {
+    // Its feet a little lower down the screen than the edge, so that its picture, which stands up from its feet, crosses the edge.
+    const far = reach + Math.sign(Math.sin(turn * Math.PI * 2)) * e.radius * LINE_AT.past;
+    e.pos = { x: c.x + Math.cos(turn * Math.PI * 2) * far, y: c.y + Math.sin(turn * Math.PI * 2) * far };
+    e.prev = { ...e.pos };
+    e.vel = { x: 0, y: 0 };
+  };
+  LINE_AT.leftTurns.forEach((turn, i) => stand(bodies[i]!, left, turn));
+  LINE_AT.rightTurns.forEach((turn, i) => stand(bodies[LINE_AT.leftTurns.length + i]!, right, turn));
+  const maker = bodies[LINE_AT.leftTurns.length]!;
+  const mark = (c: { x: number; y: number }, ownerId: number): Hazard => addHazard(state, {
+    ownerId, owner: 'enemies', attack: 'a mark of the dev page', class: 'Hit', phase: 'tell',
+    shape: { kind: 'circle', x: c.x, y: c.y, r: reach }, liveAt: tick + span, endAt: tick + span * 2, once: false, own: {}, tellAt: tick - span,
+  });
+  const a = mark(left, -1);
+  const b = mark(right, maker.id);
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (n: number): number => width / 2 + (n - v.x) * px;
+  const sy = (n: number): number => height / 2 + (n - v.y) * px;
+  return { leftId: a.id, rightId: b.id, maker: maker.id, leftX: sx(left.x), leftY: sy(left.y), rightX: sx(right.x), rightY: sy(right.y), reachPx: reach * px, bodies: bodies.length };
+}
+/** Where the page's two lined marks lie about the knight and how large they are, in the knight's radii, where on each edge a body stands, in turns from the right, and how far past the edge its feet are, in its own radii: the page's own. */
+const LINE_AT = { away: 7, up: 1, reach: 5, past: 1.5, leftTurns: [0.25, 0.15, 0.75], rightTurns: [0.25, 0.37] } as const;
+
 /** Where the page's shot lies and how large it is, in the knight's radii: the page's own. */
 const SHOT_AT = { away: 6, up: 3, round: 0.3, step: 1.5 } as const;
 
@@ -1211,6 +1258,7 @@ const sceneDev = {
   loadGround,
   loadBarriers,
   loadShot,
+  loadLined,
   enterWorld,
   loadGroundCap,
   /** R88: the dim of the listed looks inside a mark, on (the game's) or off (view.ts, setInMarkDim), and what it did in the last picture. */
