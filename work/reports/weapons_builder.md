@@ -2,6 +2,23 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## A finding run down for the lead: one ride of the riders' table, main against the join of T47 (Dec 5, 2026)
+
+Written at 07:51 MT (24-hour clock, read at the writing). The order: the lead's mails of 7:40 AM and 7:48 AM MT. Nothing was cured and nothing was written in either tree. No file of mine moved; src/data/MANIFEST.json NOT moved by me.
+
+- THE TREES: main 5c6048991dc6201c6fff1fdd63265e876e0c529c and the join 11bc7acd50621b4051ab46a0148687c158743d02 (trial/t47), two scratch worktrees. Free disk 5.1G before the checkouts, 3.3G after (MEASURED, `df -h`). `npm ci` NOT run: package.json and package-lock.json do not differ between the two (MEASURED by name), both stand on a link to my clone's node_modules. bots/ and tools/load-ts.mjs do not differ between the two (MEASURED by name).
+- THE COMMAND (taken from bots/run.mjs and bots/command.ts; the riders' builder said after that it is the right one): `node bots/run.mjs --level LA1.1 --seeds 1 --rider none --out FILE` (seed 0).
+- WALL TIMES, MEASURED, alone, one after the other: main 07:41:47 to 07:43:32, 102.2 s a run (105.2 s the process); the join 07:43:36 to 07:45:39, 115.2 s (123.1 s): 1.13 times. Not twice: the riders' builder took its "twice" back at 7:48 AM (a misread of its own print).
+- THE PROFILES, MEASURED (`node --cpu-prof`, same command): main 07:46:11 to 07:47:57, 103.2 s a run, 106.1 s sampled; the join 07:47:57 to 07:49:59, 118.4 s, 120.9 s sampled: +14.8 s. Each holds the ride and its replay check; worldTick 93.0 s -> 106.9 s inclusive.
+- EIGHT HEAVIEST BY OWN TIME, MAIN: enterShape (src/sim/contract/solids.ts) 6.4 s 6.0%; move (src/sim/enemies/index.ts) 5.3 s 5.0%; the garbage collector 3.6 s 3.4%; separate (enemies/index.ts) 3.6 s 3.3%; worldTick (src/sim/loop/sim.ts) 3.5 s 3.3%; pursue (enemies/index.ts) 3.1 s 2.9%; get (node_modules/vite/dist/node/module-runner.js) 3.0 s 2.8%; bodyDef (src/sim/enemies/bodies.ts) 2.8 s 2.7%.
+- EIGHT HEAVIEST BY OWN TIME, THE JOIN: pursue 8.3 s 6.9%; enterShape 5.6 s 4.6%; packStep (src/sim/enemies/pack.ts; two rows of the profile, 2.7 s and 2.5 s) 5.3 s 4.4%; move 5.2 s 4.3%; the garbage collector 4.8 s 4.0%; get (module-runner.js) 4.1 s 3.4%; worldTick 3.5 s 2.9%; separate 3.0 s 2.5%.
+- WHAT GREW, own seconds: pursue 3.09 -> 8.31; packStep 0 -> 5.28; the garbage collector +1.26; get of the module runner +1.10; outOfCrowd (pack.ts) 0 -> 1.00; openPack and addTo (pack.ts) 0 -> 0.60; the hands' `plays` (crow, plunderer, sapper, burrower, banner, skirmisher, elites/play.ts) +0.17 to +0.35 each. Inclusive: pursue 19.3 s -> 34.7 s (+15.4 s), outOfCrowd 3.9 s. What fell: enterShape -0.80, separate -0.53, begin -0.32, plainZeros -0.24 (in my mail I wrote "about 2 s" for enterShape, separate and moveRound together; by these rows it is about 1.3 s, moveRound's two rows cancel). 14 functions grew by 0.2 s or more; mutation.ts (mine) +0.19 s over its whole file.
+- THE HAND-IN: D PACK. src/sim/enemies/pack.ts is new in the round (`git diff --name-status`: A); `git log 5c604899..11bc7acd -- src/sim/enemies/pack.ts`: 59fec0a22, 1648b7e0c, bf631cd75, on agent/enemies-pack.
+- WHY, STATED from a read: packStep (pack.ts l.122) runs for each pursuing body each step over the grid's bodies near its stride and calls outOfCrowd for each neighbour; outOfCrowd (l.111) calls handOf (hands.ts l.36, a find over every hand's plays(e)) before it asks underground.
+- THE PLAYER'S GAME: yes, each step (src/sim/enemies inside worldTick). Of the bots alone: the module runner's get and bots/policy.ts, bots/bar-view.ts (not grown).
+- MY PICK, mailed: a small cure of outOfCrowd alone in the round after, by the enemies' builder; the pack's own search stays until the prober shows a step over its budget.
+- NOT DONE: one sample a tree, no second ride for noise; no ride of rider `all` (dropped by the lead); no later level; nothing measured on a player's machine. The profiles and the two small readers of them lie in /tmp on my machine, not in the repo.
+
 ## isBig after the ruling (O1229), and R114 further on the real loop, on T46's joined head (Dec 5, 2026)
 
 Written at 06:48 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME (MEASURED: `git diff --name-only origin/main 8d85fa18` names four files of src/sim/weapons, four of tests/sim/weapons, tests/sim/boss/warlord-la1.test.ts and this report; no other path). The orders: the lead's mails of 3:53 AM (isBig ruled; "also yours when you pass it: R114 on the real loop"), 3:59 AM (O580), 4:24 AM and 4:30 AM (the red of T46's join), 4:39 AM MT ("the isBig rev on the round's new head when I mail it").
