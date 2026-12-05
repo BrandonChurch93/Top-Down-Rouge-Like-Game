@@ -1,0 +1,42 @@
+{
+ "phoneUpright frost1 right @2100": [
+  "+5 (t 0.83): the two stills differ in 8793 px, 6326 px changed by more than 24, their mean change 68 of 765; outside the sector 348 px, all of them at the fall (348 px)",
+  "+6, THE LAST LISTED TICK (the item's `keptUntil` is this tick 2106; t 1.00): the two stills differ in 5877 px, 4633 px changed by more than 24, their mean change 62 of 765; OUTSIDE THE SECTOR 0 px, AT THE FALL 0 px; the farthest of it 1.56 L from the knight's place (the rule's reach 1.6 L); span at half the length 0.00, at the far end 0.96",
+  "+7, THE TICK AFTER: nothing of the look is listed and the two stills are EQUAL PIXEL FOR PIXEL (0 px differ)"
+ ],
+ "phoneUpright frost2 right @2400": [
+  "+5 (t 0.83): the two stills differ in 24863 px, 15637 px changed by more than 24, their mean change 56 of 765; outside the sector 548 px, all of them at the fall (548 px)",
+  "+6, THE LAST LISTED TICK (the item's `keptUntil` is this tick 2406; t 1.00): the two stills differ in 16540 px, 10384 px changed by more than 24, their mean change 51 of 765; OUTSIDE THE SECTOR 0 px, AT THE FALL 0 px; the farthest of it 2.44 L from the knight's place (the rule's reach 2.5 L); span at half the length 0.00, at the far end 0.95",
+  "+7, THE TICK AFTER: nothing of the look is listed and the two stills are EQUAL PIXEL FOR PIXEL (0 px differ)"
+ ],
+ "phoneUpright frost3 right @2700": [
+  "+5 (t 0.83): the two stills differ in 58684 px, 48631 px changed by more than 24, their mean change 67 of 765; outside the sector 475 px, all of them at the fall (475 px)",
+  "+6, THE LAST LISTED TICK (the item's `keptUntil` is this tick 2706; t 1.00): the two stills differ in 37161 px, 31501 px changed by more than 24, their mean change 62 of 765; OUTSIDE THE SECTOR 0 px, AT THE FALL 0 px; the farthest of it 3.52 L from the knight's place (the rule's reach 3.6 L); span at half the length 0.00, at the far end 0.95",
+  "+7, THE TICK AFTER: nothing of the look is listed and the two stills are EQUAL PIXEL FOR PIXEL (0 px differ)"
+ ],
+ "phoneUpright frost3 left @3000": [
+  "+5 (t 0.83): the two stills differ in 58506 px, 39251 px changed by more than 24, their mean change 70 of 765; outside the sector 533 px, all of them at the fall (533 px)",
+  "+6, THE LAST LISTED TICK (the item's `keptUntil` is this tick 3006; t 1.00): the two stills differ in 37067 px, 30218 px changed by more than 24, their mean change 60 of 765; OUTSIDE THE SECTOR 0 px, AT THE FALL 0 px; the farthest of it 3.52 L from the knight's place (the rule's reach 3.6 L); span at half the length 0.00, at the far end 0.95",
+  "+7, THE TICK AFTER: nothing of the look is listed and the two stills are EQUAL PIXEL FOR PIXEL (0 px differ)"
+ ],
+ "wide frost1 right @2400": [
+  "+5 (t 0.83): the two stills differ in 6046 px, 4600 px changed by more than 24, their mean change 67 of 765; outside the sector 344 px, all of them at the fall (344 px)",
+  "+6, THE LAST LISTED TICK (the item's `keptUntil` is this tick 2406; t 1.00): the two stills differ in 4044 px, 3126 px changed by more than 24, their mean change 62 of 765; OUTSIDE THE SECTOR 0 px, AT THE FALL 0 px; the farthest of it 1.55 L from the knight's place (the rule's reach 1.6 L); span at half the length 0.00, at the far end 0.93",
+  "+7, THE TICK AFTER: nothing of the look is listed and the two stills are EQUAL PIXEL FOR PIXEL (0 px differ)"
+ ],
+ "wide frost2 right @2700": [
+  "+5 (t 0.83): the two stills differ in 17448 px, 13939 px changed by more than 24, their mean change 67 of 765; outside the sector 368 px, all of them at the fall (368 px)",
+  "+6, THE LAST LISTED TICK (the item's `keptUntil` is this tick 2706; t 1.00): the two stills differ in 11769 px, 9687 px changed by more than 24, their mean change 61 of 765; OUTSIDE THE SECTOR 0 px, AT THE FALL 0 px; the farthest of it 2.44 L from the knight's place (the rule's reach 2.5 L); span at half the length 0.00, at the far end 0.96",
+  "+7, THE TICK AFTER: nothing of the look is listed and the two stills are EQUAL PIXEL FOR PIXEL (0 px differ)"
+ ],
+ "wide frost3 right @2850": [
+  "+5 (t 0.83): the two stills differ in 40369 px, 29436 px changed by more than 24, their mean change 70 of 765; outside the sector 189 px, all of them at the fall (189 px)",
+  "+6, THE LAST LISTED TICK (the item's `keptUntil` is this tick 2856; t 1.00): the two stills differ in 25564 px, 21742 px changed by more than 24, their mean change 62 of 765; OUTSIDE THE SECTOR 0 px, AT THE FALL 0 px; the farthest of it 3.52 L from the knight's place (the rule's reach 3.6 L); span at half the length 0.00, at the far end 0.95",
+  "+7, THE TICK AFTER: nothing of the look is listed and the two stills are EQUAL PIXEL FOR PIXEL (0 px differ)"
+ ],
+ "wide frost3 left @3450": [
+  "+5 (t 0.83): the two stills differ in 40376 px, 32646 px changed by more than 24, their mean change 67 of 765; outside the sector 206 px, all of them at the fall (206 px)",
+  "+6, THE LAST LISTED TICK (the item's `keptUntil` is this tick 3456; t 1.00): the two stills differ in 25552 px, 21746 px changed by more than 24, their mean change 63 of 765; OUTSIDE THE SECTOR 0 px, AT THE FALL 0 px; the farthest of it 3.53 L from the knight's place (the rule's reach 3.6 L); span at half the length 0.00, at the far end 0.95",
+  "+7, THE TICK AFTER: nothing of the look is listed and the two stills are EQUAL PIXEL FOR PIXEL (0 px differ)"
+ ]
+}

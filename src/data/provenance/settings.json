@@ -2423,6 +2423,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "column_release_L": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 734,
+    "nameIsThePlans": "the plan's own name: how near the rider a marching file of the Geometric Formation is let go to its ordinary chase, in code marks in the row of LA8 of the table of the lands (game-plan/ENEMIES-behaviours.md l.734); the card's Strike says the same length without the name (l.608), and tests/data/role-names.test.ts holds the two equal (the formation's hand reads it by place until the data names it: src/sim/enemies/formation.ts l.69)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 150
+    },
+    "words": "Swarmer columns march straight until `column_release_L` 2.00 L"
+  },
   "cone_arc_surround_L": {
     "also": [
       {
@@ -2737,6 +2749,18 @@
     ],
     "source": "table",
     "tableLine": 55
+  },
+  "crow_sweep_pose_rate_per_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 117,
+    "nameIsThePlans": "the plan's own name: how many painted frames a second the three poses of the Crow Sweep loop at across the crossing, in code marks in the Strike of the Crow Sweep (game-plan/ENEMIES-behaviours.md l.117); it stands in no setting table",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 154
+    },
+    "words": "at `crow_sweep_pose_rate_per_s` 11 painted frames/s"
   },
   "crowd_eff": {
     "columns": {
@@ -3647,6 +3671,18 @@
     "source": "table",
     "tableLine": 441
   },
+  "enemy_facing_tilt_deg": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 618,
+    "nameIsThePlans": "the plan's own name: the most an enemy's picture is tilted into its travel by code, in degrees, in code marks in the animation set (game-plan/ENEMIES-behaviours.md l.618); it stands in no setting table (the bodies read it from the words of the plan's table until the data names it: src/world/bodies/plan.ts l.223)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 155
+    },
+    "words": "A code tilt of up to `enemy_facing_tilt_deg` 8 degrees into travel"
+  },
   "enemy_fodder_body_radius_L": {
     "columns": {
       "Differs by shape?": "No",
@@ -3839,6 +3875,30 @@
     "source": "table",
     "tableLine": 441
   },
+  "enemy_mirror_deadzone_share": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 618,
+    "nameIsThePlans": "the plan's own name: the share of an enemy's whole travel that its sideways travel must pass before its picture is mirrored, in code marks in the animation set (game-plan/ENEMIES-behaviours.md l.618); it stands in no setting table",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 151
+    },
+    "words": "`enemy_mirror_deadzone_share` is 0.10 of horizontal travel"
+  },
+  "enemy_mirror_hold_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 618,
+    "nameIsThePlans": "the plan's own name: how long an enemy keeps its last clear side inside the dead zone of its mirror, in code marks in the animation set (game-plan/ENEMIES-behaviours.md l.618); it stands in no setting table. The pick enemy_turn_hold_s of pipeline/picks.where.tsv is another name and stands as it was",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 152
+    },
+    "words": "with `enemy_mirror_hold_s` 0.12 s"
+  },
   "enemy_sep_factor": {
     "columns": {
       "Differs by shape?": "No",
@@ -3870,6 +3930,18 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "enemy_squash_height_share": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 632,
+    "nameIsThePlans": "the plan's own name: the most an enemy's picture is squashed, as the plan writes it, in hundredths of its height, in code marks in the animation set (game-plan/ENEMIES-behaviours.md l.632); it stands in no setting table (the bodies read it from the words of the plan's table until the data names it: src/world/bodies/plan.ts l.222)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 156
+    },
+    "words": "small squash feedback (`enemy_squash_height_share` 8% height)"
   },
   "escape_gate_width_L": {
     "columns": {
@@ -12509,6 +12581,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "steel_blood_fade_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 63,
+    "nameIsThePlans": "the plan's own name: how long the dark spray of a death by steel takes to fade, in code marks in the row Steel of the table of the deaths (game-plan/ENEMIES-behaviours.md l.63); it stands in no setting table",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 153
+    },
+    "words": "`steel_blood_fade_s` 0.50 s; no pools"
+  },
   "steer_analog_curve": {
     "columns": {
       "Differs by shape?": "Touch and gamepad only",
@@ -12899,6 +12983,18 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "tier_first_beat_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 717,
+    "nameIsThePlans": "the plan's own name: how long after one tougher form is first shown the next may be, in code marks in the rule of Level 6 (game-plan/ENEMIES-behaviours.md l.717); it stands in no setting table",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 157
+    },
+    "words": "`tier_first_beat_s` 18 s prevents two recolours"
   },
   "titan.drum_across_L": {
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",

@@ -10,6 +10,8 @@ export interface LoadedPack {
   readonly json: PackJson;
   /** The frames' textures by name (`<part>/<frame>`). */
   readonly textures: ReadonlyMap<string, Texture>;
+  /** The sheets themselves, in the pack's order: what goes to the card (the door's `sheets`). Empty once released. */
+  readonly sheets: readonly Texture[];
   /** Milliseconds are not measured here (no clock in src/): pipeline/art/measure.mjs times a load from outside. */
   release(): void;
 }
@@ -105,6 +107,11 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
   // PixiJS keeps the first `data` it was given for a name: the measure's load with mipmaps goes under a name of its own.
   const names = urls.map((src) => (mipmaps ? `${src}#mipmaps` : src));
   const sheets = await Promise.all(urls.map((src, i) => Assets.load<Texture>({ alias: names[i]!, src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } })));
+  // A sheet is never let go while its pack stands: the engine lets the card's copy of a picture go when nothing
+  // drew it for a minute of the machine's clock and sends it anew at its next use, a picture seconds long in
+  // mid play (PACK.md, The lay). A picture of an image answers true whatever `data` asks, so the word is set here,
+  // on the source itself; release() below lets the sheet go with its pack.
+  for (const s of sheets) s.source.autoGarbageCollect = false;
   const textures = new Map<string, Texture>();
   for (const [name, f] of Object.entries(json.frames)) {
     const sheet = sheets[f.sheet];
@@ -112,12 +119,15 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
     textures.set(name, new Tex({ source: sheet.source, frame: new Rectangle(f.x, f.y, f.w, f.h), defaultAnchor: { x: f.ax, y: f.ay }, label: name }));
   }
   let released = false;
+  const whole = [...sheets];
   return {
     json,
     textures,
+    sheets: whole,
     release() {
       if (released) return;
       released = true;
+      whole.length = 0;
       for (const t of textures.values()) t.destroy(false);
       textures.clear();
       for (const name of names) void Assets.unload(name);
