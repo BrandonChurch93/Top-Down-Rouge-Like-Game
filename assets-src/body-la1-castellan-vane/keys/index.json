@@ -105,6 +105,29 @@
    "boxBroad": 1.0771,
    "row": "passed-in/p2-four.json"
   },
+  "t1_p2heads.png": {
+   "size": 1.045,
+   "agrees": 0.766,
+   "boxTall": 1.0501,
+   "boxBroad": 1.0754,
+   "row": "passed-in/p2-heads.json",
+   "sizeOfEach": {
+    "p2-v6-tell-2": {
+     "size": 1.05,
+     "agrees": 0.699
+    }
+   }
+  },
+  "t3_p2heads.png": {
+   "size": 1.055,
+   "agrees": 0.779,
+   "boxTall": 1.0792,
+   "boxBroad": 1.0116,
+   "row": "passed-in/p2-strike-2nd.json",
+   "sizeOf": "p2-v6-strike-1",
+   "yardstickSize": 1.065,
+   "yardstickAgrees": 0.778
+  },
   "t1_p2banner.png": {
    "size": 1.07,
    "agrees": 0.699,
@@ -118,6 +141,16 @@
    "boxTall": 1.1139,
    "boxBroad": 1.0543,
    "row": "passed-in/p2-four.json"
+  },
+  "t2_p2heads.png": {
+   "size": 1.02,
+   "agrees": 0.807,
+   "boxTall": 1.0305,
+   "boxBroad": 1.0516,
+   "row": "passed-in/p2-tell-2nd.json",
+   "sizeOf": "p2-v2-tell-1",
+   "yardstickSize": 1.03,
+   "yardstickAgrees": 0.859
   },
   "t1_p2thrusttell.png": {
    "size": 1.025,
@@ -992,40 +1025,40 @@
    "stance": 141.0
   },
   "p2-v6-tell-2": {
-   "sheet": "original/t1_p2banner.png",
-   "sheetSha256": "d1089a1912c35208744085c826e9476709357b3024935d93c2ffcf4df715c07f",
+   "sheet": "original/t1_p2heads.png",
+   "sheetSha256": "d4263d9ebdad7fc086ab0ca5cd028f752b6780ef0c87cb9d53e037bc13273db0",
    "sheetBox": [
-    668,
-    184,
-    971,
-    685
+    1169,
+    177,
+    1480,
+    683
    ],
-   "factor": 1.41534,
+   "factor": 1.40056,
    "box": [
-    778,
+    786,
     391,
-    429,
+    436,
     709
    ],
-   "stance": 222.0
+   "stance": 214.5
   },
   "p2-v6-strike-1": {
-   "sheet": "original/t1_p2banner.png",
-   "sheetSha256": "d1089a1912c35208744085c826e9476709357b3024935d93c2ffcf4df715c07f",
+   "sheet": "original/t3_p2heads.png",
+   "sheetSha256": "8ae80aaf91ed81a646a6e798940a994fe4f5ca8ce143d7867f49153b19343549",
    "sheetBox": [
-    1172,
-    17,
-    1609,
-    687
+    600,
+    15,
+    1034,
+    693
    ],
-   "factor": 1.41534,
+   "factor": 1.39392,
    "box": [
-    757,
-    152,
-    619,
-    948
+    758,
+    155,
+    605,
+    945
    ],
-   "stance": 243.0
+   "stance": 242.0
   },
   "p2-v6-rec-1": {
    "sheet": "original/t1_p2banner.png",
@@ -1100,22 +1133,22 @@
    "stance": 359.0
   },
   "p2-v2-tell-1": {
-   "sheet": "original/t1_p2thrusttell.png",
-   "sheetSha256": "ce27a01fc80a512264298618dab269fd041ac57996009a08ff34e0a4d71d09e7",
+   "sheet": "original/t2_p2heads.png",
+   "sheetSha256": "83deec0716733ccae8f94d99570d7729e9606fcd02a785b6a0b51072a2be8003",
    "sheetBox": [
-    611,
-    163,
-    1000,
-    644
+    561,
+    36,
+    1071,
+    676
    ],
-   "factor": 1.47747,
+   "factor": 1.11408,
    "box": [
-    824,
-    389,
-    575,
-    711
+    826,
+    387,
+    568,
+    713
    ],
-   "stance": 176.0
+   "stance": 174.0
   },
   "p2-v2-tell-3": {
    "sheet": "original/t1_p2thrusttell.png",
