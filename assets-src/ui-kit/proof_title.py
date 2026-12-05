@@ -50,7 +50,10 @@ UI10_PATH = {3: 'references/drafts/round-4/clean/Rouge lite Game - Round 4 UI10-
 MOMENT, NOTICE = 'first_ride', 'first_ride_cannot_save'
 WORD = 'lettering word'
 WORDS_SHARE, TENTH = 0.5, 90
-RIVAL_NOW, RIVAL_WAS = 'the tall plate\'s take 10, title_tall_t6.png', 'the tall plate\'s take 9, title_tall_t5.png'
+# the rivals' sheet: the pick, the earlier take whose stills lie in out/work/title/rival/, the moment shown, and the sheet's words
+# (at 1bd95481 this was take 10 beside take 9 under the save's notice; that sheet stays in proof/ as it was written)
+RIVAL_NOW, RIVAL_WAS, RIVAL_AT = 'the tall plate\'s take 11, title_tall_t7.png', 'the tall plate\'s take 10, title_tall_t6.png', MOMENT
+RIVAL_TITLE, RIVAL_WHAT = 'the upright phone, the ground under the rider, two takes', 'Title painting working sheet, the upright phone, take 11 beside take 10 at 100 percent'
 # the sheet's own, px of the sheet
 PAD, GAP, LEAD = 32, 28, 34
 WEBP, HEAVY = 90, 3_000_000
@@ -182,16 +185,16 @@ def main():
         window = 'phoneUpright'
         was = [measure(window, m, os.path.join(rival, 'stills'), os.path.join(rival, 'bare')) for m in (MOMENT, NOTICE)]
         now = [r for r in rows + under if r['window'] == window]
-        old = Image.open(os.path.join(rival, 'stills', f'{NOTICE}_{window}.png')).convert('RGB')
-        new = Image.open(os.path.join(STILLS, f'{NOTICE}_{window}.png')).convert('RGB')
+        old = Image.open(os.path.join(rival, 'stills', f'{RIVAL_AT}_{window}.png')).convert('RGB')
+        new = Image.open(os.path.join(STILLS, f'{RIVAL_AT}_{window}.png')).convert('RGB')
         differ = int((np.array(old) != np.array(new)).any(axis=2).sum())
         if old.size != new.size or differ == 0:
             raise SystemExit('the rivals: the two stills do not differ, or are not of one size')
         take = lambda rows_: '; '.join(f'{"under the notice" if r["moment"] == NOTICE else "with no notice"} {r["middle"]:.2f} and {r["nearest_tenth"]:.2f}, {passes(r)}' for r in rows_)
-        sheet(new, (old, f'THE EARLIER TAKE ({RIVAL_WAS}), the same moment, at 100 percent'), f'The Title\'s painting, working sheet: the upright phone under the save\'s notice, two takes',
+        sheet(new, (old, f'THE EARLIER TAKE ({RIVAL_WAS}), the same moment, at 100 percent'), f'The Title\'s painting, working sheet: {RIVAL_TITLE}',
               common + [(f'LEFT, THE PICK ({RIVAL_NOW}): DUSK KNIGHT against what lies behind it, middle and nearest tenth, floor {now[0]["floor"]} to 1: {take(now)}.', INK),
                         (f'RIGHT, {RIVAL_WAS}: {take(was)}. The two stills differ in {differ} px of {new.width * new.height}.', INK)],
-              'Title painting working sheet, the upright phone under the save notice, take 10 beside take 9 at 100 percent')
+              RIVAL_WHAT)
         rows_all = was
     else:
         rows_all = []

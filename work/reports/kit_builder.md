@@ -3,6 +3,13 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## THE TITLE'S PAINTING, WORKING SHEET rev 2: take 11 of the tall plate (the lead's yes of 12:38 AM MT, Dec 5, 2026; written 12:40 AM MT). NOT A HAND-IN
+
+- Fault (1) of rev 1 (the upright phone's rider on no ground): take 11, `nano_banana_pro`, by a guide made by script (title/guide.py, the third: take 10's bank lifted, the rows under it grey). It is the upright phone's pick in take 10's place. The piece stands at 11 of 12; take 12 is not made without the lead's word. The kit's whole count 23.
+- MEASURED (proof_title.py): the upright word, middle and nearest tenth: no notice 3.91 and 3.48; under the save's notice 4.73 and 3.80; floor 3 to 1, both pass (take 10: 4.05 and 3.59; 4.85 and 3.90). The stills of take 11 and take 10 differ in 2,474,793 px of 3,013,524. The cut art.title.upright.webp 945 x 2048, 197,018 B.
+- What it costs: the valley's forest and mist are under the bank; the rider still covers the keep's right half. The other three windows are as in rev 1; faults (4) to (7) wait on the lead's ruling with the sheets (nothing painted against them).
+
+
 ## THE TITLE'S PAINTING, A WORKING SHEET (O1228; the lead's order of 11:03 PM MT, Dec 4, 2026, (A), its yes of 11:29, 11:41 PM and 12:23 AM MT; written 12:35 AM MT, Dec 5, 2026). NOT A HAND-IN: nothing lands before the lead has looked
 
 - STANDS ON 8d6a64a1 (KIT 29), so on the main of 9:28 PM MT, Dec 4 (e72159e3). Nothing under src/, public/ or the pack is touched; src/data/MANIFEST.json does not move; no row of kit.json, binds.json or the register names a Title cut (held by tests/world/kit/ui_kit.title.test.ts, MEASURED red with a row added by hand, 1 failed of 4, then green).

@@ -30,7 +30,7 @@ QUALITY, METHOD = 90, 6
 CUTS = {
     'wide': {'take': 'title_wide_t1.png', 'at': (0.5, 0.5)},
     'ipad': {'take': 'title_ipad_t3.png', 'at': (0.5, 0.5)},
-    'phoneUpright': {'take': 'title_tall_t6.png', 'at': (0.5, 0.5)},
+    'phoneUpright': {'take': 'title_tall_t7.png', 'at': (0.5, 0.5)},
     'phoneSideways': {'take': 'title_wide_t1.png', 'at': (0.5, 0.0)},
 }
 NAMES = {'wide': 'wide', 'ipad': 'ipad', 'phoneUpright': 'upright', 'phoneSideways': 'sideways'}
