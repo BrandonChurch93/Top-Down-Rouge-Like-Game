@@ -57,12 +57,12 @@ describe('the marks and the data', () => {
   it('lays every mark from a frame the pack holds', () => {
     for (const look of STATUS_LOOKS) expect(book(STATUS_PIECES[look]), look).not.toBeNull();
   });
-  it('names one line a look on the scene\'s kind, in every form, for the shared pack, after every other line but the swing\'s and the Banner\'s outline', () => {
+  it('names one line a look on the scene\'s kind, in every form, for the shared pack, after every other line but the swing\'s, the Banner\'s outline and the pennant', () => {
     const lines: string[] = [];
     const n = installEffects({ paint: (pack, kind, look, form) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: book, ANY: '*' });
     expect(n).toBe(lines.length);
-    // the two lines after them are a regular's swing (swing.test.ts) and the War Banner's outline (banner.test.ts)
-    expect(lines.slice(-STATUS_LOOKS.length - 2, -2)).toEqual(STATUS_LOOKS.map((l) => `${PACK}|${STATUS_KIND}|${l}|*`));
+    // the three lines after them are a regular's swing (swing.test.ts), the War Banner's outline (banner.test.ts) and the pennant (pennant.test.ts)
+    expect(lines.slice(-STATUS_LOOKS.length - 3, -3)).toEqual(STATUS_LOOKS.map((l) => `${PACK}|${STATUS_KIND}|${l}|*`));
     expect([...STATUS_LOOKS]).toEqual(['slowed', 'stunned', 'gold']);
   });
   it('the painter of index.ts is the mark with the data\'s facts', () => {
