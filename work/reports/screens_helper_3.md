@@ -2,6 +2,43 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## KIT 32's ASK: THE BAND READ ON THE PICTURE AS CUT (written Sat Dec  5 06:08:11 MST 2026)
+
+The code is d7e893cc2 on agent/screens-3-title (red 61c861bcd), over 3aa6a9c93, the merge of KIT 32 04c5d3c6
+(agent/world-kit) into 6ac870c6. MANIFEST and CARRY unmoved.
+
+WHAT WAS ASKED (the kit's builder, 4:34 AM MT; laid as a row by the lead, 5:05 AM MT). KIT 32 makes 46 pictures
+smaller once, to their widest draw. A row whose picture is made smaller gives `size`, `slice`, `caps`, `well` in
+the MADE file's px and says `trimmed`, with the px it had under `trimmed.before` and the cut size under
+`trimmed.from`. tests/ui/binders/codex_bestiary.test.ts held the band of kit/panel.frame.webp (codex_band.json,
+48, 48, 49, 47 px measured on the picture as cut) to the row's own top slice: on the kit's first trim, 3d802b3e,
+that read 14.80 pt against the row's 14.21 (the kit's MEASURE, STATED to me). The kit left the frame as cut for it
+(`MEASURED_AS_CUT`, pipeline/art/ui_kit.trim.mjs l.67) "until that test reads the row's own px".
+
+WHAT IS BUILT.
+- src/ui/kit-register.ts: `KitPart.trimmed` (a type: `from`, `before.slice`, `before.caps`, `before.well`) and
+  `sliceAsCut(row)`: the slice the row says it had before the trim, else the row's own. The PAINTER IS UNTOUCHED:
+  it lays the made file by the row's own slice, which is right. `frameIn` reads `band_pt`, which is pt of the
+  drawing and does not move with a trim.
+- tests/ui/binders/codex_bestiary.test.ts: the measure is one named reading, `bandAsDrawn(row, px)`, over
+  `sliceAsCut`; the old clause (THE PANEL GROWS) reads it. Two new clauses on the register the kit's script gives
+  NOW (`build(ROOT)` of pipeline/art/ui_kit.mjs through `readRegister`; READS_MS 120,000 of their own):
+  1. on every frame of the build, made smaller (5: button.iconbox, card.frame.dark, card.frame.evolved,
+     card.frame.gold, plate.row) or left as cut, a reach as deep as the cut top slice is the row's `slice_pt`.
+  2. the measured frame made smaller as the kit makes its smallest (each slice by itself, rounded up) names the
+     four it names as cut, and those are the row's own `band_pt` to a hundredth.
+  RED FIRST at 61c861bcd, MEASURED: 2 failed, 33 passed: clause 1 named the five frames (button.iconbox 10.91 pt
+  against 10; plate.row 30.03 against 11), clause 2 read 37.62, 37.62, 38.41, 36.84 against 13.92, 13.92, 14.21,
+  13.63. At d7e893cc2: 35 of 35.
+
+MEASURED on d7e893cc2: tsc 0. The quick list (tests/ui, tests/app, tests/packs, tests/doorways, tests/world/kit, tests/world/sheets and the four named files), niced, nothing beside it, 05:58:08 to 06:07:58 MST: 255 files, 254 passed, 1 FAILED; 2,767 tests passed, 1 failed, 1 expected fail, 2 skipped. THE ONE RED is the kit's pack again, not a clause of this rev: tests/world/kit/ui_kit.test.ts, "holds what lies in public/assets/ui/, where it lies there, to the sources as they are now": public/assets/ui is not made anew on this tree (the join's making); the same file, the same clause as on 6ac870c6 and on KIT 31's own tree.
+NOT RUN: a whole `npm test` of this sha (the lead asked the kit's part and tsc for T47's cut; the whole run goes
+alone next and its numbers are mailed); build and hostcheck of this sha.
+
+NOT DONE, and whose: the kit's `MEASURED_AS_CUT` line for kit/panel.frame.webp can go now (the kit's file, told
+by mail); NOT MEASURED by me on a frame.webp truly made smaller (its picture is the kit's to make): clause 2 holds
+it on a double made by the kit's own rule. Disk 3095 MB free of 25 G.
+
 ## THE FETCH AHEAD'S CALL, THE WIDTHS' TABLE ASKED AGAIN, R132 ON KIT 31's REAL ROWS, THE DISK: dcd421b14 on agent/screens-3-title, on main 739c642a and KIT 31 e55707ee by merges (Dec 5, 2026; written Sat Dec  5 05:03:50 MST 2026 by the machine's clock)
 
 THREE SHAS, EACH HOLDING THE ONE BEFORE (MANIFEST unmoved; CARRY.json unmoved):
