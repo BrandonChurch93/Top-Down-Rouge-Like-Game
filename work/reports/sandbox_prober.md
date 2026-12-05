@@ -2,6 +2,28 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 11:40 AM MT: the draw cost on the landed main of T47 (the owed row)
+
+MEASURED, alone 11:27:01 to 11:39:48 AM (`node tests/doorways/draw-cost-check.mjs`, exit 0 in 767 s; its
+own tsc and build), on the tree of 2ffa90ed, whose page is main 1fe21cdc's (my commits over main move only
+the ledger's code, tests and this file; nothing the page loads). Headless Chrome 159, software drawing, 4
+CPUs; the iPad's window; judged/la1-1-none-seed-20261202-ipad.json, steps 30,898 to 30,997, 164 to 172
+bodies; the state equal to Node's at the last step in all 3 runs. Disk 8.1 GB free of 25.
+
+| tree | draw calls a frame | the frame at the 95th (3 runs; the middle) | the mean of the measures | by the body | the frame, mean | the step, mean of each run | the step: median, 95th, worst | over the step's own time, of 300 |
+|---|---|---|---|---|---|---|---|---|
+| main 1fe21cdc, T47 | 24.22 | 526.70, 543.80, 487.60; 526.70 ms | 519.37 ms | 3.09 ms | 449.10, 443.52, 435.46 ms | 3.94, 4.13, 4.14 ms | 3.70, 6.30, 14.00 ms | 0 |
+| the join 11bc7acd (the entry of 8:40 AM, two measures) | 24.22 | 494.00 and 495.10 ms | 494.55 ms | 2.94 ms | 419.0 to 432.3 ms | 3.61 to 3.96 ms | 95th 4.9 to 6.1 ms | 0 |
+| main 5c604899, T46 (the same entry) | 22.88 | 466.50 and 449.90 ms | 458.20 ms | 2.97 ms | 394.6 to 400.5 ms | 2.66 to 2.99 ms | 95th 4.0 to 4.5 ms | 0 |
+
+- The draw calls and the bodies are the join's to the hundredth: the Title's paintings and the four cures of
+  the landing draw nothing more in this ride.
+- The frame at the 95th reads 5.0 in a hundred over the join's and 13.4 over T46's main; the three runs
+  stand 11.5 in a hundred apart (487.60 to 543.80; the join's stood 3.1 apart), so much of the 5.0 is the
+  machine's (UNKNOWN how much: the builders share the host, and this is one measure, not two).
+- By the lead's ruling of 8:13 AM this row is recorded as it was and holds no landing; the cure of the
+  step's part is the enemies' builder's (T48's first piece). NOT RUN: a second measure; `--slow`; `--gpu`.
+
 ## Dec 5, 2026, 11:26 AM MT: T48's second piece: the ledger's row of a land is its heaviest level, held by the played check through a change of level; the forecast's lord by the form boss
 
 Branch `agent/packs-t48`, handed in as c0b7a9754552e63930c5add1c4c746f199bc45c7 (this file is its child, alone) (holds main 1fe21cdc, T47, by the merge 1bd42b85; then, each a
