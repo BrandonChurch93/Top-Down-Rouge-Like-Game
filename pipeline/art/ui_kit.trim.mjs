@@ -56,6 +56,15 @@ export const RECUT = ['icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.resta
  * their masks are 4 files of the 51.
  */
 const MASKED = 'a track with a well\'s mask: its well was ruled pixel by pixel, the track and its mask stay as they are';
+/**
+ * A PICTURE A TEST OF THE SCREENS MEASURES IN PX OF ITS CUT IS LEFT AS IT IS (MY PICK, Dec 5, 2026, said to the lead
+ * with the rev): tests/ui/binders/codex_bestiary.test.ts holds the band of the page's frame as
+ * tests/ui/binders/codex_band.json measured it, "in px of the picture" of 1439 by 917, against the row's top
+ * slice. The frame is drawn at 0.952 of its cut at most: its trim would save 395,500 B loaded, and it turned
+ * that test red (MEASURED, 4:12 AM MT). It stays until that test reads the row's own px (one line of this
+ * table then goes; a request for kit/REQUESTS.md is with the lead).
+ */
+export const MEASURED_AS_CUT = { 'kit/panel.frame.webp': 'a test of the screens holds its band in px of the picture as cut (tests/ui/binders/codex_band.json): it stays as it is until that test reads the row\'s own px' };
 const NOTE = 'Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file\'s px. `recut`: the pieces made again from their takes, each with the height of its widest draw. Read by assets-src/ui-kit/trim/make.py and assets-src/ui-kit/pieces/make.py.';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -151,7 +160,7 @@ export async function planOfKit(root = ROOT) {
     if (!d) continue;
     const scale = d.all.scale;
     if (!(scale < 1 - HAIR)) continue;
-    const why = f.rows.some(([, r]) => typeof r.well_mask === 'string') ? MASKED : f.rows.some(([, r]) => r.turned === true) ? 'the record marks it turned' : f.rows.some(([, r]) => typeof r.px_per_pt === 'number') ? 'a floor, laid as its row lays it' : f.rows.some(([, r]) => r.unit !== undefined) ? 'a plate laid in units' : null;
+    const why = Object.hasOwn(MEASURED_AS_CUT, file) ? MEASURED_AS_CUT[file] : f.rows.some(([, r]) => typeof r.well_mask === 'string') ? MASKED : f.rows.some(([, r]) => r.turned === true) ? 'the record marks it turned' : f.rows.some(([, r]) => typeof r.px_per_pt === 'number') ? 'a floor, laid as its row lays it' : f.rows.some(([, r]) => r.unit !== undefined) ? 'a plate laid in units' : null;
     if (why !== null) { left.push({ file, why }); continue; }
     const from = made.sources.get(file);
     const bytes = made.files.get(file);

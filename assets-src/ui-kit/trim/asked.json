@@ -1426,81 +1426,6 @@
         "panel.crest": {}
       }
     },
-    "kit/panel.frame.webp": {
-      "of": "assets-src/ui-kit/original/panel.frame.frame.webp",
-      "of_sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
-      "from": [
-        1439,
-        917
-      ],
-      "scale": 0.9519083969465647,
-      "widest": {
-        "window": "1290 x 2796",
-        "layout": "abandon_confirm/abandon_and_ride_upright_phone",
-        "how": "composed"
-      },
-      "by": "the top slice of a frame",
-      "x": [
-        [
-          0,
-          0
-        ],
-        [
-          124,
-          120
-        ],
-        [
-          1315,
-          1264
-        ],
-        [
-          1439,
-          1384
-        ]
-      ],
-      "y": [
-        [
-          0,
-          0
-        ],
-        [
-          100,
-          96
-        ],
-        [
-          821,
-          789
-        ],
-        [
-          917,
-          882
-        ]
-      ],
-      "size": [
-        1384,
-        882
-      ],
-      "rows": {
-        "panel.frame": {
-          "slice": {
-            "left": 120,
-            "top": 96,
-            "right": 120,
-            "bottom": 93
-          },
-          "band_px": [
-            46,
-            46,
-            47,
-            46
-          ],
-          "run": [
-            1144,
-            693
-          ]
-        }
-      }
-    },
     "kit/pips.diamond.empty.png": {
       "of": "assets-src/ui-kit/original/redraw/pips.diamond.empty.png",
       "of_sha256": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
@@ -2425,6 +2350,10 @@
     {
       "file": "kit/bar.health.track.png",
       "why": "a track with a well's mask: its well was ruled pixel by pixel, the track and its mask stay as they are"
+    },
+    {
+      "file": "kit/panel.frame.webp",
+      "why": "a test of the screens holds its band in px of the picture as cut (tests/ui/binders/codex_band.json): it stays as it is until that test reads the row's own px"
     }
   ]
 }

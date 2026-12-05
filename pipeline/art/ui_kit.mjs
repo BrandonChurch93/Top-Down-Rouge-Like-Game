@@ -1390,7 +1390,10 @@ export function build(root = ROOT, given = {}) {
   const packOriginals = { ...originals };
   for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const at = sheets.length;
-    sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes), ...(held.holds.has(path) ? { hold: held.holds.get(path) } : {}) });
+    // A picture of one window's family says so on its row of the pack too (WINDOW_KEY): the picture ledger reads the
+    // pack alone (src/app/doorways/picture-memory.mjs), and a window holds its own painting and none of the others'.
+    const windowOf = Object.values(register.parts).find((row) => row.file === path && row[WINDOW_KEY] !== undefined)?.[WINDOW_KEY];
+    sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes), ...(held.holds.has(path) ? { hold: held.holds.get(path) } : {}), ...(windowOf !== undefined ? { [WINDOW_KEY]: windowOf } : {}) });
     if (path === 'kit/register.json') { frames[`${made.part}/whole`] = { sheet: at }; continue; }
     const font = Object.values(kit.fonts ?? {}).find((f) => f.file === path);
     if (font) {
