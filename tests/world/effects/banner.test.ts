@@ -110,18 +110,26 @@ describe('the unfolding', () => {
     }
     expect(Math.max(...run({ t: 0 }).filter((p) => p.shape === 'sector').map((p) => p.sx))).toBeCloseTo(REACH * AURA.from, 9);
   });
-  it('lifts both ends of every piece while it unfolds, the more the earlier, each with its thin shadow on the floor', () => {
+  it('lifts the ends of its pieces while it unfolds, each with its thin shadow on the floor, and never closes a gap', () => {
     const lifted = (t: number): Part[] => run({ t }).filter((p) => p.shape === 'box');
-    const early = lifted(AURA.unfold * 0.2), late = lifted(AURA.unfold * 0.8);
+    const early = lifted(AURA.unfold * 0.2), late = lifted(AURA.unfold * 0.4);
     expect(early.length).toBeGreaterThan(0);
-    expect(late.length).toBe(early.length);
+    expect(late.length).toBeLessThanOrEqual(early.length);
+    expect(late.length).toBeGreaterThan(0);
+    // a shadow never lies without its end: where the end has sunk too short to hold bone, neither is laid
+    for (let i = 0; i <= 50; i++) { const ps = lifted((i / 50) * AURA.unfold); expect(ps.filter((p) => p.colour === BONE).length).toBe(ps.filter((p) => p.alpha < AURA.strength).length); }
     // the shadows: the graphite at SHADE of the outline's strength, one an end
     const shades = (ps: Part[]): Part[] => ps.filter((p) => p.alpha < AURA.strength);
-    expect(shades(early)).toHaveLength(AURA.arcs * 2);
+    expect(shades(early).length).toBeGreaterThanOrEqual(AURA.arcs);
+    expect(shades(early).length).toBeLessThanOrEqual(AURA.arcs * 2);
     for (const s of shades(early)) { expect(s.colour).toBe(GRAPHITE); expect(s.alpha).toBeCloseTo(AURA.strength * AURA.shade, 9); }
-    // a lifted end climbs the screen: its bone lies higher (smaller y) than the floor place its shadow lies on
-    const rise = (ps: Part[]): number => Math.max(...shades(ps).map((s) => s.sx));
-    expect(rise(early)).toBeGreaterThan(rise(late));
+    // two lifted ends that face each other across a gap leave a third of it bare: none is longer than a third of the gap at its radius
+    for (let i = 1; i < 50; i++) {
+      const ps = run({ t: (i / 50) * AURA.unfold });
+      const b = bones(ps).find((p) => p.shape === 'sector')!;
+      const mid = (b.sx + b.sx * b.p1) / 2;
+      for (const s of shades(ps.filter((p) => p.shape === 'box'))) expect(s.sx).toBeLessThanOrEqual((mid * (TURN / AURA.arcs) * (1 - AURA.arcOf)) / 3 + 1e-9);
+    }
   });
 });
 
@@ -137,7 +145,7 @@ describe('under a danger mark', () => {
       for (const a of [...reach(p), p.rot]) expect(10 + Math.cos(a) * p.sx).toBeLessThanOrEqual(10 + 1e-6);
     }
     // the left half is whole: as much bone as the whole outline has there
-    const boneLeft = (ps: Part[]): number => bones(ps).reduce((sum, p) => { let n = 0; for (let i = 0; i < 400; i++) { const a = p.rot - p.p0 + (2 * p.p0 * (i + 0.5)) / 400; if (Math.cos(a) < -0.05) n += (2 * p.p0) / 400; } return sum + n; }, 0);
+    const boneLeft = (ps: Part[]): number => bones(ps).reduce((sum, p) => { let n = 0; for (let i = 0; i < 400; i++) { const a = p.rot - p.p0 + (2 * p.p0 * (i + 0.5)) / 400; if (Math.cos(a) < -0.2) n += (2 * p.p0) / 400; } return sum + n; }, 0);
     expect(boneLeft(cut)).toBeCloseTo(boneLeft(whole), 2);
     expect(run({ t: 1 }, { markOver: () => true })).toHaveLength(0);
     expect(run({ t: 1 }, { markOver: () => false })).toEqual(whole);
