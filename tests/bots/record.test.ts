@@ -3,15 +3,20 @@
 import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import type { CapRowName, ReplayFile, RunStart, SimData } from '../../src/sim/contract/index';
+import { NO_APP_VIEW, barViewOf } from '../../bots/bar-view';
 import { startWindow } from '../../bots/command';
-import type { CommandIo, SimApi } from '../../bots/command';
-import { readReplayLines, recordCommand } from '../../bots/record';
-import { DoubleSim } from './doubles';
+import type { CommandIo, HudStrip, SimApi } from '../../bots/command';
+import { readReplayLines, recordCommand as recordCommandOf } from '../../bots/record';
+import { DoubleSim, appRule } from './doubles';
 import type { DoubleScript } from './doubles';
 import { LEVEL_ID, data, read } from './files';
 import { LOOP_MS } from './limits';
 
 const FOLDER = 'replays';
+/** The app's strip, as bots/run.mjs hands it: every recording of this file rides with it (a ride without it throws). */
+const strip = appRule();
+/** The recording with the app's strip. */
+const recordCommand = (folder: string, sim: SimApi, io: CommandIo, buildCommit = '', rules = '') => recordCommandOf(folder, sim, io, buildCommit, rules, strip);
 const LENGTH = data.stepHz;
 const script = (route: DoubleScript['route']): DoubleScript => ({ ticks: LENGTH, route });
 const api = (routeOf: (seed: number) => DoubleScript['route'], starts: RunStart[] = []): SimApi => ({
@@ -46,8 +51,8 @@ describe('the committed replays recorded again', () => {
     const result = recordCommand(FOLDER, api((seed) => (seed === 0 ? 'clear' : 'death'), starts), made, 'abc', 'The rules line.');
     expect(result.failures).toEqual([]);
     expect(result.runs).toBe(2);
-    // Each run starts in the riders' window, as the table's runs do.
-    expect(starts[0]!.view).toEqual(startWindow(simIndex, made, data).view);
+    // Each run starts in the riders' window, as the table's runs do: the app's view of it under the level's first bar.
+    expect(starts[0]!.view).toEqual(barViewOf(strip.bar, data, LEVEL_ID, startWindow(simIndex, made, data, strip).viewOfKind).start);
     expect(starts.map((s) => s.modelWay)).toEqual([false, false]);
     const readme = written.get(`${FOLDER}/README.md`)!;
     expect(readme.startsWith(HEAD)).toBe(true);
@@ -83,5 +88,14 @@ describe('the committed replays recorded again', () => {
 
   it('refuses a README that names no replay', () => {
     expect(() => recordCommand(FOLDER, api(() => 'clear'), io(HEAD).made)).toThrow(/names no replay/);
+  }, LOOP_MS);
+
+  it('refuses to record without the app\'s view: a strip of the share alone, or none, plays no run', () => {
+    const starts: RunStart[] = [];
+    const sims = api(() => 'clear', starts);
+    const text = `${HEAD}\n${FIRST}\n`;
+    expect(() => recordCommandOf(FOLDER, sims, io(text).made, '', '', { shareOf: strip.shareOf, from: 'a bare strip' } as HudStrip)).toThrow(NO_APP_VIEW);
+    expect(() => recordCommandOf(FOLDER, sims, io(text).made, '', '', undefined as unknown as HudStrip)).toThrow(NO_APP_VIEW);
+    expect(starts).toEqual([]);
   }, LOOP_MS);
 });
