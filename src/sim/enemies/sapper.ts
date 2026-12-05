@@ -7,7 +7,7 @@ import type { Ctx, DamageClass, Enemy, JsonObject, State, Vec } from '../contrac
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bodiesIn, dist, enter, faceRider, keysOf, over, spendOwn, takePlace, tierOf } from './hand';
 import { claimBile, leaveBile } from './landrule';
-import { classesOf, num, tierNum } from './reads';
+import { classesOf, num, recoveryOf, tierNum } from './reads';
 
 const ROLE = 'Sapper';
 const LIT = 'Lit Fuse, Sapper';
@@ -180,6 +180,16 @@ export const sapper: Hand = {
       // damage ends"): the claimed deposit, its tell from the blast's last tick; the body's place passes on.
       leaveBile(state, ctx, host, e, e.pos, ctx.ticks(num(heading, 'strike_s')), false);
       host.perish(e);
+      // Departure.blast (the lead's ruling of Dec 5, 2026, 8:29 AM MT; the contract's words of the key):
+      // the body is gone from the list on this tick, and its leaving carries the two ends of its card, the
+      // strike's (the ring's own end: this tick and the card's strike_s) and the recovery's after it, so
+      // that the scene keeps its picture through both. Absent on every other leaving: a Dead Fuse is
+      // `died` below and comes here never.
+      const left = state.departed.find((d) => d.enemyId === e.id && d.tick === state.clock.tick);
+      if (left) {
+        const strikeUntil = state.clock.tick + ctx.ticks(num(heading, 'strike_s'));
+        left.blast = { strikeUntil, recoverUntil: strikeUntil + ctx.ticks(recoveryOf(heading)) };
+      }
       return 'busy';
     }
     if (k.st !== 'move') return 'busy';
