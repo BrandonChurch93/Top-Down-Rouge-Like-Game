@@ -25044,7 +25044,7 @@
   {
    "kind": "enemy",
    "look": "enemy_la1_castellan_vane",
-   "form": "lord",
+   "form": "boss",
    "part": "body-la1-castellan-vane",
    "sets": {
     "p1-open": [
@@ -26672,7 +26672,7 @@
   "assets-src/body-la1-castellan-vane/keys/p3-v5-tell-2.png": "8eab8d69cc68c65541e8ef50277b257442ee879c931e13a960be5515476dd086",
   "assets-src/body-la1-castellan-vane/keys/p3-v5-tell-3.png": "06262e344eb43d8c2217c0f66cad01719588f262eca2e19afecb86a6d110cd4f",
   "assets-src/body-la1-castellan-vane/keys/p3-v5-tell-4.png": "a24d79015ffde9624350a548d00c77b3bb7831b5ea121dd327f982f2ebdb7a42",
-  "assets-src/body-la1-castellan-vane/part.json": "a4747e02c97101e47c2e393d09bb3100a73781e4870f80e2ddbc36600f07149b",
+  "assets-src/body-la1-castellan-vane/part.json": "8a9262b89eebd7bc58239834b1a92b6e7984ad59939af6e6ad0f80b22abe071b",
   "assets-src/body-la1-gargoyle-hound-elite/crest/flash-head/arrival-1.png": "ef242ad6cf35d8b352c1f5a19b8f65400253ade262e318eeaa03b359e2f7ac5d",
   "assets-src/body-la1-gargoyle-hound-elite/crest/flash-head/arrival-2.png": "4b029f3bce1d8cd253e42862c530288c58667427629a47e157d58d1bf75efc51",
   "assets-src/body-la1-gargoyle-hound-elite/crest/flash-head/arrival-3.png": "4a0fd700dcece77d6d2a7498724ee7d8f68dd85ee6a77f9ee131e54b9c494021",
