@@ -230,11 +230,40 @@ describe('Fae Glamour, a weapon\'s touch: the pop', () => {
 });
 
 describe('Fae Glamour, a weapon\'s touch: whose shape', () => {
-  it('a shape of a mutation line of the mount, which is no slot\'s, pops the copy as a carried weapon\'s does (contract 3, W1: "-1 for a mutation line\'s shape"; PICK: the knight\'s every shape that hits is his weapon\'s touch)', () => {
+  it('a shape of a mutation line of the mount, which is no slot\'s, pops nothing: the plan\'s word is the rider\'s weapon (l.597, "a swept rider weapon hitbox"; contract 3, W1: "-1 for a mutation line\'s shape")', () => {
     const { bed, e, h } = whole();
     const [one] = wrote(bed, onCopy(e, h));
     one!.slot = LINE_SLOT;
     one!.weapon = `mutation_${Object.keys(bed.state.build.mutation)[0] ?? 'line'}`;
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(h.phase).not.toBe('spent');
+  });
+
+  it('the same shape of a carried weapon, its slot the first, pops the copy', () => {
+    const { bed, e, h } = whole();
+    const [one] = wrote(bed, onCopy(e, h));
+    expect(one!.slot).toBeGreaterThan(LINE_SLOT);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+  });
+
+  it('a line of no width through the copy pops nothing: it is a thread to a chosen body and no box (l.597, "hitbox")', () => {
+    const { bed, e, h } = whole();
+    const line = KINDS.capsule(e, h, FAR);
+    if (line.kind !== 'capsule') throw new Error('the bed laid no capsule');
+    wrote(bed, { ...line, r: 0 });
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(h.phase).not.toBe('spent');
+  });
+
+  it('the same line with a width pops the copy', () => {
+    const { bed, e, h } = whole();
+    const line = KINDS.capsule(e, h, FAR);
+    if (line.kind !== 'capsule') throw new Error('the bed laid no capsule');
+    expect(line.r).toBeGreaterThan(0);
+    wrote(bed, line);
     stand(bed, e, 1);
     expect(h.own['out']).toBe('pop');
   });
@@ -386,8 +415,8 @@ function laterLevel(): LevelId {
 /** The module's own reading of a touch, for the measure: the enemies' hand's (src/sim/enemies/hand.ts). */
 /** A flight that hits nothing, by the rule's own list of names. */
 const idle = (sh: WeaponShape): boolean => sh.flight === true && GLAMOUR_FLIGHT_NO_HIT.includes(sh.weapon);
-/** A shape that hits: 'live', and no flight that hits nothing. */
-const hitbox = (sh: WeaponShape): boolean => sh.phase === 'live' && !idle(sh);
+/** A shape that hits: 'live', a carried weapon's, no flight that hits nothing and no line of no width. */
+const hitbox = (sh: WeaponShape): boolean => sh.phase === 'live' && sh.slot > LINE_SLOT && !idle(sh) && !(sh.shape.kind === 'capsule' && sh.shape.r === 0);
 
 /**
  * The same ride with the enemies' real `damage` counted: the ticks on which a flight the rule leaves out
