@@ -14,7 +14,7 @@ import { frameOf, padOf } from '../../src/ui/binders/codex_bestiary';
 import { compose } from '../../src/ui/compose';
 import { views } from '../../src/data/index';
 import { PLATE_FORM, plateView, TRY_AGAIN } from '../../src/ui/land-refused';
-import type { LayoutElement } from '../../src/ui/layouts';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { linesFallen, linesTold } from '../../src/ui/line-break';
 import { widths, wordWidth } from '../../src/ui/own-words';
 import { designBox, layoutWindow } from '../../src/ui/window-rule';
@@ -50,8 +50,18 @@ const SENTENCES = NOTICE.split(/(?<=[.!?]) /);
  */
 const LEADS = { title: 'BACK TO TITLE', loadout: 'BACK TO LOADOUT' } as const;
 /** The view's words, in the order they are laid, for a way back that says `back`. */
-const spokenWith = (back: string): string[] => [HEAD, ...SENTENCES, words(AGAIN_KEY), back];
-const SPOKEN = spokenWith(words(BACK_KEY));
+/** The notice of the form, in a file. */
+const formNoticeOf = (file: LayoutFile): LayoutElement => file.elements.find((el) => said(el) !== null && el.role === undefined)!;
+/**
+ * Whether a file's notice box holds the WHOLE notice on one line: what a browser makes of the words alone in
+ * that width. The lead's ruling of Dec 4, 2026, 10:49 PM MT: "a sentence is an element and breaks only where
+ * the words do not fit; two lines is the most, not the must."
+ */
+const holdsWhole = (file: LayoutFile): boolean => linesFallen(formNoticeOf(file), file, NOTICE)!.length === 1;
+/** The notice as the view lays it in a file: whole where the box holds it on one line, else a sentence an element. */
+const noticeIn = (file: LayoutFile): readonly string[] => (holdsWhole(file) ? [NOTICE] : SENTENCES);
+const spokenWith = (back: string, file: LayoutFile): string[] => [HEAD, ...noticeIn(file), words(AGAIN_KEY), back];
+const spokenIn = (file: LayoutFile): string[] => spokenWith(words(BACK_KEY), file);
 
 describe('R119: the view of a land that did not load', () => {
   it('the form is carried for every family at every Text size', () => {
@@ -65,6 +75,8 @@ describe('R119: the view of a land that did not load', () => {
       const view = plateView(held.file);
       const worded = everyElement(view).map(({ el }) => el).filter((el) => said(el) !== null);
       // The head, TRY AGAIN and BACK by their keys; between them the notice's sentences, each a piece of the key's words.
+      // Where the box holds the whole notice on one line the notice is laid whole, by its key, and no word of it is a piece.
+      if (holdsWhole(held.file)) { expect(worded.map((el) => [el.text_key, el.text]), held.name).toEqual([HEAD_KEY, NOTICE_KEY, AGAIN_KEY, BACK_KEY].map((key) => [key, undefined])); continue; }
       expect(worded.map((el) => el.text_key), held.name).toEqual([HEAD_KEY, ...SENTENCES.map(() => undefined), AGAIN_KEY, BACK_KEY]);
       const pieces = worded.filter((el) => el.text !== undefined).map((el) => el.text);
       expect(pieces, held.name).toEqual(SENTENCES);
@@ -74,20 +86,30 @@ describe('R119: the view of a land that did not load', () => {
     expect(SENTENCES.length).toBeGreaterThan(1);
   }, READS_FILES_MS);
 
-  // FOUND when the key was laid on the form's own notice: the record's breaker starts a marked key's sentences
-  // each on a line only where the words do not stand on one line (src/ui/line-break.ts `bySentence`, "n < 2":
-  // dk/measure.py by_sentence). Where the box holds the whole notice on one line the form's notice with the
-  // key's words is ONE line, against the second ruling's "each on its own line where the width holds it".
-  // This test says in which files; the view lays a sentence an element there and everywhere (the next test).
-  it('the form\'s own notice with the key\'s words is one line in the files whose box holds the whole notice: why the view lays a sentence an element', () => {
-    const one = FILES.filter((held) => {
-      const formNotice = structuredClone(held.file.elements.find((el) => said(el) !== null && el.role === undefined)!);
-      delete formNotice.vars;
-      formNotice.text_key = NOTICE_KEY;
-      return linesTold(formNotice, held.file, NOTICE)!.length < SENTENCES.length;
-    });
+  // The lead's ruling of Dec 4, 2026, 10:49 PM MT: "a sentence is an element and breaks only where the words do
+  // not fit; two lines is the most, not the must." Where the notice's box holds the WHOLE notice on one line, the
+  // view lays it whole, by its key, on that one line (the record's breaker gives a marked key one line there:
+  // src/ui/line-break.ts `bySentence`); in the other files a sentence is an element, as before.
+  it('the whole notice stands on ONE line, by its key, in the files whose box holds it; a sentence is an element only where the words do not fit', () => {
+    const one = FILES.filter((held) => holdsWhole(held.file));
     expect(one.length).toBeGreaterThan(0);
-    for (const held of one) expect(linesFallen(held.file.elements.find((el) => said(el) !== null && el.role === undefined)!, held.file, NOTICE)!, held.name).toHaveLength(1);
+    expect(one.length).toBeLessThan(FILES.length);
+    for (const held of one) {
+      const view = plateView(held.file);
+      const formNotice = formNoticeOf(held.file);
+      const laid = view.elements.filter((el) => el.role === undefined && said(el) !== null);
+      expect(laid.map((el) => [el.text_key, el.text]), held.name).toEqual([[NOTICE_KEY, undefined]]);
+      const el = laid[0]!;
+      expect(el.lines, held.name).toBe(1);
+      // In the notice's own width, style and size, and drawn on one line by the breaker.
+      expect([el.box![2], el.style, el.size], held.name).toEqual([formNotice.box![2], formNotice.style, formNotice.size]);
+      const told = linesTold(el, view, NOTICE);
+      expect(told === null || told.length === 1, `${held.name}: ${JSON.stringify(told)}`).toBe(true);
+      // About the middle of the notice's own box, moved as the panel's rows are.
+      const moved = (view.elements.find((c) => c.control === TRY_AGAIN)!.box as number[])[1]! - (held.file.elements.find((c) => c.role !== undefined && said(c) !== null)!.box as number[])[1]!;
+      const [, y, , h] = el.box as [number, number, number, number];
+      expect(y + h / 2, held.name).toBeCloseTo((formNotice.box as number[])[1]! + moved + (formNotice.box as number[])[3]! / 2, 0);
+    }
   }, READS_FILES_MS);
 
   it('BACK says where it leads: to the Title from the Title\'s RIDE, to the Loadout from the Loadout\'s RIDE OUT, each on one line in its button in every file; from a screen with no words of its own, BACK', () => {
@@ -95,7 +117,7 @@ describe('R119: the view of a land that did not load', () => {
       for (const [from, back] of Object.entries(LEADS)) {
         const view = plateView(held.file, from);
         const spoken = everyElement(view).map(({ el }) => said(el)).filter((w): w is string => w !== null);
-        expect(spoken, `${held.name} from ${from}`).toEqual(spokenWith(back));
+        expect(spoken, `${held.name} from ${from}`).toEqual(spokenWith(back, held.file));
         const button = view.elements.find((el) => el.control === BACK)!;
         const formButton = plateView(held.file).elements.find((el) => el.control === BACK)!;
         expect({ ...button, text: null, text_key: null }, held.name).toEqual({ ...formButton, text: null, text_key: null });
@@ -103,7 +125,7 @@ describe('R119: the view of a land that did not load', () => {
         expect(fit.fits, `${held.name} from ${from}: ${JSON.stringify(fit)}`).toBe(true);
         expect(button.lines ?? 1).toBe(1);
       }
-      expect(everyElement(plateView(held.file, 'defeat')).map(({ el }) => said(el)).filter((w): w is string => w !== null)).toEqual(SPOKEN);
+      expect(everyElement(plateView(held.file, 'defeat')).map(({ el }) => said(el)).filter((w): w is string => w !== null)).toEqual(spokenIn(held.file));
     }
   }, READS_FILES_MS);
 
@@ -116,7 +138,7 @@ describe('R119: the view of a land that did not load', () => {
     expect(view.elements[0]!.bleed).toBe(true);
     expect(all.filter(({ el }) => el.dim !== undefined)).toEqual([]);
     const spoken = all.map(({ el }) => said(el)).filter((w): w is string => w !== null);
-    expect(spoken).toEqual(SPOKEN);
+    expect(spoken).toEqual(spokenIn(held.file));
     for (const { el, who } of all) {
       const w = said(el);
       if (w === null) continue;
@@ -126,8 +148,8 @@ describe('R119: the view of a land that did not load', () => {
     const pressed = all.filter(({ el }) => el.role !== undefined && el.control !== undefined).map(({ el }) => el.control);
     expect(pressed).toEqual([TRY_AGAIN, BACK]);
     const [, panel, ...under] = view.elements as [LayoutElement, LayoutElement, ...LayoutElement[]];
-    const [again, back] = under.slice(SENTENCES.length) as [LayoutElement, LayoutElement];
-    expect(under).toHaveLength(SENTENCES.length + [again, back].length);
+    const [again, back] = under.slice(noticeIn(held.file).length) as [LayoutElement, LayoutElement];
+    expect(under).toHaveLength(noticeIn(held.file).length + [again, back].length);
     // The head stands on one line, in the form's own head box: the panel's crest and head are the form's, not moved.
     const formPanel = held.file.elements.find((el) => el.name === panel.name)!;
     const head = panel.children!.find((el) => said(el) !== null)!;
@@ -256,10 +278,10 @@ describe('R119: the view of a land that did not load', () => {
     expect(over.items[0]!.rect).toEqual(floor);
     // The words drawn are the view's and no other screen's.
     const drawn = made.items.flatMap((item) => (item.kind === 'text' ? [item.text.replace(/\s+/g, ' ')] : []));
-    expect(drawn).toEqual(SPOKEN);
+    expect(drawn).toEqual(spokenIn(form));
   }, READS_FILES_MS);
 
-  it.each(FILES.map((held) => [held.name, held] as const))('%s: the notice\'s sentences, each on its own line where the width holds it', (_name, held) => {
+  it.each(FILES.filter((held) => !holdsWhole(held.file)).map((held) => [held.name, held] as const))('%s: the box does not hold the whole notice on one line: its sentences, each on its own line where the width holds it', (_name, held) => {
     const view = plateView(held.file);
     const formNotice = held.file.elements.find((el) => said(el) !== null && el.role === undefined)!;
     const [, , fw, fh] = formNotice.box as [number, number, number, number];
