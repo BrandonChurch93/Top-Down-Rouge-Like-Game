@@ -9,7 +9,7 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
-import { addHazard, clipsMark, enemyById, firstHit, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
+import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
 import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
@@ -1020,16 +1020,28 @@ function boxRound(s: AnyShape): { x0: number; y0: number; x1: number; y1: number
  * contract lacks it. To undo: the line of `top`.
  * PICK (l.37 and the ruling name no margin past the paint): the painted outline itself: a painted fan that
  * touches the edge from inside begins.
+ * THE HUD'S PARTS OVER THE FIELD (the mapper's row O925; the manager's BUILD-44, 2 and 3; R82): "obscured by
+ * UI" is also a part of the HUD that lies over the field under the strip (the rows of slots). The contract
+ * hands them on the ground now (`hudOverGround`: every member is taken and no name read, as the module's own
+ * guard of a body reads them, ../index.ts `underHud`), and no painted shape of the act lies under one.
+ * PICK (l.37 gives "obscured" no measure, and the parts are rectangles): the box round the painted shape
+ * against each rectangle, a box that only touches one being clear, as the module's guard reads a body's box.
+ * The box is never less than the shape: where a corner of the box lies under a part and the shape's own
+ * outline does not, the card waits though nothing of it is hidden. To undo: the loop over `parts`.
  */
 function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boolean {
   if (!card.whole) return true;
   const v = state.view;
   const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
   const paint = ctx.data.number('mark_paint_outset_L');
+  const parts = hudOverGround(state);
   for (const asked of askedOf(state, act, lock, state.clock.tick)) {
     // The box round the whole shape, a hole filled (wholeOf: its reach is what the window must show).
     const b = boxRound(wholeOf(asked.shape));
     if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
+    for (const p of parts) {
+      if (b.x1 + paint > p.x && b.x0 - paint < p.x + p.w && b.y1 + paint > p.y && b.y0 - paint < p.y + p.h) return false;
+    }
   }
   return true;
 }
