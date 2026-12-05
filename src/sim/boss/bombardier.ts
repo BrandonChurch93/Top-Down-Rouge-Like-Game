@@ -35,7 +35,7 @@
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById, leftOf, rightOf, wholeOf } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Hazard, Shape, SimData, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn, sameShape } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { sayBeat, sayMoment } from './beats';
@@ -602,12 +602,24 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     // "Rings and cones hurt on the impact moment only, unless the card gives a live time" (l.157).
     const strike = Math.max(1, ctx.ticks(card.strikeS));
     const raw = frame.raw(state, ctx, card.class);
+    /**
+     * The printed word of a Great Barrel's Landing ring (card Bo4, l.409 "three fuse marks on its rim burn
+     * down one after another ... so the rider can count"; the contract's 'fuse', types.ts DANGER_MARK_KINDS,
+     * "a word the MAKER of a hazard writes"): the ring's own circle, shown from the tick of the tell, with
+     * the tick its tell began (H6), from which the scene counts the share of the tell that is spent. The
+     * three fuses on the rim are the painter's; nothing of the rules reads the word.
+     * PICK (l.409 names the card's one ring; the contract says "the Great Barrel's Landing ring"; neither
+     * names the rings a land's signature lays in its place, BombardierSeams.rings): every ring this lock
+     * lays for the attack `barrel` carries the word, the card's own and a signature's alike.
+     */
+    const fuse = (r: Keg): Pick<Hazard, 'mark' | 'tellAt'> | Record<string, never> =>
+      attack === 'barrel' ? { mark: { kind: 'fuse', shape: circle(r), from: state.clock.tick }, tellAt: state.clock.tick } : {};
     rings.forEach((r, k) => {
       const from = liveAt + ctx.ticks(changed?.delayS?.[k] ?? 0);
       // A blast is spent by its first landed hit: it hits the knight once.
       const hazard = addHazard(state, {
         ownerId: body.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape: circle(r),
-        liveAt: from, endAt: from + strike, once: true, raw, own: {},
+        liveAt: from, endAt: from + strike, once: true, raw, own: {}, ...fuse(r),
       });
       own.blasts.push({ id: hazard.id, attack, nth: nth + k, x: r.x + 0, y: r.y + 0, r: r.r, from: state.clock.tick, liveAt: from, endAt: from + strike, lit: false, self: false, fell: [] });
     });
