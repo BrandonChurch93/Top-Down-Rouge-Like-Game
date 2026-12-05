@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -723,6 +723,18 @@ export const SHAPE_KEPT_S = 0.1;
  * events bossWarning and ringLocked carry it): a word of the rules' contract, which names it in prose alone.
  */
 export const LORD_ROLE = 'lord';
+
+/**
+ * The stage the scene draws a fight in (src/sim/contract/types.ts, BossStage: "'break' is a lord's phase
+ * break ... 'dying' runs for lord_death_s after victory locks"; the lead's order of Dec 4, 2026, 8:04 PM MT:
+ * "a lord in a break or dying must draw as the fight draws: the ring kept at its place, the arena item in the
+ * fight's form"). The lords' frame writes the two behind its switch (src/sim/boss/lords/seam.ts,
+ * LORD_WRITES_BREAK_AND_DYING_STAGES); with it off the stage is 'fight' through both, so nothing drawn today
+ * changes. What a break or a death shows of its own is the fight's pose and the lords' moments, not the ring.
+ */
+export function drawnStage(stage: BossStage): 'warning' | 'fight' | 'dead' {
+  return stage === 'break' || stage === 'dying' ? 'fight' : stage;
+}
 
 /** The four shapes of the contract. */
 export const HAZARD_SHAPES = ['circle', 'capsule', 'sector', 'ring'] as const;

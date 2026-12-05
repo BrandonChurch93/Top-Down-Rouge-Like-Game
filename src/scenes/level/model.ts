@@ -10,7 +10,7 @@ import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
-  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
+  ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
@@ -640,8 +640,9 @@ export class SceneModel {
     // The ring of the fight under way, where it was drawn last while locked: remembered for the band's fade
     // after the boss's death. That is the locked centre once the shown spot has closed on it; a boss that
     // dies before it has (the glide ends with the fight) leaves the band where the ring was last drawn, so
-    // that nothing steps at the death.
-    if (fight && fight.ring && fight.ring.locked && fight.stage === 'fight') {
+    // that nothing steps at the death. A lord's break and his dying are the fight here too (kinds.ts,
+    // drawnStage): the ring is kept at its place through both.
+    if (fight && fight.ring && fight.ring.locked && drawnStage(fight.stage) === 'fight') {
       this.ringSeen = { id: fight.fight, x: at.x, y: at.y, r: fight.ring.r };
       this.ringDiedAt = -1;
     }
@@ -1681,7 +1682,8 @@ export class SceneModel {
     } else if (fight && fight.ring && fight.stage !== 'dead') {
       const spot = this.ringDrawnAt(fight, now, a);
       const it = this.item('arena', fight.fight, spot.x, spot.y, fight.ring.r);
-      it.form = fight.stage;
+      // A lord's break and his dying draw as the fight draws (kinds.ts, drawnStage).
+      it.form = drawnStage(fight.stage);
       if (fight.ring.locked) {
         it.flags |= FLAG.set;
         it.t = this.wallRises > 0 ? clamp01((now + a - fight.warningUntil) / this.wallRises) : 1;
