@@ -200,6 +200,13 @@ describe('THE SMOKE AFTER THE STRIKE IS NEVER ABOVE HALF (RULED 6), wherever the
     }
   });
 
+  // SEEN ON THE BUILT SHEET (Dec 5, 2026, 4:40 PM MT): with each puff's paint brought down evenly the puffs TOGETHER fell slowly at
+  // first (one over another they stay near whole) and by more than a fifth on the strike's last tick. What the eye sees is all of them.
+  it('nor do the puffs together: the most the smoke covers at any point falls from one tick to the next, through the strike to the first tick after it, by no more than a tenth', () => {
+    const most = (id: number, ago: number): number => { const s = sinkOf(); greatBurst(s.sink, kegs, burstOf(id, ago)); return mostCovered(puffs(s.pics)); };
+    for (const id of IDS) for (let ago = 1; ago <= STRIKE; ago++) expect(most(id, ago - 1) - most(id, ago)).toBeLessThanOrEqual(0.1);
+  });
+
   it('no puff pops: from one tick to the next after the strike no puff\'s paint moves by more than a twentieth (the test\'s own share: a step the eye would catch as a flicker)', () => {
     for (const id of IDS) {
       let before: Pic[] | null = null;
