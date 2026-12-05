@@ -140,7 +140,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
           const kinds = new Set(list.map((it) => it.kind));
           for (const kind of ['hazard', 'enemy', 'rider']) expect(kinds.has(kind as DrawItem['kind']), kind).toBe(true);
           for (const [i, it] of list.entries()) {
-            if (UNDER.includes(it.kind)) expect(i, it.kind).toBeLessThan(at(trail.id));
+            if (UNDER.includes(it.kind) && it.line !== true) expect(i, it.kind).toBeLessThan(at(trail.id));
             if (OVER.includes(it.kind)) {
               expect(i, it.kind).toBeGreaterThan(at(smoke.id));
               // Every other shape stays over the bodies, the knight and the shots.

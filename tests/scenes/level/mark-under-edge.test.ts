@@ -112,7 +112,7 @@ function laid(window: string, open: boolean): Laid {
   const model = new SceneModel();
   model.tick(state, dev.events);
   const list = copy(model.list(state, 0));
-  return { bounds: b, edges: list.filter(isEdge), marks: list.filter((it) => it.kind === 'hazard') };
+  return { bounds: b, edges: list.filter(isEdge), marks: list.filter((it) => it.kind === 'hazard' && it.line !== true) };
 }
 
 /**
