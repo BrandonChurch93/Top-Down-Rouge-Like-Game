@@ -1097,6 +1097,13 @@
     "raw": "1",
     "value": 1
   },
+  "chest_reduce_motion_fade_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.20 s",
+    "unitInValue": "s",
+    "value": 0.2
+  },
   "clear_bonus": {
     "cell": "150, 200",
     "kind": "number",

@@ -2337,6 +2337,17 @@
     "source": "table",
     "tableLine": 922
   },
+  "chest_reduce_motion_fade_s": {
+    "file": "kit/addenda/030-the-chests-show.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 6
+    }
+  },
   "clear_bonus": {
     "also": [
       {

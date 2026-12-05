@@ -181,6 +181,7 @@ export type SettingName =
   | "chest_odds"
   | "chest_overflow_gold"
   | "chest_redraw_charges"
+  | "chest_reduce_motion_fade_s"
   | "clear_bonus"
   | "coin"
   | "colossus.sinkhole.life_s"
