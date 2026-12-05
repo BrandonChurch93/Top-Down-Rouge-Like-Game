@@ -324,5 +324,59 @@ describe('the row\'s word of its window', () => {
       await kit.hold!(MENUS);
       for (const family of FAMILIES) expect(kit.texture(cut(family)), family).toBeDefined();
     });
+
+    // THE TURN'S BARE MOMENT (the lead's word of Dec 5, 2026, 8:01 AM MT: "the turn's bare moment cured in
+    // paint.ts hold (the new family's painting loaded before the old goes), as a row of its own"): the menus
+    // told again at the menus. A loader that answers when the test lets it stands for the net.
+    const slowIo = (log: string[]): { io: KitIo; slow(): void; come(): void } => {
+      let held: (() => void)[] | null = null;
+      return {
+        io: {
+          load: (address) => { log.push(`load ${address}`); const waits = held; return waits === null ? Promise.resolve(made()) : new Promise((done) => { waits.push(() => done(made())); }); },
+          unload: (address) => { log.push(`unload ${address}`); return Promise.resolve(); },
+        },
+        slow: () => { held = []; },
+        come: () => { const waits = held ?? []; held = null; for (const open of waits) open(); },
+      };
+    };
+    /** The turns of the promises' queue that a telling takes before it waits on its loader. */
+    const settled = async (): Promise<void> => { for (const _ of FAMILIES) await new Promise<void>((done) => setTimeout(done, 0)); };
+
+    it('a window that turned at the menus: the old family\'s cut is given until the new family\'s has come', async () => {
+      let family: Family = FIRST;
+      const log: string[] = [];
+      const net = slowIo(log);
+      const kit = paint.kitOf(MADE_UP, net.io, paint.CARD_FREED_AT_RIDE, () => family);
+      await kit.ready;
+      family = SECOND;
+      net.slow();
+      const from = log.length;
+      const told = kit.hold!(MENUS);
+      await settled();
+      expect(since(log, from, 'load')).toContain(cut(SECOND));
+      expect(since(log, from, 'unload')).toEqual([]);
+      expect(kit.texture(cut(FIRST))).toBeDefined();
+      net.come();
+      await told;
+    });
+
+    it('a window that turned at the menus: the old family\'s cut goes when the new family\'s has come', async () => {
+      let family: Family = FIRST;
+      const log: string[] = [];
+      const net = slowIo(log);
+      const kit = paint.kitOf(MADE_UP, net.io, paint.CARD_FREED_AT_RIDE, () => family);
+      await kit.ready;
+      family = SECOND;
+      net.slow();
+      const from = log.length;
+      const told = kit.hold!(MENUS);
+      await settled();
+      net.come();
+      await told;
+      const after = log.slice(from);
+      expect(after.indexOf(`unload ${cut(FIRST)}`)).toBeGreaterThan(after.indexOf(`load ${cut(SECOND)}`));
+      expect(kit.texture(cut(FIRST))).toBeUndefined();
+      expect(kit.texture(cut(SECOND))).toBeDefined();
+    });
   });
 });

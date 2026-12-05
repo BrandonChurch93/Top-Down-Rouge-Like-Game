@@ -3,7 +3,7 @@
  "folder": "items",
  "packer": "items",
  "status": "working pick, not approved",
- "note": "The 54 item icons (OWED O798; the lead's yes of Dec 3, 2026, 6:48 PM MT): each a plain crop of a picture of references/drafts/, by the planning's own index. Nothing is repainted. Every one is a working pick and not approved (the index's status_rule: a shown take with no word of Brandon's on that picture). Written by pipeline/art/items.mjs inside npm run art; never by hand.",
+ "note": "The 54 item icons (OWED O798; the lead's yes of Dec 3, 2026, 6:48 PM MT) and the two pick-up pictures of the level-up screens (`pickup_heal`, `pickup_gold`; OWED O1456, the screens' ask of Dec 5, 2026, 8:50 AM MT, built on the sheets builder's own pick, the lead not yet having ruled): each a plain crop of a picture of references/drafts/, by the planning's own index. Nothing is repainted. Every one is a working pick and not approved (the index's status_rule: a shown take with no word of Brandon's on that picture). Written by pipeline/art/items.mjs inside npm run art; never by hand.",
  "index": {
   "path": "research/round7/compose/art/art_index.json",
   "made": "Dec 1, 2026, 1:25 AM MT",
@@ -818,6 +818,40 @@
    "join": 6,
    "status": "working pick",
    "tile": "PA2-6"
+  },
+  {
+   "id": "pickup_heal",
+   "kind": "pickup",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA4 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA4 - Clean - 1672x941.png",
+   "sha256": "acbd1e8f008d721a4fb043be96d360950f0cbb42148afe5e098349ee49ae4e59",
+   "box": [
+    182,
+    36,
+    283,
+    375
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA4-1"
+  },
+  {
+   "id": "pickup_gold",
+   "kind": "pickup",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA3 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA3 - Clean - 1672x941.png",
+   "sha256": "767ebeaa14840f883407bc456991b1603853cac05dca41dd01ffd93443d8f2db",
+   "box": [
+    956,
+    544,
+    434,
+    294
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA3-4"
   }
  ]
 }

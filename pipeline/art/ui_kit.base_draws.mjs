@@ -36,7 +36,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createServer } from 'vite';
-import { LAYOUTS, OFFERED, roledOf } from './ui_kit.mjs';
+import { LAYOUTS, OFFERED, PLACED, placedAt, roledOf } from './ui_kit.mjs';
 
 const SHOWCASE = 'config/showcase.json';
 const STORES = 'game-plan/STORES.md';
@@ -156,6 +156,7 @@ export async function drawsOf(root, made) {
       if (floor !== null && floor.address !== null) tiled(floor.address, floor.tiles, win, layout, box);
     };
     const offered = Object.entries(OFFERED);
+    const placed = Object.entries(PLACED);
     for (const d of readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory()).sort((a, b) => (a.name < b.name ? -1 : 1))) {
       for (const f of readdirSync(join(root, LAYOUTS, d.name)).filter((n) => n.endsWith('.json') && n !== 'MANIFEST.json').sort()) {
         const file = JSON.parse(readFileSync(join(root, LAYOUTS, d.name, f), 'utf8'));
@@ -170,7 +171,8 @@ export async function drawsOf(root, made) {
               continue;
             }
             if (item.piece !== undefined) laid(item.piece, item.rect, win, layout);
-            if (item.well !== undefined) { const shape = K.wellShape(register, item.well.piece, item.well.rect); if (shape !== null && shape.kind === 'slices') keep(fileOf(shape.address), shape.scale, win, layout); else if (shape !== null) { const row = register.parts[shape.part]; keep(fileOf(shape.address), shape.width / row.size[0], win, layout); } }
+            // A well's shape, and the rim of a track that has one (the painter lays the rim as the track is laid: `rimOf`).
+            if (item.well !== undefined) for (const shape of [K.wellShape(register, item.well.piece, item.well.rect), K.rimOf(register, item.well.piece, item.well.rect)]) { if (shape !== null && shape.kind === 'slices') keep(fileOf(shape.address), shape.scale, win, layout); else if (shape !== null) { const row = register.parts[shape.part]; keep(fileOf(shape.address), shape.width / row.size[0], win, layout); } }
           }
           // A picture the layout holds only as a stand-in (OFFERED): laid in the stand-in's own box.
           const k = win.lay.pxPerUnit;
@@ -179,6 +181,15 @@ export async function drawsOf(root, made) {
           const walk = (e) => {
             how = HOW[1];
             if (typeof e.note === 'string' && Array.isArray(e.box)) for (const [name, notes] of offered) if (register.parts[name] !== undefined && notes.some((n) => e.note.startsWith(n))) laid({ part: name, pt }, box(e.box[2], e.box[3]), win, layout, null);
+            // A picture of a rider's or a mount's place (PLACED): the body whole in the element's box as a piece is laid, the
+            // portrait to cover it (the layouts' `fit: cover`: the larger of the two scales, cut at the box's edge).
+            if (typeof e.picture === 'string' && Array.isArray(e.box)) for (const [name, mark] of placed) {
+              const row = register.parts[name];
+              if (row === undefined || !placedAt(e, mark, d.name)) continue;
+              const b = box(e.box[2], e.box[3]);
+              if (mark.crop === true) keep(fileOf(K.lay(register, { part: name, pt }, b).address), Math.max(b.width / row.size[0], b.height / row.size[1]), win, layout);
+              else laid({ part: name, pt }, b, win, layout, null);
+            }
             // A part the record's composer draws for the element's role (ROLED) and its knob.
             how = HOW[2];
             const roled = Array.isArray(e.box) ? roledOf(e) : null;

@@ -63,10 +63,12 @@ describe('WorldSink.shapeOf: a frame\'s own alpha in one colour, laid where and 
     expect(laid[0]!.slice(1)).toEqual(laid[1]!.slice(1));
   });
 
-  it('is `picture`\'s own list of numbers and gives nothing back (held by tsc)', () => {
+  it('is `picture`\'s own list of numbers, without the foot\'s cut that came after it, and gives nothing back (held by tsc)', () => {
     type Call = NonNullable<WorldSink['shapeOf']>;
-    const asPicture: Parameters<Call> extends Parameters<WorldSink['picture']> ? true : false = true;
-    const pictureAs: Parameters<WorldSink['picture']> extends Parameters<Call> ? true : false = true;
+    // `cutFoot` (Dec 5, 2026) is the last of `picture`'s numbers and none of `shapeOf`'s: a flash is laid whole.
+    type PictureBefore = Required<Parameters<WorldSink['picture']>> extends [...infer Head, number] ? Head : never;
+    const asPicture: Required<Parameters<Call>> extends PictureBefore ? true : false = true;
+    const pictureAs: PictureBefore extends Required<Parameters<Call>> ? true : false = true;
     const nothing: ReturnType<Call> extends void ? true : false = true;
     const optional: undefined extends WorldSink['shapeOf'] ? true : false = true;
     expect([asPicture, pictureAs, nothing, optional]).toEqual([true, true, true, true]);

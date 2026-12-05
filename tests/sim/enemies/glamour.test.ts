@@ -120,11 +120,13 @@ function put(bed: Bed, name: string, row = 0, form: 'regular' | 'elite' = 'regul
 }
 
 /**
- * `ticks` steps of a body that stands where it is: through its arrival grace by a zero speed, and held (a
- * stun, as the weapons write a Freeze: Enemy.stunUntil) from the first tick after the grace, for `hold` ticks
- * of the bed (none of them: it is free from the grace's end) or, with none named, for good. A hold inside the grace would keep the grace from ending ("a
- * tick a body is held inside its arrival grace is no tick of the grace", the manager's BUILD-57, point 10
- * (c); the enemies' index.ts, `graceOver`), and the rule lays a copy only for a body whose grace is over.
+ * `ticks` steps of a body that stands where it is: at a zero speed through its arrival grace and after it
+ * until its copy stands whole, and held (a stun, as the weapons write a Freeze: Enemy.stunUntil) for good
+ * from then on; or, with `hold` 0, free from the grace's end. A hold inside the grace would keep the grace
+ * from ending ("a tick a body is held inside its arrival grace is no tick of the grace", the manager's
+ * BUILD-57, point 10 (c); the enemies' index.ts, `graceOver`); a body held after it is shown no copy, and an
+ * outline does not thread in while its body is held (BALANCE-build.md l.94, LR80; glamour.hold.test.ts). So
+ * a body with no copy to come stands at its zero speed and is never held.
  */
 function stand(bed: Bed, e: Enemy, ticks: number, hold = Number.MAX_SAFE_INTEGER, each?: () => void): void {
   for (let i = 0; i < ticks; i++) {
@@ -133,13 +135,15 @@ function stand(bed: Bed, e: Enemy, ticks: number, hold = Number.MAX_SAFE_INTEGER
   }
 }
 
-/** Before a tick of a body that stands (`stand`): its zero speed while the coming tick is of its grace, its hold from the first tick after. */
+/** Before a tick of a body that stands (`stand`): its zero speed until its copy stands whole, its hold from then; with `hold` 0, free from the grace's end. */
 function brace(bed: Bed, e: Enemy, hold = Number.MAX_SAFE_INTEGER): void {
   const next = bed.state.clock.tick + 1;
   if (e.onScreenTick < 0 || next < e.onScreenTick + graceTicks(bed)) e.slowMult = 0;
   else if (e.slowMult === 0) {
+    const h = copyOf(bed.state, e);
+    if (hold !== 0 && (!h || !formed(bed.state, h))) return;
     e.slowMult = 1;
-    e.stunUntil = hold === Number.MAX_SAFE_INTEGER ? hold : next + hold;
+    e.stunUntil = hold === 0 ? next : hold;
   }
 }
 
@@ -428,26 +432,54 @@ describe('Fae Glamour: the copy', () => {
     expect(glamourStage(e)).toBe('copy');
   });
 
-  it('is not laid on the rider, nor where a solid stands between the body and the point (l.594)', () => {
+  /**
+   * A hound one tick before the end of its grace, standing at its zero speed and free (a held body is shown
+   * no copy at all: LR80, glamour.hold.test.ts), and where its copy would be laid on the coming tick:
+   * across its facing, on its side, at the offset. A free body's facing is its own to turn, so the point is
+   * read before each tick.
+   */
+  function atGraceEnd(): { bed: Bed; e: Enemy; point: () => Vec } {
     const bed = bedAt();
     const e = put(bed, HOUND);
     bed.step(1);
-    // It stands through its grace but for the last tick, and is held from the grace's end.
     stand(bed, e, graceTicks(bed) - 1);
     brace(bed, e);
-    // Where the copy of a body that stands still would be laid: across its facing, on its side, at the offset.
-    const k = keysOf(e);
-    const turn = CLOCKWISE * k.side * copyOffset(e);
-    const c = { x: e.pos.x - k.fy * turn, y: e.pos.y + k.fx * turn };
+    expect(e.stunUntil).toBe(0);
+    const point = (): Vec => {
+      const k = keysOf(e);
+      const turn = CLOCKWISE * k.side * copyOffset(e);
+      return { x: e.pos.x - k.fy * turn, y: e.pos.y + k.fx * turn };
+    };
+    return { bed, e, point };
+  }
+
+  it('is not laid on the rider (l.594)', () => {
+    // Control: with the rider where the bed set him the copy is laid on this tick, at the point.
+    const plain = atGraceEnd();
+    const c0 = plain.point();
+    plain.bed.step(1);
+    expect(copies(plain.bed, plain.e)).toHaveLength(1);
+    expect(at(copies(plain.bed, plain.e)[0]!).x).toBeCloseTo(c0.x);
+    expect(at(copies(plain.bed, plain.e)[0]!).y).toBeCloseTo(c0.y);
+    // The rider on the point: none. (The rule asks before the body thinks; what the free body does of a
+    // rider beside it after that is its card's.)
+    const { bed, e, point } = atGraceEnd();
+    const c = point();
+    expect(c).toEqual(c0);
     bed.state.rider.pos = { ...c };
     bed.state.rider.prev = { ...c };
     bed.step(1);
     expect(copies(bed, e)).toHaveLength(0);
-    away(bed);
+  });
+
+  it('is not laid where a solid stands between the body and the point, and is laid once the solid is gone (l.594)', () => {
+    const { bed, e, point } = atGraceEnd();
+    let c = point();
     bed.state.field.solids = [{ id: 0, class: 'small', shape: solidCircle((e.pos.x + c.x) / 2, (e.pos.y + c.y) / 2, e.radius / 4) }];
     bed.step(1);
     expect(copies(bed, e)).toHaveLength(0);
     bed.state.field.solids = [];
+    c = point();
     bed.step(1);
     expect(copies(bed, e)).toHaveLength(1);
     expect(at(copies(bed, e)[0]!).x).toBeCloseTo(c.x);
@@ -783,6 +815,9 @@ describe('Fae Glamour: the card\'s attempt', () => {
     const e = put(bed, name);
     stand(bed, e, graceTicks(bed) + 1);
     const h = shown(bed, e);
+    // Held from here, its copy whole (`brace`: a body held sooner would be shown none).
+    brace(bed, e);
+    expect(e.stunUntil).toBe(Number.MAX_SAFE_INTEGER);
     const rider = bed.state.rider.pos;
     const { lo, hi } = band(bed, e);
     const len = gap(e.pos, rider);
@@ -1061,6 +1096,7 @@ describe('Fae Glamour: the card\'s attempt', () => {
     // The first body is held where it stands, so that its copy keeps the one place of this level.
     stand(bed, a, graceTicks(bed) + 1);
     const first = shown(bed, a);
+    brace(bed, a);
     expect(glamourStage(b)).toBe('none');
     for (let i = 0; i < bed.ctx.data.stepHz * 4 && keysOf(b).st !== 'tell'; i++) bed.step(1);
     expect(keysOf(b).st).toBe('tell');
