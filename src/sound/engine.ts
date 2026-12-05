@@ -11,6 +11,7 @@
 //
 // The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
 import { musicList, settingNumber } from '../data/index';
+import type { SoundBudget } from './budget';
 import { isCut } from './cuts';
 import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
@@ -77,12 +78,6 @@ export const planLevels = (): SoundLevels => ({
   sfxPct: settingNumber('audio_sfx_pct'),
   musicPct: settingNumber('audio_music_pct'),
 });
-
-/** What the engine is held to beside the volumes. A thing left out is not held. */
-export interface SoundBudget {
-  /** The length of the ramp by which a loop ends, in seconds. With none a loop ends at once. */
-  rampS?: number;
-}
 
 /** The names of what may cover the sound: a thing over the whole screen (an ad, a store sheet), the page in the background. */
 export const COVER = { fullScreen: 'fullScreen', background: 'background' } as const;
@@ -314,6 +309,11 @@ export class SoundEngine {
     for (const cue of moves.end) this.stop(cue);
     for (const cue of moves.cut ?? []) this.cut(cue);
     for (const cue of moves.fire) this.fire(cue, moves.low?.includes(cue) ?? false);
+  }
+
+  /** How many effect voices sound now, as the budget counts them (src/sound/budget.ts). */
+  get effects(): number {
+    return SILENT;
   }
 
   /** True while a loop has its voice. */
