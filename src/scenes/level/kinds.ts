@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -724,6 +724,18 @@ export const SHAPE_KEPT_S = 0.1;
  */
 export const LORD_ROLE = 'lord';
 
+/**
+ * The stage the scene draws a fight in (src/sim/contract/types.ts, BossStage: "'break' is a lord's phase
+ * break ... 'dying' runs for lord_death_s after victory locks"; the lead's order of Dec 4, 2026, 8:04 PM MT:
+ * "a lord in a break or dying must draw as the fight draws: the ring kept at its place, the arena item in the
+ * fight's form"). The lords' frame writes the two behind its switch (src/sim/boss/lords/seam.ts,
+ * LORD_WRITES_BREAK_AND_DYING_STAGES); with it off the stage is 'fight' through both, so nothing drawn today
+ * changes. What a break or a death shows of its own is the fight's pose and the lords' moments, not the ring.
+ */
+export function drawnStage(stage: BossStage): 'warning' | 'fight' | 'dead' {
+  return stage === 'break' || stage === 'dying' ? 'fight' : stage;
+}
+
 /** The four shapes of the contract. */
 export const HAZARD_SHAPES = ['circle', 'capsule', 'sector', 'ring'] as const;
 export type HazardShape = (typeof HAZARD_SHAPES)[number];
@@ -1045,6 +1057,27 @@ export function traceLooks(): string[] {
 /** True for a weapon's shape that lies on the ground (GROUND_SHAPE_LOOKS). */
 export function isGroundShape(look: string): boolean {
   return GROUND_SHAPE_LOOKS.includes(look);
+}
+
+/**
+ * The knight's weapons' shapes that are listed under the knight and over every enemy and its marks, each by
+ * its look and the kind of its shape (kit/REQUESTS.md R124; the lead's order of Dec 4, 2026, 5:29 PM MT:
+ * "THE KNIGHT'S PICTURE IS DRAWN OVER HIS OWN STEEL PULSE AND HIS OWN FROST BREATH ... the pulse's circle
+ * (the look of mutation_steel that the painter steelPulse draws) and the breath's sector (mutation_frost,
+ * frostBreath) are listed in the pass that ... already holds for the rings of a take"; "NOT in the row: any
+ * other look of his weapons"). The pulse's CAPSULE (the bundle of a pushed body) is not of the row (the
+ * lead's ruling of 5:34 PM MT, point 2: "It stays as (iii) of 4:00 PM says"). It rests on that word and on
+ * no plan line. To undo: an empty list.
+ */
+export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  ['mutation_steel', 'circle'],
+  ['mutation_frost', 'sector'],
+];
+
+/** True for a weapon's shape of that look and kind that is listed under the knight (SHAPES_UNDER_THE_KNIGHT). */
+export function isShapeUnderTheKnight(look: string, shape: string | undefined): boolean {
+  for (const [l, s] of SHAPES_UNDER_THE_KNIGHT) if (l === look && s === shape) return true;
+  return false;
 }
 
 /**

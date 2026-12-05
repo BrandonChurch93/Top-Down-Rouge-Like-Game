@@ -107,6 +107,11 @@
   "line": 226,
   "quote": "Painted apart: Right and left curved bronze scimitar arms"
  },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "line": 224,
+  "quote": "Giant 2.5x painting to be drawn separately (never bitmap-scaled)"
+ },
  "size": {
   "file": "game-plan/BALANCE-feel.md",
   "line": 240,

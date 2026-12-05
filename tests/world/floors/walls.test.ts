@@ -16,7 +16,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
 import { WALL_LOOK } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
-import { FOOT_FRAMES, RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { FOOT_FRAMES, MAP_WALL_FOOT, RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
@@ -253,7 +253,12 @@ describe('R80: the scene\'s own walls carry the legal ground the painter reads',
     model.tick(state, dev.events);
     const walls = model.list(state, 0).filter((it) => it.kind === 'solid' && it.look === MAP_WALL).map((it) => ({ ...it }) as unknown as WorldItem);
     const byId = new Map<number, WallSide>((Object.keys(MAP_WALL_IDS) as WallSide[]).map((side) => [MAP_WALL_IDS[side], side]));
-    expect(walls.map((w) => byId.get(w.id)).sort()).toEqual(['x0', 'y0']);
+    // R116 (the lines lent to the scene's builder by the lead, Dec 4, 2026, 8:34 PM MT): the scene lists each
+    // wall twice, once in the wall's own form and once more as its foot; a foot that goes missing is red here.
+    const sidesOf = (form: string): (WallSide | undefined)[] => walls.filter((w) => w.form === form).map((w) => byId.get(w.id)).sort();
+    expect(sidesOf('')).toEqual(['x0', 'y0']);
+    expect(sidesOf(MAP_WALL_FOOT)).toEqual(['x0', 'y0']);
+    expect(walls.length).toBe(sidesOf('').length + sidesOf(MAP_WALL_FOOT).length);
     for (const w of walls) {
       expect(groundOf(w), `the wall ${byId.get(w.id)} carries the legal ground`).toEqual(ground);
       // the side the painter of the game reads from the item's own place is the side the scene's id names

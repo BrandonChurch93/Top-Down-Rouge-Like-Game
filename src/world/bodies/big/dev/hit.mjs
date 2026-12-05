@@ -10,6 +10,7 @@
 // It writes hit-<body>-1x.png, hit-<body>-4x.png and FACTS-hit.json; hit-proof.py lays them as one sheet.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { standingPacks } from './standing.mjs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../../tools/browser.mjs';
@@ -62,7 +63,7 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bigDev), null, { timeout: 120000 });
-    await page.evaluate(([u]) => window.bigDev.load(u), [MADE ? `/${FROM}/${b.name}/pack/` : '/assets/']);
+    await page.evaluate(([u, standing]) => window.bigDev.load(u, [], standing), [MADE ? `/${FROM}/${b.name}/pack/` : '/assets/', standingPacks(at(MADE ? `${FROM}/${b.name}/pack` : 'public/assets'))]);
     await page.evaluate(([id]) => window.bigDev.pick(id), [look]);
     const hit = (await page.evaluate(() => window.bigDev.moments())).find((m) => m.flash);
     if (!hit) { failed = true; console.error(`big hit: ${b.name}: the page names no moment with a flash`); await context.close(); continue; }
