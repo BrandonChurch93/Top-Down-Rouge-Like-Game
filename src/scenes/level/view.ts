@@ -248,6 +248,8 @@ export class LevelView implements LevelScene {
     this.pxPerPt = pxPerPt;
     this.width = widthPx;
     this.height = heightPx;
+    // The model keeps a damage figure under the top interface by the same window (model.ts, setScreen; O893).
+    this.model.setScreen(widthPx / pxPerPt, heightPx / pxPerPt, fieldNumbersPt);
     this.drawFrame();
   }
 
