@@ -53,6 +53,16 @@ export function num(heading: string, name: string): number {
   return v;
 }
 
+/**
+ * The recovery of a hand's card in seconds, by the data's attack cards (the measures' view names none for a
+ * card whose body is gone before it: the Sapper's fuses). Throws where the data's card names none.
+ */
+export function recoveryOf(heading: string): number {
+  const v = attackCard(SET, heading).recovery_s;
+  if (v === undefined) throw new Error(`The attack card "${heading}" names no recovery_s`);
+  return v;
+}
+
 /** True on a level of the tougher tier (BALANCE.md l.958: tier 2 from tier2_from_level). */
 export function tougher(state: State, ctx: Ctx): boolean {
   return state.meta.level.level >= ctx.data.number('tier2_from_level');

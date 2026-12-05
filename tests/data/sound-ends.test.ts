@@ -1,5 +1,7 @@
 // What ends each loop of the sound list, as code reads it. Every expected value is read from the made data or
 // its provenance; none is typed here.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_JOIN, kitCards, soundCues, soundCueIsLoop, soundEndLines, soundEnds, soundTrigger, soundTriggerLines } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-ends.json';
@@ -76,6 +78,29 @@ describe('the sound ends', () => {
     expect(hazards).toBeGreaterThan(0);
     expect(cueMoments).toBeGreaterThan(0);
     expect(shortNames).toBeGreaterThan(0);
+  }, READS_MADE_DATA_MS);
+
+  it('ends a loop a count starts also at the moments of the show that the where file names for it, after the count\'s own end', () => {
+    // The sound owner's lines of Dec 5, 2026, 1:27 PM MT. The loops and the moments are the ones the rows of the
+    // kind endedAtShow of the where file name; no cue, trigger or moment is typed here.
+    const rows = readFileSync(join(process.cwd(), prov.where), 'utf8').split('\n').map((l) => l.split('\t')).filter((c) => c[0] === 'endedAtShow');
+    expect(rows.length).toBeGreaterThan(0);
+    for (const cue of new Set(rows.map((c) => c[1]!))) {
+      const moments = rows.filter((c) => c[1] === cue).map((c) => c[3]!);
+      const lines = soundEndLines(cue);
+      expect(lines.length, cue).toBeGreaterThan(moments.length);
+      const added = lines.slice(lines.length - moments.length);
+      expect(added.map((l) => l.key), cue).toEqual(moments);
+      const show = new Set(added.map((l) => l.trigger));
+      expect(show.size, cue).toBe(1);
+      const trigger = added[0]!.trigger;
+      expect(soundTrigger(trigger).name, cue).toBe(trigger);
+      // the lines before them are the ends of the loop's own starts, of other triggers
+      for (const l of lines.slice(0, lines.length - moments.length)) expect(l.trigger, cue).not.toBe(trigger);
+      // the show's own trigger: one of the moments starts a cue there
+      expect(Object.keys(soundCues).some((id) => soundTriggerLines(id).some((l) => l.trigger === trigger && moments.includes(l.key))), cue).toBe(true);
+      expect(new Set(lines.map((l) => `${l.trigger} ${l.key}`)).size, cue).toBe(lines.length);
+    }
   }, READS_MADE_DATA_MS);
 
   it('throws on a cue that is no loop', () => {
