@@ -67,7 +67,26 @@ describe('the seat: its word on the kit\'s row', () => {
     expect(seatOf(NO_SEAT)).toBeNull();
   });
 
-  it('an ill-made `seat` is no row and one fault, so the plate is drawn as today: each word wrong in turn, a word lacking, no object', () => {
+  it('a row is never lost for its `seat`: a plate that says a `seat` of another kind (the kit\'s own four numbers of a plate) is read as the plate it is, the socket\'s row with an ill-made seat as the piece it is; the seat alone is not read, and it is said once', () => {
+    const plain = readRegister({ version: 1, fonts: {}, parts: rows(WORD) });
+    for (const bad of [[21, 61, 23, 133], 'seat', 3, [], null, { ...WORD, across: 0 }]) {
+      const all = rows(WORD);
+      const got = readRegister({ version: 1, fonts: {}, parts: { ...all, [PLATE]: { ...(all[PLATE] as object), seat: bad }, [OTHER]: { ...(all[OTHER] as object), seat: bad } } });
+      for (const plate of [PLATE, OTHER]) {
+        expect(got.register.parts[plate], `${plate} ${JSON.stringify(bad)}`).toEqual(plain.register.parts[plate]);
+        expect(got.register.parts[plate]?.seat, plate).toBeUndefined();
+      }
+      expect(got.faults.length, JSON.stringify(bad)).toBe(2);
+      // The socket's own seat is read as before: the plates' word is none of it.
+      expect(seatOf(got.register)?.seat, JSON.stringify(bad)).toEqual(WORD);
+      const socket = readRegister({ version: 1, fonts: {}, parts: rows(bad) });
+      expect(socket.register.parts[SEAT], JSON.stringify(bad)).toEqual(readRegister({ version: 1, fonts: {}, parts: rows(undefined) }).register.parts[SEAT]);
+      expect(socket.faults.length, JSON.stringify(bad)).toBe(1);
+      expect(seatOf(socket.register), JSON.stringify(bad)).toBeNull();
+    }
+  });
+
+  it('an ill-made `seat` is no seat and one fault, so the plate is drawn as today: each word wrong in turn, a word lacking, no object', () => {
     const wrong: [string, unknown][] = [['on', []], ['on', 'made.plate'], ['on', ['']], ['on', [3]], ['icons', []], ['icons', 'icon.made_wide'], ['icons', ['']], ['icons', [3]], ['rule_fill', ''], ['rule_fill', 3]];
     for (const word of ['across', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'gap']) for (const bad of [-1, 'a half', null, Number.NaN]) wrong.push([word, bad]);
     for (const word of ['across', 'icon', 'rule_tall', 'rule_thick']) wrong.push([word, 0]);
