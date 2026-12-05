@@ -3,10 +3,10 @@
 // (dev/rides-cover.mjs --dense) reads the same state under Node and holds its geometry against the page's
 // drawn stills. It reads no clock and types no number of the game.
 import { levels, settingNumber } from '../../../data/index';
-import { addEnemy, addHazard, makeFixture, parseLevelId, viewOf } from '../../../sim/contract/index';
-import type { DamageClass, Enemy, EnemyForm, Shape, State } from '../../../sim/contract/index';
+import { addEnemy, addHazard, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
+import type { AnyShape, DamageClass, Enemy, EnemyForm, HazardShape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
-import { PACK, barPlaces, denseCone, densePlaces, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
+import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
 import type { CapName } from './pack-places';
 
 /**
@@ -52,9 +52,11 @@ export interface Asked {
    * cap allows over the land's smallest mark (BUILD-57, 7 (a); pack-places.ts), with the cap's name, or
    * the ring and the lane with a thin pack on each, its bodies on the mark's line (the cure's sheet), or
    * the ring alone with an elite body under its line, whose health mark the line runs through, and plain
-   * bodies along the line behind that mark (the still of the line under a health mark: pack-places.ts).
+   * bodies along the line behind that mark (the still of the line under a health mark: pack-places.ts),
+   * or the ring alone with a strip cut out of it (the rules' own shape with a hole), the thin pack on its
+   * outer line and a body on each long side of the strip (addendum 029 rule 7's sheet: pack-places.ts).
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed';
   cap?: CapName;
 }
 
@@ -72,10 +74,12 @@ export function packState(asked: Asked, aspect: number): PackState {
   const v = state.view;
   const far = Math.max(v.w, v.h) * PACK.aside;
   const at = v.w >= v.h ? [{ x: -far, y: 0 }, { x: far, y: 0 }] : [{ x: 0, y: -far }, { x: 0, y: far }];
-  const lay = (shape: Shape, cls: DamageClass, attack: string): void => {
+  const lay = (shape: HazardShape, cls: DamageClass, attack: string): void => {
     if (asked.marks === 'none') return;
     const live = asked.marks === 'live';
-    addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: cls, phase: live ? 'live' : 'tell', shape, liveAt: live ? 0 : tick * 2, endAt: tick * 4, once: false, own: {} });
+    // The rules' Hazard holds no shape with a hole yet (src/sim/contract/types.ts, Hazard.shape: AnyShape); the
+    // scene's model reads one all the same (model.ts, wholeOf and holeOf of `h.shape`), so the page lays it so.
+    addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: cls, phase: live ? 'live' : 'tell', shape: shape as AnyShape, liveAt: live ? 0 : tick * 2, endAt: tick * 4, once: false, own: {} });
   };
   // A frozen body, as the weapons' Freeze leaves one: stunned to the same tick, and shown as frozen.
   const hold = (e: Enemy): void => {
@@ -114,6 +118,15 @@ export function packState(asked: Asked, aspect: number): PackState {
       for (const p of places.behind) hold(placeHound(state, p.x, p.y));
       hold(placeHound(state, places.elite.x, places.elite.y, 'elite'));
     }
+  } else if (asked.lay === 'holed') {
+    const c = at[0]!;
+    const strip = holedStrip(c.x, c.y);
+    // No body made it (ownerId -1, as every mark of this page but the dense cone): the line is laid whole.
+    lay(shapeHoled({ kind: 'ring', ...packRing(c.x, c.y) }, shapeBox(strip.x0, strip.y0, strip.x1, strip.y1, strip.half)), 'Heavy', 'pack holed ring');
+    if (asked.pack !== 'none') {
+      for (const p of thinPlaces('ring', c.x, c.y)) hold(placeHound(state, p.x, p.y));
+      for (const p of holedPlaces(c.x, c.y)) hold(placeHound(state, p.x, p.y));
+    }
   } else {
     lay({ kind: 'ring', ...packRing(at[0]!.x, at[0]!.y) }, 'Heavy', 'pack ring');
     lay({ kind: 'capsule', ...packLane(at[1]!.x, at[1]!.y) }, 'Hit', 'pack lane');
@@ -128,5 +141,5 @@ export function packState(asked: Asked, aspect: number): PackState {
       }
     }
   }
-  return { state, tick, at: dense || asked.lay === 'bar' ? at.slice(0, 1) : at };
+  return { state, tick, at: dense || asked.lay === 'bar' || asked.lay === 'holed' ? at.slice(0, 1) : at };
 }

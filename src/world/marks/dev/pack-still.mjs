@@ -23,7 +23,9 @@ for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object'
 // the window's, by the name of its setting (a phone's, an iPad's or a computer's window, by the window's name).
 // `--lay bar`: the ring alone with an elite body under its line and plain bodies along it (pack-places.ts, BAR):
 // the still where the line crosses a health mark.
-const LAY = a.lay === 'dense' ? 'dense' : a.lay === 'thin' ? 'thin' : a.lay === 'bar' ? 'bar' : 'pair';
+// `--lay holed`: the ring alone with a strip cut out of it, bodies on its outer line and on the strip's sides
+// (pack-places.ts, HOLED): the sheet of the line on a holed mark (addendum 029 rule 7).
+const LAY = a.lay === 'dense' ? 'dense' : a.lay === 'thin' ? 'thin' : a.lay === 'bar' ? 'bar' : a.lay === 'holed' ? 'holed' : 'pair';
 // `--lines pale,whole` (the cure's sheet: dev/rim-over.ts): after the stills as built, the same moments with
 // each danger mark's rim laid again over the bodies, as <land>-<window>-<marks>-<pack>-rim-<line>.png. Only
 // the stills with both marks and bodies are made so: the line is the mark's, and it lies over bodies.
@@ -33,7 +35,7 @@ const LAY = a.lay === 'dense' ? 'dense' : a.lay === 'thin' ? 'thin' : a.lay === 
 // bare of the maker's pictures.
 const LINES = typeof a.lines === 'string' ? a.lines.split(',') : [];
 const capOf = (name) => (/phone/i.test(name) ? 'cap_phone' : /ipad|tablet/i.test(name) ? 'cap_ipad' : 'cap_computer');
-const OUT = typeof a.out === 'string' ? a.out : LAY === 'dense' ? 'out/work/marks/pack-dense' : LAY === 'thin' ? 'out/work/marks/pack-thin' : LAY === 'bar' ? 'out/work/marks/pack-bar' : 'out/work/marks/pack';
+const OUT = typeof a.out === 'string' ? a.out : LAY === 'dense' ? 'out/work/marks/pack-dense' : LAY === 'thin' ? 'out/work/marks/pack-thin' : LAY === 'bar' ? 'out/work/marks/pack-bar' : LAY === 'holed' ? 'out/work/marks/pack-holed' : 'out/work/marks/pack';
 const PAGE = '/src/world/marks/dev/pack.html';
 
 const server = await createServer({
