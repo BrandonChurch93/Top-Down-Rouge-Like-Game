@@ -1020,6 +1020,54 @@ try {
       await w.context.close();
     }
   }
+  // THE GREAT BARREL AS BUILT (the lead's ruling of Dec 5, 2026, 4:07 PM MT; src/world/effects/great.ts): --greatbuilt 450 makes the stills
+  // of that tick: the standing barrel in the three thirds of the tell, and the burst tick by tick from the strike on, each tick three
+  // times: whole over the knight, and its smoke alone over a black and over a white panel of the page (the smoke's cover is read from
+  // that pair by the sheet's script). Nothing of the rules' state is written.
+  if (typeof a.greatbuilt === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.greatbuilt.split(',').map(Number).sort((x, y) => x - y);
+    const agos = (typeof a.greatagos === 'string' ? a.greatagos : '0,4,8,11,12,13,15,18,24,36,48,60').split(',').map(Number);
+    const by = 'the dev page: stand-ins shown to the scene in a copy of the state (the ring of kit card Bo4); the game\'s own burst and standing barrel (great.ts) laid on a stand-in item of the scene; nothing of the rules\' state is written';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(() => window.effectsDev.kegsAs('game'));
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const shoot = async (what, opts) => {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.kegsHere(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts]);
+          const file = save(`greatbuilt-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        // the burst's middle on the knight's own ground point (the worst place: he stands where the barrel stood), read from the page
+        const kn = facts[facts.length - 1].knight;
+        const mid = { dx: (kn.px - w.width / 2) / got.pxPerL, dy: (kn.py - w.height / 2) / got.pxPerL };
+        // the barrel set beside the knight (a length and a half to his right), so that both are seen whole
+        const beside = { dx: mid.dx + 1.5, dy: mid.dy };
+        for (const share of [0.17, 0.5, 0.83]) {
+          await shoot(`tell-s${share}-ring`, { greats: [{ ...beside, share }] });
+          await shoot(`tell-s${share}`, { greats: [{ ...beside, share, barrel: true }] });
+        }
+        // the page's panel alone, black and white: where the pair differs the panel is seen (the script's mask and its scale)
+        for (const [word, panel] of [['black', 0x000000], ['white', 0xffffff]]) await shoot(`panel-${word}`, { bursts: [{ ...mid, share: 0, ago: -1, id: 41, ring: false, panel }], rings: false });
+        for (const ago of agos) {
+          await shoot(`ago${ago}-ring`, { bursts: [{ ...mid, share: 0, ago, id: 41 }], kegs: false });
+          await shoot(`ago${ago}-whole`, { bursts: [{ ...mid, share: 0, ago, id: 41 }] });
+          for (const [word, panel] of [['black', 0x000000], ['white', 0xffffff]]) await shoot(`ago${ago}-smoke-${word}`, { bursts: [{ ...mid, share: 0, ago, id: 41, ring: false, only: 'smoke', panel }], rings: false });
+        }
+        await w.page.evaluate(() => window.effectsDev.kegsHere(null));
+      }
+      writeFileSync(`${OUT}/greatbuilt-${name}.json`, JSON.stringify(facts));
+      await w.page.evaluate(() => window.effectsDev.kegsAs('draft'));
+      await w.context.close();
+    }
+  }
   // THE RUNNER'S KNIVES ON THEIR LEG AND THE CAMP LOOTER'S STRAY COINS, TWO DRAFTS FOR A SHEET EACH, NOTHING OF THEM IN THE GAME (the lead,
   // Dec 5, 2026, 2:30 PM and 2:40 PM MT; dev/strays.ts; dev.ts, kegsHere: `legs`, `coins`, `trails`, `gold`). --strays 450 makes the stills
   // of that tick; --strayspart leg | coins makes one of the two alone. Nothing of the rules' state is written.

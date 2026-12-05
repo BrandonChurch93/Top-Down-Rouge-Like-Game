@@ -38,7 +38,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unre
 import type { WorldDoor } from '../../index';
 import { PAINTED, bodyLines } from '../../bodies/index';
 import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
-import { bodyBoxOf, deathPainter, kegFacts, pennantFacts, pulseRadiusL } from '../index';
+import { bodyBoxOf, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
 import { QUARREL as GAME_QUARREL } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
@@ -74,6 +74,8 @@ import { laneTold } from '../../../sim/boss/role';
 import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt, legPieceOf } from './strays';
 import type { LegLook } from './strays';
 import { greatBurst, greatBurstLife } from './great';
+import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
+import { KEG_PUFFS } from '../kegs';
 import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
 import { codeMotionOfRegular, regularClipTable, stepHz } from '../../bodies/plan';
@@ -346,6 +348,15 @@ function kegsByGame(q: Kegged): WorldPainter {
 }
 /** PICK of the sheet (no body is painted for the Badger): the paw that throws stands this many of a boss's body radii over his ground point. */
 const KEG_PAW_RADII = 2;
+/** A measuring still's flat panel, in the Great Barrel's ring radii a side: the page's own, wide enough for all of the burst's smoke (the script reads its place back from the picture). */
+const PANEL_OF_RING = 3.2;
+/** A sink that lets through the smoke's two pictures and nothing else (a measuring still: the game's burst, its other pieces held back). */
+function smokeAlone(sink: WorldSink): WorldSink {
+  const o = Object.create(sink) as WorldSink;
+  o.add = () => undefined;
+  o.picture = (frame, ...rest) => { if ((KEG_PUFFS as readonly string[]).includes(frame)) sink.picture(frame, ...rest); };
+  return o;
+}
 
 /**
  * THE KEGS OF A REAL FIGHT (the kegs' sheet 2): what the page saw of the Powder-Badger's bag while it rode, read
@@ -1269,7 +1280,7 @@ const effectsDev = {
    * spent (its ring live while the strike lasts). `rolls`: a rolling keg each, `rolled` L along `way`. `rings`
    * false: no ring; `kegs` false: the rings alone (a still to cut the kegs' pixels by). null: taken off again.
    */
-  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; frames?: { frame: string; dx: number; dy: number }[]; coins?: { dx: number; dy: number; way: number; share: number; id?: number }[]; trails?: { dx: number; dy: number; way: number; spent: number; id?: number }[]; gold?: { dx: number; dy: number }[]; legs?: { root: { dx: number; dy: number }; aim: number; flee: number; share: number; look?: LegLook; lanes?: boolean; knives?: boolean; piece?: string }[]; greats?: { dx: number; dy: number; share: number }[]; bursts?: { dx: number; dy: number; share: number; id?: number; look?: GreatLook; ring?: boolean }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
+  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; frames?: { frame: string; dx: number; dy: number }[]; coins?: { dx: number; dy: number; way: number; share: number; id?: number }[]; trails?: { dx: number; dy: number; way: number; spent: number; id?: number }[]; gold?: { dx: number; dy: number }[]; legs?: { root: { dx: number; dy: number }; aim: number; flee: number; share: number; look?: LegLook; lanes?: boolean; knives?: boolean; piece?: string }[]; greats?: { dx: number; dy: number; share: number; barrel?: boolean }[]; bursts?: { dx: number; dy: number; share: number; ago?: number; id?: number; look?: GreatLook; ring?: boolean; only?: 'smoke'; panel?: number }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
     if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
     kegged = null;
     if (!opts) return {};
@@ -1429,18 +1440,32 @@ const effectsDev = {
         const to = { x: at.x + g0.dx, y: at.y + g0.dy };
         const spent = Math.round(g0.share * greatTell);
         greatRing(to.x, to.y, now - spent);
-        said.push({ what: 'great', share: spent / greatTell, tellTicks: greatTell, windUpTicks: windUp, strikeTicks: greatStrike, groundPx: px(to.x, to.y), ringRPx: Math.round(greatR * k * 100) / 100 });
+        // THE STANDING BARREL, the game's own (great.ts, greatBarrel), from the tick the rules let it go (the wind-up spent): the keg's
+        // standing picture where the pack holds no barrel. It lies on a carrier of the page: its place in the scene's order is NOT shown here
+        const stands = g0.barrel === true && spent >= windUp;
+        if (stands) {
+          const cid = carrier(to.x, to.y);
+          const standing = { id: cid, at: to, share: spent / greatTell };
+          (q.strays ??= new Map()).set(cid, (sink: WorldSink) => { greatBarrel(sink, frameInfo, standing, greatFacts().shadowAlpha); });
+        }
+        said.push({ what: 'great', stands, fuse: greatBarrelFuse(spent / greatTell), inPack: Boolean(frameInfo(`${GREAT_BARREL_PART}/${greatBarrelFuse(spent / greatTell)}`)), share: spent / greatTell, tellTicks: greatTell, windUpTicks: windUp, strikeTicks: greatStrike, groundPx: px(to.x, to.y), ringRPx: Math.round(greatR * k * 100) / 100 });
       }
       for (const b0 of opts.bursts ?? []) {
         const to = { x: at.x + b0.dx, y: at.y + b0.dy };
         const life = greatBurstLife(greatStrike);
-        const ago = Math.round(b0.share * life);
+        const ago = b0.ago ?? Math.round(b0.share * life);
         if (b0.ring !== false) greatRing(to.x, to.y, now - ago - greatTell);
         const cid = carrier(to.x, to.y);
         const own = b0.id ?? cid;
         const burst = { id: own, at: to, ringL: greatR, ago, strikeTicks: greatStrike, bright: effects().brightness };
-        (q.strays ??= new Map()).set(cid, (sink: WorldSink) => { greatBurst(sink, frameInfo, burst, ringL, b0.look ?? 'great'); });
-        said.push({ what: 'burst', look: b0.look ?? 'great', id: own, agoTicks: ago, lifeTicks: life, strikeTicks: greatStrike, ringPx: px(to.x, to.y), ringRPx: Math.round(greatR * k * 100) / 100, kegRingRPx: Math.round(ringL * k * 100) / 100, ring: b0.ring !== false });
+        // A MEASURING STILL (`only: 'smoke'`, `panel`): a flat panel of the page's over the ring's whole box, then the game's burst with
+        // every piece but its smoke held back: the smoke's cover is read from the drawn picture over a black and a white panel
+        const side = greatR * PANEL_OF_RING;
+        (q.strays ??= new Map()).set(cid, (sink: WorldSink) => {
+          if (b0.panel !== undefined) sink.add('box', to.x, to.y, side, side, 0, b0.panel, 1);
+          greatBurst(b0.only === 'smoke' ? smokeAlone(sink) : sink, frameInfo, burst, ringL, b0.look ?? 'great');
+        });
+        said.push({ what: 'burst', look: b0.look ?? 'great', id: own, only: b0.only ?? null, panel: b0.panel ?? null, panelPx: Math.round(side * k * 100) / 100, agoTicks: ago, lifeTicks: life, strikeTicks: greatStrike, ringPx: px(to.x, to.y), ringRPx: Math.round(greatR * k * 100) / 100, kegRingRPx: Math.round(ringL * k * 100) / 100, ring: b0.ring !== false });
       }
     }
     // a stand-in food barrel: a prop of the rules' kind `food` at the data's own radius, drawn by the scene's own painter of a prop
