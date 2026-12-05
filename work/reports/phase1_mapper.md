@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 129, IN WORK, NOT A HAND-IN (7:42 AM MT, Dec 5, 2026): a fetch at 7:35 AM MT moved 24 reports more; 8 of them are laid, with the lead's mail of 7:40 AM MT
+
+- Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. Nothing of rev 129 is pushed: it is the landing rev (the lead, 6:52 AM MT, STATED).
+- THE FETCH OF 7:35 AM MT (MEASURED by my step script): 53 heads of `agent/` moved or are new; 24 reports moved besides mine, about 265,000 characters added. `trial/t47` stood at 0d29d5a0 at that fetch; the lead's mail of 7:40 AM MT names the join 11bc7acd (STATED, not fetched by me).
+- LAID OF THAT FETCH in the working files: the reports of the boss's roles, the riders, the knight's painter, the third screens' helper, the app, the land rules, the sound, and the lead's three rows of 7:40 AM MT. NOT LAID YET, 16: the capture, the cards and chests, the effects, the enemies, the floors, the giants, the kit, the lords (read: nothing owed in it), the marks, the data (read: nothing new), the rider's field, the prober, the second screens' helper, the sheets, the tools, the weapons and the weapons' helper.
+- THE ROWS READ AGAIN that rev 127 owed (O1310, O1330, O1347, O1168, O1349, O1350, O1375, O1393, O1451) are stated. MEASURED by me for O1350 on `agent/parts` 98a7fd24 (main 5c604899), 7:33 AM MT: `npx vitest run tests/world/bodies/big/top.test.ts tests/world/bodies/big/packed.test.ts`, niced: 2 files passed, 0 failed; 116 tests passed, 18 skipped.
+- Counts of the last green run of the working chain (MEASURED by the script, NOT a pushed rev): 867 open of 1,557 ids; 7 closed, 54 new, 30 moved.
+- PARTS 5 stands as the block below has it: pushed, not handed in, to be joined with T47's main first.
+
 ## PARTS 5, PUSHED, NOT A HAND-IN (7:26 AM MT, Dec 5, 2026): the bodies a pack paints are built; made on main 5c604899, to be joined with T47's main before it is handed in
 
 - `agent/parts` 0f65e541420757ae98d1e31ae7159712eaa514ab over 76abaf8d (the red) over cf88c9ce. Main at this push: 5c6048991dc6201c6fff1fdd63265e876e0c529c (MEASURED by `git ls-remote origin main`); T47 has not landed. `src/data/MANIFEST.json` not moved.
