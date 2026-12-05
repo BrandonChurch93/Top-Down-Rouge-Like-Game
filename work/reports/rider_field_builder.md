@@ -56,9 +56,12 @@ MEASURED:
   74 files passed, 1,509 tests passed, 6 expected fail, 0 failed. tsc 0.
 - 1:21 PM MT on 550593aa (the merge of c2535c66): tsc 0; the three files 106 of 106 passed.
 - With DV63's src/data (agent/data-views 2f3e88cb) laid over the tree, NOT committed and taken away after: the
-  three files 210 of 210 passed (both datas), 1:05 PM MT. And before the ride test was shortened: a real ride of
+  three files passed whole under both datas, in two runs: field-zoom 154 of 154 and field-zoom-ring 42 of 42 in
+  the first, field-zoom-ride 14 of 14 in the second, after its clause (b) was made to ride through fights (the
+  first run had it red twice: a fight came before 1.00). And before the ride test was shortened: a real ride of
   18,360 ticks on each of the two seeds was hash-equal at every tick between a start of 1.00 and a data without
-  the names (140 s and 134 s; 12:57 to 1:02 PM MT).
+  the names (140 s and 134 s). The clock was not read at these runs: they lie between the commits d9a36cd7
+  (12:55 PM MT) and 131598e1 (1:07 PM MT).
 - NOT RUN: the whole npm test, the build, the stored rides.
 
 ### STATED for step 2, from a local probe (DV63's data with field_zoom_start typed to 0.75 in my tree, never committed, taken away after; 1:08 to 1:24 PM MT)
