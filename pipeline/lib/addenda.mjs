@@ -3,8 +3,8 @@
 // (kit/addenda/012-sizes-and-lengths.md: "How the data takes a setting of an addendum is the Builder's to lay").
 // A row of pipeline/addenda.where.tsv names the addendum's file and the heading its settings stand under. Under
 // that heading every line of a list that opens with a code mark is one setting, in the form of the plan's own
-// cards: - `name` = value, or - `name` = value (unit). The name is the addendum's own, the value is read from
-// that line and never typed here. The setting goes into settings.json beside the plan's, read by the same accessors; its provenance names
+// cards: - `name` = value. The name is the addendum's own, the value is read from that line and never typed
+// here. The setting goes into settings.json beside the plan's, read by the same accessors; its provenance names
 // the addendum's file and line and the source 'addendum'.
 // Stops, each by name: an addendum of a row is not there; the heading does not stand once; a line of the list
 // under it does not read as `name` = value; the value is no value this reader reads; the list holds no setting;
@@ -52,13 +52,7 @@ export function readAddendaSettings(read, addendaDir, settings, where) {
       const [, name, valueText] = m;
       if (Object.hasOwn(settings, name)) throw new AddendumSettingError(`${file} line ${i + 1}: ${name} is a setting of the plan already; an addendum changes no value of the plan`);
       if (Object.hasOwn(values, name)) throw new AddendumSettingError(`${file} line ${i + 1}: ${name} is laid by ${provenance[name].file} line ${provenance[name].line} already`);
-      // The form of the plan's own cards, `name` = 0.50 (s): one bare number, then its unit in round brackets
-      // (addendum 022: "written in the form of the plan's own cards"). The entry is the number with that unit,
-      // in the shape of a setting of the plan whose table has a column Unit: raw the number as written, unit
-      // the words of the brackets. Anything else before the brackets is no value.
-      const card = /^(\S+) \(([^()]+)\)$/.exec(valueText.trim());
-      let entry = parseValue(card ? card[1] : valueText.trim());
-      if (card) entry = entry.parsed && entry.kind === 'number' && entry.unitInValue === undefined && card[2].trim() !== '' ? { ...entry, unit: card[2].trim() } : { parsed: false };
+      const entry = parseValue(valueText.trim());
       if (!entry.parsed) throw new AddendumSettingError(`${file} line ${i + 1}: "${valueText}" of ${name} does not read as a value`);
       values[name] = entry;
       provenance[name] = { file, line: i + 1, source: 'addendum', ownerBy: 'an addendum of the kit; the plan asks for it and gives no value', heading, where: { file: where.path, line: r.line } };
