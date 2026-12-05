@@ -8,15 +8,15 @@
    "file": "la1-0.webp",
    "width": 2048,
    "height": 2028,
-   "bytes": 4777090,
-   "sha256": "2d95aa7f4385dc9ce10e807afe9373fc664f6ef6ab9d911c443c2ff86fd40c95"
+   "bytes": 4686850,
+   "sha256": "d8cbbb32f9bd6192218e04d331846a2f9c7387512f8f2d80dca63b9a76ec8fef"
   },
   {
    "file": "la1-1.webp",
    "width": 2048,
-   "height": 1048,
-   "bytes": 1977090,
-   "sha256": "a89b355eb47ddbe8d285ea4f37b5932e6f78e3f45235d99b88baaf87cb4c494d"
+   "height": 1140,
+   "bytes": 2161170,
+   "sha256": "bf928c7ceae72c0baa602326f0ad7a46d049607be7c26f9d6d1d165ad9787f0c"
   },
   {
    "file": "la1-2.webp",
@@ -172,6 +172,14 @@
   },
   {
    "file": "la1-21.webp",
+   "width": 512,
+   "height": 396,
+   "bytes": 148872,
+   "sha256": "e437a58a96667d9f24051bf04e864c63324916f27adae3d9a683e5700327360f",
+   "group": "body-la1-rookery-gargoyle"
+  },
+  {
+   "file": "la1-22.webp",
    "width": 2048,
    "height": 1300,
    "bytes": 1881290,
@@ -179,7 +187,7 @@
    "group": "body-la1-siege-breaker-ogre"
   },
   {
-   "file": "la1-22.webp",
+   "file": "la1-23.webp",
    "width": 128,
    "height": 1192,
    "bytes": 148218,
@@ -187,7 +195,7 @@
    "group": "body-la1-siege-sapper"
   },
   {
-   "file": "la1-23.webp",
+   "file": "la1-24.webp",
    "width": 2048,
    "height": 1420,
    "bytes": 2174204,
@@ -195,7 +203,7 @@
    "group": "body-la1-skull-banner-warchief"
   },
   {
-   "file": "la1-24.webp",
+   "file": "la1-25.webp",
    "width": 256,
    "height": 912,
    "bytes": 119572,
@@ -203,7 +211,7 @@
    "group": "body-la1-warchief-standard"
   },
   {
-   "file": "la1-25.webp",
+   "file": "la1-26.webp",
    "width": 512,
    "height": 780,
    "bytes": 301112,
@@ -280,6 +288,10 @@
    "sizeL": 1.35,
    "pxPerL": 98.534446
   },
+  "body-la1-rookery-gargoyle": {
+   "sizeL": 0.7,
+   "pxPerL": 98.534446
+  },
   "body-la1-siege-breaker-ogre": {
    "sizeL": 1.85,
    "pxPerL": 98.534446
@@ -302,6 +314,10 @@
   },
   "floor-la1": {
    "sizeL": 11.102716,
+   "pxPerL": 98.534446
+  },
+  "fx-keg": {
+   "sizeL": 0.39,
    "pxPerL": 98.534446
   },
   "props-la1": {
@@ -6285,8 +6301,8 @@
   },
   "body-la1-castellan-vane-pikes/band-2": {
    "sheet": 0,
-   "x": 656,
-   "y": 892,
+   "x": 1683,
+   "y": 1052,
    "w": 57,
    "h": 84,
    "wL": 0.577778,
@@ -6300,8 +6316,8 @@
   },
   "body-la1-castellan-vane-pikes/band-3": {
    "sheet": 0,
-   "x": 656,
-   "y": 980,
+   "x": 1683,
+   "y": 1140,
    "w": 57,
    "h": 84,
    "wL": 0.581389,
@@ -6330,8 +6346,8 @@
   },
   "body-la1-castellan-vane-pikes/rise-2": {
    "sheet": 0,
-   "x": 1042,
-   "y": 1139,
+   "x": 389,
+   "y": 1779,
    "w": 51,
    "h": 67,
    "wL": 0.52,
@@ -21633,8 +21649,652 @@
     "assets-src/body-la1-ogre-knight/original/t1_windup.png"
    ]
   },
-  "body-la1-siege-breaker-ogre/charge-recovery-1": {
+  "body-la1-rookery-gargoyle/arrival-1": {
    "sheet": 21,
+   "x": 432,
+   "y": 347,
+   "w": 78,
+   "h": 39,
+   "wL": 0.79136,
+   "hL": 0.39375,
+   "ax": 0.520325,
+   "ay": 1.055556,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/arrival-2": {
+   "sheet": 21,
+   "x": 447,
+   "y": 300,
+   "w": 63,
+   "h": 43,
+   "wL": 0.638235,
+   "hL": 0.43364,
+   "ax": 0.606855,
+   "ay": 1.059347,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/arrival-3": {
+   "sheet": 21,
+   "x": 2,
+   "y": 306,
+   "w": 68,
+   "h": 42,
+   "wL": 0.685846,
+   "hL": 0.422059,
+   "ax": 0.560976,
+   "ay": 1.079268,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/death-1": {
+   "sheet": 21,
+   "x": 301,
+   "y": 196,
+   "w": 86,
+   "h": 51,
+   "wL": 0.872426,
+   "hL": 0.519853,
+   "ax": 0.479351,
+   "ay": 0.920792,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/death-2": {
+   "sheet": 21,
+   "x": 439,
+   "y": 2,
+   "w": 30,
+   "h": 65,
+   "wL": 0.307537,
+   "hL": 0.66011,
+   "ax": 0.472803,
+   "ay": 1.021442,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/death-3": {
+   "sheet": 21,
+   "x": 141,
+   "y": 352,
+   "w": 62,
+   "h": 24,
+   "wL": 0.630515,
+   "hL": 0.247059,
+   "ax": 0.504082,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-arrival-1": {
+   "sheet": 21,
+   "x": 280,
+   "y": 351,
+   "w": 80,
+   "h": 40,
+   "wL": 0.809375,
+   "hL": 0.410478,
+   "ax": 0.518283,
+   "ay": 1.031348,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-arrival-2": {
+   "sheet": 21,
+   "x": 142,
+   "y": 303,
+   "w": 65,
+   "h": 45,
+   "wL": 0.654963,
+   "hL": 0.454228,
+   "ax": 0.603143,
+   "ay": 1.033994,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-arrival-3": {
+   "sheet": 21,
+   "x": 295,
+   "y": 304,
+   "w": 69,
+   "h": 43,
+   "wL": 0.70386,
+   "hL": 0.440074,
+   "ax": 0.559415,
+   "ay": 1.055556,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-death-1": {
+   "sheet": 21,
+   "x": 178,
+   "y": 138,
+   "w": 88,
+   "h": 53,
+   "wL": 0.889154,
+   "hL": 0.536581,
+   "ax": 0.479016,
+   "ay": 0.908873,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-death-2": {
+   "sheet": 21,
+   "x": 403,
+   "y": 2,
+   "w": 32,
+   "h": 67,
+   "wL": 0.326838,
+   "hL": 0.676838,
+   "ax": 0.472441,
+   "ay": 1.009506,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-death-3": {
+   "sheet": 21,
+   "x": 364,
+   "y": 351,
+   "w": 64,
+   "h": 26,
+   "wL": 0.648529,
+   "hL": 0.263787,
+   "ax": 0.503968,
+   "ay": 0.965854,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-hit-1": {
+   "sheet": 21,
+   "x": 373,
+   "y": 136,
+   "w": 59,
+   "h": 56,
+   "wL": 0.598346,
+   "hL": 0.566176,
+   "ax": 0.578495,
+   "ay": 0.925,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-hit-2": {
+   "sheet": 21,
+   "x": 2,
+   "y": 138,
+   "w": 74,
+   "h": 54,
+   "wL": 0.746324,
+   "hL": 0.545588,
+   "ax": 0.541379,
+   "ay": 0.990566,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-move-1": {
+   "sheet": 21,
+   "x": 57,
+   "y": 2,
+   "w": 73,
+   "h": 71,
+   "wL": 0.73989,
+   "hL": 0.719301,
+   "ax": 0.563478,
+   "ay": 0.985689,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-move-2": {
+   "sheet": 21,
+   "x": 262,
+   "y": 2,
+   "w": 67,
+   "h": 69,
+   "wL": 0.679412,
+   "hL": 0.7,
+   "ax": 0.564394,
+   "ay": 0.990809,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-move-3": {
+   "sheet": 21,
+   "x": 372,
+   "y": 251,
+   "w": 71,
+   "h": 49,
+   "wL": 0.718015,
+   "hL": 0.496691,
+   "ax": 0.578853,
+   "ay": 0.984456,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-move-4": {
+   "sheet": 21,
+   "x": 153,
+   "y": 195,
+   "w": 68,
+   "h": 53,
+   "wL": 0.688419,
+   "hL": 0.535294,
+   "ax": 0.570093,
+   "ay": 0.730769,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-move-5": {
+   "sheet": 21,
+   "x": 211,
+   "y": 306,
+   "w": 65,
+   "h": 42,
+   "wL": 0.657537,
+   "hL": 0.425919,
+   "ax": 0.549902,
+   "ay": 0.990937,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-move-6": {
+   "sheet": 21,
+   "x": 2,
+   "y": 251,
+   "w": 67,
+   "h": 51,
+   "wL": 0.680699,
+   "hL": 0.517279,
+   "ax": 0.568998,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-recovery-1": {
+   "sheet": 21,
+   "x": 2,
+   "y": 352,
+   "w": 65,
+   "h": 29,
+   "wL": 0.661397,
+   "hL": 0.298529,
+   "ax": 0.558366,
+   "ay": 0.969828,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_recovery.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-recovery-2": {
+   "sheet": 21,
+   "x": 80,
+   "y": 195,
+   "w": 69,
+   "h": 53,
+   "wL": 0.705147,
+   "hL": 0.535294,
+   "ax": 0.5,
+   "ay": 0.983173,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_recovery.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-recovery-3": {
+   "sheet": 21,
+   "x": 117,
+   "y": 77,
+   "w": 65,
+   "h": 56,
+   "wL": 0.654963,
+   "hL": 0.57261,
+   "ax": 0.504912,
+   "ay": 0.865169,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_recovery.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-strike-1": {
+   "sheet": 21,
+   "x": 241,
+   "y": 75,
+   "w": 63,
+   "h": 58,
+   "wL": 0.634375,
+   "hL": 0.589338,
+   "ax": 0.545639,
+   "ay": 0.945415,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_strike.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-strike-2": {
+   "sheet": 21,
+   "x": 391,
+   "y": 196,
+   "w": 75,
+   "h": 51,
+   "wL": 0.756618,
+   "hL": 0.515993,
+   "ax": 0.520408,
+   "ay": 0.982544,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_strike.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-strike-3": {
+   "sheet": 21,
+   "x": 447,
+   "y": 251,
+   "w": 62,
+   "h": 45,
+   "wL": 0.630515,
+   "hL": 0.456801,
+   "ax": 0.528571,
+   "ay": 0.980282,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_strike.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-windup-1": {
+   "sheet": 21,
+   "x": 2,
+   "y": 2,
+   "w": 51,
+   "h": 72,
+   "wL": 0.52114,
+   "hL": 0.728309,
+   "ax": 0.553086,
+   "ay": 0.791519,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_windup.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-windup-2": {
+   "sheet": 21,
+   "x": 333,
+   "y": 73,
+   "w": 58,
+   "h": 59,
+   "wL": 0.589338,
+   "hL": 0.597059,
+   "ax": 0.585153,
+   "ay": 0.920259,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_windup.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/edge-windup-3": {
+   "sheet": 21,
+   "x": 439,
+   "y": 71,
+   "w": 52,
+   "h": 61,
+   "wL": 0.530147,
+   "hL": 0.620221,
+   "ax": 0.599515,
+   "ay": 0.904564,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_windup.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/hit-1": {
+   "sheet": 21,
+   "x": 117,
+   "y": 137,
+   "w": 57,
+   "h": 54,
+   "wL": 0.580331,
+   "hL": 0.550735,
+   "ax": 0.583149,
+   "ay": 0.936916,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/hit-2": {
+   "sheet": 21,
+   "x": 225,
+   "y": 195,
+   "w": 72,
+   "h": 52,
+   "wL": 0.729596,
+   "hL": 0.527574,
+   "ax": 0.541446,
+   "ay": 1.004878,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/move-1": {
+   "sheet": 21,
+   "x": 187,
+   "y": 2,
+   "w": 71,
+   "h": 69,
+   "wL": 0.721875,
+   "hL": 0.7,
+   "ax": 0.56328,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/move-2": {
+   "sheet": 21,
+   "x": 333,
+   "y": 2,
+   "w": 66,
+   "h": 67,
+   "wL": 0.665257,
+   "hL": 0.684559,
+   "ax": 0.566731,
+   "ay": 1.00188,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/move-3": {
+   "sheet": 21,
+   "x": 142,
+   "y": 252,
+   "w": 69,
+   "h": 47,
+   "wL": 0.7,
+   "hL": 0.478676,
+   "ax": 0.580882,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/move-4": {
+   "sheet": 21,
+   "x": 225,
+   "y": 251,
+   "w": 66,
+   "h": 51,
+   "wL": 0.672978,
+   "hL": 0.515993,
+   "ax": 0.571702,
+   "ay": 0.738155,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/move-5": {
+   "sheet": 21,
+   "x": 74,
+   "y": 305,
+   "w": 63,
+   "h": 40,
+   "wL": 0.642096,
+   "hL": 0.410478,
+   "ax": 0.551102,
+   "ay": 1.009404,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/move-6": {
+   "sheet": 21,
+   "x": 73,
+   "y": 252,
+   "w": 65,
+   "h": 49,
+   "wL": 0.662684,
+   "hL": 0.500551,
+   "ax": 0.572816,
+   "ay": 1.015424,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/recovery-1": {
+   "sheet": 21,
+   "x": 74,
+   "y": 349,
+   "w": 63,
+   "h": 28,
+   "wL": 0.643382,
+   "hL": 0.279228,
+   "ax": 0.56,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_recovery.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/recovery-2": {
+   "sheet": 21,
+   "x": 2,
+   "y": 196,
+   "w": 68,
+   "h": 51,
+   "wL": 0.687132,
+   "hL": 0.515993,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_recovery.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/recovery-3": {
+   "sheet": 21,
+   "x": 436,
+   "y": 136,
+   "w": 63,
+   "h": 55,
+   "wL": 0.636949,
+   "hL": 0.553309,
+   "ax": 0.505051,
+   "ay": 0.87907,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_recovery.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/strike-1": {
+   "sheet": 21,
+   "x": 308,
+   "y": 136,
+   "w": 61,
+   "h": 56,
+   "wL": 0.61636,
+   "hL": 0.57261,
+   "ax": 0.546973,
+   "ay": 0.959551,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_strike.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/strike-2": {
+   "sheet": 21,
+   "x": 295,
+   "y": 251,
+   "w": 73,
+   "h": 49,
+   "wL": 0.73989,
+   "hL": 0.497978,
+   "ax": 0.52,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_strike.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/strike-3": {
+   "sheet": 21,
+   "x": 368,
+   "y": 304,
+   "w": 60,
+   "h": 43,
+   "wL": 0.6125,
+   "hL": 0.440074,
+   "ax": 0.529412,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_strike.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/windup-1": {
+   "sheet": 21,
+   "x": 134,
+   "y": 2,
+   "w": 49,
+   "h": 70,
+   "wL": 0.501838,
+   "hL": 0.709007,
+   "ax": 0.55641,
+   "ay": 0.800363,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_windup.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/windup-2": {
+   "sheet": 21,
+   "x": 57,
+   "y": 77,
+   "w": 56,
+   "h": 57,
+   "wL": 0.570037,
+   "hL": 0.577757,
+   "ax": 0.589165,
+   "ay": 0.935412,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_windup.png"
+   ]
+  },
+  "body-la1-rookery-gargoyle/windup-3": {
+   "sheet": 21,
+   "x": 187,
+   "y": 75,
+   "w": 50,
+   "h": 59,
+   "wL": 0.510846,
+   "hL": 0.600919,
+   "ax": 0.604534,
+   "ay": 0.916488,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t1_windup.png"
+   ]
+  },
+  "body-la1-siege-breaker-ogre/charge-recovery-1": {
+   "sheet": 22,
    "x": 107,
    "y": 935,
    "w": 132,
@@ -21648,7 +22308,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-recovery-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 315,
    "y": 427,
    "w": 84,
@@ -21662,7 +22322,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-recovery-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1522,
    "y": 2,
    "w": 103,
@@ -21676,7 +22336,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-strike-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1511,
    "y": 911,
    "w": 172,
@@ -21690,7 +22350,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-strike-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 109,
    "y": 610,
    "w": 148,
@@ -21704,7 +22364,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-strike-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 550,
    "y": 914,
    "w": 178,
@@ -21718,7 +22378,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-strike-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1621,
    "y": 747,
    "w": 149,
@@ -21732,7 +22392,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-strike-5": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 2,
    "y": 1082,
    "w": 200,
@@ -21746,7 +22406,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-tell-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1118,
    "y": 912,
    "w": 134,
@@ -21760,7 +22420,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-tell-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1687,
    "y": 1062,
    "w": 150,
@@ -21774,7 +22434,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-tell-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1507,
    "y": 1185,
    "w": 157,
@@ -21788,7 +22448,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/charge-tell-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 552,
    "y": 1186,
    "w": 141,
@@ -21802,7 +22462,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/death-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1256,
    "y": 1058,
    "w": 130,
@@ -21816,7 +22476,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/death-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1507,
    "y": 1063,
    "w": 125,
@@ -21830,7 +22490,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/death-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 697,
    "y": 1194,
    "w": 139,
@@ -21844,7 +22504,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-recovery-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 409,
    "y": 934,
    "w": 134,
@@ -21858,7 +22518,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-recovery-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 892,
    "y": 400,
    "w": 86,
@@ -21872,7 +22532,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-recovery-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1290,
    "y": 2,
    "w": 104,
@@ -21886,7 +22546,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-strike-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 231,
    "y": 781,
    "w": 174,
@@ -21900,7 +22560,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-strike-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 446,
    "y": 609,
    "w": 149,
@@ -21914,7 +22574,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-strike-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1687,
    "y": 911,
    "w": 180,
@@ -21928,7 +22588,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-strike-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1126,
    "y": 747,
    "w": 151,
@@ -21942,7 +22602,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-strike-5": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1006,
    "y": 1063,
    "w": 202,
@@ -21956,7 +22616,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-tell-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 979,
    "y": 908,
    "w": 135,
@@ -21970,7 +22630,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-tell-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 851,
    "y": 1061,
    "w": 151,
@@ -21984,7 +22644,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-tell-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 243,
    "y": 1077,
    "w": 159,
@@ -21998,7 +22658,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-charge-tell-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 406,
    "y": 1186,
    "w": 142,
@@ -22012,7 +22672,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-death-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1871,
    "y": 1057,
    "w": 132,
@@ -22026,7 +22686,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-death-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 547,
    "y": 1063,
    "w": 127,
@@ -22040,7 +22700,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-death-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1006,
    "y": 1193,
    "w": 141,
@@ -22054,7 +22714,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-entry-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1774,
    "y": 747,
    "w": 142,
@@ -22068,7 +22728,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-entry-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1278,
    "y": 195,
    "w": 105,
@@ -22082,7 +22742,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-entry-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1161,
    "y": 383,
    "w": 107,
@@ -22096,7 +22756,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-entry-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1252,
    "y": 568,
    "w": 116,
@@ -22110,7 +22770,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-flinch-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1629,
    "y": 193,
    "w": 123,
@@ -22124,7 +22784,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-flinch-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1758,
    "y": 192,
    "w": 114,
@@ -22138,7 +22798,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-flinch-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1167,
    "y": 195,
    "w": 107,
@@ -22152,7 +22812,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-move-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1621,
    "y": 566,
    "w": 124,
@@ -22166,7 +22826,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-move-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1864,
    "y": 565,
    "w": 114,
@@ -22180,7 +22840,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-move-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1524,
    "y": 381,
    "w": 115,
@@ -22194,7 +22854,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-move-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1503,
    "y": 566,
    "w": 114,
@@ -22208,7 +22868,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-open-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 2,
    "y": 675,
    "w": 101,
@@ -22222,7 +22882,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-quake-recovery-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1881,
    "y": 191,
    "w": 130,
@@ -22236,7 +22896,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-quake-recovery-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1398,
    "y": 194,
    "w": 122,
@@ -22250,7 +22910,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-quake-recovery-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1043,
    "y": 197,
    "w": 114,
@@ -22264,7 +22924,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-quake-strike-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 729,
    "y": 759,
    "w": 123,
@@ -22278,7 +22938,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-quake-tell-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 844,
    "y": 214,
    "w": 135,
@@ -22292,7 +22952,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-quake-tell-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 642,
    "y": 401,
    "w": 117,
@@ -22306,7 +22966,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-quake-tell-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1043,
    "y": 2,
    "w": 120,
@@ -22320,7 +22980,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-rest-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 87,
    "y": 306,
    "w": 115,
@@ -22334,7 +22994,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-rest-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1643,
    "y": 381,
    "w": 108,
@@ -22348,7 +23008,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-rest-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1272,
    "y": 383,
    "w": 105,
@@ -22362,7 +23022,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-smash-recovery-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1377,
    "y": 748,
    "w": 103,
@@ -22376,7 +23036,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-smash-recovery-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1524,
    "y": 194,
    "w": 94,
@@ -22390,7 +23050,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-smash-recovery-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 642,
    "y": 2,
    "w": 99,
@@ -22404,7 +23064,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-smash-strike-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 732,
    "y": 914,
    "w": 110,
@@ -22418,7 +23078,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-smash-tell-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 107,
    "y": 778,
    "w": 120,
@@ -22432,7 +23092,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-smash-tell-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 170,
    "y": 2,
    "w": 108,
@@ -22446,7 +23106,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-smash-tell-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 2,
    "y": 2,
    "w": 81,
@@ -22460,7 +23120,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-wallstun-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 282,
    "y": 2,
    "w": 122,
@@ -22474,7 +23134,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-wallstun-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 599,
    "y": 759,
    "w": 126,
@@ -22488,7 +23148,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-wallstun-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1749,
    "y": 566,
    "w": 109,
@@ -22502,7 +23162,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-wallstun-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 745,
    "y": 2,
    "w": 95,
@@ -22516,7 +23176,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-wrongfoot-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 634,
    "y": 584,
    "w": 129,
@@ -22530,7 +23190,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-wrongfoot-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1398,
    "y": 2,
    "w": 120,
@@ -22544,7 +23204,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-wrongfoot-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1629,
    "y": 2,
    "w": 125,
@@ -22558,7 +23218,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-wrongfoot-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 732,
    "y": 1058,
    "w": 115,
@@ -22572,7 +23232,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/edge-wrongfoot-5": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1484,
    "y": 748,
    "w": 103,
@@ -22586,7 +23246,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/entry-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 886,
    "y": 748,
    "w": 140,
@@ -22600,7 +23260,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/entry-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1756,
    "y": 380,
    "w": 104,
@@ -22614,7 +23274,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/entry-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 206,
    "y": 427,
    "w": 105,
@@ -22628,7 +23288,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/entry-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 767,
    "y": 584,
    "w": 115,
@@ -22642,7 +23302,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/flinch-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 408,
    "y": 240,
    "w": 121,
@@ -22656,7 +23316,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/flinch-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1876,
    "y": 379,
    "w": 113,
@@ -22670,7 +23330,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/flinch-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 533,
    "y": 240,
    "w": 105,
@@ -22684,7 +23344,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/move-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1126,
    "y": 568,
    "w": 122,
@@ -22698,7 +23358,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/move-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 892,
    "y": 568,
    "w": 113,
@@ -22712,7 +23372,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/move-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 407,
    "y": 426,
    "w": 113,
@@ -22726,7 +23386,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/move-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1009,
    "y": 568,
    "w": 113,
@@ -22740,7 +23400,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/open-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 446,
    "y": 779,
    "w": 100,
@@ -22754,7 +23414,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/quake-recovery-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 642,
    "y": 215,
    "w": 129,
@@ -22768,7 +23428,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/quake-recovery-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 282,
    "y": 241,
    "w": 121,
@@ -22782,7 +23442,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/quake-recovery-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1387,
    "y": 382,
    "w": 112,
@@ -22796,7 +23456,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/quake-strike-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1281,
    "y": 904,
    "w": 121,
@@ -22810,7 +23470,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/quake-tell-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 983,
    "y": 384,
    "w": 133,
@@ -22824,7 +23484,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/quake-tell-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1381,
    "y": 567,
    "w": 116,
@@ -22838,7 +23498,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/quake-tell-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1167,
    "y": 2,
    "w": 119,
@@ -22852,7 +23512,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/rest-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 775,
    "y": 400,
    "w": 113,
@@ -22866,7 +23526,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/rest-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 524,
    "y": 426,
    "w": 106,
@@ -22880,7 +23540,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/rest-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 2,
    "y": 492,
    "w": 103,
@@ -22894,7 +23554,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/smash-recovery-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 2,
    "y": 832,
    "w": 101,
@@ -22908,7 +23568,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/smash-recovery-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1281,
    "y": 744,
    "w": 92,
@@ -22922,7 +23582,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/smash-recovery-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 844,
    "y": 2,
    "w": 98,
@@ -22936,7 +23596,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/smash-strike-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 243,
    "y": 935,
    "w": 109,
@@ -22950,7 +23610,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/smash-tell-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 856,
    "y": 908,
    "w": 119,
@@ -22964,7 +23624,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/smash-tell-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 532,
    "y": 2,
    "w": 106,
@@ -22978,7 +23638,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/smash-tell-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 87,
    "y": 2,
    "w": 79,
@@ -22992,7 +23652,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/wallstun-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 408,
    "y": 2,
    "w": 120,
@@ -23006,7 +23666,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/wallstun-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1920,
    "y": 903,
    "w": 124,
@@ -23020,7 +23680,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/wallstun-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1920,
    "y": 747,
    "w": 107,
@@ -23034,7 +23694,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/wallstun-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 946,
    "y": 2,
    "w": 93,
@@ -23048,7 +23708,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/wrongfoot-1": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 315,
    "y": 609,
    "w": 127,
@@ -23062,7 +23722,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/wrongfoot-2": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1758,
    "y": 2,
    "w": 119,
@@ -23076,7 +23736,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/wrongfoot-3": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1881,
    "y": 2,
    "w": 124,
@@ -23090,7 +23750,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/wrongfoot-4": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1390,
    "y": 1058,
    "w": 113,
@@ -23104,7 +23764,7 @@
    ]
   },
   "body-la1-siege-breaker-ogre/wrongfoot-5": {
-   "sheet": 21,
+   "sheet": 22,
    "x": 1406,
    "y": 904,
    "w": 101,
@@ -23118,7 +23778,7 @@
    ]
   },
   "body-la1-siege-sapper/arrival-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 62,
    "y": 78,
    "w": 58,
@@ -23132,7 +23792,7 @@
    ]
   },
   "body-la1-siege-sapper/arrival-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 64,
    "y": 871,
    "w": 54,
@@ -23146,7 +23806,7 @@
    ]
   },
   "body-la1-siege-sapper/arrival-3": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 79,
    "w": 54,
@@ -23160,7 +23820,7 @@
    ]
   },
   "body-la1-siege-sapper/death-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 733,
    "w": 56,
@@ -23174,7 +23834,7 @@
    ]
   },
   "body-la1-siege-sapper/death-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 1053,
    "w": 57,
@@ -23188,7 +23848,7 @@
    ]
   },
   "body-la1-siege-sapper/death-3": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 1151,
    "w": 80,
@@ -23202,7 +23862,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-arrival-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 62,
    "y": 2,
    "w": 61,
@@ -23216,7 +23876,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-arrival-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 64,
    "y": 802,
    "w": 56,
@@ -23230,7 +23890,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-arrival-3": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 2,
    "w": 56,
@@ -23244,7 +23904,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-death-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 68,
    "y": 519,
    "w": 58,
@@ -23258,7 +23918,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-death-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 60,
    "y": 940,
    "w": 59,
@@ -23272,7 +23932,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-death-3": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 1108,
    "w": 82,
@@ -23286,7 +23946,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-hit-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 228,
    "w": 56,
@@ -23300,7 +23960,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-hit-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 63,
    "y": 662,
    "w": 60,
@@ -23314,7 +23974,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-idle-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 591,
    "w": 60,
@@ -23328,7 +23988,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-idle-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 60,
    "y": 154,
    "w": 57,
@@ -23342,7 +24002,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-move-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 447,
    "w": 64,
@@ -23356,7 +24016,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-move-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 155,
    "w": 54,
@@ -23370,7 +24030,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-move-3": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 66,
    "y": 591,
    "w": 59,
@@ -23384,7 +24044,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-move-4": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 70,
    "y": 447,
    "w": 53,
@@ -23398,7 +24058,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-windup-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 994,
    "w": 52,
@@ -23412,7 +24072,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-windup-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 375,
    "w": 50,
@@ -23426,7 +24086,7 @@
    ]
   },
   "body-la1-siege-sapper/edge-windup-3": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 872,
    "w": 56,
@@ -23440,7 +24100,7 @@
    ]
   },
   "body-la1-siege-sapper/hit-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 62,
    "y": 301,
    "w": 54,
@@ -23454,7 +24114,7 @@
    ]
   },
   "body-la1-siege-sapper/hit-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 63,
    "y": 732,
    "w": 58,
@@ -23468,7 +24128,7 @@
    ]
   },
   "body-la1-siege-sapper/idle-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 802,
    "w": 58,
@@ -23482,7 +24142,7 @@
    ]
   },
   "body-la1-siege-sapper/idle-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 62,
    "y": 228,
    "w": 55,
@@ -23496,7 +24156,7 @@
    ]
   },
   "body-la1-siege-sapper/move-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 519,
    "w": 62,
@@ -23510,7 +24170,7 @@
    ]
   },
   "body-la1-siege-sapper/move-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 302,
    "w": 51,
@@ -23524,7 +24184,7 @@
    ]
   },
   "body-la1-siege-sapper/move-3": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 662,
    "w": 57,
@@ -23538,7 +24198,7 @@
    ]
   },
   "body-la1-siege-sapper/move-4": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 57,
    "y": 374,
    "w": 51,
@@ -23552,7 +24212,7 @@
    ]
   },
   "body-la1-siege-sapper/windup-1": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 63,
    "y": 1053,
    "w": 50,
@@ -23566,7 +24226,7 @@
    ]
   },
   "body-la1-siege-sapper/windup-2": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 58,
    "y": 997,
    "w": 48,
@@ -23580,7 +24240,7 @@
    ]
   },
   "body-la1-siege-sapper/windup-3": {
-   "sheet": 22,
+   "sheet": 23,
    "x": 2,
    "y": 934,
    "w": 54,
@@ -23594,7 +24254,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/call-rec-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 2,
    "y": 563,
    "w": 123,
@@ -23608,7 +24268,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/call-rec-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1804,
    "y": 848,
    "w": 135,
@@ -23622,7 +24282,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/call-rec-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 129,
    "y": 751,
    "w": 144,
@@ -23636,7 +24296,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/call-strike-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1615,
    "y": 699,
    "w": 185,
@@ -23650,7 +24310,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/call-tell-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1128,
    "y": 498,
    "w": 152,
@@ -23664,7 +24324,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/call-tell-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1448,
    "y": 2,
    "w": 140,
@@ -23678,7 +24338,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/call-tell-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 985,
    "y": 2,
    "w": 143,
@@ -23692,7 +24352,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/death-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1912,
    "y": 1030,
    "w": 134,
@@ -23706,7 +24366,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/death-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 373,
    "y": 1211,
    "w": 155,
@@ -23720,7 +24380,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/death-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 2,
    "y": 1331,
    "w": 189,
@@ -23734,7 +24394,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-call-rec-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 304,
    "y": 533,
    "w": 125,
@@ -23748,7 +24408,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-call-rec-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1131,
    "y": 693,
    "w": 136,
@@ -23762,7 +24422,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-call-rec-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 982,
    "y": 693,
    "w": 145,
@@ -23776,7 +24436,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-call-strike-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1284,
    "y": 692,
    "w": 187,
@@ -23790,7 +24450,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-call-tell-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1318,
    "y": 496,
    "w": 153,
@@ -23804,7 +24464,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-call-tell-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1302,
    "y": 2,
    "w": 142,
@@ -23818,7 +24478,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-call-tell-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 666,
    "y": 2,
    "w": 144,
@@ -23832,7 +24492,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-death-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1773,
    "y": 1030,
    "w": 135,
@@ -23846,7 +24506,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-death-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 591,
    "y": 1210,
    "w": 157,
@@ -23860,7 +24520,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-death-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 157,
    "y": 1242,
    "w": 191,
@@ -23874,7 +24534,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-entry-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 2,
    "y": 2,
    "w": 153,
@@ -23888,7 +24548,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-entry-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 314,
    "y": 2,
    "w": 172,
@@ -23902,7 +24562,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-entry-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 814,
    "y": 2,
    "w": 167,
@@ -23916,7 +24576,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-entry-4": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1592,
    "y": 2,
    "w": 163,
@@ -23930,7 +24590,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-flinch-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 278,
    "y": 723,
    "w": 169,
@@ -23944,7 +24604,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-flinch-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1475,
    "y": 509,
    "w": 143,
@@ -23958,7 +24618,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-flinch-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1615,
    "y": 881,
    "w": 154,
@@ -23972,7 +24632,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-heave-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1421,
    "y": 1220,
    "w": 132,
@@ -23986,7 +24646,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-heave-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 2,
    "y": 366,
    "w": 131,
@@ -24000,7 +24660,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-lunge-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 918,
    "y": 1056,
    "w": 179,
@@ -24014,7 +24674,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-move-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1475,
    "y": 699,
    "w": 136,
@@ -24028,7 +24688,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-move-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 2,
    "y": 752,
    "w": 123,
@@ -24042,7 +24702,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-move-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 850,
    "y": 677,
    "w": 128,
@@ -24056,7 +24716,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-move-4": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 719,
    "y": 860,
    "w": 125,
@@ -24070,7 +24730,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-open-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1138,
    "y": 876,
    "w": 123,
@@ -24084,7 +24744,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-reave-rec-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 403,
    "y": 1042,
    "w": 184,
@@ -24098,7 +24758,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-reave-rec-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 968,
    "y": 480,
    "w": 156,
@@ -24112,7 +24772,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-reave-rec-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 666,
    "y": 278,
    "w": 143,
@@ -24126,7 +24786,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-reave-strike-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 158,
    "y": 1084,
    "w": 211,
@@ -24140,7 +24800,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-reave-tell-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 976,
    "y": 876,
    "w": 158,
@@ -24154,7 +24814,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-reave-tell-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1421,
    "y": 1061,
    "w": 152,
@@ -24168,7 +24828,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-reave-tell-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1577,
    "y": 1061,
    "w": 159,
@@ -24182,7 +24842,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-rest-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 814,
    "y": 481,
    "w": 132,
@@ -24196,7 +24856,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-rest-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 579,
    "y": 673,
    "w": 132,
@@ -24210,7 +24870,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-rest-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1925,
    "y": 2,
    "w": 120,
@@ -24224,7 +24884,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-roar-rec-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1912,
    "y": 1206,
    "w": 134,
@@ -24238,7 +24898,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-roar-rec-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 778,
    "y": 1042,
    "w": 136,
@@ -24252,7 +24912,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-roar-rec-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 137,
    "y": 562,
    "w": 137,
@@ -24266,7 +24926,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-roar-strike-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1132,
    "y": 274,
    "w": 182,
@@ -24280,7 +24940,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-roar-tell-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 490,
    "y": 331,
    "w": 161,
@@ -24294,7 +24954,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-roar-tell-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 814,
    "y": 276,
    "w": 150,
@@ -24308,7 +24968,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/edge-roar-tell-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1759,
    "y": 270,
    "w": 153,
@@ -24322,7 +24982,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/entry-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 159,
    "y": 2,
    "w": 151,
@@ -24336,7 +24996,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/entry-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 490,
    "y": 2,
    "w": 172,
@@ -24350,7 +25010,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/entry-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1132,
    "y": 2,
    "w": 166,
@@ -24364,7 +25024,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/entry-4": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1759,
    "y": 2,
    "w": 162,
@@ -24378,7 +25038,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/flinch-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1271,
    "y": 875,
    "w": 168,
@@ -24392,7 +25052,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/flinch-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 433,
    "y": 533,
    "w": 142,
@@ -24406,7 +25066,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/flinch-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 2,
    "y": 934,
    "w": 152,
@@ -24420,7 +25080,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/heave-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1239,
    "y": 1221,
    "w": 130,
@@ -24434,7 +25094,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/heave-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1916,
    "y": 270,
    "w": 130,
@@ -24448,7 +25108,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/lunge-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1239,
    "y": 1056,
    "w": 178,
@@ -24462,7 +25122,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/move-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 451,
    "y": 860,
    "w": 134,
@@ -24476,7 +25136,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/move-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1622,
    "y": 509,
    "w": 121,
@@ -24490,7 +25150,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/move-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 589,
    "y": 860,
    "w": 126,
@@ -24504,7 +25164,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/move-4": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 848,
    "y": 861,
    "w": 124,
@@ -24518,7 +25178,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/open-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 277,
    "y": 905,
    "w": 122,
@@ -24532,7 +25192,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/reave-rec-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 591,
    "y": 1042,
    "w": 183,
@@ -24546,7 +25206,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/reave-rec-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 655,
    "y": 477,
    "w": 155,
@@ -24560,7 +25220,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/reave-rec-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 159,
    "y": 364,
    "w": 141,
@@ -24574,7 +25234,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/reave-strike-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1577,
    "y": 1207,
    "w": 210,
@@ -24588,7 +25248,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/reave-tell-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1443,
    "y": 882,
    "w": 157,
@@ -24602,7 +25262,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/reave-tell-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 2,
    "y": 1112,
    "w": 151,
@@ -24616,7 +25276,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/reave-tell-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 915,
    "y": 1222,
    "w": 158,
@@ -24630,7 +25290,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/rest-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1747,
    "y": 508,
    "w": 130,
@@ -24644,7 +25304,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/rest-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 715,
    "y": 674,
    "w": 131,
@@ -24658,7 +25318,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/rest-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1916,
    "y": 466,
    "w": 120,
@@ -24672,7 +25332,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/roar-rec-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 778,
    "y": 1209,
    "w": 133,
@@ -24686,7 +25346,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/roar-rec-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1101,
    "y": 1056,
    "w": 134,
@@ -24700,7 +25360,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/roar-rec-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1881,
    "y": 660,
    "w": 137,
@@ -24714,7 +25374,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/roar-strike-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1318,
    "y": 274,
    "w": 181,
@@ -24728,7 +25388,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/roar-tell-1": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 314,
    "y": 332,
    "w": 159,
@@ -24742,7 +25402,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/roar-tell-2": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 968,
    "y": 276,
    "w": 149,
@@ -24756,7 +25416,7 @@
    ]
   },
   "body-la1-skull-banner-warchief/roar-tell-3": {
-   "sheet": 23,
+   "sheet": 24,
    "x": 1592,
    "y": 272,
    "w": 151,
@@ -24770,7 +25430,7 @@
    ]
   },
   "body-la1-warchief-standard/edge-lie-1": {
-   "sheet": 24,
+   "sheet": 25,
    "x": 2,
    "y": 786,
    "w": 192,
@@ -24784,7 +25444,7 @@
    ]
   },
   "body-la1-warchief-standard/edge-stand-1": {
-   "sheet": 24,
+   "sheet": 25,
    "x": 2,
    "y": 264,
    "w": 80,
@@ -24798,7 +25458,7 @@
    ]
   },
   "body-la1-warchief-standard/edge-stand-2": {
-   "sheet": 24,
+   "sheet": 25,
    "x": 103,
    "y": 2,
    "w": 82,
@@ -24812,7 +25472,7 @@
    ]
   },
   "body-la1-warchief-standard/edge-stand-3": {
-   "sheet": 24,
+   "sheet": 25,
    "x": 2,
    "y": 2,
    "w": 97,
@@ -24826,7 +25486,7 @@
    ]
   },
   "body-la1-warchief-standard/lie-1": {
-   "sheet": 24,
+   "sheet": 25,
    "x": 2,
    "y": 850,
    "w": 191,
@@ -24840,7 +25500,7 @@
    ]
   },
   "body-la1-warchief-standard/stand-1": {
-   "sheet": 24,
+   "sheet": 25,
    "x": 170,
    "y": 525,
    "w": 79,
@@ -24854,7 +25514,7 @@
    ]
   },
   "body-la1-warchief-standard/stand-2": {
-   "sheet": 24,
+   "sheet": 25,
    "x": 86,
    "y": 525,
    "w": 80,
@@ -24868,7 +25528,7 @@
    ]
   },
   "body-la1-warchief-standard/stand-3": {
-   "sheet": 24,
+   "sheet": 25,
    "x": 86,
    "y": 264,
    "w": 95,
@@ -24882,7 +25542,7 @@
    ]
   },
   "body-la1-warhorn-herald/arrival-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 349,
    "y": 605,
    "w": 78,
@@ -24896,7 +25556,7 @@
    ]
   },
   "body-la1-warhorn-herald/arrival-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 2,
    "y": 511,
    "w": 58,
@@ -24910,7 +25570,7 @@
    ]
   },
   "body-la1-warhorn-herald/arrival-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 2,
    "y": 414,
    "w": 58,
@@ -24924,7 +25584,7 @@
    ]
   },
   "body-la1-warhorn-herald/death-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 141,
    "y": 214,
    "w": 82,
@@ -24938,7 +25598,7 @@
    ]
   },
   "body-la1-warhorn-herald/death-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 143,
    "y": 699,
    "w": 72,
@@ -24952,7 +25612,7 @@
    ]
   },
   "body-la1-warhorn-herald/death-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 300,
    "y": 699,
    "w": 75,
@@ -24966,7 +25626,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-arrival-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 193,
    "y": 508,
    "w": 80,
@@ -24980,7 +25640,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-arrival-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 2,
    "y": 605,
    "w": 60,
@@ -24994,7 +25654,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-arrival-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 2,
    "y": 217,
    "w": 59,
@@ -25008,7 +25668,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-death-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 160,
    "y": 112,
    "w": 84,
@@ -25022,7 +25682,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-death-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 66,
    "y": 699,
    "w": 73,
@@ -25036,7 +25696,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-death-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 219,
    "y": 699,
    "w": 77,
@@ -25050,7 +25710,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-hit-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 64,
    "y": 509,
    "w": 70,
@@ -25064,7 +25724,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-hit-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 350,
    "y": 413,
    "w": 65,
@@ -25078,7 +25738,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-idle-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 65,
    "y": 217,
    "w": 56,
@@ -25092,7 +25752,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-idle-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 414,
    "y": 215,
    "w": 60,
@@ -25106,7 +25766,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-move-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 197,
    "y": 411,
    "w": 79,
@@ -25120,7 +25780,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-move-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 374,
    "y": 315,
    "w": 63,
@@ -25134,7 +25794,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-move-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 300,
    "y": 316,
    "w": 66,
@@ -25148,7 +25808,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-move-4": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 227,
    "y": 313,
    "w": 69,
@@ -25162,7 +25822,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-recovery-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 123,
    "y": 412,
    "w": 66,
@@ -25176,7 +25836,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-recovery-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 248,
    "y": 213,
    "w": 64,
@@ -25190,7 +25850,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-recovery-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 82,
    "y": 116,
    "w": 55,
@@ -25204,7 +25864,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-strike-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 252,
    "y": 2,
    "w": 75,
@@ -25218,7 +25878,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-strike-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 160,
    "y": 2,
    "w": 88,
@@ -25232,7 +25892,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-strike-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 125,
    "y": 314,
    "w": 68,
@@ -25246,7 +25906,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-windup-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 248,
    "y": 112,
    "w": 73,
@@ -25260,7 +25920,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-windup-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 331,
    "y": 110,
    "w": 79,
@@ -25274,7 +25934,7 @@
    ]
   },
   "body-la1-warhorn-herald/edge-windup-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 2,
    "y": 2,
    "w": 76,
@@ -25288,7 +25948,7 @@
    ]
   },
   "body-la1-warhorn-herald/hit-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 431,
    "y": 605,
    "w": 69,
@@ -25302,7 +25962,7 @@
    ]
   },
   "body-la1-warhorn-herald/hit-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 207,
    "y": 604,
    "w": 63,
@@ -25316,7 +25976,7 @@
    ]
   },
   "body-la1-warhorn-herald/idle-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 65,
    "y": 316,
    "w": 54,
@@ -25330,7 +25990,7 @@
    ]
   },
   "body-la1-warhorn-herald/idle-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 2,
    "y": 316,
    "w": 59,
@@ -25344,7 +26004,7 @@
    ]
   },
   "body-la1-warhorn-herald/move-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 349,
    "y": 510,
    "w": 77,
@@ -25358,7 +26018,7 @@
    ]
   },
   "body-la1-warhorn-herald/move-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 419,
    "y": 413,
    "w": 61,
@@ -25372,7 +26032,7 @@
    ]
   },
   "body-la1-warhorn-herald/move-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 430,
    "y": 510,
    "w": 65,
@@ -25386,7 +26046,7 @@
    ]
   },
   "body-la1-warhorn-herald/move-4": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 277,
    "y": 510,
    "w": 68,
@@ -25400,7 +26060,7 @@
    ]
   },
   "body-la1-warhorn-herald/recovery-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 138,
    "y": 604,
    "w": 65,
@@ -25414,7 +26074,7 @@
    ]
   },
   "body-la1-warhorn-herald/recovery-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 441,
    "y": 315,
    "w": 62,
@@ -25428,7 +26088,7 @@
    ]
   },
   "body-la1-warhorn-herald/recovery-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 316,
    "y": 217,
    "w": 54,
@@ -25442,7 +26102,7 @@
    ]
   },
   "body-la1-warhorn-herald/strike-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 421,
    "y": 2,
    "w": 73,
@@ -25456,7 +26116,7 @@
    ]
   },
   "body-la1-warhorn-herald/strike-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 331,
    "y": 2,
    "w": 86,
@@ -25470,7 +26130,7 @@
    ]
   },
   "body-la1-warhorn-herald/strike-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 280,
    "y": 413,
    "w": 66,
@@ -25484,7 +26144,7 @@
    ]
   },
   "body-la1-warhorn-herald/windup-1": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 2,
    "y": 117,
    "w": 72,
@@ -25498,7 +26158,7 @@
    ]
   },
   "body-la1-warhorn-herald/windup-2": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 414,
    "y": 110,
    "w": 77,
@@ -25512,7 +26172,7 @@
    ]
   },
   "body-la1-warhorn-herald/windup-3": {
-   "sheet": 25,
+   "sheet": 26,
    "x": 82,
    "y": 2,
    "w": 74,
@@ -25555,8 +26215,8 @@
   },
   "floor-la1/flowers_yellow": {
    "sheet": 0,
-   "x": 1700,
-   "y": 1380,
+   "x": 1979,
+   "y": 1848,
    "w": 57,
    "h": 45,
    "wL": 0.578478,
@@ -25569,8 +26229,8 @@
   },
   "floor-la1/paving_a": {
    "sheet": 0,
-   "x": 1807,
-   "y": 1724,
+   "x": 648,
+   "y": 1668,
    "w": 206,
    "h": 104,
    "wL": 2.090639,
@@ -25583,8 +26243,8 @@
   },
   "floor-la1/paving_a_quiet": {
    "sheet": 0,
-   "x": 1586,
-   "y": 1731,
+   "x": 858,
+   "y": 1668,
    "w": 206,
    "h": 104,
    "wL": 2.090639,
@@ -25597,8 +26257,8 @@
   },
   "floor-la1/paving_b": {
    "sheet": 0,
-   "x": 648,
-   "y": 1789,
+   "x": 1068,
+   "y": 1668,
    "w": 211,
    "h": 97,
    "wL": 2.141383,
@@ -25611,8 +26271,8 @@
   },
   "floor-la1/paving_b_quiet": {
    "sheet": 0,
-   "x": 863,
-   "y": 1789,
+   "x": 1283,
+   "y": 1668,
    "w": 211,
    "h": 97,
    "wL": 2.141383,
@@ -25625,8 +26285,8 @@
   },
   "floor-la1/paving_c": {
    "sheet": 0,
-   "x": 1807,
-   "y": 1611,
+   "x": 1806,
+   "y": 1660,
    "w": 234,
    "h": 109,
    "wL": 2.374804,
@@ -25640,7 +26300,7 @@
   "floor-la1/paving_c_quiet": {
    "sheet": 0,
    "x": 2,
-   "y": 1685,
+   "y": 1666,
    "w": 234,
    "h": 109,
    "wL": 2.374804,
@@ -25653,8 +26313,8 @@
   },
   "floor-la1/paving_d": {
    "sheet": 0,
-   "x": 1375,
-   "y": 1789,
+   "x": 1365,
+   "y": 1769,
    "w": 169,
    "h": 91,
    "wL": 1.715136,
@@ -25667,8 +26327,8 @@
   },
   "floor-la1/paving_d_quiet": {
    "sheet": 0,
-   "x": 2,
-   "y": 1798,
+   "x": 1806,
+   "y": 1773,
    "w": 169,
    "h": 91,
    "wL": 1.715136,
@@ -25681,8 +26341,8 @@
   },
   "floor-la1/paving_e": {
    "sheet": 0,
-   "x": 175,
-   "y": 1798,
+   "x": 2,
+   "y": 1779,
    "w": 138,
    "h": 80,
    "wL": 1.400525,
@@ -25695,8 +26355,8 @@
   },
   "floor-la1/paving_e_quiet": {
    "sheet": 0,
-   "x": 317,
-   "y": 1798,
+   "x": 144,
+   "y": 1779,
    "w": 138,
    "h": 80,
    "wL": 1.400525,
@@ -25709,8 +26369,8 @@
   },
   "floor-la1/paving_f": {
    "sheet": 0,
-   "x": 175,
-   "y": 1882,
+   "x": 1538,
+   "y": 1780,
    "w": 149,
    "h": 72,
    "wL": 1.512162,
@@ -25723,8 +26383,8 @@
   },
   "floor-la1/paving_f_quiet": {
    "sheet": 0,
-   "x": 328,
-   "y": 1882,
+   "x": 1538,
+   "y": 1856,
    "w": 149,
    "h": 72,
    "wL": 1.512162,
@@ -25737,8 +26397,8 @@
   },
   "floor-la1/solid_long_a": {
    "sheet": 0,
-   "x": 1078,
-   "y": 1789,
+   "x": 1068,
+   "y": 1769,
    "w": 293,
    "h": 93,
    "wL": 2.973579,
@@ -25791,8 +26451,8 @@
   },
   "floor-la1/solid_long_b": {
    "sheet": 0,
-   "x": 1765,
-   "y": 1029,
+   "x": 1115,
+   "y": 1052,
    "w": 276,
    "h": 184,
    "wL": 2.801051,
@@ -25964,8 +26624,8 @@
   },
   "floor-la1/solid_medium_rubble": {
    "sheet": 0,
-   "x": 1587,
-   "y": 1611,
+   "x": 1586,
+   "y": 1660,
    "w": 216,
    "h": 116,
    "wL": 2.192127,
@@ -26008,8 +26668,8 @@
   },
   "floor-la1/solid_medium_tower": {
    "sheet": 0,
-   "x": 1784,
-   "y": 1217,
+   "x": 1742,
+   "y": 1389,
    "w": 227,
    "h": 136,
    "wL": 2.303763,
@@ -26087,7 +26747,7 @@
   },
   "floor-la1/solid_pillar_b": {
    "sheet": 0,
-   "x": 1273,
+   "x": 1553,
    "y": 1052,
    "w": 126,
    "h": 149,
@@ -26121,7 +26781,7 @@
   "floor-la1/solid_pillar_c": {
    "sheet": 0,
    "x": 520,
-   "y": 1685,
+   "y": 1666,
    "w": 124,
    "h": 108,
    "wL": 1.258443,
@@ -26153,8 +26813,8 @@
   },
   "floor-la1/solid_small_pillar": {
    "sheet": 0,
-   "x": 893,
-   "y": 1053,
+   "x": 2,
+   "y": 1266,
    "w": 145,
    "h": 131,
    "wL": 1.471567,
@@ -26189,7 +26849,7 @@
   },
   "floor-la1/solid_small_stone": {
    "sheet": 0,
-   "x": 1115,
+   "x": 1395,
    "y": 1052,
    "w": 154,
    "h": 161,
@@ -26227,7 +26887,7 @@
   "floor-la1/solid_small_stump": {
    "sheet": 0,
    "x": 240,
-   "y": 1685,
+   "y": 1666,
    "w": 137,
    "h": 109,
    "wL": 1.390377,
@@ -26261,7 +26921,7 @@
   },
   "floor-la1/stones_a": {
    "sheet": 0,
-   "x": 822,
+   "x": 955,
    "y": 1053,
    "w": 50,
    "h": 33,
@@ -26289,8 +26949,8 @@
   },
   "floor-la1/stones_c": {
    "sheet": 0,
-   "x": 795,
-   "y": 1257,
+   "x": 1973,
+   "y": 1461,
    "w": 61,
    "h": 58,
    "wL": 0.619073,
@@ -26373,8 +27033,8 @@
   },
   "floor-la1/wear_e": {
    "sheet": 0,
-   "x": 400,
-   "y": 893,
+   "x": 1765,
+   "y": 1029,
    "w": 252,
    "h": 195,
    "wL": 2.557481,
@@ -26383,6 +27043,272 @@
    "ay": 0.5,
    "from": [
     "assets-src/floor-la1/original/floor_earth_t7.png"
+   ]
+  },
+  "fx-keg/end-1": {
+   "sheet": 0,
+   "x": 158,
+   "y": 1114,
+   "w": 40,
+   "h": 43,
+   "wL": 0.403781,
+   "hL": 0.436855,
+   "ax": 0.498294,
+   "ay": 0.498423,
+   "from": [
+    "assets-src/fx-keg/original/t2_badger_keg_views.png"
+   ]
+  },
+  "fx-keg/end-2": {
+   "sheet": 0,
+   "x": 158,
+   "y": 1161,
+   "w": 40,
+   "h": 43,
+   "wL": 0.403781,
+   "hL": 0.438233,
+   "ax": 0.498294,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t2_badger_keg_views.png"
+   ]
+  },
+  "fx-keg/end-3": {
+   "sheet": 0,
+   "x": 158,
+   "y": 1208,
+   "w": 40,
+   "h": 43,
+   "wL": 0.402403,
+   "hL": 0.439611,
+   "ax": 0.5,
+   "ay": 0.498433,
+   "from": [
+    "assets-src/fx-keg/original/t2_badger_keg_views.png"
+   ]
+  },
+  "fx-keg/puff-1": {
+   "sheet": 0,
+   "x": 1891,
+   "y": 1228,
+   "w": 143,
+   "h": 143,
+   "wL": 1.455265,
+   "hL": 1.446996,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/puff-2": {
+   "sheet": 0,
+   "x": 2,
+   "y": 893,
+   "w": 201,
+   "h": 217,
+   "wL": 2.040954,
+   "hL": 2.199435,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/side-1": {
+   "sheet": 0,
+   "x": 861,
+   "y": 1053,
+   "w": 43,
+   "h": 35,
+   "wL": 0.431343,
+   "hL": 0.359682,
+   "ax": 0.498403,
+   "ay": 0.498084,
+   "from": [
+    "assets-src/fx-keg/original/t2_badger_keg_views.png"
+   ]
+  },
+  "fx-keg/side-2": {
+   "sheet": 0,
+   "x": 908,
+   "y": 1053,
+   "w": 43,
+   "h": 35,
+   "wL": 0.432721,
+   "hL": 0.359682,
+   "ax": 0.5,
+   "ay": 0.498084,
+   "from": [
+    "assets-src/fx-keg/original/t2_badger_keg_views.png"
+   ]
+  },
+  "fx-keg/side-3": {
+   "sheet": 0,
+   "x": 709,
+   "y": 1053,
+   "w": 43,
+   "h": 36,
+   "wL": 0.431343,
+   "hL": 0.362438,
+   "ax": 0.501597,
+   "ay": 0.498099,
+   "from": [
+    "assets-src/fx-keg/original/t2_badger_keg_views.png"
+   ]
+  },
+  "fx-keg/splinter-1": {
+   "sheet": 0,
+   "x": 1810,
+   "y": 329,
+   "w": 22,
+   "h": 18,
+   "wL": 0.226007,
+   "hL": 0.181908,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/splinter-10": {
+   "sheet": 0,
+   "x": 1829,
+   "y": 287,
+   "w": 6,
+   "h": 7,
+   "wL": 0.063392,
+   "hL": 0.074417,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/splinter-2": {
+   "sheet": 0,
+   "x": 1675,
+   "y": 394,
+   "w": 16,
+   "h": 16,
+   "wL": 0.165371,
+   "hL": 0.163993,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/splinter-3": {
+   "sheet": 0,
+   "x": 1798,
+   "y": 524,
+   "w": 13,
+   "h": 16,
+   "wL": 0.133675,
+   "hL": 0.165371,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/splinter-4": {
+   "sheet": 0,
+   "x": 2021,
+   "y": 1029,
+   "w": 18,
+   "h": 11,
+   "wL": 0.179152,
+   "hL": 0.108869,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/splinter-5": {
+   "sheet": 0,
+   "x": 1815,
+   "y": 524,
+   "w": 13,
+   "h": 16,
+   "wL": 0.136431,
+   "hL": 0.163993,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/splinter-6": {
+   "sheet": 0,
+   "x": 1750,
+   "y": 651,
+   "w": 11,
+   "h": 13,
+   "wL": 0.114382,
+   "hL": 0.136431,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/splinter-7": {
+   "sheet": 0,
+   "x": 1725,
+   "y": 736,
+   "w": 15,
+   "h": 12,
+   "wL": 0.148834,
+   "hL": 0.117138,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/splinter-8": {
+   "sheet": 0,
+   "x": 1709,
+   "y": 736,
+   "w": 12,
+   "h": 13,
+   "wL": 0.124028,
+   "hL": 0.128163,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/splinter-9": {
+   "sheet": 0,
+   "x": 1695,
+   "y": 394,
+   "w": 9,
+   "h": 10,
+   "wL": 0.095088,
+   "hL": 0.103357,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-keg/original/t1_badger_keg.png"
+   ]
+  },
+  "fx-keg/stand-1": {
+   "sheet": 0,
+   "x": 1053,
+   "y": 1257,
+   "w": 38,
+   "h": 43,
+   "wL": 0.39,
+   "hL": 0.438233,
+   "ax": 0.498233,
+   "ay": 1,
+   "from": [
+    "assets-src/fx-keg/original/t2_badger_keg_views.png"
    ]
   },
   "props-la1/chest_boss": {
@@ -26401,8 +27327,8 @@
   },
   "props-la1/chest_boss_open": {
    "sheet": 0,
-   "x": 1042,
-   "y": 1053,
+   "x": 1498,
+   "y": 1668,
    "w": 67,
    "h": 82,
    "wL": 0.675278,
@@ -26415,8 +27341,8 @@
   },
   "props-la1/chest_elite": {
    "sheet": 0,
-   "x": 1990,
-   "y": 1416,
+   "x": 996,
+   "y": 1860,
    "w": 54,
    "h": 45,
    "wL": 0.543889,
@@ -26429,8 +27355,8 @@
   },
   "props-la1/chest_elite_open": {
    "sheet": 0,
-   "x": 1672,
-   "y": 1138,
+   "x": 1979,
+   "y": 1773,
    "w": 58,
    "h": 71,
    "wL": 0.586667,
@@ -26443,8 +27369,8 @@
   },
   "props-la1/chest_war": {
    "sheet": 0,
-   "x": 585,
-   "y": 1890,
+   "x": 1691,
+   "y": 1841,
    "w": 87,
    "h": 46,
    "wL": 0.883056,
@@ -26457,8 +27383,8 @@
   },
   "props-la1/chest_war_open": {
    "sheet": 0,
-   "x": 795,
-   "y": 1319,
+   "x": 1691,
+   "y": 1780,
    "w": 79,
    "h": 57,
    "wL": 0.803611,
@@ -26485,8 +27411,8 @@
   },
   "props-la1/crate": {
    "sheet": 0,
-   "x": 1587,
-   "y": 1380,
+   "x": 1936,
+   "y": 1529,
    "w": 109,
    "h": 105,
    "wL": 1.109167,
@@ -26549,7 +27475,7 @@
   "props-la1/crate_break_0": {
    "sheet": 0,
    "x": 381,
-   "y": 1685,
+   "y": 1666,
    "w": 135,
    "h": 109,
    "wL": 1.365833,
@@ -26562,8 +27488,8 @@
   },
   "props-la1/crate_break_1": {
    "sheet": 0,
-   "x": 1651,
-   "y": 1839,
+   "x": 854,
+   "y": 1862,
    "w": 138,
    "h": 58,
    "wL": 1.396389,
@@ -26576,8 +27502,8 @@
   },
   "props-la1/food_barrel": {
    "sheet": 0,
-   "x": 1559,
-   "y": 1052,
+   "x": 605,
+   "y": 892,
    "w": 109,
    "h": 145,
    "wL": 1.109167,
@@ -26639,8 +27565,8 @@
   },
   "props-la1/food_barrel_break_0": {
    "sheet": 0,
-   "x": 1403,
-   "y": 1052,
+   "x": 2,
+   "y": 1114,
    "w": 152,
    "h": 148,
    "wL": 1.543056,
@@ -26653,8 +27579,8 @@
   },
   "props-la1/food_barrel_break_1": {
    "sheet": 0,
-   "x": 1078,
-   "y": 1886,
+   "x": 389,
+   "y": 1861,
    "w": 171,
    "h": 71,
    "wL": 1.738611,
@@ -26681,8 +27607,8 @@
   },
   "props-la1/gem_tier1": {
    "sheet": 0,
-   "x": 751,
-   "y": 1731,
+   "x": 898,
+   "y": 1406,
    "w": 36,
    "h": 38,
    "wL": 0.369722,
@@ -26709,8 +27635,8 @@
   },
   "props-la1/pickup_food": {
    "sheet": 0,
-   "x": 1700,
-   "y": 1429,
+   "x": 564,
+   "y": 1861,
    "w": 54,
    "h": 45,
    "wL": 0.543889,
@@ -26723,8 +27649,8 @@
   },
   "props-la1/pickup_horn": {
    "sheet": 0,
-   "x": 676,
-   "y": 1890,
+   "x": 286,
+   "y": 1862,
    "w": 58,
    "h": 40,
    "wL": 0.583611,
@@ -26765,8 +27691,8 @@
   },
   "props-la1/pouch": {
    "sheet": 0,
-   "x": 751,
-   "y": 1685,
+   "x": 1053,
+   "y": 1304,
    "w": 35,
    "h": 42,
    "wL": 0.354444,
@@ -26779,8 +27705,8 @@
   },
   "props-la1/purse": {
    "sheet": 0,
-   "x": 1990,
-   "y": 1357,
+   "x": 444,
+   "y": 1779,
    "w": 53,
    "h": 55,
    "wL": 0.537778,
@@ -26793,38 +27719,38 @@
   },
   "walls-la1/block_cracked": {
    "sheet": 0,
-   "x": 1937,
-   "y": 1489,
+   "x": 751,
+   "y": 1776,
    "w": 99,
-   "h": 89,
+   "h": 87,
    "wL": 1.004793,
-   "hL": 0.903299,
+   "hL": 0.883,
    "ax": 0.497616,
-   "ay": 0.665629,
+   "ay": 0.680931,
    "from": [
     "assets-src/walls-la1/original/fallen_chunk_t1.png"
    ],
    "lies": "stands",
    "top": [
-    0.383,
-    0.236,
-    0.068,
-    0.045,
-    0.169,
-    0.135,
-    0.18,
-    0.326,
-    0.326,
-    0.304,
-    0.394,
-    0.405,
-    0.461
+    0.38,
+    0.23,
+    0.069,
+    0.046,
+    0.173,
+    0.138,
+    0.173,
+    0.322,
+    0.334,
+    0.311,
+    0.391,
+    0.414,
+    0.46
    ]
   },
   "walls-la1/block_heap_chunks": {
    "sheet": 0,
-   "x": 481,
-   "y": 1883,
+   "x": 605,
+   "y": 1041,
    "w": 100,
    "h": 46,
    "wL": 1.014942,
@@ -26838,8 +27764,8 @@
   },
   "walls-la1/block_heap_grit": {
    "sheet": 0,
-   "x": 1375,
-   "y": 1884,
+   "x": 1009,
+   "y": 1053,
    "w": 94,
    "h": 27,
    "wL": 0.954046,
@@ -26853,7 +27779,7 @@
   },
   "walls-la1/block_heap_stones": {
    "sheet": 0,
-   "x": 717,
+   "x": 756,
    "y": 1053,
    "w": 101,
    "h": 35,
@@ -26869,31 +27795,31 @@
   "walls-la1/block_whole": {
    "sheet": 0,
    "x": 648,
-   "y": 1685,
+   "y": 1776,
    "w": 99,
-   "h": 89,
+   "h": 88,
    "wL": 1.004793,
-   "hL": 0.903299,
+   "hL": 0.893149,
    "ax": 0.497616,
-   "ay": 0.667124,
+   "ay": 0.674705,
    "from": [
     "assets-src/walls-la1/original/fallen_chunk_t1.png"
    ],
    "lies": "stands",
    "top": [
-    0.383,
-    0.225,
-    0.068,
-    0.045,
-    0.169,
-    0.135,
-    0.169,
-    0.326,
-    0.326,
-    0.304,
-    0.394,
-    0.405,
-    0.461
+    0.387,
+    0.239,
+    0.069,
+    0.046,
+    0.171,
+    0.137,
+    0.182,
+    0.33,
+    0.33,
+    0.307,
+    0.398,
+    0.41,
+    0.466
    ]
   },
   "walls-la1/corner_ll": {
@@ -27026,8 +27952,8 @@
   },
   "walls-la1/corner_ul_foot": {
    "sheet": 0,
-   "x": 1672,
-   "y": 1052,
+   "x": 1973,
+   "y": 1375,
    "w": 70,
    "h": 82,
    "wL": 0.71046,
@@ -27096,8 +28022,8 @@
   },
   "walls-la1/rail_low_0": {
    "sheet": 0,
-   "x": 795,
-   "y": 1380,
+   "x": 158,
+   "y": 1257,
    "w": 788,
    "h": 145,
    "wL": 7.997745,
@@ -27212,8 +28138,8 @@
   },
   "walls-la1/rail_low_1": {
    "sheet": 0,
-   "x": 2,
-   "y": 1257,
+   "x": 1098,
+   "y": 1240,
    "w": 789,
    "h": 145,
    "wL": 8.007894,
@@ -27328,8 +28254,8 @@
   },
   "walls-la1/rail_low_2": {
    "sheet": 0,
-   "x": 2,
-   "y": 1406,
+   "x": 950,
+   "y": 1389,
    "w": 788,
    "h": 145,
    "wL": 7.997745,
@@ -27445,7 +28371,7 @@
   "walls-la1/rail_top_0": {
    "sheet": 0,
    "x": 2,
-   "y": 1555,
+   "y": 1536,
    "w": 788,
    "h": 126,
    "wL": 7.997745,
@@ -27561,7 +28487,7 @@
   "walls-la1/rail_top_0_foot": {
    "sheet": 0,
    "x": 2,
-   "y": 1958,
+   "y": 1977,
    "w": 788,
    "h": 49,
    "wL": 7.997745,
@@ -27575,8 +28501,8 @@
   },
   "walls-la1/rail_top_1": {
    "sheet": 0,
-   "x": 794,
-   "y": 1529,
+   "x": 105,
+   "y": 1406,
    "w": 789,
    "h": 126,
    "wL": 8.007894,
@@ -27691,8 +28617,8 @@
   },
   "walls-la1/rail_top_1_foot": {
    "sheet": 0,
-   "x": 1253,
-   "y": 1922,
+   "x": 564,
+   "y": 1924,
    "w": 789,
    "h": 49,
    "wL": 8.007894,
@@ -27707,7 +28633,7 @@
   "walls-la1/rail_top_2": {
    "sheet": 0,
    "x": 794,
-   "y": 1659,
+   "y": 1538,
    "w": 788,
    "h": 126,
    "wL": 7.997745,
@@ -27823,7 +28749,7 @@
   "walls-la1/rail_top_2_foot": {
    "sheet": 0,
    "x": 794,
-   "y": 1975,
+   "y": 1977,
    "w": 788,
    "h": 49,
    "wL": 7.997745,
@@ -27837,8 +28763,8 @@
   },
   "walls-la1/ring_blue_0": {
    "sheet": 0,
-   "x": 1898,
-   "y": 1832,
+   "x": 520,
+   "y": 1778,
    "w": 99,
    "h": 79,
    "wL": 1.004793,
@@ -27851,8 +28777,8 @@
   },
   "walls-la1/ring_blue_1": {
    "sheet": 0,
-   "x": 1796,
-   "y": 1832,
+   "x": 956,
+   "y": 1776,
    "w": 98,
    "h": 80,
    "wL": 0.994643,
@@ -27865,8 +28791,8 @@
   },
   "walls-la1/ring_blue_2": {
    "sheet": 0,
-   "x": 520,
-   "y": 1797,
+   "x": 854,
+   "y": 1776,
    "w": 98,
    "h": 82,
    "wL": 0.994643,
@@ -27879,8 +28805,8 @@
   },
   "walls-la1/ring_blue_3": {
    "sheet": 0,
-   "x": 1548,
-   "y": 1839,
+   "x": 286,
+   "y": 1779,
    "w": 99,
    "h": 79,
    "wL": 1.004793,
@@ -27893,8 +28819,8 @@
   },
   "walls-la1/ring_broken_loose": {
    "sheet": 0,
-   "x": 893,
-   "y": 1188,
+   "x": 1605,
+   "y": 1205,
    "w": 42,
    "h": 21,
    "wL": 0.426276,
@@ -27907,8 +28833,8 @@
   },
   "walls-la1/ring_broken_lying": {
    "sheet": 0,
-   "x": 656,
-   "y": 1068,
+   "x": 1553,
+   "y": 1205,
    "w": 48,
    "h": 21,
    "wL": 0.487172,
@@ -27935,8 +28861,8 @@
   },
   "walls-la1/ring_gate_barred": {
    "sheet": 0,
-   "x": 1587,
-   "y": 1489,
+   "x": 1586,
+   "y": 1538,
    "w": 346,
    "h": 118,
    "wL": 3.5117,
@@ -27949,8 +28875,8 @@
   },
   "walls-la1/ring_gate_open_left": {
    "sheet": 0,
-   "x": 1784,
-   "y": 1357,
+   "x": 950,
+   "y": 1257,
    "w": 99,
    "h": 128,
    "wL": 1.004793,
@@ -27963,8 +28889,8 @@
   },
   "walls-la1/ring_gate_open_right": {
    "sheet": 0,
-   "x": 1887,
-   "y": 1357,
+   "x": 2,
+   "y": 1401,
    "w": 99,
    "h": 128,
    "wL": 1.004793,
@@ -28145,7 +29071,7 @@
   },
   "walls-la1/river": {
    "sheet": 0,
-   "x": 2,
+   "x": 207,
    "y": 893,
    "w": 394,
    "h": 197,
@@ -28339,7 +29265,7 @@
   },
   "walls-la1/run_low_0": {
    "sheet": 0,
-   "x": 2,
+   "x": 207,
    "y": 1094,
    "w": 887,
    "h": 159,
@@ -28466,9 +29392,9 @@
    ]
   },
   "walls-la1/run_low_1": {
-   "sheet": 0,
-   "x": 893,
-   "y": 1217,
+   "sheet": 1,
+   "x": 478,
+   "y": 2,
    "w": 887,
    "h": 159,
    "wL": 9.002537,
@@ -28596,7 +29522,7 @@
   "walls-la1/run_low_2": {
    "sheet": 1,
    "x": 478,
-   "y": 165,
+   "y": 328,
    "w": 886,
    "h": 159,
    "wL": 8.992388,
@@ -28724,7 +29650,7 @@
   "walls-la1/run_low_3": {
    "sheet": 1,
    "x": 478,
-   "y": 2,
+   "y": 165,
    "w": 887,
    "h": 159,
    "wL": 9.002537,
@@ -29032,7 +29958,7 @@
   "walls-la1/run_top_0": {
    "sheet": 1,
    "x": 478,
-   "y": 328,
+   "y": 491,
    "w": 887,
    "h": 139,
    "wL": 9.002537,
@@ -29159,8 +30085,8 @@
   },
   "walls-la1/run_top_0_foot": {
    "sheet": 1,
-   "x": 2,
-   "y": 900,
+   "x": 892,
+   "y": 920,
    "w": 887,
    "h": 70,
    "wL": 9.002537,
@@ -29175,7 +30101,7 @@
   "walls-la1/run_top_1": {
    "sheet": 1,
    "x": 478,
-   "y": 471,
+   "y": 634,
    "w": 887,
    "h": 139,
    "wL": 9.002537,
@@ -29302,8 +30228,8 @@
   },
   "walls-la1/run_top_1_foot": {
    "sheet": 1,
-   "x": 893,
-   "y": 900,
+   "x": 892,
+   "y": 994,
    "w": 887,
    "h": 70,
    "wL": 9.002537,
@@ -29317,8 +30243,8 @@
   },
   "walls-la1/run_top_2": {
    "sheet": 1,
-   "x": 478,
-   "y": 757,
+   "x": 2,
+   "y": 920,
    "w": 886,
    "h": 139,
    "wL": 8.992388,
@@ -29446,7 +30372,7 @@
   "walls-la1/run_top_2_foot": {
    "sheet": 1,
    "x": 893,
-   "y": 974,
+   "y": 1068,
    "w": 886,
    "h": 70,
    "wL": 8.992388,
@@ -29461,7 +30387,7 @@
   "walls-la1/run_top_3": {
    "sheet": 1,
    "x": 478,
-   "y": 614,
+   "y": 777,
    "w": 887,
    "h": 139,
    "wL": 9.002537,
@@ -29589,7 +30515,7 @@
   "walls-la1/run_top_3_foot": {
    "sheet": 1,
    "x": 2,
-   "y": 974,
+   "y": 1068,
    "w": 887,
    "h": 70,
    "wL": 9.002537,
@@ -30677,6 +31603,51 @@
      "body-la1-ogre-knight-elite/death-2",
      "body-la1-ogre-knight-elite/death-3",
      "body-la1-ogre-knight-elite/death-4"
+    ]
+   }
+  },
+  {
+   "kind": "enemy",
+   "look": "enemy_la1_rookery_gargoyle",
+   "form": "regular",
+   "part": "body-la1-rookery-gargoyle",
+   "sets": {
+    "move": [
+     "body-la1-rookery-gargoyle/move-1",
+     "body-la1-rookery-gargoyle/move-2",
+     "body-la1-rookery-gargoyle/move-3",
+     "body-la1-rookery-gargoyle/move-4",
+     "body-la1-rookery-gargoyle/move-5",
+     "body-la1-rookery-gargoyle/move-6"
+    ],
+    "arrival": [
+     "body-la1-rookery-gargoyle/arrival-1",
+     "body-la1-rookery-gargoyle/arrival-2",
+     "body-la1-rookery-gargoyle/arrival-3"
+    ],
+    "windup": [
+     "body-la1-rookery-gargoyle/windup-1",
+     "body-la1-rookery-gargoyle/windup-2",
+     "body-la1-rookery-gargoyle/windup-3"
+    ],
+    "strike": [
+     "body-la1-rookery-gargoyle/strike-1",
+     "body-la1-rookery-gargoyle/strike-2",
+     "body-la1-rookery-gargoyle/strike-3"
+    ],
+    "recovery": [
+     "body-la1-rookery-gargoyle/recovery-1",
+     "body-la1-rookery-gargoyle/recovery-2",
+     "body-la1-rookery-gargoyle/recovery-3"
+    ],
+    "hit": [
+     "body-la1-rookery-gargoyle/hit-1",
+     "body-la1-rookery-gargoyle/hit-2"
+    ],
+    "death": [
+     "body-la1-rookery-gargoyle/death-1",
+     "body-la1-rookery-gargoyle/death-2",
+     "body-la1-rookery-gargoyle/death-3"
     ]
    }
   },
@@ -32682,6 +33653,53 @@
   "assets-src/body-la1-ogre-knight/keys/windup-2.png": "d3c68a99dd6eb6448b5c0f2c3bbfd7ac781487207b5dd88d06cea83ab0ddc2be",
   "assets-src/body-la1-ogre-knight/keys/windup-3.png": "8563940a2e50de900e18628e9b4546b0e929fcb8c772d5e9983038004b37d362",
   "assets-src/body-la1-ogre-knight/part.json": "d50d5ddf5c1a76203d0eae05c2f6143257902a31104731e55e02ce59ba5cbe0a",
+  "assets-src/body-la1-rookery-gargoyle/edge/arrival-1.png": "6102ed9d8527c99ed264c1e5e647b7fc124f1fd6c598225514b89687727d81e1",
+  "assets-src/body-la1-rookery-gargoyle/edge/arrival-2.png": "e82729590ed04523470b43d11dfea3cb82709e40519beb8f124dfd0aff84acf7",
+  "assets-src/body-la1-rookery-gargoyle/edge/arrival-3.png": "dd6d3304b910b14c7af272774fe1b6b19f876c2ca4a965abb996515986b4fb56",
+  "assets-src/body-la1-rookery-gargoyle/edge/death-1.png": "04b538997abe68ae5e171bc66ee5e2c943280827fd34b13672870ac2d8369edb",
+  "assets-src/body-la1-rookery-gargoyle/edge/death-2.png": "3ff6e49967aebf9b399bf283078042ac3bfb4a69f1f51013df1df1dd74443a71",
+  "assets-src/body-la1-rookery-gargoyle/edge/death-3.png": "b264091d1944a71fca215cb19735fa22a043da34e0dd5cf8485191408c1389d4",
+  "assets-src/body-la1-rookery-gargoyle/edge/hit-1.png": "1aa5c423dc96e0a0df4500f5f9c453b88ba3db1aed04c2ca153789b55e06824b",
+  "assets-src/body-la1-rookery-gargoyle/edge/hit-2.png": "f169a3e03aea67f17ddf92a2d18dc5197c2844a58208b158b3260f8fc718356a",
+  "assets-src/body-la1-rookery-gargoyle/edge/move-1.png": "0545e7b28ee666adf32167a565679c8cac104f59e168cf0451213cfc04632216",
+  "assets-src/body-la1-rookery-gargoyle/edge/move-2.png": "637ab2091ce4aefccdbc6a708dd1329752539d8f78931a48fd21a852ed52dbc3",
+  "assets-src/body-la1-rookery-gargoyle/edge/move-3.png": "5ad80dae40a5bb3113b6c99bf3239c4af129b99a88efe78753c0b0d60840d274",
+  "assets-src/body-la1-rookery-gargoyle/edge/move-4.png": "35fedbc307469f8bbb37effa779500cbfd8cc4810d0d237ddf1b79097734a384",
+  "assets-src/body-la1-rookery-gargoyle/edge/move-5.png": "218d4452b572eedcde2351010f1d75174ea5cb87859fe91de499a7dcf37e7837",
+  "assets-src/body-la1-rookery-gargoyle/edge/move-6.png": "c3952a465c7d5322ff4dc8e19ce7cdba85c794d4ac0ed1a4d4b82079c1725b58",
+  "assets-src/body-la1-rookery-gargoyle/edge/recovery-1.png": "569e7f914d1381811692b6bd068ba1accef1b3663008e4729cb301746a3943f2",
+  "assets-src/body-la1-rookery-gargoyle/edge/recovery-2.png": "bf8f32756d614439b2c37f3edcf5b23f7712417a19a638274d95f7be29d6e169",
+  "assets-src/body-la1-rookery-gargoyle/edge/recovery-3.png": "c6342a2c6923f38f730a3d7727e98251519d22a69a10c7cdcc77fab0cca407be",
+  "assets-src/body-la1-rookery-gargoyle/edge/strike-1.png": "5baadbd233929e1f06cc6b1746eae968d35e41a6500e22456ea3d8df62408699",
+  "assets-src/body-la1-rookery-gargoyle/edge/strike-2.png": "cc5e5b79655b1ce820939d89c746c189de12a2dcc83432c3b26ace4d47c49c4b",
+  "assets-src/body-la1-rookery-gargoyle/edge/strike-3.png": "6f88419e480f85623f9cbe04f25fae924b9283d61139ed48c434f44a19242627",
+  "assets-src/body-la1-rookery-gargoyle/edge/windup-1.png": "f7b455387fe5c321e33653c9314e809b3f84854a16e54093bd8305b2681791ca",
+  "assets-src/body-la1-rookery-gargoyle/edge/windup-2.png": "e5033e06598b0e856fdde7b0c9fe48682e1b8be7c33c7065a2e8429fee87a304",
+  "assets-src/body-la1-rookery-gargoyle/edge/windup-3.png": "3fb0f48320c6a3be6fdc95151051c0057f24f226a9c495fcdfbf98c65c28b372",
+  "assets-src/body-la1-rookery-gargoyle/keys/arrival-1.png": "770bfb121436f79f341ad2bc2660ab2f570848dcc774e9843795b22ab773a873",
+  "assets-src/body-la1-rookery-gargoyle/keys/arrival-2.png": "e045692fca25fa1e43852e90afe3981b93167c8d10c71f32112d1e3d9d6f4f10",
+  "assets-src/body-la1-rookery-gargoyle/keys/arrival-3.png": "89e7f41fa0053166ea37d391f757abf70a3ada550794a7fa5ad9c4a417a1e3d6",
+  "assets-src/body-la1-rookery-gargoyle/keys/death-1.png": "179f4d7bdbc2c991f6d918472ec4cbbd36647aa33719f1edd270999814060fe8",
+  "assets-src/body-la1-rookery-gargoyle/keys/death-2.png": "76b392a70374e11272ec45d003caf41147b180b630828ff8822d6e3c10481f08",
+  "assets-src/body-la1-rookery-gargoyle/keys/death-3.png": "a7e9658a773b145f73c91791834ddfceed950fe13486c0551beeab9fceb174ca",
+  "assets-src/body-la1-rookery-gargoyle/keys/hit-1.png": "8ce7fa9f37aeb4dffc402ef4d16f643075e1f4f527141e4c3879b3ecb76c8b09",
+  "assets-src/body-la1-rookery-gargoyle/keys/hit-2.png": "aac70114c792f94bbe3ab65415b34bc43d43b6bccd73e8fe8d444c54b22b7016",
+  "assets-src/body-la1-rookery-gargoyle/keys/move-1.png": "a4075427b1f302ebaff7f9e3fa340ef4224869d0466a49119bba10fadce1d218",
+  "assets-src/body-la1-rookery-gargoyle/keys/move-2.png": "973ba2a21f412048b6a4191aefd20a2271a878b40ba7c05faac47138e4a8edc6",
+  "assets-src/body-la1-rookery-gargoyle/keys/move-3.png": "237f6c2bc9d5fa309f32b29463ef462560ed8dd9f2cb397d1cb92d53d0594f5d",
+  "assets-src/body-la1-rookery-gargoyle/keys/move-4.png": "e9ea399daf3aac72a3fbea1bfbff64e1af3418e00a84f4aaee563614ecdfa174",
+  "assets-src/body-la1-rookery-gargoyle/keys/move-5.png": "1f12ea874b56c5762c5d83140e11e4976a28014701a25e38eff3be14ffaa2c56",
+  "assets-src/body-la1-rookery-gargoyle/keys/move-6.png": "7518edba5befb8ad55dec9c37893cebb74dfcfa132e12d1f652d80d2eec16d56",
+  "assets-src/body-la1-rookery-gargoyle/keys/recovery-1.png": "e7cce4f07df4fc3d44dca5d0b02333a68589d13911c25c2b4324593ff0fb2501",
+  "assets-src/body-la1-rookery-gargoyle/keys/recovery-2.png": "bf647d607f7f28342ccf48887be5478f09192c6e7732a539796598a4fdce502d",
+  "assets-src/body-la1-rookery-gargoyle/keys/recovery-3.png": "6a7874d971bdf74e399cac926e88dd2b5bf83069f9e61347ef6e34bdd1802b1a",
+  "assets-src/body-la1-rookery-gargoyle/keys/strike-1.png": "0b46fd6d28e2e42836ff1c77c2735eba1c1296775ee44b601ec734a1d23eec1d",
+  "assets-src/body-la1-rookery-gargoyle/keys/strike-2.png": "d469134590f7a3bd797e5d3efbec0844ed096d426d1a89301f32a6522387d1b5",
+  "assets-src/body-la1-rookery-gargoyle/keys/strike-3.png": "93616c38871c3c7093fcdc3e78c2a5d8f9a44c30e2422a97af8d679b9e30d32c",
+  "assets-src/body-la1-rookery-gargoyle/keys/windup-1.png": "c8a269ea4db07b373193faec48d3dc68b366e424ee6fa88ac9d51ce30ca3d23d",
+  "assets-src/body-la1-rookery-gargoyle/keys/windup-2.png": "cc3bfa8bf94348c115a7d8f21f5f689cd13448b9781c7638a30a9fb9096e4c9b",
+  "assets-src/body-la1-rookery-gargoyle/keys/windup-3.png": "170535d3bdcdf0ebb6404643f2d1c1a9189e55777390bcb48240980462fd76f1",
+  "assets-src/body-la1-rookery-gargoyle/part.json": "307082a8be022ff6080db7253cb10712e73b38ebff40bdbe65c7df19434f832a",
   "assets-src/body-la1-siege-breaker-ogre/edge/charge-recovery-1.png": "c6ef48f217fbff890fcacb77013cf8696e4c5207c9f20a7cab1080e1007fe015",
   "assets-src/body-la1-siege-breaker-ogre/edge/charge-recovery-2.png": "0dff44d916500480ec992ebf74d3f6b9effc8e0ffe076441cd103db3807e92dc",
   "assets-src/body-la1-siege-breaker-ogre/edge/charge-recovery-3.png": "394f488ddcd19e9a9210fbf624fe954d1633f0bc10232a5e8a1ed7a3df0f970c",
@@ -33003,6 +34021,26 @@
   "assets-src/floor-la1/wear_c.png": "cfb5c0c783828441e2e92a702454dc08b4cd3d8f3a25535efffc2f93e10b6127",
   "assets-src/floor-la1/wear_d.png": "9047b3ea473e11af54855abda84089167a3d487f2a3aa64723e72dbd28bd0759",
   "assets-src/floor-la1/wear_e.png": "aff5c898de2a2aad7c8c5a979969bfaa2acbb41842eacddbe3bf3c6d4a4aa854",
+  "assets-src/fx-keg/part.json": "08f787e985c6db27478d2fab3556a259e51be97ad1c3fe99cb1acb8bd2121e76",
+  "assets-src/fx-keg/pieces/splinter-1.png": "583f13ff3b7dd44fbdbbc7959d907e90ebab5f2f4d924f1f4c9aa97d921b93e8",
+  "assets-src/fx-keg/pieces/splinter-10.png": "46fa6fbb741c4ad1706370bd45a7be5806cb7b4dd100c6ede2e3f6c11d295c4a",
+  "assets-src/fx-keg/pieces/splinter-2.png": "6447f378b8c4eca2aeed30a5eb0c769073ce41d530ddd6858a9dbe06b60fc9c3",
+  "assets-src/fx-keg/pieces/splinter-3.png": "289623d560b461c91fdf5b83942019c1ba05fee67864ccb617c64d6c4087ee0d",
+  "assets-src/fx-keg/pieces/splinter-4.png": "8bd14b94407852b47c187e0a85d9f5764bb98563994388d80aed313a5e9d71d0",
+  "assets-src/fx-keg/pieces/splinter-5.png": "8ac285a10b0fad71dbfc60ea27fe9875b466427b6065aa774e14b530922d28b6",
+  "assets-src/fx-keg/pieces/splinter-6.png": "910cb82597051291f56da0d7eabaff68fd24fe19b08183d4efb5499435e3fa81",
+  "assets-src/fx-keg/pieces/splinter-7.png": "cc2b5314374dd37c944ffa32cb0e92dfb048ecc113799740dd404ebdbea415a3",
+  "assets-src/fx-keg/pieces/splinter-8.png": "68f9746838206e267cc376e6ddc595d3c8e522a8c99c50b2d3b09be89022b07c",
+  "assets-src/fx-keg/pieces/splinter-9.png": "75105a3f24f1d0a363871be7c58c84efd9a7cee5ed5a24c97337d5355b72b320",
+  "assets-src/fx-keg/smoke/puff-1.png": "9de862bf310de680e3126ab823b0597a4044bc2b170ad42397ac218cd4fe8ebe",
+  "assets-src/fx-keg/smoke/puff-2.png": "2201b9556dfb7123e402f5f173908f04eea60d277345b07ce798537367c58077",
+  "assets-src/fx-keg/views/end-1.png": "8e995b176c1d9e987ea5f5be1d1fd75faa81f1cc396dc421341759ef582d798e",
+  "assets-src/fx-keg/views/end-2.png": "e102fa777f8a4bead6bceee19ad786194022a79ec5326fa1c914930a35806b54",
+  "assets-src/fx-keg/views/end-3.png": "1c29e56627cd01ca1b7df0e730f0b9f9b1dd774190c2f7aeb3c27a1156efcfbb",
+  "assets-src/fx-keg/views/side-1.png": "6fabcf57a7836627533693611b0e1a68ef51d13487d81b7fc760570357a20547",
+  "assets-src/fx-keg/views/side-2.png": "230903125f2cfbbc35c1cfbb1763482c71396e120f26d6c6b89e1fad4abe6b48",
+  "assets-src/fx-keg/views/side-3.png": "bad2675985ffb897e5c3479ceb35467b66eb4e2c56a92e219100c61cd518c883",
+  "assets-src/fx-keg/views/stand-1.png": "b2a4a03ef2f6dd5f119e0fb55f8bd0a556c4aea6b856c344de6d25b53e65fd36",
   "assets-src/props-la1/chest_boss.png": "7fb5a6f44b73507ba9025c59cafef92079e26138066338eb57419c498b720e81",
   "assets-src/props-la1/chest_boss_open.png": "1cb986eb3b708db7a0890de5d775ba1e25bbc06c007287cc02ee7b9171800a59",
   "assets-src/props-la1/chest_elite.png": "337914f4edd315284abef0c41098ce7f5165868ede41d99305af185e14b19e52",
@@ -33026,18 +34064,18 @@
   "assets-src/props-la1/pickup_phial.png": "7d41d27a038ff983a75268b251fa8ccc1829e0481017fc40e92b260ce063372c",
   "assets-src/props-la1/pouch.png": "ec881472f2496acd17d7376ddc5784466e669ceb62056dc8fa0422cd5c91eeba",
   "assets-src/props-la1/purse.png": "18b35519293889c23d7752d5bcaf81f24c113cf87e892a3dfe153b45eb9e79f5",
-  "assets-src/walls-la1/block_cracked.png": "7937c863f565e3d1bf4ec0868864fb6a035787b0e6ef716ef58286a45b8d5403",
-  "assets-src/walls-la1/block_heap_chunks.png": "8ce07155e8e7ffd55ca17cc82dda53f7cb6cb02577e0e6743e0db4d14f8ca18f",
-  "assets-src/walls-la1/block_heap_grit.png": "06ed7ffec383102b4a0c0bcdb35a3b1fbc7fd30fd5976573d556724d98487be7",
-  "assets-src/walls-la1/block_heap_stones.png": "5b450131ccc402dac1a3100e7f6b12bba0028396cd01452b21a75042f29bab44",
-  "assets-src/walls-la1/block_whole.png": "930c0e8d26615208aead394460ecbe6f1fa0b5b867841f4dc7dc86b3a595b5ec",
+  "assets-src/walls-la1/block_cracked.png": "260bfb4e3b603f0515fe8beee06de6e903c56f7161446df20d43ac07ea2b9668",
+  "assets-src/walls-la1/block_heap_chunks.png": "49a8947152740541544e787d69d7a38a84d4abd93ae3d62c46436ed49381fead",
+  "assets-src/walls-la1/block_heap_grit.png": "caab0d03e16dfb787e92efca5602fbe444ed736bcb7ac8987f5e90e4d16f9c4a",
+  "assets-src/walls-la1/block_heap_stones.png": "f7d92480f2f1733f56a19e0fc45c39b14e876a433fbb2e24959fcea3fe97705f",
+  "assets-src/walls-la1/block_whole.png": "2f723dc93c3fe4ab7e98742c3c56d0749ce5dd84ff8f4474271c76b020ce23e9",
   "assets-src/walls-la1/corner_ll.png": "e6a497afa5c7995c451a66a0dc1404ae7fbb0961b844479610fa522b3b35322b",
   "assets-src/walls-la1/corner_lr.png": "81f471b380991e8d9fc022e474010d77d21f1047013a7b2203815b855c912296",
   "assets-src/walls-la1/corner_ul.png": "9cddabc6129a178bbcb1c4f35136bcc0a3d2170b5e73584a212f801211a0a62e",
   "assets-src/walls-la1/corner_ul_foot.png": "d1df6be323637847d2aebc850b04db6faadbebfa89747ad19831dde3525a75cc",
   "assets-src/walls-la1/corner_ur.png": "d8cb8ec1ef71608d52684482b689af4b6f277fc5356ee9993ac9fcf168539843",
   "assets-src/walls-la1/corner_ur_foot.png": "146968cf27a6bdb75a12c350eeceee38cd9c2c4314d1a84b4ac1d77ab289f3b0",
-  "assets-src/walls-la1/part.json": "ba000c2618cc9a5afef6b5250190bd319c4972f3fbde8d806aabb843be051568",
+  "assets-src/walls-la1/part.json": "a0dc9dc03cc93f1a298b2c96a76b16e0301cab0b6a4624d4f2064eba008523de",
   "assets-src/walls-la1/rail_low_0.png": "f95d9182d2a5c9c6a34540834411a4ea70cc96d08ce110c5a1818b648f6f8874",
   "assets-src/walls-la1/rail_low_1.png": "0ecdb47929076ad6641a9a2c0e4a0723f4c11ef9937a10dbf41f40a87a716ef4",
   "assets-src/walls-la1/rail_low_2.png": "62bba7e25ce5b924d69e633317a2df01945e57a596024fb97d461b9a658fb3bd",
@@ -33273,6 +34311,12 @@
   "assets-src/body-la1-ogre-knight/original/t1_strike.png": "3e830203025461d6a669cad1268b696eb855b2fbd87e14e745db9c00e7ff6aa1",
   "assets-src/body-la1-ogre-knight/original/t1_windup.png": "cd43f1ae8fec99a8014083b80754177c415cf819ce28a1f0c8cd93f20ea7a33f",
   "assets-src/body-la1-ogre-knight/original/t3_move.png": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
+  "assets-src/body-la1-rookery-gargoyle/original/t1_arrival.png": "90316dda3b16290dbf481f9694063b2c7bde7386be9911407d1152734e6ce589",
+  "assets-src/body-la1-rookery-gargoyle/original/t1_hitdeath.png": "397f8542d5bfbabf005b6dbe30e6cc1a2fab534271519008277584d7e199e780",
+  "assets-src/body-la1-rookery-gargoyle/original/t1_recovery.png": "df50c8827b6efd9d8d50cafa2eb7c2e30c69bbc91b541d4f94de683b58ad4e66",
+  "assets-src/body-la1-rookery-gargoyle/original/t1_strike.png": "98098e5b7ebb200f40fee5461dc1cacaf8e22e460fae8bd5be769cb30046a18c",
+  "assets-src/body-la1-rookery-gargoyle/original/t1_windup.png": "c47bbbe6cc1fa942682108179230c92f78a063b13b193290ae6902442624bfca",
+  "assets-src/body-la1-rookery-gargoyle/original/t2_move.png": "9b10f709fcc7ffc613705649dd044ee9f5f0079af237857259d9363b18ba5abe",
   "assets-src/body-la1-siege-breaker-ogre/original/t10_chargestrike.png": "3dd1ec6fb630098653dc1c17a38914276c0b688b605e1f078563b2cff8518cd3",
   "assets-src/body-la1-siege-breaker-ogre/original/t11_chargestrike.png": "352c5fd94d350f1244c28ec7bfacfeaf7ec036b109e9af93c66a2c53e746328c",
   "assets-src/body-la1-siege-breaker-ogre/original/t1_chargestrike.png": "982d98aa43f4ff095eab3e89cc35b5501876395c970a899e6a4c794ee8a752e4",
@@ -33328,6 +34372,8 @@
   "assets-src/floor-la1/original/solid_medium_sheet_t1.png": "a02e1bd831f3a1e01d94c7724e14f696cf7cbf9369e52efb00b600fa5c1f55e0",
   "assets-src/floor-la1/original/solid_pillar_sheet_t2.png": "d982fc72568937da5290fe9c8b79ae54b82ae0a22c12553c442be68166be5cf8",
   "assets-src/floor-la1/original/solid_small_sheet_t1.png": "af7dbfc42ad52b65131f5ba48fbd7e75112bb15b2ee049057d6d747de0bc9ea9",
+  "assets-src/fx-keg/original/t1_badger_keg.png": "73477d44f11708a1181310a6b59ceffdb5fe8e3c64ecc0a9086b8e58e277f85a",
+  "assets-src/fx-keg/original/t2_badger_keg_views.png": "83c17973eb636e301ece0436205f80bf446f2f64f34d1287659027930b51db67",
   "assets-src/props-la1/original/chest_open_sheet_t1.png": "5d382f5d5fece77466a15394ab4ab9e806ac6e550ee33023c379389c60af72d4",
   "assets-src/props-la1/original/chest_sheet_t1.png": "80faf65267c19d90589b7dc0065b692692a1e835e72fbf06caed7ce4ee222dce",
   "assets-src/props-la1/original/gem_sheet_t2.png": "0cb1df04a4bc640c6739b4ce52a1dc9de1123cec1456dfe2acc5511d7667e009",
@@ -33495,12 +34541,21 @@
    ],
    "memoryBytes": 9863168
   },
+  "body-la1-rookery-gargoyle": {
+   "parts": [
+    "body-la1-rookery-gargoyle"
+   ],
+   "sheets": [
+    21
+   ],
+   "memoryBytes": 811008
+  },
   "body-la1-siege-breaker-ogre": {
    "parts": [
     "body-la1-siege-breaker-ogre"
    ],
    "sheets": [
-    21
+    22
    ],
    "memoryBytes": 10649600
   },
@@ -33509,7 +34564,7 @@
     "body-la1-siege-sapper"
    ],
    "sheets": [
-    22
+    23
    ],
    "memoryBytes": 610304
   },
@@ -33518,7 +34573,7 @@
     "body-la1-skull-banner-warchief"
    ],
    "sheets": [
-    23
+    24
    ],
    "memoryBytes": 11632640
   },
@@ -33527,7 +34582,7 @@
     "body-la1-warchief-standard"
    ],
    "sheets": [
-    24
+    25
    ],
    "memoryBytes": 933888
   },
@@ -33536,10 +34591,10 @@
     "body-la1-warhorn-herald"
    ],
    "sheets": [
-    25
+    26
    ],
    "memoryBytes": 1597440
   }
  },
- "memoryBytes": 174849168
+ "memoryBytes": 176413840
 }
