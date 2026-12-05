@@ -172,7 +172,7 @@ def main():
                 for s, t in zip(on, table):
                     c = Image.open(os.path.join(ROOT, s['file'])).convert('RGB')
                     ImageDraw.Draw(c).line([(0, round(foot) - got), (c.width, round(foot) - got)], fill=LINE, width=1)
-                    cells.append((c, [f't {t["tick"]}', t['key'], f'{t["heightPx"]} px']))
+                    cells.append((c, [f't {round(t["tick"], 1):g}', t['key'], f'{t["heightPx"]} px']))
                 first = Image.open(os.path.join(ROOT, floors[w][place]['file'])).convert('RGB')
                 cw, ch = cells[0][0].size
                 first = first.crop(((first.width - cw) // 2, (first.height - ch) // 2, (first.width - cw) // 2 + cw, (first.height - ch) // 2 + ch))
