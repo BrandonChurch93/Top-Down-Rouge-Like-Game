@@ -17,7 +17,7 @@ import { describe, expect, it } from 'vitest';
 import { wholeOf } from '../../../../src/sim/contract/index';
 import type { Hazard, HazardShape, HudRect, State } from '../../../../src/sim/contract/index';
 import { attackCardLaysMark, settingNumber } from '../../../../src/data/index';
-import { eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, NEVER, PLAYS } from './bed';
 import type { EliteBed, Play } from './bed';
 
@@ -77,9 +77,9 @@ function show(state: State, clear: Box, strip = 0, over?: HudRect[]): void {
 
 const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();
 
-/** The card's elite with the rider where the card's "When" has him (./bed, PLAYS), nothing begun. */
-function set(p: Play): EliteBed {
-  const bed = makeEliteBed(eliteOf(p.heading));
+/** The card's elite, plain or with a veteran's trim, with the rider where the card's "When" has him (./bed, PLAYS), nothing begun. */
+function set(p: Play, veteran = false): EliteBed {
+  const bed = makeEliteBed(eliteOf(p.heading), false, veteran);
   const n = (key: string): number => (eliteHas(p.heading, key) ? eliteNumber(p.heading, key) : 0);
   p.setup?.(bed, n);
   const spot = p.rider(n);
@@ -224,4 +224,181 @@ describe('a card of a named elite begins only with its whole painted shape in th
       }, LIMIT_MS);
     });
   }
+});
+
+// THE TELLS THAT BEGIN LATER IN A CARD (O925, the second stage; BUILD-44, 3: "then the rest card by card, each
+// with its count"). A card under way begins tells after its first: a later act (a second lunge, a second orb, a
+// veteran's added strike), a mark with a tell of its own laid when a strike ends (the Sun-Priestess's split, "the
+// orb pauses 0.76 s projecting its two locked perpendicular 2.20 L Bolt lines", ENEMIES-elites.md l.286; the
+// Jarl's splinters, "0.78 s tell", l.309; a veteran's Cinder Burst, "a separately warned ... Landing ring (0.80 s
+// tell", l.411; a veteran Countess's inward ring), a Troll's pool ("each legal pool locks a fixed 1.00 L diameter
+// ... Landing ring with a 0.74 s tell", l.177; a veteran's spill, l.192), the finish a rush chains into (l.376),
+// and the ring a veteran Champion leaves where a kill felled him (l.390, "warns a 1.10 L radius ... Landing ring
+// (0.90 s tell"). Each is a tell, and "A tell starts only when the full hurt shape is readable" (l.37) names no
+// first one: none of them begins with a part of its painted shape outside the window, under the top strip or
+// under a part of the HUD.
+// What is held, of every such tell the cards of ./bed PLAYS show in the open, plain and with the veteran's trim:
+//  - the window moved on the tick before the tell would begin so that it hides a part of the paint: no shape that
+//    hurts is laid on that tick outside what is shown, and to the card's end none is; the card still ends;
+//  - a tell of marks of one cast (every one but a Troll's pools, each of which the card warns "separately") is
+//    all or none: none of them is laid;
+//  - the control: the window moved as far, a hair short of the paint: every shape of the open is laid.
+
+/** The shapes that hurt of the bed's elite, whatever card they bear (a chained finish bears its own heading). */
+const harms = (bed: EliteBed): Hazard[] => bed.hazards().filter((h) => h.own['harm'] === true);
+
+/** One tick of the bed; the shapes that hurt laid on it. */
+function tickOf(bed: EliteBed): Hazard[] {
+  const known = new Set(harms(bed).map((h) => h.id));
+  bed.step();
+  return harms(bed).filter((h) => !known.has(h.id));
+}
+
+/** The test's own read of "to be read": the painted box inside the window, below the strip, off every part. */
+function readable(state: State, shape: HazardShape): boolean {
+  const v = state.view;
+  const b = grown(boxOf(shape), PAINT);
+  const left = v.x - half(v.w);
+  const top = v.y - half(v.h);
+  if (b.x0 < left || b.x1 > left + v.w || b.y0 < top + v.base.hudTop * v.zoom || b.y1 > top + v.h) return false;
+  for (const p of v.base.hudOver ?? []) {
+    if (b.x1 > left + p.x * v.zoom && b.x0 < left + (p.x + p.w) * v.zoom && b.y1 > top + p.y * v.zoom && b.y0 < top + (p.y + p.h) * v.zoom) return false;
+  }
+  return true;
+}
+
+/** A bound of the test, not of the game: no card runs as long as the elite's two cooldowns together (./bed runOut). */
+const most = (bed: EliteBed): number => bed.cards.reduce((sum, c) => sum + c.cooldown, 0);
+const under = (bed: EliteBed): boolean => bed.bag().card >= 0 || bed.bag().later.length > 0;
+
+/** A tell that begins `after` ticks after its card began: the boxes of its shapes as they hurt, in the open. */
+interface Late { play: Play; veteran: boolean; after: number; boxes: Box[]; pools: boolean }
+
+/** The tells a card begins after its first, in the open, to its end. */
+function lateOf(p: Play, veteran: boolean): Late[] {
+  const bed = set(p, veteran);
+  expect(begins(bed, p.heading), `${p.heading} begins in the open`).toBe(true);
+  const out: Late[] = [];
+  for (let after = 1; after <= most(bed) && under(bed); after++) {
+    const laid = tickOf(bed);
+    if (laid.length > 0) out.push({ play: p, veteran, after, boxes: laid.map((h) => boxOf(h.shape)), pools: laid.every((h) => h.own['form'] === 'pool') });
+  }
+  expect(under(bed), `${p.heading} ends`).toBe(false);
+  return out;
+}
+
+const same = (a: Late[], b: Late[]): boolean => JSON.stringify(a.map((l) => [l.after, l.boxes])) === JSON.stringify(b.map((l) => [l.after, l.boxes]));
+/** Every later tell of every card: the plain card's, and the veteran's where its trim lays another. */
+const LATE: Late[] = PLAYS.flatMap((p) => {
+  const plain = lateOf(p, false);
+  const trimmed = lateOf(p, true);
+  return same(plain, trimmed) ? plain : [...plain, ...trimmed];
+});
+
+/** The card under way to the tick before the tell, the window as `lay` sets it from then; what is laid on the tell's tick. */
+function upTo(l: Late, lay: (bed: EliteBed, whole: Box) => void): { bed: EliteBed; laid: Hazard[] } {
+  const bed = set(l.play, l.veteran);
+  expect(begins(bed, l.play.heading)).toBe(true);
+  const whole = open(bed);
+  bed.step(l.after - 1);
+  lay(bed, whole);
+  return { bed, laid: tickOf(bed) };
+}
+
+/** To the card's end under the window as it stands: every shape that hurts laid on the way is to be read; the card ends. */
+function toEnd(bed: EliteBed): void {
+  for (let i = 0; i < most(bed) && under(bed); i++) for (const h of tickOf(bed)) expect(readable(bed.state, h.shape), `a shape laid ${i + 1} ticks on is whole in the window`).toBe(true);
+  expect(under(bed), 'the card ends').toBe(false);
+}
+
+/** The tell is hidden by the window as `cut` lays it and whole in the window as `clear` lays it. */
+function held(l: Late, cut: (bed: EliteBed, whole: Box) => void, clear: (bed: EliteBed, whole: Box) => void): void {
+  const hid = upTo(l, cut);
+  for (const h of hid.laid) expect(readable(hid.bed.state, h.shape), 'no shape that hurts is laid outside what is shown').toBe(true);
+  if (!l.pools) expect(hid.laid, 'none of the tell\'s marks is laid').toEqual([]);
+  else expect(hid.laid.length, 'the pool whose paint is hidden is not laid').toBeLessThan(l.boxes.length + 1);
+  toEnd(hid.bed);
+  const shown = upTo(l, clear);
+  expect(shown.laid.length, 'with the paint whole in sight every shape of the open is laid').toBe(l.boxes.length);
+  for (const h of shown.laid) expect(readable(shown.bed.state, h.shape)).toBe(true);
+}
+
+describe('a tell that begins later in a card begins only with its whole painted shape in the window, clear of the top strip and of the HUD\'s parts (ENEMIES-behaviours.md l.37; O925, the second stage)', () => {
+  it('the later tells held here: more than one card shows one, and a pool, a chained finish and a mark laid as a strike ends are among them', () => {
+    expect(new Set(LATE.map((l) => l.play.heading)).size).toBeGreaterThan(1);
+    expect(LATE.some((l) => l.pools)).toBe(true);
+    expect(LATE.some((l) => l.play.heading === 'Twin-Blade Rush, Dread Champion')).toBe(true);
+    expect(LATE.some((l) => l.play.heading === 'Glacial Cleave, Frost Giant Jarl')).toBe(true);
+    expect(LATE.some((l) => l.play.heading === 'Sunburst Split-Orb, Sun-Priestess')).toBe(true);
+  }, LIMIT_MS);
+
+  for (const l of LATE) {
+    describe(`${l.play.heading}${l.veteran ? ', a veteran' : ''}: the tell ${l.after} ticks after the card began${l.pools ? ' (pools)' : ''}`, () => {
+      const shape = (): Box => grown(round(l.boxes), PAINT);
+      for (const side of SIDES) {
+        it(`the window's side ${side} cuts the paint as the tell would begin: it does not; a hair short of the paint, it does`, () => {
+          const s = shape();
+          held(l,
+            (bed, whole) => show(bed.state, sideAt(whole, side, inward(s, side, bed.e.radius))),
+            (bed, whole) => show(bed.state, sideAt(whole, side, inward(s, side, -bed.e.radius))));
+        }, LIMIT_MS);
+      }
+
+      it('the top strip lies over a part of the paint as the tell would begin: it does not; a hair above it, it does', () => {
+        const s = shape();
+        held(l,
+          (bed, whole) => show(bed.state, sideAt(whole, 'y0', s.y0 + bed.e.radius), s.y0 + bed.e.radius - whole.y0),
+          (bed, whole) => show(bed.state, sideAt(whole, 'y0', s.y0 - bed.e.radius), s.y0 - bed.e.radius - whole.y0));
+      }, LIMIT_MS);
+
+      it('a part of the HUD lies over a corner of the paint as the tell would begin: it does not; a hair off it, it does', () => {
+        // The part: from the window's upper left corner to a hair inside the upper left corner of the uppermost painted box.
+        const first = l.boxes.map((b) => grown(b, PAINT)).reduce((a, b) => (b.y0 < a.y0 ? b : a));
+        const part = (w: number, h: number): HudRect[] => [{ part: 'weapons', x: 0, y: 0, w, h }];
+        held(l,
+          (bed, whole) => show(bed.state, whole, 0, part(first.x0 + bed.e.radius - whole.x0, first.y0 + bed.e.radius - whole.y0)),
+          (bed, whole) => show(bed.state, whole, 0, part(first.x0 - bed.e.radius - whole.x0, first.y0 - bed.e.radius - whole.y0)));
+      }, LIMIT_MS);
+    });
+  }
+});
+
+describe('Ashen Finality, the ring a veteran Dread Champion leaves where a kill felled him, is a tell (ENEMIES-elites.md l.390; ENEMIES-behaviours.md l.37)', () => {
+  const FINISH = 'X-Cleave Finish, Dread Champion';
+  /** A veteran killed where he stands, the window as `lay` sets it; the rings he leaves. */
+  const felled = (lay: (bed: EliteBed, whole: Box) => void): { bed: EliteBed; rings: Hazard[] } => {
+    const bed = makeEliteBed(eliteOf(FINISH), false, true);
+    bed.rider(NEVER, NEVER);
+    lay(bed, open(bed));
+    elites.died!(bed.state, bed.ctx, bed.e, bed.host, null);
+    return { bed, rings: harms(bed).filter((h) => h.phase !== 'spent') };
+  };
+  const ring = (): Box => {
+    const { rings } = felled(() => undefined);
+    expect(rings.length, 'in the open the ring is shown').toBe(1);
+    return grown(boxOf(rings[0]!.shape), PAINT);
+  };
+
+  for (const side of SIDES) {
+    it(`the window's side ${side} cuts the ring's paint on the lethal tick: no ring, and no place asked for one; a hair short of the paint, the ring`, () => {
+      const s = ring();
+      const hid = felled((bed, whole) => show(bed.state, sideAt(whole, side, inward(s, side, bed.e.radius))));
+      expect(hid.rings).toEqual([]);
+      expect(hid.bed.asked, 'nothing is asked of the frame').toEqual([]);
+      expect(felled((bed, whole) => show(bed.state, sideAt(whole, side, inward(s, side, -bed.e.radius)))).rings.length).toBe(1);
+    }, LIMIT_MS);
+  }
+
+  it('the top strip lies over a part of the ring\'s paint: no ring; a hair above it, the ring', () => {
+    const s = ring();
+    expect(felled((bed, whole) => show(bed.state, sideAt(whole, 'y0', s.y0 + bed.e.radius), s.y0 + bed.e.radius - whole.y0)).rings).toEqual([]);
+    expect(felled((bed, whole) => show(bed.state, sideAt(whole, 'y0', s.y0 - bed.e.radius), s.y0 - bed.e.radius - whole.y0)).rings.length).toBe(1);
+  }, LIMIT_MS);
+
+  it('a part of the HUD lies over a corner of the ring\'s paint: no ring; a hair off it, the ring', () => {
+    const s = ring();
+    const part = (w: number, h: number): HudRect[] => [{ part: 'weapons', x: 0, y: 0, w, h }];
+    expect(felled((bed, whole) => show(bed.state, whole, 0, part(s.x0 + bed.e.radius - whole.x0, s.y0 + bed.e.radius - whole.y0))).rings).toEqual([]);
+    expect(felled((bed, whole) => show(bed.state, whole, 0, part(s.x0 - bed.e.radius - whole.x0, s.y0 - bed.e.radius - whole.y0))).rings.length).toBe(1);
+  }, LIMIT_MS);
 });
