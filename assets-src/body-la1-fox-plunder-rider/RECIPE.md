@@ -4,7 +4,7 @@ Kept by knight_painter (Q4), by the lead's ruling of Dec 5, 2026, 3:44 AM MT (O1
 
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-STATE (Dec 5, 2026, 4:50 AM MT): THE TWO LAYERS AT THE RUN, for the lead's eye (FOX 3). Eight keys are cut (the boar's four gallop keys under; four keys of the rider's layer over), each layer's edge is made, `layers.json` stands. NOT YET: the tells, the baked clips, `part.json` in a commit (the pack takes every folder that holds one, so it stays out until the whole part stands; `make-part.py` writes it), nothing in a pack, no code of the game. 8 takes made, 4 kept.
+STATE (Dec 5, 2026, 5:10 AM MT): THE EIGHT BOAR KEYS UNDER THE RIDING CLIP, IN MOTION, for the lead's eye (FOX 4). Thirteen keys are cut (the boar's eight gallop keys under; five keys of the rider's layer over: the riding clip of two, the rest's two, the held key of Knife Flick's tell), each layer's edge and flash are made, `layers.json` stands. NOT YET: the tells, the baked clips, `part.json` in a commit (the pack takes every folder that holds one, so it stays out until the whole part stands; `make-part.py` writes it), nothing in a pack, no code of the game. 9 takes made, 5 kept.
 
 ## What is here
 
@@ -15,8 +15,8 @@ STATE (Dec 5, 2026, 4:50 AM MT): THE TWO LAYERS AT THE RUN, for the lead's eye (
 - `keys.json`, `cut-keys.py`: the cut. One canvas for every key (the giants' painter's: 1200 by 1000, the feet's anchor 600, 900, facing right). The boar's layer is `original/t1_boar.png`, the rider's `original/t1_rider.png`. Each layer has ONE factor, found by laying it over the approved body (`passed-in/EN5-3-fox-plunder-rider-cut.png`, 521 px tall): the script tries factors and places and keeps the best match of the paint (`keys/fit.json`). `keys/index.json`: each key's take, figure, layer and loose pieces (coins).
 - `layers.json` (the giants' painter's shape, its mail of 4:17 AM MT): `over`, `under`, the rider's `seat` and the boar's `saddle` a key, canvas px, MEASURED by `cut-keys.py` and said in its `how`; beside them `back` (the trunk's place a key) and `riderFollows`.
 - `make-part.py` (the giants' painter's, for this body), `derive.py` (the Quarrelmaster's, with THE SEAM added: a rider key's edge holds no pixel over the boar's paint at any of the boar's keys): `part.json` (not committed yet), `edge/`, `flash/`, `marks.json`.
-- `layers-sheet.py`, `look.json`'s `layers`: the two sheets of FOX 3 and their proofs.
-- `proof/`: the four sheets (JPEG 92, each under 3 MB) and `first-sheet-record.json`, the measures.
+- `layers-sheet.py`, `look.json`'s `layers`: the sheets of FOX 4 (a sheet of strips a window, the seam's sheet), the two clips (written under `out/work/bodies-q4/fox/`, never committed) and their proofs. FOX 3's two sheets stand in the commit 5b08a70a.
+- `proof/`: the sheets (JPEG 92, each under 3 MB) and the records of the measures (`first-sheet-record.json`, `loop-sheet-record.json`, `layers-sheet-record.json`).
 
 ## The plan's lines
 
@@ -29,8 +29,8 @@ STATE (Dec 5, 2026, 4:50 AM MT): THE TWO LAYERS AT THE RUN, for the lead's eye (
 
 - Tool: `generate_image` of the workspace, `model: "gpt_image_2_6_flare"` named in every call, `background: "transparent"`, `aspect_ratio: "16:9"` asked. MEASURED on each file's own PNG chunk `caBX`: `gpt-image-2.6-flare`. Not the tool's default choice, not `seedream_5`.
 - Passed in, in this order: (1) `passed-in/EN5-3-fox-plunder-rider-crop.png`; (2) the approved sheet `references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png`; for t2 and t3 alone (3) `passed-in/t1-move-stretched-crop.png`.
-- For the two layers: `t1_boar.png` was passed `original/t4_move.png` alone; `t1_rider.png` the crop, the approved sheet and `original/t1_rest.png`; `t2_boar.png` was passed `passed-in/t1-boar-ground-line.png` alone.
-- Date: Dec 5, 2026, 4:01 AM to 4:34 AM MT.
+- For the two layers: `t1_boar.png` was passed `original/t4_move.png` alone; `t1_rider.png` the crop, the approved sheet and `original/t1_rest.png`; `t2_boar.png` was passed `passed-in/t1-boar-ground-line.png` alone; `t1_between.png` was passed `passed-in/t1-boar-four.png` alone (the kept `t1_boar.png` with its fifth figure blanked).
+- Date: Dec 5, 2026, 4:01 AM to 4:54 AM MT.
 
 ## The takes
 
@@ -44,6 +44,7 @@ STATE (Dec 5, 2026, 4:50 AM MT): THE TWO LAYERS AT THE RUN, for the lead's eye (
 | `t1_boar.png` | `a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84` | 2172x724 | Dec 5, 2026, 4:31 AM | `original/t4_move.png` alone | KEPT, THE BOAR'S LAYER: the five boars of t4 redrawn where they stood, the fox and the load gone, a low empty saddle on the back. Figures 1 to 4 are `move-1` to `move-4`; figure 5 (the spare landing) is not used |
 | `t1_rider.png` | `6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d` | 2172x724 | Dec 5, 2026, 4:31 AM | crop, EN5, `original/t1_rest.png` | KEPT, THE RIDER'S LAYER: the fox with the chest and no boar, five figures: riding (`rider-rest-1`), riding with the hem lifted (not used yet), the glance back (`rider-rest-2`), the hand on the chest (`rider-rest-3`), the arm cocked with three knives (`rider-knife-tell-3`). Two coins a figure |
 | `t2_boar.png` | `e507302fa36c60b9f51adafa197378a440207924c069e70958edc4076a0e42b4` | 2172x724 | Dec 5, 2026, 4:34 AM | `passed-in/t1-boar-ground-line.png` (t1_boar with a red ground line drawn under it) | THROWN AWAY: asked to lengthen the hind push's hind legs down to the line; the hooves still hung 38 px of the take over it and the whole sheet moved up 10 px |
+| `t1_between.png` | `427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4` | 2172x724 | Dec 5, 2026, 4:54 AM | `passed-in/t1-boar-four.png` (t1_boar, its fifth figure blanked) | KEPT, THE BOAR'S FOUR IN-BETWEEN KEYS: hind reach, hind leaving, fore touch, fore leaving; the body, the saddle and the size held (the four came about a tenth larger and spread anew over the sheet; the cut's fit takes that up). |
 
 ## What failed, and what held
 
@@ -52,6 +53,7 @@ STATE (Dec 5, 2026, 4:50 AM MT): THE TWO LAYERS AT THE RUN, for the lead's eye (
 - `the front half in the air` (t2) reared the boar and hid its head. HELD (t3, t4): the slope said in degrees, `it does not rear`, and the head `in clear sight at the front`.
 - THE RIDER AND THE BOAR APART (t1_boar, t1_rider): an EDIT of the kept gallop sheet alone, `Each of the five boars stays exactly where it is in the picture and exactly as large ... ONE THING CHANGES: THE RIDER AND THE LOAD ARE GONE`, held each boar within about 10 px of its place and its legs as they were. The rider asked alone, with the kept rest take as a third picture, came with two coins a figure.
 - NOT HELD (t2_boar): legs made longer to reach a ground line, by words or by a red guide line drawn into the picture passed in. So the hind push is planted by moving the whole key down, and the trunk sinks with it.
+- HELD (t1_between): the in-between legs asked figure by figure as `ONE MOMENT LATER in the gallop, halfway to the pose of the next figure of image 1`, `ONLY THE BOAR'S FOUR LEGS CHANGE`. NOT HELD there: each figure's place and size on the sheet (four figures were spread anew over the width, a tenth larger).
 - NOT HELD in any take: `exactly two or three coins` (four or five came); figure 1 as an exact copy of the approved pose in the gallop's sheet (t4 gave a gathered key instead).
 
 ## The gallop as a loop (FOX 2, Dec 5, 2026, 4:25 AM MT; the lead's order of 4:17 AM)
@@ -70,6 +72,15 @@ STATE (Dec 5, 2026, 4:50 AM MT): THE TWO LAYERS AT THE RUN, for the lead's eye (
 - THE SEAM: `derive.py` makes each layer's edge on that layer alone and then takes out of a rider key's edge every pixel that lies over the boar's paint at ANY of the boar's four keys (the boar's paint grown by a pixel). PROVEN by `layers-sheet.py` before it writes: 0 px of the rider's edge over the boar's paint, rider and boar one piece of paint beside his loose coins, at each of the four keys for both rider keys shown.
 - THE SLIDE OF A PLANTED HOOF, MEASURED on the drawn cells in the game's own motion (Run, by the data's names): wide window, move-2 17 px (0.21 L) from tick 6 to tick 10, move-4 17 px (0.21 L) from tick 17 to tick 21; a key stands 5.45 ticks, in which he covers 0.29 L. About three widths of the hoof.
 - The two sheets and `proof/layers-sheet-record.json` hold every measure. The floor's stills are the first sheet's.
+
+## The eight boar keys under the riding clip (FOX 4, Dec 5, 2026, 5:10 AM MT; the lead's ruling of 4:54 AM)
+
+- THE RULING: the four in-between boar keys, 8 keys at 11 a second; each layer fitted to the approved body; a riding clip of two rider keys; the rider's edge left out where he lies over the boar; the sheet judged IN MOTION, a clip of 3 seconds at the game's size in the wide window and the upright phone; the rate of keys that would hold a planted hoof within one hoof's width, and its cost.
+- THE KEYS: `move-1`, `-3`, `-5`, `-7` are t1_boar's four (gathered, hind push, stretched, fore landing); `move-2`, `-4`, `-6`, `-8` are t1_between's (hind reach, hind leaving, fore touch, fore leaving). `keys.json`'s `between` names the sheet and its fit: one factor for the four, 1.143 of the take (0.90 of the boar's 1.27; each figure's trunk was laid over the gathered key's trunk at a row of factors, the four came 1.143, 1.143, 1.143, 1.168, and the middle is taken for all), so no key is stretched and none has a size of its own. The anchors (`planted`, the hind push and the fore landing) lie ON the line; every other key's trunk is set on the straight path between the anchors' trunks and never under the line; `keys/index.json` says for each key how far its lowest paint ends over the line (`overLine`) and how many flecks of the scaling's dust were taken out (`dustTakenOut`: a loose piece of fewer than 12 px; 1 at move-4, 2 at move-8, 0 elsewhere).
+- THE RIDING CLIP: `rider-ride-1`, `rider-ride-2` (figures 1 and 2 of t1_rider; the second has the hem and the tail lifted). PICK, mine: it turns once a turn of the boar's loop, a rider key for every four boar keys. The giants' painter's word of 4:53 AM: a `rider-ride` of two keys looping while he rests at the run, and a held tell holding its one key, can be laid; every key of every set wants its frame, its edge and its flash, and derive.py makes all three for the rider's keys too. The rest's keys are now `rider-rest-1` (the glance back) and `rider-rest-2` (the chest).
+- THE SLIDE and THE RATE, MEASURED by `layers-sheet.py` on the drawn cells: see the sheet's lines and `proof/layers-sheet-record.json`. A row of eight cells holds one piece of floor, so the slide is seen within a row.
+- THE CLIPS: 180 frames at the rules' 60 a second, a band of the game's own still at 100 percent with the body moving over it by the ground a tick, the keys by `keyAt`'s rule; made by ffmpeg from the same cells' code; under `out/work/bodies-q4/fox/`; not committed (no film is).
+- THE DEPARTURES from the approved picture, taken as departures by the lead at 4:54 AM, nothing owed: two coins, not three; the reins lie on the boar's neck, not in his fist; both his boots show on the near side.
 
 ## The prompts, whole
 
@@ -216,6 +227,29 @@ ONE FIGURE CHANGES, FIGURE 2 (the second from the left, the hind push): its two 
 Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures; nothing is cut off by the picture's edge.
 
 Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders. No red line.
+
+COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure but the boar's own snout; warm glows are amber, orange or gold.
+```
+
+### `original/t1_between.png`
+
+```
+Image 1 is a sprite sheet of four figures in one row on a transparent background: one same big tusked brown wild boar with a low empty saddle, in the four keys of its gallop, left to right: figure 1 gathered in the air (all four legs bunched under the belly), figure 2 the hind push (both hind hooves on the ground, the forelegs lifted), figure 3 the stretched flight (the forelegs far forward, the hind legs far back, all off the ground), figure 4 the fore landing (both fore hooves on the ground, the hind legs swinging forward).
+
+Redraw this same sheet, figure for figure. Each of the four boars stays exactly where it is in the picture and exactly as large, with exactly the same head, tusks, snout, eye, shaggy trunk, tail, saddle, saddle cloth, girth, studded leather harness and reins as in that figure of image 1: do not change the head, do not change the trunk, do not change the saddle, do not change the size.
+
+ONLY THE BOAR'S FOUR LEGS CHANGE. In each figure the legs move on to where they are ONE MOMENT LATER in the gallop, halfway to the pose of the next figure of image 1:
+
+1. Halfway from gathered to the hind push: the two hind legs unfold and reach down and forward; both hind hooves have just touched the ground FAR FORWARD, under the middle of the belly, the hind legs still bent. The two forelegs begin to lift and unfold forward, bent at the knee, off the ground.
+2. Halfway from the hind push to the stretched flight: the two hind legs are almost straight and stretched FAR BACK behind the rump, the tips of both hind hooves at their last touch of the ground. The two forelegs reach forward, almost straight, off the ground.
+3. Halfway from the stretched flight to the fore landing: the two forelegs come down straight and reach FAR FORWARD; both fore hooves have just touched the ground ahead of the chest, under the snout. The two hind legs still trail back behind the rump, off the ground, beginning to fold.
+4. Halfway from the fore landing to gathered: the two forelegs lean FAR BACK under the belly, almost straight, the tips of both fore hooves at their last touch of the ground under the middle of the belly. The two hind legs are folded forward under the belly, off the ground, their hooves close behind the fore hooves.
+
+The legs are as thick, as shaggy and as long as the legs of image 1, with the same dark cloven hooves. The hooves that touch the ground in the four figures touch one same invisible horizontal line.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures; nothing is cut off by the picture's edge.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no dirt clods, no motion lines, no speed streaks, no glow, no sparkle stars, no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.
 
 COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure but the boar's own snout; warm glows are amber, orange or gold.
 ```

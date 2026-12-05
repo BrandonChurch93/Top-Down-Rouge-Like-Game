@@ -4,6 +4,7 @@
    "t1_boar.png": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
    "t1_rider.png": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "t4_move.png": "911a4be7aea4d7a0c9fdcbc1c5dc597f0d4304b295186a495c9e628d0bb40213",
+   "t1_between.png": "427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4",
    "passed-in/EN5-3-fox-plunder-rider-cut.png": "b826f736101bcd28701709490ac9967e2a34451ae99d5df24e88f7371b4454da"
   },
   "search": {
@@ -34,7 +35,12 @@
     0.45,
     0.6
    ]
-  }
+  },
+  "between": [
+   0.82,
+   1.0,
+   0.02
+  ]
  },
  "rider": {
   "factor": 0.85,
@@ -83,6 +89,37 @@
    -1,
    31.91
   ]
+ },
+ "between": {
+  "factor": 1.143,
+  "eachFactor": [
+   1.143,
+   1.143,
+   1.143,
+   1.1684
+  ],
+  "trunk": {
+   "0": [
+    12,
+    2,
+    21.095
+   ],
+   "1": [
+    -25,
+    3,
+    22.726
+   ],
+   "2": [
+    -31,
+    3,
+    23.693
+   ],
+   "3": [
+    15,
+    4,
+    26.345
+   ]
+  }
  },
  "chest": {
   "0": [

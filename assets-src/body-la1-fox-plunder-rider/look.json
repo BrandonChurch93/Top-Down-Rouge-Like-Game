@@ -77,13 +77,17 @@
    "still": "out/work/bodies-q4/fox/floor-wide",
    "facts": "out/work/bodies-q4/banner/herald-wide.facts.json",
    "short": "wide window",
-   "label": "Wide window (1920 by 1080), 100 percent, {per} px a L"
+   "label": "Wide window (1920 by 1080), 100 percent, {per} px a L",
+   "besideL": 1.25,
+   "groundUpL": 2.6
   },
   "phoneUpright": {
    "still": "out/work/bodies-q4/fox/floor-phoneUpright",
    "facts": "out/work/bodies-q4/banner/herald-phoneUpright.facts.json",
    "short": "upright phone",
-   "label": "Upright phone (1179 by 2556), 100 percent, {per} px a L"
+   "label": "Upright phone (1179 by 2556), 100 percent, {per} px a L",
+   "besideL": -4.6,
+   "groundUpL": 2.6
   }
  },
  "bigLabel": "300 percent, the same pixels: the knight beside gallop 1",
@@ -136,28 +140,60 @@
   "gait": "Run",
   "burstGait": "Sprint",
   "gaitPick": "PICK, the card's line `a boar at Run with Sprint bursts`, game-plan/boss-cards/LA1-borderland-keep.md l.158, and the regular's rate at that gait, as the giants' painter picks the Walk rate for a boss's walk",
-  "ticks": 24,
-  "held": "rider-rest-1",
+  "ticks": 48,
   "seamRiders": [
-   "rider-rest-1",
+   "rider-ride-1",
    "rider-knife-tell-3"
   ],
   "says_keys": {
    "move-1": "gathered",
-   "move-2": "hind push",
-   "move-3": "stretched",
-   "move-4": "fore landing"
+   "move-2": "hind reach",
+   "move-3": "hind push",
+   "move-4": "hind leaving",
+   "move-5": "stretched",
+   "move-6": "fore touch",
+   "move-7": "fore landing",
+   "move-8": "fore leaving"
   },
   "says_riders": {
-   "rider-rest-1": "The riding key, the first key of his rest",
+   "rider-ride-1": "The first riding key",
+   "rider-ride-2": "The second riding key, the hem and the tail lifted",
    "rider-knife-tell-3": "The arm cocked with three knives, the held key of Knife Flick's tell"
   },
-  "title": "THE FOX PLUNDER-RIDER, TWO LAYERS AT THE RUN: the boar's four gallop keys under ONE held rider key, tick by tick at the game's rate, size and motion on land 1's floor, wide window and upright phone at 100 percent",
-  "what": "The Fox Plunder-Rider, two layers at the run, the boar's gallop under one held rider key tick by tick in the game's own motion on land 1's floor, wide and upright phone at 100 percent",
-  "seamTitle": "THE FOX PLUNDER-RIDER, THE SEAM OF THE TWO LAYERS: two rider keys over the boar's four gallop keys at 300 percent of the wide window on land 1's floor",
-  "seamWhat": "The Fox Plunder-Rider, the seam of the two layers, two rider keys over the boar's four gallop keys at 300 percent of the wide window on land 1's floor",
-  "says": "(1) Motion that stutters or floats: four keys of the boar; a planted hoof slides about three of its own widths over the floor while its key stands (the measure is under the strips), and the gathered key hangs 9 px over the line with no shadow under it (the shadow is the code's and is not laid here). (2) Motion that stutters: the trunk sinks 4 px at the hind push and rises 4 px at the fore landing, because the tool did not paint the hind hooves lower in two tries and so the planting moves the trunk; it reads as a rocking, even both ways. (3) Flat: with ONE held key the rider is still but for his pixel of rise and fall; the cloak's hem, the tail and the load do not give (the lead's line of 4:17 AM is not yet met; a riding clip of his own layer cures it). (4) Does not match the approved picture: two coins, not three; the reins lie on the boar's neck, not in his fist; the boar is 4 percent smaller than on the first sheet (both layers now fitted to the approved body).",
-  "seamSays": "(1) Visible seam or edge: none found by eye or by measure at the four leg keys: no floor between him and the boar, and no dark line of the rider's edge across his middle (his boot and hem keep the dark of their own painting). (2) Parts pass through each other: he rides a quarter of the trunk's rise and fall, so the saddle and its girth slip about 3 px under his boot each way between the hind push and the fore landing; look at the strap behind his knee. (3) Blurry where it should be sharp: the rider's grain is finer than the boar's (he is brought down to 0.85 of his take, the boar up to 1.27). (4) One thing reads as another: the three knives stand like a fan of feathers over the hoard at this size. (5) Does not match the approved picture: his two boots show on the near side.",
-  "shutIn": "the air under his forearm, over the boar's mane"
+  "title": "THE FOX PLUNDER-RIDER, EIGHT KEYS OF THE BOAR UNDER THE RIDING CLIP: tick by tick at the game's rate, size and motion on land 1's floor, {window} at 100 percent",
+  "what": "The Fox Plunder-Rider, eight boar keys under the riding clip tick by tick in the game's own motion on land 1's floor, {window} at 100 percent",
+  "seamTitle": "THE FOX PLUNDER-RIDER, THE SEAM OVER THE FOUR IN-BETWEEN KEYS: two rider keys over the boar's four new keys at 300 percent of the wide window on land 1's floor",
+  "seamWhat": "The Fox Plunder-Rider, the seam over the four in-between boar keys, two rider keys at 300 percent of the wide window on land 1's floor",
+  "says": "(1) Motion that stutters or floats, THE SLIDE: it is still there by measure, and no smaller under a key than with four keys, because a key stands as long as it did (the rate is the same): a planted hoof slides about one and a half of its own widths under each key (the measure is under the strips). What the eight keys change is the step between poses: no leg jumps half a stride any more. Read from frames a tick apart (I read stills, not motion: STATED): the hind push is where it shows, one key long, the hoof carried forward under it; the fore touch runs three keys and the keys take half of it back. (2) Floats: the gathered key and the hind reach hang 9 px over the line with no shadow under them (the shadow is the code's and is not laid here). (3) The trunk rises and falls on one smooth path now, the rider a quarter of it, so the saddle moves about 6 px under his boot through a turn. (4) Flicker or pop: the riding clip has two keys and changes twice a turn; the hem, the tail and the load move up to 6 px in one cut there (wide window), which is more than the pixel or two of give a key the lead asked; it reads as a flap twice a stride, not as cloth that flows. (5) Does not match the approved picture: two coins, not three; the reins lie on the boar's neck, not in his fist; both his boots show on the near side.",
+  "seamSays": "(1) Visible seam or edge: none found by eye or by measure at the four in-between keys: no floor between him and the boar, and no dark line of the rider's edge across his middle (his boot and hem keep the dark of their own painting). (2) Parts pass through each other: he rides a quarter of the trunk's rise and fall, so the saddle and its girth move under his boot through a turn; look at the strap behind his knee from key 2 to key 6. (3) Blurry where it should be sharp: the rider's grain is finer than the boar's (he is brought down to 0.85 of his take, the boar up to 1.27). (4) One thing reads as another: the three knives stand like a fan of feathers over the hoard at this size; the tell's own sheet gives them bright steel and room between by the lead's word of 4:54 AM. (5) Does not match the approved picture: his two boots show on the near side.",
+  "shutIn": "the air under his forearm, over the boar's mane",
+  "ride": "rider-ride",
+  "stretched": "move-5",
+  "hoofRowUp": 6,
+  "seamKeys": [
+   "move-2",
+   "move-4",
+   "move-6",
+   "move-8"
+  ],
+  "seamKeysSay": "the boar's four in-between keys",
+  "filmSeconds": 3,
+  "filmOut": "out/work/bodies-q4/fox",
+  "filmWhat": "The Fox Plunder-Rider at the run, eight boar keys under the riding clip, 3 s in the game's own motion on land 1's floor, {window} at 100 percent",
+  "film": {
+   "wide": {
+    "groundDownL": 3.3,
+    "upL": 2.6,
+    "downL": 0.6,
+    "startL": 4.2
+   },
+   "phoneUpright": {
+    "groundDownL": 4.3,
+    "upL": 2.7,
+    "downL": 0.6,
+    "startL": 0.9
+   }
+  },
+  "keysPick": "the table's row Move names {table} keys; eight by the lead's leave of Dec 5, 2026, 4:54 AM MT"
  }
 }

@@ -6,8 +6,9 @@
   "footY": 900
  },
  "keys": {
-  "rider-rest-1": {
+  "rider-ride-1": {
    "coins": 2,
+   "dustTakenOut": 0,
    "sheet": "original/t1_rider.png",
    "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "sheetBox": [
@@ -19,14 +20,35 @@
    "factor": 0.85,
    "box": [
     398,
-    370,
+    369,
     336,
     344
    ],
    "layer": "over"
   },
-  "rider-rest-2": {
+  "rider-ride-2": {
    "coins": 2,
+   "dustTakenOut": 0,
+   "sheet": "original/t1_rider.png",
+   "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "sheetBox": [
+    456,
+    151,
+    851,
+    567
+   ],
+   "factor": 0.85,
+   "box": [
+    390,
+    376,
+    336,
+    354
+   ],
+   "layer": "over"
+  },
+  "rider-rest-1": {
+   "coins": 2,
+   "dustTakenOut": 0,
    "sheet": "original/t1_rider.png",
    "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "sheetBox": [
@@ -38,14 +60,15 @@
    "factor": 0.85,
    "box": [
     390,
-    372,
+    371,
     308,
     354
    ],
    "layer": "over"
   },
-  "rider-rest-3": {
+  "rider-rest-2": {
    "coins": 2,
+   "dustTakenOut": 0,
    "sheet": "original/t1_rider.png",
    "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "sheetBox": [
@@ -57,7 +80,7 @@
    "factor": 0.85,
    "box": [
     393,
-    371,
+    370,
     337,
     358
    ],
@@ -65,6 +88,7 @@
   },
   "rider-knife-tell-3": {
    "coins": 2,
+   "dustTakenOut": 0,
    "sheet": "original/t1_rider.png",
    "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "sheetBox": [
@@ -76,13 +100,14 @@
    "factor": 0.85,
    "box": [
     401,
-    354,
+    353,
     359,
     377
    ],
    "layer": "over"
   },
   "move-1": {
+   "dustTakenOut": 0,
    "sheet": "original/t1_boar.png",
    "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
    "sheetBox": [
@@ -98,9 +123,31 @@
     490,
     312
    ],
-   "layer": "under"
+   "layer": "under",
+   "overLine": 31
   },
   "move-2": {
+   "dustTakenOut": 0,
+   "sheet": "original/t1_between.png",
+   "sheetSha256": "427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4",
+   "sheetBox": [
+    25,
+    270,
+    445,
+    533
+   ],
+   "factor": 1.143,
+   "box": [
+    367,
+    566,
+    480,
+    301
+   ],
+   "layer": "under",
+   "overLine": 33
+  },
+  "move-3": {
+   "dustTakenOut": 0,
    "sheet": "original/t1_boar.png",
    "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
    "sheetBox": [
@@ -116,9 +163,31 @@
     503,
     326
    ],
-   "layer": "under"
+   "layer": "under",
+   "overLine": 0
   },
-  "move-3": {
+  "move-4": {
+   "dustTakenOut": 1,
+   "sheet": "original/t1_between.png",
+   "sheetSha256": "427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4",
+   "sheetBox": [
+    518,
+    268,
+    972,
+    541
+   ],
+   "factor": 1.143,
+   "box": [
+    330,
+    568,
+    519,
+    312
+   ],
+   "layer": "under",
+   "overLine": 20
+  },
+  "move-5": {
+   "dustTakenOut": 0,
    "sheet": "original/t1_boar.png",
    "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
    "sheetBox": [
@@ -134,9 +203,31 @@
     532,
     333
    ],
-   "layer": "under"
+   "layer": "under",
+   "overLine": 7
   },
-  "move-4": {
+  "move-6": {
+   "dustTakenOut": 0,
+   "sheet": "original/t1_between.png",
+   "sheetSha256": "427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4",
+   "sheetBox": [
+    1061,
+    267,
+    1521,
+    577
+   ],
+   "factor": 1.143,
+   "box": [
+    324,
+    546,
+    526,
+    354
+   ],
+   "layer": "under",
+   "overLine": 0
+  },
+  "move-7": {
+   "dustTakenOut": 0,
    "sheet": "original/t1_boar.png",
    "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
    "sheetBox": [
@@ -152,7 +243,28 @@
     472,
     356
    ],
-   "layer": "under"
+   "layer": "under",
+   "overLine": 0
+  },
+  "move-8": {
+   "dustTakenOut": 2,
+   "sheet": "original/t1_between.png",
+   "sheetSha256": "427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4",
+   "sheetBox": [
+    1648,
+    269,
+    2067,
+    576
+   ],
+   "factor": 1.143,
+   "box": [
+    370,
+    549,
+    479,
+    351
+   ],
+   "layer": "under",
+   "overLine": 0
   }
  }
 }

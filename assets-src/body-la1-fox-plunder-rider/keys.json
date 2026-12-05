@@ -15,18 +15,53 @@
   "under": {
    "sheet": "t1_boar.png",
    "clip": "move",
-   "figures": ["move-1", "move-2", "move-3", "move-4", "unused"],
-   "planted": ["move-2", "move-4"]
+   "figures": [
+    "move-1",
+    "move-3",
+    "move-5",
+    "move-7",
+    "unused"
+   ],
+   "planted": [
+    "move-3",
+    "move-7"
+   ],
+   "between": {
+    "sheet": "t1_between.png",
+    "figures": [
+     "move-2",
+     "move-4",
+     "move-6",
+     "move-8"
+    ],
+    "factorOfBoar": [
+     0.82,
+     1.0,
+     0.02
+    ]
+   }
   },
   "over": {
    "sheet": "t1_rider.png",
    "clipPrefix": "rider",
-   "figures": ["rider-rest-1", "unused", "rider-rest-2", "rider-rest-3", "rider-knife-tell-3"],
+   "figures": [
+    "rider-ride-1",
+    "rider-ride-2",
+    "rider-rest-1",
+    "rider-rest-2",
+    "rider-knife-tell-3"
+   ],
    "coinsAtMost": 3
   },
   "wholeGallop": {
    "sheet": "t4_move.png",
-   "figures": ["move-1", "move-2", "move-3", "move-4", "unused"]
+   "figures": [
+    "move-1",
+    "move-3",
+    "move-5",
+    "move-7",
+    "unused"
+   ]
   },
   "riderFollows": 0.25,
   "sameWithin": 0.03,
@@ -34,12 +69,30 @@
    "reach": 120,
    "reachNear": 40,
    "step": 4,
-   "riderFactor": [0.76, 0.94, 0.03],
+   "riderFactor": [
+    0.76,
+    0.94,
+    0.03
+   ],
    "riderShare": 0.4,
-   "boarFactor": [1.18, 1.36, 0.03],
-   "headRegion": [0.6, 0.5, 1.0, 0.85],
+   "boarFactor": [
+    1.18,
+    1.36,
+    0.03
+   ],
+   "headRegion": [
+    0.6,
+    0.5,
+    1.0,
+    0.85
+   ],
    "trunkShare": 0.5,
-   "chestRegion": [0.05, 0.05, 0.45, 0.6]
+   "chestRegion": [
+    0.05,
+    0.05,
+    0.45,
+    0.6
+   ]
   }
  }
 }

@@ -171,6 +171,24 @@ ONE FIGURE CHANGES, FIGURE 2 (the second from the left, the hind push): its two 
 Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures; nothing is cut off by the picture's edge.""" + "\n\n" + NOTHING + " No red line." + "\n\n" + COLOUR)
 
 
+# THE FOUR IN-BETWEEN KEYS OF THE BOAR (the lead's leave of Dec 5, 2026, 4:27 AM MT: `the cure is four in-between
+# keys of the BOAR'S layer alone`). Passed in: passed-in/t1-boar-four.png, the kept boar sheet with its fifth
+# figure (the spare) taken out and nothing else touched.
+WHOLE['t1_between.png'] = ("""Image 1 is a sprite sheet of four figures in one row on a transparent background: one same big tusked brown wild boar with a low empty saddle, in the four keys of its gallop, left to right: figure 1 gathered in the air (all four legs bunched under the belly), figure 2 the hind push (both hind hooves on the ground, the forelegs lifted), figure 3 the stretched flight (the forelegs far forward, the hind legs far back, all off the ground), figure 4 the fore landing (both fore hooves on the ground, the hind legs swinging forward).
+
+Redraw this same sheet, figure for figure. Each of the four boars stays exactly where it is in the picture and exactly as large, with exactly the same head, tusks, snout, eye, shaggy trunk, tail, saddle, saddle cloth, girth, studded leather harness and reins as in that figure of image 1: do not change the head, do not change the trunk, do not change the saddle, do not change the size.
+
+ONLY THE BOAR'S FOUR LEGS CHANGE. In each figure the legs move on to where they are ONE MOMENT LATER in the gallop, halfway to the pose of the next figure of image 1:
+
+1. Halfway from gathered to the hind push: the two hind legs unfold and reach down and forward; both hind hooves have just touched the ground FAR FORWARD, under the middle of the belly, the hind legs still bent. The two forelegs begin to lift and unfold forward, bent at the knee, off the ground.
+2. Halfway from the hind push to the stretched flight: the two hind legs are almost straight and stretched FAR BACK behind the rump, the tips of both hind hooves at their last touch of the ground. The two forelegs reach forward, almost straight, off the ground.
+3. Halfway from the stretched flight to the fore landing: the two forelegs come down straight and reach FAR FORWARD; both fore hooves have just touched the ground ahead of the chest, under the snout. The two hind legs still trail back behind the rump, off the ground, beginning to fold.
+4. Halfway from the fore landing to gathered: the two forelegs lean FAR BACK under the belly, almost straight, the tips of both fore hooves at their last touch of the ground under the middle of the belly. The two hind legs are folded forward under the belly, off the ground, their hooves close behind the fore hooves.
+
+The legs are as thick, as shaggy and as long as the legs of image 1, with the same dark cloven hooves. The hooves that touch the ground in the four figures touch one same invisible horizontal line.
+
+Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same colours, the same soft top-left light. Wide clear empty space between the figures; nothing is cut off by the picture's edge.""" + "\n\n" + NOTHING + "\n\n" + COLOUR)
+
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')
     have = json.load(open(path)) if os.path.exists(path) else {}

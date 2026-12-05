@@ -8,7 +8,8 @@ the giants' painter's mail of 4:17 AM for the names and the file's shape).
 UNDER, clip `move`: the boar whole with its harness and an empty saddle (move-1 gathered, move-2 hind push, move-3
 stretched, move-4 fore landing). OVER, the `rider-` keys: the fox with the chest, the cloak, the tail and the coins.
 Both on the one canvas and the one anchor of keys.json. No colour is changed, nothing is painted in, nothing is
-stretched: a figure is scaled by its layer's one factor and set down.
+stretched: a figure is scaled by its layer's one factor and set down; a loose fleck of fewer than DUST px that the
+scaling leaves at a figure's rim is taken out and counted in keys/index.json.
 
 WHAT IS MEASURED, AND HOW (written to keys/fit.json; made again only when a sheet's sha256 changes):
   the rider's factor   the take's figure 1 (asked as the approved rider without the boar) laid over the APPROVED body
@@ -19,11 +20,16 @@ WHAT IS MEASURED, AND HOW (written to keys/fit.json; made again only when a shee
                        body the same way, whole; the boar's sheet is that sheet redrawn in place without the rider
                        (the two sheets' boars are found to stand within `sameWithin` of each other's width, else
                        it stops).
+  the in-between sheet (keys.json, `between`): a second sheet of the boar; each of its figures laid over boar key 1
+                       by the upper half at the factors asked; the sheet's ONE factor is the middle one of them
+                       (it stops when they are further apart than `sameWithin`).
   the trunk            each boar key laid over boar key 1 where their upper half (back, saddle, head) differs least:
                        how far the trunk lies across and down from key to key. ACROSS the trunk is held on one
-                       column (the legs go round under it). DOWN: a PLANTED key (keys.json, `planted`) stands with
-                       its own lowest hoof on the anchor's line; a key in FLIGHT carries its trunk at the mean of the
-                       planted keys' trunks (PICK: the bob is then one even rise and fall a turn).
+                       column (the legs go round under it). DOWN: a key named in keys.json's `planted` stands with its
+                       own lowest hoof on the anchor's line. Every other key carries its trunk on the straight path
+                       between the named keys before and after it in the loop, or higher where its own hoof would
+                       else go under the line (PICK: the trunk then rises and falls once a turn without a jolt, and
+                       a hoof that is about to touch or has just left hangs a little over the line).
   the rider on the boar  where the approved body holds them: the rider's place on the approved picture, the whole
                        gathered key's place on it, and the boar-alone key 1's place against that whole key (their
                        heads, the right share of the lower half, laid over each other).
@@ -46,6 +52,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ALPHA_MIN = 24      # paint is alpha over this
 GAP_MIN = 6         # a fleck this near a figure belongs to it
 SMALL = 0.08        # a piece under this share of the largest is no figure of its own
+DUST = 12           # a loose fleck of fewer px than this is no coin: the scaling's dust
 
 
 def stop(why):
@@ -136,8 +143,11 @@ def measure(spec, takes):
     fit_path = os.path.join(HERE, 'keys', 'fit.json')
     lay_ = spec['layers']
     files = {n: sha(os.path.join(HERE, 'original', n)) for n in (lay_['under']['sheet'], lay_['over']['sheet'], lay_['wholeGallop']['sheet'])}
+    btw = lay_['under'].get('between')
+    if btw:
+        files[btw['sheet']] = sha(os.path.join(HERE, 'original', btw['sheet']))
     files[spec['reference']['file']] = sha(os.path.join(HERE, spec['reference']['file']))
-    asked = {'files': files, 'search': lay_['search']}
+    asked = {'files': files, 'search': lay_['search'], 'between': btw and btw['factorOfBoar']}
     if os.path.exists(fit_path):
         held = json.load(open(fit_path))
         if held.get('asked') == asked:
@@ -174,6 +184,16 @@ def measure(spec, takes):
             continue
         c, tx, ty = lay(b1, bi, (0, 0, 1, s['trunkShare']), (0, 0), s['reach'], s['step'])
         out['trunk'][str(i)] = [tx, ty, c]
+    # the in-between sheet: its one factor and each figure's trunk on boar key 1's
+    if btw:
+        lo, hi, st = btw['factorOfBoar']
+        sizes = [fb * (lo + st * i) for i in range(int(round((hi - lo) / st)) + 1)]
+        each = [lay_sized(b1, im, (0, 0, 1, s['trunkShare']), sizes, s['reach'], s['step']) for box, im, _ in takes[btw['sheet']]]
+        f2 = sorted(e[1] for e in each)[len(each) // 2]
+        out['between'] = {'factor': f2, 'eachFactor': [e[1] for e in each], 'trunk': {}}
+        for i, (box, im, _) in enumerate(takes[btw['sheet']]):
+            c, tx, ty = lay(b1, scaled(im, f2), (0, 0, 1, s['trunkShare']), (0, 0), s['reach'], s['step'])
+            out['between']['trunk'][str(i)] = [tx, ty, c]
     # rider key to rider key 1: the chest
     r1 = scaled(riders[0][1], f)
     out['chest'] = {}
@@ -197,8 +217,11 @@ def main():
     lay_ = spec['layers']
     os.makedirs(os.path.join(HERE, 'keys'), exist_ok=True)
     takes = {}
-    for sheet in (lay_['under']['sheet'], lay_['over']['sheet'], lay_['wholeGallop']['sheet']):
+    btw = lay_['under'].get('between')
+    for sheet in (lay_['under']['sheet'], lay_['over']['sheet'], lay_['wholeGallop']['sheet']) + ((btw['sheet'],) if btw else ()):
         takes[sheet] = figures(Image.open(os.path.join(HERE, 'original', sheet)).convert('RGBA'))
+    if btw and len(takes[btw['sheet']]) != len(btw['figures']):
+        stop(f"{btw['sheet']} holds {len(takes[btw['sheet']])} figures, keys.json names {len(btw['figures'])}")
     for part in ('under', 'over', 'wholeGallop'):
         if len(takes[lay_[part]['sheet']]) != len(lay_[part]['figures']):
             stop(f"{lay_[part]['sheet']} holds {len(takes[lay_[part]['sheet']])} figures, keys.json names {len(lay_[part]['figures'])}")
@@ -211,34 +234,50 @@ def main():
     # UNDER: the boar. Its trunk on one column; down, by its hooves.
     boars = takes[lay_['under']['sheet']]
     names_b = lay_['under']['figures']
-    pic, trunk_y, height = {}, {}, {}
-    for i, (name, (box, im, _)) in enumerate(zip(names_b, boars)):
-        pic[name] = scaled(im, fb)
-        tx, ty, _ = fit['trunk'][str(i)]
+    pic, trunk_y, height, factor_of, sheet_of, boxes = {}, {}, {}, {}, {}, {}
+    rows = [(name, im, fit['trunk'][str(i)], fb, lay_['under']['sheet'], box) for i, (name, (box, im, _)) in enumerate(zip(names_b, boars))]
+    if btw:
+        f2 = fit['between']['factor']
+        if max(abs(e / f2 - 1) for e in fit['between']['eachFactor']) > lay_['sameWithin']:
+            stop(f"the in-between sheet's boars are not one size: their factors {fit['between']['eachFactor']}")
+        rows += [(name, im, fit['between']['trunk'][str(i)], f2, btw['sheet'], box) for i, (name, (box, im, _)) in enumerate(zip(btw['figures'], takes[btw['sheet']]))]
+    for name, im, (tx, ty, _), f_, sheet, box in rows:
+        if name == 'unused':
+            continue
+        pic[name] = scaled(im, f_)
         trunk_y[name] = (tx, ty)
         height[name] = pic[name].height
-    planted = lay_['under']['planted']
+        factor_of[name], sheet_of[name], boxes[name] = f_, sheet, box
+    keys_b = sorted(pic, key=lambda n: int(n.rsplit('-', 1)[1]))        # the loop's order
+    if [int(n.rsplit('-', 1)[1]) for n in keys_b] != list(range(1, len(keys_b) + 1)):
+        stop(f'the boar\'s keys are not numbered from 1 without a gap: {keys_b}')
     # in the trunk's own frame (every trunk on key 1's): key n's corner at trunk_y[n]; its lowest hoof at ty + h.
-    drop = {n: -(trunk_y[n][1] + height[n]) for n in planted}            # how far the frame goes down so that hoof meets the line (y = 0)
-    mid = sum(drop.values()) / len(drop)
+    drop = {n: -(trunk_y[n][1] + height[n]) for n in keys_b}             # how far the frame goes down so that its lowest hoof meets the line (y = 0)
+    anchors = lay_['under']['planted']                                   # the keys that stand on the line whatever the others do
+    at = [keys_b.index(n) for n in anchors]
     bob = {}
-    for n in names_b:
-        if n == 'unused':
+    for i, n in enumerate(keys_b):
+        if n in anchors:
+            bob[n] = drop[n]
             continue
-        bob[n] = drop[n] if n in planted else mid
+        b = max(at, key=lambda a: ((a - i) % len(keys_b)) if a != i else -1)      # the anchor before it in the loop
+        a = min(at, key=lambda a: (a - i) % len(keys_b))                          # the anchor after it
+        span, gone = (a - b) % len(keys_b) or len(keys_b), (i - b) % len(keys_b)
+        path = drop[keys_b[b]] + (drop[keys_b[a]] - drop[keys_b[b]]) * gone / span
+        bob[n] = min(path, drop[n])                                      # on the straight path between its two anchors, and never under the line
+    planted = [n for n in keys_b if bob[n] == drop[n]]
     first = names_b[0]
     x1 = cv['footX'] - pic[first].width / 2                              # key 1's own middle on the anchor's column
-    keys_b = [n for n in names_b if n != 'unused']
     place = {}
     for n in keys_b:
         ox = round(x1 + trunk_y[n][0])
         oy = round(cv['footY'] + trunk_y[n][1] + bob[n])
         place[n] = (ox, oy)
         low = oy + height[n]
-        if n in planted and low != cv['footY']:
+        if n in anchors and low != cv['footY']:
             stop(f'{n}: its lowest hoof is at row {low}, the line is {cv["footY"]}')
-        if n not in planted and low >= cv['footY']:
-            stop(f'{n}: a key in flight reaches the line (row {low})')
+        if low > cv['footY'] + 1:
+            stop(f'{n}: its paint reaches under the line (row {low})')
     mean_bob = sum(bob[n] for n in keys_b) / len(keys_b)
 
     # OVER: the rider, where the approved body holds it over the boar, the boar's trunk at the middle of its bob.
@@ -259,9 +298,7 @@ def main():
         place[name] = (round(base[0] + ex), round(base[1] + ey))
         index[name] = {'coins': loose}
 
-    sheet_of = {n: lay_['under']['sheet'] for n in keys_b}
     sheet_of.update({n: lay_['over']['sheet'] for n in names_r if n != 'unused'})
-    boxes = {n: b for n, (b, _, _) in zip(names_b, boars)}
     boxes.update({n: b for n, (b, _, _) in zip(names_r, riders)})
     canv = {}
     for n, (ox, oy) in place.items():
@@ -270,12 +307,22 @@ def main():
             stop(f'{n}: does not fit the canvas ({ox},{oy},{im.width},{im.height})')
         c = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
         c.paste(im, (ox, oy))
+        # dust: a loose fleck of fewer than DUST px of paint (the scaling's own, at a figure's rim) is taken out, and counted
+        px = np.asarray(c).copy()
+        lab, k = ndimage.label(px[..., 3] > ALPHA_MIN)
+        small = [i for i, v in enumerate(ndimage.sum(px[..., 3] > ALPHA_MIN, lab, range(1, k + 1)), 1) if v < DUST]
+        if small:
+            px[np.isin(lab, small)] = 0
+            c = Image.fromarray(px, 'RGBA')
+        index.setdefault(n, {})['dustTakenOut'] = len(small)
         c.save(os.path.join(HERE, 'keys', n + '.png'), optimize=True)
         canv[n] = np.asarray(c)[..., 3] > ALPHA_MIN
         path = os.path.join(HERE, 'original', sheet_of[n])
         index.setdefault(n, {}).update({'sheet': 'original/' + sheet_of[n], 'sheetSha256': sha(path), 'sheetBox': list(boxes[n]),
-                                        'factor': fb if n in keys_b else fr, 'box': [ox, oy, im.width, im.height],
+                                        'factor': factor_of[n] if n in keys_b else fr, 'box': [ox, oy, im.width, im.height],
                                         'layer': 'under' if n in keys_b else 'over'})
+        if n in keys_b:
+            index[n]['overLine'] = cv['footY'] - (oy + im.height)        # how far its lowest paint hangs over the anchor's line
     json.dump({'canvas': cv, 'keys': index}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
 
     # layers.json: the seat and where it rides
@@ -300,7 +347,7 @@ def main():
     }
     json.dump(layers, open(os.path.join(HERE, 'layers.json'), 'w'), indent=1)
     print(len(place), 'keys written; boar factor', fb, 'rider factor', fr, '; trunk bob (canvas px)', {n: round(bob[n] - mean_bob, 1) for n in keys_b},
-          '; seat', seat, '; lowest paint over the line', {n: cv['footY'] - (place[n][1] + height[n]) for n in keys_b})
+          '; seat', seat, '; lowest paint over the line', {n: cv['footY'] - (place[n][1] + height[n]) for n in keys_b}, '; on the line', planted)
 
 
 if __name__ == '__main__':

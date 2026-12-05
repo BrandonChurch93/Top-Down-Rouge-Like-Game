@@ -8,124 +8,281 @@
   "Run": 3.2,
   "Sprint": 4.4
  },
- "held": "rider-rest-1",
+ "ride": [
+  "rider-ride-1",
+  "rider-ride-2"
+ ],
  "shown": [
-  "rider-rest-1",
+  "rider-ride-1",
   "rider-knife-tell-3"
  ],
  "boarKeys": [
   "move-1",
   "move-2",
   "move-3",
-  "move-4"
+  "move-4",
+  "move-5",
+  "move-6",
+  "move-7",
+  "move-8"
  ],
- "planted": [
-  "move-2",
-  "move-4"
+ "onTheLine": [
+  "move-3",
+  "move-6",
+  "move-7",
+  "move-8"
  ],
+ "hoofWidthWidePx": 14.77,
+ "keysASecondForOneHoofWidth": 17.3,
  "layers": {
   "over": "rider",
   "under": "move",
   "seat": [
    572.8,
-   625.8
+   624.8
   ],
   "saddle": {
    "move-1": [
     572.8,
-    625.8
+    625.1
    ],
    "move-2": [
     572.8,
-    629.5
+    627.0
    ],
    "move-3": [
     572.8,
-    625.8
+    628.9
    ],
    "move-4": [
     572.8,
-    622.0
+    627.0
+   ],
+   "move-5": [
+    572.8,
+    625.1
+   ],
+   "move-6": [
+    572.8,
+    621.6
+   ],
+   "move-7": [
+    572.8,
+    621.4
+   ],
+   "move-8": [
+    572.8,
+    622.1
    ]
   },
   "back": {
    "move-1": [
     572.8,
-    625.8
+    626.2
    ],
    "move-2": [
     572.8,
-    640.8
+    633.7
    ],
    "move-3": [
     572.8,
-    625.8
+    641.2
    ],
    "move-4": [
     572.8,
-    610.8
+    633.7
+   ],
+   "move-5": [
+    572.8,
+    626.2
+   ],
+   "move-6": [
+    572.8,
+    612.2
+   ],
+   "move-7": [
+    572.8,
+    611.2
+   ],
+   "move-8": [
+    572.8,
+    614.2
    ]
   },
   "riderFollows": 0.25,
   "how": "Canvas px of keys.json's canvas, measured by cut-keys.py. `seat`: the middle of the paint that the rider's first key and the boar's first key share, the boar's trunk at the middle of its rise and fall; every rider key is cut with its chest laid over the first key's, so the point is one for all of them. `saddle`: where the seat rides over each boar key, the seat moved by `riderFollows` of that key's trunk's rise and fall (the lead, Dec 5, 2026, 4:27 AM MT: `let the rider's layer ride a smooth saddle path of a pixel or two`). `back`: the trunk's whole rise and fall at each key, for the reader; the boar's trunk lies on one column in every key, so the points differ down only. The boar's planted keys stand with their own lowest hoof on the anchor's line."
  },
  "seam": {
-  "rider-rest-1": {
+  "rider-ride-1": {
    "move-1": {
     "riderEdgeOverBoarPx": 0,
     "pieces": 3,
-    "sharedPaintPx": 17605,
-    "groundShutInBetweenPx": 140,
-    "itsLargestPiecePx": 94
+    "sharedPaintPx": 17351,
+    "groundShutInBetweenPx": 173,
+    "itsLargestPiecePx": 171
    },
    "move-2": {
     "riderEdgeOverBoarPx": 0,
     "pieces": 3,
-    "sharedPaintPx": 14971,
+    "sharedPaintPx": 16800,
     "groundShutInBetweenPx": 0,
     "itsLargestPiecePx": 0
    },
    "move-3": {
     "riderEdgeOverBoarPx": 0,
     "pieces": 3,
-    "sharedPaintPx": 17184,
-    "groundShutInBetweenPx": 189,
-    "itsLargestPiecePx": 177
+    "sharedPaintPx": 14757,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
    },
    "move-4": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 16201,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   },
+   "move-5": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 16944,
+    "groundShutInBetweenPx": 233,
+    "itsLargestPiecePx": 216
+   },
+   "move-6": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 20840,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   },
+   "move-7": {
     "riderEdgeOverBoarPx": 0,
     "pieces": 3,
     "sharedPaintPx": 21099,
     "groundShutInBetweenPx": 16,
     "itsLargestPiecePx": 11
+   },
+   "move-8": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 20127,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   }
+  },
+  "rider-ride-2": {
+   "move-1": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 19867,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   },
+   "move-2": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 19030,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   },
+   "move-3": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 16765,
+    "groundShutInBetweenPx": 58,
+    "itsLargestPiecePx": 37
+   },
+   "move-4": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 18277,
+    "groundShutInBetweenPx": 7,
+    "itsLargestPiecePx": 6
+   },
+   "move-5": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 19376,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   },
+   "move-6": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 23391,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   },
+   "move-7": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 23652,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   },
+   "move-8": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 22689,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
    }
   },
   "rider-knife-tell-3": {
    "move-1": {
     "riderEdgeOverBoarPx": 0,
     "pieces": 3,
-    "sharedPaintPx": 23615,
-    "groundShutInBetweenPx": 0,
-    "itsLargestPiecePx": 0
+    "sharedPaintPx": 23292,
+    "groundShutInBetweenPx": 1,
+    "itsLargestPiecePx": 1
    },
    "move-2": {
     "riderEdgeOverBoarPx": 0,
     "pieces": 3,
-    "sharedPaintPx": 20064,
-    "groundShutInBetweenPx": 112,
-    "itsLargestPiecePx": 54
+    "sharedPaintPx": 22219,
+    "groundShutInBetweenPx": 1,
+    "itsLargestPiecePx": 1
    },
    "move-3": {
     "riderEdgeOverBoarPx": 0,
     "pieces": 3,
-    "sharedPaintPx": 23037,
-    "groundShutInBetweenPx": 0,
-    "itsLargestPiecePx": 0
+    "sharedPaintPx": 19790,
+    "groundShutInBetweenPx": 138,
+    "itsLargestPiecePx": 72
    },
    "move-4": {
     "riderEdgeOverBoarPx": 0,
     "pieces": 3,
+    "sharedPaintPx": 21407,
+    "groundShutInBetweenPx": 25,
+    "itsLargestPiecePx": 25
+   },
+   "move-5": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 22717,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   },
+   "move-6": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 27096,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   },
+   "move-7": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
     "sharedPaintPx": 27377,
+    "groundShutInBetweenPx": 0,
+    "itsLargestPiecePx": 0
+   },
+   "move-8": {
+    "riderEdgeOverBoarPx": 0,
+    "pieces": 3,
+    "sharedPaintPx": 26303,
     "groundShutInBetweenPx": 0,
     "itsLargestPiecePx": 0
    }
@@ -163,36 +320,58 @@
    "replaySha256": "cef60ff79573a65920ccca364caa5409a4e378f9d19af4181a5aed3f048e07ec",
    "secondRideEqual": true,
    "cell": [
-    306,
+    246,
     212
    ],
    "stepPx": 4.267,
-   "slide": {
-    "move-2": {
-     "ticks": 5,
-     "first": 6,
-     "last": 10,
-     "px": 17.0,
-     "L": 0.212
+   "slide": [
+    {
+     "keys": [
+      "move-3"
+     ],
+     "ticks": 6,
+     "first": 11,
+     "last": 16,
+     "rangePx": 21.0,
+     "rangeL": 0.263,
+     "netPx": 21.0,
+     "inKeyPx": [
+      21.0
+     ]
     },
-    "move-4": {
-     "ticks": 5,
-     "first": 17,
-     "last": 21,
-     "px": 17.0,
-     "L": 0.212
+    {
+     "keys": [
+      "move-6",
+      "move-7",
+      "move-8"
+     ],
+     "ticks": 16,
+     "first": 28,
+     "last": 43,
+     "rangePx": 33.5,
+     "rangeL": 0.419,
+     "netPx": 33.5,
+     "inKeyPx": [
+      18.0,
+      21.0,
+      17.0
+     ]
     }
-   },
+   ],
    "hoofOverLinePx": {
     "move-1": 9,
-    "move-2": 0,
-    "move-3": 2,
-    "move-4": 0
+    "move-2": 9,
+    "move-3": 0,
+    "move-4": 6,
+    "move-5": 2,
+    "move-6": 0,
+    "move-7": 0,
+    "move-8": 0
    },
    "drawn": [
     [
      141,
-     144
+     145
     ]
    ]
   },
@@ -226,48 +405,88 @@
    "replaySha256": "ba8f3816c157d54b2db9e260e97e5fc9523541b5651ac360ea923175397427a5",
    "secondRideEqual": true,
    "cell": [
-    369,
+    296,
     256
    ],
    "stepPx": 5.144,
-   "slide": {
-    "move-2": {
-     "ticks": 5,
-     "first": 6,
-     "last": 10,
-     "px": 21.0,
-     "L": 0.218
+   "slide": [
+    {
+     "keys": [
+      "move-3"
+     ],
+     "ticks": 6,
+     "first": 11,
+     "last": 16,
+     "rangePx": 26.0,
+     "rangeL": 0.27,
+     "netPx": 26.0,
+     "inKeyPx": [
+      26.0
+     ]
     },
-    "move-4": {
-     "ticks": 5,
-     "first": 17,
-     "last": 21,
-     "px": 21.0,
-     "L": 0.218
+    {
+     "keys": [
+      "move-6",
+      "move-7",
+      "move-8"
+     ],
+     "ticks": 16,
+     "first": 28,
+     "last": 43,
+     "rangePx": 40.7,
+     "rangeL": 0.422,
+     "netPx": 40.7,
+     "inKeyPx": [
+      21.0,
+      26.0,
+      20.5
+     ]
     }
-   },
+   ],
    "hoofOverLinePx": {
     "move-1": 11,
-    "move-2": 0,
-    "move-3": 3,
-    "move-4": 0
+    "move-2": 11,
+    "move-3": 0,
+    "move-4": 7,
+    "move-5": 3,
+    "move-6": 0,
+    "move-7": 0,
+    "move-8": 0
    },
    "drawn": [
     [
      170,
-     173
+     174
     ]
    ]
   }
  },
  "sheets": [
   {
-   "file": "Dusk Knight - The Fox Plunder-Rider, two layers at the run, the boar's gallop under one held rider key tick by tick in the game's own motion on land 1's floor, wide and upright phone at 100 percent on main 739c642a - 3056x2112.jpg",
-   "bytes": 2314955
+   "file": "Dusk Knight - The Fox Plunder-Rider, eight boar keys under the riding clip tick by tick in the game's own motion on land 1's floor, wide window at 100 percent on main 739c642a - 2072x2192.jpg",
+   "bytes": 1921978
   },
   {
-   "file": "Dusk Knight - The Fox Plunder-Rider, the seam of the two layers, two rider keys over the boar's four gallop keys at 300 percent of the wide window on land 1's floor on main 739c642a - 2576x1812.jpg",
-   "bytes": 1503760
+   "file": "Dusk Knight - The Fox Plunder-Rider, eight boar keys under the riding clip tick by tick in the game's own motion on land 1's floor, upright phone at 100 percent on main 739c642a - 2472x2352.jpg",
+   "bytes": 2302029
+  },
+  {
+   "file": "Dusk Knight - The Fox Plunder-Rider, the seam over the four in-between boar keys, two rider keys at 300 percent of the wide window on land 1's floor on main 739c642a - 2576x1796.jpg",
+   "bytes": 1474408
+  }
+ ],
+ "clips": [
+  {
+   "file": "out/work/bodies-q4/fox/Dusk Knight - The Fox Plunder-Rider at the run, eight boar keys under the riding clip, 3 s in the game's own motion on land 1's floor, wide window at 100 percent on main 739c642a - 1920x256.mp4",
+   "bytes": 634921,
+   "frames": 180,
+   "differentFrames": 180
+  },
+  {
+   "file": "out/work/bodies-q4/fox/Dusk Knight - The Fox Plunder-Rider at the run, eight boar keys under the riding clip, 3 s in the game's own motion on land 1's floor, upright phone at 100 percent on main 739c642a - 1178x318.mp4",
+   "bytes": 656145,
+   "frames": 180,
+   "differentFrames": 180
   }
  ],
  "quality": 92
