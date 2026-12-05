@@ -1,5 +1,24 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 134, HANDED IN (11:55 AM MT, Dec 5, 2026): the lead's mails of 11:40 and 11:46 AM MT laid; rev 133 is taken for T48; this rev rides the round after it unless the lead takes it
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- `agent/phase2-map` f82b841de1a2aa5cb3419b9b0106f07d1cbb3730 (OWED rev 134, written 11:50 AM, pushed 11:55 AM MT): one commit over rev 133 dcc7caaae4d9ff74fc84ebe9b0dd25db85c78ce5, `work/OWED.md` alone. It holds main 1fe21cdc332245c9fd7e1812825e96689e230025; no merge, no fetch.
+- NOT RUN for rev 134: `npm test`, tsc, the build (the lead: no whole run for a rev of the list alone). No still, sheet, crop or page looked at. The list is written by my script, which ended with exit 0.
+- COUNTS of rev 134 (MEASURED by the script that writes the list): 903 open of 1,631 ids; 1 closed, 3 new (O1629 to O1631), 3 moved, all to nothing.
+- BY WAIT (MEASURED, the same script): nothing 334, the lead 239, another owner 188, not owed 62, Brandon 57, UNKNOWN 13, CONTRACT 4 8, the data 2.
+- TAKEN FOR T48 by the lead's mail of 11:46 AM MT (STATED): OWED rev 133 dcc7caaae4d9ff74fc84ebe9b0dd25db85c78ce5, in place of LAND1's fourth cut, which it holds (MEASURED by `git merge-base --is-ancestor`). PARTS 5 IS NOT IN THE CUT: the lead's ruling changed, the trial making the packs and the two tables anew on the joined tree; PARTS 5 rides the round after T48 as ONE child on T48's landed main, whose sha the lead mails at the landing (O1430). No child is made at the cut.
+- LAID: the lead's mails of 11:40 AM and 11:46 AM MT, quoted on each row they name. Every line of the code and of the plan they name is the lead's reading or the second eye's, STATED, and not read by me, but one: `edgeBands` at l.227 of `src/ui/compose.ts` on main, MEASURED by `git show`.
+- THE THREE LOOKS OF REV 133, THEIR OWNERS NAMED BY THE LEAD: O1622 is from now the empty gold plate alone, the chests' edge marker whose picture is never drawn (the apps' builder, first ten minutes, next round; to nothing); the boxes with a chevron are added to O1371, which held their colour: they read as a button (the apps' builder, first ten minutes, next round); O1624 the red band at a boss's warning is the second screens' helper's, ordered by the lead, not the apps' builder's as I picked (to nothing).
+- CLOSED: O1623, the lane's look, by the lead's ruling: no fault of the build.
+- NEW: O1629 a picture owed for the elites' edge marker (the kit's builder, not of the first); O1630 a lane has no sign of its way, the approved picture's chevron and arrowhead not drawn (the marks' painter, who says first whether a line of the plan names them); O1631 a dark spike from an outlined numeral to the bar above it (the second screens' helper, ordered by the lead, first ten minutes, next round).
+- RULED by the mail of 11:46 AM: O1625, the typed number of the weapons' recipes, is not the data's as I placed it in rev 133: the weapons' builder's own, owed for no round (to nothing). O1630: the marks' painter answered the lead, as the lead has it: the chevrons are of the plan and are built red first with a sheet to the lead first, the arrowhead is not of the plan; that answer is not among my mails.
+- ON O1628: the lead's own words of the gates of the lands after the first and of the closing of O1621; so the ruling by which rev 133 closed O1621 is now among my mails.
+- MAILED, once, low, each its rows that wait on nothing: the apps' builder (O1622, O1371); the second screens' helper (O1624, O1631); the kit's builder (O1629); the marks' painter (O1630); the weapons' builder (O1625).
+- FAULTS OF MINE, in mails and not in the list: the hand-in mail of rev 133 said 19 mails of owners and the lead's three, where 16 and the lead's three were laid (said to the lead in one line); that line was stamped 11:41 AM MT with no read of the clock, which read 11:40 AM MT just after.
+- PICKS in rev 134: none. A pick of rev 133 undone by the lead: O1625's wait on the data.
+- NOT DONE: the child of PARTS 5, which now waits on T48's landed main (O1430); the weapons' helper's lesser list and the iPad's stills, which are to come; the reports pushed since the fetch of 9:53 AM MT are not read.
+
 ## OWED rev 133, HANDED IN (11:40 AM MT, Dec 5, 2026), AND REV 131 AND REV 132 WITH IT: the owners' mails of 11:28 to 11:33 AM MT laid; it rides the round after T48 unless the lead takes it
 
 - `src/data/MANIFEST.json`: NOT MOVED by me.
