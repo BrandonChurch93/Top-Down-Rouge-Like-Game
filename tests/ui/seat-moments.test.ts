@@ -200,6 +200,8 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     const windows = new Set<string>();
     const smaller: string[] = [];
     let least = 1;
+    /** The reading of the sizes (the lead's ask of Dec 5, 2026, 10:07 AM MT): by window, icon and plate height, the socket's width, the icon's greatest side in it and its height as laid today, in px of the family's own window. */
+    const sizes = new Map<string, string>();
     for (const held of walked) {
       const name = `${held.screen}/${held.name}`;
       asked.clear();
@@ -244,6 +246,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
         const icon = drawn[at + 1];
         if (icon === undefined || icon.label === RULE || isA(icon, pixi.Text)) faults.push(`${who}: no icon drawn after the socket`);
         else if (isA(icon, pixi.Sprite) && !within({ x: icon.x, y: icon.y, width: icon.width, height: icon.height }, laid.seat, WHOLE_PX)) faults.push(`${who}: the icon is not inside the socket`);
+        if (icon !== undefined && item.icon !== undefined) sizes.set(`${held.file.shape}, ${item.icon.piece.part} on ${plate.piece?.part ?? ''} ${on.height.toFixed(1)} px high`, `socket ${laid.seat.width.toFixed(1)} px, icon ${Math.max(icon.width, icon.height).toFixed(1)} px in it, ${item.icon.h.toFixed(1)} px as laid today`);
         const text = drawn.find((node, i) => i > at && node.label === `word:${item.text}`);
         if (text === undefined) { faults.push(`${who}: no word drawn after the socket`); continue; }
         const box: Rect = { x: text.x, y: text.y, width: text.width, height: text.height };
@@ -286,6 +289,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
       painter.destroy();
     }
     console.log(`the seat (${whose}): ${walked.length} files of ${[...windows].sort().join(', ')}; ${count.plates} buttons seated in ${count.files} files, ${count.lines} lines under a word, ${count.led} of them moved with their word by the rule, ${count.parted} of those parted from it at their own room's end; ${count.moved} words moved from their own middle, ${count.smaller} words made smaller by the seat (the least to ${least.toFixed(3)} of its size today), ${count.smallerToday} already made smaller today; ${faults.length} faults`);
+    for (const [where, size] of [...sizes].sort()) console.log(`the seat: SIZE ${where}: ${size}`);
     for (const line of smaller) console.log(`the seat: SMALLER ${line}`);
     for (const line of faults.slice(0, 40)) console.log(`the seat: FAULT ${line}`);
     expect(windows.size).toBe(4);
