@@ -30,6 +30,7 @@ import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, 
 import type { GiveWay } from './give-way';
 import { inPaintedMark, markOutsetL } from './in-mark';
 import { wallCut } from './wall-clip';
+import { WALL_FOOT_FORM } from './wall-foot';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
 import { bodyTopL } from '../../world/bodies/top';
@@ -1406,8 +1407,9 @@ export class SceneModel {
    *    x) runs from corner to corner, and its round ends lie in what the other covers.
    *  - Along a way that is open (the Bridge along x: Bounds, null), the wall runs the picture's stretch and
    *    its own depth past each edge of it: its ends are never in the picture.
+   * `form`: the items' form; the walls themselves say none, their feet the foot's (wall-foot.ts, R116).
    */
-  private mapWalls(b: Bounds, view: State['view'], cx: number, cy: number, hw: number, hh: number): void {
+  private mapWalls(b: Bounds, view: State['view'], cx: number, cy: number, hw: number, hh: number, form: string): void {
     const d = mapWallDepths(b, view, this.wallDepths);
     const left = cx - hw;
     const right = cx + hw;
@@ -1416,23 +1418,24 @@ export class SceneModel {
     // The walls along y (a bound of x), then those along x over their ends.
     const y0 = b.y0 ?? top - d.x0;
     const y1 = b.y1 ?? bottom + d.x1;
-    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b, b.x0 - d.x0 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x0 / 2);
-    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b, b.x1 + d.x1 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x1 / 2);
+    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b, form, b.x0 - d.x0 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x0 / 2);
+    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b, form, b.x1 + d.x1 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x1 / 2);
     if (b.y0 !== null && top < b.y0) {
       const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y0);
       const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y0);
-      this.mapWall(MAP_WALL_IDS.y0, b, (x0 + x1) / 2, b.y0 - d.y0 / 2, (x1 - x0) / 2, 0, d.y0 / 2);
+      this.mapWall(MAP_WALL_IDS.y0, b, form, (x0 + x1) / 2, b.y0 - d.y0 / 2, (x1 - x0) / 2, 0, d.y0 / 2);
     }
     if (b.y1 !== null && bottom > b.y1) {
       const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y1);
       const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y1);
-      this.mapWall(MAP_WALL_IDS.y1, b, (x0 + x1) / 2, b.y1 + d.y1 / 2, (x1 - x0) / 2, 0, d.y1 / 2);
+      this.mapWall(MAP_WALL_IDS.y1, b, form, (x0 + x1) / 2, b.y1 + d.y1 / 2, (x1 - x0) / 2, 0, d.y1 / 2);
     }
   }
 
-  private mapWall(id: number, b: Bounds, x: number, y: number, hx: number, hy: number, r: number): void {
+  private mapWall(id: number, b: Bounds, form: string, x: number, y: number, hx: number, hy: number, r: number): void {
     const it = this.item('solid', id, x, y, r);
     it.look = MAP_WALL;
+    it.form = form;
     it.x2 = hx;
     it.y2 = hy;
     // The legal ground itself, for the wall's painter (kinds.ts, DrawItem.bounds; kit/REQUESTS.md R80): the
@@ -1592,6 +1595,16 @@ export class SceneModel {
       ground.lordRing = ring;
     }
 
+    // The feet of a walled map's walls (wall-foot.ts; kit/REQUESTS.md R116; the lead's order of Dec 4, 2026,
+    // 8:22 PM MT): each wall the picture reaches listed once more, the same item with the foot's form, "AFTER
+    // the ground and BEFORE the danger marks". Its painter lays the wall's cast shade and the small things at
+    // its foot (src/world/floors/walls.ts), which a mark at the foot lies over; the wall above stays where it
+    // is, over the marks (below, R99).
+    // PICK (the row names the two ends and no place among the floor's own things between them): right after
+    // the ground, as the floor's paint: under a solid that lies flat, a prop, a boss's ring, a lord's props
+    // and every splash. To undo: move this one line down.
+    if (state.field.bounds !== undefined) this.mapWalls(state.field.bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach, WALL_FOOT_FORM);
+
     // The solid props near the view (the window the field keeps: src/sim/contract/README.md, "The solids").
     // They do not move: no place between two ticks.
     // A solid that stands (kinds.ts, STANDING_SOLIDS) is not listed here: it is kept for the bodies' order
@@ -1743,7 +1756,7 @@ export class SceneModel {
     // PICK (the ruling names no place among the things over the floor): under the gems, the gold, the
     // pickups and the chests, which lie on the legal ground and are never to be hidden by its edge. To undo:
     // move this block.
-    if (bounds !== undefined) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach);
+    if (bounds !== undefined) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach, '');
     for (let pass = 0; pass < EDGE_PASSES.length; pass++) {
       for (const so of edge) {
         if (so.class !== EDGE_PASSES[pass]) continue;
