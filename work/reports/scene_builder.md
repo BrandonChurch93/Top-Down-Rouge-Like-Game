@@ -3,6 +3,83 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## R116, THE FEET OF A MAP'S WALLS UNDER THE DANGER MARKS, FOR T44 (written Dec 4, 9:18 PM MT by my clock)
+
+THE SHA: agent/scene-r116 `d9197d46eda785e2800872291f7f9bee8ddbf9fa`, three commits over my R124 head
+9b1c7fc6db1c868a9ff1759fc68fc3bd659c451f (TAKEN; that was less work than a branch over the main t43 leaves, which
+did not stand yet). It holds 425af596 and the cut af162fd8; not the doc commit 2e2aa8ec (addendum 029 alone).
+src/data/MANIFEST.json not moved by me.
+
+### What it holds
+- c4c25b51f81817c5cd17bc46068d5d981d0cad1f: each wall of a map is listed ONCE MORE, the same item with the form
+  `foot`, right after the ground and before the danger marks; the walls above stay where they were (form ''); no
+  order is turned for a strip. src/scenes/level/wall-foot.ts (`WALL_FOOT_FORM`, `isWallFoot`), model.ts
+  (`mapWalls(..., form)`), table.ts layItem (a foot is handed to a painter of the form `foot` alone: never to the
+  wall's painter of every form, and it has no stand-in). tests/scenes/level/wall-foot.test.ts, 7 tests; three older
+  tests of mine now leave the feet out of what they call a wall or an edge (edge-order, map-walls, mark-under-edge).
+- 42e089ef5ddc1902fecaf3f7d9a4fa921ed098b0: LENT (the lead, 8:34 PM, with the floors builder's yes of 8:36 PM):
+  tests/world/floors/walls.test.ts l.254 to l.256, in the truer form: for each side one item of the walls' own form
+  AND one of the form MAP_WALL_FOOT. Nothing else of that file.
+- d9197d46: the dev page's state `loadWallFoot` and src/scenes/level/dev/wall-foot-still.mjs (the proof's maker).
+- THE WORD `foot` IS SAID TWICE: the floors' keeper (tests/world/floors/walls.test.ts l.465) lets no code of src/ but
+  solids.ts name the walls' file, so the scene says 'foot' itself and my test holds it to the floors' MAP_WALL_FOOT.
+- PICK, one new (model.ts, the listing of the feet): the order names the two ends (after the ground, before the
+  danger marks) and no place among the floor's own things between them: right after the ground item, so under flat
+  solids, props, a boss's ring, a lord's props and splashes. To undo: move the block down.
+
+### MEASURED
+- RED FIRST: tests/scenes/level/wall-foot.test.ts before the build 3 failed of 7 (out/work/scene/r116-red2.json; a
+  first red, 6 of 7, r116-red1.json, was the word missing and proves less), then 7 of 7 (r116-1.json).
+- ANOTHER PART'S RED FOUND AND CURED: tests/world/floors/walls.test.ts 2 failed with the first build
+  (r116-quick2.json): l.465 cured on my side (no import of the floors' file), l.254 by the loan. Then 21 of 21.
+- THE QUICK LIST on the tip: `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/world/floors`:
+  92 files, 603 passed, 0 failed (r116-quick3.json); tsc 0.
+- THE WHOLE RUN on d9197d46, `nice -n 15 npm test; nice -n 15 npm run build`, 8:40:24 to 9:17:46 PM: 1126 files,
+  1123 passed, 3 failed; 17665 tests passed, 5 failed, 6 expected fail, 79 skipped, 15 todo; build exit 0, dist
+  3655 files, 114100558 B. THE 3 RED FILES ARE THE CUT'S OWN, the same as on 9b1c7fc6: tests/ui/words-made.test.ts
+  (3), tests/world/sheets/held.test.ts (1), tests/world/sheets/passed.test.ts (1). No "No space left" in the log:
+  the run crossed the lead's window of 8:42 to 8:43:40 PM and reads whole.
+  BESIDE THE RUN, said plainly: I read files, wrote two drafts under out/work/ (git ignores it), deleted old
+  stills of mine under out/work/scene/ and /tmp/gate-wt/out/ (about 2.8 GB freed, at 8:59 PM) and one `git fetch`
+  at the start. No edit of the tree, no second run.
+- PICKS: 129 under src/scenes/level/ and tests/scenes/level/ (`node tools/picks.mjs`, then
+  `git checkout -- work/PICKS.md`); 128 at 9b1c7fc6.
+
+### THE PROOF (out/work/scene/r116/, made by wall-foot-still.mjs; software drawing; a dev page's state, no ride)
+The state: bounds of the Courtyard's size laid by hand on the demo state, the upper wall a quarter of the view's
+height over the middle; a live ring at its foot on the left, a lane in its tell along the face on the right. Three
+cells: BEFORE (the foot painted by nothing: the picture before R116); the RED CONTROL (the foot laid with the wall
+above, over the marks); NOW. The script FAILS where two cells are the same picture, where no foot is painted and
+where the foot and a mark do not overlap. The modes are set by the register of src/world/ on the page alone.
+MEASURED, each window at 100 percent ("seen" = px of the foot's own stretch under a mark where the mark shows):
+
+| window | foot px | foot and mark | mark seen NOW | under the control | now vs control |
+|---|---|---|---|---|---|
+| wide | 7269 | 2794 | 2788 | 1145 | 2803 px differ, most 176 of 255 |
+| ipad | 9388 | 3857 | 3850 | 1468 | 3855 px, most 42 |
+| phoneUpright | 1119 | 721 | 711 | 343 | 1735 px, most 141 |
+| phoneSideways | 12619 | 6007 | 5997 | 2648 | 6043 px, most 139 |
+
+THE ONE LINE: in each of the four windows a mark at the foot lies over the shade and the small things: 2788 of 2794
+(wide), 3850 of 3857 (ipad), 711 of 721 (phoneUpright), 5997 of 6007 (phoneSideways) px of foot-under-mark show the
+mark, against 1145, 1468, 343 and 2648 with the foot laid over. The few px not counted: STATED, my guess, the
+mark's strength rounds to no change there; not measured further.
+Wide: before against now 7022 px differ; foot under against foot over with NO marks 0 px (the foot alone is the same
+picture in both places). PhoneUpright: the same 958 px, so something of the floor crosses the foot there (STATED,
+my guess: the demo's ring band).
+SEEN BY ME in wide-PAIR.png and phoneUpright-PAIR.png: BEFORE, the wall with no shade and no stones at its foot;
+CONTROL, a dark band of shade and small stones and flowers lie over the upper part of the marks along the face;
+NOW, the shade and the stones lie under the marks, the lane's red and its pale edge unbroken at the face.
+FAULTS SEEN, none of them R116's: the ring's far part shows past the wall's top as a dark arc in the dusk beyond
+(the dev mark carries no walls' clip; R99's own behaviour); demo bodies and their health bars stand across the wall;
+the demo's grey ring band crosses the picture; a painted gate stands in the wall's run.
+
+### NOT DONE
+- No ride and no still of a real map: the proof is the dev page's state.
+- The draw calls with a pulse live before and after R124 at the cap rows, and markOver's cost in the new way: owed,
+  with the piece after.
+- The worst step of a real ride with the made flash beside the stored frames (the lead, 9:17 PM): owed.
+
 ## R124 AND markOver, ONE HAND-IN FOR T44 (written Dec 4, 8:26 PM MT by my clock)
 
 THE SHA: agent/scene-r124 `9b1c7fc6db1c868a9ff1759fc68fc3bd659c451f` = R124 `52ffa16c0f89cb96c75d2da809be7897809959d1`
