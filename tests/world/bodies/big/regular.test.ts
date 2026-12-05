@@ -81,16 +81,24 @@ describe('the regular Battering Rammer\'s keys', () => {
     expect(Number(/^(\d+)/.exec(regular.rows.find((r) => r[0] === 'Move')![1]!)![1])).not.toBe(sets['move']!.length);
   });
 
-  it('names a file that exists for every frame: every key with its outline pair and its flash, each from a sheet of the tool', () => {
+  // THE FLASH IS NO FRAME OF THE PART (the lead's order of Dec 5, 2026, 3:53 AM MT, after T46's main 5c604899: the
+  // draw makes a key's white shape from the key's own frame, src/world/bodies/flash.ts, flashFrom): part.json
+  // names the key and its outline pair alone; `flash/<key>.png` stays in assets-src/, written by derive.py.
+  it('names a file that exists for every frame: every key with its outline pair and no flash, each from a sheet of the tool', () => {
     const names = part.frames.map((f) => f.name);
     expect(new Set(names).size).toBe(names.length);
-    const keys = names.filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
+    expect(names.filter((n) => n.startsWith('flash-'))).toEqual([]);
+    expect(part.frames.map((f) => f.file).filter((f) => f.startsWith('flash/'))).toEqual([]);
+    const keys = names.filter((n) => !n.startsWith('edge-'));
     expect(keys.slice().sort()).toEqual(Object.keys(index.keys).sort());
-    for (const k of keys) for (const p of ['edge-', 'flash-']) expect(names, k).toContain(`${p}${k}`);
-    expect(names).toHaveLength(keys.length * 3);
+    for (const k of keys) {
+      expect(names, k).toContain(`edge-${k}`);
+      expect(existsSync(join(PART, 'flash', `${k}.png`)), `flash/${k}.png`).toBe(true);
+    }
+    expect(names).toHaveLength(keys.length * 2);
     for (const f of part.frames) {
       expect(existsSync(join(PART, f.file)), f.file).toBe(true);
-      const key = f.name.replace(/^(edge|flash)-/, '');
+      const key = f.name.replace(/^edge-/, '');
       expect(f.from, f.name).toBe(index.keys[key]!.sheet);
       expect(existsSync(join(PART, f.from)), f.from).toBe(true);
     }

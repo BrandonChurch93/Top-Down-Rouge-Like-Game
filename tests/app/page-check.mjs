@@ -33,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -939,6 +939,140 @@ try {
         await still(page, `${name}--world_map--focus_last_land--bound`);
       }
       say(faults.length === 0, `${name}: map: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
+    }
+  }
+  // A FINGER ON A LIST THAT SCROLLS (the lead's ruling of Dec 5, 2026, 4:14 AM MT, and 4:45 AM: "on touch, inside
+  // a list that scrolls, a press on a control does not act at the press: it acts at the release if the finger has
+  // not moved past a small threshold (a tap), and a finger that moves past it drags the list and picks nothing.
+  // Outside a scrolling list and with a mouse nothing changes"): the World Map of the two phones, where the lands
+  // are a list (upright) and a map that pans (sideways). A land picked changes the screen's moment.
+  if (only === null || only === 'taps') {
+    for (const [name] of windows) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: true });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const open = () => page.evaluate(async () => {
+        await window.showcase.ready;
+        const g = window.game;
+        // The Title is drawn between, so the map opens as it first opens: a place moved before is not kept (src/app/game.ts, refresh).
+        g.openScreen('title');
+        await g.draw();
+        g.openLive('world_map', 'realm_save_a');
+        await g.draw();
+        return { screen: g.screen(), all: g.controls().map((c) => ({ ...c })), touch: g.core.window().touch === true, size: [g.layout().widthPx, g.layout().heightPx] };
+      });
+      /** The screen and where every land stands, after a picture. */
+      const stands = () => page.evaluate(async () => {
+        const g = window.game;
+        await g.draw();
+        return { id: g.screen().id, moment: g.screen().moment, lands: Object.fromEntries(g.controls().filter((c) => c.id.startsWith('menu.map.land.')).map((c) => [c.id, [Math.round(c.x), Math.round(c.y)]])) };
+      });
+      /** A pointer's event at a point of the canvas, in the canvas's pixels: a finger's unless told a mouse's. */
+      const pointer = (type, at, by = 'touch') => page.evaluate(({ type, at, by }) => {
+        const canvas = document.getElementById('stage');
+        const r = canvas.getBoundingClientRect();
+        const target = type === 'pointerdown' ? canvas : window;
+        target.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: by, button: 0, clientX: r.left + (at.x / canvas.width) * r.width, clientY: r.top + (at.y / canvas.height) * r.height, bubbles: true, cancelable: true }));
+      }, { type, at, by });
+      const listed = await open();
+      // A window of no touch has no finger (the computer); a window whose lands all stand in sight has no list that scrolls.
+      if (!listed.touch) { await context.close(); continue; }
+      const seen = listed.all.filter((c) => c.enabled && c.id.startsWith('menu.map.land.'));
+      const scrolls = listed.all.some((c) => !c.enabled && c.id.startsWith('menu.map.land.'));
+      // The land a press picks: the first in sight whose pick, by the tool's door, changes the moment.
+      let land = null;
+      let picked = null;
+      for (const c of seen) {
+        await open();
+        const moment = await page.evaluate(async (id) => { const g = window.game; g.pressControl(id); await g.draw(); return g.screen().moment; }, c.id);
+        if (moment !== listed.screen.moment) { land = c; picked = moment; break; }
+      }
+      say(listed.screen.id === 'world_map' && land !== null, `${name}: taps: the World Map shows ${seen.length} lands in sight and a press of one picks it (the moment ${listed.screen.moment} becomes ${picked}): ${land?.id}`);
+      if (land === null) { await context.close(); continue; }
+      const mid = { x: land.x + land.width / 2, y: land.y + land.height / 2 };
+      /** The map opened anew: the land stands where it first stood (else the points below are not the land's). */
+      const anew = async () => { const o = await open(); const c = o.all.find((k) => k.id === land.id); if (c === undefined || c.x !== land.x || c.y !== land.y || !c.enabled) say(false, `${name}: taps: the map opened anew shows ${land.id} where it first stood: ${JSON.stringify(c)} for ${JSON.stringify(land)}`); return o; };
+      const movedBy = (a, b) => Object.keys(a.lands).filter((id) => b.lands[id] !== undefined).map((id) => Math.abs(a.lands[id][0] - b.lands[id][0]) + Math.abs(a.lands[id][1] - b.lands[id][1])).reduce((m, v) => Math.max(m, v), 0);
+      if (!scrolls) {
+        // No list that scrolls: nothing changes, the finger picks at the press.
+        await anew();
+        await pointer('pointerdown', mid);
+        const held = await stands();
+        await pointer('pointerup', mid);
+        say(held.moment === picked, `${name}: taps: the lands all stand in sight (no list scrolls): a finger set down on a land picks it at the press: the moment ${held.moment}`);
+        say(faults.length === 0, `${name}: taps: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+        continue;
+      }
+
+      // A tap: nothing at the press, the land picked at the lift.
+      await anew();
+      const t0 = await stands();
+      await pointer('pointerdown', mid);
+      const tHeld = await stands();
+      await pointer('pointerup', mid);
+      const tUp = await stands();
+      say(tHeld.moment === t0.moment && movedBy(t0, tHeld) === 0 && tUp.moment === picked,
+        `${name}: taps: a finger set down on a land picks nothing at the press (the moment ${tHeld.moment}) and picks it at the lift (${tUp.moment}, asked ${picked})`);
+
+      // A drag begun on the land: the list goes with the finger and nothing is picked, at the press, on the way or at the lift.
+      await anew();
+      const d0 = await stands();
+      const pull = Math.min(land.width, land.height);
+      const WAY = 4;
+      await pointer('pointerdown', mid);
+      const dHeld = await stands();
+      for (let n = 1; n <= WAY; n++) await pointer('pointermove', { x: mid.x - pull * n / WAY, y: mid.y - pull * n / WAY });
+      const dWay = await stands();
+      await pointer('pointerup', { x: mid.x - pull, y: mid.y - pull });
+      const dUp = await stands();
+      // The land under the finger goes with it one way (the list's), never farther than the finger went.
+      const own = dWay.lands[land.id] === undefined ? null : [d0.lands[land.id][0] - dWay.lands[land.id][0], d0.lands[land.id][1] - dWay.lands[land.id][1]];
+      say(dHeld.moment === d0.moment && dWay.moment === d0.moment && dUp.moment === d0.moment && dUp.id === 'world_map' && movedBy(d0, dWay) > 0 && movedBy(dWay, dUp) === 0
+        && own !== null && own[0] * own[1] === 0 && own[0] + own[1] > 0 && own[0] + own[1] <= Math.round(pull),
+        `${name}: taps: a finger set down on a land and drawn ${Math.round(pull)} px up and to the left drags the list (the land under the finger goes ${JSON.stringify(own)} px with it, the boxes of the lands to press by ${movedBy(d0, dWay)} px at most) and picks nothing (the moment at the press ${dHeld.moment}, on the way ${dWay.moment}, at the lift ${dUp.moment}; it opened at ${d0.moment})`);
+
+      // A finger that only trembles (one pixel of the canvas) has tapped: the list has not moved and the land is picked at the lift.
+      await anew();
+      const w0 = await stands();
+      await pointer('pointerdown', mid);
+      await pointer('pointermove', { x: mid.x + 1, y: mid.y + 1 });
+      const wHeld = await stands();
+      await pointer('pointerup', { x: mid.x + 1, y: mid.y + 1 });
+      const wUp = await stands();
+      say(wHeld.moment === w0.moment && movedBy(w0, wHeld) === 0 && wUp.moment === picked,
+        `${name}: taps: a finger that trembles by one pixel moves no list (${movedBy(w0, wHeld)} px), picks nothing while it is down (${wHeld.moment}) and picks the land at the lift (${wUp.moment})`);
+
+      // A touch the browser takes away (pointercancel) picks nothing.
+      await anew();
+      const c0 = await stands();
+      await pointer('pointerdown', mid);
+      await pointer('pointercancel', mid);
+      const cUp = await stands();
+      say(cUp.moment === c0.moment && cUp.id === 'world_map', `${name}: taps: a touch taken away by the browser (pointercancel) picks nothing: the moment ${cUp.moment}`);
+
+      // With a mouse nothing changes: the land is picked at the press.
+      await anew();
+      await pointer('pointerdown', mid, 'mouse');
+      const mHeld = await stands();
+      await pointer('pointerup', mid, 'mouse');
+      say(mHeld.moment === picked, `${name}: taps: a mouse pressed on the same land picks it at the press: the moment ${mHeld.moment}`);
+
+      // Outside the list nothing changes: a finger on a control of the screen's own acts at the press.
+      const again = await anew();
+      const outside = again.all.find((c) => c.enabled && !c.id.startsWith('menu.map.land.') && c.id !== 'menu.map.enter');
+      let left = null;
+      if (outside !== undefined) {
+        await pointer('pointerdown', { x: outside.x + outside.width / 2, y: outside.y + outside.height / 2 });
+        left = await stands();
+        await pointer('pointerup', { x: outside.x + outside.width / 2, y: outside.y + outside.height / 2 });
+      }
+      say(outside !== undefined && left !== null && (left.id !== 'world_map' || left.moment !== again.screen.moment),
+        `${name}: taps: a finger on a control outside the list (${outside?.id}) acts at the press: the screen ${again.screen.id}/${again.screen.moment} is ${left?.id}/${left?.moment} before the lift`);
+      say(faults.length === 0, `${name}: taps: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
       await context.close();
     }
   }

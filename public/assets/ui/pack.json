@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "3d80b1ce1a40f1b99a0a21b3421b67b1a6dc9dddb21d31b08dc18c359d40eff3"
+    "assets-src/ui-kit/kit.json": "557a26aed85e8b735efc6496fe4466c52a67556c4bbcda6088f033bab0b75029"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -28,14 +28,22 @@
     "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
     "assets-src/ui-kit/original/panel.parchment.frame.frame.webp": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png": "9799eff584000e587fc8eba8e3ea0305ed82b750c59b2fe2b574df1187328e38",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png": "7deaf9efa834270b911fc239049f550585f8d942ba48654f25533f0245bc25fe",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png": "2dbba21461f54e0ef26d4f674cc44387bcc52c5f6d1a7fc1a4161b7fe9d3ef49",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png": "cac187e0254ea83d9285146a62b275a977b9907d3cf0fa16dcccc211e83dbb56",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png": "9de5437e07ef0c5724a7655e11dc9ca897fb3007481c53a7d19acfd7ae32fb53",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png": "d53e97519e980fa5b01c4f2cc85c9a5cca8a366adb8615ab9b5722a33bb2398d",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png": "c8afbf007a6a180e53e3bfed033370c7d5b13b08e2d285d4db9a01d6caf9d2c5",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png": "996d9dacc5e3d57bffcb79dffa36ba1b962b98fb4873c1d2b4952d7eba88e7a1",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png": "0c7ca93848c70d5e952e9100f465966ca38a4eec6bbc17747de2b36255ed4a69",
     "assets-src/ui-kit/original/picked/Rouge lite Game - Round 3 UI9-4 - Clean - 1254x1254.png": "eef13a28b15d9b16f5beec65d7c7a641b27af3ab3d2a24e25f9341f37c19cc34",
     "assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png": "9d9f8591d318082fb6c8bb56d2fd35756ce8177348c8134adfeac1fbe01dc976",
+    "assets-src/ui-kit/original/picked/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp": "9636e0d9f3904046d0b67521efaf6ef3334baf94e4e000eec7b123c4002f58b7",
     "assets-src/ui-kit/original/pips.square_empty.webp": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb",
     "assets-src/ui-kit/original/pips.square_filled.webp": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563",
     "assets-src/ui-kit/original/pips.star_filled.png": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068",
     "assets-src/ui-kit/original/plate.stat.plate.webp": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba",
     "assets-src/ui-kit/original/redraw/badge.gold.png": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
-    "assets-src/ui-kit/original/redraw/badge.iron.png": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a",
     "assets-src/ui-kit/original/redraw/banner.danger.plate.png": "9e600d4f3352dd37c7b22c856a5d748f33d67677b9a41f20a4da7e1b5ffce131",
     "assets-src/ui-kit/original/redraw/banner.save.plate.png": "ab3f3ccfa1d2c8a3f2c23a4fa325fc2a7be129781e47d3953623a30e531ba5e0",
     "assets-src/ui-kit/original/redraw/bar.boss.dread.png": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
@@ -182,14 +190,21 @@
     "assets-src/ui-kit/original/slot.slot.webp": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d",
     "assets-src/ui-kit/original/stepper.plate.plate.webp": "aabca1620604f6f91e14cb9f9abc5146c66e505fc798b83e6f22d6df516f7b93",
     "assets-src/ui-kit/original/takes/app_icon_t1.png": "60b53da08592fa4e320a5dedd572aedb34b0aefc27feea8f98234ad9c6234cf2",
+    "assets-src/ui-kit/original/takes/badge_tick_t1.png": "d03b5ec42270abca44dd03a64f247c2e74ed4bcc7a14287edc8032c801fba498",
+    "assets-src/ui-kit/original/takes/bar_escape_track_t1.png": "09082bd6381d9deea134468df96aabe988ad7cd492420e70289b3bd96c29cbe7",
+    "assets-src/ui-kit/original/takes/bar_groove_track_t1.png": "2bcb4714d6690ecc9ab921e5b8b961092c412b64d6280f5d22c9735bb3325f73",
     "assets-src/ui-kit/original/takes/chest_closed_t1.png": "8d5c53f69f5b2d4c3447ddb015367811d6a3f7db127e075fc8aaee58e5abc01f",
     "assets-src/ui-kit/original/takes/chest_open_t1.png": "4bc8f3fa57e6279f6396dcfaa77aba6f150bbbd0f1e2ec2088ebda3e27a473d9",
     "assets-src/ui-kit/original/takes/divider_t1.png": "dec9cde8c7a0d159237bba2bc994d3d4b46796966ceddbfe4d95b2f960fc2dbb",
+    "assets-src/ui-kit/original/takes/icon_castle_t2.png": "cca5f608bfa6d8b6c417558a3ed6f1354f89a5d44c8afa420b33946b107e1273",
     "assets-src/ui-kit/original/takes/icon_close_t2.png": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
+    "assets-src/ui-kit/original/takes/icon_coin_t2.png": "7bb376eb41251f6add1a9b5532e37a3fdb47f54662bb1f968450c33ef20ea048",
+    "assets-src/ui-kit/original/takes/icon_crossed_swords_t2.png": "0c54934aa7def4dbf20419fb0b18a076ff7744d1abe754e32c555865210d5149",
     "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
     "assets-src/ui-kit/original/takes/icon_quit_t1.png": "022ba8b2958141c4f1f6a13c81f12df9bbac4ba8d7f74231e66400cc469491d3",
     "assets-src/ui-kit/original/takes/icon_restart_t1.png": "b23b0149d54080f299bcf5309e1d5d25e09f76c7e88f1d20d612b44c2f8b4c4f",
     "assets-src/ui-kit/original/takes/icon_resume_t1.png": "476c0175c31441c5a2a1d27adc3817cda1b953a902bb430d4eac44655d5acf6f",
+    "assets-src/ui-kit/original/takes/icon_seat_t1.png": "38b5b5ba005212bb5f34f23be323e0d4c950da10f5171157596075dfba7adc02",
     "assets-src/ui-kit/original/takes/title_ipad_t3.png": "4aa921d9d369ae3fae6a06784bc1b196b9e6ed5f0201ef660944176d3b436445",
     "assets-src/ui-kit/original/takes/title_tall_t7.png": "226764af7ee2e046202282d07a5d3154c2d9be32762433bc0ce73afbc61562ac",
     "assets-src/ui-kit/original/takes/title_wide_t1.png": "9d5ec76a6f0d6d8dedede3913ef25dbd7a0d01a1dbd29f1d4c5d98b1be4e767e",
@@ -302,8 +317,8 @@
     },
     {
       "file": "kit/badge.iron.png",
-      "bytes": 37818,
-      "sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a",
+      "bytes": 6248,
+      "sha256": "7d208433265bc00f0cbac9e0a4a02520db87d2e594ef89420ea13ea6feaa3344",
       "hold": "menus"
     },
     {
@@ -349,9 +364,15 @@
       "hold": "run"
     },
     {
-      "file": "kit/bar.boss.track.well.png",
-      "bytes": 1287,
-      "sha256": "9dfeac8c130f22cc2a18928f243bcdd99c176d809809f5c34a3b7c0d22359719",
+      "file": "kit/bar.boss.track.rim.png",
+      "bytes": 71173,
+      "sha256": "81d74a61b4d8ed925d10aa2427bdbdd2e2ab4b8ffc723297b647dff36b1b6222",
+      "hold": "run"
+    },
+    {
+      "file": "kit/bar.boss.track.well.under.png",
+      "bytes": 452,
+      "sha256": "a9af51b72bc661ecb6a8add1b9c56bd08053729fb6332e69fca6ac99a10d095e",
       "hold": "run"
     },
     {
@@ -362,26 +383,38 @@
     },
     {
       "file": "kit/bar.escape.track.png",
-      "bytes": 30785,
-      "sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+      "bytes": 86977,
+      "sha256": "7503236a8aeef024d401a33243a071d0876ef89fd2179f6238f5144a7eb76d0a",
       "hold": "run"
     },
     {
-      "file": "kit/bar.escape.track.well.png",
-      "bytes": 393,
-      "sha256": "47ba09588e09bb06de609a51dcccf9c1335728291680e2be9e6b0b84a21c00af",
+      "file": "kit/bar.escape.track.rim.png",
+      "bytes": 45316,
+      "sha256": "d5a295e98dbbc145d01b11e8c91574d869cfbd1131ae9736888203b1924d120c",
+      "hold": "run"
+    },
+    {
+      "file": "kit/bar.escape.track.well.under.png",
+      "bytes": 400,
+      "sha256": "afa2e7454b88b83efc7fdf1102b5fdc141f37bba606ac35d1a79c82142d299a8",
       "hold": "run"
     },
     {
       "file": "kit/bar.groove.track.png",
-      "bytes": 15414,
-      "sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
+      "bytes": 98949,
+      "sha256": "663dd0a6d77e1ea104f817c921232dac5eb911a74faee6523e49a1cc1cdb3d17",
       "hold": "run"
     },
     {
-      "file": "kit/bar.groove.track.well.png",
-      "bytes": 282,
-      "sha256": "65491230117b2bc2961233a92e63c413e277b091ea4f46a82b6365ee569d4ff3",
+      "file": "kit/bar.groove.track.rim.png",
+      "bytes": 58904,
+      "sha256": "ddafc25143ab14d78a0f763a61a8fc92d64fc4921d0d87653a07109973b3d5a2",
+      "hold": "run"
+    },
+    {
+      "file": "kit/bar.groove.track.well.under.png",
+      "bytes": 344,
+      "sha256": "27df3fbb779bcacda00e07c14c8fb9eae9562b9d904ea08d459a85238a26c0c1",
       "hold": "run"
     },
     {
@@ -391,9 +424,21 @@
       "hold": "run"
     },
     {
-      "file": "kit/bar.health.track.well.png",
-      "bytes": 1199,
-      "sha256": "7ffaf1b8a703ae8ba8ba62cb64b120eda290039cab69febf2888da676238b5a6",
+      "file": "kit/bar.health.track.rim.png",
+      "bytes": 54266,
+      "sha256": "13c477f64625460a7335471de81c3b6891154f51f33c17fa32ee79b7322b89c6",
+      "hold": "run"
+    },
+    {
+      "file": "kit/bar.health.track.well.under.png",
+      "bytes": 694,
+      "sha256": "8bec50265c4294be8950d10099a2c10487d4381fce4b7d032665446a1e3d7fbe",
+      "hold": "run"
+    },
+    {
+      "file": "kit/bar.xp.track.rim.png",
+      "bytes": 42576,
+      "sha256": "b34e2c9b41b445bcf278e37e188e5e43e5930aade722c070928f2eba1ae32d15",
       "hold": "run"
     },
     {
@@ -403,9 +448,9 @@
       "hold": "run"
     },
     {
-      "file": "kit/bar.xp.track.well.png",
-      "bytes": 755,
-      "sha256": "078a0767a26f49a568b94b8c75466167cdfea84bbeda0535fb0ba723e0e2fc63",
+      "file": "kit/bar.xp.track.well.under.png",
+      "bytes": 265,
+      "sha256": "a9fac62e967f6fb0bf1232097d1bad7a7b44743f7cc60129f12791865fb5e6bd",
       "hold": "run"
     },
     {
@@ -473,6 +518,12 @@
       "bytes": 337647,
       "sha256": "9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef",
       "hold": "run"
+    },
+    {
+      "file": "kit/button.seat.png",
+      "bytes": 94999,
+      "sha256": "5c94d3e4fa06e9afa8177aeeca5f0e39ad5a1e7a37baa08c9f61cdfb69f17dc3",
+      "hold": "menus"
     },
     {
       "file": "kit/button.second2.png",
@@ -716,8 +767,8 @@
     },
     {
       "file": "kit/icon.castle.png",
-      "bytes": 4152,
-      "sha256": "6fdb837cae2abd5283a38c158d5e9dd4c1f5498e33d9e88e3544c6975d92b1f1",
+      "bytes": 11822,
+      "sha256": "24d52eb822cd46a4ee306524fadaa8dd4675df77afefeabe46e98ea00fa00841",
       "hold": "menus"
     },
     {
@@ -734,8 +785,8 @@
     },
     {
       "file": "kit/icon.coin.png",
-      "bytes": 5935,
-      "sha256": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d",
+      "bytes": 20990,
+      "sha256": "5d5b06177642beb32821a91595fc31a29ab83a8eaf3e60c22b7907543522b947",
       "hold": "run"
     },
     {
@@ -746,8 +797,8 @@
     },
     {
       "file": "kit/icon.crossed_swords.png",
-      "bytes": 4757,
-      "sha256": "dc0b5642311b4d06568162ef4f46df32db32f3884a98098e22fcf4a6997f4634",
+      "bytes": 12385,
+      "sha256": "44352afd2dacaa0a2ec18e9b67669c5440bd777e378726df33ce96085288ad20",
       "hold": "menus"
     },
     {
@@ -1123,6 +1174,60 @@
       "hold": "over"
     },
     {
+      "file": "kit/picture.mount_aurochs.png",
+      "bytes": 290366,
+      "sha256": "607b146a1deaf2263fa11d8245b42c40709e3a5540cabe087ead96bac31f4f85",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/picture.mount_destrier.png",
+      "bytes": 266283,
+      "sha256": "a6b02119e701fc95f42448307bd997d5ff0c3a7ecfc32933b2fe467e9a940d7f",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/picture.mount_giant_boar.png",
+      "bytes": 290440,
+      "sha256": "db3f965b086899744828e9d0835bccddd90853788744d4bcfbd56c2bb4965520",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/picture.mount_gryphon.png",
+      "bytes": 324468,
+      "sha256": "4136dc1367c9597930344eb98abe90be2b72b584c1685266b470f19f6f825a1d",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/picture.mount_ninth.png",
+      "bytes": 258174,
+      "sha256": "4d783b80c145dd16e7ed05bc1a9c4b4d37c5d28f674e6a23cc3fcfdc508ca217",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/picture.mount_sabre_cat.png",
+      "bytes": 267992,
+      "sha256": "40800a224f73c27a2f82a00dd79faa50265c24cd9cd3dcdc7e1fe944661d7497",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/picture.mount_war_bear.png",
+      "bytes": 343544,
+      "sha256": "067f4835083abf1d476c0374551c59fdcf724cd51c61606f15fd966cbb27dabb",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/picture.mount_war_wolf.png",
+      "bytes": 281083,
+      "sha256": "7b3141ebd927d60e0a4dcbf88b93caa1eafcc59f306a6f1e00e6f3da6b47321a",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/picture.mount_wingless_drake.png",
+      "bytes": 273099,
+      "sha256": "21025042290b9e029d8afd1b0c93333505ced7f9cff0073e15edc9dbd75dc951",
+      "hold": "menus"
+    },
+    {
       "file": "kit/pill.dark.plain.h160.png",
       "bytes": 117328,
       "sha256": "6c8e74252fb38fefc84e1eb9602d99c440fb85848996aa2a995481bffa90d67f",
@@ -1267,9 +1372,69 @@
       "hold": "menus"
     },
     {
+      "file": "kit/portrait.knight.png",
+      "bytes": 117506,
+      "sha256": "59c22db444e398b87948085cf781689ce693d1d8cbbc2caeef8a558844b90c67",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/portrait.mount_aurochs.png",
+      "bytes": 66431,
+      "sha256": "525564bd265c349da38a7b66c89ef20d83a3c9694df9d4354353b9762ea6a823",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/portrait.mount_destrier.png",
+      "bytes": 70563,
+      "sha256": "eb9dbc29f02202b9003630a52e93f9db7c3520d6123e580f685ce895bede2d70",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/portrait.mount_giant_boar.png",
+      "bytes": 78551,
+      "sha256": "5d55190df9852a8ab66d1b9e57f4f75f4bf5071eac6d885cd00bb2b534928bd0",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/portrait.mount_gryphon.png",
+      "bytes": 63549,
+      "sha256": "988af365e94c10eb8b818d948b14df321ed5a21cc93bc82953c81a427b852356",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/portrait.mount_ninth.png",
+      "bytes": 45952,
+      "sha256": "d9e1695ac6150137ca12625df3d9522997f5ae39680b34a1d33ee930048f88e9",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/portrait.mount_sabre_cat.png",
+      "bytes": 53476,
+      "sha256": "d36e087847a30857cb531b65dc193088528bd8ae9ee4a2e7db71fc4c7810b9b9",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/portrait.mount_war_bear.png",
+      "bytes": 61428,
+      "sha256": "552871d9e83cabddc1ef9c56fff1e0bfac3fe23f5a2094183576a1f800cf0f04",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/portrait.mount_war_wolf.png",
+      "bytes": 61029,
+      "sha256": "ac7e7e57176ce0204db79e69fe0580f04812a5b012e14078429874715aea0677",
+      "hold": "menus"
+    },
+    {
+      "file": "kit/portrait.mount_wingless_drake.png",
+      "bytes": 66631,
+      "sha256": "69dee92b835bbacc2aaeebf3a4de2e50e09710126002268671e2e6d1044e5bbf",
+      "hold": "menus"
+    },
+    {
       "file": "kit/register.json",
-      "bytes": 209380,
-      "sha256": "b18e98da9444cf3c5963ccb7656106c26528d06c92ce809e2dfba60451712cda"
+      "bytes": 263344,
+      "sha256": "78859b7d680f706ae8a89934f77386cff5afa4a44ef202a49a4fa791815a3d85"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1284,15 +1449,21 @@
       "hold": "menus"
     },
     {
+      "file": "kit/scroll.track.rim.png",
+      "bytes": 54676,
+      "sha256": "a1702172e067a3a3d491f8d44fa9a2ad6fce24587834c54b6b1280a15076cd03",
+      "hold": "menus"
+    },
+    {
       "file": "kit/scroll.track.webp",
       "bytes": 108202,
       "sha256": "661a3e56bd40c03538ce97dbc06d866b8bee930f0492a4ff55066cc2e2f5b748",
       "hold": "menus"
     },
     {
-      "file": "kit/scroll.track.well.png",
-      "bytes": 1159,
-      "sha256": "a464e308ed9ee0470ecbb93d3a9ac620d390cd81cb0468f7b06491cadb53254d",
+      "file": "kit/scroll.track.well.under.png",
+      "bytes": 196,
+      "sha256": "84879ac3098b246ace94917fb15c523d21b6ffdf623f0de126fcc71b51d58a38",
       "hold": "menus"
     },
     {
@@ -1615,10 +1786,10 @@
       "sheet": 18,
       "x": 0,
       "y": 0,
-      "w": 583,
+      "w": 79,
       "h": 72,
       "from": [
-        "assets-src/ui-kit/original/redraw/badge.iron.png"
+        "assets-src/ui-kit/original/takes/badge_tick_t1.png"
       ]
     },
     "banner.danger/whole": {
@@ -1691,7 +1862,7 @@
         "assets-src/ui-kit/original/redraw/bar.boss.track.track.png"
       ]
     },
-    "bar.boss.track.well/whole": {
+    "bar.boss.track.rim/whole": {
       "sheet": 26,
       "x": 0,
       "y": 0,
@@ -1701,8 +1872,18 @@
         "assets-src/ui-kit/original/redraw/bar.boss.track.track.png"
       ]
     },
-    "bar.boss.twin/whole": {
+    "bar.boss.track.well.under/whole": {
       "sheet": 27,
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 94,
+      "from": [
+        "assets-src/ui-kit/original/redraw/bar.boss.track.track.png"
+      ]
+    },
+    "bar.boss.twin/whole": {
+      "sheet": 28,
       "x": 0,
       "y": 0,
       "w": 20,
@@ -1712,47 +1893,73 @@
       ]
     },
     "bar.escape.track/whole": {
-      "sheet": 28,
-      "x": 0,
-      "y": 0,
-      "w": 698,
-      "h": 44,
-      "from": [
-        "assets-src/ui-kit/original/redraw/bar.escape.track.track.png"
-      ]
-    },
-    "bar.escape.track.well/whole": {
       "sheet": 29,
       "x": 0,
       "y": 0,
-      "w": 698,
-      "h": 44,
+      "w": 1271,
+      "h": 80,
       "from": [
+        "assets-src/ui-kit/original/takes/bar_escape_track_t1.png",
+        "assets-src/ui-kit/original/redraw/bar.escape.track.track.png"
+      ]
+    },
+    "bar.escape.track.rim/whole": {
+      "sheet": 30,
+      "x": 0,
+      "y": 0,
+      "w": 1271,
+      "h": 80,
+      "from": [
+        "assets-src/ui-kit/original/takes/bar_escape_track_t1.png",
+        "assets-src/ui-kit/original/redraw/bar.escape.track.track.png"
+      ]
+    },
+    "bar.escape.track.well.under/whole": {
+      "sheet": 31,
+      "x": 0,
+      "y": 0,
+      "w": 222,
+      "h": 80,
+      "from": [
+        "assets-src/ui-kit/original/takes/bar_escape_track_t1.png",
         "assets-src/ui-kit/original/redraw/bar.escape.track.track.png"
       ]
     },
     "bar.groove.track/whole": {
-      "sheet": 30,
+      "sheet": 32,
       "x": 0,
       "y": 0,
-      "w": 515,
-      "h": 30,
+      "w": 1254,
+      "h": 73,
       "from": [
+        "assets-src/ui-kit/original/takes/bar_groove_track_t1.png",
         "assets-src/ui-kit/original/redraw/bar.groove.track.track.png"
       ]
     },
-    "bar.groove.track.well/whole": {
-      "sheet": 31,
+    "bar.groove.track.rim/whole": {
+      "sheet": 33,
       "x": 0,
       "y": 0,
-      "w": 515,
-      "h": 30,
+      "w": 1254,
+      "h": 73,
       "from": [
+        "assets-src/ui-kit/original/takes/bar_groove_track_t1.png",
+        "assets-src/ui-kit/original/redraw/bar.groove.track.track.png"
+      ]
+    },
+    "bar.groove.track.well.under/whole": {
+      "sheet": 34,
+      "x": 0,
+      "y": 0,
+      "w": 148,
+      "h": 73,
+      "from": [
+        "assets-src/ui-kit/original/takes/bar_groove_track_t1.png",
         "assets-src/ui-kit/original/redraw/bar.groove.track.track.png"
       ]
     },
     "bar.health.track/whole": {
-      "sheet": 32,
+      "sheet": 35,
       "x": 0,
       "y": 0,
       "w": 943,
@@ -1761,8 +1968,8 @@
         "assets-src/ui-kit/original/redraw/bar.health.track.track.png"
       ]
     },
-    "bar.health.track.well/whole": {
-      "sheet": 33,
+    "bar.health.track.rim/whole": {
+      "sheet": 36,
       "x": 0,
       "y": 0,
       "w": 943,
@@ -1771,8 +1978,18 @@
         "assets-src/ui-kit/original/redraw/bar.health.track.track.png"
       ]
     },
-    "bar.xp.track/whole": {
-      "sheet": 34,
+    "bar.health.track.well.under/whole": {
+      "sheet": 37,
+      "x": 0,
+      "y": 0,
+      "w": 168,
+      "h": 130,
+      "from": [
+        "assets-src/ui-kit/original/redraw/bar.health.track.track.png"
+      ]
+    },
+    "bar.xp.track.rim/whole": {
+      "sheet": 38,
       "x": 0,
       "y": 0,
       "w": 2048,
@@ -1781,18 +1998,28 @@
         "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp"
       ]
     },
-    "bar.xp.track.well/whole": {
-      "sheet": 35,
+    "bar.xp.track/whole": {
+      "sheet": 39,
       "x": 0,
       "y": 0,
       "w": 2048,
+      "h": 52,
+      "from": [
+        "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp"
+      ]
+    },
+    "bar.xp.track.well.under/whole": {
+      "sheet": 40,
+      "x": 0,
+      "y": 0,
+      "w": 146,
       "h": 52,
       "from": [
         "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp"
       ]
     },
     "base.knight/whole": {
-      "sheet": 36,
+      "sheet": 41,
       "x": 0,
       "y": 0,
       "w": 123,
@@ -1802,7 +2029,7 @@
       ]
     },
     "box.block/whole": {
-      "sheet": 37,
+      "sheet": 42,
       "x": 0,
       "y": 0,
       "w": 2048,
@@ -1812,7 +2039,7 @@
       ]
     },
     "button.danger.c.t1/whole": {
-      "sheet": 38,
+      "sheet": 43,
       "x": 0,
       "y": 0,
       "w": 1589,
@@ -1822,7 +2049,7 @@
       ]
     },
     "button.danger/whole": {
-      "sheet": 39,
+      "sheet": 44,
       "x": 0,
       "y": 0,
       "w": 676,
@@ -1832,7 +2059,7 @@
       ]
     },
     "button.disabled/whole": {
-      "sheet": 40,
+      "sheet": 45,
       "x": 0,
       "y": 0,
       "w": 2048,
@@ -1842,7 +2069,7 @@
       ]
     },
     "button.disabled.run970/whole": {
-      "sheet": 41,
+      "sheet": 46,
       "x": 0,
       "y": 0,
       "w": 1724,
@@ -1852,7 +2079,7 @@
       ]
     },
     "button.dock/whole": {
-      "sheet": 42,
+      "sheet": 47,
       "x": 0,
       "y": 0,
       "w": 1112,
@@ -1862,7 +2089,7 @@
       ]
     },
     "button.gold/whole": {
-      "sheet": 43,
+      "sheet": 48,
       "x": 0,
       "y": 0,
       "w": 842,
@@ -1872,7 +2099,7 @@
       ]
     },
     "button.iconbox.pause/whole": {
-      "sheet": 44,
+      "sheet": 49,
       "x": 0,
       "y": 0,
       "w": 250,
@@ -1882,7 +2109,7 @@
       ]
     },
     "button.iconbox/whole": {
-      "sheet": 45,
+      "sheet": 50,
       "x": 0,
       "y": 0,
       "w": 176,
@@ -1892,7 +2119,7 @@
       ]
     },
     "button.iron/whole": {
-      "sheet": 46,
+      "sheet": 51,
       "x": 0,
       "y": 0,
       "w": 1500,
@@ -1901,8 +2128,18 @@
         "assets-src/ui-kit/original/redraw/button.iron.normal.png"
       ]
     },
+    "button.seat/whole": {
+      "sheet": 52,
+      "x": 0,
+      "y": 0,
+      "w": 241,
+      "h": 236,
+      "from": [
+        "assets-src/ui-kit/original/takes/icon_seat_t1.png"
+      ]
+    },
     "button.second2/whole": {
-      "sheet": 47,
+      "sheet": 53,
       "x": 0,
       "y": 0,
       "w": 1242,
@@ -1912,7 +2149,7 @@
       ]
     },
     "button.small.gold/whole": {
-      "sheet": 48,
+      "sheet": 54,
       "x": 0,
       "y": 0,
       "w": 1146,
@@ -1922,7 +2159,7 @@
       ]
     },
     "button.small.iron/whole": {
-      "sheet": 49,
+      "sheet": 55,
       "x": 0,
       "y": 0,
       "w": 1115,
@@ -1932,7 +2169,7 @@
       ]
     },
     "cap.bumper/whole": {
-      "sheet": 50,
+      "sheet": 56,
       "x": 0,
       "y": 0,
       "w": 164,
@@ -1942,7 +2179,7 @@
       ]
     },
     "cap.round/whole": {
-      "sheet": 51,
+      "sheet": 57,
       "x": 0,
       "y": 0,
       "w": 100,
@@ -1952,7 +2189,7 @@
       ]
     },
     "cap.small/whole": {
-      "sheet": 52,
+      "sheet": 58,
       "x": 0,
       "y": 0,
       "w": 386,
@@ -1962,7 +2199,7 @@
       ]
     },
     "cap.trigger.wide/whole": {
-      "sheet": 53,
+      "sheet": 59,
       "x": 0,
       "y": 0,
       "w": 1405,
@@ -1972,7 +2209,7 @@
       ]
     },
     "card.frame.dark/whole": {
-      "sheet": 54,
+      "sheet": 60,
       "x": 0,
       "y": 0,
       "w": 658,
@@ -1982,7 +2219,7 @@
       ]
     },
     "card.frame.default/whole": {
-      "sheet": 55,
+      "sheet": 61,
       "x": 0,
       "y": 0,
       "w": 1075,
@@ -1992,7 +2229,7 @@
       ]
     },
     "card.frame.evolved/whole": {
-      "sheet": 56,
+      "sheet": 62,
       "x": 0,
       "y": 0,
       "w": 1297,
@@ -2002,7 +2239,7 @@
       ]
     },
     "card.frame.gold/whole": {
-      "sheet": 57,
+      "sheet": 63,
       "x": 0,
       "y": 0,
       "w": 941,
@@ -2012,7 +2249,7 @@
       ]
     },
     "chest.front.closed/whole": {
-      "sheet": 58,
+      "sheet": 64,
       "x": 0,
       "y": 0,
       "w": 860,
@@ -2022,7 +2259,7 @@
       ]
     },
     "chest.front.open/whole": {
-      "sheet": 59,
+      "sheet": 65,
       "x": 0,
       "y": 0,
       "w": 653,
@@ -2032,7 +2269,7 @@
       ]
     },
     "chip.selected/whole": {
-      "sheet": 60,
+      "sheet": 66,
       "x": 0,
       "y": 0,
       "w": 655,
@@ -2042,7 +2279,7 @@
       ]
     },
     "chip.unselected/whole": {
-      "sheet": 61,
+      "sheet": 67,
       "x": 0,
       "y": 0,
       "w": 652,
@@ -2052,7 +2289,7 @@
       ]
     },
     "divider.arm/whole": {
-      "sheet": 62,
+      "sheet": 68,
       "x": 0,
       "y": 0,
       "w": 374,
@@ -2062,7 +2299,7 @@
       ]
     },
     "divider.star/whole": {
-      "sheet": 63,
+      "sheet": 69,
       "x": 0,
       "y": 0,
       "w": 56,
@@ -2072,7 +2309,7 @@
       ]
     },
     "divider/whole": {
-      "sheet": 64,
+      "sheet": 70,
       "x": 0,
       "y": 0,
       "w": 391,
@@ -2082,7 +2319,7 @@
       ]
     },
     "field.text/whole": {
-      "sheet": 65,
+      "sheet": 71,
       "x": 0,
       "y": 0,
       "w": 969,
@@ -2092,7 +2329,7 @@
       ]
     },
     "floor.iron/whole": {
-      "sheet": 66,
+      "sheet": 72,
       "x": 0,
       "y": 0,
       "w": 1536,
@@ -2102,7 +2339,7 @@
       ]
     },
     "floor.parchment/whole": {
-      "sheet": 67,
+      "sheet": 73,
       "x": 0,
       "y": 0,
       "w": 1530,
@@ -2112,7 +2349,7 @@
       ]
     },
     "flourish.rule/whole": {
-      "sheet": 68,
+      "sheet": 74,
       "x": 0,
       "y": 0,
       "w": 1185,
@@ -2122,7 +2359,7 @@
       ]
     },
     "frame.page.corners.t2/whole": {
-      "sheet": 69,
+      "sheet": 75,
       "x": 0,
       "y": 0,
       "w": 1500,
@@ -2132,7 +2369,7 @@
       ]
     },
     "frame.page.rails.t1/whole": {
-      "sheet": 70,
+      "sheet": 76,
       "x": 0,
       "y": 0,
       "w": 1499,
@@ -2142,7 +2379,7 @@
       ]
     },
     "frame.ready/whole": {
-      "sheet": 71,
+      "sheet": 77,
       "x": 0,
       "y": 0,
       "w": 168,
@@ -2152,7 +2389,7 @@
       ]
     },
     "header.bar/whole": {
-      "sheet": 72,
+      "sheet": 78,
       "x": 0,
       "y": 0,
       "w": 1363,
@@ -2162,7 +2399,7 @@
       ]
     },
     "header.plate/whole": {
-      "sheet": 73,
+      "sheet": 79,
       "x": 0,
       "y": 0,
       "w": 1390,
@@ -2172,7 +2409,7 @@
       ]
     },
     "icon.achievement.all_six_ablaze/whole": {
-      "sheet": 74,
+      "sheet": 80,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2182,7 +2419,7 @@
       ]
     },
     "icon.achievement.bound_in_union/whole": {
-      "sheet": 75,
+      "sheet": 81,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2192,7 +2429,7 @@
       ]
     },
     "icon.achievement.dawnbringer/whole": {
-      "sheet": 76,
+      "sheet": 82,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2202,7 +2439,7 @@
       ]
     },
     "icon.achievement.forge_master/whole": {
-      "sheet": 77,
+      "sheet": 83,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2212,7 +2449,7 @@
       ]
     },
     "icon.achievement.keeper_of_the_bestiary/whole": {
-      "sheet": 78,
+      "sheet": 84,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2222,7 +2459,7 @@
       ]
     },
     "icon.achievement.rider_of_every_beast/whole": {
-      "sheet": 79,
+      "sheet": 85,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2232,7 +2469,7 @@
       ]
     },
     "icon.achievement.slayer_of_hosts/whole": {
-      "sheet": 80,
+      "sheet": 86,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2242,7 +2479,7 @@
       ]
     },
     "icon.achievement.unbroken_oath/whole": {
-      "sheet": 81,
+      "sheet": 87,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2252,7 +2489,7 @@
       ]
     },
     "icon.achievement.unscathed/whole": {
-      "sheet": 82,
+      "sheet": 88,
       "x": 0,
       "y": 0,
       "w": 228,
@@ -2262,7 +2499,7 @@
       ]
     },
     "icon.back/whole": {
-      "sheet": 83,
+      "sheet": 89,
       "x": 0,
       "y": 0,
       "w": 79,
@@ -2272,7 +2509,7 @@
       ]
     },
     "icon.banish/whole": {
-      "sheet": 84,
+      "sheet": 90,
       "x": 0,
       "y": 0,
       "w": 72,
@@ -2282,7 +2519,7 @@
       ]
     },
     "icon.book/whole": {
-      "sheet": 85,
+      "sheet": 91,
       "x": 0,
       "y": 0,
       "w": 141,
@@ -2292,7 +2529,7 @@
       ]
     },
     "icon.boss_skull/whole": {
-      "sheet": 86,
+      "sheet": 92,
       "x": 0,
       "y": 0,
       "w": 99,
@@ -2302,17 +2539,17 @@
       ]
     },
     "icon.castle/whole": {
-      "sheet": 87,
+      "sheet": 93,
       "x": 0,
       "y": 0,
-      "w": 45,
-      "h": 39,
+      "w": 90,
+      "h": 78,
       "from": [
-        "assets-src/ui-kit/original/redraw/icon.menu.castle.png"
+        "assets-src/ui-kit/original/takes/icon_castle_t2.png"
       ]
     },
     "icon.chevrons/whole": {
-      "sheet": 88,
+      "sheet": 94,
       "x": 0,
       "y": 0,
       "w": 60,
@@ -2322,7 +2559,7 @@
       ]
     },
     "icon.close/whole": {
-      "sheet": 89,
+      "sheet": 95,
       "x": 0,
       "y": 0,
       "w": 86,
@@ -2332,17 +2569,17 @@
       ]
     },
     "icon.coin/whole": {
-      "sheet": 90,
+      "sheet": 96,
       "x": 0,
       "y": 0,
-      "w": 58,
-      "h": 42,
+      "w": 127,
+      "h": 92,
       "from": [
-        "assets-src/ui-kit/original/redraw/icon.coin_stack.png"
+        "assets-src/ui-kit/original/takes/icon_coin_t2.png"
       ]
     },
     "icon.controller_lost/whole": {
-      "sheet": 91,
+      "sheet": 97,
       "x": 0,
       "y": 0,
       "w": 132,
@@ -2352,17 +2589,17 @@
       ]
     },
     "icon.crossed_swords/whole": {
-      "sheet": 92,
+      "sheet": 98,
       "x": 0,
       "y": 0,
-      "w": 45,
-      "h": 42,
+      "w": 84,
+      "h": 78,
       "from": [
-        "assets-src/ui-kit/original/redraw/icon.menu.crossed_swords.png"
+        "assets-src/ui-kit/original/takes/icon_crossed_swords_t2.png"
       ]
     },
     "icon.crown/whole": {
-      "sheet": 93,
+      "sheet": 99,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2372,7 +2609,7 @@
       ]
     },
     "icon.element.blight/whole": {
-      "sheet": 94,
+      "sheet": 100,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2382,7 +2619,7 @@
       ]
     },
     "icon.element.fire/whole": {
-      "sheet": 95,
+      "sheet": 101,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2392,7 +2629,7 @@
       ]
     },
     "icon.element.frost/whole": {
-      "sheet": 96,
+      "sheet": 102,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2402,7 +2639,7 @@
       ]
     },
     "icon.element.holy/whole": {
-      "sheet": 97,
+      "sheet": 103,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2412,7 +2649,7 @@
       ]
     },
     "icon.element.steel/whole": {
-      "sheet": 98,
+      "sheet": 104,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2422,7 +2659,7 @@
       ]
     },
     "icon.element.storm/whole": {
-      "sheet": 99,
+      "sheet": 105,
       "x": 0,
       "y": 0,
       "w": 186,
@@ -2432,7 +2669,7 @@
       ]
     },
     "icon.gate/whole": {
-      "sheet": 100,
+      "sheet": 106,
       "x": 0,
       "y": 0,
       "w": 66,
@@ -2442,7 +2679,7 @@
       ]
     },
     "icon.gear/whole": {
-      "sheet": 101,
+      "sheet": 107,
       "x": 0,
       "y": 0,
       "w": 91,
@@ -2452,7 +2689,7 @@
       ]
     },
     "icon.guide_arrow/whole": {
-      "sheet": 102,
+      "sheet": 108,
       "x": 0,
       "y": 0,
       "w": 39,
@@ -2462,7 +2699,7 @@
       ]
     },
     "icon.hits_taken/whole": {
-      "sheet": 103,
+      "sheet": 109,
       "x": 0,
       "y": 0,
       "w": 33,
@@ -2472,7 +2709,7 @@
       ]
     },
     "icon.hold/whole": {
-      "sheet": 104,
+      "sheet": 110,
       "x": 0,
       "y": 0,
       "w": 61,
@@ -2482,7 +2719,7 @@
       ]
     },
     "icon.horse.gold/whole": {
-      "sheet": 105,
+      "sheet": 111,
       "x": 0,
       "y": 0,
       "w": 123,
@@ -2492,7 +2729,7 @@
       ]
     },
     "icon.horseshoe/whole": {
-      "sheet": 106,
+      "sheet": 112,
       "x": 0,
       "y": 0,
       "w": 49,
@@ -2502,7 +2739,7 @@
       ]
     },
     "icon.land_badge.flame/whole": {
-      "sheet": 107,
+      "sheet": 113,
       "x": 0,
       "y": 0,
       "w": 71,
@@ -2512,7 +2749,7 @@
       ]
     },
     "icon.land_badge.tower/whole": {
-      "sheet": 108,
+      "sheet": 114,
       "x": 0,
       "y": 0,
       "w": 70,
@@ -2522,7 +2759,7 @@
       ]
     },
     "icon.laurel_padlock/whole": {
-      "sheet": 109,
+      "sheet": 115,
       "x": 0,
       "y": 0,
       "w": 210,
@@ -2532,7 +2769,7 @@
       ]
     },
     "icon.lesson.mouse/whole": {
-      "sheet": 110,
+      "sheet": 116,
       "x": 0,
       "y": 0,
       "w": 70,
@@ -2542,7 +2779,7 @@
       ]
     },
     "icon.lesson.mouse_hold/whole": {
-      "sheet": 111,
+      "sheet": 117,
       "x": 0,
       "y": 0,
       "w": 70,
@@ -2552,7 +2789,7 @@
       ]
     },
     "icon.padlock/whole": {
-      "sheet": 112,
+      "sheet": 118,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -2562,7 +2799,7 @@
       ]
     },
     "icon.pause/whole": {
-      "sheet": 113,
+      "sheet": 119,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -2572,7 +2809,7 @@
       ]
     },
     "icon.quit/whole": {
-      "sheet": 114,
+      "sheet": 120,
       "x": 0,
       "y": 0,
       "w": 90,
@@ -2582,7 +2819,7 @@
       ]
     },
     "icon.reroll/whole": {
-      "sheet": 115,
+      "sheet": 121,
       "x": 0,
       "y": 0,
       "w": 69,
@@ -2592,7 +2829,7 @@
       ]
     },
     "icon.restart/whole": {
-      "sheet": 116,
+      "sheet": 122,
       "x": 0,
       "y": 0,
       "w": 85,
@@ -2602,7 +2839,7 @@
       ]
     },
     "icon.resume/whole": {
-      "sheet": 117,
+      "sheet": 123,
       "x": 0,
       "y": 0,
       "w": 93,
@@ -2612,7 +2849,7 @@
       ]
     },
     "icon.single.card_pair/whole": {
-      "sheet": 118,
+      "sheet": 124,
       "x": 0,
       "y": 0,
       "w": 48,
@@ -2622,7 +2859,7 @@
       ]
     },
     "icon.single.chest/whole": {
-      "sheet": 119,
+      "sheet": 125,
       "x": 0,
       "y": 0,
       "w": 48,
@@ -2632,7 +2869,7 @@
       ]
     },
     "icon.single.winged_heart/whole": {
-      "sheet": 120,
+      "sheet": 126,
       "x": 0,
       "y": 0,
       "w": 48,
@@ -2642,7 +2879,7 @@
       ]
     },
     "icon.skip/whole": {
-      "sheet": 121,
+      "sheet": 127,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -2652,7 +2889,7 @@
       ]
     },
     "icon.stat.area/whole": {
-      "sheet": 122,
+      "sheet": 128,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2662,7 +2899,7 @@
       ]
     },
     "icon.stat.armour/whole": {
-      "sheet": 123,
+      "sheet": 129,
       "x": 0,
       "y": 0,
       "w": 31,
@@ -2672,7 +2909,7 @@
       ]
     },
     "icon.stat.attack_speed/whole": {
-      "sheet": 124,
+      "sheet": 130,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2682,7 +2919,7 @@
       ]
     },
     "icon.stat.damage/whole": {
-      "sheet": 125,
+      "sheet": 131,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2692,7 +2929,7 @@
       ]
     },
     "icon.stat.gold/whole": {
-      "sheet": 126,
+      "sheet": 132,
       "x": 0,
       "y": 0,
       "w": 33,
@@ -2702,7 +2939,7 @@
       ]
     },
     "icon.stat.healing/whole": {
-      "sheet": 127,
+      "sheet": 133,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2712,7 +2949,7 @@
       ]
     },
     "icon.stat.health/whole": {
-      "sheet": 128,
+      "sheet": 134,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2722,7 +2959,7 @@
       ]
     },
     "icon.stat.hourglass/whole": {
-      "sheet": 129,
+      "sheet": 135,
       "x": 0,
       "y": 0,
       "w": 90,
@@ -2732,7 +2969,7 @@
       ]
     },
     "icon.stat.level/whole": {
-      "sheet": 130,
+      "sheet": 136,
       "x": 0,
       "y": 0,
       "w": 87,
@@ -2742,7 +2979,7 @@
       ]
     },
     "icon.stat.mount_speed/whole": {
-      "sheet": 131,
+      "sheet": 137,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2752,7 +2989,7 @@
       ]
     },
     "icon.stat.pickup/whole": {
-      "sheet": 132,
+      "sheet": 138,
       "x": 0,
       "y": 0,
       "w": 35,
@@ -2762,7 +2999,7 @@
       ]
     },
     "icon.stat.xp/whole": {
-      "sheet": 133,
+      "sheet": 139,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -2772,7 +3009,7 @@
       ]
     },
     "icon.step_left/whole": {
-      "sheet": 134,
+      "sheet": 140,
       "x": 0,
       "y": 0,
       "w": 51,
@@ -2782,7 +3019,7 @@
       ]
     },
     "icon.step_right/whole": {
-      "sheet": 135,
+      "sheet": 141,
       "x": 0,
       "y": 0,
       "w": 51,
@@ -2792,7 +3029,7 @@
       ]
     },
     "icon.tick/whole": {
-      "sheet": 136,
+      "sheet": 142,
       "x": 0,
       "y": 0,
       "w": 73,
@@ -2802,7 +3039,7 @@
       ]
     },
     "icon.turn_left/whole": {
-      "sheet": 137,
+      "sheet": 143,
       "x": 0,
       "y": 0,
       "w": 76,
@@ -2812,7 +3049,7 @@
       ]
     },
     "icon.warning/whole": {
-      "sheet": 138,
+      "sheet": 144,
       "x": 0,
       "y": 0,
       "w": 99,
@@ -2822,7 +3059,7 @@
       ]
     },
     "key.square/whole": {
-      "sheet": 139,
+      "sheet": 145,
       "x": 0,
       "y": 0,
       "w": 102,
@@ -2832,7 +3069,7 @@
       ]
     },
     "key.wide/whole": {
-      "sheet": 140,
+      "sheet": 146,
       "x": 0,
       "y": 0,
       "w": 447,
@@ -2842,7 +3079,7 @@
       ]
     },
     "knob.round/whole": {
-      "sheet": 141,
+      "sheet": 147,
       "x": 0,
       "y": 0,
       "w": 92,
@@ -2852,7 +3089,7 @@
       ]
     },
     "marker.chest/whole": {
-      "sheet": 142,
+      "sheet": 148,
       "x": 0,
       "y": 0,
       "w": 156,
@@ -2862,7 +3099,7 @@
       ]
     },
     "medallion.element/whole": {
-      "sheet": 143,
+      "sheet": 149,
       "x": 0,
       "y": 0,
       "w": 118,
@@ -2872,7 +3109,7 @@
       ]
     },
     "node.badge/whole": {
-      "sheet": 144,
+      "sheet": 150,
       "x": 0,
       "y": 0,
       "w": 101,
@@ -2882,7 +3119,7 @@
       ]
     },
     "node.cleared/whole": {
-      "sheet": 145,
+      "sheet": 151,
       "x": 0,
       "y": 0,
       "w": 352,
@@ -2892,7 +3129,7 @@
       ]
     },
     "node.current/whole": {
-      "sheet": 146,
+      "sheet": 152,
       "x": 0,
       "y": 0,
       "w": 176,
@@ -2902,7 +3139,7 @@
       ]
     },
     "node.locked/whole": {
-      "sheet": 147,
+      "sheet": 153,
       "x": 0,
       "y": 0,
       "w": 352,
@@ -2912,7 +3149,7 @@
       ]
     },
     "panel.crest/whole": {
-      "sheet": 148,
+      "sheet": 154,
       "x": 0,
       "y": 0,
       "w": 350,
@@ -2922,7 +3159,7 @@
       ]
     },
     "panel.frame/whole": {
-      "sheet": 149,
+      "sheet": 155,
       "x": 0,
       "y": 0,
       "w": 1439,
@@ -2932,7 +3169,7 @@
       ]
     },
     "panel.gold/whole": {
-      "sheet": 150,
+      "sheet": 156,
       "x": 0,
       "y": 0,
       "w": 1283,
@@ -2942,7 +3179,7 @@
       ]
     },
     "panel.parchment.frame/whole": {
-      "sheet": 151,
+      "sheet": 157,
       "x": 0,
       "y": 0,
       "w": 721,
@@ -2952,7 +3189,7 @@
       ]
     },
     "panel.parchment.ornament/whole": {
-      "sheet": 152,
+      "sheet": 158,
       "x": 0,
       "y": 0,
       "w": 216,
@@ -2962,7 +3199,7 @@
       ]
     },
     "path.dash.travelled/whole": {
-      "sheet": 153,
+      "sheet": 159,
       "x": 0,
       "y": 0,
       "w": 27,
@@ -2972,7 +3209,7 @@
       ]
     },
     "pennant.victory/whole": {
-      "sheet": 154,
+      "sheet": 160,
       "x": 0,
       "y": 0,
       "w": 780,
@@ -2981,8 +3218,98 @@
         "assets-src/ui-kit/original/redraw/pennant.victory.pennant.png"
       ]
     },
+    "picture.mount_aurochs/whole": {
+      "sheet": 161,
+      "x": 0,
+      "y": 0,
+      "w": 539,
+      "h": 403,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png"
+      ]
+    },
+    "picture.mount_destrier/whole": {
+      "sheet": 162,
+      "x": 0,
+      "y": 0,
+      "w": 515,
+      "h": 401,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png"
+      ]
+    },
+    "picture.mount_giant_boar/whole": {
+      "sheet": 163,
+      "x": 0,
+      "y": 0,
+      "w": 522,
+      "h": 409,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png"
+      ]
+    },
+    "picture.mount_gryphon/whole": {
+      "sheet": 164,
+      "x": 0,
+      "y": 0,
+      "w": 523,
+      "h": 411,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png"
+      ]
+    },
+    "picture.mount_ninth/whole": {
+      "sheet": 165,
+      "x": 0,
+      "y": 0,
+      "w": 539,
+      "h": 383,
+      "from": [
+        "assets-src/ui-kit/original/picked/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp"
+      ]
+    },
+    "picture.mount_sabre_cat/whole": {
+      "sheet": 166,
+      "x": 0,
+      "y": 0,
+      "w": 495,
+      "h": 400,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png"
+      ]
+    },
+    "picture.mount_war_bear/whole": {
+      "sheet": 167,
+      "x": 0,
+      "y": 0,
+      "w": 506,
+      "h": 437,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png"
+      ]
+    },
+    "picture.mount_war_wolf/whole": {
+      "sheet": 168,
+      "x": 0,
+      "y": 0,
+      "w": 514,
+      "h": 358,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png"
+      ]
+    },
+    "picture.mount_wingless_drake/whole": {
+      "sheet": 169,
+      "x": 0,
+      "y": 0,
+      "w": 539,
+      "h": 390,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png"
+      ]
+    },
     "pill.dark.plain.h160/whole": {
-      "sheet": 155,
+      "sheet": 170,
       "x": 0,
       "y": 0,
       "w": 847,
@@ -2992,7 +3319,7 @@
       ]
     },
     "pill.dark.plain/whole": {
-      "sheet": 156,
+      "sheet": 171,
       "x": 0,
       "y": 0,
       "w": 381,
@@ -3002,7 +3329,7 @@
       ]
     },
     "pill.dark/whole": {
-      "sheet": 157,
+      "sheet": 172,
       "x": 0,
       "y": 0,
       "w": 302,
@@ -3012,7 +3339,7 @@
       ]
     },
     "pill.dark.riveted/whole": {
-      "sheet": 158,
+      "sheet": 173,
       "x": 0,
       "y": 0,
       "w": 821,
@@ -3022,7 +3349,7 @@
       ]
     },
     "pill.pale/whole": {
-      "sheet": 159,
+      "sheet": 174,
       "x": 0,
       "y": 0,
       "w": 206,
@@ -3032,7 +3359,7 @@
       ]
     },
     "pips.diamond.empty/whole": {
-      "sheet": 160,
+      "sheet": 175,
       "x": 0,
       "y": 0,
       "w": 58,
@@ -3042,7 +3369,7 @@
       ]
     },
     "pips.diamond.filled/whole": {
-      "sheet": 161,
+      "sheet": 176,
       "x": 0,
       "y": 0,
       "w": 58,
@@ -3052,7 +3379,7 @@
       ]
     },
     "pips.dot.empty/whole": {
-      "sheet": 162,
+      "sheet": 177,
       "x": 0,
       "y": 0,
       "w": 61,
@@ -3062,7 +3389,7 @@
       ]
     },
     "pips.dot.filled/whole": {
-      "sheet": 163,
+      "sheet": 178,
       "x": 0,
       "y": 0,
       "w": 61,
@@ -3072,7 +3399,7 @@
       ]
     },
     "pips.square.empty/whole": {
-      "sheet": 164,
+      "sheet": 179,
       "x": 0,
       "y": 0,
       "w": 236,
@@ -3082,7 +3409,7 @@
       ]
     },
     "pips.square.filled/whole": {
-      "sheet": 165,
+      "sheet": 180,
       "x": 0,
       "y": 0,
       "w": 236,
@@ -3092,7 +3419,7 @@
       ]
     },
     "pips.star.filled/whole": {
-      "sheet": 166,
+      "sheet": 181,
       "x": 0,
       "y": 0,
       "w": 54,
@@ -3102,7 +3429,7 @@
       ]
     },
     "plaque.land/whole": {
-      "sheet": 167,
+      "sheet": 182,
       "x": 0,
       "y": 0,
       "w": 1927,
@@ -3112,7 +3439,7 @@
       ]
     },
     "plate.boss_name/whole": {
-      "sheet": 168,
+      "sheet": 183,
       "x": 0,
       "y": 0,
       "w": 1674,
@@ -3122,7 +3449,7 @@
       ]
     },
     "plate.lesson/whole": {
-      "sheet": 169,
+      "sheet": 184,
       "x": 0,
       "y": 0,
       "w": 1189,
@@ -3132,7 +3459,7 @@
       ]
     },
     "plate.lesson.stud/whole": {
-      "sheet": 170,
+      "sheet": 185,
       "x": 0,
       "y": 0,
       "w": 18,
@@ -3142,7 +3469,7 @@
       ]
     },
     "plate.level/whole": {
-      "sheet": 171,
+      "sheet": 186,
       "x": 0,
       "y": 0,
       "w": 732,
@@ -3152,7 +3479,7 @@
       ]
     },
     "plate.name.mount/whole": {
-      "sheet": 172,
+      "sheet": 187,
       "x": 0,
       "y": 0,
       "w": 1416,
@@ -3162,7 +3489,7 @@
       ]
     },
     "plate.note/whole": {
-      "sheet": 173,
+      "sheet": 188,
       "x": 0,
       "y": 0,
       "w": 1066,
@@ -3172,7 +3499,7 @@
       ]
     },
     "plate.notice/whole": {
-      "sheet": 174,
+      "sheet": 189,
       "x": 0,
       "y": 0,
       "w": 1391,
@@ -3182,7 +3509,7 @@
       ]
     },
     "plate.notice.stud/whole": {
-      "sheet": 175,
+      "sheet": 190,
       "x": 0,
       "y": 0,
       "w": 9,
@@ -3192,7 +3519,7 @@
       ]
     },
     "plate.row/whole": {
-      "sheet": 176,
+      "sheet": 191,
       "x": 0,
       "y": 0,
       "w": 748,
@@ -3202,7 +3529,7 @@
       ]
     },
     "plate.wallet/whole": {
-      "sheet": 177,
+      "sheet": 192,
       "x": 0,
       "y": 0,
       "w": 585,
@@ -3212,7 +3539,7 @@
       ]
     },
     "plinth/whole": {
-      "sheet": 178,
+      "sheet": 193,
       "x": 0,
       "y": 0,
       "w": 1712,
@@ -3221,11 +3548,111 @@
         "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp"
       ]
     },
+    "portrait.knight/whole": {
+      "sheet": 194,
+      "x": 0,
+      "y": 0,
+      "w": 251,
+      "h": 251,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png"
+      ]
+    },
+    "portrait.mount_aurochs/whole": {
+      "sheet": 195,
+      "x": 0,
+      "y": 0,
+      "w": 195,
+      "h": 195,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png"
+      ]
+    },
+    "portrait.mount_destrier/whole": {
+      "sheet": 196,
+      "x": 0,
+      "y": 0,
+      "w": 187,
+      "h": 187,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png"
+      ]
+    },
+    "portrait.mount_giant_boar/whole": {
+      "sheet": 197,
+      "x": 0,
+      "y": 0,
+      "w": 205,
+      "h": 205,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png"
+      ]
+    },
+    "portrait.mount_gryphon/whole": {
+      "sheet": 198,
+      "x": 0,
+      "y": 0,
+      "w": 177,
+      "h": 177,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png"
+      ]
+    },
+    "portrait.mount_ninth/whole": {
+      "sheet": 199,
+      "x": 0,
+      "y": 0,
+      "w": 227,
+      "h": 227,
+      "from": [
+        "assets-src/ui-kit/original/picked/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp"
+      ]
+    },
+    "portrait.mount_sabre_cat/whole": {
+      "sheet": 200,
+      "x": 0,
+      "y": 0,
+      "w": 170,
+      "h": 170,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png"
+      ]
+    },
+    "portrait.mount_war_bear/whole": {
+      "sheet": 201,
+      "x": 0,
+      "y": 0,
+      "w": 209,
+      "h": 209,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png"
+      ]
+    },
+    "portrait.mount_war_wolf/whole": {
+      "sheet": 202,
+      "x": 0,
+      "y": 0,
+      "w": 184,
+      "h": 184,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png"
+      ]
+    },
+    "portrait.mount_wingless_drake/whole": {
+      "sheet": 203,
+      "x": 0,
+      "y": 0,
+      "w": 238,
+      "h": 238,
+      "from": [
+        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png"
+      ]
+    },
     "register/whole": {
-      "sheet": 179
+      "sheet": 204
     },
     "ring.medallion/whole": {
-      "sheet": 180,
+      "sheet": 205,
       "x": 0,
       "y": 0,
       "w": 411,
@@ -3235,7 +3662,7 @@
       ]
     },
     "scroll.thumb/whole": {
-      "sheet": 181,
+      "sheet": 206,
       "x": 0,
       "y": 0,
       "w": 36,
@@ -3244,8 +3671,8 @@
         "assets-src/ui-kit/original/redraw/scroll.thumb.png"
       ]
     },
-    "scroll.track/whole": {
-      "sheet": 182,
+    "scroll.track.rim/whole": {
+      "sheet": 207,
       "x": 0,
       "y": 0,
       "w": 206,
@@ -3254,18 +3681,28 @@
         "assets-src/ui-kit/original/scroll.track.webp"
       ]
     },
-    "scroll.track.well/whole": {
-      "sheet": 183,
+    "scroll.track/whole": {
+      "sheet": 208,
       "x": 0,
       "y": 0,
       "w": 206,
       "h": 538,
+      "from": [
+        "assets-src/ui-kit/original/scroll.track.webp"
+      ]
+    },
+    "scroll.track.well.under/whole": {
+      "sheet": 209,
+      "x": 0,
+      "y": 0,
+      "w": 206,
+      "h": 59,
       "from": [
         "assets-src/ui-kit/original/scroll.track.webp"
       ]
     },
     "seal.collar/whole": {
-      "sheet": 184,
+      "sheet": 210,
       "x": 0,
       "y": 0,
       "w": 216,
@@ -3275,7 +3712,7 @@
       ]
     },
     "seal/whole": {
-      "sheet": 185,
+      "sheet": 211,
       "x": 0,
       "y": 0,
       "w": 224,
@@ -3285,7 +3722,7 @@
       ]
     },
     "seal.star.pale/whole": {
-      "sheet": 186,
+      "sheet": 212,
       "x": 0,
       "y": 0,
       "w": 69,
@@ -3295,7 +3732,7 @@
       ]
     },
     "seal.star.wax/whole": {
-      "sheet": 187,
+      "sheet": 213,
       "x": 0,
       "y": 0,
       "w": 108,
@@ -3305,7 +3742,7 @@
       ]
     },
     "section.pill/whole": {
-      "sheet": 188,
+      "sheet": 214,
       "x": 0,
       "y": 0,
       "w": 800,
@@ -3315,7 +3752,7 @@
       ]
     },
     "section.strip.gold/whole": {
-      "sheet": 189,
+      "sheet": 215,
       "x": 0,
       "y": 0,
       "w": 864,
@@ -3325,7 +3762,7 @@
       ]
     },
     "section.strip.iron/whole": {
-      "sheet": 190,
+      "sheet": 216,
       "x": 0,
       "y": 0,
       "w": 1523,
@@ -3335,7 +3772,7 @@
       ]
     },
     "slot.hud.final/whole": {
-      "sheet": 191,
+      "sheet": 217,
       "x": 0,
       "y": 0,
       "w": 144,
@@ -3345,7 +3782,7 @@
       ]
     },
     "slot.hud/whole": {
-      "sheet": 192,
+      "sheet": 218,
       "x": 0,
       "y": 0,
       "w": 144,
@@ -3355,7 +3792,7 @@
       ]
     },
     "slot/whole": {
-      "sheet": 193,
+      "sheet": 219,
       "x": 0,
       "y": 0,
       "w": 227,
@@ -3365,7 +3802,7 @@
       ]
     },
     "stepper.plate/whole": {
-      "sheet": 194,
+      "sheet": 220,
       "x": 0,
       "y": 0,
       "w": 1146,
@@ -3375,7 +3812,7 @@
       ]
     },
     "strip.parchment/whole": {
-      "sheet": 195,
+      "sheet": 221,
       "x": 0,
       "y": 0,
       "w": 771,
@@ -3385,7 +3822,7 @@
       ]
     },
     "tab.selected/whole": {
-      "sheet": 196,
+      "sheet": 222,
       "x": 0,
       "y": 0,
       "w": 608,
@@ -3395,7 +3832,7 @@
       ]
     },
     "tab.unselected/whole": {
-      "sheet": 197,
+      "sheet": 223,
       "x": 0,
       "y": 0,
       "w": 603,
@@ -3405,7 +3842,7 @@
       ]
     },
     "tag.new/whole": {
-      "sheet": 198,
+      "sheet": 224,
       "x": 0,
       "y": 0,
       "w": 240,
@@ -3415,7 +3852,7 @@
       ]
     },
     "timer.flourish/whole": {
-      "sheet": 199,
+      "sheet": 225,
       "x": 0,
       "y": 0,
       "w": 200,
@@ -3425,7 +3862,7 @@
       ]
     },
     "toggle.track.off/whole": {
-      "sheet": 200,
+      "sheet": 226,
       "x": 0,
       "y": 0,
       "w": 246,
@@ -3435,7 +3872,7 @@
       ]
     },
     "toggle.track.on/whole": {
-      "sheet": 201,
+      "sheet": 227,
       "x": 0,
       "y": 0,
       "w": 246,
@@ -3445,7 +3882,7 @@
       ]
     },
     "tooltip.pointer/whole": {
-      "sheet": 202,
+      "sheet": 228,
       "x": 0,
       "y": 0,
       "w": 239,
@@ -3455,7 +3892,7 @@
       ]
     },
     "tooltip/whole": {
-      "sheet": 203,
+      "sheet": 229,
       "x": 0,
       "y": 0,
       "w": 759,
@@ -3465,7 +3902,7 @@
       ]
     },
     "well.art.chosen/whole": {
-      "sheet": 204,
+      "sheet": 230,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -3475,7 +3912,7 @@
       ]
     },
     "well.art.locked/whole": {
-      "sheet": 205,
+      "sheet": 231,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -3485,7 +3922,7 @@
       ]
     },
     "well.art/whole": {
-      "sheet": 206,
+      "sheet": 232,
       "x": 0,
       "y": 0,
       "w": 564,

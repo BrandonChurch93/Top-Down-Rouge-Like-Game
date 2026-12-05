@@ -1,0 +1,89 @@
+The read of dev/fuse-sheet.py off the stills of dev/barrel-still.mjs (18 stills, taken alone, written 5:31 to 5:32 AM MT; Chromium 159.0.8154.6 headless, drawn in software (SwiftShader)), Dec 5, 2026, 5:32 AM MT, the working tree of agent/world-marks-dense over 31df349f (main 739c642a merged): THE SECOND SHEET. A tool's figures off stills: STATED; the tests of tests/world/marks/fuse.test.ts hold the paint itself.
+fuse sheet: LA1 wide: READ the painted radius of the ring: 317.5 px = 3.969 L (the still has 80.00 px to one L)
+fuse sheet: LA1 wide: differ: none and first: 311786 of 414736 px differ
+fuse sheet: LA1 wide: differ: none and m3: 311827 of 414736 px differ
+fuse sheet: LA1 wide: differ: none and m2: 312031 of 414736 px differ
+fuse sheet: LA1 wide: differ: none and m1: 312114 of 414736 px differ
+fuse sheet: LA1 wide: differ: none and last: 312116 of 414736 px differ
+fuse sheet: LA1 wide: differ: none and live: 414728 of 414736 px differ
+fuse sheet: LA1 wide: differ: none and today-m2: 312031 of 414736 px differ
+fuse sheet: LA1 wide: differ: none and bodies-m2: 314785 of 414736 px differ
+fuse sheet: LA1 wide: differ: first and m3: 284104 of 414736 px differ
+fuse sheet: LA1 wide: differ: first and m2: 289947 of 414736 px differ
+fuse sheet: LA1 wide: differ: first and m1: 295289 of 414736 px differ
+fuse sheet: LA1 wide: differ: first and last: 292850 of 414736 px differ
+fuse sheet: LA1 wide: differ: first and live: 413542 of 414736 px differ
+fuse sheet: LA1 wide: differ: first and today-m2: 297432 of 414736 px differ
+fuse sheet: LA1 wide: differ: first and bodies-m2: 294193 of 414736 px differ
+fuse sheet: LA1 wide: differ: m3 and m2: 289856 of 414736 px differ
+fuse sheet: LA1 wide: differ: m3 and m1: 295235 of 414736 px differ
+fuse sheet: LA1 wide: differ: m3 and last: 293588 of 414736 px differ
+fuse sheet: LA1 wide: differ: m3 and live: 413541 of 414736 px differ
+fuse sheet: LA1 wide: differ: m3 and today-m2: 297341 of 414736 px differ
+fuse sheet: LA1 wide: differ: m3 and bodies-m2: 294102 of 414736 px differ
+fuse sheet: LA1 wide: differ: m2 and m1: 294847 of 414736 px differ
+fuse sheet: LA1 wide: differ: m2 and last: 294714 of 414736 px differ
+fuse sheet: LA1 wide: differ: m2 and live: 413531 of 414736 px differ
+fuse sheet: LA1 wide: differ: m2 and today-m2: 10267 of 414736 px differ
+fuse sheet: LA1 wide: differ: m2 and bodies-m2: 7213 of 414736 px differ
+fuse sheet: LA1 wide: differ: m1 and last: 278784 of 414736 px differ
+fuse sheet: LA1 wide: differ: m1 and live: 413379 of 414736 px differ
+fuse sheet: LA1 wide: differ: m1 and today-m2: 297228 of 414736 px differ
+fuse sheet: LA1 wide: differ: m1 and bodies-m2: 298914 of 414736 px differ
+fuse sheet: LA1 wide: differ: last and live: 413240 of 414736 px differ
+fuse sheet: LA1 wide: differ: last and today-m2: 297267 of 414736 px differ
+fuse sheet: LA1 wide: differ: last and bodies-m2: 298824 of 414736 px differ
+fuse sheet: LA1 wide: differ: live and today-m2: 413531 of 414736 px differ
+fuse sheet: LA1 wide: differ: live and bodies-m2: 413552 of 414736 px differ
+fuse sheet: LA1 wide: differ: today-m2 and bodies-m2: 17032 of 414736 px differ
+fuse sheet: LA1 wide: READ the marks (m2 against today-m2, 10267 px differ): their line at 291.7 px = 3.646 L about the ring's middle, 0.323 L inside the painted outline; no differing pixel farther than 7.7 px from that radius
+fuse sheet: LA1 wide: READ the bare places along the line's middle (a cord or its ash stands on every mark in m2): 3 gaps, 17.0 degrees = 1.08 L about 120 degrees clockwise from 12 o'clock, 18.2 degrees = 1.16 L about 240 degrees clockwise from 12 o'clock, 17.5 degrees = 1.11 L about 360 degrees clockwise from 12 o'clock
+fuse sheet: LA1 wide: READ the pale's colour #FF9EB5; pixels of it at the line's radius: first 2396 (1.000 of the first frame's; asked all marks' time left; the burning end 350.8 degrees clockwise from 12 o'clock), m3 2009 (0.838 of the first frame's; asked 2.5 marks' time left; the burning end 299.0 degrees clockwise from 12 o'clock), m2 1221 (0.510 of the first frame's; asked 1.5 marks' time left; the burning end 179.0 degrees clockwise from 12 o'clock), m1 415 (0.173 of the first frame's; asked 0.5 marks' time left; the burning end 58.8 degrees clockwise from 12 o'clock), last 222 (0.093 of the first frame's; asked 0.1 marks' time left; the burning end 18.9 degrees clockwise from 12 o'clock); today-m2 0, live 0
+fuse sheet: LA1 wide: READ across the line in m2 (px, then L): the cord's pale 5.2 = 0.066 (the rim's own pale line 2.2 = 0.028); the cord with its surround 9.8 = 0.122; the ash 3.2 = 0.041 (0.33 of the cord with its surround); the bead's pale core 12.0 = 0.150; the bead with its surround 16.0 = 0.200
+fuse sheet: LA1 wide: READ the ash's strength: 0.50 of the way from the floor under it to the cord's dark #240812 (764 px of the ash's middle)
+fuse sheet: LA1 wide: READ the bodies (bodies-m2 against m2, within one L of the line): 4, about 44 degrees clockwise from 12 o'clock, on a standing mark, about 118 degrees clockwise from 12 o'clock, on a gap, about 180 degrees clockwise from 12 o'clock, on the burning end, about 290 degrees clockwise from 12 o'clock, on a burnt mark
+fuse sheet: LA1 wide: wrote assets-src/marks/proof/Dusk Knight - Marks Great Barrel three fuse marks Bo4 second sheet cord ash bead caps land 1 floor wide at 100 and 300 percent dev lay on main 739c642a - <W>x<H>.png (named with its size after the write), 3300 x 1854, 2921371 B
+fuse sheet: LA1 phoneUpright: READ the painted radius of the ring: 381.5 px = 3.956 L (the still has 96.44 px to one L)
+fuse sheet: LA1 phoneUpright: differ: none and first: 453123 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: none and m3: 453184 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: none and m2: 453480 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: none and m1: 453624 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: none and last: 453636 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: none and live: 595972 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: none and today-m2: 453480 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: none and bodies-m2: 457312 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: first and m3: 412886 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: first and m2: 421349 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: first and m1: 429144 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: first and last: 425617 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: first and live: 594245 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: first and today-m2: 432214 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: first and bodies-m2: 427346 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m3 and m2: 421233 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m3 and m1: 429093 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m3 and last: 426706 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m3 and live: 594239 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m3 and today-m2: 432098 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m3 and bodies-m2: 427230 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m2 and m1: 428559 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m2 and last: 428369 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m2 and live: 594224 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m2 and today-m2: 14947 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m2 and bodies-m2: 10304 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m1 and last: 405204 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m1 and live: 594035 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m1 and today-m2: 432029 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: m1 and bodies-m2: 434297 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: last and live: 593824 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: last and today-m2: 432086 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: last and bodies-m2: 434173 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: live and today-m2: 594224 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: live and bodies-m2: 594253 of 595984 px differ
+fuse sheet: LA1 phoneUpright: differ: today-m2 and bodies-m2: 24594 of 595984 px differ
+fuse sheet: LA1 phoneUpright: READ the marks (m2 against today-m2, 14947 px differ): their line at 351.6 px = 3.646 L about the ring's middle, 0.310 L inside the painted outline; no differing pixel farther than 9.9 px from that radius
+fuse sheet: LA1 phoneUpright: READ the bare places along the line's middle (a cord or its ash stands on every mark in m2): 3 gaps, 17.0 degrees = 1.08 L about 120 degrees clockwise from 12 o'clock, 18.2 degrees = 1.16 L about 240 degrees clockwise from 12 o'clock, 17.5 degrees = 1.11 L about 360 degrees clockwise from 12 o'clock
+fuse sheet: LA1 phoneUpright: READ the pale's colour #FF9EB5; pixels of it at the line's radius: first 2876 (1.000 of the first frame's; asked all marks' time left; the burning end 351.0 degrees clockwise from 12 o'clock), m3 2407 (0.837 of the first frame's; asked 2.5 marks' time left; the burning end 299.0 degrees clockwise from 12 o'clock), m2 1452 (0.505 of the first frame's; asked 1.5 marks' time left; the burning end 179.0 degrees clockwise from 12 o'clock), m1 491 (0.171 of the first frame's; asked 0.5 marks' time left; the burning end 58.7 degrees clockwise from 12 o'clock), last 184 (0.064 of the first frame's; asked 0.1 marks' time left; the burning end 18.8 degrees clockwise from 12 o'clock); today-m2 0, live 0
+fuse sheet: LA1 phoneUpright: READ across the line in m2 (px, then L): the cord's pale 6.2 = 0.065 (the rim's own pale line 3.0 = 0.031); the cord with its surround 11.8 = 0.122; the ash 4.0 = 0.041 (0.34 of the cord with its surround); the bead's pale core 14.0 = 0.145; the bead with its surround 20.0 = 0.207
+fuse sheet: LA1 phoneUpright: READ the ash's strength: 0.50 of the way from the floor under it to the cord's dark #240812 (910 px of the ash's middle)
+fuse sheet: LA1 phoneUpright: READ the bodies (bodies-m2 against m2, within one L of the line): 4, about 44 degrees clockwise from 12 o'clock, on a standing mark, about 118 degrees clockwise from 12 o'clock, on a gap, about 180 degrees clockwise from 12 o'clock, on the burning end, about 290 degrees clockwise from 12 o'clock, on a burnt mark
+fuse sheet: LA1 phoneUpright: wrote assets-src/marks/proof/Dusk Knight - Marks Great Barrel three fuse marks Bo4 second sheet cord ash bead caps land 1 floor upright phone at 100 and 300 percent dev lay on main 739c642a - <W>x<H>.png (named with its size after the write), 3026 x 1854, 2976222 B

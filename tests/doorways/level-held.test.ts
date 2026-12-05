@@ -25,8 +25,8 @@ describe('what a level loads of its land\'s pack', () => {
   it('reads the table by its header\'s names: a level, the bytes it loads and the groups it names', () => {
     const levels = levelsOf(TABLE);
     expect([...levels.keys()]).toEqual(['ZZ1.1', 'ZZ1.2', 'ZZ1.3']);
-    expect(levels.get('ZZ1.1')).toEqual({ bytes: 700, names: ['body-a', 'body-b'] });
-    expect(levels.get('ZZ1.3')).toEqual({ bytes: 300, names: [] });
+    expect(levels.get('ZZ1.1')).toEqual({ bytes: 700, names: ['body-a', 'body-b'], whole: 1600 });
+    expect(levels.get('ZZ1.3')).toEqual({ bytes: 300, names: [], whole: 1600 });
     expect(() => levelsOf('level\tbytes\n')).toThrow(/names/);
     expect(() => levelsOf('# only a comment\n')).toThrow(/header/);
     expect(() => levelsOf(`${COLUMNS.level}\t${COLUMNS.bytes}\t${COLUMNS.names}\nZZ1.1\tmany\tbody-a\n`)).toThrow(/no level or no bytes/);
