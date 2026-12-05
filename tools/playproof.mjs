@@ -44,7 +44,8 @@
 //                         out/work/playproof/lands-kept-alive.json, never the gate's.
 //   --pairs a-b,c-d       only these windows and inputs of the grid (wide-keyboard,ipad-touch,phoneUpright-touch)
 //   --frames [N]          only the real-frames leg (REAL_FRAMES, below), of its two pairs or of those of --pairs (N times each): the
-//                         page by its plain address, moved by its own frames; Ride pressed by the device; nothing
+//                         page by its plain address in the device's own window (its points and its scale, frameWindow),
+//                         moved by its own frames; Ride pressed by the device; nothing
 //                         sent for the span. Red by a Pause the ride laid on itself in its first second or with no
 //                         frame over the plan's stall length before it. Under --gate the leg rides after its pair's
 //                         rides and stands in the pair's record as `frames`; it is in the pair's pass on a tree
@@ -591,6 +592,40 @@ export function gateVerdict({ names, pairs, moved, wallMs, stoppedAt = null, lim
  * the rulings of 6:25 and 6:32 PM stand whole. To undo: `software` false where the legs are ridden.
  */
 export const REAL_FRAMES = { pairs: ['wide-keyboard', 'phoneUpright-touch'], cure: 'src/app/frame-clock.ts', spanS: 20, lookMs: 100, patienceS: 120, againS: 2, before: 2 };
+
+/**
+ * The browser's window of a real-frames leg: the device's own, as a player's browser gives it. The plain
+ * address has no word of the capture in it, so the page reads its window from the browser (src/app/game.ts,
+ * realWindow) and lays it by the window rule (LR515 (c), (d)): the points of the window and its scale must be
+ * the device's, or a phone is laid as a large window of no device (the prober's row of Dec 5, 2026, 12:04 AM
+ * MT: 1179 by 2556 at a scale of one, a small HUD in a tall field). The scale is the reference shape's own
+ * (windowSpecs, `deviceScale`, the plan's shapes); the pictures stay the window's pixels.
+ * PICK (the lead's word of Dec 5, 2026, 12:34 AM MT, "the phone's address laid as the play routes lay it",
+ * names the end and not the way): the browser is given the points and the scale, and the page is told nothing.
+ * The system's insets of a real phone are not given: a headless browser has none (said in the report).
+ * @param {{ name: string, width: number, height: number, deviceScale?: number }} window
+ */
+export function frameWindow(window) {
+  const scale = window.deviceScale;
+  if (typeof scale !== 'number' || !(scale >= 1) || window.width % scale !== 0 || window.height % scale !== 0) {
+    throw new Error(`The window "${window.name}" (${window.width} by ${window.height}) is no whole count of points at its scale (${scale}): the plan's reference shapes give each window a scale that divides it.`);
+  }
+  return { viewport: { width: window.width / scale, height: window.height / scale }, deviceScaleFactor: scale };
+}
+
+/**
+ * The pairs a run of the legs alone rides (--frames with no --gate): the leg's two, or each pair --pairs names,
+ * in the grid's order. Under --gate the leg stays with its two pairs.
+ * @param {string | null | undefined} asked the word of --pairs, a list by commas
+ */
+export function framePairs(asked) {
+  if (typeof asked !== 'string') return [...REAL_FRAMES.pairs];
+  const grid = gatePairs();
+  const names = asked.split(',');
+  const unknown = names.filter((n) => !grid.includes(n));
+  if (unknown.length) throw new Error(`--pairs names no pair of the grid: ${unknown.join(', ')}. The pairs are: ${grid.join(', ')}.`);
+  return grid.filter((p) => names.includes(p));
+}
 
 /**
  * The script the leg's page runs before its own: it keeps every picture frame of the page as
@@ -1383,9 +1418,11 @@ async function realFrames(browser, baseUrl, window, input, rules, dir, { holder 
   const stallMs = (await rules.load('src/data/index.ts')).frameStallPauseS() * 1000;
   const hz = rules.data.stepHz;
   const pair = `${window.name}-${input}`;
-  const leg = { pair, window: window.name, input, spanS: REAL_FRAMES.spanS, stallMs, hz, software, ...(throttle === null ? {} : { throttle }) };
+  // The device's own window (frameWindow): its points and its scale, so the page lays the window a player has.
+  const opened = frameWindow(window);
+  const leg = { pair, window: window.name, input, opened, spanS: REAL_FRAMES.spanS, stallMs, hz, software, ...(throttle === null ? {} : { throttle }) };
   const context = await browser.newContext({
-    viewport: { width: window.width, height: window.height }, deviceScaleFactor: 1, hasTouch: window.touch || input === 'touch',
+    ...opened, hasTouch: window.touch || input === 'touch',
     colorScheme: 'dark', reducedMotion: 'no-preference',
   });
   const outside = [];
@@ -1846,10 +1883,12 @@ export async function main(a = args()) {
       const throttle = a.throttle === undefined ? null : Number(a.throttle);
       if (throttle !== null && !(throttle >= 1)) throw new Error(`--throttle takes a rate of 1 or more, not "${a.throttle}".`);
       const legs = [];
+      // The leg's two pairs, or each pair --pairs names (framePairs): a name that is no pair is refused, not passed over.
+      const riding = framePairs(typeof a.pairs === 'string' ? a.pairs : null);
       for (const window of windows) {
         for (const input of inputs) {
           const name = `${window.name}-${input}`;
-          if (!REAL_FRAMES.pairs.includes(name) || (typeof a.pairs === 'string' && !a.pairs.split(',').includes(name))) continue;
+          if (!riding.includes(name)) continue;
           for (let time = 0; time < times; time++) {
             const leg = await realFrames(browser, server.url, window, input, rules, framesDir, { throttle, software: !a.gpu, tag: times > 1 ? `-${time + 1}` : '' });
             legs.push(leg);
