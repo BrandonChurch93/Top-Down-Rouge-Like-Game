@@ -3,6 +3,100 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## LAND 1, A: the caltrop patch's stripes (FX8-4), red first, on a dev lay; the sheet to the lead first (Dec 5, 2026, 3:57 to 4:21 AM MT)
+
+For the lead's ruling of 3:56 AM MT, point 3 (the first of six, in the order a player meets them: the
+Quarrelmaster, level 2). NOTHING IS WIRED INTO THE GAME: the painter paints a patch only where a live round
+item's `mark` says `patch`, and no builder writes that word (numbers.ts, PATCH.word: mine until ruled).
+
+**Red first, MEASURED.** `tests/world/marks/patch.test.ts`, 11 tests, limit `READ_LIMIT_MS` (limits.ts).
+4:04 AM MT, before a line of the painter: the file failed whole (`TypeError`, `PATCH` of numbers.ts did not
+stand). With the numbers alone and no painter: 3 failed, 8 passed (the stripes' strength 0.32 where the plan
+says 0.82; no arc; no arc with no clock). After the painter: 11 passed.
+Edits of the test AFTER the red, each said: the bound of "no stripe lies outside the two edge lines" is the
+pale edge's outer side (I had typed its middle); the share of the floor a stripe covers is reckoned with the
+seam's width on both sides; `PIECES_MOST` 120 was added when my first build, through the circle cutter of
+the walls, laid 282 pieces for one patch (now 71 for a 0.7 L patch at 1/80 L to a point, MEASURED by the
+test's own `MARKS_PATCH_SAY=1`); `MARKS_PATCH_SAY` prints that count.
+
+**What it holds.**
+- `src/world/marks/paint.ts`: `paintPatch` (the wash of a live mark; stripes of `Core stroke`, each one box
+  with a right triangle and a piece to the rim at each end, none over another; one pale arc in its dark
+  surround, from 12 o'clock clockwise, whole when laid, drained as the live time is spent; the two edges of
+  every danger mark, the strike's first frame as every mark has it); `patchOf`, `spentOf`, `segment`; routed
+  in `dangerOf` through the same cut sink as every mark, so a wall cuts a patch as it cuts a disc. Tells,
+  rings and lanes with the word are painted as with none.
+- `src/world/marks/numbers.ts`: `PATCH`, and `stripeStrength` read by name (`core_stroke_strength`).
+- `src/world/marks/hole.ts`: `right` and `equalSided` exported (no change of what they do).
+- `src/world/marks/dev/`: `patch-lay.ts` (four hazards of card M3 by the data's names, the word by hand),
+  `pack-state.ts` (the lay `patch`), `patch-still.mjs` (the stills), `patch-sheet.py` (the measure and the
+  sheet), `patch-faults.txt` (my list, written on the sheet).
+
+**PICKS (4).**
+- PICK 34 (numbers.ts): the stripes' lean, step and width and the arc's inset are the fixture's own
+  (research/round6/tools/mark_paint.py l.325 to l.329, l.35; GAME-PLAN-settings.md l.136 "The fixtures are
+  those of ... mark_paint.py"); they stand in no table of src/data, so they are typed once there.
+- PICK 35 (numbers.ts): the stripes of every patch lie on ONE lattice of the ground, so the overlapping
+  patches of one cast wear stripes that meet (no line of the plan says where a stripe begins). To undo: the
+  lattice about each patch's own middle.
+- PICK 36 (numbers.ts): the stripes at the plan's 0.82 (GAME-PLAN-settings.md l.137 "a patch's stripes are
+  Core stroke at 0.82 strength") in both looks of the marks, not at the approved fill's 0.32.
+- PICK (paint.ts, `spentOf`): an item or a sink with no clock wears the arc whole: a patch never tells less
+  time than is left, and nothing throws.
+
+**The sheets (to the lead first), 0 takes made, 0 kept: code.** Two, land 1's floor, the wide window and
+the upright phone, each at 100% and 300%: the tell, live just laid, half gone, nine tenths gone, as the game
+draws it today (no word), and under three bodies; beside the plan's words and the DRAFT of round 5 (no
+approved picture shows FX8-4). Under `assets-src/marks/proof/` (MADE.txt, top entry):
+`Dusk Knight - Marks striped lingering patch FX8-4 tell three live states today and under bodies land 1 floor wide at 100 and 300 percent dev lay on main 739c642a - 2054x1343.png`
+and `... upright phone ... - 2486x1371.png`.
+- THE STILLS DIFFER, read by the sheet's tool before it wrote: 21 pairs of seven stills a window; the least
+  5,574 of 111,652 px (wide) and 8,086 of 160,146 px (phone), both live-50 against bodies-50.
+- A FAULT OF MY OWN THE SHAS CAUGHT: the first stills (4:08 AM) had the four worded states byte for byte
+  equal to the still with no mark: my hand-made mark had no `from`, and the scene shows a hazard with a mark
+  only from that tick (src/scenes/level/footprint.ts, `isGround`). Mended in `patch-lay.ts` (the tell's
+  first tick); the stills were made again and every sha differs.
+- Read from the stills by `patch-sheet.py` (its figures, STATED by the rule of 2:20 AM: no test holds a
+  figure of a still; `patch-sheet-read.txt` beside the sheets): painted radius 1.16 L (wide) and 1.17 L
+  (phone); the arc 0.16 and 0.17 L inside the painted outline; it stands on 1.00, 0.50 and 0.10 of the turn
+  at 0, 0.5 and 0.9 of the time gone (0.997, 0.500, 0.097 wide; 0.999, 0.499, 0.097 phone), and on 0.000
+  with no word; stripes 0.156 L (wide) and 0.150 L (phone) apart across, rising 58 and 57 degrees to the
+  right; that wave is 0.58 and 0.67 of what the mark changes in a square inside the arc, and 0.09 and 0.06
+  where there is no word.
+- HELD BY THE TEST on the painter's own raster: the strength, the gaps, nothing outside the edges, the
+  stripes and outline the same at every share, the arc's length by the share, its place clear of the pale
+  edge, one lattice for two patches, nothing beyond a wall, the tell and other shapes unchanged, no throw.
+
+**What a fresh eye would fault (kinds of kit/FAULTS.md; no number: rule 6).** `dev/patch-faults.txt`:
+F1 the lens: where the patches of one cast overlap (painted radius 1.17 L, middles 1.4 L apart) the rim and
+the arc of the patch below show through the one above: a chain of rings, not one field (visible seam or
+edge; parts pass through each other). F2 the arc reads as a second, smaller outline (one thing reads as
+another). F3 at nine tenths gone the arc's last piece lies where the next patch's rim crosses it. F4 it does
+not match the draft: steeper and thinner stripes, the line inside the rim (the fixture's, which the plan
+names). F5 the floor is hard to read under wash and stripes, nearly gone in a lens. F6 from tell to live the
+growing ring goes and stripes, arc and bright rim come in one frame (not seen in a still). F7 on the wide
+window a stripe is 4 to 5 px: from far a rose haze. NOT SHOWN: land 1's darkest floor apart; the
+Quarrelmaster's own body; motion.
+
+**Questions, each with my pick.**
+- Q1 (F1, F3): one outline for the patches that overlap: the rims and stripes of the union, no line inside
+  it, and one arc a patch only where its turn lies outside the others. My pick: YES, as a rev of its own,
+  red first, after you have looked. It NEEDS THE SCENE: a painter is handed one item at a time (paint.ts,
+  `hazard(it, sink)`) and the contract's item says no group (src/contracts/world.ts), so the scene would
+  hand each patch the discs of its cast as it hands the walls that cut a mark: a request, not built.
+- Q2 (the word): who writes `patch`. My pick: the scene's item says it for a live hazard that is lingering
+  ground (`Hazard.again` set: role.ts `lingering`), until R71's field carries the card's own word.
+- Q3 (F2, F4): the arc on the rim as the draft has it, or inside as the fixture has it. My pick: inside, the
+  fixture's (the plan names the fixture; a line on the rim would be a third line on the two edges).
+
+**MEASURED on this working tree (over 7d9b0f11, main 739c642a merged), 4:17 to 4:18 AM MT.** `npx tsc
+--noEmit -p .` exit 0, alone. My quick list (`npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`), alone: 34 files passed, 1,135 tests
+passed, 0 failed. NOT RUN: the whole `npm test`, `npm run build` (a sheet to look at, not a hand-in for a
+trial: the hand-in for T47 or T48 carries its whole run alone); no ride of the game; the pale line over
+bodies on a patch (the scene's switch is off); a patch cut by a wall on a page (the test holds it on the
+raster). Disk: 5.0 GB free of 25.
+
 ## LAND 1: every prop and mark of the cards against what the game draws on trial/t46 7df387d3 (Dec 5, 2026, 3:45 to 3:56 AM MT)
 
 For the lead's order of 3:44 AM MT, part (1). Tree read: `trial/t46` 7df387d3a573f131ad1c649fbabc48c720e5b5c9

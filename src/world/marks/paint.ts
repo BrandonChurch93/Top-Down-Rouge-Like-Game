@@ -10,10 +10,10 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, STRIP, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
-import { allOf, boxHole, cutSink, holeOf, lessOf, sideLines, sidesOf, type Cutter } from './hole';
+import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
 import { wallsOf } from './wall-cut';
 import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Card, type Lay } from './shapes';
@@ -247,6 +247,128 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   front(card, p, live, sink, n, w, under);
   stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+/**
+ * THE STRIPED LINGERING PATCH (FX8-4): a round mark that stays and hurts while it stays (caltrops, pools,
+ * clouds: game-plan/ENEMIES-bosses.md l.158, l.338 "stay as sharp ground for 3.0 s, drawn as a striped mark").
+ * ENEMIES-behaviours.md l.55: "the separate pale rim arc drains; the outline and stripes hold ... Keep every
+ * harmful stripe and fixed rim to the last harmful frame ... The draining arc is not a shrinking hit area."
+ * The grown footprint and its wash at the strike's strength; stripes of `Core stroke` with plain gaps and
+ * never a whole fill; one pale arc in its dark surround, a set length inside the painted outline, whole when
+ * the patch is laid and drained from its far end back to 12 o'clock as the live time is spent (the fixture
+ * of research/round6/tools/mark_paint.py, l.325 to l.329; numbers.ts, PATCH); the two edges of every danger
+ * mark. The order is the plan's (GAME-PLAN-settings.md l.137): wash, fill, surround, pale lines, dark edge,
+ * pale edge.
+ * `spent`: the share of the live time gone, 0 to 1. `tol`: how far a stripe's round end may lie off its
+ * circle, in L. `accent`: the strike's first frame, as `paintDanger` has it.
+ * Each stripe is one box between the places where its farther side meets the rim, and at each end a
+ * triangle with a right corner out to where its nearer side meets it, with the piece between that
+ * triangle and the rim's arc (`segment`): the pieces lie side by side and none over another (a translucent
+ * piece laid twice is darker). The stripes end under the pale edge, `tol` to either side of its middle,
+ * as every translucent part of a mark ends under it.
+ */
+export function paintPatch(card: Extract<Card, { kind: 'round' }>, spent: number, sink: WorldSink, accent = false, tol = 0): void {
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
+  const under = n.outsetL - w.dark - w.pale / 2;
+  fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb), card, under);
+  // The stripes: lines of one lattice of the ground (numbers.ts, PICK 35), `d` a stripe's place across them
+  // from the patch's middle.
+  const run = Math.hypot(PATCH.runX, PATCH.runY);
+  const ux = PATCH.runX / run;
+  const uy = PATCH.runY / run;
+  const pitch = (PATCH.stepL * Math.abs(PATCH.runY)) / run;
+  const wide = Math.min(Math.max(n.darkL, n.darkPt * w.point) * PATCH.lineOfDark, pitch / 2);
+  const rim = card.r + under + tol;
+  if (rim > 0 && pitch > 0 && wide > 0) {
+    const core = layer(sink, n.palette.core, n.stripeStrength);
+    const rot = Math.atan2(uy, ux);
+    const mid = card.x * -uy + card.y * ux;
+    const first = Math.ceil((mid - rim - wide / 2) / pitch - 0.5);
+    const last = Math.floor((mid + rim + wide / 2) / pitch - 0.5);
+    // A place of the patch by its length along the stripes and across them, from the patch's middle.
+    const px = (along: number, across: number): number => card.x + ux * along - uy * across;
+    const py = (along: number, across: number): number => card.y + uy * along + ux * across;
+    for (let k = first; k <= last; k++) {
+      const d = (k + 0.5) * pitch - mid;
+      // The stripe's two sides: the one nearer the patch's middle and the one farther from it.
+      const [near, far] = Math.abs(d - wide / 2) <= Math.abs(d + wide / 2) ? [d - wide / 2, d + wide / 2] : [d + wide / 2, d - wide / 2];
+      if (!(Math.abs(near) < rim)) continue;
+      const reach = Math.sqrt(rim * rim - near * near);
+      if (!(Math.abs(far) < rim)) {
+        // Only its nearer side lies in the patch: the piece between that side and the rim.
+        segment(core, card.x, card.y, rim, px(-reach, near), py(-reach, near), px(reach, near), py(reach, near), tol * 2);
+        continue;
+      }
+      const inner = Math.sqrt(rim * rim - far * far);
+      core('box', px(0, d), py(0, d), inner * 2, wide, rot);
+      for (const end of [-1, 1] as const) {
+        const ax = px(inner * end, far);
+        const ay = py(inner * end, far);
+        const bx = px(reach * end, near);
+        const by = py(reach * end, near);
+        right(core, px(inner * end, near), py(inner * end, near), ax, ay, bx, by, 0);
+        segment(core, card.x, card.y, rim, ax, ay, bx, by, tol * 2);
+      }
+    }
+  }
+  // The draining arc: its pale line's outer side a set length inside the painted outline, clear of the edges.
+  const left = 1 - (spent > 0 ? (spent < 1 ? spent : 1) : 0);
+  const line = w.pale;
+  const at = card.r + n.outsetL - Math.max(PATCH.arcInsetL, w.dark + w.pale + w.surround) - line / 2;
+  if (left > 0 && at > 0) {
+    // From 12 o'clock clockwise on the screen (y down). The surround runs round the line's two ends.
+    const from = -HALF;
+    const to = from + TURN * left;
+    const cap = left < 1 ? w.surround / at : 0;
+    arcLine(layer(sink, n.edge, 1), card.x, card.y, at, from - cap, to + cap, line + w.surround * 2);
+    arcLine(layer(sink, n.palette.bright, 1), card.x, card.y, at, from, to, line);
+  }
+  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+// A piece between a chord and its arc is parted no deeper than this (each step leaves a quarter of the height).
+const SEGMENT_DEEP = 4;
+
+/**
+ * The piece of a disc between a chord (from a to b, both on the circle about x, y of the radius r) and its
+ * arc, where it is the lesser piece: a triangle with two equal sides, its point on the arc's middle, and
+ * the two pieces left beside it in the same way, until what is left stands no higher than `off` over its
+ * chord. What is left is not laid: it lies within `off` of the circle.
+ */
+function segment(lay: Lay, x: number, y: number, r: number, ax: number, ay: number, bx: number, by: number, off: number, deep = 0): void {
+  const mx = (ax + bx) / 2;
+  const my = (ay + by) / 2;
+  const from = Math.hypot(mx - x, my - y);
+  if (!(from > 0) || !(r - from > off) || deep >= SEGMENT_DEEP) return;
+  const px = x + ((mx - x) / from) * r;
+  const py = y + ((my - y) / from) * r;
+  equalSided(lay, px, py, ax, ay, bx, by);
+  segment(lay, x, y, r, ax, ay, px, py, off, deep + 1);
+  segment(lay, x, y, r, px, py, bx, by, off, deep + 1);
+}
+
+/**
+ * Whether an item is a striped patch: a whole round mark in its strike that carries the word of lingering
+ * ground (numbers.ts, PATCH.word). Its tell is the mark's own (card M3, ENEMIES-bosses.md l.336: "four
+ * Landing rings (FX6-7, way B)"), and a ring, a cone and a lane are never one.
+ */
+function patchOf(it: WorldItem, card: Card): card is Extract<Card, { kind: 'round' }> {
+  return it.mark === PATCH.word && it.form === 'live' && card.kind === 'round' && !(card.hole > 0);
+}
+
+/**
+ * The share of a live mark's time that is spent (src/contracts/world.ts, WorldItem.liveAt: "the share of its
+ * live time that is spent is that over `endAt - liveAt`"). PICK (no line says what a patch wears where its
+ * item or its sink says no clock): 0, the arc whole, so a patch never tells less time than is left.
+ */
+function spentOf(it: WorldItem, sink: WorldSink): number {
+  const { liveAt, endAt } = it;
+  if (liveAt === undefined || endAt === undefined || sink.now === undefined || !(endAt > liveAt)) return 0;
+  const spent = (sink.now - liveAt) / (endAt - liveAt);
+  return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
 function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number): void {
@@ -490,12 +612,17 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const tol = w.pale * STRIP.rimOff;
   const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol);
   if (!walls) return;
+  // A striped patch is cut as every mark is, by the same sink.
+  const paint = (into: WorldSink): void => {
+    if (patchOf(it, card)) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol);
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink));
+  };
   if (all.length === 0) {
-    paintDanger(card, it.t, it.form === 'live', sink, strikesNow(it, sink));
+    paint(sink);
     return;
   }
   const lap = lapOf(sink);
-  paintDanger(card, it.t, it.form === 'live', cutSink(sink, allOf(all), tol, lap, lap * STRIP.lapMost), strikesNow(it, sink));
+  paint(cutSink(sink, allOf(all), tol, lap, lap * STRIP.lapMost));
   if (hole) sideLines(layer(walls.length > 0 ? cutSink(sink, allOf(walls), tol, lap, lap * STRIP.lapMost) : sink, STRIP.line, 1), hole, card, n.outsetL, w.pale);
 }
 

@@ -76,6 +76,13 @@ export interface PaintNumbers {
   readonly washClimb: number;
   /** The strength of `Core stroke` in the filled part of a front, laid over the wash. */
   readonly coreStrength: number;
+  /**
+   * The strength of `Core stroke` in a lingering patch's stripes. PICK 36 (GAME-PLAN-settings.md l.137: "a
+   * patch's stripes are `Core stroke` at 0.82 strength", by its name of the data): the plan's own, in both
+   * looks. The approved look's lower strength (FILL_STRENGTH) was MEASURED off the approved FX6-3's whole
+   * fill; no approved picture shows a patch, and a stripe is a line between plain gaps, not a fill.
+   */
+  readonly stripeStrength: number;
   /** The brightening of a lane's fill toward its head: how far behind the head it starts, in L, and its strength at the head. */
   readonly glowReachL: number;
   /**
@@ -233,6 +240,7 @@ export function paintNumbers(highlightAttacks?: boolean, markPalette?: string): 
     washFrom: (washFrom + (highlight ? proseNumber('highlight_mark_fill_add_pct') : 0)) / PER_CENT,
     washClimb: (proseNumber('mark_fill_release_pct') - washFrom) / PER_CENT,
     coreStrength: approved ? FILL_STRENGTH : proseNumber('core_stroke_strength'),
+    stripeStrength: proseNumber('core_stroke_strength'),
     glowReachL: GLOW_REACH_L,
     glowShare: GLOW_ROUND_SHARE,
     glowMost: approved ? GLOW_MOST : GLOW_PLAN,
@@ -333,6 +341,33 @@ export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner
 // a triangle with a corner under 30 degrees is first cut into pieces with their point at that corner
 // (hole.ts, `sharp`), so that long thin pieces meet side to side and not corner to side.
 export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, lap: 1 / 8, lapMost: 4 } as const;
+
+// THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;
+// the outline and stripes hold"; GAME-PLAN-settings.md l.136: the fixtures "are those of
+// research/round6/tools/mark_paint.py (function `fixture`): ... a lingering patch's stripes and draining arc.
+// ... an angle is not changed. What the fixture keeps at a set distance from the shape's edge keeps that
+// distance, in L, from the painted outline. A glyph's own size ... and every line weight are not scaled").
+// PICK 34 (mark_paint.py l.325 to l.329, fixture FX8-4: "for x in np.arange(-1.0, 1.05, .18): s.line([(x - .39,
+// .61), (x + .39, -.61)], 5, s.dd, 1)" and "s.arc(.44, 270, 270 + 360 * (1 - t), p, s.td)" on a card
+// "s.disk(.60)"; l.35, DARK_PX = 6): the numbers below stand in no table of src/data, so they are typed here
+// once, each the fixture's own.
+//   `runX`, `runY`: the way a stripe runs (y down the screen), the fixture's line from its first end to its second.
+//   `stepL`: from one stripe to the next along x, in L (not scaled: a bigger patch wears more stripes).
+//   `lineOfDark`: a stripe's width, 5 px where the dark edge is 6 px, said as a share of the dark edge's plain
+//     width so that it holds the same floor in points of the screen; never over half the pitch across the
+//     stripes, so that a patch seen from far is still striped.
+//   `arcInsetL`: the outer side of the draining arc's pale line lies so far inside the painted outline (the
+//     fixture's 0.60 - 0.44 inside its card's edge); never on the two edges nor their surround.
+//   `word`: the item's `mark` that says a live round mark is lingering ground. MINE UNTIL RULED (the lead's
+//     ruling of Dec 5, 2026, 3:56 AM MT, point 2: "the scene's and the contract's builders settle between
+//     them whether the card's word comes by R71's field or by the scene's item"; point 3: "a dev lay that
+//     hands the word by hand"): no builder writes it yet, so nothing of the game is painted as a patch.
+// PICK 35 (no line of the plan says where a patch's stripes begin; the fixture's lie about its own card's
+// middle): the stripes lie on ONE lattice of the ground, its lines through the ground's own origin, so that
+// the patches of one cast, which overlap by the outset (card M3, ENEMIES-bosses.md l.336: four rings "1.4 L
+// apart" of radius 0.7 L), wear stripes that meet and no stripe is laid beside another's in the overlap. To
+// undo: the lattice about each patch's own middle, in `paintPatch` (paint.ts).
+export const PATCH = { word: 'patch', runX: 0.78, runY: -1.22, stepL: 0.18, lineOfDark: 5 / 6, arcInsetL: 0.16 } as const;
 
 // PICK (mark_paint.py, fixture FX9-4, "for a in (8, 128, 248): s.arc(.35, a, a + 70, 18)"): a neutral
 // circle is three arcs of 70 degrees, a third of a turn apart, 18 px wide at the plate's scale, which is

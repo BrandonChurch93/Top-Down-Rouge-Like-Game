@@ -9,6 +9,7 @@ import { landCodeOf } from '../../../scenes/level/lands';
 import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
 import type { CapName } from './pack-places';
 import { slabBoard, slabCard } from './slabs';
+import { layPatches, patchCard, patchRow } from './patch-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -63,8 +64,16 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch';
   cap?: CapName;
+  /**
+   * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
+   * window's middle, the rider beside them): the share of their live time that is gone at the still (0 where
+   * left out), and whether they carry the painter's word of lingering ground (they do where left out; false:
+   * the picture as the game draws them today). Bodies asked: three of the pack's stand on the patches.
+   */
+  spent?: number;
+  word?: boolean;
 }
 
 /** What `packState` builds: the state, the tick of the still, and the middle of each pack on the ground. */
@@ -157,6 +166,21 @@ export function packState(asked: Asked, aspect: number): PackState {
         }
       });
     }
+  } else if (asked.lay === 'patch') {
+    // The row lies across the window where the first pack would stand, level with the screen: its first
+    // patch farthest from the rider, the row toward him (card M3: "toward the rider").
+    const card = patchCard();
+    const c = at[0]!;
+    const half = ((card.count - 1) * card.spacingL) / 2;
+    const row = v.w >= v.h ? patchRow(card, { x: c.x - half, y: c.y }, 0) : patchRow(card, { x: -half, y: c.y }, 0);
+    if (asked.marks !== 'none') layPatches(state, card, row, tick, asked.marks === 'live', asked.spent ?? 0, asked.word !== false);
+    if (asked.pack !== 'none') {
+      // A body on a patch's middle, one where two patches overlap and one on a patch's rim.
+      hold(placeHound(state, row[1]!.x, row[1]!.y));
+      hold(placeHound(state, (row[2]!.x + row[3]!.x) / 2, row[2]!.y));
+      hold(placeHound(state, row[0]!.x, row[0]!.y - card.radiusL));
+    }
+    return { state, tick, at: row };
   } else if (asked.lay === 'holed') {
     const c = at[0]!;
     const strip = holedStrip(c.x, c.y);
