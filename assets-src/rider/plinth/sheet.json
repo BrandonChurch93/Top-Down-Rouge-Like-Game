@@ -1,8 +1,8 @@
 {
  "title": "Dusk Knight: the knight on the Loadout's plinth, a working picture cut from the keys (the mapper's row O1501), as a binder would lay it in the four windows",
  "file": "Knight on the plinth of the Loadout, the halt cut from the keys, his two sides in the four windows beside the approved UI6-2",
- "says": "WHAT IT IS: one transparent picture, the knight on the Destrier at the halt with the cape hanging, laid by a script from the keys the game rides with; no take was made. He has TWO SIDES: this picture and its mirror; an arrow's press flips him. NOT BUILT AND NAMED: six of the turn's eight stops (three-quarter front, head-on, three-quarter back, back and two mirrors), and the chosen weapon in his hand (he holds the lance whatever is chosen, as he does in play). The binding is the app's builder's: nothing here is the game's own page. On the iPad the last cell shows the fit with no cap, which is NOT built, for the lead's question whether the capped knight reads small on his stone.",
- "faults": "does not match the approved picture (UI6-2 shows him at a gathered gallop with the cape flying, larger on the stone, and the horse's far legs lifted: here he stands, by the ruling); flat or plastic material (no shadow under the hooves on the stone, so he can read as laid on it); one thing reads as another (in the mirror the lance is in his other hand and the cape's sun is mirrored); blurry where it should be sharp is NOT seen by me at the capped fit, and is mild on the horse in the uncapped cell.",
+ "says": "WHAT IT IS: one transparent picture, the knight on the Destrier at the halt with the cape hanging, laid by a script from the keys the game rides with; no take was made; one soft shade under the hooves is laid by the script. He has TWO SIDES: this picture and its mirror; an arrow's press flips him. NOT BUILT AND NAMED: six of the turn's eight stops (three-quarter front, head-on, three-quarter back, back and two mirrors), and the chosen weapon in his hand (he holds the lance whatever is chosen, as he does in play). The binding is the app's builder's: nothing here is the game's own page. On the iPad the last cell shows the fit with no cap, which is NOT built, for the lead's question whether the capped knight reads small on his stone.",
+ "faults": "does not match the approved picture (UI6-2 shows him at a gathered gallop with the cape flying, larger on the stone, and the horse's far legs lifted: here he stands, by the ruling); one thing reads as another (in the mirror the lance is in his other hand and the cape's sun is mirrored); blurry where it should be sharp is NOT seen by me at the capped fit, and is mild on the horse in the uncapped cell.",
  "approved": {
   "file": "references/approved/Dusk Knight - Approved - UI6-2 - Loadout screen - 1672x941.png",
   "crop": [
@@ -17,5 +17,16 @@
    100,
    160
   ]
+ },
+ "shade": {
+  "title": "Dusk Knight: the knight on the Loadout's plinth, with and without one soft shade under the hooves (the lead's second look, Dec 5, 2026, 9:30 AM MT)",
+  "file": "Knight on the plinth of the Loadout, with and without the shade under the hooves, wide window and upright phone at 100 and 300 percent",
+  "says": "FOR THE LEAD'S EYE: left without the shade (PLINTH 1's picture), right with it. The shade is in the picture itself, so the mirror carries it. With it the picture is a few rows taller than him, so he is laid a little smaller in the three windows that shrink him.",
+  "faults": "one thing reads as another (the shade is one ellipse, darkest between the four hooves and not under each hoof: at 300 percent it can read as a stain on the stone rather than his shade; at the windows' size it reads to me as his shade, soft, and not as a puddle or a hole); does not match the approved picture (UI6-2's stone carries a broader, softer shade under a larger horse). Without it: flat or plastic material (he reads as laid on the page).",
+  "families": [
+   "computer",
+   "upright_phone"
+  ],
+  "big": 3
  }
 }

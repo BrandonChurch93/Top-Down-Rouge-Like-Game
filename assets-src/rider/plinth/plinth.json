@@ -1,15 +1,39 @@
 {
  "file": "knight-plinth.png",
  "width": 710,
- "height": 493,
- "sha256": "8a1aa757bf44ec9e3c28e0a5ebaccc5a68bfefeba194770e423e4eb55330dfea",
+ "height": 501,
+ "sha256": "b9c9bcc033380b8408b31a43585ca8b0a06eda01370ed18bff39f0984066fbe0",
  "pxPerL": 337.0,
  "state": "halt-1",
  "capeHangs": true,
  "outlinePair": false,
- "hoovesMiddleX": 355.0,
- "hoovesRows": 14,
  "looks": "right",
+ "hoovesRow": 492,
+ "hoovesRows": 14,
+ "hoovesMiddleX": 355.0,
+ "hoovesSolid": {
+  "row": 488,
+  "middleX": 354.0
+ },
+ "shade": {
+  "laid": true,
+  "middle": [
+   355.0,
+   485.61875
+  ],
+  "widthPx": 252.75,
+  "heightPx": 28.400801622005638,
+  "box": [
+   229,
+   471,
+   481,
+   500
+  ],
+  "horseColumns": [
+   215,
+   558
+  ]
+ },
  "keys": {
   "assets-src/mount-destrier/keys/tail-1.png": "d07b73c1e56b06ff8ca1762680206fbd0cfa76b7a42d9a8608d118b31d57c038",
   "assets-src/mount-destrier/keys/horse-halt-1.png": "e3188ab6ec3cb0849b4be5c4d0b5f55558d793e610150a3d3204322b32aa09d6",
@@ -37,7 +61,8 @@
     517.0,
     125.0
    ],
-   "scale": 0.8742393509127789
+   "scale": 0.8602794411177644,
+   "shadeOffTheStone": 0
   },
   "ipad": {
    "layout": "src/ui/layouts/loadout/save_a_ipad.json",
@@ -58,7 +83,8 @@
     684.0,
     165.0
    ],
-   "scale": 1
+   "scale": 1,
+   "shadeOffTheStone": 0
   },
   "upright_phone": {
    "layout": "src/ui/layouts/loadout/save_a_upright_phone.json",
@@ -79,7 +105,8 @@
     450.0,
     108.0
    ],
-   "scale": 0.7606490872210954
+   "scale": 0.7485029940119761,
+   "shadeOffTheStone": 0
   },
   "sideways_phone": {
    "layout": "src/ui/layouts/loadout/save_a_sideways_phone.json",
@@ -100,7 +127,8 @@
     471.0,
     114.0
    ],
-   "scale": 0.7941176470588235
+   "scale": 0.781437125748503,
+   "shadeOffTheStone": 0
   }
  }
 }

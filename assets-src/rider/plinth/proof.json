@@ -1,8 +1,8 @@
 {
  "file": "../proof/Dusk Knight - Knight on the plinth of the Loadout, the halt cut from the keys, his two sides in the four windows beside the approved UI6-2 - 2640x2567.jpg",
- "bytes": 1355257,
- "sha256": "9925d9bba0bc0d37db2dd0629568fa72d8047d6f6dc41d6a84eea518eeb9c594",
- "picture": "8a1aa757bf44ec9e3c28e0a5ebaccc5a68bfefeba194770e423e4eb55330dfea",
+ "bytes": 1346028,
+ "sha256": "505d1819848374238c0a1ae6ffc94f593b7ef86f0b1924987adc1b78f2bea6ee",
+ "picture": "b9c9bcc033380b8408b31a43585ca8b0a06eda01370ed18bff39f0984066fbe0",
  "ground": [
   22,
   18,
@@ -10,34 +10,34 @@
  ],
  "windows": {
   "computer": {
-   "pxThatDiffer": 89266,
-   "scale": 0.8742393509127789,
+   "pxThatDiffer": 86113,
+   "scale": 0.8602794411177644,
    "cellPx": [
     684,
     574
    ]
   },
   "ipad": {
-   "pxThatDiffer": 116697,
+   "pxThatDiffer": 116480,
    "scale": 1,
    "cellPx": [
     848,
     713
    ],
-   "uncapped": 1.101419878296146,
-   "pxThatDifferUncapped": 124083
+   "uncapped": 1.0838323353293413,
+   "pxThatDifferUncapped": 118606
   },
   "upright_phone": {
-   "pxThatDiffer": 67650,
-   "scale": 0.7606490872210954,
+   "pxThatDiffer": 65325,
+   "scale": 0.7485029940119761,
    "cellPx": [
     604,
     506
    ]
   },
   "sideways_phone": {
-   "pxThatDiffer": 73945,
-   "scale": 0.7941176470588235,
+   "pxThatDiffer": 71384,
+   "scale": 0.781437125748503,
    "cellPx": [
     628,
     527
