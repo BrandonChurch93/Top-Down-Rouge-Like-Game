@@ -189,6 +189,22 @@ export function runnerGates(open: 'top' | 'bottom' | null = null): { dir: number
 }
 
 
+/**
+ * The poses a Runner says beside its phase (role.ts, LoopOwn.pose), for its body's painter: three stretches
+ * that share a phase's word with another and are drawn otherwise (the giants painter's line of Dec 5, 2026,
+ * 11:41 AM MT for kit/REQUESTS.md, on the Fox Plunder-Rider: "`gored` for the opening that follows Wheel and
+ * Gore, `shied` for a shy's opening, `spilled` for the rest that follows Caltrop Spill"). The phase's word,
+ * its ticks and the open flag stay as they were; no rule reads a pose.
+ * PICK (the line names the three stretches and no case beside them): the word is said only where that very
+ * stretch runs. An opening that follows a Knife Flick played in the gore's place, a rest that a signature's
+ * beat takes, and every other rest and opening say none, and the phase is the pose there as before.
+ */
+const POSES = { gored: 'gored', shied: 'shied', spilled: 'spilled' } as const;
+/** The phase the bag holds now, read anew: what a call made of it since the phase was last asked. */
+const phaseNow = (own: { phase: RunnerPhase }): RunnerPhase => own.phase;
+/** The phase each pose is said in: the word leaves with it. */
+const POSE_PHASE: Record<string, RunnerPhase> = { [POSES.gored]: 'opening', [POSES.shied]: 'opening', [POSES.spilled]: 'rest' };
+
 // The moments of every Runner that no attack's beat carries (beats.ts, sayMoment): the words the data's sound
 // triggers key them by, each named here once.
 /** The escape bar comes to a whole second left, in its last seconds. */
@@ -576,6 +592,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
   }
 
   function phase(state: State, ctx: Ctx, own: RunnerOwn, name: RunnerPhase, seconds: number): void {
+    // A phase that begins says no pose of its own: the one who began it says one after this, where it has one.
+    delete own.pose;
     own.phase = name;
     own.from = state.clock.tick;
     own.until = state.clock.tick + ctx.ticks(seconds);
@@ -706,6 +724,12 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * first line to its last, and the middle of the fan is on the rider.
    * PICK (l.153 "a shot leaves from the weapon point the body card names (... the hand)"; the body card's
    * point WAITS for the data): the knives leave the edge of its body on the line to the rider.
+   * PICK (card R2, l.565 to l.573, names no stand and no run of the boar; R1 says "inside the run", l.557,
+   * R3 "plants its forefeet", l.579, and the opening pose stops it by name; l.541 "always away from the
+   * rider", l.571 "while keeping up the chase"): the boar runs on through the Knife Flick's tell and strike
+   * while the fox twists round in the saddle (`act` stands it for the Wheel and Gore alone). The lines stay
+   * where they locked (l.152), so the knives leave the locked root and not the place the Fox has run to: the
+   * lead's ruling of Dec 5, 2026, 12:39 PM MT, which made this reading his PICK and keeps the look open.
    */
   function startFlick(state: State, ctx: Ctx, fight: BossFight, body: Enemy, failed: () => void): void {
     const kit = kitFor(state, ctx);
@@ -1083,7 +1107,10 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
             // The family's cue of the caltrops (role.ts, sayCaltrops): "the patch is thrown and lands"
             // (game-plan/sound/cues.tsv), on the tick "the caltrops land in the rings" (l.558).
             if (landed) sayCaltrops(ctx, body);
-            return after(state, ctx, fight, body);
+            after(state, ctx, fight, body);
+            // The rest that follows a Caltrop Spill (POSES): where a rest it is, and no beat of a signature.
+            if (phaseNow(own) === 'rest') own.pose = POSES.spilled;
+            return;
           }
           case 'flick':
             return phase(state, ctx, own, 'strike', kit.flick.strikeS);
@@ -1109,7 +1136,10 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           return phase(state, ctx, own, 'recovery', kit.cart.recoveryS);
         }
         // Wheel and Gore: "Recovery: the opening" (l.581).
-        return open(state, ctx, fight, body);
+        open(state, ctx, fight, body);
+        // The opening that follows a Wheel and Gore (POSES): where an opening it is.
+        if (phaseNow(own) === 'opening') own.pose = POSES.gored;
+        return;
       case 'recovery':
         return after(state, ctx, fight, body);
       case 'rest':
@@ -1171,6 +1201,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     own.shied = true;
     own.attack = '';
     phase(state, ctx, own, 'opening', openS);
+    own.pose = POSES.shied;
     setOpen(state, ctx, fight, true, own.until);
     spill(state, ctx, fight, body, 0, coins);
   }
@@ -1415,6 +1446,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         }
         act(state, ctx, fight, body);
       });
+      // A pose ends with the phase it was said in, however that phase ended (the ride for the gate, a beat).
+      if (own.pose !== undefined && own.phase !== POSE_PHASE[own.pose]) delete own.pose;
       sayFight(ctx, fight, own, kit.escapeS);
     },
 

@@ -240,6 +240,13 @@ export type LoopOwn = {
   aim: number;
   /** The code of the kit card the attack plays, while its tell, strike or recovery runs; '' else (`sayCard`). */
   card?: string;
+  /**
+   * The pose now running, where it is another than the phase's own word: a role writes it for a stretch its
+   * body's painter must tell from another of the same phase (the Runner's `gored`, `shied`, `spilled`) and
+   * takes the key away when the stretch ends. Absent: the phase is the pose. No rule reads it; the frame
+   * hands it to the scene in the place of the phase (the boss builder's line of showFight, `fight.pose`).
+   */
+  pose?: string;
   /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.146). */
   rose: boolean;
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
