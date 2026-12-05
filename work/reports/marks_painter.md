@@ -3,6 +3,51 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE GUST'S THIRD SHEET: the hang and the lift, with the clip and the trail's cell (Dec 5, 2026, 11:20 AM MT)
+
+Asked by the lead at 8:54 AM MT ("THEN A THIRD SHEET WITH THE CLIP, wide and upright phone, and I rule on the
+clip"), 9:35 AM ("the gusts third sheet on 0.4 ... one cell of the trail at 0.4 with a true Fox Plunder-Rider
+on it if the knights painters body is on your tree by then, else say it is the stand-in again") and 11:09 AM.
+
+- THE SHEETS, committed under `assets-src/marks/proof/`: `Dusk Knight - Marks Roar gust third sheet wide on
+  main 5c604899 - 2454x2760.png` (2,370,902 B) and `... upright phone on main 5c604899 - 2689x3359.png`
+  (2,745,251 B); the tool's lines in `gust3-sheet-read.txt`. THE CLIPS, mailed and not committed (no film is):
+  1920x1080 (1,215,812 B) and 1180x2556 (1,537,324 B; the page is 1179 wide, the film's maker pads it even),
+  121 pictures each at 60 a second, 89 of them unlike.
+- WHAT THE SHEET HOLDS, 21 cells: the strike whole at a third at 15, 35, 55, 75 and 100 hundredths; at 100%
+  today (nothing drawn), the second sheet (f9652302) and now, the same place and moment; at 300% the second
+  sheet, now, now near the banner, now at the end; nine bands of the clip at 100%, a picture every 6 ticks;
+  the tell now at 100% and 300%; the window that follows the rider; the Fox's trail today, in the same dust,
+  and at 300%.
+- THE FOX IS THE STAND-IN AGAIN, said on the sheet three times: the Fox Plunder-Rider's own body is on
+  `origin/agent/body-fox` only, on no main.
+- MADE ON main 5c604899 (head 5c004678), NOT on the landed 1fe21cdc: the stills were made at 9:55 to 9:58 AM
+  MT, ALONE, before T47 was merged here. The name of each file says which main.
+- MEASURED: the stills set side by side differ, each from each: 193 pairs a window, `dev/differ.py`, a pair
+  that is equal stops the sheet. MEASURED too by the tool: the two sets are of one lay (their stills with
+  nothing handed are one, pixel for pixel).
+- STATED, the tool's own figures read from the drawn stills (no test holds them), the wide window, at 15, 35,
+  55, 75, 95, 100 hundredths: of the litter's pixels 1, 14, 27, 25, 36, 41 in 100 lie behind the second
+  sheet's band, reaching 0.03, 0.46, 0.82, 0.70, 0.80, 0.81 L behind it; they differ from their floor by 18 to
+  32 levels of 255 on the mean (37 to 72 at the most), the litter in the band by 59 to 71 (138 to 171 at the
+  most); the farthest litter lies +0.0 px against the second sheet's at every strike (nothing ahead). The dust
+  at 55: (184, 160, 97) on (142, 127, 48), its weakest channel 0.47 short of its strongest (second sheet 0.53).
+  The trail's dust (201, 172, 119) on (147, 127, 51), 1.81 to 1 (the phone 1.93).
+- TWICE TRIMMED TO STAY UNDER 3,000,000 B, said here: the strike at 95 hundredths is read and proved unlike
+  but not shown whole; the second sheet's tell and its window on the rider are not shown beside today's (the
+  tell is the second sheet's flecks in the new tone; the window is the same lay); the phone's window on the
+  rider is at 20%, the wide one's at 30%.
+- MY OWN FAULTS, on the sheet (`dev/gust3-faults.txt`), G1 to G8: G1 the dotted round is EASED, NOT GONE: the
+  hang is under the ruling's half by a wide margin and at a third of the size the eye still meets one round
+  of dashes (PICK 57 could stand nearer the half); G2 a hanging puff is the same teardrop grown faint, a ghost
+  of the dash more than dust settling; G3 at the strike's last tick about 41 in 100 of the litter is dust that
+  hangs and it is all gone on the next tick (H4, the scene builder's question: it shows MORE now); G4 a new
+  puff over one that hangs; G5 thin at the start, dusty at the end; G6 on the grass the lift reads cream more
+  than road dust; G7 the trail's lobes at 300% (F3, named and left); G8 small on the phone, under every body.
+- NOT RUN for this rev: the whole npm test, the build (a dev tool in python, a text and two pictures: no line
+  of src the game or a test reads). RUN: tsc and the quick list, below in the mail's figures.
+- NOT WIRED: no builder of the scene lists the gust or the trail.
+
 ## THE LAND'S DUST LIFTED TO TWO FIFTHS: the bound restated first, then the one figure (Dec 5, 2026, 9:53 AM MT)
 
 The ruling (the lead, 9:35 AM MT, on the sheet of three lifts fb2c30cd): "THE LIFT IS 0.4 (two fifths toward
