@@ -523,8 +523,9 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
   it('holds the Defeat art as two cuts of the picture Brandon picked, pixel for pixel, registered not approved, asked by the placeholder\'s name', () => {
     const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece: string; take: string; take_from?: string; status: string }>;
     const asks = asksOf(ROOT);
-    // Every name STOOD_FOR gives is one of the two, and each is asked by Defeat alone: by the placeholder's name or by the part itself.
-    expect([...new Set(Object.values(STOOD_FOR))].sort()).toEqual(CUT);
+    // Every name of the Defeat art STOOD_FOR gives is one of the two, and each is asked by Defeat alone: by the placeholder's name or by the part itself.
+    // (The Title's rows are STOOD_FOR's too: tests/world/kit/ui_kit.title.test.ts.)
+    expect([...new Set(Object.values(STOOD_FOR))].filter((n) => n.startsWith('art.defeat.')).sort()).toEqual(CUT);
     const asking = (name: string) => readdirSync(join(ROOT, LAYOUTS, 'defeat')).filter((f) => {
       const hit = (e: { name?: string; part?: string; children?: unknown[] }): boolean => e.part === name || (e.part === undefined && typeof e.name === 'string' && (STOOD_FOR as Record<string, string>)[e.name] === name) || (e.children ?? []).some((c) => hit(c as never));
       return (JSON.parse(readFileSync(join(ROOT, LAYOUTS, 'defeat', f), 'utf8')).elements as never[]).some((e) => hit(e));
