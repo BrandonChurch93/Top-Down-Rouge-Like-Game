@@ -26,6 +26,9 @@ export function rideViewOf(mods, io, data, level, windowName) {
     shareOf: (name, size) => hudTop.hudTopShareOf(rule.referenceWindow(name, size), textPct),
     familyOf: (name, size) => rule.layoutWindow(rule.referenceWindow(name, size)).family,
     viewOf,
+    // the app's rule of the bar's view (bots/bar-view.ts, owedRule: since main 5c604899 rideWindows refuses a rule
+    // that hands no `viewOf` and no `bar`, as bots/levels.mjs and tests/bots/doubles.ts hand them)
+    bar: hudTop,
   };
   const window = levels.rideWindows(sim, io, data, windowRule).find((w) => w.name === windowName);
   if (!window) throw new Error(`config/showcase.json holds no window "${windowName}"`);

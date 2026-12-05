@@ -1,5 +1,14 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 5, 2026, 6:16 AM MT (clock read 6:15:26 AM and again before the commit): KNIGHT T47, the branch merged with main 5c604899 (T46's landing), the ride's view handed `bar`
+
+- THE LEAD'S ORDER (3:29 AM, again 6:08 AM): `merge it, run the wall ride and ride-view against the riders' new rideWindows, and hand in ONE sha for T47`.
+- THE MERGE: 92cbcd3b, main 5c6048991dc6201c6fff1fdd63265e876e0c529c into `agent/bodies-q4-sheet` (4b6f4bc5, which holds 822105f3); no conflict.
+- RED ON THE MERGE, MEASURED (`npx vitest run tests/world/rider tests/no-clock.test.ts tests/tools/marks.test.ts`, after `npm ci` and `npm run art` in a tree of its own): 23 files, 22 passed, 1 failed; 270 tests, 265 passed, 5 failed, all five in `tests/world/rider/ride-view.test.ts`: `rideWindows (bots/levels-ride.ts) is handed no viewOf and bar of the app's window rule`. The riders' new `rideWindows` (`owedRule`, bots/bar-view.ts l.37) refuses a rule without `bar`; my `ride-view.mjs` handed `viewOf` and gave the bar's rule to `barViewOf` alone.
+- THE MEND, in this commit: one entry in `src/world/rider/dev/ride-view.mjs`, `bar: hudTop`, as `bots/levels.mjs` (l.156) and `tests/bots/doubles.ts` (l.34) hand it. A dev tool of the proof: no build holds it, no rule and no pixel of the game reads it. No expect of a test moved.
+- MEASURED AFTER THE MEND, same tree: the same three paths, 23 files, 23 passed, 0 failed, 0 skipped (270 tests); `npx tsc --noEmit` exit 0. THE WALL RIDE (`node src/world/rider/dev/wall-ride.mjs --level LA1.3 --window <w> --steer "0,-1;-1,0"`), all four windows, each exit 0: at the wall on step 584 at (-17.64, -17.64 L) in every window; risen on step 11191 (wide), 11188 (iPad), 11221 (upright phone), 11226 (sideways phone). No still was made from these rides.
+- NOT RUN before this commit: the whole `npm test` and the build on the merge. The whole run alone is started on this sha after the push; its result is mailed when it ends.
+
 ## Dec 5, 2026, 3:57 AM MT (clock read 3:55:32 AM): BODIES 8 (the two as the game draws them beside a Boar Raider; the Crossbowman's release point) and RIDER 29 (my tools hand a ride the app's view), ONE SHA, BODIES 9 (the Herald's banner, two offers for Brandon's eye); BODIES 7 handed in
 
 ### THE ONE SHA (HELD for T47 until T46's main stands): `agent/bodies-q4-sheet`, the whole run on 822105f3ae1c12e84f0a6097006c5592ac78500f; the commit over it (BODIES 9 below) holds this report, tools and proofs under `assets-src/` alone, no `src/`, no test, no key, no frame
