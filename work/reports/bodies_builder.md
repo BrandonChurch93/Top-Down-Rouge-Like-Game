@@ -8,6 +8,40 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 5, 2026, 2:30 PM MT, Q3 HAND-IN: THE ROOKERY GARGOYLE (the first flier), ONE sha on main c2535c66: 5a115d2acbf1e85e9e56e1ada6b125e7a819ccc1. After it, NOT in the handed sha: every key sheet of the Battlement Gargoyle, the Camp Looter's keys, the single crow.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE HANDED SHA: 5a115d2acbf1e85e9e56e1ada6b125e7a819ccc1 (branch agent/world-bodies-flier; it is the merge of main c2535c667522c30a533a7c697ab913909764f26d into my work; origin/main read again at 2:30 PM MT: still c2535c66). The pushed head stands past it; what stands past it is listed under AFTER THE HANDED SHA and is no part of the hand-in.
+
+WHAT IT HOLDS over main (git diff --stat origin/main, src and tests: 12 files, 789 lines in, 41 out):
+
+- THE FLIER'S CODE: `src/world/bodies/clip.ts`, `plan.ts`, `regular.ts`, `index.ts` (the Rookery Gargoyle's PAINTED line), `dev/dev.ts`, `dev/flier-hit-still.mjs`; the tests `tests/world/bodies/flier.test.ts`, `rookery.test.ts`, and the lists of `death-box`, `forms`, `outline-judge`, `top`.
+- THE BODY: `assets-src/body-la1-rookery-gargoyle/` (46 frames a part; 7 takes made, 3 of the lead's in hand; Light, 0.70 L by the lead's ruling D of 1:52 PM MT: 56.0, 69.0, 67.5, 67.5 px in the wide, iPad, upright and sideways windows beside the plan's 0.70 L).
+- The looks of the Battlement Gargoyle, the Carrion Crow-Swarm and the Camp Looter (one take each, their sheets, rows of ASSETS.md) and this report: no line of code the game runs.
+
+THE WHOLE RUN (MEASURED; ALONE, niced, in the thrown-away worktree /tmp/wt-x on 5a115d2a, by /tmp/w/whole12.sh; GIT_NO_LAZY_FETCH not exported into it):
+
+- Clean at start (0 files dirty). `npm run art` exit 0; the levels exit 0; THE LEDGER exit 0: 311 pictures, peak 288.0 of 300 MB; the iPad's played row 250.1 of 290 MB: 12.0 MB of room. `npm run art` moved 7 files of the pack (not committed: Q1's).
+- `npm test` exit 0, 1:26:08 PM to 2:29:28 PM MT (plan-values --check, tsc --noEmit, vitest): 1,376 files passed of 1,376; 22,403 tests passed, 0 failed, 102 skipped, 6 expected to fail, 15 todo (22,526). No time-limit red.
+- `npm run build` exit 0 (dist/ 3,721 files, 127.48 MiB; 0 paths not relative; 0 outside addresses that could be loaded).
+- `npm run marks` exit 0, run after the whole run in the same worktree: PASS, 890 pictures read.
+- Free disk: 1.1 GB at 2:30 PM MT (under the 3 GB a new clone needs: none made).
+
+NOT RUN on the handed sha: no still of the game's window was made from it (the play sheet mailed at 1:05 PM MT was made of the same code before main c2535c66 was merged); the body was not seen on a phone or an iPad of glass; nothing was deployed. The HUD is untouched.
+
+THE LEAD'S RULINGS OF 1:52 PM MT, as I build on them: A (crows: one crow a body, heading by code, both hangs shown, keys 5/3/3 and the Flier column's hit 2 and death 3, 10 takes); B (Looter: picks 1 to 4 yes, 10 takes, the run and the Sprint tick by tick on the floor first); C (Battlement: 1.85 L along the width, the block painted apart and laid at a grip point a key, whole keys with the wings in, the ledger first, 16 takes); D (Rookery: 0.70 L stays; the shadow of a body aloft at `shot_shadow_alpha` by name, red first, for every Flier and the crows; no take for the stub, death-2, move-4: three rows of the Phase 3 look list); E (elite Ogre-Knight: one take for the recovery only if his three recovery keys are all upright).
+
+AFTER THE HANDED SHA (pushed: 24560513f, 67de00d21, d7b16ed4f; picture files, scripts of `assets-src/`, rows of ASSETS.md; NO line of `src/` or `tests/`):
+
+- BATTLEMENT GARGOYLE, 13 takes made, 12 kept, 3 left of 16 (each `gpt_image_2_6_flare`, named in the call): the reference without the block (take 2), the block alone (take 4; take 3 not kept), and nine key sheets (takes 5 to 13) that hold every pose his card names (l.107 to l.117, l.124): hover 4, rest 2, entry 2, flinch 3, death 4, Swoop tell 2 and strike 2, the perch 3, the Call's tell 3, strike 1 and recovery 3, the opening pose 2 (the wing spread flat on the ground), the Block Drop's lift, release, claws into the stakes and tear, Stone on Stone 4. The far wing is hidden and the tail seen in every key; the hover's four states differ. 39 keys CUT to one canvas and scale (`cut-keys.py`); THE CLAWS HOLD THE LAID BLOCK in the hover, the rest, the entry, flinch 1 and 3 and the lift (seen by me on a scratch sheet; `grip.py`, `grip.json`), so the lead's OUT is not needed there. Not judged on the floor, no flash, no edge, no part, not packed.
+- A QUESTION THAT STANDS, with my pick (to the lead with the first key sheet): the rules' loop (`src/sim/boss/skylord.ts` l.4) has him carry a block from the tear to the next release, through two dives and three landings; the keys hold it only where he hovers. MY PICK: the block is laid in every flying key from the tear to the release (the climb and the dive by a marked grip point), and on the ground it stands on the ground line behind his hind feet; never in the crash, nor from death 2 on.
+- CAMP LOOTER, 7 takes made, 7 kept, 3 left of 10: 23 keys cut, 46 frames derived; his line, the Sprint's door of the dev tool and his tests are WRITTEN and NOT RUN (in my tree, not pushed).
+- CARRION CROW-SWARM, 2 takes made, 8 left of 10: the single crow from above (measure, burst, flat, upsweep); three strike keys cut to one length; `sweep-proof.py` (the sheet Brandon sees) written, NOT RUN.
+- ELITE OGRE-KNIGHT, ruling E, MEASURED on his keys (px tall on the 1024x640 canvas): strike-4 381, recovery-1 475, recovery-2 431, recovery-3 475, the stand 488. His three recovery keys are NOT all upright and do not rise in order: recovery-2 is the low one. So NO take yet: I show the kept keys in the order 2, 1, 3 tick by tick beside today's order, and take the one take only if that does not read.
+
+TAKES (made, kept): Rookery Gargoyle 7 made; Battlement Gargoyle 13, 12; Carrion Crow-Swarm 2 made; Camp Looter 7, 7; all others as in the entry of 11:41 AM MT. Tripwire nowhere. Working minutes: 3,165 since Dec 3, 12:53 AM MT.
+
 ## Dec 5, 2026, 1:33 PM MT, THE LOOKS OF THE LAST THREE OF LAND 1 (Battlement Gargoyle, Carrion Crow-Swarm, Camp Looter), ONE TAKE EACH, to the lead before any sheet of keys; main c2535c66 merged; the Rookery Gargoyle's whole run restarted on the union.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
