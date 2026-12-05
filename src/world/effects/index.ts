@@ -30,6 +30,7 @@ import type { StatusFacts, StatusLook } from './status';
 import { SWING_KIND, hookSwing } from './swing';
 import type { HookLook, SwingFacts } from './swing';
 import { RALLY_LOOK, rallyAura } from './banner';
+import { unbrokenWave } from './unbroken';
 import { shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
 
@@ -262,6 +263,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     bell: (s) => bellBolt(book, s, settingNumber(BELL_PART_SETTING)),
     censer: (s) => censerSmoke(book, s, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber('weapon_ground_alpha_max')),
     curse: (s) => curseVine(book, s, settingNumber(CURSE_PART_SETTING)),
+    unbrokenWave: (s) => unbrokenWave(book, s, settingNumber(BULWARK_PART_SETTING), proseNumber('w_bulwark_wave_from_L')),
   }, effects, shapeFacts());
 }
 

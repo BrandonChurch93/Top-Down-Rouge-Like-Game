@@ -750,7 +750,7 @@ try {
   }
   // --clip 3803,120 (with --level): THE UNFOLDING IN MOTION, for a clip made by script (the lead's ruling of Dec 5, 2026, 12:24 AM MT): at the end of
   // each of `count` ticks from `first`, one ride a window, the picture with the ride's Banner outlines by the game's painter (<...>-game.png) and
-  // by the same painter with the ends never lifted (<...>-flat.png; dev.ts, ralliesAs 'flat'). <out>/clip-<window>.json says each outline at each tick.
+  // by the same painter with the ends never lifted (<...>-flat.png; dev.ts, ralliesAs 'flat'). From the ruling of Dec 5, 2026, 2:05 AM MT (flat) the game's painter lifts no end: the <...>-game.png side is laid by the look that lost (ralliesAs 'lifted'; banner.ts, AURA_LIFTED). <out>/clip-<window>.json says each outline at each tick.
   if (typeof a.clip === 'string') {
     const [first, count] = a.clip.split(',').map(Number);
     const skin = a.skin === 'octagon' ? 'octagon' : 'circle';
@@ -761,7 +761,7 @@ try {
       for (let t = first; t < first + count; t++) {
         const got = await w.page.evaluate(([at]) => window.effectsDev.rideToTick(at), [t]);
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
-        const shot = await w.page.evaluate(([sk]) => { const d = window.effectsDev; d.ralliesAs('game', sk); const game = d.png(1); d.ralliesAs('flat', sk); const flat = d.png(1); d.ralliesAs('built', sk); return { game, flat, now: d.ralliesNow() }; }, [skin]);
+        const shot = await w.page.evaluate(([sk]) => { const d = window.effectsDev; d.ralliesAs('lifted', sk); const game = d.png(1); d.ralliesAs('flat', sk); const flat = d.png(1); d.ralliesAs('built', sk); return { game, flat, now: d.ralliesNow() }; }, [skin]);
         writeFileSync(`${OUT}/clip-${name}-t${t}-game.png`, Buffer.from(shot.game.split(',')[1], 'base64'));
         writeFileSync(`${OUT}/clip-${name}-t${t}-flat.png`, Buffer.from(shot.flat.split(',')[1], 'base64'));
         facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, outlines: shot.now });

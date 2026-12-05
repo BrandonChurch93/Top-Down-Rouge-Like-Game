@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingWord } from '../../../src/data/index';
 import { PACK, installEffects } from '../../../src/world/effects/index';
-import { AURA, BONE, RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded } from '../../../src/world/effects/banner';
+import { AURA, AURA_LIFTED, BONE, RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded } from '../../../src/world/effects/banner';
 import type { AuraLook } from '../../../src/world/effects/banner';
 
 type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number; p0: number; p1: number };
@@ -111,8 +111,8 @@ describe('the unfolding', () => {
     }
     expect(Math.max(...run({ t: 0 }).filter((p) => p.shape === 'sector').map((p) => p.sx))).toBeCloseTo(REACH * AURA.from, 9);
   });
-  it('lifts the ends of its pieces while it unfolds, each with its thin shadow on the floor, and never closes a gap', () => {
-    const lifted = (t: number): Part[] => run({ t }).filter((p) => p.shape === 'box');
+  it('the look that lost the clip (AURA_LIFTED) lifts the ends of its pieces while it unfolds, each with its thin shadow on the floor, and never closes a gap', () => {
+    const lifted = (t: number): Part[] => run({ t }, {}, AURA_LIFTED).filter((p) => p.shape === 'box');
     const early = lifted(AURA.unfold * 0.2), late = lifted(AURA.unfold * 0.4);
     expect(early.length).toBeGreaterThan(0);
     expect(late.length).toBeLessThanOrEqual(early.length);
@@ -126,7 +126,7 @@ describe('the unfolding', () => {
     for (const s of shades(early)) { expect(s.colour).toBe(GRAPHITE); expect(s.alpha).toBeCloseTo(AURA.strength * AURA.shade, 9); }
     // two lifted ends that face each other across a gap leave a third of it bare: none is longer than a third of the gap at its radius
     for (let i = 1; i < 50; i++) {
-      const ps = run({ t: (i / 50) * AURA.unfold });
+      const ps = run({ t: (i / 50) * AURA.unfold }, {}, AURA_LIFTED);
       const b = bones(ps).find((p) => p.shape === 'sector')!;
       const mid = (b.sx + b.sx * b.p1) / 2;
       for (const s of shades(ps.filter((p) => p.shape === 'box'))) expect(s.sx).toBeLessThanOrEqual((mid * (TURN / AURA.arcs) * (1 - AURA.arcOf)) / 3 + 1e-9);
@@ -159,6 +159,8 @@ describe('under a danger mark', () => {
     expect(run({ t: 1 }, {})).toEqual(run({ t: 1 }));
   });
   it('cuts a lifted end away with the piece it ends', () => {
+    expect(run({ t: AURA.unfold * 0.3 }, {}, AURA_LIFTED).some((p) => p.shape === 'box')).toBe(true);
+    expect(run({ t: AURA.unfold * 0.3 }, { markOver: () => true }, AURA_LIFTED)).toHaveLength(0);
     expect(run({ t: AURA.unfold * 0.3 }, { markOver: () => true })).toHaveLength(0);
   });
 });
@@ -228,11 +230,11 @@ describe('the cut beside a danger mark (the lead, Dec 5, 2026, 12:35 AM MT: "THE
 
   it('keeps a lifted end whose box touches a mark where no place of the end lies under it, and cuts one away where a place does', () => {
     for (const shape of ['circle', RALLY_OCTAGON]) {
-      const free = run({ t: AURA.unfold * 0.3, shape });
+      const free = run({ t: AURA.unfold * 0.3, shape }, {}, AURA_LIFTED);
       // a sink that says yes of every box and no of every place: a mark beside everything, under nothing
-      expect(run({ t: AURA.unfold * 0.3, shape }, { markOver: (x0, y0, x1, y1) => !(x0 === x1 && y0 === y1) })).toEqual(free);
+      expect(run({ t: AURA.unfold * 0.3, shape }, { markOver: (x0, y0, x1, y1) => !(x0 === x1 && y0 === y1) }, AURA_LIFTED)).toEqual(free);
       // a mark over the right half: fewer parts than the free outline, and none of a lifted end (a box that is no long side of a piece) right of the edge
-      const cut = run({ t: AURA.unfold * 0.3, shape }, { markOver: rightOf(10) });
+      const cut = run({ t: AURA.unfold * 0.3, shape }, { markOver: rightOf(10) }, AURA_LIFTED);
       expect(cut.length).toBeGreaterThan(0);
       expect(cut.length).toBeLessThan(free.length);
       for (const p of cut) if (p.shape === 'box') expect(p.x).toBeLessThanOrEqual(10 + 1e-9);
@@ -305,20 +307,34 @@ describe('the end of the tell (the lead, Dec 5, 2026, 12:24 AM MT: "THE POP at t
     expect([...new Set(run({ t: 0.9, liveAt: LIVE }).map((p) => p.alpha))]).toEqual([AURA.strength]);
   });
   it('fades a lifted end and its shadow with the rest, each by the same share', () => {
-    const early = run({ t: AURA.unfold * 0.3, liveAt: LIVE }, { now: LIVE - 40 }), late = run({ t: AURA.unfold * 0.3, liveAt: LIVE }, { now: LIVE - 2 });
+    const early = run({ t: AURA.unfold * 0.3, liveAt: LIVE }, { now: LIVE - 40 }, AURA_LIFTED), late = run({ t: AURA.unfold * 0.3, liveAt: LIVE }, { now: LIVE - 2 }, AURA_LIFTED);
+    expect(early.some((p) => p.alpha < AURA.strength)).toBe(true);
     expect(late).toHaveLength(early.length);
     for (let i = 0; i < early.length; i++) expect(late[i]!.alpha).toBeCloseTo((early[i]!.alpha * 2) / (AURA.fade + 1), 9);
   });
 });
 
 describe('a look handed to the painter (the dev page\'s clip of the lead\'s ruling of Dec 5, 2026, 12:24 AM MT: the ends lifted beside the ends flat)', () => {
-  it('paints by the look it is handed, and by AURA where it is handed none', () => {
+  it('paints by the look it is handed, and by AURA where it is handed none; RULED FLAT (the lead, Dec 5, 2026, 2:05 AM MT): the game\'s own look lifts no end at any moment', () => {
+    expect(AURA.raised).toBe(0);
+    expect(AURA_LIFTED).toEqual({ ...AURA, raised: AURA_LIFTED.raised });
+    expect(AURA_LIFTED.raised).toBeGreaterThan(0);
+    for (let i = 0; i <= 50; i++) {
+      const t = (i / 50) * AURA.unfold;
+      expect(run({ t }, {}, AURA)).toEqual(run({ t }));
+      const flat = run({ t }), lifted = run({ t }, {}, AURA_LIFTED);
+      // the game's outline: the line alone, no end lifted and no shadow of one
+      expect(flat.filter((p) => p.shape !== 'sector')).toHaveLength(0);
+      // the flat line itself is the same line as under the lifted ends
+      expect(flat).toEqual(lifted.filter((p) => p.shape === 'sector'));
+      for (const shape of [RALLY_OCTAGON]) expect(run({ t, shape })).toEqual(run({ t, shape }, {}, { ...AURA_LIFTED, raised: 0 }));
+    }
     const t = AURA.unfold * 0.3;
-    expect(run({ t }, {}, AURA)).toEqual(run({ t }));
-    const flat = run({ t }, {}, { ...AURA, raised: 0 });
-    expect(flat.filter((p) => p.shape !== 'sector')).toHaveLength(0);
-    expect(run({ t }).filter((p) => p.shape !== 'sector').length).toBeGreaterThan(0);
-    // the flat line itself is the same line
-    expect(flat).toEqual(run({ t }).filter((p) => p.shape === 'sector'));
+    expect(run({ t }, {}, AURA_LIFTED).filter((p) => p.shape !== 'sector').length).toBeGreaterThan(0);
+    // and it asks no place for an end it does not lay: a mark near costs the flat outline no more than its line's own asks
+    let flatAsks = 0, liftedAsks = 0;
+    run({ t }, { markOver: () => { flatAsks++; return false; } });
+    run({ t }, { markOver: () => { liftedAsks++; return false; } }, AURA_LIFTED);
+    expect(flatAsks).toBeLessThanOrEqual(liftedAsks);
   });
 });

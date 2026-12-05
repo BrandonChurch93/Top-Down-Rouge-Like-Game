@@ -71,8 +71,8 @@ export const AURA = {
   arcs: 6, arcOf: 0.62,
   /** B4 (l.415 "octagon for a formation skin"; elites l.553 "its corners stay open"): eight straight sides inside the footprint's circle, each drawn over this share of its length about its middle. The last side is laid when the unfolding ends (l.553 "the eighth separated side ... appears"). */
   sides: 8, sideOf: 0.7,
-  /** B5 (l.415 "with raised corners"; RULED 4: lifted while it unfolds, flat once whole): each end of each piece is lifted off the floor by so many widths of the line when the unfolding starts, and by none when it ends; `shade`: the share of the outline's strength its shadow on the floor has. */
-  raised: 2.6, shade: 0.45,
+  /** B5 (l.415 "with raised corners"; RULED 4: lifted while it unfolds, flat once whole; THEN RULED FLAT by the lead on Dec 5, 2026, 2:05 AM MT, on the two-second clip of the two side by side: "FLAT (0.22 s; you cannot tell them at speed and neither can a player: the simpler build stands)". `raised` is 0 in the game: no end is lifted, none asks a place, no shadow is laid. A look handed with a lift (AURA_LIFTED below, the clip's other side and the tests of the mechanism) is still drawn so): each end of each piece is lifted off the floor by so many widths of the line when the unfolding starts, and by none when it ends; `shade`: the share of the outline's strength its shadow on the floor has. */
+  raised: 0, shade: 0.45,
   /** B6: the first piece's start, of a turn (the circle: so that no gap lies straight under the bearer; the octagon: a flat side lies there). */
   first: 0.25,
   /**
@@ -103,6 +103,12 @@ export const AURA = {
 
 /** A look of the outline: AURA's own names, each a number (the dev page hands one of its own for a sheet or a clip; the game hands none). */
 export type AuraLook = { readonly [K in keyof typeof AURA]: number };
+/**
+ * The look that lost the clip (B5 as it stood before the ruling of Dec 5, 2026, 2:05 AM MT): every end lifted by so many
+ * widths of the line when the unfolding starts. The game names it nowhere; the dev page's clip lays it beside the
+ * game's and the tests of the lifted end's mechanism (its cut, its shadow, its fade) read it.
+ */
+export const AURA_LIFTED: AuraLook = { ...AURA, raised: 2.6 };
 
 interface Line { readonly wide: number; readonly dark: number }
 

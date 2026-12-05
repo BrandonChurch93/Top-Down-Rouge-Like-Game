@@ -51,7 +51,7 @@ import { views } from '../../../data/index';
 import { NEUTRAL_CLASS } from '../../../sim/enemies/reads';
 import { NEUTRAL_LOOK, warning as marksWarning } from '../../marks/paint';
 import { aura as bannerAura, pennant as bannerPennant, unfolded as bannerUnfolded } from './banner';
-import { AURA, RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded as rallyUnfolded } from '../banner';
+import { AURA, AURA_LIFTED, RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded as rallyUnfolded } from '../banner';
 import type { BoneWord, PulseWord } from './banner';
 import { enemyAttackNumber } from '../../../data/index';
 import type { RingLook } from '../rings';
@@ -187,10 +187,12 @@ type BannerAs = 'mine' | 'built' | 'aura' | 'game';
  * `neutral`) to the game's painter with the look and the shape word the seam will carry. `built`: left to the
  * marks' painter, as the game paints it today. `none`: not painted at all (the still a measure is taken against).
  */
-let ridden: { as: 'game' | 'flat' | 'built' | 'none'; skin: 'circle' | 'octagon' } = { as: 'built', skin: 'circle' };
+let ridden: { as: 'game' | 'flat' | 'lifted' | 'built' | 'none'; skin: 'circle' | 'octagon' } = { as: 'built', skin: 'circle' };
 const gameRally = rallyAura();
 /** The game's painter with a look of the page's own: the ends never lifted (the lead's ruling of Dec 5, 2026, 12:24 AM MT: a clip, "ends lifted left and flat right (AURA.raised nothing)"). */
 const flatRally = rallyAura({ ...AURA, raised: 0 });
+/** The look that lost that clip (banner.ts, AURA_LIFTED): from the ruling of Dec 5, 2026, 2:05 AM MT the game's own painter is the flat one, and the clip's lifted side is this. */
+const liftedRally = rallyAura(AURA_LIFTED);
 /**
  * WHAT THE GAME'S PAINTER ASKS OF THE SINK for the stand-in outline, a picture (the lead, Dec 5, 2026, 12:35 AM
  * MT: "name the cost in calls a picture at the worst crowd"): the boxes and the places (a box of no size) it
@@ -218,6 +220,7 @@ function routeNeutral(): void {
     else if (it.id === BANNER_ID && bannered && bannered.as === 'game') gameRally(asSeam(it, bannered.skin), counting(sink));
     else if (it.id !== BANNER_ID && ridden.as === 'game' && rallyIds.has(it.id)) gameRally(asSeam(it, ridden.skin), sink);
     else if (it.id !== BANNER_ID && ridden.as === 'flat' && rallyIds.has(it.id)) flatRally(asSeam(it, ridden.skin), sink);
+    else if (it.id !== BANNER_ID && ridden.as === 'lifted' && rallyIds.has(it.id)) liftedRally(asSeam(it, ridden.skin), sink);
     else if (it.id !== BANNER_ID && ridden.as === 'none' && rallyIds.has(it.id)) return;
     else marksWarning(it, sink);
   });
@@ -779,7 +782,7 @@ const effectsDev = {
     asked.boxes = asked.places = asked.yes = 0;
     return out;
   },
-  ralliesAs(as: 'game' | 'flat' | 'built' | 'none', skin: 'circle' | 'octagon' = 'circle'): void { ridden = { as, skin }; routeNeutral(); },
+  ralliesAs(as: 'game' | 'flat' | 'lifted' | 'built' | 'none', skin: 'circle' | 'octagon' = 'circle'): void { ridden = { as, skin }; routeNeutral(); },
   /** The Banner's outlines of the ride standing in the state now: where, how large, how far through the tell. */
   ralliesNow(): { id: number; attack: string; by: number; body: string; phase: string; px: number; py: number; rL: number; rPx: number; share: number; unfolded: number; tellAt: number; liveAt: number; endAt: number }[] {
     const st = need().state, v = st.view;
