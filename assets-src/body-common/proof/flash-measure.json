@@ -23,17 +23,17 @@
    "pxPerL": 98.534446,
    "sheets": [
     {
-     "bytes": 11444246,
+     "bytes": 11304868,
      "file": "la1-0.webp",
-     "height": 3984,
-     "sha256": "52093160a56c2022f2fabd555551c100fe05270707760be623311dd236abf616",
+     "height": 4060,
+     "sha256": "33220e23e9da51af74da257ff1f0eb4087d2b624d51246bd8f075cdc38561c3a",
      "width": 4096
     },
     {
-     "bytes": 8435734,
+     "bytes": 8768644,
      "file": "la1-1.webp",
-     "height": 2924,
-     "sha256": "b252b22a648d31608d968e12c4f743d4edef73f74e42f064adf745760543b1d3",
+     "height": 2980,
+     "sha256": "085f2fd62f3b761f9074b13b0f75bfee622d17c0665e0faec38ec9ca72854543",
      "width": 4096
     },
     {
@@ -167,7 +167,7 @@
  "ringPx": 2,
  "storedBytes": 2704060,
  "storedFrames": 104,
- "tree": "04bdd57db9533893b27767b88ca33f6479ce3ed8",
+ "tree": "9d6093e102f2850c42f82781d33b249a27efad8b",
  "worst": {
   "box": 0,
   "opacity": 0,
