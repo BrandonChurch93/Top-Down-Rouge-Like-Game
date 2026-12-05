@@ -19,7 +19,7 @@ import { install as installWorld, lookFor, register, unregister } from '../../..
 import type { WorldPainter } from '../../../contracts/world';
 import { MAP_GATE, MAP_WALL, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
-import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
+import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
@@ -481,6 +481,54 @@ function loadUnderKnight(row: string, age: number, shapes: boolean, under: boole
   return {
     x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px, pxPerL: px, pulsePx: radius! * px, breathPx: length! * px, riderPx: riderRadius() * px,
     pulsePainted: lookFor('shape', UNDER_ROWS[0]![0], 'base') !== null, breathPainted: lookFor('shape', UNDER_ROWS[1]![0], 'base') !== null,
+  };
+}
+
+/** The breath's look as the scene has it: kept so that the red control can take it away and give it back. */
+const BREATH_LOOK = BREATH_FROM_THE_MUZZLE[0];
+/** The settings of the frost line's three stages, in stage order (game-plan/BALANCE-build.md l.146 to l.163; src/world/effects/index.ts, frostStagesOfTheData). */
+const FROST_STAGE_SETTINGS = ['mutation_frost_frost_breath', 'mutation_frost_rime_horns', 'mutation_frost_winter_crown'] as const;
+
+/**
+ * For the stills of the breath laid from the mount's muzzle and of the frost on the horse (kit/REQUESTS.md
+ * R112, R122 and R120; breath-still.mjs): the demo state with no hazard, the knight looking to `facing`, and,
+ * as the only shape of his weapons, the breath's sector at the knight as the rules lay it (src/sim/weapons/
+ * mutation.ts: one tick, its length and angle the second and third numbers of the stage's setting), then
+ * `age` ticks with the shape gone from the rules' list, so that the scene lists it kept. `stage` is the frost
+ * line's stage in the build (the plan's own three); 0 is no line. `muzzle` false is the RED CONTROL: on this
+ * page alone the row BREATH_FROM_THE_MUZZLE names no look, so the breath's second place is its own point as
+ * before, and the build shows no line, so the knight's item says no word. Gives the knight's place and the
+ * breath's reach in px of the canvas, the knight's item's look, the breath's second place less its own
+ * point in L as the list says them, and whether painters of src/world/ answer.
+ */
+function loadBreath(row: string, age: number, stage: number, facing: number, muzzle: boolean): Record<string, number | boolean | string> {
+  (BREATH_FROM_THE_MUZZLE as unknown as string[])[0] = muzzle ? BREATH_LOOK : '';
+  load('demo', row, 0);
+  const state = need();
+  const tick = state.clock.tick;
+  state.rider.facing = facing < 0 ? -1 : 1;
+  const { x, y } = state.rider.pos;
+  const name = FROST_STAGE_SETTINGS[Math.max(1, Math.min(FROST_STAGE_SETTINGS.length, stage)) - 1]!;
+  const [, length, angle] = settingNumbers(name);
+  state.hazards = [];
+  state.build.mutation = muzzle && stage > 0 ? { Frost: stage } : {};
+  state.shapes = [{ id: 1, slot: 0, weapon: BREATH_LOOK, form: 'base', from: tick, until: tick, phase: 'live', shape: { kind: 'sector', x, y, rInner: 0, rOuter: length!, dir: state.rider.facing === 1 ? 0 : Math.PI, halfAngle: (angle! * Math.PI) / 360 } }];
+  scene.tick(state, []);
+  state.shapes = [];
+  for (let i = 0; i < age; i++) {
+    state.clock.tick++;
+    scene.tick(state, []);
+  }
+  // The list as the scene's model gives it for this state (the model is the view's own; read here for the page's facts alone: the proof is the drawn picture, breath-still.mjs).
+  const list = (scene as unknown as { model: { list(state: State, alpha: number): readonly DrawItem[] } }).model.list(state, 0);
+  const knight = list.find((it) => it.kind === 'rider' && it.form === '');
+  const breath = list.find((it) => it.kind === 'shape' && it.id === 1);
+  const v = state.view;
+  const px = Math.max(width / v.w, height / v.h);
+  return {
+    x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px, pxPerL: px, breathPx: length! * px, riderPx: riderRadius() * px,
+    look: knight ? knight.look : '', listed: breath !== undefined, dx: breath ? breath.x2 - breath.x : 0, dy: breath ? breath.y2 - breath.y : 0,
+    breathPainted: lookFor('shape', BREATH_LOOK, 'base') !== null, knightPainted: lookFor('rider', '', '') !== null,
   };
 }
 
@@ -1381,6 +1429,7 @@ const sceneDev = {
   loadPoint,
   loadClip,
   loadUnderKnight,
+  loadBreath,
   loadWallFoot,
   /** Takes a hazard off the state in hand (point-still.mjs: the same picture with and without its mark). */
   dropHazard(id: number): void {
