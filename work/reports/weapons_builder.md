@@ -2,6 +2,57 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T49: the door shapeHits filled (O580), and a relic held as one named word (O1625) (Dec 5, 2026)
+
+Written at 14:35 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. The orders: the lead's mails of 10:18 AM and 11:27 AM (the door, for T49, red first), the mapper's row O1625 of 11:50 AM (the lead's word of 11:46 AM as the mapper mailed it), the lead's mails of 12:51 PM and 1:19 PM MT (hand in; picks 1 and 2 stand; merge main c2535c66).
+
+- THE SHA: agent/weapons `4319bef676c241f3c004908a479e9e6dcc0707f4` = main `c2535c667522c30a533a7c697ab913909764f26d` (T48 landed) + agent/weapons-t49-door `af47f4d4a6adcd5ccf7990720df20aa509dccb66` by a merge; this report is one commit on top and touches no code.
+- WHAT DIFFERS FROM MAIN (MEASURED, `git diff --name-only origin/main 4319bef6`): src/sim/weapons/blight_curse.ts, index.ts, mutation.ts, recipes.ts, shape_hits.ts (new), stats.ts; tests/sim/weapons/relic_held.test.ts (new), shape_hits.test.ts (new). Eight files, all mine.
+- THE COMMITS of af47f4d4, each red first: 9ed8bdd8c (red, shape_hits.test.ts alone), 4a2f83e2e (the door), 4642fced2 (red, relic_held.test.ts alone), af47f4d4a (relicHeld); under them my 7dc4a467 and the contract's 461e781b by a merge.
+
+### The whole runs, said as they are
+
+- ON af47f4d4 (main 1fe21cdc + the contract's 461e781b), MEASURED: `npm test` exit 0, 1,296 of 1,296 files, 21,340 passed, 0 failed (6 expected fail, 91 skipped, 16 todo), 12:10:08 to 13:13:57 MT, 3,829 s; `npm run build` exit 0, 13:13:57 to 13:14:27. NOT WHOLLY ALONE: from 12:46 to 12:50 I read source text beside it for the lead's field-zoom ask (rg, sed; no test, no build, no git, no node). Nothing else beside it.
+- ON 4319bef6 (the landed main c2535c66), MEASURED, ALONE (nothing beside it on my machine: only the wait's polls of the end file and two reads of the clock and the log's tail): `npm test` EXIT 1, 1,373 of 1,376 files, 22,482 passed, 3 FAILED (6 expected fail, 102 skipped, 15 todo), 13:17:45 to 14:22:42 MT, 3,897 s; `npm run build` exit 0, 14:22:42 to 14:23:28. tsc exit 0 (13:17:29). No ENOSPC. Free disk 4.7 GB.
+- THE THREE REDS, none in a path of mine, each run again alone on the same tree and green:
+  1. tests/world/kit/ui_kit.portraits.test.ts, 1 of 6: `ENOENT ... references/approved/MANIFEST.sha256`. My clone holds nothing of references/ (the build's rule 1). With that ONE file checked out (25,923 bytes; `git sparse-checkout add /references/approved/MANIFEST.sha256`), alone: 6 of 6, 14:34. A FAULT OF THE TEST FOR EVERY SPARSE CLONE: it reads a file of references/ that the rules keep out; the lead named the same red on the contract builder's machine at 1:19 PM.
+  2. tests/world/sheets/held.test.ts, 1 of 3: time limit 120,000 ms (the file took 127.4 s in the whole run). Alone, 14:31:00 to 14:32:19: 3 of 3, that test 75.1 s.
+  3. tests/world/sheets/passed.test.ts, 1 of 3: time limit 120,000 ms (127.8 s in the whole run). Alone, 14:32:24 to 14:33:46: 3 of 3, that test 77.6 s.
+  A FINDING for their owner: each of the two takes 75 to 78 s ALONE against a limit of 120 s, so a whole run's load carries it past. Both were green in the run on af47f4d4 two hours before (under the old main).
+- In the run on 4319bef6: shape_hits.test.ts 59 of 59; relic_held.test.ts 65 of 65; steel_pulse_loop.test.ts 11 of 11 in 691.4 s (limit 900 s); recipes_pure 110 of 110; charge_armed 9 of 9.
+- THE STORED RIDES, MEASURED (`node tools/replay.mjs --json`): on af47f4d4's tree 9 of 9 equal, 12:00:32 to 12:08:15, 463 s; on 4319bef6 10 of 10 equal (main holds a tenth), 14:23:39 to 14:30:48, 429 s. Nothing moves: no name of a shape changed, and no rule asks the door yet.
+
+### 1. The door `WeaponsModule.shapeHits` (src/sim/weapons/shape_hits.ts; asked through the contract's `shapeHits(state, ctx, shape)`)
+
+- WHAT IT SAYS: a shape in its tell or armed: false. A live shape: true, unless it is a PICTURE, known by the id it is said under and the first word of its NAME (frame.ts `show`; the frame keeps each standing shape's name beside its id in build.own.shapeIds, so the answer is read from the state alone, the same in a replay and after a load). It writes nothing, emits nothing, draws from no stream.
+- THE PICTURES: the Steel line's `pushed` path; the Storm line's `arc` and `jump`; the Holy line's `glory` (the flash); the Blight line's `puff` and `spread` (circles they SEARCH); the Blight Curse's `thread`; a `dive` of storm_falcons or the_wild_hunt while `flight` is true (landed, the same shape is the strike's box).
+- ONE WORD, TWO PLACES: mutation.ts and blight_curse.ts build those names from the constants of shape_hits.ts, so the say and the list cannot drift; the names are byte for byte what they were. The falcons' `dive` is the helper's file (not edited): the word is typed in shape_hits.ts and held by a test on a real dive.
+- RED FIRST, MEASURED 11:31:56 MT (9ed8bdd8c, the test alone on the tree with the contract's door absent of an answer): 17 red of 59, tsc exit 0. GREEN, MEASURED: 59 of 59 (11:32:54); the weapons folder with tests/sim/contract and the glamour's tests, 137 files, 2,954 passed, 1 skipped, 11:33:16 to 11:49:55, 996.8 s.
+- PICK 1 (in the file; the contract's sentence names the kinds, no line of the plan lists the shapes; TAKEN by the lead 1:19 PM): a line's AREA that acts on every body in it is a box that hits though it deals no damage of its own: the Steel pulse (pushes), the Storm sparks (Shock), the Holy wings (sweep), the Frost breath, the Fire trail. To undo: a row of the table for the word.
+- PICK 2 (in the file; TAKEN): a shape no name is kept for (a test's own, a shape of a list long written over) is answered by the word of its phase, as the contract reads an absent door. To undo: the two `return true`s of the names.
+- TWO FINDINGS FOR THE ASKER (mailed to the enemies' builder 1:22 PM, who passed them to the file's owner, /root/sample_mapper; STATED, read of src/sim/enemies/glamour.ts, not run): (a) `GLAMOUR_FLIGHT_NO_HIT = ['storm_falcons']` omits the_wild_hunt, whose dives are the same flock: today a Wild Hunt dive in flight pops a copy. (b) `hitbox` drops every shape of slot < 0; by PICK 1 the five line areas answer true at the door, so an asker that asks the door alone would let them pop a copy.
+- THIN, said: a NEW picture said under a new word by a weapon that already has pictures is answered as a box until it is listed; no test scans the source for it (the test's own list and the door's would both miss it). A weapon with no picture is held: every live shape of it must answer true.
+- STATED (a probe of mine, not kept): of 46 kinds of live shape seen on the made rides (weapon, word, kind), none of zero width is answered true; the shapes in flight that answer true are shots that hit (arrow, hatchet, glaive, stone).
+
+### 2. A relic held (O1625; src/sim/weapons/stats.ts `relicHeld`, asked by recipes.ts `readyIn` and by the bonus)
+
+- THE FAULT: a typed figure beside a relic's rank in recipes.ts (`rank >= 1`) and in stats.ts (`rank < 1`). The lead: not the data's to tune; quote the plan's line or write the word through a named function.
+- THE WORD: `relicHeld(slot)`: a relic is held at or above the FIRST rank of its own row of the data (the lowest of its columns "Rank <n>", read once a relic). game-plan/BALANCE-build.md l.7, "Rank 1 gives its listed bonus immediately and opens the matching evolution ... A rank not owned gives zero"; game-plan/GAME-PLAN-systems.md l.138, "A rank 5 weapon with its relic owned can evolve at a chest". An item with no relic row throws, as the bonus did.
+- NO ANSWER CHANGES for a rank a relic can stand at: the first rank of every relic's row is the figure that was typed (the nine and the ten stored rides equal, above).
+- RED FIRST, MEASURED 11:59 MT (4642fced2): 27 red of 65 (`relicHeld is not a function`; the two files still set a rank beside a figure). GREEN: 65 of 65; with recipes*, stats, tests/no-clock.test.ts, tests/engine-math.test.ts and shape_hits 294 of 294 in 7 files, tsc 0 (12:00:19).
+- The test's last clause reads recipes.ts and stats.ts and finds no rank set beside a figure. THIN: it reads those two files, not every file of the folder (MEASURED by rg at the writing: no other file of src/sim/weapons sets a rank beside a figure).
+
+### 3. The field's zoom, by reading (the lead's ask of 12:45 PM; answered 12:50 PM; all STATED, nothing run)
+
+- Three readers of the view in src/sim/weapons: frame.ts `aimable` (the rectangle SHOWN plus aim_view_margin_L), knight_lance.ts l.86 (the Sunderlance's line ends at the SHOWN edge), shapes.ts `radial` (view.base).
+- TAKEN by the lead 12:51 PM: the radial cap stays on view.base; `aimable` and the Sunderlance keep the rectangle shown; flights are left.
+- OWED BY ME AT THE STEP THAT SETS THE START VALUE, nothing before: the three tests whose expected cap is read from view.w and view.h and not view.base (frost_horn.test.ts l.128, censer.test.ts l.136, iron_bulwark.test.ts l.129), and a zoom-in twin of iron_bulwark.test.ts l.138 to 170.
+
+### Not done
+
+- O1590, a MADE case of the wall for the Steel pulse (the wall's asking is still a ride's fact): mine, waits on nothing (the mapper, 1:51 PM); next.
+- The first stored ride that carries the Charge: recorded after this round (the lead, 11:27 AM).
+
 ## T48: the wall's own bed of the Steel Pulse, the pure forms of the recipes, the Charge's armed shape (Dec 5, 2026)
 
 Written at 11:23 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. The orders: the lead's mails of 6:50 AM (the Charge), 8:11 AM and 8:44 AM (the bed), 9:46 AM and 9:54 AM MT (the pure forms; the landing). THE ONE SHA: 3f61f36f55bfa9f80b63912620c45ae068913e35 on agent/weapons. It holds main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47 landed) by a merge (a9724548), and by two more merges the bed (cb95f9d11b242758aeeefde1b888d03ab1ee1f83, its red first be472dfa88dfab669de2332245fdd682e823635c) and the pure child (ef8ca186dbd75953e1788e1221e783443635f272); the Charge is 3bec868c (red first) and 976ea981 (the mend) of this branch. Every merge commit carries the trailer. No rebase, no force.
