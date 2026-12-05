@@ -2,6 +2,73 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 3:35 PM MT: T49: a lord's Victory in the played check; the forecast's test and a boss's part of its own; the whole run on 55c830f3
+
+THE SHA: 55c830f390fee7a03c8887b480b12c1fcfa0a882 (branch agent/packs-t49), a child of main c2535c66. It holds
+8fc307ff (a lord's Victory) and the merge of 55a21855 (the forecast's test; branch agent/packs-t49-forecast, a
+child of main with that file alone, made for the sheets' builder to merge).
+
+MEASURED on it:
+- The whole run, `nice -n 15 npm test`, 2:31:36 to 3:34:49 PM (3,783.51 s): 1,375 files passed, none failed;
+  22,368 tests passed, 0 failed, 101 skipped, 6 expected fail, 15 todo (22,490). BESIDE IT, said as it is: no
+  run and no build; four sums of about a second each (node reading a pack.json and the forecast), a fetch of
+  trial/t49-dry and the reading of eight of its files by `git show` into /tmp, mails. Nothing was written in
+  the tree while it ran.
+- tsc 0 (3:35 PM). `npm run build` exit 0 (2:31 PM). Free disk 7.0 GB of 25.
+- The played check, `node tests/doorways/picture-memory-check.mjs` without --write, alone 2:02:27 to 2:25:42
+  PM, on the tree of 8fc307ff less comment lines added to the check's file after it (no line of code): 119
+  PASS, 0 FAIL, of them seven of the lord's Victory. Beside it: text read and written, two mails; no run.
+- NOT RUN: `npm run seams`; the draw cost (no pack and no scenes listing moved); the enemies' cure by its own
+  check; the whole run on 55a21855 alone (its one file is measured in this run).
+
+A LORD'S VICTORY (the lead's ruling of 9:52 AM: "a lord's Victory is a second test AFTER T48"; of 2:04 PM: the
+played row is not moved, the check tells it as lines and judges it against the card's peak and the tripwire).
+game-plan/GAME-PLAN-exact-rules.md l.89 (F6): a lord's Victory offers no Next; Continue never opens a level.
+- Red first: tests/doorways/lord-change.test.ts, 5 of 6 failed before the code (`leaveFaults`, `lordLevels`,
+  `CHANGE.continue` did not stand), 6 of 6 after. Both ends of each clause on made loaders.
+- The check makes the ride itself on the tripwire's window: the land's lord's level by the data's own word
+  among the levels of pipeline/art/LEVELS.tsv, ridden under the rules by tools/lib/judged-ride.mjs
+  `recordRide` in the iPad's own start, the stored won ride's seed, the knight NOT kept alive. PICK (the
+  ruling names no rider): the rider the riders' own test rider thinks as (bots/levels-ride.ts,
+  `TEST_RIDER_AS`). A ride that does not end won is a FAIL by name: nothing is ridden then.
+- MEASURED by the check (iPad): the ride of LA1.10 ends clear after 64,699 steps (about 131 s under Node).
+  Victory offers 4 controls, no run.victory.next. Held at Victory 247,611,652 bytes (the land's own sheets
+  135,871,632; beside the land 111,740,020), which is also the page's peak by both roads; 0 bytes between two
+  pictures. Retry: Loadout, then a ride of LA1.10, 237.0 MB, the list never twice. Continue: World map,
+  103.6 MB, the land's own sheets 0: the land is let go. 247.6 MB stands under the card's 268.3 and the
+  tripwire's 290, and under the iPad's played row (113,264,640 beside the land, 249.1 of 290).
+- A FAULT OF MINE, mailed 2:01 PM: my 1:54 PM figure (115.1 MB beside the land, 251.0 of 290) was of a ride
+  made for the wide window played on the iPad's page, a ride no iPad makes. The question that stood on it is
+  withdrawn; the row is not moved.
+- UNKNOWN, seen and not chased: F6 says "On the first defeat of a lord other than the Dawn Archon, Next plays
+  the mount reveal, then opens the revealed land on the World Map". By Continue the page showed world_map at
+  the first picture after the press. Whether the reveal is built, or whether a played-back ride is no first
+  defeat, I did not read.
+
+THE FORECAST'S TEST (the sheets' builder's mail of 2:08 PM: the Warchief's standard is a part of its own, a
+look of kind enemy of the form of a boss's part; the test counted every look of kind enemy as a MEASURED body
+of the plan's list, 21 against 20). 55a21855: a look of kind enemy is a body of the plan's list, MEASURED, or,
+where its form is one no kind of the plan's list carries, its part is one the forecast names unlisted; each
+look once. Not loosened: a look of a form of the plan's list that the list does not name is refused. Red first
+on a made pack (the old clause, 19 against 20). STATED (a probe): on the sheets' pack of 9112b759, 21 looks,
+20 measured, 1 unlisted.
+- A FAULT OF MINE while making it: `git write-tree` on an index of the whole tree began to fetch every blob
+  the clone does not hold (35,068 objects; a temp pack of 5.4 GB, the disk at 2.0 GB free). Killed, the temp
+  pack deleted, the disk back at 7.0 GB; done again with `--missing-ok` under GIT_NO_LAZY_FETCH=1. Nothing
+  of references/, research/ or prompts/ was checked out.
+- A time of mine written before the clock was read: a mail to the sheets' builder stamped 2:10 PM, sent 2:08.
+
+THE REHEARSAL JOIN's red (the lead's mail of 3:17 PM; trial/t49-dry d9953bac: 22 looks, 20 found). STATED (a
+probe): the two looks are enemy_la1_brigand_crossbowman and enemy_la1_warhorn_herald, each of the form
+`tougher` on a part of its own. MINE: the roster names "Tougher tier from level 6" for each of the land's ten
+regulars and the forecast's reading of the plan's list holds no tougher form. RULED at 3:31 PM: the two
+tougher parts leave T49; THE CURE IS T50, against the knight painter's b4f8abcc (the tougher parts say the
+regular's form in the tougher tier's picture), the word agreed with him. NOT BUILT. A draft of mine in /tmp
+(not committed; STATED): with a tougher form of every regular forecast from the regulars, main's land's own
+pack reads 103.3 to 112.5 MB as sheets (today 95.8 to 97.5) and the heaviest level 159.1 to 168.6 MB (today
+151.6 to 153.5): beside the iPad's played 113.3 MB that is up to 281.9 MB of the tripwire's 290, a forecast
+that errs high (a level loads one of the two forms, PACK.md l.150).
+
 ## Dec 5, 2026, 1:39 PM MT: the six more draw calls of T48 named: the two bars of the HUD, three each
 
 A probe of mine (not committed), MEASURED once, alone 1:34 to 1:38 PM: the draw-cost check's own hundred
