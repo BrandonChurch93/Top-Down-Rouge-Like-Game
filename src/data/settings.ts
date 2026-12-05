@@ -676,6 +676,8 @@ export type SettingName =
   | "pickup_range_mult_cap"
   | "pickup_reach_L"
   | "picture_memory_danger_MB"
+  | "plunderer_burst_rest_s"
+  | "plunderer_burst_s"
   | "post_boss_dip"
   | "post_boss_dip_s"
   | "pouch"

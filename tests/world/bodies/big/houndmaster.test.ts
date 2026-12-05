@@ -90,13 +90,13 @@ describe('the Houndmaster\'s keys', () => {
     expect(Number(/^(\d+)/.exec(regular.rows.find((r) => r[0] === 'Move')![1]!)![1])).not.toBe(sets['move']!.length);
   });
 
-  it('names a file that exists for every frame: every key with its outline pair, its flash and its elite rim, each from a sheet of the tool', () => {
+  it('names a file that exists for every frame: every key with its outline pair and its elite rim, each from a sheet of the tool; no frame is a key\'s white shape (flash.test.ts)', () => {
     const names = part.frames.map((f) => f.name);
     expect(new Set(names).size).toBe(names.length);
     const keys = names.filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-') && !n.startsWith('rim-'));
     expect(keys.slice().sort()).toEqual(Object.keys(index.keys).sort());
-    for (const k of keys) for (const p of ['edge-', 'flash-', 'rim-']) expect(names, k).toContain(`${p}${k}`);
-    expect(names).toHaveLength(keys.length * 4);
+    for (const k of keys) for (const p of ['edge-', 'rim-']) expect(names, k).toContain(`${p}${k}`);
+    expect(names).toHaveLength(keys.length * 3);
     for (const f of part.frames) {
       expect(existsSync(join(PART, f.file)), f.file).toBe(true);
       const key = f.name.replace(/^(edge|flash|rim)-/, '');
