@@ -759,9 +759,14 @@ function steer(g: Footing, r: number, from: Vec, ux: number, uy: number, feelL: 
   const side = mid < 0 ? 1 : mid > 0 ? -1 : 1;
   const out = solidNormal(met.shape, from.x, from.y);
   const lateral = (out.x * ux + out.y * uy) * side;
+  // A way along the solid's own edge (the body on the edge, its goal on the same edge) has no nearer side:
+  // within the rounding of two unit ways it is the way's own. MEASURED before it
+  // (tests/sim/boss/runner-gap-hunt.test.ts, THE WEDGE, red first): there the sign of a sum of rounding
+  // chose the side anew on each stride, and a Runner a third of a length from its gate stepped to and fro.
+  const along = Math.abs(lateral) <= EDGE;
   round.of = met.id;
   round.turned = false;
-  round.turn = lateral > 0 || (lateral === 0 && out.x * uy - out.y * ux >= 0) ? 1 : -1;
+  round.turn = (!along && lateral > 0) || (along && out.x * uy - out.y * ux >= 0) ? 1 : -1;
   return { x: (0 - out.y) * round.turn, y: out.x * round.turn };
 }
 
