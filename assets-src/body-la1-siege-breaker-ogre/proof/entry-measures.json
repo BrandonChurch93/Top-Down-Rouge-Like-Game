@@ -1,0 +1,155 @@
+{
+  "part": "body-la1-siege-breaker-ogre",
+  "look": "enemy_la1_siege_breaker_ogre",
+  "painted": {
+    "sideL": 1.17793,
+    "topL": 3.053223
+  },
+  "windows": {
+    "ipad": {
+      "ride": "out/work/giants/window/la1-1-none-seed-0-ipad.json",
+      "rideSha256": "fc47400d6c633905a68f2ec38a07b168b7751e573a5b4d1de148093ae6befb66",
+      "seed": 0,
+      "steps": 41788,
+      "first": {
+        "step": 39676,
+        "tick": 39132,
+        "stage": "fight",
+        "view": {
+          "w": 22.56,
+          "h": 16.92,
+          "hudTop": 3.48
+        },
+        "fromMiddleL": {
+          "x": 5.45,
+          "y": 2.08
+        },
+        "pastSideL": -4.66,
+        "pastStripL": -4.01,
+        "pastBottomL": -6.38,
+        "whole": true
+      },
+      "whole": {
+        "step": 39676,
+        "tick": 39132,
+        "stage": "fight",
+        "view": {
+          "w": 22.56,
+          "h": 16.92,
+          "hudTop": 3.48
+        },
+        "fromMiddleL": {
+          "x": 5.45,
+          "y": 2.08
+        },
+        "pastSideL": -4.66,
+        "pastStripL": -4.01,
+        "pastBottomL": -6.38,
+        "whole": true
+      },
+      "stepsToWhole": 0
+    },
+    "phoneUpright": {
+      "ride": "out/work/giants/window/la1-1-none-seed-0-phone-upright.json",
+      "rideSha256": "ed22c7738512a8e69ecf4a5102a7c297285a97b6d85c8f5812540ec3493a4ad0",
+      "seed": 0,
+      "steps": 41481,
+      "first": {
+        "step": 39852,
+        "tick": 39124,
+        "stage": "fight",
+        "view": {
+          "w": 12.23,
+          "h": 26.5,
+          "hudTop": 5.96
+        },
+        "fromMiddleL": {
+          "x": -5.35,
+          "y": -1.12
+        },
+        "pastSideL": 0.41,
+        "pastStripL": -3.13,
+        "pastBottomL": -14.37,
+        "whole": false
+      },
+      "whole": {
+        "step": 39870,
+        "tick": 39142,
+        "stage": "fight",
+        "view": {
+          "w": 12.23,
+          "h": 26.5,
+          "hudTop": 5.96
+        },
+        "fromMiddleL": {
+          "x": -4.89,
+          "y": -1.85
+        },
+        "pastSideL": -0.05,
+        "pastStripL": -2.39,
+        "pastBottomL": -15.1,
+        "whole": true
+      },
+      "stepsToWhole": 18
+    },
+    "phoneSideways": {
+      "ride": "out/work/giants/window/la1-1-none-seed-0-phone-sideways.json",
+      "rideSha256": "7799f6b679031cbede0efbbac4736951f247f0581dce26900a2d28d756910a65",
+      "seed": 0,
+      "steps": 42172,
+      "first": {
+        "step": 40463,
+        "tick": 39754,
+        "stage": "fight",
+        "view": {
+          "w": 33.13,
+          "h": 15.28,
+          "hudTop": 3.67
+        },
+        "fromMiddleL": {
+          "x": -5.4,
+          "y": 2.16
+        },
+        "pastSideL": -9.99,
+        "pastStripL": -3.07,
+        "pastBottomL": -5.48,
+        "whole": true
+      },
+      "whole": {
+        "step": 40463,
+        "tick": 39754,
+        "stage": "fight",
+        "view": {
+          "w": 33.13,
+          "h": 15.28,
+          "hudTop": 3.67
+        },
+        "fromMiddleL": {
+          "x": -5.4,
+          "y": 2.16
+        },
+        "pastSideL": -9.99,
+        "pastStripL": -3.07,
+        "pastBottomL": -5.48,
+        "whole": true
+      },
+      "stepsToWhole": 0
+    }
+  },
+  "stills": [
+    {
+      "what": "first",
+      "window": "phoneUpright",
+      "step": 39852,
+      "file": "out/work/giants/entry/la1-1-none-seed-0-phone-upright-s39852-phoneUpright.png",
+      "sha256": "e407a747e642944cd84fb99ef0f660c5003c082b2d76fcfded54caa4afd230eb"
+    },
+    {
+      "what": "whole",
+      "window": "phoneUpright",
+      "step": 39870,
+      "file": "out/work/giants/entry/la1-1-none-seed-0-phone-upright-s39870-phoneUpright.png",
+      "sha256": "9135df08531f6719f16b621708b3f2b45d1d1e2946d63fb73d3a682ab0c704ce"
+    }
+  ]
+}

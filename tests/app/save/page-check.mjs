@@ -523,6 +523,66 @@ try {
     `9b, silent within the taker's count (rule 3): the old tab runs again while the taker waits for its count; where its change was written (answered true; ${brought.length} takings; by turns ${table(within)}) the taker holds it and a launch is offered it; where it was refused (${turned.length} takings) the taker holds the wallet from before it`);
   await shared.close();
 
+  // 10. A PAGE WHOSE LOOP HAS THROWN (the manager's BUILD-55, point 2: "From the throw on, that page
+  // changes no record of the ride and none of the account"; src/app/save/saves.ts, `halt`). The page of the
+  // check says it as the app's catch will. Two ways the page is left after it: put away (its leaving steps
+  // the rules and hands the save their state, as the app's does), and asked by another tab (Take over).
+  const letters = (of) => of.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+  const thrown = async () => {
+    const profile = await browser.newContext({ viewport: { width: 640, height: 360 } });
+    await profile.route('**/*', (route) => (route.request().url().startsWith(site.url) ? route.continue() : (outside.push(route.request().url()), route.abort())));
+    const tab = async () => {
+      const one = await profile.newPage();
+      one.on('pageerror', (e) => faults.push(String(e.message)));
+      await one.goto(site.url);
+      await one.waitForFunction(() => window.saveCheck !== undefined);
+      return one;
+    };
+    const one = await tab();
+    await one.evaluate((l) => window.saveCheck.open(l), lacking);
+    const gold = lacking.account_schema_version + SEED % 1000;
+    await one.evaluate((g) => window.saveCheck.gold(g), gold);
+    await one.evaluate((seed) => window.saveCheck.begin(seed), SEED);
+    const rode = await one.evaluate((n) => window.saveCheck.ride(n), stretch + Math.floor(stretch / 2));
+    await one.waitForFunction(() => window.saveCheck.state().status === 'saved');
+    await one.evaluate(() => window.saveCheck.watch());
+    return { profile, tab, one, gold, rode };
+  };
+  for (const halts of [false, true]) {
+    const at = await thrown();
+    const held = await letters(at.one);
+    if (halts) await at.one.evaluate(() => window.saveCheck.halt());
+    await at.one.goto('about:blank');
+    await at.one.goBack();
+    await at.one.waitForFunction(() => window.saveCheck !== undefined);
+    const stands = (await letters(at.one)) === held;
+    const next = await at.one.evaluate((l) => window.saveCheck.open(l), lacking);
+    const gold = (await at.one.evaluate(() => window.saveCheck.state())).gold;
+    if (halts) say(stands && next.run.kind === 'ready' && next.hash === at.rode.keptHash && gold === at.gold,
+      `10, a page whose loop has thrown, put away and opened again: its leaving wrote nothing (the storage ${stands ? 'stands letter for letter' : 'moved'}); the launch is offered the last good checkpoint (hash ${next.hash}, saved for "${next.run.why}", tick ${next.tick}) and the wallet ${gold}`);
+    else say(!stands && next.run.kind === 'ready' && next.run.why === 'background' && next.hash !== at.rode.keptHash,
+      `10, the same page with no fault said, for the difference: its leaving writes (the storage ${stands ? 'stands' : 'moved'}) and the launch is offered the state of the leaving (saved for "${next.run.why}", tick ${next.tick})`);
+    await at.profile.close();
+  }
+  {
+    const at = await thrown();
+    const held = await letters(at.one);
+    await at.one.evaluate(() => window.saveCheck.halt());
+    const two = await at.tab();
+    const reads = await two.evaluate((l) => window.saveCheck.open(l), lacking);
+    const began = Date.now();
+    const took = await two.evaluate(() => window.saveCheck.takeOver());
+    const tookS = (Date.now() - began) / 1000;
+    const after = await letters(two);
+    // The newest record of the ride a storage holds, by its body (a record is `<check>.<count>.<body>`).
+    const ride = (text) => JSON.parse(text).filter(([key]) => RIDE_KEY.test(key)).map(([, record]) => ({ count: Number(record.split('.')[1]), body: record.slice(record.indexOf('{')) })).sort((a, b) => b.count - a.count)[0]?.body ?? null;
+    const old = await at.one.evaluate(() => window.saveCheck.state());
+    say(reads.status === 'elsewhere' && took.status === 'saved' && took.run.kind === 'ready' && took.hash === at.rode.keptHash && (await two.evaluate(() => window.saveCheck.state())).gold === at.gold
+      && old.status === 'elsewhere' && tookS < REPLY_S && ride(held) !== null && ride(after) === ride(held),
+      `10, a page whose loop has thrown, asked by another tab (Take over, ${tookS.toFixed(2)} s, under the ${REPLY_S} s of a tab that cannot reply): it lets go; the other tab writes ("${took.status}") and is offered the last good checkpoint (hash ${took.hash}, saved for "${took.run.why}") and the wallet ${at.gold}; the ride's record is the one the thrown page held before, letter for letter`);
+    await at.profile.close();
+  }
+
   say(faults.length === 0, `no fault of the page${faults.length ? ': ' + faults.join(' | ').slice(0, 400) : ''}`);
   say(outside.length === 0, `nothing asked of another site${outside.length ? ': ' + outside.join(', ') : ''}`);
 } finally {

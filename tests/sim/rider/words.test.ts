@@ -4,11 +4,15 @@
 // a cast). A test a word and more, and one in which a slow patch slows and does not hurt. No expected
 // number is typed: the times are the safety's (safety_after_hit_s) and sums of it, the shares are halves,
 // and what he would do with no word is ridden or struck beside him.
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
+import type { SettingName } from '../../../src/data/index';
 import { HAZARD_EFFECTS, STEER_GRID, hashState, makeFixture, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture, Hazard, Shape } from '../../../src/sim/contract/index';
 import { classDamage, rider } from '../../../src/sim/rider/index';
+import { slowShare } from '../../../src/sim/rider/words';
 import { hazard } from './helpers';
 import { TEST_LIMIT_MS } from './ride-limit';
 
@@ -23,6 +27,10 @@ const FULL = settingNumber('knight_ride_speed_L_s');
 const WIDE = FULL;
 const SMALL = Number.EPSILON * FULL * FULL * FULL;
 const never = Number.MAX_SAFE_INTEGER;
+/** The plan's one slow patch of today, by its setting's name (game-plan/ENEMIES-behaviours.md l.542). */
+const BRIAR: SettingName = 'BriarSpeedShare';
+/** How many letters of a place of the code a failing message shows: the message's own length, no number of the game. */
+const WORDS_SHOWN = 160;
 
 /** A rider with a pool that the test's hits cannot empty, at tick 1. */
 function bed(): Fixture {
@@ -134,7 +142,7 @@ describe('B C3 HAZARD, `effect`: what a touch does', () => {
     expect(Math.abs(stepOf(f) - full)).toBeLessThanOrEqual(SMALL);
   });
 
-  it('no stacking: under two patches he rides at the lesser share and not at their product; a patch with no share, or one outside (0, 1], slows nothing', () => {
+  it('no stacking: under two patches he rides at the lesser share and not at their product; a patch of the whole share slows nothing', () => {
     const fullStep = (lay: (f: Fixture) => void): number => {
       const f = bed();
       lay(f);
@@ -147,19 +155,144 @@ describe('B C3 HAZARD, `effect`: what a touch does', () => {
       }
       return step;
     };
-    const slow = (f: Fixture, share?: number): Hazard => hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, effect: 'slow', ...(share === undefined ? {} : { share }) });
+    const slow = (f: Fixture, share: number): Hazard => hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, effect: 'slow', share });
     const full = fullStep(() => undefined);
     const half = 1 / TWO;
     const quarter = half / TWO;
     expect(Math.abs(fullStep((f) => { slow(f, half); slow(f, quarter); }) - full * quarter)).toBeLessThanOrEqual(SMALL);
     expect(Math.abs(fullStep((f) => { slow(f, quarter); slow(f, half); }) - full * quarter)).toBeLessThanOrEqual(SMALL);
     expect(Math.abs(fullStep((f) => { slow(f, half); slow(f, half); }) - full * half)).toBeLessThanOrEqual(SMALL);
-    for (const share of [undefined, 0, -half, 1, 1 + half]) expect(fullStep((f) => { slow(f, share); })).toBe(full);
+    // The whole share is the top of the contract's range ("above 0 and at most 1"): a patch, and it slows nothing.
+    expect(fullStep((f) => { slow(f, 1); })).toBe(full);
     // A hazard that hurts, or a mark of `none`, with a share on it slows nothing: the word is `slow`.
     expect(fullStep((f) => { hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, share: half, phase: 'tell' }); })).toBe(full);
     expect(fullStep((f) => { hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, effect: 'none', share: half }); })).toBe(full);
     // A solid to be (contract 3B) slows nothing either.
     expect(fullStep((f) => { hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, effect: 'solid', share: half }); })).toBe(full);
+  });
+});
+
+/** The folder of the rules, from this file. */
+const SIM = join(__dirname, '..', '..', '..', 'src', 'sim');
+/** The folders of the rules that lay no hazard of the game: the rider's own (the reader) and the contract (the words). */
+const NO_MAKER = ['rider', 'contract'];
+
+/** Every .ts file of the rules' folders that may lay a hazard, with its text less its comment lines. */
+function makersCode(): { file: string; code: string }[] {
+  const out: { file: string; code: string }[] = [];
+  const walk = (dir: string): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.ts')) {
+        const code = readFileSync(full, 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join('\n');
+        out.push({ file: full.slice(SIM.length + 1), code });
+      }
+    }
+  };
+  for (const entry of readdirSync(SIM, { withFileTypes: true })) if (entry.isDirectory() && !NO_MAKER.includes(entry.name)) walk(join(SIM, entry.name));
+  return out;
+}
+
+describe('B SLOW 1: a slow patch whose share is no share is a fault of the data (the manager\'s BUILD-55 point 6 (g); the lead\'s order of Dec 4, 2026, 10:00 AM MT)', () => {
+  const CARD = 'The card of this test';
+  const half = 1 / TWO;
+  /** A slow patch of a card, with the share given (none where undefined), over him or `off` L beside him. */
+  const laid = (f: Fixture, share: number | undefined, more: Partial<Hazard> = {}, off = 0): Hazard =>
+    hazard(f, { kind: 'circle', x: f.state.rider.pos.x + off, y: f.state.rider.pos.y, r: WIDE }, 'Hit', { once: false, effect: 'slow', card: CARD, ...(share === undefined ? {} : { share }), ...more });
+  /** The shares that are none: absent, 0, less, above 1, and no number. */
+  const FAULTS: (number | undefined)[] = [undefined, 0, -half, 1 + half, Number.NaN];
+
+  it('a live slow patch whose share is absent, 0 or less, above 1 or no number: the reading throws and names the hazard\'s card, over him or far from him', () => {
+    for (const share of FAULTS) {
+      for (const off of [0, WIDE * TWO * TWO]) {
+        const f = bed();
+        laid(f, share, {}, off);
+        expect(() => slowShare(f.state.hazards, f.state.rider.pos), `share ${share}, ${off} L off`).toThrow(CARD);
+      }
+    }
+  });
+
+  it('a patch with no card is named by its attack', () => {
+    const f = bed();
+    const h = hazard(f, over(f, WIDE), 'Hit', { once: false, effect: 'slow' });
+    expect(h.card).toBeUndefined();
+    expect(() => slowShare(f.state.hazards, f.state.rider.pos)).toThrow(h.attack);
+  });
+
+  it('his step throws on it too: no ride goes on over such a patch as over one that slows nothing', () => {
+    for (const share of FAULTS) {
+      const f = bed();
+      laid(f, share);
+      rider.steer(f.state, f.ctx, { type: 'steer', x: STEER_GRID, y: 0, tick: f.state.run.gateTick });
+      f.state.clock.tick += 1;
+      expect(() => rider.move(f.state, f.ctx), `share ${share}`).toThrow(CARD);
+    }
+  });
+
+  it('the two ends of the range are patches: a share a hair above 0 slows to it, and the whole share slows nothing', () => {
+    const f = bed();
+    const least = Number.MIN_VALUE;
+    laid(f, 1);
+    expect(slowShare(f.state.hazards, f.state.rider.pos)).toBe(1);
+    laid(f, least);
+    expect(slowShare(f.state.hazards, f.state.rider.pos)).toBe(least);
+  });
+
+  it('only a live patch is read: the same fault in its tell or spent throws nothing, and neither does a share on a hazard that is no slow patch', () => {
+    for (const share of FAULTS) {
+      const f = bed();
+      laid(f, share, { phase: 'tell' });
+      laid(f, share, { phase: 'spent' });
+      hazard(f, over(f, WIDE), 'Hit', { once: false, effect: 'none', ...(share === undefined ? {} : { share }) });
+      hazard(f, over(f, WIDE), 'Hit', { once: false, effect: 'solid', ...(share === undefined ? {} : { share }) });
+      hazard(f, over(f, WIDE), 'Hit', { once: false, phase: 'tell', ...(share === undefined ? {} : { share }) });
+      expect(slowShare(f.state.hazards, f.state.rider.pos), `share ${share}`).toBe(1);
+    }
+  });
+
+  it('every share the rules lay today is a setting, and lies in the range: the throw is met in no ride', () => {
+    // Every place of the rules that lays a slow patch (`effect: 'slow'` in a hazard's own words), to the end
+    // of its statement: it says its share there, by a setting's name or by a field that holds one.
+    const named = new Set<string>();
+    const byField = new Set<string>();
+    let places = 0;
+    const code = makersCode();
+    for (const { file, code: text } of code) {
+      for (let at = text.indexOf('effect: \'slow\''); at >= 0; at = text.indexOf('effect: \'slow\'', at + 1)) {
+        places += 1;
+        const words = text.slice(at, text.indexOf(';', at));
+        const direct = /share: ctx\.data\.number\('([A-Za-z0-9_.]+)'\)/.exec(words);
+        const field = /share: ctx\.data\.number\((?:[A-Za-z_]+\.)*([A-Za-z_]+)\)/.exec(words);
+        expect(direct !== null || field !== null, `${file}: a slow patch is laid with a share this test cannot read: ${words.slice(0, WORDS_SHOWN)}`).toBe(true);
+        if (direct) named.add(direct[1]!);
+        else byField.add(field![1]!);
+      }
+    }
+    expect(places).toBeGreaterThan(0);
+    // A share read from a field: every setting's name the rules write into a field of that name.
+    for (const fieldName of byField) {
+      let found = 0;
+      for (const { code: text } of code) {
+        for (const m of text.matchAll(new RegExp(`\\b${fieldName}: '([A-Za-z0-9_.]+)'`, 'g'))) {
+          named.add(m[1]!);
+          found += 1;
+        }
+      }
+      expect(found, `no setting's name is written into a field \`${fieldName}\``).toBeGreaterThan(0);
+    }
+    expect(named.size).toBeGreaterThan(0);
+    for (const name of named) {
+      const share = settingNumber(name as SettingName);
+      expect(share, name).toBeGreaterThan(0);
+      expect(share, name).toBeLessThanOrEqual(1);
+      // And the reader takes it: a patch of that share over him slows to it.
+      const f = bed();
+      laid(f, share);
+      expect(slowShare(f.state.hazards, f.state.rider.pos), name).toBe(share);
+    }
+    // The plan's one slow of today is among them (game-plan/ENEMIES-behaviours.md l.542).
+    expect([...named]).toContain(BRIAR);
   });
 });
 
