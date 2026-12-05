@@ -15,7 +15,9 @@ hurt's outline are of the horse WITH its frost and no place is whitened twice.
 
 Places: the eye and the nostril of a key are MEASURED on the key (the middle of the dark paint near a seed told
 by eye, frost-marks.json `cut.seeds`); the take's frost alone is turned and scaled so that the line from eye to
-nostril of the take's head lies on the key's, its hole on the key's nostril.
+nostril of the take's head lies on the key's, its hole on the key's nostril. A piece that stands apart from the
+muzzle's frost (the horns of rank 2, the crown of rank 3) is first set where the take's own head wears it
+(`set_apart`): the tool's figure of the ice alone does not keep its distance from the muzzle.
 """
 import math, os
 import numpy as np
@@ -35,16 +37,94 @@ def dark_middle(arr, near, reach, below):
     return float(cx), float(cy)
 
 
-def open_middle(alpha):
-    """The middle of the largest place that is open inside solid paint (the frost's hole), or None."""
+def open_middle(alpha, near=None, within=None):
+    """The middle of the largest place that is open inside solid paint (the frost's hole), or None. With `near`: the
+    largest of those whose middle lies within `within` px of it (a frame of a higher rank holds other open places:
+    between two horns and the head, round an ear in the crown)."""
     solid = alpha > 128
     inner = ndimage.binary_fill_holes(solid) & ~solid
     lab, n = ndimage.label(inner)
-    if not n:
-        return None
-    i = int(np.argmax(ndimage.sum(inner, lab, range(1, n + 1)))) + 1
-    cy, cx = ndimage.center_of_mass(inner, lab, i)
-    return float(cx), float(cy), int((lab == i).sum())
+    best = None
+    for i in range(1, n + 1):
+        cy, cx = ndimage.center_of_mass(inner, lab, i)
+        px = int((lab == i).sum())
+        if near is not None and math.hypot(cx - near[0], cy - near[1]) > within:
+            continue
+        if best is None or px > best[2]:
+            best = (float(cx), float(cy), px)
+    return best
+
+
+def ice_box(arr, c, where=None):
+    """The box of the paint that has the colour of ice (frost-marks.json, `cut.ice`), within `where`: x0, y0, x1, y1."""
+    r, b = arr[..., 0].astype(int), arr[..., 2].astype(int)
+    m = (b - r > c['ice']['blueOverRed']) & (b >= c['ice']['blueFrom']) & (arr[..., 3] > 128)
+    if where is not None:
+        m &= where
+    lab, n = ndimage.label(m)
+    for i in range(1, n + 1):                    # a speck is not the piece
+        if (lab == i).sum() < 50:
+            m[lab == i] = False
+    ys, xs = np.nonzero(m)
+    if not len(ys):
+        raise SystemExit('NOT PROVEN: no paint of the colour of ice where a piece is looked for')
+    return float(xs.min()), float(ys.min()), float(xs.max() + 1), float(ys.max() + 1)
+
+
+def set_apart(ta, t, c, main_hole, nostril, tname):
+    """
+    The pieces of a take that stand apart from the muzzle's frost (`apart`): each is lifted from the figure of the
+    ice alone, scaled to the size it has on the take's own head and set where that head wears it, the head's nostril
+    being the hole of the muzzle's frost. Returns the ice alone as the head wears it (a picture with its own origin
+    on the take: x0, y0) and what was measured of each piece.
+    """
+    from_x = t['pieceFromX']
+    alone = ta[..., 3] > 128
+    alone[:, :from_x] = False
+    lab, n = ndimage.label(alone)
+    pad = max(ta.shape[:2])
+    canvas = np.zeros((ta.shape[0] + 2 * pad, ta.shape[1] + 2 * pad, 4), float)   # premultiplied
+    rest = ta.astype(float) / 255
+    rest[:, :from_x] = 0
+    measured, lifted = [], []
+    yy, xx = np.ogrid[:ta.shape[0], :ta.shape[1]]
+    for a in t['apart']:
+        i = lab[a['onPiece'][1], a['onPiece'][0]]
+        if not i:
+            raise SystemExit(f"NOT PROVEN: no piece of {tname} at {a['onPiece']}")
+        own = ndimage.binary_dilation(lab == i, iterations=6) & ~ndimage.binary_dilation(alone & (lab != i), iterations=6)   # with its soft border
+        ys, xs = np.nonzero(own)
+        x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+        piece = rest[y0:y1, x0:x1] * own[y0:y1, x0:x1, None]
+        rest = rest * ~own[..., None]
+        pb = ice_box(ta, c, lab == i)
+        hb = ice_box(ta, c, (xx < from_x) & ((xx - a['onHead'][0]) ** 2 + (yy - a['onHead'][1]) ** 2 <= a['reachPx'] ** 2))
+        scale = math.sqrt((hb[2] - hb[0]) * (hb[3] - hb[1]) / ((pb[2] - pb[0]) * (pb[3] - pb[1])))
+        lifted.append((a, piece, (x0, y0), pb, hb, scale))
+    # the muzzle's frost stays where it lies; the others are set by it
+    canvas[pad:pad + ta.shape[0], pad:pad + ta.shape[1]] = np.concatenate([rest[..., :3] * rest[..., 3:], rest[..., 3:]], -1)
+    for a, piece, (x0, y0), pb, hb, scale in lifted:
+        w, h = max(1, round(piece.shape[1] * scale)), max(1, round(piece.shape[0] * scale))
+        small = np.array(Image.fromarray(np.round(piece * 255).astype(np.uint8), 'RGBA').convert('RGBa').resize((w, h), Image.LANCZOS)).astype(float) / 255
+        # the middle of the piece's ice goes to the head's middle of it, carried from the head to the ice alone
+        want = ((hb[0] + hb[2]) / 2 - nostril[0] + main_hole[0], (hb[1] + hb[3]) / 2 - nostril[1] + main_hole[1])
+        mid = (((pb[0] + pb[2]) / 2 - x0) * w / piece.shape[1], ((pb[1] + pb[3]) / 2 - y0) * h / piece.shape[0])
+        px, py = round(want[0] - mid[0]) + pad, round(want[1] - mid[1]) + pad
+        under = canvas[py:py + h, px:px + w]
+        canvas[py:py + h, px:px + w] = small + under * (1 - small[..., 3:])
+        got = (px - pad + mid[0], py - pad + mid[1])
+        measured.append(dict(
+            name=a['name'], onTheHead=[round(v, 1) for v in hb], onTheIceAlone=[round(v, 1) for v in pb], scale=round(scale, 4),
+            middleApartPx=round(math.hypot(got[0] - want[0], got[1] - want[1]), 3),
+            widthShare=round((pb[2] - pb[0]) * scale / (hb[2] - hb[0]), 4), heightShare=round((pb[3] - pb[1]) * scale / (hb[3] - hb[1]), 4),
+            fromTheNostrilOnTheHead=[round((hb[0] + hb[2]) / 2 - nostril[0], 1), round((hb[1] + hb[3]) / 2 - nostril[1], 1)],
+            fromTheHoleOnTheIceAlone=[round((pb[0] + pb[2]) / 2 - main_hole[0], 1), round((pb[1] + pb[3]) / 2 - main_hole[1], 1)]))
+    with np.errstate(divide='ignore', invalid='ignore'):
+        out = np.concatenate([np.where(canvas[..., 3:] > 0, canvas[..., :3] / canvas[..., 3:], 0), canvas[..., 3:]], -1)
+    out = np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)
+    ys, xs = np.nonzero(out[..., 3] > 128)
+    x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    return out[y0:y1, x0:x1].copy(), (x0 - pad, y0 - pad), measured
 
 
 def take_piece(here, marks, tname):
@@ -75,12 +155,26 @@ def take_piece(here, marks, tname):
         pa[(pa[..., 3] > 128) & ndimage.binary_dilation(hang, iterations=cm['rimPx']), :3] = rim_rgb
         if not hang.any():
             raise SystemExit(f'NOT PROVEN: the mask takes nothing off {tname}')
-    hole = open_middle(pa[..., 3])
+    left = dark_middle(ta[:, :t['pieceFromX']], t['holeNear'], marks['holeReachPx'], marks['holeDarkBelow'])
+    apart = []
+    if 'apart' in t:
+        # the hole is the muzzle's: looked for before the other pieces are set by it
+        only = ta.copy()
+        only[:, :t['pieceFromX']] = 0
+        lab, n = ndimage.label(only[..., 3] > 128)
+        for a in t['apart']:
+            only[ndimage.binary_dilation(lab == lab[a['onPiece'][1], a['onPiece'][0]], iterations=6)] = 0
+        mh = open_middle(only[..., 3])
+        if mh is None or mh[2] < 200:
+            raise SystemExit(f'NOT PROVEN: the frost alone of {tname} has no open hole')
+        pa, origin, apart = set_apart(ta, t, marks['cut'], mh[:2], left, tname)
+        hole = (mh[0] - origin[0], mh[1] - origin[1], mh[2])
+    else:
+        hole = open_middle(pa[..., 3])
     if hole is None or hole[2] < 200:
         raise SystemExit(f'NOT PROVEN: the frost alone of {tname} has no open hole')
-    left = dark_middle(ta[:, :t['pieceFromX']], t['holeNear'], marks['holeReachPx'], marks['holeDarkBelow'])
     vec = (left[0] - t['eye'][0], left[1] - t['eye'][1])
-    return dict(im=pa, hole=hole[:2], len=math.hypot(*vec), ang=math.atan2(vec[1], vec[0]), box=[x0, y0, x1, y1])
+    return dict(im=pa, hole=hole[:2], len=math.hypot(*vec), ang=math.atan2(vec[1], vec[0]), box=[x0, y0, x1, y1], apart=apart)
 
 
 def over(top, under):
@@ -100,7 +194,8 @@ def as8(f):
 def cut_rank(here, marks, rank, horses, edge_of, px_per_l):
     """
     `horses`: {key: (the key's picture, its edge as saved, its anchor, the `hide` of its edge or None)}.
-    Returns ({key: (frame, flash, anchor)}, the measures of each key, the frost's box on its take).
+    Returns ({key: (frame, flash, anchor)}, the measures of each key, the frost's box on its take, what was
+    measured of the pieces that stand apart from the muzzle's frost).
     """
     c = marks['cut']
     T = take_piece(here, marks, c['ranks'][str(rank)]['take'])
@@ -181,7 +276,7 @@ def cut_rank(here, marks, rank, horses, edge_of, px_per_l):
         miss_all = np.maximum(np.abs(Bp - Tp).max(-1), np.abs(Ba - Ta)) * 255   # as `err` within the frame
         fa8 = Fc[..., 3]
         frost_only = frost[y0:y1, x0:x1, 3] > 0.5
-        hole = open_middle(fa8)
+        hole = open_middle(fa8, (nostril[0] + pad - x0, nostril[1] + pad - y0), c['holeSearchPx'])
         if hole is None:
             raise SystemExit(f'NOT PROVEN: the frost frame of {key} has no open hole')
         hole_key = (hole[0] + x0 - pad, hole[1] + y0 - pad)
@@ -199,4 +294,4 @@ def cut_rank(here, marks, rank, horses, edge_of, px_per_l):
             seamPixels=int((err > c['seamLevels']).sum()), seamWorstLevels=round(float(err.max()), 2),
         )
         frames[key] = (Fc, flc, [round(anchor[0] + pad - float(x0), 2), round(anchor[1] + pad - float(y0), 2)])
-    return frames, measures, T['box']
+    return frames, measures, T['box'], T['apart']

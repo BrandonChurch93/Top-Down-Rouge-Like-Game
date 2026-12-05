@@ -85,6 +85,58 @@
     "rimPx": 5,
     "note": "the icicles off the chin are not in MU6-1 (the lead, 1:01 PM MT): below row belowY of the frost alone, what an opening by a disc of openPx radius does not keep is taken off; the new border takes the colour of the piece's own blue line, rimPx wide. Told by eye on a grid at 300 percent."
    }
+  },
+  "take 5": {
+   "file": "original/t5_frost.png",
+   "eye": [
+    688,
+    376
+   ],
+   "holeNear": [
+    872,
+    620
+   ],
+   "pieceFromX": 1100,
+   "apart": [
+    {
+     "name": "horns",
+     "onPiece": [
+      1273,
+      393
+     ],
+     "onHead": [
+      749,
+      187
+     ],
+     "reachPx": 140
+    }
+   ]
+  },
+  "take 6": {
+   "file": "original/t6_frost.png",
+   "eye": [
+    685,
+    374
+   ],
+   "holeNear": [
+    872,
+    620
+   ],
+   "pieceFromX": 1100,
+   "apart": [
+    {
+     "name": "crown",
+     "onPiece": [
+      1367,
+      371
+     ],
+     "onHead": [
+      650,
+      152
+     ],
+     "reachPx": 240
+    }
+   ]
   }
  },
  "offer": "take 2",
@@ -114,10 +166,16 @@
   60
  ],
  "cut": {
-  "note": "THE FROST CUT (assets-src/mount-destrier/frostcut.py, called by assets-src/rider/build-rig.py; the lead's ruling of Dec 4, 2026, 1:01 PM MT). ranks: the take a rank is cut from. seeds: where the eye's pupil and the nostril of a horse key are looked for, in the key's own px, told by eye on a grid at 500 percent (STATED); the build then MEASURES each as the middle of the dark paint (darker than keyDarkBelow of 255) within keyReachPx of the seed. padPx: the room about a key in which the frost is laid before its frame is cut. holeWithinPx: how far from the key's nostril the middle of the frost frame's hole may lie, in key px (PICK: under half a pixel of the wide window, where the key is laid at about a quarter of its size). seamLevels: by how many of 255 levels a pixel of the frame laid over the key and its edge may differ from the horse and frost under their one edge (PICK: the rounding of two 8 bit layers). answers: how many alphas between the two exact answers of a pixel are tried (frostcut.py). seamShareOfAWidePixel: a frame laid over a layer cannot hold a half-covered pixel of the union's edge exactly where the horse's own edge is half-covered too; such pixels of a key may together be this share of ONE pixel of the wide window (PICK; tests/world/rider/frost.test.ts reckons the count from the key's px a L and the window's). RAISED from 0.25 to 0.5 on Dec 4, 2026, as a commit of its own before the ranks it is wanted for: the count grows with the length of the horse's own edge that a rank's ice crosses (MEASURED: rank 1 at most 2 px of a key, a muzzle's worth of edge; the frames cut from takes 5 and 6 at most 4 and 5 px, horns, crown and beard crossing it too, where 0.25 allows 4.43); each such pixel is under a seventeenth of a pixel of the wide window. Outside its frame a frame changes nothing, so there the same seamLevels hold (changedOutsideTheFrame, outsideWorstLevels in proof/frost-cut.json): before this commit any difference of half a level counted there, and the union's edge lies a level or two off the horse's own some pixels from the ice (MEASURED on the frames of takes 5 and 6: 5 pixels on 3 frames, at most 3 levels). proofReachL: frost-proof.py stops if a pixel of a still with the frost differs from the still without it further than this from the rider's place on the ground (the head of the rearing horse reaches about 1.5 L up; a sheet's guard, STATED). Nothing here is read by the game.",
+  "note": "THE FROST CUT (assets-src/mount-destrier/frostcut.py, called by assets-src/rider/build-rig.py; the lead's ruling of Dec 4, 2026, 1:01 PM MT). ranks: the take a rank is cut from. seeds: where the eye's pupil and the nostril of a horse key are looked for, in the key's own px, told by eye on a grid at 500 percent (STATED); the build then MEASURES each as the middle of the dark paint (darker than keyDarkBelow of 255) within keyReachPx of the seed. padPx: the room about a key in which the frost is laid before its frame is cut. holeWithinPx: how far from the key's nostril the middle of the frost frame's hole may lie, in key px (PICK: under half a pixel of the wide window, where the key is laid at about a quarter of its size). seamLevels: by how many of 255 levels a pixel of the frame laid over the key and its edge may differ from the horse and frost under their one edge (PICK: the rounding of two 8 bit layers). answers: how many alphas between the two exact answers of a pixel are tried (frostcut.py). seamShareOfAWidePixel: a frame laid over a layer cannot hold a half-covered pixel of the union's edge exactly where the horse's own edge is half-covered too; such pixels of a key may together be this share of ONE pixel of the wide window (PICK; tests/world/rider/frost.test.ts reckons the count from the key's px a L and the window's). RAISED from 0.25 to 0.5 on Dec 4, 2026, as a commit of its own before the ranks it is wanted for: the count grows with the length of the horse's own edge that a rank's ice crosses (MEASURED: rank 1 at most 2 px of a key, a muzzle's worth of edge; the frames cut from takes 5 and 6 at most 4 and 5 px, horns, crown and beard crossing it too, where 0.25 allows 4.43); each such pixel is under a seventeenth of a pixel of the wide window. Outside its frame a frame changes nothing, so there the same seamLevels hold (changedOutsideTheFrame, outsideWorstLevels in proof/frost-cut.json): before this commit any difference of half a level counted there, and the union's edge lies a level or two off the horse's own some pixels from the ice (MEASURED on the frames of takes 5 and 6: 5 pixels on 3 frames, at most 3 levels). proofReachL: frost-proof.py stops if a pixel of a still with the frost differs from the still without it further than this from the rider's place on the ground (the head of the rearing horse reaches about 1.5 L up; a sheet's guard, STATED). apart (of a take, `takes`): a piece of ice that stands apart from the muzzle's frost (the horns of rank 2, the crown of rank 3). The tool's sheet does not keep its distance from the muzzle on the figure of the ice alone (MEASURED on take 5: the middle of the horns 429.0 px above the nostril on the head, 236.0 px above the hole on the ice alone; proof/frost-cut.json, `apart`), so the build finds the piece on the take's own head by the colour of ice (bluer than red by ice.blueOverRed of 255 and its blue at least ice.blueFrom, within reachPx of onHead; onPiece and onHead told by eye on a grid, STATED) and sets the lifted piece there, scaled to the head's. apartWithinPx: how far, in take px, the middle of the set piece's ice may lie from the middle of the head's (PICK: a third of a key's pixel). apartSizeShare: by what share the width and the height of the set piece's ice may each differ from the head's (PICK: the tool draws the piece anew on its figure of the ice alone; MEASURED on take 5, the horns there 1.10 times as broad and 0.91 times as tall as on the head once scaled to the same area; the piece is not stretched to fit). holeSearchPx: a frame's hole is the largest open place whose middle lies within this of the key's nostril, in key px (PICK: about the nostril's own width on a key). Nothing here is read by the game.",
   "ranks": {
    "1": {
     "take": "take 2"
+   },
+   "2": {
+    "take": "take 5"
+   },
+   "3": {
+    "take": "take 6"
    }
   },
   "seeds": {
@@ -229,6 +287,13 @@
   "seamLevels": 3,
   "answers": 33,
   "seamShareOfAWidePixel": 0.5,
-  "proofReachL": 1.6
+  "proofReachL": 1.6,
+  "ice": {
+   "blueOverRed": 35,
+   "blueFrom": 150
+  },
+  "apartWithinPx": 2,
+  "apartSizeShare": 0.15,
+  "holeSearchPx": 12
  }
 }

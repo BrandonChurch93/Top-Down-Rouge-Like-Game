@@ -639,7 +639,7 @@ def main():
     frost_index = {}
     for rank, about in sorted(frost_marks['cut']['ranks'].items()):
         take = frost_marks['takes'][about['take']]['file']
-        cut_frames, measures, take_box = frostcut.cut_rank(MOUNT, frost_marks, rank, horses, edge_of, horse_px)
+        cut_frames, measures, take_box, apart = frostcut.cut_rank(MOUNT, frost_marks, rank, horses, edge_of, horse_px)
         take_rel = os.path.relpath(os.path.join(MOUNT, take), ROOT).replace(os.sep, '/')
         for name, (frame, flash, anchor) in cut_frames.items():
             save(frame, MOUNT, 'frost', f'{rank}-horse-{name}.png')
@@ -647,7 +647,7 @@ def main():
             frost_more.append((f'frost-{rank}-horse-{name}', f'frost/{rank}-horse-{name}.png', anchor, take))
             frost_more.append((f'flash-frost-{rank}-horse-{name}', f'frost/flash-{rank}-horse-{name}.png', anchor, take))
             frost_index[f'frost-{rank}-horse-{name}'] = dict(sheet=take_rel, box=take_box, scale=round(1 / measures[name]['takePxAKeyPx'], 5), sheetSha256=sha(os.path.join(MOUNT, take)))
-        frost_proof['ranks'][rank] = dict(take=take, takeSha256=sha(os.path.join(MOUNT, take)), keys=measures)
+        frost_proof['ranks'][rank] = dict(take=take, takeSha256=sha(os.path.join(MOUNT, take)), **(dict(apart=apart) if apart else {}), keys=measures)
     with open(os.path.join(MOUNT, 'frost', 'index.json'), 'w') as f:
         json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each frost frame (and its white shape `flash-`): the tool\'s untouched take its frost is cut from, that take\'s sha256, the frost\'s box on the take and how much it was scaled.', keys=frost_index), f, indent=1)
         f.write('\n')
