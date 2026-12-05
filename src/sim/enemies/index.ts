@@ -9,7 +9,7 @@
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hudOverGround, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wholeOf } from '../contract/index';
-import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
+import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -19,6 +19,7 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
+import { glamourStage } from './glamour';
 import { shotsCleared, shotsEnded, shotsNoted, shotsOver } from './skirmisher';
 import { blastsCleared } from './sapper';
 import { broodsCleared } from './splitter';
@@ -2509,5 +2510,32 @@ export const enemies: EnemiesModule = {
       // `+ 0`: a pull along an axis would leave a minus zero in the state (plainZeros says why none is kept).
       shared.push = { x: ux * d + 0, y: uy * d + 0, tick };
     }
+  },
+
+  // R89's door (src/sim/contract/modules.ts, EnemiesModule: "the four calls by which a boss's body asks its
+  // land's rule at an inherited attack ... the enemies' side fills them, each rule answering for the bodies
+  // that carry it (a body that carries none is answered as if no rule stood)"; ENEMIES-behaviours.md l.159):
+  // each call hands the boss's body on to the list of the land's rules (rules.ts), with the host a hand of
+  // this module is lent, and gives the list's answer back. No state is kept here: a rule keeps its own on
+  // the body. Which body carries a rule, and what the rule does at a giant, is the rule's own file's.
+  landRuleAim(state: State, ctx: Ctx, body: Enemy, card: string, plain: Vec): Vec | null {
+    return rulesAim(state, ctx, hostOf(state, ctx), body, card, plain);
+  },
+
+  // The answer's word: a rule that began one and is in its step carries the body ('step', the Fae Glamour's,
+  // l.595, read from the rule's own stage on the body); a rule that took the tick with no step yet waits.
+  // The seam's `ready` gives the contract's LaidShape, and a rule reads this module's Laid: every shape of
+  // the first is a shape of the second (a hazard's shape may hold a hole besides), so it is handed as it is.
+  landRuleStart(state: State, ctx: Ctx, body: Enemy, ready: () => readonly LaidShape[] | null): LandRuleStart {
+    if (!rulesStart(state, ctx, hostOf(state, ctx), body, ready)) return 'none';
+    return glamourStage(body) === 'step' ? 'step' : 'wait';
+  },
+
+  landRuleCarry(state: State, ctx: Ctx, body: Enemy): boolean {
+    return rulesStep(state, ctx, hostOf(state, ctx), body);
+  },
+
+  landRuleEnded(state: State, ctx: Ctx, body: Enemy, end: LandRuleEnd): void {
+    rulesEnded(state, ctx, hostOf(state, ctx), body, end);
   },
 };
