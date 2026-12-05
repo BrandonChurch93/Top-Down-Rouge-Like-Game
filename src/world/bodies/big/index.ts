@@ -180,7 +180,7 @@ export interface WaitingLine { readonly look: string; readonly form: string; rea
  * for that pack.
  */
 export const WAITING: readonly WaitingLine[] = [
-  { look: QUARRELMASTER.look, form: QUARRELMASTER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
+  // the Brigand Quarrelmaster left this list on Dec 5, 2026: the pack la1 of main c2535c66 (T48) holds every frame of his part
   { look: BADGER.look, form: BADGER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
   { look: WARCHIEF.look, form: WARCHIEF.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
   { look: STANDARD.look, form: STANDARD.form, why: 'the pack la1 on disk was made before its part stood: it holds none of its frames' },
