@@ -237,8 +237,11 @@ export interface Host {
    * A strike of a body lands on another body (a Sapper's blast, "Heavy to rider and enemies"): the class's
    * damage of the level is dealt to `target`; true when it died of it. The module rules what such a death
    * pays; it calls the dead body's hand (`died`, weapon null) as for a kill.
+   * R113 (src/sim/contract/events.ts, enemyHit.from: "the middle of the blast or of the body that dealt it
+   * on the tick of the hit"): `from` is the blast's middle, where the strike has one; without it the place
+   * is `by`'s; with neither the hit that is told names no place.
    */
-  hurt(target: Enemy, cls: DamageClass, by: Enemy | null): boolean;
+  hurt(target: Enemy, cls: DamageClass, by: Enemy | null, from?: Vec): boolean;
   /** The body dies by its own card (a Sapper at its blast): what it leaves is the module's rule; no `died` is called. */
   perish(e: Enemy): void;
   /** The body leaves the field alive by its own card (a Plunderer that got away): no kill, nothing left. */

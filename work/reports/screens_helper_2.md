@@ -6,6 +6,67 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### MEDALLION 1 (Dec 4, 2026, 4:16 PM MT): the Store's medallion and the Buy prompt's thing were empty; O469's condition held by a test
+
+For the round after t41 (the lead's mails of 2:39, 2:56, 3:20 and 3:27 PM MT). The code is
+`01b6161c889189d9962b641397057b8e093d10a6`; the head handed in adds this report alone. It holds trial/t41
+`19c2c122991fa47588853dd9fd7093ef282a8f51` by the merge a54a4709 (so it holds main; before that merge my branch
+stood on main cf7bb432, which is ahead of the main t41 holds by kit/addenda/026, 028, README.md and
+work/manager/BUILD-57B.md, BUILD-58.md: no code). `src/data/MANIFEST.json` does not move. Over 19c2c122 the
+paths are those five of main, `src/ui/compose.ts`, four files of `tests/ui/binders/` (g2-kit.ts,
+store.test.ts, buy_confirm.test.ts, main_menu.test.ts) and this report.
+
+**The fault, seen by a player (MEASURED by looking at the build of main cf7bb432 with the packs, bound live, in
+the four windows at 100%):** on the Store's weapons tab the medallion beside the stock was an empty ring: no
+picture of the weapon picked (Greatsword, Knight's Lance), though its tile showed the picture and
+`assets/items/<id>.webp` answered 200. The same empty place in the Buy prompt (the thing bought, and the
+medallion under the dim). Cause: `src/ui/compose.ts` drew an item's picture only for a child of a panel
+(`el.picture !== undefined && !top`); in the carried layouts the Store's `preview art <id>` and the Buy
+prompt's `thing art` are elements of their own at the file's top level. My binder set the right picture all
+along (store.test.ts held that); nothing told the painter.
+
+**Red first:** 1ea56f25 holds two tests red by intent (store.test.ts, buy_confirm.test.ts: "a whole picture of
+an item that is an element of its own, in no panel, is told to the painter by the item's file, in every file as
+bound"; MEASURED red there: `expected [] to deeply equal [ 'assets/items/pyre_nova.webp' ]`). **The mend:**
+01b6161c, one clause of `src/ui/compose.ts`, a file of G's, with G's yes (mail of 3:29 PM MT, G's clock): a
+top-level picture whose name is an item's, `contain` and uncropped, carries its `art` on a clear face (no
+stand-in plate); every other top-level picture is not drawn, as before (the Title painting, the rider layer).
+G's R118 touches the same file elsewhere (the icon's `turn`); G mends the merge if they meet.
+
+**Seen after (MEASURED by looking, build of 01b6161c with the packs, the four windows at 100%):** the
+Greatsword and the Knight's Lance stand in the medallion; the lance stands in the Buy prompt's box. The looks'
+tabs are as before: their things have no file among the 54 of `assets/items/`, so their plinth is bare (art
+owed, O78 and the knight's painter).
+
+**O469: closed as NOT OWED, by the lead's ruling of Dec 4, 2026, 3:27 PM MT** ("the lap stands", the lock
+notice over the rider's box on the upright phone), on its condition, now held by a test: main_menu.test.ts,
+"at no Text size, in no family and under no banner, does the notice lie over a control or over words: what it
+laps is art", over every carried and laid file of Main with a lock tip (each door, four families, three Text
+sizes), with its red control (the same notice at its door's place does lap a control and the door's word).
+MEASURED green as the files stand: no file changed for it. **O76: ruled by the same mail** (the art of a
+turned figure is owed by the knight's painter; nothing owed by me now).
+
+**MEASURED on 01b6161c, alone on the machine (nothing beside it), niced:** `npx tsc --noEmit -p .` printed
+nothing. The quick list (tests/ui, tests/app, tests/tools, tests/packs, tests/world/kit, engine-math,
+no-clock), 3:31 to 3:37 PM MT: 216 files, 216 passed; 2,476 tests: 2,473 passed, 0 failed, 1 expected fail,
+2 skipped. `npm run build` exit 0; `node tools/hostcheck.mjs` PASS. The whole `npm test`, 3:39 to 4:15 PM MT
+(2,135.74 s), exit 0: 1,047 files, 1,047 passed, no red file; 16,670 tests: 16,572 passed, 0 failed, 6
+expected fail, 77 skipped, 15 todo. `git diff --name-only origin/main -- research/ references/ game-plan/
+prompts/ PLAN.md` prints nothing. No layout, kit part, style or kit source touched: no register owed.
+
+**PICKS: 1.** `src/ui/compose.ts` (the clause of `el.picture`): the place holds a face of no strength while
+the kit loads the file, so nothing stands there meanwhile, as before the mend (the layouts give a top-level
+picture no plate; SCHEMA.md l.95 says only how the picture lies in its box). To undo: give it the plate of a
+child's picture.
+
+**NOT DONE, and what else the look found (MEASURED by looking at the build of main, 100%; not faults of this
+rev):** the Title painting, the rider and the looks' pictures are stand-ins (art owed); the plinth's turn
+arrows show as owed by O76. Not looked at: Text size 125% and 150% live, the Loadout and the Outfitter live
+(reached only past a level's start), and why 13 carried files of the Loadout tell the painter none of the
+four starter weapons' tile pictures when composed whole (UNKNOWN: a list scrolled out of its window, or a
+fault; mine to read next). My two stamps "3:24 PM" (mail to the lead) and "3:36 PM" (mail to the mapper)
+were typed, not read: the machine's clock read 3:23 PM just after the first.
+
 ### LIMITS 1, the final for the larger trial (Dec 4, 2026, 10:35 AM MT): main c4e49921 merged, the gates' landing
 
 `40fa602d0011f97d2d5961a695f66a9fa554c85c` = ccdb32ad with the landed main c4e49921 (the lead's mail of 10:30 AM

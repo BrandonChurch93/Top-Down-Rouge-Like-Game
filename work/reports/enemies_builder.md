@@ -1,5 +1,65 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 3:31 PM MT. D FROM 1 (agent/enemies-grace, over D GRACE 2 6fed38f9): R113 enemyHit.from at the enemies' senders, R97 enemies.promisedBirths and the director's reading of it, two cases more of the grace
+
+MANIFEST NOT MOVED BY ME (the merges bring main's and the trial's; no path of src/data/ is in a commit of
+mine). For the round after (the lead's landing mail of 2:39 PM MT and the mail of 2:56 PM MT). Code tip
+5118e2025b41cd5b6398d03de38d8960aeaa4829; this report is the one commit over it. It holds main a5415529 and
+trial/t41's head 19c2c122991fa47588853dd9fd7093ef282a8f51 by merges (first aff077ff, the head named at 2:39 PM,
+in 85567465; then 19c2c122 in 5118e202, clean, no path of mine in it).
+
+1. R113, enemyHit.from (src/sim/contract/events.ts, the contract's 94440daa: "the middle of the blast or of the
+   body that dealt it on the tick of the hit ...; a new object, never the request's; absent where the hit has
+   no place, and on every hit whose source is no enemy"). Red 2c3f00d6 (7 of 12 red, measured when it was made and not run again), then three mends:
+   - enemies.damage (9302baa6): `fromOf(hit)` on its two lines that tell a hit, a body's and a part's: the
+     request's `from` where the request says `source: 'enemy'` and names a place, as an object of the event's
+     own; nothing on a foe's hit with no place; nothing on any other hit whatever its request holds.
+   - Host.hurt, H13 (56586f4a): `hurt(target, cls, by, from?: Vec)` in src/sim/enemies/frame.ts. The place is
+     `from`, the blast's middle, where the strike gives one; else the place of `by`, the body that hurt; with
+     neither, none is named. A new object each time. `from` is OPTIONAL, as the frame's later words are (the
+     stand-in hosts of other builders' beds are Host literals).
+   - the Sapper's blast (427b1365): blastBodies hands its `centre` to host.hurt (so a Dead Fuse's blast, where
+     no body is left to have dealt it, still names its place), and names it on its request to boss.damage,
+     `from: { x: centre.x, y: centre.y }`, for the boss's builder to copy to its own event.
+   Tests: tests/sim/enemies/hit-source.test.ts (2 new), hurt-hit.test.ts (a new describe; the fourth case's
+   expects carry `from`), sapper-boss.test.ts (`hitOf(o, raw, by)` with `from`). The contract's own
+   tests/sim/contract/enemy-hit-from.test.ts green beside them.
+   NOT MINE and not done here: boss.damage's copy of the request's `from` to its event (the boss's builder).
+2. R97, promisedBirths (src/sim/contract/modules.ts l.557-570: "The director reads this word and no bag of a
+   body's `ai`"; "absent is 0"). Red 1b1f5df4 (3 red, measured when it was made and not run again: "8 to be 6", "4 to be 6",
+   "undefined to be 0").
+   - the enemies (0403bc3c): `promisedBirths: (state) => promisedBirths(state, null)` on the module: the births
+     the casts that stand have promised and not yet borne; it reads and moves nothing. The bag key `births`
+     stays this module's alone.
+   - the director (c4b5f5a9): its stand-in that read `e.ai['births']` is gone;
+     `ctx.modules.enemies.promisedBirths?.(state) ?? 0`; eventRoom and arrivalsCap take ctx (five call sites).
+     It still imports nothing of the enemies' folder.
+   Tests: tests/sim/enemies/summon-cap.test.ts (a new describe), tests/sim/director/summon-room.test.ts (a new
+   describe, two cases over a stand-in module that speaks a word of its own, so a bag read fails).
+3. THE GRACE, TWO CASES MORE (the lead, 1:19 PM and 2:33 PM MT: "one test each, no hurry"), 54b40fdb, in
+   tests/sim/enemies/grace-freeze.test.ts (7 cases now): an elite's own card (the elite held inside its grace
+   tells later than its twin by the ticks it was held) and a stun (two short holds that both end inside the
+   grace add up). GREEN AS BUILT: no mend under them, so neither was ever red; they pin what D GRACE 2 built.
+4. MEASURED on 5118e202, ALONE on the machine:
+   whole run `nice -n 15 npm test`, 2:56:05 PM to 3:30:57 PM MT (vitest's own start; 2,091.41 s): 1,048 files,
+   1,048 passed, 0 failed; 16,582 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo; exit 0. No red file
+   (tests/world/kit/ui_kit.icon.test.ts green; tests/bots/bar-view.test.ts green, the riders' c07dfdbf is in
+   the trial). Then `npm run build`: exit 0. Beside the run on the machine: reads of files (git log, git diff,
+   rg, sed), this draft under /tmp, the polls of the run's own output; no tsc, no test, no build, no mail, and
+   nothing written in the run's tree.
+   Before it, on 54b40fdb (the same code without the merge of 19c2c122), the quick list 2:49:16 to 2:55:37 PM
+   MT: 165 files, 165 passed; 3,666 passed, 1 skipped, 1 todo, 0 failed. `npx tsc --noEmit`: 0 on 54b40fdb and
+   0 on 5118e202, before the run.
+5. TRAILER: once, last line, on every commit and merge of mine over 6fed38f9 (read by a loop over
+   6fed38f9..HEAD). The loop named two merges that are NOT mine, 7bd8fe39 and f1d75fff (the lords' line, in the
+   trial): the trailer is there once, but git's "# Conflicts:" lines stand after it.
+6. PICKS: 169 in 23 files, as on 6fed38f9; none new.
+7. R117's CLAUSE IS NOT IN THIS SHA, as ruled at 2:33 PM MT: it stands apart on origin/agent/enemies-tick
+   475541722ba9073cae46dd8d6eacabb2af4d3c58 (red b02b5f02, mend 47554172, over 6fed38f9; quick list only, no
+   whole run of mine) for the boss's builder's one union. UNKNOWN to me: whether that union is made.
+8. NOT DONE: R89, O878, ENEMIES 29. No sound sender added or moved (tests/sound/owed.json untouched;
+   owed.test.ts and pairing.test.ts green in the quick list).
+
 ## Dec 4, 2026, 2:32 PM MT. D GRACE 2 (agent/enemies-grace): the arrival grace stands in a Freeze, one reading for every file, the Summoner's child's grace with it, the guard's line and the land rules' sha merged
 
 MANIFEST NOT MOVED. For the round after (the lead's rulings of 1:19 PM and 1:53 PM MT). Code tip

@@ -369,8 +369,8 @@ function promisedBodies(state: State): number {
 
 /**
  * The key of a body's bag under which the births it has promised lie (Host.promise): their places, x then y,
- * a pair a birth. The director reads the count there (its promisedBirths): a stand-in, since the contract
- * holds no word of a promise (asked as R97).
+ * a pair a birth. The bag is this module's alone: the director asks the contract's word for the count
+ * (R97, EnemiesModule.promisedBirths, below) and reads no bag.
  */
 const BIRTHS = 'births';
 
@@ -1877,7 +1877,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
       else e.ai[BIRTHS] = taken.flatMap((p) => [p.x, p.y]);
       return taken;
     },
-    hurt(target: Enemy, cls: DamageClass, _by: Enemy | null): boolean {
+    hurt(target: Enemy, cls: DamageClass, by: Enemy | null, from?: Vec): boolean {
       // A part is broken by the rider alone (ENEMIES-elites.md l.540, "if the rider destroys the planted
       // Chime-Staff"): another body's blast leaves it.
       if (target.owner !== 'enemies' || target.gone || target.hp <= 0 || isPart(target)) return false;
@@ -1888,7 +1888,14 @@ export function hostOf(state: State, ctx: Ctx): Host {
       // `weapon` may be null on such a hit"; the lead's yes of Dec 4, 2026, 10:30 AM MT): the hit is told,
       // of no weapon, with what landed, where the struck body stands. No guard is asked and no kill is
       // told: what such a death pays is `fall`'s.
-      ctx.emit({ type: 'enemyHit', id: target.id, weapon: null, amount: dealt, crit: false, pos: { x: target.pos.x, y: target.pos.y }, source: 'enemy' });
+      // R113 (events.ts, enemyHit.from: "filled by a sender that lands a foe's hit with no request"): the
+      // blast's middle where the strike names one, else the place of the body that hurt; a place of the
+      // event's own. With neither the hit has no place to come from, and none is named.
+      const place = from ?? (by ? by.pos : undefined);
+      ctx.emit({
+        type: 'enemyHit', id: target.id, weapon: null, amount: dealt, crit: false, pos: { x: target.pos.x, y: target.pos.y }, source: 'enemy',
+        ...(place === undefined ? {} : { from: { x: place.x, y: place.y } }),
+      });
       if (target.hp > 0) return false;
       fall(state, ctx, target, true);
       return true;
@@ -1907,6 +1914,17 @@ export function hostOf(state: State, ctx: Ctx): Host {
     };
   }
   return host;
+}
+
+/**
+ * R113 (src/sim/contract/events.ts, enemyHit.from): the place a foe's blow came from, for the event of a hit
+ * this module lands: the request's own `from` where the request says `source: 'enemy'` and names a place,
+ * as a place of the event's own (never the request's object); nothing on a foe's hit with no place, and
+ * nothing on any other hit, whatever its request holds ("there the blow's way is from the knight, as
+ * before, so no event of the knight's hits moves").
+ */
+function fromOf(hit: EnemyHit): { from?: Vec } {
+  return hit.source === 'enemy' && hit.from !== undefined ? { from: { x: hit.from.x, y: hit.from.y } } : {};
 }
 
 /**
@@ -2237,6 +2255,10 @@ export const enemies: EnemiesModule = {
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
   },
 
+  // R97 (src/sim/contract/modules.ts, EnemiesModule.promisedBirths; BUILD-53, point 10 (b)): the births the
+  // casts that stand have promised and not yet borne, one for each place told. It reads and moves nothing.
+  promisedBirths: (state: State): number => promisedBirths(state, null),
+
   spawn(state: State, ctx: Ctx, request: SpawnRequest): Enemy {
     const def = bodyDef(ctx.data, request.body, request.form);
     const maxHp = def.hp * request.hpMult;
@@ -2316,6 +2338,7 @@ export const enemies: EnemiesModule = {
         type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: landed, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y },
         ...(hit.smite === true ? { smite: true } : {}), ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
         ...(hit.source === undefined ? {} : { source: hit.source }),
+        ...fromOf(hit),
       });
       return { dealt: landed, killed: false };
     }
@@ -2359,6 +2382,7 @@ export const enemies: EnemiesModule = {
       // Contract 3, H13 (EnemyHit.weapon: "the event enemyHit then carries `source: 'enemy'` too"): a hit no
       // weapon of the rider dealt says so on the event as on the request; absent when the request has none.
       ...(hit.source === undefined ? {} : { source: hit.source }),
+      ...fromOf(hit),
     });
     const killed = e.hp <= 0;
     if (killed) enemies.kill(state, ctx, e.id, hit.weapon);
