@@ -10,9 +10,9 @@
 // recorded ride. No part of the built site.
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { buildData, buildModules, createSim, viewOf } from '../../../sim/index';
+import { buildData, buildModules, createSim } from '../../../sim/index';
 import { enemyById } from '../../../sim/index';
-import type { InputEvent, LevelId, ReplayFile, Sim } from '../../../sim/index';
+import type { InputBody, InputEvent, LevelId, ReplayFile, Sim } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
@@ -23,6 +23,8 @@ import { CAPE, FLASH_LINE, FROST, SAFETY_RING, installRider, lanceAt, riderPlan 
 import type { Look, Proof } from '../index';
 import type { WorldItem } from '../../../contracts/world';
 import { settingNumber } from '../../../data/index';
+import { pageViewOf } from './page-view';
+import type { PageTeller } from './page-view';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -40,6 +42,8 @@ let inputs = new Map<number, InputEvent[]>();
 let played = 0;
 let steps = 0;
 let door: WorldDoor | null = null;
+/** The word of the next bar's view before each step of a ride of my own (page-view.ts: the app's rule); null where the replay's own start and inputs are played. */
+let telling: PageTeller | null = null;
 /**
  * My own ride with a stop in it (the replay holds none): from the step `at` on, the replay's steering is left
  * out; at `at` the stick is let go, at `again` the replay's last steering before `at` is given anew. Every
@@ -123,6 +127,15 @@ function need(): Sim {
   return run;
 }
 
+/**
+ * THE ONE PLACE OF THIS PAGE THAT STEPS THE RULES: before the step a ride of my own is told the view of the bar
+ * newly ahead, as the app's step() tells a player's run (src/app/core.ts; page-view.ts).
+ */
+function stepped(sim: Sim, given: readonly InputBody[]): ReturnType<Sim['step']> {
+  const told = telling?.(sim.state) ?? null;
+  return sim.step(told === null ? given : [told, ...given]);
+}
+
 const riderLevel = {
   width, height,
   /** Load a replay file: the rules start as the file says; nothing is stepped yet. */
@@ -139,8 +152,14 @@ const riderLevel = {
     // this window has that shape, the file's own start is played. Where it has another, the same inputs are
     // played with this window's own field (`viewOf`), so that the picture has the game's own pixels a L in this
     // window; the ride is then these inputs in this field, not the recorded one, and `field` says so.
+    // THE VIEW OF A RIDE OF MY OWN IS THE APP'S (page-view.ts, tests/world/rider/page-view.test.ts; the lead's order of
+    // Dec 5, 2026, 1:10 AM MT): windowView of this window, the tray's foot and the parts over the field with it, and
+    // the app's word of the next bar before each step. The file's own inputs of a view are another window's: left out.
     const own = Math.abs(file.start.view.w / file.start.view.h - width / height) > SAME_SHAPE;
-    const start = own ? { ...file.start, view: viewOf(width / height, data) } : file.start;
+    const mine = own ? pageViewOf(data, file.start.level, width, height) : null;
+    const start = mine ? { ...file.start, view: mine.start } : file.start;
+    telling = mine ? mine.teller : null;
+    if (own) for (const [tick, list] of inputs) inputs.set(tick, list.filter((i) => i.type !== 'view'));
     run = createSim(start, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     played = 0;
     steps = file.steps;
@@ -151,7 +170,7 @@ const riderLevel = {
     seen.starts.length = 0;
     scene.reset();
     scene.setReduceMotion(reduceScene);
-    return { level: levelId(run.state.meta.level), steps, hz: stepHz(), sameData: file.dataHash === data.hash, fileData: file.dataHash, treeData: data.hash, field: own ? "the window's own (viewOf)" : "the replay's", viewW: start.view.w, viewH: start.view.h };
+    return { level: levelId(run.state.meta.level), steps, hz: stepHz(), sameData: file.dataHash === data.hash, fileData: file.dataHash, treeData: data.hash, field: own ? "the window's own (the app's windowView)" : "the replay's", viewW: start.view.w, viewH: start.view.h };
   },
   /** Step the rules to the step `to` of the replay, the scene ticked with every step's events, as the app ticks it. */
   stepTo(to: number): { step: number; tick: number; end: string | null; enemies: number; hits: number[]; turns: number[]; halts: number[]; starts: number[] } {
@@ -165,7 +184,7 @@ const riderLevel = {
         ...whole.filter((i) => i.type !== 'steer'),
         ...(played === stop.at ? [{ type: 'steer', x: 0, y: 0 } as InputEvent] : played === stop.again && stop.last ? [stop.last] : []),
       ];
-      const report = sim.step(given);
+      const report = stepped(sim, given);
       scene.tick(sim.state, report.events);
       played += 1;
       if (report.events.some((e) => e.type === 'riderHit')) seen.hits.push(played);
@@ -186,8 +205,10 @@ const riderLevel = {
    */
   lordStart(file: ReplayFile, level: string): { level: string; lordAtS: number; wave: number; sameData: boolean } {
     const data = buildData();
-    const own = Math.abs(file.start.view.w / file.start.view.h - width / height) > SAME_SHAPE;
-    const start = { ...file.start, level: level as LevelId, keptAlive: true, firstRun: false, view: own ? viewOf(width / height, data) : file.start.view };
+    // the view: the app's under the first bar of THIS level, in every window (page-view.ts); the file's is another level's
+    const mine = pageViewOf(data, level as LevelId, width, height);
+    const start = { ...file.start, level: level as LevelId, keptAlive: true, firstRun: false, view: mine.start };
+    telling = mine.teller;
     run = createSim(start, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     inputs = new Map();
     const row = data.level(level as LevelId);
@@ -218,7 +239,7 @@ const riderLevel = {
       const due = overlay !== null && sim.state.run.gateTick >= overlay.inputFrom;
       const given: InputEvent[] = !due ? [] : overlay.kind === 'hand' ? [{ type: 'pick', position: 0 } as InputEvent]
         : overlay.kind === 'chest' ? [{ type: 'prompt', prompt: 'chestCollect' } as InputEvent] : [];
-      const report = sim.step(given);
+      const report = stepped(sim, given);
       scene.tick(sim.state, report.events);
       played += 1;
       for (const e of report.events) {
@@ -235,7 +256,7 @@ const riderLevel = {
   on(n: number): { tick: number; overlay: string | null; hits: number[] } {
     const sim = need();
     for (let i = 0; i < n; i++) {
-      const report = sim.step([]);
+      const report = stepped(sim, []);
       scene.tick(sim.state, report.events);
       played += 1;
       if (report.events.some((e) => e.type === 'riderHit')) seen.hits.push(played);
@@ -289,7 +310,7 @@ const riderLevel = {
   after(n: number): { tick: number; gateTick: number; end: string | null; flashingBy: string } {
     const sim = need();
     if (sim.state.run.end === null) throw new Error('the run has not ended: after() steps past an end only');
-    for (let i = 0; i < n; i++) scene.tick(sim.state, sim.step([]).events);
+    for (let i = 0; i < n; i++) scene.tick(sim.state, stepped(sim, []).events);
     return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, end: String(sim.state.run.end.route ?? 'ended'), flashingBy };
   },
   /**
@@ -306,7 +327,7 @@ const riderLevel = {
   /** `n` steps of the rules with no input (a prompt standing, or a run ended), the scene ticked with each. */
   idle(n: number): { tick: number; gateTick: number; overlay: string | null } {
     const sim = need();
-    for (let i = 0; i < n; i++) scene.tick(sim.state, sim.step([]).events);
+    for (let i = 0; i < n; i++) scene.tick(sim.state, stepped(sim, []).events);
     return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, overlay: sim.state.run.overlay === null ? null : sim.state.run.overlay.kind };
   },
   /**
@@ -319,8 +340,8 @@ const riderLevel = {
     const overlay = sim.state.run.overlay;
     if (overlay === null || overlay.kind !== 'revive') throw new Error('no revive prompt stands');
     let waited = 0;
-    while (sim.state.run.gateTick < overlay.inputFrom) { scene.tick(sim.state, sim.step([]).events); waited += 1; }
-    const report = sim.step([{ type: 'prompt', prompt: 'revive', rise } as InputEvent]);
+    while (sim.state.run.gateTick < overlay.inputFrom) { scene.tick(sim.state, stepped(sim, []).events); waited += 1; }
+    const report = stepped(sim, [{ type: 'prompt', prompt: 'revive', rise } as InputEvent]);
     scene.tick(sim.state, report.events);
     return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, waited, revived: report.events.some((e) => e.type === 'revived'), ended: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), safetyUntil: sim.state.rider.reviveSafetyUntil, hp: sim.state.rider.hp };
   },

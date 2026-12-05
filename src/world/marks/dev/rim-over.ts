@@ -44,6 +44,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { RIDER_FORM } from '../../../scenes/level/kinds';
 import { ANY, lookFor, register } from '../../index';
+import { overOwnMark } from './own-mark';
 import { rim, type Box, type RimLine } from './rim';
 
 /** The body that made a mark, as the scene lists it: its id, and the look and the form its painter is named by. */
@@ -214,10 +215,9 @@ export function rimOver(which: RimLine | null, maker: MakerOf | null = null, sho
   makerOf = maker;
   kept.length = 0;
   makers.clear();
-  const stands = lookFor('hazard', ANY, ANY);
-  if (stands === null || stands === overMark) return;
-  built = stands;
-  register('hazard', ANY, ANY, overMark);
+  // One view of a page stands on a mark's line at a time, the last put; under it the game's own (dev/own-mark.ts).
+  const own = overOwnMark(overMark);
+  if (own !== null) built = own;
 }
 
 /** How many rims were laid over the bodies so far. */

@@ -4,8 +4,8 @@
 // Each mend has its red control: the same painter handed what it was handed before the mend.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldShape, WorldSink } from '../../../src/contracts/world';
-import { FLAG } from '../../../src/world/index';
-import { PAINTED, bodyLines, installBodies } from '../../../src/world/bodies/index';
+import { ANY, FLAG } from '../../../src/world/index';
+import { PAINTED, STATUS_FORM, bodyLines, installBodies } from '../../../src/world/bodies/index';
 import { FLASHING_OFF, FLASHING_REDUCED, HIT_LOOK, edgeAndShadow, eliteRim, hitLookOf, iceBlock, lineColour, lineNumber, reducedHitTint, veteranRing } from '../../../src/world/bodies/plan';
 import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf, icedBox } from '../../../src/world/bodies/ice';
 import { frozenOf, regularBody, regularPainter, veteranBit } from '../../../src/world/bodies/regular';
@@ -409,7 +409,10 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
     const named: string[] = [];
     const count = installBodies({ paint: (pack, kind, look, form, painter) => { if (kind === FROZEN_ITEM.kind && look === FROZEN_ITEM.look && typeof painter === 'function') named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every });
     const packs = [...new Set(bodyLines().map((l) => l.pack))];
-    expect(named).toEqual(packs.map((pack) => `${pack} ${FROZEN_ITEM.kind} ${FROZEN_ITEM.look} ${FROZEN_ITEM.form}`));
+    // named for EVERY form: the scene's status item says its body's form (its ask of Dec 5, 2026, 8:30 AM MT),
+    // and the register finds a line of ANY for the form '' as for a body's (thaw.test.ts proves both)
+    expect(named).toEqual(packs.map((pack) => `${pack} ${FROZEN_ITEM.kind} ${FROZEN_ITEM.look} ${STATUS_FORM}`));
+    expect(STATUS_FORM).toBe(ANY);
     // a pack's two lines more: this item and its thaw's (thaw.test.ts)
     expect(count).toBe(bodyLines().length + 2 * packs.length);
     expect(frozenOf({ ...item({ flags: FLAG.stunned }), deadAt: 3 } as WorldItem)).toBe(false);

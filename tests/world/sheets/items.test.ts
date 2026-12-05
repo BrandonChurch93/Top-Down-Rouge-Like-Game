@@ -1,10 +1,11 @@
 // The item icons (OWED O798; pipeline/art/items.mjs inside npm run art): 54 single pictures a screen places
-// by name. Held here: the recipe's 54 are whole and are working picks, not approved; every original is the
+// by name, and the two pick-up pictures the level-up screens place (OWED O1456, the screens' ask of Dec 5,
+// 2026): 56. Held here: the recipe's 56 are whole and are working picks, not approved; every original is the
 // planning record's own file, byte for byte; the planning's rule clears a neighbour's paint and nothing else;
 // the files are the ones the script makes; no layout draws an item larger than its file.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { ITEMS, ROOT, buildItems, checkItems, isolate, readRecipe, webpSize, writeItems } from '../../../pipeline/art/items.mjs';
@@ -21,13 +22,15 @@ const FILE_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 
-type Item = { id: string; kind: string; original: string; from: string; sha256: string; box: [number, number, number, number] | null; join: number | null; status: string };
+type Item = { id: string; kind: string; original: string; from: string; sha256: string; box: [number, number, number, number] | null; join: number | null; status: string; tile?: string };
 type Sheet = { file: string; width: number; height: number; bytes: number; sha256: string; hold?: string };
 
 const WORK = join(ROOT, 'out/work/items-vitest');
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
-const recipe = JSON.parse(readFileSync(join(ROOT, ITEMS.recipe), 'utf8')) as { status: string; alpha_over: number; max: { px: number }; items: Item[] };
+const recipe = JSON.parse(readFileSync(join(ROOT, ITEMS.recipe), 'utf8')) as { status: string; index: { path: string; sha256: string }; alpha_over: number; max: { px: number }; items: Item[] };
 const pack = JSON.parse(readFileSync(join(ROOT, ITEMS.out, ITEMS.json), 'utf8')) as { packer: string; status: string; sheets: Sheet[]; frames: Record<string, { sheet: number; from: string[] }>; memoryBytes: number };
+/** The most bytes read of the planning's index from the commit: a limit of the machine's memory, not an expect of the game. */
+const INDEX_MAX_BYTES = 64 * 1024 * 1024;
 /** The time allowed a test that cuts pictures and writes files, on a machine that also runs the whole set. */
 const SLOW_MS = 120_000;
 const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT }).toString().trim();
@@ -43,12 +46,12 @@ function picture(w: number, h: number, rects: [number, number, number, number, n
 const alphaAt = (img: { width: number; data: Uint8Array }, x: number, y: number) => img.data[(y * img.width + x) * 4 + 3];
 
 describe('the item icons: the recipe', () => {
-  it('names 54 items once each: 18 weapons, 18 evolved, 6 fused, 12 relics', () => {
+  it('names 56 items once each: 18 weapons, 18 evolved, 6 fused, 12 relics, 2 pick-ups', () => {
     expect(readRecipe().faults).toEqual([]);
     expect(new Set(recipe.items.map((i) => i.id)).size).toBe(recipe.items.length);
     const kinds: Record<string, number> = {};
     for (const i of recipe.items) kinds[i.kind] = (kinds[i.kind] ?? 0) + 1;
-    expect(kinds).toEqual({ 'weapon icon': 18, 'evolved icon': 18, 'fused icon': 6, 'relic icon': 12 });
+    expect(kinds).toEqual({ 'weapon icon': 18, 'evolved icon': 18, 'fused icon': 6, 'relic icon': 12, pickup: 2 });
   });
 
   it('names each item by the data\'s own id: a weapon, its evolved form, a fusion, a relic (the screens\' ask, Dec 3, 2026)', () => {
@@ -92,6 +95,22 @@ describe('the item icons: the recipe', () => {
     }
   });
 
+  it('names the two pick-ups as the planning\'s index does: its id, its picture, its box, its join, its tile (OWED O1456)', () => {
+    // The data holds no id for a pick-up's picture; the name a layout uses is the index's own. The index is
+    // the planning record's file: read from the tree where it is written out, else from the commit.
+    const at = join(ROOT, recipe.index.path);
+    const bytes = existsSync(at) ? readFileSync(at) : execFileSync('git', ['show', `HEAD:${recipe.index.path}`], { cwd: ROOT, maxBuffer: INDEX_MAX_BYTES });
+    expect(sha(bytes)).toBe(recipe.index.sha256);
+    const index = JSON.parse(bytes.toString('utf8')) as { pieces: { id: string; kind: string; path: string; box: number[] | null; join: number | null; status: string; tile?: string }[] };
+    const pickups = recipe.items.filter((i) => i.kind === 'pickup');
+    expect(pickups.map((i) => i.id).sort()).toEqual(['pickup_gold', 'pickup_heal']);
+    for (const it of pickups) {
+      const of = index.pieces.filter((p) => p.id === it.id);
+      expect(of, it.id).toHaveLength(1);
+      expect({ kind: it.kind, from: it.from, box: it.box, join: it.join, status: it.status, tile: it.tile }, it.id).toEqual({ kind: of[0].kind, from: of[0].path, box: of[0].box, join: of[0].join, status: of[0].status, tile: of[0].tile });
+    }
+  });
+
   it('says of the whole and of each item that it is a working pick, not approved', () => {
     expect(recipe.status).toMatch(/working pick/);
     expect(recipe.status).toMatch(/not approved/);
@@ -104,8 +123,8 @@ describe('the item icons: the recipe', () => {
 
   it('holds every original as the planning record\'s own file, byte for byte (git\'s own sum of each)', () => {
     const pairs = [...new Map(recipe.items.map((i) => [i.original, i.from])).entries()];
-    expect(pairs).toHaveLength(31);
-    // two calls of git for the 31: the sums of the copies as files, the sums of the record's own in the commit
+    expect(pairs).toHaveLength(33);
+    // two calls of git for the 33: the sums of the copies as files, the sums of the record's own in the commit
     const copies = git('hash-object', '--', ...pairs.map(([original]) => join(ITEMS.part, original))).split('\n');
     const record = new Map(git('ls-tree', '-r', '-z', 'HEAD', '--', ...new Set(pairs.map(([, from]) => from.slice(0, from.lastIndexOf('/'))))).split('\0').filter((l) => l !== '').map((l) => { const [head, path] = l.split('\t'); return [path, head.split(' ')[2]] as [string, string]; }));
     expect(copies).toHaveLength(pairs.length);
@@ -284,7 +303,7 @@ describe('the item icons: what the screens ask', () => {
   const ids = new Set(recipe.items.map((i) => i.id));
   const mineOnly = asked.filter((a) => ids.has(a.id));
 
-  it('finds the layouts\' items, and each of the 54 is asked by a layout', () => {
+  it('finds the layouts\' items, and each of the 56 is asked by a layout', () => {
     expect(mineOnly.length).toBeGreaterThan(recipe.items.length);
     expect([...ids].filter((id) => !mineOnly.some((a) => a.id === id))).toEqual([]);
   });

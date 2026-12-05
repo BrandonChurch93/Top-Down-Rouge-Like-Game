@@ -19,6 +19,7 @@ const ANIMATION = 'game-plan/ENEMIES-animation.md';
 const FEEL = 'game-plan/BALANCE-feel.md';
 const RULINGS = 'game-plan/LEAD-RULINGS.md';
 const SETTINGS = 'game-plan/GAME-PLAN-settings.md';
+const LORDS = 'game-plan/ENEMIES-lords.md';
 /** LR175's sentence of the elite rim: its two lines, and the two proofs it was drawn on, each the px of a body of the Elite's length. */
 const RIM = /use the LR70 elite rim as LR202 draws it by code: a (\d+) px gold `(#[0-9A-Fa-f]{6})` line round the body with a (\d+) px dark `(#[0-9A-Fa-f]{6})` line outside it\. The two proofs measure (\d+) desktop and (\d+) upright phone px before the rim/;
 
@@ -58,6 +59,13 @@ const READS = [
   // the level a veteran is from is the data's own setting `elite_veteran_from_level` (O173): plan.ts reads it there
   // the one colour the plan itself names for ice on a body (the body test's sentence of the alternate palettes)
   ['ice_rgb', SETTINGS, /their bright motion colours \(`(#[0-9A-Fa-f]{6})`, `#[0-9A-Fa-f]{6}`\) sit on ice and sand bodies by design/, 'rgb', true],
+  // a lord's keys in time (ENEMIES-lords.md, Phases; End states; Card settings and key poses): lord.ts
+  ['lord_gate_key_every_s', LORDS, /Use the three per-gate keys below at 0\.00, ([\d.]+) and [\d.]+ s/, 's'],
+  ['lord_death_key_every_s', LORDS, /play its six death keys at 0\.00, ([\d.]+), /, 's'],
+  ['lord_recovery_key_2_pct', LORDS, /For plain use keys at 0%, (\d+)% and \d+% of its duration/, '%'],
+  ['lord_recovery_key_3_pct', LORDS, /For plain use keys at 0%, \d+% and (\d+)% of its duration/, '%'],
+  ['lord_open_key_2_pct', LORDS, /breathe through its second key at (\d+)%, and pick up toward guard at \d+%/, '%'],
+  ['lord_open_guard_pct', LORDS, /breathe through its second key at \d+%, and pick up toward guard at (\d+)%/, '%'],
   ['enemy_contact_shadow_w_L', FEEL, /apply the same neutral dark edge .* soft contact shadow \(([\d.]+) L × [\d.]+ L, up to \d+%, [\d.]+ L feather\) in code/, 'L'],
 ];
 

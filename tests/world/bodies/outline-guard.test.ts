@@ -31,9 +31,16 @@ const strength = Number(settings['edge_ivory_strength']?.value);
 
 /**
  * THE SHORT NAMED LIST (the order's (b)): a part that holds cut keys and carries no baked outline frames ON
- * PURPOSE, with its reason. Empty today: every part found with cut keys has its outline baked.
+ * PURPOSE, with its reason.
+ * A NAME WHOSE PART IS NOT IN THE TREE is neither red nor silent: the check PRINTS it (the lead's condition of
+ * Dec 5, 2026, 9:15 AM MT), so that a stale name is seen by whoever reads the run. A named part that stands in
+ * the tree must be bare, as before.
  */
-const NONE_ON_PURPOSE: Readonly<Record<string, string>> = {};
+const NONE_ON_PURPOSE: Readonly<Record<string, string>> = {
+  // Castellan Vane's pike wall (the knight's painter's part; the sheets' builder's ask of Dec 5, 2026, 9:12 AM MT,
+  // its painter's yes of 9:16 AM MT, the lead's of 9:15 AM MT): kind `solid`, look `la1_castellan_vane_pikes`.
+  'body-la1-castellan-vane-pikes': 'a wall of pikes the floors\' builder lays (the scene\'s item solid, a barrier) and no body: no outline is baked on it, by its painter\'s choice',
+};
 
 const faults = (frames: readonly OutlineFrame[]): string[] => frames.filter((f) => f.unread !== undefined || f.paleLaid > 0 || f.laid === 0).map((f) => (f.unread !== undefined ? `${f.at}: not read (${f.unread})` : f.laid === 0 ? `${f.at}: no outline laid` : `${f.at}: ${f.paleLaid} pale px (${f.pale} opaque)`));
 const line = (what: string, s: ReturnType<typeof sumOf>): string => `outline guard: ${what}: ${s.parts} parts, ${s.frames} outline frames, ${s.laid} px laid, ${s.opaque} opaque, pale ${s.pale} opaque and ${s.paleLaid} laid, in ${s.framesWithPale} frames`;
@@ -67,8 +74,12 @@ describe('every baked outline frame of assets-src/, by discovery', () => {
     expect(bare.filter((p) => NONE_ON_PURPOSE[p] === undefined)).toEqual([]);
     // the list holds no part that is not bare, and no empty reason
     for (const [part, why] of Object.entries(NONE_ON_PURPOSE)) {
-      expect(bare, `${part} is on the list and carries outline frames, or is no part`).toContain(part);
       expect(why.trim().length, `${part}: no reason`).toBeGreaterThan(0);
+      if (!parts.some((p) => p.part === part)) {
+        console.info(`outline guard: NAMED AND NOT IN THE TREE: ${part} stands on the list of parts without an outline on purpose, and assets-src/ holds no such part (${why})`);
+        continue;
+      }
+      expect(bare, `${part} is on the list and carries outline frames`).toContain(part);
     }
   });
 });

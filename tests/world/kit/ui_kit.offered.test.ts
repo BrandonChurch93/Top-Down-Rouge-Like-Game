@@ -18,7 +18,7 @@ type Element = { name?: string; part?: string; note?: string; stroke_w?: number;
 const READS_MS = 60_000;
 
 /** The offered names, each with the kind the lead ruled for it (7:47 and 7:57 AM MT). */
-const KINDS: Record<string, string> = { 'chest.front.closed': 'piece', 'chest.front.open': 'piece', 'divider.arm': 'plate', 'divider.star': 'piece', 'well.art.field': 'frame', 'well.art.field.chosen': 'frame', 'well.art.field.locked': 'frame' };
+const KINDS: Record<string, string> = { 'button.seat': 'piece', 'chest.front.closed': 'piece', 'chest.front.open': 'piece', 'divider.arm': 'plate', 'divider.star': 'piece', 'well.art.field': 'frame', 'well.art.field.chosen': 'frame', 'well.art.field.locked': 'frame' };
 /** The field and its two states (the lead's word of Dec 4, 2026, 7:47 AM MT: "The states of the field (chosen, locked) after it"), each with the kit's own tile it is the nine slices of. */
 const FIELDS: Record<string, string> = { 'well.art.field': 'well.art', 'well.art.field.chosen': 'well.art.chosen', 'well.art.field.locked': 'well.art.locked' };
 /** The word every one of them is registered by. */

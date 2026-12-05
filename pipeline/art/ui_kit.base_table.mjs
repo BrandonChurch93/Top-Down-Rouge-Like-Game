@@ -21,7 +21,7 @@
 // Reads no clock and no random number.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { LAYOUTS, OVER_A_RUN, RIDE_OVER, ROOT, SRC, EVERY_STOOD_FOR, build, iconName, roledOf, sizeOf } from './ui_kit.mjs';
+import { LAYOUTS, OVER_A_RUN, RIDE_OVER, ROOT, SRC, EVERY_STOOD_FOR, build, iconName, picturesOf, roledOf, sizeOf } from './ui_kit.mjs';
 import { HOW, KINDS, drawsOf } from './ui_kit.base_draws.mjs';
 
 const OUT_FILE = 'BASE-TABLE.md';
@@ -105,7 +105,8 @@ async function table(root = ROOT) {
   /** file to { rows, hold, why (built_into, awaited_by) } */
   const of = new Map();
   for (const [name, row] of Object.entries(parts)) {
-    for (const file of [row.file, row.well_mask]) {
+    // A row's pictures: its own, the shape of its well, and its rim and grown shape (ui_kit.mjs, `picturesOf`).
+    for (const file of picturesOf(row)) {
       if (!file) continue;
       const f = of.get(file) ?? { rows: [], hold: row.hold, built: new Set(), awaited: new Set(), from: row.from };
       f.rows.push(name);
@@ -133,7 +134,7 @@ async function table(root = ROOT) {
           const to = typeof state === 'string' ? parts[name].states?.[state] : undefined;
           const row = to && parts[to] ? parts[to] : parts[name];
           const floor = name === stood && row.kind === 'frame' && row.fixed !== true && e.floor !== false ? parts[typeof e.floor === 'string' ? e.floor : row.floor] : undefined;
-          for (const file of [row.file, row.well_mask, floor?.file]) {
+          for (const file of [...picturesOf(row), floor?.file]) {
             if (!file) continue;
             const w = named.get(file) ?? {};
             (w[when] ??= new Set()).add(screen);

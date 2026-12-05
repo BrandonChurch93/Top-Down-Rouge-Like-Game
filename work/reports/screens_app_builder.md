@@ -1,3 +1,53 @@
+## O1662: ONE CUE ON A GOING (the gold chevron under the lesson's plate on the iPad at the first boss's lesson), over the held child ba34075e. Written 4:16 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves (src/ui/edge-marker.ts and src/app/game.ts alone): no sha owed to the sheets' painter.
+
+HOLDS: ba34075ef3b300cb22b346191f12b416c31e4a54 (the held child on main c2535c66, taken for T49), then the red 6f86a4f8fa9ccc2c43476b302871a89989635727, the cure b51d029ff253a8f9a95ea29f57bd621a705dd445, then this report. No merge. MEASURED by `git merge-tree --write-tree`: it joins eb3c21d1 (the view's choice, taken for T49) and 972cabe0 with no conflict.
+
+THE ROW NAMED. SEEN and MEASURED on the built page (window ipad, level 6 of land 1 ridden by the page's own controls with the knight kept alive, the first boss's lesson `teach_captions/teach_first_boss` from tick 12625):
+- THE GOLD CHEVRON IS THE SCENE'S: the going cue of the elite that withdrew at the warning (id 787), drawn in the field under his body as he rides off by the bottom edge. `window.showcase.gamePng({ interface: false })` at tick 12665 holds it; the field lies under every piece of the HUD, so he and his chevron pass under the lesson's plate (ticks 12745 to 12775). That is the picture's order, not a marker of the app's under a plate.
+- THE FAULT WAS BESIDE IT: the app's own square for the same elite (src/ui/edge-marker.ts `withdrawCues`, the dim square with the arrow, stood over the plate by the foot's rule of 10:43 AM) stood on the border at the same time: two cues on one body. The contract says one (src/contracts/level-scene.ts, `cuedBodies`: "an elite coming on; one soon going off where the scene lists its cue at the edge ... lays none on a body named here"; the lead's YES of Dec 4, 12:30 AM MT, on the scene's ask (e)). The app took the scene's names for a coming alone (my commit 650a2989 of Dec 4); the going's half was never built on my side.
+
+RED FIRST: 6f86a4f8f, tests/ui/going-cued.test.ts alone. MEASURED on ba34075e's src: 4 failed of 4 (`npx vitest run tests/ui/going-cued.test.ts`). On the cure: 4 passed of 4.
+
+THE CURE: b51d029ff.
+- src/ui/edge-marker.ts `withdrawCues(form, state, lay, leaving, stripShare?, cued = [])`: an elite the scene names has no square; when the scene names him no more his square stands again where it stood.
+- src/app/game.ts: the scene's names are read once a drawing (`cuedOf(scene)`) and given to the arrows and to the squares alike.
+
+BEFORE AND AFTER, MEASURED (`/tmp/o1662/drive.mjs`, the same ride on the dist of ba34075e and of b51d029f, stills by `window.showcase.gamePng()`; sheet `o1662-before-after--main-c2535c66-ipad.png`, 2,351,205 B, mailed, not committed; proof beside it): at ticks 12625, 12665, 12705 and 12745 the two stills differ in 6,473 to 6,478 px of the crop, all inside one box of 82 x 82 px, the square's (it is gone while the scene cues him); at tick 12765 the two stills are the same file (sha256 1c9cfd4389518d0d...): the scene names him no more and the square stands again. So the scene DID name him at those ticks: the wire in game.ts is seen working on the page.
+
+MEASURED on b51d029f (the run alone on this machine: started 3:58 PM MT, nothing beside it but reading):
+- `npx tsc --noEmit`: 0.
+- `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`: 464 files, 464 passed, 0 failed; 6,822 passed, 0 failed, 2 expected fail, 43 skipped; 1,018 s. No red file.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT RUN: the whole npm test, and the whole page check on this sha (it could not end before 4:45 PM, so by the lead's word of 4:01 PM this is for T50, where it rides the page check of the sha that joins it).
+- Free space after the run: 2.1 G of 25 G (`df -h`).
+
+PICKS: none new.
+
+NOT DONE, said as it is:
+- The wire's one line in src/app/game.ts is held by no test of the page check: it is MEASURED once by the drive above. A played check would ride three and a half minutes of a level a window.
+- Only the iPad was ridden. The other three windows are held by tests/ui/going-cued.test.ts alone.
+- The elite and his chevron still pass UNDER the lesson's plate: the field is under the HUD. If the plate should yield to a body as the slots do, that is a ruling, not built.
+
+## THE HELD CHILD ON MAIN c2535c66 (T48): THE WHOLE RUN AND THE PAGE CHECK. Written 2:58 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json MOVES ONLY AS MAIN's (the merge brings main's; no line of mine touches it). No layout, kit part or style moves by my lines: no sha owed to the sheets' painter.
+
+HOLDS: the held child 06f75aa19b01cb56d45dd713416a4e80cd192335 and main c2535c667522c30a533a7c697ab913909764f26d by the merge a77dc24d2e7b2c782d9a199d00b49ae89dac7130 (a merge, no rebase, no force; the trailer on it), then this report alone. One conflict, src/ui/compose.ts, the push of a shape: main's `line` and my `rect: laidIn` and `turn: turnBy` are both kept.
+
+THE WHOLE RUN, on a77dc24d, niced, one chain (npm test, npm run build, npm run hostcheck -- --no-build, node tests/app/page-check.mjs), 1:22:29 PM to 2:57:24 PM MT. ALONE AS TO RUNS: no test, no build and no browser of mine ran beside it. SAID AS IT IS: beside it I read files with git show, fetched twice, pushed once and wrote mails.
+- MEASURED `npm test`: exit 1. The plan's values and tsc passed (vitest ran after them). vitest: 1,377 files, 1,376 passed, 1 failed; 22,562 tests: 22,440 passed, 1 failed, 6 expected fail, 100 skipped, 15 todo; 3,669.44 s.
+- THE ONE RED FILE: tests/world/kit/ui_kit.portraits.test.ts (the kit's, new on main), 1 of its 6 tests: `ENOENT ... references/approved/MANIFEST.sha256`. My sparse clone did not hold that file (the standing rule: never all of references/). It is a fault of my clone, not of the tree: with that ONE file checked out (one line added to .git/info/sparse-checkout) MEASURED `npx vitest run tests/world/kit/ui_kit.portraits.test.ts` alone on the same tree: 1 file passed, 6 of 6 tests.
+- MEASURED `npm run build`: exit 0 (built in 4.25 s).
+- MEASURED `npm run hostcheck -- --no-build`: exit 0; its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- MEASURED the whole page check (`node tests/app/page-check.mjs`, every case): exit 0, `page-check: all passed`, 659 lines PASS, 0 FAIL, 2:24:05 PM to 2:57:24 PM MT.
+- MEASURED free space after it: 2.7 G of 25 G (`df -h /home/user`).
+
+PICK, named again (1): the loan's `Found` stays beside `Held` (src/ui/binders/level_up.ts `tagsOf`; game-plan/GAME-PLAN-text.md l.145).
+
+NOT DONE: the before and after crop was made on main 1fe21cdc and is not made anew on c2535c66. Not run: the whole run a second time with the one file in place (the one file was run alone).
+
 ## THE HELD CHILD: A HELD CARD WEARS `Held` IN THE PLACE OF `New` (the lead's ruling of Dec 5, 12:46 PM MT; game-plan/GAME-PLAN-text.md l.145), over agent/screens-t49 64aff6bb. Written 1:14 PM MT, Dec 5 (clock read).
 
 src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves (the one src file is src/ui/binders/level_up.ts): no sha owed to the sheets' painter.

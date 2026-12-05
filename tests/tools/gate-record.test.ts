@@ -3,7 +3,7 @@
 // and the probe that rides a part of a record again.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -29,6 +29,7 @@ const made = (over: Record<string, unknown> = {}) => makeRecord({
   kind: 'tests', maker: 'scaffold_builder', commit: COMMIT, tree: TREE, dirty: false, dataHash: DATA, node: 'v20.20.2', made: 'Dec 5, 2026, 3:10 AM MT',
   commands: [{ words: WORDS[0], code: 0, lastLine: 'JSON report written', seconds: 2308.2, began: 'Dec 5, 2026, 2:31 AM MT', ended: 'Dec 5, 2026, 3:10 AM MT' }],
   files: [{ path: REPORT, bytes: bytes('{"testResults":[]}') }, { path: 'print/0.txt', bytes: bytes('M7: 47 screens\n') }],
+  riddenWith: { GIT_NO_LAZY_FETCH: '1' },
   ...over,
 });
 const text = (r: unknown) => `${JSON.stringify(r)}\n`;
@@ -115,6 +116,42 @@ describe('a handed record stands, or the line fails', () => {
 
   it('names every fault of a record, not the first alone', () => {
     expect(ask(made({ tree: 'b'.repeat(40), dataHash: 'e'.repeat(64), dirty: true })).faults.length).toBe(3);
+  });
+});
+
+describe('what the gate\'s rides and a record\'s runs are ridden with', () => {
+  // The closing gate of Dec 5, 2026 (main 5c604899, 7:22 AM MT) rode with GIT_NO_LAZY_FETCH=1 exported by its
+  // launcher and read M1 FAIL by nine tests that every whole run without the word had passed: a run is the
+  // gate's run only with the word, so the gate and the maker set it themselves and a record says so.
+  it('rides every run with GIT_NO_LAZY_FETCH=1 whatever the caller exports, without colours, and keeps a run\'s own variable', () => {
+    expect(rec.RIDDEN_WITH).toEqual({ GIT_NO_LAZY_FETCH: '1' });
+    expect(rec.rideEnvOf({ PATH: '/bin' })).toEqual({ PATH: '/bin', NO_COLOR: '1', FORCE_COLOR: '0', GIT_NO_LAZY_FETCH: '1' });
+    expect(rec.rideEnvOf({ PATH: '/bin', GIT_NO_LAZY_FETCH: '0' }).GIT_NO_LAZY_FETCH).toBe('1');
+    expect(rec.rideEnvOf({}, { SOUND_DEEP: '1' })).toMatchObject({ SOUND_DEEP: '1', GIT_NO_LAZY_FETCH: '1' });
+    expect(rec.riddenWithWords(rec.RIDDEN_WITH)).toBe('GIT_NO_LAZY_FETCH=1');
+    expect(rec.riddenWithWords(undefined)).toBe('nothing');
+  });
+
+  it('a record says what its runs were ridden with, and one made without the word does not stand', () => {
+    expect(made().riddenWith).toEqual(rec.RIDDEN_WITH);
+    expect(ask(made()).faults).toEqual([]);
+    const fault = (says: string) => `the record's runs were not ridden with GIT_NO_LAZY_FETCH=1, as the gate's own are (the record says: ${says})`;
+    expect(ask(made({ riddenWith: undefined })).faults).toEqual([fault('nothing')]);
+    expect(ask(made({ riddenWith: {} })).faults).toEqual([fault('nothing')]);
+    expect(ask(made({ riddenWith: { GIT_NO_LAZY_FETCH: '0' } })).faults).toEqual([fault('GIT_NO_LAZY_FETCH=0')]);
+    // What a run was ridden with beside the word is said and is no fault.
+    expect(ask(made({ riddenWith: { GIT_NO_LAZY_FETCH: '1', CI: 'true' } })).faults).toEqual([]);
+  });
+
+  it('is wired: the gate\'s steps and the maker\'s runs take their environment from the one function', () => {
+    const src = (file: string) => readFileSync(join(import.meta.dirname, '..', '..', file), 'utf8');
+    const gateSrc = src('tools/gate.mjs');
+    const runWords = gateSrc.slice(gateSrc.indexOf('function runWords('), gateSrc.indexOf('const run = (script)'));
+    expect(runWords).toContain('rideEnvOf(process.env, env)');
+    const maker = src('tools/gate-record.mjs');
+    expect(maker).toContain('const env = rideEnvOf(process.env)');
+    expect(maker).toContain('riddenWith: RIDDEN_WITH');
+    expect(maker).toContain('holdForRides(');
   });
 });
 

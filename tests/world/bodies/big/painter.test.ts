@@ -234,7 +234,7 @@ describe('the two doors of the big bodies', () => {
       ['la3', 'enemy_la3_giant_bog_drowned', 'giant'], ['la3', 'enemy_la3_giant_marsh_leech', 'giant'], ['la3', 'enemy_la3_giant_mire_troll', 'giant'],
       ['la4', 'enemy_la4_giant_sand_skitterer', 'giant'], ['la4', 'enemy_la4_giant_jackal_raider', 'giant'], ['la4', 'enemy_la4_giant_sandstone_golem', 'giant'],
       ['la5', 'enemy_la5_giant_frost_draugr', 'giant'], ['la5', 'enemy_la5_giant_snow_stalker', 'giant'], ['la5', 'enemy_la5_giant_glacial_ram', 'giant'],
-      ['la1', 'enemy_la1_brigand_quarrelmaster', 'boss']]);
+      ['la1', 'enemy_la1_brigand_quarrelmaster', 'boss'], ['la1', 'enemy_la1_powder_badger', 'boss']]);
     for (const line of LINES) expect(typeof line.painter(every)).toBe('function');
   });
   it('names to the game every line but those that wait for their pack, each with its reason', () => {

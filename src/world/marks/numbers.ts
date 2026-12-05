@@ -4,7 +4,7 @@
 // (kit/REQUESTS.md R31). What stands only in research/round6/tools/mark_paint.py (the shockwave's law, the
 // band's material, the cue's arcs, the ring's ticks) and what is measured off an approved picture stays
 // below once each, as a PICK with its file and line.
-import { planTable, proseNumber, settingFlag, settingNumber, settingWord, views } from '../../data/index';
+import { kitCardNumber, kitNumber, planTable, proseNumber, settingFlag, settingNumber, settingWord, views } from '../../data/index';
 
 /** The four colours of a danger palette (GAME-PLAN-settings.md l.195 on, the table `danger_mark_palette`). */
 export interface DangerPalette {
@@ -76,6 +76,13 @@ export interface PaintNumbers {
   readonly washClimb: number;
   /** The strength of `Core stroke` in the filled part of a front, laid over the wash. */
   readonly coreStrength: number;
+  /**
+   * The strength of `Core stroke` in a lingering patch's stripes. PICK 36 (GAME-PLAN-settings.md l.137: "a
+   * patch's stripes are `Core stroke` at 0.82 strength", by its name of the data): the plan's own, in both
+   * looks. The approved look's lower strength (FILL_STRENGTH) was MEASURED off the approved FX6-3's whole
+   * fill; no approved picture shows a patch, and a stripe is a line between plain gaps, not a fill.
+   */
+  readonly stripeStrength: number;
   /** The brightening of a lane's fill toward its head: how far behind the head it starts, in L, and its strength at the head. */
   readonly glowReachL: number;
   /**
@@ -233,6 +240,7 @@ export function paintNumbers(highlightAttacks?: boolean, markPalette?: string): 
     washFrom: (washFrom + (highlight ? proseNumber('highlight_mark_fill_add_pct') : 0)) / PER_CENT,
     washClimb: (proseNumber('mark_fill_release_pct') - washFrom) / PER_CENT,
     coreStrength: approved ? FILL_STRENGTH : proseNumber('core_stroke_strength'),
+    stripeStrength: proseNumber('core_stroke_strength'),
     glowReachL: GLOW_REACH_L,
     glowShare: GLOW_ROUND_SHARE,
     glowMost: approved ? GLOW_MOST : GLOW_PLAN,
@@ -334,10 +342,404 @@ export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner
 // (hole.ts, `sharp`), so that long thin pieces meet side to side and not corner to side.
 export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, lap: 1 / 8, lapMost: 4 } as const;
 
+// THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;
+// the outline and stripes hold"; GAME-PLAN-settings.md l.136: the fixtures "are those of
+// research/round6/tools/mark_paint.py (function `fixture`): ... a lingering patch's stripes and draining arc.
+// ... an angle is not changed. What the fixture keeps at a set distance from the shape's edge keeps that
+// distance, in L, from the painted outline. A glyph's own size ... and every line weight are not scaled").
+// PICK 34 (mark_paint.py l.325 to l.329, fixture FX8-4: "for x in np.arange(-1.0, 1.05, .18): s.line([(x - .39,
+// .61), (x + .39, -.61)], 5, s.dd, 1)" and "s.arc(.44, 270, 270 + 360 * (1 - t), p, s.td)" on a card
+// "s.disk(.60)"; l.35, DARK_PX = 6): the numbers below stand in no table of src/data, so they are typed here
+// once, each the fixture's own.
+//   `runX`, `runY`: the way a stripe runs (y down the screen), the fixture's line from its first end to its second.
+//   `stepL`: from one stripe to the next along x, in L (not scaled: a bigger patch wears more stripes).
+//   `lineOfDark`: a stripe's width, 5 px where the dark edge is 6 px, said as a share of the dark edge's plain
+//     width so that it holds the same floor in points of the screen; never over half the pitch across the
+//     stripes, so that a patch seen from far is still striped.
+//   `arcInsetL`: the outer side of the draining arc's pale line lies so far inside the painted outline (the
+//     fixture's 0.60 - 0.44 inside its card's edge); never on the two edges nor their surround.
+//   `word`: the item's `mark` that says a live round mark is lingering ground. MINE UNTIL RULED (the lead's
+//     ruling of Dec 5, 2026, 3:56 AM MT, point 2: "the scene's and the contract's builders settle between
+//     them whether the card's word comes by R71's field or by the scene's item"; point 3: "a dev lay that
+//     hands the word by hand"): no builder writes it yet, so nothing of the game is painted as a patch.
+// PICK 35 (no line of the plan says where a patch's stripes begin; the fixture's lie about its own card's
+// middle): the stripes lie on ONE lattice of the ground, its lines through the ground's own origin, so that
+// the patches of one cast, which overlap by the outset (card M3, ENEMIES-bosses.md l.336: four rings "1.4 L
+// apart" of radius 0.7 L), wear stripes that meet and no stripe is laid beside another's in the overlap. To
+// undo: the lattice about each patch's own middle, in `paintPatch` (paint.ts).
+export const PATCH = { word: 'patch', runX: 0.78, runY: -1.22, stepL: 0.18, lineOfDark: 5 / 6, arcInsetL: 0.16 } as const;
+
+// THE FUSE MARKS of the Great Barrel (card Bo4, game-plan/ENEMIES-bosses.md l.409: "one Landing ring of
+// radius 3.5 L around the spot where the barrel is set; three fuse marks on its rim burn down one after
+// another, 0.8 s each, so the rider can count"; l.1206 "Great Barrel: the three fuse marks on the ring's
+// rim"; game-plan/boss-cards/LA1-borderland-keep.md l.90 "One large Landing ring with three fuse marks burning
+// in turn"). How many they are and how long each burns are the card's, read by name (`fuseCard`, below).
+// PICK 39 (no fixture of mark_paint.py and no approved picture draws a fuse mark; the plan's nearest words
+// are the Lit Fuse's ring, ENEMIES-behaviours.md l.281: "outer outline stays fixed while an inner line grows
+// and a bright bead runs along the rim", and the lingering patch's arc, l.55, mark_paint.py l.329: time left
+// is a pale arc inside the rim that stands from 12 o'clock clockwise and drains from its far end back):
+// the marks are that one arc parted into as many equal pieces as the card counts, so each is a pale line in
+// its dark surround along the rim, and they burn as that arc drains: the last clockwise first, each from its
+// far end back to its near end, a bead at the burning end. The whole footprint, its wash, its filling front
+// and its two edges stay the Landing ring's own (way B), so the fuses add a count and take nothing away.
+//   `word`: the item's `mark` that says a round mark's tell wears them. MINE UNTIL RULED, as PATCH.word is:
+//     no builder writes it yet, so nothing of the game wears a fuse mark.
+//   `card`: the kit card whose Tell names their count and the time of each.
+//   `insetL`: the middle of their line lies so far inside the painted outline. PICK 42 (the lead's ruling of
+//     Dec 5, 2026, 5:11 AM MT on the first sheet: "set a little further in", with no number): a third again
+//     of where the Landing ring's own fixture keeps its rim notch (mark_paint.py l.290 to l.292, fixture
+//     FX6-6: "s.disk(1.35)" and "s.arc(1.11, 259, 281, p, s.td)", an arc 0.24 inside its card's edge;
+//     GAME-PLAN-settings.md l.136: "What the fixture keeps at a set distance from the shape's edge keeps that
+//     distance, in L, from the painted outline"), where the marks of the first sheet stood and read as the
+//     rim's line laid twice. To undo: 0.24.
+//   `gapDeg`: the bare rim between two marks, from cap's tip to cap's tip, in degrees (mark_paint.py l.294,
+//     fixture FX6-6, the Landing ring's three ticks stand 17 degrees apart: "for da in (-17, 0, 17)"); the
+//     first gap lies about 12 o'clock. An angle, as the fixtures' are: three long lines, never the short
+//     segments of a neutral cue.
+// THE SECOND LOOK (the same ruling: "THE THREE LONG ARCS STAY ... with four mends": "(i) the mark is a CORD,
+// not a line: about twice as broad as the rim's pale line and set a little further in, marked as a cord in a
+// way that reads at 100 percent in the wide window (a twist of slanted stitches if it reads there; the
+// breadth alone if nothing does). Its dark surround stays whole along a mark, so it is never the harmless
+// ring's parted line. (ii) The ash is the faintest thing on the ring: a third as broad, half strength, so
+// the eye counts what is left. (iii) The bead at least 0.12 L across, a pale core in its dark surround, a
+// short pale flare behind it. (iv) Round caps at a mark's ends."):
+//   `cordOfPale`: the cord's pale, in rim's pale lines broad (the ruling's "twice").
+//   `stitchStep`, `stitchOfCord`, `stitchDeg`: the cord's stitches, PICK 43 (the ruling names a twist of
+//     slanted stitches and no measure of one): a dark slant across the cord's pale every so many cord's
+//     breadths along it, so broad a share of the cord's breadth, at so many degrees to the cord's line;
+//     counted from the mark's near end, so that a stitch stays where it is while the mark burns. 0 for
+//     `stitchStep` is the ruling's other way: the breadth alone.
+//   `ashOfCord`, `ashStrength`: a burnt mark's ash: so broad a share of the standing cord with its surround,
+//     at so strong a share of the dark edge's colour (the ruling's "a third as broad, half strength").
+//     PICK 44: the ruling does not say a third of what; of the standing mark's whole breadth, which is what
+//     the eye sets it against. A third of the first sheet's ash would be a quarter narrower.
+//   `beadMinL`: the bead's pale core is no less than this across (the ruling's "at least 0.12 L").
+//   `beadOfCord`: the bead's pale core across, in cord's pales broad. PICK 45 (the ruling names the least;
+//     the first sheet's core was that least, 0.12 L across at the stills' size, and its fault B2 was that
+//     the ash outweighed it): two and a half cords, so that it stands clear of the cord with its surround.
+//   `flareOfBead`: the pale flare behind the bead reaches so many bead's breadths from the bead's middle,
+//     back over the ash, and tapers to a point there. PICK 46 (the ruling: "a short pale flare behind it",
+//     with no length).
+//   `halvings`: a cord that burns and its ash are laid as pieces of the circle whose lengths are the mark's
+//     run halved so many times at most (paint.ts, `fuseMarks`: the scene keeps a shape for each length asked,
+//     so the lengths must be the same few at every moment). What the least piece leaves lies under the bead:
+//     a test holds that the least is shorter than the bead's radius. The paint's own, no number of the game.
+// PICK 40 (the card says "burn down" and no line says what a burnt mark leaves): a burnt mark leaves its ash
+// where it stood, so that the rider counts three at any moment of the tell: the cords are the time left, the
+// ash the time gone. RULED on the first sheet (above): the ash stays, as the faintest thing on the ring. To
+// undo: lay no ash in `fuseMarks` (paint.ts), and the tests of tests/world/marks/fuse.test.ts that name it.
+// PICK 41 (the role's own, src/sim/boss/bombardier.ts of the trial t46, `jarsOfTell`: "each mark's tick is
+// the one it begins to burn on, counted back from the burst ... in a longer tell the first begins that much
+// later"): the marks' time is counted back from the tick the mark goes live on (WorldItem.liveAt less the
+// sink's `now`), so a first loop's longer tell wears them whole until their time begins. Where the item or
+// the sink says no clock, the tell's own share (`t`) is parted evenly among them.
+export const FUSE = {
+  word: 'fuse', card: 'Bo4', insetL: 0.32, gapDeg: 17,
+  cordOfPale: 2, stitchStep: 2, stitchOfCord: 0.35, stitchDeg: 45,
+  ashOfCord: 1 / 3, ashStrength: 0.5,
+  beadMinL: 0.12, beadOfCord: 2.5, flareOfBead: 1.5,
+  halvings: 8,
+} as const;
+
+// THE FOX'S DUST TRAIL (game-plan/boss-cards/LA1-borderland-keep.md l.175: "a faint dust trail (neutral, not
+// the danger colour) shows the path the Runner will take for the next `fox.path_preview_s` = 1.5 s, curving
+// along the inside of the ring wall"; l.177 "Plant the horse on the trail and wait"; l.178 "the trail is
+// never a lie"; l.233 "neutral dust trail ... To be drawn": no approved picture and no fixture draws one).
+// Its form is the rulings' of a harmless cue (game-plan/LEAD-RULINGS.md, LR290 (2): "a thing or the trace of
+// a thing: rope, dust ... no closed outline, no point at its origin, no glow and no flat fill, and it
+// touches the body or floor feature that makes it"; LR328 (2): "puffs, flecks ... never a line or band that
+// travels"): separated puffs of dust and loose flecks between them, on the places the Runner will ride,
+// from its body to the path's end. EVERY PUFF LIES STILL ON THE GROUND: where one lies and how it looks is
+// read from its own place alone (trail.ts), so the Runner rides the dust off and nothing slides with it.
+//   `look`: the look of the row `warning` that is the trail; the places come in the item's `path`, nearest
+//     first (the scene lists none yet: every picture of it is a dev lay's until its builder says yes).
+// PICK 47 (no line of the plan gives a size, a spacing or a tone of the dust):
+//   `everyL`: about one whole puff in so much of the path. Half of this is how far from a place the painter
+//     looks for another puff, so two whole puffs are never nearer than half of it.
+//   `puffL`: the most a puff is across, its shade with it: under half the breadth of the game's own puff of
+//     dust (the pack's frame `fx-steel/dust-2`, `wL` 0.98 in public/assets/common/pack.json of main
+//     739c642a), so that a row of them is a trail and no cloud. `smallOfPuff`: a small puff's size in a
+//     whole one's (it wears a lobe fewer). The small ones are a second row that does not ask after the
+//     whole ones: so a small one may lie on a whole one, and none comes or goes late as the trail grows.
+//   `lobes`: the discs a puff is made of; `lobeOfPuff`: a lobe's breadth in the puff's, least and most;
+//     `flat`: how far up and down the screen a lobe lies from the puff's middle, in how far it lies to the
+//     sides: a puff is broader than it is tall, as dust that lies on the ground seen from above the way the
+//     game looks at it (the pack's own puff is 0.98 by 0.68 L);
+//     `steps`, `stepIn` and `stepAlpha`: a lobe is so many discs one in another, the innermost so far in (a
+//     share of the lobe), each of this strength, so that its rim is soft as the game's own dust is.
+//   `lightOfLobe`, `lightUp`, `lightAlpha`: the paler heart of a lobe: its breadth in the lobe's, how far up
+//     the screen from the lobe's middle it lies (a share of the room it has) and its strength.
+//   `asideL`: how far a puff's middle may lie off the path's line. With half a puff it is less than the
+//     rider's body radius (`rider_body_radius_L`, the Head Off's touch: src/sim/boss/runner-la1.ts, shies),
+//     so a rider who stands on dust stands on the trail; the test holds it against the data's name.
+//   `fleckShare`, `fleckL`, `fleckAsideL`, `fleckAlpha`: the share of the places that wear a loose fleck,
+//     the most it is across, how far off the line it may lie and its strength.
+//   `gapMostL`: the longest stretch of the path's own line that may lie bare of dust (a test's bound).
+//   `underLeast`, `underMost`: the share of the path's places that lie under dust: enough to read as a
+//     path, never so much that it is a band (a test's bounds).
+//   `shadeDropL`, `shadeAlpha`: how far down the screen a puff's shade lies under it, and its strength: a
+//     cast shade, not an outline.
+//   `partsMost`: the most parts the plan's whole trail may be (a test's bound on its cost).
+// PICK 48, the three tones (LR328 (8) leaves the litter's colour to the painter "within the land's palette",
+// and names LA1's "road dust and straw"; no table of src/data carries a dust): THE GAME'S OWN DUST, so that
+// the trail and the dust of a blow are one dust. MEASURED Dec 5, 2026, on the pack's frame `fx-steel/dust-2`
+// (public/assets/common/common-0.webp of main 739c642a) over the pixels more than half opaque: `dust` is
+// their mean (185, 159, 128); `shade` the mean of their darkest tenth (159, 135, 109) half way to black:
+// the frame's own darkest is still lighter than LA1's floor, and a cast shade must be darker than the
+// ground it lies on; `light` the mean of their lightest tenth (205, 178, 144) half way to the neutral
+// cue's off-white (`neutral_cue_inner_rgb`): with the frame's own lightest the puffs stood 1.15 to 1.38
+// to 1 against land 1's floor on the first stills (a tool's reading, STATED), and LR290 (3) says a
+// harmless cue stays visible and names 1.5 to 1 as the least it is meant to have. To undo: these words.
+const mixRgb = (a: number, b: number, t: number): number => {
+  const ch = (shift: number): number => Math.round(((a >> shift) & 255) * (1 - t) + ((b >> shift) & 255) * t);
+  return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+};
+export const TRAIL = {
+  look: 'trail',
+  everyL: 0.5, puffL: 0.44, smallOfPuff: 0.65, lobes: 3, lobeOfPuff: [0.5, 0.7], flat: 0.55, steps: 4, stepIn: 0.7, stepAlpha: 0.34,
+  lightOfLobe: 0.7, lightUp: 0.3, lightAlpha: 0.6,
+  asideL: 0.05, fleckShare: 0.22, fleckL: 0.08, fleckAsideL: 0.1, fleckAlpha: 0.5,
+  gapMostL: 1, underLeast: 0.2, underMost: 0.8, shadeDropL: 0.035, shadeAlpha: 0.2, partsMost: 320,
+  dust: 0xb99f80, light: mixRgb(0xcdb290, NEUTRAL.inner, 1 / 2), shade: mixRgb(0x9f876d, 0x000000, 1 / 2),
+} as const;
+
+// THE RALLYING ROAR'S GUST (card W2, game-plan/ENEMIES-bosses.md l.500: "nothing is drawn on the floor but
+// litter stirring at the banner's foot ... On release a neutral gust spreads from the banner, 0 to 6 L:
+// separated puffs of the land's own litter, thin and pale, with no ring line, no band edge, no fill, no glow
+// and no danger colour"; l.502 "the gust grows from the banner to the ring wall; its front of separated
+// puffs is 0.4 L deep and has no line and no edge"; LEAD-RULINGS.md l.415, LR328 (2) "things in motion
+// (puffs, flecks), never a line or band that travels", (8) "LA1 road dust and straw", "which the painter may
+// choose within the land's palette"; the LA1 card l.143). All of it is code (gust.ts).
+//   `look`: the look of the row `warning` that is the gust: `x`, `y` the banner's foot; in the strike
+//     (`form` 'live') `size` how far the gust's front is from the banner (the role's own word:
+//     src/sim/boss/warlord.ts, `gust`), in the tell `t` the share of the tell run; `x2`, `y2`, `size2` the
+//     ring's middle and its wall where the scene hands them (nothing is laid beyond the wall). The scene
+//     lists none yet: every picture of it is a dev lay's until its builder says yes.
+//   `card`: the kit's card whose Tell (`from_L`, `to_L`) and Strike (`deep_L`) are read by name (gustCard).
+// PICK 52 (no line of the plan gives a size, a spacing or a tone of the litter):
+//   `rowL`, `alongL`: THE PLACES of the floor's litter about the banner: a row in so much of the way out, a
+//     place in so much of a row's round. `asideOf`: how far a place may lie off its turn along the row, a
+//     share of `alongL`. `fewest`: the fewest places of a row. The places lie far closer than the litter
+//     can: `apartL`: SEPARATED: a place whose litter would lie nearer than this to litter lifted before it,
+//     while both are in the air, is bare. So the front wears as much litter as can lie apart, and which
+//     places are bare is the floor's own, the same at every tick.
+//   `puffL`: a puff's LENGTH along the gust's way, least and most: under the front's depth, so that a puff
+//     lies WHOLE in the front (a test holds it) and has room to fall back through it. `broadOf`: its breadth,
+//     a share of its length, least and most. `tiltDeg`: how far its long way may be turned off the gust's
+//     way, either side. `deepOf`: how strong it is at its strongest, a share of the alphas below, least and
+//     most ("of unlike sizes and depths").
+//   `drift`: THINGS IN MOTION: a puff is lifted as the front reaches its place and is carried out with it,
+//     slower than the front by this share of the front's own way, so it falls back through the front's
+//     depth and is gone at its back; the next litter is lifted ahead. No puff rides the front all the way:
+//     nothing of one shape travels over the floor (LR328 (7)).
+//   `rise`, `fall`: a thing's strength over its life: it comes over the first share of it and thins over
+//     the last, so the front has no edge ahead and none behind (l.502 "no line and no edge").
+//   `headOf`, `tailBroadOf`, `heartOf`, `heartOut`, `tailAlpha`, `headAlpha`, `lightAlpha`: A PUFF IS DRAWN
+//     OUT ALONG THE GUST'S WAY (the lead's ruling of Dec 5, 2026, 7:54 AM MT, (c)(2): "each puff DRAWN OUT
+//     along the gusts way, longer than it is broad and thinning at its tail, of unlike sizes and depths, so
+//     that no still reads as pebbles or as a ring"): a thin tail its whole length (so much of its breadth),
+//     a head at the end that leads (so much of its length, its whole breadth), a paler heart in the head
+//     (so much of the puff's length and of its breadth; so far toward the head's leading end, a share of
+//     the room). No part of it is round and no shade lies under it: thin and pale (l.500). It was three to
+//     five round discs with stepped rims (the first sheet, aed8da79): pebbles, the lead's eye said.
+//   `askAt`: at how many fronts between two places' first and last shared one `apartL` is asked (and the two).
+//   `strawEvery`, `strawL`, `strawThinL`, `strawAlpha`, `strawTurns`: one place in so many holds a straw
+//     and no puff; a straw's length, its thickness and strength, and how many turns it tumbles in its life.
+//   `footL`, `footFlecks`, `footStraws`, `footTurns`, `fleckL`, `fleckAlpha`: THE TELL: so many flecks of
+//     dust and so many straws stirring within so much of the banner's foot, each going round its own small
+//     way so many turns in the tell; a fleck's breadth and strength.
+//     `footOff`: about a banner that stands alone, the nearest a thing's way lies to the pole, a share of
+//     the foot's reach. With a body on the foot (the item's `size`) the litter lies between the body's rim
+//     and `footL` beyond it.
+//   `faint`: a part weaker than this is not laid.
+//   A TEST'S BOUNDS: `underLeast`, `underMost`: the share of the front's round under litter at its fullest
+//     depth: enough to read as a gust, never so much that it is a band. `thingEveryL`: a thing in so much
+//     of the round at the least. `bareMostL`: the longest stretch of the round with no litter at any depth.
+//     `partsMost`: the most parts a gust may be.
+//   THE FIRST NUMBERS were smaller and fewer (puffs 0.14 to 0.26 L, a place in 1.1 L): the first stills
+//     (Dec 5, 2026) showed some 2,500 px of litter in two million, specks a fresh eye does not see. These
+//     are the second: broader puffs, the places close, the bare ones left to `apartL`.
+//   The tones: `dust`, `light`: PICK 54 below. `straw`: the lightest tenth of land 1's floor inside the ring
+//     (196, 153, 87, MEASURED Dec 5, 2026 on the dev still out/work/marks/entry/LA1-wide-arms-nobody.png of
+//     main 5c604899, a tool's reading) a third of the way to the neutral cue's off-white: within the land's
+//     palette (LR328 (8)) and paler than the floor it lies on. LAND 1's litter alone: the seven other
+//     lands' (dead leaves, marsh mist, sand, powder snow, ash, petals, stone dust) are not built.
+// PICK 54 (the lead's ruling of Dec 5, 2026, 7:54 AM MT, (c)(1): "the dust in the tan of land 1s road, the
+// trails own tones, as the plan says road dust and straw, not grey-white"; no file of src/data names a
+// land's palette, and the trail is not drawn on land 1's floor today, so "the trail's own tones" is read as
+// the tones of the trodden earth, the road):
+//   `road`: land 1's road as its floor was made: the take's tan, (205, 151, 78), which the floor's maker
+//     leads to the land's dense earth, (176, 137, 69) (assets-src/floor-la1/make.py l.102 to l.103 and
+//     l.112 to l.113, read in this tree). No picture is read at the game's run: the tone is written here.
+//   `dustPale`: the dust is that tan so far toward white; `heartLift`: its heart is the dust LIT, each
+//     channel raised by one factor, so it stays as warm as the dust and does not grey.
+//   WHY NOT THE ROAD'S TAN ITSELF: three stills of Dec 5, 2026 (STATED, by eye): the dense earth and the
+//     take's tan as they are cannot be seen on land 1's floor, a third of which IS that earth; a twelfth
+//     toward white is still unseen at 300 percent. A fifth is the least that a wisp is seen at 100
+//     percent. A test holds that both tones are warm (red over green over blue), far from a grey, and not
+//     the trail's two (gust-wisps.test.ts).
+//   The gust's dust was the trail's (PICK 48, "one dust"): the trail and the dust of a blow keep theirs
+//     until the lead rules on the trail's sheet (sheet 5).
+/** Land 1's road: the tan of the floor's take before it is led to the land's dense earth (assets-src/floor-la1/make.py l.112 to l.113, "(205,151,78)"). */
+const ROAD_LA1 = 0xcd974e;
+/** A tone lit: each of its three channels raised by one factor (so its hue and its warmth stay), none past the full. */
+function lifted(rgb: number, by: number): number {
+  const c = (shift: number): number => Math.min(0xff, Math.round(((rgb >> shift) & 0xff) * by));
+  return (c(16) << 16) | (c(8) << 8) | c(0);
+}
+/** PICK 54: how far the gust's dust is the road's tan led toward white, and how far its heart is lit. */
+const GUST_TONE = { pale: 0.2, lift: 1.12 } as const;
+const GUST_DUST = mixRgb(ROAD_LA1, 0xffffff, GUST_TONE.pale);
+export const GUST = {
+  look: 'gust', card: 'W2',
+  rowL: 0.08, alongL: 0.18, asideOf: 0.3, fewest: 3, apartL: 0.06,
+  puffL: [0.2, 0.38], broadOf: [0.3, 0.45], deepOf: [0.6, 1], drift: 0.9, rise: 0.15, fall: 0.3,
+  headOf: 0.72, tailBroadOf: 0.6, heartOf: [0.45, 0.5], heartOut: 0.5, tailAlpha: 0.6, headAlpha: 0.8, lightAlpha: 0.9, askAt: 3,
+  strawEvery: 4, strawL: 0.22, strawThinL: 0.035, strawAlpha: 0.9, strawTurns: 0.75,
+  footL: 0.35, footOff: 0.35, footFlecks: 8, footStraws: 4, footTurns: 1.5, fleckL: 0.11, fleckAlpha: 0.7,
+  tiltDeg: 10, dustPale: GUST_TONE.pale, heartLift: GUST_TONE.lift,
+  faint: 0.03, underLeast: 0.12, underMost: 0.6, bareMostL: 2.25, thingEveryL: 0.7, partsMost: 900,
+  road: ROAD_LA1, dust: GUST_DUST, light: lifted(GUST_DUST, GUST_TONE.lift), straw: mixRgb(0xc49957, NEUTRAL.inner, 1 / 3),
+} as const;
+
+/** What the kit says of the gust: where it starts, how far it goes and how deep its front is; null where it names none (never a throw). */
+export interface GustRead { readonly fromL: number; readonly toL: number; readonly deepL: number }
+let gustRead: GustRead | null | undefined;
+export function gustCard(): GustRead | null {
+  if (gustRead !== undefined) return gustRead;
+  try {
+    const fromL = kitCardNumber(GUST.card, 'Tell', 'from_L');
+    const toL = kitCardNumber(GUST.card, 'Tell', 'to_L');
+    const deepL = kitCardNumber(GUST.card, 'Strike', 'deep_L');
+    gustRead = fromL >= 0 && toL > fromL && deepL > 0 ? { fromL, toL, deepL } : null;
+  } catch {
+    gustRead = null;
+  }
+  return gustRead;
+}
+
+let fuseRead: { count: number; ticks: number } | null | undefined;
+/**
+ * The card's fuse marks: how many, and the ticks each burns (the role's own rounding of the card's seconds,
+ * ctx.ticks). Null where the data names none: the mark is then painted with no fuse, and nothing is thrown.
+ */
+export function fuseCard(): { count: number; ticks: number } | null {
+  if (fuseRead !== undefined) return fuseRead;
+  try {
+    const count = kitNumber(FUSE.card, 'Tell', 'count');
+    const ticks = Math.round(kitCardNumber(FUSE.card, 'Tell', 'time_s') * settingNumber('sim_step_hz'));
+    fuseRead = Number.isInteger(count) && count > 0 && ticks > 0 ? { count, ticks } : null;
+  } catch {
+    fuseRead = null;
+  }
+  return fuseRead;
+}
+
+// THE FALLING BLOCK'S SHADOW (card S2, game-plan/ENEMIES-bosses.md l.442: "Landing ring of radius 1.6 L at the
+// rider's position; the block's shadow grows inside it as the fill closes, 1.0 s"; l.444 "the block lands.
+// Heavy. The block stays where it fell as a solid obstacle 1 L across"; game-plan/boss-cards/
+// LA1-borderland-keep.md l.116 "Landing ring FX6-6 with the block's shadow growing inside it"). The tell of
+// a whole round mark whose item says the word `word` in `mark` wears it: a round shade about the mark's
+// middle that grows to the ground the block will stand solid on. `card`: the kit card whose `Strike.across_L` is the block's breadth,
+// read by the name the role reads (src/sim/boss/skylord.ts, `drop.blockR`).
+// THE SHADE IS OF THE GAME'S CONTACT SHADOW (game-plan/BALANCE-feel.md l.216: "Contact shadow: neutral sRGB
+// `#101112` ... opacity up to 35%, feathering to zero over `0.052 L`"): its colour and its feather at the
+// tell's end by the data's names (`contact_shadow_rgb`, `contact_shadow_feather_L`), and its strength that
+// shadow's (`contact_shadow_alpha_pct`) times `deeper`.
+// `deeper`: THE LEAD'S RULING of Dec 5, 2026, 8:55 AM MT on sheet 6, not a pick of mine: "YES TO THE OFFER,
+//   the deeper shade (1.8 times, 63 in 100 at its end in place of the contact shadows 35). As built the
+//   shade is a stain on the wash until the last frames; the approved FX6-6 blot is plainly darker, and the
+//   shade is the tells news (where a solid block will stand for 6 seconds), so it must be read at a quarter
+//   run. The plans 35 in 100 is a bodys contact shadow and no line gives the blocks; the figure is the
+//   leads ruling of today, lives in your numbers as the blocks own, and goes into the log under Decisions
+//   made by the Builder (BALANCE-feel.md is not edited)." A body's contact shadow is untouched.
+// PICK 49 (no line of the plan gives the shadow's first size, its first strength, or its shape):
+//   ROUND, not the flat ellipse of a body's contact shadow: the ground is not foreshortened (the Landing
+//     ring itself is a circle), and the shade at the tell's end is the ground the block stands solid on
+//     ("a solid obstacle 1 L across"), so it tells no lie about where the rider can not ride.
+//   `from`: the shadow's breadth at the tell's first frame, a share of the block's.
+//   `faintFrom`: the strength of its heart at the tell's first frame, a share of the contact shadow's.
+//   `steps`: the discs it is at the tell's end, one in another over the feather, each of one strength: its
+//     soft rim.
+//   `softFrom` (the lead, the same ruling, (3), on my fault B7 "nothing says height": "YES if it costs no new
+//     pass: the shades rim soft at the lock and firmer at the tells last frames (a thing nearing the
+//     ground), your figures"): the feather at the tell's first frame, in the contact shadow's feathers; it
+//     narrows straight with the tell's share to that feather at the end, and is never more than the shade's
+//     own radius. The discs are as many more as the feather is wider, so that no step of the rim is coarser
+//     than at the end: 2 is the widest whole figure that leaves the first frame's shade a heart (its radius
+//     there is the block's times `from`, 0.15 L, the feather 0.104 L). No new pass and no new shape: the
+//     same discs in the same place among the mark's parts, four more of them at the lock.
+// PICK 50 (where the shade lies among the mark's parts; no line of the plan says): ON THE WASH AND UNDER
+//   EVERY LINE of the mark: after the wash, before the front, the fuse marks and both edges. So it is in
+//   the approved pictures of the airdrop ring (references/approved, FX6-6_m2, FX6-6_m3, FX6-7_m2: a dark
+//   blot on the wash at the ring's middle, the ring's lines whole over it), and a shadow falls on what lies
+//   on the ground. Laid under the wash instead, the wash hides it (the first stills of the dev sheet: its
+//   heart 1.23:1 to 1.29:1 against the wash about it, a tool's figure off stills, STATED; the approved
+//   pictures' blot about 2.1:1 to 2.7:1, the same). No line of the mark is shaded: the front, the fuse
+//   marks, the dark and the pale edge lie over it whole (BUILD-56 "the mark itself is never dimmed" is held
+//   for every line; the wash's tint under the block is shaded, as approved: a question to the lead).
+// To undo: these words and the block of paint.ts that reads them.
+export const DROP = { word: 'block', card: 'S2', from: 0.3, faintFrom: 0.5, steps: 4, deeper: 1.8, softFrom: 2 } as const;
+/** What the data says of the falling block and its shade; null where it names none (never a throw). */
+export interface DropRead {
+  readonly blockR: number;
+  readonly colour: number;
+  /** The shade's most strength: the contact shadow's times `DROP.deeper`, never more than 1. */
+  readonly full: number;
+  readonly featherL: number;
+}
+let dropRead: DropRead | null | undefined;
+export function dropCard(): DropRead | null {
+  if (dropRead !== undefined) return dropRead;
+  try {
+    const blockR = kitNumber(DROP.card, 'Strike', 'across_L') / 2;
+    const word = settingWord('contact_shadow_rgb');
+    const contact = settingNumber('contact_shadow_alpha_pct') / 100;
+    const full = contact > 0 ? Math.min(1, contact * DROP.deeper) : 0;
+    const featherL = settingNumber('contact_shadow_feather_L');
+    dropRead = blockR > 0 && /^#[0-9A-Fa-f]{6}$/.test(word) && full > 0 && full <= 1 && featherL >= 0
+      ? { blockR, colour: parseInt(word.slice(1), 16), full, featherL }
+      : null;
+  } catch {
+    dropRead = null;
+  }
+  return dropRead;
+}
+
 // PICK (mark_paint.py, fixture FX9-4, "for a in (8, 128, 248): s.arc(.35, a, a + 70, 18)"): a neutral
 // circle is three arcs of 70 degrees, a third of a turn apart, 18 px wide at the plate's scale, which is
 // three widths of the dark edge (6 px there); a cue's arcs start 8 degrees on.
 export const CUE = { arcs: 3, arcDeg: 70, firstDeg: 8, widthInDarks: 3 } as const;
+
+// PICK 51 IS TAKEN OUT (the arrival notch of the entry mark, LR162's "hollow lip notch", built by hand for
+// sheets 7 and 9 and never in the game): the lead's ruling of Dec 5, 2026, 8:19 AM MT on sheet 9: "the notch
+// at 100 percent is a nick nobody reads ... The notch is dropped: take its code and its pick out, so that
+// nothing unused rides." The entry mark is three whole arcs. Its code stood last in 3df22434.
+//
+// PICK 53 (the lead's rulings of Dec 5, 2026: 7:36 AM MT: "The DRAWING lies inward: the dashed circle is drawn
+// with its middle ONE OF ITS OWN DRAWN RADII inward from the rules point along the line to the rings middle,
+// so that it stands whole on the floor and its outer edge touches the wall at the rules point ... The drawn
+// radius is yours and the looks, named in your part, typed nowhere in the rules"; 8:19 AM MT on sheet 9:
+// "(a) ... INWARD, TURNED IN, TODAYS LINE, NO NOTCH ... KEEP the broad line in the code, OFF
+// (ENTRY_BROAD.inGame false), named in your report as the ready answer if Brandons eye finds the mark too
+// faint on his phone: one flag, no new work"): THE ENTRY MARK.
+// THE INWARD DRAWING needs no number: where an entry mark's item names the ring (`x2`, `y2` its middle,
+// `size2` its wall, more than nought) the item's `x`, `y` are the rules' point and the mark is drawn one of
+// its own drawn radii (paint.ts, entryDrawn: the item's `size` and the line's breadth) toward the ring's
+// middle, its first arc's middle turned to the ring's middle (so a GAP lies at the wall, where the helper
+// steps in), the item's `angle` on from there. An item that names no ring is drawn where it lies.
+// THE BROAD LINE, KEPT AND OFF: the line of the second sheet (0941037c, cells 9, 10 and 13), which the lead
+// found "loud, white as road paint" beside a danger mark.
+//   `inGame`: whether the game's own entry marks wear it. FALSE. THE ONE FLAG: true, and every entry mark
+//     of the game wears the broad line (drawn inward by the same rule: its drawn radius is its own).
+//   `pale`, `left`: its breadth, as it stood on that sheet: the two dark edges and so many of the plan's
+//     least pale lines (the paint's own `pale` width), over `left`. No breadth is typed. `left` is what the
+//     dropped notch left of the line under its tip (the fixture's polygon, mark_paint.py l.376: 0.36 L less
+//     0.265 L, less the 0.01 L it starts outside the lip, of a line 18 px wide at 96.4 px to the L): the
+//     line was made so broad that the pale ran whole under the notch. The notch is gone; the breadth the
+//     lead saw stays, so that the flag shows what the sheet showed. By hand: paint.ts, entryByHand (the
+//     tests and the dev page).
+export const ENTRY_BROAD = { pale: 1, left: 1 - (0.36 - 0.265 - 0.01) / (18 / 96.4), inGame: false } as const;
 
 // PICK 17 (research/round6/tools/mark_paint.py l.358 to l.364, fixture FX9-3, "Sand Ridges open corner
 // bracket", the plate's footprint of l.90 and l.505: each corner piece runs along the long side from 0.43 to
@@ -389,7 +791,8 @@ export const AURA = { segments: 12, segmentDeg: 17, firstDeg: 5, from: 0.5 } as 
 // which CUE holds): the spot's three arcs turn by `turn` of a whole turn over the tell while their radius
 // draws in to `close` of the footprint's; in the strike they stand there. The fixture's notch in one arc's
 // outer lip (mark_paint.py l.375; GAME-PLAN-settings.md l.186, "a hollow arrival notch") is NOT painted: the
-// line is three dark edges wide and holds no bite that keeps its two edges.
+// line is three dark edges wide and holds no bite that keeps its two edges (and the lead dropped it on
+// sheet 9, Dec 5, 2026, 8:19 AM MT: "a nick nobody reads").
 export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no

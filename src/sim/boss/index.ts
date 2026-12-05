@@ -1870,28 +1870,57 @@ function ruleStart(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: 
  * R89 (EnemiesModule.landRuleCarry: "true while a step that a rule began at `landRuleStart` carries the
  * body, asked by the boss once a tick for a body between its cards ... the rule moved the body on this
  * tick, the boss runs nothing of its own for it"; ENEMIES-behaviours.md l.596, l.597): asked at the head of
- * every tick a giant walks up in its inherited slot. While it answers true the giant is turned the way the
- * rule moved it (l.596, "turns its full body toward the copy"), its speed is the step's, and the slot's
- * end waits the tick (l.596, "The step adds time; it never replaces any warning key or time"). "the body
+ * every tick a giant is between its cards: the walk up, the rest, the recovery and the opening, and the
+ * tick its entry ends (the first slot's first, so that no start is asked with no carry before it); never in
+ * a tell or a strike, in the entry before that tick, or on a tick a Freeze holds. While it answers true the giant is turned
+ * the way the rule moved it (l.596, "turns its full body toward the copy"), its speed is the step's, and
+ * every clock of the body stands for the tick (holdClocks; l.596, "The step adds time; it never replaces
+ * any warning key or time"; the lead's ruling of Dec 5, 2026: every clock of a held body stands). "the body
  * gives no touch" (l.597): a boss's body gives none at any time (the body's `contact`, never set).
  * PICK (l.596 gives the step's time to the warning; addendum 005, rule 1, gives the slot its length "for as
- * long as its own move lasts" and names no step): a tick the rule holds the body, the 'step' answer's own
- * among them, is no tick of the slot, so that the card is tried from the landed feet before the slot can
- * close. To undo: the two `own.until += 1`.
- * NOT BUILT: the turn to the copy on the tick the step begins (the 'step' answer names no place to turn
- * to); the body turns with its first stride.
+ * long as its own move lasts" and names no step; the lead's yes of Dec 5, 2026, 5:06 AM MT): a tick the
+ * rule holds the body, the 'step' answer's own among them, is no tick of the slot, so that the card is
+ * tried from the landed feet before the slot can close. To undo: the two `holdClocks`.
+ * PICK (ENEMIES-bosses.md l.196, a Rise again "returns to its rest pose" and "starts its loop again from the
+ * first attack", names no step under way; l.598 ends a copy "At pop, use, source death or exit" and at no
+ * Rise again; the seam has no word that ends a step): a step that a Rise again cuts is carried to its end
+ * all the same, in the rest, whose clock waits for it; no card follows it there. To undo: ask the carry in
+ * the walk up alone.
  */
 function carried(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   const own = bossOwn(fight);
-  if (own.kind !== 'giant' || own.phase !== 'approach' || (own.attack !== '' && own.attack !== inheritedOf(own))) return false;
+  if (own.kind !== 'giant') return false;
+  // The tick the entry ends is the first of the first slot, where the start is asked: the carry before it.
+  const between = own.phase === 'approach' || own.phase === 'rest' || own.phase === 'recovery' || own.phase === 'opening' || (own.phase === 'entry' && state.clock.tick >= own.until);
+  if (!between) return false;
   if (!ctx.modules.enemies.landRuleCarry?.(state, ctx, boss)) return false;
-  own.until += 1;
+  holdClocks(fight);
   const dx = boss.pos.x - boss.prev.x;
   const dy = boss.pos.y - boss.prev.y;
   if (dx !== 0 || dy !== 0) own.face = atan2(dy, dx);
   boss.vel.x = dx * ctx.data.stepHz;
   boss.vel.y = dy * ctx.data.stepHz;
   return true;
+}
+
+/**
+ * The tick a rule began a step ('step', LAND_RULE_STARTS: "the boss does nothing more with the body on this
+ * tick"): the body stands (its speed is read at the tick's end from the way it went, which is none), its
+ * clocks stand, and it is turned to the copy (ENEMIES-behaviours.md l.596,
+ * "plants the real leading foot and turns its full body toward the copy"; the enemies' rule leaves a giant's
+ * facing to the boss).
+ * PICK (the 'step' answer names no place to turn to): the copy is the mark the enemies laid for this body,
+ * a hazard of owner 'enemies' whose ownerId is the body's and that is not spent; the first of them in the
+ * list, and no turn where there is none. To undo: drop the turn; the body turns with its first stride.
+ */
+function stepBegan(state: State, fight: BossFight, boss: Enemy): void {
+  const own = bossOwn(fight);
+  holdClocks(fight);
+  const copy = state.hazards.find((h) => h.owner === 'enemies' && h.ownerId === boss.id && h.phase !== 'spent' && h.shape.kind === 'circle');
+  if (copy === undefined || copy.shape.kind !== 'circle') return;
+  const dx = copy.shape.x - boss.pos.x;
+  const dy = copy.shape.y - boss.pos.y;
+  if (dx !== 0 || dy !== 0) own.face = atan2(dy, dx);
 }
 
 /**
@@ -2634,12 +2663,18 @@ function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   }
   if (own.phase === 'entry' || tick >= boss.stunUntil || boss.stunUntil <= own.unheld) return false;
   // The clock of the rest, the recovery or the opening stands for this tick.
+  holdClocks(fight);
+  return true;
+}
+
+/** Every clock of a held body stands for a tick: the place's own, the pose's as it is shown, and an opening's. */
+function holdClocks(fight: BossFight): void {
+  const own = bossOwn(fight);
   own.until += 1;
   own.from += 1;
   own.since += 1;
   if (own.under !== null) own.under.until += 1;
   if (fight.open) fight.openUntil += 1;
-  return true;
 }
 
 /**
@@ -3174,7 +3209,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       // the giant walks on as ever.
       const word = ruleStart(state, ctx, fight, boss, move);
       if (word === 'step') {
-        own.until += 1;
+        stepBegan(state, fight, boss);
         break;
       }
       if (word === 'wait' || !tries(state, ctx, fight, boss, move)) walk(state, ctx, fight, boss);
