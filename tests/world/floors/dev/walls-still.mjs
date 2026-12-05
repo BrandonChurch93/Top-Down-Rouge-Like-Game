@@ -122,12 +122,17 @@ const offer = typeof a.offer === 'string' ? a.offer.replace(/\/$/, '') : null;
 if (offer !== null && quiet) { console.error('walls still: --offer is not ridden with --quiet'); process.exit(1); }
 if (offer !== null) {
   if (!offer.startsWith('out/') || !existsSync(at(`${offer}/offer.json`))) { console.error('walls still: --offer names a folder under out/ that offer_gate.py wrote'); process.exit(1); }
+  // The part the offer speaks of: the walls' (an offer.json that names none) or the one its offer.json names
+  // (`part`: assets-src/floor-la1/offer_paving.py names the floor's).
+  const named = JSON.parse(readFileSync(at(`${offer}/offer.json`), 'utf8')).part;
+  const OFFER_PART = typeof named === 'string' ? `assets-src/${named}` : WALLS_PART;
+  if (!existsSync(at(`${OFFER_PART}/part.json`))) { console.error(`walls still: --offer: there is no part ${OFFER_PART}`); process.exit(1); }
   const SRC = `${offer}-src`;
   rmSync(at(SRC), { recursive: true, force: true });
-  mkdirSync(at(`${SRC}/${WALLS_PART.split('/')[1]}`), { recursive: true });
-  for (const n of readdirSync(at('assets-src'))) if (`assets-src/${n}` !== WALLS_PART) symlinkSync(at(`assets-src/${n}`), at(`${SRC}/${n}`));
+  mkdirSync(at(`${SRC}/${OFFER_PART.split('/')[1]}`), { recursive: true });
+  for (const n of readdirSync(at('assets-src'))) if (`assets-src/${n}` !== OFFER_PART) symlinkSync(at(`assets-src/${n}`), at(`${SRC}/${n}`));
   const offered = new Set(readdirSync(at(offer)).filter((n) => n.endsWith('.png') || n === 'part.json'));
-  for (const n of readdirSync(at(WALLS_PART))) symlinkSync(offered.has(n) ? at(`${offer}/${n}`) : at(`${WALLS_PART}/${n}`), at(`${SRC}/${WALLS_PART.split('/')[1]}/${n}`));
+  for (const n of readdirSync(at(OFFER_PART))) symlinkSync(offered.has(n) ? at(`${offer}/${n}`) : at(`${OFFER_PART}/${n}`), at(`${SRC}/${OFFER_PART.split('/')[1]}/${n}`));
   rmSync(at(`${offer}-pack`), { recursive: true, force: true });
   pack(['--src', SRC, '--out', `${offer}-pack`]);
 }
@@ -232,6 +237,21 @@ try {
       await page.evaluate(() => window.wallsDev.things(false));
       things = { laid: { gems, pickups, count }, rules: now };
     }
+    // --bodies <ids>: stand-in bodies (the data's ids, by commas) laid into a COPY of the state the scene is shown,
+    // at --bodies-at (`dx,dy;dx,dy` in L from the view's middle), drawn by the game's painter of bodies; one more
+    // still, `...-with-bodies`. The rules' own bodies at that picture are written beside them.
+    let standIns = null;
+    if (typeof a.bodies === 'string') {
+      const ids = a.bodies.split(',');
+      const places = String(a['bodies-at'] ?? ids.map((_, i) => `${(i - (ids.length - 1) / 2) * 3},2.5`).join(';')).split(';').map((q) => q.split(',').map(Number));
+      if (places.length !== ids.length || places.some((q) => q.length !== 2 || q.some((v) => !Number.isFinite(v)))) throw new Error('--bodies-at names one place `dx,dy` for each body of --bodies');
+      const laid = ids.map((body, i) => ({ body, x: view.x + places[i][0], y: view.y + places[i][1] }));
+      const rules = (await page.evaluate(() => window.wallsDev.thingsNow())).bodies;
+      const count = await page.evaluate(([l]) => window.wallsDev.bodies(l), [laid]);
+      shots.push(['with bodies', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+      await page.evaluate(() => window.wallsDev.bodies(false));
+      standIns = { laid, count, rules };
+    }
     let walls = null;
     if (withWalls) {
       walls = await page.evaluate(([b, p]) => window.wallsDev.walls(b, p), [`/${WALLS_OUT}/`, wallsPack]);
@@ -247,7 +267,7 @@ try {
       const bytes = pngBytes(shot.url);
       const file = `${OUT}/walls-${name}-${where}${kind.replace(/ /g, '-')}.png`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, deck, things, gates, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view, held, alpha: ALPHA, corner: bridge ? `the Bridge's ${lower ? 'lower' : 'upper'} wall, ${along} L along` : side ? `the ${right ? 'right' : 'left'} wall's middle` : gate ? `the ${lower ? 'lower' : 'upper'} wall's middle` : `${lower ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`, walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, standInIds: shot.counts.standInIds, sha256: createHash('sha256').update(bytes).digest('hex') });
+      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, deck, things, standInBodies: standIns, gates, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view, held, alpha: ALPHA, corner: bridge ? `the Bridge's ${lower ? 'lower' : 'upper'} wall, ${along} L along` : side ? `the ${right ? 'right' : 'left'} wall's middle` : gate ? `the ${lower ? 'lower' : 'upper'} wall's middle` : `${lower ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`, walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, standInIds: shot.counts.standInIds, sha256: createHash('sha256').update(bytes).digest('hex') });
       console.log(`walls still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standIns}`);
     }
     console.log(`walls still: ${name}: laid by the page (STATED until read from the still): ${JSON.stringify(held)}`);
@@ -257,7 +277,7 @@ try {
     await context.close();
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${offer !== null ? ` --offer ${offer}` : ''}${packed ? ' --packed' : ''}${fieldAsked ? ' --field' : ''}`, field: fieldAsked, feet, earth, quiet, offer, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}${lower ? ' --lower' : ''}${side ? ' --side' : ''}${bridge ? ` --bridge --along ${along}` : ''}${deck ? ' --deck' : ''}${a['own-view'] ? ' --own-view' : ''}${wait ? ` --wait ${wait}` : ''}${thingsAsked ? ' --things' : ''}${typeof a.bodies === 'string' ? ` --bodies ${a.bodies}${typeof a['bodies-at'] === 'string' ? ` --bodies-at ${a['bodies-at']}` : ''}` : ''}${feet ? ' --feet' : ''}${earth !== null ? ` --earth ${earth}` : ''}${quiet ? ' --quiet' : ''}${offer !== null ? ` --offer ${offer}` : ''}${packed ? ' --packed' : ''}${fieldAsked ? ' --field' : ''}`, field: fieldAsked, feet, earth, quiet, offer, earthPatches, tree, browser: version, drawing, stills: facts }, null, 2));
   console.log(`walls still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
   failed = true;

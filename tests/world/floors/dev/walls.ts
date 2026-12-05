@@ -403,6 +403,26 @@ const wallsDev = {
     return gems.length + pickups.length;
   },
   /**
+   * STAND-IN BODIES OF THIS PAGE, for a sheet that must show a named body standing on a named ground (the
+   * lead's order of Dec 5, 2026, 12:16 AM MT: "a Gargoyle Hound and a Boar Raider standing on the paving"): the
+   * scene is shown a COPY of the state that holds these bodies beside the run's own. Each is a copy of a body the
+   * rules hold at this tick (the first that is not gone) with its own id, the asked body's data id and the asked
+   * place, standing still. The rules' state is not touched and nothing here is a rule: a stand-in fights nobody.
+   * They are drawn by the game's own painter of bodies. Where they stand in the picture is read back from the
+   * DRAWN picture alone (the still with them against the still without). `false` takes them away again.
+   */
+  bodies(lay: { x: number; y: number; body: string }[] | false): number {
+    const st = need().state;
+    if (lay === false) { shown = null; scene.tick(st, []); return 0; }
+    const like = st.enemies.find((e) => !e.gone);
+    if (like === undefined) throw new Error('no body of the rules stands at this tick to copy a stand-in from');
+    const top = Math.max(0, ...st.field.gems.map((g) => g.id), ...st.field.pickups.map((q) => q.id), ...st.enemies.map((e) => e.id));
+    const bodies = lay.map((b, i) => ({ ...like, id: top + 1 + i, body: b.body as typeof like.body, pos: { x: b.x, y: b.y }, prev: { x: b.x, y: b.y }, vel: { x: 0, y: 0 } }));
+    shown = { ...st, enemies: [...st.enemies, ...bodies] } as State;
+    scene.tick(shown, []);
+    return bodies.length;
+  },
+  /**
    * STAND-IN MARKS OF THIS PAGE, for a sheet that must show a mark lapping a wall: the scene is shown a COPY of
    * the state that holds these hazards beside the run's own (the rules' state is not touched; a stand-in hurts
    * nobody: no rule ever reads the copy). Each is a tell of the class `cls`, whole (no clip at the walls), drawn
