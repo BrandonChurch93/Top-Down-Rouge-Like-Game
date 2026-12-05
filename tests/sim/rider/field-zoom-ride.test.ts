@@ -13,7 +13,7 @@ import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import type { SimData } from '../../../src/sim/contract/index';
 import { buildModules, createSim, hashState } from '../../../src/sim/index';
 import type { Sim } from '../../../src/sim/index';
-import { BED_SEEDS, EveryTickRider, level, start } from '../integration/bed';
+import { BED_SEEDS, CAP_STEPS, EveryTickRider, level, start } from '../integration/bed';
 import { MADE, MADE_HOLDS, NAMELESS, NAMES, TRIED, offOf, stepMost, ticks } from './field-zoom-bed';
 import { RIDE_LIMIT_MS } from './ride-limit';
 
@@ -77,9 +77,10 @@ for (const t of TRIED) {
         let lastAt = state.clock.tick;
         let foughtAt = -EASE - 1;
         let between = 0;
+        // The steps are the bed's cap of a run: a fight holds the wave clock for as long as it lasts.
         // A tick is "in the field" when no fight stands and the way back from the last one is over; a
         // ring's zoom and its way back are their own (field-zoom-ring.test.ts).
-        for (let i = 0; i < STEPS + STEPS && state.run.end === null && state.clock.wave < STEPS && camOf(one.sim).field !== undefined; i++) {
+        for (let i = 0; i < CAP_STEPS && state.run.end === null && state.clock.wave <= STEPS && camOf(one.sim).field !== undefined; i++) {
           const tick = state.clock.tick;
           one.step();
           if (state.clock.tick === tick) continue;
