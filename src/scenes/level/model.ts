@@ -30,6 +30,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
+import { BEAT_STRIKE, GREAT_BARREL, KEG_KIND, burstLifeTicks, burstOf, greatBarrelStandsFrom, isGreatBarrel, isKegLook } from './kegs';
 import { MountLook } from './mount-look';
 import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
@@ -109,6 +110,8 @@ interface Effect {
    */
   px?: number;
   py?: number;
+  /** The id its item carries where that is not the mark's own count: a keg's blast and the Great Barrel's burst carry their ring's (kegs.ts). */
+  itemId?: number;
   /**
    * A number: how far from its own place the stack laid it at its birth, in L (stackNumbers; 0, 0 at its own
    * place), fixed for its life: "no number moves after it is born". `fresh`: born (or born again, number())
@@ -368,6 +371,10 @@ export class SceneModel {
   private riderTurnFrom = 0;
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
+  /** The rings of the kegs and of the Great Barrel as the state held them after the last tick (kegs.ts): id to look of its burst, middle and radius. */
+  private readonly kegRings = new Map<number, { look: NonNullable<ReturnType<typeof burstOf>>; x: number; y: number; r: number }>();
+  /** The Great Barrels that stand on their spots in the picture being listed (kegs.ts), by their feet. */
+  private readonly barrels: Hazard[] = [];
   /**
    * The walls' clip (src/sim/contract/clip.ts; wall-clip.ts): the walls a clipped mark is cut by, as the
    * contract's clipWalls gives them, and each clipped hazard's cut by its id. Both are worked once for a
@@ -979,6 +986,17 @@ export class SceneModel {
       this.ringDiedAt = -1;
     }
     for (const e of events) this.onEvent(state, e);
+    // The rings of the kegs and of the Great Barrel as they stand after this tick (kegs.ts): what a strike
+    // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
+    for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
+    for (const h of state.hazards) {
+      if (h.shape.kind !== 'circle') continue;
+      const look = burstOf(h);
+      if (look === null) continue;
+      const kept = this.kegRings.get(h.id);
+      if (kept) { kept.look = look; kept.x = h.shape.x; kept.y = h.shape.y; kept.r = h.shape.r; }
+      else this.kegRings.set(h.id, { look, x: h.shape.x, y: h.shape.y, r: h.shape.r });
+    }
     this.followBodies(state);
     this.stackNumbers(state, flashTick);
     // A body that perished at its own live blast (Departure.blast, T48; O1608): kept for its card's strike
@@ -1189,6 +1207,32 @@ export class SceneModel {
         // The end of an escape through a gate (gate-leaving.ts; O1082): he is drawn on from where he stood.
         if (e.beat === BEAT_ESCAPE) this.gateLeavers.start(e.id, e.tick, this.goingBy.speedLs);
         break;
+      case 'attackBeat': {
+        // The burst of the Great Barrel and the blast of a keg (kegs.ts; the lead's row of Dec 5, 2026,
+        // 4:11 PM MT): at the strike of its ring, as the rules say it, with the ring's id, middle and radius.
+        // A keg the barrel sets off says its own strike on the barrel's tick and is laid here as every keg is.
+        if (e.beat !== BEAT_STRIKE || e.hazard < 0) break;
+        // The ring as the state holds it; one spent by its first hit is gone from the state on the tick its
+        // strike is said (MEASURED on LA1.7, 86 of 601 strikes of a 20-minute ride): then as it stood last.
+        let look: ReturnType<typeof burstOf> = null;
+        let x = 0;
+        let y = 0;
+        let r = 0;
+        for (const h of state.hazards) {
+          if (h.id !== e.hazard) continue;
+          look = burstOf(h);
+          if (h.shape.kind === 'circle') { x = h.shape.x; y = h.shape.y; r = h.shape.r; } else look = null;
+          break;
+        }
+        if (look === null) {
+          const kept = this.kegRings.get(e.hazard);
+          if (kept) { look = kept.look; x = kept.x; y = kept.y; r = kept.r; }
+        }
+        if (look === null) break;
+        const fx = this.add(KEG_KIND, look, e.tick + this.stoodBefore, burstLifeTicks(look), x, y, 0, 0, r, 0, 0, false);
+        fx.itemId = e.hazard;
+        break;
+      }
       case 'enemyHit': {
         // The flash lasts its own length from the hit that began it; a later hit never holds it, and begins
         // the body's next flash only when the rest of the word of `flashing` has passed (kinds.ts,
@@ -2783,11 +2827,37 @@ export class SceneModel {
     //
     // BUILD-57, point 9 (c): a solid the knight is behind is not laid here; it is laid right after him.
     let stood = 0;
+    // THE GREAT BARREL ON ITS SPOT (kegs.ts; the lead's row of Dec 5, 2026, 4:11 PM MT: "from the tick the
+    // Badger lets the barrel go until the strike ONE item of the kind burst, look great_barrel (t the share
+    // of the tell spent), IN THE BODIES DEPTH ORDER BY ITS FOOT"): the told ring of each, from the tick its
+    // wind-up ends, laid as a standing solid is by its anchor, its foot the ring's middle; after the solids
+    // of the same place in the order. Only where a painter of the look answers.
+    const barrels = this.barrels;
+    barrels.length = 0;
+    if (lookFor(KEG_KIND, GREAT_BARREL, '') !== null) {
+      for (const h of state.hazards) {
+        if (h.phase !== 'tell' || !isGreatBarrel(h) || h.shape.kind !== 'circle') continue;
+        if (now < greatBarrelStandsFrom(h.tellAt ?? this.hazardSeen.get(h.id) ?? now)) continue;
+        if (seen(h.shape.x, h.shape.y, h.shape.r)) barrels.push(h);
+      }
+      barrels.sort((p, q) => (p.shape as { y: number }).y - (q.shape as { y: number }).y || p.id - q.id);
+    }
+    let barrelsLaid = 0;
+    const layBarrel = (h: Hazard): void => {
+      if (h.shape.kind !== 'circle') return;
+      const began = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
+      const it = this.item(KEG_KIND, h.id, h.shape.x, h.shape.y, h.shape.r);
+      it.look = GREAT_BARREL;
+      it.t = h.liveAt > began ? clamp01((now + a - began) / (h.liveAt - began)) : 0;
+      it.stateSince = began;
+      it.until = h.liveAt;
+    };
     const layUpTo = (windsUp: boolean, y: number): void => {
       while (stood < standing.length && (windsUp || standing[stood]!.anchor <= y)) {
         layStanding(stood);
         stood++;
       }
+      while (barrelsLaid < barrels.length && (windsUp || (barrels[barrelsLaid]!.shape as { y: number }).y <= y)) layBarrel(barrels[barrelsLaid++]!);
     };
     for (const e of bodies) {
       const x = lerp(e.prev.x, e.pos.x, a);
@@ -3212,7 +3282,7 @@ export class SceneModel {
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
-    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
     for (const fx of this.effects) {
       if (fx.kind !== 'number') continue;
       const it = this.effect(fx, flashNow, a, rx, ry);
@@ -3690,7 +3760,7 @@ export class SceneModel {
   private effect(fx: Effect, now: number, alpha: number, rx: number, ry: number): DrawItem | null {
     if (now - fx.born >= fx.life) return null;
     const t = clamp01((now - fx.born + alpha) / fx.life);
-    const it = this.item(fx.kind, fx.id, fx.follow ? rx : fx.px !== undefined ? lerp(fx.px, fx.x, alpha) : fx.x, fx.follow ? ry : fx.py !== undefined ? lerp(fx.py, fx.y, alpha) : fx.y, fx.size);
+    const it = this.item(fx.kind, fx.itemId ?? fx.id, fx.follow ? rx : fx.px !== undefined ? lerp(fx.px, fx.x, alpha) : fx.x, fx.follow ? ry : fx.py !== undefined ? lerp(fx.py, fx.y, alpha) : fx.y, fx.size);
     it.x2 = fx.x2;
     it.y2 = fx.y2;
     it.look = fx.look;
