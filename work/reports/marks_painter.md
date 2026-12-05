@@ -3,6 +3,37 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## After MARKS 23: the strip of the upright phone, and what it corrects (Dec 4, 2026, 10:21 to 10:29 PM MT)
+
+No code is changed: two sheets, MADE.txt's entry on top, this section. The sha of this commit differs from the
+hand-in 4b6e0bc19273c91772196dd18e17dd2f71bbeb28 by those alone, so no whole run was made on it.
+
+- WHY: the hand-in's strip was of the wide window alone and my answer "the ends do not jump in these 18 ticks"
+  stood on it. The phone was NOT MADE then. It is made now, and it says more.
+- MEASURED on the stills (upright phone, the stored ride judged/la1-1-none-seed-20261202-phone-upright.json,
+  the Crossing Pair's lane, its maker the elite Gargoyle Hound; 96.44 px to the L). THE TELL, 12 ticks (steps
+  31643 to 31654), the maker STANDING STILL by the rules on all 11 steps: line px beside the box that change
+  place: least 42, median 81, most 141 a tick (of 338 to 415 there); the whole line with no box in the same
+  band: 33, 77, 135; THE CUT'S OWN SHARE: +0 to +9 px a tick (wide: -3 to +4). The line's ends move by at
+  most 4 px. ON 4 OF THE 11 STEPS THE COUNT OF THE LINE'S ENDS CHANGES: an end of 1 to 4 px on the box's
+  bottom side, 40 to 44 px from its corner, is there on 9 ticks and gone on 2 (steps 31645 and 31650).
+  The box as drawn 156 x 84 px, then 162 to 163 x 85 to 88 px from step 31645 (the maker's frame changes
+  once: its left side moves 5 px against the ground).
+  THE STRIKE, 6 ticks (steps 38689 to 38694), the maker moving 0.0738 L a tick: 60 to 120 px change place,
+  the whole line 53 to 118, the cut's own share +1 to +8; the ends move by at most 6 px; at one tick the
+  maker's frame changes and the box's sides move -23 and +12 px against the ground.
+- SO, THE ANSWER SET RIGHT: on the phone the line's ends DO change with the box while the maker stands still,
+  in a small way: a stub of 1 to 4 px that comes and goes, and up to 9 px a tick of the cut's own.
+- WHAT A FRESH EYE WOULD FAULT (I looked at the close cuts of steps 31644 to 31646 and 31649 to 31651; no
+  number): visible seam or edge, and flicker or pop: the lane's right line runs ALONG the box's right side
+  beside the hound's muzzle (it touches that side over 19 px) where no picture of the maker lies; the box
+  nicks it there, and under the nick a short stub of the line stands alone and comes and goes.
+  Also seen: on step 31644 the maker is drawn whole white (its hit flash), with the line cut about it as ever.
+- QUESTION to the lead, my pick: NAMED, NOTHING BUILT NOW. A mend in the painter (to leave the line whole
+  where it only grazes the box) needs a number of how deep a graze is, and the addendum allows no new number
+  (rule 2); the true cure is the cut by the maker's own shape, named for the look sample of Phase 3.
+- Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026; 2,576 working minutes at 10:29 PM MT, Dec 4.
+
 ## MARKS 23: the pale line of a danger mark in the painter (addendum 029, R123), with its sheets (Dec 4, 2026, 9:00 to 10:19 PM MT)
 
 HANDED IN for T45 (it missed T44's cut of 10:20 PM MT; said to the lead by one line at 9:31 PM MT): the sha of
