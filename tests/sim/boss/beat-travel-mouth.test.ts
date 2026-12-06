@@ -59,7 +59,7 @@ import { flownPart, leadingBand, spend } from '../../../src/sim/boss/role';
 import { rolesOn } from '../../../src/sim/boss/roles';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
-import { at, fightOf, loopOf, rideTo, roleFixture, tick, toldOfLane, until } from './role-helpers';
+import { at, fightOf, loopOf, rideTo, roleFixture, sameCapsule, tick, toldOfLane, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 /**
@@ -398,13 +398,15 @@ describe('a shot a signature\'s ground sends along a lane says its mouth and how
         const step = long / span;
         const deep = Math.min(f.data.number('boss_leading_edge_L'), long);
         const pieceAt = (t: number): AnyShape => (as === 'shot' ? flownPart(lane, T.wide, step * t, step * (t + 1)) : leadingBand(lane, T.wide, deep, step * (t + 1)));
+        // The same to nine places: the maker's sums and these are not the same sums (role-helpers.ts, sameCapsule).
+        const same = (shape: AnyShape, t: number): boolean => sameCapsule(shape, pieceAt(t) as Parameters<typeof sameCapsule>[1]);
         // The watch saw it on the tick it was laid and on every tick of its life after: live, and the piece of
         // its lane of that tick, the first piece on the first.
         expect(seen[0]?.tick, `${label}: seen on the tick it was laid`).toBe(laidOn);
         for (let t = 0; t < span; t++) {
           expect(seen[t]!.tick).toBe(laidOn + t);
           expect(seen[t]!.phase, `${label}: live, tick ${t} of its life`).toBe('live');
-          expect(seen[t]!.shape, `${label}: the piece of its lane, tick ${t} of its life`).toEqual(pieceAt(t));
+          expect(same(seen[t]!.shape, t), `${label}: the piece of its lane, tick ${t} of its life: ${JSON.stringify(seen[t]!.shape)} for ${JSON.stringify(pieceAt(t))}`).toBe(true);
         }
         expect(seen[span]!.phase, `${label}: spent at its life's end`).toBe('spent');
         // A shot: `read` held it live with its mouth and nought on the tick it was laid, and to the way behind it
