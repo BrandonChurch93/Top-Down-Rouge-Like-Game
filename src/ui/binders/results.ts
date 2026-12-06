@@ -696,14 +696,28 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   const across = list.filter((k) => !left.includes(k) && k !== head && k !== rows && footOf(k) <= boxesTop + HAIR);
   const right = list.filter((k) => !left.includes(k) && !across.includes(k));
   if (right.some((k) => k.box![X]! < rightOf(box) - HAIR)) return;
-  const lead = across.length === 0 ? 0 : boxesTop;
+  let lead = across.length === 0 ? 0 : boxesTop;
   const hint = elements.find((el) => el.text_key === HINT && el.hidden === true && el.box !== undefined);
   const buttons = elements.filter((el) => el.box !== undefined && (el.role === 'primary' || el.role === 'secondary') && el.box[Y]! >= footOf(pane) - HAIR);
   const lower = hint === undefined || buttons.length === 0 ? 0 : Math.max(0, footOf(hint) - Math.max(...buttons.map(footOf)));
-  const room = pane.box[H]! + lower - lead;
+  let room = pane.box[H]! + lower - lead;
   const inset = footOf(box) - footOf(sum);
   const sumLead = Math.min(...kids(sum).filter((k) => k.box !== undefined && !SUM_RULE.test(k.name)).map((k) => k.box![Y]!));
-  if (room < sum.box![H]! - sumLead + inset + inset) return;
+  const sumNeeds = sum.box![H]! - sumLead + inset + inset;
+  // Where what stands across the two boxes leaves the sum no room (the largest Text size with a weapon revealed:
+  // the three stats and the things won), the first row across stays on the page and what lies under it (the
+  // things won) heads the list, at the list's width (the lead's word of Dec 6, 2026, 10:44 AM MT, question 2:
+  // "at sideways_phone_t150 those two files drop to the sum beside the list with the things won inside the list").
+  let heads: LayoutElement[] = [];
+  if (room < sumNeeds) {
+    const firstFoot = Math.min(...across.map(footOf));
+    heads = across.filter((k) => k.box![Y]! >= firstFoot - HAIR);
+    if (heads.length === 0) return;
+    lead = Math.min(...heads.map((k) => k.box![Y]!));
+    room = pane.box[H]! + lower - lead;
+    if (room < sumNeeds) return;
+    for (const k of heads) across.splice(across.indexOf(k), 1);
+  }
   const [px, top] = [pane.box[X]!, pane.box[Y]! + lead];
   for (const b of buttons) b.box = [b.box![X]!, b.box![Y]! + lower, b.box![W]!, b.box![H]!];
   for (const k of across) k.box = [px + k.box![X]!, pane.box[Y]! + k.box![Y]!, k.box![W]!, k.box![H]!];
@@ -713,7 +727,7 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   const second = labels[Math.min(1, labels.length - 1)];
   const sumTop = room - inset - sum.box![H]!;
   const home = elements;
-  if (second !== undefined && lines.box![Y]! + footOf(second) <= sumTop + HAIR && rows.box![Y]! + Math.min(...kids(rows).filter(isRow).map((r) => r.box![H]!)) <= room + HAIR) {
+  if (heads.length === 0 && second !== undefined && lines.box![Y]! + footOf(second) <= sumTop + HAIR && rows.box![Y]! + Math.min(...kids(rows).filter(isRow).map((r) => r.box![H]!)) <= room + HAIR) {
     // THE TWO BOXES. The lines' window is as high as the whole lines the room holds over the sum.
     const whole = labels.filter((l) => lines.box![Y]! + footOf(l) <= sumTop + HAIR);
     const linesPane: LayoutElement = { name: LINES_WINDOW, clip: 'y', box: [px + lines.box![X]!, top + lines.box![Y]!, Math.min(rightOf(box) - lines.box![X]!, lines.box![W]! + barOf(file) + barOf(file)), footOf(whole[whole.length - 1]!)], children: [lines] };
@@ -742,10 +756,16 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   // A list narrower than the lines were: the words of a line give the amounts their way, as far as the list is narrower.
   const gave = more < 0 ? kids(lines).filter((k) => isLine(k) && k.box !== undefined) : [];
   for (const k of gave) k.box = [k.box![X]!, k.box![Y]!, k.box![W]! + more, k.box![H]!];
+  // What heads the list is as wide as the list: its words give way as far as it is narrower.
+  for (const k of heads) {
+    const less = wide - k.box![W]!;
+    k.box = [0, k.box![Y]! - lead, wide, k.box![H]!];
+    for (const t of kids(k)) if (t.box !== undefined) { t.box = [t.box[X]!, t.box[Y]!, t.box[W]! + less, t.box[H]!]; gave.push(t); }
+  }
   const down = footOf(lines) + under + under - Math.min(...right.map((k) => k.box![Y]!));
   for (const k of right) k.box = [k.box![X]! - from, k.box![Y]! + down, k.box![W]!, k.box![H]!];
   pane.box = [px + from, top, pane.box[W]! - from, room];
-  pane.children = [strip, lines, ...right];
+  pane.children = [...heads, strip, lines, ...right];
   home.splice(home.indexOf(pane), 0, ...across, box, sum);
   // Words that gave way and now ask another line: the row grows, what stands under it moves down.
   if (gave.length > 0) growOwnWords(elements, file, (el) => gave.includes(el));

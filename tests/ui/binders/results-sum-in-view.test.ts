@@ -12,18 +12,21 @@
 // the window of its family: what scrolls and how far is the composer's own account (`scrolls`), not this test's.
 // No number of the game is typed: the totals are the test's own figures.
 import '../fit/limit-loop';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { makeCore, WINDOW_NAMES } from '../../app/helpers';
 import { weapons } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { each, kids } from '../../../src/ui/bind';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { Composed } from '../../../src/ui/compose';
+import { widths } from '../../../src/ui/own-words';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
 import { carried, composedOf, FAMILIES, G2_READS_FILES_MS } from './g2-kit';
 
 const RING = 'defeat_boss_ring';
+/** The moments of a weapon revealed, by the ending of their names (victory_weapon_revealed, defeat_weapon_revealed). */
+const REVEALED = /weapon_revealed$/;
 const ROWS_FORM = 'defeat_standard';
 const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [, , UPRIGHT, SIDEWAYS] = FAMILIES;
@@ -86,7 +89,9 @@ function boundAll(): Bound[] {
     own.build.weapons = IDS.slice(0, most).map((id) => ({ ...structuredClone(slot), item: id, since: end.tick - HELD_S * stepHz() }));
     const elements = structuredClone(c.file.elements);
     const form = c.moment === RING ? formOf(c.family, c.size) : null;
-    bindResults(elements, { screen: c.screen, state: own, ui, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
+    // A file of a weapon revealed is bound to a ride that revealed one, as the page asks for it (src/ui/flow.ts).
+    const told = REVEALED.test(c.moment) ? { ...ui, revealedNow: IDS[0]! } : ui;
+    bindResults(elements, { screen: c.screen, state: own, ui: told, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
     return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements) };
   });
 }
@@ -99,6 +104,8 @@ const homeOf = (b: Bound, pane: LayoutElement): LayoutElement[] => [b.elements, 
 const BAND = /^linear-gradient\(to top,/;
 
 describe('the lists of Victory and of Defeat where they scroll', () => {
+  // The words are measured as the page measures them: a row grows where its words ask a line more.
+  beforeAll(async () => { await widths(); });
   it('THE SUM ALWAYS IN VIEW: the sum plate stands in no window that scrolls, on the page, under no button (the upright phone as built)', () => {
     const faults: string[] = [];
     let seen = 0;
