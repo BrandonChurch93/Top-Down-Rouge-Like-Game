@@ -6,6 +6,62 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T50, the sweep's tests: the HUD, the words with gold, the figures that fit (Dec 5, 2026, 8:56 PM MT)
+
+Three children over the wallet's head `1b6ec5c2`, each a test alone (no file of src/ is touched), by the lead's
+order of the sweep (4:48 PM MT: "each is a child with its red test first"; 7:06 PM MT: "the T50 sweep as
+ordered"). The ring child (the results' damage, TIME, KILLS and LEVEL) is on its own branch, the section under
+this one.
+
+1. `0f9b68c6a` tests/ui/binders/hud-figures.test.ts: THE HUD's level, gold and kills, on the HUD's own binding
+   (`bindHud`), in every carried file that holds the three keys. MEASURED: 570 files of 19 screens, 8,550
+   figures laid. RED as first written (a level of one digit up to three, gold and kills up to six): 4,560
+   tellings, every one at the last digit (level 1,140, gold 1,710, kills 1,710; a telling is a figure as laid
+   or as composed, and gold and kills of one text are told for each other too); on the computer a level of
+   three digits stands at 0.87 of its size, gold and kills of six at 0.85. With a level of one digit or two and
+   gold and kills of up to five: 0 narrower, 0 edges moved, 0 new meetings. As committed: 2 passed, 1 expected
+   fail named OWED (the one digit more).
+   NOT CURED, AND WHY: the cure by the gold lines' way would stand in `bindHud` (src/ui/bind.ts), a file that
+   is not mine (the frame's), called by the binders of 19 screens. No ride seen reaches the digit: the first
+   level ridden to its Clear by a knight no one steers ends at level 30 or 31 with 6,290 to 6,981 kills (the
+   ring child's stills, MEASURED on those rides); gold of six digits in one ride is not reached by the data
+   (STATED). QUESTION to the lead, MY PICK: it stays OWED and is a row for the frame's owner only if a ride of
+   a later land shows a level of three digits.
+2. `7c5021fea` tests/ui/binders/words-with-gold.test.ts: THE WORDS THAT WRAP AND HOLD GOLD (the red test the
+   lead asked before any cure): `menu.abandon.body`, `run.pause.leave_end_desc`, `run.pause.restart_desc`,
+   `menu.upgrades.refund_body`, `menu.upgrades.short`, on the carried files' own boxes (no binder of theirs lays
+   a box anew). MEASURED: 156 files, 1,092 words laid. RED as first written (a figure of one digit up to the
+   seven of `wallet_gold_max`): 94 words in 94 files ask a second line and would be drawn at about half their
+   size, every one with a figure of seven digits and none with fewer (abandon's body 21, end and leave 11,
+   restart 7, "short by" 55; the refund's body 0). As committed: 2 passed, 1 expected fail named OWED (the
+   seventh digit).
+   NO CURE PROPOSED: a ride's kept gold of a million is not reached, and the gold a price is short by is under
+   the largest price of src/data (STATED). MY PICK: it stays OWED.
+3. `be7d67300` tests/ui/binders/sweep-held.test.ts: THE FIGURES THAT FIT, HELD (a guard, green as written).
+   MEASURED: Pause's Gold so far, Kills and Hits taken hold every count of digits up to the wallet's seven (72
+   files, 1,512 figures laid, 0 narrower); the HUD's health holds three digits each side (737 places), the
+   chest's gold four (108 places), the results' total gold five (60 places): 2,943 figures laid, 0 narrower.
+   STATED by a scratch probe of the same shape (not committed): one digit more is drawn smaller: the health
+   of four digits on the upright phone alone (0.79), the chest's gold of five (0.86 to 0.88), the total of six
+   (0.88 to 0.89); the war chest's gold holds six.
+
+MEASURED before the hand-in, on `ff7fcf9beb77727a474a054461a81e1bf19c3868` (clean tree, niced, alone):
+- merged first: origin/main `bb9f84f150ca31cc1bc0f703a460adb27c46fc08` (T49, landed 7:31 PM MT) into `be7d6730`
+  by `git merge` (no rebase, no force); the merge is `ff7fcf9beb77727a474a054461a81e1bf19c3868`, the sha RUN.
+- `npm test` (plan-values --check, tsc --noEmit, vitest), 7:37:23 PM to 8:55:18 PM MT: exit 0. Test files
+  1,456 passed of 1,456, 0 failed. Tests 23,504 passed, 0 failed, 11 expected fail, 102 skipped, 15 todo
+  (23,632). Duration 4,660.69 s. tsc: no error (the run's own step).
+- `npm run build`: exit 0; dist/ holds 3,727 files, 137,091,524 bytes; 0 paths not relative; 0 outside
+  addresses that could be loaded.
+- MY FAULT, said here: one stamp in my low mail to the mapper (about 8:10 PM MT) was typed and not read from
+  the clock; no time of that mail is to be leaned on.
+
+THE 67 WALLETS THAT MEET A NEIGHBOUR (the lead's YES of 7:06 PM MT to the wallet on a line of its own): the list
+by file went to the screens app builder at 7:07 PM MT (42 files: Main on the sideways phone, 9 files, the pill
+on `lettering word` from 6 digits at Text size 100 and from 5 at the larger two; Upgrades on the upright phone,
+33 files, the pill on `screen title`, from 7 digits mostly, from 4 in short_none_bought_not_approved at the
+largest Text size). MEASURED by the walk of tests/ui/binders/wallet-room.test.ts.
+
 ### G2 the ring child and the wallet's whole run (Dec 5, 2026, 6:53 PM MT)
 
 THE WALLET'S WHOLE RUN, MEASURED on `a6caed278db67eb168b0b6c39cdb42aa0c7279ce` (the wallet child, the section
