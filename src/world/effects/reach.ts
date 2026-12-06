@@ -28,8 +28,15 @@ export const REACH = {
   colour: 0xe4ecf6,
   /** The fill's strength where its layers lie over each other (the ruling: "the stronger fill 0.32"). */
   alpha: 0.32,
-  /** The fill is laid in this many thin layers of one strength, so that no step of it is a line. */
+  /** The fill is laid in this many thin layers of one strength, so that no step of it is a line; fewer where it fades (`least`). */
   layers: 16,
+  /**
+   * No layer is laid weaker than this: where the fill or the band fades it wears fewer layers, down to one. MEASURED on the stills of Dec 6, 2026
+   * (step 10 of a cut, the computer and the upright phone, the darkest floor): sixteen layers of a fill at two fifths of its strength lifted the
+   * floor's red by 0.0 and its green by 0.1 of 255 and its blue by 14.7, where one layer of the same strength lifted them by 4.1, 7.9 and 18.0: the
+   * glass has 256 levels and a layer too weak is rounded away, colour by colour, so the steel went out blue. My PICK, under a whole fill's layer.
+   */
+  least: 0.02,
   /** The rim: the layers' radii go evenly from the rules' radius down to this share less of it. */
   softR: 0.12,
   /** The two sides: each layer is the wedge narrowed by this angle and turned, evenly from this angle one way to this angle the other; so each side comes up over twice this angle, inside the rules' wedge. */
@@ -59,12 +66,21 @@ function dealOrder(n: number): number[] {
   while (stride < n && shares(stride, n)) stride++;
   return Array.from({ length: n }, (_, i) => (i * stride) % n);
 }
-const DEALT: readonly number[] = dealOrder(REACH.layers);
+/** The orders by the count of layers, made once: DEALT[n] deals n radii. */
+const DEALT: readonly (readonly number[])[] = Array.from({ length: Math.max(REACH.layers, REACH.bandLayers) + 1 }, (_, n) => dealOrder(n));
+
+/** How many layers a strength wears: as many as `most`, fewer where each would be weaker than `least`, one at the least. */
+function layersOf(whole: number, most: number): number {
+  if (!(whole < 1)) return most;
+  const n = Math.floor(Math.log(1 - whole) / Math.log(1 - REACH.least));
+  return n < 1 ? 1 : n > most ? most : n;
+}
 
 /**
  * The rules' own wedge of a Greatsword's cut, filled: the item's sector (x, y, size, angle, arc), whole from
  * its first live tick, going out with the cut's light and never laid after it (`left`: weapons.ts, lightLeft).
- * Every layer lies INSIDE the rules' wedge; the outermost reaches its rim and both its sides. The layers of a
+ * Every layer lies INSIDE the rules' wedge; the outermost reaches its rim and both its sides (one layer alone,
+ * of a fill all but gone, stands on the wedge's middle and reaches its rim). The layers of a
  * wedge wear ONE half angle (the scene makes a shape for each half angle asked: view.ts, dynamicShape), turned
  * a little each way. A cut all the way round (the evolved third cut) has no side: its rim alone is softened.
  * It reads no setting of the player: it says where the blow lands, and the cut's light is what Effect
@@ -75,14 +91,15 @@ export function greatswordReach(left: (item: WorldItem, sink: WorldSink) => numb
     if (!(item.size > 0) || !(item.arc > 0)) return;
     const whole = REACH.alpha * left(item, sink);
     if (!(whole > 0)) return;
-    const n = REACH.layers;
+    const n = layersOf(whole, REACH.layers);
     const a = each(whole, n);
     const round = item.arc >= Math.PI;
     const soft = round ? 0 : Math.min(REACH.softRad, item.arc / 2);
     const half = round ? Math.PI : item.arc - soft;
+    const dealt = DEALT[n]!;
     for (let i = 0; i < n; i++) {
-      const turn = soft * ((2 * i) / (n - 1) - 1);
-      const r = item.size * (1 - (REACH.softR * DEALT[i]!) / (n - 1));
+      const turn = n > 1 ? soft * ((2 * i) / (n - 1) - 1) : 0;
+      const r = n > 1 ? item.size * (1 - (REACH.softR * dealt[i]!) / (n - 1)) : item.size;
       sink.add('sector', item.x, item.y, r, r, item.angle + turn, REACH.colour, a, half, 0);
     }
   };
@@ -120,12 +137,12 @@ export function lanceBand(ready: () => boolean): WorldPainter {
     if (!(whole > 0)) return;
     const out = lanceOutL(item);
     if (!(out > 0)) return;
-    const n = REACH.bandLayers;
+    const n = layersOf(whole, REACH.bandLayers);
     const a = each(whole, n);
     const ux = dx / lane, uy = dy / lane;
     const rot = Math.atan2(dy, dx);
     for (let i = 0; i < n; i++) {
-      const less = (REACH.bandSoft * i) / (n - 1);
+      const less = n > 1 ? (REACH.bandSoft * i) / (n - 1) : 0;
       const long = out - item.size * less;
       if (!(long > 0)) continue;
       sink.add('box', item.x + (ux * long) / 2, item.y + (uy * long) / 2, long, item.size * 2 * (1 - less), rot, REACH.colour, a);

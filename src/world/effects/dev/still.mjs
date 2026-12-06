@@ -1467,6 +1467,27 @@ try {
       const switches = has ? await w.page.evaluate(([m]) => window.effectsDev.reach(m), [state === 'none' ? 'today' : state]) : null;
       if (state === 'none') await w.page.evaluate(([l]) => window.effectsDev.blowHidden(l), [look]);
       let got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      // --reachfilm 300: no blow is looked for; from the tick named the ride goes on that many STEPS and every step is one picture, as
+      // <out>/reachfilm-<window>-<look>-<state>/NNNN.png (the caller sets them to a film at the rules' ticks a second; no film is committed).
+      // <out>/reachfilm-<window>-<look>-<state>.json says each picture's tick and step and the weapon's shapes the rules list at it.
+      if (typeof a.reachfilm === 'string') {
+        const frames = Number(a.reachfilm);
+        const dir = `${OUT}/reachfilm-${name}-${look}-${state}`;
+        rmSync(at(dir), { recursive: true, force: true });
+        mkdirSync(at(dir), { recursive: true });
+        const said = [];
+        for (let i = 0; i < frames && got.end === 'reached'; i++) {
+          got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
+          const shot = await w.page.evaluate(([al, l, n]) => { const d = window.effectsDev; const url = d.png(al); const b = d.blowNow(l, n); return { url, shapes: b.shapes }; }, [alpha, look, nearL]);
+          writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
+          said.push({ frame: i, tick: got.tick, step: got.step, shapes: shot.shapes });
+        }
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
+        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, from, frames: said.length, perSecond: got.hz ?? null, pxPerL: got.pxPerL, pictures: said }, null, 1) + '\n');
+        console.log(`effects still: ${dir}: ${said.length} pictures, one a step, from tick ${from}`);
+        await w.context.close();
+        continue;
+      }
       let before = new Set((await w.page.evaluate(([l, n]) => window.effectsDev.blowNow(l, n), [look, nearL])).ids);
       let begun = null, begunStep = 0;
       const passed = [];
@@ -1491,7 +1512,7 @@ try {
         said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), age, tick: got.tick, step: got.step, stood: begunStep + age - got.step === 0 ? age - (got.tick - begun.tick) : null, drawn: shot.drawn, rules: shot.rules, rider: shot.rider, bodies: shot.bodies });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}  step ${got.step}, ${age - (got.tick - begun.tick)} of the ${age} steps since the blow the world stood  (the blow began at ${begun.tick} aimed at ${begun.aimed} bodies of the tick before, ${begun.ahead} of the living in it, ${begun.near} within ${nearL} L)`);
       }
-      writeFileSync(at(`${OUT}/reach-${name}-${look}-${state}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, alpha, by: 'a blow of the ride itself: the rules\' own shapes, nothing laid by the page but, in the states trial and thin, the twin of the Greatsword\'s sector on the ground (dev.ts, withReachTwins)', from, nearL, crowd, began: begun, passed, pxPerL: got.pxPerL, stills: said }, null, 1) + '\n');
+      writeFileSync(at(`${OUT}/reach-${name}-${look}-${state}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, alpha, by: 'a blow of the ride itself: the rules\' own shapes, nothing laid by the page but, in the state ground, the twin of the Greatsword\'s sector on the ground under the marks (dev.ts, withReachTwins: the stand-in for the scene\'s row)', from, nearL, crowd, began: begun, passed, pxPerL: got.pxPerL, stills: said }, null, 1) + '\n');
       await w.context.close();
     }
   }
