@@ -36,9 +36,15 @@
  * THE ONE SWITCH OF A TEST: RunStart.keptAlive (the contract's: "the knight's health never falls under 1"),
  * so that a ride reaches a fight that lies behind another and rides it to the boss's end; a hit still lands
  * and pushes as it does. The ride ends when the last fight it was sent to is over (the boss killed or
- * gone), or at the bed's cap of steps for that level (twice its length). THE SEEDS: the judged ride's own
- * first; where that ride leaves a boss it was sent to unmet, or met with no step of a tell, the bed's other
- * seeds are ridden in their order until each has a number, and every ride is printed.
+ * gone), or at the ride's cap of steps: the bed's cap for that level (twice its length) for each fight the
+ * ride must come through, the last it was sent to with them (the wave's clock stands while a fight stands,
+ * and no fight has an end of its own but the boss's: a ride sent to a level's third fight was cut short in
+ * its first by one cap for the whole, Dec 6, 2026, 4:02 AM MT: the lord met in one ride of seven). THE SEEDS:
+ * the judged ride's own first; where that ride leaves a boss it was sent to unmet, or met with no step of a
+ * tell, the bed's other seeds are ridden in their order, and after them the seeds that follow the bed's
+ * greatest one by one (SEEDS_MORE of them; as the judged list finds a view, judged/README.md, BUILD-40,
+ * point 6: "the first seed after 20261202 whose ride in this window, with this rider, shows the view"),
+ * until each has a number, and every ride is printed.
  *
  * WHAT IS COUNTED, on every step a fight of the level's stands: the hazards the boss's module owns that are
  * in their tell and show a warning mark (marks-window.ts, warningMark). A step with one or more is a step of
@@ -48,7 +54,8 @@
  * steps of its tells on which the view shown was closer than the window itself (the field's closer view not
  * yet eased out), and how many of those were not whole inside; and HOW FAR FROM THE BOSS THE RIDER STOOD on
  * those steps, the tenth to the ninetieth of them (the lead's word of 1:55 AM MT: "a share measured with a
- * bot says where THAT bot stood").
+ * bot says where THAT bot stood"), and the same of every step the boss's body stood in the fight, which
+ * says, where a boss showed no tell, how near this rider came to it.
  * FOR EACH CARD OF A BOSS (the lines MEASURE-TELL), a mark a step: how many of its marks' steps were not
  * whole inside, and of those: THE WHOLE OF IT OUT (nothing of its rectangle in the window), ITS MIDDLE OUT
  * (some of it shows, the middle of its rectangle does not), ITS RIM ALONE OUT (the middle shows); the mean
@@ -85,8 +92,11 @@ const ASKED = (process.env['BOSS_MARKS_MEASURE'] ?? '').split(',').map((s) => s.
 /** The windows to ride, by the names of the judged rides, commas between. Absent or empty: every one. */
 const ASKED_WINDOWS = (process.env['BOSS_MARKS_WINDOWS'] ?? '').split(',').map((s) => s.trim()).filter((s) => s !== '');
 
-/** A test's own limit, a test's clock: a level kept alive to the bed's cap of steps on the real loop, by each of the bed's seeds. */
-const MEASURE_RIDE_MS = 1_800_000;
+/** How many seeds after the bed's greatest are ridden for a boss that the bed's seeds left with no number: the measure's own count, no number of the game. */
+const SEEDS_MORE = 4;
+
+/** A test's own limit, a test's clock: a level kept alive to its cap of steps on the real loop, by each of the measure's seeds. */
+const MEASURE_RIDE_MS = 3_600_000;
 vi.setConfig({ testTimeout: MEASURE_RIDE_MS });
 
 const DIR = 'judged';
@@ -201,6 +211,8 @@ interface Count {
   ringZoom: number;
   /** How far the rider stood from the boss's body, in L, on each step of its tells: where THIS rider stood, of whom the share is. */
   apart: number[];
+  /** The same on every step the boss's body stood in the fight. */
+  apartAll: number[];
 }
 
 const wants = wanted();
@@ -220,7 +232,8 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
   const rider = new NarrowEyes(seed);
   const last = Math.max(...list.map((w) => w.fight));
   const counts = new Map<number, Count>();
-  const cap = (1 + 1) * ticksOf(sim.data.level(level).lengthS);
+  // The bed's cap (twice the level's length) for each fight the ride must come through: the last it is sent to, and those before it.
+  const cap = (1 + last) * (1 + 1) * ticksOf(sim.data.level(level).lengthS);
   let steps = 0;
   let done = false;
   /** Every fight of the level that stood on a step of the ride, with its first tick: said where a fight was not met. */
@@ -244,7 +257,7 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
     if (c === undefined) {
       c = {
         steps: 0, inside: 0, marks: 0, closer: 0, closerOut: 0, worst: null, zoomLeast: state.view.zoom, zoomMost: state.view.zoom, card: fight.card, body: '', from: tick, killed: -1, over: -1,
-        tells: new Map(), ringR: 0, ringSteps: 0, ringInside: 0, ringZoom: 0, apart: [],
+        tells: new Map(), ringR: 0, ringSteps: 0, ringInside: 0, ringZoom: 0, apart: [], apartAll: [],
       };
       counts.set(fight.fight, c);
     }
@@ -260,6 +273,7 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
     }
     const bossOut = body !== undefined && !within(win, body.pos.x, body.pos.y);
     const knight = state.rider.pos;
+    if (body !== undefined && !body.gone) c.apartAll.push(Math.hypot(knight.x - body.pos.x, knight.y - body.pos.y));
     let told = 0;
     let out = 0;
     let which = '';
@@ -343,7 +357,8 @@ describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of 
   });
 
   it.each(rides)('$level on the $window', ({ level, list, window, j }) => {
-    const seeds = [j.seed, ...BED_SEEDS.filter((s) => s !== j.seed)];
+    const after = Math.max(...BED_SEEDS);
+    const seeds = [j.seed, ...BED_SEEDS.filter((s) => s !== j.seed), ...Array.from({ length: SEEDS_MORE }, (_, k) => after + 1 + k).filter((s) => s !== j.seed)];
     /** The fights of the list that a ride came to, and those that have a step of a tell. */
     const met = new Set<number>();
     const numbered = new Set<number>();
@@ -365,7 +380,7 @@ describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of 
           : 'none lies out';
         const zooms = c.steps > 0 ? `${c.zoomLeast.toFixed(PLACES + 1)} to ${c.zoomMost.toFixed(PLACES + 1)}` : 'none';
         const end = c.killed >= 0 ? `killed at tick ${c.killed}` : c.over >= 0 ? `not killed, the fight over at tick ${c.over}` : `not killed in ${r.steps} steps (the cap ${r.cap})`;
-        console.log(`MEASURE ${where} | field_zoom_start ${r.zoomStart} | ${c.card} | ${c.body || 'no body seen'} | steps of its tells ${c.steps} | whole inside ${c.inside} | share ${share} | marks ${c.marks} | worst: ${worst} | zoom on those steps ${zooms} | of them under a closer view ${c.closer}, not whole inside ${c.closerOut} | the rider stood from the boss, tenth to ninetieth of those steps, ${tenthToNinetieth(c.apart)} | fight from tick ${c.from} | ${end}`);
+        console.log(`MEASURE ${where} | field_zoom_start ${r.zoomStart} | ${c.card} | ${c.body || 'no body seen'} | steps of its tells ${c.steps} | whole inside ${c.inside} | share ${share} | marks ${c.marks} | worst: ${worst} | zoom on those steps ${zooms} | of them under a closer view ${c.closer}, not whole inside ${c.closerOut} | the rider stood from the boss, tenth to ninetieth of those steps, ${tenthToNinetieth(c.apart)} | and of every step of the fight (${c.apartAll.length}), ${tenthToNinetieth(c.apartAll)} | fight from tick ${c.from} | ${end}`);
         console.log(`MEASURE-RING ${where} | radius ${c.ringR.toFixed(PLACES)} L | steps locked ${c.ringSteps} | the whole ring in the window ${c.ringInside} (${percent(c.ringInside, c.ringSteps)}) | the most zoom to hold it ${c.ringZoom.toFixed(PLACES + 1)}`);
         for (const [attack, t] of c.tells) {
           const outs = t.out > 0
