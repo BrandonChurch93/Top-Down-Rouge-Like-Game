@@ -928,6 +928,43 @@ function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
 }
 
 /**
+ * THE PEAK'S CARDS STAND CLEAR OF THE CHEST (the lead's row (3) of Dec 6, 2026, 8:38 and 8:45 AM MT: "the peak's
+ * cards lifted together clear of the chest, no card out of its window, no word smaller", built in the binder:
+ * the carried files of research/round7/compose/ are not edited). The composer laid the cards' foot on the top of
+ * a chest it drew smaller on the peaks; at its one size and on its one foot line the chest reaches up under
+ * them. Where more than the half of it lies under the cards, the cards are lifted together, by halves of a
+ * unit and no further than it takes, toward what stands over them (the title's banner).
+ * PICK (the row names the lift alone; on the upright phone the banner leaves five cards too little room for
+ * it): a gap is never closed under the gap two cards of a row keep between them, or the half of the composed
+ * gap where no two stand in a row; where the lift alone does not reach, the rows close the gaps between them
+ * by one same amount, to that least gap at the most. No card changes its size and no word its own.
+ * Where even that does not clear the chest, the cards stand as composed and the chest leaves (`goneThisShowing`).
+ */
+function clearOfChest(elements: LayoutElement[], chest: LayoutElement, cards: LayoutElement[]): void {
+  if (cards.length === 0 || cards.some((card) => !elements.includes(card)) || !halfHidden(elements, chest)) return;
+  const groups = cardRows(cards);
+  const top = Math.min(...cards.map((card) => boxOf(card)[Y]!));
+  const [from, to] = [Math.min(...cards.map((card) => boxOf(card)[X]!)), Math.max(...cards.map(right))];
+  // What stands over the cards: the lowest foot of what is seen above their first row and across them (the banner, the strip).
+  const window = Math.max(...elements.map((el) => boxOf(el)[W]! * boxOf(el)[H]!));
+  const over = elements.filter((el) => el !== chest && !cards.includes(el) && el.hidden !== true && el.box !== undefined && boxOf(el)[W]! * boxOf(el)[H]! < window - HAIR
+    && bottom(el) <= top + HAIR && boxOf(el)[X]! < to - HAIR && right(el) > from + HAIR);
+  if (over.length === 0) return;
+  const gap = top - Math.max(...over.map(bottom));
+  const beside = groups.flatMap((row) => row.slice(1).map((card, i) => boxOf(card)[X]! - right(row[i]!))).filter((g) => g > HAIR);
+  const least = beside.length > 0 ? Math.min(...beside) : gap / HALF;
+  const between = groups.slice(1).map((row, i) => Math.min(...row.map((card) => boxOf(card)[Y]!)) - Math.max(...groups[i]!.map(bottom)));
+  const [lift, close] = [Math.max(0, gap - least), Math.max(0, Math.min(...between, Infinity) - least)];
+  const stood = new Map(cards.map((card) => [card, boxOf(card)[Y]!] as const));
+  const place = (up: number, closer: number): void => groups.forEach((row, i) => { for (const card of row) card.box = [boxOf(card)[X]!, stood.get(card)! - up - i * closer, boxOf(card)[W]!, boxOf(card)[H]!]; });
+  const step = 1 / HALF;
+  // Lifted together, as little as clears the chest; then, with the whole lift, the rows closer.
+  for (let up = step; up <= lift + HAIR; up += step) { place(up, 0); if (!halfHidden(elements, chest)) return; }
+  if (groups.length > 1 && Number.isFinite(close)) for (let closer = step; closer <= close + HAIR; closer += step) { place(onHalf(lift - step / HALF), closer); if (!halfHidden(elements, chest)) return; }
+  place(0, 0);
+}
+
+/**
  * The summary a chest's showing ends on, by the words the flow names it with (src/ui/flow.ts `runScreen`, which
  * is not this builder's file: tests/ui/binders/chest-one-size.test.ts holds the two equal).
  */
@@ -1054,5 +1091,7 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   for (const el of [...byKey(elements, REDRAW_DIM_USED), ...byKey(elements, REDRAW_DIM_NONE)]) {
     if (dim === null) el.hidden = true; else el.text_key = dim;
   }
+  // The peak's cards (a file of the show that holds cards) stand clear of the chest.
+  if (stand !== null && moving) clearOfChest(elements, stand, rows.filter((row) => row.hidden !== true));
   return stand;
 }
