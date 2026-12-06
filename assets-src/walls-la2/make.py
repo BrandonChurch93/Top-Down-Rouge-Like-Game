@@ -98,6 +98,9 @@ EDGE_SOFT = 25       # px along the run (a quarter of one L): an edge is read as
 STRAIGHT = 6         # px: a stretch of an edge that stays within so much is A STRAIGHT EDGE; of the edge at which the laid leaves begin none may run longer than one L (asserted)
 SHADE = 12           # px: A ROOT SHADED TOWARD THE LEAVES OVER ITS LAST PX (the same ruling): what is not laid, within so far of the laid leaves, is taken toward their shade
 SHADE_BY = 0.8       # the share of the way, at the leaves' edge; never lighter than it was
+LIGHT_NEAR, LIGHT_STEPS = 0.5, 14    # of 255: how near the right side's runs as cut come to the left side's in mean lightness; the most halvings to find its one figure
+OWN_FROM = 2 * JOIN + WAVE_SOFT     # px along the run: a stretch of the take's own that is neither laid nor shut is waved in its place if it is at least this long (shorter, the wave is nought at both its ends and next to nought between)
+OWN_OVER = 10        # px past the line from which such a stretch's moved px are laid over its own: nearer the line than OVER, so that a trunk or a stone that stands beyond it is not touched
 TWIN = 1000          # what a stretch laid once before costs against one not yet laid (px of difference at the joins)
 # the bark: boxes (left, top, right, bottom) of each take that hold trunk alone, read by eye on the take with a grid
 BARK = {'upper': ((520, 40, 620, 120), (360, 290, 410, 340), (320, 530, 380, 590), (1010, 560, 1090, 620)),
@@ -138,7 +141,10 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
     measured beside it). Inside the line all is still thrown away; past the line the run still loses no px.
     THE SHADE (the same ruling): what is not laid and lies within SHADE px of the laid leaves, a root's or a stone's
     last px before it goes under them, is taken toward the leaves' own shade (the darker quarter of the laid
-    leaves' px), by SHADE_BY at their edge and by nought SHADE px away; a px as dark as that shade is left as it is."""
+    leaves' px), by SHADE_BY at their edge and by nought SHADE px away; a px as dark as that shade is left as it is.
+    THE WHOLE FOOT (ruling of 7:06 AM MT): after the drops, every stretch of the take's own that is neither laid nor
+    shut and at least OWN_FROM long is laid on itself with its own wave. Returns what was laid, what was waved in
+    its place, and the longest straight stretch of each strip's whole outline as the take gives it and as cut."""
     from scipy import ndimage
     src = {k: v.copy() for k, v in blocks.items()}
     n = next(iter(blocks.values())).shape[1]
@@ -168,6 +174,26 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
             while e[lo:hi + 1].max() - e[lo:hi + 1].min() > STRAIGHT: lo += 1
             best = max(best, hi + 1 - lo)
         return best
+    def moved(new0, u, over=OVER):
+        """A stretch's own px, each row of the take moved across the line by the wave `u` (-1 to 1 a row): the px,
+        where they are laid (inside the line all; past it from a ragged edge on), and the move of each row in px."""
+        m = new0.shape[1]; t = np.arange(rows_across)[:, None]; cols = np.arange(m)[None, :]
+        foot0 = np.where((new0[depth:, :, 3] > 0).any(0), rows_across - depth - np.argmax((new0[depth:, :, 3] > 0)[::-1], 0), 0)     # how far inside the line the stretch's own leaves reach
+        room = ndimage.uniform_filter1d(np.clip(ndimage.minimum_filter1d(foot0, 2 * WAVE_SOFT + 1, mode='nearest') - WAVE_KEEP, 0, WAVE).astype(float), size=WAVE_SOFT, mode='nearest')    # how far they may be drawn back
+        i = np.arange(m); taper = smooth(np.minimum(i, m - 1 - i) / JOIN)
+        push = ndimage.uniform_filter1d(np.clip(WAVE_KEEP - ndimage.minimum_filter1d(foot0, WAVE_SOFT, mode='nearest'), 0, WAVE).astype(float), size=WAVE_SOFT, mode='nearest') * taper     # where its own foot is next to nought the stretch is moved IN by what it lacks
+        base = np.where(u < 0, room, WAVE) * u; wv = np.rint(np.where((push > 0) & u.any(), push + np.maximum(base, 0), base)).astype(int); grow = GROW * u * over / OVER      # a foot of next to nought is moved in by what it lacks AND by the wave's reach in: it swings as the others do, and does not lie straight at WAVE_KEEP
+        at = t - wv[None, :]; ok = (at >= 0) & (at < rows_across)
+        new = np.where(ok[..., None], new0[np.clip(at, 0, rows_across - 1), cols], 0)        # the stretch's own px, each row of the take moved across the line
+        lum = new[..., :3] @ LUM
+        light = np.clip(lum / (2 * max(float(np.median(lum[new[..., 3] > 0])), 1.0)), 0, 1)
+        light = np.asarray(Image.fromarray((light * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(SOFT))).astype(np.float32) / 255     # whole leaves, no single px
+        ramp = np.clip((t - (depth - over) + grow[None, :]) / over, 0, 1)      # 0 where the leaves begin (`over` px past the line, and by the wave more or less), 1 from the line on
+        w = (t >= depth) | ((ramp + RAG * (light - 0.5) > 0.5) & (new[..., 3] >= 255))   # inside the line all is thrown away; past the line a px is laid only where the laid stretch is solid: the run loses none
+        return new, w, wv
+
+    reach_of = lambda px: np.where((px[depth:, :, 3] > 0).any(0), px.shape[0] - depth - np.argmax((px[depth:, :, 3] > 0)[::-1], 0), 0)     # how far inside the line a foot reaches, a row of the take
+
     used = {k: np.zeros(n, bool) for k in blocks}
     laid = {k: [] for k in blocks}
 
@@ -194,25 +220,8 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
         new0 = src[dk][:, jl + d:jr + d]; old = blocks[k][:, jl:jr]
         t = np.arange(rows_across)[:, None]; cols = np.arange(jr - jl)[None, :]
 
-        foot0 = np.where((new0[depth:, :, 3] > 0).any(0), rows_across - depth - np.argmax((new0[depth:, :, 3] > 0)[::-1], 0), 0)     # how far inside the line the stretch's own leaves reach
-        room = ndimage.uniform_filter1d(np.clip(ndimage.minimum_filter1d(foot0, 2 * WAVE_SOFT + 1, mode='nearest') - WAVE_KEEP, 0, WAVE).astype(float), size=WAVE_SOFT, mode='nearest')    # how far they may be drawn back
-
-        i = np.arange(jr - jl); taper = smooth(np.minimum(i, jr - jl - 1 - i) / JOIN)
-        push = ndimage.uniform_filter1d(np.clip(WAVE_KEEP - ndimage.minimum_filter1d(foot0, WAVE_SOFT, mode='nearest'), 0, WAVE).astype(float), size=WAVE_SOFT, mode='nearest') * taper     # where its own foot is next to nought the stretch is moved IN by what it lacks
-
-        def laid_with(u):
-            base = np.where(u < 0, room, WAVE) * u; wv = np.rint(np.where((push > 0) & u.any(), np.maximum(base, push), base)).astype(int); grow = GROW * u
-            at = t - wv[None, :]; ok = (at >= 0) & (at < rows_across)
-            new = np.where(ok[..., None], new0[np.clip(at, 0, rows_across - 1), cols], 0)        # the stretch's own px, each row of the take moved across the line
-            lum = new[..., :3] @ LUM
-            light = np.clip(lum / (2 * max(float(np.median(lum[new[..., 3] > 0])), 1.0)), 0, 1)
-            light = np.asarray(Image.fromarray((light * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(SOFT))).astype(np.float32) / 255     # whole leaves, no single px
-            ramp = np.clip((t - (depth - OVER) + grow[None, :]) / OVER, 0, 1)      # 0 where the leaves begin (OVER past the line, and by the wave more or less), 1 from the line on
-            w = (t >= depth) | ((ramp + RAG * (light - 0.5) > 0.5) & (new[..., 3] >= 255))   # inside the line all is thrown away; past the line a px is laid only where the laid stretch is solid: the run loses none
-            return new, w, wv
-
         u = wave_of(new0)
-        _, w_flat, _ = laid_with(np.zeros(jr - jl)); new, w, wv = laid_with(u)
+        _, w_flat, _ = moved(new0, np.zeros(jr - jl)); new, w, wv = moved(new0, u)
         begin = lambda q: depth - np.argmax(q, 0)                     # how far past the line the laid leaves begin
         ends = lambda q, px: np.where((px[depth:, :, 3] > 0).any(0), px.shape[0] - depth - np.argmax((px[depth:, :, 3] > 0)[::-1], 0), 0)     # how far inside the line they reach
         straight = {'where_the_leaves_begin': {'without_the_wave': longest_straight(begin(w_flat)), 'with_it': longest_straight(begin(w))},
@@ -251,7 +260,31 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
             for i in range(parts):
                 end = hi if i == parts - 1 else lo + round((hi - lo) * (i + 1) / parts) + JOIN
                 lay(k, s0, s1, at, end, i == parts - 1); at = end
-    return laid
+    # THE WAVE ON THE WHOLE FOOT (the lead's ruling of Dec 6, 2026, 7:06 AM MT: "the wave on the WHOLE foot, the take's
+    # own stretches too, before any take of leaves alone"): every stretch of a strip that is neither laid nor shut
+    # is laid ON ITSELF, each row of the take moved across the line by its own leaves' wave (nought at its two
+    # ends, so it meets its neighbours as it did); no root lies there, so nothing is shaded.
+    own = {k: [] for k in blocks}; whole = {}; deepest = {k: int(reach_of(v).max()) for k, v in blocks.items()}
+    for k in sorted(blocks):
+        free = np.ones(n, bool)
+        for l in laid[k]: free[l['laid_from_to'][0] - x0:l['laid_from_to'][1] - x0] = False
+        for (s0, s1) in (shut_rows or {}).get(k, ()): free[s0 - x0:s1 - x0] = False
+        at = None
+        for i, v in enumerate(list(free) + [False]):
+            if v and at is None: at = i
+            if not v and at is not None:
+                a0, a1 = at, i; at = None
+                if a1 - a0 < OWN_FROM: own[k].append({'rows_of_the_take': [a0 + x0, a1 + x0], 'waved': False}); continue
+                new0 = blocks[k][:, a0:a1].copy()
+                new, w, wv = moved(new0, wave_of(new0), OWN_OVER)
+                out = np.where(w[..., None], new, new0); out[depth + deepest[k]:] = 0        # the wave carries no foot farther inside the line than the strip's deepest reached before it
+                blocks[k][:, a0:a1] = out
+                own[k].append({'rows_of_the_take': [a0 + x0, a1 + x0], 'waved': True, 'the_wave_px': [int(wv.min()), int(wv.max())], 'steepest_step_of_the_wave_px_a_row': int(np.abs(np.diff(wv)).max()),
+                               'longest_straight_stretch_of_its_outline_px': {'before': longest_straight(reach_of(new0)), 'after': longest_straight(reach_of(blocks[k][:, a0:a1]))}})
+        whole[k] = {'as_the_take_gives_it': longest_straight(reach[k]), 'as_cut': longest_straight(reach_of(blocks[k])),
+                    'share_of_its_rows_laid_or_waved': round(1 - sum(o['rows_of_the_take'][1] - o['rows_of_the_take'][0] for o in own[k] if not o['waved']) / n - sum(s1 - s0 for (s0, s1) in (shut_rows or {}).get(k, ())) / n, 4)}
+        assert whole[k]['as_cut'] <= one_L, ('a straight stretch of the whole foot\'s outline runs longer than one L', k, whole[k], one_L)
+    return laid, own, whole
 
 
 def cut_take(src, prefix, turned, cut, dark=None, names=None, top_share=TOP_SHARE, soft_out=False, drop=None, gains=None, mirror=False, shut=None):
@@ -301,12 +334,12 @@ def cut_take(src, prefix, turned, cut, dark=None, names=None, top_share=TOP_SHAR
     out = {'source': {'file': f'assets-src/walls-la2/{src}', 'sha256': hashlib.sha256(raw).hexdigest(), 'px': list(im.size)}, 'turned': turned, 'mirrored': mirror,
            'columns_of_the_take': [x0, x1], 'the_run': {'depth_px': depth, 'depth_L': round(depth / cut, 4), 'length_px': x1 - x0, 'length_L': round((x1 - x0) / cut, 4)},
            'the_dark': [int(round(c)) for c in dark], 'the_takes_own_dark': [int(round(c)) for c in own], 'pieces': []}
-    laid = {}
+    laid, own, whole = {}, {}, {}
     if drop:
         deep = max(r['foot_to'] - r['line'] for r in read) + WAVE       # room for the wave
         a = a.astype(np.float32); a[..., 3] = np.where(a[..., 3] >= SOLID_FROM, 255, a[..., 3])
         blocks = {name: a[r['line'] - depth:r['line'] + deep, x0:x1].copy() for name, r in zip(names, read)}
-        laid = lay_leaves(blocks, depth, x0, drop, cut, shut)
+        laid, own, whole = lay_leaves(blocks, depth, x0, drop, cut, shut)
         for name, r in zip(names, read):
             block = blocks[name]
             if gains is not None: block[..., :3] = np.clip(block[..., :3] * np.asarray(gains, dtype=np.float32), 0, 255)
@@ -324,7 +357,7 @@ def cut_take(src, prefix, turned, cut, dark=None, names=None, top_share=TOP_SHAR
         Image.fromarray(np.ascontiguousarray(back(np.clip(foot + 0.5, 0, 255).astype(np.uint8))), 'RGBA').save(os.path.join(HERE, ff))
         on_line = float((run[-1, :, 3] == 255).mean())
         reach = np.nonzero((foot[..., 3] >= SOLID_FROM).any(1))[0]
-        out['pieces'].append({'name': name, **r, 'run': fr, 'foot': ff, **({'the_leaves_laid': laid[name]} if name in laid else {}),
+        out['pieces'].append({'name': name, **r, 'run': fr, 'foot': ff, **({'the_leaves_laid': laid[name], 'its_own_stretches': own[name], 'longest_straight_stretch_of_the_whole_foots_outline_px': whole[name]} if name in laid else {}),
                               'the_runs_lowest_row_share_solid': round(on_line, 4), 'the_runs_px_share_solid': round(float((run[..., 3] == 255).mean()), 4),
                               'foot_depth_px': int(foot.shape[0]), 'foot_depth_L': round(foot.shape[0] / cut, 4), 'foot_solid_reach_L': round((int(reach.max()) + 1) / cut, 4),
                               'foot_px_share_solid': round(float((foot[..., 3] == 255).mean()), 4),
@@ -350,8 +383,20 @@ def bark_as_cut(d, boxes, turned):
     return {'px': int(len(px)), 'median': [round(float(v), 1) for v in np.median(px, 0)], 'median_lightness': round(float(np.median(px @ [0.299, 0.587, 0.114])), 1)}
 
 
-def side_of(src, prefix, key, cut, top, drop=None, shut=None, mirror=False):
-    """A side in the game's own view: cut, its foot leaves alone, its bark the upper run's AS CUT."""
+def run_as_cut(d):
+    """The mean lightness of a side's runs AS CUT: every solid px of the written runs, the dark they go into too."""
+    px = [a[a[..., 3] >= SOLID_FROM][:, :3].astype(float) for a in (np.asarray(Image.open(os.path.join(HERE, p['run']))) for p in d['pieces'])]
+    px = np.concatenate(px)
+    return {'px': int(len(px)), 'mean_lightness': round(float((px @ [0.299, 0.587, 0.114]).mean()), 2)}
+
+
+def side_of(src, prefix, key, cut, top, drop=None, shut=None, mirror=False, as_light_as=None):
+    """A side in the game's own view: cut, its foot leaves alone, its bark the upper run's AS CUT.
+    `as_light_as` (ruling of 7:06 AM MT, the right side): another side, cut already. The one figure is then not the
+    one that gives this side's bark the upper run's lightness but the one that gives ITS RUNS AS CUT, every solid px
+    of them, the mean lightness of that side's runs as cut (within LIGHT_NEAR of 255), so that the two walls of one
+    window do not differ; still one figure for the three channels, the colour kept. What its bark then differs from
+    the upper run's by is written, not asserted."""
     names = tuple(sorted(SIDE_DROP if drop is None else drop))
     # read once as it comes, for the line and the depth alone: the side is lit as deep as the upper run is, the rest of it goes into the dark
     plain = cut_take(src, prefix, True, cut, top['the_dark'], names=names, soft_out=True, mirror=mirror)
@@ -382,8 +427,25 @@ def side_of(src, prefix, key, cut, top, drop=None, shut=None, mirror=False):
     gain = round((lo + hi) / 2, 4); gains = [gain] * 3
     before_cut = bark_as_cut(cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True, mirror=mirror), BARK[key], True)
     side = cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True, drop=SIDE_DROP if drop is None else drop, gains=gains, mirror=mirror, shut=shut)
+    by_bark = {'one_figure': gain, 'its_bark_as_cut': bark_as_cut(side, BARK[key], True), 'its_runs_as_cut': run_as_cut(side)}
+    if as_light_as is not None:
+        want = run_as_cut(as_light_as)['mean_lightness']
+        assert by_bark['its_runs_as_cut']['mean_lightness'] < want, ('this side is no darker than the other by its bark\'s figure', by_bark, want)
+        lo, hi = gain, 2.0
+        for _ in range(LIGHT_STEPS):
+            mid = round((lo + hi) / 2, 4)
+            side = cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True, drop=SIDE_DROP if drop is None else drop, gains=[mid] * 3, mirror=mirror, shut=shut)
+            if run_as_cut(side)['mean_lightness'] < want: lo = mid
+            else: hi = mid
+            if abs(run_as_cut(side)['mean_lightness'] - want) <= LIGHT_NEAR / 4: break
+        gain = mid; gains = [gain] * 3
+        got = run_as_cut(side)
+        assert abs(got['mean_lightness'] - want) <= LIGHT_NEAR, ('the side\'s runs as cut are not as light as the other side\'s', got, want)
     after_cut = bark_as_cut(side, BARK[key], True)
-    assert abs(up_cut['median_lightness'] - after_cut['median_lightness']) <= BARK_NEAR < abs(up_cut['median_lightness'] - before_cut['median_lightness']), ('the side\'s bark as cut is not as dark as the upper run\'s', up_cut, before_cut, after_cut)
+    if as_light_as is not None:
+        side['as_light_as_the_other_side'] = {'the_other_sides_runs_as_cut': run_as_cut(as_light_as), 'by_the_figure_of_its_bark': by_bark, 'its_runs_as_cut_now': run_as_cut(side), 'one_figure_now': gain,
+                                              'its_bark_as_cut_now_less_the_upper_runs_lightness': round(after_cut['median_lightness'] - up_cut['median_lightness'], 1)}
+    assert as_light_as is not None or abs(up_cut['median_lightness'] - after_cut['median_lightness']) <= BARK_NEAR < abs(up_cut['median_lightness'] - before_cut['median_lightness']), ('the side\'s bark as cut is not as dark as the upper run\'s', up_cut, before_cut, after_cut)
     side['the_bark'] = {'as_the_tool_gave_it': {'the_upper_takes': up, 'this_takes': own},
                         'as_cut': {'the_upper_runs': up_cut, 'this_before_the_figures': before_cut, 'this_after': after_cut},
                         'one_figure_on_every_px': gain, 'this_after_less_the_upper_runs_a_channel': [round(v - u, 1) for u, v in zip(up_cut['median'], after_cut['median'])],
@@ -397,11 +459,11 @@ def main():
     top = cut_take(SRC, 'run_top', False, cut)
     left = cut_take(SRC_LEFT, 'run_left', True, cut, top['the_dark'])     # one dark for the whole rim: the upper run's
     side = side_of(SRC_SIDE, 'run_side_left', 'side_left', cut, top)
-    right = side_of(SRC_RIGHT, 'run_side_right', 'side_right', cut, top, drop=RIGHT_DROP, shut=RIGHT_SHUT, mirror=True)
+    right = side_of(SRC_RIGHT, 'run_side_right', 'side_right', cut, top, drop=RIGHT_DROP, shut=RIGHT_SHUT, mirror=True, as_light_as=side)
     out = {'made': 'python3 assets-src/walls-la2/make.py', 'px_to_one_L': cut,
            'picks': {'SOLID_FROM': SOLID_FROM, 'ROW_ON': ROW_ON, 'FULL': FULL, 'END_IN': END_IN, 'TOP_SHARE': TOP_SHARE, 'TOP_ROWS': TOP_ROWS, 'PX_AS_CUT': True,
                      'SIDE_DROP': {k: [list(v) for v in d] for k, d in SIDE_DROP.items()}, 'RIGHT_DROP': {k: [list(v) for v in d] for k, d in RIGHT_DROP.items()}, 'RIGHT_SHUT': {k: [list(v) for v in d] for k, d in RIGHT_SHUT.items()},
-                     'WAVE': WAVE, 'WAVE_KEEP': WAVE_KEEP, 'BARE': BARE, 'WAVE_SOFT': WAVE_SOFT, 'WAVE_LONG': WAVE_LONG, 'WAVE_FULL': WAVE_FULL, 'GROW': GROW, 'EDGE_SOFT': EDGE_SOFT, 'STRAIGHT': STRAIGHT, 'SHADE': SHADE, 'SHADE_BY': SHADE_BY, 'OVER': OVER, 'JOIN': JOIN, 'RAG': RAG, 'SOFT': SOFT, 'NEAR': NEAR, 'BLOOM': BLOOM, 'TWIN': TWIN, 'BARK_NEAR': BARK_NEAR, 'BARK': {k: [list(v) for v in d] for k, d in BARK.items()}},
+                     'OWN_FROM': OWN_FROM, 'OWN_OVER': OWN_OVER, 'LIGHT_NEAR': LIGHT_NEAR, 'LIGHT_STEPS': LIGHT_STEPS, 'WAVE': WAVE, 'WAVE_KEEP': WAVE_KEEP, 'BARE': BARE, 'WAVE_SOFT': WAVE_SOFT, 'WAVE_LONG': WAVE_LONG, 'WAVE_FULL': WAVE_FULL, 'GROW': GROW, 'EDGE_SOFT': EDGE_SOFT, 'STRAIGHT': STRAIGHT, 'SHADE': SHADE, 'SHADE_BY': SHADE_BY, 'OVER': OVER, 'JOIN': JOIN, 'RAG': RAG, 'SOFT': SOFT, 'NEAR': NEAR, 'BLOOM': BLOOM, 'TWIN': TWIN, 'BARK_NEAR': BARK_NEAR, 'BARK': {k: [list(v) for v in d] for k, d in BARK.items()}},
            **top, 'left': left, 'side_left': side, 'side_right': right}
     json.dump(out, open(os.path.join(HERE, 'make.json'), 'w'), indent=1)
     print('THE LEFT SIDE, ITS BARK', json.dumps(side['the_bark']))
