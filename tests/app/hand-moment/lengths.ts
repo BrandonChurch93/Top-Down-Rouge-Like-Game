@@ -1,9 +1,11 @@
-// THE LENGTHS HANDED TO THE PLAYER BY ITS TESTS. The thirty settings `level_up_*` of kit/addenda/037 are not
-// in the data yet (they come with the pipeline's row), and the player reads none: its lengths are GIVEN. So no
-// length of the game is typed here either. Each shape is built of two lengths the data holds today, in whole
-// steps of the rules: the rules' own guard of the hand (`card_input_delay_s`) and, as a second length that is
-// not the guard, the fade of the chest's calm frame (`chest_reduce_motion_fade_s`). They are STAND-INS that
-// say nothing of how long the moment is: what the tests hold is how the player counts ANY lengths given.
+// THE LENGTHS HANDED TO THE PLAYER BY ITS TESTS. The player reads no setting: its lengths are GIVEN. So no
+// length of the game is typed here either. The stand-in shapes are built of two lengths the data holds, in
+// whole steps of the rules: the rules' own guard of the hand (`card_input_delay_s`) and, as a second length
+// that is not the guard, the fade of the chest's calm frame (`chest_reduce_motion_fade_s`). They say nothing of
+// how long the moment is: what the tests hold is how the player counts ANY lengths given. THE LAST SHAPE IS THE
+// GAME'S OWN: the lengths of the thirty settings `level_up_*` of kit/addenda/037, as the moment's one reader
+// gives them (src/app/hand-moment/data.ts), so every branch of the door is ridden on them too.
+import { momentData } from '../../../src/app/hand-moment/data';
 import { settingNumber } from '../../../src/data/index';
 import { stepHz, ticksOf } from '../../../src/sim/contract/index';
 import type { MomentData } from '../../../src/app/hand-moment/index';
@@ -46,3 +48,7 @@ export const countsOf = (data: MomentData): Counts => ({
   opens: ticksOf(data.inputOpensS), calm: ticksOf(data.reduceMotionInputOpensS), choice: ticksOf(data.choiceS),
   swap: ticksOf(data.chainSwapS), settle: ticksOf(data.chainInputOpensS), guard: ticksOf(data.guardS),
 });
+
+/** The game's own lengths, as the settings say them. */
+const GAME = momentData();
+SHAPES.push({ word: 'the lengths of the settings (kit/addenda/037)', data: GAME, steps: countsOf(GAME) });
