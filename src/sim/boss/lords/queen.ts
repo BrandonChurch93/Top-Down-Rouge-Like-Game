@@ -558,6 +558,11 @@ function lastCourt(code: string, heading: string): LordCard {
         const h = lay(c, this, court(c, axis, refuge, reach), strikeAt, of);
         h.own['part'] = i === 0 ? 'first' : 'second';
         h.own['axis'] = axis;
+        // Each sector is PRINTED, whole, from this tick to its front's last live tick, as G1's fan is (l.28,
+        // l.31; l.642 "Two real Cone marks ... both lock immediately"; the lead's ruling of Dec 6, 2026, 10:16
+        // AM MT): the front that hurts runs out inside it (the strike below). The word is the contract's of a
+        // fan whose front travels inside it.
+        h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
       });
       // PICK (l.641 "For each gap use one fake torso outside both true marks if legal" names no place in the
       // gap): on the middle bearing of each of the two seams, at the sectors' own reach from the rosette.
