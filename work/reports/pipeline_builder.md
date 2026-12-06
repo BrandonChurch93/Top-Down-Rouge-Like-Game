@@ -2,6 +2,69 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 2:22 PM MT: DV-T54i, THE LORD OF LAND 1 AND THE MODEL (the lead's row of 2:14 PM). A reading and a run of the model; nothing built, no data moves, no file but this report
+
+The ride read: the riders builder's report RIDERS-AN, top block, on agent/riders-t53 9bbffb88946e7e7b4b1740719943a25fb2f7af25 (the campaign rode on b61a879d), read by the raw path and no pack. Every figure of the ride below is STATED (his).
+
+### (a) What the model gives for LA1.10, and where the ride stands apart
+
+The model is the corrected copy (kit/addenda/004, rule 1): research/round8/model/balance_model_corrected.py, read from main 7e5612b0 by the raw path into /tmp/model, not edited. MEASURED from the model, not from play, by my runs of 2:17 to 2:20 PM (`python3 probe.py`, `sweep.py`, `camp.py`, scratch under /tmp/model, which call its own `run_level`, `cell` and `ranks_affordable`; a setting of `S` is replaced in memory for a sweep). The checks that the runs are the plan's: my 600 seeds from 1000 print 44.7%, the output's line 68; my land 1 campaign prints 100 100 100 100 88 82 92 75 80, lord 42, 2.3 attempts, 12.2 for the land, 15,584 gold, the output's line 11.
+
+| LA1.10, expected rider, 13 ranks, no Revive | The model | The ride (STATED, 20 rides) |
+|---|---|---|
+| Clear, first attempt | 42% in the campaign (40 seeds); 44.7% at 600 seeds (40.7 to 48.6) | 75% (15 of 20; 53.1 to 88.8) |
+| Die in the waves | 3.2% | 0 |
+| Die in the two boss fights | 6.0% (both together) | 25% (5 of 20), all in the first, the Warlord in the stronger form |
+| Reach the lord | 90.8% | 75% |
+| Of those who reach him, die to him | 50.8% | 0 of 15 (with 0 of 15 the 95% bound is about 18 to 22%) |
+| Health the lord takes in his fight, share of the rider's most | mean 87%, median 84% (98 s fought, the dead counted to their death) | UNKNOWN: his table of health by fight is to come |
+| The lord's kill, from the entrance | 126 s (target 130, within 15) | UNKNOWN: not in his block |
+
+So the ride stands apart twice, with opposite signs: the first boss kills four times the model's share for both bosses, and the lord kills none where the model's kills half. The sum is 30 points over.
+
+WHY, as far as reading goes (STATED, measured by no one yet):
+- The model's lord strikes once in each 3.2 s and EVERY strike lands unless one draw of 0.88 saves the rider (game-plan/model/balance_model.py, the fight loop: `fight % every < 1 and rng.random() > dodge`). 37 strikes in 119 s, 4.4 land, each a Hit, a Heavy or a Crushing at even odds (mean class 21.7), times 1.27 (level 10) times 1.08 (`lord_hit_land_mult`, land 1): about 30 of health a landing against 120.
+- The rider of the bots draws the same 0.88, but a failed draw does not land the strike: it only leaves the mark out of his steering (bots/policy.ts, the PICK at l.420 of my tree: "the attack would land when the rider stands in it, or within his own width of it"; then l.430 `if (!reacted) continue`). He rides on at 4 L a second (`knight_ride_speed_L_s`) on his other goals.
+- Castellan Vane's marks lock at the tell and never track (game-plan/ENEMIES-lords.md l.28 "Marks never track after lock"). His fallback and the card of every phase is V2, a lane 1.0 L wide and 3.5 L long with a tell of 1.05 s (l.77); V1 and V5, the fans, come only with the rider within 2.6 L and 2.5 L (l.63, l.107); V6 does no damage. A rider who keeps moving is out of a lane 1 L wide in a quarter of a second, seen or not.
+- So of the lord's strikes far fewer than 12 in 100 land on this rider. In the model's own terms (the model run with `dodge_lord` alone moved): 0.92 gives 64.8%, 0.95 gives 78.0%, 0.97 gives 84.2%, 0.99 gives 89.2% clear, the lord killing 28.6, 14.1, 7.3 and 1.8% of those who reach him. The ride's 75% with no death to the lord sits at 0.95 and above.
+- The first boss: the model run with `dodge_boss` alone moved gives 19.8% dead in the two boss fights at 0.80 and 34.7% at 0.75 (plan 0.86: 6.0%). The ride's 25% in the Warlord's fight alone sits between. Why his strikes land more often than the model's I did not read (his cards, not the lord's).
+- WHAT DECIDES IT: the riders builder's table of health by fight. If the lord takes under about a third of the rider's most in his fight (the model: 87%), the cause is this one and no number of the game's is wrong by it. If he takes much and the rider still lives, it is healing or the kill's speed, and the lord's kill seconds say which.
+
+### (b) ONE lever, by the model
+
+The plan names two for a lord (BALANCE.md l.896 "Lever: `lord_hp_land_mult`" for the lords read too easy; the table of l.255 to 262 for `lord_hit_land_mult`; ENEMIES-lords.md l.44 "Tune boss health and damage class or reward time first, not hidden armor or shorter tells"). MEASURED from the model, 600 seeds from 1000, land 1 alone moved:
+
+| Lever, land 1 | Value | Clear | Die in the two bosses | Die to the lord, of those who reach him | Lord's kill s |
+|---|---|---|---|---|---|
+| the plan | 1.096 and 1.08 | 44.7% | 6.0% | 50.8% | 125.5 |
+| `lord_hp_land_mult` | 1.15 | 42.0% | 6.0% | 53.8% | 131 |
+| | 1.20 | 40.0% | 6.0% | 56.0% | 136 |
+| | 1.25 | 38.5% | 6.0% | 57.6% | 142 |
+| | 1.30 | 37.0% | 6.0% | 59.3% | 147.5 (past 130 within 15) |
+| | 1.40 | 33.7% | 6.0% | 62.9% | 157.5 |
+| `lord_hit_land_mult` | 1.00 | 51.3% | 3.7% | 44.9% | 127 |
+| | 1.15 | 38.5% | 8.5% | 56.3% | 124 |
+| | 1.20 | 33.5% | 10.8% | 60.8% | 122 |
+| | 1.30 | 27.5% | 13.5% | 66.7% | 120 |
+
+The campaign of land 1 by the model (40 seeds an attempt), what else each moves:
+
+| | Lord, first attempt | Attempts at the lord | Attempts, the land | Gold banked by the land's end | Ranks that gold buys on arrival in land 2 |
+|---|---|---|---|---|---|
+| the plan | 42% | 2.3 | 12.2 | 15,584 | 14 |
+| `lord_hp_land_mult` 1.25 | 40% | 2.5 | 12.4 | 15,689 | 14 |
+| `lord_hit_land_mult` 1.30 | 32% | 3.0 | 12.9 | 16,108 | 14 |
+
+MY PICK: `lord_hp_land_mult`, land 1, 1.096 to 1.25, if a number is to move at all.
+- It touches the lord alone. `lord_hit_land_mult` also multiplies the strikes of the level's two middle bosses (BALANCE.md l.262), and the first of them is where all 5 of the ride's deaths already fall: it would bring the rate down by killing more at 5:00 and not at the lord, the wrong shape for "the lord is the wall".
+- 1.25 is the last step that keeps the model's kill inside 130 within 15 s (142 s); the model stays inside 25 to 50% (38.5%), attempts at the lord 2.3 to 2.5 (the band 1.8 to 4), levels 1 to 9 and land 2's arrival do not move, the land's gold moves by 105.
+- WHAT IT DOES NOT DO, said plainly: by the model it is worth 6 points; the ride is 25 over the band's top. A lord whose strikes do not land on the rider is not made a wall by more health: the fight is longer and as safe. So this lever is the plan's and the least harmful, and it is not the cure of a 75%. If the health table shows the lord taking little, my word is that NO number of the game moves for this row; it is logged as the plan has a row that reads not met logged (kit/addenda/004, rule 7), with this lever, for the play review, and beside it the UNKNOWN that matters: whether a player rides out of Vane's lanes as this rider does.
+- Not mine to pick, named for the lead: the other cure is in the rider (the riders builder's PICK at bots/policy.ts l.420), where a failed draw would have to cost what it costs the model's rider. The lead's standing word is that the rider is not mended to make a level read well.
+
+Gold after the land, 14,497 against the model's 15,584: not read by me (the ride's attempts and what each banked are in his record, not in his block). UNKNOWN.
+
+NOT DONE: nothing built (the lead's word). No ride of mine. The Warlord's cards not read. The scratch scripts are not committed (research/ is the planning record and not mine).
+
 ## Dec 6, 2026, 1:25 PM MT: DV-T54h, the measure of the chest's reward tile, `chest_reward_weapon_laid_on_side_ratio_min` (the lead's word of 1:07 PM; the second helper's line). src/data/MANIFEST.json MOVES AND THE DATA SET MOVES: 47095e6e... to eb5ba5d5ea4a6f16df8d5f1efca5f99e04f3d759947861bbb3d15926eee1a80f
 
 It sits on DV-T54g (54f8906d) and rides the same round, "the round the data next moves" (the lead, 1:07 PM and 1:14 PM). The data set last moved at 1:09:59 PM; this second move inside the hour is the row the lead ordered to ride "on top" of O1448, and no rev between the two was handed in for a trial.
