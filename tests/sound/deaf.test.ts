@@ -212,6 +212,11 @@ const KEPT_LEVELS: LevelId[] = DEEP_LEVELS;
 /** The switch of the kept rides: set, the sampled levels are ridden by a knight kept alive too. The tool that makes the lists rides them always. */
 const KEPT_SWITCH = 'SOUND_KEPT';
 const KEPT: boolean = process.env[KEPT_SWITCH] !== undefined || process.env.SOUND_DEAF_WRITE !== undefined;
+/**
+ * THE OTHER KEPT RIDES (the map's row O362, what stood open of it after SOUND 41: the levels the kept rides do
+ * not ride are heard only as far as a rider lives).
+ */
+const KEPT_REST_LEVELS: LevelId[] = [];
 /** The route of a run that ends by the knight's fall, in the contract's word. */
 const FALL: EndRoute = 'death';
 const rides: LandRide[] = [
@@ -302,6 +307,13 @@ describe('the first level of every land, and under the switch the levels the pla
     expect([...listed].sort()).toEqual([...every].sort());
     for (const level of REST_LEVELS) expect(() => data.level(level), level).not.toThrow();
     console.log(`sound deaf, the levels: ${FIRST_LEVELS.length} first, ${DEEP_LEVELS.length} the review samples (${DEEP_SWITCH}=1), ${REST_LEVELS.length} others (${REST_SWITCH}=1), of ${every.length} levels of the data`);
+  });
+
+  it('the two lists of the kept rides are every level of the data, none twice: no level is left that no knight kept alive rides to its end', () => {
+    const every: LevelId[] = levels.flatMap((land) => land.levels.map((row) => levelId({ land: land.number, level: row.level })));
+    const listed = [...KEPT_LEVELS, ...KEPT_REST_LEVELS];
+    expect(new Set(listed).size).toBe(listed.length);
+    expect([...listed].sort()).toEqual([...every].sort());
   });
 
   it('red control: with the lines that name one heard attack struck out, that attack is strange and no other word is', () => {
