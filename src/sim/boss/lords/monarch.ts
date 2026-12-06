@@ -114,7 +114,15 @@ function ironThurible(code: string, heading: string): LordCard {
       c.own.mem['x'] = at.x;
       c.own.mem['y'] = at.y;
       const of = c.ctx.ticks(strikeS);
-      lay(c, this, fan(at, c.own.aim, full / 2, reach), strikeAt, of);
+      const h = lay(c, this, fan(at, c.own.aim, full / 2, reach), strikeAt, of);
+      // The fan is PRINTED, whole, from this tick to the ball's last live tick (l.28 "Marks never track after
+      // lock"; l.31 "Marks that outlast the wind-up remain as an active outline until the last damaging
+      // frame"; l.492 "keep out of the filled fan until the ball hits floor"; the lead's ruling of Dec 6, 2026,
+      // 10:16 AM MT): the strike rewrites the hazard's own shape into the ball's wedge, and a hazard with no
+      // printed footprint is drawn from the shape that hurts, so the told fan left the ground the tick the
+      // censer swung (LORD 59, MEASURED). The word is the contract's of a fan whose front travels inside it
+      // (T53, DANGER_MARK_KINDS: "a wedge that crosses" is such a front).
+      h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {
