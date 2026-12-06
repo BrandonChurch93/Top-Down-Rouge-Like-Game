@@ -38,6 +38,9 @@ def main():
         ap.add_argument('--' + name, required=True)
     # The sheet's own: a narrower cut, where a sheet would else weigh more than a proof may (3 MB).
     ap.add_argument('--widen', type=float, default=WIDEN)
+    # The sheet's own: one row alone (the tell or the strike), where the six pictures at the game's own size
+    # weigh more than a proof may; the cut stays the one cut of all six, so the two sheets lie one on the other.
+    ap.add_argument('--only', choices=('tell', 'strike'))
     a = ap.parse_args()
     if a.window not in WINDOWS:
         sys.exit(f'lord beam sheet: there is no window "{a.window}" of the sheet')
@@ -77,10 +80,22 @@ def main():
         [(pic(f'strike-{m}'), cap(f'strike-{m}', 'strike', said, facts['strikeTicks'])) for m, said in MOMENTS],
     ]
     stood = sum(1 for x in facts['stands'] if x)
+    # How the hero rode: steered one way the whole ride, or, by play, at the lord until the card is told.
+    if facts.get('play') == 'lord':
+        TOLD = {'flee': 'he is steered straight away from the lord', 'hold': 'he is still steered at the lord', 'stand': 'the stick is let go'}
+        took = f0['tick'] - facts['lockTick']
+        how = (f'A RIDE OF PLAY NO PLAYER RIDES: from the lord\'s lock (tick {facts["lockTick"]}) the hero is steered at the lord tick by tick and his own weapons bring the lord through his gates by the rules; '
+               f'the hero is kept alive by the rules\' own test switch (his health reads {f0["riderHp"]:g} at the tell\'s first tick), so the card was told {took} ticks after the lock, the lord in phase {f0["phase"]} at {f0["lordHp"]:.0f} of {f0["lordMaxHp"]:.0f} health. '
+               f'From the first tick of the card\'s tell {TOLD[facts["told"]]}. ')
+    else:
+        how = f'The hero is steered {a.steer} the whole ride. '
     head = (f'{what} IN THE GAME ITSELF ({facts["card"]} of {facts["level"]}, the word "{word}"), FROM A RIDE OF THE RULES, {WINDOWS[a.window]}, at the game\'s own size (nothing made larger; the stage {f0["width"]}x{f0["height"]}, cut to the fan). '
             f'Built from {a.tree}. Nothing of the mark is set by hand: the rules lay it, the scene hands it, the painter draws it. '
-            f'HOW THE RIDE CAME TO THE LORD: a jump no player rides (the level entered at its start, the fights before written as done, the warning set due; after the lords\' builder\'s probe); from the warning on every tick is the rules\' own. The hero is steered {a.steer} the whole ride. '
+            f'HOW THE RIDE CAME TO THE LORD: a jump no player rides (the level entered at its start, the fights before written as done, the warning set due; after the lords\' builder\'s probe); from the warning on every tick is the rules\' own. {how}'
             f'A mark of the lord stood at {stood} of the strike\'s {facts["strikeTicks"]} ticks{"" if stood == facts["strikeTicks"] else " (after them the rules hold no mark of the card): the three moments of the strike are of the ticks it stood"}. Drawn in {facts["drawing"]}; a real GPU is UNKNOWN. Every two pictures proved different before this sheet was written. The figures are this tool\'s: STATED.')
+    if a.only:
+        grid = [grid[0] if a.only == 'tell' else grid[1]]
+        head += f' THIS SHEET HOLDS THE {a.only.upper()} ALONE (the six pictures at this size weigh more than a proof may); the other row is on its sister sheet, cut by the same box.'
     for r in grid:
         print(f'lord beam sheet: {a.window} {a.steer}: ' + ' | '.join(c for _, c in r))
     rows(grid, a.out, head)
