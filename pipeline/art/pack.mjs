@@ -173,6 +173,22 @@ export function passedOf(root = ROOT) {
 }
 
 /**
+ * The parts whose closer cut waits (pipeline/art/held.json, "closer_waits"; absent: none). A row is
+ * `{ "part", "why" }`: the part's manifest keeps its word `size.closer` as its painter wrote it, and the pack cuts
+ * the part at its own size as if the word were not there, and tells no `closer` of it, until the row leaves this
+ * file. Why: the room of the picture memory (the lead's line of Dec 6, 2026, 2:46 AM MT: nothing rides a landing
+ * that takes the ledger's peak over 297.0 MB on the built tree). A row that names a part with no word is a fault.
+ */
+export function closerWaitsOf(root = ROOT) {
+  const file = join(root, 'pipeline/art/held.json');
+  if (!existsSync(file)) return [];
+  const rows = JSON.parse(readFileSync(file, 'utf8')).closer_waits ?? [];
+  if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json: "closer_waits" must be a list of { part, why }');
+  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "closer_waits" needs "part" (a folder of assets-src) and "why"');
+  return rows;
+}
+
+/**
  * The pixels for 1 L a part is cut at: the pack's (`target`), times the part's own `upTo`, times its `closer`
  * (THE WORD OF THE CLOSER CUT, `size.closer` of part.json: 1 over the start of the view it names; 1 for a part
  * that does not say it), and never more than its source holds.
@@ -297,6 +313,12 @@ export function readPart(dir, root = ROOT) {
       if (has < asked - 1e-9) say(`"size.closer" ${s.closer} (${row.raw ?? row.value}) asks a cut of ${round(asked)} px a L, and the source holds ${round(has)}: a picture is never scaled up; paint it larger or take the word out`);
     }
   }
+  // THE CLOSER CUT THAT WAITS (pipeline/art/held.json, "closer_waits"): the word is judged as above and then not
+  // taken; the part is cut at the pack's own size and the pack tells no `closer` of it.
+  let waits = false;
+  try { waits = closerWaitsOf(root).some((r) => r.part === name); } catch (e) { faults.push(e.message); }
+  if (waits && s?.closer === undefined) faults.push(`pipeline/art/held.json: "closer_waits" names ${name}, whose part.json carries no "size.closer" to wait`);
+  if (waits) closer = 1;
   // the frames held back (pipeline/art/held.json): out of the part, with every look that shows one of them
   const held = [];
   let rows = [];
@@ -315,7 +337,7 @@ export function readPart(dir, root = ROOT) {
     }
   }
   if (!frames.length && rows.length) faults.push(`pipeline/art/held.json holds back every frame of ${name}`);
-  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, closer, closerBy: typeof s?.closer === 'string' ? s.closer : null, alpha: m.alpha ?? 'clean', ...(m.edge === BAKED ? { edge: BAKED } : {}), frames, looks, held, manifest: file }, faults };
+  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, closer, closerBy: !waits && typeof s?.closer === 'string' ? s.closer : null, alpha: m.alpha ?? 'clean', ...(m.edge === BAKED ? { edge: BAKED } : {}), frames, looks, held, manifest: file }, faults };
 }
 
 function anchorOf(rule, img, cell) {
