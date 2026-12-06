@@ -385,7 +385,16 @@ function avalancheGate(code: string, heading: string): LordCard {
       const of = c.ctx.ticks(strikeS);
       const placements = [turn, -turn, 0].map((g) =>
         banks(mid, mid + g).map(([dir, halfAngle]): Shape => ({ kind: 'sector', x: ring.x, y: ring.y, rInner: inner, rOuter: outer, dir, halfAngle })));
-      for (const s of placements[firstLegal(c, strikeAt, placements)]!) lay(c, this, s, strikeAt, of);
+      // Each bank is PRINTED, whole, from this tick to the front's last live tick (l.28 "Marks never track
+      // after lock"; l.31 "Marks that outlast the wind-up remain as an active outline until the last damaging
+      // frame"; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the strike rewrites the hazard's own shape
+      // into the front, and a hazard with no printed footprint is drawn from the shape that hurts, so the told
+      // banks left the ground the tick the front began (LORD 59, MEASURED). The word is the contract's of a
+      // fan whose front travels inside it (T53, DANGER_MARK_KINDS).
+      for (const s of placements[firstLegal(c, strikeAt, placements)]!) {
+        const h = lay(c, this, s, strikeAt, of);
+        h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
+      }
       return of;
     },
     strike(c, t, of) {
