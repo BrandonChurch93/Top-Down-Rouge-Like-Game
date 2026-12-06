@@ -47,8 +47,8 @@ holds for that rider.
 - MY READING: the lord's marked strikes cost a rider who keeps riding nothing, whether he reads them or not; they cost
   only a rider who stands, turns back, or is held. The model's lord costs 87% of the rider's health (the data
   builder's figure): if a failed dodge is a hit there, the model and the game part exactly here. It is a FINDING, no
-  fault of the rules that I can name: the cards say "only the forward moving steel head hits" (ENEMIES-lords.md l.76),
-  "Only the moving front hits" (l.98), and the fans are crossed by a blade (l.65, l.109).
+  fault of the rules that I can name: the cards say "only the forward moving steel head hits" (ENEMIES-lords.md l.77),
+  "Only the moving front hits" (l.99), and the fans are crossed by a blade (l.66, l.110).
 - ASKED OF THE LORDS BUILDER (through the lead): (1) is it meant that the Gate Sweep and the Banner Reversal hurt at
   the blade's edge alone (a fan of 5.5 to 6 degrees that crosses the told fan in 21 to 24 ticks), and not the whole
   told fan from the strike's first tick, as the Warchief's Scimitar Reave does? (2) the Pike Wall: 116 marks in 15
