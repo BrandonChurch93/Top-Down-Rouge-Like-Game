@@ -28,13 +28,16 @@
 //   line ends at the first wall, the ring's or the map's where the field wrote one (ENEMIES-behaviours.md
 //   l.246; role.ts, toFirstWall), and passes over the props as LR71 has it. The body is stopped by the
 //   props (GAME-PLAN-systems.md l.449): its rests ride round them and its leap ends at one (role.ts, footing).
-// - A line of a shape that is no straight one (LA7's arc): a line of this role is one or several capsules.
+//
+// A line of a shape that is no straight one (LA7's arc, LA7-gloaming-glade.md l.76) waits no more: the
+// signature answers it through `lines` as the pieces of ONE bolt (`pieceOf`; marksman-la7-lure.ts), and the
+// role carries the pieces as one bolt (lock, clocks). A line with no `pieceOf` is one capsule, as before.
 import { asin } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn, sameShape } from './beat';
-import { sayMoment } from './beats';
+import { PIECE_OF, sayMoment } from './beats';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { rad } from './kit';
 import { angleTo, dist, fleeStep, flownPart, footingOf, held, laneTold, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
@@ -343,14 +346,6 @@ function orderOf(own: MarksmanOwn): MarksmanVolley[] {
  * track is painted with round ends (rulings/LR490.md l.45).
  */
 const capsule = (b: Bolt, wideL: number): Shape => laneTold(lineOf(b), wideL);
-
-/**
- * The word a further piece of a mark of several hazards names the mark's first hazard by, under the
- * hazard's `own` (beats.ts, PIECE_OF, the boss builder's: the look folds such pieces into ONE mark, one
- * tell, one strike, one end). The plain word, as his mail of Dec 6, 2026, 11:52 AM MT leaves free, until
- * his sha is on this tree; then his name is read in its place.
- */
-const PIECE_OF = 'pieceOf';
 
 /**
  * A piece of a bent bolt as a lane of its own: its line, reaching `lead` past its first end and `trail`

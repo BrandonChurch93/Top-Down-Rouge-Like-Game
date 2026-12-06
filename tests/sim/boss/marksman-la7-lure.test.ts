@@ -12,12 +12,14 @@
 //
 // The role is made here with the seam handed in alone (`marksman(frame, [{ ..., seams: { lines: lureLines } }])`):
 // the land's signature (marksman-la7.ts, Follow Her Through) is the signs' builder's, and the one line that
-// hands the seam on is his. Until it stands the last test of this file is a todo, and so is the one of the
-// sounds: the beats of a mark of several pieces are the boss builder's (beats.ts, PIECE_OF), not on this tree.
+// hands the seam on is his. Until it stands the last test of this file is a todo. The beats of a mark of
+// several pieces are the boss builder's (beats.ts, PIECE_OF and sayMarks, agent/boss-39 61912407): one test
+// here holds the role's bolts under his look, called as the frame calls it, once a tick after the role's move.
 import { describe, expect, it, vi } from 'vitest';
 import { cardOverride, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import { leftOf } from '../../../src/sim/contract/index';
 import type { Bounds, Hazard, Vec } from '../../../src/sim/contract/index';
+import { PIECE_OF, beatsBegin, sayMarks } from '../../../src/sim/boss/beats';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Flown, MarksmanKit, MarksmanSeams, Shot } from '../../../src/sim/boss/marksman';
 import { LINE_SHAPE, lureArc, lureLines, lurePieces } from '../../../src/sim/boss/marksman-la7-lure';
@@ -107,7 +109,7 @@ type Shown = { tick: number; rider: Vec; body: Vec };
  * The burst's lines show one after another, the rider riding on in one direction (ENEMIES-bosses.md l.329):
  * where he stood and what tick it was when each showed. It ends on the tick the last showed.
  */
-function show(f: F, scene = apart(f)): Shown[] {
+function show(f: F, scene = apart(f), each: () => void = () => undefined): Shown[] {
   toBurst(f);
   stage(f, scene.body, scene.rider);
   const count = f.kit.burst.count;
@@ -118,6 +120,7 @@ function show(f: F, scene = apart(f)): Shown[] {
     const rider = at(scene.rider, scene.aim + Math.PI / 2, stride * t);
     rideTo(f, rider);
     tick(f);
+    each();
     if (own(f).burst.shown > shown.length) shown.push({ tick: f.state.clock.tick, rider, body: { ...f.body.pos } });
   }
   return shown;
@@ -245,7 +248,7 @@ describe('the Lure Bolts (LA7-gloaming-glade.md l.76): the Tracking Burst\'s lin
           expect(p.hazard.group).toBe(head.id);
           expect(p.hazard.groupUntil).toBe(shown[k]!.tick + tell + strike);
           // One mark: every further piece names the first (beats.ts, PIECE_OF), and the first is laid first.
-          expect(p.hazard.own['pieceOf']).toBe(i === 0 ? undefined : head.id);
+          expect(p.hazard.own[PIECE_OF]).toBe(i === 0 ? undefined : head.id);
           if (i > 0) expect(p.hazard.id).toBeGreaterThan(pieces[i - 1]!.hazard.id);
         }
         // "fired 0.9 s after it appears" (ENEMIES-bosses.md l.325), "each bolt 0.25 s" (l.327): the whole bolt.
@@ -536,6 +539,48 @@ describe('the Lure Bolts (LA7-gloaming-glade.md l.76): the Tracking Burst\'s lin
   });
 });
 
+describe('the sounds of a bent bolt (beats.ts: a mark laid as several hazards is ONE mark to the look)', () => {
+  it('under the boss\'s look a bent bolt says ONE tell when it shows, with the tick of its release, ONE strike on that tick and ONE end when its last piece is over', () => {
+    const f = fixture();
+    const mem = beatsBegin();
+    mem.who = { id: f.body.id, body: f.body.body };
+    type Said = { tick: number; what: string; hazard?: number; liveAt?: number; attack: string };
+    const said: Said[] = [];
+    let read = f.ctx.events.length;
+    /** The look, as the frame makes it: once a tick, after the role's move. */
+    const look = (): void => {
+      sayMarks(f.state, f.ctx, mem, [], false);
+      for (const e of f.ctx.events.slice(read)) {
+        if (e.type === 'attackBeat') said.push({ tick: f.state.clock.tick, what: e.beat, hazard: e.hazard, attack: e.attack, ...(e.liveAt !== undefined ? { liveAt: e.liveAt } : {}) });
+        if (e.type === 'hazardEnded') said.push({ tick: f.state.clock.tick, what: 'ended', attack: e.attack });
+      }
+      read = f.ctx.events.length;
+    };
+    const shown = show(f, apart(f), look);
+    const all = bolts(f);
+    const heads = all.map((pieces) => pieces[0]!.hazard);
+    const ends = all.map((pieces) => pieces[pieces.length - 1]!.hazard.endAt);
+    const from = shown[0]!.tick;
+    // To the tick after the last bolt's end, a look on every tick.
+    const last = Math.max(...ends);
+    while (f.state.clock.tick <= last) {
+      tick(f);
+      look();
+    }
+    const name = kitCard(CARD).name;
+    const ofBurst = said.filter((s) => s.tick >= from && s.attack === name);
+    // One tell a bolt, under its first hazard, on the tick it showed, with the tick its strike goes live.
+    expect(ofBurst.filter((s) => s.what === 'tell')).toEqual(heads.map((h, k) => ({ tick: shown[k]!.tick, what: 'tell', hazard: h.id, attack: name, liveAt: h.liveAt })));
+    // One strike a bolt, on the tick of its release.
+    expect(ofBurst.filter((s) => s.what === 'strike').map((s) => s.tick)).toEqual(heads.map((h) => h.liveAt));
+    // One end a bolt, on the tick its last piece is over.
+    expect(ofBurst.filter((s) => s.what === 'ended').map((s) => s.tick)).toEqual(ends);
+    expect(ofBurst).toHaveLength(all.length + all.length + all.length);
+    // And each bolt was of several pieces.
+    for (const pieces of all) expect(pieces.length).toBeGreaterThan(1);
+  });
+});
+
 describe('where the arc of the plan cannot be laid the kit\'s straight line is told (the PICKs of lureArc)', () => {
   /** A ring as the fixture's, and the row's bow. */
   const ground = () => {
@@ -609,6 +654,5 @@ describe('where the arc of the plan cannot be laid the kit\'s straight line is t
 });
 
 describe('what waits for another hand', () => {
-  it.todo('on the real loop a bent bolt says ONE tell, ONE strike and ONE hazardEnded (beats.ts, PIECE_OF: the boss builder\'s fold of a mark\'s pieces, his sha not on this tree)');
-  it.todo('the table of roles hands the Courtier the arc with her signature (roles.ts and marksman-la7.ts are the signs\' builder\'s: his one line, `lines: lureLines`)');
+  it.todo('the table of roles hands the Courtier the arc with her signature, and on the real loop her burst is three bent bolts (roles.ts and marksman-la7.ts are the signs\' builder\'s: his one line, `lines: lureLines`)');
 });
