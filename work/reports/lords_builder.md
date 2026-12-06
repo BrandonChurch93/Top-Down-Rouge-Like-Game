@@ -3,6 +3,55 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 54, FOR T52: V1 and V5 print the swept cone's mark; W2 prints none
+
+Written 5:32 AM MT, Dec 6 (clock read). Over the T51 hand-in 54cb8cf3c591fd02d57227a32aa9241a2c7efea5 and the
+contract's agent/contract-t52 c58e559539fd61c79b4864513303bdae57b41191 (merged twice: 5d0528bb, then c58e5595;
+no conflict; the trailer once on each). main is 06f459f606e86668a4520d2e1f8d8023a53359e4 still (T51 not landed).
+
+THE ROW: the lead's mail of 3:59 AM MT ("The contract builder gives the two requests their names for T52; you
+build to those names, red first, once they stand; nothing of the swept cone rides a round before my look at the
+clip"); the contract builder's mails of 4:32 and 4:44 AM MT. The plan: game-plan/ENEMIES-lords.md l.64 (V1, "A
+bright edge sweeps through the fill in the blade's direction"), l.108 (V5, "A pale stripe sweeps in the opposite
+direction to V1").
+
+- WHAT IT HOLDS (src/sim/boss/lords/cards.ts, 14 lines): FanMeasures.edge, true on sweepCard (V1, V5) alone; in
+  fanCard's tell, when `edge`, the laid hazard gets `mark = { kind: sweepWordOf(turn), shape: a copy of the
+  whole fan as laid, from: this tick }`. The strike is as it was: it rewrites Hazard.shape, the part that
+  hurts, and never the mark. W2 (warden.ts calls fanCard with no `edge`) prints no mark, by the lead's word.
+- THE SIGN, MEASURED by the test: on the first live tick the part that hurts lies at the fan's side
+  `dir - turn * halfAngle` and not at the other, turn read by sweepTurnOf of the printed word, for V1 ('sweep')
+  and V5 ('sweep.against'). It is the sentence at DANGER_MARK_KINDS.
+- RED FIRST (d0910a00): tests/sim/boss/lords/sweep-mark.test.ts, 8 of 9 red (mark undefined), W2's test green
+  as it must be. GREEN after the cure (ef93caf5): 9 of 9; with the contract's sweepStrays asked on every tick
+  of tell and strike (ac8c99d8): 10 of 10.
+- TEETH, by hand, laid back (tree clean after): the mark's shape made the hazard's own object: 2 red; the
+  strike's turn flipped: 1 red.
+- MEASURED on ac8c99d8, each alone: tsc --noEmit exit 0; my quick list (tests/sim/boss/lords and the ridges',
+  shards', sand-ridges' tests), 4:46 to 4:48 AM MT: 87 files, 1360 passed, 0 failed, 11 skipped, 123.55 s; the
+  four whole rides, 4:48 to 5:01 AM MT: 63 passed, 14 skipped, 0 failed, 750.72 s, 84 of 84 lines equal to
+  LORD 53's (the lines hold no hash of the state); the readers of a mark (tests/sim/contract,
+  tests/sim/integration, tests/scenes/level, tests/world/marks), 5:18 to 5:32 AM MT: exit 0, 317 files, 3240
+  passed, 0 failed, 37 skipped, 4 todo, 798.24 s; npm run build exit 0, dist 3734 files, 140014098 bytes.
+- WHICH STATE MOVES: every state that holds a V1 or a V5 fan now holds its mark, from the tell's first tick to
+  the hazard's end. No test I ran holds a stored hash that moved (all green). UNKNOWN: whether a stored ride
+  outside the folders named above reaches such a fan.
+- WHAT THE PICTURE DOES WITH IT TODAY, STATED (read of src/scenes/level/footprint.ts, not run in a browser): a
+  hazard with a mark is laid from mark.shape, so through the strike the scene lays the WHOLE fan and no
+  longer the growing part, until the scene copies the part (WorldItem.part) and the painter draws it.
+- A PROBE OF MINE, STATED (hand prints in frame.ts, laid back; no test holds it): in the eight rides on
+  54cb8cf3, 81 of 98 V1 slots of Phase I fell back to the plain V2, and V5 was played twice in all. The fits
+  check and the room-to-answer check said no 0 times in the wide ride; the way left is the approach running
+  out (l.40 "Approach at Walk up to 1.2 s if needed; when that fails use the named plain fallback"; V1 l.63
+  "Rider within 2.6 L"). The test's own rider keeps his distance; with a person UNKNOWN. A clip of the swept
+  cone needs a rider who stays inside its reach.
+- ALSO MEASURED, on the first head of T51 586bae19 (tree c0162015), each alone: my quick list 5:02 to 5:04 AM
+  MT: 86 files, 1350 passed, 0 failed, 11 skipped, 131.75 s; the four whole rides 5:04 to 5:17 AM MT: 63
+  passed, 14 skipped, 766.96 s, all four 'clear', faults none; 35 of 84 lines differ from LORD 53's.
+- NOT RUN on this sha: the whole `npm test`; a browser; the scene's picture of the fan; any ride with a rider
+  who stays close.
+- PICKS: none new (1 in all, LORD 51).
+
 ## LORD 53, THE T51 HAND-IN: LORD 51 and LORD 52 on main 06f459f6 (T50 landed), no new line of code
 
 Written 3:52 AM MT, Dec 6 (clock read). The merge 303f1f1e of main 06f459f606e86668a4520d2e1f8d8023a53359e4 into
