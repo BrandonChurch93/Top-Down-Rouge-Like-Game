@@ -14,7 +14,7 @@
 // A dev tool: no file of the game reads it.
 import { levels, settingNumber } from '../../../data/index';
 import { addHazard } from '../../../sim/contract/index';
-import type { DamageClass, Hazard, SimData, State, Vec } from '../../../sim/contract/index';
+import type { DamageClass, Hazard, HazardMark, SimData, State, Vec } from '../../../sim/contract/index';
 import { classOf, nameOf, timesOf } from '../../../sim/boss/lords/cards';
 import { along, gateAngle, lane, laneBox } from '../../../sim/boss/lords/geometry';
 import { PLACE, lordKit, measure, named } from '../../../sim/boss/lords/numbers';
@@ -64,8 +64,13 @@ export interface TeethAsked {
   share: number;
 }
 
-/** Lay the card's two rows into a state, in their tell at the share asked or on the tick they hurt. Says the rows and each one's far end. */
-export function layTeeth(state: State, data: SimData, land: number, card: TeethCard, ask: TeethAsked): { rows: Hazard[]; ends: Vec[]; length: number } {
+/**
+ * Lay the card's two rows into a state, in their tell at the share asked or on the tick they hurt. Says the
+ * rows and each one's far end. `word`: the kind their mark says. The maker's on this tree is `stampede`
+ * (vane.ts l.54); from round T52 he writes the contract's `teeth` in its place (the lead's ruling of Dec 6,
+ * 2026, 5:23 AM MT), and a page or a test that asks the state to carry that word hands it here.
+ */
+export function layTeeth(state: State, data: SimData, land: number, card: TeethCard, ask: TeethAsked, word: HazardMark['kind'] = 'stampede'): { rows: Hazard[]; ends: Vec[]; length: number } {
   const hz = settingNumber('sim_step_hz');
   const run = Math.max(1, Math.round(card.tellS * hz));
   const of = Math.max(1, Math.round(card.strikeS * hz));
@@ -84,7 +89,7 @@ export function layTeeth(state: State, data: SimData, land: number, card: TeethC
       ownerId: -1, owner: 'boss', attack: card.name, class: card.cls, phase: ask.live ? 'live' : 'tell',
       shape: lane(from, dir, length, card.wide), tellAt: liveAt - run, liveAt, endAt: liveAt + of, once: true, own: { card: CODE },
       // frame.ts, printLane.
-      mark: { kind: 'stampede', shape: laneBox(from, dir, length, card.wide), from: liveAt - run },
+      mark: { kind: word, shape: laneBox(from, dir, length, card.wide), from: liveAt - run },
     }));
     ends.push(along(from, dir, length));
   }

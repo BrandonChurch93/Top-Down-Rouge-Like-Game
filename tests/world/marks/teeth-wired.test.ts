@@ -11,7 +11,8 @@
 //     and the game's painter with nothing handed by hand: in their tell the rows' items say the word, and the
 //     painter lays on each all that it lays on the same row saying `stampede`, part for part and in that
 //     order, and the teeth besides; none at the tell's first frame;
-//   - with Reduce Motion on in the scene the same holds, and the teeth are the stepped ones;
+//   - with Reduce Motion on in the scene the same holds, and the teeth are the stepped ones: never more than
+//     without it, fewer at some share, as many at the tell's end;
 //   - on the tick the rows hurt the items are the items of the rows saying `stampede` but for the word, and
 //     the painter lays part for part what it lays on those: the strike wears none;
 //   - the rows break nothing of the word's bounds that a shape can break (teethStrays);
@@ -87,9 +88,12 @@ describe('a lane\'s teeth on a state that carries the word (T52)', () => {
     expect(kinds.indexOf(TEETH.word)).toBe(kinds.indexOf(PLAIN) + 1);
   });
 
+  /** The parts laid besides the plain rows' at each share of SHARES, with Reduce Motion or without. */
+  const counts: Record<string, number[]> = {};
   for (const reduce of [false, true]) {
     const how = reduce ? ', Reduce Motion on in the scene' : '';
     it(`in the tell${how}: the scene's items say the word, and the painter lays the plain rows' parts in their order and the teeth besides`, () => {
+      const seen: number[] = [];
       for (const share of SHARES) {
         const plain = scene(PLAIN, false, share, reduce);
         const worded = scene(WORD, false, share, reduce);
@@ -107,10 +111,25 @@ describe('a lane\'s teeth on a state that carries the word (T52)', () => {
           expect(more, `${share}, item ${i}: a part of the plain row is lost or moved`).toBeGreaterThanOrEqual(0);
           teeth += more;
         }
-        expect(teeth, `${share}: no tooth is laid`).toBeGreaterThan(0);
+        // Without Reduce Motion teeth stand at every share asked; with it they wait for the step (the next test).
+        if (!reduce) expect(teeth, `${share}: no tooth is laid`).toBeGreaterThan(0);
+        if (seen.length > 0) expect(teeth, `${share}: fewer than at the share before`).toBeGreaterThanOrEqual(seen[seen.length - 1]!);
+        seen.push(teeth);
       }
+      expect(seen[seen.length - 1], 'at the tell\'s end no tooth is laid').toBeGreaterThan(0);
+      counts[String(reduce)] = seen;
     });
   }
+
+  it('Reduce Motion on in the scene asks the stepped teeth: at the tell\'s end as many as without it, at some share before it fewer', () => {
+    const plain = counts.false!;
+    const stepped = counts.true!;
+    expect(plain.length).toBe(SHARES.length);
+    expect(stepped.length).toBe(SHARES.length);
+    expect(stepped[SHARES.length - 1]).toBe(plain[SHARES.length - 1]);
+    for (let i = 0; i < SHARES.length; i++) expect(stepped[i]!, `${SHARES[i]}`).toBeLessThanOrEqual(plain[i]!);
+    expect(stepped.some((n, i) => n < plain[i]!)).toBe(true);
+  });
 
   it('at the tell\'s first frame no tooth stands: the rows are laid as the plain ones', () => {
     const plain = scene(PLAIN, false, 0);
