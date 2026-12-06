@@ -1,3 +1,104 @@
+## T51 ROW 1: THE FIVE DISPLAY DOORS (the lead's order of Dec 5, 11:56 PM MT: "a player who turns Screen shake, Blood, Brightness, Damage numbers or the Health bar under the mount in Settings sees no change on the field"). Written 12:39 AM MT, Dec 6, 2026 (clock read).
+
+src/data/MANIFEST.json does NOT move. The sha holds main 054cb0ea by a merge, the contract's c5486939 and, NEW AND TO BE KNOWN, the scene's agent/scene-cap 816f2b91 (87 commits of the scene over main, 79 files, none of mine; whether the scene's builder has handed it in is UNKNOWN to me). It came in with the contract builder's join 89bf1b87, because his one test reads the field through the real scene and main's scene has two of the five doors only. THE SHA OF MINE WITHOUT THE SCENE is b9d0cf57ba3abb6dc1b8e3a962d862513e213190 (measured whole below), should the join not be wanted.
+
+THE LINE OF COMMITS over 6dcfb9dc:
+- 6a338a88 RED: tests/app/display-doors.test.ts (red: the module is not there, game.ts tells none of the five).
+- b9d0cf57 the cure: src/app/display-doors.ts (new), src/app/game.ts, tests/app/page-check.mjs.
+- 7d700b18 (the contract's builder) RED: tests/sim/integration/display-settings-field.test.ts, his ONE test of the five (8 tests).
+- 89bf1b87 (the contract's builder) the merge of the scene's 816f2b91 under his test. Laid on my branch as it is (a fast-forward: no commit of mine between).
+- this report.
+
+WHAT IT HOLDS:
+- `DISPLAY_DOORS`: five rows, a setting of the plan with the contract's member that takes it: damage_numbers -> setDamageNumbers (the stored word), screen_shake_pct -> setScreenShake and vfx_brightness_pct -> setBrightness (the stored number, as the setting writes it), blood_effects -> setBlood and show_mount_health_bar -> setMountHealthBar (true where the stored word is the flag's on, `flagWords()` of src/ui/settings-rows.ts). No number and no rule is typed: what Reduce Motion does to the shake stays the scene's (the contract, src/contracts/level-scene.ts l.74 to l.84).
+- `DisplayDoors.tell(scene, read)`: each is handed at the first telling and at each change, not between; a door the scene lacks is told nothing and tried at the next telling; a word the scene refuses is not kept as told. `report(read)`: what the scene took and what the Settings hold.
+- src/app/game.ts: `tellDisplay()` after `tellArrows()`, at boot before the first drawing and in every `paint()`. `window.game.displayDoors()` for the page's check.
+- The page's check: every window sets each of the five to every value its row can take (`valuesOf`: a stepper's choices, a slider's two ends) and to its first again, and reads what the scene took after the next drawing. A door a scene lacks is said OWED, as the Guide arrows' case does.
+
+MEASURED on b9d0cf57 (mine alone; the chain alone on the machine, nothing beside it, 12:01 to 12:14 AM MT):
+- `npx tsc --noEmit`: 0.
+- `node tests/app/page-check.mjs only=doors`: 60 PASS, 0 FAIL; setBlood and setBrightness told at each change in the four windows; the three others said OWED (main's scene has no such door).
+- `nice -n 15 npx vitest run tests/ui tests/app`: 246 files, 2 failed, 244 passed; 3,253 tests, 8 failed, 3,243 passed, 2 expected fail; 637.62 s. The 8: tests/ui/ride-list.test.ts 4 and tests/ui/words-made.test.ts 4, the stored rides refused under DV65/DV66 (recorded anew once on the trial by the captures builder; the same 8 as on d53d7c1d).
+- `npm run build`: 0. `npm run hostcheck -- --no-build`: PASS.
+
+MEASURED on the join 89bf1b87 (the chain alone on the machine, 12:14 to 12:36 AM MT):
+- `npx tsc --noEmit`: 0.
+- `node tests/app/page-check.mjs only=doors`: 60 PASS, 0 FAIL, 0 OWED: ALL FIVE told at each change in the four windows (with the scene's 816f2b91 the three doors are there).
+- `nice -n 15 npx vitest run tests/ui tests/app tests/sim/integration tests/scenes`: 430 files, 2 failed, 428 passed; 4,419 tests, 8 failed, 4,371 passed, 2 expected fail, 34 skipped, 4 todo; 1,208.73 s. The 8 are the same stored rides (tests/ui/ride-list.test.ts 4, tests/ui/words-made.test.ts 4). The contract builder's tests/sim/integration/display-settings-field.test.ts (8 tests) and the scene's own tests of the doors are among the passed.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`: PASS. Free space after: 4.6 G of 25 G.
+- Beside the run on my machine: reads of under a second, two mails, and a file written under /tmp; no other run.
+
+PICKS: 0 marked `PICK` (nothing the plan leaves open is settled here). Two readings said: (1) a slider is turned to its two ends in the checks, not to every step; (2) the five are told in every `paint()`, the cost a read of five settings a drawing, as the three before them are.
+
+NOT DONE, NOT MEASURED:
+- THE WHOLE PAGE CHECK is not run on this sha (my pick, said at 11:58 PM MT); its case `doors` alone is. It runs whole on my next rev.
+- `npm test` whole is not run; the narrow list with tests/sim/integration and tests/scenes is.
+- No still was made of the field under each setting: that the picture changes is held by the contract builder's test (a hit ticked, a picture drawn, the field read) and the scene's own, not by a still of mine.
+- STATED by the contract's builder at 12:13 AM MT for his test on 89bf1b87: red first on 7d700b18 (7 of 8 red without the scene's doors); with the telling at a change left out, the five rows red.
+- My picks of the Level Up as the lead ruled at 11:56 PM MT (the fit's A to D; the moment's four), named again here as asked; since Brandon's word of 12:18 AM MT the cards' face is open and A to D are working picks for the icon look alone.
+
+## LEVEL UP, THE MEASURE OF FIT (addendum 037, rule 8; addendum 038, rules 2 and 9; the Take 2 widths of the planning chat's mail of Dec 5, 11:07 PM MT). Written 11:53 PM MT, Dec 5, 2026 (clock read). Branch agent/screens-t51, begun on d53d7c1d (the T50 sha, taken 11:52 PM); this section alone moves.
+
+A MEASURE, NOTHING BUILT: no layout written, no form drawn, no file of src or tests moved. The script is NOT committed (it types the sketch's numbers, which addendum 038, rule 4 gives to the layout script's own table of inputs, not yet made); it and its figures went to the lead as two files with the mail. MEASURED by `npx vitest run --config out/work/fit/vitest.config.ts` on d53d7c1d's src: 1 passed; every word through the game's own doors (`nameOf`, `words`, `bodyLines`, `relicTags`, `tagsOf` of src/ui/binders/level_up.ts l.314), every width the face's own (`lineMeasure`, src/ui/face-widths.json), every line count the breaker's (`lineCount`).
+
+WHAT WAS MEASURED: 32 names (18 weapons, 12 relics, the two fallbacks); 3 kind words; every set of tags `tagsOf` can give besides the kind (14 sets; never more than two at once); 120 stat lines (the first stat line of every rank 2 and up of every weapon and relic); 32 descriptions (a new item's one line). Card widths 196 (phone sideways), 200 (computer), 113 (phone upright), 260 (iPad). Letters: the name 19, 21, 15.5, 27.3 pt; the line 13, 13, 12, 16.9 pt; each times 1, 1.25, 1.5.
+
+PICKS OF THE MEASURE (what the plan and the sketch do not give; each changes the figures and is named so):
+(1) The kind word and the tags are measured AT THE FLOOR, 11 pt (14.3 on the iPad, the computer's times 1.3): no letter size is given for them, and at the floor they are as small as they may be.
+(2) The faces are today's: the name `ink_name`, the line `ink_text`, the kind and the tags `small_bold` (all the display face at weight 700).
+(3) The room of a card is its width less today's side pad of a card on both sides (8.0 pt, read from the computer's layout: 17.5 px at 2.2 px per pt; 10.3 pt on the iPad); a tag's pill is its word and today's pad of 5.1 pt each side, two tags stand 2.5 pt apart (read from the same file).
+(4) A new item's lines allowed: 2 on the wide cards, 3 on the upright phone (addendum 037, rule 4). A stat line is counted against the same.
+
+THE FIGURES (pt; "OVER" is wider than the room on one line):
+- phone sideways | 100% | room 180.1 of 196 | NAME 19 pt: "Gambler's Bones" 148.9 fits; two lines 0, three+ 0, word over 0 of 32 | KIND 11 pt: "Supplies" 44.7 | TAGS 11 pt: alone "Evolve Ready" 78.8; two "Mutation + Evolve Ready" 139.9 fits | STAT 13 pt: widest 149.2; 1 line 120, 2 lines 0, 3+ 0 of 120 | DESC: most 2 lines of 2 allowed; over 0 of 32
+- phone sideways | 125% | room 180.1 of 196 | NAME 23.8 pt: "Gambler's Bones" 186.2 OVER; two lines 1, three+ 0, word over 0 of 32 | KIND 13.8 pt: "Supplies" 55.9 | TAGS 13.8 pt: alone "Evolve Ready" 95.9; two "Mutation + Evolve Ready" 169.2 fits | STAT 16.3 pt: widest 186.5; 1 line 119, 2 lines 1, 3+ 0 of 120 | DESC: most 3 lines of 2 allowed; over 16 of 32
+- phone sideways | 150% | room 180.1 of 196 | NAME 28.5 pt: "Gambler's Bones" 223.4 OVER; two lines 5, three+ 0, word over 0 of 32 | KIND 16.5 pt: "Supplies" 67.1 | TAGS 16.5 pt: alone "Evolve Ready" 113.1; two "Mutation + Evolve Ready" 198.4 OVER THE CARD | STAT 19.5 pt: widest 223.8; 1 line 114, 2 lines 6, 3+ 0 of 120 | DESC: most 4 lines of 2 allowed; over 22 of 32
+- computer | 100% | room 184.1 of 200 | NAME 21 pt: "Gambler's Bones" 164.6 fits; two lines 0, three+ 0, word over 0 of 32 | KIND 11 pt: "Supplies" 44.7 | TAGS 11 pt: alone "Evolve Ready" 78.8; two "Mutation + Evolve Ready" 139.9 fits | STAT 13 pt: widest 149.2; 1 line 120, 2 lines 0, 3+ 0 of 120 | DESC: most 2 lines of 2 allowed; over 0 of 32
+- computer | 125% | room 184.1 of 200 | NAME 26.3 pt: "Gambler's Bones" 205.8 OVER; two lines 3, three+ 0, word over 0 of 32 | KIND 13.8 pt: "Supplies" 55.9 | TAGS 13.8 pt: alone "Evolve Ready" 95.9; two "Mutation + Evolve Ready" 169.2 fits | STAT 16.3 pt: widest 186.5; 1 line 119, 2 lines 1, 3+ 0 of 120 | DESC: most 3 lines of 2 allowed; over 16 of 32
+- computer | 150% | room 184.1 of 200 | NAME 31.5 pt: "Gambler's Bones" 246.9 OVER; two lines 9, three+ 0, word over 0 of 32 | KIND 16.5 pt: "Supplies" 67.1 | TAGS 16.5 pt: alone "Evolve Ready" 113.1; two "Mutation + Evolve Ready" 198.4 fits the card, not the room | STAT 19.5 pt: widest 223.8; 1 line 114, 2 lines 6, 3+ 0 of 120 | DESC: most 4 lines of 2 allowed; over 21 of 32
+- phone upright | 100% | room 97.1 of 113 | NAME 15.5 pt: "Gambler's Bones" 121.5 OVER; two lines 6, three+ 0, word over 0 of 32 | KIND 11 pt: "Supplies" 44.7 | TAGS 11 pt: alone "Evolve Ready" 78.8; two "Mutation + Evolve Ready" 139.9 OVER THE CARD | STAT 12 pt: widest 137.7; 1 line 89, 2 lines 31, 3+ 0 of 120 | DESC: most 4 lines of 3 allowed; over 12 of 32
+- phone upright | 125% | room 97.1 of 113 | NAME 19.4 pt: "Gambler's Bones" 151.9 OVER; two lines 17, three+ 0, word over 2 of 32 | KIND 13.8 pt: "Supplies" 55.9 | TAGS 13.8 pt: alone "Evolve Ready" 95.9; two "Mutation + Evolve Ready" 169.2 OVER THE CARD | STAT 15 pt: widest 172.1; 1 line 29, 2 lines 91, 3+ 0 of 120 | DESC: most 6 lines of 3 allowed; over 22 of 32
+- phone upright | 150% | room 97.1 of 113 | NAME 23.3 pt: "Gambler's Bones" 182.2 OVER; two lines 18, three+ 0, word over 10 of 32 | KIND 16.5 pt: "Supplies" 67.1 | TAGS 16.5 pt: alone "Evolve Ready" 113.1; two "Mutation + Evolve Ready" 198.4 OVER THE CARD | STAT 18 pt: widest 206.6; 1 line 19, 2 lines 74, 3+ 27 of 120 | DESC: most 6 lines of 3 allowed; over 30 of 32
+- iPad | 100% | room 239.3 of 260 | NAME 27.3 pt: "Gambler's Bones" 214 fits; two lines 0, three+ 0, word over 0 of 32 | KIND 14.3 pt: "Supplies" 58.1 | TAGS 14.3 pt: alone "Evolve Ready" 102.4; two "Mutation + Evolve Ready" 181.9 fits | STAT 16.9 pt: widest 193.9; 1 line 120, 2 lines 0, 3+ 0 of 120 | DESC: most 2 lines of 2 allowed; over 0 of 32
+- iPad | 125% | room 239.3 of 260 | NAME 34.1 pt: "Gambler's Bones" 267.5 OVER; two lines 3, three+ 0, word over 0 of 32 | KIND 17.9 pt: "Supplies" 72.7 | TAGS 17.9 pt: alone "Evolve Ready" 124.7; two "Mutation + Evolve Ready" 219.9 fits | STAT 21.1 pt: widest 242.4; 1 line 119, 2 lines 1, 3+ 0 of 120 | DESC: most 3 lines of 2 allowed; over 16 of 32
+- iPad | 150% | room 239.3 of 260 | NAME 41 pt: "Gambler's Bones" 321 OVER; two lines 9, three+ 0, word over 0 of 32 | KIND 21.5 pt: "Supplies" 87.2 | TAGS 21.5 pt: alone "Evolve Ready" 147; two "Mutation + Evolve Ready" 258 fits the card, not the room | STAT 25.3 pt: widest 290.9; 1 line 114, 2 lines 6, 3+ 0 of 120 | DESC: most 4 lines of 2 allowed; over 21 of 32
+
+THE HARD CASES BY NAME:
+- names: 18 weapons, 12 relics, 2 fallbacks
+- upright 100%: names on two lines or more (6): Cinder Hatchets, Iron Bulwark, Knight's Lance, Storm Falcons, Gambler's Bones, Scholar's Crown
+- upright 100%: names with a word wider than the room 97.1 (0): 
+- upright 100%: descriptions over 3 lines (12): Blight Curse 4, Fireball 4, Greatsword 4, Iron Bulwark 4, Knight's Lance 4, Longbow 4, Pyre Nova 4, Rime Glaive 4, Saint's Ray 4, Barding 4, Fletching 4, Lodestone 4
+- upright 125%: names on two lines or more (17): Blight Curse, Cinder Hatchets, Frost Horn, Iron Bulwark, Iron Snares, Knight's Lance, Plague Mire, Rime Glaive, Rune Stones, Saint's Ray, Spiked Flail, Storm Falcons, Thunder Bell, Gilded Spurs, Troll's Heart, Gambler's Bones, Scholar's Crown
+- upright 125%: names with a word wider than the room 97.1 (2): Greatsword ("Greatsword" 105.9), Whetstone ("Whetstone" 98.2)
+- upright 125%: descriptions over 3 lines (22): Blight Curse 5, Censer 4, Cinder Hatchets 4, Fireball 6, Frost Horn 4, Greatsword 4, Iron Bulwark 5, Iron Snares 4, Knight's Lance 5, Longbow 4, Plague Mire 5, Pyre Nova 6, Rime Glaive 5, Rune Stones 4, Saint's Ray 5, Storm Falcons 4, Thunder Bell 4, Barding 5, Quiver 5, Hourglass 4, Fletching 4, Lodestone 4
+- upright 150%: names on two lines or more (18): Blight Curse, Cinder Hatchets, Frost Horn, Iron Bulwark, Iron Snares, Knight's Lance, Plague Mire, Pyre Nova, Rime Glaive, Rune Stones, Saint's Ray, Spiked Flail, Storm Falcons, Thunder Bell, Gilded Spurs, Troll's Heart, Gambler's Bones, Scholar's Crown
+- upright 150%: names with a word wider than the room 97.1 (10): Greatsword ("Greatsword" 127.1), Longbow ("Longbow" 100.4), Whetstone ("Whetstone" 117.8), Hourglass ("Hourglass" 111.5), Grimoire ("Grimoire" 102.3), Reliquary ("Reliquary" 108.4), Fletching ("Fletching" 104.1), Lodestone ("Lodestone" 112.5), Gambler's Bones ("Gambler's" 111.3), Scholar's Crown ("Scholar's" 98)
+- upright 150%: descriptions over 3 lines (30): Blight Curse 6, Censer 5, Cinder Hatchets 5, Fireball 6, Frost Horn 6, Greatsword 5, Iron Bulwark 6, Iron Snares 5, Knight's Lance 6, Longbow 4, Plague Mire 6, Pyre Nova 6, Rime Glaive 6, Rune Stones 6, Saint's Ray 6, Spiked Flail 4, Storm Falcons 6, Thunder Bell 5, Whetstone 4, Barding 6, Gilded Spurs 4, Quiver 6, Hourglass 4, Grimoire 4, Reliquary 4, Fletching 5, Troll's Heart 4, Lodestone 6, Gambler's Bones 5, heal 4
+- the longest description: Knight's Lance: "Jabs ahead. Ride straight to couch it and pierce a line." (56 letters)
+- the widest stat line: "Extra shot damage +10%" [Quiver rank 2]
+- hint, text, upright, row 355: 11 pt: 237.6 wide, 1 line(s); 13.8 pt: 297 wide, 1 line(s); 16.5 pt: 356.4 wide, 2 line(s)
+- hint, text, sideways, row 620: 11 pt: 237.6 wide, 1 line(s); 13.8 pt: 297 wide, 1 line(s); 16.5 pt: 356.4 wide, 1 line(s)
+- hint, text, iPad, row 836: 13.5 pt: 291.6 wide, 1 line(s); 16.9 pt: 364.5 wide, 1 line(s); 20.3 pt: 437.4 wide, 1 line(s)
+- hint, small_bold, upright, row 355: 11 pt: 250.9 wide, 1 line(s); 13.8 pt: 313.7 wide, 1 line(s); 16.5 pt: 376.4 wide, 2 line(s)
+- hint, small_bold, sideways, row 620: 11 pt: 250.9 wide, 1 line(s); 13.8 pt: 313.7 wide, 1 line(s); 16.5 pt: 376.4 wide, 1 line(s)
+- hint, small_bold, iPad, row 836: 13.5 pt: 308 wide, 1 line(s); 16.9 pt: 385 wide, 1 line(s); 20.3 pt: 461.9 wide, 1 line(s)
+
+WHAT FITS: at Text size 100% on the phone held sideways, the computer and the iPad, EVERYTHING: every name on one line, every stat line on one line, every description in 2 lines, two tags side by side. The hint's Room 355 / 11 / 2 (addendum 038, rule 9) STANDS: one line at 100% and 125%, two lines at 150% on the upright phone's row (376.4 pt at weight 700, 356.4 at weight 500, against 355); one line everywhere else.
+
+WHAT DOES NOT FIT (nothing was shrunk to make it fit):
+(A) THE UPRIGHT PHONE, TWO TAGS AT ONCE, at every Text size: 139.9 pt against a card of 113 at 100% (the two words alone, with no pill, are 117.0). One tag alone fits to 125% (95.9) and is 0.1 pt over the card at 150% ("Evolve Ready", 113.1).
+(B) THE UPRIGHT PHONE, NAMES: at 100% six of 32 names take two lines (the rule allows two lines at 125% and 150% alone). At 125% two names hold a word wider than the room (Greatsword 105.9, Whetstone 98.2, against 97.1; both inside the card's 113). At 150% ten do, and two of them are wider than the card itself (Greatsword 127.1, Whetstone 117.8).
+(C) THE UPRIGHT PHONE, THE ONE LINE: at 100%, 31 of 120 stat lines take two lines and 12 of 32 descriptions take 4 lines (3 allowed). At 125%, 22 descriptions are over (to 6 lines). At 150%, 30 of 32 descriptions are over (to 6 lines) and 27 stat lines take 3 lines.
+(D) THE WIDE CARDS AT 125% AND 150%: 16 of 32 descriptions take 3 lines at 125% (2 allowed) on all three; 21 or 22 are over at 150% (to 4 lines). Names take two lines there (1 to 9 of 32), which the rule allows. Two tags at 150%: 198.4 pt, over the sideways card (196), inside the computer's card (200) but not its room (184.1); on the iPad 258.0 of 260.
+(E) One stat line of 120 takes two lines on the wide cards at 125% ("Extra shot damage +10%", Quiver rank 2), six at 150%.
+
+MY PICKS, each the reading easiest to undo, for the lead's ruling before a form is drawn:
+(A) On the upright phone two tags stand ONE UNDER THE OTHER on the card's top edge; no tag is dropped and no rule of yielding is added. Where the upper one would come within 2 pt of the lit build rows the card gets shorter (addendum 038, rule 5). At 150% a lone tag's pill takes the card's whole width with its pad narrowed.
+(B) A name's letters grow with the Text size ONLY AS FAR AS ITS LONGEST WORD FITS THE ROOM, one size for all names of a window: on the upright phone that is 17.7 pt at the most (Greatsword), 114% of the sketch's 15.5 and never under it, so 125% and 150% both stand at 17.7 there; two lines allowed at 100% on the upright phone too. No word is broken.
+(C), (D) A card GROWS IN HEIGHT by the lines its longest line of that hand needs, all three cards alike, as far as the two equal gaps allow (116.3 pt each on the upright phone at 100%, 32.6 on the phone held sideways, 37.5 on the computer, 140.5 on the iPad); the layout script says, window by window and size by size, where the gaps do not allow it, and THOSE come to the lead as figures of their own before any line is cut or made smaller. NOT MEASURED YET: those heights (the script of the layouts makes them).
+
+NOT MEASURED: the heights (above); the long-press sheet and the detail strip (their forms are not made); the pill's words ("Level 21", "1 of 3"); the tools' count badges and Skip's "+18 XP"; any other language than the text plan's own.
+
 ## T50, THE ONE MORE SHA: THE CONTRACT'S BRANCH c5486939 MERGED, THE NEWER review-zoom FILE LAID THROUGH HIS HELPER (the lead's orders of Dec 5, 10:59 and 11:39 PM MT). Written 11:51 PM MT, Dec 5, 2026 (clock read). It replaces the section I pushed at 11:39 PM on 95ce2861, which was never handed in: the contract builder's c5486939 came in the same minute.
 
 src/data/MANIFEST.json DOES NOT MOVE by this rev (MEASURED: `git diff --stat be65ec3b 074d2517 -- src/data` is empty). No file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit/ moves.
