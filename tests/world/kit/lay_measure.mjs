@@ -191,6 +191,12 @@ export function waxOf(bare, rect) {
 const round1 = (n) => Math.round(n * 10) / 10;
 const named = (els, name) => { const e = els.find((el) => el.name === name); if (!e) throw new Error(`the layout holds no element named "${name}"`); return e; };
 const register = () => JSON.parse(readFileSync(join(ROOT, 'public', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).parts;
+/** The length of a cut list's soft end in the layout's unit, as the kit names it in the register (`list_fade.pt`; pipeline/art/ui_kit.mjs, LIST_FADE). */
+const listFade = () => {
+  const pt = JSON.parse(readFileSync(join(ROOT, 'public', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).list_fade?.pt;
+  if (typeof pt !== 'number' || !(pt > 0)) throw new Error('the register names no length of a cut list\'s soft end (`list_fade.pt`)');
+  return pt;
+};
 
 /** One cell read: the two stills, the layout's elements in px, and the ink and face of a named word. */
 function read(dir, cell, text) {
@@ -266,6 +272,37 @@ const inBox = (word) => (dir, cell, text) => {
   const mine = (ink.cap + ink.base) / 2, its = (box[1] + box[3]) / 2;
   return { off: Math.abs(mine - its), says: `capitals y${ink.cap}..${ink.base} (middle ${round1(mine)}), the name's box y${round1(box[1])}..${round1(box[3])} (middle ${round1(its)}): ${round1(Math.abs(mine - its))} px ${mine < its ? 'above' : 'under'} it` };
 };
+/**
+ * (l): A LIST THAT IS CUT ENDS SOFTLY (the first reader's rows P24 and P25, the mapper's O1752; the lead's ruling of
+ * Dec 6, 2026, 4:27 AM MT: "a rule of the painter, drawn by code as the dim layers are (the third helper's), the
+ * kit gives the 24 by name in kit.json with the red row"). The kit paints nothing of it: it names the length and
+ * holds this row. `cell.list` is the list the layout cuts (`clip`), `cell.cut` a painted thing its foot cuts
+ * through. On the still as the game paints it, along the list's LAST row of px, the columns of the cut thing that
+ * stand apart from the list's ground beside it (the mean of the SEARCH px left of the thing, SEARCH px off it, on
+ * the same row) by more than INK levels are counted: a soft end leaves none standing, a hard cut leaves the
+ * thing's rims. And the same count one soft end's length above (the named length times the still's scale), which
+ * must be more than WITHIN_PX: a thing simply not painted is no soft end. Only the thing's place across and the
+ * list's foot are read from the layout, so a list scrolled on is measured as one that is not. The foot alone: the
+ * head of a list scrolled on is no cell yet.
+ */
+const softEnd = (dir, cell, text) => {
+  const r = read(dir, cell, text);
+  const list = named(r.els, cell.list), cut = named(r.els, cell.cut);
+  const k = (list.px[2] - list.px[0]) / list.box[2];
+  const length = Math.round(listFade() * k);
+  const last = Math.ceil(list.px[3]) - 1;
+  const x0 = Math.floor(cut.px[0]), x1 = Math.ceil(cut.px[2]);
+  const stand = (y) => {
+    const ground = [0, 0, 0];
+    for (let x = x0 - 2 * SEARCH; x < x0 - SEARCH; x++) { const p = at(r.worded, x, y); ground[0] += p[0] / SEARCH; ground[1] += p[1] / SEARCH; ground[2] += p[2] / SEARCH; }
+    let n = 0;
+    for (let x = x0; x <= x1; x++) if (apart(at(r.worded, x, y), ground) > INK) n++;
+    return n;
+  };
+  const [atFoot, above] = [stand(last), stand(last - length)];
+  const painted = above > WITHIN_PX;
+  return { off: painted ? atFoot : x1 - x0 + 1, says: `the list's last row y${last}, "${cell.cut}" x${x0}..${x1}: ${atFoot} px of it stand on that row against the ground beside it; ${length} px above (y${last - length}, the named ${listFade()} at this still's scale) ${above} px stand${painted ? '' : ': the thing is not painted, which is no soft end'}` };
+};
 /** (g): the seal of a head plate stands clear of a painted experience bar: its wax's top at or under the bar's foot, or no bar painted beside it. */
 const clear = (dir, cell, text) => {
   const r = read(dir, cell, text);
@@ -336,6 +373,8 @@ export const ROWS = [
     cells: [['phoneUpright', 'panel head word'], ['phoneSideways', 'head word']].flatMap(([window, name]) => [{ moment: 'level_up/hand_standard', window, name, pill: true }, { moment: 'level_up/hand_pick_banish', window, name, pill: false }]), measure: onWindow((cell) => cell.name) },
   { row: 'n', what: 'the armoury\'s entry name of one line on the middle of its box (the first reader\'s row 44)', rule: `the capitals' middle within ${WITHIN_PX} px of the middle of the name's box, up and down`,
     cells: four('codex_armoury/early'), measure: inBox(() => 'entry name') },
+  { row: 'l', what: 'the foot of a list that is cut through a painted thing (the first reader\'s P24; the phone held sideways)', rule: `no more than ${WITHIN_PX} px of the cut thing stand on the list's last row, and it stands one soft end's length above (the register's \`list_fade\`)`,
+    cells: [['list_not_approved', 'Move Left slot 1'], ['after_reset_not_approved', 'Move Left slot 1'], ['swap_not_approved', 'Hold slot 1']].map(([moment, cut]) => ({ moment: `remap_keys/${moment}`, window: 'phoneSideways', list: 'action list', cut })), measure: softEnd },
   { row: 'g', what: 'the TREASURE plate\'s seal and the experience bar (the phone held sideways)', rule: 'the seal\'s wax clear of a painted experience bar',
     cells: [{ moment: 'chest/chest_summary_one', window: 'phoneSideways', seal: 'title banner crest seal', bar: 'experience bar' }], measure: clear },
 ];
