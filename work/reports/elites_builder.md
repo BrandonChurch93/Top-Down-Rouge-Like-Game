@@ -2,6 +2,29 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## The elites of land 6 looked at in the four windows (Dec 6, 2026, 4:05 AM MT), branch agent/elites, rides on the T51 hand-in's tree 59e286afc10da3949532a037ff998bb0f8116afe
+
+The row I named, its last land of the six: Dread Champion (LA6.1, ENEMIES-elites.md l.362) and Brimstone Warlock (LA6.2, l.394), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides and their stills ran 3:57 to 4:03 AM on the tree of 67f0a92e (the hand-in 59e286af and one report commit: ELITES 42's code over main 06f459f6). No code of mine changed for this block.
+
+MEASURED: 8 of 8 rides end clear; 32 of 32 stills PASS (the first tell and the first live tick of each of the four cards per window).
+
+STATED (my probe's counts over the 8 rides, no test holds them):
+- hurting cards, 379 tells (Twin-Blade Rush 127, X-Cleave Finish 74, Tri-Orb Barrage 178): the elite's middle off the window 0, under the top strip 0, his top under the strip 0. Least view at a tell 0.778.
+- Cinder Muster (hurts nothing, l.416 "No red danger mark"), 85 tells: middle off the window 1, middle under the strip 7, top under the strip 12 (the sideways phone holds 5 and 6 of them). No fault of a rule by the lead's yes on ENEMIES-behaviours.md l.37.
+- one live still of X-Cleave Finish (wide, step 7048) shows him at the window's lower edge; its tell began in the window.
+
+SEEN (the sheet out/work/elites-lands/la6/elites-la6-sheet.jpg, 1950 by 3316, read in four parts):
+- Twin-Blade Rush: one lane from his boots with the cross line of the band way (the card is FX6-3, so 'lane', not chevrons); at the live tick he stands in it.
+- X-Cleave Finish: two cones to his left front and right front with a narrow notch between them before his nose, the ground behind him clear (wide, step 7018 shows both whole), as l.384 words it.
+- Tri-Orb Barrage: one band from her toward the rider at each tell; at the release one dart leaves her along it.
+- Cinder Muster: two or three broken grey circles beside her, no red; the Thralls stand there after.
+- Both elites are the grey stand-in body with the gold ring, flag and bar.
+
+READINGS FOR THE MARKS PAINTER (his row, the same two as land 5, no new line mailed): the Bolt line of the Tri-Orb Barrage is a band far wider than the rule's shape (MEASURED by my probe, LA6.2 ipad step 5580: a capsule of r 0.12 L, the 0.24 L disk of l.407); the orb is a dart where l.407 says "0.24 L Hit disk".
+
+NO FAULT OF A RULE OF MINE in lands 1 to 6 as looked at; the row I named is done. Lands 7 and 8 are not ridden.
+NOT RUN: any test for this block. Disk: 6.1 GB free.
+
 ## The elites of land 5 looked at in the four windows (Dec 6, 2026, 3:57 AM MT), branch agent/elites, rides on code rev 61c04c81deed928a17e2169db0e49f372b8eedfb
 
 The row I named: Frost Giant Jarl (LA5.1, ENEMIES-elites.md l.296) and Blizzard Caller (LA5.2, l.328), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides ran 3:26 to 3:33 AM on a65cf3c2 (ELITES 42, before the merge of main 06f459f6); the stills were painted from those rides. No code of mine changed for this block.
