@@ -1,5 +1,34 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 7:36 AM MT: PYRE NOVA, THE SEAM'S INNER EDGE MADE ROUND BY CODE: a sheet of a trial, NOT BUILT
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 7:36 AM MT (clock read 7:36 AM). Start 2:32 AM MT, Dec 3; 4624 working minutes at the reading. Takes: 36 made in all (STATED from my own notes), none new, none in this work.
+
+THE ORDER (the lead, on the third sheet's fault 2, "the white seam's inner edge is a many-sided line on steps 16 to 24"): cured by code, no take; no hand-in before his look; the Pyre Nova stays out of the register until his look.
+
+WHAT WAS MADE (nothing the game loads moved; `src/world/effects/pyre.ts` is as it was: the trial stood in the working tree alone while the stills were made and is taken out again):
+- `assets-src/fx-trail/seam_read.py` and its `pieces/front-seam.json`: the picture's own two colours, read by script from `pieces/front.png` (sha256 in the json): the seam's row 170, 0xfefad6; the row half way down the soft foot, row 182, 0xf9b43b. No picture written.
+- THE TRIAL: after the chords, six soft rings laid by code along the seam (`sink.add('annulus', ...)`), each from 0.005 of the flame's reach outside the seam to 0.10, 0.086, 0.072, 0.058, 0.044 and 0.03 of it inside, in colours stepped from the foot's to the seam's, at 0.25 to 0.9 of the ring's own strength. These six rows are PICKS of the trial; they get their lines in `pyre.ts` when it is built.
+- `assets-src/fx-pyre/sheet_round.py`, `faults/round.txt`, `proof/pyre-round-measures.json` and two sheets under `assets-src/fx-pyre/proof/`:
+  - `Dusk Knight - Pyre Nova the seam's inner edge made round by code, a trial beside the build, computer at the closer view - main 06f459f6 - 1858x5301.jpg` (2,320,315 B, sha256 4d2ea209d05c782921581a977d3b4042cafb982e059de5ab4d9344bd0101259d)
+  - `Dusk Knight - Pyre Nova the seam's inner edge made round by code, a trial beside the build, upright phone at the closer view - main 06f459f6 - 1938x5733.jpg` (2,615,419 B, sha256 36232f1be7a32a3796f51c42e49a577d996d3c3369f291697b42c670c57638a8)
+- THE STILLS: the dev page on land 1 level 5, seed 20261202, the closer view 0.75, tick 900, the knight in the saddle, the page's own rider (not a stored ride), each against a twin of the same tick with nothing laid: `out/work/pyrer_<w|p>_old`, `_new`, `_bare` (not committed).
+
+MEASURED by the script before the sheets were written, on the drawn stills: every still differs from its twin (the least by 12,911 px); the build and the trial differ pixel for pixel at every step shown. THE SEAM'S INNER EDGE, read along rays from the ring's middle (on each ray the radius where the least of red, green and blue falls under 136.5, half way between the seam's and the foot's own colours): the width that holds 90 in 100 of the rays' radii, the build then the trial (0 is a true circle):
+- computer: step 16: 6.62 then 0.95 px; step 20: 6.81 then 1.03; step 24: 6.56 then 1.16 (rms 1.93, 1.94, 1.89 then 0.28, 0.63, 0.47).
+- upright phone: step 16: 7.93 then 1.19 px; step 20: 8.19 then 1.30; step 24: 7.70 then 1.48 (rms 2.34, 2.29, 2.28 then 0.35, 0.76, 0.68).
+- The paint begins no further in: 118, 147, 177 px then the same on the computer; 142, 178, 214 then 142, 177, 213 on the phone (1 px, where the rule's band begins at 178.6 and 214.3).
+
+MY FAULTS OF THE TRIAL (the sheet's own text, `faults/round.txt`, written after looking): 1 the fault it was made for is gone at three times its size; 2 FLAT OR PLASTIC, NEW: the seam is a pale hoop of one width and one brightness, plainest at 100 percent on steps 8 and 31; 3 VISIBLE EDGE, NEW: a cream band 3 to 4 px wide inside the white reads as a second ring at three times its size; 4 ONE THING AS ANOTHER: a burning hoop more than a wave of fire; 5 the third sheet's faults 1 and 3 stand.
+
+TRIED AND NOT OFFERED (stills `out/work/pyrer_<w|p>_e` and `_f`, not on the sheet): the round lines half as wide, and three fainter ones: both leave a thin dark gap between the flame's foot and the pale line (two lines), and hold the edge within 3.1 to 5.0 px only.
+
+MY PICK: the trial as shown, built red first, the hoop's strength one named pick of the painter. If on the lead's look the hoop is the worse of the two, the build stands and the fault goes to the Phase 3 list. NOT BUILT until his word: a thing that waits on his look does not ride before it.
+
+NOT DONE: the red test and the build; the iPad and the sideways phone; the ring in motion; ranks 2 to 5; the evolved ring.
+
 ## Dec 6, 2026, 7:27 AM MT: THE HEAP OF A CHAIN OF NINETEEN: two films, its brightest step MEASURED, a danger mark under it, and whose picture the dashes are
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
