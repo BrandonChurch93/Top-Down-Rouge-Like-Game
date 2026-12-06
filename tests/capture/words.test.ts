@@ -5,6 +5,7 @@
 // its own, a bare word it takes none of, a word left without its value and a value given to a word said alone.
 // No number of the game is typed here.
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { knownWords } from '../../tools/lib/replay-run.mjs';
@@ -14,6 +15,7 @@ import { WORDS as viewWords, main as view } from '../../tools/view.mjs';
 import { WORDS as ratesWords, main as rates } from '../../tools/rates.mjs';
 import { WORDS as judgedWords, main as judged } from '../../tools/judged.mjs';
 import { WORDS as replayWords } from '../../tools/replay.mjs';
+import { WORDS as playproofWords, main as playproof, sideArgs } from '../../tools/playproof.mjs';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -111,6 +113,28 @@ describe('each command of the capture refuses what it does not know, before it d
     expect(named.stderr).not.toMatch(/takes no value|has no word/);
     expect(named.stdout).toMatch(new RegExp(`FAIL  ${NO_FILE}: not played: There is no replay file`));
     expect(named.status).toBe(1);
+  });
+
+  it('playproof: a word that is not its own, a word without its value, a value after a word said alone and a bare word each end it before a rule is opened', async () => {
+    const list = Object.keys(playproofWords as Words).map((w) => `--${w}`).join(', ');
+    await expect(playproof({ _: [], [NO_SUCH]: true })).rejects.toThrow(new RegExp(`has no word --${NO_SUCH}\\. Its words: ${list}\\.`));
+    await expect(playproof({ _: [], gate: true })).rejects.toThrow(/--gate takes a value after it/);
+    await expect(playproof({ _: [], live: 'x' })).rejects.toThrow(/--live takes no value, and "x" was given/);
+    await expect(playproof({ _: ['wide'] })).rejects.toThrow(/takes no word without -- before it: "wide"/);
+    // A word typed nearly right is refused too: it rode the gate one window after another before.
+    await expect(playproof({ _: [], gate: 'x', [`side-by-side-${NO_SUCH}`]: true })).rejects.toThrow(/has no word --side-by-side-/);
+  });
+
+  it('playproof: every word its head names is a word it knows, and every word it knows is named in its head', () => {
+    const source = readFileSync(join(ROOT, 'tools/playproof.mjs'), 'utf8');
+    const head = source.slice(0, source.indexOf('\nimport '));
+    const named = new Set([...head.matchAll(/(?<![\w-])--([a-z][a-z-]*)/g)].map((m) => m[1] as string));
+    const known = Object.keys(playproofWords as Words);
+    expect([...named].filter((w) => !known.includes(w))).toEqual([]);
+    expect(known.filter((w) => !named.has(w))).toEqual([]);
+    // A window's run of a gate side by side is this command again: the words it is started with are its own.
+    const child = sideArgs({ _: [], gate: 'x', 'side-by-side': true, routes: 'x', 'kept-alive': true }, 'x').filter((w: string) => w.startsWith('--')).map((w: string) => w.slice(2));
+    expect(child.filter((w: string) => !known.includes(w))).toEqual([]);
   });
 
   it('determinism: started as a process, a word that is not its own ends it at once', () => {

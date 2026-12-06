@@ -196,9 +196,42 @@ describe('the forecast of a land whole in the ledger of picture memory', () => {
     expect(p.levels.map((l) => l.level)).toEqual(land.levels.map((l: { level: number }) => l.level));
     // Every body has a drawn length of the plan's table, and the bodies the land's pack holds are found by their looks.
     for (const b of p.bodies) expect(b.lengthL, b.name).toBeGreaterThan(0);
-    const real = forecastOfLand(json(`public/assets/${code.toLowerCase()}/pack.json`), p);
-    const held = json(`public/assets/${code.toLowerCase()}/pack.json`).looks.filter((l: { kind: string }) => l.kind === 'enemy').length;
-    expect(real.bodies.filter((b) => b.label === MEASURED)).toHaveLength(held);
+    // MENDED Dec 5, 2026 (the sheets' builder's mail of 2:08 PM MT: on the T49 pack a boss's standard is a part of
+    // its own, a look of kind enemy whose form is the director's form of a boss's part; this clause counted
+    // every look of kind enemy as a body of the plan's list, one too many). A look of kind enemy is a body of
+    // the plan's list, MEASURED, or, where its form is one no kind of the plan's list carries, its part is one
+    // the forecast names among "bodies of the pack the plan's list does not name": each look once, none lost,
+    // none both.
+    type Look = { kind: string; look: string; form: string; part: string };
+    const accounted = (pack: { looks: Look[] }) => {
+      const f = forecastOfLand(pack, p);
+      const looks = pack.looks.filter((l) => l.kind === 'enemy');
+      const measured = f.bodies.filter((b) => b.label === MEASURED);
+      const unlisted = looks.filter((l) => f.unlisted.parts.includes(l.part));
+      // Each look once: a look whose part is a measured body's and is named unlisted too, or is neither, is a fault of the forecast.
+      for (const l of looks) expect(Number(measured.some((b) => b.part === l.part)) + Number(unlisted.includes(l)), `${l.look} ${l.form} ${l.part}`).toBe(1);
+      // NOTHING IS LOOSENED: a look of a form a kind of the plan's list carries is a body of the list, MEASURED, as before
+      // the mend; only a look of a form no kind carries (a boss's part of its own) may stand among the unlisted.
+      for (const l of unlisted) expect(Object.values(KINDS), `${l.look} ${l.form} ${l.part}: a look of a form of the plan's list that the plan's list does not name`).not.toContain(l.form);
+      return { f, looks, measured, unlisted };
+    };
+    const tree = json(`public/assets/${code.toLowerCase()}/pack.json`);
+    const { f: real, looks: held, measured, unlisted } = accounted(tree);
+    expect(measured).toHaveLength(held.length - unlisted.length);
+    // A made pack: the tree's own, with one more look of a body it holds, of a form no kind of the plan's list
+    // carries, on a part of its own (one frame, the size of a frame the pack holds).
+    const [frameId, frame] = Object.entries(tree.frames as Record<string, object>)[0]!;
+    const own = `${frameId.slice(0, frameId.indexOf('/'))}-made-part`;
+    const made = { ...tree, frames: { ...tree.frames, [`${own}/made_0`]: frame }, parts: { ...tree.parts, [own]: tree.parts[held[0]!.part] }, looks: [...tree.looks, { ...held[0]!, form: 'a made form', part: own }] };
+    const more = accounted(made);
+    expect(more.looks).toHaveLength(held.length + 1);
+    expect(more.f.unlisted.parts).toContain(own);
+    // The made look is no body of the plan's list and is named unlisted: the measured bodies are those of the tree's pack, no one more.
+    expect(more.unlisted.map((l) => l.part)).toEqual([...unlisted.map((l) => l.part), own]);
+    expect(more.measured).toHaveLength(measured.length);
+    expect(more.measured).toHaveLength(more.looks.length - more.unlisted.length);
+    // THE OTHER END: the same look under a form of the plan's list (a second body of a kind, which the list does not name) is refused, as before the mend.
+    expect(() => accounted({ ...made, looks: [...tree.looks, { ...held[0]!, form: Object.values(KINDS)[0]!, look: `${held[0]!.look}_made`, part: own }] })).toThrow('a look of a form of the plan\'s list that the plan\'s list does not name');
     // A measured body's drawn length in the plan is its part's in the pack: the plan's list and the painters' parts agree.
     for (const b of real.bodies.filter((x) => x.label === MEASURED)) expect(b.lengthL, `${b.name} ${b.kind}`).toBe(b.packLengthL);
   }, OWN_MS);

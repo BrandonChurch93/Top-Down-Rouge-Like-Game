@@ -22,6 +22,7 @@ import type { State } from '../sim/contract/index';
 export { ANY, FLAG } from './sheets/words';
 import { ANY } from './sheets/words';
 import { groupsOf, levelAfter } from './sheets/levels';
+import type { Shown } from './sheets/levels';
 import { ASSETS, PACKS, canLoad, fetchAhead, loadPack, type LoadedPack } from './sheets/load';
 import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
@@ -241,14 +242,16 @@ export function paint(pack: string, kind: WorldKind, look: string, form: string,
  * level's groups (the groups of the level before that this one does not show are let go, the ones it adds
  * are loaded), and where they are the same nothing is asked for. With no level every sheet of the pack is
  * loaded, as before the groups.
+ * `shown`: the bodies the caller says the level can show (src/world/sheets/levels.ts, Shown); their groups
+ * are joined to the level's own. Absent or empty, the level's own alone.
  */
-export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null): Promise<boolean> {
+export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null, shown: readonly Shown[] | null = null): Promise<boolean> {
   const here = standing.get(pack);
-  if (here) return level === null ? Promise.resolve(true) : bring(pack, here, level);
+  if (here) return level === null ? Promise.resolve(true) : bring(pack, here, level, shown);
   if (!canLoad()) return Promise.resolve(false);
   let run = coming.get(pack);
   if (!run) {
-    run = loadPack(pack, base, mipmaps, level === null ? null : (json) => groupsOf(json, level)).then((loaded) => {
+    run = loadPack(pack, base, mipmaps, level === null ? null : (json) => groupsOf(json, level, shown)).then((loaded) => {
       if (coming.get(pack) !== run) { loaded.release(); return false; }
       coming.delete(pack);
       stand(pack, loaded);
@@ -258,13 +261,13 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
     return run;
   }
   // a load on its way for another asking: when it stands, the pack is brought to this level's groups
-  return level === null ? run : run.then((stood) => { const now = standing.get(pack); return stood && now ? bring(pack, now, level) : stood; });
+  return level === null ? run : run.then((stood) => { const now = standing.get(pack); return stood && now ? bring(pack, now, level, shown) : stood; });
 }
 
 /** Bring a pack that stands to a level's groups. True once the ones that could be loaded stand; a group that does not come is the stand-in (`sight`). */
-function bring(pack: string, here: Standing, level: string): Promise<boolean> {
+function bring(pack: string, here: Standing, level: string, shown: readonly Shown[] | null = null): Promise<boolean> {
   if (typeof here.loaded.has !== 'function') return Promise.resolve(true);
-  const want = groupsOf(here.loaded.json, level) ?? [...here.groups.keys()];
+  const want = groupsOf(here.loaded.json, level, shown) ?? [...here.groups.keys()];
   for (const group of here.groups.keys()) if (!want.includes(group)) depart(pack, here, group);
   const lacking = want.filter((g) => here.groups.has(g) && !here.loaded.has(g));
   if (lacking.length === 0) return Promise.resolve(true);
@@ -357,8 +360,12 @@ export interface WorldDoor {
    * level shows; the land's code alone loads the land whole. The same level again asks for nothing. A group
    * that does not come is no failed land: the answer is true, its bodies are stand-ins, `faults` names it, and
    * it is asked again on a slowing clock while its bodies are in sight.
+   * `shown` (the scene's builder's seam of Dec 5, 2026: the scene's `levelLooks(level)`): the bodies the level
+   * can show, each by the look, the form and the picture its item will say (absent: the first). Their groups
+   * are joined to the level's own, so that a body of an event, a helper or a body a rule births stands at the
+   * level's start. The list takes nothing away; without it the level's own groups are loaded, as before.
    */
-  enter(level: string): Promise<boolean>;
+  enter(level: string, shown?: readonly Shown[]): Promise<boolean>;
   /** Release the land of a level: its textures are freed, the stand-ins show again. Safe where nothing was entered. */
   leave(level: string): void;
   /** The loads that failed, one line each (`<pack>: <why>`), oldest first: empty where every pack asked for stands. */
@@ -398,8 +405,8 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   installMarks();
   const failed: string[] = [];
   fault = (line) => { if (!failed.includes(line)) failed.push(line); };
-  const quiet = (pack: string, level: string | null = null): Promise<boolean> =>
-    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level).catch((e: unknown) => {
+  const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null): Promise<boolean> =>
+    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level, shown).catch((e: unknown) => {
       // named once: the shared pack is asked for anew at each level's start while it does not stand
       const line = `${pack}: ${e instanceof Error ? e.message : String(e)}`;
       if (!failed.includes(line)) failed.push(line);
@@ -413,7 +420,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   void ready.then((stood) => { if (stood) installField(); });
   return {
     ready,
-    enter: (level) => Promise.all([entered(SHARED) ? true : quiet(SHARED), quiet(packOf(level), packOf(level) === SHARED ? null : level)]).then(([, land]) => land),
+    enter: (level, shown) => Promise.all([entered(SHARED) ? true : quiet(SHARED), quiet(packOf(level), packOf(level) === SHARED ? null : level, shown ?? null)]).then(([, land]) => land),
     leave: (level) => { const pack = packOf(level); if (pack !== SHARED) leave(pack); },
     faults: () => failed,
     sheets: (level) => of(level).flatMap((pack) => standing.get(pack)?.loaded.sheets ?? []),
