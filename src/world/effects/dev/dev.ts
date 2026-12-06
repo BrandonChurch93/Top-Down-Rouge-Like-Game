@@ -2148,7 +2148,7 @@ const effectsDev = {
       const box = R > edge && R > from ? { kind: 'box', x: mid.x, y: mid.y, hx: (ux * (R - from)) / 2, hy: (uy * (R - from)) / 2, w: (R - edge) / 2 } : null;
       if (box) hazards.push({ id, ...who, shape, ...times, mark: { kind: 'stampede', shape: box, from: times.tellAt } });
       if (opts.show === 'today' && r > 0) hazards.push({ id: id - 10, ...who, shape, ...times });
-      if (r > 0) items.push({ kind: 'burst', look: 'muster.band', form: 'live', id, x: a.x, y: a.y, x2: b.x, y2: b.y, size: r, angle: opts.way, t: opts.share } as unknown as WorldItem);
+      if (r > 0) items.push({ kind: 'burst', look: 'muster.band', form: 'live', id, x: a.x, y: a.y, x2: b.x, y2: b.y, size: r, angle: opts.way, t: opts.share, value: side } as unknown as WorldItem);
       const e0 = at(along, side * edge);
       sides.push({ side, id, r, rPx: Math.round(r * k * 100) / 100, firstPx: px(a.x, a.y), secondPx: px(b.x, b.y), aisleEdgePx: px(e0.x, e0.y), longL: far - near, markBox: box, markBoxMidPx: box ? px(box.x, box.y) : null });
     });

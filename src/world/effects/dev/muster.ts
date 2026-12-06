@@ -22,6 +22,7 @@
 // Every look is laid in thin layers of one strength so that no step of it is a ruled line.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { paintNumbers } from '../../marks/numbers';
+import { widths } from '../../marks/paint';
 import { REACH } from '../reach';
 
 export type MusterLook = 'A' | 'B' | 'C';
@@ -48,16 +49,20 @@ function each(whole: number, n: number): number {
 
 /**
  * One trial of the band over the scene's item. A layer is a box across the march; along the march it lies
- * from `lo` to `hi` of the half depth (-1 the row's back, 1 its front).
+ * from `lo` to `hi` (-1 the band's back, 1 its front).
  *
  * `grown` false: the capsule's own ground (the end at the gap square: from the aisle's edge), each layer as
  * far as its deeper long edge meets the capsule's round far end.
- * `grown` true: that ground GROWN by `mark_paint_outset_L` (read from the marks' numbers), as the marks'
- * painter grows every danger mark ("how far the card's shape is grown", src/world/marks/numbers.ts): the
- * band's back and its end at the gap then lie on the drawn edges of the side's own mark, and its front is
- * where the knight's body is first struck. The square end's BACK corner is rounded by the same outset, as
- * the mark's own corner there is, so that no corner of the band stands outside the mark; its front corner
- * is square, the mark's edge beside the aisle running straight on before the row.
+ * `grown` true: that ground GROWN, as the marks' painter grows every danger mark by `mark_paint_outset_L`
+ * ("how far the card's shape is grown", src/world/marks/numbers.ts), where the side's own mark runs straight:
+ *   - its FRONT by the whole outset: where the mark's own front would lie;
+ *   - its END AT THE GAP by the outset less the mark's dark edge and its pale edge (the marks' own `widths`,
+ *     src/world/marks/paint.ts: the two edges lie inside the grown shape): it meets the inside of the mark's
+ *     edge beside the aisle and covers no line of it;
+ *   - its BACK not at all: the capsule's own back. The mark's corner at the gap is round from there back, and
+ *     a square end grown into it would stand over the mark's two edges and past them; every look is at its
+ *     weakest there.
+ * So the end at the gap is square over the band's whole depth, however thin the row is on a tick.
  */
 export function musterBandTrial(look: MusterLook, grown = false): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
@@ -66,30 +71,36 @@ export function musterBandTrial(look: MusterLook, grown = false): WorldPainter {
     const long = Math.hypot(dx, dy);
     if (!(r > 0)) return;
     const numbers = paintNumbers(sink.highlightAttacks, sink.markPalette);
+    const w = widths(numbers, sink.pointL, true, sink.pixelL);
+    // how far the front is grown, and how far the back and the end at the gap are (less the mark's two edges)
     const q = grown ? numbers.outsetL : 0;
-    const R = r + q;
-    // across the march, outward from the aisle; where the capsule is a disc (no length) the way across is the march's turned a quarter
+    const qe = grown ? Math.max(0, numbers.outsetL - w.dark - w.pale) : 0;
+    const back = -r, front = r + q;
+    // across the march, outward from the aisle: from the first middle to the second. Where the rules have cut the capsule to a disc (a side
+    // too short for the row: its two middles are one place) the item's two places say no way out: it is the march's way turned a quarter,
+    // (-sin, cos) of `angle`, times the item's `value` (1 or -1). ASKED of the scene's builder; with no value a disc's band is drawn as of 1.
     const mx = Math.cos(item.angle), my = Math.sin(item.angle);
-    const ux = long > 0 ? dx / long : -my, uy = long > 0 ? dy / long : mx;
+    const side = item.value < 0 ? -1 : 1;
+    const ux = long > 0 ? dx / long : -my * side, uy = long > 0 ? dy / long : mx * side;
     const colour = look === 'C' ? numbers.palette.bright : MUSTER_TRIAL.pale;
     const n = MUSTER_TRIAL.layers;
     const a = each(MUSTER_TRIAL.alpha[look], n);
     const rot = Math.atan2(uy, ux);
+    const at = (f: number): number => back + ((f + 1) / 2) * (front - back);
+    // how far past the second middle the round far end reaches at a place along the march
+    const round = (y: number): number => Math.sqrt(Math.max(0, (y < 0 ? back * back : front * front) - y * y));
     for (let i = 0; i < n; i++) {
       const s = n > 1 ? i / (n - 1) : 0;
-      const lo = look === 'A' ? -1 + MUSTER_TRIAL.softA * s : -1 + 2 * MUSTER_TRIAL.softBack * s;
-      const hi = look === 'A' ? 1 - MUSTER_TRIAL.softA * s : 1 - MUSTER_TRIAL.softFront * s;
+      const lo = at(look === 'A' ? -1 + MUSTER_TRIAL.softA * s : -1 + 2 * MUSTER_TRIAL.softBack * s);
+      const hi = at(look === 'A' ? 1 - MUSTER_TRIAL.softA * s : 1 - MUSTER_TRIAL.softFront * s);
       if (!(hi > lo)) continue;
-      // the layer's deeper long edge, in L from the row's middle line
-      const deep = Math.max(Math.abs(lo), Math.abs(hi)) * R;
-      // its end at the gap: the aisle's edge (the first middle less the radius), less the outset; where the layer's back edge lies in the rounded back corner, as far in as the corner's round
-      const over = Math.max(0, -lo * R - r);
-      const near = -r - q + (q > 0 ? q - Math.sqrt(Math.max(0, q * q - over * over)) : 0);
-      // its end at the wall: the (grown) capsule's round far end at the deeper edge
-      const far = long + Math.sqrt(Math.max(0, R * R - deep * deep));
+      // its end at the gap: the aisle's edge (the first middle less the radius), less what it is grown by there
+      const near = -r - qe;
+      // its end at the wall: the round far end at the layer's edge that lies farther from the middle line
+      const far = long + Math.min(round(lo), round(hi));
       if (!(far > near)) continue;
-      const mid = ((lo + hi) / 2) * R, at = (near + far) / 2;
-      sink.add('box', item.x + ux * at + mx * mid, item.y + uy * at + my * mid, far - near, ((hi - lo) / 2) * R * 2, rot, colour, a);
+      const mid = (lo + hi) / 2, along = (near + far) / 2;
+      sink.add('box', item.x + ux * along + mx * mid, item.y + uy * along + my * mid, far - near, hi - lo, rot, colour, a);
     }
   };
 }
