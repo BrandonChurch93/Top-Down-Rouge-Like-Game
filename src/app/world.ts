@@ -8,12 +8,35 @@
 import type { Texture } from 'pixi.js';
 import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
+import { levelLooks } from '../scenes/level/level-looks';
 import * as world from '../world/index';
+
+/**
+ * A body a level can show, as the scene will say it on a body's item: the look, the form and the picture
+ * (absent: the first). The door's own shape (src/world/sheets/levels.ts `Shown`), said here so that a door made
+ * up by a test needs nothing of src/world/.
+ */
+export interface ShownBody { readonly look: string; readonly form: string; readonly picture?: number | undefined }
+/** The bodies a level can show; nothing where the rules do not know the level. */
+export type LooksOf = (level: string) => readonly ShownBody[] | undefined;
+/**
+ * The scene's own list of a level (src/scenes/level/level-looks.ts `levelLooks`: every body the level can
+ * bear, an event's and a helper's with them). A level the rules do not know (a made-up one of a test) has
+ * none: the door then loads the level's own groups, as it did before the list.
+ */
+export const sceneLooks: LooksOf = (level) => {
+  try { return levelLooks(level); } catch { return undefined; }
+};
 
 export interface WorldDoor {
   readonly ready: Promise<boolean>;
   /** true: the land's pictures stand. false: no pack for that land, a failed load, or Node. */
-  enter(level: string): Promise<boolean>;
+  /**
+   * `shown` (the door's word, src/world/index.ts: "the bodies the level can show [...] Their groups are joined
+   * to the level's own, so that a body of an event, a helper or a body a rule births stands at the level's
+   * start. The list takes nothing away"): the scene's list of the level, handed by `WorldBoot.begin`.
+   */
+  enter(level: string, shown?: readonly ShownBody[]): Promise<boolean>;
   leave(level: string): void;
   /** One line a failed load; empty where all stands. */
   faults(): readonly string[];
@@ -38,6 +61,14 @@ export interface WorldDoor {
    * throws, never rejects, writes no fault"). Absent on a door that fetches nothing ahead.
    */
   ahead?(level: string): void;
+  /**
+   * The files a level's `enter` asks of the net and how many of them have answered (asked of the sheets builder
+   * Dec 5, 2026, 9:08 PM MT, for the mark of a press that starts a level, src/ui/press-taken.ts: "each
+   * pack.json and each sheet of the groups it loads, the shared pack's too where it is still coming; whole
+   * numbers, come never above asked"). Absent on a door that counts none: `WorldBoot.landParts` then counts the
+   * land as one part.
+   */
+  coming?(level: string): { asked: number; come: number };
 }
 /**
  * The renderer's own call that lays a picture on the card now (PixiJS 8: `renderer.texture.initSource` of the
@@ -65,7 +96,7 @@ export const installOfWorld = (): Install => (base) => {
   if (SHARED === undefined || packOf === undefined || entered === undefined) return door;
   const missing = (level: string): readonly string[] =>
     [...new Set([SHARED, packOf(level)])].filter((pack) => !entered(pack) && door.faults().some((line) => line.startsWith(`${pack}: `)));
-  return { ready: door.ready, enter: (level) => door.enter(level), leave: (level) => door.leave(level), faults: () => door.faults(), missing };
+  return { ready: door.ready, enter: (level, shown) => door.enter(level, shown), leave: (level) => door.leave(level), faults: () => door.faults(), missing };
 };
 
 /** The part of a scene that takes the player's graphics quality (the level's view; absent on a scene that has none). */
@@ -143,13 +174,20 @@ export class WorldBoot {
   private listing: Promise<void> | null = null;
   /** The land asked for has answered. */
   private entered = false;
+  /** The door was told to fetch ahead for the level that stands (`stepped`): once a beginning of a level. */
+  private toldAhead = false;
   /** The askings of a press that have not answered yet (R119): while one runs the land is not let go. */
   private asks = 0;
   /** The renderer's call that lays a sheet on the card (`card`); none in Node and in a test. */
   private toCard: ToCard | null = null;
 
-  /** Boot: the one install, once. */
-  constructor(install: Install = installOfWorld()) { this.door = install(); }
+  /**
+   * Boot: the one install, once. `looks`: the bodies a level can show, handed to the door at each `begin`
+   * (the lead's order of Dec 6, 2026, 1:25 AM MT, on the packs checker's measure: without the list the page
+   * never asked for the sheet of an event's body, so the Warhorn Herald had no sheet at the start of LA1.6 to
+   * LA1.10); the scene's own unless a test hands another.
+   */
+  constructor(install: Install = installOfWorld(), private readonly looks: LooksOf = sceneLooks) { this.door = install(); }
 
   /**
    * EACH SHEET OF A PACK IS SENT TO THE CARD BEFORE THE LAND'S FIRST STEP (the lead's ruling of Dec 4, 2026,
@@ -176,8 +214,10 @@ export class WorldBoot {
 
   /**
    * THE LEVEL AFTER THE ONE PLAYED IS FETCHED AHEAD (the lead's order of Dec 5, 2026, 3:51 AM MT, for the
-   * level that loads its own bodies): the door's `ahead` is called ONCE a level that begins, when its land has
-   * answered and its sheets went to the card. Nothing waits for it: the word returns nothing, and what it
+   * level that loads its own bodies): the door's `ahead` is called ONCE a level that begins, AT THE RIDE'S FIRST
+   * STEP (`stepped`; the lead's ruling of Dec 5, 2026, 9:10 PM MT, row (a), on the sheets builder's measure
+   * that the next level's sheets came beside the first level's own files after RIDE: "ahead is called at the
+   * rides first step, not at the lands answer"). Nothing waits for it: the word returns nothing, and what it
    * fetches is decoded and sent to the card at that next level's own `enter` and `sheets`, not here (NO WAIT
    * INSIDE A RIDE). Nothing on a door without the word. A word that throws all the same stops nothing.
    * PICK (the order names the call and the settled word names "ONCE a level"; neither names a level that does
@@ -200,19 +240,30 @@ export class WorldBoot {
     if (this.level !== null) this.door.leave(this.level);
     this.level = level;
     this.stands = false;
-    const mine: Promise<boolean> = this.door.enter(level).then((painted) => {
+    const mine: Promise<boolean> = this.door.enter(level, this.looks(level)).then((painted) => {
       // An answer that comes after the level was left, or after another began, is no answer for what shows.
       if (this.waiting !== mine) return false;
       this.stands = painted;
       this.entered = true;
       // What stands is sent to the card before this answers (`card`): the shared pack's sheets too where the land's do not stand.
       this.send(level);
-      this.ahead(level);
       return painted;
     });
     this.entered = false;
+    this.toldAhead = false;
     this.waiting = mine;
     return mine;
+  }
+
+  /**
+   * The ride has taken a step (the page says so at every step of a ride): at the FIRST step of a level whose
+   * land has answered the door is told to fetch ahead (`ahead`), once for that beginning of the level; a step
+   * before the answer, with no level, or after the first asks nothing.
+   */
+  stepped(): void {
+    if (this.level === null || !this.entered || this.toldAhead) return;
+    this.toldAhead = true;
+    this.ahead(this.level);
   }
 
   /**
@@ -251,10 +302,21 @@ export class WorldBoot {
     this.waiting = null;
     this.stands = false;
     this.entered = false;
+    this.toldAhead = false;
   }
 
   /** The level whose land is entered or asked for; null between levels. */
   at(): string | null { return this.level; }
+  /**
+   * The files of a level's land asked of the net and how many have come, by the door's own count where it has
+   * one. STAND-IN (the door names no count yet: asked of the sheets builder, see `WorldDoor.coming`): the land
+   * is ONE part, come when the door has answered for it. Ends when the door's word stands; no edit here then.
+   */
+  landParts(level: string): { asked: number; come: number } {
+    const told = this.door.coming?.(level);
+    if (told !== undefined) return { asked: Math.max(0, told.asked), come: Math.max(0, Math.min(told.asked, told.come)) };
+    return { asked: 1, come: this.level === level && this.entered ? 1 : 0 };
+  }
   /**
    * True from a level's begin until its land has answered, and until the ride's list of single pictures has
    * come (`holds`): the scene is not shown yet and no step is taken.

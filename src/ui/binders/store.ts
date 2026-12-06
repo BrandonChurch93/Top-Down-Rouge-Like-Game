@@ -12,6 +12,7 @@ import { setLive } from './upgrades';
 import type { Step } from '../road';
 import { TURNED, showTurn, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
@@ -398,11 +399,13 @@ export function previewPlaces(): { tab: string; kind: string; where: PreviewPlac
 }
 
 // A file shows one tab's stock, so the new save is shown on the tab the file is composed on.
-export const bind: Binder = (elements, ctx) => {
+const laid: Binder = (elements, ctx) => {
   const given = viewIn<StoreView>(ctx), tab = tabOn(elements);
   const sibling = (moment: string): LayoutFile | null => ctx.sibling?.(moment) ?? null;
   if (given !== undefined) show(elements, given, sibling); else if (tab !== undefined) show(elements, newSaveView(tab), sibling);
 };
+/** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
+export const bind: Binder = walleted(laid);
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

@@ -10,7 +10,7 @@
 // is struck, a shot in flight past the recovery, a held body, a body that leaves, a rally and a summon.
 import { describe, expect, it } from 'vitest';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
-import { canHurtNow, half, makeEliteBed, NEVER, runOut, start } from './bed';
+import { canHurtNow, half, makeEliteBed, NEVER, runOut, start, stepWhile } from './bed';
 import type { EliteBed } from './bed';
 
 /** A bed with the rider where the card's "When" has him. */
@@ -134,7 +134,7 @@ describe('one place a body, to the last possible damage', () => {
     expect(bed.places.gave).toEqual([]);
     // Thawed, it shoots; then held again for good: the shots fly on and end, and the place is free though the
     // body has not thought since.
-    while (!canHurtNow(bed) || bed.hazards().some((h) => h.phase === 'tell')) bed.step();
+    stepWhile(bed, () => !canHurtNow(bed) || bed.hazards().some((h) => h.phase === 'tell'), () => bed.step(), 'thawed and his shots let fly');
     bed.e.stunUntil = NEVER;
     const st = bed.keys().st;
     let last = bed.state.clock.tick;

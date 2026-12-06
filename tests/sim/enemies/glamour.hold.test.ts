@@ -20,7 +20,7 @@ import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { GLAMOUR_CARRIERS, copyOf, formed, glamourMeasures } from '../../../src/sim/enemies/glamour';
 import { ruleCap } from '../../../src/sim/enemies/landrule';
 import { num } from '../../../src/sim/enemies/reads';
-import { makeBed } from './driver';
+import { VIEW_OF_ONE, makeBed } from './driver';
 import type { Bed } from './driver';
 
 /**
@@ -43,7 +43,7 @@ const appearTicks = (bed: Bed): number => bed.ctx.ticks(glamourMeasures().appear
 
 /** A bed on the rule's land at the first level where the rule's own cap holds (l.523: levels 4 to 10). */
 function bedAt(): Bed {
-  const bed = makeBed();
+  const bed = makeBed(undefined, VIEW_OF_ONE);
   bed.state.meta.level = { ...bed.state.meta.level, land: landNumber(LAND), level: 1 };
   const own = bed.data.number(CAP);
   for (let level = 1; ruleCap(bed.state, bed.ctx, CAP) !== own; level++) bed.state.meta.level = { ...bed.state.meta.level, level };
@@ -119,7 +119,13 @@ describe('Fae Glamour, a held carrier and its outline (BALANCE-build.md l.94, LR
     const e = put(bed, name, form);
     // Through the grace at its zero speed (a hold inside the grace would keep the grace from ending: the
     // enemies' index.ts, `graceOver`), then held from the first tick after it.
-    while (e.onScreenTick < 0 || bed.state.clock.tick + 1 < e.onScreenTick + graceTicks(bed)) step(bed, e);
+    // The loop has a bound (the lead's rule of Dec 5, 2026, 7:55 PM MT, (iii)): a body laid in sight is on
+    // screen on its first tick, so the grace and one tick are the most it steps; a body laid out of sight
+    // (the bed laid on a closer view than its places are reckoned for) is said, and not waited for.
+    for (let i = 0; e.onScreenTick < 0 || bed.state.clock.tick + 1 < e.onScreenTick + graceTicks(bed); i++) {
+      if (i > graceTicks(bed) + 1) throw new Error(`${name} (${form}): never on screen and through its grace in ${i} ticks, laid at x ${e.pos.x} in a view ${bed.state.view.w} wide`);
+      step(bed, e);
+    }
     expect(copyOf(bed.state, e)).toBeUndefined();
     const hold = graceTicks(bed) + appearTicks(bed) + 1;
     e.stunUntil = bed.state.clock.tick + 1 + hold;

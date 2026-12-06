@@ -418,7 +418,7 @@ describe('what a state gives the finders', () => {
       enemies: [enemy(0, 0), enemy(2.4, 0), enemy(2.6, 0), enemy(0, -1.5), enemy(0, 1.6), enemy(-3, 0, 1)],
       hazards: [{ owner: 'boss', phase: 'tell' }, { owner: 'boss', phase: 'live' }, { owner: 'enemies', phase: 'tell' }, { owner: 'boss', phase: 'tell' }],
     }), 7);
-    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0 });
+    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0, barriers: '', barriersInView: 0 });
   });
 
   it('says what stops the world and which fight the boss is in', () => {

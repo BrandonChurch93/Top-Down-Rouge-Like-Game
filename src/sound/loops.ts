@@ -69,6 +69,11 @@ export class Loops<Voice extends Stoppable> {
     return this.asked.has(cue);
   }
 
+  /** The loops that sound, in the order they got their voices. */
+  cues(): string[] {
+    return [...this.voices.keys()];
+  }
+
   /** How many loops sound. */
   get count(): number {
     return this.voices.size;

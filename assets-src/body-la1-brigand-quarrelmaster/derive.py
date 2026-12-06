@@ -29,9 +29,21 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+def whole_part(home):
+    """part.json with the frames and the sets of further.json after its own (the stronger form's, which the game's
+    packer does not read: make-part.py; src/world/bodies/big/whole-part.mjs reads the two files the same way)."""
+    part = json.load(open(os.path.join(home, 'part.json')))
+    aside = os.path.join(home, 'further.json')
+    if os.path.exists(aside):
+        more = json.load(open(aside))
+        part['frames'] = part['frames'] + more['frames']
+        part['looks'][0]['sets'] = {**part['looks'][0]['sets'], **more['sets']}
+    return part
+
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 LINES = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
-PART = json.load(open(os.path.join(HERE, 'part.json')))
+PART = whole_part(HERE)
 PX_PER_L = PART['size']['px'] / PART['size']['L']
 
 

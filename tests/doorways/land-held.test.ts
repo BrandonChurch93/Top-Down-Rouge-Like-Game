@@ -39,6 +39,22 @@ describe('the textures the page holds of a group\'s own files', () => {
     expect(got).toEqual({ files: 3, told: 2, textures: 2, bytes: 12800 });
   }, OWN_MS);
 
+  // THE LIST OF THE FILES THE PAGE ASKED FOR (Dec 6, 2026; the trial of T50, b3531f06: since the packs were
+  // made anew a sheet of LA1.10's list, la1-15.webp, and a sheet of its land that is not of the list,
+  // la1-7.webp, are both 512x508, so the level's count told 24 of its 25 files and the line was red by the
+  // count alone). A picture the page never asked for is no texture of that page: its size hides nothing.
+  it('with the files the page asked for: a file in the very size of a picture the page did not ask for is told, and its textures are counted', () => {
+    const level = [land[0]!, land[2]!];
+    const got = heldOfFiles({ held: { '40x40': 1, '8x8': 1 } }, level, rows, ['la/a.webp', 'la/c.webp', 'ui/x.webp']);
+    expect(got).toEqual({ files: 2, told: 2, textures: 2, bytes: 6656 });
+  }, OWN_MS);
+
+  it('with the files the page asked for: a file in the very size of another picture the page DID ask for is not told', () => {
+    const level = [land[0]!, land[2]!];
+    const got = heldOfFiles({ held: { '40x40': 2, '8x8': 1 } }, level, rows, ['la/a.webp', 'la/b.webp', 'la/c.webp']);
+    expect(got).toEqual({ files: 2, told: 1, textures: 1, bytes: 256 });
+  }, OWN_MS);
+
   it('throws on a count without its sizes, on a row without its bytes and on a file that is no row of the ledger', () => {
     expect(() => heldOfFiles({} as never, land, rows)).toThrow(/held/);
     expect(() => heldOfFiles({ held: {} }, [{ file: 'la/a.webp', size: '40x40', bytes: Number.NaN }], rows)).toThrow(/bytes/);

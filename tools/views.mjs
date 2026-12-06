@@ -8,7 +8,9 @@
 //   node tools/views.mjs <unit> --views <file.json>   the views from a file of the same form as `views` in the
 //                                                     config (a trial of views before they are set there)
 //   node tools/views.mjs --moments <replay>           no browser: the moments of a replay a view can be set at,
-//                                                     each with its second, and the second of the fullest field
+//                                                     each with its second, the second of the fullest field,
+//                                                     and every barrier that stands in it: the step it first
+//                                                     stands after, what it is, the world tick of its raise
 //   --out <dir>        another folder for the files
 //   --fps N            the clip's pictures a second (default: one a step of the rules)
 //   --keep-frames      keep the clip's pictures beside it (clip-frames/)
@@ -28,6 +30,7 @@ import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { call, keepStill, openGamePage, sha256, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
+import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import {
   CLIP, CONFIG, clipPictures, configWindows, isCommitted, replayFitsWindow, replayMoments, replayOfView, secondOfStep, stepOfSecond,
   unitViews, viewFile, viewLacks, viewsOf,
@@ -76,12 +79,18 @@ async function moments(name) {
     rules.sim.refuseReplay(replay, rules.data);
     const run = rules.sim.createSim(replay.start, replay.seed, replay.capRow, rules.sim.buildModules(), { data: rules.data, buildCommit: replay.buildCommit ?? '' });
     let most = { bodies: -1, step: 0 };
+    // The barriers of the ride (tools/lib/judged-ride.mjs, raiseBook): each from the step it first stands after.
+    const book = raiseBook();
+    book.note(run.state, 0);
     for (let step = 0; step < replay.steps; step++) {
       run.step(inputs.get(step) ?? []);
       const bodies = run.state.enemies.length;
       if (bodies > most.bodies) most = { bodies, step: step + 1 };
+      book.note(run.state, step + 1);
     }
     console.log(`views:   the fullest field: ${most.bodies} bodies at second ${secondOfStep(most.step, hz).toFixed(2)} (step ${most.step})`);
+    for (const raise of book.raises) console.log(`views:   ${raiseWords(raise, hz)}`);
+    if (book.raises.length === 0) console.log('views:   no barrier stands in this ride');
     return 0;
   } finally {
     await rules.close();

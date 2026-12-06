@@ -9,7 +9,7 @@ import type { SkylordAttack, SkylordPhase } from '../../sim/boss/skylord';
 import { WARLORD_KEY } from '../../sim/boss/warlord';
 import type { WarlordAttack, WarlordPhase } from '../../sim/boss/warlord';
 import { SPOT } from '../../world/marks/numbers';
-import type { NeutralMarkKind } from '../../sim/contract/index';
+import type { Hazard, NeutralMarkKind } from '../../sim/contract/index';
 
 /**
  * The roles whose call lays entry marks, by the key each keeps its bag under in BossFight.own (the lead's
@@ -23,6 +23,13 @@ export const ROLE_CALL_KEYS: readonly string[] = [WARLORD_KEY, SKYLORD_KEY];
  * words of the two roles, typed by both so that neither can move alone.
  */
 export const ROLE_CALL: { readonly phase: WarlordPhase & SkylordPhase; readonly attack: WarlordAttack & SkylordAttack } = { phase: 'tell', attack: 'call' };
+
+/**
+ * The two forms of an entry mark read from the contract's own word (T49, BossFight.entryMarks; model.ts,
+ * wallMarks): a hazard's phases, as a giant's call says them, typed by the contract so that neither moves alone.
+ */
+export const ENTRY_TELL: Hazard['phase'] = 'tell';
+export const ENTRY_LIVE: Hazard['phase'] = 'live';
 
 /** The rules' word of a spawn mark (src/sim/contract/types.ts, NEUTRAL_MARK_KINDS: "a neutral broken circle where a body will stand"). */
 export const SPAWN_MARK: NeutralMarkKind = 'spot';
