@@ -395,14 +395,14 @@
     },
     {
       "file": "kit/bar.escape.track.rim.png",
-      "bytes": 68859,
-      "sha256": "37452a83664fe64d3bd5b0670ac752d1aae360d5b95762a174449556caec9c67",
+      "bytes": 70152,
+      "sha256": "dcbce8029628afaf6df041965621fedfdf8e004f0066f7fbe3d19f24bc85e23c",
       "hold": "run"
     },
     {
       "file": "kit/bar.escape.track.well.under.png",
-      "bytes": 570,
-      "sha256": "0d9d44c27038cde47b8203217dcb2125e1edaf2d516b826c1e654d2597b80ef4",
+      "bytes": 569,
+      "sha256": "b3732125e9c59872a375096c215fd292dc0c12d7b907f5b252873bf9880c8ec6",
       "hold": "run"
     },
     {
@@ -1458,7 +1458,7 @@
     {
       "file": "kit/register.json",
       "bytes": 278831,
-      "sha256": "3ceff4f6daa12de20b09663f4790ead7cc2a31a69601d6cf853faa4f72c823d2"
+      "sha256": "6857955d456df7c4eea4f6fe7c1139c924cf271106f770f6c5d37d19f16e534a"
     },
     {
       "file": "kit/ring.medallion.png",
