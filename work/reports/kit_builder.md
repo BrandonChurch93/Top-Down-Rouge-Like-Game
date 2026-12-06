@@ -24,7 +24,7 @@ MEASURED ALONE on exactly eb582feab (nothing beside it on my machine; 11:21:27 t
 - npm run build: exit 0.
 
 NOT RUN: the whole npm test; the page check; the fit check and the picture ledger (the tall ribbon adds 1,744,320 B decoded where a screen loads it; no screen does yet); the gate; judged; the programs' check.
-KNOWN RED: none of my list. The 18 expected fails are the open rows of the lay table (16, with (x) new) and two older ones of the kit's tests, as before.
+KNOWN RED: none of my list. The 18 expected fails are the 17 open rows of the lay table (its 19 rows less the cured (c) and (e); (x) is new) and 1 older one among ui_kit.fade, ui_kit and ui_kit.words_tall (those three files run again after the measured run: 36 passed, 1 expected fail).
 src/data/MANIFEST.json and the rides' hashes: NOT MOVED (no path of src/, tools/ or package.json is in my diff against main).
 LANDS TOGETHER WITH: nothing. The third helper's wiring of the tall name plate and of the tall ribbon reads the register rows this sha ships.
 JOIN: git fetch origin agent/world-kit && git merge eb582feabc0a54aa31e3a315e1fb9e525acef80c
