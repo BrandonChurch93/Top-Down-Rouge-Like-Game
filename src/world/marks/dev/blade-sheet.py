@@ -125,7 +125,7 @@ def sheet(st, window, zoom, floors, trees, trial, hair_area, out):
     f0 = grid[0][0][1]
     title = f"{'TRIAL BY HAND, NOT THE BUILT MARK  ·  ' if trial else ''}DUSK KNIGHT  ·  THE FACING BLADE AS BUILT  ·  {WINDOW_WORDS[window]} {f0['width']}x{f0['height']} at 100%, {ZOOM_WORDS[zoom]}, {f0['pxPerL']:.1f} px a L"
     notes = [
-        f"{trees} The state is laid by the marks' dev page (his place, his way as the rules tell it, the pack, the danger mark, the view); the picture is the scene's own listing and the blade the marks' painter as the game registers it: nothing by hand.",
+        f"{trees.rstrip('. ')}. HAND-SET: the state, by the marks' dev page (his place, his way as the rules tell it, the pack, the danger mark, the view). BUILT: the picture is the scene's own listing and the blade the marks' painter as the game registers it; no px is laid by hand.",
         f"Each cell is a part of the drawn window about his shown feet. In a pack: {grid[0][0][1]['enemies']} bodies of land 1 within 3.4 L of him. On a danger mark: a Heavy circle in its tell, half run, its middle at his feet.",
     ]
     head = head_of(w, title, notes, small, mid, bold, big)
