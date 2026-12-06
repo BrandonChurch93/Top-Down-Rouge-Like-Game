@@ -6,6 +6,40 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## T51 HAND-IN 1c1d942e, and the landing of T50 written into PROGRESS (Dec 6, 2026, 3:46 AM MT)
+
+`src/data/MANIFEST.json` not moved by me. Both mailed 3:45 AM MT.
+
+T51 HAND-IN: ONE sha 1c1d942ec4bafa69bce6620e80ad8b9ff1860e70 on `agent/land-rules-t51` (pushed, MEASURED by
+ls-remote), the merge of main 06f459f606e86668a4520d2e1f8d8023a53359e4 (T50 landed 3:28 AM MT) into the row.
+MEASURED by git: its tree is main's with one path, `tests/sim/enemies/glamour.test.ts`.
+
+- WHAT: the Gloam Hound's real loop test turns `rider.dir` with `rider.facing` (addendum 036, rule 6; the
+  enemies' builder's row of 1:11 AM MT). One line and three of comment; no expect moved; no src.
+- MEASURED on 1c1d942e, alone, 3:39:41 to 3:44:47 AM MT: tsc --noEmit exit 0; tests/sim/enemies whole, 160
+  files of 160, 5,164 tests passed, 1 skipped, 226 s; the quick list (tests/tools and seven files outside
+  the folder that name my rules), 28 files, 842 passed; npm run build exit 0.
+- NOT RUN: the whole npm test on 1c1d942e, by the lead's ruling of 3:31 AM MT (the quarters run it on the
+  cut's head).
+- THE WHOLE RUN ON 777bfc50 (the entry below said UNKNOWN), MEASURED, alone, 1:16:45 to 2:31:41 AM MT: RED,
+  exit 1; 7 files failed of 1,467, 28 tests failed, 23,584 passed; 4,485 s; the build exit 0. The seven:
+  tests/app/review-zoom (3), tests/capture/players-ride (10), tests/sim/director/walls-ride (1),
+  tests/sim/integration/stored-rides (1), tests/sim/rider/field-zoom (8), field-zoom-ride (4),
+  field-zoom-ridden (1). None under tests/sim/enemies. MY FAULT, the base: rev 30 plus the rider.dir writer
+  f8ab8803 is a piece of T50 without the rest (the stored rides' hashes move; no setting field_zoom_start),
+  and I began 75 minutes on it without asking whether that base could be green. That the seven are the
+  base's and not the line's is my reading of their names, not a run of the base.
+- A SECOND WHOLE RUN, on df29b865 (the first trial's head b3531f06 plus the line), begun 2:33:38 AM MT, was
+  STOPPED at 3:39 AM MT by the lead's ruling of 3:31 AM MT; it had four red files then (players-ride,
+  ride-list, words-made, results-line-row) on a tree that did not land. I claim nothing from it.
+
+THE LANDING OF T50 IN PROGRESS: 0c75bb0d1bc8a3d08d8bdd7e11b250b4da78ee0d on `agent/lead-u31` (pushed), one
+child of main 06f459f6, `kit/PROGRESS.md` alone: the one line of Running jobs changed, Decision 294, Open
+items 182, two lines of the Push log, one of the Session log. From the lead's landing mail of 3:29 AM MT and
+from git. MEASURED by git: addenda 037 and 038 are not on main; 033 to 036 are; the paperwork child
+4e721c27 rode the second trial `trial/t50b`. tests/tools green with it laid. Held for update 31: the lead's
+rulings of 1:08 AM, the fifteen of its mail of 2:39 AM, and a mail still to come.
+
 ## The paperwork of T50 as cut and on trial, and the first T51 row (Dec 6, 2026, 1:18 AM MT)
 
 `src/data/MANIFEST.json` not moved by me. Two things, both mailed.
