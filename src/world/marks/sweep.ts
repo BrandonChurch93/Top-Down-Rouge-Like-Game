@@ -1,8 +1,10 @@
 // A SWEPT CONE'S EDGE (Castellan Vane's V1 Gate Sweep and V5 Banner Reversal; numbers.ts, SWEEP, PICK 75;
 // the mapper's row O1474: "Castellan Vane's cones, lanes and rows are drawn as the generic mark").
-// ONE CHILD THAT CAN BE LEFT OUT: paint.ts asks it of the tell of a cone with no hole whose item carries the
-// word of it (SWEEP.word), and where it says no (or where it is taken out) the cone wears its crescent as
-// before. NOTHING WRITES THE WORD YET: a dev lay hands it by hand (dev/sweep-hand.ts).
+// ONE CHILD THAT CAN BE LEFT OUT: paint.ts asks it of a cone whose item carries the word of it (SWEEP.word),
+// and where it says no (or where it is taken out) the cone wears its crescent, or with a hole the fill from
+// the hole outward, as before. WHO WRITES THE WORD (STATED, the lords builder's mail of Dec 6, 2026, 6:02 AM
+// MT, agent/lords-held 62913c4e, in T52's list): the rules of V1 and V5; "W2 prints no mark", so on a cone
+// with a hole a dev lay alone hands it by hand (dev/sweep-hand.ts) until the lead has looked at its sheet.
 //
 // THE PLAN (game-plan/ENEMIES-lords.md l.64, V1: "Tell: Cone, 1.25 s. A bright edge sweeps through the fill
 // in the blade's direction"; l.108, V5: "A pale stripe sweeps in the opposite direction to V1"; l.113: "Stay
@@ -45,6 +47,26 @@
 //   THE EDGE: one straight pale line of the rim's pale breadth in its dark surround.
 // It makes no shape of its own for a frame: the made shapes of a whole tell are four (the corner, the half
 // apex, a slice's two). It reads no clock: where the edge stands is the tell's share alone. It never throws.
+//
+// THE CONE WITH A HOLE (the Brand Warden's W2 Crooked Axe; the lead's ruling of Dec 6, 2026, 4:36 AM MT:
+// "W2 Crooked Axe: SWEPT, a build of its own for the cone with the hole (the pocket under the haft stays
+// unfilled)"; game-plan/ENEMIES-lords.md l.153: "Warn the outer 1.05 L to 2.5 L of a 100-degree sweep, with
+// the unfilled pocket under the haft. A wedge moves left to right through the edge"). Where the hole stays
+// open under the paint (shapes.ts, wedgeBuild: `band`) the same edge crosses the BAND between the hole and
+// the reach, the same way and at the same one speed at the card's reach:
+//   - the edge runs from under the hole's own pale line out to under the rim's; beside a side it is the chord
+//     of the painted outline there, which ends on the hole with a round corner in the round apex's place;
+//   - a side's grown strip runs from the hole to the reach, and whole it has its round corner at the reach and
+//     its round corner on the hole (the wash's own three pieces of a band's side);
+//   - a whole slice is THREE made shapes that never change, parted at the hole and at the reach (under the
+//     hole's line to the hole, the hole to the reach, the reach to under the rim), so a strip's box and its
+//     two corners share each of the slice's three sides end for end;
+//   - the slice the edge stands in is, between the hole and the reach, a `box` as high as the edge stands at
+//     the hole and on it the right triangle under the edge (two `tri`s about the middle of its long side);
+//     inside the hole a `box` of that height, beyond the reach two, parted at that height: the three short
+//     corners lie under the edge's own surround;
+//   - NOTHING of it lies nearer the apex than the hole's painted edge: the pocket is never filled.
+// The made shapes of a whole tell are four here too (the one corner, a slice's three).
 import { SWEEP, chevronStep } from './numbers';
 import type { Card, Lay } from './shapes';
 
@@ -106,14 +128,25 @@ function sideOf(line: number, out: number): Side {
  * The grown strip outside one side of the card, out to `to` of its breadth `under`; whole, with its round
  * corner and its half of the round apex (shapes.ts, fill: the wash's own three pieces of a side).
  */
-function strip(core: Lay, x: number, y: number, r: number, half: number, under: number, s: Side, from: number, to: number, whole: boolean, way: 1 | -1): void {
+function strip(core: Lay, x: number, y: number, r: number, hole: number, half: number, under: number, s: Side, from: number, to: number, whole: boolean, way: 1 | -1): void {
   if (!(to - from > NOTHING)) return;
   const mid = (from + to) / 2;
-  core('box', x + s.ux * (r / 2) + s.nx * mid, y + s.uy * (r / 2) + s.ny * mid, r, to - from, s.line);
+  const along = (hole + r) / 2;
+  core('box', x + s.ux * along + s.nx * mid, y + s.uy * along + s.ny * mid, r - hole, to - from, s.line);
   if (!whole) return;
   core('sector', x + s.ux * r, y + s.uy * r, under, under, s.line + way * QUARTER, QUARTER, 0);
+  if (hole > 0) {
+    // A cone with a hole: the round corner where the side ends on the hole.
+    core('sector', x + s.ux * hole, y + s.uy * hole, under, under, s.line + way * (Math.PI - QUARTER), QUARTER, 0);
+    return;
+  }
   const back = (HALF - half) / 2;
   if (back > NOTHING) core('sector', x, y, under, under, s.line + way * (HALF + back), back, 0);
+}
+
+/** The hole of a cone as the sweep reads it: the card's where it stays open under the paint (shapes.ts, wedgeBuild), else none. */
+function holeOf(card: Extract<Card, { kind: 'wedge' }>, under: number): number {
+  return card.hole - under > NOTHING && card.hole < card.r ? card.hole : 0;
 }
 
 /**
@@ -123,11 +156,12 @@ function strip(core: Lay, x: number, y: number, r: number, half: number, under: 
  */
 function fillTo(core: Lay, card: Extract<Card, { kind: 'wedge' }>, under: number, turn: 1 | -1, st: Stand, hide: number, each: number, count: number): void {
   const { x, y, r, half, dir } = card;
+  const hole = holeOf(card, under);
   const from = dir - turn * half;
   const enter = sideOf(from, from - turn * HALF);
   if (under > NOTHING) {
-    if (st.lam <= hide) strip(core, x, y, r, half, under, enter, 0, under, true, -turn as 1 | -1);
-    else strip(core, x, y, r, half, under, enter, st.lam, under, false, -turn as 1 | -1);
+    if (st.lam <= hide) strip(core, x, y, r, hole, half, under, enter, 0, under, true, -turn as 1 | -1);
+    else strip(core, x, y, r, hole, half, under, enter, st.lam, under, false, -turn as 1 | -1);
   }
   if (st.lam > 0) return;
   const most = r + under;
@@ -135,26 +169,44 @@ function fillTo(core: Lay, card: Extract<Card, { kind: 'wedge' }>, under: number
   const whole = Math.min(count, Math.floor(st.span / each + 1e-7));
   for (let i = 0; i < whole; i++) {
     const mid = from + turn * (i + 0.5) * each;
-    core('sector', x, y, r, r, mid, each / 2, 0);
+    if (hole > 0) {
+      // Parted at the hole: a side's round corner on the hole shares the first of the three, its box the second.
+      if (under > NOTHING) core('sector', x, y, hole, hole, mid, each / 2, (hole - under) / hole);
+      core('sector', x, y, r, r, mid, each / 2, hole / r);
+    } else core('sector', x, y, r, r, mid, each / 2, 0);
     if (under > NOTHING) core('sector', x, y, most, most, mid, each / 2, inner);
   }
   const rest = st.span - whole * each;
   if (whole < count && rest > 1e-7) {
-    // The slice the edge stands in: the right triangle apex, the card's reach on the slice's first side,
-    // and the place beside it under the edge, as two `tri`s about the middle of its long side; and a
-    // `box` beyond the card's reach, as broad as the triangle's short side.
+    // The slice the edge stands in. Without a hole: the right triangle apex, the card's reach on the
+    // slice's first side, and the place beside it under the edge, as two `tri`s about the middle of its
+    // long side; and a `box` beyond the card's reach, as broad as the triangle's short side.
+    // With a hole: between the hole and the reach a `box` as high as the edge stands at the hole (`low`)
+    // and on it the right triangle under the edge; inside the hole a `box` of that height; beyond the reach
+    // two, parted at that height. Every piece shares each of its sides with its neighbour end for end.
     const at = from + turn * whole * each;
     const s = sideOf(at, at + turn * HALF);
-    const rise = r * Math.tan(rest);
-    core('tri', x + s.ux * (r / 2) + s.nx * (rise / 4), y + s.uy * (r / 2) + s.ny * (rise / 4), rise / 2, r, s.out);
-    core('tri', x + s.ux * (r * 0.75) + s.nx * (rise / 2), y + s.uy * (r * 0.75) + s.ny * (rise / 2), r / 2, rise, at + Math.PI);
-    if (under > NOTHING) core('box', x + s.ux * (r + under / 2) + s.nx * (rise / 2), y + s.uy * (r + under / 2) + s.ny * (rise / 2), under, rise, at);
+    const tan = Math.tan(rest);
+    const low = hole * tan;
+    const run = r - hole;
+    const rise = run * tan;
+    const put = (a: number, b: number, sx: number, sy: number, rot: number, shape: 'box' | 'tri'): void => core(shape, x + s.ux * a + s.nx * b, y + s.uy * a + s.ny * b, sx, sy, rot);
+    if (hole > 0) {
+      if (under > NOTHING) put(hole - under / 2, low / 2, under, low, at, 'box');
+      put(hole + run / 2, low / 2, run, low, at, 'box');
+    }
+    put(hole + run / 2, low + rise / 4, rise / 2, run, s.out, 'tri');
+    put(hole + run * 0.75, low + rise / 2, run / 2, rise, at + Math.PI, 'tri');
+    if (under > NOTHING) {
+      if (hole > 0) put(r + under / 2, low / 2, under, low, at, 'box');
+      put(r + under / 2, low + rise / 2, under, rise, at, 'box');
+    }
   }
   if (!(st.mu > 0) || !(under > NOTHING)) return;
   const end = dir + turn * half;
   const far = sideOf(end, end + turn * HALF);
-  if (st.mu >= under - hide) strip(core, x, y, r, half, under, far, 0, under, true, turn);
-  else strip(core, x, y, r, half, under, far, 0, st.mu, false, turn);
+  if (st.mu >= under - hide) strip(core, x, y, r, hole, half, under, far, 0, under, true, turn);
+  else strip(core, x, y, r, hole, half, under, far, 0, st.mu, false, turn);
 }
 
 /** A slice's angle and how many make the card's: no wider than the look's, nor than the lines over its box's short and long corner hide. */
@@ -166,8 +218,9 @@ function slices(r: number, half: number, under: number, hide: number, cover: num
 }
 
 /**
- * The swept edge of a cone's tell at the share `p`, and its fill where asked. `under`: how far outside the
- * card what is translucent ends (under the middle of the rim's pale line). Says whether it laid the edge:
+ * The swept edge of a cone's tell at the share `p`, and its fill where asked, on a cone with no hole or with
+ * one (the head of this file). `under`: how far outside the card what is translucent ends (under the middle
+ * of the rim's pale line). Says whether it laid the edge:
  * false of a cone it cannot be laid on (no angle, no reach, a number that is none), which then wears its
  * crescent.
  */
@@ -182,10 +235,12 @@ export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, co
     const { each, count } = slices(r, half, under, hide, SWEEP.hideOf * (w.pale / 2));
     fillTo(core, card, under, ask.turn, st, hide, each, count);
   }
-  // The edge: beside a side, the chord of the painted outline there; turning, from the apex to under the rim.
+  // The edge: beside a side, the chord of the painted outline there; turning, from the apex (or from under
+  // the hole's own pale line) to under the rim.
+  const hole = holeOf(card, under);
   let side: Side;
   let off = 0;
-  let near = 0;
+  let near = hole > 0 ? hole - under : 0;
   let far = r + under;
   if (st.lam > 0 || st.mu > 0) {
     const way = st.lam > 0 ? -ask.turn : ask.turn;
@@ -193,7 +248,7 @@ export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, co
     side = sideOf(line, line + way * HALF);
     off = st.lam > 0 ? st.lam : st.mu;
     const round = Math.sqrt(Math.max(0, under * under - off * off));
-    near = -Math.min(round, half < HALF ? off / Math.tan(half) : 0);
+    near = hole > 0 ? hole - round : -Math.min(round, half < HALF ? off / Math.tan(half) : 0);
     far = r + round;
   } else {
     const head = dir - ask.turn * half + ask.turn * st.span;

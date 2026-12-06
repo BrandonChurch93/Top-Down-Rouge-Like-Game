@@ -107,6 +107,12 @@ function own(it: WorldItem, other: WorldItem): Part[] {
 
 /** The sweep's own parts at a share of the tell: what the plain cone of the same row does not lay. */
 const swept = (c: Cone, t: number, word: string, more: Partial<WorldItem> = {}): Part[] => own(row(c, t, word, more), row(c, t, undefined, more));
+/**
+ * Every part of a cone asked with the fill, at a share of the tell: the fill is read of these and not of the
+ * sweep's own parts, since a plain cone with a hole lays a box of its own on a side's grown strip that the
+ * sweep lays too once the strip is whole (the two would be struck out as one).
+ */
+const filled = (c: Cone, t: number, word: string): Part[] => laid(row(c, t, named(word, SWEEP.asFilled)));
 
 const n = paintNumbers();
 const w = widths(n, POINT_L, true);
@@ -139,7 +145,8 @@ const on = (parts: Part[], x: number, y: number): number => parts.reduce((got, p
 function corners(p: Part): { x: number; y: number }[] {
   const unit = p.shape === 'box' ? [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]
     : p.shape === 'tri' ? [[0.5, 0], [-0.5, -0.5], [-0.5, 0.5]]
-      : p.shape === 'sector' ? [[0, 0], ...Array.from({ length: 9 }, (_, i) => { const a = -p.p0 + (p.p0 * 2 * i) / 8; return [Math.cos(a), Math.sin(a)]; })]
+      // A made sector with a hole of its own has its inner rim in the centre's place.
+      : p.shape === 'sector' ? [...(p.p1 > 0 ? [-1, 0, 1].map((k) => [Math.cos(k * p.p0) * p.p1, Math.sin(k * p.p0) * p.p1]) : [[0, 0]]), ...Array.from({ length: 9 }, (_, i) => { const a = -p.p0 + (p.p0 * 2 * i) / 8; return [Math.cos(a), Math.sin(a)]; })]
         : null;
   if (unit === null) throw new Error(`the test reads no corners of "${p.shape}"`);
   const c = Math.cos(p.rot);
@@ -395,12 +402,12 @@ describe("a swept cone's edge: the fill behind it (cure a)", () => {
     const reach = c.r + n.outsetL + 0.05;
     for (const [word, turn] of WAYS) {
       it(`${name}, "${word}": at the first frame no fill at all`, () => {
-        expect(swept(c, 0, named(word, SWEEP.asFilled)).filter((p) => p.colour === n.palette.core)).toHaveLength(0);
+        expect(filled(c, 0, word).filter((p) => p.colour === n.palette.core)).toHaveLength(0);
       });
 
       it(`${name}, "${word}": the core once on every place of the painted fan the edge has crossed, none ahead of it, none outside the painted fan`, () => {
         for (const t of sharesOf(c)) {
-          const core = swept(c, t, named(word, SWEEP.asFilled)).filter(isCore);
+          const core = filled(c, t, word).filter(isCore);
           let asked = 0;
           for (let y = c.y - reach + 0.0137; y <= c.y + reach; y += 0.0531) {
             for (let x = c.x - reach + 0.0071; x <= c.x + reach; x += 0.0531) {
@@ -416,7 +423,7 @@ describe("a swept cone's edge: the fill behind it (cure a)", () => {
       });
 
       it(`${name}, "${word}": at the tell's end the whole painted fan is filled: both grown sides, both round corners, the round apex or the two corners on the hole`, () => {
-        const core = swept(c, 1, named(word, SWEEP.asFilled)).filter(isCore);
+        const core = filled(c, 1, word).filter(isCore);
         for (const side of [-1, 1] as const) {
           const e = c.dir + side * c.half;
           const at = frame(c, e, e + side * (Math.PI / 2));
@@ -431,7 +438,7 @@ describe("a swept cone's edge: the fill behind it (cure a)", () => {
 
       it(`${name}, "${word}": no place wears the core twice, at any tick of a tell of 75`, () => {
         for (let i = 0; i <= 75; i += 1) {
-          const core = swept(c, i / 75, named(word, SWEEP.asFilled)).filter((p) => p.colour === n.palette.core);
+          const core = filled(c, i / 75, word).filter((p) => p.colour === n.palette.core);
           for (let y = c.y - reach + 0.0137; y <= c.y + reach; y += 0.0931) {
             for (let x = c.x - reach + 0.0071; x <= c.x + reach; x += 0.0931) expect(on(core, x, y), `tick ${i}`).toBeLessThanOrEqual(1);
           }
@@ -464,7 +471,7 @@ describe("a swept cone's edge: no piece of the fill ends on the middle of anothe
         const card = cardOf(c);
         for (let i = 0; i <= 75; i += 1) {
           const t = i / 75;
-          const core = swept(c, t, named(word, SWEEP.asFilled)).filter((p) => p.colour === n.palette.core);
+          const core = filled(c, t, word).filter((p) => p.colour === n.palette.core);
           const edge = lineAt(c, t, turn);
           const hidden = (x: number, y: number): boolean => outside(card, x, y) >= under - w.pale / 2 - NEAR || toLine(edge, x, y) <= bandHalf + NEAR;
           const all = core.map(sidesOf);
@@ -525,7 +532,7 @@ describe("a swept cone's edge: its strength (cure c)", () => {
     for (const c of Object.values(CONES)) {
       for (const [word] of WAYS) {
         for (let i = 1; i <= 75; i += 1) {
-          const core = swept(c, i / 75, named(word, SWEEP.asFilled)).filter((p) => p.colour === n.palette.core);
+          const core = filled(c, i / 75, word).filter((p) => p.colour === n.palette.core);
           expect(core.length, `tick ${i}`).toBeGreaterThan(0);
           for (const p of core) expect(p.alpha, `tick ${i}`).toBeCloseTo(n.coreStrength, 9);
         }
@@ -711,10 +718,13 @@ describe("a swept cone's edge: Reduce Motion, the strike, and the marks that are
     for (const c of Object.values(CONES)) {
       for (const [word] of WAYS) {
         for (const t of [0, 0.2, 0.49, 0.5, 0.7, 0.89, 0.9, 0.99]) {
-          const stepped = swept(c, t, word, { flags: REDUCE_MOTION_BIT });
-          const smooth = swept(c, chevronStep(t), word);
+          // The front's parts alone (the fill, the edge and its surround): what the cone's strike of the same
+          // row does not lay beside its own fill. The rim is the same at every share.
+          const front = (it: WorldItem): string[] => own(it, row(c, 1, undefined, { form: 'live', flags: it.flags })).map(key);
+          const stepped = front(row(c, t, word, { flags: REDUCE_MOTION_BIT }));
+          const smooth = front(row(c, chevronStep(t), word));
           expect(stepped.length).toBeGreaterThan(0);
-          expect(stepped.map(key)).toEqual(smooth.map(key));
+          expect(stepped).toEqual(smooth);
         }
       }
     }

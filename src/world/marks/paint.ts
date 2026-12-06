@@ -737,7 +737,7 @@ function wayAOf(it: WorldItem, card: Card): WayA | null {
 /**
  * How an item wears a swept edge (sweep.ts), or null where it wears none: it is a cone and carries the word
  * of one (numbers.ts, SWEEP), in its tell, or in its strike with the part its blade has crossed handed beside
- * the whole fan. Whether the cone has no hole is the front's to say.
+ * the whole fan. Which build the cone is, with a hole or without, is the front's to say.
  */
 function sweepOf(it: WorldItem, card: Card): Sweep | null {
   if (card.kind !== 'wedge' || it.mark === undefined) return null;
@@ -809,6 +809,10 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     arcLine(pale, card.x, card.y, r, card.dir - half, card.dir + half, line);
     return;
   }
+  // A swept edge on a cone with a hole (sweep.ts, the Brand Warden's W2): the edge crosses the band between
+  // the hole and the reach and the pocket is never filled; where the cone cannot hold it (wider than a half
+  // turn), or where its strike hands no part crossed, the mark as every such cone without the word wears it.
+  if (sweep && card.kind === 'wedge' && build === 'band' && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask))) return;
   const painted = card.r + n.outsetL;
   const most = card.r + under;
   if (live) {
