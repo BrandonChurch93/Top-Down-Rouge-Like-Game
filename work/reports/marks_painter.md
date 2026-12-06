@@ -4,6 +4,71 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 62: THE BOUND OF A SWEPT CONE'S LIVE PART (the pale line of a live lane on F1's beam and A6's head), RED FIRST, AND ITS HAND SHEET (Dec 6, 2026; written 11:02 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53), over MARKS 61 ff67e43a (handed; not merged into). The lead's ruling
+of 10:16 AM MT: "ONE BOUND, to be shown on the first BUILT sheet at true size in both windows: THE PART THAT
+HURTS NOW is the strongest thing in the mark ... in the strike the live part wears the live look a lane has
+when it strikes (its fill and its pale line), and its difference in light from the fan's wash is no less
+than a live lane's from its own tell; say the two figures on the sheet."
+
+- RED a784ad1cd908ef3dad5d5d4658521770c61a48ec: one clause for each beam and way in
+  tests/world/marks/sweep-beam.test.ts (4) and one for each cone in tests/world/marks/sweep-notch.test.ts
+  (2): the live part lays a line of its own, pale at full strength, over the core, of the rim's pale
+  breadth: the beam's inward from the beam's own outline, round its two ends; the head's wedge's inward from
+  each of its two sides, from where the two fit side by side to under the rim; nothing else of its own. The
+  two clauses that held "the rim as a swept cone's strike wears it" now take the live part's own line out
+  before they compare. MEASURED on the red: the two files 74 passed, 6 failed (no line of their own).
+- THE CURE 199782f91cb8333856086f308e1580105ccad2fa (src/world/marks/sweep.ts beamStrike, sweepStrike's head;
+  paint.ts hands the pale layer): the beam's line is shapes.ts `stroke` on the beam's capsule, not grown
+  (GAME-PLAN-settings.md l.146 "Do not widen the hitbox"); the wedge's two lines are a box each. No number
+  typed: the breadth is the rim's pale line's (paint.ts, widths). MY MISS IN THE RED, mended in the cure's
+  commit: the beam's clause walked the middle line past each round end on BOTH halves of its walk across,
+  and the half that lies inside the beam's middle stretch asked a line where there is fill: now the outward
+  half alone.
+- PICKS (sweep.ts, the head of the file): (1) no dark line beside the pale one (the ruling names the fill
+  and the pale line; a live lane's dark edge lies outside its footprint, which here is the fan's own wash);
+  (2) the beam's line INSIDE the breadth the rules' beam hurts in; (3) the wedge's rim wears no second line
+  (the fan's own pale edge stands there), and its two lines begin where both fit (nearer the apex the wedge
+  is narrower than two lines).
+- THE HAND SHEET (dev/bound-sheet.py, new; stills by dev/sweep-still.mjs, the strikes hand-set on the dev
+  page, drawn in software, SwiftShader; "before" is the same tool on the painter's two files as they stood
+  at a784ad1c, set back after and the tree read clean): F1's strike half run (land 5) and A6's strike 65
+  hundredths run (land 6), before and after at the game's size and a part of each at three times, the
+  computer and the upright phone. MEASURED by the script before each sheet was written: every pair differs
+  (computer 4,380 and 2,195 px; upright phone 6,797 and 3,187 px); the floors of before and after are one
+  picture (differ.py refuses them: the control).
+  assets-src/marks/proof/"Dusk Knight - swept cone live part bound before and after, computer - 1832x2186.png"
+  (185,377 B) and "... upright phone - 1058x3229.png" (178,486 B). Looked at by me, both.
+- THE TWO FIGURES, STATED (a tool's read of drawn pictures, middle light of 255, no test holds them; the
+  computer; the upright phone's first figure is the same to the tenth):
+  land 5 (floor 168.7): the fan's wash 143.9, the live beam's fill 121.9: 22.0 apart; its pale line 180.3:
+  36.4 from the wash. A live lane on that floor (dev/pack-still.mjs, the lay `pair`): its fill 121.9; its
+  own tell's wash at half the tell 147.0: 25.1 apart; its tell's fill 124.0.
+  land 6 (floor 84.2): the fan's wash 88.7, the live wedge's fill 84.1: 4.6 apart; its line 180.3. A live
+  lane there: its fill 84.1, its tell's wash at half the tell 88.1: 4.0 apart.
+  SO: the live part's FILL is the same paint over the same wash as a live lane's (the core once at
+  coreStrength, held by the tests); against a lane's tell at its last step the two differences are one;
+  against a lane's tell at half run the fill alone is 3.1 short on land 5 and 0.6 over on land 6, since a
+  tell's wash is still climbing and a strike's fan stands at the wash's whole strength. The pale line is
+  over the figure everywhere. Whether the fill alone must meet the lane's tell at every step: QUESTION to
+  the lead, my pick: no (the bound names the live look a lane has, and this is that look; the way to more,
+  if wanted, is a named share more of the core on the live part alone, red first).
+- A fresh eye would fault, by kit/FAULTS.md: (1) A6: the wedge's two pale lines run to a needle's point on
+  the lord and read as an arrow's head pointing at him (one thing reads as another); (2) on both, the
+  fan's dark rim is still the heaviest stroke of the picture, heavier than the live part's line (does not
+  match the ordered bound, "the strongest thing in the mark", if strength is read as weight of stroke);
+  (3) land 6: the wedge's fill is 4.6 of 255 from the wash: without its lines the live part is nearly lost
+  (flat); (4) F1: the beam's line thins against the floor's pale patches under the wash (blurry where it
+  should be sharp), slight.
+- MEASURED, final tree, each alone, nothing beside it: the two files 80 passed, 0 failed (10:53); my list
+  and the scene's aura file 10:59:24 to 11:01:09: 149 files, 2,623 passed, 6 failed, 0 skipped (the six
+  named in MARKS 61, waiting on the contract's and the scene's wirings); tsc 0 (11:01).
+- NOT RUN: the whole npm test; the build; a real GPU (UNKNOWN); the iPad and the wide phone; no ride of the
+  rules (the word reaches no strike in the game yet: sweep-beam-wired's four reds); the BUILT sheet in both
+  windows with the two figures is NOT DONE and waits R-SWEEP-3 and 4 and the wirings.
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,652 working minutes at 11:02 AM MT. Free disk 1.8 GB.
+
 ## MARKS 61: THE AURA BEGINS CLEAR OF THE BAR OF THE BODY IT STANDS ABOUT (size2), RED FIRST (Dec 6, 2026; written 10:49 AM MT, clock read)
 
 Branch `agent/world-marks-vane` (T53), over MARKS 60 074ed139 and over the scene builder's
