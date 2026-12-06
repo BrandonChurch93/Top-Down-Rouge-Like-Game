@@ -1343,12 +1343,19 @@ export function isGroundShape(look: string): boolean {
  * its thrust: the fusion's lane is the Lance's own, rooted at the same place the same way,
  * src/sim/weapons/unbroken_charge.ts). The Sunder's burst and the Charge's wave are circles at the lane's far
  * end and stay over him. To undo: drop the row.
+ *
+ * AND THE FROST HORN'S CONE (the lead's ruling of Dec 5, 2026, 11:55 PM MT: "Frost Horns cone joins the shapes
+ * under the knight in T51, yes"): the Horn's sector, plain and evolved (one look), live and kept alike. The
+ * rules root the cone at his place on the ground (src/sim/weapons/frost_horn.ts) about the way he rides:
+ * ridden up the screen it lay over his whole picture. It rests on that word and on no plan line. To undo:
+ * drop the row.
  */
 export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   ['mutation_steel', 'circle'],
   ['mutation_frost', 'sector'],
   [LANCE_LOOK, 'capsule'],
   [CHARGE_LOOK, 'capsule'],
+  [HORN_LOOK, 'sector'],
 ];
 
 /**
