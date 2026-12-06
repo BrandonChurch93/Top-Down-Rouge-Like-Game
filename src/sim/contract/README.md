@@ -1142,6 +1142,6 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 
 - THE WORD (`src/contracts/world.ts`, after `pose`): `stand?: { how: 'planted' | 'held' | 'lie'; since; until? }` on an item of kind enemy and the form `part`: the rules' `Enemy.stand`, handed on by the scene as the state holds it, changed in nothing. Absent = as before the word.
 - A painter shows the part by the word and by `sink.now` against the two ticks, keeps no memory and reads no rule from it.
-- PICK (`world.ts`, at the key; LA1-borderland-keep.md l.138): a dead part's item carries no `stand`; its death is drawn from `deadAt` as before. To undo: the scene keeps the last word on the dead item.
+- PICK (`world.ts`, at the key; LA1-borderland-keep.md l.138): a dead part's item keeps the word of its last living tick, as it stood. The first reading gave a dead part none; the scene's builder said no at 1:08 AM MT: a standard that lay when its boss was killed would be drawn standing, to fall a second time. To undo: one line of the scene (`model.ts`, `layDead`) and the sentence.
 - Who: the scene's builder hands it on; the giants' painter reads it. No type but this key moved.
-- Held by `tests/sim/contract/world-part-stand.test.ts` (5 tests; red first: 1 of 5 and tsc 14 lines).
+- Held by `tests/sim/contract/world-part-stand.test.ts` (6 tests; red first: 1 of 5 and tsc 14 lines, then 1 of 6 for the dead part's word).

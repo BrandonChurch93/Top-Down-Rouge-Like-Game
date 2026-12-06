@@ -333,12 +333,15 @@ export interface WorldItem {
    * stands again: the state of that tick is the first that holds it planted. A painter shows the part by
    * the word and by `sink.now` against the two ticks, keeps no memory of how it stood, and reads no rule
    * from it: whether the part is a target is the rules' own.
-   * Absent: on a part whose maker says nothing, which a painter shows as it did before the word; on a dead
-   * body; and on every other form and kind.
+   * Absent: on a part whose maker says nothing, which a painter shows as it did before the word; and on
+   * every other form and kind.
    * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.138, the Warchief's death: "the standard tilts and
-   * falls with it", names the fall and no word of a dead part): a dead part's item carries no `stand`, so
-   * its painter draws its death as before the word, from `deadAt`. To undo: the scene keeps the last word
-   * on the dead item, as it keeps `since` and `hitAt`, and this line says so.
+   * falls with it", names the fall and no word of a dead part; the scene's builder's no of Dec 6, 2026,
+   * 1:08 AM MT to the first reading, which gave a dead part none): a dead part's item keeps the word of its
+   * last living tick, `how`, `since` and `until` as they stood, as it keeps `since` and `hitAt`; the tick
+   * `until` may lie past its `deadAt` and is not mended. So a standard that lay when its boss was killed is
+   * a dead item that lies, and is not drawn standing to fall a second time. To undo: one line of the scene
+   * (src/scenes/level/model.ts, layDead) and this sentence.
    */
   readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined } | undefined;
   /**
