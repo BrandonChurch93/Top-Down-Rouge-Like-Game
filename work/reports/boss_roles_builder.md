@@ -146,6 +146,61 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2b: THE RUNNER DID NOT GET AWAY WHILE IT COULD NOT BE HIT (LR63); today's twelve rides beside the table (Dec 6, 2026, 12:43 PM MT)
+
+Signed J2b. The lead's word of 11:54 AM MT on the balance question of the block "A MEASURE, NO CURE" below:
+"NO NUMBER MOVES on it now … Keep the table in your report with the rides named … If one of the four got
+away while it could not be hit (LR63: the bar stops then), that IS a fault: say which, by ride and step."
+**MEASURED: none did.** No file of src is touched.
+
+**THE FILE**: `tests/sim/boss/runner-chase.measure.test.ts` (the measure, run only when asked) reads the
+body's own word of whether it can be hit, `Enemy.targetable`, before and after every step of the fight,
+beside the bar's run on that step (`BossFight.escapeLeft`), and prints a second line a ride,
+`MEASURE-RUNNER-HIT`: the ticks its body stood and could not be hit; the ticks the bar ran on such a tick;
+the step and the tick the bar ran out and whether the body could be hit then; the ticks it stood after
+that and how many of them it could not be hit; its last tick. It holds no new expect: it is a measure.
+
+**MEASURED** (`RUNNER_CHASE=LA6.7,LA7.7,LA8.7`, alone, on 9338cc8b with the file's edit, 12:29:41 to 12:40:44
+PM MT, exit 0; 12 rides: the stronger Runner of lands 6 to 8, seeds 0 and 1, both riders):
+- **In all 12 rides the body could not be hit on 0 ticks, so the bar ran on 0 such ticks**; on the tick the
+  bar ran out the body was to be hit; on its last tick it was to be hit.
+- By the data the three are always to be hit: `tithe_rider`, `horsethief` and `chariot`
+  `.unreachable_max_s` = 0 (of the eight lands only land 4's `goldthief` has 1.5 s). By the code the bar
+  counts a tick only while the body is targetable (`src/sim/boss/runner.ts`, "`own.phase !== 'start' &&
+  body.targetable`"). STATED from reading; the measure agrees.
+- "To be hit" is the body's flag. Whether a blow was seen to land on each tick is NOT MEASURED.
+
+**THE RIDES THAT GOT AWAY FROM THE CHASER TODAY, by ride and step**
+
+| Ride (`chases`) | Bar out at step (tick) | Ticks it stood after, all to be hit | Health left | Fight |
+| --- | --- | --- | --- | --- |
+| LA6.7, seed 0 | 29673 (29172) | 394 | 5.4% | 40.9 s |
+| LA7.7, seed 0 | 34305 (33823) | 404 | 16.1% | 41.1 s |
+| LA8.7, seed 0 | 34587 (34105) | 519 | 17.3% | 43.0 s |
+
+**THE TABLE BELOW HAS MOVED, AND IT STAYS AS IT IS UNDER ITS TREE'S NAME.** It was measured on 79d3c938,
+before round T52 landed. Today's twelve, the same rides on 9338cc8b (main 7e5612b0 in it):
+
+| Level | Seed | `rides` then | `rides` today | `chases` then | `chases` today |
+| --- | --- | --- | --- | --- | --- |
+| LA6.7 | 0 | got away, 64.3% left | got away, 58.3% left | got away, 11.8% left | got away, 5.4% left |
+| LA6.7 | 1 | got away, 43.1% left | got away, 43.5% left | killed, fight 31.5 s | killed, fight 36.4 s |
+| LA7.7 | 0 | got away, 53.2% left | got away, 60.1% left | got away, 16.3% left | got away, 16.1% left |
+| LA7.7 | 1 | got away, 31.6% left | got away, 37.1% left | killed, fight 32.7 s | killed, fight 35.9 s |
+| LA8.7 | 0 | got away, 53.7% left | got away, 62.4% left | got away, 12.5% left | got away, 17.3% left |
+| LA8.7 | 1 | got away, 40.2% left | got away, 13.3% left | **got away, 6.3% left** | **killed, fight 34.8 s** |
+
+- So of these six chases 3 got away today, where 4 did then. In every one of the twelve the bar ran 30.0 s
+  of 30.0 s, the three kills too: each was killed while it left (0.6%, 0.2% and 0.2% of its health stood on
+  the last tick it was counted).
+- The fights begin at other ticks than then (LA8.7, seed 0: tick 32065 today, 32218 then). **WHY the rides
+  moved is UNKNOWN**: which change moved them was not looked for. The replays did not move by O703 (the
+  block of O703 below).
+- **NOT RUN**: the other 21 levels of the measure on today's tree (84 rides). Their lines in the table
+  below are of 79d3c938 and may have moved the same way.
+- A PICK: the old table is kept whole and the twelve are set beside it here; the 84 are not ridden again
+  unless the lead asks.
+
 ## J2: J2b's O703 READ AND RUN, and joined to the seat's head (Dec 6, 2026, 12:39 PM MT)
 
 Signed J2. His sha `9338cc8b6d275ee59f8f960903a9f8636351a48c` (agent/boss-2b; his block is the next below)
