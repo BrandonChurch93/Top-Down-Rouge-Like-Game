@@ -47,6 +47,16 @@ export interface SeatWord {
   rule_edge_thick?: number;
 }
 
+/**
+ * THE WORDS' ROOMS ON A PLATE (`KitPart.words`; the lead's order of Dec 5, 2026, 7:55 PM MT, the two-line warning
+ * plate: the kit "names its rooms in the record"). Every number is the kit's own, in px of the row's picture.
+ * `lines`: how many lines of the name the plate holds. `name` and `kind`: the room of the name's lines and of the
+ * kind word's line, px IN from the picture's left, top, right and bottom (as `well` is), so they hold at any
+ * run. `studs`: the boxes of the studs' ink, [x, y, width, height]; a stud of the picture's right half keeps its
+ * place from the right end. `taller`: the row of the same plate made for one line more.
+ */
+export interface PlateWords { lines: number; name: [number, number, number, number]; kind: [number, number, number, number]; studs: [number, number, number, number][]; taller?: string }
+
 export interface KitPart {
   file: string;
   size: [number, number];
@@ -99,6 +109,8 @@ export interface KitPart {
    * socket a button's icon stands in says here where it is drawn; the painter draws it (src/ui/seat.ts).
    */
   seat?: SeatWord;
+  /** THE WORDS' ROOMS of a plate that holds a name and its kind word (`PlateWords`). */
+  words?: PlateWords;
   /** The state the picture is already painted in (the slicing record's `painted_as`: a dead plate): that state's filter is not laid on it a second time. */
   painted_as?: string;
   turned?: boolean;
@@ -313,6 +325,17 @@ function codeFaultOf(row: unknown): string | null {
   return 'is drawn by code in no kind this painter draws (ramp, dashed, glyph)';
 }
 
+const WORDS_FAULT = 'gives `words` that are not well made (the lines it holds, the name\'s room, the kind word\'s room, its studs\' boxes): the rooms are not read, the row is';
+const isFour = (v: unknown): v is [number, number, number, number] => Array.isArray(v) && v.length === FOUR_SIDES && v.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0);
+/** The four sides of a room, the four numbers of a box: a count of a shape, no number of the game. */
+const FOUR_SIDES = 4;
+function isPlateWords(v: unknown): v is PlateWords {
+  if (!isObject(v)) return false;
+  return typeof v.lines === 'number' && Number.isInteger(v.lines) && v.lines >= 1 && isFour(v.name) && isFour(v.kind)
+    && Array.isArray(v.studs) && v.studs.every((stud) => isFour(stud) && stud[2] > 0 && stud[3] > 0)
+    && (v.taller === undefined || (typeof v.taller === 'string' && v.taller.length > 0));
+}
+
 /** The register of a file's content; a row that cannot be drawn is left out and said. */
 export function readRegister(raw: unknown): { register: KitRegister; faults: string[] } {
   if (!isObject(raw)) return { register: NO_KIT, faults: raw === undefined ? [] : ['the register is no object'] };
@@ -327,6 +350,7 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
     const read = { ...(row as Record<string, unknown>) };
     const said = faults.length;
     if (read.seat !== undefined && !isSeat(read.seat)) { delete read.seat; faults.push(`${name} ${SEAT_FAULT}`); }
+    if (read.words !== undefined && !isPlateWords(read.words)) { delete read.words; faults.push(`${name} ${WORDS_FAULT}`); }
     if (read[WINDOW_KEY] !== undefined && !isWindowWord(read[WINDOW_KEY])) {
       delete read[WINDOW_KEY];
       faults.push(`${name} carries a word of its window that is no family of the window rule (${FAMILIES.join(', ')})`);
@@ -335,6 +359,7 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
   }
   for (const [name, row] of Object.entries(parts)) {
     for (const [state, to] of Object.entries(row.states ?? {})) if (parts[to] === undefined) faults.push(`${name} names ${to} for ${state}, which is no part of the register`);
+    if (row.words?.taller !== undefined && parts[row.words.taller]?.words === undefined) faults.push(`${name} names ${row.words.taller} for one line more, which is no part of the register with rooms of its own`);
   }
   const face = isObject(raw.fonts) ? raw.fonts.display : undefined;
   const fonts: KitRegister['fonts'] = {};
@@ -644,6 +669,28 @@ export function wellOf(register: KitRegister, piece: Piece | undefined, rect: Re
   const [width, height] = laid.kind === 'slices' ? [laid.width * scale, laid.height * scale] : [laid.width, laid.height];
   const inner = { x: laid.x + left * scale, y: laid.y + top * scale, width: width - (left + right) * scale, height: height - (top + bottom) * scale };
   return inner.width > 0 && inner.height > 0 ? inner : rect;
+}
+
+/** The rooms of a plate's words as drawn: the name's lines, the kind word's line and the studs' ink, in the units of the rect given. */
+export interface PlateRooms { lines: number; name: Rect; kind: Rect; studs: Rect[]; taller: string | null }
+
+/**
+ * Where a plate that holds a name and its kind word keeps them, in the rect it is drawn in (`KitPart.words`), or
+ * null where its row names no rooms, the part is not in the register or is not drawn by its picture. A plate
+ * is drawn at the scale of its height with its ends at their painted shape (`lay`): a room given in from the
+ * picture's sides is laid in from the drawn plate's sides at that scale, and a stud of the right half keeps its
+ * distance from the right end.
+ */
+export function plateRooms(register: KitRegister, piece: Piece | undefined, rect: Rect): PlateRooms | null {
+  if (piece === undefined) return null;
+  const row = rowOf(register, piece)?.row;
+  const laid = lay(register, piece, rect);
+  if (row?.words === undefined || laid.kind !== 'slices') return null;
+  const s = laid.scale;
+  const [w] = row.size;
+  const room = ([left, top, right, bottom]: [number, number, number, number]): Rect => ({ x: rect.x + left * s, y: rect.y + top * s, width: rect.width - (left + right) * s, height: rect.height - (top + bottom) * s });
+  const stud = ([x, y, width, height]: [number, number, number, number]): Rect => ({ x: x + width / 2 > w / 2 ? rect.x + rect.width - (w - x) * s : rect.x + x * s, y: rect.y + y * s, width: width * s, height: height * s });
+  return { lines: row.words.lines, name: room(row.words.name), kind: room(row.words.kind), studs: row.words.studs.map(stud), taller: row.words.taller ?? null };
 }
 
 /**

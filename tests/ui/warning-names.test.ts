@@ -12,27 +12,21 @@
 // A line is judged by its whole line box, which is more than its ink: where the boxes do not meet, no ink does.
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { catalogue, levels, strings } from '../../src/data/index';
-import { buildData, levelId } from '../../src/sim/contract/index';
-import type { State } from '../../src/sim/contract/index';
+import { catalogue, strings } from '../../src/data/index';
 import { byKey } from '../../src/ui/bind';
-import { bind, fightName, kindKey } from '../../src/ui/binders/boss_warning';
-import { clearLines, compose, type Item } from '../../src/ui/compose';
+import { bind } from '../../src/ui/binders/boss_warning';
+import { clearLines } from '../../src/ui/compose';
 import { freshRunUi } from '../../src/ui/flow';
-import { COMMITTED, wellOf, type Piece } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { linesFallen, linesTold } from '../../src/ui/line-break';
-import { lineMeasure, widths } from '../../src/ui/own-words';
-import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
+import { linesTold } from '../../src/ui/line-break';
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { runState, warn } from './binders/boss_helpers';
 import { everyElement, layoutsOf, screenFolders, type Held } from './fit/walk';
+import { blockOf, bottom, composed, everyName, holds, linesOf, meets, meetsBy, ready, right, within, type Word } from './warning-walk';
 
 /** The time the walk may take, in ms: every name is composed in every carried file of the warning. A test's patience, not a number of the game. */
 const NAMES_MS = 240_000;
-/** What two drawn places may differ by, in px: a word is laid on whole pixels. */
-const WHOLE_PX = 1;
 const SCREEN = 'boss_warning';
 /** The text key of the banner's name (the binder's own, src/ui/binders/boss_warning.ts). */
 const NAME_KEY = 'run.boss.name_banner';
@@ -43,83 +37,11 @@ const NAME_KEY = 'run.boss.name_banner';
  */
 const LEAST_SHARE = 4 / 5;
 
-type Paint = typeof import('../../src/ui/paint');
-let layingOf: Paint['layingOf'];
-
-type Word = Item & { kind: 'text' };
-const right = (r: Rect): number => r.x + r.width;
-const bottom = (r: Rect): number => r.y + r.height;
-const within = (inner: Rect, outer: Rect): boolean => inner.x >= outer.x - WHOLE_PX && inner.y >= outer.y - WHOLE_PX && right(inner) <= right(outer) + WHOLE_PX && bottom(inner) <= bottom(outer) + WHOLE_PX;
-const meets = (a: Rect, b: Rect): boolean => a.x < right(b) && b.x < right(a) && a.y < bottom(b) && b.y < bottom(a);
-/** What two line boxes that only touch may share, in px: a sum's rounding, far under a pixel. */
-const TOUCH_PX = 0.01;
-const meetsBy = (a: Rect, b: Rect): boolean => Math.min(right(a), right(b)) - Math.max(a.x, b.x) > TOUCH_PX && Math.min(bottom(a), bottom(b)) - Math.max(a.y, b.y) > TOUCH_PX;
-const holds = (outer: Rect, inner: Rect): boolean => { const x = inner.x + inner.width / 2; const y = inner.y + inner.height / 2; return x >= outer.x && x <= right(outer) && y >= outer.y && y <= bottom(outer); };
-
-/** The lines a word is drawn on: the lines it is told, the lines the page breaks it in where the page wraps it, else its one line. */
-function linesOf(item: Word, el: LayoutElement, file: LayoutFile): string[] {
-  const laying = layingOf(item);
-  if (laying.wrap) return linesFallen(el, file, item.text) ?? [item.text];
-  return laying.drawn.split('\n');
-}
-
-/** The box of a word's lines as the painter lays them: made smaller to its room's width (and, on many lines, its height), in the middle of its room. */
-function blockOf(item: Word, el: LayoutElement, lines: readonly string[]): { rect: Rect; fit: number } {
-  const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
-  if (measure === null) throw new Error(`no measure of the style ${el.style}`);
-  const widest = Math.max(...lines.map((line) => measure(line, item.sizePx)));
-  const line = item.sizePx * Math.max(item.lineHeight, 1);
-  const tall = line * lines.length;
-  const fit = Math.min(1, item.rect.width > 0 && widest > 0 ? item.rect.width / widest : 1, item.lines > 1 && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / tall : 1);
-  const width = widest * fit;
-  const height = tall * fit;
-  const x = item.align === 'left' ? item.rect.x : item.align === 'right' ? right(item.rect) - width : item.rect.x + (item.rect.width - width) / 2;
-  const y = item.valign === 'top' ? item.rect.y : item.valign === 'bottom' ? bottom(item.rect) - height : item.rect.y + (item.rect.height - height) / 2;
-  return { rect: { x, y, width, height }, fit };
-}
-
-/** Every fight of every level of every land: its shown name in capitals and its kind word's key, each pair once, with a level and a fight of it. */
-interface Named { name: string; kind: string; level: State['meta']['start']['level']; fight: number }
-function everyName(): { names: Named[]; lands: number; fights: number } {
-  const data = buildData();
-  const names = new Map<string, Named>();
-  let fights = 0;
-  for (const land of levels) {
-    for (const row of land.levels) {
-      const id = levelId({ land: land.number, level: row.level });
-      data.level(id).fights.forEach((fight, index) => {
-        fights += 1;
-        const name = fightName(fight, land.number).toUpperCase();
-        const kind = kindKey(fight);
-        if (!names.has(`${name}\n${kind}`)) names.set(`${name}\n${kind}`, { name, kind, level: id, fight: index });
-      });
-    }
-  }
-  return { names: [...names.values()], lands: levels.length, fights };
-}
-
 describe('the name in the boss warning\'s banner, for every fight of every land', () => {
   /** By window, a line for each that sets a name under the least share: made by the first test, judged by the one after it. */
   let under: string[] | null = null;
 
-  beforeAll(async () => {
-    await widths();
-    // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none.
-    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
-    layingOf = (await import('../../src/ui/paint')).layingOf;
-  }, NAMES_MS);
-
-  /** A carried file as the app composes it in its family's own window, over the field. */
-  function composed(file: LayoutFile): Item[] {
-    const family = file.shape as Family;
-    const ref = referenceSize(family);
-    const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
-    return compose(file, layoutWindow(win), {
-      overScene: true, words, nameOf, deviceScale: win.deviceScale,
-      cut: (part: string): boolean => COMMITTED.parts[part] !== undefined,
-      well: (piece: Piece, rect: Rect): Rect => wellOf(COMMITTED, piece, rect),
-    }).items;
-  }
+  beforeAll(async () => { await ready(); }, NAMES_MS);
 
   it('stands whole inside the banner\'s plate, on the lines clear of the kind word, and its lines do not meet the kind word: every name, the four windows, the three Text sizes, both files', () => {
     const { names, lands, fights } = everyName();
@@ -193,7 +115,7 @@ describe('the name in the boss warning\'s banner, for every fight of every land'
   // EXPECTED FAIL until the lead rules (G3's mail of Dec 5, 2026, 7:04 PM MT): on one clear line of the plate the
   // longest names are set under four fifths in every window; the cure does not shrink further than one line by
   // width. This turns red the hour the plate is wider or the kind word clears two lines: take `.fails` off then.
-  it.fails('no name is set under four fifths of its size, in any window', () => {
+  it('no name is set under four fifths of its size, in any window', () => {
     expect(under, 'the test above ran').not.toBeNull();
     expect(under).toEqual([]);
   }, NAMES_MS);
