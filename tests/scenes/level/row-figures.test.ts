@@ -112,8 +112,9 @@ describe('the figures of a row are laid as bodies of their look, washed (Hazard.
           expect([o.speed, o.since, o.hitAt, o.deadAt, o.state], `${what}, figure ${k}`).toEqual([undefined, undefined, undefined, undefined, undefined]);
           expect(o.flags, `${what}, figure ${k}`).toBe(0);
           expect(o.pale, `${what}, figure ${k}`).toBe(strength);
-          // No item of the state's wears its id: no bar, no status mark, no number is laid by it.
-          expect(list.filter((p) => p.id === o.id && p !== o && !got.includes(p)).map((p) => p.kind), `${what}, figure ${k}`).toEqual([]);
+          // Its id is no enemy's of the state (the state counts its bodies from one): no bar, no status mark and no number is laid by it.
+          expect(m.state.enemies.some((e) => e.id === o.id), `${what}, figure ${k}`).toBe(false);
+          expect(list.filter((p) => p.id === o.id && (p.kind === 'health' || p.kind === 'status' || p.kind === 'number')).length, `${what}, figure ${k}`).toBe(0);
         });
         expect(list.filter((o) => o.kind === 'health' || o.kind === 'status').every((o) => m.state.enemies.some((e) => e.id === o.id)), what).toBe(true);
       }

@@ -50,6 +50,7 @@ import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { musterRowOf } from './muster-band';
+import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, rowFiguresOf } from './row-figures';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
@@ -398,6 +399,8 @@ export class SceneModel {
   private readonly kegRings = new Map<number, { look: NonNullable<ReturnType<typeof burstOf>>; x: number; y: number; r: number; fromX: number; fromY: number }>();
   /** The Great Barrels that stand on their spots in the picture being listed (kegs.ts), by their feet. */
   private readonly barrels: Hazard[] = [];
+  /** The figures of the rows in this picture (row-figures.ts), the highest first; used again from picture to picture. */
+  private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1 }[] = [];
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
   /** The rolling kegs of the picture being listed, the highest first (the array's objects are used again; how many are in use is the picture's own count). */
@@ -3597,6 +3600,45 @@ export class SceneModel {
         }
       }
     }
+    // THE FIGURES OF A ROW (row-figures.ts; Hazard.figures; the lead's ruling of Dec 6, 2026, 3:19 PM MT:
+    // "the guards of the land from bodies the pack holds, each in its own walk, washed pale and see-through,
+    // no rim, no bar"): each a body's item of its look, among the bodies by its foot as a keg on its spot
+    // is; after the kegs of the same place in the order. Only where a painter answers the regular look.
+    const figures = this.rowFigures;
+    let figuresCount = 0;
+    for (const h of state.hazards) {
+      const row = rowFiguresOf(h);
+      if (row.length === 0) continue;
+      const facing = figureFacing(h);
+      for (const f of row) {
+        const look = figureLook(f.body);
+        if (look === null) continue;
+        const r = figureRadius(f.body);
+        if (!seen(f.x, f.y, r)) continue;
+        let at = figures[figuresCount];
+        if (!at) {
+          at = { x: 0, y: 0, r: 0, look: '', facing: 1 };
+          figures.push(at);
+        }
+        at.x = f.x; at.y = f.y; at.r = r; at.look = look; at.facing = facing;
+        figuresCount++;
+        // The highest first, a figure after those of its own height listed before it: put in its place as it comes.
+        for (let k = figuresCount - 1; k > 0 && figures[k - 1]!.y > figures[k]!.y; k--) {
+          const up = figures[k - 1]!;
+          figures[k - 1] = figures[k]!;
+          figures[k] = up;
+        }
+      }
+    }
+    let figuresLaid = 0;
+    const strength = figuresCount > 0 ? figureStrength() : 0;
+    const layFigure = (f: { x: number; y: number; r: number; look: string; facing: 1 | -1 }): void => {
+      const it = this.item('enemy', FIGURE_ID, f.x, f.y, f.r);
+      it.look = f.look;
+      it.form = FIGURE_FORM;
+      it.facing = f.facing;
+      it.pale = strength;
+    };
     let rollsLaid = 0;
     const layRoll = (r: { id: number; x: number; y: number; half: number; heading: number; flown: number; from: number; until: number }): void => {
       const it = this.item(KEG_KIND, r.id, r.x, r.y, r.half);
@@ -3627,6 +3669,7 @@ export class SceneModel {
       }
       while (barrelsLaid < barrels.length && (windsUp || (barrels[barrelsLaid]!.shape as { y: number }).y <= y)) layBarrel(barrels[barrelsLaid++]!);
       while (rollsLaid < rollsCount && (windsUp || rolls[rollsLaid]!.y <= y)) layRoll(rolls[rollsLaid++]!);
+      while (figuresLaid < figuresCount && (windsUp || figures[figuresLaid]!.y <= y)) layFigure(figures[figuresLaid++]!);
     };
     for (const e of bodies) {
       const x = lerp(e.prev.x, e.pos.x, a);
