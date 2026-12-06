@@ -161,7 +161,7 @@ def main():
                    f"THE GROUND WITH (a): {ground_b / 1e6:.1f} megabytes in {sum(frames_n.values())} frames (the second sheet's ground {wt['the_second_sheets_ground_B'] / 1e6:.1f}"
                    + ('' if wt['land_1_floor_frames_B'] is None else f"; land 1's floor part {wt['land_1_floor_frames_B'] / 1e6:.1f}, which holds its solids too") + "). "
                    f"ALL OF THAT IS AT THE CUT OF {cut:.2f} px to one L. AT THE PACKER'S OWN CUT, {pk['pxPerL']:.2f} px to one L (the view at 1.00), by area {at_far:.4f} of it: the tile {far_b['the_tile_px']} px, {far_b['the_tile_B'] / 1e6:.1f} megabytes; the ground with (a) {far_b['the_ground_with_slab_frames_B'] / 1e6:.1f}, with (c) {far_b['the_ground_with_the_slab_field_once_B'] / 1e6:.1f}, with (b) {far_b['the_ground_with_figure_frames_B'] / 1e6:.1f} megabytes. "
-                   f"The walls, the props and the trees of land 2 are not drawn yet. THE ROOM, the sheets builder's answer: {room}")
+                   f"The walls, the props and the trees of land 2 are not drawn yet. The room: the sheets builder's answer stands on the page of the pieces.")
     rc = roads_count
     roads_text = (f"THE ROADS: {kinds_n['run_a']} runs rising to the right, {kinds_n['run_b']} falling to the right, {kinds_n['bend']} bends, {kinds_n['fork']} forks; a figure {min(f['L'][0] for f in figs)} to {max(f['L'][0] for f in figs)} L long, of {min(f['slabs'] for f in figs)} to {max(f['slabs'] for f in figs)} slabs, no group of fewer than {g3.GROUP_LEAST} (asserted); "
                   f"the slabs met by a line square to the road, the median of each figure: {min(across):g} to {max(across):g} (over the sixteen: {np.median(across):g}). "
@@ -304,10 +304,10 @@ def main():
         appr_cell = (f"THE APPROVED PICTURE, key LA2 (Land 2, Blackwood Weald), {appr.width}x{appr.height} shown {aw} px wide. Its open ground gives the colour and the stuff, not the view; its mist is a layer of its own, later, and is not in the tile.", appr.resize((aw, round(aw * appr.height / appr.width)), Image.LANCZOS), [])
         d_ = pk['windows']; bo = far['about']['body-la1-boar-raider']
         sec_bo = second['windows'].get(win, {}).get('views', {}).get('1.00', {}).get('the_ground_about_each_body', {}).get('body-la1-boar-raider')
-        M = 2 if win == 'wide' else 3
+        M = 3
         page1 = [fault_row,
             ('WHAT THIS IS', f"The lead's mail of Dec 6, 2026, 1:57 AM MT, built: (1) THE BED LIFTED half the way to land 1's luminance; (2) THE PAVING AGAIN, a top alone with a sunk joint and no side face, roads of whole slabs, no single slab; (3) the lower bed take and the roots again; (4) THE ROADS few and broad, on two bearings, with bends and forks, none twice in a window at the far view; (5) THE SMALL GROWTH IN CLUMPS at three sizes. {WORD}. "
-             + ("Page 1 of 2: the ground and the three bodies, at 100 and at 300 percent. Page 2: a danger mark's red, the tile line." if win == 'wide' else "Page 1 of 3: the far view whole at 100 percent. Page 2: a danger mark's red, the tile line. Page 3: the closer start at 100 percent and the three bodies at 300 percent.") + " The iPad and the sideways phone at the closer start and the pieces stand on pages of their own. THE LAST SHEET BEFORE A PACK. WORKING pictures, not approved: what Brandon has not seen is not approved."),
+             + ("Page 1 of 3: the ground at the two views, 100 percent. Page 2: a danger mark's red, the tile line. Page 3: the three bodies at 300 percent." if win == 'wide' else "Page 1 of 3: the far view whole at 100 percent. Page 2: a danger mark's red, the tile line. Page 3: the closer start at 100 percent and the three bodies at 300 percent.") + " The iPad and the sideways phone at the closer start and the pieces stand on pages of their own. THE LAST SHEET BEFORE A PACK. WORKING pictures, not approved: what Brandon has not seen is not approved."),
         ] + common[:2] + [
             ('MEASURED BY THIS SCRIPT', f"THE PX TO ONE L (the packer's own sum, parted by the view): this window {base:.2f} at the far view and {base / closer:.2f} at the closer start; the tile is cut at {cut:.2f} and is drawn at {d_['ipad'] / closer / cut:.3f} of its cut size on the iPad at the closer start, {d_['phoneUpright'] / closer / cut:.3f} on the phones, {d_['wide'] / closer / cut:.3f} in the wide window: never above it. "
              f"THE LIFT: the approved open ground's median luminance {approved_l:.4f}, land 1's tile's {la1_l:.4f}, half the way {target:.4f}; the bed as laid {bed_facts['median_luminance_after']} (one gain of {gain} on the two takes joined), its median colour {tuple(int(v) for v in bed_facts['median_colour_of_the_bed'])}. "
@@ -315,7 +315,7 @@ def main():
              f"THE BOAR RAIDER AT THE FAR VIEW IN THIS WINDOW, the ground within a fifth of a L of him read off the still without him: {bo['contrast_at_the_median']} and {bo['contrast_at_the_darkest_twentieth']} to 1" + ('' if sec_bo is None else f" (on the second sheet {sec_bo['contrast_at_the_median']} and {sec_bo['contrast_at_the_darkest_twentieth']})") + ". "
              + roads_text +
              f"THE TWO VIEWS DIFFER: the stills of {closer:.2f} and {FAR:.2f} are not equal px for px (asserted), and each body's size, read off the still less the same still without its bodies, stands {', '.join(f'{v}' for v in ratios.values())} times larger at the closer start (the views' ratio {1 / closer:.3f}; asserted within 3 px). THE GROUND WITH ITS LAY is not the bed alone px for px (asserted, each view)."),
-            ('A DRY FIGURE OF THE WEIGHT (a sum by this script; no pack was made)', weight_text),
+            ('THE WEIGHT AND THE ROOM', "The megabytes (a dry sum) stand on the pages of the iPad, of the sideways phone and of the pieces; the sheets builder's answer on the room on the page of the pieces. A sheet stays under its limit of bytes."),
             common[2],
         ]
         mf = mark_facts
@@ -330,15 +330,19 @@ def main():
         ]
         strip_block = ('THE THREE BODIES AT 300 PERCENT', [strips])
         if win == 'wide':
-            blocks1 = [(f"{WORD}: LAND 2'S GROUND AT THE GAME'S TWO VIEWS, 100 percent, beside the approved picture", [[cells[closer], appr_cell], [cells[FAR], rep]]), strip_block]
+            blocks1 = [(f"{WORD}: LAND 2'S GROUND AT THE GAME'S TWO VIEWS, 100 percent, beside the approved picture", [[cells[closer], appr_cell], [cells[FAR], rep]])]
         else:
-            blocks1 = [(f"{WORD}: THE FAR VIEW WHOLE AT 100 PERCENT (the repeat), THE APPROVED PICTURE", [[rep, appr_cell]])]
+            blocks1 = [(f"{WORD}: THE FAR VIEW WHOLE AT 100 PERCENT (the repeat); the approved picture stands on the wide window's page 1", [[rep]])]
         p35.page(title('the bed lifted, roads of whole sunk slabs on two bearings, the growth in clumps, at the closer start and the far view beside the approved picture', f'page 1 of {M}'), under, page1, blocks1, name('the lifted bed, the roads and the clumps at the two views', f'page 1 of {M}'), numbers)
         blocks2 = [(f"{WORD}: A DANGER MARK'S RED AT THE FAR VIEW, 100 percent: THE RING", [mark_cells[:2]]), ('THE LANE, AND THE TILE LINE', [mark_cells[2:] + [line_cell]])]
         p35.page(title('a danger mark\'s red, a ring and a lane of the game\'s own painter, on the palest and darkest of the lifted ground at the far view', f'page 2 of {M}'), under, page2, blocks2, name('a danger mark\'s red, a ring and a lane, at the far view', f'page 2 of {M}'), numbers)
         if win != 'wide':
             page3 = [fault_row, ('WHAT THIS IS', f"Page 3 of 3, {WORD}: THE CLOSER START at 100 percent, and the three bodies at 300 percent at the two views, on the lifted bed. A sheet stays under its limit of bytes: these stand on a page of their own. WORKING pictures, not approved.")] + common[:2] + [page1[4], common[2]]
             p35.page(title('the closer start at 100 percent and the three bodies at 300 percent at the two views', 'page 3 of 3'), under, page3, [(f"{WORD}: THE CLOSER START, 100 percent", [[cells[closer]]]), strip_block], name('the closer start and the three bodies at 300 percent', 'page 3 of 3'), numbers)
+        else:
+            page3 = [fault_row, ('WHAT THIS IS', f"Page 3 of 3, {WORD}: THE THREE BODIES at 300 percent at the two views, on the lifted bed. A sheet stays under its limit of bytes: they stand on a page of their own. WORKING pictures, not approved.")] + common[:2] + [page1[4], common[2]]
+            p35.page(title('the three bodies at 300 percent at the two views', 'page 3 of 3'), under, page3, [strip_block], name('the three bodies at 300 percent', 'page 3 of 3'), numbers)
+
         numbers['windows'][win] = {'views': {f'{v:.2f}': {'px_to_one_L': round(g['pxl'], 3), 'sizes_on_the_still': g['sizes'], 'the_ground_about_each_body': g['about'], 'the_whole_windows_ground': g['whole'], 'roads': g['figures'], 'growth': g['clumps'], 'roots': g['roots'],
                                                          'lines_of_the_tile_px': {'cols': g['cols'], 'rows': g['rows']}} for v, g in got.items()},
                                    'times_larger_at_the_closer_start': ratios, 'the_two_views_differ_px_for_px': True, 'the_tile_line': seam, 'the_marks': mark_facts}
@@ -359,7 +363,8 @@ def main():
     legend = [('A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number), MY OWN LIST FIRST, WORST FIRST', fault),
               ('WHAT THIS IS', "THE PIECES of the third sheet, on the bed's median colour and not on the bed: the sixteen road figures (in the order of their number, row by row), one fork at the size it is laid, the roots take as laid, and a piece of the new lower bed take as the tool gave it. A figure is laid whole or not at all; which figure a great cell of the world holds is its place on a square of four by four. WORKING pictures, not approved.")] + common[:2] + [
               ('MEASURED BY THIS SCRIPT', roads_text + f"The slab field as laid is {sl['the_field_L_as_laid'][0]} by {sl['the_field_L_as_laid'][1]} L; a slab's area at the median {sl['a_slabs_area_L2_median_as_laid']} of a square L; the figures use {sl['slabs_used_by_the_figures']} of the take's {sl['slabs_read_in_the_take']} slabs. THE ROOTS as laid: " + ', '.join(f"{a_} by {b_} L" for a_, b_ in kit_sizes['roots_L']) + f"; one at most in a cell of {g3.ROOT_CELL:g} L, in {g3.ROOT_SHARE} of the cells, never on a road: they stand for the feet of the trees to come, and no tree is drawn yet."),
-              ('A DRY FIGURE OF THE WEIGHT (a sum by this script; no pack was made)', weight_text), common[2]]
+              ('A DRY FIGURE OF THE WEIGHT (a sum by this script; no pack was made)', weight_text),
+              ("THE ROOM: THE SHEETS BUILDER'S ANSWER, in short", room), common[2]]
     word = 'the pieces'
     under = f"WORKING pictures, not approved. Model {MODEL}; takes of this sheet {n_new} made, {n_new} kept as working. Tree {here}."
     p35.page(f"Dusk Knight - Working - Land 2 Blackwood Weald, its ground, the third sheet, the pieces: the sixteen road figures of whole sunk slabs, the roots, the new lower bed take, by script and not the game - third sheet, the pieces", under, legend,

@@ -1,4 +1,4 @@
-# Recipe: land 2's ground (Blackwood Weald), the first and the second sheet
+# Recipe: land 2's ground (Blackwood Weald), the first, the second and the third sheet
 
 By floors_builder (Q2). WORKING pictures, not approved: what Brandon has not seen is not approved. Nothing here is packed and nothing of it is in `src/`: no `part.json`, so the packer does not take this folder.
 
@@ -115,3 +115,59 @@ The fault list on the pages is `second-sheet-faults.txt`, written by me after th
 - The bed's lower take again (the scaly grit), and the roots again as two different roots, laid only by a rim or a tree.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## THIRD SHEET (the lead's rulings of Dec 6, 2026, 1:57 AM MT on the second sheet; made from 1:58 AM MT; the pages' last making is in the report)
+
+Nothing packed, nothing in `src/`. WORKING pictures, not approved: what Brandon has not seen is not approved. The rulings: (1) the bed lifted half the way to land 1's luminance; (2) the paving as a top alone with a sunk joint and no side face, roads three to five slabs across, no single slab; (3) the lower bed take and the roots again; (4) the roads few and broad, on at least two bearings with a bend or a fork, never two alike within one window at the far view; (5) the small growth in clumps with two or three sizes; the iPad and the sideways phone at the closer start, one still each; the room asked of the sheets builder and the megabytes said.
+
+### The takes: 3 made, 3 kept as working pictures, 0 approved (land 2 so far: 10 made, 10 kept as working, 0 approved)
+
+Tool: the workspace's picture generation, `generate_image`; `model: gpt_image_2_6_sunburst` named in each call (MY PICK, as before). Base 4 was made first (its file stands at 2:00 AM MT), slabs 1 and roots 1 together (2:01 AM MT). Pictures passed in: A, C, D, E as in the second sheet, and base 2 (`original/floor2_base_t2.png`). No rejected direction was passed in.
+
+| Take | File (the tool's, bytes untouched) | sha256 | Size | Passed in, in order | Asked | Prompt | Kept | Seen at full size |
+|---|---|---|---|---|---|---|---|---|
+| base 4 | `original/floor2_base_t4.png` | `f4edffc5a4de86c936294e1a8ff60fb00cf012870066dea1ce1233917fbe7c7d` | 1672 x 941, RGB, 3,176,827 B | base 2 alone | 16:9, opaque | `prompts/prompt base take 4.txt` | yes, working: the bed's lower half, in place of base 3 | Reduced whole, its upper left quarter at full size (the page of the pieces), and all of it laid in the stills; the rest of it was NOT looked at alone at full size. A darker blue slate with loose crumbly grit, tufts in faint level rows, small blue pebbles, three or four rust leaves. |
+| slabs 1 | `original/floor2_slabs_t1.png` | `46b91c06635542a4de9de0bc1e3b8207f69bf74d4be54bdd58dad83bf1d39bae` | 1672 x 941, RGB, 3,745,294 B | A, C | 16:9, opaque | `prompts/prompt slabs take 1.txt` | yes, working: the field of slabs the roads are chosen from | Whole, and its middle at 200 percent: rhombic flagstones edge to edge, flat tops and no side face, dark mossy joints with small stones and tufts. |
+| roots 1 | `original/floor2_roots_t1.png` | `f5508c95b22c4b463cd509e2d9b804f98b8d7962bdb1447745015f76cd41dbe4` | 2172 x 724, RGBA, 516,871 B | A, D, E | 16:9, transparent | `prompts/prompt roots take 1.txt` | yes, working: three roots | Whole: a thin wavy root, a thick arched mossy one with mushrooms, a forked one. |
+
+NOT USED ANY MORE (kept, as the second sheet's): `floor2_base_t3.png`, `floor2_paving_t1.png`.
+
+### The ground, by script: `ground3.py` (it reads `ground2.py`)
+
+Every look value is a PICK of mine at the head of `assets-src/floor-la2/ground3.py` (the plan names none for land 2's ground; nothing of it is in the game).
+- THE LIFT: the joined bed (base 2 over base 4) gets ONE gain, 1.5081, to the luminance half the way from the approved open ground (0.0687) to land 1's tile (0.1972): asked 0.133, the tile's median reads 0.1335; median colour [94.0, 104.0, 112.0]. The moss gets the same gain; the slab take one gain of 1.2478 (its slabs' median luminance 1.3 times the bed's).
+- THE ROADS: the 200 slabs of the take are read one by one (by their lightness and their blue over the joint's earth, eased), each with its CELL (the share of joint earth nearest to it). A figure is the slabs within a half width (0.8, 0.95 or 1.1 L, a slab's own play of 0.3) of a line: a run on either bearing, a bend, or a fork; a slow noise ruins a part of it; a slab with fewer than two of the road's slabs beside it is left out (twice over) and so is a group of fewer than three; where the ruin breaks a figure in two or leaves it under three slabs across at its median, it is laid again with less ruin. WHOLE SLABS ONLY: no slab is cut. Sixteen figures (4 runs each way, 4 bends, 4 forks), laid at 0.9 of the take's px. They stand one to a great cell of 14 L (0.62 of the cells hold one, moved up to 3 L), each figure once on a square of four by four cells, so no figure stands twice within 56 L.
+- THE GROWTH IN CLUMPS: a slow noise on a lattice of 6.5 L says how thick a place is: under 0.46 bare, over 0.72 thick; a clump has a family of plants (three quarters of its plants are of it); three sizes, 0.30, 0.42 and 0.56 of the take's px, in shares 0.4, 0.38, 0.22.
+- THE ROOTS: the three of the new take at 0.42 of its px, one to a cell of 15 L in 0.4 of the cells, never on a road.
+
+### The sheet, by script: `proof_third.py`
+
+`python3 assets-src/floor-la2/proof_third.py` (it needs what `proof_second.py` needs: `out/work/marks-paint/ticks.json` and the marks' cells in `out/work/floors/la2/`). It writes into `proof/`, each name beginning `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, `, JPEG quality 92, each under 3 MB:
+- `third sheet page 1 of 3, the lifted bed, the roads and the clumps at the two views, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 1253x5144.jpg`;
+- `third sheet page 1 of 3, the lifted bed, the roads and the clumps at the two views, the wide window, by script and not the game, the bodies as on main 054cb0ea - 2128x3207.jpg`;
+- `third sheet page 2 of 3, a danger mark's red, a ring and a lane, at the far view, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2302x3047.jpg`;
+- `third sheet page 2 of 3, a danger mark's red, a ring and a lane, at the far view, the wide window, by script and not the game, the bodies as on main 054cb0ea - 1920x3046.jpg`;
+- `third sheet page 3 of 3, the closer start and the three bodies at 300 percent, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2431x2944.jpg`;
+- `third sheet page 3 of 3, the three bodies at 300 percent, the wide window, by script and not the game, the bodies as on main 054cb0ea - 2029x2109.jpg`;
+- `third sheet the closer start, the whole window at the closer start, the iPad, by script and not the game, the bodies as on main 054cb0ea - 2122x3213.jpg`;
+- `third sheet the closer start, the whole window at the closer start, the sideways phone, by script and not the game, the bodies as on main 054cb0ea - 2630x2603.jpg`;
+- `third sheet, the pieces, by script and not the game - 2282x4085.jpg`;
+- `third-sheet.json`, every figure of the sheet.
+The fault list on the pages is `third-sheet-faults.txt`, written by me after the dry pages were looked at (see the report for which parts at full size); the sheets builder's answer on the room, in short, is `third-sheet-room.txt` (word for word in `work/reports/floors_builder.md`).
+
+### MEASURED by the script (`proof/third-sheet.json`)
+
+- THE OUTLINE (its median luminance 0.0074) to the bed at the bed's median and at its darkest twentieth: 3.2 and 2.16 to 1 (the second sheet's bed 2.07 and 1.56; land 1's tile 4.31 and 2.9). The Boar Raider at the far view of the wide window, the ground within a fifth of a L of him read off the still without him: 2.86 and 1.8 to 1.
+- THE ROADS: a figure 7.99 to 11.17 L long, of 28 to 59 slabs, each ONE group; the slabs met by a line square to the road, at the median of each figure, 3 to 5; at its thinnest 1 to 3. NO FIGURE TWICE IN A WINDOW AT THE FAR VIEW (asserted at 4000 places a window); the most figures in one window and the share of places with none: wide 6 and 0.083; phoneUpright 6 and 0.065; ipad 6 and 0.074; phoneSideways 6 and 0.075. Two figures of ONE kind in a window are not shut out (the wide window's far still holds two runs of one bearing).
+- THE STILLS DIFFER: the stills of 0.75 and 1.00 are not equal px for px, and each body's size, read off the still less the same still without its bodies, stands 1.33 times larger at the closer start within 3 px (asserted); a still with a mark is not the still without it, and the mark's size read off their difference stands within 3 px of the size the painter laid (asserted).
+- A DRY FIGURE OF THE WEIGHT (four bytes a px; no pack was made). At 131.38 px to one L: the tile 1512 px, 9.1 MB; the roads as (a) each used slab once as a frame, 123 frames, 7.2 MB; (b) each figure one frame, 50.8 MB; (c) the slab field once, 5.1 MB; moss beds 5.2, growth 0.32, leaves 0.04, roots 0.44; the ground with (a) 22.4 MB in 149 frames. AT THE PACKER'S OWN CUT, 98.53 px to one L, by area 0.5625: the tile 1134 px, 5.1 MB; the ground with (a) 12.6, with (c) 11.4, with (b) 37.1 MB.
+
+### What a fresh eye would fault (kinds of kit/FAULTS.md; no number), worst first
+
+`third-sheet-faults.txt`, whole on every page.
+
+### What I would do next (not built; the lead rules)
+
+- The roads held as (a): the slabs as frames and a figure as a list of slabs in the data (the sheets builder's pick too).
+- The cut: the packer's own 98.53 px to one L unless the lead rules the closer cut for land 2's floor.
+- The hem of a road: lay the bed's own colour into the joint earth at the road's edge, so no olive line runs round it; the plants turned and mirrored by the hash; roots only at a rim, with the trees.
