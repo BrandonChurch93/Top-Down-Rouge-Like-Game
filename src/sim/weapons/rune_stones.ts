@@ -97,18 +97,17 @@ function loose(f: Fire, stones: Stone[]): void {
 }
 
 /**
- * One axis of the box, from its edge `lo` to its edge `hi`: a stone past an edge and flying outward turns back
- * and is set as far inside as it had gone out. `holdsLo`, `holdsHi`: whether that edge is the window's or a
- * wall's (nearer to the knight than the plan's). A stone past such an edge and not flying outward (the
- * window's edge passed it, the knight outriding it; or it left his hand at a wall with its rim past the face)
- * is set on that edge and keeps its way.
+ * One axis of the box, from its edge `lo` to its edge `hi`, each the nearest to the knight of three: a stone
+ * past an edge and flying outward turns back and is set as far inside as it had gone out. `heldLo`, `heldHi`:
+ * the window's edge or a wall's on each side, whichever is the nearer of those two (at `lo`, `hi` where it
+ * is the nearest of the three, outside them where the plan's is). A stone past such an edge and not flying
+ * outward (the window's edge passed it, the knight outriding it; or it left his hand at a wall with its rim
+ * past the face) is set on that edge and keeps its way.
  */
-function edge(place: number, way: number, lo: number, hi: number, holdsLo: boolean, holdsHi: boolean): { place: number; way: number } {
+function edge(place: number, way: number, lo: number, hi: number, heldLo: number, heldHi: number): { place: number; way: number } {
   if (place > hi && way > 0) return { place: Math.max(lo, hi + hi - place), way: -way };
   if (place < lo && way < 0) return { place: Math.min(hi, lo + lo - place), way: -way };
-  if (place > hi && holdsHi) return { place: hi, way };
-  if (place < lo && holdsLo) return { place: lo, way };
-  return { place, way };
+  return { place: Math.min(Math.max(place, heldLo), heldHi), way };
 }
 
 /**
@@ -250,9 +249,9 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   // edge turns only a stone that flies outward: a stone that flies inward or along an edge more slowly than
   // the window goes, the knight riding, is passed by the window's edge and no edge turns it: the riding cases
   // of tests/sim/weapons/rune_stones_box.test.ts are red without this line): a flying stone passed by an edge that is the
-  // WINDOW'S is set on that edge and keeps its way (`edge`, its two lines of `seen`). An edge that is the
-  // plan's holds no stone: a stone it has passed flies on as before, so where the window holds the whole box
-  // nothing changes. To undo: hand `edge` false for both.
+  // WINDOW'S is set on that edge and keeps its way (`edge`, its last line). An edge that is the plan's holds
+  // no stone: a stone it has passed flies on as before, till the window's edge comes to it (the pick of
+  // 8:45 AM below).
   // THE LEAD'S RULING of Dec 6, 2026, 4:39 AM MT (found by tests/sim/weapons/rune_stones_box.test.ts: no wall
   // of a map stopped a stone, a wall being a solid and no barrier): "a Rune Stone TURNS at a map wall's inner
   // face, as it turns at an edge of the box: the bounce is free and unlimited as the plan's edge bounces are
@@ -269,6 +268,15 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   // wall, so a stone may leave his hand with its rim past the face, flying along the wall or away from it,
   // and no edge turns a stone that does not fly outward): a wall's edge holds a stone as the window's does
   // (the pick above): the stone is set on it and keeps its way. To undo: hold at the window's edge alone.
+  // PICK, the lead's yes of Dec 6, 2026, 8:45 AM MT (found by the ring's ride of
+  // tests/sim/weapons/rune_stones_box.test.ts: the plan's edge holds no stone, so one it has passed, the knight
+  // riding off, flew on outside the box, and the window's edge, farther from him than the plan's, passed it in
+  // its turn and held nothing, being not the nearest of the three: a stone's middle lay lengths past the
+  // window's edge, on the computer and the upright phone): "after its step no stone's middle lies past the
+  // window's edge or a wall's edge, whichever of the three is nearest; the plan's edge still holds no stone".
+  // So the window's edge and a wall's hold a stone wherever they lie (`edge`, its last line), not only where
+  // they are the box's edge. To undo: hand `edge` no edge to hold at (-Infinity, Infinity) where the plan's
+  // edge is the nearer.
   const at = f.state.rider.pos;
   const v = f.state.view;
   const halfSide = num('w_runestones_box_L') / 2;
@@ -278,8 +286,8 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   const right = Math.min(v.x + v.w / 2, wx.hi);
   const top = Math.max(v.y - v.h / 2, wy.lo);
   const foot = Math.min(v.y + v.h / 2, wy.hi);
-  const x = edge(s.x, s.dx, Math.max(at.x - halfSide, left), Math.min(at.x + halfSide, right), left > at.x - halfSide, right < at.x + halfSide);
-  const y = edge(s.y, s.dy, Math.max(at.y - halfSide, top), Math.min(at.y + halfSide, foot), top > at.y - halfSide, foot < at.y + halfSide);
+  const x = edge(s.x, s.dx, Math.max(at.x - halfSide, left), Math.min(at.x + halfSide, right), left, right);
+  const y = edge(s.y, s.dy, Math.max(at.y - halfSide, top), Math.min(at.y + halfSide, foot), top, foot);
   // The beat `bounce` (game-plan/SOUND.md l.313, "or turns at the edge of the 10 L box round the knight"): a
   // turn at the window's edge or a wall's is a turn at an edge of that box.
   // The stone's NEW way is told (events.ts, weaponFired.way): at a corner both axes turn, in one beat. A stone

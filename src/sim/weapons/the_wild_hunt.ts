@@ -18,7 +18,7 @@ import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
   addChill, aimable, animScale, beat, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCapsule, nameOf, nearestFirst,
-  num, ownList, ownNumber, periodS, row, shotStop, show, strikeProps, wrap,
+  num, ownList, ownNumber, periodS, row, shotStop, show, strikeProps, wallStop, wrap,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -111,6 +111,15 @@ function fly(f: Fire, a: Arrow, quiver: [number, number][]): boolean {
   if (stop) {
     a.x = stop.x;
     a.y = stop.y;
+    a.left = 0;
+  }
+  // A map's wall ends the Hunt's arrow where its middle meets the wall's face, as the Longbow's (frame.ts,
+  // wallStop: the lead's ruling of Dec 6, 2026, 9:58 AM MT, the plan silent). The falcons read no wall: a
+  // bird flies over it and strikes a foe inside (the same ruling, (c)).
+  const wall = wallStop(f, from.x, from.y, a.x, a.y);
+  if (wall) {
+    a.x = wall.x;
+    a.y = wall.y;
     a.left = 0;
   }
   // For the scene (contract 3, W1): the arrow in flight, from where it was to where it is on this tick, as

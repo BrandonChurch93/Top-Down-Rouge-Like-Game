@@ -52,6 +52,35 @@ function places(f: Fire): Vec[] {
   return out;
 }
 
+/**
+ * A MAP'S WALL AND A SNARE (the lead's ruling of Dec 6, 2026, 9:58 AM MT, the plan silent: "a snare's jaw
+ * past a wall laid at the face"; game-plan/BALANCE-weapons.md l.134 gives the places round the knight and no
+ * word of a wall): the place a snare is laid at, for the place the plan gives it. A place whose trigger
+ * circle would pass a wall's inner face (state.field.bounds, Contract 3 S3; a gate lies on its wall's face
+ * and is the wall here; an Open Field has no bounds) is laid at the face, the circle's rim on it, along each
+ * axis by itself; every other place is the plan's own. Found by the list of Dec 6 (work/reports/
+ * weapons_helper.md): with the knight at a wall the Maw's two jaws on the wall's side lay wholly past it,
+ * where no foe can come.
+ * PICK (the ruling names the face and not what of the snare lies at it): the trigger circle's rim
+ * (w_snares_trigger_radius_L, which no Area scales), as every body of the field stands its own radius off a
+ * face, so the whole waiting snare lies on the floor and a foe springs it from any side. To undo: hold the
+ * middle at the face (a radius of none).
+ * PICK (two places of one drop that pass the same face along one line, a rank's line straight behind a knight
+ * whose back is to the wall, come to one place at the face): they are laid there together. To undo: lay only
+ * the first of them.
+ */
+function laid(f: Fire, p: Vec): Vec {
+  const b = f.state.field.bounds;
+  if (!b) return p;
+  const r = num('w_snares_trigger_radius_L');
+  const held = (v: number, lo: number | null, hi: number | null): number => {
+    if (hi !== null && v > hi - r) return hi - r;
+    if (lo !== null && v < lo + r) return lo + r;
+    return v;
+  };
+  return { x: held(p.x, b.x0, b.x1), y: held(p.y, b.y0, b.y1) };
+}
+
 /** One drop: the row's count of snares at their places, the oldest waiting ones gone past the cap. */
 export function drop(f: Fire, snares: Snare[]): void {
   const armAt = f.now + f.ctx.ticks(planWord('w_snares_armed_after_s'));
@@ -59,7 +88,7 @@ export function drop(f: Fire, snares: Snare[]): void {
   // PICK (BALANCE-weapons.md l.619 names the setting the armed life and no start): the life runs from the
   // tick the snare arms.
   const until = armAt + f.ctx.ticks(num('w_snares_armed_s') * f.d.durationMult);
-  for (const p of places(f)) {
+  for (const p of places(f).map((place) => laid(f, place))) {
     // "the oldest unsprung snare vanishes when a new one would pass this" (l.620).
     const waiting = snares.filter((s) => s.sprungAt < 0);
     if (waiting.length >= num('w_snares_max_alive')) {
