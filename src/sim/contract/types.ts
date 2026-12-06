@@ -165,8 +165,9 @@ export interface RunStart {
   /**
    * The zoom this ride's field starts at, in the place of the setting `field_zoom_start` (the lead's order
    * of Dec 5, 2026, 1:06 PM MT, (2): the working copy lets Brandon pick the start by playing). Absent in a
-   * ride that gives none: the setting stands. Given: a row of the setting `field_zoom_start_choices`, else
-   * makeState throws; read by fieldZoomStart(start, data) of state.ts alone. It stands for the whole ride
+   * ride that gives none: the setting stands. Given: a row of the setting `field_zoom_start_choices` as the
+   * data holds it (kit/addenda/032, rule 2: never rounded or clamped), else makeState throws; read by
+   * fieldZoomStart(start, data) of state.ts alone. It stands for the whole ride
    * and has no input. The start is hashed whole, so a ride that gave a row says so by its hash; a ride that
    * gave none says the setting's value by its view.
    */
@@ -902,8 +903,22 @@ export type HazardShape = AnyShape | HoledShape;
  * its end, and a patch that slows (an effect) carries 'patch' all the same, the one word for the footprint
  * whether it hurts or not: whether a hazard can hurt is asked of Hazard.effect, never of the word. To
  * undo: a third list for footprints that stand with or without an effect.
+ * T50 (the lead's row of Dec 5, 2026, 5:15 PM MT and his yes of 8:05 PM MT; agreed by the scene's builder
+ * and the marks' painter at 5:06 PM MT, the painter's line of 7:58 PM MT):
+ *  - 'chevrons': a lane whose tell is the plan's way A, travelling chevrons (game-plan/ENEMIES-behaviours.md
+ *    l.48, "Chevrons point along the attack path and reach the far rim at release"; l.131, "two chevrons
+ *    slide down the line and stop at the far rim"). It says the way of the tell and neither a count nor a
+ *    fill: those are the painter's. Its maker writes it in place of 'lane', on the lanes the plan gives way A
+ *    alone: the Quick Cut-in used by an elite, a giant, a boss or a lord (ENEMIES-behaviours.md l.131, l.142,
+ *    l.153), the elite's Charge lane of ENEMIES-elites.md l.86, the giant's Pounce Chain of ENEMIES-bosses.md
+ *    l.638. A lane of way B (the Heavy Ram, a boss's Stampede lane) keeps 'lane', and the Crow Sweep keeps
+ *    'stampede'; the Breaker's charge (ENEMIES-bosses.md l.260) stays way B and carries no word in T50 (the
+ *    lead's ruling of 8:05 PM MT). The shape is a lane's and the strike is the whole footprint, as every
+ *    lane's. A reader that asks a mark whether it is a lane takes 'chevrons' with 'lane'
+ *    (src/scenes/level/footprint.ts, CUT_BEHIND): the scene's line, in the round the word rides.
+ * Nobody writes it in this cut: each maker writes it in his own rev, and the hash moves with it there.
  */
-export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
@@ -1569,8 +1584,17 @@ export interface BossFight {
    * T49 (the lead's yes of Dec 5, 2026, 11:11 AM MT, on the scene's line of 8:30 AM MT: it read the marks of
    * a call from the boss module's own bag, "a need of a contract word"): the entry marks of a call on the
    * ring's wall (ENEMIES-bosses.md l.490, l.628), written by the boss module on the tick the call's tell
-   * starts and taken off (the key deleted) once the marks are over. Absent: no call is told; never empty.
+   * starts and taken off (the key deleted) in the boss module's own step of the tick `endAt`, as a hazard is
+   * spent on its `endAt` and taken out in that tick's clean-up: no state after that step holds the key, so
+   * a state holds it only while `endAt` is not behind the world's tick (entryMarksStray of state.ts, asked
+   * with the tick). A role's call (`endAt` equal to `liveAt`) loses it on the tick its helpers step in. A
+   * call given up before its end (a Rise again, the death, the fight's end) loses it at once, on that tick.
+   * Absent: no call is told; never empty, never null.
    * Read it with entryMarksOf(fight) of state.ts. The marks hurt nobody: helpers enter there.
+   * PICK (ENEMIES-bosses.md l.490 and l.628 name the marks and no tick they go on; T50, the boss roles'
+   * builder's question of Dec 5, 2026, 8:30 PM MT): the tick `endAt` itself and not the tick after it, which
+   * keeps what the scene showed before the word, tick for tick (a giant's marks while the call's hazard was
+   * not spent, a role's through the call's tell). To undo: one tick later, here and in entryMarksStray.
    */
   entryMarks?: EntryMarks;
   /**
