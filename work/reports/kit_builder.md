@@ -5,6 +5,17 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 46 OVER T49: THE MERGE OF MAIN bb9f84f150ca31cc1bc0f703a460adb27c46fc08 INTO A CHILD OF THE TAKEN a53b8ec4 (written 8:04 PM MT, Dec 5, 2026); HOLDS MAIN bb9f84f1 (T49); FOR T50; the hand-in is this commit, a child of the merge e28c618d
+
+FIRST: no test of `npm test` holds the base's table; `node pipeline/art/ui_kit.base_table.mjs --check` was run on this tree after the remake (in the 18 checks): "base table: 119 files, 59900752 bytes loaded, whole".
+
+- THE MERGE, e28c618d (7:56 PM MT): `git merge origin/main`, no clash; parents a53b8ec4 and bb9f84f1. Of what the kit reads, main moved config/showcase.json, src/data/settings.json (+ settings.ts; `elite_rim_gold_rgb` #D9A441 and `elite_rim_dark_rgb` #1A1410 as before) and src/ui/edge-marker.ts; nothing in my folders.
+- THE REMAKE, MEASURED 7:57 PM MT, in its order: it changed NO FILE (`git status --short` empty after it): "ui kit: 232 parts on 231 pictures, 7 by code, 0 lacking, 236 files, 29332832 bytes"; "trim: 48 pictures, 48317440 bytes loaded before, 20688516 after"; "base table: 119 files, 59900752 bytes loaded". So this child holds no commit of the pack.
+- MEASURED on this tree, alone and niced, nothing beside (7:58:57 to 8:02:25 PM MT): the 18 checks exit 0 (tsc --noEmit, plan-values --check, base_table --check and each make's --check among them); the kit's list: 33 files passed, 0 failed; 414 tests passed, 1 expected fail; 78.64 s. After it (8:03 PM MT): `node pipeline/assets-rows.mjs --check`: "ASSETS.md: 836 table rows; 0 stand more than once, 0 lines too many"; `npm run marks`, its last line: "marks: PASS  914 pictures read of this tree (905 named by a row of ASSETS.md, 9 with no row); ... 327 files under public/assets/, 0 pictures that ship from elsewhere, 327 traced to marked originals or to code; 0 faults".
+- NOT RUN, by the lead's word of 5:47 PM MT ("NO whole run of yours again"): the whole `npm test`, `npm run build`. NOT MADE: a take; a new tree.
+- Free disk 1,986 MB (read 8:02 PM MT; 2,482 MB before the merge): no new tree.
+- NEXT: KIT 47, the two-line warning plate (the lead, 7:55 PM MT), a sheet first; then the World map's look in one take (O1425).
+
 ## KIT 46, O1629: THE ELITE'S EDGE MARKER'S ROW `icon.guide_arrow.elite`, BUILT RED FIRST (written 5:45 PM MT, Dec 5, 2026); HOLDS MAIN c2535c667522c30a533a7c697ab913909764f26d (T48; main had not moved at 5:44 PM MT); FOR T50; THE HAND-IN IS THIS COMMIT, a child of d25c713f, on which the whole run was made; it holds KIT 44, KIT 45 and KIT 46
 
 FIRST: no test of `npm test` holds the base's table; `node pipeline/art/ui_kit.base_table.mjs --check` was run on this tree after the remake (in the 18 checks, twice): "base table: 119 files, 59900752 bytes loaded, whole". Nothing else of mine for T50 is unbuilt; the gust's settle wiring is no row of mine.
