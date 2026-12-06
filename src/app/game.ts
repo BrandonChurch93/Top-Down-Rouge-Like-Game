@@ -46,6 +46,8 @@ import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
 import { withPaintings } from './title-art';
+import { DisplayDoors, valuesOf } from './display-doors';
+import type { DoorTold, TakesDisplay } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
@@ -102,6 +104,13 @@ export interface AppGame extends Game {
   /** The setting Guide arrows, read and set (the scene is told at the next drawing). */
   guideArrows(): boolean;
   setGuideArrows(on: boolean): void;
+  /**
+   * The five display doors (src/app/display-doors.ts), for a check on the built page: each setting with the
+   * member of the scene that takes it, what the scene took last (null where it has no such part), what the
+   * Settings hold now, and the values its row can take. A setting is set through `core.store.setSetting`; the
+   * scene is told at the next drawing.
+   */
+  displayDoors(): (DoorTold & { values: (string | number)[] })[];
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
@@ -220,9 +229,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const tellFlashing = (): void => world.flashing(scene as TakesFlashing, core.flashing());
   // The player's Guide arrows, for the scene's own gold cues of an elite going off and coming on (settings l.39).
   const tellArrows = (): void => world.guideArrows(scene as TakesGuideArrows, core.store.guideArrows());
+  // The five display doors (src/app/display-doors.ts): Damage numbers, Screen shake, Effect brightness, Blood
+  // and the Health bar under the mount, as the Settings store them; at boot before the first drawing and at
+  // each change, as the three above (the lead's order of Dec 5, 2026, 11:56 PM MT).
+  const display = new DisplayDoors();
+  const tellDisplay = (): void => display.tell(scene as TakesDisplay, (name) => core.store.setting(name));
   tellQuality();
   tellFlashing();
   tellArrows();
+  tellDisplay();
   // The kit committed in the tree (src/ui/paint.ts): its pictures load once; the page's `ready` waits for them, so
   // a still taken after it shows the kit as it will stay. A picture that fails stays its stand-in, named in the list.
   // The kit hears the family of the page's window at its first use (src/ui/paint.ts `WindowTeller`; R132): it
@@ -670,6 +685,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tellQuality();
     tellFlashing();
     tellArrows();
+    tellDisplay();
     const shown = state !== null && !world.entering();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
@@ -1134,6 +1150,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     setFlashing(word) { core.store.setSetting('flashing', word); },
     guideArrows: () => core.store.guideArrows(),
     setGuideArrows(on) { core.store.setGuideArrows(on); },
+    displayDoors: () => display.report((name) => core.store.setting(name)).map((door) => ({ ...door, values: valuesOf(door.setting) })),
     reduceMotion: () => core.options().reduceMotion,
     state: () => core.state(),
     stateHash: () => core.stateHash(),

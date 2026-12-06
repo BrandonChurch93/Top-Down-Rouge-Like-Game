@@ -129,6 +129,33 @@ try {
     const arrowsTold = arrows.atBoot === arrows.first && arrows.seen.every(([asked, got]) => asked === got);
     const arrowsBare = arrows.atBoot === null && arrows.seen.every(([, got]) => got === null);
     say(arrowsTold || arrowsBare, `${name}: the scene is told each change of the Guide arrows${arrowsBare ? ' (OWED: this scene has no setGuideArrows yet, nothing told)' : ''}: ${JSON.stringify(arrows)}`);
+    // THE FIVE DISPLAY DOORS (src/app/display-doors.ts; the lead's order of Dec 5, 2026, 11:56 PM MT): Damage
+    // numbers, Screen shake, Effect brightness, Blood and the Health bar under the mount, each set as the Settings
+    // set it (the store's own way) to every value its row can take and to its first again: a scene that has the
+    // door has taken each at the next drawing; a door the scene does not have is told nothing (null) and said OWED.
+    const doors = await page.evaluate(async () => {
+      const g = window.game;
+      await g.draw();
+      const rows = [];
+      for (const door of g.displayDoors()) {
+        const first = g.core.store.setting(door.setting);
+        const seen = [];
+        for (const value of [...door.values.filter((v) => v !== first), first]) {
+          g.core.store.setSetting(door.setting, value);
+          await g.draw();
+          const now = g.displayDoors().find((d) => d.setting === door.setting);
+          seen.push([value, now.stored, now.told]);
+        }
+        rows.push({ setting: door.setting, member: door.member, atBoot: door.told, stored: door.stored, values: door.values.length, seen });
+      }
+      return rows;
+    });
+    say(doors.length > 0 && doors.every((d) => d.values > 1 && d.seen.length === d.values), `${name}: the five display doors, each with a row of more values than one: ${JSON.stringify(doors.map((d) => [d.setting, d.member, d.values]))}`);
+    for (const door of doors) {
+      const told = door.atBoot === door.stored && door.seen.every(([, stored, got]) => got === stored) && new Set(door.seen.map(([, , got]) => got)).size === door.seen.length;
+      const bare = door.atBoot === null && door.seen.every(([, , got]) => got === null);
+      say(told || bare, `${name}: the scene is told each change of ${door.setting} (${door.member})${bare ? ' (OWED: this scene has no such door yet, nothing told)' : ''}: ${JSON.stringify(door)}`);
+    }
     // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
     say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0 && (hand.world.painted || packs.length === 0), `${name}: the painted world in the run: ${JSON.stringify(hand.world)}; packs of the built site [${packs.join(', ')}]`);
     await still(page, `${name}--live--hand`);
