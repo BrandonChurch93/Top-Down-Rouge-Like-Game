@@ -6,6 +6,42 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53, ONE head: 4d6be7c2 + the third helper's f957cb44 + the calm frame without Skip (Dec 6, 2026, 12:33 PM MT)
+
+The lead's words of 11:54 AM MT ("the calm frame of the chest's show (Reduce Motion, 21 steps) draws the Skip of
+chest_open's file, and rule 10's calm frame has none (a press there cuts nothing). Your binder, part is given:
+red first") and of 11:57 AM MT ("Merge it (never rebase) and hand ONE sha that holds your 4d6be7c2, the band
+and, if green in time, the calm frame without Skip"). Branch `agent/screens-2-t53-calm-no-skip`, over 4d6be7c2.
+
+THE CALM FRAME. RED 317d0e54 (new tests/ui/binders/chest-calm-no-skip.test.ts: 1 of 2 failed, the 12 files of
+the calm frame, each on the first chest and on a later one, 24 with a Skip shown). CURE 059285e9, in
+`src/ui/binders/chest.ts`: where the app's word of the show names the part `calm` the Skip of the file is not
+shown (addendum 030, rule 10; rule 8 gives Skip to "every moving moment"). The same files as the lid, and with no
+word of the show, keep their Skip (the test's second case). The press is the app's and was not touched.
+
+THE BAND. The merge ca454d14 of f957cb44 (agent/screens-3-ink: the composer spends a band named for its window
+when no row lies under it). 4e9f6c5e, in `src/ui/binders/results.ts`: the band at a list's foot takes its name
+from the composer's own word (`FADE_OF` of src/ui/compose.ts, imported; the name is the same as before), and the
+comment that said the band stands at the list's end too is turned.
+
+MEASURED on 4e9f6c5e (the code of this head; the commit over it holds this file only):
+`npx vitest run tests/ui tests/app/defeat-art.test.ts tests/app/results.test.ts
+tests/world/kit/ui_kit.lay.test.ts`: 222 files, 220 passed, 2 failed; 2591 passed, 2 failed, 18 expected fail,
+4 skipped. The 2 failed were tests/ui/ride-list.test.ts and tests/ui/words-made.test.ts, each on
+la1-1-all-seed-0.json in the iPad's window, each "Test timed out in 240000ms" while 222 files ran at once.
+Run again alone on the same head (`--no-file-parallelism`): 2 files passed, 24 passed, 0 failed (that ride's
+case 148 s). So: 222 files passed, none failed, in two runs. tsc exit 0; plan-values --check exit 0; the carry
+script's --check exit 0; npm run build exit 0. Before the merge, on 059285e9: tests/ui/binders with
+tests/ui/carry.test.ts and the two of tests/app: 89 files passed, 724 passed, 0 failed, 5 expected fail,
+4 skipped. NOT RUN: the whole `npm test`, the page check. MANIFEST not moved.
+MEASURED on the page (built 4e9f6c5e, wide, a first ride at its first chest, the part `calm` given by a probe):
+the still differs from the still with no word of the show in the box 48,956 to 230,1032 and nowhere else, which
+is Skip's own box. STATED, seen on no page: the calm frame's own file chest_open (the page of this head asks for
+the landing's file; the app's wiring names the part), and the band spent at a list's end (the third helper's
+tests/ui/fade-follows-scroll.test.ts holds the composer's rule; my probe's ride no longer reaches Defeat by Pause
+on this main, so no still of mine).
+PICKS 0. NOT DONE: nothing of these two rows.
+
 ### G2 T53, the first chest's lesson plate, and ONE head over the landed main 7e5612b0 (Dec 6, 2026, 11:26 AM MT)
 
 The lead's word of 11:16 AM MT: "Then the lesson plate of the first chest, as you said, and ONE sha over this
