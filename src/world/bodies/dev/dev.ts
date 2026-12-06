@@ -822,7 +822,7 @@ function rideToPose(seconds: number, more: number): { pose: string; phase: numbe
  * role of the kit what a still's legend says (the attack, the dive, a crash). Read, never written: for the stills
  * of a boss that flies (battlement-still.mjs). null where no fight stands or its body is gone.
  */
-function fightBody(): { tick: number; card: string; fight: number; pose: string; id: number; x: number; y: number; px: number; py: number; pxPerL: number; air: string; targetable: boolean; hp: number; act: { state: string; since: number; until: number; card: string } | null; attack: string; dive: number; crashed: boolean } | null {
+function fightBody(): { tick: number; card: string; fight: number; pose: string; id: number; x: number; y: number; px: number; py: number; pxPerL: number; air: string; targetable: boolean; hp: number; act: { state: string; since: number; until: number; card: string } | null; attack: string; from: number; until: number; loop: number; dive: number; crashed: boolean } | null {
   const sim = need(), f = sim.state.boss;
   if (!f) return null;
   const e = sim.state.enemies.find((x) => x.id === f.enemyId);
@@ -833,7 +833,7 @@ function fightBody(): { tick: number; card: string; fight: number; pose: string;
   return {
     tick: sim.state.clock.tick, card: f.card, fight: f.fight, pose: f.pose ?? '', id: e.id, x: e.pos.x, y: e.pos.y, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k,
     air: e.pose ?? '', targetable: e.targetable !== false, hp: e.hp, act,
-    attack: typeof bag['attack'] === 'string' ? bag['attack'] : '', dive: typeof bag['dive'] === 'number' ? bag['dive'] : 0, crashed: bag['crashed'] === true,
+    attack: typeof bag['attack'] === 'string' ? bag['attack'] : '', from: typeof bag['from'] === 'number' ? bag['from'] : -1, until: typeof bag['until'] === 'number' ? bag['until'] : -1, loop: typeof bag['loop'] === 'number' ? bag['loop'] : 0, dive: typeof bag['dive'] === 'number' ? bag['dive'] : 0, crashed: bag['crashed'] === true,
   };
 }
 

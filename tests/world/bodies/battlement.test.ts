@@ -272,8 +272,9 @@ describe('what the Battlement Gargoyle\'s painter lays', () => {
     const offGround = (over: Record<string, unknown>, ticks: number): number[] => Array.from({ length: ticks }, (_, now) => now).filter((now) => keyOf(laidAt({ ...over, stateSince: 0, until: ticks }, now))!.y !== 0);
     const landing = offGround({ state: 'opening', flags: FLAG.open }, times.opening);
     expect(landing).toEqual(Array.from({ length: landing.length }, (_, k) => k));
-    expect(landing.length).toBeGreaterThan(0);
-    expect(landing.length).toBeLessThanOrEqual(ticksOf(settingNumber('boss_entry_key_s')));
+    // the steps he is off the ground: the landing's entry key, and no step more
+    expect(landing.length).toBe(ticksOf(settingNumber('boss_entry_key_s')));
+    expect(times.opening).toBeGreaterThan(landing.length);
     for (let now = landing.length; now < times.opening; now++) expect(keyOf(laidAt({ state: 'opening', flags: FLAG.open, stateSince: 0, until: times.opening }, now))!.name, `tick ${now}`).toMatch(/\/open-\d$/);
     expect(offGround({ state: 'perch', flags: FLAG.open }, T.perch)).toEqual([]);
     expect(offGround({ state: 'perch', flags: FLAG.open }, T.crash)).toEqual([]);
@@ -296,6 +297,21 @@ describe('what the Battlement Gargoyle\'s painter lays', () => {
     }
     // what the reading stands on: the fight's first tell begins before an entry and an opening have passed
     expect(entry + 1).toBeLessThan(entry + opening);
+  });
+
+  it('THE STEP AFTER, by the item\'s own word where it says one (the scene\'s builder\'s `pose` and `poseSince` of a living boss, his agent/scene-t50 9a11eaa0, mailed Dec 5, 2026, 7:08 PM MT): a tell whose first tick is the first tick he is aloft rises from the ground; one he was aloft before does not, whatever the body\'s first tick says', () => {
+    const tell = ticksOf(kit.drop.tellS), wobble = hoverL() * settingNumber('enemy_squash_height_share') + 1e-9;
+    const liftsOf = (over: Record<string, unknown>, from: number): number[] => Array.from({ length: tell }, (_, k) => -keyOf(laidAt({ state: 'tell', card: 'S2', ...over, stateSince: from, until: from + tell }, from + k))!.y);
+    // the word says he left the ground on the tell's first tick: he rises, with no first tick of the body, and with one that says the fight's first tell
+    for (const over of [{ pose: 'air', poseSince: 5000 }, { pose: 'air', poseSince: 5000, since: 5000 - ticksOf(kit.entryS) }]) {
+      const lifts = liftsOf(over, 5000);
+      expect(lifts[0]!).toBeGreaterThan(0);
+      expect(lifts[0]!).toBeLessThan(hoverL() / 2);
+      for (let k = 1; k < times.entryKey; k++) expect(lifts[k]!, `step ${k}`).toBeGreaterThan(lifts[k - 1]!);
+      for (let k = times.entryKey; k < tell; k++) expect(Math.abs(lifts[k]! - hoverL()), `step ${k}`).toBeLessThanOrEqual(wobble);
+    }
+    // the word says he was aloft before the tell: he hangs, though the body's first tick lies an entry and an opening back
+    for (const lift of liftsOf({ pose: 'air', poseSince: 4000, since: 0 }, 5000)) expect(Math.abs(lift - hoverL())).toBeLessThanOrEqual(wobble);
   });
 
   it('stands on the ground through the perch, the crash, the Rookery Call\'s tell and strike and the opening\'s middle; hangs his own drawn length over his shadow at rest', () => {

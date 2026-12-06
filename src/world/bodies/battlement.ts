@@ -195,7 +195,7 @@ const HOLDS_A_BREATH = 4;
  * PICKS, all of them where the plan names a pose and no time within it: the time of a landing, a take-off and a
  * return is `boss_entry_key_s`, the one time the plan gives a boss's key of arriving.
  */
-function alive(T: BattlementTimes, at: BigMoment, now: number): BattlementPose {
+function alive(T: BattlementTimes, at: Moment, now: number): BattlementPose {
   const times = T.big, h = hoverL();
   const since = at.stateSince, until = at.until;
   const whole = since !== undefined && until !== undefined ? until - since : undefined;
@@ -296,17 +296,29 @@ function risen(times: BigTimes, t: number): number {
 }
 
 /**
+ * What a living boss's item says of where the body is (the scene's builder's agent/scene-t50 9a11eaa0, his mail of
+ * Dec 5, 2026, 7:08 PM MT; asked for kit/REQUESTS.md, the lead's YES of 6:57 PM MT, (9)): `pose` the body's own
+ * word (the rules' Enemy.pose: 'air', 'out'; absent on the ground) and `poseSince` the first tick the scene saw it
+ * with the word it has now. Not yet fields of the contract's WorldItem: read where they stand.
+ */
+interface Where { readonly pose?: string | undefined; readonly poseSince?: number | undefined }
+type Moment = BigMoment & Where;
+
+/**
  * RISES: whether a tell of the Block Drop begins on the ground. The loop's first card follows the entry at the
  * fight's start, where he hangs, and an opening ever after, where he lies (skylord.ts, next: the opening's end
- * begins step 0 again); the item does not say which. PICK, by arithmetic and no memory: the item's `since` is the
- * body's first tick, which is the entry's first (src/sim/boss/index.ts: onScreenTick is the tick the body is made,
- * and the entry is counted from it), so a tell that follows an opening begins an entry and an opening after it at
- * the least, and the fight's first tell begins before that. An item that says no `since` rises nowhere: he pops
- * to the hover (a named fault there). It gives way to the item's own word of where the body is and since which
- * tick, asked for kit/REQUESTS.md (the lead's YES of 6:57 PM MT, (9)).
+ * begins step 0 again).
+ * BY THE ITEM'S WORD where it says one (Where, above): he rises where the first tick he is aloft is the tell's
+ * first, and hangs where he was aloft before it.
+ * ELSE A PICK, by arithmetic and no memory: the item's `since` is the body's first tick, which is the entry's first
+ * (src/sim/boss/index.ts: onScreenTick is the tick the body is made, and the entry is counted from it), so a tell
+ * that follows an opening begins an entry and an opening after it at the least, and the fight's first tell begins
+ * before that. An item that says neither rises nowhere: he pops to the hover (a named fault there).
  */
-function rises(T: BattlementTimes, at: BigMoment): boolean {
-  return at.since !== undefined && at.stateSince !== undefined && at.stateSince - at.since >= T.entry + T.opening;
+function rises(T: BattlementTimes, at: Moment): boolean {
+  if (at.stateSince === undefined) return false;
+  if (at.poseSince !== undefined) return at.pose !== undefined && at.poseSince >= at.stateSince;
+  return at.since !== undefined && at.stateSince - at.since >= T.entry + T.opening;
 }
 
 /** The key that takes off and comes down: the Rookery Call's last recovery key, "it takes off again" (l.456). */
@@ -342,7 +354,8 @@ export const DEAD_ALOFT = 'aloft';
  * A KNOWN LAPSE, on a scene that does not say the word yet: he dies on the ground wherever he was killed.
  */
 export function battlementPoseAt(item: WorldItem, now: number, T: BattlementTimes = battlementTimes()): BattlementPose {
-  const at = bigMomentOf(item, FLAG.open);
+  const said = item as WorldItem & Where;
+  const at: Moment = { ...bigMomentOf(item, FLAG.open), pose: said.pose, poseSince: said.poseSince };
   if (at.deadAt === undefined) return hit(T, alive(T, at, now), at, now);
   const times = T.big, t = Math.max(now - at.deadAt, 0), aloft = at.state === DEAD_ALOFT;
   if (t < times.deathHitstop) return aloft ? hang(T, { ...at, state: undefined }, at.deadAt, 'move') : pose(keyName('death', 0), 0, { block: false });
