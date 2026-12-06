@@ -3,6 +3,307 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## THE GUST'S SETTLE: THE HAND-IN's whole run on the union with main c2535c66 (T48 landed) (Dec 5, 2026, 2:32 PM MT)
+
+The lead, 1:19 PM MT: "T48 LANDED at 1:14 PM MT: main = c2535c667522c30a533a7c697ab913909764f26d ... MERGE
+this main into your branch ...; nothing here asks you to stop a run in progress ... A T49 hand-in is ONE sha
+that holds this main, with its whole run said as it is."
+
+- THE FIRST WHOLE RUN, STOPPED BY ME: started 1:06 PM MT on e1d36405 (the union with main 1fe21cdc), stopped
+  at 1:20 PM MT, 14 minutes in, no red met till then: a run on a union that the hand-in would not be. NOT a
+  measure of anything.
+- 5e68101764ee07a70d34197e13d6bef17bbcccf0: the merge of main c2535c66 into e1d36405 (fetched first; no file
+  of my folders in the merge; no change of package.json). Pushed and read back by ls-remote.
+- MEASURED on 5e681017, each alone on this machine (nothing beside it; gc off):
+  - 1:22 PM MT: tsc --noEmit 0; the quick list (tests/world/marks, tests/scenes/level/standins.test.ts,
+    tests/world/floors/walls.test.ts, tests/sim/cards/outside-rides.test.ts) 49 files, 1,404 passed, 0 failed.
+  - THE WHOLE `npm test` (niced, GIT_NO_LAZY_FETCH=1), 1:22 PM to 2:28 PM MT: exit 0 (the plan's values'
+    check and tsc 0 are its first two steps); 1,379 files: 1,379 passed, 0 failed, 0 skipped; tests 22,432
+    passed, 0 failed, 6 expected fail, 101 skipped, 15 todo; 3,954 s. NO RED FILE.
+  - `npm run build`, 2:29 to 2:32 PM MT: exit 0; dist/ holds 3,720 files, 133,504,739 bytes.
+  - Free space after both: 3.2 GB.
+- THE HAND-IN is the commit of this section: it differs from 5e681017, the sha of the run, by this report
+  file alone.
+- NOT REMADE on c2535c66: the two sheets and the two clips (made from 33ab6f23, on main 1fe21cdc, as their
+  names say; the merge moved no file of the painter). NOT SEEN AT SPEED by me: the clips (four frames of the
+  wide one looked at). NOT WIRED: the scene's piece waits on the lead's look.
+- Working minutes: 3,422 at 2:32 PM MT. Takes: 0 made, 0 kept.
+
+## THE GUST'S SETTLE, RULED: two children (the carried front on a named third, PICK 60; the band rests and thins), their sheet and clips (Dec 5, 2026, 1:06 PM MT)
+
+The lead, 12:11 PM MT, on the settle's first sheet (15bdf057) and its two clips: "(1) YES: the carried front
+goes on by a third of its last step. The share is ONE named number in the rules or the painters own table,
+not typed twice, a PICK ..., Brandons lever. (2) YES: the bands own dashes rest where they stood at the
+strikes last tick and thin by the hangs own rule; a child of its own, red first ... no dash lies beyond the
+reach; no dash is stronger at any tick after the last than it was at the last; no dash is born after the
+last tick; nothing of the settle is left 30 ticks after the last; no paint of the strikes own ticks moves by
+one pixel (the test you have)." HAND-IN: "one sha over 15bdf057, both children in it, the sheet as before
+... and one clip a window at real speed. In the sheets words: the count of ticks to nothing, and whether any
+two neighbouring ticks still differ by a step the eye meets."
+
+WHAT IS BUILT, red first, each a rev (the head also holds the chevrons' child 077ab306 and its sheets
+f4e22619, which are not part of this ruling):
+
+- 5efebaa5: tests/world/marks/gust-rest.test.ts, 7 tests written before the child: RED on the painter of
+  15bdf057 at 12:46 PM MT, 5 failed and 2 passed (the two green as they must be: no two parts at one place;
+  nothing beyond the reach). ONE EDIT AFTER THE RED, marked where it stands (the step's bound: a tenth of the
+  strongest part's strength); as edited, on that painter again, 5 failed and 2 passed (12:49 PM MT).
+  numbers.ts `GUST.settleStepOf` 1/3 (PICK 60, both of the lead's measures in its mark); gust.ts
+  `gustSettleStepOf()` (the scene's word for it), `lift()` (the strike's own loop, read by the strike and
+  by the rest), and the rest: past the card's reach the picture is the strike's last tick's; no part is
+  lifted anew; the band's dust, paler hearts and straws thin evenly with the carried front's way and are
+  nothing when it has gone `hangL` past the reach; what hung thins by the hang's rule as before.
+- 33ab6f23: an eighth test, NO LAST WINK, from the child's own first stills (28 to 29 ticks after, the
+  brightest pixel fell 19 levels of 255 to nothing): RED on the child at 12:55 PM MT, 1 failed and 7 passed.
+  numbers.ts `GUST.restLeast` 1/510 (half a level of 255): at rest a part the strike's last tick laid is
+  laid until it is weaker than this, not cut at the table's `faint`.
+
+A RULE BUILT ROUND, SAID TO THE LEAD: "thin by the hangs own rule" and "nothing ... left 30 ticks after" do
+not meet as written. The hang's rule is read from the band's back; a dash at the band's front lies up to
+0.2 L ahead of it, so it would be left 1.2 L of the carried front's way: 36 ticks at a third of the step.
+So the rule is read from the strike's last tick: every part at rest is nothing when the carried front has
+gone `hangL` (1.0 L) past the card's reach: 30 ticks. `gustSettleReachL()` is now the card's reach and
+`hangL` (it was the band's depth more). MY PICK, said: the paler hearts and the straws rest with the dust
+(the ruling names "the bands own dashes"); a straw at rest no longer tumbles (S7).
+
+RESTATED, each marked where it stands: gust-settle.test.ts (five), gust-hang.test.ts (two), gust.test.ts
+(two lines): what they asked of the band past the card's reach they ask of the strike's ticks. The sum of
+the strike's own ticks is the same to the figure ('22715 parts, 508653d6').
+
+THE SHEETS (src/world/marks/dev/settle-sheet.py, settle-faults.txt; stills of every tick, 0 to 32 after the
+strike's last, with and without the gust handed, made 12:57 to 12:58 PM MT from 33ab6f23 and deleted after
+the sheets; the sheets made 1:03 and 1:04 PM MT), in assets-src/marks/proof/:
+`Dusk Knight - Marks Roar gust settle rest sheet wide on main 1fe21cdc - 2416x2380.png` (1,430,060 B) and
+`Dusk Knight - Marks Roar gust settle rest sheet upright phone on main 1fe21cdc - 2758x2784.png`
+(1,808,327 B); the tool's lines in `settle-rest-sheet-read.txt`. Each: three wholes at 33% (the last tick,
+14 and 28 after), sixteen cells at 100% (the last tick; 2 after WITHOUT the children; every second tick, 2
+to 28), fifteen spots at 300%. Both looked at by me, whole and in cuts.
+MEASURED (differ.py): 120 pairs of stills a sheet, each unlike each.
+STATED (the tool's figures; no test holds them), both windows alike:
+- THE COUNT: 30 ticks to nothing: the first still that is one with its floor, pixel for pixel, is 30 after
+  the strike's last; 31 and 32 too. (The test holds 30 of the painter's parts: MEASURED there.)
+- THE STEPS: by the lead's measure (pixels more than 12 levels off the floor) the most lost in one tick is
+  8.3 in 100 of the last tick's (25 to 26); the brightest pixel falls 10 levels at the most in one tick (28
+  to 29); no pixel changes by more than 10 levels in one tick. The first child: 148 to 52 in two frames.
+- The lead's measure, wide, every tick 0 to 29: 10206, 10036, 9854, 9610, 9331, 9012, 8711, 8439, 8158,
+  7883, 7626, 7377, 7077, 6834, 6553, 6335, 6113, 5843, 5592, 5372, 5081, 4697, 4224, 3655, 3097, 2573,
+  1727, 1085, 242, 0. The brightest pixel: 149, 148, 146, 144, 142, 139, 137, 134, 131, 128, 124, 121, 117,
+  113, 109, 105, 100, 95, 90, 85, 79, 72, 67, 59, 52, 44, 36, 27, 19, 9.
+
+THE CLIPS (not committed: no film is; out/work/marks/settle/clip/, made 1:01 and 1:02 PM MT by
+`gust-still.mjs --clip --settle`): wide 1920x1080 (1,125,354 B) and upright phone 1180x2556 (1,422,976 B;
+the window is 1179 broad, the film a pixel more), each 66 pictures at 60 a second: 21 of the strike, 30
+after it, 15 of the floor; 51 unlike. I looked at four frames of the wide one: NOT SEEN AT SPEED by me.
+
+MY OWN LIST OF FAULTS (on the sheets, S1 to S8): S1 the pop: by these stills gone; S2 nothing moves, spreads
+or softens: an after-image of the band more than dust that settles; S3 the band's dashes at rest stand as a
+dotted arc at the reach for half a second (l.500 "no ring line"); S4 a slow start and a quicker end, no
+step; S5 half a second of dust after a strike of one second, on every Roar (the lever: the share); S6
+hardly seen at 100% from about twenty ticks after; S7 a straw stops in mid tumble; S8 nothing settles where
+the ring wall cut the front. NOT SHOWN: motion on the sheet, sound, the real Warlord, other lands.
+
+NOTHING IS WIRED: no builder of the scene lists the gust, and the scene's piece that carries the front on
+past the strike (form 'live', size on by its last step times `gustSettleStepOf()` a tick, until it is past
+`gustSettleReachL()`) is not built: the lead looks first.
+
+MEASURED before the whole run: the gust's five files 58 passed of 58 (12:56 PM MT); tsc exit 0 (12:56 PM MT,
+alone); the quick list 49 files, 1,402 passed, 0 failed at 12:51 PM MT on 5efebaa5 (not run again on
+33ab6f23). The whole run and the build: in the section above this one when they are done, or NOT RUN.
+Takes: 0 made, 0 kept. Working minutes: 3,309 at 12:39 PM MT.
+
+## THE LANE'S TRAVELLING CHEVRONS, WAY A: the child (PICK 59) and its four sheets; sheets and not a hand-in (Dec 5, 2026, 12:38 PM MT)
+
+The mapper's row O1630 (11:44 AM MT: "a danger lane has no sign of its way"); my answer to the lead, 11:46 AM
+MT: the chevrons YES (game-plan/ENEMIES-behaviours.md l.48, l.131, l.115), the arrowhead NO (no line of the
+plan). The lead, 11:58 AM MT: "go on now with the lanes travelling chevrons as a SHEET FIRST (way A ...; no
+arrowhead, the plan has no line for one), wide and upright phone, on a Charge lane and a Stampede lane, at the
+game size and 300 percent, with your own list of faults."
+
+- THE CHILD (077ab306): `src/world/marks/chevrons.ts`, `numbers.ts` CHEVRON, `paint.ts` (a lane in its tell
+  that carries the word `chevrons` wears the two and no band; one that cannot hold them wears way B's band;
+  the strike is the whole fill). The kit's fixture as it stands (references/prompts/mark_paint.py l.253 to
+  l.285): two open chevrons, never scaled. PICK 59 (numbers.ts): the lead chevron's point runs evenly with
+  the tell from where the two first stand whole inside the edge lines at the attacker's end to where its
+  surround touches the far rim's edge lines at release; the word of it is MINE UNTIL RULED. RED FIRST,
+  MEASURED: 22 failed of 22 (11:58 AM MT), 15 failed with the numbers alone, 22 passed on the child (12:01 PM
+  MT); five edits of the test after its red are said in it.
+- THE DEV LAY (no file of the game reads it): `dev/lane-lay.ts` (the two lanes as the rules lay them: an
+  elite Pack Flanker's Cut-in, as src/sim/enemies/index.ts strikeHazard; the Crow Sweep's crossing, as
+  src/sim/enemies/crow.ts lockSweep; every size and time by the data's names), the lay `lane` in
+  `dev/pack-state.ts` (the rider stays where the fixture put him: the row of that file in the cards'
+  builder's list stands as it was), `dev/chevron-hand.ts` (the page's painter hands each lane in its tell
+  with the word), `dev/chevron-still.mjs` (stills; `--clip` films, none committed), `dev/chevron-sheet.py`
+  (refuses a sheet where two stills are one), `dev/chevron-faults-charge.txt`, `-stampede.txt`.
+- THE SHEETS (assets-src/marks/proof/, main 1fe21cdc in their names): `Dusk Knight - Marks lane chevrons
+  Charge lane sheet wide on main 1fe21cdc - 2308x1404.png` (1,349,002 B), `... Charge lane sheet upright
+  phone ... - 2164x1576.png` (1,543,027 B), `... Stampede lane sheet wide ... - 1968x1667.png` (2,159,355 B),
+  `... Stampede lane sheet upright phone ... - 2164x2377.png` (2,387,097 B); the tool's lines in
+  `chevron-sheet-read.txt`. Each: the lane at 100% at the shares of its tell, the same tick as the game
+  draws it today (way B's band), with the bodies, the strike's first tick, the chevrons at 300%, cuts of
+  the approved FX6-2 or FX6-4 (way A, moments 1 to 3), the plan's words, the tool's reading, my faults.
+- MEASURED: the stills set side by side differ, each from each (differ.py: 55 pairs a Charge sheet, 15 a
+  Stampede sheet). tsc exit 0 (12:27 PM MT, alone); the quick list 48 files, 1,394 passed, 0 failed (12:36
+  PM MT, alone; one red before it, mine: the lay first moved the rider in pack-state.ts, which its row in
+  tests/sim/cards/outside-rides.list.ts does not say: the lay was mended, not the row). NOT RUN: the whole
+  npm test, the build.
+- STATED (the tool's figures, read from the drawn stills): the Charge lane is 1.46 L broad on the picture,
+  the Stampede lane 2.34 L; the two chevrons together are 0.61 L long and 0.57 L broad (45 px on the wide
+  window, 55 on the phone): 39 in 100 of the Charge lane's breadth, 24 in 100 of the Stampede lane's. The
+  point's place along the Charge lane at 0, 25, 50, 75, 90, 100 in 100 of the tell: 0.25, 0.67, 1.09, 1.47,
+  1.74, 1.87 L (3.0 px a tick on the wide window, 3.6 on the phone; 43 ticks). The Stampede lane: 27.1 px a
+  tick on the wide window, 34.4 on the phone (90 ticks), the pair 49 px (59) long; NO chevron in the window
+  at the tell's first tick and at its last. The strike's first tick with the word and without is one
+  picture. Bodies cover the pair: the maker 645 of its 957 px at the tell's first tick (wide), a body on the
+  middle line 523 of 955 at the half.
+- WHAT A FRESH EYE WOULD FAULT. Charge (C1 to C6): C1 does not match FX6-2 (filled chevrons more than half
+  the lane broad, 1 then 2 then 4; the fixture's are two open thin ones); C2 hidden under the maker at the
+  start and under any body they pass; C3 thin (about 2 px of pale line); C4 with no band the lane says
+  when only by two small chevrons; C5 a lane with no band may read as a tell not begun; C6 no flicker met
+  on nine frames in a row. Stampede (T1 to T6): T1 THE ONE THAT COUNTS: two chevrons are a speck in a lane
+  that crosses the window, against l.115 "moving chevrons cover the crossing"; T2 does not match FX6-4; T3
+  the pair leaps more than half its own length a tick (27 px against 49): a flicker more than travel (my
+  eye on six frames in a row, not at speed); T4 off the screen at the first and the last tick: the arrival
+  "at release" is never seen; T5 hidden by bodies; T6 empty beside way B's band.
+- QUESTIONS, with my picks. (1) THE CROSSING: a TRAIN: behind the lead pair a pair at every named step back
+  to the lane's first end, all travelling with it, on a crossing alone (l.115 "cover the crossing"; FX6-4's
+  1, 2, 3); a Cut-in keeps the plan's two (l.131). MY PICK: YES, red first, a second Stampede sheet; it
+  cures T1 and T4 and eases T3 (the pattern flows; the lead still goes 27 px a tick). (2) FILLED, broader
+  chevrons as the approved pictures show, in the place of the fixture's open line: MY PICK: NO until
+  Brandon's eye asks (settings l.137: "Every pale line"); CHEVRON.armL is the one lever of their size.
+  (3) THE WORD: which lane is way A must come from the rules or the scene (the plan's table l.48; the data's
+  cards name a way for lords alone): one line for kit/REQUESTS.md once the look is ruled.
+- NOT BUILT: the reduced-motion step (settings l.103; way B has none either). NOT WIRED: nothing; the game
+  draws every lane with way B's band. NOT SHOWN: sound; the screen's edge marker; the crows (stand-ins);
+  the other lands' floors; a giant's, a boss's, a lord's lane; a lane cut short at a wall.
+- THE CLIPS (out/work/marks/chevron/, not committed: no film is): the whole tell at the rules' 60 pictures
+  a second and the strike's first tick held, with the bodies standing still: Charge and Stampede, wide and
+  upright phone, and the Stampede as the game draws it today.
+- Takes: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3, 2026; 3,309 working minutes at 12:39 PM MT, Dec 5 (the clock read at this writing). Disk: 3.4 GB free after two old trees of stills were deleted (2.6 GB before).
+
+## THE SETTLE'S SHEET: the strike's last tick and the eleven after it; a sheet and not a hand-in (Dec 5, 2026, 11:50 AM MT; this stamp was first written a minute ahead of the clock and is mended)
+
+The lead, 11:29 AM MT: "One thing in the childs sheet: the last strike tick and the eleven after it, a picture
+every two ticks, at 100 percent in the wide window and the upright phone."
+
+- THE SHEETS (assets-src/marks/proof/, main 1fe21cdc in their names): `Dusk Knight - Marks Roar gust settle
+  sheet wide on main 1fe21cdc - 2454x1716.png` (1,338,596 B) and `... upright phone ... - 2689x2014.png`
+  (1,702,225 B); the tool's lines in `settle-sheet-read.txt`. Cells 1 to 5 the ring at a third; 6 to 11 one
+  cut at 100% (cell 7: two ticks after WITHOUT the child); 12 to 16 one spot at 300%.
+- THE TOOLS (dev/, no file of the game reads them): `gust-lay.ts` `past` (so many ticks after the strike's
+  last the front is carried on by its own last step: the scene's piece by hand) and `carry` (a share of that
+  step, a sheet's question); `gust-still.mjs --settle` (the stills) and `--settle --clip [--carry <share>]`;
+  `settle-sheet.py` (refuses a sheet where two stills are one; a still that is one with its floor is not
+  shown); `settle-faults.txt`.
+- MEASURED: the stills set side by side differ, each from each (differ.py, 15 pairs a window). tsc exit 0
+  (11:43 AM MT, alone); the quick list 47 files, 1,371 passed (11:49 AM MT, alone). NOT RUN: the whole npm
+  test, the build.
+- STATED (the tool's figures, read from the drawn stills; wide, the phone alike): the litter's pixels 0, 2,
+  4, 6, 8, 10, 11 ticks after: 12,064, 5,802, 4,119, 2,701, 736, 0, 0 (100, 48, 34, 22, 6, 0, 0 in 100); from
+  its floor 42 levels of 255 on the mean (149 at the most), then 17 (47), 14 (36), 11 (24), 7 (13); nothing
+  farther out than at the strike's last tick (-3.4 px). The stills ten and eleven ticks after are one with
+  their floor, pixel for pixel: in the drawn picture the dust is gone a tick sooner than my probe's parts.
+- WHAT A FRESH EYE WOULD FAULT (settle-faults.txt, S1 to S6): S1 THE ONE THAT COUNTS: the band's own bright
+  dashes are still gone two ticks after the strike's last (cut at the reach, as ruled): the pop is eased,
+  not gone. S2 what is left is faint (17 levels). S3 it is brief (a sixth of a second). S4 a drop and a
+  tail. S5 an after-image more than dust. S6 nothing settles where the front met the ring wall.
+- THE CLIPS (mailed, not committed): the settle at the front's own step (50 pictures: 21 of the strike, 14
+  after, 15 of the floor; 31 unlike: the dust is drawn for 9 ticks) and at a third of it (79 pictures; 49
+  unlike: drawn for 27 ticks), wide 1920x1080 and upright phone 1180x2556.
+- QUESTIONS TO THE LEAD, each with my pick: (1) the carried front's step: a third of its last step (a named
+  share of mine the scene reads), so the dust rests about 0.45 s; no paint changes. (2) S1: the band's own
+  dashes rest where they stood at the strike's last tick and thin as the carried front leaves them (never
+  stronger than they were, none beyond the reach), red first, a child of its own. Neither is built.
+
+## THE GUST'S DUST SETTLES AFTER THE STRIKE (PICK 58): red first; ONE child that can be left out; nothing wired (Dec 5, 2026, 11:37 AM MT)
+
+THE FAULT (G3 of the third sheet, H4 of the second): at the strike's last tick about 41 in 100 of the drawn
+litter is dust that hangs, and when the rules stop handing the front all of it is gone on the next tick.
+A RULE THAT COULD NOT HOLD AS WRITTEN, said to the lead at 11:27 AM MT before it was built round: his bounds
+of 8:54 AM (2) "at every tick the strongest puff lies inside the cards 0.4 L" and (3) "at most half the bands
+strength" leave nothing to draw once the band is past the card's reach. THE LEAD, 11:29 AM MT: "YOUR PICK 58,
+THE SETTLE: YES, built red first as ONE child that can be left out ... my bounds (2) and (3) of 8:54 AM stand
+word for word for every tick OF THE STRIKE and no paint of the strike moves, held by a test; past the cards
+reach nothing is lifted anew, nothing lies beyond the reach or ahead of the carried front, what hung at the
+strikes last tick thins by the same rule and is never stronger than it was." The scene's piece is NOT built
+until he has seen the third sheet and the clips (about 12:30 PM).
+
+- THE SCENE BUILDER'S YES (11:23 AM MT; STATED by him, not built: about 20 lines and one test): after the
+  strike's last tick he keeps listing the item, form 'live', its size carried on by the size's own last step
+  a tick, up to a reach I name. THE NAME: `gustSettleReachL()` in `src/world/marks/gust.ts` (the card's reach,
+  its depth and `GUST.hangL`: no number of its own; null where the kit names no gust). `stateSince` is not
+  needed by the painter: a size past the card's reach is the settle.
+- RED FIRST, MEASURED: `tests/world/marks/gust-settle.test.ts`, 9 tests, 11:29 AM MT on the hang's painter:
+  4 failed, 5 passed (the reach not named; a tick after the strike's last 0.059 of the hang's weight left
+  where 0.081 is asked; nothing hanging once the band has emptied, twice). With the lines RESTATED BEFORE THE
+  PAINTER in `gust-hang.test.ts` (the two tests of (2) and (3) read the fronts of the strike, `STRIKE`, where
+  they read `FINE` to 0.2 L past the reach and its depth; "nothing is left once the front is past the
+  settle's reach") and in `gust.test.ts` (the same line): 11:30 AM MT, 6 failed, 44 passed of 50 in the
+  gust's four files.
+- THE PAINTER (`gust.ts`): a size past the card's reach lifts nothing anew and lays nothing beyond the reach.
+  THE GUST IS SPENT AT ITS REACH: a puff that hangs is carried no farther from there (or from where it
+  leaves the band, if later); it rests and thins by the hang's own rule as the carried front leaves it
+  behind, held to half the band's strongest AT THE STRIKE'S LAST TICK. MY FIRST WAY WAS WORSE AND IS NOT
+  KEPT: carried on by the hang's own slowing, the newest dust (nearest the reach) crossed the reach and was
+  cut there, 38 parts in one tick (a tick's loss of 0.29 of the hang where my test allows a quarter).
+- ONE EDIT AFTER THE RED, marked in the file: the twenty parts are asked through the first half of the whole
+  settle (from the strike's last tick to the named reach), not of the ticks after the band's back is at the
+  reach: the band is empty two ticks after the strike's last and the dust gone some ten ticks after it.
+- NO PAINT OF THE STRIKE MOVES, held by a test: the sum of every part laid at every front of the strike, a
+  tick apart, open floor and ring (22,715 parts), was read before the painter's settle and is the same after.
+- STATED (a probe of mine, deleted; no test holds the figures but the bounds): parts and the hang's weight a
+  tick from the strike's last (front 6.0) on: 535 parts, then 279, 178, 164, 146, 124, 106, 72, 38, 8, 2, 0;
+  the hang's weight 0.135, 0.122, 0.106, 0.086, 0.067, 0.049, 0.035, 0.021, 0.009, 0.001, 0: the most lost in
+  a tick is 15 in 100 of what hung at the strike's last tick. The named reach is 7.4 L (14 ticks at the
+  strike's speed); the dust is in fact gone 11 ticks after the strike's last.
+- MEASURED 11:36 AM MT, each alone: tsc exit 0; the quick list with outside-rides.test.ts 47 files, 1,371
+  passed, 0 failed. NOT RUN: the whole npm test, the build.
+- NAMED, NOT CURED: the band itself is cut at the reach in two ticks (it was one): the front's own end.
+
+## THE GUST'S THIRD SHEET: the hang and the lift, with the clip and the trail's cell (Dec 5, 2026, 11:20 AM MT)
+
+Asked by the lead at 8:54 AM MT ("THEN A THIRD SHEET WITH THE CLIP, wide and upright phone, and I rule on the
+clip"), 9:35 AM ("the gusts third sheet on 0.4 ... one cell of the trail at 0.4 with a true Fox Plunder-Rider
+on it if the knights painters body is on your tree by then, else say it is the stand-in again") and 11:09 AM.
+
+- THE SHEETS, committed under `assets-src/marks/proof/`: `Dusk Knight - Marks Roar gust third sheet wide on
+  main 5c604899 - 2454x2760.png` (2,370,902 B) and `... upright phone on main 5c604899 - 2689x3359.png`
+  (2,745,251 B); the tool's lines in `gust3-sheet-read.txt`. THE CLIPS, mailed and not committed (no film is):
+  1920x1080 (1,215,812 B) and 1180x2556 (1,537,324 B; the page is 1179 wide, the film's maker pads it even),
+  121 pictures each at 60 a second, 89 of them unlike.
+- WHAT THE SHEET HOLDS, 21 cells: the strike whole at a third at 15, 35, 55, 75 and 100 hundredths; at 100%
+  today (nothing drawn), the second sheet (f9652302) and now, the same place and moment; at 300% the second
+  sheet, now, now near the banner, now at the end; nine bands of the clip at 100%, a picture every 6 ticks;
+  the tell now at 100% and 300%; the window that follows the rider; the Fox's trail today, in the same dust,
+  and at 300%.
+- THE FOX IS THE STAND-IN AGAIN, said on the sheet three times: the Fox Plunder-Rider's own body is on
+  `origin/agent/body-fox` only, on no main.
+- MADE ON main 5c604899 (head 5c004678), NOT on the landed 1fe21cdc: the stills were made at 9:55 to 9:58 AM
+  MT, ALONE, before T47 was merged here. The name of each file says which main.
+- MEASURED: the stills set side by side differ, each from each: 193 pairs a window, `dev/differ.py`, a pair
+  that is equal stops the sheet. MEASURED too by the tool: the two sets are of one lay (their stills with
+  nothing handed are one, pixel for pixel).
+- STATED, the tool's own figures read from the drawn stills (no test holds them), the wide window, at 15, 35,
+  55, 75, 95, 100 hundredths: of the litter's pixels 1, 14, 27, 25, 36, 41 in 100 lie behind the second
+  sheet's band, reaching 0.03, 0.46, 0.82, 0.70, 0.80, 0.81 L behind it; they differ from their floor by 18 to
+  32 levels of 255 on the mean (37 to 72 at the most), the litter in the band by 59 to 71 (138 to 171 at the
+  most); the farthest litter lies +0.0 px against the second sheet's at every strike (nothing ahead). The dust
+  at 55: (184, 160, 97) on (142, 127, 48), its weakest channel 0.47 short of its strongest (second sheet 0.53).
+  The trail's dust (201, 172, 119) on (147, 127, 51), 1.81 to 1 (the phone 1.93).
+- TWICE TRIMMED TO STAY UNDER 3,000,000 B, said here: the strike at 95 hundredths is read and proved unlike
+  but not shown whole; the second sheet's tell and its window on the rider are not shown beside today's (the
+  tell is the second sheet's flecks in the new tone; the window is the same lay); the phone's window on the
+  rider is at 20%, the wide one's at 30%.
+- MY OWN FAULTS, on the sheet (`dev/gust3-faults.txt`), G1 to G8: G1 the dotted round is EASED, NOT GONE: the
+  hang is under the ruling's half by a wide margin and at a third of the size the eye still meets one round
+  of dashes (PICK 57 could stand nearer the half); G2 a hanging puff is the same teardrop grown faint, a ghost
+  of the dash more than dust settling; G3 at the strike's last tick about 41 in 100 of the litter is dust that
+  hangs and it is all gone on the next tick (H4, the scene builder's question: it shows MORE now); G4 a new
+  puff over one that hangs; G5 thin at the start, dusty at the end; G6 on the grass the lift reads cream more
+  than road dust; G7 the trail's lobes at 300% (F3, named and left); G8 small on the phone, under every body.
+- NOT RUN for this rev: the whole npm test, the build (a dev tool in python, a text and two pictures: no line
+  of src the game or a test reads). RUN: tsc and the quick list, below in the mail's figures.
+- NOT WIRED: no builder of the scene lists the gust or the trail.
+
 ## THE HAND-IN FOR T48: sheet 6 (the falling block's shade and rim) on main 1fe21cdc, with the four rows of the outside rides' list (Dec 5, 2026, 11:08 AM MT)
 
 - THE SHA is this commit: the child, with the four rows, of 93bc322b (the merge of main
@@ -35,6 +336,216 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
 - QUESTIONS, each with my pick, built on: (1) PICK 55: the band's gap at an unbarred gate reads
   `RING_GATE.widthL` from the floors' numbers, an import across folders: YES. (2) `ENTRY_BROAD.inGame` false
   stays the ready flag for a faint entry mark: YES. (3) `DROP.softFrom` 2: YES.
+
+## THE LAND'S DUST LIFTED TO TWO FIFTHS: the bound restated first, then the one figure (Dec 5, 2026, 9:53 AM MT)
+
+The ruling (the lead, 9:35 AM MT, on the sheet of three lifts fb2c30cd): "THE LIFT IS 0.4 (two fifths toward
+white), your pick and mine. It is the lands ONE tone for the gust and the trail both; DUST_TONE.pale is the
+one figure that moves. A LEADS RULING, to be logged by me under Decisions ... THE BOUND: YES your pick,
+restated BEFORE the figure moves and said in the commit: the dust stays warm by (red - blue) / red at least
+0.30 ... it must pass the ruled lift (0.34) with room and must still REFUSE three fifths (0.22) ... add the
+second half as its own line (at 0.6 the bound is red)."
+
+- THE BOUND FIRST: `TAN_LEAST` 0.45 to 0.30 in `tests/world/marks/dust.test.ts` and in
+  `tests/world/marks/gust-wisps.test.ts`, each saying whose word and why, BEFORE the figure moved. Two tests
+  added in dust.test.ts: the lift is the lead's two fifths; and, its own line, three fifths toward white is
+  REFUSED by the bound while two fifths passes with room on both sides (the test's own `ROOM_LEAST`, a tenth
+  of the way between the two).
+- RED FIRST, MEASURED 9:51 AM MT, the figure still a fifth: dust.test.ts and gust-wisps.test.ts 1 failed
+  ("the lift is the lead's": 0.2 is not 0.4), 14 passed of 15. The restated bound and the flour line were
+  green at a fifth, as they must be.
+- THEN THE FIGURE: `DUST_TONE.pale` 0.2 to 0.4 in `src/world/marks/numbers.ts`, and nothing else of the game.
+  Land 1's dust is now (225, 193, 149), its lit heart (252, 216, 167).
+- MY OWN MEASURE OF 0.30 (STATED, a sum by hand, no test holds the figures but the two sides): warmth at two
+  fifths 0.338 (the heart 0.337), at three fifths 0.217 (the heart 0.192); the bound turns red between lifts
+  0.46 and 0.47. It is a third of the way from the ruled lift to the flour: not too near either: 0.30 KEPT.
+- MEASURED 9:53 AM: dust, gust-wisps, gust, gust-hang and the trail's files 65 passed; tsc exit 0, ALONE; the
+  quick list 45 files, 1,319 passed, 0 failed, ALONE. NOT RUN: the whole npm test, the build.
+- NOT EDITED: the plan, the card W2. `dev/toward.mjs` still serves any other lift for a sheet.
+
+## THE GUST'S DUST HANGS BEHIND THE FRONT: red first; nothing wired; the dust still at a fifth (Dec 5, 2026, 9:50 AM MT)
+
+The order (the lead, 8:54 AM MT on sheet 10, and 9:35 AM MT: "the gusts hang first as you began it (red first,
+on the fifth: right, its tests read the dust by name)"): a puff may outlive the front's back, as a look alone,
+inside four bounds, each held by a test written red first: (1) nothing ahead of the front's leading edge;
+(2) at every tick the strongest puff inside the card's 0.4 L; (3) behind the band at most half the band's
+strength, nothing by 1.0 L behind the band's back, slowing as it falls behind; (4) no line, edge, fill, glow
+or danger colour. The card W2 is not edited; the hang is the lead's ruling, to be logged by him.
+
+- RED FIRST, MEASURED 9:38 AM MT: `tests/world/marks/gust-hang.test.ts`, 8 failed and 6 passed of 14, before
+  any line of the painter moved (`GUST.hangL`, `hangMost`, `hangOf` were not named; no dust hung). One of the
+  eight ("no part farther behind than the hang's 1.0 L") was red only because the number was not there. The
+  six green were held already: nothing ahead, the strongest in the band, hearts and straws in the band, no
+  second front, the parts' bound, nothing past the end.
+- EDITS OF THAT TEST AFTER ITS RED, each said in the file: (1) the least of hanging parts (20), the spread
+  wider than the card's depth and the far half of the hang are asked from 3 L out; at 2 L only that some dust
+  hangs (there 12 parts hang and the spread is 0.18 L: the gust is a third of a second old); (2) "as the eye
+  meets it" reads places BEHIND the band's back along each hanging part, not each part's middle (the middle of
+  a puff that has just left the band lies in the band, under the front's own litter); (3) one test ADDED with
+  the painter: no two hanging puffs touch or lap. Now 15 tests.
+- EDITS OF OLDER TESTS AFTER THE PAINTER, no bound moved, each said in its file: `gust.test.ts` (edit (9)) and
+  `gust-wisps.test.ts` ask what they asked of THE FRONT'S litter (`tests/world/marks/gust-read.ts`, new:
+  the picture less the dust that reaches behind the band's back); "nothing ahead" is still asked of every part.
+- THE PAINTER (`src/world/marks/gust.ts`): which puffs hang is settled once with the places (in the order
+  they leave the band, each against those that hang already); a hanging puff thins in the band to `hangOf` of
+  its strength, not to nothing, then falls behind slowing evenly to rest at `hangL`, thinning evenly with its
+  distance, and is capped at `hangMost` of the band's strongest of that tick. Hung dust is drawn first, under
+  the band's. Only dust hangs: no heart, no straw.
+- NUMBERS, named once in `numbers.ts` GUST: `hangL` 1 and `hangMost` 0.5 are THE RULING'S; PICK 57 `hangOf`
+  0.4 (the ruling gives the two bounds, not how the dust falls between them; the lead's mail 8:54 AM MT, (3));
+  `hangAskL` 0.03 and `sectors` 90 are ways of working. The slowing has no number of its own.
+- MEASURED 9:50 AM: the three gust files 40 passed, then with the added test gust-hang 15 passed; tsc exit 0,
+  ALONE; the quick list (tests/world/marks, standins, walls) 45 files, 1,317 passed, 0 failed, ALONE.
+  NOT RUN: the whole npm test, the build, any still or sheet of the hang (the third sheet is made on 0.4).
+- STATED, my own probes (deleted), no test holds them: 363 places, 323 puffs, of which 271 hang (52 refused:
+  within `apartL` of an earlier hanger); parts of dust behind the band at fronts 2..6: 12, 47, 81, 124, 169;
+  most parts 535 at front 6 (the bound 900 IS held by a test). Against the paints of f9652302 at fronts 0.5 to
+  6.25: of 4,137 old parts none is missing or moved, 3,579 are the same, 558 are stronger (hangers at the
+  band's back, by 0.29 at most), 1,751 parts are new (the hang).
+- A FAULT FOUND AND CURED ON THE WAY, STATED (a probe): the FIRST paint of a gust built its places in 498 ms
+  in f9652302 (every place asked against every other): a half-second hitch at the first gust of a fight. No
+  player met it: the gust is not wired. Now 68 ms (places asked by bearing; same answers), a paint about
+  0.7 ms. 68 ms is still four frames: named, not cured; it could be built at load if the scene asks.
+- WHAT A FRESH EYE MAY FAULT (to be looked at on the third sheet, not yet seen): (a) a puff lifted in the band
+  where one still hangs lies over it for a few ticks (the band's litter is not asked against the hang; asked
+  of all litter one puff in ten or fewer hung and the ring stood); (b) near the banner and with a ring that
+  empties the band the cap binds and the hang is fainter there; (c) at 2 L little hangs yet.
+
+## THE LAND'S ONE DUST AT THREE LIFTS: a sheet first, to the lead first; nothing wired, no figure of the game moved (Dec 5, 2026, 9:33 AM MT)
+
+The order (the lead, 9:22 AM MT, on the trail's second sheet f9652302): "THE SHAPE IS RIGHT ... BUT E1 IS MY
+FAULT AND IT IS NOT LEFT: ... on bare earth a dust of the earths own tone is not seen ... ORDER, a sheet
+first, nothing wired: THE LANDS ONE DUST AT THREE LIFTS toward white and lit (the fifth of today, two fifths,
+three fifths), each as the Foxs trail on the bare earth by the paving, on the palest and on the darkest place,
+AND the gusts puff beside it at the same lift, wide and upright phone at 100 percent, with 300 percent of the
+bare earth alone; the shape as built, no edge, no cast shade, no stronger round heart. I pick the lift by eye
+... Say on the sheet at which lift it begins to read as chalk or flour rather than dust."
+His other answers of that mail, kept here: Q1 (leave E1) NO; Q2 (the far end half an L short) "YOUR PICK, as
+ruled"; PICK 47 rewritten and PICK 56 YES; my point 9 (nothing tells a mark's painter the land) is "a question
+for the contract at land 2, noted for the mapper"; the gust's hang behind the front "next as you say, red
+first", its third sheet made AFTER the lift is picked and on it.
+
+- WHAT WAS BUILT: tools only, all under `src/world/marks/dev/`. `toward.mjs` (new): a plugin of the dev
+  page's server that hands `numbers.ts` with the ONE figure `DUST_TONE.pale` replaced; the file on disk is
+  not touched and still holds a fifth. `trail-still.mjs` and `gust-still.mjs` take `--toward <share>` and
+  `--only <shots>`, write the share into FACTS.json and fault if the figure was not met in the file.
+  `dust-sheet.py` (new) and `dust-faults.txt` (new). NO painter, NO number and NO test of the game moved.
+- THE STILLS: 54 (for each of the three lifts: 14 of the trail, 4 of the gust; LA1, wide and upright phone),
+  made 9:24 to 9:26 AM MT ALONE on my machine, software drawn, exit 0.
+- THE SHEET'S OWN PROOFS (the tool's lines, in `assets-src/marks/proof/dust-read.txt`): MEASURED by the
+  script: the 12 stills of a window differ, each from each (66 pairs a window; the least 2,139 px wide, the
+  trail by the wall at 0.2 against 0.4); and ONLY THE DUST MOVED: the five stills with no dust handed differ
+  between the lifts in no pixel by 6 levels or more. The places are found by the script from the puffs of
+  the palest lift and read at every lift from the same pixels.
+- THE TOOL'S FIGURES (STATED: read off stills, no test holds them), wide / upright phone:
+  lift 0.2: the dust's middle tone (198,158,92) / (193,157,91); barest earth 1.40 / 1.44 to 1; palest place
+  1.51 / 1.56; darkest 1.92 / 1.88; the gust's puff on its barest earth 1.42 / 1.44.
+  lift 0.4: (203,171,112) / (199,169,109); 1.63 / 1.67; 1.78 / 1.81; 2.28 / 2.21; gust 1.67 / 1.67.
+  lift 0.6: (208,182,132) / (205,180,127); 1.88 / 1.92; 2.07 / 2.07; 2.65 / 2.56; gust 1.94 / 1.92.
+- WHAT I SAW (both sheets looked at, the cells at their own size): at 0.2 the trail on the earth is found
+  only by looking for it; at 0.4 it is found at once and is still a warm tan; AT 0.6 IT TURNS TO FLOUR:
+  cream, as pale as the paving's stones (a probe of mine, STATED: luminance 184 of 255 against the stones'
+  182; 174 at 0.4), spilt flour on the grass, white pebbles by the body on the phone, and the gust's puffs
+  read as petals. MY PICK: 0.4.
+- MY LIST OF FAULTS (on the sheet, F1 to F7): F1 today's lift is not seen (the lead's E1); F2 on a paving
+  stone the trail is weak at every lift but 0.6; F3 the lift shows the lap of two lobes as a paler lens
+  (weak at 0.4, plain at 0.6); F4 the gust's puffs turn to petals at 0.6; F5 one tone is stronger on grass
+  than on earth; F6 the phone's barest earth is half grass; F7 a stand-in body, stills only.
+- A BOUND THAT MUST MOVE WITH THE PICK, said before it is built round: `tests/world/marks/dust.test.ts`
+  l.26 `TAN_LEAST = 0.45` holds the dust warm by (red - blue) / red. The road's tan a fifth toward white
+  stands at 0.47; at two fifths 0.34; at three fifths 0.22. So ANY lift over about a quarter is red on that
+  line as it stands. My pick when the lift is ruled: the bound is restated from the ruling (the dust warmer
+  than grey by a named least that the ruled lift meets with room, and still redder than blue channel for
+  channel), edited BEFORE the figure moves and said in the file.
+- MEASURED on this tree, each ALONE: tsc exit 0 (9:31 AM MT); the quick list (`npx vitest run
+  tests/world/marks tests/scenes/level/standins.test.ts tests/world/floors/walls.test.ts`) 44 files, 1,301
+  passed, 0 failed, 0 skipped (9:32 AM MT).
+- NOT RUN: the whole `npm test`; `npm run build` (no source of the game moved in this rev; they ride the
+  T48 hand-in). NOT DONE: the gust's hang (next, red first); the gust's third sheet (after the pick).
+
+## ONE DUST FOR A LAND, AND THE FOX'S TRAIL DRAWN OUT: red first; the second sheet, to the lead first; nothing wired (Dec 5, 2026, 9:20 AM MT)
+
+The rulings (the lead, 8:54 AM MT): (b) "YES, ONE DUST TONE FOR A LAND, read from that lands road and named
+once in your numbers (land 1 the tan of this sheet; lands 2 to 8 when their floors are built), for the gust,
+the Foxs trail and any dust your painter raises from the ground at a blow. NOT yours to retone: a painted
+frame of the effects painters pack"; (B) the trail "AS BUILT IT IS NOT TAKEN ... (1) THE TONE: the lands dust
+tan as the gusts. (2) THE SHAPE: each puff low and broad and DRAWN OUT ALONG THE PATHS WAY ... (3) YOUR D3
+CURE: YES ... (4) ... still first ... (5) ... no edge. (6) D5 and D7: left as they are and named. THE HAND-IN:
+a second sheet first".
+
+ONE REV FOR THE TWO, and why: the tone's test forbids the trail's own tones and its cast shade, which the
+old painter read; so the tone and the shape could not be two green revs.
+
+- RED FIRST, both before any paint. `tests/world/marks/dust.test.ts` (new, 5 tests): MEASURED 9:06 AM MT,
+  5 failed, 0 passed. `tests/world/marks/trail.test.ts` (rewritten in part, 17 tests; the old cast-shade
+  block taken out): MEASURED 9:08 AM MT, 9 failed, 8 passed. After the build, MEASURED 9:11 AM MT: the
+  two with the gust's two files 48 of 48.
+- EVERY EDIT OF A TEST AFTER ITS RED, each said in the file too:
+  (1) trail.test.ts, "every puff away from its two ends lies where it lay": its zone of "away from the
+  ends" read the WHOLE spacing of the puffs; with the spacing I then picked (0.6 L) no part was left to
+  hold at 23 strides ("expected 0 to be greater than 0"). It now reads HALF the spacing, which is what the
+  painter needs: it holds MORE of the dust still than before, not less.
+  (2) gust.test.ts and gust-wisps.test.ts: the gust's two dust tones are read as the land's
+  (`landDust('LA1')`) where they were `GUST.dust` and `GUST.light`; in gust-wisps the two lines that held
+  the gust's tones apart from the TRAIL's own (which are gone) are taken out and its title says "the
+  land's one dust". No bound of the gust moved; the gust paints as it did (the tones are the same two).
+  (3) Stamps: I wrote two times ahead of the clock again (9:10 for 9:08, 9:13 for 9:10, 9:12 for 9:11)
+  and set each to the clock's.
+- WHEN A PICK FAILED A BOUND I CHANGED THE PICK: the share of the path under dust came to 0.81 against
+  the bound's 0.8 with a puff every 0.5 L; the spacing is 0.6 L now (`TRAIL.everyL`), the bound untouched.
+- (b) `numbers.ts`: `LAND_DUST` (land 1 alone: `road` the take's tan, `dust` that a fifth toward white,
+  `light` that lit by 1.12: PICK 54's figures, moved, named ONCE as `DUST_TONE`), `landDust(land?)`.
+  The gust (gust.ts) and the trail (trail.ts) read it; `GUST.road/dust/light/dustPale/heartLift` and the
+  trail's three tones are gone. PICK 48 IS TAKEN OUT. PICK 56 (new): for a land whose road is not read
+  yet, `landDust` answers land 1's and never throws. NOT DONE, a question for the contract when land 2's
+  floor is built: nothing tells a mark's painter the land (no item, no sink); the painters ask with none.
+  ANY DUST MY PAINTER RAISES AT A BLOW: it raises none. The blow's dust is the pack's frame
+  `fx-steel/dust-2`, the effects painter's: it stays as it is.
+- (B)(2) THE SHAPE (`trail.ts`, PICK 47 rewritten in numbers.ts): a puff is 3 lobes (a small one 2) strung
+  along the path, each a filled round with its long way the path's at its own place (within 8 degrees),
+  0.4 to 0.52 L the whole puff, its breadth 0.4 to 0.44 of its length, the lobes of unlike lengths, lapping
+  unevenly, one weak paler heart; no lobe in another about one middle, no cast shade, no edge. Where the
+  path bends under a lobe it is laid smaller or not at all. Tests hold: every lobe half again as long as
+  broad at the least, its way within 15 degrees of the path's; 8 or more unlike lengths; no two of a tone
+  on one middle; NO PLACE OF A PART'S RIM farther from the path's line than `TRAIL.offMostL` 0.26 L, and
+  that no more than `rider_body_radius_L`.
+- (B)(3) THE ENDS THIN (`TRAIL.thinL` 0.5 L, the ruling's half L): at the far end a puff is at nothing
+  where it first can lie and whole half an L farther in; a loose fleck from nothing at the end itself. At
+  the near end the same from where a puff goes to the Runner's body's rim. Tests hold: a part that was not
+  there a stride before is faint; no part grows by more than a stride's share; nothing outside the
+  Runner's body is thinned (l.178).
+- STRENGTHS, MY FIGURES AFTER TWO LOOKS (STATED, by eye): the first try (lobes 0.36, heart 0.3) was all
+  but unseen on earth; they are `lobeAlpha` 0.5 (the test's most) and `heartAlpha` 0.45.
+- THE SECOND SHEETS, made 9:16 to 9:18 AM MT, LOOKED AT, each under 3,000,000 B:
+  `assets-src/marks/proof/Dusk Knight - Marks Fox dust trail second sheet wide on main 5c604899 - 2524x1770.png`
+  (1,248,353 B) and `... second sheet upright phone on main 5c604899 - 3682x1770.png` (1,623,158 B); the
+  tool's lines in `trail2-read.txt`. Tool `src/world/marks/dev/trail2-sheet.py`; my faults
+  `dev/trail2-faults.txt` (E1 to E8). MEASURED BY THE TOOL BEFORE IT WRITES: the 10 stills of each window
+  (the second look's 9 and the first look's trail) differ each from each, 45 pairs; the two looks are of
+  one moment (the same places; their stills with no trail differ in no pixel by 6 levels or more: 1,590
+  and 2,494 px by 1 of 255); the dust lies still (0 px differ about the trail's middle 20 strides later).
+  THE TOOL'S FIGURES OFF THE STILLS (STATED, no test holds them), wide then upright phone: the dust's
+  middle tone (198, 160, 95) and (193, 159, 93), the first look's (176, 150, 114) and (186, 169, 135); a
+  puff's long way against its broad way 2.78 and 2.56 the middle one (the first look 1.11 and 1.21);
+  farthest pixel 0.14 L from a place of the path; the palest place 1.51:1 and 1.56:1, the darkest 1.92:1
+  and 1.88:1; the last eighth of the path 1.13:1 and 1.19:1.
+- WHAT A FRESH EYE WOULD FAULT (no number given: rule 6), the two that matter: E1, ON BARE EARTH THE
+  LAND'S DUST IS THE FLOOR'S OWN TONE: the stretch of the trail over the earth by the paving is all but
+  unseen at 100 percent; E2, THE THINNED END is where the card sends the rider ("to the trail's end",
+  l.177) and it is now the faintest half L: the trail reads about half an L short. Then E3 (flat ovals
+  with hard rims at 300 percent), E4 (slivers on the bend read as dashes), E5 to E8 on the sheet.
+- NOT MADE AGAIN: the first look's stills are the first sheet's own, kept in out/work/marks/trail1.
+- MEASURED, each ALONE: tsc 0 (9:19 AM MT); the quick list (tests/world/marks,
+  tests/scenes/level/standins.test.ts, tests/world/floors/walls.test.ts) 44 files, 1,301 passed, 0 failed,
+  0 skipped (9:19 AM MT). NOT RUN: the whole npm test, the build (they ride the T48 hand-in).
+- Disk: deleted out/work/marks/entry2 and barrel (380 MB); free 4.4 GB before the stills.
+
+THE LEAD'S CORRECTION OF 9:03 AM MT ON THE BLOCK (for the section below): the landed block's picture is THE
+FLOORS' BUILDER'S (WALLS 12, take 11, ordered built for T48), not the effects painter's. "ROUND STANDS for
+your shade now; once the chunk is in land 1s pack, ONE strip from you of the shade drawn from the chunks own
+foot outline beside the round one, wide and upright phone at 100 percent, and I pick." OWED BY ME THEN: that
+strip. The block in the air has no picture of its own (the lead's pick, asked of the scene: the floors' chunk
+laid coming down over the strike's 9 ticks with my shade under it).
 
 ## THE FALLING BLOCK'S SHADOW: THE DEEPER SHADE AND THE RIM THAT FIRMS; red first; rides T48 (Dec 5, 2026, 9:03 AM MT)
 

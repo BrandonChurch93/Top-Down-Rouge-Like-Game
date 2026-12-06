@@ -56,8 +56,7 @@ import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
-import { TouchStick, stickZoneTop } from './inputs/touch';
-import { touchStickRadiusPt } from './open';
+import { playerStick, stickZoneTop } from './inputs/touch';
 import { TapWatch } from './inputs/tap';
 import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
@@ -103,6 +102,11 @@ export interface AppGame extends Game {
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
   handLimitSteps(): number;
+  /**
+   * The touch stick as it stands, for a check on the built page: its radius in the canvas's px (the player's
+   * size of it), its middle (null with no finger on it) and the steer it reads.
+   */
+  stick(): { reachPx: number; middle: { x: number; y: number } | null; steer: { x: number; y: number } };
   /**
    * For a check that rides a fight of each kind of the boss's bar (src/ui/hud-top.ts, `BarKind`): the first fight
    * of the plan's levels that shows the kind, in the data's order, as the level's id, the fight's place in the
@@ -222,7 +226,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const focus = new Focus();
   const keys = new KeySteer();
   const pad = new PadReader();
-  const stick = new TouchStick(1);
+  // The stick reads the player's own rows of it (the Settings' Controls), not the data's start.
+  const stick = playerStick((name) => core.store.setting(name));
   const ringColor = parsePaint(styles.focus_ring.gold)!.color;
   let stage: Stage | null = null;
   let composed: Composed | null = null;
@@ -366,8 +371,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The field's numbers take their two sizes by the window's family, which the app knows and the scene does not.
     // The fourth argument of the scene's contract (src/contracts/level-scene.ts): absent, the scene draws by its own two sizes.
     scene.resize(win.width, win.height, win.deviceScale, fieldNumbersPt(lay));
-    const radius = touchStickRadiusPt() * lay.scale;
-    stick.setReach(radius * win.deviceScale);
+    stick.fit(lay.scale * win.deviceScale);
   }
 
   /** The form of the two plates (the kit's recovery panel) for the window's family and the Text size, when it has come; asked for when it has not. */
@@ -456,7 +460,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (held === null) owed = true;
       return held;
     };
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view(), core.flashing());
     // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
     // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);
@@ -497,7 +501,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
-      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cuedOf(scene as NamesCued)));
+      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cuedOf(scene as NamesCued), cut));
       if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row));
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
@@ -792,6 +796,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
     if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
+      // The size is the one that stands as the finger lands: a row of Controls set since the window was last fitted counts.
+      stick.fit(core.layout().scale * win.deviceScale);
       stick.begin(e.pointerId, p.x, p.y, { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 });
       core.steer(0, 0);
     }
@@ -1030,7 +1036,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       screens: [
         { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
         ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
-        { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there. On a card of the hand the mount\'s line ("Your mount gains ...") is not shown.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts; the rules tell the mount\'s next stage for a card not yet picked.' },
+        { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts.' },
         ...failedPacks(world.report()),
         ...kit.faults().map((address) => ({ id: 'ui.kit.file', what: `A file of the kit did not load, and what it paints is drawn as its stand-in: ${address}`, endsWhen: 'The file loads from the built site.' })),
         { id: 'ui.marks', what: `The two marks of a PlayStation controller's caps (${CODE_MARKS.cross} and ${CODE_MARKS.ring}) are in no face of the plan: each is drawn by code in its cap, a ring and a cross of squares (src/ui/compose.ts, CODE_MARKS).`, endsWhen: 'The kit\'s cut caps bear the marks.' },
@@ -1044,6 +1050,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
+    stick: () => ({ reachPx: stick.reach(), middle: stick.middle(), steer: stick.steer() }),
     ruleLands() {
       return core.data.tables.levels.filter((land) => hasRule(land.number)).map((land) => ({
         land: land.number, level: levelId({ land: land.number, level: land.levels[0]!.level }), moment: ruleMoment(land.number), key: ruleKey(land.number), stay: ruleStayTicks(),

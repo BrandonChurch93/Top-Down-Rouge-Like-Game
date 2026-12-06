@@ -9,8 +9,8 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, blastStrays, buildData, buildModules, createSim, firstHit, firstRideStart, hashState, killKind, moveRound,
-  resumeSim, solidGap, solidsOf, stubModules, ticksOf,
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, fieldZoomStart, firstHit, firstRideStart, hashState, killKind, moveRound,
+  resumeSim, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -299,6 +299,12 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
     if (!(enemy.radius > 0) || !(enemy.hurtRadius > 0)) faults.push(`enemy ${enemy.id} (${enemy.body}) has the radius ${enemy.radius} and the hurt radius ${enemy.hurtRadius}`);
   }
   if (live && worldTick) for (const hazard of state.hazards) if (hazard.phase === 'spent') faults.push(`hazard ${hazard.id} (${hazard.attack}) is spent and still in the list after the clean-up`);
+  // T49, Hazard.flown: a shot's way flown is a number, never under nought.
+  for (const hazard of state.hazards) if (shotStrays(hazard)) faults.push(`hazard ${hazard.id} (${hazard.attack}) says a way flown of ${String(hazard.flown)}`);
+  // T49, Barrier.from: a barrier was raised at or before this tick and before its own end.
+  for (const barrier of state.field.barriers ?? []) if (barrierStrays(barrier, state.clock.tick)) faults.push(`barrier ${barrier.id} says it was raised at tick ${String(barrier.from)}, at the world tick ${state.clock.tick}, with its end at ${barrier.until}`);
+  // T49, BossFight.entryMarks: a call's marks hold a point and their ticks never run backwards.
+  if (entryMarksStray(state.boss)) faults.push(`the fight's entry marks stray: ${state.boss!.entryMarks!.marks.length} points, from ${state.boss!.entryMarks!.from}, live at ${state.boss!.entryMarks!.liveAt}, end at ${state.boss!.entryMarks!.endAt}`);
   // The contract's revision 1: state.departed holds the last tick's leavings and this one's, in the order they left.
   let leftAt = state.clock.tick - 1;
   for (const d of state.departed) {
@@ -317,6 +323,12 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   for (const [name, left] of Object.entries(state.charges)) if (!whole(left)) faults.push(`the charge ${name} is ${left}`);
   if (state.gold.collected < 0 || state.gold.banked < 0) faults.push(`gold: ${state.gold.collected} collected, ${state.gold.banked} banked`);
   if (!(state.view.w > 0) || !(state.view.h > 0)) faults.push(`the view is ${state.view.w} by ${state.view.h}`);
+  // The field zoom (the lead's order of Dec 5, 2026, 1:06 PM MT): the sides shown are the base's times the
+  // zoom that stands, and no tick shows a view closer than the ride's start value.
+  if (state.view.w !== state.view.base.w * state.view.zoom || state.view.h !== state.view.base.h * state.view.zoom) {
+    faults.push(`the view is ${state.view.w} by ${state.view.h}, not its base ${state.view.base.w} by ${state.view.base.h} times its zoom ${state.view.zoom}`);
+  }
+  if (state.view.zoom < fieldZoomStart(state.meta.start, data)) faults.push(`the view's zoom ${state.view.zoom} is closer than the ride's start value ${fieldZoomStart(state.meta.start, data)}`);
 
   // No ordinary body farther outside the field than the plan allows.
   if (worldTick && live) {
@@ -350,6 +362,8 @@ export function eventFaults(events: readonly SimEvent[], state: State): string[]
     if (!whole(event.tick) || event.tick > state.clock.tick) faults.push(`the event ${event.type} carries the tick ${event.tick} at the world tick ${state.clock.tick}`);
     const plain = notPlain(event, `event ${event.type}`, []);
     if (plain !== null) faults.push(`not plain data: ${plain}`);
+    // T49, the end's own word: a barrier that is told as ended stands in the list no longer.
+    if (event.type === 'barrierEnded' && event.tick === state.clock.tick && (state.field.barriers ?? []).some((b) => b.id === event.id)) faults.push(`barrierEnded (${event.how}) names barrier ${event.id}, which still stands`);
   }
   return faults;
 }
