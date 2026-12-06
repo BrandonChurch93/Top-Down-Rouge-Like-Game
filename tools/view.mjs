@@ -47,7 +47,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
-import { SCROLLS, turnedWords, windowNames, windowsAsked } from './lib/game-page.mjs';
+import { afterEndSaid, SCROLLS, turnedWords, windowNames, windowsAsked } from './lib/game-page.mjs';
 import { committedReplayFiles, configWindows, isCommitted, CONFIG } from './lib/views-read.mjs';
 import { countLine, judgedRows, judgedText } from './lib/judged-list.mjs';
 import { JUDGED_DIR, isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
@@ -254,7 +254,7 @@ async function write(a, cfg, ask, rules, hz, found, since) {
   for (const r of results) {
     if (r.fault) { console.log(`view:   FAIL  ${r.name} (${r.window}): ${r.fault}`); continue; }
     const own = `; Flashing ${r.flashing}${r.flashingTold === null ? ' (asked; the page does not say what the scene was told)' : ' (the scene was told so)'}${r.ownWindow ? '' : `; NOT this window's own replay: the field's edges are the recording window's`}`;
-    if (r.kind === 'still') console.log(`view:   still ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; step ${r.step} (world tick ${r.run.tick}, second ${r.second.toFixed(2)}), the screen ${r.screen.id}/${r.screen.moment}, ${proofWords(r)}${turnedWords(r)}${Number.isInteger(r.afterEnd) ? `, ${r.afterEnd} calls of the loop after the ride's last step${r.endSha256 ? ` (the picture at the step itself is another: ${r.endSha256.slice(0, 12)})` : ''}` : ''}; cost ${seconds(r.seconds)}${own}`);
+    if (r.kind === 'still') console.log(`view:   still ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; step ${r.step} (world tick ${r.run.tick}, second ${r.second.toFixed(2)}), the screen ${r.screen.id}/${r.screen.moment}, ${proofWords(r)}${turnedWords(r)}${afterEndSaid(r)}; cost ${seconds(r.seconds)}${own}`);
     else console.log(`view:   clip  ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${r.pictures} pictures at ${r.fps} a second (${r.lengthSeconds} s), steps ${r.firstStep} to ${r.lastStep} (world ticks ${r.firstTick} to ${r.lastTick}), ${proofWords(r)}; cost ${seconds(r.seconds)} (${seconds(r.picturesSeconds / r.pictures)} a picture)${own}`);
   }
   writeJson(`${ask.out}/view.json`, record({

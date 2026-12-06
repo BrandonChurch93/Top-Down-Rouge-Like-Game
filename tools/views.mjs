@@ -28,7 +28,7 @@ import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
-import { SCROLLS, call, keepStill, openGamePage, sha256, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
+import { SCROLLS, afterEndSaid, call, keepStill, openGamePage, sha256, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import {
@@ -422,7 +422,7 @@ export async function main(a = args()) {
   const pass = results.length > 0 && written.length === results.length;
   for (const r of results) {
     if (r.fault) console.log(`views:   FAIL  ${r.name}${r.window ? ` (${r.window})` : ''}: ${r.fault}`);
-    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
+    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}${afterEndSaid(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
     else console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; the screen ${r.screen.id}/${r.screen.moment}`);
   }
   writeJson(`${out}/views.json`, record({ made: mt(), unit, from: where, trial, stepHz: hz, clipFps: fps, encoder, browser: launched?.version ?? null, drawing: launched?.drawing ?? null, pass, views: results }));

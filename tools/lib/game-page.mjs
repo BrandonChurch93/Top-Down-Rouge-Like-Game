@@ -175,3 +175,6 @@ export async function turnBack(hand, turned) {
 
 /** A still's record in words, where its list was turned: how far, in how many turns, and the picture it was before. */
 export const turnedWords = (r) => (typeof r.scroll === 'string' ? `; its list turned to its ${r.scroll} by ${r.turns} ${r.turns === 1 ? 'turn' : 'turns'} of the wheel at the window's middle (the picture before the wheel: sha256 ${String(r.plainSha256).slice(0, 12)})` : '');
+
+/** A still's record in words, where it stands some calls of the loop after its ride's last step: how many, and the picture of the step itself it was held against. */
+export const afterEndSaid = (r) => (Number.isInteger(r.afterEnd) ? `; ${r.afterEnd} ${r.afterEnd === 1 ? 'call' : 'calls'} of the loop after the ride's last step, in the death moment${typeof r.endSha256 === 'string' ? ` (the picture of the step itself is another: sha256 ${r.endSha256.slice(0, 12)})` : ''}` : '');
