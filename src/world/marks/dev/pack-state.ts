@@ -234,6 +234,10 @@ export interface Asked {
   stone?: boolean;
   part?: boolean;
   reduce?: boolean;
+  /** Of the lay `sweep`, read by the page (dev/sweep-hand.ts): the look of the strike asked by name, `kept` or `crossed` (numbers.ts, SWEEP.asKept); left out, the lever's. */
+  strike?: 'kept' | 'crossed';
+  /** Read by the page: true, the picture is held still (the player's Screen shake handed as none, as dev/cut.ts: a strike that hits the rider shakes and rolls the picture, and a sheet that sets a tell beside a strike at one box needs both where the state holds them); left out, the scene's own. */
+  still?: boolean;
   /**
    * Of the lay `teeth` alone (dev/teeth-lay.ts: Castellan Vane's V3 Pike Wall, its two rows across the gate
    * line with nothing else of danger; the rider stands in the gap; `marks` 'tell' at the `share` of its tell
