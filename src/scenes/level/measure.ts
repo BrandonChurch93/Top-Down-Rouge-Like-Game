@@ -20,9 +20,12 @@ const DIGIT = /^d[0-9]$/;
 
 class Top implements WorldSink {
   top = 0;
+  /** How far under the place the lowest part reaches (lowUnder). */
+  low = 0;
 
   add(shape: WorldShape, _x: number, y: number, _sx: number, sy: number): void {
     this.reach(y - Math.abs(sy) * over(shape));
+    this.reach(y + Math.abs(sy) * over(shape));
   }
 
   picture(_frame: string, _x: number, y: number, _sx: number, sy: number, _rot: number, _tint: number, _alpha: number, _ax?: number, ay?: number): void {
@@ -30,11 +33,13 @@ class Top implements WorldSink {
     // negative height), the rest of it does. With no anchor handed the middle is taken.
     const share = ay ?? 0.5;
     this.reach(y - Math.abs(sy) * (sy < 0 ? 1 - share : share));
+    this.reach(y + Math.abs(sy) * (sy < 0 ? share : 1 - share));
   }
 
   private reach(y: number): void {
-    // y runs down the screen: the highest part has the least y.
+    // y runs down the screen: the highest part has the least y, the lowest the greatest.
     if (-y > this.top) this.top = -y;
+    if (y > this.low) this.low = y;
   }
 }
 
@@ -165,6 +170,19 @@ export function topOver(painter: WorldPainter, it: DrawItem): number {
   sink.top = 0;
   painter(asWorldItem(it), sink);
   return sink.top;
+}
+
+/**
+ * How far UNDER the item's place the lowest part reaches that `painter` lays for it, in L; 0 where it lays
+ * nothing, or nothing under the place. As topOver: the item is laid at (0, 0) and is the caller's to fill; a
+ * turned part is measured as if it were not turned. For a health mark's lower edge (model.ts).
+ */
+export function lowUnder(painter: WorldPainter, it: DrawItem): number {
+  it.x = 0;
+  it.y = 0;
+  sink.low = 0;
+  painter(asWorldItem(it), sink);
+  return sink.low;
 }
 
 /**

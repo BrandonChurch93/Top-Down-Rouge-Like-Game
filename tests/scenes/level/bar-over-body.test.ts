@@ -7,11 +7,14 @@
 // point 5): a blade or a whip raised in one key of one attack. He walks and stands far under that.
 // WHAT IS HELD HERE, on the stored ride of land 1 with the real painters of the bodies and of the mark and the
 // packs as they are committed, at every step an elite's bar is listed:
-//  - the mark's lower edge is never nearer his body AS DRAWN IN THAT PICTURE than the mark's own gap (so the
-//    cure of BUILD-37 stands: the bar lies on no raised weapon);
-//  - while he walks and stands the mark's lower edge is, at the top of his stride, exactly that gap over him;
-//  - the bar holds still: it is at its rest, or it is pushed up by a body drawn higher than he walks, right
-//    over that body, and nothing else moves it;
+//  - the mark's lower edge is over his body AS DRAWN IN THAT PICTURE, always, by the width of the mark's own
+//    dark rim or more and by more than a device pixel (so the cure of BUILD-37 stands: the bar lies on no
+//    raised weapon);
+//  - while he walks and stands the mark's lower edge is, at the top of his stride, the mark's own gap over
+//    him or less, and never as near as a device pixel;
+//  - the bar holds still while he does nothing: every picture of his walk and his rest at one view has it at
+//    one height; it leaves that height only where a pose is drawn up to it, and stands then exactly its gap
+//    over him as drawn;
 //  - the gap is a few pixels of the window: more than one, less than the mark is tall.
 // AT EVERY VIEW (the ruling's own words; the rule reads the view, so one test more at the closer view): the
 // demo state's elites in the three windows of Phase 1, at the window itself and at the data's
@@ -24,7 +27,7 @@ import { settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, ticksOf } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import type { ReplayFile } from '../../../src/sim/index';
-import { paintedHealthBarLiftOver } from '../../../src/scenes/level/bodies';
+import { paintedHealthBarLiftOver, paintedHealthBarRim } from '../../../src/scenes/level/bodies';
 import { ELITE_FORMS, bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
@@ -95,7 +98,8 @@ describe('the small health bar over a painted body', () => {
 
   it('on the stored ride of land 1: an elite\'s bar is never on his body as drawn, sits its own gap over him at the top of his stride, holds still while he walks, and is moved by nothing but a body drawn higher', () => {
     const file = JSON.parse(readFileSync(RIDE, 'utf8')) as ReplayFile;
-    const sim = createSim(file.start, file.seed, file.capRow, buildModules());
+    // Not about the view: the ride is laid at the window itself, by name, as it was recorded (the lead's rule of Dec 5, 2026, 7:56 PM MT).
+    const sim = createSim({ ...file.start, fieldZoomStart: ZOOM_NONE }, file.seed, file.capRow, buildModules());
     const byTick = new Map<number, ReplayFile['inputs']>();
     for (const input of file.inputs) {
       const list = byTick.get(input.tick);
@@ -152,16 +156,21 @@ describe('the small health bar over a painted body', () => {
       const walking = elite.steps.filter((s) => s.walks);
       for (const s of elite.steps) {
         expect(s.half, name).toBeCloseTo(half, 9);
-        // Never on his body as drawn: the cure of BUILD-37 stands.
-        expect(s.over, name).toBeGreaterThan(gap - SAME);
+        // Never on his body as drawn, nor nearer than the mark's own dark rim is wide: the cure of BUILD-37 stands.
+        expect(s.over, `${name}, step ${s.step}`).toBeGreaterThan(paintedHealthBarRim(elite.radius) - SAME);
+        expect(s.over / s.pixelL, `${name}, step ${s.step}`).toBeGreaterThan(1);
         // A few pixels of the window: more than one, less than the mark is tall.
         expect(gap / s.pixelL, name).toBeGreaterThan(1);
         expect(gap, name).toBeLessThan(half * 2);
       }
       if (walking.length < WALKED) continue;
-      // RED before this row: he walked most of a body under his bar. At the top of his stride the mark is its gap over him.
-      expect(Math.min(...walking.map((s) => s.over)), `${name}: the least the mark stands over him as he walks`).toBeCloseTo(gap, 6);
-      // It holds still: among the pictures of one pixel (one view) the bar is at its rest, or right over a body drawn higher.
+      // RED before this row: he walked most of a body under his bar. At the top of his stride the mark is about its
+      // gap over him (his rest is measured on a body of no id at whole steps, and the painters shift a stride by
+      // the id): nearer than the mark is tall, and never as near as a device pixel.
+      const least = walking.reduce((a, b) => (b.over < a.over ? b : a));
+      expect(least.over, `${name}: the least the mark stands over him as he walks`).toBeLessThan(half * 2);
+      expect(least.over / least.pixelL, `${name}: the least the mark stands over him as he walks, in device pixels`).toBeGreaterThan(1);
+      // It holds still: among the pictures of one pixel (one view) the bar is at its rest, or right over a body drawn up to it.
       const views = new Map<number, Seen[]>();
       for (const s of elite.steps) views.set(s.pixelL, [...(views.get(s.pixelL) ?? []), s]);
       const most = [...views.values()].reduce((a, b) => (b.length > a.length ? b : a));
@@ -175,12 +184,14 @@ describe('the small health bar over a painted body', () => {
           pushed++;
           if (!highest || s.lift > highest.lift) highest = s;
           expect(s.over, `${name}: a bar off its rest is right over the body that pushed it`).toBeCloseTo(gap, 6);
+          // Only a pose moves it: no picture of his walk or his rest.
+          expect(s.walks, `${name}, step ${s.step}: the bar left its rest while he did nothing`).toBe(false);
         }
       }
       if (process.env['BAR_SAY']) {
         const px = (l: number, s: Seen): string => (l / s.pixelL).toFixed(1);
         const far = walking.reduce((a, b) => (b.over > a.over ? b : a)), near = walking.reduce((a, b) => (b.over < a.over ? b : a));
-        said.push(`${name}: radius ${elite.radius} L, ${elite.steps.length} steps (${walking.length} walking, acts ${[...elite.acts].join('/')}), ${views.size} views; gap ${gap.toFixed(3)} L; walking the mark stands ${px(near.over, near)} to ${px(far.over, far)} px over him (steps ${near.step} and ${far.step}); pushed off its rest on ${pushed} steps${highest ? `, the most ${px(highest.lift - Math.min(...elite.steps.map((s) => s.lift)), highest)} px at step ${highest.step}` : ''}`);
+        said.push(`${name}: radius ${elite.radius} L, ${elite.steps.length} steps (${walking.length} walking, acts ${[...elite.acts].join('/')}), ${views.size} views; gap ${gap.toFixed(3)} L; walking the mark stands ${px(near.over, near)} to ${px(far.over, far)} px over him (steps ${near.step} and ${far.step}); nearest of all steps ${px(Math.min(...elite.steps.map((s) => s.over)), near)} px; pushed off its rest on ${pushed} steps${highest ? `, the most ${px(highest.lift - Math.min(...elite.steps.map((s) => s.lift)), highest)} px at step ${highest.step}` : ''}`);
       }
     }
     if (said.length > 0) console.log(said.join('\n'));
@@ -216,7 +227,8 @@ describe('the small health bar over a painted body', () => {
           expect(drawn.pictures, where).toBeGreaterThan(0);
           expect(mark.pictures, where).toBeGreaterThan(0);
           const gap = paintedHealthBarLiftOver(0, e.radius) - (mark.low - bar.y);
-          expect(drawn.top - mark.low, where).toBeGreaterThan(gap - SAME);
+          expect(drawn.top - mark.low, where).toBeGreaterThan(paintedHealthBarRim(e.radius) - SAME);
+          expect((drawn.top - mark.low) / pixelL, where).toBeGreaterThan(1);
           // Not a body over his head: the mark's lower edge is nearer his top than he is tall.
           expect(drawn.top - mark.low, where).toBeLessThan(drawn.low - drawn.top);
           expect(gap / pixelL, where).toBeGreaterThan(1);
@@ -229,6 +241,7 @@ describe('the small health bar over a painted body', () => {
         // They walk a second of the rules, a step a picture (the loop's bound): at the top of his stride each is
         // the mark's gap under his bar and no farther. RED before this row at both views: most of a body.
         const least = new Map<number, number>();
+        const lifts = new Map<number, number>();
         for (let t = 0; t < WALKED; t++) {
           for (const e of dev.state.enemies) if (!e.gone && ELITE_FORMS.includes(e.form)) e.vel = { x: e.radius, y: 0 };
           dev.state.clock.tick++;
@@ -241,6 +254,10 @@ describe('the small health bar over a painted body', () => {
             if (!bar || !body || !ELITE_FORMS.includes(e.form)) continue;
             const over = laid(body, then, pixelL).top - laid(bar, then, pixelL).low;
             least.set(e.id, Math.min(least.get(e.id) ?? Infinity, over));
+            // The bar holds still over his walk: one height over his feet in every picture of the second.
+            const lift = body.y - bar.y;
+            expect(lift, `${name}, view ${zoom}, ${body.look}, step ${t}`).toBeCloseTo(lifts.get(e.id) ?? lift, 9);
+            lifts.set(e.id, lift);
           }
         }
         expect(least.size, `${name}, view ${zoom}`).toBeGreaterThan(1);
@@ -248,10 +265,12 @@ describe('the small health bar over a painted body', () => {
           const e = dev.state.enemies.find((b) => b.id === id)!;
           const where = `${name}, view ${zoom}, ${bodyLook(e.body).id}: the least the mark stands over him in a second of his walk`;
           const gap = paintedHealthBarLiftOver(0, e.radius) - half(e.radius);
-          // The gap, and less than one device pixel more: his rest is measured on a body of no id, whose stride
-          // may stand a part of a step off this body's (the painters shift a body's stride by its id).
-          expect(over, where).toBeGreaterThan(gap - SAME);
-          expect(over - gap, where).toBeLessThan(pixelL);
+          // About the gap: nearer than the mark is tall and more than a device pixel. His rest is measured on a body
+          // of no id at whole steps, and this body's stride may peak a part of a step off it (the painters shift a
+          // stride by the id).
+          expect(gap, where).toBeGreaterThan(0);
+          expect(over, where).toBeLessThan(half(e.radius) * 2);
+          expect(over / pixelL, where).toBeGreaterThan(1);
         }
       }
       // One length of the ground at both views: a share of the body's radius, the same for every elite.

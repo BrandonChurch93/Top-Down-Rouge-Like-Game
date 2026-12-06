@@ -71,6 +71,16 @@ export function paintedHealthBarLiftOver(topL: number, r: number): number {
   return topL + tall + (tall * RATIO.hpBackTall) / 2;
 }
 
+/**
+ * How wide the dark back of a painted body's health mark stands past its fill, over it and under it, in L:
+ * half the back's height less half the fill's. The nearest a body is let be drawn to its mark's lower edge
+ * before the mark is lifted over it (model.ts, the health marks).
+ */
+export function paintedHealthBarRim(r: number): number {
+  const tall = r * RATIO.hpTall;
+  return (tall * RATIO.hpBackTall - tall) / 2;
+}
+
 /** From the middle of a painted body's health mark to its top, dark back and all (in L). */
 export function paintedHealthBarHalf(r: number): number {
   return (r * RATIO.hpTall * RATIO.hpBackTall) / 2;
