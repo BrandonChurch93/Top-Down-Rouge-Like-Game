@@ -1,4 +1,5 @@
-// ADDENDUM 042 (the lead's order of Dec 6, 2026, 8:36 AM MT, in his words): "AT A LEVEL'S START THE KNIGHT
+// ADDENDUM 042 (kit/addenda/042-no-hurt-before-the-first-steer.md, its eight rules; before it was written,
+// the lead's order of Dec 6, 2026, 8:36 AM MT, in his words): "AT A LEVEL'S START THE KNIGHT
 // TAKES NO HURT UNTIL HE FIRST STEERS, OR UNTIL teach_ride_caption_s (5.0 s, the datum that stands; no number
 // is added or moved) IS OUT, WHICHEVER IS FIRST." The edges as he ruled them:
 //  (1) "'steers' is the first step of the game's clock on which the ride's input carries a move that is not
@@ -9,6 +10,13 @@
 //      strike still plays and spends its cooldown";
 //  (4) "nothing is shown for it (no aura, no word)";
 //  (5) "it must be undone by one line (one flag read in one place)".
+// The addendum's rules say the same and more: rule 2, "not after a hand or a chest (which keep their own
+// `overlay_safety_s`). A level begun anew ... is a new level and has its window"; rule 3, "It does not start
+// `safety_after_hit_s`: when the window ends, the next hit lands as any first hit"; rule 4, "the bodies do
+// not let him through (the passing through bodies belongs to the grace after a hit ... and is not given
+// here)"; rule 6, "One clause for the ten levels of a land and for a lord's level, on the four windows, for
+// every way of steering"; rule 8, "named once in the rider's code and turned off by one line, with its test
+// turned to match".
 //
 // The real rider and the real field in the loop of the rules, every other module a stub; and the rider's own
 // calls on a fixture where a clause is of one call. No number of the game is typed: the time is the setting
@@ -18,10 +26,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { STEER_GRID, VIEW_UNITS_PER_L, createSim, firstRideStart, gateClosed, makeFixture, stubModules, ticksOf } from '../../../src/sim/index';
-import type { Enemy, Fixture, Hazard, InputBody, Modules, RiderHit, RunStart, Sim, SimEvent, State } from '../../../src/sim/index';
+import { CAP_ROW_NAMES, STEER_GRID, VIEW_UNITS_PER_L, createSim, firstRideStart, gateClosed, levelId, makeFixture, stubModules, ticksOf, viewOf } from '../../../src/sim/index';
+import type { Enemy, Fixture, Hazard, InputBody, LevelRef, Modules, RiderHit, RunStart, Sim, SimEvent, State } from '../../../src/sim/index';
 import { field } from '../../../src/sim/field/index';
-import { START_SAFE, rider } from '../../../src/sim/rider/index';
+import { START_SAFE, phasing, rider } from '../../../src/sim/rider/index';
 import { ROOT, body, hazard } from './helpers';
 import { RIDE_LIMIT_MS } from './ride-limit';
 
@@ -33,6 +41,7 @@ const SEED = 1;
 const WINDOW = ticksOf(settingNumber('teach_ride_caption_s'));
 const AFTER_HIT = ticksOf(settingNumber('safety_after_hit_s'));
 const AFTER_RISE = ticksOf(settingNumber('revive_safety_s'));
+const AFTER_HAND = ticksOf(settingNumber('overlay_safety_s'));
 const BODY = settingNumber('rider_body_radius_L');
 /** A pool wide enough that a knight who rides for the whole of the time is still in it. */
 const WIDE = settingNumber('knight_ride_speed_L_s') * settingNumber('teach_ride_caption_s') + BODY;
@@ -236,6 +245,74 @@ describe('addendum 042: at a level\'s start the knight takes no hurt until he fi
   });
 });
 
+/** Every level the data holds, land by land, and whether a lord fights on it (as tests/sim/rider/wave-land.test.ts reads them). */
+function levels(): { ref: LevelRef; lord: boolean }[] {
+  const data = makeFixture({ init: false }).ctx.data;
+  const held = (ref: LevelRef): boolean => {
+    try {
+      data.level(levelId(ref));
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const all: { ref: LevelRef; lord: boolean }[] = [];
+  for (let land = FIRST; held({ land, level: FIRST }); land++) {
+    for (let level = FIRST; held({ land, level }); level++) {
+      all.push({ ref: { land, level }, lord: data.level(levelId({ land, level })).fights.some((x) => x.row.lord === true) });
+    }
+  }
+  return all;
+}
+
+describe('addendum 042, rule 6: every level and every window', () => {
+  const all = levels();
+  // The widest and the narrowest window the plan lets be (view_max_aspect, view_min_aspect) and the square
+  // of the contract's first Ride: the rule reads no window, and the three stand for the four.
+  const views = [
+    { name: 'the widest window', view: viewOf(settingNumber('view_max_aspect')) },
+    { name: 'the narrowest window', view: viewOf(settingNumber('view_min_aspect')) },
+    { name: 'the first Ride\'s own', view: firstRideStart().view },
+  ];
+
+  it('the data holds lands, each with one level a lord fights on, its last', () => {
+    const lands = [...new Set(all.map((l) => l.ref.land))];
+    expect(lands.length).toBeGreaterThan(NONE);
+    for (const land of lands) {
+      const mine = all.filter((l) => l.ref.land === land);
+      expect(mine.filter((l) => l.lord).map((l) => l.ref.level)).toEqual([mine.length]);
+    }
+  });
+
+  for (const capRow of CAP_ROW_NAMES) {
+    for (const { name, view } of views) {
+      it(`on every level of every land, the lord's too, on the cap row ${capRow} and ${name}: unhurt on every step under the time, hurt on the step it is out; and ended by the first steer`, () => {
+        for (const { ref } of all) {
+          const level = levelId(ref);
+          const still = createSim(start({ level, view }), SEED, capRow, modules());
+          pool(still.state);
+          unhurtToTheEnd(still);
+          hurtNow(still);
+          const steered = createSim(start({ level, view }), SEED, capRow, modules());
+          pool(steered.state);
+          while (steered.state.clock.tick < MID - ONCE) expect(beat(steered).hits, level).toBe(NONE);
+          expect(beat(steered, [RIGHT]).hits, level).toBe(ONCE);
+        }
+      });
+    }
+  }
+
+  it('a level begun anew has its window (rule 2): the same start made a second time is safe again, though the first ride of it ended the window', () => {
+    const first = ride();
+    pool(first.state);
+    expect(beat(first, [RIGHT]).hits).toBe(ONCE);
+    const anew = ride();
+    pool(anew.state);
+    unhurtToTheEnd(anew);
+    hurtNow(anew);
+  });
+});
+
 // ---------------------------------------------------------------------------------------------------------
 // The rider's own calls, on a fixture. Its first step 5 at the level's first tick starts the safety, as the
 // loop's does; a fixture that begins its steps later has none (see the last clause).
@@ -331,6 +408,51 @@ describe('addendum 042, edge 3: no loss of health and no status; the strike stil
     step(f);
     // Past the safety of nothing: no hit has landed yet, and this one does.
     expect(rider.hurt(f.state, f.ctx, strikeOf(f, false)).landed).toBe(true);
+  });
+
+  it('a hand or a chest that closes starts no new one (rule 2): it gives its own overlay_safety_s and no more, to a knight who has steered', () => {
+    const f = fixture();
+    rider.steer(f.state, f.ctx, { type: 'steer', x: ONCE, y: NONE, tick: f.state.run.gateTick });
+    step(f);
+    rider.steer(f.state, f.ctx, { type: 'steer', x: NONE, y: NONE, tick: f.state.run.gateTick });
+    step(f);
+    rider.rewardsClosed(f.state, f.ctx);
+    const closed = f.state.clock.tick;
+    expect(f.state.rider.safetyUntil).toBe(closed + AFTER_HAND);
+    expect(closed + AFTER_HAND).toBeLessThan(WINDOW);
+    while (f.state.clock.tick < closed + AFTER_HAND - ONCE) {
+      step(f);
+      expect(rider.hurt(f.state, f.ctx, strikeOf(f, false))).toEqual(NOT_LANDED);
+    }
+    step(f);
+    expect(rider.hurt(f.state, f.ctx, strikeOf(f, false)).landed).toBe(true);
+  });
+
+  it('a hand or a chest that closes under the window does not end it and does not lengthen it (rule 2): unhurt to the last step under the time, hurt on the step it is out', () => {
+    const f = fixture();
+    step(f);
+    rider.rewardsClosed(f.state, f.ctx);
+    while (f.state.clock.tick < WINDOW - ONCE) {
+      step(f);
+      expect(rider.hurt(f.state, f.ctx, strikeOf(f, false))).toEqual(NOT_LANDED);
+    }
+    step(f);
+    expect(rider.hurt(f.state, f.ctx, strikeOf(f, false)).landed).toBe(true);
+  });
+
+  it('the bodies do not let him through (rule 4): the grace of his motion that a landed hit starts is not started, and he is not phasing', () => {
+    const f = fixture();
+    toucher(f.state);
+    step(f);
+    expect(phasing(f.state)).toBe(false);
+    expect(rider.hurt(f.state, f.ctx, strikeOf(f, true))).toEqual(NOT_LANDED);
+    expect(phasing(f.state)).toBe(false);
+    // Beside him the knight with no safety: the same touch lands and he phases, as today.
+    const g = fixture();
+    g.state.clock.tick = FIRST;
+    toucher(g.state);
+    step(g);
+    expect(phasing(g.state)).toBe(true);
   });
 
   it('it starts at the level\'s first step and nowhere else (edge 2): a knight whose steps begin after it, and one no step of his has been taken for, is hurt as before', () => {
