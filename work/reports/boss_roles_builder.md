@@ -76,6 +76,127 @@ signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for t
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
 
+`Hazard.mouth` and `Hazard.flown` (the contract's T49) are written by the roles since J2b's ROW 2, below, of
+every travelling shot they make: the Runner's knives (`runner.ts`, `act`), the Marksman's bolts, a signature's
+own lines among them (`marksman.ts`, `clocks`), and a mark of a `Ground` sent along its lane `as: 'shot'`
+(`beat.ts`, `pre`; `Ground.travels`). A signature never writes either word of a shot the role or the beats
+lay; a signature that lays a travelling shot of its own by `addHazard` owes both itself. A mark that rolls
+and a keg say neither.
+
+## J2b: ROW 2: the knives, the bolts and a ground's shots say their mouth and the way behind them (Dec 6, 2026, 1:58 AM MT)
+
+Signed J2b, on branch `agent/boss-2b`, four commits over ea22ef444b6dadc4eced256721f02ff1454c8b08; this block
+rides their child. Row 2 of the handover: the contract's T49 words `Hazard.mouth` and `Hazard.flown`
+(`src/sim/contract/types.ts` l.1121 to l.1133), which no maker of the seat wrote.
+
+**What moved.**
+
+| Commit | Paths | What |
+| --- | --- | --- |
+| 92d82d48da3b8a951f7b840d10ab0f50123230c0 | `tests/sim/boss/runner-flick-mouth.test.ts`, `tests/sim/boss/marksman-shot-mouth.test.ts` (new) | RED: three clauses each |
+| b73a245707e5f774b582a81e49702c62ce8f7377 | `src/sim/boss/runner.ts` (`act`, the flick's strike), `src/sim/boss/marksman.ts` (`clocks`, a live bolt) | the cure |
+| 1e183930ac8dbc226b685fecf4841d2aad6ce5c6 | `tests/sim/boss/beat-travel-mouth.test.ts` (new) | RED: four clauses |
+| f00cb527c9ad88d0a538b2717b0342499d73605d | `src/sim/boss/beat.ts` (`pre`, a ground's travelling mark) | the cure |
+
+No seam, no data, no shape, no clock, no hit and no file of another seat moves. Two keys are new on a hazard
+of a knife, a bolt and a ground's shot while it flies and after: a checkpoint taken while such a hazard
+stands hashes them.
+
+**The rule built, the same in all three makers.** On each tick the shot is laid live as the piece of its
+line: `mouth` is the line's first point, a point of the hazard's own, written once (`??=`) and never moved;
+`flown` is the line's length by the share of the strike behind this tick: nought on the release tick, the
+line less the last step on the last tick. Nothing through the tell. A shot a hit has spent is laid no more
+and keeps both as they stood; so does one whose strike is over.
+
+**FILE AGAINST HANDOVER (told to J2 and the lead).** The handover named two makers, the knives and the
+bolts. The file shows a third in the seat's own path: `beat.ts` lays a mark of a `Ground` sent `as: 'shot'`
+(`Ground.travels`) every tick as the piece of its lane, by the same `flownPart`. Its one caller today is
+SIGNS A's Wall Shatter Ricochet (`marksman-la5.ts` l.164, the two shards): STATED, by a search of
+`src/sim/boss` for `travels` (the one other caller, `bombardier-la8.ts` l.185, sends a roll). I built it red
+first, as a pick. MEASURED in clause 4's ride of the built Marksman (three loops, the rider rounding the
+ring): land 5, 66 shards flew their whole life on the first form and 74 on the stronger; in no other land
+does a ground send a shot (land 3: 3 marks of ground on each form, none sent as a shot).
+
+**RED FIRST, MEASURED.**
+
+| Commit | Command | Clock (MT, Dec 6) | Result |
+| --- | --- | --- | --- |
+| 92d82d48 | `npx vitest run tests/sim/boss/runner-flick-mouth.test.ts tests/sim/boss/marksman-shot-mouth.test.ts` | 1:42:04 to 1:42:06 AM | exit 1, 2 files failed of 2, 6 tests failed of 6 |
+| 1e183930 | `npx vitest run tests/sim/boss/beat-travel-mouth.test.ts` | 1:51:22 to 1:51:24 AM | exit 1, 1 file failed of 1, 4 tests failed of 4 |
+
+Each fails at a shot's release tick, on the first word asked: `a knife's mouth, tick 0 of the strike:
+expected undefined to deeply equal { x: 6.8200488941213, …(1) }`; `a bolt's mouth, burst, tick 0 of its
+strike: expected undefined to deeply equal { x: 4.6000000000000005, …(1) }`; `a shot's mouth, tick 0 of its
+life: expected undefined to deeply equal { x: -0.4161468365471424, …(1) }` (in clause 3 the two rolls before
+the shot of no length were read through and held; clause 4 fails at a built land's shard, `x:
+-6.000000000000001`). `npx tsc --noEmit` exit 0 on both red commits.
+
+**MEASURED, the code as built.**
+
+| Commit | Command | Clock (MT, Dec 6) | Result |
+| --- | --- | --- | --- |
+| b73a2457 | the two files of 92d82d48 | 1:43:42 to 1:43:46 AM | exit 0, 2 files, 6 passed (6) |
+| b73a2457 | `nice -n 15 npx vitest run tests/sim/boss` | 1:43:58 to 1:49:17 AM, 318.34 s | exit 0, 240 of 240 files; 4,319 passed, 21 skipped, 11 todo (4,351) |
+| f00cb527 | the three new files | 1:52:00 to 1:52:04 AM | exit 0, 3 files, 10 passed (10) |
+| f00cb527 | `npx tsc --noEmit` | before the commit, ended 1:52:00 AM | exit 0 |
+| f00cb527 | `nice -n 15 npx vitest run tests/sim/boss` | 1:52:17 to 1:57:43 AM, 324.20 s | exit 0, 241 of 241 files; 4,323 passed, 21 skipped, 11 todo (4,355) |
+| f00cb527 | `npx vitest run tests/sim/contract/shot-mouth-flown.test.ts tests/sim/contract/world-shot-flight.test.ts tests/scenes/level/shot-flight.test.ts` | 1:58:01 to 1:58:03 AM | exit 0, 3 files, 10 passed (10) |
+| f00cb527 | `node tools/picks.mjs` | 1:57 AM | exit 0, "2321 picks in 495 files"; `work/PICKS.md` taken back by `git checkout -q` |
+
+Row 1's folder on 7c7feaa8 was 238 files, 4,313 passed: the three new files and their ten tests are the
+whole difference, and no test that stood moved. Beside each folder's run the machine did reads alone (`rg`,
+`sed`, one small `python3` reading of `src/data/levels.json`); beside the first, the red and green of the
+third maker were not yet begun.
+
+**What the rides printed (MEASURED, f00cb527).** Runner, every land and form with the built signatures:
+3 flicks, 9 knives flew; flown on the last tick 1.26 to 4.62 L of lines 1.35 to 4.95 L in lands 1 to 7, and
+3.91 to 6.67 L of lines 4.19 to 7.15 L in land 8. Marksman, first form: 33 of 34 lines locked flew (burst,
+fan) in lands 1, 2, 3, 5, 6, 7, 39 of 40 in land 4, 11 of 11 in land 8; stronger: 63 of 68 to 71 of 76
+(burst, fan, wall) in lands 1 to 7, 51 of 51 in land 8; the rest were not released in the ride (still in
+their tell at its end, or taken in it: which, NOT MEASURED) and say neither word, held by the watch.
+
+**NOT RUN.** `npm test` whole (the lead's word of 1:37 AM MT: none by me); `npm run build`; `npm run replay`;
+the quick list beyond `tests/sim/boss` and the three files above; J2's type probe (row 2 lays no shape and
+reads none). No test lays a ground's shot live at once (pick 5).
+
+**Which stored rides may move.** None, STATED by reading: the ten stored rides (`replays/`, `judged/`) are
+all LA1.1, whose two fights are a giant and the Breaker (`src/data/levels.json`, read); no knife, bolt or
+shard is laid in them. `npm run replay` NOT RUN. UNKNOWN: a hash of a ride of a Runner's or a Marksman's
+level pinned in a test outside `tests/sim/boss`; the round's whole run on the readers' machines shows it.
+
+**For the other seats (STATED by searches, not built by me).**
+
+- The scene does not read the two words yet: `src/scenes/level/model.ts` l.2992 and l.2993 fill the item
+  from its own memory (`shot-flights.ts`). The scenes' builder's to take up.
+- A signature's own travelling shot laid by `addHazard` in a file of lands 2 to 8 owes both words itself;
+  which of them lay one is UNKNOWN to me (not my paths). The three makers above cover every shot the roles
+  and the beats lay.
+
+**PICKS.**
+
+1. FLOWN IS THE NEAR END: on a tick, the way from the mouth to the near end of that tick's piece, where the
+   shot stood as the tick began (types.ts l.1129 to l.1131 does not say whether a tick's own step is behind
+   the shot on that tick). The contract's builder, Dec 6, 1:41 AM MT: it stands; he sharpens the contract's
+   words on `agent/contract-t51`. To undo: the far end, one name in each maker (`share` for `before` in
+   runner.ts, `b` for `a` in marksman.ts, `is` for `was` in beat.ts) and `flownAt` in each test.
+2. THE KEGS AND WHAT ROLLS SAY NEITHER: the Bombardier's kegs, the Skylord's drum, a `Ground` mark that
+   travels as a roll or with no word of how. The contract's builder, the same mail: "only a hazard laid each
+   tick, live and once, as the capsule piece of its line with no ground mark" owes them. To undo for a roll:
+   clause 3's first half of `beat-travel-mouth.test.ts` and `shot === true` in beat.ts.
+3. THE BEATS' SHOT says both whatever its ground's `once` and `mark` are: the maker does not judge what the
+   scene lists as a missile (`src/scenes/level/footprint.ts`, `isShot`). Today's one caller is once and
+   carries no mark. To undo: a test of `once` and `mark` beside `shot === true`.
+4. `flown` is reckoned whole on each tick (length by ticks over span), not summed step by step: the same
+   arithmetic as the piece laid, so the two never drift apart. A line of no length says its mouth and
+   flown 0 (held for a ground's shot in clause 3; a knife or a bolt of no length is not made by any ride).
+5. GROUND LAID LIVE AT ONCE (`told`, or a tell of no length) and sent as a shot is first laid as a piece
+   on the tick after, a step along its lane: its mouth is written then and its flown is that step, so the
+   two give the piece's near end. No line of the plan; no signature asks it today (STATED); NOT TESTED. To
+   undo: `layGround` writes the mouth and nought on the tick it lays such a shot.
+6. The tests' watch retires a shot once it is read spent, and rides three loops with the rider rounding the
+   ring at half its radius (the Runner's: kept behind it within half the flick's reach): bounds of the tests
+   alone.
+
 ## J2b: ROW 1, TESTS ALONE: a fallen block is asked of itself, its own depth and length (Dec 6, 2026, 1:36 AM MT)
 
 Signed J2b, the second roles' builder (`/root/floor_reader_5`), on branch `agent/boss-2b`, cut from
