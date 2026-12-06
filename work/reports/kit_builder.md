@@ -5,6 +5,24 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 77: A SHEET, NO REV. THE FALLEN KNIGHT'S OUTLINE MADE AGAIN WITH NO NET (THE LICENCE READ, THE NET DROPPED), A DARKER SHADOW, A POOL OF DUSK AT TWO STRENGTHS (written 1:12 PM MT by the clock, Dec 6, 2026); stills from the build of agent/world-kit over main 7e5612b0
+
+By the lead's mails of 12:56 PM and 1:00 PM MT. A sheet rides in no round. Nothing wired; the pack untouched.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the fallen knight on Defeat cut free with no net, a darker shadow and a pool of dusk at two strengths, computer and upright phone, not approved, nothing wired, main 7e5612b0 - 3472x2430.webp (1,333,068 B). Scripts: assets-src/ui-kit/proof_defeat_pool.py, free/cut.py, free/outline.json. Recipe: RECIPE.md, KIT 77 (what was read of the licence, with the three addresses).
+
+1. THE LICENCE: rembg MIT; IS-Net's code Apache 2.0; the weights carry no licence of their own that I could read, and the dataset whose name they bear is for non-commercial use (all STATED, quoted in the recipe). The net is dropped: its two grey answers are out of the tree, its command and name out of the script, its file off this machine.
+2. THE OUTLINE BY HAND: 163 points for the knight, 36 for the sword (free/outline.json), and thresholds of colour for the grass in the 2 px rim. GrabCut was tried as I said I would and is not used: it frayed the hands and the blade (988 px off the hand-set outline on that trial, MEASURED). WHAT I SEE beside the looked-at one at 300 percent: the same knight; the hand-set rim is a little harder; under the cloak's lower hem a thin dark line of the picture's own shade stays, which the net had cleared; the far hand's fingers are as clear. Not less clean to my eye; both stand on the sheet.
+3. THE SHADOW: 0.55 then, 0.80 now. On the computer's paving it is found under the hem and the hand; on grass it still reads as shade.
+4. THE POOL at 0.45 and 0.65. On open ground (paving, grass) 0.45 reads as dusk about him and seats him; 0.65 begins to read as a dark plate with a soft rim. ON THE UPRIGHT PHONE IN THE RING NO POOL CARRIES IT: the wall, its palisade and the banner fall back a step at 0.45 and two at 0.65, but he still lies ACROSS a wall, his cloak over its top and over the dark beyond it; the pool cannot be broader than the cut, and the cut is as broad as he is. WHAT WOULD: a lower place on the upright phone (the layout's, the second helper's), so that he lies on the ring's floor; or the picture left out where the field under its place is a wall, which is a rule of the scene and not mine.
+5. THE LEAD'S (5), MEASURED by reading src/app/game.ts l.273: `root.addChild(scene.root, stickFace, painter.root)`: the field (pickups, bodies, the field's damage numbers, all the scene's) is drawn under every screen; the edge markers are laid only on the live screens (l.734; src/ui/flow.ts l.60 LIVE_SCREENS, which does not name defeat), and the Defeat layout I read (defeat_boss_ring_computer) has no HUD element in it. So nothing of the field is drawn OVER him. A pickup UNDER him shows through a clear gap of his outline (a gem between his cloak and his elbow on the grass row): the truth of the field, said so that it is known.
+
+MY PICKS: the hand-set outline; the shadow at 0.80; THE POOL AT 0.45 in the one picture for every window (it seats him on every ground and costs no px: the pieces are the same size); and the upright phone's wall put to you as a question of place.
+
+MEGABYTES (STATED, width times height times four): art.defeat.knight.sword 410 x 194 = 318,160 B, as today; art.defeat.knight 410 x 153 = 250,920 B, 19,680 B more than today's 410 x 141. The pool adds none.
+
+NOT DONE: nothing wired, no test written, the pack untouched. The iPad and the sideways phone are not drawn on this sheet. The first column is KIT 75's still, not made again (the net is gone).
+
 ## KIT 76: A SHEET, NO REV. THE REWARD CARD'S PICTURE TILE, TODAY AND TWO WAYS, THE LONGBOW AND A BROAD PICTURE, COMPUTER AND UPRIGHT PHONE (written 12:58 PM MT by the clock, Dec 6, 2026); stills from the source of agent/world-kit over main 7e5612b0
 
 By the lead's row of 12:00 PM MT. A sheet rides in no round. Nothing built, nothing wired, no layout written.

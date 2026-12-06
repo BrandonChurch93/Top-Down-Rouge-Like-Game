@@ -11,15 +11,11 @@ cloak, his armour, his plume and his two hands) and his sword stand it is whole,
 is nothing. The shadow is no px of the picture: it is the knight's own outline, blurred, dropped a few px and laid
 dark under him by this script (the measures are named below, MINE).
 
-HOW THE OUTLINE IS FOUND (`matte`). No picture is generated and no take is made. The outline is the answer of a
-net that tells a thing from its ground, IS-Net (the file isnet-general-use.onnx of the rembg project's release
-v0.0.0, held by sha256 below; it is NOT in the repo: 178 MB), asked twice: for the knight in the box KNIGHT_BOX of
-the picked picture and for the sword in SWORD_BOX, each box made 1024 x 1024 for the net and its answer made the
-box's size again. The two answers are kept as they came in assets-src/ui-kit/free/ (two grey pictures), so the
-pieces are made again without the net. From an answer to the alpha (`pieces`): the largest joined body of it alone
-(the net's faint ghost of the horse's hoof and of the blade's far end go), a smooth step between two levels (the
-knight: nothing under KNIGHT_STEP[0], whole over KNIGHT_STEP[1]; the sword, which the net answers fainter, between
-SWORD_STEP), and a hole wholly inside the knight (the dark under his arm) made whole.
+HOW THE OUTLINE IS FOUND. Since KIT 77: BY HAND, with no net and no model (free/outline.json, read by free/cut.py:
+points set on the picked picture, and thresholds of colour for the grass in the outline's rim). THE SHEET OF KIT 75
+(commit 94aac9a3) was drawn with another outline, the answer of a net (IS-Net); the net's weights carry no licence
+of their own that I could read, so the net, its two grey answers and the command that asked it are gone from this
+script and from the tree (RECIPE.md, KIT 77). `pieces` now cuts by the hand-set outline, with KIT 77's shadow.
 
 THE PIECES (`pieces` -> out/work/free/pieces/, NOT in the pack):
   art.defeat.knight.sword.png   the box of today's cut with the sword, px for px the same place and size: the
@@ -37,7 +33,6 @@ since KIT 70). "Cut free" is the same build with the two pictures' files under d
 the pieces for the time of the stills, and set back from public/ (checked byte for byte): the tool's trial, NOT a
 state of the game. Nothing under public/ or src/ is touched, no build is made, nothing of it is committed.
 
-  PYTHONDONTWRITEBYTECODE=1 python3 assets-src/ui-kit/proof_defeat_free.py matte <path of isnet-general-use.onnx>
   PYTHONDONTWRITEBYTECODE=1 python3 assets-src/ui-kit/proof_defeat_free.py pieces
   (stills) -> out/work/free/<today|free|wide>/<ring|level1>/<window>.png
   PYTHONDONTWRITEBYTECODE=1 python3 assets-src/ui-kit/proof_defeat_free.py sheet "<main, short sha>" "<the head, in words>"
@@ -45,39 +40,24 @@ state of the game. Nothing under public/ or src/ is touched, no build is made, n
 IT PROVES BEFORE IT WRITES: in every row today's still and the cut-free one differ, and the sheet says how many px
 and in which box; a sheet of two states is not written when they do not.
 
-Reads no clock and no random number. Needs Pillow, numpy and OpenCV (`matte` also onnxruntime).
+Reads no clock and no random number. Needs Pillow and numpy.
 """
-import hashlib
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'free'))
+import cut  # noqa: E402  (free/cut.py: the outline, the shadow)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WORK = ROOT / 'out/work/free'
 PROOF = HERE / 'proof'
-FREE = HERE / 'free'
 FONT = HERE / 'fonts/Vollkorn-wght.ttf'
 PICKED = HERE / 'original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png'
-NET_SHA256 = '60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a'
-NET_FROM = 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx'
-NET_SIDE = 1024             # the net's own input
-# Boxes of the picked picture (x0, y0, x1, y1). MINE: about the knight and about the sword, with ground around.
-KNIGHT_BOX = (30, 395, 480, 630)
-SWORD_BOX = (230, 525, 450, 620)
-KNIGHT_STEP = (0.30, 0.80)  # MINE: the net's answer under the first is nothing, over the second whole
-SWORD_STEP = (0.12, 0.45)   # MINE: the net answers the blade at about a half
-JOINED = (0.5, 0.3)         # MINE: the level a body is joined at, the knight's and the sword's
-GROW = 4                    # px about the largest body that are kept (its soft rim)
-# The shadow. MINE, all four.
-SHADOW_BLUR = 5.0           # px, the Gaussian's radius
-SHADOW_DROP = (2, 4)        # px right and down
-SHADOW_DARK = 0.55          # its alpha where it is darkest
-SHADOW_INK = (14, 10, 8)
-EDGE = 6                    # px at a piece's four sides over which the shadow goes to nothing
-# The kit's two cuts (ASSETS.md, the Defeat art's row): the picked picture's x 50 to 460, y 418 to 612 and 559.
+# Boxes of the picked picture (x0, y0, x1, y1).
 SWORD_CUT = (50, 418, 460, 612)
 UPRIGHT_TODAY = (50, 418, 460, 559)
 UPRIGHT_BOX = (50, 421, 460, 574)       # MINE: the knight whole with his hand and his shadow
@@ -94,83 +74,12 @@ def font(size):
     return ImageFont.truetype(str(FONT), size)
 
 
-def picked():
-    return Image.open(PICKED).convert('RGB')
-
-
-def matte(model):
-    import onnxruntime as ort
-    got = hashlib.sha256(Path(model).read_bytes()).hexdigest()
-    if got != NET_SHA256: raise SystemExit(f'{model} is not the net named here (sha256 {got})')
-    net = ort.InferenceSession(str(model), providers=['CPUExecutionProvider'])
-    name = net.get_inputs()[0].name
-    src = picked()
-    FREE.mkdir(exist_ok=True)
-    for what, box in (('knight', KNIGHT_BOX), ('sword', SWORD_BOX)):
-        cut = src.crop(box)
-        x = np.asarray(cut.resize((NET_SIDE, NET_SIDE), Image.LANCZOS)).astype(np.float32) / 255.0 - 0.5
-        out = net.run(None, {name: x.transpose(2, 0, 1)[None]})[0][0, 0]
-        out = (out - out.min()) / (out.max() - out.min())
-        answer = Image.fromarray((out * 255).astype(np.uint8)).resize(cut.size, Image.LANCZOS)
-        path = FREE / f'{what}.matte.png'
-        answer.save(path, optimize=True)
-        print(f'{path.relative_to(ROOT)} {answer.size[0]} x {answer.size[1]}, sha256 {hashlib.sha256(path.read_bytes()).hexdigest()}')
-
-
-def step(a, lo, hi):
-    t = np.clip((a - lo) / (hi - lo), 0, 1)
-    return t * t * (3 - 2 * t)
-
-
-def alphas():
-    """The knight's and the sword's alpha, each the picked picture's size, 0 to 1."""
-    import cv2
-    w, h = picked().size
-    out = []
-    for what, box, levels, joined in (('knight', KNIGHT_BOX, KNIGHT_STEP, JOINED[0]), ('sword', SWORD_BOX, SWORD_STEP, JOINED[1])):
-        a = np.zeros((h, w), np.float32)
-        a[box[1]:box[3], box[0]:box[2]] = np.asarray(Image.open(FREE / f'{what}.matte.png').convert('L'), np.float32) / 255
-        _, lab, stats, _ = cv2.connectedComponentsWithStats((a > joined).astype(np.uint8))
-        body = lab == 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-        near = cv2.dilate(body.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * GROW + 1, 2 * GROW + 1)))
-        a = step(a * near, *levels)
-        if what == 'knight':            # a hole wholly inside him is his own dark, not ground
-            solid = (a > 0.5).astype(np.uint8)
-            flood = solid.copy()
-            cv2.floodFill(flood, np.zeros((h + 2, w + 2), np.uint8), (0, 0), 1)
-            hole = cv2.dilate((flood == 0).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
-            a = np.where((hole > 0) & (cv2.dilate(solid, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))) > 0) & (flood == 0), 1.0, a).astype(np.float32)
-        out.append(a)
-    return out
-
-
-def piece(box, with_sword, knight, sword):
-    """The piece of a box: the picture's own colours under the new alpha, over the shadow."""
-    a = np.maximum(knight, sword) if with_sword else knight
-    whole = Image.fromarray((a * 255).round().astype(np.uint8))
-    blurred = np.asarray(whole.filter(ImageFilter.GaussianBlur(SHADOW_BLUR)), np.float32) / 255
-    dx, dy = SHADOW_DROP
-    dropped = np.zeros_like(blurred)
-    dropped[dy:, dx:] = blurred[:blurred.shape[0] - dy, :blurred.shape[1] - dx]
-    x0, y0, x1, y1 = box
-    s = dropped[y0:y1, x0:x1] * SHADOW_DARK
-    hh, ww = s.shape
-    ramp = lambda n: step(np.minimum(np.arange(n), np.arange(n)[::-1]).astype(np.float32), 0, EDGE)
-    s = s * ramp(hh)[:, None] * ramp(ww)[None, :]
-    k = a[y0:y1, x0:x1]
-    if k[0].max() > 0 or k[-1].max() > 0 or k[:, 0].max() > 0 or k[:, -1].max() > 0: raise SystemExit(f'the box {box} cuts the knight or his sword')
-    rgb = np.asarray(picked(), np.float32)[y0:y1, x0:x1]
-    alpha = k + s * (1 - k)
-    colour = np.where(alpha[..., None] > 0, (rgb * k[..., None] + np.array(SHADOW_INK, np.float32) * (s * (1 - k))[..., None]) / np.maximum(alpha, 1e-6)[..., None], 0)
-    return Image.fromarray(np.dstack([colour.round().clip(0, 255), (alpha * 255).round()]).astype(np.uint8), 'RGBA')
-
-
 def pieces():
-    knight, sword = alphas()
+    knight, sword = cut.alphas()
     out = WORK / 'pieces'
     out.mkdir(parents=True, exist_ok=True)
     for name, (box, with_sword) in PIECES.items():
-        im = piece(box, with_sword, knight, sword)
+        im = cut.piece(box, with_sword, knight, sword)
         im.save(out / f'{name}.png', optimize=True)
         a = np.asarray(im)[..., 3]
         ys, xs = np.nonzero(a == 255)
@@ -275,7 +184,6 @@ def sheet(main, head):
 
 
 def main(argv):
-    if argv[:1] == ['matte'] and len(argv) == 2: return matte(argv[1])
     if argv[:1] == ['pieces']: return pieces()
     if argv[:1] == ['sheet'] and len(argv) == 3: return sheet(argv[1], argv[2])
     raise SystemExit(__doc__)
