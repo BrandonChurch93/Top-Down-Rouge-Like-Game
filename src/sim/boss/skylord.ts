@@ -1092,6 +1092,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     });
     own.hazard = hazard.id;
     own.preview = preview.id;
+    // Both lanes are laid and locked here, from the first moment (ENEMIES-bosses.md l.465, the Tell); the beat
+    // is the moment of the sound, not of the geometry: the second lane's 'lock' is said when its own fill
+    // starts (game-plan/SOUND.md l.720, row B137; ENEMIES-bosses.md l.465 "Sound: as S1, twice"; laneLocks).
     laneLocks(ctx, body, c, first);
     holdBlock(state, ctx, body, own, stop, hazard.endAt);
     holdBlock(state, ctx, body, own, secondStop, preview.endAt);

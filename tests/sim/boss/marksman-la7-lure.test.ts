@@ -17,7 +17,7 @@
 // here holds the role's bolts under his look, called as the frame calls it, once a tick after the role's move.
 import { describe, expect, it, vi } from 'vitest';
 import { cardOverride, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
-import { leftOf } from '../../../src/sim/contract/index';
+import { leftOf, pieceStrays, piecesOf, thingOf } from '../../../src/sim/contract/index';
 import type { Bounds, Hazard, Vec } from '../../../src/sim/contract/index';
 import { PIECE_OF, beatsBegin, sayMarks } from '../../../src/sim/boss/beats';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
@@ -578,6 +578,56 @@ describe('the sounds of a bent bolt (beats.ts: a mark laid as several hazards is
     expect(ofBurst).toHaveLength(all.length + all.length + all.length);
     // And each bolt was of several pieces.
     for (const pieces of all) expect(pieces.length).toBeGreaterThan(1);
+  });
+});
+
+describe('the picture of a bent bolt (the contract, types.ts, Hazard.pieceOf: the lead\'s ruling of Dec 6, 2026, 12:29 PM MT)', () => {
+  for (const strong of [false, true]) {
+    it(`${strong ? 'the stronger form' : 'the plain form'}: every further piece of a bent bolt says the contract's word, the id of the piece laid first; the contract's one reading puts each bolt together first piece first, and its guard finds no fault on any tick`, () => {
+      const f = fixture(strong);
+      const faults: string[] = [];
+      /** The guard, as the bed asks it: of the state's hazards on every tick. */
+      const guard = (): void => {
+        for (const fault of pieceStrays(f.state.hazards)) faults.push(`tick ${f.state.clock.tick}: ${fault}`);
+      };
+      show(f, apart(f), guard);
+      const all = bolts(f);
+      expect(all).toHaveLength(f.kit.burst.count);
+      for (const pieces of all) {
+        expect(pieces.length).toBeGreaterThan(1);
+        const head = pieces[0]!.hazard;
+        // "a piece of the one drawn thing whose first piece has this id, laid first piece first": the role
+        // writes it on every further piece, beside the word of its own bag the look reads (beats.ts, PIECE_OF).
+        for (const [i, p] of pieces.entries()) {
+          expect(p.hazard.pieceOf, `piece ${i} of the bolt of hazard ${head.id}`).toBe(i === 0 ? undefined : head.id);
+          expect(p.hazard.pieceOf).toBe(p.hazard.own[PIECE_OF]);
+          expect(thingOf(p.hazard)).toBe(head.id);
+        }
+        // The one reading: the bolt's pieces, in the order they join.
+        expect(piecesOf(f.state.hazards, head.id).map((h) => h.id)).toEqual(pieces.map((p) => p.hazard.id));
+      }
+      // Through the flight of every bolt, to the tick after the last one's end.
+      const end = Math.max(...all.map((pieces) => pieces[pieces.length - 1]!.hazard.endAt));
+      while (f.state.clock.tick <= end) {
+        tick(f);
+        guard();
+      }
+      expect(faults).toEqual([]);
+      // A bolt that flew is still one thing by the number, though its pieces are spent.
+      for (const pieces of all) expect(new Set(pieces.map((p) => thingOf(p.hazard))).size).toBe(1);
+    });
+  }
+
+  it('a straight line of the kit says no such word: a whole bolt is a thing of its own', () => {
+    const f = fixture(false, {}, LAND, true);
+    show(f);
+    const all = bolts(f);
+    expect(all).toHaveLength(f.kit.burst.count);
+    for (const pieces of all) {
+      expect(pieces).toHaveLength(1);
+      expect(pieces[0]!.hazard.pieceOf).toBeUndefined();
+      expect('pieceOf' in pieces[0]!.hazard).toBe(false);
+    }
   });
 });
 
