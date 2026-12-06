@@ -1420,6 +1420,35 @@ try {
       await w.context.close();
     }
   }
+  // --muster 300 --musterway 1.3 --mustergap 1.2 --mustershares 0.3,0.62 [--mustershows none,mark,today,A,B,C,Bg]: THE MUSTER LINE'S ROW, a sheet's
+  // stand-in (dev.ts, musterHere; dev/muster.ts): rides to that tick and lays the row's two sides at each share of its march, shown each way:
+  // `none` (no row), `mark` (the two printed marks alone), `today` (the plain live capsule the scene lists today), `A`, `B`, `C` (a trial's band on the capsule's own ground), `Ag`, `Bg`, `Cg` (grown by the marks' outset):
+  // <out>/muster-<window>-s<share>-<show>.png and <out>/muster-<window>.json
+  if (typeof a.muster === 'string') {
+    const nums = (v, d) => String(typeof v === 'string' ? v : d).split(',').map(Number);
+    const way = Number(typeof a.musterway === 'string' ? a.musterway : '1.3'), gap = Number(typeof a.mustergap === 'string' ? a.mustergap : '1.2');
+    const shares = nums(a.mustershares, '0.3,0.62'), shows = String(typeof a.mustershows === 'string' ? a.mustershows : 'none,mark,today,A,B,C,Bg').split(',');
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [Number(a.muster)]);
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${a.muster} was not reached (${got.end})`); await w.context.close(); continue; }
+      const facts = [];
+      for (const share of shares) {
+        for (const show of shows) {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.musterHere(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [show === 'none' ? null : { way, gap, share, show }]);
+          const file = `${OUT}/muster-${name}-s${share}-${show}.png`;
+          const sha256 = save(file, shot.url);
+          facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, pxPerL: got.pxPerL, file, sha256, show, share, muster: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        }
+      }
+      await w.page.evaluate(() => window.effectsDev.musterHere(null));
+      writeFileSync(`${OUT}/muster-${name}.json`, JSON.stringify(facts, null, 1));
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      await w.context.close();
+    }
+  }
   // --rallies 43500: rides to that tick and says the War Banner's outlines the ride laid (dev.ts, ralliesSeen): <out>/rallies-<window>.json
   if (typeof a.rallies === 'string') {
     for (const name of names) {

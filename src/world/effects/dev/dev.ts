@@ -62,6 +62,8 @@ import type { ChargeWords } from './unbroken';
 import { lanceTimes } from '../../../sim/weapons/knight_lance';
 import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
+import { MUSTER_TRIAL, musterBandTrial } from './muster';
+import type { MusterLook } from './muster';
 import { KEG as KEG_LOOK, KEG2 as KEG2_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll, kegSize, kegView, kegViewAt, rollFrame } from './kegs';
 import { BOMBARDIER_KEY } from '../../../sim/boss/bombardier';
 import { PROP as FIELD_PROP } from '../../../sim/field/index';
@@ -349,6 +351,23 @@ interface Quarrelled {
 let quarrelled: Quarrelled | null = null;
 
 /**
+ * THE MUSTER LINE'S ROW, A SHEET'S STAND-IN, NOTHING OF IT IN THE GAME (dev/muster.ts; `musterHere`). No main lists the
+ * band yet (the scene's row of Dec 6, 2026, 3:24 PM MT), and this page rides a level, not a boss's fight: the two sides
+ * of the row are stand-in hazards laid in a copy of the state as the rules lay them on a marching tick (a copy of
+ * src/sim/boss/warlord.ts, rowOf, read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
+ * round the knight, and NO WALL is drawn), each with a printed mark of the family `stampede`: the floor still to be
+ * struck on its side, from the row's back to the far wall (square at the page's wall, where the game's is cut round).
+ * The marks' painter draws them. The band is the item the scene will list (kind `burst`, look 'muster.band', form
+ * 'live'), handed to a trial of dev/muster.ts right after the last of the two marks (`A`, `B`, `C`: its looks on the
+ * capsule's own ground; `Ag`, `Bg`, `Cg`: the same grown by the marks' outset); `today`: no band, the plain live
+ * capsule the scene lists today in its place; `mark`: the marks alone.
+ */
+const MUSTER_STAND_IN_ID = Number.MAX_SAFE_INTEGER - 7100;
+type MusterShow = MusterLook | 'Ag' | 'Bg' | 'Cg' | 'today' | 'mark';
+type Mustered = { tick: number; hazards: unknown[]; items: WorldItem[]; show: MusterShow; was: { kind: WorldKind; look: string; form: string; painter: WorldPainter }[] };
+let mustered: Mustered | null = null;
+
+/**
  * THE KEGS OF THE POWDER-BADGER, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (dev/kegs.ts; `kegsHere`). The Landing
  * rings are stand-in hazards as the rules lay them (src/sim/boss/bombardier.ts, lock: a circle of the card's radius,
  * its class, its tell and its strike), shown to the scene in a copy of the state: the marks' painter draws them. Each
@@ -531,7 +550,8 @@ let dangerHidden = false;
 /** With `dangerHidden`: the pops' own hazards are left out too (whose picture a thing at a pop is: with them gone, what stays is neither the marks' nor the pop's). */
 let popsHidden = false;
 function shownState(): State {
-  const st0000 = shownState0();
+  const st00000 = shownState0();
+  const st0000 = mustered && mustered.tick === st00000.clock.tick ? ({ ...st00000, hazards: [...st00000.hazards, ...mustered.hazards] } as unknown as State) : st00000;
   const st000 = withPops(dangerHidden ? ({ ...st0000, hazards: st0000.hazards.filter((h) => h.owner !== 'enemies' || (!popsHidden && h.own['hand'] === POP_HAND)) } as unknown as State) : st0000);
   const st00 = shotsHidden ? ({ ...st000, hazards: st000.hazards.filter((h) => !isShot(h)) } as unknown as State) : st000;
   const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards], ...(kegged.props?.length || kegged.gold?.length ? { field: { ...st00.field, props: [...st00.field.props, ...(kegged.props ?? [])], coins: [...st00.field.coins, ...(kegged.gold ?? [])] } } : {}) } as unknown as State) : st00;
@@ -2080,6 +2100,82 @@ const effectsDev = {
       .map((e) => ({ id: e.id, state: String(e.act?.state ?? ''), card: String((e.act as unknown as { card?: string } | undefined)?.card ?? ''), dL: Math.round(Math.hypot(e.pos.x - at.x, e.pos.y - at.y) * 100) / 100 }))
       .sort((a, b) => a.dL - b.dL);
     return { tick: st.clock.tick, men, shots: st.hazards.filter((h) => h.own['hand'] === BOLT_HAND && h.phase === 'live').length };
+  },
+  /**
+   * THE MUSTER LINE'S ROW (see `Mustered`): `way` the march's way in radians, `gap` the aisle's middle across the march from
+   * the knight in L (to the march's left where over nought), `share` of the march run, `show` a trial's look, `today` or
+   * `mark`. null: taken off again. Answers what was laid, each place also as a point of this window.
+   */
+  musterHere(opts: null | { way: number; gap: number; share: number; show: MusterShow }): Record<string, unknown> {
+    if (mustered) for (const w of mustered.was) register(w.kind, w.look, w.form, w.painter);
+    mustered = null;
+    if (!opts) return {};
+    const st = need().state;
+    const now = st.clock.tick, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const R = settingNumber('boss_arena_radius_L'), deep = kitCardNumber('W4', 'Tell', 'deep_L'), gapL = kitCardNumber('W4', 'Tell', 'wide_L');
+    const ring = { x: st.rider.pos.x, y: st.rider.pos.y };
+    const ux = Math.cos(opts.way), uy = Math.sin(opts.way), lx = -uy, ly = ux;
+    const at = (along: number, across: number): { x: number; y: number } => ({ x: ring.x + ux * along + lx * across, y: ring.y + uy * along + ly * across });
+    const tellTicks = ticksOf(settingNumber('warlord.muster.tell_s')), marchTicks = Math.max(1, ticksOf((R + R) / settingNumber('speed_run')));
+    const gone = Math.round(opts.share * marchTicks);
+    const front = -R + (R + R) * opts.share;
+    const hazards: unknown[] = [], items: WorldItem[] = [], sides: Record<string, unknown>[] = [];
+    [1, -1].forEach((side, n) => {
+      // src/sim/boss/warlord.ts, rowOf, line for line
+      const to = Math.min(Math.max(front, -R), R);
+      const from = Math.min(Math.max(front - deep, -R), to);
+      let r = (to - from) / 2;
+      const along = to - r;
+      const edge = side * opts.gap + gapL / 2;
+      let far = Math.sqrt(Math.max(0, (R - r) * (R - r) - along * along));
+      let near = edge + r;
+      if (near > far) {
+        const room = edge + R > 0 ? (R * R - along * along - edge * edge) / ((edge + R) * 2) : 0;
+        r = Math.max(0, Math.min(r, room));
+        near = edge + r;
+        far = near;
+      }
+      near = Math.max(near, -far);
+      const a = at(along, side * near), b = at(along, side * far);
+      const id = MUSTER_STAND_IN_ID - n;
+      const times = { tellAt: now - gone - tellTicks, liveAt: now - gone, endAt: now - gone + marchTicks, once: false, raw: 1, own: {} };
+      const who = { ownerId: -1, owner: 'boss', attack: kitCard('W4').name, class: 'Hit', phase: 'live' };
+      const shape = { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+      // the side's printed mark: the floor still to be struck, from the row's back to the far wall, from the aisle's edge to the page's wall
+      const mid = at((from + R) / 2, side * (edge + R) / 2);
+      const box = R > edge && R > from ? { kind: 'box', x: mid.x, y: mid.y, hx: (ux * (R - from)) / 2, hy: (uy * (R - from)) / 2, w: (R - edge) / 2 } : null;
+      if (box) hazards.push({ id, ...who, shape, ...times, mark: { kind: 'stampede', shape: box, from: times.tellAt } });
+      if (opts.show === 'today' && r > 0) hazards.push({ id: id - 10, ...who, shape, ...times });
+      if (r > 0) items.push({ kind: 'burst', look: 'muster.band', form: 'live', id, x: a.x, y: a.y, x2: b.x, y2: b.y, size: r, angle: opts.way, t: opts.share } as unknown as WorldItem);
+      const e0 = at(along, side * edge);
+      sides.push({ side, id, r, rPx: Math.round(r * k * 100) / 100, firstPx: px(a.x, a.y), secondPx: px(b.x, b.y), aisleEdgePx: px(e0.x, e0.y), longL: far - near, markBox: box, markBoxMidPx: box ? px(box.x, box.y) : null });
+    });
+    const m: Mustered = { tick: now, hazards, items, show: opts.show, was: [] };
+    mustered = m;
+    // the lines the scene asks for the two marks' items: a draw of the copy, then its own list read
+    scene.draw(shownState(), 1);
+    const list = (scene as unknown as { model: { out: DrawItem[] } }).model.out;
+    const mine = list.filter((it) => it.id === MUSTER_STAND_IN_ID || it.id === MUSTER_STAND_IN_ID - 1);
+    const last = mine.length ? mine[mine.length - 1]!.id : -1;
+    const band = opts.show === 'today' || opts.show === 'mark' ? null : musterBandTrial(opts.show.charAt(0) as MusterLook, opts.show.endsWith('g'));
+    const seen = new Set<string>();
+    for (const it of mine) {
+      const key = `${it.kind}|${it.look}|${it.form}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const kind = it.kind as WorldKind;
+      const painter = lookFor(kind, it.look, it.form);
+      if (!painter) continue;
+      m.was.push({ kind, look: it.look, form: it.form, painter });
+      if (band) register(kind, it.look, it.form, (item, sink) => { painter(item, sink); if (item.id === last) for (const b of m.items) band(b, sink); });
+    }
+    return {
+      by: "the dev page: a stand-in row of the Muster Line on open floor (no ring's wall), the rules' own capsules a side and a printed Stampede box a side; the band is the item the scene will list, handed to a trial of dev/muster.ts",
+      pxPerL: k, way: opts.way, gapL: opts.gap, share: opts.share, show: opts.show, frontL: front, ringL: R, deepL: deep, aisleL: gapL, ringPx: px(ring.x, ring.y), marchTicks, tellTicks,
+      sides, marksListed: mine.map((it) => ({ kind: it.kind, id: it.id, look: it.look, form: it.form, mark: (it as unknown as { mark?: string }).mark ?? null })), trial: MUSTER_TRIAL,
+    };
   },
   /** What the quarrel's wraps laid in the picture last shown (`quarrelsHere`), each place also as a point of this window: read after `show`. */
   quarrelsSeen(): { pxPerL: number; bodies: unknown[]; shots: unknown[] } {
