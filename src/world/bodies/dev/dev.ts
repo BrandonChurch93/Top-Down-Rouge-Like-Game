@@ -1185,6 +1185,51 @@ function png(alpha: number): string {
   return canvas.toDataURL('image/png');
 }
 
+// ---- the flag of a hit, step by step (the lead's row of Dec 6, 2026, 2:14 PM MT: a boss that stands white) ----
+/**
+ * Play the stored ride on to `steps`, and after each step ask the scene its list (its `draw`, with no picture
+ * rendered) and note what it hands the painter of `look` and `form`: '1' the item carries the flag of a hit
+ * (FLAG.flash, the scene's: src/scenes/level/model.ts), '0' it does not, '-' no such item was handed (none lives, or
+ * the scene lists none). The painter is the game's own and is called as ever; the note is read beside it.
+ */
+function flagsThrough(steps: number, look: string, form: string): { from: number; to: number; said: string } {
+  need();
+  if (replayInputs === null) throw new Error('No stored ride is started: call bodiesDev.startReplay first');
+  const was = lookFor('enemy', look, form);
+  if (was === null) throw new Error(`No painter is registered for the enemy "${look}" of form "${form}"`);
+  let seen = '-';
+  register('enemy', look, form, (it, s) => { seen = (it.flags & FLAG.flash) !== 0 ? '1' : '0'; was(it, s); });
+  const from = replayed;
+  let said = '';
+  try {
+    while (replayed < steps) {
+      replayTo(replayed + 1);
+      seen = '-';
+      scene.setDiagnostic('none');
+      scene.draw(pictured(), 0);
+      said += seen;
+    }
+  } finally { register('enemy', look, form, was); }
+  return { from, to: replayed, said };
+}
+
+/** Where the living body `id` of the rules stands in the picture, in px, and its radius in px; null when it does not live. */
+function placeOf(id: number): { px: number; py: number; radiusPx: number; pxPerL: number; hp: number; tick: number } | null {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  const e = st.enemies.find((x) => x.id === id && !x.gone && x.hp > 0);
+  return e ? { px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k, pxPerL: k, hp: e.hp, tick: st.clock.tick } : null;
+}
+
+/** One picture of the level, and of it the box (x, y, w, h in px of the window) as a PNG data address. */
+function cut(alpha: number, x: number, y: number, w: number, h: number): string {
+  show(alpha);
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  c.getContext('2d')!.drawImage(canvas, x, y, w, h, 0, 0, w, h);
+  return c.toDataURL('image/png');
+}
+
 // ---- the strip: the body alone, through the same painter and a sink of the page's own ----
 let app: Application | null = null;
 const row = new Container();
@@ -2011,7 +2056,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
