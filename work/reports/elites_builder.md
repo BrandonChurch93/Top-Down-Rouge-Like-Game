@@ -2,6 +2,31 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 43, the Hex-Cross Root Glyph prints 'patch.cross' (Dec 6, 2026, 7:56 AM MT), branch agent/elites, code rev 7dc866b96d64d08e9c7f1bfff4be42e3286e99ae; NOT YET A HAND-IN (waits on the contract builder's hand-in sha)
+
+Ordered by the contract builder's mail of 7:43 AM (the lead's yes of 7:41 AM): "the word on the Hex-Cross Root Glyph ALONE (src/sim/enemies/elites/play.ts l.1597, mark.kind 'patch.cross' in place of 'patch' where the patch is the Witch's own glyph and no rule; the Briar Snags and the Troll Bile Pools keep 'patch'), red first, over my hand-in's sha which I name to you when tsc is 0 on it." It closes my own finding of 2:39 AM (the mapper's row O1728: the glyph and the Wolf's snag both said 'patch' and were painted alike; ENEMIES-elites.md l.143 says "distinct crossed-X ... visually distinct from regular circular LA2 `Briar Snags`").
+
+THE COMMITS, in order, over e0362d54:
+- 9b5e46ff: merge of origin/main fe55e8f662cc799016622cd89effe24964f967b4 (round T51 landed). No conflict; no file of mine touched.
+- df240584: merge of origin/agent/contract-t52 2d41bd8e0e0c8d50ef1ec12f0b846e454df64e60 (the word 'patch.cross' in DANGER_MARK_KINDS, markFamilyOf). No conflict. Built on before the contract builder named his hand-in, so that the work was ready for the cut; his hand-in's sha is merged over this when he names it.
+- 650071e7, RED: tests/sim/enemies/elites/glyph-word.test.ts (new, 8 tests) and one expectation of tests/sim/enemies/elites/patches.test.ts (proveSlow takes the word its patch prints: the snag 'patch', the glyph 'patch.cross'). MEASURED red on this commit: 5 failed, 21 passed of the two files (4 of the new file, 1 of patches), each by "expected 'patch' to be 'patch.cross'".
+- 7dc866b9, the code: src/sim/enemies/elites/cards.ts `Patch.word` (a word of the contract's danger marks, 'patch' or 'patch.cross'), given by `patchOf` to the Briar Snag as 'patch' and to the Hex-Cross Root Glyph as 'patch.cross'; src/sim/enemies/elites/play.ts `seedPatch` writes `patch.word` as the mark's kind. The Troll's pools (play.ts, 'patch') are not touched. Two lines of patches.test.ts hold the card's word.
+
+WHAT THE WORD MOVES AND WHAT IT DOES NOT: the mark's kind on the glyph's hazard, and so the hash of a ride that holds the glyph. Not moved: the circle (Hazard.shape and mark.shape), its tell and life, its cap, its site, its slow, its beat, own.patch, own.form. No place of src/sim/enemies/elites compares a mark's word with 'patch' (READ: rg over the folder; `h.own['patch']` is the hand's own bag), so no reader of mine needed markFamilyOf; the tests ask it.
+
+WHAT THE TESTS HOLD (glyph-word.test.ts): the glyph prints the word, plain and veteran, on a copy of the disc of the card's own width, from the tick its tell began, and slows as before; the word is a danger mark of the patch's family; the Wolf's snag and the Troll's pools keep 'patch'; across the 32 cards, plain and veteran, the word stands on no other hazard and every mark of the patch's family lies on a patch or a pool; the cards whose Strike says "crossed-X" in the data are this one alone.
+
+MEASURED alone on 7dc866b9, 7:48 to 7:54 AM:
+- tests/sim/enemies/elites at the data's field_zoom_start 0.75: 50 files, 2,550 passed, 0 failed, 1 skipped, 30 s; with the start laid 1.00 (overlay put back, tree clean): 50 files, 2,548 passed, 0 failed, 1 skipped, 28 s.
+- the quick list: 244 files, 5,792 passed, 0 failed, 1 skipped, 256 s.
+- tests/sim/integration/stored-rides.test.ts: 1 file, 2 passed.
+- tsc --noEmit: exit 1 with ONE error, tests/world/marks/footprints.test.ts l.39 ('patch.cross' missing in KINDS), the contract builder's red by design, the marks painter's to cure. No error of a file of mine.
+NOT RUN: the build, the whole npm test, plan-values --check, the page check, any ride of land 2 on the real page, a still of the glyph.
+
+THE RIDES: the ten stored and judged rides (replays/ 4, judged/ 6) are all of LA1.1 and hold no Witch (READ by their names; the Elder Briar Witch is land 2's second named elite). STATED, not measured on this head: a ride that holds the glyph changes its hash from the first checkpoint after the glyph is laid, with the same steps and the same end, as ELITES 42's word did.
+WHAT IT MUST LAND WITH (READ on this tree): the painter's reader src/world/marks/paint.ts l.679 asks `it.mark === PATCH.word` and the scene's src/scenes/level/model.ts l.4818 asks `m.kind === MARK_PATCH`; until both ask the family, a glyph that says 'patch.cross' is not read as a patch by either. So this rev lands only with the contract's hand-in, the marks painter's reader and the scene builder's reader.
+PICKS: none new (the word is ruled). 83 lines of the folder say PICK, as at the T51 hand-in (cards.ts 24, play.ts 57, reads.ts 1, way.ts 1). MANIFEST not moved. Disk 5.7 GB free.
+
 ## T51's second and third heads, my folder's tests on them: green (Dec 6, 2026, 6:14 AM MT); no code of mine changed, no rev
 
 Asked by the lead at 6:06 AM (second head) and 6:07 AM (third head: stop, begin again). Each head laid detached in my own clone, then my branch laid back; each run alone. My folder's files on both heads are those of 59e286af (git diff, 0 lines).
