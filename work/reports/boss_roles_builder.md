@@ -146,6 +146,54 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2b: THE WARCHIEF'S RIDES (O734): one ride reaches no fight, and why; the knight who only flees FALLS, he does not stand for ever (Dec 6, 2026, 1:10 PM MT)
+
+Signed J2b. A measure and a print; no file of `src/` moves but one line of comment in `src/sim/boss/skylord.ts` (the lead's
+word of 12:49 PM MT on O703's pick 3: both sources of the second lane's lock said in one line). No expect is moved.
+
+**What O734 asked, and what was MEASURED** (`WARCHIEF_RIDES=1 nice -n 15 npx vitest run tests/sim/boss/warlord-ride.test.ts`,
+alone, on b2dd399c, 12:43:56 to 12:58:34 PM MT): 9 passed, 1 failed of 10. The net of the nine caught nothing. The one
+that fails is "plain, away, straight (AwayRider)", seed 20261202, on LA1.6: `no fight in 93600 steps at 420.00 s of the
+level's clock`.
+
+**The cause, MEASURED.** LA1.6 has three fights: at 210 s the Runner (Fox Plunder-Rider), at 420 s the Marksman in its
+stronger form (Brigand Quarrelmaster), at 600 s the Warlord. The ride keeps the knight's health full by hand until the
+Warchief's warning (`kept`, the ride's own switch). The AwayRider never fights: the Runner got away (bossEscaped, tick
+14762) and the Marksman's fight, named at tick 27362 and locked at tick 27542, never ended: at the ride's cap (step
+93600, tick 93300) the Marksman stood at 99.1% of its health and the level's clock stood at 420.00 s. The level's clock
+does not run in a fight, so the Warchief's hour never came. The fight that never ended is the TEST'S, not the game's: the
+hand that fills the knight's health is what kept him alive in it.
+
+**The lead's question of 1:04 PM MT (a fight that never ends), MEASURED:**
+
+| the ride (plain, LA1.6, AwayRider straight, seed 20261202) | the knight | the fight | the Marksman's shots that hit him | the Marksman at the end |
+|---|---|---|---|---|
+| the file's own, `WARCHIEF_UNKEPT=1` (no hand at all; 1:06:39 to 1:06:49 PM MT) | falls at tick 7027, 117.12 s of the level's clock, at level 4 | in no fight: the horde had him before the first one | none | not come |
+| a probe: the hand until the Marksman's fight is named (tick 27362), then no hand (1:04:46 to 1:05:48 PM MT) | falls at tick 30444 | 2,903 ticks, 48.38 s after the ring locked at tick 27542; 2,843 of them on the wall | 9, all Tracking Burst, all 9 on the wall; 103.5 taken; the first at tick 28626 (18.07 s in); Bolt Wall struck 30 times and hit 0 | 5189.8 of 5238.75 (99.1%) |
+
+"On the wall" is the probe's own reading: the knight 0.9 of the ring's reach or more from its middle. The probe was a
+file of its own under `tests/sim/boss/`, never committed and removed after the run; its lines stand in
+`/home/user/j2b-o734-probe2.log`. PICK (said to the lead): the file's own unkept ride never reaches the Marksman, so the
+question was answered by the second ride; a third form of `kept` in the file was NOT built.
+
+**So (a) stands: no cure.** A knight who only flees does not stand unhurt: with no hand on his health he is dead 48.38 s
+into the Marksman's fight, pressed on the ring. No stalemate was MEASURED. NOT MEASURED: a rider who flees AND has the
+means to outlast the bursts (a healed or shielded knight); no such rider is in the bed.
+
+**(b), built (the lead's YES):** `tests/sim/boss/warlord-ride.ts` gives `RideFacts.held`, and the line of a ride that
+reaches no fight of the Warchief's names what held it. MEASURED, the same ride, kept (1:07:02 to 1:08:09 PM MT):
+
+`RIDE plain, LA1.6 fight 3, away, straight (AwayRider), seed 20261202: no fight in 93600 steps at 420.00 s of the level's
+clock; held in fight 2 of the level (Brigand Quarrelmaster), stage fight, named at tick 27362, 1098.97 s before the ride's
+last tick 93300, its body at 99.1%`
+
+**(c), as ruled:** the failing expect stays (`expected -1 to be greater than 0`); it runs only under `WARCHIEF_RIDES=1`.
+
+**MEASURED beside:** `npx tsc --noEmit -p .` exit 0; the two files that read `warlord-ride.ts`
+(`tests/sim/boss/warlord-ride.test.ts`, `tests/sim/field/keg-standard.test.ts`) with no switch: 2 files passed, 6 passed,
+8 skipped (1:08:18 to 1:08:21 PM MT). NOT RUN: the boss folder, the quick list, `npm run replay`, the build, the whole
+`npm test` (no file of `src/` moves but a line of comment).
+
 ## J2b: THE RUNNER DID NOT GET AWAY WHILE IT COULD NOT BE HIT (LR63); today's twelve rides beside the table (Dec 6, 2026, 12:43 PM MT)
 
 Signed J2b. The lead's word of 11:54 AM MT on the balance question of the block "A MEASURE, NO CURE" below:
