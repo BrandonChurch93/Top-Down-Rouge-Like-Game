@@ -33,7 +33,7 @@ import { MOUNT, PACK as RIDER_PACK, installRider } from '../../src/world/rider/i
 import RIG from '../../src/world/rider/rig.json';
 
 // The script is plain .mjs: its shapes are read here as they come.
-const { FINAL_STATUSES, ICONS_FILE, KINDS, REGISTER_FILE, PACKS_DIR, RULED, WAITS, iconNames, notRuled, readSources, stateCommand, waiting } = script as any;
+const { FINAL_STATUSES, ICONS_BUILT, ICONS_FILE, KINDS, REGISTER_FILE, PACKS_DIR, RULED, WAITS, iconNames, notRuled, readSources, stateCommand, waiting } = script as any;
 
 const root = join(import.meta.dirname, '..', '..');
 type Part = { id: string; kind: string; state: string; gone?: true };
@@ -199,6 +199,11 @@ describe('the parts register and the one rule', () => {
   it('the icons\' map holds one line an icon of each class it maps, by the kit\'s own words, and every row it names is a row of the register', () => {
     expect(typeof ICONS_FILE, 'pipeline/parts.mjs exports ICONS_FILE').toBe('string');
     expect(existsSync(iconsFile), `${ICONS_FILE} is there`).toBe(true);
+    // the file's head, its first words (the lead's word of Dec 6, 2026, 4:37 AM MT): built is not approved
+    expect(typeof ICONS_BUILT, 'pipeline/parts.mjs exports ICONS_BUILT').toBe('string');
+    const [first, words] = Object.entries(JSON.parse(readFileSync(iconsFile, 'utf8')) as Record<string, unknown>)[0]!;
+    expect(first).toBe('built_means');
+    expect(String(words).startsWith(ICONS_BUILT), `the head of ${ICONS_FILE} begins: ${ICONS_BUILT}`).toBe(true);
     const mapped = Object.entries(iconLine?.classes ?? {}).filter(([, how]) => how === 'map').map(([cls]) => cls);
     expect(mapped.length, 'the icons\' line of RULED maps classes').toBeGreaterThan(0);
     // one line an icon, in the register's order, and no line of anything else
