@@ -11,7 +11,8 @@
 // for the blockout. Write the row; do not build the arc."
 // What the painter lays for the rules' circle `glaive<n>` with `flight` (src/sim/weapons/rime_glaive.ts): the
 // shot's own shadow, then the glaive turning; and WHERE THE SCENE TELLS ITS WAY (the contract's line (B) of
-// T52: on a flown circle `size2` 1 says that `angle` is the way it goes) the trace behind it on the way out
+// T52, src/contracts/world.ts l.368 to 372 on agent/contract-t52: on a flown circle `size2` is the length of its
+// last step in L and `angle` that step's way; `size2` 0: not told) the trace behind it on the way out
 // and the chips it sheds on the way back. The item's second place is the knight's shown place (R48).
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -64,10 +65,10 @@ const STEP = glaiveStepL();
 const FLIGHT = settingNumber('shot_flight_height_L');
 const BORN = 400;
 const KNIGHT = { x: 5, y: 6 };
-/** The rules' circle of a glaive `far` L from the knight on the line `line` from him; `told`: the way the scene tells (absent: it tells none, as on the main of T51). */
+/** The rules' circle of a glaive `far` L from the knight on the line `line` from him; `told`: the way the scene tells, with the length of the last step as it tells it (absent: it tells none, as on the main of T51). */
 const item = (far: number, lineOf = 0, told?: number, over: Partial<WorldItem> = {}): WorldItem => ({
   kind: 'shape', id: 3, x: KNIGHT.x + Math.cos(lineOf) * far, y: KNIGHT.y + Math.sin(lineOf) * far, x2: KNIGHT.x, y2: KNIGHT.y,
-  size: R, size2: told === undefined ? 0 : 1, angle: told ?? 0, arc: 0, facing: 1, look: GLAIVE_LOOK, form: 'base', t: 1, value: 0, shape: 'circle', stateSince: BORN, until: BORN, state: 'live', ...over,
+  size: R, size2: told === undefined ? 0 : STEP, angle: told ?? 0, arc: 0, facing: 1, look: GLAIVE_LOOK, form: 'base', t: 1, value: 0, shape: 'circle', stateSince: BORN, until: BORN, state: 'live', ...over,
 } as WorldItem);
 const line = (b: FrameBook = book) => {
   const l = weaponLines(b).find((x) => x.look === GLAIVE_LOOK);
@@ -326,6 +327,27 @@ describe('the trace on the way out (the lead, 5:22 AM MT: "each stroke a sliver 
     const deepOnes = slivers(out(), GLAIVE_CUT.deep).sort((p, q) => p.mx - q.mx);
     expect(deepOnes.length).toBeGreaterThan(2);
     for (let i = 1; i < deepOnes.length; i++) expect(deepOnes[i]!.alpha).toBeGreaterThan(deepOnes[i - 1]!.alpha);
+  });
+
+  it('reads the way as the scene tells it: the last step\'s length in `size2`, any length over none (the contract\'s line (B); the scene\'s T52 rev, model.ts: "it.size2 = Math.hypot(seen.dx, seen.dy)")', () => {
+    const gaps = (size2: number): number[] => {
+      const xs = slivers(lay(item(STEP * AGE, 0, 0, { size2 }), AGE, book, PIXEL_L), GLAIVE_CUT.deep).map((v) => v.mx).sort((p, q) => p - q);
+      return xs.slice(1, -1).map((x, i) => x - xs[i]!);
+    };
+    // the step of the data (no Fletching): the slivers the pick's ticks of that step apart
+    expect(gaps(STEP).length).toBeGreaterThan(1);
+    for (const g of gaps(STEP)) expect(near(g, STEP * GLAIVE.dashEvery, 1e-9)).toBe(true);
+    // none told: no trace
+    expect(slivers(lay(item(STEP * AGE, 0, 0, { size2: 0 }), AGE, book, PIXEL_L)).length).toBe(0);
+    // Fletching speeds the flight (src/sim/weapons/rime_glaive.ts l.57, flightSpeedMult): the slivers lie where THAT glaive flew, its own steps apart
+    const fast = STEP * 1.5;
+    const quick = slivers(lay(item(fast * AGE, 0, 0, { size2: fast }), AGE, book, PIXEL_L), GLAIVE_CUT.deep).map((v) => v.mx).sort((p, q) => p - q);
+    expect(quick.length).toBeGreaterThan(2);
+    for (let i = 1; i < quick.length - 1; i++) expect(near(quick[i]! - quick[i - 1]!, fast * GLAIVE.dashEvery, 1e-9)).toBe(true);
+    // a tick whose step is a part (the tick the glaive turns in, rime_glaive.ts l.88: "one stretch, or two when the glaive turns back inside it"):
+    // the trace does not leap toward the glaive for that tick: no step shorter than the data's is believed
+    for (const g of gaps(STEP * 0.4)) expect(near(g, STEP * GLAIVE.dashEvery, 1e-9)).toBe(true);
+    expect(gaps(STEP * 0.4).length).toBe(gaps(STEP).length);
   });
 
   it('a wake that dies, not equal beads (the lead, 5:47 AM MT: "each sliver is shorter and thinner the older it is (the newest whole, the oldest at half its length and half its breadth, even steps between)")', () => {
