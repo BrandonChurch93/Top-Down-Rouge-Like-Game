@@ -8,7 +8,7 @@ import { atan2 } from '../../../src/core/math';
 import { proseNumber, settingNumber, settingNumbers, weapons as weaponRows } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import { DEG, LEFT, PERCENT, facingAngle, wrap } from '../../../src/sim/weapons/frame';
-import { checkRows, checkTolerance, crowdReads, liftMarks, rideStraight, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, liftMarks, rideStraight, rowSetting, run, runWhile, still, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
 import type { Enemy } from '../../../src/sim/contract/index';
 
@@ -168,7 +168,7 @@ describe('the Rune Stones: the fan, the bounces, the returns', () => {
     it(`${r.label}: ${shocks(r) ? 'a stone\'s hit lays a Shock charge, and the next stone\'s hit on that body spends it' : 'no Shock'}`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       const [foe] = line(fx, 1);
-      while (fx.hits.length === 0) run(fx, 1);
+      runWhile(fx, () => fx.hits.length === 0);
       expect(foe!.status['shock'] !== undefined).toBe(shocks(r));
       run(fx, fx.ctx.ticks(cooldown(r)) - fx.state.clock.tick);
       const own = of(fx, foe!).filter(isHit(r)).map((h) => h.amount);
@@ -183,7 +183,7 @@ describe('the Rune Stones: the fan, the bounces, the returns', () => {
     const [a, b] = line(fx, 1 + 1);
     // The stone turns from the first body to the second, which is gone before it comes; it flies on to the
     // box's edge and back along its own line, through the first body again and again, for its whole life.
-    while (fx.hits.length === 0) run(fx, 1);
+    runWhile(fx, () => fx.hits.length === 0);
     b!.gone = true;
     let turned = false;
     run(fx, fx.ctx.ticks(cooldown(r)) - fx.state.clock.tick, () => {
@@ -198,7 +198,7 @@ describe('the Rune Stones: the fan, the bounces, the returns', () => {
     const r = rows[0]!;
     const fx = weaponFixture(ID, r.rank, r.form);
     const [foe] = line(fx, 1);
-    while (fx.hits.length <= 1) run(fx, 1);
+    runWhile(fx, () => fx.hits.length <= 1);
     foe!.gone = true;
     run(fx, fx.ctx.ticks(cooldown(r)) - fx.state.clock.tick);
     expect(fx.hits.length).toBe(1 + 1);

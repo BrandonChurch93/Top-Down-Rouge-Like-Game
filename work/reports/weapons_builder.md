@@ -2,6 +2,57 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE RULE OF THE CLOSER VIEW: the weapons' tests hold at field_zoom_start 0.75 and at 1.00 (Dec 5, 2026)
+
+Written at 21:17 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The order: the lead's mail of 7:55 PM MT. Over main `bb9f84f150ca31cc1bc0f703a460adb27c46fc08` by a merge (ddf6716b, the trailer on it). NO FILE OF src IS TOUCHED: tests only, all under tests/sim/weapons/. No expect of any test is moved or cut.
+
+### The counts (MEASURED; `npx vitest run tests/sim/weapons/ --reporter=json`, each run alone on the machine)
+
+| when | the data | files | tests | passed | failed | skipped |
+|---|---|---|---|---|---|---|
+| before any mend, 20:26:47 to 20:39:34 | the ONE line field_zoom_start 0.75 laid over settings.json | 84 (2 failed) | 2,516 | 2,511 | 4 | 1 |
+| after the mend, 20:47:18 to 21:00:34 | the same line laid over | 84 (0 failed) | 2,533 | 2,532 | 0 | 1 |
+| after the mend, 21:00:51 to 21:16:37 | as the data stands (1.00) | 84 (0 failed) | 2,533 | 2,532 | 0 | 1 |
+
+The line was laid over src/data/settings.json alone, committed nowhere and put back (`git status --short src/` empty before the commit). The one skip is blight_curse.real's OWED of old. The 17 tests more: 16 new (aim 7, knight_lance 5, iron_bulwark 4) and made_7e_grid 643 for 642 (its count is the grid's own: one stretch more is found on the view of 1). tsc --noEmit: 0 (MEASURED, 21:16).
+
+### The four reds read to their cause: all four the BED'S, no fault of the rules at 0.75 found
+
+- made_7e_grid (3 of 642). The bed puts the body of a cell at `state.view.w / bed.near` before the rider (l.257, l.261): the SHOWN view's width is the test's yardstick, so at 0.75 every body stood a quarter nearer and three cells moved: (a) "push by unbroken_charge: Summoner, 'tell'" NOT REACHED; (b) LA1 War Banner, slow by the_wild_hunt in 'walking' at step 503 (the twin halted on that step: 0.02280 L against 0.00000 L); (c) LA1 Telegraphed Charger, Freeze by frost_horn in 'recovery' (the left-behind body's act after the thaw differs from the twin's). STATED for (c): which rule takes the body off sooner is UNKNOWN (likely the enemies' off-screen rule; not read through). MEASURED: with the bed on the view of 1 by name all 643 are green with the 0.75 line laid over.
+- steel_pulse_loop (1 of 11, l.432, "0 got"). The hand's ride LA2.10 seed 20261202. STATED from my probe (a scratch test, deleted; a probe's figure, no test holds it): in the ring the view is 18 x 18 at zoom 1.000 at both starts (the ring fight widens it) and the boss module reads no view; the ride BEFORE the boss differs at 0.75, the ring locks with the knight elsewhere, the test's hand presses him on the wall 11.04 L from the Warlord, past the 7 L and 6 L reach of every weapon he holds, the fight never ends (hp 4,508 from tick 18,753 to 107,940), and the bodies the pulse reaches there take no push (pushShare 0: in their strike). At 1.00 the same seed: the Warlord 6.03 L off, killed, 50 pushed in the ring. A ride's fact of the test's hand, as "LA3.10 seed 20261203: 0 (no body pushed)" was at the picking. MEASURED: on the view of 1 by name, 11 of 11 with the 0.75 line laid over. steel_pulse_wall (O1590) was 6 of 6 at 0.75 before any mend.
+
+### Which weapons read the screen (MEASURED by `rg -n "\.view\b" src/sim/weapons`: three places, no other)
+
+1. `aimable` (frame.ts l.306 to l.311): a body is aimed at only on the rectangle SHOWN plus aim_view_margin_L (1.0). Through nearest / nearestFirst: Longbow, Rime Glaive, Thunder Bell (first target), Blight Curse (first target), Storm Falcons, The Wild Hunt; the Holy line's flash (mutation.ts l.557); through `densestSpot`: Fireball, Comet Flail, Plague Mire. The jumps and bounces (Bell l.66, Stormward Snares l.109, Rune Stones l.190, Curse l.105) read `foes`, no screen.
+2. Sunderlance (knight_lance.ts l.86, the plan's own w_lance_burst_at_evolved "where the line leaves the view, or 12.0 L"): the line and its burst end at the edge of the rectangle SHOWN.
+3. `radial` (shapes.ts l.16): the cap of a rider-centred attack reads `view.base`, the window at 1.00x: the same at every start (the lead's pick of the camera round).
+
+WHAT IS OTHERWISE AT THE CLOSER VIEW (STATED, reckoned from the settings view_area_L2 324, the margin 1.0, the reaches 7.0 and 6.0, on a 16:9 window = 24 x 13.5 L; the camera taken as centred on the knight, which its lead may shift):
+- The aim: at 1.00 the short half and the margin are 7.75 L, wider than the 7 L reach, so the reach binds. At 0.75 they are 6.06 L: a body 6.06 to 7 L straight above or below is aimed at on the window and NOT at 0.75 (it is more than the margin off the screen). The densest search (6 L) still stands inside, but counts no body past 6.06 L at the edge of a spot. Sideways nothing changes (9 + 1 L).
+- Sunderlance: the line is 12 L on the window (its own length) and 9 L at 0.75, the burst with it: a quarter shorter. The plan's rule as written; the check's Evolved columns stand (their bodies are inside the jab).
+- Counts and caps: none moves (radial reads the window).
+None of this is read as a fault of the rules: it is the plan's "aimed at on the screen" and "where the line leaves the view" on a smaller screen. It is the lead's to weigh.
+
+### What was done (files, all tests/sim/weapons/)
+
+- (ii) BY NAME: helper.ts `BED_VIEW` (= the contract's ZOOM_NONE), given as `RunStart.fieldZoomStart` by `weaponFixture` (unless the test gives its own), by made_loop.ts `made`, real_ride.ts (2), steel_pulse_loop, burrower_loop, unseen_ticks, whole_run (2), and the bare fixtures of relic_held, stats (2), recipes, recipes_pure. helper.ts also: `dataView()` (the data's start, by the contract's one reader), `closerViews()` (the rows of field_zoom_start_choices under the window).
+- (i) ABOUT THE VIEW: "Area scales" of frost_horn, censer, iron_bulwark now stand on `dataView()` and reckon the cap from `view.base`, as the rule does (they read the rectangle shown before).
+- (ii) ONE TEST OF EACH RULE THAT READS THE VIEW, at every row of field_zoom_start_choices under 1 (0.67, 0.75, 0.83, read from the data): aim.test.ts (aimable along both sides; and in a weapon's hand: the Longbow on the widest window, view_max_aspect); knight_lance.test.ts (Sunderlance's end at the shown edge: NO test held that edge before today); iron_bulwark.test.ts (the twin of the ease-out test: the wave does not shrink on a ride that starts closer).
+- (iii) A BOUND ON EVERY LOOP: helper.ts `bound(fx)` and `runWhile` (the level's length in ticks); 13 bare `while (...) run(fx, 1)` of the_wild_hunt, rime_glaive, storm_falcons, rune_stones (the helper's files: told, no expect moved); 3 more waits of the_wild_hunt; `for (;;)` of contract3 l.885; the `rode` loops of steel_pulse_landed and steel_pulse_wall (made_loop.ts `levelTicks`). The others had a bound already (STATED by reading each `while` and open `for` of the folder).
+- TEETH (MEASURED, between the clock read of 20:42:17 and the run's start of 20:47:18, on uncommitted copies put back at once: aimable and Sunderlance made to read view.base, radial made to read the rectangle shown): 13 failed of 184 in the five files (aim 6, iron_bulwark 4 = the 3 new and the ease-out test, knight_lance 3). The "Area scales" of frost_horn and censer stayed green under it: their cap does not bite at the cap of Area on this window, before as now (no teeth on the cap; the bulwark's two tests hold it).
+
+### PICKS
+
+- PICK (the lead's rule, (i) against (ii)): "about the view" is read as a test whose SUBJECT is a rule that reads the view (the three above). A test that only uses the view as a yardstick to place a body (part_aim, mutation's flash, plague_mire, part_smite, share_zero, plays and others) stands on BED_VIEW by name through `weaponFixture`. To undo: give that test `{ start: { fieldZoomStart: dataView() } }`.
+- PICK: the bound of a wait is the level's length in ticks (no setting names a test's bound). To undo: helper.ts `bound`.
+
+### NOT DONE, NOT RUN
+
+- NOT RUN: `npm test` whole, the plan-values check, `npm run build`, any file outside tests/sim/weapons/ (no src touched since my last whole run: none owed by the hand-in form).
+- lr67_real_fight.test.ts lays its bed by tests/sim/boss/helpers `bossFixture` (the boss builder's; it takes no view): it stands on the data's start, unnamed. Green at both (MEASURED, in the counts above). A line in bossFixture is its owner's.
+- The stored rides: nothing ((v), their owners', on the trial of the round in which the data moves).
+- Free disk 3.7 GB (MEASURED, `df -h`, 21:16).
+
 ## THE AIM PROOF: the forward weapons on the direction last ridden (a proof, NOT a hand-in) (Dec 5, 2026)
 
 Written at 17:26 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. The order: the lead's mail of 4:46 PM MT on Brandon's word of 4:36 PM MT ("the rider only ever faces left and right ... it was hard to determine where some of my weapons were going to hit").

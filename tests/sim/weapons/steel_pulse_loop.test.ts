@@ -48,6 +48,7 @@ import { mutationId, pulsedName } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
+import { BED_VIEW } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
 // least 240,000 for a test that rides the real loop; none stands on vitest's own 5,000). The first test that
@@ -235,7 +236,7 @@ class RingHand {
 function ride(probed: boolean, level: LevelId, seed: number = SEED, hand = false): Ridden {
   const modules: Modules = { ...buildModules(), weapons: carrying() };
   const row = data.level(level);
-  const sim = createSim({ ...start, level, firstRun: false }, seed, 'computer', modules);
+  const sim = createSim({ ...start, level, firstRun: false, fieldZoomStart: BED_VIEW }, seed, 'computer', modules);
   const state = sim.state;
   const bed = hand ? new RingHand(seed) : new EveryTickRider(seed);
   const out: Ridden = { level, seed, shoves: [], pulses: 0, capsules: 0, stray: 0, end: '', hash: '', threw: null };
