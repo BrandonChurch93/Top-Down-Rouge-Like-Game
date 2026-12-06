@@ -2,6 +2,25 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 41, Mire Grasp reads rider.dir for a rider who stands; the trial head of T50 merged (Dec 6, 2026, 1:42 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
+
+On the lead's mail of 1:37 AM MT ("begin it at once on the trial head trial/t50 b3531f06"). Over ELITES 40 (84498ee0), in the order of the branch:
+- 74ba8c43: tests/sim/enemies/elites/cleave-window.test.ts lays its view by name (ZOOM_NONE), the lead's yes of 11:20 PM, Dec 5.
+- c173ef10: the report of the sheet at the closer view (no code).
+- 71e3ea40: merge of origin/trial/t50 b3531f0640d31f2642c75d8a277eb87457a5992a (it holds ELITES 40 and the contract's f9681fcd, Rider.dir). No conflict.
+- RED FIRST, tests/sim/enemies/elites/mire-bearing.test.ts (new): MEASURED on the merged head before the cure: 16 failed, 3 passed.
+- THE CURE, src/sim/enemies/elites/play.ts, lockOn: a rider who stands gives his way as rider.dir (ENEMIES-elites.md l.218, "the rider's last facing bearing"; GAME-PLAN-systems.md l.92; addendum 036 rule 6; the lead's yes: "rider.dir alone, the way he last rode, and not the told side"). The old PICK there is gone, the ruling stands in its place.
+
+MEASURED on 0b587f56db849bbb74a55cab951ceddb88243ab9, the data as the trial head holds it (field_zoom_start 0.75):
+- mire-bearing.test.ts: 19 passed.
+- my folder, tests/sim/enemies/elites: 49 files passed, 2,537 passed, 1 skipped, 0 failed.
+- my folder with field_zoom_start laid 1.00 (overlay, put back, git status empty): 49 files passed, 2,535 passed, 1 skipped, 0 failed.
+- the quick list (tests/sim/enemies, tests/sim/contract, tests/sim/rider/walls-clip.test.ts, tests/sim/boss/elites-t0.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts): 227 files passed, 5,659 passed, 1 skipped, 0 failed, 224 s.
+- tsc --noEmit: exit 0.
+- NOT RUN, by the lead's word ("No whole npm test by you"): the whole npm test, plan-values --check, npm run build.
+
+PICKS: 82 (play.ts 57, cards.ts 24, reads.ts 1), one fewer than ELITES 40 (the fallback's pick became the ruling). MANIFEST not moved. Disk: 7.2 GB free.
+
 ## THE ELITES AT THE CLOSER VIEW, a sheet and its faults (Dec 6, 2026, 12:55 AM MT), branch agent/elites, tree 74ba8c43998f6d412853556bbd414b8fff4e396d; no code of mine changed, no rev
 
 Asked by the lead at 12:21 AM: "your elites at the closer view of three quarters (rim, ring, pennant, chevrons in the four windows on your own tree with field_zoom_start laid at 0.75, not committed), a sheet with your faults."
