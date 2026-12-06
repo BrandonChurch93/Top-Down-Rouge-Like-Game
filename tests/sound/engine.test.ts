@@ -195,7 +195,13 @@ describe('a loop that already sounds', () => {
     expect(sources[0]!.loop).toBe(true);
     expect(sources[0]!.started).toBe(1);
     expect(sources[0]!.stopped).toBe(0);
-    expect(sources[0]!.to).toEqual([made[0]!.gains[1]]);
+    // The loop sounds through a volume of its own, which its ramp runs down (tests/sound/ramp.test.ts), into the effects'.
+    const own = made[0]!.gains.at(-1)!;
+    expect(made[0]!.gains.indexOf(own)).toBeGreaterThan(1);
+    expect(sources[0]!.to.length).toBe(1);
+    expect(sources[0]!.to[0]).toBe(own);
+    expect(own.to.length).toBe(1);
+    expect(own.to[0]).toBe(made[0]!.gains[1]);
     expect(sound.sounding(aLoop)).toBe(true);
   });
 

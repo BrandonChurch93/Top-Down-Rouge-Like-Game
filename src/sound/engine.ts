@@ -11,7 +11,7 @@
 //
 // The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
 import { musicList, settingNumber } from '../data/index';
-import { factsOf, sameCapOf } from './budget';
+import { factsOf, planBudget, sameCapOf } from './budget';
 import type { CueFacts, SoundBudget } from './budget';
 import { isCut } from './cuts';
 import { ELITE_RATE } from './elite';
@@ -115,7 +115,7 @@ export class SoundEngine {
   private readonly owns = new WeakMap<SourceLike, GainLike>();
   private levels: SoundLevels;
 
-  constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = {}) {
+  constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = planBudget()) {
     this.levels = { ...levels };
   }
 

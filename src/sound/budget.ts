@@ -8,7 +8,7 @@
 // This file holds no number. It says what each cue is to the budget, from the data and the pairing: its place among
 // the plan's seven groups, the kind of sound the plan caps it as, whether it is the hurt sound, a gem tick or a mount
 // effect. The numbers are handed to the engine (src/sound/engine.ts) as a SoundBudget; a thing left out is not held.
-import { musicList, soundCues } from '../data/index';
+import { musicList, proseNumber, soundCues, views } from '../data/index';
 import type { ProseValueName } from '../data/index';
 import { isLoop } from './loops';
 import { pairing } from './pairing';
@@ -64,9 +64,22 @@ export const BUDGET_NAMES = {
  */
 export const BUDGET_WAITS: readonly ProseValueName[] = ['sound_skipped_fade_ms'];
 
-/** The plan's own budget, each number read from the data by its name. */
+/** The milliseconds of a second: a unit, not a number of the game. */
+const MS_PER_S = 1000;
+/** The word the data writes milliseconds in (the column `unit` of a value of the plan's prose). */
+const UNIT_MS = 'ms';
+
+/**
+ * The plan's own budget, each number read from the data by its name. A time the plan writes in milliseconds is
+ * handed in seconds, which the audio context counts in: the data turns no unit.
+ */
 export function planBudget(): SoundBudget {
-  return {};
+  const budget: SoundBudget = {};
+  for (const [field, name] of Object.entries(BUDGET_NAMES) as [keyof SoundBudget, ProseValueName][]) {
+    const value = proseNumber(name);
+    budget[field] = (views.prose[name] as { unit: string }).unit === UNIT_MS ? value / MS_PER_S : value;
+  }
+  return budget;
 }
 
 /**
@@ -76,6 +89,8 @@ export function planBudget(): SoundBudget {
  */
 export const PRIORITY_GROUPS = ['warnings and hurt', 'rewards', 'the knight\'s weapons', 'elites, bosses and lords', 'regular enemy families', 'pickups', 'ambience'] as const;
 export type PriorityGroup = (typeof PRIORITY_GROUPS)[number];
+/** The highest of the seven: warnings and hurt. */
+const [FIRST_GROUP] = PRIORITY_GROUPS;
 
 /**
  * The group of the plan's list a cue stands in (the column `group` of game-plan/sound/cues.tsv; the sections of
@@ -165,7 +180,7 @@ export function factsOf(cue: string): CueFacts {
   const listed = GROUP_OF_LIST[letter];
   if (!music && listed === undefined) throw new Error(`${cue}: the group "${letter}" of the sound list has no group of priority in src/sound/budget.ts`);
   // A track of the music is no effect voice and takes no voice from one: it stands with the highest.
-  const group: PriorityGroup = hurt || listed === undefined ? PRIORITY_GROUPS[0] : listed;
+  const group: PriorityGroup = hurt || listed === undefined ? FIRST_GROUP : listed;
   const facts: CueFacts = {
     group,
     place: PRIORITY_GROUPS.indexOf(group),

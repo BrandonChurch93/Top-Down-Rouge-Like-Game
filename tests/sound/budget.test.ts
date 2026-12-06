@@ -165,6 +165,8 @@ describe('with no budget handed nothing is held', () => {
     for (let n = 0; n < many; n++) expect(sound.fire(cue)).toBe(true);
     expect(context.sources.length).toBe(many);
     expect(context.sources.every((source) => source.stops.length === 0)).toBe(true);
+    // A voice of a cue no moment cuts short is not kept: the engine hears nothing of its end.
+    expect(context.sources.every((source) => (source.onended ?? null) === null)).toBe(true);
   });
 });
 
