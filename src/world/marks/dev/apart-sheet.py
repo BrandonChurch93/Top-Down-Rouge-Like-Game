@@ -4,11 +4,12 @@ tell stands fullest and nearest the fill; the two must tell apart there at 100 p
 darkest floor, upright phone and computer"): on the palest floor (land 5) and the darkest (land 2), hand-set
 on the dev page and drawn at the game's own size, nothing made larger:
 
-    a lane's tell at its last step | the same lane live | F1 Boreal Sweep's fan at its tell's last step | its strike half run
+    a lane's tell at its last step, with the chevrons' word | the same with no word (the band at its fullest) |
+    the same lane live | F1 Boreal Sweep's fan at its tell's last step | its strike half run
 
     python3 apart-sheet.py --window <wide|phoneUpright> --lane <dir> --f1 <dir> --out <file.png>
 
-`--lane` holds <land>-<window>-charge-{floor,a-100,live-a}.png (dev/chevron-still.mjs --lanes charge);
+`--lane` holds <land>-<window>-charge-{floor,a-100,b-100,live-a}.png (dev/chevron-still.mjs --lanes charge);
 `--f1` holds <land>-<window>-F1-{filled-100,strike-50}.png (dev/sweep-still.mjs --set look --cards F1 --only
 filled-100,strike-50).
 PROVED before the sheet is written: every two pictures it holds differ (rows.py, refuse_equal), and the count
@@ -16,7 +17,8 @@ of pixels each pair differs in is said under it.
 READ FROM THE DRAWN PICTURES and said under each (a tool's figures): the light of 255 (0.2126 R + 0.7152 G +
 0.0722 B) of a place's middle colour (the median of each of R, G and B), and how far two such colours stand
 apart (CIE76, the distance in L*a*b*: light alone misses a fill that differs in redness):
-  the lane: its body in its tell and live (the pixels the mark changes in both stills, clear of its edge);
+  the lane: its body in each tell and live (the pixels the mark changes in all three stills, clear of its
+  edge, over the bare floor alone), and how many pixels of the fullest band and of the live lane differ, in the body and in all;
   the cone: the live part's fill (found from the differing pixels on the fan's middle line, where FACTS.json
   beside the stills says the beam lies: the largest piece of the differing pixels of that light), the paler
   pixels of its outer line (the 75th of 100 of the differing pixels just outside the fill), the fan's wash
@@ -85,24 +87,35 @@ def main():
     grid = []
     facts = json.load(open(f'{a.f1}/FACTS.json'))['stills']
     for land, floor_name in LANDS:
-        # THE LANE.
+        # THE LANE: its tell at its last step both ways the game draws one (with the chevrons' word: a wash and the
+        # chevrons; with no word: the band that fills it, at its fullest), and live.
         floor = still(f'{a.lane}/{land}-{a.window}-charge-floor.png')
         tell = still(f'{a.lane}/{land}-{a.window}-charge-a-100.png')
+        full = still(f'{a.lane}/{land}-{a.window}-charge-b-100.png')
         live = still(f'{a.lane}/{land}-{a.window}-charge-live-a.png')
-        both = np.any(tell != floor, axis=2) & np.any(live != floor, axis=2)
+        marked = [np.any(im != floor, axis=2) for im in (tell, full, live)]
         differ = int(np.any(tell != live, axis=2).sum())
-        if differ == 0 or not both.any():
-            sys.exit(f'apart sheet: REFUSED: {land}, {a.window}: the lane in its tell and live are one picture')
-        body = cv2.erode(both.astype(np.uint8), k(INSIDE)) == 1
+        differ_full = int(np.any(full != live, axis=2).sum())
+        if differ == 0 or differ_full == 0 or not all(m.any() for m in marked):
+            sys.exit(f'apart sheet: REFUSED: {land}, {a.window}: the lane in a tell and live are one picture')
+        body = cv2.erode((marked[0] & marked[1] & marked[2]).astype(np.uint8), k(INSIDE)) == 1
         if not body.any():
             sys.exit(f'apart sheet: {land}, {a.window}: the lane has no body {INSIDE} px inside its edge')
-        ct, cl = colour(tell, body), colour(live, body)
-        lt, ll, lf = light(ct), light(cl), light(colour(floor, body))
-        x0, x1, y0, y1 = box(np.any(tell != floor, axis=2) | np.any(live != floor, axis=2), floor.shape, MARGIN)
+        # Over the bare floor alone (the floor's most common colour under the body): a pale patch of the land
+        # under a part of the lane would move a middle figure and say nothing of the mark.
+        tones, counts = np.unique(floor[body].reshape(-1, 3), axis=0, return_counts=True)
+        body &= np.all(floor == tones[counts.argmax()], axis=2)
+        ct, cb, cl = colour(tell, body), colour(full, body), colour(live, body)
+        lt, lb, ll, lf = light(ct), light(cb), light(cl), light(colour(floor, body))
+        # Where the fullest band and the live lane differ at all: in the body, or at the edge alone.
+        in_body = int((np.any(full != live, axis=2) & body).sum())
+        same = 100 * (1 - in_body / int(body.sum()))
+        x0, x1, y0, y1 = box(marked[0] | marked[1] | marked[2], floor.shape, MARGIN)
         cut = lambda im: Image.fromarray(im[y0:y1, x0:x1])
         row = [
-            (cut(tell), f'{floor_name}: a lane\'s tell at its last step. Its body {lt:.1f} (the bare floor there {lf:.1f})'),
-            (cut(live), f'the same lane live. Its body {ll:.1f}: {abs(ll - lt):.1f} of light and {apart(cl, ct):.1f} of colour from its tell\'s last step. {differ} px differ'),
+            (cut(tell), f'{floor_name}: a lane\'s tell at its last step, with the chevrons\' word. Its body {lt:.1f} (the bare floor there {lf:.1f})'),
+            (cut(full), f'the same lane\'s tell at its last step with no word: the band at its fullest. Its body {lb:.1f}'),
+            (cut(live), f'the same lane live. Its body {ll:.1f}: {abs(ll - lt):.1f} of light and {apart(cl, ct):.1f} of colour from the tell with the word; {abs(ll - lb):.1f} and {apart(cl, cb):.1f} from the fullest band, and {same:.0f} of 100 of the body\'s pixels are the very same in both: the band at its fullest wears the live fill, and its outline and its far end are what differ'),
         ]
         # THE CONE.
         told = still(f'{a.f1}/{land}-{a.window}-F1-filled-100.png')
@@ -150,7 +163,7 @@ def main():
         cut = lambda im: Image.fromarray(im[y0:y1, x0:x1])
         row += [
             (cut(told), f'F1\'s fan at its tell\'s last step (the edge stands at the fan\'s side). The fan where the live part will lie {ft:.1f}'),
-            (cut(struck), f'F1\'s strike half run. The live part\'s fill {p:.1f}: {abs(p - ft):.1f} of light and {apart(cp, cf):.1f} of colour from the fan\'s tell there, {abs(p - lt):.1f} and {apart(cp, ct):.1f} from the lane\'s tell, {abs(p - w):.1f} and {apart(cp, cw):.1f} from the fan\'s wash beside it ({w:.1f}); the paler pixels of its outer line {q:.1f}. {int(changed.sum())} px differ'),
+            (cut(struck), f'F1\'s strike half run. The live part\'s fill {p:.1f}: {abs(p - ft):.1f} of light and {apart(cp, cf):.1f} of colour from the fan\'s tell there, {abs(p - lt):.1f} and {apart(cp, ct):.1f} from the lane\'s tell with the word, {abs(p - lb):.1f} and {apart(cp, cb):.1f} from the lane\'s fullest band, {abs(p - w):.1f} and {apart(cp, cw):.1f} from the fan\'s wash beside it ({w:.1f}); the paler pixels of its outer line {q:.1f}. {int(changed.sum())} px differ'),
         ]
         grid.append(row)
         print(f'apart sheet: {land} {a.window}: ' + ' | '.join(cap for _, cap in row))
