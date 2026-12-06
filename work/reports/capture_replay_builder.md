@@ -7,7 +7,7 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
-## THE FIELD ZOOM'S START VALUE: THE JUDGED RIDE'S TEST HOLDS AT 0.75 AND AT 1.00 (for T50, one sha over 888ff98c); AND THE STICK ROUND'S VERDICT; written Dec 5, 2026, 8:37 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+## THE FIELD ZOOM'S START VALUE: THE JUDGED RIDE'S TEST HOLDS AT 0.75 AND AT 1.00 (for T50, one sha over 888ff98c); AND THE STICK ROUND'S VERDICT; written Dec 5, 2026, 8:36 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 Orders: the lead's note of 7:56 PM (passed by the riders builder 8:01 PM): before the data's `field_zoom_start` moves, every test holds at 0.75 AND at 1.00; the lead's mail of 7:49 PM: my checks on the stick round's trial head.
 
