@@ -404,6 +404,7 @@ export const GIT_READERS = [
   { file: 'src/world/bodies/dev/flash-in-pack.mjs', not: BY_HAND },
   { file: 'src/world/marks/dev/aura-floors.py', not: BY_HAND },
   { file: 'src/world/marks/dev/proof.mjs', not: BY_HAND },
+  { file: 'src/world/sheets/dev/closer.py', not: BY_HAND },
   { file: 'tests/app/save/old-build-check.mjs', not: BY_HAND },
   { file: 'tests/tools/gate-keys.test.ts', not: 'a test of M15\'s search: it calls git in a repo and clones of its own making under the machine\'s temp folder, and reads texts of its own' },
   { file: 'tests/tools/git-hold.test.ts', not: OWN_REPO },
