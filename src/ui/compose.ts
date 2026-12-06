@@ -846,6 +846,13 @@ function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
 
 /** A hair of a layout point: what a sum of floats may lose, not a number of the game. */
 const HAIR = 1e-3;
+/**
+ * THE BAND OF A CUT EDGE FOLLOWS THE SCROLL (the lead's word of Dec 6, 2026, 10:44 AM MT, by the mail of the builder
+ * of Victory and Defeat): the ending of the name of a band laid over a window's cut edge. An element named
+ * `<name>` + this ending whose list holds a window named `<name>` (a list cut at its top and foot, `clip: "y"`), laid
+ * after that window, is drawn only while rows lie under the window.
+ */
+export const FADE_OF = ' fade';
 
 /**
  * An item carried with the list or the window that holds it: its box, the part of it in sight, the point it is
