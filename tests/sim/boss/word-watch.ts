@@ -1,8 +1,7 @@
 // The watch of a barrier's word in a play on the real loop, and the stored rides it is asked of (T49,
 // Barrier.what: a role says WHAT the solid it raises is; the seat's two makers are the Skylord's fallen block
 // and the Runner's wall). No test of its own: the files that hold a maker's word ask it
-// (runner-wall-what.test.ts; skylord-block-what.test.ts carries its own copy of the same watch, written in
-// T52's cure on a head that was handed in, and takes this one when that head has landed).
+// (runner-wall-what.test.ts, skylord-block-what.test.ts).
 //
 // What is held of a play, step for step (the state as it stands after a step and the events the step told):
 //   THERE: each solid the role's bag holds by its number has a barrier of that number in the field;
