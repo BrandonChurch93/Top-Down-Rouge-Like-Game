@@ -2,6 +2,27 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 4:11 AM MT: T51 HAND-IN (the merge of main 06f459f6) and THE WHOLE PAGE CHECK ON THE LANDED MAIN
+
+THE WHOLE PAGE CHECK on main 06f459f606e86668a4520d2e1f8d8023a53359e4 (tree 39d414a0), the lead's order of 3:29 AM.
+MEASURED: `node tests/app/page-check.mjs` whole, on the plain build of that sha (build exit 0, 3:33 AM), ALONE (the
+second touch rides of row 2 were killed first at 3:32 AM and are owed again; beside it text and git reads only),
+niced, 3:33:28 to 4:09:43 AM (36 min 15 s), exit 1; it ended and did not stand still. Last line "page-check: 1
+failed"; 742 PASS, 1 FAIL, nothing on stderr. The one FAIL is the expected clause, the apps builder's: "phoneUpright:
+net: (2) with the net back the files come at the clock's next asking, the ride takes the family sideways_phone and
+goes on", ticks [935, 935], laid level_up/hand_standard, the same as on the first head. Log /tmp/pc-main.log.
+
+THE MERGE FOR T51: branch agent/packs-t51 = my head 6c468e76 with main 06f459f6 merged (d86943a5); it differs from
+main by this report alone, no code. MEASURED on the merged tree, alone: my quick list 33 files, 218 passed, 3
+expected fail, 0 failed, 0 skipped (4:10:20 to 4:10:44 AM); tsc --noEmit exit 0 (4:10:49 to 4:11:02 AM); the
+ledger's --check PASS (peak 295.4 of 300 MB; iPad with LA1.10 256.9 of 290). NOT RUN: npm run build on the merged
+tree (MEASURED on 06f459f6 itself, whose src is the same), the whole npm test, the played check, the draw-cost
+check (no pack and no scenes listing moved by me). PICKS: 0 new. Free disk 4.2 GB.
+
+OWED: the ledger's peak for the knight painter's closer cut (his 0b3a3eb4 holds no path under public/; the tool
+counts the files under public/, so it waits for the sha that holds the packed pictures; STATED by sum about 297.0
+MB); the second rides of the three touch windows of row 2; the --write ride on the T51 trial head.
+
 ## Dec 6, 2026, 3:23 AM MT: ROW 2 OF THE 12:54 AM MAIL, THE PLAYED ROW AT THE CLOSER VIEW (first rides)
 
 WHAT RODE. The plain build of f5673a21 (the same src as the trial head b3531f06), the built page, level 1 of land 1
