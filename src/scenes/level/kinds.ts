@@ -975,6 +975,34 @@ export function isChargeShield(it: { look: string; shape?: string | undefined })
  */
 export const SHAPE_KEPT_S = 0.1;
 
+/** The phase of a weapon's shape that hurts (src/sim/contract/types.ts, WeaponShape.phase). */
+export const SHAPE_LIVE = 'live' satisfies WeaponShape['phase'];
+
+/**
+ * The knight's weapons' shapes that the scene lists on, after they left the rules' list, FOR AS LONG AS THE
+ * RULES TOLD THEM LIVE, each by its look and the kind of its shape (the effects' painter's ask of Dec 6,
+ * 2026, 10:38 AM MT, row 2: "[LANCE_LOOK, 'capsule'] kept for the thrust's own live time (8 ticks by the
+ * rules' data today, read by its name, not typed)"; the lead's yes of 10:37 AM MT: "the kept length is the
+ * shape's own told life (its until less its from), no row of the data typed; the kept lane stays in the
+ * world where it lay on its last live step ... and does not turn with him"): the Lance's lane, the jab's
+ * and the couched thrust's alike, each its own time.
+ * PICK (the two mails name one length two ways: "8 ticks" is the lane's ticks with both ends counted,
+ * `until` less `from` and the tick of `from` itself; "its until less its from" alone is one fewer): the
+ * ticks it was live, both ends counted, as a shape of one tick is live one tick (src/sim/contract/ticks.ts,
+ * "every timer counts from the tick it starts"). To undo: the one sum in model.ts, keptAfter.
+ * PICK (the ask names the thrust's LIVE time; the Lance lays its wind-up as a capsule of the same look in
+ * the phase `tell`, src/sim/weapons/knight_lance.ts): the row is of a shape in the phase SHAPE_LIVE; the
+ * wind-up's capsule is kept the scene's short time, as it was. To undo: drop the phase from keptAfter.
+ */
+export const SHAPES_KEPT_THEIR_LIFE: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [LANCE_LOOK, 'capsule'],
+];
+
+/** True for a weapon's shape of that look and kind that is kept on for as long as it was live (SHAPES_KEPT_THEIR_LIFE). */
+export function isShapeKeptItsLife(look: string, shape: string | undefined): boolean {
+  return SHAPES_KEPT_THEIR_LIFE.some(([l, k]) => l === look && k === shape);
+}
+
 /**
  * The longest whole life, in ticks, of a weapon's shape that is a SHORT SHOW of the rules: one the scene lets
  * run out on its own clock where the world stands (model.ts, shapes; the effects' painter's ask of Dec 6,
