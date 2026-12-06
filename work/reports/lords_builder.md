@@ -3,6 +3,72 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 60, FOR T53: A6 Hung Chain's head has its writer (the word sweep.head), over the landed main
+
+Written 11:48 AM MT, Dec 6 (clock read). The lead's order of 10:42 AM MT. THE SHA TO JOIN IS
+012b0e0cf1befe1dce116e78f9f48f0b5b73dd2d: the landed main 7e5612b0 (round T52) merged in, the contract
+builder's 30f9edd2 merged in (8ae60ac5), my red 63d17617, my cure 7ed3e849. It holds LORD 59's 15b43acd
+too. Outside my own paths it differs from main by the contract builder's 17 files alone (MEASURED: the
+names of `git diff origin/main HEAD` outside my folders equal those of `git diff 62420992 30f9edd2`).
+MANIFEST: not moved.
+
+TWO REDS STAND ON THIS SHA, NEITHER A LINE OF MY CODE TO CURE, both said by the contract builder before
+I built (10:25 and 10:43 AM MT):
+- tsc --noEmit exit 1 with ONE error, tests/world/marks/footprints.test.ts(44,7) TS2322: the marks
+  painter's table of kinds lacks the contract's five new words. It came in with 30f9edd2. STATED by the
+  contract builder: the painter's 7dd7d16c cures it and joins in the same cut. `npm run build` stops at it
+  (exit 1, "build: FAIL at tsc").
+- tests/sim/contract/writers-named.test.ts, one test of six, one line: "src/sim/contract/types.ts l.1119:
+  src/sim/boss/lords/monarch.ts holds `kind: 'sweep.head'`". It is the test doing its work: the text
+  stands in my file while the contract's line still says "none yet". STATED by the contract builder at
+  11:24 AM MT: his 1a559bc9 = main + his rows + my 012b0e0c + the turned line, and he mails the lead that
+  sha when his own list ends green. MY SHA DOES NOT JOIN WITHOUT HIS.
+
+- THE RED (63d1761787cf502d197ab3262cc911a032a8272b), tests/sim/boss/lords/head-mark.test.ts, 11 tests,
+  one clause each: the word at the lock; the word's front is a head by the contract's markFrontOf; the
+  mark's shape is the whole fan and no object shared with the hazard's; from is the tell's first tick; no
+  wide; the disk carries no word of a head; the mark unchanged through the tell, through the wait of the
+  strike, through the crossing; Hazard.shape live is a head, not the fan, never twice the same; frontStrays
+  is asked and null on every tick. 9 of 11 red before the cure, MEASURED.
+- THE CURE (7ed3e8498eea9382a75ae39f9635d58bb08a75f8), src/sim/boss/lords/monarch.ts, hungChain's tell
+  alone: mark.kind 'sweep.head', mark.shape a copy of the whole fan as laid at the lock, mark.from the
+  tell's tick; no wide, no preview; written once, never rewritten. The strike rewrites Hazard.shape as
+  before (late.ts crossing: the fan's x, y, rInner, rOuter, its sides inside the fan's). 11 of 11 green.
+  PICK 1 (game-plan/ENEMIES-lords.md l.533, "its leading head ... enters the marked fan ... the opposite
+  elbow catches the shaft at the far edge": a far edge and no side): the word 'sweep.head', the turn the
+  strike already holds (the state's growing angle). 'sweep.against.head' is written by no card and its line
+  in types.ts stays "none yet". To undo: the one line of the mark in hungChain's tell.
+
+MEASURED on 012b0e0c, each alone:
+- tsc --noEmit, 11:16 AM: exit 1, the one line above and no other.
+- my folders and the quick list, 11:17 to 11:19 AM: 91 files passed, 1 skipped (the measure, unasked),
+  1389 passed, 0 failed, 19 skipped, 132.55 s.
+- npm run build, 11:19 AM: exit 1 at tsc, the painter's line. The build's other steps (plan values, vite
+  build, the replays, the search for outside addresses), run by a copy of tools/build.mjs in /tmp with the
+  tsc line alone taken out and no file of the repo changed: exit 0, dist 3785 files, 145955100 bytes, 0
+  paths not relative, 0 outside addresses. THE WHOLE npm run build IS NOT GREEN ON THIS SHA.
+- the four whole rides, 11:20 to 11:33 AM, alone: 63 passed, 0 failed, 14 skipped, 776.24 s; 84 of 84
+  lines equal to LORD 59's and to the joined head 797e7172's: no ride of mine moved a step or an end.
+- the readers of a mark (tests/sim/contract, tests/sim/integration, tests/scenes/level, tests/world/marks,
+  the three edge files), 11:33 to 11:47 AM: 351 files, 350 passed, 1 failed (writers-named, above), 3664
+  passed, 1 failed, 40 skipped, 4 todo, 860.10 s.
+- before the merge of main, on 7ed3e849 (10:46 to 11:15 AM): the quick list 91 passed, 1389 passed; the
+  four rides 63 passed, 764.39 s, 84 of 84 equal; the readers 342 files with writers-named red by three
+  lines, two of them of files that T52 brought (rune_stones.ts, elites/cards.ts); those two are gone on
+  012b0e0c. On the merge alone (8ae60ac5) those two stood already: not of my cure.
+STORED RIDES: 14 on disk after the merge (replays/ 4, judged/ 10); every one starts at LA1.1 or LA1.5,
+MEASURED by reading `start` of each file. None is of land 6: no stored ride reaches the Monarch.
+NOT RUN: the whole npm test; the measure file on 012b0e0c; no picture filmed, no pixel read.
+STATED (my probe live-shape.measure.test.ts on the uncommitted cure, land 6, held by no test): A6's part
+sweep prints sweep.head; the scene's list holds a ground mark on 510 of 510 live ticks, the item lies on
+the told whole fan on 510 and on the head that hurts on 0.
+UNKNOWN: whether the scene's and the marks painter's revs of the same cut hand on and draw the head
+(WorldItem.part) for 'sweep.head'. On this tree the scene does not: the player is shown the whole fan
+through the strike and no head.
+
+NEXT, red first, each a sha said to the contract builder: F1's 'cone' to 'sweep.beam' with wide; then the
+eight by land: B2, B5 (land 3), F6 (land 5), A2, A7, A3 (land 6), G1, G8 (land 7).
+
 ## LORD 59, FOR T53: F1's cure (the word cone), and THE LIST of the nine cards and B4's line
 
 Written 10:13 AM MT, Dec 6 (clock read). The lead's order of 9:34 AM MT. Over b201e94b (LORD 58); main is
