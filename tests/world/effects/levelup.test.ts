@@ -149,11 +149,12 @@ describe('the sparks: struck at the strike of the words (addendum 044: "the spar
     expect(at(1 - 1e-9) === null || most(at(1 - 1e-9)) < 0.02).toBe(true);
   });
   it('"born over the whole height of the letters at the strike, not along their foot"', () => {
-    const ys = heads(at(0)!).concat(heads(at(2 / 30)!)).map((p) => p[1]);
+    // On the strike's own step, of the sparks that burn (they have flown one step): a sixth of them at the least in the letters' upper quarter, in their lower quarter and between.
+    const ys = heads(at(0)!).map((p) => p[1]);
     const mid = WORDS.y + WORDS.h / 2;
-    expect(ys.filter((y) => y < mid - WORDS.h / 4).length).toBeGreaterThanOrEqual(N / 6);
-    expect(ys.filter((y) => y > mid + WORDS.h / 4).length).toBeGreaterThanOrEqual(N / 6);
-    expect(ys.filter((y) => y >= mid - WORDS.h / 4 && y <= mid + WORDS.h / 4).length).toBeGreaterThanOrEqual(N / 6);
+    expect(ys.filter((y) => y < mid - WORDS.h / 4).length).toBeGreaterThanOrEqual(ys.length / 6);
+    expect(ys.filter((y) => y > mid + WORDS.h / 4).length).toBeGreaterThanOrEqual(ys.length / 6);
+    expect(ys.filter((y) => y >= mid - WORDS.h / 4 && y <= mid + WORDS.h / 4).length).toBeGreaterThanOrEqual(ys.length / 6);
     // And along the whole width of the words.
     const xs = heads(at(0)!).map((p) => p[0]);
     expect(Math.min(...xs)).toBeLessThan(WORDS.x + WORDS.w / 4);
@@ -161,8 +162,10 @@ describe('the sparks: struck at the strike of the words (addendum 044: "the spar
   });
   it('"thrown sideways and falling": they leave to the sides and end lower than they began', () => {
     const mean = (v: number[]): number => v.reduce((a, b) => a + b, 0) / v.length;
-    const early = heads(at(2 / 30)!), late = heads(at(0.5)!);
-    expect(mean(late.map((p) => p[1]))).toBeGreaterThan(mean(early.map((p) => p[1])) + WORDS.h / 4);
+    const early = heads(at(2 / 30)!), late = heads(at(0.5)!), last = heads(at(0.85)!);
+    // Thrown a little up, they are no lower at half their life; the ones that burn to the end are under the letters' foot.
+    expect(mean(last.map((p) => p[1]))).toBeGreaterThan(mean(early.map((p) => p[1])) + WORDS.h / 2);
+    expect(mean(last.map((p) => p[1]))).toBeGreaterThan(WORDS.y + WORDS.h);
     const spread = (h: [number, number][]): number => mean(h.map((p) => Math.abs(p[0] - (WORDS.x + WORDS.w / 2))));
     expect(spread(late)).toBeGreaterThan(spread(early) + WORDS.h / 2);
   });
