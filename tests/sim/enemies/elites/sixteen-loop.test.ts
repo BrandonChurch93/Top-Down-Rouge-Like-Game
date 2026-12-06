@@ -41,137 +41,20 @@
 // THE KNIGHT RIDES A CIRCLE, as ./soak.test.ts has him ride on its bed: a circle through the place he starts
 // on, as wide as the longest range of the elite's two cards, at his own speed, by his own steering. He comes
 // into and out of each card's range as a rider does who neither flees nor waits; no card is handed a place.
-// PICK (no plan line names a test's rider): this rider. To undo: `inputs` below.
+// PICK (no plan line names a test's rider): this rider. To undo: `inputs` of ./real-loop.ts, where the ride
+// now lives (cut out when ./children-loop.test.ts came to ride the same way).
 // The view is the level's own, as the data lays it (field_zoom_start): no bed is laid here, and the cards'
 // rule of the whole shape in sight (ENEMIES-behaviours.md l.37) reads that view.
 // No number of the game is typed: each is read by its name.
 import { describe, expect, it } from 'vitest';
-import { hypot } from '../../../../src/core/math';
-import { STEER_GRID, buildData, firstRideStart } from '../../../../src/sim/contract/index';
-import type { DataId, Hazard, InputBody, LevelId, Modules, RunStart, State } from '../../../../src/sim/contract/index';
-import { cardsOfElite, eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import type { SimEvent } from '../../../../src/sim/index';
+import { cardsOfElite, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { GLAMOUR_RULE } from '../../../../src/sim/enemies/glamour';
-import { buildModules, createSim, enemyById } from '../../../../src/sim/index';
-import type { Sim, SimEvent } from '../../../../src/sim/index';
+import { enemyById } from '../../../../src/sim/index';
 import { TEST_WEAPON } from '../../boss/helpers';
-import { BED_SEEDS, EveryTickRider } from '../../integration/bed';
-import { makeBed } from '../driver';
-import { atWindowItself, idByName, rulesOf } from './bed';
-
-/**
- * The time a test of this file may take: a test's own clock, no number of the game. Each rides the real loop
- * (createSim), so it has the long limit of the lead's rule of Dec 4, 2026, 1:22 AM MT.
- */
-const REAL_LOOP_MS = 240_000;
-
-const data = buildData();
-/** The first level on which the elites wear their veteran's trim, by the data's own name of it. */
-const VETERAN_FROM = data.number('elite_veteran_from_level');
-/** The cards as the hand reads them, plain: their names, their headings and the keys of their numbers. */
-const probe = atWindowItself(makeBed());
-const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
-const names = [...new Set(all.map((c) => c.elite))];
-
-interface Ride {
-  sim: Sim;
-  state: State;
-  /** The elite: his number and his body. */
-  id: number;
-  body: DataId;
-  step(): SimEvent[];
-}
-
-/** The levels of a land ("LA2") from that level on, in the plan's order: each id the data holds. */
-function levelsOf(land: string, from: number): LevelId[] {
-  const out: LevelId[] = [];
-  // The loop's bound: no land holds more levels than the longest land of the data's own table.
-  const most = Math.max(...data.tables.levels.map((l) => l.levels.length));
-  for (let n = from; n <= most; n++) {
-    const id = `${land}.${n}` as LevelId;
-    try { data.level(id); } catch { return out; }
-    out.push(id);
-  }
-  return out;
-}
-
-/**
- * A ride of a level whose elite of that slot arrives on its first ticks: the slot is named due once, before
- * the director's first step, and the director brings him as it brings every elite, and everybody after him.
- * `far`: how wide the knight's circle is, in L; `seed`: the ride's seed. Null when no elite arrived within a second.
- */
-function rideOf(level: LevelId, slot: number, far: number, seed: number): Ride | null {
-  const start: RunStart = { ...firstRideStart(data), level, firstRun: false };
-  const built = buildModules();
-  let told = false;
-  const modules: Modules = {
-    ...built,
-    director: {
-      ...built.director,
-      spawn(state, ctx) {
-        if (!told) {
-          told = true;
-          state.due.elites.push(slot);
-        }
-        built.director.spawn(state, ctx);
-      },
-    },
-  };
-  const sim = createSim(start, seed, 'computer', modules);
-  const state = sim.state;
-  const answers = new EveryTickRider(seed);
-  /** The middle of the knight's circle: `far` beside the place he starts on, so that the circle goes through it. */
-  const mid = { x: state.rider.pos.x + far, y: state.rider.pos.y };
-  /**
-   * The knight's hand: along the circle, and back onto it by as much as he is off it (the share of the
-   * circle's own width he is off, at most the whole of his steering).
-   */
-  const inputs = (): InputBody[] => {
-    if (state.run.overlay !== null) return answers.inputs(state);
-    const rx = state.rider.pos.x - mid.x;
-    const ry = state.rider.pos.y - mid.y;
-    const d = hypot(rx, ry);
-    if (!(d > 0)) return [{ type: 'steer', x: -STEER_GRID, y: 0 }];
-    const ux = rx / d;
-    const uy = ry / d;
-    const off = Math.max(-1, Math.min(1, (far - d) / far));
-    const along = 1 - Math.abs(off);
-    const x = -uy * along + ux * off;
-    const y = ux * along + uy * off;
-    const n = hypot(x, y);
-    return n > 0 ? [{ type: 'steer', x: Math.round((x / n) * STEER_GRID) + 0, y: Math.round((y / n) * STEER_GRID) + 0 }] : [];
-  };
-  const ride: Ride = {
-    sim,
-    state,
-    id: -1,
-    body: '' as DataId,
-    step() {
-      state.rider.hp = state.rider.maxHp;
-      const events = sim.step(inputs()).events;
-      for (const e of events) if (e.type === 'eliteArrived' && ride.id < 0) { ride.id = e.id; ride.body = e.body; }
-      return events;
-    },
-  };
-  for (let i = 0; i < sim.ctx.ticks(1) && ride.id < 0; i++) ride.step();
-  return ride.id < 0 ? null : ride;
-}
-
-/** The ride of the first level of the elite's own land, from that level on, that brings him, and of its first slot that does. */
-function rideTo(name: string, from: number, far: number, seed: number): { ride: Ride; level: LevelId } {
-  const who = idByName(name);
-  for (const level of levelsOf(who.land, from)) {
-    const slots = data.level(level).eliteTimesS.length;
-    for (let slot = 0; slot < slots; slot++) {
-      const ride = rideOf(level, slot, far, seed);
-      if (ride && ride.body === who.id) return { ride, level };
-    }
-  }
-  throw new Error(`No level of ${who.land} from its level ${from} on brings "${name}"`);
-}
-
-/** Everything on the list with his number that is not spent. */
-const his = (ride: Ride): Hazard[] => ride.state.hazards.filter((h) => h.owner === 'enemies' && h.ownerId === ride.id && h.phase !== 'spent');
-const said = (hs: Hazard[]): string[] => hs.map((h) => `${String(h.own['form'])} ${h.phase} of "${h.attack}"`);
+import { BED_SEEDS } from '../../integration/bed';
+import { idByName, rulesOf } from './bed';
+import { REAL_LOOP_MS, VETERAN_FROM, all, his, levelsOf, names, probe, rideTo, said } from './real-loop';
 
 describe('the sixteen named elites on the real loop: each plays both of his cards in a level of his own land, and leaves the ground as his cards say', () => {
   it('the data: each named elite holds as many cards as every other, and his land has levels before the veteran\'s and from it on', { timeout: REAL_LOOP_MS }, () => {
