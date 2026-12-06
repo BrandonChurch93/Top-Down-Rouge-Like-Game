@@ -48,6 +48,7 @@ import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
+import { musterRowOf } from './muster-band';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
@@ -3230,6 +3231,9 @@ export class SceneModel {
     }
     if (fight) this.wallMarks(state, fight, now, a);
     if (fight) this.gust(state, fight, now, a);
+    // The Muster Line's row where it hurts (muster-band.ts; the lead's rulings of Dec 6, 2026, 3:14 and
+    // 3:19 PM MT): over every mark's fill, the gust's too, and under every body.
+    if (fight) this.musterBands(state);
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
     // 2026, 9:02 AM MT: "those two looks before the bodies"; kinds.ts, GROUND_SHAPE_LOOKS): under every body,
@@ -4382,6 +4386,32 @@ export class SceneModel {
       it.look = TRAIL_LOOK;
       it.path = places;
       return;
+    }
+  }
+
+  /**
+   * THE MUSTER LINE'S ROW, SEEN WHERE IT HURTS (muster-band.ts; card W4, game-plan/ENEMIES-bosses.md l.524):
+   * for each side that is live, ONE band, the capsule that hurts on this tick as the rules hold it: a plain
+   * live danger capsule with no word of a printed mark, under the hazard's own id. Its printed mark, the
+   * floor still to be struck, is listed before it among the marks (hazard). A STAND-IN, never shown as art.
+   * The locked ring's fence is said on it as on every mark of the ground (hazard, fenceOf).
+   */
+  private musterBands(state: State): void {
+    for (const h of state.hazards) {
+      const row = musterRowOf(h);
+      if (row === null) continue;
+      const it = this.item('hazard', h.id, row.x0, row.y0, row.r);
+      it.x2 = row.x1;
+      it.y2 = row.y1;
+      it.form = h.phase;
+      it.t = 1;
+      it.look = hazardLook('capsule', h.class);
+      it.liveAt = h.liveAt;
+      it.endAt = h.endAt;
+      if (this.fenceStands) {
+        const f = this.fence;
+        if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, true) > f.r) it.paintCut = this.fenceCut;
+      }
     }
   }
 
