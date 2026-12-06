@@ -2,6 +2,154 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 6, 2026, 11:07 AM MT: ADDENDUM 042 HAND-IN FOR T53: no hurt at a level's start before the knight first steers
+
+Branch `agent/rider-field-042`, made from main fe55e8f662cc799016622cd89effe24964f967b4 (the landing of T51), the
+lead's addendum commit c07f89c7e30cbbc04555dbd15d69695b493db0e2 merged in (never rebased, never forced).
+- 6b45a333: the red test alone, tests/sim/rider/start-safe.test.ts, written against the lead's five edges of
+  8:36 AM before the addendum was written. MEASURED red: `npx vitest run tests/sim/rider/start-safe.test.ts`,
+  15 failed, 4 passed (the four hold what stands today); tsc red on the switch that was not yet written.
+- f99c5577: the rule built in src/sim/rider/index.ts; the test's clauses of the addendum's rules 2, 4 and 6
+  added; tests/sim/field/loop.test.ts moved (below).
+- 04adfadb: the merge of c07f89c7 (kit/addenda/042 and its README line), with the trailer.
+- 1135fc4c: the rider's comments name the addendum's rules and lines; no code moved.
+- this report (the one commit after 1135fc4c; no code and no test in it).
+src/data untouched; src/data/MANIFEST.json not moved. Nothing of work/PICKS.md in my commits.
+
+WHAT IS BUILT (src/sim/rider/index.ts, one file of the rules):
+- `export const START_SAFE = true`: the switch, written once and read in one place (startSafety). To undo the
+  rule: `false` there (rule 8). tests/sim/field/loop.test.ts reads the switch and follows it by itself;
+  tests/sim/rider/start-safe.test.ts is the test to turn with it.
+- `startSafety`, at the top of step 5 (`move`): on the level's first step of the world's clock (tick 1,
+  LEVEL_FIRST_TICK, a count of the code) it lays the key `startSafe` in the rider's own part; on the first
+  step whose steer is not nought, or on the step at which `ticks(teach_ride_caption_s)` is reached, it takes
+  the key away. The time is read by the setting's name and by the same comparison the ride's lesson uses
+  (src/ui/binders/teach_captions.ts, lessonNow), so the caption and the window end on one step. No number is
+  added or moved.
+- `land` (the one place where his health is lowered; MEASURED by `rg` over src: no other line of src lowers
+  rider.hp): while the key stands every hit is turned away in the clause that the two timers of today use.
+  No health, no timer (`safetyUntil`, `contactUntil`, the grace of his motion), no event, no draw of the
+  model's way, no asking of the weapons' shield; a shot is not spent on him and a pool stays.
+- Nothing is shown: no event, no field of the contract written (rule 5).
+
+HOW EACH RULE OF THE ADDENDUM IS HELD (tests/sim/rider/start-safe.test.ts, 33 tests; the real rider and the
+real field in the loop, every other module a stub, and the rider's own calls on a fixture):
+- Rule 1: unhurt on every step under the time in a strike and under a body's touch, hurt on the step the time
+  is out; the first steer ends it on that very step; the least move of the grid (1 of STEER_GRID, either axis,
+  either way) is a move; a steer of nought, a told facing and the view do not end it.
+- Rule 2: never again after it is over (he lets go), after Pause (the pause's steps are not of the time and
+  the hit lands on the same step of the world as with no pause), after a rise (the Revive bought), after a
+  hand or a chest closes (overlay_safety_s and no more; under the window it neither ends nor lengthens it); a
+  level begun anew has its window.
+- Rule 3: the door `hurt` says not landed and spends nothing; no safety_after_hit_s is started (the hit of the
+  step the time is out lands). No knock exists in the rider's code (STATED: `rg -i knock src/sim/rider` finds
+  none), and no status of the knight is laid by a hit in my folder (STATED: a slow patch slows a riding
+  knight by its share while he is over it and lays nothing).
+- Rule 4: a giant over him moves him step for step as it moves a knight with no safety; he is not phasing;
+  a shot through him is not spent by him. The foe's own cooldown and mark are the foe's (not read by me).
+- Rule 5: the steps of a standing knight in a strike send the events of a knight nothing touches, to the last.
+- Rule 6: every level of every land the data holds, the lord's too, on each cap row (phone, ipad, computer)
+  and on the widest window, the narrowest (view_max_aspect, view_min_aspect) and the first Ride's own.
+  STATED limit: the four judged windows are the app's (src/app); the rule reads no window and no cap row.
+- Rule 8: the switch is on, written once and read on one line (a reading of the source by the test).
+
+THE COST, RULE 7 (which stored and judged rides move): NONE OF MAIN'S TEN.
+MEASURED on 04adfadb, 9:01:24 to 9:08:37 AM, and again on 1135fc4c (comments only moved), 10:59:08 to
+11:06:17 AM, niced, alone: `node tools/replay.mjs replays/*.json judged/*.json`: 10 of 10 replays equal at every checkpoint and
+at the end, exit 0 (the four of replays/ and the six of judged/ that main carries).
+WHY, against the addendum's forecast ("the riders steer from their first step"): they do not. MEASURED by
+reading the ten files: the first steer that is not nought is at gate tick 63 to 84 in every one (75 or 78 or
+84 in replays/, 63 to 75 in judged/), so every one of them rides under the window for a second and more. None
+moves (MEASURED: the checkpoints equal). The reading of why is STATED, not counted by me: no hit met the
+knight in those ticks and no checkpoint falls in them; the key is in the state only while the window stands.
+UNKNOWN: the four judged rides of LA1.5 that T52's join carries (b1a79ee9) and the rides made anew on T52's
+head: not on main, not replayed by me. A ride moves under 042 only if a hit met the knight before his first
+steer and under 5.0 s, or a checkpoint was written in that time.
+
+ONE EXPECT OF MY OWN MOVED, AND WHY (no test weakened): tests/sim/field/loop.test.ts, "a body standing on the
+rider kills him by its touch, hit by hit on the two timers". Its knight never steers. The death's tick was
+1 + (hits - 1) x period and is ticks(teach_ride_caption_s) + (hits - 1) x period with the switch on (MEASURED:
+tick 420 for 121); the test reads the switch and holds the old tick with it off. The count of hits, the
+period, Defeat, the banked floor and the replay are held as before.
+
+PICKS: 3 new, all in src/sim/rider/index.ts, each with the addendum's file and line:
+1. Rule 1 (l.24) does not say whether the hit of the very step he first steers on may land: it may (step 5 is
+   before step 10); so too the hit of the step at which the time is out. To undo: end it at the top of the
+   next step 5.
+2. Rule 2 (l.25) names no memory of the window: the key is laid by the first step 5, not by `init`, and is in
+   the state only while the window stands. So a ride that steers on its first step is the same ride to the
+   bit, a state saved under the window is taken up under it, and a fixture that calls `hurt` or step 10 with
+   no step 5 of the first tick before it meets the hits as before (many fixtures of every owner set
+   the clock by hand and expect a hit to land: STATED, not counted). To undo: lay it in `init`.
+3. Rule 3 (l.26) does not say how a hit turned away is counted: as one a safety of today turns away (met and
+   turned, never landed or waived). To undo: return above the count of `met`.
+
+MEASURED on 1135fc4cc1937ac3e262297a08bfb43eceda1b94 (the head of the code and the tests; this report is the
+one commit after it):
+- THE WHOLE RUN, `npm test`, 9:24:37 to 10:49:28 AM, niced, alone on the machine but for light reads of its
+  own log, one `git config` (gc off, the lead's word of 10:12 AM) and the writing of this entry's draft in
+  /tmp: plan-values check passed and tsc 0 (vitest began); vitest 1,671 files: 1,570 passed, 100 failed,
+  1 skipped; 27,598 tests: 26,909 passed, 529 failed, 28 expected fail, 117 skipped, 15 todo; 5,072 s; exit 1.
+  A run begun at 9:23:05 was stopped by me at 9:23:28 (to mend comments) and thrown away.
+- MY FOLDERS in that run (tests/sim/rider, tests/sim/field): 90 files, all passed, 1,936 tests in them, none
+  failed (6 of them the expected fails of O447 and O931: STATED from the folders' run of 8:47 AM, the whole
+  run's lines do not count them a file).
+- THE 100 RED FILES, SORTED BY A BASELINE. MEASURED: the same 100 files run on main fe55e8f6 in this clone (a
+  detached checkout, 10:50:47 to 10:57:27 AM, niced, alone): 98 failed, 2 passed; 527 tests failed. The names
+  of the failing tests of the two runs compared line by line (544 lines against 542; a file that fails as a
+  whole is a line): every red of main is a red of the whole run, and the whole run has TWO more.
+  - 98 files, 527 tests: RED ON MAIN TOO IN THIS CLONE, not 042's. They read pictures and scripts of
+    assets-src that my sparse checkout does not hold (it holds assets-src/**/*.json only): tests/world (95
+    files: bodies 27, kit 26, rider 21, effects 8, floors 8, sheets 5), tests/ui/paint-title.test.ts,
+    tests/ui/binders/codex_bestiary.test.ts, tests/sim/cards/outside-rides.test.ts ("assets-src: expected 0
+    to be greater than 0"). UNKNOWN on a whole checkout: not run by me there.
+  - 2 TESTS IN 2 FILES OF OTHER OWNERS: RED BY 042, GREEN ON MAIN. Both ride the real loop with the real rider
+    before a knight who never steers, and want a hit on him inside the first 5.0 s:
+    1. tests/sim/enemies/hazard-ended.test.ts l.181, "the real loop and the real rider: a bolt that lands on
+       the standing knight says a hit, with his riderHit before it": hazardEnded says `hit: false` (l.191).
+       Owner: the enemies builder.
+    2. tests/sim/weapons/made_7e_grid.test.ts l.979, "holds a cell for every control in every state a
+       behaviour shows before a standing rider ...": UNREACHED holds "push by the Steel pulse: Splitter,
+       'recovery'" and "... Burrower, 'recovery'" (l.989). Owner: the weapons builder.
+    Neither expect is moved by me and neither path touched (the rule). The cure on the owner's side, their
+    pick: one step with a steer that is not nought before the ride (`sim.step` with a steer input), or the
+    body laid after ticks(teach_ride_caption_s) of the level. Mailed to both owners and to the lead with this
+    hand-in. Until they are cured these two are red on any head that carries 042 with the switch on.
+- `npm run build`, 10:58:06 to 10:59:08 AM: exit 0.
+- `node tools/replay.mjs replays/*.json judged/*.json`, 10:59:08 to 11:06:17 AM, niced, alone: PASS, 10 of 10
+  replays equal at every checkpoint and at the end, exit 0 (the second measure; the first was on 04adfadb).
+- DISK, said once: 1.1 GB free at 10:50 AM. Freed 3.5 GB by taking away the checked-out assets-src of my own
+  unused second clone (/home/user/workspace/dk-run; no file of the repo, nothing another seat reads, its .git
+  whole); 4.6 GB free after.
+
+NOT DONE, NOT RUN, UNKNOWN:
+- NOT RUN: `npm run bots`, the play proof, any ride of the real page (no order asks me for them). The window
+  is not seen by me on the real page.
+- NOT DONE: the screens' caption binder still reads "has steered" by its own pick (teach_captions.ts l.82
+  asks the contract for the tick of the first steer). The rider's key says the same thing while it stands,
+  but it is in the rider's own part and no contract field: nothing is offered to the binder by this hand-in.
+- UNKNOWN: whether a knight carried at the level's first step (a carry of another module) should be safe; he
+  is (the window is laid before the carry's step). No level begins with a carry today (STATED).
+- UNKNOWN: whether a player stands still on purpose for the 5.0 s while his weapons strike (the addendum's own
+  unknown); no ride of it was made.
+
+ALSO OF THIS MORNING, not in the report before:
+- T51 head reads (my own folders, a detached checkout, never merged): trial/t51 586bae19 at 5:10 AM and
+  trial/t51c ebe45feb at 6:23 AM, each MEASURED 89 files passed, 1,897 passed, 6 expected fail; the run on
+  trial/t51b f009e439 was stopped on the lead's word and thrown away.
+- T52 cut, 8:02 AM: nothing of mine for T52. MEASURED on main fe55e8f6 (7:49 to 8:02 AM, niced, alone): tsc 0;
+  rider and field 89 files passed, 1,897 passed, 6 expected fail, 669 s; build exit 0.
+- T52 CURE, 9:23 AM, taken by the lead for T52's second head: 641f4f71f5cc4e322a5fea8ca32fe33a492b6dff on
+  `agent/rider-field-t52-cure`, one commit over the joined head 797e7172. tests/sim/rider/field-zoom-level.ts:
+  JUDGED is one ride a window, read only from the judged rides whose own start is of JUDGED_LEVEL
+  (firstRideStart().level, LA1.1, typed nowhere), so a new judged level cannot move it; one clause of
+  tests/sim/rider/field-zoom-ridden.test.ts holds it. MEASURED red first on 797e7172 (the cure stashed):
+  field-zoom-ridden.test.ts 1 failed, 5 passed. MEASURED on 641f4f71 (9:10:59 to 9:22:35 AM, niced): tsc 0; the
+  four field-zoom-level files, field-zoom-ridden and field-zoom-ring-ride: 6 files, 30 passed, 0 failed, 674 s.
+  That cure is NOT on this branch (it rides T52); this branch is over main and meets it at the merge of main
+  after T52 lands. Until then tests/sim/rider/field-zoom-level.ts here is main's, which is green on main's
+  four judged rides.
+
 ## Dec 6, 2026, 4:13 AM MT: T51 HAND-IN: the merge of the landed main 06f459f6, measured on the landed data (0.75)
 
 Branch `agent/rider-field-pike`. Over B T51 1 (646460d9, taken by the lead 3:04 AM for the round after T50):
