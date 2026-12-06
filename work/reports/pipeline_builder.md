@@ -2,6 +2,41 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 5:52 AM MT: T52 ROW, ONE MORE COLUMN: CAN IT STAND IN THE WINDOW WHILE THE CLOSE VIEW HOLDS: section (d) of pipeline/DRAWN-OVER-CUT.md, by the same script, no ride (src/data/MANIFEST.json does NOT move)
+
+By the lead's mail of 5:41 AM MT ("ONE MORE COLUMN owed for that ruling, by the same script, no ride: for each kind, CAN IT STAND IN THE WINDOW WHILE THE CLOSE VIEW HOLDS ... say it by file and line ... and the MB at the peak for only the kinds that can. By 7:30 AM"). One commit over 8e1be62f on agent/data-views. Not a hand-in. Nothing of src/, src/data/ or public/ moves; the data set stays 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57.
+
+THE FILE: `pipeline/DRAWN-OVER-CUT.md`, made anew 5:49 AM MT from the tree of origin/trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d (tree c01620155e5d6e0cff38b903f608abf34ac85bcb; no second head stood at 5:48 AM). Sections (a), (b), (c) say what they said at 5:38 AM, with one row more: THE WALLS OF A RING FIGHT (the frames `ring_*` of `walls-la1`, named by src/world/floors/look.ts RING_WALL) now stand apart from the land's walls: 0.4 MB of the walls' 14.1.
+
+THE RULES, each by file and line (the script holds each line to its words and stops by name when it no longer reads so):
+- A RING ENDS THE CLOSE VIEW: kit/addenda/033-a-ring-ends-the-close-view.md l.17 ("a giant's, a boss's and a lord's ring alike"). So a giant, a boss, the lord, what a boss carries (the Warchief's standard), a boss's own solids (Vane's pikes) and the ring's wall: NO, in every level and every window. Nothing new comes by the waves in a warning or a fight (src/sim/director/index.ts, the line "During a boss warning and a fight the spawn queue stands").
+- AN ELITE comes at its slot's second: the body of a slot by the plan's two tables (game-plan/ENEMIES-behaviours.md l.678 and l.686, read from the made `src/data/plan-tables/ENEMIES-behaviours.json` by the cells of those two header lines); the second by the view `eliteTimes` of `elite_times_s` (game-plan/BALANCE.md l.927); due on the tick the clock stands at it (src/sim/loop/sim.ts l.358); held back within `elite_clear_before_boss_s` = 30 s before a fight (BALANCE.md l.928; src/sim/director/plan-of-level.ts).
+- A REGULAR from the level its roster row first meets it (`src/data/rosters.json`; plan-of-level.ts l.48), its further picture from `tier2_from_level` = 6 (BALANCE.md l.958; src/world/sheets/levels.ts l.110).
+- "Can" is of the PART and the LAND: a pack is cut once for all its levels, so a part can where in at least one level it comes while that window's view is still closer than the part's cut.
+
+WHAT IT SAYS (summed by the script on that tree; the rule of each row is STATED from its line; no test holds a figure of the table, the sums are held on made-up data by 3 new tests):
+- THE LEVELS: the first ring fight stands at 300 s in LA1.1, LA1.2 and LA1.10 and at 210 s in LA1.3 to LA1.9. So the close view (a part at 98.53 laid at its own size) lasts: wide 130 s (LA1.10: 189 s), iPad 300 / 210 s, phones 299 / 210 s (LA1.10: 300 s).
+- ELITES, the slots that fall inside it on the iPad: LA1.1 Ironclad Captain 90 s, Boar Raider 180 s; LA1.2 Houndmaster 90 s, Boar Raider 180 s; LA1.3 to 5 Boar Raider 90 s, Ironclad Captain 165 s; LA1.6 to 9 Gargoyle Hound 90 s, Houndmaster 165 s; LA1.10 Ogre-Knight 120 s, Ironclad Captain 240 s. So BOTH NAMED ELITES CAN, and 3 OF THE 4 ELITE FORMS CAN (Boar Raider, Gargoyle Hound, Ogre-Knight); the Brigand Crossbowman's elite CANNOT (its slots: 300 s in LA1.6 to 9, 510 and 525 s before), in any window. On the wide screen the same three and both named can (their 90 s and 120 s slots stand before 130 / 189 s).
+- REGULARS: every one of the 12 parts is in the waves of some level (first met 1 to 6; the two tougher parts from level 6): YES, STATED, its first second not read.
+- GIANTS (3 parts), BOSSES AND THE LORD (7 parts), the standard, the pikes, the ring's wall: NO.
+- The ground, the walls, the props, the pickups, the keg's effects, the shadow, the ice, the marks, the common effects: YES (there from the start). The knight and the mount: at their cut on T51's head (131.38), the question does not arise.
+- THE MB AT THE PEAK, LA1.10 (THE DATA BUILDER'S SUMS, no lay): every part cut for the start +119.6 MB; ONLY THE PARTS THAT CAN +74.5 MB. The 45.1 MB that fall away: bosses and the lord 43.9, the standard 0.7, the ring's wall 0.4, the pikes 0.1. What stays, MB: elite forms 18.1, named elites 14.6, the walls 13.7, regulars 10.3, the ground 9.0, the common effects 7.3, the ice 0.6, the props 0.3, the keg's effects 0.3, pickups 0.1, the two marks 0.1 each.
+- In LA1.1: +65.4 MB every part, +49.5 MB only the parts that can (giants 7.1, bosses 8.3 and the small ring rows fall away). The land whole: +173.9 MB every part, +75.6 MB only the parts that can.
+- WITH THE SHEETS BUILDER'S WORD (his, STATED by him at 5:37 AM: the ground and the walls cannot be cut closer, their sources hold 98.53 px a L): of LA1.10's 74.5 MB the ground's 9.0 and the walls' 13.7 are not to be had without a repaint; what is left to cut is the bodies that can (elite forms 18.1 + named elites 14.6 + regulars 10.3 = 43.0 MB by my sums, before his lay) and the small rows (8.8 MB).
+- AGAINST THE LEDGER (quoted in the file, not summed by me): the peak stands at 298.4 of the 300 MB. Neither 74.5 nor 43.0 MB fits under that line as the packs are laid today.
+
+UNKNOWN, and whose:
+- THE SECOND A REGULAR FIRST COMES in a level (the minute plan, the lessons, the events: the director's): not read; each regular is counted from the level's start. The event body Carrion Crow-Swarm is counted with the regulars (roster, first met 5); its clock is not read.
+- Which body the gold runner draws (its times, the view `goldRunnerTimes`: 135 s of a 10 minute level stands inside the close view) was NOT READ; if it is a regular's part, that part is already counted YES.
+- AN ELITE THAT LIVES ON: an elite risen at 90 s that is still alive after the ring ends the close view is then drawn at 1.00 or wider; the column asks only whether it can be seen closer, and it can.
+- Whether a slot's elite is always risen INSIDE the window's sight (it comes at the edge by the director's ring): not read; "can" is of the level's clock.
+- No ride was made; nothing is measured at the canvas.
+
+MEASURED here (Dec 6, MT, on this commit's tree): red first 5:45:15 AM (pipeline/tests/drawn-over-cut.test.mjs: "does not provide an export named 'holdsLevel'"), green 5:46:22 AM (11 passed, 0 failed); npm run data 0 at 5:51 AM (node tests 231 passed, 0 failed; 0 differing settings; data set 7cfd53ae… as before); npm run data:check 0 (99 files equal a fresh build).
+- Own folders and the quick list on this tree, 5:51 to 5:52 AM MT (the list beside nothing else of mine): tools/plan-values.mjs --check 0; npx tsc --noEmit 0; npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts: 73 files, 72 passed, 1 failed; 343 tests, 342 passed, 1 failed, 0 skipped: the one known red, tests/data/word-overrides.test.ts ("show no blank left open on any carried layout that names them, laid by the screen's own binder"), cured on trial/t51 by the screens builder's binder and not mine to cure here; npm run build 0 (dist/ 3,734 files, 140,017,251 B). The whole npm test: NOT RUN (the lead's order of 3:36 AM).
+
+NOT DONE: no hand-in (the T52 hand-in is my merge of main once T51 lands, with addendum 039's row red first); the second head of T51 had not come at 5:52 AM.
+
 ## Dec 6, 2026, 5:37 AM MT: T52 ROW: WHAT IS DRAWN ABOVE ITS CUT AT THE CLOSER START: the table is the file pipeline/DRAWN-OVER-CUT.md, made by the script pipeline/drawn-over-cut.mjs (src/data/MANIFEST.json does NOT move)
 
 By the lead's mail of 5:18 AM MT ("A T52 ROW, a TABLE BY SCRIPT, nothing built, no src ... Due as a file in your report by 8:30 AM MT"). One commit over 8a786ef0 on agent/data-views. Nothing of src/, src/data/ or public/ moves; the data set stays 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57.

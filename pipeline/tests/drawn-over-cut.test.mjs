@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   AT_CUT, CutError, viewOf, smoothStep, shareAtStep, zoomAtOne, drawnOverCut, secondsCloser, crowdAt, frameBytes,
-  sheetShares, cutFactor, pinLine, kindOfPart, worstFrame,
+  sheetShares, cutFactor, pinLine, kindOfPart, worstFrame, holdsLevel, slotsOf, regularShown, standsIn,
 } from '../drawn-over-cut.mjs';
 
 const near = (a, b, why) => assert.ok(Math.abs(a - b) < 1e-9, `${why}: ${a} is not ${b}`);
@@ -97,4 +97,41 @@ test('drawn over cut: the worst picture of a kind is the frame drawn furthest ov
   const worst = worstFrame(frames, ['a/one', 'a/two', 'a/tiny'], 100, 8);
   assert.equal(worst.name, 'a/two'); near(worst.over, 1.2, 'its width');
   assert.equal(worstFrame(frames, ['a/tiny'], 100, 8), null);
+});
+
+// The lead's column of Dec 6, 2026, 5:41 AM MT: can a kind stand in the window while the close view holds.
+test('drawn over cut: the bodies of a level\'s elite slots, each at its slot\'s time', () => {
+  assert.equal(holdsLevel('2', 2), true); assert.equal(holdsLevel('3 to 5', 4), true); assert.equal(holdsLevel('3 to 5', 6), false); assert.equal(holdsLevel('all', 1), false);
+  const letters = { header: ['Level', 'Slot 1', 'Slot 2', 'Slot 3'], rows: [['1', 'N1', 'P', 'Q'], ['2 to 4', 'Q', 'N1', 'P']] };
+  const bodies = { header: ['Land', 'N1, named', 'P, Runner', 'Q, Thrower'], rows: [['ZZ1', 'The Warden', 'Mud Rat', 'Bog Imp'], ['ZZ2', 'x', 'y', 'z']] };
+  assert.deepEqual(slotsOf({ letters, bodies, land: 'ZZ1', level: 3, timesS: [40, 70, 200] }), [
+    { slot: 1, letter: 'Q', name: 'Bog Imp', atS: 40 },
+    { slot: 2, letter: 'N1', name: 'The Warden', atS: 70 },
+    { slot: 3, letter: 'P', name: 'Mud Rat', atS: 200 },
+  ]);
+  assert.throws(() => slotsOf({ letters, bodies, land: 'ZZ9', level: 3, timesS: [40, 70, 200] }), CutError);
+  assert.throws(() => slotsOf({ letters, bodies, land: 'ZZ1', level: 3, timesS: [40, 70] }), CutError);
+});
+
+test('drawn over cut: which picture of a regular a level shows', () => {
+  // a body first met on level 3; the tougher tier from level 5
+  assert.equal(regularShown({ met: 3, level: 2, further: false, hasFurther: true, furtherFrom: 5 }), false, 'not yet met');
+  assert.equal(regularShown({ met: 3, level: 4, further: false, hasFurther: true, furtherFrom: 5 }), true, 'its first picture before the tier');
+  assert.equal(regularShown({ met: 3, level: 5, further: false, hasFurther: true, furtherFrom: 5 }), false, 'the further picture takes its place');
+  assert.equal(regularShown({ met: 3, level: 5, further: true, hasFurther: true, furtherFrom: 5 }), true);
+  assert.equal(regularShown({ met: 3, level: 4, further: true, hasFurther: true, furtherFrom: 5 }), false);
+  assert.equal(regularShown({ met: 3, level: 7, further: false, hasFurther: false, furtherFrom: 5 }), true, 'a body with no further picture keeps its first');
+});
+
+test('drawn over cut: a thing stands in the close view when it comes before the view is at its cut, and outside a fight\'s clear time', () => {
+  // the view is closer than the thing's cut for 100 s; the level's first ring fight is at 150 s, clear of elites 30 s before
+  assert.equal(standsIn({ firstS: 0, closeS: 100, ringS: 150, clearS: 30 }), true);
+  assert.equal(standsIn({ firstS: 99, closeS: 100, ringS: 150, clearS: 30 }), true);
+  assert.equal(standsIn({ firstS: 100, closeS: 100, ringS: 150, clearS: 30 }), false, 'it comes as the view reaches its cut');
+  assert.equal(standsIn({ firstS: null, closeS: 100, ringS: 150, clearS: 30 }), false, 'it never comes outside a ring');
+  assert.equal(standsIn({ firstS: 0, closeS: 0, ringS: 150, clearS: 30 }), false, 'the view is never closer than its cut');
+  // a slot that falls due inside the clear time waits for the fight to end: the ring has ended the close view by then
+  assert.equal(standsIn({ firstS: 125, closeS: 150, ringS: 150, clearS: 30 }), false);
+  assert.equal(standsIn({ firstS: 120, closeS: 150, ringS: 150, clearS: 30 }), true, 'on the edge of the clear time it still comes');
+  assert.equal(standsIn({ firstS: 125, closeS: 150, ringS: undefined, clearS: 30 }), true, 'a level with no fight has no clear time');
 });

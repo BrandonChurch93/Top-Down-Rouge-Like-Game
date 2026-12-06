@@ -1,6 +1,6 @@
 # What is drawn above its cut at the closer start
 
-Made by `node pipeline/drawn-over-cut.mjs`; never by hand. Made Dec 6, 2026, 5:38 AM MT. Read from the tree of commit 586bae1928b5ce94bfe8985874ce72d3d81e9a9d (tree c01620155e5d6e0cff38b903f608abf34ac85bcb). The level: LA1.1.
+Made by `node pipeline/drawn-over-cut.mjs`; never by hand. Made Dec 6, 2026, 5:49 AM MT. Read from the tree of commit 586bae1928b5ce94bfe8985874ce72d3d81e9a9d (tree c01620155e5d6e0cff38b903f608abf34ac85bcb). The level: LA1.1.
 
 The lead's row of Dec 6, 2026, 5:18 AM MT: one row a kind of picture drawn in a ride, by the four windows: (a) drawn pixels over cut pixels at the start value of the field's view and at 1.00; (b) for how many seconds of the level the view is closer than the zoom at which the kind is drawn at 1.00; (c) the bytes on the card today and if cut so that it is drawn at no more than 1.00 at the start value.
 
@@ -37,6 +37,7 @@ Each cell: at the start 0.75 / at 1.00. The scale column is what the painter lay
 | kind | parts, px to one L | scale at the draw | wide screen | iPad | upright phone | sideways phone | worst picture (iPad, at the start) |
 |---|---|---|---|---|---|---|---|
 | the land's ground | 1 of `la1`, 98.534446 | STATED: 1 (its own size) | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | `floor-la1/flowers_violet` 1.33 |
+| the walls of a ring fight | 1 of `la1`, 98.527778 | STATED: 1 (its own size) | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | `walls-la1/ring_blue_2` 1.33 |
 | the land's walls | 1 of `la1`, 98.527778 | STATED: 1 (its own size) | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | `walls-la1/corner_ur_foot` 1.33 |
 | solids: the props that break | 1 of `la1`, 98.534446 | STATED: 1 (its own size) | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | `props-la1/crate_break_1` 1.34 |
 | solids: a boss's own (the pack's kind solid) | 1 of `la1`, 98.534446 | STATED: 1 (its own size) | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | `body-la1-castellan-vane-pikes/rise-1` 1.34 |
@@ -64,6 +65,7 @@ Each cell: the zoom at which the kind is drawn at 1.00, then the most seconds of
 | kind | wide screen | iPad | upright phone | sideways phone |
 |---|---|---|---|---|
 | the land's ground | 0.812: 130 s, CLOCK; crowd 43 | 1.000: 300 s, RING; crowd 90 | 0.979: 299 s, CLOCK; crowd 77 | 0.979: 299 s, CLOCK; crowd 77 |
+| the walls of a ring fight | 0.812: 130 s, CLOCK; crowd 43 | 1.000: 300 s, RING; crowd 90 | 0.979: 299 s, CLOCK; crowd 77 | 0.979: 299 s, CLOCK; crowd 77 |
 | the land's walls | 0.812: 130 s, CLOCK; crowd 43 | 1.000: 300 s, RING; crowd 90 | 0.979: 299 s, CLOCK; crowd 77 | 0.979: 299 s, CLOCK; crowd 77 |
 | solids: the props that break | 0.812: 130 s, CLOCK; crowd 43 | 1.000: 300 s, RING; crowd 90 | 0.979: 299 s, CLOCK; crowd 77 | 0.979: 299 s, CLOCK; crowd 77 |
 | solids: a boss's own (the pack's kind solid) | 0.812: 130 s, CLOCK; crowd 43 | 1.000: 300 s, RING; crowd 90 | 0.979: 299 s, CLOCK; crowd 77 | 0.979: 299 s, CLOCK; crowd 77 |
@@ -96,7 +98,8 @@ Each cell: the zoom at which the kind is drawn at 1.00, then the most seconds of
 | kind | frames | frames, B | sheets in LA1.1, B | sheets, the land whole, B | grows by | sheets in LA1.1 if cut, B | more in LA1.1 | sheets whole if cut, B | more, whole |
 |---|---|---|---|---|---|---|---|---|---|
 | the land's ground | 37 | 10,867,332 | 11,528,503 | 11,528,503 | 1.778 | 20,495,117 | 9.0 MB | 20,495,117 | 9.0 MB |
-| the land's walls | 71 | 14,191,540 | 18,164,073 | 18,164,073 | 1.778 | 32,296,056 | 14.1 MB | 32,296,056 | 14.1 MB |
+| the walls of a ring fight | 22 | 455,648 | 505,198 | 505,198 | 1.778 | 898,251 | 0.4 MB | 898,251 | 0.4 MB |
+| the land's walls | 49 | 13,735,892 | 17,658,875 | 17,658,875 | 1.778 | 31,397,805 | 13.7 MB | 31,397,805 | 13.7 MB |
 | solids: the props that break | 6 | 338,424 | 375,226 | 375,226 | 1.778 | 667,069 | 0.3 MB | 667,069 | 0.3 MB |
 | solids: a boss's own (the pack's kind solid) | 7 | 122,992 | 136,367 | 136,367 | 1.778 | 242,430 | 0.1 MB | 242,430 | 0.1 MB |
 | bodies: regulars and their tougher forms | 542 | 10,971,256 | 1,245,184 | 14,342,144 | 1.778 | 2,213,660 | 1.0 MB | 25,497,145 | 11.2 MB |
@@ -122,7 +125,8 @@ Each cell: the zoom at which the kind is drawn at 1.00, then the most seconds of
 | kind | sheets in LA1.10, B | if cut, B | more |
 |---|---|---|---|
 | the land's ground | 11,528,503 | 20,495,117 | 9.0 MB |
-| the land's walls | 18,164,073 | 32,296,056 | 14.1 MB |
+| the walls of a ring fight | 505,198 | 898,251 | 0.4 MB |
+| the land's walls | 17,658,875 | 31,397,805 | 13.7 MB |
 | solids: the props that break | 375,226 | 667,069 | 0.3 MB |
 | solids: a boss's own (the pack's kind solid) | 136,367 | 242,430 | 0.1 MB |
 | bodies: regulars and their tougher forms | 13,301,760 | 23,647,573 | 10.3 MB |
@@ -142,12 +146,130 @@ Each cell: the zoom at which the kind is drawn at 1.00, then the most seconds of
 | effects | 10,470,744 | 17,786,381 | 7.3 MB |
 | ALL ROWS | 158,229,648 (158.2 MB) | 277,822,806 (277.8 MB) | 119.6 MB |
 
+## (d) Can it stand in the window while the close view holds
+
+The lead's column of Dec 6, 2026, 5:41 AM MT. No ride: each answer is summed from the made data by the lines named here (the rule STATED from the pinned lines, the sums MEASURED). "Can" is said of a PART and of the LAND: a pack is cut once for all its levels, so a part can where in at least one level of the land it comes while the view of that window is still closer than the part's cut.
+
+- A RING ENDS THE CLOSE VIEW (kit/addenda/033-a-ring-ends-the-close-view.md l.17: "On the first tick of the warning of a level's first ring fight ... a giant's, a boss's and a lord's ring alike"). Every fight of a level is a ring fight, and from the warning of the first the view is at 1.00 or wider to the level's end. So a giant, a boss, the lord, what a boss carries, a boss's own solids and the wall of a ring come when the close view has ended, in every level and every window: NO. Nothing new comes by the waves in a warning or a fight (src/sim/director/index.ts l.1690).
+- AN ELITE comes by its slot. The body of each slot: the plan's two tables (game-plan/ENEMIES-behaviours.md l.678 and l.686, made into `src/data/plan-tables/ENEMIES-behaviours.json`); the second of each slot: the view `eliteTimes` of the setting `elite_times_s`, src/data/views.json (game-plan/BALANCE.md l.927); a slot falls due on the tick the level's clock stands at its time and no sooner (src/sim/loop/sim.ts l.359); a slot due within 30 s before a fight waits for the fight's end (the setting `elite_clear_before_boss_s`, src/data/settings.json (game-plan/BALANCE.md l.928); src/sim/director/plan-of-level.ts l.580). An elite stands in the close view where its slot falls due before the view is at the part's cut.
+- A REGULAR is in a level's waves from the level its roster row first meets it (`src/data/rosters.json`, `First met`; src/sim/director/plan-of-level.ts l.48), in its further picture from level 6 on where the pack holds one (the setting `tier2_from_level`, src/data/settings.json (game-plan/BALANCE.md l.958); src/world/sheets/levels.ts l.110). THE SECOND a regular first comes in a level was NOT READ (the minute plan, the lessons and the events are the director's): it is counted from the level's start, so "yes" for a regular is STATED.
+- Everything else (the ground, the walls, the props, the pickups, the knight, the marks, the effects) is there from the level's start. Which effect a ride shows hangs on the weapons the player takes: not read.
+
+### The levels of LA1 (the close view's end is for a part at the pack's 98.534446 px to one L laid at its own size)
+
+| level | length | first ring fight | wide screen: closer for | iPad: closer for | upright phone: closer for | sideways phone: closer for | the elite slots: the body and the second (IN: it stands in the close view on iPad) |
+|---|---|---|---|---|---|---|---|
+| LA1.1 | 10 min | "5:00 Giant S" (Giant Boar Raider), 300 s | 130 s | 300 s | 299 s | 299 s | 1 Ironclad Captain 90 s IN; 2 Boar Raider 180 s IN; 3 Gargoyle Hound 375 s; 4 Boar Raider 450 s; 5 Gargoyle Hound 525 s |
+| LA1.2 | 10 min | "5:00 Giant F" (Giant Gargoyle Hound), 300 s | 130 s | 300 s | 299 s | 299 s | 1 Houndmaster 90 s IN; 2 Boar Raider 180 s IN; 3 Ironclad Captain 375 s; 4 Ogre-Knight 450 s; 5 Brigand Crossbowman 525 s |
+| LA1.3 | 10 min | "3:30 Breaker" (Siege-Breaker Ogre), 210 s | 130 s | 210 s | 210 s | 210 s | 1 Boar Raider 90 s IN; 2 Ironclad Captain 165 s IN; 3 Gargoyle Hound 300 s; 4 Houndmaster 375 s; 5 Brigand Crossbowman 510 s |
+| LA1.4 | 10 min | "3:30 Marksman" (Brigand Quarrelmaster), 210 s | 130 s | 210 s | 210 s | 210 s | 1 Boar Raider 90 s IN; 2 Ironclad Captain 165 s IN; 3 Gargoyle Hound 300 s; 4 Houndmaster 375 s; 5 Brigand Crossbowman 510 s |
+| LA1.5 | 10 min | "3:30 Bombardier" (Powder-Badger), 210 s | 130 s | 210 s | 210 s | 210 s | 1 Boar Raider 90 s IN; 2 Ironclad Captain 165 s IN; 3 Gargoyle Hound 300 s; 4 Houndmaster 375 s; 5 Brigand Crossbowman 510 s |
+| LA1.6 | 10 min | "3:30 Runner" (Fox Plunder-Rider), 210 s | 130 s | 210 s | 210 s | 210 s | 1 Gargoyle Hound 90 s IN; 2 Houndmaster 165 s IN; 3 Brigand Crossbowman 300 s; 4 Ironclad Captain 375 s; 5 Ogre-Knight 510 s |
+| LA1.7 | 10 min | "3:30 Skylord+" (Battlement Gargoyle), 210 s | 130 s | 210 s | 210 s | 210 s | 1 Gargoyle Hound 90 s IN; 2 Houndmaster 165 s IN; 3 Brigand Crossbowman 300 s; 4 Ironclad Captain 375 s; 5 Ogre-Knight 510 s |
+| LA1.8 | 10 min | "3:30 Warlord" (Skull-Banner Warchief), 210 s | 130 s | 210 s | 210 s | 210 s | 1 Gargoyle Hound 90 s IN; 2 Houndmaster 165 s IN; 3 Brigand Crossbowman 300 s; 4 Ironclad Captain 375 s; 5 Ogre-Knight 510 s |
+| LA1.9 | 10 min | "3:30 Bombardier+" (Powder-Badger), 210 s | 130 s | 210 s | 210 s | 210 s | 1 Gargoyle Hound 90 s IN; 2 Houndmaster 165 s IN; 3 Brigand Crossbowman 300 s; 4 Ironclad Captain 375 s; 5 Ogre-Knight 510 s |
+| LA1.10 | 15 min | "5:00 Warlord+" (Skull-Banner Warchief), 300 s | 189 s | 300 s | 300 s | 300 s | 1 Ogre-Knight 120 s IN; 2 Ironclad Captain 240 s IN; 3 Boar Raider 450 s; 4 Houndmaster 720 s; 5 Gargoyle Hound 810 s |
+
+### Kind by kind
+
+Each cell: can the kind stand in that window while the view is closer than its cut, in at least one level of the land. "n of m": so many of its parts that are drawn over their cut at the start can. "at its cut": no part of the kind is drawn over 1.00 at the start there, so the question does not arise.
+
+| kind | how it comes | wide screen | iPad | upright phone | sideways phone | the parts that cannot (iPad) |
+|---|---|---|---|---|---|---|
+| the land's ground | from the level's start | YES | YES | YES | YES |  |
+| the walls of a ring fight | in a ring fight alone | NO | NO | NO | NO | `walls-la1` |
+| the land's walls | from the level's start | YES | YES | YES | YES |  |
+| solids: the props that break | from the level's start | YES | YES | YES | YES |  |
+| solids: a boss's own (the pack's kind solid) | in a ring fight alone | NO | NO | NO | NO | `body-la1-castellan-vane-pikes` |
+| bodies: regulars and their tougher forms | by the land's roster | YES | YES | YES | YES |  |
+| bodies: elite forms | by the level's elite slots | 3 of 4 | 3 of 4 | 3 of 4 | 3 of 4 | `body-la1-brigand-crossbowman-elite` |
+| bodies: named elites | by the level's elite slots | YES | YES | YES | YES |  |
+| bodies: giants | in a ring fight alone | NO | NO | NO | NO | every one |
+| bodies: bosses and the lord (the pack's form boss) | in a ring fight alone | NO | NO | NO | NO | every one |
+| bodies: a carried part (the pack's form part) | in a ring fight alone | NO | NO | NO | NO | `body-la1-warchief-standard` |
+| items and pickups on the ground | from the level's start | YES | YES | YES | YES |  |
+| effects of the land | from the level's start | YES | YES | YES | YES |  |
+| the knight | from the level's start | at its cut | at its cut | at its cut | at its cut |  |
+| the mount | from the level's start | at its cut | at its cut | at its cut | at its cut |  |
+| bodies: the shadow under a body | from the level's start | YES | YES | YES | YES |  |
+| bodies: the ice over a frozen body | from the level's start | YES | YES | YES | YES |  |
+| marks: the health mark under an enemy | from the level's start | YES | YES | YES | YES |  |
+| marks: the numbers of a hit | from the level's start | YES | YES | YES | YES |  |
+| effects | from the level's start | YES | YES | YES | YES |  |
+
+### The bodies, part by part (iPad, the window that decides)
+
+| kind | part | in the close view | the levels of the land in which it stands in the close view (an elite: with the second of its slot) |
+|---|---|---|---|
+| the walls of a ring fight | `walls-la1` | NO | none: it comes in a ring fight alone |
+| solids: a boss's own (the pack's kind solid) | `body-la1-castellan-vane-pikes` | NO | none: it comes in a ring fight alone |
+| bodies: regulars and their tougher forms | `body-la1-battering-rammer` | YES | 3 to 10 |
+| bodies: regulars and their tougher forms | `body-la1-boar-raider` | YES | 1 to 10 |
+| bodies: regulars and their tougher forms | `body-la1-brigand-crossbowman` | YES | 2 to 5 |
+| bodies: regulars and their tougher forms | `body-la1-brigand-crossbowman-tougher` | YES | 6 to 10 |
+| bodies: regulars and their tougher forms | `body-la1-camp-looter` | YES | 6 to 10 |
+| bodies: regulars and their tougher forms | `body-la1-carrion-crow-swarm` | YES | 5 to 10 |
+| bodies: regulars and their tougher forms | `body-la1-gargoyle-hound` | YES | 1 to 10 |
+| bodies: regulars and their tougher forms | `body-la1-ogre-knight` | YES | 2 to 10 |
+| bodies: regulars and their tougher forms | `body-la1-rookery-gargoyle` | YES | 4 to 10 |
+| bodies: regulars and their tougher forms | `body-la1-siege-sapper` | YES | 3 to 10 |
+| bodies: regulars and their tougher forms | `body-la1-warhorn-herald` | YES | 4 to 5 |
+| bodies: regulars and their tougher forms | `body-la1-warhorn-herald-tougher` | YES | 6 to 10 |
+| bodies: elite forms | `body-la1-boar-raider-elite` | YES | 1 (180 s), 2 (180 s), 3 (90 s), 4 (90 s), 5 (90 s) |
+| bodies: elite forms | `body-la1-brigand-crossbowman-elite` | NO | none: its slots fall due at 525 s (level 2), 510 s (level 3), 510 s (level 4), 510 s (level 5), 300 s (level 6), 300 s (level 7), 300 s (level 8), 300 s (level 9) |
+| bodies: elite forms | `body-la1-gargoyle-hound-elite` | YES | 6 (90 s), 7 (90 s), 8 (90 s), 9 (90 s) |
+| bodies: elite forms | `body-la1-ogre-knight-elite` | YES | 10 (120 s) |
+| bodies: named elites | `body-la1-houndmaster` | YES | 2 (90 s), 6 (165 s), 7 (165 s), 8 (165 s), 9 (165 s) |
+| bodies: named elites | `body-la1-ironclad-captain` | YES | 1 (90 s), 3 (165 s), 4 (165 s), 5 (165 s), 10 (240 s) |
+| bodies: giants | `body-la1-giant-battering-rammer` | NO | none: it comes in a ring fight alone |
+| bodies: giants | `body-la1-giant-boar-raider` | NO | none: it comes in a ring fight alone |
+| bodies: giants | `body-la1-giant-gargoyle-hound` | NO | none: it comes in a ring fight alone |
+| bodies: bosses and the lord (the pack's form boss) | `body-la1-battlement-gargoyle` | NO | none: it comes in a ring fight alone |
+| bodies: bosses and the lord (the pack's form boss) | `body-la1-brigand-quarrelmaster` | NO | none: it comes in a ring fight alone |
+| bodies: bosses and the lord (the pack's form boss) | `body-la1-castellan-vane` | NO | none: it comes in a ring fight alone |
+| bodies: bosses and the lord (the pack's form boss) | `body-la1-fox-plunder-rider` | NO | none: it comes in a ring fight alone |
+| bodies: bosses and the lord (the pack's form boss) | `body-la1-powder-badger` | NO | none: it comes in a ring fight alone |
+| bodies: bosses and the lord (the pack's form boss) | `body-la1-siege-breaker-ogre` | NO | none: it comes in a ring fight alone |
+| bodies: bosses and the lord (the pack's form boss) | `body-la1-skull-banner-warchief` | NO | none: it comes in a ring fight alone |
+| bodies: a carried part (the pack's form part) | `body-la1-warchief-standard` | NO | none: it comes in a ring fight alone |
+
+### The bytes if only what can stand in the close view is cut for the start (THE DATA BUILDER'S SUMS, as in (c): no lay, and nothing asked of the sources)
+
+| kind | more in LA1.10 (the peak), every part | more in LA1.10, only the parts that can | more in LA1.1, every part | more in LA1.1, only the parts that can | more, the land whole, only the parts that can |
+|---|---|---|---|---|---|
+| the land's ground | 9.0 MB | 9.0 MB | 9.0 MB | 9.0 MB | 9.0 MB |
+| the walls of a ring fight | 0.4 MB | 0.0 MB | 0.4 MB | 0.0 MB | 0.0 MB |
+| the land's walls | 13.7 MB | 13.7 MB | 13.7 MB | 13.7 MB | 13.7 MB |
+| solids: the props that break | 0.3 MB | 0.3 MB | 0.3 MB | 0.3 MB | 0.3 MB |
+| solids: a boss's own (the pack's kind solid) | 0.1 MB | 0.0 MB | 0.1 MB | 0.0 MB | 0.0 MB |
+| bodies: regulars and their tougher forms | 10.3 MB | 10.3 MB | 1.0 MB | 1.0 MB | 11.2 MB |
+| bodies: elite forms | 18.1 MB | 18.1 MB | 10.4 MB | 10.4 MB | 18.4 MB |
+| bodies: named elites | 14.6 MB | 14.6 MB | 6.7 MB | 6.7 MB | 14.6 MB |
+| bodies: giants | 0.0 MB | 0.0 MB | 7.1 MB | 0.0 MB | 0.0 MB |
+| bodies: bosses and the lord (the pack's form boss) | 43.9 MB | 0.0 MB | 8.3 MB | 0.0 MB | 0.0 MB |
+| bodies: a carried part (the pack's form part) | 0.7 MB | 0.0 MB | 0.0 MB | 0.0 MB | 0.0 MB |
+| items and pickups on the ground | 0.1 MB | 0.1 MB | 0.1 MB | 0.1 MB | 0.1 MB |
+| effects of the land | 0.3 MB | 0.3 MB | 0.3 MB | 0.3 MB | 0.3 MB |
+| the knight | 0.0 MB | 0.0 MB | 0.0 MB | 0.0 MB | 0.0 MB |
+| the mount | 0.0 MB | 0.0 MB | 0.0 MB | 0.0 MB | 0.0 MB |
+| bodies: the shadow under a body | 0.0 MB | 0.0 MB | 0.0 MB | 0.0 MB | 0.0 MB |
+| bodies: the ice over a frozen body | 0.6 MB | 0.6 MB | 0.6 MB | 0.6 MB | 0.6 MB |
+| marks: the health mark under an enemy | 0.1 MB | 0.1 MB | 0.1 MB | 0.1 MB | 0.1 MB |
+| marks: the numbers of a hit | 0.1 MB | 0.1 MB | 0.1 MB | 0.1 MB | 0.1 MB |
+| effects | 7.3 MB | 7.3 MB | 7.3 MB | 7.3 MB | 7.3 MB |
+| ALL ROWS | 119.6 MB | 74.5 MB | 65.4 MB | 49.5 MB | 75.6 MB (every part: 173.9 MB) |
+
+- AT THE PEAK, LA1.10: 119.6 MB more if every part is cut for the start, 74.5 MB more if only the parts that can stand in the close view are; the 45.1 MB between them are the parts that cannot.
+- "Only the parts that can" leaves at today's cut every part that cannot stand in the close view in any window, and cuts the others for the worst of the windows in which they can.
+- The rows of the ground and the walls stand in these sums as in (c): whether their sources hold the pixels is not read here.
+
 ## Part by part (MEASURED)
 
 | kind | part | px to one L | frames | frames, B | in LA1.1 | in LA1.10 | wide screen, start / 1.00 | iPad, start / 1.00 | upright phone, start / 1.00 | sideways phone, start / 1.00 | grows by if cut |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | the land's ground | `floor-la1` | 98.534446 | 37 | 10,867,332 | yes | yes | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | 1.778 |
-| the land's walls | `walls-la1` | 98.527778 | 71 | 14,191,540 | yes | yes | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | 1.778 |
+| the walls of a ring fight | `walls-la1` | 98.527778 | 22 | 455,648 | yes | yes | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | 1.778 |
+| the land's walls | `walls-la1` | 98.527778 | 49 | 13,735,892 | yes | yes | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | 1.778 |
 | solids: the props that break | `props-la1` | 98.534446 | 6 | 338,424 | yes | yes | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | 1.778 |
 | solids: a boss's own (the pack's kind solid) | `body-la1-castellan-vane-pikes` | 98.534446 | 7 | 122,992 | yes | yes | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | 1.778 |
 | bodies: regulars and their tougher forms | `body-la1-battering-rammer` | 98.534446 | 54 | 1,826,692 | no | yes | 1.08 / 0.81 | 1.33 / 1.00 | 1.31 / 0.98 | 1.31 / 0.98 | 1.778 |
@@ -220,6 +342,7 @@ Each cell: the zoom at which the kind is drawn at 1.00, then the most seconds of
 | kind | scale | line | what it says |
 |---|---|---|---|
 | the land's ground | STATED: 1 (its own size) | src/world/floors/layout.ts l.58 | the base tile is laid a tile wide and tall; the paving, the flowers and the other pieces at their own wL and hL (the same file) |
+| the walls of a ring fight | STATED: 1 (its own size) | src/world/floors/look.ts l.317 | the wall of a ring fight (RING_WALL names the frames the pack calls ring_): the stakes, the banners, the gates and the broken pieces, risen at a fight's warning and laid by src/world/floors/ring-wall.ts at their own wL and hL (a stake is cut from its foot as it rises) |
 | the land's walls | STATED: 1 (its own size) | src/world/floors/walls.ts l.406 | a piece of a wall is laid at its own wL and hL; a run laid along a wall is stretched along its length alone (the same file), which this table does not count |
 | solids: the props that break | STATED: 1 (its own size) | src/world/floors/things.ts l.104 | a thing of the ground is laid at its own size (the scale of lay is 1 where none is handed) |
 | solids: a boss's own (the pack's kind solid) | STATED: 1 (its own size) | src/world/floors/solids.ts l.97 | laid at its own wL; its height falls as it gives way |
@@ -244,15 +367,15 @@ Each cell: the zoom at which the kind is drawn at 1.00, then the most seconds of
 
 | what | how | where | it reads | why |
 |---|---|---|---|---|
-| area | the setting `view_area_L2` | src/data/settings.json | 324.0 | the ground a window shows at 1.00 (game-plan/BALANCE-feel.md, section 1, The screen in L): every window shows this much |
-| min_aspect | the setting `view_min_aspect` | src/data/settings.json | 0.42 | the narrowest shape the rule holds a window to (the same section) |
-| max_aspect | the setting `view_max_aspect` | src/data/settings.json | 2.35 | the widest shape the rule holds a window to (the same section) |
-| zoom_start | the setting `field_zoom_start` | src/data/settings.json | 0.75 | kit/addenda/035: the value the field's view starts a level at |
-| hold_s | the setting `field_zoom_hold_s` | src/data/settings.json | 20 s | kit/addenda/031: the clock's floor keeps the start value this long |
-| full_share | the setting `field_zoom_full_share` | src/data/settings.json | 0.60 | kit/addenda/031: the clock's floor is 1.00 at this share of the level's length |
-| crowd_lo | the setting `field_zoom_crowd_lo` | src/data/settings.json | 20 | kit/addenda/031: this many live enemies in the base rectangle or fewer ask the start value |
-| crowd_hi | the setting `field_zoom_crowd_hi` | src/data/settings.json | 90 | kit/addenda/031: this many or more ask 1.00 |
-| rate_per_s | the setting `field_zoom_rate_per_s` | src/data/settings.json | 0.004 | kit/addenda/031: the field's value moves no faster than this |
+| area | the setting `view_area_L2` | src/data/settings.json (game-plan/BALANCE-feel.md l.443) | 324.0 | the ground a window shows at 1.00 (game-plan/BALANCE-feel.md, section 1, The screen in L): every window shows this much |
+| min_aspect | the setting `view_min_aspect` | src/data/settings.json (game-plan/BALANCE-feel.md l.444) | 0.42 | the narrowest shape the rule holds a window to (the same section) |
+| max_aspect | the setting `view_max_aspect` | src/data/settings.json (game-plan/BALANCE-feel.md l.445) | 2.35 | the widest shape the rule holds a window to (the same section) |
+| zoom_start | the setting `field_zoom_start` | src/data/settings.json (kit/addenda/035-the-start-value-is-three-quarters.md l.11) | 0.75 | kit/addenda/035: the value the field's view starts a level at |
+| hold_s | the setting `field_zoom_hold_s` | src/data/settings.json (kit/addenda/031-the-fields-view-starts-closer.md l.12) | 20 s | kit/addenda/031: the clock's floor keeps the start value this long |
+| full_share | the setting `field_zoom_full_share` | src/data/settings.json (kit/addenda/031-the-fields-view-starts-closer.md l.13) | 0.60 | kit/addenda/031: the clock's floor is 1.00 at this share of the level's length |
+| crowd_lo | the setting `field_zoom_crowd_lo` | src/data/settings.json (kit/addenda/031-the-fields-view-starts-closer.md l.14) | 20 | kit/addenda/031: this many live enemies in the base rectangle or fewer ask the start value |
+| crowd_hi | the setting `field_zoom_crowd_hi` | src/data/settings.json (kit/addenda/031-the-fields-view-starts-closer.md l.15) | 90 | kit/addenda/031: this many or more ask 1.00 |
+| rate_per_s | the setting `field_zoom_rate_per_s` | src/data/settings.json (kit/addenda/031-the-fields-view-starts-closer.md l.17) | 0.004 | kit/addenda/031: the field's value moves no faster than this |
 | view_width | a line held to its words | src/core/window.ts l.48 | `let widthL = Math.sqrt(rule.areaL2 * clamped);` | the window rule: the width in L of the area at the held aspect |
 | view_px | a line held to its words | src/core/window.ts l.52 | `return { widthL, heightL, pxPerL: width / widthL };` | the window rule: px to one L at 1.00 are the window's width over its width in L |
 | zoom_shown | a line held to its words | src/sim/contract/state.ts l.137 | `return { x: 0, y: 0, w: view.w * zoom, h: view.h * zoom, zoom, base: baseOf(` | the rectangle shown is the base's sides times the zoom: px to one L at a zoom are those at 1.00 over the zoom |
@@ -264,7 +387,18 @@ Each cell: the zoom at which the kind is drawn at 1.00, then the most seconds of
 | zoom_ring | a line held to its words | kit/addenda/033-a-ring-ends-the-close-view.md l.17 | `On the first tick of the warning of a level's first ring fight` | a ring ends the close view: from the warning of the level's first ring fight the field's value is 1.00 |
 | clock_parks | a line held to its words | game-plan/ENEMIES-bosses.md l.57 | `The waves stop spawning at the first frame of the warning, and the level clock parks.` | the warning begins where the level's clock stands at the fight's time, and the clock parks there |
 | hud_points | a line held to its words | kit/addenda/031-the-fields-view-starts-closer.md l.42 | `The HUD, the edge markers and every size set in points keep their device pixels at every zoom` | what is laid in points is the same at every zoom of the field |
+| further_from | the setting `tier2_from_level` | src/data/settings.json (game-plan/BALANCE.md l.958) | 6 | the level a land's regulars take their tougher picture from |
+| clear_before | the setting `elite_clear_before_boss_s` | src/data/settings.json (game-plan/BALANCE.md l.928) | 30 | no elite comes this many seconds before a fight: a slot that falls due then waits for the fight to end |
+| elite_times | the view `eliteTimes` of the setting `elite_times_s` | src/data/views.json (game-plan/BALANCE.md l.927) | two-boss: 90, 180, 375, 450, 525; three-boss: 90, 165, 300, 375, 510; level 10: 120, 240, 450, 720, 810 | the second of the level's clock each elite slot falls due, by the level's number (the view of src/data/views.json of the setting it names) |
+| ring_alike | a line held to its words | kit/addenda/033-a-ring-ends-the-close-view.md l.17 | `a giant's, a boss's and a lord's ring alike` | every fight of a level is a ring fight: a giant, a boss, a lord and what belongs to them stand in a ring alone, and the first of them ends the close view |
+| slot_due | a line held to its words | src/sim/loop/sim.ts l.359 | `if (at === wave) due.elites.push(slot);` | an elite slot falls due on the tick the level's clock stands at its time, and no sooner |
+| slot_clear | a line held to its words | src/sim/director/plan-of-level.ts l.580 | `return level.fights.some((f) => waveS > f.atS - before && waveS < f.atS + after);` | the clear time about a fight: a slot due inside it does not arrive there |
+| slot_letters | a line held to its words | game-plan/ENEMIES-behaviours.md l.678 | `| Level | Slot 1 | Slot 2 | Slot 3 | Slot 4 | Slot 5 |` | the plan's table of the letter of each elite slot by the level (Body per clock slot); the script finds the made table by this line's own cells |
+| slot_bodies | a line held to its words | game-plan/ENEMIES-behaviours.md l.686 | `| Land | E1, named | E2, named | A, Swarmer | B, Flanker | C, Heavy Shieldbearer | D, Skirmisher |` | the plan's table of the body of each letter by the land; found by this line's own cells |
+| roster_met | a line held to its words | src/sim/director/plan-of-level.ts l.48 | `if (!role || !hpClass || met === undefined || met > level.level) continue;` | a regular is in a level's waves from the level its roster row first meets it |
+| further_picture | a line held to its words | src/world/sheets/levels.ts l.110 | `const regular = at.level >= settingNumber(TOUGHER_FROM) ? TOUGHER : FIRST;` | from the level of the tougher tier a regular is shown in its further picture where the pack holds one |
+| queue_stands | a line held to its words | src/sim/director/index.ts l.1690 | `During a boss warning and a fight the spawn queue stands` | nothing new comes by the waves in a warning or a fight |
 | the windows | the list `windows` | config/showcase.json | wide 1920 x 1080, ipad 2048 x 1536, phoneUpright 1179 x 2556, phoneSideways 2556 x 1179 | the four judged windows |
 | the level | the land's level, its `Length` and its `fights` | src/data/levels.json | LA1.1: 10 min; first fight "5:00 Giant S" | the level of the seconds |
-| the kinds | 23 rows | pipeline/drawn-over-cut.where.tsv | | a row names a pack's parts, its frames, the painter's line and the scale that line gives |
+| the kinds | 24 rows | pipeline/drawn-over-cut.where.tsv | | a row names a pack's parts, its frames, the painter's line and the scale that line gives |
 

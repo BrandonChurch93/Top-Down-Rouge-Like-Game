@@ -41,6 +41,13 @@ const LEVELS_FILE = 'src/data/levels.json';
 const WINDOWS_FILE = 'config/showcase.json';
 const LOADS_FILE = 'pipeline/art/LEVELS.tsv';
 const LEDGER_FILE = 'pipeline/PICTURE-MEMORY.tsv';
+const VIEWS_FILE = 'src/data/views.json';
+const ROSTERS_FILE = 'src/data/rosters.json';
+const CATALOGUE_FILE = 'src/data/catalogue.json';
+const SLOTS_FILE = 'src/data/plan-tables/ENEMIES-behaviours.json';
+const PROVENANCE_FILE = 'src/data/provenance/settings.json';
+/** How a kind comes into a level (the column `stands` of the kinds' file). */
+const STANDS = { start: 'from the level\'s start', ring: 'in a ring fight alone', roster: 'by the land\'s roster', slots: 'by the level\'s elite slots' };
 const PACK_OF = (pack) => `public/assets/${pack}/pack.json`;
 const BASE_PACK = 'common';
 const BYTES_A_PIXEL = 4; // red, green, blue, alpha: a texture's bytes on the card, as pipeline/PICTURE-MEMORY.tsv counts them
@@ -188,6 +195,56 @@ export function worstFrame(frames, names, pxPerL, least) {
   return worst;
 }
 
+/** A row label of the plan's levels ("1", "3 to 5") holds a level (src/sim/director/plan.ts reads the labels so). */
+export function holdsLevel(label, level) {
+  const m = /^(\d+)(?: to (\d+))?$/.exec(String(label).trim());
+  if (!m) return false;
+  const from = Number(m[1]);
+  const to = m[2] === undefined ? from : Number(m[2]);
+  return level >= from && level <= to;
+}
+
+/**
+ * The body of each elite slot of a level and the second of the level's clock its slot falls due: the row of
+ * the letters that holds the level, the land's row of the bodies of the letters, and the level's times, one a slot.
+ */
+export function slotsOf({ letters, bodies, land, level, timesS }) {
+  const row = letters.rows.find((r) => holdsLevel(r[0], level));
+  const of = bodies.rows.find((r) => r[0] === land);
+  if (!row || !of) throw new CutError(`FAULT, the plan's tables of the elite slots hold no row for level ${level} of ${land}`);
+  const slots = row.slice(1);
+  if (slots.length !== timesS.length) throw new CutError(`FAULT, level ${level} of ${land} has ${slots.length} elite slots and ${timesS.length} times`);
+  return slots.map((letter, i) => {
+    const column = bodies.header.findIndex((h) => h.split(',')[0].trim() === letter);
+    const name = of[column];
+    if (column < 0 || !name) throw new CutError(`FAULT, the plan holds no body for the elite slot letter ${letter} of ${land}`);
+    return { slot: i + 1, letter, name, atS: timesS[i] };
+  });
+}
+
+/**
+ * Whether a level shows this picture of a regular: the body is met by then; from the level of the tougher tier
+ * on, the further picture where the pack holds one, and the first where it holds none (src/world/sheets/levels.ts).
+ */
+export function regularShown({ met, level, further, hasFurther, furtherFrom }) {
+  if (!(met <= level)) return false;
+  const tier = level >= furtherFrom;
+  return further ? tier : !(tier && hasFurther);
+}
+
+/**
+ * Whether a thing that first comes at `firstS` of the level's clock (null: never outside a ring fight) stands
+ * in the window while the view is closer than its cut (`closeS` seconds from the level's start). A slot that
+ * falls due within `clearS` before the level's first ring fight waits for the fight to end, and the ring has
+ * ended the close view by then.
+ */
+export function standsIn({ firstS, closeS, ringS, clearS }) {
+  if (firstS === null || firstS === undefined) return false;
+  if (!(firstS < closeS)) return false;
+  if (ringS !== undefined && firstS > ringS - clearS) return false;
+  return true;
+}
+
 // ---------- the reads ----------
 
 function readText(root, file) {
@@ -210,18 +267,25 @@ function tsv(root, file) {
 /** The settings and the pins of the reads file: each with where it stands. */
 function reads(root, own) {
   const settings = readJson(root, SETTINGS_FILE);
-  const out = { numbers: {}, pins: {}, said: [] };
+  const prov = fs.existsSync(path.join(root, PROVENANCE_FILE)) ? readJson(root, PROVENANCE_FILE) : {};
+  const lineOf = (name) => (prov[name]?.file ? ` (${prov[name].file} l.${prov[name].line})` : '');
+  const out = { numbers: {}, pins: {}, views: {}, said: [] };
   for (const r of tsv(own, READS_FILE)) {
     if (r.how === 'setting') {
       const s = settings[r.of];
       if (!s || typeof s.value !== 'number') throw new CutError(`FAULT, ${READS_FILE} l.${r.line}: ${SETTINGS_FILE} holds no number under the name ${r.of}`);
       out.numbers[r.what] = { name: r.of, value: s.value, raw: s.raw };
-      out.said.push({ what: r.what, how: `the setting \`${r.of}\``, where: SETTINGS_FILE, value: s.raw ?? String(s.value), why: r.why });
+      out.said.push({ what: r.what, how: `the setting \`${r.of}\``, where: `${SETTINGS_FILE}${lineOf(r.of)}`, value: s.raw ?? String(s.value), why: r.why });
+    } else if (r.how === 'view') {
+      const v = readJson(root, VIEWS_FILE)[r.of];
+      if (!v || !Array.isArray(v.rows)) throw new CutError(`FAULT, ${READS_FILE} l.${r.line}: ${VIEWS_FILE} holds no view ${r.of} with rows`);
+      out.views[r.what] = v;
+      out.said.push({ what: r.what, how: `the view \`${r.of}\` of the setting \`${v.setting}\``, where: `${VIEWS_FILE}${lineOf(v.setting)}`, value: v.rows.map((x) => `${x.label}: ${x.times_s.join(', ')}`).join('; '), why: r.why });
     } else if (r.how === 'pin') {
       const line = pinLine(r.of, readText(root, r.of), r.reads);
-      out.pins[r.what] = { file: r.of, line };
+      out.pins[r.what] = { file: r.of, line, words: r.reads };
       out.said.push({ what: r.what, how: 'a line held to its words', where: `${r.of} l.${line}`, value: `\`${r.reads}\``, why: r.why });
-    } else throw new CutError(`${READS_FILE} l.${r.line}: a row is a setting or a pin, got "${r.how}"`);
+    } else throw new CutError(`${READS_FILE} l.${r.line}: a row is a setting, a view or a pin, got "${r.how}"`);
   }
   return { ...out, settings };
 }
@@ -239,7 +303,7 @@ function levelOf(root, land, level) {
   if (typeof len?.value !== 'number' || !perUnit) throw new CutError(`FAULT, ${LEVELS_FILE}: the level's Length reads "${len?.raw}", no number of minutes or seconds`);
   const fights = (lv.fights ?? []).filter((f) => typeof f.at_s === 'number');
   const first = fights.length ? fights.reduce((a, b) => (b.at_s < a.at_s ? b : a)) : null;
-  return { code: `${la.code}.${level}`, land: la.code, lengthS: len.value * perUnit, lengthRaw: len.raw, first: first ? { atS: first.at_s, raw: first.raw, name: first.cardName } : null };
+  return { number: level, code: `${la.code}.${level}`, land: la.code, levels: la.levels.map((l) => l.level), fights: fights.map((f) => ({ atS: f.at_s, raw: f.raw, name: f.cardName ?? (f.lord ? la.lord?.name : undefined) })), lengthS: len.value * perUnit, lengthRaw: len.raw, first: first ? { atS: first.at_s, raw: first.raw, name: first.cardName } : null };
 }
 
 /** What a level loads of its land's pack (pipeline/art/LEVELS.tsv): the names of its groups; and the land's heaviest level by that file. */
@@ -255,6 +319,7 @@ function whereRows(root, own) {
   const scales = new Set(['own', 'settings/unit', 'setting/frame', 'unread']);
   return tsv(own, WHERE_FILE).map((r) => {
     if (!scales.has(r.scale)) throw new CutError(`${WHERE_FILE} l.${r.line}: the scale is one of ${[...scales].join(', ')}, got "${r.scale}"`);
+    if (!(r.stands in STANDS)) throw new CutError(`${WHERE_FILE} l.${r.line}: a kind stands as one of ${Object.keys(STANDS).join(', ')}, got "${r.stands}"`);
     if (r.take !== 'part' && r.take !== 'frames') throw new CutError(`${WHERE_FILE} l.${r.line}: a row takes a part or frames, got "${r.take}"`);
     const line = pinLine(r.source, readText(root, r.source), r.reads);
     return { ...r, parts: new RegExp(r.parts), sourceLine: line };
@@ -285,6 +350,52 @@ function framesOfRow(row, pack) {
   return { parts: [...named], frames: [...frames], open: false };
 }
 
+/** The cells of a table's line of the plan, as the made tables keep a header. */
+const cellsOf = (line) => line.split('|').map((c) => c.trim()).filter((c) => c !== '');
+
+/**
+ * When the things of a land's levels come: for every level its length, the zoom's schedule, its first ring
+ * fight and the body and the second of each elite slot; the land's roster by the look of each body. Read from
+ * the made data; the two tables of the slots are found by the cells of the plan's own lines (the pins).
+ */
+function scheduleOf(root, r, landNumber, code, zoomOf) {
+  const tables = readJson(root, SLOTS_FILE).tables ?? [];
+  const tableBy = (pin) => {
+    const header = cellsOf(pin.words);
+    const t = tables.find((x) => x.header.length === header.length && x.header.every((h, i) => h === header[i]));
+    if (!t) throw new CutError(`FAULT, ${SLOTS_FILE} holds no table under the header of ${pin.file} l.${pin.line}`);
+    return t;
+  };
+  const letters = tableBy(r.pins.slot_letters), bodies = tableBy(r.pins.slot_bodies);
+  const times = r.views.elite_times;
+  if (!times) throw new CutError(`FAULT, ${READS_FILE} names no view for "elite_times"`);
+  const looks = new Map();
+  for (const group of Object.values(readJson(root, CATALOGUE_FILE).groups ?? {})) {
+    for (const id of group.order ?? []) {
+      const item = group.items[id];
+      const land = item?.Land?.raw, shown = item?.['Shown name']?.raw;
+      if (land === code && shown !== undefined && !looks.has(shown)) looks.set(shown, id);
+    }
+  }
+  const roster = new Map();
+  for (const body of readJson(root, ROSTERS_FILE).lands?.find((l) => l.code === code)?.bodies ?? []) {
+    const met = body.fields?.['First met']?.level;
+    if (looks.has(body.name) && typeof met === 'number') roster.set(looks.get(body.name), { name: body.name, met });
+  }
+  const first = levelOf(root, landNumber, 1);
+  const levels = first.levels.map((n) => {
+    const lv = n === 1 ? first : levelOf(root, landNumber, n);
+    const row = times.rows.find((x) => x.levels.includes(n));
+    if (!row) throw new CutError(`FAULT, the view of ${times.setting} holds no times for level ${n}`);
+    const slots = slotsOf({ letters, bodies, land: code, level: n, timesS: row.times_s }).map((s) => {
+      if (!looks.has(s.name)) throw new CutError(`FAULT, ${CATALOGUE_FILE} holds no body "${s.name}" of ${code} (the elite slot ${s.letter})`);
+      return { ...s, look: looks.get(s.name) };
+    });
+    return { ...lv, zoom: zoomOf(lv), slots };
+  });
+  return { levels, roster, furtherFrom: need(r, 'further_from'), clearS: need(r, 'clear_before') };
+}
+
 // ---------- the table ----------
 
 /** Everything the table says, as data. `root`: the tree it is read from. `own`: the tree whose two tables of reads and kinds it goes by (the script's own). */
@@ -297,7 +408,9 @@ export function tableOf(root = ROOT, { land = 1, level = 1, own = ROOT } = {}) {
   if (!windows.length) throw new CutError(`FAULT, ${WINDOWS_FILE} names no window`);
   const lv = levelOf(root, land, level);
   const start = need(r, 'zoom_start');
-  const zoom = { start, holdS: need(r, 'hold_s'), fullS: need(r, 'full_share') * lv.lengthS, ringS: lv.first?.atS, lengthS: lv.lengthS };
+  const zoomOf = (l) => ({ start, holdS: need(r, 'hold_s'), fullS: need(r, 'full_share') * l.lengthS, ringS: l.first?.atS, lengthS: l.lengthS });
+  const zoom = zoomOf(lv);
+  const sched = scheduleOf(root, r, land, lv.land, zoomOf);
   const crowd = { start, lo: need(r, 'crowd_lo'), hi: need(r, 'crowd_hi') };
   // the steepest the clock's floor rises (the smooth step is steepest at its half: one and a half times the even rise)
   const steepest = zoom.fullS > zoom.holdS ? ((1 - start) * (smoothStep(0.5 + 1e-6) - smoothStep(0.5 - 1e-6)) / 2e-6) / (zoom.fullS - zoom.holdS) : Infinity;
@@ -387,21 +500,46 @@ export function tableOf(root = ROOT, { land = 1, level = 1, own = ROOT } = {}) {
     const byPart = row.parts.map((p) => {
       const names = row.mine.filter((n) => n.startsWith(`${p}/`));
       const factor = cutFactor(windows.map((win) => drawnOverCut({ windowPxPerL: win.pxPerL, zoom: start, partPxPerL: pxOf(p), scale: most })));
-      return { part: p, pxPerL: pxOf(p), closer: pack.json.parts[p].closer, frames: names.length, bytes: frameBytes(pack.json, names), factor, loaded: w.pack !== 'land' || loadedPart(p), heavy: w.pack !== 'land' || loadedHeavy(p), group: groupOf.get(p) };
+      // can it stand in the window while the view is closer than its cut: level by level of the land, window by window
+      const looksOfPart = (pack.json.looks ?? []).filter((l) => l.part === p);
+      const stand = sched.levels.map((L) => {
+        let comes = [];
+        if (w.stands === 'start') comes = [{ atS: 0 }];
+        else if (w.stands === 'roster') {
+          const shown = looksOfPart.some((l) => {
+            const body = sched.roster.get(l.look);
+            const others = pack.json.looks.filter((o) => o.kind === l.kind && o.look === l.look && o.form === l.form);
+            const firstPicture = Math.min(...others.map((o) => o.picture ?? 0));
+            return body !== undefined && regularShown({ met: body.met, level: L.number, further: (l.picture ?? 0) > firstPicture, hasFurther: others.some((o) => (o.picture ?? 0) > firstPicture), furtherFrom: sched.furtherFrom });
+          });
+          if (shown) comes = [{ atS: 0 }];
+        } else if (w.stands === 'slots') comes = L.slots.filter((s) => looksOfPart.some((l) => l.look === s.look));
+        const per = windows.map((win) => {
+          const closeS = secondsCloser(zoomAtOne({ windowPxPerL: win.pxPerL, partPxPerL: pxOf(p), scale: most }), L.zoom).seconds;
+          return comes.some((c) => standsIn({ firstS: c.atS, closeS, ringS: L.zoom.ringS, clearS: w.stands === 'slots' ? sched.clearS : 0 }));
+        });
+        return { level: L.number, code: L.code, comes, per };
+      });
+      const over = windows.map((win) => drawnOverCut({ windowPxPerL: win.pxPerL, zoom: start, partPxPerL: pxOf(p), scale: most }) > 1 + AT_CUT);
+      const can = windows.map((_, i) => stand.some((s) => s.per[i]));
+      const factorCan = cutFactor(windows.filter((_, i) => can[i]).map((win) => drawnOverCut({ windowPxPerL: win.pxPerL, zoom: start, partPxPerL: pxOf(p), scale: most })));
+      return { part: p, pxPerL: pxOf(p), closer: pack.json.parts[p].closer, frames: names.length, bytes: frameBytes(pack.json, names), factor, factorCan, stand, can, over, loaded: w.pack !== 'land' || loadedPart(p), heavy: w.pack !== 'land' || loadedHeavy(p), group: groupOf.get(p) };
     });
     const framesBytes = byPart.reduce((s, p) => s + p.bytes, 0);
     const framesCut = byPart.reduce((s, p) => s + p.bytes * p.factor, 0);
     const sheetBytes = row.mine.length ? shares[w.pack].get(w.kind) ?? 0 : 0;
     const sheetLevel = !row.mine.length ? 0 : w.pack === 'land' ? sharesLoaded.get(w.kind) ?? 0 : sheetBytes;
     const grow = framesBytes > 0 ? framesCut / framesBytes : 1;
-    const growOf = (b) => { const t = b.reduce((s, p) => s + p.bytes, 0); return t > 0 ? b.reduce((s, p) => s + p.bytes * p.factor, 0) / t : 1; };
+    const growOf = (b, by = 'factor') => { const t = b.reduce((s, p) => s + p.bytes, 0); return t > 0 ? b.reduce((s, p) => s + p.bytes * p[by], 0) / t : 1; };
     const growLevel = growOf(byPart.filter((p) => p.loaded));
     const sheetHeavy = !row.mine.length ? 0 : w.pack === 'land' ? sharesHeavy.get(w.kind) ?? 0 : sheetBytes;
     const sheetHeavyCut = sheetHeavy * growOf(byPart.filter((p) => p.heavy));
     out.push({
       kind: w.kind, pack: pack.key, packFile: pack.file, parts: row.parts, frames: row.frames.length, sharedWith: row.mine.length ? null : row.sharedWith,
       scaleSaid, scaleLabel, scaleRule: w.scale, source: `${w.source} l.${w.sourceLine}`, why: w.why, thin, thinPx: pxOf(thin), perWindow, byPart,
+      stands: w.stands,
       framesBytes, framesCut, sheetBytes, sheetCut: sheetBytes * grow, sheetLevel, sheetLevelCut: sheetLevel * growLevel, sheetHeavy, sheetHeavyCut,
+      sheetCan: sheetBytes * growOf(byPart, 'factorCan'), sheetLevelCan: sheetLevel * growOf(byPart.filter((p) => p.loaded), 'factorCan'), sheetHeavyCan: sheetHeavy * growOf(byPart.filter((p) => p.heavy), 'factorCan'),
     });
   }
   const ledger = fs.existsSync(path.join(root, LEDGER_FILE))
@@ -419,7 +557,7 @@ export function tableOf(root = ROOT, { land = 1, level = 1, own = ROOT } = {}) {
   }
   others.push('The danger marks, the rings and the lines of the ground: drawn by code as shapes (src/world/marks/, `sink.add`), no picture and no cut: they are as sharp at every zoom (STATED, read in src/world/marks/paint.ts; not pinned).');
   others.push('The flash of a hit body made at the draw, and the words the page makes itself: textures no pack holds (pipeline/PICTURE-MEMORY.tsv counts them). Not in this table.');
-  return { others, ledger, reads: r.said, rule, windows, level: lv, zoom, crowd, rateHolds, steepest, ratePerS: need(r, 'rate_per_s'), packs, loads, heaviest, rows: out, where: where.length };
+  return { others, ledger, reads: r.said, rule, windows, level: lv, zoom, crowd, rateHolds, steepest, ratePerS: need(r, 'rate_per_s'), packs, loads, heaviest, sched, pins: r.pins, rows: out, where: where.length };
 }
 
 // ---------- the words ----------
@@ -527,6 +665,85 @@ export function markdown(t, { root = ROOT, at = '' } = {}) {
       L.push(`| ${r.kind} | ${whole(r.sheetHeavy)} | ${whole(r.sheetHeavyCut)} | ${mb(r.sheetHeavyCut - r.sheetHeavy)} |`);
     }
     L.push(`| ALL ROWS | ${whole(h)} (${mb(h)}) | ${whole(hc)} (${mb(hc)}) | ${mb(hc - h)} |`);
+    L.push('');
+  }
+  // (d) the lead's column of Dec 6, 2026, 5:41 AM MT
+  {
+    const P = t.pins, S = t.sched, wi = t.windows.findIndex((w) => w.key === worstWindow(t)), W = t.windows[wi];
+    const at = (pin) => `${pin.file} l.${pin.line}`;
+    const said = (name) => t.reads.find((x) => x.what === name);
+    const ranges = (ns) => { const out = []; for (const n of ns) { const last = out[out.length - 1]; if (last && last[1] === n - 1) last[1] = n; else out.push([n, n]); } return out.map(([a, b]) => (a === b ? `${a}` : `${a} to ${b}`)).join(', '); };
+    const packPx = t.packs.land.json.pxPerL;
+    L.push('## (d) Can it stand in the window while the close view holds');
+    L.push('');
+    L.push('The lead\'s column of Dec 6, 2026, 5:41 AM MT. No ride: each answer is summed from the made data by the lines named here (the rule STATED from the pinned lines, the sums MEASURED). "Can" is said of a PART and of the LAND: a pack is cut once for all its levels, so a part can where in at least one level of the land it comes while the view of that window is still closer than the part\'s cut.');
+    L.push('');
+    L.push(`- A RING ENDS THE CLOSE VIEW (${at(P.zoom_ring)}: "${P.zoom_ring.words} ... ${P.ring_alike.words}"). Every fight of a level is a ring fight, and from the warning of the first the view is at 1.00 or wider to the level's end. So a giant, a boss, the lord, what a boss carries, a boss's own solids and the wall of a ring come when the close view has ended, in every level and every window: NO. Nothing new comes by the waves in a warning or a fight (${at(P.queue_stands)}).`);
+    L.push(`- AN ELITE comes by its slot. The body of each slot: the plan's two tables (${at(P.slot_letters)} and l.${P.slot_bodies.line}, made into \`${SLOTS_FILE}\`); the second of each slot: ${said('elite_times').how}, ${said('elite_times').where}; a slot falls due on the tick the level's clock stands at its time and no sooner (${at(P.slot_due)}); a slot due within ${S.clearS} s before a fight waits for the fight's end (${said('clear_before').how}, ${said('clear_before').where}; ${at(P.slot_clear)}). An elite stands in the close view where its slot falls due before the view is at the part's cut.`);
+    L.push(`- A REGULAR is in a level's waves from the level its roster row first meets it (\`${ROSTERS_FILE}\`, \`First met\`; ${at(P.roster_met)}), in its further picture from level ${S.furtherFrom} on where the pack holds one (${said('further_from').how}, ${said('further_from').where}; ${at(P.further_picture)}). THE SECOND a regular first comes in a level was NOT READ (the minute plan, the lessons and the events are the director's): it is counted from the level's start, so "yes" for a regular is STATED.`);
+    L.push('- Everything else (the ground, the walls, the props, the pickups, the knight, the marks, the effects) is there from the level\'s start. Which effect a ride shows hangs on the weapons the player takes: not read.');
+    L.push('');
+    L.push(`### The levels of ${S.levels[0].land} (the close view's end is for a part at the pack's ${packPx} px to one L laid at its own size)`);
+    L.push('');
+    L.push(`| level | length | first ring fight | ${t.windows.map((w) => `${w.name}: closer for`).join(' | ')} | the elite slots: the body and the second (IN: it stands in the close view on ${W.name}) |`);
+    L.push(`|---|---|---|${t.windows.map(() => '---').join('|')}|---|`);
+    for (const lv of S.levels) {
+      const close = t.windows.map((w) => secondsCloser(zoomAtOne({ windowPxPerL: w.pxPerL, partPxPerL: packPx, scale: 1 }), lv.zoom));
+      const slots = lv.slots.map((x) => `${x.slot} ${x.name} ${x.atS} s${standsIn({ firstS: x.atS, closeS: close[wi].seconds, ringS: lv.zoom.ringS, clearS: S.clearS }) ? ' IN' : ''}`).join('; ');
+      L.push(`| ${lv.code} | ${lv.lengthRaw} | ${lv.first ? `"${lv.first.raw}" (${lv.first.name ?? 'the lord'}), ${lv.first.atS} s` : 'none'} | ${close.map((c) => `${fx(c.seconds, 0)} s`).join(' | ')} | ${slots} |`);
+    }
+    L.push('');
+    L.push('### Kind by kind');
+    L.push('');
+    L.push(`Each cell: can the kind stand in that window while the view is closer than its cut, in at least one level of the land. "n of m": so many of its parts that are drawn over their cut at the start can. "at its cut": no part of the kind is drawn over 1.00 at the start there, so the question does not arise.`);
+    L.push('');
+    L.push(`| kind | how it comes | ${t.windows.map((w) => w.name).join(' | ')} | the parts that cannot (${W.name}) |`);
+    L.push(`|---|---|${t.windows.map(() => '---').join('|')}|---|`);
+    for (const r of t.rows) {
+      if (r.sharedWith) continue;
+      const cells = t.windows.map((w, i) => {
+        const m = r.byPart.filter((p) => p.over[i]), n = m.filter((p) => p.can[i]).length;
+        return m.length === 0 ? 'at its cut' : n === m.length ? 'YES' : n === 0 ? 'NO' : `${n} of ${m.length}`;
+      });
+      const cannot = r.byPart.filter((p) => p.over[wi] && !p.can[wi]).map((p) => `\`${p.part}\``);
+      L.push(`| ${r.kind} | ${STANDS[r.stands]} | ${cells.join(' | ')} | ${cannot.length === 0 ? '' : cannot.length === r.byPart.length && r.byPart.length > 1 ? 'every one' : cannot.join(', ')} |`);
+    }
+    L.push('');
+    L.push(`### The bodies, part by part (${W.name}, the window that decides)`);
+    L.push('');
+    L.push(`| kind | part | in the close view | the levels of the land in which it stands in the close view (an elite: with the second of its slot) |`);
+    L.push('|---|---|---|---|');
+    for (const r of t.rows) {
+      if (r.sharedWith || r.stands === 'start') continue;
+      for (const p of r.byPart) {
+        const ins = p.stand.filter((x) => x.per[wi]);
+        const levels = r.stands === 'slots'
+          ? ins.map((x) => `${x.level} (${Math.min(...x.comes.map((c) => c.atS))} s)`).join(', ')
+          : ranges(ins.map((x) => x.level));
+        const never = r.stands === 'ring' ? 'none: it comes in a ring fight alone' : r.stands === 'slots'
+          ? `none: its slots fall due at ${[...new Set(p.stand.flatMap((x) => x.comes.map((c) => `${c.atS} s (level ${x.level})`)))].join(', ') || 'no second of any level'}`
+          : 'none: no level of the land shows it';
+        L.push(`| ${r.kind} | \`${p.part}\` | ${p.can[wi] ? 'YES' : 'NO'} | ${ins.length ? levels : never} |`);
+      }
+    }
+    L.push('');
+    L.push('### The bytes if only what can stand in the close view is cut for the start (THE DATA BUILDER\'S SUMS, as in (c): no lay, and nothing asked of the sources)');
+    L.push('');
+    const hv = t.heaviest ? t.heaviest.code : null;
+    L.push(`| kind | ${hv ? `more in ${hv} (the peak), every part | more in ${hv}, only the parts that can | ` : ''}more in ${t.level.code}, every part | more in ${t.level.code}, only the parts that can | more, the land whole, only the parts that can |`);
+    L.push(`|---|${hv ? '---|---|' : ''}---|---|---|`);
+    const sum = { h: 0, hc: 0, l: 0, lc: 0, wc: 0, w: 0 };
+    for (const r of t.rows) {
+      if (r.sharedWith) continue;
+      const d = { h: r.sheetHeavyCut - r.sheetHeavy, hc: r.sheetHeavyCan - r.sheetHeavy, l: r.sheetLevelCut - r.sheetLevel, lc: r.sheetLevelCan - r.sheetLevel, wc: r.sheetCan - r.sheetBytes, w: r.sheetCut - r.sheetBytes };
+      for (const k of Object.keys(sum)) sum[k] += d[k];
+      L.push(`| ${r.kind} | ${hv ? `${mb(d.h)} | ${mb(d.hc)} | ` : ''}${mb(d.l)} | ${mb(d.lc)} | ${mb(d.wc)} |`);
+    }
+    L.push(`| ALL ROWS | ${hv ? `${mb(sum.h)} | ${mb(sum.hc)} | ` : ''}${mb(sum.l)} | ${mb(sum.lc)} | ${mb(sum.wc)} (every part: ${mb(sum.w)}) |`);
+    L.push('');
+    if (hv) L.push(`- AT THE PEAK, ${hv}: ${mb(sum.h)} more if every part is cut for the start, ${mb(sum.hc)} more if only the parts that can stand in the close view are; the ${mb(sum.h - sum.hc)} between them are the parts that cannot.`);
+    L.push(`- "Only the parts that can" leaves at today's cut every part that cannot stand in the close view in any window, and cuts the others for the worst of the windows in which they can.`);
+    L.push(`- The rows of the ground and the walls stand in these sums as in (c): whether their sources hold the pixels is not read here.`);
     L.push('');
   }
   L.push('## Part by part (MEASURED)');
