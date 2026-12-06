@@ -283,3 +283,22 @@ describe('the sweep of light over the letters (037 rule 11: "one sweep of light 
     }
   });
 });
+
+// THE FILE STANDS ALONE. MEASURED on the dev page of Dec 6, 2026 (src/world/effects/dev/levelup.ts): a page that
+// loads the Level Up paint BEFORE the world (as a screen of the app may) died with "Cannot access 'GOING_LOOK'
+// before initialization": this file took the bone from ./banner, which loads the danger marks, which load in a
+// ring. So the bone has a file of its own, and this file loads nothing but the data and that file.
+describe('the Level Up paint loads alone', () => {
+  it('imports nothing but the data and the bone\'s own file, and its bone is the Banner\'s bone', async () => {
+    const { readFileSync } = await import('node:fs');
+    const source = readFileSync(new URL('../../../src/world/effects/levelup.ts', import.meta.url), 'utf8');
+    const from = [...source.matchAll(/^import[^;]*?from '([^']+)';/gm)].map((m) => m[1]);
+    expect(from.length).toBeGreaterThan(0);
+    for (const f of from) expect(['../../data/index', './bone']).toContain(f);
+    const bone = await import('../../../src/world/effects/bone');
+    const banner = await import('../../../src/world/effects/banner');
+    expect(bone.BONE).toBe(banner.BONE);
+    const boneSource = readFileSync(new URL('../../../src/world/effects/bone.ts', import.meta.url), 'utf8');
+    expect([...boneSource.matchAll(/^import[^;]*?from '([^']+)';/gm)].map((m) => m[1])).toEqual(['../../data/index']);
+  });
+});
