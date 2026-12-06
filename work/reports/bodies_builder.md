@@ -8,6 +8,35 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 6, 2026, 2:39 PM MT, WHAT THE WAY OF TODAY COSTS AT ITS WORST (the lead's row of 1:10 PM MT, R200 closed), with the sideways phone's Freeze in the Phial's record. Branch agent/world-bodies-t55 over the taken T53 head 14b3fded (main 7e5612b0 in it). Working minutes 4615. Takes 0 made, 0 kept.
+
+THE ANSWER, MEASURED: THE WAY OF TODAY (the held body in the ice's colour, and its own picture added once more over a danger mark alone) ADDED NO DRAW in the heaviest moments I know: 0 added pictures and 0 draw calls more than the colour alone in each of the four Freezes below. No held body stood over a danger mark at any of the four ticks, so the way of today drew as the colour alone does, pixel for pixel.
+
+| the Freeze | window | held in view | draw calls: today / the colour alone | if EVERY held body stood on a mark (the page's lever) | time of a picture, every body over the colour alone, median |
+|---|---|---|---|---|---|
+| the rules' own, replays/la1-1-none-seed-0.json step 29698 | computer 1920x1080 | 79 of 79 | 5 / 5 | 163 (158 more) | 1.059 |
+| the rules' own, judged/la1-1-none-seed-20261203-phone-upright.json step 36135 | upright phone 1179x2556 | 39 of 40 | 45 / 45 | 133 (88 more) | 1.012 |
+| the rules' own, judged/la1-1-none-seed-20261202-phone-sideways.json step 43025: THE HEAVIEST OF THE 14 STORED RIDES (the scan of 1:04 PM MT) | sideways phone 2556x1179 | 94 of 95 (98 at the touch; drawn 10 steps in) | 27 / 27 | 215 (188 more) | 1.069 |
+| a stand-in of the page, every living body of the judged ride's fullest view held | computer 1920x1080 | 121 of 121 | 21 / 21 | 265 (244 more) | 1.101 |
+
+- THE CEILING, MEASURED: an added picture costs 2 draw calls a body (it ends a batch before it and after it); held by tests/world/bodies/ice-phial.test.ts on all four cases. So the way of today can cost at most twice the count of held bodies whose ice lies over a mark.
+- THE WINDOW: by draw calls the worst of the stored rides is the sideways phone (188 more if every held body stood on a mark); by the time of a picture the fullest screen (the stand-in, a tenth more at the median). The times are of a SOFTWARE drawing (SwiftShader), 120 pictures a way, and move from run to run: three runs of today gave the computer 1.104, 1.062, 1.059 and the stand-in 1.142, 1.103, 1.101. ON A PHONE'S OWN CHIP: UNKNOWN.
+- NOT MEASURED: a moment with held bodies standing over danger marks. None of the four ticks holds one, and I did not search every tick of every ride for one (the answer whether ice lies over a mark is asked of the picture as painted, so the search needs the page, not the rules alone). The frame budget itself (ms of a frame on a real device) is NOT MEASURED by anything of mine.
+- MY READING, STATED: no fault of the frame budget is shown. The worst I can build by the lever is 188 to 244 draw calls more and 6 to 10 percent of a software picture's time, and the game never drew one of them in these Freezes.
+
+WHAT CHANGED (e9ce8f07, 75824f66, 5ed261c8):
+- src/world/bodies/dev/phial-scan.mjs: each Freeze says `lasts`, for how many steps after the touch a body is still held in view.
+- src/world/bodies/dev/ice-phial.mjs: a case `phoneSideways`; a Freeze cut short by the level's end is drawn at its last step with a body held in view, found by the rules alone (no step typed), and the record says `into`. The sideways phone's Freeze is 10 steps long: the level ends on it (MEASURED by the rules: 94 held at step 43035, no enemy at 43036). The first try at 12 steps failed there ("no body is held in view"), red before the cure.
+- assets-src/body-ice/phial-proof.py: a third sheet; the legend says where the ice has not grown whole.
+- tests/world/bodies/ice-phial.test.ts: the sideways phone among the rules' own Freezes; `into` held between 1 and the probe's count.
+- The record and three sheets made anew (assets-src/body-ice/proof/phial-measures.json; wide 1952x1788, upright phone 2340x2111, sideways phone 1990x1830; main 7e5612b0 in their names).
+
+WHAT A FRESH EYE WOULD FAULT on the sideways sheet (no number: no comparison set holds a held crowd): at 100 percent 94 held bodies stand so close that the ice reads as one field of shards and no single body is told from its neighbour; the ice is 10 steps old and not whole; a damage number and a burst of the game lie over the crop. The trial (the shape added) reads coldest, the way of today darkest, as on the two sheets before.
+
+MEASURED on 5ed261c8eddca67fbdce8cb5b681ba3f2667f9d6 (tree ae016be9245127ff0320e17164b2ef9b26578017), full tree, alone, niced, 2:36 to 2:39 PM MT, the joined tree's pack made anew and not committed (7 files of public/assets/la1 and pipeline, Q1's): tsc exit 0; the quick list 91 files, 1,548 passed, 0 failed, 53 skipped; npm run build exit 0. The probe itself: alone, 2:06 to 2:34 PM MT on 75824f66, exit 0. Free disk after: 2.2 GB.
+NOT RUN: the whole npm test (the order of 3:31 AM MT). NOT MADE ANEW: the judge's record and the tougher form's sheet (of 14b3fded; their tests green in the quick list).
+MANIFEST: src/data/MANIFEST.json is main's blob for blob (7825619af068); no file of src/data, src/sim, src/core or game-plan differs from main 7e5612b0. Against the taken T53 head 14b3fded this head changes the three sheets, the record, phial-proof.py, ice-phial.mjs, phial-scan.mjs, ice-phial.test.ts and this report, and no other file (MEASURED by git diff).
+
 ## Dec 6, 2026, 12:56 PM MT, T53 ON THE LANDED MAIN: the T53b head (fb7aa504) with main 7e5612b0 merged, the rows said YES at 10:35 AM MT, Castellan Vane and the two tougher forms in the judge, THE FURTHER PICTURE DRAWN (O1438). Branch agent/world-bodies-t54. No take (0 made, 0 kept).
 
 MEASURED sha 2d2148fd807fd936282f70a86a898bf609086c44 (tree 47b001d63f881e339fa573ab4f2d9ac650814c46); the head handed in is that sha and this report file alone.
