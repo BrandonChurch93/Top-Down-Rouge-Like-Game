@@ -343,10 +343,15 @@ function layRing(elements: LayoutElement[], ring: Ring, file: Pick<LayoutFile, '
       }
       const grew = high - rowWas[H]!;
       r.art.box = [form.art.box![X]!, toHalf((high - Math.min(side, high)) / HALF), Math.min(side, high), Math.min(side, high)];
-      // The rule and the row's own grounds keep what they kept to the row's top and foot, and to its sides.
+      // The rule and the row's own grounds keep what they kept to the row's sides. One that spans the row's
+      // middle (the rule, the plate, the lit line) keeps what it kept to the row's top and foot, and grows by
+      // what the row grew; one the file lays over the row's top (the hairline over it) keeps its height and its
+      // place from the top, one under the middle its place from the foot.
+      const middle = rowWas[H]! / HALF;
       for (const [el, box] of r.was) {
         if (el === r.row || el === r.name || el === r.damage) continue;
-        el.box = [box[X]!, box[Y]!, !isRule(el) && rowWas[W]! - (box[X]! + box[W]!) <= box[X]! + HAIR ? box[W]! - less : box[W]!, box[H]! + grew];
+        const [over, under] = [box[Y]! + box[H]! <= middle, box[Y]! >= middle];
+        el.box = [box[X]!, under ? box[Y]! + grew : box[Y]!, !isRule(el) && rowWas[W]! - (box[X]! + box[W]!) <= box[X]! + HAIR ? box[W]! - less : box[W]!, over || under ? box[H]! : box[H]! + grew];
       }
       r.row.box = [rowWas[X]!, top, wide, high];
       const next = rows[i + 1];
