@@ -3,12 +3,11 @@
 // V6 To the Gate a call of two Battering Rammers; V3 Pike Wall is his alone and is written here.
 // His order (I: V1, V1, V2. II: V3, V6, V2. III: V5, V2, V4), his fallback (V2), his signature (V4), his mount
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
-import { wholeOf } from '../../contract/index';
-import type { Ctx } from '../../contract/index';
+import type { Ctx, Vec } from '../../contract/index';
 import { classOf, gateCallCard, nameOf, runCard, sweepCard, thrustCard, timesOf } from './cards';
 import { laid, layLane, moment, sinkProps, spend, standProp } from './frame';
 import type { Lord, LordCard } from './frame';
-import { TURN, along, gateAngle, ownShape } from './geometry';
+import { TURN, along, gateAngle, lane, ownShape } from './geometry';
 import { PLACE, lordHelpers, measure, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -27,6 +26,18 @@ function pikeWall(code: string, heading: string): LordCard {
   const stampS = named(heading, 'Keys', 'time_s');
   const cls = classOf(heading);
   const { tellS, recoveryS, openS } = timesOf(heading);
+  /**
+   * The card's two segments in a ring, in the order they are laid: where each begins, its aim and its length.
+   * PICK (l.85 "Draw a broken diameter across the gate-to-back axis, leaving a 2.1 L gap at the center";
+   * l.91 "use the clean middle if crossing the yard to punish Vane"): the diameter crosses the gate line
+   * at right angles at the ring's middle, so that the wall parts the gate's half, where he resets, from
+   * the back's, and its gap lies on the gate line. Each row runs from half the gap out to the rim.
+   */
+  const rows = (ring: Vec & { r: number }): { from: Vec; dir: number; length: number }[] =>
+    [-1, 1].map((side) => {
+      const dir = gateAngle() + (side * TURN) / 4;
+      return { from: along(ring, dir, gap / 2), dir, length: ring.r - gap / 2 };
+    });
   return {
     code,
     name: nameOf(heading),
@@ -39,15 +50,8 @@ function pikeWall(code: string, heading: string): LordCard {
     tell(c, strikeAt) {
       const ring = c.fight.ring!;
       const of = c.ctx.ticks(strikeS);
-      // PICK (l.85 "Draw a broken diameter across the gate-to-back axis, leaving a 2.1 L gap at the center";
-      // l.91 "use the clean middle if crossing the yard to punish Vane"): the diameter crosses the gate line
-      // at right angles at the ring's middle, so that the wall parts the gate's half, where he resets, from
-      // the back's, and its gap lies on the gate line. Each row runs from half the gap out to the rim.
-      for (const side of [-1, 1]) {
-        const dir = gateAngle() + (side * TURN) / 4;
-        // "Tell: Stampede lane silhouette" (l.86): each row's rectangle is its mark (frame.ts, layLane).
-        layLane(c, this, 'stampede', along(ring, dir, gap / 2), dir, ring.r - gap / 2, wide, strikeAt, of);
-      }
+      // "Tell: Stampede lane silhouette" (l.86): each row's rectangle is its mark (frame.ts, layLane).
+      for (const row of rows(ring)) layLane(c, this, 'stampede', row.from, row.dir, row.length, wide, strikeAt, of);
       return of;
     },
     strike(c, t) {
@@ -64,11 +68,16 @@ function pikeWall(code: string, heading: string): LordCard {
       // rows stand as props to the recovery's end, laid with the field as barriers (frame.ts, standProp;
       // contract 3, S1), and say their two moments (V3: 'propsRise' here; 'propsSink' wherever they are taken
       // off, at the recovery's end or by a gate, a death or a Rise again: frame.ts, sinkProps).
+      // The rows stand whether or not the tips landed (the lead's rule of Dec 5, 2026, 9:42 AM MT): they are
+      // laid from the card's two segments, the lanes the tell drew (frame.ts, layLane), and not from the marks
+      // that are left unspent. A tip that landed spent its mark, and the frame its fellow, a tick before this
+      // one (frame.ts, noteLanded; l.34 "one damage event a card"): no mark stands then, and both rows do.
       const until = c.own.until + c.ctx.ticks(recoveryS);
-      for (const h of laid(c)) {
-        standProp(c, { card: code, kind: 'pikes', shape: ownShape(wholeOf(h.shape)), from: c.state.clock.tick, until, solid: true, sinks: 'propsSink' });
-        spend(c, h);
+      for (const row of rows(c.fight.ring!)) {
+        standProp(c, { card: code, kind: 'pikes', shape: ownShape(lane(row.from, row.dir, row.length, wide)), from: c.state.clock.tick, until, solid: true, sinks: 'propsSink' });
       }
+      // The tips hurt on their one tick: a mark that still stands is ended here.
+      for (const h of laid(c)) spend(c, h);
       moment(c.ctx, c.body, 'propsRise');
     },
     done(c) {

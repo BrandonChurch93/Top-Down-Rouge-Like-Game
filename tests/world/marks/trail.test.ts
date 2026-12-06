@@ -19,6 +19,22 @@
 // nearest first, a Run's stride apart, one a tick of `fox.path_preview_s`; a place once on it stays, the
 // Runner rides them off its near end and the trail grows at its far end alone.
 //
+// THE SECOND LOOK (the lead's ruling of Dec 5, 2026, 8:54 AM MT, (B), on the first sheet): "AS BUILT IT IS
+// NOT TAKEN: at 100 percent the grey-white round puffs read as cotton or popcorn laid in a row ... RULED:
+// (1) THE TONE: the lands dust tan as the gusts. (2) THE SHAPE: each puff low and broad and DRAWN OUT ALONG
+// THE PATHS WAY (dust lying on the ground seen from above and in front: longer along the path than across
+// it, uneven soft lobes, a weak heart, no stepped rim), so that the row reads as a way to ride and not as
+// stones ... (3) YOUR D3 CURE: YES, the last half L at the far end thinner by its distance from the end,
+// and the same at the near end if a puff pops under the Runner. (4) YOUR D1: YES to your pick, still first
+// ... (5) YOUR D9: YES to your pick, no edge. (6) D5 and D7: left as they are and named. THE HAND-IN: ...
+// red first for what a test can hold (the tone from the lands one figure; a puff longer along the way than
+// across; no pixel farther from the path than your bound)."
+// REWRITTEN IN PART BEFORE THE PAINTER WAS CHANGED, Dec 5, 2026, 9:08 AM MT (red first again; the report
+// says the red's figures and every edit made after it): the tones' test, the test of things (ellipses now),
+// the test of the bound off the path, the test of longer strides (it counted shades), the two tests of the
+// dust lying still (a place's look is told apart from its strength now: the ends thin), and the test of the
+// cast shade is gone (dust that lies on the ground casts none); new: the second look's and the thin ends'.
+//
 // Written BEFORE the painter (red first): `TRAIL` and `trail` did not stand when it was first run. The word
 // reaches the painter as an item of the row `warning` with the look `trail` and the places in `path`: no
 // builder of the scene lists one yet, so every item here is made by hand. No picture is read.
@@ -28,9 +44,10 @@ import { settingNumber } from '../../../src/data/index';
 import { MARK_ROWS, painterFaults, paintNumbers } from '../../../src/world/marks/index';
 import { ANY } from '../../../src/world/index';
 import { warning } from '../../../src/world/marks/paint';
-import { NEUTRAL, TRAIL } from '../../../src/world/marks/numbers';
+import * as numbers from '../../../src/world/marks/numbers';
+import { TRAIL } from '../../../src/world/marks/numbers';
 import { trail } from '../../../src/world/marks/trail';
-import { inPart, item, recorder, type Part } from './raster';
+import { inPart, item, outline, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
@@ -94,7 +111,47 @@ function offLine(line: readonly Place[], x: number, y: number): number {
   return best;
 }
 const covered = (parts: readonly Part[], x: number, y: number): boolean => parts.some((p) => inPart(p, x, y));
-const key = (p: Part): string => `${p.shape}:${p.x}:${p.y}:${p.sx}:${p.sy}:${p.colour}:${p.alpha}`;
+/** A part as it lies: its place, its shape, its turn and its tone, and not how strong it is (the ends of the trail thin). */
+const lies = (p: Part): string => `${p.shape}:${p.x}:${p.y}:${p.sx}:${p.sy}:${p.rot}:${p.colour}`;
+const key = (p: Part): string => `${lies(p)}:${p.alpha}`;
+
+// The second look's numbers, read as things that may not be there yet (red first).
+const T2 = TRAIL as unknown as { longL?: readonly [number, number]; offMostL?: number; thinL?: number; lobeAlpha?: number; heartAlpha?: number };
+const LONG_MOST = T2.longL?.[1] ?? NaN;
+const OFF_MOST = T2.offMostL ?? NaN;
+const THIN_L = T2.thinL ?? NaN;
+const LOBE_ALPHA = T2.lobeAlpha ?? NaN;
+const HEART_ALPHA = T2.heartAlpha ?? NaN;
+/** The land's one dust (numbers.ts, landDust): asked as a thing that may not be there yet. */
+const DUST = (numbers as unknown as { landDust?: (land?: string) => { dust: number; light: number } }).landDust?.('LA1') ?? { dust: NaN, light: NaN };
+// The test's own bounds, each the ruling's word made a figure:
+/** "longer along the path than across it": a lobe is at least so many times as long as it is broad. */
+const LOBE_LONG_LEAST = 1.5;
+/** "DRAWN OUT ALONG THE PATHS WAY": a lobe's long way lies no farther off the path's way at its place than this, in degrees. */
+const OFF_WAY_MOST_DEG = 15;
+/** "uneven": among a trail's lobes so many lengths are met, and the longest is so many times the shortest. */
+const LENGTHS_LEAST = 8;
+const LENGTHS_APART = 1.5;
+/** "soft lobes, a weak heart": no lobe is stronger than this, and the heart is weaker than a lobe. */
+const SOFT_MOST = 0.5;
+/** D3: a part that comes at the far end comes no stronger than this share of its full strength. */
+const COME_MOST = 0.15;
+/** A lobe (not a fleck): longer than the most a fleck is across. */
+const isLobe = (d: Part): boolean => d.sx * 2 > TRAIL.fleckL;
+/** How far along the path a place lies from its far end, by the nearest place of the path. */
+function fromEnd(path: readonly Place[], x: number, y: number): number {
+  let best = 0;
+  for (let k = 1; k < path.length; k++) if (Math.hypot(path[k]!.x - x, path[k]!.y - y) < Math.hypot(path[best]!.x - x, path[best]!.y - y)) best = k;
+  return (path.length - 1 - best) * STRIDE;
+}
+/** The path's way at the place nearest a point: the bearing from the place before it to the place after. */
+function wayAt(path: readonly Place[], x: number, y: number): number {
+  let best = 0;
+  for (let k = 1; k < path.length; k++) if (Math.hypot(path[k]!.x - x, path[k]!.y - y) < Math.hypot(path[best]!.x - x, path[best]!.y - y)) best = k;
+  const a = path[Math.max(0, best - 1)]!;
+  const b = path[Math.min(path.length - 1, best + 1)]!;
+  return Math.atan2(b.y - a.y, b.x - a.x);
+}
 
 const n = paintNumbers();
 
@@ -108,21 +165,52 @@ describe('the dust trail is neutral, and nothing of it is a danger mark\'s (card
     expect(washed).toBe(0);
     const danger = [n.edge, ...Object.values(n.palette)];
     for (const p of rec.parts) expect(danger, `colour ${p.colour.toString(16)}`).not.toContain(p.colour);
-    // Its own three tones, and no other.
+    // (1) THE TONE: the land's one dust and its lit heart, and no other: no tone of the trail's own, no cast shade.
     const tones = new Set(rec.parts.map((p) => p.colour));
-    expect([...tones].sort()).toEqual([TRAIL.dust, TRAIL.light, TRAIL.shade].sort());
-    expect(TRAIL.shade).not.toBe(NEUTRAL.outer);
+    expect([...tones].sort()).toEqual([DUST.dust, DUST.light].sort());
   });
 
-  it('it is things, never a line, a band or a ring (LR290 (2), LR328 (2)): small discs alone, none broader than a puff', () => {
+  it('it is things, never a line, a band or a ring (LR290 (2), LR328 (2)): small filled rounds alone, none longer than a puff, and no edge (D9)', () => {
     const parts = paint(fox());
+    expect(LONG_MOST).toBeGreaterThan(0);
     for (const p of parts) {
       expect(p.shape).toBe('disc');
-      expect(p.sx).toBe(p.sy);
-      expect(p.sx * 2).toBeLessThanOrEqual(TRAIL.puffL + 1e-9);
+      expect(p.sx * 2).toBeLessThanOrEqual(LONG_MOST + 1e-9);
+      expect(p.sy).toBeLessThanOrEqual(p.sx + 1e-9);
       expect(p.alpha).toBeGreaterThan(0);
       expect(p.alpha).toBeLessThanOrEqual(1);
     }
+  });
+
+  it('(2) THE SHAPE: every lobe is drawn out along the path\'s way: longer along it than across, its long way the path\'s at its place', () => {
+    const p = pathOf();
+    const lobes = paint(fox(p)).filter(isLobe);
+    expect(lobes.length).toBeGreaterThan(0);
+    for (const d of lobes) {
+      expect(d.sx / d.sy, `${d.x}, ${d.y}`).toBeGreaterThanOrEqual(LOBE_LONG_LEAST);
+      const off = d.rot - wayAt(p.path, d.x, d.y);
+      // A long way has two ends: half a turn off is the same way.
+      const turned = Math.abs(Math.atan2(Math.sin(off * 2), Math.cos(off * 2))) / 2;
+      expect((turned * 180) / Math.PI, `${d.x}, ${d.y}`).toBeLessThanOrEqual(OFF_WAY_MOST_DEG + 1e-6);
+    }
+  });
+
+  it('(2) uneven soft lobes, a weak heart, no stepped rim: the lobes are of unlike lengths, none strong, the heart weaker than a lobe, and no two parts of one tone lie one in another about one middle', () => {
+    const parts = paint(fox());
+    const lobes = parts.filter((d) => isLobe(d) && d.colour === DUST.dust);
+    const hearts = parts.filter((d) => isLobe(d) && d.colour === DUST.light);
+    expect(lobes.length).toBeGreaterThan(0);
+    expect(hearts.length).toBeGreaterThan(0);
+    const lengths = [...new Set(lobes.map((d) => Math.round(d.sx * 2000)))].sort((a, b) => a - b);
+    expect(lengths.length).toBeGreaterThanOrEqual(LENGTHS_LEAST);
+    expect(lengths[lengths.length - 1]! / lengths[0]!).toBeGreaterThanOrEqual(LENGTHS_APART);
+    expect(LOBE_ALPHA).toBeLessThanOrEqual(SOFT_MOST);
+    expect(HEART_ALPHA).toBeLessThan(LOBE_ALPHA);
+    for (const d of lobes) expect(d.alpha).toBeLessThanOrEqual(LOBE_ALPHA + 1e-9);
+    for (const d of hearts) expect(d.alpha).toBeLessThanOrEqual(HEART_ALPHA + 1e-9);
+    // No stepped rim: the first look laid four discs one in another about each lobe's middle.
+    const middles = new Set(lobes.map((d) => `${d.x}:${d.y}`));
+    expect(middles.size).toBe(lobes.length);
   });
 
   it('it never fills and never closes: a good share of the path\'s own line lies bare between the puffs, and a good share under dust', () => {
@@ -135,11 +223,13 @@ describe('the dust trail is neutral, and nothing of it is a danger mark\'s (card
 });
 
 describe('the dust trail shows the path (card l.175, l.177)', () => {
-  it('every disc lies on the path: no farther off its line than the rider\'s body reaches, so a rider on the dust is on the trail', () => {
+  it('no place of the dust lies farther from the path than the bound named, and the bound is no more than the rider\'s body reaches: a rider on the dust is on the trail', () => {
     const p = pathOf();
     const line = [p.at, ...p.path];
-    expect(TRAIL.asideL + TRAIL.puffL / 2).toBeLessThanOrEqual(TOUCH);
-    for (const d of paint(fox(p))) expect(offLine(line, d.x, d.y) + d.sx, `${d.x}, ${d.y}`).toBeLessThanOrEqual(TRAIL.asideL + TRAIL.puffL / 2 + 1e-9);
+    expect(OFF_MOST).toBeGreaterThan(0);
+    expect(OFF_MOST).toBeLessThanOrEqual(TOUCH);
+    // Round every part's rim as it is laid (turned, longer than broad).
+    for (const d of paint(fox(p))) for (const q of outline(d, 64)) expect(offLine(line, q.x, q.y), `${d.x}, ${d.y}`).toBeLessThanOrEqual(OFF_MOST + 1e-9);
   });
 
   it('from the body that makes it (LR290 (2): "it touches the body") to the trail\'s end (l.177), with no long bare stretch between', () => {
@@ -161,8 +251,8 @@ describe('the dust trail shows the path (card l.175, l.177)', () => {
   });
 
   it('a path handed in longer strides wears its puffs as far apart: the dust is the ground\'s, not the count of places', () => {
-    const fine = paint(fox(pathOf(PLACES, 0, STRIDE))).filter((d) => d.colour === TRAIL.shade).length;
-    const coarse = paint(fox(pathOf(PLACES / 2, 0, STRIDE * 2))).filter((d) => d.colour === TRAIL.shade).length;
+    const fine = paint(fox(pathOf(PLACES, 0, STRIDE))).filter((d) => isLobe(d) && d.colour === DUST.dust).length;
+    const coarse = paint(fox(pathOf(PLACES / 2, 0, STRIDE * 2))).filter((d) => isLobe(d) && d.colour === DUST.dust).length;
     expect(fine).toBeGreaterThan(0);
     expect(coarse).toBeGreaterThan(fine / 2);
     expect(coarse).toBeLessThan(fine * 2);
@@ -176,9 +266,13 @@ describe('the trail is never a lie (card l.178), and it lies still: no line, ban
       const after = paint(fox(pathOf(PLACES, ridden)));
       const was = pathOf(PLACES, 0);
       const is = pathOf(PLACES, ridden);
-      // Away from the ends: farther than a puff's spacing from the Runner then and now, and from the far end then and now.
+      // Away from the ends: farther than HALF a puff's spacing (how far a puff is weighed among its neighbours), the
+      // thinning's length and a puff from the Runner then and now, and from the far end then and now.
+      // EDITED after the red (Dec 5, 2026, 9:11 AM MT), and said in the report: this read the WHOLE spacing; with the
+      // spacing picked for the drawn-out puffs that left no part to hold at 23 strides ("expected 0 to be greater
+      // than 0"). Half the spacing is what the painter needs, and it holds MORE of the dust still than before.
       const ends = [was.at, is.at, was.path[was.path.length - 1]!, is.path[is.path.length - 1]!];
-      const inner = (d: Part): boolean => ends.every((e) => Math.hypot(d.x - e.x, d.y - e.y) > TRAIL.everyL + TRAIL.puffL);
+      const inner = (d: Part): boolean => ends.every((e) => Math.hypot(d.x - e.x, d.y - e.y) > TRAIL.everyL / 2 + THIN_L + LONG_MOST);
       const a = new Set(before.filter(inner).map(key));
       const b = new Set(after.filter(inner).map(key));
       expect(a.size, `ridden ${ridden}`).toBeGreaterThan(0);
@@ -187,23 +281,24 @@ describe('the trail is never a lie (card l.178), and it lies still: no line, ban
     }
   });
 
-  it('stride by stride: no dust is taken away before the Runner\'s body is at it, and none comes late: new dust comes at the far end alone', () => {
+  it('stride by stride: no dust is taken away or thinned before the Runner\'s body is at it, and none comes late: new dust comes at the far end alone', () => {
     // Added after the first stills (Dec 5, 2026): a small puff by the far end went out when a whole puff came beside it.
     let seen = 0;
     for (let ridden = 0; ridden < PLACES * 2; ridden++) {
       const next = pathOf(PLACES, ridden + 1);
       const before = paint(fox(pathOf(PLACES, ridden)));
       const after = paint(fox(next));
-      const a = new Set(before.map(key));
+      const a = new Set(before.map(lies));
       const b = new Set(after.map(key));
       const end = next.path[next.path.length - 1]!;
-      const gone = before.filter((d) => !b.has(key(d)) && Math.hypot(d.x - next.at.x, d.y - next.at.y) > BODY_R + TRAIL.puffL);
+      // Gone, or no longer as strong: away from the far end (where the dust is still coming) every part keeps its strength until the body is at it.
+      const gone = before.filter((d) => !b.has(key(d)) && Math.hypot(d.x - next.at.x, d.y - next.at.y) > BODY_R + LONG_MOST && Math.hypot(d.x - end.x, d.y - end.y) > TRAIL.everyL + THIN_L + LONG_MOST);
       // The flecks under the Runner's own body are its own (LR290 (2), "it touches the body ... that makes it"): they come as it comes.
-      const kicked = (d: Part): boolean => d.sx * 2 <= TRAIL.fleckL && Math.hypot(d.x - next.at.x, d.y - next.at.y) <= BODY_R + TRAIL.fleckAsideL + TRAIL.shadeDropL;
-      const late = after.filter((d) => !a.has(key(d)) && !kicked(d) && Math.hypot(d.x - end.x, d.y - end.y) > TRAIL.everyL + TRAIL.puffL);
+      const kicked = (d: Part): boolean => d.sx * 2 <= TRAIL.fleckL && Math.hypot(d.x - next.at.x, d.y - next.at.y) <= BODY_R + TRAIL.fleckAsideL;
+      const late = after.filter((d) => !a.has(lies(d)) && !kicked(d) && Math.hypot(d.x - end.x, d.y - end.y) > TRAIL.everyL + LONG_MOST);
       expect(gone.map(key), `ridden ${ridden}: taken away ahead of the Runner`).toEqual([]);
       expect(late.map(key), `ridden ${ridden}: come late, away from the far end`).toEqual([]);
-      seen += after.filter((d) => !a.has(key(d))).length;
+      seen += after.filter((d) => !a.has(lies(d))).length;
     }
     // New dust did come, at the far end.
     expect(seen).toBeGreaterThan(0);
@@ -216,24 +311,59 @@ describe('the trail is never a lie (card l.178), and it lies still: no line, ban
   });
 });
 
-describe('the dust is seen on pale ground and on dark (LR290 (3): "A harmless cue stays visible")', () => {
-  it('every puff of dust lies on a darker shade that shows beneath it, and wears a paler light', () => {
-    const parts = paint(fox());
-    const dust = parts.filter((d) => d.colour === TRAIL.dust && d.sx * 2 > TRAIL.fleckL);
-    const shade = parts.filter((d) => d.colour === TRAIL.shade);
-    const light = parts.filter((d) => d.colour === TRAIL.light && d.sx * 2 > TRAIL.fleckL);
-    expect(dust.length).toBeGreaterThan(0);
-    expect(light.length).toBeGreaterThan(0);
-    // Down the screen from the lowest dust of a puff the shade alone lies.
-    for (const d of dust) {
-      const below = { x: d.x, y: d.y + d.sx + TRAIL.shadeDropL / 2 };
-      if (dust.some((o) => inPart(o, below.x, below.y))) continue;
-      expect(shade.some((s) => inPart(s, below.x, below.y)), `under ${d.x}, ${d.y}`).toBe(true);
+describe('(3) the ends thin (the cure of D3: "the last half L at the far end thinner by its distance from the end, and the same at the near end if a puff pops under the Runner")', () => {
+  it('at the far end no dust comes whole: a part that was not there a stride before is faint, and from stride to stride no part grows by more than a stride\'s share of the thinning', () => {
+    expect(THIN_L).toBeGreaterThan(0);
+    let came = 0;
+    for (let ridden = 0; ridden < PLACES; ridden++) {
+      const before = paint(fox(pathOf(PLACES, ridden)));
+      const next = pathOf(PLACES, ridden + 1);
+      const after = paint(fox(next));
+      const was = new Map(before.map((d) => [lies(d), d.alpha]));
+      const full = (d: Part): number => (!isLobe(d) ? TRAIL.fleckAlpha : d.colour === DUST.dust ? LOBE_ALPHA : HEART_ALPHA);
+      for (const d of after) {
+        // The flecks at the Runner's feet are its own and come as it comes.
+        if (!isLobe(d) && Math.hypot(d.x - next.at.x, d.y - next.at.y) <= BODY_R + TRAIL.fleckAsideL) continue;
+        const then = was.get(lies(d));
+        if (then === undefined) {
+          came++;
+          expect(d.alpha / full(d), `ridden ${ridden}: come at ${d.x}, ${d.y}`).toBeLessThanOrEqual(COME_MOST);
+        } else if (Math.hypot(d.x - next.at.x, d.y - next.at.y) > BODY_R + LONG_MOST) {
+          expect((d.alpha - then) / full(d), `ridden ${ridden}: grown at ${d.x}, ${d.y}`).toBeLessThanOrEqual((STRIDE / THIN_L) * 1.001 + 1e-9);
+          expect(d.alpha, `ridden ${ridden}: thinned at ${d.x}, ${d.y}`).toBeGreaterThanOrEqual(then - 1e-9);
+        }
+      }
     }
-    // The shade is laid before the dust, the dust before its light.
-    const first = (c: number): number => parts.findIndex((d) => d.colour === c);
-    const last = (c: number): number => parts.length - 1 - [...parts].reverse().findIndex((d) => d.colour === c && d.sx * 2 > TRAIL.fleckL);
-    expect(last(TRAIL.shade)).toBeLessThan(first(TRAIL.dust));
+    expect(came).toBeGreaterThan(0);
+  });
+
+  it('a part is at its full strength farther than the thinning\'s length (and a puff) from the far end and outside the Runner\'s body, and thinner the nearer the far end it lies', () => {
+    const p = pathOf();
+    const parts = paint(fox(p)).filter(isLobe);
+    const end = p.path[p.path.length - 1]!;
+    const full = (d: Part): number => (d.colour === DUST.dust ? LOBE_ALPHA : HEART_ALPHA);
+    let thinned = 0;
+    for (const d of parts) {
+      const share = d.alpha / full(d);
+      const far = fromEnd(p.path, d.x, d.y);
+      if (Math.hypot(d.x - end.x, d.y - end.y) > TRAIL.everyL + THIN_L + LONG_MOST && Math.hypot(d.x - p.at.x, d.y - p.at.y) > BODY_R + LONG_MOST) expect(share, `${d.x}, ${d.y}`).toBeCloseTo(1, 9);
+      // Never stronger than its distance from the end allows (a lobe lies up to half a puff from its puff's place).
+      expect(share, `${d.x}, ${d.y}`).toBeLessThanOrEqual(Math.min(1, (far + LONG_MOST / 2) / THIN_L) + 1e-9);
+      if (share < 1 - 1e-9 && far < TRAIL.everyL + THIN_L) thinned++;
+    }
+    expect(thinned).toBeGreaterThan(0);
+  });
+
+  it('at the near end no dust outside the Runner\'s body is thinned or gone: what thins lies under the body that rides it off', () => {
+    for (const ridden of [0, 3, 11, 40]) {
+      const p = pathOf(PLACES, ridden);
+      const full = (d: Part): number => (d.colour === DUST.dust ? LOBE_ALPHA : HEART_ALPHA);
+      const end = p.path[p.path.length - 1]!;
+      for (const d of paint(fox(p)).filter(isLobe)) {
+        if (Math.hypot(d.x - end.x, d.y - end.y) <= TRAIL.everyL + THIN_L + LONG_MOST) continue;
+        if (d.alpha / full(d) < 1 - 1e-9) expect(Math.hypot(d.x - p.at.x, d.y - p.at.y), `ridden ${ridden}`).toBeLessThanOrEqual(BODY_R + LONG_MOST / 2);
+      }
+    }
   });
 });
 

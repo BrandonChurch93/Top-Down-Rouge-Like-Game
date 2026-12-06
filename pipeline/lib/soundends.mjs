@@ -17,6 +17,14 @@
 //                  (the Loose Drum's roll ends where the drum breaks): `bossBeat`, keyed by the body and that cue;
 //   endedByMoment  a moment of the boss's own that is no cue of the plan: `bossBeat`, keyed by the body and the
 //                  moment's short name.
+//
+// The gold's count is started by the app in the chest's show and ends as the count stops. A show that is left
+// with the count unfinished sends no end of the count; such a moment of the show ends the loop too:
+//   endedAtShow    a moment of `app.chestShow`, by its short name, beside the count's own end, in the rows' order
+//                  (the sound owner's lines of Dec 5, 2026, 1:27 PM MT: `skip`, the moment the cue of a skipped
+//                  show starts at; and `cut`, the show cut in mid count where Reduce Motion is turned on, a
+//                  moment that starts no cue and a word of the sound owner's, his PICK, said to the lead).
+//
 // PICK of the sound's owner (agent/sound, tests/sound/gen/ends-gen.ts, ENDED_BY), ruled yes by the lead on
 // Dec 3, 2026, 1:58 PM MT: the short name of a moment of the kind endedByMoment (`cloudGone`, the Moth's last
 // cloud gone) is no word of the plan. The plan names the loop (game-plan/SOUND.md l.897) and no end of it; the
@@ -38,11 +46,11 @@ export function triggersThatWait(triggers, ends) {
 }
 
 const HEADER = ['kind', 'cue', 'name', 'value', 'plan_line'];
-const KINDS = ['takenBy', 'lastsAs', 'endedBy', 'endedByMoment', 'whileLordLives', 'cutAtLock', 'weaponEnd', 'weaponLast', 'riderStops'];
+const KINDS = ['takenBy', 'lastsAs', 'endedBy', 'endedByMoment', 'whileLordLives', 'cutAtLock', 'weaponEnd', 'weaponLast', 'riderStops', 'endedAtShow'];
 /** The kinds whose row carries a value. */
-const VALUED = ['takenBy', 'lastsAs', 'endedBy', 'endedByMoment', 'weaponEnd'];
+const VALUED = ['takenBy', 'lastsAs', 'endedBy', 'endedByMoment', 'weaponEnd', 'endedAtShow'];
 /** The kinds a loop may have more than one row of, each of another value. */
-const MANY = ['endedBy', 'endedByMoment'];
+const MANY = ['endedBy', 'endedByMoment', 'endedAtShow'];
 const MOMENT = /^[a-z][A-Za-z]*$/;
 /** The body a cue's name speaks of: the words before the first colon. */
 const bodyOf = (name) => name.split(':')[0];
@@ -86,6 +94,10 @@ export function readSoundEnds(cues, triggers, plan, where, kitCards) {
       if (value in cues.rows || !MOMENT.test(value)) throw new SoundEndError(`${at}: "${value}" is no short name of a moment (a cue of the list goes in a row of the kind endedBy)`);
       if (row !== cue) throw new SoundEndError(`${at}: line ${planLine} of ${plan.path} is the row of ${row} and not of ${cue}: the reading of the moment rests on the loop's own row`);
     }
+    if (kind === 'endedAtShow') {
+      if (value in cues.rows || !MOMENT.test(value)) throw new SoundEndError(`${at}: "${value}" is no short name of a moment of the show`);
+      if (row !== cue) throw new SoundEndError(`${at}: line ${planLine} of ${plan.path} is the row of ${row} and not of ${cue}: the reading of the moment rests on the loop's own row`);
+    }
     by[kind].set(cue, [...had, { value, line: r.line, plan: { file: plan.path, line: n, row } }]);
   }
   for (const w of WORDS) if (!W[w]) throw new SoundEndError(`${where.path}: no word row "${w}"`);
@@ -118,7 +130,12 @@ export function readSoundEnds(cues, triggers, plan, where, kitCards) {
       case 'ringLocked':
       case 'ringLocked.land': return ['from ring lock to the boss\'s death, or the ring\'s fall without one', [pair('bossKilled', ANY), pair('ringFell'), RUN_ENDS]];
       case 'ringLocked.lord': return ['from ring lock to the last hit on the lord', [pair('lordKilled', start.key), RUN_ENDS]];
-      case 'app.goldCount': return ['while a gold figure is counting', [pair('app.goldCount', W.end)]];
+      case 'app.goldCount': {
+        // The count is the chest's show's: where the show is left before the count has run out, the count's own
+        // end is not sent, and the loop ends at that moment of the show, named in a row endedAtShow.
+        const shows = hands('endedAtShow', cue);
+        return [shows.length ? 'while a gold figure is counting, or until a moment of the chest\'s show that leaves the count unfinished' : 'while a gold figure is counting', [pair('app.goldCount', W.end), ...shows.map((m) => pair('app.chestShow', m.value))]];
+      }
       case 'enemySpawned.body': { const t = hand('takenBy', cue); return [t ? 'the last body of the kind is gone, or the loop that takes its place starts' : 'the last body of the kind is gone', [pair('lastGone.body', first), ...(t ? [pair('bossBeat', first, t.value)] : []), RUN_ENDS]]; }
       case 'enemySpawned.form': return ['the last body of the form is gone', [pair('lastGone.form', first), RUN_ENDS]];
       case 'bossBeat': {

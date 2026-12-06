@@ -1,0 +1,81 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Skull-Banner Warchief at play, call, wide window, the frames of the game at 100 percent and 300 - 2640x2758.jpg",
+ "bytes": 2908533,
+ "main": "5c6048991dc6201c6fff1fdd63265e876e0c529c",
+ "clip": {
+  "clip": "out/work/giants/wc/clip",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "frames": 240,
+  "perSecond": 60,
+  "fromStep": 12940,
+  "painter": "rules",
+  "phases": [
+   {
+    "frame": 0,
+    "now": "entry "
+   },
+   {
+    "frame": 59,
+    "now": "tell W1"
+   },
+   {
+    "frame": 131,
+    "now": "recovery W1"
+   },
+   {
+    "frame": 167,
+    "now": "rest "
+   },
+   {
+    "frame": 215,
+    "now": "tell W2"
+   }
+  ],
+  "stepsTheRulesStood": 0
+ },
+ "framesAt100": [
+  0,
+  8,
+  16,
+  24,
+  31,
+  40,
+  50,
+  58,
+  60,
+  68,
+  76,
+  84,
+  92,
+  99,
+  108,
+  118,
+  130,
+  132,
+  145,
+  155,
+  166,
+  175,
+  190,
+  205
+ ],
+ "framesAt300": [
+  8,
+  24,
+  50,
+  62,
+  85,
+  110,
+  128,
+  150
+ ],
+ "replay": "out/work/giants/wc/la1-8-none-seed-0-wide.json",
+ "moment": [
+  "tell",
+  "W1",
+  "0.9"
+ ],
+ "factsSha256": "d11d773429e674b80ac76d75b6f0469a0710c323756974a2f6fe208325e4260b"
+}

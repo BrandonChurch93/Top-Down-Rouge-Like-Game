@@ -9,7 +9,8 @@
 // file (tests/ui/fit/limit-files.ts), none stands on vitest's own.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
-import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, smallOf, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
+import { layoutWindow, referenceSize, TOUCH_FAMILIES } from '../../src/ui/window-rule';
+import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
 
 /** A stand-in of the card: its three calls answer what they were given, and count. */
 function card(): { scope: Record<string, unknown>; gl: Record<string, (...a: unknown[]) => unknown>; calls: string[] } {
@@ -161,6 +162,72 @@ describe('the small copy of a window', () => {
   it('is a whole number of pixels each way and never larger than the window', () => {
     expect(smallOf({ width: 1001, height: 2003 }, 250)).toEqual({ width: 125, height: 250 });
     expect(smallOf({ width: 300, height: 200 }, 900)).toEqual({ width: 300, height: 200 });
+  });
+
+  // FOUND Dec 5, 2026, 11:43 AM MT on the built page: `--window=ipad` rode nothing ("its small copy of 240 by 180 is
+  // of the family sideways_phone"): the rule gives the iPad's family only from a scale up (LR515, `ipad_from`).
+  // THE LEAD'S ORDER of Dec 5, 2026, 2:04 PM MT: "the small copy of each window is of the family of that window.
+  // The rule of the game is NOT touched and no family is forced from outside if the game has no such door for a
+  // player; my pick is a small copy sized by the rule itself (the smallest size the rule names an iPad, read from
+  // the rule by name, no number typed in the check)". So the copy is told at ONE PIXEL A POINT, as a player's
+  // window is, and is the smallest of the window's shape that the rule itself names the window's family. (The
+  // cure of 11:58 AM MT told the copy 0.2344 px a point, the window's points kept: a figure no player's device has.)
+  const shapeOf = (win: { width: number; height: number }): number => Math.max(win.width, win.height) / Math.min(win.width, win.height);
+  const WIN = { width: 2000, height: 1500 };
+  const SIDE = 200;
+  /** A made-up rule: the window's own family from a longer side of `from` pixels up. */
+  const from = (least: number) => (copy: { width: number; height: number }): boolean => Math.max(copy.width, copy.height) >= least;
+
+  it('where the rule names the window\'s family at the asked side, the copy is of the asked side', async () => {
+    expect(await leastOf(WIN, SIDE, from(1))).toEqual(smallOf(WIN, SIDE));
+    expect(await leastOf(WIN, SIDE, from(SIDE))).toEqual(smallOf(WIN, SIDE));
+  });
+
+  it('where it does not, the copy is the smallest of the window\'s shape that the rule names: one pixel less on its longer side is not named', async () => {
+    for (const least of [SIDE + 1, 333, 1024, 1999, 2000]) {
+      const got = await leastOf(WIN, SIDE, from(least));
+      expect(got, String(least)).toEqual(smallOf(WIN, least));
+      expect(from(least)(smallOf(WIN, least - 1)), String(least)).toBe(false);
+    }
+  });
+
+  it('the rule may answer later (it is the page\'s): a promise is waited for', async () => {
+    expect(await leastOf(WIN, SIDE, async (copy) => from(700)(copy))).toEqual(smallOf(WIN, 700));
+  });
+
+  it('is never larger than the window, and is none where the rule does not name the window itself', async () => {
+    expect(await leastOf(WIN, SIDE, from(2000))).toEqual(WIN);
+    expect(await leastOf(WIN, SIDE, from(2001))).toBeNull();
+    expect(await leastOf({ width: 150, height: 100 }, SIDE, from(1))).toEqual({ width: 150, height: 100 });
+  });
+
+  it('the rule is asked a handful of times, not once a pixel', async () => {
+    let times = 0;
+    await leastOf(WIN, SIDE, (copy) => { times += 1; return from(1500)(copy); });
+    expect(times).toBeLessThanOrEqual(2 + Math.ceil(Math.log2(Math.max(WIN.width, WIN.height))));
+  });
+
+  it('BY THE GAME\'S OWN RULE at one pixel a point: every touch family\'s copy is of its family; a phone\'s is of the asked side; the iPad\'s is the smallest the rule names an iPad', async () => {
+    const none = { top: 0, right: 0, bottom: 0, left: 0 };
+    const familyOf = (copy: { width: number; height: number }): string => layoutWindow({ name: null, ...copy, deviceScale: 1, touch: true, insets: none }).family;
+    let larger = 0;
+    for (const family of TOUCH_FAMILIES) {
+      const ref = referenceSize(family);
+      const win = { width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt };
+      const copy = await leastOf(win, SMALL_SIDE, (c) => familyOf(c) === family);
+      expect(copy, family).not.toBeNull();
+      expect(familyOf(copy!), family).toBe(family);
+      expect(shapeOf(copy!), family).toBeCloseTo(shapeOf(win), 1);
+      const long = Math.max(copy!.width, copy!.height);
+      if (long > SMALL_SIDE) {
+        larger += 1;
+        // The smallest: one pixel less on the longer side is another family's.
+        expect(familyOf(smallOf(win, long - 1)), family).not.toBe(family);
+        expect(familyOf(smallOf(win, SMALL_SIDE)), family).not.toBe(family);
+      } else expect(copy, family).toEqual(smallOf(win, SMALL_SIDE));
+    }
+    // The fault found: at the asked side a family's copy is another family's (the iPad's, by the rule's own word).
+    expect(larger).toBeGreaterThan(0);
   });
 });
 
