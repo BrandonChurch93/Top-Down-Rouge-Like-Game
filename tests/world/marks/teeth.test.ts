@@ -16,7 +16,7 @@
 //     none taller than the one before it, and each one's foot stands in the fill laid;
 //   - a tooth with its surround lies inside the lane's paint (never outside the rim's lines);
 //   - no tooth stands on the fill's head: it comes up once the head's line and its surround are past it;
-//   - Reduce Motion: what is laid is what the plain motion lays at the step the share has reached;
+//   - Reduce Motion: the teeth the plain motion has brought up whole at the step the share has reached;
 //   - the strike, a shape that is no lane, a word with a part unknown, and a lane no step fits: as without it.
 //
 // Written BEFORE the painter (red first). The items carry the word by hand: no builder writes it. No picture
@@ -255,11 +255,15 @@ for (const [name, l] of Object.entries(LANES)) {
       }
     });
 
-    it('Reduce Motion: what is laid is what the plain motion lays at the step the share has reached', () => {
+    // RESTATED Dec 6, 2026, 4:56 AM MT (before: "what is laid is what the plain motion lays at the step"; the
+    // first sheet showed a tooth half come up standing still for a third of the tell: a stub, kit/FAULTS.md
+    // "empty or unfinished area"): with Reduce Motion a tooth stands whole or not at all.
+    it('Reduce Motion: the teeth the plain motion has brought up WHOLE at the step the share has reached, and no other', () => {
       const flag = { flags: REDUCE_MOTION_BIT } as Partial<WorldItem>;
       for (const t of SHARES) {
         const still = teeth(l, t, flag).teeth.map((x) => [x.along, x.high]);
-        const moving = teeth(l, chevronStep(t)).teeth.map((x) => [x.along, x.high]);
+        const all = teeth(l, chevronStep(t)).teeth;
+        const moving = all.filter((x) => x.high > whole(l) - EPS).map((x) => [x.along, x.high]);
         expect(still.length, `share ${t}`).toBe(moving.length);
         still.forEach((pair, i) => {
           expect(pair[0]).toBeCloseTo(moving[i]![0]!, 6);
