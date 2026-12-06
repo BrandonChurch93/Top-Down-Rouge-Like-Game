@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -33,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -565,6 +565,92 @@ try {
         `devices: Pause on focus loss off: a focus lost lets the held key go and the ride goes on; the key pressed again steers: ${JSON.stringify({ set, held, blurred, lateUp, again, faults })}`);
       await context.close();
     }
+  }
+  // THE STICK READS THE PLAYER'S FOUR ROWS OF CONTROLS ON THE BUILT PAGE (the lead's order of Dec 5, 2026, 5:03 PM MT;
+  // game-plan/GAME-PLAN-settings.md l.45 to 48; tests/app/touch-rows.test.ts holds the stick's half). In a window
+  // that has touch, each row is pressed in the Settings as its list presses it; then a finger rides and the stick
+  // is read (window.game.stick()): the placement fixed, the size's radius, the dead zone, the sensitivity.
+  if (only === null || only === 'stick') {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    // The first of the judged windows that has touch.
+    let name = null;
+    for (const [n] of windows) {
+      await page.goto(`${site.url}?mode=capture&window=${n}&scene=game`);
+      if ((await run(async () => { await window.showcase.ready; return window.game.core.window().touch; })) === true) { name = n; break; }
+    }
+    const ROWS = ['touch_stick_mode', 'touch_stick_size', 'touch_stick_deadzone', 'touch_stick_sensitivity'];
+    const [MODE, SIZE, DEAD, SENS] = ROWS;
+    const sizes = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickSize.sizes;
+    const set = await run(async (rows) => {
+      const g = window.game;
+      const read = () => Object.fromEntries(rows.map((r) => [r, g.core.store.setting(r)]));
+      const reach = g.stick().reachPx;
+      const was = read();
+      g.openScreen('title', 'first_ride');
+      await g.draw();
+      g.pressControl('settings');
+      await g.draw();
+      g.pressControl('menu.settings.group_controls');
+      await g.draw();
+      const screen = g.screen();
+      // Each row's own control of the list, pressed once: the next choice, the next step.
+      const laid = [];
+      for (const r of rows) {
+        const id = `setting:${r}:more`;
+        laid.push(g.controls().some((c) => c.id === id && c.enabled));
+        g.pressControl(id);
+        await g.draw();
+      }
+      const now = read();
+      g.pressControl('back');
+      await g.draw();
+      g.pressControl('menu.title.ride');
+      const limit = g.handLimitSteps();
+      for (let n = 0; g.screen().id !== 'level_up' && n < limit; n++) g.advance(1);
+      for (let n = 0; g.state().run.overlay !== null && g.state().run.gateTick < g.state().run.overlay.inputFrom && n < limit; n++) g.advance(1);
+      await g.draw();
+      g.pressControl('card:0');
+      g.advance(3);
+      await g.draw();
+      const c = document.getElementById('stage');
+      return { was, now, laid, screen, reach, tilt: g.core.data.number('steer_full_tilt'), riding: g.screen().id, canvas: [c.width, c.height] };
+    }, ROWS);
+    const finger = (type, at) => run(({ type, at }) => {
+      const canvas = document.getElementById('stage');
+      const r = canvas.getBoundingClientRect();
+      const target = type === 'pointerdown' ? canvas : window;
+      target.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', clientX: r.left + (at.x / canvas.width) * r.width, clientY: r.top + (at.y / canvas.height) * r.height, bubbles: true, cancelable: true }));
+      return window.game.stick();
+    }, { type, at });
+    let read = null;
+    if (!set.fault && set.riding === 'hud') {
+      // The finger lands in the stick's zone, a quarter across: not on the fixed stick's place.
+      const land = { x: set.canvas[0] / 4, y: (set.canvas[1] * 9) / 10 };
+      const down = await finger('pointerdown', land);
+      const mid = down.middle ?? land;
+      const lean = (share) => ({ x: mid.x + (share * down.reachPx) / Number(set.now[SENS]), y: mid.y });
+      // Between the dead zone of the data's start and the player's: nothing steers under the player's.
+      const inDead = await finger('pointermove', lean((Number(set.was[DEAD]) + Number(set.now[DEAD])) / 2));
+      // At the full tilt's share of the radius over the player's sensitivity: the full tilt.
+      const atTilt = await finger('pointermove', lean(set.tilt));
+      // Far to the right: the whole lean, and the fixed stick's middle where it stood.
+      const far = await finger('pointermove', { x: set.canvas[0], y: mid.y });
+      await finger('pointerup', { x: set.canvas[0], y: mid.y });
+      read = { land, down, inDead: inDead.steer, atTilt: atTilt.steer, far };
+    }
+    const rowsSet = !set.fault && ROWS.every((r) => set.now[r] !== set.was[r]) && set.laid.every((l) => l);
+    say(name !== null && rowsSet && set.now[MODE] === 'fixed', `stick: in the Settings' Controls of ${name} each of the stick's four rows is laid and takes its press: ${JSON.stringify(set)}`);
+    say(read !== null && faults.length === 0
+      && read.down.middle !== null && read.down.middle.x !== read.land.x && read.far.middle.x === read.down.middle.x && read.far.middle.y === read.down.middle.y
+      && Math.abs(read.down.reachPx / set.reach - sizes[set.now[SIZE]].radius_pt / sizes[set.was[SIZE]].radius_pt) < 1e-9
+      && read.inDead.x === 0 && read.inDead.y === 0
+      && read.far.steer.x > 0 && read.far.steer.y === 0 && read.atTilt.x === Math.round(set.tilt * read.far.steer.x) && read.atTilt.y === 0,
+      `stick: under a finger the stick is the player's: fixed, its middle stands at its place (not where the finger landed) through a far drag; its radius is ${set.now?.[SIZE]}'s (${read?.down.reachPx} px, was ${set.reach}); inside the player's dead zone ${set.now?.[DEAD]} nothing steers; the full tilt at its share of the radius over ${set.now?.[SENS]}: ${JSON.stringify({ read, faults })}`);
+    await context.close();
   }
   // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
   // holds the core's half): a key, a thumb and a controller's button held from the ride through the death moment
