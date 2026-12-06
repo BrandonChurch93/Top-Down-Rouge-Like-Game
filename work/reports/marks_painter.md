@@ -4,6 +4,75 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 80: THE SWEPT CONE OF A LORD'S LATER PHASE (V5) IN THE GAME ITSELF, FROM A RIDE OF PLAY: THREE SHEETS AND ONE OF THE HUD OVER THE MARK (Dec 6, 2026; written 4:37 PM MT, clock read)
+
+Branch `agent/world-marks-lord-beam`, over MARKS 75 fcf947f446cc6742f32d9267af95be9557368ac9. SHEETS AND THIS
+REPORT ALONE: no code, no test; it rides in no round. (The sections MARKS 76 to 79 of this report live on the
+branches of their own rows, `agent/world-marks-over` and `agent/world-marks-sweep-strike`.) The order, the
+lead's of 6:29 AM MT: "one sheet from a ride of the rules (not hand-set), the computer and the upright phone,
+the tell at three moments and the strike at three, at true size"; V1 was MARKS 75, V5 was owed.
+
+HOW THE STILLS WERE MADE. The game BUILT at 4:11 PM MT (build 0) from T53's second head bb603347 with MARKS 78
+4795ad93 merged in, not committed (the lead's word of 3:35 PM MT: pieces are measured over that head). The
+tool: `dev/lord-beam-still.mjs --window <w> --level LA1.10 --card V5 --play lord --told flee`, kept on
+`scratch/marks-stripe-on-lords` d6a763f3aeb1817187235ad0c770cc1cd833af91 (pushed; never handed in: the two
+tools wait on the row of R-MARKS-RIDE in a main I hold). After the lords' builder's mail of 3:29 PM MT.
+A RIDE NO PLAYER RIDES, said in each sheet's head: the jump to the lord's warning as in MARKS 75; then from the
+lord's lock (tick 273) the hero is steered at the lord tick by tick and his own weapons bring the lord through
+his gates by the rules; the hero is KEPT ALIVE BY THE RULES' OWN TEST SWITCH (his health reads 1). So V5 was
+told at the ride's tick 130,017 (the computer) and 130,281 (the upright phone), the lord in phase 3 at 10,858
+of 32,573 health: about 36 minutes of the game's time of a hero of level 1 who cannot die. From the first
+tick of the tell the hero is steered straight away from the lord. Nothing of the mark is set by hand. All
+figures here are the tool's: STATED. Faults of the page: 0. Drawn in software; a real GPU is UNKNOWN.
+
+THE SHEETS (under assets-src/marks/proof/; at the game's own size, nothing made larger):
+- `Dusk Knight - lord swept cone V5 by a ride of play computer hero fleeing - 1294x1646.png` (2,612,558 B)
+- `Dusk Knight - lord swept cone V5 by a ride of play upright phone the tell hero fleeing - 1723x1365.png` (2,953,860 B)
+- `Dusk Knight - lord swept cone V5 by a ride of play upright phone the strike hero fleeing - 1723x1365.png` (2,901,115 B)
+- `Dusk Knight - lord swept cone V5 the HUD over the mark at the strike's last tick computer and upright phone - 1179x1522.png`
+  (2,109,287 B): the upper part of each whole window at the strike's last tick, the same stills, at the game's
+  own size; two windows, not two states (the tool said: two sizes). Made by a one-off beside the stills, not
+  committed as a tool.
+The upright phone's six pictures at the game's own size weigh more than a proof may (6.7 MB in one sheet), so
+they are two sheets cut by one box (`--only tell`, `--only strike`, `--widen 0.9`, the least that holds the
+painted fan whole). MEASURED by the tool (rows.py, refuse_equal) before each sheet was written: the computer,
+15 pairs of 6 pictures differ, the least 204,421 of 205,758 px; the upright phone, the six in the box of the
+two sheets, 15 pairs differ, the least 525,386 of 533,153 px, and each sheet's own 3 pairs again. (Nearly
+every pixel differs because the view follows the fleeing hero: the floor moves under the cut.)
+The rules wrote the word `sweep.against` at all six stills of each window; the tell 75 ticks, the strike 24;
+a mark of the lord stood at 24 of the strike's 24 ticks (the hero fled and the strike was not spent on him).
+
+LOOKED AT (4:33 to 4:38 PM MT): the computer's sheet whole at about 73 of 100; the two of the upright phone
+whole at about 67 of 100, and the apex of the tell's last tick on the phone at its own size. What a fresh eye
+would fault, by kit/FAULTS.md:
+- PARTS PASS THROUGH EACH OTHER / ONE THING READS AS ANOTHER: from the tell's last tick through the whole
+  strike THE EDGE MARKER OF THE LORD (the dark chip with the arrow and the skull) LIES ON THE APEX OF HIS OWN
+  DANGER MARK, in both windows; on the phone the lord's legs are still seen above it. It hides the place the
+  blade starts from. It is the plan as written (BALANCE-feel.md l.405, src/ui/edge-marker.ts: the marker pins
+  where the boss's centre lies outside the HUD-safe rectangle), and it comes of the hero fleeing straight
+  down. Not in my folder.
+- THE SAME KIND, seen in the fourth sheet (the whole windows): at the strike's last tick, on the upright phone
+  THE LORD'S BAR AND THE PLATE "Phase 3 of 3" LIE OVER THE UPPER RIGHT OF THE LIVE MARK and the timer over the
+  lord's head; on the computer the lord's name and bar hide the lord wholly and the plate touches the fan's
+  corner. A live danger mark partly under the HUD: the same harm as a prop on a mark (BUILD-57), by the HUD.
+  Not in my folder; whether the plan rules it: UNKNOWN, not read by me.
+- FLICKER OR POP: at the strike's first tick the fill falls back and the whole rim turns pale; at the middle
+  the part crossed stands darker with a hard line at the blade; at the last tick the fan is the tell's last
+  picture again. This is the look of today, the one MARKS 77 and 79 cure on the dev lay; nothing of that cure
+  is in this build.
+- The tell reads: the pale stripe at the entering edge at the first tick, at the fan's middle at the middle
+  tick (through the hero, who has not yet left), the fan filled at the last.
+- A FAULT OF MY SHEET'S CUT, not of the game: the box ends above at the fan's own upper bound of the strike's
+  last tick, without the painted fan's outset, so in THE STRIKE, LAST of the computer's sheet and of the
+  phone's the painted rim's top is cut by the sheet. The fourth sheet shows that fan whole.
+- NOT MINE, named as seen: a pale arc of the hero's own weapon beside him in three pictures; the small dark
+  wedge under the hero's bar.
+NOT DONE: `--told hold` and `--told stand` (the strike spent on the hero) were not ridden; no sheet of them.
+NOT RUN: the whole npm test; no test at all for this row (no code of the game, no test changed); the build
+named above is of 4:11 PM MT and not of this branch. Free 16.1 GB.
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
 ## MARKS 75: THE SWEPT CONE OF A LORD (V1) IN THE GAME ITSELF, FROM A RIDE OF THE RULES: THREE SHEETS; V5 NOT REACHED; THE CAPSULE NAMED (Dec 6, 2026; written 3:13 PM MT, clock read)
 
 Branch `agent/world-marks-lord-beam`, over MARKS 74 0ca647732453d644be88b325a4a19b8d7a7a6ff1. SHEETS AND THIS
