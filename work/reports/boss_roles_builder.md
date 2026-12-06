@@ -13,7 +13,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf` |
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
-| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2) |
+| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2); the answer of `lines` may hold `pieceOf?: number[]` (THE LURE BOLTS' ARC, below: the bolt each answered line is a piece of; consecutive lines of one number are ONE bolt) |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
 
 The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
@@ -145,6 +145,81 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED BY THE SAME RULING: THE BOMBARDIER'S LOOP-START HELPERS**: "no mark and no key: the plan names
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
+
+## J2: THE LURE BOLTS' ARC, as the pieces of one bolt (the lead's YES of Dec 6, 2026, 11:42 AM MT; written 12:17 PM MT)
+
+Signed J2. The head measured is `08f3d058753ba4efb1cec70dd56bf89eaf76145a`; this block rides one commit
+over it and moves no other file. It holds the T53 hand-in fac72821 (main 7e5612b0 in it) and J's
+agent/boss-39 up to `61912407117f861425a55075ef00645635da9afa`, merged (26b880ec), no cherry-pick.
+`src/data/MANIFEST.json` is main's, not moved. No number of the game is typed.
+
+**THE CARD** (game-plan/boss-cards/LA7-gloaming-glade.md l.76): the Courtier's Tracking Burst is the Lure
+Bolts, "the 0.25 L Bolt line drawn as an arc, each passing through the rider's position at its lock and
+bowing `courtier.lure_bulge_L` = 1.0 L to one side at mid-length, left, right, left".
+
+**WHAT IT HOLDS**
+
+| Commit | Paths | What |
+| --- | --- | --- |
+| fba55dab | `src/sim/boss/marksman-la7-lure.ts` (new), `tests/sim/boss/marksman-la7-lure.test.ts` (new), marksman.ts (two words of type: `pieceOf` in the answer of `lines`, `Shot.bent`) | RED: 15 failed, 5 passed, 2 todo of 22 (11:59 AM MT) |
+| 67329579 | marksman.ts (`lock`, `clocks`, `cut`, `pieceLine`), the test | the cure: a bent bolt is carried as the pieces of ONE bolt |
+| 26b880ec | merge of J's 61912407 (beats.ts: `PIECE_OF`, the fold of a mark's pieces in `sayMarks`) | by J's order of 12:04 PM MT |
+| 08f3d058 | marksman.ts (imports `PIECE_OF`; the header), the test | the todo of the sounds is a test: one tell, one strike, one end a bolt under J's look |
+
+The new file: `lureArc` (the arc as a piece of a circle from the bow's mouth through the rider's place to
+the first wall), `lurePieces` (the arc as even straight pieces, their ends on it), `lureLines` (the
+Marksman's seam `lines`: only the attack 'burst', only a body whose card names the arc by the data's word,
+`cardOverride(body, 'M2', 'marksman.burst.line_shape')` = 'arc'; the even line to the left, the odd to the
+right; null for all else). The role: the pieces of a bolt are laid first piece first, in one group to the
+bolt's end (one hit: the rider's rule of a spent group, types.ts H2), each further piece naming the first
+under `own.pieceOf`; one way-out check of all of them; the card's strike time for the whole way, each piece
+live on the ticks the bolt is on it; round joints with no gap and nothing past the mouth or the wall;
+`mouth` and `flown` along the bent path; `flown` and `drops` asked once a bolt; a stagger lets a bolt in
+flight finish whole. A line answered with no `pieceOf` is laid by the same code as before.
+
+**NOT JOINED YET, so nothing of the game moves on this sha**: `roles.ts` and `marksman-la7.ts` are SIGNS B's;
+the one line (`lines: lureLines` in the seams of `followHerThrough()`) was asked of him at 12:10 PM MT and
+TAKEN, to come after his whole gate ends (about 1:05 PM, STATED by him). Until then the Courtier's bolts
+are straight, as on main.
+
+**MEASURED on 08f3d058** (this machine, nothing beside the folder's run):
+
+| Command | Clock (MT, Dec 6) | Result |
+| --- | --- | --- |
+| `npx tsc --noEmit` | 12:09 PM | exit 0 |
+| the file alone | 12:08 PM | 22 passed, 1 todo of 23 |
+| the eleven marksman files, beats.test.ts, beat-travel-mouth.test.ts | 12:09 PM | 13 files, 320 passed, 1 todo, 0 failed |
+| `nice -n 10 npx vitest run tests/sim/boss`, alone | 12:09:30 to 12:16:15 PM, 403.68 s | EXIT 0: 267 files, 265 passed, 2 skipped; 4,513 passed, 0 failed, 23 skipped, 12 todo |
+
+The bites, each made by hand and restored (MEASURED): no reach at a joint, 2 red; the stagger's cut by a
+piece's own tick, 1 red; no group, 3 red; the flight with no reach, 2 red; no `PIECE_OF` on the pieces, 3 red.
+STATED, held by no test as a figure: ten pieces a bolt in the test's scene (the count is counted for each
+arc; the test holds that it is the least within the bound, not the figure).
+
+NOT RUN: the whole `npm test`, `npm run build`, `npm run replay`. STATED: no stored ride can move, since
+no body is handed `lureLines` on this sha and a line with no `pieceOf` takes the branch that stood before.
+
+**PICKS** (4, all in `src/sim/boss/marksman-la7-lure.ts`; each with LA7-gloaming-glade.md l.76):
+
+1. The arc is a piece of a circle from the bow's mouth to the first wall; the bow is its greatest distance
+   from the straight line between its own two ends; of the circles through the mouth and the rider's place
+   the gentlest that bows so (the line "names no curve and no line the bow is measured from").
+2. A rider at the bow's mouth or behind it: no arc, the kit's straight line.
+3. No arc of at most a half turn bows the plan's length before the first wall, or the arc would leave the
+   ground before it reaches her: no arc, the kit's straight line (ENEMIES-bosses.md l.145).
+4. The count of pieces (the lead's ruling of 11:42 AM MT): even pieces with their ends on the arc, the
+   least count whose middle line strays from the arc by no more than a tenth of the half breadth; counted
+   for each arc.
+
+**NOT DONE, and whose**
+
+- The join (SIGNS B, above); then my one todo, "the table of roles hands the Courtier the arc with her
+  signature", becomes a test on the real table.
+- The picture: on a tick the bolt crosses a joint two pieces are live, each with the bolt's `mouth` and its
+  own `flown`; to a reader that draws a shot a live hazard these are two shots end to end (the scene's to
+  know). The tell's place said in the beat is the first piece's middle (J's rule: under the first piece).
+- UNKNOWN: how the rider's reader of a way out weighs ten thin capsules against one; the role asks
+  `frame.wayOut` once with all of them, and no ride has met it.
 
 ## J2: FOR T53, ONE SHA: the two clauses turned, the one watch, J2b's three rows joined, main 7e5612b0 merged (Dec 6, 2026, 11:25 AM MT)
 
