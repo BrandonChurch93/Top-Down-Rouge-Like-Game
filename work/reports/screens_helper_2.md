@@ -6,6 +6,34 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53, the painted knight's box on the iPad and the sideways phone (Dec 6, 2026, 10:59 AM MT)
+
+The lead's row of 9:59 AM MT: "measure on stills whether the piece's cut side stands inside the window there
+(the iPad's box 10 units in, the sideways phone's 59); if it does, the binder lays it to the window's edge in
+those two; red first; one sheet of the four windows before and after". Branch `agent/screens-2-t53-knight`,
+over 9d3d0d20 (the rise); red first 0a6c551a (36 faults in 18 files). Files:
+`src/ui/binders/results.ts`, `tests/ui/binders/results-knight-edge.test.ts` (new),
+`tests/app/defeat-art.test.ts` (an older test of mine, of Dec 4: the tall piece's box said to the edge), this file.
+
+MEASURED (the red test, composed in the window of each family): the piece `art.defeat.knight.sword` is painted
+to its four sides (STATED by public/assets/ui/kit/register.json: a box cut of the picked picture; its PNG has
+no clear pixel at any side, read by a probe). On the iPad his picture began at pixel 20 of the window, on the
+sideways phone at pixel 177: the cut left side stood inside the window. On the computer it begins at pixel 0.
+
+THE CURE: where the tall box's piece begins inside the window, the binder lays its box from the window's edge
+to where the file ends it (as high as the file has it).
+PICK K1 (results.ts, in `bind`; the row gives the edge and no width): the box keeps its right side and gains
+what lies to the edge, so the picture grows with it (iPad 162 to 172 units wide, sideways phone 96.5 to 155.5)
+and stands no farther from the panel than composed. On the sideways phone the gained part lies in the room
+the layout keeps clear at the left (59 units).
+NOT TOUCHED: the computer ("as it is"); the upright phone's lying band (another piece, over the panel's
+width, the file's own box: the test holds it). The piece's upper, right and lower sides stand inside the
+window in every family, as before.
+
+STATED (probe): stills of the built page in the four windows; sheet `defeat-knight-before-after.jpg`
+(1.0 MB, not committed; the script asserts the iPad and the sideways phone differ, 49,773 and 98,193 px, and
+the computer and the upright phone do not, 0 px).
+
 ### G2 T53, a results screen rises (Dec 6, 2026, 10:49 AM MT)
 
 The lead's ruling of 9:32 AM MT on "DEFEAT DOES NOT RISE": "the dim eases in over 0.25 s and the panel settles

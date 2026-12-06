@@ -873,6 +873,8 @@ export const ART_OF: Readonly<Record<string, string>> = {
   'PLACEHOLDER Defeat art': 'art.defeat.knight.sword',
   'PLACEHOLDER Defeat background: the knight here': 'art.defeat.knight',
 };
+/** The piece of the tall box, which lies to the window's left edge. */
+const EDGE_ART = ART_OF['PLACEHOLDER Defeat art']!;
 /** The dim Victory's layout lays over the field (src/data/ui/styles.json, `dim_layer_victory`, P2-14). */
 const FIELD_DIM = 'victory';
 export const bind: Binder = (elements, { state, ui, file, sibling }) => {
@@ -896,6 +898,16 @@ export const bind: Binder = (elements, { state, ui, file, sibling }) => {
       el.part = ART_OF[el.name]!;
       el.name = el.name.replace(OWED_WORD, '');
       delete el.fill; delete el.stroke; delete el.stroke_w; delete el.children;
+      // The knight with his sword lies to the window's edge (the lead's row of Dec 6, 2026, 9:59 AM MT: "measure
+      // on stills whether the piece's cut side stands inside the window there (the iPad's box 10 units in, the
+      // sideways phone's 59); if it does, the binder lays it to the window's edge in those two"; measured:
+      // tests/ui/binders/results-knight-edge.test.ts, the picture began at pixel 20 and at pixel 177). The piece
+      // is a box cut of the picked picture, painted to its four sides: a side inside the window shows as a cut.
+      // PICK (the row gives the edge and no width): the box begins at the window's edge and ends where the file
+      // ends it, so the picture grows by what the box gains and stands no farther from the panel than composed.
+      // The computer's box begins at the edge as composed ("the computer as it is"); the upright phone's lying
+      // band is another piece, laid over the panel's width, and is the file's own.
+      if (el.part === EDGE_ART && el.bleed === true && el.box !== undefined && el.box[X]! > 0) el.box = [0, el.box[Y]!, el.box[X]! + el.box[W]!, el.box[H]!];
       continue;
     }
     if (el.bleed !== true || !OWED_GROUND.test(el.name)) continue;
