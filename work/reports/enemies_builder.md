@@ -68,7 +68,7 @@ THE READINGS (MEASURED where a test of this sha holds it, else STATED):
 - STATED (my probes): the Plunderer reaches the camera's edge sooner at a closer view and turns along it; at
   0.67 a Will-o'-Wisp has no place in sight on the knight's own line that is out of its Bolt's reach with
   room for its copy (closer-view lays it off that line).
-- THE FILES THAT MARCHED UNSEEN, STATED (my probe, mailed to the mapper 8:10 PM MT): seed 20261202, the first
+- THE FILES THAT MARCHED UNSEEN, STATED (my probe, mailed to the mapper after 8:06 PM MT, the minute not read): seed 20261202, the first
   minute, with 0.75 laid: LA8.4 late 2 unseen of 8 entered, LA8.3 late 3 of 19, LA8.3 new 1 of 13; 0 at 1.00.
 
 PICKS of this rev (4, all in tests): land-rules-ride.test.ts (count over three seeds, the rider unchanged);
