@@ -109,7 +109,8 @@ export interface WorldItem {
   readonly size: number;
   /**
    * The inner radius of a ring or a sector; the half length of the rider's mount; half the length of a
-   * hazard's square lane (see `mark`).
+   * hazard's square lane (see `mark`). On a ring of the look `stoneBounce` (see `look`) and on a flown circle
+   * (see `shape`) it says whether `angle` tells a way, and is read before it.
    */
   readonly size2: number;
   /**
@@ -143,6 +144,14 @@ export interface WorldItem {
    * namedElite), `x`, `y` his shown place in the same picture, `size` his radius, `angle` the way he goes,
    * `facing` his, `t` the share of his going that is spent (0 at the tick he was taken off, towards 1 at the
    * warning's end), `flags` 0. The scene lays nothing of the cue over a painted body.
+   * ring, the look `stoneBounce` (T52; the effects' painter's line (A) of Dec 6, 2026, 3:04 AM MT, by the
+   * lead's ruling of 3:02 AM MT): the mark of a stone that bounced, an item of its own laid at the `pos` of
+   * a `weaponFired` of the weapon `rune_stones` whose beat is `bounce` (src/sim/contract/events.ts), `x`,
+   * `y` that place, listed for the scene's life of a spark from that tick: `stateSince` the bounce's tick.
+   * `angle` the stone's NEW way, in radians as atan2(dy, dx) on the state's ground (0 to the right, a
+   * quarter turn down the screen), where the scene can reckon it: `size2` 1 where `angle` is told, `size2`
+   * 0 and `angle` 0 where it is not. So a painter reads `size2` before `angle`: a way straight to the
+   * right and no way told read the same in `angle`.
    */
   readonly look: string;
   /**
@@ -356,6 +365,11 @@ export interface WorldItem {
    * `size2`. capsule: `x`, `y` and `x2`, `y2` its two ends, `size` = r. box: `x`, `y` its middle, `x2`, `y2`
    * the middle of one short side (the middle plus its half length), `size` its half width, `angle` the way
    * of its long side.
+   * A flown circle, one whose rules' shape says `flight` (WeaponShape.flight of src/sim/contract/types.ts;
+   * T52, the effects' painter's line (B) of Dec 6, 2026, 3:04 AM MT, by the lead's ruling of 3:02 AM MT):
+   * `angle` the way of its last move, in radians as atan2(dy, dx) on the state's ground, and `size2` that
+   * step's length in L; `size2` 0: not told, and `angle` is then 0, so a painter reads `size2` before
+   * `angle`. A circle of no flight carries 0 in both, as before the words.
    * `t` = (now less `from`) over (`until` less `from`), 0 to 1, between two ticks; `state` its phase (tell,
    * armed, live); `stateSince` = `from` and `until` = `until`, the rules' ticks.
    * `facing`: the sense of a sector's sweep, 1 = clockwise as the player sees it, -1 = against the clock
