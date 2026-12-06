@@ -615,11 +615,11 @@
         ],
         [
           1773,
-          1124
+          237
         ],
         [
           2046,
-          1297
+          410
         ]
       ],
       "y": [
@@ -641,9 +641,10 @@
         ]
       ],
       "size": [
-        1297,
+        410,
         382
       ],
+      "short": 64,
       "rows": {
         "card.frame.evolved": {
           "slice": {
@@ -659,13 +660,13 @@
             51
           ],
           "run": [
-            951,
+            64,
             36
           ]
         }
       },
       "file": "trim/card.frame.evolved.webp",
-      "sha256": "205f5a3e6c01e1c54f32495e12a355d6852b605265e368bf418f7cbdc0d8eaec"
+      "sha256": "b86f2cdcb721f3da05d78721c5ce50a17943ee1ec8ee004d0d9d9de912fdcf61"
     },
     "kit/card.frame.gold.png": {
       "of": "assets-src/ui-kit/original/redraw/card.frame.gold.frame.png",

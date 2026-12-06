@@ -15,6 +15,12 @@ field's two numbers left out (every Level Up drawing is made without them: the l
     out/work/short/whole/   drawn with the pack as it stood BEFORE the picture was made short
     out/work/short/short/   drawn with the pack as it stands, the picture short
     out/work/short/bare/    as whole/, with no word on it (--wordless): where a word stands is where the two differ
+    out/work/short/nopic/   (may be left out) as short/, without the pictures and the pips, their names added to
+                            --without: where a picture or a pip stands is where the two differ at all
+
+    python3 assets-src/ui-kit/proof_short.py --names <screen>/<moment>
+prints those names for --without (every element of the four carried layouts with a `picture`, the field's tiles
+left out, or whose part is a pip).
 
     node tests/world/kit/stills.mjs --source --without "damage number,mount health bar" --out out/work/short/<which> <screen>/<moment>
 
@@ -27,8 +33,11 @@ px differ at all, how many by more than SMALL and more than LARGE levels of a ch
 A pair that is equal is said so in its row (that is the good case here, not a fault). BY THE RULE OF 5:47 AM it
 counts too: the px that differ by more than BOUND levels; the px that differ and lie ON A WORD (where the still
 with its words and the one without differ by more than WORD levels: the letters' own px); and the px that differ
-and lie ON A PICTURE OR A PIP (inside the box the carried layout gives an element with a `picture`, or one whose
-part is a pip, `pips`). Each of the two at all, and by more than SMALL levels. Each window's cut is the
+and lie ON A PICTURE OR A PIP: inside the box the carried layout gives an element with a `picture`, or one whose
+part is a pip, `pips` (a box is wider than what is painted in it: a picture laid `contain` leaves its box's sides
+bare, and a frame's band may pass under them); and, where the stills of nopic/ stand, on the picture's or the
+pip's OWN px, which is the rule's reading: where the still with them differs at all from the one without. Each
+count at all, and by more than SMALL levels. Each window's cut is the
 place of that window where the most px differ by more than SMALL: the worst place, not a chosen one. Reads no
 clock and no random number.
 """
@@ -79,9 +88,10 @@ def worst(d):
     return at[0], at[1], w, h
 
 
-def pictures(moment, name, shape):
+def pictures(moment, name, shape, names=None):
     """Where a picture or a pip stands on a still of `shape` (rows, columns): the boxes of the carried layout's
-    elements that hold a `picture` or whose part is a pip, a child's box in its parent's, at the still's scale."""
+    elements that hold a `picture` or whose part is a pip, a child's box in its parent's, at the still's scale.
+    Their names are added to `names` where it is given."""
     lay = json.loads((LAYOUTS / f'{moment}_{FAMILY[name]}.json').read_text())
     k = shape[1] / lay['elements'][0]['box'][2]
     mask = np.zeros(shape, dtype=bool)
@@ -92,6 +102,8 @@ def pictures(moment, name, shape):
             x, y = ox + b[0], oy + b[1]
             if 'picture' in e and not e['name'].startswith('field tile') or e.get('part') in PIPS:
                 mask[max(0, int(y * k)):max(0, int(np.ceil((y + b[3]) * k))), max(0, int(x * k)):max(0, int(np.ceil((x + b[2]) * k)))] = True
+                if names is not None and e['name'] not in names:
+                    names.append(e['name'])
             walk(e.get('children', []), x, y)
 
     walk([e for e in lay['elements'] if not e['name'].startswith('the field')], 0, 0)
@@ -99,6 +111,13 @@ def pictures(moment, name, shape):
 
 
 def main(argv):
+    if argv[0] == '--names':
+        names = []
+        for name in FAMILY:
+            lay = json.loads((LAYOUTS / f'{argv[1]}_{FAMILY[name]}.json').read_text())
+            pictures(argv[1], name, (1, int(lay['elements'][0]['box'][2])), names)
+        print(','.join(names))
+        return
     part, moment, main_sha, whole_file = argv
     KIND = 'card frame' if part.startswith('card.frame') else 'frame' if json.loads(REGISTER.read_text())['parts'][part]['kind'] == 'frame' else 'plate'
     row = json.loads(REGISTER.read_text())['parts'][part]
@@ -117,9 +136,15 @@ def main(argv):
         word = np.abs(np.asarray(a).astype(int) - np.asarray(bare).astype(int)).max(axis=2) > WORD
         pic = pictures(moment, name, d.shape)
         over = int((d > BOUND).sum())
-        on = {'a word': (int(((d > 0) & word).sum()), int(((d > SMALL) & word).sum())), 'a picture or a pip': (int(((d > 0) & pic).sum()), int(((d > SMALL) & pic).sum()))}
-        rule = (f'By the rule of 5:47 AM: {over:,} px differ by more than {BOUND} levels; '
-                + '; '.join(f'on {what} {at_all:,} px differ ({small:,} by more than {SMALL} levels)' for what, (at_all, small) in on.items()) + '.')
+        on = {'a word': (int(((d > 0) & word).sum()), int(((d > SMALL) & word).sum())), 'the box of a picture or a pip': (int(((d > 0) & pic).sum()), int(((d > SMALL) & pic).sum()))}
+        nopic = STILLS / 'nopic' / f'{moment}_{name}.png'
+        if nopic.exists():
+            own = np.abs(np.asarray(b).astype(int) - np.asarray(Image.open(nopic).convert('RGB')).astype(int)).max(axis=2) > 0
+            on['a picture\'s or a pip\'s own px'] = (int(((d > 0) & own).sum()), int(((d > SMALL) & own).sum()))
+            print('MEASURED', f'{called}: {int(own.sum()):,} px are a picture\'s or a pip\'s own (the still with them differs there from the one without)')
+        said = [f'on {what} {at_all:,} px differ ({small:,} by more than {SMALL} levels)' for what, (at_all, small) in on.items()]
+        rule = f'By the rule of 5:47 AM: {over:,} px differ by more than {BOUND} levels; {said[0]}.'
+        rule2 = 'O' + '; '.join(said[1:])[1:] + '.'
         print('MEASURED', f'{called}: {int(word.sum()):,} px of letters and {int(pic.sum()):,} px of boxes of pictures and pips were looked at')
         x, y, w, h = worst(d)
         box = (x, y, x + w, y + h)
@@ -127,18 +152,18 @@ def main(argv):
         line = (f'{called}, {a.width} x {a.height}: {n:,} px of {d.size:,} differ ({100 * n / d.size:.2f} of a hundred); '
                 f'{int((d > SMALL).sum()):,} by more than {SMALL} levels, {int((d > LARGE).sum()):,} by more than {LARGE}; the largest {int(d.max())} of 255'
                 if n else f'{called}, {a.width} x {a.height}: NO px of {d.size:,} differs')
-        rows.append((line + '.', rule, f'The cut: {w} x {h} px of the still at ({x}, {y}), px for px: the place of this window where the most px differ by more than {SMALL} levels.', a.crop(box), b.crop(box), diff))
-        says.append((called, n, d.size, over, on['a word'], on['a picture or a pip']))
+        rows.append((line + '.', rule, rule2, f'The cut: {w} x {h} px of the still at ({x}, {y}), px for px: the place of this window where the most px differ by more than {SMALL} levels.', a.crop(box), b.crop(box), diff))
+        says.append((called, n, d.size, over, on['a word'], on['the box of a picture or a pip'], on.get('a picture\'s or a pip\'s own px')))
         print('MEASURED', line)
-        print('MEASURED', called + ':', rule)
+        print('MEASURED', called + ':', rule, rule2)
 
     f_title, f_text, f_small = font(34), font(22), font(19)
     width = PAD * 2 + CUT[0] * 3 + GAP * 2
     files_h = max(whole.height, short.height)
     head = [f'Dusk Knight: the {KIND} {part} shipped with a short run. NOT APPROVED: a working picture; nothing rides before the lead\'s word.',
-            f'The file whole: {whole.width} x {whole.height} px. Short: {short.width} x {short.height} px, its ends as the trim lays them, the run between them {row["trimmed"]["short"]} px across{" and down" if row["kind"] == "frame" else ""}.',
+            f'The file whole: {whole.width} x {whole.height} px. Short: {short.width} x {short.height} px, its ends as the trim lays them, the run between them at most {row["trimmed"]["short"]} px across{" and down" if row["kind"] == "frame" else ""}.',
             f'The memory it gives back: {back:,} B (width times height times four). The painter stretches a run along every box it lays, as it did before.']
-    height = PAD + 50 + 30 * (len(head) - 1) + GAP + 28 + files_h + GAP * 2 + len(rows) * (28 + 28 + 28 + 26 + CUT[1] + GAP * 2) + 30 * 4 + PAD
+    height = PAD + 50 + 30 * (len(head) - 1) + GAP + 28 + files_h + GAP * 2 + len(rows) * (28 + 28 + 28 + 28 + 26 + CUT[1] + GAP * 2) + 30 * 4 + PAD
     sheet = Image.new('RGB', (width, height), GROUND)
     draw = ImageDraw.Draw(sheet)
     y = PAD
@@ -156,11 +181,13 @@ def main(argv):
     plate.paste(short, (whole.width + GAP * 3, 0), short)
     sheet.paste(plate, (PAD, y))
     y += files_h + GAP * 2
-    for line, rule, where, a, b, diff in rows:
+    for line, rule, rule2, where, a, b, diff in rows:
         draw.line((PAD, y - GAP // 2, width - PAD, y - GAP // 2), fill=RULE)
         draw.text((PAD, y), line, font=f_small, fill=INK)
         y += 28
         draw.text((PAD, y), rule, font=f_small, fill=INK)
+        y += 28
+        draw.text((PAD, y), rule2, font=f_small, fill=INK)
         y += 28
         draw.text((PAD, y), where, font=f_small, fill=SOFT)
         y += 28
@@ -172,7 +199,8 @@ def main(argv):
         y += CUT[1] + GAP * 2
     foot = [f'The moment: {moment}, the game\'s own page served from the source, main {main_sha}. The field\'s two numbers (damage number, mount health bar) are left out of both stills.',
             'MEASURED by this script before the sheet was written: ' + '; '.join(f'{s[0]} {s[1]:,} px' for s in says) + f' differ. The least: {min(says, key=lambda s: s[1])[0]}.',
-            f'BY THE RULE OF 5:47 AM, the four windows together: {sum(s[3] for s in says):,} px differ by more than {BOUND} levels; on a word {sum(s[4][0] for s in says):,} px differ ({sum(s[4][1] for s in says):,} by more than {SMALL} levels); on a picture or a pip {sum(s[5][0] for s in says):,} ({sum(s[5][1] for s in says):,}).',
+            f'BY THE RULE OF 5:47 AM, the four windows together: {sum(s[3] for s in says):,} px differ by more than {BOUND} levels; on a word {sum(s[4][0] for s in says):,} px differ ({sum(s[4][1] for s in says):,} by more than {SMALL} levels); in the box of a picture or a pip {sum(s[5][0] for s in says):,} ({sum(s[5][1] for s in says):,})'
+            + (f'; on a picture\'s or a pip\'s own px {sum(s[6][0] for s in says):,} ({sum(s[6][1] for s in says):,}).' if all(s[6] for s in says) else '.'),
             'Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.']
     for line in foot:
         draw.text((PAD, y), line, font=f_small, fill=SOFT)
