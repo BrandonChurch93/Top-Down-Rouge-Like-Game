@@ -1,6 +1,10 @@
 // npm run picks: one file of every pick of the build, work/PICKS.md.
 //   npm run picks              writes work/PICKS.md
-//   npm run picks -- --check   exits 1 when work/PICKS.md is not what a fresh writing gives
+//   npm run picks -- --check   exits 1 when work/PICKS.md is not what a fresh writing gives, and says what
+//                              the file holds, what the tree gives and which files differ; writes nothing
+//   any other argument         exits 2 and writes nothing (a slip of the hand is no order to write)
+// The file is the lead's: made again on main after each landing, never by an agent (kit/PROGRESS.md). So the
+// check is red on a branch that adds, moves or words a pick anew, and there it names the branch's own picks.
 // A pick is a reading made where the plan or the kit gives no line, or gives two that do not agree.
 // Each is marked in the code by the word PICK where it opens a sentence of a comment, beside the plan's
 // line it rests on: at the comment's start, after a full stop, a semicolon or a colon, or after an
@@ -166,12 +170,114 @@ export function render(files) {
   return out.join('\n');
 }
 
+export const PICKS_FILE = 'work/PICKS.md';
+
+/** A row of the file, as `render` writes it. */
+const ROW = /^- `([^`]+)` l\.(\d+): (.*)$/;
+
+/**
+ * The rows of a picks file read back: file, line and words, in the file's order.
+ * @param {string} text @returns {{ path: string, line: number, words: string }[]}
+ */
+export function rowsOf(text) {
+  const rows = [];
+  for (const l of String(text ?? '').split('\n')) {
+    const m = ROW.exec(l);
+    if (m) rows.push({ path: m[1], line: Number(m[2]), words: m[3] });
+  }
+  return rows;
+}
+
+/**
+ * A held file beside a fresh writing, row by row. A row is the same pick where its file and its words are
+ * the same: on the same line it is equal, on another line it has only moved (code was written above it).
+ * The same words twice in one file are two rows.
+ * @param {string} held @param {string} fresh
+ */
+export function compare(held, fresh) {
+  const h = rowsOf(held);
+  const f = rowsOf(fresh);
+  const count = (rows) => ({ picks: rows.length, files: new Set(rows.map((r) => r.path)).size });
+  const key = (r) => `${r.path}\n${r.words}`;
+  const left = new Map();
+  for (const r of h) { if (!left.has(key(r))) left.set(key(r), []); left.get(key(r)).push(r); }
+  let same = 0;
+  const open = [];
+  // First the rows that stand where they stood; then, of what is left, a held row of the same words is the one that moved.
+  for (const r of f) {
+    const list = left.get(key(r)) ?? [];
+    const i = list.findIndex((x) => x.line === r.line);
+    if (i >= 0) { list.splice(i, 1); same += 1; } else open.push(r);
+  }
+  let moved = 0;
+  const added = [];
+  for (const r of open) {
+    const list = left.get(key(r)) ?? [];
+    if (list.length) { list.shift(); moved += 1; } else added.push(r);
+  }
+  const byPlace = (a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : a.line - b.line);
+  const gone = [...left.values()].flat().sort(byPlace);
+  return { equal: held === fresh, held: count(h), fresh: count(f), same, moved, added: added.sort(byPlace), gone };
+}
+
+/** How many files a red line names before it counts the rest: the red stays a few lines long. */
+export const FILES_NAMED = 12;
+
+/** Rows by file, as words: `a.ts 2 (l.5, l.9), b.ts 1 (l.4) and 3 more files`. */
+function byFile(rows) {
+  const files = new Map();
+  for (const r of rows) { if (!files.has(r.path)) files.set(r.path, []); files.get(r.path).push(r.line); }
+  const all = [...files.entries()];
+  const named = all.slice(0, FILES_NAMED).map(([path, lines]) => `${path} ${lines.length} (${lines.map((n) => `l.${n}`).join(', ')})`).join(', ');
+  const rest = all.length - FILES_NAMED;
+  return rest > 0 ? `${named} and ${rest} more ${rest === 1 ? 'file' : 'files'}` : named;
+}
+
+/**
+ * What the check says: one line where the file equals a fresh writing; else what the file holds, what the
+ * tree gives, the files whose picks are not in the file or no more in the code, and whose the file is.
+ * The red is no order to write: the file is the lead's (kit/PROGRESS.md: "`work/PICKS.md` is the lead's and
+ * is made again after each landing, never by an agent").
+ * @param {string | null} held the file's text, null where there is none @param {string} fresh
+ * @returns {string[]}
+ */
+export function checkWords(held, fresh, file = PICKS_FILE) {
+  const d = compare(held ?? '', fresh);
+  const n = (c) => `${c.picks} picks in ${c.files} files`;
+  if (held === null) return [`picks: there is no ${file}; a fresh writing gives ${n(d.fresh)}`];
+  if (d.equal) return [`picks: ${file} equals a fresh writing, ${n(d.fresh)}`];
+  const out = [
+    `picks: ${file} is not what a fresh writing gives: it holds ${n(d.held)}, this tree ${n(d.fresh)}; ` +
+      `${d.same} ${d.same === 1 ? 'row' : 'rows'} equal, ${d.moved} with the same words on another line, ` +
+      `${d.added.length} in the code and not in the file (new, or worded anew), ${d.gone.length} in the file and no more in the code`,
+  ];
+  if (d.added.length) out.push(`picks: in the code and not in the file, by file: ${byFile(d.added)}`);
+  if (d.gone.length) out.push(`picks: in the file and no more in the code, by file: ${byFile(d.gone)}`);
+  if (d.moved + d.added.length + d.gone.length === 0) out.push('picks: every row is equal: the lines beside the rows differ (the first lines, a heading or a count)');
+  out.push(
+    `picks: ${file} is the lead's and is made again on main after each landing (npm run picks, a bare run), never by an agent (kit/PROGRESS.md). ` +
+      'On a branch this red names the branch\'s own picks and is not the branch\'s fault; on main it says the file was not made again since a landing',
+  );
+  return out;
+}
+
+/**
+ * The way of running the arguments ask for: none writes, `--check` alone compares. Any other argument is a
+ * fault and writes nothing: before Dec 6, 2026 every argument but `--check` wrote the file.
+ * @param {string[]} argv the arguments after the script's name
+ * @returns {{ mode: 'write' | 'check', fault?: undefined } | { mode?: undefined, fault: string }}
+ */
+export function modeOf(argv) {
+  const other = argv.filter((a) => a !== '--check');
+  if (other.length) return { fault: `picks: ${other.length === 1 ? 'an argument' : 'arguments'} this tool does not know: ${other.join(' ')}; nothing was written. A bare run writes ${PICKS_FILE}; --check compares it with a fresh writing and writes nothing` };
+  return { mode: argv.length ? 'check' : 'write' };
+}
+
 // ---------------------------------------------------------------------------------------------
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const KINDS = /\.(ts|tsx|mts|mjs|js)$/;
 const SKIP = new Set(['node_modules', 'out', 'dist', 'layouts']);
-export const PICKS_FILE = 'work/PICKS.md';
 
 function walk(dir, found) {
   for (const name of readdirSync(dir).sort()) {
@@ -204,23 +310,25 @@ export function gather(root = ROOT) {
   return files;
 }
 
-function main() {
-  const check = process.argv.includes('--check');
-  const fresh = render(gather());
-  const file = join(ROOT, PICKS_FILE);
-  const count = /^(\d+ picks in \d+ files)\.$/m.exec(fresh)?.[1] ?? '';
-  if (check) {
-    const held = existsSync(file) ? readFileSync(file, 'utf8') : '';
-    if (held !== fresh) {
-      console.log(`picks: ${PICKS_FILE} is not what a fresh writing gives (${count}). Run npm run picks.`);
-      process.exit(1);
-    }
-    console.log(`picks: ${PICKS_FILE} equals a fresh writing, ${count}`);
-    return;
+/**
+ * One run of the tool under a root (the repo's, or a folder a test made).
+ * @param {{ argv: string[], root?: string, say?: (line: string) => void }} o
+ * @returns {number} the exit code: 0; 1 where the check is red; 2 for an argument the tool does not know
+ */
+export function run({ argv, root = ROOT, say = console.log }) {
+  const asked = modeOf(argv);
+  if (asked.fault) { say(asked.fault); return 2; }
+  const fresh = render(gather(root));
+  const file = join(root, PICKS_FILE);
+  if (asked.mode === 'check') {
+    const held = existsSync(file) ? readFileSync(file, 'utf8') : null;
+    for (const line of checkWords(held, fresh)) say(line);
+    return held === fresh ? 0 : 1;
   }
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, fresh);
-  console.log(`picks: ${PICKS_FILE} written, ${count}`);
+  say(`picks: ${PICKS_FILE} written, ${/^(\d+ picks in \d+ files)\.$/m.exec(fresh)?.[1] ?? ''}`);
+  return 0;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exit(run({ argv: process.argv.slice(2) }));

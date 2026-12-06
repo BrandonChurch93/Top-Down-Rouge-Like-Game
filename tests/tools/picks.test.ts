@@ -1,9 +1,10 @@
 // The pure parts of npm run picks: which comments are picks, where each ends, and the file made of them.
 import { describe, expect, it, vi } from 'vitest';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { FOLDERS, SAMPLES, findPicks, foldersInWords, gather, groupOf, render } from '../../tools/picks.mjs';
+import * as tool from '../../tools/picks.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
@@ -205,5 +206,107 @@ describe('the folders read', () => {
     expect(foldersInWords(['a', 'b', 'c'])).toBe('`a/`, `b/` and `c/`');
     expect(foldersInWords(['a'])).toBe('`a/`');
     for (const folder of FOLDERS) expect(render([])).toContain(`\`${folder}/\``);
+  });
+});
+
+// Dec 6, 2026 (the lead's row of 12:53 AM MT): `picks --check` read exit 1 on main itself and said only
+// "is not what a fresh writing gives (2317 picks in 494 files). Run npm run picks." MEASURED that night: the
+// file on main held 703 picks in 176 files, written last at 5228ca74 (Dec 3, 5:31 AM MT) and at no landing
+// since T28; no row and no rule of the reader was at fault. The red named neither what the file held nor what
+// differed, and told whoever read it to write a file that only its keeper commits. And any argument but
+// `--check`, a slip of the hand among them, wrote the file.
+describe('the check says what differs, and a slip of the hand writes nothing', () => {
+  const made = (files: Record<string, { line: number, words: string }[]>): string => render(Object.entries(files).map(([path, picks]) => ({ path, picks })));
+  const a = { line: 5, words: 'PICK (a made-up line): a' };
+  const b = { line: 9, words: 'PICK (a made-up line): b' };
+  const c = { line: 12, words: 'PICK (a made-up line): c' };
+
+  it('reads the rows of a picks file back: file, line and words', () => {
+    expect(tool.rowsOf(made({ 'src/x.ts': [a, b], 'tools/y.mjs': [c] }))).toEqual([
+      { path: 'src/x.ts', ...a }, { path: 'src/x.ts', ...b }, { path: 'tools/y.mjs', ...c },
+    ]);
+    expect(tool.rowsOf('# Every pick of the build\n\n0 picks in 0 files.\n')).toEqual([]);
+  });
+
+  it('tells a row that only moved from one that is new and one that is gone', () => {
+    const held = made({ 'src/x.ts': [a, b], 'src/gone.ts': [c] });
+    const fresh = made({ 'src/x.ts': [a, { ...b, line: 14 }, { line: 20, words: 'PICK (a made-up line): new' }], 'tools/y.mjs': [c] });
+    const d = tool.compare(held, fresh);
+    expect(d.equal).toBe(false);
+    expect(d.held).toEqual({ picks: 3, files: 2 });
+    expect(d.fresh).toEqual({ picks: 4, files: 2 });
+    expect(d.same).toBe(1);
+    expect(d.moved).toBe(1);
+    expect(d.added.map((r: { path: string, line: number }) => `${r.path} l.${r.line}`)).toEqual(['src/x.ts l.20', 'tools/y.mjs l.12']);
+    expect(d.gone.map((r: { path: string, line: number }) => `${r.path} l.${r.line}`)).toEqual(['src/gone.ts l.12']);
+    // The same words twice in one file are two rows: one more of them is one row added, not none.
+    const twice = tool.compare(made({ 'src/x.ts': [a] }), made({ 'src/x.ts': [a, { ...a, line: 30 }] }));
+    expect([twice.same, twice.moved, twice.added.length, twice.gone.length]).toEqual([1, 0, 1, 0]);
+    expect(tool.compare(held, held)).toMatchObject({ equal: true, same: 3, moved: 0, added: [], gone: [] });
+  });
+
+  it('says in its red what the file holds, what the tree gives, and which files differ', () => {
+    const held = made({ 'src/x.ts': [a, b], 'src/gone.ts': [c] });
+    const fresh = made({ 'src/x.ts': [a, { ...b, line: 14 }, { line: 20, words: 'PICK (a made-up line): new' }], 'tools/y.mjs': [c] });
+    const words = tool.checkWords(held, fresh);
+    expect(words[0]).toBe('picks: work/PICKS.md is not what a fresh writing gives: it holds 3 picks in 2 files, this tree 4 picks in 2 files; 1 row equal, 1 with the same words on another line, 2 in the code and not in the file (new, or worded anew), 1 in the file and no more in the code');
+    expect(words[1]).toBe('picks: in the code and not in the file, by file: src/x.ts 1 (l.20), tools/y.mjs 1 (l.12)');
+    expect(words[2]).toBe('picks: in the file and no more in the code, by file: src/gone.ts 1 (l.12)');
+    // Whose the file is, in the kit's own words: the red is no order to write it.
+    expect(words[3]).toContain('kit/PROGRESS.md');
+    expect(words[3]).toContain('never by an agent');
+    expect(words.join('\n')).not.toContain('Run npm run picks');
+    // Rows that only moved: said as that, with no file named as new or gone.
+    const moved = tool.checkWords(made({ 'src/x.ts': [a] }), made({ 'src/x.ts': [{ ...a, line: 6 }] }));
+    expect(moved[0]).toContain('0 rows equal, 1 with the same words on another line, 0 in the code and not in the file (new, or worded anew), 0 in the file and no more in the code');
+    expect(moved.filter((l: string) => l.includes('by file:'))).toEqual([]);
+    // No file at all, and an equal one.
+    expect(tool.checkWords(null, fresh)[0]).toBe('picks: there is no work/PICKS.md; a fresh writing gives 4 picks in 2 files');
+    expect(tool.checkWords(fresh, fresh)).toEqual(['picks: work/PICKS.md equals a fresh writing, 4 picks in 2 files']);
+    // Many files: the first are named and the rest counted, so the red stays a few lines long.
+    const many = Object.fromEntries(Array.from({ length: tool.FILES_NAMED + 3 }, (_, i) => [`src/f${String(i).padStart(2, '0')}.ts`, [a]]));
+    expect(tool.checkWords(made({}), made(many))[1]).toMatch(new RegExp(`, src/f${String(tool.FILES_NAMED - 1).padStart(2, '0')}\\.ts 1 \\(l\\.5\\) and 3 more files$`));
+  });
+
+  it('knows its two ways of running and refuses every other argument', () => {
+    expect(tool.modeOf([])).toEqual({ mode: 'write' });
+    expect(tool.modeOf(['--check'])).toEqual({ mode: 'check' });
+    for (const slip of [['--chek'], ['check'], ['--check', '--fix'], ['-c'], ['--help']]) {
+      expect(tool.modeOf(slip).mode).toBeUndefined();
+      expect(tool.modeOf(slip).fault).toContain(slip.find((x) => x !== '--check'));
+    }
+  });
+
+  it('writes on a bare run alone: a check and a slip of the hand leave the file as it is', () => {
+    const root = mkdtempSync(join(tmpdir(), 'picks-run-'));
+    const file = join(root, tool.PICKS_FILE);
+    const said: string[] = [];
+    const run = (argv: string[]): number => { said.length = 0; return tool.run({ argv, root, say: (l: string) => said.push(l) }); };
+    try {
+      mkdirSync(join(root, 'src'), { recursive: true });
+      writeFileSync(join(root, 'src/a.ts'), '// PICK (a made-up line): a made-up reading\n');
+      // No file yet: the check is red and writes none; a slip is refused and writes none.
+      expect(run(['--check'])).toBe(1);
+      expect(said[0]).toBe('picks: there is no work/PICKS.md; a fresh writing gives 1 picks in 1 files');
+      expect(existsSync(file)).toBe(false);
+      expect(run(['--chek'])).toBe(2);
+      expect(said.join('\n')).toContain('--chek');
+      expect(said.join('\n')).toContain('nothing was written');
+      expect(existsSync(file)).toBe(false);
+      // The bare run writes; the check is then green.
+      expect(run([])).toBe(0);
+      const written = readFileSync(file, 'utf8');
+      expect(written).toContain('- `src/a.ts` l.1: PICK (a made-up line): a made-up reading');
+      expect(run(['--check'])).toBe(0);
+      expect(said).toEqual(['picks: work/PICKS.md equals a fresh writing, 1 picks in 1 files']);
+      // The code moves on: the check is red and says how, a slip is refused, and neither touches the file.
+      writeFileSync(join(root, 'src/a.ts'), '\n// PICK (a made-up line): a made-up reading\n// PICK (another): a second\n');
+      expect(run(['--check'])).toBe(1);
+      expect(said[0]).toContain('it holds 1 picks in 1 files, this tree 2 picks in 1 files; 0 rows equal, 1 with the same words on another line, 1 in the code and not in the file');
+      expect(run(['--check', '--write'])).toBe(2);
+      expect(readFileSync(file, 'utf8')).toBe(written);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
