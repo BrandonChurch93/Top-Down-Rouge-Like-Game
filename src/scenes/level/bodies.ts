@@ -438,7 +438,8 @@ export class BodyMoments {
    * to fade as before). Called once a tick BEFORE this tick's look (tick, below), while the part's memo still
    * stands; nothing is kept of a part the scene never saw alive, and a record read a second time (it stays
    * in the state for two ticks) keeps nothing more.
-   * PICKS (the order names the record, the step and `deadAt`, and no more):
+   * PICKS (game-plan/boss-cards/LA1-borderland-keep.md l.138, "the standard tilts and falls with it"; the
+   * order names the record, the step and `deadAt`, and no more):
    *  - whose kill: the body the part's memo names as its holder (Enemy.parent; the fight's body where it
    *    names none, as model.ts reads a part's boss), and, where the scene knows no holder, any body of a
    *    fight's form (FIGHT_FORMS) killed with the credit on that tick. To undo: the one condition below.

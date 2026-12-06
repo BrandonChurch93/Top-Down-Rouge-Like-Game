@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds } from '../../sim/contract/index';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, PartStand, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -267,11 +267,15 @@ export interface DrawItem {
    * state's own object, read at the picture and not kept; on a dead part (`deadAt`) the word as it stood at
    * the last tick the scene saw the part alive. Undefined on a part whose maker says nothing (its painter
    * shows it as before the word) and on every other item.
-   * PICK (the world's contract has no such word on WorldItem yet: the lead lent src/contracts/world.ts to
-   * the contract's builder for it, `stand?: { how, since, until? }`): the same name and the rules' own
-   * type, so the item is the contract's item the day the word lands. To undo: the type alone.
+   * The contract's key for it: src/contracts/world.ts, WorldItem.stand (the contract's builder's a11d416a).
+   * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.138, "the standard tilts and falls with it", names
+   * no word of a part that lay; that key's own PICK says a dead part's item carries no `stand`, "To undo: the scene keeps the last
+   * word on the dead item"; the contract's builder asked for the scene's no): the dead part keeps its last
+   * word, for a painter "keeps no memory of how it stood" and a standard that LAY on the step its boss was
+   * killed would else be drawn standing, to tilt and fall a second time. Said to the contract's builder and
+   * the lead, Dec 6, 2026. To undo: model.ts, layDead, the one line that hands it on.
    */
-  stand: PartStand | undefined;
+  stand: WorldItem['stand'];
   /**
    * kind hazard: THE LINE (kit/REQUESTS.md R123; src/contracts/world.ts, WorldItem.line; the lead's rulings
    * of Dec 4, 2026, 4:36 and 4:57 PM MT): true on a danger mark's SECOND item and on it alone, the one the
