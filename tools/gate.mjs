@@ -51,6 +51,7 @@ import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { entriesOf, gitReadList, holdBlobs, layBlobs, offTheList, tracedReads } from './lib/git-hold.mjs';
+import { endWords, freeMbOf, hostOf, hostWords, redWords } from './lib/gate-host.mjs';
 import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
@@ -1091,8 +1092,27 @@ for (const kind of RECORD_KINDS) {
 // before the lines (no line of its own: the gate's lines are the plan's), and each line then reads what was
 // got here. (The lead's ruling of Dec 5, 2026, 1:06 AM MT, (a).)
 const first = { m7: null, marks: null, listing: null, reads: /** @type {any[]} */ ([]) };
+// The host, in notes (tools/lib/gate-host.mjs; the lead's standing rules (2) and (3) and his rule of the
+// disk, held by hand alone before Dec 6, 2026): the free disk, gc.auto and the work that rides beside this
+// gate, said in the first minutes; the free disk after every step, of which the least is kept; the kind of
+// every red run of tests (a time limit alone, a full disk, otherwise). A note judges nothing and changes no
+// line, and whatever goes wrong in making one is said and costs the gate nothing.
+const hostNotes = { first: /** @type {ReturnType<typeof hostOf> | null} */ (null), least: /** @type {{ mb: number, after: string } | null} */ (null), end: /** @type {number | null} */ (null), reds: /** @type {string[]} */ ([]) };
+const redNote = (of, code, report, root, out) => {
+  let text;
+  try { text = redWords({ of, code, report, root, out, freeMb: freeMbOf(at('.')) }); } catch (e) { text = `${of}: the kind of its reds was NOT READ: ${String(e?.message ?? e).split('\n')[0]}`; }
+  hostNotes.reds.push(text);
+  console.log(`gate: (a red's kind, ${mt()}) ${text}`);
+  log.push(`===== a red's kind, ${mt()}: ${text}`);
+};
 {
   const note = (text) => { console.log(`gate: (first minutes, ${mt()}) ${text}`); log.push(`===== first minutes, ${mt()}: ${text}`); };
+  try {
+    hostNotes.first = hostOf(at('.'));
+    for (const line of hostWords(hostNotes.first)) note(line);
+  } catch (e) {
+    note(`the host: NOT READ: ${String(e?.message ?? e).split('\n')[0]}`);
+  }
   if (two) {
     // What a step reads from git by name (holdForRides: the copy of M7, the marks' roots, and the rows of
     // tools/lib/git-hold.mjs, gitReadList): each list's files that this clone did not check out, held now. A
@@ -1128,6 +1148,9 @@ function runWords(shown, argv, env = {}) {
   const r = spawnSync(argv[0], argv.slice(1), { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: two ? rideEnvOf(process.env, env) : { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0', ...env } });
   const seconds = Number(process.hrtime.bigint() - t0) / 1e9;
   log.push(`===== ${shown}: exit code ${r.status}, ${seconds.toFixed(2)} s, ${mt()}`, r.stdout ?? '', r.stderr ?? '');
+  // The free disk after the step: the least of them is said at the gate's end.
+  const mb = freeMbOf(at('.'));
+  if (mb !== null && (!hostNotes.least || mb < hostNotes.least.mb)) hostNotes.least = { mb, after: shown };
   return { code: r.status, seconds, out: ((r.stdout ?? '') + (r.stderr ?? '')).replace(/\u001b\[[0-9;]*m/g, ''), stdout: (r.stdout ?? '').replace(/\u001b\[[0-9;]*m/g, ''), stderr: (r.stderr ?? '').replace(/\u001b\[[0-9;]*m/g, '') };
 }
 const run = (script) => runWords(`npm run ${script}`, ['npm', 'run', script]);
@@ -1203,10 +1226,15 @@ let freshNote = '';
   const testRuns = two ? runsOf('tests') : null;
   const rode = testRuns ? rideOrHold('tests', testRuns) : null;
   const test = rode ? rode[0] : run('test');
+  // What the note of a red run reads: the report of the tests by name and the folder its files are named from.
+  let testReport = null;
+  let testRoot = at('.');
   if (two) {
     const report = readRecord(PHASE2.testReport);
     // A report held by a record names its files from the maker's folder, which the record carries.
     const held = handed.tests && handed.tests.faults.length === 0 ? handed.tests.record : null;
+    testReport = report;
+    if (typeof held?.root === 'string') testRoot = held.root;
     p2.tests = report && !report.fault ? testsOf(report, typeof held?.root === 'string' ? held.root : at('.')) : [];
     p2.testOut = test.out;
     const notRun = p2.tests.filter((t) => t.status !== 'passed' && t.status !== 'failed');
@@ -1232,6 +1260,9 @@ let freshNote = '';
     `${count ? `, ${count[1]} tests passed` : ''}${failedTests ? `, ${failedTests[1]} failed` : ''}); at commit ${head}` +
     `${dirty ? `, with ${dirty} uncommitted paths in the working tree (not a clean clone)` : ', working tree clean'}; ` +
     `${configFault ? `the config is not valid: ${configFault}` : approvedNote}; log out/work/gate/phase-${phase}.log`);
+  // A red run of the tests, by the kind of its reds: a note under the line, which stands as it reads. A run
+  // that was not ridden (a record that does not stand) has no exit code and no note.
+  if (typeof test.code === 'number' && test.code !== 0) redNote('npm test', test.code, testReport, testRoot, test.out);
   // The deep rides, the steps after `npm test`: one line of their own, said as soon as it is known.
   if (two) {
     const held = handed.tests && handed.tests.faults.length === 0 ? handed.tests.record : null;
@@ -1246,6 +1277,12 @@ let freshNote = '';
     });
     const read = readDeep({ steps });
     say('DEEP', read.state, read.text);
+    // Each deep ride that is red, by the kind of its reds: a note of its own under the line.
+    PHASE2.deep.forEach((D) => {
+      const n = built.indexOf(D);
+      const ran = n < 0 ? null : rode[1 + n] ?? null;
+      if (ran && typeof ran.code === 'number' && ran.code !== 0) redNote(D.command, ran.code, readRecord(D.report), typeof held?.root === 'string' ? held.root : at('.'), ran.out);
+    });
   }
 }
 
@@ -1706,9 +1743,17 @@ if (two) {
   log.push(`===== git reads, ${mt()}: ${text}`, JSON.stringify(gitReads, null, 1));
 }
 
+// ---- The host at the end: the free disk now, in the first minutes, and the least seen after a step. A note.
+{
+  hostNotes.end = freeMbOf(at('.'));
+  const text = endWords({ first: hostNotes.first?.freeMb ?? null, least: hostNotes.least, end: hostNotes.end });
+  console.log(`gate: (the end, ${mt()}) ${text}`);
+  log.push(`===== the end, ${mt()}: ${text}`);
+}
+
 mkdirSync(at('out/work/gate'), { recursive: true });
 writeFileSync(at(`out/work/gate/phase-${phase}.log`), [`gate, phase ${phase}, ${mt()}`, ...lines.map((l) => `gate: ${l.id} ${l.state} ${l.text}`), '', ...log].join('\n') + '\n');
-writeFileSync(at(`out/work/gate/phase-${phase}.json`), JSON.stringify(record({ made: mt(), phase: Number(phase), ...(phase === '0' ? {} : { dist: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256 } }), lines, ...(gitReads ? { gitReads } : {}) }), null, 2) + '\n');
+writeFileSync(at(`out/work/gate/phase-${phase}.json`), JSON.stringify(record({ made: mt(), phase: Number(phase), ...(phase === '0' ? {} : { dist: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256 } }), lines, ...(gitReads ? { gitReads } : {}), host: hostNotes }), null, 2) + '\n');
 const end = two ? summary2(lines, PHASE_WORDS[phase]) : summary(phase, lines);
 // The last line of phase 2 counts the lines the gate rode or read itself and the lines it held by a record.
 if (two) end.line = `${end.line}; ${countsWords(lines)}`;

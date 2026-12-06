@@ -72,6 +72,38 @@ clone that fetches nothing is red by it. What the trace does not see: a run held
 elsewhere), a call made with an environment of its own, and a blob read by the way by another call of git
 (`git diff`, `git grep` and the like are counted by name in the note, not read).
 
+## The host and the kind of a red
+
+Three standing rules of the lead were held by hand alone until Dec 6, 2026, and each had cost a gate: a whole
+run is alone on its machine; the disk keeps 3 GB free before a long run and `gc.auto` is 0 in the clone; a red
+by a time limit alone is named as such and run again alone, and a red with a full disk in its words is not its
+builder's. The gate now says what it can read of each, in NOTES (`tools/lib/gate-host.mjs`, its tests
+`tests/tools/gate-host.test.ts`). A note is no line: it changes no PASS and no FAIL, it is never read by
+`node tools/gate-record.mjs equal`, and whatever goes wrong in making one is said and costs the gate nothing.
+
+| Note | When | What it says |
+|---|---|---|
+| `gate: (first minutes, <clock>) the host: ...`, three of them | before the build, in every phase | the free disk at the repo's folder, loud (`UNDER`) below 3,072 MB; `gc.auto`, loud when it is not 0; the work that rides beside the gate (`NOT ALONE`, with pid, share of a core, age and words), and the load of the last minute |
+| `gate: (a red's kind, <clock>) ...` | under M1 when `npm test` is red; under DEEP for each deep ride that is red | the reds of the run's report by kind, by name: by a time limit alone (with the milliseconds), with a full disk in their words (`ENOSPC`, `No space left on device`), otherwise, with no words; what the run's print holds of the two; the free disk then; and which rule of the lead holds for it |
+| `gate: (the end, <clock>) the host at the end: ...` | before the record is written | the free disk now, in the first minutes, and the least seen after a step, with that step |
+
+What "beside" is: a process of node, npm, npx, vitest, vite, tsc, esbuild, git or a browser that is neither
+the gate, nor above it (the shell and the npm that launched it), nor under it (what it rides itself). A shell
+that waits is no work. It is read from `ps -eo pid,ppid,pcpu,etimes,args`; where that cannot be run the note
+says NOT READ.
+
+What a red by a time limit ALONE is: every red of the run's report is a test whose every error is vitest's
+"Test timed out in N ms" and nothing else. One red of another kind beside them and the note says
+`NOT ALL BY A TIME LIMIT`. A hook over its limit leaves no words in the report (its tests are skipped and its
+file is red): it stands as "with no words in the report", and the print's count names it.
+
+The same is written into the gate's record, `out/work/gate/phase-N.json`, under `host` (`first`, `least`,
+`end`, `reds`). In a gate by records the kinds are read from the record's report and print as from a run; the
+host is the host of the gate, not of the record's maker.
+
+Not read: a file that was not written and says no more than that; the disk while a step runs (only after
+it); what rode beside the gate after its first minutes.
+
 ## A gate by records
 
 The whole gate rides for hours (4 h 52 min on `d45fe8dc`, Dec 4 to 5, 2026). Five of its runs may be made
