@@ -45,9 +45,10 @@ SEEN (two sheets, before above and after below, mailed and not committed; stills
 seed 1, its first chest; each pair PROVEN different by the script, in pixels): the landing, the summary of three
 and the summary of one, in the four windows. Computer and iPad: the chest keeps the landing's size on the
 summary, the cards lie over the open lid, COLLECT stands clear. Upright phone: three items draw no chest, before
-and after (0 px differ); the landing and the summary of one stand 63 and 21 units higher than before. Sideways
-phone: its summaries hold no chest (0 px differ); the landing's chest stands 9 units lower (its box had room
-over and under the piece).
+and after (0 px differ); the landing's chest stands 59 units higher than before and the summary of one's 21
+(reckoned from the boxes and the piece's shape, not measured on the stills). Sideways phone: its summaries hold
+no chest (0 px differ); the landing's chest stands 3.5 units lower (reckoned likewise: its box had room over and
+under the piece). The computer's landing stands 14 units higher (reckoned likewise).
 NOT SEEN ON A PAGE: the open lid, the burst and the peaks. This branch's page goes from the landing to the summary
 at Skip; the show's own clock is not wired here. Those files are held by the test alone.
 
