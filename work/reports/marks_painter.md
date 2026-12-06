@@ -4,6 +4,88 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 35 (SHEETS): the Siege-Breaker Ogre's charge lane, the band as built beside the band with two chevrons (Dec 5, 2026, 10:23 PM MT)
+
+The lead, 8:05 PM MT: "Show the band as built beside the band with two chevrons at its front, at four moments of the
+tell (a quarter, a half, three quarters, the last step), the computer and the upright phone at 100 percent, on the
+palest and the darkest floor of land 1, with the Ogre standing in it. Your pick with it in one line. In T50 the
+Breakers lane stays way B and carries no word; I rule by eye after your sheet." Branch agent/world-marks-dense (the
+sheet line; it holds main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 and the facing blade's row f13b9832, whose eleven
+names the data does not hold yet). NOTHING IS WIRED: no painter calls the child.
+
+WHAT IS BUILT (red first, each a commit):
+- c84730b8: RED, tests/world/marks/band-chevrons.test.ts: 6 failed of 6 (chevrons.ts had no bandChevrons).
+- 6ec1b980: chevrons.ts `bandChevrons(card, head, dark, pale, outsetL, w, fill)`: two filled chevrons tight behind
+  the head's line of way B's band, the second behind the first as near as their surrounds let (numbers.ts, PICK 65);
+  it types no number of its own. 6 of 6. No painter calls it.
+- 9407fdf1 and this commit: dev tools only (dev/lane-lay.ts 'breaker', breaker-hand.ts, breaker-still.mjs,
+  breaker-sheet.py, pack-state.ts, pack.ts).
+
+PICK 72 (proposed, not built into the game): the Breaker's band carries the two filled chevrons at its front, as one
+front with the head's line (game-plan/ENEMIES-bosses.md l.260: the lighter fill sweeping from his feet to the far end
+"with two chevrons running along it"; their shape and their spacing are the Charger's of numbers.ts, PICK 65). Why:
+at the last step the band as built is one whole slab that says where, but not from which end; the chevrons say it
+on every moment. The plan's own word stands behind it.
+
+THE SHEETS (committed under assets-src/marks/proof/, each read by eye before the mail; every cell a part of the
+drawn window of the marks' dev page on this tree; the Ogre's picture is main bb9f84f1's; each name begins "Dusk
+Knight - the Breaker's charge lane as built and with two chevrons by hand,"):
+- "... computer, pale floor, a quarter and a half, on main bb9f84f1 - 1738x1218.png" (1,469,169 B)
+- "... computer, pale floor, three quarters and the last step, on main bb9f84f1 - 1738x1218.png" (1,442,538 B)
+- "... computer, dark floor, a quarter and a half, on main bb9f84f1 - 1738x1218.png" (1,492,813 B)
+- "... computer, dark floor, three quarters and the last step, on main bb9f84f1 - 1738x1218.png" (1,466,056 B)
+- "... upright phone, pale floor, a quarter and a half, on main bb9f84f1 - 1028x2678.png" (2,003,513 B)
+- "... upright phone, pale floor, three quarters and the last step, on main bb9f84f1 - 1028x2678.png" (1,967,529 B)
+- "... upright phone, dark floor, a quarter and a half, on main bb9f84f1 - 1028x2678.png" (2,004,054 B)
+- "... upright phone, dark floor, three quarters and the last step, on main bb9f84f1 - 1028x2678.png" (1,964,386 B)
+
+MEASURED by the sheet tool from the drawn stills (dev/breaker-sheet.py; it writes no sheet where two cells are one
+picture; a tool's figures are STATED until a test holds them):
+- The 4 cells of each sheet differ, each from each (6 pairs a sheet, 48 in all, differ.py). 4 parts hold the whole
+  picture's px at their place.
+- The px that differ between a moment's two stills (the chevrons; stills with no body) lie inside the drawn mark.
+  2 chevrons laid at every moment; 9,075 to 9,088 px on the computer (80 px a L), 13,199 to 13,210 px on the phone
+  (96.44 px a L).
+- They reach, from the lane's first end, both windows and both floors: a quarter 0.01 to 1.86 L; a half 2.14 to
+  3.99 L; three quarters 4.41 to 6.26 L; the last step 6.47 to 8.32 L. The drawn mark reaches from -0.48 to 8.46 L;
+  the rules' lane is 8.00 L long: at the last step the chevrons' point lies 0.32 L past the rules' lane, inside
+  the mark's outset.
+- The head's dark line of the band as built (the darkest place along the lane's middle against the bare floor) lies
+  0.02 to 0.09 L ahead of the chevrons' point at a quarter, a half and three quarters; at the last step no head's
+  line is found: the fill has reached the far end.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds):
+- One thing reads as another: two filled chevrons on a red slab read as a speed pad, "ride this way", as much as
+  "he comes this way"; at a quarter they sit at the head of his maul like a thing he throws.
+- One thing reads as another (the band as built): at the last step it is one whole slab with no front; a player who
+  looks up then cannot tell from which end the charge comes but by the Ogre.
+- One thing reads as another (not my part): on the phone the lane runs down the screen and the Ogre's picture looks
+  right; his picture knows two ways only.
+- Flat or plastic material: the chevrons' pale fill is one flat tone on a band that lets the floor through; on the
+  band's pale front edge the fill and the band come near in tone and the dark edge alone holds them.
+- Does not match the approved picture: the plan's two chevrons "run along" the band; a still shows a place, not the
+  run. No film was made.
+
+- Visible seam or edge (the sheet's, not the game's): at the left edge of the phone's cells a small pale tip is a
+  neighbour's picture cut by the cell (UNKNOWN which; my guess the knight's lance: the lay puts him beside the
+  lane's far end).
+
+MEASURED 10:23 to 10:25 PM MT on this tree, each alone, niced, nothing beside it on the machine:
+- tsc: exit 1, 22 errors, every one a `facing_blade_*` name that the data's SettingName does not hold yet (11 in
+  src/world/marks/facing.ts, 11 in tests/world/marks/facing-blade.test.ts); they wait for addendum 036.
+- The marks' list (tests/world/marks, tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts):
+  61 files, 58 passed, 3 failed; 1,636 tests, 1,630 passed, 6 failed, 0 skipped. The red: facing-blade.test.ts 4 and
+  marks.test.ts 1 (the row warning facing), all five on the eleven names; outside-rides.test.ts 1:
+  dev/pack-state.ts places the rider by hand for the Breaker's lay since 9407fdf1 and its row in SIGNS A's list
+  says ['bare']: the row is asked of cards_chests_builder (10:25 PM MT).
+- npm run build: exit 1, "FAIL at tsc" (the same 22).
+NOT RUN: the whole npm test. Free disk 3.0 GB.
+
+NOT SHOWN, NOT BUILT: the chevrons are laid by hand over the whole picture, so no wall, no ring wall and no body
+covers or cuts them here; Reduce Motion and the first loop of the tell are not shown; the Ogre does not move: he
+stands in his charge's tell at the lane's first end; no word on the lane (T50 carries none).
+
+
 ## MARKS 34 (SHEETS): the knight's own bar under his mount, a look of its own; rows (a) and (b) of the facing blade (Dec 5, 2026, 9:50 PM MT)
 
 The lead, 4:23 PM MT: "WANTED: a flag of paintHealth for the knights bar with a look of its own: plain ends, no gold
