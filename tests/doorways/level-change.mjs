@@ -14,7 +14,7 @@
 export const DRAWS = 4;
 export const SECONDS_AFTER = 4;
 /** The doors of the game the change is ridden by: its own controls, by their ids, and the stored ride's end that is a win. */
-export const CHANGE = Object.freeze({ next: 'run.victory.next', retry: 'run.result.retry', rideOut: 'menu.loadout.ride_out', title: 'title', titleState: 'first_ride', won: 'clear' });
+export const CHANGE = Object.freeze({ next: 'run.victory.next', continue: 'run.victory.continue', retry: 'run.result.retry', rideOut: 'menu.loadout.ride_out', title: 'title', titleState: 'first_ride', won: 'clear' });
 /** The time limit of one such ride, of its own (a ride of the real loop; the lead's rule of T37: at least 240,000 ms). */
 export const RIDE_MS = 600000;
 
@@ -43,7 +43,10 @@ export async function levelRide({ level, steps, seconds, title, titleState }) {
  * level; Retry: the same); the screen that follows is drawn, and its own control `rideOut` begins the ride,
  * stepped `seconds` seconds, a picture drawn after each (`to`). After every picture and every press the count
  * is read: `samples` (`at`, `screen`, `level`, `liveBytes`, `held`). `peakBytes` is the page's own peak through
- * the change, counted by the page at every texture it makes, so between two pictures too.
+ * the change, counted by the page at every texture it makes, so between two pictures too. `offered` are the
+ * ids of the result's own controls.
+ * A ROAD THAT LEAVES THE LAND (a lord's Victory offers no Next: its Continue leads to the World map) is ridden
+ * with `rideOut` null: nothing is pressed after the screen that follows, and `to` is null.
  */
 export async function changeRide({ file, back, press, rideOut, steps, seconds, draws }) {
   try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
@@ -59,14 +62,18 @@ export async function changeRide({ file, back, press, rideOut, steps, seconds, d
     m.peakBytes = m.liveBytes;
     s.toTick(file.steps);
     const result = await drawn('the result', draws);
+    // What the result offers, by the ids of its own controls (a lord's Victory offers no Next).
+    const offered = (g.controls() ?? []).map((c) => c.id);
     g.core.setPlayback(false);
     const pressed = g.pressControl(press);
     read(`${press} pressed`);
     const after = await drawn(`after ${press}`, draws);
+    // A road that leaves the land (a lord's Victory and its Continue) has no ride after it: `rideOut` null.
+    if (rideOut === null) return { from, to: null, samples, peakBytes: m.peakBytes, result: result?.screen ?? null, after: after?.screen ?? null, offered, pressed, rode: null, runStands: g.state() !== null };
     const rode = g.pressControl(rideOut);
     read(`${rideOut} pressed`);
     let to = null;
     for (let i = 0; i < seconds; i++) { g.advance(steps); to = await drawn(`the ride begun, second ${i + 1}`, 1); }
-    return { from, to, samples, peakBytes: m.peakBytes, result: result?.screen ?? null, after: after?.screen ?? null, pressed, rode, runStands: g.state() !== null };
+    return { from, to, samples, peakBytes: m.peakBytes, result: result?.screen ?? null, after: after?.screen ?? null, offered, pressed, rode, runStands: g.state() !== null };
   } catch (e) { return { fault: String(e.message ?? e), samples }; }
 }

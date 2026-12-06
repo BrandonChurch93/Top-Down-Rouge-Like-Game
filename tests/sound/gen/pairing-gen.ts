@@ -238,6 +238,14 @@ const SIGNATURE_NAMES: ReadonlySet<string> = new Set(
   levels.flatMap((land) => land.bosses.map((boss) => boss['Signature']?.raw.split(':')[0]!.trim()).filter((name): name is string => !!name)),
 );
 
+/** The signature of a boss by its name and its land (src/data/levels.json, the words before the colon of the cell). */
+function signatureOf(name: string, land: number): string | undefined {
+  return levels.find((of) => of.number === land)?.bosses.find((boss) => boss['Name']?.raw.replace(/\s*\(.*$/, '') === name)?.['Signature']?.raw.split(':')[0]!.trim();
+}
+
+/** A row of a landing that is not the landing of the kit card it names (B221). */
+const NOT_THE_STOMP = /\bnot the landing of the stomp itself\b/;
+
 /** The signature a row names first, before a bracket that holds the rest ("Sun-Mirror Flank (third shot of M2)"). */
 function signatureFirst(tail: string): string | undefined {
   const named = /^([^,(]+)\(/.exec(tail.split(':')[0]!);
@@ -497,7 +505,11 @@ export function makePairing(): Made {
         out = each('enemyKilled.weapon', weaponsOf(word));
       } else if (/^A blow is turned/.test(name)) out = each('enemyHit.guarded', memberBodies(id));
       else if (/travels under the ground/.test(name)) out = each('enemyBeat', orAny(memberBodies(id)), ['under']);
-      else if (/^Split on a fall/.test(name)) out = each('enemyKilled.body', memberBodies(id));
+      // HIS RULING (the lead's mail of Dec 5, 2026, 7:03 AM MT: "E076 and E077 hang on enemyBeat body|split in the
+      // datas table"): the rules say a Splitter's split as a beat of the body, in the tick of its fall and before it
+      // (src/sim/enemies/splitter.ts, `died`). The young carry the body's name, so a line on the fall would sound at
+      // each of theirs too; the split is said once, by the body that splits.
+      else if (/^Split on a fall/.test(name)) out = each('enemyBeat', memberBodies(id), ['split']);
       // PICK (game-plan/SOUND.md l.474, E087: "A banner bearer falls and its links snap | Every link from the bearer
       // to its pack breaks, then the bearer falls"; l.1906 names ten members, six bearers and four rallies with their
       // elite in brackets; game-plan/sound/coverage.tsv l.1530 to l.1534, row ELB:9, "rally links break", by
@@ -564,6 +576,16 @@ export function makePairing(): Made {
           // is said at every one, so this too is the body's own beat, keyed by the cue's id (the PICK below).
           loose.push(id);
           out = [pair('bossBeat', key(body.id, id))];
+        } else if (strike && NOT_THE_STOMP.test(when)) {
+          // HIS RULING (the lead's mails of Dec 5, 2026, 11:19 AM and 1:19 PM MT, "B221 as you read it"; the row's own
+          // words, game-plan/sound/cues.tsv l.533: "the landing of the three falling ice chunks at the end of their
+          // own 1.0 s Landing rings, after the B3 wave has passed; not the landing of the stomp itself"). The kit card
+          // the row names says when, not whose landing: the rules lay a chunk's ring under the name of the boss's
+          // signature (src/sim/boss/breaker-la5.ts, `struck`) and say its strike there; nothing else goes by that
+          // name as an attack (the signature's own start is a moment of the boss).
+          const signature = signatureOf(card, Number(m[2]));
+          if (!signature) throw new Error(`${id}: "${card}" of LA${m[2]} has no signature in the data`);
+          out = [pair('attackBeat', key(body.id, signature, 'strike'))];
         } else if (tell) out = each('attackBeat', attacksIn(tell[1]!).map((a) => key(body.id, a)), ['tell']);
         else if (strike) out = each('attackBeat', attacksIn(strike[2]!).map((a) => key(body.id, a)), ['strike']);
         else if (recovery) out = each('attackBeat', attacksIn(recovery[1]!).map((a) => key(body.id, a)), ['recovery']);

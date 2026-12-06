@@ -288,6 +288,10 @@ export function leaveSnag(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec)
     ownerId: e.id, owner: 'enemies', attack: SNAG_RULE, class: NEUTRAL_CLASS, phase: 'tell',
     shape: { kind: 'circle', x: at.x, y: at.y, r }, liveAt, endAt: liveAt + ctx.ticks(times.live), once: false, raw: 0,
     effect: 'slow', share: ctx.data.number('BriarSpeedShare'), card: SNAGS,
+    // The word of lingering ground (the lead's rulings of Dec 5, 2026, 7:12 and 7:14 AM MT, "the maker of
+    // the hazard writes the word"; the contract's DANGER_MARK_KINDS: "a patch that slows carries it beside
+    // its effect"): the snag's own disc, from the tick it is laid. No Hazard.group: it is its cast alone.
+    mark: { kind: 'patch', shape: { kind: 'circle', x: at.x, y: at.y, r }, from: state.clock.tick },
     own: { hand: SNAG, stays: true },
   });
 }
@@ -428,6 +432,9 @@ export function leaveBile(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec,
     ownerId: e.id, owner: 'enemies', attack: BILE_RULE, class: cls, phase: 'tell',
     shape: { kind: 'circle', x: at.x, y: at.y, r: m.radius }, liveAt, endAt: liveAt + ctx.ticks(m.live), once: true, raw: host.raw(cls),
     tellAt, card: BILE,
+    // The word of lingering ground (the same rulings): the ring's own disc, from the tick its tell begins
+    // (`tellAt`: it is laid before that, "after parent damage ends", l.551). No Hazard.group.
+    mark: { kind: 'patch', shape: { kind: 'circle', x: at.x, y: at.y, r: m.radius }, from: tellAt },
     own: { hand: BILE_POOL, stays: true },
   });
 }
