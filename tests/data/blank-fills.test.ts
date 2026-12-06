@@ -20,7 +20,7 @@ import catalogueData from '../../src/data/catalogue.json';
 import relicsData from '../../src/data/relics.json';
 import levelsData from '../../src/data/levels.json';
 import viewsData from '../../src/data/views.json';
-import settingsData from '../../src/data/settings.json';
+import { firstBuyFills, mixedCase } from './first-buy-fills';
 
 type Room = { widthPt: number; sizePt: number; lines: number };
 type At = { file: string; line: number; room?: Room; fills?: string; filledFrom?: string; source?: string };
@@ -32,7 +32,6 @@ const groups = (catalogueData as unknown as { groups: Record<string, { items: Re
 const relics = (relicsData as unknown as { items: Record<string, { name: string }> }).items;
 const lands = (levelsData as unknown as { lands: { name: string }[] }).lands;
 const classWords = (viewsData as unknown as { bestiaryClasses: { entries: Record<string, Record<string, string>> } }).bestiaryClasses.entries;
-const settings = settingsData as unknown as Record<string, unknown>;
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file names its own time limit.
 const READS_CARRIED_FILES_MS = 60_000;
 
@@ -48,7 +47,7 @@ const caps = (list: string[]): string[] => list.map((w) => w.toUpperCase());
 const ARMOURY = (g: string) => g.startsWith('Armoury and build IDs');
 const STORE = (g: string) => g.startsWith('Store and Outfitter / ');
 const BODIES = (g: string) => /^Bestiary \/ LA\d+: /.test(g);
-const NAME = 'Shown name', EVOLVED = 'Evolved name', KIND = 'Kind and role', PARENTS = 'Parent IDs', OPENED = 'Opened by', PRICE = 'Price (gold)';
+const NAME = 'Shown name', EVOLVED = 'Evolved name', KIND = 'Kind and role', PARENTS = 'Parent IDs';
 
 /** The kinds of a body a blank's row names before the word "name" ("Boss, giant, Runner or lord name ..."), in small letters. */
 function kindsNamed(blank: string): string[] {
@@ -80,23 +79,6 @@ function fusionPairs(): [string, string][] {
     if (names.length !== 2 || names.some((n) => n === undefined)) throw new Error(`the parents "${ids.join(', ')}" of a fusion are not two weapons of the armoury`);
     return names as [string, string];
   });
-}
-/**
- * What the first defeat's gold can buy (the row `{upgrade}`: "an upgrade kind or a starter"). A kind: a string of
- * the Upgrades whose last part is the name of a setting of the kind's price (`up_<kind>`). A starter: a weapon of
- * the Store whose cell "Opened by" holds the last word of the row's own pair, and whose price is not nothing (a
- * weapon owned from the start is bought by no gold). The row says the name stands in mixed case and the kinds'
- * names are written in capitals: the model counts letters, and the sentence is not wholly in capitals, so the
- * case of the fill changes no fit (the clause of the fit holds that the sentence is so).
- */
-function buyable(): string[] {
-  const said = prov['{upgrade}']?.filledFrom ?? '';
-  const m = /\ban upgrade kind or a ([a-z]+)\b/.exec(said);
-  if (m === null) throw new Error(`{upgrade}: its row in the plan's table of blanks no longer reads "an upgrade kind or a <word>": "${said}"`);
-  const kinds = Object.keys(strings).filter((k) => { const last = /^menu\.upgrades\.(up_[a-z_]+)$/.exec(k)?.[1]; return last !== undefined && Object.hasOwn(settings, last); }).map((k) => strings[k]!);
-  const starters = column((g) => STORE(g), NAME, (r) => new RegExp(`\\b${m[1]!}\\b`, 'i').test(r[OPENED]?.raw ?? '') && Number((r[PRICE]?.raw ?? '').replaceAll(',', '')) > 0);
-  if (kinds.length < 2 || starters.length < 2) throw new Error(`{upgrade}: ${kinds.length} kinds of upgrade and ${starters.length} starters to buy were read from the data`);
-  return uniq([...kinds, ...starters]);
 }
 const relicNames = (): string[] => Object.values(relics).map((r) => r.name);
 const items = (): string[] => uniq([...weapons(), ...relicNames(), ...looks()]);
@@ -144,7 +126,9 @@ const FAMILY: Record<string, () => string[]> = {
     return uniq([...baseBosses(), ...baseBosses().map((b) => one(dread[0]!, 'base_boss', b))]); },
   // "A Bestiary class word in capitals, for the capitals lines ...": the three words of every entry of the Bestiary
   class_caps: () => uniq(Object.values(classWords).flatMap((e) => Object.values(e))),
-  upgrade: buyable,
+  // "A thing the first defeat's gold can buy: an upgrade kind or a starter" (./first-buy-fills): as the data writes
+  // each name and in mixed case, which the row asks for
+  upgrade: () => uniq([...firstBuyFills(), ...firstBuyFills().map(mixedCase)]),
   lord: lords,
   // "A mount's state ...": the keys the row names in code marks; one of them holds the lord
   state: () => keysIn(prov['{state}']?.filledFrom ?? '').flatMap((k) => (strings[k] ?? '').includes('{lord}') ? lords().map((l) => one(k, 'lord', l)) : [strings[k] ?? '']),

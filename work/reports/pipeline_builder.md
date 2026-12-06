@@ -2,6 +2,29 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 12:59 PM MT: DV-T54e, the first defeat's hint measured in the Defeat layouts with every thing the gold can buy (the lead's order of 12:56 PM). No data moves.
+
+THE LEAD, 12:56 PM: the hint is built for T54 by the second helper (results) with the apps builder; my part: "every fill is proven to fit its line in the ... Defeat layouts before he shows it; name him the longest fill in px for each of the four windows."
+
+WHAT IS NEW.
+- tests/data/first-buy-fills.ts: the one place of the family (`firstBuyFills`, `upgradeKindNames`, `buyableStarterNames`, `firstBuyHintKey`, `mixedCase`), read from the data; tests/data/blank-fills.test.ts reads it now and fills `{upgrade}` as the data writes each name and in mixed case. Whoever shows the hint can read the same list.
+- tests/data/first-buy-hint-fit.test.ts (1 test, 60,000 ms named): in every Defeat layout that holds the hint, every fill in mixed case fits the hint's own box, by the screens' own measure (tests/ui/fit/measure.ts `judge` and walk.ts, read and not changed; the widths of src/ui/face-widths.json). It prints, a layout, what takes most.
+
+RED FIRST, 12:57:56 PM: the test first asked the names as the data writes them too, and went red on 10 fills: `ATTACK SPEED` and `PICKUP RANGE` in capitals take a second line where the box holds one, in 5 of the 12 layouts (computer at all three Text sizes, iPad and sideways phone at Text size 1). In mixed case all fit. The test now holds the mixed case (the plan's word, game-plan/GAME-PLAN-text.md l.79) and prints the misses of the capitals.
+
+MEASURED (the test's print; the test holds the fit, the figures are its print), the sentence with the fill that takes most, in mixed case, at Text size 1, px of the layout's own window:
+- computer: "Knight's Lance", 1 line, 408.0 px in a room of 410.5 by 31.5 (size 26).
+- iPad: "Knight's Lance", 1 line, 282.5 px in 285.0 by 22.0 (size 18).
+- sideways phone: "Knight's Lance", 1 line, 219.7 px in 221.5 by 17.0 (size 14).
+- upright phone: "Knight's Lance", 1 line, 219.7 px in 323.0 by 17.0 (size 14).
+At Text size 1.25 and 1.5: computer 510.0 in 513.0 and 612.0 in 615.0, one line; iPad, sideways phone two lines (widest line 279.9 and 317.4 of 332.0; 217.7 and 246.9 of 257.5); upright phone one line 274.6 of 323.0, then two lines 261.2 of 323.0.
+
+TWO THINGS FOR THE ONE WHO SHOWS IT (MEASURED by reading):
+- 12 layouts hold the hint, not nine (my count of 12:52 PM was a list cut short: my fault): the moment defeat_standard at four windows and three Text sizes. The moments defeat_boss_ring and defeat_weapon_revealed hold no element of the hint, in the game and in the plan's composed screens alike; a first defeat inside a boss's ring has no place for it.
+- each layout's sample fill is `MIGHT`, in capitals; by the row of the blank the name stands in mixed case. The data holds a kind's name in capitals alone (`menu.upgrades.up_<kind>`); `mixedCase` of first-buy-fills.ts is a rule of a test, not a word of the plan. Asked of the lead with my pick (mixed case, by a rule of the lead's or a row of mine).
+
+MEASURED, alone (nothing beside it), 12:58:37 to 12:59:27 PM: data:check 0; plan-values 0; tsc 0; tests/data + engine-math + no-clock 81 files, 377 passed, 0 failed, 0 skipped; build 0. NOT RUN: `npm run data` (no file of the pipeline or of the data changed), whole npm test, page check.
+
 ## Dec 6, 2026, 12:55 PM MT: DV-T54d, a test alone (no data moves): `{upgrade}` and `{class_caps}` have families; a blank without one is found, not named. And a thing of the first ten minutes said to the lead.
 
 A THING OF THE FIRST TEN MINUTES, mailed to the lead in one line at 12:52 PM. MEASURED on main 7e5612b0 by reading: the first defeat's hint `run.defeat.first_buy_hint` ("Your gold can buy {upgrade}.") is hidden always. src/ui/binders/results.ts l.599 to l.600: "The hint of the first buy names an upgrade of the shop: no shop in Phase 1, no hint." then `el.hidden = true` for every element of the key; no other file under src/ui or src/app names the key or fills `upgrade`; the same file's next lines say UPGRADES is live. The plan: game-plan/GAME-PLAN-text.md l.326 ("First defeat only, on its own line beside `UPGRADES` and outside the button's plate (LR318); the build names a rank or a starter the wallet really covers"); game-plan/SCREENS-run.md l.1358; game-plan/SCREENS-menus.md l.553. The nine Defeat layouts carry the element. My words list did not catch it: the key stands in a carried layout and the binder hides it. NOT READ: the T53 heads. Owner as I read it: the second helper (results), with the apps builder for what the wallet covers.
