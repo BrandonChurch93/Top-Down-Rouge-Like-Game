@@ -1051,12 +1051,12 @@ export const RING_STONE_BOUNCE = 'stoneBounce';
  * LIFT for a pose that stands fewer than 20 steps: the bar keeps its place and is drawn over the weapon. (b)
  * A lift for a pose of 20 steps or more is kept (the Ogre's raised club was the fault it cures), and it
  * EASES: up over 8 steps, down over 8 steps, never in one step; the frozen body's lift the same").
- * The two counts are the ruling's own, in steps of the rules; they are no row of the plan and no setting of
- * the data yet (asked of the lead by mail: two settings to read them from). PICK until then: named here,
- * once each. To undo: read them from the data.
+ * The two counts are the ruling's own, in steps of the rules, read from the data by their names
+ * (kit/addenda/039; the settings `bar_lift_pose_steps` and `bar_lift_ease_steps`, in the data since round
+ * T52; the data builder's row of Dec 6, 2026, 11:23 AM MT). The PICK that typed them here is gone.
  */
-export const BAR_LIFT_POSE_STEPS = 20;
-export const BAR_LIFT_EASE_STEPS = 8;
+export const BAR_LIFT_POSE_STEPS = settingNumber('bar_lift_pose_steps');
+export const BAR_LIFT_EASE_STEPS = settingNumber('bar_lift_ease_steps');
 
 /**
  * The role word of a lord's fight (src/sim/contract/types.ts, BossFight.role: "a lord fills 'lord'"; the
