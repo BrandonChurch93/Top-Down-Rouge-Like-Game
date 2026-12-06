@@ -1,4 +1,4 @@
-// node tests/app/title-line-measure.mjs dist=<folder of a built site> [rate=<bytes a second>] [runs=<n>] [tag=<word>] [ride=1] [rtt=<ms>] [store=1]
+// node tests/app/title-line-measure.mjs dist=<folder of a built site> [rate=<bytes a second>] [runs=<n>] [tag=<word>] [ride=1] [rtt=<ms>] [store=1] [read=<ms>] [shot=<folder>]
 // A MEASURE, not a test (the lead's order of Dec 6, 2026, 5:09 AM MT): the Title's seconds on a HELD LINE, for a
 // built site given by its folder (so two builds are read by one command), in the four windows as their
 // devices have them (the family's reference window in pt at its px a pt, touch where the family is touch:
@@ -12,7 +12,7 @@
 // in the step it stood in (ASK_STEP_MS before it or later): what the page begins when its first screen stands.
 // It judges nothing: it prints lines that begin `title-line:` and, last, one line of JSON.
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { launch } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
@@ -28,6 +28,11 @@ const RIDE = arg('ride') === '1';
 /** The round trip added to each answer, in ms, and whether the browser may keep the answers: the measure's own. */
 const RTT_MS = Number(arg('rtt', '0'));
 const KEPT = arg('store') === '1' ? 'public, max-age=600' : 'no-store';
+/** `read=<ms>`: with `ride=1`, the Title is read that long before RIDE is pressed (a player reads a title). */
+const READ_MS = Number(arg('read', '0'));
+/** `shot=<folder>`: with `ride=1`, the page as it is seen SHOT_MS after the press is written there, one a window of run 1. */
+const SHOT = arg('shot');
+const SHOT_MS = 3000;
 const STAND_MS = 600000;
 const ASK_STEP_MS = 100;
 if (!existsSync(join(dir, 'index.html'))) { console.log(`title-line: no built site at ${dir}`); process.exit(1); }
@@ -120,8 +125,14 @@ try {
         });
         if (at === null) console.log(`title-line: ${TAG}: run ${run}: ${name}: RIDE is not on the Title`);
         else {
+          if (READ_MS > 0) await page.waitForTimeout(READ_MS);
           const pressed = Date.now();
           await page.mouse.click(at.x, at.y);
+          if (SHOT !== null && run === 1) {
+            await page.waitForTimeout(SHOT_MS);
+            mkdirSync(SHOT, { recursive: true });
+            await page.screenshot({ path: join(SHOT, `${TAG}--${RATE}--${name}--${SHOT_MS}ms-after-press.png`) }).catch(() => undefined);
+          }
           const rode = await page.evaluate(async (patience) => {
             const until = Date.now() + patience;
             let state = null;
@@ -139,7 +150,12 @@ try {
           const inWait = all.filter((r) => r.done !== null && r.done > pressed && r.done <= end);
           const late = rode.state === null ? [] : all.filter((r) => r.asked > rode.state && folderOf(r.path) === 'ui');
           const twice = all.filter((r, i) => all.findIndex((o) => o.path === r.path) !== i);
-          const rideLine = { tag: TAG, rate: RATE, run, window: name, ride: true, stateMs: rode.state === null ? null : rode.state - pressed, stepMs: rode.step === null ? null : rode.step - pressed, come: inWait.length, comeBytes: sum(inWait), uiAfterState: late.length, twice: twice.length, twiceBytes: sum(twice), kit: rode.kit ?? null };
+          // Each folder's files against the Title's stand: when its first was asked, when its last came (ms), how many twice.
+          const folders = {};
+          for (const r of all) { const f = folderOf(r.path); const o = (folders[f] ??= { files: 0, bytes: 0, firstAsked: null, lastCome: null, open: 0 }); o.files += 1; o.bytes += r.bytes; o.firstAsked = Math.min(o.firstAsked ?? Infinity, r.asked - stood.at); if (r.done === null) o.open += 1; else o.lastCome = Math.max(o.lastCome ?? -Infinity, r.done - stood.at); }
+          const byPress = all.filter((r) => r.done !== null && r.done <= pressed);
+          console.log(`title-line: ${TAG}: run ${run}: ${name}: read ${READ_MS} ms: the press came ${pressed - stood.at} ms after the Title stood; come by the press ${byPress.length} files, ${sum(byPress)} B; by folder against the stand ${JSON.stringify(folders)}`);
+          const rideLine = { tag: TAG, rate: RATE, run, window: name, ride: true, stateMs: rode.state === null ? null : rode.state - pressed, stepMs: rode.step === null ? null : rode.step - pressed, come: inWait.length, comeBytes: sum(inWait), uiAfterState: late.length, twice: twice.length, twiceBytes: sum(twice), kit: rode.kit ?? null, readMs: READ_MS, pressAfterStandMs: pressed - stood.at, folders };
           table.push(rideLine);
           console.log(`title-line: ${TAG}: run ${run}: ${name}: RIDE pressed by the pointer: the ride's state stood after ${rideLine.stateMs} ms, its first step after ${rideLine.stepMs} ms${rode.step === null ? ` (NOT REACHED; laid ${rode.laid}${rode.fault ? `; ${rode.fault}` : ''})` : ''}; come in that wait ${rideLine.come} files, ${rideLine.comeBytes} B; files of assets/ui asked after the state stood ${late.length}${late.length ? ` (${late.slice(0, 3).map((r) => r.path.split('/').pop()).join(', ')} ...)` : ''}; files asked twice ${twice.length}, ${rideLine.twiceBytes} B${twice.length ? ` (${[...new Set(twice.map((r) => folderOf(r.path)))].join(', ')})` : ''}; the kit ${JSON.stringify(rode.kit ?? null)}; faults ${faults.length}`);
         }
