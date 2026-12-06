@@ -1,5 +1,66 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 39, on the trial head trial/t50 b3531f06 (which holds main 054cb0ea): a flood of gems is one sound (Dec 6, 2026; written 2:04 AM MT)
+
+The order. The lead, 1:37 AM MT: "name your seat's next row from your own list and begin it at once on the
+trial head trial/t50 b3531f0640d31f2642c75d8a277eb87457a5992a if it touches no file another seat holds ... No
+whole npm test by you: the round's whole test runs on four readers' machines." My line, 1:37 AM MT: "a flood of
+gems is one sound" (game-plan/SOUND.md l.170), which the budget of SOUND 36 left unheld; its ONE sha by 2:45 AM.
+
+Commits over the section below (19b78267): 8ea12ca9 (the merge of trial/t50 b3531f06; a merge, no rebase, no
+force), 993c6078 (RED: 7 of 38 fail by a seam, tsc 0), 7e18efcf (GREEN), and this report. Files:
+src/sound/budget.ts, src/sound/engine.ts, tests/sound/budget.test.ts. No file of another owner;
+src/data/MANIFEST.json not moved; no list of the sounds moved; no number typed.
+
+WHAT IT HOLDS:
+- THE FLOOD IS KNOWN (budget.ts, `flood` of CueFacts): the one row of the list whose name holds the plan's own
+  words "flood of gems" (P003, "A flood of gems arrives at once", game-plan/sound/cues.tsv l.1181). No id typed.
+- THE RULE (engine.ts, `underFlood`): for as long as a voice of the flood sounds, a gem tick (P001, P002)
+  starts no voice. When the flood has played out, is cut or is taken, the ticks sound again; of two floods the
+  ticks wait for the last. A tick that sounds when the flood comes sounds on. No other sound is held by it.
+- WHERE IT IS HELD: by a budget that hands the gem ticks a second (`gemTicksPerS`), the other half of the
+  plan's sentence; a budget without it, and the engine with no budget, hold no flood, as before.
+- Seven tests (tests/sound/budget.test.ts, "a flood of gems is one sound"), each on the made budget of that
+  file and the made context; the row, the rule, its end, two floods, the tick that sounds on, the two budgets.
+
+MEASURED (each run alone on this machine, niced; nothing beside it; one log, /tmp/s39-checks.log):
+- RED 993c6078: `npx vitest run tests/sound/budget.test.ts`: 7 failed, 31 passed (38); tsc 0.
+- GREEN 7e18efcf, begun 1:38:50 AM: tsc 0. The quick list (`npx vitest run tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts`), to 1:45:43 AM: 24 files passed, 237 tests passed, 0
+  failed; 400.18 s. The test's own line: "the flood of gems: P003; the gem ticks it holds: P001 P002".
+- The deep file (`SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts`), to 2:03:16 AM: 10 passed, 1,051.83 s;
+  64 rides; deaf.json not moved (git status clean after it).
+- npm run build: 0, to 2:03:39 AM. Free disk after it: 6.0 GB.
+- The ticks of SOUND 38 on this trial head: 868 ticks, 0 say they are ticks (the key is not in T50).
+- PICK lines of src/sound and tests/sound, by one grep at both revs: 45 at 19b78267, 47 at 7e18efcf.
+
+NOT RUN: npm test whole (the lead's word of 1:37 AM). SOUND_KEPT=1 (no line and no list moved). The lists'
+tools. No sound was played and no call made: the budget is 0.
+
+UNKNOWN: how many ticks a flood silences on a real run. The engine is constructed nowhere in src (the app's
+row), the flood's file is not made, so its length is not known, and no ride of mine plays voices by the clock.
+
+STATED:
+- A probe not yet in this report and held by no test: a scratch union of f10c5b6e, DV70 846db94d, the
+  enemies' 749ade51 and the contract's c5486939 (a local branch, never pushed, deleted), 11:46 to 11:53 PM Dec
+  5: tsc 0, the quick list 24 files, 225 tests passed, tests/sound/glamour.test.ts green among them.
+- The contract's builder, 1:57 AM: the key stands as `kind?: 'status'` on enemyHit on agent/contract-t51
+  07facf73; the three senders are asked to send it in T51. I read the mail; I did not run that rev.
+- A slip of mine: my four mails to the contract's builder and the three senders were stamped 1:38 AM; the
+  clock read 1:36. Told to the lead in my mail of 1:37 AM.
+
+PICKS (2 new, both marked in the code):
+- src/sound/budget.ts (FLOOD_WORDS): the flood is the row whose name holds the plan's words, not a typed id
+  and not its lines of the pairing (a horn, a boss's death, a level cleared), which other rows share.
+- src/sound/engine.ts (underFlood): a flood lasts as long as a voice of its own cue sounds; a tick already
+  sounding sounds on; held only where the budget hands the gem ticks a second. To undo: one line.
+
+NOT DONE:
+- The cast in `isTick` (src/sound/signals.ts) goes when the contract's 07facf73 is on main: one line.
+- SOUND 38's: a part of a body and a body that is no target are not ridden in tests/sound/ticks.ts. Next.
+- The cue of the Level Up hand (R007) waits on the thirty settings of DV71 on main and the lead's word.
+- Standing: O361, O362, the gate's SOUND_DEEP step, the engine constructed nowhere in src.
+
 ## SOUND 38, on main 054cb0ea: the ticks of a Bleed and of a Burn ridden through the three senders of enemyHit, one judge over all (Dec 6, 2026; written 12:52 AM MT)
 
 The order. The lead, 12:21 AM MT: "begin now the first item of your own NOT DONE list that needs no T50 on
