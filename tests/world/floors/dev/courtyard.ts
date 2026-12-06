@@ -15,8 +15,10 @@ import type { CapRowName, Sim } from '../../../../src/sim/index';
 import { createLevelScene } from '../../../../src/scenes/level/index';
 import type { LevelView } from '../../../../src/scenes/level/view';
 import { levelId } from '../../../../src/sim/contract/data';
-import { install, lookFor, packOf } from '../../../../src/world/index';
+import type { WorldItem, WorldPainter } from '../../../../src/contracts/world';
+import { ANY, install, lookFor, packOf, register } from '../../../../src/world/index';
 import type { WorldDoor } from '../../../../src/world/index';
+import { LANDS, paintGround } from '../../../../src/world/floors/index';
 import { PARTS, PILLAR, partOf, pillarsOf, rideToCrowd, rideToward, startCourtyard } from './courtyard-ride';
 import type { Crowd, CrowdWay, Part, PillarAt, Ridden } from './courtyard-ride';
 
@@ -30,6 +32,20 @@ top.addChild(scene.root);
 scene.resize(width, height);
 let run: Sim | null = null;
 let door: WorldDoor | null = null;
+
+/**
+ * THE GROUND AS IT LAY BEFORE the paving kept off the pillars' feet (the lead's ruling of Dec 6, 2026, 5:20 AM MT;
+ * src/world/floors/layout.ts, feetOf), for the sheet that sets the two side by side from ONE ride: the game's own
+ * ground painter, handed the ground's item without the legal ground it carries. On a ground walled on all four
+ * sides that is the lay with no feet and no deck, picture for picture the lay of before
+ * (tests/world/floors/pillar-slabs.test.ts holds the painter to it). It is named for the one drawing and the
+ * game's own painter is named again after it; the run's state is read and not changed.
+ */
+const groundBefore: WorldPainter = (item, sink) => paintGround({ ...item, bounds: undefined } as WorldItem, sink);
+function laidBefore<T>(draw: () => T): T {
+  for (const land of LANDS) register('ground', land, ANY, groundBefore);
+  try { return draw(); } finally { for (const land of LANDS) register('ground', land, ANY, paintGround); }
+}
 
 function need(): Sim {
   if (!run) throw new Error('No run is started: call courtyardDev.startRun first');
@@ -107,6 +123,14 @@ const courtyardDev = {
     stage.renderer.render(top);
     finish(stage);
     return canvas.toDataURL('image/png');
+  },
+  /**
+   * The same picture with THE GROUND AS IT LAY BEFORE (groundBefore): `part` is 'whole' (the still itself) or a
+   * part of pngOf. Drawn through the door only: before it the ground is the scene's stand-in, not the floors'.
+   */
+  pngBefore(alpha: number, part: string, id: number): string {
+    if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
+    return laidBefore(() => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
   },
 };
 declare global { interface Window { courtyardDev: typeof courtyardDev } }

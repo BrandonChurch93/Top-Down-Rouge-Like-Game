@@ -15,6 +15,10 @@
 //                    the run is started at the data's own start (not at the page's bed) and rides the way of
 //                    courtyard-crowd-closer.json, a low window by the ring that way names for it. Its stills
 //                    are named ...-crowd-closer-...; it fails where the data's start is the whole window.
+//   --before         with --crowd: the same state drawn twice more with THE GROUND AS IT LAY BEFORE the paving
+//                    kept off the pillars' feet (courtyard.ts, pngBefore): the whole (...-before-whole) and the
+//                    bare field (...-before-bare), for the sheet of assets-src/floor-la1/proof_slabs.py. One
+//                    ride for the stills of both lays; the whole is drawn once more after them to the byte.
 // It packs assets-src/ into out/work/floors/assets/ first (never public/assets/). The stills go to
 // out/work/floors/courtyard/ (git ignores it), with FACTS.json: each file's sha256 and what it holds. For each
 // window: the level on its stand-ins (no pack), then through the door.
@@ -117,6 +121,15 @@ try {
         writeFileSync(at(file), bytes);
         facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, view: got.view, kind: `part: ${part}`, pillar: way.pillar, sha256: createHash('sha256').update(bytes).digest('hex') });
         console.log(`courtyard still: ${file}  ${width}x${height}  the part "${part}" of tick ${got.tick}`);
+      }
+      if (a.before) {
+        for (const part of ['whole', 'bare']) {
+          const bytes = pngBytes(await page.evaluate(([p, id]) => window.courtyardDev.pngBefore(0.5, p, id), [part, way.pillar]));
+          const file = `${OUT}/courtyard-${name}${CROWD}-before-${part}.png`;
+          writeFileSync(at(file), bytes);
+          facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, view: got.view, kind: `the ground as it lay before: ${part}`, pillar: way.pillar, sha256: createHash('sha256').update(bytes).digest('hex') });
+          console.log(`courtyard still: ${file}  ${width}x${height}  the ground as it lay before, "${part}", of tick ${got.tick}`);
+        }
       }
       const again = createHash('sha256').update(pngBytes(await page.evaluate(() => window.courtyardDev.png(0.5)))).digest('hex');
       const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');

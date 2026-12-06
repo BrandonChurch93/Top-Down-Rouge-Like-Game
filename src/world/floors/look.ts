@@ -64,6 +64,13 @@ export interface DecalKind {
   readonly cellHL?: number;
   /** True: every other row of its cells lies half a cell on along x, as the courses of a paved way do. */
   readonly bond?: boolean;
+  /**
+   * True: none of this kind lies nearer the foot of a standing solid the lay knows (layout.ts, feetOf: a Walled
+   * Courtyard's pinned pillars) than that solid's painted height, box to foot. The lead's ruling of Dec 6, 2026,
+   * 5:20 AM MT: "no loose paving slab of the pillar's stone colour is laid nearer a pillar's foot than the
+   * pillar's own height" (beside a pillar a group of slabs read as a piece fallen from it).
+   */
+  readonly offFeet?: boolean;
 }
 
 /**
@@ -78,7 +85,7 @@ export interface DecalKind {
 const WEAR_ALPHA = 0.7;
 
 /** The paving of the field (its picks: the comment over DECALS). */
-const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2 };
+const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2, offFeet: true };
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
