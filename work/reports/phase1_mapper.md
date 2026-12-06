@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## T51 HAND-IN of `agent/parts` (3:34 AM MT, Dec 6, 2026): the landed main 06f459f6 merged; 174 parts moved to built; the register's fix rides it
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- THE SHA IS THE HEAD OF `agent/parts` THAT HOLDS THIS BLOCK; the tree measured is its parent's, eb31d4d40ab0bb5f7e5fdd61fe8f6d1c1bcec29f, and this block alone is added over it.
+- ONE FETCH, whole, ended 3:29 AM MT: main 06f459f606e86668a4520d2e1f8d8023a53359e4, parents 054cb0ea and f404166a, tree 39d414a0 (MEASURED; the same as the lead's landing mail of 3:29 AM MT has them).
+- THE MERGE: e216d539, of main 06f459f6 into `agent/parts` cfc81b1c, with no conflict (`parts/PARTS.json` merged by git). Then eb31d4d4: 174 states moved from stand-in to built by `npm run parts -- --state`, on the lines my own tests printed on the merged tree and no other: icons 69, kit pieces 54, screens 20, weapon effects 11, attacks 10, bodies 8, one ground (LA1), one mount (MEASURED by a diff of the register before and after: 174 lines differ in `state` alone; by state now built 192, stand-in 2,118; 27 lines kept of parts the data no longer names).
+- IT CARRIES, from before the landing: the red test cc5a9e8d and its cure 09b2dca6 (the register's fix the data's builder named, row O1707), and two report commits.
+- MEASURED on eb31d4d4, alone on my machine, niced: my six files `tests/tools/parts*.test.ts`: 6 files, 46 passed, 0 failed, 0 skipped (before the moves: 5 files red, 6 failed, 40 passed, each red printing its line of `--state`); with `tests/tools/git-reads.test.ts`, `tests/tools/gate2.test.ts` and `tests/scenes/level/parts.test.ts`, which read the register: 9 files, 181 passed, 0 failed, 0 skipped, 17.9 s. `npx tsc --noEmit`: exit 0, 21.6 s (run on the same files, before the commit). `npm run parts -- --check`: PASS, exit 0.
+- NOT MEASURED: the whole npm test, the build, the gate, the page check. `tests/world/bodies/big/prepared.test.ts`, the giants' painter's, which reads the register too: 4 failed here on files my checkout does not hold (`assets-src/.../passed-in/*.png` are in the index and not checked out in my sparse tree): no measure of it on this machine.
+- FREE DISK: 2.9G.
+- PICKS: none new in `pipeline/parts.mjs` or the tests of this hand-in.
+- NOT DONE: the fallback's heading in `pipeline/parts.mjs` (row O1716), red first, after this hand-in; row O1708. Rev 144 of `work/OWED.md` on the landed main: being written, next.
+
 ## OWED rev 144, PREPARED AND NOT PUSHED (3:27 AM MT, Dec 6, 2026): it is the landing rev of T50 by the lead's word of 3:02 AM MT; T50 not landed
 
 - `src/data/MANIFEST.json`: NOT MOVED by me. No merge, no fetch and no whole run since rev 143; nothing of this block is in `work/OWED.md` yet.
