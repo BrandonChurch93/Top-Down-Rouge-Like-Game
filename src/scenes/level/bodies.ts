@@ -5,7 +5,7 @@
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
 import { planTable, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
-import type { Enemy, EnemyAct, EnemyPose, State } from '../../sim/contract/index';
+import type { Enemy, EnemyAct, EnemyForm, EnemyPose, State } from '../../sim/contract/index';
 import { STATUS_FROZEN } from './kinds';
 import { RATIO } from './standin-style';
 
@@ -252,6 +252,12 @@ interface Memo {
   card: string;
   aim: number;
 }
+
+/**
+ * The form of a boss's part that is a target (src/sim/contract/types.ts, EnemyForm: "a boss's part that is a
+ * target and is neither the boss nor a helper ... drawn by its `body`"): the Warlord's standing standard.
+ */
+export const PART_FORM: EnemyForm = 'part';
 
 /** The pose of a body aloft (src/sim/contract/types.ts, EnemyPose: "a Flier, a boss aloft"; its owner writes it each tick). */
 export const POSE_ALOFT: EnemyPose = 'air';

@@ -16,7 +16,7 @@ import {
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import type { BlastBody, DeadBody } from './bodies';
-import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, DEAD_ALOFT, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, laidBoxOf, laidStrongest, topOver, turnedBoxOf } from './measure';
 import type { LaidBox } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
@@ -502,6 +502,8 @@ export class SceneModel {
   private used = 0;
   private out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
+  /** The parts laid by their bosses in the picture being listed (list, partsUnder): by a part's id, the body that holds it. */
+  private readonly heldParts = new Map<number, Enemy>();
   /** The solids that stand in the picture being listed (kinds.ts, STANDING_SOLIDS): laid among the bodies, by their anchors. */
   private readonly standing: Standing[] = [];
   /** The records `standing` is filled from, kept from picture to picture: none is made anew. */
@@ -2851,8 +2853,47 @@ export class SceneModel {
     bodies.length = 0;
     const winders = this.winders;
     winders.length = 0;
-    for (const e of state.enemies) if (!e.gone) bodies.push(e);
-    bodies.sort((p, q) => over(p, now) - over(q, now) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
+    // A BOSS'S PART INSIDE ITS BOSS'S OWN BODY CIRCLE IS LAID RIGHT BEFORE ITS BOSS (the lead's ruling of Dec 5,
+    // 2026, 6:19 PM MT: "a boss's part that stands inside its boss's own body circle is laid right BEFORE its
+    // boss, so the boss is drawn over it; outside that circle the order is as it is today"; the fault: the
+    // rules stand the Warlord's standard on his own place, src/sim/boss/warlord.ts, plantAt, and two bodies
+    // of one height were laid by their ids, the part, made later, over him). Such a part takes its boss's
+    // height in the order and the place right before him: one key of the sort, so the order stays whole (a
+    // solid, a keg and every other body lie on one side of the pair).
+    // PICKS (the ruling says "inside its boss's own body circle" and no more; each is one condition of
+    // partsUnder, easy to undo):
+    //  - the boss of a part is the body its owner names (Enemy.parent, contract 3A3) and, where it names
+    //    none (src/sim/boss/role.ts, addPart, writes none today), the fight's body (BossFight.enemyId);
+    //  - inside: the part's own place, in the picture being listed, lies nearer the boss's than his body
+    //    radius (Enemy.radius, the circle the rules collide; the hurt circle is not read);
+    //  - only where the two lie at one level of the order (over): a boss aloft over a part on the ground, or
+    //    a part that winds up, is laid as before.
+    const heldParts = this.heldParts;
+    heldParts.clear();
+    for (const e of state.enemies) {
+      if (e.gone) continue;
+      bodies.push(e);
+      if (e.form !== PART_FORM || e.owner !== 'boss') continue;
+      const holder = e.parent ?? (fight ? fight.enemyId : undefined);
+      const boss = holder === undefined || holder === e.id ? undefined : enemyById(state, holder);
+      if (!boss || boss.gone || over(boss, now) !== over(e, now)) continue;
+      const dx = lerp(e.prev.x, e.pos.x, a) - lerp(boss.prev.x, boss.pos.x, a);
+      const dy = lerp(e.prev.y, e.pos.y, a) - lerp(boss.prev.y, boss.pos.y, a);
+      if (dx * dx + dy * dy < boss.radius * boss.radius) heldParts.set(e.id, boss);
+    }
+    if (heldParts.size === 0) bodies.sort((p, q) => over(p, now) - over(q, now) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
+    else {
+      // The same three keys, a held part's two last being its boss's: his height, and his id before his own.
+      const heightOf = (e: Enemy): number => {
+        const by = heldParts.get(e.id) ?? e;
+        return lerp(by.prev.y, by.pos.y, a);
+      };
+      bodies.sort((p, q) => {
+        const bp = heldParts.get(p.id);
+        const bq = heldParts.get(q.id);
+        return over(p, now) - over(q, now) || heightOf(p) - heightOf(q) || (bp ?? p).id - (bq ?? q).id || (bp ? 0 : 1) - (bq ? 0 : 1) || p.id - q.id;
+      });
+    }
     // The solids that stand (R93), among the bodies by their ground anchors (kinds.ts, solidAnchorY): each is
     // laid right before the first body that stands as low as its anchor or lower, so every body higher up
     // lies under it and every other over it; two solids by their anchors, then by their ids.
@@ -2944,8 +2985,10 @@ export class SceneModel {
     for (const e of bodies) {
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
-      // Before a body aloft or one that winds up, every solid left: those are the last of the order.
-      layUpTo(over(e, now) !== 0, y);
+      // Before a body aloft or one that winds up, every solid left: those are the last of the order. A part
+      // laid by its boss (heldParts) stands in the order at his height, so nothing comes between the two.
+      const holder = heldParts.get(e.id);
+      layUpTo(over(e, now) !== 0, holder ? lerp(holder.prev.y, holder.pos.y, a) : y);
       if (!seen(x, y, e.radius)) continue;
       // His status marks that lie on the ground under him (kinds.ts, STATUS_UNDER; the lead's order of Dec 5,
       // 2026, 9:03 AM MT, (1)): listed right BEFORE him, as many as the facts he carries of them; each is
