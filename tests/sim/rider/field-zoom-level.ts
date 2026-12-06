@@ -4,9 +4,9 @@
 // field builder's."; the lead's mail of Dec 5, 2026, 1:35 PM MT, (2): "through the start line, not through
 // the setting").
 //
-// THE FOUR JUDGED WINDOWS are read from the judged rides the repo carries (judged/*.json): the start of each
-// (its level, its window with the HUD's parts, its cap row) and its seed, of the seed that all four windows
-// have a ride of. THE VALUES are the rows of the data's list, fieldZoomChoices(data); a data that holds no
+// THE FOUR JUDGED WINDOWS are read from the judged rides the repo carries (judged/*.json) of the level of a
+// first Ride (JUDGED_LEVEL): the start of each (its level, its window with the HUD's parts, its cap row) and
+// its seed, of the seed that all four windows have a ride of on that level. THE VALUES are the rows of the data's list, fieldZoomChoices(data); a data that holds no
 // list yet (addendum 032 is not in src/data at this cut) rides the contract's stand-in list
 // (tests/sim/contract/field-zoom-data.ts: two closer rows and the window itself, none typed), and a data
 // that does not hold the rule's own numbers yet rides the bed's other numbers with the start at 1.00
@@ -36,7 +36,7 @@
 // No number of the game is typed here.
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { ZOOM_NONE, fieldZoomChoices } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, fieldZoomChoices, firstRideStart } from '../../../src/sim/contract/index';
 import type { CapRowName, ReplayFile, RunStart, SimData, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, stepSeconds } from '../../../src/sim/index';
 import { CHOICES, withFieldZoom } from '../contract/field-zoom-data';
@@ -56,17 +56,30 @@ export interface Judged { name: string; file: string; start: RunStart; capRow: C
 const DIR = 'judged';
 const WINDOW = /-seed-(\d+)-(.+)\.json$/;
 
-/** The judged windows: one ride a window, of the seed that every window has a ride of (the least such seed). */
+/**
+ * The level these tests mean: the level of a first Ride, the first level of the first land (LA1.1), read
+ * from the data by the contract's own start and typed nowhere. The lead's order of Dec 6, 2026, 9:08 AM MT:
+ * "JUDGED is ONE ride a window, and it is the ride of the level the test means, named by its level (LA1.1),
+ * not by what sorts first; a new judged level must not move it again."
+ */
+export const JUDGED_LEVEL = firstRideStart().level;
+
+/**
+ * The judged windows: ONE ride a window, of the level JUDGED_LEVEL (read from the ride's own start, not from
+ * its file's name), of the seed that every window has a ride of on that level (the least such seed). A
+ * judged ride of another level is not read: the repo may carry as many as it likes.
+ */
 export const JUDGED: Judged[] = (() => {
   const all = readdirSync(DIR).filter((f) => WINDOW.test(f)).sort().map((f) => {
     const m = WINDOW.exec(f)!;
     const ride = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as ReplayFile;
     return { name: m[2]!, file: `${DIR}/${f}`, start: ride.start, capRow: ride.capRow, seed: ride.seed };
-  });
+  }).filter((j) => j.start.level === JUDGED_LEVEL);
   const names = [...new Set(all.map((j) => j.name))];
   const seeds = [...new Set(all.map((j) => j.seed))].sort((a, b) => a - b);
   const seed = seeds.find((s) => names.every((n) => all.some((j) => j.name === n && j.seed === s)));
-  return all.filter((j) => j.seed === seed);
+  // One a window: were two files of one window, level and seed ever carried, the first by its name is taken.
+  return names.map((n) => all.find((j) => j.name === n && j.seed === seed)).filter((j): j is Judged => j !== undefined);
 })();
 
 /** The data the levels are ridden under: the made data's own numbers of the rule where it holds them, and its own list where it holds one. */
