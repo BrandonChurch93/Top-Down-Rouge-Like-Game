@@ -3,6 +3,133 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AL: THE KNIGHT WHO NEVER MOVES, land 1 level 1, four windows, twenty seeds (the lead's order of 7:54 AM; Dec 6, 2026, 8:27 AM MT)
+
+No number of the game moves by this, and no file of the repo but this report. Every figure is of a scratch of my
+own (out/work/t52/still.mjs, not committed: it makes a sim, so in bots/ it would owe Signs A a row): STATED until a
+test holds it. What makes me trust it: (1) run twice, the 80 rides of the standing knight at 0.75 end at the same
+second both times; (2) on the page's own seed it gives the lead's ride to the kill: seed 20261202, the upright phone,
+the start of 0.75: falls at 28.6 s with 77 kills (the lead on the hosted page: 0 of 100 at 0:28, 77 kills), and at
+1.00 after 32.9 s, the figure of kit/addenda/035 l.18.
+
+How it rides. Tree 709ba6b5 (src/ is main fe55e8f6's), the bare rider's first ride (riderStart 'none'), the view
+the app tells (barViewOf), the four windows of config/showcase.json, seeds 0 to 19, to 3:00 of the wave clock at
+most. He answers a hand by the riders' own choice of card (bestCard of bots/policy.ts: the first card of the hand in
+212 of the 250 hands of the 80 standing rides at 0.75, and in every first hand) and sends nothing else. STILL: no steering at all. CIRCLE: the stick held at half its throw, its direction once
+round in 10 s (the scratch's own two figures; no line of the plan). Two starts of the view: 0.75 (the data's
+`field_zoom_start`) and 1.00 (the view before the closer start; addendum 031: at 1.00 the rule changes nothing).
+8:11:16 to 8:21:10 AM, two commands side by side, nothing else running.
+
+### STILL, the start of 0.75 (today's data). Health is a share of 100; least / median / most of 20 seeds
+
+| Window | Fell | Time to death, s | Under 30 s | Health at 0:10 | at 0:20 | at 0:30 | First hit, s |
+|---|---|---|---|---|---|---|---|
+| computer (wide) | 20 of 20 | 23.2 / 60.9 / 82.3 | 5 | 60 / 78 / 100 | 10 / 51 / 100 | 0 / 42 / 100 | 4.0 / 5.7 / 41.9 |
+| iPad | 20 of 20 | 25.0 / 55.5 / 75.9 | 3 | 60 / 75 / 100 | 15 / 42 / 95 | 0 / 28 / 95 | 4.3 / 6.1 / 14.3 |
+| upright phone | 20 of 20 | 22.4 / 56.7 / 76.2 | 5 | 55 / 75 / 100 | 10 / 42 / 85 | 0 / 24 / 85 | 3.7 / 4.9 / 12.1 |
+| sideways phone | 20 of 20 | 20.9 / 62.8 / 79.0 | 6 | 60 / 78 / 100 | 7 / 46 / 100 | 0 / 36 / 95 | 3.7 / 5.5 / 25.6 |
+
+### STILL, the start of 1.00 (the view before the closer start)
+
+| Window | Fell | Time to death, s | Under 30 s | Health at 0:10 | at 0:20 | at 0:30 | First hit, s |
+|---|---|---|---|---|---|---|---|
+| computer (wide) | 20 of 20 | 26.8 / 64.0 / 95.6 | 1 | 65 / 85 / 100 | 15 / 53 / 100 | 0 / 32 / 100 | 4.7 / 6.6 / 33.3 |
+| iPad | 20 of 20 | 27.4 / 64.7 / 85.8 | 1 | 65 / 80 / 100 | 20 / 56 / 100 | 0 / 37 / 100 | 5.2 / 7.0 / 45.1 |
+| upright phone | 20 of 20 | 23.4 / 62.1 / 93.9 | 5 | 55 / 75 / 100 | 15 / 44 / 95 | 0 / 29 / 95 | 4.3 / 5.8 / 18.6 |
+| sideways phone | 20 of 20 | 21.8 / 58.0 / 80.6 | 4 | 60 / 85 / 100 | 5 / 51 / 100 | 0 / 30 / 95 | 4.5 / 6.2 / 29.2 |
+
+### CIRCLE (one slow circle), to 3:00
+
+| Start | Window | Fell by 3:00 | Time to death, s | Under 60 s | Health at 0:10 | at 0:20 | at 0:30 |
+|---|---|---|---|---|---|---|---|
+| 0.75 | computer (wide) | 17 of 20 | 79.8 / 135.7 / 154.8 | 0 | 90 / 95 / 100 | 80 / 90 / 100 | 70 / 90 / 100 |
+| 0.75 | iPad | 18 of 20 | 83.4 / 133.5 / 171.4 | 0 | 85 / 95 / 100 | 70 / 95 / 100 | 65 / 92 / 100 |
+| 0.75 | upright phone | 20 of 20 | 80.2 / 124.9 / 177.2 | 0 | 80 / 98 / 100 | 75 / 95 / 100 | 65 / 95 / 100 |
+| 0.75 | sideways phone | 19 of 20 | 83.2 / 133.1 / 169.0 | 0 | 85 / 95 / 100 | 75 / 95 / 100 | 70 / 95 / 100 |
+| 1.00 | computer (wide) | 18 of 20 | 94.5 / 136.3 / 166.0 | 0 | 85 / 100 / 100 | 85 / 95 / 100 | 80 / 95 / 100 |
+| 1.00 | iPad | 18 of 20 | 96.0 / 133.9 / 174.6 | 0 | 95 / 100 / 100 | 90 / 98 / 100 | 90 / 96 / 100 |
+| 1.00 | upright phone | 17 of 20 | 91.6 / 119.3 / 173.0 | 0 | 90 / 100 / 100 | 90 / 95 / 100 | 85 / 95 / 100 |
+| 1.00 | sideways phone | 18 of 20 | 88.6 / 127.0 / 179.6 | 0 | 85 / 95 / 100 | 80 / 90 / 100 | 80 / 88 / 100 |
+
+### What the figures say
+
+- THE STANDING KNIGHT FALLS IN EVERY RIDE, at both starts: 80 of 80 at 0.75 (20.9 / 60.4 / 82.3 s over the four
+  windows) and 80 of 80 at 1.00 (21.8 / 63.5 / 95.6 s). The lead's 0:28 is no rare ride: 19 of 80 fall under 30 s
+  at 0.75.
+- WHAT TAKES HIS HEALTH: the Boar Raider alone, almost. The 80 rides at 0.75 together: its touch 761 hits for 3,784
+  health and its Hook 696 hits for 3,462, each hit 5; the Gargoyle Hound's Cut-in 71 hits for 708 and its touch 103
+  for 510.
+- WHAT DECIDES HOW SOON: THE FIRST CARD. By the weapon the first hand gives him (0.75, time to death least / median
+  / most, and how many under 30 s): Censer 22.4 / 27.8 / 29.8, 8 of 8; Spiked Flail 25.6 / 30.7 / 33.3, 2 of 4; Frost
+  Horn 25.2 / 33.2 / 63.1, 2 of 8; Knight's Lance 20.9 / 54.5 / 75.8, 7 of 24; Fireball 30.6 / 51.9 / 70.7, 0 of 8;
+  Iron Bulwark 51.4 / 64.6 / 82.3, 0 of 16; Longbow 63.5 / 69.6 / 75.9, 0 of 8; Blight Curse 70.0 / 74.3 / 76.2, 0 of
+  4. The first hand opens at 5.9 to 11.5 s.
+- THE LEAD'S RIDE IS EVERY PLAYER'S FIRST RIDE (STATED, src/app/core.ts l.675: the first run begun from a screen
+  takes the seed of config/showcase.json, 20261202). On the upright phone that seed's first hand gives the Knight's
+  Lance and the second the Censer: 21 hits of 5 by the Boar Raider (13 touches, 8 Hooks), 4.5 healed, dead at 28.6 s.
+  The same seed taking the LAST card of each hand lives to 46.3 s.
+- A KNIGHT WHO RIDES AT ALL IS NOT IN DANGER IN THE FIRST HALF MINUTE: on the slow circle no ride of 160 stands under
+  65 of 100 at 0:30 and none falls before 79.8 s. (He does fall by 3:00 in 74 of 80 at 0.75 and 71 of 80 at 1.00: a
+  circle that never turns from a body is no player, and the riders' own bare rider clears 19 of 20; I read nothing
+  of the balance from it.)
+
+### Is it a drift since the closer start? Mostly NOT
+
+- At 1.00, the view the plan drew, the standing knight falls in 80 of 80 as well, and the quickest fall is as quick
+  (21.8 s for 20.9 s).
+- What the closer start does move, ride against the same ride: the fall comes sooner in 60 of 80 and later in 20,
+  by 2.6 s at the median. Dead under 30 s: 19 of 80 for 11 of 80 (Fisher's exact test p 0.155, and the 80 are 20
+  seeds in four windows, not 80 rides apart: chance is not ruled out). Dead under 60 s: 39 for 36.
+- THE ONE CLEAR MOVE IS THE FIRST HIT: it lands before 5.0 s in 26 of 80 rides at 0.75 for 7 of 80 at 1.00 (median
+  5.5 s for 6.4 s; least 3.7 s for 4.3 s). That is addendum 031's rule 9 at work (a body is born nearer the knight
+  while the view is close; kit/addenda/031 l.40) and its own UNKNOWN (l.55: whether the first seconds grow harder
+  because enemies are born nearer). Bodies in view at 0:10, median: 8 for 10: fewer in view, the same on the knight.
+
+### What the plan's own words want of the first half minute
+
+- NO GRACE AT A LEVEL'S START: no line of game-plan/ gives one. The only graces are after a hit
+  (`safety_after_hit_s` 0.50 s, BALANCE.md l.72), an elite's arrival and a summoned child's.
+- THE FIRST LESSON: `Hold to ride` fades when the player steers or after `teach_ride_caption_s` 5.0 s
+  (SCREENS-run.md l.907). The plan does not say that nothing may hit him while it stands.
+- THE FIRST WAVE: `alive_min_start` 15 alive at 0:00 and `flow_start_per_min` 40 on top (BALANCE.md l.283, l.286),
+  Swarmers only at 0:00 (l.293): the Boar Raider, Fodder, Graze, Walk, a Hook with a 0.70 s tell
+  (ENEMIES-rosters.md l.43 to l.45); `the rest keep closing and may deal ordinary touch damage`
+  (ENEMIES-behaviours.md l.76). Graze is 5 in land 1 level 1 (BALANCE.md l.936) and the knight has 100 (l.68): twenty
+  hits, and by the safety of 0.50 s no fall can come before 10 s. The plan's model has 15 alive at 0:15 and 16 at
+  0:30 (l.737); the standing knight's rides hold 10 to 12 alive there, since he kills about three a second.
+- THE FIRST CARD: the plan's 11 s, target 8 to 17 s (BALANCE.md l.736); here 5.9 to 11.5 s.
+- A KNIGHT WHO STANDS: `With no input he stands still` (GAME-PLAN-systems.md l.91), and D2: `Gives the player a real
+  choice to hold ground` (l.730). The play review is told to `stand still in a crowd to see the single hurt rhythm`
+  (ENEMIES-behaviours.md l.738). No line says how long he should last.
+- THE PRESSURE THE PLAN AIMS AT is of a rider who rides: health lost a minute 25 to 40% with no upgrades (BALANCE.md
+  l.51), and in the model no ride of 200 is lost before 5:00 (l.742 to l.749).
+
+THE READING. Today's numbers are the plan's numbers doing what they are written to do: each hit is the data's 5, the
+gap between hits the data's 0.50 s, the bodies the data's first wave. The plan never weighed a knight who stands; by
+its numbers he falls, at 1.00 as at 0.75. The closer start brings the first hit forward by about a second and not
+much else.
+
+### My pick of the cure, if one is owed (none pulled; the lead's to rule)
+
+1. FOR THE STANDING KNIGHT AS SUCH I PICK NO CURE. What would keep him up is a number of BALANCE.md (`graze`,
+   `contact_damage_interval_s`, `alive_min_start`), and no number moves on one level. D2's `real choice to hold
+   ground` (GAME-PLAN-systems.md l.730) is the one line that could be read against a fall at 0:28; it is Brandon's to
+   read.
+2. IF THE FIRST SECONDS ARE TO BE SOFTER, the reading easiest to undo is the plan's own first lesson: on a level's
+   start the knight cannot be hurt until he first steers or `teach_ride_caption_s` (5.0 s, SCREENS-run.md l.907) is
+   out, whichever comes first. It uses a setting the plan has and moves none; it takes away the 26 of 80 first hits
+   that land under 5.0 s at 0.75. It does NOT save a knight who never moves: he falls a second or two later. It is a
+   new rule (the rider's and the enemies' seats), so it wants an addendum.
+3. NOT MINE TO PICK, named for the lead: every player's first ride being one seed means every new player on a given
+   window meets the same first hand; on the upright phone it is the Knight's Lance, which strikes ahead and so does
+   least for a knight who stands.
+
+### NOT RUN
+
+- The page itself: I rode the rules by the riders' door, not the hosted page.
+- Seeds beyond 0 to 19 and the one seed 20261202 (upright phone only, four starts of the view).
+- Any tree before the closer start: 1.00 on today's tree stands for it (addendum 031: the rule changes nothing at 1.00).
+
 ## RIDERS-AK: THE T52 CUT (Dec 6, 2026, 8:12 AM MT): the rider's body rule, the campaign's door, the full-build interval, the four stored rides anew
 
 The hand-in is this commit: 709ba6b5c182b5c46af1edbec96d18753d756629 and, over it, this report alone. Every measure
