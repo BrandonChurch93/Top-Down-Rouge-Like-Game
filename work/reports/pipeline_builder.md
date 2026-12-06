@@ -22,7 +22,7 @@ The second boss roles builder means to read it by `ctx.data.number('warchief.sta
 
 - On 88c8ba80 itself: `npm run data` 4:02:13 to 4:02:47 PM, exit 0, 270 node tests pass, 0 fail, 0 settings differ. (The run of 4:01:26 to 4:02:03 PM before it was RED, 269 pass, 1 fail: my own older clause that named a colour by adding to the name; mended, see above.)
 - OVER THE SECOND HEAD OF T53 (the lead's mail of 3:35 PM), on an unpushed merge of 88c8ba80 with bb6033471442e706363891b0ad43d649b8ea8364 (local branch scratch/over-t53-second, 428b7275; the merge went clean, 1,186 paths of theirs): `npm run data` 4:05:43 to 4:06:17 PM exit 0, 270 pass, 0 fail, 0 differ, the same hash a5efab54; the own list 4:06:21 to 4:08:01 PM: data:check 0, plan-values 0, tsc 0, vitest (tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts) 84 files, 388 passed, 0 failed, 0 skipped, build 0.
-- A fault of the fetch, said once: 19 of the 1,171 blobs of the second head were not sent by a fetch by sha ("did not send all necessary objects", three tries, e.g. 064b3118 tests/sim/boss/marks-window.test.ts). I read those 19 by the raw path at bb603347 and wrote them into my clone with git hash-object -w; each hash equals the tree's. Free disk 4.5 GB after.
+- A fault of the fetch, said once: 19 of the 1,171 blobs of the second head were not sent by a fetch by sha ("did not send all necessary objects", four tries: all, the 19, and two of them alone; e.g. 064b3118 tests/sim/boss/marks-window.test.ts). I read those 19 by the raw path at bb603347 and wrote them into my clone with git hash-object -w; each hash equals the tree's. Free disk 4.5 GB after.
 
 ### THE LA1.10 ROW, CLOSED AS THE LEAD RULED AT 2:25 PM: logged NOT MET for the play review; no number moves
 
