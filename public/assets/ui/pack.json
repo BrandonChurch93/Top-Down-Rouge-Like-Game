@@ -605,8 +605,8 @@
     },
     {
       "file": "kit/chest.front.open.png",
-      "bytes": 666971,
-      "sha256": "71fc412b739789123347047c45e72baade1d1ba07090b2a6de38b2b3f30af7c9",
+      "bytes": 1008172,
+      "sha256": "bb79b77032b60b4ee0671f3d7ec35bf514c6c27315a7c3f512e0c928e06c7abc",
       "hold": "run"
     },
     {
@@ -1457,8 +1457,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 278420,
-      "sha256": "71b147b46bea645145933eaea431ae4463e46dd5e337f3b6797eda8a2cead65c"
+      "bytes": 278432,
+      "sha256": "de4557ea7333d14b7b6a8fccd27953fa680d7fc8dc1eea0d85bbf032372407ad"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1528,8 +1528,8 @@
     },
     {
       "file": "kit/section.strip.iron.webp",
-      "bytes": 281438,
-      "sha256": "88f150898d11d26433c76b752bbad91849f2b95ca9f68d3c1ad8b54873e76a5e",
+      "bytes": 425648,
+      "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16",
       "hold": "run"
     },
     {
@@ -2296,8 +2296,8 @@
       "sheet": 66,
       "x": 0,
       "y": 0,
-      "w": 653,
-      "h": 539,
+      "w": 816,
+      "h": 674,
       "from": [
         "assets-src/ui-kit/original/takes/chest_open_t1.png"
       ]
@@ -3829,8 +3829,8 @@
       "sheet": 220,
       "x": 0,
       "y": 0,
-      "w": 1523,
-      "h": 159,
+      "w": 1896,
+      "h": 198,
       "from": [
         "assets-src/ui-kit/original/section.strip.iron.webp"
       ]

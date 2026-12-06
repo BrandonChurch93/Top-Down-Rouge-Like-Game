@@ -2384,14 +2384,14 @@
     "chest.front.open": {
       "file": "kit/chest.front.open.png",
       "size": [
-        653,
-        539
+        816,
+        674
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 653,
-        "h": 539
+        "w": 816,
+        "h": 674
       },
       "kind": "piece",
       "status": "not approved",
@@ -2403,14 +2403,14 @@
           906
         ],
         "of": "assets-src/ui-kit/pieces/chest.front.open.png",
-        "scale": 0.5938189845474614,
+        "scale": 0.7428256070640177,
         "widest": {
           "window": "3840 x 2160",
-          "layout": "chest/chest_summary_one_computer",
+          "layout": "chest/chest_burst_computer",
           "how": "composed"
         },
         "before": {},
-        "says": "made of 1098 x 906 px at 653 x 539: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1098 x 906 px at 816 x 674: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/takes/chest_open_t1.png",
       "asked_by": [],
@@ -7075,32 +7075,32 @@
     "section.strip": {
       "file": "kit/section.strip.iron.webp",
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1523,
-        "h": 159
+        "w": 1896,
+        "h": 198
       },
       "kind": "plate",
       "caps": [
-        123,
-        123
+        153,
+        153
       ],
-      "run": 1277,
+      "run": 1590,
       "way": 1,
       "clear_from": [
-        81,
-        80
+        100,
+        99
       ],
       "status": "not judged",
       "face": [
-        78,
-        18,
-        78,
-        19
+        97,
+        22,
+        97,
+        24
       ],
       "narrowed": {
         "from": [
@@ -7117,10 +7117,10 @@
           214
         ],
         "of": "assets-src/ui-kit/narrow/section.strip.iron.webp",
-        "scale": 0.7429906542056075,
+        "scale": 0.9252336448598131,
         "widest": {
-          "window": "3840 x 2160",
-          "layout": "chest/chest_overflow_computer_t150",
+          "window": "2556 x 1179",
+          "layout": "chest/chest_peak_three_sideways_phone_t150",
           "how": "composed"
         },
         "before": {
@@ -7134,7 +7134,7 @@
             107
           ]
         },
-        "says": "made of 2048 x 214 px at 1523 x 159: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 2048 x 214 px at 1896 x 198: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "states": {
@@ -7185,32 +7185,32 @@
     "section.strip.iron": {
       "file": "kit/section.strip.iron.webp",
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1523,
-        "h": 159
+        "w": 1896,
+        "h": 198
       },
       "kind": "plate",
       "caps": [
-        123,
-        123
+        153,
+        153
       ],
-      "run": 1277,
+      "run": 1590,
       "way": 1,
       "clear_from": [
-        81,
-        80
+        100,
+        99
       ],
       "status": "not judged",
       "face": [
-        78,
-        18,
-        78,
-        19
+        97,
+        22,
+        97,
+        24
       ],
       "narrowed": {
         "from": [
@@ -7227,10 +7227,10 @@
           214
         ],
         "of": "assets-src/ui-kit/narrow/section.strip.iron.webp",
-        "scale": 0.7429906542056075,
+        "scale": 0.9252336448598131,
         "widest": {
-          "window": "3840 x 2160",
-          "layout": "chest/chest_overflow_computer_t150",
+          "window": "2556 x 1179",
+          "layout": "chest/chest_peak_three_sideways_phone_t150",
           "how": "composed"
         },
         "before": {
@@ -7244,7 +7244,7 @@
             107
           ]
         },
-        "says": "made of 2048 x 214 px at 1523 x 159: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 2048 x 214 px at 1896 x 198: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "hold": "run"
