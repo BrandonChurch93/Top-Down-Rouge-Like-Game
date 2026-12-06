@@ -1,16 +1,242 @@
-// The detail on demand of the Level Up hand (kit/addenda/037, rule 4). RED FIRST: nothing is drawn yet.
+// The detail on demand of the Level Up hand, its drawing (kit/addenda/037-level-up-is-a-moment.md, rule 4:
+// "Everything else a card says today stands on demand and nowhere else: `New` or `Rank {from} to {to}`, every
+// stat line, the element, the mount's line, the evolve line, a tool's dimmed reason. On demand is: the detail
+// strip [...]; and the sheet over the card, wherever a finger rests on a card for `level_up_long_press_s`, on
+// every shape. A long press never chooses, and lifting the finger closes the sheet"; point 13 of the planning's
+// mail: how the sheet is drawn is the build's). The lead's order of Dec 6, 2026, 12:16 PM MT: "the sheet drawn
+// from the fact ui.handDetail (the index of the card or the tool, or null), in your binder; he [the apps
+// builder] keeps the rest of the finger and the fact."
+//
+// The file draws and works out no rule: what a pick tells comes by the rules' own door (src/sim/cards/told.ts,
+// `cardTold`), a card's lines from the plan's (src/ui/card-lines.ts), every word by its key. It types no size:
+// each line of a sheet is set as the bound card sets its own line of that kind (the card's own pieces are the
+// patterns), and takes the room its words need by the face's own widths (src/ui/own-words.ts, `needOf`).
+import { cardTold } from '../../sim/cards/told';
 import type { CardTold } from '../../sim/cards/told';
 import type { HandCard, State } from '../../sim/contract/index';
+import { factsOf } from '../../sim/weapons/recipes';
+import { kids } from '../bind';
 import type { BindContext, Binder } from '../bind';
+import { bodyLines, partnerLine } from '../card-lines';
+import type { Line } from '../card-lines';
 import type { LayoutElement } from '../layouts';
+import { needOf } from '../own-words';
+import { hasWords } from '../words';
+import { LINES } from './stable';
 
-/** The fact the app gives of a finger at rest (the apps builder's word of Dec 6, 2026, 12:47 PM MT): the card's visible position, or the tool's own id as the layout names it, or null. */
+/**
+ * The fact the app gives of a finger at rest (the apps builder's word of Dec 6, 2026, 12:47 PM MT): `card` is
+ * the card's visible position, the same count as the moment's `chosen`; `tool` is the control's own id as the
+ * layout names it; null where no finger rests long enough or none is down.
+ */
 export type HandDetail = { card: number } | { tool: string } | null;
 
-export function handDetail(_elements: LayoutElement[], _ctx: Pick<BindContext, 'state' | 'file'>, _detail: HandDetail | undefined, _tell?: (state: State, card: HandCard) => CardTold): LayoutElement | null {
-  return null;
+const [X, Y, W, H] = [0, 1, 2, 3] as const;
+type Box = [number, number, number, number];
+const HALVES = 2;
+/** The names a hand's file gives its cards and its tools (src/ui/binders/level_up.ts, `isCard`; the files' `kind`). */
+const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ') && el.hidden !== true;
+const isTool = (el: LayoutElement): boolean => el.kind === 'tool' && el.hidden !== true;
+const TOOL = 'tool ';
+/** The words of the stage card (game-plan/GAME-PLAN-text.md l.985 on) and of a card's rank and element. */
+const STAGE_WORD = 'card.mutation.stage';
+const stageName = (id: string): string => `card.mutation.${id}.name`;
+const stageLine = (id: string): string => `card.mutation.${id}.line`;
+const RANK_NEW = 'run.card.rank_new';
+const RANK_CHANGE = 'run.card.rank_change';
+const ELEMENT_KEY = 'card.element.';
+/** What a tool does, and why a tool with no charge left is dimmed (game-plan/GAME-PLAN-text.md, the hand's tools). */
+const helpOf = (tool: string): string => `run.card.help_${tool}`;
+const USED = 'run.card.tool_dim_used';
+/** The kit's plate of a caption on demand, set as the menus' own are (src/ui/layouts/main_menu, `tooltip words`: `small`, two lines). */
+const CAPTION = { part: 'tooltip', style: 'small', lines: 2 } as const;
+/** A sheet stands to be read: it is no control, so a long press "never chooses". */
+const READ = 'read';
+
+/** The pieces of a bound card a sheet's lines are set by (src/ui/binders/level_up.ts, `cardParts`: the same names). */
+function patternsOf(card: LayoutElement): { name?: LayoutElement; rank?: LayoutElement; kind?: LayoutElement; stat?: LayoutElement; rule?: LayoutElement; pad: number } {
+  const all = kids(card);
+  const shown = all.filter((el) => el.hidden !== true);
+  const insets = all.filter((el) => el.box !== undefined && el.box[X]! > 0 && !el.name.startsWith('badge ')).map((el) => el.box![X]!);
+  return {
+    name: all.find((el) => / name$/.test(el.name)),
+    rank: all.find((el) => / rank words$/.test(el.name)),
+    kind: shown.find((el) => / kind$/.test(el.name) && el.text_key?.startsWith(ELEMENT_KEY) === true),
+    stat: shown.find((el) => / (stat \d+|description)$/.test(el.name)) ?? all.find((el) => / (stat \d+|description)$/.test(el.name)),
+    rule: all.find((el) => / rule$/.test(el.name) && el.fill !== undefined && el.box !== undefined && el.box[W]! > el.box[H]!),
+    // The card's own air: the least any piece of it stands in from its left edge.
+    pad: insets.length === 0 ? 0 : Math.min(...insets),
+  };
 }
 
-/** No screen is bound here (src/ui/bound.ts finds every file of this folder): the drawing is called by the hand's binder. */
+/** The box about every piece a file lays: the page. */
+function pageOf(elements: readonly LayoutElement[]): Box {
+  const boxes = elements.filter((el) => el.box !== undefined).map((el) => el.box as Box);
+  const [left, top] = [Math.min(...boxes.map((b) => b[X])), Math.min(...boxes.map((b) => b[Y]))];
+  return [left, top, Math.max(...boxes.map((b) => b[X] + b[W])) - left, Math.max(...boxes.map((b) => b[Y] + b[H])) - top];
+}
+/** A place kept inside a room: as near `at` as the room allows. */
+const kept = (at: number, size: number, from: number, room: number): number => Math.max(from, Math.min(at, from + room - size));
+
+/** One line of a sheet: a pattern's copy with its own words, laid at the sheet's left. */
+function lineOf(pattern: LayoutElement, name: string, line: Line | null): LayoutElement {
+  const made = structuredClone(pattern);
+  made.name = name;
+  delete made.hidden;
+  delete made.children;
+  if (line !== null) { delete made.text; delete made.name_id; made.text_key = line.key; made.vars = line.vars; }
+  return made;
+}
+
+/**
+ * Stack lines in a sheet `wide` across with `pad` of air about them: each takes the lines its words need in
+ * that width, groups stand half the air apart. Returns the sheet's height, and whether a line took more lines
+ * than its pattern is set for.
+ */
+function stack(groups: LayoutElement[][], wide: number, pad: number, file: BindContext['file']): { height: number; over: boolean } {
+  const inner = wide - pad * HALVES;
+  let y = pad;
+  let over = false;
+  groups.filter((group) => group.length > 0).forEach((group, n) => {
+    if (n > 0) y += pad / HALVES;
+    for (const el of group) {
+      const own = el.box as Box;
+      // A piece that says nothing (a rule) and a plate about its word (the element's) keep their own height; a plate its width too.
+      const wordless = el.text === undefined && el.text_key === undefined && el.name_id === undefined;
+      const plated = el.part !== undefined;
+      el.box = [pad, y, plated ? Math.min(own[W], inner) : inner, own[H]];
+      if (!wordless && !plated) {
+        const may = el.lines ?? 1;
+        const need = needOf(el, file);
+        // PICK D4 (src/ui/own-words.ts, `widthsOwed`: "what was laid then stands as composed, and is laid again
+        // when this ends"): before the table of widths has come a line stands in the lines its pattern is set for.
+        const lines = need?.lines ?? may;
+        if (lines > may) over = true;
+        el.lines = lines;
+        el.box[H] = need?.height ?? own[H] * lines;
+        if (el.align === undefined || el.align === 'center') el.align = 'left';
+      }
+      y += el.box[H];
+    }
+  });
+  return { height: y + pad, over };
+}
+
+/** The sheet over a card: everything the card says, set as the card sets it. */
+function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, told: CardTold, land: number, file: BindContext['file']): LayoutElement | null {
+  if (card.box === undefined) return null;
+  const p = patternsOf(card);
+  const text = p.stat ?? p.rank ?? p.name;
+  if (text === undefined) return null;
+  const fallback = c.kind === 'heal' || c.kind === 'gold';
+  const name = `detail ${card.name}`;
+  const element = c.kind === 'weapon' && c.item !== null ? factsOf(c.item)?.element : undefined;
+  const stage = told.mount === null ? undefined : LINES[told.mount.element.toLowerCase()]?.[told.mount.stage - 1];
+  const partner = partnerLine(c.kind, c.item);
+  const groups = (): LayoutElement[][] => [
+    // What it is: its name as the card shows it, `New` or its rank, its element.
+    [
+      ...(p.name === undefined ? [] : [lineOf(p.name, `${name} name`, null)]),
+      ...(p.rank === undefined || fallback ? [] : [lineOf(p.rank, `${name} rank`, c.isNew ? { key: RANK_NEW, vars: {} } : { key: RANK_CHANGE, vars: { from: c.rank - 1, to: c.rank } })]),
+      ...(p.kind === undefined || element === undefined ? [] : [lineOf(p.kind, `${name} element`, { key: `${ELEMENT_KEY}${element.toLowerCase()}`, vars: {} })]),
+    ],
+    // Every stat line of the pick (src/ui/card-lines.ts: the plan's own lines of this rank).
+    bodyLines(c.kind, c.item, c.rank, land).map((line, i) => lineOf(text, `${name} line ${i + 1}`, line)),
+    // THE STAGE CARD, WHOLE (the lead's ruling of Dec 6, 2026, 12:19 PM MT; game-plan/GAME-PLAN-text.md l.981:
+    // "the stage name and one line [...], never a health number (LR56). The stage word sits above the name"):
+    // under a rule of the card's own, the stage word, the stage's name, its one line.
+    // PICK D3 (the same ruling: "on the face of the card the gold band of the mount keeps run.card.mutation_line"):
+    // the sheet does not say `Your mount gains {stage}.` again: the stage card names the stage.
+    stage === undefined || told.mount === null ? [] : [
+      ...(p.rule === undefined ? [] : [lineOf(p.rule, `${name} stage rule`, null)]),
+      lineOf(text, `${name} stage word`, { key: STAGE_WORD, vars: { n: told.mount.stage } }),
+      lineOf(p.name === undefined ? text : { ...text, style: p.name.style }, `${name} stage name`, { key: stageName(stage), vars: {} }),
+      lineOf(text, `${name} stage line`, { key: stageLine(stage), vars: {} }),
+    ],
+    // The evolve line, where the plan gives the item one.
+    partner === null ? [] : [lineOf(text, `${name} evolve line`, partner)],
+  ];
+  // PICK D2 (rule 4, "the sheet over the card"; point 17 of the planning's mail, "the full text opens over it"):
+  // the sheet is as wide as its card where every line holds in the lines its pattern is set for, else as wide
+  // as the hand (from the first card's left to the last card's right, as the planning's detail strip is as
+  // wide as the row); it begins at the card's top and is as tall as its lines; it stays on the page.
+  const cards = elements.filter(isCard).map((el) => el.box as Box | undefined).filter((b): b is Box => b !== undefined);
+  const handLeft = Math.min(card.box[X]!, ...cards.map((b) => b[X]));
+  const handWide = Math.max(card.box[X]! + card.box[W]!, ...cards.map((b) => b[X] + b[W])) - handLeft;
+  let wide = card.box[W]!;
+  let lines = groups();
+  let laid = stack(lines, wide, p.pad, file);
+  if (laid.over && handWide > wide) { wide = handWide; lines = groups(); laid = stack(lines, wide, p.pad, file); }
+  const page = pageOf(elements);
+  const x = kept(kept(card.box[X]! + (card.box[W]! - wide) / HALVES, wide, handLeft, handWide), wide, page[X], page[W]);
+  const sheet: LayoutElement = { name, box: [x, kept(card.box[Y]!, laid.height, page[Y], page[H]), wide, laid.height], role: READ, children: lines.flat() };
+  if (card.part !== undefined) sheet.part = card.part;
+  if (card.slice_pt !== undefined) sheet.slice_pt = card.slice_pt;
+  return sheet;
+}
+
+/** The plate over a tool: what the tool does and, where it has no charge left, why it is dimmed. */
+function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindContext['file']): LayoutElement | null {
+  if (tool.box === undefined) return null;
+  const word = tool.name.startsWith(TOOL) ? tool.name.slice(TOOL.length) : tool.name;
+  if (!hasWords(helpOf(word))) return null;
+  // The words are set as a card's own lines are (their size, and whether they grow with the Text size), in the kit's caption.
+  const card = elements.find(isCard);
+  const p = card === undefined ? undefined : patternsOf(card);
+  const text = p?.stat ?? p?.rank ?? p?.name;
+  if (p === undefined || text?.box === undefined) return null;
+  const name = `detail ${tool.name}`;
+  const line = (at: string, key: string): LayoutElement => {
+    const made: LayoutElement = { name: `${name} ${at}`, box: [...text.box!] as Box, style: CAPTION.style, lines: CAPTION.lines, text_key: key };
+    if (text.size !== undefined) made.size = text.size;
+    if (text.scales !== undefined) made.scales = text.scales;
+    return made;
+  };
+  // PICK D5 (rule 5, "A tool with no charge left and a tool that cannot act keep today's dimmed states, their
+  // reason on demand"; src/ui/binders/level_up.ts, bindHand: a tool is `off` where its charges are spent, and
+  // "the binder works out NO rule"): the reason said is the spent charge's. Why a tool with charges cannot act
+  // is the rules' to say; no fact gives it yet, and none is guessed here.
+  const groups = (): LayoutElement[][] => [[line('help', helpOf(word))], tool.off === true ? [line('reason', USED)] : []];
+  // PICK D6 (point 20 of the planning's mail, "Phone: a long press shows the caption"): the caption stands over
+  // the tool's top edge, clear of the finger, about the tool's middle; as wide as the tool where its words hold
+  // in a caption's two lines, else wider by the card's air at a time, never wider than the page.
+  const page = pageOf(elements);
+  let wide = Math.min(tool.box[W]!, page[W]);
+  let lines = groups();
+  let laid = stack(lines, wide, p.pad, file);
+  while (laid.over && wide < page[W] && p.pad > 0) { wide = Math.min(page[W], wide + p.pad); lines = groups(); laid = stack(lines, wide, p.pad, file); }
+  for (const el of lines.flat()) el.align = 'center';
+  const x = kept(tool.box[X]! + (tool.box[W]! - wide) / HALVES, wide, page[X], page[W]);
+  const y = Math.max(page[Y], tool.box[Y]! - laid.height - p.pad / HALVES);
+  return { name, box: [x, y, wide, laid.height], part: CAPTION.part, role: READ, children: lines.flat() };
+}
+
+/**
+ * Draw the detail on demand on a bound hand: the sheet over the card, or the plate over the tool, the fact
+ * names; laid last, over everything the hand holds. Returns what was laid, or null where the fact is null or
+ * not said, no hand is open, or the file lays no such card or tool: then nothing is changed.
+ * One line calls it from the hand's binder, after the hand is bound: `handDetail(elements, ctx, ui.handDetail)`.
+ */
+export function handDetail(elements: LayoutElement[], ctx: Pick<BindContext, 'state' | 'file'>, detail: HandDetail | undefined, tell: (state: State, card: HandCard) => CardTold = cardTold): LayoutElement | null {
+  const { state, file } = ctx;
+  const overlay = state?.run.overlay ?? null;
+  if (detail === null || detail === undefined || state === null || overlay === null || overlay.kind !== 'hand') return null;
+  let made: LayoutElement | null = null;
+  if ('card' in detail) {
+    const card = elements.filter(isCard)[detail.card];
+    const c = overlay.cards[detail.card];
+    if (card !== undefined && c !== undefined) made = cardSheet(elements, card, c, tell(state, c), state.meta.level.land, file);
+  } else {
+    const tool = elements.filter(isTool).find((el) => el.name === detail.tool || el.name === `${TOOL}${detail.tool}` || el.control === detail.tool);
+    if (tool !== undefined) made = toolPlate(elements, tool, file);
+  }
+  if (made !== null) elements.push(made);
+  return made;
+}
+
+/**
+ * This file binds no screen. Every file of src/ui/binders/ is taken as a binder by being there (src/ui/bound.ts),
+ * so it says so in a binder's own words: no screen, and nothing bound.
+ */
 export const screens = [] as const;
 export const bind: Binder = () => {};
