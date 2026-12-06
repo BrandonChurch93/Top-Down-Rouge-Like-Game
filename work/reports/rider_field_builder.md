@@ -2,9 +2,9 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 6, 2026, 3:04 AM MT: B T51 1: the bound of the loop, B PIKE 1, and THE BAND OF A RING IS CLEAR
+## Dec 6, 2026, 3:03 AM MT: B T51 1: the bound of the loop, B PIKE 1, and THE BAND OF A RING IS CLEAR
 
-(First written 1:44 AM, while the whole run rode; its figures and the last lines were set in at 3:04 AM.)
+(First written 1:44 AM, while the whole run rode; its figures and the last lines were set in at 3:03 AM.)
 
 Branch `agent/rider-field-pike`, over `agent/rider-field-075` 86c10528 (taken for T50) and so over main
 054cb0eab64119687111e5304adfd9751b198574. src/data untouched in every commit; src/data/MANIFEST.json not moved.
