@@ -37,6 +37,14 @@ class Ruled(T.Pop):
     ruled = True
 
 
+BAR = 'mount health bar'      # the stand-in field's small red bar under the rider: it lies in the gap between two cards and reads as a part of a card (the lead, 4:14 AM MT)
+
+
+def bare(elements):
+    """A lay without the stand-in field's loose pieces: the two damage numbers and the mount's health bar."""
+    return M.without(M.without(elements, M.HIDDEN), BAR)
+
+
 def make():
     record = json.loads((WORK / 'record.json').read_text())
     hand = O.hand_of(O.MINE)
@@ -44,12 +52,12 @@ def make():
     for shape in PHONES:
         for i, (name, kind) in enumerate(CARDS):
             one = kind(shape, hand, 1.0)
-            lay[f'{O.MOMENTS[i]}_{one.family}'] = M.without(one.lay('E'), M.HIDDEN)
+            lay[f'{O.MOMENTS[i]}_{one.family}'] = bare(one.lay('E'))
             notes[shape][name] = dict(one.note, moment=O.MOMENTS[i])
     for j, tool in enumerate(POPS):
         one = Ruled('phoneUpright', hand)
         moment = O.MOMENTS[len(CARDS) + j]
-        lay[f'{moment}_{one.family}'] = M.without(one.pop(tool, False), M.HIDDEN)
+        lay[f'{moment}_{one.family}'] = bare(one.pop(tool, False))
         notes['phoneUpright'][tool] = dict(one.pop_note, moment=moment)
     # ONE CELL BESIDE THE SHEET, for the lead's look (3:59 AM MT): the hand with the longest of the 30 descriptions
     # on the card, the upright phone, Text 100. The longest by this script's measure of its width at the card's line size.
@@ -66,7 +74,7 @@ def make():
     long_hand = O.hand_of([(longest, 1, ['run.card.badge_new'], 'AEEEE', None)] + list(O.MINE[:2]))
     one = M.Full('phoneUpright', long_hand, 1.0)
     moment = O.MOMENTS[len(CARDS) + len(POPS)]
-    lay[f'{moment}_{one.family}'] = M.without(one.lay('E'), M.HIDDEN)
+    lay[f'{moment}_{one.family}'] = bare(one.lay('E'))
     notes['phoneUpright']['longest'] = dict(one.note, moment=moment, row=key, said=desc, letters=len(desc), width=round(width, 1), line=round(one.line, 2),
                                             room=round(one.note['card'][0] - 2 * one.padx, 1), of=len(told), next=[[t[1], round(t[0], 1)] for t in told[1:4]])
     (WORK / 'clean_lay.json').write_text(json.dumps(lay) + '\n')
@@ -92,7 +100,7 @@ POP_SAYS = {
 }
 TRUE_SAYS = 'The pop-up at the size it has on the phone'
 FOOT = ('The same three cards in every drawing: Greatsword, Knight\'s Lance, Whetstone. Text size 100. '
-        'The field behind the cards is a stand-in; its two loose damage numbers are left out of these drawings.')
+        'The field behind the cards is a stand-in; two loose numbers and a small red bar of it are left out.')
 
 
 def caption(d, x, y, width, text, size, fill):
