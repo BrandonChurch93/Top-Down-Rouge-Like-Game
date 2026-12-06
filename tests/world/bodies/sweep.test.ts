@@ -134,7 +134,7 @@ describe('the clips of a sweep\'s bird', () => {
   // wears the shot shadow's strength (regular.ts; flier.test.ts holds the strength).
   // THE HANG IN FORCE IS ONE THE OUTLINE'S JUDGE MEASURED CLEAR OF ITS GATE (the lead's ruling of Dec 4, 2026,
   // 2:47 PM MT, THE OUTLINE: a body under its gate is mended at the body). The painter's PICK of Dec 5, 2026,
-  // 10:10 PM MT, to be ruled: three quarters. The half the lead ruled lays the bird's lower wing over its own
+  // 10:00 PM MT, to be ruled: three quarters. The half the lead ruled lays the bird's lower wing over its own
   // shadow and falls under the gate; the two runs of the judge are said in the part's proof/hang-measures.json
   // (hang-proof.py), which this holds the constant to: a hang the judge has not measured, or one it stopped on, is red.
   it('hangs by a share of its drawn length that the outline\'s judge measured clear of the gate (red control: the half the judge stopped on)', () => {

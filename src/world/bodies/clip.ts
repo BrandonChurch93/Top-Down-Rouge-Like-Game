@@ -484,7 +484,7 @@ function levelOf(clips: BodyClips, pose: Pose): Pose {
  * How high a body that flies level hangs over its ground point, as a share of its own drawn length. A share of
  * the plan's length read by name, no length of its own.
  * THE LEAD RULED THE HALF (Dec 5, 2026, 4:05 PM MT, 2: `THE HANG: half the drawn length, YES`). PICK of the
- * bodies' painter, marked, Dec 5, 2026, 10:10 PM MT, TO BE RULED: three quarters. At the half a bird that heads
+ * bodies' painter, marked, Dec 5, 2026, 10:00 PM MT, TO BE RULED: three quarters. At the half a bird that heads
  * right or left lies with its lower wing over its own shadow, where its dark edge stands against the shadow and
  * not against the floor, and the outline's judge stops on it (MEASURED, assets-src/body-common/outline-judge.py:
  * under the gate at one cut of the sideways phone and on the whole floor of all four windows; at three quarters
