@@ -1,0 +1,590 @@
+{
+ "sheet": "Dusk Knight - Dead Fuse heap, the keg's older softer puff beside the built puff at 0.6 and 0.8, a danger mark under each, computer and upright phone - main fe55e8f6 - 2430x3936.jpg",
+ "bytes": 2456113,
+ "main": "fe55e8f6",
+ "builtAt": "790eaac6",
+ "costInThePack": {
+  "la1": {
+   "puff-1": [
+    143,
+    143
+   ],
+   "puff-2": [
+    201,
+    217
+   ],
+   "addedBytes": 0
+  },
+  "ifThePuffRidesTheCommonPack": {
+   "puff-1Bytes": 81796,
+   "puff-2Bytes": 174468
+  }
+ },
+ "measures": {
+  "wide": {
+   "window": "wide",
+   "pxPerL": 90.80149788751523,
+   "tick": 6390,
+   "popsGoingOn": 19,
+   "heapOver": 24,
+   "standIn": {
+    "laidAtPx": [
+     1046.47,
+     1000.94
+    ],
+    "asDrawn": {
+     "middleOffPx": [
+      3.2,
+      -5.1
+     ],
+     "outerEdgeRadiusPx": 162.6,
+     "pixelsFitted": 3028
+    }
+   },
+   "states": {
+    "a": {
+     "what": "THE BUILT PUFF AT 0.6",
+     "frame": "fx-keg/puff-1",
+     "by": "the build of this head (790eaac6)",
+     "heapPx": 61612,
+     "shareOfWindow": 0.029712577160493827,
+     "heapWithNoMarkPx": 62872,
+     "darkEdge": {
+      "px": 4688,
+      "stillOfItsColourPx": 2401,
+      "underTheHeapPx": 1712,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "paleEdge": {
+      "px": 2621,
+      "stillOfItsColourPx": 1327,
+      "underTheHeapPx": 1280,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "readThrough": {
+      "pairs": 4660,
+      "least": 3,
+      "readWithNoHeap": 4660,
+      "readWithTheHeap": 3557,
+      "shareWithTheHeap": 0.7633047210300429,
+      "pairsUnderTheHeap": 1712,
+      "readUnderTheHeap": 791
+     },
+     "judgeWithTheHeap": "PASS  wide tick 6390, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 2401 px, pale edge 1327 px; 10th percentile 3.65:1 in colour, 3.62:1 in grey (at least 3); 98.3% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+     "frameInThePackPx": [
+      143,
+      143
+     ],
+     "files": {
+      "on": {
+       "file": "out/work/puff_w_a/heap-wide-standin-t6390-on.png",
+       "sha256": "7485d565823f398555ee3a05c9417824ba2b0635eda77ad96ca43667feba5f5f"
+      },
+      "onBare": {
+       "file": "out/work/puff_w_a/heap-wide-standin-t6390-onBare.png",
+       "sha256": "d359aa650c599cb2c9e818753714b4a34e66c67d36694748ff2cd5641d69bfce"
+      },
+      "off": {
+       "file": "out/work/puff_w_a/heap-wide-standin-t6390-off.png",
+       "sha256": "d2f5166da70228b0eeb329766899745d737b32e9f1d8aad07dc7c67d712e3f56"
+      },
+      "offBare": {
+       "file": "out/work/puff_w_a/heap-wide-standin-t6390-offBare.png",
+       "sha256": "e814e581afc33e6891942b5f226e9439872d15d844ff87bdf1fb983571d70299"
+      }
+     }
+    },
+    "b": {
+     "what": "THE BUILT PUFF AT 0.8",
+     "frame": "fx-keg/puff-1",
+     "by": "A TRIAL, the build as it stood until 7:53 AM MT",
+     "heapPx": 62685,
+     "shareOfWindow": 0.030230034722222222,
+     "heapWithNoMarkPx": 63869,
+     "darkEdge": {
+      "px": 4688,
+      "stillOfItsColourPx": 2392,
+      "underTheHeapPx": 1921,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "paleEdge": {
+      "px": 2621,
+      "stillOfItsColourPx": 1326,
+      "underTheHeapPx": 1284,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "readThrough": {
+      "pairs": 4660,
+      "least": 3,
+      "readWithNoHeap": 4660,
+      "readWithTheHeap": 3193,
+      "shareWithTheHeap": 0.6851931330472103,
+      "pairsUnderTheHeap": 1920,
+      "readUnderTheHeap": 611
+     },
+     "judgeWithTheHeap": "PASS  wide tick 6390, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 2392 px, pale edge 1326 px; 10th percentile 3.65:1 in colour, 3.62:1 in grey (at least 3); 98.5% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+     "frameInThePackPx": [
+      143,
+      143
+     ],
+     "files": {
+      "on": {
+       "file": "out/work/puff_w_b/heap-wide-standin-t6390-on.png",
+       "sha256": "78c0116033236389bec20f3a8d08fd2486dc1b657038fddd74a9429caf83e208"
+      },
+      "onBare": {
+       "file": "out/work/puff_w_b/heap-wide-standin-t6390-onBare.png",
+       "sha256": "9c2678da2282fdb10ce3eca231378a94919252c24fa02396a7e4dc0a7684d2ed"
+      },
+      "off": {
+       "file": "out/work/puff_w_b/heap-wide-standin-t6390-off.png",
+       "sha256": "d2f5166da70228b0eeb329766899745d737b32e9f1d8aad07dc7c67d712e3f56"
+      },
+      "offBare": {
+       "file": "out/work/puff_w_b/heap-wide-standin-t6390-offBare.png",
+       "sha256": "e814e581afc33e6891942b5f226e9439872d15d844ff87bdf1fb983571d70299"
+      }
+     }
+    },
+    "c": {
+     "what": "THE KEG'S OLDER PUFF AT 0.6",
+     "frame": "fx-keg/puff-2",
+     "by": "A TRIAL, NOT BUILT; the picture as wide as the built puff's",
+     "heapPx": 57604,
+     "shareOfWindow": 0.027779706790123457,
+     "heapWithNoMarkPx": 58778,
+     "darkEdge": {
+      "px": 4688,
+      "stillOfItsColourPx": 2551,
+      "underTheHeapPx": 1711,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "paleEdge": {
+      "px": 2621,
+      "stillOfItsColourPx": 1506,
+      "underTheHeapPx": 1089,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "readThrough": {
+      "pairs": 4660,
+      "least": 3,
+      "readWithNoHeap": 4660,
+      "readWithTheHeap": 3808,
+      "shareWithTheHeap": 0.8171673819742489,
+      "pairsUnderTheHeap": 1711,
+      "readUnderTheHeap": 927
+     },
+     "judgeWithTheHeap": "PASS  wide tick 6390, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 2551 px, pale edge 1506 px; 10th percentile 3.57:1 in colour, 3.57:1 in grey (at least 3); 98.1% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+     "frameInThePackPx": [
+      201,
+      217
+     ],
+     "files": {
+      "on": {
+       "file": "out/work/puff_w_c/heap-wide-standin-t6390-on.png",
+       "sha256": "08434ae45ab502bc130f10e45ba20e45e17bbb29378789a58d0cfe8e94bc1669"
+      },
+      "onBare": {
+       "file": "out/work/puff_w_c/heap-wide-standin-t6390-onBare.png",
+       "sha256": "f78efa45bc52846f6b5fb389b845a45e523306d819448616f6fcee949e3c5a26"
+      },
+      "off": {
+       "file": "out/work/puff_w_c/heap-wide-standin-t6390-off.png",
+       "sha256": "d2f5166da70228b0eeb329766899745d737b32e9f1d8aad07dc7c67d712e3f56"
+      },
+      "offBare": {
+       "file": "out/work/puff_w_c/heap-wide-standin-t6390-offBare.png",
+       "sha256": "e814e581afc33e6891942b5f226e9439872d15d844ff87bdf1fb983571d70299"
+      }
+     }
+    },
+    "e": {
+     "what": "THE KEG'S OLDER PUFF AT 0.6, A FIFTH WIDER",
+     "frame": "fx-keg/puff-2",
+     "by": "A TRIAL, NOT BUILT; the picture 1.2 times as wide as the built puff's",
+     "heapPx": 69981,
+     "shareOfWindow": 0.03374855324074074,
+     "heapWithNoMarkPx": 70979,
+     "darkEdge": {
+      "px": 4688,
+      "stillOfItsColourPx": 1985,
+      "underTheHeapPx": 2161,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "paleEdge": {
+      "px": 2621,
+      "stillOfItsColourPx": 1134,
+      "underTheHeapPx": 1455,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "readThrough": {
+      "pairs": 4660,
+      "least": 3,
+      "readWithNoHeap": 4660,
+      "readWithTheHeap": 3359,
+      "shareWithTheHeap": 0.7208154506437768,
+      "pairsUnderTheHeap": 2158,
+      "readUnderTheHeap": 948
+     },
+     "judgeWithTheHeap": "PASS  wide tick 6390, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 1985 px, pale edge 1134 px; 10th percentile 3.66:1 in colour, 3.67:1 in grey (at least 3); 96.6% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+     "frameInThePackPx": [
+      201,
+      217
+     ],
+     "files": {
+      "on": {
+       "file": "out/work/puff_w_e/heap-wide-standin-t6390-on.png",
+       "sha256": "67ee27247f30dba9a821516f0170c2f44129162b8f97c29ce1355655a1b36c5a"
+      },
+      "onBare": {
+       "file": "out/work/puff_w_e/heap-wide-standin-t6390-onBare.png",
+       "sha256": "0b7e481056f941dd365dd393463eca96cd38a8a4b9c7e598e93024db8264766f"
+      },
+      "off": {
+       "file": "out/work/puff_w_e/heap-wide-standin-t6390-off.png",
+       "sha256": "d2f5166da70228b0eeb329766899745d737b32e9f1d8aad07dc7c67d712e3f56"
+      },
+      "offBare": {
+       "file": "out/work/puff_w_e/heap-wide-standin-t6390-offBare.png",
+       "sha256": "e814e581afc33e6891942b5f226e9439872d15d844ff87bdf1fb983571d70299"
+      }
+     }
+    }
+   },
+   "leastPxThatDifferBetweenTwoStates": {
+    "theHeapAlone": 61036,
+    "theMarkUnderIt": 51431
+   }
+  },
+  "phoneUpright": {
+   "window": "phoneUpright",
+   "pxPerL": 111.04607610832743,
+   "tick": 7088,
+   "popsGoingOn": 22,
+   "heapOver": 24,
+   "standIn": {
+    "laidAtPx": [
+     39.18,
+     1194.91
+    ],
+    "asDrawn": {
+     "middleOffPx": [
+      5.6,
+      4.4
+     ],
+     "outerEdgeRadiusPx": 198.7,
+     "pixelsFitted": 4050
+    }
+   },
+   "states": {
+    "a": {
+     "what": "THE BUILT PUFF AT 0.6",
+     "frame": "fx-keg/puff-1",
+     "by": "the build of this head (790eaac6)",
+     "heapPx": 62556,
+     "shareOfWindow": 0.020758421037960873,
+     "heapWithNoMarkPx": 63183,
+     "darkEdge": {
+      "px": 6032,
+      "stillOfItsColourPx": 3281,
+      "underTheHeapPx": 2059,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "paleEdge": {
+      "px": 3189,
+      "stillOfItsColourPx": 1615,
+      "underTheHeapPx": 1567,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "readThrough": {
+      "pairs": 6032,
+      "least": 3,
+      "readWithNoHeap": 6032,
+      "readWithTheHeap": 4649,
+      "shareWithTheHeap": 0.7707228116710876,
+      "pairsUnderTheHeap": 2059,
+      "readUnderTheHeap": 891
+     },
+     "judgeWithTheHeap": "PASS  phoneUpright tick 7088, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 3281 px, pale edge 1615 px; 10th percentile 3.49:1 in colour, 3.46:1 in grey (at least 3); 96.7% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+     "frameInThePackPx": [
+      143,
+      143
+     ],
+     "files": {
+      "on": {
+       "file": "out/work/puff_p_a/heap-phoneUpright-standin-t7088-on.png",
+       "sha256": "f5f0015e45200d5b15478b1e865144a5e119a39c61a7db2ea04b8c972fbef437"
+      },
+      "onBare": {
+       "file": "out/work/puff_p_a/heap-phoneUpright-standin-t7088-onBare.png",
+       "sha256": "8049955474e6d7d8d83ac851fbae205a0b1aba91db510ca7d4277255a4ecf648"
+      },
+      "off": {
+       "file": "out/work/puff_p_a/heap-phoneUpright-standin-t7088-off.png",
+       "sha256": "50d780af1b423cdd8573a8d7983fcd31847249a721bb359037e9ffa2da492335"
+      },
+      "offBare": {
+       "file": "out/work/puff_p_a/heap-phoneUpright-standin-t7088-offBare.png",
+       "sha256": "6b1c639eee59c2d41876acc5dba41b11f2df4bbb8115ddb6caebb489b527ddf5"
+      }
+     }
+    },
+    "b": {
+     "what": "THE BUILT PUFF AT 0.8",
+     "frame": "fx-keg/puff-1",
+     "by": "A TRIAL, the build as it stood until 7:53 AM MT",
+     "heapPx": 63951,
+     "shareOfWindow": 0.02122133422531229,
+     "heapWithNoMarkPx": 64556,
+     "darkEdge": {
+      "px": 6032,
+      "stillOfItsColourPx": 3269,
+      "underTheHeapPx": 2332,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "paleEdge": {
+      "px": 3189,
+      "stillOfItsColourPx": 1614,
+      "underTheHeapPx": 1569,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "readThrough": {
+      "pairs": 6032,
+      "least": 3,
+      "readWithNoHeap": 6032,
+      "readWithTheHeap": 3580,
+      "shareWithTheHeap": 0.593501326259947,
+      "pairsUnderTheHeap": 2332,
+      "readUnderTheHeap": 466
+     },
+     "judgeWithTheHeap": "PASS  phoneUpright tick 7088, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 3269 px, pale edge 1614 px; 10th percentile 3.49:1 in colour, 3.46:1 in grey (at least 3); 96.7% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+     "frameInThePackPx": [
+      143,
+      143
+     ],
+     "files": {
+      "on": {
+       "file": "out/work/puff_p_b/heap-phoneUpright-standin-t7088-on.png",
+       "sha256": "8d2179fd57449f8b2599e2a0f846d709c12ce806782e2a588a1b433374326275"
+      },
+      "onBare": {
+       "file": "out/work/puff_p_b/heap-phoneUpright-standin-t7088-onBare.png",
+       "sha256": "c9b1d6e18d5b38186f7bdeb019322f7790ed3705a14d81a959dbc8dbfde5525e"
+      },
+      "off": {
+       "file": "out/work/puff_p_b/heap-phoneUpright-standin-t7088-off.png",
+       "sha256": "50d780af1b423cdd8573a8d7983fcd31847249a721bb359037e9ffa2da492335"
+      },
+      "offBare": {
+       "file": "out/work/puff_p_b/heap-phoneUpright-standin-t7088-offBare.png",
+       "sha256": "6b1c639eee59c2d41876acc5dba41b11f2df4bbb8115ddb6caebb489b527ddf5"
+      }
+     }
+    },
+    "c": {
+     "what": "THE KEG'S OLDER PUFF AT 0.6",
+     "frame": "fx-keg/puff-2",
+     "by": "A TRIAL, NOT BUILT; the picture as wide as the built puff's",
+     "heapPx": 58683,
+     "shareOfWindow": 0.019473214747916395,
+     "heapWithNoMarkPx": 59005,
+     "darkEdge": {
+      "px": 6032,
+      "stillOfItsColourPx": 3569,
+      "underTheHeapPx": 1966,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "paleEdge": {
+      "px": 3189,
+      "stillOfItsColourPx": 1743,
+      "underTheHeapPx": 1420,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "readThrough": {
+      "pairs": 6032,
+      "least": 3,
+      "readWithNoHeap": 6032,
+      "readWithTheHeap": 4979,
+      "shareWithTheHeap": 0.8254310344827587,
+      "pairsUnderTheHeap": 1966,
+      "readUnderTheHeap": 1042
+     },
+     "judgeWithTheHeap": "PASS  phoneUpright tick 7088, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 3569 px, pale edge 1743 px; 10th percentile 3.50:1 in colour, 3.52:1 in grey (at least 3); 98.8% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+     "frameInThePackPx": [
+      201,
+      217
+     ],
+     "files": {
+      "on": {
+       "file": "out/work/puff_p_c/heap-phoneUpright-standin-t7088-on.png",
+       "sha256": "4b801e2ab2b443af1e59bc4cf29bb324019528c7388013e0b66cc50bd87cd00b"
+      },
+      "onBare": {
+       "file": "out/work/puff_p_c/heap-phoneUpright-standin-t7088-onBare.png",
+       "sha256": "6595abfe4f0fc3b6ce93ae406a709deb08431964a716d5bd328b622fa49bffad"
+      },
+      "off": {
+       "file": "out/work/puff_p_c/heap-phoneUpright-standin-t7088-off.png",
+       "sha256": "50d780af1b423cdd8573a8d7983fcd31847249a721bb359037e9ffa2da492335"
+      },
+      "offBare": {
+       "file": "out/work/puff_p_c/heap-phoneUpright-standin-t7088-offBare.png",
+       "sha256": "6b1c639eee59c2d41876acc5dba41b11f2df4bbb8115ddb6caebb489b527ddf5"
+      }
+     }
+    },
+    "e": {
+     "what": "THE KEG'S OLDER PUFF AT 0.6, A FIFTH WIDER",
+     "frame": "fx-keg/puff-2",
+     "by": "A TRIAL, NOT BUILT; the picture 1.2 times as wide as the built puff's",
+     "heapPx": 68575,
+     "shareOfWindow": 0.022755750410482875,
+     "heapWithNoMarkPx": 68470,
+     "darkEdge": {
+      "px": 6032,
+      "stillOfItsColourPx": 2926,
+      "underTheHeapPx": 2650,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "paleEdge": {
+      "px": 3189,
+      "stillOfItsColourPx": 1447,
+      "underTheHeapPx": 1719,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "readThrough": {
+      "pairs": 6032,
+      "least": 3,
+      "readWithNoHeap": 6032,
+      "readWithTheHeap": 4320,
+      "shareWithTheHeap": 0.7161803713527851,
+      "pairsUnderTheHeap": 2650,
+      "readUnderTheHeap": 1059
+     },
+     "judgeWithTheHeap": "PASS  phoneUpright tick 7088, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 2926 px, pale edge 1447 px; 10th percentile 3.50:1 in colour, 3.51:1 in grey (at least 3); 98.9% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+     "frameInThePackPx": [
+      201,
+      217
+     ],
+     "files": {
+      "on": {
+       "file": "out/work/puff_p_e/heap-phoneUpright-standin-t7088-on.png",
+       "sha256": "c0a5b5422e4895487aaed743cc25963125c8cec67ed8f6fdee3e891bd76f4475"
+      },
+      "onBare": {
+       "file": "out/work/puff_p_e/heap-phoneUpright-standin-t7088-onBare.png",
+       "sha256": "49ea08aeeb48e4ebb98dded73136db9d45e58dfd816400b3453495d7383887f4"
+      },
+      "off": {
+       "file": "out/work/puff_p_e/heap-phoneUpright-standin-t7088-off.png",
+       "sha256": "50d780af1b423cdd8573a8d7983fcd31847249a721bb359037e9ffa2da492335"
+      },
+      "offBare": {
+       "file": "out/work/puff_p_e/heap-phoneUpright-standin-t7088-offBare.png",
+       "sha256": "6b1c639eee59c2d41876acc5dba41b11f2df4bbb8115ddb6caebb489b527ddf5"
+      }
+     }
+    }
+   },
+   "leastPxThatDifferBetweenTwoStates": {
+    "theHeapAlone": 54597,
+    "theMarkUnderIt": 43078
+   }
+  },
+  "loneWide": {
+   "window": "wide",
+   "tick": 6377,
+   "pop": {
+    "id": 51,
+    "ago": 5,
+    "link": true,
+    "px": 1059,
+    "py": 989,
+    "rPx": 123
+   },
+   "states": {
+    "a": {
+     "what": "THE BUILT PUFF AT 0.6",
+     "heapPx": 5171,
+     "boxPx": [
+      214,
+      183
+     ]
+    },
+    "c": {
+     "what": "THE KEG'S OLDER PUFF AT 0.6",
+     "heapPx": 4456,
+     "boxPx": [
+      214,
+      183
+     ]
+    },
+    "e": {
+     "what": "THE KEG'S OLDER PUFF AT 0.6, A FIFTH WIDER",
+     "heapPx": 6015,
+     "boxPx": [
+      214,
+      183
+     ]
+    }
+   },
+   "leastPxThatDifferBetweenTwoStates": 5711
+  },
+  "triedNotShown": {
+   "what": "THE KEG'S OLDER PUFF AT 0.6, LARGER",
+   "by": "A TRIAL, NOT BUILT; at the size it has beside the built puff in the keg's own part",
+   "windows": {
+    "wide": {
+     "heapPx": 81727,
+     "darkEdge": {
+      "px": 4688,
+      "stillOfItsColourPx": 1335,
+      "underTheHeapPx": 2761,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "paleEdge": {
+      "px": 2621,
+      "stillOfItsColourPx": 838,
+      "underTheHeapPx": 1766,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "readThrough": {
+      "pairs": 4660,
+      "least": 3,
+      "readWithNoHeap": 4660,
+      "readWithTheHeap": 2765,
+      "shareWithTheHeap": 0.5933476394849786,
+      "pairsUnderTheHeap": 2746,
+      "readUnderTheHeap": 938
+     },
+     "judgeWithTheHeap": "PASS  wide tick 6390, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 1335 px, pale edge 838 px; 10th percentile 3.73:1 in colour, 3.73:1 in grey (at least 3); 99.0% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here"
+    },
+    "phoneUpright": {
+     "heapPx": 77895,
+     "darkEdge": {
+      "px": 6032,
+      "stillOfItsColourPx": 2511,
+      "underTheHeapPx": 3152,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "paleEdge": {
+      "px": 3189,
+      "stillOfItsColourPx": 1270,
+      "underTheHeapPx": 1906,
+      "underTheHeapStillOfItsColourPx": 0
+     },
+     "readThrough": {
+      "pairs": 6032,
+      "least": 3,
+      "readWithNoHeap": 6032,
+      "readWithTheHeap": 3456,
+      "shareWithTheHeap": 0.5729442970822282,
+      "pairsUnderTheHeap": 3152,
+      "readUnderTheHeap": 779
+     },
+     "judgeWithTheHeap": "PASS  phoneUpright tick 7088, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 2511 px, pale edge 1270 px; 10th percentile 3.53:1 in colour, 3.52:1 in grey (at least 3); 95.9% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here"
+    }
+   }
+  }
+ }
+}
