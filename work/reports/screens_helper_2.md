@@ -6,6 +6,31 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53 (1)+(2): the landing and the opening always draw the chest; it leaves once (Dec 6, 2026, 8:43 AM MT)
+
+The lead's ruling of 8:38 AM MT, which changes his of 8:25 AM (570afe09 below is not taken as built). Red
+af07e76a, cure d6db49bb, over 4a2e43dd.
+
+- THE RED (af07e76a, MEASURED): chest-one-size 1 failed, 4 passed; 12 faults of 120 showings (the chest not
+  drawn on the files before the peak that covers it); the landing draws the chest in 108 of 120, the opening 108.
+- THE CURE (d6db49bb): `goneThisShowing` reads forward only: the chest is not drawn where more than the half of
+  it lies under the cards on this file or on a file of the showing before it, nor after a file that holds none.
+- IN ONE STEP, not a fade: the app gives the binder the locks' count and the gold's share (`ShowAt`), not the
+  cards' move.
+- MEASURED after: 120 showings, 509 chests held, 486 drawn; the landing draws it in 120 of 120, the opening in
+  120; 0 faults. tsc 0; tests/ui/binders 78 files, 671 passed, 0 failed, 5 expected fail, 2 skipped; build 0.
+  NOT RUN: tests/ui + tests/app.
+- WHAT STANDS OF IT WHERE THE PEAK IS NOT PLAYED (READ, addendum 030 rules 6, 9, 10: Reduce Motion, Quick Chests
+  and a chest with a change ready show no peak): the binder judges the showing's files in the plain order, so
+  in the 12 showings the summary draws no chest there either, though no peak was seen. It leaves once and does
+  not come back; the lasting cure (3) ends it.
+- PICK (chest.ts `goneThisShowing`): a file of the screen that is not of the state's showing is judged as the
+  last of it.
+- (3) THE COMPOSER'S OWNER: no builder of the team. The four peaks are files of my carry
+  (`src/ui/layouts/chest/`, commits caae1a40 and d308e843) of `research/round7/compose/`, which no builder may
+  edit, and a carried file is not edited by hand. PICK: I build (3) in the binder, which already lays the
+  cards' rows: the peak's cards lifted together, no card out of its window, no word smaller; red first.
+
 ### G2 T53 row (3) and (2): over half under the cards at any moment, no chest through the showing (Dec 6, 2026, 8:37 AM MT)
 
 The lead's rule of 8:25 AM MT. Red 81ee7153, cure 570afe09, over the T52 cut 970a2bac. It rides no round till
