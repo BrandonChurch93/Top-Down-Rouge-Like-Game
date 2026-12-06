@@ -83,8 +83,10 @@ const countedLifted: string[] = [];
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 const midY = (r: { y: number; height: number }): number => r.y + r.height / HALF;
 
-/** A piece of the kit that is a plate (a button, a tab, a pill, a strip, a bar's track), by the register's own word. */
-const isPlate = (it: Thing): boolean => it.kind !== 'text' && it.piece !== undefined && rowOf(COMMITTED, it.piece)?.row.kind === 'plate';
+/** The frames that are plates of one line (src/ui/tail-plates.json `lines`: the lesson's plate; tests/ui/line-frames.test.ts). */
+const LINE_FRAMES = new Set((tailPlates as unknown as { lines: string[] }).lines);
+/** A piece of the kit that is a plate (a button, a tab, a pill, a strip, a bar's track), by the register's own word; or such a frame. */
+const isPlate = (it: Thing): boolean => it.kind !== 'text' && it.piece !== undefined && (rowOf(COMMITTED, it.piece)?.row.kind === 'plate' || LINE_FRAMES.has(it.piece.part));
 /** A plate with a well: a bar's track, whose fill is laid in it (the register's `well`). */
 const hasWell = (it: Thing): boolean => isPlate(it) && it.kind !== 'text' && rowOf(COMMITTED, it.piece!)?.row.well !== undefined;
 const HAIR = 1e-6;

@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { capsOf, capsOnPlates, faceRows, headWords, pairWords, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { capsOf, capsOnPlates, faceRows, headWords, lineGroups, pairWords, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
 import { iconWidth } from './beside';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
@@ -1027,14 +1027,18 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // Then a word and the figure after it with its icon stand, as one group, in the middle of their plate (the
   // lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT, point 2; the sixth reader's row B22; `pairWords`):
   // by their ink, the letters' width by the widths' table, the icon as the committed register shapes it.
-  const paired = pairWords(stats, (el) => {
+  const wideIn = (el: LayoutElement): number | null => {
     const said = saidOf(el);
     const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
     return said === null || el.size === undefined || measure === null ? null : measure(said, sizeAt(el, stripped));
-  }, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
+  };
+  const paired = pairWords(stats, wideIn, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
   // Then a plate's own word that keeps the same room at both ends stands in the middle of the plate (the same
   // rule, points 1, 5 and 6; the sixth reader's row B23; `headWords`): by its ink.
-  const file = headWords(paired, sidesIn);
+  // Then the pieces on both sides of a line frame's word stand with it, as one group, in the middle of the frame
+  // (the same rule, point 2, on the lesson's plate; the lead's order of Dec 6, 2026, 8:40 AM MT, row (4); `lineGroups`).
+  // An icon alone in its box is a square of its `icon_h` (else half its box's height) about the box's middle, as drawn below.
+  const file = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: el.icon_h ?? el.box[3]! / 2 }));
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];

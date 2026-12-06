@@ -478,6 +478,81 @@ function pairMoved(plate: LayoutElement, kids: readonly LayoutElement[], wideOf:
 }
 
 /**
+ * THE PIECES ON BOTH SIDES OF A LINE FRAME'S WORD AND THE WORD ARE ONE GROUP IN THE MIDDLE OF THE FRAME (the
+ * lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT, point 2: an icon and its word stand as one group;
+ * his order of 8:40 AM MT, row (4), on the sixth reader's thirteenth table: the lesson's key caps, its words and
+ * its trail stood 3 px left of the plate's middle on the computer and 5 px on the iPad; the seventh reader's
+ * "Hold" on the phones). The files lay the group by the layout tool's measure of the words and by the pieces'
+ * boxes; the words a window draws are seldom so wide, and a piece's paint does not fill its box (the trail's
+ * star ends in a point). Here the group is moved as one, the room between its members as the file lays it, so
+ * that ITS INK has its middle at the frame's: from the first lit paint of its first member to the last of its
+ * last. A piece's lit paint is the table's, at its farthest (src/ui/part-edges.json: `lit_rows`, or `lit`, or
+ * `paint`; a thing the table does not hold fills its box); an icon that stands alone in its box is drawn as a
+ * square about the box's middle (`iconOf`: its part and its side, as the composer draws it), and its paint is
+ * that square's; the word's ink is its box's left, its letters' width and its first and last letter's own
+ * margins. THE FRAME'S OWN ENDS (its studs: the pieces named of the frame, `<frame>.<piece>`, and two like
+ * pieces that mirror each other about the frame's middle) are no member and stay.
+ * At any depth. Left as laid: a frame with more words than one or with a word on more lines than one, a word
+ * not set left, a word with no member before it or none after it (a line set left that runs on to the
+ * frame's end: the resume panel's note), a word wider than its box, a width not known.
+ */
+export function lineGroups<F extends { elements: LayoutElement[] }>(file: F, wideOf: (word: LayoutElement) => number | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null, iconOf: (piece: LayoutElement) => { part: string; side: number } | null): F {
+  const laid = groupsIn(file.elements, wideOf, sidesOf, iconOf);
+  return laid === null ? file : { ...file, elements: laid };
+}
+function groupsIn(elements: readonly LayoutElement[], wideOf: (word: LayoutElement) => number | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null, iconOf: (piece: LayoutElement) => { part: string; side: number } | null): LayoutElement[] | null {
+  let laid: LayoutElement[] | null = null;
+  elements.forEach((frame, at) => {
+    const kids = frame.children;
+    if (kids === undefined) return;
+    const under = groupsIn(kids, wideOf, sidesOf, iconOf);
+    const moved = groupMoved(frame, under ?? kids, wideOf, sidesOf, iconOf);
+    if (under === null && moved === null) return;
+    laid ??= elements.slice();
+    laid[at] = { ...frame, children: moved ?? under! };
+  });
+  return laid;
+}
+/** How far in from its box's left and right a piece's lit paint ends at its farthest, as shares of its picture's width. */
+function litEnds(part: string | undefined): { left: number; right: number } {
+  const row = part === undefined ? undefined : EDGES[part];
+  if (row === undefined) return { left: 0, right: 0 };
+  const four = row.lit ?? row.paint;
+  const [left, right] = row.lit_rows !== undefined ? [Math.min(...row.lit_rows.map((r) => r[0])), Math.min(...row.lit_rows.map((r) => r[1]))] : four !== undefined ? [four[0], four[2]] : [0, 0];
+  return { left: left / row.size[0], right: right / row.size[0] };
+}
+function groupMoved(frame: LayoutElement, kids: readonly LayoutElement[], wideOf: (word: LayoutElement) => number | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null, iconOf: (piece: LayoutElement) => { part: string; side: number } | null): LayoutElement[] | null {
+  const own = boxOf(frame);
+  if (own === null || frame.part === undefined || !LINE_FRAMES.has(frame.part)) return null;
+  const boxed = kids.map((kid, index) => ({ kid, index, box: boxOf(kid) })).filter((k): k is { kid: LayoutElement; index: number; box: Box } => k.box !== null);
+  // The frame's own ends: the pieces named of the frame, and two like pieces that mirror each other about its middle.
+  const isEnd = (k: typeof boxed[number]): boolean => k.kid.part !== undefined && (k.kid.part.startsWith(`${frame.part}.`) || boxed.some((q) => q !== k && q.kid.part === k.kid.part && q.box[1] === k.box[1] && q.box[2] === k.box[2] && q.box[3] === k.box[3]
+    && Math.abs(midX(k.box) + midX(q.box) - own[2]) <= FILL_HAIR_PX));
+  const members = boxed.filter((k) => !isEnd(k));
+  const words = members.filter((k) => isWord(k.kid) && k.kid.part === undefined);
+  if (words.length !== 1) return null;
+  const word = words[0]!;
+  if ((word.kid.lines ?? 1) !== 1 || word.kid.align !== 'left' || word.kid.size === undefined || word.kid.icon !== undefined) return null;
+  const [wide, sides] = [wideOf(word.kid), sidesOf(word.kid)];
+  if (wide === null || sides === null || wide > word.box[2]) return null;
+  const others = members.filter((k) => k !== word);
+  if (!others.some((k) => midX(k.box) < word.box[0]) || !others.some((k) => midX(k.box) > word.box[0] + word.box[2])) return null;
+  const ends = others.map((k) => {
+    // An icon alone in its box: a square about the box's middle. Every other piece fills its box.
+    const icon = k.kid.part === undefined ? iconOf(k.kid) : null;
+    const [left, wide, lit] = icon === null ? [k.box[0], k.box[2], litEnds(k.kid.part)] : [midX(k.box) - icon.side / HALF, icon.side, litEnds(icon.part)];
+    return [left + lit.left * wide, left + wide - lit.right * wide] as const;
+  });
+  const from = Math.min(word.box[0] + sides.left, ...ends.map((e) => e[0]));
+  const to = Math.max(word.box[0] + wide - sides.right, ...ends.map((e) => e[1]));
+  const dx = own[2] / HALF - (from + to) / HALF;
+  if (dx === 0) return null;
+  const moved = kids.slice();
+  for (const k of members) moved[k.index] = { ...k.kid, box: [k.box[0] + dx, k.box[1], k.box[2], k.box[3]] };
+  return moved;
+}
+
+/**
  * A PLATE'S OWN WORD THAT KEEPS THE SAME ROOM AT BOTH ENDS STANDS IN THE MIDDLE OF THE PLATE (the lead's rule
  * of a word in its box, Dec 6, 2026, 1:50 AM MT, points 1, 5 and 6: a head word stands on the middle of what
  * it crowns, a head plate with studs holds its word in the middle; the sixth reader's row B23: the word of the
@@ -600,6 +675,13 @@ const FILL_HAIR_PX = 1e-6;
  * letter with a tail (a count: "3 of 5"). Held by tests/ui/caps-on-plates.test.ts against the carried files.
  */
 const COUNTED_PLATES = new Set(Object.entries((tailPlates as unknown as { counted: Record<string, string[]> }).counted).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
+/**
+ * THE FRAMES THAT ARE PLATES OF ONE LINE (src/ui/tail-plates.json `lines`: the lesson's plate): cut in nine, so the
+ * register calls them frames, and laid as a plate with one line of words in its middle. A word of one line alone
+ * in the middle of such a frame is marked as on a plate of the kit (`capsOnPlates`), and the pieces on both
+ * sides of it stand with it as one group (`lineGroups`).
+ */
+const LINE_FRAMES = new Set((tailPlates as unknown as { lines: string[] }).lines);
 /** A letter or a figure: what a word must hold to have a capital's height to stand by. */
 const LETTER = /[\p{L}\p{N}]/u;
 
@@ -740,11 +822,17 @@ export interface PlateWords {
  * carried files (src/ui/tail-plates.json: a chip, a name's plate, a pill). A word in capitals and figures only
  * ("CONTINUE", "79 / 100"), and a word on a plate no tail ever stands on (the strip's "Level 21"), stands by
  * (i): no tail can come on its line; it is lifted only as one of a row.
+ * A FRAME THAT IS A PLATE OF ONE LINE (the lesson's plate; `LINE_FRAMES`; the lead's order of Dec 6, 2026, 8:40 AM
+ * MT, row (4), on the sixth reader's thirteenth table: its words stood 5 and 6 px high) is a plate here: a word
+ * of one line alone in its middle keeps its mark. The table tells no face of it, so nothing is lifted on it:
+ * every lesson's line is (i).
  * The marks are changed in `items` in place.
  */
 export function capsOnPlates(items: Item[], kit: PlateWords): void {
   const midOf = (r: Rect): { x: number; y: number } => ({ x: r.x + r.width / HALF, y: r.y + r.height / HALF });
   const inside = (inner: Rect, outer: Rect): boolean => inner.x >= outer.x - FILL_HAIR_PX && inner.y >= outer.y - FILL_HAIR_PX && inner.x + inner.width <= outer.x + outer.width + FILL_HAIR_PX && inner.y + inner.height <= outer.y + outer.height + FILL_HAIR_PX;
+  // A plate of the kit, or a frame that is a plate of one line (`LINE_FRAMES`: the lesson's plate).
+  const isPlate = (it: Item): boolean => kit.plate(it) || (it.kind !== 'text' && it.piece !== undefined && LINE_FRAMES.has(it.piece.part));
   const under = (n: number): number => {
     const mid = midOf(items[n]!.rect);
     let first = -1;
@@ -752,7 +840,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
       const it = items[i]!;
       if (it.kind === 'text' || (it.piece === undefined && it.fill === null)) continue;
       if (!(mid.x >= it.rect.x && mid.x <= it.rect.x + it.rect.width && mid.y >= it.rect.y && mid.y <= it.rect.y + it.rect.height)) continue;
-      if (first < 0) { if (kit.plate(it)) return i; first = i; continue; }
+      if (first < 0) { if (isPlate(it)) return i; first = i; continue; }
       if (kit.well(it) && inside(items[first]!.rect, it.rect)) return i;
     }
     return first;
@@ -785,7 +873,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     // As the painter draws it: a word wider than its room is drawn smaller, its capitals and its tail with it.
     const fit = item.fit ?? 1;
     const size = item.sizePx * fit;
-    if (!kit.plate(plate)) {
+    if (!isPlate(plate)) {
       if (kit.dead(plate)) twins.push({ word: item, plate, size });
       else { delete item.caps; delete item.fit; }
       return;
