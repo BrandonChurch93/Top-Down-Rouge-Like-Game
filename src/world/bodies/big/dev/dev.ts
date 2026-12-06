@@ -24,8 +24,9 @@
 //                 the Houndmaster);
 //   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
-//   painted()     the last item of the shown body the scene handed its painter (its flags, its hit's tick) and the
-//                 word of `flashing` the sink carried;
+//   painted()     the last item of the shown body the scene handed its painter (its flags, its hit's tick), the
+//                 word of `flashing` the sink carried, and under `rules` the key its code named for it (`key`,
+//                 and `over`, the rider's key of a body of two layers);
 //   flashing(w)   the player's `flashing` set as the settings screen sets it;
 //   statuses()    what the rules say of the shown body's statuses now (stunned, the statuses it shows, its health).
 //   beside(list)  further big bodies drawn beside the shown one, each by its own painter through the scene's own
@@ -307,8 +308,11 @@ function says(mode: 'off' | 'item' | 'rules'): void {
   const aimed = mode === 'rules' && !ELITE && layered(GIANT);
   paint(LINE.pack, 'enemy', LINE.look, LINE.form, (item, sink) => {
     asked += 1;
-    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null };
-    painter(aimed ? aimFromRules(item) : item, sink);
+    const handed = aimed ? aimFromRules(item) : item;
+    // the key the body's own code names for the item its painter is handed now (BigBody.poseAt, the call the painter itself makes)
+    const named = mode === 'rules' && !ELITE && GIANT.poseAt ? GIANT.poseAt(fromRules(handed), sink.now ?? 0) : null;
+    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : null, over: named?.over?.frame ?? null };
+    painter(handed, sink);
     // under `rules`: a dead boss's part, at its last place with the tick he died (the scene lists it no more)
     if (mode === 'rules' && item.deadAt !== undefined && PART) {
       PART = { ...PART, item: { ...PART.item, deadAt: item.deadAt } };
@@ -325,7 +329,7 @@ function says(mode: 'off' | 'item' | 'rules'): void {
 }
 
 /** The last item of the shown body the scene handed its painter, and the word of `flashing` its sink carried: what a still of a state stands on. */
-let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null } | null = null;
+let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null } | null = null;
 const painted = (): typeof last => last;
 
 /** The player's `flashing` set as the settings screen sets it (src/app/game.ts, setFlashing); answers the words there are. No rule reads it. */

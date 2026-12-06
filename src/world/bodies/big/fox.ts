@@ -200,17 +200,23 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
       return recoiled(clips, riding(at, now, 'ride', 0, since), at, now);
     }
     if (word === GONE) return held(`escape-${escape}`, 'escape', escape - 1, since);
+    // The rest that follows Caltrop Spill: the strike's key and the recovery's three, evenly over the rest.
+    // PICK (game-plan/ENEMIES-bosses.md l.228: "A flinch never moves the body and never restarts, retargets or
+    // delays a tell, a strike or a recovery"; ./big.ts, its own pick on that line: in a strike and a recovery
+    // the key stays the clip's own and the hit shows as the code's recoil and the flash): these four are the
+    // card's strike and recovery, so a hit recoils them and the flinch's keys do not take their place. SEEN AT
+    // PLAY, Dec 6, 2026 (LA1.6, rider all, seed 20261202, the wide window): with the flinch laid first, the hits
+    // of one rest left the strike's key in no step of it. To undo: this block below the flinch's.
+    if (word === SPILLED && at.stateSince !== undefined && at.until !== undefined && at.until > at.stateSince) {
+      const c = even(spill, at.until - at.stateSince), key = keyAt(c, clamp(since, 0, c.ticks)), strikes = n(`${rider}-caltrop-strike`);
+      const frame = key < strikes ? `${rider}-caltrop-strike-${key + 1}` : `${rider}-caltrop-recovery-${key - strikes + 1}`;
+      return recoiled(clips, riding(at, now, key < strikes ? `${rider}-caltrop-strike` : `${rider}-caltrop-recovery`, key < strikes ? key : key - strikes, since, frame), at, now);
+    }
     // The flinch's three baked keys, where he rides or rests (./big.ts: never over a tell, a strike, a recovery,
     // the opening or the entry).
     if (at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
       const t = now - at.hitAt, key = keyAt(clips.flinch, t);
       return { frame: `flinch-${key + 1}`, clip: 'flinch', key, t, squash: 0, tilt: 0, alpha: 1 };
-    }
-    // The rest that follows Caltrop Spill: the strike's key and the recovery's three, evenly over the rest.
-    if (word === SPILLED && at.stateSince !== undefined && at.until !== undefined && at.until > at.stateSince) {
-      const c = even(spill, at.until - at.stateSince), key = keyAt(c, clamp(since, 0, c.ticks)), strikes = n(`${rider}-caltrop-strike`);
-      const frame = key < strikes ? `${rider}-caltrop-strike-${key + 1}` : `${rider}-caltrop-recovery-${key - strikes + 1}`;
-      return riding(at, now, key < strikes ? `${rider}-caltrop-strike` : `${rider}-caltrop-recovery`, key < strikes ? key : key - strikes, since, frame);
     }
     // The rest while running: the riding key, the glance back, the chest.
     if ((word === REST || word === SPILLED) && left !== undefined) {

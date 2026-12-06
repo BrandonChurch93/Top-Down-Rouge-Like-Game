@@ -223,8 +223,14 @@ describe('the baked clips', () => {
     }
     expect(pose(at({ state: 'gone', stateSince: T0, until: T0 }), T0).frame).toBe(`escape-${keys.escape}`);
   });
-  it('flinches by its three baked keys where he rides or rests, and by the code\'s recoil alone in a tell', () => {
-    for (const word of ['run', 'rest', 'spilled', 'start']) {
+  it('flinches by its three baked keys where he rides or rests, and by the code\'s recoil alone in a tell and over the spill\'s keys', () => {
+    // the spill's strike and recovery keep their keys through a hit (ENEMIES-bosses.md l.228; fox.ts, `spilled`)
+    const spilt = state('spilled', times.rest);
+    expect(shown({ ...spilt, hitAt: T0 }, T0, T0 + times.rest, true)).toEqual(shown(spilt, T0, T0 + times.rest, true));
+    for (let now = T0; now < T0 + clips.flinch.ticks; now++) expect(pose({ ...spilt, hitAt: T0 }, now).clip).not.toBe('flinch');
+    expect(pose({ ...spilt, hitAt: T0 }, T0 + 1).tilt).toBeLessThan(pose(spilt, T0 + 1).tilt);
+    expect(pose({ ...spilt, hitAt: T0 }, T0 + 1).squash).toBeLessThan(pose(spilt, T0 + 1).squash);
+    for (const word of ['run', 'rest', 'start']) {
       expect(shown(state(word, times.rest, { hitAt: T0 }), T0, T0 + clips.flinch.ticks)).toEqual(named('flinch'));
       expect(pose(state(word, times.rest, { hitAt: T0 }), T0 + clips.flinch.ticks).clip).not.toBe('flinch');
     }

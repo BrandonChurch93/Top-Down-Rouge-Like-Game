@@ -304,6 +304,7 @@ try {
       let stood = 0, lastTick = -2;
       const track = [];
       const boxes = [];
+      const keys = [];
       for (let i = 0; i < clipS * 60; i++) {
         const shot = await page.evaluate(async ([says, box, px, w, h, face]) => {
           window.showcase.advance(1);
@@ -331,17 +332,22 @@ try {
           // the words the page handed a boss's part (dev.ts, partFromRules; under a painter told by the rules alone), where it handed any
           const p0 = w0 && w0.part;
           const part = p0 && (p0.state || p0.deadAt !== null) ? `; part: ${[p0.state ? `state ${p0.state}` : '', p0.until !== null ? 'until' : '', p0.deadAt !== null ? 'deadAt' : ''].filter(Boolean).join(', ')}` : '';
-          return { url, now: `${f ? `${f.phase} ${f.attack}` : 'no fight'}${part}`, tick: f ? f.tick : w0 ? w0.tick : -1, at, cut };
+          // the key the body's code named for the item its painter was handed in this frame (dev.ts, painted); null where it was not painted
+          const l0 = window.bigDev.painted();
+          // with the sink's own `now` of that call: a frame in which the body was not painted carries the `now` of the frame before
+          const key = l0 && l0.key ? { key: l0.over ? `${l0.key} + ${l0.over}` : l0.key, now: l0.now } : null;
+          return { url, now: `${f ? `${f.phase} ${f.attack}` : 'no fight'}${part}`, tick: f ? f.tick : w0 ? w0.tick : -1, at, cut, key };
         }, [SAYS, clipBox, pxPerL, width, height, clipFace]);
         // where the body stands in each frame (the window follows the knight): the proof's strip is cut about it
         track.push(shot.at);
+        keys.push(shot.key);
         if (shot.cut) boxes.push(shot.cut);
         writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
         if (said[said.length - 1]?.now !== shot.now) said.push({ frame: i, now: shot.now });
         if (shot.tick === lastTick) stood++;
         lastTick = shot.tick;
       }
-      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', interface: clipFace, phases: said, stepsTheRulesStood: stood, track, ...(clipBox ? { box: clipBox, boxes } : {}) });
+      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', interface: clipFace, phases: said, stepsTheRulesStood: stood, track, keys, ...(clipBox ? { box: clipBox, boxes } : {}) });
       console.log(`big still: ${dir}: ${clipS * 60} frames, one a step, from step ${from}, the rules stood still in ${stood} of them: ${said.map((s) => `${s.frame} ${s.now}`).join('; ')}`);
     }
     if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }
