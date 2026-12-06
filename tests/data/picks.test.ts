@@ -13,7 +13,7 @@ import settingsProvenance from '../../src/data/provenance/settings.json';
 const READS_MADE_DATA_MS = 60_000;
 
 describe('picks', () => {
-  const prov = (viewsProvenance as unknown as { picks: { file: string; values: Record<string, { file: string; line: number; plan: { file: string; line: number; words: string }[]; read?: { how: string; setting: string; file: string; line: number; overridden: boolean } }> } }).picks;
+  const prov = (viewsProvenance as unknown as { picks: { file: string; values: Record<string, { file: string; line: number; plan: { file: string; line: number; words: string }[]; laid?: { how: string }; read?: { how: string; setting: string; file: string; line: number; overridden: boolean } }> } }).picks;
   const record = settingsProvenance as unknown as Record<string, { file: string; line: number; overridden?: { plan_value: string; new_value: string } }>;
   const values = views.picks.values as Record<string, PickValue | undefined>;
   it('gives each pick its word, its source marked PICK and the plan\'s lines it completes; a pick is no setting', () => {
@@ -55,10 +55,35 @@ describe('picks', () => {
       expect(name in settings).toBe(false);
     }
     // a word is no number, and a name the picks do not hold is none
-    const word = views.picks.order.find((n) => !prov.values[n]!.read)!;
+    const word = views.picks.order.find((n) => !prov.values[n]!.read && !prov.values[n]!.laid)!;
     expect(() => pickNumber(word)).toThrow(/is a word and no number/);
     expect(() => pickNumber(views.picks.order.join('+') + '+')).toThrow(/hold no value named/);
     expect(pickWord(word)).toBe(values[word]!.value);
+  }, READS_MADE_DATA_MS);
+
+  // The lead's word of Dec 6, 2026, 1:07 PM MT: "a named measure for the tile of the reward card of the chest ...
+  // a pick for the look". A number laid by an order: the figures of its own row, with its source marked PICK and
+  // the plan's words it completes; the plan lends none and it is no setting.
+  it('gives a number laid by an order by pickNumber: the figures of its own row, one plain number above 0, with the plan\'s line it completes', () => {
+    const laid = views.picks.order.filter((n) => prov.values[n]!.laid);
+    expect(laid.length).toBeGreaterThan(0);
+    for (const name of laid) {
+      const e = values[name]!, p = prov.values[name]!;
+      const row = fs.readFileSync(p.file, 'utf8').split('\n')[p.line - 1]!.split('\t');
+      expect(row[0]).toBe(name);
+      expect(row[1]).toBe(e.value);
+      expect(e.value).toMatch(/^\d+(?:\.\d+)?$/);
+      expect(pickNumber(name)).toBe(Number(row[1]));
+      expect(pickNumber(name)).toBeGreaterThan(0);
+      expect(e.planValueOf).toBeUndefined();
+      expect(p.read).toBeUndefined();
+      expect(p.laid!.how).toBeTruthy();
+      expect(e.source.startsWith('PICK: ')).toBe(true);
+      expect(name in settings).toBe(false);
+      expect(p.plan.length).toBeGreaterThan(0);
+      for (const s of p.plan) expect(fs.readFileSync(s.file, 'utf8').split('\n')[s.line - 1]!.includes(s.words)).toBe(true);
+      console.log(`pick, a number laid by an order: ${name} = ${pickNumber(name)} (${p.file} line ${p.line}; it completes ${p.plan.map((s) => `${s.file} line ${s.line}`).join(', ')})`);
+    }
   }, READS_MADE_DATA_MS);
 
   // A colour the plan names in words and gives no figures (the marks' painter's ask of Dec 4, 2026, 10:36 PM MT,

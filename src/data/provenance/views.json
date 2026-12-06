@@ -15130,6 +15130,20 @@
     "how": "a word laid by an order, with its source beside it and marked PICK, by its row of pipeline/picks.where.tsv; no line of the plan gives it; the words of the plan it completes are found on their one line each",
     "line": 2,
     "values": {
+      "chest_reward_weapon_laid_on_side_ratio_min": {
+        "file": "pipeline/picks.where.tsv",
+        "laid": {
+          "how": "a number laid by an order: the figures of the row's own value cell; no line of the plan gives it and the plan lends none"
+        },
+        "line": 5,
+        "plan": [
+          {
+            "file": "game-plan/SCREENS-run.md",
+            "line": 452,
+            "words": "Three framed item tiles with separate dark iron nameplates beneath each"
+          }
+        ]
+      },
       "elite_boar_raider_weapon_hand": {
         "file": "pipeline/picks.where.tsv",
         "line": 2,
@@ -16396,6 +16410,15 @@
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text; clocks in seconds; the length of a list is twice its middle mark, checked against the rule the text opens with and against the minutes of the label where it names them",
     "line": 1009
+  },
+  "regularMovePoseRate": {
+    "column": "Regular",
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the cell of the row \"Move\" under the heading \"Regular\": the name in code marks, then a rate with its unit and a gait, then a rate and a gait each, to the full stop; the gaits are the cell's own words",
+    "line": 624,
+    "row": "Move",
+    "where": "pipeline/regular-move-pose-rate.where.tsv",
+    "words": "`regular_move_pose_rate_per_s` 6 frames/s Slow, 8 Walk, 11 Run, 14 Sprint."
   },
   "relicCardLines": {
     "file": "game-plan/GAME-PLAN-text.md",

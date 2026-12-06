@@ -81,3 +81,23 @@ export function readAddendaSettings(read, addendaDir, settings, where) {
   }
   return { values, provenance, count: Object.keys(values).length, files, setAnew };
 }
+
+/**
+ * What the run says of the settings a newer addendum set anew (the lead's order of Dec 6, 2026, 11:42 AM MT: "the
+ * row of the later number wins and data:check names both lines"): one line a setting, the older line and the newer
+ * line, each with its file, its line and the value written there, read from the two lines themselves. A line that
+ * no longer reads as that setting's stops by name; nothing is said in its place.
+ * @param {{name: string, file: string, line: number, by: {file: string, line: number}}[]} setAnew the list readAddendaSettings returns (the manifest's counts.addendaSetAnew)
+ * @param {(relPath: string) => string | null} read the text of a file of the repo by its path, null when it is not there
+ * @returns {string[]}
+ */
+export function setAnewLines(setAnew, read) {
+  const written = (name, file, line) => {
+    const text = read(file);
+    if (text === null) throw new AddendumSettingError(`${file} line ${line}: ${name} is listed as set anew and the addendum ${file} is not in this clone`);
+    const m = LINE.exec(text.split('\n')[line - 1] ?? '');
+    if (!m || m[1] !== name) throw new AddendumSettingError(`${file} line ${line}: ${name} is listed as set anew and the line does not read as \`${name}\` = value`);
+    return m[2].trim();
+  };
+  return setAnew.map((a) => `${a.name}: ${a.file}:${a.line} ${written(a.name, a.file, a.line)} -> ${a.by.file}:${a.by.line} ${written(a.name, a.by.file, a.by.line)}`);
+}
