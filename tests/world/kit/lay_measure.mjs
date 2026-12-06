@@ -263,6 +263,16 @@ const across = (word) => (dir, cell, text) => {
   const [l, r] = face.leastGaps;
   return { off: Math.abs(l - r), says: `ink x${ink[0]}..${ink[2]}, L${round1(l)} R${round1(r)} to the nearest painted thing (on the capitals' rows alone L${round1(face.gaps[0])} R${round1(face.gaps[2])}): L and R ${round1(Math.abs(l - r))} px apart, the word ${l > r ? 'right' : 'left'} of the room's middle` };
 };
+/**
+ * Across, on a plate that ends in a point: the room is read ON THE CAPITALS' ROWS ALONE (the lead's ruling of Dec 6,
+ * 2026, 3:23 AM MT, on the level plate: its room ends at the plate's edge over the capitals' rows, not at the root
+ * of the point, which lies under and over them). The median reach over the ink's rows, the readers' gap.
+ */
+const acrossCapitals = (word) => (dir, cell, text) => {
+  const { ink, face } = read(dir, cell, text).word(word(cell));
+  const l = face.gaps[0], r = face.gaps[2];
+  return { off: Math.abs(l - r), says: `ink x${ink[0]}..${ink[2]}, L${round1(l)} R${round1(r)} to the nearest painted thing on the capitals' rows (over the face's whole height L${round1(face.leastGaps[0])} R${round1(face.leastGaps[1])}): L and R ${round1(Math.abs(l - r))} px apart, the word ${l > r ? 'right' : 'left'} of the room's middle` };
+};
 const air = (word) => (dir, cell, text) => {
   const { ink, face } = read(dir, cell, text).word(word(cell));
   const share = register()[cell.part].face_air;
@@ -497,8 +507,8 @@ const CHEST_NAMES = [
   ...fourAtBoth('chest/chest_peak_three', { name: 'Knight\'s Lance name' }).filter((cell) => UPRIGHT_ROWS.includes(cell.window)),
 ];
 export const ROWS = [
-  { row: 'h', what: 'the level plate: "Level 21" between the seal and the root of the point', rule: `the figure as far from the seal as from the root of the point, to ${WITHIN_PX} px, at two figures and at one`,
-    cells: [...four('hud/hud_wave'), ...four('hud/hud_wave', { variant: LEVEL_ONE.variant })], measure: across(() => 'level') },
+  { row: 'h', what: 'the level plate: "Level 21" between the seal and the plate\'s edge over the capitals\' rows', rule: `the figure as far from the seal as from the plate's edge on the capitals' rows, to ${WITHIN_PX} px, at two figures and at one`,
+    cells: [...four('hud/hud_wave'), ...four('hud/hud_wave', { variant: LEVEL_ONE.variant })], measure: acrossCapitals(() => 'level') },
   { row: 'b', what: 'a head word on the middle of what it crowns (the upright phone)', rule: `the head's middle within ${WITHIN_PX} px of the middle of the seal, or of the line it stands over`,
     cells: [
       { moment: 'land_view/level_open', window: 'phoneUpright', crown: { seal: 'header crest seal' } },

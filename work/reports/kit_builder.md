@@ -5,6 +5,30 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 72: THE ONE SHA FOR T53 WITH THE LANDED MAIN MERGED, MEASURED ALONE; RED FIRST, ROW (x), THE PILL UNDER A BOSS'S BAR (written 11:36 AM MT by the clock, Dec 6, 2026). Handed: eb582feabc0a54aa31e3a315e1fb9e525acef80c on agent/world-kit, a merge of 48036801 (KIT 72's red row over KIT 71) with main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (round T52 landed); it holds KIT 68 to 72, which main does not
+
+No test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` was in my list before this hand-in (exit 0 on the merged head: the table did not move by the merge, 122 files, 57,255,948 B).
+
+WHAT IT HOLDS over main 7e5612b0, a line a thing (51 paths; outside my folders ASSETS.md alone, the kit's rows):
+- KIT 68 to 70, taken for T53 by the lead as 6be91c27 (10:42 AM MT): the matte of Defeat's two cuts wired, the tall name plate's face_inset, the red rows (u), (v), (w), the sheets.
+- KIT 71: the tall chest ribbon `section.strip.iron.tall`, a working picture NOT APPROVED, bound, in the pack, NOT WIRED (no layout and nothing of src/ names it), with its sheet. The lead's word of 11:16 AM MT: the sheet is looked at after the status; my pick (it grows about its own middle) stands as the working answer.
+- KIT 72, RED FIRST (48036801): row (x) of tests/world/kit/lay_measure.mjs and its line of TODAY in ui_kit.lay.test.ts, THE PILL UNDER A BOSS'S BAR HIGH ENOUGH FOR ITS WORD (the lead's row of 10:42 AM MT, "section.pill on the sideways phone (reader 7, short by 1): a row of yours after the ribbon"). Three moments of the boss bar (bar_level_clear, bar_twin, bar_lord_guarded), four words, the four windows, read as (u), (v), (w) are read. None of the four words hangs a tail, so each is given a tail's room, its share measured on the chest's names. The red's output, written before any cure: `assets-src/ui-kit/red/KIT 72 row x, the pill under a boss's bar too low on the computer and the sideways phone.txt`.
+  MEASURED (on 30c07055's stills, 11:15 AM MT): THE COMPUTER, section.pill 47 units high: the face 33 rows, the capital 24, a tail's room 8: 1 row of the capital over the face's top, 2 clear under: 3 ROWS TOO LOW. THE SIDEWAYS PHONE, section.pill 22 units: the face 47 rows, the capital 35, a tail's room 12: 2 rows of the capital over the top, 2 under: 4 ROWS TOO LOW (the seventh reader's "short by 1" counted 2 clear rows under the tail alone, not over the capital as well). THE iPAD (section.pill 40 units, face 56 rows) and THE UPRIGHT PHONE (pill.dark.plain 24 units, face 52 rows) HOLD: 3 or 4 clear over, 2 under.
+  NO CURE IS IN IT. What the measures say of the cure (STATED, my read): the same picture holds where its box is higher (the seventh reader: at 23.5 units on the sideways phone "Damage by weapon" stands with 2 over and 2 under), so the face grows by the BOX, with no new picture and no megabyte: the pill under the boss's bar about 24 units high on the sideways phone and about 50 on the computer. The box is the composer's (the third helper's), not mine.
+
+MEASURED ALONE on exactly eb582feab (nothing beside it on my machine; 11:21:27 to 11:35:47 AM MT; a first run begun 11:16:14 AM on 48036801 was stopped at 11:20 AM when the landing notice came, and is thrown away):
+- the 21 checks of my list (the kit's pipeline `--check`s, the base table, the makers, tsc): 21 of 21 exit 0 (11:21:27 to 11:24:40 AM).
+- tsc --noEmit: exit 0.
+- vitest, my list (tests/world/kit whole, tests/ui/paint-kit, kit_lacking, paint-rims, part-edges-size, tests/engine-math, tests/no-clock, tests/app/defeat-art, results, tests/tools/marks, tests/ui/binders/codex_bestiary): 42 files passed, 0 failed; 478 tests passed, 18 expected fail, 0 failed, 0 skipped (536.4 s).
+- npm run marks: exit 0; its last line begins "marks: PASS  1015 pictures read of this tree (1006 named by a row of ASSETS.md, 9 with no row)".
+- npm run build: exit 0.
+
+NOT RUN: the whole npm test; the page check; the fit check and the picture ledger (the tall ribbon adds 1,744,320 B decoded where a screen loads it; no screen does yet); the gate; judged; the programs' check.
+KNOWN RED: none of my list. The 18 expected fails are the 17 open rows of the lay table (its 19 rows less the cured (c) and (e); (x) is new) and 1 older one among ui_kit.fade, ui_kit and ui_kit.words_tall (those three files run again after the measured run: 36 passed, 1 expected fail).
+src/data/MANIFEST.json and the rides' hashes: NOT MOVED (no path of src/, tools/ or package.json is in my diff against main).
+LANDS TOGETHER WITH: nothing. The third helper's wiring of the tall name plate and of the tall ribbon reads the register rows this sha ships.
+JOIN: git fetch origin agent/world-kit && git merge eb582feabc0a54aa31e3a315e1fb9e525acef80c
+
 ## KIT 71: THE TALL CHEST RIBBON, MADE, IN THE PACK, NOT WIRED, AND ITS ONE SHEET FOR THE LEAD'S LOOK (written 11:09 AM MT by the clock, Dec 6, 2026). NOT A HAND-IN OF A ROUND: nothing of the 21 checks, the quick list, the build or marks is measured on it yet
 
 No test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in (NOT yet run for this rev: it is no hand-in).
