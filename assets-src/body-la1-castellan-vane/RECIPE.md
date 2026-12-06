@@ -188,6 +188,20 @@ STATE (Dec 5, 2026, 8:52 AM MT): THE PART AS THE LEAD RULED IT (Dec 5, 2026, 8:1
 - `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, upright phone at 300 percent - 4682x2288.jpg` (2,482,495 B)
 - `proof/cure1-game-sheet.json`: the record (each pair of stills: tick, key, place, px a L, the cell, how many px stand apart).
 
+## The four single keys whose helm stands over the guard's, in the game's own stills (the mapper's row O1705; begun on the lead's word of Dec 6, 2026, 2:39 AM MT). No take, nothing cut
+
+The helm's table (`proof/helm-table.json`) names a sheet by its middle key; four keys stand at or over its line while their sheet is not named: `p2-v2-tell-3`, `p2-v3-tell-1`, `p2-v3-strike-1`, `p3-v2-rec-1` (`singles.json`, `single`). The row asks a still of the game of each beside the guard, then the lead's look.
+
+    node assets-src/body-la1-castellan-vane/clip-stills.mjs --clips assets-src/body-la1-castellan-vane/singles.json --windows wide --out out/work/bodies-q4/vane-singles/wide
+    node assets-src/body-la1-castellan-vane/clip-stills.mjs --clips assets-src/body-la1-castellan-vane/singles.json --nopack --windows phoneUpright --out out/work/bodies-q4/vane-singles/phoneUpright
+    python3 assets-src/body-la1-castellan-vane/singles-sheet.py
+
+- `clip-stills.mjs` takes `--clips <file>` (by default `cure2.json`, as before); `CLIPS.json` names the file it rode by. Nothing else of it is changed.
+- `singles.json`: three cards (Phase II the thrust, Phase II the pikes, Phase III the thrust), each with its guard, the single keys, and under `maybe` the neighbours stilled where the game lays them in that playing.
+- `singles-sheet.py` proves before it writes (each still is the window and holds the key it is named for; every single key is stilled after its guard; no two cells of a row are one picture; no sheet of 3 MB or more) and writes six sheets and `proof/singles-sheet.json`. THE GAME's rows are cut out of the stills, nothing laid. THE BARE rows are the same keys as the part holds them, scaled by the sheet to the still's px a L on a flat ground: NOT the game's draw, there for the head's size alone, because the scene's stand-in rider stands over him in the thrust's stills (the page's meeting rider is the one he thrusts at).
+- MEASURED by the rides (seed 1, LA1.10, software drawing): the wide window stilled all four at 64 px a L, the upright phone at 96.44; `p3-v2-recopen-1` was not laid in either playing.
+- PICKS: `singles-sheet.py` l.43 to l.46 (the floor kept about him, the enlargement, the margins, the most bytes: the sheet's own); the bare row's ground is the game cell's mean colour, computed.
+
 ## Cure 2, THE CUT: the Banner's tells 1, 3 and 4 cut LARGER by code, no take (the lead's YES of Dec 5, 2026, 8:29 PM MT on the trial's sheets)
 
 The lead: `YES, YOUR PICK: cut larger the Banners tells 1, 3 and 4 ALONE. NOT tell 2, NOT the strike, NOT the ends of Phase I (a drawn reach that grows past an unmoved hit shape tells a player a lie): those and your four single keys are look rows for Phase 3`.
