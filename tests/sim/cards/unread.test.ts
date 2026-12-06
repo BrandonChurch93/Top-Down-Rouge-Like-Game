@@ -5,11 +5,13 @@
 //
 // WHAT THE RULE IS HELD TO: the rules' own files, read as text by this test. The figures a pick moves are the
 // keys of build.derived that differ when the rules' own derive() (src/sim/weapons/stats.ts) is asked after
-// the pick. A figure is ANOTHER RULE'S when a file of src/sim names it that is neither a weapon's own file
-// (src/sim/weapons/<id>.ts of the registry), nor stats.ts (where it is made), nor a helper (a file of the
-// weapons' folder that a weapon's file imports from). A weapon READS a figure when its own file names it,
+// the pick. A figure is THE WEAPONS' OWN when a weapon's own file (src/sim/weapons/<id>.ts of the registry) or
+// a helper (a file of the weapons' folder that a weapon's file imports from) names it and no other file of
+// src/sim does; stats.ts, where the figures are made, and the rule's own file, which names them to say who
+// reads them, are not asked. A figure no file names is not the weapons' (the chests read the Gambler's Bones'
+// rank from the data itself, src/sim/chests/index.ts). A weapon READS a figure when its own file names it,
 // when it calls an exported function of a helper that names it, or when it imports from another weapon's file
-// that reads it. A card is unread when its pick moves a figure, none of the moved is another rule's and no
+// that reads it. A card is unread when its pick moves a figure, every moved figure is the weapons' own and no
 // held weapon reads one. It is a reading of text: it says what a file names, not what a player notices, and
 // where it cannot tell (an import from another weapon's file) it says the weapon reads.
 //
@@ -37,6 +39,7 @@ const ROOT = join(import.meta.dirname, '..', '..', '..');
 const RULES_DIR = 'src/sim';
 const WEAPONS_DIR = `${RULES_DIR}/weapons`;
 const STATS_FILE = `${WEAPONS_DIR}/stats.ts`;
+const RULE_FILE = `${RULES_DIR}/cards/unread.ts`;
 
 // ---- the reading of the rules' text ----
 /** A file's code: its comments taken out, so that a figure named in a comment is not read. */
@@ -58,8 +61,10 @@ const exportsOf = (file: string) => [...textOf(file).matchAll(/^export (?:async 
 /** A figure named as a read: `.name` or `['name']`, by the last word of its key. */
 const named = (figure: string) => new RegExp(`(?:\\.|\\[['"])${figure.split('.').pop()}\\b`);
 const names = (file: string, figure: string) => named(figure).test(textOf(file));
-/** Another rule's: named by a file of the rules that is no weapon's own, not stats.ts and no helper. */
-const anotherRules = (figure: string) => [...TEXT.keys()].some((file) => !OWN_FILES.has(file) && file !== STATS_FILE && !HELPERS.includes(file) && names(file, figure));
+const weapons = (file: string) => OWN_FILES.has(file) || HELPERS.includes(file);
+/** The weapons' own: named by a weapon's file or a helper, and by no other file of the rules (stats.ts and the rule's file not asked). */
+const weaponsOwn = (figure: string) => [...TEXT.keys()].some((file) => weapons(file) && names(file, figure))
+  && ![...TEXT.keys()].some((file) => !weapons(file) && file !== STATS_FILE && file !== RULE_FILE && names(file, figure));
 function reads(weapon: DataId, figure: string, seen: DataId[] = []): boolean {
   const file = fileOf(weapon);
   if (names(file, figure)) return true;
@@ -85,7 +90,7 @@ function moved(state: State, item: DataId): string[] {
 /** What the text says of the card of a relic on this state. */
 function byText(state: State, relic: DataId): boolean {
   const figures = moved(state, relic);
-  if (figures.length === 0 || figures.some(anotherRules)) return false;
+  if (figures.length === 0 || !figures.every(weaponsOwn)) return false;
   return !state.build.weapons.some((slot) => figures.some((figure) => reads(slot.item, figure)));
 }
 
@@ -99,8 +104,8 @@ function made(lay: (state: State) => void): State {
 }
 const card = (state: State, item: DataId): HandCard => itemCard(state, item, false, false);
 const FIGURES = Object.keys(flat(derive(made(() => {}))));
-/** The figures no other rule names: a weapon's alone, or no one's. */
-const ALONE = FIGURES.filter((figure) => !anotherRules(figure));
+/** The figures that are the weapons' own. */
+const ALONE = FIGURES.filter(weaponsOwn);
 
 describe('the table of the rule is the reading of the weapons\' files', () => {
   it('every weapon of the registry has a file of its name and a row; no row is of another', () => {
@@ -109,10 +114,10 @@ describe('the table of the rule is the reading of the weapons\' files', () => {
     expect(HELPERS.length, 'the weapons\' files import from helpers of their folder').toBeGreaterThan(0);
   });
 
-  it('the figures it calls the weapons\' own are those no other rule names', () => {
+  it('the figures it calls the weapons\' own are those a weapon\'s file names and no other rule does', () => {
     expect([...WEAPONS_OWN].sort()).toEqual([...ALONE].sort());
     expect(ALONE.length).toBeGreaterThan(0);
-    expect(ALONE.length, 'some figure is another rule\'s').toBeLessThan(FIGURES.length);
+    expect(ALONE.length, 'some figure is not the weapons\'').toBeLessThan(FIGURES.length);
   });
 
   it('a weapon\'s row is the figures its file reads, no more and no fewer', () => {
@@ -160,8 +165,7 @@ describe('a relic\'s card no held weapon reads', () => {
   });
 
   it('on the first ride\'s own start says what the text says of each relic, and some are unread', () => {
-    const state = rig().state;
-    expect(state.build.weapons.length, 'a new save rides with its starter').toBeGreaterThan(0);
+    const state = made((s) => { carry(s, s.meta.start.loadout.starter, firstRank()); });
     const unread = RELIC_IDS.filter((relic) => relicUnread(state, card(state, relic)));
     expect(unread).toEqual(RELIC_IDS.filter((relic) => byText(state, relic)));
     expect(unread.length).toBeGreaterThan(0);
