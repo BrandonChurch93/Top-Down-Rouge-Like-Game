@@ -2,6 +2,49 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE TESTS LAY BODIES BY THE WAY FORWARD; the Wild Hunt's clause held (the child of the T50 rev; Dec 6, 2026)
+
+Written at 01:41 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME (the merge of the trial head brings the data builder's DV70: field_zoom_start now stands at 0.75). NO LINE OF src IN THIS REV: tests/sim/weapons alone, and this report. The order: the lead's mails of 12:21 AM and 1:07 AM MT ("begin now the first item of your own NOT DONE list"; "your ONE sha over the trial head b3531f06").
+
+THE SHA: the head of agent/weapons, named in my mail. The code measured is `789df1299a6648d05c92325ca0fd41d4e02f75d6`; the sha handed in is its child and adds this report alone. It holds by merges (never rebased, never forced; the trailer on each): the T50 rev `5bdf3e33`, the trial head `b3531f0640d31f2642c75d8a277eb87457a5992a` (origin trial/t50), the helper's `54840cac` (the Wild Hunt's test, fast forward) and `e60699af` (his seven files).
+
+### What it does (two items of the T50 rev's NOT DONE)
+
+1. THE WILD HUNT'S CLAUSE (the_wild_hunt.ts l.75: a target standing on the knight himself takes the way forward) is held off the width: tests/sim/weapons/the_wild_hunt_facing.test.ts, the helper's, 8 tests. Red first, MEASURED by him on main 054cb0ea's src/sim/weapons: 5 of 8 red (every direction but the start's and to the right).
+2. NO TEST OF THE FOLDER LAYS A BODY BY THE SIDE HIS PICTURE SHOWS. The guard is the bed itself (tests/sim/weapons/helper.ts, weaponFixture): it shows the picture's side AGAINST the way forward (rider.facing turned about from a run's start, no number typed), so a test that lays a body "ahead" by rider.facing lays it behind him and goes red. 25 files moved onto `forward(fx)` of helper.ts (18 mine, 7 the helper's); the three ride helpers (helper.ts rideStraight, mutation.test.ts rideAlone, guard.test.ts rideOn) ride along the way forward, x and y. No expected value moved. Three reads of the helper's were rewritten by him to say the same of any direction (cathedral_of_dawn.test.ts l.128 to l.129; rune_stones.test.ts "a stone has turned", twice).
+   What still names rider.facing in the folder (MEASURED: `rg -n "\.facing\b" tests/sim/weapons/*.ts`): the guard's own line; facing_turned.test.ts l.192 (it turns the picture on purpose: the picture turns no weapon); two records that lay no body (aim_proof.test.ts l.81, made_7e_grid.test.ts l.271); charge_armed.test.ts l.107 (a field of the test's own record, filled from forward(fx).x); comments.
+
+### Red first (MEASURED)
+
+- The guard laid on `076dab9e` (the T50 code), the folder, as the data stood then (1.00), 00:24:18 to 00:39:28 MT, alone: 89 files, 2,714 tests, 126 red in 15 files, 2,587 passed, 1 skipped. Mine 78 (contract3 22, stormward_snares 15, iron_snares 14, prose_views 5, knight_lance 4, mutation 4, revision 4, cinder_hatchets 3, charge_armed 2, five_crit 2, stops_shots 2, shape_hits 1); the helper's 48 (rune_stones 45, rime_glaive_facing 2, cathedral_of_dawn 1).
+- After my 18 files moved, before his: the guard laid on the merge of the trial head (`00117395`), the folder, as the data stands (0.75), 01:08:54 to 01:24:29 MT, alone: 90 files, 2,722 tests, 48 red, 2,673 passed, 1 skipped; the 48 are his three files' and no other.
+- By the helper on his seven files (856 tests): 48 red with the guard before his move; 856 of 856 after, with the guard and without it, at 1.00 and at 0.75.
+
+### The counts (MEASURED on the code `789df129`; `npx vitest run tests/sim/weapons --reporter=json`; each run ALONE on its machine)
+
+| the data | by | began to ended (MT) | files (red) | tests | passed | failed | skipped |
+|---|---|---|---|---|---|---|---|
+| as it stands (field_zoom_start 0.75, the trial's data) | me | 01:25:18 to 01:40:39 | 90 (0) | 2,722 | 2,721 | 0 | 1 |
+| the ONE line 1.00 laid over settings.json, committed nowhere, put back | the weapons helper, his machine (his mail of 1:41 AM) | 01:25:51 to 01:40:48 | 90 (0) | 2,722 | 2,721 | 0 | 1 |
+
+The one skipped is tests/sim/weapons/blight_curse.real.test.ts, as before this rev. Alone: nothing beside my run but the wait (this report's frame was written in /tmp in its first half minute); the helper says the same of his.
+
+- `npx tsc --noEmit`: exit 0 on 789df129.
+- `npm run build`: exit 0, 01:40:52 to 01:41:37 MT, alone.
+- Free disk after: 2.7 GB of 25 on my machine (UNDER the floor of 3 GB: the trial head's merge and the build's dist; I clear dist and /tmp before the next tree); 5.8 GB on the helper's.
+- A stamp of mine to correct: my 1:25 AM mail to the helper said my run "began 1:25:10 AM"; the clock's file says 01:25:18.
+
+### PICKS
+
+1. THE GUARD IS THE BED, not a reading of the tests' text: the picture's side turned about on every weaponFixture. To undo: one line of helper.ts (l.84). What it does not reach: a test on a bed of its own that never calls weaponFixture (the real-loop beds: aim_proof, the made_7 files, steel_pulse_loop and steel_pulse_landed); there the rider's step writes both words.
+2. `forward(fx).x` in the place of `rider.facing` where a test lays a body along the field's width with a height of nought: the offset is the number it was at a run's start (the way forward is (1, 0)); such a test says nothing of a turned direction, which facing_turned and the facing files hold.
+
+### NOT DONE
+
+- THE SECOND ROW, local, not in this sha (the lead's yes of 1:07 AM: its own sha for T51): facingDir gone, every forward weapon reads the contract's wayForward(state) over the contract's T51 branch; red first 1 of 1 (a told direction of any angle turns the weapons); it touches src and needs a whole run alone.
+- The whole npm test and the narrow list: NOT RUN on this sha (no src of mine moved since the T50 rev; the trial runs the whole). What a whole run could find and this did not look at: every test outside tests/sim/weapons on the trial head's merge.
+- `npm run bots`, the play proof: not ordered, not run.
+
 ## WHERE EACH WEAPON STRIKES AGAINST THE WAY HE RIDES: the ten of a first run and the Unbroken Charge (for Brandon; Dec 6, 2026)
 
 Written at 00:22 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No line of src or tests in this rev. The order: the lead's mail of 12:21 AM MT. The ten: work/SAMPLE-MAP.md l.57 (`greatsword, knight_lance, spiked_flail, longbow, fireball, frost_horn, iron_bulwark, thunder_bell, censer, blight_curse`).
