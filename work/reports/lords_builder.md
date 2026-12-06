@@ -3,6 +3,163 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 61: the eight travelling fronts keep their told footprint as the mark (cone.front, ring.front)
+
+Written 12:32 PM MT, Dec 6 (clock read). The lead's ruling of 10:16 AM MT and "Go on with the eight by land" of
+11:54 AM MT. THE MEASURED SHA IS ec9f2dfcbb87534c0400699af64eee29d60119ce: LORD 60's 9e1b193d, eight reds
+and eight cures of mine, and the contract builder's a8d92b5e merged in (the writer of sweep.head named;
+way A for a beam). Outside my own paths it differs from a8d92b5e by nothing and from main 7e5612b0 by the
+contract builder's 18 files alone (MEASURED by the names of the two diffs). MANIFEST: not moved.
+
+TWO REDS STAND ON THIS SHA, NEITHER A LINE OF MY CODE TO CURE:
+- tsc --noEmit exit 1 with ONE error, tests/world/marks/footprints.test.ts(44,7) TS2322, the marks
+  painter's. STATED by the lead at 11:57 AM MT: the painter's handed 25065972 cures it. `npm run build`
+  stops at it (exit 1).
+- tests/sim/contract/writers-named.test.ts, one test of six, FIVE lines: types.ts l.1124 against baron.ts,
+  monarch.ts, queen.ts, sovereign.ts (`kind: 'cone.front'`) and l.1125 against monarch.ts
+  (`kind: 'ring.front'`). The test doing its work. STATED by the contract builder at 12:06 PM MT: his
+  6b6c6664a44bc3b5943ff2bdce8307090ab0ac3e = a8d92b5e + the beam's print (inBeamPrint) + my ec9f2dfc + the
+  two lines turned. MEASURED by me: ec9f2dfc is an ancestor of 6b6c6664. NOT RUN by me: any test on
+  6b6c6664. MY SHA DOES NOT JOIN WITHOUT HIS.
+
+WHAT IT HOLDS, by land, each a red commit and then a cure commit (the red 9 of 10 red, the cure 10 of 10
+green, MEASURED a file at a time as each was built):
+- Land 3, the Baron (baron.ts): B2 Bog Gates (plan l.228-237) f85e5e18 red, 5b722b41 cure; B5 The Toll
+  Returns (l.261-270) 36cb0b96 red, 0375fb1c cure. Word cone.front.
+- Land 5, the Sovereign (sovereign.ts): F6 Avalanche Gate (l.439-448), both banks, 799b5f6c red,
+  b5d420e1 cure. Word cone.front.
+- Land 6, the Monarch (monarch.ts): A2 Iron Thurible (l.484-493) 7789c001 red, 762d15b7 cure, cone.front;
+  A7 Last Draught (l.539-548), both funnels, 5cb093a7 red, 79e142c0 cure, cone.front; A3 Bellows Close
+  (l.495-504), both bands, 87b0c5b7 red, 2f65bf09 cure, ring.front.
+- Land 7, the Queen (queen.ts): G1 Thorn Courtesy (l.562-571) 39f05afe red, 41311159 cure; G8 Last Court
+  (l.639-648), both sectors, 5268ebec red, 153f9414 cure. Word cone.front.
+- None of the eight is the lord of land 1's.
+
+THE ONE LINE OF EVERY CURE, at the tell's first tick and nowhere else:
+`h.mark = { kind: <word>, shape: { ...h.shape }, from: c.state.clock.tick }`. mark.shape is a copy of the
+whole footprint as laid at the lock (plan l.28: marks never track after lock; l.31: every card marks its
+exact reachable danger), mark.from the tell's tick, no wide. No strike is touched: Hazard.shape on a live
+tick is the front, as before. No number of the game is typed.
+
+THE TEN CLAUSES (tests/sim/boss/lords/front-suite.ts, one card a describe, the real loop, each test names
+its own limit of 240,000 ms): the word at the lock on every hazard of the footprint; the word's front is a
+band by the contract's markFrontOf; mark.shape is the whole footprint as laid; no object shared with the
+hazard's shape; from is the tell's first tick; no wide; unchanged through the tell; unchanged through the
+strike to the footprint's last tick; on a live tick Hazard.shape is the front and not the whole footprint;
+frontStrays is asked on every tick of tell and strike and answers nothing.
+Files: baron-front.test.ts 20, sovereign-front.test.ts 10, monarch-front.test.ts 30, queen-front.test.ts
+20: 80 tests.
+
+MEASURED on ec9f2dfc, each run alone on the machine, 12:00 to 12:31 PM MT:
+- tsc --noEmit: exit 1, the painter's one line, none of mine.
+- My folders and the quick list (tests/sim/boss/lords, tests/sim/enemies/ridges, shards, sand-ridges):
+  95 files passed, 1 skipped; 1469 passed, 0 failed, 19 skipped; 134.93 s. (LORD 60: 91 files, 1389: the
+  four new files and their 80 tests are the whole difference.)
+- The four whole rides (LORD_RIDE=all, lord-ride-by-play.test.ts): 63 passed, 14 skipped, 767.37 s; 84
+  LORD RIDE lines, 84 of 84 equal to LORD 60's (diff empty). No ride's end moved by a mark.
+- The readers of a mark (tests/sim/contract, tests/sim/integration, tests/scenes/level, tests/world/marks,
+  tests/ui/edge-marker.test.ts, edge-marker-inside.test.ts, edge.test.ts): 351 files, 350 passed, 1 failed;
+  3664 passed, 1 failed (writers-named, the five lines above), 40 skipped, 4 todo; 848.19 s. The bed asks
+  frontStrays of every hazard of every ride: green.
+- npm run build: exit 1 at tsc (the painter's line). The build with the tsc line alone taken out
+  (/tmp/scratch/build-no-tsc.mjs, a copy of tools/build.mjs): exit 0.
+
+NOT RUN: the whole npm test (the rule of Dec 6); plan-values --check alone; any test on the contract's
+6b6c6664, the scene's 383f3d58 or the painter's 25065972; the probe live-shape.measure on the eight; no
+still of a seam was taken.
+
+UNKNOWN: what a player sees of the eight. On this tree the scene hands no `part` on, so the whole
+footprint is drawn from mark.shape and the travelling front is drawn by nobody (STATED from reading
+src/scenes/level/model.ts at LORD 60, not measured again). STATED by the scene builder at 12:11 PM MT: his
+383f3d58 reads cone.front and ring.front by markFrontOf with WorldItem.part. What the painter lays over
+such an item: UNKNOWN by me, his first built sheet shows it (the lead's 10:16 AM).
+
+STORED RIDES: none moves by this. The 14 on disk (replays/ 4, judged/ 10) start at LA1.1 or LA1.5
+(MEASURED by reading `start` at LORD 60); none reaches lands 3, 5, 6 or 7.
+
+PICKS (2):
+- A2 Iron Thurible's front is the ball's wedge crossing the fan, written under cone.front, not under a word
+  of a sweep: the contract's sentence for cone.front allows a wedge that crosses, and frontStrays holds it
+  on every live tick (plan l.484-493). src/sim/boss/lords/monarch.ts.
+- G1 Thorn Courtesy, plan l.567: the strike's 0.55 L leading edge of thorns runs out through the fan. The
+  rules' mark stays the WHOLE fan to the edge's last live tick, by the ruling of 10:16 AM; whether ground
+  the edge has passed is hidden is the painter's to do from WorldItem.part, not the rules'.
+  src/sim/boss/lords/queen.ts.
+
+F1 (sweep.beam) IS NOT IN THIS SHA. It stands apart on agent/lords-f1-beam bb7e5ebc, a trial and no
+hand-in. By the lead's orders of 11:59 AM and 12:16 PM it is not printed in T53; the join of the three
+(the contract's sha with inBeamPrint, the painter's widened print, my word) is mine in the short round
+after T53, when each names his sha to me.
+
+NOT DONE: F1 under sweep.beam (above); W2's mark; teeth for vane.ts l.231 and l.442; silence of weapons
+while a lord dies: each waits on a ruling.
+
+## LORD 60, FOR T53: A6 Hung Chain's head has its writer (the word sweep.head), over the landed main
+
+Written 11:48 AM MT, Dec 6 (clock read). The lead's order of 10:42 AM MT. THE SHA TO JOIN IS
+012b0e0cf1befe1dce116e78f9f48f0b5b73dd2d: the landed main 7e5612b0 (round T52) merged in, the contract
+builder's 30f9edd2 merged in (8ae60ac5), my red 63d17617, my cure 7ed3e849. It holds LORD 59's 15b43acd
+too. Outside my own paths it differs from main by the contract builder's 17 files alone (MEASURED: the
+names of `git diff origin/main HEAD` outside my folders equal those of `git diff 62420992 30f9edd2`).
+MANIFEST: not moved.
+
+TWO REDS STAND ON THIS SHA, NEITHER A LINE OF MY CODE TO CURE, both said by the contract builder before
+I built (10:25 and 10:43 AM MT):
+- tsc --noEmit exit 1 with ONE error, tests/world/marks/footprints.test.ts(44,7) TS2322: the marks
+  painter's table of kinds lacks the contract's five new words. It came in with 30f9edd2. STATED by the
+  contract builder: the painter's 7dd7d16c cures it and joins in the same cut. `npm run build` stops at it
+  (exit 1, "build: FAIL at tsc").
+- tests/sim/contract/writers-named.test.ts, one test of six, one line: "src/sim/contract/types.ts l.1119:
+  src/sim/boss/lords/monarch.ts holds `kind: 'sweep.head'`". It is the test doing its work: the text
+  stands in my file while the contract's line still says "none yet". STATED by the contract builder at
+  11:24 AM MT: his 1a559bc9 = main + his rows + my 012b0e0c + the turned line, and he mails the lead that
+  sha when his own list ends green. MY SHA DOES NOT JOIN WITHOUT HIS.
+
+- THE RED (63d1761787cf502d197ab3262cc911a032a8272b), tests/sim/boss/lords/head-mark.test.ts, 11 tests,
+  one clause each: the word at the lock; the word's front is a head by the contract's markFrontOf; the
+  mark's shape is the whole fan and no object shared with the hazard's; from is the tell's first tick; no
+  wide; the disk carries no word of a head; the mark unchanged through the tell, through the wait of the
+  strike, through the crossing; Hazard.shape live is a head, not the fan, never twice the same; frontStrays
+  is asked and null on every tick. 9 of 11 red before the cure, MEASURED.
+- THE CURE (7ed3e8498eea9382a75ae39f9635d58bb08a75f8), src/sim/boss/lords/monarch.ts, hungChain's tell
+  alone: mark.kind 'sweep.head', mark.shape a copy of the whole fan as laid at the lock, mark.from the
+  tell's tick; no wide, no preview; written once, never rewritten. The strike rewrites Hazard.shape as
+  before (late.ts crossing: the fan's x, y, rInner, rOuter, its sides inside the fan's). 11 of 11 green.
+  PICK 1 (game-plan/ENEMIES-lords.md l.533, "its leading head ... enters the marked fan ... the opposite
+  elbow catches the shaft at the far edge": a far edge and no side): the word 'sweep.head', the turn the
+  strike already holds (the state's growing angle). 'sweep.against.head' is written by no card and its line
+  in types.ts stays "none yet". To undo: the one line of the mark in hungChain's tell.
+
+MEASURED on 012b0e0c, each alone:
+- tsc --noEmit, 11:16 AM: exit 1, the one line above and no other.
+- my folders and the quick list, 11:17 to 11:19 AM: 91 files passed, 1 skipped (the measure, unasked),
+  1389 passed, 0 failed, 19 skipped, 132.55 s.
+- npm run build, 11:19 AM: exit 1 at tsc, the painter's line. The build's other steps (plan values, vite
+  build, the replays, the search for outside addresses), run by a copy of tools/build.mjs in /tmp with the
+  tsc line alone taken out and no file of the repo changed: exit 0, dist 3785 files, 145955100 bytes, 0
+  paths not relative, 0 outside addresses. THE WHOLE npm run build IS NOT GREEN ON THIS SHA.
+- the four whole rides, 11:20 to 11:33 AM, alone: 63 passed, 0 failed, 14 skipped, 776.24 s; 84 of 84
+  lines equal to LORD 59's and to the joined head 797e7172's: no ride of mine moved a step or an end.
+- the readers of a mark (tests/sim/contract, tests/sim/integration, tests/scenes/level, tests/world/marks,
+  the three edge files), 11:33 to 11:47 AM: 351 files, 350 passed, 1 failed (writers-named, above), 3664
+  passed, 1 failed, 40 skipped, 4 todo, 860.10 s.
+- before the merge of main, on 7ed3e849 (10:46 to 11:15 AM): the quick list 91 passed, 1389 passed; the
+  four rides 63 passed, 764.39 s, 84 of 84 equal; the readers 342 files with writers-named red by three
+  lines, two of them of files that T52 brought (rune_stones.ts, elites/cards.ts); those two are gone on
+  012b0e0c. On the merge alone (8ae60ac5) those two stood already: not of my cure.
+STORED RIDES: 14 on disk after the merge (replays/ 4, judged/ 10); every one starts at LA1.1 or LA1.5,
+MEASURED by reading `start` of each file. None is of land 6: no stored ride reaches the Monarch.
+NOT RUN: the whole npm test; the measure file on 012b0e0c; no picture filmed, no pixel read.
+STATED (my probe live-shape.measure.test.ts on the uncommitted cure, land 6, held by no test): A6's part
+sweep prints sweep.head; the scene's list holds a ground mark on 510 of 510 live ticks, the item lies on
+the told whole fan on 510 and on the head that hurts on 0.
+UNKNOWN: whether the scene's and the marks painter's revs of the same cut hand on and draw the head
+(WorldItem.part) for 'sweep.head'. On this tree the scene does not: the player is shown the whole fan
+through the strike and no head.
+
+NEXT, red first, each a sha said to the contract builder: F1's 'cone' to 'sweep.beam' with wide; then the
+eight by land: B2, B5 (land 3), F6 (land 5), A2, A7, A3 (land 6), G1, G8 (land 7).
+
 ## LORD 59, FOR T53: F1's cure (the word cone), and THE LIST of the nine cards and B4's line
 
 Written 10:13 AM MT, Dec 6 (clock read). The lead's order of 9:34 AM MT. Over b201e94b (LORD 58); main is

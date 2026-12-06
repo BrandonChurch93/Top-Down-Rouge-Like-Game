@@ -1083,9 +1083,17 @@ export type HazardShape = AnyShape | HoledShape;
  *    Sweep; the fault the lead took at 7:53 AM MT: the strike was a missile over bare ground and a player
  *    could not see where it hurt). The mark carries mark.wide the beam's whole breadth in L, from the lock
  *    (HazardMark.wide), so that a reader has it from the tell's first tick. On a live tick Hazard.shape is
- *    the beam: a capsule from the fan's point (x0, y0 the mark's x, y) to a far end no farther from it than
- *    the fan's rOuter, its middle line between the fan's two sides, its r half of mark.wide. The word says
- *    no turn: which way the beam crosses is read from the state, tick by tick.
+ *    the beam, the rules' own lane from the fan's point (R198: "what hurts stays the rules' lane"): a
+ *    capsule drawn in at both ends by half of mark.wide, so that its round ends reach neither behind the
+ *    fan's point nor past the fan's rOuter (x0, y0 half the breadth from the mark's x, y on the beam's
+ *    middle line; x1, y1 no farther from them than rOuter less half the breadth), its middle line
+ *    between the fan's two sides, its r half of mark.wide. The word says no turn: which way the beam
+ *    crosses is read from the state, tick by tick. THE PRINT IS WIDER THAN THE SHAPE (the lead's
+ *    principle of Dec 6, 2026, 11:54 AM MT: "what the tell prints covers every place the live beam
+ *    hurts"): mark.shape is the plan's cone as its card states it, from its point (rInner nought), and
+ *    the tell prints every place within half of mark.wide of it and no farther from its point than
+ *    rOuter (marks.ts, markPadOf and inBeamPrint), because the beam's middle line turns from side to
+ *    side of the cone and half of the beam hurts outside it.
  *  - 'sweep.head' and 'sweep.against.head': a cone across which a narrow head turns (ENEMIES-lords.md, A6
  *    Hung Chain), with the state's growing angle or against it, as 'sweep' and 'sweep.against' say it: the
  *    words are those two, a point and one word more. On a live tick Hazard.shape is the head: a sector from
@@ -1115,11 +1123,11 @@ export type HazardShape = AnyShape | HoledShape;
  * take the two words out; their maker writes 'cone' and 'ring' again.
  * PICK (the place in the list): the sweep's three right behind 'sweep.against' and 'cone.front' behind
  * them, the cone's kin together; 'ring.front' right behind 'ring'. No reader of src reads a word's place.
- * WRITER of 'sweep.beam': none yet (`kind: 'sweep.beam'`).
+ * WRITER of 'sweep.beam': `kind: 'sweep.beam'` in src/sim/boss/lords/sovereign.ts.
  * WRITER of 'sweep.head': `kind: 'sweep.head'` in src/sim/boss/lords/monarch.ts.
  * WRITER of 'sweep.against.head': none yet (`kind: 'sweep.against.head'`).
- * WRITER of 'cone.front': none yet (`kind: 'cone.front'`).
- * WRITER of 'ring.front': none yet (`kind: 'ring.front'`).
+ * WRITER of 'cone.front': `kind: 'cone.front'` in src/sim/boss/lords/baron.ts, src/sim/boss/lords/sovereign.ts, src/sim/boss/lords/monarch.ts, src/sim/boss/lords/queen.ts.
+ * WRITER of 'ring.front': `kind: 'ring.front'` in src/sim/boss/lords/monarch.ts.
  */
 export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
@@ -1175,6 +1183,12 @@ export interface HazardMark {
    * the maker with the mark at the lock and not moved after. The scene hands it on from the tell's first
    * tick (src/contracts/world.ts, WorldItem.part, `wide`). Absent on every other mark: frontStrays of
    * marks.ts names a beam's mark without it and another word's mark with it.
+   * The fan that can hold a beam (the marks' painter's guard, his MARKS 68; the lead's row of Dec 6, 2026,
+   * 12:49 PM MT): the breadth is under the fan's rOuter (a beam is longer than it is broad), and the fan
+   * is narrower than a half turn (a half angle over nought and under a quarter turn) and begins at its
+   * point. Where one of the three fails the painter paints the cone as without the word, which would not
+   * cover the print, so frontStrays names such a mark from the tell's first tick: no card may carry the
+   * word there.
    */
   wide?: number;
 }
@@ -1385,6 +1399,31 @@ export interface Hazard {
    * the guard of the key is clipStrays there.
    */
   clip?: HazardClip;
+  /**
+   * The round after T53 (the lead's ruling of Dec 6, 2026, 12:29 PM MT, asked by the second boss roles'
+   * builder with the scene builder): a piece of the one drawn thing whose first piece has this id, laid
+   * first piece first. A maker that lays ONE thing of the picture as several hazards (a bent mark laid in
+   * straight pieces) writes on each piece the id of the piece it laid first, and lays them in the order
+   * they join, the first piece first; the list keeps that order (addHazard: the list stays in id order).
+   * Absent = as before: the hazard is a thing of its own. No reader of the rules reads it: every piece
+   * hurts, is told, is spent and ends as a hazard of its own (`group`, `again`, `clip` and `mark` say what
+   * they said). It is for the picture alone: the scene and the painters may draw the pieces as one thing.
+   * The ONE reading is thingOf and piecesOf of pieces.ts; the guard is pieceStrays there.
+   * THE JOINTS (the scene builder's ask of 1:00 PM MT, the lead's yes of 1:04 PM MT; the second boss
+   * roles' builder's word of 1:03 PM MT on his maker): where the pieces have two ends (a capsule, a box:
+   * pieceEndsOf of pieces.ts) the first end of each piece lies on the last end of the piece before it, to
+   * a rounding, while both are in their tell: the told thing is one unbroken middle line, and a length
+   * along it is a true length (piecePathOf of pieces.ts gives the raw list; the picture's seam carries
+   * the path, src/contracts/world.ts, WorldItem.boltPath). From the tick a piece is live its maker may
+   * write its shape anew each tick (the part flown on that tick), so a live piece is not asked.
+   * PICK (the lead's mail of Dec 6, 2026, 12:29 PM MT, "a piece of the one drawn thing whose first piece
+   * has this id, laid first piece first"; the plan is silent, game-plan/ENEMIES-lords.md l.31 asks only
+   * that a card marks its danger): the first piece may say its own id or say none, and reads the same;
+   * and the first piece may be over and out of the list before the rest, which name its id still, so a
+   * reader puts the pieces together by the number and never looks the first piece up. To undo: one
+   * clause more in pieceStrays.
+   */
+  pieceOf?: number;
 }
 
 // ---------------------------------------------------------------------------------------------------
