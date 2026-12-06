@@ -390,8 +390,10 @@ export interface Rider {
    * `facing`; the key is absent where none is told (a run that never tells holds none, and is hashed as
    * before the word). Written by the loop alone, at once, under a closed gate too (setFaceTold of state.ts).
    * R102, the rider's: its step 5 sets `facing` to this side where it stands, and to the riding direction
-   * as before where it is absent. `facing` stays the one facing every reader reads: no reader but the
-   * rider's step reads this key.
+   * as before where it is absent. `facing` stays the side his picture shows.
+   * Addendum 036, rule 5 (T50): two readers more read this key, each beside `dir`, for THE WAY FORWARD
+   * (the told side level while one is told, else `dir`): the weapons' one function (facingDir) and one
+   * line of the scene. No other reader reads it.
    */
   faceTold?: 1 | -1;
   /**
