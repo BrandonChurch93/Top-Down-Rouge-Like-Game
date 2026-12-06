@@ -281,7 +281,8 @@ export interface WorldItem {
    * 'tell', 'strike', 'recovery', 'rest', 'opening' ... : each owner lists the words of its roles); else
    * the body's own `act.state` ('move', 'tell', 'strike', 'recover'). `stateSince` and `until`: the first
    * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
-   * plays none. Each is absent where the rules do not write it, on a dead body and on one going off, and
+   * plays none. Each is absent where the rules do not write it, on a dead body but for the one word 'aloft'
+   * (below) and on one going off, and
    * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
    * and `until`, status (R104, the last paragraph here), and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
    * (rider.reviveSafetyUntil is not 0), with `until` that tick and `stateSince` the tick of the rise where
@@ -302,11 +303,47 @@ export interface WorldItem {
    * any status item; `stateSince` and `until` are absent on every other look of status.
    * On a raised solid (kind solid, the look `barrier`): `state` 'passing', 'shattered', 'spent' or
    * 'falling', with `stateSince` and `until` as the sentence at `lanedAt` says them for each listing.
+   * On a dead body (an item with `deadAt`; the scene's ask of Dec 5, 2026, 6:06 PM MT, the lead's row of
+   * 6:00 PM MT): `state` 'aloft' where its owner said the body aloft (Enemy.pose 'air') at the last tick
+   * the scene saw it alive, with no `stateSince`, `until` or `card`; a body that died on the ground says no
+   * state, as before. The word is the scene's own (src/scenes/level/bodies.ts, DEAD_ALOFT).
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
   readonly until?: number | undefined;
   readonly card?: string | undefined;
+  /**
+   * Where a living body of the form `boss` is (kind enemy; the scene's ask of Dec 5, 2026, 7:08 PM MT for
+   * the bodies' builder, the lead's row of 6:57 PM MT), in the body's own word as its owner wrote it
+   * (src/sim/contract/types.ts, Enemy.pose, EnemyPose): `pose` 'air', 'out' or 'under'; absent on the ground
+   * (the word 'ground' and no word are one). `poseSince`: the first tick the scene saw the body with the
+   * word it has now, the ground's too; absent in a state the scene was not ticked with. Both are absent on
+   * every other form and kind, and on a dead body.
+   */
+  readonly pose?: string | undefined;
+  readonly poseSince?: number | undefined;
+  /**
+   * HOW A BOSS'S PART STANDS (kind enemy, the form `part`; T51, the lead's ruling of Dec 6, 2026, 12:48 AM MT
+   * on the giants' painter's finding of Dec 5, 11:02 PM MT: the rules held the Warchief's standard toppled
+   * and its picture stood upright, no word saying how the part stands). It is the rules' word, Enemy.stand
+   * (src/sim/contract/types.ts, PartStand), handed on by the scene as the state holds it in the picture's
+   * later tick, changed in nothing: `how` is 'planted' (it stands in the ground by itself), 'held' (the body
+   * that holds it carries it or holds it up) or 'lie' (it is toppled and lies on the ground); `since` the
+   * tick it came to stand so; `until`, on a lying part alone and only once the rules know it, the tick it
+   * stands again: the state of that tick is the first that holds it planted. A painter shows the part by
+   * the word and by `sink.now` against the two ticks, keeps no memory of how it stood, and reads no rule
+   * from it: whether the part is a target is the rules' own.
+   * Absent: on a part whose maker says nothing, which a painter shows as it did before the word; and on
+   * every other form and kind.
+   * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.138, the Warchief's death: "the standard tilts and
+   * falls with it", names the fall and no word of a dead part; the scene's builder's no of Dec 6, 2026,
+   * 1:08 AM MT to the first reading, which gave a dead part none): a dead part's item keeps the word of its
+   * last living tick, `how`, `since` and `until` as they stood, as it keeps `since` and `hitAt`; the tick
+   * `until` may lie past its `deadAt` and is not mended. So a standard that lay when its boss was killed is
+   * a dead item that lies, and is not drawn standing to fall a second time. To undo: one line of the scene
+   * (src/scenes/level/model.ts, layDead) and this sentence.
+   */
+  readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined } | undefined;
   /**
    * kind shape (kit/REQUESTS.md R24): one of the rules' `state.shapes`, the place a weapon of the knight's
    * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.
@@ -515,6 +552,13 @@ export interface WorldItem {
    * item is the first with this word: every field of the mark stands on it as on the first, the same
    * numbers of the same picture (its places and sizes, `look`, `form`, `t`, `liveAt`, `endAt`, `mark`,
    * `cut`, `hole`, `paintCut`, `maker`), so a painter keeps no memory of the first to paint the second.
+   * ONE THING the second may carry that the first does not (the lead's ruling of Dec 6, 2026, 12:04 AM MT,
+   * on the floors' builder's fault of 12:01 AM MT: the pale line ran on over a map wall's face, where the
+   * mark's own paint is hidden): the map's walls, as more boxes of `paintCut.boxes`, each in the form and
+   * the frame of a box there and read by the rule of `paintCut` as it stands, so the line is cut at a map's
+   * wall and no paint of the first moves. Every box of the first stands on the second too. A painter of
+   * the line reads the line's own `paintCut` and still keeps no memory of the first. Which walls of the
+   * map are handed, and in which pictures, is the scene's to say.
    * Absent: on a hazard's first listing, which is painted as it always was, and on every other kind; there
    * is no false. Which hazards are listed a second time, and in which pictures, is the scene's to say by
    * the ruling. A painter of the kind hazard reads the word from the rev that lists a second item: one that
