@@ -54,8 +54,8 @@ VARIANTS = (('l4a8', "TODAY'S CUT, MY PICK: no lot of fewer than 4 slabs, two lo
             ('l6a7', 'LEAST 6 AND ALIKE 0.7: no lot of fewer than 6 slabs but a whole group, two lots alike from 0.7', False))
 ONLY_TEST = ('l4a7', 'LEAST 4 AND ALIKE 0.7')
 # The script's own frames: none a number of the game.
-SHARE = {'ipad': 0.42, 'phoneUpright': 0.34}    # a whole window scaled down on the page
-CUT_W = 445                                      # a panel at 100 percent: this wide, as high as the upright phone's panel
+SHARE = {'ipad': 0.36, 'phoneUpright': 0.3}    # a whole window scaled down on the page
+CUT_W = 560                                      # a panel at 100 percent: this wide, as high as the upright phone's panel
 
 
 def sha(path): return hashlib.sha256(open(path, 'rb').read()).hexdigest()
