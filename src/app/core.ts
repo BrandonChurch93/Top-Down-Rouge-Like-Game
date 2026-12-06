@@ -1439,6 +1439,8 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) revealStep(state, report.events);
     // The Runner that got away is the event's alone (the fight's record is gone with it): kept for its notice.
     if (sim !== null) ui.gotAway = gotAwayOf(report.events, state, ui.gotAway);
+    // The game's own Pause has ended, or the ride has: its cause is no longer the screen's (RunFacts.selfPause).
+    if ((ui.selfPause ?? null) !== null && (state.run.pause === null || state.run.end !== null)) ui.selfPause = null;
     if (sim !== null) revealLoan(state);
     if (sim !== null) lessonStep(state);
     if (sim !== null) ruleStep(state, report.events);
@@ -1500,11 +1502,12 @@ export function createCore(options: CoreOptions): Core {
    * here; the loop reads the data's start value alone (the contract's c453fd49: "do not press `focusLost` when
    * his switch is off"). Undone by handing the loop the player's value as an option.
    */
-  function focusLost(): void {
-    if (halted) return;
-    if (sim === null || sim.state.run.end !== null || playback) return;
-    if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return;
+  function focusLost(): boolean {
+    if (halted) return false;
+    if (sim === null || sim.state.run.end !== null || playback) return false;
+    if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return false;
     held.push({ type: 'focusLost' });
+    return true;
   }
 
   /** True while a hand, a chest or a prompt stands over the run, or the ride is over: no field runs that a stalled frame could cost. */
@@ -1742,10 +1745,17 @@ export function createCore(options: CoreOptions): Core {
       // stall of a field that runs and say nothing of a screen that stands over it): what is read is the
       // contract's own `run.overlay` (a hand, a chest, the revive prompt) and the run's phases after the ride;
       // a Pause that already stands and a freeze are no such screen. Undone by this one condition.
-      if (f.stalled && !standsUnder(sim.state) && !ui.controllerLost) focusLost();
+      // THE PAUSE THAT SAYS WHY (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the loop hands the cause and the
+      // figure to the screen"): where no Pause stood, the rules were told and the Pause stands after the step,
+      // the frame's own length and the tick it stalled at are kept for the screen (RunFacts.selfPause); `step`
+      // lets them go when that Pause ends. The app's alone: the rules are told `focusLost` as before, no more.
+      const noPause = sim.state.run.pause === null;
+      const stalledAt = sim.state.clock.tick;
+      const told = f.stalled && !standsUnder(sim.state) && !ui.controllerLost && focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
       for (let i = 0; i < ticks && sim !== null; i++) step();
+      if (told && noPause && sim !== null && sim.state.run.pause !== null && sim.state.run.end === null) ui.selfPause = { seconds: frameS, tick: stalledAt };
       return carry;
     },
     ui: () => ui,
