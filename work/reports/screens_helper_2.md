@@ -6,6 +6,57 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53, Defeat (1) (2) (3): the sum always in view, whole rows at rest, the cut edge fades (Dec 6, 2026, 10:40 AM MT)
+
+The lead's rows of 8:51 and 8:54 AM MT. Branch `agent/screens-2-t53-defeat`, over the red rev f8ad6a53 (the
+test first, failing) and the Level Up moment's b101c040 (merged in, so one head carries both). Files:
+`src/ui/binders/results.ts`, `tests/ui/binders/results-sum-in-view.test.ts` (the rows' test),
+`tests/ui/binders/results-amounts.test.ts` and `tests/ui/binders/results-ring-wide.test.ts` (two older tests of
+mine, said anew where the rule re-lays the sideways phone), this file. No carried layout file, no file of the
+composer or of the app.
+
+(1) THE SUM ALWAYS IN VIEW (`sumOutside`). Only the sideways phone's files hold the sum inside what scrolls;
+there the binder takes the one window `results list` apart, in one of two forms:
+- THE TWO BOXES, where two gold lines stand whole over the sum in the room there is: the gold box, the strip
+  GOLD and the sum stand on the page; the gold lines scroll in a window of their own (`gold lines list`), the
+  damage rows in theirs (`damage rows list`). Defeat and Victory at the plain size where the stats leave room.
+- THE SUM BESIDE THE LIST, where they do not: the sum alone stands centred in the gold box at the left, its
+  hairline not shown; the strip GOLD and the gold lines head the damage rows in the one window `results list`
+  at the right. Where that list is narrower than the lines were, the lines' words give the amounts their way
+  and a row grows where its words then ask a line more.
+- PICK (the lead's row (1): "on every window the sum plate stands outside what scrolls, in view from the first
+  step of the screen"): where the first-buy hint is not shown (Phase 1 has no shop) the buttons stand on the
+  hint's foot and the list gains that room, on the sideways phone only.
+- NOT BUILT, held by name in the test (`NOT_BUILT`): `victory_weapon_revealed_sideways_phone_t150` and
+  `defeat_weapon_revealed_sideways_phone_t150`. The stats and the things won leave the sum no room there.
+  They stand as they were: the sum scrolls.
+
+(2) NO ROW CUT THROUGH ITS WORDS at rest (`restWhole`, the sideways phone). At its start the window's foot
+falls between two rows: the rows in sight grow alike, in halves of a unit, until it does. At its end the last
+row ends on the window's foot: a spacer with no colour (`<window> foot`) makes the reach a whole count of
+what is in sight.
+
+(2) and (3) THE CUT EDGE FADES (`fadeAtFoot`, every family). Every window that scrolls has a band at its foot
+(`<window> fade`), laid after the window: from the page's shade up to nothing, as wide as the window less its
+bar, as deep as a third of the lowest row in sight. A window that does not scroll has none. (3), the upright
+phone: as built, with the band.
+
+MEASURED (this head, `npx vitest run tests/ui/binders`, the figures are in the mail): the test of the rows 3 of
+3. In it: the sum of 54 files, the two NOT_BUILT the only faults; 0 rows cut in the sideways phone's windows;
+every window that scrolls a band, none that does not.
+STATED until a test holds it: the stills of the built page (`?mode=capture`, a run left from Pause, 6 weapons
+put into the state by the probe): sideways phone, sizes 100, 125 and 150, first view and the list at its end;
+upright phone first view. Sheet `defeat-sideways-before-after.jpg` (0.97 MB, not committed; the script
+asserts that each pair differs: 584,021, 601,016 and 661,481 px).
+
+SEEN ON THE STILLS, NOT CURED:
+- the band stands at the window's foot whatever the list's place: at the list's end it still shades the last
+  row. A binder is not told how far a list has been moved (`options.scroll` is the composer's and the app's).
+  QUESTION to the lead, my pick: a row of the composer's owner (the band is drawn only while rows lie under
+  the window), not built here.
+- the upright phone with 6 weapons: the first damage row is cut under its words (the words stand whole), with
+  the band. (3) says as built; `restWhole` is the sideways phone's alone. My pick: leave.
+
 ### G2 T53, the Level Up moment: the hand's parts by shares alone (Dec 6, 2026, 10:32 AM MT)
 
 The lead's first row of 10:15 AM MT (addendum 037's second round): "THE CARDS' RISE, THE TOOLS' FADE, THE
