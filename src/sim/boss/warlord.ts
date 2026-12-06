@@ -1139,12 +1139,44 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * A body that leaves the field (the Warlord died, the signature gives the standard up, another module
    * removed it) keeps the word it had and loses its `until`: nothing raises it.
    */
-  function sayStand(state: State, own: WarlordOwn, part: Enemy): void {
+  function sayStand(state: State, own: WarlordOwn, body: Enemy, part: Enemy): void {
     const tick = state.clock.tick;
     const how = own.toppled ? 'lie' : own.planted ? 'planted' : 'held';
-    if (part.stand?.how !== how) part.stand = { how, since: tick };
+    if (part.stand?.how !== how) {
+      part.stand = { how, since: tick };
+      // The tick it comes to lie: the side it falls to (`fallSide`). A stand that is not 'lie' names none.
+      const fall = how === 'lie' ? fallSide(state, own, body) : null;
+      if (fall !== null) part.stand.fall = fall;
+    }
     if (how === 'lie' && own.phase === 'raise' && own.until > tick) part.stand.until = own.until;
     else delete part.stand.until;
+  }
+
+  /**
+   * "A toppled standard never falls on the rider" (LA1-borderland-keep.md l.151, Never; the lead's row of
+   * Dec 6, 2026, 2:16 PM MT, on the giants painter's sight in a ride of LA1.6: it fell toward the rider and
+   * lay under him). The painted pole tips and lies to the left or to the right alone (src/world/bodies/big/
+   * standard.ts), and it was drawn on the side the part faces, the side it took when it was planted, most
+   * often the rider's. The lead's ruling of 3:05 PM MT: the side it falls to is a sign of its own, written
+   * by the rules on the topple tick, not the part's `facing` turned on that tick. The sign is the contract's
+   * `fall` on the part's stand (PartStand: 1 to the right, -1 to the left, as `facing` says the sides of the
+   * state's ground; written on the tick `how` becomes 'lie' and kept as it is while it lies). `sayStand`
+   * asks this on that tick alone, by either door (`topple`, a signature's `struck`; a stagger with
+   * `toppled`), and the stand it writes is kept whole while it lies, through the heave: so the side is the
+   * one away from the rider AS HE STOOD ON THE TOPPLE TICK, wherever he rides then (the card's word is of
+   * the fall). It is counted from the pole's foot (the banner's place). No length of the pole is read.
+   * PICK (the row's maker, J2, 2:25 PM MT; l.151 names no side for a rider on the pole's own line, his
+   * place neither left nor right of its foot): there it falls to the side away from the Warlord's own body.
+   * To undo: one side named for the line.
+   * PICK (the same; the contract's "absent ... on a lying part whose maker names no side"): the rider and
+   * the Warlord both on the pole's line, no side is named and the painter draws it as it stood. To undo:
+   * a side named there.
+   */
+  function fallSide(state: State, own: WarlordOwn, body: Enemy): 1 | -1 | null {
+    const foot = own.banner.x;
+    const from = state.rider.pos.x !== foot ? state.rider.pos.x : body.pos.x;
+    if (from === foot) return null;
+    return from < foot ? 1 : -1;
   }
 
   /** T51: a standard's body that leaves the field says no tick it stands again (`sayStand`). */
@@ -1195,7 +1227,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           if (fall) {
             topple(state, ctx, fight, fall.openS);
             // T51: it lies from this tick, the hit's own (Enemy.stand).
-            sayStand(state, own, part);
+            sayStand(state, own, body, part);
           }
         } else {
           part.hp = own.standardHp;
@@ -1252,7 +1284,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     }
     part.ai['stands'] = stands;
     // T51: how it stands, beside its way (Enemy.stand).
-    sayStand(state, own, part);
+    sayStand(state, own, body, part);
     // Planted, it stands at the pole's foot; held up (the Roar, the Muster Line), it is in the Warlord's hands.
     const at = own.planted ? own.banner : body.pos;
     part.prev.x = part.pos.x;
