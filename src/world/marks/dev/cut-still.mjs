@@ -6,6 +6,7 @@
 //   <name>=clipped:<tell|live>       that wall with one disc that carries the walls' clip
 //   <name>=own:<file.json>           a state the rules wrote (dev/cut-ticks.mjs --dump), its own view
 //   <name>=ring:<file.json>          a state the rules wrote, the window's view laid about its ring's middle
+//   <name>=at:<file.json>            a state the rules wrote, the window's view laid about the file's place `at`
 // A file may hold `{window}` in its name: the window's name in the words of the rides' files (wide,
 // phone-upright), so that a ride of that window gives the state of that window's still.
 // For each row and window the same moment three times: <name>-<window>-whole.png (as the game draws it
@@ -28,7 +29,7 @@ if (typeof a.rows !== 'string') { console.error('cut still: --rows <name>=<how>,
 const rows = a.rows.split(',').map((word) => {
   const [name, how] = word.split('=');
   const [kind, rest] = (how ?? '').split(/:(.*)/s);
-  if (!name || !['wall', 'clipped', 'own', 'ring'].includes(kind) || !rest) { console.error(`cut still: "${word}" is no row: <name>=wall:<tell|live>, <name>=clipped:<tell|live>, <name>=own:<file> or <name>=ring:<file>`); process.exit(1); }
+  if (!name || !['wall', 'clipped', 'own', 'ring', 'at'].includes(kind) || !rest) { console.error(`cut still: "${word}" is no row: <name>=wall:<tell|live>, <name>=clipped:<tell|live>, <name>=own:<file>, <name>=ring:<file> or <name>=at:<file>`); process.exit(1); }
   return { name, kind, rest };
 });
 /** A window's name in the words of the rides' files. */
@@ -77,7 +78,7 @@ try {
       else {
         from = row.rest.replace('{window}', rideName(name));
         const read = JSON.parse(readFileSync(at(from), 'utf8'));
-        asked = { lay: 'given', state: read.state, view: row.kind };
+        asked = { lay: 'given', state: read.state, view: row.kind, ...(row.kind === 'at' ? { at: read.at } : {}) };
       }
       for (const show of SHOWS) {
         const loaded = await page.evaluate(([q, s]) => window.cutDev.load(q, s), [asked, show]);

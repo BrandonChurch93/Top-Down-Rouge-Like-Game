@@ -121,6 +121,12 @@ describe('the small health bar\'s lift over a raised pose', () => {
     for (const p of PACKS) drop(p);
   });
 
+  it("the ruling's two counts are the data's own, read by their names (kit/addenda/039: `bar_lift_pose_steps`, `bar_lift_ease_steps`)", () => {
+    expect(POSE).toBe(settingNumber('bar_lift_pose_steps'));
+    expect(EASE).toBe(settingNumber('bar_lift_ease_steps'));
+    expect(Number.isInteger(POSE) && Number.isInteger(EASE) && EASE > 0 && POSE >= EASE).toBe(true);
+  });
+
   it('on the demo state, at the window itself and at the data\'s closer start: a raise one step short of the ruling\'s count moves the bar at no step; a raise of the count is eased up an eighth a step, stands clear of him in its middle, and is eased down to its rest', () => {
     const name = PHASE_1_WINDOWS[0];
     const win = windowPx(name);

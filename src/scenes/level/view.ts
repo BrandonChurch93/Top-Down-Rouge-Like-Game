@@ -21,6 +21,7 @@ import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table'
 import { frame as worldFrame, lookFor } from '../../world/index';
 import { endGateTick, shotLiftL, groundAlphaMax, groundShownAt, isGroundShape, listedInMarkShare, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
+import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { WashGate, WASH_TURN } from './wash';
 import { DIM_MODES, DIM_TURN, turnDim } from './dim';
 import type { DimMode } from './dim';
@@ -644,6 +645,20 @@ export class LevelView implements LevelScene {
    */
   cuedBodies(): readonly number[] {
     return this.model.cuedBodies();
+  }
+
+  /**
+   * The danger marks whose marker shows on the step of the last tick() (kit/addenda/041; model.ts,
+   * hiddenDangers; hidden-mark.ts): for the interface, which lays the marker at the HUD-safe edge. The list
+   * and its entries are the scene's own and are used again by its next tick: copy what you keep.
+   */
+  hiddenDangers(): readonly HiddenDanger[] {
+    return this.model.hiddenDangers();
+  }
+
+  /** Where the interface is drawn over the window, in shares of it, or null (model.ts, setDrawnOver; kit/addenda/041, rule 3). */
+  setDrawnOver(rects: readonly GroundRect[] | null): void {
+    this.model.setDrawnOver(rects);
   }
 
   /**

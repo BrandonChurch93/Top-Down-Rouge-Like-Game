@@ -23,7 +23,19 @@ export type Card =
        */
       readonly reach?: number; readonly way?: number;
     }
-  | { readonly kind: 'wedge'; readonly x: number; readonly y: number; readonly r: number; readonly hole: number; readonly dir: number; readonly half: number; readonly ring?: boolean };
+  | {
+      readonly kind: 'wedge'; readonly x: number; readonly y: number; readonly r: number; readonly hole: number; readonly dir: number; readonly half: number; readonly ring?: boolean;
+      /**
+       * THE PRINT OF A BEAM'S FAN (the lead's order of Dec 6, 2026, 11:59 AM MT: "under the word sweep.beam
+       * the printed fan is the plan s cone widened by half of part.wide a side and round about its point, the
+       * rim not moved out"; src/sim/contract/marks.ts, inBeamPrint and markPadOf): of a cone with no hole,
+       * narrower than a half turn, how far its two sides are moved out and how far it reaches round behind
+       * its point, in L. The shape is then every place no farther than this from the fan and no farther from
+       * its point than `r`; `fill` and `stroke` grow THAT shape (`padOf`). Left out, or on any other wedge:
+       * the fan itself.
+       */
+      readonly pad?: number;
+    };
 
 /** One unit shape in a colour and a strength that the caller holds. */
 export type Lay = (shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0?: number, p1?: number) => void;
@@ -58,6 +70,84 @@ export function wedgeBuild(card: { r: number; hole: number; half: number }, g: n
   if (card.r * sin <= g) return 'round';
   if (open && card.hole * sin >= g) return 'band';
   return 'closing';
+}
+
+/**
+ * How far a wedge's two sides are moved out (Card, `pad`), where `fill` and `stroke` build its print: a cone
+ * with no hole, narrower than a half turn, longer than the way its sides are moved, grown by no less than
+ * nothing. 0 for every other: the wedge is built as without it.
+ */
+export function padOf(card: Extract<Card, { kind: 'wedge' }>, g: number): number {
+  const pad = card.pad;
+  if (pad === undefined || !(pad > 0) || !(g >= 0) || card.hole > 0 || !(card.half > 0) || !(card.half < HALF) || !(card.r > pad)) return 0;
+  return pad;
+}
+
+/** The print of a beam's fan in its own lengths: how much farther round its rim runs at each side, and how long a side moved out is to where it meets the rim. */
+function printOf(card: Extract<Card, { kind: 'wedge' }>, pad: number): { more: number; along: number } {
+  return { more: Math.asin(pad / card.r), along: Math.sqrt(card.r * card.r - pad * pad) };
+}
+
+/**
+ * The print of a beam's fan grown by `g`, in pieces that do not lie over one another and share each side
+ * end for end (as `fill` parts a cone's):
+ *   - about the point, the fan as far round as its rim runs (its half angle and `more`), parted at half the
+ *     reach and at the reach, and its growth beyond the rim;
+ *   - beside each side, the right triangle between the fan's point, the point moved out and the place the
+ *     side moved out meets the rim: two `tri`s whose points meet on the middle of its long side, which lies
+ *     on the fan's (so the parting at half the reach); then the growth's box along the side moved out, and
+ *     its round corner at the rim, from the rim's way out to the side's;
+ *   - behind the point, the round about it between the two sides' ways out, parted where the growth begins.
+ */
+function printFill(lay: Lay, card: Extract<Card, { kind: 'wedge' }>, pad: number, g: number, bands: Bands | null): void {
+  const { x, y, r, dir, half } = card;
+  const { more, along } = printOf(card, pad);
+  const outer = r + g;
+  const mid = r / 2;
+  if (!(bands && bands(x, y, dir, half + more, g > 0 ? [0, mid, r, outer] : [0, mid, r]))) {
+    lay('sector', x, y, mid, mid, dir, half + more, 0);
+    lay('sector', x, y, r, r, dir, half + more, mid / r);
+    if (g > 0) lay('sector', x, y, outer, outer, dir, half + more, r / outer);
+  }
+  for (const side of [-1, 1] as const) {
+    const e = dir + side * half;
+    const ux = Math.cos(e);
+    const uy = Math.sin(e);
+    const out = e + side * HALF;
+    const nx = Math.cos(out);
+    const ny = Math.sin(out);
+    // The triangle's two: one on its short side (from the point to the point moved out), one on the side moved out.
+    lay('tri', x + nx * (pad / 2) + ux * (along / 4), y + ny * (pad / 2) + uy * (along / 4), along / 2, pad, e);
+    lay('tri', x + ux * (along / 2) + nx * (pad * 0.75), y + uy * (along / 2) + ny * (pad * 0.75), pad / 2, along, out + Math.PI);
+    if (!(g > 0)) continue;
+    lay('box', x + ux * (along / 2) + nx * (pad + g / 2), y + uy * (along / 2) + ny * (pad + g / 2), along, g, e);
+    const turn = (HALF - more) / 2;
+    lay('sector', x + ux * along + nx * pad, y + uy * along + ny * pad, g, g, e + side * (more + turn), turn, 0);
+  }
+  const back = HALF - half;
+  lay('sector', x, y, pad, pad, dir + Math.PI, back, 0);
+  if (g > 0) lay('sector', x, y, pad + g, pad + g, dir + Math.PI, back, pad / (pad + g));
+}
+
+/** A line of the width `w` inward from the outline of the print of a beam's fan grown by `g` (printFill). Its pieces may lie over one another. */
+function printStroke(lay: Lay, card: Extract<Card, { kind: 'wedge' }>, pad: number, g: number, w: number): void {
+  const { x, y, r, dir, half } = card;
+  const { more, along } = printOf(card, pad);
+  const outer = r + g;
+  lay('sector', x, y, outer, outer, dir, half + more, share((outer - w) / outer));
+  for (const side of [-1, 1] as const) {
+    const e = dir + side * half;
+    const ux = Math.cos(e);
+    const uy = Math.sin(e);
+    const out = e + side * HALF;
+    const off = pad + g - w / 2;
+    lay('box', x + ux * (along / 2) + Math.cos(out) * off, y + uy * (along / 2) + Math.sin(out) * off, along, w, e);
+    if (!(g > 0)) continue;
+    const turn = (HALF - more) / 2;
+    lay('sector', x + ux * along + Math.cos(out) * pad, y + uy * along + Math.sin(out) * pad, g, g, e + side * (more + turn), turn, share((g - w) / g));
+  }
+  const round = pad + g;
+  lay('sector', x, y, round, round, dir + Math.PI, HALF - half, share((round - w) / round));
 }
 
 /** Where along a side of a closing wedge the open part begins: the foot of the grown apex on the side. */
@@ -145,8 +235,18 @@ export function squareBand(lay: Lay, card: Extract<Card, { kind: 'lane' }>, g: n
   end(far, 1, Math.max(a, far), b);
 }
 
-/** The shape grown by `g`, in pieces that do not lie over one another. */
-export function fill(lay: Lay, card: Card, g: number): void {
+/**
+ * How a cone's own pieces are laid where the sink cuts the cone (hole.ts, bandsOf): the parts of the circles
+ * about x, y between each radius of `radii` and the next, within `half` to each side of the way `rot`, cut
+ * as one. Gives false where nothing cuts them: the caller lays them as they came.
+ */
+export type Bands = (x: number, y: number, rot: number, half: number, radii: readonly number[]) => boolean;
+
+/**
+ * The shape grown by `g`, in pieces that do not lie over one another.
+ * `bands`: for a sink that cuts the cone (hole.ts, cutting), how the cone's own pieces are laid through it.
+ */
+export function fill(lay: Lay, card: Card, g: number, bands: Bands | null = null): void {
   if (card.kind === 'round') {
     const outer = card.r + g;
     if (outer <= 0) return;
@@ -170,6 +270,11 @@ export function fill(lay: Lay, card: Card, g: number): void {
     lay('half', card.x, card.y, big, big, turn + Math.PI);
     return;
   }
+  const pad = padOf(card, g);
+  if (pad > 0) {
+    printFill(lay, card, pad, g, bands);
+    return;
+  }
   const build = wedgeBuild(card, g);
   const outer = card.r + g;
   if (outer <= 0) return;
@@ -178,9 +283,27 @@ export function fill(lay: Lay, card: Card, g: number): void {
     lay('annulus', card.x, card.y, outer, outer, 0, inner);
     return;
   }
-  lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
-  if (!(g > 0)) return;
+  if (!(g > 0)) {
+    lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
+    return;
+  }
   const from = build === 'band' ? card.hole : build === 'closing' ? closingFrom(card.half, g) : 0;
+  if (card.r > from) {
+    // PARTED where a side's strip begins and at the card's reach, so that the strip's box and its two round
+    // corners each share a whole side with one piece, end for end: no piece ends on the middle of another's
+    // side (tests/world/marks/fill-join.test.ts; the cause of single bare pixels along a side's join, as in
+    // sweep.ts, cure b). Every end is laid at its true share: a step of `share` would part the pieces from
+    // each other, and the innermost end from the round corner a side ends on the hole with.
+    const low = from > 0 ? Math.max(0, (card.hole - g) / from) : 1;
+    // Through a sink that cuts the cone the pieces are cut as one: a slice the cutter meets is laid straight
+    // from the innermost circle to the outermost, so no straight side lies on a circle two of them share
+    // (hole.ts, bands).
+    if (!(bands && bands(card.x, card.y, card.dir, card.half, low < 1 ? [low * from, from, card.r, outer] : [from, card.r, outer]))) {
+      if (low < 1) lay('sector', card.x, card.y, from, from, card.dir, card.half, low);
+      lay('sector', card.x, card.y, card.r, card.r, card.dir, card.half, from / card.r);
+      lay('sector', card.x, card.y, outer, outer, card.dir, card.half, card.r / outer);
+    }
+  } else lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
   for (const side of [-1, 1] as const) {
     const e = card.dir + side * card.half;
     const ux = Math.cos(e);
@@ -279,6 +402,11 @@ export function stroke(lay: Lay, card: Card, g: number, w: number): void {
     }
     lay('sector', card.x2, card.y2, big, big, turn, HALF, inner);
     lay('sector', card.x, card.y, big, big, turn + Math.PI, HALF, inner);
+    return;
+  }
+  const pad = padOf(card, g);
+  if (pad > 0) {
+    printStroke(lay, card, pad, g, w);
     return;
   }
   const build = wedgeBuild(card, g);
