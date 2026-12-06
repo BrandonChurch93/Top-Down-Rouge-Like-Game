@@ -13,15 +13,22 @@
 //  - the bar holds still: it is at its rest, or it is pushed up by a body drawn higher than he walks, right
 //    over that body, and nothing else moves it;
 //  - the gap is a few pixels of the window: more than one, less than the mark is tall.
+// AT EVERY VIEW (the ruling's own words; the rule reads the view, so one test more at the closer view): the
+// demo state's elites in the three windows of Phase 1, at the window itself and at the data's
+// `field_zoom_start`: the same gap in L at both, more than a device pixel at both, never on the body.
+// ASKED ONCE: the body's painter is asked for his rest once, and once a picture after that for his top there.
 // No length is typed: each is the scene's own name, read from what the painters lay, or the window's.
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { settingNumber } from '../../../src/data/index';
+import { ZOOM_NONE, ticksOf } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import type { ReplayFile } from '../../../src/sim/index';
 import { paintedHealthBarLiftOver } from '../../../src/scenes/level/bodies';
 import { ELITE_FORMS, bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
+import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { measuresTop } from '../../../src/scenes/level/measure';
 import { SceneModel, shareOf } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
 import { ANY, frameInfo, lookFor, register, unregister } from '../../../src/world/index';
@@ -29,11 +36,13 @@ import { bodyLines } from '../../../src/world/bodies/index';
 import { installField } from '../../../src/world/marks/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import type { PackJson } from '../../../src/world/sheets/pack';
-import { copy, recorder, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
 import type { Pic } from './run';
 
 /** The limit of the test that rides the real loop, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
 const RIDE_MS = 240_000;
+/** The limit of a test that reads the packs and lays the demo state, in milliseconds (the same rule). */
+const TEST_MS = 60_000;
 /** The stored ride: land 1's first level, no pick of the rider's. Its elites: the Ironclad Captain, then an elite of the land's roster. */
 const RIDE = 'replays/la1-1-none-seed-0.json';
 /** The window a ride of each cap row is drawn into (config/showcase.json). */
@@ -68,7 +77,7 @@ function laid(item: DrawItem, now: number, pixelL: number): { top: number; low: 
 }
 
 /** One step of one elite: how far over his feet the bar's middle is, how far the mark's lower edge is over his body as drawn, and the picture's pixel. */
-interface Seen { lift: number; over: number; half: number; pixelL: number; walks: boolean }
+interface Seen { lift: number; over: number; half: number; pixelL: number; walks: boolean; step: number }
 interface Elite { form: string; look: string; radius: number; steps: Seen[]; acts: Set<string> }
 
 describe('the small health bar over a painted body', () => {
@@ -129,7 +138,7 @@ describe('the small health bar over a painted body', () => {
         const act = e.act ? e.act.state : '';
         elite.acts.add(act);
         // y runs down: the mark's lower edge is over the body's top by the body's top less the edge.
-        elite.steps.push({ lift: body.y - bar.y, over: drawn.top - mark.low, half: mark.low - bar.y, pixelL, walks: act === '' || act === 'move' });
+        elite.steps.push({ lift: body.y - bar.y, over: drawn.top - mark.low, half: mark.low - bar.y, pixelL, walks: act === '' || act === 'move', step: sim.state.run.gateTick });
       }
     }
     expect(enough(), 'the ride holds an elite of every form walking under a bar, and one that tells, strikes and recovers').toBe(true);
@@ -158,20 +167,135 @@ describe('the small health bar over a painted body', () => {
       const most = [...views.values()].reduce((a, b) => (b.length > a.length ? b : a));
       expect(most.filter((s) => s.walks).length, `${name}: steps walked at one view`).toBeGreaterThan(1);
       let pushed = 0;
+      let highest: Seen | undefined;
       for (const steps of views.values()) {
         const rest = Math.min(...steps.map((s) => s.lift));
         for (const s of steps) {
           if (s.lift - rest <= SAME) continue;
           pushed++;
+          if (!highest || s.lift > highest.lift) highest = s;
           expect(s.over, `${name}: a bar off its rest is right over the body that pushed it`).toBeCloseTo(gap, 6);
         }
       }
       if (process.env['BAR_SAY']) {
         const px = (l: number, s: Seen): string => (l / s.pixelL).toFixed(1);
         const far = walking.reduce((a, b) => (b.over > a.over ? b : a)), near = walking.reduce((a, b) => (b.over < a.over ? b : a));
-        said.push(`${name}: radius ${elite.radius} L, ${elite.steps.length} steps (${walking.length} walking, acts ${[...elite.acts].join('/')}), ${views.size} views; gap ${gap.toFixed(3)} L; walking the mark stands ${px(near.over, near)} to ${px(far.over, far)} px over him; pushed off its rest on ${pushed} steps`);
+        said.push(`${name}: radius ${elite.radius} L, ${elite.steps.length} steps (${walking.length} walking, acts ${[...elite.acts].join('/')}), ${views.size} views; gap ${gap.toFixed(3)} L; walking the mark stands ${px(near.over, near)} to ${px(far.over, far)} px over him (steps ${near.step} and ${far.step}); pushed off its rest on ${pushed} steps${highest ? `, the most ${px(highest.lift - Math.min(...elite.steps.map((s) => s.lift)), highest)} px at step ${highest.step}` : ''}`);
       }
     }
     if (said.length > 0) console.log(said.join('\n'));
   }, RIDE_MS);
+
+  it('at every view: in each window of Phase 1, at the window itself and at the data\'s `field_zoom_start`, the demo state\'s elites stand under their bars by the mark\'s gap or more, the gap the same length of the ground and more than a device pixel', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      const win = windowPx(name);
+      const gaps: number[] = [];
+      // The window itself, by name, and the view the data starts a ride at: the closer view where the data says so.
+      for (const zoom of [ZOOM_NONE, settingNumber('field_zoom_start')]) {
+        const dev = demoScene(aspectOf(name), undefined, zoom);
+        expect(dev.state.view.zoom, name).toBe(zoom);
+        const model = new SceneModel();
+        model.setScreen(win.width, win.height);
+        model.tick(dev.state, dev.events);
+        const list = copy(model.list(dev.state, 0));
+        const cam = model.camera;
+        const pixelL = 1 / Math.max(win.width / cam.w, win.height / cam.h);
+        const now = dev.state.clock.tick + shareOf(dev.state, 0);
+        const forms = new Set<string>();
+        /** The painted mark's half height, by the radius of its body. */
+        const halves = new Map<number, number>();
+        const half = (r: number): number => halves.get(r)!;
+        for (const e of dev.state.enemies) {
+          if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
+          const bar = list.find((o) => o.kind === 'health' && o.id === e.id);
+          const body = list.find((o) => o.kind === 'enemy' && o.id === e.id && o.windPart !== true);
+          if (!bar || !body) continue;
+          const where = `${name}, view ${zoom}, ${body.look}`;
+          const drawn = laid(body, now, pixelL);
+          const mark = laid(bar, now, pixelL);
+          expect(drawn.pictures, where).toBeGreaterThan(0);
+          expect(mark.pictures, where).toBeGreaterThan(0);
+          const gap = paintedHealthBarLiftOver(0, e.radius) - (mark.low - bar.y);
+          expect(drawn.top - mark.low, where).toBeGreaterThan(gap - SAME);
+          // Not a body over his head: the mark's lower edge is nearer his top than he is tall.
+          expect(drawn.top - mark.low, where).toBeLessThan(drawn.low - drawn.top);
+          expect(gap / pixelL, where).toBeGreaterThan(1);
+          expect(gap, where).toBeLessThan((mark.low - bar.y) * 2);
+          gaps.push(gap / e.radius);
+          halves.set(e.radius, mark.low - bar.y);
+          forms.add(e.form);
+        }
+        expect([...forms].sort(), `${name}, view ${zoom}: an elite of each form with a bar`).toEqual([...ELITE_FORMS].sort());
+        // They walk a second of the rules, a step a picture (the loop's bound): at the top of his stride each is
+        // the mark's gap under his bar and no farther. RED before this row at both views: most of a body.
+        const least = new Map<number, number>();
+        for (let t = 0; t < WALKED; t++) {
+          for (const e of dev.state.enemies) if (!e.gone && ELITE_FORMS.includes(e.form)) e.vel = { x: e.radius, y: 0 };
+          dev.state.clock.tick++;
+          model.tick(dev.state, []);
+          const walked = copy(model.list(dev.state, 0));
+          const then = dev.state.clock.tick + shareOf(dev.state, 0);
+          for (const e of dev.state.enemies) {
+            const bar = walked.find((o) => o.kind === 'health' && o.id === e.id);
+            const body = walked.find((o) => o.kind === 'enemy' && o.id === e.id && o.windPart !== true);
+            if (!bar || !body || !ELITE_FORMS.includes(e.form)) continue;
+            const over = laid(body, then, pixelL).top - laid(bar, then, pixelL).low;
+            least.set(e.id, Math.min(least.get(e.id) ?? Infinity, over));
+          }
+        }
+        expect(least.size, `${name}, view ${zoom}`).toBeGreaterThan(1);
+        for (const [id, over] of least) {
+          const e = dev.state.enemies.find((b) => b.id === id)!;
+          const where = `${name}, view ${zoom}, ${bodyLook(e.body).id}: the least the mark stands over him in a second of his walk`;
+          const gap = paintedHealthBarLiftOver(0, e.radius) - half(e.radius);
+          // The gap, and less than one device pixel more: his rest is measured on a body of no id, whose stride
+          // may stand a part of a step off this body's (the painters shift a body's stride by its id).
+          expect(over, where).toBeGreaterThan(gap - SAME);
+          expect(over - gap, where).toBeLessThan(pixelL);
+        }
+      }
+      // One length of the ground at both views: a share of the body's radius, the same for every elite.
+      for (const g of gaps) expect(g, name).toBeCloseTo(gaps[0]!, 9);
+    }
+  }, TEST_MS);
+
+  it('asks the body\'s painter for his rest once and not again, and once a picture for his top in it: on a measuring sink, the draw\'s sink asked as before', () => {
+    const name = PHASE_1_WINDOWS[0];
+    const dev = demoScene(aspectOf(name), undefined, ZOOM_NONE);
+    const elite = dev.state.enemies.find((e) => !e.gone && ELITE_FORMS.includes(e.form))!;
+    expect(elite).toBeDefined();
+    const look = bodyLook(elite.body).id;
+    const real = lookFor('enemy', look, elite.form)!;
+    expect(real).not.toBeNull();
+    const win = windowPx(name);
+    let measures = 0;
+    let moments: number[] = [];
+    try {
+      // The real painter, counted: a painter of its own (another function), so his rest is measured anew for it.
+      register('enemy', look, elite.form, (item, sink) => {
+        if (measuresTop(sink)) { measures++; if (item.id === elite.id) moments.push(sink.now ?? NaN); }
+        real(item, sink);
+      });
+      const model = new SceneModel();
+      model.setScreen(win.width, win.height);
+      model.tick(dev.state, dev.events);
+      const alike = dev.state.enemies.filter((e) => !e.gone && e.form === elite.form && bodyLook(e.body).id === look);
+      const first = copy(model.list(dev.state, 0));
+      const bars = first.filter((o) => o.kind === 'health' && alike.some((e) => e.id === o.id)).length;
+      expect(bars).toBeGreaterThan(0);
+      const rest = measures - bars;
+      // His rest: a second walking and a second standing, a step of the rules each.
+      expect(rest).toBe(ticksOf(1) * 2);
+      // His top in the picture: at the picture's own moment, the one the view hands every painter.
+      expect(moments).toContain(dev.state.clock.tick + shareOf(dev.state, 0));
+      measures = 0;
+      moments = [];
+      const again = copy(model.list(dev.state, 0));
+      expect(measures).toBe(bars);
+      // The same state listed twice gives the same bars: nothing is remembered from picture to picture.
+      expect(again.filter((o) => o.kind === 'health')).toEqual(first.filter((o) => o.kind === 'health'));
+    } finally {
+      register('enemy', look, elite.form, real);
+    }
+  }, TEST_MS);
 });

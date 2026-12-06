@@ -18,8 +18,9 @@ import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import { hazardLookParts } from './kinds';
 import type { BlastBody, DeadBody } from './bodies';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
-import { figureTopOver, laidBoxOf, laidStrongest, topOver, turnedBoxOf } from './measure';
+import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, topOver, turnedBoxOf } from './measure';
 import type { LaidBox } from './measure';
+import type { WorldPainter } from '../../contracts/world';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
 import { ShotFlights } from './shot-flights';
@@ -538,6 +539,8 @@ export class SceneModel {
   private used = 0;
   private out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
+  /** The items of the bodies with a health mark in the picture being listed (list, the health marks): by a body's id, his own item as his painter is handed it. */
+  private readonly barBodies = new Map<number, DrawItem>();
   /** The parts laid by their bosses in the picture being listed (list, partsUnder): by a part's id, the body that holds it. */
   private readonly heldParts = new Map<number, Enemy>();
   /** The solids that stand in the picture being listed (kinds.ts, STANDING_SOLIDS): laid among the bodies, by their anchors. */
@@ -2475,6 +2478,7 @@ export class SceneModel {
     const flashNow = now + this.stoodBefore + this.stoodFor(state);
     this.used = 0;
     this.out.length = 0;
+    this.barBodies.clear();
     this.fightNow = state.boss;
     this.breaths.length = 0;
     this.listNow = now + a;
@@ -3208,7 +3212,10 @@ export class SceneModel {
       it.speed = Math.hypot(e.vel.x, e.vel.y);
       it.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       it.hitAt = this.moments.hitAtOf(e.id);
-      if (FORMS_WITH_HEALTH.includes(e.form)) it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
+      if (FORMS_WITH_HEALTH.includes(e.form)) {
+        it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
+        this.barBodies.set(e.id, it);
+      }
       const flashed = this.flashAt.get(e.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
       if (carries(e, FLAG.stunned, now)) it.flags |= FLAG.stunned;
@@ -3357,6 +3364,8 @@ export class SceneModel {
     // on the step the prompt closes"): the prompt is the rules' overlay of the kind `revive`, read on every
     // picture, nothing kept.
     const barsHidden = state.run.overlay !== null && state.run.overlay.kind === OVERLAY_REVIVE;
+    // A device pixel of this picture in L, as the view hands it to every painter (view.ts, `sink.pixelL`); 0 for no screen.
+    const pixelL = this.pointLOf(cam) / this.screenPxPerPt;
     for (const e of bodies) {
       if (barsHidden) break;
       if (!FORMS_WITH_HEALTH.includes(e.form) || barAtTopShows(state, e.id)) continue;
@@ -3364,7 +3373,20 @@ export class SceneModel {
       const y = lerp(e.prev.y, e.pos.y, a);
       if (!seen(x, y, e.radius)) continue;
       const look = bodyLook(e.body).id;
-      const it = this.item('health', e.id, x, y - healthLift(look, e.form, e.radius), e.radius);
+      // HOW HIGH (the lead's ruling of Dec 6, 2026, 12:57 AM MT, point 3; healthLift): at its rest the mark is
+      // its own gap over the highest he is drawn as he walks and stands; in a picture where his own item is
+      // drawn higher than that (a blade raised in a tell), it is that gap over him as drawn there. His top in
+      // the picture is his painter's, asked with his own item at the picture's moment and pixel, into a sink
+      // that keeps nothing (measure.ts, drawnTopOver). The moment is the one the view hands every painter
+      // (view.ts, `sink.now`): the rules' tick and the picture's share of a step, no clock of the machine.
+      const own = this.barBodies.get(e.id);
+      const painter = own ? lookFor('enemy', look, e.form) : null;
+      let lift = healthLift(look, e.form, e.radius);
+      if (own && painter) {
+        const top = drawnTopOver(painter, own, now + a, pixelL);
+        if (top > 0) lift = Math.max(lift, paintedHealthBarLiftOver(top, e.radius));
+      }
+      const it = this.item('health', e.id, x, y - lift, e.radius);
       it.look = look;
       it.form = e.form;
       it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
@@ -4409,18 +4431,76 @@ export function shownRing(fight: BossFight): { x: number; y: number } {
 
 /**
  * How far over a body's middle (over its feet, where a painter lays the body) the middle of its health mark
- * lies, in L: clear of the body as drawn over a painted body (bodies.ts, paintedHealthBarLift; R12), and where
- * the stand-in's own top is over a stand-in.
+ * lies AT ITS REST, in L: clear of the body as drawn over a painted body (R12), and where the stand-in's own
+ * top is over a stand-in.
+ * Over a painted body: the mark's own gap, one fill-height, over the highest the body is drawn AS IT WALKS
+ * AND AS IT STANDS (restTopOf), the same in every pose, so that the mark does not bob with his stride (the
+ * lead's ruling of Dec 6, 2026, 12:57 AM MT, point 3: "The elite's bar a body's height over his head ...
+ * the bar sits a few pixels over the top of his drawn body at every view"). The list lifts it higher for a
+ * picture in which he is drawn higher than that (list, the health marks), so it lies on no raised weapon.
+ * Before that ruling it stood over the ONE top of a body, its highest over all its poses (BUILD-37, point 5:
+ * src/world/bodies/top.ts, bodyTopL): a blade raised in one key of one attack, most of a body over his head
+ * as he walks. That number is still read where the body's painter lays nothing to measure (a painter whose
+ * pack is not entered), and after it the drawn length of the body's class.
+ * The lines the draw makes round an elite (a few device px) are not in the measure (measure.ts, Drawn); the
+ * mark's gap stands over them, as it did.
+ * PICKS (the ruling names no gap in pixels and no pose): (a) "a few pixels" is the gap the mark has had over
+ * its top since BUILD-37, one fill-height: tests/scenes/level/bar-over-body.test.ts holds it over one device
+ * pixel and under the mark's own height in every picture; (b) "the top of his drawn body" is the higher of
+ * his top as he walks and stands and his top in that picture, never his top in that picture alone, which
+ * rises and sinks with every step of his walk. To undo (b): `rest` out of the list's sum.
  */
 function healthLift(look: string, form: EnemyForm, r: number): number {
-  if (lookFor('enemy', look, form) === null) return healthBarLift(form === 'namedElite', r);
-  // Over a painted body that says its own top: above that one number, in every pose alike (BUILD-37, point
-  // 5). The lines by code round an elite (a few device px, another length in L in each window: bodyTopOf)
-  // are not in it; the mark's own gap, one fill-height, stands over them. A painted body with no number of
-  // its own keeps the drawn length of its class.
+  const painter = lookFor('enemy', look, form);
+  if (painter === null) return healthBarLift(form === 'namedElite', r);
+  const rest = restTopOf(painter, look, form, r);
+  if (rest > 0) return paintedHealthBarLiftOver(rest, r);
   const top = bodyTopL(look, form);
   return top !== undefined ? paintedHealthBarLiftOver(top, r) : paintedHealthBarLift(r);
 }
+
+/** A body's resting top as it was last measured, and by which painter. */
+interface RestTop { painter: WorldPainter; top: number }
+const restTops = new Map<string, RestTop>();
+const restBody = blankItem();
+
+/**
+ * The highest a painted body is drawn over its place as it walks and as it stands, in L: its painter is
+ * asked to lay a body of this look, form and size that does nothing (no act, no hit, no arrival, no death,
+ * no bit), once moving and once still, at every tick of one second, into a sink that keeps no part and names
+ * no pixel (measure.ts, drawnTopOver). 0 where the painter lays nothing. Kept for the body's look, form and
+ * size, so the painter is asked this once and not in every picture; measured anew where the painter
+ * registered for the body is another (a pack entered since).
+ * PICK (no word of the contract says how long a body's walk or rest is before it comes round): one second
+ * of each. A walk that comes round later, or a body drawn higher for a bit of its item or a pixel of the
+ * picture, is no fault: the list lifts the mark over any picture drawn higher.
+ */
+function restTopOf(painter: WorldPainter, look: string, form: EnemyForm, r: number): number {
+  const key = `${look}|${form}|${r}`;
+  const kept = restTops.get(key);
+  if (kept && kept.painter === painter) return kept.top;
+  restBody.kind = 'enemy';
+  restBody.look = look;
+  restBody.form = form;
+  restBody.size = r;
+  let top = 0;
+  const ticks = ticksOf(1);
+  for (const speed of REST_SPEEDS) {
+    restBody.speed = speed;
+    for (let now = 0; now < ticks; now++) top = Math.max(top, drawnTopOver(painter, restBody, now, 0));
+  }
+  if (kept) { kept.painter = painter; kept.top = top; }
+  else restTops.set(key, { painter, top });
+  return top;
+}
+
+/**
+ * The two speeds a body that does nothing is asked at (src/contracts/world.ts l.175 to l.176, a body's moment:
+ * "`speed`: how fast the rules move it, in L a second; 0 where it stands", "absent where the scene does not
+ * know it"): standing, and not known, which the bodies' painters draw as a walk (bar-over-body.test.ts holds
+ * the mark's gap over the walk of the ride, so a painter that drew it otherwise would turn that test).
+ */
+const REST_SPEEDS: readonly (number | undefined)[] = [undefined, 0];
 
 const measured = blankItem();
 
