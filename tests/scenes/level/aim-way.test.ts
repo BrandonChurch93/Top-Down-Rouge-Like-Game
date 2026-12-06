@@ -17,12 +17,13 @@ import type { AnyShape, SimEvent, State, Vec, WeaponShape } from '../../../src/s
 import { AIM_FROM_THE_PRIVATE_PAIR, aimAngle, aimWay, angleOfWay } from '../../../src/scenes/level/aim';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import {
-  CHARGE_BLOCK, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, DAMAGE_CLASSES, FACING_MARK, FACING_MARK_LOOK, SHAPES_UNDER_THE_KNIGHT, isKnight,
-  isShapeUnderTheKnight, riderRadius,
+  BREATH_FROM_THE_MUZZLE, CHARGE_BLOCK, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, DAMAGE_CLASSES, FACING_MARK, FACING_MARK_LOOK, SHAPES_UNDER_THE_KNIGHT,
+  asWorldItem, isKnight, isShapeUnderTheKnight, riderRadius,
 } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
+import { aimAt, muzzleAt } from '../../../src/world/rider/index';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 
@@ -31,6 +32,8 @@ const AIM_TEST_MS = 60_000;
 /** Places a picture is asked at between two ticks: no number of the game. */
 const ALPHAS = [0, 0.5, 1] as const;
 const R = riderRadius();
+/** How near two places worked two ways are held: the digits after the point. No number of the game. */
+const CLOSE = 12;
 /** The Lance's look: its id among the weapons (src/sim/weapons/knight_lance.ts). A name, no number. */
 const LANCE = 'knight_lance';
 const H = Math.SQRT1_2;
@@ -69,7 +72,7 @@ const knightAt = (list: readonly DrawItem[]): number => list.findIndex(isKnight)
 const shapeAt = (list: readonly DrawItem[], id: number): number => list.findIndex((it) => it.kind === 'shape' && it.id === id);
 const marks = (list: readonly DrawItem[]): DrawItem[] => list.filter((it) => it.kind === 'warning' && it.look === FACING_MARK_LOOK);
 
-const painted: [kind: 'warning', look: string, form: string][] = [];
+const painted: [kind: 'warning' | 'rider', look: string, form: string][] = [];
 /** A painter of a test's own for the quiet mark: the model lists the mark only where one of that very look answers. */
 function paintTheMark(): void {
   const nothing: WorldPainter = () => undefined;
@@ -249,6 +252,51 @@ describe('(b) the places of the model that knew two sides read a direction of an
       const knight = list[knightAt(list)]!;
       expect(knight.hitAt, `riding ${name}`).toBe(tick);
       expect(knight.angle, `riding ${name}: the hit's throw`).toBe(angleOfWay({ x: -way.x, y: -way.y }));
+    }
+  }, AIM_TEST_MS);
+});
+
+describe('where a forward weapon\'s picture begins: the breath leaves the muzzle turned to the way it goes (the lead\'s word of Dec 5, 2026, 10:08 PM MT)', () => {
+  const [FROST, SECTOR] = BREATH_FROM_THE_MUZZLE;
+  const BREATH = 1;
+
+  it('LIVE and KEPT: the breath\'s second place is the knight\'s painter\'s aimAt for the breath\'s own direction, riding every way; along the field\'s width it is the muzzle as painted', () => {
+    register('rider', ANY, ANY, () => undefined);
+    painted.push(['rider', ANY, ANY]);
+    for (const [name, way] of WAYS) {
+      const { state, model, events } = begin();
+      ride(state, way);
+      const { x, y } = state.rider.pos;
+      // The breath as the rules lay it: rooted at his place on the ground, its middle the way he rides.
+      laid(state, BREATH, FROST, { kind: SECTOR, x, y, rInner: 0, rOuter: R * 2, dir: angleOfWay(way), halfAngle: Math.PI / 6 });
+      model.tick(state, events);
+      const held = (list: readonly DrawItem[], now: number, where: string): void => {
+        const knight = list[knightAt(list)]!;
+        const breath = list.find((o) => o.kind === 'shape' && o.id === BREATH)!;
+        expect(breath, where).toBeDefined();
+        const start = aimAt(asWorldItem(knight), now, way, 'muzzle');
+        expect(start, where).not.toBeNull();
+        expect(breath.x2 - breath.x, `${where}: along`).toBeCloseTo(start!.x - knight.x, CLOSE);
+        expect(breath.y2 - breath.y, `${where}: down the screen`).toBeCloseTo(start!.y - knight.y, CLOSE);
+        // Along the field's width, to the side he faces: the muzzle as painted, as before.
+        const muzzle = muzzleAt(asWorldItem(knight), now)!;
+        if (way.y === 0) {
+          expect(start!.x, `${where}: level`).toBeCloseTo(muzzle.x, CLOSE);
+          expect(start!.y, `${where}: level`).toBeCloseTo(muzzle.y, CLOSE);
+        } else {
+          // RED CONTROL: ridden up, down or aslant it is another place than the muzzle at his side.
+          expect(Math.hypot(start!.x - muzzle.x, start!.y - muzzle.y), `${where}: not at his side`).toBeGreaterThan(0);
+        }
+      };
+      for (const alpha of ALPHAS) held(copy(model.list(state, alpha)), state.clock.tick + alpha, `riding ${name}, live, alpha ${alpha}`);
+      // Kept on after it left the rules' list, it begins where its own direction says, whichever way he rides now.
+      state.shapes = [];
+      state.clock.tick++;
+      model.tick(state, []);
+      ride(state, WAYS[0]![1]);
+      const list = copy(model.list(state, 0));
+      expect(list.find((o) => o.kind === 'shape' && o.id === BREATH)!.keptUntil, `riding ${name}: the breath is a kept one`).toBeDefined();
+      held(list, state.clock.tick, `riding ${name}, kept`);
     }
   }, AIM_TEST_MS);
 });
