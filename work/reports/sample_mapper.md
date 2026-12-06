@@ -6,6 +6,21 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## UPDATE 32 laid as the lead's scribe: the lead's rulings of 3:50 to 4:13 AM, statuses 77 to 79, the readers' tables, R192, handed in (Dec 6, 2026, 4:18 AM MT)
+
+- MEASURED: `40dd94b8ba2ebefcea6637c78216cc909836b6b2` on `agent/lead-u31`, one child of update 31 `f8b4d9215627730bd69265d9535aa4e277668d7c`, pushed fast-forward and read back; main `06f459f606e86668a4520d2e1f8d8023a53359e4` at that reading. Docs only; 10 paths, 3 changed and 7 new. The order: the lead's mail of 4:11 AM MT, which took update 31 as T51's paperwork.
+- `kit/PROGRESS.md`: Decision 297, the lead's rulings of the stretch, 29 lines (a) to (ac), from three blocks of the ledger (stamps 4:00, 4:06 and 4:11 AM) and the lead's mail. The newest, named first in its head: the bound of a bevelled plate is its lit flat face and a tail may not touch a rim (y); the third screens helper's hand-in is never `bb71e1407` as it is (z). Lines that say THIS CHANGES: (f), (y), (ab). UNKNOWN is said in (j) and (aa). Also the Status line (the seventy-ninth status), the pictures of statuses 77 to 79 by their whole names (highest: Screenshot 88), Open items 184, a paragraph each of For Brandon to decide and of Running jobs, the Push log, the Session log.
+- `kit/REQUESTS.md`: R192 appended on the lead's order (the Pyre Nova's ring listed twice; owner the scene's builder; round T52); its Files cell reads "not named in the lead's line". R135's state now begins DROPPED BY THE LEAD; the row is kept.
+- PICK (the lead's mail of 4:11 AM, "mark that row DROPPED BY THE LEAD in the file with the next update, do not delete it"): the row is R135, the only row I found that names a drop at 1:34 AM of Dec 5. STATED, not checked against the first mapper's rev 144, which I did not read; told to the lead to strike if wrong.
+- `work/lead/ledger-dec5-e.txt`: 3 blocks appended as the lead wrote them, 129 blocks now. The first two carry a second stamp in their own headings (4:01 and 4:08 AM); both are named in Decision 297's head.
+- `work/lead/statuses-dec6/`: status 79 (laid as delivered 4:06 AM; its own Status line says 4:08, both named), status 78 (2:54 AM by the lead's mail, 2:55 by the ledger, both named), status 77 as THE DRAFT kept at 1:27 AM, said so. Each is the lead's file, byte for byte.
+- `work/readers/` (new; no reader's table lay in the repo before): the floor reader 6's two tables, the floor reader 7's upright table byte for byte, and a README. The reader 7's table was written before the lead's ruling of 4:09 AM, by his own word; the README says so.
+- Corrections I made and named to the lead: the manager's BUILD-37 point 5 is written as one ruling changed anew, by the block of 4:06 AM and status 79, against the lead's word of 3:50 AM "none new"; the head of Decision 295 is left as laid and corrected in Decision 297 (ab). SOUND 40 stands beside SOUND 39. Decision 295 (df) is marked changed by the ruling of 4:09 AM.
+- NOT LAID: the reader 7's picture sheet (a jpg of 989,901 B) and his sideways half; no picture file of any status.
+- UNKNOWN in the text: whether sound's hand-in `84d0aba2` is taken; the lead's answer on seed 3; the kinds and hashes of the statuses' pictures; whether status 77 as sent differs from its draft.
+- RAN, alone, with the ten files laid in my tree and then restored clean: `tests/tools`, 21 files, 481 passed (MEASURED). NOT RUN: tsc, the build, the whole npm test (the ruling of 3:31 AM), any picture.
+- Mailed to the lead at 4:18 AM MT. Next: T51's cut and landing mail, then a further child that writes the landing.
+
 ## UPDATE 31 laid as the lead's scribe: the lead's rulings and faults of 12:52 to 3:52 AM, handed in (Dec 6, 2026, 4:08 AM MT)
 
 `f8b4d9215627730bd69265d9535aa4e277668d7c` on `agent/lead-u31`, one child of the landing child
