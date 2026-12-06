@@ -3,6 +3,56 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 56, FOR T52: the close rider, one ride of Castellan Vane inside the reach of his swept fans
+
+Written 6:29 AM MT, Dec 6 (clock read). Over LORD 55 62913c4eb8e43f9572c3c6d6cdbd6f34d26231c0; the code is
+5bd28177122493323179b13b83162856793e55d7. main is 06f459f606e86668a4520d2e1f8d8023a53359e4 still by ls-remote
+(T51 not landed).
+
+THE ROW: the lead's mail of 5:34 AM MT ("a test rider that stays within 2.6 lengths for one ride of Castellan
+Vane, so the marks painter can film the sweep; and the same count with that rider"); his word of 6:06 AM MT
+that my pick stands (tests/sim/boss/lords/ alone, the real loop of LA1.10's fight, the count printed). The
+plan: game-plan/ENEMIES-lords.md l.63 (V1, "Rider within 2.6 L, when the slot comes up"), l.107 (V5's reach),
+l.40 (the approach and the plain fallback), l.54 (the order).
+
+- WHAT IT HOLDS: tests only, no line of src. tests/sim/boss/lords/close-ride.ts, the helper
+  closeRide(land, reach): it rides union-ride's lordRide(land, 1) (the real loop, SEED of union-ride,
+  'computer') and gives ride, want(), away(), step(), told[], recoveries[], hurt[], farthest(). The rider
+  keeps at half the way from the lord's own edge to the reach handed in; when a mark of the lord lies over
+  his hurt circle he goes round the lord at that distance, away from the locked aim.
+  tests/sim/boss/lords/close-ride.test.ts, 4 tests, its own limit 240,000 ms: each phase's loop six times,
+  the lord struck to each gate by the ride's own strike(); the count printed as lines "LORD CLOSE RIDE".
+- THE TEST'S OWN NUMBERS (none of the game): the share 1/2 at which he keeps, the slack 1/8, the step round
+  1/16 of a turn, six loops a phase. The reach is read from the plan by name: the lesser of V1's and V5's.
+- RED FIRST: no red of the game. It was green at first write as to the game's clause: a guard, no cure in
+  src. Two reds at first write were flaws of the test itself (the reach asked per card; a count asked equal
+  where at least was meant), mended before the commit.
+- DOES THE GUARD BITE (a probe of mine, STATED: no test holds it; the tree put back, status clean): with
+  three times the reach handed in the rider keeps at 4.290 L and 4 of 4 tests are red; Phase I then reads
+  "V1>V2 FALLBACK after a walk 12; V2>V2 6".
+- THE COUNT, MEASURED (the lines of the file's run, /tmp/scratch/close-ride.txt):
+  Phase I, tells asked>played: V1>V1 12 (1 of them after a walk), V2>V2 6; NO fallback. Recoveries: V1 plain
+  12, V2 open 6. V1's tells begin at ticks 196, 402, 822, 1016, 1412, 1606, 2002, 2196, 2592, 2786, 3182,
+  3376.
+  Phase II: V2>V2 6, V3>V3 7, V6>V6 6. Recoveries: V2 open 6, V3 plain 7, V6 plain 6. No swept fan.
+  Phase III: V2>V2 6, V4>V4 6, V5>V5 7; NO fallback. Recoveries: V2 plain 6, V4 open 6, V5 plain 7. V5's
+  tells begin at ticks 8171, 8783, 9395, 10007, 10619, 11231, 11843.
+  The rider: keeps at 1.790 L of the lord's middle, reach 2.5 L; farthest at a tell 2.573 L (the first V1,
+  inside V1's own reach); farthest outside a break 3.947 L; hurt on 11 ticks; 12000 world ticks at the end.
+  Ticks a swept fan stood with its mark: 'sweep' 1174, 'sweep.against' 693.
+- BESIDE THE DISTANT RIDER (STATED, my probe of LORD 54 on 54cb8cf3, no test holds it): 81 of 98 slots of V1
+  fell back to the plain V2 by the approach running out, V5 played twice. With the close rider: 0 of 12
+  slots of V1 fall back, V5 plays 7 of 7.
+- MEASURED on 5bd28177, each alone: tsc --noEmit exit 0; my quick list (tests/sim/boss/lords,
+  tests/sim/enemies/ridges, shards, sand-ridges), 6:26 to 6:28 AM MT: exit 0, 89 files, 1371 passed, 0
+  failed, 11 skipped, 129.52 s; npm run build exit 0, dist 3734 files, 140014103 bytes (the same bytes as
+  LORD 55's: no line of src moved).
+- DOES A STORED RIDE MOVE: no line of src moved, so none by this rev.
+- NOT RUN: the whole npm test; the four whole rides and the readers of a mark on this sha (no line of src
+  moved since c9da7a38, where they were run).
+- NOT DONE: no film; the marks painter films. The rider is hurt on 11 ticks of the ride: he is not a rider
+  who never takes a blow.
+
 ## LORD 55, FOR T52: the Pike Wall's two rows say the word teeth
 
 Written 6:02 AM MT, Dec 6 (clock read). Over LORD 54 f1fa006273efde3a6017dd18d77f535715978478 and the
