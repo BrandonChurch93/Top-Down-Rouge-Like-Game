@@ -92,4 +92,7 @@ function tick(f: Fire): void {
   f.own['sweeps'] = kept as Json;
 }
 
-export const saintsRay: WeaponDef = { id: 'saints_ray', key: 'ray', prefix: 'w', tick };
+export const saintsRay: WeaponDef = {
+  id: 'saints_ray', key: 'ray', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};

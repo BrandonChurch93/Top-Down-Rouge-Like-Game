@@ -158,4 +158,7 @@ function tick(f: Fire): void {
   f.own['quiver'] = quiver;
 }
 
-export const rimeGlaive: WeaponDef = { id: 'rime_glaive', key: 'glaive', prefix: 'w', tick };
+export const rimeGlaive: WeaponDef = {
+  id: 'rime_glaive', key: 'glaive', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'more.quiverHitShare'],
+};

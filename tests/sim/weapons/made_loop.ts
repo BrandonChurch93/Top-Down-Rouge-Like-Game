@@ -14,7 +14,7 @@
 // THE VIEW: the bed stands on the view of 1 by name (helper.ts, BED_VIEW; the lead's rule of Dec 5, 2026,
 // 7:55 PM MT, (ii)): a case that puts a body by the view's width, or times a ride by it, says which view.
 // No number of the game is typed here.
-import { rosters } from '../../../src/data/index';
+import { rosters, settingNumber } from '../../../src/data/index';
 import { stubModules, ticksOf } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, InputBody, LevelId, RunStart, SimEvent, Slot, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
@@ -116,6 +116,32 @@ export function step(m: Made, inputs: InputBody[] = []): SimEvent[] {
   state.rider.hp = state.rider.maxHp;
   for (const e of m.put) if (!e.gone) e.hp = e.maxHp;
   return m.sim.step(inputs).events;
+}
+
+/**
+ * THE START'S WINDOW IS STOOD OUT (the lead's addendum 042, kit/addenda/042-no-hurt-before-the-first-steer.md,
+ * rule 1: "the knight takes no hurt from the level's first step until the first step on which the input
+ * carries a move that is not zero, or until `teach_ride_caption_s` seconds of the level's own steps are
+ * out"; the rider and field builder's finding of Dec 6, 2026, 11:07 AM MT, his second way, "the body laid
+ * after ctx.ticks(settingNumber('teach_ride_caption_s')) steps"). A case that asks what a hit on a STANDING
+ * rider does would, before a rider who has never steered, ask it of the start's window and not of the rule
+ * it is about. So the case's rider stands the window out on the point the run starts him on, handed no
+ * input, on the bed that holds no body yet: that many steps of the loop, the data's, and he has not moved
+ * (it throws where he has, or where a body has come). A case puts its bodies after it. The test's hand
+ * reaches into no part of the rider's own; on a tree without the addendum it is that many still steps.
+ * WHY NOT A TOUCH OF THE STICK (the first way, the lead's default of 11:16 AM MT "if you have no reason for
+ * the other"): MEASURED, it moves what the grid measures. One step of steer leaves him 1/75 L off the round
+ * point of the start, a body that comes down or up on him (the Flier, the Burrower) then stands one last bit
+ * of a float off his point and not on it, and the grid's eight cells of a push from the body's very point
+ * (frame.ts, push, PICK) are gone: 18 of its 640 cells moved (work/reports/weapons_builder.md, Dec 6).
+ */
+export function standOutStart(m: Made): void {
+  const { state, ctx } = m.sim;
+  const at = { x: state.rider.pos.x, y: state.rider.pos.y };
+  const window = ctx.ticks(settingNumber('teach_ride_caption_s'));
+  for (let i = 0; i < window; i++) step(m);
+  if (state.rider.pos.x !== at.x || state.rider.pos.y !== at.y) throw new Error('the knight handed no input has left the point the run started him on');
+  if (state.enemies.some((e) => !e.gone)) throw new Error('a body has come onto the bed while the start\'s window was stood out');
 }
 
 /** What the weapons' module hands the carried weapon's tick (src/sim/weapons/index.ts, fireOf), made for this tick. */

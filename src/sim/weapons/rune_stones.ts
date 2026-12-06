@@ -322,4 +322,7 @@ function tick(f: Fire): void {
   f.own['quiver'] = quiver;
 }
 
-export const runeStones: WeaponDef = { id: 'rune_stones', key: 'runestones', prefix: 'w', tick };
+export const runeStones: WeaponDef = {
+  id: 'rune_stones', key: 'runestones', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'durationMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
+};

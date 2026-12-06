@@ -142,4 +142,7 @@ function tick(f: Fire): void {
   f.own['quiver'] = quiver;
 }
 
-export const cinderHatchets: WeaponDef = { id: 'cinder_hatchets', key: 'hatchets', prefix: 'w', tick };
+export const cinderHatchets: WeaponDef = {
+  id: 'cinder_hatchets', key: 'hatchets', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
+};

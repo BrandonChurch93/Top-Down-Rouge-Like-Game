@@ -143,4 +143,7 @@ function tick(f: Fire): void {
   f.own['hitIds'] = taken as Json;
 }
 
-export const knightLance: WeaponDef = { id: 'knight_lance', key: 'lance', prefix: 'w', tick };
+export const knightLance: WeaponDef = {
+  id: 'knight_lance', key: 'lance', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'mountSpeed'],
+};
