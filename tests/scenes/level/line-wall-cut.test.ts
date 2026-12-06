@@ -51,10 +51,14 @@ type Side = 'x0' | 'x1' | 'y0' | 'y1';
 const SIDES: readonly Side[] = ['x0', 'x1', 'y0', 'y1'];
 type Box = NonNullable<NonNullable<DrawItem['paintCut']>['boxes']>[number];
 
-/** A danger mark of the given shape, live; `owner` 'enemies' is lined (kinds.ts, isLined), 'boss' is not. */
+/**
+ * A danger mark of the given shape, live; `owner` 'enemies' is lined (kinds.ts, isLined), 'boss' is not.
+ * A capsule is laid as one that is NOT spent by its first hit: one that is would be a missile in flight
+ * (footprint.ts, isShot), which lies on no ground and has no line.
+ */
 function mark(state: State, shape: AnyShape, owner: 'enemies' | 'boss' = 'enemies'): number {
   const tick = state.clock.tick;
-  return addHazard(state, { ownerId: NOBODY, owner, attack: 'a test', class: 'Hit', phase: 'live', shape, liveAt: tick, endAt: tick + 2, once: true, own: {} }).id;
+  return addHazard(state, { ownerId: NOBODY, owner, attack: 'a test', class: 'Hit', phase: 'live', shape, liveAt: tick, endAt: tick + 2, once: shape.kind !== 'capsule', own: {} }).id;
 }
 
 interface Bed { state: State; bounds: Bounds; events: readonly unknown[]; list(): DrawItem[] }
@@ -209,16 +213,28 @@ describe('the pale line of a mark at a map\'s wall: the line\'s item carries the
         const on = at(b.bounds, v, side);
         // A lane from well inside the ground (farther from the line than its width and the outset) to the line: its FIRST end is clear of the wall.
         const from = at(b.bounds, v, side, 2 * (STRETCH + OUTSET));
-        const mid = { x: (from.x + on.x) / 2, y: (from.y + on.y) / 2 };
         const ids = [
           mark(b.state, { kind: 'ring', x: on.x, y: on.y, rInner: STRETCH / 2, rOuter: STRETCH }),
           mark(b.state, { kind: 'sector', x: on.x, y: on.y, rInner: 0, rOuter: STRETCH, dir: 0, halfAngle: Math.PI / 4 }),
           mark(b.state, { kind: 'capsule', x0: from.x, y0: from.y, x1: on.x, y1: on.y, r: STRETCH / 2 }),
-          mark(b.state, shapeBox(mid.x, mid.y, (on.x - from.x) / 2, (on.y - from.y) / 2, STRETCH / 2)),
+          mark(b.state, shapeBox(from.x, from.y, on.x, on.y, STRETCH / 2)),
         ];
         const list = b.list();
-        const want = { boxes: [boxOf(wallOf(list, side))] };
-        for (const id of ids) expect(lineOf(list, id)!.paintCut, `${window}, ${side}, mark ${id}`).toEqual(want);
+        const wall = boxOf(wallOf(list, side));
+        const walls = SIDES.map((s) => boxOf(wallOf(list, s)));
+        // The ring and the sector, whose places are on the line: that wall alone.
+        for (const id of ids.slice(0, 2)) expect(lineOf(list, id)!.paintCut, `${window}, ${side}, mark ${id}`).toEqual({ boxes: [wall] });
+        // The lanes: the wall their far end lies on, though their first end is clear of it. The circle about
+        // a lane's first end that holds all of it may reach another wall too, which then is listed and cuts
+        // nothing (src/contracts/world.ts, WorldItem.paintCut: "between the two the scene may list a ring or
+        // a box that cuts nothing"): every box listed is a wall of the map, each once.
+        for (const id of ids.slice(2)) {
+          const boxes = lineOf(list, id)!.paintCut?.boxes ?? [];
+          const where = `${window}, ${side}, mark ${id}`;
+          expect(boxes, where).toContainEqual(wall);
+          for (const box of boxes) expect(walls, where).toContainEqual(box);
+          expect(new Set(boxes).size, where).toBe(boxes.length);
+        }
       }
     }
   }, TEST_MS);

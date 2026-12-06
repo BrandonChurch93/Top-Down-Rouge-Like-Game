@@ -15,6 +15,7 @@ import {
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
+import { hazardLookParts } from './kinds';
 import type { BlastBody, DeadBody } from './bodies';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, laidBoxOf, laidStrongest, topOver, turnedBoxOf } from './measure';
@@ -204,6 +205,14 @@ interface Standing { so: Solid; anchor: number; g: GiveWay; laid: boolean }
 
 /** A box on the ground, in L, y down the screen. */
 interface Box { x0: number; y0: number; x1: number; y1: number }
+
+/** One wall of a walled map as a picture draws it (SceneModel.wallBodies): a long solid's body, its side's id (kinds.ts, MAP_WALL_IDS). */
+interface WallBody { id: number; stands: boolean; shown: boolean; x: number; y: number; hx: number; hy: number; r: number }
+function wallBody(id: number): WallBody {
+  return { id, stands: false, shown: false, x: 0, y: 0, hx: 0, hy: 0, r: 0 };
+}
+/** A box of a mark's paint cut, as the scene fills one (kinds.ts, DrawItem.paintCut, `boxes`). */
+type PaintBox = { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number };
 
 /** A box in hand: where bodyBox and knightBox answer (the model's own, used again at the next call). */
 const boxInFrame: Box = { x0: 0, y0: 0, x1: 0, y1: 0 };
@@ -429,6 +438,21 @@ export class SceneModel {
   private readonly lordRing = { x: 0, y: 0, r: 0 };
   /** The depths of a walled map's four walls for the view that stands (kinds.ts, mapWallDepths): one object, filled anew a picture. */
   private readonly wallDepths = { x0: 0, x1: 0, y0: 0, y1: 0 };
+  /**
+   * The four walls of a walled map as this picture draws them (wallBodiesOf), in the order they are listed
+   * (kinds.ts, MAP_WALL_IDS: x0, x1, y0, y1): each a long solid's body (its middle, its half spine, its
+   * radius), whether the ground has that bound (`stands`) and whether the picture reaches past it (`shown`:
+   * the wall's item is then listed). Filled anew a picture.
+   */
+  private readonly wallBodies: WallBody[] = [wallBody(MAP_WALL_IDS.x0), wallBody(MAP_WALL_IDS.x1), wallBody(MAP_WALL_IDS.y0), wallBody(MAP_WALL_IDS.y1)];
+  /** The same four walls as a mark's line is told of them (kinds.ts, DrawItem.paintCut): each wall's box, filled anew a picture with its body. */
+  private readonly wallBoxes: PaintBox[] = this.wallBodies.map(() => ({ x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0 }));
+  /**
+   * What a line is handed, by WHICH walls cut it (a bit a wall, in the walls' order): one object for each
+   * choice of the four, its list the boxes of those walls in that order, made at its first use and used again
+   * at every picture (the boxes' numbers are the picture's; the lists never change).
+   */
+  private readonly lineCuts: ({ boxes: PaintBox[] } | undefined)[] = [];
   private ringDiedAt = -1;
   /** Where in the list of the picture being made the marks stand that are listed once more as their line (list; R123). */
   private readonly lined: number[] = [];
@@ -2185,26 +2209,102 @@ export class SceneModel {
    * `form`: the items' form; the walls themselves say none, their feet the foot's (wall-foot.ts, R116).
    */
   private mapWalls(b: Bounds, view: State['view'], cx: number, cy: number, hw: number, hh: number, form: string): void {
+    this.wallBodiesOf(b, view, cx, cy, hw, hh);
+    // The walls along y (a bound of x), then those along x over their ends.
+    for (const w of this.wallBodies) if (w.shown) this.mapWall(w.id, b, form, w.x, w.y, w.hx, w.hy, w.r);
+  }
+
+  /**
+   * The bodies of a walled map's walls for a picture (mapWalls says what each is; `wallBodies`), and each as
+   * a box of a mark's line (`wallBoxes`; src/contracts/world.ts, WorldItem.paintCut, `boxes`: a capsule has
+   * "`x`, `y` and `x2`, `y2` its spine's two ends, `size` = `r`, `size2` = half the spine and `r` ... and
+   * `angle` the spine's way"; the ends in `hole`'s order, the middle less the half spine first).
+   */
+  private wallBodiesOf(b: Bounds, view: State['view'], cx: number, cy: number, hw: number, hh: number): void {
     const d = mapWallDepths(b, view, this.wallDepths);
     const left = cx - hw;
     const right = cx + hw;
     const top = cy - hh;
     const bottom = cy + hh;
-    // The walls along y (a bound of x), then those along x over their ends.
+    const [wx0, wx1, wy0, wy1] = this.wallBodies as [WallBody, WallBody, WallBody, WallBody];
     const y0 = b.y0 ?? top - d.x0;
     const y1 = b.y1 ?? bottom + d.x1;
-    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b, form, b.x0 - d.x0 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x0 / 2);
-    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b, form, b.x1 + d.x1 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x1 / 2);
-    if (b.y0 !== null && top < b.y0) {
+    wx0.stands = b.x0 !== null;
+    wx0.shown = b.x0 !== null && left < b.x0;
+    if (b.x0 !== null) { wx0.x = b.x0 - d.x0 / 2; wx0.y = (y0 + y1) / 2; wx0.hx = 0; wx0.hy = (y1 - y0) / 2; wx0.r = d.x0 / 2; }
+    wx1.stands = b.x1 !== null;
+    wx1.shown = b.x1 !== null && right > b.x1;
+    if (b.x1 !== null) { wx1.x = b.x1 + d.x1 / 2; wx1.y = (y0 + y1) / 2; wx1.hx = 0; wx1.hy = (y1 - y0) / 2; wx1.r = d.x1 / 2; }
+    wy0.stands = b.y0 !== null;
+    wy0.shown = b.y0 !== null && top < b.y0;
+    if (b.y0 !== null) {
       const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y0);
       const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y0);
-      this.mapWall(MAP_WALL_IDS.y0, b, form, (x0 + x1) / 2, b.y0 - d.y0 / 2, (x1 - x0) / 2, 0, d.y0 / 2);
+      wy0.x = (x0 + x1) / 2; wy0.y = b.y0 - d.y0 / 2; wy0.hx = (x1 - x0) / 2; wy0.hy = 0; wy0.r = d.y0 / 2;
     }
-    if (b.y1 !== null && bottom > b.y1) {
+    wy1.stands = b.y1 !== null;
+    wy1.shown = b.y1 !== null && bottom > b.y1;
+    if (b.y1 !== null) {
       const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y1);
       const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y1);
-      this.mapWall(MAP_WALL_IDS.y1, b, form, (x0 + x1) / 2, b.y1 + d.y1 / 2, (x1 - x0) / 2, 0, d.y1 / 2);
+      wy1.x = (x0 + x1) / 2; wy1.y = b.y1 + d.y1 / 2; wy1.hx = (x1 - x0) / 2; wy1.hy = 0; wy1.r = d.y1 / 2;
     }
+    for (let i = 0; i < this.wallBodies.length; i++) {
+      const w = this.wallBodies[i]!;
+      const box = this.wallBoxes[i]!;
+      if (!w.stands) continue;
+      const half = Math.hypot(w.hx, w.hy);
+      box.x = w.x - w.hx;
+      box.y = w.y - w.hy;
+      box.x2 = w.x + w.hx;
+      box.y2 = w.y + w.hy;
+      box.size = w.r;
+      box.size2 = half + w.r;
+      box.angle = half > 0 ? Math.atan2(w.hy, w.hx) : 0;
+    }
+  }
+
+  /**
+   * WHAT CUTS A MARK'S LINE AT A MAP'S WALL (kinds.ts, DrawItem.paintCut; the lead's ruling of Dec 6, 2026,
+   * 12:02 AM MT: "the pale line is cut at a maps wall as the paint is"; its word of 12:04 AM MT: "the boxes
+   * go on the LINES item alone"). `first` is the mark's first listing as it stands; the walls are the
+   * picture's (wallBodiesOf, called by mapWalls before the lines are listed). Undefined where no wall of the
+   * map reaches the grown mark.
+   * Which walls: chosen by THE CIRCLE ABOUT THE GROWN MARK, as the contract's word says it
+   * (src/contracts/world.ts, WorldItem.paintCut: "the circle about the item's `x`, `y` whose radius is the
+   * grown mark's farthest reach from there. What cuts the paint is never left out; what lies clear of that
+   * circle is never listed"): a round mark's, a ring's and a sector's `size` and the plan's outset of the
+   * paint (game-plan/BALANCE-feel.md l.189); a lane's with round ends its length, its `size` and the outset;
+   * a lane's with square ends (its `x`, `y` lies on its middle line, half its spine from its middle) the way
+   * to its farther corners and the outset. Every wall the ground has whose body that circle reaches or
+   * touches, shown in the picture or not.
+   * NOT SAID (the rest of that word, kit/REQUESTS.md R95, its own row): the ring wall's face, the walls'
+   * shadow, a wall that stands among the solids of a field with no legal ground, and any of it on the first
+   * listing.
+   */
+  private lineCutOf(first: DrawItem): DrawItem['paintCut'] {
+    let reach = first.size + this.markOutset;
+    if (hazardLookParts(first.look).shape === 'capsule') {
+      const long = Math.hypot(first.x2 - first.x, first.y2 - first.y);
+      reach = (first.size2 > 0 ? Math.hypot(long / 2 + first.size2, first.size) : long + first.size) + this.markOutset;
+    }
+    let which = 0;
+    for (let i = 0; i < this.wallBodies.length; i++) {
+      const w = this.wallBodies[i]!;
+      if (!w.stands) continue;
+      // How far the mark's place is from the wall's body: from its spine, less its radius.
+      const len2 = w.hx * w.hx + w.hy * w.hy;
+      const along = len2 > 0 ? Math.max(-1, Math.min(1, ((first.x - w.x) * w.hx + (first.y - w.y) * w.hy) / len2)) : 0;
+      const gap = Math.hypot(first.x - (w.x + w.hx * along), first.y - (w.y + w.hy * along)) - w.r;
+      if (gap <= reach) which |= 1 << i;
+    }
+    if (which === 0) return undefined;
+    let cut = this.lineCuts[which];
+    if (!cut) {
+      cut = { boxes: this.wallBoxes.filter((_, i) => (which & (1 << i)) !== 0) };
+      this.lineCuts[which] = cut;
+    }
+    return cut;
   }
 
   private mapWall(id: number, b: Bounds, form: string, x: number, y: number, hx: number, hy: number, r: number): void {
@@ -2253,7 +2353,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined;
-    it.line = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined;
+    it.line = undefined; it.paintCut = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined;
     it.pose = undefined; it.poseSince = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -3179,6 +3279,8 @@ export class SceneModel {
       const it = this.item('hazard', first.id, first.x, first.y, first.size);
       Object.assign(it, first);
       it.line = true;
+      // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
+      if (bounds !== undefined) it.paintCut = this.lineCutOf(first);
     }
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
