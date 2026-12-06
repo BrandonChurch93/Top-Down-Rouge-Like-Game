@@ -267,6 +267,16 @@ export interface Core {
   onLandAsk: ((level: string, control: string | null) => void) | null;
   /** True from that press until the page has answered: the screen before (or the plate) stays and takes no press. */
   asking(): boolean;
+  /**
+   * THE STEPS SINCE THE RUN'S END, for the scene (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the app tells
+   * the scene the steps since the end (its own count beside deathMomentLeft, counting on under Defeat) by one
+   * door of the scene's view; no rule, hash or replay changes"; the scene builder's meaning, his mail of
+   * 7:40 AM MT): 0 from the step that ended the run, one more for each call of the loop's step after it, which
+   * takes no step of the rules; it counts on under the results, with no cap, on every route of an end alike.
+   * Null while the run lives, where no run stands, and for a run whose ending step this loop did not take
+   * (the scene then reads the gate, as before). Nothing of the state is read into it or written by it.
+   */
+  sinceEnd(): number | null;
   /** The level whose land did not load while the plate of it stands (src/ui/land-refused.ts); null else. */
   refused(): string | null;
   /** The screen the press came from, where the view's BACK leads: `screen()` as it is with no view of a land that did not load. */
@@ -423,6 +433,8 @@ export function createCore(options: CoreOptions): Core {
   let facing: 1 | -1 | undefined;
   let faceSent: 1 | -1 | undefined;
   let carry = 0;
+  /** The calls of `step` since the step that ended the run (`Core.sinceEnd`); null while no run of this loop has ended. */
+  let sinceEnd: number | null = null;
   let oneSeed: number | null = null;
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
   /** How a family's layouts stand at the Text size (CoreOptions.forms); with no page asked, held. */
@@ -601,6 +613,7 @@ export function createCore(options: CoreOptions): Core {
     endPacksRun();
     // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
     wanted = null; landAsked = false; plate = false;
+    sinceEnd = null;
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     ours = false;
     last = { start: structuredClone(start), capRow };
@@ -1335,6 +1348,8 @@ export function createCore(options: CoreOptions): Core {
     // steps the loop would have taken (kit/addenda/012 rule 4): one a call, as the gate counts one a step.
     if (state.run.end !== null) {
       if ((ui.deathMomentLeft ?? 0) > 0) ui.deathMomentLeft = ui.deathMomentLeft! - 1;
+      // The scene's count (`Core.sinceEnd`): one a call, as the moment's, and on under the results.
+      if (sinceEnd !== null) sinceEnd += 1;
       return false;
     }
     if (relay !== null) {
@@ -1411,6 +1426,8 @@ export function createCore(options: CoreOptions): Core {
     for (const event of report.events) {
       sounds.event(event);
       if (event.type === 'runEnded') {
+        // The step that ended the run: the scene's count begins here, on every route (`Core.sinceEnd`).
+        sinceEnd = 0;
         settle(state);
         afterEnd(event.route);
         // The death moment (kit/addenda/012 rule 4) lasts `death_moment_s` from the tick of the lethal hit with no
@@ -1554,6 +1571,7 @@ export function createCore(options: CoreOptions): Core {
     onRun: null,
     onLandAsk: null,
     asking: () => landAsked,
+    sinceEnd: () => (sim !== null && sim.state.run.end !== null ? sinceEnd : null),
     refused: () => (wanted !== null && plate ? wanted.level : null),
     under: () => beneath(),
     wantedStart: () => (wanted === null ? null : wanted.start()),
@@ -1673,8 +1691,23 @@ export function createCore(options: CoreOptions): Core {
         return 'screen';
       }
       if (fixed !== null) return 'none';
-      // The land is asked for: nothing takes a press. The plate stands: its two actions, and nothing under it.
-      if (landAsked) return 'none';
+      // The land is asked for: nothing takes a press but the way back. The plate stands: its two actions, and nothing under it.
+      // THE WAIT HAS A WAY BACK (the lead's ruling of Dec 6, 2026, 7:23 AM MT, on the floor reader's finding that
+      // in the wait "NO press does anything (the cog, RIDE again, Escape, Enter)": "the wait carries a word and a
+      // way back ... Escape or the back control returning to the Title with the load going on behind"): the way
+      // back lets the press go. The screen the press came from stands as it stood and takes presses again;
+      // nothing of a ride was begun, counted or written; the answer that comes afterwards begins nothing and
+      // raises no plate (`landAnswer`); the same press asks again. What the page had asked for goes on coming.
+      // PICK (the ruling names the wait after RIDE; the plate's own asking, Try again, waits the same way and is
+      // not named): the way back out of that asking is the plate's own BACK, to the screen the press came from.
+      // To undo: `&& !plate` here, and the plate takes no press while it asks, as before.
+      if (landAsked) {
+        if (control !== BACK) return 'none';
+        wanted = null;
+        landAsked = false;
+        plate = false;
+        return 'screen';
+      }
       if (wanted !== null) return actOnPlate(control);
       if (playback && sim !== null) return 'none';
       // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.

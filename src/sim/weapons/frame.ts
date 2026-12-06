@@ -266,6 +266,16 @@ export function beat(f: Fire, name: WeaponBeat, pos: Vec, last?: boolean): void 
   f.ctx.emit(last === undefined ? event : { ...event, last });
 }
 
+/**
+ * A named moment that TURNS a weapon's thing, with the way the thing goes after it (T52; src/sim/contract/events.ts,
+ * weaponFired.way: "in radians as a sector's `dir` (Math.atan2(y, x) of its step in the state's own axes), from
+ * -PI to PI"; the lead's yes of Dec 6, 2026, 7:41 AM MT). (dx, dy) is the thing's step after the beat, of any
+ * length over none. THE ONE PLACE of the weapons that writes the key: a beat that turns nothing says `beat`.
+ */
+export function beatWay(f: Fire, name: WeaponBeat, pos: Vec, dx: number, dy: number): void {
+  f.ctx.emit({ type: 'weaponFired', slot: slotIndex(f), weapon: f.id, form: formOf(f), beat: name, pos: { x: pos.x, y: pos.y }, way: atan2(dy, dx) });
+}
+
 /** What a weapon says of one of its shapes on a tick it stands. */
 export interface Shown {
   /** The tick it began and the last tick it is live. */

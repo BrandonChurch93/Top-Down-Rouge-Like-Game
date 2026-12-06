@@ -27,6 +27,8 @@ every part that is a picture of one file (`size`: the picture's own, so a reader
       first pixel outward that is no longer the face's ground (a rim, a bevel, a stud, a chevron's point).
       A bar's track, which the register gives a `rim` (the track with its well cut clear, laid over the
       fill): its face is the rim's hole, which is all of a fill the eye sees.
+      `flat` [top, foot], how far in from the picture's top and foot its LIT FLAT FACE begins (`flat`): the face
+      less the shade, the highlight and the hairline that lie inside its gold line.
 
 `paint_rows`, `lit_rows`, `face_rows`: the left and right of `paint`, of `lit` and of `face` again, band by band: the rows from the
 paint's (the face's) top to its foot in seventy-two runs of equal height, each [left, right] as the middle one of its
@@ -49,6 +51,9 @@ OFF = 48                                    # a channel this far off the ground 
 THIRD = 3
 DARK_PLATES = ('pill.dark.plain', 'plate.level')  # the plates whose grounds the strip's pieces are told from: `lit` by the first, `lit_on` by each other where it differs
 DRAWN = 0.4                                 # the share of its own size a window draws a seal or an icon at, about (a third to a half)
+FLAT_OFF = 8                                # a row this far of a channel off the rows before it is no longer the flat face (a hairline, a shade, a bevel)
+FLAT_RUN = 6                                # the rows before it that a row is told against (their middle colour)
+FLAT_ACROSS = 64                            # a row's colour is the middle one of about so many of its pixels
 BANDS = 72                                  # a shape's ends are told in so many runs of rows, top to foot
 
 
@@ -158,6 +163,40 @@ def plate(im, row):
     return [whole[0], top, whole[1], h - 1 - foot], by_band
 
 
+def flat(im, face):
+    """The LIT FLAT FACE of a plate, up and down (the lead's ruling of Dec 6, 2026, 4:09 AM MT: "from the first row
+    under the top's shade and highlight to the last row above the bottom's hairline or shade"; his ruling of 5:37 AM
+    on the sixth reader's ninth table: a tail's clear rows are counted to that last row, not to the gold line).
+    `face` ends where a row is no longer the ground to OFF, and a dark hairline or a cast shade on a dark ground
+    is nearer the ground than that: read at half its size it stands as rows of its own under the face. Told here
+    row by row from the face's middle outward, each row the middle colour of the face's middle third: the flat
+    face ends before the first row that stands FLAT_OFF of a channel off the middle colour of the FLAT_RUN rows
+    before it (a face that fades slowly from row to row does not end; a hairline, a shade's start, a bevel does).
+    [top, foot], each from its own side of the picture, never outside `face`."""
+    w, h = im.size
+    px = im.load()
+    left, top, right, foot = face
+    third = (w - left - right) // THIRD
+    xs = range(left + third, w - right - third, max(1, (w - left - right - third - third) // FLAT_ACROSS))
+    if len(xs) == 0: return [top, foot]
+    row = lambda y: tuple(median([px[x, y][c] for x in xs]) for c in range(3))
+    first, last = top, h - 1 - foot
+    start = (first + last) // 2
+
+    def walk(step, end):
+        y = start
+        seen = [row(y)]
+        while y != end:
+            c = row(y + step)
+            run = seen[-FLAT_RUN:]
+            g = tuple(median([q[i] for q in run]) for i in range(3))
+            if max(abs(c[i] - g[i]) for i in range(3)) > FLAT_OFF: break
+            y += step
+            seen.append(c)
+        return y
+    return [walk(-1, first), h - 1 - walk(1, last)]
+
+
 def main():
     register = json.load(open(os.path.join(ROOT, KIT, 'kit', 'register.json'), encoding='utf-8'))
     parts = {}
@@ -193,6 +232,7 @@ def main():
             face, face_rows = hole(cut, row) if cut is not None and cut.size == im.size else plate(im, row)
             if face is not None: out['face'] = face
             if face_rows is not None: out['face_rows'] = face_rows
+            if face is not None: out['flat'] = flat(im, face)
         if len(out) > 1: parts[name] = out
     table = {
         'note': 'Made by tests/ui/fit/part-edges.py from the pictures of public/assets/ui/kit; do not edit by hand. In the pictures\' own pixels, each from its own side: [left, top, right, foot]; *_rows: [left, right] in each of the runs of rows from that top to that foot.',

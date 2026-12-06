@@ -4,6 +4,7 @@
   "size": {
     "px": 475,
     "L": 1.05,
+    "closer": "field_zoom_start",
     "pick": "game-plan/BALANCE-feel.md l.238: Heavy, drawn length 1.05 L, and no setting holds it; l.244 (LR200): a `Size: 1.4x` regular uses the Heavy row whatever its health class. 475 px is EN1-3's height on the approved sheet, to which cut-keys.py scales the first figure of every sheet. tests/world/bodies/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
   },
   "anchor": [

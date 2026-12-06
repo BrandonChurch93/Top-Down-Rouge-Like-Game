@@ -368,6 +368,13 @@ export const LAID_BY_CODE = {
   // KIT 53: the two-line name plate of a boss, the kept plate `plate.boss_name` made taller of its own px with its studs at the middle
   // (assets-src/ui-kit/tall/make.py `taller_moved`): laid in the place of `plate.boss_name` where a boss's name takes two lines.
   'plate.boss_name.tall': { screens: ['hud'], what: 'part', by: 'src/ui/compose.ts, where a boss\'s name takes two lines on its plate (the layouts of boss_bar); the lead\'s rule of Dec 6, 2026, 1:50 AM MT, point 4, and his word of 2:05 AM MT' },
+  // KIT 64: the elements' marks, laid by the results' binder in the picture's place of a mutation line's row of the
+  // list "Damage by weapon" (the lead's row of Dec 6, 2026, 7:25 AM MT: "A carry row so that icon.element.<line> ...
+  // is also held where the results list draws"; the second screens helper's mail of 7:34 AM MT: the screens are the
+  // binder's own two, `screens` of src/ui/binders/results.ts, and no other). The Stable's layouts ask the same rows;
+  // these two screens wait for them, so their pictures are held `over` (see HOLDS). A row an element of the kit's
+  // binds: tests/world/kit/ui_kit.element_marks.test.ts holds this list to the register's rows and the binder's screens.
+  ...Object.fromEntries(['blight', 'fire', 'frost', 'holy', 'steel', 'storm'].map((line) => [`icon.element.${line}`, { screens: ['victory', 'defeat'], by: 'src/ui/binders/results.ts bindResults; the lead\'s ruling of Dec 6, 2026, 7:25 AM MT (a)' }])),
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names
@@ -644,6 +651,57 @@ export const picturesOf = (row) => [row.file, row.well_mask, ...RIM_FILES.map(([
  * condition of 8:07 AM MT: the swap and the dropping ride one round). A row without a rim keeps its `well_mask`.
  */
 export const MASK_BESIDE_RIM = false;
+/**
+ * THE SOFT END OF A LIST THAT IS CUT (KIT 63). The first reader's rows P24 and P25 of Dec 6, 2026, 4:22 AM MT (on
+ * the phone held sideways the Remap list is "cut through its binding buttons by the well's foot, no fade", the
+ * Store's stock "cut by the window's foot through the picture, no fade"), the mapper's O1752, and the lead's
+ * ruling of 4:27 AM MT: "a rule of the painter, drawn by code as the dim layers are (the third helper's), the kit
+ * gives the 24 by name in kit.json with the red row". The kit paints nothing of it and ships no picture for it: it
+ * NAMES the length, here once, and carries it to kit.json (`rules.list_fade`, written by --take) and to the
+ * register (`list_fade`, beside `over_screens`), where the painter reads it. The red row is (l) of
+ * tests/world/kit/lay_measure.mjs, on the painted still.
+ * The figure 24 is the lead's (his ruling above). PICK (the unit; a question to the lead with KIT 63): `pt`, the
+ * layout's own unit, as `slice_pt` of a row and every box of a carried layout are (src/ui/layouts: the phone held
+ * sideways is 852 wide and drawn at three px a unit), so the soft end is as long beside a key cap on every
+ * window: 24 px on the computer, 72 px of the phones' stills.
+ */
+export const LIST_FADE = {
+  pt: 24,
+  says: 'the length of the soft end of a list that is cut (the layout\'s `clip`), in the layout\'s unit: over this length, at the cut edge, what the list holds goes over into the ground behind it, none of it standing on the list\'s last row. A rule of the painter, drawn by code: the kit ships no picture for it and names the length alone (the lead\'s ruling of Dec 6, 2026, 4:27 AM MT)',
+};
+/** What a build says of a kit.json whose rules hold another soft end than the one named here, or none; null where they are one. */
+export function listFadeFault(rules) {
+  const held = rules?.list_fade;
+  if (held === undefined) return `${SRC}/kit.json names no soft end of a cut list (rules.list_fade): run --take`;
+  return JSON.stringify(held) === JSON.stringify(LIST_FADE) ? null : `${SRC}/kit.json holds another soft end of a cut list (rules.list_fade) than this script names: run --take`;
+}
+/**
+ * THE HEIGHT OF A PLATE THAT HOLDS A WORD, IN ITS WORD'S SIZE (KIT 64). The lead's row of Dec 6, 2026, 6:41 AM MT
+ * (on the gate clock's "Escaping": "the capitals stand on the lit face's first row and the ink fills the face, 0
+ * clear rows: no line of words cures it, the plate is too low for its words. Yours: a plate one step taller or the
+ * words one step smaller, your pick") and his rulings of 7:21 AM MT: "YES, the strip at 2 times its word's size,
+ * its top edge kept" and "YES, way (i). One named figure, words_tall, on the row bar.escape.track; the third
+ * helper's composer reads it". The kit paints nothing new for it (the strip is a plate with a run, laid at any
+ * height): it NAMES the figure, here once, and carries it to kit.json (`rules.words_tall`, written by --take) and
+ * to the row of the register (`words_tall`), where the composer reads it. The red row is (r) of
+ * tests/world/kit/lay_measure.mjs, on the painted still.
+ * PICK (the kit's, KIT 64, mailed 7:16 AM MT with the sheet assets-src/ui-kit/proof/Dusk Knight - the gate clock
+ * strip Escaping as it stands and taller ...; the lead's YES above): 2, the strip taller and not the word smaller,
+ * since the word is at the kit's least size on the phones already (16 of the layout's unit) and the carried
+ * layouts lay the strip at 1.375 to 1.54 times its word (22 of 16, 47 of 32).
+ */
+export const WORDS_TALL = {
+  rows: { 'bar.escape.track': 2 },
+  says: 'the height of a plate where it holds a word, as a multiple of the size of that word in the layout: the composer lays the plate that many times its word\'s size high, its top edge kept where the layout has it, and the word on the plate\'s one line. A rule of the composer: the kit paints no new picture for it and names the figure alone, a row a figure (the lead\'s rulings of Dec 6, 2026, 7:21 AM MT)',
+};
+/** What a build says of a kit.json whose rules hold other heights than the ones named here, or none, or of a named row the kit does not hold; null where all is one. */
+export function wordsTallFault(rules, rows) {
+  const held = rules?.words_tall;
+  if (held === undefined) return `${SRC}/kit.json names no height of a plate that holds a word (rules.words_tall): run --take`;
+  if (JSON.stringify(held) !== JSON.stringify(WORDS_TALL)) return `${SRC}/kit.json holds other heights of a plate that holds a word (rules.words_tall) than this script names: run --take`;
+  const lost = Object.keys(WORDS_TALL.rows).filter((name) => !rows?.[name]);
+  return lost.length ? `the kit names a height in its word's size (words_tall) for ${lost.join(', ')}, and holds no row of that name` : null;
+}
 /** The words of a painted face on a row of the register (KIT 53): laid, as a rim's, only where the build ships the kit's own pictures. */
 export const FACE_WORDS = ['face', 'face_air', 'band', 'face_point'];
 /**
@@ -734,6 +792,8 @@ const REDRAWN_SAYS = 'painted again from a kept take at the largest size a judge
 export const REDRAWN_STATUS = 'not approved';
 /** What a trimmed row says of itself, after its numbers. */
 const TRIMMED_SAYS = 'made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original';
+/** What a row shipped with a short run says of itself, after its numbers (the lead's ruling of Dec 6, 2026, 5:18 AM MT; pipeline/art/ui_kit.trim.mjs `SHORT`). */
+const SHORT_SAYS = (px) => `its ends as the trim lays them, each by itself so that no cut moves, and the run between them made ${px} px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original`;
 /** The numbers of a row that are px of its picture: of a trimmed row each is given in the made file's px, and what it was stands under `trimmed.before`. */
 export const TRIM_PX = ['slice', 'caps', 'well', 'well_record', 'band_px', 'run', 'clear_from', 'middle'];
 
@@ -1225,6 +1285,8 @@ export function take(root = ROOT, rev = 'origin/main') {
     screens: SCREENS,
     fonts: { [FACE.role]: { source: FACE.from, file: `fonts/${name(FACE.from)}`, sha256: sha256(face), licence_source: FACE.licence, licence: `fonts/${name(FACE.licence)}`, licence_sha256: sha256(licence) } },
     ...(Object.keys(awaited).length ? { awaited } : {}),
+    // What the kit names and paints no picture of (LIST_FADE, WORDS_TALL).
+    rules: { list_fade: LIST_FADE, words_tall: WORDS_TALL },
     rows,
   };
   const dir = join(root, SRC);
@@ -1619,6 +1681,8 @@ export function build(root = ROOT, given = {}) {
       if (face.band !== undefined) out.band = face.band;
       if (face.point !== undefined) out.face_point = face.point;
     }
+    // The height of the plate where it holds a word, in its word's size (WORDS_TALL): a rule of the composer.
+    if (WORDS_TALL.rows[name] !== undefined) out.words_tall = WORDS_TALL.rows[name];
     // The kit's own caps (OWN_CAPS): the right cap as short as the left, the run what they leave; the record's said beside them.
     if (kind === 'plate' && OWN_CAPS.includes(name)) {
       const cap = Math.min(...row.caps);
@@ -1662,7 +1726,8 @@ export function build(root = ROOT, given = {}) {
           before[k] = out[k];
           out[k] = mine[k];
         }
-        out.trimmed = { from: t.from, of: t.of, scale: t.scale, widest: t.widest, before, says: `made of ${t.from.join(' x ')} px at ${t.size.join(' x ')}: ${TRIMMED_SAYS}` };
+        // (A picture shipped with a short run, pipeline/art/ui_kit.trim.mjs `SHORT`: the row says how many px its run holds.)
+        out.trimmed = { from: t.from, of: t.of, scale: t.scale, widest: t.widest, ...(t.short !== undefined ? { short: t.short } : {}), before, says: `made of ${t.from.join(' x ')} px at ${t.size.join(' x ')}: ${t.short !== undefined ? SHORT_SAYS(t.short) : TRIMMED_SAYS}` };
       }
     }
     // A row whose picture is painted again larger (REDRAWN): every px of its picture in the made file's px, the
@@ -1792,7 +1857,10 @@ export function build(root = ROOT, given = {}) {
   for (const name of Object.keys(LAID_BY_CODE)) {
     const row = parts[name];
     if (!row) { faults.push(`${name}: laid by a binder's code (LAID_BY_CODE), and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`); continue; }
-    if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
+    // KIT 64: a name the carried layouts of ONE screen ask and a binder lays by code on OTHERS (the elements' marks:
+    // the Stable's layouts name them, the results' binder lays them) is awaited by those others beside what asks it.
+    const waited = asks.get(name).awaited.filter((screen) => !asks.get(name).screens.includes(screen));
+    if (waited.length > 0) row.awaited_by = waited;
   }
   // A face (`facesOf`) is a row of the register.
   if (asShipped) for (const name of Object.keys(faces)) if (!parts[name]) faults.push(`${name}: ${SRC}/${FACES} gives it a face, and the register holds no row of it`);
@@ -1839,6 +1907,10 @@ export function build(root = ROOT, given = {}) {
   for (const row of Object.values(parts)) if (row.file) row.hold = held.holds.get(row.file);
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));
+  // The soft end of a cut list is the one this script names, in kit.json as here.
+  { const fault = listFadeFault(kit.rules); if (fault) faults.push(fault); }
+  // The height of a plate that holds a word is the one this script names, in kit.json as here, on a row the kit holds.
+  { const fault = wordsTallFault(kit.rules, kit.rows); if (fault) faults.push(fault); }
   const register = {
     version: VERSION,
     note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`; of a frame `band_pt`, how far its painted band reaches in from the left, the top, the right and the bottom edge in pt at its `slice_pt`, as drawn), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
@@ -1851,6 +1923,8 @@ export function build(root = ROOT, given = {}) {
     lacking,
     // The screens that ask the state `over` (asksOver), for the game, which cannot read this script.
     over_screens: [...RIDE_OVER, ...OVER_A_RUN.map((o) => o.screen)].filter((id, i, a) => a.indexOf(id) === i && asksOver(id)).sort(),
+    // The soft end of a list that is cut: the length the kit names for the painter's rule (LIST_FADE).
+    list_fade: LIST_FADE,
   };
   files.set('kit/register.json', Buffer.from(json(register)));
   // THE GUARD: no picture that ships has a side over the most (SIDE_MOST); each that has is named.

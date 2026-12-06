@@ -12,7 +12,7 @@ import { proseNumber } from '../../data/index';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addShock, animScale, beat, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, LEFT, nameOf, nearest,
+  addShock, animScale, beat, beatWay, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, LEFT, nameOf, nearest,
   num, nums, ownList, ownNumber, periodS, row, rowFlag, send, shotMeets, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -135,6 +135,10 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // The returns left are dropped when the body is gone (l.104).
     if (!standing(last)) return false;
     // The beat `bounce` (game-plan/SOUND.md l.313, "and returns on a lone target"): a return is a bounce.
+    // PICK (src/sim/contract/events.ts, weaponFired.way, "the way the weapon's thing goes AFTER the beat ...
+    // Absent: no way is told, and a reader makes none up"; SOUND.md l.313 names the return and no way of it):
+    // a return tells NO way: the stone is in no flight and goes nowhere after it. To undo: say `beatWay` here
+    // with the way the stone last flew by (s.dx, s.dy).
     beat(f, 'bounce', last.pos);
     send(f, last, s.back);
     s.left -= 1;
@@ -203,8 +207,6 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // centre (l.101, l.718); it uses one bounce. The stone flies straight at the place the foe stands now.
     const next = nearest(foes(f.state), e.pos, num('w_runestones_bounce_reach_L'), s.taken);
     if (next) {
-      // The beat `bounce` (game-plan/SOUND.md l.313, "A stone hits a foe and turns to the next").
-      beat(f, 'bounce', { x: s.x, y: s.y });
       s.bounces -= 1;
       // The turn was made at a barrier's near edge: the next leg begins there (the pick of `leaves`, above).
       if (stop) s[EDGE] = true;
@@ -213,6 +215,10 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
         s.dx = (next.pos.x - s.x) / far;
         s.dy = (next.pos.y - s.y) / far;
       }
+      // The beat `bounce` (game-plan/SOUND.md l.313, "A stone hits a foe and turns to the next"), with the
+      // stone's NEW way (events.ts, weaponFired.way): the way to that foe. A stone that stands on the next
+      // foe's middle keeps its way, and that way is the one told.
+      beatWay(f, 'bounce', { x: s.x, y: s.y }, s.dx, s.dy);
       return true;
     }
     // Nowhere to go: the bounces left return to this body, one a jump gap, all together the lone share of
@@ -284,7 +290,9 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   const y = edge(s.y, s.dy, Math.max(at.y - halfSide, top), Math.min(at.y + halfSide, foot), top, foot);
   // The beat `bounce` (game-plan/SOUND.md l.313, "or turns at the edge of the 10 L box round the knight"): a
   // turn at the window's edge or a wall's is a turn at an edge of that box.
-  if (x.way !== s.dx || y.way !== s.dy) beat(f, 'bounce', { x: x.place, y: y.place });
+  // The stone's NEW way is told (events.ts, weaponFired.way): at a corner both axes turn, in one beat. A stone
+  // held on an edge keeps its way and says no beat.
+  if (x.way !== s.dx || y.way !== s.dy) beatWay(f, 'bounce', { x: x.place, y: y.place }, x.way, y.way);
   s.x = x.place;
   s.dx = x.way;
   s.y = y.place;

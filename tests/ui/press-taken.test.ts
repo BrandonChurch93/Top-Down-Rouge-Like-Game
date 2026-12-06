@@ -13,10 +13,11 @@
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { RIDE } from '../../src/ui/binders/title';
-import { compose, SLIDER_FILL, SLIDER_TRACK } from '../../src/ui/compose';
-import type { Item } from '../../src/ui/compose';
+import { BACK } from '../../src/app/core';
+import { compose, controlId, LINE_HEIGHT, SLIDER_FILL, SLIDER_TRACK } from '../../src/ui/compose';
+import type { Composed, Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { MARKED, PRESSED, TAKEN_BAR, pressTaken, shareCome, takenBox, takenView } from '../../src/ui/press-taken';
+import { MARKED, PRESSED, TAKEN_BACK, TAKEN_BAR, TAKEN_WORD, WAIT_WORDS, pctOf, pressTaken, shareCome, takenBox, takenView, takenWordBox } from '../../src/ui/press-taken';
 import { FAMILIES, designBox, layoutWindow, referenceInsets, referenceSize, textScales } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import rules from '../../src/data/ui/rules.json';
@@ -41,6 +42,21 @@ function items(file: LayoutFile, family: Family): Item[] {
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
   return compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale }).items;
 }
+function controls(file: LayoutFile, family: Family): Composed['controls'] {
+  const ref = referenceSize(family);
+  const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
+  return compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale }).controls;
+}
+/** The kit's icons of the cog and of the way back, as the carried files name them. */
+const COG = 'icon.gear';
+const ARROW = 'icon.back';
+/** A moment of a menu that holds the way back: the Loadout's first. */
+const LOADOUT_MOMENT = 'focus_ride_out';
+/** A text that holds the wait's words, and one that holds none (the text of the data may hold them or not: the data builder's row). */
+const HELD = (): boolean => true;
+const NONE = (): boolean => false;
+/** The hundredths of a whole: a share's figure, no number of the game. */
+const HUNDREDTHS = 100;
 const key = (i: Item): string => JSON.stringify(i);
 const textsOf = (all: Item[]): string[] => all.filter((i) => i.kind === 'text').map((i) => (i as Item & { kind: 'text' }).text).sort();
 const pieceOf = (i: Item): string | undefined => (i.kind === 'text' ? undefined : i.piece?.part);
@@ -99,7 +115,7 @@ describe('the mark laid on the Title', { timeout: READS_FILES_MS }, () => {
     const name = `${family}, ${moment}, Text size ${scale}`;
     it(`${name}: RIDE stands in the kit's pressed state and the bar under it; nothing else of the screen is moved`, () => {
       const before = JSON.stringify(file);
-      const laid = takenView(file, RIDE, 1 / 2)!;
+      const laid = takenView(file, RIDE, 1 / 2, NONE)!;
       expect(laid).not.toBeNull();
       // The file given is not changed.
       expect(JSON.stringify(file)).toBe(before);
@@ -114,15 +130,39 @@ describe('the mark laid on the Title', { timeout: READS_FILES_MS }, () => {
       expect(bar.children![0]!.part).toBe(SLIDER_FILL);
       expect(bar.children![0]!.well).toBe(true);
       expect(bar.children![0]!.amount).toBe(1 / 2);
-      // Every other element is the file's own, in its order.
-      expect([...laid.elements.slice(0, at), ...laid.elements.slice(at + 2)]).toEqual([...file.elements.slice(0, at), ...file.elements.slice(at + 1)]);
+      // Every other element is the file's own, in its order; the cog alone is laid as the way back (below).
+      const others = (all: LayoutElement[]): LayoutElement[] => all.filter((el) => el.icon !== COG && el.name !== TAKEN_BACK);
+      expect(others([...laid.elements.slice(0, at), ...laid.elements.slice(at + 2)])).toEqual(others([...file.elements.slice(0, at), ...file.elements.slice(at + 1)]));
+    });
+    // The lead's ruling of Dec 6, 2026, 7:23 AM MT: "the wait carries a word and a way back ... Escape or the
+    // back control returning to the Title with the load going on behind".
+    it(`${name}: the way back stands where the cog stood: the cog's own box and part, the menus' arrow, the menus' control; the cog takes no press`, () => {
+      const cog = file.elements.filter((el) => el.icon === COG);
+      expect(cog).toHaveLength(1);
+      const laid = takenView(file, RIDE, 0, NONE)!;
+      expect(laid.elements.filter((el) => el.icon === COG)).toEqual([]);
+      const back = laid.elements.filter((el) => el.name === TAKEN_BACK);
+      expect(back).toEqual([{ ...cog[0]!, name: TAKEN_BACK, icon: ARROW }]);
+      expect(laid.elements.indexOf(back[0]!)).toBe(file.elements.indexOf(cog[0]!) + (file.elements.indexOf(cog[0]!) > file.elements.findIndex((el) => el.text_key === RIDE) ? 1 : 0));
+      // The arrow is the one every menu's carried file holds for its way back, by the same part.
+      const menu = layoutFile('loadout', LOADOUT_MOMENT, family, scale).elements.find((el) => el.name === TAKEN_BACK)!;
+      expect({ part: back[0]!.part, icon: back[0]!.icon, role: back[0]!.role }).toEqual({ part: menu.part, icon: menu.icon, role: menu.role });
+      // Composed, it is a control of the menus' way back, where the cog's control stood, and the cog's is gone.
+      const before = controls(file, family);
+      const after = controls(laid, family);
+      const was = before.find((c) => c.id === controlId(cog[0]!, 0))!;
+      const now = after.find((c) => c.id === BACK)!;
+      expect(now.enabled).toBe(true);
+      expect(now.hit).toEqual(was.hit);
+      expect(after.some((c) => c.id === was.id)).toBe(false);
+      expect(before.some((c) => c.id === BACK)).toBe(false);
     });
     it(`${name}: the bar is as wide as RIDE, as high as the family's groove, one groove under RIDE's foot, inside the design box and on no other thing`, () => {
       const [x, y, width, height] = file.elements.find((el) => el.text_key === RIDE)!.box as [number, number, number, number];
       const high = groove(family);
       const box = takenBox(file, RIDE)!;
       expect(box).toEqual([x, y + height + high, width, high]);
-      expect(takenView(file, RIDE, 0)!.elements.find((el) => el.name === TAKEN_BAR)!.box).toEqual(box);
+      expect(takenView(file, RIDE, 0, NONE)!.elements.find((el) => el.name === TAKEN_BAR)!.box).toEqual(box);
       const design = designBox(family);
       expect(box[0]).toBeGreaterThanOrEqual(design.x);
       expect(box[1]).toBeGreaterThanOrEqual(design.y);
@@ -137,7 +177,7 @@ describe('the mark laid on the Title', { timeout: READS_FILES_MS }, () => {
       const had = new Set(plain.map(key));
       const widths: number[] = [];
       for (const share of SHARES) {
-        const now = items(takenView(file, RIDE, share)!, family);
+        const now = items(takenView(file, RIDE, share, NONE)!, family);
         expect(textsOf(now)).toEqual(textsOf(plain));
         const more = now.filter((i) => !had.has(key(i)));
         const track = more.filter((i) => pieceOf(i) === SLIDER_TRACK);
@@ -152,6 +192,52 @@ describe('the mark laid on the Title', { timeout: READS_FILES_MS }, () => {
       for (let i = 1; i < widths.length; i++) expect(widths[i]!).toBeGreaterThan(widths[i - 1]!);
     });
   }
+  // THE WORD OF THE WAIT (the lead's ruling of Dec 6, 2026, 7:23 AM MT: "A line of words under the bar").
+  for (const family of FAMILIES) for (const scale of textScales()) for (const moment of MOMENTS) {
+    const file = layoutFile('title', moment, family, scale);
+    const name = `${family}, ${moment}, Text size ${scale}`;
+    it(`${name}: where the text holds the wait's words one line of them stands by the bar, inside the design box and on no other thing; where it holds none, none`, () => {
+      expect(takenView(file, RIDE, 1 / 2, NONE)!.elements.some((el) => el.name === TAKEN_WORD || el.text_key === WAIT_WORDS)).toBe(false);
+      const laid = takenView(file, RIDE, 1 / 2, HELD)!;
+      const at = laid.elements.findIndex((el) => el.name === TAKEN_BAR);
+      const word = laid.elements[at + 1]!;
+      expect(laid.elements.filter((el) => el.name === TAKEN_WORD)).toEqual([word]);
+      expect(laid.elements).toHaveLength(file.elements.length + 2);
+      expect(word.text_key).toBe(WAIT_WORDS);
+      expect(word.vars).toEqual({ pct: pctOf(1 / 2) });
+      expect(word.lines).toBe(1);
+      expect(word.scales).toBe(true);
+      expect(Object.keys(styles.styles)).toContain(word.style);
+      const box = takenWordBox(file, RIDE)!;
+      expect(word.box).toEqual(box);
+      const ride = file.elements.find((el) => el.text_key === RIDE)!.box as [number, number, number, number];
+      const bar = takenBox(file, RIDE)!;
+      // As wide as RIDE; one line of the size high; a groove from the bar under it, or from RIDE's head where the design box ends first.
+      expect([box[0], box[2]]).toEqual([ride[0], ride[2]]);
+      expect(box[3]).toBeCloseTo(word.size! * scale * LINE_HEIGHT);
+      const design = designBox(family);
+      const under = bar[1] + bar[3] + groove(family);
+      if (under + box[3] <= design.y + design.height) expect(box[1]).toBe(under);
+      else expect(box[1] + box[3]).toBeCloseTo(ride[1] - groove(family));
+      expect(box[0]).toBeGreaterThanOrEqual(design.x);
+      expect(box[1]).toBeGreaterThanOrEqual(design.y);
+      expect(box[0] + box[2]).toBeLessThanOrEqual(design.x + design.width + EPS);
+      expect(box[1] + box[3]).toBeLessThanOrEqual(design.y + design.height + EPS);
+      const met = laid.elements.filter((el: LayoutElement) => el !== word && el.box !== undefined && el.bleed !== true && meets(box, el.box)).map((el) => el.name);
+      expect(met).toEqual([]);
+      // The word's size is no smaller than the family's floor of text and of the display face.
+      const shape = (rules.shapes as unknown as Record<string, { display_face_min: number; text_min: number }>)[family]!;
+      expect(word.size).toBeGreaterThanOrEqual(shape.text_min);
+      expect(word.size).toBeGreaterThanOrEqual(shape.display_face_min);
+    });
+  }
+  it('the figure of the word is the share in whole hundredths, rounded down: the whole only when every file has come', () => {
+    expect(pctOf(0)).toBe(0);
+    expect(pctOf(1)).toBe(HUNDREDTHS);
+    expect(pctOf(1 - EPS)).toBeLessThan(pctOf(1));
+    expect(pctOf(1 / PARTS)).toBe(pctOf(1) / PARTS);
+    for (const share of SHARES) expect(takenView(layoutFile('title', MOMENTS[0], FAMILIES[0]), RIDE, share, HELD)!.elements.find((el) => el.name === TAKEN_WORD)!.vars).toEqual({ pct: pctOf(share) });
+  });
   it('a screen that holds no such control is left as it stands', () => {
     const file = layoutFile('title', MOMENTS[0], FAMILIES[0]);
     expect(takenBox(file, 'no control of this screen')).toBeNull();

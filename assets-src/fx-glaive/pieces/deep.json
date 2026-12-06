@@ -1,0 +1,14 @@
+{
+ "made": "fx-glaive/deep.py; no take",
+ "from": "pieces/flight.png",
+ "fromSha256": "d07c2969490a1149c155c778060556c67f8b84d421e8f72c994f816db0f94366",
+ "says": "of the solid paint (alpha 250 and over) the bluest tenth (blue less red); of that tenth the darkest tenth (red, green and blue added); the middle of each channel",
+ "solidPx": 38418,
+ "bluestPx": 3863,
+ "deepPx": 393,
+ "iceDeepRgb": [
+  18,
+  98,
+  149
+ ]
+}
