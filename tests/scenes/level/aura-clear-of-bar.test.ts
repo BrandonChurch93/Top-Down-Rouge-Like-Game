@@ -51,6 +51,8 @@ import type { Part, Pic } from './run';
 const BED_MS = 240_000;
 /** The fourth window of config/showcase.json: the phone held sideways. */
 const SIDEWAYS = 'phoneSideways';
+/** The shapes a part of the aura's line is read as (nearest). */
+const LINE_SHAPES: readonly string[] = ['box', 'sector'];
 const ELITE = 'Ironclad Captain';
 const HEADING = 'Shield-Wall Rally, Ironclad Captain';
 /** Two lengths are one where they part by less than this share of a L: the sums' own rounding, no length of the game. */
@@ -87,9 +89,17 @@ function farthest(pictures: readonly Pic[], cx: number, cy: number): number {
   return far;
 }
 
-/** The nearest to (cx, cy) that a laid box comes: the box `sx` long and `sy` across about its middle, turned by `rot`. */
+/**
+ * The nearest to (cx, cy) that a laid part of the line comes. A box: `sx` long and `sy` across about its
+ * middle, turned by `rot`. A sector about (cx, cy) itself (src/contracts/world.ts, WorldShape: "outer radius
+ * 1 ... `p1` its inner share"): its inner radius.
+ */
 function nearest(part: Part, cx: number, cy: number): number {
   const dx = cx - part.x, dy = cy - part.y;
+  if (part.shape === 'sector') {
+    expect(Math.hypot(dx, dy), 'a sector of the line lies about the aura\'s middle').toBeLessThan(SAME);
+    return Math.min(Math.abs(part.sx), Math.abs(part.sy)) * part.p1;
+  }
   const c = Math.cos(part.rot), s = Math.sin(part.rot);
   const along = Math.abs(dx * c + dy * s) - Math.abs(part.sx) / 2;
   const across = Math.abs(-dx * s + dy * c) - Math.abs(part.sy) / 2;
@@ -150,7 +160,7 @@ function ridden(): Step[] {
       layItem(aura, Object.assign(paint.sink, { now, pixelL }));
       expect(paint.parts.length, `${where}: the aura's line is laid`).toBeGreaterThan(0);
       expect(paint.pictures.length, `${where}: the aura's line is shapes alone`).toBe(0);
-      for (const p of paint.parts) expect(p.shape, `${where}: the line is laid of boxes`).toBe('box');
+      for (const p of paint.parts) expect(LINE_SHAPES, `${where}: the line is laid of boxes or of sectors`).toContain(p.shape);
       steps.push({ where, k, aura, far: farthest(mark.pictures, aura.x, aura.y), line: Math.min(...paint.parts.map((p) => nearest(p, aura.x, aura.y))) });
       bed.step();
       model.tick(bed.state, []);
