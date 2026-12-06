@@ -6,22 +6,43 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## LANDRULES rev 30 IN WORK: rows O1506 and O1509 built, the whole run under way (Dec 5, 2026, 6:21 PM MT)
+## LANDRULES rev 30 IN WORK over main bb9f84f1: the whole run under way (Dec 5, 2026, 8:08 PM MT)
 
-`src/data/MANIFEST.json` not moved by me. Branch `agent/land-rules-swept`, cut from `agent/land-rules-door`
-efdb06dc4ea8bd37de66fe0e75b83688b11d46ba (rev 29, in the T49 trial); head 6e0798f894261d3a18f5f9a1f62a52a1f96c1f8d,
-pushed (MEASURED by ls-remote, 6:07 PM MT). Not handed in: the whole `npm test` started 6:11 PM MT, alone.
+`src/data/MANIFEST.json` not moved by me. Branch `agent/land-rules-swept`, head
+b7998d10dd0d046425025a9e06d41744a914099b = the merge of main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49
+landed 7:31 PM MT, the lead's mail of 7:33 PM) into b5e0c9df7c1a41f198400b60397b8c5f1802b415; pushed (MEASURED
+by ls-remote). Not handed in: the whole `npm test` on the merged tree started 7:38:57 PM MT, alone.
 
 - O1506, a failing test first: 799d9307012f15b293c76307c30a642bd48bca84 (tests only, 3 red by design), then
-  8b6cac6b73a4583f08f00e1ca360c9db753384d8 (`src/sim/enemies/glamour.ts`: a weapon's circle that hits is also
-  read as the capsule between its middle a tick ago and now; kept on the copy's hazard for one tick).
+  8b6cac6b73a4583f08f00e1ca360c9db753384d8 (`src/sim/enemies/glamour.ts`).
 - O1509, a failing test first: a15039a5a39b8b351d148e14f2bc818445b8ca0e (tests only, 8 red by design: 7 on the
-  bed, 1 in the real loop), then 6e0798f894261d3a18f5f9a1f62a52a1f96c1f8d (`src/sim/enemies/formation.ts`,
-  `ruleland.ts`: a giant's Ram counts only where the lane the boss printed runs down the rule's axis; the
-  axis is closed with its lane).
-- MEASURED so far: tsc exit 0; the near tests (tests/sim/enemies, tests/sim/contract, the stored rides, the
-  boss's rule and giant files) 216 files, 4,387 passed, 1 skipped, 1 todo, exit 0, 6:11 PM MT.
-- NOT RUN yet: the whole `npm test`, `npm run build`.
+  bed, 1 in the real loop), then 6e0798f894261d3a18f5f9a1f62a52a1f96c1f8d (`formation.ts`, `ruleland.ts`).
+- A RED OF MY OWN, found by the whole run and mended: the whole `npm test` on 6e0798f8 (alone, 6:11:54 to
+  7:17:37 PM MT): 1,374 files, 1 failed, 22,382 passed, 3,934 s; the one red `tests/engine-math.test.ts`,
+  `formation.ts` `Math.hypot` (the ban on engine-dependent mathematics in the rules). Mended in b5e0c9df:
+  the squared sine against the machine's grain, no root taken. A second whole run on b5e0c9df was stopped
+  by me at 7:34 PM MT, 15 minutes in, when main moved: it would have judged a tree that is not handed in.
+- MEASURED on the merged tree b7998d10: tsc exit 0; tests/engine-math, tests/sim/enemies, tests/sim/contract
+  215 files, 4,289 passed, 1 skipped, exit 0 (7:38 PM MT).
+- NOT RUN yet on the merged tree: the whole `npm test` (under way), `npm run build`.
+
+## UPDATE 29 made ready for T50: the lead's one edit and main merged, handed in (Dec 5, 2026, 7:36 PM MT)
+
+`src/data/MANIFEST.json` not moved by me. The lead's mails of 6:06 PM MT (read and taken for T50 with one
+edit) and 7:33 PM MT (T49 landed, main bb9f84f1). `agent/lead-u29` = 724432470588763638d0d1d082c8d48726671108,
+a fast-forward of cdc5e3d7, pushed plain, read back (MEASURED).
+
+- 4c38d5dcfd11ca404e8b94fa89d8e7a5c7b272d7: the one child of cdc5e3d7 with the edit, `kit/PROGRESS.md` alone,
+  one line: Decision 284's head now says the manager's seat "had ended at 12:41 PM MT on Dec 4, 2026, before
+  the ruling of 1:14 PM MT that (f) changes." PICK: the sentence stood without brackets, its form kept.
+- 72443247: the merge of main bb9f84f1 into it, no conflict, made without a checkout (git merge-tree);
+  against main it holds the same 21 paths and nothing else (MEASURED by git diff).
+- TESTS (MEASURED): the 21 files laid on my branch's tree, the whole tests/tools folder: 21 files, 459 passed,
+  exit 0, 7:35 PM MT, vitest's own limit; the files put back, tree clean. One reader found: tools/lib.mjs
+  (unitsTable, kit/PROGRESS.md). NOT RUN: the whole npm test, the build (the lead's word).
+- OWED BY UPDATE 30 (the lead's list): addenda 033 and 034, his rulings after 5:10 PM, the landing of T49 and
+  of the stick round, statuses 69 and 70 with their pictures, Brandon's note of 4:36 PM with the answer of
+  the sixty-eighth status. Lines 18 and 21 still say T49 is on trial.
 
 ## UPDATE 29 of kit/PROGRESS.md laid as the lead's scribe, handed in (Dec 5, 2026, 5:49 PM MT)
 
