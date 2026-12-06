@@ -22,7 +22,7 @@
 import { TEETH, chevronStep } from './numbers';
 import { laneFrame, type Card, type Lay } from './shapes';
 
-/** How a lane's tell wears its teeth: `stepped`, Reduce Motion: they stand as at the step the tell has reached. */
+/** How a lane's tell wears its teeth: `stepped`, Reduce Motion: those stand that are whole at the step the tell has reached. */
 export interface TeethAsk { readonly stepped: boolean }
 
 /** How the word of an item's `mark` asks the teeth, or null where it asks none (a word with a part after it that is not known asks none). */
@@ -98,7 +98,8 @@ export function laneTeeth(card: Extract<Card, { kind: 'lane' }>, p: number, dark
   for (let i = 0; i < count; i++) {
     const at = step * (i + 0.5);
     const up = (head - lag - at) / rise;
-    if (!(up > 0)) break;
+    // Reduce Motion: a tooth stands whole or not at all (no stub standing still through a step).
+    if (!(up > 0) || (ask.stepped && up < 1)) break;
     const high = whole * (up < 1 ? up : 1);
     const scale = grown(high);
     if (!Number.isFinite(scale)) continue;
