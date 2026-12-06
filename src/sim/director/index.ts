@@ -3,7 +3,7 @@
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { NOT_HELD_WHYS, addHazard, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround } from '../contract/index';
+import { NOT_HELD_WHYS, addHazard, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround, wayForward } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, SimData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, landBodyOfRole, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, roleOfBody, taughtBodies } from './plan-of-level';
 import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
@@ -235,20 +235,17 @@ function arrivalsCap(state: State, ctx: Ctx): number {
 /**
  * The rider's heading: where he rides, or the way forward when he stands still (BALANCE.md l.338, "the 120
  * degree arc ahead of where the knight is riding"; GAME-PLAN-systems.md l.92, "Facing is the last direction
- * ridden; he keeps it while standing still"; addendum 036, rule 6: rider.dir, the contract's word).
+ * ridden; he keeps it while standing still"; addendum 036, rule 6).
  * PICK (addendum 036, rule 6 names the reader and leaves the reading to its owner; the lead took this one on
  * Dec 5, 2026, 10:57 PM MT): a rider who moves gives his velocity as before; one who stands gives the way
- * forward: rider.dir, or the told side, level, while a side is told (rider.faceTold; addendum 036, rule 5).
+ * forward, the contract's one function of it (rider.dir, or what is told while a side is told).
  * To undo: the last lines back to `state.rider.facing > 0 ? 0 : Math.PI`.
- * The way forward here is a stand-in on my side (the director never imports the enemies' folder, so it is
- * the director's own): addendum 036 says the contract's builder lays one function of it for every reader
- * in T51; when it stands these lines read the contract's.
  */
 function heading(state: State): number {
-  const rider = state.rider;
-  if (rider.vel.x !== 0 || rider.vel.y !== 0) return atan2(rider.vel.y, rider.vel.x);
-  if (rider.faceTold !== undefined) return rider.faceTold > 0 ? 0 : Math.PI;
-  return atan2(rider.dir.y, rider.dir.x);
+  const v = state.rider.vel;
+  if (v.x !== 0 || v.y !== 0) return atan2(v.y, v.x);
+  const way = wayForward(state);
+  return atan2(way.y, way.x);
 }
 
 /**

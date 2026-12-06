@@ -15,7 +15,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Stream } from '../../../src/core/rng';
 import { atan2, cos, hypot, sin } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
-import { STEER_GRID, ZOOM_NONE } from '../../../src/sim/contract/index';
+import { STEER_GRID, ZOOM_NONE, wayForward } from '../../../src/sim/contract/index';
 import type { InputBody, RunStart, Vec } from '../../../src/sim/contract/index';
 import { spawnPlace } from '../../../src/sim/director/index';
 import { buildModules, createSim } from '../../../src/sim/index';
@@ -117,6 +117,19 @@ describe('the arc ahead of a rider who stands lies about the way forward (BALANC
     expect(rider.faceTold).toBe(told);
     expect(rider.dir).toEqual(way);
     const seen = placesAbout(sim, { x: told, y: 0 });
+    expect(seen.ahead).toBeGreaterThan(0);
+  });
+
+  it('where the telling carries a bearing (addendum 036, the contract\'s row of T51, rider.faceToldDir) the arc lies about that bearing: the reader asks the contract\'s wayForward', () => {
+    const sim = rodeUpAndStands();
+    const rider = sim.state.rider;
+    const told = -rider.facing as 1 | -1;
+    // The bearing told: straight down the screen, the turn-about of the way he rode, square to the told side.
+    const bearing = { x: 0, y: 1 };
+    step(sim, [{ type: 'face', side: told, ...bearing }]);
+    expect(rider.faceTold).toBe(told);
+    expect(wayForward(sim.state)).toEqual(bearing);
+    const seen = placesAbout(sim, bearing);
     expect(seen.ahead).toBeGreaterThan(0);
   });
 });

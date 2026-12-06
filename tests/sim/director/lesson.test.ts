@@ -149,7 +149,7 @@ describe('the note of the first tell', () => {
       // It is held on its half of the rider's line, in the Cut-in's range: its first cut locks from there. The
       // line of a rider who stands is the way forward, rider.dir (addendum 036, rule 6; the enemies' driver).
       if (big.act === undefined) {
-        big.pos = besideLine(now.rider, big.ai['side'] as number, d);
+        big.pos = besideLine(now, big.ai['side'] as number, d);
         big.prev = { x: big.pos.x, y: big.pos.y };
       }
       if (!big.gone && big.act?.state === 'tell') tells += 1;

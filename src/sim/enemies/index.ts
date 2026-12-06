@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hudOverGround, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wholeOf } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hudOverGround, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -1099,26 +1099,16 @@ function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
  * The rider's line: his heading, or the way forward when he stands still (ENEMIES-behaviours.md l.125, "With
  * the rider still, use its last facing to pick sides"; GAME-PLAN-systems.md l.92, "Facing is the last
  * direction ridden; he keeps it while standing still"; addendum 036, rule 6: a rule outside the weapons that
- * reads the facing where the plan's words mean it reads the way forward, rider.dir, the contract's word).
+ * reads the facing where the plan's words mean it reads the way forward).
  * PICK (addendum 036, rule 6 names the reader and leaves the reading to its owner; the lead took this one on
  * Dec 5, 2026, 10:57 PM MT): a rider who moves gives his velocity as before; one who stands gives the way
- * forward, wayForward below. To undo: the last term back to `{ x: rider.facing, y: 0 }`.
+ * forward, the contract's one function of it (rider.dir, or what is told while a side is told).
+ * To undo: the last term back to `{ x: rider.facing, y: 0 }`.
  */
 function riderLine(state: State): Vec {
   const rider = state.rider;
   const speed = hypot(rider.vel.x, rider.vel.y);
   return speed > 0 ? { x: rider.vel.x / speed, y: rider.vel.y / speed } : wayForward(state);
-}
-
-/**
- * The way forward of the rider (addendum 036, rule 5): rider.dir, the last direction he rode, or the told
- * side, level, while a side is told (rider.faceTold; the option of GAME-PLAN-systems.md l.93).
- * A stand-in on my side: addendum 036 says the contract's builder lays one function of the way forward for
- * every reader in T51; when it stands this one goes and its one caller reads the contract's.
- */
-function wayForward(state: State): Vec {
-  const rider = state.rider;
-  return rider.faceTold !== undefined ? { x: rider.faceTold, y: 0 } : rider.dir;
 }
 
 /** Where a body in pursuit heads. */

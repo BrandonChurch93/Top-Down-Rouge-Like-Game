@@ -222,7 +222,7 @@ describe('a guard\'s post (LA8 card l.170 to l.173; addendum 014)', () => {
     const e = inRange(bed, 'Pack Flanker');
     // Its assigned half of the rider's line (l.129; the line of a rider who stands is the way forward, rider.dir,
     // addendum 036, rule 6): a little to that side of the line, the rider still east of it.
-    const way = wayOf(bed.state.rider);
+    const way = wayOf(bed.state);
     const aside = (e.ai['side'] as number) * e.radius;
     e.pos = { x: e.pos.x - way.y * aside, y: e.pos.y + way.x * aside };
     e.prev = { ...e.pos };

@@ -16,7 +16,7 @@
 import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
-import { STEER_GRID, ZOOM_NONE } from '../../../src/sim/contract/index';
+import { STEER_GRID, ZOOM_NONE, wayForward } from '../../../src/sim/contract/index';
 import type { Enemy, InputBody, RunStart, Vec } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { planNumber } from '../../../src/sim/enemies/plan';
@@ -199,6 +199,27 @@ describe('the Pack Flanker\'s sides against a rider who stands are those of the 
     const at = corner(r, line, side, way, -side);
     expect(Math.sign(across(r, line, at))).toBe(side);
     expect(Math.sign(across(r, way, at))).toBe(-side);
+    expect(beginsFrom(r, e, at, [face])).toBe(true);
+  });
+
+  it('where the telling carries a bearing (addendum 036, the contract\'s row of T51, rider.faceToldDir) the line is that bearing: the reader keeps no copy of the rule, it asks the contract\'s wayForward', () => {
+    const r = rodeUpAndStands();
+    const rider = r.sim.state.rider;
+    const told = -r.side as 1 | -1;
+    // The bearing told: straight down the screen, the turn-about of the way he rode, square to the told side.
+    const bearing = { x: 0, y: 1 };
+    const face: InputBody = { type: 'face', side: told, ...bearing };
+    step(r, [face]);
+    expect(rider.faceTold).toBe(told);
+    expect(rider.faceToldDir).toEqual(bearing);
+    expect(wayForward(r.sim.state)).toEqual(bearing);
+    const e = houndAt(r, rider.pos);
+    const side = e.ai['side'] as number;
+    const level = { x: told, y: 0 };
+    const at = corner(r, bearing, side, level, -side);
+    expect(Math.sign(across(r, bearing, at))).toBe(side);
+    expect(Math.sign(across(r, level, at))).toBe(-side);
+    expect(Math.sign(across(r, rider.dir, at))).toBe(-side);
     expect(beginsFrom(r, e, at, [face])).toBe(true);
   });
 });

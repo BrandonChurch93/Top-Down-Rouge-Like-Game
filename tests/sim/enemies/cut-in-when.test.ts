@@ -25,9 +25,9 @@ const waitOf = (bed: Bed): number => bed.ctx.ticks(settingNumber('arrival_grace_
 
 /**
  * +1 or -1: the half of the rider's line the body stands on; 0 on the line. The bed's rider stands still: his
- * line is the way forward, rider.dir, the contract's word (addendum 036, rule 6; driver.ts, wayOf).
+ * line is the way forward, the contract's one function of it (addendum 036, rule 6; driver.ts, wayOf).
  */
-const halfOf = (bed: Bed, e: Enemy): number => halfOfLine(bed.state.rider, e.pos);
+const halfOf = (bed: Bed, e: Enemy): number => halfOfLine(bed.state, e.pos);
 
 /**
  * The ways forward the wall is laid along: the bed's own (the run's first, level), and one made by the test,
@@ -45,17 +45,17 @@ const WAYS: readonly { name: string; way: Vec | null }[] = [{ name: 'the bed\'s 
 function walledOff(bed: Bed, form: 'regular' | 'elite', way: Vec | null): { e: Enemy; wall: Solid; side: number } {
   const rider = bed.state.rider;
   if (way !== null) rider.dir = { ...way };
-  const line = wayOf(rider);
+  const line = wayOf(bed.state);
   const e = bed.put(bodyId(bed.data, LAND, HOUND), form, { x: rider.pos.x + nearOf(cardOf('Cut-in')), y: rider.pos.y });
   const side = e.ai['side'] as number;
-  e.pos = besideLine(rider, -side, nearOf(cardOf('Cut-in')));
+  e.pos = besideLine(bed.state, -side, nearOf(cardOf('Cut-in')));
   e.prev = { ...e.pos };
   // The wall lies in the middle of the floor between the rider's body and the Flanker's, half as deep as that floor.
   const near = settingNumber('rider_body_radius_L');
   const far = nearOf(cardOf('Cut-in')) - e.radius;
   expect(far).toBeGreaterThan(near);
   const views = 4;
-  const mid = besideLine(rider, -side, (near + far) / 2);
+  const mid = besideLine(bed.state, -side, (near + far) / 2);
   const wall: Solid = { id: 1, class: 'wall', shape: solidCapsule(mid.x, mid.y, bed.state.view.w * views, (far - near) / 2, atan2(line.y, line.x)) };
   expect(solidGap(wall.shape, e.pos.x, e.pos.y, e.radius), 'the wall does not touch the body where it stands').toBeGreaterThan(0);
   return { e, wall, side };
