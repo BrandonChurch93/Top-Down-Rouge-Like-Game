@@ -7,6 +7,28 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE LAND-1 CLIP LOOKED AT FRAME BY FRAME (the lead's order of 1:47 PM; mailed 1:55 PM); written Dec 6, 2026, 1:56 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+Order: "THE CLIP: look at its frames yourself (every tenth, at the size of the phone) and say what a fresh eye would fault, one mail; the MP4 stays out of the repo."
+
+How it was looked at (MEASURED where a count is given, the faults themselves are my look, STATED):
+- The clip: out/work/t53/land-clip/clip.mp4 (not in the repo), recorded at 4591c661 over main 7e5612b0: LA1.5 upright phone, seed 20261202, 20 s from second 203.667, 1,200 pictures at 60 a second, 1179x2556 (the MP4 is 1180 wide, one black pad column).
+- Every tenth frame (120) cut by ffmpeg, the pad column cropped, scaled by lanczos to 393x852 (the phone's size in points), four to a labelled sheet, 30 sheets, all read. The 120 frames are 120 different files by sha256 (MEASURED). Seven frames more were read at full pixels (559, 560, 562, 660, 1020, 1130, 500). None is a still for Brandon; none is by window.game.draw().
+- What the clip holds: frames 0 to 490 the crowd round two elites (level 7, clock 03:21 to 03:29, kills 221 to 245); 500 to 690 the red-edged warning "POWDER-BADGER BOSS" with the ring drawn thin on the ground; 613 to 633 the Level Up hand; 700 on the boss bar, the ring wall with its banners, the boss's red circles, barrels and a lane mark, the boss hit three times.
+
+What a fresh eye would fault:
+1. THE CROWD'S CLEARING IS A BLINK (a fault of the first ten minutes: the first boss comes at 3:30). Frame 559 holds the whole crowd (about 100 bodies), frame 560 holds none of it and gems where it stood; the kill count stays 252 (MEASURED on the frames: the grey mean of the field's part is 109.975, 109.878, 113.341 at frames 558, 559, 560, and the full-pixel crops show it). game-plan/ENEMIES-bosses.md line 67: "each crumples and fades to grey ash in 0.4 s". No ash and no fade is in the picture. Whose: the scene's or the bodies', not the recorder's (the recorder draws every step). Mailed in the same mail as the first point.
+2. THE LEVEL UP HAND STANDS 21 FRAMES (613 to 633, 0.35 s; MEASURED: the grey mean of one part of the picture is 112.8 on those 21 frames and 140 before and after). The rider picks at once, so no eye can read the hand. Mine. Two cures, either needs the lead's word: start the clip so no hand falls in it, or let the recorder hold the hand's picture (no ride changes).
+3. The clock reads 03:30 on 690 of the 1,200 frames (500 to the end). That is the plan (game-plan/ENEMIES-bosses.md line 117: the clock stops from the warning to the boss's death), but nothing on the strip says that it stands.
+4. The level's top wall slides under the strip, the tray, the banner and the boss bar (frames 480 to 560, 680 to 800, 1040 to 1190): wall stones cut through the clock's digits. In the other frames a dark band of water above the wall fills the top fifth of the phone. The tray is twelve dark squares over the field, eight or nine of them empty.
+5. Edge boxes: frames 660 to 690 hold two blank grey boxes stacked at the left edge with a faint "<" each (no picture in them); frame 1020 holds a blank box over the boss's skull marker, and the marker lies on the red lane mark.
+6. The boss when hit is a flat white cutout (frames 1130, 1160, 1190); the damage figures are small tan digits ("12" to "16") that stand away from the body on sand of nearly their colour; the boss bar does not visibly move in the 8 s of the fight shown.
+7. The knight sits at about 44% of the height; the lower third of the phone is bare ground through the whole fight. Frames 0 to 30 and 730 to 790 show the level's top wall and bottom wall at once (the level is about one phone high at this zoom).
+8. The crowd reads as one dark mass at the phone's size; the "6" in the pink cone (frames 70 to 130) is tiny.
+- Not seen: a torn frame, a black frame, a body cut off, a frame out of order.
+
+Mailed with six sheets (copies in out/work/mail/, "Dusk Knight - land-1 clip look ..."): frames 520-550, 600-630, 1000-1030, 1160-1190 at 393x852, the crop of frames 559, 560, 562 and the crop of the edge boxes of frames 660 and 1020 at full pixels. Free disk after the look 4,122 MB (MEASURED, df).
+
 ## T53 HAND-IN 6dcd32b3 OVER e80d2ce9 (main 7e5612b0): LAND 1'S STILL OF A CHEST DROPPING SHOWS THE CHEST BARE AND THE NAMED ELITE WHOLE; THE CLIP'S PICTURES GO STRAIGHT TO THE ENCODER; written Dec 6, 2026, 1:42 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 Orders: the lead's mail of 12:16 PM (e80d2ce9 TAKEN; still4 "NOT AS IT STANDS: the chest is not seen ... ADD THE CLAUSE: the body of the chest is seen in the picture (not under the star, not under a body) with the named elite in the view; take the step that holds both, the first after the show at which the chest lies bare if need be"; by 2:30 PM; "the 6.4 megabyte frames of the recorder: your row, yes"), 12:32 PM (the disk rules), 1:34 and 1:38 PM (the four of `replays/` are the riders builder's, as at T52; I hand in the still4 head alone and set `judged/` on the first join when its sha is mailed). Handed 1:41 PM with one JPG.
