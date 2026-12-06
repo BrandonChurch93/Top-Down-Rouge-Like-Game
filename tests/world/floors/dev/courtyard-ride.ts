@@ -182,12 +182,34 @@ export function crowdAbout(state: State, id: number, reachL: number): Crowd {
   return { pillar: id, within, seen, inView, over, under, left, right, nearestL };
 }
 
-/** The way of the still of a pillar against a crowd (courtyard-crowd.json). */
-export interface CrowdWay { pillar: number; share: number; seconds: number; ring: Ring; capS: number; reachL: number; atLeast: number; eachSide: number }
-/** True where the crowd stands about the way's pillar as its measure says: enough bodies within its reach, and enough of them on each of its four sides. */
+/**
+ * The way of the still of a pillar against a crowd (courtyard-crowd.json; at a closer start of the field,
+ * courtyard-crowd-closer.json). `rings` names a ring of its own for a window by the window's key of
+ * config/showcase.json (wayIn); `seen` asks that the ride stop only where the pillar stands whole in the view
+ * and every body the measure counts stands inside the view.
+ */
+export interface CrowdWay { pillar: number; share: number; seconds: number; ring: Ring; capS: number; reachL: number; atLeast: number; eachSide: number; rings?: Record<string, Ring>; seen?: boolean }
+/** The way as a window rides it: the ring the way names for that window where it names one, else the way's own. */
+export function wayIn(way: CrowdWay, window: string): CrowdWay {
+  const own = way.rings?.[window];
+  return own === undefined ? way : { ...way, ring: own };
+}
+/** True where the pillar `id` stands whole inside the view (its middle and its radius, the rules' own). */
+export function pillarWhole(state: State, id: number): boolean {
+  const p = pillarsOf(state).find((q) => q.id === id);
+  if (!p) throw new Error(`the Courtyard has no pillar ${id}`);
+  const v = state.view;
+  return Math.abs(p.x - v.x) + p.r < v.w / 2 && Math.abs(p.y - v.y) + p.r < v.h / 2;
+}
+/**
+ * True where the crowd stands about the way's pillar as its measure says: enough bodies within its reach, and
+ * enough of them on each of its four sides; where the way asks `seen`, the pillar whole in the view and every
+ * one of those bodies inside the view besides.
+ */
 export function crowdStands(state: State, way: CrowdWay): boolean {
   const q = crowdAbout(state, way.pillar, way.reachL);
-  return q.within >= way.atLeast && Math.min(q.left, q.right) >= way.eachSide && Math.min(q.over, q.under) >= way.eachSide;
+  if (!(q.within >= way.atLeast && Math.min(q.left, q.right) >= way.eachSide && Math.min(q.over, q.under) >= way.eachSide)) return false;
+  return way.seen !== true || (q.seen === q.within && pillarWhole(state, way.pillar));
 }
 /** The whole ride of that still: toward the pillar, then the ring until the crowd stands about the pillar (or the way's cap of seconds). */
 export function rideToCrowd(sim: Sim, way: CrowdWay, each: Step = NO_STEP): { to: Ridden; round: Ridden; crowd: Crowd } {
