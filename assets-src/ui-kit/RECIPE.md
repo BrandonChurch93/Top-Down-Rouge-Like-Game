@@ -1605,6 +1605,16 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 80: the chest's show on the upright phone, its ground darker at two strengths beside today; a sheet, nothing built, nothing generated
+
+Written 1:54 PM MT by the clock, Dec 6, 2026. By the lead's row of 12:00 PM MT (the second of two).
+
+- THE GROUND: the layouts' `dim layer` with `"dim": "play"` (src/ui/layouts/chest/chest_*_upright_phone.json), drawn from `dim_layer_play` of src/data/ui/styles.json: black at 75 of 100 today; the same row is the ground of Level up, Evolve and Pause.
+- THE STILLS: `node tools/views.mjs screens-run --views <file> --out out/work/show/<way>` with two trial views on the upright phone's judged ride of LA1.1 (replays/judged/la1-1-none-seed-20261202-phone-upright.json), seconds 419.6 (chest/chest_lands) and 420.1 (chest/chest_summary_no_redraw), on the build of 2327b1e4 (over main 7e5612b0). The ride of the replay skips the show (lands at step 25187, the summary at 25192): no still of the burst or of a peak.
+- THE TRIAL: for `d85` and `d92` the one text ``dim_layer_play:{blur:0,color:`rgba(0,0,0,.75)`}`` of the built bundle (found once) read .85 and .92 for the time of the stills; the bundle set back and compared byte for byte (`cmp`); `git status` clean. No file of src/, of the data or of a layout touched. The two strengths are MINE.
+- MEASURED by `proof_show_ground.py` before it wrote: every darker still differs from today's and from the one before it (the chest lands 2,541,693 and 2,542,365 px from today; the summary 1,420,138 and 1,422,617); the mean light of the whole still, of 255, at 75, 85, 92: the chest lands 33.5, 24.6, 18.2; the summary 64.6, 59.7, 56.2.
+- THE SHEET: `proof/Dusk Knight - the chest show on the upright phone, its ground darker at two strengths beside today, the chest lands and the summary, not approved, nothing built, main 7e5612b0 - 3625x2972.webp` (1,626,548 B, WebP at quality 92). Not approved; nothing built.
+
 ## KIT 79: the fallen knight on Defeat in a ring on the upright phone, the whole window, today and the cut free laid by hand at two lower places and smaller; a sheet, nothing built, no layout moved, nothing generated
 
 Written 1:46 PM MT by the clock, Dec 6, 2026. By the lead's ruling of 1:15 PM MT.

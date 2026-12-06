@@ -5,6 +5,36 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 80: A SHEET, NO REV. THE CHEST'S SHOW ON THE UPRIGHT PHONE, ITS GROUND DARKER AT TWO STRENGTHS BESIDE TODAY (written 1:54 PM MT by the clock, Dec 6, 2026); stills from the build of 2327b1e4 over main 7e5612b0
+
+By the lead's row of 12:00 PM MT. A sheet rides in no round. Nothing built; no file of the source, the data or a layout touched.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the chest show on the upright phone, its ground darker at two strengths beside today, the chest lands and the summary, not approved, nothing built, main 7e5612b0 - 3625x2972.webp (1,626,548 B). Script: assets-src/ui-kit/proof_show_ground.py. Recipe: RECIPE.md, KIT 80.
+
+WHAT THE GROUND IS (READ in the files): the chest's moments lay `dim layer`, `"dim": "play"`, over the field and the HUD; src/data/ui/styles.json `dim_layer_play` is black at 75 of 100, and its note names Level up, Chest, Evolve and Pause as its users. The two darker strengths, 85 and 92, are MINE.
+
+HOW: the game's own stills of the judged ride of LA1.1 on the upright phone at its first chest (the chest lands; the summary), today and with the one row of the BUILT bundle reading the other strength for the time of the stills, set back byte for byte. A trial, not a state of the game.
+
+MEASURED by the script before it wrote: every darker still differs from today's and from the one before it; the mean light of the whole still, of 255, at 75, 85, 92: the chest lands 33.5, 24.6, 18.2; the summary 64.6, 59.7, 56.2.
+
+WHAT I SEE:
+- TODAY (75): the field reads green under the show; the knight, two enemies with their red health marks, the gems, a ruin and the paving stand between the title and the chest, and in the summary show beside and between the cards.
+- AT 85: the field falls back a clear step and still reads as the field the chest was found on; the chest and the cards stand out more. The HUD under the ground (level, health, time, gold) is fainter and still read.
+- AT 92: the field is nearly gone: the show stands on a black page. The HUD's time and gold are hard to read.
+
+MY LIST OF FAULTS (the trial's categories):
+
+| # | Where | What | Category | Grade | Seen on | Status |
+|---|---|---|---|---|---|---|
+| 1 | today, both moments | the field's things (the knight, enemies and their health marks, gems) read through the ground beside the show's parts | effect too weak | not graded | column 1 | open |
+| 2 | at 92, both moments | the HUD under the ground: the time and the gold count are hard to read | text hard to read | not graded | column 3 | open |
+| 3 | at 92 | the field is gone: the show no longer reads as laid over the ride | does not match the approved picture | not graded | column 3 | open (the approved paintings stand on a lit field: KIT 47) |
+| 4 | the sheet | no still of the burst or of a peak, where the light meets the ground: the replay's ride skips the show | not drawn | not graded | the foot | open |
+
+MY PICK: 85 for the chest's show, AS A ROW OF ITS OWN in the data (the screens' and the data's, not mine: `dim_layer_play` is Level up's, Evolve's and Pause's too, and I judged none of them darker). Not 92.
+
+NOT DONE: nothing built; the other three windows; Text 125 and 150 (the ground is the same); the burst and the peaks.
+
 ## KIT 79: A SHEET, NO REV. THE UPRIGHT PHONE'S DEFEAT IN A RING, THE WHOLE WINDOW: TODAY, THE CUT FREE BY HAND AT TWO LOWER PLACES, AND SMALLER (written 1:46 PM MT by the clock, Dec 6, 2026); stills from the build of 2327b1e4 over main 7e5612b0
 
 By the lead's ruling of 1:15 PM MT. A sheet rides in no round. Nothing built, no layout moved or read by the script.
