@@ -3,7 +3,7 @@
 // (dev/rides-cover.mjs --dense) reads the same state under Node and holds its geometry against the page's
 // drawn stills. It reads no clock and types no number of the game.
 import { levels, settingNumber } from '../../../data/index';
-import { addEnemy, addHazard, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
+import { addEnemy, addHazard, levelId, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
 import type { AnyShape, DamageClass, Enemy, EnemyForm, HazardShape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
 import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
@@ -18,6 +18,10 @@ import type { EntryHow } from './entry-hand';
 import { layRoar } from './gust-lay';
 import { laneCardOf, layLane } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
+import { backOf, beamLine, headAt, layLord, laySweep, sweepCardOf } from './sweep-lay';
+import type { SweepWhich } from './sweep-lay';
+import { layTeeth, teethCardOf } from './teeth-lay';
+import { heapOf, layPops, sparkCard } from './spark-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -68,6 +72,8 @@ const BLOCK = { aside: 0.9, bodies: [3 / 8, 5 / 8], out: 1, inside: [1 / 8], in:
 export interface Asked {
   /** The land whose floor is shown, by its code. */
   land: string;
+  /** The land's level whose floor is shown, by its number (left out: the fixture's own). */
+  level?: number;
   /** The bodies: none, free, or held under the Freeze's ice. */
   pack: 'none' | 'free' | 'held';
   /** The marks: none, in their tell (half run) or in their strike. */
@@ -87,7 +93,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -180,6 +186,103 @@ export interface Asked {
    * painter as the game hands it today (way B's band); else with the word of the chevrons.
    */
   lane?: LaneWhich;
+  /**
+   * Of the lay `sweep` alone (dev/sweep-lay.ts: one of Castellan Vane's two swept cones, V1 or V5, or the
+   * Horned Warden's cone with a hole, W2, or the Winter Sovereign's cone of a beam, F1, with nothing else of
+   * danger and no lord: the apex up the fan's aim from the rider, who stands inside it;
+   * `marks` 'tell' at the `share` of its tell run, or 'live': its strike with `spent` of the strike's time
+   * run, the fan the rules hold live then). `edge`, read by the page and not the state (dev/sweep-hand.ts):
+   * the look of the swept edge the page hands the cone in its tell, `bare` or `filled`; left out, the lever's.
+   * With `word` false the cone is handed as the game hands it today (the crescent; with a hole, the fill from
+   * the hole outward).
+   */
+  sweep?: SweepWhich;
+  edge?: 'bare' | 'filled';
+  /**
+   * Of the lay `sweep`: `lord` true, the lord whose cone it is stands with his front foot at the apex
+   * (dev/sweep-lay.ts, layLord). Read by the page and not the state (dev/sweep-hand.ts): `part` true, the
+   * strike is handed as the whole fan with the word and the part crossed beside it (of F1: the whole fan
+   * with the beam's breadth and its middle line beside it; without `part` F1's strike is the beam alone, as
+   * the rules hold it today); `reduce` true, the tell is handed with Reduce Motion's bit.
+   */
+  lord?: boolean;
+  /**
+   * Of the lay `spark` alone (dev/spark-lay.ts: the Dead Fuse's pop at `place`, in L of the world (left out:
+   * its origin), which the window then looks at, with no body and nothing else of danger): `step`, the ticks gone since the
+   * Sapper died (0 where left out); `link`, the pop is a chain's link (it waits the chain's delay; false: the
+   * rider's own kill, no wait); `heap`, the pop is the first of a heap (a first ring of links about it and a
+   * second: dev/spark-lay.ts, heapOf), `step` then counted from the first pop's death; `washed`, a danger
+   * ring in its tell is laid after the pops, half over them (the page's own, of the pop's radius: no card's).
+   * `marks` 'none': the floor alone. Read by the page and not the state (dev/spark-hand.ts): `cure`, the
+   * spark is laid in the cure of that name (left out: as the game paints it).
+   */
+  step?: number;
+  link?: boolean;
+  heap?: boolean;
+  washed?: boolean;
+  cure?: 'pointed' | 'small';
+  /**
+   * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
+   * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
+   * last and one tick of the strike (or of the tell) further run, so that no two are one shape. 1 where left out.
+   */
+  fans?: number;
+  /** Of the lay `sweep`, read by the page (dev/sweep-hand.ts): `notch` false, a card with notches (A6) is handed without them. */
+  notch?: boolean;
+  /** Of the lay `sweep`: true, a stand-in stone's strip is cut out of the cone along its middle way (dev/sweep-lay.ts, STONE). */
+  stone?: boolean;
+  part?: boolean;
+  reduce?: boolean;
+  /**
+   * Of the lay `teeth` alone (dev/teeth-lay.ts: Castellan Vane's V3 Pike Wall, its two rows across the gate
+   * line with nothing else of danger; the rider stands in the gap; `marks` 'tell' at the `share` of its tell
+   * run, or 'live': the tick its rows hurt). `lord` true: the lord stands up the gate line from the gap.
+   * `end` true: the window looks at the far end of the row at the screen's right, where the ring's rim would
+   * be. Read by the page and not the state (dev/teeth-hand.ts): with `word` false the rows are handed as the
+   * game hands them today (the fill alone); `reduce` true, with Reduce Motion's bit.
+   * `wired` true (round T52; the lead's ruling of Dec 6, 2026, 5:23 AM MT: "THE WORD teeth IS WIRED"): the
+   * rows carry the contract's word `teeth` in the STATE, as their maker writes it from that round, the page
+   * hands nothing by hand, and `reduce` true turns the scene's own Reduce Motion on.
+   */
+  end?: boolean;
+  wired?: boolean;
+}
+
+/**
+ * The lay `teeth`, the page's own and no number of the game: how far down the screen from the gap's middle
+ * the rider stands, and how far up the gate line from it the lord's front foot, each a share of the gap; how
+ * far inside a row's far end the window looks with `end`, a share of the window's breadth.
+ */
+const TEETH_LAY = { rider: 0.12, lord: 1.1, end: 0.3 } as const;
+
+/**
+ * The lay `sweep`, the page's own and no number of the game: the fan's aim in a wide and in an upright
+ * window, in turns from 3 o'clock clockwise on the screen; how far down the aim from the apex the rider
+ * stands and where the window looks, each a share of the fan's reach; how far beside the aim the rider
+ * stands, a share of the reach too.
+ */
+// `gapOfDisk`: of a reverse cone with a disk at the rider (A6), the middle of the lord's body lies so many of the
+// disk's radii from the rider (the two marks stand clear of each other; no line of the card says his standoff).
+const SWEEP_LAY = { aimWide: 0.06, aimTall: 0.2, rider: 0.62, look: 0.5, aside: 0.18, beamWide: 0, beamTall: 0.25, gapOfDisk: 1.85 } as const;
+
+/** The lay `sweep`: the aim of a card's fan in a window (a beam's fan, as broad as it is long, lies along the window's long side). */
+const sweepAim = (wide: number, tall: boolean, disk = 0): number => (wide > 0 || disk > 0 ? (tall ? SWEEP_LAY.beamTall : SWEEP_LAY.beamWide) : tall ? SWEEP_LAY.aimTall : SWEEP_LAY.aimWide) * Math.PI * 2;
+
+/**
+ * Of the lay `sweep` and a reverse cone with a disk (A6) in its strike: the head's wedge at the `spent` asked
+ * as the item's `part` (its middle and its half angle), or null before the head enters; in a window of that shape.
+ */
+export function sweepHead(asked: Asked, aspect: number): { angle: number; arc: number } | null {
+  const card = sweepCardOf(asked.sweep ?? 'V1');
+  if (!(card.disk > 0)) return null;
+  const { head } = headAt(card, { x: 0, y: 0 }, sweepAim(card.wide, aspect < 1, card.disk), asked.spent ?? 0);
+  return head ? { angle: head.dir, arc: head.halfAngle } : null;
+}
+
+/** Of the lay `sweep` and a beam's cone in its strike: the beam's middle line at the `spent` asked, in a window of that shape. */
+export function sweepLine(asked: Asked, aspect: number): number {
+  const card = sweepCardOf(asked.sweep ?? 'V1');
+  return beamLine(card, sweepAim(card.wide, aspect < 1), asked.spent ?? 0);
 }
 
 /**
@@ -218,9 +321,13 @@ export interface PackState { state: State; tick: number; at: { x: number; y: num
 /** The state of a still: `aspect` is the window's width over its height. */
 export function packState(asked: Asked, aspect: number): PackState {
   if (!levels.some((l) => l.code === asked.land)) throw new Error(`There is no land "${asked.land}": the lands are ${levels.map((l) => l.code).join(', ')}`);
-  const { state } = makeFixture({ start: { view: viewOf(aspect) } });
+  const { state, data } = makeFixture({ start: { view: viewOf(aspect) } });
   const start = state.meta.start;
   start.level = start.level.replace(landCodeOf(parseLevelId(start.level).land), asked.land) as typeof start.level;
+  if (asked.level !== undefined) {
+    const ref = parseLevelId(start.level);
+    start.level = levelId({ land: ref.land, level: asked.level });
+  }
   // The moment of the still: one second of the rules in; the marks' tells began at tick 0 and are half run.
   const tick = settingNumber('sim_step_hz');
   const v = state.view;
@@ -414,6 +521,75 @@ export function packState(asked: Asked, aspect: number): PackState {
     }
     // The lane's middle, its first end, the rider's place, then every body on it: the sheet reads the picture there.
     return { state, tick, at: [mid, from, rider, ...bodies] };
+  } else if (asked.lay === 'sweep') {
+    const card = sweepCardOf(asked.sweep ?? 'V1');
+    const aim = sweepAim(card.wide, v.w < v.h, card.disk);
+    const u = { x: Math.cos(aim), y: Math.sin(aim) };
+    if (card.disk > 0) {
+      // A reverse cone with a disk (A6): the rider stays where the fixture put him, in the disk; the lord's
+      // middle lies up the cone's way from him, and the cone runs on, straight away from the rider.
+      const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
+      const gap = card.disk * SWEEP_LAY.gapOfDisk;
+      const apex = { x: rider.x + u.x * gap, y: rider.y + u.y * gap };
+      const look = (gap + card.reach - card.disk) / 2;
+      state.view.x = rider.x + u.x * look;
+      state.view.y = rider.y + u.y * look;
+      if (asked.marks !== 'none') laySweep(state, card, { at: apex, aim, tick, live: asked.marks === 'live', share: asked.share ?? 0, spent: asked.spent ?? 0, whole: asked.part === true && asked.word !== false, rider });
+      // He faces the locked rider: his back to the cone.
+      if (asked.lord === true) layLord(state, data, apex, aim + Math.PI, true);
+      const end = (a: number): { x: number; y: number } => ({ x: apex.x + Math.cos(a) * card.reach, y: apex.y + Math.sin(a) * card.reach });
+      return { state, tick, at: [apex, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
+    }
+    // The rider stays where the fixture put him, and the fan is laid over him: its apex up the aim from him.
+    // (Of a beam's cone `apex` is the lord's front foot, which the beam turns about; the fan's own point lies behind it.)
+    const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
+    const apex = { x: rider.x - u.x * card.reach * SWEEP_LAY.rider + u.y * card.reach * SWEEP_LAY.aside, y: rider.y - u.y * card.reach * SWEEP_LAY.rider - u.x * card.reach * SWEEP_LAY.aside };
+    state.view.x = apex.x + u.x * card.reach * SWEEP_LAY.look;
+    state.view.y = apex.y + u.y * card.reach * SWEEP_LAY.look;
+    if (asked.marks !== 'none') {
+      const live = asked.marks === 'live';
+      // One tick of the strike, or of the tell, as a share of it (the rules' ticks in a second: `tick`).
+      const one = 1 / Math.max(1, Math.round((live ? card.strikeS : card.tellS) * tick));
+      for (let k = 0; k < Math.max(1, Math.round(asked.fans ?? 1)); k++) {
+        laySweep(state, card, { at: apex, aim: aim + (k * Math.PI) / 2, tick, live, share: (asked.share ?? 0) + (live ? 0 : k * one), spent: (asked.spent ?? 0) + (live ? k * one : 0), whole: asked.part === true && asked.word !== false, stone: asked.stone === true });
+      }
+    }
+    if (asked.lord === true) layLord(state, data, apex, aim);
+    // The apex, the rider's place, then the far end of the fan's middle line and of its two sides (the side
+    // the blade enters at first): the sheet reads the picture there.
+    const back = backOf(card);
+    const point = { x: apex.x - u.x * back, y: apex.y - u.y * back };
+    const end = (a: number): { x: number; y: number } => ({ x: point.x + Math.cos(a) * (card.reach + back), y: point.y + Math.sin(a) * (card.reach + back) });
+    return { state, tick, at: [point, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
+  } else if (asked.lay === 'spark') {
+    const card = sparkCard();
+    const mid = asked.place ?? { x: 0, y: 0 };
+    // The window looks at the pop: the rider stands where the level began, in the picture or out of it.
+    state.view.x = mid.x;
+    state.view.y = mid.y;
+    if (asked.marks !== 'none') {
+      const born = tick - Math.max(0, Math.round(asked.step ?? 0));
+      const pops = asked.heap === true ? heapOf(card, mid, born) : [{ x: mid.x, y: mid.y, born, link: asked.link !== false }];
+      layPops(state, card, pops, tick);
+      // A danger ring laid after the pops, its middle a radius aside: half over the heap.
+      if (asked.washed === true) lay({ kind: 'circle', x: mid.x + card.radiusL, y: mid.y, r: card.radiusL }, 'Heavy', 'a danger ring over the pops');
+    }
+    return { state, tick, at: [mid] };
+  } else if (asked.lay === 'teeth') {
+    const card = teethCardOf();
+    // The rider stays where the fixture put him: the gap's middle lies a little up the screen from him.
+    const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
+    const middle = { x: rider.x, y: rider.y - card.gap * TEETH_LAY.rider };
+    const laid = layTeeth(state, data, parseLevelId(state.meta.start.level).land, card, { middle, tick, live: asked.marks === 'live', share: asked.share ?? 0 }, asked.wired === true ? 'teeth' : undefined);
+    if (asked.marks === 'none') state.hazards.length = 0;
+    // The row at the screen's right, and the lord up the gate line from the gap, facing down it.
+    const right = laid.ends[0]!.x > laid.ends[1]!.x ? laid.ends[0]! : laid.ends[1]!;
+    const left = right === laid.ends[0] ? laid.ends[1]! : laid.ends[0]!;
+    if (asked.lord === true) layLord(state, data, { x: middle.x, y: middle.y - card.gap * TEETH_LAY.lord }, Math.PI / 2);
+    state.view.x = asked.end === true ? right.x - v.w * TEETH_LAY.end : middle.x;
+    state.view.y = middle.y;
+    // The gap's middle, the rider's place, the two rows' far ends (the right one first), and the right row's first end.
+    return { state, tick, at: [middle, rider, right, left, { x: middle.x + card.gap / 2, y: middle.y }] };
   } else if (asked.lay === 'trail') {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.

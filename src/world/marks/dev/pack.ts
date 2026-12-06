@@ -10,14 +10,14 @@
 // The bodies are la1's (the only land with a pack), so the page enters la1 whatever floor is asked: the
 // floor is the state's own land's (the scene's stand-in by code for the lands that have no pack yet).
 // The state it lays is dev/pack-state.ts's (no pixi there), so that the rides' measure can read under Node
-// the very state these stills draw (dev/rides-cover.mjs --dense). It reads no clock.
+// the very state these stills draw (dev/rides-cover.mjs --dense). It reads no clock (the measure's ride is handed one).
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { kitCardDurationS, kitCardNumber, levels, settingNumber } from '../../../data/index';
 import type { State } from '../../../sim/contract/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import { install } from '../../index';
-import { packState } from './pack-state';
+import { packState, sweepHead, sweepLine } from './pack-state';
 import type { Asked } from './pack-state';
 import type { CapName } from './pack-places';
 import { makerIn } from './maker';
@@ -33,6 +33,13 @@ import { gustOver, gustsHanded } from './gust-hand';
 import { chevronsHanded, chevronsOver } from './chevron-hand';
 import { laneCardOf } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
+import { sweepsHanded, sweepsOver } from './sweep-hand';
+import { backOf, sweepCardOf } from './sweep-lay';
+import type { SweepWhich } from './sweep-lay';
+import { teethHanded, teethOver } from './teeth-hand';
+import { teethCardOf } from './teeth-lay';
+import { sparkOver, sparksHanded } from './spark-hand';
+import { sparkCard } from './spark-lay';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -73,6 +80,16 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   gustOver(asked.lay === 'gust' && asked.gust === true ? state : null);
   // The lane's chevrons by hand (dev/chevron-hand.ts): asked of the lay `lane` alone, and not with `word` false.
   chevronsOver(asked.lay === 'lane' && asked.word !== false, asked.chevrons);
+  // A swept cone's edge by hand (dev/sweep-hand.ts): asked of the lay `sweep` alone, and not with `word` false.
+  const swept = asked.lay === 'sweep' && asked.word !== false ? sweepCardOf(asked.sweep ?? 'V1') : null;
+  // Of a beam's cone (F1) the beam's middle line in its strike is the lay's own (dev/pack-state.ts, sweepLine).
+  sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true, ...(swept.wide > 0 ? { beam: { wide: swept.wide, line: asked.part === true && asked.marks === 'live' ? sweepLine(asked, width / height) : null } } : {}), ...(swept.disk > 0 ? { head: asked.part === true && asked.marks === 'live' ? sweepHead(asked, width / height) : null, notches: asked.notch !== false } : {}) } : {});
+  // A lane's teeth by hand (dev/teeth-hand.ts): asked of the lay `teeth` alone, and not with `word` false.
+  // `wired`: the word stands in the state and nothing is handed by hand; Reduce Motion is then the scene's own.
+  teethOver(asked.lay === 'teeth' && asked.word !== false && asked.wired !== true, asked.reduce === true);
+  scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
+  // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
+  sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -153,6 +170,29 @@ const packDev = {
     const card = laneCardOf(which);
     return { hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)) };
   },
+  /** How many cones the page handed the painter with the word of the sweep since it began (dev/sweep-hand.ts). */
+  sweepsHanded,
+  /** Of the lay `sweep` (dev/sweep-lay.ts): the card's name, the rules' ticks in a second, how many its tell and its strike last, and its near edge as a share of its reach (0: no hole). */
+  sweepCard(which: SweepWhich): { name: string; hz: number; tell: number; strike: number; turn: number; hole: number; wide: number; back: number; reach: number; disk: number; wedge: number; diskOff: number; headOn: number } {
+    const hz = settingNumber('sim_step_hz');
+    const card = sweepCardOf(which);
+    return { name: card.name, hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)), turn: card.turn, hole: card.reach > 0 ? card.inner / card.reach : 0, wide: card.wide, back: backOf(card), reach: card.reach, disk: card.disk, wedge: card.wedge, diskOff: Math.round(card.diskOffS * hz), headOn: Math.round(card.headOnS * hz) };
+  },
+  /** How many lanes the page handed the painter with the word of the teeth since it began (dev/teeth-hand.ts). */
+  teethHanded,
+  /** Of the lay `teeth` (dev/teeth-lay.ts): the card's name, its gap and breadth in L, the rules' ticks in a second, how many its tell lasts and how many of its strike pass before its rows hurt. */
+  teethCard(): { name: string; gap: number; wide: number; hz: number; tell: number; stamp: number } {
+    const hz = settingNumber('sim_step_hz');
+    const card = teethCardOf();
+    return { name: card.name, gap: card.gap, wide: card.wide, hz, tell: Math.max(1, Math.round(card.tellS * hz)), stamp: Math.round(card.stampS * hz) };
+  },
+  /** How many sparks the page laid in a cure since it began (dev/spark-hand.ts). */
+  sparksHanded,
+  /** Of the lay `spark` (dev/spark-lay.ts): the pop's radius in L, the rules' ticks in a second, how many a link's delay and a pop's strike last. */
+  sparkCard(): { name: string; radius: number; hz: number; delay: number; strike: number } {
+    const card = sparkCard();
+    return { name: card.name, radius: card.radiusL, hz: card.hz, delay: card.delayTicks, strike: card.strikeTicks };
+  },
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,
   /** `n` pictures drawn, each to its end on the card; the draws and the indices of the last one. */
@@ -172,6 +212,46 @@ const packDev = {
   drawOnly(n: number): void {
     if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
     for (let i = 0; i < n; i++) scene.draw(shown, 0.5);
+  },
+  /**
+   * A ride for the measure of a step's time (dev/sweep-cost.mjs): the states of `asks` in their order, `rounds`
+   * times over, each stepped and drawn to its end on the card as the game does a step (the scene's tick, its
+   * draw, the card's), with no new load between them: what a mark makes anew from one step to the next is in
+   * the time. The first ask is loaded as every still's is (the page's hands are set by it and stay). Said: the
+   * time of each step by the clock `now` the measure hands it (the page reads none of its own), round by round:
+   * `step` the whole of it, `list` the scene's tick and draw alone (the list made and laid, the shapes made;
+   * nothing asked of the card yet).
+   */
+  ride(asks: Asked[], rounds: number, now: () => number): { step: number[][]; list: number[][] } {
+    if (asks.length === 0) return { step: [], list: [] };
+    load(asks[0]!);
+    const states = asks.map((ask) => {
+      const { state, tick } = packState(ask, width / height);
+      state.clock.tick = tick;
+      state.clock.wave = tick;
+      state.run.gateTick = tick;
+      return state;
+    });
+    const step: number[][] = [];
+    const list: number[][] = [];
+    for (let r = 0; r < rounds; r++) {
+      const whole: number[] = [];
+      const made: number[] = [];
+      for (const state of states) {
+        const t0 = now();
+        scene.tick(state, []);
+        scene.draw(state, 0.5);
+        const t1 = now();
+        stage.renderer.render(top);
+        finish(stage);
+        whole.push(now() - t0);
+        made.push(t1 - t0);
+      }
+      step.push(whole);
+      list.push(made);
+    }
+    shown = states[states.length - 1]!;
+    return { step, list };
   },
   /** Nothing: what a call into the page costs by itself. */
   nothing(): number { return 0; },
