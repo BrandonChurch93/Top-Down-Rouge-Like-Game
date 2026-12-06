@@ -509,6 +509,12 @@ export function compare(committed, fresh) {
   };
 }
 
+/** Whether a part's folder holds its body a stand-in: it carries a HELD_FILE that has no word HELD_UNTIL yet. */
+function heldByItsFolder(root, part) {
+  const file = path.join(root, SOURCES_DIR, part, HELD_FILE);
+  return fs.existsSync(file) && !JSON.parse(fs.readFileSync(file, 'utf8'))[HELD_UNTIL];
+}
+
 /**
  * The bodies the committed packs paint: for each, its id (the look's own word) and the packs and forms that hold
  * it. A folder of PACKS_DIR with no `pack.json`, and a pack with no `looks`, paints none.
@@ -527,7 +533,7 @@ export function paintedBodies(root) {
       if (!found.has(l.look)) found.set(l.look, { where: [], held: false });
       const b = found.get(l.look);
       b.where.push({ pack, form: l.form });
-      if (HELD_FILE && typeof l.part === 'string' && fs.existsSync(path.join(root, SOURCES_DIR, l.part, HELD_FILE))) b.held = true;
+      if (typeof l.part === 'string' && heldByItsFolder(root, l.part)) b.held = true;
     }
   }
   return [...found.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([id, b]) => ({ id, where: b.where, held: b.held }));
@@ -640,7 +646,7 @@ function main() {
     const held = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
     const painted = paintedBodies(root);
     const state = new Map((held?.parts ?? []).filter((p) => p.kind === 'body').map((p) => [p.id, p.state]));
-    for (const b of painted) console.log(`parts:   ${(state.get(b.id) ?? 'NO BODY OF THE REGISTER').padEnd(9)} ${b.id}  (${b.where.map((w) => `${w.pack} ${w.form}`).join(', ')})${b.held ? `  HELD: its folder of ${SOURCES_DIR} carries ${HELD_FILE}` : ''}`);
+    for (const b of painted) console.log(`parts:   ${(state.get(b.id) ?? 'NO BODY OF THE REGISTER').padEnd(9)} ${b.id}  (${b.where.map((w) => `${w.pack} ${w.form}`).join(', ')})${b.held ? `  HELD: its folder of ${SOURCES_DIR} carries ${HELD_FILE} with no word ${HELD_UNTIL}` : ''}`);
     const c = comparePainted(held, painted);
     console.log(`parts: bodies a pack of ${PACKS_DIR} paints: ${c.painted.length}; counted a stand-in among them and free to move: ${c.standIn.length}; held a stand-in by another owner's test (tests/world/bodies/big/prepared.test.ts): ${c.held.length}; counted built and painted by no pack: ${c.builtUnpainted.length}; looks that are no body of the register: ${c.unknown.length}`);
     if (c.standIn.length) console.log(`parts: to move them: ${paintedCommand(c.standIn)}`);
