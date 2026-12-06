@@ -44,3 +44,11 @@ The lead: "RIME GLAIVE: B, the short haft (169 px of the haft out, the head unto
 - MEASURED by the script on the drawn stills against their bare twins: the shadows within 0.87 px (computer) and 0.44 px (upright phone) of the place the shape was laid at (0 wanted); the farthest paint of a body 0.984 and 0.985 of the hit radius from its wanted middle (1 the bound); THE FRAME IS DRAWN 1.077 AND 1.298 TIMES ITS FILE (57x48 px at the packer's 98.534446 px a L): the bound "never drawn larger than its file" is not kept until the sheets builder's `upToTimes` is in the packer and in this part.json.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## ADDED Dec 6, 2026, 6:46 AM MT: the trace as slivers (the lead's rulings of 5:22 and 5:47 AM MT; no take)
+
+- `python3 assets-src/fx-glaive/deep.py`: reads the blade's own deep blue from `pieces/flight.png` (the darkest tenth of its bluest tenth of solid paint) and writes `pieces/deep.json`; the painter's `GLAIVE_CUT.deep` is held against it by `tests/world/effects/glaive.test.ts`. No picture is written.
+- `DK_MAIN=06f459f6 python3 -u assets-src/fx-glaive/sheet_sliver.py` made the one sheet "trace built today beside the sliver" (790925e3) and `faults/sliver.txt`. IT IS NOT RUN AGAIN: it holds the picks of that hour and stops against today's painter (the wake that dies, 27decd36, and the way read from `size2`, 79d7ec5c, came after it). The same holds for `assets-src/fx-hatchet/sheet_built.py` since the tongue's cut (6e77c162). A mailed sheet is not made again.
+- The proof of the wake that dies is a film, as ruled (never committed): `still.mjs --clip 4` on level 3 of land 1, computer and upright phone, mailed 6:11 AM MT.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -1,5 +1,57 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 6:49 AM MT: THE DEAD FUSE'S POP BUILT, red first, and its four films; the hours since 5:11 AM (the tongue, the sliver, the wake that dies, the way read from size2, the thread's ruling, T51's third head)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 6:49 AM MT (clock read 6:48 AM). Start 2:32 AM MT, Dec 3; 4576 working minutes at the reading. Takes: 36 made in all (STATED from my own notes), none new since 2:48 AM, none in this work.
+
+THE SHAS since the last section (origin agent/world-effects, on main 06f459f6; NONE IS A HAND-IN but d165ce16, which the lead took at 5:29 AM as my T52 hand-in "one child after T51 lands"):
+
+- d165ce160eb176ddf68529fba4733fd401810317: the Chime Caller's thread on a sheet (two drafts by script, nothing built). TAKEN 5:29 AM as the T52 hand-in. IT HOLDS A FAULT OF MINE, found after: the glaive's painter read the way from `size2` equal to 1, and the contract's line (B) as written on agent/contract-t52 tells the last step's LENGTH in `size2`. The child cures it (79d7ec5c).
+- THE TONGUE (ruled 5:22 AM: two thirds as long, under the hatchet): RED 124ea2ce, GREEN 6e77c162.
+- THE SLIVER (ruled 5:22 AM): RED 4b7e16a8, GREEN and its one sheet 790925e367fc413fbcad1124431b29ca5b12ab4b. The blade's deep blue is read by `assets-src/fx-glaive/deep.py` (0x126295).
+- THE WAKE THAT DIES (ruled 5:47 AM, my own cure of fault 1 by code: the newest sliver whole, the oldest at half its length and half its breadth, even steps between): RED e2b7f66d, GREEN 27decd36.
+- THE WAY READ FROM size2 (any length over none): RED 44ef2eeb, GREEN 79d7ec5c2510861836b10e198419c16ac24d3a5f.
+- THE DEAD FUSE'S POP (ruled 5:39 AM): RED 00696b861e2746d53ba22c5cd787fd07bdcb8045 (MEASURED `npx vitest run tests/world/effects/deadfuse.test.ts`: 1 file failed, no test run: the module was not there). GREEN fbb6f2e0d70433c790794acfd0eef76e83ecc86f.
+- MEASURED on fbb6f2e0 (6:26 AM and after): `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 34 files passed; 567 passed, 5 expected fail (572), 0 failed, 0 skipped; `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm run marks` PASS. The whole npm test NOT run (the lead's rule of 3:36 AM).
+- src/data/MANIFEST.json does not move: no data edit made.
+
+THE DEAD FUSE'S POP AS BUILT (`src/world/effects/deadfuse.ts`; every pick at the top of that file with its words):
+
+- TWO LOOKS on the kind `burst`, for the two places of the ruled order: `dead_fuse` (the flash and the grit, on the ground under the bodies' feet) and `dead_fuse_smoke` (the puffs, over the bodies). On both the item's `id` is the pop's hazard id (the pop's own count), `x`, `y` the death point, `size` the pop's radius in L, `t` the share spent of the pop's life from the tick it goes off.
+- THE LIFE is the card's strike and recovery, read by name (`deadFuseFacts()`, `deadFuseLifeTicks()` of `src/world/effects/index.ts`: 6 and 21 ticks on this data). No number of the game is typed.
+- THE THREE CHANGES BY CODE (the ruling's words): (1) the puffs are born at 0.6 of their size at the flash and are whole at the strike's end, travelling the while; (2) five sizes in even steps from 0.7 to 1.1 of the drawn size and five gaps 14 degrees apart (44, 58, 72, 86, 100 degrees: no two alike, none under 40), both dealt by a whole-number hash of the pop's id, as the turn is; (3) the peak strength is 0.8.
+- AS DRAWN: the warm-white flash by discs (3 ticks), the grit (five streaks), the radius, the 6 and 21 steps, no red fill.
+- NO NEW FRAME: the puff is `fx-keg/puff-1` (land 1's pack), the grit `fx-steel/grit` (the common pack). Where a pack holds no puff the smoke's painter lays nothing: lands 2 to 8 show the flash and the grit alone until the puff rides the common pack (ruled 4:37 AM). The room of land 1 is not moved by this work.
+- THE BOUND "never larger than its file", MEASURED by test: the elite's pop at `field_zoom_start` in the sharpest window draws the puff and the grit no larger than their files.
+- MY PICKS beyond the ruling's words (each costs little; said in the mail): the flash is laid at 0.2 of its paint under reduced motion; the whole pop is dimmed by Effect brightness as the keg's blast is; the puffs travel from the flash's own tick (the draft began one tick later); the recovery's spread (0.36 to 0.44 of the radius) is kept as drawn after "full size by the strike's end"; a grit streak lies between two puffs and is turned along its own way (the draft's mirrored streaks were not: corrected, `assets-src/fx-keg/grit_axis.py`); the grit's middle stays inside the radius, its tip may pass it by about 3 percent at the farthest, as drawn.
+- THE SCENE LISTS NO SUCH ITEM YET on main, on trial/t51c or on agent/scene-line-wall (c9a028f5; read, STATED): the words for the scene's one row went to the scene builder at 6:29 AM and to the lead for kit/REQUESTS.md. The pop's hazard lives only to the strike's end, so the scene holds the two items through the recovery.
+
+THE FOUR FILMS (never committed; out/work/films; 4 seconds at true speed, then the same at a quarter; 60 a second; level 3 of land 1, the closer view 0.75, seed 20261202, the default starter; the dev page lists the pops to the scene as the scene will; a real ride, real deaths):
+
+- `Dusk Knight - Dead Fuse one pop, true speed then a quarter, computer - main 06f459f6 - 1920x1080.mp4` (43,366,848 B): from tick 6900; the knight's own kill pops at tick 6933.
+- `Dusk Knight - Dead Fuse a chain of five, true speed then a quarter, computer - main 06f459f6 - 1920x1080.mp4` (42,046,825 B): from tick 5550; five pops at ticks 5585 to 5591.
+- `Dusk Knight - Dead Fuse one pop, true speed then a quarter, upright phone - main 06f459f6 - 1180x2556.mp4` (54,338,367 B): from tick 6070; the knight's own kill pops at tick 6106, and he rides through it.
+- `Dusk Knight - Dead Fuse a chain of three, true speed then a quarter, upright phone - main 06f459f6 - 1180x2556.mp4` (52,568,641 B): from tick 6250; three pops at ticks 6286 to 6298, the knight's kill first.
+- The phone's films are 1180 wide: the window is 1179 and the film's coder wants an even width; one black column is added at the right, no picture is scaled.
+- The ticks and places are MEASURED by the page's own list (`effectsDev.pops()`, `--pops true`), a figure of my own probe: STATED until a test holds it.
+- MY FAULTS AND MY PICK: `assets-src/fx-keg/faults/pop-built-films.txt` (eight; the first three are the ones a fresh eye meets).
+
+A FIND OF THE PROBES (my own page's, STATED): on this ride no chain of exactly three falls on the computer before tick 7200. The chains there are 6 (ticks 5285 to 5297), 5 (5585 to 5591), 7 (5816 to 5828), 19 (6372 to 6390), 9 (6696 to 6704) and 2 (6799 to 6805); on the upright phone 22 fall at ticks 7075 to 7087. A Sapper's own live blast fells its neighbours and each of them pops, so the chain a player meets is 5 to 22 pops in 12 to 24 ticks, not three. The ride differs by window.
+
+THE CHIME CALLER'S THREAD (ruled 5:39 AM: B, the harmonic; A, taut, under reduced motion; bone-gold with the dark edge as drawn; the swing at the widest inside 0.10 L of the straight line; the rate a setting, `thread_swings_per_s`, begin 5, by the lead's word of 5:47 AM; under the bodies and over the danger marks' fill; it rides no round before her body does). NOT BUILT. The line for kit/REQUESTS.md is written in the child, as the lead's mail of 5:47 AM says.
+
+T51's THIRD HEAD (trial/t51c ebe45feb, tree d01f2a86cc81c353ff029bbb73a707a4fc19a144, read back equal): my folder's tests there, mailed 6:08 AM: 31 files; 504 passed, 0 failed, 0 skipped, 3 expected fail.
+
+THE THREE FILMS OF 6:11 AM (mailed; never committed): the glaive's flight on the computer and on the upright phone, the hatchets' fan on the computer; land 1's grass, true speed then a quarter. Their faults went in that mail.
+
+THE HAFT RULE is used by: Cinder Hatchets, Rime Glaive (unchanged).
+
+NOT DONE: the child sha (it waits on T51's landing: origin/main was still 06f459f6 at 6:43 AM); the `closer` word in the two part.json and the two bound tests turned from expected fail; the thread; the look `stoneBounce` and the Rune Stones (they wait on agent/contract-t52 and the scene's T52 rev); the Pyre's fault 2; iPad and sideways phone films.
+
+THE DISK: 2.4 GB free at 6:44 AM; it fell to 1.2 GB twice while two films' lossless pieces stood (said here; the pieces are deleted as each film is coded).
+
 ## Dec 6, 2026, 5:11 AM MT: THE CINDER HATCHETS AND THE RIME GLAIVE BUILT, red first, and their sheets; the trial's head read; the Dead Fuse's routing; a new row (the Chime Caller's thread)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
