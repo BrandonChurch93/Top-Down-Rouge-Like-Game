@@ -310,6 +310,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * pointer. Null: none is.
    */
   let rest: number | null = null;
+  /** The pointer heard last was a finger's, not the mouse's: the mouse's place, if it ever had one, is stale and has no focus. */
+  let fingerLast = false;
   /** A finger's press on a control inside a list that scrolls, held until it lifts or drags (src/app/inputs/tap.ts). */
   const taps = new TapWatch();
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
@@ -1052,8 +1054,38 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tellFace();
   }
 
+  /**
+   * THE FOCUS ON THE OPEN HAND, TOLD TO THE CORE (kit/addenda/037, rule 4: "the detail strip, wherever a card or
+   * a tool has the focus of a mouse, keys or a controller, on every shape"; `Core.handFocus`). Read off the
+   * controls as last laid, before the steps of each picture (the page's loop) and before each step asked
+   * of a driven page, while a hand stands open: the core lets the fact go itself when the hand closes.
+   * PICK (rule 4 names the mouse's focus and not how it is told from the keys'): the keys' and the
+   * controller's focus is the one the ring stands on, while they were the last device, as the ring is drawn;
+   * the mouse's is the control under its pointer, a dimmed tool too (rule 5), while a pointer was the last
+   * device and the pointer heard last was the mouse's. A finger has no focus: its detail is its rest.
+   */
+  function tellHandFocus(): void {
+    const open = core.state()?.run.overlay ?? null;
+    if (open === null || open.kind !== 'hand' || composed === null) return;
+    const list = controlsNow();
+    let on: Composed['controls'][number] | undefined;
+    if (lastDevice !== 'pointer') {
+      const id = focus.peek(core.screen(), list);
+      on = id === null ? undefined : list.find((c) => c.id === id);
+    } else if (!fingerLast && mouse.at !== null && !mouse.out) {
+      const p = mouse.at;
+      // The inner control wins where two lie over each other, as under a press (`controlAt`).
+      for (let i = list.length - 1; i >= 0 && on === undefined; i--) {
+        const c = list[i]!;
+        if (!c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) on = c;
+      }
+    }
+    core.handFocus(on === undefined ? null : { id: on.id, name: on.name });
+  }
+
   function stepOnce(): void {
     steerAll();
+    tellHandFocus();
     core.step();
   }
 
@@ -1113,6 +1145,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (core.window().touch) core.setRideDevice('touch');
     const p = toCanvas(e);
     const byMouse = e.pointerType === 'mouse';
+    fingerLast = !byMouse;
     if (byMouse) { mouse.at = p; mouse.out = false; }
     // A press of the mouse that steers is the ride's device from the press on (the press of Ride itself, on the route by the mouse alone).
     if (byMouse && mouseSteers()) core.setRideDevice(mouseHolds() ? 'mouse_hold' : 'mouse_point');
@@ -1170,7 +1203,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
   };
   const onPointerMove = (e: PointerEvent): void => {
-    if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; }
+    if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; }
     if (rest === e.pointerId) {
       // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
       // that slides): a finger that leaves its landing, by the stick's dead zone as a tap in a list is told,
@@ -1285,7 +1318,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const ran = underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
       if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !formsOwed && !core.holding(), {
         // The controller is read once per step; the accumulator says how many steps this picture runs.
-        step: (frameS) => { steerAll(); return core.frame(frameS); },
+        step: (frameS) => { steerAll(); tellHandFocus(); return core.frame(frameS); },
         idle: pollPad,
         paint,
         wait: () => { if (stage) finish(stage); },
