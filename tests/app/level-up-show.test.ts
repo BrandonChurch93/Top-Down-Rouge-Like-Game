@@ -236,12 +236,13 @@ describe('the Level Up moment\'s paint, laid in the four Containers', () => {
     }
     expect(() => levelUpShow(layersOf(), frame({ flashing: 'bright' }))).toThrow(/bright/);
   });
-  it('keeps one mesh a part for the life of the Containers, each drawn as added light, and what the mesh holds is the list', () => {
+  it('keeps one mesh a part for the life of the Containers, each drawn as light that only lightens (added; the sparks the lighter of the two), and what the mesh holds is the list', () => {
     const layers = layersOf();
     levelUpShow(layers, frame());
     const first = Object.values(layers).flatMap(meshes);
     expect(first.map((m) => m.label).sort()).toEqual(['pip', 'rays', 'ring', 'sparks', 'sweep']);
-    for (const m of first) expect(m.blendMode).toBe('add');
+    // the sparks alone are not added: where they cross each other the picture takes the lighter, never the sum ("nothing brighter than the words LEVEL UP")
+    for (const m of first) expect(m.blendMode).toBe(m.label === 'sparks' ? 'max' : 'add');
     // the sweep alone is drawn with the glint's picture; the four others share the one picture of the paint
     const pictureOf = (label: string) => first.find((m) => m.label === label)!.texture;
     for (const label of ['rays', 'sparks', 'pip']) expect(pictureOf(label)).toBe(pictureOf('ring'));

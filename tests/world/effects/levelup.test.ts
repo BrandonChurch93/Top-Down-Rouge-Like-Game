@@ -133,12 +133,16 @@ describe('the ring: a wave of light out from the knight', () => {
 });
 
 describe('the sparks: struck at the strike of the words (addendum 044: "the sparks share 0 is the strike")', () => {
-  // The bound of 10:18 AM, kept by the ruling of 11:42 AM: "nothing brighter than the words LEVEL UP". MEASURED on the stills of the film
-  // (assets-src/fx-levelup/film_check.py, the computer, step 18): where sparks cross, the paint adds a third more than one spark alone does
-  // (212 of 255 against 159), and one spark at its whole is already about as bright as the letters' brightest pixel (181). So a spark's
-  // strongest corner leaves room for a half spark more: one and a half of it stays within the paint's whole.
-  it('"nothing brighter than the words LEVEL UP": a spark and a half are within the paint\'s whole', () => {
-    expect(LEVEL_UP.sparks.light * 1.5).toBeLessThanOrEqual(1);
+  // The bound of 10:18 AM, kept by the ruling of 11:42 AM: "nothing brighter than the words LEVEL UP". MEASURED on the stills of the films
+  // (assets-src/fx-levelup/film_check.py, the computer, step 18): drawn as added light, sparks that cross sum, and the picture there stood at
+  // 255, 235, 125 of 255 with the corner at 0.6 (the letters' brightest pixel 181 by its brightness). So the sparks are not added: where they
+  // lie the picture takes the lighter of the two and never the sum (tests/app/level-up-show.test.ts), and one spark at its strongest is no
+  // brighter than the letters' gold.
+  it('"nothing brighter than the words LEVEL UP": a spark at its strongest is no brighter than the letters\' gold', () => {
+    const bright = (c: number): number => 0.2126 * ((c >> 16) & 255) + 0.7152 * ((c >> 8) & 255) + 0.0722 * (c & 255);
+    expect(LEVEL_UP.sparks.light * bright(LEVEL_UP_PALEST)).toBeLessThanOrEqual(bright(LEVEL_UP_GOLD));
+    // and it is the look the lead ruled on the sheet of 11:42 AM: not dimmed under it
+    expect(LEVEL_UP.sparks.light).toBeGreaterThanOrEqual(0.9);
   });
   const N = 40;
   const VERTS = 7;
