@@ -1,7 +1,7 @@
 // A hit on the Skull-Banner Warchief while the standard is in his fist (../carried.ts, layCarried): the keys of
 // one card's tell and strike, each drawn with no hit, hit with the player's `flashing` on, and hit with it reduced,
 // the body alone on the strips' flat ground through his own painter (the page's strip, as hit.mjs draws).
-//   node src/world/bodies/big/dev/carried-hit.mjs --card "Banner Roar" --px 102.9
+//   node src/world/bodies/big/dev/carried-hit.mjs --card W2 --px 102.9
 //   --card "<name>"   the card, by the name the page's moments say it (`<name>, tell 1`); without it the names are printed
 //   --px <n>          the pixels a L the strip is drawn at: the wide window's, read from a FACTS file of still.mjs
 //   --zoom 2          each pixel that many times (2 where none is given)
