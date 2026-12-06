@@ -122,7 +122,7 @@ describe('the knight\'s fall at his death, eased', () => {
       }
       before = b;
     }
-    expect(body(Math.ceil(top))).toBeCloseTo(full, 6);
+    expect(body(top)).toBeCloseTo(full, 9);
     for (const key of [...rig.rear, rig.halt[0]!]) expect(seen, key).toContain(key);
   });
 
