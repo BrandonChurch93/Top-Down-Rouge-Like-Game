@@ -1157,3 +1157,29 @@ export function trackGhost(land?: string): number {
   const own = typeof land === 'string' && Object.prototype.hasOwnProperty.call(TRACK.ghostOf, land) ? TRACK.ghostOf[land] : undefined;
   return typeof own === 'number' && own > 0 && own <= 1 ? own : TRACK.ghost;
 }
+
+// THE KNIGHT'S OWN HEALTH BAR UNDER HIS MOUNT (LR10, D44; game-plan/GAME-PLAN-settings.md l.32: "the thin
+// health bar under the mount"; the lead's row of Dec 5, 2026, 4:23 PM MT: "a flag of paintHealth for the
+// knights bar with a look of its own: plain ends, no gold points, the red on a dark groove emptying from the
+// right, no number; whether its edge is dark or pale is your pick"). By code, no picture (field.ts).
+//   `look`: the look of the scene's row of kind `health` that is his (the scene's builder's mail of Dec 5,
+//     2026, 4:58 PM MT: kind health, id 0, look `mount`).
+//   `inGame`: THE LEVER, FALSE: nothing is wired (the lead, Dec 5, 2026, 3:56 AM MT: a sheet each "TO ME
+//     FIRST ...: I look before one is wired into the game"). While false the scene's row is laid as an
+//     enemy's mark, as today; the look is laid where it is asked by hand (the dev lay, the tests). THE ONE
+//     FLAG: true, and the row with the look wears it; its `size` is then half the bar's length (the scene's
+//     to hand).
+//   `fillPt`, `edgePt`, `longPt`: the red's height, the dark edge's breadth and the track's length in points
+//     of the screen, as the plan's HUD layout draws the bar (src/ui/layouts/hud/hud_chest_arrow_upright_phone
+//     .json, "mount health bar track" 33.5 by 5 and "mount health bar fill" 3 high, one point inside it; the
+//     same heights on the iPad's and the phone's on its side). `longPt` sizes nothing on a screen: the
+//     scene hands the length; it is what a point is where no screen hands one.
+//   `groove`, `grooveStrength`: the track's dark of the same layout, rgba(12,9,6,.85).
+//   `top`, `bottom`, `split`: THE HUD'S HEALTH RED, its two flat bands (public/assets/ui/kit/register.json,
+//     `by_code`, `bar.fill.red`), so that his bar under the mount and his bar in the HUD are one red.
+// PICK 70 (the edge DARK, not pale: src/data/ui/kit_parts.json l.424, `made_by_code`: "About 3 pt high: a red
+// rectangle with a dark edge"; the heights in points and the groove's dark from the layout above; the red
+// from the HUD's own fill and not the layout's #c8262a, which no code of the game draws). The numbers are
+// held equal to those files by tests/world/marks/mount-bar.test.ts wherever they are on disk. To undo: the
+// look out of field.ts; the row is laid as an enemy's mark, as it is while the flag is false.
+export const MOUNT_BAR = { look: 'mount', inGame: false as boolean, fillPt: 3, edgePt: 1, longPt: 33.5, groove: 0x0c0906, grooveStrength: 0.85, top: 0xe00c08, bottom: 0xb00806, split: 0.5 } as const;

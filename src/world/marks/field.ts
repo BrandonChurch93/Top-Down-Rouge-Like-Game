@@ -8,6 +8,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { FLAG, frameInfo, lay } from '../index';
+import { MOUNT_BAR } from './numbers';
 
 /** The part of the pack `common` that holds the field's pictures (assets-src/ui-kit/part.json, `part`). */
 export const FIELD_PART = 'ui-kit';
@@ -142,8 +143,11 @@ export const number: WorldPainter = (it, sink) => {
  * The groove is as wide as the whole fill, and lies in the middle of the track from left to right
  * (field.json, `groove_inset_of_track`: left and right equal), so its left end is half the fill's width
  * left of the bar's middle. False where the pack held has no such pictures (nothing is laid).
+ * `look`: with the look of the knight's own bar (numbers.ts, MOUNT_BAR.look) it is that bar, by code, and
+ * `radius` is then half its length (mountBar).
  */
-export function paintHealth(sink: WorldSink, x: number, y: number, radius: number, share: number, alpha = 1): boolean {
+export function paintHealth(sink: WorldSink, x: number, y: number, radius: number, share: number, alpha = 1, look?: string): boolean {
+  if (look === MOUNT_BAR.look) return mountBar(sink, x, y, radius, share, alpha);
   const fill = frameInfo(HEALTH_FRAMES.fill);
   if (!fill || !(radius > 0)) return false;
   const scale = radius / fieldNumbers().unitL;
@@ -151,6 +155,37 @@ export function paintHealth(sink: WorldSink, x: number, y: number, radius: numbe
   const left = Math.min(1, Math.max(0, share));
   if (left > 0) sink.picture(HEALTH_FRAMES.fill, x - (fill.wL * scale) / 2, y, fill.wL * scale * left, fill.hL * scale, 0, WHITE, alpha, fill.ax, fill.ay);
   lay(sink, HEALTH_FRAMES.rim, x, y, scale, false, 0, WHITE, alpha);
+  return true;
+}
+
+/**
+ * THE KNIGHT'S OWN BAR UNDER HIS MOUNT (numbers.ts, MOUNT_BAR, PICK 70), with its middle at (x, y) and
+ * `half` half its length in L: plain ends, no picture, no gold, no number. The groove: the whole bar in its
+ * dark, as high as the red and its two edges. The red: the HUD's two bands, the upper on the lower, from the
+ * left end inside the edge, as long as the share left of the length inside the edges; it empties from the
+ * right. Heights in points of the screen; with a device pixel handed, whole pixels (the edge one at least).
+ * With no point handed (a list drawn for no screen) a point is the bar's length over the layout's.
+ * False, and nothing laid, where the length is no length.
+ */
+function mountBar(sink: WorldSink, x: number, y: number, half: number, share: number, alpha: number): boolean {
+  if (!(half > 0)) return false;
+  const B = MOUNT_BAR;
+  const point = sink.pointL && sink.pointL > 0 ? sink.pointL : (2 * half) / B.longPt;
+  const pixel = sink.pixelL && sink.pixelL > 0 ? sink.pixelL : 0;
+  const whole = (high: number): number => (pixel > 0 ? Math.max(1, Math.round(high / pixel)) * pixel : high);
+  const edge = whole(B.edgePt * point);
+  const fill = whole(B.fillPt * point);
+  // The upper band: its share of the red, a whole pixel where pixels are handed (none, where the red is one).
+  const upper = pixel > 0 ? Math.round((fill * B.split) / pixel) * pixel : fill * B.split;
+  sink.add('box', x, y, 2 * half, fill + 2 * edge, 0, B.groove, B.grooveStrength * alpha);
+  const left = Math.min(1, Math.max(0, share));
+  if (!(left > 0)) return true;
+  const long = (2 * half - 2 * edge) * left;
+  if (!(long > 0)) return true;
+  const mid = x - half + edge + long / 2;
+  const top = y - fill / 2;
+  sink.add('box', mid, top + upper / 2, long, upper, 0, B.top, alpha);
+  sink.add('box', mid, top + upper + (fill - upper) / 2, long, fill - upper, 0, B.bottom, alpha);
   return true;
 }
 
@@ -190,5 +225,14 @@ const UNTARGETABLE_STRENGTH = 0.45;
  * that: R39). Registered by `installField` where the pack held has the pictures.
  */
 export const health: WorldPainter = (it, sink) => {
-  paintHealth(sink, it.x, it.y, it.size, it.value, (it.flags & FLAG.untargetable) !== 0 ? UNTARGETABLE_STRENGTH : 1);
+  paintHealthRow(it, sink);
 };
+
+/**
+ * A row of kind `health`, laid. `mount`: whether a row with the look of the knight's own bar wears that look
+ * (numbers.ts, MOUNT_BAR.inGame: false, nothing is wired; the dev lay and the tests ask it by hand). Every
+ * other row, and his while the flag is false, is an enemy's mark as before.
+ */
+export function paintHealthRow(it: WorldItem, sink: WorldSink, mount: boolean = MOUNT_BAR.inGame): void {
+  paintHealth(sink, it.x, it.y, it.size, it.value, (it.flags & FLAG.untargetable) !== 0 ? UNTARGETABLE_STRENGTH : 1, mount ? it.look : undefined);
+}
