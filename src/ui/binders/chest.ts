@@ -945,17 +945,20 @@ export function summaryMoment(state: State, overlay: ChestOverlay): string {
 const SHOW_ORDER: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'calm', 'peak'];
 
 /**
- * A CHEST IS DRAWN THROUGH ITS WHOLE SHOWING OR NOT AT ALL (the lead's ruling of Dec 6, 2026, 7:23 AM MT: "A
- * chest that stands on the calm frame and the summary and is gone at its peak reads as a flicker ...; rule 21
- * and way B are kept, they are judged once a showing and not a frame"; his rule of 8:25 AM MT: "a chest of
- * which the cards cover more than half at any moment of a showing is drawn NOT AT ALL through that showing (the
- * same "whole or not at all")"; and, of the chest that leaves at a file that holds none and comes back on the
- * summary: "there the summary draws none either").
- * A showing is the files from the landing to the summary the flow names (`showMoment`, `summaryMoment`), each
- * bound as this state binds it. The chest has one box through them (`oneChest`). It is not drawn where on this
- * file or on any other of them more than the half of that box lies under what is drawn over it; nor on a file
- * that comes after one that holds no chest (it left there, and leaves once). A file that has not come yet on
- * the page says nothing (the page lays the screen again when it has).
+ * THE CHEST LEAVES ONCE (the lead's ruling of Dec 6, 2026, 8:38 AM MT, which changes his of 7:23 and 8:25 AM:
+ * "(1) THE LANDING AND THE OPENING ALWAYS DRAW THE CHEST; no rule takes it off a file on which no card covers
+ * it. (2) THE RULE READS FORWARD ONLY: from the first file of a showing on which the cards cover MORE than half
+ * of the chest, it is drawn no more in that showing; it leaves once and does not come back").
+ * A showing is the files from the landing to the summary the flow names (`showMoment`, `summaryMoment`), in
+ * the order the show plays them (addendum 030, rule 5), each bound as this state binds it. The chest has one
+ * box through them (`oneChest`). It is not drawn where more than the half of that box lies under what is drawn
+ * over it on this file, or on a file before it; nor on a file that comes after one that holds no chest. A file
+ * that has not come yet on the page says nothing (the page lays the screen again when it has).
+ * IN ONE STEP ("If the binder holds the moment the cards arrive, the chest leaves with them by a fade no longer
+ * than their own move; if it does not, in one step"): what the app gives of the show is the count of the locks
+ * and the gold's share (`ShowAt`), not the cards' move, so the chest is drawn on a file or it is not.
+ * PICK (the ruling names the show's order; a file of the screen that is not of this state's showing, as a test
+ * may bind one, has no place in it): it is judged as the last, after every file of the showing.
  */
 function goneThisShowing(elements: LayoutElement[], stand: LayoutElement, ctx: BindContext): boolean {
   if (halfHidden(elements, stand)) return true;
@@ -964,17 +967,15 @@ function goneThisShowing(elements: LayoutElement[], stand: LayoutElement, ctx: B
   // A chest of a count the data does not name has no peak composed: its showing holds none.
   const parts = SHOW_ORDER.filter((part) => part !== 'peak' || peakOf(overlay) !== undefined);
   const moments = [...new Set([...parts.map((part) => showMoment(part, overlay)), summaryMoment(ctx.state!, overlay)])];
-  let here = -1;
-  let left = -1;
-  for (const [at, moment] of moments.entries()) {
+  for (const moment of moments) {
     const other = ctx.sibling(moment);
     if (other === null) continue;
-    if (other.screen === ctx.file.screen) { here = at; continue; }
+    if (other.screen === ctx.file.screen) return false;
     const rest = structuredClone(other.elements);
     const chest = lay(rest, { ...ctx, file: other });
-    if (chest === null) { if (left < 0) left = at; } else if (halfHidden(rest, chest)) return true;
+    if (chest === null || halfHidden(rest, chest)) return true;
   }
-  return left >= 0 && here > left;
+  return false;
 }
 
 export const bind: Binder = (elements, ctx) => {
