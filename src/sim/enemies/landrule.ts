@@ -349,9 +349,10 @@ export function cinderMeasures(): { radius: number; tell: number; strike: number
  * picture's. Null, and "only ordinary elemental finish plays", when "it is not visible, already capped or
  * the safe route fails" (the cap, the site, the place and the way out are layEffect's).
  * "Not visible" is inView's reading.
- * PICK (l.586, "clipped for terrain before warning"): the contract holds one shape a hazard and no clipped
- * one; the disk is laid whole, and what of it lies in a solid meets no rider (he is never in one). To undo:
- * lay the clipped shape when the contract holds one.
+ * PICK (l.586, "clipped for terrain before warning", names no class of a solid): the disk is laid whole
+ * with the contract's key of the walls (Hazard.clip 'walls'; clip.ts), so it neither hurts nor is shown
+ * past a map's wall or a gate, as the Sapper's blast. To undo: the one line of the key, and another word
+ * of Hazard.clip when the contract holds one.
  */
 export function cinderFall(state: State, ctx: Ctx, host: Host, e: Enemy): Hazard | null {
   if (!carriesCinder(ctx, e)) return null;
@@ -362,7 +363,7 @@ export function cinderFall(state: State, ctx: Ctx, host: Host, e: Enemy): Hazard
   return layEffect(state, ctx, host, e, 'LandRule.CinderFallCap', {
     ownerId: e.id, owner: 'enemies', attack: CINDER_RULE, class: cls, phase: 'tell',
     shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: m.radius }, liveAt, endAt: liveAt + ctx.ticks(m.strike), once: true, raw: host.raw(cls),
-    card: CINDER, own: { hand: PULSE },
+    card: CINDER, clip: 'walls', own: { hand: PULSE },
   });
 }
 
@@ -414,9 +415,10 @@ export function claimBile(state: State, ctx: Ctx, e: Enemy): Hazard | null {
  * PICK (ENEMIES-behaviours.md l.550, "interrupted attacks never deposit", names no interruption): a rush
  * that a solid or a root stopped short of its lane (`blocked`; l.28, "If Root interrupts a travelling
  * strike") was interrupted and leaves none. To undo: the test of `blocked` below.
- * PICK (l.551, "clipped by solids"): the contract holds one shape a hazard and no clipped one; the disk is
- * laid whole, as Cinder Fall's and the Toad's pool are, and what of it lies in a solid meets no rider. To
- * undo: lay the clipped shape when the contract holds one.
+ * PICK (l.551, "clipped by solids", names no class of a solid): the disk is laid whole with the contract's
+ * key of the walls (Hazard.clip 'walls'; clip.ts), as Cinder Fall's and the Toad's pool are, so it neither
+ * hurts nor is shown past a map's wall or a gate. To undo: the one line of the key, and another word of
+ * Hazard.clip when the contract holds one.
  * NOT BUILT: "No contact double-count with the leech" (l.553) beyond the rider's own gate of hits.
  */
 export function leaveBile(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, after: number, blocked: boolean): Hazard | null {
@@ -435,6 +437,7 @@ export function leaveBile(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec,
     // The word of lingering ground (the same rulings): the ring's own disc, from the tick its tell begins
     // (`tellAt`: it is laid before that, "after parent damage ends", l.551). No Hazard.group.
     mark: { kind: 'patch', shape: { kind: 'circle', x: at.x, y: at.y, r: m.radius }, from: tellAt },
+    clip: 'walls',
     own: { hand: BILE_POOL, stays: true },
   });
 }

@@ -9,6 +9,7 @@ import { at, readJson } from '../lib.mjs';
 import { pngBytes } from '../browser.mjs';
 import { SEAM, windowSpecs } from '../playproof.mjs';
 import { windowsOf } from '../../src/core/config.mjs';
+import { SCROLLS } from './views-read.mjs';
 
 /** The names of the game's windows, in the config's order: `formats.game` where it stands, else the keys of `windows`. */
 export function windowNames(cfg = readJson('config/showcase.json')) {
@@ -92,9 +93,96 @@ export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex'
  * `options` are gamePng's (the interface on or off, the alpha of the drawing).
  */
 export async function keepStill(page, file, options = {}) {
-  const bytes = pngBytes(await call(page, 'gamePng', options));
-  const size = pngSize(bytes);
+  const { png, ...still } = await stillBytes(page, options);
   mkdirSync(dirname(at(file)), { recursive: true });
-  writeFileSync(at(file), bytes);
-  return { file, bytes: bytes.length, sha256: sha256(bytes), ...size };
+  writeFileSync(at(file), png);
+  return { file, ...still };
 }
+
+/**
+ * One picture of the game as it stands, as the bytes of a PNG and written nowhere: { png, bytes, sha256,
+ * width, height }. For a clip, whose pictures go to the encoder as they come (tools/views.mjs, writeClip).
+ */
+export async function stillBytes(page, options = {}) {
+  const png = pngBytes(await call(page, 'gamePng', options));
+  return { png, bytes: png.length, sha256: sha256(png), ...pngSize(png) };
+}
+
+// A still with its list turned to its end (the lead's row for T53, Dec 6, 2026, 8:51 AM MT). The list is moved
+// as a player's mouse wheel moves it (src/app/game.ts, onWheel: the list under the pointer), and nothing of the
+// game is set from outside.
+// PICK (the contract's Game says nowhere which lists a screen holds or where they lie: src/contracts/game.ts;
+// the plan names no place for the wheel): the wheel is turned at the window's MIDDLE, one window's height a
+// turn, so no place and no length is typed here. A screen whose list lies elsewhere is refused by name. To
+// undo: a door of the page that names its lists and their boxes, and the wheel is turned over each.
+
+/** The words a still may ask of its list: the views' own list (tools/lib/views-read.mjs), given on from here. */
+export { SCROLLS };
+/** The most turns of the wheel before a list is called one that never stands still: a bound of this tool, no number of the game. */
+export const TURNS_MOST = 32;
+/** How long the page is given to hear one turn of the wheel, in milliseconds: a wait of this tool. */
+const WHEEL_HEARD_MS = 5000;
+
+/**
+ * The hand that turns a real page's wheel: `picture()` names the picture as it stands (the sha256 of the
+ * game's own PNG), `turn(way)` turns one window's height down (1) or up (-1) at the window's middle and comes
+ * back when the page has heard the wheel.
+ * @param {{ mouse: { move(x: number, y: number): Promise<unknown>, wheel(dx: number, dy: number): Promise<unknown> }, evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
+ * @param {{ name: string, width: number, height: number }} window
+ * @param {(() => Promise<string>) | Record<string, unknown>} [picture] another way to name the picture, or gamePng's options
+ */
+export function wheelHand(page, window, picture = {}) {
+  const [x, y] = [window.width / 2, window.height / 2];
+  const named = typeof picture === 'function' ? picture : async () => sha256(pngBytes(await call(page, 'gamePng', picture)));
+  return {
+    picture: named,
+    turn: async (way) => {
+      // The page's own listener is on its canvas; this one, on the window, hears the same turn after it.
+      await page.evaluate(() => { window.__wheelHeard = new Promise((heard) => window.addEventListener('wheel', () => heard(true), { once: true })); });
+      await page.mouse.move(x, y);
+      await page.mouse.wheel(0, way * window.height);
+      const heard = await page.evaluate((ms) => Promise.race([window.__wheelHeard, new Promise((late) => setTimeout(() => late(false), ms))]), WHEEL_HEARD_MS);
+      if (heard !== true) throw new Error(`the wheel never reached the page of the window ${window.name} (turned at its middle, ${x} by ${y})`);
+    },
+  };
+}
+
+/**
+ * Turn the list under the hand to its end: down, a turn at a time, until a turn leaves the picture as it was.
+ * Gives { first, end, turns }: the picture before, the picture at the end, and the turns that moved it.
+ * Throws where the first turn moves nothing (no list there, or one that is whole in its box) and where the
+ * picture still moves after `most` turns.
+ * @param {{ picture(): Promise<string>, turn(way: number): Promise<void> }} hand
+ */
+export async function turnToEnd(hand, most = TURNS_MOST) {
+  const first = await hand.picture();
+  let end = first;
+  for (let turns = 0; turns < most; turns++) {
+    await hand.turn(1);
+    const now = await hand.picture();
+    if (now === end) {
+      if (turns === 0) throw new Error('no list under the window\'s middle moved when the wheel was turned: the view asks a list at its end, and the screen that stands holds none there, or one that is whole in its box');
+      return { first, end, turns };
+    }
+    end = now;
+  }
+  throw new Error(`the picture still moves after ${most} turns of the wheel: this is no list that comes to an end`);
+}
+
+/**
+ * Turn the list back to where it stood before turnToEnd: as many turns up, and the picture must be the first
+ * one again, so that the still after this one is not a turned one unsaid.
+ * @param {{ picture(): Promise<string>, turn(way: number): Promise<void> }} hand
+ * @param {{ first: string, turns: number }} turned
+ */
+export async function turnBack(hand, turned) {
+  for (let k = 0; k < turned.turns; k++) await hand.turn(-1);
+  const now = await hand.picture();
+  if (now !== turned.first) throw new Error(`the list did not come back to where it stood: after ${turned.turns} turns up the picture is ${now.slice(0, 12)}, and it was ${turned.first.slice(0, 12)} before the list was turned`);
+}
+
+/** A still's record in words, where its list was turned: how far, in how many turns, and the picture it was before. */
+export const turnedWords = (r) => (typeof r.scroll === 'string' ? `; its list turned to its ${r.scroll} by ${r.turns} ${r.turns === 1 ? 'turn' : 'turns'} of the wheel at the window's middle (the picture before the wheel: sha256 ${String(r.plainSha256).slice(0, 12)})` : '');
+
+/** A still's record in words, where it stands some calls of the loop after its ride's last step: how many, and the picture of the step itself it was held against. */
+export const afterEndSaid = (r) => (Number.isInteger(r.afterEnd) ? `; ${r.afterEnd} ${r.afterEnd === 1 ? 'call' : 'calls'} of the loop after the ride's last step, in the death moment${typeof r.endSha256 === 'string' ? ` (the picture of the step itself is another: sha256 ${r.endSha256.slice(0, 12)})` : ''}` : '');

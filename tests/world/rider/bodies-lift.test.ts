@@ -25,13 +25,16 @@ const PAINT_ALPHA = 127;
  */
 const NEAR_L = 1.5;
 
-interface Frame { name: string; file: string }
+interface Frame { name: string; file: string; of?: string[] }
 interface Part { frames: Frame[] }
 interface Lift { approved: string; keys: Record<string, { sha256: string }> }
 interface Quarrel { keys: Record<string, { changed: string[] }> }
 const json = <T>(rel: string): T => JSON.parse(readFileSync(join(ROOT, DIR, rel), 'utf8')) as T;
 const sha256 = (rel: string): string => createHash('sha256').update(readFileSync(join(ROOT, DIR, rel))).digest('hex');
-const keys = (): string[] => json<Part>('part.json').frames.filter((f) => f.file.startsWith('keys/')).map((f) => f.name).sort();
+// A key of the part: the frame whose baked picture is made of keys/<key>.png (the bake of Dec 6, 2026: the frame's
+// file is baked/<key>.png and `of` names the key's own picture first; bodies-baked.test.ts holds that). The lift
+// is of the key's own picture under keys/, which the bake does not touch.
+const keys = (): string[] => json<Part>('part.json').frames.filter((f) => f.of?.[0] === `keys/${f.name}.png`).map((f) => f.name).sort();
 
 /** The mean CIE lightness (0 to 100) of a picture's paint. */
 const lightness = (rel: string): number => {

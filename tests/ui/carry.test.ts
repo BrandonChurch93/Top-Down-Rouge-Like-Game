@@ -2,6 +2,8 @@
 // research/round7/compose/layouts/. Where the source is checked out, a copy that differs fails here; where
 // it is not (a sparse clone without research/), the comparison is skipped by name and the copies are still
 // held against their own manifest.
+// One thing a copy may hold that its source does not: a value CARRY.json names under `fills`, laid by the carry
+// where the planning's file leaves a blank of the data's words open (tests/ui/carried-blanks.test.ts).
 // Two lists name the copies: CARRY.json with MANIFEST.json (the screens of Phase 1, src/ui/carry-layouts.mjs)
 // and a file a screen in src/ui/carry/ (src/ui/carry-screen.mjs), so that a new screen joins by its own
 // files alone.
@@ -17,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import carry from '../../src/ui/layouts/CARRY.json';
 import manifest from '../../src/ui/layouts/MANIFEST.json';
-import { buildMoments, buildNames, carriedNames } from '../../src/ui/carry-layouts.mjs';
+import { buildMoments, buildNames, carriedNames, filled } from '../../src/ui/carry-layouts.mjs';
 import { BUILD, BUILT, NOT_APPROVED, PLANNING, SOURCE, fromOf, listMoments, partsOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
 import { hasLayout, layoutMoments } from '../../src/ui/layouts';
 import type { Family } from '../../src/ui/window-rule';
@@ -26,7 +28,9 @@ import { patience } from './fit/patience';
 const here = (path: string): URL => new URL(`../../${path}`, import.meta.url);
 const COPIES = 'src/ui/layouts';
 const sha = (path: string): string => createHash('sha256').update(readFileSync(here(path))).digest('hex');
-type Sums = Record<string, { sha256: string; bytes: number; notApproved?: true }>;
+type Sums = Record<string, { sha256: string; bytes: number; notApproved?: true; filled?: true }>;
+/** The sha256 of what the carry lays for a name from the planning's file: the file itself, or with the values CARRY.json's `fills` name laid (tests/ui/carried-blanks.test.ts holds what a fill may change). */
+const laidSha = (name: string): string => createHash('sha256').update((filled as (name: string, bytes: Buffer) => Buffer)(name, readFileSync(here(`${SOURCE}/${name}`)))).digest('hex');
 const lists: { screen: string; moments: string[]; build?: { source: string; moments: string[] }; files: Sums }[] = screenLists();
 const root = fileURLToPath(new URL('../../', import.meta.url));
 /** The folders the carry never writes in (the lead, Dec 3, 7:12 AM MT). */
@@ -78,7 +82,7 @@ describe('the carried layouts', () => {
     for (const name of names) {
       const from = sums[name]!.notApproved === true ? BUILD : SOURCE;
       expect(existsSync(here(`${from}/${name}`)), `${name} is in the source ${from}`).toBe(true);
-      expect(sha(`${COPIES}/${name}`), name).toBe(sha(`${from}/${name}`));
+      expect(sha(`${COPIES}/${name}`), name).toBe(from === SOURCE ? laidSha(name) : sha(`${from}/${name}`));
     }
   }, CARRY_MS);
   it('a copy of the build\'s own source is named not approved by file, its moment\'s name says so, and no other copy is', () => {
@@ -113,7 +117,7 @@ describe('the carried layouts', () => {
     expect(offered.length).toBeGreaterThan(0);
     for (const name of offered.filter((n) => existsSync(here(`${SOURCE}/${n}`)) && names.includes(n))) {
       expect(sums[name]!.notApproved, name).toBeUndefined();
-      expect(sha(`${COPIES}/${name}`), name).toBe(sha(`${SOURCE}/${name}`));
+      expect(sha(`${COPIES}/${name}`), name).toBe(laidSha(name));
     }
   }, patience('carryBothSources'));
   const git = existsSync(here('.git'));

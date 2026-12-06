@@ -2,6 +2,183 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 46, Dec 6, 2026, 12:06 PM MT: an elite's children keep their card's grace and pay nothing (code 3dc0187a, over the T53 hand-in e192410b)
+
+THE FAULT (found by my own probe on e192410b's code, mailed to the lead 11:48 AM; the lead's YES 11:54 AM; D's yes for his key 11:49 AM).
+On the real loop a child born of an elite's summoning card was a plain regular with a `parent`: its kill by
+the module's own word laid an experience gem, and it touched after the arrival's grace (arrival_grace_s) and
+not after its card's (childGrace_s). The plan: game-plan/ENEMIES-elites.md l.21 ("Fodder, Walk, 0.60 s
+`ChildGrace`, zero experience, zero gold, zero chest"), l.77 (the Houndmaster keeps both). The cap (LiveAdds)
+held before and holds now.
+
+WHAT THE SHA HOLDS OVER e192410b
+- 6780290c (red first): tests/sim/enemies/elites/children-loop.test.ts, new; tests/sim/enemies/elites/real-loop.ts,
+  new (the ride of sixteen-loop.test.ts cut out as it stood, so that two files ride the same rider);
+  sixteen-loop.test.ts imports it (65 tests, unchanged in what they hold).
+- 3dc0187a (the cure): src/sim/enemies/elites/play.ts, the births: each child gets `ai.summon = { by, graceUntil }`
+  as summoner.ts `bear` writes it, `contact = false`, its own cards' cooldowns raised to the grace's end; the grace is
+  the card's childGrace_s read by name. src/sim/enemies/elites/cards.ts: the text of the "waits" line (the grace and
+  the no pay are built; the child's class and gait still wait). children-loop.test.ts: the caster's death in two halves.
+
+MEASURED, alone, on 3dc0187a (nothing beside any run; free disk 5.0 GB):
+- npx tsc --noEmit: 0.
+- the folder tests/sim/enemies/elites at the view's start 0.75: 53 files, 2,668 passed, 0 failed, 1 skipped (34 s).
+- the same at 1.00 (overlay on src/data/settings.json, put back, committed nowhere): 53 files, 2,666 passed, 0 failed, 1 skipped (35 s).
+- the list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock): 248 files,
+  5,928 passed, 0 failed, 1 skipped (232 s). npm run build: 0.
+- tests/world/marks + tests/sim/integration/stored-rides.test.ts: 65 files, 1,799 passed, 0 failed (81 s): no stored
+  ride of those two turned by the cure.
+- children-loop.test.ts alone: 50 passed (12 s). THE BITE: with play.ts and cards.ts of e192410b (the cure stashed):
+  25 failed, 25 passed (the 24 rides of the grace and the pay, and the last case that reads them).
+- red first, on 6780290c: 24 failed, 1 passed (the test as first written, 25 cases).
+NOT RUN: the whole npm test (the lead's rule of Dec 6); tests/bots, tests/sim/loop, tests/app, tests/scenes, the film,
+the page check. A stored ride outside the two folders above that meets a summoning elite's child MAY turn (D: "a ride
+with a summoning elite moves by it"): UNKNOWN, not measured here.
+
+WHAT children-loop.test.ts HOLDS (each of the six summoners, plain and veteran, both seeds of the integration bed)
+- the grace: for childGrace_s from the tick a child is first seen: `contact` false, no riderHit from it, no attackBeat of it;
+  and a child of the ride touches later;
+- no pay: the kill of a child leaves gems, coins, pickups and chests as they were; a wave's regular lays a gem beside it;
+- the cap: never more living children of his than liveAdds;
+- his death, (a): killed a tick into the tell of his first call, no child is born for tell + strike + a second;
+- his death, (b): killed with children risen: no new child for that length, the risen stay unless the knight killed them,
+  an orphan's kill lays nothing; the last case holds that each of the six had one such ride at least.
+
+A CHANGE OF THE TEST BETWEEN RED AND GREEN, said plainly. The red test asked of every ride a SECOND call with children of
+the first alive, and killed the elite in that tell. With the cure 24 of 25 were green and one was red: Coven Mire-Witch,
+plain, LA3.2, seed 20261203, "he is on the field until he calls again (tick 3507)". MEASURED by probe (STATED until a
+test holds it): from about tick 300 the test's rider stands at (9.11, 0.19): his circle's steering points along
+(0.264, 0.964), square into the log of the level (solid 3, a capsule about (9.84, 0.88), radius 0.5; his centre is his
+body's radius off it). The Mire-Witch stands 0.07 L from him, her children are dead by tick 600, her Drowned Toll finds
+no site clear of the rider and only rallies, and his own weapons kill her on tick 3378. No rule is broken: a rider who
+steers square into a log stands. It is the test's rider (my PICK) who waits there, not a fault of the game. I did not
+change the rider (sixteen-loop rides him as handed in) and I tuned nothing: the death is now held in its two halves on
+rides that do not need a second call. NOT HELD: the two halves joined on one ride.
+
+PICKS: 1 new, src/sim/enemies/elites/play.ts (the births): the Summoner's key on an elite's child, its touch off for
+the birth's tick, its cards held to the grace's end (ENEMIES-elites.md l.21; ENEMIES-behaviours.md l.369; D's yes).
+Standing: 83 PICK lines of src/ before it and the test's rider (now in tests/sim/enemies/elites/real-loop.ts).
+KNOWN DIFFERENCE, left by the lead's word (11:54 AM): the Houndmaster's hounds are born of the roster's class (Light)
+where l.77 says Fodder; D's row after T53 (his agent/enemies-t54 94feaed4 gives the host a class word; mine to pass
+it in play.ts then, red first). MANIFEST not moved.
+
+
+## The bite's second red: the plain Brimstone Warlock against a knight who stands (Dec 6, 2026, 11:44 AM MT)
+
+My own row, named to the lead at 11:43 AM. MEASURED in scratch on fdcecfda's tree (a probe file beside sixteen-loop.test.ts, removed, tree clean; LA6.2; both seeds of the bed, the knight standing and riding; no test holds it):
+- STANDING, both seeds alike: he plays Tri-Orb Barrage once (three orbs, each told and live) and Cinder Muster once (three rings told, one strike), all before tick 420; by the sample of tick 720 he stands 0.00 L from the knight and from there to his death no card of his begins. The knight's own weapons kill him (tick 2583 by greatsword on the first seed, tick 4267 by fireball on the second). That is why the bite's red reads "a thing of his is live on the ground: false": after both cards had told nothing more of his was laid.
+- WHY, by the plan's own lines: Tri-Orb Barrage begins with the "Rider within 2.20 to 5.20 L" (ENEMIES-elites.md l.404), Cinder Muster needs a site "1.10 L around his hovering robes (each at least 1.50 L from rider" (l.415), and his class words name no band to hold (l.397, against l.331 of the Blizzard Caller, who has one). At 0.00 L neither card may begin; his touch is his Hit (ENEMIES-behaviours.md l.27). The case of row O681, ruled off. NO RULE BROKEN that I can name; no cure.
+- RIDING (the test's rider), for the measure beside it: 20 orbs of the Barrage told and 6 Musters struck on the first seed, 18 and 2 on the second, within his slot's time; he stays 3.8 to 6.6 L from the knight at the samples and is not killed.
+NOT MEASURED: the veteran; any other elite standing beyond the Scarab-Guard (the block of 9:59 AM).
+
+## THE T53 HAND-IN, SECOND SHA: the sixteen ride each seed of the bed (Dec 6, 2026, 11:31 AM MT)
+
+WHY A SECOND SHA: the first hand-in (33f5752f, code a34f89fb, the block below) said of the sixteen "one seed"; my named next pick in that mail was the second seed. A file of mine changed, so a new sha: this one REPLACES a34f89fb for T53 and holds all of it.
+THE CODE SHA: agent/elites fdcecfda45112bdacb8a20769098b0d45a7f36aa = 33f5752f and one commit that changes tests/sim/enemies/elites/sixteen-loop.test.ts alone (12 lines in, 12 out): each of the 32 cases now rides on every seed of the integration bed (BED_SEEDS, two of them, read by name), 64 rides and the data's case, 65 tests. No file of src/; no hash moves; MANIFEST not moved. This block's commit comes over it and changes this file alone.
+
+MEASURED alone on exactly fdcecfda, 11:25 to 11:31 AM, nothing beside any run:
+- the file alone: 65 passed, 0 failed (17 s). NO CARD FAILED TO BEGIN: 64 of 64 rides, both cards each.
+- THAT IT BITES on both seeds: the knight made to stand (scratch, put back, tree clean): 4 failed, 61 passed (the plain Scarab-Guard off the field with Horn-Toss Fissure not begun, on tick 2440 on the first seed and on tick 4422 on the second; the plain Brimstone Warlock with nothing of his live after both told, on both seeds).
+- tsc --noEmit: exit 0.
+- tests/sim/enemies/elites at 0.75: 52 files, 2,618 passed, 0 failed, 1 skipped (30 s); at 1.00 (overlay put back): 52 files, 2,616 / 0 / 1 (31 s).
+- the quick list: 247 files, 5,878 passed, 0 failed, 1 skipped (224 s).
+- npm run build: exit 0.
+NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture, the stored rides; a seed beyond the bed's two.
+PICKS: as the first sha (the test's rider on a circle); none new.
+Disk 5.0 GB free.
+
+## THE T53 HAND-IN: ELITES 44 and 45 over main 7e5612b0, one sha (Dec 6, 2026, 11:23 AM MT)
+
+THE CODE SHA: agent/elites a34f89fb6909c0b3e7419912a55f1692a6cd6d71 = my head 62ba7afe with main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (round T52, the lead's landing notice of 11:16 AM) merged in: a merge, no rebase, no force, no clash. This block's commit comes over it and changes this file alone.
+WHAT IT HOLDS OVER MAIN (MEASURED by `git diff --stat origin/main a34f89fb`): three files, 542 lines added, none taken: tests/sim/enemies/elites/glyph-loop.test.ts (ELITES 44, 3 tests), tests/sim/enemies/elites/sixteen-loop.test.ts (ELITES 45, 33 tests), and this report. No file of src/; no hash moves; MANIFEST not moved (equal to main's).
+
+MEASURED alone on exactly a34f89fb, 11:17 to 11:23 AM, nothing beside any run:
+- tsc --noEmit: exit 0 (12 s).
+- tests/sim/enemies/elites at the data's field_zoom_start 0.75: 52 files, 2,586 passed, 0 failed, 1 skipped (29 s); with the start laid 1.00 (overlay put back, tree clean): 52 files, 2,584 / 0 / 1 (28 s).
+- the quick list (tests/sim/enemies, tests/sim/contract, tests/sim/rider/walls-clip.test.ts, tests/sim/boss/elites-t0.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts): 247 files, 5,846 passed, 0 failed, 1 skipped (223 s).
+- npm run build: exit 0.
+NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture, the stored rides; the two new files each alone on this head (they rode in the folder at both views); a second seed of the sixteen.
+PICKS: 1 new since T52, in sixteen-loop.test.ts: the test's rider on a circle (the lead's YES of 9:58 AM). Nothing of work/PICKS.md written.
+CLOSED SINCE ELITES 45: the plain Scarab-Guard against a knight who stands (the block below; the lead, 10:03 AM: "CLOSED, no rule broken"); `eliteArrived.veteran` is the enemies builder's row for T53 (the lead, 10:03 AM), nothing of it here: sixteen-loop.test.ts holds no expectation of that word either way, so his cure turns nothing of mine.
+I wrote the number 042 for the rise of the results screens nowhere (searched my folders and this report).
+Disk 5.1 GB free; gc.auto 0 and maintenance.auto false in my clone.
+
+## What took the plain Scarab-Guard off against a knight who stands (Dec 6, 2026, 9:59 AM MT)
+
+Asked by the lead at 9:58 AM ("MEASURE what took him off (one seed is enough), one line; a cure only if a rule is broken"). MEASURED in scratch on 38822155's tree (a probe file beside sixteen-loop.test.ts with its knight made to stand, removed, tree clean; one seed, BED_SEEDS[0]; LA4.1; no test holds it):
+- THE KNIGHT'S OWN WEAPONS KILLED HIM: `enemyKilled` on tick 2440, weapon fireball, credit true. The `enemyHit`s on him from his arrival to there sum to his whole health (942.5 of 942.5): longbow 427.7 in 32 hits, blight_curse 274.9 in 21, greatsword 173.2 in 34 and 38.2 more by its status in 395, fireball 28.6 in 3. The knight's health is kept whole by the test and its every-tick rider takes the rewards offered, so the knight who stands still grows and strikes.
+- WHY NO Horn-Toss Fissure: he told Obsidian Lance-Charge on tick 114 and the land's Sand Ridges on tick 207, and from the sample of tick 480 to his death he stood 0.00 L from the knight (the samples every 240 ticks), below the card's least range: the case of row O681, ruled off (`switches.backOffToLeastRange` false; ENEMIES-elites.md l.331, ENEMIES-behaviours.md l.238, l.27).
+- NO RULE BROKEN that I can name, so no cure. NOT MEASURED: a second seed, the veteran, any other elite against a knight who stands.
+
+## ELITES 45, for T53: the sixteen named elites on the real loop, held by a test (Dec 6, 2026, 9:53 AM MT)
+
+THE ROW: the mapper's OWED list (rev 147, agent/phase2-map 2b65831a) holds no open row of mine that waits on nothing (O1489, O1490, O1739, O1595 are in main fe55e8f6; O1762 is 80df9fee, in trial/t52), said to the lead and the mapper at 9:36 AM; my pick, and the lead's yes of 9:37 AM MT: "the sixteen named elites on the real loop, held by a test, a new file only over ELITES 44; a card that never begins there mailed in one line, no rule tuned".
+THE CODE SHA: agent/elites 388221552920f804e4c078fad44545b00c08f44f = ELITES 44 (f3b0f721) and ONE new file, tests/sim/enemies/elites/sixteen-loop.test.ts (33 tests, 255 lines). No file of src/ is touched; no hash moves; MANIFEST not moved. This block's commit comes over it and changes this file alone.
+
+WHAT THE NEW FILE HOLDS, of each of the sixteen, plain and in his veteran's trim (the real loop and the real modules, createSim and buildModules; his slot made due on the first tick by the loop's own word, the director bringing him and then the level's regulars by its own hand):
+- a level of his own land brings him: one before `elite_veteran_from_level` for the plain elite, one from it on for the veteran, and the cards he holds are that trim's;
+- against a knight who rides, each of his two cards says its tell within the time his slot would have taken to fall due;
+- on every tick to there: his place is a number; every thing on the ground with his number that the hand laid names one of his two cards; every other thing with his number is the module's for a land's rule one of his cards lays or follows (the rest of its site, or the Fae Glamour's own); every tell said in his name is of his cards or of such a rule; the ride has not ended;
+- killed by the module's own word with a thing of his live, he is gone on that tick, his death is said once in the next step, and for a second nothing with his number is on the ground but what carries `own.stays`; no card of his begins after him.
+It does NOT hold: how often a card begins, how it reads on the page, a whole level's ride, a second seed, his children after him, a knight who stands, or the director's word `eliteArrived.veteran`.
+
+MEASURED alone, 9:37 to 9:52 AM:
+- the file alone on 38822155's tree: 33 passed, 0 failed (10.5 s). THAT IT BITES: with the knight made to stand (scratch edit of the test's `inputs`, put back, tree clean): 2 failed, 31 passed (the plain Scarab-Guard on LA4.1: he was off the field at tick 2440 with Obsidian Lance-Charge and Sand Ridges begun and Horn-Toss Fissure not; the plain Brimstone Warlock on LA6.2: nothing of his live on the ground after both told). Run twice (the second at 9:53 AM), the same two reds.
+- on exactly 38822155: tsc exit 0; tests/sim/enemies/elites at 0.75: 52 files, 2,586 passed, 0 failed, 1 skipped (32 s); at 1.00 (overlay put back): 52 files, 2,584 / 0 / 1 (31 s); the quick list: 246 files, 5,828 / 0 / 1 (272 s); npm run build exit 0.
+- NO CARD FAILED TO BEGIN under the rider who rides: 32 of 32 cases, both cards each, one seed (BED_SEEDS[0]), the data's 0.75 view.
+NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture; the new file on trial/t52's head; the new file alone at 1.00 (it rode in the folder there).
+STATED (my scratch probes, no test holds them): the levels the test finds are, plain, LA1.1 Captain, LA1.2 Houndmaster, LA2.1 Wolf, LA2.2 Witch, LA3.1 Troll, LA3.2 Mire-Witch, LA4.1 Scarab-Guard, LA4.2 Sun-Priestess, LA5.1 Jarl, LA5.2 Blizzard Caller, LA6.1 Dread Champion, LA6.2 Warlock, LA7.1 Huntsman, LA7.2 Countess, LA8.1 Judicator, LA8.2 Chime Caller, and each veteran on his land's level 6; with no regulars on the field the four rallies (Shield-Wall Rally, Pack Snarl, Solar Standard, Harmonic Cadence) never begin, there being no body to rally, which is why the test rides with the regulars.
+
+KNOWN, NOT MINE, said and not cured:
+- the director sends no `eliteArrived.veteran` (src/sim/director/index.ts l.972; the mapper's rows O450 and O651): absent on all 16 veteran arrivals of this file's rides (MEASURED in scratch; the file holds no expectation of it, either way). The hand reads the trim off the level's number, so the veteran's cards are his all the same (held).
+- against a knight who STANDS (row O681, ruled) the plain Scarab-Guard is off the field (tick 2440) before his Horn-Toss Fissure has begun (the bite above; one seed). UNKNOWN: what took him off (I did not read it; the knight's own weapon strikes while he stands).
+
+PICKS: 1 new, in the test: the rider (a circle through his start as wide as the longest range of the elite's two cards, as soak.test.ts rides on its bed; no plan line names a test's rider). Undo: `inputs` of the file.
+Disk 5.2 GB free.
+
+## ELITES 44, for T53: the glyph's word on the real loop, held by a test (Dec 6, 2026, 9:18 AM MT)
+
+THE ROW: mine by my pick, the lead's yes of 9:11 AM MT ("YES, your pick (the real-loop test of the Witch's glyph and the Briar Snags at both views), on your own line until the landing").
+THE CODE SHA: agent/elites 96433acd6e3216146e2a70331b037f65980f59ae = the T52 hand-in 80df9fee, a report commit (b7cbc7b8), and ONE new file, tests/sim/enemies/elites/glyph-loop.test.ts (3 tests). No file of src/ is touched; no hash moves; MANIFEST not moved. This block's commit comes over it and changes this file alone.
+
+WHAT THE NEW FILE HOLDS (the real loop and the real modules, createSim and buildModules; the elite brought by the director's own hand, as field-cleared.test.ts rides):
+- the Elder Briar Witch's Hex-Cross Root Glyph lies with the word 'patch.cross' from the tick its tell began to the tick it is live, on a copy of the disc it slows in (the card's glyphAcross_L, halved), her own thing under no rule of the land; and on every tick of that ride no other hazard on the field says the word;
+- the word is in the state's hash while a glyph lies (in its tell and live): with 'patch' put in the glyph's mark the hash is another, put back it is the same;
+- the Alpha Dire Wolf's Briar Snag, laid by the land's rule, keeps 'patch', and nothing on his field says 'patch.cross'.
+It does NOT hold: that the page paints an X; which checkpoint of which recorded ride moves; a level's whole ride (each case rides to the glyph or the snag and stops).
+
+MEASURED alone, 9:11 to 9:18 AM:
+- the file alone on 96433acd's tree: 3 passed, 0 failed. THAT IT BITES: with the glyph's word put back to 'patch' in cards.ts (scratch, put back, tree clean): 2 failed (each "expected 'patch' to be 'patch.cross'"), 1 passed (the Wolf's).
+- on exactly 96433acd: tsc exit 0; tests/sim/enemies/elites at 0.75: 51 files, 2,553 passed, 0 failed, 1 skipped (29 s); at 1.00 (overlay put back): 51 files, 2,551 / 0 / 1 (29 s); the quick list: 245 files, 5,795 / 0 / 1 (270 s); npm run build exit 0.
+NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture; the new file on trial/t52's head (its imports are of files 80df9fee already read there).
+UNKNOWN: which level of land 2 the Witch's ride is and on which tick her glyph lies (the test finds them and prints neither).
+PICKS: none new.
+
+ALSO THIS HOUR: my own list on the joined head trial/t52 797e7172 (tree 810cb267), mailed to the lead at 9:10 AM: tsc 0; folder 50 files 2,550 / 0 / 1 at 0.75 and 2,548 / 0 / 1 at 1.00; quick list 245 files, 5,810 / 0 / 1 in 325 s (its first run was cut by my own 295 s wrapper with 244 files green and thrown away). One line to the mapper for his row O1762: the writer 7dc866b9 is in 80df9fee and in the joined head.
+Disk 5.1 GB free.
+
+## THE T52 CUT, ELITES 43: the measures on exactly 80df9fee, and one ride of land 2 (Dec 6, 2026, 8:12 AM MT)
+
+THE HAND-IN: agent/elites 80df9fee6166461a379488471e9c8019c6d1f8ea, mailed to the lead at 8:07 AM under "T52 CUT". This block's commit comes after it and changes this file alone; the hand-in stays 80df9fee.
+
+MEASURED alone on exactly 80df9fee, 7:58 to 8:06 AM:
+- tsc --noEmit: exit 0 (13 s).
+- tests/sim/enemies/elites at the data's field_zoom_start 0.75: 50 files, 2,550 passed, 0 failed, 1 skipped (29 s); with the start laid 1.00 (overlay put back, tree clean): 50 files, 2,548 passed, 0 failed, 1 skipped (28 s).
+- the quick list: 244 files, 5,792 passed, 0 failed, 1 skipped (260 s).
+- npm run build: exit 0 (24 s).
+- tests/world/marks and tests/sim/integration/stored-rides.test.ts in one run: 60 files, 1,597 passed, 0 failed (83 s).
+NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture.
+
+ONE RIDE OF LAND 2 ON THE HEAD (after the mail, 8:07 to 8:10 AM; scratch, committed nowhere; one seed, one window, no test holds it):
+- MEASURED: LA2.2, wide, the kept-alive rider, seed 20261202, made by my probe on 80df9fee: 39,434 steps, end clear, 129 checkpoints; the Witch's Crossed Hex-Wands told 40 times in it.
+- MEASURED: played by tools/replay.mjs on 80df9fee: PASS, 129 of 129 checkpoints equal, the end equal.
+- MEASURED: played with the glyph's word put back to 'patch' (one word of cards.ts, scratch, put back, tree clean): FAIL at checkpoint 20 of 129 (step 5918, recorded f57340216f9df024, played 0a19f281e83d35e5), the same 39,434 steps, the same end (clear at tick 38,524) and the same end hash 5c60316d66c071ce. So the word moves the hash of a checkpoint taken while a glyph lies on the ground and not the ride's end, where none lies.
+- MEASURED by my probe at step 5850 and 5900 of that ride: the glyph's hazard in its tell and live, mark kind 'patch.cross', a circle of r 0.45 L.
+- SEEN, two stills by `npm run view` of that ride (wide, steps 5850 and 5900, both PASS; out/work/elites-glyph/, not committed): the page draws; near the rider a pale round disc with an inner ring lies in both, which I read as the glyph; no X is painted (the marks painter's word of 4:53 AM, by the contract builder's mail: "Until its X is painted, 'patch.cross' is laid as a patch"). I did not measure that the disc is at the hazard's place.
+
+MAILED the sha at 8:08 AM: the riders builder, the capture builder, D, the contract builder (low), and the scene builder (high: my rev lands together with his reader of the family, src/scenes/level/model.ts l.4818).
+Disk 5.4 GB free.
+
 ## ELITES 43 over the contract's hand-in 62420992: the head for the T52 cut (Dec 6, 2026, 7:58 AM MT)
 
 The contract builder named his head for the cut at 7:58 AM: origin agent/contract-t52 62420992ce1b7cccd53c4ffcb503878b03b1719c (2d41bd8e + a merge of the marks painter's 2b9ccc01: the KINDS row 'patch.cross', his two readers of the family, his patch.test.ts). Merged into agent/elites over 87923390 with no conflict; it touches no file of mine (src/world/marks/paint.ts, src/world/marks/dev/patch-cast.ts, tests/world/marks/footprints.test.ts, tests/world/marks/patch.test.ts). The head for the cut is this block's commit over that merge: it differs from the merge by this file alone.

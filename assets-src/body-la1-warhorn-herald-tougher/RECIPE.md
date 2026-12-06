@@ -40,6 +40,20 @@ Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (
 
 Why the rounds (the words are `make-prompts.py`'s own, beside each round's rows): the first walk's cloth came out a mid charcoal grey and two of its keys fell under the plan's first gate; the second walk asked the sleeves and trousers as dark as the surcoat. The other six sheets stand from the first round.
 
+## The bake: the dark edge in the key (the lead's word of Dec 6, 2026, 8:59 AM MT; the bodies builder's script, not this folder's)
+
+The lead's ruling of Dec 6, 2026, 12:49 AM MT bakes a body's dark edge into its key; his word of 8:59 AM MT orders it for the four folders of the knight's painter. The script is the bodies builder's `assets-src/body-common/bake.py` as it stands at his `agent/world-bodies-flier` f659d808 (sha256 of the file begins `e64d377a17812326`); it is NOT committed by the knight's painter and this folder's bake lands after that sha. Run from the repo's root:
+
+`python3 assets-src/body-common/bake.py body-la1-warhorn-herald-tougher`
+
+It lays `edge/<key>.png` over `keys/<key>.png` on the key's own canvas into `baked/<key>.png` (23 files), rewrites `part.json` (the word `"edge": "baked"`; each key's frame names `baked/<key>.png` and, under `of`, the two files it is made of; the 23 `edge-` frames are dropped; nothing else moves) and adds the baked files to `marks.json`. `keys/`, `edge/` and `flash/` stay as they are. No take and no key moved.
+
+THE ORDER, when this folder's keys are made anew: `make.py` (it writes the pair of frames again and drops the word), then `python3 assets-src/body-common/bake.py --again body-la1-warhorn-herald-tougher`. If the bodies builder's script moves, the same call bakes again on what lands.
+
+HELD BY `tests/world/rider/bodies-baked.test.ts` (the part says the word; a frame a key and no `edge-` frame; every baked file is its edge over its key, pixel for pixel; where the edge holds no ink the baked file is the key byte for byte; marks.json names each baked file) and by the lines of `bodies-part.test.ts` and `bodies-tougher.test.ts`.
+
+The proof sheets of the bake of all four folders lie in `assets-src/body-la1-brigand-crossbowman/proof/` (its RECIPE.md, the bake).
+
 ## What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
 
 flat or plastic material (the black surcoat and the black banner hold little modelling at the game's size: two flat dark shapes with a pale edge); one thing reads as another (the pale device on the black banner is a few pixels at the game's size and reads as a blot, as the regular's does); does not match the approved picture (the keys' poses are the regular's, not EN8-1's one pose; by the ruling). The plan's two gates hold on all 23 keys. OF THIS SHEET, not of the game: the first pair of the palest place stands on a low wall of the floor; the two places differ by 3.2 of 100 in lightness, land 1's floor being one mid tone on this still.

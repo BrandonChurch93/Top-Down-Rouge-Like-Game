@@ -597,36 +597,36 @@
    {
     "patch": "paving f quiet",
     "worstKey": "gallop-2",
-    "after": 3.4,
+    "after": 3.35,
     "before": 3.14,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.21,
       "after": 3.72,
-      "median": 4.85,
+      "median": 4.87,
       "shareAtPass": 0.97,
       "contourPx": 702,
       "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.27,
-      "after": 3.4,
-      "median": 4.65,
-      "shareAtPass": 0.948,
+      "after": 3.35,
+      "median": 4.66,
+      "shareAtPass": 0.946,
       "contourPx": 709,
       "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.27,
       "after": 3.66,
-      "median": 4.8,
+      "median": 4.83,
       "shareAtPass": 0.971,
       "contourPx": 729,
       "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
-      "before": 3.27,
+      "before": 3.26,
       "after": 3.51,
       "median": 4.66,
       "shareAtPass": 0.958,
@@ -635,32 +635,32 @@
      },
      "gallop-5": {
       "before": 3.14,
-      "after": 3.59,
-      "median": 4.8,
+      "after": 3.6,
+      "median": 4.79,
       "shareAtPass": 0.965,
       "contourPx": 690,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
-      "before": 3.25,
+      "before": 3.22,
       "after": 3.58,
       "median": 4.75,
-      "shareAtPass": 0.967,
+      "shareAtPass": 0.966,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.43,
-      "after": 3.77,
-      "median": 5.04,
-      "shareAtPass": 0.967,
+      "after": 3.75,
+      "median": 5.06,
+      "shareAtPass": 0.964,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.36,
-      "after": 3.69,
-      "median": 5.12,
+      "after": 3.67,
+      "median": 5.13,
       "shareAtPass": 0.972,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
@@ -1669,10 +1669,10 @@
     {
      "patch": "paving f quiet",
      "worstKey": "gallop-2",
-     "after": 3.36,
+     "after": 3.35,
      "before": 3.13,
      "passes": true,
-     "band": 3.36,
+     "band": 3.35,
      "bare": 3.13
     }
    ]
@@ -1719,6 +1719,6 @@
  },
  "madeFrom": {
   "note": "sha256 over the sorted lines `<path> <sha256>` of every file of keys/ and edge/ of both folders and of src/world/rider/rig.json: the rig this was measured on (tests/world/rider/contrast.test.ts holds that it is the rig that stands)",
-  "sha256": "4d03faf255fae4bc8ea7256b153034ac0a6ecabd32a299669b0498eba93d2690"
+  "sha256": "caa5292713e5007458d1733ecae5eee416c13b06c053df8602e58516eaaf6fc5"
  }
 }

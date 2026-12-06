@@ -45,4 +45,7 @@ function tick(f: Fire): void {
   f.own['gust'] = taken as Json;
 }
 
-export const frostHorn: WeaponDef = { id: 'frost_horn', key: 'horn', prefix: 'w', tick };
+export const frostHorn: WeaponDef = {
+  id: 'frost_horn', key: 'horn', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};

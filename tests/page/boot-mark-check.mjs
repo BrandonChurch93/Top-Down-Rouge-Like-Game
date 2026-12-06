@@ -178,18 +178,24 @@ for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) {
   // The three moments, each told by the files that have come and never by a typed second:
   //   page     the page has come, no script yet (the fill as the page's own HTML sets it);
   //   scripts  every script the page names has come and two frames have passed (the boot's lines have run);
-  //   a file   one file more than at `scripts` has come, and two frames have passed.
+  //   a file   one file more than at `scripts` has come AND the fill's box is a pixel wider than at `scripts`, and two
+  //            frames have passed. (Before Dec 6, 2026: one file more alone. MEASURED on main 7e5612b0 with rtt=100:
+  //            the next file was 0.027 in 100 of the line, under a pixel of the bar, and the row below said FAIL in
+  //            three windows of a page whose fill moved rightly. A still is judged by its painted pixels, so the
+  //            later moment is the first that can paint one more.)
   // The fill's every move is kept from the first moment on, for the measure of its longest stand.
   const MOMENTS = [
     ['page', () => { if (document.querySelector('script[type="module"]') === null) return false; const i = document.querySelector('#boot i'); if (i && !window.__bootFills) { window.__bootFills = [{ t: performance.now(), w: i.style.width }]; new MutationObserver(() => window.__bootFills.push({ t: performance.now(), w: i.style.width })).observe(i, { attributes: true, attributeFilter: ['style'] }); } return true; }],
     ['scripts', (own, files) => { const come = performance.getEntriesByType('resource').map((e) => e.name); return come.length > files && own.every((f) => come.some((c) => c.endsWith(`/${f}`))); }],
-    ['a file', (_own, files) => performance.getEntriesByType('resource').length > files],
+    ['a file', (_own, files, wide) => performance.getEntriesByType('resource').length > files && (document.querySelector('#boot i')?.getBoundingClientRect().width ?? 0) >= wide + 1],
   ];
   let files = 0;
+  /** The fill's box at the last still, in the page's px: the next moment's fill is a pixel wider at the least. */
+  let wide = 0;
   for (const [moment, come] of MOMENTS) {
     // the page is read from its head down: its mark stands before its script, so a page whose script is read holds its mark
     const reached = await Promise.race([
-      page.waitForFunction(`document.body !== null && (${come})(${JSON.stringify(OWN)}, ${files})`, null, { timeout: 120_000, polling: 25 }).then(() => true, () => false),
+      page.waitForFunction(`document.body !== null && (${come})(${JSON.stringify(OWN)}, ${files}, ${wide})`, null, { timeout: 120_000, polling: 25 }).then(() => true, () => false),
       stoodP.then(() => false),
     ]);
     if (!reached) { say(false, `${name}: the page stood before the moment "${moment}": the line is too fast for this check (give a slower rate)`); break; }
@@ -204,6 +210,11 @@ for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) {
     const png = await page.screenshot();
     const got = read(png, seen?.name ?? null, shape.px_per_pt);
     files = seen?.files ?? files;
+    // the still is painted AFTER `seen` was read: the fill may have moved between the two (MEASURED Dec 6, 2026, the
+    // sideways phone on 97e6985b: both stills painted the same pixels). So the fill's box is read once more after the
+    // still, and the next moment waits a pixel beyond the wider of the two readings.
+    const after = await page.evaluate(() => document.querySelector('#boot i')?.getBoundingClientRect().width ?? 0).catch(() => 0);
+    wide = Math.max(seen?.fill?.width ?? wide, after);
     if (OUT) writeFileSync(join(OUT, `${name}-${moment.replace(' ', '-')}.png`), png);
     row.stills.push({ sec: moment, ms: Date.now() - from, ...got, seen });
   }
@@ -214,7 +225,7 @@ for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) {
     say(row.stills.every((s) => s.colours > 1), `${name}: no still is one colour (${row.stills.map((s) => `${s.sec}: ${s.colours >= 64 ? '64 or more' : s.colours} colours`).join('; ')})`, 'colours');
     // above nothing from the first file: the page's own share, set by the page's HTML before any script (a sliver: asked of the box, not of the paint)
     say(share(early) > 0 && (early.seen?.fill?.width ?? 0) > 0, `${name}: the fill is above nothing from the first file: set ${early.seen?.set || 'none'} by the page itself, ${(early.seen?.fill?.width ?? 0).toFixed(2)} px wide, ${early.seen?.files ?? 'no'} files come`, 'fill');
-    // two moments a file apart: the fill is wider at the later, as set and as painted
+    // two moments a file and a pixel apart: the fill is wider at the later, as set and as painted
     const [b, c] = [row.stills[1], row.stills[2]];
     say(row.stills.length === 3 && share(b) > share(early) && share(c) > share(b) && b.fill > 0 && c.fill > b.fill, `${name}: the fill moves by bytes, two moments a file apart: ${row.stills.map((st) => `${st.seen?.files ?? 'no'} files come (${(st.ms / 1000).toFixed(1)} s): set ${share(st).toFixed(4)}%, ${st.fill} px of #${FILL}`).join('; ')}`, 'fill');
   }
