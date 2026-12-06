@@ -26,8 +26,10 @@
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
 //   painted()     the last item of the shown body the scene handed its painter (its flags, its hit's tick), the
 //                 word of `flashing` the sink carried, and under `rules` the key its code named for it (`key`,
-//                 and `over`, the rider's key of a body of two layers);
+//                 and `over`, the rider's key of a body of two layers) with the word and the speed it was told
+//                 (`word`, `speed`: the moment's own, as the body's code read them);
 //   flashing(w)   the player's `flashing` set as the settings screen sets it;
+//   calm()        whether Reduce Motion is on in the game as it stands, and the word of `flashing` the last sink carried;
 //   statuses()    what the rules say of the shown body's statuses now (stunned, the statuses it shows, its health).
 //   beside(list)  further big bodies drawn beside the shown one, each by its own painter through the scene's own
 //                 sink, at the place of the shown body's item moved by `dx`, `dy` (L), in the state named: a
@@ -47,7 +49,7 @@ import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } fr
 import { installBodies } from '../../index';
 import { levelLooks } from '../../../../scenes/level/level-looks';
 import { packsToEnter } from './packs';
-import { LINES as BODIES, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
+import { LINES as BODIES, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
 import type { Stand } from '../standard';
 import { partKeys } from '../plan';
@@ -309,9 +311,10 @@ function says(mode: 'off' | 'item' | 'rules'): void {
   paint(LINE.pack, 'enemy', LINE.look, LINE.form, (item, sink) => {
     asked += 1;
     const handed = aimed ? aimFromRules(item) : item;
-    // the key the body's own code names for the item its painter is handed now (BigBody.poseAt, the call the painter itself makes)
-    const named = mode === 'rules' && !ELITE && GIANT.poseAt ? GIANT.poseAt(fromRules(handed), sink.now ?? 0) : null;
-    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : null, over: named?.over?.frame ?? null };
+    // the key the body's own code names for the item its painter is handed now (BigBody.poseAt, or bigPoseAt where it has none: the call the painter itself makes)
+    const told = mode !== 'rules' || ELITE ? null : fromRules(handed);
+    const named = !told ? null : GIANT.poseAt ? GIANT.poseAt(told, sink.now ?? 0) : bigPoseAt(GIANT.clips, told, sink.now ?? 0);
+    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : null, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null };
     painter(handed, sink);
     // under `rules`: a dead boss's part, at its last place with the tick he died (the scene lists it no more)
     if (mode === 'rules' && item.deadAt !== undefined && PART) {
@@ -329,8 +332,13 @@ function says(mode: 'off' | 'item' | 'rules'): void {
 }
 
 /** The last item of the shown body the scene handed its painter, and the word of `flashing` its sink carried: what a still of a state stands on. */
-let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null } | null = null;
+let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null } | null = null;
 const painted = (): typeof last => last;
+
+/** Whether Reduce Motion is on in the game as it stands (src/app/game.ts, reduceMotion: the option, `auto` reading the device), and the word of `flashing` it draws by. */
+function calm(): { reduceMotion: boolean; flashing: string | null } {
+  return { reduceMotion: game.reduceMotion(), flashing: last?.flashing ?? null };
+}
 
 /** The player's `flashing` set as the settings screen sets it (src/app/game.ts, setFlashing); answers the words there are. No rule reads it. */
 function flashing(word: string): string[] {
@@ -518,7 +526,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, pick, info, painted, flashing, statuses, beside, besideEnter,
+  load, says, fight, elite, where, strip, moments, pick, info, painted, flashing, calm, statuses, beside, besideEnter,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };
