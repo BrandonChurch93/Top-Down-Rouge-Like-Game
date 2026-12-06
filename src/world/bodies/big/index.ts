@@ -181,9 +181,8 @@ export interface WaitingLine { readonly look: string; readonly form: string; rea
  */
 export const WAITING: readonly WaitingLine[] = [
   // the Brigand Quarrelmaster left this list on Dec 5, 2026: the pack la1 of main c2535c66 (T48) holds every frame of his part
+  // the Skull-Banner Warchief and his standard left it on Dec 5, 2026: the pack la1 of the T49 trial (06dea629) holds every frame of both parts
   { look: BADGER.look, form: BADGER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
-  { look: WARCHIEF.look, form: WARCHIEF.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
-  { look: STANDARD.look, form: STANDARD.form, why: 'the pack la1 on disk was made before its part stood: it holds none of its frames' },
   { look: FOX.look, form: FOX.form, why: 'the pack la1 on disk was made before his laying code stood: it holds none of his frames' },
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
