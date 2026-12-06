@@ -3,3 +3,6 @@
 
 /** A test of this folder reads the data of the sounds and of the settings: its own time limit, in ms, not vitest's. */
 export const READS_SHOW_DATA_MS = 60_000;
+
+/** A test of this folder that rides the app's core on the real rules: its own time limit, in ms, not vitest's. */
+export const RIDES_REAL_LOOP_MS = 240_000;

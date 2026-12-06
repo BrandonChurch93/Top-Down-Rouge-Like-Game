@@ -130,4 +130,7 @@ function tick(f: Fire): void {
   f.own['quiver'] = quiver as Json;
 }
 
-export const thunderBell: WeaponDef = { id: 'thunder_bell', key: 'bell', prefix: 'w', tick };
+export const thunderBell: WeaponDef = {
+  id: 'thunder_bell', key: 'bell', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'extraCount', 'more.quiverHitShare'],
+};

@@ -8,7 +8,7 @@ import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kin
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { DRAW_TABLE, rowOf, standInCases } from '../../../src/scenes/level/table';
-import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, firsts, madeRun, recorder } from './run';
 
 const ALPHAS = [0, 0.25, 0.5, 1];
 
@@ -47,7 +47,7 @@ describe('the model of a level\'s scene', () => {
       const dev = demoScene(aspectOf(name));
       const model = new SceneModel();
       shown(model, dev);
-      const all = copy(model.list(dev.state, 0.5));
+      const all = firsts(copy(model.list(dev.state, 0.5)));
       // The striking part of a stand-in's body that winds up is laid apart, over the rider (model.ts, winders):
       // one such body is in the demo state, in its strike; its part is no body of its own.
       const parts = all.filter((it) => it.windPart);
@@ -98,7 +98,7 @@ describe('the model of a level\'s scene', () => {
     for (let i = 0; i < 3; i++) model.tick(run.dev.state, run.step());
     const state = run.dev.state;
     // By kind and id; a body's status marks by their look too (a body may carry more than one).
-    const at = (alpha: number): Map<string, DrawItem> => new Map(copy(model.list(state, alpha)).filter((it) => it.line !== true).map((it) => [it.kind === 'status' ? `${it.kind}:${it.id}:${it.look}` : `${it.kind}:${it.id}`, it]));
+    const at = (alpha: number): Map<string, DrawItem> => new Map(firsts(copy(model.list(state, alpha))).filter((it) => it.line !== true).map((it) => [it.kind === 'status' ? `${it.kind}:${it.id}:${it.look}` : `${it.kind}:${it.id}`, it]));
     const zero = at(0);
     const zeroCam = { ...model.camera };
     const one = at(1);
@@ -119,8 +119,8 @@ describe('the model of a level\'s scene', () => {
     expect(zeroCam.x).toBeCloseTo(state.view.x - (r.pos.x - r.prev.x), 12);
     expect(zeroCam.y).toBeCloseTo(state.view.y - (r.pos.y - r.prev.y), 12);
     // An alpha outside 0 to 1 is held to it.
-    expect(copy(model.list(state, -3)).filter((it) => it.line !== true)).toEqual([...zero.values()]);
-    expect(copy(model.list(state, 7)).filter((it) => it.line !== true)).toEqual([...one.values()]);
+    expect(firsts(copy(model.list(state, -3))).filter((it) => it.line !== true)).toEqual([...zero.values()]);
+    expect(firsts(copy(model.list(state, 7))).filter((it) => it.line !== true)).toEqual([...one.values()]);
   });
 
   it('gives the same lists for a replayed sequence of ticks, whatever list() calls came between', () => {

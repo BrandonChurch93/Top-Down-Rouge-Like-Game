@@ -142,13 +142,13 @@ describe('the gate calls them', () => {
   it('reads the host before the build, each step\'s disk after it, and the end before the record', () => {
     expect(at('for (const line of hostWords(hostNotes.first)) note(line);')).toBeLessThan(at("const build = run('build');"));
     expect(at('hostNotes.least = { mb, after: shown };')).toBeGreaterThan(at('function runWords('));
-    expect(at('endWords({ first: hostNotes.first?.freeMb ?? null, least: hostNotes.least, end: hostNotes.end })')).toBeLessThan(at('host: hostNotes }'));
+    expect(at('endWords({ first: hostNotes.first?.freeMb ?? null, least: hostNotes.least, end: hostNotes.end })')).toBeLessThan(at('host: { ...hostNotes, words: tail } }'));
   });
 
   it('says the kind of a red run under the line of the run, and of no run that was not ridden', () => {
-    const m1 = at("say('M1', state,");
+    const m1 = at("say('M1', bound.state,");
     const note = at("if (typeof test.code === 'number' && test.code !== 0) redNote('npm test', test.code, testReport, testRoot, test.out);");
-    const deep = at("say('DEEP', read.state, read.text);");
+    const deep = at("say('DEEP', bound.state,");
     const deepNote = at("if (ran && typeof ran.code === 'number' && ran.code !== 0) redNote(D.command, ran.code, readRecord(D.report)");
     expect(m1).toBeLessThan(note);
     expect(note).toBeLessThan(deep);
@@ -246,5 +246,95 @@ describe('the host of a gate', () => {
     expect(host.endWords({ first: 6976, least: { mb: 2900, after: 'npm run build' }, end: 2950 })).toBe(
       'the host at the end: free disk 2950 MB; 6976 MB in the first minutes; the least seen after a step 2900 MB (after npm run build): UNDER the 3072 MB of the lead\'s rule');
     expect(host.endWords({ first: null, least: null, end: null })).toBe('the host at the end: free disk NOT READ; NOT READ in the first minutes; no step was measured');
+  });
+});
+
+// The lead's ruling of Dec 6, 2026, 3:48 AM MT, on the notes: "NOTES ONLY, with ONE BOUND: an unfit host never
+// turns a step green. A step the host cannot measure truthfully is printed NOT MEASURED ON THIS HOST and
+// counts as not passed in a closing gate; nothing is skipped silently; the host notes stand in the record's
+// last lines." THE STEP NAMED: M1 (and DEEP, by the same reading) read PASS over tests that did not run
+// because the clone does not hold what they read: both gates of 06f459f6 passed M1 with two tests of
+// tests/ui/carry.test.ts skipped, "(skipped where research/ is not checked out)".
+describe('the bound of the notes: an unfit host never turns a step green', () => {
+  const t = (file: string, title: string, status: string, above: string[] = []): { file: string, titles: string[], status: string } => ({ file, titles: [...above, title], status });
+  const carry = t('tests/ui/carry.test.ts', 'every copy equals its source (skipped where research/ is not checked out)', 'skipped', ['the carried layouts']);
+  const kit = t('tests/tools/review.test.ts', 'reads the cut of the repo\'s own kit pieces (needs references/kit/ in the clone; skipped without it)', 'pending');
+  const off = t('tests/sim/boss/ringspot.test.ts', 'with the switch off, in the fight the ring locks round the knight where he is', 'skipped');
+  const owed = t('tests/sim/boss/beat.test.ts', 'staggers, what it takes from the guards', 'todo');
+  // A test that ran and whose words speak of a thing skipped in the game is no test that did not run.
+  const ran = t('tests/sim/boss/warlord.test.ts', 'brings no more guards than the cap leaves room for, and is skipped when the cap is full', 'passed');
+  const red = t('tests/a.test.ts', 'is red (skipped where nothing is)', 'failed');
+
+  it('holds the words of the state as the lead ruled them', () => {
+    expect(host.NOT_MEASURED).toBe('NOT MEASURED ON THIS HOST');
+  });
+
+  it('names the tests that did not run, and of them those that say the host could not ride them', () => {
+    const n = host.notRunOf([carry, kit, off, owed, ran, red]);
+    expect(n.skipped).toEqual([carry, kit, off]);
+    expect(n.todo).toEqual([owed]);
+    expect(n.host).toEqual([carry, kit]);
+    expect(host.notRunOf([ran, red])).toEqual({ skipped: [], todo: [], host: [] });
+    expect(host.notRunOf(null)).toEqual({ skipped: [], todo: [], host: [] });
+  });
+
+  it('turns a PASS into NOT MEASURED ON THIS HOST where a test says the host could not ride it, by name', () => {
+    const b = host.boundOf('PASS', [carry, off, owed, ran]);
+    expect(b.state).toBe(host.NOT_MEASURED);
+    expect(b.words).toBe('3 tests did not run (2 skipped, 1 todo); 1 of the skipped says that this host could not ride it (tests/ui/carry.test.ts > the carried layouts > every copy equals its source (skipped where research/ is not checked out)): ' +
+      'NOT MEASURED ON THIS HOST, which is no pass; the gate cannot read why the others did not run: the log names each');
+    expect(host.boundOf('PASS', [carry, off]).words).toContain('which is no pass; the gate cannot read why the other did not run: the log names each');
+  });
+
+  it('leaves a red as it reads and a green whose tests name no host, and says what did not run all the same', () => {
+    expect(host.boundOf('FAIL', [carry, kit]).state).toBe('FAIL');
+    expect(host.boundOf('FAIL', [carry, kit]).words).toContain('2 of the skipped say that this host could not ride them (');
+    expect(host.boundOf('NOT BUILT', [carry]).state).toBe('NOT BUILT');
+    const quiet = host.boundOf('PASS', [off, owed, ran]);
+    expect(quiet.state).toBe('PASS');
+    expect(quiet.words).toBe('2 tests did not run (1 skipped, 1 todo); none of the skipped says that this host could not ride it; the gate cannot read why they did not run: the log names each');
+    expect(host.boundOf('PASS', [ran])).toEqual({ state: 'PASS', words: 'every test of the report ran' });
+    // No report, no names: nothing is judged and that is said.
+    expect(host.boundOf('PASS', null)).toEqual({ state: 'PASS', words: 'no report of the tests by name was read: the tests that did not run are not named here' });
+  });
+
+  it('names a few of the host\'s and counts the rest', () => {
+    const many = Array.from({ length: host.NAMED + 3 }, (_, i) => t(`tests/b${i}.test.ts`, `reads a file (skipped where research/ is not checked out)`, 'skipped'));
+    const b = host.boundOf('PASS', many);
+    expect(b.state).toBe(host.NOT_MEASURED);
+    expect(b.words).toContain(`${host.NAMED + 3} of the skipped say that this host could not ride them (`);
+    expect(b.words).toContain(' and 3 more): NOT MEASURED ON THIS HOST, which is no pass');
+    expect(b.words).not.toContain('the gate cannot read why');
+  });
+
+  it('reads the count of a run\'s print where there is no report by name', () => {
+    expect(host.printCounts(' Test Files  2 passed | 1 skipped (3)\n      Tests  10 passed | 4 skipped | 2 todo (16)\n')).toEqual({ skipped: 4, todo: 2 });
+    expect(host.printCounts(' Test Files  2 passed (2)\n      Tests  10 passed (10)\n')).toEqual({ skipped: 0, todo: 0 });
+    expect(host.printCounts('no such line')).toBeNull();
+  });
+
+  it('lays the host\'s notes at the record\'s end: the first minutes, each red\'s kind, the end, and the lines it could not measure', () => {
+    const first = { root: '/repo', freeMb: 2000, gcAuto: '0', load: 0.5, cores: 4, beside: [] };
+    const notes = { first, least: { mb: 1500, after: 'npm test' }, end: 1800, reds: ['npm test, exit code 1: 1 red in its report'] };
+    const lines = [{ id: 'M1', state: host.NOT_MEASURED }, { id: 'DEEP', state: 'PASS' }, { id: 'M3', state: 'FAIL' }];
+    const tail = host.tailOf(notes, lines);
+    expect(tail.slice(0, 3)).toEqual(host.hostWords(first));
+    expect(tail[3]).toBe('a red\'s kind: npm test, exit code 1: 1 red in its report');
+    expect(tail[4]).toBe(host.endWords({ first: 2000, least: notes.least, end: 1800 }));
+    expect(tail[5]).toBe('the bound: 1 line reads NOT MEASURED ON THIS HOST (M1): this host could not measure it truthfully, it is red, and this gate closes no phase');
+    expect(tail).toHaveLength(6);
+    const fit = host.tailOf({ first: null, least: null, end: null, reds: [] }, [{ id: 'M1', state: 'PASS' }]);
+    expect(fit[0]).toBe('the host: NOT READ in the first minutes');
+    expect(fit[fit.length - 1]).toBe('the bound: no line reads NOT MEASURED ON THIS HOST');
+  });
+
+  it('is called by the gate: M1 and DEEP are bound, and the record and the log end with the host', () => {
+    const gate = readFileSync(resolve(ROOT, 'tools/gate.mjs'), 'utf8');
+    const at = (words: string): number => { const i = gate.indexOf(words); expect(i, words).toBeGreaterThan(-1); return i; };
+    expect(at('const bound = boundOf(m1State(')).toBeLessThan(at("say('M1', bound.state,"));
+    expect(at('const bound = boundOf(read.state, steps.flatMap((s) => s.tests));')).toBeLessThan(at("say('DEEP', bound.state,"));
+    // The record's last key is the host, with its words; the log's last lines are the same words.
+    expect(gate).toContain('host: { ...hostNotes, words: tail } }), null, 2)');
+    expect(at("'', '===== the host\\'s notes, the record\\'s last lines:', ...tail].join('\\n')")).toBeGreaterThan(at('const tail = tailOf(hostNotes, lines);'));
   });
 });

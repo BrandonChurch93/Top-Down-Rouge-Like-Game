@@ -27,6 +27,12 @@ const top = new Container();
 const scene = createLevelScene();
 top.addChild(scene.root);
 scene.resize(width, height);
+// THE PAGE HOLDS THE PICTURE STILL (MARKS 60): a strike shakes the picture (src/scenes/level/view.ts: "the
+// picture moved and rolled about its centre"), and the sheet holds the DRAWN cut against the ring wall's face
+// where the STATE holds it, so the player's Screen shake is handed as none here. A dev page's own setting:
+// the game's is the player's (game-plan/GAME-PLAN-settings.md l.35).
+const STILL = 0;
+(scene as { setScreenShake?: (pct: number | null) => void }).setScreenShake?.(STILL);
 let shown: State | null = null;
 
 // The world's door, as the app calls it: the shared pack and la1's.
@@ -76,6 +82,8 @@ function load(asked: CutAsked, how: Show) {
   const ring = state.boss?.ring;
   return {
     pxPerL: px,
+    // What the scene moved the last picture by, said and not trusted: none while the page holds it still.
+    shake: (scene as { shake?: () => { x: number; y: number; roll: number; amplitudeL: number } }).shake?.() ?? null,
     enemies: state.enemies.length,
     hazards: state.hazards.filter((h) => h.phase !== 'spent').map((h) => ({ id: h.id, attack: h.attack, phase: h.phase, shape: h.shape.kind })),
     // The ring wall's face and the walls' bodies as the STATE holds them, in px of the page: what the sheet

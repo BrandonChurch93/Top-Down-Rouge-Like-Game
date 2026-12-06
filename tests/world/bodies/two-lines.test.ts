@@ -33,7 +33,7 @@ const TWO = [
 /** The lead's own word for a weak tell (Dec 5, 2026, 2:15 AM MT: "a tell that passes in 4 steps is weak whatever is painted"): the test's, no number of the game. */
 const WEAK_STEPS = 4;
 
-interface Part { part: string; pack: string; size: { px: number; L: number }; anchor: [number, number]; frames: { name: string; file: string }[]; looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[] }
+interface Part { part: string; edge?: string; pack: string; size: { px: number; L: number }; anchor: [number, number]; frames: { name: string; file: string }[]; looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[] }
 const partOf = (part: string): Part => JSON.parse(readFileSync(`assets-src/${part}/part.json`, 'utf8')) as Part;
 /** How many keys of each clip stand cut in a part's folder (`<clip>-<n>.png`). */
 function cut(part: string): Record<string, number> {
@@ -51,7 +51,8 @@ for (const B of TWO) {
   describe(`the ${B.name}'s line of the register`, () => {
     it('is named for the pack of his land, in the three forms a regular comes in, on his own part, and his elite on its own', () => {
       const elite = B.elite ? [{ id: B.id, pack: 'la1', part: B.elite, forms: ['elite'], elite: true }] : [];
-      expect(PAINTED.filter((b) => b.id === B.id)).toEqual([{ id: B.id, pack: 'la1', part: B.part, forms: ['regular', 'event', 'helper'] }, ...elite]);
+      // his tougher form: the first further picture, on the part `<his part>-tougher`, for the form `regular` (O1438; held against the packs by tougher.test.ts)
+      expect(PAINTED.filter((b) => b.id === B.id)).toEqual([{ id: B.id, pack: 'la1', part: B.part, forms: ['regular', 'event', 'helper'], further: [{ part: `${B.part}-tougher`, forms: ['regular'] }] }, ...elite]);
       expect(bodyLines().filter((l) => l.look === B.id).map((l) => [l.pack, l.form])).toEqual([['la1', 'regular'], ['la1', 'event'], ['la1', 'helper'], ...elite.map(() => ['la1', 'elite'])]);
     });
 
@@ -104,7 +105,8 @@ for (const B of TWO) {
         if (!name.startsWith(`${B.part}/`)) return null;
         if (!named.has(name)) { missing.add(name); return null; }
         asked.add(name);
-        return { wL: 1, hL: 1, ax: 1 / 2, ay: 1 };
+        // THE BAKED EDGE (baked.test.ts; sapper.test.ts): the pack says the part's word of every frame of the part, and so does this book
+        return { wL: 1, hL: 1, ax: 1 / 2, ay: 1, ...(part.edge === 'baked' ? { baked: true } : {}) };
       };
       const paint = regularPainter(body, book);
       const laid: string[] = [];
@@ -139,7 +141,7 @@ for (const B of TWO) {
     it('shows a key of his wind-up at every step of the tell, the first at its first step, the last held from the plan\'s share of it to the release', () => {
       const part = partOf(B.part);
       const named = new Set(part.frames.map((f) => `${B.part}/${f.name}`));
-      const book: FrameBook = (name) => (name === SHADOW_FRAME ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 / 2 } : named.has(name) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 } : null);
+      const book: FrameBook = (name) => (name === SHADOW_FRAME ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 / 2 } : named.has(name) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1, ...(part.edge === 'baked' ? { baked: true } : {}) } : null);
       const paint = regularPainter(body, book);
       const a = body.clips.attacks.get(B.card)!;
       const m = codeMotionOfRegular();

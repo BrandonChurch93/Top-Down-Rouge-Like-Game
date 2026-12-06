@@ -25,6 +25,12 @@ export interface LayoutElement {
   /** 0 to 1: black laid over the picture (SCHEMA.md l.97). */
   darken?: number;
   dim?: boolean | string;
+  /**
+   * On a dim layer alone: the share of its light what lies under the layer keeps on this picture, 1 whole and 0
+   * black. No file carries it: a binder says it where a moment moves the dim (the Level Up hand, kit/addenda/037
+   * rule 11, src/ui/binders/level_up.ts). Absent, the layer is as strong as its style says (styles.json).
+   */
+  light?: number;
   bleed?: boolean;
   /** A box that shows only what lies inside it: "y" a list that scrolls down, true both ways. */
   clip?: boolean | string;

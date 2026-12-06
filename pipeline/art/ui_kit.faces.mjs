@@ -2,6 +2,8 @@
 //
 //   node pipeline/art/ui_kit.faces.mjs --out <folder>    writes the asked rows' pictures to <folder>/<file> and
 //                                                         their rows of the register to <folder>/kit/register.json
+//   node pipeline/art/ui_kit.faces.mjs --insets --out <folder>   the same for the asked rows of faces/insets.json
+//                                                         (KIT 65: the flat face up and down, faces/inset.py)
 //
 // THE LOCK. pipeline/art/ui_kit.mjs refuses to ship a picture while assets-src/ui-kit/faces/faces.json names
 // another size of it than it has (rightly: the face of one cut laid on another is a wrong face), and writes
@@ -22,7 +24,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { FACES, ROOT, SRC, build } from './ui_kit.mjs';
+import { FACES, INSETS, ROOT, SRC, build } from './ui_kit.mjs';
 
 /** The words of a row the measure reads. */
 const READ = ['file', 'size', 'caps'];
@@ -32,15 +34,27 @@ const READ = ['file', 'size', 'caps'];
  * their pictures by the file each ships as, and the faults of that build.
  */
 export function beforeFaces(root = ROOT) {
-  const asked = Object.keys(JSON.parse(readFileSync(join(root, SRC, FACES), 'utf8')).asked ?? {});
-  const made = build(root, { faces: {} });
+  return before(root, FACES, Object.keys(JSON.parse(readFileSync(join(root, SRC, FACES), 'utf8')).asked ?? {}));
+}
+
+/**
+ * The same for the asked rows of insets.json (KIT 65: the flat face up and down, assets-src/ui-kit/faces/inset.py),
+ * whose table locks a picture cut again in the same way.
+ */
+export function beforeInsets(root = ROOT) {
+  return before(root, INSETS, JSON.parse(readFileSync(join(root, SRC, INSETS), 'utf8')).asked ?? []);
+}
+
+/** The build given neither table: no face and no inset laid, so neither table's stale size stops the other's measure. */
+function before(root, table, asked) {
+  const made = build(root, { faces: {}, insets: {} });
   const faults = [...made.faults];
   const parts = {};
   const files = new Map();
   for (const name of asked) {
     const row = made.register.parts[name];
-    if (!row) { faults.push(`${name}: ${SRC}/${FACES} asks its face, and the register holds no row of it`); continue; }
-    if (!Array.isArray(row.caps)) { faults.push(`${name}: ${SRC}/${FACES} asks its face, and its row is no plate with two caps`); continue; }
+    if (!row) { faults.push(`${name}: ${SRC}/${table} asks its face, and the register holds no row of it`); continue; }
+    if (!Array.isArray(row.caps)) { faults.push(`${name}: ${SRC}/${table} asks its face, and its row is no plate with two caps`); continue; }
     const bytes = made.files.get(row.file);
     if (!bytes) { faults.push(`${name}: the build makes no picture ${row.file}`); continue; }
     parts[name] = Object.fromEntries(READ.map((word) => [word, row[word]]));
@@ -52,7 +66,7 @@ export function beforeFaces(root = ROOT) {
 function main(argv) {
   const out = argv.includes('--out') ? argv[argv.indexOf('--out') + 1] : undefined;
   if (!out) { console.error('ui kit faces: say --out <folder>'); process.exitCode = 1; return; }
-  const got = beforeFaces(ROOT);
+  const got = argv.includes('--insets') ? beforeInsets(ROOT) : beforeFaces(ROOT);
   for (const f of got.faults) console.error(`ui kit faces: FAULT: ${f}`);
   if (got.faults.length) { process.exitCode = 1; return; }
   for (const [path, bytes] of got.files) { mkdirSync(dirname(join(out, path)), { recursive: true }); writeFileSync(join(out, path), bytes); }
