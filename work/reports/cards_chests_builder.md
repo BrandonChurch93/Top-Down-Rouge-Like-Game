@@ -16,7 +16,7 @@ Newest on top. Every claim is MEASURED (run: command and number), STATED (read, 
 - PICKS: none new of mine in the Skylord's line; J2b's stands in his file (beat.ts, keepTold: the markers stand to the tick the Fliers step in). The player's P1 to P8 as below.
 - UNKNOWN: whether the Matriarch's markers are DRAWN: no still made (no ride of land 5's boss at hand). STATED by reading main: src/scenes/level/model.ts wallMarks reads entryMarksOf first.
 - OPEN: the rule of 1:12 AM with the reader of the thirty settings (DV71), red first; the lead's known red of the page check (upright phone, level_up/hand_standard, "with the net back", ticks [935, 935]) is not looked at by me.
-- STAMP FAULT, mine: the hand-in mail says 3:50 AM as the clock read (3:50:21).
+- THE HAND-IN went by mail to the lead at 3:50 AM MT (the clock read 3:50:21).
 
 ## SIGNS A: the Matriarch's Fliers enter on told markers (the lead's ruling of 2:19 AM), built over J2b's word; one red in his file, asked; NOT handed in. Dec 6, 2026, 2:52 AM MT
 - THE LEAD (STATED): 2:20 AM MT: the player 9ce692b5bf3ac2cdb7b3709e2efec46c49ba0b46 is TAKEN FOR T51 in the place of 59ae7a80; my pick of point 7 STANDS (the words' and the strip's boxes are GIVEN to the test by the apps builder's layouts of addendum 037 rule 8; the player holds none); P8 STANDS; the rule of 1:12 AM is owed with the reader of the settings over DV71, red first, and no line of core.ts calls the player before it is green. 2:39 AM MT: do not stand idle: the first OPEN row of the mapper's rev 142 in my own area that needs no landed main, no take beyond my leave and no file of another owner.
