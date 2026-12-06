@@ -1,0 +1,169 @@
+// The detail on demand of the Level Up hand, its drawing (kit/addenda/037, rule 4: "Everything else a card says
+// today stands on demand and nowhere else: `New` or `Rank {from} to {to}`, every stat line, the element, the
+// mount's line, the evolve line, a tool's dimmed reason. On demand is: [...] the sheet over the card, wherever a
+// finger rests on a card for `level_up_long_press_s`, on every shape"; the lead's order of Dec 6, 2026,
+// 12:16 PM MT: "the sheet drawn from the fact ui.handDetail (the index of the card or the tool, or null), in
+// your binder"; his ruling of 12:19 PM MT: "on the detail on demand of a card whose pick would bring a new
+// stage it is drawn whole (the stage word above the name, the name, the one line of that stage)";
+// game-plan/GAME-PLAN-text.md l.981, "never a health number (LR56). The stage word sits above the name").
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { CardTold } from '../../../src/sim/cards/told';
+import type { HandCard, State } from '../../../src/sim/contract/index';
+import { factsOf } from '../../../src/sim/weapons/recipes';
+import { each, kids } from '../../../src/ui/bind';
+import { bodyLines, partnerLine } from '../../../src/ui/card-lines';
+import type { RunUi } from '../../../src/ui/flow';
+import { handDetail } from '../../../src/ui/binders/hand-detail';
+import type { HandDetail } from '../../../src/ui/binders/hand-detail';
+import { bind } from '../../../src/ui/binders/level_up';
+import { LINES } from '../../../src/ui/binders/stable';
+import type { LayoutElement } from '../../../src/ui/layouts';
+import { widths } from '../../../src/ui/own-words';
+import { nameOf, words } from '../../../src/ui/words';
+import { makeCore, toHand } from '../../app/helpers';
+import { carried, FAMILIES, G2_READS_FILES_MS, importsOf, laps, said } from './g2-kit';
+import type { Carried } from './g2-kit';
+
+const HAND = 'level_up';
+const MOMENT = 'hand_standard';
+/** The file of the drawing, and what it may read: the rules' door, the plan's lines, the words, the measure. */
+const FILE = 'src/ui/binders/hand-detail.ts';
+const MAY_READ = ['../../sim/cards/told', '../../sim/weapons/recipes', '../bind', '../card-lines', '../own-words', '../words', './stable'];
+/** The page behind a hand: the layer that dims it lies over the whole of it. */
+const PAGE = 'dim layer';
+const NONE = 0;
+const ONE = 1;
+const DUST = 1 / 100;
+const X = 0, Y = 1, W = 2, H = 3;
+/** The words of the stage card (game-plan/GAME-PLAN-text.md l.985 on). */
+const STAGE_WORD = 'card.mutation.stage';
+const stageName = (id: string): string => `card.mutation.${id}.name`;
+const stageLine = (id: string): string => `card.mutation.${id}.line`;
+const MOUNT_LINE = 'run.card.mutation_line';
+const USED = 'run.card.tool_dim_used';
+const helpOf = (tool: LayoutElement): string => `run.card.help_${tool.name.split(' ').pop()!}`;
+const DIGIT = /\d/;
+
+const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
+const isTool = (el: LayoutElement): boolean => el.kind === 'tool';
+const rect = (el: LayoutElement): { x: number; y: number; width: number; height: number } => ({ x: el.box![X]!, y: el.box![Y]!, width: el.box![W]!, height: el.box![H]! });
+const within = (inner: LayoutElement, outer: readonly number[]): boolean =>
+  inner.box![X]! >= outer[X]! - DUST && inner.box![Y]! >= outer[Y]! - DUST && inner.box![X]! + inner.box![W]! <= outer[X]! + outer[W]! + DUST && inner.box![Y]! + inner.box![H]! <= outer[Y]! + outer[H]! + DUST;
+/** What a sheet says, from its top down. */
+const saidIn = (sheet: LayoutElement): string[] => [...each(kids(sheet))].filter((el) => el.hidden !== true && said(el) !== '' || el.name_id !== undefined).sort((a, b) => a.box![Y]! - b.box![Y]!).map((el) => (el.name_id !== undefined ? nameOf(el.name_id) : said(el)));
+const plain = (): CardTold => ({ mount: null, ready: false });
+
+interface Laid { at: string; of: Carried; elements: LayoutElement[]; cards: LayoutElement[]; tools: LayoutElement[]; page: readonly number[] }
+
+describe('the detail on demand of the hand: the sheet over a card or a tool, from the fact ui.handDetail', () => {
+  let state: State;
+  let ui: RunUi;
+  let hand: readonly HandCard[];
+  let hands: Laid[];
+  const sheetOf = (h: Laid, detail: HandDetail | undefined, tell: (state: State, card: HandCard) => CardTold = plain): { all: LayoutElement[]; sheet: LayoutElement | null } => {
+    const all = structuredClone(h.elements);
+    const sheet = handDetail(all, { state, file: h.of.file }, detail, tell);
+    return { all, sheet };
+  };
+  beforeAll(async () => {
+    await widths();
+    const core = makeCore();
+    toHand(core);
+    state = core.state()!;
+    ui = core.ui();
+    const overlay = state.run.overlay!;
+    if (overlay.kind !== 'hand') throw new Error('no hand is open');
+    hand = overlay.cards;
+    hands = carried(HAND).filter((of) => of.moment === MOMENT).map((of) => {
+      const elements = structuredClone(of.file.elements);
+      bind(elements, { screen: HAND, state, ui, file: of.file });
+      const page = elements.find((el) => el.name === PAGE)!.box!;
+      return { at: of.name, of, elements, page, cards: elements.filter((el) => isCard(el) && el.hidden !== true), tools: elements.filter((el) => isTool(el) && el.hidden !== true) };
+    });
+  }, G2_READS_FILES_MS);
+
+  it('stands on a hand of the four shapes whose every file lays its cards and its tools on a page', () => {
+    for (const family of FAMILIES) expect([family, hands.some((h) => h.of.family === family)]).toEqual([family, true]);
+    for (const h of hands) expect([h.at, h.cards.length, h.tools.length > NONE]).toEqual([h.at, hand.length, true]);
+  }, G2_READS_FILES_MS);
+
+  it('NO DETAIL (null or not said), a card that is not laid, a tool the file does not name: nothing is drawn and the hand stands as it was', () => {
+    for (const h of hands) {
+      for (const detail of [null, undefined, { card: hand.length }, { card: -ONE }, { tool: PAGE }] as const) {
+        const { all, sheet } = sheetOf(h, detail);
+        expect([h.at, detail, sheet, all]).toEqual([h.at, detail, null, h.elements]);
+      }
+    }
+  }, G2_READS_FILES_MS);
+
+  it('A CARD: one sheet more, drawn last (over the hand), over its card and on the page, the hand under it as it was; it says the name, New or the rank, the element, every stat line and the evolve line, each whole inside it and none over another', () => {
+    for (const h of hands) {
+      hand.forEach((card, i) => {
+        const { all, sheet } = sheetOf(h, { card: i });
+        const at = `${h.at} card ${i}`;
+        expect([at, sheet !== null && all[all.length - ONE] === sheet, all.length]).toEqual([at, true, h.elements.length + ONE]);
+        expect([at, all.slice(NONE, -ONE)]).toEqual([at, h.elements]);
+        expect([at, laps(rect(sheet!), rect(h.cards[i]!)), within(sheet!, h.page)]).toEqual([at, true, true]);
+        const told = saidIn(sheet!);
+        const owed = [
+          nameOf(card.item!),
+          card.isNew ? words('run.card.rank_new') : words('run.card.rank_change', { from: card.rank - ONE, to: card.rank }),
+          ...(card.kind === 'weapon' ? [words(`card.element.${factsOf(card.item!)!.element.toLowerCase()}`)] : []),
+          ...bodyLines(card.kind, card.item, card.rank, state.meta.level.land).map((l) => words(l.key, l.vars)),
+          ...[partnerLine(card.kind, card.item)].flatMap((l) => (l === null ? [] : [words(l.key, l.vars)])),
+        ];
+        expect([at, owed.filter((line) => !told.includes(line))]).toEqual([at, []]);
+        // No stage of the mount comes of this pick: no word of the stage card.
+        expect([at, told.includes(words(MOUNT_LINE, { stage: '' })), [...each(kids(sheet!))].some((el) => el.text_key?.startsWith('card.mutation.') === true)]).toEqual([at, false, false]);
+        // Every word inside the sheet, top to bottom, none over another.
+        const lines = kids(sheet!).filter((el) => el.hidden !== true);
+        const inner = [NONE, NONE, sheet!.box![W]!, sheet!.box![H]!];
+        expect([at, lines.filter((el) => !within(el, inner)).map((el) => el.name)]).toEqual([at, []]);
+        const texts = lines.filter((el) => said(el) !== '' || el.name_id !== undefined).sort((a, b) => a.box![Y]! - b.box![Y]!);
+        expect([at, texts.filter((el, n) => n > NONE && el.box![Y]! < texts[n - ONE]!.box![Y]! + texts[n - ONE]!.box![H]! - DUST).map((el) => el.name)]).toEqual([at, []]);
+      });
+    }
+  }, G2_READS_FILES_MS);
+
+  it('THE STAGE CARD, WHOLE, on the sheet of a card whose pick would bring a new stage of the mount: the stage word above the name, the name, the one line of that stage, and no figure in its name or its line', () => {
+    for (const [element, stages] of Object.entries(LINES)) {
+      stages.forEach((id, n) => {
+        const stage = n + ONE;
+        for (const h of hands) {
+          const { sheet } = sheetOf(h, { card: NONE }, () => ({ mount: { element, stage }, ready: false }));
+          const at = `${h.at} ${id}`;
+          const told = saidIn(sheet!);
+          const [word, name, line] = [words(STAGE_WORD, { n: stage }), words(stageName(id)), words(stageLine(id))];
+          const places = [word, name, line].map((w) => told.indexOf(w));
+          expect([at, places.every((p) => p >= NONE), places[1]! - places[0]!, places[2]! - places[1]!]).toEqual([at, true, ONE, ONE]);
+          // LR56: the stage card names no health number: its name and its line hold no figure, its word the stage's own.
+          expect([at, DIGIT.test(name), DIGIT.test(line), word.includes(String(stage))]).toEqual([at, false, false, true]);
+        }
+      });
+    }
+  }, G2_READS_FILES_MS);
+
+  it('A TOOL: one plate more, drawn last, over the top edge of its tool and on the page; it says what the tool does, and why it is dimmed where it has no charge left', () => {
+    for (const h of hands) {
+      for (const tool of h.tools) {
+        for (const off of [false, true]) {
+          const dimmed: Laid = { ...h, elements: structuredClone(h.elements) };
+          const mine = dimmed.elements.find((el) => el.name === tool.name)!;
+          if (off) mine.off = true; else delete mine.off;
+          const { all, sheet } = sheetOf(dimmed, { tool: tool.name });
+          const at = `${h.at} ${tool.name} ${off ? 'off' : 'on'}`;
+          expect([at, sheet !== null && all[all.length - ONE] === sheet, all.slice(NONE, -ONE)]).toEqual([at, true, dimmed.elements]);
+          // Over the tool's top edge, clear of the finger that rests on it, and across its middle.
+          const [b, t] = [sheet!.box!, tool.box!];
+          expect([at, b[Y]! + b[H]! <= t[Y]! + DUST, b[X]! < t[X]! + t[W]! && t[X]! < b[X]! + b[W]!, within(sheet!, h.page)]).toEqual([at, true, true, true]);
+          const told = [said(sheet!), ...saidIn(sheet!)].filter((line) => line !== '');
+          expect([at, told.includes(words(helpOf(tool))), told.includes(words(USED))]).toEqual([at, true, off]);
+        }
+      }
+    }
+  }, G2_READS_FILES_MS);
+
+  it('reads the rules by their own door and the plan by its lines: no rule is worked out in the drawing', () => {
+    expect(importsOf(FILE).filter((from) => !MAY_READ.includes(from))).toEqual([]);
+  });
+});
