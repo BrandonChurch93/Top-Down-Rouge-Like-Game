@@ -182,6 +182,75 @@ Signed J2b. My own open row, named to the lead at 8:56 AM MT; on main fe55e8f6 (
   ride can move by it (no file of `src` differs from main fe55e8f6).
 - PICKS: none new. The watch asks the eight names; a ninth ground is held by it only where a ride lays it.
 
+## J2: AFTER T51 LANDED: the three heads' replays, the probe, the Warlord's part read, the folder on main fe55e8f6 (Dec 6, 2026, 7:58 AM MT)
+
+Signed J2. Nothing of `src/` or `tests/` moves in this commit: the report alone, over main fe55e8f6 (T51
+landed 7:31:10 AM MT; my 5908ff93 and J2b's 63af62e5 are in it; `agent/boss-2` came to it by a fast-forward).
+It is NOT a hand-in for T52: it rides with the seat's next sha.
+
+**THE FOUR RED FILES OF THE PAUSED RUN, ALONE** (the lead's ruling of 2:47 AM MT). MEASURED 4:45:20 to
+4:47:41 AM MT on eb0af9a3: EXIT 0, 4 files of 4, 29 passed, 0 failed, 4 skipped, 137.62 s. None a fault; no
+owner was mailed (the table is in the block of row 4, below).
+
+**THE FIRST HEAD OF T51, trial/t51 586bae19, tree c0162015.** MEASURED 4:58:40 to 4:58:43 AM MT, alone,
+`npm run replay`: EXIT 1, 0 of 10, none PLAYED: all ten REFUSED (ReplayDataSetError), made on the data set
+dda77d72..., the head's 7cfd53ae... (DV69 to DV74 moved `src/data`; `replays/` and `judged/` were main's).
+Mailed at 5:03 AM MT.
+
+**THE PROBE** (the lead's leave of 5:06 AM MT; never committed; the tree set back by git). STATED:
+`node bots/run.mjs --record replays` on 586bae19, 5:03:35 to 5:07:06 AM MT, EXIT 0, 4 of 4 recorded. All
+four rides moved in play and kept their route:
+
+| Ride | Stored (data dda77d72) | Anew (data 7cfd53ae) |
+| --- | --- | --- |
+| la1-1-none-seed-0 | clear at tick 41063, 41833 steps, 121 checkpoints | clear at tick 41109, 41859 steps, 120 checkpoints |
+| la1-1-death | death at tick 12121, 12422 steps, 43 checkpoints | death at tick 9238, 9458 steps, 34 checkpoints |
+| la1-1-all-seed-0 | clear at tick 38239, 39190 steps, 133 checkpoints | clear at tick 38206, 39137 steps, 127 checkpoints |
+| la1-1-death-revive | death at tick 12893, 13974 steps, 47 checkpoints | death at tick 10028, 11069 steps, 40 checkpoints |
+
+The riders builder's files of the second cut end on the same ticks and steps (MEASURED, the third head's
+replay below). UNKNOWN: whether the no-upgrades rider of seed 3 dying 2,883 ticks sooner is the ride's own
+scatter or a weaker knight; one seed shows neither, and I did not chase it (the riders builder's table of
+sixty rides is the measure).
+
+**J2b's WARLORD'S PART, 50ed728b, READ AND RUN** (his block above). MEASURED in my review tree at that sha:
+`tests/sim/boss/warlord-entry-marks.test.ts` 5 of 5 (5:08:25 AM MT); the red reproduced with `warlord.ts`
+of 177d65eb, 5 failed of 5, each for the key absent in a call's tell; with row 4's file, the Skylord's
+marks and the beats' helpers' marks 4 files, 22 of 22; tsc exit 0; `node tools/replay.mjs` alone 5:09:21 to
+5:16:12 AM MT, EXIT 0, 10 of 10 equal, each ride played ONCE, on main 06f459f6's data. His 63af62e5 over it:
+the report alone, CHECKED BY GIT. NOT RUN by J2 on his sha: the folder, the quick list, the build, the full
+replay.
+
+**THE SECOND HEAD, trial/t51b f009e439, tree fdac4e90.** THROWN AWAY: the replay begun 6:06:47 AM MT was
+stopped at 6:09:40 AM MT at the lead's word (the head moved); no ride had ended.
+
+**THE THIRD HEAD, trial/t51c ebe45feb, tree d01f2a86.** MEASURED 6:09:49 to 6:29:23 AM MT: the ten stored
+rides twice at the three rates, 10 passed, 0 failed: equal at every checkpoint and at the end, both plays,
+and at each picture rate. Run as TWO commands side by side, each `node tools/replay.mjs --twice --all-rates
+<files>`: the four judged of 20261202 (EXIT 0, "4 of 4", ended 6:29:23) and the four of `replays/` with the
+two judged of 20261203 (EXIT 0, "6 of 6", ended 6:26:08); nothing else on the machine. A replay has no time
+limit and no clock in it. Taken by the lead at 6:30 AM MT.
+
+**THE LANDED MAIN fe55e8f6.** MEASURED 7:50:19 to 7:56:59 AM MT, alone: `npx vitest run tests/sim/boss`,
+EXIT 0, 259 files: 258 passed, 0 failed, 1 skipped (`marks-in-window.measure.test.ts`); 4,463 tests: 4,430
+passed, 0 failed, 22 skipped, 11 todo; 397.34 s. tsc exit 0 (7:57:15 AM MT). NOT RUN on fe55e8f6: the quick
+list, the build, the replay, the whole `npm test`, Chromium, the page check.
+
+**SLIPS OWNED.** None new in this stretch. Free disk 4.1 GB of 25 at 7:49 AM MT.
+
+**THE SEAT'S OPEN ROWS** are J2b's list above, unchanged: a role's `entryPoints` for the Bombardier, the
+Runner, the Marksman and the Warlord (no caller); a death in a beat's tell on the roles other than the
+Skylord (NOT TESTED); ground that stays, laid with a tell of no length (UNKNOWN whether any is built).
+
+**ON THE ROW "A DEATH IN A BEAT'S TELL ON A ROLE OTHER THAN THE SKYLORD"** (written 7:59 AM MT; mailed to the
+lead as a correction of my T52 CUT mail, where I had picked it as the next row). STATED, by reading main
+fe55e8f6, not measured on the three roles: the frame takes the key off on the death tick for every role
+(`src/sim/boss/index.ts`, `clearMade`, `delete fight.entryMarks`, reached at the death after the role's
+`died`, and at the Runner's leave); the boss agent's `tests/sim/boss/entry-marks.test.ts` holds that line on
+a giant's death. No key can stand in a beat of the Bombardier, the Runner or the Marksman today: no
+signature asks `marks: true` there. I build no test on it: it would need a made-up signature and would hold
+the boss agent's line a second time. The row stays as J2b wrote it: the first caller owes the red test.
+
 ## J2b: THE WARLORD'S CALL TO ARMS WRITES `BossFight.entryMarks`; a child over the T51 hand-in (Dec 6, 2026, 5:26 AM MT)
 
 Signed J2b. The lead's mail of 4:58 AM MT (the second cut: ONE sha over the hand-in 65f9c996, red first).
