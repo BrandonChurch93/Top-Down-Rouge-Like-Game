@@ -94,7 +94,20 @@ def tree_line(said):
     sha, files = said.split(mark)
     files = files.split(', ')
     folders = sorted({'/'.join(f.split('/')[:2]) for f in files})
-    return f'{sha}, with {len(files)} files of the working tree not of that tree, in {len(folders)} folders (the bake taken back by bake.py --undo: {", ".join(f.split("/")[-1] for f in folders)})'
+    return f'{sha}, with {len(files)} files of the working tree not of that tree, in {", ".join(f.split("/")[-1] for f in folders)}'
+
+
+# the sheet's own: a pixel of the two-layered cut is DARK where its level (0 to 255, the three channels weighed 0.2126, 0.7152, 0.0722) is under this
+DARK = 50
+
+
+def dark_of(two, baked):
+    """HOW DARK THE DARK STAYS: the pixels of the two-layered cut that are dark (the edge and the darkest lines of the body),
+    their mean level there and the mean level of the same pixels of the baked cut. (count, two, baked), levels of 0 to 255."""
+    w = np.array([0.2126, 0.7152, 0.0722])
+    a, b = two.astype(float) @ w, baked.astype(float) @ w
+    m = a < DARK
+    return (int(m.sum()), round(float(a[m].mean()), 1), round(float(b[m].mean()), 1)) if m.any() else (0, None, None)
 
 
 def boxes(black, cells):
@@ -147,7 +160,7 @@ def main(args):
                     cut = {(w, z): at[(w, z)].crop(tuple(v * z for v in box)) for w in ('two', 'baked') for z in said['two']['zooms']}
                     if not d.any():
                         same += 1
-                    pairs.append({'window': window, 'part': part, 'elite': s1['elite'], 'floor': floor, 'moment': m['what'], 'box': list(box), 'px': int(d.size),
+                    pairs.append({'window': window, 'part': part, 'elite': s1['elite'], 'floor': floor, 'moment': m['what'], 'box': list(box), 'px': int(d.size), 'dark': dark_of(one['two'], one['baked']),
                                   'pxDiffer': int((d > 0).sum()), 'pxOver15': int((d > 15).sum()), 'most': int(d.max()), 'cut': cut})
     if not pairs:
         raise SystemExit('no pair was read')
@@ -187,12 +200,13 @@ def main(args):
             mbs.append(f'{named(p, elite_of[p])}: frames {a["framesBytes"] / MB:.2f} MB two-layered ({a["frames"]} frames, {a["edgeFrames"]} edge), {b["framesBytes"] / MB:.2f} MB baked ({b["frames"]} frames); the ledger NOT RUN on it')
     peaks = f'THE LEDGER\'S PEAK: {led["two"]["peak"]["MB"]:.1f} MB two-layered, {led["baked"]["peak"]["MB"]:.1f} MB baked; land 1 whole {led["two"]["la1MB"]:.1f} and {led["baked"]["la1MB"]:.1f} MB (npm run art, the levels and the ledger run on the trees {led["two"]["tree"][:8]} and {led["baked"]["tree"][:8]}).' if led['two'] and led['baked'] else 'THE LEDGER: NOT RUN.'
     names = []
-    for WINDOW in said['two']['windows']:
+    # ONE SHEET A WINDOW AND A FLOOR: a sheet of a window whole is over the 3 MB a proof sheet may weigh
+    for WINDOW, FLOOR in [(w, f) for w in said['two']['windows'] for f in floors]:
         WIDTH = 0
         blocks = []
-        hit = next((p for p in worst if p['window'] == WINDOW and p['moment'].startswith('at a hit, flashing on') and not p['elite']), None)
+        hit = next((p for p in worst if p['window'] == WINDOW and p['floor'] == FLOOR and p['moment'].startswith('at a hit, flashing on') and not p['elite']), None)
         for window in [WINDOW]:
-            for floor in floors:
+            for floor in [FLOOR]:
                 rows = []
                 for part in said['two']['parts']:
                     ps = [p for p in shown if p['window'] == window and p['floor'] == floor and p['part'] == part]
@@ -206,16 +220,16 @@ def main(args):
 
         px = {w: next(s['pxPerL'] for s in said['two']['stills'] if s['window'] == w) for w in said['two']['windows']}
         legend = [
-            f'MADE BY assets-src/body-common/baked-proof.py from the stills of src/world/bodies/dev/baked-still.mjs (the game\'s own painter and the pack made of each tree\'s sources; seed {said["two"]["seed"]}; {said["two"]["browser"]}). TWO-LAYERED: the tree {tree_line(said["two"]["tree"])}. BAKED: the tree {tree_line(said["baked"]["tree"])}. Both hold main {opt["main"]}.',
+            f'MADE BY assets-src/body-common/baked-proof.py from the stills of src/world/bodies/dev/baked-still.mjs (the game\'s own painter and the pack made of each tree\'s sources; seed {said["two"]["seed"]}; {said["two"]["browser"]}). TWO-LAYERED: the tree {tree_line(said["two"]["tree"])}. BAKED: the tree {tree_line(said["baked"]["tree"])}. Both hold main {opt["main"]}; the two-layered run is the same tree with the bake of the eleven parts taken back in the working tree (bake.py --undo), the baked run\'s one file is the ledger\'s record being written.',
             'EACH PAIR: left the body as today (its key, then its dark edge, a frame of its own), right the same body with the edge baked into the key (one frame). Both by the same painter\'s rules; the floor is land 1\'s painted floor as the game\'s window draws it, cut at its palest and its darkest place. ' + ', '.join(f'{WINDOW_WORDS.get(w, w)} at {v:.1f} px a L' for w, v in px.items()) + '. The 300 percent is the page\'s nearest pixel.',
             'MEASURED, the megabytes: ' + '; '.join(mbs) + '. ' + peaks,
-            f'MEASURED, the differences (on the stills at 100 percent, in each body\'s box): {len(pairs) - same} of {len(pairs)} pairs differ, both windows together (every pair is in baked-edge.json). Under each pair: the pixels that differ at all, those that differ by more than 15 of 255, and the most any channel differs.',
-            'WORST FIRST, in this window: ' + '; '.join(f'{("the elite" if p["elite"] else "the regular")} {p["moment"]}, {WINDOW_WORDS.get(p["window"], p["window"]).split(",")[0]}, {p["floor"]} floor: {p["pxOver15"]} px over 15, the most {p["most"]}' for p in [q for q in worst if q['window'] == WINDOW][:6]) + '.',
+            f'MEASURED, the differences (on the stills at 100 percent, in each body\'s box): {len(pairs) - same} of {len(pairs)} pairs differ, both windows together (every pair is in baked-edge.json). Under each pair, last: HOW DARK THE DARK STAYS, the mean level (0 black to 255 white) of the pixels that are dark two-layered (under 50: the edge and the body\'s darkest lines), left, and of the same pixels baked, right. Before it: the pixels that differ at all, those that differ by more than 15 of 255, and the most any channel differs.',
+            'WORST FIRST, in this window on this floor: ' + '; '.join(f'{("the elite" if p["elite"] else "the regular")} {p["moment"]}, {WINDOW_WORDS.get(p["window"], p["window"]).split(",")[0]}, {p["floor"]} floor: {p["pxOver15"]} px over 15, the most {p["most"]}' for p in [q for q in worst if q['window'] == WINDOW and q['floor'] == FLOOR][:6]) + '.',
             'THE ELITE is a part of its own (its keys, its edge and its head layers); baked with the regulars by the lead\'s word of Dec 6, 2026, 1:27 AM MT. FROZEN here is the body as its painter holds it frozen, alone on the floor; the veil of ice of the level, the rim beside a health mark and the pale line of a danger mark are on the sheets "the baked edge in the level" (the real level, both ways).',
             'AT A HIT the white shape of a baked body covers its dark edge for the length of the flash (two-layered it lies inside the edge): TAKEN AS IT IS for the regulars by the lead\'s ruling of Dec 6, 2026, 1:25 AM MT. With flashing reduced and off the painter lays what the player\'s word says, both ways.',
             'The pictures are generated working pictures, NOT APPROVED. ' + STATUS,
         ]
-        title = f'THE DARK EDGE BAKED INTO THE KEY: the Boar Raider two-layered (left of each pair) and baked (right), {WINDOW_WORDS.get(WINDOW, WINDOW)}, main {opt["main"]}'
+        title = f'THE DARK EDGE BAKED INTO THE KEY: the Boar Raider two-layered (left of each pair) and baked (right), {WINDOW_WORDS.get(WINDOW, WINDOW)}, the {FLOOR} floor, main {opt["main"]}'
         lines = [l for t in legend for l in wrap(t, font, WIDTH - 2 * PAD) + ['']]
         hit_h = 0
         if hit:
@@ -250,13 +264,13 @@ def main(args):
                     for n, l in enumerate(wrap(p['moment'], small, max(wpair, 120))[:2] if z > 1 else []):
                         d.text((x, y + hmax + 3 + n * 14), l, font=small, fill=INK)
                     if z > 1:
-                        d.text((x, y + hmax + 3 + 28, ), f'{p["pxDiffer"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}', font=small, fill=(170, 170, 160))
+                        d.text((x, y + hmax + 3 + 28, ), f'{p["pxDiffer"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}; dark {p["dark"][1]} to {p["dark"][2]}', font=small, fill=(170, 170, 160))
                     x += wpair + 2 * GAP
                 y += hmax + (56 if z > 1 else 14)
         sheet = sheet.crop((0, 0, WIDTH, y + PAD))
         out_dir = opt.get('out', os.path.join(HERE, 'proof'))
         os.makedirs(out_dir, exist_ok=True)
-        name = f'Dusk Knight - Boar Raider, {WINDOW_WORDS.get(WINDOW, WINDOW).split(",")[0]}, the dark edge two-layered beside baked at 100 and 300 percent (main {opt["main"]}) - {sheet.width}x{sheet.height}.jpg'
+        name = f'Dusk Knight - Boar Raider, {WINDOW_WORDS.get(WINDOW, WINDOW).split(",")[0]}, {FLOOR} floor, the dark edge two-layered beside baked at 100 and 300 percent (main {opt["main"]}) - {sheet.width}x{sheet.height}.jpg'
         path = os.path.join(out_dir, name)
         sheet.save(path, quality=92)
         names.append(name)
@@ -305,7 +319,7 @@ def level(args):
                 d = np.abs(np.asarray(cut['two']).astype(int) - np.asarray(cut['baked']).astype(int)).max(-1)
                 if not d.any():
                     same += 1
-                pairs.append({'window': window, 'want': want, 'what': what, 'part': a['part'], 'form': a['form'], 'id': a['id'], 'tick': a['tick'], 'clockS': a['clockS'], 'pxPerL': a['at']['pxPerL'],
+                pairs.append({'dark': dark_of(np.asarray(cut['two']), np.asarray(cut['baked'])), 'window': window, 'want': want, 'what': what, 'part': a['part'], 'form': a['form'], 'id': a['id'], 'tick': a['tick'], 'clockS': a['clockS'], 'pxPerL': a['at']['pxPerL'],
                               'marks': [t['attack'] for t in a.get('tells', [])], 'box': list(box), 'px': int(d.size), 'pxDiffer': int((d > 0).sum()), 'pxOver15': int((d > 15).sum()), 'most': int(d.max()), 'cut': cut})
     if not pairs:
         raise SystemExit('no pair was read')
@@ -341,7 +355,7 @@ def level(args):
         side = max(p['cut']['two'].width for p in ps)
         WIDTH = max(2 * (2 * side * Z + GAP) + 2 * GAP + 2 * PAD, 1500)
         legend = [
-            f'MADE BY assets-src/body-common/baked-proof.py level from the stills of src/world/bodies/dev/ice-level.mjs: THE REAL LEVEL of land 1, the game\'s own painted floor, its own marks of danger and of health, the rules riding seed {said["two"]["seed"]} with the page\'s rider; {said["two"]["browser"]}. TWO-LAYERED: the tree {tree_line(said["two"]["tree"])}. BAKED: the tree {tree_line(said["baked"]["tree"])}. One seed gives one tick and one body in both runs (held by the script).',
+            f'MADE BY assets-src/body-common/baked-proof.py level from the stills of src/world/bodies/dev/ice-level.mjs: THE REAL LEVEL of land 1, the game\'s own painted floor, its own marks of danger and of health, the rules riding seed {said["two"]["seed"]} with the page\'s rider; {said["two"]["browser"]}. TWO-LAYERED: the tree {tree_line(said["two"]["tree"])}. BAKED: the tree {tree_line(said["baked"]["tree"])}. The two-layered run is the same tree with the bake of the eleven parts taken back in the working tree (bake.py --undo). One seed gives one tick and one body in both runs (held by the script).',
             f'EACH PAIR: left the body as today (its key, then its dark edge, a frame of its own), right the same body at the same tick with the edge baked into its key (one frame). Cut about the body, {2 * LEVEL_HALF_L:g} lengths of the level a side, at {WINDOW_WORDS.get(window, window)}, at the px a L of the level\'s own view at that tick (said over each row; the view opens from its closer start as the run goes on). Above at {Z * 100} percent (this script\'s enlargement, nearest pixel), under it the same at 100 percent.',
             ('THE KNIGHT, his weapons, the effects and the great bodies are laid by the game\'s own painters (the app\'s door, named as the app names it).' if said['two'].get('game') else 'THE KNIGHT AND HIS MOUNT, where a cut shows them, are the page\'s own pale stand-in shapes: this page installs the bodies\' painters alone, the game draws the knight\'s own pictures there.'),
             'THE FREEZE IS A STAND-IN: the rules froze no such body well inside the view on this seed, so the page shows the body frozen in a COPY of the state at a tick the rules gave; the run is not touched. The floor, the marks, the rim, the health mark and the veil are the game\'s own drawing.',
@@ -367,7 +381,7 @@ def level(args):
                 big = {k: v.resize((v.width * Z, v.height * Z), Image.NEAREST) for k, v in p['cut'].items()}
                 sheet.paste(big['two'], (x, y)); sheet.paste(big['baked'], (x + big['two'].width + GAP, y))
                 d.text((x, y + hmax * Z + 4), LEVEL_WHAT[p['what']], font=small, fill=INK)
-                d.text((x, y + hmax * Z + 20), f'{p["pxDiffer"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}', font=small, fill=(170, 170, 160))
+                d.text((x, y + hmax * Z + 20), f'{p["pxDiffer"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}; the dark of the whole cut {p["dark"][1]} to {p["dark"][2]} (mean level of the pixels dark two-layered, and of the same baked)', font=small, fill=(170, 170, 160))
                 sheet.paste(p['cut']['two'], (x, y + hmax * Z + 44)); sheet.paste(p['cut']['baked'], (x + p['cut']['two'].width + GAP, y + hmax * Z + 44))
                 x += 2 * big['two'].width + GAP + 2 * GAP
             y += hmax * (Z + 1) + 44 + 2 * GAP
