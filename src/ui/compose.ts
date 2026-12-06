@@ -10,11 +10,12 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { capsOf, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
-import { LINE_HEIGHT } from './own-words';
+import { capsOf, capsOnPlates, faceRows, headWords, pairWords, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { iconWidth } from './beside';
+import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
-import { clearOf, COMMITTED, lay as layPart, plateRooms } from './kit-register';
+import { clearOf, COMMITTED, lay as layPart, plateRooms, rowOf } from './kit-register';
 import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
 
@@ -122,7 +123,7 @@ export interface Line { from: { x: number; y: number }; to: { x: number; y: numb
 
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -979,6 +980,18 @@ export function clearLines(el: LayoutElement, siblings: readonly LayoutElement[]
   return clear;
 }
 
+/**
+ * The share of its size a one-line word wider than its room is drawn at, by the widths' table (the painter
+ * fits it by the canvas's own measure, which the table was made of); null where it has room, or the table or
+ * the style's measure is not known.
+ */
+function shrunk(el: LayoutElement, words: string, sizePx: number, room: number): number | null {
+  const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+  if (measure === null || !(room > 0)) return null;
+  const wide = measure(words, sizePx);
+  return wide > room ? room / wide : null;
+}
+
 /** A part reaches a pixel or more out of the box it belongs to, and lies on it. */
 function crosses(part: Rect, box: Rect): boolean {
   const out = part.x <= box.x - 1 || part.y <= box.y - 1 || part.x + part.width >= box.x + box.width + 1 || part.y + part.height >= box.y + box.height + 1;
@@ -1005,10 +1018,23 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const stripped = stripWords(plated, paintedIn, (el) => (el.size === undefined ? null : capsOf(sizeAt(el, plated), textPaint(el.style).weight)));
   // Then the label and the figure of a stat's plate stand, as one, in the middle of the room right of its icon
   // (the lead's ruling of Dec 5, 2026, 11:52 PM MT, (2); `statWords`): by their ink, in the file's own units.
-  const file = statWords(stripped, clearIn, (el) => {
-    const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
+  const saidOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null);
+  const sidesIn = (el: LayoutElement) => {
+    const said = saidOf(el);
     return said === null || el.size === undefined ? null : wordInk(said, sizeAt(el, stripped), textPaint(el.style).weight);
-  });
+  };
+  const stats = statWords(stripped, clearIn, sidesIn);
+  // Then a word and the figure after it with its icon stand, as one group, in the middle of their plate (the
+  // lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT, point 2; the sixth reader's row B22; `pairWords`):
+  // by their ink, the letters' width by the widths' table, the icon as the committed register shapes it.
+  const paired = pairWords(stats, (el) => {
+    const said = saidOf(el);
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    return said === null || el.size === undefined || measure === null ? null : measure(said, sizeAt(el, stripped));
+  }, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
+  // Then a plate's own word that keeps the same room at both ends stands in the middle of the plate (the same
+  // rule, points 1, 5 and 6; the sixth reader's row B23; `headWords`): by its ink.
+  const file = headWords(paired, sidesIn);
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
@@ -1288,12 +1314,14 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           ...(told !== null ? { told } : {}),
           // A word of the run's top strip: set by its ink in its clear room (`stripWords`).
           ...((el as Inked).ink === true ? { ink: true as const } : {}),
-          // UP AND DOWN BY THE CAPITALS IS NOT LAID FOR T51 (the lead's order of Dec 6, 2026, 4:09 AM MT, on the
-          // seventh reader's rows 139, 141, 100, 84 and 70: "nothing rides that makes a thing worse than main";
-          // "the up-and-down cure waits for T52"): the ink rev marked every one-line word in the middle of its
-          // box (`caps`), and a heading with no plate was pushed onto its ornament, a pill's tails onto its rim.
-          // No word is marked here now: each keeps main's baseline to the pixel. The painter still reads the
-          // mark (src/ui/paint.ts, `inkRow`); the rule of T52 sets it for a word on a plate's lit face alone.
+          // A word in the middle of its box that may stand on one line: where the painter draws it on one, it
+          // sets it up and down by its capitals' height, not by its line (the lead's ruling of Dec 5, 2026,
+          // 11:52 PM MT, (1); src/ui/strip-words.ts `inkRow`). Not a word told more lines than one, and not a
+          // word under its own icon: the two are placed as one group.
+          // The mark stays only on a word alone in the middle of a plate (`capsOnPlates`, after everything is laid).
+          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') ? { caps: true as const } : {}),
+          // Such a word wider than its room, by the widths' table: the share of its size the painter draws it at (the tail rule counts its tail so).
+          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') && shrunk(el, words, sizeAt(el, file) * scale, room.width) !== null ? { fit: shrunk(el, words, sizeAt(el, file) * scale, room.width)! } : {}),
           // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
           ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
@@ -1455,5 +1483,15 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
+  // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit
+  // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`), and a word
+  // on a tail's line is lifted clear of the foot of its plate's lit face (his ruling of 6:41 AM MT, ONE PLATE, ONE
+  // LINE); the word on a lit plate's empty twin (a plate painted dead) stands on the lit plate's line.
+  capsOnPlates(items, {
+    plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
+    well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
+    dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
+    face: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+  });
   return { items, controls, scrolls };
 }
