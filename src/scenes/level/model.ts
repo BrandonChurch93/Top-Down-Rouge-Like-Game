@@ -426,13 +426,21 @@ export class SceneModel {
    *    thing that stands in the world (a ball, a smoke, a waiting shield) is written so on every tick, and it
    *    stands with the world.
    * PICKS: (a) every stand of the world, not the hand's alone, as the scene's own marks run (Effect): a
-   * pause and a prompt let it run out too; to undo, ask the gate's kind here. (b) NOT TOLD APART, a need of
-   * the contract's and no guess of mine: a show of ONE tick that is no line's circle (a burst, a thread, a
-   * beam's flash) is written `from: now, until: now`, as a standing thing's first tick is, so one caught on
-   * the step the world stops stands for the whole stand still.
+   * pause and a prompt let it run out too; to undo, ask the gate's kind here. (b) NOT TOLD APART BY ITS
+   * TICKS: a show of ONE tick that is no line's circle (a burst, a thread, a beam's flash) is written
+   * `from: now, until: now`, as a standing thing's first tick is. The contract's word WeaponShape.show (T51)
+   * tells it, and is read first; a weapon that does not fill the word leaves such a show standing for the
+   * whole stand still.
    */
   private isShortShow(sh: WeaponShape, it: DrawItem, now: number, wasOne: boolean): boolean {
-    if (sh.flight === true || sh.until - sh.from >= this.shortShow) return false;
+    if (sh.flight === true) return false;
+    // THE RULES' OWN WORD (T51, src/sim/contract/types.ts, WeaponShape.show; src/contracts/world.ts at the
+    // item's `shape`: "A show is a shape that says so ... and, where it does not say the word, a shape of no
+    // flight whose told life is under the scene's short time"): a shape that says it is a show, whatever its
+    // ticks, so a show of one step caught on the step the world stops runs out (PICK (b) above, cured for
+    // every weapon that fills the word). A shape that does not say it is read by its ticks, as before.
+    if (sh.show === true) return true;
+    if (sh.until - sh.from >= this.shortShow) return false;
     return sh.until > now || wasOne || isLineFlash(it);
   }
   private keptAfter(it: DrawItem): number {
