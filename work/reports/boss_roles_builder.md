@@ -146,6 +146,76 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2b: A MEASURE, NO CURE (O790): W4's told sides beside the ring's wall, and the STAND-IN's four corners beside the paint's box (Dec 6, 2026, 1:18 PM MT)
+
+Signed J2b. The lead's YES of 1:12 PM MT: "a measure first on the code of today, no cure before the numbers are with
+me." One new file, `tests/sim/boss/role-corners.measure.test.ts`; it runs only when asked and holds no rule. No file of
+`src/` moves. The row's two things NOT DONE since Dec 3 (the LANES block below, "NOT DONE") are measured here on the
+code of dc52ceb3 (the seat's ab543e55 merged).
+
+**The command, MEASURED** (1:16:42 to 1:16:45 PM MT, alone): `LANE_CORNERS=1 nice -n 15 npx vitest run
+tests/sim/boss/role-corners.measure.test.ts`: 6 passed of 6. Without the word: 6 skipped. Each ride is a role alone on
+the roles' fixture for 9,000 ticks, as `lane-ends.test.ts` rides it. The lines open `MEASURE-CORNERS`
+(`/home/user/j2b-o790-corners.log`).
+
+### 1. W4 Muster Line, the two told sides (the stronger Warlord; ring 6 L, aisle 2.1 L, row 1.2 L deep; 12 Muster Lines)
+
+| what | MEASURED |
+|---|---|
+| on the ring's floor, a grid of a place every 0.05 L on the first tell | beside the aisle: 36,103 places, 36,103 told; in the aisle: 9,116 places, 0 told. On the floor the told shape IS the card's mark (ENEMIES-bosses.md l.522) |
+| a told side | a capsule of radius 10.6 L (1,752 ticks, every one) |
+| beyond the wall along the march | 10.6 L at both walls |
+| beyond the wall at its farthest | 15.542 to 19.970 L |
+| told ground on the floor / beyond the wall | 90.3 L2 / 1,124.3 L2 (12.5 times the floor's) |
+| the rectangle that holds a side, grown by the paint's outset 0.47 L (what the marks' painter lays of a capsule: numbers.ts, SQUARE_LANES) | its corners 11.178 to 24.454 L beyond the wall |
+| what the scene lists of a side (`SceneModel.list` on that tick) | 2 items, each `hazard`, size 10.6 L, 12 L from end to end, mark none, cut none, paintCut none: handed to the painter whole |
+
+The plan: "a mark that would pass the ring wall, a map wall or a solid block is drawn only up to it" (l.154). STATED
+from reading, not measured: the picture's contract has the word for it (`WorldItem.paintCut.ring`, "a place is painted
+if it lies in the grown mark, inside `ring` where one is given"), and the scene gives it to no first listing of a
+hazard today (`rg "paintCut =" src/scenes/level`: the line's listing alone, the walls' boxes). NOT LOOKED AT in the
+game: no still was made by me; whether the eye sees the paint beyond the wall is UNKNOWN.
+
+### 2. W4 Muster Line, the marching row (5,136 ticks of a row that hurts)
+
+| what | MEASURED |
+|---|---|
+| ticks that hurt with the told sides' own shape | 0 |
+| the row's radius | 0 to 0.6 L |
+| the corners of the rectangle that holds a row, against the round wall | at most 0.249 L beyond it (0.913 L with the paint's outset) |
+| hazards of the card still told on a tick a row hurts | 0 |
+
+The last line is a thing of the plan: "Behind the row the mark clears as the row passes" (l.524). In the state the two
+told sides BECOME the two rows on the strike's first tick, so from that tick no floor ahead of the row is told: the
+whole mark goes at once, not behind the row. Whether l.524 asks the floor ahead to stay marked is the lead's to rule.
+
+### 3. The STAND-IN's four corners (the five cards whose mark carries the card's rectangle)
+
+The rider's hurt radius is 0.32 L (`rider_hurt_radius_L`), the paint's outset 0.47 L (`mark_paint_outset_L`); both read
+from the data by the file.
+
+| card | wide | told: the box's corners from what is told | live: the band's radius | live: the band's corners from what hurts | a rider's middle on the farthest corner | the paint's round corner from the shape (its long sides: 0.47) |
+|---|---|---|---|---|---|---|
+| S1 Swoop | 1.8 L | 0.373 L | 0.083 to 0.9 L | 0.035 to 0.373 L | NOT hit, by 0.053 L | 0.843 L |
+| S4 Cross Swoop | 1.8 L | 0.373 L | 0.083 to 0.9 L | 0.035 to 0.373 L | NOT hit, by 0.053 L | 0.843 L |
+| S2, the drum of land 4 | 1 L | 0.207 L | 0.25 to 0.5 L | 0.104 to 0.207 L | hit | 0.677 L |
+| R3 Wheel and Gore | 1.4 L | 0.290 L | 0.069 to 0.5 L | 0.029 to 0.207 L | hit | 0.760 L |
+| Bo2 Fuse Roll | 1 L | 0.207 L | 0.027 to 0.5 L | 0.011 to 0.207 L | hit | 0.677 L |
+
+Read: the corner of a card's rectangle lies 0.414 of the STAND-IN's radius from it. With today's widths only the two
+Swoops leave a place inside the card's rectangle where a rider's middle is not hit: the last 0.053 L of each of the
+band's four corners (the band at its full 1.8 L). On the other three cards a rider whose middle stands anywhere in the
+band's rectangle is hit. Beside the paint: the STAND-IN lies inside the painted shape everywhere; along the long sides
+the paint stands 0.47 L from it, at the four round corners 0.68 to 0.84 L. Every difference errs in the rider's favour.
+NOT LOOKED AT in the game: no still.
+
+### What I did NOT RUN, and my picks
+
+NOT RUN: the boss folder, the quick list, `npm run replay`, the build, the whole `npm test` (a test file that is skipped
+without its word; `npx tsc --noEmit -p .` exit 0). PICKS, said to the lead: (1) the file reads the scene's list
+(`src/scenes/level/model.ts`, read and not changed) so that "handed to the painter whole" is MEASURED and not read;
+(2) the measure is skipped without `LANE_CORNERS=1`, as `runner-chase.measure.test.ts` is without its word.
+
 ## J2b: THE WARCHIEF'S RIDES (O734): one ride reaches no fight, and why; the knight who only flees FALLS, he does not stand for ever (Dec 6, 2026, 1:10 PM MT)
 
 Signed J2b. A measure and a print; no file of `src/` moves but one line of comment in `src/sim/boss/skylord.ts` (the lead's
