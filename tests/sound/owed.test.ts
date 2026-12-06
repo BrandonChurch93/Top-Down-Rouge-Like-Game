@@ -33,6 +33,8 @@ import { ANY, KEY_JOIN, cuesOf, newMemory, pairing, signalsOf } from '../../src/
 import { readerOf } from '../../src/sound/match';
 import type { Pair } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
+import { PLATFORM_CREW } from '../../src/sim/boss/warlord-la5';
+import { EMBER_RIFT } from '../../src/sim/boss/warlord-la6';
 import { actedRides } from './acts';
 import { bossRide, middleBosses } from './bosses';
 import type { BossRide } from './bosses';
@@ -41,6 +43,7 @@ import { SOUND_TEST_LIMIT_MS } from './limits';
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const OWED_FILE = join(import.meta.dirname, 'owed.json');
+const DEAF_FILE = join(import.meta.dirname, 'deaf.json');
 const NOTE = 'The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: no ride asked for it (its sender is not there yet, or no ride reaches its act yet). The list only falls: a line is removed in the rev that brings its sender or its ride. Made with SOUND_OWED_WRITE=1.';
 
 /** A boss by its land and its card: the name of its list. */
@@ -110,6 +113,33 @@ const silent = new Map<string, string[]>(lists.map((boss) => [boss.name, silentO
 
 const readOwed = (): Record<string, string[]> => (existsSync(OWED_FILE) ? (JSON.parse(readFileSync(OWED_FILE, 'utf8')) as { bosses: Record<string, string[]> }).bosses : {});
 
+/** The trigger of a body's own moment and of an attack's beat (src/sound/triggers.ts). */
+const MOMENT = 'bossBeat';
+const BEAT = 'attackBeat';
+
+/**
+ * THE SIGNATURES LISTED AS DEAF BY THEIR NAME, AND THE MOMENTS THAT SOUND THEM. tests/sound/deaf.json lists the
+ * name of a Warlord's signature that a beat of an attack carries and no line of the pairing names. Such a name
+ * is rightly without a line only where the body's own moments ask the signature's cues, by the cue's code
+ * (src/sim/boss/warlord-la5.ts, sayMoment 'B236' and 'B237'; src/sim/boss/warlord-la6.ts, 'B263' and 'B264').
+ * The lead's ruling of Dec 6, 2026, 8:16 AM MT: the two names are listed "on one condition: a test holds what
+ * you STATED, that the body's moments B236, B237, B263 and B264 each ask a cue, so that \"no player meets a
+ * silence\" is measured and not said". The names are the rules' own; the cues are the ruling's and the plan's
+ * rows (game-plan/sound/cues.tsv: B236 "release or travel of Platform Crew", B237 "signature or counter
+ * moment: Platform Crew", B263 the rift flame, B264 "signature or counter moment: Empty the Banner").
+ */
+const SIGNATURES: readonly { word: string; cues: readonly string[] }[] = [
+  { word: PLATFORM_CREW, cues: [] },
+  { word: EMBER_RIFT, cues: [] },
+];
+/** The bosses whose rides send a beat of an attack of this name. */
+const sendersOf = (word: string): Boss[] => bosses.filter((boss) => boss.rides.some((ride) => ride.events.some((event) => event.type === BEAT && event.attack === word)));
+/** A body's moment of one cue's code, as the rules tell it. */
+const isMoment = (event: SimEvent, cue: string): boolean => event.type === MOMENT && event.moment === cue;
+/** The words of the list of the deaf at an attack's beat (a line is a trigger, a part and a word, which may hold spaces). */
+const deafNames = (): string[] => (existsSync(DEAF_FILE) ? (JSON.parse(readFileSync(DEAF_FILE, 'utf8')) as { words: string[] }).words : [])
+  .filter((line) => line.split(' ')[0] === BEAT).map((line) => line.split(' ').slice(2).join(' '));
+
 const count = (of: readonly string[]): Record<string, number> => {
   const out: Record<string, number> = {};
   for (const one of of) out[one] = (out[one] ?? 0) + 1;
@@ -156,6 +186,55 @@ describe('the middle bosses, ridden', () => {
     }
     expect(strange, strange.join('\n')).toEqual([]);
     expect(more).toBeGreaterThan(0);
+  });
+});
+
+describe('a signature listed as deaf by its name is sounded by its body\'s moments', () => {
+  it('each name is a beat\'s on a boss\'s rides, no line names it, and the list of the deaf holds it', () => {
+    expect(SIGNATURES.length).toBeGreaterThan(0);
+    const named = new Set<string>(Object.values(pairing).flatMap((pairs) => pairs.flatMap((pair) => pair.key.split(KEY_JOIN))));
+    const listed = deafNames();
+    for (const { word } of SIGNATURES) {
+      expect(sendersOf(word).length, `"${word}": no ride of a middle boss sends a beat of an attack of this name`).toBeGreaterThan(0);
+      expect(named.has(word), `"${word}": a line of the pairing names it now. Remove its row from SIGNATURES and its lines from tests/sound/deaf.json.`).toBe(false);
+      expect(listed, `"${word}": not in tests/sound/deaf.json at ${BEAT}`).toContain(word);
+    }
+  });
+
+  it('each of its cues is a line of that boss at its own moment, and a ride asks for it', () => {
+    const faults: string[] = [];
+    const said: string[] = [];
+    for (const { word, cues } of SIGNATURES) {
+      if (cues.length === 0) faults.push(`"${word}": no cue is named for it`);
+      for (const boss of sendersOf(word)) {
+        const now = new Set(silent.get(boss.name));
+        for (const cue of cues) {
+          const lines = boss.lines.filter((line) => cueOf(line) === cue && triggerOf(line) === MOMENT);
+          if (lines.length === 0) faults.push(`"${word}", ${boss.name}: ${cue} is no line of this boss at ${MOMENT}`);
+          for (const line of lines) if (now.has(line)) faults.push(`"${word}", ${boss.name}: ${line} is asked for by no ride: the signature is silent there`);
+          const told = boss.rides.reduce((sum, ride) => sum + ride.events.filter((event) => isMoment(event, cue)).length, 0);
+          said.push(`${cue} of ${boss.name} ("${word}") ${told} moments on ${boss.rides.length} rides`);
+        }
+      }
+    }
+    console.log(`sound owed, the signatures listed as deaf by name: ${said.join('; ') || 'none'}`);
+    expect(faults, faults.join('\n')).toEqual([]);
+  });
+
+  it('red control: with one cue\'s moments struck out of the rides, that cue\'s line is silent and no other is', () => {
+    let struck = 0;
+    for (const { word, cues } of SIGNATURES) {
+      for (const boss of sendersOf(word)) {
+        const now = new Set(silent.get(boss.name));
+        for (const cue of cues) {
+          const more = silentOf(boss, (event) => !isMoment(event, cue)).filter((line) => !now.has(line));
+          expect(more.length, `"${word}", ${boss.name}: ${cue} struck out and no line fell silent`).toBeGreaterThan(0);
+          expect(more.filter((line) => cueOf(line) !== cue), `"${word}", ${boss.name}: ${cue} struck out`).toEqual([]);
+          struck += more.length;
+        }
+      }
+    }
+    expect(struck).toBeGreaterThan(0);
   });
 });
 
