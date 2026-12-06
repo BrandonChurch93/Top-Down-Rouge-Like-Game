@@ -26,6 +26,7 @@ import { DIM_MODES, DIM_TURN, turnDim } from './dim';
 import type { DimMode } from './dim';
 import { hazardsOf, inMark, markOutsetL, markOver, shotClearL } from './in-mark';
 import { FlatPicture } from './flat-picture';
+import { GroundCap } from './ground-cap';
 import { GrownBoxes, LaidBoxes } from './laid-box';
 import { StoodPictures, standsWhole } from './stood-cut';
 import type { LaidBox } from '../../contracts/world';
@@ -221,7 +222,12 @@ interface Layer {
   head?: Turn;
   /** Whether the picture being laid has opened its ground looks' layer yet. */
   grounded: boolean;
-  /** Of the ground looks' layer: its one filter, and whether it is on the layer now (groundCapped). */
+  /**
+   * Of the ground looks' layer of the tick's own picture: the scene's one texture it is drawn into and shown
+   * from (ground-cap.ts). Of the ground looks' layer of the picture before a cut alone: `cap`, the engine's
+   * filter, and whether it is on the layer now (groundCapped).
+   */
+  own?: GroundCap;
   cap?: AlphaFilter;
   capped?: boolean;
 }
@@ -363,7 +369,9 @@ export class LevelView implements LevelScene {
    */
   private readonly warm = new FlatPicture(Texture.WHITE);
   /**
-   * THE SAME for the program of the ground looks' cap (groundOf, `cap`; the engine's AlphaFilter), which the
+   * THE SAME for the program of the engine's AlphaFilter, the cap of the ground looks of the PICTURE BEFORE A
+   * CUT alone since ground-cap.ts (groundOf, `cap`; the tick's own picture is drawn into the scene's own
+   * texture and shown by a picture of the batch, with no filter and no program of its own), which the
    * card made at the first ground look of a ride (MEASURED on the built page of cc2187bb, the upright phone,
    * the stored ride la1-1-all-seed-0: at step 699; dev/programs.mjs). One pixel of the engine's own white
    * under a filter of the cap's class and the cap's own settings at strength none: the filter is run, by the
@@ -375,6 +383,8 @@ export class LevelView implements LevelScene {
    * made again at the next ground look.
    */
   private readonly warmCap = new Container();
+  /** The one texture the ground looks of the tick's own picture are drawn into, and its three nodes (ground-cap.ts). */
+  private readonly groundCap = new GroundCap();
 
   constructor() {
     this.root.addChild(this.world.box);
@@ -419,7 +429,7 @@ export class LevelView implements LevelScene {
     this.width = widthPx;
     this.height = heightPx;
     // The model keeps a damage figure under the top interface by the same window (model.ts, setScreen; O893).
-    this.model.setScreen(widthPx / pxPerPt, heightPx / pxPerPt, fieldNumbersPt);
+    this.model.setScreen(widthPx / pxPerPt, heightPx / pxPerPt, fieldNumbersPt, pxPerPt);
     this.drawFrame();
   }
 
@@ -434,6 +444,29 @@ export class LevelView implements LevelScene {
    */
   setGuideArrows(on: boolean): void {
     this.model.setGuideArrows(on);
+  }
+
+  /**
+   * The player's Screen shake, as the setting writes it (model.ts, setScreenShake;
+   * game-plan/GAME-PLAN-settings.md l.35); null takes it back to the setting's start. Handed by the one who
+   * shows the scene, as Reduce motion is. Not in the contract of the scene yet (asked of the contract's builder).
+   */
+  setScreenShake(pct: number | null): void {
+    this.model.setScreenShake(pct);
+  }
+
+  /**
+   * The player's Health bar under mount, as the setting writes it (model.ts, setMountHealthBar;
+   * game-plan/GAME-PLAN-settings.md l.32); null takes it back to the setting's start. Handed by the one who
+   * shows the scene, as the Damage numbers are. Not in the contract of the scene yet (asked of the contract's builder).
+   */
+  setMountHealthBar(on: boolean | null): void {
+    this.model.setMountHealthBar(on);
+  }
+
+  /** Whether the field shows the health bar under the mount (setMountHealthBar). */
+  fieldMountHealthBar(): boolean {
+    return this.model.mountHealthBar();
   }
 
   /** The shake of the last picture: its most move in L, and what it moved and rolled the picture by. */
@@ -511,6 +544,20 @@ export class LevelView implements LevelScene {
     else this.sink.flashing = word;
   }
 
+  /**
+   * The word of the player's Damage numbers (model.ts, setDamageNumbers; game-plan/GAME-PLAN-settings.md
+   * l.38): which hits get a number; null takes it back to the setting's start. A word that is none of the
+   * setting's three throws. Handed by the one who shows the scene, as the flashing is.
+   */
+  setDamageNumbers(word: string | null): void {
+    this.model.setDamageNumbers(word);
+  }
+
+  /** The word of the Damage numbers in force (setDamageNumbers; the setting's start where none was handed): for a test that sets it in Settings and reads it on the field. */
+  fieldDamageNumbers(): string {
+    return this.model.damageNumbers();
+  }
+
   tick(state: State, events: readonly SimEvent[]): void {
     // A ride's first step is taken: the cap's program was made by the pictures before it (warmCap).
     this.warmCap.visible = false;
@@ -568,6 +615,17 @@ export class LevelView implements LevelScene {
    */
   cuedBodies(): readonly number[] {
     return this.model.cuedBodies();
+  }
+
+  /**
+   * Whether the scene still holds a picture of a body of this look and form (model.ts, held; the lead's
+   * ruling of Dec 5, 2026, 2:53 PM MT): for the one who lets a fight's sheets go, asked after tick() and
+   * before draw() of that tick. The picture before a cut (the ghost of fade) is the model's to say as well:
+   * it stands for the ticks of the model's cutFade and is dropped by the first draw() after them, before
+   * anything is rendered.
+   */
+  held(look: string, form: string): boolean {
+    return this.model.held(look, form);
   }
 
   draw(state: State, alpha: number): void {
@@ -759,6 +817,14 @@ export class LevelView implements LevelScene {
       ground.shown = ground.used;
       if (!layer.grounded) ground.head!.node.visible = false;
       ground.box.visible = layer.grounded && ground.used > 0;
+      // The scene's one texture: sized to the layer's rectangle on the screen and aimed where a ground look
+      // stands in this picture; destroyed where none does (ground-cap.ts). Laid plainly (a dev page's
+      // control), the layer is drawn into the picture's own target and no texture stands.
+      const own = ground.own;
+      if (own) {
+        if (ground.box.visible && groundCapped) own.aim(ground.box, layer.box, this.root, this.width, this.height, groundShownAt());
+        else own.drop();
+      }
     }
     return k;
   }
@@ -777,15 +843,18 @@ export class LevelView implements LevelScene {
       ground.box.label = GROUND_LAYER;
       // Shown at the cap's floor on a screen's channel, never at a strength a screen rounds up over it
       // (kinds.ts, groundShownAt). A part's own strength stays its share of the cap itself (`most`).
-      ground.cap = new AlphaFilter({ alpha: groundShownAt(), resolution: 'inherit', antialias: 'inherit' });
+      // The tick's own picture: into the scene's one texture (ground-cap.ts), sized and aimed when the
+      // picture is laid (lay's end). The picture before a cut, drawn once into its own cache: the engine's filter.
+      if (layer === this.world) ground.own = this.groundCap;
+      else ground.cap = new AlphaFilter({ alpha: groundShownAt(), resolution: 'inherit', antialias: 'inherit' });
       ground.head = this.makeTurn();
       layer.ground = ground;
     }
     if (layer.grounded) return ground;
     layer.grounded = true;
-    if (ground.capped !== groundCapped) {
+    if (ground.cap && ground.capped !== groundCapped) {
       ground.capped = groundCapped;
-      ground.box.filters = groundCapped ? [ground.cap!] : null;
+      ground.box.filters = groundCapped ? [ground.cap] : null;
     }
     ground.used = 0;
     ground.pictures = 0;
@@ -800,10 +869,21 @@ export class LevelView implements LevelScene {
     }
     const next = layer.turns[at]?.node ?? layer.dims[at]?.node ?? g;
     const head = ground.head!;
-    if (box.children[box.getChildIndex(next) - 1] !== ground.box) {
-      if (ground.box.parent === box) box.removeChild(head.node, ground.box);
+    // In the picture's box, in this order: the head's turn, [the cap's turn that begins its texture], the
+    // layer's box, [the cap's turn that ends it, the picture that shows it], the shape of the next place.
+    const own = ground.own;
+    if (box.children[box.getChildIndex(next) - 1] !== (own ? own.shown : ground.box)) {
+      if (ground.box.parent === box) {
+        box.removeChild(head.node, ground.box);
+        if (own) box.removeChild(own.begin, own.end, own.shown);
+      }
       box.addChildAt(head.node, box.getChildIndex(next));
+      if (own) box.addChildAt(own.begin, box.getChildIndex(next));
       box.addChildAt(ground.box, box.getChildIndex(next));
+      if (own) {
+        box.addChildAt(own.end, box.getChildIndex(next));
+        box.addChildAt(own.shown, box.getChildIndex(next));
+      }
     }
     // The gate, where it stands open, is shut right before the layer, in the picture the wash is counted
     // in; the parts laid after the layer find it shut.
@@ -831,6 +911,8 @@ export class LevelView implements LevelScene {
       layer.ground.pictures = 0;
       layer.ground.box.visible = false;
       layer.ground.head!.node.visible = false;
+      // No ground look stands: the scene's texture of them is destroyed (ground-cap.ts).
+      if (layer.ground.own) layer.ground.own.drop();
     }
   }
 
@@ -1415,9 +1497,19 @@ export class LevelView implements LevelScene {
     return { parts: this.world.shown + (ground ? ground.shown : 0), pool: this.world.parts.length + (ground ? ground.parts.length : 0), dynamicShapes: this.dynamic.size, pictures: this.world.pictures + (ground ? ground.pictures : 0) };
   }
 
+  /**
+   * The texture the ground looks of the last picture laid are drawn into (ground-cap.ts): its rectangle on
+   * the screen and its sides in pixels, or null where none stands, and how many were made and destroyed
+   * since the scene was made. For a test and a dev page.
+   */
+  groundTexture(): { now: ReturnType<GroundCap['facts']>; made: number; gone: number } {
+    return { now: this.groundCap.facts(), made: this.groundCap.made, gone: this.groundCap.gone };
+  }
+
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
+    this.groundCap.drop();
     this.root.destroy({ children: true });
     // The places' own textures (piece): windows on the packs' sheets, which are not this view's to destroy.
     for (const own of [this.world, this.ghost]) for (const layer of own.ground ? [own, own.ground] : [own]) for (const cut of layer.cuts) if (cut) cut.destroy(false);

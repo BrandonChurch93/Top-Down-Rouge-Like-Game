@@ -38,6 +38,8 @@ of the remote or of the host is asked before the build, and said in notes that o
 | what M3 reads from the plan's commit by name | the sources of the data that are of the plan's commit (`sources` of `src/data/MANIFEST.json`, which the build itself writes) and that this clone did not check out: their blobs at `plan.commit` are fetched by name | M3 (`npm run data`: `pipeline/lib/build.mjs` and `pipeline/tests/helpers.mjs` read them by `git show <plan.commit>:<file>`) |
 | what M2 reads from HEAD by name | the four files `pipeline/parts.mjs` names itself (`METHOD_FILE`, `KIT_PARTS_FILE`, `STAND_INS_FILE`, `SCENE_STAND_INS_FILE`), those not checked out | M2 (`npm run parts -- --check` reads them by `git show HEAD:<file>`) |
 | what LEVELS and HELD read from HEAD by name | the riders' committed tables (`bots/out/levels.md`, `bots/out/held.md`), where not checked out | LEVELS, HELD (the gate itself) |
+| what M1 reads from the commit by name | what three readers of `npm test` read from the commit where their clone did not write it out: the planning's index of the items, by the path the items' recipe names (`index.path` of the recipe `ITEMS.recipe` of `pipeline/art/items.mjs` names); the compose tool's text, by the blob each ramp's row of the kit names (`gloss_from.blob` of `kit.json` under `SRC` of `pipeline/art/ui_kit.mjs`); the planning's layouts, the folder `SOURCE` of `src/ui/carry-screen.mjs` | M1 (`npm test`: `tests/world/sheets/items.test.ts`, `tests/world/kit/ui_kit.ramp.test.ts`, `tests/ui/carry-screen.test.ts` and `tests/ui/carry.test.ts`) |
+| what the code names by a whole path | every file of the commit that a file of code under `tests/`, `src/`, `pipeline/`, `tools/` or `bots/` names by its whole path in a quoted word: those this clone has NOT WRITTEN OUT are said by name, with who names them. Nothing is fetched and nothing is written: a gate writes no tracked file into its launcher's tree | no line: a note. A test that reads such a file from the working tree is red by the clone; M1 then names that red `OF THE CLONE` (below) |
 | the host's listing of the tree | `gh api` of the commit's tree, walked down where a listing is cut short; with `--no-remote`, or when every tracked file is checked out, it is not asked | M15 |
 | the text files not checked out | the tracked files this clone did not check out are sorted by the two rules the checked-out files are searched under (not binary by name; no larger than 8 MiB, by the host's listing), and the blobs of the text files are fetched by name in one call (`tools/lib/gate-keys.mjs`, its tests `tests/tools/gate-keys.test.ts`). With `--no-remote`, or where the listing gave no size, nothing is fetched. MEASURED Dec 6, 2026 on the tree of 09b5b484: 37,433 of 53,928 files, 24,183 blobs, 596.9 MiB; the 20,182 blobs the clone lacked came in 5.3 s and took 96 MB of the clone | M15 (its search for a key or a password) |
 
@@ -72,6 +74,52 @@ clone that fetches by the way such a read is green, and it is named there so tha
 clone that fetches nothing is red by it. What the trace does not see: a run held by a record (it was ridden
 elsewhere), a call made with an environment of its own, and a blob read by the way by another call of git
 (`git diff`, `git grep` and the like are counted by name in the note, not read).
+
+### The walk: the list is held against the code before a run
+
+The trace names a read after it was made, and only in a clone where it was made by git. The case: the whole
+run on main `c2535c66` (Dec 5, 2026, 1:54 to 3:29 PM MT, by the maker of a record, in a clone that fetches
+nothing by the way) read 1 failed of 22,484: `tests/world/sheets/items.test.ts` reads the planning's index
+"from the tree where it is written out, else from the commit", and every gate before it had ridden in a
+clone that wrote the file out. So the code itself is read, by a test of `npm test`
+(`tests/tools/git-reads.test.ts`, "THE WALK"):
+
+- every file of code under `tests/`, `src/`, `pipeline/`, `tools/` and `bots/` is read for a call of git that
+  asks for an object by name (`git show`, `git cat-file`; `gitCallsIn` of `tools/lib/git-hold.mjs`);
+- each such file must stand in the register `GIT_READERS` of `tools/lib/git-hold.mjs`, and say either which
+  rows of the list hold what it reads, with the number of its calls, or in words why it reads no blob a clone
+  can lack (a script run by hand, a repo of the test's own making, a commit and no blob);
+- a file that calls and has no row is a red of that test, by name and with its lines; so is a row whose file
+  calls no more, and a file whose calls are more or fewer than its row counts.
+
+A builder who adds such a call asks the gate's builder (T1) for the row, with what is read and when: the row
+takes its paths from the file the reader takes them from, as every row does.
+
+What the walk does not see, said as it is: a path the code joins from parts or reads out of a file is on the
+list only by the row its reader was given; whether a file "is started by no test and no step" is the reading
+of the day the row was written (STATED in the row), and git's trace of every gate, and now of every record's
+maker (`gate-record: git reads: ...`, the trace `out/work/gate/record-<kind>-git-trace.jsonl`), names the
+read that proves it false.
+
+### A file read from the working tree that a clone has not written out
+
+The other kind (Dec 5, 2026: `tests/world/kit/ui_kit.portraits.test.ts`, red in three builders' clones by
+`ENOENT ... references/approved/MANIFEST.sha256`): a test reads a tracked file by the file system, by no call
+of git, and the clone did not write it out. Two notes, and no FAIL of their own (the lead's yes of 3:38 PM MT):
+
+- before the run, in the first minutes and in the maker's print: the files of the commit that the code names
+  by a whole path and this clone has not written out (the row of the table above). The clone is judged by no
+  list of patterns: it is asked what it holds;
+- after `npm test`, where it is red: `gate: (M1, <clock>) OF THE CLONE, not of the game, <n>: ...` names each
+  failed test, and each file that could not be loaded, whose words say a file could not be opened (`ENOENT`)
+  that the commit holds and this clone has not written out. The line M1 reads what it read: a red is a red
+  until a run in a clone that holds the file is green. A run held by a record was made in its maker's clone:
+  the maker's print says the same there.
+
+What these do not see: a path joined from parts where the test is green in the gate's clone (nothing was red
+to read), and a file a test reads by a folder's listing. The cure of such a red is not the gate's: its
+launcher writes the file out (`git sparse-checkout add <path>`), or the test's owner reads it from the commit
+where the tree lacks it, and the list then holds the blob by a row.
 
 ## The host and the kind of a red
 
@@ -148,6 +196,13 @@ its bytes and sha256.
   phase-2.json>` (the same lines, the same PASS and FAIL, the same words but for the time a command took and
   the hour; exit 0 when equal). Keep the whole gate's `out/work/gate/phase-2.json` under another name before
   the second gate writes over it.
+- THE PROOF OF DEC 5, 2026, on main 1fe21cdc (T47's gate): NOT equal by the letter. 40 lines, 26 held by a
+  record, every state equal (38 the same PASS or NOT DUE, MARKS and PROGRAMS red on both sides by the same
+  words: equal and red, not a pass), 39 lines equal in their words, one difference: M9 held the same seven
+  sentences in two orders. The gate laid the lines a measure's tests print (`M9: ...`) in the order the test
+  files printed them, and that order is of the run (which worker of npm test ends first), not of the tree.
+  Since then `printedBy` (`tools/lib/gate2.mjs`) lays them in the order of their letters. A proof is owed
+  again on a tree where that gate stands: until it reads equal, the rule above closes no phase by records.
 
 ## What an owner does to turn a line green
 

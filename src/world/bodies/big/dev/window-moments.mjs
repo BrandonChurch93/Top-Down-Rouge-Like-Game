@@ -65,6 +65,8 @@ const FROZEN = 'frozen';
 const SEEN_RIDER = { side: 0.75, below: 1 };
 /** The page's own: the ice is looked at from this many steps into a frozen span. */
 const FROZEN_IN = 3;
+/** The page's own: a body's going or standing is looked at from this many steps into it (a stride under way, a rest settled). */
+const GOING_IN = 12;
 /** The page's own: how far through a tell the still is taken (the capture agent's table has the same two). */
 const SHARE_FIGHT = 0.85;
 const SHARE_ELITE = 0.9;
@@ -83,6 +85,7 @@ const BODIES = {
   draugr: { part: 'body-la5-giant-frost-draugr', elite: false, said: 'Giant Frost Draugr' },
   stalker: { part: 'body-la5-giant-snow-stalker', elite: false, said: 'Giant Snow Stalker' },
   glacialRam: { part: 'body-la5-giant-glacial-ram', elite: false, said: 'Giant Glacial Ram' },
+  warchief: { part: 'body-la1-skull-banner-warchief', elite: false, said: 'Skull-Banner Warchief' },
 };
 for (const b of Object.values(BODIES)) { b.look = KEYS[b.part].look; b.top = TOPS[b.part]; b.L = JSON.parse(readFileSync(at(`assets-src/${b.part}/part.json`), 'utf8')).size.L; }
 /**
@@ -126,6 +129,22 @@ const MOMENTS = [
     // a hit that lands while the fight rests or walks up: there alone the flinch's own keys show (big.ts, poseAt)
     { words: `${word} giant flinch`, body, hit: true, phases: ['rest', 'approach'] },
   ]),
+  // the Skull-Banner Warchief at play (LA1.6, 8, 9 and 10 hold his fight; --level): a fight of a role, so the attack
+  // is the code of the card played (ownOf): a tell of each card of his loop, the strikes of W2 and W3, and the
+  // standard's raising (the pose `raise`, no card)
+  { words: 'Warchief W1 tell', body: 'warchief', attack: 'W1', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief W2 tell', body: 'warchief', attack: 'W2', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief W2 strike', body: 'warchief', attack: 'W2', phase: 'strike', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief W3 tell', body: 'warchief', attack: 'W3', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief W3 strike', body: 'warchief', attack: 'W3', phase: 'strike', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief raises the standard', body: 'warchief', attack: null, phase: 'raise', loop: (n) => true, loopWords: 'any loop' },
+  // his walk and his rest (the lead's row of Dec 5, 2026, 6:19 PM MT: "two stills of his WALK and his REST by the
+  // standard"): the phases in which the rules walk him (to the one place of his standard before his loop, back
+  // toward the banner after a Reave) while he goes, and his rest while he stands; `going` is the rules' own word
+  // of it, his velocity, which the scene hands the painter as the item's speed (src/scenes/level/model.ts)
+  { words: 'Warchief walks to his place', body: 'warchief', attack: null, phase: 'toPlace', going: true, loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief walks back to his standard', body: 'warchief', attack: null, phase: 'back', going: true, loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief rests by his standard', body: 'warchief', attack: null, phase: 'rest', going: false, loop: (n) => true, loopWords: 'any loop' },
 ].filter((m) => (a.hits !== undefined || !m.hit) && (typeof a.moments !== 'string' || a.moments.split(',').some((w) => m.words.includes(w.trim()))));
 if (MOMENTS.length === 0) { console.error(`window moments: no moment holds one of "${a.moments}"${a.hits === undefined ? ' (the hits are made with --hits)' : ''}`); process.exit(1); }
 /** The words of the player's `flashing` a hit is drawn under, the setting's start first (tools/view.mjs draws under it where no word is given). */
@@ -152,6 +171,21 @@ function seenOf(st, e, body, step, strip) {
   // (SEEN in the upright phone's still of the Smash's tell: the scene draws the knight over a body he stands behind too)
   const covered = Math.abs(r.x - e.pos.x) <= SEEN_RIDER.side * body.L && r.y - e.pos.y >= -body.top.topL && r.y - e.pos.y <= SEEN_RIDER.below * body.L;
   return { step, tick: st.clock.tick, id: e.id, view: { w: r3(v.w), h: r3(v.h), x: r3(v.x), y: r3(v.y), hudTop: r3(top) }, body: { x: r3(e.pos.x), y: r3(e.pos.y) }, rider: { x: r3(r.x), y: r3(r.y) }, feet, whole, covered };
+}
+/** The frame's phase while a role fights (src/sim/boss/role.ts; dev.ts, ROLE_PHASE). */
+const ROLE_PHASE = 'role';
+/**
+ * The fight's own state of the rules (state.boss.own), or null. A fight of a role holds the one word `role` as its
+ * phase and the role's bag under its own key: it is said in the words the scene's item carries, as dev.ts says it
+ * (own): the fight's pose, the body's own act, its end and its card's code.
+ */
+function ownOf(st) {
+  const fight = st.boss ?? null;
+  if (fight === null) return null;
+  const o = fight.own ?? null;
+  if (o === null || o.phase !== ROLE_PHASE) return o;
+  const act = st.enemies.find((x) => x.id === fight.enemyId)?.act;
+  return { phase: fight.pose ?? '', until: act?.until ?? 0, attack: act?.card ?? '', loop: o.loop ?? 0, step: o.step ?? 0, rose: false };
 }
 /** The time taken of a moment's times: whole and the knight not over it; else its feet inside; else the first. */
 function taken(times) {
@@ -204,6 +238,7 @@ try {
     const tells = new Map(); // a tell in hand: the key of the moment and the body's id, to its start, end and whether its still is noted
     const spans = Object.fromEntries(MOMENTS.filter((m) => m.frozen).map((m) => [m.words, []]));
     const loops = {};
+    const said = {}; // a body of a fight to the phases and attacks the rules held it in, each once, as they came
     const hit = new Map();
     const blow = new Map(); // a body's id to the world tick of its last hit that was not guarded, and of the one before it
     const strip = replay.start.view.hudTop / replay.start.view.h;
@@ -224,7 +259,7 @@ try {
       }
       for (const m of MOMENTS) {
         const body = BODIES[m.body];
-        const own = st.boss?.own ?? null;
+        const own = ownOf(st);
         const these = body.elite
           ? st.enemies.filter((x) => x.body === body.look && x.hp > 0)
           : st.enemies.filter((x) => st.boss && x.id === st.boss.enemyId && x.body === body.look && x.hp > 0);
@@ -250,18 +285,29 @@ try {
             if (bag && bag.st === (m.hand ?? 'tell') && cardName(m.body, bag.card) === m.card) tell = { until: bag.until, said: `${m.hand ?? 'tell'} of ${m.card} (card ${bag.card})` };
           } else if (own && st.boss.stage === 'fight') {
             loops[m.body] = Math.max(loops[m.body] ?? 0, own.loop ?? 0);
-            if (own.phase === 'tell' && (m.attack === null || own.attack === m.attack) && m.loop(own.loop ?? 0)) tell = { until: own.until, said: `tell of ${own.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
+            (said[m.body] ??= new Set()).add(`${own.phase}${own.attack ? ` of ${own.attack}` : ''}`);
+            // a moment that names a phase of the fight is taken in that phase; a tell where none is named
+            const goes = Math.hypot(e.vel?.x ?? 0, e.vel?.y ?? 0) > 0;
+            if (own.phase === (m.phase ?? 'tell') && (m.attack === null || own.attack === m.attack) && m.loop(own.loop ?? 0) && (m.going === undefined || m.going === goes)) tell = { until: own.until, said: `${m.phase ?? 'tell'} of ${own.attack === '' ? 'no attack' : own.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
           }
           const key = `${m.words}\n${e.id}`;
           if (tell === null) { tells.delete(key); continue; }
           let hand = tells.get(key);
           if (!hand || hand.until !== tell.until) { hand = { from: now, until: tell.until, noted: false }; tells.set(key, hand); }
+          // a moment of his going or his standing is taken once he has gone or stood so for GOING_IN steps, outside a flash of a hit
+          if (m.going !== undefined) {
+            if (!hand.noted && now >= hand.from + GOING_IN && !flash) {
+              hand.noted = true;
+              times[m.words].push({ ...seenOf(st, e, body, s, strip), flash, said: `${body.said}: ${tell.said}, ${m.going ? 'going' : 'standing'} since tick ${hand.from}, ${now - hand.from} ticks` });
+            }
+            continue;
+          }
           // a moment that names a key is taken in the middle of that key's share of the hand (the keys of a clip share its time evenly)
           const share = m.key ? (m.key.nth - 0.5) / m.key.of : body.elite ? SHARE_ELITE : SHARE_FIGHT;
           const due = hand.from + Math.floor((hand.until - hand.from) * share);
           if (!hand.noted && now >= due && (!flash || now >= hand.until - 1)) {
             hand.noted = true;
-            times[m.words].push({ ...seenOf(st, e, body, s, strip), flash, said: `${body.said}${body.elite ? ` (enemy ${e.id})` : ''}: ${tell.said}, ${Math.round(share * 100)} percent through${now > due ? ` and ${now - due} ticks on` : ''}${flash ? ', IN ITS FLASH OF A HIT to the tell\'s end' : now > due ? ', its flash of a hit ended' : ''} (tell from tick ${hand.from} to ${hand.until})` });
+            times[m.words].push({ ...seenOf(st, e, body, s, strip), flash, said: `${body.said}${body.elite ? ` (enemy ${e.id})` : ''}: ${tell.said}, ${Math.round(share * 100)} percent through${now > due ? ` and ${now - due} ticks on` : ''}${flash ? ', IN ITS FLASH OF A HIT to the end of it' : now > due ? ', its flash of a hit ended' : ''} (${body.elite ? m.hand ?? 'tell' : m.phase ?? 'tell'} from tick ${hand.from} to ${hand.until})` });
           }
         }
       }
@@ -276,7 +322,7 @@ try {
     const rows = [];
     for (const m of MOMENTS) {
       const t = taken(times[m.words]);
-      if (!t) { console.log(`window moments: ${window}: ${m.words}: NONE in this ride${m.hit ? ' (the rules send no hit of it that stands clear of the one before)' : m.frozen ? ' (the rules never hold it frozen)' : m.attack !== undefined ? ` (the fight's highest loop: ${loops[m.body] ?? 'no fight'})` : ''}`); continue; }
+      if (!t) { console.log(`window moments: ${window}: ${m.words}: NONE in this ride${m.hit ? ' (the rules send no hit of it that stands clear of the one before)' : m.frozen ? ' (the rules never hold it frozen)' : m.attack !== undefined ? ` (the fight's highest loop: ${loops[m.body] ?? 'no fight'}${said[m.body] ? `; the rules held it in: ${[...said[m.body]].join(', ')}` : ''})` : ''}`); continue; }
       console.log(`window moments: ${window}: ${m.words}: step ${t.step}, tick ${t.tick}, time ${t.nth} of ${t.of}: ${t.why}`);
       if (m.hit) for (const flashing of FLASHINGS) rows.push({ moment: `${m.words}, Flashing ${flashing}`, flashing, ...t });
       else rows.push({ moment: m.words, ...t });

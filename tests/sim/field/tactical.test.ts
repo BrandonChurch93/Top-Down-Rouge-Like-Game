@@ -36,8 +36,8 @@ const starts = (shares: number[]): number[] => {
 };
 const ITEM_FROM = starts(ITEMS.map((i) => i.share));
 const KIND_FROM = starts(KINDS.map((k) => k.share));
-/** A place out of the rider's reach and out of the view, the i-th of a row. */
-const farPlace = (f: FieldFixture, i: number) => ({ x: f.state.view.w + i, y: f.state.view.h });
+/** A place out of the rider's reach and out of the view, the i-th of a row: past the window itself (view.base), so past whatever the field shows of it. */
+const farPlace = (f: FieldFixture, i: number) => ({ x: f.state.view.base.w + i, y: f.state.view.base.h });
 
 interface Scripted { draws: number; left: number[] }
 /** Give the stream prop.drop the numbers of a script, then NOTHING; every other stream stays the run's own. */

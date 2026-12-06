@@ -50,7 +50,7 @@ import { loadConfig } from './config-env.mjs';
 import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
-import { entriesOf, gitReadList, holdBlobs, layBlobs, offTheList, tracedReads } from './lib/git-hold.mjs';
+import { entriesOf, gitReadList, holdBlobs, holdShas, layBlobs, namedNotWritten, offTheList, redsOfTheClone, tracedReads } from './lib/git-hold.mjs';
 import { endWords, freeMbOf, hostOf, hostWords, redWords } from './lib/gate-host.mjs';
 import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
@@ -81,6 +81,10 @@ export const PHASE2 = {
   // The records of the stored rides played again (tools/replay.mjs) and played twice (tools/determinism.mjs).
   replay: { record: 'out/work/replay/replay.json', twice: 'out/work/determinism/replays.json' },
   parts: { script: 'parts', words: ['node', 'pipeline/parts.mjs'], tool: 'pipeline/parts.mjs', record: 'out/work/parts/check.json' },
+  // The readers of npm test that read from the commit what their clone did not write out (tools/lib/git-hold.mjs,
+  // the rows of M1): each file names, in a constant of its own, where what it reads is said. `rows`: the file of
+  // the kit's rows under the folder the kit's builder names (the ramps' test reads it by the same two names).
+  reads: { items: 'pipeline/art/items.mjs', kit: 'pipeline/art/ui_kit.mjs', rows: 'kit.json', screens: 'src/ui/carry-screen.mjs' },
   // The riders' ride of every level: `npm run levels`, bots/levels.mjs (the manager's answer of Dec 3, 2026, 1:16 AM MT, BUILD-19, 2: the ride
   // has a name of its own, since `probe` is the measurement page of kit/05-ARCHITECTURE.md l.136; the riders' mail of 1:46 AM MT). Its table is
   // committed at `table`; the gate has the run write its own to `out`, so that no tracked file is written here (kit/05-ARCHITECTURE.md l.139).
@@ -515,13 +519,38 @@ export async function holdGitReads(root, cfg, fetch = true) {
     checks = readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.py')).sort().map((f) => ({ file: `${dir}/${f}`, text: readFileSync(`${root}/${dir}/${f}`, 'utf8') }));
   } catch { checks = null; }
   const out = [];
-  for (const listed of gitReadList({ planCommit: cfg.plan?.commit ?? null, sources, parts, checks, tables: { LEVELS: PHASE2.ride.table, HELD: PHASE2.held.table } })) {
+  for (const listed of gitReadList({ planCommit: cfg.plan?.commit ?? null, sources, parts, checks, tables: { LEVELS: PHASE2.ride.table, HELD: PHASE2.held.table }, tests: testReadsOf(root) })) {
     // What a text names is a file only where the commit holds it by that very path: the rest is no path.
     const row = listed.named && !listed.fault ? { ...listed, paths: entriesOf(root, listed.rev, listed.paths).entries.map((e) => e.path).filter((p) => listed.paths.includes(p)) } : listed;
-    const held = row.fault ? null : row.paths.length === 0 ? { entries: [], asked: 0, missing: 0, fetched: 0, fault: null } : holdBlobs({ root, rev: row.rev, paths: row.paths, only: (path) => !existsSync(`${root}/${path}`), fetch });
+    const held = row.fault ? null
+      : row.blobs ? holdShas({ root, shas: row.blobs, fetch })
+        : row.paths.length === 0 ? { entries: [], asked: 0, missing: 0, fetched: 0, fault: null } : holdBlobs({ root, rev: row.rev, paths: row.paths, only: (path) => !existsSync(`${root}/${path}`), fetch });
     out.push({ row, held });
   }
   return out;
+}
+
+/**
+ * What three readers of npm test name of the commit (the rows of M1 of gitReadList), each read from the file
+ * its reader takes it from. The readers' files are read as texts and are not loaded: the gate's first minutes
+ * run no code of the game. Each is null where its file or its word could not be read.
+ * @param {string} root
+ * @returns {{ itemsIndex: string | null, rampBlobs: string[] | null, layouts: string | null }}
+ */
+export function testReadsOf(root) {
+  const R = PHASE2.reads;
+  const textOf = (path) => { try { return readFileSync(`${root}/${path}`, 'utf8'); } catch { return null; } };
+  const jsonOf = (path) => { try { return JSON.parse(readFileSync(`${root}/${path}`, 'utf8')); } catch { return null; } };
+  /** `export const NAME = '<word>'` of a text. */
+  const constOf = (text, name) => new RegExp(`^export const ${name} = (['"])([^'"\\n]+)\\1`, 'm').exec(text ?? '')?.[2] ?? null;
+  // The items: `ITEMS.recipe` names the recipe, and the recipe names the planning's index (`index.path`).
+  const recipe = /^export const ITEMS = \{[^}\n]*\brecipe: (['"])([^'"\n]+)\1/m.exec(textOf(R.items) ?? '')?.[2] ?? null;
+  const index = recipe ? jsonOf(recipe)?.index?.path : null;
+  // The kit: `SRC` names the folder of the kit's rows, and a ramp's row names a blob (`gloss_from.blob`).
+  const src = constOf(textOf(R.kit), 'SRC');
+  const rows = src ? jsonOf(`${src}/${R.rows}`)?.rows : null;
+  const blobs = rows && typeof rows === 'object' ? [...new Set(Object.values(rows).map((r) => r?.gloss_from?.blob).filter((b) => typeof b === 'string' && /^[0-9a-f]{40,64}$/.test(b)))] : null;
+  return { itemsIndex: typeof index === 'string' && index ? index : null, rampBlobs: blobs, layouts: constOf(textOf(R.screens), 'SOURCE') };
 }
 
 /**
@@ -540,7 +569,37 @@ export async function holdForRides(root, cfg, fetch = true) {
   /** @type {string | null} */
   let fault = null;
   try { reads = await holdGitReads(root, cfg, fetch); } catch (e) { fault = String(e?.message ?? e).split('\n')[0]; }
-  return { m7, marks, reads, fault };
+  // The other kind: what the code names by a whole path, files of the commit, that this clone has not written
+  // out. Nothing is fetched and nothing is written: it is said (tools/lib/git-hold.mjs, namedNotWritten).
+  /** @type {ReturnType<typeof namedNotWritten>} */
+  let named;
+  try { named = namedNotWritten({ root }); } catch (e) { named = { named: 0, absent: [], fault: String(e?.message ?? e).split('\n')[0] }; }
+  return { m7, marks, reads, fault, named };
+}
+
+/**
+ * The words of what the code names and this clone has not written out: a note, and no fault of the gate's.
+ * @param {ReturnType<typeof namedNotWritten> | null | undefined} n
+ */
+export function namedWords(n) {
+  const head = 'what the code names by a whole path, of the files of the commit';
+  if (!n || n.fault) return `${head}: NOT READ: ${n?.fault ?? 'no reading'}`;
+  if (n.absent.length === 0) return `${head}: ${n.named} files, and this clone has written every one out`;
+  const one = (a) => `${a.path} (named by ${a.by.slice(0, 2).join(', ')}${a.by.length > 2 ? ', ...' : ''})`;
+  return `${head}: ${n.named} files; NOT WRITTEN OUT in this clone, ${n.absent.length}: ${n.absent.slice(0, NAMED_AT_MOST).map(one).join('; ')}${n.absent.length > NAMED_AT_MOST ? '; ...' : ''}. ` +
+    'A test that reads one of them from the working tree is red by this clone and not by the game; nothing was fetched and nothing was written (git sparse-checkout add <path> writes one out)';
+}
+
+/**
+ * The words of the reds of a run of tests that are of the clone (tools/lib/git-hold.mjs, redsOfTheClone).
+ * Null where there is none: the note is then not said.
+ * @param {ReturnType<typeof redsOfTheClone>} reds
+ */
+export function ofTheCloneWords(reds) {
+  if (reds.length === 0) return null;
+  const one = (r) => `${r.file}${r.test ? ` > ${r.test}` : ' (the file could not be loaded)'}: ${r.path}`;
+  return `OF THE CLONE, not of the game, ${reds.length}: a red whose words say a file could not be opened, a file the commit holds and this clone has not written out: ` +
+    `${reds.slice(0, NAMED_AT_MOST).map(one).join('; ')}${reds.length > NAMED_AT_MOST ? '; ...' : ''}. The line stands as it reads: a red is a red until a run in a clone that holds the file is green`;
 }
 
 /** What holdForRides held, a line a list, as the gate's first minutes say it. @param {Awaited<ReturnType<typeof holdForRides>>} held */
@@ -551,9 +610,13 @@ export function holdForRidesWords(held) {
   for (const { row, held: h } of held.reads) {
     const names = h && h.entries.length ? ` (${h.entries.slice(0, NAMED_AT_MOST).map((e) => e.path).join(', ')}${h.entries.length > NAMED_AT_MOST ? ', ...' : ''})` : '';
     const notIn = h?.fault && / not in the commit$/.test(h.fault) ? h.fault : null;
-    out.push(`what ${row.step} reads from commit ${row.rev} by name and this clone did not check out (${row.reader}): ` +
-      (row.fault || !h ? `NOT LISTED: ${row.fault}` : `${h.entries.length} of ${row.paths.length} files${names}; ${h.missing} of their ${h.asked} blobs were not in this clone, ${h.fetched} fetched by name${notIn ? `; ${notIn}` : h.fault ? `; NOT HELD: ${h.fault}` : ''}`));
+    out.push(row.blobs
+      ? `what ${row.step} reads from git by a blob's own name (${row.reader}): ` +
+        (row.fault || !h ? `NOT LISTED: ${row.fault}` : `${h.asked} ${h.asked === 1 ? 'blob' : 'blobs'}; ${h.missing} were not in this clone, ${h.fetched} fetched by name${h.fault ? `; NOT HELD: ${h.fault}` : ''}`)
+      : `what ${row.step} reads from commit ${row.rev} by name and this clone did not check out (${row.reader}): ` +
+        (row.fault || !h ? `NOT LISTED: ${row.fault}` : `${h.entries.length > row.paths.length ? `${h.entries.length} files under ${row.paths.length} named ${row.paths.length === 1 ? 'path' : 'paths'}` : `${h.entries.length} of ${row.paths.length} files`}${names}; ${h.missing} of their ${h.asked} blobs were not in this clone, ${h.fetched} fetched by name${notIn ? `; ${notIn}` : h.fault ? `; NOT HELD: ${h.fault}` : ''}`));
   }
+  out.push(namedWords(held.named));
   return out;
 }
 
@@ -585,12 +648,13 @@ export function gitReadsOf(m) {
 /**
  * The words of the note of the gate's end on what its steps read from git (gitReadsOf).
  * @param {ReturnType<typeof gitReadsOf>} r @param {string} trace the trace's path, as shown
+ * @param {string} [who] whose calls the trace holds: the gate's own steps, or the runs of a record's maker
  */
-export function gitReadsWords(r, trace) {
+export function gitReadsWords(r, trace, who = 'the steps this gate rode itself') {
   if (r.fault) return `NOT READ: ${r.fault} (${trace})`;
   const others = Object.entries(r.others).map(([k, n]) => `${k} ${n}`).join(', ');
   const one = (o) => `${o.object} (git ${o.sub}${o.by ? ` by ${o.by}` : ''}, ${o.calls} ${o.calls === 1 ? 'call' : 'calls'}, blob ${o.sha}${o.missing ? ', NOT IN THIS CLONE' : ''})`;
-  return `the steps this gate rode itself called git ${r.calls} times; ${r.reads} asked git show or git cat-file for an object by name` +
+  return `${who} called git ${r.calls} times; ${r.reads} asked git show or git cat-file for an object by name` +
     `${r.byStdin ? `, ${r.byStdin} gave their objects by stdin` : ''}${others ? `; other calls that can read a blob by the way: ${others}` : ''}; ` +
     (r.offTheList.length === 0 ? `no blob was read by name that the first minutes did not hold (${r.heldInTheFirstMinutes} blobs) or this clone did not check out`
       : `OFF THE LIST, ${r.offTheList.length}: ${r.offTheList.slice(0, NAMED_AT_MOST).map(one).join('; ')}${r.offTheList.length > NAMED_AT_MOST ? '; ...' : ''}. ` +
@@ -1262,6 +1326,16 @@ let freshNote = '';
     p2.testOut = test.out;
     const notRun = p2.tests.filter((t) => t.status !== 'passed' && t.status !== 'failed');
     log.push(`===== the tests of npm test by name: ${p2.tests.length} read from ${PHASE2.testReport}${report?.fault ? ` (${report.fault})` : report ? '' : ' (no report was written)'}; ${notRun.length} did not run, by name:`, ...notRun.map((t) => `  ${t.status}  ${t.file} > ${t.titles.join(' > ')}`));
+    // A red by a file this clone did not write out is named as such, in a note: the line reads what it reads.
+    // (A run held by a record was made in its maker's clone: the maker's print says its own.)
+    if (report && !report.fault && !held) {
+      let words = null;
+      try {
+        const holds = (path) => git('ls-tree', '--name-only', 'HEAD', '--', path).stdout.trim() === path;
+        words = ofTheCloneWords(redsOfTheClone({ report, root: at('.'), holds, written: (path) => existsSync(at(path)) }));
+      } catch (e) { words = `OF THE CLONE: NOT READ: ${String(e?.message ?? e).split('\n')[0]}`; }
+      if (words) { console.log(`gate: (M1, ${mt()}) ${words}`); log.push(`===== M1, of the clone, ${mt()}: ${words}`); }
+    }
   }
   const count = test.out.match(/Tests\s+(\d+) passed(?:.*?\((\d+)\))?/);
   const failedTests = test.out.match(/Tests\s+.*?(\d+) failed/);

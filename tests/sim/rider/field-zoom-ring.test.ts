@@ -3,12 +3,18 @@
 //  (a) a ring's zoom is min(max(field, need), cap), need and cap as before the rule: the zoom the fight
 //      goes to is the one of a start of 1.00, in every window;
 //  (b) the ease goes from the field's value to it, from the warning's first tick, by no jump;
-//  (c) the way back goes to the field's value, not to 1.00, by no jump, and stands on it;
+//  (c) the way back goes to the field's value, by no jump, and stands on it;
 //  (d) the upright phone eases from the field's value to 1.00;
-//  (e) the field's value goes on under a fight, and the way back ends on the value of that tick: a twin
-//      that met no fight shows the same zoom from the ease's end on;
+//  (e) the field's value does not go on under a fight: the ring ended the close view, and a twin that met
+//      no fight is still closer when the way back is over;
 //  (f) Reduce motion: the zoom steps to the fight's at the warning's first tick and steps back to the
 //      field's value at the tick the ease back would end.
+// MOVED BY kit/addenda/033 (a ring ends the close view; the lead's ruling C of Dec 5, 2026, 5:35 PM MT), rule
+// 4: "Rule 6 of addendum 031 stands in its words (`The way back after the fight goes to the field value, by
+// today's ease`); what changes is the value it finds there": from the warning's first tick the field's value
+// is 1.00, so (c) and (f) find 1.00 where they found the start value, and (e), which held that the value
+// drifts on under a fight (addendum 031 as built), holds what rule 1 puts in its place. (a), (b) and (d)
+// stand as they were. The clauses of 033 itself are field-zoom-first-ring.test.ts.
 // No number of the game is typed here (tests/sim/rider/field-zoom-bed.ts).
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -57,6 +63,8 @@ function over(f: Fixture): void {
 }
 /** The zoom the fight goes to in the fixture's window, under a data. */
 const fightZoom = (f: Fixture, data: SimData): number => ringFit(data, f.state.view.base, RING_R).zoom;
+/** The field's value: what the rule keeps in the camera's own part, 1.00 where it keeps none. */
+const fieldOf = (f: Fixture): number => (f.state.rider.own as unknown as { cam: { field?: number } }).cam.field ?? ZOOM_NONE;
 function crowd(f: Fixture, count: number): void {
   for (let i = 0; i < count; i++) body(f, f.state.rider.pos.x, f.state.rider.pos.y, { contact: false });
 }
@@ -101,7 +109,7 @@ for (const t of TRIED) {
           }
         });
 
-        it('(c) the way back goes to the field\'s value, not to 1.00, by no jump, and stands on it', () => {
+        it('(c) the way back goes to the field\'s value, which a ring has put at 1.00 (addendum 033, rule 4), by no jump, and stands on it', () => {
           const f = close();
           warn(f);
           tick(f, WARNING);
@@ -109,23 +117,25 @@ for (const t of TRIED) {
           tick(f, EASE);
           const zoom = fightZoom(f, f.data);
           expect(f.state.view.zoom).toBe(zoom);
-          const way = zoom - t.n.start;
+          expect(fieldOf(f)).toBe(ZOOM_NONE);
+          const way = zoom - ZOOM_NONE;
           over(f);
           let last = zoom;
           for (let i = 1; i <= EASE; i++) {
             tick(f);
             const v = f.state.view;
-            if (i === 1) expect(v.zoom).toBeLessThan(zoom);
+            if (i === 1 && way > 0) expect(v.zoom).toBeLessThan(zoom);
             expect(v.zoom).toBeLessThanOrEqual(last);
             expect(last - v.zoom).toBeLessThanOrEqual(way * STEEPEST + SMALL);
             expect(v.w).toBe(v.base.w * v.zoom);
             expect(v.h).toBe(v.base.h * v.zoom);
             last = v.zoom;
           }
-          expect(last).toBe(t.n.start);
+          expect(last).toBe(ZOOM_NONE);
           for (let i = 0; i < EASE + EASE; i++) {
             tick(f);
-            expect(f.state.view.zoom).toBe(t.n.start);
+            expect(f.state.view.zoom).toBe(ZOOM_NONE);
+            expect(f.state.view.zoom).toBe(fieldOf(f));
           }
         });
 
@@ -141,10 +151,10 @@ for (const t of TRIED) {
           });
         }
 
-        it('(e) the field\'s value goes on under a fight, and the way back ends on the value of that tick: a twin that met no fight shows the same zoom from the ease\'s end on', () => {
+        it('(e) the field\'s value does not go on under a fight: the ring ended the close view (addendum 033, rule 1), and a twin that met no fight is still closer when the way back is over', () => {
           const met = close();
           const twin = close();
-          // A crowd between the two counts: the value comes to rest between the start and 1.00.
+          // A crowd between the two counts: the twin's value comes to rest between the start and 1.00.
           const count = Math.round((t.n.crowdLo + t.n.crowdHi) / TWO);
           crowd(met, count);
           crowd(twin, count);
@@ -160,16 +170,17 @@ for (const t of TRIED) {
           tick(met, EASE);
           tick(twin, EASE);
           for (let i = 0; i < EASE * PER_CENT; i++) {
-            expect(met.state.view.zoom).toBe(twin.state.view.zoom);
+            expect(met.state.view.zoom).toBe(ZOOM_NONE);
+            expect(fieldOf(met)).toBe(ZOOM_NONE);
+            expect(twin.state.view.zoom).toBeLessThan(ZOOM_NONE);
             tick(met);
             tick(twin);
           }
-          expect(twin.state.view.zoom).toBeLessThan(ZOOM_NONE);
           expect(twin.state.view.zoom).toBeLessThanOrEqual(crowdAt(t.n, count) + SMALL);
           expect(twin.state.view.zoom).toBeGreaterThan(t.n.start);
         });
 
-        it('(f) Reduce motion: the zoom steps to the fight\'s at the warning\'s first tick, and steps back to the field\'s value at the tick the ease back would end', () => {
+        it('(f) Reduce motion: the zoom steps to the fight\'s at the warning\'s first tick, and steps back to the field\'s value, 1.00 by then (addendum 033, rule 4), at the tick the ease back would end', () => {
           const f = close({ reduceMotion: true });
           tick(f, EASE);
           expect(f.state.view.zoom).toBe(t.n.start);
@@ -187,9 +198,10 @@ for (const t of TRIED) {
             expect(f.state.view.zoom).toBe(zoom);
           }
           tick(f);
-          expect(f.state.view.zoom).toBe(t.n.start);
-          expect(f.state.view.w).toBe(f.state.view.base.w * t.n.start);
-          expect(f.state.view.h).toBe(f.state.view.base.h * t.n.start);
+          expect(fieldOf(f)).toBe(ZOOM_NONE);
+          expect(f.state.view.zoom).toBe(ZOOM_NONE);
+          expect(f.state.view.w).toBe(f.state.view.base.w);
+          expect(f.state.view.h).toBe(f.state.view.base.h);
         });
       });
     }

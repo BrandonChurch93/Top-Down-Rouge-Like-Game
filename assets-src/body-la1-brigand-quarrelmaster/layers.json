@@ -226,5 +226,129 @@
   "dipSaid": "the card, l.54: the flinch's second key, 'the crossbow dips'. The bow turns down by this and steadies through the third key.",
   "tipDeg": 40,
   "tipSaid": "the card, l.67 (Crank Wind): 'the bow tips'. Held for the keys that are not painted whole yet."
+ },
+ "dreadBow": {
+  "sheet": "t3_dread_arms.png",
+  "figures": [
+   "cal",
+   "bow"
+  ],
+  "why": "HIS STRONGER FORM (the card, game-plan/boss-cards/LA1-borderland-keep.md l.48 and l.70: EN9-2, the doubled crossbow): the level layer again, the doubled bow with both forearms, asked beside an unchanged copy of the approved EN9-2. The body under it is the plain form's own (EN9-2 wears the plain form's hood, mantle, quiver and boots).",
+  "placed": "where the layer's doubled crossbow lies best over the scale figure's own (the right 70 percent of the layer matched over the scale figure by cut-layers.py); the scale figure is scaled from its hood's top to its boots (keys.json, hoodScale); it turns about the plain level layer's pivot, so it lies where it was matched when the aim is level",
+  "matchShare": 0.7,
+  "capShare": 0.4,
+  "line": {
+   "said": "the middle of the fan of six bolts, in the layer's own pixels on the tool's sheet, picked by eye on a grid of twenty pixels: the middle between the third and the fourth bolt where they leave the stock's clips, and the middle between their tips.",
+   "from": [
+    470,
+    182
+   ],
+   "tip": [
+    718,
+    166
+   ]
+  },
+  "faults": "SIX bolt heads in the layer; its scale figure on the same sheet shows seven, and the approved EN9-2 a taller fan. The first take (t1_dread_arms.png: five heads, a flatter bank) is kept and not in use."
+ },
+ "dreadBowDown": {
+  "sheet": "t1_dread_aim_down.png",
+  "figures": [
+   "cal",
+   "whole",
+   "bow"
+  ],
+  "placed": "where the layer's doubled crossbow lies best over the whole man it was lifted off (the right 70 percent of the layer matched over the sheet's second figure by cut-layers.py), that man's boots on the canvas' foot; the sheet is scaled by its scale figure from the hood's top to the boots (keys.json, hoodScale); it turns about the plain level layer's pivot",
+  "matchShare": 0.7,
+  "capShare": 0.4,
+  "line": {
+   "said": "the middle of the fan of bolts, in the layer's own pixels on the tool's sheet, picked by eye on a grid of twenty pixels: the middle of the row of clips where the bolts leave the stock, and the middle between the third and the fourth tip.",
+   "from": [
+    285,
+    250
+   ],
+   "tip": [
+    395,
+    339
+   ]
+  },
+  "faults": "The crank's grip alone shows behind the forearm, no arm of the crank: the down layer shows no turn, as the plain form's."
+ },
+ "dreadCrank": {
+  "why": "The stronger form's crank, as the plain form's (`crank`): no take; turn-crank.py lifts the handle off layers/dreadbow.png by the outlines below and lays it back in the four places of its turn.",
+  "arm": [
+   [
+    545,
+    570
+   ],
+   [
+    572,
+    570
+   ],
+   [
+    580,
+    600
+   ],
+   [
+    590,
+    618
+   ],
+   [
+    590,
+    644
+   ],
+   [
+    548,
+    644
+   ],
+   [
+    546,
+    612
+   ]
+  ],
+  "grip": [
+   [
+    498,
+    570
+   ],
+   [
+    545,
+    570
+   ],
+   [
+    545,
+    612
+   ],
+   [
+    498,
+    612
+   ]
+  ],
+  "gripMiddle": [
+   522,
+   591
+  ],
+  "said": "the arm's outline, the grip's outline and the middle of the grip's own length, the knuckle where the arm meets the shaft and a second point of the shaft's line, on the keys' canvas, picked by eye on a grid of five pixels laid over layers/dreadbow.png",
+  "knuckle": [
+   566,
+   627
+  ],
+  "shaftTo": [
+   630,
+   598
+  ],
+  "across": [
+   1,
+   0.5,
+   -0.5,
+   -1
+  ],
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
  }
 }

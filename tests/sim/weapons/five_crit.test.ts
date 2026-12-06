@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { PERCENT } from '../../../src/sim/weapons/frame';
-import { checkRows, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, forward, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 const critMult = settingNumber('crit_damage_mult');
@@ -25,7 +25,7 @@ const cases: Case[] = [
 function ride(c: Case, r: CheckRow, critChancePct: number): WeaponFixture {
   const fx = weaponFixture(c.id, r.rank, r.form);
   fx.state.build.derived.critChancePct = critChancePct;
-  still(fx, c.near(r) * fx.state.rider.facing, 0);
+  still(fx, c.near(r) * forward(fx).x, 0);
   const period = fx.ctx.ticks(rowSetting(c.cooldown, r));
   run(fx, period + period);
   return fx;

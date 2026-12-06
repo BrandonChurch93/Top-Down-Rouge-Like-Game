@@ -21,7 +21,7 @@ import { mutationId, power } from '../../../src/sim/weapons/mutation';
 import { planWord, planWords } from '../../../src/sim/weapons/plan_words';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
-import { checkRows, fusionRow, rideStraight, run, still, weaponFixture } from './helper';
+import { checkRows, forward, fusionRow, rideStraight, run, still, weaponFixture } from './helper';
 import type { CheckRow, Form, WeaponFixture } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
@@ -91,7 +91,7 @@ const cap = settingNumber('rank_cap');
 
 /** Still bodies for every weapon to act on (contract3.test.ts, `field`). */
 function field(fx: Fixture): Enemy[] {
-  const facing = fx.state.rider.facing;
+  const facing = forward(fx).x;
   const jaw = facingAngle(fx.state) + LEFT * planWords('w_snares_ring_deg_evolved')[0]! * DEG;
   const ring = planWord('w_snares_ring_L_evolved');
   return [

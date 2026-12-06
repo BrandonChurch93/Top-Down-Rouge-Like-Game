@@ -283,6 +283,214 @@ PROMPTS = {
     't1_standard.png': '\n\n'.join([WHO, sheet(5, 'figures: the character once, and then his standard four times'), THE_STANDARD, GEAR_PIECE, SCALE_PIECE]),
 }
 
+# ---------------------------------------------------------------------------------------------------------------
+# HIS STRONGER FORM (the card, l.131: "Stronger form EN10-2, drawn: the standard with three crossbars and three
+# banners one above the other"; l.153: "the three-tier standard with three banners (EN10-2, drawn). Added attack
+# W4 Muster Line ... The taller standard is a larger target"). His body is the plain form's (EN10-2 draws the same
+# boar-man): only what holds the standard is painted anew, and the Muster Line's keys. In these takes image 1 is
+# the approved EN10-2 and image 2 the approved sheet EN10 whole. The FIRST take of the standard alone was given a
+# third picture, a WORKING sheet of the plain standard, for how such a sheet is built: it copied that sheet's one
+# banner, so no later take is given a working picture (its prompt is kept as it was asked, `t1_dreadstandard.png`).
+STANDARD3 = ("a very tall straight wooden pole wrapped with leather bands and brass rings, much taller than he is, "
+             "topped by a horned ox skull with two curved horns, with THREE short wooden crossbars with brass end "
+             "caps one above the other under the skull, and from each crossbar a ragged teal cloth banner with broad "
+             "cream-white diagonal stripes, the three banners hanging one above the other and each overlapping the "
+             "top of the one below, the lowest banner the longest with a torn pointed lower edge")
+
+WHO3 = WHO.replace(STANDARD, STANDARD3).replace(
+    "Image 1 is the character to draw, the Skull-Banner Warchief:",
+    "Image 1 is the character to draw, the Skull-Banner Warchief in his stronger form with his three-banner standard:")
+assert WHO3 != WHO and STANDARD3 in WHO3
+
+WORKING = ("Image 3 is an earlier working sheet of this same character with his OLD standard of one banner. Use "
+           "image 3 ONLY to see how such a sheet is laid out and how large the figures stand on it. Do NOT copy its "
+           "standard: the standard to draw is the three-banner standard of image 1, with its three crossbars and "
+           "three banners, in every figure that holds a standard.")
+
+FIRST3 = ("1. The exact pose of image 1, copied unchanged (the reference pose): striding to the right, hunched "
+          "forward, the scimitar held low in the near-side hand with its blade pointing forward, the three-banner "
+          "standard held upright in the far-side hand in front of him, its skull high above his head.")
+
+GEAR_STD3 = (GEAR + " The standard is always exactly the three-banner standard of image 1 and exactly its size: the "
+             "same pole, the same horned ox skull, exactly three crossbars and exactly three teal banners with "
+             "cream-white stripes; it never grows, shrinks, bends or changes shape, and it never loses or gains a "
+             "crossbar or a banner.")
+
+ENTRY3 = ENTRY.replace(FIRST, FIRST3)
+assert ENTRY3 != ENTRY
+
+THE_STANDARD3 = ("The figures, left to right:\n" + FIRST3 + "\n"
+                 "Figures 2 to 5 show THE STANDARD ALONE, without him: no character, no hand, no arm in them. It "
+                 "is exactly the three-banner standard of figure 1 at exactly its size: the same pole with its "
+                 "leather bands and brass rings, the same horned ox skull, the same three crossbars, the same three "
+                 "teal banners with cream-white diagonal stripes, the lowest with its torn pointed lower edge.\n"
+                 "2. Planted: the standard stands alone, exactly upright, the foot of its pole on the ground "
+                 "line, all three banners hanging straight down and still, the skull's jaw shut.\n"
+                 "3. Planted, the banners stirring: the same standard standing exactly upright in the same way, "
+                 "the lower half of each banner lifted a little to the left in a soft wave, the skull's lower jaw "
+                 "hanging a little open.\n"
+                 "4. Planted, the banners rippling: the same standard standing exactly upright in the same way, "
+                 "all three banners blown out further to the left in two soft folds, the skull's lower jaw shut "
+                 "again.\n"
+                 "5. Toppled: the same standard lying flat along the ground line, its foot to the left and its "
+                 "skull to the right, the pole level on the ground, the skull resting on one horn, the three "
+                 "crossbars standing across the pole and the three banners spread flat on the ground under them. "
+                 "The whole of it is low and long.")
+
+GEAR_PIECE3 = ("The standard, in every figure: one pole, one skull, three crossbars, three banners, the same length "
+               "and the same colours as in figure 1. Nothing carries a mark, a sign or a letter. No blood.")
+
+SCALE_PIECE3 = ("One scale: the pole is exactly as long, the skull exactly as large and each banner exactly as "
+                "wide in figures 2 to 5 as in figure 1.")
+
+BOTH_HANDS = ("In figures 2 and after he holds the three-banner standard in BOTH hands and the scimitar is NOT in "
+              "his hand: it is thrust through his belt at his near hip, its grip up and its blade pointing down and "
+              "back behind him.")
+
+MUSTER_A = ("The figures, left to right:\n" + FIRST3 + "\n"
+            "Figures 2 and 3 are the first two keys of his muster, in order: he swings the whole standard like a "
+            "great signal staff. Leave very wide empty space around each of them.\n"
+            "2. He raises the standard high: standing with both boots planted wide, facing right, he lifts the "
+            "standard straight up with both hands, the hands gripping the pole one above the other at the height "
+            "of his face, the foot of the pole lifted off the ground to the height of his belt, the pole exactly "
+            "upright, the skull and the three banners riding far above his head, the banners hanging straight; "
+            "his head is tilted up toward it, the mouth shut.\n"
+            "3. He swings it back: the same grip with both hands, the body twisted and leaning back to the left, "
+            "the pole tilted far back over his rear shoulder so that the skull points up and back to the left, "
+            "about halfway between upright and level, the foot of the pole forward and low in front of his belt, "
+            "the three banners streaming forward to the right from the swing; the front knee bent, the weight "
+            "on the rear boot; he glares to the right, the tusks bared.")
+
+MUSTER_B = ("The figures, left to right:\n" + FIRST3 + "\n"
+            "Figures 2 to 4 are the last keys of his muster, in order: he swings the whole standard down like a "
+            "great signal staff and points with it along the ground to the right. Leave very wide empty space "
+            "around each of them; they are long figures.\n"
+            "2. He swings it down: a long step forward to the right, both hands gripping the pole near its foot "
+            "at the height of his chest, the pole coming down forward, tilted to the right about halfway between "
+            "upright and level, the skull high in front of him to the right, the three banners streaming up and "
+            "back to the left from the swing; his back bent into it.\n"
+            "3. Held pointing: he stands in a deep wide lunge to the right, both hands gripping the pole near its "
+            "foot against his near hip, the whole pole stretched out exactly level in front of him to the right at "
+            "the height of his belt, the skull at the far right end pointing away to the right, the three banners "
+            "hanging straight down from their crossbars along the pole; his head low behind the pole, the eyes "
+            "fixed along it, the mouth shut. He is perfectly still.\n"
+            "4. The command: the same deep lunge and the same level pole pointing to the right, thrust a hand's "
+            "breadth further forward, the banners swung a little forward; his head thrown up and the mouth wide "
+            "open in a bellowed command, the tusks bared, the mantle lifted.")
+
+RIGID = ("THE STANDARD IS ONE RIGID PIECE. In figures 2 and 3 it is exactly the standard of figure 1 turned a quarter "
+         "turn as a whole, like a picture laid on its side: the pole exactly as long as in figure 1, lying exactly "
+         "level; the skull at the far right end; the three crossbars now standing upright across the level pole, "
+         "evenly spaced along its right half as they are spaced along its top half in figure 1; the three banners "
+         "streaming back to the left along the pole toward his hands, flat and long, each as long as in figure 1. "
+         "The pole is NOT shortened, NOT bent and NOT seen end-on: from his hands to the skull it is longer than he "
+         "is tall. Figures 2 and 3 are therefore very wide.")
+
+MUSTER_C = ("The figures, left to right:\n" + FIRST3 + "\n"
+            "Figures 2 and 3 are the last two keys of his muster, in order: he has swung the whole standard down "
+            "like a great signal staff and points with it along the ground to the right. Leave very wide empty "
+            "space around each of them; they are long figures.\n"
+            "2. Held pointing: he stands in a deep wide lunge to the right, both hands gripping the pole near its "
+            "foot against his near hip, the whole pole stretched out exactly level in front of him to the right at "
+            "the height of his belt, the skull at the far right end pointing away to the right, the three banners "
+            "streaming back to the left along the pole toward his hands; his head low behind the pole, the eyes "
+            "fixed along it, the mouth shut. He is perfectly still.\n"
+            "3. The command: the same deep lunge and the same level pole pointing to the right, thrust a hand's "
+            "breadth further forward, the banners lifted a little; his head thrown up and the mouth wide open in "
+            "a bellowed command, the tusks bared, the mantle lifted.")
+
+THREE = ("Count them in image 1 before you draw: THREE crossbars and THREE banners on the one pole, one above the "
+         "other, under the one skull. A standard with one crossbar or one banner is wrong.")
+
+# The first take of the arrival drew the standard a fifth longer than figure 1 holds it (MEASURED on the cut keys:
+# planted in his hand it stood 1,039 px by a body of 512, the standard alone of `t2_dreadstandard.png` 872), so
+# the standard would shrink as he lets go of it. The second take is asked the length in words of the body.
+LENGTH3 = ("THE LENGTH OF THE STANDARD is the same in all five figures and is that of image 1: from the tip of the "
+           "skull's horns to the foot of the pole it is one and two thirds times as tall as he stands, no more. When "
+           "its foot rests on the ground beside his boots, the lowest banner's point hangs level with his "
+           "shoulder and the skull stands above his head by two thirds of his own height, exactly as in image 1. "
+           "Do NOT lengthen the pole in figures 2 to 5: where he lifts it, the whole standard rises and its foot "
+           "leaves the ground; the pole below the lowest crossbar stays as short as in figure 1.")
+
+# The first take of the levelled keys held three figures on one sheet, and the two levelled ones were drawn with a
+# standard far shorter than the standard he plants (MEASURED on the cut keys: the level standard's skull about half
+# as wide as the upright one's): three figures, two of them as long as he is tall and half again, do not fit a
+# sheet. The second takes hold TWO figures a sheet, the scale figure and one levelled key, and are told the room.
+TWO_WIDE = ("THE ROOM ON THE SHEET: figure 1 stands at the far left and takes the left quarter of the sheet; with its "
+            "standard it is about two thirds as tall as the sheet. Figure 2 takes all the rest of the sheet, the "
+            "right three quarters: it is one very wide, low figure, more than twice as wide as it is tall.")
+
+RIGID2 = ("THE STANDARD IS ONE RIGID PIECE. In figure 2 it is exactly the standard of figure 1 turned a quarter turn "
+          "as a whole, like a picture laid on its side, and it is exactly as LARGE as in figure 1: the pole exactly "
+          "as long as in figure 1, lying exactly level; the horned ox skull at the far right end, exactly as large as "
+          "the skull of figure 1, larger than his own head; the three crossbars now standing upright across the "
+          "level pole, each as long as in figure 1, evenly spaced along its right half as they are spaced along its "
+          "top half in figure 1; the three banners streaming back to the left along the pole toward his hands, flat "
+          "and long, each as long and as wide as in figure 1. The pole is NOT shortened, NOT bent and NOT seen "
+          "end-on. Measure it against figure 1: from his hands to the tip of the skull's horns the level standard "
+          "is one and a half times as long as he stands tall in figure 1.")
+
+MUSTER_HELD = ("The figures, left to right:\n" + FIRST3 + "\n"
+               "Figure 2 is the last key of his muster: he has swung the whole standard down like a great signal "
+               "staff and points with it along the ground to the right.\n"
+               "2. Held pointing: he stands in a deep wide lunge to the right, both hands gripping the pole near its "
+               "foot against his near hip, the whole pole stretched out exactly level in front of him to the right at "
+               "the height of his belt, the skull at the far right end pointing away to the right, the three banners "
+               "streaming back to the left along the pole toward his hands; his head low behind the pole, the eyes "
+               "fixed along it, the mouth shut. He is perfectly still.")
+
+MUSTER_COMMAND = ("The figures, left to right:\n" + FIRST3 + "\n"
+                  "Figure 2 is the strike of his muster: he has swung the whole standard down like a great signal "
+                  "staff, points with it along the ground to the right and bellows the command.\n"
+                  "2. The command: he stands in a deep wide lunge to the right, both hands gripping the pole near "
+                  "its foot against his near hip, the whole pole stretched out exactly level in front of him to the "
+                  "right at the height of his belt and thrust forward, the skull at the far right end pointing away "
+                  "to the right, the three banners streaming back to the left along the pole toward his hands, "
+                  "lifted a little; his head thrown up and the mouth wide open in a bellowed command, the tusks "
+                  "bared, the mantle lifted.")
+
+# The first take of the command alone (`t1_musterd.png`) drew him larger in figure 2 than in figure 1 and the level
+# standard with two crossbars. The second is shown the levelled key already cut (`t2_musterc.png`, a WORKING picture
+# of this folder, laid on white: passed-in/working-t2_musterc.png) and asked for that same figure with the head
+# thrown up, so that the tell's last key and the strike's hold one standard.
+BEFORE = ("Image 3 is a working sheet already drawn for this same muster: its figure 2 is the key BEFORE the one you "
+          "draw now, the same character held pointing with his level three-banner standard, the mouth shut. Your "
+          "sheet is laid out exactly as image 3, and your figure 2 is THE SAME FIGURE as figure 2 of image 3: the "
+          "same deep lunge, the same boots on the same ground, the same body at the same size, the same grip, the "
+          "same level standard at the same size with its skull, its three crossbars and its three banners, the "
+          "scimitar in his belt in the same way. Only what the list below names is changed.")
+
+MUSTER_COMMAND2 = ("The figures, left to right:\n" + FIRST3 + "\n"
+                   "Figure 2 is the strike of his muster: he points the whole standard along the ground to the right "
+                   "and bellows the command.\n"
+                   "2. The command: figure 2 of image 3, changed only in this: his head is thrown up and back, the "
+                   "snout lifted, the mouth wide open in a bellowed command, the tusks bared; the fur mantle is "
+                   "lifted and bristling on his shoulders; the level pole is thrust a hand's breadth further forward "
+                   "to the right; the three banners are lifted a little by the thrust.")
+
+MARGIN = ("Keep a clear empty margin all round: the horns of the level standard's skull end well inside the right "
+          "edge of the sheet and his cloak well inside the left edge; if the figures do not fit, draw both figures a "
+          "little smaller, never one of them alone.")
+
+BOTH_HANDS2 = BOTH_HANDS.replace("In figures 2 and after he", "In figure 2 he")
+assert BOTH_HANDS2 != BOTH_HANDS
+
+DREAD_PROMPTS = {
+    't1_dreadstandard.png': '\n\n'.join([WHO3, WORKING, sheet(5, 'figures: the character once, and then his standard four times'), THE_STANDARD3, GEAR_PIECE3, SCALE_PIECE3]),
+    't2_dreadstandard.png': '\n\n'.join([WHO3, sheet(5, 'figures: the character once, and then his standard four times'), THE_STANDARD3, GEAR_PIECE3, THREE, SCALE_PIECE3]),
+    't1_dreadentry.png': '\n\n'.join([WHO3, sheet(5), ENTRY3, GEAR_STD3, THREE, SCALE]),
+    't2_dreadentry.png': '\n\n'.join([WHO3, sheet(5), ENTRY3, GEAR_STD3, LENGTH3, THREE, SCALE]),
+    't1_mustera.png': '\n\n'.join([WHO3, sheet(3), MUSTER_A, BOTH_HANDS, GEAR_STD3, THREE, SCALE]),
+    't1_musterb.png': '\n\n'.join([WHO3, sheet(4), MUSTER_B, BOTH_HANDS, GEAR_STD3, THREE, SCALE]),
+    't1_musterc.png': '\n\n'.join([WHO3, sheet(3), MUSTER_C, BOTH_HANDS, RIGID, GEAR_STD3, THREE, SCALE]),
+    't2_musterc.png': '\n\n'.join([WHO3, sheet(2), TWO_WIDE, MUSTER_HELD, BOTH_HANDS2, RIGID2, GEAR_STD3, THREE, SCALE]),
+    't1_musterd.png': '\n\n'.join([WHO3, sheet(2), TWO_WIDE, MUSTER_COMMAND, BOTH_HANDS2, RIGID2, GEAR_STD3, THREE, SCALE]),
+    't2_musterd.png': '\n\n'.join([WHO3, BEFORE, sheet(2), TWO_WIDE, MUSTER_COMMAND2, BOTH_HANDS2, RIGID2, GEAR_STD3, THREE, SCALE, MARGIN]),
+}
+
+PLAIN = len(PROMPTS)
+PROMPTS.update(DREAD_PROMPTS)
+
 if __name__ == '__main__':
     os.makedirs(os.path.join(HERE, 'original'), exist_ok=True)
     with open(os.path.join(HERE, 'original', 'prompts.json'), 'w', encoding='utf8') as f:
