@@ -2,6 +2,41 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 6:44 AM MT: T51, THE LOST-CONTEXT CHECK WAITS FOR THE RUN AFTER THE PRESS (the lead's order of 6:40 AM)
+
+THIS COMMIT is one child of bf694510c1040e76359c1c3c520dcf752c989914 (the heavy ride's row over the third head
+ebe45feb). It moves tests/doorways/lost-context-check.mjs and this report, nothing else; no line of src.
+
+THE FAULT, the check's own: its clause "played: a run rides by the clock" read `g.state()` in the call of the press
+on menu.title.ride. On the second and third heads the page begins a ride some pictures after that press where
+the rest of a kit in two parts still comes (the apps builder's cure f93e94ca, src/app/game.ts `toolWaits`: the
+door into a ride waits for the rest of the kit). The game does as ordered; the clause read too early.
+RED FIRST, MEASURED on the build of ebe45feb, alone, 6:41:01 to 6:41:50 AM: exit 1, 20 PASS, 1 FAIL, that clause
+(the run stood on teach_captions by the time its pictures were read, 147 steps, yet the press's call had said no
+run).
+THE CURE, in the check alone: after the press the check waits, a picture of the browser at a time, until the run
+stands (`g.state() !== null`), under a patience of its own named in milliseconds (`RUN_STANDS_MS`, a number of
+the check and none of the game). The clause's words now say how the run stood ("in the press's own call" or "N
+pictures of the browser after the press"); where it never stands the clause is red and says "THE RUN NEVER
+STOOD" with the pictures and the milliseconds waited. No other clause and no expect moved.
+GREEN, MEASURED on the same build, alone, 6:42:22 to 6:43:15 AM: exit 0, last line "lost-context: PASS", 21
+PASS, 0 FAIL; "the run stood 20 pictures of the browser after the press". Whole output /tmp/lc-green.log, mailed.
+Also MEASURED on this tree, alone: my quick list 33 files, 218 passed, 3 expected fail, 0 failed, 0 skipped
+(6:43:39 AM, 16 s); tsc --noEmit exit 0.
+
+BY READING, NOT RUNNING (a T52 row, not this child):
+- tests/doorways/hand-paint-check.mjs l.51 to 52 DOES read the run in the press's own call ("Ride started no
+  run."). It rides the driven drive (`?mode=capture`), where the kit is never in two parts (src/app/game.ts:
+  `twoParts = !driven`, and the door waits only while `early()`), so the cure does not reach it today: STATED.
+  It would be red the day that check rides by the clock.
+- tests/doorways/self-pause-probe.mjs does NOT: it rides by the clock, keeps the press's own answer, and then
+  waits under its patience until a live screen has been seen (l.88 to 90) before it reads anything of the run.
+
+NOT RUN on this sha: the whole npm test, npm run build (no line of src moved; the build of ebe45feb served the
+check), the played check, the stand-in check, the whole page check, the draw-cost check. PICKS: 1, the patience's
+number (120,000 ms, the same as the check's patience for the browser's word of the context; no plan line names
+one; easiest to undo: the one constant). Free disk 3.3 GB.
+
 ## Dec 6, 2026, 6:34 AM MT: T51, THE HEAVY RIDE'S ROW WRITTEN ON THE THIRD HEAD ebe45feb, and the morning's checks on the three heads
 
 THIS COMMIT is one child of origin trial/t51c ebe45feb9a429af5d879d4f8982cd0c675acf792 (tree
