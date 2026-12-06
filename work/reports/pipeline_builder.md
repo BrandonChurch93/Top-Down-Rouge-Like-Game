@@ -2,6 +2,29 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:16 AM MT: DV-T53g, THE 45 SETTINGS NAMED ONLY IN A VIEW, READ BY HAND: 31 read, 3 rules of words built, 9 the model's or a test's alone, 2 not found. And the first owner's answer. A report and no code.
+
+By the lead's order of 10:11 AM MT ("after them the 45 only in a view"). Read on agent/data-views (main fe55e8f6 under it). Each line MEASURED by reading the file and line named; what a line did not read it says.
+
+READ BY THE GAME (28), in ways the tool does not see (a name's end, a name a view holds, pieces in two files):
+- The 22 of src/data/boss-cards.json. 10 `<runner>.spill.coins` and `.spill.pouches` (goldthief, sled, tithe_rider, horsethief, chariot): by the end of the name among the land's Runner card's settings, src/sim/boss/runner.ts l.365, l.366 (`ofLandCard(data, land, '.spill.pouches')`; the finder at l.146 to l.150). 4 `<runner>.unreachable_max_s` (sled, tithe_rider, horsethief, chariot): runner.ts l.359, the name made of the view runnerLand's word. 5 of the stronger form's spill (`goldthief.sledge_thump.coins`, `sled.fishtail.coins`, `tithe_rider.whip.coins`, `horsethief.coffer_thump.coins`, `chariot.lid_slam.coins`): the view `runnerStrongerSpill` holds each name, runner.ts l.345 takes them and l.422, l.423 read them. 3 `greatroc.roll_len_L`, `.roll_s`, `.roll_width_L`: by the name's end, src/sim/boss/skylord.ts l.158 to l.160.
+- `price_per_rank`: the view's export `pricePerRankWeights`, src/ui/binders/upgrades.ts l.47. `summoner_raise_count`: the view's export, src/sim/enemies/summoner.ts l.98, l.99.
+- `achievement_all_lines_count`, `achievement_kill_total`: src/ui/binders/store.ts l.101 to l.109 (`deedTarget`: the cell's number, or the setting the row's cell names).
+- `f_stormward_root_s`, `f_stormward_snap_radius_L`: by pieces that stand in two files: `key: 'stormward', prefix: 'f'` at src/sim/weapons/stormward_snares.ts l.158 (its l.146 calls the snares' `spring`), the stats `'snap_radius_L'` and `'root_s'` at src/sim/weapons/iron_snares.ts l.77 and l.84.
+READ UNDER ANOTHER NAME (3): `boss_times_s`: the levels' own fights (`at_s`), src/sim/contract/data.ts l.154 to l.161 and src/sim/loop/sim.ts l.71; the view's exports `bossTimesS`, `bossTimeMarks` are read by tests alone (tests/sim/boss/health.test.ts, tests/data). `price_armour_sets`: the store's `Price (gold)` cell of each item, src/ui/binders/store.ts l.84 to l.86; NOT MEASURED by me that each set's cell equals the view's row. `snare_root_s` (0.80 s "at base, with weapon-rank overrides", BALANCE-build.md l.108): the weapon's row `w_snares_root_s` (0.8 at rank 1), iron_snares.ts l.84.
+RULES OF WORDS, BUILT AS WORDS (3; a rule is no value to read): `w_longbow_spare_rule` (src/sim/weapons/longbow.ts l.28), `w_fireball_quiver_rule` (fireball.ts l.76, l.77), `w_runestones_bounce_rule` (rune_stones.ts l.2 to l.6).
+THE MODEL'S OR A TEST'S ALONE (9): `wk_single`, `wk_line`, `wk_sweep`, `wk_burst`, `wk_orbit`, `wk_field`, `wk_chain` (BALANCE.md l.986, "Weapon kind budgets"; the export `weaponKindBudget` is read by tests/data/views.test.ts alone); `w_bulwark_block_expected_share` (BALANCE-weapons.md l.574, "the script assumes"); `test_upgrade_set` (BALANCE.md l.1019, "Test switch for play tests"; read by tests/sim/enemies/formation.share.ts l.298, by no file of the game).
+NOT FOUND (2), for their owners to say:
+- `courtier.lure_bulge_L` (1.0 L, LA7-gloaming-glade.md l.76, the Lure Bolts "drawn as an arc"): no file of src/sim, src/scenes or src/world names a bulge, an arc line or a line shape; src/sim/boss/marksman-la7.ts l.286 names the kit's burst alone. The curve reads NOT BUILT. (The card's override `marksman.burst.line_shape` = arc is no setting of the data either.)
+- `tier_first_beat_s` (18 s, ENEMIES-behaviours.md l.717, "prevents two recolours from being introduced together"): no file under src/ outside the data names it; src/sim/director/index.ts l.107 reads `lesson_beat_s`, another 18 s. Whether a tougher form's first showing is held: not found.
+THE SUM: 45 = 28 + 3 + 3 + 9 + 2.
+
+OF THE BLOCK BELOW (DV-T53f), one more reading: `RUN_REACH` is by LEAD-RULINGS.md l.638 a number of the plan's own compose tool ("`load_kit.py` lines 53 and 183"); no file of that name stands under pipeline/compose or src/ui on main (git ls-tree), so it lies in the planning record, which I do not check out: NOT READ. Asked of the second screens helper.
+
+THE OWNERS' ANSWERS (as they come):
+- `hud_status_chip_pt`, the third screens helper, his mail stamped 10:20 AM MT: "read by NO file of src/ui ... no carried HUD layout (src/ui/layouts/hud, 4 windows) holds an element named a status or a chip, so the composer draws no such chip at any size: NOT BUILT in the screens' folders. Whether a scene draws one under another name: UNKNOWN to me". STATED by him.
+- Asked at 10:13 AM and not yet answered: `steel_blood_fade_s` (the effects painter); the typed 300 (the packs' builder, named by a946b37c); NARROW and REST_STRENGTH (the apps' builder).
+
 ## Dec 6, 2026, 10:11 AM MT: DV-T53f, THE 23 OF THE 42 THAT ARE NOT level_up_* READ BY HAND: two typed figures found (three names), two names not built, four UNKNOWN. A report and no code.
 
 By my NEXT of the 10:09 AM mail. Read on agent/data-views (main fe55e8f6 under it) and, where said, on trial/t52 797e7172 by `git grep` of the named folders. Each line MEASURED by reading the file named, unless it says otherwise.
