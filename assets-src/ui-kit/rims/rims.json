@@ -63,7 +63,7 @@
       "of": "kit/bar.groove.track.png",
       "of_sha256": "663dd0a6d77e1ea104f817c921232dac5eb911a74faee6523e49a1cc1cdb3d17",
       "mask": "kit/bar.groove.track.well.png",
-      "mask_sha256": "1be4840413473757518ebbfc49294d70e1839b08140dbf0b57834c3ee8b95604",
+      "mask_sha256": "82d2f157deac470bd82abd57c5aefbad221e55394b8dc2f3a69918824573a3fc",
       "size": [
         1254,
         73
@@ -73,7 +73,7 @@
       "middle": 2,
       "rim": {
         "file": "rims/bar.groove.track.rim.png",
-        "sha256": "ddafc25143ab14d78a0f763a61a8fc92d64fc4921d0d87653a07109973b3d5a2",
+        "sha256": "0c97babf694765bb2af0f3c61bced07cbfd77db0ef8dba6d5ed483ad9c2dc5ed",
         "size": [
           1254,
           73
@@ -81,7 +81,7 @@
       },
       "shape": {
         "file": "rims/bar.groove.track.well.under.png",
-        "sha256": "27df3fbb779bcacda00e07c14c8fb9eae9562b9d904ea08d459a85238a26c0c1",
+        "sha256": "052d3e2c210e7c20cf1421ae1dddf9c587c8f37d10cca71ab9ab174f41217770",
         "size": [
           148,
           73

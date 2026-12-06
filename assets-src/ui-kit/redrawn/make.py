@@ -52,6 +52,10 @@ WHAT IS DONE TO A TAKE, in this order, and nothing else. No size is worked out h
     from end to end, and the soft row is the rim's all along. The table is this script's own and not
     wells/make.py's: the record's picture of the same track holds no such row, and the script stops where a
     named row is not short.
+    KIT 90, the same at the foot of bar.groove.track painted for its larger size: the well's last row was a piece
+    of 16 px under a whole row of 1,172 (it stepped in 1,156 px, both ends together; the first row steps in 2):
+    the rim kept a one-row gap of 16 px in its lower inner edge. With `last` named the well ends on the whole
+    row over it.
 
 The record's file is read and never written. Needs Pillow and numpy. Reads no clock and no random number: the
 same sources give the same pixels.
@@ -75,7 +79,7 @@ ASKED = os.path.join(SRC, 'trim', 'asked.json')
 INDEX = 'redrawn.json'
 # The tracks painted again whose mask loses a short outermost row, each with the row (`first`, the topmost row of
 # the well; `last`, the bottommost). See the head, (7).
-SHORT_ROW = {'bar.escape.track': 'first'}
+SHORT_ROW = {'bar.escape.track': 'first', 'bar.groove.track': 'last'}
 # An alpha this high is whole: the tool's inside is 250 to 254 (pieces/make.py, the same word).
 WHOLE = 250
 # A pixel fainter than this is not drawn: the drawn box is cut by it (pieces/make.py, the same word).
