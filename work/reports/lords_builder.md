@@ -3,6 +3,65 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 51, ONE CURE (frame.ts) AND ITS TEST: the pike rows of a lord HELD in his recovery stand with it
+
+Written 12:47 AM MT, Dec 6 (clock read). On b4f3b956a4215184bfff7ef867d5e235cb1e8467 (LORD 50, which holds
+main 054cb0eab64119687111e5304adfd9751b198574; main is still that by ls-remote at 12:47 AM MT).
+
+THE ROW: the lead's mail of 12:21 AM MT ("the first item of your own NOT DONE list that needs no T50 on
+main, red first"); my pick of 12:23 AM MT, the lead's yes of 12:26 AM MT ("the lords frame moves the until of
+its own solid prop and of that props barrier by one on each held step, no file but yours").
+
+- THE FAULT, MEASURED RED FIRST on b4f3b956 (tests/sim/boss/lords/pikes-held-recovery.test.ts, the real
+  loop, Vane of LA1.10, Phase II, his first V3; the hold laid as the weapons lay it, on the body's stunUntil,
+  on the first tick of the recovery, for as many ticks as the recovery was to last): the recovery began at
+  tick 397 with the rows' `until` 455; held 58 ticks he left it at tick 513; the field took both rows off by
+  itself, told 'spent', on 455; 58 ticks of his recovery stood without the rows, his own list still holding
+  the two props (the picture's list named barriers the field no longer held). Tests 1 and 2 red:
+  "expected { bare: 58, orphans: 58 } to deeply equal { bare: +0, orphans: +0 }" and "expected { type:
+  'barrierEnded', id: -2, ... } to match object { how: 'lowered', what: 'pikes' }".
+  THE PLAN: game-plan/ENEMIES-lords.md l.88, l.89 (the rows stand, "the pikes sink before the next tell");
+  l.40 (a Freeze "can hold locomotion, rest or recovery").
+  WHO MEETS IT: a knight with a freezing weapon at Castellan Vane in Phase II. Not a first-ten-minutes fault.
+- THE CURE, src/sim/boss/lords/frame.ts, holdProps (called by frozen on a held tick alone): each prop of his
+  that was laid with the field as a barrier, and that barrier (found in the state's list by the id the raise
+  gave, owner 'boss', his own body), has its `until` moved by the one tick his own clock is moved. No file
+  but the frame; no door of the field or the contract. ONE PICK, marked in the code with its plan lines
+  (l.40, l.89; the contract's Barrier, types.ts) and its undo (a door of the field that lengthens a barrier).
+  MEASURED after it: 0 ticks of the held recovery without both rows, 0 with a prop whose barrier the field
+  does not hold, 0 with the three ends (his prop's, the barrier's, his recovery's) apart; both rows told
+  'lowered' with 'pikes' on tick 513, the tick his recovery ends; 3 of 3 green.
+  TEETH (frame.ts by hand, laid back from a kept copy; git diff shows the cure alone): (A) the prop's own
+  `until` not moved: test 3 red, "expected 115 to be +0"; tests 1, 2 green. (B) the barrier's `until` not
+  moved: 3 of 3 red, the red-first numbers again.
+  UNHELD, nothing moves: holdProps is reached on a held tick alone; tests/sim/boss/lords/pikes-end-tick.test.ts
+  (the plain end ON 455, the early end by a gate) green in the folder run.
+- AN EXPECT OF MY OWN TEST MOVED, and why: tests/sim/boss/lords/barrier-sides.test.ts, clause 1 (the census
+  by the files' text) held "no line of the lords reads field.barriers". The cure reads it on one line. The
+  clause now holds: no barrier is MADE past the field (class: 'barrier', raiseBarrier: none); field.barriers
+  is read on ONE line of frame.ts, written out whole in the test; and the one write through it is
+  "standing.until += 1", written out whole. A second reader or a second write fails there.
+- FOR THE SCENE (STATED, I did not run the scene): a barrier's `until` of a held lord's row now grows while it
+  stands; its end is told 'lowered' ON its last `until`, as the plain end is (LORD 50). A reader that keeps
+  the `until` it read at the raise would be early by the ticks he was held. Mailed to the scene builder.
+- THE FOUR WHOLE RIDES, ALONE, 12:30 to 12:43 AM MT (LORD_RIDE=all, tests/sim/boss/lords/lord-ride-by-play.test.ts):
+  63 passed, 14 skipped, 0 failed, 777 s. Their 84 lines against LORD 50's, sorted: 75 equal, 9 NOT EQUAL, all
+  nine of the upright phone's ride by play, none before Phase II. WHY, MEASURED by a second ride of that
+  window alone with a print by hand in holdProps (laid back; cmp says the file is the kept one): in that ride
+  the knight's own weapons hold Vane in the recovery of V3 three times, 22 ticks each (ticks 68551 to 68572,
+  71965 to 71986, 76121 to 76142; Phase II runs 67774 to 80553). So the fault WAS in a played ride: before
+  the cure his rows went 'spent' 22 ticks before his recovery's end, three times. With the cure the rows
+  stand those ticks, and the fight after the first hold runs otherwise: Phase III from 80553 (was 80599),
+  dead at 87585 (was 87730), 88721 steps (was 88866); the nine lines are in /tmp/scratch/ride51.diff, not in
+  the repo. The other three windows' knights never hold him with a prop standing: their lines are equal.
+- MEASURED on this tree: tsc --noEmit exit 0; my folder with the ridges' and shards' tests, 85 files, 1340
+  passed, 0 failed, 11 skipped, 125.87 s (tests/sim/boss/lords alone holds 81 files).
+- NOT RUN at the time of this writing: the whole `npm test` and `npm run build` on this sha (they follow,
+  alone, and their line is mailed); nothing at field_zoom_start 0.75; nothing with rider.dir; the scene; a
+  browser. UNKNOWN: whether any other owner's test reads the ticks of the upright phone's played fight (the
+  whole run tells).
+- PICKS: 1 (src/sim/boss/lords/frame.ts, holdProps).
+
 ## LORD 50, TWO TESTS (no src) AND FOUR READINGS: the tick a pike row's end is told on; no hit through a lord's death with the knight's own weapons; the scene's words lord by lord; the rides' beds against a start at 0.75 and against rider.dir. Branch agent/lords-sides, ONE child of LORD 49 (8a4f9cc3), then main 054cb0ea merged in.
 
 Written 10:24 PM MT, Dec 5 (clock read). THE ROWS: the lead's mails of 9:18 PM (the scene's words), 10:05 PM (the

@@ -1334,7 +1334,33 @@ function frozen(c: CardCtx): boolean {
   own.until += 1;
   own.from += 1;
   if (fight.open) fight.openUntil += 1;
+  holdProps(c);
   return true;
+}
+
+/**
+ * A held tick holds his standing solids with him. A prop laid with the field stands to a tick fixed at its
+ * raise (standProp: the barrier's `until`), and the field takes a barrier off by itself at that tick, told
+ * 'spent'; a recovery that a Freeze lengthens would then stand without the rows it stands behind ("the pikes
+ * sink before the next tell", ENEMIES-lords.md l.89: they stand to the recovery's end; l.40: a Freeze "can
+ * hold locomotion, rest or recovery"). So on every held tick the end of each such prop, and of its barrier
+ * with the field, moves by the one tick his own clock moves (frozen, above), and the rows end as they end
+ * unheld: taken off by him ('lowered', sinkProps) on the tick his recovery ends.
+ *
+ * PICK (ENEMIES-lords.md l.40, l.89; the contract's Barrier, types.ts: "`until`: the field takes it off in
+ * step 15 of the first tick at or past this one", and the field has a door to raise and one to lower, none
+ * to lengthen): the frame writes the `until` of the barrier it laid itself (owner 'boss', this body, the id
+ * the raise gave), found in the state's list; it writes no other word of it and no barrier of another maker.
+ * To undo: a door of the field that lengthens a barrier, called here in the place of the write.
+ */
+function holdProps(c: CardCtx): void {
+  const { state, own, body } = c;
+  for (const prop of own.props) {
+    if (prop.barrier === undefined) continue;
+    prop.until += 1;
+    const standing = state.field.barriers?.find((b) => b.id === prop.barrier && b.owner === 'boss' && b.ownerId === body.id);
+    if (standing !== undefined) standing.until += 1;
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------
