@@ -29,9 +29,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { soundCues } from '../../src/data/index';
-import { ANY, KEY_JOIN, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
+import { ANY, KEY_JOIN, TRIGGERS, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
-import type { Pair } from '../../src/sound/index';
+import type { Pair, TriggerName } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
 import { PLATFORM_CREW } from '../../src/sim/boss/warlord-la5';
 import { EMBER_RIFT } from '../../src/sim/boss/warlord-la6';
@@ -136,9 +136,18 @@ const SIGNATURES: readonly { word: string; cues: readonly string[] }[] = [
 const sendersOf = (word: string): Boss[] => bosses.filter((boss) => boss.rides.some((ride) => ride.events.some((event) => event.type === BEAT && event.attack === word)));
 /** A body's moment of one cue's code, as the rules tell it. */
 const isMoment = (event: SimEvent, cue: string): boolean => event.type === MOMENT && event.moment === cue;
-/** The words of the list of the deaf at an attack's beat (a line is a trigger, a part and a word, which may hold spaces). */
-const deafNames = (): string[] => (existsSync(DEAF_FILE) ? (JSON.parse(readFileSync(DEAF_FILE, 'utf8')) as { words: string[] }).words : [])
-  .filter((line) => line.split(' ')[0] === BEAT).map((line) => line.split(' ').slice(2).join(' '));
+/** The sound's own word for the part of a key that holds an attack's name, and the triggers whose key has it (src/sound/triggers.ts). */
+const ATTACK_PART = 'attack';
+const NAMED_AT: readonly TriggerName[] = (Object.keys(TRIGGERS) as TriggerName[]).filter((trigger) => TRIGGERS[trigger].key.split(KEY_JOIN).includes(ATTACK_PART));
+/**
+ * The names of attacks the list of the deaf holds at one trigger. A line of the list is a trigger, the place
+ * of the part in the key counted from one, and the word, which may hold spaces (tests/sound/deaf.test.ts, lineOf).
+ */
+const deafNames = (trigger: TriggerName): string[] => {
+  const head = `${trigger} ${TRIGGERS[trigger].key.split(KEY_JOIN).indexOf(ATTACK_PART) + 1} `;
+  return (existsSync(DEAF_FILE) ? (JSON.parse(readFileSync(DEAF_FILE, 'utf8')) as { words: string[] }).words : [])
+    .filter((line) => line.startsWith(head)).map((line) => line.slice(head.length));
+};
 
 const count = (of: readonly string[]): Record<string, number> => {
   const out: Record<string, number> = {};
@@ -193,12 +202,19 @@ describe('a signature listed as deaf by its name is sounded by its body\'s momen
   it('each name is a beat\'s on a boss\'s rides, no line names it, and the list of the deaf holds it', () => {
     expect(SIGNATURES.length).toBeGreaterThan(0);
     const named = new Set<string>(Object.values(pairing).flatMap((pairs) => pairs.flatMap((pair) => pair.key.split(KEY_JOIN))));
-    const listed = deafNames();
+    const listed = deafNames(BEAT);
     for (const { word } of SIGNATURES) {
       expect(sendersOf(word).length, `"${word}": no ride of a middle boss sends a beat of an attack of this name`).toBeGreaterThan(0);
       expect(named.has(word), `"${word}": a line of the pairing names it now. Remove its row from SIGNATURES and its lines from tests/sound/deaf.json.`).toBe(false);
       expect(listed, `"${word}": not in tests/sound/deaf.json at ${BEAT}`).toContain(word);
     }
+  });
+
+  it('every name of an attack that the list of the deaf holds has a row here: none is listed and left unsounded', () => {
+    expect(NAMED_AT).toContain(BEAT);
+    const rows = new Set<string>(SIGNATURES.map((row) => row.word));
+    const bare = NAMED_AT.flatMap((trigger) => deafNames(trigger).filter((word) => !rows.has(word)).map((word) => `${trigger}: "${word}" is listed as deaf and no row of SIGNATURES names the cues that sound it`));
+    expect(bare, bare.join('\n')).toEqual([]);
   });
 
   it('each of its cues is a line of that boss at its own moment, and a ride asks for it', () => {
