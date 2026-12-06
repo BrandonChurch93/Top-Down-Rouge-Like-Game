@@ -25,7 +25,7 @@ import { GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_SKITTERER
 import { GIANT_GOLEM_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
 import type { LayeredBody } from './layered';
-import { layeredPainter, layeredTopL } from './layered';
+import { isStrongerFrame, layeredPainter, layeredTopL } from './layered';
 import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
 import { bigPainter } from './painter';
@@ -187,6 +187,23 @@ export const WAITING: readonly WaitingLine[] = [
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
 
+/** A line whose part holds frames of a further picture that its pack on disk does not hold: `is` says which frames of the part they are. */
+export interface FurtherFrames { readonly look: string; readonly form: string; readonly is: (frame: string) => boolean; readonly why: string }
+
+/**
+ * The lines whose part holds a FURTHER PICTURE of the body (a boss's stronger form; src/contracts/world.ts,
+ * WorldItem.picture) that the pack on disk does not hold yet. Such a line does NOT wait: its painter lays a
+ * further picture only where the book holds it and the body's first picture otherwise, frame by frame
+ * (./layered.ts, strongerLaid; the contract: "A painter that has no further picture of a body draws its
+ * first"), so the body is seen at play with the pack as it stands, in its first picture.
+ * tests/world/bodies/big/packed.test.ts asks of the pack every OTHER frame of the part, holds the painter to
+ * that fallback, and fails where a row stands here whose pack holds the further frames: a row leaves this list
+ * in the rev that follows the pack that holds them.
+ */
+export const FURTHER: readonly FurtherFrames[] = [
+  { look: QUARRELMASTER.look, form: QUARRELMASTER.form, is: isStrongerFrame, why: 'the pack la1 on disk was made before his stronger form (EN9-2, the doubled crossbow) was painted: it holds none of its frames' },
+];
+
 /** The lines the game names (src/world/bodies/index.ts reads this list): every line of LINES that does not wait. */
 export const BODIES: readonly BodyLine[] = LINES.filter((l) => !waits(l.look, l.form));
 
@@ -308,7 +325,7 @@ export type { Saddles, SaddledPart } from './fox';
 export { standardBody, standardPainter, standardKeyAt, rippleOf, STANDARD_PART } from './standard';
 export type { StandardBody } from './standard';
 export { badgerBody, BADGER_PART } from './badger';
-export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt, mouthOf, shoulderOf, layersOf } from './layered';
+export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt, mouthOf, shoulderOf, layersOf, strongerLaid, isStrongerFrame } from './layered';
 export type { LayeredBody, LayeredPart, Layers, Laid, BowLay, BowLayer } from './layered';
 export { namedEliteBody } from './named';
 export type { CardPrefix } from './named';

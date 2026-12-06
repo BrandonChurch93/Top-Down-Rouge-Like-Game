@@ -13,7 +13,7 @@ import { marksmanKit } from '../../../../src/sim/boss/marksman';
 import { FLAG } from '../../../../src/world/index';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { attackOf } from '../../../../src/world/bodies/big/big';
+import { STRONGER_PICTURE, attackOf } from '../../../../src/world/bodies/big/big';
 import type { BigMoment } from '../../../../src/world/bodies/big/big';
 import { BRACE_FRAME, DOWN_FRAME, HOOD_FRAME, aimMarginRad, aimOf, bowAt, layeredPainter, layeredPoseAt, layeredTopL, layersOf, mouthOf, shoulderOf } from '../../../../src/world/bodies/big/layered';
 import { bigTimes, codeMotionOfBig, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
@@ -377,10 +377,11 @@ describe('the painter of a body in layers', () => {
     }
   });
 
-  it('asks no frame the part does not hold, in any state, and shows every frame the part holds', () => {
+  it('asks no frame the part does not hold, in any state, and shows every frame the part holds, his plain form and his stronger between them', () => {
     const asked = new Set<string>();
+    // each state in his first picture and in his stronger form's (WorldItem.picture; ./stronger.test.ts)
     const run = (state: string, card: string, ticks: number, more: Record<string, unknown> = {}): void => {
-      for (let now = 0; now < ticks; now++) for (const angle of [deg(-90), 0, deg(80)]) for (const p of laidBy(now, item({ state, stateSince: 0, until: ticks, card, angle, ...more }))) asked.add(p.frame);
+      for (const form of [{}, { picture: STRONGER_PICTURE }]) for (let now = 0; now < ticks; now++) for (const angle of [deg(-90), 0, deg(80)]) for (const p of laidBy(now, item({ state, stateSince: 0, until: ticks, card, angle, ...more, ...form }))) asked.add(p.frame);
     };
     run('entry', '', clips.entry.ticks);
     run('start', '', 4);

@@ -172,7 +172,17 @@ export interface BigMoment {
   readonly deadAt?: number | undefined;
   /** The body is open (the scene's flag `open`). */
   readonly open: boolean;
+  /** Which picture of its entry the item asks (WorldItem.picture). Absent: the first. */
+  readonly picture?: number | undefined;
 }
+
+/**
+ * The picture of a boss's stronger form: the first further picture inside its entry (src/contracts/world.ts,
+ * WorldItem.picture: "Absent: 1, the body's first picture ... A boss that is no lord: 2 in its stronger form").
+ * The contract's order and no number of the rules; tests/world/bodies/big/stronger.test.ts holds it to the
+ * scene's own word for it (src/scenes/level/kinds.ts, FURTHER_PICTURE).
+ */
+export const STRONGER_PICTURE = 2;
 
 export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
   const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
@@ -186,6 +196,7 @@ export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
     run: typeof more.run === 'number' ? more.run : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
     open: (item.flags & openFlag) !== 0,
+    picture: item.picture,
   };
 }
 

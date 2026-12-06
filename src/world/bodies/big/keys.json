@@ -370,10 +370,14 @@
     "entry": 3,
     "death": 3,
     "open": 2,
+    "dreaddeath": 3,
+    "dreadopen": 2,
     "brace": 1,
     "bow": 4,
     "bowdown": 1,
-    "hood": 1
+    "hood": 1,
+    "dreadbow": 4,
+    "dreadbowdown": 1
    }
   },
   "body-la1-powder-badger": {

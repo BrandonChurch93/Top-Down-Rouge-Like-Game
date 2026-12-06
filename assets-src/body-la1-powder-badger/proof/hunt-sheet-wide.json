@@ -11,7 +11,7 @@
  "still": {
   "file": "out/work/giants/qmc/fight0-wide-off.png",
   "sha256": "b0b679f54952dd8a326a4b9d60aa33deb832374b2e5779d81760323ce5a7dc8d",
-  "said": "the floor of a still of the game's own wide window, level 4 of land 1, seed 20261202, tick 13060, made Dec 5, 2026, 2:11 PM MT; the main that build stood on was not written into its record (UNKNOWN)"
+  "said": "the floor of a still of the game's own wide window, level 4 of land 1, seed 20261202, tick 13060, made Dec 5, 2026, 2:11 PM MT on this branch as it stood on main c2535c667522c30a533a7c697ab913909764f26d (its merge c75e9afe2 of 2:02 PM MT; by the commits' times, the still's record names no sha)"
  },
  "floor": {
   "palest": {
@@ -56,7 +56,7 @@
    126
   ]
  },
- "tree": "TREE: 35a30a1e390c881527cfe238a18145ca40e9f05f, with 21 uncommitted file(s) of src/ or assets-src/",
- "sheet": "Dusk Knight - Work In Progress - Powder-Badger Hold Still, the hunt, wide window, at the game size on the painted floor of land 1 beside EN4-3, 100 percent and 300 - 1634x2688.jpg",
- "bytes": 1374792
+ "tree": "TREE: 269acaf78b0f7c861dbefbb7ba1e480488682840, with 65 uncommitted file(s) of src/ or assets-src/",
+ "sheet": "Dusk Knight - Work In Progress - Powder-Badger Hold Still, the hunt, wide window, at the game size on the painted floor of land 1 beside EN4-3, 100 percent and 300 - 1634x2708.jpg",
+ "bytes": 1395775
 }

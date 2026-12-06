@@ -929,13 +929,13 @@
   "body-la1-brigand-quarrelmaster": {
    "look": "enemy_la1_brigand_quarrelmaster",
    "form": "boss",
-   "frames": 46,
+   "frames": 66,
    "topPx": 581,
    "topFrame": "edge-entry-1",
-   "sidePx": 294,
-   "sideFrame": "edge-death-1",
+   "sidePx": 300,
+   "sideFrame": "edge-dreaddeath-1",
    "topL": 2.099316,
-   "sideL": 1.062305,
+   "sideL": 1.083984,
    "keys": {
     "move-1": [[1.85, 0.780469]],
     "move-2": [[1.875293, 0.639551]],
@@ -953,15 +953,25 @@
     "death-3": [[0.733496, 0.953906]],
     "open-1": [[1.752441, 0.802148]],
     "open-2": [[1.521191, 0.762402]],
+    "dreaddeath-1": [[1.788574, 1.083984]],
+    "dreaddeath-2": [[1.423633, 0.823828]],
+    "dreaddeath-3": [[0.766016, 0.961133]],
+    "dreadopen-1": [[1.770508, 0.802148]],
+    "dreadopen-2": [[1.513965, 0.776855]],
     "brace-1": [[1.857227, 0.747949]],
     "bow-1": [[1.737988, 0.928613]],
     "bow-2": [[1.737988, 0.928613]],
     "bow-3": [[1.737988, 0.928613]],
     "bow-4": [[1.737988, 0.928613]],
     "bowdown-1": [[1.615137, 0.686523]],
-    "hood-1": [[1.857227, 0.234863]]
+    "hood-1": [[1.857227, 0.234863]],
+    "dreadbow-1": [[1.868066, 1.044238]],
+    "dreadbow-2": [[1.868066, 1.044238]],
+    "dreadbow-3": [[1.868066, 1.044238]],
+    "dreadbow-4": [[1.868066, 1.044238]],
+    "dreadbowdown-1": [[1.636816, 0.863574]]
    },
-   "framesSha256": "44156259d5436c6bc5977b1866560a513071994260a59829f6f49cd3e2c91f52"
+   "framesSha256": "1abe5cd9b27c958344343e3362ac41105aa4064caf184199d3334104a567cfa0"
   },
   "body-la1-powder-badger": {
    "look": "enemy_la1_powder_badger",

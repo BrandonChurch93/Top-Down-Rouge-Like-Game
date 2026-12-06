@@ -6,7 +6,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BODIES, LINES, WAITING } from '../../../../src/world/bodies/big/index';
+import { BODIES, FURTHER, LINES, WAITING } from '../../../../src/world/bodies/big/index';
 
 /**
  * The time limit of every test of this file, a named number of its own (the lead's rule of Dec 4, 1:22 AM MT:
@@ -29,7 +29,13 @@ function framesOf(pack: string): Set<string> | null {
   if (!held) { held = new Set(Object.keys(read<{ frames: Record<string, unknown> }>(file).frames)); packFrames.set(pack, held); }
   return held;
 }
-const partFrames = (part: string): string[] => read<{ frames: { name: string }[] }>(`assets-src/${part}/part.json`).frames.map((f) => `${part}/${f.name}`);
+const partNames = (part: string): string[] => read<{ frames: { name: string }[] }>(`assets-src/${part}/part.json`).frames.map((f) => f.name);
+const partFrames = (part: string): string[] => partNames(part).map((name) => `${part}/${name}`);
+/** The frames of a line's further picture (FURTHER, src/world/bodies/big/index.ts): laid only where the book holds them. */
+const furtherOf = (look: string, form: string): string[] => {
+  const row = FURTHER.find((f) => f.look === look && f.form === form), part = partOf(look, form);
+  return row && part ? partNames(part).filter((name) => row.is(name)).map((name) => `${part}/${name}`) : [];
+};
 
 describe('the big bodies the game names and the packs on disk', () => {
   it('knows the part of every line by its look and form', () => {
@@ -43,7 +49,9 @@ describe('the big bodies the game names and the packs on disk', () => {
       const held = framesOf(l.pack);
       if (!held) continue; // the door never asks for a pack that is not on the list: the stand-in shows
       read += 1;
-      const missing = partFrames(partOf(l.look, l.form)!).filter((f) => !held.has(f));
+      // the frames of a further picture are laid only where the book holds them (FURTHER): the pack owes the others
+      const later = new Set(furtherOf(l.look, l.form));
+      const missing = partFrames(partOf(l.look, l.form)!).filter((f) => !held.has(f) && !later.has(f));
       if (missing.length) lacking.push(`${l.look} (${l.form}): ${missing.length} frames of its part are not in pack ${l.pack}, the first ${missing[0]}`);
     }
     expect(lacking).toEqual([]);
@@ -61,6 +69,24 @@ describe('the big bodies the game names and the packs on disk', () => {
       if (frames && partFrames(partOf(w.look, w.form)!).every((f) => frames.has(f))) held.push(`${w.look} (${w.form}) waits, and pack ${line.pack} holds every frame of its part`);
     }
     expect(held).toEqual([]);
+  });
+
+  // A further picture the pack lacks is no reason to wait and no hole at play: the painter lays the first picture
+  // in its place (stronger.test.ts holds that to a book without the further frames). The row is a debt with an
+  // end: it names frames the part holds, and it leaves FURTHER when the pack holds them.
+  it('holds in FURTHER only lines whose part holds such frames, none that waits, and none whose pack on disk holds them all', () => {
+    const paid: string[] = [];
+    for (const f of FURTHER) {
+      const line = LINES.find((l) => l.look === f.look && l.form === f.form);
+      expect(line, f.look).toBeDefined();
+      expect(WAITING.some((w) => w.look === f.look && w.form === f.form), `${f.look} waits whole: it needs no row of FURTHER`).toBe(false);
+      const later = furtherOf(f.look, f.form);
+      expect(later.length, `${f.look}: frames of a further picture in its part`).toBeGreaterThan(0);
+      expect(later.length, `${f.look}: its first picture's frames`).toBeLessThan(partFrames(partOf(f.look, f.form)!).length);
+      const frames = framesOf(line!.pack);
+      if (frames && later.every((name) => frames.has(name))) paid.push(`${f.look} (${f.form}) stands in FURTHER, and pack ${line!.pack} holds every frame of its further picture`);
+    }
+    expect(paid).toEqual([]);
   });
 
   it('holds in WAITING only lines of a pack on the game\'s list', () => {

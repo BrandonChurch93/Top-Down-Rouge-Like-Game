@@ -16,6 +16,10 @@ THE FRAMES
   bowdown-1      the layer of a steep aim down the screen, the same anchor.
   hood-1         the braced stance's own hood again (derive.py cuts it by the outline of layers.json), laid over the
                  bow so that a raised bow passes behind his head. The feet's anchor: it lies where the body lies.
+  dread<clip>-<n>, dreadbow-<n>, dreadbowdown-1   HIS STRONGER FORM (the card, l.48 and l.70: EN9-2, the doubled crossbow):
+                 the whole keys of its death and its opening, its level layer in the crank's four pictures and its
+                 layer of a steep aim down, the same anchors as the plain form's. The body keys under the layers are
+                 the plain form's own.
   edge-<frame>   the dark edge of each.
 
 THE LAYERS' NUMBERS (src/world/bodies/big/layers.json, this part's row), in L of the picture's own space (x toward his
@@ -29,6 +33,8 @@ facing, y down) and radians (0 toward his facing, above 0 down the screen):
   reachL         how far the weapon ever reaches from the shoulder: the farthest painted pixel of any of its pictures
                  from its anchor, and the dark edge outside it (the body's one top stands on it, whatever the aim)
   crankTurn      the frames of one turn of the crank, in order
+  stronger       his stronger form's own `level`, `down` and `crankTurn`; every other number is the plain form's, and
+                 `reachL` is the farthest of both forms
 """
 import json, math, os
 import numpy as np
@@ -80,6 +86,12 @@ def main():
         plain.append({'name': name, 'file': made['file'], 'from': LAYERS['bow']['sheet'], 'anchor': pivot})
     plain.append({'name': 'bowdown-1', 'file': 'layers/bow-down.png', 'from': LAYERS['bowDown']['sheet'], 'anchor': LAYERS['bowDown']['pivot']})
     plain.append({'name': 'hood-1', 'file': 'layers/hood.png', 'from': LAYERS['body']['sheet']})
+    # his stronger form's layers (layers.json, dreadBow, dreadBowDown, dreadCrank), the same anchor as the plain form's
+    strong = 'dreadBow' in LAYERS
+    if strong:
+        for name, made in LAYERS['dreadCrank']['frames'].items():
+            plain.append({'name': name, 'file': made['file'], 'from': LAYERS['dreadBow']['sheet'], 'anchor': LAYERS['dreadBow']['pivot']})
+        plain.append({'name': 'dreadbowdown-1', 'file': 'layers/dreadbow-down.png', 'from': LAYERS['dreadBowDown']['sheet'], 'anchor': LAYERS['dreadBowDown']['pivot']})
     frames = list(plain)
     for f in plain:
         edge = {'name': 'edge-' + f['name'], 'file': f"edge/{f['name']}.png", 'from': f['from']}
@@ -146,6 +158,9 @@ def main():
         'crankTurn': [f'bow-{k}' for k in LAYERS['crank']['turn']],
         'reachL': round(reach, 4),
     }
+    if strong:
+        row['stronger'] = {'level': layer(LAYERS['dreadBow']), 'down': layer(LAYERS['dreadBowDown']),
+                           'crankTurn': [f'dreadbow-{k}' for k in LAYERS['dreadCrank']['turn']]}
     out = os.path.join(ROOT, OUT)
     kept = json.load(open(out)) if os.path.exists(out) else {'note': 'MADE BY assets-src/<part>/make-part.py of each body painted in layers, from its layers.json and layers/index.json. Never edit by hand.', 'parts': {}}
     kept['parts'][os.path.basename(HERE)] = row
