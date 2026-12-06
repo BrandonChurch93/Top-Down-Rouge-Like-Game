@@ -254,7 +254,7 @@ export function looseDrum(): BreakerSignature {
         const until = state.clock.tick + ctx.ticks(ctx.data.number('titan.drum_life_s'));
         // A knight or a body that stands where it comes to lie passes it until once clear (the contract's S1).
         const solid = ctx.modules.field.raise?.(state, ctx, {
-          shape: drumShape(ctx, { x, y, rollsX }), until, owner: 'boss', ownerId: boss.id, passUntilClear: true,
+          shape: drumShape(ctx, { x, y, rollsX }), until, owner: 'boss', ownerId: boss.id, passUntilClear: true, what: 'drum',
         }) ?? -1;
         // A field that lays no barrier holds no drum: nothing to lie, nothing to push.
         if (solid < 0) return;

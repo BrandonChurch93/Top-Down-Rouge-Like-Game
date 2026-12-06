@@ -181,6 +181,83 @@ function counted(): Counted {
   return out;
 }
 
+/** What the rule's count held of the giant over one ride in which the knight also swings along the row. */
+interface Strays {
+  reached: boolean;
+  /** Rams the boss told down the rule's axis, by the lane it printed. */
+  ruled: number;
+  /** Cards of the giant's that are no such Ram: a plain Ram, a card of its own. */
+  others: number;
+  /** Ticks on which the rule counted the giant with no ruled Ram between its tell and its end said. */
+  strays: number;
+}
+
+/** A length of the test's own, in seconds: long enough for the giant's own card to come round. */
+const LONG_S = 90;
+/** The knight turns about along the row every so many seconds: the test's own. */
+const SWING_S = 2;
+
+/**
+ * One ride: the rule's count against the Rams that run down its axis. The knight is steered off the row as
+ * in the other rides and swung along it, so that the giant plays its Ram both turned and plain and its own
+ * card between them.
+ */
+function strays(): Strays {
+  const level = fightOf();
+  const row = data.level(level.id);
+  const modules = buildModules();
+  let saidAt = -1;
+  const door = modules.enemies.landRuleEnded!;
+  modules.enemies.landRuleEnded = (s, c, b, end) => {
+    saidAt = s.clock.tick;
+    door.call(modules.enemies, s, c, b, end);
+  };
+  const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, SEED, 'computer', modules);
+  const { state, ctx } = sim;
+  state.build.weapons = [];
+  modules.weapons.rebuild(state, ctx);
+  state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < level.fight);
+  state.clock.wave = ctx.ticks(row.fights[level.fight]!.atS) - 1;
+  const span = ctx.ticks(LONG_S);
+  const swing = ctx.ticks(SWING_S);
+  const cap = 4 * ctx.ticks(data.number('boss_warning_s')) + span;
+  const off = 2 * OFF_SHARE * formationMeasures().ramSide;
+  const seen = new Set<number>();
+  const out: Strays = { reached: false, ruled: 0, others: 0, strays: 0 };
+  let fought = 0;
+  let row0: number | null = null;
+  let open = false;
+  for (let i = 0; i < cap && fought < span; i++) {
+    state.rider.hp = state.rider.maxHp;
+    const fight = state.boss;
+    const body = fight !== null && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
+    if (out.reached && body === undefined) break;
+    let inputs: InputBody[] = [];
+    if (body !== undefined) {
+      row0 ??= state.rider.pos.y;
+      inputs = [{ type: 'steer', x: Math.floor(fought / swing) % 2 === 0 ? -STEER_GRID : STEER_GRID, y: state.rider.pos.y - row0 < off ? STEER_GRID : 0 }];
+    }
+    const before = saidAt;
+    sim.step(inputs);
+    if (fight === null || body === undefined) continue;
+    out.reached = true;
+    fought += 1;
+    const note = body.ai['formation'] as { at: number; x: number; y: number } | undefined;
+    for (const h of state.hazards) {
+      if (h.owner !== 'boss' || h.ownerId !== body.id || seen.has(h.id)) continue;
+      seen.add(h.id);
+      const lane = h.mark?.kind === 'lane' && h.mark.shape.kind === 'box' ? unit(h.mark.shape.hx, h.mark.shape.hy) : null;
+      if (lane !== null && note !== undefined && note.at === h.tellAt && along(lane, note)) {
+        out.ruled += 1;
+        open = true;
+      } else out.others += 1;
+    }
+    if (saidAt !== before) open = false;
+    if (!open && (inPattern(state, body) || formationInPlay(state) > 0)) out.strays += 1;
+  }
+  return out;
+}
+
 describe('Geometric Formation, the Giant Dawn Lancer in the real loop', () => {
   it('a Ram told while the knight stands a little off the giant\'s row runs along a grid axis and not at him (l.605, "Pick the legal axis with least perpendicular distance to the rider")', () => {
     const r = ride();
@@ -201,5 +278,13 @@ describe('Geometric Formation, the Giant Dawn Lancer in the real loop', () => {
     expect(c.ended).toBeGreaterThan(0);
     expect(c.gaps).toBe(0);
     expect(c.stale).toBe(0);
+  });
+  it('the rule counts the giant on no tick but those of a Ram that runs down its axis: not for a plain Ram, not for a card of the giant\'s own told after an end (l.605, "each announced or travelling axis Bolt or Ram")', () => {
+    const s = strays();
+    expect(s.reached).toBe(true);
+    console.log(`READING the rule's count against the giant's cards: ${s.ruled} Rams down the rule's axis, ${s.others} other cards told, ${s.strays} ticks counted with no such Ram open`);
+    expect(s.ruled).toBeGreaterThan(0);
+    expect(s.others).toBeGreaterThan(0);
+    expect(s.strays).toBe(0);
   });
 });

@@ -24,7 +24,7 @@ import type { Enemy, SimEvent, SolidShape, Vec, WeaponShape } from '../../../src
 import { ridgeMeasures } from '../../../src/sim/enemies/ridges';
 import { TURN } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
-import { checkRows, rowSetting, still, weaponFixture } from './helper';
+import { checkRows, forward, rowSetting, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 /**
@@ -111,7 +111,7 @@ for (const { name, r } of CASES) {
       const seen = seenNothing();
       const kept = () => ((fx.slot.own['hatchets'] ?? []) as unknown as Flying[]);
       for (let i = fx.ctx.ticks(rowSetting('w_hatchets_cooldown_s', r)); i > 0 && kept().length === 0; i--) watch(fx, 1, seen);
-      const facing = fx.state.rider.facing;
+      const facing = forward(fx).x;
       const first = [...kept()].sort((a, b) => b.dx * facing - a.dx * facing)[0]!;
       const n = first.n;
       const dir: Vec = { x: first.dx, y: first.dy };

@@ -1,0 +1,56 @@
+{
+  "note": "MADE BY make-part.py of this folder. The frames and the sets of the stronger form, in part.json's own words. The game's packer reads part.json alone, so these are in no pack (the lead's ruling of Dec 5, 2026, 8:48 PM MT: nothing a player cannot see is packed); src/world/bodies/big/whole-part.mjs reads the two files as one.",
+  "part": "body-la1-warchief-standard",
+  "frames": [
+    {
+      "name": "dreadstand-1",
+      "file": "keys/dreadstand-1.png",
+      "from": "original/t2_dreadstandard.png"
+    },
+    {
+      "name": "dreadstand-2",
+      "file": "keys/dreadstand-2.png",
+      "from": "original/t2_dreadstandard.png"
+    },
+    {
+      "name": "dreadstand-3",
+      "file": "keys/dreadstand-3.png",
+      "from": "original/t2_dreadstandard.png"
+    },
+    {
+      "name": "dreadlie-1",
+      "file": "keys/dreadlie-1.png",
+      "from": "original/t2_dreadstandard.png"
+    },
+    {
+      "name": "edge-dreadstand-1",
+      "file": "edge/dreadstand-1.png",
+      "from": "original/t2_dreadstandard.png"
+    },
+    {
+      "name": "edge-dreadstand-2",
+      "file": "edge/dreadstand-2.png",
+      "from": "original/t2_dreadstandard.png"
+    },
+    {
+      "name": "edge-dreadstand-3",
+      "file": "edge/dreadstand-3.png",
+      "from": "original/t2_dreadstandard.png"
+    },
+    {
+      "name": "edge-dreadlie-1",
+      "file": "edge/dreadlie-1.png",
+      "from": "original/t2_dreadstandard.png"
+    }
+  ],
+  "sets": {
+    "dreadstand": [
+      "dreadstand-1",
+      "dreadstand-2",
+      "dreadstand-3"
+    ],
+    "dreadlie": [
+      "dreadlie-1"
+    ]
+  }
+}

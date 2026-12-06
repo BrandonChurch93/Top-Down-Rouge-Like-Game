@@ -27,7 +27,7 @@ import { mutationId, pulsedName } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { checkRows } from './helper';
-import { LOOP_MS, carry, firstOf, holdDrops, made, put } from './made_loop';
+import { LOOP_MS, carry, firstOf, holdDrops, levelTicks, made, put } from './made_loop';
 import type { Made } from './made_loop';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
@@ -142,11 +142,14 @@ let found: Case | undefined;
 /** The first count of ticks ridden on which the pulse lays a push on the landed body. */
 function theCase(): Case {
   if (found !== undefined) return found;
-  for (let rode = 1; ; rode++) {
+  // The loop's bound: the level's own length in ticks (a ride of the case is no longer).
+  const most = levelTicks(firstOf(ROLE).level);
+  for (let rode = 1; rode <= most; rode++) {
     const c = landed(rode);
     if (c === null) throw new Error(`no pulse laid a push on the landed Flier: it was in the air again after ${rode} ticks`);
     if (c.asked !== null) return (found = c);
   }
+  throw new Error(`no pulse laid a push on the landed Flier in the ${most} ticks of its level`);
 }
 
 describe('R114 on the real loop, a made case: the Steel pulse pushes a landed Flier over a barrier', () => {

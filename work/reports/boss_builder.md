@@ -1,5 +1,188 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 59 and J 60: THE WORD CHEVRONS ON A GIANT'S LANES OF WAY A; elites-t0.test.ts BY THE WORLD'S CLOCK (Dec 5, 2026, 11:07 PM MT)
+
+HEAD OF THE CODE: agent/boss-39 5726f6c84e415f0078d1a6aa31578a989f761d2c. It holds main
+054cb0eab64119687111e5304adfd9751b198574 (the stick round) and the contract's agent/contract-t50
+f9681fcd742a84ca6edf30c5265322b5468d5497, each by a merge (MEASURED, `git merge-base --is-ancestor` of each,
+exit 0), and J 58 (948f885c, f0ad8bbf) under them. This report is one commit on top and moves no code.
+src/data/MANIFEST.json not moved (MEASURED, `git diff --quiet origin/main HEAD -- src/data/MANIFEST.json`, exit
+0). Against main, of my folders (MEASURED, `git diff --name-only origin/main HEAD -- src/sim/boss
+tests/sim/boss`): src/sim/boss/breaker-la3.ts, breaker-la7.ts, breaker-la8.ts, index.ts; tests/sim/boss/
+breaker-la3.test.ts, breaker-la7.test.ts, breaker-la8.test.ts, elites-t0.test.ts, entry-marks.test.ts,
+giant-flanker.test.ts, helpers.ts, lanes.test.ts, pose.test.ts. Everything else that differs from main is the
+contract's own (src/sim/contract, src/contracts, tests of the contract, the rider's beds), come by the merges.
+
+THE COMMITS SINCE J 58 (first parent, oldest first):
+- 951eb896, a merge: the contract's 10c65460 (the word `chevrons`, last of DANGER_MARK_KINDS).
+- 480cbd58, J 59: the word on a giant's lanes of way A.
+- 895bd2a1, a merge: the contract's c365001c (entryMarksStray judges the tick endAt itself).
+- 550e3e0b, J 59: entry-marks.test.ts asks the contract's T50 sentence on every tick of a call.
+- dee740d0, a merge: main 054cb0ea. THE WHOLE RUN WAS ON THIS SHA.
+- 43143bc1, a merge: the contract's f9681fcd (Rider.dir; the rider's beds cured of the guard's end).
+- 5726f6c8, J 60: elites-t0.test.ts rides a warning by the world's clock.
+
+WHAT IT HOLDS:
+- J 59, `chevrons` as Hazard.mark.kind (src/sim/boss/index.ts l.1687 to l.1689: LungeWord, WAY_A = 'chevrons',
+  WAY_B = 'lane'; layLunge and startLunges take the word):
+  - the three Charge lanes of the Pounce Chain, card G2 (ENEMIES-bosses.md l.638, "three Charge lanes (FX6-2,
+    way A)"): the first at l.2245, each next at l.2108 (showNextLane);
+  - the Giant Cut-in (l.2235; ENEMIES-behaviours.md l.48, "Quick Cut-in when an elite, a giant, a boss or a
+    lord uses it ... A: travelling chevrons"; LEAD-RULINGS.md LR270, "The Giant Cut-in is FX6-2 too"; the
+    contract's sentence at DANGER_MARK_KINDS names "the Quick Cut-in used by an elite, a giant, a boss or a
+    lord"). Asked of the lead at 9:22 PM with my pick, to build it; his word of 10:05 PM, "the chevrons:
+    YES". TO UNDO the Cut-in alone: one word at l.2235, WAY_A to WAY_B. In my mail of 9:22 PM I named the
+    Cut-in's row as l.47: it is l.48 (the Heavy Ram is l.49).
+  - KEEP 'lane' (way B): the Giant Ram (l.2235, ENEMIES-behaviours.md l.49), the Wall Breaker's lane (l.2254,
+    ENEMIES-bosses.md l.649), the Breaker's charge (ENEMIES-bosses.md l.260; the lead's ruling of 8:05 PM).
+    laneOfMark (src/sim/boss/lane.ts l.45) still reads 'lane' alone: STATED, its one user is the Breaker's
+    Charge.
+  - The shape, the strike and the hurt of a lane are the same under either word (STATED, read: the word is
+    the one thing layLunge changes).
+- J 59, tests/sim/boss/entry-marks.test.ts: on every tick of a call `entryMarksStray(fight, tick)` is false
+  and the tick is before endAt; the key is gone in the state of the tick endAt itself (the contract's T50
+  sentence). Green at once: the frame already took the key off in the step of endAt (the contract builder
+  MEASURED the same on his bed, 56 calls, his mail of 9:32 PM).
+- J 60, tests/sim/boss/elites-t0.test.ts (the weapons' builder's ask of 10:03 PM, on his aim proof
+  c6b6d5ce): the two tests of the real loop rode a warning by a COUNT OF STEPS; a step that answers an
+  overlay moves no tick. They now ride to a tick of the world's clock (rideTo, capped by the bed's
+  CAP_STEPS) and say the tick they came to. NO RULE MOVED AND NONE READ AS FAILED: the plan's times of a
+  warning are the world's, and the ring locks at tick0 + ticks(boss_warning_s) on his rule as on main.
+
+RED FIRST:
+- J 59, MEASURED 9:32 PM on the merge 951eb896 with the tests alone (`npx vitest run
+  tests/sim/boss/giant-flanker.test.ts tests/sim/boss/lanes.test.ts tests/sim/boss/giant-charger.test.ts`,
+  /tmp/g97-red.log): 2 files failed, 1 passed; 3 failed, 55 passed (58): "expected 'lane' to be 'chevrons'"
+  (the Cut-in's mark; the chain's lanes; "pounce at tick 537"). With the code (/tmp/g97-green.log): 3 files,
+  58 passed.
+- J 60, MEASURED 10:53 PM on 43143bc1 with c6b6d5ce merged over it and not committed (`npx vitest run
+  tests/sim/boss/elites-t0.test.ts`): 2 failed, 3 passed (5): l.178 "expected -1 to be 180", l.208 "expected
+  'warning' to be 'fight'". A PROBE (STATED until a test holds it; the file is deleted): BED_SEEDS[0], the
+  warning from tick 5581: the world's tick stands at +152 through 20 steps (no event; an overlay answered by
+  the bed's rider), and the ring locks at tick +180, step 200. With the cure, on the same tree: 5 passed.
+  The proof taken off again (`git merge --abort`), on 43143bc1 with the cure: 5 passed.
+
+THE WHOLE RUN, ALONE, niced, on dee740d0 (9:34:55 to 10:49:18 PM; /tmp/g98.log, /tmp/g98.txt):
+`npm run art` exit 0 and the tree clean after it; `npm test` exit 1: Test Files 5 failed, 1,461 passed
+(1,466); Tests 22 failed, 23,559 passed, 10 expected fail, 103 skipped, 15 todo (23,709); 4,204.84 s;
+`npx tsc --noEmit` exit 0; `npm run build` exit 0. Free space after it 4.7 GB.
+THE 22 REDS, by file:
+- tests/capture/players-ride.test.ts, 6 of 22, "every stored ride is a player's ride": THE SAME SIX RIDES AT
+  THE SAME SIX CHECKPOINTS as on 948f885c (ruled: recorded anew once on the T50 trial):
+  replays/la1-1-all-seed-0 (checkpoint 65 of 130, world tick 19200), replays/la1-1-none-seed-0 (52 of 118,
+  18695), judged/la1-1-none-seed-20261202-ipad (55 of 118, 22946), -phone-sideways (48 of 116, 18600),
+  -phone-upright (53 of 119, 22275), -wide (57 of 122, 23537). So the word chevrons moves no stored ride
+  BEFORE the place the entry marks move it; what it moves after that place the guard does not say (it names
+  the first checkpoint that differs): UNKNOWN. No seventh ride moved. THE TEST THAT CATCHES A SEVENTH: that
+  file's `it.each(stored)`, "<file> passes the guard, played whole" (l.183).
+- THE GUARD'S END OF THE CONTRACT'S T50 (c365001c; none of a file of mine), 16:
+  tests/sim/rider/field-zoom-ride.test.ts 4 of 14, tests/sim/rider/field-zoom.test.ts 8 of 154,
+  tests/sim/rider/field-zoom-ridden.test.ts 1 of 6 ("the data holds no setting field_zoom_start"; "expected
+  [ 0.67, 0.75, 0.83, 1 ] to deeply equal []"): CURED by the contract's f9681fcd (the rider field builder's
+  seam a12f05e9), MEASURED green on my merge 43143bc1. tests/app/review-zoom.test.ts 3 of 25 (l.235, l.249,
+  l.261): NOT CURED by f9681fcd, MEASURED 10:52 PM on f9681fcd itself (3 failed, 22 passed); mailed to the
+  contract builder and the lead at 10:53 PM. The app's file; I touch nothing.
+
+SINCE THE WHOLE RUN (no src of mine moved; `git diff --name-only dee740d0 HEAD -- src/sim/boss` is empty):
+the merge of f9681fcd (the contract's src: README.md, hash.ts, state.ts, types.ts; his whole run of f9681fcd
+was in flight at his mail of 10:19 PM) and the cure of elites-t0.test.ts.
+MEASURED on the head 5726f6c8, 10:55:57 to 11:07:15 PM, niced, alone (`npx vitest run tests/sim/boss
+tests/sim/contract tests/sim/integration tests/scenes/level/entry-mark.test.ts`, /tmp/g101.log): Test Files
+331 passed (331); Tests 5,052 passed, 54 skipped, 15 todo (5,121), 0 failed; 666.02 s; `npx tsc --noEmit`
+exit 0. Free space 4.7 GB. `npm run build` NOT run again on the head (exit 0 on dee740d0).
+
+OTHER LANES THE PLAN GIVES WAY A (asked by the lead at 8:05 PM; none is mine to print):
+- ENEMIES-lords.md l.32, the FX6 assignments: V2, V4, W1, F4 and A1's charge: the lords' and the roles'.
+- An elite's Cut-in and the elite's Charge lane (ENEMIES-elites.md l.86): the enemies' builder's.
+- A boss's or a lord's Quick Cut-in (ENEMIES-behaviours.md l.131, l.142, l.153): the roles' and the lords'.
+
+WHAT THE PICTURE DOES WITH THE WORD (STATED, read; no pixel run by me):
+- The marks' painter paints way A's two chevrons for a lane whose mark says 'chevrons' in its tell
+  (src/world/marks/numbers.ts l.372, CHEVRON.word; src/world/marks/paint.ts l.683, wayAOf).
+- The scene cuts a live lane behind the body that runs it for the kinds of CUT_BEHIND alone
+  (src/scenes/level/footprint.ts l.38: 'lane', 'stampede'). Until 'chevrons' stands there, a giant's Cut-in
+  and Pounce lanes are NOT cleared behind him while he runs them. The line is the scene's builder's, in the
+  round the word rides (the contract's sentence).
+
+THE LEAD'S ASKS OF 10:05 PM AND 10:30 PM (answered by mail 10:14 PM and 10:39 PM): no test of mine lays a view
+of 1.00 by a typed number or reads the side he faces for a forward weapon (STATED, rg). The pose line
+(`fight.pose = bag.pose ?? bag.phase`, index.ts l.3738) is J 58's and rides T50; it moves a hash where a
+role's bag says a pose word, and no stored ride.
+
+PICKS: none new (MEASURED: `git diff origin/main HEAD -- src/sim/boss tests/sim/boss | grep -c "^+.*PICK"`,
+0). NOT DONE: no pixel of the word run by me; no ride with a Giant Pack Flanker played across the word but
+the tests of my folder; the whole run was not run again on the head (tests alone and the contract's merge
+moved since).
+
+## J 58: THE MAKERS' WORDS OF T49: BarrierAsk.what, BossFight.entryMarks OF A GIANT'S CALL, A ROLE'S POSE WORD SHOWN (Dec 5, 2026, 9:22 PM MT)
+
+HEAD OF THE CODE: agent/boss-39 948f885c58f119bc7580046066fe81571dc3d20e, ONE commit over main
+bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49, landed 7:31 PM; the branch came to that main by a fast-forward,
+so no merge commit of mine stands between). This report is one commit on top and moves no code. Main holds the
+contract's T49 words (35cd2309) and the roles' builder's LoopOwn.pose (0b531dd7): MEASURED, `git merge-base
+--is-ancestor` of each against origin/main. Against main the sha moves nine files, all mine (MEASURED, `git diff
+--name-only origin/main HEAD`): src/sim/boss/breaker-la3.ts, breaker-la7.ts, breaker-la8.ts, index.ts;
+tests/sim/boss/breaker-la3.test.ts, breaker-la7.test.ts, breaker-la8.test.ts, pose.test.ts, and the new
+entry-marks.test.ts. src/data/MANIFEST.json not moved (MEASURED, `git diff --quiet origin/main HEAD --
+src/data/MANIFEST.json`, exit 0). FOR T50, not for the stick round (the lead's word of 7:49 PM).
+
+WHAT IT HOLDS:
+- BarrierAsk.what (the contract's BARRIER_WHATS): each of my three asks of field.raise says what it raises:
+  'disk' (breaker-la3.ts l.134, the Bellside Sinkhole), 'stone' (breaker-la7.ts l.156, the Standing Stone),
+  'drum' (breaker-la8.ts l.257, the Loose Drum). The field copies the word onto the Barrier (STATED, read:
+  src/sim/field/barriers.ts raiseBarrier). My lowers say no `how` (the drum pushed off, the stone hauled, the
+  fight over): the contract's default stands, none of mine is shattered (STATED, read).
+- BossFight.entryMarks, written for A GIANT'S CALL ALONE (Warcry Rally, card G1, ENEMIES-bosses.md l.628):
+  index.ts l.2376 (layTell) writes `{ marks, from, liveAt, endAt }` on the tick the tell starts: a copy of
+  the helpers' points in their order, and the ticks of the call's hazard. keepMarks (l.3673), called by
+  showFight on every tick of a fight that has no role (l.3728), keeps liveAt and endAt to that hazard and
+  deletes the key when the hazard is spent: at the strike's end, at a Rise again, at the death. clearMade
+  (l.3366) deletes the key at any fight's end. Never an empty list. No boss's entry, no Breaker's, no role's:
+  a role that tells entry marks writes, keeps and deletes its own key (told to the roles' builder, 8:34 PM).
+  The window is the one the scene drew from this module's bag before the word (STATED, read:
+  src/scenes/level/model.ts wallMarks). The scene does not read the word yet (STATED, read: no reader of
+  entryMarksOf outside the contract and its tests).
+- THE POSE LINE: showFight l.3724 `fight.pose = bag.pose ?? bag.phase`; the body's act stays the phase's
+  (its state, its first tick, its end). The roles' builder's poses (the Fox's gored, shied, spilled) reach
+  BossFight.pose by this line.
+
+RED FIRST, MEASURED in the tree at 7:48 PM (the five test files with the code not yet written, `npx vitest run
+tests/sim/boss/breaker-la3.test.ts breaker-la7.test.ts breaker-la8.test.ts entry-marks.test.ts pose.test.ts`):
+5 files failed; 8 failed, 98 passed (106): one of each breaker file (`what`), the four of entry-marks.test.ts,
+one of pose.test.ts. The red was measured in the tree and not committed apart: the sha is one commit.
+
+THE WHOLE RUN, MEASURED, ALONE, nice -n 10, on 948f885c, 8:06:30 to 9:21:41 PM by my clock (/tmp/g95.log):
+- `npm run art` exit 0 (the packs equal the committed ones: git status clean after it).
+- `npm test` exit 1: plan-values passed, its tsc passed; Test Files 1 failed, 1,452 passed (1,453); Tests 6
+  failed, 23,492 passed, 8 expected fail, 103 skipped, 15 todo (23,624); 4,260.05 s. Against main's whole run
+  (my run of 6:33 to 7:47 PM on its tree: 1,452 files, 23,493 passed, 23,619 tests): one file and five tests
+  more (entry-marks.test.ts 4, pose.test.ts 1), and the six below.
+- `npx tsc --noEmit` exit 0. `npm run build` exit 0 (dist 3,727 files, 130.74 MiB). Free after: 4.7 GB.
+
+THE ONE RED FILE, AS RULED (the lead, 8:31 PM: the six are recorded anew ONCE on the T50 trial, with the
+chevrons' move): tests/capture/players-ride.test.ts, 6 failed of 22, each "<file> passes the guard, played
+whole", each "plays again otherwise than its checkpoints" from the checkpoint named:
+- replays/la1-1-all-seed-0.json: checkpoint 65 of 130 (world tick 19200)
+- replays/la1-1-none-seed-0.json: checkpoint 52 of 118 (world tick 18695)
+- judged/la1-1-none-seed-20261202-ipad.json: checkpoint 55 of 118 (world tick 22946)
+- judged/la1-1-none-seed-20261202-phone-sideways.json: checkpoint 48 of 116 (world tick 18600)
+- judged/la1-1-none-seed-20261202-phone-upright.json: checkpoint 53 of 119 (world tick 22275)
+- judged/la1-1-none-seed-20261202-wide.json: checkpoint 57 of 122 (world tick 23537)
+WHY: entryMarks is a new key of the state while a giant's call is told, so the state's hash differs at the
+first checkpoint inside a call. The key moves no rule: nothing reads it to decide a thing. STATED by a probe
+of mine, held by no test: with the key's one write (l.2376) switched off and all else of the sha standing,
+replays/la1-1-none-seed-0.json passes the guard (8:05 PM, 1 passed); so `what` and the pose line move none.
+The five other stored rides pass: la1-1-death-revive, la1-1-death, judged 20261203 phone-upright and wide,
+and the cut ride of the guard's own tests.
+THE TEST THAT WOULD CATCH A SEVENTH RIDE: the same file's `it.each(stored)` ("every stored ride is a
+player's ride"): it plays every file of replays/ and judged/ whole against its own checkpoints, so a ride
+moved is red by its name. Beside it, green in this whole run: tests/sim/boss/lords/ride-la1-10 and
+ride-la2-10, and every other file that plays a stored ride.
+
+PICKS: 0 new. NOT DONE: the six rides are not recorded anew (not mine: on the T50 trial, once); the scene
+does not read entryMarks yet (not mine); the roles' calls write no key yet (the roles' builder's); the
+chevrons word on the Pounce Chain's lanes waits for the contract's T50 sha.
+
 ## J 57: THE STEP CUT BY A RISE AGAIN, THE TURN ON THE STEP'S OWN TICK, THE REAL-LOOP TEST, AND THE PATCH WORD ON THE BEHEMOTH'S CRACK (Dec 5, 2026, 11:16 AM MT)
 
 HEAD OF THE CODE: agent/boss-39 608449dbdfce94380d6ec9eb5d51c09134214daa (this report is one commit on top and
