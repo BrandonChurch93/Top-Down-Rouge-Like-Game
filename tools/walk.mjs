@@ -15,6 +15,11 @@
 // built site as `dist` and every still as a line of `stills`, as the Phase 2 gate reads it) and a page of every
 // still, <out>/index.html (walk-part.json and index-part.html for a walk of some windows or some screens).
 //
+// No still of the walk is a ride. Each line of `stills` and each caption of the page says `madeUp`: the kinds
+// of a made-up state its layout file holds (tools/lib/walk-list.mjs, MADE_UP: values not modelled, placeholder
+// art, stand-in field, a dash for a value, not in the plan), read from the file and never from the picture, and
+// `fixed`: whether the page said the screen stood as a fixed moment. `stillsAre` is the one word over all.
+//
 // A step fails when the screen does not open, when another screen or moment stands after it, when the
 // picture has not the window's size, or when the page faults on it. The command fails (exit 1) when a step
 // failed, when nothing was walked, or when the page asked for an address outside this machine.
@@ -24,7 +29,7 @@ import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { call, keepStill, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { distSum } from './lib/dist-sum.mjs';
 import { knownWords } from './lib/replay-run.mjs';
-import { againstPlan, composedCounts, composedScreens, layoutNames, planScreens, stillName, walkSteps, LAYOUTS, NOT_IN_PLAN } from './lib/walk-list.mjs';
+import { againstPlan, composedCounts, composedScreens, layoutFile, layoutNames, madeUpCounts, madeUpKinds, planScreens, stillName, stillsWord, walkSteps, LAYOUTS, NOT_IN_PLAN } from './lib/walk-list.mjs';
 
 export const OUT = 'out/work/walk';
 const NEEDS = ['openScreen', 'screen', 'layout', 'controls', 'setTextSize', 'gamePng'];
@@ -58,10 +63,24 @@ export function textAsked(word, names) {
  * Every still of a walk as one flat list, a line a still: the shape the Phase 2 gate reads (tools/GATE-2.md,
  * WALK: `stills: [{ screen, window, still }]`), with the moment, the text size and the picture's hash beside.
  * A still of a moment the plan's lists do not name carries its mark (tools/lib/walk-list.mjs, NOT_IN_PLAN).
- * @param {{ window: string, stills: { screen: string, moment: string, textPct: number, file: string, sha256: string, mark?: string }[] }[]} results
+ * A still the walk kept carries `madeUp` (the kinds its layout file holds, MADE_UP; an empty list for none)
+ * and `fixed` (what the page said of the screen under the picture).
+ * @param {{ window: string, stills: { screen: string, moment: string, textPct: number, file: string, sha256: string, mark?: string, madeUp?: string[], fixed?: boolean | null }[] }[]} results
  */
 export function flatStills(results) {
-  return results.flatMap((r) => r.stills.map((s) => ({ screen: s.screen, window: r.window, still: s.file, moment: s.moment, textPct: s.textPct, sha256: s.sha256, ...(s.mark ? { mark: s.mark } : {}) })));
+  return results.flatMap((r) => r.stills.map((s) => ({ screen: s.screen, window: r.window, still: s.file, moment: s.moment, textPct: s.textPct, sha256: s.sha256, ...(s.mark ? { mark: s.mark } : {}), ...(s.madeUp ? { madeUp: s.madeUp } : {}), ...(s.fixed === undefined ? {} : { fixed: s.fixed }) })));
+}
+
+/** What a caption says of a still's state: its made-up kinds, and whether it stood as a fixed moment. */
+export function stateWords(still) {
+  const kinds = still.madeUp ?? [];
+  const stood = still.fixed === true ? 'a fixed moment' : still.fixed === false ? 'laid as the game lays it, no run' : 'the page did not say whether fixed';
+  return `made up: ${kinds.length ? kinds.join('; ') : 'no kind named by its layout file'}. ${stood}`;
+}
+
+/** Whether the screen that stands is a fixed moment (src/app/core.ts, `fixed`), by the page's own word; null where the page has no such word. */
+function fixedNow(page) {
+  return page.evaluate(() => { const said = window.game?.core?.fixed?.(); return typeof said === 'boolean' ? said : null; });
 }
 
 /** The page of every still, by window and screen: plain HTML beside the stills, every picture by a relative path. */
@@ -69,10 +88,11 @@ export function contactSheet(walk) {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const parts = [`<!doctype html><meta charset="utf-8"><title>The walk</title>`,
     `<style>body{background:#111;color:#ddd;font:14px sans-serif;margin:16px}figure{display:inline-block;margin:6px;vertical-align:top}img{height:260px;display:block;border:1px solid #444}figcaption{max-width:340px}.bad{color:#f66}</style>`,
-    `<h1>The walk, ${esc(walk.made)}, commit ${esc(walk.commit ?? 'not said by git')}${walk.dirty ? ' and changes not committed' : ''}</h1>`];
+    `<h1>The walk, ${esc(walk.made)}, commit ${esc(walk.commit ?? 'not said by git')}${walk.dirty ? ' and changes not committed' : ''}</h1>`,
+    `<p>${esc(walk.stillsAre ?? stillsWord(walk.windows.flatMap((w) => w.stills)))}. Under each still: the made-up kinds its layout file holds, read from the file.</p>`];
   for (const w of walk.windows) {
     parts.push(`<h2>${esc(w.window)} (${w.width} x ${w.height}, the ${esc(w.family ?? 'unknown')} layouts): ${w.stills.length} stills${w.failed.length ? `, <span class="bad">${w.failed.length} failed</span>` : ''}</h2>`);
-    for (const s of w.stills) parts.push(`<figure><a href="${esc(s.file)}"><img loading="lazy" src="${esc(s.file)}" alt=""></a><figcaption>${esc(s.screen)} / ${esc(s.moment)}${s.textPct === walk.textPcts[0] && walk.textPcts.length === 1 ? '' : `, text ${s.textPct}`}${s.mark ? ` (${esc(s.mark)})` : ''}</figcaption></figure>`);
+    for (const s of w.stills) parts.push(`<figure><a href="${esc(s.file)}"><img loading="lazy" src="${esc(s.file)}" alt=""></a><figcaption>${esc(s.screen)} / ${esc(s.moment)}${s.textPct === walk.textPcts[0] && walk.textPcts.length === 1 ? '' : `, text ${s.textPct}`}${s.mark ? ` (${esc(s.mark)})` : ''}<br>${esc(stateWords(s))}</figcaption></figure>`);
     for (const f of w.failed) parts.push(`<p class="bad">${esc(f.screen)} / ${esc(f.moment)}: ${esc(f.why)}</p>`);
   }
   return parts.join('\n') + '\n';
@@ -105,9 +125,11 @@ async function walkWindow(browser, baseUrl, window, composed, names, textPcts, o
         if (still.width !== window.width || still.height !== window.height) throw new Error(`the picture is ${still.width} x ${still.height}, not the window's ${window.width} x ${window.height}`);
         if (opened.faults.length > faultsBefore) throw new Error(`the page faulted: ${opened.faults.slice(faultsBefore).join('; ')}`);
         const controls = await call(opened.page, 'controls');
+        const fixed = await fixedNow(opened.page);
+        const madeUp = madeUpKinds(layoutFile(step.screen, step.moment, layout.family, step.textPct, names), step.mark === NOT_IN_PLAN);
         const ms = Number((process.hrtime.bigint() - began) / 1000000n);
         const file = still.file.slice(out.length + 1);
-        result.stills.push({ ...step, file, bytes: still.bytes, sha256: still.sha256, controls: controls.length, controlsEnabled: controls.filter((c) => c.enabled).length, ms });
+        result.stills.push({ ...step, file, madeUp, fixed, bytes: still.bytes, sha256: still.sha256, controls: controls.length, controlsEnabled: controls.filter((c) => c.enabled).length, ms });
         // Two moments may truly look the same; a walk where many do has a screen that did not draw. Named, not failed.
         const key = `${step.textPct}/${still.sha256}`;
         if (seen.has(key)) result.samePicture.push({ file, as: seen.get(key) }); else seen.set(key, file);
@@ -182,9 +204,13 @@ export async function main(a = args()) {
   const failed = results.reduce((n, r) => n + r.failed.length, 0);
   const outside = results.reduce((n, r) => n + r.outside.length, 0);
   const pass = failed === 0 && outside === 0 && results.every((r) => r.stills.length > 0);
-  const walk = record({ made: mt(), whole, dist, browser: launched.version, drawing: launched.drawing, layouts: LAYOUTS, counts, plan, textPcts, only, pass, stillsKept: stills, failed, stills: flatStills(results), windows: results });
+  const flat = flatStills(results);
+  const stillsAre = stillsWord(flat);
+  const madeUp = madeUpCounts(flat);
+  const walk = record({ made: mt(), whole, dist, browser: launched.version, drawing: launched.drawing, layouts: LAYOUTS, counts, plan, textPcts, only, pass, stillsKept: stills, failed, stillsAre, madeUp, stills: flat, windows: results });
   writeJson(recordFile, walk);
   writeFileSync(at(pageFile), contactSheet(walk));
+  console.log(`walk: ${stillsAre}; made-up kinds read from the layout files: ${Object.entries(madeUp.kinds).map(([kind, n]) => `${kind} ${n}`).join(', ')}; none named ${madeUp.none}`);
   console.log(`walk: ${pass ? 'PASS' : 'FAIL'}  ${stills} stills of ${new Set(results.flatMap((r) => r.stills.map((s) => s.screen))).size} of the ${counts.screens} composed screens in ${results.length} windows, ${failed} failed; record: ${recordFile}; every still on one page: ${pageFile}`);
   return pass ? 0 : 1;
 }
