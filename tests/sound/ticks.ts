@@ -26,9 +26,13 @@ import { LANDS, lordRide } from '../sim/boss/lords/union-ride';
 import { BED_SEEDS, EveryTickRider, data, start } from '../sim/integration/bed';
 import { checkRows, rowSetting } from '../sim/weapons/helper';
 
-/** Who lands the hit and tells it. */
-export type Sender = 'enemies' | 'boss' | 'lords';
-export const SENDERS: readonly Sender[] = ['enemies', 'boss', 'lords'];
+/**
+ * Who lands the hit and tells it; for the enemies, each place and state they tell it in: a body that is a
+ * target ('enemies'), a part of a body ('part': their second place of sending, EnemyForm 'part'), and a body
+ * that is no target when the tick comes due ('unseen': a tick alone lands there, a blow misses).
+ */
+export type Sender = 'enemies' | 'part' | 'unseen' | 'boss' | 'lords';
+export const SENDERS: readonly Sender[] = ['enemies', 'part', 'unseen', 'boss', 'lords'];
 /** The statuses that pay by ticks (src/sim/weapons/frame.ts, dotTick). */
 export type Dot = 'bleed' | 'burn';
 export const DOTS: readonly Dot[] = ['bleed', 'burn'];
@@ -188,6 +192,16 @@ export function commonRides(): TickRide[] {
     for (const event of sim.step(rider.inputs(state)).events) heard.hear(event, (id) => until.has(id));
   }
   return heard.both();
+}
+
+/** THE SEAM of the red rev: the part of a body is not ridden. */
+export function partRides(): TickRide[] {
+  return [];
+}
+
+/** THE SEAM of the red rev: the body that is no target is not ridden. */
+export function unseenRides(): TickRide[] {
+  return [];
 }
 
 /** The first fight of the data that is no lord's and not its level's last (a last boss's death ends the level). */

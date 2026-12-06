@@ -24,7 +24,7 @@ import type { Signal } from '../../src/sound/index';
 import type { HitKind, SimEvent } from '../../src/sim/contract/index';
 import { start } from '../sim/integration/bed';
 import { SOUND_TEST_LIMIT_MS } from './limits';
-import { DOTS, SENDERS, bossRides, commonRides, lordRides, tickFaults } from './ticks';
+import { DOTS, SENDERS, bossRides, commonRides, lordRides, partRides, tickFaults, unseenRides } from './ticks';
 import type { Dot, Sender, TickRide } from './ticks';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
@@ -146,8 +146,8 @@ describe('the judge of the ticks\' rides (tests/sound/ticks.ts, tickFaults)', ()
 // The real loop.
 
 describe('the ticks of a Bleed and of a Burn on the real loop, through each sender of enemyHit', () => {
-  it('each is told; one that says it is a tick is silent; the three senders say it for all or for none', () => {
-    const rides = [...commonRides(), ...bossRides(), ...lordRides()];
+  it('each is told, on a part of a body and on a body that is no target too; one that says it is a tick is silent; the three senders say it for all or for none', () => {
+    const rides = [...commonRides(), ...partRides(), ...unseenRides(), ...bossRides(), ...lordRides()];
     for (const r of rides) {
       console.log(`SOUND ticks, ${r.sender}, ${r.status}: took hold ${r.laid} times (${r.heardLaid} heard); ${r.told} ticks told as enemyHit, ${r.marked} say they are ticks, ${r.told - r.marked} do not and are heard as blows`);
     }
