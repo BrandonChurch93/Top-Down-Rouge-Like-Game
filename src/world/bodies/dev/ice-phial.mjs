@@ -46,12 +46,15 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies/phial';
  * (phial-scan.mjs, scanRide), and the case takes the ride and the step of the fullest Freeze by a Phial among them (the
  * step after which a Phial fewer lies on the field and the most bodies in view are held: fullestFreeze), so that rides
  * made anew move both with no edit here (T52's second head made the judged rides anew, and the upright phone's ride
- * of the seed touched no Phial any more: MEASURED Dec 6, 2026, 11:21 AM MT). A case's rides are of one cap row (the
- * phone's rides for the phone's window). Of the stand-in: the first ride, at the step of its fullest view.
+ * of the seed touched no Phial any more: MEASURED Dec 6, 2026, 11:21 AM MT). A case's rides are of ITS WINDOW'S OWN
+ * SHAPE: the page plays a stored ride in the view it was made in alone (dev.ts, startReplay: "this window is another
+ * shape, and the ride in it is not the stored ride"; MEASURED 11:46 AM MT with the sideways phone's ride in the
+ * upright window), so the sideways phone's fuller Freeze is no ride of the upright phone's case. Of the stand-in: the
+ * first ride, at the step of its fullest view.
  */
 const CASES = {
   wide: { window: 'wide', rides: ['replays/la1-1-none-seed-0.json'], standIn: false },
-  phoneUpright: { window: 'phoneUpright', rides: ['judged/la1-1-none-seed-20261202-phone-upright.json', 'judged/la1-1-none-seed-20261202-phone-sideways.json', 'judged/la1-1-none-seed-20261203-phone-upright.json'], standIn: false },
+  phoneUpright: { window: 'phoneUpright', rides: ['judged/la1-1-none-seed-20261202-phone-upright.json', 'judged/la1-1-none-seed-20261203-phone-upright.json'], standIn: false },
   cap: { window: 'wide', rides: ['judged/la1-1-none-seed-20261202-wide.json'], standIn: true },
 };
 const NAMES = typeof a.cases === 'string' ? a.cases.split(',') : Object.keys(CASES);
