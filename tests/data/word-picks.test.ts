@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { strings } from '../../src/data/index';
+import textData from '../../src/data/text.json';
 import textProvenance from '../../src/data/provenance/text.json';
 import viewsProvenance from '../../src/data/provenance/views.json';
 import { views } from '../../src/data/index';
@@ -13,8 +14,9 @@ import { views } from '../../src/data/index';
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file names its own time limit.
 const READS_CARRIED_FILES_MS = 60_000;
 const TABLE = 'pipeline/words.picks.tsv';
-const prov = textProvenance as unknown as Record<string, { file: string; line: number; source?: string; status?: string; fills?: string; pick?: string } | undefined>;
+const prov = textProvenance as unknown as Record<string, { file: string; line: number; source?: string; status?: string; fills?: string; pick?: string; filledFrom?: string; blanks?: { name: string; longest: string; file: string; line: number }[] } | undefined>;
 const held = strings as unknown as Record<string, string | undefined>;
+const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
 
 describe('the words laid as marked picks', () => {
   const [head, ...rows] = readFileSync(new URL(`../../${TABLE}`, import.meta.url), 'utf8').split('\n').filter((l) => l !== '');
@@ -41,6 +43,25 @@ describe('the words laid as marked picks', () => {
     });
     // every sentence key that the plan's own rows do not mark is a row of the table
     for (const key of sentenceKeys) if (!prov[key]!.file.startsWith('game-plan/')) expect(rows.some((r) => r.split('\t')[0] === key && r.split('\t')[2]!.includes(rule.mark)), key).toBe(true);
+  }, READS_CARRIED_FILES_MS);
+
+  it('hold no blank but the plan\'s own: each blank of a pick\'s words is a row of the text file\'s table of blanks, in its plain form, named in code marks by the row\'s cell fills, with the plan\'s longest value', () => {
+    const blanks = (textData as unknown as { placeholders: Record<string, { longest: string } | undefined> }).placeholders;
+    rows.forEach((row) => {
+      const [key, words, fills] = row.split('\t') as [string, string, string];
+      const names = [...words.matchAll(/\{([^{}]*)\}/g)].map((m) => m[1]!);
+      // no bracket stands outside a plain blank
+      expect(/[{}]/.test(words.replace(/\{[a-z_]+\}/g, '')), `${key}: ${words}`).toBe(false);
+      expect(prov[key]!.blanks ?? [], key).toHaveLength(names.length);
+      names.forEach((n, i) => {
+        const at = prov[`{${n}}`];
+        expect(blanks[n], `${key}: {${n}} in the data's blanks`).toBeDefined();
+        expect(at?.file.startsWith('game-plan/'), `${key}: {${n}} is a row of the plan`).toBe(true);
+        expect(prov[key]!.blanks![i], key).toEqual({ name: n, longest: blanks[n]!.longest, file: at!.file, line: at!.line });
+        expect(lines(at!.file)[at!.line - 1], `${at!.file} line ${at!.line}`).toContain(`\`{${n}}\``);
+        expect(fills, `${key}: the cell fills says what fills {${n}}`).toContain(`\`{${n}}\``);
+      });
+    });
   }, READS_CARRIED_FILES_MS);
 
   it('are the only strings that are neither the plan\'s own nor a word an addendum of the kit lays', () => {

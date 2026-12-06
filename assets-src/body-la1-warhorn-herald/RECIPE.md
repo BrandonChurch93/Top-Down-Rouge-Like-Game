@@ -141,6 +141,10 @@ What a fresh eye would fault on the keys (`kit/FAULTS.md`): (1) FLICKER OR POP, 
 
 MEASURED by `cut-keys.py` (the first figure's soldier, helm to boots, on each sheet): 443 px on the walk, 473 on idle and hit, 499 on arrival, 487 on wind-up, 516 on strike, 524 on recovery, 467 on death; the helm's line of each was looked at on a debug picture and stands at the crown (the wind-up's about 1.7 percent high). The keys' heights and the legs' place at the game's size are on the sheet and in `proof/keys-sheet.json`, read back from the drawn cells.
 
+## The closer cut: the word in part.json (the sheets builder's ask of Dec 6, 2026, 6:38 AM MT, on the lead's ruling to him of 6:26 AM MT)
+
+The lead's ruling as the sheets builder quotes it: `the other regulars in the order they are met (Ogre-Knight, Brigand Crossbowman, Siege Sapper, Battering Rammer, Warhorn Herald, Rookery Gargoyle, Crow Sweep, Camp Looter)` are cut for the closer view, `each only where the tool's peak stays under 300 MB`. `part.json`, `size`: `"closer": "field_zoom_start"`, by hand (no script of this folder writes `size`; `derive.py` reads the file and writes it back whole, so the word stays). No key moved and no take. The word packs nothing by itself: the sheets builder holds the part back by a row of his `pipeline/art/held.json` (`closer_waits`) until the tool's peak reads the room. MEASURED after `node pipeline/art/pack.mjs` on my tree (which holds no such row): the part cut at 131.379261 px a L (the pack's 98.534446 over the start of the level's view); the source holds 464.10 px a L, nothing scaled up. The test: `tests/world/rider/closer-regulars.test.ts` (red first, 1 of 3). The `-tougher` folder says no word (not in the ruling's list).
+
 ## The prompts, whole
 
 ### `original/t1_move.png`

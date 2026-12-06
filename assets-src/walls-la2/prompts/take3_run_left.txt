@@ -1,0 +1,18 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. A TALL picture.
+
+It holds THREE separate straight strips of the EDGE OF AN OLD DARK OAK WOOD, standing upright side by side like three columns of a newspaper, with clear transparent space between them. Each strip runs perfectly straight from the picture's TOP edge to its BOTTOM edge and is cut off flat by both.
+
+Each strip is the LEFT edge of a forest clearing, seen STRAIGHT FROM ABOVE, in plan view, as the camera of a top-down game sees it and as the first image shows the same wood along the left side of its clearing. The wood lies to the LEFT of each strip, the open clearing to its RIGHT.
+
+From left to right, each strip is:
+- one unbroken band of very dark blue-green undergrowth, bramble and deep shadow, darkest at the left, ending in a clean, straight, vertical left edge;
+- the root flares of huge old oaks SEEN FROM ABOVE, spreading out over the ground toward the right like the fingers of a hand, and the low stumpy bases of their trunks, half lost in the dark thicket on the left. No trunk rises, no tree lies on its side: only what one sees of a tree's foot looking straight down. THREE OR FOUR trees in a strip, at UNEVEN distances (two close together, then a long gap, then one alone), of UNLIKE girth, every one with a different pattern of roots; between them a few low mossy stones seen from above, ferns seen from above as rosettes, a fallen branch, low thorn, a few small purple foxgloves;
+- a RAGGED right edge made ONLY of soft low growth: leaves of ground ivy, moss cushions, small fern rosettes and tiny pale flowers stepping in and out unevenly. EVERY root and every stone ends INSIDE the strip, well before this edge: no root tip, no stone, nothing hard or thick reaches out past the leaves on the right. No straight line, no border, no path.
+
+At the top end and at the bottom end of each strip there is only low undergrowth and dark thicket, no trunk and no large root: the strips will be joined end to end into one long edge of the wood, so no piece has anything special at its ends and nothing is cut in half there.
+
+The three strips have the same width and the same scale but differ in everything else: where the trees stand, how thick they are, where the stones and the flowers are.
+
+NOTHING to the right of the ragged edge: no grass, no earth, no ground, no cast shadow. Everything that is not the wood is fully transparent.
+
+Scale and style: exactly the wood of the second image, which is the UPPER edge of the same clearing already painted for the game: the leaves, the ferns, the foxgloves, the stones and the roots here are the SAME SIZE as there, but everything is seen from straight above instead of from the front. Also the first image and the game's approved land painting (third image): crisp hand-pixelled 16-bit look, thin dark outlines, gnarled grey-brown bark with green moss, cold dusk light from the upper left, muted colours. NO orange leaves and nothing bright: the lightest things are pale moss and a few small pale flowers. No text, no labels, no frame, no characters.
