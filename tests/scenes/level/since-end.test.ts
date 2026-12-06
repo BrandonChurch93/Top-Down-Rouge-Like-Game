@@ -38,9 +38,8 @@ beforeAll(async () => {
 interface Seen { now: number | undefined; sinceEnd: number | undefined; state: string | undefined; has: boolean; item: WorldItem }
 const seen: Seen[] = [];
 const painter: WorldPainter = (it, s) => { seen.push({ now: s.now, sinceEnd: s.sinceEnd, state: it.state, has: 'sinceEnd' in s, item: { ...it } }); };
-/** The door the app tells its own count by (the lead's order of Dec 6, 2026, 7:39 AM MT), as the app calls it: an optional member. */
-interface TakesSinceEnd { setSinceEnd?(steps: number | null): void }
-const tell = (scene: object, steps: number | null): void => { (scene as TakesSinceEnd).setSinceEnd?.(steps); };
+/** The door the app tells its own count by (the lead's order of Dec 6, 2026, 7:39 AM MT): the view's own member, so a view without it does not build. */
+const tell = (scene: { setSinceEnd(steps: number | null): void }, steps: number | null): void => { scene.setSinceEnd(steps); };
 afterEach(() => { unregister('rider', ANY, ANY); seen.length = 0; });
 
 /** Steps looked at after the end, and shares between two steps a picture is asked at: the test's own. */
@@ -281,9 +280,11 @@ describe('the gate\'s ticks since a run\'s end, on the sink (R79)', () => {
     scene.draw(state, SHARES[0]);
     expect([last().sinceEnd, last().has]).toEqual([undefined, false]);
     // A count that is no count is a fault of the caller, said loudly.
-    const door = scene as TakesSinceEnd;
-    expect(typeof door.setSinceEnd).toBe('function');
-    for (const bad of [-AFTER, Number.NaN, Number.POSITIVE_INFINITY]) expect(() => door.setSinceEnd!(bad), String(bad)).toThrow();
+    for (const bad of [-AFTER, Number.NaN, Number.POSITIVE_INFINITY]) expect(() => scene.setSinceEnd(bad), String(bad)).toThrow();
+    // A count that threw changed nothing: the word before it stands.
+    state.run.end = { route: 'clear', tick: state.clock.tick, bankedGold: 0, runLevel: state.xp.level, kills: state.stats.kills };
+    scene.draw(state, SHARES[0]);
+    expect(last().sinceEnd).toBe(AFTER + SHARES[0]);
     scene.destroy();
   }, TEST_MS);
 });
