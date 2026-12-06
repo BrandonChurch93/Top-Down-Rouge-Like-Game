@@ -5,6 +5,19 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 90: THE GROOVE'S WELL ENDS ON A ROW: ITS SHORT LAST ROW CUT, THE RIM MADE ANEW; RED FIRST (written 4:40 PM MT by the clock, Dec 6, 2026); branch `agent/world-kit-e3`, over KIT 87 18b3105a (so over KIT 83 9a564e74 of the first head of T53 1d699623)
+
+FIRST: no test of `npm test` holds the base's table; its `--check` is in the checks run here (below).
+
+- ASKED of the lead at 4:28 PM with my pick (one more row of SHORT_ROW, red first); built on the pick; no answer yet.
+- RED FIRST (68b929d8f): tests/world/kit/ui_kit.redrawn_well.test.ts names the groove's last row and gains its red control: 2 failed, 3 passed ("bar.groove.track: the last row of its well: expected 1156 to be less than or equal to 2"). Output: `assets-src/ui-kit/red/KIT 90 the groove's well ends on a piece of a row, its last row steps in 1156 px, before the cure.txt`.
+- THE CURE (0d9804e88): redrawn/make.py `SHORT_ROW` gains `'bar.groove.track': 'last'`; the well's shape, redrawn.json (cut_px 16; the well's foot one row higher), the rim and the shape under the well, rims.json. THE PACK, a commit of its own (d1d9dafbc): bar.groove.track.rim.png, bar.groove.track.well.under.png, register.json (the well's foot 15 becomes 16), pack.json.
+- MEASURED, working (not alone, not a hand-in): the test 5 passed; with ui_kit.wells, ui_kit.test, ui_kit.rims, ui_kit.redrawn, ui_kit.trim and tests/ui/paint-rims: 7 files, 101 passed, 1 expected fail. The checks: 20 exit 0 (kit, trim, base table, no run, dead, rows, plan values, the make.py of every folder, tsc); faces/inset.py is not of this base.
+- THE SHEET (commit 173575ac5, whose message names the recipe and this report: they are in the commit after it): `assets-src/ui-kit/proof/Dusk Knight - the bar of a task on Codex Achievements on the iPad, the piece of a row at the foot of its well before and after the cure, 100 and 800 percent, not approved, KIT 90 d1d9dafb over the first head of T53 1d699623 - 1628x1170.webp`. MEASURED by its script before it wrote: the two stills differ in 18,225 px, in x 346 to 1882, y 680 to 712; the most 46 levels of 255, on row y711 over 14 px (x 1846 to 1860); every other row by 6 or less (the fill, laid in a well one row shorter).
+- SEEN at 800 percent: before, the dark row at the fill's foot has a gap of 14 px near the right end; after, it runs whole. At 100 percent I cannot tell the two apart.
+- NOT RUN: the ride (ui_kit.lay.test.ts), marks, the build, the whole `npm test`. It is handed in with the one child that holds T53's head.
+
+
 ## KIT 87: THE PIECE OF RIM AT THE LEFT END OF THE LARGER ESCAPE TRACK'S FILL (the sixth reader's E3) (written 3:27 PM MT by the clock, Dec 6, 2026); BUILT, NOT HANDED IN; branch `agent/world-kit-e3`, cut from KIT 83 9a564e741446002ce10632a7aeecd7e40c142184 (in the first head of T53, 1d69962390fcda9e4e4d4a4ccc46800800ee3726)
 
 FIRST: no test of `npm test` holds the base's table; its `--check` is in the checks, run on this rev (below). This is not a hand-in: it has no measure alone, and it goes into the one child that holds the landed main.
