@@ -253,8 +253,18 @@ export type SimEventBody =
    * W3, V8: a named moment of a weapon. `slot` is its index in build.weapons, -1 for a mutation line, whose
    * `weapon` is then `mutation_<line>`; `pos` is where it happens. `last` is written only on the beat
    * 'end': true when none of that weapon's things is open on the field after it. The geometry is state.shapes.
+   * T52 (the scene's builder's need of Dec 6, 2026, 5:14 AM MT, for the effects' painter's ring of a stone
+   * that bounced, src/contracts/world.ts, `look`): `way`: the way the weapon's thing goes AFTER the beat,
+   * in radians as a sector's `dir` (Math.atan2(y, x) of its step in the state's own axes), from -PI to PI.
+   * Its MAKER writes it on a beat that turns a thing, where `pos` alone tells a reader no way: the Rune
+   * Stones' beat 'bounce' (game-plan/SOUND.md l.313, "turns to the next ... or turns at the edge of the
+   * 10 L box round the knight"), the stone's NEW way. Absent: no way is told, and a reader makes none up
+   * (the scene lays the ring with `size2` 0). The bed names a way that is no number of that span.
+   * PICK (SOUND.md l.313 names the beat and no way): one optional number on this event, no second event
+   * and no word of state. To undo: take the key out; nothing is hashed with it.
+   * Nobody writes it in this cut: the weapons' builder writes it in his own rev.
    */
-  | { type: 'weaponFired'; slot: number; weapon: DataId; form: Slot['form']; beat: WeaponBeat; pos: Vec; last?: boolean }
+  | { type: 'weaponFired'; slot: number; weapon: DataId; form: Slot['form']; beat: WeaponBeat; pos: Vec; last?: boolean; way?: number }
   /** W4: a status was laid on a body that did not hold it; sent on that tick only, by the weapons. `weapon` is what laid it. */
   | { type: 'statusLaid'; id: number; status: LaidStatus; weapon: DataId }
   /** R6 (SOUND.md, section 6, M001 to M009): the knight started or stopped moving; sent on the change only. */

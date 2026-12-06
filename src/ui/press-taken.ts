@@ -15,7 +15,19 @@
 // of loading), so the bar stands alone.
 import type { LayoutElement, LayoutFile } from './layouts';
 import { RIDE } from './binders/title';
-import { controlId, grooveHigh, SLIDER_FILL, SLIDER_TRACK } from './compose';
+import { controlId, grooveHigh, LINE_HEIGHT, quietSize, SLIDER_FILL, SLIDER_TRACK } from './compose';
+import { designBox } from './window-rule';
+import { hasWords } from './words';
+
+// THE WAIT HAS A WAY BACK (the lead's ruling of Dec 6, 2026, 7:23 AM MT, on the floor reader's finding: "In the
+// wait the Title is frozen, RIDE a shade darker, one thin bar, no word, no number, and NO press does anything
+// ... RULED: the wait carries a word and a way back ... Escape or the back control returning to the Title with
+// the load going on behind"). The keys' and the controller's way is the one route of the menus (src/app/core.ts
+// `act`, BACK). For a finger and a mouse the screen laid shows the way: `takenView` lays the kit's Back arrow,
+// as every menu holds it, where the screen's cog stands (the cog takes no press in the wait).
+// PICK (the ruling names "the back control"; the Title holds none, and the plan draws no screen of a wait): the
+// arrow stands in the cog's own box, by the cog's own part, with the menus' own icon: no new form, no new
+// place, no number. A screen with no cog shows no arrow, and the keys' way stands alone. To undo: `wayBack`.
 
 /** Files asked of the net and how many of them have come. */
 export interface Tally { asked: number; come: number }
@@ -24,6 +36,55 @@ export interface Tally { asked: number; come: number }
 export const PRESSED = 'pressed';
 /** The bar's name in the screen laid. */
 export const TAKEN_BAR = 'press taken bar';
+/** The way back's name in the screen laid, as every menu's file names its arrow; its control is the name's own (`controlId`): the menus' way back. */
+export const TAKEN_BACK = 'Back';
+/** The kit's icons of the cog and of the way back, as the carried files name them (the Title's Settings; every menu's Back). */
+const COG = 'icon.gear';
+const ARROW = 'icon.back';
+/**
+ * THE WORD OF THE WAIT (the same ruling: "A line of words under the bar (the data builder gives the word on
+ * your order; working wording 'Loading the land' with the share as a figure)"): the text's key, the data
+ * builder's (src/data/text.json, his sha eacd2e13; a marked pick of his until Brandon's word), with the blank
+ * `pct`: the share in whole hundredths, rounded down, so it reads the whole only when the bar is full.
+ * Where the text holds no such key no word is laid, and the bar stands alone as before.
+ */
+export const WAIT_WORDS = 'menu.wait.land';
+/** The word's name in the screen laid, and the style it is set in (src/data/ui/styles.json `small`: the display face, light). */
+export const TAKEN_WORD = 'press taken word';
+const QUIET = 'small';
+/** The share as the word's figure. */
+export const pctOf = (share: number): number => Math.floor(Math.max(0, Math.min(1, share)) * 100);
+
+/**
+ * Where the word of the wait stands, in the layout's own units; null where the file holds no such control.
+ * PICKS (the ruling says "under the bar" and gives no measure; the key has no room of its own in the plan;
+ * nothing is typed):
+ * (a) one line, as wide as the control, its words in the middle;
+ * (b) at the family's smallest size of the display face (`quietSize`), growing with the Text size, in a box
+ *     one line high (the composer's own line height);
+ * (c) one groove's height under the bar, as the bar stands under the control;
+ * (d) WHERE THE FAMILY'S DESIGN BOX ENDS BEFORE THE LINE DOES (the upright phone: the bar's foot is the design
+ *     box's own) the line stands over the control instead, one groove's height over its head.
+ * To undo any of them: this one box.
+ */
+export function takenWordBox(file: LayoutFile, control: string): [number, number, number, number] | null {
+  const bar = takenBox(file, control);
+  if (bar === null) return null;
+  const [x, barY, width, barHigh] = bar;
+  const gap = grooveHigh(file.shape);
+  const high = quietSize(file.shape) * file.text_scale * LINE_HEIGHT;
+  const design = designBox(file.shape);
+  const under = barY + barHigh + gap;
+  if (under + high <= design.y + design.height) return [x, under, width, high];
+  // The bar stands one groove under the control's foot (`takenBox`): the control's head is its own height and two grooves over the bar.
+  const pressed = file.elements.find((el) => el.box !== undefined && controlId(el, 0) === control)!;
+  return [x, pressed.box![1]! - gap - high, width, high];
+}
+
+/** The screen's cog laid as the way back: its box, its part and its size kept; null where the element is no cog. */
+function wayBack(el: LayoutElement): LayoutElement | null {
+  return el.role === 'iconbox' && el.icon === COG ? { ...el, name: TAKEN_BACK, icon: ARROW } : null;
+}
 
 /**
  * The controls whose press is marked. PICK (the ruling names the Title's RIDE, "the first press of a new
@@ -84,18 +145,22 @@ export function takenBox(file: LayoutFile, control: string): [number, number, nu
 
 /**
  * The screen with the mark laid: the control in the kit's state `pressed`, and under it (`takenBox`) the kit's
- * groove with its gold fill as far as `share`, built as the Achievements' bars are. Null where the file holds no
- * such control (the screen is then left as it stands). The file given is not changed.
+ * groove with its gold fill as far as `share`, built as the Achievements' bars are; the word of the wait by the
+ * bar where the text holds it (`takenWordBox`; `has`: the text's own answer, a test gives its own); the
+ * screen's cog laid as the way back (`wayBack`). Null where the file holds no such control (the screen is then left as it stands).
+ * The file given is not changed.
  */
-export function takenView(file: LayoutFile, control: string, share: number): LayoutFile | null {
+export function takenView(file: LayoutFile, control: string, share: number, has: (key: string) => boolean = hasWords): LayoutFile | null {
   const box = takenBox(file, control);
   if (box === null) return null;
+  const wordBox = has(WAIT_WORDS) ? takenWordBox(file, control) : null;
+  const word: LayoutElement[] = wordBox === null ? [] : [{ name: TAKEN_WORD, box: wordBox, text_key: WAIT_WORDS, vars: { pct: pctOf(share) }, style: QUIET, size: quietSize(file.shape), scales: true, align: 'center', valign: 'middle', lines: 1 }];
   const at = file.elements.findIndex((el) => el.box !== undefined && controlId(el, 0) === control);
   const bar: LayoutElement = {
     name: TAKEN_BAR, box, role: 'read', part: SLIDER_TRACK,
     children: [{ name: `${TAKEN_BAR} fill`, box: [0, 0, box[2], box[3]], part: SLIDER_FILL, well: true, amount: Math.max(0, Math.min(1, share)) }],
   };
-  const elements = [...file.elements];
-  elements.splice(at, 1, { ...file.elements[at]!, state: PRESSED }, bar);
+  const elements = file.elements.map((el) => wayBack(el) ?? el);
+  elements.splice(at, 1, { ...file.elements[at]!, state: PRESSED }, bar, ...word);
   return { ...file, elements };
 }

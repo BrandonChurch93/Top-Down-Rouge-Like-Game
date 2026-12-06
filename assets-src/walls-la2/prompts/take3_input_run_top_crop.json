@@ -1,0 +1,19 @@
+{
+ "of": "assets-src/walls-la2/original/rim_run_top_t1.png",
+ "box": [
+  0,
+  20,
+  1200,
+  220
+ ],
+ "on": [
+  118,
+  122,
+  112
+ ],
+ "px": [
+  1200,
+  200
+ ],
+ "sha256": "41502d59cbc87bc363d54cab8af25010efcecebcb2fdb2b9e999289f0c05d254"
+}

@@ -2,6 +2,78 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 8:11 AM MT: T52 CUT: the draw cost on the landed main of T51 (the owed row), where the 65,536 B sit, and a ride that pauses itself on T50's build too
+
+THIS COMMIT is one child of main fe55e8f662cc799016622cd89effe24964f967b4 (T51 as landed, tree
+b992b34f9a486ea805911094da81cc15685c5974; my three T51 commits are its ancestors, so main merged is main itself). It
+moves this report and nothing else: no line of src, of tests, of pipeline/ or of src/data. Branch `agent/packs-t52`.
+The quick list, tsc and the build of this very sha are measured after the commit and stand in the T52 CUT mail.
+
+### The draw cost on the landed main of T51 (the owed row)
+
+MEASURED, 7:50:11 to 8:02:14 AM (`node tests/doorways/draw-cost-check.mjs`, exit 0 in 723 s; on the plain build of
+main fe55e8f6, build exit 0 at 7:50 AM), alone and niced; beside it text read and sums of files, nothing run. Headless
+Chrome 159.0.8154.6, software drawing (SwiftShader), 4 CPUs; the iPad's window, 2048 by 1536 px. THE DENSEST STORED
+RIDE OF THE IPAD'S OWN IS THE JUDGED RIDE MADE ANEW IN T51: judged/la1-1-none-seed-20261202-ipad.json, 159 bodies at
+step 40,280 of 46,151, the hundred steps 40,230 to 40,329, 155 to 159 bodies; so the row is NOT like for like with
+T49's (another recording, 107 to 154 bodies). The state equal to Node's at step 40,329 in all 3 runs. No second
+site was named (`--beside`), so nothing is judged beside it. No row of T50's main was measured (no pack and no line
+of the scenes listing moved in it).
+
+| tree | the hundred | draw calls a frame | the frame at the 95th (3 runs; the middle) | the mean of the measures | by the body | the frame, mean | the step, mean of each run | the step: median, 95th, worst | over the step's own time, of 300 |
+|---|---|---|---|---|---|---|---|---|---|
+| main fe55e8f6, T51 | steps 40,230 to 40,329, 155 to 159 bodies | 22.60 (16 to 36; the runs 22.28, 22.60, 22.60) | 505.10, 518.10, 531.70; 518.10 ms | 518.30 ms | 3.30 ms | 441.42, 442.22, 445.83 ms | 2.89, 3.06, 3.22 ms (3.06) | 2.80, 4.40, 14.80 ms | 0 (0, 0, 0) |
+| main bb9f84f1, T49 (the entry below) | steps 38,672 to 38,771, 107 to 154 bodies | 28.38 (21 to 39) | 480.30, 495.80, 507.70; 495.80 ms | 494.60 ms | 3.80 ms | 432.43, 436.45, 432.92 ms | 2.59, 2.88, 2.85 ms (2.77) | 2.50, 4.20, 24.90 ms | 2 (runs 2 and 3; 0 in run 1) |
+
+What the row says, MEASURED: fewer draw calls a frame with more bodies on the field (22.60 at 155 to 159 bodies
+against 28.38 at 107 to 154); the frame by the body 3.30 ms against 3.80; no step of the 300 over the step's own
+time. Why the calls fell is UNKNOWN here (another hundred of another recording). The slowest frames: 579.20, 556.40
+and 602.60 ms; at the 95th the drawing 501.00 to 528.80 ms and the step 3.90 to 4.80 ms. NOT RUN: `--ride` on
+T49's hundred for a like-for-like row; `--slow`; `--gpu`; `--beside`; `--any-window` (the densest of all is the
+wide window's judged ride, 160 bodies).
+
+### Where the 65,536 B sit (the lead's "one line when you know where")
+
+THE LINE: they are no file's bytes; they are small power-of-two textures the page draws its own words on, of which
+T51's page holds fewer than T50's at the same moment, and the two files that grew account for every other byte.
+MEASURED by the ledger's rows, T50 against T51: two files alone grew in what a ride holds, the shared sheet
+assets/common/common-0.webp by 1,671,168 B (2048 by 1608 to 2048 by 1812 px) and the new
+assets/ui/kit/plate.boss_name.tall.png, 1,411,020 B (1809 by 195 px): 3,082,188 B together; no picture of the kit
+shrank. The heavy ride's row grew by exactly that on the sideways phone (3,082,188 B), by 65,536 B less on the wide
+window and on the iPad (3,016,652 B), and by 262,144 B less on the upright phone (2,820,044 B).
+MEASURED by a probe of my own machine (/tmp/row2/sizes.mjs, the ledger's own tally `__pictureMemory.held` by size,
+the built page by the clock, level 1 of land 1, some seconds after RIDE; 8:02 to 8:09 AM, a ride at a time, alone):
+on the upright phone, both builds at the same screen (Pause, see below), T51 holds one texture of 1809 by 195 more,
+the sheet of 2048 by 1812 for the one of 2048 by 1608, and ONE TEXTURE OF 64 BY 64 FEWER (2 to 1): 3,065,804 B
+more, which is 3,082,188 less 16,384, to the byte. 65,536 B is one texture of 128 by 128 (or four of 64 by 64),
+262,144 B one of 256 by 256. Which words' textures are fewer at the heavy moments of the row is UNKNOWN: the probe
+stood at the first seconds of a ride, not at the row's heavy moments; that they are of this kind there too is
+STATED. A probe's figures, held by no test.
+
+### A ride pauses itself in its first seconds on T50's build too (the lead's known fault 1; nothing chased)
+
+MEASURED by the same probe, which presses RIDE and then nothing: on the build of main fe55e8f6 the upright phone's
+ride stood on Pause (screen pause, moment pause_build) at step 8 and never rode on in 120 s, and the iPad's stood on
+Pause at step 140; on the build of T50's main 06f459f6 the upright phone's stood on Pause at step 32, and the iPad's
+rode (teach_captions, step 205). So the fault is not new with T51's kit in two parts: STATED from four rides of a
+software card. The apps builder holds it; nothing built here.
+
+### What of my part is not built, most needed first
+
+1. THE PEAK: the ledger reads 298.4 MB of 300 on main, over the lead's working line 297.0 that stands from T52 on.
+   The row to weigh (the lead's 5:37 AM): the Title's pictures let go at the press and the rest of the kit skipping
+   the menus' rows while a ride is in hand, 279.9 of 290 MB on LA1.10 at the worst, STATED. Not built: it waits for
+   the lead's weighing beside the apps builder's table.
+2. tests/doorways/hand-paint-check.mjs reads the run in the press's own call (l.51 to 52). Green today, since the
+   driven drive's kit is never in two parts. If T52's wait after RIDE reaches the driven drive, its "Ride started no
+   run." is red at the join; the cure is mine and of the lost-context check's kind. Not built: no red to show first.
+3. The three `it.fails` of tests/doorways/hand-paint.test.ts and `node tests/doorways/hand-paint-check.mjs --write`
+   wait for the new Level Up; the touch seconds 139, 153 and 261 to 300 of row 2 are not ridden; F1 to F17 await the
+   lead's look.
+
+NOT RUN on this sha, by name: the whole npm test, the played check (with or without --write), the stand-in check,
+the whole page check, the lost-context check, the hand-paint check. Free disk 3.3 GB of 25.
+
 ## Dec 6, 2026, 6:44 AM MT: T51, THE LOST-CONTEXT CHECK WAITS FOR THE RUN AFTER THE PRESS (the lead's order of 6:40 AM)
 
 THIS COMMIT is one child of bf694510c1040e76359c1c3c520dcf752c989914 (the heavy ride's row over the third head

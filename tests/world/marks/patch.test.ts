@@ -400,3 +400,46 @@ describe('the patches of one cast that overlap are one field', () => {
     }
   });
 });
+
+// A WORD OF THE PATCH'S FAMILY (T52; the lead's ruling of Dec 6, 2026, 7:41 AM MT, as the contract builder
+// mailed it at 7:43 AM MT: `patch.cross` stands in DANGER_MARK_KINDS behind `fuse`, the Elder Briar Witch's
+// Hex-Cross Root Glyph; "your two readers ask the family, markFamilyOf(it.mark) === PATCH.word ... Until its
+// X is painted, 'patch.cross' is laid as a patch"). Written BEFORE the painter's change (red first): the
+// painter then asked the word by name, and a glyph was a plain round strike with no stripes.
+describe('a word of the patch\'s family is laid as the patch is, until its own look is painted', () => {
+  /** The maker's word of the glyph (src/sim/contract/types.ts, DANGER_MARK_KINDS), and the point of a family. */
+  const GLYPH = `${PATCH.word}.cross`;
+  /** Words that are no patch's: the family's word is the word before the FIRST point, whole. */
+  const NO_PATCH = [`${PATCH.word}y`, `cross.${PATCH.word}`, `.${PATCH.word}`, `a${PATCH.word}.cross`, ''];
+
+  it('the strike of `patch.cross` is the patch\'s, part for part, at every share of the live time asked', () => {
+    for (const spent of [0, 0.25, 0.5, 0.9]) {
+      const glyph = paint(patch({ mark: GLYPH }), spent);
+      expect(glyph).toEqual(paint(patch(), spent));
+      expect(cores(glyph).length).toBeGreaterThan(1);
+    }
+  });
+
+  it('its tell is the mark\'s own tell, as the patch\'s is', () => {
+    const tell = { form: 'tell', t: 0.5 } as const;
+    expect(paint(patch({ ...tell, mark: GLYPH }))).toEqual(paint(patch({ ...tell, mark: undefined })));
+  });
+
+  it('glyphs of one cast are one field, as patches are', () => {
+    for (let k = 0; k < CAST.length; k++) expect(paint({ ...member(k), mark: GLYPH } as WorldItem)).toEqual(paint(member(k)));
+  });
+
+  it('a word that only holds the patch\'s letters is no patch: painted as the mark with no word', () => {
+    const plain = paint(patch({ mark: undefined }));
+    for (const word of NO_PATCH) expect(paint(patch({ mark: word })), `the word "${word}"`).toEqual(plain);
+  });
+
+  it('a mark that is no word throws nothing and is no patch (a throw must never stop the picture)', () => {
+    const plain = paint(patch({ mark: undefined }));
+    for (const odd of [null, 7, {}, []]) {
+      let parts: Part[] = [];
+      expect(() => { parts = paint(patch({ mark: odd as unknown as string })); }).not.toThrow();
+      expect(parts).toEqual(plain);
+    }
+  });
+});

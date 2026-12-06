@@ -3,6 +3,93 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AK: THE T52 CUT (Dec 6, 2026, 8:12 AM MT): the rider's body rule, the campaign's door, the full-build interval, the four stored rides anew
+
+The hand-in is this commit: 709ba6b5c182b5c46af1edbec96d18753d756629 and, over it, this report alone. Every measure
+below was run on 709ba6b5; the handed head differs from it by work/reports/riders_builder.md and by nothing else
+(`git diff --name-status 709ba6b5 HEAD`). Main fe55e8f662cc799016622cd89effe24964f967b4 is merged, never rebased.
+
+### What it holds, a row a line
+
+- 8a1dd412e: the rider faces the side the state tells (state.rider.dir); the PICK of his own memory of a side is undone.
+- d4f516f8f: the merge of origin/main fe55e8f6 (T51 landed).
+- ef0846739 (merged by c7f823cc0): the campaign's ride (bots/campaign-ride.ts) makes its sim in the block that goes
+  through the app's door (barViewOf): the row Signs A held for it in tests/sim/cards/outside-rides.list.ts is owed no more.
+- 6cbf1e9b8 (Signs A's own commit, merged by 709ba6b5c): that row leaves the list. It must not land without ef0846739;
+  both are in this sha.
+- 4edd18826: the body rule. A body on the rider's way is charged by the nearest the two come along the step (bodyGap,
+  bots/policy.ts), not by a few read places. One PICK, at bodyGap. tests/bots/body-rule.test.ts is new (6 tests): on
+  the old rule 4 of the 6 failed (MEASURED 4:24 AM on the scratch tree), on this rule 6 of 6 pass.
+- 5359eb6bf: the count of rides with the full build carries the 95% interval of its seeds (bots/table.ts;
+  tests/bots/share-interval.test.ts).
+- a62b13d2b: the four stored rides recorded anew by this round's rider. The two death rides are now seed 1 of the
+  bare rider (seed 3, the death of T51's table, now clears): death at tick 12,799 (13,039 steps); death-revive 1 rise,
+  then death (14,652 steps). la1-1-none-seed-0 clears at tick 40,497; la1-1-all-seed-0 clears at tick 38,212.
+
+### MEASURED on 709ba6b5, each run alone, by my clock (Mountain Time)
+
+- `node bots/run.mjs --record replays`: 7:51:35 to 7:55:44 AM (249 s), exit 0, 4 of 4 rides written, each played
+  again from its file by the command. (Run on a62b13d2b's parent tree to make that commit; 709ba6b5 differs from
+  a62b13d2b by tests/sim/cards/outside-rides.list.ts alone.)
+- `NO_COLOR=1 npx vitest run tests/bots`: 7:56:02 to 8:00:27 AM (265 s): 27 files, 27 passed, 0 failed; 347 tests
+  passed, 0 failed.
+- `NO_COLOR=1 npx vitest run tests/capture/players-ride.test.ts tests/sim/cards/outside-rides.test.ts
+  tests/sim/integration/stored-rides.test.ts`: 8:00:36 to 8:08:06 AM (450 s): 3 files passed, 0 failed; 68 tests
+  passed, 0 failed.
+- `npx tsc --noEmit -p .`: 8:08:06 to 8:08:20 AM, exit 0.
+- `npm run build`: 8:08:20 to 8:08:45 AM, exit 0; 0 paths of dist/index.html that are not relative; 0 outside
+  addresses that could be loaded.
+
+### NOT RUN on this sha, by name
+
+- The whole `npm test` (the lead's rule: no owner runs it before handing in). The working tree's sparse list still
+  leaves the pictures and films of assets-src out (my disk PICK, kept by the lead's word of 6:06 AM).
+- `node tools/replay.mjs --twice --all-rates` and `node bots/run.mjs --check`.
+- The sixty rides of the table. bots/out/LA1.1.md is still T51's table (made by T51's rider on 586bae19);
+  tests/bots/table-data.test.ts is green on it because the data set has not moved on main.
+- The whole campaign of land 1 (the partial is below).
+- No known red.
+
+### What moves
+
+src/data/MANIFEST.json does not move. No rule and no state moves: the commits are of bots/, tests/bots/, replays/ and
+this report, and Signs A's one file. No other seat's stored or judged ride moves by this sha. My four stored rides are
+new files. At the join the data set moves (the data builder's hand-in): the table and the four rides are then made
+anew by the two commands below.
+
+### The commands for the lead at the join (in the trial's clone, on the joined head, each alone)
+
+1. THE TABLE: `GIT_NO_LAZY_FETCH=1 node bots/run.mjs --level LA1.1 --seeds 20 --out bots/out/LA1.1.md`. One
+   process on one core, so two cores change nothing: alone on this machine 1,932 to 1,934 s (about 32 minutes;
+   MEASURED twice, 5:16 to 5:48 AM and 6:23 to 6:55 AM). It writes bots/out/LA1.1.md (to commit) and
+   out/work/bots/LA1.1/run.json (never committed). The check: its last line says 60 of 60 rides reached an end, and
+   `npx vitest run tests/bots/table-data.test.ts` is green.
+2. THE FOUR RIDES: `GIT_NO_LAZY_FETCH=1 node bots/run.mjs --record replays`. One process, about 4 minutes (249 s).
+   It writes replays/la1-1-none-seed-0.json, la1-1-death.json, la1-1-all-seed-0.json, la1-1-death-revive.json and
+   replays/README.md. It FAILS BY NAME when the seed of a death line no longer dies on the new data: then a seed of
+   the rider `none` whose end reads "death" in the run.json of command 1 goes into "seed N" of the two death lines of
+   replays/README.md, and the command is run again (or one line to me: I answer within ten minutes). The check:
+   `node tools/replay.mjs --twice --all-rates` (about 9 minutes) and `npx vitest run tests/bots
+   tests/capture/players-ride.test.ts tests/sim/integration/stored-rides.test.ts` (about 12 minutes).
+
+### STATED (a probe of my own, no test holds it)
+
+- The sixty rides with this round's rider, on ebe45feb with the same bots code, 6:23:33 to 6:55:51 AM alone (1,934 s):
+  none 19 of 20 clear (seed 1 dies at step 13,039; seed 3 now clears), expected the same, all 20 of 20. No word of
+  the table moved against T51's; 0 cells with an interval lie outside the other table's spread. The table is
+  out/work/t52/LA1.1-t52.md (not committed).
+- The campaign of land 1, begun on ebe45feb with T51's rider, 4 jobs, 7:05:41 AM, STOPPED at 7:50:40 AM for the cut
+  after four levels (clears of twenty, the expected rider, the gold banked before the attempt): LA1.1 attempt 1 (0
+  gold) 19, attempt 2 (1,146) 20; LA1.2 attempt 1 (1,205) 20; LA1.3 attempt 1 (2,374) 19, attempt 2 (3,759) 18; LA1.4
+  attempt 1 (3,832) 18, attempt 2 (5,084) 19. Levels LA1.5 on: NOT RUN.
+
+### NOT DONE
+
+- The whole campaign of land 1 (about 2.5 hours alone at this rate).
+- The table for a level that has no cell of the model (readModelOutput throws, bots/plan.ts).
+- tests/bots/campaign.test.ts holds one ride that must reach a fight: it is green here; it stands on one ride's fate.
+- The lead's order of 7:54 AM (the knight who never moves): begun at 8:09 AM, mailed on its own.
+
 ## RIDERS-AJ: T51, THE TABLE OF LAND 1 LEVEL 1 MADE ANEW ON THE FIRST HEAD OF THE TRIAL (586bae19); table-data GREEN AGAIN (Dec 6, 2026, 5:53 AM MT)
 
 Sha (b) of two (the lead's ruling of 5:07 AM), one commit over (a) 1b0ff4ea91b96d87e76c2196c957f55cbbd17a3f. It
