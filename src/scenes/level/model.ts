@@ -7,7 +7,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -35,7 +35,7 @@ import { MountLook } from './mount-look';
 import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
-import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
+import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
 import { markOutsetL } from './in-mark';
 import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
@@ -3514,6 +3514,22 @@ export class SceneModel {
    * What each is handed with: entryMarks.
    */
   private wallMarks(state: State, fight: BossFight, now: number, alpha: number): void {
+    // THE CONTRACT'S OWN WORD (T49: src/sim/contract/types.ts, BossFight.entryMarks, read with entryMarksOf;
+    // the lead's yes of Dec 5, 2026, 11:11 AM MT, on the scene's need): where the fight carries it, its
+    // points and its ticks are the marks and no bag is read for them. In the tell (before `liveAt`) the
+    // form is 'tell' and `t` the share of the tell run; from `liveAt` the form is 'live', as a giant's call's.
+    // PICK (types.ts: "taken off (the key deleted) once the marks are over"): the marks are listed for as
+    // long as the fight carries the word, and no end is reckoned here from `endAt`.
+    // The readings of the bags below stand for a module that does not write the word yet; they go, with
+    // their PICKS, the day every module does.
+    const told = entryMarksOf(fight);
+    if (told !== null) {
+      const tell = now < told.liveAt;
+      const span = told.liveAt - told.from;
+      const t = tell && span > 0 ? clamp01((now + alpha - told.from) / span) : 1;
+      for (let k = 0; k < told.marks.length; k++) this.entryMark(fight, k, told.marks[k]!.x, told.marks[k]!.y, tell ? ENTRY_TELL : ENTRY_LIVE, t, told.liveAt, told.endAt);
+      return;
+    }
     for (const key of ROLE_CALL_KEYS) {
       const bag = fight.own[key];
       if (bag === undefined || bag === null || typeof bag !== 'object' || Array.isArray(bag)) continue;
@@ -3551,24 +3567,29 @@ export class SceneModel {
    * mark of a call stands. With no ring the mark names none (`size2` nought) and is drawn where it lies.
    */
   private entryMarks(fight: BossFight, marks: readonly Json[], form: string, t: number, liveAt: number, endAt: number): void {
-    const ring = fight.ring;
     for (let k = 0; k < marks.length; k++) {
       const m = marks[k];
       if (m === null || m === undefined || typeof m !== 'object' || Array.isArray(m)) continue;
       const x = m['x'];
       const y = m['y'];
       if (typeof x !== 'number' || typeof y !== 'number') continue;
-      const it = this.item('warning', k, x, y, this.riderR);
-      it.look = ENTRY_MARK_LOOK;
-      it.form = form;
-      it.t = t;
-      it.liveAt = liveAt;
-      it.endAt = endAt;
-      if (ring) {
-        it.x2 = ring.x;
-        it.y2 = ring.y;
-        it.size2 = ring.r;
-      }
+      this.entryMark(fight, k, x, y, form, t, liveAt, endAt);
+    }
+  }
+
+  /** One entry mark of a call (entryMarks): the point `k` of its marks. */
+  private entryMark(fight: BossFight, k: number, x: number, y: number, form: string, t: number, liveAt: number, endAt: number): void {
+    const ring = fight.ring;
+    const it = this.item('warning', k, x, y, this.riderR);
+    it.look = ENTRY_MARK_LOOK;
+    it.form = form;
+    it.t = t;
+    it.liveAt = liveAt;
+    it.endAt = endAt;
+    if (ring) {
+      it.x2 = ring.x;
+      it.y2 = ring.y;
+      it.size2 = ring.r;
     }
   }
 
