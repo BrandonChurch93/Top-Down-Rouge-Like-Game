@@ -4,9 +4,10 @@
 // (src/sim/weapons/frame.ts, mutationId), and no item of that id has a picture (src/ui/item-art.ts, ITEM_IDS);
 // the binder named the row's picture by that id all the same, so the composer laid the stand-in plate of a
 // picture and no picture came.
-// The row of such a thing shows no picture and no plate in the picture's place; its rule, its name and its
-// damage stand where the file has them, as the composing's own row with no picture stands (the rows "–" of
-// the carried files of Defeat); a weapon's row keeps its picture.
+// The row of such a thing shows no picture and no plate in the picture's place; it holds the parts the file
+// gives it, and its rule, its name and its damage stand where the weapon's row has them (the lead's ruling of
+// Dec 5, 2026, 5:35 AM MT: "the row's rule, name and total stand where the others' do"; the rows are laid about
+// their own words, tests/ui/binders/results-own-rows.test.ts); a weapon's row keeps its picture.
 // No number of the game is typed: the lines are the data's, the weapon the ride's own, the damage a count of
 // the test.
 import '../fit/limit-loop';
@@ -24,13 +25,13 @@ import { RIDES_LOOP_MS } from '../fit/patience';
 import { dataTableIds } from '../../../src/data/index';
 import type { State } from '../../../src/sim/contract/index';
 import { mutationId } from '../../../src/sim/weapons/frame';
-import { count, each, kids } from '../../../src/ui/bind';
+import { each, kids } from '../../../src/ui/bind';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import { ITEM_IDS, composedPicture, itemAddress } from '../../../src/ui/item-art';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
 import { layoutsOf } from '../fit/walk';
-import { composedOf } from './g2-kit';
+import { composedOf, totalReads } from './g2-kit';
 
 /** The windows of the showcase (its list holds a note beside them). */
 const WINDOW_NAMES = NAMED.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -108,8 +109,10 @@ function linesOnThePage(core: Core, at: string): { lines: number; taken: number 
       said.push(...page.flatMap((item) => (item.kind === 'text' ? [item.text] : [])));
     }
     for (const i of mine) {
-      expect(said, `${at} ${window}: ${dealt[i]![0]}`).toContain(shownName(dealt[i]![0]));
-      expect(said, `${at} ${window}: ${dealt[i]![0]}`).toContain(count(dealt[i]![1]));
+      // A line's row says that it is the mount's (tests/ui/binders/results-mount-row.test.ts); a total reads as addendum 040 writes it (./g2-kit, totalReads).
+      const line = dataTableIds('mutations').find((id) => mutationId(id) === dealt[i]![0]);
+      expect(said, `${at} ${window}: ${dealt[i]![0]}`).toContain(line === undefined ? shownName(dealt[i]![0]) : words('run.result.damage_mount', { element: words(`card.element.${line}`) }));
+      expect(said, `${at} ${window}: ${dealt[i]![0]}`).toContain(totalReads(dealt[i]![1]));
     }
   }
   return { lines, taken };
@@ -132,10 +135,14 @@ const damageIn = (row: LayoutElement): LayoutElement | undefined => kids(row).fi
 /** The pictures of a row that show. */
 const picturesIn = (row: LayoutElement): LayoutElement[] => kids(row).filter((k) => k.picture !== undefined && k.hidden !== true);
 /** A row with no hidden mark, no picture and no words: its boxes and the rest, for the holding of "stands where the file has it". */
-const placed = (el: LayoutElement | undefined): unknown => (el === undefined ? null : [el.name, el.box, el.hidden === true]);
+const heldAs = (el: LayoutElement | undefined): unknown => (el === undefined ? null : [el.name, el.hidden === true]);
+const [X, W] = [0, 2] as const;
+const ruleIn = (row: LayoutElement): LayoutElement | undefined => kids(row).find((k) => /^damage rule /.test(k.name));
+const side = (el: LayoutElement | undefined): unknown => (el?.box === undefined ? null : [el.box[X], el.box[W]]);
+const edge = (el: LayoutElement | undefined): number | null => (el?.box === undefined ? null : el.align === 'right' ? el.box[X]! + el.box[W]! : el.box[X]!);
 
 describe('the results: the row of a thing with no picture of its own (K5)', () => {
-  it('every carried file of the results: a mutation line\'s row shows no picture and lays no plate in its place, its rule, name and damage standing as carried; the weapon\'s row keeps its own picture', () => {
+  it('every carried file of the results: a mutation line\'s row shows no picture and lays no plate in its place, its rule, name and damage standing where the weapon\'s row has them; the weapon\'s row keeps its own picture', () => {
     const { state, ui } = ended();
     const weapon = state.build.weapons[0]!.item;
     const lines = dataTableIds('mutations');
@@ -168,21 +175,29 @@ describe('the results: the row of a thing with no picture of its own (K5)', () =
         const was = places[i]!;
         const at = `${name}: row ${i}, ${id}`;
         expect(row.hidden, at).not.toBe(true);
-        expect(damageIn(row)?.text, at).toBe(count(state.stats.damageByWeapon[id]!));
+        expect(damageIn(row)?.text, at).toBe(totalReads(state.stats.damageByWeapon[id]!));
         if (i === 0) {
           expect(picturesIn(row).map((k) => k.picture), at).toEqual(picturesIn(was).map(() => composedPicture(weapon)));
           return;
         }
         lineRows += 1;
         const line = lines[i - 1]!;
-        expect(nameIn(row)?.text, at).toBe(words(`card.element.${line}`));
+        // The row says that it is the mount's (the lead's order of Dec 6, 2026, 7:54 AM MT; tests/ui/binders/results-mount-row.test.ts).
+        expect(nameIn(row)?.text, at).toBe(words('run.result.damage_mount', { element: words(`card.element.${line}`) }));
         // The damage per second is not told of a thing the build holds in no slot: its place shows nothing.
         const perSecond = kids(row).filter((k) => k.text_key !== undefined);
         expect(perSecond.every((k) => k.hidden === true), at).toBe(true);
         expect(perSecond.length, at).toBe(kids(was).filter((k) => k.text_key !== undefined).length);
         // No picture of the row shows, and nothing but a picture is hidden for it.
         expect(picturesIn(row).map((k) => k.picture), at).toEqual([]);
-        expect(kids(row).filter((k) => k.picture === undefined && k.text_key === undefined).map(placed), at).toEqual(kids(was).filter((k) => k.picture === undefined && k.text_key === undefined).map(placed));
+        expect(kids(row).filter((k) => k.picture === undefined && k.text_key === undefined).map(heldAs), at).toEqual(kids(was).filter((k) => k.picture === undefined && k.text_key === undefined).map(heldAs));
+        // Its rule, its name and its damage stand where the weapon's row has them: the rule at its left edge and
+        // of its width, the name from its left edge, the damage to the edge it is aligned to.
+        const first = rows[0]!;
+        expect(side(ruleIn(row)), at).toEqual(side(ruleIn(first)));
+        expect(nameIn(row)?.box?.[X], at).toBe(nameIn(first)?.box?.[X]);
+        expect(damageIn(row)?.align, at).toBe(damageIn(first)?.align);
+        expect(edge(damageIn(row)), at).toBe(edge(damageIn(first)));
       });
       // The page: composing the bound file lays what it lays with the lines' pictures taken out of it (no plate
       // in a picture's place). The weapon's own picture is told where its row stands in sight (a list that

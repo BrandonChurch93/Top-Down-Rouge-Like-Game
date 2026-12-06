@@ -1,0 +1,182 @@
+// WHERE THE THREE BAKED FLINCH KEYS OF A BIG BODY ARE NAMED, counted over whole rides in the rules alone (no page,
+// no picture): the lead's ruling of Dec 6, 2026, 6:20 AM MT, (b): "COUNTED over every judged and stored ride in
+// which these two fight ... the steps that name a flinch key".
+//
+//   node src/world/bodies/big/dev/flinch-count.mjs judged/la1-1-none-seed-20261202-wide.json replays/la1-1-all-seed-0.json
+//   --out out/work/giants/flinch-count.json     where the same is written as JSON (under out/, git ignores it)
+//   --share 0                                   the part of the next tick the pose is asked at (0 to 1; 0 unless --keys)
+//   --keys out/work/giants/keys-boar-after/KEYS-fight0-wide.json   with ONE ride: the record `still.mjs --keys` wrote of
+//                                               the same ride, step by step as the page drew it; every painted step
+//                                               of it is held against the key counted here, and the first that
+//                                               differ are printed (how this count is known to be the drawn one)
+//
+// Each ride is played again from its file by the capture's own library, unedited (tools/lib/replay-run.mjs:
+// checkFile; a ride that does not end as recorded on this tree is REFUSED by name and not counted). Then it is
+// stepped in the rules, and on every step a fight stands the moment of the fight's body is made AS THE SCENE
+// MAKES ITS ITEM (src/scenes/level/model.ts: `speed` the length of Enemy.vel; `state` the fight's pose, else
+// Enemy.act.state; `stateSince`, `until`, `card` of Enemy.act; `hitAt` the tick of its last `enemyHit` no guard
+// halved; `since` its onScreenTick; open by the fight; with --keys also `first`, which the dev page's record says
+// and the game's scene does not: it moves a tell's keys alone) and handed to the body's own code (BigBody.poseAt, or
+// bigPoseAt of its clips: the call its painter makes). Counted, by the word of the fight's pose:
+//   - the steps; those with a speed of 0; those in which the rules hold the body (Enemy.stunUntil above the tick:
+//     a Freeze or a stun);
+//   - the steps a flinch key is named, and of them: held by the rules; its body meeting the rider's (the giant's
+//     walk stops there, src/sim/boss/index.ts, walk); neither;
+//   - THE DYING: the body's last step alive, then its death's hitstop as the scene lays a dead body (layDead:
+//     speed 0, the last hit's tick, `deadAt`, no state): the ticks of the hitstop that name a flinch key.
+// What it does NOT say: whether the body stood inside the window on a step (the page's record says that), and
+// the part of a tick the scene draws between two steps (--share). Of a body of two layers (./layered.ts, the
+// Quarrelmaster) the key counted is its body's layer as `lay` names it; the dev page's record holds another word
+// of it (the pose's), so --keys is not for him.
+// No number of the game is typed: the times are the bodies' clips' and the data's.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { args, at } from '../../../../../tools/lib.mjs';
+import { checkFile, differenceWords, openRules } from '../../../../../tools/lib/replay-run.mjs';
+
+const a = args();
+const RIDES = a._;
+if (RIDES.length === 0) throw new Error('Name the rides: node src/world/bodies/big/dev/flinch-count.mjs <ride.json> ...');
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/giants/flinch-count.json';
+const KEYS = typeof a.keys === 'string' ? a.keys : null;
+if (KEYS !== null && RIDES.length !== 1) throw new Error('--keys holds ONE ride against its drawn record');
+// The part of a tick the pose is asked at: the scene hands its painter the tick and the draw's share of the next
+// (0 up to 1 at play); `still.mjs --keys` draws every step at the share 1, so the record is held at 1.
+const SHARE = a.share !== undefined ? Number(a.share) : KEYS !== null ? 1 : 0;
+if (!(SHARE >= 0 && SHARE <= 1)) throw new Error('--share is 0 to 1');
+/** A key's clip: its name less its number. */
+const clipOf = (frame) => { const cut = frame.lastIndexOf('-'); return cut > 0 && /^\d+$/.test(frame.slice(cut + 1)) ? frame.slice(0, cut) : frame; };
+
+const rules = await openRules();
+const all = [];
+let failed = false;
+try {
+  const { sim, data } = rules;
+  // the folder's own front first: a body's file loaded before it meets the circle of its imports half made
+  await rules.load('src/world/bodies/big/index.ts');
+  const big = await rules.load('src/world/bodies/big/big.ts');
+  const kinds = await rules.load('src/scenes/level/kinds.ts');
+  /** The big bodies of the first land's fights, by the look the scene's item names. */
+  const MAKERS = [
+    ['src/world/bodies/big/giant.ts', 'giantBody'], ['src/world/bodies/big/ogre.ts', 'ogreBody'], ['src/world/bodies/big/fox.ts', 'foxBody'],
+    ['src/world/bodies/big/badger.ts', 'badgerBody'], ['src/world/bodies/big/warchief.ts', 'warchiefBody'], ['src/world/bodies/big/quarrelmaster.ts', 'quarrelmasterBody'],
+  ];
+  const BODIES = new Map();
+  for (const [file, make] of MAKERS) { const b = (await rules.load(file))[make](); BODIES.set(b.id, b); }
+  const riderR = data.number('rider_body_radius_L');
+  const layered = await rules.load('src/world/bodies/big/layered.ts');
+  // a body of two layers (./layered.ts): the key of its body's layer as its painter lays it (layeredPoseAt, then `lay`); the aim turns the bow alone, 0 here
+  const poseOf = (body, m, now) => {
+    if (typeof body.lay === 'function') { const pose = layered.layeredPoseAt(body, m, now); return { ...pose, frame: body.lay(pose, m, 0, now).body }; }
+    return body.poseAt ? body.poseAt(m, now) : big.bigPoseAt(body.clips, m, now);
+  };
+  const drawn = KEYS === null ? null : JSON.parse(readFileSync(at(KEYS), 'utf8'));
+
+  for (const ride of RIDES) {
+    if (!existsSync(at(ride))) throw new Error(`No ride ${ride}`);
+    const replay = JSON.parse(readFileSync(at(ride), 'utf8'));
+    if (replay.dataHash !== data.hash) { failed = true; all.push({ ride, refused: `the ride is of data ${String(replay.dataHash).slice(0, 8)}, this tree's is ${data.hash.slice(0, 8)}` }); console.log(`flinch count: ${ride}: REFUSED: of other data`); continue; }
+    const check = checkFile(rules, replay);
+    if (!check.equal) { failed = true; all.push({ ride, refused: differenceWords(check) }); console.log(`flinch count: ${ride}: REFUSED: it does not play again as recorded on this tree: ${differenceWords(check)}`); continue; }
+    const by = new Map();
+    for (const i of replay.inputs) { if (!by.has(i.tick)) by.set(i.tick, []); by.get(i.tick).push(i); }
+    const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit });
+    const hitAt = new Map();
+    const fights = []; // one a fight's body, as they came
+    let cur = null; // the fight's body in hand: { id, look, body, words, last }
+    let differ = 0, compared = 0;
+    const firstDiffer = [], differBy = {};
+    const drawnBy = new Map(), drawnNow = new Map();
+    if (drawn) { let before = null; for (const r of drawn.rows) { if (r.key !== null && (before === null || r.now !== before)) { drawnBy.set(r.step, r.key); drawnNow.set(r.step, r.now); } before = r.now; } }
+    const close = () => {
+      if (cur === null) return;
+      // THE DYING: the scene lays a dead body with speed 0, its last hit's tick and the tick it died, and no state
+      const dead = cur.died;
+      const dying = { ticks: 0, flinch: 0, keys: {} };
+      if (dead !== null && cur.body) {
+        const hitstop = cur.body.clips.times.deathHitstop;
+        for (let n = dead.at; n < dead.at + hitstop; n++) {
+          const frame = poseOf(cur.body, { id: cur.id, open: false, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at }, n).frame;
+          dying.ticks += 1; dying.keys[frame] = (dying.keys[frame] ?? 0) + 1;
+          if (clipOf(frame) === 'flinch') dying.flinch += 1;
+        }
+      }
+      fights.push({ id: cur.id, look: cur.look, counted: cur.body !== null, fromStep: cur.from, toStep: cur.to, died: dead === null ? null : { tick: dead.at, lastHitTicksBefore: dead.hitAt === undefined ? null : dead.at - dead.hitAt }, dying, words: cur.words });
+      cur = null;
+    };
+    for (let s = 1; s <= replay.steps; s++) {
+      const sent = run.step(by.get(s - 1) ?? []).events;
+      const st = run.state, now = st.clock.tick;
+      for (const ev of sent) if (ev.type === 'enemyHit' && ev.guarded !== true) hitAt.set(ev.id, typeof ev.tick === 'number' ? ev.tick : now);
+      const fight = st.boss ?? null;
+      const e = fight ? st.enemies.find((x) => x.id === fight.enemyId) ?? null : null;
+      const alive = e !== null && e.hp > 0 && !e.gone;
+      if (cur !== null && (!alive || e.id !== cur.id)) {
+        // it is in the list no more, or its health is spent: it died on this tick where the rules say a death of it
+        const killed = sent.some((ev) => (ev.type === 'enemyDied' || ev.type === 'enemyKilled' || ev.type === 'bossDied' || ev.type === 'bossDefeated') && (ev.id === cur.id || ev.enemy === cur.id || ev.enemyId === cur.id));
+        const spent = e !== null && e.id === cur.id && e.hp <= 0;
+        cur.died = killed || spent ? { at: now, hitAt: hitAt.get(cur.id), since: cur.since } : null;
+        cur.ends = sent.filter((ev) => /died|killed|defeat|escap|clear/i.test(ev.type)).map((ev) => ev.type);
+        close();
+      }
+      if (!alive || fight === null) continue;
+      if (cur === null) {
+        const look = kinds.bodyLook(e.body).id;
+        cur = { id: e.id, look, body: BODIES.get(look) ?? null, words: {}, from: s, to: s, died: null, since: undefined };
+      }
+      cur.to = s;
+      cur.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
+      if (cur.body === null) continue;
+      const act = e.act ?? null;
+      const word = fight.pose !== undefined && fight.pose !== '' ? fight.pose : act ? act.state : undefined;
+      const speed = Math.hypot(e.vel.x, e.vel.y);
+      const m = {
+        id: e.id, state: typeof word === 'string' ? word : undefined, until: act && typeof act.until === 'number' ? act.until : undefined,
+        card: act && typeof act.card === 'string' ? act.card : undefined, first: KEYS !== null && (fight.own?.loop ?? 0) === 0 && fight.own?.rose !== true, stateSince: act && typeof act.since === 'number' ? act.since : undefined,
+        run: undefined, since: cur.since, hitAt: hitAt.get(e.id), speed, deadAt: undefined, open: fight.open === true, picture: undefined,
+      };
+      const pose = poseOf(cur.body, m, now + SHARE);
+      const stunned = e.stunUntil > now;
+      const room = Math.hypot(st.rider.pos.x - e.pos.x, st.rider.pos.y - e.pos.y) - (e.radius + riderR), meets = room <= 0;
+      const w = (cur.words[word ?? '(no word)'] ??= { steps: 0, stood: 0, held: 0, flinch: 0, flinchHeld: 0, flinchMeetsTheRider: 0, flinchNeither: 0, flinchWhileMoving: 0, flinchKeys: {}, firstFlinchSteps: [] });
+      w.steps += 1;
+      if (speed <= 0) w.stood += 1;
+      if (stunned) w.held += 1;
+      if (clipOf(pose.frame) === 'flinch') {
+        w.flinch += 1;
+        w.flinchKeys[pose.frame] = (w.flinchKeys[pose.frame] ?? 0) + 1;
+        if (speed > 0) w.flinchWhileMoving += 1;
+        else if (stunned) w.flinchHeld += 1;
+        else if (meets) w.flinchMeetsTheRider += 1;
+        else { w.flinchNeither += 1; if (w.firstNeither === undefined) w.firstNeither = { step: s, roomToTheRiderL: room, fromTheRingsMiddleL: fight.ring ? Math.hypot(fight.ring.x - e.pos.x, fight.ring.y - e.pos.y) : null }; }
+        if (w.firstFlinchSteps.length < 5) w.firstFlinchSteps.push(s);
+      }
+      if (drawnBy.has(s)) {
+        compared += 1;
+        const key = pose.over ? `${pose.frame} + ${pose.over.frame}` : pose.frame;
+        if (drawnBy.get(s) !== key) { differ += 1; differBy[word ?? '(no word)'] = (differBy[word ?? '(no word)'] ?? 0) + 1; if (firstDiffer.length < 8) firstDiffer.push({ step: s, tick: now, drawn: drawnBy.get(s), drawnTick: drawnNow.get(s), counted: key, word, speed, since: m.since, stateSince: m.stateSince }); }
+      }
+    }
+    close();
+    const row = { ride, steps: replay.steps, level: replay.level ?? null, seed: replay.seed, buildCommit: replay.buildCommit ?? null, playsAgainEqual: true, fights };
+    if (drawn) row.againstTheDrawnRecord = { record: KEYS, paintedSteps: drawnBy.size, compared, differ, differByTheScenesWord: differBy, firstDiffer };
+    all.push(row);
+    console.log(`flinch count: ${ride}: ${replay.steps} steps, plays again equal; ${fights.length} fight${fights.length === 1 ? '' : 's'}`);
+    for (const f of fights) {
+      if (!f.counted) { console.log(`  ${f.look} (steps ${f.fromStep} to ${f.toStep}): NOT COUNTED: no body by that look here`); continue; }
+      const total = Object.values(f.words).reduce((n, w) => n + w.flinch, 0);
+      console.log(`  ${f.look} (steps ${f.fromStep} to ${f.toStep}): a flinch key named in ${total} steps alive`);
+      for (const [word, w] of Object.entries(f.words)) {
+        console.log(`    ${word}: ${w.steps} steps; speed 0 in ${w.stood}; held by the rules in ${w.held}; a flinch key in ${w.flinch}${w.flinch ? ` (${Object.entries(w.flinchKeys).map(([k, n]) => `${k} ${n}`).join(', ')}; held ${w.flinchHeld}; meeting the rider's body ${w.flinchMeetsTheRider}; standing, neither ${w.flinchNeither}; MOVING ${w.flinchWhileMoving}; first at steps ${w.firstFlinchSteps.join(', ')}${w.firstNeither ? `; the first standing, neither: step ${w.firstNeither.step}, ${w.firstNeither.roomToTheRiderL.toFixed(3)} L of room to the rider's body, ${w.firstNeither.fromTheRingsMiddleL === null ? 'no ring' : `${w.firstNeither.fromTheRingsMiddleL.toFixed(3)} L from the ring's middle`}` : ''})` : ''}`);
+      }
+      console.log(f.died === null ? '    the dying: it did not die in this ride' : `    the dying: died at tick ${f.died.tick}, its last hit ${f.died.lastHitTicksBefore === null ? 'none' : `${f.died.lastHitTicksBefore} ticks before`}; the hitstop's ${f.dying.ticks} ticks name ${Object.entries(f.dying.keys).map(([k, n]) => `${k} ${n}`).join(', ')}: a flinch key in ${f.dying.flinch}`);
+    }
+    if (drawn) console.log(`  against the drawn record ${KEYS}: ${drawnBy.size} painted steps, ${compared} of them of a body alive in a fight and held against it, the key differs in ${differ}${differ ? ` (by the scene's word: ${Object.entries(differBy).map(([k, n]) => `${k} ${n}`).join(', ')})` : ''}${firstDiffer.length ? `: ${JSON.stringify(firstDiffer)}` : ''}`);
+  }
+} finally {
+  await rules.close();
+}
+mkdirSync(dirname(at(OUT)), { recursive: true });
+writeFileSync(at(OUT), JSON.stringify({ made: 'src/world/bodies/big/dev/flinch-count.mjs', share: SHARE, rides: all }, null, 1));
+console.log(`flinch count: written ${OUT}`);
+if (failed) process.exitCode = 1;

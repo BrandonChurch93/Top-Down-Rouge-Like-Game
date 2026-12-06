@@ -1,0 +1,72 @@
+// A SWEPT CONE'S EDGE BY HAND, for the marks' dev page of a pack (dev/pack.ts, the lay `sweep`): the sheet of
+// Castellan Vane's two swept cones (the mapper's row O1474; the lead's ruling of Dec 5, 2026, 3:56 AM MT,
+// point 3: "a dev lay that hands the word by hand").
+//
+// No builder says which cone is swept, nor which way (the rules know it: src/sim/boss/lords/vane.ts; no word
+// of it reaches the scene), so this page's painter stands on the line of every mark (dev/own-mark.ts) and
+// hands the game's own painter each cone in its tell (and, asked so, in its strike) with the word of the painter's sweep (numbers.ts,
+// SWEEP: with the state's growing angle or against it, in the look the lever names or in a look asked by
+// name). The item the scene lists a second time for the mark's pale line (`line`) and every other item go to
+// the game's painter as they came. No file of the game reads this one.
+import type { WorldItem, WorldPainter } from '../../../contracts/world';
+import { REDUCE_MOTION_BIT, SWEEP } from '../numbers';
+import { overOwnMark } from './own-mark';
+
+/** The looks a sheet asks by name. */
+export type SweepLook = 'bare' | 'filled';
+
+let word: string | null = null;
+/** The cone's whole angle, where its strike is handed as the whole fan with the part crossed beside it; else 0. */
+let full = 0;
+let turned: 1 | -1 = 1;
+let reduce = false;
+let built: WorldPainter | null = null;
+let handed = 0;
+
+const over: WorldPainter = (it, sink) => {
+  if (built === null) return;
+  if (word !== null && it.form === 'tell' && !it.line && it.look.startsWith('sector')) {
+    handed++;
+    built({ ...it, mark: word, flags: reduce ? it.flags | REDUCE_MOTION_BIT : it.flags } as WorldItem, sink);
+    return;
+  }
+  if (word !== null && full > 0 && it.form === 'live' && it.look.startsWith('sector')) {
+    // The strike as the two request lines ask it of the rules and the scene (kit/REQUESTS.md, R-SWEEP-1 and
+    // R-SWEEP-2 of Dec 6, 2026): the item is the WHOLE fan as locked, and the live fan the rules hold (cards.ts,
+    // fanCard: from the side the blade entered at to its leading edge) rides beside it as `part`. Both of the
+    // scene's two items of the mark (the second, `line`, is its pale edge) are handed so.
+    if (!it.line) handed++;
+    built({ ...it, angle: it.angle + turned * (full / 2 - it.arc), arc: full / 2, mark: word, part: { angle: it.angle, arc: it.arc } } as WorldItem, sink);
+    return;
+  }
+  built(it, sink);
+};
+
+/**
+ * From now on hand every cone in its tell the word of the sweep (`turn` null: the game as built, the
+ * crescent): `turn` 1 with the state's growing angle, -1 against it; `look` by its name, the lever's where
+ * it is left out. `more.full`: the cone's whole angle in radians; given, the cone's STRIKE is handed as the
+ * whole fan with the word and the part crossed beside it (left out: the strike goes as the game hands it
+ * today). `more.reduce`: the cone's tell is handed with Reduce Motion's bit. To be called once the door
+ * was, and after the page's other views of a mark.
+ */
+export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?: number; reduce?: boolean } = {}): void {
+  full = turn !== null && more.full !== undefined && more.full > 0 ? more.full : 0;
+  reduce = more.reduce === true;
+  if (turn === null) {
+    word = null;
+    return;
+  }
+  turned = turn;
+  const parts: string[] = [SWEEP.word];
+  if (turn === -1) parts.push(SWEEP.asAgainst);
+  if (look === 'bare') parts.push(SWEEP.asBare);
+  else if (look === 'filled') parts.push(SWEEP.asFilled);
+  else if (look !== undefined) throw new Error(`There is no look of the sweep named "${String(look)}": bare, filled`);
+  word = parts.join('.');
+  const own = overOwnMark(over);
+  if (own !== null) built = own;
+}
+
+/** How many cones the page handed with the word since it began. */
+export const sweepsHanded = (): number => handed;

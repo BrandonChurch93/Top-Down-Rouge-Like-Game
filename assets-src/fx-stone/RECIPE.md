@@ -46,3 +46,13 @@ What stands above was written before the build ("Nothing here is loaded by the g
   Then `DK_MAIN=<the main the branch holds> python3 assets-src/fx-stone/sheet_built.py` (`DK_LOOK=1` the rows alone to `/tmp/lvl/stone_look3`; `DK_ONLY=<window>` one window).
 - `faults/built.txt`: my own faults of the third sheet and my pick.
 - No take was made for the build.
+
+## ADDED Dec 6, 2026, 4:02 AM MT: the built stone beside the knight on the game's own ground
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+The three sheets above showed, on land 1, a flat olive ground and a horse without its knight: my clone had left `assets-src/rider/`, `floor-la1/` and `walls-la1/` out of its checkout and the dev page's stills pack `assets-src/` anew. The lead, 3:50 AM MT: "one still of the built stone beside him, then the one still that says whether land 1's ground on those sheets was the game's; say each as MEASURED". NO TAKE; no line of `src/world/effects/stones.ts` moved.
+
+- The stills, 3:55 AM on the branch holding main 06f459f6: `node src/world/effects/dev/still.mjs --windows wide --level 1.5 --zoom 0.75 --out out/work/stonek_w --keys "900:stones1t20" --after 0 --packed out/work/pyrek_w/assets`, and the same with `--level 2.1` into `stonek_dw`.
+- `DK_MAIN=06f459f6 python3 -u assets-src/fx-stone/knight_still.py`: `proof/Dusk Knight - Rune Stones the built stone beside the knight on the game's own ground, beside the stills of the sheets before, computer at the closer view - main 06f459f6 - 1378x1610.png` (864,510 B), `proof/stone-knight-measures.json`, my faults and pick `faults/knight.txt`.
+- MEASURED: land 1's ground patch holds 1 colour on the third sheet's still and 8260 on the new one; land 2's holds 2 on both.

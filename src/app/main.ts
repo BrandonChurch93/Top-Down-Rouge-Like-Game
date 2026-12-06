@@ -23,6 +23,8 @@ function fault(error: unknown): void {
 
 /** The game's page. `window.game` is the Game of src/contracts/game.ts; `window.showcase` keeps `ready` and `info()`. */
 async function startGame(canvas: HTMLCanvasElement, address: Address, ask: GameAsk): Promise<void> {
+  // The list's scripts have come, a few at a time, before the game's code is asked for (src/app/boot-mark.ts `first`).
+  await boot.first();
   const { createAppGame } = await import('./game');
   // The save of the page (game-plan/GAME-PLAN-exact-rules.md l.119, H1: one profile per browser origin and
   // profile, behind the one doorway; l.141, I1: storage is tested and the settings are loaded before the first
