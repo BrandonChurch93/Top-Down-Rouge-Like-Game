@@ -223,7 +223,8 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
     for (const t of [0, 0.5, 1]) {
       const a = stacked(run(band, item({ ...LANE, state: 'live', t }), 200 + t * 11).shapes);
       expect(a).toBeCloseTo(REACH.alpha * REACH.band, 12);
-      expect(a).toBeLessThanOrEqual(REACH.alpha);
+      // To the last place of the test's own sum of the layers (twelve products): at the fill's own strength the sum reads 0.3200000000000004.
+      expect(a).toBeLessThanOrEqual(REACH.alpha + 1e-12);
     }
   });
   it('held after the last live step: it fades evenly over the steps the scene keeps the lane, and is gone after the last of them', () => {
