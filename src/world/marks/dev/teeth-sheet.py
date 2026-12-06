@@ -139,7 +139,7 @@ def main():
             measures.append(f"MEASURED: at {s} of 100 the still with Reduce Motion's bit and the moving one are one picture, px for px (every tooth stands whole at the last step and after): not laid twice.")
             continue
         said += refuse_equal([(f"moving {s}", moving), (f"Reduce Motion {s}", stood)], "teeth sheet")
-        grid.append((f"HAND-SET, {s} of 100 run: moving (left), with Reduce Motion's bit (right): the teeth stand as at the step reached; the fill is the lane's own", [
+        grid.append((f"HAND-SET, {s} of 100 run: moving (left), with Reduce Motion's bit (right): only the teeth whole at the step reached stand, no stub; the fill is the lane's own", [
             (f"moving, {s} of 100: {said_of(f'plain-{s:02d}', f'today-{s:02d}' if f'today-{s:02d}' in rows else 'floor', box)}" if f"today-{s:02d}" in rows else f"moving, {s} of 100", moving),
             (f"Reduce Motion, {s} of 100", stood)]))
     grid.append(("The tick the rows hurt, handed with the word: the strike wears no teeth (the pikes are a prop's, ENEMIES-lords.md l.90)", [("the strike's tick", live)]))
