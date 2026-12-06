@@ -115,7 +115,8 @@ async function load(base: string = PACK_BASE): Promise<{ named: number; entered:
   const named = installBodies({ paint: worldPaint, frameInfo: pageBook });
   for (const name of PACKS) await enter(name, base);
   // the stand-in for the pack's word (BAKED_PARTS): each body's own part.json, as the page's server gives it
-  for (const b of BODIES) {
+  // (and each further picture's part: a tougher form is a part of its own, FURTHER)
+  for (const b of [...BODIES.map(({ part }) => ({ part })), ...FURTHER.map(({ part }) => ({ part }))]) {
     const said = await fetch(`/assets-src/${b.part}/part.json`);
     if (!said.ok) continue;
     // a tree that holds no such part (a sparse one) is answered with the page itself, which is no JSON: no word then

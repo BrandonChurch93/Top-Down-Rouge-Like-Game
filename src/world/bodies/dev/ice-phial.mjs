@@ -41,15 +41,18 @@ const cfg = config();
 const num = (v, d) => (typeof v === 'string' ? Number(v) : d);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies/phial';
 /**
- * The cases: a window, a stored ride of the repo, and whether the Freeze is the page's stand-in. THE STEP IS TYPED
- * NOWHERE: it is found at each run by playing the ride with the rules alone (phial-scan.mjs, scanRide), so that a
- * ride made anew moves it with no edit here: of a real Freeze the step after which a Phial fewer lies on the field and
- * the most bodies in view are held (fullestFreeze); of the stand-in the step of the ride's fullest view.
+ * The cases: a window, the stored rides of the repo it may play, and whether the Freeze is the page's stand-in. NEITHER
+ * THE RIDE NOR THE STEP IS TYPED AS FOUND: each of a case's rides is played with the rules alone at each run
+ * (phial-scan.mjs, scanRide), and the case takes the ride and the step of the fullest Freeze by a Phial among them (the
+ * step after which a Phial fewer lies on the field and the most bodies in view are held: fullestFreeze), so that rides
+ * made anew move both with no edit here (T52's second head made the judged rides anew, and the upright phone's ride
+ * of the seed touched no Phial any more: MEASURED Dec 6, 2026, 11:21 AM MT). A case's rides are of one cap row (the
+ * phone's rides for the phone's window). Of the stand-in: the first ride, at the step of its fullest view.
  */
 const CASES = {
-  wide: { window: 'wide', ride: 'replays/la1-1-none-seed-0.json', standIn: false },
-  phoneUpright: { window: 'phoneUpright', ride: 'judged/la1-1-none-seed-20261202-phone-upright.json', standIn: false },
-  cap: { window: 'wide', ride: 'judged/la1-1-none-seed-20261202-wide.json', standIn: true },
+  wide: { window: 'wide', rides: ['replays/la1-1-none-seed-0.json'], standIn: false },
+  phoneUpright: { window: 'phoneUpright', rides: ['judged/la1-1-none-seed-20261202-phone-upright.json', 'judged/la1-1-none-seed-20261202-phone-sideways.json', 'judged/la1-1-none-seed-20261203-phone-upright.json'], standIn: false },
+  cap: { window: 'wide', rides: ['judged/la1-1-none-seed-20261202-wide.json'], standIn: true },
 };
 const NAMES = typeof a.cases === 'string' ? a.cases.split(',') : Object.keys(CASES);
 const INTO = num(a.into, 12), PICTURES = num(a.pictures, 120);
@@ -64,11 +67,23 @@ for (const name of NAMES) if (!CASES[name]) throw new Error(`there is no case "$
   try {
     for (const name of NAMES) {
       const c = CASES[name];
-      const scan = scanRide(rules, c.ride);
-      const f = c.standIn ? null : fullestFreeze(scan);
-      if (!c.standIn && f === null) throw new Error(`${c.ride} touches no Stillwater Phial: the case "${name}" needs another ride (node src/world/bodies/dev/phial-scan.mjs)`);
-      c.step = c.standIn ? scan.most.step : f.step;
-      console.log(`bodies ice phial: ${name}: FOUND by the rules alone in ${c.ride}: step ${c.step}, ${c.standIn ? `the ride's fullest view, ${scan.most.n} bodies` : `the fullest Freeze by a Phial, ${f.heldInView} held in view of ${f.inView}`}`);
+      if (c.standIn) {
+        c.ride = c.rides[0];
+        const scan = scanRide(rules, c.ride);
+        c.step = scan.most.step;
+        console.log(`bodies ice phial: ${name}: FOUND by the rules alone in ${c.ride}: step ${c.step}, the ride's fullest view, ${scan.most.n} bodies`);
+        continue;
+      }
+      let best = null;
+      for (const ride of c.rides) {
+        const f = fullestFreeze(scanRide(rules, ride));
+        console.log(`bodies ice phial: ${name}: ${ride}: ${f === null ? 'touches no Stillwater Phial' : `its fullest Freeze by a Phial at step ${f.step}, ${f.heldInView} held in view of ${f.inView}`}`);
+        if (f !== null && (best === null || f.heldInView > best.f.heldInView)) best = { ride, f };
+      }
+      if (best === null) throw new Error(`no ride of the case "${name}" touches a Stillwater Phial (${c.rides.join(', ')}): it needs another ride (node src/world/bodies/dev/phial-scan.mjs)`);
+      c.ride = best.ride;
+      c.step = best.f.step;
+      console.log(`bodies ice phial: ${name}: FOUND by the rules alone in ${c.ride}: step ${c.step}, the fullest Freeze by a Phial of the case's rides, ${best.f.heldInView} held in view of ${best.f.inView}`);
     }
   } finally { await rules.close(); }
 }
