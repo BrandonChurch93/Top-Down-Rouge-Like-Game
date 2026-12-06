@@ -4,6 +4,95 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 60: THE POWDER-BADGER'S KEGS AT THE LOCKED RING'S FENCE: THE RED AND THE SHEET; AND THE FIVE WORDS OF T53 IN KINDS (Dec 6, 2026; written 10:41 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's order of 9:58 AM MT: "THE POWDER-BADGER'S KEGS: the plan
+stands (ENEMIES-bosses.md l.397): a keg may land outside the locked ring; nothing in the rules moves; THE
+DRAWING is cut: the part of a mark outside a locked ring's fence is not drawn. A sheet before and after, red
+first."
+
+- WHAT WAS FOUND, READ: the contract has the word since R95 (src/contracts/world.ts, WorldItem.paintCut:
+  "`ring`: the ring wall's inner FACE ..., while a ring wall stands locked and that circle passes the face:
+  the paint lies inside the face"), and the marks' painter cuts by it since MARKS 22 (wall-cut.ts; held by
+  paint-cut.test.ts, line.test.ts, cut-weight.test.ts, cross-swoop.test.ts). The SCENE hands it on no mark
+  (src/scenes/level/model.ts l.2412: "NOT SAID ...: the ring wall's face"; `paintCut` stands on a lined
+  mark's second listing alone, with map walls' boxes). A boss's mark has no second listing (kinds.ts,
+  isLined: the enemies' module's marks alone), so the word is wanted on the FIRST listing.
+- THE CURE IS THE SCENE BUILDER'S WIRING and no line of the painter: asked of him by mail at 10:28 AM MT
+  (stamp typed without a clock read: the clock said 10:26 at the next read; my miss) and of the lead as a
+  line for kit/REQUESTS.md: "the scene hands `paintCut.ring` = the fight's ring (x, y, r) on the first
+  listing of every mark of the kinds hazard and warning while the ring stands locked and the circle about
+  the grown mark passes the face (world.ts, paintCut)".
+- RED a7cfd85a9f626e7df31f16e218a8632ffa549c24: tests/world/marks/ring-fence-wired.test.ts, a ride of the
+  Bombardier's role in the Keep's fight (tests/sim/boss/role-helpers.ts, roleFixture; the role with no
+  signature handed, so that a rider who stands still is thrown at), the scene's model ticked beside it,
+  the rider at nine tenths of the ring's radius. Three clauses: the guard (each of Bo1 Keg Lob, Bo2 Fuse
+  Roll, Bo3 Powder Ring lays a mark that passes the face in its tell and its strike, and the painter does
+  lay paint beyond the face with no word); the word on the scene's item at every such tick; no paint beyond
+  the face at every tick and inside it the whole mark's. MEASURED 10:28 AM MT, the file alone: 1 passed, 2
+  failed (1,824 listings with no word; 1,826 with paint beyond the face, 967 places on the first).
+  MEASURED with the word handed by hand in a scratch copy (not committed; the seam then 0.006 L): 3 of 3
+  passed, 848 of 9,085,004 places inside the face differ beside a round edge (the clause allows 2 of 1,000).
+  In the final tree the seam is 0.02 L (a probe of the painter's parts, STATED: the farthest corner of a cut
+  piece lies 0.0075 L past the face with no device pixel said and 0.013 L with one of an eightieth of an L:
+  the round cut's straight sides, a quarter of the pale line's breadth by wall-cut.ts); the scratch copy was
+  NOT run again at 0.02.
+- THE SHEET, by tools that stood (dev/cut-still.mjs, dev/cut-sheet.py of MARKS 22) with one new row kind:
+  `at:<file>` lays the window's own view about a place handed with the state (dev/cut-state.ts, view `at`;
+  a STAND-IN for the game's camera). The states are the rules' own: the test with MARKS_FENCE_DUMP=<dir>
+  rides the fight a second time and writes the state at the middle tick each card's farthest mark stands
+  in each phase. On the page the word is handed by the page's stand-in for the scene's filling
+  (dev/cut-of.ts), NOT by the scene.
+- A FINDING OF THE TOOL, cured in the tool: the sheet tool REFUSED the strike rows ("with the word the marks
+  paint 3.75 px past the ring wall's face", 5.69 px on Bo3). Cause, MEASURED on the stills: the strike
+  SHAKES the picture (the bare stills of a card's tell and strike lie 4.9, -1.3 px apart by phase
+  correlation; view.ts: "the picture moved and rolled about its centre"), and the tool holds the drawn cut
+  against the face where the STATE holds it. dev/cut.ts now hands the scene no Screen shake (said on every
+  still's facts: shake 0, 0) and the same rows pass. The paint was not at fault; the game's shake is
+  untouched.
+- MEASURED on the drawn stills by dev/cut-sheet.py (software GPU; the tool refuses equal stills and a cut
+  that paints more than 3 px past the face), px painted past the face with no word / with the word, and the
+  farthest painted px with the word:
+  computer (80.0 px a L): Bo1 tell 23,004 / 11, 0.23 px; Bo2 end ring's strike 66,458 / 19, 0.25 px; Bo3
+  tell 63,091 / 1, 0.04 px; Bo3 strike 64,057 / 1, 0.04 px.
+  upright phone (96.4 px a L): Bo1 tell 33,477 / 21, 0.33 px; Bo2 strike 96,659 / 28, 0.45 px; Bo3 tell
+  91,802 / 9, 0.12 px; Bo3 strike 93,217 / 9, 0.12 px.
+  All three stills of every row differ (whole, cut, bare), said by the tool before the sheet is written.
+- PROOFS (assets-src/marks/proof/): "Dusk Knight - Powder-Badger kegs at the locked ring fence before and
+  after, computer - 1656x2046.png" (2,224,872 B), "... upright phone - 1656x2149.png" (2,403,171 B). The
+  whole pictures stand at 100, 77 and 65 to 93 percent on the sheet (said in each row's name); the places
+  where paint meets wall at 300 percent are true pixels.
+- WHAT A FRESH EYE WOULD FAULT on the sheet with the word (kit/FAULTS.md kinds): (1) one thing reads as
+  another: where a tell's dark rim ends at the fence it runs into the fence's own dark inner line, so the
+  mark's outline and the fence's read as one stroke (ruled Dec 4, 8:53 AM MT: "no edge line where the paint
+  ends at a wall"); (2) empty or unfinished area: Bo2's end ring keeps less than half of its disc inside the
+  fence and reads as a half ring with a flat side; (3) one thing reads as another: on Bo3 the keg of the
+  ring that lies outside stands at the fence with almost no mark about it (the keg is not mine).
+- THE FIVE WORDS OF T53 (the contract builder's mails of 10:25 and 10:29 AM MT):
+  7dd7d16c5d274c2adf17f6d6d730fef5515bd608, tests/world/marks/footprints.test.ts alone: `sweep.beam`, `sweep.head`,
+  `sweep.against.head`, `cone.front`, `ring.front` stand in KINDS ahead of the contract; the sweep's three
+  in the list of the words the painter reads (from numbers.ts, SWEEP), the front's two as words of the
+  cone's and the ring's family (markFamilyOf) painted whole. RED FIRST with the row alone: 1 failed of 9;
+  then 10 of 10. NOT BUILT: no painter reads `part.inner` or `part.outer`. The contract builder hands in
+  with the one tsc line named and the lead joins this sha before his (his way (c), my yes at 10:38).
+- THE AURA'S START (`size2`): agreed with the contract builder (10:25, 10:29) and the scene builder (10:25):
+  the radius the WHOLE line stands outside at the tell's first step; I begin the rim's outer side at size2
+  plus my line's breadth, or where it began before if that is farther out, never past `size`, growing to
+  `size` over the whole tell; 0 not told. NOT BUILT: waits for the scene builder's sha (his red in
+  tests/scenes/level/ over the registered painters) and the contract's.
+- MEASURED, the final tree, 10:39 to 10:41 AM MT, each alone: the list (tests/world/marks,
+  tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts, tests/sim/contract): 148
+  files, 2,613 passed, 6 failed, 0 skipped: 4 of sweep-beam-wired.test.ts (R-SWEEP-3 and 4 and T53's
+  wirings) and 2 of ring-fence-wired.test.ts (the scene's wiring). tsc 0.
+- NOT RUN: the whole npm test, the build, a real GPU (UNKNOWN), the iPad and the wide phone, the scratch
+  copy at the final seam. Free disk 1.8 GB. Takes 0 made, 0 kept. Working minutes 4,631 at 10:41 AM MT.
+- PICKS: (1) the role with no signature handed in the Keep's fight (the order names the Powder-Badger;
+  bombardier-la1.ts: with Hold Still a rider who stands is not thrown at, and the test's rider stands);
+  (2) every mark of the boss is asked, a capsule too, not the Landing rings alone (the order: "the part of
+  a mark outside a locked ring's fence is not drawn"); (3) the sheet's four rows of six states (Bo1 tell,
+  Bo2 strike, Bo3 tell and strike: the cap of a proof); (4) the dev page holds the picture still.
+
+
 ## MARKS 59: THE DEAD FUSE'S SPARK, CURE 2 BUILT: LOZENGES ON A STAR HALF AS LARGE, EACH STAR TURNED BY ITS PLACE (Dec 6, 2026; written 10:22 AM MT, clock read)
 
 Branch `agent/world-marks-vane` (T53). The lead's ruling of 9:58 AM MT after his look at the sheet of MARKS

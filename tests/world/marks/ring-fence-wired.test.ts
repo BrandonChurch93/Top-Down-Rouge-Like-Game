@@ -32,6 +32,13 @@
 // listing; a boss's mark has no second one: src/scenes/level/kinds.ts, isLined); the painter's part stands.
 // No picture is read. No number of the game is typed: the sizes are read off the rules' shapes, the outset
 // by its name from the data.
+//
+// THE SHEET'S STATES. Run with MARKS_FENCE_DUMP=<dir>, the guard also rides the fight a second time and
+// writes, for each card and phase, the rules' state at the middle tick a mark of it passes the face
+// (<dir>/<card>-<phase>.json: `{ state, at }`, `at` the place on the face that mark crosses), for the dev page
+// of the cut to draw whole and cut (dev/cut-still.mjs, a row `at:<file>`). No test reads the files.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import type { Hazard } from '../../../src/sim/contract/index';
@@ -56,10 +63,10 @@ const LAND = 1;
 const CARDS = ['Keg Lob', 'Fuse Roll', 'Powder Ring'];
 /** `mark_paint_outset_L`: how far a mark's paint is grown past the rules' shape. */
 const OUTSET = settingNumber('mark_paint_outset_L');
-/** The test's own: the length of a point in L, the grid's step, how near the face a place is not asked, how near two numbers are one (L). */
+/** The test's own: the length of a point in L, the grid's step, how near the face a place is not asked (a round cut is laid with straight sides that lie off its circle by a share of the pale line's breadth: wall-cut.ts), how near two numbers are one (L). */
 const POINT_L = 1 / 96;
 const STEP = 0.061;
-const SEAM = 0.006;
+const SEAM = 0.02;
 /**
  * The test's own: the share of the places asked inside the face that may differ beside a round edge of the
  * whole mark (the cut lays a round edge in pieces; paint-cut.test.ts holds the same share of the painter).
@@ -104,8 +111,14 @@ function passes(it: WorldItem, h: Hazard, ring: Ring): boolean {
   return Math.hypot(it.x - ring.x, it.y - ring.y) + reach(h, it.x, it.y) > ring.r + EPS;
 }
 
-/** The fight ridden until each card has stood through a tell and a strike at the fence; every boss mark of every tick. */
-function ride(): Seen[] {
+/** A card's name as a file's: small letters, a dash for a space. */
+const fileOf = (card: string, phase: string): string => `${card.toLowerCase().replace(/ /g, '-')}-${phase}.json`;
+
+/**
+ * The fight ridden until each card has stood through a tell and a strike at the fence; every boss mark of
+ * every tick. `dump`: the ticks whose state is written, each with its file and the mark's id.
+ */
+function ride(dump?: ReadonlyMap<number, { file: string; id: number }>): Seen[] {
   const f: F = roleFixture((frame) => bombardier(frame), 'Bombardier', false, LAND);
   const ring = f.fight.ring!;
   expect(ring.locked).toBe(true);
@@ -118,6 +131,12 @@ function ride(): Seen[] {
     tick(f);
     model.tick(f.state, []);
     const marks = standing(f).filter((h) => h.phase === 'tell' || h.phase === 'live');
+    const wanted = dump?.get(f.state.clock.tick);
+    if (wanted) {
+      const s = marks.find((h) => h.id === wanted.id)!.shape as { x: number; y: number };
+      const way = Math.atan2(s.y - ring.y, s.x - ring.x);
+      writeFileSync(wanted.file, JSON.stringify({ state: f.state, at: at({ x: ring.x, y: ring.y }, way, ring.r) }));
+    }
     if (marks.length === 0) continue;
     const lists = ALPHAS.map((alpha) => model.list(f.state, alpha).filter((it) => it.kind === 'hazard').map(copy));
     for (const h of marks) {
@@ -155,11 +174,17 @@ function* places(it: WorldItem, h: Hazard, ring: Ring): Generator<{ x: number; y
 describe("the Powder-Badger's kegs in a ride of the rules: no part of a mark is drawn outside the locked ring's fence", () => {
   it('a guard against a green for nothing: each of the three cards lays a mark that passes the face, in its tell and in its strike, and the painter lays paint beyond the face on such a mark with no word', () => {
     const seen = theRide();
+    const dir = process.env['MARKS_FENCE_DUMP'];
+    const dump = new Map<number, { file: string; id: number }>();
     for (const card of CARDS) {
       for (const phase of PHASES) {
         const over = seen.filter((s) => s.rule.attack === card && s.rule.phase === phase && reach(s.rule, s.ring.x, s.ring.y) > s.ring.r + EPS);
         expect(over.length, `${card}, ${phase}: ticks a mark of it passes the face`).toBeGreaterThan(0);
-        const s = over[Math.floor(over.length / PHASES.length)]!;
+        // The mark of the card that passes the face farthest, at the middle tick it stands in the phase.
+        const far = over.reduce((a, b) => (reach(b.rule, b.ring.x, b.ring.y) > reach(a.rule, a.ring.x, a.ring.y) ? b : a)).rule.id;
+        const ofIt = over.filter((o) => o.rule.id === far);
+        const s = ofIt[Math.floor(ofIt.length / PHASES.length)]!;
+        if (dir) dump.set(s.tick, { file: join(dir, fileOf(card, phase)), id: far });
         const it = s.items[0]![0]!;
         expect(it, `${card}, ${phase}: the scene's item`).toBeDefined();
         const laid = reader(paint(bare(it)));
@@ -167,6 +192,11 @@ describe("the Powder-Badger's kegs in a ride of the rules: no part of a mark is 
         for (const p of places(it, s.rule, s.ring)) if (p.beyond > SEAM && laid(p.x, p.y) > 0) beyond++;
         expect(beyond, `${card}, ${phase}: places painted beyond the face on the mark with no word`).toBeGreaterThan(0);
       }
+    }
+    if (dir) {
+      mkdirSync(dir, { recursive: true });
+      expect(dump.size).toBe(CARDS.length * PHASES.length);
+      ride(dump);
     }
   });
 
