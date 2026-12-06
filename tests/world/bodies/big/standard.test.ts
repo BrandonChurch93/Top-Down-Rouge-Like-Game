@@ -19,7 +19,7 @@ import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { BODIES, FURTHER, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '../../../../src/world/bodies/big/index';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
-import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardMomentOf, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
+import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardLieScale, standardMomentOf, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
 import { partPaintedTopL, partReach } from '../../../../src/world/bodies/big/top';
 import { WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
 import { STRONGER_PICTURE, deathTicks } from '../../../../src/world/bodies/big/big';
@@ -173,11 +173,13 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     expect(run(undefined, {}, 0, false)).toEqual(on.slice(0, 3));
   });
 
-  it('lays nothing where the pack holds none of its frames, and has no death box: it never dies of its own', () => {
+  it('lays nothing where the pack holds none of its frames, and has no death box there (its box: death-box.test.ts)', () => {
     const { calls, sink } = sinkOf(0);
     standardPainter(body, () => null)(itemOf(), sink);
     expect(calls).toEqual([]);
-    expect(bigDeathBoxL(keys.look, keys.form, undefined, book)).toBeNull();
+    expect(bigDeathBoxL(keys.look, keys.form, undefined, () => null)).toBeNull();
+    // red control: with the frames of the test's book it answers
+    expect(bigDeathBoxL(keys.look, keys.form, undefined, book)).not.toBeNull();
   });
 });
 
@@ -215,9 +217,13 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
 
   it('lies in the painted toppled key where the item says `lie` and no more: no shadow under a thing that lies, the key and its edge on the pole\'s foot', () => {
     expect(quick).toBeGreaterThan(2);
+    // laid as long from its foot as the planted key stands tall over it (standardLieScale), by this book's own frames
+    const up = book(`${P}/stand-1`)!, flat = book(`${P}/lie-1`)!, grow = (up.hL * up.ay) / (flat.wL * (1 - flat.ax));
+    expect(grow).toBeGreaterThan(1);
+    expect(standardLieScale(body, book)).toBe(grow);
     expect(down(0)).toEqual([
-      { by: 'picture', frame: `${P}/lie-1`, numbers: [x, 4, 2, 4, 0, 0xffffff, 1, 0.5, 0.875] },
-      { by: 'picture', frame: `${P}/edge-lie-1`, numbers: [x, 4, 2.25, 4.25, 0, 0xffffff, 1, 0.5, 0.9375] },
+      { by: 'picture', frame: `${P}/lie-1`, numbers: [x, 4, 2 * grow, 4 * grow, 0, 0xffffff, 1, 0.5, 0.875] },
+      { by: 'picture', frame: `${P}/edge-lie-1`, numbers: [x, 4, 2.25 * grow, 4.25 * grow, 0, 0xffffff, 1, 0.5, 0.9375] },
     ]);
     // it lies still: the same at every tick
     expect(down(7 * body.hold + 3)).toEqual(down(0));
@@ -226,6 +232,34 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     // planted, or a word it does not know: as it stands with no word; held up: nothing, he lays it (./carried.test.ts)
     for (const state of ['stand', 'planted', '']) expect(lay({ state, stateSince: 5 }, 40), state).toEqual(lay({}, 40));
     expect(lay({ state: 'held', stateSince: 5 }, 40)).toEqual([]);
+  });
+
+  it('is one thing that falls: the toppled key reaches as far from its foot as the planted key stands tall, its edge and its hit\'s shape with it', () => {
+    // frames of this test's own: a planted key 1 by 6 on its foot, a toppled key painted half as long, 3 by 1 from its foot
+    const own: FrameBook = (name) => (name.includes('/flash-') ? null : name === `${P}/lie-1` ? { wL: 3, hL: 1, ax: 0, ay: 1 } : name === `${P}/edge-lie-1` ? { wL: 3.5, hL: 1.5, ax: 0.125, ay: 0.875 } : name.startsWith(`${P}/stand-`) ? { wL: 1, hL: 6, ax: 0.5, ay: 1 } : null);
+    expect(standardLieScale(body, own)).toBe(2);
+    const laid = (over: Record<string, unknown>, flashing?: string): Call[] => { const s = sinkOf(40 * quick, flashing); standardPainter(body, own)(itemOf({ stand: { how: 'lie', since: 0 }, ...over }), s.sink); return s.calls; };
+    expect(laid({})).toEqual([
+      { by: 'picture', frame: `${P}/lie-1`, numbers: [x, 4, 6, 2, 0, 0xffffff, 1, 0, 1] },
+      { by: 'picture', frame: `${P}/edge-lie-1`, numbers: [x, 4, 7, 3, 0, 0xffffff, 1, 0.125, 0.875] },
+    ]);
+    // the far end of the toppled key lies where the top of the planted key comes down: the quarter turn of its height
+    const planted = own(`${P}/stand-1`)!;
+    expect(laid({})[0]!.numbers[2]! * (1 - 0)).toBe(planted.hL * planted.ay);
+    // a larger item: larger by the same share; mirrored: to the other side
+    expect(laid({ size: 2 * body.radiusL })[0]!.numbers.slice(2, 4)).toEqual([12, 4]);
+    expect(laid({ facing: -1 })[0]!.numbers.slice(2, 4)).toEqual([-6, 2]);
+    // the hit's white shape: the same size as the key it lies on
+    const hit = laid({ flags: FLAG.flash }).filter((c) => c.by === 'shapeOf');
+    expect(hit.length).toBeGreaterThan(0);
+    for (const c of hit) expect(c.numbers.slice(2, 4)).toEqual([6, 2]);
+    // the planted keys are laid as painted
+    const stood = sinkOf(40); standardPainter(body, own)(itemOf(), stood.sink);
+    expect(stood.calls.find((c) => c.frame.startsWith(`${P}/stand-`))!.numbers.slice(2, 4)).toEqual([1, 6]);
+    // red controls: 1 where the book lacks the planted key or the toppled one, or a frame has no length
+    expect(standardLieScale(body, (name) => (name === `${P}/lie-1` ? { wL: 3, hL: 1, ax: 0, ay: 1 } : null))).toBe(1);
+    expect(standardLieScale(body, (name) => (name.startsWith(`${P}/stand-`) ? { wL: 1, hL: 6, ax: 0.5, ay: 1 } : null))).toBe(1);
+    expect(standardLieScale(body, (name) => (name === `${P}/lie-1` ? { wL: 3, hL: 1, ax: 1, ay: 1 } : { wL: 1, hL: 6, ax: 0.5, ay: 1 }))).toBe(1);
   });
 
   it('tips over about its foot toward the side it faces from the tick the item says it fell, through the time of a flinch; then it lies, the skull bouncing once', () => {

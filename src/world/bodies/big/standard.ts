@@ -54,7 +54,7 @@ import { FLAG } from '../../index';
 import { easeOut } from '../clip';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import { STRONGER_PICTURE, deathShares, deathStrength } from './big';
-import type { FrameBook } from '../regular';
+import type { FrameBook, FrameFacts } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { PartName } from './plan';
 import { bigTimes, landOf, partKeys } from './plan';
@@ -218,6 +218,34 @@ export function standardLieKey(body: StandardBody, strong = false): string {
   return `${strong && body.stronger ? STRONGER_LIE : LIE}-1`;
 }
 
+/**
+ * How much larger than painted the toppled key is laid: the share by which the planted key stands taller over
+ * its foot than the toppled key reaches from its foot, by the book's own facts of the two frames.
+ * WHY (MEASURED on the part's keys, Dec 6, 2026: the planted pole stands 721 px over its foot and the toppled one
+ * reaches 527 px from it, both cut from the one kept sheet by the sheet's one factor; the skull's bone is as much
+ * smaller): the toppled standard was painted smaller than the planted one. Laid as painted, the standard lost a
+ * quarter of its length on the tick it landed and won it back on the tick it was heaved up.
+ * PICK (the card, game-plan/boss-cards/LA1-borderland-keep.md l.152: "1, the standard topples, the skull
+ * bouncing": one thing that falls, not two things of two sizes): the toppled key is laid so that it reaches as
+ * far from its foot as the planted key stands tall, about its foot. To undo: this function answers 1, and it is
+ * laid as painted.
+ * WHAT IT COSTS (MEASURED on public/assets/la1/pack.json, Dec 6, 2026): laid so, the toppled key is 1.368 times
+ * as large as painted. In his ring at the wide window (64.92 px a L, a ride of LA1.6) that is 0.90 of the px its
+ * frame holds: still drawn down. It is drawn UP from its frame wherever his ring is shown at more than 72.0 px a
+ * L; the iPad and the phones are not ridden (UNKNOWN). The whole cure is the key cut again at the planted key's
+ * scale, which the kept sheet holds the px for: then this function answers 1 of itself and nothing is drawn up.
+ * NOT CURED BY THIS: the stronger form's toppled key (`dreadlie-1`, in no pack: further.json) lies off its foot
+ * on its canvas and is to be cut again before a player sees it; the rule is asked of it all the same.
+ * 1 where the book lacks either frame or a frame has no length.
+ */
+export function standardLieScale(body: StandardBody, frames: FrameBook, strong = false): number {
+  const up = frames(`${body.part}/${strong && body.stronger ? STRONGER_STAND : STAND}-${body.ripple[0] ?? 1}`);
+  const lie = frames(`${body.part}/${standardLieKey(body, strong)}`);
+  if (!up || !lie) return 1;
+  const tall = up.hL * up.ay, long = lie.wL * (1 - lie.ax);
+  return tall > 0 && long > 0 ? tall / long : 1;
+}
+
 /** A quarter turn: the pole from upright to the ground. */
 const QUARTER = Math.PI / 2;
 /**
@@ -307,6 +335,67 @@ export function standardPoseAt(body: StandardBody, item: StandardMoment, now: nu
   return { ...living(body, { state: LIES, stateSince: -body.fall, until: undefined, deadAt: undefined }, u - d.down), alpha };
 }
 
+/** Whether some whole turn past `target` lies in the span from `lo` to `hi`, in radians. */
+function turnsThrough(lo: number, hi: number, target: number): boolean {
+  const whole = 2 * Math.PI;
+  return target + Math.ceil((lo - target) / whole) * whole <= hi;
+}
+
+/**
+ * The box, about the pole's foot, of a frame turned about its anchor through every angle from `from` to `to`
+ * (radians, the painter's sense: a turn above 0 carries the top toward the side it faces): how far the picture
+ * reaches left, right, up and down of the foot over the whole sweep, in L at facing 1. Each corner of the frame
+ * goes along an arc about the anchor; the arc's furthest point on an axis is its end, or the axis itself where
+ * the arc crosses it.
+ */
+function sweptBox(f: FrameFacts, from: number, to: number): { minX: number; maxX: number; minY: number; maxY: number } {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const cx of [-f.wL * f.ax, f.wL * (1 - f.ax)]) {
+    for (const cy of [-f.hL * f.ay, f.hL * (1 - f.ay)]) {
+      const r = Math.hypot(cx, cy), lo = Math.atan2(cy, cx) + from, hi = Math.atan2(cy, cx) + to;
+      maxX = Math.max(maxX, turnsThrough(lo, hi, 0) ? r : Math.max(r * Math.cos(lo), r * Math.cos(hi)));
+      minX = Math.min(minX, turnsThrough(lo, hi, Math.PI) ? -r : Math.min(r * Math.cos(lo), r * Math.cos(hi)));
+      maxY = Math.max(maxY, turnsThrough(lo, hi, Math.PI / 2) ? r : Math.max(r * Math.sin(lo), r * Math.sin(hi)));
+      minY = Math.min(minY, turnsThrough(lo, hi, -Math.PI / 2) ? -r : Math.min(r * Math.sin(lo), r * Math.sin(hi)));
+    }
+  }
+  return { minX, maxX, minY, maxY };
+}
+
+/**
+ * The box of the standard's own picture through its boss's death, about the ITEM's place at facing 1, in L at
+ * the size it was painted for, each side a length of 0 or more; and the ticks that death is drawn (the hitstop
+ * and the fall, its boss's own: `death`). Null while the book holds no key of it (its pack is not entered).
+ * WHAT IS IN IT, by `standardPoseAt` and the painter below: every planted key of the ripple, upright and turned
+ * about the pole's foot through the whole quarter turn (it tilts and falls with him; where it was tipping or
+ * being heaved up on the tick he died it is held so through the hitstop), and the toppled key, at the size it is
+ * laid (standardLieScale), lying and lifted by the skull's bounce. The foot stands on the rim of the item's circle on the side it faces, as the painter
+ * lays it, so the box reaches further on that side.
+ * PICK (the big bodies' box is one key's, ./index.ts bigDeathBoxL: "one box answers every death of a body"; the
+ * standard's death has no key of its own, it is a turn of the keys it lives in): one box that holds every
+ * picture its painter can lay in a death, so the asker need not know whether it stood or lay.
+ * PICK (the same as its top's, ./index.ts TOP_LINES: "the plain standard's top, as painted, for both forms"): the
+ * plain standard's keys; the stronger form's taller standard reaches past this box. To undo: hand `strong` on.
+ * NOT IN THE BOX: the standard in his fist through the hitstop (the Warchief's picture, ./carried.ts), its baked
+ * edge and its shadow.
+ */
+export function standardDeathBox(body: StandardBody, frames: FrameBook): { left: number; right: number; up: number; down: number; ticks: number } | null {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, any = false;
+  const take = (key: string, from: number, to: number, grow = 1): void => {
+    const f = frames(`${body.part}/${key}`);
+    if (!f) return;
+    const b = sweptBox({ wL: f.wL * grow, hL: f.hL * grow, ax: f.ax, ay: f.ay }, from, to);
+    minX = Math.min(minX, b.minX); maxX = Math.max(maxX, b.maxX); minY = Math.min(minY, b.minY); maxY = Math.max(maxY, b.maxY);
+    any = true;
+  };
+  for (const n of new Set(body.ripple)) take(`${STAND}-${n}`, 0, QUARTER);
+  if (body.lies) take(standardLieKey(body), -QUARTER * BOUNCE_SHARE, 0, standardLieScale(body, frames));
+  if (!any) return null;
+  // the foot stands the painted radius to the side it faces from the item's place (the painter below)
+  const side = (l: number): number => Math.max(0, l);
+  return { left: side(-(minX + body.radiusL)), right: side(maxX + body.radiusL), up: side(-minY), down: side(maxY), ticks: body.death.hitstop + body.death.fall };
+}
+
 const WHITE = 0xffffff;
 
 /**
@@ -342,18 +431,20 @@ export function standardPainter(body: StandardBody, frames: FrameBook): WorldPai
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
     const side = item.facing < 0 ? -1 : 1;
     const x = item.x + side * body.radiusL * scale;
+    // the toppled key, laid as long as the planted one stands tall (standardLieScale): the key, its edge and its shape alike
+    const grow = pose.lying ? scale * standardLieScale(body, frames, key !== plain) : scale;
     // the turn about the pole's foot (the key's anchor), toward the side it faces, as the big bodies lean (./painter.ts)
     const rot = pose.turn === 0 ? 0 : pose.turn * side;
     const shadow = pose.shadow > 0 ? frames(SHADOW_FRAME) : null;
     if (shadow) sink.picture(SHADOW_FRAME, x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * pose.shadow * pose.alpha, shadow.ax, shadow.ay);
-    sink.picture(`${body.part}/${key}`, x, item.y, f.wL * scale * side, f.hL * scale, rot, WHITE, pose.alpha, f.ax, f.ay);
+    sink.picture(`${body.part}/${key}`, x, item.y, f.wL * grow * side, f.hL * grow, rot, WHITE, pose.alpha, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${key}`);
-    if (edge) sink.picture(`${body.part}/edge-${key}`, x, item.y, edge.wL * scale * side, edge.hL * scale, rot, WHITE, pose.alpha, edge.ax, edge.ay);
+    if (edge) sink.picture(`${body.part}/edge-${key}`, x, item.y, edge.wL * grow * side, edge.hL * grow, rot, WHITE, pose.alpha, edge.ax, edge.ay);
     // the hit, as the big bodies' painter lays it (./painter.ts): the white shape; under `reduced` the tint for its own time; under `off` nothing
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
       const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
-      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * scale * side, p.hL * scale], x, item.y, rot, hit === 'tint' ? tint.rgb : WHITE, (hit === 'tint' ? tint.alpha : 1) * pose.alpha);
+      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * grow * side, p.hL * grow], x, item.y, rot, hit === 'tint' ? tint.rgb : WHITE, (hit === 'tint' ? tint.alpha : 1) * pose.alpha);
     }
   };
 }

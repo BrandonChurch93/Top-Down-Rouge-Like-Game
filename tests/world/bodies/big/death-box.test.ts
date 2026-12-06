@@ -9,6 +9,7 @@ import { BODIES, TOPS, WAITING, bigDeathBoxL, bigTopL, deathTicks, ogreBody } fr
 import keysJson from '../../../../src/world/bodies/big/keys.json';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
+import { STANDARD_PART, standardBody, standardPainter } from '../../../../src/world/bodies/big/standard';
 
 const KEYS = Object.keys(keysJson.parts) as PartName[];
 
@@ -76,13 +77,113 @@ describe('bigDeathBoxL: a dying big body\'s own picture', () => {
     for (const w of WAITING) expect(bigDeathBoxL(w.look, w.form, undefined, every), w.look).toBeNull();
   });
 
-  it('is null for a part of a boss that has no death of its own, at every size: the rules fade it with its boss', () => {
+  it('answers a part of a boss that has no death key of its own, and is null for it only while the book holds none of its keys', () => {
     const none = BODIES.filter((b) => !dies(b.look, b.form));
+    expect(none.length).toBeGreaterThan(0);
     // such a line is a part laid as an item of its own, under the look of a boss the game names with a death
     for (const b of none) {
       expect(BODIES.some((o) => o.look === b.look && o.form !== b.form && dies(o.look, o.form)), `${b.look} ${b.form}`).toBe(true);
-      expect(bigDeathBoxL(b.look, b.form, undefined, every), `${b.look} ${b.form}`).toBeNull();
-      expect(bigDeathBoxL(b.look, b.form, 1, every), `${b.look} ${b.form}`).toBeNull();
+      expect(bigDeathBoxL(b.look, b.form, undefined, every), `${b.look} ${b.form}`).not.toBeNull();
+      expect(bigDeathBoxL(b.look, b.form, undefined, () => null), `${b.look} ${b.form}`).toBeNull();
     }
+  });
+});
+
+// The Warchief's standard dies with its boss in the keys it lives in (src/world/bodies/big/standard.ts,
+// standardPoseAt): its death box is the box of that whole fall (standardDeathBox). The frames, the item's place
+// and the ticks walked are this test's own; the body's radius and times are read from the body.
+describe('bigDeathBoxL: the Warchief\'s standard, a part that falls and pales with its boss', () => {
+  const body = standardBody(STANDARD_PART), keys = partKeys(STANDARD_PART), R = body.radiusL;
+  /** A planted key of this test: 2 by 4, its foot at the middle of its lower side. */
+  const STANDS: FrameFacts = { wL: 2, hL: 4, ax: 0.5, ay: 1 };
+  /** A toppled key of this test: 6 by 1, its foot at its lower left corner. */
+  const LONG: FrameFacts = { wL: 6, hL: 1, ax: 0, ay: 1 };
+  const bookOf = (lie: FrameFacts | null): FrameBook => (name) => (name.includes('/edge-') || name.includes('/flash-') || !name.startsWith(`${STANDARD_PART}/`) ? null : name === `${STANDARD_PART}/lie-1` ? lie : name.startsWith(`${STANDARD_PART}/stand-`) ? STANDS : null);
+  const far = Math.hypot(1, 4);   // the far upper corner of STANDS from its foot
+
+  it('is the box of the whole fall about the item\'s place: the pole upright, turned a quarter about its foot, and lying', () => {
+    expect(R).toBeGreaterThan(0);
+    // no toppled key in the book: the planted keys swept through the quarter turn, the foot the radius to the side it faces
+    const swept = bigDeathBoxL(keys.look, keys.form, undefined, bookOf(null))!;
+    expect(swept.left).toBeCloseTo(Math.max(0, 1 - R), 9);
+    expect(swept.right).toBeCloseTo(far + R, 9);
+    expect(swept.up).toBeCloseTo(far, 9);
+    expect(swept.down).toBeCloseTo(1, 9);
+    // with the toppled key: it is laid as long from its foot as the planted key stands tall (standard.ts,
+    // standardLieScale), so it lies inside the pole's own sweep and the box is the same
+    const whole = bigDeathBoxL(keys.look, keys.form, undefined, bookOf(LONG))!;
+    expect(whole).toEqual(swept);
+    // a toppled key far higher than it is long (2 by 8 from its foot, laid 4 long and 16 high): the box rises to hold it at
+    // the size it is laid, not the size it was painted
+    const high = bigDeathBoxL(keys.look, keys.form, undefined, bookOf({ wL: 2, hL: 8, ax: 0, ay: 1 }))!;
+    expect(high.up).toBeGreaterThanOrEqual(16);
+    expect(high.up).toBeGreaterThan(swept.up);
+    expect(high.down).toBe(swept.down);
+  });
+
+  /** Every picture the standard's painter lays through its boss's death, however it stood on the tick he died: how far they reach from the item's place. */
+  function walk(frames: FrameBook): { laid: number; turned: number; lying: number; reach: { left: number; right: number; up: number; down: number } } {
+    const at = { x: 3, y: 4 }, dead = 1000, d = body.death, paint = standardPainter(body, frames);
+    const stood: Record<string, unknown>[] = [
+      {},                                                                        // planted, no word
+      { stand: { how: 'planted', since: 0 } },
+      { stand: { how: 'lie', since: 0 } },                                       // lay long before
+      { stand: { how: 'lie', since: dead - 1 } },                                // tipping on the tick he died
+      { stand: { how: 'lie', since: dead - body.fall - 1 } },                    // the skull bouncing
+      { stand: { how: 'lie', since: 0, until: dead + 2 * body.fall - 1 } },      // being heaved up, the heave just begun
+    ];
+    let laid = 0, turned = 0, lying = 0, reach = { left: 0, right: 0, up: 0, down: 0 };
+    for (const how of stood) {
+      for (let now = dead; now <= dead + d.hitstop + d.fall; now++) {
+        const sink = { now, picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _t: number, _a: number, ax = 0.5, ay = 0.5) => {
+          laid++; if (rot !== 0) turned++; if (frame.endsWith('/lie-1')) lying++;
+          for (const cx of [-sx * ax, sx * (1 - ax)]) for (const cy of [-sy * ay, sy * (1 - ay)]) {
+            const px = x + cx * Math.cos(rot) - cy * Math.sin(rot), py = y + cx * Math.sin(rot) + cy * Math.cos(rot);
+            reach = { left: Math.max(reach.left, at.x - px), right: Math.max(reach.right, px - at.x), up: Math.max(reach.up, at.y - py), down: Math.max(reach.down, py - at.y) };
+          }
+        } } as unknown as WorldSink;
+        paint({ kind: 'enemy', id: 7, x: at.x, y: at.y, x2: 0, y2: 0, size: R, size2: 0, angle: 0, arc: 0, facing: 1, flags: 0, look: keys.look, form: keys.form, deadAt: dead, ...how } as unknown as WorldItem, sink);
+      }
+    }
+    return { laid, turned, lying, reach };
+  }
+
+  it('holds every picture its painter lays through its boss\'s death, however it stood on the tick he died', () => {
+    const frames = bookOf(LONG), box = bigDeathBoxL(keys.look, keys.form, undefined, frames)!;
+    const { laid, turned, lying, reach } = walk(frames);
+    expect(laid).toBeGreaterThan(0);
+    expect(turned).toBeGreaterThan(0);
+    expect(lying).toBeGreaterThan(0);
+    for (const side of ['left', 'right', 'up', 'down'] as const) expect(reach[side], side).toBeLessThanOrEqual(box[side] + 1e-9);
+    // and it is no looser than the fall: the pole upright reaches its top, the toppled key lies as far as the pole is tall
+    expect(reach.right).toBeGreaterThanOrEqual(4 + R - 1e-9);
+    expect(reach.up).toBeGreaterThanOrEqual(4);
+  });
+
+  it('holds the skull\'s bounce: the toppled key alone in the book, its far end lifted over where it lies flat', () => {
+    const lieOnly: FrameBook = (name) => (name === `${STANDARD_PART}/lie-1` ? LONG : null);
+    const box = bigDeathBoxL(keys.look, keys.form, undefined, lieOnly)!;
+    const { lying, turned, reach } = walk(lieOnly);
+    expect(lying).toBeGreaterThan(0);
+    expect(turned).toBeGreaterThan(0);
+    // flat, the toppled key of this test reaches 1 up from its foot: the bounce lifts it further, and the box holds that
+    expect(reach.up).toBeGreaterThan(1);
+    for (const side of ['left', 'right', 'up', 'down'] as const) expect(reach[side], side).toBeLessThanOrEqual(box[side] + 1e-9);
+    expect(box.right).toBeCloseTo(6 + R, 9);
+    expect(box.down).toBeCloseTo(0, 9);
+  });
+
+  it('lasts as long as its boss\'s death, and grows with the item\'s size', () => {
+    const chief = BODIES.find((b) => b.look === keys.look && dies(b.look, b.form))!;
+    const plain = bigDeathBoxL(keys.look, keys.form, undefined, bookOf(LONG))!;
+    expect(plain.ticks).toBeGreaterThan(0);
+    expect(plain.ticks).toBe(bigDeathBoxL(chief.look, chief.form, undefined, every)!.ticks);
+    const grown = bigDeathBoxL(keys.look, keys.form, 2 * R, bookOf(LONG))!;
+    expect(grown.right).toBeCloseTo(2 * plain.right, 9);
+    expect(grown.up).toBeCloseTo(2 * plain.up, 9);
+    expect(grown.down).toBeCloseTo(2 * plain.down, 9);
+    expect(grown.left).toBeCloseTo(2 * plain.left, 9);
+    expect(grown.ticks).toBe(plain.ticks);
+    expect(bigDeathBoxL(keys.look, keys.form, 0, bookOf(LONG))).toEqual(plain);
   });
 });
