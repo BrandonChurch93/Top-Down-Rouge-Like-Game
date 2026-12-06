@@ -1,0 +1,485 @@
+{
+  "made": "node src/world/sheets/dev/border.mjs",
+  "browser": "156.0.8078.48",
+  "drawing": "software (SwiftShader)",
+  "seed": 20261202,
+  "second": 30,
+  "filterReach": 1,
+  "border": {
+    "laid": 2,
+    "twice": 4,
+    "far": 8,
+    "none": 0
+  },
+  "closest": 0.67,
+  "widest": 1.25,
+  "packs": [
+    {
+      "border": 2,
+      "frames": 12,
+      "sheets": [
+        "197x197",
+        "128x260"
+      ]
+    },
+    {
+      "border": 4,
+      "frames": 12,
+      "sheets": [
+        "197x197",
+        "256x152"
+      ]
+    },
+    {
+      "border": 8,
+      "frames": 12,
+      "sheets": [
+        "197x197",
+        "128x372"
+      ]
+    },
+    {
+      "border": 0,
+      "frames": 12,
+      "sheets": [
+        "197x197",
+        "128x240"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "view": "closest",
+      "zoom": 0.67,
+      "tick": 1800,
+      "bodies": 24,
+      "pictures": 75,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 23,
+        "most": 1,
+        "at": [
+          605,
+          2
+        ],
+        "box": [
+          586,
+          2,
+          834,
+          122
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 43,
+        "most": 1,
+        "at": [
+          777,
+          0
+        ],
+        "box": [
+          605,
+          0,
+          834,
+          189
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 315,
+        "most": 33,
+        "at": [
+          605,
+          93
+        ],
+        "box": [
+          586,
+          0,
+          839,
+          189
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "view": "widest",
+      "zoom": 1.25,
+      "tick": 1800,
+      "bodies": 24,
+      "pictures": 182,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 3,
+        "most": 1,
+        "at": [
+          805,
+          240
+        ],
+        "box": [
+          771,
+          240,
+          874,
+          324
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 7,
+        "most": 1,
+        "at": [
+          773,
+          232
+        ],
+        "box": [
+          771,
+          232,
+          993,
+          860
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 182,
+        "most": 30,
+        "at": [
+          890,
+          287
+        ],
+        "box": [
+          423,
+          93,
+          1017,
+          866
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "ipad",
+      "width": 2048,
+      "height": 1536,
+      "view": "closest",
+      "zoom": 0.67,
+      "tick": 1800,
+      "bodies": 27,
+      "pictures": 71,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 19,
+        "most": 1,
+        "at": [
+          813,
+          87
+        ],
+        "box": [
+          570,
+          87,
+          864,
+          304
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 21,
+        "most": 1,
+        "at": [
+          599,
+          118
+        ],
+        "box": [
+          595,
+          118,
+          871,
+          291
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 758,
+        "most": 32,
+        "at": [
+          844,
+          273
+        ],
+        "box": [
+          551,
+          60,
+          1099,
+          447
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "ipad",
+      "width": 2048,
+      "height": 1536,
+      "view": "widest",
+      "zoom": 1.25,
+      "tick": 1800,
+      "bodies": 27,
+      "pictures": 165,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 33,
+        "most": 1,
+        "at": [
+          811,
+          393
+        ],
+        "box": [
+          790,
+          393,
+          1090,
+          1280
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 23,
+        "most": 1,
+        "at": [
+          765,
+          156
+        ],
+        "box": [
+          765,
+          156,
+          1090,
+          1280
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 299,
+        "most": 39,
+        "at": [
+          844,
+          511
+        ],
+        "box": [
+          765,
+          148,
+          1090,
+          1284
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "phoneUpright",
+      "width": 1179,
+      "height": 2556,
+      "view": "closest",
+      "zoom": 0.67,
+      "tick": 1800,
+      "bodies": 27,
+      "pictures": 74,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 15,
+        "most": 1,
+        "at": [
+          334,
+          398
+        ],
+        "box": [
+          164,
+          398,
+          1139,
+          1754
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 21,
+        "most": 1,
+        "at": [
+          231,
+          381
+        ],
+        "box": [
+          177,
+          381,
+          1139,
+          1733
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 998,
+        "most": 36,
+        "at": [
+          314,
+          392
+        ],
+        "box": [
+          126,
+          353,
+          1139,
+          1778
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "phoneUpright",
+      "width": 1179,
+      "height": 2556,
+      "view": "widest",
+      "zoom": 1.25,
+      "tick": 1800,
+      "bodies": 27,
+      "pictures": 189,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 29,
+        "most": 1,
+        "at": [
+          336,
+          418
+        ],
+        "box": [
+          336,
+          418,
+          1140,
+          1919
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 22,
+        "most": 1,
+        "at": [
+          323,
+          397
+        ],
+        "box": [
+          323,
+          397,
+          491,
+          994
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 368,
+        "most": 29,
+        "at": [
+          499,
+          905
+        ],
+        "box": [
+          308,
+          54,
+          1145,
+          1924
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "phoneSideways",
+      "width": 2556,
+      "height": 1179,
+      "view": "closest",
+      "zoom": 0.67,
+      "tick": 1800,
+      "bodies": 27,
+      "pictures": 73,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 16,
+        "most": 1,
+        "at": [
+          1052,
+          10
+        ],
+        "box": [
+          837,
+          10,
+          1121,
+          234
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 16,
+        "most": 1,
+        "at": [
+          986,
+          17
+        ],
+        "box": [
+          830,
+          17,
+          1077,
+          142
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 578,
+        "most": 48,
+        "at": [
+          1034,
+          35
+        ],
+        "box": [
+          811,
+          8,
+          1414,
+          741
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "phoneSideways",
+      "width": 2556,
+      "height": 1179,
+      "view": "widest",
+      "zoom": 1.25,
+      "tick": 1800,
+      "bodies": 27,
+      "pictures": 163,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 56,
+        "most": 1,
+        "at": [
+          979,
+          101
+        ],
+        "box": [
+          971,
+          101,
+          1186,
+          339
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 49,
+        "most": 1,
+        "at": [
+          969,
+          104
+        ],
+        "box": [
+          969,
+          104,
+          1186,
+          339
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 303,
+        "most": 54,
+        "at": [
+          1147,
+          292
+        ],
+        "box": [
+          967,
+          98,
+          1351,
+          667
+        ]
+      },
+      "ok": true
+    }
+  ],
+  "whole": true
+}

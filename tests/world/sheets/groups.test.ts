@@ -6,6 +6,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
+import { FURTHER_PICTURE, bodyLook, tougherFromLevel } from '../../../src/scenes/level/kinds';
+import { buildData, parseLevelId } from '../../../src/sim/contract/index';
+import { levelBodies } from '../../../src/sim/director/index';
 import { eliteSlotBodies } from '../../../src/sim/director/plan';
 import { PAINTED, bodyLines } from '../../../src/world/bodies/index';
 import { ASK_AGAIN_AFTER, SHARED, askedLate, frameInfo, install, leave, lookFor } from '../../../src/world/index';
@@ -13,7 +16,7 @@ import { groupsOf, levelAfter, levelOf, needsOf, slotBodies } from '../../../src
 import { holdSide, loadPack } from '../../../src/world/sheets/load';
 import { framesOfGroup, groupOfLine, groupOfPart, type PackJson } from '../../../src/world/sheets/pack';
 import { ROOT, buildAll, groupOf } from '../../../pipeline/art/pack.mjs';
-import { FILE as LEVELS_FILE, tableOf } from '../../../pipeline/art/dev/levels.mjs';
+import { FILE as LEVELS_FILE, shownOf, tableOf } from '../../../pipeline/art/dev/levels.mjs';
 
 /**
  * The time limit of every test of this file, a named number of its own (the lead's rule of
@@ -161,6 +164,41 @@ describe('what a level shows, read from the made data', () => {
     expect(groupsOf(json, LAND)).toBeNull();
     expect(groupsOf(shared as unknown as PackJson, FIRST_LEVEL)).toBeNull();
   });
+
+  it('joins the groups of the bodies its caller says the level can show, and takes nothing away by the list', () => {
+    const json = land as unknown as PackJson;
+    // none and an empty list: the level's own
+    expect(groupsOf(json, FIRST_LEVEL, null)).toEqual(['first']);
+    expect(groupsOf(json, FIRST_LEVEL, [])).toEqual(['first']);
+    // a body the level's own readings do not name stands with the level, in the pack's order of its looks
+    expect(groupsOf(json, FIRST_LEVEL, [{ look: LATER, form: 'regular' }])).toEqual(['first', 'later']);
+    expect(groupsOf(json, FIRST_LEVEL, [{ look: LATER, form: 'regular', picture: undefined }, { look: FIRST, form: 'regular' }])).toEqual(['first', 'later']);
+    // a form the pack names no row of wears the look's regular row (groupOfLine's rule): an event's body, a helper
+    expect(groupsOf(json, FIRST_LEVEL, [{ look: LATER, form: 'event' }])).toEqual(['first', 'later']);
+    expect(groupOfLine(json, 'enemy', LATER, 'event')).toBe('later');
+    // a look the pack does not hold loads nothing: the scene lays its stand-in
+    expect(groupsOf(json, FIRST_LEVEL, [{ look: 'enemy_no_such_body', form: 'regular' }])).toEqual(['first']);
+    // a list never makes a level lighter than its own readings
+    expect(groupsOf(json, LATER_LEVEL, [{ look: FIRST, form: 'regular' }])).toEqual(['first', 'later']);
+    // where the level or the pack names none, the pack is whole as before
+    expect(groupsOf(json, LAND, [{ look: LATER, form: 'regular' }])).toBeNull();
+    expect(groupsOf(shared as unknown as PackJson, FIRST_LEVEL, [{ look: LATER, form: 'regular' }])).toBeNull();
+  });
+
+  it('takes the picture a shown body says: its own row where the pack holds one, the first where it holds none', () => {
+    const tougher = { ...look(FIRST, 'tough'), picture: 2 };
+    const json = {
+      ...land, looks: [look(FIRST, 'first'), tougher, look(LATER, 'later')],
+      groups: { ...land.groups, tough: { parts: ['tough'], sheets: [3], memoryBytes: BYTES } },
+    } as unknown as PackJson;
+    // LATER's level is before the tougher tier: the level's own need is the first picture
+    expect(groupsOf(json, FIRST_LEVEL)).toEqual(['first']);
+    expect(groupsOf(json, FIRST_LEVEL, [{ look: FIRST, form: 'regular', picture: 2 }])).toEqual(['first', 'tough']);
+    // absent is the first picture
+    expect(groupsOf(json, FIRST_LEVEL, [{ look: FIRST, form: 'regular' }])).toEqual(['first']);
+    // a body with no row of the picture said wears its first
+    expect(groupsOf(json, FIRST_LEVEL, [{ look: LATER, form: 'regular', picture: 2 }])).toEqual(['first', 'later']);
+  });
 });
 
 describe('a regular\'s tougher form (the plan\'s tier from the setting tier2_from_level)', () => {
@@ -233,7 +271,24 @@ describe('the table of what each level loads (pipeline/art/LEVELS.tsv)', () => {
   it('is the one the packs on disk and the made data give today', () => {
     const list = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
     const packs = list.map((name) => join(ROOT, 'public/assets', name, 'pack.json')).filter((f) => existsSync(f)).map((f) => JSON.parse(readFileSync(f, 'utf8')) as PackJson);
-    expect(readFileSync(join(ROOT, LEVELS_FILE), 'utf8'), 'Run: node pipeline/art/dev/levels.mjs --write').toBe(tableOf(packs, levels, groupsOf));
+    // with the bodies the scene says a level can show, as the door joins them (levels.mjs, shownOf)
+    const shown = shownOf({ sim: { levelBodies }, contract: { buildData, parseLevelId }, kinds: { bodyLook, FURTHER_PICTURE, tougherFromLevel } });
+    expect(readFileSync(join(ROOT, LEVELS_FILE), 'utf8'), 'Run: node pipeline/art/dev/levels.mjs --write').toBe(tableOf(packs, levels, groupsOf, shown));
+  });
+
+  it('reads the bodies a level can show as the director bears them: a row a body and form, the further picture for a regular of the tougher tier alone', () => {
+    const shown = shownOf({ sim: { levelBodies }, contract: { buildData, parseLevelId }, kinds: { bodyLook, FURTHER_PICTURE, tougherFromLevel } });
+    const data = buildData();
+    const from = tougherFromLevel();
+    for (const land of levels) {
+      for (const row of land.levels) {
+        const level = `${land.code}.${row.level}`;
+        const bodies = levelBodies(data, data.level(level as Parameters<typeof data.level>[0]));
+        const rows = shown(level) as { look: string; form: string; picture: number | undefined }[];
+        expect(rows.map((r) => `${r.look} ${r.form}`), level).toEqual(bodies.map((b) => `${bodyLook(b.body).id} ${b.form}`));
+        for (const r of rows) expect(r.picture, `${level} ${r.look} ${r.form}`).toBe(r.form === 'regular' && row.level >= from ? FURTHER_PICTURE : undefined);
+      }
+    }
   });
 });
 
@@ -304,6 +359,24 @@ describe('the door: a level loads its own groups', () => {
     expect(frameInfo('first/one')).not.toBeNull();
     // a frame is known only while its sheet can be drawn
     expect(frameInfo('later/one')).toBeNull();
+  });
+
+  it('loads at the level\'s start the group of a body its caller says the level can show, and lets it go at a level entered without it', async () => {
+    page();
+    const door = install('/d/', [SHARED, 'la1']);
+    await expect(door.enter(FIRST_LEVEL, [{ look: LATER, form: 'event' }])).resolves.toBe(true);
+    expect(loaded).toEqual(['/d/common/common-0.webp', '/d/la1/land-0.webp', '/d/la1/land-1.webp', '/d/la1/land-2.webp']);
+    expect(frameInfo('later/one')).not.toBeNull();
+    expect(door.faults()).toEqual([]);
+    // the same level and list again asks for nothing
+    const files = [...loaded];
+    await expect(door.enter(FIRST_LEVEL, [{ look: LATER, form: 'event' }])).resolves.toBe(true);
+    expect(loaded).toEqual(files);
+    // the level without the list: its own groups, the other is let go
+    await expect(door.enter(FIRST_LEVEL)).resolves.toBe(true);
+    expect(loaded).toEqual(files);
+    expect(frameInfo('later/one')).toBeNull();
+    expect(frameInfo('first/one')).not.toBeNull();
   });
 
   it('loads nothing anew for the same level again', async () => {

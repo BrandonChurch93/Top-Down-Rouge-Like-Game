@@ -3,6 +3,128 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 47, A LORD'S SOLID PROP SAYS WHAT IT IS: Barrier.what 'pikes' (T49). Branch agent/lords-what, ONE child of the T49 rides head a3db6945 (which holds main c2535c66, T48, and LORD 46 c15e5d3f)
+
+Written 2:44 PM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 2:39 PM MT): "YES, Barrier.what pikes said in the
+lords raise, red first, ONE child on a3db6945; it writes a word into the state, so say in the hand-in by a test
+which rides it moves (the stored ten and the judged six are all LA1.1: none should)".
+
+- THE CHANGE: src/sim/boss/lords/frame.ts alone (10 lines in, 2 out by git's count: the import of the type and the ask, a line each, and the name with its words). The
+  ask of a solid prop's raise (standProp) now says `what`, the word of the contract for a lord's solid prop
+  (types.ts, BARRIER_WHATS: "'pikes', a lord's solid prop (ENEMIES-lords.md l.87)"), held by ONE name of the
+  frame, SOLID_PROP. The field copies it onto the barrier and tells it at the barrier's end. Nothing of the field,
+  of the contract or of a card is touched; no number typed.
+  PICK (ENEMIES-lords.md l.87, the one solid prop a lord stands today is V3's pike rows; BARRIER_WHATS has one
+  word for "a lord's solid prop"): the frame says the one word for every solid prop, not a word a card. A second
+  kind of solid prop of a lord wants a second word of the contract first. To undo: a `what` on LordProp.
+- RED FIRST (MEASURED): tests/sim/boss/lords/pikes-what.test.ts, six clauses, one test each, on a3db6945 before
+  the change: 5 failed, 1 passed (clause 6 speaks of the stored rides and held before, as it must). After it:
+  6 passed. The failures before: clauses 1 and 3 "expected [ undefined, undefined ] to deeply equal
+  [ 'pikes', 'pikes' ]"; clause 2 the barrier matched no `what`; clauses 4 and 5 the event barrierEnded matched no
+  `what`.
+  ONE LINE OF MY OWN TEST MOVED BEFORE THE RED WAS READ, said here: clause 6 first read the lord's mark off
+  `data.level(...)`, whose type carries no `lord` (tsc said so, TS2339); it now reads the plan's own table
+  (`data.tables.levels`, the row helpers.ts lordLevel reads). The red was run again after it: 5 failed, 1 passed,
+  the same five.
+- THE SIX CLAUSES: 1 each row's barrier carries the word from the lock and on every tick it stands (the fixture's
+  field); 2 on the real field's raise (field.raise and field.lower laid over the stub's) each row is
+  {class 'barrier', owner 'boss', what 'pikes', from: the lock's tick} and the prop of the lord's view names a
+  barrier that carries the word; 3 the word rides both rows when the tips landed on the knight (one riderHit);
+  4 at the recovery's end two events barrierEnded, one a row, each how 'lowered' and what 'pikes', none before
+  and none after to the next tell; 5 the same at a gate; 6 no stored ride (replays/ and judged/, every .json) starts in a
+  level whose row of the plan's table holds a lord's fight.
+- A READING FOR THE SCENE (MEASURED by clause 4): the rows' own end at the recovery's end is told 'lowered', not
+  'spent'. The frame lowers them itself (sinkProps, the boss's step) before the field's own step would spend
+  them at `until`; sinkProps says no word of its own, so the field tells 'lowered'. A picture that sinks the pikes
+  reads how 'lowered' with what 'pikes'.
+- WHICH RIDES IT MOVES. The word is written into state.field.barriers only by standProp, which only a lord's card
+  calls (STATED by reading: `rg standProp src` gives one call, vane.ts l.77, beside the word's own line in frame.ts and
+  two comments). Stored rides: MEASURED by clause 6,
+  none of the files of replays/ and judged/ starts in a level with a lord's fight; each is one rider's run of one
+  level (STATED, replays/README.md: "ends in clear" / "ends in death" of level LA1.1). So none of them holds the
+  word. The play of a stored ride in tests/sim/integration/stored-rides.test.ts was SKIPPED in my run by its own
+  skipIf (2 tests, 1 skipped): it proves nothing here and I do not lean on it. The four rides of the lord (LA1.10,
+  LORD_RIDE=all) do hold the rows; their lines are in the mail of the hand-in, set against LORD 46's.
+- MEASURED on the change: tsc 0; the lords folder, the quick list and the barrier files (tests/sim/boss/lords,
+  tests/sim/rider/camera.test.ts, tests/ui/edge-marker.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts,
+  tests/sim/contract/barrier-words.test.ts, tests/sim/contract/world-raised-solid.test.ts,
+  tests/sim/field/barrier-words.test.ts, tests/sim/boss/raised.test.ts, tests/sim/integration/stored-rides.test.ts):
+  85 files, 1446 passed, 12 skipped, 0 failed, 119.07 s.
+- NOT RUN when this block was written: the four rides, the whole `npm test`, `npm run build`. They are run on the
+  committed sha, alone, and said in the mail of the hand-in; this block says none of them.
+
+### After LORD 46's block was written (MEASURED, for the record)
+
+- LORD 46's cure daafff69: the four rides alone, 11:38:54 to 11:51 AM MT: 63 passed, 14 skipped, 768 s. Only the
+  WIDE ride moved against LORD 45 (8 lines of 84): steps 119746 to 119278, dying at 118468 to 118000, dead at
+  118648 to 118180; the three other windows unmoved. UNKNOWN how many V3s landed a ride.
+- The T48 trial 98c31bf0: the four rides alone, 11:58:02 AM to 12:10:57 PM MT: 63 passed, 14 skipped, 773.00 s,
+  exit 0; all 84 lines equal to LORD 45's.
+- The union 0435adce (daafff69 with the trial 98c31bf0; branch agent/lords-pikes-t48): the whole plain `npm test`
+  alone, 12:12:28 to 1:16:35 PM MT: 1375 files; 22368 passed, 6 expected fail, 101 skipped, 15 todo; exit 0; 3847 s.
+- LORD 46 as handed, c15e5d3f (daafff69 merged with main c2535c66): tsc 0; the four rides 1:20:14 to 1:33:28 PM MT:
+  63 passed, 14 skipped, 791.82 s, lines equal to daafff69's; `npm run build` exit 0; the whole plain `npm test`
+  alone, 1:34:23 to 2:38:38 PM MT: 1375 files; 22368 passed, 6 expected fail, 101 skipped, 15 todo; exit 0; 3855 s.
+- The giants painter's line (a lord's body carries Enemy.act): answered by reading at 1:03 PM MT, already built as
+  LORD 45 487ace88, in T48.
+
+## LORD 46, THE PIKE ROWS STAND WHETHER OR NOT THE TIPS LANDED (V3 Pike Wall). Branch agent/lords-pikes, ONE child of LORD 45 487ace88 (which is ONE child of main 1fe21cdc, T47)
+
+Written 11:38 AM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 9:42 and 10:05 AM MT): "RULED: the rows stand
+whether or not the tips landed; the props are laid from the cards two segments and not from what is left
+unspent. YOURS, red first, ONE child: on a made scene with the knight on a rows spine from the tell: the Heavy
+lands once; both rows stand from the lock to the recoverys end; the segment under the rider is not solid to
+the rider until he has left its footprint once and is solid to him after; every other body is blocked from the
+lock; the moments propsRise and propsSink are said once each." "The second fault (propsRise said on every
+remaining step of the strike and propsSink never) is cured in the same child, with its own clause".
+
+- THE FAULT (MEASURED by the red test below; first MEASURED by the floors builder in a real ride, LA1.10, seed
+  20261202): a tip that landed spent its mark, the frame ended its fellow on the next tick (noteLanded, l.34
+  "one damage event a card"), and V3's strike stood its rows from the marks left unspent: none. No row, no
+  barrier; and since no prop stood, the guard of the moment read an empty list: propsRise on every remaining
+  step of the strike, propsSink never.
+- THE CURE: src/sim/boss/lords/vane.ts alone (24 lines in, 15 out). The card's two segments are reckoned by ONE
+  word, `rows(ring)` (where each begins, its aim, its length: the PICK of l.85 and l.91 moved with it, word
+  for word), which the tell lays its two lanes from and the strike stands its two rows from (geometry.ts `lane`,
+  the very shape layLane gives the hazard). A mark that still stands at the lock is ended as before. Nothing
+  of frame.ts, of the field or of the rider is touched; no number typed (gap, width, times: the plan's lines).
+- RED FIRST (MEASURED): tests/sim/boss/lords/vane-pikes-after-hit.test.ts, six clauses, one test each, on LORD 45
+  487ace88 before the change: 5 failed, 1 passed (clause 1, the Heavy lands once, held before: it is the frame's
+  own). After it: 6 passed. The failures before: clauses 2, 3, 4 "expected [] to have a length of 2"; clause 5
+  propsRise said 9 times where 1 is asked; clause 6 said 2 times one step after the lock.
+  ONE LINE OF MY OWN TEST MOVED BETWEEN THE RED AND THE GREEN, said here: clause 3 first asked the step
+  `recovery` four ticks after the lock, where the strike still runs (the strike is longer than that); it now
+  asks the card V3, the step strike or recovery and two rows standing. The red was run again on the old source
+  with the test as it is handed in: the same 5 failed, 1 passed.
+- THE SCENE: lordFixture with the real rider (his step 10), the field's own raise and lower laid over the stub's
+  (the stub notes nobody as passing) and the field's own barriersStep after each tick. The knight is put on a
+  row's spine at the tell's first tick and stands (the fixture runs no rider.move).
+  Clause 2 holds the rows against a twin with the knight in the clean middle: the same shapes, the same from
+  and until, the same solids, tick for tick; and each row equals the mark the tell drew.
+  Clause 3 reads Barrier.passing (RIDER_PASSING on the row he is under and not on the other; kept while he
+  stays; gone one step after he stands clear; not written again when he comes under it once more) and that his
+  place is then not free among the solids that do not pass him. He is not moved at the lock (his place the same).
+  Clause 4, as ruled at 10:05 AM: a body OUTSIDE the footprint at the lock (in the clean middle); both rows in
+  solidsOf, stopping the ground; nobody but the knight in any `passing`; the knight's place and its mirror on
+  the other row not free to that body on every tick to the recovery's end.
+- NOT TESTED HERE, said: the rider's own ground step against the row (rider.move is not run in this fixture;
+  that he passes a barrier that names him and is stopped by one that does not is the rider's own code and
+  tests, src/sim/rider/stand.ts `passed`: STATED by reading); a foe that lies IN the footprint at the raise
+  (noted as passing as the field has it: the lead's ruling, the field's own test); the picture of the rows.
+- MEASURED on the child before it was pushed: tsc --noEmit 0; the lords' folder with the quick list (camera,
+  edge-marker, engine-math, no-clock): 79 files passed, 1408 passed, 11 skipped, 0 failed, 119.36 s. No expect
+  of another test moved: vane-cards.test.ts and contract3.test.ts (the unhit rows) pass as they stood.
+- NOT RUN at the push: the whole npm test, the build, the four whole rides; they follow, alone, and their lines
+  and every figure of the rides that moves are in my mail.
+- LORD 45 487ace88, MEASURED after its block was written (they are not in that block): whole plain npm test
+  alone, 10:09:57 to 11:15:57 AM MT: 1287 files passed; 21105 passed, 6 expected fail, 90 skipped, 16 todo; exit
+  0; 3957 s; build exit 0. LORD_RIDE=all alone, 11:16:27 to 11:29:53 AM MT: 63 passed, 14 skipped, 797.41 s,
+  exit 0; no figure of the four rides moved against T47's head e540cad4. Taken for T48 by the lead at 11:31 AM.
+- A READING FOR LATER, not built (the giants painter's note of 9:36 AM: no count of tell keys with a ceiling of
+  its own): src/sim/boss/lords/queen.ts l.395, `keyAt`, counts the wind-up's keys by Math.ceil(tellS /
+  tell_key_every_s). UNKNOWN whether a tell of hers is a whole count by the plan and a hair over by the
+  machine: not probed. His word wholeKeys stands in src/world, on a branch, and the sim may not read the world.
+
 ## LORD 45, A LORD'S BODY SAYS WHAT HIS CARD DOES NOW (Enemy.act). Branch agent/lords-act, ONE child of main 1fe21cdc (T47)
 
 Written 10:09 AM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 9:15 and 10:05 AM MT, the bodies builder's ask):
