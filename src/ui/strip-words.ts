@@ -718,16 +718,19 @@ export function canTail(text: string): boolean {
  * The share of a row of the window that must be the lit flat face for the row to count as the face's (the same
  * ruling: "a row counts as the lit flat face when its light is within 4 of the face's own": the seventh
  * reader's y460 at 27 beside 29 to 31 counts, the row at 17 does not). By the readers' rows on the stills of
- * 441a7ebf: a last row of which 0.43 is the face's by the lay's sum counts, one of 0.33 and less does not.
+ * 441a7ebf: a last row of which 0.43 is the face's by the lay's sum counts, one of 0.33 and less does not. MORE
+ * than the share: a row that holds the share itself is no row of the face (the upright phone's "Escaping" on
+ * T52's joined head 797e7172: such a row, light 26 beside the face's 31; the seventh reader's count and the
+ * lead's order of 9:11 AM MT, (a)).
  */
 export const FACE_ROW_SHARE = 0.4;
 
 /**
  * THE ROWS OF A PLATE'S LIT FLAT FACE, WHOLE, as a reader counts them on the still: the first row that is the
- * face's from its top on, and the last row of which `FACE_ROW_SHARE` is the face's.
+ * face's from its top on, and the last row of which more than `FACE_ROW_SHARE` is the face's.
  */
 export function litRows(face: { top: number; foot: number }): { first: number; last: number } {
-  return { first: Math.ceil(face.top - FILL_HAIR_PX), last: Math.floor(face.foot + (1 - FACE_ROW_SHARE)) - 1 };
+  return { first: Math.ceil(face.top - FILL_HAIR_PX), last: Math.ceil(face.foot - FACE_ROW_SHARE - FILL_HAIR_PX) - 1 };
 }
 
 /**
