@@ -417,6 +417,10 @@ function lastDraught(code: string, heading: string): LordCard {
         const h = lay(c, this, funnel(c, axis, hub, rim), strikeAt, of);
         h.own['part'] = i === 0 ? 'first' : 'second';
         h.own['axis'] = axis;
+        // Each funnel is PRINTED, whole, from this tick to its front's last live tick, as A2's fan is (l.28,
+        // l.31; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the front that hurts runs inside it (rush,
+        // above). The word is the contract's of a fan whose front travels inside it: a funnel is a sector.
+        h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
       });
       return of;
     },
