@@ -5,7 +5,7 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
-## KIT 46 OVER T49: THE MERGE OF MAIN bb9f84f150ca31cc1bc0f703a460adb27c46fc08 INTO A CHILD OF THE TAKEN a53b8ec4 (written 8:04 PM MT, Dec 5, 2026); HOLDS MAIN bb9f84f1 (T49); FOR T50; the hand-in is this commit, a child of the merge e28c618d
+## KIT 46 OVER T49: THE MERGE OF MAIN bb9f84f150ca31cc1bc0f703a460adb27c46fc08 INTO A CHILD OF THE TAKEN a53b8ec4 (written 8:03 PM MT, Dec 5, 2026); HOLDS MAIN bb9f84f1 (T49); FOR T50; the hand-in is this commit, a child of the merge e28c618d
 
 FIRST: no test of `npm test` holds the base's table; `node pipeline/art/ui_kit.base_table.mjs --check` was run on this tree after the remake (in the 18 checks): "base table: 119 files, 59900752 bytes loaded, whole".
 
