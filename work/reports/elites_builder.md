@@ -2,6 +2,24 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## After the measure for D, Dec 6, 2026, 1:30 PM MT: what "the overlay" is; his sha and mine merged in scratch
+
+THE OVERLAY (the lead's word of 1:29 PM, so that no reader takes it for a red of the tree): it is an edit of
+src/data/settings.json in the WORKING TREE only, the block "field_zoom_start": "raw": "0.75" turned to "1.00" and
+"value": 0.75 turned to 1. It is laid by whoever runs the measure (here by me, by a small python edit, for the lead's
+closer-view rule that every test holds at 0.75 and at 1.00), it is committed nowhere, and it is put back after the run
+by `git checkout -- src/data/settings.json`. No commit of any branch holds a view of 1.00. So a red "at 1.00" is a red
+under that edit and not of the tree as committed. KNOWN DIFFERENCE, ruled by the lead at 1:29 PM: under it
+tests/sim/director/walls-ride.test.ts is red on main 7e5612b0 (the stored ride replays/la1-1-death.json, recorded at
+0.75, differs from its first checkpoint: played 4c0af57e54375877, recorded b719109c14486b50); no cure in T53.
+The lead's ruling: 94feaed4 rides T53 in place of c4c42624.
+
+HIS SHA AND MINE TOGETHER, in scratch (git merge --no-commit of 94feaed4 into my head 6d0d332b, code 1ae26082, which
+holds 0a0ed6c9; aborted after, committed nowhere): the merge is clean (no conflict). MEASURED on that tree: npx tsc
+--noEmit 0; tests/sim/enemies/elites + tests/sim/enemies/host-child-class.test.ts at 0.75: 55 files, 2,732 passed,
+0 failed, 1 skipped (44 s). NOT RUN on it: anything else. It is 0a0ed6c9 plus ELITES 47's tests, not 0a0ed6c9 alone.
+
+
 ## A measure for the enemies builder, Dec 6, 2026, 1:28 PM MT: his agent/enemies-t54 at 94feaed4, as it stands (the lead's order of 12:50 PM; mailed 1:28 PM)
 
 His machine was paused; I changed nothing and committed nothing on his branch. Fetched by its full sha with the
