@@ -14,8 +14,9 @@
 // upper studs' foot and its foot from the lower studs' head as they stand, and every row between a row of the kept
 // plate); the words' shape; that each stud's box lies on a stud of the picture and the name's room stands half a
 // stud clear of it; that the kind word's room lies under the name's; and that in every carried layout of the
-// warning, at the scale the one-line plate is drawn at, the name's room is as high as the plate's lines at the
-// name's full size and the kind word's room as high as the kind word's line.
+// warning, at the scale the one-line plate is drawn at, a name on two lines has a room as high as its lines at the
+// name's full size, and the name's lines and the kind word's line, each centred on its room's middle as the reader
+// lays a word, lie inside the picture and one over the other.
 // What a WORD's WIDTH needs (the longest kind word of the data in the kind's room) needs the face: it is held by
 // `python3 assets-src/ui-kit/tall/make.py --check`, which is in the kit's list of checks before every hand-in.
 // No size of the game is typed here: the rooms are read from the register, the lines from the carried layouts.
@@ -181,7 +182,16 @@ describe('the two-line warning plate, the kept plate made taller of its own px, 
     }
   });
 
-  it('gives the name as many lines at its full size as the plate says, and the kind word its line, in every carried layout of the warning at the scale the one-line plate is drawn at', () => {
+  // CHANGED WITH THE PIECE, said in its commit: the red test asked the kind word's room as high as the kind word's
+  // line on BOTH plates, and every name's room as high as its lines. MEASURED by tall/make.py on the iPad's
+  // layouts: the one-line plate's kind room is 28.6 units high for a line of 31.5, and no room of that plate can
+  // be as high as both lines in every window (the iPad's two lines are 136.8 px of the picture and its head 9).
+  // The helper's reader does not ask it (his mail of Dec 5, 2026, 8:12 PM MT: "a word on ONE line is judged by its
+  // WIDTH only and centred on its room's middle; a line box taller than its room neither shrinks nor fails ...
+  // Only a word on TWO lines is also fitted to height"). So what is held is what his laying needs: a name on two
+  // lines has a room as high as its lines; and the lines of the name and the line of the kind word, each centred
+  // on its room's middle, lie inside the picture, the name's over the kind word's.
+  it('holds a two-line name at its full size in its room, and lays the name\'s lines and the kind word\'s line, each centred on its room, inside the picture and one over the other, in every carried layout of the warning at the scale the one-line plate is drawn at', () => {
     const files = layouts();
     expect(files.length).toBeGreaterThan(0);
     let judged = 0;
@@ -194,13 +204,18 @@ describe('the two-line warning plate, the kept plate made taller of its own px, 
       // Units of the layout to a px of the picture: the plate's box is as high as the one-line plate's picture.
       const s = plate.box[3] / parts[OF]!.size[1];
       const line = name.box[3] / name.lines!;
+      const kindLine = kind.box[3];
       for (const row of [OF, ROW]) {
         const words = parts[row]!.words!;
         const high = parts[row]!.size[1];
         const nameRoom = (high - words.name[1] - words.name[3]) * s;
-        const kindRoom = (high - words.kind[1] - words.kind[3]) * s;
-        expect(nameRoom + ROUNDING, `${file}: ${row}: the name's room ${nameRoom} for ${words.lines} lines of ${line}`).toBeGreaterThanOrEqual(words.lines * line);
-        expect(kindRoom + ROUNDING, `${file}: ${row}: the kind word's room ${kindRoom} for a line of ${kind.box[3]}`).toBeGreaterThanOrEqual(kind.box[3]);
+        if (words.lines > 1) expect(nameRoom + ROUNDING, `${file}: ${row}: the name's room ${nameRoom} for ${words.lines} lines of ${line}`).toBeGreaterThanOrEqual(words.lines * line);
+        const nameMid = ((words.name[1] + high - words.name[3]) / 2) * s;
+        const kindMid = ((words.kind[1] + high - words.kind[3]) / 2) * s;
+        const lines = words.lines * line;
+        expect(nameMid - lines / 2, `${file}: ${row}: the head of the name's lines`).toBeGreaterThanOrEqual(-ROUNDING);
+        expect(nameMid + lines / 2, `${file}: ${row}: the end of the name's lines against the head of the kind word's line`).toBeLessThanOrEqual(kindMid - kindLine / 2 + ROUNDING);
+        expect(kindMid + kindLine / 2, `${file}: ${row}: the end of the kind word's line against the picture's foot`).toBeLessThanOrEqual(high * s + ROUNDING);
         judged++;
       }
     }
