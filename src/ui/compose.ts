@@ -274,6 +274,15 @@ export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; 
   return bands;
 }
 /** A share written as a percent, not a number of the game. */
+/**
+ * What the name of a SAMPLE HIT's pieces begins with: the number and its shade the composing laid on a layout's
+ * stand-in of the field ("damage number 164", "damage number 164 shade"). They are the painting's, not the
+ * run's, and are drawn on no screen (the lead's ruling of Dec 6, 2026, 3:02 AM MT: "the children named "damage
+ * number ..." of a layout's stand-in field are hidden on EVERY screen ... by one rule in one place"). Here and
+ * not in a binder: a screen opened at a fixed moment runs no binder (src/ui/bound.ts). Over a ride the whole
+ * stand-in field is left out (`overScene`), these with it.
+ */
+const SAMPLE_HIT = 'damage number';
 const PER_CENT = 100;
 const COLOUR = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})(?:\s+([\d.]+)%)?$/;
 const OWN_ELLIPSE = /^ellipse\s+([\d.]+)px\s+([\d.]+)px\s+at\s+([\d.]+)px\s+([\d.]+)px$/;
@@ -1273,7 +1282,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const foundFrom = found.length;
     const dim = state !== undefined && DIM_STATES.includes(state);
     const dead = dim ? deadInk(state) : null;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
+    // The sample hits of a made-up field are never drawn (`SAMPLE_HIT`).
+    const madeUpField = top && el.bleed === true && el.dim === undefined && el.children !== undefined;
+    for (const child of el.children ?? []) if (!(madeUpField && child.name.startsWith(SAMPLE_HIT))) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
