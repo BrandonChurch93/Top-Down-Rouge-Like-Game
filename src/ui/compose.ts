@@ -1084,6 +1084,15 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     return inner;
   };
 
+  // THE BAND OF A CUT EDGE FOLLOWS THE SCROLL (`FADE_OF`): a band named for a window of its own list, laid after it, is spent (not drawn) when no row
+  // lies under that window: the window does not scroll (it laid no `Scroll`), or it stands at its end (what is left of its way is under a hair).
+  function spentFade(el: LayoutElement, home: readonly LayoutElement[]): boolean {
+    if (!el.name.endsWith(FADE_OF)) return false;
+    const of = el.name.slice(0, -FADE_OF.length);
+    if (!home.some((other) => other !== el && other.name === of && other.clip === 'y')) return false;
+    const list = scrolls.find((sc) => sc.name === of && sc.place !== true);
+    return list === undefined || list.over - list.at < HAIR;
+  }
   function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null; words: boolean } = { ink: null, label: null, grey: false, piece: null, words: false }): void {
     if (el.hidden === true) return;
     const first = items.length;
@@ -1373,7 +1382,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const dead = dim ? deadInk(state) : null;
     // The sample hits of a made-up field are never drawn (`SAMPLE_HIT`).
     const madeUpField = top && el.bleed === true && el.dim === undefined && el.children !== undefined;
-    for (const child of el.children ?? []) if (!(madeUpField && child.name.startsWith(SAMPLE_HIT))) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
+    for (const child of el.children ?? []) if (!(madeUpField && child.name.startsWith(SAMPLE_HIT)) && !spentFade(child, el.children!)) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
@@ -1485,7 +1494,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     if (el.rotate !== undefined && el.rotate !== 0) tellTurn(items, first, el.rotate, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 });
   }
 
-  for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
+  for (const el of file.elements) if (!spentFade(el, file.elements)) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
   readFaces(items, plainFaces);
   // A stepper at an end: the arrow of that end takes no press (its id ends in the end's name, STEPPER_ENDS).
   const spent = (f: { el: LayoutElement; id: string }): boolean => f.el.role === 'stepper' && ((f.el.at_start === true && f.id.endsWith(`:${STEPPER_ENDS[0]}`)) || (f.el.at_end === true && f.id.endsWith(`:${STEPPER_ENDS[STEPPER_ENDS.length - 1]}`)));
