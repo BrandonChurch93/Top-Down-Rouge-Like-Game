@@ -4,6 +4,51 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 66: THE CURE OF FIVE REDS OF MY TESTS THAT THE SCENE'S WIRING OF paintCut.ring SHOWS ON THE JOINED HEAD (Dec 6, 2026; written 12:10 PM MT, clock read)
+
+Branch `agent/world-marks-vane`, over MARKS 65 bcd43f75 (itself over MARKS 63 25065972, the T53 sha, with
+two sheets and their tool between: no file of the game). The scene builder's mail of 12:02 PM MT: his
+e0eec44b137d0a605861632071aa58b4deca666d (agent/scene-line-wall, over main 7e5612b0 and my 25065972) hands
+`paintCut = { ring }` on the first listing of every mark of the ground that passes a locked ring's face;
+my two ring-fence-wired reds go green on it, and five tests of mine go red, "the cure yours".
+
+- THE RED, MEASURED by me on a scratch join (a local branch of bcd43f75 with origin/agent/scene-line-wall
+  e0eec44b merged in, never pushed, deleted after), 12:03:33 to 12:04:10 PM, the three files alone: 5 failed,
+  8 passed: tests/world/marks/cross-swoop.test.ts 3 ("the Cross Swoop's two lanes stop at the ring wall
+  (MARKS 22)": at the first moment; half way through the first lane's tell; once the second lane fills:
+  "expected 0 to be greater than 0") and tests/world/marks/role-lanes.test.ts 2 ("the Stampede's mark of
+  the Skylord's dives is the card's rectangle grown by the outset (BUILD-36)": S1 Swoop; S4 Cross Swoop: "a
+  place of the card's grown rectangle has no paint"). ring-fence-wired.test.ts 3 of 3 green there.
+- THE CAUSE, both mine, in the tests alone (the painter and the scene do as ruled): each painted the
+  scene's item as listed and called that "the whole mark"; the item as listed carries the ring now, so it
+  is the cut mark already.
+- THE CURE (tests alone; no file of src/): cross-swoop.test.ts `held`: the whole mark is the item bared of
+  the word, the cut one is the bared item with the stand-in's cut, and where the scene hands a word of its
+  own its ring must be the rules' ring (a new line of the law). role-lanes.test.ts `ride`: the row is
+  painted bared of the word: that file asks the card's whole rectangle of the painter; the fence is held
+  by cross-swoop.test.ts and ring-fence-wired.test.ts.
+- MEASURED after, each alone, niced, nothing beside it on my machine:
+  ON THE SCRATCH JOIN (bcd43f75 + scene e0eec44b + this cure): the three files 12:04:25 to 12:05:02: 13
+  passed, 0 failed. My list (tests/world/marks, standins, outside-rides, tests/sim/contract, the scene's
+  aura file, no-clock, engine-math) 12:05:10 to 12:07:07: 151 files, 2,641 passed, 4 failed, 0 skipped: the
+  four of sweep-beam-wired.test.ts (wait the scene's reading of the five words). tsc 0 (12:07:17).
+  ON THIS COMMIT'S OWN TREE (but for this section's lines): the list 12:07:28 to 12:09:18: 151 files, 2,639
+  passed, 6 failed, 0 skipped (the six named: sweep-beam-wired 4, ring-fence-wired 2); tsc 0 (12:09:28).
+- THE LEAD'S LOOK AT MARKS 65 (12:03 PM, the computer page at 60 percent; the upright phone page not looked
+  at): (a) the line alone is enough for the cone: YES; a lane with no word whose last tell step and strike
+  differ by a line alone is a KNOWN LIMIT, judged on a ride; (b) the swept edge waits the BUILT sheet, with
+  his leaning: "the live beam must be the strongest thing in the fan from its first step ... On the BUILT
+  sheet show today beside the edge at two lower strengths; the beam is not brightened beyond its bound."
+  OWED on the BUILT sheet by me: those two lower strengths beside today's.
+- THE CONTRACT BUILDER (12:03 and 12:06 PM): under the new reading the beam turns about the fan's point (a
+  capsule from wide/2 to radius - wide/2 along part.angle, the sides included); it rides a round only with
+  my widened print, until then the lords' F1 keeps the wider cone; inBeamPrint and markPadOf stand at
+  agent/contract-t53 6b6c6664. THIS SHA HOLDS THE OLD READING STILL (the wider cone, as T53's F1): the
+  widened print is the next row and is built over it, red first.
+- NOT RUN: the whole npm test; the build; tests/scenes whole on the join (the scene builder's, MEASURED by
+  him: green); the join with the contract's newest. NOT DONE: the widened print; the BUILT sheet.
+- Free disk 1.4 GB. Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,720 working minutes at 12:10 PM MT.
+
 ## MARKS 65: A MEND OF MARKS 64: THE LANE HAS TWO TELLS, AND THE FULLEST ONE WEARS THE LIVE FILL (Dec 6, 2026; written 12:02 PM MT, clock read)
 
 Branch `agent/world-marks-vane`, over MARKS 64 24fc7fa1 (pushed 11:52 AM, never mailed). A sheet and its
