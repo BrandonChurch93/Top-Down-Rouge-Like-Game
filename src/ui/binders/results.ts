@@ -1,6 +1,7 @@
 // The binder of Victory and Defeat: every line of the results (work/PHASE-1-MAP.md 1.9). See src/ui/bind.ts for a binder's shape.
 import type { State } from '../../sim/contract/index';
 import { stepHz } from '../../sim/contract/ticks';
+import { dataTableIds } from '../../data/index';
 import rules from '../../data/ui/rules.json';
 import { receiptOf } from '../../sim/field/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars, share } from '../bind';
@@ -496,6 +497,18 @@ function totalText(total: number): string {
   return words(key, { n: (Math.floor(whole / (unit / TEN ** after)) / TEN ** after).toFixed(after) });
 }
 
+/**
+ * The mount's row of the list Damage by weapon (the lead's order of Dec 6, 2026, 7:54 AM MT, row (2), and his
+ * ruling of 7:25 AM MT, (a): the row's name "should say it is the mount's"): the words of the data builder's key
+ * with the word of the line's element in its blank, both by their keys. The rules count a mutation line's damage
+ * under an id of its own (src/sim/weapons/frame.ts, mutationId: the line's id after `mutation_`; src/ui/words.ts
+ * reads the same id): the lines are the data's, none typed here.
+ * NOT BUILT HERE: the element's mark in the picture's place (the kit's carry row first; K5 stands till then).
+ */
+const MOUNT_ROW = 'run.result.damage_mount';
+const MOUNT_LINES = dataTableIds('mutations');
+const mountLineOf = (item: string): string | undefined => (ITEM_IDS.has(item) ? undefined : MOUNT_LINES.find((line) => item === `mutation_${line}`));
+
 function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>, like: LayoutFile | null): void {
   const end = state.run.end;
   if (end === null) return;
@@ -545,8 +558,9 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
     const slot = state.build.weapons.find((s) => s.item === item);
     const heldS = slot === undefined ? 0 : (end.tick - slot.since) / stepHz();
     const shown = shownItem(slot ?? { item });
+    const line = mountLineOf(item);
     for (const k of kids(row)) {
-      if (/^damage name /.test(k.name)) setText(k, nameOf(item));
+      if (/^damage name /.test(k.name)) setText(k, line === undefined ? nameOf(item) : words(MOUNT_ROW, { element: words(`card.element.${line}`) }));
       else if (k.text_key === 'run.result.damage_dps') { if (heldS > 0) k.vars = { dps: count(damage / heldS) }; else k.hidden = true; }
       else if (/^damage (?!art |row )/.test(k.name) && k.text !== undefined) setText(k, totalText(damage));
       // PICK (K5, the lead's ruling of Dec 5, 2026, 5:35 AM MT: "On a results row with no picture of its own

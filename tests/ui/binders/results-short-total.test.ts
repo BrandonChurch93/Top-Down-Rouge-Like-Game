@@ -38,37 +38,26 @@ import { needOf, over, panesOf, widths, wordWidth } from '../../../src/ui/own-wo
 import { layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
 import { words } from '../../../src/ui/words';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, FAMILIES, G2_READS_FILES_MS, plain, TEXT_SIZES } from './g2-kit';
+import { carried, FAMILIES, G2_READS_FILES_MS, plain, TEXT_SIZES, TOTAL_FIGURES, TOTAL_SHORT_KEYS, TOTAL_STOP, TOTAL_WHOLE_TO, totalReads } from './g2-kit';
 
 const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 const RATE = 'run.result.damage_dps';
-/** The two keys of addendum 040, the thousands' and the millions', in the order of their size. */
-const SHORT_KEYS = ['run.result.damage_total_k', 'run.result.damage_total_m'];
 const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
 const DIGITS = '0123456789';
-/** Addendum 040: "three figures" (rules 2, 3); a letter stands for three digits; whole "under ten thousand" (rule 4: four digits); "five characters at most" (rule 6); the sign "is a full stop" (rule 5). The form's own, none of the game's. */
-const FIGURES = 3;
-const WHOLE_TO = 4;
+/** Addendum 040's form, as the G2 tests share it (./g2-kit): "three figures", whole to four digits, the full stop, the two keys; "five characters at most" (rule 6). */
+const [FIGURES, WHOLE_TO, STOP, SHORT_KEYS] = [TOTAL_FIGURES, TOTAL_WHOLE_TO, TOTAL_STOP, TOTAL_SHORT_KEYS];
 const MOST_CHARACTERS = 5;
-const STOP = '.';
 /** The longest total the addendum rules ("Rule 3 holds to 999M and nothing is ruled past it"). */
 const MOST_DIGITS = FIGURES * (SHORT_KEYS.length + 1);
 /** The digits of the lists that must not scroll: the model's largest totals are of five and six, and seven is asked. */
 const SCROLL_DIGITS = [WHOLE_TO + 1, WHOLE_TO + 2, WHOLE_TO + 3];
 const RATE_MOST = plain(placeholders.dps!.longest);
 
-/** What a total reads, from the digits of the whole number alone. */
-function reads(total: number): string {
-  const d = String(Math.round(total));
-  if (d.length <= WHOLE_TO) return count(total);
-  const unit = Math.floor((d.length - 1) / FIGURES);
-  const before = d.length - unit * FIGURES;
-  const n = before >= FIGURES ? d.slice(0, before) : `${d.slice(0, before)}${STOP}${d.slice(before, FIGURES)}`;
-  return words(SHORT_KEYS[unit - 1]!, { n });
-}
+/** What a total reads, from the digits of the whole number alone (./g2-kit, totalReads). */
+const reads = totalReads;
 /** The widest digit of an element's face at a file's size. */
 const widest = (el: LayoutElement, file: LayoutFile): string => [...DIGITS].sort((a, b) => wordWidth(el, file, b)! - wordWidth(el, file, a)!)[0]!;
 /** The figure of `digits` digits made of the widest digit of an element's face (a nought never leads). */

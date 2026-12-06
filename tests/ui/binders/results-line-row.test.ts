@@ -25,13 +25,13 @@ import { RIDES_LOOP_MS } from '../fit/patience';
 import { dataTableIds } from '../../../src/data/index';
 import type { State } from '../../../src/sim/contract/index';
 import { mutationId } from '../../../src/sim/weapons/frame';
-import { count, each, kids } from '../../../src/ui/bind';
+import { each, kids } from '../../../src/ui/bind';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import { ITEM_IDS, composedPicture, itemAddress } from '../../../src/ui/item-art';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
 import { layoutsOf } from '../fit/walk';
-import { composedOf } from './g2-kit';
+import { composedOf, totalReads } from './g2-kit';
 
 /** The windows of the showcase (its list holds a note beside them). */
 const WINDOW_NAMES = NAMED.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -109,8 +109,10 @@ function linesOnThePage(core: Core, at: string): { lines: number; taken: number 
       said.push(...page.flatMap((item) => (item.kind === 'text' ? [item.text] : [])));
     }
     for (const i of mine) {
-      expect(said, `${at} ${window}: ${dealt[i]![0]}`).toContain(shownName(dealt[i]![0]));
-      expect(said, `${at} ${window}: ${dealt[i]![0]}`).toContain(count(dealt[i]![1]));
+      // A line's row says that it is the mount's (tests/ui/binders/results-mount-row.test.ts); a total reads as addendum 040 writes it (./g2-kit, totalReads).
+      const line = dataTableIds('mutations').find((id) => mutationId(id) === dealt[i]![0]);
+      expect(said, `${at} ${window}: ${dealt[i]![0]}`).toContain(line === undefined ? shownName(dealt[i]![0]) : words('run.result.damage_mount', { element: words(`card.element.${line}`) }));
+      expect(said, `${at} ${window}: ${dealt[i]![0]}`).toContain(totalReads(dealt[i]![1]));
     }
   }
   return { lines, taken };
@@ -173,14 +175,15 @@ describe('the results: the row of a thing with no picture of its own (K5)', () =
         const was = places[i]!;
         const at = `${name}: row ${i}, ${id}`;
         expect(row.hidden, at).not.toBe(true);
-        expect(damageIn(row)?.text, at).toBe(count(state.stats.damageByWeapon[id]!));
+        expect(damageIn(row)?.text, at).toBe(totalReads(state.stats.damageByWeapon[id]!));
         if (i === 0) {
           expect(picturesIn(row).map((k) => k.picture), at).toEqual(picturesIn(was).map(() => composedPicture(weapon)));
           return;
         }
         lineRows += 1;
         const line = lines[i - 1]!;
-        expect(nameIn(row)?.text, at).toBe(words(`card.element.${line}`));
+        // The row says that it is the mount's (the lead's order of Dec 6, 2026, 7:54 AM MT; tests/ui/binders/results-mount-row.test.ts).
+        expect(nameIn(row)?.text, at).toBe(words('run.result.damage_mount', { element: words(`card.element.${line}`) }));
         // The damage per second is not told of a thing the build holds in no slot: its place shows nothing.
         const perSecond = kids(row).filter((k) => k.text_key !== undefined);
         expect(perSecond.every((k) => k.hidden === true), at).toBe(true);
