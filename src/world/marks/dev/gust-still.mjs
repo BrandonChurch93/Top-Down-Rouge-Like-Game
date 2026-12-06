@@ -30,6 +30,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
+import { toward } from './toward.mjs';
 
 const a = args();
 const cfg = config();
@@ -53,8 +54,26 @@ SHOTS.push(['bare-today-55', { marks: 'live', pack: 'none', share: 0.55 }]);
 SHOTS.push(['near-75', { marks: 'live', pack: 'free', share: 0.75, gust: true, near: true }]);
 SHOTS.push(['near-today-75', { marks: 'live', pack: 'free', share: 0.75, near: true }]);
 
+// THE SETTLE (`--settle`; PICK 58, PICK 60; the lead's ruling of Dec 5, 2026, 12:11 PM MT: "the strikes last
+// tick and every second tick after it to nothing ... In the sheets words: the count of ticks to nothing, and
+// whether any two neighbouring ticks still differ by a step the eye meets"): those shots alone, EVERY TICK
+// from the strike's last to two past the settle's end as the page counts it (roarTicks: the named share of
+// the front's own last step a tick): `settle-NN`, the Roar NN ticks after its strike's last with its front
+// carried on by hand (dev/gust-lay.ts, `past`: the scene's piece is not built), and `floor-NN`, the same tick
+// with nothing handed (the game without the children: the item is listed no more). The sheet shows every
+// second and reads its count and its steps from all of them. The shots are named once the page says the count.
+const SETTLE_PAST_END = 2;
+if (a.settle) SHOTS.length = 0;
+// `--toward <share>`: the land's one dust served at another lift toward white, for a sheet alone (dev/toward.mjs).
+// `--only <shot,shot>`: those shots alone.
+const lift = toward(a.toward);
+if (typeof a.only === 'string') {
+  const only = a.only.split(',');
+  for (const o of only) if (!SHOTS.some((s) => s[0] === o)) { console.error(`gust still: there is no shot "${o}"`); process.exit(1); }
+  SHOTS.splice(0, SHOTS.length, ...SHOTS.filter((s) => only.includes(s[0])));
+}
 const server = await createServer({
-  configFile: false, root: ROOT, logLevel: 'error',
+  configFile: false, root: ROOT, logLevel: 'error', plugins: lift.plugins,
   server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
   optimizeDeps: { entries: ['src/world/marks/dev/pack.html'] },
   cacheDir: at('out/work/marks/.vite-pack'),
@@ -86,10 +105,46 @@ try {
     await page.waitForFunction(() => Boolean(window.packDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the pack page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const world = await page.evaluate(() => ({ shared: window.packDev.shared, land: window.packDev.land, faults: window.packDev.faults() }));
     if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
+    if (a.settle && !a.clip && SHOTS.length === 0) {
+      const { settle } = await page.evaluate(() => window.packDev.roarTicks());
+      for (let n = 0; n <= settle + SETTLE_PAST_END; n++) {
+        const nn = String(n).padStart(2, '0');
+        SHOTS.push([`settle-${nn}`, { marks: 'live', pack: 'free', share: 1, past: n, gust: true }]);
+        SHOTS.push([`floor-${nn}`, { marks: 'live', pack: 'free', share: 1, past: n }]);
+      }
+    }
     for (const land of lands) {
       if (a.clip) {
-        const { hz, tell, strike } = await page.evaluate(() => window.packDev.roarTicks());
+        const { hz, tell, strike, settle, share } = await page.evaluate(() => window.packDev.roarTicks());
         const lead = Math.round(hz / 2);
+        if (a.settle) {
+          // THE SETTLE'S CLIP: the strike's last third, then the front carried on by hand a tick at a time
+          // (by the named share of its own last step; `--carry <share>`: by another, a sheet's question)
+          // until it is past the settle's reach; `--without`: nothing handed after the strike's last tick
+          // (the game without the children); then a quarter second of the floor.
+          const carry = Number(a.carry) > 0 ? Number(a.carry) : share;
+          const after = Math.ceil((settle * share) / carry - 1e-9);
+          const still = Math.round(hz / 4);
+          const from = strike - Math.round(strike / 3);
+          const frames = [];
+          for (let k = from; k <= strike; k++) frames.push({ marks: 'live', pack: 'free', share: k / strike, gust: true });
+          for (let n = 1; n <= after + still; n++) frames.push(a.without || n > after ? { marks: 'live', pack: 'free', share: 1, past: n } : { marks: 'live', pack: 'free', share: 1, past: n, carry, gust: true });
+          const file = `${OUT}/settle-clip-${land}-${name}${a.without ? '-without' : carry === share ? '' : `-carry-${String(a.carry).replace(/[^0-9]/g, '')}`}.mp4`;
+          const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(hz), '-c:v', 'png', '-i', '-', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0:color=black', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', at(file)], { stdio: ['pipe', 'inherit', 'inherit'] });
+          const done = new Promise((yes, no) => { ff.on('close', (code) => (code === 0 ? yes() : no(new Error(`ffmpeg ended with ${code}`)))); ff.on('error', no); });
+          const shas = new Set();
+          for (const ask of frames) {
+            await page.evaluate((q) => window.packDev.load(q), { land, lay: 'gust', ...ask });
+            const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
+            shas.add(createHash('sha256').update(bytes).digest('hex'));
+            if (!ff.stdin.write(bytes)) await new Promise((yes) => ff.stdin.once('drain', yes));
+          }
+          ff.stdin.end();
+          await done;
+          facts.push({ file, land, window: name, width, height, clip: true, settle: true, hz, strikeTicks: strike, from, settleTicks: settle, carry, without: Boolean(a.without), after, still, frames: frames.length, unlike: shas.size });
+          console.log(`gust settle clip: ${file} ${width}x${height}, ${frames.length} pictures at ${hz} a second (${strike - from + 1} of the strike, ${after} after it${a.without ? ' with nothing handed' : ` with the front carried on by ${carry} of its last step`}, ${still} of the floor), ${shas.size} unlike`);
+          continue;
+        }
         const keep = Number(a.keep) > 0 ? Number(a.keep) : 6;
         const frames = [];
         for (let k = lead; k >= 1; k--) frames.push(['tell', { marks: 'tell', pack: 'free', share: Math.max(0, 1 - k / tell), gust: true }]);
@@ -123,7 +178,7 @@ try {
         const handed = (await page.evaluate(() => window.packDev.gustsHanded())) - before;
         // The page hands the gust at each picture it draws where it is asked, and none where it is not.
         if (ask.gust ? handed === 0 : handed !== 0) throw new Error(`${shot}: the page handed ${handed} gusts`);
-        facts.push({ file, land, window: name, width, height, shot, live: ask.marks === 'live', share: ask.share, gust: ask.gust === true, body: ask.nobody !== true, guards: ask.pack !== 'none', near: ask.near === true, enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, middle: loaded.packs[0], rider: loaded.packs[1], banner: loaded.packs[2], wall: loaded.packs[3], guardsAt: loaded.packs.slice(4), handed, bytes: bytes.length, sha256: sha });
+        facts.push({ file, land, window: name, width, height, shot, live: ask.marks === 'live', share: ask.share, past: ask.past ?? 0, gust: ask.gust === true, body: ask.nobody !== true, guards: ask.pack !== 'none', near: ask.near === true, enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, middle: loaded.packs[0], rider: loaded.packs[1], banner: loaded.packs[2], wall: loaded.packs[3], guardsAt: loaded.packs.slice(4), handed, bytes: bytes.length, sha256: sha });
         console.log(`gust still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards (${handed} handed), ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
@@ -133,7 +188,9 @@ try {
     if (errors.length) { failed = true; console.error(`gust still: errors of the page: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/${a.clip ? 'CLIP-FACTS' : 'FACTS'}.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/${a.clip ? 'CLIP-FACTS' : 'FACTS'}.json`), JSON.stringify({ browser: version, drawing, toward: lift.share, stills: facts }, null, 1) + '\n');
+  if (!lift.hit()) { failed = true; console.error('gust still: --toward was asked and the figure was not met in the source served'); }
+  if (lift.share !== null) console.log(`gust still: the land's dust served ${lift.share} toward white (numbers.ts on the disk is untouched)`);
   console.log(`gust still: browser ${version}, drawn in ${drawing}; ${facts.length} stills in ${OUT}/`);
 } catch (e) {
   failed = true;

@@ -31,7 +31,7 @@ import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnde
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, marked } from './reads';
-import { openPack, packMoved, packStep } from './pack';
+import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
 import { onPost, outward, postOf } from './post';
 import type { Post } from './post';
@@ -2030,6 +2030,10 @@ function separate(ctx: Ctx, all: Enemy[]): void {
   const xs = bodies.map((e) => e.pos.x);
   const ys = bodies.map((e) => e.pos.y);
   const rs = bodies.map((e) => e.radius);
+  // Heavy weight pushes light weight, never the other way around (ENEMIES-behaviours.md l.26; the weights are
+  // the pack's, pack.ts): of a pair the lighter body takes the whole parting, the heavier none.
+  const light = oneWeight(ctx);
+  const ws = rs.map((r) => weightOf(light, r));
   const cxs = xs.map((x) => Math.floor(x / cell));
   const cys = ys.map((y) => Math.floor(y / cell));
   const grid = new Map<number, number[]>();
@@ -2063,10 +2067,13 @@ function separate(ctx: Ctx, all: Enemy[]): void {
             dy = 0;
             d = 1;
           }
-          px[i]! -= (dx / d) * half;
-          py[i]! -= (dy / d) * half;
-          px[j]! += (dx / d) * half;
-          py[j]! += (dy / d) * half;
+          // The part of the overlap each takes: half and half for one weight, all of it for the lighter.
+          const mine = ws[i]! === ws[j]! ? half : ws[i]! < ws[j]! ? half + half : 0;
+          const its = half + half - mine;
+          px[i]! -= (dx / d) * mine;
+          py[i]! -= (dy / d) * mine;
+          px[j]! += (dx / d) * its;
+          py[j]! += (dy / d) * its;
         }
       }
     }

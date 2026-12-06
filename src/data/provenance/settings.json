@@ -2173,6 +2173,17 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "chest_flashes_most_per_s": {
+    "file": "kit/addenda/030-the-chests-show.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 6
+    }
+  },
   "chest_gold": {
     "also": [
       {
@@ -2336,6 +2347,17 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "chest_reduce_motion_fade_s": {
+    "file": "kit/addenda/030-the-chests-show.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 6
+    }
   },
   "clear_bonus": {
     "also": [
@@ -5734,6 +5756,94 @@
     "line": 85,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "field_zoom_crowd_hi": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 15,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_crowd_lo": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 14,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_crowd_smooth_s": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 16,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_full_share": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 13,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_hold_s": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_rate_per_s": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 17,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_start": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_start_choices": {
+    "file": "kit/addenda/032-the-start-values-a-ride-may-carry.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 8
+    }
   },
   "first_chest_rank_count": {
     "columns": {

@@ -24,9 +24,22 @@
 //    control and every word: under the lowest thing of the leading button's column; under the lettering; under
 //    the column again at the design box's whole width; beside the wallet; under the rider. First with the rider's
 //    picture kept clear as well, then with the line let over it. Where none holds it the line is not laid.
+// 5. THE FIELD'S VIEW AT A LEVEL'S START (kit/addenda/032; the lead's orders of Dec 5, 2026, 12:51 PM, 1:35 PM and
+//    2:35 PM MT) is the door's one choice: under the line, a caption and the rows of the data's list
+//    `field_zoom_start_choices` (the contract's `fieldZoomChoices`), each a word that takes a press, shown as
+//    hundredths, the row a start that carries none takes marked `(today)`. The door opens with none chosen; a
+//    row pressed is chosen and reads in gold, pressed again it is let go; a row no test has ridden (the field's
+//    rule builder's one fact, src/sim/rider/field-zoom-ridden.ts `fieldZoomRidden`) is dim and takes no press.
+//    PICKS: (a) the words are words alone, of the kit's own text styles, on no plate (no new form is drawn);
+//    (b) the choice is laid as one block under the line where that holds it, else in the first of the line's
+//    bands that does, and where none holds it it is not laid (the line stands without it); (c) a Restart from Pause is a start, and carries what the
+//    door says at that press (rule 4: "every level started in that copy carries it").
 // 4. WHAT A LEVEL LOOKS LIKE is not changed: the lane's seals, its fog and the knight stand as the account has
 //    them (a level past the one to win next keeps its locked seal), and START answers on every one of them.
 import rules from '../data/ui/rules.json';
+import { buildData, fieldZoomChoices, fieldZoomStart } from '../sim/contract/index';
+import type { RunStart, SimData } from '../sim/contract/index';
+import { fieldZoomRidden } from '../sim/rider/field-zoom-ridden';
 import { OPENS } from '../ui/binders/g2/deeds';
 import * as land from '../ui/binders/land_view';
 import * as title from '../ui/binders/title';
@@ -55,6 +68,39 @@ export const REVIEW_NAME = 'review line (the review door of the play copy, src/a
 /** The name of the borrowed button. */
 export const REVIEW_MAIN = 'MAIN MENU (the review door)';
 
+/** The name of the caption of the door's choice: a built game that holds this name holds the choice. */
+export const ZOOM_CAPTION_NAME = 'field view caption (the review door of the play copy, src/app/review-door.ts)';
+/** The words of the caption (addendum 032, rule 8: the review copy's alone, no row of the plan's text), and what follows them. */
+export const ZOOM_CAPTION = 'Field view at a level start';
+export const ZOOM_NONE_CHOSEN = 'none chosen';
+export const ZOOM_CHOSEN = 'chosen';
+/** The mark of the row a start that carries none takes (rule 8: "with today's marked"). */
+export const ZOOM_TODAY = '(today)';
+/** The control of a row of the list, by its place in the list. */
+export const zoomControl = (row: number): string => `review.field_zoom.${row}`;
+/** The name of a row's element. */
+export const zoomName = (row: number): string => `field view ${row} (the review door)`;
+const HUNDREDTHS = 100; // a unit: a share is shown as hundredths (rule 8)
+/** A row as the door shows it: its hundredths, and the mark where it is the row a start that carries none takes. */
+export const zoomLabel = (value: number, today: number): string => `${Math.round(value * HUNDREDTHS)}${value === today ? ` ${ZOOM_TODAY}` : ''}`;
+/** The caption as it reads with a row chosen, or with none. */
+export const zoomCaption = (chosen: number | null): string =>
+  `${ZOOM_CAPTION}: ${chosen === null ? ZOOM_NONE_CHOSEN : `${Math.round(chosen * HUNDREDTHS)} ${ZOOM_CHOSEN}`}`;
+/** The styles of the choice's words (src/data/ui/styles.json): a row, the row chosen, a row not ridden. */
+const ZOOM_STYLE = { row: 'small', chosen: 'small_gold', unridden: 'small_dim' } as const;
+
+/** The choice as the door lays it. */
+interface Zoom {
+  /** The rows of the data's list, in its order. */
+  readonly rows: readonly number[];
+  /** The rows a test has ridden. */
+  readonly ridden: readonly number[];
+  /** The row a start that carries none takes. */
+  readonly today: number;
+  /** The row chosen; null while none is. */
+  readonly chosen: number | null;
+}
+
 export interface ReviewDoor {
   /** The lands held open, by their numbers. */
   readonly lands: readonly number[];
@@ -66,11 +112,18 @@ export interface ReviewDoor {
    * The file given is not changed: the answer is a copy where anything was laid.
    */
   lay(file: LayoutFile, screen: { id: string; moment?: string | null }, sibling: (moment: string) => LayoutFile | null): LayoutFile;
+  /** The field's view at a level's start as chosen on the door (addendum 032): a row of the data's list; null while none is chosen. */
+  fieldZoom(): number | null;
+  /**
+   * A start made by this copy, before the ride begins (rule 4): it carries the row chosen
+   * (`RunStart.fieldZoomStart`), and none where none is chosen. Nothing else of the start is touched.
+   */
+  atStart(start: RunStart): void;
 }
 
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 type Box = readonly [number, number, number, number];
-const shapes = rules.shapes as unknown as Record<string, { gap_min: number; label_min: number }>;
+const shapes = rules.shapes as unknown as Record<string, { gap_min: number; label_min: number; sizes: { chip: { h: number; min_w: number } } }>;
 const FLOATS = rules.floating_parts as readonly string[];
 const boxOf = (el: LayoutElement): Box => el.box as unknown as Box;
 const hits = (a: Box, b: Box): boolean => a[X] < b[X] + b[W] && b[X] < a[X] + a[W] && a[Y] < b[Y] + b[H] && b[Y] < a[Y] + a[H];
@@ -131,22 +184,15 @@ function withMain(file: LayoutFile, moment: string | null | undefined, sibling: 
   return { ...file, elements: laidIn(file.elements, main, ride) };
 }
 
-/** The Title or Main with the line (pick 3); the same file where no band holds it, or the widths' table has not come. */
-function withLine(file: LayoutFile): LayoutFile {
-  const all = things(file.elements);
+/**
+ * The bands a new piece of the door may stand in (pick 3), in their order: where each begins and how wide it is.
+ * Null where the screen has no leading button.
+ */
+function bandsOf(file: LayoutFile, all: readonly LayoutElement[]): { x: number; y: number; width: number }[] | null {
   const lead = all.find(leads);
-  if (lead === undefined) return file;
-  const shape = shapes[file.shape]!;
-  const gap = shape.gap_min;
+  if (lead === undefined) return null;
+  const gap = shapes[file.shape]!.gap_min;
   const d = designBox(file.shape);
-  const said = hasWords(REVIEW_LINE) ? { text_key: REVIEW_LINE } : { text: REVIEW_LINE_STAND_IN };
-  const el = (x: number, y: number, width: number): LayoutElement | null => {
-    if (!(width > 0)) return null;
-    const made: LayoutElement = { name: REVIEW_NAME, box: [x, y, width, 0], style: 'small', size: shape.label_min, scales: true, ...said };
-    const need = needOf(made, file);
-    if (need === null) return null;
-    return { ...made, box: [x, y, width, need.height], lines: need.lines };
-  };
   const at = boxOf(lead);
   const column = all.filter((e) => !isPicture(e) && boxOf(e)[X] < at[X] + at[W] && at[X] < boxOf(e)[X] + boxOf(e)[W]);
   const low = Math.max(...column.map((e) => boxOf(e)[Y] + boxOf(e)[H]));
@@ -154,43 +200,128 @@ function withLine(file: LayoutFile): LayoutFile {
   const word = all.find((e) => e.name === 'lettering word');
   const wallet = all.find((e) => e.name === 'wallet');
   const rider = all.find(isPicture);
-  const bands: (() => LayoutElement | null)[] = [
-    () => el(at[X], low + gap, at[W]),
-    () => (lettering === undefined || word === undefined ? null : el(boxOf(word)[X], boxOf(lettering)[Y] + boxOf(lettering)[H] + gap, boxOf(word)[W])),
-    () => el(at[X], low + gap, d.x + d.width - at[X]),
-    () => {
+  const bands: ({ x: number; y: number; width: number } | null)[] = [
+    { x: at[X], y: low + gap, width: at[W] },
+    lettering === undefined || word === undefined ? null : { x: boxOf(word)[X], y: boxOf(lettering)[Y] + boxOf(lettering)[H] + gap, width: boxOf(word)[W] },
+    { x: at[X], y: low + gap, width: d.x + d.width - at[X] },
+    ((): { x: number; y: number; width: number } | null => {
       if (wallet === undefined) return null;
       const w = boxOf(wallet);
       const beside = all.filter((e) => !isPicture(e) && boxOf(e)[X] < w[X] && boxOf(e)[Y] < w[Y] + w[H] && w[Y] < boxOf(e)[Y] + boxOf(e)[H]);
       const left = Math.max(d.x - gap, ...beside.map((e) => boxOf(e)[X] + boxOf(e)[W])) + gap;
-      return el(left, w[Y], w[X] - gap - left);
-    },
-    () => (rider === undefined ? null : el(boxOf(rider)[X], boxOf(rider)[Y] + boxOf(rider)[H] + gap, boxOf(rider)[W])),
+      return { x: left, y: w[Y], width: w[X] - gap - left };
+    })(),
+    rider === undefined ? null : { x: boxOf(rider)[X], y: boxOf(rider)[Y] + boxOf(rider)[H] + gap, width: boxOf(rider)[W] },
   ];
+  return bands.filter((b) => b !== null && b.width > 0) as { x: number; y: number; width: number }[];
+}
+
+/**
+ * A file with the pieces `make` gives for the first band that holds them: inside the design box and on no thing
+ * of the screen, first with the rider's picture kept clear as well, then with the pieces let over it. The same
+ * file where no band holds them.
+ */
+function placed(file: LayoutFile, make: (x: number, y: number, width: number) => LayoutElement[] | null, under?: LayoutElement): LayoutFile {
+  const all = things(file.elements);
+  const own = bandsOf(file, all);
+  if (own === null) return file;
+  // `under`: a piece the door laid before; the first band is the one under it by the kit's least gap, as wide as it.
+  const bands = under === undefined ? own : [{ x: boxOf(under)[X], y: boxOf(under)[Y] + boxOf(under)[H] + shapes[file.shape]!.gap_min, width: boxOf(under)[W] }, ...own];
   for (const overPicture of [false, true]) {
     for (const band of bands) {
-      const line = band();
-      if (line === null || !inside(boxOf(line), file.shape)) continue;
-      if (all.some((e) => (!overPicture || !isPicture(e)) && hits(boxOf(line), boxOf(e)))) continue;
-      return { ...file, elements: laidIn(file.elements, line) };
+      const pieces = make(band.x, band.y, band.width);
+      if (pieces === null || pieces.some((p) => !inside(boxOf(p), file.shape))) continue;
+      if (pieces.some((p) => all.some((e) => (!overPicture || !isPicture(e)) && hits(boxOf(p), boxOf(e))))) continue;
+      return { ...file, elements: pieces.reduce((els, p) => laidIn(els, p), file.elements) };
     }
   }
   return file;
 }
 
-/** The door. `packs` is the list of the packs that lie beside the page; by default the game's own. */
-export function reviewDoor(packs: readonly string[] = PACKS): ReviewDoor {
+/** A line of small words as wide as given, as high as its words need; null where the widths' table has not come. */
+function wordsAt(file: LayoutFile, name: string, said: { text_key: string } | { text: string }, style: string, x: number, y: number, width: number): LayoutElement | null {
+  if (!(width > 0)) return null;
+  const made: LayoutElement = { name, box: [x, y, width, 0], style, size: shapes[file.shape]!.label_min, scales: true, ...said };
+  const need = needOf(made, file);
+  if (need === null) return null;
+  return { ...made, box: [x, y, width, need.height], lines: need.lines };
+}
+
+/** The Title or Main with the line (pick 3); the same file where no band holds it, or the widths' table has not come. */
+function withLine(file: LayoutFile): LayoutFile {
+  const said = hasWords(REVIEW_LINE) ? { text_key: REVIEW_LINE } : { text: REVIEW_LINE_STAND_IN };
+  return placed(file, (x, y, width) => {
+    const line = wordsAt(file, REVIEW_NAME, said, 'small', x, y, width);
+    return line === null ? null : [line];
+  });
+}
+
+/**
+ * The Title or Main with the door's choice (pick 5): the caption, and under it by the kit's least gap the rows
+ * of the list side by side, each as wide as the others and as high as a chip of the family, its words on one
+ * line. The same file where the data holds no list, or no band holds the block.
+ */
+function withChoice(file: LayoutFile, zoom: Zoom): LayoutFile {
+  if (zoom.rows.length === 0) return file;
+  const shape = shapes[file.shape]!;
+  const gap = shape.gap_min;
+  return placed(file, (x, y, width) => {
+    const caption = wordsAt(file, ZOOM_CAPTION_NAME, { text: zoomCaption(zoom.chosen) }, ZOOM_STYLE.row, x, y, width);
+    if (caption === null) return null;
+    const each = (width - gap * (zoom.rows.length - 1)) / zoom.rows.length;
+    if (each < shape.sizes.chip.min_w) return null;
+    const top = y + boxOf(caption)[H] + gap;
+    const rows: LayoutElement[] = [];
+    for (const [i, value] of zoom.rows.entries()) {
+      const ridden = zoom.ridden.includes(value);
+      const style = !ridden ? ZOOM_STYLE.unridden : value === zoom.chosen ? ZOOM_STYLE.chosen : ZOOM_STYLE.row;
+      const row: LayoutElement = {
+        name: zoomName(i), role: 'chip', control: zoomControl(i), box: [x + i * (each + gap), top, each, shape.sizes.chip.h],
+        style, size: shape.label_min, scales: true, text: zoomLabel(value, zoom.today), ...(ridden ? {} : { off: true }),
+      };
+      if (needOf(row, file)?.lines !== 1) return null;
+      rows.push(row);
+    }
+    return [caption, ...rows];
+  }, file.elements.find((el) => el.name === REVIEW_NAME));
+}
+
+/** The door. `packs` is the list of the packs that lie beside the page, `data` the rules' data; by default the game's own. */
+export function reviewDoor(packs: readonly string[] = PACKS, data: SimData = buildData()): ReviewDoor {
+  // The door's one choice (pick 5), kept here with the door and nowhere else (addendum 032, rule 5: "no part of
+  // the account's record"). No row is typed: the list, the row of today and the rows ridden are read.
+  const rows = fieldZoomChoices(data);
+  const ridden = fieldZoomRidden(data);
+  const today = fieldZoomStart({} as RunStart, data);
+  let chosen: number | null = null;
+  /** A row pressed: chosen, or let go where it was the one chosen; null where the control is no row that takes a press. */
+  const pressed = (control: string): boolean | null => {
+    const row = rows.findIndex((_, i) => zoomControl(i) === control);
+    if (row < 0) return null;
+    const value = rows[row]!;
+    if (!ridden.includes(value)) return false;
+    chosen = chosen === value ? null : value;
+    return true;
+  };
+  /** A screen's own presses, and before them the rows of the choice: the screen stays and is laid anew. */
+  const chooses = (press: RoadScreen['press']): RoadScreen['press'] => (view, control, where) => {
+    const took = pressed(control);
+    // The view is handed on as a copy: a press that hands on the very view moved nothing (src/app/core.ts `take`).
+    return took === null ? press(view, control, where) : took ? { kind: 'stay', view: { ...(view as object) } } : null;
+  };
   const loaded = map.LANDS.filter((l) => packs.includes(packOf(l.code)));
   const lands = loaded.map((l) => l.number);
   const codes = loaded.map((l) => l.code);
-  const own = { title: ROADS['title']!, map: ROADS['world_map']!, land: ROADS['land_view']! };
+  const own = { title: ROADS['title']!, main: ROADS['main_menu']!, map: ROADS['world_map']!, land: ROADS['land_view']! };
   const roads: Record<string, RoadScreen> = {
     // A fresh save's Title opens Main (pick 2); every other press is the Title's own, RIDE's too.
     title: {
       ...own.title,
-      press: (view, control, where) =>
-        control === title.MAIN_MENU && (view as title.TitleView).fresh ? { kind: 'open', view, screen: OPENS.main } : own.title.press(view, control, where),
+      press: chooses((view, control, where) =>
+        control === title.MAIN_MENU && (view as title.TitleView).fresh ? { kind: 'open', view, screen: OPENS.main } : own.title.press(view, control, where)),
     },
+    // Main holds the door's choice as the Title does; every other press is Main's own.
+    main_menu: { ...own.main, press: chooses(own.main.press) },
     // The World Map holds the loaded lands open; the Land view of one of them holds every level open to START.
     world_map: { ...own.map, view: (account, was, where) => ({ ...(own.map.view(account, was, where) as map.MapView), open: lands }) },
     land_view: {
@@ -206,7 +337,12 @@ export function reviewDoor(packs: readonly string[] = PACKS): ReviewDoor {
     roads,
     lay(file, screen, sibling) {
       if (screen.id !== 'title' && screen.id !== 'main_menu') return file;
-      return withLine(screen.id === 'title' ? withMain(file, screen.moment, sibling) : file);
+      return withChoice(withLine(screen.id === 'title' ? withMain(file, screen.moment, sibling) : file), { rows, ridden, today, chosen });
+    },
+    fieldZoom: () => chosen,
+    atStart(start) {
+      if (chosen === null) delete start.fieldZoomStart;
+      else start.fieldZoomStart = chosen;
     },
   };
 }

@@ -60,8 +60,26 @@ arm is as high a picture as the star and a box of the rule's height gives it its
 `star` the star's columns, as it stands; `arm` the left arm's columns and the clear columns up to the star (the
 gap the take leaves there is the arm's own, so the three boxes of a rule abut). The right arm is the same piece
 mirrored by the layout (`flip`, src/ui/compose.ts l.821): no second picture is made. Nothing is scaled.
+A PIECE DRAWN ANEW IN A STYLE'S COLOUR (`restyled`, KIT 42; the lead's order of Dec 5, 2026, 12:32 PM MT: the
+attack-entry chevrons "are to be drawn from the kits icon.chevrons, the double chevron, in the styles danger colour
+... with a dark edge and no box", "the cut large enough for the largest place it is drawn") is none of that: no
+tool's take and nothing generated. Its `take` is the kit's own picture (a file under original/, which stays as it
+came), and TWO SHAPES ARE READ ON IT, none typed: the whole shape (its alpha) and its face (the px lighter than
+the picture's own dark edge: the two are parted where the picture's lights part best, `parted`). Each shape is
+drawn at `times` the picture's size: enlarged smoothly, far past that size, cut at its half, and reduced to the
+size by whole squares of px, so an outline is as sharp at the larger size as the picture's own is at its own (a
+picture enlarged as it stands would be soft at its outlines: that is not done). THE FACE is painted in the
+style's colour (`fill`, a treatment of src/data/ui/styles.json, read by name) in the picture's own light and
+shade: each px the style's colour times the picture's light there over the face's middle light, so the face's
+middle px is the style's colour itself (the shade alone is enlarged as it stands: it has no outline). THE EDGE is
+the picture's own dark edge in its own colour (the middle colour of its dark px, read), AS WIDE AGAIN OUTSIDE THE
+SHAPE: the whole shape is grown by the edge's own width (read on the picture: twice the middle depth of its dark
+px under the outline), since the picture stands on the ground with no plate under it, beside the lane's ground
+danger mark (game-plan/BALANCE-feel.md l.127: "paired with the lane's full ground danger mark"). The piece's box is `times` the picture's and a clear margin of whole px all round for the wider
+edge. (The app builder's sheet, WAY 2, which the lead picked, shows the chevrons so: shaded, on a dark edge
+wider than the icon's own.)
 A piece is bound to its name in binds.json only after the lead has seen its take.
-Needs Pillow; a piece with `line_of`, a chest and a part of the divider need numpy (`line_of` and `lid` scipy too). Reads
+Needs Pillow; a piece with `line_of`, a chest, a part of the divider and a restyled piece need numpy (`line_of`, `lid` and a restyled piece scipy too). Reads
 no clock and no random number.
 """
 import io, json, os, sys
@@ -151,9 +169,22 @@ PIECES = {
     # seat alone is taken (`first_figure`), its alpha lifted, cut to its drawn box and reduced once to the height
     # the trim's plan gives it (pipeline/art/ui_kit.trim.mjs, `recut`).
     'button.seat.png': {'take': 'original/takes/icon_seat_t1.png', 'first_figure': True},
+    # KIT 42. The attack-entry chevrons' picture: the kit's double chevron (the row `icon.chevrons`, 60 x 44) drawn
+    # anew in the styles' `danger` colour, its dark edge as wide again, no box: a WORKING PICTURE, NOT APPROVED.
+    # PICK, `times` 2: the least whole multiple of the picture's own size that is not under the largest marker
+    # the composed files give in the four judged windows (the upright phone's, 32 units; tests/world/kit/
+    # ui_kit.chevrons.test.ts holds both halves of that on the layouts and the window rule, and goes red if a
+    # marker grows past it). The app's binder draws it at the marker's side at most (its builder's word of Dec 5,
+    # 2026, 1:06 PM MT: the pulse is of strength alone, "the picture never grows").
+    'icon.chevrons.danger.png': {'take': 'original/redraw/mark.chevron.mark.png', 'restyled': {'fill': 'danger', 'times': 2}},
 }
 # A pixel more than half there is of the shape: what a row's or a column's width is counted by.
 HALF = 127
+# The styles of the game's words and signs: a restyled piece reads its fill there by name.
+STYLES = os.path.join(os.path.dirname(os.path.dirname(SRC)), 'src', 'data', 'ui', 'styles.json')
+# A restyled piece's shapes are enlarged this many times past the piece's size before they are cut at their half
+# and reduced by whole squares (a way of drawing, no size of the game).
+FINER = 8
 
 
 def line(im):
@@ -416,8 +447,79 @@ def alone(im, box, join):
     return out
 
 
+def parted(values):
+    """Where a list of lights parts best into a dark and a light half: the cut that leaves the two halves' means
+    farthest apart for their sizes (Otsu's rule). Returns the light a px must pass to be of the light half."""
+    import numpy as np
+    v = np.sort(np.asarray(values, dtype=np.float64))
+    best, cut = -1.0, v[0]
+    for i in range(1, len(v)):
+        if v[i] == v[i - 1]: continue
+        lo, hi = v[:i], v[i:]
+        spread = len(lo) * len(hi) * (hi.mean() - lo.mean()) ** 2
+        if spread > best: best, cut = spread, (v[i] + v[i - 1]) / 2
+    return cut
+
+
+def restyled(spec):
+    """The take drawn anew at `times` its size in a style's colour, its dark edge as wide again outside it.
+    Returns the picture, the edge's colour, the style's colour, the edge's width read on the take (px of the
+    take) and the clear margin laid round the take's box for the wider edge (px of the piece)."""
+    import math
+    import numpy as np
+    from scipy import ndimage
+    how = spec['restyled']
+    fill = json.load(open(STYLES, encoding='utf8'))['treatments'][how['fill']]['color']
+    if not (isinstance(fill, str) and len(fill) == len('#rrggbb') and fill.startswith('#')): raise SystemExit(f'pieces: the style {how["fill"]} gives no colour of six hex digits')
+    fill = tuple(int(fill[i:i + 2], 16) for i in (1, 3, 5))
+    im = Image.open(os.path.join(SRC, spec['take'])).convert('RGBA')
+    a = np.asarray(im, dtype=np.float64)
+    alpha = a[..., 3] / 255
+    light = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+    whole = a[..., 3] == 255
+    cut = parted(light[whole])
+    dark = whole & (light < cut)
+    lit = whole & ~dark
+    edge = tuple(int(round(float(np.median(a[..., c][dark])))) for c in range(3))
+    # The face, soft at its rim as the picture is: nothing at the dark px' middle light, whole at the cut.
+    low = float(np.median(light[dark]))
+    face = np.clip((light - low) / (cut - low), 0, 1) * alpha
+    # The face's light and shade: each px's light over the face's middle light; a px that is no face takes the
+    # nearest face px's, so the dark edge does not darken the face's rim when the shade is enlarged.
+    near = ndimage.distance_transform_edt(~lit, return_distances=False, return_indices=True)
+    shade = (light / float(np.median(light[lit])))[near[0], near[1]]
+    times = how['times']
+    fine = times * FINER
+    def enlarged(shape, to):
+        return np.asarray(Image.fromarray(shape.astype(np.float32), 'F').resize(to, Image.BICUBIC), dtype=np.float64)
+    big = (im.width * fine, im.height * fine)
+    outer, inner = enlarged(alpha, big) > 0.5, enlarged(face, big) > 0.5
+    inner &= outer
+    # The picture's own edge: how deep its dark ring lies under the shape's outline, in px of the take (a ring
+    # of one width holds its px evenly from the outline to its depth: the width is twice their middle depth).
+    depth = ndimage.distance_transform_edt(outer)
+    own = 2 * float(np.median(depth[outer & ~inner])) / fine
+    # THE EDGE AS WIDE AGAIN OUTSIDE THE SHAPE: the whole shape grown by the edge's own width, on a canvas with a
+    # clear margin of whole px that holds it.
+    margin = math.ceil(own * times)
+    pad = margin * FINER
+    grown = ndimage.distance_transform_edt(~np.pad(outer, pad)) <= own * fine
+    size = (im.width * times + 2 * margin, im.height * times + 2 * margin)
+    def reduced(shape):
+        return np.asarray(Image.fromarray(shape.astype(np.uint8) * 255, 'L').resize(size, Image.BOX), dtype=np.float64) / 255
+    whole_shape, its_face = reduced(grown), reduced(np.pad(inner, pad))
+    lightness = np.pad(enlarged(shade, (im.width * times, im.height * times)), margin, mode='edge')
+    out = np.zeros((size[1], size[0], 4), dtype=np.uint8)
+    for c in range(3):
+        faced = np.clip(fill[c] * lightness, 0, 255)
+        out[..., c] = np.round(edge[c] + (faced - edge[c]) * its_face)
+    out[..., 3] = np.round(whole_shape * 255)
+    return Image.fromarray(out, 'RGBA'), edge, fill, own, margin
+
+
 def make(spec):
     if spec.get('chest'): return png(CHESTS[spec['take']])
+    if spec.get('restyled'): return png(restyled(spec)[0])
     if spec.get('divider'): return png(divider(spec))
     if spec.get('plate'): return png(drawn(lifted(Image.open(os.path.join(SRC, spec['take'])))))
     if spec.get('cut'):
@@ -472,6 +574,9 @@ def main():
         print(f'pieces: {name} {size[0]} x {size[1]} from {spec["take"]}')
         if spec.get('chest'): print(f'pieces: {name}: its waist {body(made[name])[0]} px wide, its middle at {body(made[name])[1]} of {size[0]}')
         if name in LID: print(f'pieces: {name}: its lid\'s rim set in iron: {LID[name]}')
+        if spec.get('restyled'):
+            _, edge, fill, own, margin = restyled(spec)
+            print(f'pieces: {name}: {spec["restyled"]["times"]} times the take\'s size and a clear margin of {margin} px; its edge #{"".join(f"{c:02x}" for c in edge)} (read on the take), {own:.2f} px wide on the take and as wide again outside it; its face the style {spec["restyled"]["fill"]}, #{"".join(f"{c:02x}" for c in fill)}, in the take\'s own light and shade')
         if spec.get('divider') == 'arm': print(f'pieces: {name}: its caps {caps(divider(spec))} px (the tip, the end with the gap)')
         if spec.get('plate'):
             read = plate_caps(Image.open(io.BytesIO(data)))

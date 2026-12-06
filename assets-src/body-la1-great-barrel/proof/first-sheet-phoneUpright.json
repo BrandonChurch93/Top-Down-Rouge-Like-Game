@@ -1,0 +1,51 @@
+{
+ "window": "phoneUpright",
+ "pxPerL": 96.44169222903547,
+ "drawnL": 1.85,
+ "planPx": 178.4,
+ "approvedAskedPx": 201.9,
+ "approvedPx": 202,
+ "cellPx": [
+  196,
+  259
+ ],
+ "still": {
+  "file": "out/work/giants/pb-phone/stills/la1-5-none-seed-0-phone-upright-s10336-phoneUpright.png",
+  "sha256": "390c93291acdd08bb178becc01103cc7f00d16c227c2b71e9f7df7229749133f",
+  "said": "the upright phone as the game drew it on level LA1.5, the game of main 5c6048991dc6201c6fff1fdd63265e876e0c529c with my branch over it, my ride out/work/giants/pb-phone/la1-5-none-seed-0-phone-upright.json at tick 10156"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    0,
+    1484
+   ],
+   "luminance": 0.29182622194207314
+  },
+  "darkest": {
+   "atPx": [
+    455,
+    2199
+   ],
+   "luminance": 0.2667704003510761
+  }
+ },
+ "cutsSearched": 185,
+ "keysPx": {
+  "fuse-3": [
+   79,
+   135
+  ],
+  "fuse-2": [
+   78,
+   130
+  ],
+  "fuse-1": [
+   76,
+   124
+  ]
+ },
+ "tree": "TREE: ad61b4934cc961b5fb088d94521887f65a3b9822, with 10 uncommitted file(s) of src/ or assets-src/",
+ "sheet": "Dusk Knight - Work In Progress - Great Barrel of the stronger Powder-Badger, three fuse states, upright phone, at the game size on the painted floor of land 1 beside EN9-3, 100 percent and 300 - 2402x2658.jpg",
+ "bytes": 1832376
+}
