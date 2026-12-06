@@ -16,7 +16,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
-import { cos, sin, PI } from '../../../src/core/math';
+import { atan2, cos, sin, PI, TAU } from '../../../src/core/math';
 import * as contract from '../../../src/sim/contract/index';
 import { DANGER_MARK_KINDS, HAZARD_MARK_KINDS, addHazard, makeFixture, markFamilyOf, sweepStrays, sweepTurnOf } from '../../../src/sim/contract/index';
 import type { Hazard, HazardMarkKind, State } from '../../../src/sim/contract/index';
@@ -54,10 +54,17 @@ type FrontOf = (kind: string) => string | null;
 /** The two readers this file is about, taken by name so that the file runs where they are not yet. */
 const frontStrays = (contract as unknown as { frontStrays: Strays }).frontStrays;
 const markFrontOf = (contract as unknown as { markFrontOf: FrontOf }).markFrontOf;
+/** The two readers of a beam's print (the lead's principle of Dec 6, 2026, 11:54 AM MT), taken by name as the two above. */
+const markPadOf = (contract as unknown as { markPadOf: (mark: Hazard['mark'] & object) => number }).markPadOf;
+const inBeamPrint = (contract as unknown as { inBeamPrint: (mark: Hazard['mark'] & object, x: number, y: number) => boolean }).inBeamPrint;
 
 function fan(state: State, aim: number): Sector {
   const at = state.rider.pos;
   return { kind: 'sector', x: at.x, y: at.y, rInner: NEAR, rOuter: FAR, dir: aim, halfAngle: HALF };
+}
+/** The fan of a beam: from its point, with no inner radius, because the beam begins at the point (the lords' F1, `rInner: 0`). */
+function beamFan(state: State, aim: number): Sector {
+  return { ...fan(state, aim), rInner: FAR - FAR };
 }
 function ring(state: State): Ring {
   const at = state.rider.pos;
@@ -152,7 +159,7 @@ describe('the five words of a mark kept whole: their places, their families and 
   it('in the tell the shape that will hurt is not asked: a hazard not yet live stands with its whole shape or any other', () => {
     for (const [word] of FRONTS) {
       const { state } = makeFixture();
-      const h = lay(state, word, word === RING_FRONT ? ring(state) : fan(state, 0), word === BEAM ? BODY : undefined);
+      const h = lay(state, word, word === RING_FRONT ? ring(state) : word === BEAM ? beamFan(state, 0) : fan(state, 0), word === BEAM ? BODY : undefined);
       expect([word, frontStrays(h)]).toEqual([word, []]);
       h.shape = { kind: 'circle', x: state.rider.pos.x, y: state.rider.pos.y, r: BODY };
       expect([word, frontStrays(h)]).toEqual([word, []]);
@@ -163,9 +170,11 @@ describe('the five words of a mark kept whole: their places, their families and 
 describe('R-SWEEP-3, `sweep.beam`: the mark carries the beam\'s breadth, and the lane that hurts runs from the fan\'s point inside the fan', () => {
   it('the mark of a beam says its breadth from the lock (HazardMark.wide, over nought); a beam\'s mark without it strays, and so does another word\'s with it', () => {
     const { state } = makeFixture();
-    expect(frontStrays(lay(state, BEAM, fan(state, 0), BODY))).toEqual([]);
-    expect(frontStrays(lay(state, BEAM, fan(state, 0))).length).toBe(1);
-    expect(frontStrays(lay(state, BEAM, fan(state, 0), 0)).length).toBe(1);
+    expect(frontStrays(lay(state, BEAM, beamFan(state, 0), BODY))).toEqual([]);
+    expect(frontStrays(lay(state, BEAM, beamFan(state, 0))).length).toBe(1);
+    expect(frontStrays(lay(state, BEAM, beamFan(state, 0), 0)).length).toBe(1);
+    // The lead's principle of 11:54 AM MT: a beam's fan begins at its point, as the beam does; a fan with an inner radius would leave the beam's first stretch unprinted.
+    expect(frontStrays(lay(state, BEAM, fan(state, 0), BODY)).length).toBe(1);
     for (const word of [...HEADS, CONE_FRONT]) expect([word, frontStrays(lay(state, word, fan(state, 0), BODY)).length]).toEqual([word, 1]);
     expect(frontStrays(lay(state, RING_FRONT, ring(state), BODY)).length).toBe(1);
   });
@@ -174,7 +183,7 @@ describe('R-SWEEP-3, `sweep.beam`: the mark carries the beam\'s breadth, and the
     expect(STEPS).toBeGreaterThan(1);
     for (const side of SIDES) for (const aim of AIMS) {
       const { state } = makeFixture();
-      const h = lay(state, BEAM, fan(state, aim), BODY);
+      const h = lay(state, BEAM, beamFan(state, aim), BODY);
       const whole = h.mark!.shape as Sector;
       h.phase = 'live';
       for (let t = 0; t < STEPS; t++) {
@@ -186,7 +195,7 @@ describe('R-SWEEP-3, `sweep.beam`: the mark carries the beam\'s breadth, and the
 
   it('a live shape that is no capsule strays; so does a beam from another point, one that begins on the fan\'s point itself (its round end hurts half a breadth behind the point), one whose middle line passes the point by, one whose middle line leaves the fan, one whose round end reaches past the rim, one of no length, and one of another breadth', () => {
     const { state } = makeFixture();
-    const h = lay(state, BEAM, fan(state, AIMS[0]!), BODY);
+    const h = lay(state, BEAM, beamFan(state, AIMS[0]!), BODY);
     const whole = h.mark!.shape as Sector;
     h.phase = 'live';
     const good = beam(whole, AIMS[0]!);
@@ -214,10 +223,79 @@ describe('R-SWEEP-3, `sweep.beam`: the mark carries the beam\'s breadth, and the
   it('the breadth is state: a beam\'s mark of one breadth and of another hash two ways', () => {
     const hashes = [BODY, BODY + BODY].map((wide) => {
       const f = makeFixture();
-      lay(f.state, BEAM, fan(f.state, 0), wide);
+      lay(f.state, BEAM, beamFan(f.state, 0), wide);
       return contract.hashState(f.state);
     });
     expect(hashes[0]).not.toBe(hashes[1]);
+  });
+});
+
+describe('what the tell of a beam prints covers every place the live beam hurts (the lead\'s principle of Dec 6, 2026, 11:54 AM MT)', () => {
+  /** The places on the rim of a live beam: along both long sides and round both ends, as many of each as a strike has steps. */
+  function rimOf(c: Capsule): Array<{ x: number; y: number }> {
+    const bearing = atan2(c.y1 - c.y0, c.x1 - c.x0);
+    const out: Array<{ x: number; y: number }> = [];
+    for (let i = 0; i < STEPS; i++) {
+      const t = i / (STEPS - 1);
+      for (const side of SIDES) {
+        // A long side: the middle line's place, half a breadth off it.
+        out.push({ x: c.x0 + (c.x1 - c.x0) * t + cos(bearing + side * FULL) * c.r, y: c.y0 + (c.y1 - c.y0) * t + sin(bearing + side * FULL) * c.r });
+        // The two round ends: the far one about x1, y1 and the near one about x0, y0, each a half turn.
+        const turn = side * FULL * t;
+        out.push({ x: c.x1 + cos(bearing + turn) * c.r, y: c.y1 + sin(bearing + turn) * c.r });
+        out.push({ x: c.x0 + cos(bearing + PI + turn) * c.r, y: c.y0 + sin(bearing + PI + turn) * c.r });
+      }
+    }
+    return out;
+  }
+
+  it('the print of a mark reaches past its shape by half the beam\'s breadth for `sweep.beam`, and by nothing for every other word', () => {
+    const { state } = makeFixture();
+    expect(markPadOf(lay(state, BEAM, beamFan(state, 0), BODY).mark!)).toBe(BODY / SIDES.length);
+    for (const word of [...HEADS, CONE_FRONT]) expect([word, markPadOf(lay(state, word, fan(state, 0)).mark!)]).toEqual([word, FAR - FAR]);
+    expect(markPadOf(lay(state, RING_FRONT, ring(state)).mark!)).toBe(FAR - FAR);
+    expect(inBeamPrint(lay(state, CONE_FRONT, fan(state, 0)).mark!, state.rider.pos.x, state.rider.pos.y)).toBe(false);
+  });
+
+  it('through every tick of a strike, at both edges of the fan too, no place on the rim of the live beam lies outside the print, for both ways and four aims', () => {
+    expect(STEPS).toBeGreaterThan(1);
+    for (const side of SIDES) for (const aim of AIMS) {
+      const { state } = makeFixture();
+      const h = lay(state, BEAM, beamFan(state, aim), BODY);
+      const whole = h.mark!.shape as Sector;
+      h.phase = 'live';
+      for (let t = 0; t < STEPS; t++) {
+        const live = beam(whole, aim + side * (HALF - (FULL * t) / (STEPS - 1)));
+        h.shape = live;
+        expect([side, aim, t, frontStrays(h)]).toEqual([side, aim, t, []]);
+        const out = rimOf(live).filter((p) => !inBeamPrint(h.mark!, p.x, p.y));
+        expect([side, aim, t, out]).toEqual([side, aim, t, []]);
+      }
+    }
+  });
+
+  it('the plan\'s cone alone would not hold it: at an edge of the fan the beam\'s outer side lies outside the cone, inside the print; twice as far off it is outside the print, and so is a place past the rim or behind the point', () => {
+    const { state } = makeFixture();
+    const h = lay(state, BEAM, beamFan(state, AIMS[0]!), BODY);
+    const whole = h.mark!.shape as Sector;
+    const pad = markPadOf(h.mark!);
+    for (const side of SIDES) {
+      const edge = AIMS[0]! + side * HALF;
+      const mid = whole.rOuter / SIDES.length;
+      /** A place half way down the fan's edge, so far off it to the outside. */
+      const off = (far: number): { x: number; y: number } => ({ x: whole.x + cos(edge) * mid + cos(edge + side * FULL) * far, y: whole.y + sin(edge) * mid + sin(edge + side * FULL) * far });
+      const rim = off(pad);
+      // Outside the cone: its bearing from the point is farther from the fan's middle than the half angle.
+      const turned = atan2(rim.y - whole.y, rim.x - whole.x) - whole.dir;
+      expect(Math.abs(turned - TAU * Math.round(turned / TAU))).toBeGreaterThan(whole.halfAngle);
+      expect([side, inBeamPrint(h.mark!, rim.x, rim.y)]).toEqual([side, true]);
+      const twice = off(pad + pad);
+      expect([side, inBeamPrint(h.mark!, twice.x, twice.y)]).toEqual([side, false]);
+    }
+    const past = whole.rOuter + pad;
+    expect(inBeamPrint(h.mark!, whole.x + cos(AIMS[0]!) * past, whole.y + sin(AIMS[0]!) * past)).toBe(false);
+    expect(inBeamPrint(h.mark!, whole.x - cos(AIMS[0]!) * (pad + pad), whole.y - sin(AIMS[0]!) * (pad + pad))).toBe(false);
+    expect(inBeamPrint(h.mark!, whole.x, whole.y)).toBe(true);
   });
 });
 
