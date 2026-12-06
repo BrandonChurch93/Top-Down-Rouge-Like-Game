@@ -1,0 +1,64 @@
+{
+  "what": "The Powder-Badger and the Fox of the Plunder Riders drawn by the built game from the committed pack la1, each in his own fight, after both lines left WAITING (src/world/bodies/big/index.ts)",
+  "tree": "0f86d94f9268fd3dd7e8125770b33fc72500e762 (this branch with main 06f459f606e86668a4520d2e1f8d8023a53359e4 and agent/world-sheets-t51 0b458d654c3c17d0312ad5795fa59d1e1d74cc6e merged), no file changed; dist/ built of it by npm run build, 4:06:29 to 4:06:42 AM MT of Dec 6, 2026",
+  "pack": "public/assets/la1 as that tree holds it (the sheets' builder's); no private pack",
+  "sheetsBy": "src/world/bodies/big/dev/family-sheet.py <still> <x> <y> <w> <h> <times>: the whole window above, the part twice as large below",
+  "whyHere": "the Fox's sheet lies in this folder: his part's folder is the knight painter's",
+  "sheets": [
+    {
+      "sheet": "Dusk Knight - Work In Progress - The Powder-Badger at play from the committed pack, the built game itself, wide window, 100 percent and 200, main 06f459f6 with sheets-t51 0b458d65 - 1920x2080.jpg",
+      "bytes": 1716928,
+      "sha256": "8ad8eec98dc1497b7fa1ef6973ca6742cb332264d4f75e000e20cd0ad345b3a3",
+      "look": "enemy_la1_powder_badger",
+      "still": {
+        "file": "out/work/giants/t51view-badger/la1-5-all-seed-20261202-wide-s13326-wide.png",
+        "sha256": "f4d35a721625de85a90321e0acf57b24a057aee5f874ad447532508e4751e016",
+        "window": "wide",
+        "width": 1920,
+        "height": 1080,
+        "step": 13326,
+        "tool": "node tools/view.mjs --replay <the ride> --tick <step> --window wide (the capture agent's tool, unedited; the game built by npm run build)"
+      },
+      "ride": {
+        "file": "out/work/giants/part/la1-5-all-seed-20261202-wide.json",
+        "sha256": "09e8482c7fd69e4ee525aaf96f160b085c564e4129dca877a6846db847b739ec",
+        "said": "level LA1.5, rider all, seed 20261202, the wide window, recorded on the tree of 0f86d94f and played again equal; 44582 steps. At this step the rules said of him: rest (the dev page's still of the same step, painter item)."
+      },
+      "part": {
+        "x": 824,
+        "y": 409,
+        "w": 960,
+        "h": 500,
+        "times": 2
+      }
+    },
+    {
+      "sheet": "Dusk Knight - Work In Progress - The Fox of the Plunder Riders at play from the committed pack, the built game itself, wide window, 100 percent and 200, main 06f459f6 with sheets-t51 0b458d65 - 1920x2080.jpg",
+      "bytes": 1552856,
+      "sha256": "9fcdb56e75e7dd56021bac4e130502ba1d5ade0eeb84df746ff817a9d7efbdff",
+      "look": "enemy_la1_fox_plunder_rider",
+      "still": {
+        "file": "out/work/giants/t51view-fox/la1-6-all-seed-20261202-wide-s13779-wide.png",
+        "sha256": "34505a25585e4f9027b98e7b523f8c600c017aca6ca68b59f9082871be139be2",
+        "window": "wide",
+        "width": 1920,
+        "height": 1080,
+        "step": 13779,
+        "tool": "node tools/view.mjs --replay <the ride> --tick <step> --window wide (the capture agent's tool, unedited; the game built by npm run build)"
+      },
+      "ride": {
+        "file": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+        "sha256": "ac2a42662f91a5bd0070825eb603ccd5ab5c59fcb4f223df934d6b8682dab452",
+        "said": "level LA1.6, rider all, seed 20261202, the wide window, recorded on the tree of dce8457c and played again equal; 42041 steps; view.mjs played it on the build of 0f86d94f and met 45 checkpoints. At this step the rules said of him: gored (the dev page's still of the same step on dce8457c)."
+      },
+      "part": {
+        "x": 251,
+        "y": 348,
+        "w": 960,
+        "h": 500,
+        "times": 2
+      }
+    }
+  ],
+  "made": "Dec 6, 2026, 4:09 AM MT"
+}
