@@ -2,6 +2,39 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:27 AM MT: DV-T53i, THE 127 HAND READINGS ARE A FILE THE TOOL READS AND CHECKS AGAINST THE TREE (a list and no gate, red first, by the lead's yes of 10:21 AM)
+
+WHAT IT HOLDS:
+- `pipeline/settings-unread.read.tsv`: 127 rows, one a setting the list cannot place: its kind, the file, the line, the words of the line, who read it (MEASURED or STATED) and a note.
+- `pipeline/lib/readings.mjs`: reads the file (a wrong heading, a kind that is none of the eight, a second row of one setting, a kind on a line without its file, line and words: each stops by the file's name and the line's number) and checks every row against the tree: stands, moved (the words stand on another line of the file, the nearest told), gone, or no setting of that name.
+- `pipeline/settings-unread.mjs`: a section "Read by hand" at the end of the list: the eight kinds with their counts, a table a kind, the readings that no longer stand, the unplaced names with no reading, the readings of a name the list now places. It stops nothing.
+- `pipeline/tests/readings.test.mjs`: 6 node tests on made-up files and names (no line of another owner). `pipeline/README.md`: one paragraph.
+
+RED FIRST (MEASURED): 10:20:22 AM MT the test failed (module not found); 10:20:50 AM MT 6 of 6 passed.
+
+MEASURED on this head (agent/data-views over main fe55e8f6), alone on the machine (nothing beside it: the list of running tsc, vitest, vite, npm and git was empty before):
+- `npm run data`, 10:25:19 to 10:25:55 AM MT: exit 0, 252 node tests passed, 0 failed (246 + these 6); settings that differ from the plan plus the overrides: 0; data set de035cc18080cfb57d9adc65008cc0a5c0430f35b69ea288c248c359568ff364, UNCHANGED; src/data/MANIFEST.json did not move.
+- `npm run data:check`: exit 0 (src/data/ equals a fresh build, 99 files).
+- the list: 127 of the 133 unplaced names have a reading; 125 stand, 2 moved, 0 gone.
+
+THE KINDS, AS THE FILE CUTS THEM (33 + 21 + 34 + 4 + 4 + 5 + 24 + 2 = 127). The cut is a little other than the sum mailed at 10:19 AM (33 / 22 / 33 / 4 / 1 / 32 / 2), because a row has one kind and the mail's last groups were named by what a player meets:
+- read by the game in a way the list does not see: 33. Read under another name: 21 (the mail's 22 less `rider_hit_push_L`). The model's, a test's or a tool's alone: 34 (`RUN_REACH`, the plan's compose tool, is here). A rule of words: 4.
+- typed in code where the data holds the row: 4 (`touch_stick_rest_strength`, `bar_lift_pose_steps`, `bar_lift_ease_steps`, `steel_blood_fade_s`). Not read, by a marked pick or with no effect: 5 (`tier2_hp`, `tier2_dmg`, `tier2_xp`, `w_mire_anim_s`, `rider_hit_push_L`). Not built: 24 (the 19 level_up, the 2 of addendum 041, the 2 previews, `hud_status_chip_pt`). Not found, asked: 2 (`courtier.lure_bulge_L`, `tier_first_beat_s`).
+  The sum of what a player could meet and the game does not read by name is the same 32 names (4 + 5 + 24 = 33, less `rider_hit_push_L`, whose value in the plan is 0 and which the mail counted with the 22 under another name); no reading changed, only its drawer.
+
+THE 2 MOVED, AND WHY THEY STAY AS WRITTEN: `bar_lift_pose_steps` and `bar_lift_ease_steps` were read on trial/t52 (797e7172) at src/scenes/level/kinds.ts l.1018 and l.1019; on this head (main fe55e8f6 under it) the same words stand at l.997 and l.998. The rows keep the trial's lines: after T52's landing and the merge of main they are forecast to stand (STATED, not measured on the landed tree), and the tool tells me if they do not.
+
+THE 6 WITH NO READING on this head: six level_up names (`level_up_choice_lift_from_s`, `level_up_choice_lift_s`, `level_up_heading_from_s`, `level_up_heading_s`, `level_up_heading_scales`, and the reduce-motion fade) that trial/t52's hand-moment reads by name: main does not have that file yet, so the list cannot place them here. Forecast: placed after the merge (STATED).
+
+NOT RUN: the list on trial/t52's second head ccf2bd12. The checkout of that head under GIT_NO_LAZY_FETCH=1 stopped for a blob this partial clone does not hold (59a739a9), my tree stayed on b2293edf and the ten files the failed checkout had taken out of the work tree were put back from the index (git ls-files -d: 0). The merge of main at the landing gives the same tree. The whole npm test: NOT RUN (the lead's order of 3:36 AM). My own vitest list, tsc and the build: NOT RUN on this rev (no file of src/ or tests/ moved; they are run on the merge of main).
+
+OWNERS' ANSWERS SINCE THE BLOCK OF 10:18 AM (STATED by them):
+- the scaffold builder (10:21 AM MT): the Courtier's signature file is his and holds the signature alone; the Lure Bolts are the role's burst in src/sim/boss/marksman.ts, the boss roles' builder's; whether the three lines are straight is his to say. Asked of the boss roles' builder now.
+- the lead (10:21 AM MT): `cone_arc_surround_L`, no row; the tougher tier is the planner's word, the pick stands and nothing is built. My correction to the mapper (10:22 AM MT): the tougher tier is not in no rule at all: the guard and the cards' `tougher_<name>` measures read it (reads.ts l.72 to l.74); what no rule holds is its health class, damage and XP (`tier2_hp`, `tier2_dmg`, `tier2_xp`).
+- no answer yet: the packs' builder (the typed 300), the apps' builder (NARROW, REST_STRENGTH), the enemies' builder (`tier_first_beat_s`).
+
+PICKS: 0 new marked picks in code. NOT DONE: the scene builder's four lines (after the landing, by the lead's order); the merge of main (at the landing).
+
 ## Dec 6, 2026, 10:18 AM MT: DV-T53h, THE LAST 23 OF THE RECORD READ BY HAND, FOUR OWNERS' ANSWERS, AND THE SUM OF ALL 127: 32 settings a player could meet that the game does not read by name today, and 2 not found. A report and no code.
 
 Read on agent/data-views (main fe55e8f6 under it). MEASURED by reading the file and line named unless a line says STATED.

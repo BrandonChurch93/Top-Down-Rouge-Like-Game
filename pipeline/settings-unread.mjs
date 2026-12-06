@@ -22,6 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HOW, howNamed, readTree, standsAsName } from './lib/wordsunread.mjs';
+import { KINDS, STANDS, checkReadings, readReadings } from './lib/readings.mjs';
 
 const argv = process.argv.slice(2);
 const arg = (name) => { const i = argv.indexOf(name); return i === -1 ? undefined : argv[i + 1]; };
@@ -118,6 +119,60 @@ for (const [h, title] of [[HOW.parts, 'Named by its two parts in one file of the
   out.push(`## ${title}: ${of(h).length}`);
   out.push('');
   for (const [f, ns] of byFile(of(h), (n) => how[n].where[0])) out.push(`- ${f} (${ns.length}): ${ns.map((n) => `\`${n}\``).join(', ')}`);
+}
+// THE HAND READINGS (pipeline/settings-unread.read.tsv, the script's own file whatever tree is read): what the
+// letters cannot tell of the names above was read by hand, a row a name with the file, the line and the words of
+// the line it stands on. Each row is checked against the tree read: a row whose line no longer reads so is told.
+const READ_TSV = 'pipeline/settings-unread.read.tsv';
+const readTsv = path.join(path.dirname(fileURLToPath(import.meta.url)), path.basename(READ_TSV));
+if (fs.existsSync(readTsv)) {
+  let rows;
+  try { rows = readReadings(fs.readFileSync(readTsv, 'utf8'), READ_TSV); } catch (e) { stop(e.message); }
+  const checked = checkReadings(rows, { names, read: io.read });
+  const unplaced = [...of(HOW.none), ...of(HOW.record), ...of(HOW.data)];
+  const rowOf = new Map(checked.map((r) => [r.setting, r]));
+  const withRow = unplaced.filter((n) => rowOf.has(n)), without = unplaced.filter((n) => !rowOf.has(n));
+  const placedNow = checked.filter((r) => r.stands !== STANDS.noSetting && !unplaced.includes(r.setting));
+  const fallen = checked.filter((r) => r.stands !== STANDS.yes);
+  out.push('');
+  out.push(`## Read by hand: ${withRow.length} of the ${unplaced.length} the list cannot place`);
+  out.push('');
+  out.push(`The rows of \`${READ_TSV}\` (${rows.length}), each read by hand on the day its row says and checked here against the tree: ${checked.filter((r) => r.stands === STANDS.yes).length} stand, ${fallen.length} do not (told below). A reading is a person's: MEASURED or STATED as its row says.`);
+  out.push('');
+  out.push('| What the reading found | Settings |');
+  out.push('|---|---|');
+  for (const k of KINDS) out.push(`| ${k.title} | ${withRow.filter((n) => rowOf.get(n).kind === k.kind).length} |`);
+  out.push(`| NO READING YET | ${without.length} |`);
+  for (const k of KINDS) {
+    const list = withRow.filter((n) => rowOf.get(n).kind === k.kind);
+    if (!list.length) continue;
+    out.push('');
+    out.push(`### ${k.title[0].toUpperCase()}${k.title.slice(1)} (${list.length})`);
+    out.push('');
+    if (k.onALine) {
+      out.push('| Setting | Where the reading stands | The words of the line | Read by | Note |');
+      out.push('|---|---|---|---|---|');
+      for (const n of list) { const r = rowOf.get(n); out.push(`| \`${n}\` | ${r.file} l.${r.line}${r.stands === STANDS.yes ? '' : ` (${r.stands.toUpperCase()})`} | \`${cell(r.words)}\` | ${cell(r.by)} | ${cell(r.note)} |`); }
+    } else {
+      out.push('| Setting | The plan | Read by | Note |');
+      out.push('|---|---|---|---|');
+      for (const n of list) { const r = rowOf.get(n); out.push(`| \`${n}\` | ${place(n)} | ${cell(r.by)} | ${cell(r.note)} |`); }
+    }
+  }
+  out.push('');
+  out.push(`### Readings that no longer stand (${fallen.length})`);
+  out.push('');
+  out.push(fallen.length ? 'Each is read again by hand, and its row written anew.' : 'None.');
+  for (const r of fallen) out.push(`- \`${r.setting}\` (${READ_TSV} l.${r.at}, ${r.kind}): ${r.why}.`);
+  out.push('');
+  out.push(`### Names the list cannot place that have no reading (${without.length})`);
+  out.push('');
+  out.push(without.length ? without.map((n) => `\`${n}\` (${place(n)})`).join(', ') + '.' : 'None.');
+  out.push('');
+  out.push(`### Readings of a name the list now places (${placedNow.length})`);
+  out.push('');
+  out.push(placedNow.length ? 'The letters name each of these now; its row may go.' : 'None.');
+  for (const r of placedNow) out.push(`- \`${r.setting}\` (${READ_TSV} l.${r.at}, ${r.kind}): now named ${how[r.setting].how}${how[r.setting].where?.[0] ? ` (${how[r.setting].where[0]})` : ''}.`);
 }
 out.push('');
 const md = out.join('\n');
