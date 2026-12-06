@@ -1140,6 +1140,24 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     if (like === undefined) { delete twin.word.caps; delete twin.word.fit; continue; }
     if (like.row.lift > 0) twin.word.lift = like.row.lift;
   }
+  // A KEY CAP STANDS ON THE LINE OF ITS LEGEND (the lead's ruling (4) of Dec 6, 2026, 12:29 PM MT on the sixth reader's N2: "The word stands in the middle of its cap AND on the baseline of the label
+  // beside it: the cap is lifted with its word [...]; the word is not moved inside the cap"). The legend: the nearest bare word of one line, of the cap's letters and weight, in a box as high as the
+  // cap on the cap's rows, no further off across than the cap is high. A cap whose word would move further than a quarter of the cap's height is no cap of a legend and is left.
+  for (const { word, plate: cap, size } of marks) {
+    if (cap.kind === 'text' || cap.piece === undefined || !KEY_CAPS.some((begin) => cap.piece!.part.startsWith(begin))) continue;
+    const caps = capsOf(size, word.weight);
+    if (caps === null) continue;
+    const gapTo = (r: Rect): number => Math.max(r.x - (cap.rect.x + cap.rect.width), cap.rect.x - (r.x + r.width));
+    const legend = items.filter((it): it is Text => it.kind === 'text' && it !== word && it.alpha > 0 && it.lines === 1 && it.caps !== true && it.sizePx === word.sizePx && it.weight === word.weight
+      && Math.abs(it.rect.height - cap.rect.height) <= 1 && gapTo(it.rect) >= -1 && gapTo(it.rect) <= cap.rect.height
+      && Math.abs(midOf(it.rect).y - midOf(word.rect).y) <= cap.rect.height / HALF).sort((p, q) => gapTo(p.rect) - gapTo(q.rect))[0];
+    const line = legend === undefined ? null : lineBase(legend, legend.fit ?? 1);
+    if (line === null) continue;
+    const down = Math.round(midOf(word.rect).y + caps / HALF) - (word.lift ?? 0) - line;
+    if (down === 0 || Math.abs(down) > cap.rect.height / (HALF * HALF)) continue;
+    cap.rect = { ...cap.rect, y: cap.rect.y - down };
+    word.rect = { ...word.rect, y: word.rect.y - down };
+  }
 }
 
 /** The kit's key caps, by the beginnings of their parts' names (src/ui/tail-plates.json `caps`). */
