@@ -3,6 +3,7 @@
 // which of his cards is which kind and writes what is his alone. No number of the game is typed here: every
 // time, reach, width and angle is the card's own measure in the data (numbers.ts).
 import { attackCard } from '../../../data/index';
+import { sweepWordOf } from '../../contract/index';
 import type { DamageClass, Shape, Vec } from '../../contract/index';
 import { callHelpers, endNeutral, frontFoot, helpersAlive, holdInRing, laid, lay, layLane, liveNeutral, neutralMark, runs, spend } from './frame';
 import type { CardCtx, LordCard } from './frame';
@@ -65,6 +66,12 @@ export interface FanMeasures {
   inner: number;
   reach: number;
   strikeS: number;
+  /**
+   * True when the tell shows an edge crossing the fan the way the blade will (V1 l.64 "A bright edge sweeps
+   * through the fill in the blade's direction"; V5 l.108 "A pale stripe sweeps in the opposite direction to
+   * V1"): the fan then prints the swept cone's mark. Absent on W2 until the lead rules its card.
+   */
+  edge?: boolean;
 }
 
 /**
@@ -84,7 +91,11 @@ export function fanCard(code: string, heading: string, turn: 1 | -1, m: FanMeasu
       const at = frontFoot(c, c.own.aim);
       keep(c, at);
       const of = c.ctx.ticks(strikeS);
-      lay(c, this, arc(at, c.own.aim, full / 2), strikeAt, of);
+      const h = lay(c, this, arc(at, c.own.aim, full / 2), strikeAt, of);
+      // The swept cone's mark (the contract's T52, DANGER_MARK_KINDS): the word of the blade's turn, the
+      // WHOLE fan as laid at this lock, from this tick. The strike rewrites `shape`, the part that hurts,
+      // and never this.
+      if (m.edge) h.mark = { kind: sweepWordOf(turn), shape: { ...h.shape }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {
@@ -109,6 +120,7 @@ export function sweepCard(code: string, heading: string, turn: 1 | -1): LordCard
     inner: 0,
     reach: named(heading, 'Strike', 'to_L'),
     strikeS: named(heading, 'Strike', 'duration_s'),
+    edge: true,
   });
 }
 

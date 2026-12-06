@@ -1,0 +1,145 @@
+{
+ "made": "python3 assets-src/walls-la1/proof46_again.py",
+ "tree": "788e2e959521af8bbed235e541e344d280d9c856",
+ "the_tree_of_before": "c8815490b6bae75ced0d3ddaab23475dde82aea5",
+ "the_main_of_before": "06f459f606e86668a4520d2e1f8d8023a53359e4",
+ "the_tree_of_after": "ea51ee01eb19bc3f5f339e6876920bc91233e1ed",
+ "the_main_of_after": "fe55e8f662cc799016622cd89effe24964f967b4",
+ "the_datas_start_of_the_view_on_this_tree": 0.75,
+ "the_stills_made_by": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright,ipad,phoneSideways --in 0.8 --round 58,5.5 --patrol 8 --wait 25 --mark --name mark",
+ "seed": 20261202,
+ "level": "LA1.3",
+ "windows": {
+  "wide": {
+   "tick": 4128,
+   "clock_s": 68.8,
+   "the_knights_health": 39.4,
+   "the_view_at_the_tick": {
+    "x": 6.5354813007014245,
+    "y": -16.851404232840885,
+    "w": 19.486909384371163,
+    "h": 10.961386528708779,
+    "zoom": 0.8119545576821318,
+    "hudTop": 2.594
+   },
+   "px_to_one_L": 98.53,
+   "the_walls_line_by_the_pages_view_row": 426.83,
+   "the_band_rows": [
+    308,
+    425
+   ],
+   "before_pale_px_over_the_walls_line": 0,
+   "after_pale_px_over_the_walls_line": 0,
+   "share_of_the_stills_px_that_differ": 0.7192
+  },
+  "ipad": {
+   "tick": 4171,
+   "clock_s": 69.52,
+   "the_knights_health": 19.0,
+   "the_view_at_the_tick": {
+    "x": 3.643441738764059,
+    "y": -16.41294961303209,
+    "w": 16.997176766391533,
+    "h": 12.747269253524715,
+    "zoom": 0.8177616919120295,
+    "hudTop": 3.207
+   },
+   "px_to_one_L": 120.49,
+   "the_walls_line_by_the_pages_view_row": 576.78,
+   "the_band_rows": [
+    432,
+    575
+   ],
+   "before_pale_px_over_the_walls_line": 1187,
+   "after_pale_px_over_the_walls_line": 0,
+   "share_of_the_stills_px_that_differ": 0.7379,
+   "the_lines_columns": [
+    1248,
+    1546
+   ],
+   "the_paint_begins_at_row_before": 576,
+   "the_paint_begins_at_row_after": 576,
+   "columns_with_paint_before_after": [
+    299,
+    299
+   ],
+   "the_lines_highest_row_before": 513,
+   "the_line_over_the_walls_face_before_px": 63,
+   "the_line_over_the_walls_face_before_L": 0.52,
+   "pale_px_under_the_walls_line_before": 188,
+   "pale_px_under_the_walls_line_after": 188
+  },
+  "phoneUpright": {
+   "tick": 4164,
+   "clock_s": 69.4,
+   "the_knights_health": 50.8,
+   "the_view_at_the_tick": {
+    "x": 4.214651209245246,
+    "y": -13.528208253289417,
+    "w": 10.008246501273133,
+    "h": 21.697223478383794,
+    "zoom": 0.8186704704517901,
+    "hudTop": 5.957
+   },
+   "px_to_one_L": 117.8,
+   "the_walls_line_by_the_pages_view_row": 751.21,
+   "the_band_rows": [
+    609,
+    750
+   ],
+   "before_pale_px_over_the_walls_line": 457,
+   "after_pale_px_over_the_walls_line": 0,
+   "share_of_the_stills_px_that_differ": 0.7969,
+   "the_lines_columns": [
+    679,
+    823
+   ],
+   "the_paint_begins_at_row_before": 752,
+   "the_paint_begins_at_row_after": 752,
+   "columns_with_paint_before_after": [
+    139,
+    134
+   ],
+   "the_lines_highest_row_before": 710,
+   "the_line_over_the_walls_face_before_px": 42,
+   "the_line_over_the_walls_face_before_L": 0.36,
+   "pale_px_under_the_walls_line_before": 247,
+   "pale_px_under_the_walls_line_after": 240
+  },
+  "phoneSideways": {
+   "tick": 3993,
+   "clock_s": 66.55,
+   "the_knights_health": 34.9,
+   "the_view_at_the_tick": {
+    "x": 0.39070635325626435,
+    "y": -17.551767599565125,
+    "w": 21.42045356097304,
+    "h": 9.88058124676057,
+    "zoom": 0.8082275048474905,
+    "hudTop": 2.94
+   },
+   "px_to_one_L": 119.33,
+   "the_walls_line_by_the_pages_view_row": 536.01,
+   "the_band_rows": [
+    392,
+    535
+   ],
+   "before_pale_px_over_the_walls_line": 0,
+   "after_pale_px_over_the_walls_line": 0,
+   "share_of_the_stills_px_that_differ": 0.7234
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - A danger mark's pale line at the map's wall, before and after the cure, the game's own stills, main 06f459f6 and main fe55e8f6 - forty-sixth sheet again - 1790x3718.jpg",
+   "bytes": 2201664,
+   "quality": 92,
+   "size": [
+    1790,
+    3718
+   ]
+  }
+ ],
+ "fault": "1 ON THE UPRIGHT PHONE THE KNIGHT WEARS A THICK WHITE RIM in both stills (he has just been struck): at the wall's foot it reads as a paper cut-out laid over the stone (not of this part; said, not measured). 2 WHERE THE LINE IS CUT IT ENDS BLUNT AT THE WALL'S FOOT, as the dark edge beside it does: right by the ruling; a fresh eye may read the mark as slid under the wall, which is what the ruling asks. 3 THE WALL'S STONE IS SOFT AT 300 PERCENT beside the sharp line and the sharp bodies: the wall is drawn larger than it was cut at the closer view (the walls' denser cut is the last row of the megabytes' order; nothing of it here). 4 THE MOSS AND THE GRASS TUFTS at the wall's foot stand over the mark's paint in both stills: the wall's own foot, laid over every mark; a fresh eye may take them for things inside the danger. 5 Between BEFORE and AFTER the ground differs too (the grass laid closer on the tree of AFTER): the two cells are not one picture but for the line. ",
+ "seen": "LOOKED AT BY ME: the four cells of each window shown, the 100 percent cells at their own px and the 300 percent cells at two thirds of the page's px, BEFORE beside AFTER. BEFORE, the pale line of the Dead Fuse's circle rides on over the wall's stone as an arc, 63 px up the wall's face on the iPad and 42 px on the upright phone. AFTER, on the main that holds the cure, the line ends at the wall's foot with the paint and its dark edge, in both windows, and no px of its colour lies over the wall's line; under the wall the line is as it was. In the wide window and on the sideways phone the mark's line did not reach over the wall at the still's tick on either tree: not seen there, not shown. The cure is the scene builder's and the marks painter's; I built nothing of it and only show it. "
+}

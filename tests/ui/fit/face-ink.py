@@ -14,6 +14,7 @@ at every weight a style of src/data/ui/styles.json names, with the features the 
   sides  for each character, how far its ink begins after its advance's start and ends before its advance's end, in em;
   caps   the height of the capitals over the baseline, in em (the figures of this face are as high: `figures`
          is written beside it so a reader sees it);
+  tails  for each letter with a tail (g, y, p, q, j), how far its ink reaches under the baseline, in em;
   rise, fall  the face's own line (hhea), in em: what the browser lays a line of it by.
 A character with no ink (the space) has its whole advance as its right side. Nothing here is a number of the
 game: ROUND is how fine the table is kept.
@@ -31,6 +32,7 @@ ROUND = 4                                   # places of an em kept
 AXIS = 'wght'
 CAPITAL = 'H'                               # a capital with a flat head and foot
 FIGURES = '0123456789'
+TAILS = 'gypqj'                             # the letters with a tail (the lead's ruling of Dec 6, 2026, 4:09 AM MT)
 
 
 def load(path):
@@ -87,6 +89,7 @@ def main():
             'caps': round(ink(CAPITAL)[0][3] / em, ROUND),
             'figures': round(sorted(ink(ch)[0][3] for ch in FIGURES)[len(FIGURES) // 2] / em, ROUND),
             'sides': sides,
+            'tails': {ch: round(-ink(ch)[0][1] / em, ROUND) for ch in TAILS if ink(ch) is not None and ink(ch)[0] is not None},
         }
     made = {
         '_note': 'Made by tests/ui/fit/face-ink.py; never edited by hand. Lengths in em.',

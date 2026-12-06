@@ -10167,6 +10167,25 @@
     ],
     "status": "PROPOSAL"
   },
+  "menu.wait.land": {
+    "blanks": [
+      {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 54,
+        "longest": "100",
+        "name": "pct"
+      }
+    ],
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The line of words under the bar of the wait, which stands under the pressed RIDE while a level's files come; one line. `{pct}`: the share of the level's files that have come, a whole percent from 0 to 100",
+    "line": 11,
+    "pick": "PICK: the line of words under the bar of the wait for a level's files. No line of the plan gives these words. They are the lead's working wording, in its ruling of Dec 6, 2026, 7:23 AM MT to the apps builder, as the apps builder's order of Dec 6, 2026, 7:35 AM MT carries it: \"the wait carries a word ... a line of words under the bar (the data builder gives the word on your order; working wording 'Loading the land' with the share as a figure)\". The key's name and the blank are the apps builder's pick in that order (\"with the placeholder `{pct}` as the card lines have it (a whole number, 0 to 100)\"). The blank is the plan's own, a row of the text file's table of blanks (a whole percent); the first pick whose words hold a blank. Working words until Brandon's word",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "run.boss.bar_name": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Boss bar name, centred above the bar",
@@ -12095,9 +12114,9 @@
   },
   "run.pause.stalled": {
     "file": "pipeline/words.picks.tsv",
-    "fills": "The why-line of a Pause the game itself took at a stalled frame, on the Pause screen (the screen of `run.pause.title`); one sentence, one element: it breaks only where the words do not fit",
+    "fills": "The why-line of a Pause the game itself laid when a picture stalled, on the Pause screen (the screen of `run.pause.title`), shown only when the game paused itself and not at the player's press; one sentence, one element: it breaks only where the words do not fit",
     "line": 9,
-    "pick": "PICK: the why-line of a Pause the game took at a stalled frame. No line of the plan gives these words. They are the screens' builder's, by the lead's order to it of Dec 4, 2026, 11:29 PM MT, as the screens' builder's mail of Dec 4, 2026, 11:30 PM MT carries it: \"the why-line of a Pause the game took at a stalled frame; working words, put to Brandon at 11:27 PM\"; \"A marked pick as the three of the fault's plate were (DV49)\". Working words until Brandon's word; the key's name is the screens' builder's pick. One sentence, so it bears no mark of the sentence lines: that mark is of words of two sentences or more",
+    "pick": "PICK: the why-line of a Pause the game laid by itself at a stalled picture. No line of the plan gives these words. They are the lead's working words, in its order to the data's builder of Dec 6, 2026, 7:48 AM MT (on its ruling of 7:39 AM MT: \"when a picture takes over half a second the ride pauses, and the Pause screen says nothing of why\"): \"one plain line for the Pause screen, shown only when the game paused itself and not at the player's press. Working words: \"The game stalled and paused itself.\" No blank.\" They take the place of the screens' builder's working words, which this row held from Dec 4, 2026, 11:29 PM MT by the lead's order to it (\"The picture stalled, so the ride was paused.\"; put to Brandon at 11:27 PM that day), under the same key: one line, one key, and no code read the key before. The key's name is the screens' builder's pick. Working words until Brandon's word. One sentence, so it bears no mark of the sentence lines: that mark is of words of two sentences or more",
     "section": [
       "pipeline/words.picks.tsv"
     ],
@@ -12553,6 +12572,67 @@
       "9. Victory and Defeat (Screens 13 and 14)"
     ],
     "status": "PROPOSAL (D55)"
+  },
+  "run.result.damage_mount": {
+    "blanks": [
+      {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 78,
+        "longest": "Storm",
+        "name": "element"
+      }
+    ],
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The name of the mount's row in the results' list `run.result.damage_heading` on Victory and Defeat: the damage of the mount's own line, counted apart from the weapons; one line. `{element}`: the element word of the mount's line (Fire, Storm, Steel, Blight, Frost or Holy)",
+    "line": 12,
+    "pick": "PICK: the name of the mount's row in the results' list of damage. No line of the plan names that row: the plan lists \"each weapon carried with icon, final rank, total damage, and DPS\" (game-plan/SCREENS-run.md, the right column of Victory and Defeat) and says nothing of the mount's damage. Until now the row showed the bare element word, a pick of the words' reader (src/ui/words.ts). The words are the lead's working words, in its order to the data's builder of Dec 6, 2026, 7:48 AM MT: \"my working words: \"Mount: {line}\" if the plan's table of blanks has such a blank\". The plan's blank of a line's name is `{element}` (the text file's table of blanks: \"Element word\"), and the word before it is the plan's own word for the mount, `menu.loadout.mount`, in mixed case. The key's name is the data builder's pick. The second screens helper lays it with the element's mark as its picture (the lead's ruling of 7:25 AM MT). Working words until Brandon's word",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "run.result.damage_total_k": {
+    "file": "kit/addenda/040-a-weapons-total-written-short.md",
+    "fills": "A weapon's total in the results' list Damage by weapon, from 10,000 up to 999,999, in thousands. Longest: `{n}` `99.9`. The blank holds three figures and at most one full stop, written by rules 2 to 5 of addendum 040; no space stands between the figures and the letter. No full stop at the end",
+    "heading": "## The words",
+    "line": 13,
+    "room": {
+      "lines": 1,
+      "sizePt": 16,
+      "widthPt": 51
+    },
+    "section": [
+      "Addendum 040: a weapon's total is written short from ten thousand up",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (the lead's ruling of Dec 6, 2026, 5:45 AM MT; addendum 040, rule 2)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 3
+    }
+  },
+  "run.result.damage_total_m": {
+    "file": "kit/addenda/040-a-weapons-total-written-short.md",
+    "fills": "A weapon's total in the results' list Damage by weapon, from 1,000,000 up, in millions. Longest: `{n}` `99.9`. The blank holds three figures and at most one full stop, written by rules 3 to 5 of addendum 040; no space stands between the figures and the letter. No full stop at the end",
+    "heading": "## The words",
+    "line": 14,
+    "room": {
+      "lines": 1,
+      "sizePt": 16,
+      "widthPt": 51
+    },
+    "section": [
+      "Addendum 040: a weapon's total is written short from ten thousand up",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (the lead's ruling of Dec 6, 2026, 5:45 AM MT; addendum 040, rule 3)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 3
+    }
   },
   "run.result.first_clear_bonus": {
     "file": "game-plan/GAME-PLAN-text.md",

@@ -2,6 +2,232 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## T52 CUT: the merge of main fe55e8f6 (round T51) over 46a3f3e0e, its whole run, the nine crops, and what two readers found on it (written 8:08 AM MT, Dec 6, 2026, clock read)
+
+THE SHA'S CODE: merge `c80739de7` (parents 46a3f3e0e and fe55e8f66; no conflict; git merged `src/ui/compose.ts` and `src/ui/paint.ts` by itself). No code of mine changed after c7100559c. This commit adds this entry only.
+
+MEASURED, alone on the machine, on c80739de7, 07:40:07 to 07:55:55 AM MT:
+- `tsc --noEmit` exit 0 (07:40:19); `npm run build` exit 0 (07:40:36).
+- `npx vitest run tests/ui tests/app`: 281 files, 281 passed, 0 failed; 3,804 tests: 3,795 passed, 0 failed, 4 skipped, 5 expected fail (ended 07:53:42).
+- `node tests/ui/strip-still.mjs`: judged 198 in 4 windows at 3 Text sizes, faults 0 (07:55:55).
+- Free disk after it 4,852 MB; 4,801 MB at 8:07 AM.
+NOT RUN: the whole `npm test` (plan-values --check and the tests outside tests/ui and tests/app), the page check, any ride. `src/data/MANIFEST.json` not moved. No file of a ride, of src/app, src/scenes or src/data is touched (the diff to main is 15 files: compose.ts, paint.ts, strip-words.ts, three json of mine, six tests of mine, two fit scripts, this report); that no ride's hash moves is STATED from that list, not run.
+
+THE NINE CROPS (the lead's finding sheet of last night against the merge, upright phone, true size; sheet made by `/tmp/b/nine/sheet.py`, not committed, 2300x3947, 1.6 MB; the script fails unless each pair differs or is named NOT CURED; it reads 14/40 for START and 24/58 for RIDE on the finding sheet as the reader did). Figures are px over / under the capitals to the plate's face, by that one script, STATED until a reader measures them:
+1. Strip "Level 21": the merge's pixels are main's (0 differ); moved by T51, 5 px left.
+2. START: 14/40 to 26/28.
+3. BORDERLAND KEEP: NOT MOVED, 89.5 px left of its seal (the reader). No rule built: the title is centred in its room between Back and the wallet, the seal on the window's middle.
+4. Defeat: GOLD 237 px left of its head plate's middle to 0.0; "+461" 20/33 to 28/25.
+5. "Castellan Vane": 1/14 before and after (the tail's line on a plate too low); "Phase 1 of 3" 0/15 to 3/12.
+6. RIDE: 24/58 to 40/43.
+7. LOADOUT: NOT MOVED, 82.5 px left of the line under it (the reader); as 3.
+8. Reroll 2, Hold 1: 37/50 to 43/43; Banish 1 42/50 to 46/43; Skip with "+18 XP" NOT MOVED (two lines; 6/16 the reader).
+9. "Dread Hollow Sentinel": NOT MOVED, the same pixels as main; 8 px over its plate's edge (the reader).
+
+KNOWN ON THIS SHA, FOUND BY THE READERS (their twelfth tables on 46a3f3e0e, 8:04 and 8:06 AM), NOT MENDED, my first rows of T53:
+- Row 161 (reader 7, ruled by the lead 8:05): the group BUY + coin + price stands 9 to 10 px high upright and 5 to 7 sideways beside BUY alone on the same plate. Main's own height (B9); not made worse.
+- Row 162, 1 px WORSE THAN MAIN: the four sideways boss names stand 1 px lower than main (tail y219, main y218; lit face ends y216). Ruled: back to main's line.
+- Row 163, 1 px off main: the four sideways dark pills 1 px higher than main, the capitals' top 1 row off the lit face (T-1 B14). Ruled: THE BOUND: no capital off the lit face; the word comes down to the face's first row and the plate is named to the kit builder.
+- Row 164, 1 px WORSE THAN MAIN: "Escaping" upright 1 px down, 1 clear row under the tail (main 2). Row 165 (main's pixels, 0 clear sideways) waits on words_tall by the lead's 8:06.
+- F1 (reader 6), WORSE THAN MAIN BY HIS BOUND: the iPad chest card names stand 2 px lower than 441a and 3 lower than main (baseline y722; main y719); the tail ends on the face's last row by his count (0 clear), 2 clear by the lay's sum. The plate fades for five or six rows before its gold line: which row is the face's last is for the lead to rule (his D1).
+- F2 (reader 6), WORSE THAN MAIN BY HIS BOUND: the computer Settings stepper plate, "Big hits" baseline y772 (main y768, 441a y770), tail y780 past the face's last row y779 by his count; main had 3 clear. One line on the three plates is met; the line is 3 px too low by his bound.
+- F3 (reader 6): the computer chest card names 1 px lower than 441a, 1 clear row by his bound.
+- M1 not confirmed by reader 6: on chest_peak_five he reads T5 B8 where my T7 B6 is 441a's; chest_peak_one is not on this sha's walk page. UNKNOWN which.
+- Lifts for a tail the plate never shows (his D3): the Level Up title "1 of 3" and the key caps stand 2.5 px above the middle. That is the ruled line (iii); named because the eye sees it.
+CONFIRMED BY THE READERS on this sha: rows 153, 154, 156, 157, "Holy" on both phones and the iPad, the boss name on the computer and the iPad (2 clear), the Settings tab, row P, B22 and B23 closed in all four windows.
+
+WHAT OF MINE RESTS ON A READER'S TAIL FIGURES (the lead's 8:05 question): the tails' depths do not (they are `src/ui/face-ink.json`, read from the font's own glyphs by `tests/ui/fit/`). The FACES' LAST ROWS do in part: `FACE_ROW_SHARE` and the chest plate's last row were set so that the lay's count met the readers' rows of the eleventh tables. If a gold tail was read 2 to 3 rows short there, a face's last row of mine may stand 1 to 2 rows too deep; F1, F2 and F3 are that sum. Which plates: UNKNOWN until the bound of a fading plate is ruled.
+
+(iii) FOLLOW-UP: a lifted word beside an unlifted word on like plates of one row at the same moment: 0 by the counting script (the clause ONE BASELINE IN A ROW, 3,549 rows). NOT levelled: words of two drawn sizes in one row.
+
+## T52 ONE SHA: ONE PLATE, ONE LINE (the lead's ruling of 6:41 AM MT, Dec 6, 2026: the readers' rows 153, 154, 156, 157, the pale pill "Holy", the boss name), with rows P, B22, B23 and M1; branch `agent/screens-3-ink`, ten commits over the handed 441a7ebf; measured code sha c7100559c
+
+FILES OUTSIDE MY OWN IT MOVES: `src/ui/compose.ts` (lent): the calls `pairWords` and `headWords` after `statWords`, and one line that hands `capsOnPlates` `dead:` (the piece's part is in `PAINTED_DEAD`). No carried layout file, no register, no test of another owner, no MANIFEST.
+
+THE RULE AS BUILT (`src/ui/strip-words.ts` `capsOnPlates`; new names `deepTail`, `canTail`, `FACE_ROW_SHARE`, `litRows`, `tailRow`; `TAIL_SOFT_PX` gone):
+- (i) the capitals' box stands in the middle of the word's box on the plate, as the closed rows B1 to B20 were measured.
+- The tail's last row is the baseline and the deepest tail OF THE FACE at the drawn size (g, y, p, q, j: whichever is deepest, so the line is the plate's and not the word's), in whole rows. The face's rows: the first whole row from its top, the last the row that the lit flat face covers by at least `FACE_ROW_SHARE` (the readers' rows: a row at 27 beside 29 to 31 counts, the row at 17 does not).
+- (ii) where the middle leaves the tail fewer than 2 clear rows, the line is lifted by exactly the rows short and no more. Where the capitals would then leave the face's top (a plate TOO LOW for its letters) the ink stays in the middle or on main's line, whichever is higher, and the plate is printed for the kit builder (table below).
+- (iii) a word with no tail stands on the line of a word with one where it has a small letter and stands on a plate that carries a tail at some moment (`src/ui/tail-plates.json`, 17 parts, held by a clause against the carried files).
+- ROW 154's CAUSE, NAMED: the lift was counted from fractional sums rounded with the WORD's box, while the plate's painted rows fall on another half-pixel phase at another moment (the same plate at y 400.5 in one state, y 399 in another): one plate, two lines. The lift is now counted on the plate's whole painted rows.
+- ROW 156's CAUSE, NAMED: `button.tool.spent` (the empty "Hold 0") is no plate of the register, so its word lost its mark and stood by its own ink. A word alone in the middle of a painted-dead piece now takes the line of its lit twin (same weight, drawn size, plate width and height, box offset and height).
+
+WHAT IT HOLDS (a line a commit, oldest first):
+- 4766790db RED, 63da72bc3 cure, cd72bf750 fix: ROW P (`tests/ui/strip-bar-end.test.ts`, `leftOfTheControl`).
+- 5200413fa RED, 66ad1b4bb cure: B22 (`tests/ui/pair-on-plate.test.ts`, `pairWords`).
+- c4e621b42 RED, b86f192e4 cure: B23 (`tests/ui/head-word-middle.test.ts`, `headWords`).
+- 32a9c1dc5 RED, 441485912 RED narrowed, c7100559c cure: ONE PLATE, ONE LINE (`tests/ui/caps-on-plates.test.ts`, the counting script, 15 clauses; `src/ui/tail-plates.json`).
+
+MEASURED (one whole run ALONE on c7100559c, niced, nothing beside it but a wait on its log; stamps read from the machine):
+- start 07:20:11; `npx tsc --noEmit` exit 0 at 07:20:21; `npm run build` exit 0 at 07:20:36.
+- `npx vitest run tests/ui tests/app` exit 0 at 07:33:51: 268 files, 268 passed, 0 failed; 3,491 tests: 3,484 passed, 0 failed, 2 skipped, 5 expected fail; 792.72 s.
+- `node tests/ui/strip-still.mjs` exit 0 at 07:36:03: judged 198 in 4 windows at 3 Text sizes; faults 0.
+- free disk 5,258 MB.
+- NOT RUN: the whole `npm test` (plan-values --check and the folders that are not tests/ui or tests/app), the page check.
+
+THE COUNTING SCRIPT'S PRINT (`tests/ui/caps-on-plates.test.ts`, MEASURED in the whole run as green clauses; the figures below are its own print, the lay's sums and no pixels):
+- plates that break the rule: under 2 clear rows on a plate that is not too low: 0; lifted with no need: 0. Rows of two marked words or more on plates of one row: 3,549, on one baseline. One plate at two moments: 433 plate-and-size keys, the farthest apart 0.5 px.
+- words lifted, by plate: badge 60, bar.escape.track 12, chip 547, key.wide 472, pill.dark 225, pill.dark.plain 866, pill.pale 232, plate.boss_name 126, section.pill 300, section.strip 157, stepper.plate 112. Tail-less words lifted onto the line: 1,977. Twins: 36.
+
+THE KIT BUILDER'S ROWS: PLATES TOO LOW FOR THEIR LETTERS (the lead's 5:29 AM: "the list by plate goes in your report as a table"; whether the face grows or the word shrinks is his sum and the lead's ruling):
+
+| plate | words | the rows short |
+|---|---|---|
+| bar.escape.track | 9 | 1 short 3, 2 short 3, 3 short 3 |
+| chip | 268 | 2 short 184, 4 short 84 |
+| pill.dark | 98 | 1 short 24, 2 short 38, 3 short 6, 4 short 24, 5 short 6 |
+| pill.dark.plain | 14 | 1 short 7, 2 short 7 |
+| pill.pale | 8 | 1 short 8 |
+| plate.boss_name | 27 | 1 short 27 |
+| section.pill | 79 | 2 short 74, 3 short 5 |
+| stepper.plate | 33 | 2 short 33 |
+
+WHAT MOVED AGAINST 441a7ebf (the lay's sums over every carried file, the three Text sizes; px up is minus):
+- words with a tail: chip -3..-1; pill.dark.plain -3..+1; pill.pale -3..+1; section.pill -1..+1; section.strip -2..-1; tab "Display" -2 (the computer: back to the middle); stepper.plate -2..-1; key.wide -3..-1; badge -3..+1; plate.boss_name -1..+1; "Escaping" -1 (upright); strip.parchment -2.
+- tail-less words with a small letter, onto the line: chip -3..+9; pill.dark.plain -3..+5; pill.pale -1..+5; section.pill +4..+10 ("Relics"); section.strip -2..+7; plate.boss_name +5..+6 ("Dread Hollow Sentinel"); key.wide +2..+5 ("Esc"); pill.dark +1..+9 ("1 of 3"); badge +2..+6; stepper "On" +4..+6.
+- "Hold 0": 36 words newly on their twin's line. The strip's figures, the level plate, the wallet and the buttons: unmoved.
+
+MY OWN STILLS ON THIS BUILD (STATED until a reader measures; made with my probe, not committed):
+- ROW 153, sideways "Damage by weapon": Defeat standard tail y458 (face to y460: 2 clear); Victory first clear tail y456 (face to y458: 2 clear).
+- THE PILL: iPad "Holy" tail y811 (face's last row y813); sideways y670 (672); upright y1315 (1317). iPad "Weapon" tail y641 (643); iPad "Damage by weapon" tail y601 (603).
+- ROW 157: chips, sideways row 1 baseline y220 (was 218); upright row 1 y716 (was 715).
+- THE BOSS NAME on the computer: "Giant Battering Rammer" baseline y149, tail y157 (face's last row y159: 2 clear).
+- ROW 156: sideways "Hold 0" baseline y690 = its plate's top 591 + 99, as "Reroll 2" (411 + 99).
+- "Escaping" on the computer: unmoved (ink y223..251), the kit builder's row.
+
+PICKS (7, each with its line):
+1. Row P (the lead, 4:34 AM: "as it does on the iPad"): the bar ends where the corner's LAST PLATE ends (x 1809 on the computer), not at the control's own left less a gap. `src/ui/strip-words.ts` `leftOfTheControl`.
+2. B22 (the 1:50 AM rule, point 2): the word, the coin and the price are ONE group by ink; the room between word and coin stays the file's. `pairWords`.
+3. B23 (points 1, 5, 6): the middle in every window, the upright phone too. `headWords`.
+4. (i) of the 6:41 AM ruling: "the middle of the lit flat face" is kept as the middle of the word's box on the plate, where the closed rows B1 to B20 were measured, so no closed row moves. `capsOnPlates`.
+5. The face's last row counts from a 0.4 share, the tail's last row by rounding: fitted to the readers' rows (0.43 counts, 0.33 does not). It takes the place of my 5:29 AM pick of the faint row. `FACE_ROW_SHARE`, `tailRow`.
+6. A plate too low keeps its ink in the middle or main's line, whichever is higher (the 4:09 AM rule of the round; the 5:29 AM ruling). `capsOnPlates`.
+7. (iii) NARROWED, A QUESTION WITH MY PICK: (iii) taken for EVERY word lifted 6,251 tail-less words, the strip among them ("79 / 100" +3..+5; "Level 21" +1 on the computer and the iPad, +5 on the phones and the whole strip row with it; the wallet; CONTINUE +2..+7; RIDE, NEW, GOLD +8): by the same ruling "a lift with no need". MY PICK: only a word with a small letter, on a plate that carries a tail at some moment (`src/ui/tail-plates.json`). The script prints what the pick spares (badge 11, bar.groove.track 78, bar.health.track 722, button.disabled 9, button.gold 49, cap.trigger.wide 54, pill.dark 294, pill.dark.plain 1,221, pill.dark.riveted 64, plate.level 635, plate.name.mount 24, plate.wallet 889, section.pill 64, section.strip 70, tag.new 90) and 30 plate-and-size keys that so hold two lines at two moments (the computer's section.pill: "Found weapons" lifted 4, "CHEST REDRAW" in the middle; the strip's pill "624" beside the outfitter's "Equipped"). A no is one condition taken out.
+
+NOT DONE, UNKNOWN:
+- The whole `npm test` and the page check: not run (the lead's 3:36 AM).
+- Words of two drawn sizes in one row are not levelled.
+- The tails, inks and face rows are the lay's sums, fitted to the readers' rows and my own stills: STATED until the readers walk this sha. The `flat` rows of some parts (plate.boss_name's top, button.small.gold, pill.dark, plate.stat, button.iron) differ from the pixels by several rows; the sixth reader read the computer pale pill's face y505..527 where my sum says 504..529.
+- "Escaping" on the computer: the kit builder's (the lead's 7:21 AM: the strip is ruled taller by `words_tall`; my part waits on his sha).
+- M1: not found on this head (below); the sixth reader is asked to read it again.
+- `src/ui/hud-top.ts` (the apps builder's) still lays the bar's rect 91 px wider than it is drawn on the computer; he is told.
+- The list's soft end (the kit builder's row l): not begun, it waits on the lead's word.
+- B22's faults on the phones (36.7 px sideways) were main's own and a player meets them in the first ten minutes (Upgrades, Store).
+
+### The rows P, B22, B23 and M1 in full
+
+FILES OUTSIDE MY OWN IT MOVES: `src/ui/compose.ts` (lent: two calls after `statWords`: `pairWords`, `headWords`; `iconWidth` read from `./beside`, nothing of beside.ts changed). No carried layout file, no register, no test of another owner.
+
+WHAT IT HOLDS (a line a commit):
+- 4766790db (RED) `tests/ui/strip-bar-end.test.ts`: ROW P (the lead, 4:34 AM: "on the computer the XP bar's right end stops left of the Pause button, as it does on the iPad"): of 791 files with the strip, 222 of the wide window ran the bar to x 1900 where the control begins at x 1825.
+- 63da72bc3 (cure) `src/ui/strip-words.ts` `leftOfTheControl`, a step of `stripWords`: a bare bar of the strip that begins left of a pressed boxed control and runs into its columns ends at the right edge of the last plate of that control's corner. The computer: x 1809 (the kills pill's right edge); the iPad 942, the sideways phone 737, the upright 325 (file units) were so in their files and are unmoved. A control is PRESSED when its role is one no pinned part that is no control carries (the paused tile of a boss's gate clock is read, not pressed: the first try shortened the boss bar on the upright phone and was thrown away before any commit).
+- cd72bf750 (fix) `leftOfTheControl`: the bar is known by a child laid in its well (`well === true`) or an `amount`, not only by a named share: a fill with no share named was taken for a plain bar and the test `bar-amount` went red in the whole run of 06:40 to 06:56 AM on b86f192e4 (267 of 268 files passed, 1 test failed); green in the whole run above.
+- 5200413fa (RED) `tests/ui/pair-on-plate.test.ts`: B22 (the rule of a word in its box, point 2): 146 of 482 pairs astray (the buy buttons of Upgrades, Store and the buy question: a word in the middle of its box and, after it, the price set left with its coin).
+- 66ad1b4bb (cure) `pairWords` (strip-words.ts; one call in compose.ts): the two words of such a pair are moved by one length so that the group's ink (first letter's ink of the word to the last figure's ink of the price, the coin and the gap as the file lays them) has its middle at the plate's; the price's box is cut to end with its plate where the group has the room.
+- c4e621b42 (RED) `tests/ui/head-word-middle.test.ts`: B23 (points 1, 5, 6): 61 of 70 head words astray: the gold head plate's word of Defeat and Victory, set left in a box with one pad at both ends; the farthest 254.9 px left (Victory, upright phone).
+- b86f192e4 (cure) `headWords` (strip-words.ts; one call in compose.ts): a part's own one-line word with no icon, set left or right, whose `pad` is a pair of one length, is set in the middle of that room, the room widened at one end by the difference of the first and last letter's own margins: the ink's middle at the plate's. 70 words, the farthest 0.0 px by the lay's sum.
+
+PICKS (3):
+1. Row P: the bar ends where the corner's LAST PLATE ends (x 1809 on the computer), not at the control's own left (x 1825) less a gap: the iPad's file ends its bar on that plate's edge, and the lead's 4:34 AM says "as it does on the iPad". `src/ui/strip-words.ts` `leftOfTheControl`.
+2. B22: the group is the word, the coin and the price AS ONE, by ink, and the room between word and coin stays the file's; the coin's own paint margins are not in the sum (the icon's box is). `pairWords`.
+3. B23: the middle everywhere, the upright phone too (its gold head plate runs the box's whole width, 933 px, and the word hung 237 to 255 px left of the middle): the rule's points 5 and 6 name no window. `headWords`. Points 5 and 6 are the kit builder's by the 1:50 AM rule; the lead's 4:58 AM left B23 with me; he is told.
+
+M1 (the sixth reader, 5:12 AM: the item's name in the chest card's dark name plate stands high; "Greatsword" on the computer T0 B10): NOT FOUND ON THIS HEAD, nothing built. My own still of chest/chest_peak_five on the computer (STATED: my probe's still, not a reader's): the iron strip's gold lines at y544 and y578, its dark flat face y547..576, the capitals of "Greatsword" y554..570: T7 B6. The states "chest_peak_one" and "chest_peak_three" are no carried files and no state the page opens here (UNKNOWN what still they were). The sixth reader's eleventh table does not carry M1; he is asked to read it again.
+
+## T52 FIRST ROW, SECOND CUT: the tail's rows by the LIT FLAT FACE, ONE BASELINE IN A ROW, and nothing worse than main on a plate too low (the lead's rulings of 5:37 AM MT on the sixth reader's ninth table, and the seventh reader's tenth table of 5:40 AM, Dec 6, 2026; branch `agent/screens-3-ink`, on 7c2d0f7b1)
+
+THE ORDER (the lead, 5:37 AM): "(a) THE TAIL'S 2 CLEAR ROWS ARE COUNTED TO THE LIT FACE'S LAST ROW, as the 4:09 bound says, not to the gold line: the four iPad rows that leave 1 are 1 short and are faults of (C) to cure [...]. (b) ONE BASELINE IN A ROW: words that stand on like plates in one row [...] share ONE baseline, as main had them. A word is set by its capitals; a lift for a tail is the ROW's and not the word's: every word of the row is lifted by the most any of them needs, or none is. Where the row so lifted leaves a word too high for the face, the plate is too low for its letters and is a row of the kit's table, not a lift. RED FIRST on the three named [...] then every row of like plates in the first-hour screens counted by script: 0 px between baselines." And the seventh reader's tenth table: 7c2d0f7b1 stood 1 px WORSE than main in two boxes of the phones ("Twin Forge-Wardens" upright, "Escaping" sideways): the rule of the round (4:09 AM: "nothing rides that makes a thing worse than main").
+
+FILES OUTSIDE MY OWN IT MOVES: `src/ui/compose.ts` (lent: a marked word wider than its room carries `fit`, the share the widths' table gives, one helper `shrunk`) and `src/ui/paint.ts` (lent: the sum of a line's baseline inside `lineBox` is moved whole to `src/ui/strip-words.ts` `baseUnder` and called from there; `lineBox` gives what it gave: tests/ui/paint-treatment.test.ts's exact rows hold). No layout file, no CARRY.json, no MANIFEST.json, no register, no kit file, no binder.
+
+WHAT IT HOLDS (a line a commit):
+- d138d7637 (RED): `tests/ui/fit/part-edges.py` gains `flat` (the LIT FLAT FACE of a plate's picture: from the face's rim inward, the first run of rows of the face's own colour at the top, the last at the foot; the script's `--check` holds) and `src/ui/part-edges.json` the field `flat: [top, foot]` on the 52 plates with a face, nothing else of the table moved. `tests/ui/caps-on-plates.test.ts` judges the tail by `flat` and row by row; two new clauses: the flat face is told for every plate that holds a tailed word, and ONE BASELINE IN A ROW. RED: 830 words short by the flat face; 308 rows of 3,549 uneven, the lead's three named among them.
+- 78226968d (cure of (a) and (b)): `capsOnPlates` reads the flat rows; the marked words of ONE ROW (the plates' rows, the words' boxes, the letters' size as drawn, weight and unlifted baseline the same) all take the greatest lift any of them needs. A word wider than its room is counted as it is drawn (`fit`): its capitals and tail are smaller, so is its need.
+- 603fb5274 (RED): NOTHING WORSE THAN MAIN: a tail short of its 2 rows hangs no lower than on the line main draws the word on: 30 words lower (the escape bar's word, the boss's name on the phones and the iPad): with the flat face's top cut, the ink's middle lay 2 to 3 px under main's line.
+- 842c962e3 (cure): on a plate too low the word stands at the HIGHER of the ink's middle of the flat face and main's line (`lineBase`: the painter's own placing of an unmarked one-line word, the face's rise and fall in whole points), never higher than the tail needs. The test tells the too-low words by plate with the rows each lacks.
+
+THE FLAT TABLE (source px of the plate's picture from its top and from its foot; the face's own in brackets), MEASURED by `tests/ui/fit/part-edges.py`: badge 5/5 (3/4); badge.gold 9/11 (8/9); badge.iron 5/5 (3/4); banner.danger 20/19 (17/17); banner.danger.tall 20/19 (17/17); banner.save 14/14 (13/14); bar.boss.track 18/18 (16/17); bar.escape.track 17/14 (12/13); bar.groove.track 15/16 (15/16); bar.health.track 23/20 (18/19); bar.xp.track 13/13 (9/12); button.danger 23/25 (23/23); button.danger.c.t1 39/33 (36/29); button.disabled 29/28 (18/24); button.disabled.run970 26/24 (16/21); button.dock 30/30 (21/27); button.gold 39/36 (39/36); button.iron 24/22 (14/19); button.second2 22/22 (17/18); button.small 18/18 (14/16); button.small.gold 15/22 (15/22); button.small.iron 18/18 (14/16); button.warn 24/22 (14/19); cap.trigger.wide 37/31 (31/28); chip 27/29 (27/27); chip.selected 28/29 (27/28); chip.unselected 27/29 (27/27); divider.arm 29/30 (29/29); header.bar 22/20 (18/18); header.plate 34/36 (34/35); key.wide 12/11 (9/10); pill.dark 13/13 (9/11); pill.dark.plain 10/10 (8/9); pill.dark.plain.h160 21/21 (18/20); pill.dark.riveted 21/21 (18/19); pill.pale 8/7 (5/5); plate.boss_name 29/27 (22/26); plate.level 19/16 (15/15); plate.name.mount 4/5 (4/4); plate.note 6/8 (6/7); plate.stat 24/23 (21/22); plate.wallet 16/16 (9/15); section.pill 17/18 (15/15); section.strip 25/22 (17/19); section.strip.gold 49/27 (15/15); section.strip.iron 25/22 (17/19); stepper.plate 16/14 (12/13); strip.parchment 7/8 (7/6); tab 29/30 (27/29); tab.selected 28/30 (27/28); tab.unselected 29/30 (27/29); tag.new 11/10 (10/10). STATED, my reading of two of them: `section.strip.gold`'s top 49 looks too deep (its face's is 15) and no carried word with a tail stands on it; `bar.escape.track`'s 17/14 cuts the near-black inner shade (rows 12 to 16) that the seventh reader counts as dark face (his y540..587 upright against my y544..586).
+
+THE READERS' ROWS AGAIN, by my probe of the lay (STATED: sums of the lay in whole rows, not stills; a reader's "baseline" is my row less 1, his tail my tail's row ±1):
+- iPad, the four of (a): "Damage by weapon" flat y548..603, tail y600 (+1 faint): 2 clear. "Weapons" (resume panel) flat y467..522, tail y519: 2. Chest summary names flat y687..734, tail y731: 2. Chest overflow name flat y715..762, tail y759: 2.
+- (b), the three named: chest summary on the computer both names' baseline y509 (was y508 against y514), iPad both y720; chest overflow "Greatsword" and "Gilded Spurs" both y502 on the computer, y748 on the iPad; the hand's chips ("Weapon", "Mutation", "Weapon", "Evolve Ready", "Relic", "New") all y433 on the computer, y633 on the iPad; on the phones each row of chips one baseline (upright "Weapon" and "Mutation" y715; the seventh reader had y716 against y718). The test's clause judges a row of two marked words or more in each of the six named files (it is red where one of the six holds none) and finds 0 uneven of 3,549 rows in all the carried files; their rows on the still are the readers' to measure.
+- The phones' two: "Escaping" upright capitals' top y540, baseline y572, tail y584 = main's own line (the seventh reader's main: capitals y539, baseline y572, tail y583 by his mask); sideways capitals y306, tail y350 by my rows = main's line (his main: y305, y349). "Twin Forge-Wardens" upright baseline y440 = main's line.
+
+A PLATE TOO LOW FOR ITS LETTERS: THE TABLE FOR THE KIT (the lead's ruling of 5:29 AM, pick 1: "the list [...] by plate goes in your report as a table (plate, count, the rows short)"). MEASURED by `tests/ui/caps-on-plates.test.ts` over every carried file (all windows, the three Text sizes), by the flat face; "rows short" is 2 less the clear rows under the tail's faint row:
+
+| plate | words | rows short: words |
+|---|---|---|
+| badge | 5 | 1: 2, 2: 1, 3: 2 |
+| bar.escape.track | 12 | 1: 3, 2: 3, 4: 3, 5: 3 |
+| chip | 137 | 2: 4, 3: 58, 4: 33, 6: 42 |
+| key.wide | 4 | 1: 2, 2: 2 |
+| pill.dark | 9 | 1: 1, 2: 4, 3: 2, 4: 1, 5: 1 |
+| pill.dark.plain | 236 | 1: 85, 2: 82, 3: 55, 4: 7, 5: 7 |
+| pill.pale | 28 | 1: 1, 2: 9, 3: 18 |
+| plate.boss_name | 21 | 1: 6, 2: 9, 4: 6 |
+| section.pill | 129 | 1: 13, 2: 39, 3: 6, 4: 66, 5: 5 |
+| section.strip | 41 | 1: 15, 2: 14, 3: 12 |
+| stepper.plate | 14 | 1: 7, 4: 7 |
+| all | 636 | |
+
+Whether the face grows or the word shrinks is the kit's sum and the lead's ruling; nothing of it is built here.
+
+THE RULED EXCEPTION, lifted rows by plate, MEASURED by the same test: badge 11 (at most 6.0 px), bar.escape.track 12 (at most 7.0 px), chip 592 (at most 10.0 px), key.wide 8 (at most 7.0 px), pill.dark 12 (at most 9.0 px), pill.dark.plain 775 (at most 8.0 px), pill.pale 138 (at most 5.0 px), plate.boss_name 21 (at most 7.0 px), section.pill 151 (at most 9.0 px), section.strip 138 (at most 7.0 px), stepper.plate 46 (at most 7.0 px), strip.parchment 1 (at most 2.0 px), tab 267 (at most 2.0 px).
+
+MEASURED (alone on the machine, niced, nothing beside it; clock read at each stamp): `npx tsc --noEmit` exit 0 (before the commit). `npm run build` 5:53:28 to 5:53:43 AM, exit 0. `npx vitest run tests/ui tests/app` 5:53:43 to 6:06:34 AM, exit 0: 265 files passed, 0 failed; 3,478 tests: 3,471 passed, 0 failed, 2 skipped, 5 expected fail. `node tests/ui/strip-still.mjs` 6:06:34 to 6:08:49 AM, exit 0: judged 198 in 4 windows at 3 Text sizes, faults 0. Beside the vitest run: reads of files only; beside the strip still: one `git fetch` of the trial's head (6:07 AM, the lead's mail). Free disk after: 5,479 MB. Narrow, before it: caps-on-plates 10 of 10; with seated-caps, seat, seat-moments, bar-amount, ink-middle, paint-treatment, strip-centred: 8 files, 120 passed, 1 expected fail.
+
+NOT RUN: the whole `npm test` (plan-values --check and tests outside tests/ui and tests/app), the page check, the join with trial/t51's second head.
+
+PICKS (2):
+1. A row is: marked words alone on plates of the same rows, their own boxes on the same rows, drawn at one size and weight (the lead's 5:37 ruling says "like plates in one row" and names no measure of like). `src/ui/strip-words.ts` `capsOnPlates`.
+2. On a plate too low the word stands at the higher of the ink's middle and main's line (the lead's ruling of 5:29 says the ink's middle; the rule of the round of 4:09 says nothing worse than main; where the two part, main's line is kept). Same place.
+
+NOT DONE / UNKNOWN: words of different drawn sizes in one row are not levelled (a name shrunk to its room stands by its own smaller capitals, as on main); two words on one plate, a word on a card or on no plate keep main's line, so a marked word and an unmarked one side by side are not levelled by this rule; a row's baseline may hop between states when a tailed word enters the row (ruled: the lift is the row's); the tails are sums of the lay, the stills are the readers'; UNKNOWN until a reader measures: every row above on the painted still.
+
+## T52 FIRST ROW: (C) WHOLE, the ink rev back for a word ALONE IN THE MIDDLE OF A PLATE, with the tail rule in whole rows, the dash, the bar's fill and (iv) the seated plates (the lead's orders of 4:25, 4:47 and 4:58 AM MT, Dec 6, 2026; branch `agent/screens-3-ink`, a line of nine commits over the handed 313d6b4ff; measured sha 460ba6cb6e59ca86df4aee37ea022df91669b4db)
+
+WHY IT DID NOT RIDE T51's SECOND CUT: 870c50b92 (the first four commits) was RED in my own run: tests/ui + tests/app 4:44:43 to 4:57:04 AM, exit 1, 264 files: 263 passed, 1 failed; 3,472 tests: 3,461 passed, 4 failed (tests/ui/bar-amount.test.ts in the four windows), 2 skipped, 5 expected fail. WHAT I DID NOT RUN before I pushed 870c50b92 and told the readers: tests/ui whole on the tail rule (only its own two files). The readers 6 and 7 then measured three more faults on it, each cured below.
+
+THE ORDER: "(C) the ink rev back, with, each red first: (i) a heading that stands on an ornament keeps main's baseline [...]; (ii) the tail rule [...]; (iii) row 100: GIANT's last row no nearer its rim than on main; (iv) UPGRADES on the sideways phone moves as the upright one did"; 4:58 AM: "the cure red first: a bar's fill and a piece of the plate's own are no second word; (iv) with a painter that measures through a made pen and a made document; then ONE run of tests/ui + tests/app whole before any push".
+
+FILES OUTSIDE MY OWN IT MOVES: `src/ui/compose.ts` (lent: the mark back, the field `lift` of a text item, one call at the end of `compose`) and `src/ui/paint.ts` (lent: three sites: `- (item.lift ?? 0)` where a marked word's row is set in `word` and `beside`, and the capitals' row in `after`, the seated plate's word).
+
+WHAT IT HOLDS (a line a thing):
+- fb81e5e50 (RED): the composer's `caps` mark back as it stood in bb71e1407, and `tests/ui/caps-on-plates.test.ts` (new, mine): every carried file composed; a marked word (i) stands on a plate of the kit (the register's row of kind `plate`), in the plate's middle row to half a point, (iii) alone on it. RED, MEASURED: 28,659 marked words on no plate, 1,509 not alone, 3,026 with a tail.
+- 7913535cf (cure of (i), (iii)): `capsOnPlates` in `src/ui/strip-words.ts`, called once at the end of `compose`: the mark is taken off every word but one that stands alone in the middle of a kit plate. A heading on an ornament or on nothing, a word on a card, a box or a panel, and two words on one plate are drawn as main draws them.
+- 8d8810852 (RED) and 870c50b92 (cure): the tail rule's first make (the face's table gains `tails`: `tests/ui/fit/face-ink.py`, `src/ui/face-ink.json`); superseded by the next two.
+- eddfd6b71 (RED): the three faults of 870c50b92 as clauses: the tail rule COUNTED IN WHOLE ROWS as a reader counts them on the still (1,358 words under 2 clear rows), a dash carries the mark (619), a bar's fill takes the mark off the figure on its track.
+- the cure of the three (one commit): (a) A BAR'S FILL IS NO SECOND PLATE: a thing that is no plate and lies inside a plate with a well (the register's `well`: a bar's track) is looked through; 718 marked words stand on a track over its fill; tests/ui/bar-amount.test.ts is green again. (b) A DASH IS NOT MARKED (a word with no letter and no figure): it keeps main's line. (c) THE TAIL RULE IN WHOLE ROWS: the baseline's row as the painter rounds it, the tail's last row its outline's deepest and one faint row more (`TAIL_SOFT_PX`), the face's last whole row; under 2 clear rows the word carries a `lift` that leaves just 2. ON A PLATE TOO LOW FOR ITS LETTERS the lift ends where the word's ink (capitals' top to tail's end) stands in the middle of the face (PICK, below). The cap "never higher than main's baseline" of 870c50b92 is gone: it was reckoned wrong (the sixth and seventh readers measured the word 1 to 3 px UNDER main).
+- the RED of (iv): `tests/ui/seated-caps.test.ts` (new, mine): THE PAINTER'S REAL `word`, `seated` and `after` run in Node through A MADE PEN: PixiJS's measuring canvas (`DOMAdapter`'s `createCanvas`) and the painter's own asker of the face's line (a made `document`) both get a pen that tells the face's `rise` and `fall` (src/ui/face-ink.json) and a made width. RED, MEASURED: 219 marked words after a seat's rule drawn by their line (UPGRADES 4 px high on the computer, 5 on the iPad, 8 on the sideways phone), in 378 files of abandon_confirm, main_menu, resume_panel, save_notices.
+- the cure of (iv): `after()` of `src/ui/paint.ts` sets a marked one-line word by its capitals, less its lift, as `word` and `beside` do.
+- 460ba6cb6: the note over the expected-fail clause of `tests/ui/ink-middle.test.ts`.
+
+THE RULED EXCEPTION, the rows named (the lead, 4:09 AM: "the word is lifted just enough to clear 2 px and the row is named as that exception, no fault"). MEASURED by the test over every carried file (the lay's sums in whole rows, NOT the stills): lifted, by the plate's part: badge 11 (at most 5 px), bar.escape.track 12 (7), chip 248 (9), key.wide 8 (7), pill.dark 10 (9), pill.dark.plain 503 (8), pill.pale 62 (5), plate.boss_name 21 (7), section.pill 151 (9), section.strip 85 (7), stepper.plate 32 (7), strip.parchment 1 (1), tab 267 (2).
+A PLATE TOO LOW FOR ITS LETTERS (the ink in the middle of the face, under 2 clear rows; the KIT'S row), MEASURED by the same test: badge 3, bar.escape.track 9, chip 137, key.wide 2, pill.dark 2, pill.dark.plain 135, pill.pale 18, plate.boss_name 9, section.pill 86, stepper.plate 14.
+
+PICKS (3):
+1. A plate too low for its letters: the ink stands in the middle of the face (the lead's ruling of 4:09 AM names the lift "just enough to clear 2 px" and no case where the face cannot give it). `src/ui/strip-words.ts` `capsOnPlates`.
+2. The tail's soft row: one row under the outline's last is counted as the tail's (`TAIL_SOFT_PX`; the sixth reader's method, "faint last row counted"). Same file.
+3. A dash on a plate keeps main's line up and down: it is not marked. RULED since (the lead's ruling of 5:14 AM as the sixth reader passed it to me at 5:16: "A plate whose whole word is a dash, or any mark with no capital and no tail, is centred by its own ink, in the plate's middle; the rule of capitals to baseline is for words."). What is built is "as main has it", which both readers measured in the middle (the world map's wallet T28 B31, the strip's pills T18 B19); no rule of the dash's own ink is built, so a dash that main sets off the middle stays off. Same file.
+
+STATED, not measured on a still by me: every pixel claim above. The lay's sums are what the test holds; the readers 6 and 7 measure the stills.
+
+NOT DONE, each named:
+- a marked word is centred in its plate's BOX, not its LIT FLAT FACE. The sixth reader measured the B rows by the lit face on 870c50b92: B1 to B8, B10 to B13, B15 to B17, B19, B20 closed (0 to 2 high) with the box's middle; so no face rule is built.
+- two words on one plate (B9 BUY and its price, B14 LEVEL SELECT, B21 Skip and "+18 XP", row 100), words on cards and boxes, plateless headings, square key caps (the register calls `key.square` no plate): main's baseline.
+- B22 (BUY 280 on the computer 11.5 px left), B23 (GOLD in its head plate), row P (the XP bar under Pause on the computer): mine for T52, not begun.
+- a word made smaller to fit its room is lifted as at its whole size.
+
+UNKNOWN, a risk I name: where a binder lays a second seen word or a shape that is no bar's fill on a plate while a state shows, the plate's label is no longer alone and loses the mark for that state (a jump of a few pixels between two states). The bar's fill was such a case and is cured; no other is met in the carried files' tests; not walked on the live page.
+
+MEASURED ON 460ba6cb6 (each run alone on the machine, niced):
+- tsc --noEmit: exit 0 (5:08 AM).
+- npm run build: 5:08:33 to 5:08:47 AM, exit 0.
+- tests/ui + tests/app whole: 5:08:47 to 5:21:12 AM (742.99 s), exit 0; 265 files: 265 passed; 3,475 tests: 3,468 passed, 0 failed, 2 skipped, 5 expected fail.
+- the strip's still (`node tests/ui/strip-still.mjs`): 5:21:12 to 5:23:24 AM, exit 0: judged 198 in 4 windows at 3 Text sizes; faults 0.
+- free disk after the runs: 5,788 MB.
+NOT RUN on this sha: the whole `npm test` (plan-values --check, the folders beside tests/ui and tests/app), the page check, the join with trial/t51 586bae19.
+
 ## T51 HAND-IN, PICK (B): ONE STRIP ONE STATE, the strip left to right, Pause at one place, and no word set up and down by its capitals (the lead's rulings of 3:20, 3:23, 3:31, 4:05 and 4:09 AM MT, Dec 6, 2026; branch `agent/screens-3-ink`, code sha a75dd9911, over the merge cbe018b29 of the landed main 06f459f6 into bb71e1407)
 
 WHICH OF THE TWO: (B). The lead, 4:09 AM: "(B) the left-to-right cure of the strip and the plates WITHOUT the ink rev (the up-and-down cure waits for T52)"; "nothing rides that makes a thing worse than main". FILES OUTSIDE MY OWN IT MOVES: `src/ui/compose.ts` (G's, lent) and `src/ui/paint.ts` (lent); no carried layout, no register, no CARRY.json, no MANIFEST.json.
