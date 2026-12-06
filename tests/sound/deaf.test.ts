@@ -36,6 +36,12 @@
 // not the deep rides', since these rides are longer than all the others together: the gate's time is the
 // lead's to give (PICK, at KEPT_SWITCH below).
 //
+// THE OTHER KEPT RIDES. Every level the kept rides do not ride (the first of each land and the other levels:
+// KEPT_REST_LEVELS below, a PICK) is ridden by a knight kept alive the same way ONLY UNDER A SWITCH of its own:
+// SOUND_REST_KEPT=1 npx vitest run tests/sound/deaf.test.ts (and by the tool that makes the lists, which rides
+// all). With the two lists every level of the data is ridden to its end by one switch or by the other. Neither
+// `npm test` nor the gate rides them.
+//
 // THE WORDS. A word is one part of a signal's key. A word of a deaf signal that no line of the pairing and no
 // line of the ends names, at any trigger and in any part, is STRANGE: the sender says a thing the sound has no
 // name for at all (a card of an elite form, a form of a body). tests/sound/deaf.json lists them under `words`,
@@ -72,8 +78,8 @@
 //  - a listed word that no ride sends today and that is no word of the contract's lists: the list may hold more than one
 //    day's rides say. The tool drops it;
 //  - a word that is sent only on a level whose switch is not set, later in a level than the rider lives where
-//    no kept ride rides it (a first level; every level without the kept rides' switch), or only by a rider
-//    these two are not;
+//    no kept ride rides it (every level without its kept rides' switch), only on a seed that is not the
+//    bed's first, or only by a rider these two are not;
 //  - a signal that fits a line of the wrong cue: that side is the owed lists'.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -214,14 +220,26 @@ const KEPT_SWITCH = 'SOUND_KEPT';
 const KEPT: boolean = process.env[KEPT_SWITCH] !== undefined || process.env.SOUND_DEAF_WRITE !== undefined;
 /**
  * THE OTHER KEPT RIDES (the map's row O362, what stood open of it after SOUND 41: the levels the kept rides do
- * not ride are heard only as far as a rider lives).
+ * not ride are heard only as far as a rider lives, and on most of them he falls early: the report's SOUND 41
+ * says how early).
  */
-const KEPT_REST_LEVELS: LevelId[] = [];
+// PICK (the plan names no rider and no levels for the sound's rides, as at KEPT_WAYS and DEEP_LEVELS): every
+// level the kept rides do not ride, the first of each land and the others, is ridden once by a knight kept
+// alive, by KEPT_WAYS, for its whole length, ONLY UNDER A SWITCH of its own. They are more than twice the kept
+// rides (STATED from those: about two minutes of one core a ride), so no other switch, `npm test` or the gate
+// rides them until the lead gives them time. With KEPT_LEVELS they are every level of the data. To undo or to
+// move them under the kept rides' switch: these lines alone.
+const KEPT_REST_LEVELS: LevelId[] = [...FIRST_LEVELS, ...REST_LEVELS];
+/** The switch of the other kept rides: set, every level the kept rides do not ride is ridden by a knight kept alive too. The tool that makes the lists rides them always. */
+const KEPT_REST_SWITCH = 'SOUND_REST_KEPT';
+const KEPT_REST: boolean = process.env[KEPT_REST_SWITCH] !== undefined || process.env.SOUND_DEAF_WRITE !== undefined;
+/** The levels a knight kept alive rides in this run, by the switches set. */
+const KEPT_RIDDEN: LevelId[] = [...(KEPT ? KEPT_LEVELS : []), ...(KEPT_REST ? KEPT_REST_LEVELS : [])];
 /** The route of a run that ends by the knight's fall, in the contract's word. */
 const FALL: EndRoute = 'death';
 const rides: LandRide[] = [
   ...RIDDEN.flatMap((level) => WAYS.map((way) => landRide(level, way))),
-  ...(KEPT ? KEPT_LEVELS.flatMap((level) => KEPT_WAYS.map((way) => landRide(level, way, true))) : []),
+  ...KEPT_RIDDEN.flatMap((level) => KEPT_WAYS.map((way) => landRide(level, way, true))),
 ];
 
 /** Every kind of signal the rides sent, once. */
@@ -283,8 +301,9 @@ describe('the first level of every land, and under the switch the levels the pla
     expect(RIDDEN.length, `${DEEP_SWITCH} ${DEEP ? 'set' : 'not set'}, ${REST_SWITCH} ${REST ? 'set' : 'not set'}`).toBe(FIRST_LEVELS.length + (DEEP ? DEEP_LEVELS.length : 0) + (REST ? REST_LEVELS.length : 0));
     for (const level of DEEP_LEVELS) expect(() => data.level(level), level).not.toThrow();
     expect(KEPT_WAYS.length).toBeGreaterThan(0);
-    expect(rides.length, `${KEPT_SWITCH} ${KEPT ? 'set' : 'not set'}`).toBe(RIDDEN.length * WAYS.length + (KEPT ? KEPT_LEVELS.length * KEPT_WAYS.length : 0));
-    expect(rides.filter((ride) => ride.kept).length).toBe(KEPT ? KEPT_LEVELS.length * KEPT_WAYS.length : 0);
+    expect(KEPT_RIDDEN.length, `${KEPT_SWITCH} ${KEPT ? 'set' : 'not set'}, ${KEPT_REST_SWITCH} ${KEPT_REST ? 'set' : 'not set'}`).toBe((KEPT ? KEPT_LEVELS.length : 0) + (KEPT_REST ? KEPT_REST_LEVELS.length : 0));
+    expect(rides.length).toBe(RIDDEN.length * WAYS.length + KEPT_RIDDEN.length * KEPT_WAYS.length);
+    expect(rides.filter((ride) => ride.kept).length).toBe(KEPT_RIDDEN.length * KEPT_WAYS.length);
     const fitting = readerOf(TABLE, 'The sound');
     for (const ride of rides) {
       const deaf = ride.kinds.filter((signal) => fitting(signal).length === 0).length;
@@ -314,6 +333,7 @@ describe('the first level of every land, and under the switch the levels the pla
     const listed = [...KEPT_LEVELS, ...KEPT_REST_LEVELS];
     expect(new Set(listed).size).toBe(listed.length);
     expect([...listed].sort()).toEqual([...every].sort());
+    console.log(`sound deaf, the kept rides' levels: ${KEPT_LEVELS.length} the review samples (${KEPT_SWITCH}=1), ${KEPT_REST_LEVELS.length} others, the first of each land among them (${KEPT_REST_SWITCH}=1), of ${every.length} levels of the data`);
   });
 
   it('red control: with the lines that name one heard attack struck out, that attack is strange and no other word is', () => {
@@ -413,7 +433,7 @@ describe('what the rules say and the sound has no name for, as two lists that on
     const strangeKinds = heard.deaf.filter((signal) => signal.key.split(KEY_JOIN).some((word, part) => heard.strange.includes(lineOf(signal.trigger, part, word))));
     const by: Record<string, number> = {};
     for (const signal of heard.deaf) by[signal.trigger] = (by[signal.trigger] ?? 0) + 1;
-    console.log(`sound deaf: ${sentKinds.length} kinds of signal on ${rides.length} rides of ${FIRST_LEVELS.length} first levels and ${RIDDEN.length - FIRST_LEVELS.length} levels beyond them (${DEEP ? 'the deep rides ridden' : `the deep rides not ridden: ${DEEP_SWITCH}=1 rides them`}; ${REST ? 'the other levels ridden' : `the other levels not ridden: ${REST_SWITCH}=1 rides them`}; ${KEPT ? `${rides.filter((ride) => ride.kept).length} of the rides by a knight kept alive` : `the kept rides not ridden: ${KEPT_SWITCH}=1 rides them`}); ${sentKinds.length - heard.deaf.length} heard, ${heard.deaf.length} deaf; `
+    console.log(`sound deaf: ${sentKinds.length} kinds of signal on ${rides.length} rides of ${FIRST_LEVELS.length} first levels and ${RIDDEN.length - FIRST_LEVELS.length} levels beyond them (${DEEP ? 'the deep rides ridden' : `the deep rides not ridden: ${DEEP_SWITCH}=1 rides them`}; ${REST ? 'the other levels ridden' : `the other levels not ridden: ${REST_SWITCH}=1 rides them`}; ${KEPT ? `${KEPT_LEVELS.length * KEPT_WAYS.length} of the rides by a knight kept alive on the sampled levels` : `the kept rides not ridden: ${KEPT_SWITCH}=1 rides them`}; ${KEPT_REST ? `${KEPT_REST_LEVELS.length * KEPT_WAYS.length} of the rides by a knight kept alive on every other level` : `the other kept rides not ridden: ${KEPT_REST_SWITCH}=1 rides them`}); ${sentKinds.length - heard.deaf.length} heard, ${heard.deaf.length} deaf; `
       + `${strangeKinds.length} of the deaf carry a word no line names (${heard.strange.length} words on the rides, ${unnamedWords(TABLE).length} words of the contract's lists no line names, ${lists.words.length} listed: ${[...new Set(lists.words.map(wordOf))].join(', ') || 'none'}); `
       + `the other ${heard.deaf.length - strangeKinds.length} are of words the sound names elsewhere and are not listed. Deaf kinds by trigger: ${Object.entries(by).map(([trigger, n]) => `${trigger} ${n}`).join(', ')}. `
       + `Cards: ${lists.cards.length} of ${allCards.length} attack cards of the data are named by no line of attackBeat (${lists.cards.map(nameOfCard).join(', ') || 'none'}).`);
