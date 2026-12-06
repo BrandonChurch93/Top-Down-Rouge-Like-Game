@@ -668,6 +668,33 @@ export function listFadeFault(rules) {
   if (held === undefined) return `${SRC}/kit.json names no soft end of a cut list (rules.list_fade): run --take`;
   return JSON.stringify(held) === JSON.stringify(LIST_FADE) ? null : `${SRC}/kit.json holds another soft end of a cut list (rules.list_fade) than this script names: run --take`;
 }
+/**
+ * THE HEIGHT OF A PLATE THAT HOLDS A WORD, IN ITS WORD'S SIZE (KIT 64). The lead's row of Dec 6, 2026, 6:41 AM MT
+ * (on the gate clock's "Escaping": "the capitals stand on the lit face's first row and the ink fills the face, 0
+ * clear rows: no line of words cures it, the plate is too low for its words. Yours: a plate one step taller or the
+ * words one step smaller, your pick") and his rulings of 7:21 AM MT: "YES, the strip at 2 times its word's size,
+ * its top edge kept" and "YES, way (i). One named figure, words_tall, on the row bar.escape.track; the third
+ * helper's composer reads it". The kit paints nothing new for it (the strip is a plate with a run, laid at any
+ * height): it NAMES the figure, here once, and carries it to kit.json (`rules.words_tall`, written by --take) and
+ * to the row of the register (`words_tall`), where the composer reads it. The red row is (r) of
+ * tests/world/kit/lay_measure.mjs, on the painted still.
+ * PICK (the kit's, KIT 64, mailed 7:16 AM MT with the sheet assets-src/ui-kit/proof/Dusk Knight - the gate clock
+ * strip Escaping as it stands and taller ...; the lead's YES above): 2, the strip taller and not the word smaller,
+ * since the word is at the kit's least size on the phones already (16 of the layout's unit) and the carried
+ * layouts lay the strip at 1.375 to 1.54 times its word (22 of 16, 47 of 32).
+ */
+export const WORDS_TALL = {
+  rows: { 'bar.escape.track': 2 },
+  says: 'the height of a plate where it holds a word, as a multiple of the size of that word in the layout: the composer lays the plate that many times its word\'s size high, its top edge kept where the layout has it, and the word on the plate\'s one line. A rule of the composer: the kit paints no new picture for it and names the figure alone, a row a figure (the lead\'s rulings of Dec 6, 2026, 7:21 AM MT)',
+};
+/** What a build says of a kit.json whose rules hold other heights than the ones named here, or none, or of a named row the kit does not hold; null where all is one. */
+export function wordsTallFault(rules, rows) {
+  const held = rules?.words_tall;
+  if (held === undefined) return `${SRC}/kit.json names no height of a plate that holds a word (rules.words_tall): run --take`;
+  if (JSON.stringify(held) !== JSON.stringify(WORDS_TALL)) return `${SRC}/kit.json holds other heights of a plate that holds a word (rules.words_tall) than this script names: run --take`;
+  const lost = Object.keys(WORDS_TALL.rows).filter((name) => !rows?.[name]);
+  return lost.length ? `the kit names a height in its word's size (words_tall) for ${lost.join(', ')}, and holds no row of that name` : null;
+}
 /** The words of a painted face on a row of the register (KIT 53): laid, as a rim's, only where the build ships the kit's own pictures. */
 export const FACE_WORDS = ['face', 'face_air', 'band', 'face_point'];
 /**
@@ -1251,8 +1278,8 @@ export function take(root = ROOT, rev = 'origin/main') {
     screens: SCREENS,
     fonts: { [FACE.role]: { source: FACE.from, file: `fonts/${name(FACE.from)}`, sha256: sha256(face), licence_source: FACE.licence, licence: `fonts/${name(FACE.licence)}`, licence_sha256: sha256(licence) } },
     ...(Object.keys(awaited).length ? { awaited } : {}),
-    // What the kit names and paints no picture of (LIST_FADE).
-    rules: { list_fade: LIST_FADE },
+    // What the kit names and paints no picture of (LIST_FADE, WORDS_TALL).
+    rules: { list_fade: LIST_FADE, words_tall: WORDS_TALL },
     rows,
   };
   const dir = join(root, SRC);
@@ -1647,6 +1674,8 @@ export function build(root = ROOT, given = {}) {
       if (face.band !== undefined) out.band = face.band;
       if (face.point !== undefined) out.face_point = face.point;
     }
+    // The height of the plate where it holds a word, in its word's size (WORDS_TALL): a rule of the composer.
+    if (WORDS_TALL.rows[name] !== undefined) out.words_tall = WORDS_TALL.rows[name];
     // The kit's own caps (OWN_CAPS): the right cap as short as the left, the run what they leave; the record's said beside them.
     if (kind === 'plate' && OWN_CAPS.includes(name)) {
       const cap = Math.min(...row.caps);
@@ -1870,6 +1899,8 @@ export function build(root = ROOT, given = {}) {
   faults.push(...rampFaultsOf(byCode));
   // The soft end of a cut list is the one this script names, in kit.json as here.
   { const fault = listFadeFault(kit.rules); if (fault) faults.push(fault); }
+  // The height of a plate that holds a word is the one this script names, in kit.json as here, on a row the kit holds.
+  { const fault = wordsTallFault(kit.rules, kit.rows); if (fault) faults.push(fault); }
   const register = {
     version: VERSION,
     note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`; of a frame `band_pt`, how far its painted band reaches in from the left, the top, the right and the bottom edge in pt at its `slice_pt`, as drawn), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',

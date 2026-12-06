@@ -26,9 +26,9 @@
 // No size of the game is typed: a word's box is read from the carried layout, the scale from the still's width
 // over the layout's ground, the air from the register's row (`face_air`).
 //
-//   node tests/world/kit/lay_measure.mjs --from <dir> [--text 125,150]
+//   node tests/world/kit/lay_measure.mjs --from <dir> [--text 125,150] [--lay <the stills tool's trial file>]
 // prints every row's cells measured on stills already drawn into <dir>/words and <dir>/bare (stills.mjs --out).
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
@@ -56,7 +56,9 @@ const BYTES = 4;
 /** Levels of 255: a row is of the lit flat face where its light is within this many of the face's own (the lead's
  * rule of Dec 6, 2026, 6:41 AM MT: "a row counts as the lit flat face when its light is within 4 of the face's own"). */
 const FACE_LIT = 4;
-/** Rows of the lit flat face that stay clear under a tail (the same mail: "would leave 2 clear rows of the face under it"). */
+/** Rows of the lit flat face that stay clear under a tail (the same mail: "would leave 2 clear rows of the face under it")
+ * and, by the lead's ruling of 7:21 AM MT the same day, over the capital as well ("no fewer than 2 clear rows of the
+ * face over the capital AS WELL AS under the tail, in every window and at Text 100 and 150"): one figure for both. */
 const TAIL_CLEAR = 2;
 /** The shares of the fullest row's ink that a row of the capitals' top and a row of the baseline hold (the sixth reader's). */
 const CAP_SHARE = 0.08;
@@ -65,9 +67,16 @@ const BASE_SHARE = 0.35;
 const layoutPath = (screen, moment, window, text) => join(ROOT, 'src', 'ui', 'layouts', screen, `${moment}_${FAMILY[window]}${text ? `_t${text}` : ''}.json`);
 const stillPath = (dir, kind, screen, moment, window, text) => join(dir, kind, screen, `${moment}_${window}${text ? `_t${text}` : ''}.png`);
 
+/** A TRIAL'S ELEMENTS (the stills tool's `--lay` file: a layout's name to its elements), read in the place of the
+ * carried layout's where the stills were drawn from them (`--lay <file>` of this script): a tool's trial, never a
+ * moment of the game, and never set by a test of npm test. */
+let TRIAL = null;
+export const tryLay = (map) => { TRIAL = map; };
+
 /** Every element of a carried layout with its box in px of a still `width` px wide (a child's box is in its parent's). */
 export function elementsOf(screen, moment, window, text, width) {
-  const lay = JSON.parse(readFileSync(layoutPath(screen, moment, window, text), 'utf8'));
+  const tried = TRIAL?.[`${moment}_${FAMILY[window]}${text ? `_t${text}` : ''}`];
+  const lay = tried ? { elements: tried } : JSON.parse(readFileSync(layoutPath(screen, moment, window, text), 'utf8'));
   const k = width / lay.elements[0].box[2];
   const out = [];
   const walk = (list, ox, oy) => {
@@ -259,7 +268,9 @@ const crowned = (word, by) => (dir, cell, text) => {
  * still under the word's own columns: the rows about the ink's middle whose light (the mean of the three channels
  * over those columns) is within FACE_LIT of the middle row's. The letters are the ink's box, its shadow left out
  * (`inkOf`): the figure is the lesser of the rows clear over the letters' top and of the rows clear under their
- * lowest row less TAIL_CLEAR, and holds at 0 or more.
+ * lowest row, each less TAIL_CLEAR, and holds at 0 or more (the lead's ruling of 7:21 AM MT: as many clear rows over
+ * the capital as under the tail). It is asked in the four windows at Text 100 and again at the largest Text size the
+ * carried layouts of the moment name (AT_TEXT).
  */
 const tailRoom = (word) => (dir, cell, text) => {
   const r = read(dir, cell, text);
@@ -270,7 +281,7 @@ const tailRoom = (word) => (dir, cell, text) => {
   while (top > 0 && Math.abs(rowLight(top - 1) - own) <= FACE_LIT) top--;
   while (foot < r.bare.height - 1 && Math.abs(rowLight(foot + 1) - own) <= FACE_LIT) foot++;
   const over = ink[1] - top, under = foot - ink[3];
-  return { off: Math.min(over, under - TAIL_CLEAR), least: true, says: `letters y${ink[1]}..${ink[3]}, the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the letters over the face's top` : `${over} rows clear over the letters`}, ${under < 0 ? `${-under} rows of a tail under the face's foot` : `${under} rows clear under the tail`} of ${TAIL_CLEAR} asked` };
+  return { off: Math.min(over, under) - TAIL_CLEAR, least: true, says: `letters y${ink[1]}..${ink[3]}, the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the letters over the face's top` : `${over} rows clear over the capital`}, ${under < 0 ? `${-under} rows of a tail under the face's foot` : `${under} rows clear under the tail`}, ${TAIL_CLEAR} asked of each` };
 };
 /**
  * (p): ONE PANEL, ONE MIDDLE (the lead's ruling of Dec 6, 2026, 2:47 AM MT: "the title stands on the window's
@@ -361,6 +372,21 @@ export function levelOneLay() {
   return out;
 }
 
+/**
+ * THE GATE CLOCK'S WORD AT THE LARGEST TEXT SIZE (row r; the lead's ruling of Dec 6, 2026, 7:21 AM MT: "in every
+ * window and at Text 100 and 150"). The size is not typed: it is the largest the carried layouts of the moment name
+ * (their `_t<size>` files). The stills tool draws the moment with `--text <size>` into the folders `words.text` and
+ * `bare.text`.
+ */
+const escaping = 'boss_bar/bar_runner_escaping';
+const textMost = (at) => {
+  const [screen, moment] = at.split('/');
+  const sizes = readdirSync(join(ROOT, 'src', 'ui', 'layouts', screen)).map((f) => new RegExp(`^${moment}_.*_t(\\d+)\\.json$`).exec(f)?.[1]).filter(Boolean).map(Number);
+  if (sizes.length === 0) throw new Error(`the carried layouts of ${at} name no Text size but the first`);
+  return String(Math.max(...sizes));
+};
+export const AT_TEXT = { variant: '.text', moment: escaping, text: textMost(escaping) };
+
 const four = (moment, more = {}) => WINDOWS.map((window) => ({ moment, window, ...more }));
 export const ROWS = [
   { row: 'h', what: 'the level plate: "Level 21" between the seal and the root of the point', rule: `the figure as far from the seal as from the root of the point, to ${WITHIN_PX} px, at two figures and at one`,
@@ -400,8 +426,8 @@ export const ROWS = [
     cells: four('codex_armoury/early'), measure: inBox(() => 'entry name') },
   { row: 'l', what: 'the foot of a list that is cut through a painted thing (the first reader\'s P24; the phone held sideways)', rule: `no more than ${WITHIN_PX} px of the cut thing stand on the list's last row, and it stands one soft end's length above (the register's \`list_fade\`)`,
     cells: [['list_not_approved', 'Move Left slot 1'], ['after_reset_not_approved', 'Move Left slot 1'], ['swap_not_approved', 'Hold slot 1']].map(([moment, cut]) => ({ moment: `remap_keys/${moment}`, window: 'phoneSideways', list: 'action list', cut })), measure: softEnd },
-  { row: 'r', what: 'the gate clock\'s word "Escaping" within its strip\'s lit flat face (the lead\'s row of 6:41 AM)', rule: `no letter over the lit flat face's top, and ${TAIL_CLEAR} rows of it clear under the tail`,
-    cells: four('boss_bar/bar_runner_escaping'), measure: tailRoom(() => 'Escaping') },
+  { row: 'r', what: 'the gate clock\'s word "Escaping" within its strip\'s lit flat face (the lead\'s row of 6:41 AM)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under the tail, at Text 100 and ${AT_TEXT.text}`,
+    cells: [...four(escaping), ...four(escaping, { variant: AT_TEXT.variant, text: AT_TEXT.text })], measure: tailRoom(() => 'Escaping') },
   { row: 'g', what: 'the TREASURE plate\'s seal and the experience bar (the phone held sideways)', rule: 'the seal\'s wax clear of a painted experience bar',
     cells: [{ moment: 'chest/chest_summary_one', window: 'phoneSideways', seal: 'title banner crest seal', bar: 'experience bar' }], measure: clear },
 ];
@@ -412,7 +438,7 @@ export const MOMENTS = [...new Set(ROWS.flatMap((r) => r.cells.map((c) => c.mome
 /** A row measured in every cell: each cell's figure and words, and the worst cell (the greatest fault). */
 export function measureRow(row, dir, text = '') {
   const cells = row.cells.map((cell) => {
-    const m = row.measure(dir, cell, text);
+    const m = row.measure(dir, cell, cell.text ?? text);
     const holds = m.least ? m.off >= 0 : m.off <= WITHIN_PX;
     const fault = m.least ? -m.off : m.off - WITHIN_PX;
     return { ...cell, ...m, holds, fault };
@@ -425,6 +451,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const arg = (name) => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
   const dir = arg('--from');
   if (!dir) { console.error('lay_measure: --from <dir of stills> is asked'); process.exit(2); }
+  if (arg('--lay')) tryLay(JSON.parse(readFileSync(arg('--lay'), 'utf8')));
   for (const text of ['', ...(arg('--text') ?? '').split(',').filter(Boolean)]) {
     for (const row of ROWS) {
       let m;
