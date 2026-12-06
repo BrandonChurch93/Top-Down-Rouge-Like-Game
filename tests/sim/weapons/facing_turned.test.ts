@@ -55,6 +55,7 @@ const WEAPONS: { id: string; fusion?: true; grid?: true; holds: string }[] = [
   { id: 'saints_ray', holds: 'WPN l.139: the beam appears on the facing' },
   { id: 'cathedral_of_dawn', fusion: true, holds: 'the first beam on the facing' },
   { id: 'unbroken_charge', fusion: true, holds: 'the lanes on the facing' },
+  { id: 'stormward_snares', fusion: true, holds: 'WPN l.1018, l.1106: three snares in a line behind the knight' },
   { id: 'comet_flail', fusion: true, grid: true, holds: 'the chain starts on the facing' },
   { id: 'the_wild_hunt', fusion: true, holds: 'the circle, counted from the facing' },
 ];
