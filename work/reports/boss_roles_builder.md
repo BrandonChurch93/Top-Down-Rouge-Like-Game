@@ -146,6 +146,97 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2b: W4 MUSTER LINE, EACH SIDE CARRIES ITS MARK: the floor ahead of the row stays marked, behind it it clears (O790 (C), the cure; Dec 6, 2026, 2:56 PM MT)
+
+Signed J2b. The lead's ruling of 1:23 PM MT, (C): "the floor AHEAD of the row stays marked while the row marches
+and clears behind it. That is a cure of yours in warlord.ts, RED FIRST, to J2 for read and run first"; (B), as
+corrected at 1:26 PM MT: "you give each side its mark for the paint, the box from wall to wall along the march
+and from the edge of the aisle to the wall"; the ring cut is the scene's and nothing is asked of it. (A), the
+corners: no cure, closed. For J2's read and run; not a hand-in until he names it.
+
+### What moves
+
+| Commit | What |
+|---|---|
+| `e9a97571d3101965447e14cbc7edc951672744e8` | RED: `tests/sim/boss/warlord-muster-mark.test.ts` (new, one test) |
+| `9793012e299e26a5aa907186f6d1dd58f91a9d7e` | the cure: `src/sim/boss/warlord.ts`; the measure `tests/sim/boss/role-corners.measure.test.ts` reads the scene's list too |
+| `59f1c9647ab2ccac0a1ab68be10c00e39ba0d682` | my merge of the seat's head `4047cadbd736603bd21c1a42092ef0e96e7e0e82` (J2's word of 2:25 PM MT) |
+
+- **The cure** (`warlord.ts`, `sideMark`): each of the card's two hazards carries `tellAt` and a `mark`, a
+  Stampede band's box (`role.ts`, `laneBox`, read and not written) along the march, from `back` to the far wall,
+  across from the aisle's edge to the wall on its side. At the tell `back` is the start wall and `from` the
+  tell's tick; on every tick of the march `back` is the row's back (`rowReach`). The told shape (the way-out
+  check's, radius 10.6 L) and the row that hurts are as they were: the mark is written for the paint.
+- **The red test** holds, over 9,000 ticks with the rider put at nine places loop by loop: the mark on both
+  hazards, `tellAt` = `mark.from` < `liveAt`; the box along the march, its front at the far wall, its back at
+  the start wall in the tell and at the row's back in the strike (within two ticks' march); across from the
+  aisle's edge (no farther than the other wall) to the wall; a side with no floor says `none`; on a grid of
+  0.25 L the floor beside the aisle and not behind the row is marked, the floor behind the row and the aisle
+  are not.
+
+### MEASURED
+
+| What | Command | Clock (MT) | Count |
+|---|---|---|---|
+| THE RED, before the cure (on d40a3d1a and the test) | `nice -n 15 npx vitest run tests/sim/boss/warlord-muster-mark.test.ts` | 1:35:51 to 1:35:53 PM | 1 failed: "tick 367: side 1 carries a mark: expected undefined to be defined" |
+| the file, after the cure (before the merge) | the same | 1:43:14 to 1:43:49 PM | 1 passed |
+| the boss folder (before the merge) | `nice -n 15 npx vitest run tests/sim/boss` | 1:43:49 to 1:50:51 PM | 274 files passed, 4 skipped; 4,654 tests passed, 37 skipped, 12 todo |
+| the quick list (before the merge) | work/INTEGRATION.md l.1059 | 1:50:51 to 2:04:32 PM | 158 files passed; 1,370 tests passed, 37 skipped, 4 todo |
+| `npm run build` (before the merge) | | 2:04:32 to 2:04:49 PM | exit 0 by its last lines (4 replays in dist, 0 outside addresses) |
+| `npm run replay` (before the merge) | | 2:04:49 to 2:45:37 PM | PASS, 14 of 14 replays equal at every checkpoint and at the end |
+| `npx tsc --noEmit -p .` on 59f1c964's tree | | 2:48:21 to 2:48:30 PM | exit 0 |
+| the boss folder on 59f1c964's tree | as above | 2:48:30 to 2:55:15 PM | 274 files passed, 4 skipped; 4,657 tests passed, 37 skipped, 12 todo |
+| the measure on 59f1c964's tree | `LANE_CORNERS=1 nice -n 15 npx vitest run tests/sim/boss/role-corners.measure.test.ts` | 2:55:15 to 2:55:19 PM | 6 of 6 passed |
+
+"Before the merge" is the tree of d40a3d1a with the test and the cure, uncommitted then, the same three files
+as e9a97571 and 9793012e hold but for five comment lines of the test folded at 1:42 PM MT (before every run of
+the table but the red). Nothing was worked beside a run. The exit of the first chain's runs was not kept by my
+script (it printed the clock's): each is read from the run's own last lines.
+
+- The test's own count (MEASURED, both trees alike): 12 Muster Lines, 855 ticks of a tell and 2,475 of a march
+  read; 6,066 boxes held and 594 sides with no floor (`none`); 0 sides that hold the whole ring (the aisle
+  beyond the other wall did not come up: that branch of `sideMark` is NOT MET by a test); 5,894,368 places
+  asked: 3,359,284 marked beside the aisle and not behind the row, 1,404,722 clear behind the row, 1,130,362
+  clear in the aisle.
+- What the scene lists (MEASURED by the measure, on this tree, which has no T53 scene): at the first tell 2
+  items, mark `stampede`, 1.225 and 3.725 L wide, along the march from -6.000 to 6.000 L, their corners
+  1.978 and 0.942 L beyond the round wall (before the cure the told sides reached 15.542 to 19.970 L beyond
+  it); on a marching tick (564 of 451 to 676) the two items run from the rows' backs, -1.120 L, to 6.000 L.
+  `paintCut` none on this tree: the cut at a locked ring is the scene's T53 (STATED by the lead, 1:26 PM MT).
+- The stored rides: all 14 equal at every checkpoint. Whether any of them holds a Muster Line is UNKNOWN to
+  me (not read).
+
+### TRIAL STILLS, not the lead's sheet
+
+MEASURED and LOOKED AT by me, each at its whole size, on the tree before the merge with the cure (1:38:48 to
+1:41:19 PM MT, 0 errors of the page): LA1.9, the stronger Warchief, the first Muster Line, the computer window
+1920x1080 (ticks 53155 and 53309) and the upright phone 1179x2556 (ticks 52667 and 52821). In the tell: two
+boxes, one on each side of a clear aisle, the fill sweeping from the start wall, their four corners a little
+beyond the round wall and nothing over the rest of the window. On the march: the two boxes from the row's
+back to the far wall, the floor behind clear. ONE THING SEEN: on a marching tick nothing draws the row itself
+apart from the mark ahead of it (before the cure the row's own band was the only thing drawn): where the row
+is, is said by the box's back edge alone. The six guards of l.524 are not in these stills; who draws them is
+NOT READ by me. The lead's sheet (the tell before and after the cure, both windows) is made on
+T53's main once it lands (his word of 1:26 PM MT); these four are kept outside the repo.
+
+### NOT RUN
+
+The whole `npm test` (the house's rule). After the merge: the quick list, the build, `npm run replay` (the
+merge brings J2's `marksman-la7.ts` and three tests of his, measured by him). `LANE_CORNERS=1` beside any
+other file. No still on T53's scene.
+
+### My picks (both said in `sideMark`'s comment, each with its undo)
+
+1. **Who clears the mark behind the row.** l.524 says that it clears and not who clears it. The dive's lane of
+   `skylord.ts` (`laneMark`) stands whole and leaves the clearing to the picture, which keeps a lane from the
+   back of what hurts or of the body that owns the hazard, whichever is farther back
+   (`src/scenes/level/footprint.ts`, `keptLane`, read and not written). The Warlord runs no row: he stands
+   near the start wall on one side's floor (MEASURED: -5.400 L along the march, 0.000 across, radius 0.6), so
+   that side would stay marked behind the row. The role draws the box in itself, tick by tick. To undo:
+   `back` is the start wall on every tick.
+2. **A side with no floor** (the aisle's edge at or beyond the wall on that side): its mark says `none`, a box
+   without width on the wall's line. To undo: the kind is a Stampede band's whatever the width.
+
 ## J2: THE JOIN OF THE LURE BOLTS on the seat's head, its one red cured; the measure of ab543e55; my line on J2b's three shas (the lead's words of Dec 6, 2026, 1:23 and 2:14 PM MT; written 2:22 PM MT)
 
 Signed J2. The code head of this block is `ca0de0f7cde8bebba12b27c2103414aded4ce812`; the commit that
