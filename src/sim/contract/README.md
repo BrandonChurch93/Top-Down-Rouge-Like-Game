@@ -1051,6 +1051,13 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Nobody writes it in this cut: the weapons' builder writes it on the stones' `bounce` in his own rev (`src/sim/weapons/rune_stones.ts` l.124, l.193, l.223), and the scene reads it there after.
 - The bed's watch (`tests/sim/integration/fills.ts`, `fillFaults`) names a way that is no number of that span, at every tick of a whole run. Held by `tests/sim/contract/weapon-fired-way.test.ts` (4) and `tests/sim/integration/weapon-fired-way.test.ts` (10).
 
+### The glyph's word and the family of a word: `patch.cross`, `markFamilyOf` (Dec 6, 2026, 4:52 AM MT; the mapper's row O1728; a PICK on `agent/contract-glyph`, in no hand-in until the lead rules it)
+
+- The need (the elites' builder's finding of 2:39 AM MT): the Elder Briar Witch's Hex-Cross Root Glyph and the Briar Snags both said `patch` on `Hazard.mark`, so a painter had no word to tell them by, and the plan sets them apart (`game-plan/ENEMIES-elites.md` l.143: a "distinct crossed-X" glyph, "visually distinct from regular circular LA2 `Briar Snags`").
+- The word: `patch.cross` in `DANGER_MARK_KINDS`, behind `fuse` (`chevrons` stays the last word, as three tests read it). It says the footprint's form and nothing of its look. Its maker writes it in place of `patch`, on the glyph alone; the snags keep `patch`; `Hazard.shape` and `mark.shape` stay the disc, so where the glyph slows does not move.
+- The family: `markFamilyOf(kind)` (`src/sim/contract/marks.ts`) gives the word before the point: `patch` for `patch.cross`, `sweep` for `sweep.against`, the word itself where it has no point. A reader that asks whether a mark is a patch asks the family and compares no pointed word by name. The readers that compare to `patch` today, each its owner's to move BEFORE the maker writes the word: `src/scenes/level/model.ts` l.4369 (`MARK_PATCH`), `src/world/marks/paint.ts` l.679 and `src/world/marks/dev/patch-cast.ts` l.30 (`PATCH.word`).
+- Nobody writes the word in this cut, and no hash moves. `tsc` is red in one line until the marks' painter adds his row: `tests/world/marks/footprints.test.ts` l.34, `KINDS`. Held by `tests/sim/contract/mark-patch-cross.test.ts` (10).
+
 ### Words of `src/contracts/world.ts` for T48: `cast`, `gates`, the kind `arenaWall`, the marks `patch` and `fuse`, the flag `leaving` (Dec 5, 2026, 7:11 AM MT; lent by the lead by name, 4:45 and 6:15 AM MT; the scene's builder's words written as sent)
 
 - `WorldItem.cast?`: on a live patch that shares its group with another live patch, the printed discs of every live patch of the cast, the same array on each item and each line, so a painter lays one wash.
