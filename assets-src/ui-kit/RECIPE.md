@@ -2,6 +2,10 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 83, on the cut of T53 (fe7c362f): the escape track painted again larger
+
+No call of a model. `bar.escape.track` is made again at 1651 x 104 from the kept take `original/takes/bar_escape_track_t1.png` by: `node pipeline/art/ui_kit.trim.mjs`, then `python3 assets-src/ui-kit/redrawn/make.py`, then `python3 assets-src/ui-kit/rims/make.py`, then `npm run kit`, then `node pipeline/art/ui_kit.base_table.mjs`; each has its `--check`. The sheet: `python3 assets-src/ui-kit/proof_escape_track.py "<the head in words>"` over stills of `node tests/world/kit/stills.mjs --source --windows ipad --out out/work/t53/{old,new} boss_bar/bar_runner_escaping`.
+
 ## What this folder holds
 
 Two pictures here were generated (Dec 3, 2026, by the lead's word of 3:26 AM MT): one take each of `icon.guide_arrow` and `icon.close`, the two icons the kit lacks. Takes made: 2. Takes kept: 0 until the lead has seen them (they are used nowhere). Everything else is the kit's own file or made by code. See Takes, at the end.
