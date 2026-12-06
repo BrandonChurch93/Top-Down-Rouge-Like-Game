@@ -10,6 +10,7 @@
 // scene's live list; with no painter named (a pack that did not load, a page with no pack) the stand-in
 // lays it. So the line is drawn only where the pack does not stand: a fallback, and marked so by name.
 import { afterEach, describe, expect, it } from 'vitest';
+import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import type { State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -28,7 +29,8 @@ const GROUND = groundStandIn(FIRST_LAND);
 
 /** The ground's item of the demo state, a level of the first land, in a window. */
 function groundOf(window: string): { state: State; ground: DrawItem } {
-  const state = demoScene(aspectOf(window)).state;
+  // The bed tests no view: its body is laid at no view, by name.
+  const state = demoScene(aspectOf(window), undefined, ZOOM_NONE).state;
   const model = new SceneModel();
   model.tick(state, []);
   const ground = copy(model.list(state, 0)).find((it) => it.kind === 'ground')!;
