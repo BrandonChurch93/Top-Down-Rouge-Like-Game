@@ -1,5 +1,91 @@
 # Report of core_math_builder (newest on top)
 
+## T51 HAND-IN, on the merge of the landed main 06f459f6: SOUND 39, 40 and 41 over it; the ten rides of the ticks ridden there (Dec 6, 2026; written 4:04 AM MT)
+
+The order. The lead's landing mail of round T50, 3:29 AM MT: "(1) fetch and MERGE origin main 06f459f6 into
+your branch (never rebase, never force); (2) run your own folder and quick list on the merged tree, alone, with
+its times; ... (3) send ONE sha, the mail beginning "T51 HAND-IN", by 4:45 AM MT." His ruling of 3:36 AM: "NO
+OWNER RUNS THE WHOLE npm test BEFORE HANDING IN ... name the whole run NOT RUN." His word of 2:36 AM: "on my
+landing mail, merge the landed main and ride the ten rides there".
+
+Commits: ced4578d (the merge of origin main 06f459f606e86668a4520d2e1f8d8023a53359e4 into agent/sound 8ca7b8b4,
+no conflict, no file of the sounds moved by it) and this report. src/data/MANIFEST.json is main's, not moved by
+me. No list of the sounds moved; deaf.json unmoved (git status clean after every run).
+
+MEASURED on ced4578d (one chain, alone on this machine, niced; nothing beside it; I worked on nothing while it
+ran), begun 3:39:17 AM:
+- npx tsc --noEmit: 0.
+- The quick list (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts), to 3:46:01 AM: 24 files
+  passed, 238 tests passed, 0 failed, 0 skipped; 391.41 s.
+- npm run build: 0, to 3:46:20 AM.
+- The deep file (SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts), to 4:03:54 AM: 11 passed, 0 failed;
+  1,052.33 s; 64 rides; 1,208 kinds, 786 heard, 422 deaf: the same three numbers as on 8ca7b8b4 before the
+  merge. The quick list's own line: 440 kinds, 305 heard, 135 deaf on 16 rides, the same as before the merge.
+- THE TEN RIDES OF THE TICKS on the landed main (the test's own lines): enemies 412 (Bleed) and 408 (Burn),
+  part 5 and 5, unseen 4 and 4, boss 12 and 12, lords 12 and 12: 886 ticks told as enemyHit, 0 say they are
+  ticks, 886 heard as blows. The key is not on main 06f459f6; the ten rides are green there because no sender
+  marks a tick, as the judge is built (SOUND 38).
+- Free disk after the chain: 6.0 GB.
+
+NOT RUN: npm test whole (the lead's ruling of 3:36 AM). SOUND_REST=1 on the merge (ridden on SOUND 41's green
+tree before the merge, below). SOUND_KEPT=1 (no line and no list moved). The lists' tools.
+
+STATED: the first and the deep rides give the same counts before and after the merge, so I expect the other 48
+levels' rides unmoved too; no run holds that on the merge.
+
+PICKS: 1 new in SOUND 41 (REST_LEVELS, tests/sound/deaf.test.ts l.184); 2 in SOUND 39 (src/sound/budget.ts
+FLOOD_WORDS, src/sound/engine.ts floodHeld). By the grep of the PICK lines of src/sound and tests/sound: 49 on
+this head (47 on 0b282849, 45 on 19b78267).
+
+NOT DONE:
+- The ten rides on a head that holds the key and its three senders: there is none yet (the lead, 2:36 AM: one
+  round together or none). The cast in `isTick` (src/sound/signals.ts) goes when the key is on main.
+- The cue of the Level Up hand (R007): the lead, 2:36 AM, "No Level Up cue yet: Brandon chooses its look first."
+- Standing: O361, the rest of O362 (below), the gate's SOUND_DEEP step, the engine constructed nowhere in src.
+
+## SOUND 41, on agent/sound over SOUND 40: O362, the levels no switch of the sounds rode are ridden under a switch of their own (Dec 6, 2026; written 4:04 AM MT)
+
+The order. The lead, 2:36 and 2:46 AM MT: "take the first OPEN row of the mapper's rev 142 that names a sound
+and needs neither DV71 nor the key, say which in one line to me and to the mapper, and begin it". Named at 2:48
+AM: O362 (work/OWED.md of the mapper's rev 142, 24b2b0f9), the sha by 6:30 AM.
+
+Commits over 0b282849: 480bef7d (RED: 1 of 11 fails by a seam, tsc 0), 8ca7b8b4 (GREEN). tests/sound/deaf.test.ts
+only: no file of src, none of another owner; no list of the sounds moved; deaf.json unmoved.
+
+WHAT IT HOLDS:
+- REST_LEVELS: every level of the data that is neither a land's first nor one the review samples, made from
+  the data's own list of levels (48 of them; a PICK). They ride the same two ways as the deep levels (the
+  knight at the enemies, the knight away) ONLY under SOUND_REST=1, and are judged by the same rule: no kind
+  goes unheard by a word no line names that deaf.json does not list.
+- A test of its own, in every npm test: the three lists (8 first, 24 sampled, 48 others) are every level of
+  the data, 80, none twice: no level is left that no switch rides.
+- The file's print line names which of the three lists were ridden.
+
+MEASURED (each run alone, niced; nothing beside it):
+- RED 480bef7d: `npx vitest run tests/sound/deaf.test.ts`: 1 failed, 10 passed (11); 349.11 s; tsc 0.
+- SOUND_REST=1 on the green tree, 2:55:35 to 3:13:56 AM: 11 passed; 1,098.60 s; 112 rides (16 of the first
+  levels, 96 of the 48 others); 943 kinds, 644 heard, 299 deaf; NO NEW STRANGE WORD; deaf.json unmoved.
+- 8ca7b8b4, one chain 3:14:23 to 3:39:01 AM: tsc 0; the quick list 24 files passed, 238 tests passed, 0
+  failed, 397.07 s; the deep file 11 passed, 64 rides, 1,049.93 s; npm run build 0; free disk 6.0 GB.
+
+WHAT THESE RIDES DO NOT HEAR, said plainly (MEASURED from the test's own lines of that run): of the 96 rides
+of the other levels 94 end by the knight's fall (the 48 at the enemies all; of the 48 away 46, and 2 run the
+whole length). The share of the level's length lived: least 0.011, middle 0.079. The rider carries nothing and
+is not kept alive, so these rides hear the opening of each of the 48 levels and little of what comes after.
+The row is not closed by this rev.
+
+NOT RUN: npm test whole. SOUND_KEPT=1. The lists' tools (SOUND_DEAF_WRITE=1 now rides the other levels too:
+about 18 minutes more of it; not run, no list moved).
+
+PICKS: 1 new, REST_LEVELS (tests/sound/deaf.test.ts l.184; the plan names no levels for the sound's rides,
+game-plan/ENEMIES-behaviours.md l.535 as at DEEP_LEVELS). The easiest to undo: a list and a switch in a test.
+
+NOT DONE (O362's remainder):
+- The 48 other levels by a knight kept alive (RunStart.keptAlive, as KEPT_WAYS rides the sampled levels), so
+  each is heard to its end; and a second seed. STATED cost, from the kept rides' time of an earlier
+  rev (about 45 minutes for 24 rides, this report below): about 90 minutes for 48 rides, under a switch, never
+  in npm test.
+
 ## SOUND 40, on the trial head trial/t50 b3531f06: the ticks ridden on a part of a body and on a body that is no target (Dec 6, 2026; written 2:34 AM MT)
 
 The order. The lead, 1:37 AM MT (quoted in the section below); my line in the hand-in of SOUND 39, 2:04 AM MT:
