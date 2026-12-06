@@ -1,8 +1,13 @@
 {
- "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Powder-Badger of EN4 (EN4-3); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose boots the script cannot read alone (a keg on the ground beside them), the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the boots where a pose does not stand on it. 'steady' names the clips whose keys keep one upper body and differ in the legs alone (the walk): cut-keys.py stands their upper body where it stands over the boots on the mean of the clip's own keys. Every key is whole: the frame of kegs, the match and the apron are baked in.",
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Powder-Badger of EN4 (EN4-3); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose boots the script cannot read alone (a keg on the ground beside them), the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the boots where a pose does not stand on it. 'steady' names the clips whose keys keep one upper body and differ in the legs alone (the walk): cut-keys.py stands their upper body where it stands over the boots on the mean of the clip's own keys. Every key is whole: the frame of kegs, the match and the apron are baked in. HIS STRONGER FORM (EN9-3, one great barrel on his back): the sheets named in 'byBody' hold as their scale figure the pose of EN9-3, taller than EN4-3 by its barrel, so cut-keys.py scales them by the height of his BODY, the cap's top to the ground, measured on the approved crop of EN4-3 ('reference.crop', the cap's own columns 'reference.cap'). For the keys in which the great barrel stands on the ground (barrel-tell-2, -3, -4) 'stance' names the BARREL's own first and last column on the sheet, not the boots': the barrel stands on the key's ground point, where the set barrel piece (body-la1-great-barrel) is laid from the tick the wind-up ends, and he stands beside it.",
  "reference": {
   "key": "EN4-3 Powder-Badger",
-  "heightPx": 512
+  "heightPx": 512,
+  "crop": "passed-in/EN4-3-crop-alpha.png",
+  "cap": [
+   346,
+   400
+  ]
  },
  "canvas": {
   "width": 1400,
@@ -91,10 +96,40 @@
    "hunt-1",
    "hunt-2",
    "hunt-3"
+  ],
+  "t1_dreadentry.png": [
+   "cal",
+   "dreadentry-1",
+   "dreadentry-2",
+   "dreadentry-3",
+   "dreadentry-4"
+  ],
+  "t2_barrela.png": [
+   "cal",
+   "barrel-tell-1",
+   "barrel-tell-2"
+  ],
+  "t3_barrelb.png": [
+   "cal",
+   "barrel-tell-3",
+   "barrel-tell-4"
+  ],
+  "t1_barrelc.png": [
+   "cal",
+   "barrel-turn-1",
+   "barrel-look-1"
+  ],
+  "t1_barrelrun.png": [
+   "cal",
+   "barrel-run-1",
+   "barrel-run-2",
+   "barrel-run-3",
+   "barrel-run-4"
   ]
  },
  "steady": [
-  "move"
+  "move",
+  "barrel-run"
  ],
  "stance": {
   "roll-tell-1": [
@@ -108,6 +143,25 @@
   "roll-tell-3": [
    1009,
    1200
+  ],
+  "barrel-tell-2": [
+   1462,
+   1603
+  ],
+  "barrel-tell-3": [
+   874,
+   1016
+  ],
+  "barrel-tell-4": [
+   1465,
+   1576
   ]
- }
+ },
+ "byBody": [
+  "t1_dreadentry.png",
+  "t2_barrela.png",
+  "t3_barrelb.png",
+  "t1_barrelc.png",
+  "t1_barrelrun.png"
+ ]
 }
