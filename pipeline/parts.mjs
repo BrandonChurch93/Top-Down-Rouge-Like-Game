@@ -362,15 +362,39 @@ export const RULED = [
 ];
 
 /**
+ * THE KINDS THAT WAIT ON BRANDON (the lead's ruling of Dec 6, 2026, 4:23 AM MT, on the mapper's pick F: "F (sound
+ * cues and the film under a heading of their own, waiting on Brandon)"). No builder owes a rule for these: what
+ * would build them is his to give (the lead's mail to the builders of Dec 4, 2026, 10:32 PM MT, point 2: "It is
+ * NOT leave to spend ElevenLabs credits (0), to make the final render of the film"; Brandon's words in the same
+ * mail, that he may have picked the audio he wants for the game). So the count says them under a heading of
+ * their own, apart from the kinds no rule holds yet. PICK (the mapper's, with the plan's lines): `sound_cue` is
+ * the row "Sound events" of the table of kit/03-METHOD.md (l.58) and `film` its row "The showcase film" (l.59).
+ * A kind leaves this list by a line of RULED, on the lead's word.
+ */
+export const WAITS = [
+  { kind: 'sound_cue', on: 'Brandon', what: 'the audio he picks for the game, and his leave to spend the credits that make a sound' },
+  { kind: 'film', on: 'Brandon', what: 'his leave for the final render of the film' },
+];
+
+/** The kinds that wait, each with the number of its lines that stand. */
+export function waiting(register, kinds = KINDS, waits = WAITS) {
+  const live = register.parts.filter((p) => !p.gone);
+  const on = new Set(kinds.filter((k) => k.on).map((k) => k.kind));
+  return waits.filter((w) => on.has(w.kind)).map((w) => ({ ...w, parts: live.filter((p) => p.kind === w.kind).length }));
+}
+
+/**
  * What no rule holds yet, by name and number: every kind of the register with no line of RULED, and of a kind
  * ruled by classes the classes with none (`of`). The lines that stand are counted; a line marked gone is not.
+ * A kind of WAITS is not said here: it waits on Brandon, not on a rule.
  */
-export function notRuled(register, kinds = KINDS, ruled = RULED) {
+export function notRuled(register, kinds = KINDS, ruled = RULED, waits = WAITS) {
   const live = register.parts.filter((p) => !p.gone);
   const lines = new Map(ruled.map((r) => [r.kind, r]));
+  const held = new Set(waits.map((w) => w.kind));
   const out = [];
   for (const k of kinds) {
-    if (!k.on) continue;
+    if (!k.on || (held.has(k.kind) && !lines.has(k.kind))) continue;
     const mine = live.filter((p) => p.kind === k.kind);
     const line = lines.get(k.kind);
     if (!line) { out.push({ kind: k.kind, parts: mine.length }); continue; }
@@ -394,11 +418,14 @@ export function ruleLines(register, screens = null) {
   const whole = silent.filter((s) => s.of === undefined);
   const classes = silent.filter((s) => s.of !== undefined);
   const parts = silent.reduce((n, s) => n + s.parts, 0);
+  const held = waiting(register);
+  const names = [...new Set(held.map((h) => h.on))];
   return [
     `parts: RULED (a part of these kinds is built by its rule alone, each held by its test): ${RULED.map((r) => r.kind).join(', ')}`,
     `parts: of a screen, ${SCREENS_HEAD.split(':')[0]} and no more (${SCREENS_FILE})`,
     `parts: ${(screens ?? '').split('\n').find((line) => line.startsWith(SCREENS_NUMBERS)) ?? `${SCREENS_NUMBERS} not read: ${SCREENS_FILE} is not there or holds no such line`}`,
     `parts: NOT RULED YET, ${whole.length} kinds${classes.length ? ` and ${classes.length} classes of the icons` : ''}, ${parts} parts: no rule says what builds them, so each stands a stand-in whatever is painted, and none is to be read as built or as owed: ${whole.map((s) => `${s.kind} ${s.parts}`).join(', ')}${classes.length ? `; of the icons: ${classes.map((s) => `${s.of} ${s.parts}`).join(', ')}` : ''}`,
+    ...(held.length ? [`parts: WAITS ON ${names.join(' AND ').toUpperCase()}, ${held.length} kinds, ${held.reduce((n, h) => n + h.parts, 0)} parts: no builder owes a rule for these, so none is to be read as built, as owed or as not ruled: ${held.map((h) => `${h.kind} ${h.parts} (${h.what})`).join(', ')}`] : []),
   ];
 }
 
