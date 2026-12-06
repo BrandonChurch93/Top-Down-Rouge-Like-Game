@@ -659,6 +659,54 @@ try {
       && read.inDead.x === 0 && read.inDead.y === 0
       && read.far.steer.x > 0 && read.far.steer.y === 0 && read.atTilt.x === Math.round(set.tilt * read.far.steer.x) && read.atTilt.y === 0,
       `stick: under a finger the stick is the player's: fixed, its middle stands at its place (not where the finger landed) through a far drag; its radius is ${set.now?.[SIZE]}'s (${read?.down.reachPx} px, was ${set.reach}); inside the player's dead zone ${set.now?.[DEAD]} nothing steers; the full tilt at its share of the radius over ${set.now?.[SENS]}: ${JSON.stringify({ read, faults })}`);
+    // THE STICK IS DRAWN (the lead's order of Dec 5, 2026, 7:49 PM MT; game-plan/BALANCE-feel.md l.274 and l.275;
+    // LEAD-RULINGS.md LR338; tests/app/stick-look.test.ts holds the circles' numbers to the plan's lines). The
+    // page says what its last picture drew of the stick (window.game.stick().drawn): on the ride above, fixed, the
+    // ring at rest with no finger, the knob with a finger and no farther than the ring; under Pause nothing; then
+    // floating: nothing with no finger, the ring where the thumb lands, and after it in the chase.
+    let seen = null;
+    if (!set.fault && set.riding === 'hud') {
+      const drawn = () => run(async () => { const g = window.game; await g.draw(); return g.stick(); });
+      const of = (s, part) => (s.drawn ?? []).find((c) => c.part === part) ?? null;
+      const land = { x: set.canvas[0] / 4, y: (set.canvas[1] * 9) / 10 };
+      const rest = await drawn();
+      await finger('pointerdown', land);
+      const held = await drawn();
+      await finger('pointermove', { x: set.canvas[0], y: land.y });
+      const far = await drawn();
+      await finger('pointerup', { x: set.canvas[0], y: land.y });
+      const back = await drawn();
+      const paused = await run(async () => { const g = window.game; g.pressControl('pause'); g.advance(2); await g.draw(); const out = { screen: g.screen().id, drawn: g.stick().drawn }; g.pressControl('run.pause.resume'); g.advance(2); await g.draw(); return { ...out, after: g.screen().id }; });
+      const floats = await run(async (mode) => { const g = window.game; g.core.store.setSetting(mode.row, mode.other); await g.draw(); return { mode: g.core.store.setting(mode.row), ...g.stick() }; },
+        { row: MODE, other: JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[MODE].value });
+      await finger('pointerdown', land);
+      const landed = await drawn();
+      // Dragged far to the right by small moves, as a thumb goes: the chase.
+      const MOVES = 60;
+      for (let i = 1; i <= MOVES; i++) await finger('pointermove', { x: land.x + ((set.canvas[0] - land.x) * i) / MOVES, y: land.y });
+      const chased = await drawn();
+      await finger('pointerup', { x: set.canvas[0], y: land.y });
+      const lifted = await drawn();
+      seen = { land, rest, held, far, back, paused, floats, landed, chased, lifted };
+      const near = (a, b) => Math.abs(a - b) < 1e-6;
+      const PARTS = ['inside', 'line', 'outer', 'disc', 'rim'];
+      const whole = (s) => PARTS.every((p) => of(s, p) !== null) && (s.drawn ?? []).length === PARTS.length;
+      const ringAt = (s, at) => whole(s) && ['inside', 'line', 'outer'].every((p) => near(of(s, p).x, at.x) && near(of(s, p).y, at.y));
+      const knobAt = (s, at) => whole(s) && ['disc', 'rim'].every((p) => near(of(s, p).x, at.x) && near(of(s, p).y, at.y));
+      seen.ok = {
+        'fixed, no finger: the ring at rest, the knob in its middle': whole(rest) && rest.middle === null && ringAt(rest, of(rest, 'inside')) && knobAt(rest, of(rest, 'inside')) && near(of(rest, 'inside').r, rest.reachPx),
+        'fixed, a finger down: the ring where it rested, the stick\'s own middle': whole(held) && ringAt(held, of(rest, 'inside')) && near(held.middle.x, of(rest, 'inside').x) && near(held.middle.y, of(rest, 'inside').y),
+        'fixed, dragged far: the knob stands the reach from the ring\'s middle': whole(far) && ringAt(far, of(rest, 'inside')) && near(Math.hypot(of(far, 'disc').x - far.middle.x, of(far, 'disc').y - far.middle.y), far.reachPx),
+        'fixed, the finger lifted: at rest again': whole(back) && JSON.stringify(back.drawn) === JSON.stringify(rest.drawn),
+        'under Pause nothing is drawn': paused.screen === 'pause' && (paused.drawn ?? [0]).length === 0 && paused.after === 'hud',
+        'floating, no finger: nothing is drawn': floats.mode !== set.now[MODE] && (floats.drawn ?? [0]).length === 0,
+        'floating, a finger down: the ring and the knob where the thumb landed': whole(landed) && ringAt(landed, land) && knobAt(landed, land),
+        'floating, dragged far: the ring has come after the finger and the knob stands on its line': whole(chased) && of(chased, 'inside').x > land.x && ringAt(chased, chased.middle) && near(of(chased, 'disc').x - chased.middle.x, chased.reachPx),
+        'floating, the finger lifted: nothing is drawn': (lifted.drawn ?? [0]).length === 0,
+      };
+    }
+    say(seen !== null && faults.length === 0 && Object.values(seen.ok).every((v) => v === true),
+      `stick: the stick is drawn as the page's last picture says (the ring and the knob by code, LR338): ${JSON.stringify(seen === null ? { set } : { ok: seen.ok, rest: seen.rest, chased: seen.chased, faults }).slice(0, 1500)}`);
     await context.close();
   }
   // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
