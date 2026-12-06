@@ -13,5 +13,8 @@ export const windowRestS = (): number => proseNumber('window_rest_ms') / MS_PER_
 /** LR515 (h): the change of a side, as a share of it, from which Pause shows after the new layout (l.21). */
 export const windowSideChangeShare = (): number => proseNumber('window_side_change_pct') / PCT;
 
-/** The touch stick's radius in pt for the size the setting touch_stick_size names (game-plan/BALANCE-feel.md l.271). */
-export const touchStickRadiusPt = (): number => radiusOfSize(settingWord('touch_stick_size') as TouchStickSizeWord);
+/**
+ * The touch stick's radius in pt for a word of the setting touch_stick_size (game-plan/BALANCE-feel.md l.271): the
+ * player's where it is handed, else the data's start.
+ */
+export const touchStickRadiusPt = (size: string = settingWord('touch_stick_size')): number => radiusOfSize(size as TouchStickSizeWord);
