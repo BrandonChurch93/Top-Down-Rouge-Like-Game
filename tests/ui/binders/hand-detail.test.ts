@@ -145,6 +145,57 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     }
   }, G2_READS_FILES_MS);
 
+  it('A SHEET ENDS ON A BORDER: its top and its foot cut through no card, no tool, no strip and no line of words of the hand under it; and where the sheet begun at its card and as tall as its lines cuts nothing, it stands so', () => {
+    // The lead's fault (3) of Dec 6, 2026, 1:23 PM MT: "on the upright phone the sheet over the first card ends
+    // through the name of the second card [...]: the sheet ends on a border of a card or between two cards,
+    // never through a line of words."
+    interface Span { name: string; x: number; right: number; top: number; foot: number }
+    const tells: [string, (state: State, card: HandCard) => CardTold][] = [['plain', plain], ...Object.entries(LINES).flatMap(([element, stages]) => stages.map((id, n): [string, () => CardTold] => [id, () => ({ mount: { element, stage: n + ONE }, ready: false })]))];
+    const spanOf = (el: LayoutElement, x = NONE, y = NONE, up = NONE): Span => ({ name: el.name, x: x + el.box![X]!, right: x + el.box![X]! + el.box![W]!, top: y + el.box![Y]! + up, foot: y + el.box![Y]! + el.box![H]! });
+    const shownKids = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => k.hidden !== true && k.box !== undefined);
+    /** A card with its tags. */
+    const cardSpan = (card: LayoutElement): Span => spanOf(card, NONE, NONE, Math.min(NONE, ...shownKids(card).map((k) => k.box![Y]!)));
+    const wordsOf = (el: LayoutElement, x: number, y: number): Span[] => [
+      ...(said(el) !== '' || el.name_id !== undefined ? [spanOf(el, x, y)] : []),
+      ...shownKids(el).flatMap((k) => wordsOf(k, x + el.box![X]!, y + el.box![Y]!)),
+    ];
+    let moved = NONE;
+    let stood = NONE;
+    for (const h of hands) {
+      const over = h.elements.slice(h.elements.findIndex((el) => el.name === PAGE) + ONE).filter((el) => el.hidden !== true && el.box !== undefined);
+      h.cards.forEach((card, i) => {
+        const own = cardSpan(card);
+        // What the hand lays under a sheet: every other card with its tags, every tool, every group that is no
+        // ground of the cards (the build's strip), each whole; and every line of words anywhere else.
+        const things: Span[] = over.filter((el) => el !== card).flatMap((el) => {
+          if (isCard(el)) return [cardSpan(el)];
+          const ground = within(card, el.box!);
+          if (isTool(el) || (shownKids(el).length > NONE && !ground)) return [spanOf(el)];
+          return wordsOf(el, NONE, NONE);
+        });
+        for (const [told, tell] of tells) {
+          const { sheet } = sheetOf(h, { card: i }, tell);
+          const at = `${h.at} card ${i} ${told}`;
+          const [left, right, top, foot] = [sheet!.box![X]!, sheet!.box![X]! + sheet!.box![W]!, sheet!.box![Y]!, sheet!.box![Y]! + sheet!.box![H]!];
+          const under = things.filter((t) => t.x < right - DUST && left < t.right - DUST);
+          const cuts = (edge: number): string[] => under.filter((t) => t.top + DUST < edge && edge < t.foot - DUST).map((t) => t.name);
+          expect([at, cuts(top), cuts(foot)]).toEqual([at, [], []]);
+          // As tall as its lines: the air over the first is the air under the last.
+          const lines = shownKids(sheet!);
+          const need = Math.max(...lines.map((el) => el.box![Y]! + el.box![H]!)) + Math.min(...lines.map((el) => el.box![Y]!));
+          const tall = Math.max(need, own.foot - own.top);
+          const from = Math.max(h.page[Y]!, Math.min(own.top, h.page[Y]! + h.page[H]! - tall));
+          if (cuts(from).length === NONE && cuts(from + tall).length === NONE) {
+            stood += ONE;
+            expect([at, Math.abs(top - from) < DUST, Math.abs(foot - from - tall) < DUST]).toEqual([at, true, true]);
+          } else moved += ONE;
+        }
+      });
+    }
+    // The test meets both: sheets that stand as they were laid, and sheets that had to give.
+    expect([stood > NONE, moved > NONE]).toEqual([true, true]);
+  }, G2_READS_FILES_MS);
+
   it('A TOOL: one plate more, drawn last, over the top edge of its tool and on the page; it says what the tool does, and why it is dimmed where it has no charge left', () => {
     for (const h of hands) {
       for (const tool of h.tools) {
