@@ -52,7 +52,7 @@ import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
-import { momentData, partsData, stageData } from './hand-moment/data';
+import { momentData, partsData, restData, stageData } from './hand-moment/data';
 import { asked as handAsked, shown as handShownOf, start as handStart } from './hand-moment/index';
 import type { Player as HandPlayer } from './hand-moment/index';
 import { partsOf } from './hand-moment/parts';
@@ -1752,12 +1752,15 @@ export function createCore(options: CoreOptions): Core {
     if (overlay === null || overlay.kind !== 'hand' || overlay.banishAsk !== null) return false;
     return !handShut() && state.run.gateTick >= overlay.inputFrom;
   }
-  /** The rest, counted once a page step; from the step it is whole the fact says what the finger rests on. */
+  /**
+   * The rest, counted once a page step; from the step it is whole (`level_up_long_press_s`, read by the
+   * moment's one reader, src/app/hand-moment/data.ts `restData`) the fact says what the finger rests on.
+   */
   function restStep(): void {
     if (resting === null) return;
     if (!restable(sim === null ? null : sim.state)) { resting = null; ui.handDetail = null; return; }
     resting.steps += 1;
-    if (resting.steps >= ticksOf(data.number('level_up_long_press_s'))) ui.handDetail = resting.on;
+    if (resting.steps >= ticksOf(restData().longPressS)) ui.handDetail = resting.on;
   }
   /**
    * PICK (rule 4 names the card; l.131, rule 5: a tool's "reason on demand", and the planning's point 20,
