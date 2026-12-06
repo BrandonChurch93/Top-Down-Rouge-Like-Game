@@ -7,6 +7,16 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE RECORD OF THE TWELVE FOR main bb9f84f1 (T49's landing), sent to the gates builder and the lead 8:56 PM MT; written Dec 5, 2026, 8:57 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+
+Order: the gates builder's ask of 7:38 PM and the lead's row of the same minute (by 1:00 AM; after the stick round's checks).
+
+- MEASURED on bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (tree 97fc3d10ab14bd7d64588658e8da3a08fc9b6115), detached, status clean before and after, alone, real node_modules, 8:37:03 to 8:55:57 PM: `npm run build` exit 0, dist 3,727 files, 137,089,225 bytes, sha256 86c0204d84cd6af26b8c2f0cba5dc624b60f788131d26463026092e9c4f696a6; `node tools/playproof.mjs --gate 2 --side-by-side` exit 0: GATE 2 PASS, 12 of 12 pairs; 16 rides (12 returning, 4 first), all clear, all 16 headless replays equal; 495 of 495 answers as given, 0 never given; the real-frames leg 2 of 2 green, the first-second rule NOT JUDGED (a software card); record wallMs 1,111,549.
+- THE FILE (out/work/mail, git ignores it): phase-2-twelve-on-main-bb9f84f1.json, sha256 536ebb8c4aea46dde91ac42f4aaeb66c8303498dcad8b7965f55fa4da3a08958, 67,662 bytes; it names the commit, the tree, dirty false, pass true, missing, notPassed and pastTime empty, and the dist sum above.
+- This main's proof is the one before the finger's cure (57c0bc2f, in the stick round): its steers hold no "exact" count. Touch 41,056 of 41,058 as given, controller 23,122 of 23,122, keyboard 13,217 of 29,759 (a keyboard gives eight ways: STATED). No red by that proof's rule.
+- Free disk 465 MB at the proof's end, 2.5 GB after its stills were cleared.
+- NOT run on it in this row: tsc, the tests, the six replays (run on this main's tree at the hand-in 888ff98c, block below).
+
 ## THE FIELD ZOOM'S START VALUE: THE JUDGED RIDE'S TEST HOLDS AT 0.75 AND AT 1.00 (for T50, one sha over 888ff98c); AND THE STICK ROUND'S VERDICT; written Dec 5, 2026, 8:36 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 Orders: the lead's note of 7:56 PM (passed by the riders builder 8:01 PM): before the data's `field_zoom_start` moves, every test holds at 0.75 AND at 1.00; the lead's mail of 7:49 PM: my checks on the stick round's trial head.
