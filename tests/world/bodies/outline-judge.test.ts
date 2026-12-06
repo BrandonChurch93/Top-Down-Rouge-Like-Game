@@ -105,20 +105,29 @@ const NAMED_WHOLE: string[] = [
 // 4:11 AM MT on d4c2891d): 13. The Gargoyle Hound on the upright phone (1.99 to 2.08) and the Siege Sapper on the computer
 // (1.82 to 2.10) left the list; the Camp Looter on the computer (2.06 to 1.96) entered it, NAMED to the lead with that rev's
 // mail (rule 7 of kit/addenda/027). No other body's figure moved.
+// ON THE JOINED PAIR (the bodies' T53 and the knight painter's bake b2ab5f53 over trial/t52 797e7172; the judge's run of
+// Dec 6, 2026, 10:10 to 10:25 AM MT on 76b5123e, the pack made of that tree; the lead's order of 9:58 AM MT: "the judge is
+// run again on the joined pair; say the counts"): 13. The Quarrelmaster on the sideways phone left the list (1.93 to 2.02);
+// none entered it. The stills are of the joined tree, so the places and figures of 9 of the 13 moved (the table below is
+// the record's, written from it by script, 10:29 AM MT): warhorn-herald.regular, ipad 1.90 to 1.82; warhorn-
+// herald.regular, phoneUpright 1.93 to 1.94; warhorn-herald.regular, phoneSideways 1.83 to 1.95; carrion-crow-
+// swarm.regular, wide 1.82 to 1.80; carrion-crow-swarm.regular, ipad 1.75 to 1.89; carrion-crow-swarm.regular,
+// phoneSideways 1.72 to 1.95; siege_breaker_ogre.boss, ipad 1.94 to 2.00; brigand_quarrelmaster.boss, phoneUpright 1.86
+// to 1.93. WHY they moved is not separated by a measure (STATED: the Herald is baked now; the rest is the trial's tree
+// under the same judge).
 const NAMED_TOUCHING_AT: { at: string; p10: string; was: string; px: [number, number]; solid: string; still: string }[] = [
   { at: 'body-la1-warhorn-herald.regular, wide', p10: '1.92', was: '1.92', px: [1033, 449], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.90', was: '1.82', px: [1078, 687], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.93', was: '1.82', px: [575, 1228], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.83', was: '1.80', px: [1268, 544], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.82', was: '1.61', px: [946, 753], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.94', was: '1.93', px: [575, 1228], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.95', was: '1.87', px: [1199, 572], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-rookery-gargoyle.regular, wide', p10: '1.95', was: '1.95', px: [899, 481], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-camp-looter.regular, wide', p10: '1.96', was: '1.96', px: [1039, 473], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.82', was: '1.82', px: [891, 528], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.75', was: '1.73', px: [938, 752], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.94', was: '1.86', px: [412, 114], solid: 'long 7', still: 'over-long' },
-  { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.72', was: '1.72', px: [1193, 572], solid: 'small 5', still: 'over-small' },
-  { at: 'enemy_la1_siege_breaker_ogre.boss, ipad', p10: '1.94', was: '1.91', px: [963, 659], solid: 'long 3', still: 'over-long' },
-  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.86', was: '1.75', px: [312, 1133], solid: 'small 5', still: 'over-small' },
-  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.93', was: '1.75', px: [1001, 444], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.80', was: '1.80', px: [972, 528], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.89', was: '1.89', px: [938, 752], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.94', was: '1.87', px: [412, 114], solid: 'long 7', still: 'over-long' },
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.95', was: '1.95', px: [1188, 599], solid: 'long 3', still: 'over-long' },
+  { at: 'enemy_la1_siege_breaker_ogre.boss, ipad', p10: '2.00', was: '1.93', px: [963, 659], solid: 'long 3', still: 'over-long' },
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.93', was: '1.75', px: [312, 1133], solid: 'small 5', still: 'over-small' },
   // named to the lead Dec 6, 2026, on T51's first head (586bae19: the Fox Plunder-Rider and the Powder-Badger are counted
   // built there, and the judge measures them): the giants' painter's body, in front of a solid alone; its open floor and
   // its whole floor are over the gate in every window.

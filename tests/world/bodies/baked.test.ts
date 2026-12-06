@@ -247,9 +247,8 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   it('the ledger\'s record names every baked part: baked, it holds its plain frames and no edge frame, and no more bytes than two-layered; the land and the peak are no heavier', () => {
     expect(existsSync(LEDGER), 'python3 assets-src/body-common/baked-proof.py ledger <two|baked>').toBe(true);
     const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
-    // the bodies painter's own nine (another owner's baked part is measured by its owner)
-    const THEIRS = ['body-la1-brigand-crossbowman', 'body-la1-warhorn-herald', 'body-la1-brigand-crossbowman-tougher', 'body-la1-warhorn-herald-tougher', 'body-la1-battering-rammer'];
-    expect(Object.keys(led.parts).sort()).toEqual(RULED.filter((d) => !THEIRS.includes(d)).sort());
+    // every ruled part but those still owed (OWED): the record is made of the pack, which says the word of the knight painter's four since his bake b2ab5f53
+    expect(Object.keys(led.parts).sort()).toEqual(RULED.filter((d) => OWED[d] === undefined).sort());
     for (const name of Object.keys(led.parts)) expect(withWordOf.map((p) => p.dir)).toContain(name);
     let two = 0, bakedBytes = 0;
     for (const [name, part] of Object.entries(led.parts)) {

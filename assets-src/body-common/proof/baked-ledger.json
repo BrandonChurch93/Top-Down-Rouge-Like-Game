@@ -153,22 +153,78 @@
     "edgeFrames": 17,
     "bytes": 606208
    }
+  },
+  "body-la1-brigand-crossbowman": {
+   "sizeL": 0.7,
+   "pxPerL": 98.534446,
+   "baked": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 540672
+   },
+   "two": {
+    "frames": 46,
+    "edgeFrames": 23,
+    "bytes": 983040
+   }
+  },
+  "body-la1-brigand-crossbowman-tougher": {
+   "sizeL": 0.7,
+   "pxPerL": 98.534446,
+   "baked": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 512000
+   },
+   "two": {
+    "frames": 46,
+    "edgeFrames": 23,
+    "bytes": 966656
+   }
+  },
+  "body-la1-warhorn-herald": {
+   "sizeL": 0.78,
+   "pxPerL": 98.534446,
+   "baked": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 765952
+   },
+   "two": {
+    "frames": 46,
+    "edgeFrames": 23,
+    "bytes": 1441792
+   }
+  },
+  "body-la1-warhorn-herald-tougher": {
+   "sizeL": 0.78,
+   "pxPerL": 98.534446,
+   "baked": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 753664
+   },
+   "two": {
+    "frames": 46,
+    "edgeFrames": 23,
+    "bytes": 1392640
+   }
   }
  },
  "what": "The megabytes of the baked edge, MEASURED by the pack and the picture ledger (python3 assets-src/body-common/baked-proof.py ledger <two|baked>, after npm run art, pipeline/art/dev/levels.mjs --write and src/app/doorways/picture-memory.mjs): `two` is the tree named with every listed part's edge a frame of its own again (bake.py --undo, in the working tree alone), `baked` the tree as committed. A part's bytes are its own sheets' as the pack says them (groups.<part>.memoryBytes).",
  "baked": {
-  "tree": "50f684d663744b5c0e86fe070a3429201cc6fcfa",
-  "changedInTheWorkingTree": 0,
-  "la1Bytes": 194451600,
-  "peakMB": 284.9,
+  "tree": "76b5123e4baa5b91863fc68a92f9060b1cabfb2d",
+  "changedInTheWorkingTree": 1,
+  "la1Bytes": 192239760,
+  "peakMB": 280.3,
   "peakOf": "of 300 MB",
   "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10"
  },
  "two": {
-  "tree": "50f684d663744b5c0e86fe070a3429201cc6fcfa",
-  "changedInTheWorkingTree": 299,
+  "tree": "76b5123e4baa5b91863fc68a92f9060b1cabfb2d",
+  "changedInTheWorkingTree": 399,
   "la1Bytes": 205874320,
-  "peakMB": 294.3,
+  "peakMB": 291.4,
   "peakOf": "of 300 MB",
   "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10"
  }
