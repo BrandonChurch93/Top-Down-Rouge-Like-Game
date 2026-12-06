@@ -97,8 +97,13 @@ export const DEAD_FUSE = {
   puffLeast: 0.7, puffMost: 1.1,
   /** THE RULING, change 2: "their angles uneven (no two gaps alike, none under 40 degrees)". PICK: the gaps differ by this step about the even fifth, in radians (14 degrees: 44, 58, 72, 86 and 100 degrees), dealt by the pop's count. */
   gapStep: (14 * Math.PI) / 180,
-  /** THE RULING, change 3: "their peak strength is 0.8, never whole". */
-  puffPeak: 0.8,
+  /**
+   * A PICK OF THIS LOOK, by the lead's ruling of Dec 6, 2026, 7:53 AM MT ("The puffs' peak 0.6: YES, red first, a named pick in your look") on the
+   * heap's sheets of 7:28 AM MT (assets-src/fx-keg/heap_sheet.py, proof/heap-measures.json): under a chain of nineteen pops a warning's edge lay two
+   * fifths to a half covered at change 3's 0.8 ("their peak strength is 0.8, never whole"), and was read through at 3:1 on 69 pairs in 100 on the
+   * computer and 59 on the upright phone; at 0.6 on 76 and 77. Never whole, as change 3 has it.
+   */
+  puffPeak: 0.6,
   /** How fast a puff thins over the recovery: its strength is the peak times what is left of the recovery to this power (pop_sheet.py l.174). */
   puffThins: 1.5,
   /** l.64 (the plan's l.305, "a low burst"): a puff rises this share of the radius over its life (the keg's blast: 0.3). */
