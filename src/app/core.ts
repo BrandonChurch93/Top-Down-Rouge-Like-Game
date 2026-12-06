@@ -1595,8 +1595,13 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function step(): boolean {
-    // The finger's rest on the open hand is counted on every step of the page, whatever the rules take.
+    const took = stepRules();
+    // The finger's rest on the open hand is counted on every step of the page, whatever the rules took, and
+    // after the moment's own count, so it ends on the very step the hand stops taking presses.
     restStep();
+    return took;
+  }
+  function stepRules(): boolean {
     // The loop threw in a ride: the rules take no more steps on this page.
     if (halted) return false;
     if (sim === null) return false;
@@ -1759,13 +1764,30 @@ export function createCore(options: CoreOptions): Core {
     if (overlay === null || overlay.kind !== 'hand' || overlay.banishAsk !== null) return false;
     return !handShut() && state.run.gateTick >= overlay.inputFrom;
   }
+  /** What a control of the hand is to the detail on demand: a card by its visible position, a tool by its name in the layout; null for any other. */
+  function handOn(control: { id: string; name: string }): { card: number } | { tool: string } | null {
+    const card = HAND_CARD.exec(control.id);
+    return card !== null ? { card: Number(card[1]) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+  }
+  /**
+   * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
+   * names no part of the moment): the fact of the focus stands where the finger's may, while the hand takes a
+   * press (`restable`), so the strip comes with the gate and goes with the choice.
+   */
+  function handFocus(control: { id: string; name: string } | null): void {
+    const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
+    if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
+  }
   /**
    * The rest, counted once a page step; from the step it is whole (`level_up_long_press_s`, read by the
    * moment's one reader, src/app/hand-moment/data.ts `restData`) the fact says what the finger rests on.
    */
   function restStep(): void {
+    const open = restable(sim === null ? null : sim.state);
+    // The focus's fact goes with the hand, untold.
+    if (!open && (ui.handFocus ?? null) !== null) ui.handFocus = null;
     if (resting === null) return;
-    if (!restable(sim === null ? null : sim.state)) { resting = null; ui.handDetail = null; return; }
+    if (!open) { resting = null; ui.handDetail = null; return; }
     resting.steps += 1;
     if (resting.steps >= ticksOf(restData().longPressS)) ui.handDetail = resting.on;
   }
@@ -1778,8 +1800,7 @@ export function createCore(options: CoreOptions): Core {
     // A finger that lands anew ends the rest of the one before it.
     if (resting !== null) { resting = null; ui.handDetail = null; }
     if (!restable(sim === null ? null : sim.state)) return false;
-    const card = HAND_CARD.exec(control.id);
-    const on = card !== null ? { card: Number(card[1]) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+    const on = handOn(control);
     if (on === null) return false;
     resting = { on, steps: 0 };
     return true;
@@ -2107,7 +2128,7 @@ export function createCore(options: CoreOptions): Core {
     setRideDevice(device) { deviceTold = device; },
     handRest,
     handLift,
-    handFocus() { /* told to no one yet */ },
+    handFocus,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
       ui.controllerLost = lost;
