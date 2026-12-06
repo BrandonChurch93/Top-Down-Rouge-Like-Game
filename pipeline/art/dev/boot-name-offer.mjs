@@ -15,7 +15,7 @@ const rules = JSON.parse(readFileSync(join(ROOT, 'src/data/ui/rules.json'), 'utf
 const windows = JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')).windows;
 const page = readFileSync(join(ROOT, 'index.html'), 'utf8');
 const style = /<style>[\s\S]*?<\/style>/.exec(page)[0];
-const name = JSON.parse(readFileSync(join(HERE, 'boot-name-offer.json'), 'utf8'));
+const name = JSON.parse(readFileSync(join(HERE, '..', 'boot-name.json'), 'utf8'));
 const [bx, by, bw, bh] = name.box;
 const SHARE = 40;
 const svg = `<svg viewBox="${bx} ${by} ${bw} ${bh}" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6AD35"/><stop offset="1" stop-color="#D18019"/></linearGradient></defs><path fill="url(#g)" d="${name.d}"/></svg>`;
