@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 10:15 PM MT: the whole run alone on DV68 1b148cc3 (taken for T50): 4 files red, the four expected
+
+DOES NOT MOVE src/data/MANIFEST.json: this commit is this report alone, a child of DV68 1b148cc3d0454cf7fb19375933fe4a15291c76f5 (data set 1979bb2f70aea059a79e12b371797ad6b9b0113bda0c37e1e22b81eb9a2c62e0; holds main bb9f84f1).
+
+- THE RUN, MEASURED: 9:04:27 PM to 10:15:24 PM MT, ALONE (nothing beside it on this machine but reads of files, one git fetch and mails; no file of the tree changed; niced 10), the same sha 1b148cc3 at both ends.
+- data:check 0; tools/plan-values.mjs --check 0; touch-wordings --check 0; tsc 0; build 0 (0 paths not relative); hostcheck 0 (PASS).
+- npm test, MEASURED: 1,455 files, 1,451 passed, 4 failed; 23,472 tests passed, 28 failed, 104 skipped, 8 expected fails, 15 todo (23,627); vitest's own duration 4,190.93 s.
+- THE FOUR RED FILES, one cause, the four expected: tests/capture/players-ride.test.ts (19 tests), tests/ui/ride-list.test.ts (4), tests/ui/words-made.test.ts (4), tests/bots/table-data.test.ts (1): the stored rides and bots/out/LA1.1.md are of data set 19436012 and this tree's is 1979bb2f. Owed anew ONCE on the T50 trial by their owners (the lead's word of 9:05 PM MT).
+- Rule 9's known file tests/world/kit/ui_kit.icon.test.ts passed, 8 of 8.
+- WHAT FOLLOWS (the lead's order of 10:01 and 10:05 PM MT): step 2 of addendum 031: `field_zoom_start` = 0.75 by ADDENDUM 035 (033 and 034 stand already), read by a row of pipeline/addenda.where.tsv; the reader takes, for a setting two addenda lay, the newer addendum's line where the newer names the older in its words. Built red first, as one child over this head with main 054cb0ea merged in.
+- Free disk at this stamp: 7.1G of 25 GB.
+
 ## Dec 5, 2026, 9:03 PM MT: DV68: the look of the touch stick (its ring and its knob) as fourteen values of the prose, one child over the T50 data child, for the apps builder's row of T50
 
 MOVES src/data/MANIFEST.json: data set 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d (DV67, the T50 child 00a9874b) to 1979bb2f70aea059a79e12b371797ad6b9b0113bda0c37e1e22b81eb9a2c62e0. One child over 3850a020 (the report of 00a9874b's whole run); holds main bb9f84f1.
