@@ -14,6 +14,12 @@
       "anchor": [127.5, 170],
       "file": "pieces/trail.png",
       "from": "original/t1_trail.png"
+    },
+    {
+      "name": "front",
+      "anchor": [127.5, 170],
+      "file": "pieces/front.png",
+      "from": "original/t1_trail.png"
     }
   ]
 }

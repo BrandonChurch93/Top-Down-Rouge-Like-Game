@@ -18,7 +18,8 @@
 //
 // What it gives the role: a beat in place of S3 (`beat` at the joint before the call, `instead`): the cone
 // as its one danger mark, the inhale as its tell (`matriarch.s3_tell_s`), the breath as its strike, the
-// kit's S3 recovery, and the kit's Fliers called at the strike's end; and the word that a hit from her flank
+// kit's S3 recovery, and the kit's Fliers called at the strike's end, each on an edge marker told from the
+// inhale's first tick (the lead's ruling of Dec 6, 2026, 2:19 AM MT); and the word that a hit from her flank
 // or her back in the inhale or the breath cuts it (`hit`: the beat ends, no helper is called, she stands
 // open `matriarch.breath_interrupt_open_s`).
 // Its state: the way the cone was locked, and whether this breath was cut.
@@ -115,7 +116,13 @@ export function interruptibleFrostBreath(): Signature<SkylordSeams> {
           elsePlain: true,
           by: body.id,
           face,
-          helpers: { behaviour: FLIER, count: kit.fliers },
+          // The lead's ruling of Dec 6, 2026, 2:19 AM MT (l.106 to l.109; ENEMIES-bosses.md l.453 "Edge markers
+          // show where the helpers will enter"): "the kit's edge markers STAND through her 1.0 s inhale, fixed
+          // at the inhale's first step, a Flier enters where a marker stood, and the markers go with no Flier
+          // when her breath is cut". The beats' word (beat.ts, Beat.helpers.marks): the role's own points for
+          // so many Fliers, fixed on this tick, told as BossFight.entryMarks to the tick the Fliers step in,
+          // and taken off with no Flier where the `hit` below cuts the breath.
+          helpers: { behaviour: FLIER, count: kit.fliers, marks: true },
         };
       },
 

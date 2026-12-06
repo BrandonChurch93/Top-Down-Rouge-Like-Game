@@ -1,0 +1,121 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Warchief carries his standard through the Rallying Roar AT PLAY, the game's own frames, upright phone window, 100 and 200 percent, main 054cb0ea - 3000x2845.jpg",
+ "bytes": 2799025,
+ "sha256": "9cfa9b6316504751ff7520f6603bed22fec8a913c012ec00576ba24b405f8618",
+ "main": "main 054cb0ea",
+ "tree": "c46db3c3e488402692804717d6676b543a96d04d",
+ "level": "LA1.6",
+ "rider": "all",
+ "seed": 20261202,
+ "steps": 41986,
+ "end": {
+  "route": "clear",
+  "tick": 40976,
+  "bankedGold": 1355,
+  "runLevel": 36,
+  "kills": 5407
+ },
+ "kills": [
+  {
+   "step": 41914,
+   "tick": 40904,
+   "of": "boss"
+  }
+ ],
+ "clip": {
+  "from": 41040,
+  "to": 41214,
+  "pictures": 30,
+  "every": 6
+ },
+ "said": [
+  {
+   "frame": 0,
+   "step": 41040,
+   "words": "rest; standard planted"
+  },
+  {
+   "frame": 2,
+   "step": 41052,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 4,
+   "step": 41064,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 6,
+   "step": 41076,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 8,
+   "step": 41088,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 10,
+   "step": 41100,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 12,
+   "step": 41112,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 14,
+   "step": 41124,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 16,
+   "step": 41136,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 18,
+   "step": 41148,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 20,
+   "step": 41160,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 22,
+   "step": 41172,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 24,
+   "step": 41184,
+   "words": "recovery W2; standard planted"
+  },
+  {
+   "frame": 26,
+   "step": 41196,
+   "words": "recovery W2; standard planted"
+  },
+  {
+   "frame": 28,
+   "step": 41208,
+   "words": "raise; standard LIES"
+  }
+ ],
+ "framesAt300": [
+  8,
+  14,
+  23
+ ],
+ "framesMadeOn": "18dce19dfd012a934593097b8112338858707a82",
+ "dirty": false,
+ "factsSha256": "999811cf4fcd8ee13ce4fc0b6a433c7e908c20a76ad4230700509100ca509af7",
+ "viewSha256": "aeebe97dd81f292f4039f05ccf088dde2990010048961f3fd4a173cacf677a9c",
+ "window": "phoneUpright",
+ "cellPercent": 150,
+ "timesAPixelBelow": 2,
+ "onePictureIn": 2
+}

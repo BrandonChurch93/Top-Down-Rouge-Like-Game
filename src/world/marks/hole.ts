@@ -442,11 +442,89 @@ function round(lay: Lay, x: number, y: number, sx: number, sy: number, rot: numb
   return true;
 }
 
-/** A straight piece less what the cutter takes. Gives false where it does not meet it. */
-function straight(lay: Lay, p: Poly, cutter: Cutter, lap: number): boolean {
+// A rectangle is a bar where it is longer than so many of its widths; one is halved no deeper than this.
+const LONG = 2;
+const HALVE_MOST = 8;
+
+/**
+ * A BAR OF A LINE: a rectangle (`p`, a box's four corners in their order) no wider than `bar` and longer
+ * than `LONG` of its widths, its two long sides moved IN by `lap`. Gives null for any other, and for one
+ * too thin to be moved in.
+ */
+function barIn(p: Poly, lap: number, bar: number): Poly | null {
+  if (p.length !== 8) return null;
+  const ax = p[2]! - p[0]!;
+  const ay = p[3]! - p[1]!;
+  const bx = p[6]! - p[0]!;
+  const by = p[7]! - p[1]!;
+  const a = Math.hypot(ax, ay);
+  const b = Math.hypot(bx, by);
+  const within = bar * (1 + SAME);
+  if (a > b * LONG && b <= within && b > lap * 2) {
+    // Long from the first corner to the second: in along the way to the fourth.
+    const ux = (bx / b) * lap;
+    const uy = (by / b) * lap;
+    return [p[0]! + ux, p[1]! + uy, p[2]! + ux, p[3]! + uy, p[4]! - ux, p[5]! - uy, p[6]! - ux, p[7]! - uy];
+  }
+  if (b > a * LONG && a <= within && a > lap * 2) {
+    // Long from the first corner to the fourth: in along the way to the second.
+    const ux = (ax / a) * lap;
+    const uy = (ay / a) * lap;
+    return [p[0]! + ux, p[1]! + uy, p[2]! - ux, p[3]! - uy, p[4]! - ux, p[5]! - uy, p[6]! + ux, p[7]! + uy];
+  }
+  return null;
+}
+
+/**
+ * A bar moved in (`barIn`), less what the cutter takes. It is halved along its length, again and again,
+ * while the cutter meets the half and the half is still a bar: what the cutter does not reach is laid as
+ * rectangles, their long sides the bar's own, and the cut's pieces with sharp corners (which `lapped`
+ * lays out by less than the lap along their long sides) stand beside the cut alone, no longer than `LONG`
+ * widths. Without the halving a lane's side line cut by a ring wall's round face LOST 3 in 100 of its
+ * pixels along its whole length (MEASURED Dec 6, 2026, tests/world/marks/cut-weight.test.ts). The halves
+ * lie over one another by two laps.
+ */
+function halved(lay: Lay, q: Poly, cutter: Cutter, least: number, lap: number, deep: number): void {
+  if (!cutter.meets(q, least)) return laid(lay, q, least, lap);
+  if (deep < HALVE_MOST) {
+    const a = Math.hypot(q[2]! - q[0]!, q[3]! - q[1]!);
+    const b = Math.hypot(q[6]! - q[0]!, q[7]! - q[1]!);
+    const mid = (i: number, j: number): [number, number] => [(q[i * 2]! + q[j * 2]!) / 2, (q[i * 2 + 1]! + q[j * 2 + 1]!) / 2];
+    if (a > b * LONG) {
+      const [mx, my] = mid(0, 1);
+      const [nx, ny] = mid(3, 2);
+      halved(lay, [q[0]!, q[1]!, mx, my, nx, ny, q[6]!, q[7]!], cutter, least, lap, deep + 1);
+      halved(lay, [mx, my, q[2]!, q[3]!, q[4]!, q[5]!, nx, ny], cutter, least, lap, deep + 1);
+      return;
+    }
+    if (b > a * LONG) {
+      const [mx, my] = mid(1, 2);
+      const [nx, ny] = mid(0, 3);
+      halved(lay, [q[0]!, q[1]!, q[2]!, q[3]!, mx, my, nx, ny], cutter, least, lap, deep + 1);
+      halved(lay, [nx, ny, mx, my, q[4]!, q[5]!, q[6]!, q[7]!], cutter, least, lap, deep + 1);
+      return;
+    }
+  }
+  for (const piece of cutter.parts(q, least)) laid(lay, piece, least, lap);
+}
+
+/**
+ * A straight piece less what the cutter takes. Gives false where it does not meet it.
+ * `bar` (above 0, and the pieces laid out over their neighbours: `lap` above 0): a rectangle no wider than
+ * it is a BAR OF A LINE, whose two long sides are the line's own outline with no neighbour of its paint
+ * beside them. Laid out by the lap there, a line that lies along the pixels is a whole column of pixels
+ * wider once anything cuts it, however far away (found by the scene's builder on the page, Dec 6, 2026: a
+ * lane's pale side line 2 px whole and 4 px once a wall cut the lane's far end). So a bar's long sides are
+ * first moved IN by the lap (`barIn`) and the bar then cut (`halved`): its pieces are laid out again to
+ * where the whole bar's sides lie, and no further. Its two ends, where its neighbours stand, and the sides
+ * the cut makes lie out by the lap as before.
+ */
+function straight(lay: Lay, p: Poly, cutter: Cutter, lap: number, bar = 0): boolean {
   const least = area(p) * NOTHING;
   if (!cutter.meets(p, least)) return false;
-  for (const piece of cutter.parts(p, least)) laid(lay, piece, least, lap);
+  const within = lap > 0 && bar > 0 ? barIn(p, lap, bar) : null;
+  if (within) halved(lay, within, cutter, least, lap, 0);
+  else for (const piece of cutter.parts(p, least)) laid(lay, piece, least, lap);
   return true;
 }
 
@@ -480,7 +558,7 @@ export function lapped(shape: 'tri' | 'box', x: number, y: number, sx: number, s
  * One unit shape less what `cutter` takes, laid through `whole`. A shape this file has no cut for (the marks lay none) is
  * laid whole: more than hurts, never less.
  */
-export function cut(whole: Lay, cutter: Cutter, tol: number, shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0 = 0, p1 = 0, lap = 0, most = 0): void {
+export function cut(whole: Lay, cutter: Cutter, tol: number, shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0 = 0, p1 = 0, lap = 0, most = 0, bar = 0): void {
   let done = false;
   // The pieces of the cut: its straight ones laid over their neighbours by `lap` (0: side by side).
   const lay: Lay = lap > 0
@@ -507,7 +585,7 @@ export function cut(whole: Lay, cutter: Cutter, tol: number, shape: WorldShape, 
       at(-0.5, 0.5);
       at(-0.5, -0.5);
     }
-    done = straight(lay, p, cutter, lap);
+    done = straight(lay, p, cutter, lap, shape === 'box' ? bar : 0);
   } else if (shape === 'annulus') done = round(lay, x, y, sx, sy, rot, Math.PI, clamp(p0), cutter, tol, lap);
   else if (shape === 'sector') done = round(lay, x, y, sx, sy, rot, Math.min(Math.max(p0, 0), Math.PI), clamp(p1), cutter, tol, lap);
   else if (shape === 'half') done = round(lay, x, y, sx, sy, rot, Math.PI / 2, 0, cutter, tol, lap);
@@ -525,16 +603,17 @@ const clamp = (v: number): number => (v > 0 ? (v < 1 ? v : 1) : 0);
  * of it moves, in L (`lapped`): a piece at full strength, where twice is as once, and a piece of the wash,
  * which the one who shows the scene lays once where the parts of one mark's wash lie over each other
  * (src/contracts/world.ts, `wash`). A translucent piece through `add` lies beside its neighbours: twice is darker.
+ * `bar`: the widest a box at full strength may be to be cut as a bar of a line, in L (`straight`); 0: none is.
  */
-export function holedSink(sink: WorldSink, hole: Hole, tol: number, lap = 0, most = 0): WorldSink {
-  return cutSink(sink, lessOf(sidesOf(hole)), tol, lap, most);
+export function holedSink(sink: WorldSink, hole: Hole, tol: number, lap = 0, most = 0, bar = 0): WorldSink {
+  return cutSink(sink, lessOf(sidesOf(hole)), tol, lap, most, bar);
 }
 
 /** A sink that lays every shape and every wash less what `cutter` takes, as `holedSink` does for a hole. */
-export function cutSink(sink: WorldSink, cutter: Cutter, tol: number, lap = 0, most = 0): WorldSink {
+export function cutSink(sink: WorldSink, cutter: Cutter, tol: number, lap = 0, most = 0, bar = 0): WorldSink {
   const out = Object.create(sink) as { -readonly [K in keyof WorldSink]: WorldSink[K] };
   out.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
-    cut((s, px, py, psx, psy, prot, q0, q1) => sink.add(s, px, py, psx, psy, prot, colour, alpha, q0, q1), cutter, tol, shape, x, y, sx, sy, rot, p0, p1, alpha >= 1 ? lap : 0, most);
+    cut((s, px, py, psx, psy, prot, q0, q1) => sink.add(s, px, py, psx, psy, prot, colour, alpha, q0, q1), cutter, tol, shape, x, y, sx, sy, rot, p0, p1, alpha >= 1 ? lap : 0, most, bar);
   };
   out.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => sink.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
   if (sink.wash) {

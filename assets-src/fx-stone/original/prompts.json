@@ -1,0 +1,18 @@
+{
+ "t1_stones_above.png": {
+  "prompt": "Image 1 is a painted icon from a hand-painted medieval fantasy top-down game: one chipped slate stone with three bright white-blue storm marks cut into its face. Use image 1 for the stone's design and its painted style: grey-blue slate with chipped, broken edges, a dark painted outline all round, rich hand-painted texture, and three glowing white-blue slash marks that fan out from one point like a bird's foot. Image 1 shows the stone tilted and seen from the side with a thick dark edge underneath; do NOT copy that view.\n\nMake one wide landscape picture on a fully transparent background with exactly two separate stones side by side, far apart, each centred in its own half with wide empty transparent space around it so that they never touch.\n\nBoth stones are seen from exactly straight above, looking straight down onto the flat top face, as a skipping stone lying flat on a table is seen from directly overhead: only the flat top face and its chipped rim are visible, no side wall, no underside, no thickness shown on one side more than another. Each stone is a flat, roughly round skipping stone, a little wider than tall, with an irregular chipped outline. The light is even and soft from every side: no side is brighter than another, no lit edge, no dark edge, no cast shadow, so that the stone looks right when it is turned to any angle. A thin even rim of slightly paler chipped slate runs all round the top face.\n\nLEFT STONE: three bright white-blue storm marks cut into the middle of the top face, fanning from one point, glowing softly, with a faint blue glow on the slate just around them.\nRIGHT STONE: the same kind of stone with a clearly different chipped outline (one deeper notch, a more five-sided shape) and the same three white-blue fanning marks, cut slightly differently.\n\nThe marks are plain abstract slashes, not letters, not numbers, not writing, not symbols of any alphabet. Same dark painted outline and same hand-painted finish on both stones as image 1. No ground, no grass, no shadow on any ground, no glow halo outside the stones, no lightning, no sparks, no hands, no character, no border, no box, no grid, no label, no text.",
+  "model": "gpt_image_2_6_flare",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "images": [
+   "assets-src/fx-stone/pieces/stone.png"
+  ],
+  "made": "Dec 6, 2026, 2:48 AM MT (the clock read 2:47:45 before the call and 2:48:20 after it)",
+  "sha256": "106cbfe509c7394b31f7de349b92d81c21af26fd18ee4bb70b0b6f1796c443b1",
+  "bytes": 1443519,
+  "size": [
+   1774,
+   887
+  ]
+ }
+}
