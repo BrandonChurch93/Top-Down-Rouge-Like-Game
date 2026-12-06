@@ -250,6 +250,23 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
 }
 
 /**
+ * A SHOW OF ONE STEP (src/sim/contract/types.ts, WeaponShape.show; the lead's rulings of Dec 6, 2026, 2:10
+ * and 2:34 AM MT): the picture of a thing that happened on this tick (a burst, a thread, a beam's flash),
+ * live on this tick alone and never said again. It says `show: true`, so that the scene runs it out on its
+ * own clock while the world stands and does not take it for the first step of a thing that stands (a field,
+ * a tell, a shot in flight: `show` above, which says nothing). No rule reads the word.
+ * `name` must be the shape's own for this tick (it carries the tick, or a number given once): said again
+ * under one name on a later tick it would be one shape listed again with a later `until`, which the
+ * contract's guard (shapeShowStrays) names as a fault.
+ */
+export function flash(f: Fire, name: string, shape: AnyShape): void {
+  said.push({
+    key: `${f.id}|${name}`,
+    shape: { slot: slotIndex(f), weapon: f.id, form: formOf(f), from: f.now, until: f.now, phase: 'live', show: true, shape },
+  });
+}
+
+/**
  * A number for a thing a weapon lays (a shot, a field), its own within the slot for the whole run: the
  * count is kept in the slot's own. A weapon keeps it in the thing and names the thing's shape by it.
  */

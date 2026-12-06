@@ -13,7 +13,7 @@ import { fusions, weapons as weaponRows } from '../../data/index';
 import { clipWalls, cutFrom, shapeBox, stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State, Vec } from '../contract/index';
 import {
-  addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, wayForward, foes,
+  addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, flash, wayForward, foes,
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
   noteSmite, nums, ownList, ownNumber, push, pushEnd, show, smites,
 } from './frame';
@@ -320,7 +320,7 @@ function steel(m: M, stage: number, own: JsonObject): void {
       own['pulseAt'] = m.now + m.ctx.ticks(cooldown!);
       const at = m.state.rider.pos;
       beat(f, 'fire', at);
-      show(f, `pulse@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
+      flash(f, `pulse@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G });
       const bodies: Enemy[] = [];
       for (const e of foes(m.state)) {
         if (inCircle(e, at.x, at.y, radius! * m.pw.G) && !cut(m, at.x, at.y, e) && push(f, e, at, pushOf(m, e, pushL!))) bodies.push(e);
@@ -356,7 +356,7 @@ function showPulsed(m: M): void {
   for (const e of bodies) {
     const end = pushEnd(f, e);
     if (!end) continue;
-    show(f, pulsedName(m.now, e.id), { kind: 'capsule', x0: at.x, y0: at.y, x1: end.x, y1: end.y, r: e.radius }, { from: m.now, until: m.now });
+    flash(f, pulsedName(m.now, e.id), { kind: 'capsule', x0: at.x, y0: at.y, x1: end.x, y1: end.y, r: e.radius });
   }
 }
 
@@ -422,7 +422,7 @@ const NO_WIDTH = 0;
  * width of the data in `r`.
  */
 function bolt(f: Fire, name: string, from: Vec, to: Vec): void {
-  show(f, name, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH }, { from: f.now, until: f.now });
+  flash(f, name, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH });
 }
 
 function storm(m: M, stage: number, own: JsonObject): void {
@@ -448,7 +448,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
       addShock(f, e, m.pw.f);
     }
     // For the scene (contract 3, W1): the circle of a scan that sparked, on its one tick.
-    if (told) show(f, `sparks@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: sparkRadius! * m.pw.G }, { from: m.now, until: m.now });
+    if (told) flash(f, `sparks@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: sparkRadius! * m.pw.G });
   }
   if (stage < 2) return;
   const [period, radius, hp] = tuple('storm', 2);
@@ -484,7 +484,7 @@ function frost(m: M, stage: number, own: JsonObject): void {
   const facing = facingAngle(m.state);
   const half = (angle! * DEG) / 2;
   beat(f, 'fire', at);
-  show(f, `breath@${m.now}`, { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: length! * m.pw.G, dir: facing, halfAngle: half }, { from: m.now, until: m.now });
+  flash(f, `breath@${m.now}`, { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: length! * m.pw.G, dir: facing, halfAngle: half });
   for (const e of foes(m.state)) {
     if (!inSector(e, at.x, at.y, length! * m.pw.G, facing - half, facing + half) || cut(m, at.x, at.y, e)) continue;
     // Stage 3: a direct Freeze on a small foe; an immune one, and every other body, takes the Chill stacks.
@@ -557,7 +557,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
         // Outward is straight away from his way: the push comes from the body's own foot on the line of his way.
         for (const e of open(m, inBox, r.pos).sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x - across.x * side * out(e), y: e.pos.y - across.y * side * out(e) }, pushOf(m, e, pushL!));
         // For the scene (contract 3, W1): the wing's box on its one tick, out from the knight across the facing.
-        show(f, `wing${side}@${m.now}`, shapeBox(r.pos.x, r.pos.y, r.pos.x + across.x * side * long, r.pos.y + across.y * side * long, (width! * m.pw.G) / 2), { from: m.now, until: m.now });
+        flash(f, `wing${side}@${m.now}`, shapeBox(r.pos.x, r.pos.y, r.pos.x + across.x * side * long, r.pos.y + across.y * side * long, (width! * m.pw.G) / 2));
       }
     }
   }
@@ -576,7 +576,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
         // PICK (game-plan/BALANCE-build.md l.160 gives the flash a count of bodies and no size): the flash is
         // shown as the body it falls on, a circle at the body's place as wide as the body is to a hit
         // (`hurtRadius`). To undo: a size of the data in `r`.
-        show(f, `${GLORY}${i}@${m.now}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m.now, until: m.now });
+        flash(f, `${GLORY}${i}@${m.now}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius });
       });
     }
   }
@@ -603,7 +603,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
       beat(f, 'fire', at);
       for (const e of open(m, nearestFirst(foes(m.state), at, radius! * m.pw.G), at).slice(0, most)) mark(e);
       // For the scene (contract 3, W1): the puff's circle on its one tick.
-      show(f, `${PUFF}@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
+      flash(f, `${PUFF}@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G });
     }
   }
   if (stage >= 3) {
@@ -617,7 +617,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
       beat(f, 'fire', k);
       for (const e of open(m, nearestFirst(foes(m.state), k, spread! * m.pw.G), k).slice(0, most)) mark(e);
       // For the scene (contract 3, W1): the spread's circle about the fallen body, on its one tick.
-      show(f, `${SPREAD}${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G }, { from: m.now, until: m.now });
+      flash(f, `${SPREAD}${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G });
     }
   }
 }
