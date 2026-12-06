@@ -19,8 +19,8 @@
 // its first V3 Pike Wall. The hold is laid as the weapons lay it, on the body's stunUntil, on the first tick
 // of the recovery, for as many ticks as the recovery was to last: a relation, no number of the game.
 //
-// RED FIRST, MEASURED on b4f3b956 (Dec 6, 2026, 12:22 AM MT), tests 1 and 2: the recovery began at tick 397
-// with the rows' until 455; held 58 ticks he left it at tick 513; the field took both rows off 'spent' on 455,
+// RED FIRST, MEASURED on b4f3b956 (Dec 6, 2026, between my clock reads of 12:23 and 12:25 AM MT), tests 1
+// and 2: the recovery began at tick 397 with the rows' until 455; held 58 ticks he left it at tick 513; the field took both rows off 'spent' on 455,
 // and 58 ticks of his recovery stood without them while his own list still held the two props. The cure is
 // the frame's (frame.ts, holdProps). Test 3 holds the cure whole: red with the half of it that moves the
 // field's tick and not his own prop's.

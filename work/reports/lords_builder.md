@@ -61,6 +61,11 @@ its own solid prop and of that props barrier by one on each held step, no file b
   browser. UNKNOWN: whether any other owner's test reads the ticks of the upright phone's played fight (the
   whole run tells).
 - PICKS: 1 (src/sim/boss/lords/frame.ts, holdProps).
+- A CHILD of e9c7ed4e819b3cb15958e617d82427d53d159bc8, 12:48 AM MT (clock read): one comment of the new test alone.
+  Its stamp of the red run, "12:22 AM MT", was typed and not read: the run lay between my clock reads of 12:23
+  and 12:25 AM MT, and says so now. No line of code moved. MEASURED on the child: the three pike tests
+  (pikes-held-recovery, pikes-end-tick, barrier-sides) 3 files, 9 passed; tsc --noEmit exit 0. The folder run
+  and the four rides above are of the parent's tree, the same code.
 
 ## LORD 50, TWO TESTS (no src) AND FOUR READINGS: the tick a pike row's end is told on; no hit through a lord's death with the knight's own weapons; the scene's words lord by lord; the rides' beds against a start at 0.75 and against rider.dir. Branch agent/lords-sides, ONE child of LORD 49 (8a4f9cc3), then main 054cb0ea merged in.
 
