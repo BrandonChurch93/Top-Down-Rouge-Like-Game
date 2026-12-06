@@ -26,6 +26,7 @@ const sha = (file: string): string => createHash('sha256').update(readFileSync(f
 const windows = (JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'utf8')) as { windows: Record<string, { width: number; height: number }> }).windows;
 const rule = { areaL2: settingNumber('view_area_L2'), minAspect: settingNumber('view_min_aspect'), maxAspect: settingNumber('view_max_aspect') };
 const round = (v: number): number => Math.round(v * 1e6) / 1e6;
+const FRAMES = JSON.parse(readFileSync(join(ROOT, 'src', 'world', 'floors', 'frames.json'), 'utf8')) as { pxPerL: number; frames: Record<string, { px: [number, number]; box: [number, number, number, number] }> };
 
 interface Place { readonly lay: 'plain' | 'mirrored' | 'dummy'; readonly window: string; readonly cx: number; readonly cy: number; readonly part?: { readonly at: readonly [number, number] } }
 
@@ -114,11 +115,20 @@ describe.each(PACKETS)('packet $number of the blind reading (LR330 (1), Proof 1;
   // 10:18 AM MT the game lays lots of the groups' pieces in their place (look.ts, `lots`); like the base's side
   // (READ_L) the packets stay the record of what was read: the file is no longer written again, its sha stands in
   // the key, and it is held to today's lay in everything but the paving. The lots have had no blind reading.
+  // THE SIDES THE READERS READ (the mend of the stretch, Dec 6, 2026; the lead's word of 3:44 PM MT): a decal was
+  // then drawn at the sides of its FILE, where the pack keeps the box of its paint, so each lay 0.5 to 6.9 of 100
+  // larger than painted; today it lies at the sides of that box (frames.json, `box`). THIS TEST IS NARROWER SINCE
+  // THEN AND SAYS SO: it no longer holds the record's parts EQUAL to today's. It holds, of every part of today but
+  // the paving: the same frame, turn and alpha in the record, no farther from its place than half the clear margin
+  // of its file (a decal that keeps inside its cell lies by its sides), and the record's sides larger than today's by
+  // its file's sides over its box's. What the record holds more are decals whose middle lay outside the window and
+  // which reached into it only by their file's clear margin. The stretched decals have had the two readings; the
+  // decals as painted have had none.
   const key = (): Key => JSON.parse(readFileSync(join(ROOT, 'assets-src', 'floor-la1', 'proof', packet.key), 'utf8')) as Key;
 
-  it(`${packet.layouts} is the lay that was read: but for the paving (then the six groups, each whole) it is what the layout gives today`, { timeout: READ_MS }, () => {
+  it(`${packet.layouts} is the lay that was read: but for the paving (then the six groups, each whole) and the decals' sides (then their files', today their paint's) it is what the layout gives today`, { timeout: READ_MS }, () => {
     expect(existsSync(file)).toBe(true);
-    type Part = { frame: string; x: number; y: number };
+    type Part = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number };
     type Picture = { window: string; cx: number; cy: number; parts: Part[] };
     const record = (JSON.parse(readFileSync(file, 'utf8')) as { made_by: string; pictures: Picture[] });
     const today = layouts(PICTURES) as { made_by: string; pictures: Picture[] };
@@ -126,7 +136,11 @@ describe.each(PACKETS)('packet $number of the blind reading (LR330 (1), Proof 1;
     expect(record.pictures).toHaveLength(today.pictures.length);
     const paved = (q: Part): boolean => q.frame.includes('/paving_');
     const at = (q: { x: number; y: number }): string => `${round(q.x)},${round(q.y)}`;
-    let groups = 0;
+    const sides = (q: Part): { file: readonly [number, number]; kept: readonly [number, number] } => {
+      const f = FRAMES.frames[q.frame.split('/')[1]!]!;
+      return { file: f.px, kept: [f.box[2] - f.box[0], f.box[3] - f.box[1]] };
+    };
+    let groups = 0, held = 0, smaller = 0;
     for (const [i, was] of record.pictures.entries()) {
       const now = today.pictures[i]!;
       expect({ ...was, parts: 0 }).toEqual({ ...now, parts: 0 });
@@ -136,11 +150,37 @@ describe.each(PACKETS)('packet $number of the blind reading (LR330 (1), Proof 1;
       const v = visibleArea(w.width, w.height, rule);
       const lots = new Set(lotsIn(now.cx, now.cy, v.widthL, v.heightL, 'high').map(at));
       for (const q of was.parts.filter(paved)) expect(q.frame, q.frame).toMatch(/\/paving_[a-z]$/);
-      expect(was.parts.filter((q) => !paved(q) && !whole.has(at(q)))).toEqual(now.parts.filter((q) => !paved(q) && !lots.has(at(q))));
+      const then = was.parts.filter((q) => !paved(q) && !whole.has(at(q)));
+      const here = now.parts.filter((q) => !paved(q) && !lots.has(at(q)));
+      const met = new Set<number>();
+      for (const q of here) {
+        const { file: px, kept } = sides(q);
+        // half the clear margin of its file, in L, each way (and the rounding of the record's sixth place)
+        const nearX = (px[0] - kept[0]) / FRAMES.pxPerL / 2 + 2e-6, nearY = (px[1] - kept[1]) / FRAMES.pxPerL / 2 + 2e-6;
+        // turned any way, a decal's box in its cell is its sides turned: no farther than both margins together
+        const near = Math.hypot(nearX, nearY);
+        const k = then.findIndex((r, j) => !met.has(j) && r.frame === q.frame && r.rot === q.rot && r.alpha === q.alpha && Math.hypot(r.x - q.x, r.y - q.y) <= near);
+        expect(k, `${now.window} ${q.frame} at ${at(q)}`).toBeGreaterThanOrEqual(0);
+        met.add(k);
+        const r = then[k]!;
+        expect(Math.abs(r.sx) / Math.abs(q.sx), q.frame).toBeCloseTo(px[0] / kept[0], 4);
+        expect(r.sy / q.sy, q.frame).toBeCloseTo(px[1] / kept[1], 4);
+        expect(Math.sign(r.sx)).toBe(Math.sign(q.sx));
+        if (px[0] > kept[0] || px[1] > kept[1]) smaller++;
+        held++;
+      }
+      // what the record holds more: its middle outside the window, in reach of it only by its file's sides
+      for (const [j, r] of then.entries()) {
+        if (met.has(j)) continue;
+        expect(Math.abs(r.x - now.cx) > v.widthL / 2 || Math.abs(r.y - now.cy) > v.heightL / 2, `${now.window} ${r.frame} at ${at(r)}`).toBe(true);
+      }
+      expect(then.length - here.length, now.window).toBeGreaterThanOrEqual(0);
       groups += whole.size;
       expect(lots.size).toBeGreaterThan(0);
     }
     expect(groups).toBeGreaterThan(0);
+    expect(held).toBeGreaterThan(0);
+    expect(smaller).toBeGreaterThan(0);
   });
 
   it('holds the eight pictures the lead ordered, each at its own place', { timeout: READ_MS }, () => {

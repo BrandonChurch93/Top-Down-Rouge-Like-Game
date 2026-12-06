@@ -187,6 +187,20 @@ def cut(im, box, factor, pad=6):
     w, h = max(1, round(c.width * factor)), max(1, round(c.height * factor))
     return c.convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA')
 
+# THE PACK TRIMS (pipeline/art/pack.mjs, buildPart; pipeline/art/lib/image.mjs, cleanAlpha and alphaBox): a frame
+# that is neither "alone" nor "opaque" has its alpha cleaned (at or under PACK_CLEAN_LO it is clear) and is cut
+# to the box of what is left. The figure is the packer's own default (image.mjs l.15, `lo = 12`), read there and
+# held by tests/world/floors/floor.test.ts against the pack on disk, frame by frame.
+PACK_CLEAN_LO = 12
+
+def kept_box(png, whole):
+    """The part of a file the pack keeps, [x0, y0, x1, y1) in the file's px: the whole file where the pack does
+    not trim, else the box of every pixel whose alpha is above the packer's clean floor."""
+    a = np.asarray(Image.open(io.BytesIO(png)).convert('RGBA'))[..., 3]
+    if whole: return [0, 0, int(a.shape[1]), int(a.shape[0])]
+    ys, xs = np.nonzero(a > PACK_CLEAN_LO)
+    return [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
+
 def png_bytes(im):
     b = io.BytesIO(); im.save(b, 'PNG', optimize=False); return b.getvalue()
 
@@ -252,7 +266,9 @@ def build():
         quiets[name + QUIET_SUFFIX] = {'of': name, **read}; came[name + QUIET_SUFFIX] = came[name]
         files[name + QUIET_SUFFIX + '.png'] = png_bytes(Image.fromarray(twin, 'RGBA')); sizes[name + QUIET_SUFFIX] = [out.width, out.height]
         # its pieces, for the lots the field lays in the groups' place (pieces.py)
-        parted.append(lots_of_pieces.cut(name, np.asarray(out), out.width / px_per_l, out.height / px_per_l, px_per_l))
+        # (the group as the lay draws it: the box the pack keeps, at its own px; so a piece is drawn at its own px too)
+        gb = kept_box(files[name + '.png'], False)
+        parted.append(lots_of_pieces.cut(name, np.asarray(out), (gb[2] - gb[0]) / px_per_l, (gb[3] - gb[1]) / px_per_l, px_per_l))
         for row in parted[-1]['pieces']:
             piece = Image.fromarray(row.pop('px'), 'RGBA'); came[row['frame']] = came[name]
             files[row['frame'] + '.png'] = png_bytes(piece); sizes[row['frame']] = [piece.width, piece.height]
@@ -277,6 +293,9 @@ def build():
     for f, row in zip(solid_frames, solid_rows): sizes[f['name']] = row['px']; came[f['name']] = f['from']
     # THE TOP OF WHAT STANDS, BY COLUMN (stand.py): every solid's picture stands; nothing is said of the ground's.
     for f in solid_frames: f.update(stands(np.asarray(Image.open(io.BytesIO(files[f['file']])).convert('RGBA'))[..., 3], clean=True))
+    whole = {f['name'] for f in frames if f.get('alone') or f.get('opaque')}
+    boxes_kept = {n: kept_box(files[n + '.png'], n in whole) for n in sorted(sizes)}
+    for n in sorted(sizes): assert [boxes_kept[n][2] <= sizes[n][0], boxes_kept[n][3] <= sizes[n][1]] == [True, True], n
     part = {
         'part': 'floor-la1', 'pack': 'la1',
         'size': {'px': base.width, 'L': round(tile_l, 6),
@@ -288,7 +307,9 @@ def build():
     meta = {
         'made_by': 'assets-src/floor-la1/make.py; do not edit by hand',
         'part': 'floor-la1', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'tileL': round(tile_l, 6), 'under': under,
-        'frames': {n: {'px': sizes[n], 'wL': round(sizes[n][0] / px_per_l, 6), 'hL': round(sizes[n][1] / px_per_l, 6), **trace(n)} for n in sorted(sizes)},
+        # px: the file's sides. box: the part of the file THE PACK KEEPS (kept_box, over build). wL and hL: the box's
+        # sides, so the lay draws each frame at the size it was painted (never the file's sides: the pack trims).
+        'frames': {n: {'px': sizes[n], 'box': boxes_kept[n], 'wL': round((boxes_kept[n][2] - boxes_kept[n][0]) / px_per_l, 6), 'hL': round((boxes_kept[n][3] - boxes_kept[n][1]) / px_per_l, 6), **trace(n)} for n in sorted(sizes)},
         'files': {n: sha(files[n]) for n in sorted(files)},
         'originals': originals,
         # the deck's quiet twins: the share of the large, the blur that parts the fine from it, the alpha of a piece's body, and what was read of each

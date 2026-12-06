@@ -2,6 +2,21 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 6, 2026, 4:08 PM MT: THE MEND OF THE STRETCH, red first (the lead's word of 3:44 PM MT, Q4 YES)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHOSE FILES (said to the lead in one line at 3:46 PM MT before I typed): the lay alone, mine: `assets-src/floor-la1/make.py`, `pieces.py`, `src/world/floors/frames.json`, `look.ts`, tests of `tests/world/floors/`. No file of the pack, of the ledger or of the table moves; `part.json` and every PNG are as they were.
+- RED FIRST (MEASURED before the cure): `tests/world/floors/floor.test.ts`, new, "every frame is drawn at the sides the pack keeps: frames.json and the pack on disk say the same of each": red on 36 frames ("drawn larger than painted, wider and higher: flowers_violet 3.3 and 4.3 percent; ... paving_a 4.4 and 4.8 ...; wear_b 6.8 and 1.0 ..."). Green after.
+- TWO CORRECTIONS OF MY OWN WORDS of 3:42 PM MT. (1) I wrote "36 of the 72 frames drawn 0.5 to 6.9 percent larger": 13 of the 36 are the `solid_*` frames, which differed in `frames.json` only; the game draws a solid by the pack's own sides (`src/world/floors/solids.ts`), so they were NOT stretched. Stretched in the game were 23 frames: the wear (5), the six groups and their six quiet twins, the stones (4), the flowers (2). (2) I wrote "the lots' pieces and the base exactly as painted": the base, yes; the lots' pieces, NO: way B drew each piece by its group's stretch on purpose (3.4 to 6.9 of 100 larger), so every slab of the paving on the field was stretched. Also: the lay's file is `src/world/floors/layout.ts`, not "view.ts".
+- THE CURE: `frames.json` names for each frame the box the pack keeps (`box`) and that box's sides in L; a group's pieces are cut for the group as drawn, so a piece lies at its own px. PICK: `PACK_CLEAN_LO` in `make.py` is the packer's own floor, read at `pipeline/art/lib/image.mjs` l.15 and held by the new test against the pack on disk. Whole word: `assets-src/floor-la1/RECIPE.md`, top block.
+- WHAT MOVED (MEASURED): 116 lots, the same order, step 2 and 13, the same three pairs alike; `lots.test.ts` 8 passed with the two bounds of way B (least 4, alike 0.8 as ruled); a lot up to 6.94 of 100 smaller each way; on the field of 40 tiles a side 12,168 lots lie where 11,745 lay (0.580 of the cells from 0.560; my probe of the field the test sums; the test holds it within 0.05 of `share` x 0.79). `look.ts`: the paving's `share` 0.73 from 0.65, a word of what lies, no hand on the lay.
+- A TEST MADE NARROWER, SAID PLAINLY: `tests/world/floors/reading.test.ts` no longer holds the two blind readings' records EQUAL to today's lay (they are of decals drawn stretched and are not written again); it holds each of today's parts in the record by frame, turn, alpha, place within its file's clear margin and its sides' ratio. The decals as painted have had no blind reading: the reading of the denser lay with the lots (next but one) reads them.
+- STORED FILES made again: `layouts.json`, `lots.json` (`FLOORS_WRITE=1`), `readings.json` (`floor_pixels.py`, exit 0, 3:54 to 4:04 PM MT, pass).
+- MEASURED on this tree before the commit: `python3 assets-src/floor-la1/make.py --check` exit 0; `npx tsc --noEmit` 0, alone; `npx vitest run tests/world/floors tests/sim/cards/outside-rides.test.ts tests/data/assets-rows.test.ts`: 17 files, 386 passed, 0 failed. No whole run yet: one, alone, on the sha I mail, over the main the lead names.
+- NOT MEASURED: no still of the game of the mend. NOT DONE: row (c) of the ring wall (next); the blind reading of the denser lay; the rim's second figure and the takes of leaves.
+- DISK: 1,777 MB free at 4:05 PM MT.
+
 ## Dec 6, 2026, 3:42 PM MT: THE WHOLE RUN ON 37a814a7, AND THE SIX FILES ON BOTH HEADS OF T53 (the lead's order of 2:41 and 2:43 PM MT)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

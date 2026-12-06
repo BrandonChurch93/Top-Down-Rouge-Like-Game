@@ -14,10 +14,12 @@ side by side leave no line of grass in the joint they share. Two pieces TOUCH wh
 other. A piece's file is the box of its own paint as the packer cleans it (pipeline/art/lib/image.mjs, cleanAlpha:
 above CLEAN_LO of 255), so its packed frame is its file.
 
-WHERE A PIECE LIES: the game lays a group with the middle of its packed frame on the group's place and draws it as
-wide as its file is (src/world/floors/frames.json), a few px wider than the frame. A piece is drawn by the same
-stretch, and its place is told from the middle of the group's packed frame, so that all of a group's pieces laid at
-the group's place make the group where it lies today.
+WHERE A PIECE LIES: the game lays a group with the middle of its packed frame on the group's place and draws it at
+the sides src/world/floors/frames.json names. Since the mend of the stretch (Dec 6, 2026) those are the packed
+frame's own sides (make.py, kept_box), so a group and its pieces are drawn at the px they were painted at (`cut` is
+given the packed frame's sides and its stretch is 1; before, the sides were the file's, a few px wider than the
+frame, and a piece was drawn by the same stretch). A piece's place is told from the middle of the group's packed
+frame, so that all of a group's pieces laid at the group's place make the group where it lies.
 
 A LOT (lots): some of one group's pieces that hang together (each touches another of the lot) and hold at least LEAST
 slabs; the whole group is a lot too. Of two lots of one group that share ALIKE of the paint either holds, only the
@@ -139,7 +141,7 @@ def cut(name, a, w_l, h_l, px_per_l):
     piece, paint, slabs = part_group(a, k)
     assert int((piece > 0).sum()) == int(paint.sum()), 'every px of paint lies in one piece'
     gx0, gy0, gx1, gy1 = box_of(paint)
-    # the game draws the packed frame (gx1 - gx0 px wide) as wide as the file
+    # the game draws the packed frame (gx1 - gx0 px wide) w_l wide: 1 where w_l is the packed frame's own side (make.py)
     kx, ky = w_l * px_per_l / (gx1 - gx0), h_l * px_per_l / (gy1 - gy0)
     mid = [(gx0 + gx1) / 2, (gy0 + gy1) / 2]
     rows = []
