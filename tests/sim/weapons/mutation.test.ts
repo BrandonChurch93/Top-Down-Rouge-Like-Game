@@ -10,7 +10,7 @@ import { weapons } from '../../../src/sim/weapons/index';
 import { mutationId, power } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
-import { rideStraight, run, still, weaponFixture } from './helper';
+import { forward, rideStraight, run, still, weaponFixture } from './helper';
 import type { Form, WeaponFixture } from './helper';
 
 const cap = settingNumber('rank_cap');
@@ -66,10 +66,13 @@ const sent = (fx: WeaponFixture, name: string) => fx.hits.filter((h) => h.weapon
 /** The knight rides on alone: the bodies stay where they stand. */
 function rideAlone(fx: Fixture): void {
   const r = fx.state.rider;
-  const step = fx.state.build.derived.mountSpeed * stepSeconds() * r.facing;
+  const step = fx.state.build.derived.mountSpeed * stepSeconds();
+  const way = forward(fx);
   r.prev = { ...r.pos };
-  r.pos.x += step;
-  fx.state.view.x += step;
+  r.pos.x += step * way.x;
+  r.pos.y += step * way.y;
+  fx.state.view.x += step * way.x;
+  fx.state.view.y += step * way.y;
 }
 
 const tuple = (name: string) => {
