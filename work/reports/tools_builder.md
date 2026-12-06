@@ -1,5 +1,85 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T53: THE PROOF AGAIN OF THE GATE BY RECORDS, ON THE LANDED MAIN OF T50 06f459f6: MADE, EQUAL (Dec 6, 2026, 3:44 AM to 1:32 PM MT; written 1:36 PM MT)
+
+The lead's order of 3:29 AM MT, his rulings of 3:48 and 3:59 AM. Both gates on commit
+06f459f606e86668a4520d2e1f8d8023a53359e4, tree 39d414a0642819849200ab859e0285e62a125784.
+
+### The line (MEASURED: `node tools/gate-record.mjs equal <whole> <by records>`, exit 0)
+
+"gate-record: PASS  the gate by records (made Dec 6, 2026, 1:31 PM MT, sha256
+bc9cf580090d818bb2df4c487fb32ecc5319ccc98ab06b60ee1452325582142d) against the whole-length gate (made Dec 6,
+2026, 1:03 PM MT, sha256 060ceb752eea04983bd6c948434ec523deae1e282320d74a130f401a00c4c1af): 40 lines, 27
+held by a record, 0 differences"
+
+Read again by a count of my own, apart from that tool (MEASURED): both files name the commit, both not
+dirty, the same sum of dist; 40 lines each; 0 differ in name or in state (39 PASS, M12.15 NOT DUE, in
+both); 12 lines are equal to the letter; 28 differ in their seconds and in the words HELD BY A RECORD.
+
+### The whole-length side (the scaffold builder's; STATED by his mail of 1:05 PM MT)
+
+- PASS, exit 0, 0 red of 40 lines. One shell, `export GIT_NO_LAZY_FETCH=1`, each niced 5: `npm run
+  build`; `node tools/walk.mjs`; `node tools/playproof.mjs --lands`; `npm run gate -- --phase 2
+  --play-record /tmp/g/play.json`. Launched 4:11:27 AM; the gate's command 4:35:34 AM to 1:03:59 PM (8 h 28
+  min). Tree clean before and after.
+- His phase-2.json: 29,775 bytes; its sha256 MEASURED here equal to the one he mailed.
+
+### The records side (mine; MEASURED, detached and clean on the commit before and after each run)
+
+| run | hours (MT) | what it rode | record sha256 |
+|---|---|---|---|
+| tests | 3:44:26 to 5:36 AM | npm test exit 0, 4,611.5 s, 26,410 tests passed; the sound's deep rides exit 0, 1,069.4 s; the lords' exit 0, 759.0 s | 2a9492f2ef19a261edfaca3a65a63d11838a5a55ec8799e8f1fb00777fc5b6df |
+| replay | 6:11:32 to 7:03:14 AM | npm run replay; node tools/determinism.mjs --replays-only | cf91f70cf1987f3c813ea084c3b947bfc942b0ed9cf96308ddbf4b7ef817336a |
+| held | 7:03:14 to 7:30:58 AM | the riders' second table | d1a271f82be72d5047cee2fb4cff2fcc5c13befad49586b05b7e319a6d15257d |
+| programs | 7:30:58 to 8:59:26 AM | node tests/ui/programs-page-check.mjs --window=all | fef544b9a5840ef001704bfd8755bcc5246e7e7875f2c57d75fe32493020f93c |
+| levels | 8:59:26 to 11:19:37 AM | npm run levels | be30cd0ae4511aa798f6f72f23cc16cea3abc9901ab803f8225b37ae69a50ef2 |
+
+- The gate by records: PASS, exit 0, 0 red of 40 lines. Build, walk and lands 11:19:57 to 11:45:01 AM
+  (each exit 0); `npm run gate -- --phase 2 --play-record /tmp/g/play.json --tests-record ...
+  --replay-record ... --levels-record ... --held-record ... --programs-record ...` 11:45:01 AM to 1:31:56
+  PM (1 h 47 min). Its phase-2.json: 37,516 bytes.
+- Both gates read ONE play record, the capture builder's of this build: 68,721 bytes, sha256
+  44c4c33aff10ddf6e1be3dc08e5bf068072b0a0784a71a4422531556cd4572be (mailed by him 4:19 AM, by the scaffold
+  builder 4:21 AM; the two copies equal).
+- ALONE, with these said: one `git rev-parse` at 4:58 AM that fetched a commit (inside the tests record);
+  `git config maintenance.auto false` at 10:13 AM (inside levels); reads of logs, df, du and copies of
+  mailed files, seconds each.
+- THROWN AWAY, both times named: a replay record begun 5:38:24 AM was stopped by hand at 6:07 AM, 29 min
+  in, for the lead's order of 6:06 AM (the head first), and ridden again whole from 6:11:32 AM. The tests
+  record's script was held by hand in the gap after it (5:36:43 to 5:38:20 AM, tsc and tests/tools on the
+  first head of T51); no run of the record was beside that.
+- The files of both sides are kept in /tmp/g/proof2 on my machine until the phase closes (the lead's word
+  of 1:33 PM); none is in the repo.
+
+### What it proves, and what not
+
+- The gate by records, as it stood in the code of 06f459f6, is equal line for line to a whole-length gate
+  on that tree: the rule of the records gate is met ONCE, for that code.
+- It is NOT a proof for the gate as changed in T51 (M15's search of the files not checked out, the list
+  of things read, the host notes). That proof is owed when a phase is to close (the lead's ruling of 3:59
+  AM and 1:33 PM).
+
+### A forecast the lead asked for (STATED, from this proof's lengths on this machine of 4 cores)
+
+- With the five records made along a round, the gate by records on the next round's main takes about
+  2 h 15 min from start to end: 25 min of build, walk and lands, then 1 h 47 min of the gate's own
+  command. The whole-length gate took 8 h 52 min on the scaffold builder's machine (24 min and 8 h 28
+  min).
+- The five records themselves are 7 h 28 min of one machine one after another (tests 1 h 52 min, replay
+  52 min, held 28 min, programs 1 h 28 min, levels 2 h 20 min), or 2 h 20 min on five machines side by
+  side, each alone. A record holds for one commit and one tree: a main that moves after them wants them
+  again.
+
+### Met on the way
+
+- THE WALK'S DISK: `node tools/walk.mjs` on 06f459f6 wrote out/work/walk of 3,749 MB (1,119 files): free
+  disk fell from 5,594 MB to 1,845 MB (said to the lead 11:45 AM). Cleared after the gate by his leave;
+  free 5,553 MB after. What it took before T50: UNKNOWN (not kept).
+- T51's three heads, tests/tools and tsc, MEASURED in gaps: 586bae19: 28 files, 2 failed (parts-rule,
+  parts-screens: of the join, cured by the lead on the second head); f009e439 and ebe45feb: 28 files, 583
+  passed, 0 failed, 0 skipped, tsc 0.
+- T52: nothing of mine rode it (mailed 7:53 AM).
+
 ## T51: THE WHOLE RUN ON 91d6ba1d; THE PICKS' THREE REVS; THE HOST NOTES; M15 SEARCHES THE FILES NOT CHECKED OUT, AND THE LIST OF THINGS READ (Dec 5, 10:11 PM to Dec 6, 2026, 3:45 AM MT; written 3:33 AM MT, Dec 6, 2026)
 
 One sha for T51: branch `agent/gate-t51`, the landed main 06f459f6 merged into the four revs below. Tools
