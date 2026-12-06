@@ -79,7 +79,7 @@ def main():
             os.remove(os.path.join(PROOF, f))
     sheets = []
     for name, c in said['cases'].items():
-        rec = {k: c[k] for k in ('window', 'width', 'height', 'ride', 'seed', 'capRow', 'step', 'tick', 'freeze', 'pxPerL', 'enemies', 'inView', 'drawCalls', 'timeMs')}
+        rec = {k: c[k] for k in ('window', 'width', 'height', 'ride', 'seed', 'capRow', 'step', 'into', 'tick', 'freeze', 'pxPerL', 'enemies', 'inView', 'drawCalls', 'timeMs')}
         rec['held'] = {k: c['held'][k] for k in ('all', 'inView', 'bakedInView')}
         M['cases'][name] = rec
         if name not in CASES:
@@ -144,7 +144,7 @@ def main():
         r = lambda way: f"{t[way]['median']} / {t[way]['ninetyFifth']}"
         o = lambda way: f"{t[way + 'OverTint']['median']:.3f} / {t[way + 'OverTint']['ninetyFifth']:.3f}"
         lines = [
-            f"A REAL LEVEL WITH A FREEZE (the lead's order of Dec 6, 2026, 8:18 AM MT): land 1's own level as the game draws it (its painted floor, marks, effects, knight and bodies; the page of the bodies plays a stored ride of the repo step for step). THE FREEZE IS THE RULES' OWN: {c['freeze']}; drawn at step {c['step']} of {c['ride']} (seed {c['seed']}), {S.WINDOWS[c['window']]} {c['width']}x{c['height']}, {k:.2f} px a L; {c['held']['inView']} bodies held in view ({c['held']['bakedInView']} of baked parts) of {c['inView']} in view.",
+            f"A REAL LEVEL WITH A FREEZE (the lead's order of Dec 6, 2026, 8:18 AM MT): land 1's own level as the game draws it (its painted floor, marks, effects, knight and bodies; the page of the bodies plays a stored ride of the repo step for step). THE FREEZE IS THE RULES' OWN: {c['freeze']}; drawn at step {c['step']}, {c['into']} steps into it{'' if c['into'] >= said['into'] else ' (the level ends on this Freeze: the ice has not grown whole)'}, of {c['ride']} (seed {c['seed']}), {S.WINDOWS[c['window']]} {c['width']}x{c['height']}, {k:.2f} px a L; {c['held']['inView']} bodies held in view ({c['held']['bakedInView']} of baked parts) of {c['inView']} in view.",
             "THE THREE WAYS differ in ONE picture a held baked body: " + '; '.join(f'{w.upper()}: {WAYS[w]}' for w in WAYS) + ". ALL and SHAPE are the page's levers on the same tick (dev.ts, veilWay). THE GAME of this tree (src/world/bodies/regular.ts) lays the added picture OVER A DANGER MARK ALONE, by the measure below: clear of a mark it is the colour alone" + (f" (its own still of this tick differs from the colour alone in {rec['builtNotTintPx']} px)." if rec['builtNotTintPx'] else " (its own still of this tick is the colour alone's, pixel for pixel: no held body stands over a mark)."),
             f"MEASURED, THE DRAW CALLS of one picture of this tick: the colour alone {d['tint']['draws']}; the fifth way on every held body {d['all']['draws']} ({d['all']['frost']} added pictures); the trial {d['shape']['draws']}; the game as built {d['built']['draws']} ({d['built']['frost']} added pictures), with no wrap of the page {d['game']['draws']}.",
             f"MEASURED, THE TIME of one picture ({said['picturesTimed']} pictures a way, the ways in turns of ten, each timed from outside the page; {said['drawing']}, {said['page']}; A SOFTWARE DRAWING: on a phone's own chip UNKNOWN): median / 95th ms: the colour alone {r('tint')}; the fifth way on every held body {r('all')} ({o('all')} of the colour alone); the trial {r('shape')} ({o('shape')}); the game as built {r('built')} ({o('built')}), with no wrap {r('game')}."
