@@ -151,6 +151,12 @@ export interface Asked {
      * in L from his feet (`far`).
      */
     barLook?: string; wolf?: boolean; elite?: boolean; far?: number;
+    /**
+     * The built mark's sheet (dev/blade-still.mjs): `built`, nothing by hand, the way told as the rules tell it
+     * (dev/aid-lay.ts); `on`, the danger mark under him; `zoom`, the field's view as a share of today's (the
+     * closer view of kit/addenda/031: under 1 shows less of the field, larger).
+     */
+    built?: boolean; on?: boolean; zoom?: number;
   };
   cast?: boolean;
   offer?: boolean;
@@ -313,8 +319,14 @@ export function packState(asked: Asked, aspect: number): PackState {
     const laid = layAid(state, {
       place: asked.place ?? { x: 0, y: 0 }, way: (asked.aid.way * Math.PI) / 180, gallop: asked.aid.gallop === true,
       mark: asked.marks !== 'none', pack: asked.pack !== 'none', sweep: asked.aid.sweep ?? 0, tick,
-      wolf: asked.aid.wolf === true, elite: asked.aid.elite === true,
+      wolf: asked.aid.wolf === true, elite: asked.aid.elite === true, built: asked.aid.built === true, on: asked.aid.on === true,
     }, 0.5);
+    // The closer view: the rectangle shown is the window's sides times the zoom, as the rules write it (state.ts, viewAtStart).
+    if (asked.aid.zoom !== undefined) {
+      state.view.zoom = asked.aid.zoom;
+      state.view.w = state.view.base.w * asked.aid.zoom;
+      state.view.h = state.view.base.h * asked.aid.zoom;
+    }
     // His shown feet, his place in the rules, the mark's middle (his feet where there is none), then every body.
     return { state, tick, at: [laid.feet, laid.rider, laid.mark ?? laid.feet, ...laid.bodies] };
   } else if (asked.lay === 'every') {

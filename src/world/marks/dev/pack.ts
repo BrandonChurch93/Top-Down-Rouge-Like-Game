@@ -92,7 +92,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // Two chevrons at the front of way B's band by hand (dev/breaker-hand.ts): asked of the lay `lane` alone, with `band`.
   bandOver(asked.lay === 'lane' && asked.band === true);
   // The facing aid by hand (dev/aid-hand.ts): asked of the lay `aid` alone; its row is the state's first hazard.
-  aidOver(asked.lay === 'aid' && asked.aid ? { row: state.hazards[0]!.id, way: (asked.aid.way * Math.PI) / 180, look: asked.aid.look as AidWay, orbit: (asked.aid.orbit ?? 'feet') as AidOrbit, tone: (asked.aid.tone ?? 'steel') as AidTone, x: at[0]!.x, y: at[0]!.y, bar: asked.aid.bar ?? null, knight: asked.aid.knight !== false, barLook: (asked.aid.barLook ?? 'enemy') as BarLook, far: asked.aid.far ?? null } : null);
+  aidOver(asked.lay === 'aid' && asked.aid && asked.aid.built !== true ? { row: state.hazards[0]!.id, way: (asked.aid.way * Math.PI) / 180, look: asked.aid.look as AidWay, orbit: (asked.aid.orbit ?? 'feet') as AidOrbit, tone: (asked.aid.tone ?? 'steel') as AidTone, x: at[0]!.x, y: at[0]!.y, bar: asked.aid.bar ?? null, knight: asked.aid.knight !== false, barLook: (asked.aid.barLook ?? 'enemy') as BarLook, far: asked.aid.far ?? null } : null);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;

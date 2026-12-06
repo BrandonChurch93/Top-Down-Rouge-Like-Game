@@ -60,6 +60,15 @@ export interface AidAsk {
   /** The bar sheet's: a plain wolf under the horse, an elite beside (left out: neither). */
   wolf?: boolean;
   elite?: boolean;
+  /**
+   * THE BUILT MARK's sheet (dev/blade-still.mjs; the lead's row of Dec 5, 2026, 10:01 PM MT: "A sheet of the
+   * BUILT mark in the game (not by hand)"): nothing is laid by hand. No row of the aid's own is laid (`row` is
+   * then -1), and the way is told as the rules tell it: the rider's `dir`, a Vec of length 1 (the lead's ruling
+   * of 10:10 PM MT), from which the scene lays the mark through the painter it registered.
+   */
+  built?: boolean;
+  /** The danger mark UNDER him (its middle at his feet) and not beside him. */
+  on?: boolean;
 }
 
 export interface AidLaid {
@@ -87,11 +96,13 @@ export function layAid(state: State, ask: AidAsk, shownAt: number): AidLaid {
   state.view.x = rider.x;
   state.view.y = rider.y;
   const feet = { x: rider.x - u.x * step * (1 - shownAt), y: rider.y - u.y * step * (1 - shownAt) };
-  // The aid's own row, the first hazard of the state.
-  const row = addHazard(state, { ownerId: -1, owner: 'enemies', attack: 'the facing aid by hand', class: 'Graze', phase: 'tell', shape: { kind: 'circle', x: feet.x, y: feet.y, r: AID.speck } as AnyShape, liveAt: ask.tick * 2, endAt: ask.tick * 4, once: false, own: {} });
+  // The built mark: the rules' own word of the way he rides (Rider.dir), which the scene reads.
+  if (ask.built) (state.rider as { dir?: { x: number; y: number } }).dir = { x: u.x, y: u.y };
+  // The aid's own row, the first hazard of the state (none for the built mark).
+  const row = ask.built ? { id: -1 } : addHazard(state, { ownerId: -1, owner: 'enemies', attack: 'the facing aid by hand', class: 'Graze', phase: 'tell', shape: { kind: 'circle', x: feet.x, y: feet.y, r: AID.speck } as AnyShape, liveAt: ask.tick * 2, endAt: ask.tick * 4, once: false, own: {} });
   let mark: AidLaid['mark'] = null;
   if (ask.mark) {
-    mark = { x: rider.x + AID.mark.x, y: rider.y + AID.mark.y, r: AID.mark.r };
+    mark = ask.on ? { x: feet.x, y: feet.y, r: AID.mark.r } : { x: rider.x + AID.mark.x, y: rider.y + AID.mark.y, r: AID.mark.r };
     addHazard(state, { ownerId: -1, owner: 'enemies', attack: 'a mark near the aid', class: 'Heavy', phase: 'tell', shape: { kind: 'circle', x: mark.x, y: mark.y, r: mark.r } as AnyShape, liveAt: ask.tick * 2, endAt: ask.tick * 4, once: false, own: {} });
   }
   const bodies: { x: number; y: number }[] = [];
