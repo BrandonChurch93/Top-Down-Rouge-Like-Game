@@ -458,6 +458,18 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 // that behind this group's: the bare lane between two groups is as long as a group. In every way a chevron
 // stands only where it is whole inside the lines at the attacker's end, so (b) and (c) grow there one by
 // one as (a) does.
+// THE CROSSING'S WARNING ROW (the lead's ruling of Dec 5, 2026, 5:23 PM MT: "(a) YES (it is the fit ruled 5:15
+// PM): the threes on a warning row whose mark is stampede in its tell; a bosss Stampede lane of kind hazard
+// keeps way B; red first, behind your lever"). The scene writes no word of way A into a row's `mark` (its
+// builder, 5:02 PM MT): the level's crossing comes as a row of kind `warning`, a bare capsule, with the
+// contract's own word of its footprint.
+//   `crossing`: that word (src/sim/contract/types.ts, DANGER_MARK_KINDS: `stampede`), the contract's, not mine.
+//   `onCrossing`: THE LEVER. True: such a row's tell wears what the plain word `train` wears (so, `filled`
+//     true, the filled train in threes; with Reduce Motion's bit the same stepped). False: way B's band, as
+//     before. A row of kind `hazard` with the word keeps way B whatever the lever says.
+// PICK 69 (a lever of its own, not `filled`'s nor a new word: the ruling says "behind your lever" and names
+// none; a lever of its own takes the crossing back to way B without touching a dev page's looks). To undo:
+// `onCrossing` false; tests/world/marks/chevron-crossing.test.ts holds both.
 // PICK 63 IS OUT (the lead's ruling of Dec 5, 2026, 3:13 PM MT on the second sheet: "THE SWEPT WASH: NO,
 // dropped, as you read D4 and D5 (two clocks in one lane)", and the number 63 with it by the same ruling): no
 // faint swept wash lies under the chevrons, its number and its name are gone, and the word that asked it is
@@ -467,6 +479,7 @@ export const CHEVRON = {
   train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
   filled: true as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, fillOf: 0.55, fillUnder: 0.5, runOf: 1, asOpen: 'open', asFilled: 'filled',
   groupOf: 3, asThrees: 'threes', asLead: 'lead',
+  crossing: 'stampede', onCrossing: true as boolean,
 } as const;
 
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;

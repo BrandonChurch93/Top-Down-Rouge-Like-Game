@@ -715,13 +715,18 @@ const WAYS_A_STEPPED: ReadonlyMap<string, WayA> = new Map<string, WayA>([...WAYS
 
 /**
  * How an item's tell wears way A's travelling chevrons, or null where it wears none: it is a lane, in its
- * tell, and carries a word of them (CHEVRON.word: a lane's two; CHEVRON.train: a crossing's train). The
+ * tell, and carries a word of them (CHEVRON.word: a lane's two; CHEVRON.train: a crossing's train), or is the
+ * level's crossing itself: a row of kind `warning` with the contract's word of one (CHEVRON.crossing). The
  * strike of such a lane is the whole footprint filled, as every lane's. A mark that is no lane is never one.
  */
 function wayAOf(it: WorldItem, card: Card): WayA | null {
   if (it.form === 'live' || card.kind !== 'lane' || it.mark === undefined) return null;
   // Reduce Motion (the row's bit; GAME-PLAN-settings.md l.103): the same chevrons, standing at the data's steps.
-  return ((it.flags & REDUCE_MOTION_BIT) !== 0 ? WAYS_A_STEPPED : WAYS_A).get(it.mark) ?? null;
+  const ways = (it.flags & REDUCE_MOTION_BIT) !== 0 ? WAYS_A_STEPPED : WAYS_A;
+  // The level's crossing (numbers.ts, CHEVRON.crossing, PICK 69): a row of kind `warning` with the contract's
+  // word wears the plain train. A boss's lane of kind `hazard` with that word keeps way B.
+  if (CHEVRON.onCrossing && it.kind === 'warning' && it.mark === CHEVRON.crossing) return ways.get(CHEVRON.train) ?? null;
+  return ways.get(it.mark) ?? null;
 }
 
 /**
