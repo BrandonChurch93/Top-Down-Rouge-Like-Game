@@ -15,7 +15,7 @@
 // contract's own noteDeparture. Every tick and place expected is read from the state. No number of the game
 // is typed.
 import { afterEach, describe, expect, it } from 'vitest';
-import { PART_STANDS, addEnemy, noteDeparture } from '../../../src/sim/contract/index';
+import { PART_STANDS, ZOOM_NONE, addEnemy, noteDeparture } from '../../../src/sim/contract/index';
 import type { Enemy, PartStand, State } from '../../../src/sim/contract/index';
 import { deadBodyListedTicks } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
@@ -49,7 +49,8 @@ function part(state: State, boss: Enemy, more: Partial<Enemy> = {}): Enemy {
 
 interface Bed { state: State; boss: Enemy; model: SceneModel }
 function bed(window: string): Bed {
-  const state = demoScene(aspectOf(window)).state;
+  // The bed lays its bodies by the view and tests nothing of the view: laid at the window itself, by name.
+  const state = demoScene(aspectOf(window), undefined, ZOOM_NONE).state;
   const boss = state.enemies.find((e) => e.id === state.boss!.enemyId)!;
   // The fight's body over the rider, halfway to the window's top, alone with its part.
   boss.pos = { x: state.view.x, y: state.view.y - state.view.h / 4 };
