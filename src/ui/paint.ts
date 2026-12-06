@@ -126,6 +126,31 @@ export interface Kit {
    */
   late?(): readonly string[];
   /**
+   * THE KIT IN TWO PARTS (the lead's ruling of Dec 6, 2026, 12:48 AM MT on the first load: "(1) the kit in two
+   * parts"; MEASURED by the sheets builder at 12:44 AM MT on the built site, the iPad's window: the kit's 220
+   * pictures are 26,413,464 B before the Title, the Title's own about 15 files). A kit made `behind` (`kitOf`'s
+   * fifth word) asks for no picture when it is made. `take` asks for the pictures named, of the register's own
+   * and those alone, each once, and settles when they have come or failed: the page takes what the screen that
+   * stands asks for (`asksOf`, `lacks`) and lays the screen when it lacks nothing. `rest` then asks for every
+   * other picture of the window, the rows of a ride first (a ride is what a player presses for first), no more
+   * than `REST_AT_ONCE` on their way at once, so that a picture taken meanwhile waits behind few; it gives
+   * `ready`, and told twice it is the same coming. `whole`: the rest has come (every picture of the window
+   * has come or failed). The tellings of `hold` stand in their queue behind the rest, as they stood behind the
+   * whole loading: the menus told at boot are answered when the kit is whole.
+   * On a kit not made `behind` every picture is asked for when it is made, as before: `take` then finds them
+   * on their way, `rest` is `ready`, and `whole` is true once it has settled.
+   * All absent on a kit that loads nothing of its own (a test's).
+   */
+  take?(addresses: readonly string[]): Promise<void>;
+  rest?(): Promise<void>;
+  whole?(): boolean;
+  /** Of the addresses named, the register's own pictures the kit neither holds nor has failed to load (one that failed is its stand-in and is waited for no more), in the order named. */
+  lacks?(addresses: readonly string[]): string[];
+  /** The pictures of the window's family as the register names them, and how many of them have come or failed. */
+  tally?(): { asked: number; come: number };
+  /** The face of the words has come or failed (true where the kit asks for none): `take` waits for it with the pictures named, so a screen laid on what it took is laid in its words' own face. */
+  faced?(): boolean;
+  /**
    * THE RIDE'S PICTURES ARE SENT TO THE CARD AT ITS TELLING (the lead's ruling of Dec 4, 2026, 9:22 PM MT: "A
    * picture that goes to the card inside a ride is a wait inside a ride; the ride's held kit pictures are sent
    * through card at the telling"). The page gives the renderer's call here once, when its stage is made. From
@@ -359,7 +384,7 @@ export type WindowTeller = () => Family | null;
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false): Kit {
   // THE ROW'S WORD OF ITS WINDOW (`WindowTeller`): the family now, read at boot and at every telling; null where none is told.
   const family = (): Family | null => (teller === null ? null : teller());
   const textures = new Map<string, Texture>();
@@ -386,20 +411,66 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     coming.set(address, comes);
     return comes;
   };
-  if (io !== null) for (const address of addressesOf(register, family())) waits.push(load(io, address));
+  // THE KIT IN TWO PARTS (`Kit.take`): a kit made behind asks for nothing here; its pictures are taken, and the rest told.
+  if (io !== null && !behind) for (const address of addressesOf(register, family())) waits.push(load(io, address));
+  // THE FACE OF THE WORDS, on its way from here: `faced` when it has come or failed (true where none is asked for).
+  let faced = true;
+  let faceComes: Promise<void> = Promise.resolve();
   if (typeof document !== 'undefined') {
     const display = register.fonts.display;
     if (display !== undefined && typeof FontFace !== 'undefined') {
       // The face's own figures are old-style; the screens were composed with the styles' features (lining, tabular).
       const font = new FontFace(display.family, `url(${JSON.stringify(addressOf(display.file))})`, { weight: display.weights, ...(display.features !== undefined ? { featureSettings: display.features } : {}) });
-      waits.push(font.load().then((loaded) => {
+      faced = false;
+      faceComes = font.load().then((loaded) => {
         document.fonts.add(loaded);
         face = `${JSON.stringify(display.family)}, ${STAND_IN_FACE}`;
         stamp += 1;
-      }, () => { faults.push(addressOf(display.file)); }));
+        faced = true;
+      }, () => { faults.push(addressOf(display.file)); faced = true; });
+      waits.push(faceComes);
     }
   }
-  const ready: Promise<void> = Promise.all(waits).then(() => undefined);
+  // THE REST (`Kit.rest`): every picture of the window not held and not on its way, the rows of a ride first,
+  // a gang of `REST_AT_ONCE` on their way at once; a kit not made behind has none (all were asked for above).
+  let rested = false;
+  let restCome: () => void = () => undefined;
+  const restComes = new Promise<void>((come) => { restCome = come; });
+  const ready: Promise<void> = Promise.all(behind && io !== null ? [...waits, restComes] : waits).then(() => { rested = true; });
+  const rest = (): Promise<void> => {
+    if (!behind || io === null || restCome === NOT_AGAIN) return ready;
+    const come = restCome;
+    restCome = NOT_AGAIN;
+    const mine = family();
+    const rides = heldIn(register, RIDE, mine);
+    const first = new Set(rides);
+    const queue = [...rides, ...addressesOf(register, mine).filter((address) => !first.has(address))];
+    let at = 0;
+    let going = 0;
+    const next = (): void => {
+      while (going < REST_AT_ONCE && at < queue.length) {
+        const address = queue[at++]!;
+        // One held, one that failed or one on its way (taken ahead) is not asked for a second time.
+        if (textures.has(address) || faults.includes(address) || coming.has(address)) continue;
+        going += 1;
+        void load(io, address).then(() => { going -= 1; next(); });
+      }
+      // The gang has gone through the list: what was taken ahead and is still on its way is waited for as well.
+      if (going === 0 && at >= queue.length) void Promise.all([...coming.values()]).then(come);
+    };
+    next();
+    return ready;
+  };
+  const take = (addresses: readonly string[]): Promise<void> => {
+    if (io === null) return Promise.resolve();
+    // The face is waited for with them: a screen laid on what it took is laid in the face of its words.
+    return Promise.all([faceComes, ...addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
+  };
+  const lacks = (addresses: readonly string[]): string[] => (io === null ? [] : addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)));
+  const tally = (): { asked: number; come: number } => {
+    const all = addressesOf(register, family());
+    return { asked: all.length, come: all.filter((address) => textures.has(address) || faults.includes(address)).length };
+  };
   let last = ready;
   let at: Hold | null = null;
   let turns = 0;
@@ -488,7 +559,35 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, whole: () => rested, lacks, tally, faced: () => faced };
+}
+
+/**
+ * How many pictures of the rest of a kit made behind are on their way at once (`Kit.rest`). A picture a screen
+ * takes while the rest comes is asked for at once; the browser serves what was asked first, so the fewer of the
+ * rest stand before it, the sooner it comes. PICK (no line of the plan names a number; kit/03-METHOD.md l.184
+ * has only "never stall the frame while secondary assets load"): six, the count of files most browsers fetch
+ * from one site at once over the older protocol; a number of the loading, none of the game.
+ */
+export const REST_AT_ONCE = 6;
+/** The mark of a rest that was told: its coming is not begun a second time. */
+const NOT_AGAIN = (): void => undefined;
+
+/**
+ * THE PICTURES A SCREEN ASKS THE KIT FOR (the kit in two parts, `Kit.take`): every address a painting of
+ * `composed` asks the kit for, sorted, each once. No rule of the painting is said a second time here: the
+ * painter itself lays the screen, on a root of its own that no stage holds, with a kit that hears what is
+ * asked; nothing is drawn, no picture is made and none is asked of the loader (a single picture a screen asks
+ * for by `Kit.ask` is not asked for here either). A painting short of a picture may ask for less than it will
+ * with the picture (a fill's well is not asked for where its track is missing): the page asks again when what
+ * was taken has come, until the screen lacks nothing.
+ */
+export function asksOf(kit: Kit, composed: Composed): string[] {
+  const asked = new Set<string>();
+  const hears: Kit = { register: kit.register, texture: (address) => { asked.add(address); return kit.texture(address); }, face: kit.face, stamp: kit.stamp, ready: kit.ready, faults: kit.faults };
+  const painter = new ScreenPainter(hears);
+  try { painter.show(composed, null, null); } finally { painter.destroy(); }
+  return [...asked].sort();
 }
 
 /**
@@ -504,9 +603,9 @@ function browserIo(register: KitRegister): KitIo {
 }
 
 let committed: Kit | null = null;
-/** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`). */
-export function committedKit(teller: WindowTeller | null = null): Kit {
-  committed ??= kitOf(COMMITTED, undefined, undefined, teller);
+/** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`), and `behind` (heard then alone as well) makes it in two parts (`Kit.take`). */
+export function committedKit(teller: WindowTeller | null = null, behind = false): Kit {
+  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind);
   return committed;
 }
 
