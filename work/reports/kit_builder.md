@@ -5,6 +5,15 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 89: A SHEET, NO REV. THE LARGER ESCAPE STRIP ON THE COMPUTER AND THE TWO PHONES, THREE STILLS OF THE SECOND HEAD OF T53 bb6033471442e706363891b0ad43d649b8ea8364 (written 4:31 PM MT by the clock, Dec 6, 2026)
+
+Owed since KIT 86 ("The other three windows stay your UNKNOWN: one still of each when your hands are free, low"; 3:35 PM: "made on this head"). The sheet: `assets-src/ui-kit/proof/Dusk Knight - the larger escape strip on the computer, the upright phone and the sideways phone, px for px, not approved, the second head of T53 bb603347 - 1056x1170.png`. Script: assets-src/ui-kit/proof_escape_windows.py. Recipe: RECIPE.md, KIT 89.
+
+- LOOKED (mine, px for px, no measure): in the three windows the name stands in its plate, the bar under it, the gate's icon and the strip in one row; "Escaping" and its two pairs of chevrons stand inside the strip's face, the studs clear of them; no edge of the strip is cut and none reads soft.
+- NOT MEASURED: how far over its cut the track is drawn in these three windows on that head (the trim's check there was KIT 86's measure, on its own sha, not run again on bb603347 by me).
+- It rides in no round. The commit lies on agent/world-kit-defeat, a child of the handed 94e44b44, because that tree was on hand; nothing of that head's files is here but the sheet.
+
+
 ## KIT 88: THE LOOK OF DEFEAT BUILT (KIT 84's ruling): THE STYLES' dim_layer OVER ITS FIELD IN THE FOUR WINDOWS, THE UPRIGHT PHONE'S KNIGHT CUT FREE WITH HIS FOOT ON THE PANEL'S FRAME; RED FIRST; A FAULT OF MY KIT 85 FOUND AND CURED (written 3:57 PM MT by the clock, Dec 6, 2026); HOLDS MAIN 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee, the second helper's bf9cd81f4ecd313bb42a1e6c697038fe8843ec9c, KIT 78 2327b1e4 and KIT 85 2a0f5ba3; branch `agent/world-kit-defeat`
 
 FIRST: no test of `npm test` holds the base's table; its `--check` is in the 21 checks, run before the hand-in (the measure follows in the block over this one, or in this one's last lines).
