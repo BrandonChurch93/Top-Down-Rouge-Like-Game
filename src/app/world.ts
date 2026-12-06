@@ -39,6 +39,15 @@ export interface WorldDoor {
    */
   ahead?(level: string): void;
   /**
+   * THE SHARED PACK IS ASKED WHEN THE TITLE STANDS (the lead's ruling of Dec 6, 2026, 12:48 AM MT: "the shared
+   * pack asked after the Title stands: your boot line calls his word door.common() when the Title stands";
+   * agreed with the sheets builder the same hour): the door asks for the shared pack at the first of this
+   * word, `enter`, `warm` or a READ of `ready`, all one asking; `install()` alone asks nothing. True when the
+   * pack stands, false when it did not load; it never throws. Absent on a door that asks at its install, as
+   * before the word: nothing is called then.
+   */
+  common?(): Promise<boolean>;
+  /**
    * The files a level's `enter` asks of the net and how many of them have answered (asked of the sheets builder
    * Dec 5, 2026, 9:08 PM MT, for the mark of a press that starts a level, src/ui/press-taken.ts: "each
    * pack.json and each sheet of the groups it loads, the shared pack's too where it is still coming; whole
@@ -73,7 +82,8 @@ export const installOfWorld = (): Install => (base) => {
   if (SHARED === undefined || packOf === undefined || entered === undefined) return door;
   const missing = (level: string): readonly string[] =>
     [...new Set([SHARED, packOf(level)])].filter((pack) => !entered(pack) && door.faults().some((line) => line.startsWith(`${pack}: `)));
-  return { ready: door.ready, enter: (level) => door.enter(level), leave: (level) => door.leave(level), faults: () => door.faults(), missing };
+  // `ready` is read when it is asked for, never here: a read of it asks the door for the shared pack (`WorldDoor.common`).
+  return { get ready() { return door.ready; }, enter: (level) => door.enter(level), leave: (level) => door.leave(level), faults: () => door.faults(), missing, ...(door.common === undefined ? {} : { common: () => door.common!() }) };
 };
 
 /** The part of a scene that takes the player's graphics quality (the level's view; absent on a scene that has none). */
@@ -160,6 +170,13 @@ export class WorldBoot {
 
   /** Boot: the one install, once. */
   constructor(install: Install = installOfWorld()) { this.door = install(); }
+
+  /**
+   * The door is told to ask for the shared pack (`WorldDoor.common`): by the page, at boot where it is driven
+   * and when its first screen stands where it goes by the clock (src/app/game.ts). Nothing is waited for and
+   * nothing is thrown; a door without the word asked at its install.
+   */
+  common(): void { void this.door.common?.().catch(() => false); }
 
   /**
    * EACH SHEET OF A PACK IS SENT TO THE CARD BEFORE THE LAND'S FIRST STEP (the lead's ruling of Dec 4, 2026,

@@ -146,6 +146,8 @@ export interface Kit {
   lacks?(addresses: readonly string[]): string[];
   /** The pictures of the window's family as the register names them, and how many of them have come or failed. */
   tally?(): { asked: number; come: number };
+  /** The face of the words has come or failed (true where the kit asks for none): `take` waits for it with the pictures named, so a screen laid on what it took is laid in its words' own face. */
+  faced?(): boolean;
   /**
    * THE RIDE'S PICTURES ARE SENT TO THE CARD AT ITS TELLING (the lead's ruling of Dec 4, 2026, 9:22 PM MT: "A
    * picture that goes to the card inside a ride is a wait inside a ride; the ride's held kit pictures are sent
@@ -409,16 +411,22 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   // THE KIT IN TWO PARTS (`Kit.take`): a kit made behind asks for nothing here; its pictures are taken, and the rest told.
   if (io !== null && !behind) for (const address of addressesOf(register, family())) waits.push(load(io, address));
+  // THE FACE OF THE WORDS, on its way from here: `faced` when it has come or failed (true where none is asked for).
+  let faced = true;
+  let faceComes: Promise<void> = Promise.resolve();
   if (typeof document !== 'undefined') {
     const display = register.fonts.display;
     if (display !== undefined && typeof FontFace !== 'undefined') {
       // The face's own figures are old-style; the screens were composed with the styles' features (lining, tabular).
       const font = new FontFace(display.family, `url(${JSON.stringify(addressOf(display.file))})`, { weight: display.weights, ...(display.features !== undefined ? { featureSettings: display.features } : {}) });
-      waits.push(font.load().then((loaded) => {
+      faced = false;
+      faceComes = font.load().then((loaded) => {
         document.fonts.add(loaded);
         face = `${JSON.stringify(display.family)}, ${STAND_IN_FACE}`;
         stamp += 1;
-      }, () => { faults.push(addressOf(display.file)); }));
+        faced = true;
+      }, () => { faults.push(addressOf(display.file)); faced = true; });
+      waits.push(faceComes);
     }
   }
   // THE REST (`Kit.rest`): every picture of the window not held and not on its way, the rows of a ride first,
@@ -453,7 +461,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   const take = (addresses: readonly string[]): Promise<void> => {
     if (io === null) return Promise.resolve();
-    return Promise.all(addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))).then(() => undefined);
+    // The face is waited for with them: a screen laid on what it took is laid in the face of its words.
+    return Promise.all([faceComes, ...addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
   };
   const lacks = (addresses: readonly string[]): string[] => (io === null ? [] : addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)));
   const tally = (): { asked: number; come: number } => {
@@ -548,7 +557,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, whole: () => rested, lacks, tally };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, whole: () => rested, lacks, tally, faced: () => faced };
 }
 
 /**

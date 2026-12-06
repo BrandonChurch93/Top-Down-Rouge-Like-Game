@@ -1100,8 +1100,8 @@ try {
   // the way from the site and let through only while the first screen has not stood. What is asked for after
   // the Title stands (the rest, a gang at a time, and the pictures of RIDE's mark) stays held back, and the
   // Title stands with its RIDE on its own pictures alone: no stand-in of the kit, the words in their own face.
-  // A menu opened then waits for its own pictures and for no more; with all let through the kit is whole, each
-  // file asked for once.
+  // A menu opened then waits for its own pictures; let through one at a time, the oldest first, it is laid
+  // before the kit is whole; with all let through the kit is whole, each file asked for once.
   if (only === null || only === 'parts') {
     const name = windows[0][0];
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
@@ -1116,10 +1116,18 @@ try {
     let open = false;
     /** Every other file of the built site's assets asked for, with the count of the kit's files asked before it. */
     const others = [];
-    page.on('request', (req) => { const url = req.url().replace(site.url, ''); if (url.includes('assets/') && !url.includes('assets/ui/kit/')) others.push({ url, after: order.length }); });
-    await page.route('**/assets/ui/kit/**', (route) => { order.push(route.request().url().replace(site.url, '')); if (open) void route.continue(); else waiting.push(route); });
+    /** Where the register's pictures lie in the built site: the kit's folder, and each file the register names outside it (the app's icon), read from the built register. */
+    const KIT_AT = 'assets/ui/kit/';
+    const outside = new Set();
+    // A row's file is told from the folder over the kit's (`kit/...`, `icon/...`): a word of a row that is a file of that folder in the built site, outside the kit's.
+    const UI_AT = KIT_AT.slice(0, KIT_AT.length - 'kit/'.length);
+    const walk = (value) => { if (typeof value === 'string') { if (!value.startsWith('kit/') && !value.includes(' ') && value.includes('/') && existsSync(at('dist', UI_AT, value))) outside.add(new URL(`${UI_AT}${value}`, site.url).pathname); } else if (value !== null && typeof value === 'object') for (const inner of Object.values(value)) walk(inner); };
+    walk(JSON.parse(readFileSync(at('dist', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).parts);
+    const ofKit = (pathname) => pathname.includes(KIT_AT) || outside.has(pathname);
+    page.on('request', (req) => { const url = new URL(req.url()); if (url.pathname.includes('assets/') && !ofKit(url.pathname)) others.push({ url: url.pathname, after: order.length }); });
+    await page.route((url) => ofKit(url.pathname), (route) => { order.push(route.request().url().replace(site.url, '')); if (open) void route.continue(); else waiting.push(route); });
     const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
-    const until = (fn, ms) => page.waitForFunction(fn, null, { timeout: ms }).then(() => true, () => false);
+    const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
     const frames = (count) => run(async (count) => {
       const g = window.game;
       const seen = [];
@@ -1173,30 +1181,48 @@ try {
       const mine = waiting.filter((route) => order.indexOf(route.request().url().replace(site.url, '')) >= before);
       say(Array.isArray(waits) && waits.every((f) => f.screen === 'main_menu' && f.whole === false) && mine.length > 0 && waits.slice(-1).every((f) => f.laid.startsWith('title/') && f.controls === 0),
         `parts: the Main menu opened with the rest held back asks for ${mine.length} files of its own; while they are held back the Title's picture stays and nothing of it can be pressed: ${JSON.stringify(Array.isArray(waits) ? waits[waits.length - 1] : waits)}`);
-      // What the menu asks for is let through, and what it asks for after (a painting short of a picture may ask for less), until it stands.
-      const wasWaiting = new Set(waiting.filter((route) => !mine.includes(route)));
+      // The files held back are let through one at a time, the oldest first (the menu takes its controls' other
+      // states with its pictures, and one of those may be on its way already, asked for with RIDE's mark), each
+      // when the one before has come, until the menu stands: it stands before the kit is whole.
       let laid = false;
+      let freed = 0;
       const from = Date.now();
       while (!laid && Date.now() - from < MENU_MS) {
-        const batch = waiting.filter((route) => !wasWaiting.has(route));
-        waiting = waiting.filter((route) => wasWaiting.has(route));
-        for (const route of batch) void route.continue();
-        laid = (await run(() => window.game.laid() !== null && window.game.laid().startsWith('main_menu/') && window.game.controls().length > 0)) === true;
-        if (!laid) await new Promise((next) => setTimeout(next, 5));
+        const route = waiting.shift();
+        if (route !== undefined) { freed += 1; const want = first + freed; void route.continue(); await until((n) => window.game.kitParts().come >= n, MENU_MS, want); }
+        laid = (await run(async () => { await new Promise((next) => requestAnimationFrame(next)); return window.game.laid() !== null && window.game.laid().startsWith('main_menu/') && window.game.controls().length > 0; })) === true;
+        if (!laid && route === undefined) await new Promise((next) => setTimeout(next, 5));
       }
       const atMenu = await run(() => ({ laid: window.game.laid(), controls: window.game.controls().length, parts: window.game.kitParts(), kitFiles: window.game.standIns().screens.filter((s) => s.id === 'ui.kit.file').length }));
       say(laid && !atMenu.fault && atMenu.parts.whole === false && atMenu.parts.come < atMenu.parts.asked && atMenu.kitFiles === 0 && waiting.length > 0,
-        `parts: its own pictures let through, the Main menu is laid with its controls while ${waiting.length} files of the rest are still held back and the kit is not whole: ${JSON.stringify(atMenu)}`);
+        `parts: ${freed} of the files held back let through, the oldest first, the Main menu is laid with its controls while ${waiting.length} files of the rest are still held back and the kit is not whole: ${JSON.stringify(atMenu)}`);
     }
     // All let through: the kit is whole, the menus told at boot are answered, each file was asked for once.
     open = true;
+    // The frames from here to the whole kit, read as they come: the screen keeps its controls on every one of them.
+    const through = run(async (ms) => {
+      const g = window.game;
+      let bare = 0;
+      let seen = 0;
+      for (let waited = 0, last = null; !g.kitParts().whole && waited < ms;) {
+        const now = await new Promise((next) => requestAnimationFrame(next));
+        if (last !== null) waited += now - last;
+        last = now;
+        seen += 1;
+        if (g.controls().length === 0) bare += 1;
+      }
+      return { seen, bare };
+    }, WHOLE_MS);
     for (const route of waiting.splice(0)) void route.continue();
+    const passed = await through;
     const whole = await until(() => window.game.kitParts().whole === true && window.game.world().holding === false && window.game.controls().length > 0, WHOLE_MS);
-    const settled = await frames(2);
+    const settled = await frames(SAMPLED);
     const end = await run(() => ({ parts: window.game.kitParts(), kitFiles: window.game.standIns().screens.filter((s) => s.id === 'ui.kit.file').length, late: window.game.lateAsks() }));
     const twice = order.filter((url, i) => order.indexOf(url) !== i);
-    say(whole && Array.isArray(settled) && settled.every((f) => f.controls > 0 && f.whole === true) && !end.fault && end.parts.come === end.parts.asked && end.kitFiles === 0 && twice.length === 0 && new Set(order).size >= end.parts.asked,
-      `parts: all let through, the kit is whole (${end.parts?.come} of ${end.parts?.asked}), the screen keeps its controls, no file of the kit is a stand-in and none was asked of the site twice (${order.length} asked${twice.length ? `; twice: ${twice.slice(0, 6).join(', ')}` : ''})`);
+    say(whole && !passed.fault && passed.bare === 0 && Array.isArray(settled) && settled.every((f) => f.controls > 0 && f.whole === true) && !end.fault && end.parts.come === end.parts.asked && end.kitFiles === 0,
+      `parts: all let through, the kit is whole (${end.parts?.come} of ${end.parts?.asked}) and no file of it is a stand-in; the screen kept its controls on each of the ${passed.seen} painted frames on the way and on ${SAMPLED} after: ${JSON.stringify(passed)}`);
+    say(twice.length === 0 && order.length === end.parts?.asked,
+      `parts: each file of the register for this window was asked of the site once: ${order.length} asked, ${end.parts?.asked} in the register${twice.length ? `; twice: ${twice.slice(0, 6).join(', ')}` : ''}`);
     say(faults.length === 0, `parts: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
   }
