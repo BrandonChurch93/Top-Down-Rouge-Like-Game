@@ -7390,6 +7390,43 @@
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "hold": "run"
     },
+    "section.strip.iron.tall": {
+      "file": "kit/section.strip.iron.tall.webp",
+      "size": [
+        1896,
+        230
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1896,
+        "h": 230
+      },
+      "kind": "plate",
+      "caps": [
+        153,
+        153
+      ],
+      "status": "not approved",
+      "bound": "KIT 71. THE TALL CHEST RIBBON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:17 AM MT: \"EVERY CHEST RIBBON IS TOO LOW FOR A NAME WITH A TAIL ... THE FACE GROWS, THE WORD DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both sides in the four windows at Text 100 and 150\"; his word of 10:42 AM MT: \"Q1 THE TALL CHEST RIBBON WHOLE: YES, build it now, the kept ribbon staying until the third helper has wired every place ... lay the rows un-mirrored from another stretch of the same ribbon ... no wiring before I have looked. Q2 the name section.strip.iron.tall, a working picture NOT APPROVED, bound like plate.boss_name.tall: YES\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the kept ribbon as the kit ships it (`trim/section.strip.iron.webp`, 1896 x 198, the trimmed copy of its `take` here, the kit's own picture under original/, which stays as it came) made 32 rows higher by assets-src/ui-kit/tall/ribbon.py (run by tall/make.py): every px is one px of the kept ribbon moved whole rows down and whole columns along, the pieces joined along the cut on which they differ least; the head and the foot are the kept ribbon's own where they stood, both studs stand with their shade as far from the middle row as they stood, and the rows laid in are the field of another stretch of the same ribbon; its caps are the kept ribbon's (held by the make). No layout names it and no code lays it yet: the kept ribbon stays in every place until the third screens helper has wired it, and nothing is wired before the lead has looked (his word above). It is to be laid in the place of `section.strip.iron` at the kept ribbon's own scale (its box as high as the kept ribbon's box times 230 over 198), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`).",
+      "take": "original/section.strip.iron.webp",
+      "face": [
+        97,
+        22,
+        97,
+        24
+      ],
+      "face_inset": [
+        38,
+        37
+      ],
+      "from": "assets-src/ui-kit/original/section.strip.iron.webp",
+      "asked_by": [],
+      "awaited_by": [
+        "chest"
+      ],
+      "hold": "run"
+    },
     "slot": {
       "file": "kit/slot.webp",
       "size": [
