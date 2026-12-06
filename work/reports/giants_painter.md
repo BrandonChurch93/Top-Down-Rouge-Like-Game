@@ -1,3 +1,14 @@
+## Dec 5, 2026, the one merge of T49's main and the whole run for T50 (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 8:45 PM MT of Dec 5 (3,973 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move. THE ONE MERGE: e3c441f2781fc73541319488a100f3774151bd9a, parents f71b717260e9ae9178702fe4cd00dc7cfc02e887 and main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49 landed; the lead's mail of 7:33 PM MT names it; I had merged main's head at 7:32 PM MT by its own message, a minute before that mail). `standard.test.ts` and `warchief.test.ts` met their own change and this side is kept; `index.ts` and `packed.test.ts` merged to this side's bytes (MEASURED, git diff --quiet). From main: parts/PARTS.json, pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv, work/OWED.md. This commit adds this entry alone.
+- THE WHOLE RUN (MEASURED on e3c441f2, clean tree): `nice -n 10 npm test`, 7:33:22 PM to 8:44:50 PM MT, exit 1. plan-values and tsc passed; vitest: 1,454 files, 2 failed, 1,452 passed; 23,639 tests, 2 failed, 23,512 passed, 8 expected fail, 102 skipped, 15 todo; 4,278.66 s. ALONE: beside it I read its log and the clock, nothing else of mine ran; 688 MB free on the disk after it, 7,099 MB of memory free before it.
+- THE TWO REDS, both mine, both of the pack: `tests/world/sheets/held.test.ts` ("is named by the packer with its reason, and its frames are in no pack of the game") and `tests/world/sheets/passed.test.ts` ("has no frame, no look, no source and no original in any pack of the game, and the check says that it is passed by"), each "expected [ ...(105) ] to deeply equal []"; the first of the 105, word for word: "public/assets/la1: the source assets-src/body-la1-brigand-quarrelmaster/part.json has changed since the pack; run npm run art". The cause: the committed pack la1 was made before the 46 frames of the three stronger pictures were in their parts. The cure is the sheets' builder's pack (PROVED on a pack of my own, the entry below). No time-limit red.
+- NOT DONE: the same as the entries below.
+
 ## Dec 5, 2026, TWO REDS OF MY OWN FOUND on the pushed 0ba7d368 and f47171cc, and FURTHER made safe for the pack (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 7:32 PM MT of Dec 5 (3,900 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
