@@ -2,6 +2,126 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 3:09 AM MT: DV74, LOCAL, a child of DV73: the three counts of the key poses of the Crow Sweep's flock, as settings; src/data/MANIFEST.json MOVES
+
+By the lead's mail of 3:02 AM MT ("The three of the crows (crow_sweep_tell_keys, _strike_keys, _recovery_keys): your pick stands, a row of their own after this one, the same way"). The bodies' builder was told first; his word of 3:05 AM MT (STATED): yes to the three names as they read, his values agree (5, 3, 3; game-plan/ENEMIES-behaviours.md l.119). Not pushed. Not a hand-in: it rides with DV71, DV72 and DV73 as ONE sha after the lead's landing mail of T50.
+
+What it holds:
+- pipeline/settings.prose.tsv, three rows, each read from the one line of the card of the Crow Sweep ("Frames to draw", game-plan/ENEMIES-behaviours.md l.119) by the plan's own words, each its own place of the three counts, the two others passed with `<any>`: `crow_sweep_tell_keys` 5, `crow_sweep_strike_keys` 3, `crow_sweep_recovery_keys` 3. Kind number.
+- PICK, three times, marked in each row's last column: the plan gives the counts no name in code marks; the names are the bodies' builder's working names, in the manner of the plan's own name of the same card (`crow_sweep_pose_rate_per_s`).
+- tests/data/crow-sweep-keys.test.ts, 3 tests, each with a named limit of 60,000 ms: the rows read the same words, a row a place and none twice, on the one card whose line opens with those words, in the order of the plan's clip table (Wind-up / Strike / Recovery); each stands in the data as a whole count with the plan's file, line and its row, the wind-up's no fewer than `tell_keys_min`; wherever the asker's list (src/world/bodies/plan-lines.json) names them it says the same value, file and line (on my base it is silent of them: that third test holds nothing until T50 lands; STATED by reading trial/t50b 9bf279aa, where the list names the three).
+- pipeline/README.md, one paragraph.
+
+MEASURED:
+- Red first: the test file 3 of 3 red on DV73 before a row stood (3:05 AM MT).
+- `npm run data`: 0 settings differ; node tests 220 passed, 0 failed; data set 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57. data:check 0, plan-values 0, touch-wordings 0.
+- Additive: settings 1,343 to 1,346, three added, none gone, none changed; views.json and text.json byte the same.
+- A list, niced, nothing beside it, 3:06:21 to 3:08:23 AM MT (tests/data, tests/tools, tests/world/bodies, engine-math, no-clock; not a whole run): 156 files, 154 passed, 2 red; 1,987 tests: 1,940 passed, 2 failed, 45 skipped. The reds are DV73's two, unchanged: tests/data/word-overrides.test.ts (DV72's, by the lead's order, until the land view's binder fills {level}); tests/world/bodies/painter.test.ts l.398 (the bodies' builder's own alarm for the lords' six; his move cures it).
+- A fault of mine, found and mended before the commit: tsc was 1 on the first write of the test (l.32, `indexOf` on a union of a match and an empty list, TS2345); the line reads the places by `matchAll` now; tsc 0; the two tests of the rows run again, 7 of 7 green.
+
+NOT DONE: no whole run (it is no hand-in). The bodies' move of nine names (his, on the union with my pushed sha). On a tree that holds T50 the bodies' alarm will name the crows' three as well (STATED by reading his branch in trial/t50b; not run).
+
+## Dec 6, 2026, 3:02 AM MT: DV73, LOCAL, a child of DV72: six lines of the lords' plan that time a lord's keys, as settings (the mapper's row O1606); src/data/MANIFEST.json MOVES
+
+By the lead's mails of 2:52 AM (take a row while DV72 waits) and 2:55 AM MT ("YES, begin O1606's six names as settings, LOCAL, red first, a child of DV72, the bodies' builder told first; it rides no round before his yes and before I have read the row myself"). Not pushed. Not a hand-in.
+
+Before it (MEASURED by reading agent/phase2-map 24b2b0f9, work/OWED.md rev 142): no row of the data's was open under the lead's two conditions (O143, O819, O1074 not owed; O1254 my part on main; O1548 done; O445, O1448, O1606, O1308 wait on another or on the lead; O397 and O375 stay through the closing gate). The second thing asked, the 18 pictures of the mount's stages: no new row of src/data is needed, `tables.json` `mutations` names all 18 as `stages[]` (mailed to the sheets builder 2:56 AM; the stale note of pipeline/parts.mjs l.279 and row O454 went to the mapper).
+
+What it holds:
+- pipeline/settings.prose.tsv, six rows, each read from game-plan/ENEMIES-lords.md by the plan's own words, the other times of the sentence passed with `<any>`: `lord_gate_key_every_s` 0.85 (l.38), `lord_death_key_every_s` 0.50 (l.43), `lord_recovery_key_2_pct` 50, `lord_recovery_key_3_pct` 90, `lord_open_key_2_pct` 55, `lord_open_guard_pct` 90 (l.45). Kind number; no unit in the value (the name says it), as `tell_key_every_s` and `edge_contour_alpha_pct`.
+- PICK, six times, marked in each row's last column: the plan gives the six values no name in code marks; the names are the bodies' builder's working names (src/world/bodies/plan.ts l.35, `LINES_OF_PROSE`). His word of 2:59 AM MT (STATED): yes, "The six names stand as they read", his values agree.
+- tests/data/lord-key-lines.test.ts, 4 tests, each with a named limit of 60,000 ms: the names are read from the rows that cite the mapper's row and held to the asker's list (src/world/bodies/plan-lines.json, the lines of the lords' file); each stands in the data with the plan's file and line and its row; the keys of a gate and of a death stand one step apart from the first and end inside `lord_phase_break_s` and `lord_death_s`; a recovery's two keys rise and end under 100, plain and open from two sentences.
+- pipeline/README.md, one paragraph.
+
+MEASURED:
+- Red first: the test file 4 of 4 red on DV72 before a row stood (2:57 AM MT).
+- `npm run data`: 0 settings differ; node tests 220 passed, 0 failed; data set 95377c731f652d39a6bf7f155e70d2751fe211ea62d6a3bed3fdc7082145231a. data:check 0 (99 files), plan-values 0, touch-wordings 0, tsc 0.
+- Additive: settings 1,337 to 1,343, six added, none gone, none changed; views.json and text.json byte the same.
+- A list, niced, nothing beside it, 2:59:20 to 3:01:22 AM MT (tests/data, tests/tools, tests/world/bodies, engine-math, no-clock; not a whole run): 155 files, 153 passed, 2 red; 1,984 tests: 1,937 passed, 2 failed, 45 skipped. The reds: tests/data/word-overrides.test.ts (DV72's, by the lead's order, until the land view's binder fills {level}); tests/world/bodies/painter.test.ts l.398, "lord_gate_key_every_s is named by src/data now: move it to LINES_IN_DATA" (the bodies' builder's own alarm, as his test was written to do; his move of the six names cures it). tests/world/bodies/plan-names.test.ts passes.
+- Free disk 6.5 GB of 25.
+
+NOT DONE: no whole run (it is no hand-in). The bodies' move of the six names (his, on a tree that holds this row; he asks a pushed sha, which waits on the lead's word). His three other prose lines (crow_sweep_tell_keys, crow_sweep_strike_keys, crow_sweep_recovery_keys; game-plan/ENEMIES-behaviours.md l.119): not asked, not laid (my pick, told to the lead).
+
+## Dec 6, 2026, 2:39 AM MT: DV72, a row of T51 over DV71: the words of the plan a ruling changed (pipeline/WORDS-OVERRIDES.tsv); the lock line names the level (src/data/MANIFEST.json MOVES)
+
+By the lead's mails of 2:12 AM (the finding B10 of the sixth reader: the lock line "Win the level before" reads as a sentence cut short; RULED: the line names the level) and 2:16 AM MT (my picks 5, 6, 7 stand; one stop more: the fit). Built over DV71 c973543a, local and not pushed until T50 is on main.
+
+What the kit gave (MEASURED by reading): the string's source is game-plan/GAME-PLAN-text.md l.429; AGENTS.md l.193 and kit/05-ARCHITECTURE.md l.75 give pipeline/OVERRIDES.tsv for a SETTING only; pipeline/words.picks.tsv and the addenda's words stop by name on a key the plan holds. So no way stood for a string. The text file's section 2 has the form of a figure: {level} (l.42, "Level number in its land, 1 to 10") and {n} (l.50, a small count).
+
+What it holds:
+- pipeline/WORDS-OVERRIDES.tsv (key, plan_file, plan_line, plan_words, new_words, reason, date, who_asked), ONE row: menu.land.level_lock, "Win the level before" to "Win Level {level} first". PICK of mine in the row, marked there: a no-break space (U+00A0) after Level, as the text file's own rows of a word and its figure have it (l.418, l.147); to undo, a plain space in the cell.
+- pipeline/lib/wordoverrides.mjs: the reader. It stops by name on: the header; a row not eight cells or with an empty one; no text key; plan_line or date not one; a key on two lines; a key gone from the plan's text, or of another plan file; the plan's line or words moved; a MEASURED string; new words equal to the plan's, with a code mark, or with a space at an end; a bracket left open; a blank not of section 2; a string with no Room; no length model; and new words that do NOT FIT the string's own Room at Text 100 with every blank at its longest value (the figure said). The fit is the plan's own check (game-plan/model/check_text.py fits()): the three figures of the length model are READ from GAME-PLAN-text.md l.30 and typed nowhere.
+- pipeline/lib/build.mjs: the rows laid after the plan's other files were read against the plan's words; MANIFEST.counts.wordOverrideRows. pipeline/lib/verify.mjs: data equals plan plus rows (a changed string held to the plan's line and to its row; every row to a string that says so). pipeline/data.mjs prints the rows.
+- The provenance of the string keeps file game-plan/GAME-PLAN-text.md, line 429, status, room, and gains overridden (the plan's words, the new, reason, date, who asked, the row's file and line, the fit judged).
+- Tests: pipeline/tests/wordoverrides.test.mjs (7), tests/data/word-overrides.test.ts (6), tests/data/text-blanks.test.ts (3: every blank of every string is of the plan's table; every string at its longest values, every whole form of a plural, holds no curly bracket).
+- pipeline/README.md: the section "The words of the plan that a ruling changed".
+
+MEASURED:
+- Data set sha256 4d524abf388ba3f9bcd3154ae86e291658841d2a1cb14b7abff84ccb21375c52 (DV71: 6f8400cc). npm run data 0, 0 differing, node tests 220 of 220; data:check 0 (99 files); plan-values --check 0; touch-wordings --check 0 (K1); tsc 0.
+- What moved in src/data: text.json ONE string changed (menu.land.level_lock), none added, none gone, order kept; provenance/text.json that one entry; MANIFEST.json (hashes, one new count). settings.json, views.json and provenance/settings.json byte the same.
+- The model's judgment: "Win Level 10 first", 18 letters, 1 line of 35 letters, Room 312/16/2.
+- Red first: both test files written before the reader and the table (node: module not found, 0 passed 1 failed; vitest: no table). With the reader and the row and the data not made: node 1 of 6 red, vitest 3 of 5 red. The check of the data went red on the first build (1 differing: "the plan line does not hold the key and the string") and the old verify on the new data still says so (run again from HEAD's copy): the new verify was written to that red. NOT red first: the made-row tests passed at their first run after the reader was written; tests/data/text-blanks.test.ts passed at its first run (the data was clean), its third test is its control on made strings.
+- ONE RED BY DESIGN, on this sha alone: tests/data/word-overrides.test.ts, its last test ("show no blank left open on any carried layout that names them, laid by the screen's own binder"): 12 of 12 carried layouts land_view/level_locked_* show "Win Level {level} first" with the blank open, because src/ui/binders/land_view.ts gives the element no vars and the carried layouts (copies of the planning record) stay as composed. It turns green when the binder gives the lock line vars { level: the level before }. The binder's change is safe alone (src/ui/words.ts fill() takes no notice of a value the words do not name); this row is NOT safe alone.
+- A wider list, niced, 2:23:18 to 2:36:44 AM, nothing beside it but my writing of a text file in /tmp (no whole run): tests/tools, tests/data, tests/sound, tests/ui, engine-math, no-clock: 281 files, 275 passed, 6 red; 3,125 tests: 3,106 passed, 14 failed, 2 expected fail, 3 skipped. The six: tests/data/word-overrides.test.ts (above); tests/sound/glamour.test.ts, tests/ui/ride-list.test.ts, tests/ui/words-made.test.ts, tests/ui/marker-foot.test.ts, tests/ui/binders/results-line-row.test.ts: the last five were red in the DV70 run of this report too (of its 54), none names the lock line. tests/ui/fit.test.ts PASSES and prints "keys drawn with a blank the layout does not fill (measured at the longest value): 1: menu.land.level_lock"; it notes it and does not red.
+
+STATED (a probe of mine with tests/ui/fit/measure.ts, deleted after; no test holds these figures, tests/ui/fit.test.ts holds only that the line fits at 10): the line in its composed box in the real face, widest line in pt, "Win Level 9 first" / "Win Level 10 first" / the old words:
+- upright phone: 100: 122.2 / 131.0 / 150.2 of 304.0; 125: 152.8 / 163.8 / 187.8 of 300.0; 150: 183.4 / 196.6 / 225.3 of 296.0.
+- sideways phone: 100: 122.2 / 131.0 / 150.2 of 220.0; 125: 152.8 / 163.8 / 187.8 of 216.0; 150: 183.4 / 196.6 of 212.0 (the old words took 2 lines there, 147.2).
+- iPad: 100: 152.8 / 163.8 / 187.8 of 297.0; 125: 191.0 / 204.8 / 234.7 of 292.0; 150: 229.2 / 245.7 / 281.7 of 287.5.
+- computer: 100: 229.2 / 245.7 / 281.7 of 543.0; 125: 286.5 / 307.1 / 352.1 of 536.0; 150: 343.8 / 368.6 / 422.5 of 528.5.
+- One line in all twelve, narrower than the old words in each.
+
+SAID TO THE LEAD (his question of 2:16 AM): no test held, for every string of text.json filled with its longest figures, that no brace is left; tests/data/text-blanks.test.ts holds it now for the DATA. That each SCREEN fills each blank when it shows the string is held only here and there (tests/ui/card-lines.test.ts, tests/ui/binders/chest.test.ts l.269, tests/ui/binders/screens3_helpers.ts l.58); for every screen it would be the owner of tests/ui/binders. Also seen: src/ui/bound.ts shows a carried file AS IT STANDS when a screen is opened from outside at a fixed moment (live false, no binder), so a fixed view of land_view/level_locked would show the blank open even with the binder's change: the apps builder's to say.
+
+NOT DONE: the push (T50 first); the whole run alone; the line in kit/PROGRESS.md (the lead's); the binder (the apps builder's); game-plan/SCREENS-menus.md l.581 and game-plan/sound/coverage.tsv l.3854 still say the old words (the planning record, not edited).
+## Dec 6, 2026, 12:42 AM MT: DV71, the T51 row: addendum 037's thirty settings, addendum 038's setting and its one line of words (src/data/MANIFEST.json MOVES)
+
+By the lead's orders of Dec 5, 10:55 PM, 10:59 PM, 11:30 PM and Dec 6, 12:28 AM MT. Built over the report child eb210299 (DV70 846db94d under it), with a merge of origin lead/addenda-038 7f9f5434 (037 4e0866a5 in it) first. Not pushed until the lead says T50 has landed.
+
+What it holds:
+- pipeline/addenda.where.tsv: one row for 037 ("## The settings", thirty level_up_*: twenty-nine numbers and level_up_heading_scales, a list of three) and one for 038 ("## The setting", touch_stick_rest_strength, a share of 1).
+- THE WORDS OF AN ADDENDUM (the pick the lead took whole at 10:59 PM): pipeline/addenda-words.where.tsv (addendum_file, heading, why; one row: 038, "## The words") read by the new pipeline/lib/addendawords.mjs, which reads the table with the SAME reader as the plan's text tables (pipeline/lib/words.mjs). The word is a string of src/data/text.json like every other: run.card.hint_read_all, room 355/11/2, no full stop; provenance names kit/addenda/038-level-up-keeps-one-margin.md l.21, the heading, source "addendum" and the where-file's row. No word is typed in code, a test or a pipeline table.
+- Named faults of the words' reader (each held by a made file in pipeline/tests/addendawords.test.mjs): the where-file's header; a row without three columns; no heading; a file twice; an addendum not in the clone; a heading not once; no table or more than one; a table not in the text file's form; a table with no row; a row not five cells or not key and words in code marks; empty words; a Room not width/size/lines; a key twice; a key the plan, a rank card or a marked pick holds; a key an older addendum laid unless the newer names "addendum NNN" of it (then the data takes the newest and MANIFEST.counts.addendaWordsSetAnew says so).
+- pipeline/lib/build.mjs: the words joined to the strings; MANIFEST.counts gains stringsFromAddenda, addendaWordsRead, addendaWordsSetAnew.
+- tests/data/level-up-settings.test.ts (6), tests/data/addenda-words.test.ts (3), pipeline/tests/addendawords.test.mjs (5 node tests); tests/data/word-picks.test.ts mended: its last test held that every string not a pick is the plan's own, and now takes a string whose source is "addendum" and whose file is under kit/addenda/.
+- pipeline/README.md: a paragraph on the thirty and the one, a section "The words an addendum lays".
+
+MEASURED:
+- Data set sha256 6f8400cc74fcafc6e92acc3202df7bfdf7ab0569fe3695f72622294471c1fdf4 (DV70: dda77d72). npm run data 0, 0 differing settings, node tests 213 of 213; data:check 0 (99 files equal a fresh build); plan-values --check 0; touch-wordings --check 0 (K1); tsc 0.
+- Additive: settings 1,306 to 1,337, added 31, gone 0, changed 0, order kept; strings 808 to 809, added run.card.hint_read_all, gone 0, changed 0; placeholders 57 and rank cards 72 the same; views.json byte the same; provenance of settings +31 and of text +1, none changed. MANIFEST.counts that moved: settings, settingsParsed, settingsFromAddenda 34 to 65, planFilesRead 71 to 73, strings, addendaRead, settingsByFile; three new counts.
+- Red first: with the two rows written and the data not made, the node addenda test 5 of 6 red and tests/data/level-up-settings.test.ts 5 of 6 red; the words' node test red with no where-file. NOT red first, said plainly: the reader addendawords.mjs was written before its made-file tests, and those passed at their first run. tests/data/word-picks.test.ts went red on the new string before I mended it (run.card.hint_read_all: expected false to be true).
+- Narrow list (tests/tools, tests/data, tests/sound, engine-math, no-clock, ui/line-break, ui/fit), niced, 12:33:47 to 12:41:07 AM; I wrote the README beside it, so it is no whole run: 110 files, 109 passed, 1 red; 995 tests, 992 passed, 2 failed, 1 skipped. The red is tests/sound/glamour.test.ts (2 tests, Will-o'-Wisp), one of the four value-held reds of the DV70 run above, not of this row.
+- No test or source outside src/data and tests/data reads level_up_, touch_stick_rest_strength or hint_read_all yet (rg, 0 files); no name of 037 or 038 begins sound_.
+- Free disk 7.0 GB of 25.
+
+NOT DONE: the whole run alone on this sha (owed with its hand-in, after T50 lands); the push.
+## Dec 6, 2026, 12:26 AM MT: the whole run on DV70 846db94d: npm test does not end at a start of 0.75 on main 054cb0ea; 54 red files named
+
+The whole run, alone and niced (nothing beside it on this machine but light reads of files and two fetches of one branch each, with GIT_NO_LAZY_FETCH=1): begun 10:52:14 PM, Dec 5; STOPPED by me at 12:20:27 AM, Dec 6, with npm test not ended. Free disk 7.0 GB of 25 before and after.
+
+MEASURED:
+- npm run data:check 0, tools/plan-values.mjs --check 0, touch-wordings --check 0, tsc 0.
+- npm test: 1,461 of 1,463 files ended: 1,407 passed, 54 red. Two files NEVER ENDED, each a worker at about 100 percent of a core for 25 and 31 minutes when stopped: tests/sim/enemies/glamour.hold.test.ts and tests/sim/rider/camera.test.ts. No total of tests is given: the run printed none.
+- build 0 and hostcheck PASS, run after it, alone, 12:25:48 to 12:26:24 AM (largest committed file 4.47 MiB).
+
+Why the two never end (READ, not cured by me: not my files): each holds a while loop with no bound, which a test's time limit cannot stop. glamour.hold.test.ts l.122: while (e.onScreenTick < 0 || bed.state.clock.tick + 1 < e.onScreenTick + graceTicks(bed)) step(bed, e). camera.test.ts l.649: while (moving.state.view.zoom !== ZOOM_NONE). STATED by the lead at 12:23 AM, measured by him on his dry join of the 40 rows (head 2c339503): both end there (glamour.hold 18 passed in 88 ms by the rider field builder's cb15fb89; camera.test.ts exit 0 by his 75c6d39a). Mailed by me at 12:22 AM to the lead, the enemies builder and the rider field builder.
+
+The 54 red files (tests/...), by cause:
+- the data set moved (MEASURED in the reds' own words, "is of this tree's data", "names the data set of the tree"), recorded anew once on the T50 trial by their owners (addendum 035 rule 2, addendum 036 rule 10): capture/players-ride (19 failed), ui/ride-list (4), ui/words-made (4), bots/table-data (1), capture/judged-ride (1).
+- the value itself, held at the old value by a test (MEASURED: the reds' names): sim/contract/field-zoom (1), sim/integration/field-zoom-same (1), sim/rider/field-zoom-ride (1), sound/glamour (2).
+- taken as addendum 035 rule 3, a bed that stood on the view at 1.00 (STATED, not measured file by file; DV68's whole run at the old value had 4 red files, and the eleven new settings have no reader on this tree): scenes/level/coming, ground-layer, map-walls, marks-under-rider, model, seam, view; sim/contract/crowd-in-base, hud-over, state; sim/director/file, stampede-ring; sim/enemies/briar-snags, formation.share, glamour.hounds, glamour, land-rules-ride, plunderer; sim/enemies/elites/bile-belly-troll, finality-clear, mire-rings, module, obsidian-scarab-guard, trims-marks, walls-clip, way-out; sim/field/ground, tactical; sim/integration/bed-riders, window-own-ride; sim/loop/gate; sim/rider/camera-clear-hold, camera-foot-ease, camera-held, camera-knight-clear, camera-tray-windows, camera-tray, camera-walls; sim/weapons/made_7e_grid, steel_pulse_loop; ui/binders/results-line-row, marker-foot; world/floors/courtyard.
+- not a failed test: sim/director/lesson-late-tell (3 skipped, none failed, 247,192 ms; its line: "ticks of a tell in it 0; first tell after it tick -1": the case it rides is not live at this view) and sim/enemies/elites/cards-window (0 test: the file did not load; cause not read).
+
+The probe, THROWN AWAY on the lead's word of 12:23 AM: the 49 red files that are not rides, and the two that never ended, with the start laid at 1.00 over src/data/settings.json in my tree (not committed; restored byte for byte from a copy, git status clean after). Begun 12:21:00 AM, stopped 12:25:37 AM. What had ended, 5 files, all green at 1.00: sound/glamour, sim/contract/field-zoom, sim/rider/field-zoom-ride, sim/integration/field-zoom-same, sim/enemies/land-rules-ride. Nothing is claimed of the other 46.
+
+Thrown away earlier: the whole run begun on DV69 e03e2bbc, 10:38:40 to 10:47:33 PM, stopped on the lead's order of 10:44 PM (the 036 child first).
+
+STATED by the lead, 12:23 AM: of the 54 he ran 14 of the worst on the join: 10 green, 4 red (glamour 7, glamour.hounds 1, formation.share 1: the enemies builder's sha owed; marker-foot 2: the apps builder's). The trial's whole run tells what is left.
+
+A fault of my own mail: my 12:22 AM mail's stamp was written without a new read of the clock (the last read was 12:20:27 AM; the probe's start file says 12:21:00 AM, so the mail went between the two).
+
+T51, mine, not begun: addendum 037's row of thirty (lead/addenda-037 4e0866a5, READ: l.11 to l.40); addendum 038 (lead/addenda-038 7f9f5434, READ: touch_stick_rest_strength l.11; the words' table l.19 to l.21, in the form the reader takes): the setting's row, the new where-file of words, the reader and its named faults, red first.
+
 ## Dec 5, 2026, 10:51 PM MT: DV70, the eleven settings of the quiet mark (addendum 036), red first
 
 Ordered by the lead at 10:44 PM MT: merge lead/addenda-036 476a1553d3fb7c7946a7c39a6cceb7cd85fc89e2 (one child of 348beb8c, two paths), one row of pipeline/addenda.where.tsv, the data made anew, ONE sha in the place of DV69; then the whole run alone on THAT sha.

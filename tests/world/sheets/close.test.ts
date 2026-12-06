@@ -10,7 +10,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { ROOT, buildAll, closeView, cutOf, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+import { ROOT, buildAll, closeView, closerWaitsOf, cutOf, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import { webpEncoder } from '../../../pipeline/art/lib/webp.mjs';
 
 /** The time limit of every test of this file, a named number of its own (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack). A limit of the machine's time, not an expect of the game. */
@@ -111,6 +111,7 @@ describe('the word of the closer cut', () => {
       }
     }
     // and no part of the packs of the game is told the word where its manifest does not say it
+    const waiting = (closerWaitsOf(ROOT) as { part: string }[]).map((r) => r.part);
     for (const pack of readdirSync(join(ROOT, 'public/assets'))) {
       const file = join(ROOT, 'public/assets', pack, 'pack.json');
       if (!existsSync(file)) continue;
@@ -118,11 +119,27 @@ describe('the word of the closer cut', () => {
       for (const [name, has] of Object.entries(json.parts ?? {})) {
         const m = JSON.parse(readFileSync(join(ROOT, 'assets-src', name, 'part.json'), 'utf8')) as Manifest;
         const part = (readPart(join(ROOT, 'assets-src', name), ROOT) as { part: { px: number; sizeL: number; upTo: number; closer: number } }).part;
-        expect(has.closer, name).toBe(m.size[WORD]);
+        // a part whose closer cut waits (pipeline/art/held.json, "closer_waits") keeps its word and is packed without it
+        const waits = waiting.includes(name);
+        expect(has.closer, name).toBe(waits ? undefined : m.size[WORD]);
         expect(has.pxPerL, name).toBeCloseTo(cutOf(part, json.pxPerL) as number, 4);
-        if (m.size[WORD] === undefined) expect(part.closer, name).toBe(1);
+        if (m.size[WORD] === undefined || waits) expect(part.closer, name).toBe(1);
         else expect(has.pxPerL, name).toBeGreaterThanOrEqual(closest(ROOT) - EPS);
+        if (waits) expect(has.pxPerL, name).toBeLessThan(closest(ROOT) - EPS);
       }
+    }
+  });
+
+  it('lets a closer cut wait by a row of held.json alone: the row names a part that carries the word, says why, and the part is cut at the pack\'s own size', () => {
+    const rows = closerWaitsOf(ROOT) as { part: string; why: string }[];
+    expect(new Set(rows.map((r) => r.part)).size).toBe(rows.length);
+    for (const row of rows) {
+      expect(row.why.trim().length, row.part).toBeGreaterThan(0);
+      const m = JSON.parse(readFileSync(join(ROOT, 'assets-src', row.part, 'part.json'), 'utf8')) as Manifest;
+      expect(m.size[WORD], row.part).toBe(START);
+      const read = readPart(join(ROOT, 'assets-src', row.part), ROOT) as { part: { closer: number; closerBy: string | null }; faults: string[] };
+      expect(read.faults, row.part).toEqual([]);
+      expect([read.part.closer, read.part.closerBy], row.part).toEqual([1, null]);
     }
   });
 

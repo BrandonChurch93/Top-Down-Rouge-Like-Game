@@ -1,5 +1,643 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 63: THE EVENT enemyHit SAYS A TICK OF A STATUS ON THE BOSS'S HITS; THE MEASURE'S ROWS 1 AND 2 (four windows, the lord, every tell that lies out, the ring) (Dec 6, 2026, 4:03 AM MT)
+
+HEAD OF THE CODE: agent/boss-39 54dd4bf8c6a6eb1e8c5cfc7d6262a39071ee1670, a merge of two parents (1ef47b79 and
+main 06f459f606e86668a4520d2e1f8d8023a53359e4, round T50 as landed; the trailer on its message). Under it:
+8ad4e76f (the merge of the contract's agent/contract-t51 07facf73), 0a689fb0 (red), 2c3c49d7 (the line),
+1ef47b79 (the measure). This report is one commit on top and moves no code. ONE FILE OF src MOVED, by 2c3c49d7:
+src/sim/boss/index.ts (the import and one spread in emitHit). src/data/MANIFEST.json, work/PICKS.md and
+tests/sound/owed.json are main's, byte for byte (MEASURED 3:38 AM, `git diff --quiet origin/main HEAD --` the
+three paths, exit 0).
+
+MEASURED ON THE MERGED SHA 54dd4bf8 (3:38 to 3:48 AM, niced, nothing else of mine running; 3.5 GB free after):
+- `npx tsc --noEmit` exit 0.
+- `npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`: 252 files passed, 1 skipped (253); 4,411 tests passed, 0 failed, 22
+  skipped, 11 todo (4,444); 535.76 s (/tmp/g121.log). THE SIX NEW TEST FILES in it: breaker-ride 2 passed,
+  giant-flanker-ride 2, part-death 6, hit-kind 1, marks-window.test 13, marks-in-window.measure skipped whole
+  (1). tests/capture/players-ride.test.ts 22 of 22: the six rides the round made anew play as recorded.
+- `npm run build` exit 0.
+THE WHOLE npm test ON THE MERGED SHA: NOT RUN (the lead's ruling of 3:31 AM).
+THE WHOLE RUN BEFORE THE MERGE, on 1ef47b79 (the old main 054cb0ea with the contract's 07facf73; src/sim/boss/index.ts the same as in the handed sha, MEASURED `git diff --quiet 1ef47b79 54dd4bf8 -- src/sim/boss/index.ts`),
+niced, 2:19:55 to 3:36 AM, ALONE BUT FOR four single-test probes of
+my own beside it, 3:11 to 3:17 AM (below): `npm test` exit 1: Test Files 1 failed, 1,479 passed, 1 skipped
+(1,481); Tests 6 failed, 23,661 passed, 10 expected fail, 104 skipped, 15 todo (23,796); 4,573.75 s; `npm run
+build` exit 0 (/tmp/g119.log). THE ONE RED FILE was tests/capture/players-ride.test.ts, 6 of 22: the six
+stored rides of LA1.1 that J 58's entry marks moved (J 59/J 60 below, ruled: recorded anew on the T50 trial),
+which main 06f459f6 now holds anew. THE PROBES (one test, "replays/la1-1-none-seed-0.json passes the guard",
+in the narrow tree): on 1ef47b79 and on 8ad4e76f (the merge alone, no line of mine) the same fault, checkpoint
+52 of 118 at world tick 18695, the same played hash; on the contract's 07facf73 alone green; so the key moved
+no stored ride (/tmp/g120a.log to g120c.log).
+
+(A) THE KEY ON THE BOSS'S HITS (the contract builder's mail of 1:57 AM MT; the lead's order of 1:48 AM MT).
+- THE MERGE: 8ad4e76f holds the contract's agent/contract-t51 07facf730d531c23977046f0152289fd1a2c9d80
+  (two parents: b7934e72 and 07facf73; the trailer on the merge's message). MEASURED `git log -1
+  --format='%H %P' 8ad4e76f`.
+- RED FIRST, 0a689fb0: tests/sim/boss/hit-kind.test.ts, 1 test, alone in its commit. For every fight of the
+  fixture's level that the boss's own frame plays (a giant and a Breaker, both asked for by name at the end):
+  five requests through boss.damage (none; 'direct'; 'area'; 'status'; 'status' with smite and shockSpent).
+  HELD: five events enemyHit; the first three carry no key `kind` at all; the fourth and the fifth say
+  kind 'status' beside id, amount, and the fifth's smite and shockSpent; the contract's hitKindStrays finds
+  none of the five. MEASURED RED 2:00 AM, `npx vitest run tests/sim/boss/hit-kind.test.ts`: 1 failed of 1,
+  "giant: a tick of a status is not told" (/tmp/g116-red.log).
+- THE LINE, 2c3c49d7: emitHit of src/sim/boss/index.ts spreads `...hitKindTold(hit)` as the event's last key
+  (the contract's one reading, imported from ../contract/index); the key is written in no other way and in
+  no other place. A hit the boss lands with no request (there is none in emitHit: every caller hands the
+  request it was given) carries none. MEASURED GREEN 2:01 AM, the same command with solids.test.ts: 2 files,
+  22 tests passed (/tmp/g116-green.log).
+- NOT HELD HERE: a role's part and a lord's body (their builders' files); the sound's ride of the three
+  senders, tests/sound/ticks.test.ts, is not on this branch (the sound's 19b78267) and is green only with the
+  contract and all three senders in one round (STATED, the sound's mail of 1:38 AM).
+- tests/sound/owed.json: not moved. The key adds no sender of a cue; the file's lines are bossBeat and
+  attackBeat lines of middle bosses (STATED, read); tests/sound/owed.test.ts is in the whole run below.
+
+(B) THE MEASURE, ROWS 1 AND 2 (the lead's mails of 1:48, 1:55 and 1:58 AM MT). NO CURE, NO RULE: every figure
+below is MEASURED by the command named and HELD BY NO TEST (the file prints; marks-window.test.ts, 13 tests,
+holds the method alone).
+- THE RIDES, ON THE HANDED SHA 54dd4bf8 (main 06f459f6: field_zoom_start 0.75 by the data; the bed BEFORE the
+  contract builder's mend of its rider's line): `BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways nice -n 10 npx vitest run
+  tests/sim/boss/marks-in-window.measure.test.ts` and the same with `ipad,wide`, two processes side by side,
+  3:48 to 4:02 AM. /tmp/g122a.log: 19 tests, 17 passed, 2 failed; /tmp/g122b.log: 19 tests, 18 passed, 1
+  failed. THE THREE FAILED are the lord's level on the upright phone, the sideways phone and the computer's
+  window: no ride of either seed came to its fight (below). The file's one expectation is that a ride came
+  to each fight it was sent to, so a measure with a fight not met ends red and says which.
+- THE SAME RIDES WERE FIRST RIDDEN OVER THE TRIAL'S HEAD b3531f06, 1:57 to 2:12 AM (/tmp/g115a.log,
+  /tmp/g115b.log), and gave the same tables to the last figure (MEASURED: the two sets of tables differ in
+  the words of the NOT MET lines alone, which the handed file writes longer). And, on the tree BEFORE the
+  merge of main (the old main, field_zoom_start 1), the Breaker's level and the lord's alone, 2:12 to 2:19
+  AM (/tmp/g118a.log, /tmp/g118b.log): the second set of tables below.
+- THE RIDER, ONE ON ALL FOUR WINDOWS (the lead's word of 1:55 AM): the bed's every-tick rider, who reads a
+  copy of the state whose view is as wide as the window's NARROWER side at 1.00x, so that his "away from
+  every body within a quarter of the view's width" is one reach on every window (a quarter of 12.23 L on both
+  phones, of 15.59 L on the iPad, of 13.50 L on the computer). PICK "at 1.00x", not "after the zoom" (the
+  lead's mail of 1:58 AM leaves it to me): the reach is read from the window itself, so it does not grow when
+  a ring's view widens; a measure of what a wider view would show must not move the rider it measures with.
+  THE ROWS WERE RIDDEN BEFORE the contract builder's mend of the bed's line; when his sha is in main the file
+  reads his function and keeps no copy (NOT DONE till then).
+- A SHARE MEASURED WITH A BOT SAYS WHERE THAT BOT STOOD: the table's column "rider from the boss" is the
+  tenth to the ninetieth of his distances from the boss's body on the steps of its tells.
+- KEPT ALIVE (RunStart.keptAlive) on every ride, as in J 62. Seed 20261202 (the judged rides' own) first;
+  the bed's other seed where the first left a boss of the level unmet or with no step of a tell.
+- THE ZOOM ON THE STEPS OF THE TELLS was one value a window on every ride: 1.000 on the upright phone, 1.250
+  on the sideways phone, 1.085 on the iPad, 1.232 on the computer (but 1.250 on the iPad in the Runner's and
+  the lord's fights). So a "zoom to hold" above that value is a view wider
+  than the ring's view of today.
+
+THE SHARE OF THE STEPS OF ITS TELLS WHOLE INSIDE, a boss a line (the count of those steps in brackets; the
+first seed that gave a number; the full table under it names every ride):
+
+| boss | phone-upright | phone-sideways | ipad | wide |
+|---|---|---|---|---|
+| Giant Swarmer (LA1.1 fight 0) | 84.5 % (3966) | 80.4 % (1104) | 97.2 % (1896) | 100.0 % (390) |
+| Breaker (LA1.3 fight 0) | 60.9 % (824) | 63.4 % (870) | 63.9 % (864) | 61.8 % (660) |
+| Giant Pack Flanker (LA1.2 fight 0) | 96.7 % (984) | 99.2 % (3179) | 100.0 % (3527) | 100.0 % (3372) |
+| Marksman (LA1.4 fight 0) | 79.1 % (25474) | 98.7 % (14022) | 100.0 % (15786) | 100.0 % (4375) |
+| Runner (LA1.6 fight 0) | 100.0 % (132) | 100.0 % (66) | 100.0 % (66) | no tell |
+| Bombardier (LA1.5 fight 0) | 75.1 % (2735) | 67.3 % (4133) | 84.3 % (2986) | 86.3 % (2384) |
+| Giant Charger (LA1.4 fight 1) | 96.9 % (4625) | 86.6 % (1510) | 100.0 % (1296) | 100.0 % (1355) |
+| Skylord (LA1.7 fight 0) | 43.1 % (16489) | 54.3 % (21374) | 79.7 % (16143) | 84.1 % (5079) |
+| Warlord (LA1.8 fight 0) | 100.0 % (108) | 100.0 % (4) | 100.0 % (54) | 100.0 % (54) |
+| The lord (LA1.10 fight 2) | not met | not met | 100.0 % (3816) | not met |
+
+EVERY RIDE, THE RING AND EVERY TELL (the handed sha; /tmp/g122a.log, /tmp/g122b.log; the tables are made by a script from the lines the file prints, no figure typed):
+
+WINDOWS (read from the judged rides of the least seed): phone-upright 12.23 x 26.50 L, strip 5.96 L, cap row phone; phone-sideways 26.50 x 12.23 L, strip 2.94 L, cap row phone; ipad 20.78 x 15.59 L, strip 3.21 L, cap row ipad; wide 24.00 x 13.50 L, strip 2.59 L, cap row computer
+
+ROW 1. Each boss on each window (every ride printed; a cell with no number says why).
+
+| boss (level, fight) | window | seed | steps of its tells | whole inside | share | worst step | zoom on those steps | rider from the boss, 10th to 90th | the fight ended |
+|---|---|---|---|---|---|---|---|---|---|
+| Giant Swarmer (LA1.1 fight 0) | phone-upright | 20261202 | 3966 | 3351 | 84.5 % | tick 29947, Warcry Rally, out by 1.688 L at zoom 1.000 | 1.000 to 1.000 | 1.46 to 4.30 L | killed at tick 38487 |
+| Giant Swarmer (LA1.1 fight 0) | phone-sideways | 20261202 | 1104 | 888 | 80.4 % | tick 23334, Warcry Rally, out by 0.942 L at zoom 1.250 | 1.250 to 1.250 | 2.56 to 4.68 L | killed at tick 26421 |
+| Giant Swarmer (LA1.1 fight 0) | ipad | 20261202 | 1896 | 1842 | 97.2 % | tick 21212, Warcry Rally, out by 0.292 L at zoom 1.085 | 1.085 to 1.085 | 2.02 to 6.03 L | killed at tick 29722 |
+| Giant Swarmer (LA1.1 fight 0) | wide | 20261202 | 390 | 390 | 100.0 % | none lies out | 1.232 to 1.232 | 1.91 to 4.86 L | killed at tick 22056 |
+| Breaker (LA1.3 fight 0) | phone-upright | 20261202 | 824 | 502 | 60.9 % | tick 13280, Quake Stomp, out by 4.091 L at zoom 1.000 | 1.000 to 1.000 | 3.64 to 6.93 L | killed at tick 15758 |
+| Breaker (LA1.3 fight 0) | phone-sideways | 20261202 | 870 | 552 | 63.4 % | tick 14061, Quake Stomp, out by 5.560 L at zoom 1.250 | 1.250 to 1.250 | 3.65 to 9.39 L | killed at tick 15932 |
+| Breaker (LA1.3 fight 0) | ipad | 20261202 | 864 | 552 | 63.9 % | tick 14041, Quake Stomp, out by 4.310 L at zoom 1.085 | 1.085 to 1.085 | 4.47 to 7.50 L | killed at tick 16119 |
+| Breaker (LA1.3 fight 0) | wide | 20261202 | 660 | 408 | 61.8 % | tick 15220, Quake Stomp, out by 3.464 L at zoom 1.232 | 1.232 to 1.232 | 3.95 to 7.77 L | killed at tick 15487 |
+| Giant Pack Flanker (LA1.2 fight 0) | phone-upright | 20261202 | 984 | 952 | 96.7 % | tick 18602, Pounce Chain, out by 0.197 L at zoom 1.000 | 1.000 to 1.000 | 2.39 to 4.54 L | killed at tick 23391 |
+| Giant Pack Flanker (LA1.2 fight 0) | phone-sideways | 20261202 | 3179 | 3154 | 99.2 % | tick 20572, Pounce Chain, out by 0.147 L at zoom 1.250 | 1.250 to 1.250 | 2.52 to 4.56 L | killed at tick 32052 |
+| Giant Pack Flanker (LA1.2 fight 0) | ipad | 20261202 | 3527 | 3527 | 100.0 % | none lies out | 1.085 to 1.085 | 2.51 to 5.59 L | killed at tick 35084 |
+| Giant Pack Flanker (LA1.2 fight 0) | wide | 20261202 | 3372 | 3372 | 100.0 % | none lies out | 1.232 to 1.232 | 2.63 to 4.99 L | killed at tick 33357 |
+| Marksman (LA1.4 fight 0) | phone-upright | 20261202 | 25474 | 20154 | 79.1 % | tick 42275, Tracking Burst, out by 3.621 L at zoom 1.000 | 1.000 to 1.000 | 3.70 to 9.60 L | not killed in 72000 steps (the cap 72000) |
+| Marksman (LA1.4 fight 0) | phone-upright | 20261203 | 12798 | 8506 | 66.5 % | tick 33356, Tracking Burst, out by 3.324 L at zoom 1.000 | 1.000 to 1.000 | 3.93 to 9.89 L | killed at tick 41975 |
+| Marksman (LA1.4 fight 0) | phone-sideways | 20261202 | 14022 | 13840 | 98.7 % | tick 14985, Fan Volley, out by 0.357 L at zoom 1.250 | 1.250 to 1.250 | 3.78 to 9.91 L | killed at tick 45220 |
+| Marksman (LA1.4 fight 0) | ipad | 20261202 | 15786 | 15786 | 100.0 % | none lies out | 1.085 to 1.085 | 4.53 to 9.91 L | killed at tick 48933 |
+| Marksman (LA1.4 fight 0) | wide | 20261202 | 4375 | 4375 | 100.0 % | none lies out | 1.232 to 1.232 | 4.19 to 9.61 L | killed at tick 22999 |
+| Runner (LA1.6 fight 0) | phone-upright | 20261202 | 132 | 132 | 100.0 % | none lies out | 1.000 to 1.000 | 3.65 to 3.88 L | not killed, the fight over at tick 14923 |
+| Runner (LA1.6 fight 0) | phone-sideways | 20261202 | 66 | 66 | 100.0 % | none lies out | 1.250 to 1.250 | 3.89 to 6.51 L | not killed, the fight over at tick 14901 |
+| Runner (LA1.6 fight 0) | ipad | 20261202 | 66 | 66 | 100.0 % | none lies out | 1.250 to 1.250 | 5.15 to 8.20 L | not killed, the fight over at tick 14804 |
+| Runner (LA1.6 fight 0) | wide | 20261202 | 0 | 0 | - | none | - | - | not killed, the fight over at tick 14840 |
+| Runner (LA1.6 fight 0) | wide | 20261203 | 0 | 0 | - | none | - | - | not killed, the fight over at tick 14931 |
+| Bombardier (LA1.5 fight 0) | phone-upright | 20261202 | 2735 | 2053 | 75.1 % | tick 14915, Powder Ring, out by 2.619 L at zoom 1.000 | 1.000 to 1.000 | 3.64 to 6.09 L | killed at tick 17918 |
+| Bombardier (LA1.5 fight 0) | phone-sideways | 20261202 | 4133 | 2781 | 67.3 % | tick 14003, Fuse Roll, out by 1.854 L at zoom 1.250 | 1.250 to 1.250 | 3.66 to 6.65 L | killed at tick 20669 |
+| Bombardier (LA1.5 fight 0) | ipad | 20261202 | 2986 | 2517 | 84.3 % | tick 13876, Fuse Roll, out by 1.441 L at zoom 1.085 | 1.085 to 1.085 | 4.08 to 6.31 L | killed at tick 18441 |
+| Bombardier (LA1.5 fight 0) | wide | 20261202 | 2384 | 2057 | 86.3 % | tick 13953, Fuse Roll, out by 0.977 L at zoom 1.232 | 1.232 to 1.232 | 3.95 to 6.36 L | killed at tick 17254 |
+| Giant Charger (LA1.4 fight 1) | phone-upright | 20261202 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 72000 steps; the fights that stood: fight 0 from tick 12600; fight 0 still stood at the end after 72000 steps | | | | | | |
+| Giant Charger (LA1.4 fight 1) | phone-upright | 20261203 | 4625 | 4483 | 96.9 % | tick 69658, Wall Breaker, out by 1.532 L at zoom 1.000 | 1.000 to 1.000 | 3.44 to 5.16 L | not killed in 72000 steps (the cap 72000) |
+| Giant Charger (LA1.4 fight 1) | phone-sideways | 20261202 | 1510 | 1308 | 86.6 % | tick 60892, Wall Breaker, out by 1.279 L at zoom 1.250 | 1.250 to 1.250 | 3.46 to 5.40 L | killed at tick 63101 |
+| Giant Charger (LA1.4 fight 1) | ipad | 20261202 | 1296 | 1296 | 100.0 % | none lies out | 1.085 to 1.085 | 4.08 to 5.08 L | killed at tick 67076 |
+| Giant Charger (LA1.4 fight 1) | wide | 20261202 | 1355 | 1355 | 100.0 % | none lies out | 1.232 to 1.232 | 3.24 to 5.46 L | killed at tick 40440 |
+| Skylord (LA1.7 fight 0) | phone-upright | 20261202 | 16489 | 7110 | 43.1 % | tick 49675, Rookery Call, out by 7.392 L at zoom 1.000 | 1.000 to 1.000 | 2.84 to 9.10 L | killed at tick 59694 |
+| Skylord (LA1.7 fight 0) | phone-sideways | 20261202 | 21374 | 11598 | 54.3 % | tick 32523, Rookery Call, out by 3.612 L at zoom 1.250 | 1.250 to 1.250 | 2.61 to 10.01 L | not killed in 72000 steps (the cap 72000) |
+| Skylord (LA1.7 fight 0) | ipad | 20261202 | 16143 | 12869 | 79.7 % | tick 39252, Rookery Call, out by 1.995 L at zoom 1.085 | 1.085 to 1.085 | 3.18 to 8.98 L | killed at tick 58508 |
+| Skylord (LA1.7 fight 0) | wide | 20261202 | 5079 | 4271 | 84.1 % | tick 19788, Rookery Call, out by 1.988 L at zoom 1.232 | 1.232 to 1.232 | 2.98 to 8.74 L | killed at tick 27257 |
+| Warlord (LA1.8 fight 0) | phone-upright | 20261202 | 0 | 0 | - | none | - | - | killed at tick 26857 |
+| Warlord (LA1.8 fight 0) | phone-upright | 20261203 | 108 | 108 | 100.0 % | none lies out | 1.000 to 1.000 | 0.78 to 3.42 L | killed at tick 33954 |
+| Warlord (LA1.8 fight 0) | phone-sideways | 20261202 | 4 | 4 | 100.0 % | none lies out | 1.250 to 1.250 | 2.36 to 2.38 L | killed at tick 39292 |
+| Warlord (LA1.8 fight 0) | ipad | 20261202 | 54 | 54 | 100.0 % | none lies out | 1.085 to 1.085 | 2.49 to 4.46 L | killed at tick 40990 |
+| Warlord (LA1.8 fight 0) | wide | 20261202 | 54 | 54 | 100.0 % | none lies out | 1.232 to 1.232 | 0.96 to 1.78 L | killed at tick 32822 |
+| The lord (LA1.10 fight 2) | phone-upright | 20261202 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000, fight 1 from tick 85650 after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | phone-upright | 20261203 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000; fight 0 still stood at the end after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | phone-sideways | 20261202 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000; fight 0 still stood at the end after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | phone-sideways | 20261203 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000, fight 1 from tick 71734; fight 1 still stood at the end after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | ipad | 20261202 | 3816 | 3816 | 100.0 % | none lies out | 1.250 to 1.250 | 4.47 to 6.61 L | not killed in 108000 steps (the cap 108000) |
+| The lord (LA1.10 fight 2) | wide | 20261202 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000; fight 0 still stood at the end after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | wide | 20261203 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000, fight 1 from tick 73332; fight 1 still stood at the end after 108000 steps | | | | | | |
+
+THE RING, each fight on each window.
+
+| boss | window | seed | radius | steps locked | the whole ring in the window | the most zoom to hold it | that view, L |
+|---|---|---|---|---|---|---|---|
+| Giant Swarmer (LA1.1 fight 0) | phone-upright | 20261202 | 6.00 L | 20307 | 289 (1.4 %) | 1.928 | 23.58 x 51.09 |
+| Giant Swarmer (LA1.1 fight 0) | phone-sideways | 20261202 | 6.00 L | 8261 | 0 (0.0 %) | 1.500 | 39.75 x 18.34 |
+| Giant Swarmer (LA1.1 fight 0) | ipad | 20261202 | 6.00 L | 11582 | 11582 (100.0 %) | 1.034 | 21.49 x 16.12 |
+| Giant Swarmer (LA1.1 fight 0) | wide | 20261202 | 6.00 L | 3896 | 3896 (100.0 %) | 1.173 | 28.15 x 15.84 |
+| Breaker (LA1.3 fight 0) | phone-upright | 20261202 | 6.00 L | 2998 | 3 (0.1 %) | 1.911 | 23.37 x 50.64 |
+| Breaker (LA1.3 fight 0) | phone-sideways | 20261202 | 6.00 L | 3172 | 0 (0.0 %) | 1.479 | 39.19 x 18.09 |
+| Breaker (LA1.3 fight 0) | ipad | 20261202 | 6.00 L | 3339 | 3339 (100.0 %) | 1.034 | 21.49 x 16.12 |
+| Breaker (LA1.3 fight 0) | wide | 20261202 | 6.00 L | 2707 | 2707 (100.0 %) | 1.173 | 28.15 x 15.84 |
+| Giant Pack Flanker (LA1.2 fight 0) | phone-upright | 20261202 | 6.00 L | 5251 | 44 (0.8 %) | 1.924 | 23.53 x 50.99 |
+| Giant Pack Flanker (LA1.2 fight 0) | phone-sideways | 20261202 | 6.00 L | 13872 | 0 (0.0 %) | 1.490 | 39.48 x 18.22 |
+| Giant Pack Flanker (LA1.2 fight 0) | ipad | 20261202 | 6.00 L | 16924 | 16924 (100.0 %) | 1.037 | 21.55 x 16.17 |
+| Giant Pack Flanker (LA1.2 fight 0) | wide | 20261202 | 6.00 L | 15197 | 15197 (100.0 %) | 1.173 | 28.15 x 15.84 |
+| Marksman (LA1.4 fight 0) | phone-upright | 20261202 | 6.00 L | 59221 | 758 (1.3 %) | 1.933 | 23.64 x 51.22 |
+| Marksman (LA1.4 fight 0) | phone-upright | 20261203 | 6.00 L | 29255 | 159 (0.5 %) | 1.921 | 23.49 x 50.91 |
+| Marksman (LA1.4 fight 0) | phone-sideways | 20261202 | 6.00 L | 32460 | 0 (0.0 %) | 1.500 | 39.75 x 18.34 |
+| Marksman (LA1.4 fight 0) | ipad | 20261202 | 6.00 L | 36173 | 36173 (100.0 %) | 1.036 | 21.53 x 16.15 |
+| Marksman (LA1.4 fight 0) | wide | 20261202 | 6.00 L | 10259 | 10259 (100.0 %) | 1.173 | 28.15 x 15.84 |
+| Runner (LA1.6 fight 0) | phone-upright | 20261202 | 9.00 L | 2163 | 0 (0.0 %) | 2.905 | 35.53 x 76.98 |
+| Runner (LA1.6 fight 0) | phone-sideways | 20261202 | 9.00 L | 2121 | 0 (0.0 %) | 4.277 | 113.34 x 52.31 |
+| Runner (LA1.6 fight 0) | ipad | 20261202 | 9.00 L | 2024 | 0 (0.0 %) | 2.214 | 46.01 x 34.52 |
+| Runner (LA1.6 fight 0) | wide | 20261202 | 9.00 L | 2080 | 0 (0.0 %) | 3.195 | 76.68 x 43.13 |
+| Runner (LA1.6 fight 0) | wide | 20261203 | 9.00 L | 2151 | 0 (0.0 %) | 3.160 | 75.84 x 42.66 |
+| Bombardier (LA1.5 fight 0) | phone-upright | 20261202 | 6.00 L | 5158 | 177 (3.4 %) | 1.842 | 22.53 x 48.81 |
+| Bombardier (LA1.5 fight 0) | phone-sideways | 20261202 | 6.00 L | 7889 | 0 (0.0 %) | 1.500 | 39.75 x 18.34 |
+| Bombardier (LA1.5 fight 0) | ipad | 20261202 | 6.00 L | 5661 | 5661 (100.0 %) | 1.039 | 21.59 x 16.20 |
+| Bombardier (LA1.5 fight 0) | wide | 20261202 | 6.00 L | 4474 | 4474 (100.0 %) | 1.178 | 28.27 x 15.90 |
+| Giant Charger (LA1.4 fight 1) | phone-upright | 20261203 | 6.00 L | 17146 | 99 (0.6 %) | 1.935 | 23.67 x 51.28 |
+| Giant Charger (LA1.4 fight 1) | phone-sideways | 20261202 | 6.00 L | 5101 | 0 (0.0 %) | 1.500 | 39.75 x 18.34 |
+| Giant Charger (LA1.4 fight 1) | ipad | 20261202 | 6.00 L | 5383 | 5383 (100.0 %) | 1.034 | 21.49 x 16.12 |
+| Giant Charger (LA1.4 fight 1) | wide | 20261202 | 6.00 L | 4681 | 4681 (100.0 %) | 1.173 | 28.15 x 15.84 |
+| Skylord (LA1.7 fight 0) | phone-upright | 20261202 | 6.00 L | 46934 | 415 (0.9 %) | 1.944 | 23.78 x 51.52 |
+| Skylord (LA1.7 fight 0) | phone-sideways | 20261202 | 6.00 L | 59221 | 0 (0.0 %) | 1.500 | 39.75 x 18.34 |
+| Skylord (LA1.7 fight 0) | ipad | 20261202 | 6.00 L | 45748 | 45748 (100.0 %) | 1.034 | 21.49 x 16.12 |
+| Skylord (LA1.7 fight 0) | wide | 20261202 | 6.00 L | 14497 | 14497 (100.0 %) | 1.178 | 28.27 x 15.90 |
+| Warlord (LA1.8 fight 0) | phone-upright | 20261202 | 6.00 L | 14097 | 282 (2.0 %) | 1.940 | 23.73 x 51.41 |
+| Warlord (LA1.8 fight 0) | phone-upright | 20261203 | 6.00 L | 21174 | 268 (1.3 %) | 1.914 | 23.41 x 50.72 |
+| Warlord (LA1.8 fight 0) | phone-sideways | 20261202 | 6.00 L | 26552 | 0 (0.0 %) | 1.500 | 39.75 x 18.34 |
+| Warlord (LA1.8 fight 0) | ipad | 20261202 | 6.00 L | 28210 | 28210 (100.0 %) | 1.034 | 21.49 x 16.12 |
+| Warlord (LA1.8 fight 0) | wide | 20261202 | 6.00 L | 20103 | 20103 (100.0 %) | 1.173 | 28.15 x 15.84 |
+| The lord (LA1.10 fight 2) | ipad | 20261202 | 8.00 L | 13996 | 0 (0.0 %) | 2.563 | 53.26 x 39.96 |
+
+ROW 2. Every tell that lay out of the window on one step or more (a mark a step; the cards that never lay out are listed under the table).
+
+| boss | card (mark, shape; at most) | window | seed | its marks' steps | not whole inside | the whole of it out | its middle out | its rim alone | mean share shown | the boss's body out | the knight stood in it (of the steps out) | his nearest clear ground in the window | zoom to hold: middle of the steps out | zoom to hold: the most | that view, L |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Giant Swarmer | Warcry Rally (no mark written, a ring; 5.00 x 5.00 L) | phone-upright | 20261202 | 2010 | 615 (30.6 %) | 0 | 0 | 615 | 88.9 % | 0 | 0 | 0 | 1.064 | 1.276 | 15.61 x 33.81 |
+| Giant Swarmer | Warcry Rally (no mark written, a ring; 5.00 x 5.00 L) | phone-sideways | 20261202 | 822 | 216 (26.3 %) | 0 | 0 | 216 | 88.5 % | 0 | 0 | 0 | 1.335 | 1.404 | 37.21 x 17.17 |
+| Giant Swarmer | Warcry Rally (no mark written, a ring; 5.00 x 5.00 L) | ipad | 20261202 | 1182 | 54 (4.6 %) | 0 | 0 | 54 | 94.2 % | 0 | 0 | 0 | 1.123 | 1.123 | 23.34 x 17.51 |
+| Breaker | Breaker Charge (lane, a box; 7.85 x 8.06 L) | phone-upright | 20261202 | 552 | 50 (9.1 %) | 0 | 0 | 50 | 88.9 % | 50 | 50 | 50 | 1.129 | 1.214 | 14.85 x 32.17 |
+| Breaker | Breaker Charge (lane, a box; 8.12 x 8.12 L) | phone-sideways | 20261202 | 618 | 66 (10.7 %) | 0 | 0 | 66 | 97.0 % | 0 | 17 | 17 | 1.281 | 1.311 | 34.74 x 16.03 |
+| Breaker | Quake Stomp (no mark written, a sector; 12.00 x 12.00 L) | phone-upright | 20261202 | 272 | 272 (100.0 %) | 0 | 0 | 272 | 70.0 % | 0 | 132 | 132 | 1.498 | 1.581 | 19.34 x 41.90 |
+| Breaker | Quake Stomp (no mark written, a sector; 12.00 x 12.00 L) | phone-sideways | 20261202 | 252 | 252 (100.0 %) | 0 | 0 | 252 | 62.7 % | 0 | 136 | 136 | 2.125 | 2.889 | 76.56 x 35.33 |
+| Breaker | Quake Stomp (no mark written, a sector; 12.00 x 12.00 L) | ipad | 20261202 | 312 | 312 (100.0 %) | 0 | 0 | 312 | 83.7 % | 0 | 215 | 215 | 1.347 | 1.639 | 34.06 x 25.55 |
+| Breaker | Quake Stomp (no mark written, a sector; 12.00 x 12.00 L) | wide | 20261202 | 252 | 252 (100.0 %) | 0 | 0 | 252 | 82.1 % | 0 | 217 | 145 | 1.582 | 2.066 | 49.58 x 27.89 |
+| Giant Pack Flanker | Pounce Chain (chevrons, a box; 2.60 x 2.59 L) | phone-upright | 20261202 | 1116 | 32 (2.9 %) | 0 | 0 | 32 | 94.7 % | 24 | 0 | 0 | 1.020 | 1.032 | 12.62 x 27.35 |
+| Giant Pack Flanker | Pounce Chain (chevrons, a box; 2.60 x 2.60 L) | phone-sideways | 20261202 | 3283 | 25 (0.8 %) | 0 | 0 | 25 | 96.8 % | 0 | 0 | 0 | 1.261 | 1.274 | 33.76 x 15.58 |
+| Marksman | Fan Volley (no mark written, a capsule; 10.48 x 10.23 L) | phone-upright | 20261202 | 25170 | 1526 (6.1 %) | 0 | 0 | 1526 | 92.9 % | 123 | 42 | 42 | 1.085 | 1.298 | 15.87 x 34.40 |
+| Marksman | Fan Volley (no mark written, a capsule; 10.64 x 10.49 L) | phone-upright | 20261203 | 11190 | 1499 (13.4 %) | 0 | 0 | 1499 | 90.2 % | 0 | 92 | 92 | 1.141 | 1.421 | 17.38 x 37.66 |
+| Marksman | Fan Volley (no mark written, a capsule; 10.43 x 10.55 L) | phone-sideways | 20261202 | 13560 | 222 (1.6 %) | 0 | 0 | 222 | 98.2 % | 0 | 0 | 0 | 1.277 | 1.354 | 35.88 x 16.56 |
+| Marksman | Tracking Burst (no mark written, a capsule; 10.60 x 10.59 L) | phone-upright | 20261202 | 29080 | 6333 (21.8 %) | 0 | 0 | 6333 | 87.5 % | 5912 | 1022 | 1022 | 1.137 | 1.592 | 19.47 x 42.19 |
+| Marksman | Tracking Burst (no mark written, a capsule; 9.44 x 10.55 L) | phone-upright | 20261203 | 15040 | 5360 (35.6 %) | 0 | 0 | 5360 | 84.8 % | 5289 | 863 | 863 | 1.197 | 1.457 | 17.82 x 38.61 |
+| Bombardier | Fuse Roll (no mark written, a circle; lane, a box; 7.00 x 5.14 L) | phone-upright | 20261202 | 1567 | 373 (23.8 %) | 0 | 11 | 362 | 84.8 % | 0 | 2 | 2 | 1.056 | 1.357 | 16.60 x 35.96 |
+| Bombardier | Fuse Roll (no mark written, a circle; lane, a box; 7.07 x 5.37 L) | phone-sideways | 20261202 | 2273 | 692 (30.4 %) | 0 | 0 | 692 | 74.5 % | 0 | 452 | 452 | 1.465 | 1.553 | 41.15 x 18.99 |
+| Bombardier | Fuse Roll (no mark written, a circle; lane, a box; 6.91 x 6.10 L) | ipad | 20261202 | 1672 | 469 (28.1 %) | 0 | 0 | 469 | 74.1 % | 0 | 214 | 214 | 1.270 | 1.293 | 26.87 x 20.16 |
+| Bombardier | Fuse Roll (no mark written, a circle; lane, a box; 6.58 x 5.56 L) | wide | 20261202 | 1364 | 327 (24.0 %) | 0 | 0 | 327 | 83.9 % | 0 | 155 | 155 | 1.377 | 1.377 | 33.05 x 18.59 |
+| Bombardier | Keg Lob (no mark written, a circle; 2.80 x 2.80 L) | phone-sideways | 20261202 | 2016 | 600 (29.8 %) | 0 | 0 | 600 | 80.9 % | 0 | 525 | 498 | 1.342 | 1.364 | 36.15 x 16.68 |
+| Bombardier | Powder Ring (no mark written, a circle; 3.00 x 3.00 L) | phone-upright | 20261202 | 3408 | 412 (12.1 %) | 0 | 102 | 310 | 59.8 % | 0 | 0 | 0 | 1.185 | 1.428 | 17.46 x 37.84 |
+| Bombardier | Powder Ring (no mark written, a circle; 3.00 x 3.00 L) | phone-sideways | 20261202 | 5328 | 276 (5.2 %) | 0 | 0 | 276 | 90.0 % | 0 | 0 | 0 | 1.294 | 1.365 | 36.17 x 16.69 |
+| Giant Charger | Giant Ram (lane, a box; 5.15 x 5.16 L) | phone-upright | 20261203 | 2604 | 8 (0.3 %) | 0 | 0 | 8 | 97.0 % | 0 | 0 | 0 | 1.020 | 1.048 | 12.82 x 27.77 |
+| Giant Charger | Wall Breaker (lane, a box; ring, a circle; 5.13 x 5.08 L) | phone-upright | 20261203 | 3419 | 140 (4.1 %) | 0 | 0 | 140 | 88.9 % | 58 | 0 | 0 | 1.065 | 1.251 | 15.30 x 33.15 |
+| Giant Charger | Wall Breaker (lane, a box; ring, a circle; 5.10 x 5.10 L) | phone-sideways | 20261202 | 1054 | 202 (19.2 %) | 0 | 0 | 202 | 80.4 % | 0 | 150 | 150 | 1.416 | 1.508 | 39.96 x 18.44 |
+| Skylord | Block Drop (no mark written, a circle; 3.20 x 3.20 L) | phone-sideways | 20261202 | 2832 | 628 (22.2 %) | 0 | 0 | 628 | 79.1 % | 0 | 252 | 252 | 1.367 | 1.437 | 38.08 x 17.57 |
+| Skylord | Block Drop (no mark written, a circle; 3.20 x 3.20 L) | ipad | 20261202 | 2172 | 300 (13.8 %) | 0 | 0 | 300 | 92.8 % | 0 | 292 | 292 | 1.118 | 1.154 | 23.98 x 17.99 |
+| Skylord | Block Drop (no mark written, a circle; 3.20 x 3.20 L) | wide | 20261202 | 672 | 60 (8.9 %) | 0 | 0 | 60 | 85.4 % | 0 | 60 | 60 | 1.302 | 1.302 | 31.25 x 17.58 |
+| Skylord | Cross Swoop (stampede, a box; 11.59 x 11.43 L) | phone-upright | 20261202 | 9717 | 5845 (60.2 %) | 90 | 323 | 5432 | 71.4 % | 2538 | 2425 | 2425 | 1.358 | 1.942 | 23.75 x 51.46 |
+| Skylord | Cross Swoop (stampede, a box; 12.04 x 10.78 L) | phone-sideways | 20261202 | 12722 | 6626 (52.1 %) | 0 | 0 | 6626 | 92.0 % | 268 | 2449 | 2447 | 1.337 | 1.632 | 43.25 x 19.96 |
+| Skylord | Cross Swoop (stampede, a box; 12.04 x 11.65 L) | ipad | 20261202 | 9537 | 1324 (13.9 %) | 0 | 0 | 1324 | 97.3 % | 0 | 576 | 576 | 1.104 | 1.130 | 23.48 x 17.62 |
+| Skylord | Cross Swoop (stampede, a box; 11.48 x 11.61 L) | wide | 20261202 | 2997 | 412 (13.7 %) | 0 | 0 | 412 | 97.2 % | 0 | 284 | 284 | 1.262 | 1.267 | 30.41 x 17.10 |
+| Skylord | Rookery Call (no mark written, a ring; 6.00 x 6.00 L) | phone-upright | 20261202 | 1956 | 1514 (77.4 %) | 281 | 313 | 920 | 54.6 % | 594 | 0 | 0 | 1.280 | 2.209 | 27.02 x 58.54 |
+| Skylord | Rookery Call (no mark written, a ring; 6.00 x 6.00 L) | phone-sideways | 20261202 | 2496 | 1470 (58.9 %) | 0 | 471 | 999 | 63.5 % | 471 | 0 | 0 | 1.694 | 2.218 | 58.78 x 27.13 |
+| Skylord | Rookery Call (no mark written, a ring; 6.00 x 6.00 L) | ipad | 20261202 | 1902 | 1146 (60.3 %) | 0 | 0 | 1146 | 82.2 % | 0 | 0 | 0 | 1.308 | 1.382 | 28.72 x 21.55 |
+| Skylord | Rookery Call (no mark written, a ring; 6.00 x 6.00 L) | wide | 20261202 | 606 | 336 (55.4 %) | 0 | 0 | 336 | 82.0 % | 0 | 0 | 0 | 1.459 | 1.559 | 37.42 x 21.05 |
+| Skylord | Swoop (stampede, a box; 11.98 x 12.11 L) | phone-upright | 20261202 | 5208 | 2639 (50.7 %) | 423 | 107 | 2109 | 61.0 % | 1603 | 768 | 768 | 1.384 | 1.805 | 22.08 x 47.83 |
+| Skylord | Swoop (stampede, a box; 12.03 x 10.78 L) | phone-sideways | 20261202 | 6648 | 2300 (34.6 %) | 226 | 603 | 1471 | 62.4 % | 401 | 1113 | 1113 | 1.369 | 1.597 | 42.32 x 19.53 |
+| Skylord | Swoop (stampede, a box; 11.76 x 11.73 L) | ipad | 20261202 | 5064 | 576 (11.4 %) | 0 | 0 | 576 | 92.4 % | 0 | 224 | 218 | 1.103 | 1.131 | 23.50 x 17.63 |
+| Skylord | Swoop (stampede, a box; 11.37 x 10.91 L) | wide | 20261202 | 1608 | 72 (4.5 %) | 0 | 0 | 72 | 82.1 % | 0 | 0 | 0 | 1.282 | 1.282 | 30.77 x 17.31 |
+
+Never out on any window ridden (steps of its marks; the most zoom that would have been needed):
+- Giant Swarmer, Giant Hook: phone-upright (1956 steps, zoom to hold at most 0.679); phone-sideways (282 steps, zoom to hold at most 1.247); ipad (714 steps, zoom to hold at most 0.934)
+- Giant Pack Flanker, Giant Cut-in: phone-upright (216 steps, zoom to hold at most 0.680); phone-sideways (984 steps, zoom to hold at most 1.052); ipad (1038 steps, zoom to hold at most 0.923); wide (822 steps, zoom to hold at most 1.076)
+- Runner, Caltrop Spill: phone-upright (330 steps, zoom to hold at most 0.872); phone-sideways (198 steps, zoom to hold at most 1.039); ipad (198 steps, zoom to hold at most 0.846)
+- Runner, Knife Flick: phone-upright (198 steps, zoom to hold at most 0.748)
+- Warlord, Scimitar Reave: phone-upright (108 steps, zoom to hold at most 0.637); phone-sideways (4 steps, zoom to hold at most 1.036); ipad (54 steps, zoom to hold at most 0.626); wide (54 steps, zoom to hold at most 0.632)
+- The lord, Gate Thrust: ipad (3816 steps, zoom to hold at most 0.792)
+
+Out on some windows, never out on these: 
+- Giant Swarmer, Warcry Rally: wide (390 steps, zoom to hold at most 1.129)
+- Breaker, Breaker Charge: ipad (552 steps, zoom to hold at most 0.982); wide (408 steps, zoom to hold at most 1.192)
+- Giant Pack Flanker, Pounce Chain: ipad (3562 steps, zoom to hold at most 0.987); wide (3816 steps, zoom to hold at most 1.194)
+- Marksman, Fan Volley: ipad (13830 steps, zoom to hold at most 1.039); wide (4650 steps, zoom to hold at most 1.178)
+- Marksman, Tracking Burst: phone-sideways (16110 steps, zoom to hold at most 1.217); ipad (18540 steps, zoom to hold at most 1.037); wide (4933 steps, zoom to hold at most 1.173)
+- Bombardier, Keg Lob: phone-upright (1296 steps, zoom to hold at most 0.859); ipad (1476 steps, zoom to hold at most 1.085); wide (1116 steps, zoom to hold at most 1.141)
+- Bombardier, Powder Ring: ipad (3720 steps, zoom to hold at most 0.980); wide (2928 steps, zoom to hold at most 1.062)
+- Giant Charger, Giant Ram: phone-sideways (864 steps, zoom to hold at most 1.212); ipad (672 steps, zoom to hold at most 0.908); wide (695 steps, zoom to hold at most 1.201)
+- Giant Charger, Wall Breaker: ipad (1032 steps, zoom to hold at most 0.865); wide (1068 steps, zoom to hold at most 1.170)
+- Skylord, Block Drop: phone-upright (2212 steps, zoom to hold at most 0.921)
+
+WHAT THE TABLES SAY OF THE TELLS THE LEAD NAMED (every figure read from the table above; upright | sideways):
+- THE RING ITSELF (the 6.00 L ring of every fight but the Runner's and the lord's) is whole in the window on
+  the two phones on next to none of its steps (0.1 to 3.4 % upright, 0 % sideways on every fight) and on all
+  of them on the iPad and the computer. Upright it would take a zoom of 1.842 to 1.944 against today's
+  1.000; sideways 1.479 to 1.500 against 1.250. The Runner's 9.00 L ring and the lord's 8.00 L ring were
+  whole in no window on any step.
+- QUAKE STOMP (Breaker): out on EVERY step of its mark on all four windows; always its rim alone, never its
+  middle, never the Ogre; 70.0 % | 62.7 % of its rectangle shows. The knight stood in it on 132 | 136 of
+  those steps and his nearest clear ground lay in the window on all of them (on the computer's window on 145
+  of 217). To hold it whole: 1.581 | 2.889 at the most, 1.498 | 2.125 on the middle step. THE RIDE OF
+  THE SAME FIGHT FROM A START OF 1.00 (the tree before the merge; the second table below) gave: out on 98.0 % | 100.0 % (iPad 79.3 %, computer
+  71.4 %), its rim alone, to hold it 1.972 | 2.209 at the most, 1.401 | 1.879 on the middle step. So the view
+  that would hold it differs between two rides of one fight (1.581 against 1.972 upright, 2.889 against
+  2.209 sideways): it hangs on where the camera stood. The Stomp's rectangle is 12.00 L across, the ring's
+  radius 6.00 L.
+- ROOKERY CALL (Skylord): out on 77.4 % | 58.9 % of its steps; the one tell of the six whose WHOLE mark lay
+  out (281 steps upright) and whose middle lay out (313 | 471); the Skylord's own body out on 594 | 471; mean
+  share shown 54.6 % | 63.5 %. The knight never stood in it on a step it lay out. To hold it whole: 2.209 |
+  2.218 at the most, 1.280 | 1.694 on the middle step. On the iPad and the computer: its rim alone.
+- POWDER RING (Bombardier): out on 12.1 % | 5.2 %; upright its middle out on 102 steps (59.8 % shown),
+  sideways its rim alone (90.0 % shown); the knight never in it. To hold: 1.428 | 1.365 at the most. Never
+  out on the iPad or the computer.
+- FUSE ROLL (Bombardier): out on 23.8 % | 30.4 % (and on 28.1 % on the iPad, 24.0 % on the computer); its
+  rim alone but for 11 steps upright; the knight in it on 2 | 452 of those steps, clear ground in the window
+  on all. To hold: 1.357 | 1.553 at the most.
+- TRACKING BURST (Marksman): upright alone: out on 21.8 % (seed 20261202) and 35.6 % (20261203) of its
+  steps, its rim alone, and on most of those the Marksman's own body stood out of the window (5912 of
+  6333; 5289 of 5360): the source. The knight in it on 1022 and 863, clear ground in the window on all. To
+  hold: 1.592 and 1.457 at the most. Never out sideways, on the iPad or the computer.
+- WARCRY RALLY (Giant Swarmer): out on 30.6 % | 26.3 % (4.6 % on the iPad, never on the computer); its rim
+  alone; 88.9 % | 88.5 % shown; the knight never in it. To hold: 1.276 | 1.404 at the most.
+- NOT NAMED BY THE LEAD AND WORSE THAN SOME THAT WERE: the Skylord's SWOOP (out on 50.7 % | 34.6 %, the whole
+  of it out on 423 | 226 steps, its middle on 107 | 603) and CROSS SWOOP (60.2 % | 52.1 %; the whole of it
+  out on 90 steps upright); the Bombardier's KEG LOB sideways (29.8 %); the Skylord's BLOCK DROP sideways
+  (22.2 %); the Giant Charger's WALL BREAKER sideways (19.2 %).
+- CAN THE KNIGHT RIDE CLEAR BY WHAT HE SEES: on every step a tell lay out with the knight in it, his nearest
+  clear ground was in the window, but for four cells of the table: Quake Stomp on the computer's window (in
+  the window on 145 of 217 steps), Keg Lob sideways (498 of 525), Swoop on the iPad (218 of 224), Cross Swoop
+  sideways (2447 of 2449). WHAT THIS DOES NOT SAY: the nearest clear ground is the first
+  stride out of the mark's SHAPE along 32 headings; it knows no solid, no wall of the ring, no other mark and
+  not whether the time left is enough to reach it. And where the rider never stood in a mark (Rookery Call,
+  Powder Ring, Warcry Rally) the table has no word on it.
+
+THE LORD OF LA1.10 (fight 2 of the level; fight 0 is the stronger Warlord at 5:00, fight 1 the stronger
+Breaker at 10:00: STATED, src/data/levels.json). ON THE HANDED SHA, MET IN ONE RIDE OF SEVEN: on the iPad
+(seed 20261202: 3816 steps of its tells, all Gate Thrust, 100 % whole inside, the rider 4.47 to 6.61 L away;
+ring 8.00 L, whole in the window on none of 13996 steps, zoom to hold it 2.563). NOT MET in the other six:
+the ride ended at its cap of 108000 steps (twice the level's length). On three of them fight 0, the stronger
+Warlord, stood from tick 18000 and still stood at the cap (upright phone seed 20261203, sideways phone and
+computer seed 20261202); on the three others fight 1 came at tick 85650, 71734 and 73332 and the lord's did
+not. FROM A START OF 1.00 (the tree before the merge), one of seven again, on the computer's window (seed
+20261202: 3087 steps, 100 %, 4.07 to 7.40 L). The kept-alive rider does not end the stronger Warlord in the
+time. A share of the lord's on one window by one rider who met one card is no measure of the lord: NOT DONE,
+and not mine to cure (the rider is the bed's).
+
+THE TWO CELLS THAT HAD NO NUMBER IN J 62 HAVE ONE NOW (sideways phone, this rider): Giant Charger 86.6 % of
+1510 steps (worst: Wall Breaker, out by 1.279 L); Runner 100.0 % of 66 steps (Caltrop Spill alone). NEW
+CELLS WITH NO NUMBER: the Runner on the computer's window (no step of a tell on either seed); the Giant
+Charger on the upright phone, seed 20261202 (not met at the cap; seed 20261203 gave 96.9 % of 4625).
+NOT KILLED AT THE CAP of 72000 steps with this rider: the Skylord on the sideways phone; the Marksman on the
+upright phone, seed 20261202 (which is why the Giant Charger behind it was not met); the Giant Charger on the
+upright phone, seed 20261203.
+
+(C) ONE LINE BESIDE J 62's FIGURES (the lead's word of 1:55 AM): the shares of J 62 below (Skylord 40.3 % |
+46.0 %, Breaker 62.4 % | 68.7 % and the rest) were ridden by THE BED'S OWN RIDER, whose flee reach is a
+quarter of the WIDTH of the view shown (a quarter of 12.23 L upright, of 33.13 L sideways in a ring at zoom
+1.25); they stand
+as measured and are not the figures of this section, which another rider rode.
+
+(D) ROW 3, AS MAILED 1:54 AM AND TAKEN 1:55 AM: why the kept-alive bed rider on the sideways phone kills none
+of the Marksman, the Skylord and the Warlord: THE BED'S PLAY. tests/sim/integration/bed.ts l.773 (l.788 on the handed sha), `const near
+= state.view.w / 4`: sideways in a ring the view is 33.13 L wide, so he flees every body within a quarter of
+that and stands 8.84 to 9.27 L from the Marksman, out of the longbow's 8 L. Every figure of that probe is STATED (my
+own probes, deleted; /tmp/g113.log, /tmp/g114.log), held by no test. The file is the contract builder's; no
+cure of mine.
+
+THE RIDES FROM A START OF 1.00, the Breaker's level and the lord's (the tree before the merge of main
+06f459f6: the old main with field_zoom_start 1 and the contract of 07facf73; /tmp/g118a.log, /tmp/g118b.log),
+the same tables:
+
+WINDOWS (read from the judged rides of the least seed): phone-upright 12.23 x 26.50 L, strip 5.96 L, cap row phone; phone-sideways 26.50 x 12.23 L, strip 2.94 L, cap row phone; ipad 20.78 x 15.59 L, strip 3.21 L, cap row ipad; wide 24.00 x 13.50 L, strip 2.59 L, cap row computer
+
+ROW 1. Each boss on each window (every ride printed; a cell with no number says why).
+
+| boss (level, fight) | window | seed | steps of its tells | whole inside | share | worst step | zoom on those steps | rider from the boss, 10th to 90th | the fight ended |
+|---|---|---|---|---|---|---|---|---|---|
+| Breaker (LA1.3 fight 0) | phone-upright | 20261202 | 726 | 479 | 66.0 % | tick 13228, Quake Stomp, out by 5.940 L at zoom 1.000 | 1.000 to 1.000 | 3.60 to 5.65 L | killed at tick 15684 |
+| Breaker (LA1.3 fight 0) | phone-sideways | 20261202 | 812 | 494 | 60.8 % | tick 14061, Quake Stomp, out by 5.861 L at zoom 1.250 | 1.250 to 1.250 | 3.64 to 7.18 L | killed at tick 15790 |
+| Breaker (LA1.3 fight 0) | ipad | 20261202 | 1014 | 738 | 72.8 % | tick 13867, Quake Stomp, out by 3.943 L at zoom 1.085 | 1.085 to 1.085 | 4.47 to 6.84 L | killed at tick 16630 |
+| Breaker (LA1.3 fight 0) | wide | 20261202 | 890 | 644 | 72.4 % | tick 14029, Quake Stomp, out by 4.334 L at zoom 1.232 | 1.232 to 1.232 | 3.97 to 7.18 L | killed at tick 15862 |
+| The lord (LA1.10 fight 2) | phone-upright | 20261202 | field_zoom_start 1 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000, fight 1 from tick 90611 after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | phone-upright | 20261203 | field_zoom_start 1 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000; fight 0 still stood at the end after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | phone-sideways | 20261202 | field_zoom_start 1 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000, fight 1 from tick 103098; fight 1 still stood at the end after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | phone-sideways | 20261203 | field_zoom_start 1 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000; fight 0 still stood at the end after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | ipad | 20261202 | field_zoom_start 1 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000; fight 0 still stood at the end after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | ipad | 20261203 | field_zoom_start 1 ; NOT MET: the ride ended at the cap of 108000 steps; the fights that stood: fight 0 from tick 18000; fight 0 still stood at the end after 108000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | wide | 20261202 | 3087 | 3087 | 100.0 % | none lies out | 1.250 to 1.250 | 4.07 to 7.40 L | not killed in 108000 steps (the cap 108000) |
+
+THE RING, each fight on each window.
+
+| boss | window | seed | radius | steps locked | the whole ring in the window | the most zoom to hold it | that view, L |
+|---|---|---|---|---|---|---|---|
+| Breaker (LA1.3 fight 0) | phone-upright | 20261202 | 6.00 L | 2924 | 35 (1.2 %) | 1.864 | 22.80 x 49.40 |
+| Breaker (LA1.3 fight 0) | phone-sideways | 20261202 | 6.00 L | 3010 | 0 (0.0 %) | 1.464 | 38.80 x 17.90 |
+| Breaker (LA1.3 fight 0) | ipad | 20261202 | 6.00 L | 3850 | 3850 (100.0 %) | 1.034 | 21.49 x 16.12 |
+| Breaker (LA1.3 fight 0) | wide | 20261202 | 6.00 L | 3102 | 3102 (100.0 %) | 1.173 | 28.15 x 15.84 |
+| The lord (LA1.10 fight 2) | wide | 20261202 | 8.00 L | 11303 | 0 (0.0 %) | 2.815 | 67.56 x 38.00 |
+
+ROW 2. Every tell that lay out of the window on one step or more (a mark a step; the cards that never lay out are listed under the table).
+
+| boss | card (mark, shape; at most) | window | seed | its marks' steps | not whole inside | the whole of it out | its middle out | its rim alone | mean share shown | the boss's body out | the knight stood in it (of the steps out) | his nearest clear ground in the window | zoom to hold: middle of the steps out | zoom to hold: the most | that view, L |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Breaker | Breaker Charge (lane, a box; 7.89 x 8.13 L) | phone-sideways | 20261202 | 500 | 66 (13.2 %) | 0 | 0 | 66 | 98.1 % | 0 | 16 | 16 | 1.269 | 1.282 | 33.97 x 15.68 |
+| Breaker | Breaker Charge (lane, a box; 7.99 x 8.05 L) | wide | 20261202 | 638 | 66 (10.3 %) | 0 | 0 | 66 | 99.6 % | 0 | 66 | 66 | 1.236 | 1.236 | 29.66 x 16.69 |
+| Breaker | Quake Stomp (no mark written, a sector; 12.00 x 12.00 L) | phone-upright | 20261202 | 252 | 247 (98.0 %) | 0 | 0 | 247 | 78.2 % | 0 | 174 | 174 | 1.401 | 1.972 | 24.12 x 52.26 |
+| Breaker | Quake Stomp (no mark written, a sector; 12.00 x 12.00 L) | phone-sideways | 20261202 | 252 | 252 (100.0 %) | 0 | 0 | 252 | 75.1 % | 0 | 196 | 196 | 1.879 | 2.209 | 58.54 x 27.02 |
+| Breaker | Quake Stomp (no mark written, a sector; 12.00 x 12.00 L) | ipad | 20261202 | 348 | 276 (79.3 %) | 0 | 0 | 276 | 88.8 % | 0 | 245 | 232 | 1.196 | 1.591 | 33.06 x 24.80 |
+| Breaker | Quake Stomp (no mark written, a sector; 12.00 x 12.00 L) | wide | 20261202 | 252 | 180 (71.4 %) | 0 | 0 | 180 | 70.7 % | 0 | 60 | 60 | 1.834 | 1.874 | 44.98 x 25.30 |
+
+Never out on any window ridden (steps of its marks; the most zoom that would have been needed):
+- Breaker, Overhead Smash: phone-sideways (60 steps, zoom to hold at most 0.893); ipad (60 steps, zoom to hold at most 0.761)
+- The lord, Gate Thrust: wide (3087 steps, zoom to hold at most 1.181)
+
+Out on some windows, never out on these: 
+- Breaker, Breaker Charge: phone-upright (474 steps, zoom to hold at most 0.826); ipad (606 steps, zoom to hold at most 0.966)
+
+PICKS OF THIS REPORT (3, all in the header of tests/sim/boss/marks-in-window.measure.test.ts; none in src):
+1. The strip is base.hudTop on every step a fight stands (as in J 62).
+2. The rider of the measure: the bed's every-tick rider with his eyes narrowed to the window's narrower
+   side, the same on every window, no hand laid on the state (the lead's row names no bed).
+3. "At 1.00x" and not "after the zoom" for that reach.
+
+NOT DONE:
+- The lord of LA1.10: met on the iPad alone on the handed sha, on no phone on either tree: above.
+- The Runner on the computer's window: no step of a tell on either seed.
+- The measure reads the contract builder's lookOf and keeps no copy: his sha 220c1f14 (agent/contract-t51,
+  his mail of 2:52 AM) is not in main 06f459f6; NarrowEyes stays till it is, by the lead's word of 1:58 AM.
+  His look is "after the zoom", mine "at 1.00x": when his is in main the pick above is the lead's to keep
+  or to drop.
+- A role's part and a lord's body for the key `kind`: their builders'.
+- The measure holds no figure by a test, by its nature; whether any of it becomes a rule is the lead's.
+
+## J 62: A RIDE INTO THE BREAKER OF LAND 1 ON THE REAL LOOP; A MEASURE OF THE BOSSES' WARNING MARKS IN THE WINDOW UNDER THE TOP STRIP (Dec 6, 2026, 1:39 AM MT)
+
+HEAD OF THE CODE: agent/boss-39 62a1714fd85b792e5a5e71247a8190bcaa85b902, one commit over J 61's 380f6bf6. It
+holds main 054cb0eab64119687111e5304adfd9751b198574 as J 61 did (main had not moved at 1:38 AM, MEASURED, git
+fetch origin main). IT DOES NOT HOLD THE TRIAL'S HEAD of T50 (origin trial/t50 b3531f06): nobody builds on a
+trial's branch. This report is one commit on top and moves no code. NO RULE MOVES: `git diff --quiet e36a51a2
+62a1714f -- src`, exit 0 (MEASURED 1:38 AM). src/data/MANIFEST.json not moved by me. Four new files, all of
+tests/sim/boss/. No whole run: no file of src moved since my last.
+
+THE LEAD'S ROW (mail of 12:59 AM MT Dec 6): "the real-loop ride of the charge of the Breaker of land 1 (way B,
+lane kept); and with it, in the same ride, ONE measure at the closer view the tree now lays (0.75 at a level
+start, easing out): for each boss and giant of land 1, on the upright phone and the sideways phone, the share
+of the steps of its tells on which the whole of its warning mark lies inside the window under the top strip,
+and the worst step named; a number a boss, MEASURED, no cure."
+
+(a) tests/sim/boss/breaker-ride.test.ts, 2 tests (the bed's two seeds):
+- The level is found in the data: the level of the first land that has the Breaker earliest in its list (the
+  least place, then the least level). It is ridden from its first step on every real module (createSim on
+  buildModules) by the bed's every-tick rider. ONE SWITCH OF A TEST, said in the file: RunStart.keptAlive, the
+  contract's own. MEASURED 1:10 AM without it: the first seed came to the fight and was green, the second
+  seed's rider died in the field at tick 11121 before the Breaker's warning (the test red for "never came to
+  the fight"). A ride that hangs on how long a bot lives would go red for the field and not for the boss.
+- HELD on every step of the fight: every hazard whose attack is the kit's name of the Breaker's Charge says
+  'lane'; no hazard of the boss's says 'chevrons'; the bed's eventFaults finds nothing. HELD at the end: the
+  ride came to the fight, not before the tick of the fight's atS; at least one Charge was told.
+- NOT HELD: that the Breaker dies; a count of the Charges; the Twin Charge (the stronger form is not in this
+  fight); the bed's faults of the state.
+- MEASURED 1:11 AM, `nice -n 10 npx vitest run tests/sim/boss/breaker-ride.test.ts`: 2 passed
+  (/tmp/g106-green.log). SHOWN RED with the word of layTell (src/sim/boss/index.ts) turned to 'chevrons',
+  uncommitted: 2 failed of 2, "tick 12840: hazard 150 (Breaker Charge) says chevrons" (seed 20261202),
+  "tick 12840: hazard 169 (Breaker Charge) says chevrons" (seed 20261203) (/tmp/g106-red.log); the line was
+  then restored by git checkout. MEASURED again 1:37 to 1:38 AM with the two files below, on my tree: 2 files
+  passed, 1 skipped; 11 tests passed, 1 skipped (/tmp/g111.log); over the trial's head b3531f06 (the narrow
+  tree /tmp/wedge/t50, the files copied in, uncommitted): the same, 11 passed, 1 skipped (/tmp/g110.log).
+
+WHICH RIDER RODE THE FIGURES OF (b) (a line added with J 63, by the lead's word of Dec 6, 1:55 AM MT): the
+bed's own every-tick rider, whose flee reach is a quarter of the WIDTH of the view shown; they stand as
+measured; J 63 above rode another rider and its figures are not these.
+
+(b) THE MEASURE. tests/sim/boss/marks-window.ts (the method: the least upright rectangle about a shape, the
+window under the strip, how far out, which mark a hazard shows on a tick of its tell) with marks-window.test.ts
+(9 tests that hold the method), and tests/sim/boss/marks-in-window.measure.test.ts, which is SKIPPED unless
+asked: `BOSS_MARKS_MEASURE=all npx vitest run tests/sim/boss/marks-in-window.measure.test.ts` (or a level's
+id for `all`). It prints; it pins no figure. So every figure below is MEASURED by the command named and HELD
+BY NO TEST: the tests hold the method alone.
+- WHAT IS RIDDEN: each boss of the first land (a role, or the giant of an enemy) at the first fight of the
+  land that has it; the level from its first step on the real modules, the bed's rider, kept alive (the same
+  switch), on the window of the judged ride of that name (judged/*-phone-upright.json, *-phone-sideways.json:
+  its view with the strip, its cap row, its seed 20261202). Where the first seed leaves a boss unmet or with
+  no step of a tell, the bed's other seed is ridden too and both are printed. A ride ends when its last fight
+  is over or at the bed's cap (twice the level's length).
+- WHAT IS COUNTED: on each step a fight stands, the hazards the boss's module owns that are in their tell and
+  show a warning mark (Hazard.mark's shape from its `from`; where a hazard has no mark, its shape, as the
+  contract says of H7, "absent = as before, the shape itself, from the tell"; a mark of kind 'none' or of a
+  neutral kind is none). A step is WHOLE INSIDE when the rectangle about each such mark lies in the view
+  shown less base.hudTop times the zoom under its top.
+- PICK (1, in the file's header): the strip is base.hudTop, the block as it stands in a ring fight, on every
+  step a fight stands. The lead's words name "the top strip" and no foot. To undo: one line of
+  windowUnderStrip.
+- NOT COUNTED: the entry marks of a giant's call (BossFight.entryMarks: no hazard); the HUD's parts that lie
+  over the field under the strip; the hazards of the guards and of the bodies a boss calls (owner 'enemies');
+  a capsule's rounded ends (it is taken by its rectangle, so a mark is never said inside when it is not).
+  LA1.10 fight 2 names no role and no giant (the lord's): not measured.
+
+THE FIGURES, MEASURED 1:29 to 1:37 AM, two runs side by side, each niced, no whole run beside them of mine:
+`BOSS_MARKS_MEASURE=all nice -n 10 npx vitest run tests/sim/boss/marks-in-window.measure.test.ts`, in the
+narrow tree at the trial's head b3531f06 (1 file; 16 passed, 1 failed: see the Giant Charger) and on my own
+tree with the files as committed in 62a1714f (16 passed, 1 failed, the same one).
+
+OVER THE TRIAL'S HEAD (field_zoom_start 0.75), /tmp/g108.log:
+- Giant Swarmer, LA1.1 fight 0, upright, seed 20261202: tell steps 996, whole inside 747, share 75.0 %; worst: tick 18644, Warcry Rally, out by 1.966 L at zoom 1.000; killed at tick 25492
+- Giant Swarmer, LA1.1 fight 0, sideways, seed 20261202: tell steps 946, whole inside 946, share 100.0 %; worst: none lies out; killed at tick 23925
+- Breaker, LA1.3 fight 0, upright, seed 20261202: tell steps 870, whole inside 543, share 62.4 %; worst: tick 15411, Quake Stomp, out by 4.519 L at zoom 1.000; killed at tick 16057
+- Breaker, LA1.3 fight 0, sideways, seed 20261202: tell steps 1764, whole inside 1212, share 68.7 %; worst: tick 15500, Quake Stomp, out by 5.637 L at zoom 1.250; killed at tick 19610
+- Giant Pack Flanker, LA1.2 fight 0, upright, seed 20261202: tell steps 510, whole inside 509, share 99.8 %; worst: tick 20513, Pounce Chain, out by 0.004 L at zoom 1.000; killed at tick 21072
+- Giant Pack Flanker, LA1.2 fight 0, sideways, seed 20261202: tell steps 1266, whole inside 1266, share 100.0 %; worst: none lies out; killed at tick 23537
+- Marksman, LA1.4 fight 0, upright, seed 20261202: tell steps 3528, whole inside 3067, share 86.9 %; worst: tick 13250, Tracking Burst, out by 3.485 L at zoom 1.000; killed at tick 21176
+- Giant Charger, LA1.4 fight 1, upright, seed 20261202: tell steps 1498, whole inside 1475, share 98.5 %; worst: tick 34793, Giant Ram, out by 0.349 L at zoom 1.000; killed at tick 38894
+- Marksman, LA1.4 fight 0, sideways, seed 20261202: tell steps 28476, whole inside 28412, share 99.8 %; worst: tick 32495, Tracking Burst, out by 0.100 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Giant Charger, LA1.4 fight 1, sideways, seed 20261202: NOT MET: the ride ended at the cap of 72000 steps after 72000 steps
+- Marksman, LA1.4 fight 0, sideways, seed 20261203: tell steps 28534, whole inside 28512, share 99.9 %; worst: tick 17189, Tracking Burst, out by 0.025 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Giant Charger, LA1.4 fight 1, sideways, seed 20261203: NOT MET: the ride ended at the cap of 72000 steps after 72000 steps
+- Runner, LA1.6 fight 0, upright, seed 20261202: tell steps 66, whole inside 66, share 100.0 %; worst: none lies out; not killed, the fight over at tick 14890
+- Runner, LA1.6 fight 0, sideways, seed 20261202: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14788
+- Runner, LA1.6 fight 0, sideways, seed 20261203: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14789
+- Bombardier, LA1.5 fight 0, upright, seed 20261202: tell steps 2673, whole inside 2020, share 75.6 %; worst: tick 13378, Powder Ring, out by 4.342 L at zoom 1.000; killed at tick 17929
+- Bombardier, LA1.5 fight 0, sideways, seed 20261202: tell steps 3053, whole inside 2602, share 85.2 %; worst: tick 16171, Fuse Roll, out by 2.821 L at zoom 1.250; killed at tick 18564
+- Skylord, LA1.7 fight 0, upright, seed 20261202: tell steps 5108, whole inside 2059, share 40.3 %; worst: tick 23854, Rookery Call, out by 6.981 L at zoom 1.000; killed at tick 27469
+- Skylord, LA1.7 fight 0, sideways, seed 20261202: tell steps 21052, whole inside 9675, share 46.0 %; worst: tick 70003, Rookery Call, out by 3.597 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Warlord, LA1.8 fight 0, upright, seed 20261202: tell steps 0, whole inside 0, share no step of a tell; worst: none; killed at tick 37354
+- Warlord, LA1.8 fight 0, upright, seed 20261203: tell steps 162, whole inside 162, share 100.0 %; worst: none lies out; killed at tick 38755
+- Warlord, LA1.8 fight 0, sideways, seed 20261202: tell steps 162, whole inside 162, share 100.0 %; worst: none lies out; not killed in 72000 steps (the cap 72000)
+
+ON MY OWN TREE (field_zoom_start 1), /tmp/g109.log:
+- Giant Swarmer, LA1.1 fight 0, upright, seed 20261202: tell steps 734, whole inside 607, share 82.7 %; worst: tick 18566, Warcry Rally, out by 1.505 L at zoom 1.000; killed at tick 24159
+- Giant Swarmer, LA1.1 fight 0, sideways, seed 20261202: tell steps 2964, whole inside 2964, share 100.0 %; worst: none lies out; killed at tick 33396
+- Breaker, LA1.3 fight 0, upright, seed 20261202: tell steps 726, whole inside 479, share 66.0 %; worst: tick 13228, Quake Stomp, out by 5.940 L at zoom 1.000; killed at tick 15684
+- Breaker, LA1.3 fight 0, sideways, seed 20261202: tell steps 1362, whole inside 930, share 68.3 %; worst: tick 13926, Quake Stomp, out by 4.073 L at zoom 1.250; killed at tick 18007
+- Giant Pack Flanker, LA1.2 fight 0, upright, seed 20261202: tell steps 1212, whole inside 1212, share 100.0 %; worst: none lies out; killed at tick 23633
+- Giant Pack Flanker, LA1.2 fight 0, sideways, seed 20261202: tell steps 1644, whole inside 1644, share 100.0 %; worst: none lies out; killed at tick 24514
+- Marksman, LA1.4 fight 0, upright, seed 20261202: tell steps 25579, whole inside 20221, share 79.1 %; worst: tick 53054, Tracking Burst, out by 3.992 L at zoom 1.000; not killed in 72000 steps (the cap 72000)
+- Giant Charger, LA1.4 fight 1, upright, seed 20261202: NOT MET: the ride ended at the cap of 72000 steps after 72000 steps
+- Marksman, LA1.4 fight 0, upright, seed 20261203: tell steps 14471, whole inside 10491, share 72.5 %; worst: tick 13046, Tracking Burst, out by 3.815 L at zoom 1.000; killed at tick 46772
+- Giant Charger, LA1.4 fight 1, upright, seed 20261203: tell steps 3459, whole inside 3378, share 97.7 %; worst: tick 64596, Wall Breaker, out by 3.476 L at zoom 1.000; not killed in 72000 steps (the cap 72000)
+- Marksman, LA1.4 fight 0, sideways, seed 20261202: tell steps 28514, whole inside 28503, share 100.0 %; worst: tick 14805, Tracking Burst, out by 0.038 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Giant Charger, LA1.4 fight 1, sideways, seed 20261202: NOT MET: the ride ended at the cap of 72000 steps after 72000 steps
+- Marksman, LA1.4 fight 0, sideways, seed 20261203: tell steps 28514, whole inside 28471, share 99.8 %; worst: tick 51566, Tracking Burst, out by 0.051 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Giant Charger, LA1.4 fight 1, sideways, seed 20261203: NOT MET: the ride ended at the cap of 72000 steps after 72000 steps
+- Runner, LA1.6 fight 0, upright, seed 20261202: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14884
+- Runner, LA1.6 fight 0, upright, seed 20261203: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14902
+- Runner, LA1.6 fight 0, sideways, seed 20261202: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14921
+- Runner, LA1.6 fight 0, sideways, seed 20261203: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14913
+- Bombardier, LA1.5 fight 0, upright, seed 20261202: tell steps 3997, whole inside 3047, share 76.2 %; worst: tick 13378, Powder Ring, out by 4.236 L at zoom 1.000; killed at tick 20478
+- Bombardier, LA1.5 fight 0, sideways, seed 20261202: tell steps 2916, whole inside 2261, share 77.5 %; worst: tick 16153, Fuse Roll, out by 2.037 L at zoom 1.250; killed at tick 18286
+- Skylord, LA1.7 fight 0, upright, seed 20261202: tell steps 5707, whole inside 2598, share 45.5 %; worst: tick 22513, Rookery Call, out by 6.584 L at zoom 1.000; killed at tick 28958
+- Skylord, LA1.7 fight 0, sideways, seed 20261202: tell steps 21152, whole inside 11524, share 54.5 %; worst: tick 41046, Rookery Call, out by 3.199 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Warlord, LA1.8 fight 0, upright, seed 20261202: tell steps 271, whole inside 271, share 100.0 %; worst: none lies out; killed at tick 71083
+- Warlord, LA1.8 fight 0, sideways, seed 20261202: tell steps 54, whole inside 54, share 100.0 %; worst: none lies out; not killed in 72000 steps (the cap 72000)
+
+WHAT THE MEASURE SAYS, each line read from the prints above:
+1. THE CLOSER VIEW REACHES NO TELL OF A BOSS. Over the trial's head, of every step of a tell counted (the 20
+   lines of the print that came to a fight), the count "of them under a closer view" is 0 on each: the view shown was never narrower
+   than the window itself on a step of a boss's tell. The zoom on those steps was 1.000 on the upright phone
+   and 1.250 on the sideways phone on every line, with the start at 0.75 and with the start at 1 alike. So
+   the shares are those of the ring's view, not of the closer start; the two tables differ as two rides differ
+   (the closer start moves the field before the fight, and with it everything after).
+2. THE MARKS THAT LIE OUT are the wide ones, at the ring's own view: the Skylord's Rookery Call (the least
+   share, upright and sideways), the Breaker's Quake Stomp, the Bombardier's Powder Ring and Fuse Roll, the
+   Marksman's Tracking Burst on the upright phone, the Giant Swarmer's Warcry Rally on the upright phone.
+3. NO NUMBER for two cells. The Giant Charger on the sideways phone: NOT MET on either seed, since the
+   Marksman ahead of it in LA1.4 was not killed by the kept-alive rider in the cap of 72000 steps (on the
+   upright phone it was, and the Giant Charger has its number there). The Runner on the sideways phone: its
+   fight was over (not by a kill) near tick 14790 on both seeds with no step of a tell of a boss's hazard.
+4. SEEN BESIDE THE MEASURE, not mine and not chased: on the sideways phone the bed's kept-alive rider killed
+   none of the Marksman, the Skylord and the Warlord within the cap; on the upright phone it killed all
+   three (trial's head). STATED as what the prints say; whether a player would meet it is UNKNOWN (a kept-alive
+   bot at 1 health is no player). And the Warlord on the upright phone, seed 20261202, laid no telling hazard
+   of its own in a fight of 24754 ticks to its death (37354 less 12600); the other seed laid 162 steps.
+
+PICKS: 1 (above), in tests/sim/boss/marks-in-window.measure.test.ts.
+MEASURED besides: tsc --noEmit 0 on my tree (1:37 AM); `node tools/plan-values.mjs --check` exit 0 (1:38 AM).
+Free disk 4.5 GB (1:38 AM, df).
+NOT RUN on 62a1714f: npm test whole, npm run build, the folder tests/sim/boss whole (last whole at ff4d32d7:
+238 files passed, 4,311 tests passed, 0 failed, 21 skipped; this sha adds test files alone). tsc over the
+trial's head is not measurable in the narrow tree (pipeline/ and assets-src/ left out).
+NOT DONE: no cure (none was asked); the entry marks' share; the measure on the tablet and the computer
+windows; a number for the two cells of line 3; the lord of LA1.10.
+
+## J 61: TWO TESTS OF THE FRAME FOR T51: A RIDE INTO THE GIANT PACK FLANKER ON THE REAL LOOP; A BOSS'S PART LEAVES WITH ITS BOSS (Dec 6, 2026, 12:57 AM MT)
+
+HEAD OF THE CODE: agent/boss-39 ff4d32d75e8bb6714f32be6f76d2fcf8c0b9a128. It holds main
+054cb0eab64119687111e5304adfd9751b198574 (the stick round) and the contract's agent/contract-t50 f9681fcd, each
+by a merge (MEASURED 12:57 AM, `git merge-base --is-ancestor` of each, exit 0). Main had not moved at
+12:55 AM (MEASURED, git fetch origin main). IT DOES NOT HOLD THE TRIAL'S HEAD of T50 (origin trial/t50
+b3531f06, the lead's mail of 12:54 AM): nobody builds on a trial's branch; the main of T50 is merged when
+the lead says it moved.
+This report is one commit on top and moves no code. NO RULE MOVES: no file of src/ differs from my T50 sha
+e36a51a2 by a commit of mine (MEASURED: `git diff --quiet e36a51a2 ff4d32d7 -- src`, exit 0). src/data/MANIFEST.json
+not moved by me. Two new files, both tests of my folder (commit ff4d32d7).
+
+THE LEAD'S ROWS (mail of 12:21 AM MT Dec 6): (a) the first item of my own NOT DONE list that needs no T50 on
+main: "no ride with a Giant Pack Flanker played across the word but the tests of my folder" (J 59); (b) the
+giants painter's line, a boss's part says how it stands and dies with its boss.
+
+(a) tests/sim/boss/giant-flanker-ride.test.ts, 2 tests (the bed's two seeds):
+- The level is found in the data: the first land's first level whose list holds a giant made of the Pack
+  Flanker. It is ridden FROM ITS FIRST STEP on every real module (createSim on buildModules) by the bed's
+  every-tick rider, with no switch of a test: no clock set, no health filled, no body placed. The wave clock
+  brings the warning and the ring.
+- HELD on every step of the fight: no hazard of the boss's says 'lane'; every hazard whose attack is the
+  kit's name of the Giant Cut-in or of the Pounce Chain says 'chevrons'; the bed's eventFaults finds nothing.
+  HELD at the end: the ride came to the fight, not before the tick of the fight's atS; each of the two cards
+  told at least one lane.
+- NOT HELD: the bed's faults of the STATE (its function is not exported; eventFaults alone is); that the giant
+  dies; a count of the lanes.
+- MEASURED 12:29 AM, `nice -n 10 npx vitest run tests/sim/boss/giant-flanker-ride.test.ts`: 2 passed, 48.95 s
+  (/tmp/g102-green.log). SHOWN RED with `WAY_A` of src/sim/boss/index.ts turned back to 'lane', uncommitted:
+  2 failed of 2, "tick 18423: hazard 105 (Giant Cut-in) says lane" (seed 20261202), "tick 18381: hazard 85
+  (Giant Cut-in) says lane" (seed 20261203) (/tmp/g102-red.log); the line was then restored by git checkout.
+- STATED, a probe of mine that no test holds (the probe file is deleted): on those two seeds the fight began
+  at tick 18,180 and the giant was killed at ticks 22,313 and 29,091; 4 and 13 lanes of the Cut-in, 16 and
+  43 of the Pounce Chain were laid. The file's time limit is its own named number, REAL_LOOP_MS 240,000 ms.
+
+(b) A BOSS'S PART. What is whose, as I read it and as the lead ruled it at 12:27 AM MT ("your picks of lines 1
+to 4 stand"); mailed to the giants painter and the lead at 12:26 AM, lines 1 to 3 to the contract builder and
+the roles' builder at 12:27 AM:
+1. THE WORD is the contract's: Enemy.stand?: { how: 'planted' | 'held' | 'lie'; since: Tick; until?: Tick },
+   absent on a body that is no part and on a part whose maker says nothing, hashed where given. STATED (the
+   contract builder's mail of 12:41 AM): laid on origin agent/contract-t51 2f517e2d, with his pick that the
+   tick `until` is the first that holds it planted. Not merged here; not read by me.
+2. WRITING IT is the roles' builder's (src/sim/boss/warlord.ts): every part is made by a role (addPart,
+   role.ts l.1451; the standard at warlord.ts l.1122) and what the word says lives in the Warlord's bag
+   (planted l.352, toppled l.357, raiseS l.359); the role writes part.facing there already (l.1152).
+3. `until` is absent while he runs to the standard (toBanner), given through the raise (from the tick the
+   heave begins, warlord.ts l.1351), absent on planted and held.
+4. ITS DEATH needs no new word of the rules: the frame's kill already writes the part's own record in
+   state.departed on the kill's tick. The scene reads it on the tick of bossKilled, as it does
+   Departure.blast (src/scenes/level/model.ts l.794 to l.799), and keeps the last word of line 1 it was
+   handed. The scene's part is the lead's to hand.
+MY PART, tests/sim/boss/part-death.test.ts, 6 tests (a middle boss and the level's last; the standard
+planted, lying, held up): on the kill's tick ONE record of the part, whole ({enemyId, body, form 'part',
+owner 'boss', tick, credit false, helper false, weapon null, pos where it stood}, the place a copy); the
+boss's record of the same tick, a kill; the part handed to enemies.remove as 'faded' once and never to
+enemies.kill; no enemyKilled of the part; bossKilled once, of that tick.
+- IT IS A WITNESS, NOT A CURE: the frame held all of it already and no line of src moved. Its first run was 6
+  red of 6 (12:24 AM) for two mistakes OF THE TEST: it looked for the middle boss's enemyKilled among the
+  events (the fixture's enemies.kill is a stub that says none: the call is counted instead), and it asked
+  state.boss null after the last boss (the last boss's fight stays in the state with the clock held
+  'cleared'). Both were wrong readings of mine, mended in the test; no finding of the rules was moved away.
+- MEASURED 12:25 AM, `npx vitest run tests/sim/boss/part-death.test.ts`: 6 passed.
+
+MEASURED ON ff4d32d7 (before its commit, the same files), 12:31 to 12:37 AM MT, nothing of mine beside it:
+`nice -n 10 npx tsc --noEmit` exit 0; `nice -n 10 npx vitest run tests/sim/boss`: 238 files passed, 0 failed;
+4,311 tests passed, 0 failed, 21 skipped, 11 todo (4,343); 344.47 s (/tmp/g103.log). 4.7 GB free.
+OVER THE WEAPONS' AIM PROOF (agent/weapons-aim-proof c6b6d5ce, the forward weapons on the direction last
+ridden: the rule of T50 most likely to move the bed's ride), merged here UNCOMMITTED and then aborted:
+MEASURED 12:56 to 12:57 AM, tsc exit 0; `nice -n 10 npx vitest run` of the two new files: 2 files, 8 passed.
+NOT MEASURED over the trial's head itself: a scratch merge of it asked for blobs I do not hold (2,008 objects
+missing, MEASURED by git rev-list --missing=print), and I did not fetch them beside the trial with 4.7 GB
+free. So: the real-loop test is UNKNOWN on the joined tree of T50 until that main is merged here.
+NOT RUN: the whole `npm test` and `npm run build` on this head: no file of src moved since my whole run of T50
+(dee740d0, 22 reds, none of my folder: J 59 and J 60 above).
+
+PICKS: 0 new (MEASURED: `git diff origin/main HEAD -- src/sim/boss tests/sim/boss | grep -c "^+.*PICK"`, 0).
+
+NOT DONE: no pixel of the word 'chevrons' run by me; the word `stand` is not read or written by the frame
+(not the frame's); the rows of J 58's NOT DONE list below stand as they are.
+
 ## J 59 and J 60: THE WORD CHEVRONS ON A GIANT'S LANES OF WAY A; elites-t0.test.ts BY THE WORLD'S CLOCK (Dec 5, 2026, 11:07 PM MT)
 
 HEAD OF THE CODE: agent/boss-39 5726f6c84e415f0078d1a6aa31578a989f761d2c. It holds main

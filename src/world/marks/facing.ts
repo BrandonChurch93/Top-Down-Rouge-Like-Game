@@ -20,8 +20,11 @@ import { settingNumber, settingWord } from '../../data/settings';
  * shares of the hair's width (`hairL` of the data): `hairLong` along the blade, both ends together, and
  * `hairWide` across its foot, both sides together. A leaf's slanting sides need more than the width twice
  * for the hair to show as wide along them as at the foot.
+ * `tones`: how many tones a side of the blade passes through on a screen (the lead's ruling of Dec 6, 2026,
+ * 12:32 AM MT, on the sheet of MARKS 40: "the 2 tones still step; the 4 tones read as a clean edge and the
+ * blade is no softer for it. RULED: your pick, 4 tones"): see `leaf`.
  */
-export const FACING = { look: 'facing', hairLong: 4, hairWide: 2.6 } as const;
+export const FACING = { look: 'facing', hairLong: 4, hairWide: 2.6, tones: 4 } as const;
 
 /**
  * The kind of the scene's item (its builder's mail of Dec 5, 2026, 10:07 PM MT: "ONE ITEM, kind `warning`,
@@ -98,10 +101,48 @@ export function bladeFoot(way: number, n: Blade = bladeNumbers()): number {
   return Math.max(n.nearL, end + n.gapL);
 }
 
+/** How far a leaf's middle lies from each of its three sides: the point as far from its foot as from its slanting sides. */
+function middle(long: number, wide: number): number {
+  return (long * wide) / (wide + 2 * Math.hypot(long, wide / 2));
+}
+
+/** How far the sides of the k-th of `tones` leaves stand outside the true side: from nearly half a px out to nearly half a px in. */
+function outOf(k: number, tones: number, px: number): number {
+  return px * (0.5 - (k + 0.5) / tones);
+}
+
+/**
+ * ONE LEAF OF THE BLADE WITH A SOFT EDGE. The game draws a shape laid by code with no smoothing of its side
+ * (src/core/renderer.ts: a px is filled wholly or not at all), so a slanting side is a stair of whole px, and
+ * the blade is two slanting sides and little else. The leaf, its middle of length at (mx, my), `long` by
+ * `wide`, is laid as `tones` leaves of the same shape about its own middle, their three sides one after
+ * another across ONE px about the true side, the outermost first, each at the strength over what lies under
+ * it that brings the leaves so far to an even share of the leaf's whole strength: where the stair of one
+ * steps, the next has not yet, and the side passes through `tones` tones.
+ */
+function leaf(sink: WorldSink, mx: number, my: number, way: number, long: number, wide: number, colour: number, strength: number, tones: number, px: number): void {
+  const inner = middle(long, wide);
+  const c = Math.cos(way);
+  const s = Math.sin(way);
+  let under = 0;
+  for (let k = 0; k < tones; k++) {
+    const f = (inner + outOf(k, tones, px)) / inner;
+    const want = (strength * (k + 1)) / tones;
+    const a = under < 1 ? 1 - (1 - want) / (1 - under) : 1;
+    under = want;
+    // The leaf grown by `f` about the middle: its own middle of length moves along the way.
+    const along = (inner - long / 2) * (1 - f);
+    sink.add('tri', mx + c * along, my + s * along, long * f, wide * f, way, colour, a);
+  }
+}
+
 /**
  * The blade for a knight at (x, y) riding the way `way`: the hair, then the core over it, both the seam's
- * `tri` with its broad end the foot and its point ahead. Gives how far from his place the core's foot and
- * its point lie, in L (0 and 0 where nothing was laid: a way that is no number).
+ * `tri` with its broad end the foot and its point ahead. On a sink that names its px (`pixelL`), each of
+ * the two is `FACING.tones` leaves with a soft edge (`leaf`); on one that names none, or a px so large
+ * that the innermost leaf would be no shape (a blade thinner than the px), each is one `tri`. Gives how far
+ * from his place the core's true foot and its point lie, in L (0 and 0 where nothing was laid: a way that
+ * is no number).
  */
 export function paintBlade(sink: WorldSink, x: number, y: number, way: number, n: Blade = bladeNumbers()): { near: number; far: number } {
   if (!Number.isFinite(way) || !Number.isFinite(x) || !Number.isFinite(y)) return { near: 0, far: 0 };
@@ -110,8 +151,17 @@ export function paintBlade(sink: WorldSink, x: number, y: number, way: number, n
   const mid = near + n.longL / 2;
   const mx = x + Math.cos(way) * mid;
   const my = y + Math.sin(way) * mid;
-  sink.add('tri', mx, my, n.longL + n.hairL * FACING.hairLong, n.wideL + n.hairL * FACING.hairWide, way, n.hair, n.hairStrength);
-  sink.add('tri', mx, my, n.longL, n.wideL, way, n.core, n.strength);
+  const hairLong = n.longL + n.hairL * FACING.hairLong;
+  const hairWide = n.wideL + n.hairL * FACING.hairWide;
+  const px = sink.pixelL;
+  const innermost = px !== undefined && Number.isFinite(px) && px > 0 ? outOf(FACING.tones - 1, FACING.tones, px) : Number.NaN;
+  if (middle(n.longL, n.wideL) + innermost > 0 && middle(hairLong, hairWide) + innermost > 0) {
+    leaf(sink, mx, my, way, hairLong, hairWide, n.hair, n.hairStrength, FACING.tones, px as number);
+    leaf(sink, mx, my, way, n.longL, n.wideL, n.core, n.strength, FACING.tones, px as number);
+  } else {
+    sink.add('tri', mx, my, hairLong, hairWide, way, n.hair, n.hairStrength);
+    sink.add('tri', mx, my, n.longL, n.wideL, way, n.core, n.strength);
+  }
   return { near, far: near + n.longL };
 }
 

@@ -125,8 +125,10 @@ async function open(name) {
     await page.evaluate(([t]) => window.effectsDev.halt(t), [haltAt]);
     // --level 1.4: the page's own rider on land 1's level 4, kept alive by the contract's test switch (dev.ts, startRun): not a ride of a stored replay
     const lvl = typeof a.level === 'string' ? a.level.split('.').map(Number) : null;
-    await page.evaluate(([s, f, l]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined), [seed, field ? field.width / field.height : null, lvl]);
-    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)`;
+    // --zoom 0.75: the ride starts at that row of `field_zoom_start_choices` (RunStart.fieldZoomStart): the closer view
+    const zoom = typeof a.zoom === 'string' ? Number(a.zoom) : null;
+    await page.evaluate(([s, f, l, z]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined), [seed, field ? field.width / field.height : null, lvl, zoom]);
+    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}`;
   }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
@@ -1445,10 +1447,15 @@ try {
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      // --pyre band|embers|rule: whose painter lays the Pyre Nova's ring (dev.ts, pyreAs; dev/pyre.ts, drafts); --pyrewords '{"stamps":32}': picks of the look to try
+      if (typeof a.pyre === 'string') await w.page.evaluate(([by, words]) => window.effectsDev.pyreAs(by, words), [a.pyre, typeof a.pyrewords === 'string' ? JSON.parse(a.pyrewords) : {}]);
       const said = [];
       for (const l of lays) {
         const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick]);
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${l.tick} was not reached (${got.end})`); break; }
+        // a ride goes on and never back: a key asked for a tick the ride has passed (a key after one with after-ticks of its own) would be made
+        // where the ride stands and still be named for its own tick (seen Dec 6, 2026, 2:07 AM MT on a bare twin). It is refused.
+        if (got.tick !== l.tick) { failed = true; console.error(`effects still: ${name}: the key ${l.tick}:${l.what} is asked after the ride passed its tick (the ride stands at ${got.tick}): name the keys with after-ticks last`); break; }
         const at0 = await w.page.evaluate(() => window.effectsDev.riderNow());
         let laid = null;
         // THE BARE STILL IS SHOWN ITS TICK A SECOND TIME TOO, with nothing laid (flashHere of no word): the scene's shake loses a tick's part at every showing

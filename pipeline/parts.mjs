@@ -52,14 +52,17 @@ export const PACKS_DIR = 'public/assets';
 export const PAINTED_KIND = 'enemy';
 export const TOUGHER_FORMS = ['elite'];
 /**
- * HELD BY ANOTHER OWNER'S TEST. tests/world/bodies/big/prepared.test.ts l.119 (the giants' painter's) holds every
- * giant whose folder of SOURCES_DIR carries a HELD_FILE to the state `stand-in`, also where the folder is built
- * and a pack paints it. That file is not this script's owner's to change: a painted body with a HELD_FILE in its
- * folder is named apart and its state is left as it stands, until that test's owner changes its line.
- * To undo, once it has: set HELD_FILE to null, then run the line `--painted` prints.
+ * HELD BY ANOTHER OWNER'S TEST. tests/world/bodies/big/prepared.test.ts l.119 to l.122 (the giants' painter's) holds
+ * a giant whose folder of SOURCES_DIR carries a HELD_FILE to the state `stand-in` for as long as that file has no
+ * word HELD_UNTIL ("a prepared body no key is cut of is still a stand-in"). That file is not this script's owner's
+ * to change: a painted body so held is named apart and its state is left as it stands. Once the file carries the
+ * word, that test takes either state (l.121: "stand-in until a pack paints it, built after"), and a giant a pack
+ * paints is free to move like any other body; tests/tools/parts-painted.test.ts reads those two lines by their
+ * words, so that a change of them is red there.
  */
 export const SOURCES_DIR = 'assets-src';
 export const HELD_FILE = 'prepared.json';
+export const HELD_UNTIL = 'built';
 
 /** The unit of a land by its number: the config names them `land-<number>`. */
 const landUnit = (n) => `land-${n}`;
@@ -143,6 +146,12 @@ function tableIds(d, name) {
   const table = d.tables.tables[name];
   if (!table?.order?.length) throw new Error(`src/data/tables.json holds no table "${name}"; the register needs it`);
   return table.order;
+}
+/** The stages of one line of the mutations, by the data's ids, in the plan's order (the table `mutations`). */
+function mutationStages(d, line) {
+  const stages = d.tables.tables.mutations.rows?.[line]?.stages;
+  if (!stages?.length) throw new Error(`src/data/tables.json, the table "mutations": the line "${line}" holds no stage; the register needs them`);
+  return stages.map((s) => s.id);
 }
 
 /**
@@ -276,8 +285,8 @@ export const KINDS = [
     parts: (d) => tableIds(d, 'statuses').map((id) => ({ id, unit: 'arsenal' })) },
   { kind: 'mount', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Stable"',
     parts: (d) => items(d, 'Stable').map((id) => ({ id, unit: 'rider' })) },
-  { kind: 'mutation_stage', on: true, row: 'mutations', from: 'src/data/text.json, strings "card.mutation.<id>.name" (the data holds no table of the stages)',
-    parts: (d) => Object.keys(d.text.strings).map((k) => /^card\.mutation\.(.+)\.name$/.exec(k)?.[1]).filter(Boolean).map((id) => ({ id, unit: 'rider' })) },
+  { kind: 'mutation_stage', on: true, row: 'mutations', from: 'src/data/tables.json, the table `mutations`: a line a row, a stage a part, by the data\'s ids',
+    parts: (d) => tableIds(d, 'mutations').flatMap((line) => mutationStages(d, line).map((id) => ({ id, unit: 'rider' }))) },
   { kind: 'armour', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Store and Outfitter / Armour"',
     parts: (d) => items(d, 'Store and Outfitter / Armour').map((id) => ({ id, unit: 'rider' })) },
   { kind: 'dye', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Store and Outfitter / Dyes"',
@@ -317,6 +326,81 @@ export const KINDS = [
   // Struck. A struck kind registers nothing; lines it once held stay in the register, marked gone.
   { kind: 'music_line', on: false, waits: 'struck by the manager (BUILD-19, Dec 3, 2026, 1:16 AM MT, STATED by the lead): the music is counted once; every music line is a row of the cues', parts: () => [] },
 ];
+
+/**
+ * THE ONE RULE's kinds (the lead's mails of Dec 6, 2026, 1:03 and 1:13 AM MT): a kind enters by ONE LINE here that
+ * names the game's own table its rule reads and the test that holds its line to the pack. A part of a kind with no
+ * line is moved by no rule and stands a stand-in whatever is painted; the count says each such kind in its printed
+ * head (notRuled). `classes` (the icons): the classes a line rules, each by how: `item`, the item's single picture
+ * (an icon's picture builds the icon alone, never the weapon, the relic or the effect of the same id), or
+ * `<the head of the kit register's rows>|<the head the icon's own name drops>`.
+ */
+const RULE_TEST = 'tests/tools/parts-rule.test.ts';
+/** The screens' table, piece by piece, as tests/tools/parts-screens.test.ts makes and holds it. */
+export const SCREENS_FILE = 'parts/SCREENS.md';
+/** The word at the head of that table (the lead's mail of Dec 6, 2026, 1:24 AM MT): what BUILT says of a screen, and what it does not. */
+export const SCREENS_HEAD = 'BUILT here means "every listed piece is a painted piece of the pack": every item of the screen that carries a part, in every carried file of it, is laid by the kit as a picture that is in the site, or drawn by a by-code row of the kit\'s register that is judged final. It says nothing of the lay, the words\' fit or Brandon\'s eye: a screen whose pieces are all painted may still be laid wrong. A word and a plain shape name no part and are counted on neither side; the lines of screen_stand_in are not ruled and stay stand-ins.';
+/**
+ * The words of the register's `status` that say a row is judged final (the lead's mail of Dec 6, 2026, 1:37 AM MT,
+ * point 2: a piece its by-code row draws counts as painted only when the row is judged final by his look).
+ * PICK (the mapper's; the mail names no word): the two words of public/assets/ui/kit/register.json that say the
+ * lead looked and kept the row. A row with another word, or with none, is not judged.
+ */
+export const FINAL_STATUSES = ['passed', 'kept by the lead'];
+/** How the line of the three numbers begins, in the table and in the count's head (the same mail, point 3). */
+export const SCREENS_NUMBERS = 'THE SCREENS, THREE NUMBERS, never one sum,';
+export const RULED = [
+  { kind: 'body', table: `${PACKS_DIR}/<pack>/pack.json: the parts and the looks of each pack (paintedBodies)`, test: 'tests/tools/parts-painted.test.ts' },
+  { kind: 'attack', table: 'src/world/bodies/big (a body\'s clips.attacks); src/world/bodies/lord.ts with src/sim/boss/lords/numbers.ts', test: 'tests/tools/parts-attacks.test.ts' },
+  { kind: 'land_ground', table: 'src/world/floors/index.ts, LANDS', test: 'tests/tools/parts-ground.test.ts' },
+  { kind: 'mount', table: 'src/world/rider/index.ts, MOUNT, with the keys of src/world/rider/rig.json', test: RULE_TEST },
+  { kind: 'weapon_effect', table: 'src/world/effects/weapons.ts, shapeLines: a line a weapon, by its id of the data', test: RULE_TEST },
+  { kind: 'kit_piece', table: 'public/assets/ui/kit/register.json, parts (src/ui/kit-register.ts, COMMITTED and lay)', test: RULE_TEST },
+  { kind: 'screen', table: 'src/ui/layouts/<screen>/, composed by src/ui/compose.ts, each piece asked of public/assets/ui/kit/register.json (src/ui/kit-register.ts, lay)', test: 'tests/tools/parts-screens.test.ts' },
+  { kind: 'icon', table: 'src/ui/item-art.ts, ITEM_IDS (an item\'s single picture); public/assets/ui/kit/register.json, the rows icon.achievement.* and icon.element.*', test: RULE_TEST,
+    classes: { evolved_weapons: 'item', fused_weapons: 'item', base_weapons: 'item', relics: 'item', achievement_medals: 'icon.achievement.|achievement_', mutation_elements: 'icon.element.|' } },
+];
+
+/**
+ * What no rule holds yet, by name and number: every kind of the register with no line of RULED, and of a kind
+ * ruled by classes the classes with none (`of`). The lines that stand are counted; a line marked gone is not.
+ */
+export function notRuled(register, kinds = KINDS, ruled = RULED) {
+  const live = register.parts.filter((p) => !p.gone);
+  const lines = new Map(ruled.map((r) => [r.kind, r]));
+  const out = [];
+  for (const k of kinds) {
+    if (!k.on) continue;
+    const mine = live.filter((p) => p.kind === k.kind);
+    const line = lines.get(k.kind);
+    if (!line) { out.push({ kind: k.kind, parts: mine.length }); continue; }
+    if (!line.classes) continue;
+    const by = new Map();
+    for (const p of mine) { const cls = p.id.slice(0, p.id.indexOf('.')); if (!(cls in line.classes)) by.set(cls, (by.get(cls) ?? 0) + 1); }
+    for (const [of, parts] of by) out.push({ kind: k.kind, of, parts });
+  }
+  return out;
+}
+
+/** The lines of the printed head that say it: the kinds a rule holds, then each kind and class none holds, with its number. */
+/** The screens' table as committed, or null where it is not there. */
+export function screensText(root) {
+  const file = path.join(root, SCREENS_FILE);
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+}
+
+export function ruleLines(register, screens = null) {
+  const silent = notRuled(register);
+  const whole = silent.filter((s) => s.of === undefined);
+  const classes = silent.filter((s) => s.of !== undefined);
+  const parts = silent.reduce((n, s) => n + s.parts, 0);
+  return [
+    `parts: RULED (a part of these kinds is built by its rule alone, each held by its test): ${RULED.map((r) => r.kind).join(', ')}`,
+    `parts: of a screen, ${SCREENS_HEAD.split(':')[0]} and no more (${SCREENS_FILE})`,
+    `parts: ${(screens ?? '').split('\n').find((line) => line.startsWith(SCREENS_NUMBERS)) ?? `${SCREENS_NUMBERS} not read: ${SCREENS_FILE} is not there or holds no such line`}`,
+    `parts: NOT RULED YET, ${whole.length} kinds${classes.length ? ` and ${classes.length} classes of the icons` : ''}, ${parts} parts: no rule says what builds them, so each stands a stand-in whatever is painted, and none is to be read as built or as owed: ${whole.map((s) => `${s.kind} ${s.parts}`).join(', ')}${classes.length ? `; of the icons: ${classes.map((s) => `${s.of} ${s.parts}`).join(', ')}` : ''}`,
+  ];
+}
 
 /** The stand-in lines of Part 2 of STAND-INS.md: the first cell of a row, `<screen> <line>`, up to the list `Open, by screen`. */
 export function standInLines(text) {
@@ -506,6 +590,12 @@ export function compare(committed, fresh) {
   };
 }
 
+/** Whether a part's folder holds its body a stand-in: it carries a HELD_FILE that has no word HELD_UNTIL yet. */
+function heldByItsFolder(root, part) {
+  const file = path.join(root, SOURCES_DIR, part, HELD_FILE);
+  return fs.existsSync(file) && !JSON.parse(fs.readFileSync(file, 'utf8'))[HELD_UNTIL];
+}
+
 /**
  * The bodies the committed packs paint: for each, its id (the look's own word) and the packs and forms that hold
  * it. A folder of PACKS_DIR with no `pack.json`, and a pack with no `looks`, paints none.
@@ -524,7 +614,7 @@ export function paintedBodies(root) {
       if (!found.has(l.look)) found.set(l.look, { where: [], held: false });
       const b = found.get(l.look);
       b.where.push({ pack, form: l.form });
-      if (HELD_FILE && typeof l.part === 'string' && fs.existsSync(path.join(root, SOURCES_DIR, l.part, HELD_FILE))) b.held = true;
+      if (typeof l.part === 'string' && heldByItsFolder(root, l.part)) b.held = true;
     }
   }
   return [...found.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([id, b]) => ({ id, where: b.where, held: b.held }));
@@ -546,8 +636,10 @@ export function comparePainted(register, painted) {
     unknown: painted.filter((b) => !bodies.has(b.id)).map((b) => b.id),
   };
 }
+/** The one line that moves named parts (`<kind>:<id>`) to a state: the one way a state moves. */
+export const stateCommand = (keys, state = 'built') => `npm run parts -- --state ${keys.map((k) => `${k}=${state}`).join(' ')}`;
 /** The one line that moves the painted bodies still counted a stand-in. */
-export const paintedCommand = (ids) => `npm run parts -- --state ${ids.map((id) => `body:${id}=built`).join(' ')}`;
+export const paintedCommand = (ids) => stateCommand(ids.map((id) => `body:${id}`));
 
 /** One line a part, so that a change of one part is a change of one line. */
 export function serialize(register) {
@@ -604,6 +696,7 @@ function main() {
   const c = register.counts;
   const table = () => {
     console.log(`parts: ${c.parts} parts in ${Object.keys(c.by_kind).length} kinds; by state: ${Object.entries(c.by_state).map(([s, n]) => `${s} ${n}`).join(', ')}; lines kept of parts the sources no longer name: ${c.gone}`);
+    for (const line of ruleLines(register, screensText(root))) console.log(line);
     for (const k of register.kinds) console.log(`parts:   ${k.kind.padEnd(16)} ${k.on ? String(c.by_kind[k.kind] ?? 0).padStart(5) : '    -'}  ${k.on ? k.from : `NOT REGISTERED: ${k.waits}`}`);
     console.log(`parts: by row of the table of ${METHOD_FILE} (the first level's are the parts marked sample, which stand in their own rows too):`);
     for (const r of register.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.name}`);
@@ -637,7 +730,7 @@ function main() {
     const held = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
     const painted = paintedBodies(root);
     const state = new Map((held?.parts ?? []).filter((p) => p.kind === 'body').map((p) => [p.id, p.state]));
-    for (const b of painted) console.log(`parts:   ${(state.get(b.id) ?? 'NO BODY OF THE REGISTER').padEnd(9)} ${b.id}  (${b.where.map((w) => `${w.pack} ${w.form}`).join(', ')})${b.held ? `  HELD: its folder of ${SOURCES_DIR} carries ${HELD_FILE}` : ''}`);
+    for (const b of painted) console.log(`parts:   ${(state.get(b.id) ?? 'NO BODY OF THE REGISTER').padEnd(9)} ${b.id}  (${b.where.map((w) => `${w.pack} ${w.form}`).join(', ')})${b.held ? `  HELD: its folder of ${SOURCES_DIR} carries ${HELD_FILE} with no word ${HELD_UNTIL}` : ''}`);
     const c = comparePainted(held, painted);
     console.log(`parts: bodies a pack of ${PACKS_DIR} paints: ${c.painted.length}; counted a stand-in among them and free to move: ${c.standIn.length}; held a stand-in by another owner's test (tests/world/bodies/big/prepared.test.ts): ${c.held.length}; counted built and painted by no pack: ${c.builtUnpainted.length}; looks that are no body of the register: ${c.unknown.length}`);
     if (c.standIn.length) console.log(`parts: to move them: ${paintedCommand(c.standIn)}`);
@@ -657,6 +750,7 @@ function main() {
     console.log(`parts:   ${'total'.padEnd(16)} ${String(record.register.total).padStart(5)} ${String(record.data.total).padStart(5)}  ${record.register.total === record.data.total ? 'equal' : 'DIFFERS'}`);
     console.log(`parts: by row of the table of ${METHOD_FILE}, the parts of the register in each:`);
     for (const r of record.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.parts ? 'has parts' : 'NO PART '}  ${r.name}`);
+    if (committed !== null) for (const line of ruleLines(JSON.parse(committed), screensText(root))) console.log(line);
     console.log(`parts: by state: ${Object.entries(record.register.byState).map(([s, n]) => `${s} ${n}`).join(', ') || 'none'}; lines kept of parts the data no longer names: ${record.gone.length}`);
     // Said, not failed on (PICK: the gate's step stays the register beside the data; tests/tools/parts-painted.test.ts
     // is what holds a painted body out of the stand-ins, so that a new pack is red in a test and not in the gate's step).

@@ -392,8 +392,8 @@ describe('the painter of a regular painted body', () => {
 
   it('reads from src/data every line the plan gives in prose (DV16, DV31; O173), and the scripts\' copy of them says the same', () => {
     expect([...LINES_IN_DATA, ...LINES_OF_PROSE].sort()).toEqual(Object.keys(kept.values).sort());
-    // TODAY: the lord's six lines (ENEMIES-lords.md l.38, l.43, l.45) stand in the plan's prose alone; the day
-    // the data names one, this goes red and the name is moved to LINES_IN_DATA.
+    // TODAY: no line stands in the plan's prose alone (the lords' six and the crows' three are settings since
+    // DV74, Dec 6, 2026); a line that does goes red here on the day the data names it, and is moved to LINES_IN_DATA.
     for (const name of LINES_OF_PROSE) {
       expect(lineInData(name), `${name} is named by src/data now: move it to LINES_IN_DATA`).toBe(false);
       expect(lineNumber(name), name).toBe(kept.values[name].value);

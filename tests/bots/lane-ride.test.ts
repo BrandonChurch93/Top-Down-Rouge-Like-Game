@@ -4,7 +4,8 @@
 // riders' measure of it: nearly every hit was taken in a lane he had left in its tell and ridden back into
 // while the boss flew down it. Here the same four rides go to the end of that first fight, by the rider's own
 // `decide` in the order `playRun` keeps (bots/play.ts), and every hit of the fight is laid beside the lane its
-// strike was told by. The level's name and the seeds are the finding's own; no number of the game is typed.
+// strike was told by. The level's name and the seeds are the finding's own, but for the fourth seed (the PICK at
+// SEEDS); no number of the game is typed.
 //
 // The same four rides, read a second way (the lead's order of Dec 4, 2026, 8:04 AM MT, "why he stood 360
 // ticks", and his ruling of 8:56 AM MT): on every tick of that fight his goal (goalOf, with the strike steerOf
@@ -28,8 +29,23 @@ import { FIGHT_RIDE_MS, PACK_MS } from './limits';
 
 /** The level of the finding. */
 const LEVEL: LevelId = 'LA7.7';
-/** The seeds of the finding. */
-const SEEDS = [0, 1, 2, 3] as const;
+/**
+ * The seeds of the finding, but for its fourth.
+ * PICK (no line of the plan; the lead's rulings of Dec 6, 2026, 3:48 and 3:59 AM MT: "a seed whose premise
+ * holds, named with its measure; never a weakened expect", and taking out a red seed is never silent): the
+ * finding's seeds are 0 to 3. SEED 3 IS RED UNDER RULE 6 of addendum 036 (the enemies' hand-in 9a23aed0: the
+ * Pack Flanker's line and the director's heading ask the contract's one wayForward). MEASURED on that tree,
+ * Dec 6, 2026, 3:49:52 to 3:52:29 AM MT, with the expects of this file as they stand: seed 3 fails the two
+ * expects of the PREMISE, `expect(fight.flown).toBeGreaterThan(0)` and `expect(fight.locked).toBeGreaterThan(0)`,
+ * each "expected 0 to be greater than 0": no strike of the first fight flew and its ring never locked, since
+ * the fight never began (the enemies' probe, STATED: the rider of seed 3 dies at tick 9,160, run level 12,
+ * before the first boss's warning). The two expects of the RULE (`rodeBack` empty, `past` 0) had nothing to
+ * read on that seed. Seeds 4 to 10 pass all four expects on that tree (the same run), and seeds 3 to 10 pass
+ * them on main 06f459f6 (3:52:38 to 3:55:21 AM MT). Seed 4, the next, stands in the place of 3. Whether seed
+ * 3's fall is the rule's fault or the ride's luck is the enemies builder's to say; if the rule's, the seed
+ * goes back. To undo: 3 for 4.
+ */
+const SEEDS = [0, 1, 2, 4] as const;
 /** The fight of the finding: the level's first. */
 const FIGHT = 0;
 

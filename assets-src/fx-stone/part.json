@@ -1,0 +1,30 @@
+{
+  "part": "fx-stone",
+  "pack": "common",
+  "size": {
+    "px": 326.43,
+    "setting": "w_runestones_radius_L"
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "above-a",
+      "anchor": [
+        338.6,
+        340.7
+      ],
+      "file": "pieces/above-a.png",
+      "from": "original/t1_stones_above.png"
+    },
+    {
+      "name": "above-b",
+      "anchor": [
+        322.5,
+        351.4
+      ],
+      "file": "pieces/above-b.png",
+      "from": "original/t1_stones_above.png"
+    }
+  ]
+}

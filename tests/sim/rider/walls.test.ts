@@ -254,7 +254,13 @@ describe('a body over him at a wall of the map: the shove goes along the wall (a
     expect(way.x).toBeCloseTo(0, 9);
     expect(way.y).toBeCloseTo(-1, 9);
     expect(way.at.x).toBe(-COURT_MOST);
-    while (away(f, e) < REACH - NEAR) tick(f);
+    // The loop is bounded as its fellows are, by the longest way round: it fails by name and never hangs.
+    let ticks = 0;
+    while (away(f, e) < REACH - NEAR) {
+      tick(f);
+      ticks += 1;
+      expect(ticks, 'the ticks of the ride that shoveWay foretells').toBeLessThanOrEqual(CHORD + 1);
+    }
     expect(f.state.rider.pos.x).toBeCloseTo(way.at.x, 9);
     expect(f.state.rider.pos.y).toBeCloseTo(way.at.y, 9);
   });

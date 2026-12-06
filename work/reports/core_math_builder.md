@@ -1,5 +1,257 @@
 # Report of core_math_builder (newest on top)
 
+## T51 HAND-IN, on the merge of the landed main 06f459f6: SOUND 39, 40 and 41 over it; the ten rides of the ticks ridden there (Dec 6, 2026; written 4:04 AM MT)
+
+The order. The lead's landing mail of round T50, 3:29 AM MT: "(1) fetch and MERGE origin main 06f459f6 into
+your branch (never rebase, never force); (2) run your own folder and quick list on the merged tree, alone, with
+its times; ... (3) send ONE sha, the mail beginning "T51 HAND-IN", by 4:45 AM MT." His ruling of 3:36 AM: "NO
+OWNER RUNS THE WHOLE npm test BEFORE HANDING IN ... name the whole run NOT RUN." His word of 2:36 AM: "on my
+landing mail, merge the landed main and ride the ten rides there".
+
+Commits: ced4578d (the merge of origin main 06f459f606e86668a4520d2e1f8d8023a53359e4 into agent/sound 8ca7b8b4,
+no conflict, no file of the sounds moved by it) and this report. src/data/MANIFEST.json is main's, not moved by
+me. No list of the sounds moved; deaf.json unmoved (git status clean after every run).
+
+MEASURED on ced4578d (one chain, alone on this machine, niced; nothing beside it; I worked on nothing while it
+ran), begun 3:39:17 AM:
+- npx tsc --noEmit: 0.
+- The quick list (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts), to 3:46:01 AM: 24 files
+  passed, 238 tests passed, 0 failed, 0 skipped; 391.41 s.
+- npm run build: 0, to 3:46:20 AM.
+- The deep file (SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts), to 4:03:54 AM: 11 passed, 0 failed;
+  1,052.33 s; 64 rides; 1,208 kinds, 786 heard, 422 deaf: the same three numbers as on 8ca7b8b4 before the
+  merge. The quick list's own line: 440 kinds, 305 heard, 135 deaf on 16 rides, the same as before the merge.
+- THE TEN RIDES OF THE TICKS on the landed main (the test's own lines): enemies 412 (Bleed) and 408 (Burn),
+  part 5 and 5, unseen 4 and 4, boss 12 and 12, lords 12 and 12: 886 ticks told as enemyHit, 0 say they are
+  ticks, 886 heard as blows. The key is not on main 06f459f6; the ten rides are green there because no sender
+  marks a tick, as the judge is built (SOUND 38).
+- Free disk after the chain: 6.0 GB.
+
+NOT RUN: npm test whole (the lead's ruling of 3:36 AM). SOUND_REST=1 on the merge (ridden on SOUND 41's green
+tree before the merge, below). SOUND_KEPT=1 (no line and no list moved). The lists' tools.
+
+STATED: the first and the deep rides give the same counts before and after the merge, so I expect the other 48
+levels' rides unmoved too; no run holds that on the merge.
+
+PICKS: 1 new in SOUND 41 (REST_LEVELS, tests/sound/deaf.test.ts l.184); 2 in SOUND 39 (src/sound/budget.ts
+FLOOD_WORDS, src/sound/engine.ts floodHeld). By the grep of the PICK lines of src/sound and tests/sound: 49 on
+this head (47 on 0b282849, 45 on 19b78267).
+
+NOT DONE:
+- The ten rides on a head that holds the key and its three senders: there is none yet (the lead, 2:36 AM: one
+  round together or none). The cast in `isTick` (src/sound/signals.ts) goes when the key is on main.
+- The cue of the Level Up hand (R007): the lead, 2:36 AM, "No Level Up cue yet: Brandon chooses its look first."
+- Standing: O361, the rest of O362 (below), the gate's SOUND_DEEP step, the engine constructed nowhere in src.
+
+## SOUND 41, on agent/sound over SOUND 40: O362, the levels no switch of the sounds rode are ridden under a switch of their own (Dec 6, 2026; written 4:04 AM MT)
+
+The order. The lead, 2:36 and 2:46 AM MT: "take the first OPEN row of the mapper's rev 142 that names a sound
+and needs neither DV71 nor the key, say which in one line to me and to the mapper, and begin it". Named at 2:48
+AM: O362 (work/OWED.md of the mapper's rev 142, 24b2b0f9), the sha by 6:30 AM.
+
+Commits over 0b282849: 480bef7d (RED: 1 of 11 fails by a seam, tsc 0), 8ca7b8b4 (GREEN). tests/sound/deaf.test.ts
+only: no file of src, none of another owner; no list of the sounds moved; deaf.json unmoved.
+
+WHAT IT HOLDS:
+- REST_LEVELS: every level of the data that is neither a land's first nor one the review samples, made from
+  the data's own list of levels (48 of them; a PICK). They ride the same two ways as the deep levels (the
+  knight at the enemies, the knight away) ONLY under SOUND_REST=1, and are judged by the same rule: no kind
+  goes unheard by a word no line names that deaf.json does not list.
+- A test of its own, in every npm test: the three lists (8 first, 24 sampled, 48 others) are every level of
+  the data, 80, none twice: no level is left that no switch rides.
+- The file's print line names which of the three lists were ridden.
+
+MEASURED (each run alone, niced; nothing beside it):
+- RED 480bef7d: `npx vitest run tests/sound/deaf.test.ts`: 1 failed, 10 passed (11); 349.11 s; tsc 0.
+- SOUND_REST=1 on the green tree, 2:55:35 to 3:13:56 AM: 11 passed; 1,098.60 s; 112 rides (16 of the first
+  levels, 96 of the 48 others); 943 kinds, 644 heard, 299 deaf; NO NEW STRANGE WORD; deaf.json unmoved.
+- 8ca7b8b4, one chain 3:14:23 to 3:39:01 AM: tsc 0; the quick list 24 files passed, 238 tests passed, 0
+  failed, 397.07 s; the deep file 11 passed, 64 rides, 1,049.93 s; npm run build 0; free disk 6.0 GB.
+
+WHAT THESE RIDES DO NOT HEAR, said plainly (MEASURED from the test's own lines of that run): of the 96 rides
+of the other levels 94 end by the knight's fall (the 48 at the enemies all; of the 48 away 46, and 2 run the
+whole length). The share of the level's length lived: least 0.011, middle 0.079. The rider carries nothing and
+is not kept alive, so these rides hear the opening of each of the 48 levels and little of what comes after.
+The row is not closed by this rev.
+
+NOT RUN: npm test whole. SOUND_KEPT=1. The lists' tools (SOUND_DEAF_WRITE=1 now rides the other levels too:
+about 18 minutes more of it; not run, no list moved).
+
+PICKS: 1 new, REST_LEVELS (tests/sound/deaf.test.ts l.184; the plan names no levels for the sound's rides,
+game-plan/ENEMIES-behaviours.md l.535 as at DEEP_LEVELS). The easiest to undo: a list and a switch in a test.
+
+NOT DONE (O362's remainder):
+- The 48 other levels by a knight kept alive (RunStart.keptAlive, as KEPT_WAYS rides the sampled levels), so
+  each is heard to its end; and a second seed. STATED cost, from the kept rides' time of an earlier
+  rev (about 45 minutes for 24 rides, this report below): about 90 minutes for 48 rides, under a switch, never
+  in npm test.
+
+## SOUND 40, on the trial head trial/t50 b3531f06: the ticks ridden on a part of a body and on a body that is no target (Dec 6, 2026; written 2:34 AM MT)
+
+The order. The lead, 1:37 AM MT (quoted in the section below); my line in the hand-in of SOUND 39, 2:04 AM MT:
+"NEXT, begun now: a part of a body and a body that is no target, ridden in tests/sound/ticks.ts (tests only)."
+It is SOUND 38's NOT DONE.
+
+Commits over the section below (4c6ac356): 56f259b9 (RED: 1 of 11 fails by two seams, tsc 0), 745564a7
+(GREEN), and this report. tests/sound/ticks.ts and tests/sound/ticks.test.ts only: no file of src, none of
+another owner; src/data/MANIFEST.json not moved; no list of the sounds moved.
+
+WHAT IT HOLDS:
+- A PART ('part'): the enemies' second place of sending (src/sim/enemies/index.ts, damage, isPart). The real
+  loop on the first level of the Chime Caller's own land, the knight carrying nothing and standing, the Caller
+  laid at the middle of the range of the card that plants its staff; a Bleed and a Burn are laid by the
+  weapons' own words on each staff it plants, once, when the staff is a target.
+- NO TARGET ('unseen'): a Burrower on the first level of its own land, in the middle of its dig band; a Bleed
+  and a Burn laid whenever it is a target and has none standing; only the ticks told in a step the body began
+  and ended as no target are counted. There a tick alone lands and a blow misses.
+- The land, the level and the body are found in the catalogue by the body's name; the distances are the
+  cards' own numbers, the length is run_checkpoint_s. The one judge of SOUND 38 now stands over ten rides.
+
+MEASURED (each run alone on this machine, niced; nothing beside it):
+- The rides on 745564a7 (the test's own lines): part, Bleed 1 took hold (1 heard), 5 ticks; part, Burn 1 (1),
+  5 ticks; unseen, Bleed 4 (4), 4 ticks; unseen, Burn 4 (4), 4 ticks; the six rides of SOUND 38 as they were
+  (412, 408, 12, 12, 12, 12). Of the 886 ticks 0 say they are ticks: the key is not on this trial head.
+- RED 56f259b9: `npx vitest run tests/sound/ticks.test.ts`: 1 failed, 10 passed (11); tsc 0.
+- GREEN 745564a7, begun 2:08:41 AM: tsc 0. The quick list, to 2:15:37 AM: 24 files passed, 237 tests passed, 0
+  failed; 402.26 s. npm run build: 0, to 2:15:58 AM. Free disk: 6.0 GB.
+- The deep file (SOUND_DEEP=1), 2:16:13 to 2:33:50 AM: 10 passed, 1,054.71 s; 64 rides; deaf.json not moved.
+
+NOT RUN: npm test whole (the lead's word of 1:37 AM). SOUND_KEPT=1 (no line and no list moved). The lists'
+tools. The contract's 07facf73 and the lords' 7fced692 (below): neither is on this branch.
+
+STATED:
+- The lords' builder, 2:20 AM: the lords' sender carries the key on LORD 52 7fced692 (agent/lords-held, over
+  the contract's 07facf73), 48 of 48 ticks on Vane with kind 'status'. I read the mail; I did not run it.
+- When the key is on some senders and not all, the judge names every ride of the ten whose ticks do not all
+  say so (held on made counts by SOUND 38's tests).
+- A probe after the hand-in, held by no test (a scratch union of c4c46f8b, the contract's 07facf73 and the
+  lords' 7fced692; a local branch, never pushed, deleted), 2:34 to 2:35 AM: tsc 0; tests/sound/ticks.test.ts 1
+  failed, 10 passed: the lords' 24 ticks say they are ticks and are silent, and the judge names the other
+  eight rides (enemies, part, unseen, boss; 862 ticks heard as blows). So a head that holds one sender's key
+  and not the others' is red in that file by its design, until the enemies' and the boss's stand in it too.
+
+PICKS: none new (47 lines stand).
+
+NOT RIDDEN: a part that is the boss's (a second body of a fight's one bar) and a body of the boss's that is no
+target (the unseen leap): both are told by the boss's one sender, which the boss's ride rides on its body.
+
+NOT DONE:
+- The cast in `isTick` (src/sound/signals.ts) goes when the contract's 07facf73 is on main: one line.
+- The cue of the Level Up hand (R007) waits on the thirty settings of DV71 on main and the lead's word.
+- Standing: O361, O362, the gate's SOUND_DEEP step, the engine constructed nowhere in src.
+
+## SOUND 39, on the trial head trial/t50 b3531f06 (which holds main 054cb0ea): a flood of gems is one sound (Dec 6, 2026; written 2:04 AM MT)
+
+The order. The lead, 1:37 AM MT: "name your seat's next row from your own list and begin it at once on the
+trial head trial/t50 b3531f0640d31f2642c75d8a277eb87457a5992a if it touches no file another seat holds ... No
+whole npm test by you: the round's whole test runs on four readers' machines." My line, 1:37 AM MT: "a flood of
+gems is one sound" (game-plan/SOUND.md l.170), which the budget of SOUND 36 left unheld; its ONE sha by 2:45 AM.
+
+Commits over the section below (19b78267): 8ea12ca9 (the merge of trial/t50 b3531f06; a merge, no rebase, no
+force), 993c6078 (RED: 7 of 38 fail by a seam, tsc 0), 7e18efcf (GREEN), and this report. Files:
+src/sound/budget.ts, src/sound/engine.ts, tests/sound/budget.test.ts. No file of another owner;
+src/data/MANIFEST.json not moved; no list of the sounds moved; no number typed.
+
+WHAT IT HOLDS:
+- THE FLOOD IS KNOWN (budget.ts, `flood` of CueFacts): the one row of the list whose name holds the plan's own
+  words "flood of gems" (P003, "A flood of gems arrives at once", game-plan/sound/cues.tsv l.1181). No id typed.
+- THE RULE (engine.ts, `underFlood`): for as long as a voice of the flood sounds, a gem tick (P001, P002)
+  starts no voice. When the flood has played out, is cut or is taken, the ticks sound again; of two floods the
+  ticks wait for the last. A tick that sounds when the flood comes sounds on. No other sound is held by it.
+- WHERE IT IS HELD: by a budget that hands the gem ticks a second (`gemTicksPerS`), the other half of the
+  plan's sentence; a budget without it, and the engine with no budget, hold no flood, as before.
+- Seven tests (tests/sound/budget.test.ts, "a flood of gems is one sound"), each on the made budget of that
+  file and the made context; the row, the rule, its end, two floods, the tick that sounds on, the two budgets.
+
+MEASURED (each run alone on this machine, niced; nothing beside it; one log, /tmp/s39-checks.log):
+- RED 993c6078: `npx vitest run tests/sound/budget.test.ts`: 7 failed, 31 passed (38); tsc 0.
+- GREEN 7e18efcf, begun 1:38:50 AM: tsc 0. The quick list (`npx vitest run tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts`), to 1:45:43 AM: 24 files passed, 237 tests passed, 0
+  failed; 400.18 s. The test's own line: "the flood of gems: P003; the gem ticks it holds: P001 P002".
+- The deep file (`SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts`), to 2:03:16 AM: 10 passed, 1,051.83 s;
+  64 rides; deaf.json not moved (git status clean after it).
+- npm run build: 0, to 2:03:39 AM. Free disk after it: 6.0 GB.
+- The ticks of SOUND 38 on this trial head: 868 ticks, 0 say they are ticks (the key is not in T50).
+- PICK lines of src/sound and tests/sound, by one grep at both revs: 45 at 19b78267, 47 at 7e18efcf.
+
+NOT RUN: npm test whole (the lead's word of 1:37 AM). SOUND_KEPT=1 (no line and no list moved). The lists'
+tools. No sound was played and no call made: the budget is 0.
+
+UNKNOWN: how many ticks a flood silences on a real run. The engine is constructed nowhere in src (the app's
+row), the flood's file is not made, so its length is not known, and no ride of mine plays voices by the clock.
+
+STATED:
+- A probe not yet in this report and held by no test: a scratch union of f10c5b6e, DV70 846db94d, the
+  enemies' 749ade51 and the contract's c5486939 (a local branch, never pushed, deleted), 11:46 to 11:53 PM Dec
+  5: tsc 0, the quick list 24 files, 225 tests passed, tests/sound/glamour.test.ts green among them.
+- The contract's builder, 1:57 AM: the key stands as `kind?: 'status'` on enemyHit on agent/contract-t51
+  07facf73; the three senders are asked to send it in T51. I read the mail; I did not run that rev.
+- A slip of mine: my four mails to the contract's builder and the three senders were stamped 1:38 AM; the
+  clock read 1:36. Told to the lead in my mail of 1:37 AM.
+
+PICKS (2 new, both marked in the code):
+- src/sound/budget.ts (FLOOD_WORDS): the flood is the row whose name holds the plan's words, not a typed id
+  and not its lines of the pairing (a horn, a boss's death, a level cleared), which other rows share.
+- src/sound/engine.ts (underFlood): a flood lasts as long as a voice of its own cue sounds; a tick already
+  sounding sounds on; held only where the budget hands the gem ticks a second. To undo: one line.
+
+NOT DONE:
+- The cast in `isTick` (src/sound/signals.ts) goes when the contract's 07facf73 is on main: one line.
+- SOUND 38's: a part of a body and a body that is no target are not ridden in tests/sound/ticks.ts. Next.
+- The cue of the Level Up hand (R007) waits on the thirty settings of DV71 on main and the lead's word.
+- Standing: O361, O362, the gate's SOUND_DEEP step, the engine constructed nowhere in src.
+
+## SOUND 38, on main 054cb0ea: the ticks of a Bleed and of a Burn ridden through the three senders of enemyHit, one judge over all (Dec 6, 2026; written 12:52 AM MT)
+
+The order. The lead, 12:21 AM MT: "begin now the first item of your own NOT DONE list that needs no T50 on
+main, red first where a test can hold it, and tell me in one line which it is and when its ONE sha comes. The
+budget stays 0 credits and no call is made." My line, 12:22 AM MT: SOUND 37's NOT DONE, second line ("A Bleed
+and the other statuses that pay by ticks are not ridden here").
+
+Commits over the section below (f10c5b6e): b795dc45 (RED: 4 of 11 fail by the judge's seam), a349ccda (GREEN),
+and this report. tests/sound only: no file of src, none of another owner; src/data/MANIFEST.json not moved.
+
+WHAT IT HOLDS:
+- THE RIDES (tests/sound/ticks.ts, new). The real loop, the knight carrying no weapon, a Bleed and a Burn laid
+  by the weapons' own words (addBleed, addBurn), through each sender of enemyHit: the enemies' (every common
+  body of the first level, one checkpoint long), the boss's (the first fight of a middle boss in the data, its
+  body in its fight), the lords' (the first lord at his lock, by the lords' own union-ride). A tick is known
+  as the Bleed's or the Burn's by the weapon it names. The sound hears each ride's events as it hears a run's.
+- THE JUDGE (tickFaults). Over all the rides together it names: a ride that tells no tick; a status that never
+  took hold, or whose taking hold is not heard; a tick that says it is a tick and is heard as a hit; a hit that
+  does not say so and is heard as none; and, once any tick says so, every sender and status whose ticks do not
+  all say so. Five tests hold it on made counts; one test holds the six rides to it and tells their counts.
+- So when the key lands (the lead's yes of 10:05 PM), a sender or a status that forgets it is named.
+
+MEASURED (each run alone on this machine, niced; nothing beside it):
+- The rides on a349ccda (the test's own lines): enemies, Bleed 42 took hold (42 heard), 412 ticks; enemies,
+  Burn 42 (42), 408 ticks; boss, Bleed 1 (1), 12; boss, Burn 1 (1), 12; lords, Bleed 1 (1), 12; lords, Burn
+  1 (1), 12. Of the 868 ticks 0 say they are ticks and all are heard as blows.
+- RED b795dc45: `npx vitest run tests/sound/ticks.test.ts`: 4 failed, 7 passed (11); tsc 0.
+- GREEN a349ccda: tsc 0. The quick list (`npx vitest run tests/sound tests/engine-math.test.ts
+  tests/no-clock.test.ts`), 12:25:25 to 12:32:38 AM: 24 files passed, 230 tests passed, 0 failed; 422.81 s.
+- The deep file (`SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts`), to 12:50:53 AM: 10 passed,
+  1,093.62 s; 64 rides; deaf.json not moved.
+- npm run build: 0.
+
+NOT RUN: npm test whole on this rev (no file of src moved since the whole run on 3da5914c, which SOUND 37
+names; I said so to the lead before I began). SOUND_KEPT=1 (no line and no list moved). The lists' tools.
+
+STATED (a probe of mine, held by no test; the edit was never committed and is taken out):
+- With the boss's sender alone made to copy the request's `kind` onto its event (one line in
+  src/sim/boss/index.ts, emitHit, on my disk only), the ride's 24 ticks of the boss said they were ticks and
+  were silent, and the judge named the four other rides (enemies 412 and 408, lords 12 and 12). So the reader
+  of SOUND 37 reads the real sender's word, and the judge has teeth on the real rides.
+
+PICKS: none new; 47 stand.
+
+NOT DONE:
+- A part of a body (the enemies' second place of sending, EnemyForm 'part') and a tick on a body that is no
+  target are not ridden.
+- The key itself: the contract's and the three senders'.
+- The Level Up hand's cue timed to the entrance (addendum 037, rule 15): second round.
+- O361, O362, the gate's SOUND_DEEP step, the engine made nowhere in src: as they stood.
+
 ## SOUND 37, on main 054cb0ea (the stick round landed), for T50: no sound for a tick of damage, the sound's side of it (Dec 5, 2026; written 11:45 PM MT)
 
 The order. game-plan/SOUND.md l.166: "a status sound only when the status takes hold; no sound for a tick of
