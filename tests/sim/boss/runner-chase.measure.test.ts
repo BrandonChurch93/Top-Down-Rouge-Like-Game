@@ -40,23 +40,26 @@
  * does not catch it, no kinder chase of this start does. To undo: the one function `chase`.
  *
  * WHAT IS COUNTED, a ride: the tick the fight began and the rider's level then; how it ended (killed, got
- * away, or the cap of steps); its length; the share of its health the Runner had left on the last tick it
+ * away, or the cap of steps); its length, from the tick the frame names the fight to the tick it no longer
+ * does (its warning, its entry and its leaving stand in it); how much of the escape bar ran in it, by the
+ * role's own word of it (BossFight.escapeLeft); the share of its health the Runner had left on the last tick it
  * stood; how far the rider stood from it (the middle of the fight's ticks and the nearest); the hits the
  * rider took in the fight, the health they took in his whole healths, and the lowest share of his health.
  *
  * No number of the game is typed.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { levelFactsOf, weaponIdsByName } from '../../../bots/command';
-import { readCardScore, readRecipes } from '../../../bots/plan';
+import { BUILD_FILE, MODEL_FILE, SYSTEMS_FILE, readCardScore, readRecipes } from '../../../bots/plan';
 import { decide, makeMind } from '../../../bots/policy';
 import { riderStart } from '../../../bots/riders';
 import { hypot } from '../../../src/core/math';
 import { levels } from '../../../src/data/index';
-import { STEER_GRID, firstRideStart } from '../../../src/sim/contract/index';
+import { STEER_GRID, buildData, firstRideStart } from '../../../src/sim/contract/index';
 import { buildModules, createSim, ticksOf } from '../../../src/sim/index';
 import type { InputBody, LevelId, RunStart, State } from '../../../src/sim/index';
-import { buildText, data, modelText, systemsText } from '../../bots/files';
 
 /** The levels asked for: nothing (the file is skipped), `all`, `stronger`, or levels' ids. */
 const ASKED = (process.env['RUNNER_CHASE'] ?? '').split(',').map((s) => s.trim()).filter((s) => s !== '');
@@ -67,6 +70,27 @@ const ASKED = (process.env['RUNNER_CHASE'] ?? '').split(',').map((s) => s.trim()
 // (LA8.7) 263 s of the machine with two more runs of this file beside it. No number of the game.
 const LEVEL_MS = 1_800_000;
 vi.setConfig({ testTimeout: LEVEL_MS });
+
+// THE CAP of a ride, in lengths of its level: a count of the test's own, as the bed's rides have it
+// (tests/sim/integration/bed.ts, CAP_STEPS). A ride that comes to it is said, "the cap of steps".
+const CAP_LENGTHS = 2;
+
+const data = buildData();
+
+/**
+ * The plan's files the riders' mind is made of, by the riders' own names of them (bots/plan.ts: all three of
+ * game-plan/). They are read on the first ride and never before: a skipped measure opens no file at all
+ * (tests/bots/files.ts reads a file of research/ on import, which no sparse clone holds: J2's red of Dec 6,
+ * 2026, 10:37 AM MT; so that file is not imported here).
+ */
+let read: { score: ReturnType<typeof readCardScore>['value']; recipes: ReturnType<typeof readRecipes>['value'] } | null = null;
+function plan() {
+  if (read === null) {
+    const text = (file: string): string => readFileSync(join(__dirname, '..', '..', '..', file), 'utf8');
+    read = { score: readCardScore(text(MODEL_FILE)).value, recipes: readRecipes(text(SYSTEMS_FILE), text(BUILD_FILE), weaponIdsByName(data)).value };
+  }
+  return read;
+}
 
 /** The role's word in a level's fight. */
 const RUNNER = 'Runner';
@@ -115,6 +139,9 @@ interface Ride {
   from: number;
   level: number;
   ticks: number;
+  /** The escape bar: the ticks it held when the role first said it, and the ticks it ran in the fight. */
+  bar: number;
+  ran: number;
   /** The share of its health the Runner had on the last tick it stood. */
   left: number;
   /** How far the rider's middle stood from the Runner's, a tick of the fight each. */
@@ -126,17 +153,15 @@ interface Ride {
   steps: number;
 }
 
-const score = readCardScore(modelText).value;
-const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
-
 /** One ride of a level by a seed and a rider, to the end of the Runner's fight. */
 function ride(want: Want, seed: number, who: RiderName): Ride {
   const begin: RunStart = { ...riderStart('all', { level: want.level, view: firstRideStart(data).view, modelWay: false, data }), keptAlive: true };
   const sim = createSim(structuredClone(begin), seed, 'computer', buildModules());
   const state = sim.state;
-  const mind = makeMind({ data, seed, score, recipes, modelWay: false, lord: levelFactsOf(want.level, data).lord });
-  const cap = (1 + 1) * ticksOf(sim.data.level(want.level).lengthS);
-  const out: Ride = { ended: 'not met', from: -1, level: 0, ticks: 0, left: 1, apart: [], hits: 0, took: 0, low: 1, steps: 0 };
+  const mind = makeMind({ data, seed, ...plan(), modelWay: false, lord: levelFactsOf(want.level, data).lord });
+  const cap = CAP_LENGTHS * ticksOf(sim.data.level(want.level).lengthS);
+  const out: Ride = { ended: 'not met', from: -1, level: 0, ticks: 0, bar: 0, ran: 0, left: 1, apart: [], hits: 0, took: 0, low: 1, steps: 0 };
+  let barWas: number | undefined;
   for (; out.steps < cap && state.run.end === null; out.steps++) {
     const body = who === 'chases' ? quarry(state, want.fight) : undefined;
     const events = sim.step((body !== undefined ? chase(state, body) : null) ?? decide(state, mind)).events;
@@ -158,6 +183,13 @@ function ride(want: Want, seed: number, who: RiderName): Ride {
     }
     if (!stands) break;
     out.ticks += 1;
+    // The escape bar as the role says it (BossFight.escapeLeft, the ticks left by the role's own clock).
+    const barNow = fight.escapeLeft;
+    if (barNow !== undefined) {
+      if (barWas === undefined) out.bar = barNow;
+      else if (barNow < barWas) out.ran += barWas - barNow;
+      barWas = barNow;
+    }
     out.low = Math.min(out.low, state.rider.hp / state.rider.maxHp);
     const now = state.enemies.find((e) => e.id === fight.enemyId && !e.gone);
     if (now !== undefined && fight.stage === 'fight') {
@@ -186,7 +218,7 @@ describe.runIf(ASKED.length > 0)('a measure: the Runner before the plan\'s all-u
           const began = Date.now();
           const r = ride(want, seed, who);
           console.info(
-            `MEASURE-RUNNER ${want.level}${want.strong ? ' stronger' : ' plain'} | seed ${seed} | ${who} | ${r.ended} | fight from tick ${r.from} (rider level ${r.level}), ${(r.ticks / data.stepHz).toFixed(1)} s | ` +
+            `MEASURE-RUNNER ${want.level}${want.strong ? ' stronger' : ' plain'} | seed ${seed} | ${who} | ${r.ended} | fight from tick ${r.from} (rider level ${r.level}), ${(r.ticks / data.stepHz).toFixed(1)} s, its bar ran ${(r.ran / data.stepHz).toFixed(1)} s of ${(r.bar / data.stepHz).toFixed(1)} s | ` +
               `health left ${share(r.left)} | apart middle ${middle(r.apart).toFixed(2)} L, nearest ${Math.min(...r.apart).toFixed(2)} L | hits ${r.hits}, took ${r.took.toFixed(2)} healths, lowest ${share(r.low)} | ` +
               `${r.steps} steps, ${((Date.now() - began) / 1000).toFixed(0)} s of the machine`,
           );
