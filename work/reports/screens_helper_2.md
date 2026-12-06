@@ -6,6 +6,68 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53, the Level Up moment: the hand's parts by shares alone (Dec 6, 2026, 10:32 AM MT)
+
+The lead's first row of 10:15 AM MT (addendum 037's second round): "THE CARDS' RISE, THE TOOLS' FADE, THE
+CHOICE'S PULSE AND FALL as ONE pure function in a file of your own, src/ui/binders/hand-parts.ts". Branch
+`agent/screens-2-hand-parts`, cut from 86aeb23b (the head the lead holds as received), so that it carries no
+red test of the Defeat rows. Red first: 985db0da (9 of 10 failed against a function that gave the hand back).
+Files: `src/ui/binders/hand-parts.ts` (new), `tests/ui/binders/hand-parts.test.ts` (new), this file. No line
+of level_up.ts, core.ts, flow.ts, compose.ts or bound.ts.
+
+WHAT IT IS. `handParts(elements, shares, steady = false)` gives the hand of one frame: `elements` the hand as
+the hand's binder laid it, `shares` the `cards`, `tools` and `swap` of the schedule's frame (a `HandParts` of
+src/ui/hand-moment.ts is given as it is; null or absent is no frame). It changes nothing it is given: what a
+share moves is a copy, every other element is the one it was, and with every share whole (or no frame) it
+gives back the very list, so the hand at rest is the binder's hand to the pixel. It imports two types and
+nothing else: no clock, no file of the data, no file of the app.
+- a card's `light`: none, the card is not there (`hidden`); else it is drawn so much fainter.
+- a card's `rise`: from a quarter of its own height under its rest up to it, fast then settling, gaining light.
+- a card's `pulse`: its frame stands out about its own middle and comes back, alike on every side, at most a
+  twenty-fifth of its shorter side; what stands on the card keeps its pixels.
+- a card's `fall`: a quarter of its own height down, slow then fast, losing light; at the whole not there.
+- `tools`: the light of every tool and of what lies beside it and is named by it (its helper line); place and
+  size as laid.
+- `swap`: through its first half the cards laid go out, from its half on they come in; `laysNew(shares)`
+  says which hand the one who lays it lays on that frame (the cards before, or the new hand's).
+- `handCards(elements)`, `handTools(elements)`: the cards and the tools it finds, for the wiring and the tests.
+
+HOW TO CALL IT (the apps builder's one line): `const drawn = handParts(laid, ui.handMoment?.parts, steady)`,
+with `steady` true where Flashing is reduced or off; in a swap lay `handMoment.before` while
+`laysNew(parts)` is false and the open hand's cards from then on. Draw `drawn`; a part that is not there
+takes no press, so the controls of a frame are those of `drawn`.
+
+PICKS (5; each in the file's head with its rule of 037):
+- H1 (rule 11): a rise begins a quarter of the card's height under its rest, and the card is as faint as its
+  rise is short (the schedule says it whole in light from its first step; laid whole it would start with a jump).
+- H2 (rule 12): a fall is a quarter of the card's height, losing light, so nothing is left to vanish at its end.
+- H3 (rule 12): a pulse is the FRAME standing out by a twenty-fifth of the shorter side; the content does not
+  grow (the composer scales no element).
+- H4 (rule 13; the schedule's P16): every swap is the old cards out over its first half and the new in over
+  its second, by light alone; in a chain the pulse and the fall play under the going out.
+- H5 (the lead, "a share of none, the part is not there"): a card the schedule says nothing of is not there.
+Two more picks of the file's form, no look:
+- THE PATH. src/ui/bound.ts takes every file of src/ui/binders/ as a binder, so the file at the lead's path
+  exports `screens = []` and a `bind` that binds nothing. The other way is `src/ui/binders/g2/hand-parts.ts`.
+- THE TYPE. The apps builder's src/ui/hand-moment.ts (agent/screens-t53 91e2808a, his RED rev) is not on this
+  head, so the file says the four names of a card's shares and the three of the frame itself (`CardShare`,
+  `HandShares`); his `HandParts` is one of them name for name, and a name that moves no longer compiles at
+  his call. When his file stands on my head the two interfaces become one import of his.
+
+MEASURED on the rev's tree: `npx vitest run tests/ui/binders/hand-parts.test.ts` 1 file, 12 passed, 0 failed
+(192 hands: the 96 carried files as carried and as bound over a live ride); tsc 0; `npm run build` 0;
+plan-values --check 0. `npx vitest run tests/ui/binders` 81 files, 688 passed, 0 failed, 5 expected fail,
+2 skipped, MEASURED one line of the test file earlier (a type's name in a helper of the test, which tsc
+faulted; the file was run again after it). NOT RUN: the whole `npm test` (the disk rule).
+
+NOT DONE:
+- No picture: the function is called by nothing yet (the wiring is the apps builder's), so no still and no
+  sheet of a rise, a pulse or a fall exists. The looks of H1 to H4 are figures until the page plays them.
+- A pick step's caption (it says a helper's words and is named by no tool) stands as laid while the tools fade.
+- The layouts of 037 (round tools with a badge and a cap) are not on this head: the tools are found by
+  `kind: tool` and what lies beside one by its name, which those files must keep for this to find them.
+- No test holds my two interfaces against the schedule's own (src/app/hand-moment/parts.ts is not on this head).
+
 ### G2 T53 (3): the peak's cards clear of the chest (Dec 6, 2026, 9:49 AM MT)
 
 The lead's row (3) of 8:38 and 8:45 AM MT. Head f17c7d28 over 1b7b35df and the Pause line 817b4f72. Files:
