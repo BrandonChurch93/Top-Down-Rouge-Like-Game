@@ -9,12 +9,11 @@
 // sides that are the mark's own outline too. An eighth of a pixel there is a whole column of pixels where a
 // line lies along the pixels (a lane straight up or straight across).
 //
-// THE RULE HELD HERE: a wall that cuts a mark's far end moves nothing of the mark on the ground's side. Away
-// from the wall's face, a pixel's middle that the whole mark's line does not paint, the cut mark's line does
-// not paint either: of the second listing (`line`), and of the first listing's parts at full strength and
-// its wash. Where every piece of the cut is a rectangle (a lane straight up or across, a wall straight
-// across it) the two are the same pixel for pixel; where the cut leaves slanting pieces a pixel may be LOST
-// beside a sharp corner of one (hole.ts, `lapped`: no corner moves further than `lapMost` laps), never gained.
+// THE RULE HELD HERE: a wall that cuts a mark's far end moves nothing of the mark on the ground's side. Clear
+// of the wall's face (`CLEAR_PX` pixels: the lap reaches into the wall there, and the cut's own pieces stand
+// beside it) the cut mark's line and the whole mark's line are the same, pixel middle for pixel middle: of
+// the second listing (`line`), and of the first listing's parts at full strength and its wash; a lane
+// straight down or across the pixels and one aslant, a wall straight across it and a ring wall's round face.
 //
 // The places, sizes and pixels here are the test's own and reach no picture of the game.
 import { describe, expect, it, vi } from 'vitest';
@@ -98,17 +97,21 @@ interface Tale { gained: number; lost: number; far: number; read: number; whole:
 function tale(whole: readonly Part[], cut: readonly Part[], px: number, clear: (x: number, y: number, by: number) => boolean): Tale {
   const a = reader(whole);
   const b = reader(cut);
-  // About all the whole lays: a part reaches no further from its place than its two sizes together.
+  // About all the whole lays: a straight part's own corners, a round one's whole circle.
   let x0 = Infinity;
   let x1 = -Infinity;
   let y0 = Infinity;
   let y1 = -Infinity;
   for (const p of whole) {
-    const far = (Math.abs(p.sx) + Math.abs(p.sy)) * px + ABOUT_PX;
-    x0 = Math.min(x0, Math.floor(p.x * px - far));
-    x1 = Math.max(x1, Math.ceil(p.x * px + far));
-    y0 = Math.min(y0, Math.floor(p.y * px - far));
-    y1 = Math.max(y1, Math.ceil(p.y * px + far));
+    const straight = p.shape === 'box' || p.shape === 'tri';
+    const c = Math.abs(Math.cos(p.rot));
+    const s = Math.abs(Math.sin(p.rot));
+    const wide = (straight ? (Math.abs(p.sx) * c + Math.abs(p.sy) * s) / 2 : Math.max(Math.abs(p.sx), Math.abs(p.sy))) * px + ABOUT_PX;
+    const high = (straight ? (Math.abs(p.sx) * s + Math.abs(p.sy) * c) / 2 : Math.max(Math.abs(p.sx), Math.abs(p.sy))) * px + ABOUT_PX;
+    x0 = Math.min(x0, Math.floor(p.x * px - wide));
+    x1 = Math.max(x1, Math.ceil(p.x * px + wide));
+    y0 = Math.min(y0, Math.floor(p.y * px - high));
+    y1 = Math.max(y1, Math.ceil(p.y * px + high));
   }
   const out: Tale = { gained: 0, lost: 0, far: 0, read: 0, whole: 0 };
   for (let j = y0; j < y1; j++) {
@@ -186,10 +189,9 @@ describe('a wall that cuts a lane\'s far end moves nothing of its lines on the g
 
   const SLANTS = { 'a lane aslant, a wall straight across it': { turn: 0.36, ring: false }, 'a lane straight down the pixels, a ring wall\'s round face across it': { turn: Math.PI / 2, ring: true }, 'a lane aslant, a ring wall\'s round face across it': { turn: 2.2, ring: true } } as const;
   for (const [name, { turn, ring }] of Object.entries(SLANTS)) {
-    it(`${name}: no pixel of the line is gained, and a lost one has the line on a pixel beside it`, () => {
+    it(`${name}: the line is the whole line's, pixel for pixel, clear of the face`, () => {
       const faults: string[] = [];
       let read = 0;
-      let lost = 0;
       for (const px of PIXELS) {
         for (let k = 0; k < OFFSETS; k++) {
           const it0 = lane(px, (k + FIRST_OFF) / OFFSETS, turn);
@@ -199,14 +201,11 @@ describe('a wall that cuts a lane\'s far end moves nothing of its lines on the g
           expect(cutLine, 'the wall cuts the line').not.toEqual(wholeLine);
           const t = tale(wholeLine, cutLine, px, wall.clear);
           read += t.whole;
-          lost += t.lost;
-          if (t.gained > 0 || t.far > 0) faults.push(`${px.toFixed(2)} px an L, ${k} aside: ${t.gained} px gained, ${t.lost} lost (${t.far} with no line beside), of ${t.whole}`);
+          if (t.gained > 0 || t.lost > 0) faults.push(`${px.toFixed(2)} px an L, ${k} aside: ${t.gained} px gained, ${t.lost} lost (${t.far} with no line beside), of ${t.whole}`);
         }
       }
       expect(read).toBeGreaterThan(0);
       expect(faults).toEqual([]);
-      // The lost are few: under one in a hundred of the whole line's pixels.
-      expect(lost * 100).toBeLessThan(read);
     });
   }
 });
