@@ -163,7 +163,7 @@ rides one commit over the merge and moves no other file. `src/data/MANIFEST.json
 - Both send through J's `sayKeyedBeat` alone; no `ctx.emit`, no body, no number typed (by search).
 - ONE THING NOT HELD BY A TEST, STATED by reading: `rollStands` is false for a new roll in its tell while a
   ring of the roll before it still stood; the old roll's `end` would then never be said. It cannot happen
-  on the role as it is, by a search of `src/sim/boss/bombardier*.ts` at 12:40 PM MT: one place lays a roll
+  on the role as it is, by a search of `src/sim/boss/bombardier*.ts` at 12:39 PM MT: one place lays a roll
   (`startRoll`, from the loop's `case 'roll'` alone), and the roll's strike lasts to the last end of its
   rings (`own.until = max(..., lastEnd(own, 'roll'))`), so the loop begins no tell before the burst is over;
   the burst stands one tick (his probe, 618 to 619). No signature lays a roll of its own.
