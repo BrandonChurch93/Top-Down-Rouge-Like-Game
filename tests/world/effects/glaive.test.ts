@@ -363,7 +363,8 @@ describe('the trace on the way out (the lead, 5:22 AM MT: "each stroke a sliver 
     expect(whole[1]!.wide).toBeGreaterThan(whole[0]!.wide);
     expect(whole[1]!.long).toBeGreaterThan(whole[0]!.long);
     // tick by tick, no step: a sliver is a little smaller every tick, never a rank at once
-    for (const age of [AGE - 2, AGE - 1, AGE + 1, AGE + 2]) check(age);
+    // (the ticks at which every sliver still seen was drawn on the lane, as at AGE)
+    for (const age of [AGE - 1, AGE + 1, AGE + 2, AGE + 3]) check(age);
     // at the tick before it is gone the oldest is at the pick's share, to within one tick's part
     const last = share(GLAIVE.traceTicks - 1);
     expect(last).toBeGreaterThan(GLAIVE.traceTail);

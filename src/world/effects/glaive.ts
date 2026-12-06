@@ -69,6 +69,12 @@ export const GLAIVE = {
   traceL: 0.1,
   /** The share of a sliver its pale heart is, in width and in length: the deep blue stands all round it. */
   traceCore: 0.5,
+  /**
+   * RULED by the lead on the sliver's sheet (Dec 6, 2026, 5:47 AM MT: "the newest whole, the oldest at half its length and half its breadth, even
+   * steps between"): the share of its length and of its breadth a sliver is left at the tick it is gone. It shrinks about its middle, a tick's
+   * part every tick from the tick it was drawn whole, so no sliver steps down a rank at once.
+   */
+  traceTail: 1 / 2,
   /** The ticks between two chips shed on the way back. */
   chipEvery: 3,
   /** The ticks a chip lasts: it falls to the ground, then thins. */
@@ -147,7 +153,9 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
           // a stroke is laid no farther back than the knight: the glaive did not fly from behind him
           if (cos * (g0[0] - kx) + sin * (g0[1] - ky) < 0) continue;
           const p0 = drawnAt(g0[0], g0[1]), p1 = drawnAt(g1[0], g1[1]);
-          const long = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+          // a wake that dies: whole while it is drawn, then shorter and thinner by even parts to the pick's share at the tick it is gone
+          const small = 1 - (1 - GLAIVE.traceTail) * (old / GLAIVE.traceTicks);
+          const long = Math.hypot(p1.x - p0.x, p1.y - p0.y) * small;
           if (!(long > 0)) continue;
           const rot = Math.atan2(p1.y - p0.y, p1.x - p0.x);
           const mx = (p0.x + p1.x) / 2, my = (p0.y + p1.y) / 2;
@@ -155,7 +163,7 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
           // a sliver: two unit triangles base to base at its middle, one pointing the way it flew and one back (pointed at both ends, widest at its middle)
           const ux = Math.cos(rot), uy = Math.sin(rot);
           for (const [share, colour] of [[1, GLAIVE_CUT.deep], [GLAIVE.traceCore, GLAIVE_CUT.pale]] as const) {
-            const half = (long * share) / 2, wide = GLAIVE.traceL * share;
+            const half = (long * share) / 2, wide = GLAIVE.traceL * small * share;
             sink.add('tri', mx + (ux * half) / 2, my + (uy * half) / 2, half, wide, rot, colour, alpha);
             sink.add('tri', mx - (ux * half) / 2, my - (uy * half) / 2, half, wide, rot + Math.PI, colour, alpha);
           }
