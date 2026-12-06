@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hudOverGround, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -2406,6 +2406,8 @@ export const enemies: EnemiesModule = {
         ...(hit.smite === true ? { smite: true } : {}), ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
         ...(hit.source === undefined ? {} : { source: hit.source }),
         ...fromOf(hit),
+        // T51 (events.ts, enemyHit.kind; SOUND.md l.166): a tick of a status says so, by the contract's one reading.
+        ...hitKindTold(hit),
       });
       return { dealt: landed, killed: false };
     }
@@ -2450,6 +2452,9 @@ export const enemies: EnemiesModule = {
       // weapon of the rider dealt says so on the event as on the request; absent when the request has none.
       ...(hit.source === undefined ? {} : { source: hit.source }),
       ...fromOf(hit),
+      // T51 (events.ts, enemyHit.kind; SOUND.md l.166, "no sound for a tick of damage"): the request's kind is
+      // told only where it says 'status', by the contract's one reading; absent on every blow.
+      ...hitKindTold(hit),
     });
     const killed = e.hp <= 0;
     if (killed) enemies.kill(state, ctx, e.id, hit.weapon);
