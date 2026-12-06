@@ -21,6 +21,15 @@ const WORK = join(ROOT, 'out/work/kit-vitest');
 const MIRRORED = ['icon.step_right'];
 /** The pieces that are a box of the picture Brandon picked for Defeat (pieces/make.py, `cut`), by the name they are bound to. */
 const CUT = ['art.defeat.knight', 'art.defeat.knight.sword'];
+/** KIT 70. The soft matte of the Defeat cuts: the share of a cut's shorter side over which it fades to nothing at
+ * each of its four sides (the lead's rule of Dec 6, 2026, 8:51 AM MT: "no straight edge of its own ground shows: the
+ * cut fades to nothing at its four sides (a soft matte of the same picture, nothing painted, no take), by at least
+ * an eighth of its shorter side"; his YES of 9:58 AM MT: "THE MATTE AS ORDERED: YES"). */
+const MATTE_SHARE = 1 / 8;
+/** The alpha of a px that is whole, its place among a px's bytes, and the bytes of a px (RGBA). */
+const WHOLE_ALPHA = 255;
+const ALPHA_AT = 3;
+const PX_BYTES = 4;
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 /**
  * The two icons of the lesson of the ride with a mouse, by the name the record's layouts give them, each with
@@ -559,7 +568,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     }
   });
 
-  it('holds the Defeat art as two cuts of the picture Brandon picked, pixel for pixel, registered not approved, asked by the placeholder\'s name', () => {
+  it('holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, faded to nothing at their four sides, registered not approved, asked by the placeholder\'s name', () => {
     const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece: string; take: string; take_from?: string; status: string }>;
     const asks = asksOf(ROOT);
     // Every name of the Defeat art STOOD_FOR gives is one of the two, and each is asked by Defeat alone: by the placeholder's name or by the part itself.
@@ -601,11 +610,26 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
         let unlike = 0;
         for (let y = 0; y < cut.height; y++) for (let x = 0; x < cut.width; x++) {
           const i = (y * cut.width + x) * 4, j = ((y0 + y) * picked.width + x0 + x) * 4;
-          if (cut.data[i] !== picked.data[j] || cut.data[i + 1] !== picked.data[j + 1] || cut.data[i + 2] !== picked.data[j + 2] || cut.data[i + 3] !== 255) unlike += 1;
+          if (cut.data[i] !== picked.data[j] || cut.data[i + 1] !== picked.data[j + 1] || cut.data[i + 2] !== picked.data[j + 2]) unlike += 1;
         }
         if (unlike === 0) places.push(`${x0},${y0}`);
       }
       expect(places.length, `${name}: the places of the picked picture it is a box of`).toBe(1);
+      // The matte: the alpha alone. Nothing at the outermost px of the four sides; whole nowhere nearer a side than
+      // the share of the shorter side, and whole everywhere farther in; and it never falls on the way in.
+      const alpha = (x: number, y: number): number => cut.data[(y * cut.width + x) * PX_BYTES + ALPHA_AT]!;
+      const band = Math.ceil(Math.min(cut.width, cut.height) * MATTE_SHARE);
+      const faults = { edge: 0, soon: 0, late: 0, falls: 0 };
+      for (let y = 0; y < cut.height; y++) for (let x = 0; x < cut.width; x++) {
+        const side = Math.min(x, y, cut.width - 1 - x, cut.height - 1 - y);
+        if (side === 0 && alpha(x, y) !== 0) faults.edge += 1;
+        if (side < band && alpha(x, y) === WHOLE_ALPHA) faults.soon += 1;
+        if (side >= band && alpha(x, y) !== WHOLE_ALPHA) faults.late += 1;
+        // One px farther in from the nearer side of the two it stands between, along its row and along its column.
+        const inX = x < cut.width / 2 ? x + 1 : x - 1, inY = y < cut.height / 2 ? y + 1 : y - 1;
+        if (alpha(inX, y) < alpha(x, y) || alpha(x, inY) < alpha(x, y)) faults.falls += 1;
+      }
+      expect(faults, `${name}: px with ink at an edge, whole nearer a side than ${band} px, not whole farther in, falling on the way in`).toEqual({ edge: 0, soon: 0, late: 0, falls: 0 });
     }
     // The two are one knight: the same left edge, top and width; the one without the sword is the shorter.
     const [knight, sword] = [register.parts['art.defeat.knight']!, register.parts['art.defeat.knight.sword']!];
