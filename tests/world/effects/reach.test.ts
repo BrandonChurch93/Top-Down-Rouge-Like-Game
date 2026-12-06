@@ -214,12 +214,17 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
     // once the point is out, the band is as long as the hit: the lane and its round end
     expect(lanceOutL(item({ ...LANE, t: 1 }))).toBeCloseTo(laneLength + LANE.size * LANCE.cap, 12);
   });
+  it('stands at the fill\'s own strength (the lead\'s ruling of Dec 6, 2026, 12:03 PM MT: on the palest paving the band at three quarters is "NOT found by my eye ... SO ... REACH.band 1 (the fill s own strength), one setting, inside the bound")', () => {
+    expect(REACH.band).toBe(1);
+    expect(stacked(run(band, item({ ...LANE, state: 'live', t: 1 }), 211).shapes)).toBeCloseTo(REACH.alpha, 12);
+  });
   it('is never stronger than the Greatsword\'s fill, and whole from the first live step', () => {
     expect(REACH.band).toBeLessThanOrEqual(1);
     for (const t of [0, 0.5, 1]) {
       const a = stacked(run(band, item({ ...LANE, state: 'live', t }), 200 + t * 11).shapes);
       expect(a).toBeCloseTo(REACH.alpha * REACH.band, 12);
-      expect(a).toBeLessThanOrEqual(REACH.alpha);
+      // To the last place of the test's own sum of the layers (twelve products): at the fill's own strength the sum reads 0.3200000000000004.
+      expect(a).toBeLessThanOrEqual(REACH.alpha + 1e-12);
     }
   });
   it('held after the last live step: it fades evenly over the steps the scene keeps the lane, and is gone after the last of them', () => {

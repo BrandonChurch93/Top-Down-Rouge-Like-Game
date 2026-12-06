@@ -41,8 +41,12 @@ export const REACH = {
   softR: 0.12,
   /** The two sides: each layer is the wedge narrowed by this angle and turned, evenly from this angle one way to this angle the other; so each side comes up over twice this angle, inside the rules' wedge. */
   softRad: 0.06,
-  /** The Lance's band at its strongest, as a share of the fill's strength (the ruling: "no stronger than the Greatsword's fill"). */
-  band: 0.75,
+  /**
+   * The Lance's band at its strongest, as a share of the fill's strength (the ruling: "no stronger than the Greatsword's fill"). RULED Dec 6, 2026,
+   * 12:03 PM MT on the build's sheet and films: at three quarters the band is found on the darkest floor and "NOT found by my eye" on the palest
+   * paving, "SO ... REACH.band 1 (the fill s own strength), one setting, inside the bound, no rule moved". Before: 0.75 (my pick).
+   */
+  band: 1,
   /** The band's layers. */
   bandLayers: 12,
   /** The band's two sides and its far end: the layers go evenly from the lane's whole width down to this share less of it, and each is shorter at the far end by the same share of the lane's half width. */
