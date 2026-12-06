@@ -109,6 +109,6 @@ describe('the event enemyHit: `kind` says a tick of a status, and nothing on a b
     const { kind: _gone, ...plain } = event;
     void _gone;
     expect(hitKindStrays(plain)).toBe(false);
-    expect(hitKindStrays({ type: 'enemySpawned', id: event.id, body: 'none', form: 'regular', pos: event.pos, tick: event.tick })).toBe(false);
+    expect(hitKindStrays({ type: 'enemySpawned', id: event.id, body: 'none', form: 'regular', pos: event.pos })).toBe(false);
   });
 });

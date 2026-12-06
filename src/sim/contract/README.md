@@ -1151,3 +1151,12 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - The sentence over `flown` (`types.ts`) says it now in so many words: the way from the mouth to the FIRST end of the piece laid on that tick (the place of `prev`), nought on the tick of the release, whose piece runs from the mouth; the line's length less the last step on the last tick. It is the count the scene kept in the word's place (`src/scenes/level/shot-flights.ts`), which adds the share of the tick's piece for the head in a picture.
 - Who owes `mouth` and `flown`: a travelling shot alone. A mark on the ground with a clock (a thrown or a rolling keg) owes neither.
 - Words alone: no type moved and `shotStrays` is as it was. Held by `tests/sim/contract/shot-mouth-flown.test.ts` (6 tests; red first: 1 of 6).
+
+### T51: the event `enemyHit` says `kind: 'status'` on a tick of a status (Dec 6, 2026, 1:49 AM MT; the lead's yes of Dec 5, 10:05 PM MT to the sound builder's ask, its order to build of Dec 6, 1:48 AM MT)
+
+- The fault a player meets: the sound gave a hit cue for every tick of a Bleed or a Burn, since the event did not tell a tick from a blow (game-plan/SOUND.md l.166: "no sound for a tick of damage").
+- THE KEY (`events.ts`): `kind?: 'status'` on the event `enemyHit`: the request's own word (`EnemyHit.kind`), copied by whoever lands the hit only where it says 'status', absent on every blow. Logged, not hashed: no state and no stored ride moves.
+- THE ONE READING (`hits.ts`): `hitKindTold(hit)` gives `{ kind: 'status' }` or nothing; every sender spreads it into its event (`...hitKindTold(hit)`) and writes the key in no other way.
+- `hitKindStrays(event)` (`hits.ts`): an `enemyHit` that carries the key with anything but 'status'. A row of the bed's `eventFaults`.
+- Who: the three senders copy it, each in its own rev: the enemies (`src/sim/enemies/index.ts`, the two places of `damage`), the boss (`src/sim/boss/index.ts`), the lords (`src/sim/boss/lords/frame.ts`). The sound reads it (`src/sound/signals.ts`); its `tests/sound/ticks.test.ts` is green only with all three senders in one round (the sound builder's word, STATED).
+- Held by `tests/sim/contract/enemy-hit-kind.test.ts` (6 tests; red first: 5 of 6 and tsc 7 lines).
