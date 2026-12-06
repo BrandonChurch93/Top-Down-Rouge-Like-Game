@@ -25,7 +25,7 @@ import type { Point } from './turned-kit';
 /** The test's own patience, not a number of the game: a screen's files are composed four times for each turned element. */
 const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
 /** The elements of the carried files that carry a turn and have children (tests/ui/turned-pieces.test.ts holds the whole count). */
-const GROUPS = 134;
+const GROUPS = 146;
 const aboutOf = (item: Item): Point | undefined => (item as { about?: Point }).about;
 const turnOf = (item: Item): number | undefined => (item as { turn?: number }).turn;
 

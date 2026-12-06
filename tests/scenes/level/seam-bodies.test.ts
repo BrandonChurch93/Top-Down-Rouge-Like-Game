@@ -12,6 +12,7 @@ import { BodyMoments, FIGHT_FORMS, deadBodyListedS, deadBodyListedTicks, deadFig
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
+import { measuresTop } from '../../../src/scenes/level/measure';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
@@ -227,7 +228,8 @@ describe('the moment of a body on the scene\'s item', () => {
   it('lists a dead body for a painter, where it died, for the death\'s time and no longer, with no mark and no burst of the scene\'s over it', () => {
     const asked: DrawItem[] = [];
     paintBodies((item, s) => {
-      asked.push({ ...(item as DrawItem) });
+      // What the list hands the painter: a body's top is measured with a sink of its own, with a body that is not the state's (measure.ts, measuresTop).
+      if (!measuresTop(s)) asked.push({ ...(item as DrawItem) });
       s.picture('test/body', item.x, item.y, item.size, item.size, 0, 0xffffff, 1);
     });
     const run = madeRun();
