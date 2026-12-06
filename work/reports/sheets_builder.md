@@ -12,6 +12,190 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE PICTURE MEMORY AT THE CLOSER VIEW: THE GROUND LOOKS' CAP, NOT THE WORDS (the lead's mails of 7:06, 7:09 and 7:33 PM MT, Dec 5; the prober's of 7:13 PM; written 08:18 PM MT, clock read; 4045 working minutes since 12:53 AM Dec 3; df 1551 MB)
+
+Nothing of mine is changed and nothing is built: the file is the scene builder's. No tracked file was edited. NOT RUN: npm test, tsc, the gate (no code of mine moved). Every figure below is MEASURED by my own probe on the page unless it says STATED; by the lead's rule a builder's probe is STATED until a test holds it, so the test named at the end is the first thing to build. Browser of every count: Chromium 156.0.8078.48 (/opt/pplx-chromium/chrome), software drawing. The page: the built review copy (VITE_REVIEW_COPY=1, npm run build, EXIT 0) of trial/t49c c95ca204 (the tree main bb9f84f1 landed), seed 20261202, level 1, the riders' test rider (bots.playRun), opened as the prober opens it (his mail of 7:13 PM), ridden to step 18200 (5:00) with a draw every 20 steps.
+
+### The answer in five lines
+
+1. MODULE: `src/scenes/level/view.ts` (the scene builder's), `groundOf`, l.780: `ground.cap = new AlphaFilter({ alpha: groundShownAt(), resolution: 'inherit', antialias: 'inherit' })`, put on the ground looks' layer at l.788 (`ground.box.filters = [ground.cap]`). The ground looks are `GROUND_SHAPE_LOOKS` (kinds.ts l.1253): mutation_fire, censer, mutation_holy, mutation_blight. On level 1 it is the censer's ring.
+2. CAUSE: a filter makes the engine draw the layer first into a texture of its own pool (pixi.js 8.23.0, `filters/FilterSystem.mjs` l.362, `TexturePool.getOptimalTexture`), whose two sides are each the next power of two over the layer's rectangle on the screen (`TexturePool.getOptimalSize` l.201 to 212; the screen's side where that is smaller). The pool keeps one texture for every pair of sides ever asked for. At 1.00 the censer's rectangle on the iPad is 275 to 412 px a side: always the 512x512. At 0.75 the same ring is drawn a third larger, 513 to 537 px, so it falls in the 1024 class until the view has eased to about 0.78; and where the rectangle is cut by the layer's edge, one side falls back under 512 and a 1024x512 or a 512x1024 is made for a single draw.
+3. STEPS: on the iPad the 1024x1024 is made at step 1140 (the first censer) and drawn into until step 5980; the 512x512 from step 1160 to the end; the 1024x512 at step 2540 (one draw); the 512x1024 at steps 3600 to 7420 (three draws).
+4. NEVER FREED WITHIN THE RIDE: the pool's textures are made with `autoGarbageCollect: false` (`TexturePool.createTexture` l.91), so the engine's own sweep never takes them; they go only at `TexturePool.clear()`, which the app calls at a turn of the holding (`spillAll`, src/ui/paint.ts l.315, called at l.424, 448 and 1080: a ride's start and end). `spillWords` (cap `IDLE_WORDS_BYTES`) lets go only what the library marked as a word's. The count: 0 of them given back by 5:00; the 1024x1024 had stood unused for 12,220 steps (about 260 s of the ride's wall time).
+5. THE STENCIL RIDES ALONG: each of those textures that is drawn into with a mask gets a stencil buffer of its own size, 4 bytes a pixel. On the iPad at 0.75 the 1024x1024 and the 512x1024 hold one each (6.3 MB); at 1.00 only the 512x512 does. Textures +8.4 MB and stencil buffers +6.3 MB = the whole +14.7 MB the iPad holds at 0.75 over 1.00, to the tenth.
+
+### The words are refuted (the lead's guess of 7:06 PM and the rider field builder's of 7:09 PM)
+
+- By reading: the only `new Text` of the game is in src/ui/paint.ts; the scene's damage numbers are "digits of seven strokes drawn by code (no typeface...)" (src/scenes/level/standins.ts l.38), not words; an edge marker's size is `mw * lay.pxPerUnit` (src/ui/edge-marker.ts, `place`), only its place reads the view; so no word's size follows the view's zoom.
+- By the count on the iPad, the same ride at the same drawing rate: textures given a size over the ride 454 at 0.75 against 447 at 1.00 (the 7 more are the cap's 3 and 4 small ones); words' textures (of no ledger row, with bytes) 61 holding 9.0 MB at 0.75 against 60 holding 9.0 MB at 1.00 at 5:00; at both views they swing between 0.7 and 9.0 MB as the app spills them.
+- The prober's 17.5 MB against 5.9 MB "of no ledger row" was the cap's textures counted in that heap (they have no row either) plus two rides read at different points of the words' spill. His "512x512 never at 100" does not hold by his own log of the ride at 100 (one 512x512 made).
+
+### The tables (the picture mailed: `Dusk Knight - the textures the page draws into at the closer view, by window - 2400x1464.png`; a JPEG copy is not committed, the picture is of a probe)
+
+By window (every row a ride to step 18200):
+
+| window | view | a draw every | draws with a censer on the ground | of them drawn into one of these | textures drawn into, 256 px a side or more (size: draws, first to last step, the rectangle drawn in it, px) | held at 5:00 | given back | their MB | the count's peak, MB |
+|---|---|---|---|---|---|---|---|---|---|
+| wide 1920x1080 | 0.75 | 20 steps | 869 | 866 | 512x512: 844, 840 to 18180, 258-436 x 258-436<br>512x256: 1, 13140 to 13140, 257-257 x 256-256<br>256x256: 21, 13380 to 18200, 238-255 x 237-256 | 3 | 0 | 1.8 | 181.9 |
+| wide 1920x1080 | 1.00 | 20 steps | 860 | 854 | 256x256: 80, 1020 to 18200, 223-253 x 223-253<br>512x512: 774, 1040 to 18160, 259-328 x 259-328 | 2 | 0 | 1.3 | 184.2 |
+| iPad 2048x1536 | 0.75 | 20 steps | 854 | 853 | 1024x1024: 73, 1140 to 5980, 513-537 x 513-537<br>512x512: 776, 1160 to 18200, 285-512 x 286-512<br>1024x512: 1, 2540 to 2540, 513-513 x 512-512<br>512x1024: 3, 3600 to 7420, 497-512 x 513-521 | 4 | 0 | 9.4 | 201.8 |
+| iPad 2048x1536 | 1.00 | 20 steps | 854 | 849 | 512x512: 849, 1140 to 18200, 275-404 x 275-412 | 1 | 0 | 1.0 | 187.1 |
+| upright phone 1179x2556 | 0.75 | 20 steps | 860 | 857 | 512x512: 822, 1020 to 18200, 284-512 x 284-512<br>1024x1024: 34, 1640 to 4540, 513-525 x 513-525<br>512x1024: 1, 4780 to 4780, 512-512 x 513-513 | 3 | 0 | 7.3 | 193.1 |
+| sideways phone 2556x1179 | 0.75 | 20 steps | 865 | 865 | 512x512: 835, 920 to 18200, 280-512 x 281-512<br>1024x1024: 30, 2080 to 4780, 513-525 x 513-526 | 2 | 0 | 5.2 | 191.8 |
+
+The same rides at 5:00, the closer view against 1.00:
+
+| window | what stands at 5:00 (step 18200) | at 0.75 | at 1.00 | 0.75 over 1.00 |
+|---|---|---|---|---|
+| iPad 2048x1536 | textures made over the ride / given back | 454 / 209 | 447 / 204 | 7 / 5 |
+| iPad 2048x1536 | words' textures held (of no ledger row, with bytes) | 61 textures, 9.0 MB | 60 textures, 9.0 MB |  |
+| iPad 2048x1536 | textures drawn into, 256 px a side or more (the ground looks' cap) | 4: 1024x1024, 512x512, 1024x512, 512x1024 = 9.4 MB | 1: 512x512 = 1.0 MB | +8.4 MB |
+| iPad 2048x1536 | stencil buffers, 256 px a side or more (4 bytes a pixel) | 512x512, 1024x1024, 512x1024 = 7.3 MB | 512x512 = 1.0 MB | +6.3 MB |
+| iPad 2048x1536 | the count's held / peak, MB | 201.8 / 201.8 | 187.1 / 187.1 | +14.7 / +14.7 MB |
+| wide 1920x1080 | textures made over the ride / given back | 301 / 43 | 303 / 41 | -2 / 2 |
+| wide 1920x1080 | words' textures held (of no ledger row, with bytes) | 76 textures, 4.7 MB | 81 textures, 7.2 MB |  |
+| wide 1920x1080 | textures drawn into, 256 px a side or more (the ground looks' cap) | 3: 512x512, 512x256, 256x256 = 1.8 MB | 2: 256x256, 512x512 = 1.3 MB | +0.5 MB |
+| wide 1920x1080 | stencil buffers, 256 px a side or more (4 bytes a pixel) | 512x512 = 1.0 MB | 512x512, 256x256 = 1.3 MB | -0.3 MB |
+| wide 1920x1080 | the count's held / peak, MB | 181.9 / 181.9 | 184.2 / 184.2 | -2.3 / -2.3 MB |
+
+### Whose file, the test first, the cure, and what it should save
+
+- OWNER: the scene builder (src/scenes/level/view.ts and its src/scenes/level/dev/ground-cap.mjs). src/ui/paint.ts (the screens app builder's) needs no change. No inner name of the engine is reached into. I built nothing: none of it is mine.
+- FAILING TEST FIRST: in ground-cap.mjs (the measure that already rides the real rules to the tick with the most ground kinds), and as a row at 0.75 in K1's played check: on a ride whose view eases from `field_zoom_start` (read by name) to 1, the page holds at most ONE texture drawn into for the ground layer, and it is no larger than the layer's greatest rectangle rounded up one step. Red today: the iPad at 0.75 holds 4 (9.4 MB) with 7.3 MB of stencil buffers.
+- THE CURE, MY PICK: the ground layer is drawn into one texture the scene itself owns, sized to the layer's rectangle in steps (not to powers of two), grown when the rectangle grows, destroyed when no ground look stands and at the scene's reset, and shown through one sprite at `groundShownAt()`. The plan's cap (game-plan/BALANCE-weapons.md l.1211, `weapon_ground_alpha_max`: ground effects "never draw above this opacity anywhere") is held exactly as today, because the layer is still flattened before it is shown; ground-cap.mjs's reading of every pixel is its proof.
+- NOT PICKED: the cap's texture at half resolution (a picture made smaller to fit; the two limits forbid it); `filterArea` = the whole screen (one size only, but 12.6 MB and as much stencil on the iPad at all times); a call of `TexturePool.clear()` from the scene whenever the size class falls (it empties the words' pool too, which is paint.ts's to rule).
+- SAVING at 0.75, level 1 to 5:00, STATED from the measures above (held today, to what one texture in steps of 64 px over the greatest rectangle seen would hold):
+  - iPad: textures 9.4 MB and stencil 7.3 MB = 16.7 MB, to about 2.6 MB (a 576x576 and its stencil): about 14 MB, of the +14.7 MB the closer view costs there.
+  - upright phone: textures 7.3 MB to about 1.2 MB: about 6 MB (its stencil buffers were not counted: that ride ran before the buffers' hook).
+  - sideways phone: textures 5.2 MB to about 1.2 MB: about 4 MB (its buffers at the end hold a 512x512 only, none for the 1024x1024).
+  - wide: textures 1.8 MB to about 0.8 MB: about 1 MB.
+  - at 1.00: under 1 MB (the 512x512 for a rectangle of at most 412 px).
+- AGAINST THE PLAYED ROWS the prober measured at 0.75 (wide 111.9 of 106.4; iPad 127.5 of 112.2; upright 121.5 of 117.5; sideways 123.0 of 114.5): the iPad (+15.3) and the upright phone (+4.0) would come under (STATED). The sideways phone (+8.5) would come down by about 4 only: the rest is NOT FOUND, my ride there stops at 5:00 and has no twin at 1.00. The wide window is not this fault: at 5:00 my wide ride holds 181.9 MB at 0.75 against 184.2 MB at 1.00, because the words' textures stood at 4.7 MB in the one and 7.2 MB in the other; its failing row reads to me as the words' swing (STATED, one pair of rides), and the wide's played row itself may sit at a low point of that swing. That is K1's to look at.
+- A RISK AT EITHER VIEW, UNKNOWN in size: with more ground looks at once (mutation_fire, mutation_holy, mutation_blight on later levels) the layer's rectangle walks through every size class up to the screen (iPad 2048x1536 = 12.6 MB and as much stencil), and every class it passed is kept to the ride's end. Levels 2 to 10 were not ridden by me.
+
+### NOT DONE, NOT RUN
+
+- No 1.00 ride of the two phones; no level but level 1; no ride past 5:00 (step 18200); no ride with a draw at every step (mine draw every 20 steps, so the words made are fewer than in play; the cap's sizes do not depend on it, a draw that is not made asks the pool for nothing).
+- npm test, tsc, npm run build of my branch: not run, nothing of mine changed. The tree is back on agent/world-sheets-t49 f691cdc0, clean; the probe's dist/ (the review build of c95ca204) is deleted.
+- Disk: 679 MB after the fetch of c95ca204 (it brought a 307 MB pack); 863 MB of node_modules/.vitest-cache not read since Dec 4, 2:00 PM MT deleted (a node cache; today's 318 MB kept): 1,549 MB; 1,551 MB at this writing with dist/ gone.
+
+### The scratch pack of the two bosses still to paint (MEASURED 4:3x PM MT, Dec 5, on f691cdc0, in memory, nothing written; kept here so that it is not only in a note of mine)
+
+- Fox Plunder-Rider group 12,189,696 B (108 frames; my estimate was 12.5 MB). Powder-Badger group 10,092,544 B (84 frames; estimate 10.0 MB).
+- Land 1 whole 174,849,168 B to 197,131,408 B; frames 1,930 to 2,122; sheets 26 to 28; the base unchanged at 29,985,936 B. buildAll with the two parts taken off the passed list, 227.9 s, 0 faults, 0 warnings.
+
+### The probe (not in the tree: it is a count, no test; /tmp/t49q/hunt.mjs, run as `SHOWCASE_BROWSER=/opt/pplx-chromium/chrome node hunt.mjs <window> <review row: 1 = 0.75, 3 = 1.00> <last step> <a draw every N steps> <out.json>` from the repo with dist/ = the review build)
+
+```js
+// A probe (no test): which textures the page draws INTO (render targets) on a ride, their sizes, the rectangle drawn
+// in them, what is bound while they are drawn, when each is made and given back, beside the count of the rules'
+// ground shapes at the same draw. After the prober's held.mjs (7:13 PM MT, Dec 5). node hunt.mjs <window> <row> <last step> [draw every]
+import { readFileSync, writeFileSync } from 'node:fs';
+const R = '/home/user/workspace/dusk-knight/';
+const { launch, serveDist } = await import(R + 'tools/browser.mjs');
+const { at, config } = await import(R + 'tools/lib.mjs');
+const { TALLY_SCRIPT, mb } = await import(R + 'src/app/doorways/picture-memory.mjs');
+const name = process.argv[2]; const zoomRow = Number(process.argv[3]); const until = Number(process.argv[4] ?? 300); const every = Number(process.argv[5] ?? 60);
+const out = process.argv[6] ?? `/tmp/t49q/hunt-${name}-${zoomRow}.json`;
+const cfg = config(); const win = cfg.windows[name];
+const HOOK = `(() => {
+  const P = WebGL2RenderingContext.prototype;
+  const H = window.__hunt = { made: [], gone: [], use: {}, frame: 0 };
+  window.__lookAt = -1;
+  let n = 0; const ids = new WeakMap(); const info = new Map();
+  const st = { fb: null, unit: 0, bound: new Map() }; const fbTex = new WeakMap();
+  const wrap = (k, f) => { const o = P[k]; P[k] = function (...a) { try { f.call(this, a); } catch (e) { H.error = String(e); } return o.apply(this, a); }; };
+  wrap('activeTexture', function (a) { st.unit = a[0]; });
+  wrap('bindTexture', function (a) { if (a[0] === this.TEXTURE_2D) { st.bound.set(st.unit, a[1]); const i = a[1] && info.get(ids.get(a[1])); if (i) i.last = performance.now(); } });
+  wrap('bindFramebuffer', function (a) { if (a[0] !== this.READ_FRAMEBUFFER) st.fb = a[1]; });
+  wrap('framebufferTexture2D', function (a) { if (st.fb && a[1] === this.COLOR_ATTACHMENT0) fbTex.set(st.fb, a[3]); });
+  const size = (gl, a, w, h, kind) => {
+    const t = st.bound.get(st.unit); if (!t) return;
+    let id = ids.get(t); if (id === undefined) { id = ++n; ids.set(t, id); }
+    const was = info.get(id);
+    if (was && was.w === w && was.h === h) return;
+    const i = { id, w, h, kind, step: window.__lookAt, frame: H.frame, last: performance.now() };
+    info.set(id, i); H.made.push({ id, w, h, kind, step: i.step });
+  };
+  wrap('texImage2D', function (a) { if (a[0] !== this.TEXTURE_2D || a[1] !== 0) return; if (a.length >= 9) size(this, a, a[3], a[4], a[8] == null ? 'empty' : 'bytes'); else { const s = a[5]; size(this, a, s.width ?? s.videoWidth, s.height ?? s.videoHeight, s && s.constructor ? s.constructor.name : 'source'); } });
+  wrap('texStorage2D', function (a) { if (a[0] === this.TEXTURE_2D) size(this, a, a[3], a[4], 'storage'); });
+  wrap('deleteTexture', function (a) { const id = a[0] && ids.get(a[0]); const i = id && info.get(id); if (i) { H.gone.push({ id, w: i.w, h: i.h, kind: i.kind, madeStep: i.step, step: window.__lookAt, idleMs: Math.round(performance.now() - i.last) }); info.delete(id); } });
+  let view = null;
+  wrap('viewport', function (a) { view = a[2] + 'x' + a[3]; });
+  const drawn = function () {
+    if (!st.fb) return; const t = fbTex.get(st.fb); const i = t && info.get(ids.get(t)); if (!i) return;
+    i.last = performance.now();
+    const key = i.w + 'x' + i.h; const u = H.use[key] ??= { frames: 0, lastFrame: -1, firstStep: window.__lookAt, lastStep: 0, draws: 0, views: {}, from: {}, ids: {} };
+    if (u.lastFrame !== H.frame) { u.lastFrame = H.frame; u.frames += 1; u.views[view] = (u.views[view] ?? 0) + 1; }
+    u.lastStep = window.__lookAt; u.draws += 1; u.ids[i.id] = 1;
+    for (const b of st.bound.values()) { const s = b && info.get(ids.get(b)); if (s) { const k = s.w + 'x' + s.h + ' ' + s.kind; u.from[k] = (u.from[k] ?? 0) + 1; } }
+  };
+  for (const k of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements']) wrap(k, drawn);
+  const rbs = new Map(); let rb = null;
+  wrap('bindRenderbuffer', function (a) { rb = a[1]; });
+  wrap('renderbufferStorage', function (a) { if (rb) rbs.set(rb, { w: a[2], h: a[3], samples: 1, step: window.__lookAt }); });
+  wrap('renderbufferStorageMultisample', function (a) { if (rb) rbs.set(rb, { w: a[3], h: a[4], samples: Math.max(1, a[1]), step: window.__lookAt }); });
+  wrap('deleteRenderbuffer', function (a) { rbs.delete(a[0]); });
+  H.buffers = () => { const m = {}; for (const i of rbs.values()) { const k = i.w + 'x' + i.h + ' s' + i.samples; m[k] = (m[k] ?? 0) + 1; } return m; };
+  H.held = () => { const m = {}; for (const i of info.values()) { const k = i.w + 'x' + i.h + ' ' + i.kind; m[k] = (m[k] ?? 0) + 1; } return m; };
+})();`;
+const site = await serveDist(); const { browser } = await launch({});
+const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+await context.addInitScript(TALLY_SCRIPT);
+await context.addInitScript(HOOK);
+const page = await context.newPage();
+await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+await page.evaluate(async () => { await window.showcase.ready; });
+await page.evaluate(async () => { const g = window.game; g.openScreen('title', 'first_ride'); for (let i = 0; i < 4; i++) await g.draw(); });
+const r = await page.evaluate(async (ids) => { const g = window.game; for (const id of ids) { g.pressControl(id); for (let i = 0; i < 4; i++) await g.draw(); } const r = g.replay(); return { seed: r.seed, start: r.start }; }, [`review.field_zoom.${zoomRow}`, 'menu.title.ride']);
+console.log(`hunt ${name} row ${zoomRow}: fieldZoomStart ${r.start.fieldZoomStart}, seed ${r.seed}, browser ${browser.version()}`);
+const { BOTS, windowStart } = await import(R + 'tools/lib/judged-ride.mjs');
+const { openRules } = await import(R + 'tools/lib/replay-run.mjs');
+const rules = await openRules(); const bots = await rules.load(BOTS); const { sim, data } = rules;
+const io = { read: (f) => readFileSync(at(f), 'utf8') };
+const score = bots.readCardScore(io.read(bots.MODEL_FILE)).value;
+const recipes = bots.readRecipes(io.read(bots.SYSTEMS_FILE), io.read(bots.BUILD_FILE), bots.weaponIdsByName(data)).value;
+const wstart = await windowStart(rules, cfg, name);
+const made = await page.evaluate(() => { const r = window.game.replay(); return { seed: r.seed, start: r.start, capRow: r.capRow, buildCommit: r.buildCommit }; });
+const level = made.start.level;
+const barView = bots.barViewOf(wstart.hudTop, data, level, wstart.viewOfKind);
+const run = sim.createSim(structuredClone(made.start), made.seed, made.capRow, sim.buildModules(), { data, buildCommit: made.buildCommit ?? '' });
+const mind = bots.makeMind({ data, seed: made.seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(level, data).lord });
+const tellr = barView.teller();
+const replay = bots.playRun(run, mind, { data, aliveAtS: [], ...(tellr ? { tell: tellr } : {}) }).replay;
+console.log(`hunt ${name}: ridden under the rules: ${replay.steps} steps, ends ${replay.end?.route}`);
+await rules.close();
+await page.evaluate((inputs) => { window.game.queueInputs(inputs); window.__lookAt = 0; }, replay.inputs);
+const GROUND = ['mutation_fire', 'censer', 'mutation_holy', 'mutation_blight'];
+const rows = []; const t0 = Date.now();
+for (let step = 0; step < until;) {
+  const to = Math.min(until, step + 600);
+  const got = await page.evaluate(async ({ to, every, GROUND }) => {
+    const g = window.game; const H = window.__hunt; const seen = []; const usedBefore = {}; for (const [k, u] of Object.entries(H.use)) usedBefore[k] = u.frames;
+    let ground = 0, frames = 0, zoomLo = 9, zoomHi = 0; const weapons = {};
+    while (window.__lookAt < to) {
+      const n = Math.min(every, to - window.__lookAt); g.advance(n); window.__lookAt += n; H.frame += 1; await g.draw(); frames += 1;
+      const s = g.state(); const gs = s.shapes.filter((x) => GROUND.includes(x.weapon)); if (gs.length > 0) ground += 1; for (const x of gs) weapons[x.weapon] = (weapons[x.weapon] ?? 0) + 1;
+      zoomLo = Math.min(zoomLo, s.view.zoom); zoomHi = Math.max(zoomHi, s.view.zoom);
+    }
+    const used = {}; for (const [k, u] of Object.entries(H.use)) { const d = u.frames - (usedBefore[k] ?? 0); if (d > 0) used[k] = d; }
+    const p = window.__pictureMemory; const s = g.state();
+    return { step: window.__lookAt, frames, framesWithGroundShapes: ground, groundShapes: weapons, zoom: [zoomLo, zoomHi], viewW: s.view.w, used, held: H.held(), live: p.liveBytes, peak: p.peakBytes, screen: g.screen()?.id + '/' + g.screen()?.moment, level: s.xp.level };
+  }, { to, every, GROUND });
+  got.wallS = Math.round((Date.now() - t0) / 1000);
+  rows.push(got); step = to;
+  const own = Object.entries(got.held).filter(([k]) => / (empty|storage)$/.test(k)).map(([k, c]) => `${k} x${c}`).join(', ');
+  console.log(`step ${got.step} (${got.wallS} s): zoom ${got.zoom.map((z) => z.toFixed(3)).join('..')}; draws ${got.frames}, with ground shapes ${got.framesWithGroundShapes} ${JSON.stringify(got.groundShapes)}; drawn into: ${JSON.stringify(got.used)}; held, drawn into or empty: ${own}; live ${mb(got.live)} peak ${mb(got.peak)}; ${got.screen}`);
+}
+const end = await page.evaluate(() => { const H = window.__hunt; return { made: H.made, gone: H.gone, use: H.use, held: H.held(), buffers: H.buffers(), tally: { live: window.__pictureMemory.liveBytes, peak: window.__pictureMemory.peakBytes, textures: window.__pictureMemory.textures, buffers: window.__pictureMemory.buffers }, error: H.error ?? null }; });
+writeFileSync(out, JSON.stringify({ name, zoomRow, start: r.start, seed: r.seed, browser: browser.version(), every, rows, ...end }, null, 1));
+console.log(`use: ${JSON.stringify(end.use)}`);
+console.log(`buffers: ${JSON.stringify(end.buffers)}`);
+console.log(`error: ${end.error}`);
+await browser.close(); await site.close?.();
+process.exit(0);
+```
+
 ## T49: THE WHOLE RUN ON THE CHILD f691cdc0, AND THREE ANSWERS BY READING (written 04:32 PM MT, Dec 5, 2026; 3819 working minutes; df 1079 MB)
 
 **The whole run on the child, MEASURED.** `nice -n 15 npm test` on f691cdc05fff531a40fd8acc9cbcecb7153b24d0, alone on the machine, 3:26 to 4:32 PM MT, 3,914.49 s. Files: 1,378; 1,377 passed, 1 failed. Tests: 22,405 passed, 1 failed, 101 skipped, 6 expected fail, 15 todo (22,528). The one red: `tests/doorways/picture-forecast.test.ts` l.201, 1 test, the prober's (his cure 55a21855 rides the trial). In it `held.test.ts` 34.5 s and `passed.test.ts` 36.1 s (limit 300,000 ms), `outline-judge.test.ts` 17 of 17 with its file on disk, `assets-rows.test.ts` 3 of 3. The line "NOT RUN on the child: the whole npm test" of the section below is overtaken by this. The lead took the sha for T49 at 3:31 PM MT.
