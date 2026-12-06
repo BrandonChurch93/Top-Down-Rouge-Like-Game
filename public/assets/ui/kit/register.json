@@ -979,6 +979,7 @@
         29
       ],
       "status": "not approved",
+      "words_tall": 2,
       "rim": "kit/bar.escape.track.rim.png",
       "well_under": "kit/bar.escape.track.well.under.png",
       "under": 2,
