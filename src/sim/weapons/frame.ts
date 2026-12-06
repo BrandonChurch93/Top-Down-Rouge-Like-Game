@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { firstHit, fliersSolids, LAID_STATUSES, leftOf, SHOWN_STATUSES, solidsOf } from '../contract/index';
+import { firstHit, fliersSolids, LAID_STATUSES, leftOf, SHOWN_STATUSES, solidsOf, wayForward } from '../contract/index';
 import type {
   AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, Solid, SolidHit, State, Tick, Vec,
   WeaponBeat, WeaponShape,
@@ -250,6 +250,23 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
 }
 
 /**
+ * A SHOW OF ONE STEP (src/sim/contract/types.ts, WeaponShape.show; the lead's rulings of Dec 6, 2026, 2:10
+ * and 2:34 AM MT): the picture of a thing that happened on this tick (a burst, a thread, a beam's flash),
+ * live on this tick alone and never said again. It says `show: true`, so that the scene runs it out on its
+ * own clock while the world stands and does not take it for the first step of a thing that stands (a field,
+ * a tell, a shot in flight: `show` above, which says nothing). No rule reads the word.
+ * `name` must be the shape's own for this tick (it carries the tick, or a number given once): said again
+ * under one name on a later tick it would be one shape listed again with a later `until`, which the
+ * contract's guard (shapeShowStrays) names as a fault.
+ */
+export function flash(f: Fire, name: string, shape: AnyShape): void {
+  said.push({
+    key: `${f.id}|${name}`,
+    shape: { slot: slotIndex(f), weapon: f.id, form: formOf(f), from: f.now, until: f.now, phase: 'live', show: true, shape },
+  });
+}
+
+/**
  * A number for a thing a weapon lays (a shot, a field), its own within the slot for the whole run: the
  * count is kept in the slot's own. A weapon keeps it in the thing and names the thing's shape by it.
  */
@@ -384,26 +401,18 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
 
 /**
  * THE WAY FORWARD (GAME-PLAN-systems.md l.92: "Facing is the last direction ridden; he keeps it while standing
- * still. Forward weapons use it. Each run starts facing right"; kit/addenda/036): the direction the knight's
- * forward weapons take, of length 1. The lead's order of Dec 5, 2026, 10:01 PM MT (Brandon's words of 9:31 PM
- * MT, after playing: "I have no way to know where my attack is coming from"); proven on his order of 4:46 PM.
- *  - While the player tells a side (rider.faceTold, R101; SYS l.93), that side, level. SYS l.93 is built as a
- *    told SIDE alone; a told direction of any angle is not built.
- *  - Else rider.dir, the contract's word (types.ts, Rider.dir): the last direction ridden, kept at a
- *    standstill, (1, 0) at a run's start; the rider's step writes it.
- * THE ONE DOOR: no weapon reads the side his PICTURE shows (rider.facing; BALANCE-feel.md l.263) for a
- * direction, and none reads the rider module's own pair. No fall back to the side stands: makeState lays
- * (1, 0), a run's start, where the side is the right as well. A fresh Vec is handed out: a weapon may keep it.
+ * still. Forward weapons use it. Each run starts facing right"; l.93, the option; kit/addenda/036, rules 2 and
+ * 5): the direction the knight's forward weapons take, of length 1. It is THE CONTRACT'S ONE FUNCTION,
+ * wayForward(state) of src/sim/contract/state.ts: a told direction, else the told side level, else rider.dir.
+ * THE ONE DOOR of the weapons: every forward weapon asks it (here, by name, for the weapons' files), and
+ * nothing of the weapons reads rider.dir, rider.faceTold, rider.faceToldDir, the side his PICTURE shows
+ * (rider.facing; BALANCE-feel.md l.263) or the rider module's own pair. No copy of the rule is kept here.
  */
-export function facingDir(state: State): Vec {
-  const r = state.rider;
-  if (r.faceTold !== undefined) return { x: r.faceTold, y: 0 };
-  return { x: r.dir.x, y: r.dir.y };
-}
+export { wayForward };
 
-/** The knight's facing as an angle: of facingDir. A direction along the field's width is 0 or half a turn, bit for bit as when the facing was a side. */
+/** The knight's facing as an angle: of wayForward. A direction along the field's width is 0 or half a turn, bit for bit as when the facing was a side. */
 export function facingAngle(state: State): number {
-  const d = facingDir(state);
+  const d = wayForward(state);
   if (d.y === 0) return d.x > 0 ? 0 : Math.PI;
   return atan2(d.y, d.x);
 }

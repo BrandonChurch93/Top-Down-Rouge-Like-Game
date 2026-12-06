@@ -91,7 +91,10 @@
    "agrees": 0.695,
    "boxTall": 1.1083,
    "boxBroad": 1.0457,
-   "row": "passed-in/p2-four.json"
+   "row": "passed-in/p2-four.json",
+   "headOverOfKeys": {
+    "p2-v3-tell-1": 1.086
+   }
   },
   "t1_p2seam.png": {
    "size": 1.065,
@@ -105,7 +108,10 @@
    "agrees": 0.656,
    "boxTall": 1.0889,
    "boxBroad": 1.0771,
-   "row": "passed-in/p2-four.json"
+   "row": "passed-in/p2-four.json",
+   "headOverOfKeys": {
+    "p2-v3-strike-1": 1.081
+   }
   },
   "t1_p2heads.png": {
    "size": 1.045,
@@ -160,7 +166,10 @@
    "agrees": 0.672,
    "boxTall": 1.0361,
    "boxBroad": 1.0171,
-   "row": "passed-in/p2-four.json"
+   "row": "passed-in/p2-four.json",
+   "headOverOfKeys": {
+    "p2-v2-tell-3": 1.101
+   }
   },
   "t1_p2thrust.png": {
    "size": 1.01,
@@ -268,7 +277,10 @@
    "agrees": 0.705,
    "boxTall": 1.0153,
    "boxBroad": 1.0122,
-   "row": "passed-in/p3-four.json"
+   "row": "passed-in/p3-four.json",
+   "headOverOfKeys": {
+    "p3-v2-rec-1": 1.102
+   }
   },
   "t3_p3recopenhead.png": {
    "size": 1.025,
@@ -892,14 +904,14 @@
     1062,
     674
    ],
-   "factor": 1.39577,
+   "factor": 1.28524,
    "box": [
-    746,
-    303,
-    606,
-    797
+    766,
+    366,
+    558,
+    734
    ],
-   "stance": 254.0
+   "stance": 234.0
   },
   "p2-v3-tell-2": {
    "sheet": "original/t2_p2piketell.png",
@@ -982,14 +994,14 @@
     1061,
     670
    ],
-   "factor": 1.39577,
+   "factor": 1.29118,
    "box": [
-    785,
-    313,
-    522,
-    787
+    802,
+    372,
+    483,
+    728
    ],
-   "stance": 215.0
+   "stance": 198.5
   },
   "p2-v3-rec-1": {
    "sheet": "original/t2_p2pike.png",
@@ -1164,14 +1176,14 @@
     1555,
     644
    ],
-   "factor": 1.47747,
+   "factor": 1.34194,
    "box": [
-    800,
-    524,
-    733,
-    576
+    818,
+    577,
+    666,
+    523
    ],
-   "stance": 200.5
+   "stance": 182.0
   },
   "p2-v2-strike-1": {
    "sheet": "original/t1_p2thrusttell.png",
@@ -1790,14 +1802,14 @@
     1613,
     629
    ],
-   "factor": 1.28282,
+   "factor": 1.16408,
    "box": [
-    846,
-    592,
-    503,
-    508
+    860,
+    639,
+    456,
+    461
    ],
-   "stance": 154.0
+   "stance": 139.5
   },
   "p3-v2-recopen-1": {
    "sheet": "original/t3_p3recopenhead.png",

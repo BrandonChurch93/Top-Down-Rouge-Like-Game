@@ -1,0 +1,63 @@
+# fx-levelup: the paint of the Level Up moment (sheets only)
+
+No take is in this folder: nothing here was made by a picture model. The sheets are drawn by a script over stills of the built page. Nothing of it is cut into the game.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## What is here
+
+- `stills.mjs`: takes the stills. Run from a built tree of main (here a worktree of main bb9f84f1 with its own node_modules and `dist`): `node <this folder>/stills.mjs <wide|phoneUpright> <ride json> <steps, comma> <out dir>`. For each step it saves `<window>-<step>.png` (interface on), `<window>-<step>.field.png` (interface off) and `<window>-<step>.json` (view, rider, xp, tick).
+- `sheet.py`: lays the paint and the stand-ins over those stills and makes the sheets. `DK_MAIN=<short sha of the stills' main> python3 -u assets-src/fx-levelup/sheet.py`. Other names it reads: `DK_STILLS` (the folder of the stills), `DK_OUT` (default `proof/`), `DK_ADDENDUM_REF`.
+- `faults/`: my own list of faults for each sheet, written after looking at the sheet; the script prints it at the sheet's foot.
+- `proof/`: the nine sheets and `level-up-measures.json`.
+
+## What the script reads by name, and types none of
+
+- The times and shares `level_up_*`: the lines of `kit/addenda/037-level-up-is-a-moment.md` (from the tree, else from `origin/lead/addenda-037`).
+- The layout: the plan's lines the addendum quotes (its line 86 computer, 87 upright phone). The danger colours: its line 117.
+- The HUD's boxes: `src/ui/layouts/hud/hud_wave_<shape>.json`. The colours: `elite_rim_gold_rgb`, `veteran_ring_light_rgb`, `elite_rim_dark_rgb` of `src/data/settings.json`. The words: `run.card.title` of `src/data/text.json`. The typeface: `public/assets/ui/fonts/Vollkorn-wght.ttf`.
+- Seed 20261202 deals the sparks. No wall clock, no Math.random: every state is a function of the moment's own time.
+
+## The picks of the look
+
+All in the `LOOK` table at the top of `sheet.py`, each with a line saying what it sets. They are PICKS of mine for the sheet; none is a setting of the game until the lead's look.
+
+## The stills of these sheets
+
+Main bb9f84f1, ride of la1-1 at start zoom 0.75, the step before a level: computer steps 360 (pale) and 7732 (dark), upright phone 3674 (pale) and 12380 (dark). Land 1 has one floor; pale and dark are the palest and the darkest of the ride's level-up moments by the drawn field under the paint.
+
+## What the script proves before it saves
+
+- every pair of stills set side by side differs (it dies on two equal);
+- the ring's radius and middle are read back from the drawn still;
+- the XP bar as drawn lies on the layout's box;
+- the sparks alive never pass `level_up_sparks_most` (it dies if they do);
+- nothing of the paint is left at the choice's end;
+- the paint raises no pixel past its palest gold (it dies if it does);
+- no sheet reaches 3,000,000 B (it dies if one does).
+
+## The clip of the moment (the lead's order of Dec 6, 2026, 12:33 AM MT)
+
+No film is committed. The two films were mailed to the lead; their names, sizes and what ffprobe reads of them stand in `proof/level-up-clip-measures.json`, and the sheet of eight frames a window stands in `proof/`.
+
+1. The stills, from a built tree of main bb9f84f1 (its own node_modules and `dist`), two jobs at once and nothing else beside them:
+   `node <this folder>/clip_stills.mjs wide /tmp/zoomprobe/rides/wide-0.75.json 7732 30 36 <stills>` and `... phoneUpright /tmp/zoomprobe/rides/phoneUpright-0.75.json 3674 30 36 <stills>`.
+   It saves every step from 30 before the level to the step before it, then the steps after the ride's own choice at which the clock runs again. The step the level is earned on is left out: there the built page of today draws its own Level Up screen.
+2. The frames: `DK_STILLS=<stills> DK_MAIN=bb9f84f1 python3 -u clip.py <wide|phoneUpright> <W> <H> <out>` (1280 720 and 590 1278). It lays the moment by `sheet.py` (`compose`) on the still of the step before the level, a frame a step, the choice taken 2.0 s after the level (a PICK of the clip: the lead's "about 2.5 s" less the half second before). It writes the frames twice, with the caption of the stand-ins and the speed's word, and `<window>-clip-measures.json`. About 1 GB of frames for the two windows: make one window, encode it, delete its frames.
+3. The film, one a window, true speed then a quarter (each frame four times), half a second of the last frame after each:
+   `ffmpeg -framerate 60 -i <out>/<window>/true/%04d.png -framerate 15 -i <out>/<window>/quarter/%04d.png -filter_complex "[0:v]tpad=stop_mode=clone:stop_duration=0.5[a];[1:v]fps=60,tpad=stop_mode=clone:stop_duration=0.5[b];[a][b]concat=n=2:v=1[v]" -map "[v]" -c:v libx264 -preset slow -crf <27 computer, 25 phone> -pix_fmt yuv420p -movflags +faststart <film>.mp4`
+   The crf is the lowest whole number that kept each film under 3,000,000 B (MEASURED: computer 24 gave 4,136,201 B, 27 gave 2,793,025 B; phone 24 gave 3,237,850 B, 25 gave 2,847,124 B).
+4. The sheet: `DK_STILLS=<stills> DK_MAIN=bb9f84f1 python3 -u clip_sheet.py <out> <the two films>`. It dies on two equal frames side by side, reads the words' place back from the drawn frames, and draws my pick (`PICK` at its top; the words fall and are struck) beside the clip's own frames. The faults are `faults/clip.txt`, written after the frames were looked at.
+
+## The second pair of films: the stronger moment (the lead's order of Dec 6, 2026, 12:51 AM MT)
+
+`strong.py` lays the stronger moment over `sheet.py` in the process alone (`apply(sh, hz)`, `.undo()`); `sheet.py` and the nine sheets of Dec 5 are not touched. Its picks stand at its top (`STRONG`); none is a number of the game. Inside addendum 037: its sizes and times are read by name as before, one soft gold pulse, never the whole screen, never white (the paint goes no paler than the pennant's bone colour).
+
+1. The words fall from above the window and are struck on their line at `level_up_heading_from_s + level_up_heading_s x peak_share` (0.32 s), by the plan's three sizes; the rays open from the strike; the one sweep runs from the strike for `level_up_heading_s`. The stand-in plate darkens as the words near it.
+2. The ring is born at the knight as a broad band with a flat top (half width 14 points) and thins to the first pair's line as it runs out; the field's darkening follows the square of its time and is done on `level_up_dim_s`.
+3. The sparks (`level_up_sparks_most` at most) are all struck within two steps of the strike, on the letters' foot, fly up and out as streaks and fall, in front of the words.
+
+The frames: `DK_FORM=strong DK_FRAMES=jpg DK_STILLS=<stills> DK_MAIN=bb9f84f1 python3 -u clip.py <wide|phoneUpright> <W> <H> <out2>` (the same stills as the first pair; JPEG frames of quality 96 because the disk had no room for two windows of PNG; the eight key frames stay PNG).
+The films: the first pair's ffmpeg line with `%04d.jpg` and `-crf 28.5` (computer) and `26.5` (upright phone). MEASURED: 27 and 25 gave 3,158,540 B and 3,208,204 B, over the cap; 28.5 and 26.5 gave 2,582,933 B and 2,630,143 B.
+The sheet: `DK_STILLS=<stills> DK_MAIN=bb9f84f1 python3 -u clip_sheet2.py <out of the first pair> <out2> <first film, computer> <first film, phone> <second film, computer> <second film, phone>`. Every picture on it is decoded from the films. It dies if the eight frames of the two pairs are not the same eight, if no frame differs, or if the ring's steps or the strike's frames are one picture in both; it proves which of the eight differ on the PNG frames that went to the coder (pixel for pixel, above the caption line); it reads the ring's radius, width and light from the computer's film and the words' place from the drawn frames. Its numbers stand in `proof/level-up-clip2-measures.json`; the faults are `faults/clip2.txt`, written after the frames were looked at.
+No film is committed.

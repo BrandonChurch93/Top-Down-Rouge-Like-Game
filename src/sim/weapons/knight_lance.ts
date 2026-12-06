@@ -8,7 +8,7 @@ import { atan2 } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { AnyShape, Json } from '../contract/index';
 import {
-  animScale, beat, byNearThenOld, cycle, DEG, dist, facingDir, foes, hit, inCapsule, inCircle, inWindow, num, ownList,
+  animScale, beat, byNearThenOld, cycle, DEG, dist, flash, wayForward, foes, hit, inCapsule, inCircle, inWindow, num, ownList,
   ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps, toViewEdge, wrap,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -78,8 +78,8 @@ function tick(f: Fire): void {
   const live = inWindow(f, startAt, times.from * scale, times.to * scale);
   if (!live && f.now >= hitFrom) return;
 
-  // The facing (frame.ts, facingDir): the lane lies on the direction last ridden, not on one of two sides.
-  const way = facingDir(f.state);
+  // The facing (frame.ts, wayForward): the lane lies on the direction last ridden, not on one of two sides.
+  const way = wayForward(f.state);
   const sunder = couched && rowHas(f, 'burst_share');
   const half = sized(f, num('w_lance_lane_width_L')) / 2;
   let length = sized(f, row(f, couched ? 'couch_length_L' : 'jab_length_L'));
@@ -123,7 +123,7 @@ function tick(f: Fire): void {
       f.own['burst'] = true;
       const radius = sized(f, row(f, 'burst_radius_L'));
       beat(f, 'burst', { x: endX, y: r.pos.y });
-      show(f, `burst@${startAt}`, { kind: 'circle', x: endX, y: r.pos.y, r: radius }, { from: f.now, until: f.now });
+      flash(f, `burst@${startAt}`, { kind: 'circle', x: endX, y: r.pos.y, r: radius });
       strikeProps(f, (b) => inCircle(b, endX, r.pos.y, radius));
       for (const e of foes(f.state)) {
         // PICK (BALANCE-weapons.md l.210, "the light burst"; l.50 gives the Lance the one kind, line): for a

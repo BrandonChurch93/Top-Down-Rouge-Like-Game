@@ -9,7 +9,8 @@
 //   - an elite's own numbers (the band he keeps between his cards): `views.eliteBodies`;
 //   - an elite's gait: the roster's class word.
 // No read by place, none by the card's words and no stand-in is left. The plan line of every card is in
-// ELITE_CARDS of ./cards.ts.
+// ELITE_CARDS of ./cards.ts. (The one thing of a card that no view names, the FX code of its lane, is no
+// number and is read in ./way.ts.)
 import { attackCard, eliteBodyHas, eliteBodyNumber, eliteTrimClass, eliteTrimNumber, eliteTrimOfCard, rosters, views } from '../../../data/index';
 import type { DamageClass } from '../../contract/index';
 

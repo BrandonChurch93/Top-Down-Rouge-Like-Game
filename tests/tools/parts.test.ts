@@ -220,6 +220,24 @@ describe('parts/PARTS.json beside the data', () => {
     expect(counts.fusionsOfTheWeaponsFile).toBe(counts.fusion);
   }, FILE_LIMIT_MS);
 
+  it('reads the mutation stages from the data\'s own table `mutations`, a stage a part, and the cards\' names stand for the same stages', () => {
+    // The data's builder's line of Dec 6, 2:57 AM MT: src/data/tables.json holds the table (game-plan/GAME-PLAN-systems.md,
+    // "The six lines"), a line a row, each with its stages; the register read the cards' names of src/data/text.json
+    // and said the data held no table. Nothing of the game is typed here: the lines and the stages are the data's.
+    const table = json(`${data}tables.json`).tables.mutations;
+    const stages: string[] = table.order.flatMap((line: string) => table.rows[line].stages.map((s: { id: string }) => s.id));
+    expect(table.order.length).toBeGreaterThan(0);
+    for (const line of table.order) expect(table.rows[line].stages.length, line).toBeGreaterThan(0);
+    const kind = KINDS.find((k: { kind: string }) => k.kind === 'mutation_stage');
+    expect(kind.from).toContain(`${data}tables.json`);
+    expect(kind.from).toContain('`mutations`');
+    expect(kind.from).not.toMatch(/holds no table/);
+    expect(held.filter((p) => p.kind === 'mutation_stage').map((p) => p.id).sort()).toEqual([...stages].sort());
+    expect(new Set(stages).size).toBe(stages.length);
+    // The cards' names, read a second time: one name a stage, and no name of a stage the table does not hold.
+    const named = Object.keys(json(`${data}text.json`).strings).map((k) => /^card\.mutation\.(.+)\.name$/.exec(k)?.[1]).filter(Boolean);
+    expect([...named].sort()).toEqual([...stages].sort());
+  });
   it('is what the script gives now from the sources (the committed file is not stale), part by part', () => {
     const fresh = buildRegister(readSources(root), register);
     const record = compare(register, fresh);
