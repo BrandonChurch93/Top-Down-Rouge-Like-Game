@@ -169,50 +169,133 @@ describe('what the Battlement Gargoyle\'s painter lays', () => {
     expect(names(laidAt({ state: 'flight', stateSince: 0, until: flight }, flight - 1))).toContain('block');
   });
 
-  it.each(['S1', 'S4'])('THE SWOOP\'S WIND-UP (%s): he climbs out of the view and does not fade where he hangs; the shadow is laid on every tick and shrinks to a spot at the item\'s place', (card) => {
-    const ticks = ticksOf(kit.swoop.tellS), look = edgeAndShadow();
-    const from = card === 'S4' ? 0 : hoverL();
-    let lift = -1, width = Infinity, fadedAt = -1, lastSeenLift = 0;
-    for (let now = 0; now < ticks; now++) {
+  // THE LEAD'S RULINGS OF DEC 5, 2026, 6:57 PM MT, on the play sheet of d782852a: (6) "his climb and his fade BEGIN
+  // ON THE WIND-UPS FIRST STEP and he is gone by the half of the tell ..., the spot there from that same step; so no
+  // whole body is ever out of reach"; (c) "the return (the fade in, the coming down, the spot growing back to his
+  // shadow) is drawn in the LAST quarter second of the tell and ENDS on its last step; on every step of the strike
+  // he is whole". The tell's length is the item's own (in LA1.4 the first Swoops' wind-up is 84 ticks, the kit's 72).
+  const WINDUPS: readonly [string, number][] = (['S1', 'S4'] as const).flatMap((card) => [ticksOf(kit.swoop.tellS), ticksOf(kit.swoop.tellS) + times.entryKey - 3].map((ticks) => [card, ticks] as [string, number]));
+  it.each(WINDUPS)('THE SWOOP\'S WIND-UP (%s, %i ticks): out of reach he is never drawn whole; he climbs and fades from its first step and is gone by its half; the shadow is laid on every tick and shrinks to a spot from that step', (card, ticks) => {
+    const look = edgeAndShadow(), from = card === 'S4' ? 0 : hoverL(), half = Math.ceil(ticks / 2), back = ticks - times.entryKey;
+    let lift = from, width = bossShadowShare(), alpha = 1;
+    for (let now = 0; now < back; now++) {
       const x = now / ticks;
       const laid = laidAt({ state: 'tell', card, stateSince: 0, until: ticks, x, flags: FLAG.untargetable }, now);
-      // the shadow: at the item's place, at all times (l.421), never fainter for the climb
+      // the shadow: at the item's place, at all times (l.421), never fainter for the climb, narrower from the first step
       const shadow = laid[0]!;
       expect([shadow.name, shadow.x, shadow.y], `tick ${now}`).toEqual([SHADOW_FRAME, x, 0]);
       expect(shadow.alpha, `tick ${now}`).toBeGreaterThanOrEqual(Math.min(look.shadowAlpha, look.aloftShadowAlpha) - 1e-9);
-      expect(shadow.w, `tick ${now}`).toBeLessThanOrEqual(width + 1e-9);
+      if (now < half) expect(shadow.w, `tick ${now}`).toBeLessThan(width);
+      else expect(shadow.w, `tick ${now}`).toBeCloseTo(spotShare(), 9);
       width = shadow.w;
       const key = keyOf(laid);
-      if (!key) { if (fadedAt < 0) fadedAt = now; continue; }
-      expect(fadedAt, `tick ${now}: drawn again after it was gone`).toBe(-1);
-      expect(key.name).toMatch(/\/swoop-tell-\d$/);
-      // it only climbs
-      expect(-key.y, `tick ${now}`).toBeGreaterThanOrEqual(lift - 1e-9);
-      lift = -key.y;
-      lastSeenLift = lift;
-      // while it is drawn at its full strength it has not yet climbed; where it fades it is already under way
-      if (key.alpha < 1) expect(lift, `tick ${now}: fades before it climbs`).toBeGreaterThan(from + hoverL());
+      if (now >= half - 1) { expect(key, `tick ${now}: drawn past the half of the tell`).toBeUndefined(); expect(laid.length).toBe(1); continue; }
+      expect(key, `tick ${now}`).toBeDefined();
+      expect(key!.name).toMatch(/\/swoop-tell-\d$/);
+      // from the first step: higher and fainter on each
+      expect(-key!.y, `tick ${now}: no climb`).toBeGreaterThan(lift);
+      expect(key!.alpha, `tick ${now}: no fade`).toBeLessThan(alpha);
+      expect(key!.alpha).toBeGreaterThan(0);
+      lift = -key!.y;
+      alpha = key!.alpha;
     }
-    expect(-keyOf(laidAt({ state: 'tell', card, stateSince: 0, until: ticks }, 0))!.y).toBeCloseTo(from, 9);
-    // gone before the tell ends, and by then more than half the ring's radius over where it hung
-    expect(fadedAt).toBeGreaterThan(0);
-    expect(fadedAt).toBeLessThan(ticks);
-    expect(lastSeenLift).toBeGreaterThan(from + kit.ringR / 2);
-    // the spot: as wide as the Fodder is drawn long, from the boss's own shadow
-    expect(laidAt({ state: 'tell', card, stateSince: 0, until: ticks }, 0)[0]!.w).toBeCloseTo(bossShadowShare(), 9);
-    expect(width).toBeCloseTo(spotShare(), 9);
+    // the cards' first two tell poses of four fill the first half: the gathering, then the climb
+    expect(keysThrough({ state: 'tell', card, until: ticks }, half - 1)).toEqual(['swoop-tell-1', 'swoop-tell-2']);
+    // by the half he is the ring's radius over where he hung, and the spot is as wide as the Fodder is drawn long
+    expect(lift).toBeGreaterThan(from + kit.ringR / 2);
     expect(spotShare()).toBeCloseTo(drawnLengthL('Fodder') / look.shadowWL, 9);
     expect(spotShare()).toBeLessThan(bossShadowShare());
   });
 
-  it('the dive: he is back at once, comes down within one entry key and flies the lane at the ground, where the lane hurts', () => {
-    const ticks = ticksOf(kit.swoop.tellS);
-    const first = keyOf(laidAt({ state: 'strike', card: 'S1', stateSince: 0, until: ticks }, 0))!;
-    expect(first.alpha).toBeGreaterThan(0);
-    for (let now = times.entryKey; now < ticks; now++) {
-      const key = keyOf(laidAt({ state: 'strike', card: 'S1', stateSince: 0, until: ticks }, now))!;
-      expect([key.y, key.alpha], `tick ${now}`).toEqual([0, 1]);
+  it.each(WINDUPS)('THE RETURN (%s, %i ticks): drawn in the tell\'s last quarter second and ended on its last step: he fades in, comes down and the spot grows back, never whole while out of reach', (card, ticks) => {
+    const back = ticks - times.entryKey;
+    expect(times.entryKey).toBe(ticksOf(settingNumber('boss_entry_key_s')));
+    let lift = Infinity, width = spotShare(), alpha = 0;
+    for (let now = back; now < ticks; now++) {
+      const laid = laidAt({ state: 'tell', card, stateSince: 0, until: ticks, flags: FLAG.untargetable }, now), key = keyOf(laid);
+      expect(key, `tick ${now}`).toBeDefined();
+      // the dive's own first key, so that no key changes on the strike's first step
+      expect(key!.name.replace(`${PART}/`, '')).toBe('swoop-strike-1');
+      expect(key!.alpha, `tick ${now}: no fade in`).toBeGreaterThan(alpha);
+      expect(key!.alpha, `tick ${now}: whole while out of reach`).toBeLessThan(1);
+      expect(-key!.y, `tick ${now}: not coming down`).toBeLessThan(lift);
+      expect(-key!.y).toBeGreaterThanOrEqual(0);
+      expect(laid[0]!.w, `tick ${now}: the spot does not grow`).toBeGreaterThan(width);
+      lift = -key!.y;
+      alpha = key!.alpha;
+      width = laid[0]!.w;
     }
+    // it ENDS on the tell's last step: what is left to the strike's first step is less than a step of the return
+    expect(lift).toBeLessThan(hoverL() / times.entryKey);
+    expect(alpha).toBeGreaterThanOrEqual(1 - 1 / times.entryKey);
+    expect(bossShadowShare() - width).toBeLessThan((bossShadowShare() - spotShare()) / times.entryKey);
+  });
+
+  it.each(['S1', 'S4'])('THE DIVE (%s): a body that hurts is drawn whole: on the strike\'s first step and on every step after, full strength, at the ground, over his own shadow', (card) => {
+    for (const ticks of [ticksOf(kit.swoop.tellS) / 2, ticksOf(kit.swoop.tellS)]) {
+      for (let now = 0; now < ticks; now++) {
+        const laid = laidAt({ state: 'strike', card, stateSince: 0, until: ticks }, now), key = keyOf(laid)!;
+        expect([key.y, key.alpha], `${ticks} ticks, tick ${now}`).toEqual([0, 1]);
+        expect(key.name).toMatch(/\/swoop-strike-\d$/);
+        expect(laid[0]!.w, `tick ${now}`).toBeCloseTo(bossShadowShare(), 9);
+        // every picture of him at full strength: the key's edge too
+        for (const l of laid.slice(1)) expect(l.alpha, `tick ${now}: ${l.name}`).toBe(1);
+      }
+    }
+  });
+
+  it('THE HIT FLASH WHILE HE FADES (the same ruling: "the flash is no stronger than the body under it, and nothing is drawn where he is gone"): the white shape wears the key\'s own strength, and none is laid where no key is', () => {
+    const ticks = ticksOf(kit.swoop.tellS);
+    let shown = 0, gone = 0;
+    for (let now = 0; now < ticks; now++) {
+      const keys: Laid[] = [], shapes: number[] = [];
+      const sink = {
+        now,
+        picture: (name: string, x: number, y: number, w: number, h: number, _rot: number, _rgb: number, alpha: number) => { keys.push({ name, x, y, w, h, alpha }); },
+        shapeOf: (_name: string, _x: number, _y: number, _w: number, _h: number, _rot: number, _rgb: number, alpha: number) => { shapes.push(alpha); },
+      } as unknown as WorldSink;
+      battlementPainter(book())(item({ state: 'tell', card: 'S1', stateSince: 0, until: ticks, hitAt: now, flags: FLAG.untargetable | FLAG.flash }), sink);
+      const key = keyOf(keys);
+      if (!key) { expect(shapes, `tick ${now}`).toEqual([]); expect(keys.length).toBe(1); gone++; continue; }
+      expect(shapes.length, `tick ${now}`).toBe(1);
+      expect(shapes[0]!, `tick ${now}`).toBeLessThanOrEqual(key.alpha);
+      expect(shapes[0]!).toBeLessThan(1);
+      shown++;
+    }
+    expect([shown > 0, gone > 0]).toEqual([true, true]);
+  });
+
+  // (d) of the same ruling: "the landing at the openings start stands ..., no longer than a quarter second; at the END
+  // of an opening and of a perch he stays on the ground, flat, to the last step: the rise is drawn from the first step
+  // of the step after (as your flight to the middle already rises from the perch)".
+  it('THE OPENING AND THE PERCH: off the ground for the landing at the opening\'s start alone, a quarter second at the most; on the ground, lying open, to the last step; a perch and a crash never off it', () => {
+    const offGround = (over: Record<string, unknown>, ticks: number): number[] => Array.from({ length: ticks }, (_, now) => now).filter((now) => keyOf(laidAt({ ...over, stateSince: 0, until: ticks }, now))!.y !== 0);
+    const landing = offGround({ state: 'opening', flags: FLAG.open }, times.opening);
+    expect(landing).toEqual(Array.from({ length: landing.length }, (_, k) => k));
+    expect(landing.length).toBeGreaterThan(0);
+    expect(landing.length).toBeLessThanOrEqual(ticksOf(settingNumber('boss_entry_key_s')));
+    for (let now = landing.length; now < times.opening; now++) expect(keyOf(laidAt({ state: 'opening', flags: FLAG.open, stateSince: 0, until: times.opening }, now))!.name, `tick ${now}`).toMatch(/\/open-\d$/);
+    expect(offGround({ state: 'perch', flags: FLAG.open }, T.perch)).toEqual([]);
+    expect(offGround({ state: 'perch', flags: FLAG.open }, T.crash)).toEqual([]);
+  });
+
+  it('THE STEP AFTER: the flight to the middle and the Block Drop\'s tell that follows an opening rise from the ground from their first step, within a quarter second; the fight\'s first tell, after the entry, begins where he hangs', () => {
+    const entry = ticksOf(kit.entryS), opening = ticksOf(kit.openingS), tell = ticksOf(kit.drop.tellS), wobble = hoverL() * settingNumber('enemy_squash_height_share') + 1e-9;
+    const liftsOf = (over: Record<string, unknown>, from: number, ticks: number): number[] => Array.from({ length: ticks }, (_, k) => -keyOf(laidAt({ ...over, stateSince: from, until: from + ticks }, from + k))!.y);
+    // the body's first tick is the entry's first (src/sim/boss/index.ts: onScreenTick, the item's `since`), so a tell
+    // that follows an opening begins an entry and an opening after it at the least, and the first begins before that
+    for (const [name, over, from, ticks] of [['toMiddle', { state: 'toMiddle' }, 500, times.rest], ['the tell after an opening', { state: 'tell', card: 'S2', since: 0 }, entry + opening, tell], ['a later loop\'s tell', { state: 'tell', card: 'S2', since: 100 }, 5000, tell]] as const) {
+      const lifts = liftsOf(over, from, ticks);
+      expect(lifts[0]!, `${name}: on the ground on its first step`).toBeGreaterThan(0);
+      expect(lifts[0]!, `${name}: at the hover on its first step`).toBeLessThan(hoverL() / 2);
+      for (let k = 1; k < times.entryKey; k++) expect(lifts[k]!, `${name}, step ${k}`).toBeGreaterThan(lifts[k - 1]!);
+      for (let k = times.entryKey; k < ticks; k++) expect(Math.abs(lifts[k]! - hoverL()), `${name}, step ${k}`).toBeLessThanOrEqual(wobble);
+    }
+    for (const [name, over, from] of [['the first tell', { state: 'tell', card: 'S2', since: 0 }, entry], ['the first tell, a step late', { state: 'tell', card: 'S2', since: 40 }, 40 + entry + 1], ['a tell of an item that says no first tick', { state: 'tell', card: 'S2' }, 5000]] as const) {
+      for (const lift of liftsOf(over, from, tell)) expect(Math.abs(lift - hoverL()), name).toBeLessThanOrEqual(wobble);
+    }
+    // what the reading stands on: the fight's first tell begins before an entry and an opening have passed
+    expect(entry + 1).toBeLessThan(entry + opening);
   });
 
   it('stands on the ground through the perch, the crash, the Rookery Call\'s tell and strike and the opening\'s middle; hangs his own drawn length over his shadow at rest', () => {

@@ -69,6 +69,9 @@ export interface BattlementTimes {
   readonly tellS: Readonly<Record<'swoop' | 'drop' | 'call' | 'cross', number>>;
   /** One turn of the wings: the move's keys at a boss's poses a second. */
   readonly wings: number;
+  /** The entry and the opening, as the kit times them: a tell that begins both after the body's first tick follows an opening (below, RISES). */
+  readonly entry: number;
+  readonly opening: number;
   readonly big: BigTimes;
   readonly motion: CodeMotion;
 }
@@ -82,6 +85,8 @@ export function battlementTimes(): BattlementTimes {
     crash: ticksOf(settingNumber('gargoyle.block_crash_open_s')),
     tellS: { swoop: kit.swoop.tellS, drop: kit.drop.tellS, call: kit.call.tellS, cross: kit.cross.tellS },
     wings: (part.clips.move * stepHz()) / bossMovePoseRate(),
+    entry: ticksOf(kit.entryS),
+    opening: ticksOf(kit.openingS),
     big: bigTimes(land),
     motion: codeMotionOfBig(),
   };
@@ -170,16 +175,23 @@ const HOLDS_A_BREATH = 4;
  *              he hangs on the wingbeats; a hit shows the three flinch keys there;
  *   S2 tell    wingbeats over the rider, the last key the block raised (drop-tell-1); strike: the release, empty claws;
  *   flight     wingbeats with empty claws to the wall, then the two keys that tear the new block out;
- *   S1 tell    AT the hover: he gathers (swoop-tell-1), then climbs out of the view (swoop-tell-2), fading only
- *              once he is well under way; S4 tell: the same FROM THE GROUND (a Cross Swoop follows a perch, and
- *              its second tell the first dive's end: l.466);
- *   S1, S4 strike  he is back within one entry key and flies the lane AT THE GROUND, where the lane hurts
- *              (l.434 "The body hurts (the lane's leading 1.8 L)"): the two dive keys, half the dive each;
+ *   S1 tell    THE WIND-UP (the lead's rulings of Dec 5, 2026, 6:57 PM MT, (6) and (c)): the rules put him out
+ *              of reach on its first step (skylord.ts, climb), so on that step he begins to climb and to fade,
+ *              from the hover, and is gone by the half of the tell: the gathering (swoop-tell-1), then the climb
+ *              (swoop-tell-2), the card's first two tell poses of four; the shadow shrinks to the spot over the
+ *              same steps. Then the spot alone slides. In the tell's last `boss_entry_key_s` he returns in the
+ *              dive's first key: fading in, coming down from the hover's height, the spot growing back; it ends
+ *              on the tell's last step, never whole. S4 tell: the same FROM THE GROUND (a Cross Swoop follows a
+ *              perch, and its second tell the first dive's end: l.466);
+ *   S1, S4 strike  whole on every step, AT THE GROUND, where the lane hurts (l.434 "The body hurts (the lane's
+ *              leading 1.8 L)"): the two dive keys, half the dive each;
  *   perch      the three perch keys on the ground; a crash: the four crash keys;
  *   S3         on the ground through tell and strike (l.453 "it rears up on its hind legs on the ground"); the
  *              recovery's last key takes off (l.456);
- *   toMiddle   he takes off over one entry key and flies; opening: he comes down over one entry key, lies open
- *              breathing, and takes off over its last entry key (the loop begins again in the air).
+ *   toMiddle   he rises from the ground from its first step, over one entry key, and flies; opening: he comes
+ *              down over one entry key (l.425 "it lands in the middle of the ring") and lies open, breathing, on
+ *              the ground TO ITS LAST STEP (the same rulings, (d)); the rise is drawn in the step after: the Block
+ *              Drop's tell that follows an opening rises from the ground from its first step (below, RISES).
  * PICKS, all of them where the plan names a pose and no time within it: the time of a landing, a take-off and a
  * return is `boss_entry_key_s`, the one time the plan gives a boss's key of arriving.
  */
@@ -200,16 +212,18 @@ function alive(T: BattlementTimes, at: BigMoment, now: number): BattlementPose {
     }
     case 'tell': {
       if (card === 'swoop' || card === 'cross') {
-        const from = card === 'cross' ? 0 : h, tellTicks = ticksOf(T.tellS[card]);
-        const c = bigTell(T.tellS[card], whole !== undefined ? Math.min(whole, tellTicks) : tellTicks, part.clips['swoop-tell'], times);
-        const tt = t ?? (until !== undefined ? Math.max(c.ticks - (until - now), 0) : 0);
-        // he gathers through the first key, then climbs from the second key's first tick to the last key's
-        const k = keyAt(c, tt), rise = c.starts[1]!, top = c.starts[c.starts.length - 1]!;
-        const u = share(tt - rise, top - rise), up = easeIn(u);
-        // PICK (l.433 "it climbs steeply out of the view"; the lead's word of 6:00 PM MT: he reads as climbing
-        // away and not as fading where he hangs): he is whole through the first half of the climb and fades
-        // through the second, when he is already far over where he hung.
-        return pose(keyName('swoop-tell', k), from + (outL() - from) * up, { alpha: 1 - share(u - HALF, HALF), spot: up });
+        const from = card === 'cross' ? 0 : h, len = whole ?? ticksOf(T.tellS[card]);
+        const tt = t ?? (until !== undefined ? Math.max(len - (until - now), 0) : 0);
+        // the climb: the tell's first half, begun on its first step; the return: its last entry key, never
+        // begun before the climb is over
+        const half = Math.ceil(len * HALF), back = Math.max(len - times.entryKey, half);
+        if (tt >= back) {
+          const n = len - back, k = Math.min(tt - back, n - 1), down = left(share(k + 1, n));
+          // one step short of whole on the tell's last step: the strike's first step is the whole body
+          return pose(keyName('swoop-strike', 0), h * down, { alpha: share(k + 1, n + 1), spot: down });
+        }
+        const u = share(tt + 1, half);
+        return pose(keyName('swoop-tell', (tt * part.clips['swoop-tell']) / Math.max(1, half)), from + (outL() - from) * u, { alpha: 1 - u, spot: u });
       }
       if (card === 'call') {
         const tellTicks = ticksOf(T.tellS.call), c = bigTell(T.tellS.call, tellTicks, part.clips['call-tell'], times);
@@ -219,15 +233,16 @@ function alive(T: BattlementTimes, at: BigMoment, now: number): BattlementPose {
       // the Block Drop (and a tell that names no card): he flies over the rider; the last key raises the block
       const tellTicks = ticksOf(T.tellS.drop), c = bigTell(T.tellS.drop, tellTicks, part.clips['drop-tell'], times);
       const tt = t ?? (until !== undefined ? Math.max(c.ticks - (until - now), 0) : 0);
-      return keyAt(c, tt) >= c.starts.length - 1 ? pose(keyName('drop-tell', 0), h) : hang(T, at, now, 'move', { held: true });
+      const p = keyAt(c, tt) >= c.starts.length - 1 ? pose(keyName('drop-tell', 0), h) : hang(T, at, now, 'move', { held: true });
+      return rises(T, at) ? { ...p, lift: p.lift * risen(times, tt) } : p;
     }
     case 'strike': {
       if (card === 'call') return pose(keyName('call-strike', 0), 0, { squash: breath(T, t ?? 0) });
       if (card === 'drop' || card === undefined) return pose(keyName('drop-strike', 0), h);
-      // the dive: back and down within one entry key, then the lane at the ground
-      const down = times.entryKey, tt = t ?? down, u = share(tt, down);
+      // the dive: a body that hurts is drawn whole, on every step, at the ground
+      const tt = t ?? 0;
       const k = whole !== undefined ? Math.floor((tt * part.clips['swoop-strike']) / Math.max(1, whole)) : part.clips['swoop-strike'] - 1;
-      return pose(keyName('swoop-strike', k), h * left(u), { alpha: share(tt + 1, down), spot: left(u) });
+      return pose(keyName('swoop-strike', k), 0);
     }
     case 'perch': {
       const crash = whole !== undefined && whole === T.crash && T.crash !== T.perch;
@@ -252,14 +267,12 @@ function alive(T: BattlementTimes, at: BigMoment, now: number): BattlementPose {
       return k === 0 ? hang(T, at, now, 'move', { block: false, held: true }) : pose(keyName('drop-recovery', k - 1), h);
     }
     case 'toMiddle': {
-      const up = t !== undefined ? easeOut(share(t, times.entryKey)) : 1, p = hang(T, at, now, 'move', { held: up < 1 });
+      const up = t !== undefined ? risen(times, t) : 1, p = hang(T, at, now, 'move', { held: up < 1 });
       return { ...p, lift: p.lift * up };
     }
     case 'opening': {
-      const tt = t ?? times.entryKey, toGo = until !== undefined ? until - now : times.entryKey;
-      const lands = TAKE_OFF_KEY, n = part.clips.open;
-      if (tt < times.entryKey) return pose(lands, h * left(share(tt, times.entryKey)));
-      if (toGo < times.entryKey) return pose(lands, h * easeOut(1 - share(toGo, times.entryKey)));
+      const tt = t ?? times.entryKey, n = part.clips.open;
+      if (tt < times.entryKey) return pose(TAKE_OFF_KEY, h * left(share(tt, times.entryKey)));
       // breathing in while the code draws him taller, out while he sinks (./big/big.ts, the opening)
       const span = HOLDS_A_BREATH * times.hold, in1 = ((tt % span) + span) % span;
       return pose(keyName('open', n > 1 && in1 >= span * HALF ? 1 : 0), 0, { squash: breath(T, tt) });
@@ -274,6 +287,28 @@ function alive(T: BattlementTimes, at: BigMoment, now: number): BattlementPose {
       return hang(T, at, now, 'move');
   }
 }
+/**
+ * How much of the hover he has risen to, `t` ticks into a state that begins on the ground and is in the air by
+ * the rules from its first tick: off the ground on that tick, at the hover one entry key later.
+ */
+function risen(times: BigTimes, t: number): number {
+  return easeOut(share(t + 1, times.entryKey));
+}
+
+/**
+ * RISES: whether a tell of the Block Drop begins on the ground. The loop's first card follows the entry at the
+ * fight's start, where he hangs, and an opening ever after, where he lies (skylord.ts, next: the opening's end
+ * begins step 0 again); the item does not say which. PICK, by arithmetic and no memory: the item's `since` is the
+ * body's first tick, which is the entry's first (src/sim/boss/index.ts: onScreenTick is the tick the body is made,
+ * and the entry is counted from it), so a tell that follows an opening begins an entry and an opening after it at
+ * the least, and the fight's first tell begins before that. An item that says no `since` rises nowhere: he pops
+ * to the hover (a named fault there). It gives way to the item's own word of where the body is and since which
+ * tick, asked for kit/REQUESTS.md (the lead's YES of 6:57 PM MT, (9)).
+ */
+function rises(T: BattlementTimes, at: BigMoment): boolean {
+  return at.since !== undefined && at.stateSince !== undefined && at.stateSince - at.since >= T.entry + T.opening;
+}
+
 /** The key that takes off and comes down: the Rookery Call's last recovery key, "it takes off again" (l.456). */
 const TAKE_OFF_KEY = `call-recovery-${part.clips['call-recovery']}`;
 

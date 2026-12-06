@@ -49,6 +49,7 @@ import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt, poseAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
+import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
 import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
@@ -57,8 +58,19 @@ import { FLASH, flashFrom, flashOf } from '../flash';
 import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
-import { BODIES as BIG_LINES } from '../big/index';
+import { BODIES as GIANT_LINES } from '../big/index';
+import { BATTLEMENT, battlementPainter } from '../battlement';
 import { LORDS as LORD_ROWS, LORD_FORM, lordBody, lordPainter } from '../lord';
+
+/**
+ * The bodies with a painter of their own that the page lays as it lays a big one (by look and form, from the
+ * register's own line): the giants' painter's (../big/index.ts) and the boss that flies (../battlement.ts), so
+ * the outline judge and the ice read him as they read the others.
+ */
+const BIG_LINES: readonly BodyLine[] = [
+  ...GIANT_LINES,
+  { pack: BATTLEMENT.pack, look: BATTLEMENT.id, form: BATTLEMENT.form, painter: (frames) => battlementPainter(frames) },
+];
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
 const PACK_BASE = '/out/work/bodies/pack/';
