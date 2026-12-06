@@ -5,6 +5,32 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 74: A SHEET, NO REV. THE TALL NAME PLATE OF A BOSS WHOLE AND WITH A SHORT RUN, BESIDE TODAY, FOUR WINDOWS (written 12:33 PM MT by the clock, Dec 6, 2026); stills made on agent/world-kit aef01078, which holds main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee. NOTHING MADE, NOTHING WIRED, NOTHING OF THE PACK MOVED
+
+By the lead's order of 11:42 AM MT ("NEXT: YES, the short cut of the tall name plate (megabytes), a sheet beside today first") under the ruling of 5:18 AM MT (THE BOUND) and of 5:47 AM MT.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the tall name plate whole and with a run of 512 px beside today, the four windows and the run at 300 percent, not approved, main 7e5612b0 - 2938x2870.webp (878,412 B). Script: assets-src/ui-kit/proof_tall_short.py (RECIPE.md, KIT 74).
+
+WHAT STANDS TODAY (MEASURED by `node pipeline/art/ui_kit.trim.mjs --where plate.boss_name.tall`: 0 places): no carried moment draws the tall plate, so today it costs the picture memory nothing and a short cut gives nothing back until the plate is wired. The megabytes below are what the wiring will cost.
+- whole: 1809 x 195 px, ends 75 and 75, a run of 1659: 1,411,020 B loaded.
+- a run of 512: 662 x 195: 516,360 B loaded, 894,660 B fewer.
+- a run of 256: 406 x 195: 316,680 B loaded, 1,094,340 B fewer.
+
+MEASURED by the script before the sheet was written (five moments of the boss bar, four windows, Text 100: 20 cells):
+- today's still and the tall plate's differ in every one of the 20 cells (2,271,627 px together).
+- THE WHOLE AGAINST A RUN OF 512: 322,297 px differ at all, 106 by more than 8 levels, 0 by more than 64, the largest 17; 4,303 lie on a word (the rim of a letter and its shadow, where the plate shows through), 0 of those by more than 8 levels, the largest 2; 0 lie outside the plate's box. The run is drawn at 0.50 to 1.19 times its made px (the most: the sideways phone, bar_giant).
+- THE WHOLE AGAINST A RUN OF 256: 408,801 px differ at all, 232 by more than 8 levels, 0 by more than 64, the largest 31; 5,216 on a word, 0 of those by more than 8, the largest 2; 0 outside the plate's box. Drawn at 1.00 to 2.38 times its made px.
+- bar_giant by window, the run of 512: the computer 9,671 px at all, 3 by more than 8, the largest 17; the iPad 17,377, 11, 14; the upright phone 36,411, 7, 10; the sideways phone 21,237, 8, 16.
+- The trial file out/work/tallp/lay_tall.json was made again on this head (proof_tall.py lay, stills at Text 150) and is byte for byte KIT 69's.
+- After the trial: `unpack` said "the pack is the committed one again (3 files, by sha256)" twice; git status showed no path of public/.
+
+LOOKED (my eye, the sheet at 100 percent and its cuts at 300 percent): I see no difference between the whole and either short run in any window; the field's fine grain and the two gold lines read the same.
+
+MY PICK: a run of 512 (it is squeezed or stretched least over the four windows: 0.82 on the computer, 1.07 on the iPad, 0.87 on the upright phone, 1.19 on the sideways phone for the widest name). By the bound of 5:47 AM MT it does not ride of itself: no px differs by more than 64, but px on a word's rim differ (by 2 levels at most), so it waits for the lead's look. HOW IT WOULD BE MADE: `SHORT` of pipeline/art/ui_kit.trim.mjs names a part only when a page draws it (its line 265 throws for a file no page draws), so the cut is made in the commit AFTER the third helper's wiring lands, red first, one picture a commit, the pack a commit of its own.
+
+NOT RUN for this sheet: any test, tsc, the build, the checks. NOT DONE: the same at Text 150 (the boss bar's layouts are one at every Text size; the name is larger there and the plate higher: STATED, not drawn here).
+
+
 ## KIT 73: ROW (h) READ BY THE RULING OF 3:23 AM AND CURED BY THE MEASURE; ROW (w) WITH THE SUMMARY'S AND THE OVERFLOW'S NAMES, RED FIRST (written 12:25 PM MT by the clock, Dec 6, 2026). Handed: 3e3a19f6f142df97fcfae270f22a34b9947dfff9 on agent/world-kit, a child of KIT 72 eb582fea through 1adf5a5a; HOLDS MAIN 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee
 
 No test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` was in my list before this hand-in (exit 0, among the 21 checks).

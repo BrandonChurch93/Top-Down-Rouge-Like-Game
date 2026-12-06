@@ -1605,6 +1605,13 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 74: the tall name plate with a short run, a trial and its one sheet; nothing generated, no take, no model, nothing kept in the pack
+
+- No picture was generated; no call of a picture tool was made. The short pictures of the trial (a run of 512 px and of 256 px) are the pack's own `kit/plate.boss_name.tall.png` through `assets-src/ui-kit/trim/make.py` `smaller` (the two ends as cut, the run between them made shorter with Pillow's Lanczos on colour multiplied by alpha): the very function every run of the trim is made with. They stood in the WORKING TREE's `public/assets/ui` for the time of a drawing and were taken out again (`unpack`, the three files checked by sha256 against the commit). Nothing of them is committed.
+- The sheet: `assets-src/ui-kit/proof_tall_short.py` (its head says the steps): the five boss bar moments by `node tests/world/kit/stills.mjs --source` at Text 100, as the carried layouts hold them (`now`), through the tool's trial `--lay out/work/tallp/lay_tall.json` with the pack as committed (`whole`), the same `--wordless` (`bare`), and with each short picture (`short512`, `short256`). The trial file is `proof_tall.py lay`'s of KIT 69, made again on this head from stills at Text 150 and found byte for byte the same.
+- The script PROVES before it writes: today's still and the tall plate's differ in every one of the 20 cells; the whole against each short one px for px (the counts are on the sheet's foot).
+- Written 12:32 PM MT, Dec 6, 2026: `assets-src/ui-kit/proof/Dusk Knight - the tall name plate whole and with a run of 512 px beside today, the four windows and the run at 300 percent, not approved, main 7e5612b0 - 2938x2870.webp`.
+
 ## KIT 71: the tall chest ribbon, the kept ribbon made higher of its own px, and its one sheet; nothing generated, no take, no model
 
 - No picture was generated; no call of a picture tool was made. Every px of `assets-src/ui-kit/tall/section.strip.iron.tall.webp` is a px of the kit's `assets-src/ui-kit/trim/section.strip.iron.webp` moved whole rows and columns; none is mirrored, painted or blended.
