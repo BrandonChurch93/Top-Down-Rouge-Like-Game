@@ -12,7 +12,9 @@ import type { Binder } from '../bind';
 import { bodyLines, relicTags } from '../card-lines';
 import type { Line } from '../card-lines';
 import type { RunUi } from '../flow';
+import { standInPart } from '../compose';
 import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
+import { COMMITTED } from '../kit-register';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { lineCount, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
@@ -798,11 +800,133 @@ function bindShowItems(elements: LayoutElement[], overlay: ChestOverlay, rewards
   return framed;
 }
 
-export const bind: Binder = (elements, { state, file, ui }) => {
+// ---------------------------------------------------------------------------------------------------------------
+// ONE CHEST, ONE SIZE (the lead's ruling of Dec 6, 2026, 2:52 AM MT, on the sixth reader's O1496: "ONE CHEST,
+// ONE SIZE: the open chest's body is drawn at the closed chest's width in every window, its base where the
+// closed one's stood, the lid rising above it; the buttons stand clear under its foot by the kit's own gap;
+// ... nothing is laid over it"; as he ruled it on the sheet of the three ways, 4:31 AM MT: way B, the landing's
+// size kept, the cards over the open top, the buttons clear by the pair's gap, and no chest on a file that
+// holds none).
+//
+// READ: the composed files give the chest a box of its own in every moment (the computer's: 430 wide as it
+// lands, 301 under a peak of one, 344 under a summary of one), and the painter lays the kit's piece whole in
+// that box, as large as the box holds (src/ui/compose.ts `standInPart`; src/ui/kit-register.ts `lay`). The
+// kit's two pieces are painted on one canvas width, the body at one scale and one place of it, the foot on the
+// foot (tests/world/kit/ui_kit.offered.test.ts: "the two chests are of one width ..."), and each is made
+// smaller once, whole, to its own widest draw (the register's `trimmed`). Two boxes of ONE WIDTH, each of its
+// piece's own shape, on one foot line, are therefore one chest: the body as wide, the lid rising over it.
+
+/** The summaries' files (src/ui/flow.ts `runScreen` names the one that stands). */
+const SUMMARIES = ['chest_summary_one', 'chest_summary_no_redraw', 'chest_summary_redraw_0', 'chest_summary_redraw_1', 'chest_overflow', 'chest_war_chest'] as const;
+/** The composed file whose foot holds two buttons side by side: its gap is the gap under the chest's foot. */
+const PAIR_FILE = 'chest_summary_redraw_1';
+/** Every composed moment a chest may stand on, from its landing to COLLECT. */
+const CHEST_MOMENTS: readonly string[] = [...new Set([...Object.values(PARTS), ...PEAKS, ...SUMMARIES])];
+const LANDING = PARTS.lands;
+
+/** The chest on a file: the element at its top whose picture stands in for a piece the kit has cut, with that piece's size as cut. */
+interface ChestStand { el: LayoutElement; wide: number; high: number }
+const isCut = (part: string): boolean => COMMITTED.parts[part] !== undefined;
+function chestOn(elements: LayoutElement[]): ChestStand | null {
+  for (const el of elements) {
+    if (el.pin !== undefined || el.box === undefined || el.part !== undefined) continue;
+    const part = standInPart(el.picture, isCut);
+    if (part === undefined) continue;
+    const [wide, high] = COMMITTED.parts[part]!.size;
+    return { el, wide, high };
+  }
+  return null;
+}
+
+const besideX = (a: number[], b: number[]): boolean => a[X]! < b[X]! + b[W]! - HAIR && b[X]! < a[X]! + a[W]! - HAIR;
+const hasTableWords = (el: LayoutElement): boolean => find([el], (d) => d.text_key !== undefined || d.name_id !== undefined) !== null;
+
+/**
+ * The gap under the chest's foot.
+ * PICK (the ruling says "by the kit's own gap"; src/data names no gap, and the composer's `gap` is not carried
+ * into the build): the room the same family's composed pair of `Redraw` and `COLLECT` keeps between its two
+ * buttons: across where they stand side by side, down where one stands over the other. None where no such
+ * pair is to hand.
+ */
+function footGap(elements: LayoutElement[] | undefined): number {
+  const pair = (elements ?? []).filter((el) => el.text_key === KEY_COLLECT || el.text_key === KEY_REDRAW);
+  if (pair.length <= 1) return 0;
+  const [left, next] = [...pair].sort((a, b) => boxOf(a)[X]! - boxOf(b)[X]!) as [LayoutElement, LayoutElement];
+  if (boxOf(next)[X]! >= right(left) - HAIR) return boxOf(next)[X]! - right(left);
+  const [upper, lower] = [...pair].sort((a, b) => boxOf(a)[Y]! - boxOf(b)[Y]!) as [LayoutElement, LayoutElement];
+  return boxOf(lower)[Y]! >= bottom(upper) - HAIR ? boxOf(lower)[Y]! - bottom(upper) : 0;
+}
+
+/**
+ * Where a file lets the chest end: the foot of the chest's own box in it, lifted until every button of the
+ * file that stands under the chest's top, across the landing's span, is `gap` clear of it.
+ */
+function footOn(elements: LayoutElement[], chest: LayoutElement, span: number[], gap: number): number {
+  const buttons = elements.filter((el) => el.pin === undefined && (el.text_key === KEY_COLLECT || el.text_key === KEY_REDRAW || el.text_key === KEY_SKIP));
+  return Math.min(bottom(chest), ...buttons.filter((b) => besideX(boxOf(b), span) && boxOf(b)[Y]! > boxOf(chest)[Y]!).map((b) => boxOf(b)[Y]! - gap));
+}
+
+/**
+ * The chest of this file as wide as the landing's and where the landing's stands across, of its piece's own
+ * shape, on the one foot line of its window and Text size: the lowest line every file that holds a chest
+ * lets it end on (`footOn`). So the closed chest and the open one are one chest from the landing to COLLECT,
+ * whatever the chest holds.
+ * PICK (the ruling: "its base where the closed one's stood"; the files stand the chest on unlike lines, the
+ * upright phone's summary higher than its show, and a button of the computer's and the iPad's summaries lies
+ * over the composed foot): one line for all the files of a window at one Text size, the highest of theirs.
+ * A file that holds no chest is given none. With no file but its own to hand (a test that binds by hand; the
+ * page asks for the others and lays the screen when they have come) the chest keeps its own file's width.
+ */
+function oneChest(elements: LayoutElement[], file: LayoutFile, sibling: ((moment: string) => LayoutFile | null) | undefined): LayoutElement | null {
+  const own = chestOn(elements);
+  if (own === null) return null;
+  const lists = sibling === undefined ? [] : CHEST_MOMENTS.map((moment) => sibling(moment)?.elements).filter((list): list is LayoutElement[] => list !== undefined);
+  const landing = chestOn(sibling?.(LANDING)?.elements ?? []);
+  const span = boxOf((landing ?? own).el);
+  const gap = footGap(sibling?.(PAIR_FILE)?.elements ?? file.elements);
+  let foot = footOn(file.elements, chestOn(file.elements)?.el ?? own.el, span, gap);
+  for (const list of lists) {
+    const stand = chestOn(list);
+    if (stand !== null) foot = Math.min(foot, footOn(list, stand.el, span, gap));
+  }
+  const high = span[W]! * (own.high / own.wide);
+  own.el.box = [span[X]!, foot - high, span[W]!, high];
+  return own.el;
+}
+
+/**
+ * The opened chest is drawn whole and clear, or not at all (research/round7/compose/look/chest/RULES.md l.125,
+ * rule 21: "it is never drawn half hidden"). The cards may lie over the open top (the ruling's way B).
+ * PICK (no line says how much of the chest a card may cover): the chest is not drawn where the half of its
+ * box or more lies under what is drawn after it with words of the text table (a card, the cards' window, the
+ * note, the gold, a button); it is drawn wherever less does. A stand-in for a painting the build does not
+ * hold says words of its own and none of the table: it hides no chest.
+ */
+function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
+  const [left, top, wide, high] = boxOf(chest) as [number, number, number, number];
+  if (!(wide > 0 && high > 0)) return true;
+  const over = elements.slice(elements.indexOf(chest) + 1).filter((el) => el.hidden !== true && el.pin === undefined && hasTableWords(el))
+    .map((el) => [Math.max(left, boxOf(el)[X]!), Math.max(top, boxOf(el)[Y]!), Math.min(left + wide, right(el)), Math.min(top + high, bottom(el))] as const).filter(([x0, y0, x1, y1]) => x1 > x0 && y1 > y0);
+  // What they cover together: strip by strip across, the lengths down that any of them covers.
+  const cuts = [...new Set(over.flatMap(([x0, , x1]) => [x0, x1]))].sort((a, b) => a - b);
+  let under = 0;
+  cuts.slice(1).forEach((to, i) => {
+    const from = cuts[i]!;
+    let at = top;
+    for (const [, y0, , y1] of over.filter(([x0, , x1]) => x0 <= from && x1 >= to).sort((a, b) => a[1] - b[1])) {
+      if (y1 > at) { under += (y1 - Math.max(y0, at)) * (to - from); at = y1; }
+    }
+  });
+  return under * HALF >= wide * high - HAIR;
+}
+
+export const bind: Binder = (elements, { state, file, ui, sibling }) => {
   if (state === null) return;
   bindHud(elements, state);
   const overlay = chestOf(state);
   if (overlay === null) return;
+  // The chest at its one size and on its one foot line, before the cards are laid over it.
+  const stand = oneChest(elements, file, sibling);
   const chest = state.field.chests.find((c) => c.id === overlay.chestId);
   // The gold block: the chest's own gold and the gold of the places with no rank to give, each as Collect credits
   // its line (the composed chest_overflow: 175 beside a note of 25 on a chest of 150).
@@ -865,4 +989,6 @@ export const bind: Binder = (elements, { state, file, ui }) => {
   for (const el of [...byKey(elements, REDRAW_DIM_USED), ...byKey(elements, REDRAW_DIM_NONE)]) {
     if (dim === null) el.hidden = true; else el.text_key = dim;
   }
+  // The chest is drawn whole and clear enough, or not at all: said last, when everything over it stands.
+  if (stand !== null) stand.hidden = halfHidden(elements, stand);
 };

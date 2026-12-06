@@ -22,9 +22,9 @@
 //      further (the gap the same family's composed pair of Redraw and COLLECT keeps).
 //   3. NEVER HALF HIDDEN (research/round7/compose/look/chest/RULES.md l.125, rule 21: "The opened chest is
 //      drawn whole and clear, or not at all ...: it is never drawn half hidden"; the ruling's way B lets the
-//      cards lie over the open top): the chest is not drawn where the half of its height or more lies under
-//      what stands over it with words of its own (a card, the note, the gold, a button), and is drawn wherever
-//      less does.
+//      cards lie over the open top): the chest is not drawn where the half of its box or more lies under what
+//      is drawn after it with words of the text table (a card, the note, the gold, a button), and is drawn
+//      wherever less does. A stand-in for a painting says words of its own and none of the table.
 //   4. UNDER THE CARDS, AND NONE ADDED: the chest is drawn before every card of its file; a file that holds no
 //      chest is given none (the ruling's (i)).
 // No number of the game is typed: the counts are the data's, the sizes the kit's register's and the files'.
@@ -47,6 +47,8 @@ const FIRST = 1;
 const SEED = 1;
 const SCREEN = 'chest';
 const HALF = FIRST / (FIRST + FIRST);
+/** A share as a percentage, for the printed line. */
+const PERCENT = 100;
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 /** Less than this of a unit is the arithmetic's own. */
 const NEAR = 1e-3;
@@ -98,15 +100,23 @@ const isCut = (part: string): boolean => COMMITTED.parts[part] !== undefined;
 /** The chests of a file: what stands at its top with a picture that stands in for a piece the kit has cut. */
 const chestsOf = (elements: LayoutElement[]): { el: LayoutElement; part: string }[] =>
   elements.flatMap((el) => { const part = el.pin === undefined && el.part === undefined ? standInPart(el.picture, isCut) : undefined; return part === undefined ? [] : [{ el, part }]; });
-const hasWords = (el: LayoutElement): boolean => find([el], (d) => d.text_key !== undefined || d.name_id !== undefined || d.text !== undefined) !== null;
-/** The share of a chest's height that lies under what is drawn after it, over it, with words of its own. */
+const hasTableWords = (el: LayoutElement): boolean => find([el], (d) => d.text_key !== undefined || d.name_id !== undefined) !== null;
+/** The share of a chest's box that lies under what is drawn after it, over it, with words of the text table. */
 function hiddenShare(elements: LayoutElement[], chest: LayoutElement): number {
-  const [top, foot] = [box(chest)[Y]!, bottom(chest)];
-  const spans = elements.slice(elements.indexOf(chest) + FIRST).filter((el) => el.hidden !== true && el.pin === undefined && hasWords(el) && across(el, chest))
-    .map((el): [number, number] => [Math.max(top, box(el)[Y]!), Math.min(foot, bottom(el))]).filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
-  let [under, at] = [0, top];
-  for (const [a, b] of spans) { if (b > at) { under += b - Math.max(a, at); at = b; } }
-  return foot > top ? under / (foot - top) : 0;
+  const [left, top] = [box(chest)[X]!, box(chest)[Y]!];
+  const over = elements.slice(elements.indexOf(chest) + FIRST).filter((el) => el.hidden !== true && el.pin === undefined && hasTableWords(el))
+    .map((el) => ({ x0: Math.max(left, box(el)[X]!), y0: Math.max(top, box(el)[Y]!), x1: Math.min(right(chest), right(el)), y1: Math.min(bottom(chest), bottom(el)) })).filter((r) => r.x1 > r.x0 && r.y1 > r.y0);
+  const cuts = [...new Set(over.flatMap((r) => [r.x0, r.x1]))].sort((a, b) => a - b);
+  let under = 0;
+  cuts.slice(FIRST).forEach((to, i) => {
+    const from = cuts[i]!;
+    let at = top;
+    for (const r of over.filter((o) => o.x0 <= from && o.x1 >= to).sort((a, b) => a.y0 - b.y0)) {
+      if (r.y1 > at) { under += (r.y1 - Math.max(r.y0, at)) * (to - from); at = r.y1; }
+    }
+  });
+  const area = box(chest)[W]! * box(chest)[H]!;
+  return area > 0 ? under / area : FIRST;
 }
 /** The gap a file's pair of Redraw and COLLECT keeps: across where they stand side by side, down where one stands over the other. */
 function pairGap(file: LayoutFile | null): number | null {
@@ -202,7 +212,7 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 
-  it('NEVER HALF HIDDEN: the chest is not drawn where the half of its height or more lies under a card, the note, the gold or a button, and is drawn wherever less does', () => {
+  it('NEVER HALF HIDDEN: the chest is not drawn where the half of its box or more lies under a card, the note, the gold or a button, and is drawn wherever less does', () => {
     const faults: string[] = [];
     const gone = new Map<string, number>();
     let [drawn, held] = [0, 0];
@@ -210,12 +220,12 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
       held++;
       const share = hiddenShare(f.elements, el);
       if (el.hidden === true) {
-        const key = `${show.family}${show.size} ${f.moment}`;
+        const key = `${show.family}${show.size} ${f.moment} ${Math.round(share * PERCENT)}%`;
         gone.set(key, (gone.get(key) ?? 0) + FIRST);
-        if (share < HALF - NEAR) faults.push(`${f.at}: not drawn, ${share} of its height hidden`);
+        if (share < HALF - NEAR) faults.push(`${f.at}: not drawn, ${share} of its box hidden`);
       } else {
         drawn++;
-        if (share >= HALF - NEAR) faults.push(`${f.at}: drawn with ${share} of its height hidden`);
+        if (share >= HALF - NEAR) faults.push(`${f.at}: drawn with ${share} of its box hidden`);
       }
     }
     console.log(`one chest: never half hidden: ${held} chests held, ${drawn} drawn, ${held - drawn} not drawn (${[...gone].map(([k, n]) => `${k}: ${n}`).join('; ')}); ${faults.length} faults${faults.length > 0 ? `, the first: ${faults[0]}` : ''}`);
