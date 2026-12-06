@@ -1,5 +1,16 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 4:58 PM MT, Dec 6: THE JOIN OF THE LURE BOLTS OVER THE MAIN OF T53: a88ea86c on agent/signs-b-b319 (442b45e2 + main d76bc4f5 merged), measured again
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
+
+- THE HEAD MEASURED: a88ea86c536fe00ffb089970b9810ef1209c4dbb = 442b45e28f225ba32156d6ab806bd038f5685411 (the entry below) + main d76bc4f5fa369c3bba11f42389b0def180772ee1 (T53, fetched by its full sha, `git merge`, no conflict, no line typed by me). Main read again by ls-remote just before this entry: d76bc4f5fa369c3bba11f42389b0def180772ee1.
+- ON a88ea86c, niced (nice -n 15), one at a time, nothing beside: `npx tsc --noEmit` exit 0; tests/sim/boss whole (4:48:15 to 4:55:52 PM): 277 files (273 passed, 4 skipped), 4,706 tests: 4,658 passed, 0 failed, 37 skipped, 11 todo, exit 0; tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways: 67 files, 1,133 tests: 1,130 passed, 3 expected fail (hand-paint, another owner's), 0 failed, exit 0; `npm run build` exit 0; status 0 lines after.
+- NOT RUN: the whole npm test, the replays, the bots, the levels, the deep rides, the walk, the page checks.
+- WHY BEFORE THE GATE: the whole gate on d76bc4f5 holds this tree for about nine hours and runs alone; the merge of main into the join could not be measured beside it, and the cut of T54 is at about 5:45 PM. The gate starts right after this entry, about 12 minutes later than it could have: my decision.
+- STILL OPEN AND NOT MINE (STATED by J2, 2:25 PM): the scene's row, the contract's clause, the riders' ride of her fight.
+- The head that is pushed is this entry's commit on top of a88ea86c: it differs from it by this file alone.
+
 ## 2:35 PM MT, Dec 6: THE JOIN OF THE LURE BOLTS, ONE HEAD FOR T54: 52435b3d on agent/signs-b-b319 (J2's green 4047cadb + my agent/signs-b 94fb8c5e)
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
