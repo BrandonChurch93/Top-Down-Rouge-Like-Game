@@ -1,0 +1,380 @@
+{
+ "made_by": "chest.py",
+ "note": "Where the gold of the chest lies thickest in each key, read off the paint by chest.py. `fromFootPx`: px of the keys' canvas from its foot point (x right, y down; mirror x when the body faces left).",
+ "canvas": {
+  "width": 768,
+  "height": 640,
+  "footX": 384,
+  "footY": 600
+ },
+ "keys": {
+  "move-1": {
+   "atPx": [
+    303,
+    294
+   ],
+   "fromFootPx": [
+    -81,
+    -306
+   ],
+   "goldPxNear": 418,
+   "goldPx": 512,
+   "fromFootL": [
+    -0.1414,
+    -0.5342
+   ]
+  },
+  "move-2": {
+   "atPx": [
+    304,
+    274
+   ],
+   "fromFootPx": [
+    -80,
+    -326
+   ],
+   "goldPxNear": 427,
+   "goldPx": 514,
+   "fromFootL": [
+    -0.1397,
+    -0.5691
+   ]
+  },
+  "move-3": {
+   "atPx": [
+    300,
+    293
+   ],
+   "fromFootPx": [
+    -84,
+    -307
+   ],
+   "goldPxNear": 433,
+   "goldPx": 527,
+   "fromFootL": [
+    -0.1466,
+    -0.5359
+   ]
+  },
+  "move-4": {
+   "atPx": [
+    299,
+    299
+   ],
+   "fromFootPx": [
+    -85,
+    -301
+   ],
+   "goldPxNear": 423,
+   "goldPx": 510,
+   "fromFootL": [
+    -0.1484,
+    -0.5254
+   ]
+  },
+  "idle-1": {
+   "atPx": [
+    314,
+    285
+   ],
+   "fromFootPx": [
+    -70,
+    -315
+   ],
+   "goldPxNear": 436,
+   "goldPx": 541,
+   "fromFootL": [
+    -0.1222,
+    -0.5499
+   ]
+  },
+  "idle-2": {
+   "atPx": [
+    306,
+    270
+   ],
+   "fromFootPx": [
+    -78,
+    -330
+   ],
+   "goldPxNear": 433,
+   "goldPx": 542,
+   "fromFootL": [
+    -0.1362,
+    -0.5761
+   ]
+  },
+  "hit-1": {
+   "atPx": [
+    305,
+    310
+   ],
+   "fromFootPx": [
+    -79,
+    -290
+   ],
+   "goldPxNear": 453,
+   "goldPx": 517,
+   "fromFootL": [
+    -0.1379,
+    -0.5062
+   ]
+  },
+  "hit-2": {
+   "atPx": [
+    313,
+    297
+   ],
+   "fromFootPx": [
+    -71,
+    -303
+   ],
+   "goldPxNear": 428,
+   "goldPx": 512,
+   "fromFootL": [
+    -0.1239,
+    -0.5289
+   ]
+  },
+  "arrival-1": {
+   "atPx": [
+    303,
+    331
+   ],
+   "fromFootPx": [
+    -81,
+    -269
+   ],
+   "goldPxNear": 346,
+   "goldPx": 414,
+   "fromFootL": [
+    -0.1414,
+    -0.4696
+   ]
+  },
+  "arrival-2": {
+   "atPx": [
+    310,
+    314
+   ],
+   "fromFootPx": [
+    -74,
+    -286
+   ],
+   "goldPxNear": 300,
+   "goldPx": 371,
+   "fromFootL": [
+    -0.1292,
+    -0.4993
+   ]
+  },
+  "arrival-3": {
+   "atPx": [
+    291,
+    289
+   ],
+   "fromFootPx": [
+    -93,
+    -311
+   ],
+   "goldPxNear": 331,
+   "goldPx": 418,
+   "fromFootL": [
+    -0.1623,
+    -0.5429
+   ]
+  },
+  "windup-1": {
+   "atPx": [
+    312,
+    293
+   ],
+   "fromFootPx": [
+    -72,
+    -307
+   ],
+   "goldPxNear": 353,
+   "goldPx": 441,
+   "fromFootL": [
+    -0.1257,
+    -0.5359
+   ]
+  },
+  "windup-2": {
+   "atPx": [
+    306,
+    287
+   ],
+   "fromFootPx": [
+    -78,
+    -313
+   ],
+   "goldPxNear": 288,
+   "goldPx": 343,
+   "fromFootL": [
+    -0.1362,
+    -0.5464
+   ]
+  },
+  "windup-3": {
+   "atPx": [
+    336,
+    259
+   ],
+   "fromFootPx": [
+    -48,
+    -341
+   ],
+   "goldPxNear": 170,
+   "goldPx": 211,
+   "fromFootL": [
+    -0.0838,
+    -0.5953
+   ]
+  },
+  "strike-1": {
+   "atPx": [
+    344,
+    260
+   ],
+   "fromFootPx": [
+    -40,
+    -340
+   ],
+   "goldPxNear": 357,
+   "goldPx": 421,
+   "fromFootL": [
+    -0.0698,
+    -0.5935
+   ]
+  },
+  "strike-2": {
+   "atPx": [
+    320,
+    275
+   ],
+   "fromFootPx": [
+    -64,
+    -325
+   ],
+   "goldPxNear": 474,
+   "goldPx": 560,
+   "fromFootL": [
+    -0.1117,
+    -0.5673
+   ]
+  },
+  "strike-3": {
+   "atPx": [
+    322,
+    288
+   ],
+   "fromFootPx": [
+    -62,
+    -312
+   ],
+   "goldPxNear": 417,
+   "goldPx": 496,
+   "fromFootL": [
+    -0.1082,
+    -0.5446
+   ]
+  },
+  "recovery-1": {
+   "atPx": [
+    328,
+    340
+   ],
+   "fromFootPx": [
+    -56,
+    -260
+   ],
+   "goldPxNear": 349,
+   "goldPx": 394,
+   "fromFootL": [
+    -0.0978,
+    -0.4539
+   ]
+  },
+  "recovery-2": {
+   "atPx": [
+    315,
+    317
+   ],
+   "fromFootPx": [
+    -69,
+    -283
+   ],
+   "goldPxNear": 346,
+   "goldPx": 410,
+   "fromFootL": [
+    -0.1204,
+    -0.494
+   ]
+  },
+  "recovery-3": {
+   "atPx": [
+    311,
+    315
+   ],
+   "fromFootPx": [
+    -73,
+    -285
+   ],
+   "goldPxNear": 323,
+   "goldPx": 402,
+   "fromFootL": [
+    -0.1274,
+    -0.4975
+   ]
+  },
+  "death-1": {
+   "atPx": [
+    295,
+    287
+   ],
+   "fromFootPx": [
+    -89,
+    -313
+   ],
+   "goldPxNear": 527,
+   "goldPx": 655,
+   "fromFootL": [
+    -0.1554,
+    -0.5464
+   ]
+  },
+  "death-2": {
+   "atPx": [
+    328,
+    334
+   ],
+   "fromFootPx": [
+    -56,
+    -266
+   ],
+   "goldPxNear": 511,
+   "goldPx": 603,
+   "fromFootL": [
+    -0.0978,
+    -0.4643
+   ]
+  },
+  "death-3": {
+   "atPx": [
+    333,
+    429
+   ],
+   "fromFootPx": [
+    -51,
+    -171
+   ],
+   "goldPxNear": 493,
+   "goldPx": 654,
+   "fromFootL": [
+    -0.089,
+    -0.2985
+   ]
+  }
+ }
+}

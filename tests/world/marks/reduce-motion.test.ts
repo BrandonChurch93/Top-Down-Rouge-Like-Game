@@ -5,6 +5,8 @@
 // The marks' painters read the bit nowhere: both cues are steady already (paint.ts, going and coming:
 // "nothing changes with `t` or with the moment"), so there is no motion of theirs to still, and a row paints
 // the same with the bit and without it. The sizes here are the test's own.
+// SINCE Dec 5, 2026, 4:06 PM MT the lane's way A chevrons read the bit (chevron-step.test.ts): the last test
+// here is restated and says so; every row of this file still paints the same with the bit and without.
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter } from '../../../src/contracts/world';
@@ -53,10 +55,24 @@ describe('the bit `reduceMotion` on a row of the marks', () => {
     }
   });
 
-  it('no file of the marks reads the bit', () => {
+  // RESTATED Dec 5, 2026, 4:06 PM MT (before: "no file of the marks reads the bit"; it went red, as it should,
+  // when the lane's chevrons learnt their reduced-motion step, chevron-step.test.ts, the lead's ruling of
+  // 4:02 PM MT): the bit is named once (numbers.ts) and read in one place, where a lane's tell is asked
+  // whether it wears way A's chevrons (paint.ts, wayAOf); no other file of the marks names it.
+  it('the bit is named once and read by the lane\'s chevrons alone', () => {
     const dir = new URL('../../../src/world/marks/', import.meta.url);
     const files = readdirSync(dir).filter((f) => f.endsWith('.ts'));
     expect(files.length).toBeGreaterThan(3);
-    for (const f of files) expect(readFileSync(new URL(f, dir), 'utf8'), f).not.toContain('reduceMotion');
+    const count = (text: string, word: string): number => text.split(word).length - 1;
+    for (const f of files) {
+      const text = readFileSync(new URL(f, dir), 'utf8');
+      const named = count(text, 'REDUCE_MOTION_BIT');
+      if (f === 'numbers.ts') expect(named, f).toBe(1);
+      else if (f === 'paint.ts') expect(named, f).toBe(2);
+      else {
+        expect(named, f).toBe(0);
+        expect(text, f).not.toContain('reduceMotion');
+      }
+    }
   });
 });

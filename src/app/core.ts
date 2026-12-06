@@ -30,6 +30,7 @@ import { buildModules, createSim, frame, frameRules } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
 import { createEliteCues } from './elite-cue';
+import { createSlotsUnder } from './slots-under';
 import type { Leaving } from '../ui/edge-marker';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { inputOf as reviveInput } from '../ui/binders/revive_prompt';
@@ -247,6 +248,8 @@ export interface Core {
   packThings(): readonly string[];
   /** The elites that withdrew at the boss's warning that stands, for their edge cue (src/app/elite-cue.ts); none outside a run. */
   leaving(): readonly Leaving[];
+  /** How strongly each row of slots is drawn, by its part's name, while a big body stands under it (src/app/slots-under.ts); every row whole from a run's begin. */
+  slotsUnder(): Readonly<Record<string, number>>;
   stateHash(): string | null;
   replay(): ReplayFile | null;
   soundCounts(): Record<string, number>;
@@ -257,11 +260,11 @@ export interface Core {
   /** Called when a run starts: the scene is reset. */
   onRun: (() => void) | null;
   /**
-   * Called at the press that starts a level, with the level, where the page asks the door for its land before
+   * Called at the press that starts a level, with the level and the control pressed, where the page asks the door for its land before
    * the ride (R119, the lead's ruling of Dec 4, 2026, 2:58 PM MT: "every pack that level draws from ... must
    * stand"). The page answers by `landAnswer`. Null: no page asks, and the press rides at once (Node, a tool).
    */
-  onLandAsk: ((level: string) => void) | null;
+  onLandAsk: ((level: string, control: string | null) => void) | null;
   /** True from that press until the page has answered: the screen before (or the plate) stays and takes no press. */
   asking(): boolean;
   /** The level whose land did not load while the plate of it stands (src/ui/land-refused.ts); null else. */
@@ -270,6 +273,13 @@ export interface Core {
   under(): ScreenNow;
   /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
   landAnswer(stands: boolean): void;
+  /**
+   * The start of the ride a press waits to begin, as the ride would have it now; null where no press waits
+   * (none asked, the ride begun, the way back taken). The page asks for the ride's own pictures by it at the
+   * press, beside the land (the lead's ruling of Dec 5, 2026, 9:10 PM MT: "the icons are asked at the press
+   * beside the land"; src/app/ride-list.ts `startPictures`). Nothing is begun, counted or kept by reading it.
+   */
+  wantedStart(): RunStart | null;
   /**
    * The page's loop has thrown in a ride (src/app/ride-fault.ts; the manager's BUILD-55, point 2, l.14 to l.17 of
    * work/manager/BUILD-55.md; the lead's order of Dec 4, 2026, 9:11 PM MT). From this call on, for good:
@@ -347,6 +357,7 @@ export function createCore(options: CoreOptions): Core {
   const store: Store = savedSettings ?? createStore();
   const sounds = new SoundSession();
   const cues = createEliteCues();
+  const rowsUnder = createSlotsUnder();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
   const modules = options.modules ?? ((): Modules => withStandInXp(buildModules()));
   const rules: FrameRules = frameRules(data, frameStallPauseS());
@@ -607,6 +618,7 @@ export function createCore(options: CoreOptions): Core {
     skipOwed = false;
     bar = barMemoAtStart(data.level(start.level).fights);
     cues.reset();
+    rowsUnder.reset();
     store.countRun();
     sounds.runBegins(start);
     core.onRun?.();
@@ -624,16 +636,18 @@ export function createCore(options: CoreOptions): Core {
   //    proof, a check and a record are made by them, and they name their own start).
   // 2. Pause's Restart is not asked: the same level begins again, and its land stood for the ride it leaves.
   /** The ride a press began and the land it waits for; null where none waits and no plate stands. */
-  let wanted: { level: string; go: () => void } | null = null;
+  let wanted: { level: string; go: () => void; start: () => RunStart } | null = null;
   let landAsked = false;
   /** The plate stands: the door answered no, and until the land stands or the player goes back. */
   let plate = false;
-  function atPress(level: string, go: () => void): void {
+  /** The control whose press is being taken (`act`); null outside a press. The page marks the press by it (src/ui/press-taken.ts). */
+  let acting: string | null = null;
+  function atPress(level: string, go: () => void, start: () => RunStart): void {
     const ask = core.onLandAsk;
     if (ask === null) { go(); return; }
-    wanted = { level, go };
+    wanted = { level, go, start };
     landAsked = true;
-    ask(level);
+    ask(level, acting);
   }
   /**
    * The view's two actions: the door asked again, and the way back. No control of another screen is one of its own.
@@ -647,7 +661,7 @@ export function createCore(options: CoreOptions): Core {
       const ask = core.onLandAsk;
       if (ask === null) { const go = wanted.go; wanted = null; plate = false; go(); return 'screen'; }
       landAsked = true;
-      ask(wanted.level);
+      ask(wanted.level, control);
       return 'screen';
     }
     if (control !== BACK) return 'none';
@@ -660,6 +674,18 @@ export function createCore(options: CoreOptions): Core {
   function ride(first: boolean, asked?: Deed, keptAlive = false): void {
     const seed = oneSeed ?? (begun() === 0 ? options.seed : mix32(options.seed + begun()));
     oneSeed = null;
+    begin(startOf(first, asked, keptAlive), seed, capRowOfWindow());
+    // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
+    // yet (RunStart has no place for a pack's thing: the contract's).
+    if (packs !== null) packThings = packs.runStarts();
+    keepRide();
+  }
+  /**
+   * The start of a run a screen begins, as it stands now: read from the screen's deed, the account, the options
+   * and the window, and nothing is begun, counted or written by it (`ride` begins with it; `wantedStart` reads
+   * it at the press, before the land stands).
+   */
+  function startOf(first: boolean, asked?: Deed, keptAlive = false): RunStart {
     // Ruling O1: the level's id is text. The screen names the level, the starter and the mount (the deed `ride`,
     // src/ui/binders/g2/ride.ts); a ride asked with none (Retry of the first ride's results) is the first ride's.
     const base = firstRideStart(data);
@@ -687,11 +713,7 @@ export function createCore(options: CoreOptions): Core {
     review?.atStart(start);
     // Whether the level was won before is the save's to say (the first-clear bonus reads it, exact-rules G3).
     if (saves !== null) start.clearedBefore = clearedBefore(String(start.level));
-    begin(start, seed, capRowOfWindow());
-    // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
-    // yet (RunStart has no place for a pack's thing: the contract's).
-    if (packs !== null) packThings = packs.runStarts();
-    keepRide();
+    return start;
   }
   /** Whether the account holds the level as cleared, by the level as the rules name it. */
   function clearedBefore(level: string): boolean {
@@ -949,7 +971,7 @@ export function createCore(options: CoreOptions): Core {
         if (step.deed.type === DEED.ride) {
           if (readsOnly()) return 'none';
           const deed = step.deed, first = id === 'title';
-          atPress(String(deed.level), () => ride(first, deed));
+          atPress(String(deed.level), () => ride(first, deed), () => startOf(first, deed));
           return 'screen';
         }
         if (!done(step.deed)) return 'none';
@@ -1031,7 +1053,7 @@ export function createCore(options: CoreOptions): Core {
       // only starts no ride (l.129, H6). Where this window's family holds no Loadout, today's road: the ride at once.
       if (control === 'run.result.retry') {
         if (readsOnly()) return 'none';
-        if (land === null || !toLoadout(land, level)) atPress(firstRideStart(data).level, () => { store.setHasSave(true); ride(false); });
+        if (land === null || !toLoadout(land, level)) atPress(firstRideStart(data).level, () => { store.setHasSave(true); ride(false); }, () => startOf(false));
         return 'screen';
       }
       // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6).
@@ -1388,6 +1410,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) lessonStep(state);
     if (sim !== null) ruleStep(state, report.events);
     cues.note(state, report.events);
+    rowsUnder.note(state, optionsNow().reduceMotion);
     core.onStep?.(state, report.events);
     return true;
   }
@@ -1451,6 +1474,12 @@ export function createCore(options: CoreOptions): Core {
     held.push({ type: 'focusLost' });
   }
 
+  /** True while a hand, a chest or a prompt stands over the run, or the ride is over: no field runs that a stalled frame could cost. */
+  function standsUnder(state: State): boolean {
+    const run = state.run;
+    return run.overlay !== null || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
+  }
+
   /** The ended ride's one receipt: the wallet, the level cleared and no ride under way, in one commit (exact-rules l.127, H5). */
   function settle(state: State): void {
     if (saves === null || !ours || state.run.end === null) return;
@@ -1511,6 +1540,7 @@ export function createCore(options: CoreOptions): Core {
     asking: () => landAsked,
     refused: () => (wanted !== null && plate ? wanted.level : null),
     under: () => beneath(),
+    wantedStart: () => (wanted === null ? null : wanted.start()),
     landAnswer(stands) {
       if (!landAsked || wanted === null) return;
       landAsked = false;
@@ -1631,7 +1661,9 @@ export function createCore(options: CoreOptions): Core {
       if (landAsked) return 'none';
       if (wanted !== null) return actOnPlate(control);
       if (playback && sim !== null) return 'none';
-      return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along);
+      // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
+      acting = control;
+      try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; }
     },
     setAttached(now) { attached = { ...attached, ...now }; },
     exported(made) {
@@ -1655,7 +1687,13 @@ export function createCore(options: CoreOptions): Core {
       carry = f.carry;
       // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the
       // player's switch, and the checkpoint `pause`. The page out of sight is `away`'s, not this.
-      if (f.stalled) focusLost();
+      // NOT UNDER A HAND (the lead's row of Dec 5, 2026, 9:05 PM MT, after Brandon's play: "a single frame stall
+      // over 0.50 s while the run already stands under a hand, a chest, a prompt or a results screen raises no
+      // Pause; a stall in a running field pauses as built"). PICK (BALANCE-feel.md l.412 and l.536 name the
+      // stall of a field that runs and say nothing of a screen that stands over it): what is read is the
+      // contract's own `run.overlay` (a hand, a chest, the revive prompt) and the run's phases after the ride;
+      // a Pause that already stands and a freeze are no such screen. Undone by this one condition.
+      if (f.stalled && !standsUnder(sim.state)) focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
       for (let i = 0; i < ticks && sim !== null; i++) step();
@@ -1666,6 +1704,7 @@ export function createCore(options: CoreOptions): Core {
     state: () => (sim === null ? null : sim.state),
     packThings: () => packThings ?? [],
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
+    slotsUnder: () => rowsUnder.strengths(),
     stateHash: () => (sim === null ? null : sim.hash()),
     replay: () => (sim === null ? null : sim.replay()),
     soundCounts: () => sounds.counts(),

@@ -1204,8 +1204,11 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
     liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
     // A card that lays no mark for this body (CardDef.mark, the data's): its blow says so to the picture.
     // A lane that lays its mark carries its card's rectangle as the mark (laneMark); a fan's mark is its shape.
+    // The word of a lane's mark is the way of its tell (the contract's T50, DANGER_MARK_KINDS): 'chevrons' on
+    // a lane the plan gives way A (the Cut-in an elite uses and the Crossing Pair, ENEMIES-behaviours.md l.48,
+    // l.131, l.142; CardDef.chevrons), 'lane' on any other. The shape is a lane's either way.
     ...(card.mark
-      ? (card.kind === 'lane' ? { mark: { kind: 'lane' as const, shape: laneMark({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL), from: state.clock.tick } } : {})
+      ? (card.kind === 'lane' ? { mark: { kind: card.chevrons ? 'chevrons' as const : 'lane' as const, shape: laneMark({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL), from: state.clock.tick } } : {})
       : { mark: { kind: 'none' as const, shape, from: state.clock.tick } }),
   });
   ai.hz = hazard.id;

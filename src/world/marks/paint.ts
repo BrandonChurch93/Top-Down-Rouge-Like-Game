@@ -10,13 +10,14 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, SOLID, SPARK, SPOT, STRIP, TRAIL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
 import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
-import { laneChevrons } from './chevrons';
+import { laneChevrons, type ChevronAsk } from './chevrons';
+import { laneTrack } from './track';
 import { gust } from './gust';
 import { trail } from './trail';
 import { wallsOf } from './wall-cut';
@@ -105,7 +106,8 @@ export function squareEnded(mark: string | undefined): boolean {
  * rectangle, which may be shorter than wide, its two ends in one place. A round-ended lane reads neither.
  */
 function laneCard(it: WorldItem): Card {
-  const square = paintNumbers().squareLanes && squareEnded(it.mark);
+  // A Bolt line asked to wear its track by name (numbers.ts, TRACK) is a Bolt line: round at both ends.
+  const square = paintNumbers().squareLanes && squareEnded(it.mark === TRACK_BY_NAME ? TRACK.word : it.mark);
   const card = { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square } as const;
   if (!square || !(it.size2 > 0)) return card;
   return { ...card, reach: Math.max(0, it.size2 - Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2), way: it.angle };
@@ -241,18 +243,21 @@ function formOf(it: WorldItem, card: Card): Form {
  * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
  * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
  * `shade`: the falling block's shadow (shadeOf), laid on the wash and under the front and the edges.
- * `wayA`: a lane's tell wears the two travelling chevrons in place of the band (wayAOf; chevrons.ts).
+ * `wayA`: a lane's tell wears travelling chevrons in place of the band, asked so (wayAOf; chevrons.ts).
+ * `track`: a Bolt line's tell wears its track in place of the band, asked so (trackOf; track.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA = false): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
-  const p = live ? 1 : t < 0 ? 0 : t > 1 ? 1 : t;
+  // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
+  // of no strength).
+  const p = live ? 1 : t > 0 ? (t < 1 ? t : 1) : 0;
   // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
   const under = n.outsetL - w.dark - w.pale / 2;
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
   // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
   if (shade) blockShade(card, shade, sink);
-  front(card, p, live, sink, n, w, under, wayA);
+  front(card, p, live, sink, n, w, under, wayA, track);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
@@ -674,13 +679,54 @@ function patchOf(it: WorldItem, card: Card): card is Extract<Card, { kind: 'roun
   return it.mark === PATCH.word && it.form === 'live' && card.kind === 'round' && !(card.hole > 0);
 }
 
+/** The word that asks a Bolt line's track by name, whatever the lever says (numbers.ts, TRACK). */
+const TRACK_BY_NAME = `${TRACK.word}.${TRACK.asTrack}`;
+
 /**
- * Whether an item is a lane whose tell wears way A's two travelling chevrons: it carries the word of them
- * (numbers.ts, CHEVRON.word: mine until ruled; no builder writes it) and is in its tell. The strike of such
- * a lane is the whole footprint filled, as every lane's. A mark that is no lane is never one.
+ * Whether an item's tell wears the Bolt's track (track.ts): it is a lane, in its tell, and a Bolt line that
+ * is asked to: by name, or by its plain word once the lever says the track is in the game.
  */
-function wayAOf(it: WorldItem, card: Card): boolean {
-  return it.mark === CHEVRON.word && it.form !== 'live' && card.kind === 'lane';
+function trackOf(it: WorldItem, card: Card): boolean {
+  if (it.form === 'live' || card.kind !== 'lane' || it.mark === undefined) return false;
+  return it.mark === TRACK_BY_NAME || (TRACK.inGame && it.mark === TRACK.word);
+}
+
+/** How a lane's tell wears way A: the chevrons asked (chevrons.ts). */
+type WayA = ChevronAsk;
+
+/**
+ * The words of way A and how each asks the chevrons (numbers.ts, CHEVRON: mine until ruled; no builder
+ * writes them): the plain word wears the look the lever names, a filled train in threes; a look is asked by
+ * its name too, whatever the lever says (the sheet that sets the looks side by side).
+ */
+const WAYS_A: ReadonlyMap<string, WayA> = new Map<string, WayA>(
+  ([[CHEVRON.word, false], [CHEVRON.train, true]] as const).flatMap(([word, train]): [string, WayA][] => [
+    // The plain word: the lever's look; a filled train stands in threes (the lead's ruling of Dec 5, 2026, 4:02 PM MT).
+    [word, CHEVRON.filled && train ? { train, filled: true, groups: 'threes' } : { train, filled: CHEVRON.filled }],
+    [`${word}.${CHEVRON.asOpen}`, { train, filled: false }],
+    [`${word}.${CHEVRON.asFilled}`, { train, filled: true }],
+    // The third sheet's ways of a filled train (numbers.ts, PICK 66): by name alone.
+    ...(train ? [[`${word}.${CHEVRON.asFilled}.${CHEVRON.asThrees}`, { train, filled: true, groups: 'threes' }], [`${word}.${CHEVRON.asFilled}.${CHEVRON.asLead}`, { train, filled: true, groups: 'lead' }]] as [string, WayA][] : []),
+  ]),
+);
+
+/** The same words with Reduce Motion on: each asks its chevrons stepped (chevrons.ts, ChevronAsk.stepped). */
+const WAYS_A_STEPPED: ReadonlyMap<string, WayA> = new Map<string, WayA>([...WAYS_A].map(([word, ask]): [string, WayA] => [word, { ...ask, stepped: true }]));
+
+/**
+ * How an item's tell wears way A's travelling chevrons, or null where it wears none: it is a lane, in its
+ * tell, and carries a word of them (CHEVRON.word: a lane's two; CHEVRON.train: a crossing's train), or is the
+ * level's crossing itself: a row of kind `warning` with the contract's word of one (CHEVRON.crossing). The
+ * strike of such a lane is the whole footprint filled, as every lane's. A mark that is no lane is never one.
+ */
+function wayAOf(it: WorldItem, card: Card): WayA | null {
+  if (it.form === 'live' || card.kind !== 'lane' || it.mark === undefined) return null;
+  // Reduce Motion (the row's bit; GAME-PLAN-settings.md l.103): the same chevrons, standing at the data's steps.
+  const ways = (it.flags & REDUCE_MOTION_BIT) !== 0 ? WAYS_A_STEPPED : WAYS_A;
+  // The level's crossing (numbers.ts, CHEVRON.crossing, PICK 69): a row of kind `warning` with the contract's
+  // word wears the plain train. A boss's lane of kind `hazard` with that word keeps way B.
+  if (CHEVRON.onCrossing && it.kind === 'warning' && it.mark === CHEVRON.crossing) return ways.get(CHEVRON.train) ?? null;
+  return ways.get(it.mark) ?? null;
 }
 
 /**
@@ -695,16 +741,19 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA = false): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   const pale = layer(sink, n.palette.bright, 1);
   const line = w.pale;
   const around = line + w.surround * 2;
   if (card.kind === 'lane') {
-    // Way A (chevrons.ts): the footprint is fixed and two chevrons travel it; where the lane cannot hold
-    // them whole it wears way B's band, as every lane without the word does.
-    if (wayA && !live && laneChevrons(card, p, dark, pale, n.outsetL, w)) return;
+    // Way A (chevrons.ts): the footprint is fixed and chevrons travel it; where the lane cannot hold
+    // them whole it wears way B's band, as every lane without a word of them does.
+    if (wayA && !live && laneChevrons(card, p, dark, pale, n.outsetL, w, wayA, layer(sink, n.palette.bright, CHEVRON.fillOf))) return;
+    // The Bolt's track (track.ts): the band stands and the track alone tells the time; where the card can
+    // hold none the line wears way B's band.
+    if (track && !live && laneTrack(card, p, layer(sink, n.palette.bright, trackGhost()), dark, pale, trackSurroundL())) return;
     laneFront(card, p, live, core, dark, pale, w, under);
     if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
     return;
@@ -948,7 +997,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const about = cast ? middleOf(cast.discs) : null;
   const paint = (into: WorldSink): void => {
     if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card));
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {

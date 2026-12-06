@@ -8,18 +8,22 @@
 // The test finds the same row by the name the plan's sound list gives it (the column `name` of
 // src/data/sound.json) and holds the two to one length. No cue id and no length is typed; the counts are those
 // of `chest_odds`; seconds become steps by the contract's `ticksOf`, as `revealStep` of src/app/core.ts turns
-// its own. The two numbers the data does not hold yet are handed in at one place (handed.ts).
+// its own. The fade of the calm frame and the most flashes in a second are the data's two settings of the
+// addendum, read by name on both roads: nothing is handed in (the lead's word of Dec 5, 2026, 2:29 PM MT).
 import { describe, expect, it, vi } from 'vitest';
 import { chestShow, momentAt, worstSecond } from '../../../src/app/chest-show/index';
 import type { Ask, Cue, Moment, Show, ShowData } from '../../../src/app/chest-show/index';
 import { showData } from '../../../src/app/chest-show/data';
-import { settingNumber, settings, soundCues } from '../../../src/data/index';
+import { settingNumber, settings, soundCues, soundEndLines } from '../../../src/data/index';
 import { stepHz, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
-import { HANDED, READS_SHOW_DATA_MS } from './handed';
+import { READS_SHOW_DATA_MS } from './patience';
 
 vi.setConfig({ testTimeout: READS_SHOW_DATA_MS });
 
-const DATA = showData(HANDED);
+const DATA = showData();
+/** The two settings of kit/addenda/030, by name: the fade of the calm frame and the most flashes of a light in one second. */
+const FADE_S = settingNumber('chest_reduce_motion_fade_s');
+const FLASHES_MOST = settingNumber('chest_flashes_most_per_s');
 /** The counts of places a chest may hold, rising: the counts of `chest_odds`. */
 const COUNTS = Object.keys(settings['chest_odds'].value as Record<string, number>).map(Number).sort((a, b) => a - b);
 const LEAST = COUNTS[0]!;
@@ -31,6 +35,7 @@ const ROW = {
   lid: 'Chest moment 2: the lid bursts open',
   rise: 'Chest moment 3: pillar of light, coins and items rise',
   lock: 'Chest moment 4: an item locks in',
+  goldRuns: 'Gold counts up',
   goldEnd: 'A gold count ends on its total',
   /** The peaks that have a row of their own, in the order of the counts above the least. */
   peaks: ['Chest peak, three items: golden burst', 'Chest peak, five items: jackpot'],
@@ -53,6 +58,8 @@ const LOCK = show('lock');
 const SUMMARY = show('summary');
 const READY = show('ready');
 const SKIP = show('skip');
+/** A count cut with no Skip and no end of its own (the sound's builder's line of Dec 5, 2026, 1:57 PM MT). */
+const CUT = show('cut');
 const PEAKS = [show('peakThree'), show('peakFive')];
 const RUN: Cue = { trigger: 'app.goldCount', key: 'run' };
 const END: Cue = { trigger: 'app.goldCount', key: 'end' };
@@ -81,6 +88,15 @@ describe('the lengths of a plain chest, against the rows of the sounds (rules 2 
     expect(COUNTS.length).toBe(ROW.peaks.length + 1);
     expect(DATA.counts).toEqual(COUNTS);
     for (const name of [ROW.lands, ROW.lid, ROW.rise, ROW.lock, ROW.goldEnd, ...ROW.peaks]) expect(rowS(name)).toBeGreaterThan(0);
+  });
+
+  it('the fade of the calm frame and the most flashes in a second are the data\'s two settings, read by name: nothing is handed in', () => {
+    expect(showData.length).toBe(0);
+    expect(DATA.fadeS).toBe(FADE_S);
+    expect(DATA.flashesMost).toBe(FLASHES_MOST);
+    expect(FADE_S).toBeGreaterThan(0);
+    expect(Number.isInteger(FLASHES_MOST) && FLASHES_MOST > 0).toBe(true);
+    expect(DATA.inputDelayS).toBe(settingNumber('card_input_delay_s'));
   });
 
   for (const count of COUNTS) {
@@ -302,8 +318,8 @@ describe('Reduce Motion (rule 10)', () => {
   for (const count of COUNTS) {
     it(`a chest of ${count}: the calm frame for the fade's length, then the next decision`, () => {
       const s = plain(count, calm);
-      expect(s.moments).toEqual([{ name: 'calm', place: null, first: 0, steps: ticksOf(HANDED.fadeS), sound: null, cues: [LID], gold: 'stops' }]);
-      expect(s.steps).toBe(ticksOf(HANDED.fadeS));
+      expect(s.moments).toEqual([{ name: 'calm', place: null, first: 0, steps: ticksOf(FADE_S), sound: null, cues: [LID], gold: 'stops' }]);
+      expect(s.steps).toBe(ticksOf(FADE_S));
       for (const cue of MOVING) expect(holds([...sent(s), ...s.then.cues], cue)).toBe(false);
       expect(s.gold).toEqual({ first: null, whole: 0 });
       expect(s.flashes).toEqual([]);
@@ -330,8 +346,8 @@ describe('Reduce Motion (rule 10)', () => {
 
   it('the fade follows its setting', () => {
     const TIMES = 2;
-    const s = chestShow({ ...PLAIN, places: LEAST, reduceMotion: true }, { ...DATA, fadeS: HANDED.fadeS * TIMES });
-    expect(s.moments[0]!.steps).toBe(ticksOf(HANDED.fadeS * TIMES));
+    const s = chestShow({ ...PLAIN, places: LEAST, reduceMotion: true }, { ...DATA, fadeS: FADE_S * TIMES });
+    expect(s.moments[0]!.steps).toBe(ticksOf(FADE_S * TIMES));
   });
 });
 
@@ -348,12 +364,14 @@ describe('Reduce Motion turned on in mid show (rules 10 and 11)', () => {
         expect(moving.slice(0, -1)).toEqual(begun.slice(0, -1));
         expect({ ...moving[moving.length - 1]!, steps: begun[begun.length - 1]!.steps }).toEqual(begun[begun.length - 1]!);
         // The frame's sound is the lid's: sent with the frame where the lid's moment had not sent it yet.
-        expect(s.moments[s.moments.length - 1]).toEqual({ name: 'calm', place: null, first: at, steps: ticksOf(HANDED.fadeS), sound: null, cues: lid.first < at ? [] : [LID], gold: 'stops' });
+        expect(s.moments[s.moments.length - 1]).toEqual({ name: 'calm', place: null, first: at, steps: ticksOf(FADE_S), sound: null, cues: lid.first < at ? [] : [LID], gold: 'stops' });
         inARow(s.moments);
-        expect(s.steps).toBe(at + ticksOf(HANDED.fadeS));
+        expect(s.steps).toBe(at + ticksOf(FADE_S));
         expect(sent(s).filter((c) => c.key === LID.key).length).toBe(1);
-        // No Skip is sounded; the sounds of the moving part fade as at a Skip; the gold stands whole, with no end of a count cut.
-        expect(s.cut).toEqual({ at, cues: [], fades: plain(count, { skipAt: at }).cut!.fades });
+        // No Skip is sounded; the sounds of the moving part fade as at a Skip; the gold stands whole. A count that
+        // ran is cut there by its own word, the third end of its loop; where none ran nothing is sent.
+        const ran = whole.gold.first! < at && at <= whole.gold.whole!;
+        expect(s.cut).toEqual({ at, cues: ran ? [CUT] : [], fades: plain(count, { skipAt: at }).cut!.fades });
         expect(s.gold).toEqual(plain(count, { skipAt: at }).gold);
         expect(s.flashes).toEqual(whole.flashes.filter((f) => f < at));
         expect(s.then).toEqual({ by: 'skip', shows: 'summary', cues: [SUMMARY], arm: null });
@@ -367,7 +385,7 @@ describe('Reduce Motion turned on in mid show (rules 10 and 11)', () => {
         const s = plain(count, { ready: true, reduceMotion: true, reduceMotionAt: at });
         expect(s.moments[s.moments.length - 1]!.name).toBe('calm');
         expect(s.moments[s.moments.length - 1]!.gold).toBe('none');
-        expect(s.steps).toBe(at + ticksOf(HANDED.fadeS));
+        expect(s.steps).toBe(at + ticksOf(FADE_S));
         expect(s.gold).toEqual({ first: null, whole: null });
         expect(s.then).toEqual({ by: 'skip', shows: 'choice', cues: [READY], arm: null });
       }
@@ -377,7 +395,8 @@ describe('Reduce Motion turned on in mid show (rules 10 and 11)', () => {
         const s = plain(count, { ready: true, chosen: 'notNow', reduceMotion: true, reduceMotionAt: at });
         expect(names(s).includes('calm')).toBe(false);
         expect(s.steps).toBe(at);
-        expect(s.cut!.cues).toEqual([]);
+        // A count that ran is cut by its own word; where none ran nothing is sent.
+        expect(s.cut!.cues).toEqual(after.gold.first! < at && at <= after.gold.whole! ? [CUT] : []);
         expect(s.gold.whole).toBe(Math.min(at, after.gold.whole!));
         expect(s.then).toEqual({ by: 'own', shows: 'summary', cues: [SUMMARY], arm: ticksOf(settingNumber('card_input_delay_s')) });
       }
@@ -445,7 +464,7 @@ describe('Flashing (rule 11)', () => {
         expect(s.flashes.includes(peak.first)).toBe(count !== LEAST);
         expect(s.flashes.filter((f) => f >= peak.first).length).toBe(count === LEAST ? 0 : Math.ceil(peak.steps / ticksOf(rowS(ROW.lock))));
         expect(worstSecond(s)).toBe(byHand(s.flashes));
-        expect(worstSecond(s)).toBeLessThanOrEqual(HANDED.flashesMost);
+        expect(worstSecond(s)).toBeLessThanOrEqual(FLASHES_MOST);
         // By the rows as they read today the measure leaves no flash out.
         expect(s.leftOut).toBe(0);
         // The wheel of rays stands on the peak of the greatest count alone.
@@ -469,32 +488,32 @@ describe('Flashing (rule 11)', () => {
   it('rows that would flash faster than the measure allows: the flash that would be one too many is left out, and the schedule says how many', () => {
     // The test's own rows: a lock one step long, so the locks and the beats fall on steps in a row.
     const fast: ShowData = { ...DATA, lengthS: (cue) => (cue.key === LOCK.key ? stepSeconds() : DATA.lengthS(cue)) };
-    expect(MOST).toBeGreaterThan(HANDED.flashesMost);
+    expect(MOST).toBeGreaterThan(FLASHES_MOST);
     for (const ask of [{}, { ready: true, chosen: 'notNow' as const }]) {
       const s = chestShow({ ...PLAIN, places: MOST, ...ask }, fast);
       const all = lights(s, MOST, fast);
-      expect(byHand(all)).toBeGreaterThan(HANDED.flashesMost);
-      expect(worstSecond(s)).toBe(HANDED.flashesMost);
+      expect(byHand(all)).toBeGreaterThan(FLASHES_MOST);
+      expect(worstSecond(s)).toBe(FLASHES_MOST);
       // The first of them stand; each one left out would have made a second hold one too many.
-      expect(s.flashes.slice(0, HANDED.flashesMost)).toEqual(all.slice(0, HANDED.flashesMost));
+      expect(s.flashes.slice(0, FLASHES_MOST)).toEqual(all.slice(0, FLASHES_MOST));
       for (const f of s.flashes) expect(all.includes(f)).toBe(true);
       // A flash left out is never silent (the lead's word of Dec 5, 2026, 11:29 AM MT): the schedule counts them.
       expect(s.leftOut).toBe(all.length - s.flashes.length);
       expect(s.leftOut).toBeGreaterThan(0);
       // Cut short, it counts those of the steps it still holds.
-      for (const at of [s.flashes[HANDED.flashesMost]!, s.steps - 1]) {
+      for (const at of [s.flashes[FLASHES_MOST]!, s.steps - 1]) {
         const cut = chestShow({ ...PLAIN, places: MOST, ...ask, skipAt: at }, fast);
         expect(cut.leftOut).toBe(all.filter((f) => f < at).length - cut.flashes.length);
       }
       // Where Flashing is not on, no light flashes and none is left out by the measure.
       expect(chestShow({ ...PLAIN, places: MOST, ...ask, flashing: false }, fast).leftOut).toBe(0);
       for (const out of all.filter((f) => !s.flashes.includes(f))) {
-        expect(byHand([...s.flashes.filter((f) => f < out), out])).toBeGreaterThan(HANDED.flashesMost);
+        expect(byHand([...s.flashes.filter((f) => f < out), out])).toBeGreaterThan(FLASHES_MOST);
       }
     }
     // And the most is the data's: with one less, one less.
-    const fewer = chestShow({ ...PLAIN, places: MOST }, { ...fast, flashesMost: HANDED.flashesMost - 1 });
-    expect(worstSecond(fewer)).toBe(HANDED.flashesMost - 1);
+    const fewer = chestShow({ ...PLAIN, places: MOST }, { ...fast, flashesMost: FLASHES_MOST - 1 });
+    expect(worstSecond(fewer)).toBe(FLASHES_MOST - 1);
   });
 
   it('every schedule there is, with Flashing on: none holds more than the most in any one second, and none leaves a flash out by today\'s rows', () => {
@@ -508,7 +527,7 @@ describe('Flashing (rule 11)', () => {
         const forms = [whole, chestShow({ ...ask, reduceMotion: true }, DATA)];
         for (let at = 1; at < whole.steps; at++) forms.push(chestShow({ ...ask, skipAt: at }, DATA), chestShow({ ...ask, reduceMotion: true, reduceMotionAt: at }, DATA));
         for (const s of forms) {
-          expect(worstSecond(s)).toBeLessThanOrEqual(HANDED.flashesMost);
+          expect(worstSecond(s)).toBeLessThanOrEqual(FLASHES_MOST);
           expect(worstSecond(s)).toBe(byHand(s.flashes));
           // THE NUMBER HELD AT 0 (the lead's word of 11:29 AM MT): a row's length changed later so that the measure
           // leaves a flash out turns this red, and a person decides, not the code.
@@ -522,5 +541,60 @@ describe('Flashing (rule 11)', () => {
     // The worst second of them all is a moving chest's: its number is the whole show's of the greatest count.
     expect(worst).toBe(worstSecond(plain(MOST)));
     expect(worst).toBeGreaterThan(0);
+  });
+});
+
+describe('the count\'s loop and what ends it (rules 3, 4, 8 and 10; the data\'s ends of the row)', () => {
+  const sameCue = (a: Cue, b: Cue): boolean => a.trigger === b.trigger && a.key === b.key;
+  /** The ends of the loop by the plan's name of its row: the data's lines that end it, as senders' words. */
+  const ENDS: Cue[] = (() => {
+    const rows = Object.entries(soundCues).filter(([, row]) => row['name'] === ROW.goldRuns);
+    if (rows.length !== 1) throw new Error(`The sound list holds ${rows.length} rows named ${ROW.goldRuns}`);
+    return soundEndLines(rows[0]![0]).map((line) => ({ trigger: line.trigger, key: line.key }) as Cue);
+  })();
+  const isEnd = (cue: Cue): boolean => ENDS.some((end) => sameCue(end, cue));
+
+  it('the row of the count is a loop, and its ends in the data are the count\'s own end, a Skip and the cut, and no other', () => {
+    expect(DATA.loops(RUN)).toBe(true);
+    expect(ENDS.length).toBe([END, SKIP, CUT].length);
+    for (const cue of [END, SKIP, CUT]) expect(isEnd(cue)).toBe(true);
+  });
+
+  it('every schedule there is: a count that began is ended by one end of its row, after it began; the cut is sent for a running count alone', () => {
+    let cuts = 0;
+    let read = 0;
+    for (const places of COUNTS) for (const ready of [false, true]) for (const chosen of ['none', 'change', 'notNow'] as const) {
+      if (!ready && chosen !== 'none') continue;
+      for (const quickChests of [false, true]) for (const flashing of [true, false]) {
+        const ask: Ask = { places, ready, chosen, quickChests, reduceMotion: false, reduceMotionAt: null, flashing, skipAt: null };
+        const whole = chestShow(ask, DATA);
+        const forms = [whole, chestShow({ ...ask, reduceMotion: true }, DATA)];
+        for (let at = 1; at <= whole.steps; at++) forms.push(chestShow({ ...ask, skipAt: at }, DATA), chestShow({ ...ask, reduceMotion: true, reduceMotionAt: at }, DATA));
+        for (const s of forms) {
+          // What the app sends through the part, in order: each moment's cues on its first step, then the cut's.
+          const told = [...s.moments.flatMap((m) => m.cues.map((cue) => ({ cue, step: m.first }))), ...(s.cut?.cues ?? []).map((cue) => ({ cue, step: s.cut!.at }))];
+          const began = told.filter((t) => sameCue(t.cue, RUN));
+          const ended = told.filter((t) => isEnd(t.cue));
+          const cut = told.filter((t) => sameCue(t.cue, CUT));
+          expect(began.length).toBeLessThanOrEqual(1);
+          if (began.length === 1) {
+            expect(ended.length).toBeGreaterThan(0);
+            expect(ended[0]!.step).toBeGreaterThan(began[0]!.step);
+            // A second end is a Skip pressed after the count ended by itself: it is R004's sender too, and ends nothing.
+            for (const later of ended.slice(1)) { expect(sameCue(ended[0]!.cue, END)).toBe(true); expect(sameCue(later.cue, SKIP)).toBe(true); }
+            expect(ended.length).toBeLessThanOrEqual([END, SKIP].length);
+          } else {
+            // No count began: a Skip may still be told (it is R004's sender too); the cut never is.
+            expect(cut.length).toBe(0);
+            expect(ended.every((t) => sameCue(t.cue, SKIP))).toBe(true);
+          }
+          // The cut is the word of Reduce Motion's cut alone: never beside a Skip, never on a show that ran whole.
+          if (cut.length > 0) { expect(s.cut!.cues).toEqual([CUT]); expect(s.cut!.fades.some((f) => sameCue(f, RUN))).toBe(true); cuts += 1; }
+          read += 1;
+        }
+      }
+    }
+    expect(read).toBeGreaterThan(COUNTS.length);
+    expect(cuts).toBeGreaterThan(0);
   });
 });
