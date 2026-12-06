@@ -1046,7 +1046,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   }
   const rows = new Map<string, { words: Text[]; lift: number }>();
   /** The marked words on plates of the kit, each with its plate and its row; and the words on a piece that is no plate, to be told as a twin or not. */
-  const marks: { word: Text; plate: Item; size: number; row: { lift: number }; base: number; boxed?: boolean }[] = [];
+  const marks: { word: Text; plate: Item; size: number; row: { lift: number }; base: number; boxed?: boolean; faced?: boolean }[] = [];
   const twins: { word: Text; plate: Item; size: number }[] = [];
   items.forEach((item, n) => {
     if (item.kind !== 'text') return;
@@ -1077,6 +1077,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     of.words.push(item);
     rows.set(row, of);
     const mark: (typeof marks)[number] = { word: item, plate, size, row: of, base };
+    // On the face's middle row and not on the box's: a part whose word `tallPlates` laid there, with the pieces beside it.
+    if (Math.abs(midOf(plate.rect).y - midOf(item.rect).y) > (item.unit ?? 1) / HALF) mark.faced = true;
     marks.push(mark);
     // A PLATE LAID BY ITS WORD'S BOX (`BOXED_PLATES`; the lead's orders of Dec 6, 2026, 12:03 PM MT: "the pill's box by your rule, as his (x); no new picture", and on the chest's
     // tall ribbon "the name's line laid in the taller face ... so that the capital has its clear rows over and a tail its room under"). The box of a word of letters is the height of
@@ -1172,6 +1174,19 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     }
   }
   for (const { words, lift } of rows.values()) if (lift > 0) for (const word of words) word.lift = lift;
+  // THE PIECES BESIDE SUCH A WORD RIDE ITS LIFT (the chevrons at the two ends of the gate clock's word): marks of the word's own line, no wider than their plate is high, laid on
+  // the word's middle row beside it. They stand on the middle row of its capitals as they do where the word is not lifted.
+  for (const { word, plate, row, faced } of marks) {
+    if (faced !== true || row.lift <= 0) continue;
+    for (const piece of items) {
+      if (piece.kind === 'text' || piece === plate || piece.piece === undefined || piece.rect.width > plate.rect.height) continue;
+      const mid = midOf(piece.rect);
+      if (mid.x < plate.rect.x || mid.x > plate.rect.x + plate.rect.width || mid.y < plate.rect.y || mid.y > plate.rect.y + plate.rect.height) continue;
+      if (Math.abs(midOf(piece.rect).y - midOf(word.rect).y) > (word.unit ?? 1) / HALF) continue;
+      if (piece.rect.x < word.rect.x + word.rect.width && word.rect.x < piece.rect.x + piece.rect.width) continue;
+      piece.rect = { ...piece.rect, y: piece.rect.y - row.lift };
+    }
+  }
   // A LIT PLATE AND ITS EMPTY TWIN: the word on a piece that is no plate takes the line of a marked word on a plate of the same size, or loses its mark.
   const same = (a: number, b: number): boolean => Math.abs(a - b) <= FILL_HAIR_PX;
   for (const twin of twins) {
