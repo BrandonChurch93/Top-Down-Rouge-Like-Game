@@ -23,8 +23,13 @@ import { settingNumber, settingWord } from '../../data/settings';
  */
 export const FACING = { look: 'facing', hairLong: 4, hairWide: 2.6 } as const;
 
-/** The kind of the scene's row the blade is listed in. */
-export const FACING_KIND: WorldKind = 'shape';
+/**
+ * The kind of the scene's item (its builder's mail of Dec 5, 2026, 10:07 PM MT: "ONE ITEM, kind `warning`,
+ * look `facing`, form '' ... LISTED before the first danger mark and before every body ... LISTED ONLY where
+ * a painter answers for (warning, facing, '') that is NOT the kind's painter for any look"). Its `size` is
+ * the knight's radius, which the blade does not read.
+ */
+export const FACING_KIND: WorldKind = 'warning';
 
 /** The blade's numbers: lengths in L, colours as 0xRRGGBB, strengths 0 to 1. */
 export interface Blade {
@@ -110,7 +115,12 @@ export function paintBlade(sink: WorldSink, x: number, y: number, way: number, n
   return { near, far: near + n.longL };
 }
 
-/** The painter of the scene's item: the blade at the item's place along its `angle`. Nothing else is read. */
+/**
+ * The painter of the scene's item: the blade at the item's place along its `angle`. Nothing else is read
+ * but `line`: an item listed a second time as a pale line over the bodies (addendum 029) lays nothing, so
+ * the blade lies under every body whatever lists it.
+ */
 export function facing(it: WorldItem, sink: WorldSink): void {
+  if (it.line) return;
   paintBlade(sink, it.x, it.y, it.angle);
 }

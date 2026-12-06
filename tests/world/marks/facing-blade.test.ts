@@ -50,6 +50,8 @@ import { MARK_ROWS, painterFaults } from '../../../src/world/marks/index';
 import { READ_LIMIT_MS } from './limits';
 import { inPart, item, recorder, type Part } from './raster';
 
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
+
 // The test's own numbers, none of them the game's: the law is held on a set unlike the data's.
 const N: blade.Blade = { longL: 0.5, wideL: 0.2, nearL: 0.45, gapL: 0.1, upL: 0.5, halfWideL: 0.7, halfHighL: 0.8, core: 0x123456, strength: 0.6, hairL: 0.02, hair: 0xabcdef, hairStrength: 0.5 };
 const AT = { x: 3.25, y: -1.5 };
@@ -101,12 +103,12 @@ describe('the facing blade: two parts by code, the hair and then the core', () =
       expect([core.colour, core.alpha]).toEqual([N.core, N.strength]);
       for (const p of parts) expect(off(p.rot, way)).toBeLessThan(EPS);
     }
-  }, READ_LIMIT_MS);
+  });
 
   it('lays no picture', () => {
     const sink: WorldSink = { add() {}, picture() { throw new Error('the blade lays no picture'); }, now: 0, pointL: 0 };
     expect(() => blade.paintBlade(sink, AT.x, AT.y, 0, N)).not.toThrow();
-  }, READ_LIMIT_MS);
+  });
 
   it('makes the core longL long and wideL broad at its foot, and the hair the same shape grown by the look\'s shares of hairL', () => {
     for (const way of WAYS) {
@@ -127,7 +129,7 @@ describe('the facing blade: two parts by code, the hair and then the core', () =
     }
     expect(FACING.hairLong).toBeGreaterThan(0);
     expect(FACING.hairWide).toBeGreaterThan(0);
-  }, READ_LIMIT_MS);
+  });
 });
 
 describe('the facing blade: on the way he rides, clear of his picture', () => {
@@ -151,7 +153,7 @@ describe('the facing blade: on the way he rides, clear of his picture', () => {
     // The test's set meets both cases: the oval's edge above him, the least reach below him.
     expect(byOval).toBeGreaterThan(0);
     expect(byNear).toBeGreaterThan(0);
-  }, READ_LIMIT_MS);
+  });
 
   it('keeps every point of the core outside the oval, on every way', () => {
     for (const way of WAYS) {
@@ -168,7 +170,7 @@ describe('the facing blade: on the way he rides, clear of his picture', () => {
         }
       }
     }
-  }, READ_LIMIT_MS);
+  });
 
   it('points to the right of him at the way 0, up the screen at a quarter turn back, and left at a half', () => {
     const right = ends(laid(0).parts[1] as Part);
@@ -182,14 +184,14 @@ describe('the facing blade: on the way he rides, clear of his picture', () => {
     const left = ends(laid(Math.PI).parts[1] as Part);
     expect(left.point.x).toBeLessThan(left.foot.x);
     expect(left.foot.x).toBeLessThan(AT.x);
-  }, READ_LIMIT_MS);
+  });
 });
 
 describe('the facing blade: still, and turned at once', () => {
   it('is the same at every time of the clock: no pulse', () => {
     const first = laid(0.7, N, 0).parts;
     for (const now of [1, 16.7, 500, 123456.5]) expect(laid(0.7, N, now).parts).toEqual(first);
-  }, READ_LIMIT_MS);
+  });
 
   it('keeps nothing of the call before: a new way is the whole turn in the same picture', () => {
     const alone = laid(-2.1).parts;
@@ -198,7 +200,7 @@ describe('the facing blade: still, and turned at once', () => {
     expect(laid(-2.1).parts).toEqual(alone);
     // The same way twice is the same blade: where he stands still and keeps his way, it stays.
     expect(laid(-2.1).parts).toEqual(alone);
-  }, READ_LIMIT_MS);
+  });
 
   it('lays nothing and does not throw where the way is no number', () => {
     for (const way of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
@@ -208,7 +210,7 @@ describe('the facing blade: still, and turned at once', () => {
       expect(parts).toEqual([]);
       expect(reach).toEqual({ near: 0, far: 0 });
     }
-  }, READ_LIMIT_MS);
+  });
 });
 
 describe('the facing blade: its numbers are the data\'s, read by name', () => {
@@ -229,7 +231,7 @@ describe('the facing blade: its numbers are the data\'s, read by name', () => {
     expect(n.hair).toBe(parseInt(settingWord('facing_blade_hair_rgb').replace('#', ''), 16));
     for (const v of [n.longL, n.wideL, n.nearL, n.strength, n.hairL, n.hairStrength]) expect(v).toBeGreaterThan(0);
     for (const v of [n.strength, n.hairStrength]) expect(v).toBeLessThanOrEqual(1);
-  }, READ_LIMIT_MS);
+  });
 
   it('paints the scene\'s item at its place along its angle with the data\'s numbers, and reads nothing else of it', () => {
     const n = blade.bladeNumbers();
@@ -244,7 +246,7 @@ describe('the facing blade: its numbers are the data\'s, read by name', () => {
       blade.facing(item(blade.FACING_KIND, { look: FACING.look, x: AT.x, y: AT.y, angle: way, size: 9, size2: 4, x2: 7, y2: 7, t: 55, value: 3, flags: 255, facing: -1, arc: 1 }), other.sink);
       expect(other.parts).toEqual(want.parts);
     }
-  }, READ_LIMIT_MS);
+  });
 });
 
 describe('the facing blade: a row of the marks, by its own look', () => {
@@ -254,7 +256,7 @@ describe('the facing blade: a row of the marks, by its own look', () => {
   it('is the kind warning with the look facing, as the scene lists it', () => {
     expect(blade.FACING_KIND).toBe('warning');
     expect(FACING.look).toBe('facing');
-  }, READ_LIMIT_MS);
+  });
 
   it('has a painter of its own, after the kind\'s row for every look and not that row\'s painter', () => {
     expect(row).toBeDefined();
@@ -263,7 +265,7 @@ describe('the facing blade: a row of the marks, by its own look', () => {
     expect(MARK_ROWS.indexOf(row!)).toBeGreaterThan(MARK_ROWS.indexOf(any!));
     // The first row of the kind stays the kind's own (the tests of the pale line read it so).
     expect(MARK_ROWS.find(([kind]) => kind === blade.FACING_KIND)).toBe(any);
-  }, READ_LIMIT_MS);
+  });
 
   it('lays the blade for the scene\'s item, and nothing for its second listing as a pale line', () => {
     const want = recorder();
@@ -275,7 +277,7 @@ describe('the facing blade: a row of the marks, by its own look', () => {
     const over = recorder();
     row![2](item(blade.FACING_KIND, { id: 0, look: FACING.look, x: AT.x, y: AT.y, angle: -0.9, size: 0.4, line: true } as never), over.sink);
     expect(over.parts).toEqual([]);
-  }, READ_LIMIT_MS);
+  });
 
   it('stops no picture where it throws, says so once, and lays no plain line in its place', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -295,5 +297,5 @@ describe('the facing blade: a row of the marks, by its own look', () => {
     } finally {
       warn.mockRestore();
     }
-  }, READ_LIMIT_MS);
+  });
 });

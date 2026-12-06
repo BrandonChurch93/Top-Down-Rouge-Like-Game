@@ -843,7 +843,8 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
         expect(unknownLooks(), `${kind} look "${l}" has a case`).not.toContain(`${kind} ${l}`);
         // The row's painter is guarded: a throw caught there would hide here, so none may have been caught.
         expect(painterFaults().slice(caught), `${kind} look "${l}" form "${form}" threw nothing`).toEqual([]);
-        if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK) expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
+        // The facing blade is no danger mark and has no card (facing.ts).
+        if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK && l !== 'facing') expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
       }
     });
   }
