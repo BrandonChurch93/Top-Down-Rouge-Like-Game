@@ -4,6 +4,63 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 73: THE SOFTER STRIPE IS THE LOOK OF THE GAME FOR THE TELL OF EVERY BEAM (Dec 6, 2026; written 2:33 PM MT, clock read)
+
+Branch `agent/world-marks-stripe-game`, from MARKS 71 e4581aa6ee7d158829888bbe0758ddbef06a5688 (which stands
+on MARKS 68 206e89e8e14684ff189fedce77db5930c73b4aab, on the contract's 6b6c6664, the base of T54 by the
+lead's word of 12:19 PM). ONE sha for T54. The order, the lead's of 2:14 PM MT: "(1) SOFTER, 0.3: YES. ...
+(2) the surround lowered with the stripe: YES. (3) the darkest floor judged by colour: YES ... BUILD IT as
+the look of the game for the tell of every beam (no word of a builder needed), red first, ONE sha for T54,
+and one still by the rules once a tree carries the beam of a lord."
+NOT UNDER THIS SHA: MARKS 69 a9b6bdc1 (the lords' join), MARKS 70 9ec10e37 (the eight fronts, waiting the
+lead's look), MARKS 72 8be4552e (the bolt as one line, a sheet): their sections are not in this file here.
+
+- RED FIRST: bcb66720192fb9f19d246f530f4b4931b1ab9fb7. MEASURED 2:24:32 to 2:25:11 PM on the painter of
+  MARKS 71: of tests/world/marks/sweep-beam-print.test.ts, sweep-beam.test.ts, sweep-beam-stripe.test.ts and
+  limits.test.ts, 39 failed (4, 8 and 27 by file), 134 passed; tsc 0.
+  - sweep-beam-stripe.test.ts is rewritten to the new law: under the beam's word alone the tell is the tell
+    of `softer`, part for part, moving and under Reduce Motion; the game's look lowers the stripe and its
+    surround alone against `full`; full strength is asked by a name of its own (`full`); `soft` and
+    `softer` are measured against `full`; the strike is the same under every look.
+  - sweep-beam.test.ts and sweep-beam-print.test.ts: the clauses that read the stripe and its surround at
+    full strength read them at the game's share, by name (SWEEP.stripeOf[SWEEP.stripeInGame]).
+- THE CURE: 68bd26f42ccae12e8051bc987ae20b4499375ee9.
+  - src/world/marks/numbers.ts: SWEEP.stripeInGame `softer` (THE ONE NAME: set to `full`, and the look of
+    before is back), SWEEP.asFull `full`, SWEEP.stripeOf.full. The ruling is quoted above the names.
+  - src/world/marks/sweep.ts, sweepAsk: the share is the game's look's unless a look is asked by name.
+  - src/world/marks/paint.ts: a comment alone; the painting is that of MARKS 71.
+  - The dev lay: the look `full` by hand (dev/sweep-hand.ts, dev/pack-state.ts), the shot `full-NN`
+    (dev/sweep-still.mjs, set `stripe`), and dev/stripe-sheet.py shows `full` as the look of before and
+    refuses to be written unless the still of the beam's word alone is the still of `softer`.
+- MEASURED after the cure:
+  - The four files, 2:25:53 to 2:26:43 PM: 173 passed, 0 failed.
+  - tsc, 2:30:53 PM, alone: 0 errors.
+  - THE LIST, 2:31:04 to 2:33:05 PM, alone and niced, nothing beside it: 157 files, 2,740 passed, 2 failed,
+    0 skipped, 3 expected fail. The two reds: tests/world/marks/ring-fence-wired.test.ts, "at every tick a
+    boss's mark passes the face the scene's item of it carries paintCut.ring" and "at every tick the painter
+    lays on the scene's item of every mark of the boss nothing beyond the face": waiting on the scene's
+    wiring, as on MARKS 68 and 71, not of this row. The three expected fail: sweep-beam-wired.test.ts, the
+    three waiting sentences of MARKS 67.
+  - 16,899 MB free after the list.
+- THE PICTURE IS THE ONE THE LEAD TOOK (a tool's check on hand-set stills of the dev page, drawn in software,
+  SwiftShader; STATED beyond what the tests hold): dev/sweep-still.mjs `--set stripe --cards F1`, LA5 and
+  LA2 (`--nolord` on LA2, as in MARKS 71), the computer and the upright phone, 2:28:31 to 2:30:34 PM, 44
+  stills in out/ (not committed). Against the stills of MARKS 71: the beam's word alone (`today-NN`) is the
+  old `softer-NN` pixel for pixel; `full-NN` is the old `today-NN`; `soft`, `softer`, the two strikes and
+  the floor are unchanged; `today` differs from `full` in every pair (55,380 to 85,748 pixels): 52 checks,
+  none failed. The four sheets were made again in out/ and each said "today-NN is softer-NN pixel for pixel".
+  No new proof is committed: the pictures are those of MARKS 71's four sheets, which the lead looked at.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md), unchanged from MARKS 71's `softer` column: on the darkest
+  floor the stripe is found by its line more than by its light (one thing reads as another is the risk: a
+  faint stripe may read as a floor's seam); the upright phone's two pages are not yet looked at by the lead.
+- PICKS: none new. The share 0.3 and the surround lowered with it are now the lead's ruling.
+- TAKES: 0 made, 0 kept.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM); the build; a real GPU (UNKNOWN).
+- NOT DONE: the one still by the rules (no tree under me carries the beam of a lord); the first row with
+  `over` in dev/screens.json; the bolt's one fill and closed end (they wait the two contract words, the
+  lead's YES of 2:25 PM); the rules-ride sheet of V1/V5; T-joins; the closing wedge with an open hole.
+
+
 ## MARKS 71: THE STRIPE OF A BEAM'S TELL AT TWO LOWER STRENGTHS, A SHEET (Dec 6, 2026; written 1:53 PM MT, clock read)
 
 Branch `agent/world-marks-stripe`, from MARKS 68 206e89e8e14684ff189fedce77db5930c73b4aab. A sheet for the
