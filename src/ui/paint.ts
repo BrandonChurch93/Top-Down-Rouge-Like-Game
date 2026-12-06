@@ -144,6 +144,28 @@ export interface Kit {
   take?(addresses: readonly string[]): Promise<void>;
   rest?(): Promise<void>;
   whole?(): boolean;
+  /**
+   * THE REST CUT SHORT FOR A RIDE (the lead's YES of Dec 6, 2026, 8:13 AM MT: "the Title's pictures let go at
+   * the press of RIDE and a ride skipping the menus' rows"; his ruling of 9:59 AM MT: "no menus' file asked
+   * from a ride's beginning on ... the menus' files are asked from the step the ride ENDS"; MEASURED by the
+   * prober on the landed T52 page, tests/doorways/ride-first-measure.mjs, RIDE pressed as the Title stood: the
+   * door into the ride waited for every picture of the window, the menus' too, each made a picture only to be
+   * let go by the ride's telling).
+   * `short`: from its telling on the rest asks for no row of the menus alone (a row neither a ride nor the time
+   * over one holds); the rows of a ride and of the time over it are still asked for, and it settles, and with
+   * it `ready` and `whole`, when those and whatever was on its way have come or failed. The menus told before
+   * a ride (at boot, answered then) ask for none of the rows left either. Told on a kit whose rest was never
+   * told it begins that short rest itself; on a kit not made `behind` it is `ready`.
+   * `rest` told after it (the way back to the Title out of the wait) asks for the rows left: the kit is not
+   * `whole` until they have come, and what it gives settles then.
+   * `bring` (the ride has ended): the BYTES of the rows left are asked of the loader by its word `keep`, no
+   * more than `REST_AT_ONCE` at once; no picture is made, so nothing is added to what the card or the page
+   * holds unpacked beside the land. The menus told after the ride make their pictures of those bytes. Settles
+   * when each has come or failed; at once on a loader that keeps no bytes.
+   * The menus told after a ride load every row of the window, as before, and end the cut.
+   */
+  short?(): Promise<void>;
+  bring?(): Promise<void>;
   /** Of the addresses named, the register's own pictures the kit neither holds nor has failed to load (one that failed is its stand-in and is waited for no more), in the order named. */
   lacks?(addresses: readonly string[]): string[];
   /** The pictures of the window's family as the register names them, and how many of them have come or failed. */
@@ -224,7 +246,12 @@ export const CARD_FREED_AT_RIDE = true;
 const WHITE_LEVEL = 0xff;
 
 /** How a kit's pictures are loaded and let go: the canvas's own loader in a browser; a test gives its own. */
-export interface KitIo { load(address: string): Promise<Texture>; unload(address: string): Promise<void> }
+export interface KitIo {
+  load(address: string): Promise<Texture>;
+  unload(address: string): Promise<void>;
+  /** The bytes of a file alone, fetched and kept: no picture is made of them (`Kit.bring`). Absent on a loader that keeps no bytes. */
+  keep?(address: string): Promise<void>;
+}
 const ASSETS: KitIo = { load: (address) => Assets.load<Texture>(address), unload: (address) => Assets.unload(address) };
 
 /** How a file's bytes are fetched and a picture is made of them: the browser's own; a test gives its own. */
@@ -255,18 +282,30 @@ export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BRO
   const held = new Map<string, Blob>();
   const made = new Map<string, Texture>();
   const fetched = new Map<string, number>();
+  // The files on their way, each once: bytes asked for again while they come (`keep`, then `load`) are that same coming.
+  const fetching = new Map<string, Promise<Blob>>();
+  const packedOf = (address: string): Promise<Blob> => {
+    const packed = held.get(address);
+    if (packed !== undefined) return Promise.resolve(packed);
+    const going = fetching.get(address);
+    if (going !== undefined) return going;
+    fetched.set(address, (fetched.get(address) ?? 0) + 1);
+    const comes = bytes.fetch(address).then((got) => {
+      fetching.delete(address);
+      if (keep(address)) held.set(address, got);
+      return got;
+    }, (fault: unknown) => { fetching.delete(address); throw fault; });
+    fetching.set(address, comes);
+    return comes;
+  };
   return {
     load: async (address) => {
-      let packed = held.get(address);
-      if (packed === undefined) {
-        fetched.set(address, (fetched.get(address) ?? 0) + 1);
-        packed = await bytes.fetch(address);
-        if (keep(address)) held.set(address, packed);
-      }
-      const picture = await bytes.picture(packed);
+      const picture = await bytes.picture(await packedOf(address));
       made.set(address, picture);
       return picture;
     },
+    // THE BYTES ALONE (`Kit.bring`): a file `keep` names is fetched and kept, and no picture is made; one not named is not fetched (its bytes would be dropped).
+    keep: (address) => (keep(address) ? packedOf(address).then(() => undefined) : Promise.resolve()),
     unload: (address) => {
       const picture = made.get(address);
       made.delete(address);
@@ -437,29 +476,79 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let restCome: () => void = () => undefined;
   const restComes = new Promise<void>((come) => { restCome = come; });
   const ready: Promise<void> = Promise.all(behind && io !== null ? [...waits, restComes] : waits).then(() => { rested = true; });
-  const rest = (): Promise<void> => {
-    if (!behind || io === null || restCome === NOT_AGAIN) return ready;
-    const come = restCome;
-    restCome = NOT_AGAIN;
+  // The list of the rest and how far the gang has gone through it; null until the rest is told.
+  let queue: string[] | null = null;
+  let reached = 0;
+  let going = 0;
+  // The coming of the telling that stands: the first is `ready`; `rest` told after `short` has one of its own.
+  let round: Promise<void> = ready;
+  let roundCome: () => void = restCome;
+  // THE REST CUT SHORT (`Kit.short`): while `cut`, a row that is not of `rides` (a ride's or the time's over one) is not asked for but noted in `skipped`.
+  let cut = false;
+  let rides = new Set<string>();
+  let skipped: string[] = [];
+  const next = (): void => {
+    if (io === null || queue === null) return;
+    while (going < REST_AT_ONCE && reached < queue.length) {
+      const address = queue[reached++]!;
+      // One held, one that failed or one on its way (taken ahead) is not asked for a second time.
+      if (textures.has(address) || faults.includes(address) || coming.has(address)) continue;
+      if (cut && !rides.has(address)) { skipped.push(address); continue; }
+      going += 1;
+      void load(io, address).then(() => { going -= 1; next(); });
+    }
+    // The gang has gone through the list: what was taken ahead and is still on its way is waited for as well.
+    if (going === 0 && reached >= queue.length) { const come = roundCome; void Promise.all([...coming.values()]).then(come); }
+  };
+  /** The list of the first telling: the rows of a ride first, then every other of the window. */
+  const begin = (): void => {
     const mine = family();
-    const rides = heldIn(register, RIDE, mine);
-    const first = new Set(rides);
-    const queue = [...rides, ...addressesOf(register, mine).filter((address) => !first.has(address))];
-    let at = 0;
-    let going = 0;
-    const next = (): void => {
-      while (going < REST_AT_ONCE && at < queue.length) {
-        const address = queue[at++]!;
-        // One held, one that failed or one on its way (taken ahead) is not asked for a second time.
-        if (textures.has(address) || faults.includes(address) || coming.has(address)) continue;
-        going += 1;
-        void load(io, address).then(() => { going -= 1; next(); });
+    const first = heldIn(register, RIDE, mine);
+    const seen = new Set(first);
+    rides = new Set(heldIn(register, OVER_RIDE, mine));
+    queue = [...first, ...addressesOf(register, mine).filter((address) => !seen.has(address))];
+  };
+  const rest = (): Promise<void> => {
+    if (!behind || io === null) return ready;
+    // Told again and not cut short: the same coming.
+    if (queue !== null && !cut) return round;
+    if (queue === null) begin();
+    else {
+      // Told after `short`: the rows left are asked for, before what the gang had not reached; a kit that was whole is not until they have come.
+      queue = [...skipped, ...queue.slice(reached)];
+      reached = 0;
+      skipped = [];
+      if (rested) {
+        rested = false;
+        round = new Promise<void>((come) => { roundCome = come; }).then(() => { rested = true; });
       }
-      // The gang has gone through the list: what was taken ahead and is still on its way is waited for as well.
-      if (going === 0 && at >= queue.length) void Promise.all([...coming.values()]).then(come);
-    };
+    }
+    cut = false;
     next();
-    return ready;
+    return round;
+  };
+  const short = (): Promise<void> => {
+    if (!behind || io === null) return ready;
+    cut = true;
+    if (queue === null) { begin(); next(); }
+    return round;
+  };
+  const bring = (): Promise<void> => {
+    if (io === null || io.keep === undefined) return Promise.resolve();
+    const keep = (address: string): Promise<void> => io.keep!(address).catch(() => undefined);
+    const list = skipped.filter((address) => !textures.has(address) && !coming.has(address) && !faults.includes(address));
+    return new Promise<void>((done) => {
+      let flying = 0;
+      let reachedOf = 0;
+      const more = (): void => {
+        while (flying < REST_AT_ONCE && reachedOf < list.length) {
+          flying += 1;
+          void keep(list[reachedOf++]!).then(() => { flying -= 1; more(); });
+        }
+        if (flying === 0 && reachedOf >= list.length) done();
+      };
+      more();
+    });
   };
   const take = (addresses: readonly string[]): Promise<void> => {
     if (io === null) return Promise.resolve();
@@ -468,7 +557,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   const lacks = (addresses: readonly string[]): string[] => (io === null ? [] : addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)));
   const tally = (): { asked: number; come: number } => {
-    const all = addressesOf(register, family());
+    // While the rest is cut short (`Kit.short`) the rows left are not asked for and are not counted: the count is of what the wait waits for.
+    const all = addressesOf(register, family()).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
     return { asked: all.length, come: all.filter((address) => textures.has(address) || faults.includes(address)).length };
   };
   let last = ready;
@@ -559,7 +649,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, whole: () => rested, lacks, tally, faced: () => faced };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, whole: () => rested, lacks, tally, faced: () => faced };
 }
 
 /**

@@ -11,6 +11,8 @@
 // - `short` asks for no row of the menus alone from its telling on; the rows a ride holds and those of the time
 //   over it are still asked for, and it settles, with `ready` and `whole`, when those have come;
 // - a ride told after it is answered with no menus' row asked, and lets go the menus' rows that had come;
+// - the menus told before the ride (the page tells them at boot; the telling is answered when the rest has
+//   come) ask for no row left either;
 // - `bring` (the ride has ended) asks the loader for the BYTES of the rows left, by its word `keep`: no picture
 //   is made of them, never more than a gang at once, and none before it is told;
 // - the menus told after the ride load every row of the window, and the kit is whole;
@@ -161,6 +163,22 @@ describe('the rest of the kit cut short for a ride', () => {
     expect(heldIn(MADE_UP, RUN).every((address) => kit.texture(address) !== undefined)).toBe(true);
   }, OWN_MS);
 
+  it('the menus told before the ride, as the page tells them at boot, are answered when the short rest has come and ask for no row of the menus left', async () => {
+    const net = gate();
+    const kit = behind(net.io);
+    const boot = settled(kit.hold!(MENUS));
+    void kit.take(FIRST);
+    await net.all();
+    void kit.rest();
+    await net.turn();
+    void kit.short();
+    await net.all();
+    expect(boot()).toBe(true);
+    expect(net.asked.filter((address) => LEFT.includes(address))).toEqual([]);
+    expect(kit.lacks(RIDES)).toEqual([]);
+    expect(kit.texture(FIRST[0]!)).toBeDefined();
+  }, OWN_MS);
+
   it('bring asks the loader for the bytes alone of the rows left, never more than a gang at once, and none before it is told', async () => {
     const { net, kit } = await begun();
     void kit.short();
@@ -189,6 +207,8 @@ describe('the rest of the kit cut short for a ride', () => {
     void kit.bring();
     await net.all();
     const told = settled(kit.hold!(MENUS));
+    // The telling stands in the kit's queue: what it asks for is asked a turn later.
+    await net.turn();
     await net.all();
     expect(told()).toBe(true);
     expect(kit.lacks(ALL)).toEqual([]);
