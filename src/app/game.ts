@@ -384,6 +384,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * kit. Undone by asking `core.screen().id` here.
    */
   let lackingKey: string | null = null;
+  /**
+   * The screen moment held back until the widths' table has come, because its BINDER asked for the table while
+   * composing it (src/ui/own-words.ts `widthsOwed`): "family/id/moment/text size". Null where none is held.
+   */
+  let tableHolds: string | null = null;
   const markStands = new Set<string>();
   let markOwed: string | null = null;
   let firstLaid = false;
@@ -720,6 +725,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (held === null) owed = true;
       return held;
     };
+    // Whether the widths' table was owed before this screen's binder was called: an asking that stands already
+    // is the composer's (below), or another screen's, and is not this binder's.
+    const owedBefore = widthsOwed() !== null;
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view(), core.flashing());
     // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
@@ -732,8 +740,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (owed) { stale = true; return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
+    // THE BINDER'S ASKING ALONE HOLDS A SCREEN (the lead's ruling of Dec 6, 2026, 10:52 AM MT, (b)): the table is
+    // owed too when the COMPOSER asked for it at a composing before (src/ui/compose.ts measures one-line words by
+    // it; below: "the words stand wrapped as before, and the screen is composed again when the table has come").
+    // That asking holds nothing: a screen that is laid keeps its controls, and the first screen of a visit is
+    // painted when its own pictures have come, whether the chunk has come or not.
+    // PICK (no line of the plan tells the two askings apart; src/ui/own-words.ts tells one `owed` for both): a
+    // binder's asking is one that was not owed before the binder was called. A screen whose binder measures,
+    // opened while the composer's asking is still on its way, is laid as composed and again when the table comes.
     const table = widthsOwed();
-    if (table !== null) { pending.add(table); void table.finally(() => pending.delete(table)); stale = true; return; }
+    const waits = `${lay.family}/${source.id}/${source.moment}/${pct}`;
+    if (table !== null && (!owedBefore || tableHolds === waits)) { tableHolds = waits; pending.add(table); void table.finally(() => pending.delete(table)); stale = true; return; }
+    tableHolds = null;
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     if (state !== null && LIVE.includes(screen.id)) {
@@ -1304,6 +1322,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window.addEventListener('resize', onResize);
     window.addEventListener('gamepaddisconnected', onPadGone);
     paint(0);
+    // THE DRIVEN PAGE IS READY WHEN WHAT ITS FIRST PAINT ASKED HAS COME (the lead's ruling of Dec 6, 2026,
+    // 10:52 AM MT, (a)): the first composing asks the widths' table (src/ui/compose.ts), after the list waited
+    // for above was taken. The screen is laid again with it, so a still taken at `ready` holds the words as they
+    // are measured, and a press made at `ready` finds its control.
+    while (!twoParts && pending.size > 0) { await Promise.all([...pending]); paint(0); }
     if (!driven) raf = requestAnimationFrame(loop);
     // The page is ready when its first screen stands (`kitHolds`), or the kit is whole, whichever is first.
     if (twoParts) await Promise.race([firstStands, kit.ready]);

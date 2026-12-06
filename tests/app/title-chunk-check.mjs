@@ -12,8 +12,10 @@
 // The proof holds when:
 //   1. the chunk was asked, and the Title was painted while it was still held back;
 //   2. from that painting to the chunk's coming RIDE could be pressed at every look;
-//   3. after the chunk has come the Title still stands with RIDE to press;
-//   4. on a second visit a pointer's press on RIDE while the chunk is held back is kept: the ride's state stands.
+//   3. after the chunk has come the Title still stands with RIDE to press, its box where it was (the lead's
+//      bound of 10:55 AM MT: "the second laying may not move a control's box under a finger");
+//   4. on a second visit a pointer's press on RIDE while the chunk is held back, between the two layings, is
+//      kept: the ride's state stands ("a press between the two layings is taken").
 // Last line: `title-chunk: PASS` or `title-chunk: FAIL`; exit code 0 only on PASS.
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -60,9 +62,9 @@ const watch = ({ look, ride }) => {
       if (g && g.controls) {
         const laid = g.laid ? g.laid() : null;
         const k = g.controls().find((b) => b.id === ride) || null;
-        const row = { laid, ride: k !== null && k.enabled, state: g.state() !== null };
+        const row = { laid, ride: k !== null && k.enabled, state: g.state() !== null, box: k === null ? null : [k.x, k.y, k.width, k.height].join(' ') };
         const was = M.rows[M.rows.length - 1];
-        if (!was || was.laid !== row.laid || was.ride !== row.ride || was.state !== row.state) M.rows.push({ t: performance.now(), ...row });
+        if (!was || was.laid !== row.laid || was.ride !== row.ride || was.state !== row.state || was.box !== row.box) M.rows.push({ t: performance.now(), ...row });
       }
     } catch (e) { M.faults.push(String(e && e.message ? e.message : e).slice(0, 200)); }
     setTimeout(tick, look);
@@ -113,8 +115,9 @@ try {
     say(first !== null && first.t < at1 && held.length > 0 && held.every((r) => painted(r) && r.ride),
       `${name}: from the painting to the chunk's coming RIDE could be pressed at every look (${held.length} changes seen: ${JSON.stringify(held.slice(0, 4).map((r) => ({ t: ms(r.t), laid: r.laid, ride: r.ride })))})`);
     const last = told.rows[told.rows.length - 1];
-    say(come && last !== undefined && painted(last) && last.ride && last.t <= at1 + AFTER_MS,
-      `${name}: after the chunk has come the Title stands with RIDE to press (${JSON.stringify(last === undefined ? null : { t: ms(last.t), laid: last.laid, ride: last.ride })})`);
+    const boxes = [...new Set(told.rows.filter((r) => first !== null && r.t >= first.t).map((r) => r.box))];
+    say(come && last !== undefined && painted(last) && last.ride && last.t <= at1 + AFTER_MS && boxes.length === 1 && boxes[0] !== null,
+      `${name}: after the chunk has come the Title stands with RIDE to press (${JSON.stringify(last === undefined ? null : { t: ms(last.t), laid: last.laid, ride: last.ride })}); RIDE's box from the first painting on: ${JSON.stringify(boxes)}`);
     say(v.faults.length === 0 && told.faults.length === 0, `${name}: the page threw nothing (${JSON.stringify([...v.faults, ...told.faults].slice(0, 3))})`);
     await v.context.close();
   }
