@@ -8,6 +8,57 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 6, 2026, 2:56 AM MT, THE BAR'S READING IN LENGTHS (the lead's ruling of 2:37 AM MT on cure (c), its three conditions), on agent/world-bodies-judge-solid over 0c505a15. Nothing of a picture is changed; no take.
+
+Commits: e059a748e6cd0dfe17684d5e42475e3fc3d4535c (the judge and its test; the judge ran on this one), 691504dc5c34477e1e43d3d1e190db04d1404ca0 (the record of that run, the test's two lists, under-bar-proof.py stops on the new record), and this entry on top.
+
+WHAT CHANGED. The judge (assets-src/body-common/outline-judge.py) searched the ink within 2 px of each contour pixel at every view (outline-proof.py REACH, the plan's "within 2 px", game-plan/BALANCE-feel.md l.217, said at 91 px of rig height). It now searches within the data's `edge_dark_L` (0.0207 L, l.214), turned into whole pixels by the px a L the page drew that window's stills with. The gate's number (2.0) is not moved.
+
+RED FIRST: the test of the search was written before the judge's change and run against the record of 10009044: 1 failed, 21 passed (MEASURED, before the commit of 2:40 AM MT).
+
+THE THREE CONDITIONS.
+1. COMPUTED, NEVER TYPED: the record says `search` (the setting's name, its L, each window's px a L and px). The test computes each window's px a L again from the window's size (config/showcase.json), the rules' view of it (viewOf, view_area_L2) and field_zoom_start, and the px as the rounded product: a typed figure is red. MEASURED: computer 2 px (106.67 px a L), iPad 3 px (131.38), both phones 3 px (128.59).
+2. BOTH READINGS FOR ONE ROUND: every number of the record has the old reading beside it (`at2px`: the nine patches of each floor, the cuts a L smaller and larger as `beside2px`, the whole floor, the walk), for every body and window; the record's `at2px` lists say what the old reading named. The test holds that both are there, that they are the same where the window's search is 2 px, and that the new reading names nobody the old did not.
+3. THE 14 NAMED WITH PLACE AND FIGURE: the test's NAMED_TOUCHING_AT holds each with its figure, the old figure, the corner of the body's box on the still, the solid and the still; any other, any moved place or figure is red.
+
+MEASURED by the judge on e059a748 (2:40:29 to 2:54:15 AM MT, exit 0, the tree clean but for the record):
+- open floor, 23 bodies, 184 numbers (each the worst of nine patches): the lowest 2.21 (Warhorn Herald, sideways phone, the darkest place); by the old 2 px 2.03 (the Boar Raider's elite, iPad, the darkest place). None under 2.0 by either.
+- the cuts a L smaller and larger: the lowest 2.11 (Gargoyle Hound, computer); by the old 2.01.
+- the whole floor: the lowest 2.03 (Gargoyle Hound, computer); NONE under 2.0. By the old: 2 (Gargoyle Hound sideways phone 1.98, now 2.19; the Boar Raider's elite iPad 1.99, now 2.45). The test's NAMED_WHOLE is empty.
+- in front of a solid: 5,410 places, 30 under 2.0 in 14 (a body, a window); by the old 60 places in 21. Behind a solid 5,503 places (not held: the game draws the solid over the body there).
+- the seven that left the list: body-la1-battering-rammer.regular, ipad 1.98 to 2.08; body-la1-rookery-gargoyle.regular, ipad 1.89 to 2.01; body-la1-rookery-gargoyle.regular, phoneUpright 1.65 to 2.02; body-la1-rookery-gargoyle.regular, phoneSideways 1.81 to 2.01; enemy_la1_siege_breaker_ogre.boss, phoneUpright 1.97 to 2.10; enemy_la1_siege_breaker_ogre.boss, phoneSideways 1.98 to 2.02; enemy_la1_brigand_quarrelmaster.boss, ipad 1.92 to 2.11 (the old reading to the new).
+
+THE 14 (told to their owners by mail, "told, nothing ordered"; a row of the Phase 3 look list; no picture is mended):
+- body-la1-gargoyle-hound.regular, upright phone: 1.99 (by the old 2 px 1.90), 1 of 68 places in front of a solid under 2.0; the lowest in front of the small solid 5, the box's corner at (613, 1271) px of the still `over-small`
+- body-la1-warhorn-herald.regular, computer: 1.92 (by the old 2 px 1.92), 2 of 50 places in front of a solid under 2.0; the lowest in front of the long solid 3, the box's corner at (1033, 449) px of the still `over-long`
+- body-la1-warhorn-herald.regular, iPad: 1.90 (by the old 2 px 1.82), 1 of 46 places in front of a solid under 2.0; the lowest in front of the long solid 3, the box's corner at (1078, 687) px of the still `over-long`
+- body-la1-warhorn-herald.regular, upright phone: 1.93 (by the old 2 px 1.82), 3 of 64 places in front of a solid under 2.0; the lowest in front of the long solid 3, the box's corner at (575, 1228) px of the still `over-long`
+- body-la1-warhorn-herald.regular, sideways phone: 1.83 (by the old 2 px 1.80), 4 of 56 places in front of a solid under 2.0; the lowest in front of the small solid 5, the box's corner at (1268, 544) px of the still `over-small`
+- body-la1-siege-sapper.regular, computer: 1.82 (by the old 2 px 1.82), 1 of 50 places in front of a solid under 2.0; the lowest in front of the small solid 5, the box's corner at (985, 504) px of the still `over-small`
+- body-la1-rookery-gargoyle.regular, computer: 1.92 (by the old 2 px 1.92), 4 of 50 places in front of a solid under 2.0; the lowest in front of the long solid 3, the box's corner at (870, 506) px of the still `over-long`
+- body-la1-carrion-crow-swarm.regular, computer: 1.80 (by the old 2 px 1.80), 3 of 49 places in front of a solid under 2.0; the lowest in front of the small solid 5, the box's corner at (891, 528) px of the still `over-small`
+- body-la1-carrion-crow-swarm.regular, iPad: 1.76 (by the old 2 px 1.75), 2 of 43 places in front of a solid under 2.0; the lowest in front of the small solid 5, the box's corner at (938, 752) px of the still `over-small`
+- body-la1-carrion-crow-swarm.regular, upright phone: 1.90 (by the old 2 px 1.83), 3 of 62 places in front of a solid under 2.0; the lowest in front of the long solid 7, the box's corner at (412, 114) px of the still `over-long`
+- body-la1-carrion-crow-swarm.regular, sideways phone: 1.73 (by the old 2 px 1.73), 3 of 52 places in front of a solid under 2.0; the lowest in front of the small solid 5, the box's corner at (1193, 572) px of the still `over-small`
+- enemy_la1_siege_breaker_ogre.boss, iPad: 1.94 (by the old 2 px 1.91), 1 of 63 places in front of a solid under 2.0; the lowest in front of the long solid 3, the box's corner at (963, 659) px of the still `over-long`
+- enemy_la1_brigand_quarrelmaster.boss, upright phone: 1.86 (by the old 2 px 1.75), 1 of 69 places in front of a solid under 2.0; the lowest in front of the small solid 5, the box's corner at (312, 1133) px of the still `over-small`
+- enemy_la1_brigand_quarrelmaster.boss, sideways phone: 1.93 (by the old 2 px 1.75), 1 of 70 places in front of a solid under 2.0; the lowest in front of the small solid 5, the box's corner at (1001, 444) px of the still `over-small`
+
+Whose: the Warhorn Herald is the knight painter's (4 lines); the Siege-Breaker Ogre and the Quarrelmaster the giants painter's (3 lines); the Gargoyle Hound, the Siege Sapper, the Rookery Gargoyle and the Carrion Crow-Swarm mine (7 lines).
+
+THE TEST LINES THAT CHANGED (tests/world/bodies/outline-judge.test.ts), word for word:
+- NEW: `searches the ink within the plan's length of the dark edge in the pixels of each window's own size, never typed, and says the old reading of 2 px beside it for every body and window`
+- `walks round every solid of the stills with every body, and names under the gate there no (body, window) but those named to the lead`: the same name; its list went from 21 to 14 and holds each one's figure and place now.
+- `sweeps the whole floor of every window, and names under the gate there no (body, window) but those named to the lead`: the same name; its list went from 2 to none.
+
+THE SHEET OF THE THREE CURES and proof/under-bar.json stay as committed at 0c505a15 (of the record of 10009044, the lead's look owed): under-bar-proof.py stops on a record that searches by the length (run: it stopped with that word).
+
+MEASURED: tests/world/bodies/outline-judge.test.ts 22 of 22; with tests/engine-math.test.ts and tests/no-clock.test.ts 3 files, 38 passed, 0 failed, 0 skipped; tsc --noEmit exit 0. NOT RUN: the whole npm test, the build (this branch stands on trial/t50 b3531f06 and is joined once T50 is on main).
+
+FOR THE ONE ROUND: the `at2px` figures, the `beside2px` and the record's `at2px` lists come out of the judge and its test in the round after this one is landed; that is a change of mine to make then.
+
+DISK: 3.4 GB free. Dropped at 2:37 AM MT from my sparse checkout (not from the repo): 39 folders of other owners' assets-src of 15 MB or more each (about 1.8 GB; the blobs stay in .git; the list is /tmp/w/sparse-drop.txt); nothing a report of mine names as kept.
+
 ## Dec 6, 2026, 2:35 AM MT, THE JUDGE'S ROW FOR THE NEXT ROUND (the lead's order of 1:59 AM MT), on trial/t50 b3531f06 over b85f9518: the still that holds a solid, the walk measured again, the sum by the files part.json names, and the cure's sheet. Branch agent/world-bodies-judge-solid. Nothing of a picture is mended. Takes: 0.
 
 WHAT IT HOLDS
