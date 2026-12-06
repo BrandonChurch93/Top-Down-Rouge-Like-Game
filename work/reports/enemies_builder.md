@@ -1,5 +1,87 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 12:35 AM MT. D T50, the word chevrons on an elite's Cut-in lane; main 054cb0ea and contract f9681fcd merged (agent/enemies-t50)
+
+THE HAND-IN is the child (this report alone) of 0e971e348a6443798710a8d5c47d506ec912462c. It holds, by merges
+(no rebase, no force): main 054cb0eab64119687111e5304adfd9751b198574, the contract's
+f9681fcd742a84ca6edf30c5265322b5468d5497 (the word `chevrons`, rider.dir), and my rows: the closer-view rows
+(084ff521), the Hook at the closer views (749ade51) and the rev below (ce5896af). src/data/MANIFEST.json does
+not move.
+
+WHAT THE REV ce5896af HOLDS (the lead's row of Dec 5, 8:05 PM MT; the contract builder's mails of 9:23 PM and
+10:19 PM):
+- tests/sim/enemies/chevrons.test.ts, NEW, 9 tests, written before the mend. RED FIRST, MEASURED: 3 failed of
+  9 ("laneWay is not a function"; `[ 'lane', true, undefined ]`; "expected 'lane' to be 'chevrons'").
+- src/sim/enemies/bodies.ts: `laneWay(card)` gives the word of a lane card's mark, `CardDef.chevrons` holds it.
+  The way is read from the plan's table of the FX6 ways (ENEMIES-behaviours.md l.46 to l.49) against the code
+  the card's own words name; no card's name is typed. A PICK, written at the function, to undo: return 'lane'.
+- src/sim/enemies/index.ts, strikeHazard: the lane's mark says `chevrons` where the card is of way A, `lane`
+  where it is not. The shape is the lane's either way.
+- WAY A, prints `chevrons`: the Cut-in when an elite uses it (l.131, "Charge lane FX6-2") and the elite's
+  Crossing Pair (l.142, "FX6-2 chevrons"). A regular's Cut-in lays kind `none` as before (no ground mark).
+- NOT way A, stays `lane`: the Heavy Ram and the Turnback Ram of charger.ts l.98 (l.49, "Heavy Ram ... B:
+  sweeping band, FX6-3/5"; l.206, "Charge lane FX6-3"), elite or not. Said to the contract builder, 11:06 PM.
+- Two expects of my own moved: tests/sim/enemies/card-marks.test.ts and mark-none.test.ts (the Crossing Pair's
+  mark says `chevrons`). No expect of another owner moved.
+- tests/sound/owed.json: no sender added or moved (a mark's word alone); the sound's tool not run.
+
+MEASURED on 0e971e34:
+- tsc: exit 0.
+- THE WHOLE RUN, ALONE (nothing beside it on the machine), niced: 11:05:40 PM to 12:21:51 AM MT, 4,561 s.
+  1,470 files: 1,467 passed, 3 failed. 23,794 tests: 23,657 passed, 9 failed, 10 expected fail, 103 skipped,
+  15 todo. Build: exit 0. Disk free after it: 5.1 GB.
+- The 9 reds, each read to its cause:
+  (a) tests/capture/players-ride.test.ts, 5: the stored rides (replays/la1-1-all-seed-0.json and four of
+      judged/). "83 of 130 checkpoints equal; checkpoint 84 ... world tick 24408": the hash moves where an
+      elite's lane first says `chevrons`. Expected by the lead's row: the stored rides are made anew once on
+      the trial. No rule read as failed.
+  (b) tests/app/review-zoom.test.ts, 3: not mine; it comes with the contract's f9681fcd over this main. The
+      lead's mail of 11:43 PM: cured in the contract's c5486939, which the trial joins. Not merged here.
+  (c) tests/sim/rider/field-zoom-ring.test.ts, 1, "(e) the field's value goes on under a fight": a TIME-LIMIT
+      red, not mine: timed out at 60,000 ms in the whole run (the file took 231 s there); run again ALONE,
+      12:22 AM: 42 of 42 passed, that test in 0.3 s.
+- An earlier whole run, alone, on ce5896af (the rev over the OLD main bb9f84f1 and contract 10c65460), 9:42 PM
+  to 10:54 PM: 1,462 files, 1,457 passed, 5 failed (players-ride as (a); four files of the field's zoom that
+  the contract's 10c65460 left red over the old main); build 0. Superseded by the run above.
+- WITH field_zoom_start 0.75 LAID over src/data/settings.json (committed nowhere, put back), on 0e971e34:
+  - the files the lead named red on his dry join, which did not hold my rows (glamour.test.ts,
+    glamour.hounds.test.ts, formation.share.test.ts) and glamour.hold.test.ts: 4 files, 101 of 101 passed,
+    12.8 s. They stand on my driver's bed, which lays the view of 1 by name since 084ff521.
+  - chevrons, card-marks, mark-none, lanes, hook-closer-view: 5 files, 51 of 51 passed.
+  - my rows whole (tests/sim/enemies, tests/sim/director, tests/sound/glamour.test.ts): 12:24 to 12:35 AM, 195 files:
+    184 passed, 11 failed; 3,994 tests passed, 17 failed, 4 skipped. The 11 files are those of the evening's
+    measure on 084ff521, none a row of this rev: walls-ride (my stored ride, anew on the trial);
+    director/lesson-late-tell (the weapons helper's cure 65b6c282 is not in this tree); nine of elites/
+    (cards-window, bile-belly-troll, finality-clear, mire-rings, module, obsidian-scarab-guard, trims-marks,
+    walls-clip, way-out: the elites builder's cure, ELITES 39 3331076e, is not in this tree).
+- OVER THE WEAPONS BUILDER'S AIM RULE (his c6b6d5ce merged uncommitted over 0e971e34, then aborted), as the
+  data stands: my rows 195 files, 194 passed, 1 failed; 4,409 tests passed, 1 failed, 1 skipped. The one red:
+  tests/sim/director/walls-ride.test.ts, the stored ride replays/la1-1-death.json (a ride's fact, anew on the
+  trial). tests/sim/enemies/sapper-boss-ride.test.ts: 17 of 17, no cure needed (said to him, 11:06 PM).
+
+STATED, not measured by me: that the scene takes `chevrons` into CUT_BEHIND in its own sha (the contract
+builder, 10:19 PM). Until it does, a live `chevrons` lane is not cut behind the body in the picture
+(src/scenes/level/footprint.ts l.38 holds `lane` and `stampede` alone on this tree).
+
+A READ for the lead's line of 10:05 PM (rg over my 130 test files, not a run): none lays a view of 1.00 by a
+typed number; none reads the side he faces to know where a forward weapon strikes. Six read rider.facing for
+the Pack Flanker's line or the push's tie (cut-in-when, flank-joint, post, control-grid, driver.ts,
+director/lesson): they move with addendum 036 rule 6 in T51.
+
+PICKS: 180 in 24 files of mine under src (the count of the word, as before). NEW in this rev: 2.
+src/sim/enemies/bodies.ts (laneWay: way A by the code the card's words name);
+tests/sim/enemies/chevrons.test.ts (its time limit, 60,000 ms).
+
+NOT DONE:
+- enemyHit `kind: 'status'` (the lead's YES of 10:05 PM): the contract's event holds no such key on f9681fcd;
+  built when the contract builder hands the key.
+- Addendum 036 rule 6 (the Flanker's sides and the director's heading read the way forward): picks taken by
+  the lead at 10:57 PM; T51, red first on the real loop with the writer of rider.dir in my tree.
+- tests/sim/director/walls-ride.test.ts: the stored ride, recorded anew once on the trial.
+- tests/sim/enemies/glamour.hold.test.ts, the bound of the loop at l.122: the mapper's file; passed on to the
+  mapper at 10:57 PM with the rider and field builder's sha 36dd9737. On my tree it ends at 0.75 (above).
+- The rows that stood open before (the report below).
+
 ## Dec 5, 2026, 9:24 PM MT. D T50, the Hook at the closer views on the real loop (agent/enemies-t50)
 
 A child of the hand-in 084ff521: one new file, tests/sim/enemies/hook-closer-view.test.ts (9 tests), no src
