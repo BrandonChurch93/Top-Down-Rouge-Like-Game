@@ -7,7 +7,8 @@
       "kit/addenda/028-the-largest-side-of-a-shipped-picture.md",
       "kit/addenda/030-the-chests-show.md",
       "kit/addenda/031-the-fields-view-starts-closer.md",
-      "kit/addenda/032-the-start-values-a-ride-may-carry.md"
+      "kit/addenda/032-the-start-values-a-ride-may-carry.md",
+      "kit/addenda/034-the-review-copy-opens-closer.md"
     ],
     "attackCards": {
       "behaviours": 41,
@@ -108,7 +109,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 68,
+    "planFilesRead": 69,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -117,7 +118,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1294,
+    "settings": 1295,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 129,
@@ -148,14 +149,15 @@
       "kit/addenda/028-the-largest-side-of-a-shipped-picture.md": 1,
       "kit/addenda/030-the-chests-show.md": 2,
       "kit/addenda/031-the-fields-view-starts-closer.md": 7,
-      "kit/addenda/032-the-start-values-a-ride-may-carry.md": 1
+      "kit/addenda/032-the-start-values-a-ride-may-carry.md": 1,
+      "kit/addenda/034-the-review-copy-opens-closer.md": 1
     },
-    "settingsFromAddenda": 22,
+    "settingsFromAddenda": 23,
     "settingsFromProse": 158,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1270,
+    "settingsParsed": 1271,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 16,
@@ -308,7 +310,7 @@
       "views": 54
     }
   },
-  "dataSetHash": "1943601256872e5c15c4c47221547eaa4970e78b344f5aab44fcad3179807db8",
+  "dataSetHash": "935d04c05f8abc43f229c342408f84e1187ce38062397a750dfaea64da2fe77d",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -361,7 +363,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "14bc6f41f7c2fc743f4ea0fbcff96e6c462db3e3d594c785de88e7ddea35a9ce",
+    "provenance/settings.json": "e94b8949af06a4fdb10f51cd85326985e844072fafdf8650e8c611b65244ac29",
     "provenance/sound-ends.json": "e3b00f69c8ac909c71fc1a1d70b30153848811c466e80a63a8ac664b05302455",
     "provenance/sound-triggers.json": "1948f78befd898d3e4697ccb137de3b04816aa8903728de269b4dc0ee90edd43",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -372,7 +374,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "02e3ce1c1258257919a27acc34614d622dbdf8adc1bd196185e66d6ec46c31ad",
+    "settings.json": "e8e9639fcd1e2f0a7d18ae40a8d88415f70cb9a94f305f2902f30038cbf43639",
     "sound-ends.json": "213c94c81e00c782ad8564eea6b08bc958c74c0ededfb5f71799edf9a12c235c",
     "sound-triggers.json": "ef06c461202ca98a29371d4439ec8bcdfc5d6fc6f5ca01c44c3d38e909ef810b",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -402,7 +404,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "ae9a1be36318d6d1fb0805626077e428ddde0d426ed5b8b78fe08211de6c48b6",
+  "provenanceHash": "58d0810db4112763502f2d475bc3d3fa186d35b7e77372bfe0137418cd27a52e",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -694,6 +696,11 @@
       "bytes": 5879,
       "sha256": "88059a839e06959438d04cca21bca7dba67e01a4531e1127b1034694bdac9721"
     },
+    "kit/addenda/034-the-review-copy-opens-closer.md": {
+      "atPlanCommit": false,
+      "bytes": 4834,
+      "sha256": "07be2e0d9cfa19c3cf96f923909d6d58baf959f4644b33ebe0061e6042ae0ffa"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -759,7 +766,7 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "0dd0cbc02f216cf634b83dea364e8ca02ef798310edbbdd696d457e2bb9bc44e",
+    "settings.ts": "163f0473d6e6df47fb97f2301d0ef88eab4c0902b6080f654dc924936645598a",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "784650bb76474f18a13ecd3bc989efe0beca7ddf141e784797d7bcc5eb1ea2e2",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",

@@ -397,6 +397,7 @@ export type SettingName =
   | "field_zoom_full_share"
   | "field_zoom_hold_s"
   | "field_zoom_rate_per_s"
+  | "field_zoom_review_start"
   | "field_zoom_start"
   | "field_zoom_start_choices"
   | "first_chest_rank_count"
