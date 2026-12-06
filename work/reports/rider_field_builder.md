@@ -2,6 +2,90 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 8:47 PM MT: B 075 1: my ten at a start of 0.75 (the lead's order of 7:55 PM MT); NARROW RUNS; the whole run rides
+
+Branch `agent/rider-field-075`, made from b1207fa9 (B RING C 2, the T50 sha; main bb9f84f1 is in it). Code sha
+75c6d39a4a83a83430deb961e9a0af7a987f0edc (three commits: ede3e03b, f1e5ec15, 75c6d39a), report children over it.
+src/data untouched in every commit (the scratch value 0.75 was laid over src/data/settings.json in my work tree
+for the runs named so, and taken back by `git checkout`; `git status --short` clean before each commit).
+
+FIRST, camera-foot-ease l.233: A FAULT OF THE RULES AT A CLOSE VIEW, CURED (src/sim/rider/index.ts, camera).
+- THE CAUSE (MEASURED by probe, then held by tests): the field camera's centre (cam.fx, cam.fy) holds the knight's
+  rest place in it, and the rest place is a share of the window (camera_rest_y_portrait against
+  camera_rest_y_landscape). When the window changed its sides the centre stood at the OLD window's rest and came
+  to the new one's only by the catch-up (camera_catchup_rate). For those steps he was shown higher than his rest.
+  At 1.00 the showcase's windows have room for it (least under the new foot 0.351 L, upright phone to sideways
+  phone). Closer they have not: upright phone to sideways phone, his paint under the tray's new foot by
+  0.0811 L and 0.0041 L (two steps) at 0.75, by 0.219, 0.151, 0.088, 0.031 L (four steps) at 0.67; none at 0.83 at
+  the wall, one pair at 0.83 in the open riding. At the top wall of LA1.3 and in the open field alike: it is no
+  fault of the hold, it is the field camera's. Every other pair of the four windows was clear at every row.
+- A SECOND PLACE, found by probe after the first cure and cured in the second commit: in the first steps of a
+  ring's warning the field's value is 1.00 already (addendum 033, rule 1) and the zoom SHOWN is still on its way up
+  from it. A phone turned there laid his paint under the new foot too: 0.080 L at 0.75 (turned up to 20 steps into
+  the warning), 0.218 L at 0.67 (up to 30 steps).
+- THE CURE: while the zoom shown is under 1.00 the camera keeps the window's sides it last saw (a key `sides` of
+  the camera's own part); on a step whose window has other sides, before the catch-up, the centre is moved by
+  what the new window's rest place differs from the old one's, both at this step's zoom. He stands at the new
+  window's rest on the turn's own step; what the centre lagged its aim by (the lead) stays. At a zoom shown of 1.00
+  or more the key is deleted, so a ride at the window itself holds no new key and no state of it moves.
+  src/sim/rider/field-zoom.ts is as it was at b1207fa9 (the first commit touched it; the second put it back).
+- PICK, marked in the code (index.ts, "A TURNED WINDOW AT A CLOSE VIEW"): the order names the fault and not its
+  cure, and BALANCE-feel.md l.172 names no change of the window. The rest place is taken at once, with no ease, as
+  the hold takes a turned window's foot at once; and only under 1.00. To undo: the block and the key gone.
+  NOT TAKEN: a clamp by rider_picture_reach_up_L under the foot (a new rule, which could bind in a fight and move
+  stored rides); a key kept always (it would move every hash at 1.00).
+- TESTS, red first, tests/sim/rider/camera-foot-ease.test.ts (15 tests before, 40 now): (8) at every row of the data's list, held at the top wall, in the open standing and
+  riding, and (rows under 1.00) in a ring's warning turned on every fifth step of the ring's ease: from every
+  window to every other no part of the painted knight is under the new foot on the turn's own step or after;
+  (9) under 1.00 in the open, standing and riding: on the turn's own step and after it the rectangle is the one of
+  a run begun in the new window; (10) the key stands only while the zoom shown is under 1.00: none at a start of
+  1.00 through a turn and a ring. RED: 14 of 34 on b1207fa9's code (the first commit's tests); 5 of 40 on
+  ede3e03b's code (the ring's warning and (10)). MUTATION (the line `cam.fy += ...` out): 13 red of 34, then 18
+  red of 40.
+
+SECOND, camera-knight-clear l.485, read to its cause: IT WAS THE BOUND, NOT THE RULE. MEASURED by probe at 0.75
+(iPad and the wide window): through the warning the steps of the window's middle are 0.00028, 0.00083, 0.00138,
+0.00194 L at the start (no jump), the greatest 0.0405 L at step 68 of 90, and the zoom goes 0.75012, 0.75049,
+0.75109 up to the ring's 1.0855 by the ease. The test's bound is three halves of an even share of the way, and
+its sum of the way took the zoom before the ring as the window itself: "the half-height the zoom adds" from 1.00.
+From 0.75 the zoom adds more. With the zoom before the ring read from the view the bound is 0.0612 L and the step
+0.0405 L is under it; at 1.00 the sum is the same to the bit. So no mail of a fault.
+
+THEN THE EIGHT (tests only; no expect made weaker; at 1.00 each sum is the same to the bit, by x 1.00):
+| File | What the test presumed | What it reads now |
+| --- | --- | --- |
+| camera-tray.test.ts l.152 | the tray's hang on the ground is the hang | the hang times the zoom shown (and both views show one zoom) |
+| camera-tray.test.ts l.175 | a window grown taller than the Bridge at 1.00 | grown until what a run SHOWS at its start is taller |
+| camera-clear-hold.test.ts l.155 | the same | the same |
+| camera-walls.test.ts l.202 | a window grown wider than the Courtyard at 1.00 | the same |
+| camera-tray-windows.test.ts l.321, l.322 | the hang at 1.00 against the hold's spare room | the hang times the start's zoom, in the list of windows "bitten" and in the sum (at 0.75 one window, iPad dread, is no longer bitten and has no test: 105 tests there, 106 at 1.00) |
+| camera-held.test.ts l.329 | the catch-up's tail under 5e-10 one ease after the lock | read one ease later (the tail is a share of the way; from 0.75 the way is longer: it missed by 6.9e-10) |
+| camera.test.ts (19 red) | the plan's camera at the window itself, all through | ITS RIDES GIVE THE ROW 1.00 of the data's list (RunStart.fieldZoomStart), said in the file, with one new test of that bed |
+| field/ground.test.ts l.280, l.449, l.579; field/tactical.test.ts l.204 | a far place at the SHOWN view's sides, which at 0.75 fell on a prop of the field (the gem was laid beside it) | the far place is past the window itself (view.base) |
+| field/ground.test.ts l.141 | a flight half the shown view long outlasts the ticks read | half the window itself |
+QUESTION with my pick, on camera.test.ts alone: it is pinned to the row 1.00 rather than made to ride every
+start, because its clauses are the plan's own at 1.00 (the table of zooms of l.139; "the ring does not fit: the
+zoom stays 1.00", which rule C itself makes untrue from a closer start), and each has its twin from a closer start
+in field-zoom.test.ts (a), (f), field-zoom-ring.test.ts (a) to (f), field-zoom-first-ring.test.ts (1) to (6). My
+pick: pinned. To undo: one constant.
+
+RUNS (MEASURED; my first clone, sparse, niced; nothing beside any of them but file reads and git):
+- AT 1.00 (the data as it stands), on ede3e03b: `vitest run tests/sim/rider tests/sim/field`, 8:07:30 PM to
+  8:17:16 PM MT: 86 files passed, 1,841 tests passed, 6 expected fail, 583.98 s.
+- AT 0.75 (scratch), the ten files, before the test changes, on ede3e03b: 9 files red, 49 tests red;
+  camera-foot-ease green (34). After them: 10 files, 556 tests, all green (8:22 PM MT).
+- AT 0.75 (scratch), on the tree of 75c6d39a: `vitest run tests/sim/rider tests/sim/field`, 8:34:19 PM to
+  8:44:18 PM MT: 86 files passed, 1,847 tests passed, 6 expected fail, 597.86 s.
+- AT 1.00, on 75c6d39a: tsc --noEmit exit 0; the ten files and six field-zoom files (field-zoom, -start, -ring,
+  -first-ring, -ring-sum, -ride), 8:44 PM to 8:46:52 PM MT: 16 files, 910 tests, all green, 118.24 s.
+- NOT RUN on 75c6d39a when this entry was written: the whole of tests/sim/rider and tests/sim/field at 1.00 in one
+  run, the plan-values check, the build, the replay of the stored rides, any file outside my two folders. The
+  whole run (npm test, npm run build, the replay) rides alone in the clone with the art whole from 8:47:11 PM MT;
+  its figures are in the entry above this one when it has ended.
+
+NOT DONE: the other 50 rows of the scratch table are their owners'. The pike row's gap of -1.11e-16 (the lead's
+mail of 8:44 PM MT): mine, answered, next.
+
 ## Dec 5, 2026, 8:00 PM MT: B RING C 2: rule C with main bb9f84f1 (T49 landed), for T50; narrow run only
 
 WHAT IT HOLDS: 2870092f (B RING C 1, taken for T50) merged with origin/main bb9f84f150ca31cc1bc0f703a460adb27c46fc08:
