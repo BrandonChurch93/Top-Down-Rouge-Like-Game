@@ -1264,11 +1264,27 @@ export function trackGhost(land?: string): number {
 //     danger begins. Nothing of it in the game before my look."). With `asKept` after the sweep's word the
 //     strike of a swept cone lays the tell's last fill on the WHOLE painted fan (the core's colour at the
 //     core's strength, the tell's own pieces) and over it, on the part the blade has crossed, the core's
-//     colour at the share `liveOf`: full. `asCrossed` asks the look of today by name (the core on the part
+//     colour at the strength `liveOf` names (below). `asCrossed` asks the look of today by name (the core on the part
 //     crossed alone), for a sheet's "before". `strikeInGame` names the look the sweep's word alone wears:
 //     `crossed`, TODAY'S, UNTIL THE LEAD HAS LOOKED. THE ONE NAME: set to `kept`, and the game wears it.
 //     PICK (no line names "the live colour"): `Core stroke`, the colour a strike's fill is painted in
-//     (GAME-PLAN-settings.md l.137), at full strength in the place of the plan's share of it. The tell, the
+//     (GAME-PLAN-settings.md l.137).
+//     `liveOf`, THE STRENGTH OF THE PART CROSSED (the lead's ruling of Dec 6, 2026, 4:12 PM MT, on the first
+//     sheet, where it stood at full, "a flat crimson slab with no floor through it": "THE PLAN, 0.82
+//     (GAME-PLAN-settings.md l.137, the filled part of a front), not at full: my word of 3:19 PM was looser
+//     than the plan and the plan stands. So: SWEEP.liveOf at 0.82, the fill of the tell kept on the rest"):
+//     `stroke`, the plan's strength of a filled front, read by name (PaintNumbers.stripeStrength, the
+//     prose's `core_stroke_strength`; no number typed here). The part crossed lies OVER the rest, so its
+//     layer is laid at the strength that, with the rest under it, leaves of the floor what `Core stroke` at
+//     the plan's strength leaves (sweepLiveOver below): the part STANDS at the plan's strength, not at two
+//     fills one on another. `full` is the first sheet's look, kept by name to undo. Where the rest's own
+//     strength is the plan's or more (a look whose core is laid at the plan's strength), nothing is laid
+//     over it: the fan is then one fill, as the tell's last tick.
+//     PICK, THE BLADE'S EDGE WEARS NO LINE OF ITS OWN (the lead's word of 4:12 PM MT: "your pick by what
+//     the plan gives a front"): the plan gives a pale line to a TELL's front (l.137, "Every pale line is
+//     `Bright interior motion`"; ENEMIES-lords.md l.64, V1's tell: "A bright edge sweeps through the fill")
+//     and names none of a strike; a pale line crossing the fan in the strike would read as the tell's.
+//     The tell, the
 //     head's strike (`asHead`) and the beam's (`asBeam`) are not touched. To take it out: the four names
 //     and their lines of sweep.ts and paint.ts.
 export const SWEEP = {
@@ -1286,12 +1302,25 @@ export const SWEEP = {
   asKept: 'kept',
   asCrossed: 'crossed',
   strikeInGame: 'crossed' as 'crossed' | 'kept',
-  liveOf: 1,
+  liveOf: 'stroke' as 'stroke' | 'full',
   filled: true as boolean,
   sliceRad: Math.PI / 48,
   hideOf: 0.6,
   fadeOf: 0.1,
 } as const;
+
+/**
+ * The strength of the layer a kept strike lays over the rest on the part the blade has crossed (SWEEP.liveOf
+ * above): with the rest (the core's colour at the core's strength) under it, the two leave of the floor what
+ * the core's colour at the named strength leaves. `stroke`: the plan's strength of a filled front; `full`:
+ * the whole. Nothing (0) where the rest's own strength is that strength or more.
+ */
+export function sweepLiveOver(n: { readonly coreStrength: number; readonly stripeStrength: number }): number {
+  const whole = SWEEP.stripeOf.full;
+  const stands = SWEEP.liveOf === 'full' ? whole : n.stripeStrength;
+  if (!(n.coreStrength < stands)) return 0;
+  return whole - (whole - stands) / (whole - n.coreStrength);
+}
 
 // THE ORDER NOTCHES (the Ashen Monarch's A6 Hung Chain; notch.ts). game-plan/ENEMIES-lords.md l.531: "One
 // Landing ring and one reverse Cone, 1.50 s ... One notch marks the disk, two the sweep" (the disk hurts

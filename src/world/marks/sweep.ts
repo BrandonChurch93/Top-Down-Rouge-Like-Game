@@ -405,10 +405,13 @@ export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepP
   }
   const hide = SWEEP.hideOf * (w.pale / 2 + w.surround);
   const { each, count } = slices(r, half, under, hide, SWEEP.hideOf * (w.pale / 2));
-  const keeps = ask.kept && full !== undefined;
-  // The rest: the tell's last fill, the whole painted fan.
-  if (keeps) fillTo(core, card, under, ask.turn, { lam: 0, span: 2 * half, mu: under }, hide, each, count);
-  fillTo(keeps ? full : core, card, under, ask.turn, { lam: 0, span: whole ? 2 * half : 2 * part.arc, mu: whole ? under : 0 }, hide, each, count);
+  const crossed: Stand = { lam: 0, span: whole ? 2 * half : 2 * part.arc, mu: whole ? under : 0 };
+  if (ask.kept) {
+    // The rest: the tell's last fill, the whole painted fan; over it the part crossed, where a layer is
+    // handed for it (none where the rest's own strength is already the part's: numbers.ts, sweepLiveOver).
+    fillTo(core, card, under, ask.turn, { lam: 0, span: 2 * half, mu: under }, hide, each, count);
+    if (full) fillTo(full, card, under, ask.turn, crossed, hide, each, count);
+  } else fillTo(core, card, under, ask.turn, crossed, hide, each, count);
   return true;
 }
 
