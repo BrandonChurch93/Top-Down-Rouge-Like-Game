@@ -262,8 +262,11 @@ describe('S2, the smoke, on the smoke look: the lead\'s three changes of Dec 6, 
     expect(orders.size).toBeGreaterThan(20);
   });
 
-  it('CHANGE 3: their strength is 0.8 at the most, on every tick and every count: 0.8 through the strike from the first step, thinning to nothing over the recovery', () => {
-    expect(DEAD_FUSE.puffPeak).toBe(0.8);
+  // THE LEAD'S RULING of Dec 6, 2026, 7:53 AM MT, on the heap's sheets of 7:28 AM MT (assets-src/fx-keg/heap_sheet.py: under a chain of
+  // nineteen pops a warning's edge lay two fifths to a half covered): "The puffs' peak 0.6: YES, red first, a named pick in your look".
+  // It takes the place of change 3's 0.8 ("their peak strength is 0.8, never whole").
+  it('CHANGE 3, RULED AGAIN on the heap of a long chain: their strength is the look\'s named pick of 0.6 at the most, on every tick and every count: the peak through the strike from the first step, thinning to nothing over the recovery', () => {
+    expect(DEAD_FUSE.puffPeak).toBe(0.6);
     for (const id of [0, 7, 8, 311]) for (let ago = 0; ago < LIFE; ago++) {
       for (const p of puffs(ago, { id })) {
         expect(p.alpha).toBeLessThanOrEqual(DEAD_FUSE.puffPeak);
