@@ -9,10 +9,15 @@ import { TouchStick } from '../../src/app/inputs/touch';
 import * as touch from '../../src/app/inputs/touch';
 import { touchStickRadiusPt } from '../../src/app/open';
 import { settingNumber, settingWord } from '../../src/data/index';
+import { touchStickPlace } from '../../src/data/views';
 import styles from '../../src/data/ui/styles.json';
 import { settingRow } from '../../src/ui/settings-rows';
 import type { ChoiceRow } from '../../src/ui/settings-rows';
+import { layoutWindow } from '../../src/ui/window-rule';
+import type { WindowLayout } from '../../src/ui/window-rule';
+import showcase from '../../config/showcase.json';
 import { READS_FILES_MS } from '../ui/fit/patience';
+import { WINDOW_NAMES, windowOf } from './helpers';
 
 type Point = { x: number; y: number };
 interface Circle { part: string; x: number; y: number; r: number; fill?: { color: string; alpha: number }; line?: { color: string; alpha: number; width: number } }
@@ -23,6 +28,7 @@ interface Look {
   STICK_INK: Record<'cream' | 'dark' | 'iron' | 'black', string>;
   stickCircles(middle: Point, finger: Point | null, reachPx: number, pxPerPt: number): Circle[];
   stickDrawn(now: Now): Circle[];
+  stickRest(win: { width: number; height: number; deviceScale: number }, lay: WindowLayout): Point;
 }
 /** The file of the look, asked for by its path so that this test compiles before it stands (red first). */
 const LOOK_FILE = '../../src/app/stick-look';
@@ -202,5 +208,46 @@ describe('the touch stick drawn: when (LR338)', () => {
     expect(disc.y).toBeCloseTo(middle.y, NEAR);
     // The finger is left behind by the chase's distance and no more, so the knob is short of it by that less the reach.
     expect(finger.x - disc.x).toBeCloseTo((touch.chaseRadii() - 1) * reach, NEAR);
+  }, READS_FILES_MS);
+});
+
+// THE FIXED STICK'S PLACE (LEAD-RULINGS.md LR338: "`fixed`: the ring is drawn at rest. Its centre stands 103 pt
+// inside the design box's bottom edge (16 pt of margin under the largest ring, 174 pt across), in the middle of
+// the width on the upright phone, and 103 pt inside the design box's left edge on the sideways phone and the
+// iPad. The centre does not move when the size changes."; the data holds the sentence: `touchStickPlace`).
+describe('the touch stick drawn: the fixed stick stands where the plan puts it (LR338; the data\'s touchStickPlace)', () => {
+  // The judged windows of config/showcase.json (its `windows` holds a note beside them).
+  const JUDGED = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
+  const TOUCH = JUDGED.filter((name) => windowOf(name).touch);
+  const LARGEST = Math.max(...SIZES.map((size) => touchStickRadiusPt(size)));
+
+  it('the judged windows hold touch ones, and the plan names a place for the family of each', () => {
+    expect(TOUCH.length).toBeGreaterThan(1);
+    for (const name of TOUCH) expect(touchStickPlace(layoutWindow(windowOf(name)).family), name).not.toBeNull();
+  }, READS_FILES_MS);
+
+  it.each(TOUCH)('%s: its centre stands the plan\'s pt inside the design box\'s bottom edge, and across where the plan says; the largest ring stands whole in the box and the centre in the stick\'s zone', async (name) => {
+    const { stickRest } = await look();
+    const win = windowOf(name), lay = layoutWindow(win);
+    const k = lay.scale * win.deviceScale;
+    const place = touchStickPlace(lay.family)!;
+    const at = stickRest(win, lay);
+    expect(at.y).toBeCloseTo(lay.block.y + lay.block.height - place.fromBottom_pt * k, NEAR);
+    if (place.fromLeft_pt === undefined) expect(at.x).toBeCloseTo(lay.block.x + lay.block.width / HALF, NEAR);
+    else expect(at.x).toBeCloseTo(lay.block.x + place.fromLeft_pt * k, NEAR);
+    expect(at.y + LARGEST * k).toBeLessThanOrEqual(lay.block.y + lay.block.height);
+    expect(at.x - LARGEST * k).toBeGreaterThanOrEqual(lay.block.x);
+    expect(at.x + LARGEST * k).toBeLessThanOrEqual(lay.block.x + lay.block.width);
+    expect(at.y).toBeGreaterThanOrEqual(touch.stickZoneTop(win.height));
+  }, READS_FILES_MS);
+
+  it('a window of a family the plan names no place for rests the stick in the middle of its zone', async () => {
+    const { stickRest } = await look();
+    const bare = JUDGED.filter((name) => touchStickPlace(layoutWindow(windowOf(name)).family) === null);
+    expect(bare.length).toBeGreaterThan(0);
+    for (const name of bare) {
+      const win = windowOf(name);
+      expect(stickRest(win, layoutWindow(win)), name).toEqual({ x: win.width / HALF, y: (touch.stickZoneTop(win.height) + win.height) / HALF });
+    }
   }, READS_FILES_MS);
 });

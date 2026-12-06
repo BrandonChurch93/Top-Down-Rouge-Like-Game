@@ -670,6 +670,12 @@ try {
       const of = (s, part) => (s.drawn ?? []).find((c) => c.part === part) ?? null;
       const land = { x: set.canvas[0] / 4, y: (set.canvas[1] * 9) / 10 };
       const rest = await drawn();
+      // Where the plan puts the fixed stick (LR338; src/data/views.json `touchStickPlace`), in this window's px.
+      const lay = await run(() => { const g = window.game; return { ...g.core.layout(), deviceScale: g.core.window().deviceScale }; });
+      const place = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickPlace;
+      const across = place.across[lay.family] ?? null;
+      const k = lay.scale * lay.deviceScale;
+      const planned = across === null ? null : { x: across.fromLeft_pt === undefined ? lay.block.x + lay.block.width / 2 : lay.block.x + across.fromLeft_pt * k, y: lay.block.y + lay.block.height - place.fromBottom_pt * k };
       await finger('pointerdown', land);
       const held = await drawn();
       await finger('pointermove', { x: set.canvas[0], y: land.y });
@@ -687,7 +693,7 @@ try {
       const chased = await drawn();
       await finger('pointerup', { x: set.canvas[0], y: land.y });
       const lifted = await drawn();
-      seen = { land, rest, held, far, back, paused, floats, landed, chased, lifted };
+      seen = { land, rest, held, far, back, paused, floats, landed, chased, lifted, planned };
       const near = (a, b) => Math.abs(a - b) < 1e-6;
       const PARTS = ['inside', 'line', 'outer', 'disc', 'rim'];
       const whole = (s) => PARTS.every((p) => of(s, p) !== null) && (s.drawn ?? []).length === PARTS.length;
@@ -695,6 +701,7 @@ try {
       const knobAt = (s, at) => whole(s) && ['disc', 'rim'].every((p) => near(of(s, p).x, at.x) && near(of(s, p).y, at.y));
       seen.ok = {
         'fixed, no finger: the ring at rest, the knob in its middle': whole(rest) && rest.middle === null && ringAt(rest, of(rest, 'inside')) && knobAt(rest, of(rest, 'inside')) && near(of(rest, 'inside').r, rest.reachPx),
+        'fixed, no finger: the ring stands where the plan puts it (LR338)': planned !== null && ringAt(rest, planned),
         'fixed, a finger down: the ring where it rested, the stick\'s own middle': whole(held) && ringAt(held, of(rest, 'inside')) && near(held.middle.x, of(rest, 'inside').x) && near(held.middle.y, of(rest, 'inside').y),
         'fixed, dragged far: the knob stands the reach from the ring\'s middle': whole(far) && ringAt(far, of(rest, 'inside')) && near(Math.hypot(of(far, 'disc').x - far.middle.x, of(far, 'disc').y - far.middle.y), far.reachPx),
         'fixed, the finger lifted: at rest again': whole(back) && JSON.stringify(back.drawn) === JSON.stringify(rest.drawn),
@@ -706,7 +713,7 @@ try {
       };
     }
     say(seen !== null && faults.length === 0 && Object.values(seen.ok).every((v) => v === true),
-      `stick: the stick is drawn as the page's last picture says (the ring and the knob by code, LR338): ${JSON.stringify(seen === null ? { set } : { ok: seen.ok, rest: seen.rest, chased: seen.chased, faults }).slice(0, 1500)}`);
+      `stick: the stick is drawn as the page's last picture says (the ring and the knob by code, LR338): ${JSON.stringify(seen === null ? { set } : { ok: seen.ok, planned: seen.planned, rest: seen.rest, chased: seen.chased, faults }).slice(0, 1700)}`);
     await context.close();
   }
   // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
