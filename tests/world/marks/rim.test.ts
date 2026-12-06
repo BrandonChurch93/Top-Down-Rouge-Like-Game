@@ -117,7 +117,7 @@ describe('the page of the bar on the line', () => {
     model.tick(state, []);
     const rows = model.list(state, 1);
     const bars: WorldItem[] = [];
-    for (const row of rows) if (row.kind === 'health') bars.push({ ...(row as unknown as WorldItem) });
+    for (const row of rows) if (row.kind === 'health' && row.look !== 'mount') bars.push({ ...(row as unknown as WorldItem) }); // the knight's own bar under his mount (the scene's look `mount`, mount-bar.ts) is no enemy's mark
     expect(bars).toHaveLength(1);
     const bar = bars[0]!;
     expect(bar.id).toBe(elite[0]!.id);
