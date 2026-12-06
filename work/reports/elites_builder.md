@@ -2,6 +2,28 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## THE T52 CUT, ELITES 43: the measures on exactly 80df9fee, and one ride of land 2 (Dec 6, 2026, 8:12 AM MT)
+
+THE HAND-IN: agent/elites 80df9fee6166461a379488471e9c8019c6d1f8ea, mailed to the lead at 8:07 AM under "T52 CUT". This block's commit comes after it and changes this file alone; the hand-in stays 80df9fee.
+
+MEASURED alone on exactly 80df9fee, 7:58 to 8:06 AM:
+- tsc --noEmit: exit 0 (13 s).
+- tests/sim/enemies/elites at the data's field_zoom_start 0.75: 50 files, 2,550 passed, 0 failed, 1 skipped (29 s); with the start laid 1.00 (overlay put back, tree clean): 50 files, 2,548 passed, 0 failed, 1 skipped (28 s).
+- the quick list: 244 files, 5,792 passed, 0 failed, 1 skipped (260 s).
+- npm run build: exit 0 (24 s).
+- tests/world/marks and tests/sim/integration/stored-rides.test.ts in one run: 60 files, 1,597 passed, 0 failed (83 s).
+NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture.
+
+ONE RIDE OF LAND 2 ON THE HEAD (after the mail, 8:07 to 8:10 AM; scratch, committed nowhere; one seed, one window, no test holds it):
+- MEASURED: LA2.2, wide, the kept-alive rider, seed 20261202, made by my probe on 80df9fee: 39,434 steps, end clear, 129 checkpoints; the Witch's Crossed Hex-Wands told 40 times in it.
+- MEASURED: played by tools/replay.mjs on 80df9fee: PASS, 129 of 129 checkpoints equal, the end equal.
+- MEASURED: played with the glyph's word put back to 'patch' (one word of cards.ts, scratch, put back, tree clean): FAIL at checkpoint 20 of 129 (step 5918, recorded f57340216f9df024, played 0a19f281e83d35e5), the same 39,434 steps, the same end (clear at tick 38,524) and the same end hash 5c60316d66c071ce. So the word moves the hash of a checkpoint taken while a glyph lies on the ground and not the ride's end, where none lies.
+- MEASURED by my probe at step 5850 and 5900 of that ride: the glyph's hazard in its tell and live, mark kind 'patch.cross', a circle of r 0.45 L.
+- SEEN, two stills by `npm run view` of that ride (wide, steps 5850 and 5900, both PASS; out/work/elites-glyph/, not committed): the page draws; near the rider a pale round disc with an inner ring lies in both, which I read as the glyph; no X is painted (the marks painter's word of 4:53 AM, by the contract builder's mail: "Until its X is painted, 'patch.cross' is laid as a patch"). I did not measure that the disc is at the hazard's place.
+
+MAILED the sha at 8:08 AM: the riders builder, the capture builder, D, the contract builder (low), and the scene builder (high: my rev lands together with his reader of the family, src/scenes/level/model.ts l.4818).
+Disk 5.4 GB free.
+
 ## ELITES 43 over the contract's hand-in 62420992: the head for the T52 cut (Dec 6, 2026, 7:58 AM MT)
 
 The contract builder named his head for the cut at 7:58 AM: origin agent/contract-t52 62420992ce1b7cccd53c4ffcb503878b03b1719c (2d41bd8e + a merge of the marks painter's 2b9ccc01: the KINDS row 'patch.cross', his two readers of the family, his patch.test.ts). Merged into agent/elites over 87923390 with no conflict; it touches no file of mine (src/world/marks/paint.ts, src/world/marks/dev/patch-cast.ts, tests/world/marks/footprints.test.ts, tests/world/marks/patch.test.ts). The head for the cut is this block's commit over that merge: it differs from the merge by this file alone.
