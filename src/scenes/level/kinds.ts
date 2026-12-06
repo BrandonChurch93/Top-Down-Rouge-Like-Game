@@ -984,6 +984,20 @@ export function shortShowTicks(): number {
 }
 
 /**
+ * WHEN A SMALL HEALTH BAR IS LIFTED OVER A RAISED POSE, AND HOW (the lead's ruling of Dec 6, 2026, 4:21 AM MT,
+ * on the clip of the Ironclad Captain's strike: "a lift that lasts a tenth of a second is a twitch at the
+ * very instant the eye should be on the weapon; the tip over the bar for six frames is no fault. So: (a) NO
+ * LIFT for a pose that stands fewer than 20 steps: the bar keeps its place and is drawn over the weapon. (b)
+ * A lift for a pose of 20 steps or more is kept (the Ogre's raised club was the fault it cures), and it
+ * EASES: up over 8 steps, down over 8 steps, never in one step; the frozen body's lift the same").
+ * The two counts are the ruling's own, in steps of the rules; they are no row of the plan and no setting of
+ * the data yet (asked of the lead by mail: two settings to read them from). PICK until then: named here,
+ * once each. To undo: read them from the data.
+ */
+export const BAR_LIFT_POSE_STEPS = 20;
+export const BAR_LIFT_EASE_STEPS = 8;
+
+/**
  * The role word of a lord's fight (src/sim/contract/types.ts, BossFight.role: "a lord fills 'lord'"; the
  * events bossWarning and ringLocked carry it): a word of the rules' contract, which names it in prose alone.
  */
@@ -1405,6 +1419,34 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
  * point in its second place (model.ts, list).
  */
 export const BREATH_FROM_THE_MUZZLE: readonly [look: string, shape: 'sector'] = ['mutation_frost', 'sector'];
+
+/** The Pyre Nova: the look of its shapes, the weapon's id (src/sim/weapons/pyre_nova.ts), plain and evolved alike. */
+export const PYRE_LOOK = 'pyre_nova';
+
+/**
+ * The knight's weapons' shapes that lie ON THE GROUND UNDER THE DANGER MARKS, each by its look and the kind
+ * of its shape (the effects' painter's ask of Dec 6, 2026, 2:18 AM MT, next in the scene's order by the
+ * lead's mail of 3:15 AM MT: the Pyre Nova's ring "ON THE GROUND ... after the floor and before the first
+ * mark's fill, so under every hazard's fill and under every body, the knight's too"): the Pyre Nova's ring,
+ * the band the rules show for its whole growth (pyre_nova.ts, `show`), plain and evolved alike (one look),
+ * live and kept alike. It is listed where the Level Up ring is (RINGS_UNDER_THE_MARKS): no danger mark is
+ * ever under it.
+ * It is NOT of the ground looks' one capped layer (GROUND_SHAPE_LOOKS; view.ts, isGroundLook): that layer
+ * lies over the marks, and the ask is under them.
+ * PICK (no plan line names the ring's place: game-plan/BALANCE-weapons.md l.422 to l.465 gives its rules and
+ * l.1211 the ground effects' cap): the ask as it is worded; the row is the look WITH its kind, so a shape of
+ * another kind under that look (the rules lay none) stays over the bodies as every other shape. The fusion's
+ * ring (frostfire_maelstrom, which reads the same band) is not asked and not moved. To undo: drop the row.
+ */
+export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [PYRE_LOOK, 'ring'],
+];
+
+/** True for a weapon's shape of that look and kind that is listed on the ground under the marks (SHAPES_UNDER_THE_MARKS). */
+export function isShapeUnderTheMarks(look: string, shape: string | undefined): boolean {
+  for (const [l, s] of SHAPES_UNDER_THE_MARKS) if (l === look && s === shape) return true;
+  return false;
+}
 
 /** True for a weapon's shape of that look and kind that is listed under the knight (SHAPES_UNDER_THE_KNIGHT). */
 export function isShapeUnderTheKnight(look: string, shape: string | undefined): boolean {

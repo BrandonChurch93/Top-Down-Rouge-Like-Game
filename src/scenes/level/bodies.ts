@@ -256,6 +256,8 @@ interface Memo {
   frozen: boolean;
   /** The first tick of the hold in ice that stands, as the scene saw it; undefined while it is not held. */
   frozenSince: number | undefined;
+  /** The first tick of the hold that stands (the rules' Enemy.stunUntil past the tick: a stun, a Freeze), as the scene saw it; undefined while nothing holds it. */
+  heldSince: number | undefined;
   /** Whether its owner said it aloft (Enemy.pose, 'air') at the tick it was last seen alive. */
   air: boolean;
   /**
@@ -405,7 +407,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, air: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -500,7 +502,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, air: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -529,6 +531,9 @@ export class BodyMoments {
       // laid anew after a thaw has its own first tick.
       if (!m.frozen) m.frozenSince = undefined;
       else if (m.frozenSince === undefined) m.frozenSince = now;
+      // The same of every hold of the rules, a stun's as a Freeze's (the health mark's eased lift, model.ts).
+      if (e.stunUntil <= now) m.heldSince = undefined;
+      else if (m.heldSince === undefined) m.heldSince = now;
       if (m.facing === 0) {
         m.facing = facingAtFirst(e, rider.x);
         // The first look is no turn: the body may turn on its next tick.
@@ -589,6 +594,14 @@ export class BodyMoments {
    */
   frozenSinceOf(id: number): number | undefined {
     return this.memo.get(id)?.frozenSince;
+  }
+
+  /**
+   * The first tick of the hold a living body is in (the rules' Enemy.stunUntil past the tick), as the scene
+   * saw it, or undefined: nothing holds it, or the scene has not looked at it yet.
+   */
+  heldSinceOf(id: number): number | undefined {
+    return this.memo.get(id)?.heldSince;
   }
 
   /**

@@ -7,14 +7,16 @@
 // point 5): a blade or a whip raised in one key of one attack. He walks and stands far under that.
 // WHAT IS HELD HERE, on the stored ride of land 1 with the real painters of the bodies and of the mark and the
 // packs as they are committed, at every step an elite's bar is listed:
-//  - the mark's lower edge is over his body AS DRAWN IN THAT PICTURE, always, by the width of the mark's own
-//    dark rim or more and by more than a device pixel (so the cure of BUILD-37 stands: the bar lies on no
-//    raised weapon);
+//  - while he walks and stands the mark's lower edge is over his body AS DRAWN IN THAT PICTURE, always, by
+//    the width of the mark's own dark rim or more and by more than a device pixel. In a pose drawn up to it
+//    the mark is lifted only where the pose stands long, and eased (the lead's ruling of Dec 6, 2026, 4:21
+//    AM MT: "NO LIFT for a pose that stands fewer than 20 steps: the bar keeps its place and is drawn over
+//    the weapon"; tests/scenes/level/bar-eases.test.ts holds that, and that the cure of BUILD-37 stands in
+//    the middle of a long pose);
 //  - while he walks and stands the mark's lower edge is, at the top of his stride, the mark's own gap over
 //    him or less, and never as near as a device pixel;
 //  - the bar holds still while he does nothing: every picture of his walk and his rest at one view has it at
-//    one height; it leaves that height only where a pose is drawn up to it, and stands then exactly its gap
-//    over him as drawn;
+//    one height; it leaves that height only where a pose is drawn up to it;
 //  - the gap is a few pixels of the window: more than one, less than the mark is tall.
 // AT EVERY VIEW (the ruling's own words; the rule reads the view, so one test more at the closer view): the
 // demo state's elites in the three windows of Phase 1, at the window itself and at the data's
@@ -158,9 +160,12 @@ describe('the small health bar over a painted body', () => {
       const walking = elite.steps.filter((s) => s.walks);
       for (const s of elite.steps) {
         expect(s.half, name).toBeCloseTo(half, 9);
-        // Never on his body as drawn, nor nearer than the mark's own dark rim is wide: the cure of BUILD-37 stands.
-        expect(s.over, `${name}, step ${s.step}`).toBeGreaterThan(paintedHealthBarRim(elite.radius) - SAME);
-        expect(s.over / s.pixelL, `${name}, step ${s.step}`).toBeGreaterThan(1);
+        // While he walks and stands: never on his body as drawn, nor nearer than the mark's own dark rim is wide.
+        // (In a pose: bar-eases.test.ts, by the ruling of 4:21 AM MT.)
+        if (s.walks) {
+          expect(s.over, `${name}, step ${s.step}`).toBeGreaterThan(paintedHealthBarRim(elite.radius) - SAME);
+          expect(s.over / s.pixelL, `${name}, step ${s.step}`).toBeGreaterThan(1);
+        }
         // A few pixels of the window: more than one, less than the mark is tall.
         expect(gap / s.pixelL, name).toBeGreaterThan(1);
         expect(gap, name).toBeLessThan(half * 2);
@@ -182,7 +187,6 @@ describe('the small health bar over a painted body', () => {
           if (s.lift - rest <= SAME) continue;
           pushed++;
           if (!highest || s.lift > highest.lift) highest = s;
-          expect(s.over, `${name}: a bar off its rest is right over the body that pushed it`).toBeCloseTo(gap, 6);
           // Only a pose moves it: no picture of his walk or his rest.
           expect(s.walks, `${name}, step ${s.step}: the bar left its rest while he did nothing`).toBe(false);
         }
