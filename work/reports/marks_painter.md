@@ -4,6 +4,81 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 48 (THE TEETH WIRED FOR T52: the painter on the contract's word, a state that carries it; a hand-in) (Dec 6, 2026, 5:46 AM MT)
+
+Branch `agent/world-marks-vane`. It holds main 06f459f6, my T51 hand-in 78d619b5 and, by a merge, the contract's
+`agent/contract-t52` 1fb0a78ebea24c9f2b8d8db5f5e4559410544e8f (the words `sweep`, `sweep.against`, `teeth`;
+WorldItem.part). Working minutes at the writing: 4,336. Takes: 0 made, 0 kept. Free disk 1.2 GB (said; no new
+clone or tree).
+
+BEFORE THE MERGE (5:30 to 5:33 AM MT), the contract builder's two mails:
+- 5:30 AM: the word is cut as I picked, `teeth` in DANGER_MARK_KINDS right behind `stampede`, on
+  agent/contract-t52 47411030; written by its maker in place of `stampede` on the Pike Wall's two rows; "it says
+  the dress of the TELL; the strike wears none"; bounds: teethStrays(hazard, fight) in src/sim/contract/marks.ts.
+  His tsc was red in one line of mine: tests/world/marks/footprints.test.ts, KINDS, `teeth` missing.
+- The row alone, one commit over agent/world-marks-sweep-row e2ee8f87: 10949e6c7cd224b63a86591e783707f77a196455
+  (teeth in KINDS and in the dress words of a Stampede lane; a lane that carries it keeps the Stampede lane's
+  square ends). RED FIRST 5:31 AM: 1 failed of 7; on the commit the file 8 of 8, tsc 0. MEASURED on a local merge
+  of it with 47411030 (never pushed, thrown away), alone, niced, 5:31 to 5:33 AM: tsc 0; tests/world/marks and
+  tests/sim/contract 130 files, 2,094 passed, 0 failed.
+- 5:33 AM: he merged it: agent/contract-t52 1fb0a78e; his tsc 0 (his figure, STATED here). The lords builder has
+  the sha and writes the word in vane.ts l.54.
+
+THE REVS (each its own commit):
+- 306318767: the merge of 1fb0a78e. footprints.test.ts was mine to join: the vane branch's writing kept (the swept
+  cone's two words tied to the painter's SWEEP) with `teeth` in KINDS alone. RED on it, 5:35 AM: 1 failed of 7
+  ("the kind teeth: expected [] to have a length of 1"); tsc 0.
+- b4883a5d0 GREEN: TEETH.word in the dress words and the maker's words (six, no two alike); the Stampede lane's
+  square ends kept. 8 of 8.
+- RED (5:38 AM): tests/world/marks/teeth-wired.test.ts, 4 failed of 7: the Pike Wall's two rows in a state with
+  the word in Hazard.mark.kind, through the scene's model and the game's painter, nothing handed by hand; the
+  dev lay took no word. tsc not run on that commit.
+- 1e47dde7b GREEN, 8 of 8: layTeeth takes the word. What the test holds: the word stands right behind `stampede`;
+  in the tell the scene's items say `teeth` and are the plain rows' items but for the word, and the painter lays
+  every part of the plain row in its order and the teeth besides (none at the first frame); with the SCENE'S OWN
+  Reduce Motion the stepped ones (never more than without, fewer at some share, as many at the end); on the tick
+  the rows hurt the items and the parts are the plain rows' (the strike wears none); teethStrays finds no fault
+  of shape; no other word of HAZARD_MARK_KINDS, no absent one and no word with a part asks the teeth.
+- 1b204f3ac: the dev page's lay `teeth` takes `wired` (the word in the state, nothing by hand, Reduce Motion the
+  scene's own) and teeth-still.mjs the set `wired`, which THROWS unless each wired still is the by-hand still
+  byte for byte, another than today's in the tell and today's on the strike.
+
+MEASURED:
+- On 1b204f3ac, alone (nothing beside it on this machine), niced, 5:44 to 5:45 AM MT: tsc 0; tests/world/marks,
+  tests/sim/contract, tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts: 138 files,
+  2,346 passed, 0 failed, 0 skipped.
+- READ BACK FROM THE DRAWN PICTURE, 5:43 AM MT, LA1, wide 1920x1080 and phoneUpright 1179x2556, software drawing,
+  the dev page (the dev lay's rows; main 06f459f6 under them): 12 of 12 pairs, the word in the state draws the
+  picture the word by hand drew (sha256 equal: the tell at 25, 50 and 100 of 100, the far end at 90, Reduce
+  Motion at 70, the strike); in the 10 stills of the tell today's picture is another, on the 2 of the strike it
+  is the same. So what the lead looked at on MARKS 47b is what the wired word draws.
+- NOT RUN: the whole npm test (ruled Dec 6, 3:36 AM MT), npm run build, the gate, any ride; the real Pike Wall
+  in a fight (the lords builder's row is not on this tree: vane.ts l.54 writes `stampede` here).
+
+A LANE WITHOUT THE WORD: the painter's one door is teethAsk (teeth.ts l.39), exactly TEETH.word; every other word
+of the contract's kinds and none at all return null there (held by the test), and the plain rows' parts are laid
+in their order under the teeth. No other line of the painter reads the word but the ends (square, as a Stampede
+lane's).
+
+WHO ELSE READ `stampede` ON THE PIKE WALL'S ROWS (READ on this tree, STATED but for the first):
+- src/scenes/level/footprint.ts l.41, CUT_BEHIND = lane, stampede, chevrons: a live row saying `teeth` no longer
+  goes through keptLane (model.ts l.3809). No pixel changes: the rows' hurt capsule spans the whole rectangle
+  (geometry.ts, lane), "where the hurt shape is the whole lane nothing is cut", and the lord's body can only move
+  the cut farther back. HELD by teeth-wired.test.ts on the dev lay's rows (the live items equal but for the
+  word). Nothing asked of the scene builder.
+- src/ui/edge-marker.ts l.176 and l.293: a lord's lane (owner boss, a capsule or a box) keeps its chevron whatever
+  its mark; l.183 reads `stampede` only for a hazard that is neither the director's nor a boss's. No loss.
+- paint.ts l.733, CHEVRON.crossing: a row of kind `warning` only; the Pike Wall's are hazards.
+
+THE SWEPT CONE IN THIS SHA: the branch holds the swept cone's painter (sweep.ts; MARKS 44 to 46), which wakes on
+a cone whose mark says `sweep` or `sweep.against` and on nothing else. No maker on this tree writes either word.
+The lead's word of 3:59 AM MT stands ("Nothing of the swept cone rides a round before my look at the clip"):
+whether it rides T52 is decided by the lords builder's row for V1 and V5, not by this sha. PICK: one hand-in.
+
+PROOF (committed): assets-src/marks/proof/Dusk Knight - a lane's teeth wired V3 at 50 of 100 wide - 1920x360.png
+(1,007,848 B): a cut of the wired still at its own pixels. A fresh eye's faults are those of MARKS 47b (sent to
+Phase 3's look sample by the ruling); none new.
+
 ## THE LEAD'S RULING ON THE TEETH (Dec 6, 2026, 5:23 AM MT; logged 5:24 AM MT: the stamp first written a minute ahead of the clock, mended)
 
 On MARKS 47b, looked at by him: the computer sheet whole (reduced), its row at 100 of 100 at the sheet's own
