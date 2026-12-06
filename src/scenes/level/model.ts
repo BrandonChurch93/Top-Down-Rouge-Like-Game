@@ -16,7 +16,7 @@ import {
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import type { BlastBody, DeadBody } from './bodies';
-import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, DEAD_ALOFT, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, laidBoxOf, laidStrongest, topOver, turnedBoxOf } from './measure';
 import type { LaidBox } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
@@ -2772,6 +2772,9 @@ export class SceneModel {
       // keeps the bit of the hold, so its painter plays the death in ice. On a dead item the bit says the
       // Freeze alone, never a plain stun: a living item's bit says either (Enemy.stunUntil).
       if (d.frozen) it.flags |= FLAG.stunned;
+      // A body that died aloft says so (bodies.ts, DEAD_ALOFT: the lead's row of Dec 5, 2026, 6:00 PM MT):
+      // its painter lets it fall from its flight, and one with no word died on the ground.
+      if (d.air) it.state = DEAD_ALOFT;
       it.picture = this.pictureOf(state, d.form, d.id, fight);
       const flashed = this.flashAt.get(d.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;

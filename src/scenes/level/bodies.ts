@@ -256,6 +256,16 @@ interface Memo {
 /** The pose of a body aloft (src/sim/contract/types.ts, EnemyPose: "a Flier, a boss aloft"; its owner writes it each tick). */
 export const POSE_ALOFT: EnemyPose = 'air';
 
+/**
+ * The word a dead body's item says as its `state` where it died aloft (DeadBody.air; the lead's row of Dec 5,
+ * 2026, 6:00 PM MT, on the bodies' builder's ask: "a dead enemy's item says whether the body died aloft ...
+ * the word aloft"), so that a painter lets it fall from its flight; with no word it died on the ground.
+ * PICK (src/contracts/world.ts, WorldItem.state: "absent ... on a dead body", and the contract has no word
+ * of its own for it): the item's `state`, which a dead body does not use, and no tick with it. A need of
+ * one doc line of the world's contract (asked of the contract's builder). To undo: model.ts, layDead.
+ */
+export const DEAD_ALOFT = 'aloft';
+
 /** The pose of a body under the ground (src/sim/contract/types.ts, EnemyPose: "'under' the ground (a Burrower)"). */
 export const POSE_UNDER: EnemyPose = 'under';
 
