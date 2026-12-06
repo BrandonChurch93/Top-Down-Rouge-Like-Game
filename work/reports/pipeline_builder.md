@@ -2,6 +2,35 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:18 AM MT: DV-T53h, THE LAST 23 OF THE RECORD READ BY HAND, FOUR OWNERS' ANSWERS, AND THE SUM OF ALL 127: 32 settings a player could meet that the game does not read by name today, and 2 not found. A report and no code.
+
+Read on agent/data-views (main fe55e8f6 under it). MEASURED by reading the file and line named unless a line says STATED.
+
+THE 23 OF THE RECORD THE BLOCK OF 10:08 AM LEFT (40 = its 17 + these 23):
+- THE MODEL'S ALONE, by the plan's own words (15): `boss_attack_every_s` (BALANCE.md l.981 "Model only"), `crowd_eff`, `boss_eff`, `elite_eff` (l.988), `contact_rate`, `crowd_ref` (l.979), `density_per_enemy` (l.987), `loot_catch_share` (l.977), `open_time_share_boss`, `open_time_share_lord` (l.1030), `reach_share_per_s` (l.964), `special_rate` (l.980), `upgrade_spend_share` (l.1023; the bots' rider reads it); `lord_kill_target_s` (l.1037, "the model calibrates lord health to them"); `fusion_budget_share` (BALANCE-weapons.md l.990, a budget "agreed with the balance modeller").
+- NOT READ, BY A MARKED PICK OF THE ENEMIES' BUILDER (3): `tier2_hp`, `tier2_dmg`, `tier2_xp` (BALANCE.md l.958, "Tougher tier (not modelled separately; inside the level step)"): src/sim/enemies/index.ts l.1090, l.1091, "the rules hold no tier of a body; of the tougher tier they take this one line, the wider arc" (`tier2_from_level` is read, l.1095).
+- READ UNDER ANOTHER NAME (3): `price_found_weapon_base`, `price_found_weapon_step` (400, 150): the store's `Price (gold)` cell (src/ui/binders/store.ts l.84 to l.86); the eight found weapons of the catalogue stand at 400, 400, 550, 700, 850, 1,000, 1,150, 1,300 by the land of their reveal, which is base + step times (land - 1). `breakable_avg_gold` ("about 3 on average", l.396): what the roll comes to, not what it rolls by; src/sim/field/index.ts l.450 reads `breakable_gold_pouch_chance` and l.481 `breakable_every_s`.
+- HELD BY A TEST OF THE PAINTED PICTURE (1): `gem_edge_px` (tests/world/floors/props.test.ts l.127, l.155). The scene's stand-in gem draws its edge at 1.3 times the gem (src/scenes/level/table.ts l.973), a stand-in's own figure.
+- A RULE OF WORDS (1): `weapon_mark_colour_rule` ("never the danger colour"); tests/world/effects/shots.test.ts l.85 and swing.test.ts l.162 hold it for the shots and the swing; NOT MEASURED for every weapon's effect.
+
+THE OWNERS' ANSWERS (asked between 10:11 and 10:17 AM; the block below wrote "10:13 AM" of the first four with no clock read: they went between 10:11 and 10:13 AM). All STATED by the owner named:
+- `steel_blood_fade_s`, the effects painter (his stamp 10:18 AM): "NOT BUILT by that name. The Steel death's whole life is the scene's typed LIFE_S.burst 0.3 s (src/scenes/level/standin-style.ts l.125); my painter reads only the share of life the scene gives". MEASURED by me: l.125 reads `burst: 0.3,`. The plan's 0.50 s is not read: a row for the scene's builder.
+- `cone_arc_surround_L`, the marks painter (his stamp 10:19 AM): "not read. The cone's travelling arc IS drawn and its surround is `front_surround_L` (numbers.ts l.235 ...), by LR490 (10) ... no typed figure. If the cone's arc is to have its own again, it is a ruling of the lead's". Both stand at 0.031 L: no player meets a difference today.
+- `mark_preview_dash_L`, `mark_preview_gap_L`, the marks painter: "NOT BUILT by me: no later mark's preview is drawn by the marks' painter ...; the order of marks is shown by the order notches (notch.ts) alone. Whether the scene lists a preview at all is the scene builder's to say."
+- `RUN_REACH`, the second screens helper (10:17 AM): "no file of src/ui/*.ts or src/ui/binders/*.ts names RUN_REACH ... none of them holds a typed 1.5. My binders slice no hollow frame: they take the slices as the carried files and the composer have them ... src/ui/compose.ts itself is the third helper's file".
+- `hud_status_chip_pt`: by the lead's ruling of 10:17 AM a line of the mapper's OWED list; said to the mapper at 10:17 AM.
+- Not yet answered: the packs' builder (the 300), the apps' builder (NARROW, REST_STRENGTH), the Courtier's owner (`courtier.lure_bulge_L`), the director's owner (`tier_first_beat_s`).
+
+THE SUM OF THE 127 THE TOOL COULD NOT PLACE (42 by no file + 40 in the record alone + 45 in a view alone, trial/t52 797e7172), after the hand reading:
+- Read by the game in a way the tool does not see: 33 (the 28 of the views; the lords' 5 by place).
+- Read under another name: 22 (the 11 of 10:08 AM, `rider_hit_push_L` with its value 0 and `key_remap_enabled` among them; 5 of 10:11 AM: `sim_max_steps_per_frame`, the two schema versions, `warlord.guards_per_kind`, `cone_arc_surround_L`; 3 of the views; 3 above).
+- The model's, a test's or a tool's alone: 33 (3 of 10:08 AM; 15 above; 9 of the views; the 4 limits; `edge_ivory_strength`; `gem_edge_px`).
+- Rules of words: 4.
+- The plan's compose tool alone, as far as read: 1 (`RUN_REACH`).
+- NOT READ BY NAME WHERE A PLAYER COULD MEET IT: 32. The 19 `level_up_*` (ordered to the cards and chests builder); 3 typed (`touch_stick_rest_strength`, `bar_lift_pose_steps`, `bar_lift_ease_steps`: the same figures, no difference met); 2 of addendum 041 (not built); `mark_preview_dash_L`, `mark_preview_gap_L` (not built); `hud_status_chip_pt` (not built); `steel_blood_fade_s` (0.3 s typed for the plan's 0.50 s); `tier2_hp`, `tier2_dmg`, `tier2_xp` (a marked pick); `w_mire_anim_s` (no effect at the plan's periods).
+- NOT FOUND, asked: 2 (`courtier.lure_bulge_L`, `tier_first_beat_s`).
+The sum: 33 + 22 + 33 + 4 + 1 + 32 + 2 = 127.
+
 ## Dec 6, 2026, 10:16 AM MT: DV-T53g, THE 45 SETTINGS NAMED ONLY IN A VIEW, READ BY HAND: 31 read, 3 rules of words built, 9 the model's or a test's alone, 2 not found. And the first owner's answer. A report and no code.
 
 By the lead's order of 10:11 AM MT ("after them the 45 only in a view"). Read on agent/data-views (main fe55e8f6 under it). Each line MEASURED by reading the file and line named; what a line did not read it says.
