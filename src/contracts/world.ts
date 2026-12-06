@@ -485,7 +485,11 @@ export interface WorldItem {
    *    tick; on a LIVE item `angle` beside it, the beam's MIDDLE line and no side of it (the bearing of
    *    Hazard.shape from its x0, y0 to its x1, y1: the rules' lane from the fan's point, a capsule drawn
    *    in at both ends by half of `wide`, so that what hurts begins AT the fan's point and reaches no
-   *    farther than the fan's rim). `wide` is Hazard.mark.wide as its maker wrote it.
+   *    farther than the fan's rim). `wide` is Hazard.mark.wide as its maker wrote it. THE PRINT IS WIDER
+   *    THAN THE ITEM'S FAN (the lead's principle of Dec 6, 2026, 11:54 AM MT: "what the tell prints
+   *    covers every place the live beam hurts"): the item's fan is the plan's cone, and the picture
+   *    prints it widened by half of `wide` a side and round about its point, the rim not moved out
+   *    (src/sim/contract/marks.ts, inBeamPrint says which places), from the tell's first tick.
    *  - `sweep.head` and `sweep.against.head` (R199): on a LIVE item `angle` and `arc`, the head's MIDDLE
    *    way and its half angle, as `angle` and `arc` of a sector are (Hazard.shape's `dir` and `halfAngle`),
    *    anywhere inside the fan.
