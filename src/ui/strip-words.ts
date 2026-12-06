@@ -100,7 +100,7 @@ interface FaceInk { caps: number; sides: Record<string, [number, number] | undef
 const FACES = (ink as unknown as { weights: Record<string, FaceInk | undefined> }).weights;
 
 /** The ink of a word on one line at a size and weight; null where the table has no such weight or lacks the word's first or last letter. */
-export function inkOf(text: string, sizePx: number, weight: number): WordInk | null {
+export function wordInk(text: string, sizePx: number, weight: number): WordInk | null {
   const face = FACES[String(weight)];
   const letters = [...text];
   const first = letters[0];

@@ -27,7 +27,7 @@ import ink from '../../src/ui/face-ink.json';
 import { COMMITTED, rowOf } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { lineMeasure } from '../../src/ui/own-words';
-import { inkOf, inkPlace, STRIP_KEYS } from '../../src/ui/strip-words';
+import { inkPlace, STRIP_KEYS, wordInk } from '../../src/ui/strip-words';
 import { FAMILIES, referenceWindow, textScales } from '../../src/ui/window-rule';
 import type { Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
@@ -64,7 +64,7 @@ function startOfRide() {
 /** Where the ink of a one-line word is drawn, in device px: across, the ink of its first letter to the ink of its last; up and down, the height of its capitals and figures over its baseline. */
 function inkDrawn(item: Word, el: LayoutElement): Rect {
   const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
-  const of = inkOf(item.text, item.sizePx, item.weight);
+  const of = wordInk(item.text, item.sizePx, item.weight);
   if (measure === null || of === null || item.unit === undefined) throw new Error(`no measure of ${item.text}`);
   const spacing = (item.tracking ?? 0) * item.sizePx;
   const letters = measure(item.text, item.sizePx);
