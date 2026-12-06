@@ -413,14 +413,14 @@
     },
     {
       "file": "kit/bar.groove.track.rim.png",
-      "bytes": 58904,
-      "sha256": "ddafc25143ab14d78a0f763a61a8fc92d64fc4921d0d87653a07109973b3d5a2",
+      "bytes": 58915,
+      "sha256": "0c97babf694765bb2af0f3c61bced07cbfd77db0ef8dba6d5ed483ad9c2dc5ed",
       "hold": "run"
     },
     {
       "file": "kit/bar.groove.track.well.under.png",
-      "bytes": 344,
-      "sha256": "27df3fbb779bcacda00e07c14c8fb9eae9562b9d904ea08d459a85238a26c0c1",
+      "bytes": 336,
+      "sha256": "052d3e2c210e7c20cf1421ae1dddf9c587c8f37d10cca71ab9ab174f41217770",
       "hold": "run"
     },
     {
@@ -1458,7 +1458,7 @@
     {
       "file": "kit/register.json",
       "bytes": 278831,
-      "sha256": "6857955d456df7c4eea4f6fe7c1139c924cf271106f770f6c5d37d19f16e534a"
+      "sha256": "b8ac3dcd07940de156e1d3eb24ba338e6be44e2dcd14d9725cd9cdd3f6fd729c"
     },
     {
       "file": "kit/ring.medallion.png",
