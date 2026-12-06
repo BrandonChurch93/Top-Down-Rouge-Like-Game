@@ -222,7 +222,7 @@ export function stripWords<F extends { elements: LayoutElement[] }>(file: F, cle
     const set: Inked = { ...laid[at]!, box: room, align: 'center', ink: true };
     laid[at] = set;
   });
-  return underTheShade(onTheRow(laid === null ? file : { ...file, elements: laid }));
+  return underTheShade(leftOfTheControl(onTheRow(laid === null ? file : { ...file, elements: laid })));
 }
 
 /** A boxed control of the strip: the part its files name for the Pause box, and any of its family. */
@@ -299,6 +299,56 @@ export function underTheShade<F extends { elements: LayoutElement[] }>(file: F):
   };
 }
 
+/** The plates that hold a word of the strip or a dash for its figure (`isStripDash`), each with its pin: a boxed control is no plate. */
+function rowPlates(elements: readonly LayoutElement[]): { box: Box; pin: string | undefined }[] {
+  const plates: { box: Box; pin: string | undefined }[] = [];
+  const parts = stripParts(elements);
+  elements.forEach((word, at) => {
+    const own = boxOf(word);
+    if (own === null || !(isStripWord(word) || isStripDash(word))) return;
+    const under = parts.filter((p) => p.index < at && !p.el.part!.startsWith(BOXED_CONTROL) && holds(p.box, midX(own), midY(own)));
+    const on = under.find((p) => p.box[2] >= own[2]);
+    if (on !== undefined) plates.push({ box: on.box, pin: on.el.pin });
+  });
+  return plates;
+}
+
+/**
+ * THE STRIP'S BAR STOPS LEFT OF ITS BOXED CONTROL (the lead's ruling of Dec 6, 2026, 4:34 AM MT, row P: "on the
+ * computer the XP bar's right end stops left of the Pause button, as it does on the iPad [...] The pills' row is
+ * not lowered."). The files of the iPad and of both phones end the bar where the last plate of the control's
+ * corner ends (the kills' pill); the wide window's files lay it across the whole head, over the control's
+ * columns, and the control, set on the pills' middle line (`onTheRow`), stood two rows under its foot. The
+ * carried files stay byte for byte, so the composer lays them by this rule: a wordless bar of the strip
+ * (`STRIP_BARE`, with a fill) that begins left of a boxed control and runs into its columns ends where the
+ * last plate of that control's corner left of it ends (PICK: the iPad's own lay); its fill is laid in it as in
+ * any track. Left as laid where the corner holds no such plate, or the bar already ends left of the control.
+ */
+function leftOfTheControl<F extends { elements: LayoutElement[] }>(file: F): F {
+  // The control is pressed, a plate is read: the paused tile of a boss's gate clock is drawn as a boxed control and is read (`stripPieces`).
+  const read = new Set(file.elements.filter((el) => el.pin !== undefined && el.part !== undefined && !el.part.startsWith(BOXED_CONTROL) && el.role !== undefined && boxOf(el) !== null).map((el) => el.role));
+  const controls = file.elements.filter((el) => el.pin !== undefined && el.part !== undefined && el.part.startsWith(BOXED_CONTROL) && el.role !== undefined && !read.has(el.role) && boxOf(el) !== null);
+  if (controls.length === 0) return file;
+  let plates: { box: Box; pin: string | undefined }[] | null = null;
+  let laid: LayoutElement[] | null = null;
+  file.elements.forEach((el, at) => {
+    const own = boxOf(el);
+    if (own === null || el.pin === undefined || el.part === undefined || !STRIP_BARE.some((bare) => el.part!.startsWith(bare)) || !(el.children ?? []).some((child) => child.amount !== undefined)) return;
+    let end = own[0] + own[2];
+    for (const control of controls) {
+      const box = boxOf(control)!;
+      if (!(own[0] < box[0] && end > box[0])) continue;
+      plates ??= rowPlates(file.elements);
+      const ends = plates.filter((p) => p.pin === control.pin && p.box[0] + p.box[2] <= box[0] && p.box[0] + p.box[2] > own[0]).map((p) => p.box[0] + p.box[2]);
+      if (ends.length > 0) end = Math.min(end, Math.max(...ends));
+    }
+    if (end === own[0] + own[2]) return;
+    laid ??= file.elements.slice();
+    laid[at] = { ...el, box: [own[0], own[1], end - own[0], own[3]] };
+  });
+  return laid === null ? file : { ...file, elements: laid };
+}
+
 /**
  * A boxed control on the row of the strip's plates shares their middle line (the lead's order of Dec 6, 2026,
  * 1:48 AM MT: "the Pause box and the pills of its row share one middle line, or the row is laid so that it
@@ -311,15 +361,7 @@ export function underTheShade<F extends { elements: LayoutElement[] }>(file: F):
  * stands at ONE place in every file of a window (tests/ui/strip-control-place.test.ts).
  */
 function onTheRow<F extends { elements: LayoutElement[] }>(file: F): F {
-  const plates: { box: Box; pin: string | undefined }[] = [];
-  const parts = stripParts(file.elements);
-  file.elements.forEach((word, at) => {
-    const own = boxOf(word);
-    if (own === null || !(isStripWord(word) || isStripDash(word))) return;
-    const under = parts.filter((p) => p.index < at && !p.el.part!.startsWith(BOXED_CONTROL) && holds(p.box, midX(own), midY(own)));
-    const on = under.find((p) => p.box[2] >= own[2]);
-    if (on !== undefined) plates.push({ box: on.box, pin: on.el.pin });
-  });
+  const plates = rowPlates(file.elements);
   let laid: LayoutElement[] | null = null;
   file.elements.forEach((el, at) => {
     const own = boxOf(el);
