@@ -4,6 +4,75 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 33 (SHEETS): the chevrons' strips and clips, moving and with Reduce Motion; and the word's row for the contract (Dec 5, 2026, 9:18 PM MT)
+
+The lead, 4:02 PM MT: "(3) A CLIP: YES, with the reduced-motion build ...: (b) on the crossing and the Cut-ins two,
+the wide window, at the games speed, about 4 seconds each, for Brandons eye; and for mine a strip of each at every
+fifth step." Branch agent/world-marks-dense (the sheet line; it holds MARKS 32's 09a45a20 by merge 5f39ba3d, and so
+main bb9f84f150ca31cc1bc0f703a460adb27c46fc08). NOTHING IS WIRED: every picture is the dev lay, the word handed by hand,
+no body on it.
+
+THE STRIPS (committed under assets-src/marks/proof/, each read by eye before the mail):
+- "Dusk Knight - the crossing's train in threes at every fifth step of its tell, moving and with Reduce Motion, wide
+  window, on main bb9f84f1 - 996x4838.png" (2,462,915 B, 128 colours, each row turned level and laid at 50 percent).
+- "Dusk Knight - the Cut-in's filled two at every fifth step of its tell, moving and with Reduce Motion, wide window, on
+  main bb9f84f1 - 2324x1546.png" (879,020 B, each still's own pixels laid twice).
+THE CLIPS (NOT committed: no film is; in out/work/marks/chevron-clip/, mailed): 1920x1080, 60 pictures a second, by
+ffprobe: the crossing 272 pictures (2 turns of 30 bare + 91 tell + 15 strike), the Cut-in 270 pictures (3 turns of
+30 + 44 + 16), each moving and with Reduce Motion. Unlike pictures by the clip tool: 93 and 31 (crossing), 46 and
+28 (Cut-in).
+
+MEASURED by the strip tool from the stills (src/world/marks/dev/chevron-strip.py; it refuses a sheet whose moving
+rows do not differ; "plainly" is more than 8 of 255 in a channel):
+- MOVING: every row differs plainly from the row above (the crossing 7,483 to 63,288 px, the Cut-in 2,465 to
+  3,426 px).
+- REDUCE MOTION: the crossing changes plainly only between ticks 40 and 45 (22,323 px) and 80 and 85 (58,533 px)
+  of 90; the Cut-in only between 20 and 25 (6,003 px) and 35 and 40 (5,168 px) of 43. Between the steps only the
+  fill's slow climb is left (2 of 255 or less a fifth tick: numbers.ts washFrom and washClimb, the data's
+  mark_fill_from_pct), which Reduce Motion does not stop: STATED as what a still shows; no eye of mine saw the film
+  run (I read stills).
+These are figures of my own tool: STATED until a test holds them (the lead, 2:20 AM MT). The steps themselves
+(0, 50 and 90 of 100) are held by tests/world/marks (the chevrons' tests, green below).
+
+A FAULT OF MY EARLIER SHEETS, mended in the dev lay: src/world/marks/dev/pack-state.ts laid the crossing beyond both
+edges of the window, so its first chevrons stood outside the picture. It now lays the lane as the rules lock it
+(src/sim/enemies/crow.ts, throughView: from the view's edge to the view's edge). Sheets before 9 PM MT of Dec 5
+showed the crossing's train further on than the game will.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds), from the strips:
+- CUT OFF: with Reduce Motion the crossing shows, for the whole first half of its tell (ticks 0 to 44 of 90, 0.73 s),
+  ONE chevron only, and that one half cut by the window's edge, since the lane begins where its middle line enters
+  the view and it enters aslant. The moving lane has the same first picture but leaves it at once.
+- READS AS STILL: with Reduce Motion the Cut-in's two stand in two places only (one move at tick 22, one at 39);
+  that is the rule (three steps), named so that nobody takes it for a stuck clip.
+- The moving crossing at its last step holds 7 threes in the window: busy beside the Cut-in's one pair; ruled so
+  (threes with a gap), named for the eye.
+QUESTION with my pick: the Reduce Motion crossing's half-cut first step. MY PICK: keep it (the plan's edge marker
+stands at that edge throughout, game-plan/ENEMIES-behaviours.md l.115, and it is what tells the side), and I build
+on it unless the lead says no; the other way is a first step one chevron's length inside the view.
+
+THE WORD'S ROW FOR THE CONTRACT (the contract builder's mail, 9:11 PM MT): branch agent/world-marks-word,
+3ca2ff6efd40382b72adc8589b311ad8f42d889c, ONE commit, a child of main bb9f84f1, ONE file
+(tests/world/marks/footprints.test.ts): chevrons: true in KINDS; RED FIRST 9:13 PM MT with the row alone (1 failed of
+5: the kind has no shape); then the word joins the dress words (PATCH.word, FUSE.word, CHEVRON.word), and a new
+test holds that a lane carrying it keeps the Charge lane's square ends. MEASURED on it: the file 6 of 6, tsc 0;
+on a trial merge with agent/contract-t50 e8803bd6 (never committed): tsc 0, tests/world/marks plus
+tests/sim/contract/mark-chevrons.test.ts 47 files, 1,338 passed, 0 failed. Mailed to the contract builder in full
+9:16 PM MT; he merges it before his whole run. It is NOT on this branch yet (it comes with main after T50).
+
+ALSO ON THIS BRANCH since MARKS 32: c99b108a, my one row in tests/sim/cards/outside-rides.list.ts for
+src/world/marks/dev/aid-lay.ts (the cards builder's yes, 8:15 PM MT; nothing else of the file touched);
+f0421a5b, the dev tools above.
+
+MEASURED on this branch's tree, 9:17 PM MT, alone, niced: tsc exit 0; tests/world/marks,
+tests/scenes/level/standins.test.ts and tests/sim/cards/outside-rides.test.ts: 58 files, 1,595 tests passed, 0 failed.
+NOT RUN: the whole npm test and npm run build (a sheet rev: no code of the game is new since MARKS 32's whole run;
+dev tools and proofs only); no real phone; no upright window in this mail (the lead asked the wide one).
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 3,828 working minutes at this writing.
+THE HOURS, STATED, later than I guessed at 8:54 PM: the knight's bar sheet about 12:15 AM, the Breaker's lane sheet
+about 2 AM, the Bolt's track about 3:30 AM.
+
+
 ## MARKS 32 HAND-IN: MARKS 31 with main bb9f84f1 (T49 landed), for the T50 cut (Dec 5, 2026, 8:53 PM MT)
 
 The lead, 7:33 PM MT: "T49 LANDED 7:31 PM MT: main = bb9f84f150ca31cc1bc0f703a460adb27c46fc08 ... A hand-in for T50
