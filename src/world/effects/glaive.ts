@@ -5,6 +5,11 @@
  * the head untouched). ... The trace twice as wide over a 1 px dark edge: yes ... The chips on the way back stay
  * as drawn. The icon on a card stays the whole cut; only the body in flight is B." NOT RULED and not built (his
  * point 4, a row of the Phase 3 list): the broad arc of ice of the plan's draft picture.
+ * HIS RULING of 5:22 AM MT on the trace as built: "MY 4:30 RULING CHANGED: twice as wide over a dark edge was
+ * wrong: as built the three bars in their dark boxes read as dashes of the interface ... T52, by code, no frame,
+ * no megabyte: each stroke a sliver pointed at both ends (widest at its middle, no square end), a pale core in
+ * the blade's own deep blue, fading toward the tail; NO black edge. If the pale floor of land 5 eats it, the
+ * deep blue grows, not a box."
  *
  * The item the scene hands (src/scenes/level/model.ts, shapes: the rules' circle `glaive<n>` with `flight`,
  * src/sim/weapons/rime_glaive.ts): x, y = the glaive's ground point; x2, y2 = the knight's shown place in the
@@ -15,14 +20,13 @@
  * lays the trace behind a glaive that flies away from the knight and the chips behind one that flies to him.
  *
  * THE PICTURE is the weapon's own icon cut shorter in the haft by script (assets-src/fx-glaive/cut_flight.py; the
- * lead's rule of the haft, see hatchets.ts). The trace is flat strokes and the chips flat triangles in the
- * blade's own two colours as the cut reads them: no frame more for them (the common pack's room, the sheets
- * builder's count). On the ruled sheet the chips were corners cut from the blade's own paint; a triangle of its
+ * lead's rule of the haft, see hatchets.ts). The trace is flat slivers (two of the scene's unit triangles base
+ * to base) and the chips flat triangles in the blade's own colours as the scripts read them: no frame more for
+ * them (the common pack's room, the sheets builder's count). On the ruled sheet the chips were corners cut from the blade's own paint; a triangle of its
  * two colours is what a painter can lay of that with no frame.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber, settingNumbers } from '../../data/index';
-import { edgeAndShadow } from '../bodies/plan';
 import { ticksOf } from '../../sim/contract/ticks';
 import { eased, layShotShadow, saddleOfTheRig } from './hatchets';
 import { ringLeft } from './pyre';
@@ -40,9 +44,10 @@ export const GLAIVE_FRAME = `${GLAIVE_PART}/flight`;
  * The picture's own facts, MEASURED by the cut (assets-src/fx-glaive/pieces/flight.json; held to it by
  * tests/world/effects/glaive.test.ts): `ownRad` the turn of the line from its butt to its top in the picture,
  * `tip` where the blade's tip stands from the point it turns about, in hit radii; the blade's pale ice and its
- * cyan, the two colours cut.py read off the blade.
+ * cyan, the two colours cut.py read off the blade; `deep` the blade's deep blue, read off the picture in flight by
+ * assets-src/fx-glaive/deep.py (pieces/deep.json).
  */
-export const GLAIVE_CUT = { ownRad: -0.725866, tip: [0.729129, -0.591404] as readonly [number, number], pale: 0xfdffff, cyan: 0x4dd0ec } as const;
+export const GLAIVE_CUT = { ownRad: -0.725866, tip: [0.729129, -0.591404] as readonly [number, number], pale: 0xfdffff, cyan: 0x4dd0ec, deep: 0x126295 } as const;
 
 /** THE PICKS of the look, each on the ruled sheet (assets-src/fx-glaive/sheet.py l.60 to l.75) but where said, and none a number of the game. */
 export const GLAIVE = {
@@ -54,18 +59,16 @@ export const GLAIVE = {
   easeL: 1,
   /** The discs the shadow's soft edge is made of (as the bolts', shots.ts). */
   shadowDiscs: 3,
-  /** The ticks between the starts of two strokes of the trace. */
-  dashEvery: 3,
-  /** The ticks of flight a stroke is long. */
-  dashOn: 1.5,
-  /** The ticks a stroke lasts, thinning. */
+  /** The ticks between the starts of two slivers of the trace. */
+  dashEvery: 4,
+  /** The ticks of flight a sliver is long, tip to tip (less than the ticks between two: they do not touch). */
+  dashOn: 3.4,
+  /** The ticks a sliver lasts, thinning: the trace fades toward its tail. */
   traceTicks: 18,
-  /** THE LEAD'S WORD of 4:30 AM MT, "twice as wide": the stroke's width in L (the sheet's was 0.03). */
-  traceL: 0.06,
-  /** The share of the stroke's width its pale heart has. */
-  traceCore: 1 / 3,
-  /** THE LEAD'S WORD of 4:30 AM MT, "over a 1 px dark edge": the device pixels of dark on each side of a stroke. */
-  edgePx: 1,
+  /** A sliver's width at its middle, where it is widest, in L (the lead, 5:22 AM MT: if a pale floor eats it, this grows; no box). */
+  traceL: 0.1,
+  /** The share of a sliver its pale heart is, in width and in length: the deep blue stands all round it. */
+  traceCore: 0.5,
   /** The ticks between two chips shed on the way back. */
   chipEvery: 3,
   /** The ticks a chip lasts: it falls to the ground, then thins. */
@@ -134,9 +137,7 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
       /** The glaive's ground point `back` ticks ago, had it flown its way of now all the while. */
       const groundAt = (back: number): readonly [number, number] => [item.x - cos * stepL * back, item.y - sin * stepL * back];
       if (away) {
-        // THE TRACE, on the way out alone: strokes where the glaive's middle passed, each thinning from the tick it was drawn
-        const px = sink.pixelL !== undefined && sink.pixelL > 0 ? sink.pixelL * GLAIVE.edgePx : 0;
-        const dark = edgeAndShadow().darkRgb;
+        // THE TRACE, on the way out alone: slivers where the glaive's middle passed, each thinning from the tick it was drawn
         for (let n = Math.max(0, Math.ceil((age - GLAIVE.traceTicks - GLAIVE.dashOn) / GLAIVE.dashEvery)); n * GLAIVE.dashEvery < age; n++) {
           const a0 = n * GLAIVE.dashEvery;
           const a1 = Math.min(a0 + GLAIVE.dashOn, age);
@@ -151,9 +152,13 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
           const rot = Math.atan2(p1.y - p0.y, p1.x - p0.x);
           const mx = (p0.x + p1.x) / 2, my = (p0.y + p1.y) / 2;
           const alpha = (1 - old / GLAIVE.traceTicks) * left;
-          if (px > 0) sink.add('box', mx, my, long + 2 * px, GLAIVE.traceL + 2 * px, rot, dark, alpha);
-          sink.add('box', mx, my, long, GLAIVE.traceL, rot, GLAIVE_CUT.cyan, alpha);
-          sink.add('box', mx, my, long, GLAIVE.traceL * GLAIVE.traceCore, rot, GLAIVE_CUT.pale, alpha);
+          // a sliver: two unit triangles base to base at its middle, one pointing the way it flew and one back (pointed at both ends, widest at its middle)
+          const ux = Math.cos(rot), uy = Math.sin(rot);
+          for (const [share, colour] of [[1, GLAIVE_CUT.deep], [GLAIVE.traceCore, GLAIVE_CUT.pale]] as const) {
+            const half = (long * share) / 2, wide = GLAIVE.traceL * share;
+            sink.add('tri', mx + (ux * half) / 2, my + (uy * half) / 2, half, wide, rot, colour, alpha);
+            sink.add('tri', mx - (ux * half) / 2, my - (uy * half) / 2, half, wide, rot + Math.PI, colour, alpha);
+          }
         }
       } else {
         // THE CHIPS, on the way back alone: one shed from the blade's tip on every pick's tick, fallen to the ground under where it was shed
