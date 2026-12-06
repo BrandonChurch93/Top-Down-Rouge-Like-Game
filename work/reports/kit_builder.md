@@ -5,6 +5,18 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 57: LEVEL UP, THE OPTIONS OF THE CARD'S FACE ON THE iPAD AND THE COMPUTER: SHEETS ONLY, NOTHING CUT (written 4:06 AM MT, Dec 6, 2026); HOLDS MAIN 06f459f606e86668a4520d2e1f8d8023a53359e4; a child of KIT 56 e737c7f9
+
+FIRST: no test of `npm test` holds the base's table; its `--check` was in the 20 checks of T51 on this same tree (7cada797). This rev changes one proof script, adds two proof pictures, RECIPE.md and this block. NOT RUN in this rev: the 20 checks, the quick list, tsc, the build, marks, the whole npm test.
+
+- THE TWO SHEETS: `assets-src/ui-kit/proof/Dusk Knight - Level Up options of the card on the iPad, not approved, nothing cut, main 06f459f6 - 3004x5024.webp` (2,630,218 B) and `... on the computer, not approved, nothing cut, main 06f459f6 - 2876x3873.webp` (2,164,560 B): today's hand and A to E, the same hand left, the worst hand right, Text 100. FIVE ways and today's hand, not six: F (the open card) is the planning chat's sketch for the two phones alone; it gives no iPad and no computer, and I drew none of my own in its name.
+- MEASURED (the script, before a sheet was written): 110 pairs of stills proven different on the two windows, none equal.
+- Every still, today's hand too, is drawn without the field's two numbers; the sheets say so.
+- STATED (the script's measure; no test holds it), option E: iPad cards 316 x 249.9 pt (the worst hand 290.4 pt), 156.0 and 135.7 pt clear over and under; computer cards 270 x 178.0 pt (the worst hand 204.4 pt), 64.2 and 50.9 pt clear. At Text 125 the iPad leaves nothing off; the computer leaves 2 lines off the worst hand's fullest card; at Text 150 the iPad 1, the computer 2 (the same hand) and 5 (the worst hand). These counts are by the order of 1:19 AM; the order of 3:38 AM (the first two plain lines never give way) is not in the script yet. C does not fit the computer (4.5 and 39.7 pt into the tools' badges); drawn so.
+- MY PICK stays E on both windows (the sheets say why).
+- Free disk at writing: 2676 MB.
+
+
 ## KIT 56: LEVEL UP ON THE TWO PHONES, THE CLEAN SHEET FOR BRANDON, AND ONE CELL FOR THE LEAD: SHEETS ONLY, NOTHING CUT (written 4:02 AM MT, Dec 6, 2026); HOLDS MAIN 06f459f606e86668a4520d2e1f8d8023a53359e4; a child of the handed-in T51 e262972a
 
 FIRST: no test of `npm test` holds the base's table; its `--check` was in the 20 checks of T51 on this same tree (7cada797). This rev changes no code of the pipeline, no test and no file of the pack: two proof scripts, two proof pictures, RECIPE.md and this block. NOT RUN in this rev: the 20 checks, the quick list, tsc, the build, marks, the whole npm test.

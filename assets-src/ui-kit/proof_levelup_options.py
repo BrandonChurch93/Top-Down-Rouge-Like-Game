@@ -796,9 +796,23 @@ class Opt(F.Lay):
         return self.opt_E()
 
 
+HIDDEN = 'damage number'       # the lead, 3:02 AM MT, Dec 6: every Level Up drawing from now is made without the two numbers of the made-up field
+CLEAN = ('ipad', 'wide')       # the windows whose sheets were made after that word (the phones' sheets are of main 054cb0ea, before it)
+
+
+def without(elements, start):
+    """A lay without the elements whose name begins so, at any depth."""
+    out = []
+    for e in elements:
+        if e.get('name', '').startswith(start):
+            continue
+        out.append(dict(e, children=without(e['children'], start)) if e.get('children') else e)
+    return out
+
+
 def make(shapes):
     record = json.loads((WORK / 'record.json').read_text())
-    lays, notes = [], {}
+    lays, notes, today = [], {}, {}
     for shape in shapes:
         notes[shape] = {}
         at = 0
@@ -810,7 +824,7 @@ def make(shapes):
                 n, slot = divmod(at, len(MOMENTS))
                 while len(lays) <= n:
                     lays.append({})
-                lays[n][f'{MOMENTS[slot]}_{one.family}'] = elements
+                lays[n][f'{MOMENTS[slot]}_{one.family}'] = without(elements, HIDDEN) if shape in CLEAN else elements
                 notes[shape][f'{option} {which}'] = dict(one.note, file=n + 1, moment=MOMENTS[slot], W=one.W, H=round(one.H, 1))
                 if option in ('E', 'F', 'Fo'):      # Text size 125 and 150, MEASURED by this script alone (no still): the lead's rule of the lines left off
                     for z in (1.25, 1.5):
@@ -818,8 +832,13 @@ def make(shapes):
                         big.lay(option)
                         notes[shape][f'{option} {which}'][f'at_{round(z * 100)}'] = {'left_out': big.note['left_out'], 'unfit': big.note['unfit'], 'card': big.note['card']}
                 at += 1
+        if shape in CLEAN:       # today's hand too is drawn without the field's two numbers: the layout's own elements, less those pieces
+            family = F.SHAPES[shape]['family']
+            today[f'{F.TODAY[0]}_{family}'] = without(F.layout('level_up', F.TODAY[0], family)['elements'], HIDDEN)
     for n, lay in enumerate(lays):
         (WORK / f'opt_lay_{n + 1}.json').write_text(json.dumps(lay) + '\n')
+    if today:                # a file of its own: the options use the same moment's name for one of their stills
+        (WORK / 'opt_lay_today.json').write_text(json.dumps(today) + '\n')
     old = json.loads((WORK / 'opt_record.json').read_text()) if (WORK / 'opt_record.json').exists() else {'shapes': {}}
     old['main'] = record['main']
     old['shapes'].update(notes)
@@ -969,6 +988,9 @@ PICK = {
     'ipad': 'E: every line of all three cards, with 135 pt and more of clear gap over and under. C fits here too and is the tallest and the narrowest; B hides lines on the window that has the most room.',
     'wide': 'E: every line of all three cards; it fits both hands with 50 pt and more over and under. D is the second here, where it costs no tap. C does not fit.',
 }
+CLEAN_NOTE = ('The two numbers of the made-up field (164 and 96) are NOT DRAWN, in today\'s hand as in every option: this script takes the pieces named "damage number ..." out of every lay (the lead, 3:02 AM MT). '
+              'F, the open card, is the planning chat\'s sketch for the two phones alone: it gives no iPad and no computer, so this sheet holds today\'s hand and A to E. '
+              'The lines left off at Text size 125 and 150 are counted by the order of 1:19 AM (from the last line up); the order of 3:38 AM (the first two plain lines never give way) is not in this script yet.')
 ROW_NOTE = 'Each option is a row here, the same hand left and the worst hand right (the lead\'s order names them one under the other: turned for a lying window).'
 NOTES = {
     'phoneSideways': [ROW_NOTE, 'F is the planning chat\'s sketch of 1:29 AM, laid in its own boxes and sizes, nothing moved to make it fit; what is mine in it is said in its faults. The tags\' ribbon stands on it as on B to E. Its second row is the same hand after one tap.', 'RULED 1:19 AM: for E and C the HUD\'s two build rows fade with the experience bar on THIS window alone, and return when the hand closes; with three tags the kind word leaves the ribbon.'],
@@ -1031,7 +1053,7 @@ def sheet(main_short, windows):
     for window in windows:
         w, h = sizes[window]
         notes = record['shapes'][window]
-        got = {'today': F.still('today', F.TODAY[0], window)}
+        got = {'today': F.still('today_clean' if window in CLEAN else 'today', F.TODAY[0], window)}
         for name, note in notes.items():
             got[name] = F.still(f"options{note['file']}", note['moment'], window)
         for name, im in got.items():
@@ -1055,7 +1077,7 @@ def sheet(main_short, windows):
                           + (' (the heading stays under the HUD on this window: 038 sets the lower margin equal to the HUD bar\'s own upper margin, 60 pt)' if window == 'phoneUpright' else '') + '. The experience bar fades with the HUD\'s centre while Level Up is open (the lead\'s working pick).'),
             (F.SHEET_INK, f"Letters (the apps builder's figures): name {any_note_size(window, 'name')} pt, a line {any_note_size(window, 'line')} pt, tags, EVO and the hint {any_note['smallest']} pt, the smallest allowed. No letter is under it, no word is cut, nothing is set smaller to fit: what does not fit is drawn NOT fitting."),
             (F.SHEET_DIM, 'The words are the game\'s own (src/ui/card-lines.ts and src/data/text.json). A gold line stands on a dark band: gold letters do not read on the card\'s pale face. NOT DRAWN in any option: the element word of today\'s card (Steel, Holy), Held and Found, Text size 125 and 150, the home bar, motion.'),
-        ] + [(F.SHEET_DIM, n) for n in NOTES.get(window, [])]
+        ] + [(F.SHEET_DIM, n) for n in NOTES.get(window, [])] + ([(F.SHEET_DIM, CLEAN_NOTE)] if window in CLEAN else [])
         pick = [(F.SHEET_GOLD, 'THE KIT BUILDER\'S PICK: ' + PICK.get(window, ''))]
         pad, gap = 40, 28
         title = f"Dusk Knight: Level Up, the options of the card's face on {F.WINDOW_SAYS[window]} ({any_note['W']:.0f} x {any_note['H']:.0f} pt)"

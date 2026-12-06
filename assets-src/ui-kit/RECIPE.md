@@ -1605,6 +1605,12 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 57: LEVEL UP, THE OPTIONS OF THE CARD'S FACE ON THE iPAD AND THE COMPUTER; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+- WHAT: `proof_levelup_options.py make ipad wide`, then the stills tool with `--trial out/work/levelup/trial.json` and `--lay out/work/levelup/opt_lay_1.json`, `opt_lay_2.json` and `opt_lay_today.json` (windows wide,ipad), then `sheet 06f459f6 ipad wide`. Today's hand and the options A to E, the same hand and the worst hand, Text 100, on the tree of main 06f459f6 merged.
+- NEW IN THE SCRIPT for these two windows: every lay, today's hand too (the layout's own elements in a lay file of its own), is drawn without the pieces named "damage number ..."; the sheet says so. F is the planning chat's sketch for the two phones alone and is not on these sheets.
+- The phones' sheets of KIT 52 (main 054cb0ea) are not made again.
+
 ## KIT 56: LEVEL UP ON THE TWO PHONES, THE CLEAN SHEET FOR BRANDON AND ONE CELL FOR THE LEAD; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
 
 - WHAT: `proof_levelup_clean.py` (new) and a `ruled` way of `proof_levelup_toolpop.py`. `make` writes out/work/levelup/clean_lay.json and clean_record.json from the hand of KIT 52 (Greatsword with War Barding, Knight's Lance, Whetstone) at Text 100; the stills are drawn by tests/world/kit/stills.mjs with `--trial out/work/levelup/trial.json --lay out/work/levelup/clean_lay.json` on the tree of main 06f459f6 merged; `sheet 06f459f6` proves the stills differ, then writes the two files under proof/.
