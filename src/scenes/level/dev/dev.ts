@@ -1723,6 +1723,78 @@ function foxTrailProof(): { differ: number; x0: number; y0: number; x1: number; 
   return out;
 }
 
+/** What the last step of the ash's ride heard of a clearing: the event's own counts, and the tick; null where none was heard. */
+let ashHeard: { tick: number; left: number; removed: number } | null = null;
+
+/** The ash's ride as it stands: the tick, the ashes the scene keeps, the living bodies, and the clearing heard. */
+function ashNow(): Record<string, number | string | boolean> {
+  const state = need();
+  const model = (scene as unknown as { model: { ashes(): readonly unknown[] } }).model;
+  return {
+    tick: state.clock.tick, ashes: model.ashes().length, enemies: state.enemies.filter((e) => !e.gone).length,
+    clearedAt: ashHeard ? ashHeard.tick : -1, left: ashHeard ? ashHeard.left : 0, removed: ashHeard ? ashHeard.removed : 0,
+    stage: state.boss ? state.boss.stage : 'none', zoom: state.view.zoom, pxPerL: Math.max(width / state.view.w, height / state.view.h),
+  };
+}
+
+/**
+ * THE RIDE TO A BOSS'S WARNING WITH A CROWD ON THE FIELD (the lead's order of Dec 6, 2026, 2:14 PM MT, the ash
+ * of the cleared crowd: "a film"; game-plan/ENEMIES-bosses.md l.67). A run of the real rules on the first
+ * level, the wave's clock put before its first fight by the director's own quiet before a boss
+ * (`ev_boss_clear_s`) so that the ride is short and a crowd stands, the knight kept alive (the contract's
+ * switch of a test), ridden by the dev rider to the tick `toTick` (or, where it is under 0, to the tick the
+ * rules say fieldCleared), or `most` steps. A page's ride for a film: nothing of it is the game's.
+ */
+function ashRide(row: string, seed: number, hudTopShare: number, toTick: number, most: number): Record<string, number | string | boolean> {
+  const start = firstRideStart();
+  replayInputs = null;
+  run = createSim({ ...start, firstRun: false, view: viewOf(width / height, undefined, hudTopShare), keptAlive: true }, seed, capRow(row), buildModules());
+  const sim = run;
+  const state = sim.state;
+  state.clock.wave = Math.max(0, ticksOf(sim.data.level(start.level).fights[0]!.atS) - ticksOf(settingNumber('ev_boss_clear_s')));
+  scene.reset();
+  shown = state;
+  ashHeard = null;
+  const out = rideUntil(sim, settingNumber('sim_step_hz'), most, () => (toTick < 0 ? ashHeard !== null : state.clock.tick >= toTick), ashEach);
+  return { ...ashNow(), found: out.end === 'reached', end: out.end, steps: out.steps, level: start.level };
+}
+
+function ashEach(state: State, events: readonly SimEvent[]): void {
+  for (const e of events) if (e.type === 'fieldCleared') ashHeard = { tick: e.tick, left: e.left, removed: e.removed };
+  scene.tick(state, events);
+}
+
+/** One more tick of the ash's ride, the scene ticked with its events as the app ticks it. */
+function ashStep(): Record<string, number | string | boolean> {
+  if (!run) throw new Error('ashStep: no run is started');
+  rideUntil(run, settingNumber('sim_step_hz'), 1, () => false, ashEach);
+  return ashNow();
+}
+
+/**
+ * THE PROOF THAT THE ASH IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
+ * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the scene
+ * stands and with the ashes it keeps held aside for that one picture (the page's own doing, put back before
+ * it answers), and the pixels that differ are counted. No ash kept: nothing is held aside and the count is -1.
+ */
+function ashProof(): { differ: number } {
+  const moments = (scene as unknown as { model: { moments: { ashes: unknown[] } } }).model.moments;
+  if (moments.ashes.length === 0) return { differ: -1 };
+  const read = (): Uint8Array => {
+    sceneDev.show(1, 'none');
+    const px = new Uint8Array(width * height * 4);
+    stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const withAsh = read();
+  const kept = moments.ashes.splice(0, moments.ashes.length);
+  const without = read();
+  moments.ashes.push(...kept);
+  let differ = 0;
+  for (let i = 0; i < withAsh.length; i += 4) if (withAsh[i] !== without[i] || withAsh[i + 1] !== without[i + 1] || withAsh[i + 2] !== without[i + 2]) differ++;
+  return { differ };
+}
+
 /** One step of the stored ride in hand with the file's inputs, the scene ticked with its events; nothing of the state is written. */
 function replayOne(sim: Sim): void {
   if (!replayInputs) throw new Error('No stored ride is started: call sceneDev.startReplay first');
@@ -2182,6 +2254,10 @@ const sceneDev = {
   aimRide,
   foxRide,
   foxTrailProof,
+  ashRide,
+  ashStep,
+  ashNow,
+  ashProof,
   replayTo,
   replayOn,
   groundNow,
