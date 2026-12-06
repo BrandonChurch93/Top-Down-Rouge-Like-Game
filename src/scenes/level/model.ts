@@ -2792,7 +2792,7 @@ export class SceneModel {
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
-    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined;
+    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark

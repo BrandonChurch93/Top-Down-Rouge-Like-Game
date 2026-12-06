@@ -170,6 +170,15 @@ export interface DrawItem {
    */
   ash: number | undefined;
   /**
+   * kind enemy, on a figure of a row alone (row-figures.ts; Hazard.figures, src/sim/contract/types.ts; the
+   * lead's ruling of Dec 6, 2026, 3:19 PM MT: "washed pale and see-through, no rim, no bar"): how strong the
+   * figure is laid, over 0 and under 1. The scene thins every part laid for the item to it and lays the
+   * plan's pale neutral over its pictures itself (table.ts, layItem, paleBy): a painter draws the body
+   * whole, walking, and reads nothing for it. Undefined on every other item. Not a word of
+   * src/contracts/world.ts.
+   */
+  pale: number | undefined;
+  /**
    * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
    * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
    * its death (`mutation_blight`: the Blight's strike at a death, the manager's BUILD-47, point 4); absent on
@@ -440,7 +449,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
