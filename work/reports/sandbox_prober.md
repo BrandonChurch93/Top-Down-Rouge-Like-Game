@@ -2,6 +2,30 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 3:18 PM MT: T53, MY LIST ON THE FIRST HEAD (the lead's order of 2:41 PM): all green; the peak row goes to the round after T53
+
+THE HEAD: trial/t53 1d69962390fcda9e4e4d4a4ccc46800800ee3726, fetched by its full sha (free disk 4.2 GB before it,
+3.4 GB after the head's files came), tree read back as 6a9e82bf1178665a216b400b76bf7c0f443b0833, the lead's word.
+Checked out detached. Nothing of mine is in it (by the compare of GitHub it is 9 commits short of 250d7f9c: my five
+of the peak row, the merge 8a5f83d5, f1d5f93b, and my two report commits of T52).
+MEASURED on it, each alone on my machine, 3:12 to 3:17 PM: `npx tsc --noEmit` 0; my quick list (tests/doorways,
+tests/packs, tests/tools/seams.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts,
+tests/data/assets-rows.test.ts) 33 files, 218 passed, 0 failed, 3 expected fail; `npm run build` exit 0;
+`node src/app/doorways/picture-memory.mjs --check` PASS: the ledger's peak 281.6 MB of 300 (T52: 291.4), LA1.10
+128.9 MB (whole 193.0), the menus 71 pictures, 58.1 MB; its played line stands on T52's ride still (ipad 116.4 MB
+beside its land, with LA1.10 245.3 MB of 290): STATED until the ride with --write;
+`node tests/doorways/stand-in-check.mjs` 3:13:28 to 3:15:51 PM, exit 0, 54 PASS, 0 FAIL (the menu's first frame
+after the press, ride 1: 16,558; 15,318; 16,438; 15,703 ms at 200,000 B a second);
+`node tests/doorways/lost-context-check.mjs` exit 0, 21 PASS, 0 FAIL.
+NOT RUN on it: the whole npm test, the played check (it waits for the capture builder's sha), the draw-cost check,
+the whole page check.
+
+THE LEAD'S WORD OF 3:14 PM ON 86743bcb: taken for the round AFTER T53 through the apps builder's one sha; not in
+T53's second head. The three time limits are noted and that round's trial reads the three files by name. The two
+picks stand. The ride under 12 s: listed, no cure now. Defeat on black: listed as a finding; the two ways after
+T53, a sheet first. The apps builder's word of 1:58 PM on the lent lines of 250d7f9c, read whole by him and not
+run: YES to all, the ones beyond the strict lend too.
+
 ## Dec 6, 2026, 3:11 PM MT: T53, THE PEAK ROW (the menus' rows skipped by a ride begun at the Title; their bytes alone from the ride's first step), handed to the apps builder
 
 THE BRANCH: `agent/packs-t53`. It stands on the data builder's f1d5f93b (the forecast's test reads the danger line
