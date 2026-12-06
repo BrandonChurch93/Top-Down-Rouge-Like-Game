@@ -17,9 +17,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ZOOM_NONE } from '../../../src/sim/contract/index';
-import { buildModules, createSim } from '../../../src/sim/index';
-import type { ReplayFile } from '../../../src/sim/index';
 import type { WorldSink } from '../../../src/contracts/world';
 import { FORMS_WITH_HEALTH } from '../../../src/scenes/level/kinds';
 import { measuresTop } from '../../../src/scenes/level/measure';
@@ -30,6 +27,7 @@ import { installField } from '../../../src/world/marks/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import type { PackJson } from '../../../src/world/sheets/pack';
 import { windowPx } from './run';
+import { storedRide } from './stored-ride';
 
 /**
  * The limit of the test, in milliseconds: it rides the real loop twice and paints every body of every step
@@ -112,22 +110,16 @@ function ridden(refuse: boolean): Ridden {
     });
   }
   expect(installField()).toBe(true);
-  const file = JSON.parse(readFileSync(RIDE, 'utf8')) as ReplayFile;
-  // Not about the view: the ride is laid at the window itself, by name, as it was recorded.
-  const sim = createSim({ ...file.start, fieldZoomStart: ZOOM_NONE }, file.seed, file.capRow, buildModules());
-  const byTick = new Map<number, ReplayFile['inputs']>();
-  for (const input of file.inputs) {
-    const list = byTick.get(input.tick);
-    if (list) list.push(input);
-    else byTick.set(input.tick, [input]);
-  }
+  // Not about the view: the stored ride is made again at the view it was recorded at, read from the ride itself (stored-ride.ts);
+  // a ride laid at another view is another ride (the taps no longer meet their screens).
+  const { file, sim, inputsAt } = storedRide(RIDE);
   const win = windowPx(WINDOW_OF[file.capRow]!);
   const model = new SceneModel();
   model.setScreen(win.width, win.height);
   const fold = new Fold();
   // The loop is bound by the ride's own length.
   for (let n = 0; n < file.steps && sim.state.run.end === null; n++) {
-    const report = sim.step(byTick.get(sim.state.run.gateTick) ?? []);
+    const report = sim.step(inputsAt(sim.state.run.gateTick));
     model.tick(sim.state, report.events);
     const list = model.list(sim.state, 0);
     const cam = model.camera;

@@ -25,8 +25,6 @@ import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, ticksOf } from '../../../src/sim/contract/index';
-import { buildModules, createSim } from '../../../src/sim/index';
-import type { ReplayFile } from '../../../src/sim/index';
 import { paintedHealthBarLiftOver, paintedHealthBarRim } from '../../../src/scenes/level/bodies';
 import { ELITE_FORMS, bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -41,6 +39,7 @@ import { drop, hold } from '../../../src/world/sheets/pack';
 import type { PackJson } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
 import type { Pic } from './run';
+import { storedRide } from './stored-ride';
 
 /** The limit of the test that rides the real loop, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
 const RIDE_MS = 240_000;
@@ -97,15 +96,9 @@ describe('the small health bar over a painted body', () => {
   });
 
   it('on the stored ride of land 1: an elite\'s bar is never on his body as drawn, sits its own gap over him at the top of his stride, holds still while he walks, and is moved by nothing but a body drawn higher', () => {
-    const file = JSON.parse(readFileSync(RIDE, 'utf8')) as ReplayFile;
-    // Not about the view: the ride is laid at the window itself, by name, as it was recorded (the lead's rule of Dec 5, 2026, 7:56 PM MT).
-    const sim = createSim({ ...file.start, fieldZoomStart: ZOOM_NONE }, file.seed, file.capRow, buildModules());
-    const byTick = new Map<number, ReplayFile['inputs']>();
-    for (const input of file.inputs) {
-      const list = byTick.get(input.tick);
-      if (list) list.push(input);
-      else byTick.set(input.tick, [input]);
-    }
+    // Not about the view: the stored ride is made again at the view it was recorded at, read from the ride itself (stored-ride.ts);
+    // a ride laid at another view is another ride (the taps no longer meet their screens).
+    const { file, sim, inputsAt } = storedRide(RIDE);
     const win = windowPx(WINDOW_OF[file.capRow]!);
     const model = new SceneModel();
     model.setScreen(win.width, win.height);
@@ -118,7 +111,7 @@ describe('the small health bar over a painted body', () => {
     };
     // The loop is bound by the ride's own length.
     for (let n = 0; n < file.steps && !enough(); n++) {
-      const report = sim.step(byTick.get(sim.state.run.gateTick) ?? []);
+      const report = sim.step(inputsAt(sim.state.run.gateTick));
       model.tick(sim.state, report.events);
       const living = sim.state.enemies.filter((e) => !e.gone && ELITE_FORMS.includes(e.form));
       if (living.length === 0) continue;
