@@ -1,0 +1,60 @@
+{
+ "packer": "pictures",
+ "part": "pictures",
+ "note": "The menus' pictures: single pictures a screen of the menus places by the `name` on its row of `sheets[]`, made by pipeline/art/pictures.mjs inside npm run art from assets-src/pictures/recipe.json; never by hand. Each is its picture whole, at its own size; nothing is cut, scaled or repainted. `frames{}` traces each to its originals (tools/marks.mjs); `pictures{}` holds the sha256 of the PNG each was read from.",
+ "sources": {
+  "assets-src/pictures/recipe.json": "b7c51335c7c4fdd1cbb48639413347c6b94124b49246c6a14a3e58a4b5c7109b"
+ },
+ "pictures": {
+  "assets-src/rider/plinth/knight-plinth.png": "b9c9bcc033380b8408b31a43585ca8b0a06eda01370ed18bff39f0984066fbe0",
+  "assets-src/pictures/original/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0"
+ },
+ "originals": {
+  "assets-src/mount-destrier/original/t1_manetail.png": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30",
+  "assets-src/mount-destrier/original/t2_mane.png": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611",
+  "assets-src/mount-destrier/original/t3_halt.png": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3",
+  "assets-src/rider/original/t2_rider.png": "3984bb90266456ef1b21f3284e6ba5fd06f5477937be6b8bc900d118c944ecea",
+  "assets-src/rider/original/t3_cape.png": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789",
+  "assets-src/pictures/original/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0"
+ },
+ "sheets": [
+  {
+   "file": "knight.webp",
+   "name": "picture.knight",
+   "width": 710,
+   "height": 501,
+   "bytes": 208128,
+   "sha256": "dca3e0bb4155681437def9264c0adc3f75cecb2ce880a1558ab0e96663395284",
+   "hold": "menus"
+  },
+  {
+   "file": "land1.webp",
+   "name": "picture.LA1",
+   "width": 1672,
+   "height": 941,
+   "bytes": 671308,
+   "sha256": "da82150442ab4d658120410ab28867363b9b04c67a866dc128145f487ec0410d",
+   "lossy": 90,
+   "hold": "menus"
+  }
+ ],
+ "frames": {
+  "knight/whole": {
+   "sheet": 0,
+   "from": [
+    "assets-src/mount-destrier/original/t1_manetail.png",
+    "assets-src/mount-destrier/original/t2_mane.png",
+    "assets-src/mount-destrier/original/t3_halt.png",
+    "assets-src/rider/original/t2_rider.png",
+    "assets-src/rider/original/t3_cape.png"
+   ]
+  },
+  "land1/whole": {
+   "sheet": 1,
+   "from": [
+    "assets-src/pictures/original/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png"
+   ]
+  }
+ },
+ "memoryBytes": 7716248
+}

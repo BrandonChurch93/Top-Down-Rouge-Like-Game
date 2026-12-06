@@ -13,6 +13,7 @@ import {
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { settingFlag } from '../../data/index';
+import { THREAD } from './shape_hits';
 
 /** One curse: a cast and its jumps, or a Pestilence burst and its jumps; one strike of LR78 with its own list. */
 interface Thread extends JsonObject {
@@ -52,7 +53,7 @@ const NO_WIDTH = 0;
  * data in `r`.
  */
 function thread(f: Fire, n: number, from: Vec, to: Vec): void {
-  show(f, `thread${n}@${f.now}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH }, { from: f.now, until: f.now });
+  show(f, `${THREAD}${n}@${f.now}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH }, { from: f.now, until: f.now });
 }
 
 /** One strike of a curse on a body: the hit, Rot, the curse's mark. */

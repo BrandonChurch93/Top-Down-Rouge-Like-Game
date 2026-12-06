@@ -116,7 +116,10 @@ describe('the giants prepared up to the take', () => {
       const row = rows.find((r) => r.id === plan.id);
       expect(row, `${plan.id} in parts/PARTS.json`).toBeDefined();
       expect(row!.unit, plan.id).toBe(`land-${plan.land}`);
-      expect(row!.state, `${plan.id}: a prepared body is still a stand-in`).toBe('stand-in');
+      // A giant no key is cut of is a stand-in. Once its part stands (prepared.json, `built`) its state in the parts' list is
+      // the list's keeper's word: stand-in until a pack paints it, built after (R1's mail of Dec 5, 2026, 7:27 AM MT).
+      if (plan.built) expect(['stand-in', 'built'], `${plan.id}: a built giant is a stand-in or built in the parts' list`).toContain(row!.state);
+      else expect(row!.state, `${plan.id}: a prepared body no key is cut of is still a stand-in`).toBe('stand-in');
       expect(plan.id, plan.id).toMatch(new RegExp(`^enemy_la${plan.land}_giant_`));
       expect(plan.land, `${plan.id}: lands 1 to 8`).toBeGreaterThanOrEqual(1);
       expect(plan.land, `${plan.id}: lands 1 to 8`).toBeLessThanOrEqual(8);
