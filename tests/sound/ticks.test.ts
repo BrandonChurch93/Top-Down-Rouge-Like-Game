@@ -11,26 +11,21 @@
 // not the weapon's, not a crit's, a smite's or a guard's. The weapon is still noted as carried. A hit that does
 // not say so sounds as it did.
 //
-// THE RULES' SIDE, measured here on the real loop and owed by its senders (the ask is the lead's, mail of
-// Dec 5, 2026, 9:00 PM MT): a Burn stands on bodies of the first level, the knight carrying no weapon, so
-// that every hit of his the events tell is a tick. Each such event either says it is a tick, and is silent,
-// or does not, and sounds as a blow (the fault of l.166, till the senders say it). The senders say it for
-// every tick or for none: one tick marked and another not fails. The test tells the counts of the ride.
-// No number of the game is typed here.
+// THE RULES' SIDE, measured here on the real loop and owed by its senders (the lead's yes of Dec 5, 2026,
+// 10:05 PM MT: "The word enemyHit kind status: YES"): a Bleed and a Burn are ridden through each of the three
+// senders of enemyHit (tests/sound/ticks.ts: a common body, a middle boss, a lord), the knight carrying no
+// weapon, so that every hit of his the events tell is a tick. Each such event either says it is a tick, and
+// is silent, or does not, and sounds as a blow (the fault of l.166, till the senders say it). The senders say
+// it for every tick or for none: once one tick says so, a sender or a status that does not is named
+// (tickFaults). The test tells the counts of the rides. No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
-import { settingNumber } from '../../src/data/index';
 import { cuesOfSignals, isTick, newMemory, signalsOf, signalsOfStart } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
-import { ticksOf } from '../../src/sim/contract/index';
-import type { DataId, Enemy, HitKind, SimEvent, Slot } from '../../src/sim/contract/index';
-import { buildModules, createSim } from '../../src/sim/index';
-import type { Modules, WeaponsModule } from '../../src/sim/index';
-import { addBurn } from '../../src/sim/weapons/frame';
-import type { Fire } from '../../src/sim/weapons/frame';
-import { weapons } from '../../src/sim/weapons/index';
-import { BED_SEEDS, EveryTickRider, start } from '../sim/integration/bed';
-import { checkRows, rowSetting } from '../sim/weapons/helper';
+import type { HitKind, SimEvent } from '../../src/sim/contract/index';
+import { start } from '../sim/integration/bed';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { DOTS, SENDERS, bossRides, commonRides, lordRides, tickFaults } from './ticks';
+import type { Dot, Sender, TickRide } from './ticks';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
@@ -103,94 +98,60 @@ describe('no sound for a tick of damage (game-plan/SOUND.md l.166)', () => {
 });
 
 // ---------------------------------------------------------------------------------------------------------
+// The judge of the rides, on made counts: the test's own, no number of the game.
+
+const FEW = 3;
+const made = (sender: Sender, status: Dot, more: Partial<TickRide> = {}): TickRide => ({ sender, status, laid: ONE, heardLaid: ONE, told: FEW, marked: 0, loud: 0, mute: 0, ...more });
+const all = (more: (sender: Sender, status: Dot) => Partial<TickRide>): TickRide[] => SENDERS.flatMap((sender) => DOTS.map((status) => made(sender, status, more(sender, status))));
+
+describe('the judge of the ticks\' rides (tests/sound/ticks.ts, tickFaults)', () => {
+  it('finds nothing where no tick says it is a tick, and nothing where every tick says so and is silent', () => {
+    expect(tickFaults(all(() => ({})))).toEqual([]);
+    expect(tickFaults(all(() => ({ marked: FEW })))).toEqual([]);
+  });
+
+  it('names each sender that does not say it once another does', () => {
+    const [first, ...rest] = SENDERS;
+    const faults = tickFaults(all((sender) => (sender === first ? { marked: FEW } : {})));
+    expect(faults.length).toBe(rest.length * DOTS.length);
+    for (const sender of rest) for (const status of DOTS) expect(faults.some((f) => f.startsWith(`${sender}, ${status}:`)), `${sender}, ${status}`).toBe(true);
+    expect(faults.some((f) => f.startsWith(`${first},`))).toBe(false);
+  });
+
+  it('names a status one sender forgets, and a ride whose ticks say it in part', () => {
+    const [sender] = SENDERS;
+    const [, status] = DOTS;
+    expect(tickFaults(all((s, d) => (s === sender && d === status ? {} : { marked: FEW }))).map((f) => f.split(':')[0])).toEqual([`${sender}, ${status}`]);
+    expect(tickFaults(all((s, d) => (s === sender && d === status ? { marked: ONE } : { marked: FEW }))).map((f) => f.split(':')[0])).toEqual([`${sender}, ${status}`]);
+    expect(tickFaults([made(sender!, status!, { marked: ONE })]).length).toBe(ONE);
+  });
+
+  it('names a ride that tells no tick, one whose status never took hold, and a taking hold that is not heard', () => {
+    const [sender] = SENDERS;
+    const [status] = DOTS;
+    expect(tickFaults([made(sender!, status!, { told: 0 })])).toEqual([`${sender}, ${status}: no tick was told`]);
+    expect(tickFaults([made(sender!, status!, { laid: 0, heardLaid: 0 })])).toEqual([`${sender}, ${status}: the status never took hold`]);
+    expect(tickFaults([made(sender!, status!, { laid: FEW })]).length).toBe(ONE);
+  });
+
+  it('names a tick that says so and is heard as a hit, and a blow that is heard as none', () => {
+    const [sender] = SENDERS;
+    const [status] = DOTS;
+    expect(tickFaults([made(sender!, status!, { marked: FEW, loud: ONE })]).length).toBe(ONE);
+    expect(tickFaults([made(sender!, status!, { mute: ONE })]).length).toBe(ONE);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------
 // The real loop.
 
-const SEED = BED_SEEDS[0];
-/** The Burn that is laid: the Fireball's, at its first row of the check (as tests/sim/weapons/unseen_ticks.test.ts lays it). */
-const BURNER: DataId = 'fireball';
-const BASIS = rowSetting('w_fireball_damage', checkRows(BURNER)[0]!);
-const LIFE = ticksOf(settingNumber('status_burn_s'));
-/** How long the ride is, at the most: one checkpoint of the run. The test's own patience. */
-const RIDE = ticksOf(settingNumber('run_checkpoint_s'));
-
-/** The real weapons with nothing carried: the statuses tick, no weapon fires (tests/sim/weapons/unseen_ticks.test.ts, `bare`). */
-function bare(): WeaponsModule {
-  return {
-    ...weapons,
-    init(state, ctx) {
-      weapons.init(state, ctx);
-      state.build.weapons = [];
-      weapons.rebuild(state, ctx);
-    },
-  };
-}
-
-interface Ridden {
-  /** The hits of the knight's the events told, each with what the sound heard in it. */
-  ticks: { event: SimEvent; signals: Signal[] }[];
-  /** How often a Burn took hold, by the events, and how often the sound heard it. */
-  laid: number;
-  heardLaid: number;
-  /** The bodies a Burn was laid on. */
-  bodies: number;
-}
-
-/**
- * The first level on the real modules, the knight carrying nothing. A Burn is laid on every body that is a
- * target and has none standing. The ride ends at the first hand (a card may arm him), at the run's end, or
- * when its length is out.
- */
-function ride(): Ridden {
-  const modules: Modules = { ...buildModules(), weapons: bare() };
-  const sim = createSim(start, SEED, 'computer', modules);
-  const state = sim.state;
-  const rider = new EveryTickRider(SEED);
-  const memory = newMemory(start);
-  signalsOfStart(memory, start);
-  const slot: Slot = { item: BURNER, rank: checkRows(BURNER)[0]!.rank, form: 'base', since: state.clock.tick, own: {} };
-  const fire = (): Fire => ({ state, ctx: sim.ctx, slot, own: {}, id: BURNER, key: BURNER, prefix: 'w', now: state.clock.tick, d: state.build.derived, evolved: false });
-  const until = new Map<number, number>();
-  const out: Ridden = { ticks: [], laid: 0, heardLaid: 0, bodies: 0 };
-  while (state.clock.tick < RIDE && state.run.end === null && state.run.overlay === null) {
-    expect(state.build.weapons, 'the knight carries nothing').toEqual([]);
-    state.rider.hp = state.rider.maxHp;
-    const now = state.clock.tick;
-    for (const e of state.enemies as Enemy[]) {
-      if (e.gone || !e.targetable || e.owner === 'boss' || (until.get(e.id) ?? -1) > now) continue;
-      addBurn(fire(), e, BASIS);
-      until.set(e.id, now + LIFE);
+describe('the ticks of a Bleed and of a Burn on the real loop, through each sender of enemyHit', () => {
+  it('each is told; one that says it is a tick is silent; the three senders say it for all or for none', () => {
+    const rides = [...commonRides(), ...bossRides(), ...lordRides()];
+    for (const r of rides) {
+      console.log(`SOUND ticks, ${r.sender}, ${r.status}: took hold ${r.laid} times (${r.heardLaid} heard); ${r.told} ticks told as enemyHit, ${r.marked} say they are ticks, ${r.told - r.marked} do not and are heard as blows`);
     }
-    out.bodies = until.size;
-    for (const event of sim.step(rider.inputs(state)).events) {
-      const signals = signalsOf(event, memory);
-      if (event.type === 'statusLaid') {
-        out.laid++;
-        if (triggersOf(signals).includes('statusLaid')) out.heardLaid++;
-      }
-      // A hit an enemy dealt (the contract's `source: 'enemy'`) is no hit of the knight's.
-      if (event.type === 'enemyHit' && event.source !== 'enemy') out.ticks.push({ event, signals });
-    }
-  }
-  return out;
-}
-
-describe('the ticks of a Burn on the real loop', () => {
-  it('each is told as an enemyHit; one that says it is a tick is silent, the senders say it for all or for none', () => {
-    const r = ride();
-    const marked = r.ticks.filter((t) => isTick(t.event));
-    const plain = r.ticks.filter((t) => !isTick(t.event));
-    console.log(`SOUND ticks: ${r.bodies} bodies burned, ${r.laid} Burns laid (${r.heardLaid} heard), ${r.ticks.length} ticks told as enemyHit: ${marked.length} say they are ticks, ${plain.length} do not and sound as blows`);
-    // The status sounds when it takes hold.
-    expect(r.laid).toBeGreaterThan(0);
-    expect(r.heardLaid).toBe(r.laid);
-    // The ticks are told, each as the Burn's own.
-    expect(r.ticks.length).toBeGreaterThan(0);
-    for (const t of r.ticks) {
-      expect(t.event.type === 'enemyHit' && t.event.weapon === BURNER && !t.event.crit, 'a tick of the Burn laid').toBe(true);
-    }
-    for (const t of marked) expect(ofAHit(t.signals)).toEqual([]);
-    // What the senders owe: a tick that does not say so sounds as a blow.
-    for (const t of plain) expect(ofAHit(t.signals).length).toBeGreaterThan(0);
-    expect(marked.length === 0 || plain.length === 0, `${marked.length} ticks say they are ticks and ${plain.length} do not: the senders say it for all or for none`).toBe(true);
+    expect(rides.map((r) => `${r.sender}, ${r.status}`)).toEqual(SENDERS.flatMap((sender) => DOTS.map((status) => `${sender}, ${status}`)));
+    expect(tickFaults(rides)).toEqual([]);
   });
 });
