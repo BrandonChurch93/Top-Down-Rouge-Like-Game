@@ -6,6 +6,63 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53 (3): the peak's cards clear of the chest (Dec 6, 2026, 9:49 AM MT)
+
+The lead's row (3) of 8:38 and 8:45 AM MT. Head f17c7d28 over 1b7b35df and the Pause line 817b4f72. Files:
+`src/ui/binders/chest.ts` (`clearOfChest`), `tests/ui/binders/chest-one-size.test.ts` (the clause CLEAR OF THE
+CHEST). No carried file is edited.
+
+- RED FIRST, twice. 16755089: more than the half of the chest under the cards in 12 of 120 showings (4 files:
+  the iPad's peak of five at Text 100 and 125, 58%; the iPad's peak of one at Text 150, 55%; the upright
+  phone's peak of five at Text 100, 73%). fcd96d0a (the second red): 12 faults, a lifted
+  card's seal over the banner (found by LOOKING at stills of 4ad4c230, which lifted by the card's box alone).
+- THE FINDING THAT SHAPES THE CURE (MEASURED, the carried files): the seal stands out over a card by 22 units
+  (iPad) and 16.5 (upright), and the composed room between a seal and the banner's foot, and between a seal and
+  the card over it, is 8 units. A lift alone clears NONE of the four files without a seal over the banner.
+- THE CURE, each step by halves of a unit and only as far as clears the half: (1) lifted together till the seal
+  touches the banner's foot; (2) the rows closer till a seal touches the card over it; (3) PICK (the row names
+  the lift alone): both further by one same amount, a seal riding over that foot by the half of itself at the
+  most; no card's own box meets the banner or another card. Else the cards stand as composed and the chest
+  leaves, as on the cut (this happens in no showing today).
+- MEASURED (the clause, 120 showings, 120 peaks bound): over the half in 0 showings; 0 faults (no card out of
+  its window, over another thing, narrower, or a word of another size); the chest drawn in 503 of 509 files
+  that hold one (486 before). The four files now: iPad five at Text 100 and 125: lifted 8, the second row 6
+  more, 49.9%, no seal over anything; iPad one at Text 150: lifted 9.5, 49.9%, the seal 1.5 units over the
+  banner's box; upright five at Text 100: lifted 12, each row 12 closer, 49.6%, the seals 4 units over the
+  banner and over the cards above. Every other peak stands as composed (the shares there: 0% to 43.4%).
+- SAID PLAINLY: the four files pass the rule by a hair (49.6% to 49.9%), and on a still the chest there reads
+  as a chest whose open lid is under the cards. More room is not in the composing: the next 8 units would put
+  a card's box on the banner.
+- FOUND, NOT MINE (the composer's file, as carried): sideways phone at Text 125, the peak of three: the Knight's
+  Lance card's seal stands 14 of its 16.5 units over the HUD's relic slots 5 and 6. The clause logs it and
+  judges only cards the binder moved.
+- MEASURED on f17c7d28: tsc 0; tests/ui/binders 79 files, 675 passed, 0 failed, 5 expected fail, 2 skipped;
+  build 0. NOT RUN: tests/ui + tests/app whole, the whole npm test (the disk; the lead's order).
+- LOOKED AT (stills of the built page of f17c7d28, the game's own painter; scratch: the peak's file given in the
+  landing's place, the ranks made by hand): upright and iPad at Text 150, the landing and the peak of one;
+  upright and iPad at Text 100, the peak of five. Two sheets mailed, not committed.
+
+### G2 T52's second head: the table of the parts' edges (Dec 6, 2026, 9:30 AM MT)
+
+The lead's order by name of 9:22 and 9:24 AM MT. c688bbde29f9ed494d686cf07968b63395b6faff on
+`agent/screens-2-t52-edges`: ONE commit over trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (its tree, read
+back: 810cb2678973854ca7ef8126934790d49d2be636). Two paths: `tests/ui/part-edges-size.test.ts` (new) and
+`src/ui/part-edges.json` as its own script (`tests/ui/fit/part-edges.py`) writes it on the head.
+
+- THE CAUSE (MEASURED): the kit's a8c48555 remade `section.strip.iron.webp` (1523x159 to 1896x198) and
+  `chest.front.open.png` (653x539 to 816x674); the table was not made anew, so `faceRows` scaled the old rows
+  by the new pictures and the summary's name plates wrote their words lower.
+- THE TABLE: 213 parts; 3 rows moved (section.strip, section.strip.iron, chest.front.open) and 1 new
+  (plate.boss_name.tall, carried by no element; the lead's yes of 9:24).
+- MEASURED: red on 797e7172 (1 failed: 3 of 212 parts not of the register's size); on c688bbde the new test and
+  the table's tests 5 files, 71 passed; tests/ui/binders 78 files, 671 passed, 0 failed; tsc 0; build 0.
+- THE NAMES' ROWS (MEASURED on stills of the walk, chest_summary_no_redraw, my script's ink): computer capitals
+  y482 to y511 on the head alone, y481 to y510 on c688bbde; iPad y692 to y723, then y691 to y722. The cure
+  returns the names by 1 px to e0731ec4's rows; what is left against main (1 px, 3 px) is e0731ec4's own.
+- THE HEAD ALONE (797e7172), MEASURED at 9:17 AM MT: tests/ui + tests/app 292 files, 290 passed, 2 failed
+  (tests/ui/ride-list.test.ts 4 of 20 and tests/ui/words-made.test.ts 4 of 4: the stored rides, expected red
+  until the riders' sha is in); 3,974 passed, 8 failed, 6 expected fail, 4 skipped, 1 todo.
+
 ### G2 T53: Pause says why when the game paused itself (Dec 6, 2026, 8:57 AM MT)
 
 The lead's row of 7:54 AM MT. Red 33109ceb (MEASURED: 2 failed, 1 passed; the line said in 0 of 60 files), cure
