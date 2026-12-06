@@ -346,10 +346,10 @@
    688
   ],
   "p2-v2-tell-3": [
-   1053,
-   568,
-   1137,
-   670
+   1048,
+   617,
+   1124,
+   709
   ],
   "p2-v2-strike-1": [
    1139,
@@ -377,9 +377,9 @@
   ],
   "p2-v3-tell-1": [
    999,
-   467,
-   1080,
-   570
+   517,
+   1074,
+   612
   ],
   "p2-v3-tell-2": [
    1052,
@@ -400,10 +400,10 @@
    710
   ],
   "p2-v3-strike-1": [
-   991,
-   532,
-   1077,
-   628
+   993,
+   575,
+   1072,
+   663
   ],
   "p2-v3-rec-1": [
    948,
@@ -550,10 +550,10 @@
    631
   ],
   "p3-v2-rec-1": [
-   1071,
-   592,
-   1149,
-   697
+   1064,
+   639,
+   1135,
+   734
   ],
   "p3-v4-tell-1": [
    1140,
@@ -779,6 +779,41 @@
     538,
     1040,
     615
+   ]
+  }
+ },
+ "singles": {
+  "say": "The four single keys (p2-v2-tell-3, p2-v3-tell-1, p2-v3-strike-1, p3-v2-rec-1) are cut smaller by cut-keys.py, each ALONE on its sheet (keys.json, `headOver`, `keys`; the lead's rulings of Dec 6, 2026, 3:17 AM MT). Their boxes here are the boxes as they stood on the keys before the cut, CARRIED by code into the smaller key as cure 1's and cure 2's were: a point keeps its place counted from the left of the key's box and from the foot's line (keys/index.json before and after), times the key's factor after over its factor before; rounded to whole px. No eye read them anew and no fit was run anew; a carried box is a rounding (half a px a side) coarser than a read one. The boxes before the cut stand in the hand-in cabd2998 and in `before` here.",
+  "keys": [
+   "p2-v2-tell-3",
+   "p2-v3-tell-1",
+   "p2-v3-strike-1",
+   "p3-v2-rec-1"
+  ],
+  "before": {
+   "p2-v2-tell-3": [
+    1053,
+    568,
+    1137,
+    670
+   ],
+   "p2-v3-tell-1": [
+    999,
+    467,
+    1080,
+    570
+   ],
+   "p2-v3-strike-1": [
+    991,
+    532,
+    1077,
+    628
+   ],
+   "p3-v2-rec-1": [
+    1071,
+    592,
+    1149,
+    697
    ]
   }
  }

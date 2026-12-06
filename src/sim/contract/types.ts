@@ -532,6 +532,18 @@ export interface Build {
  *  - `from`, `until`: the tick it began and the last tick it is live.
  *  - `phase`: 'tell' before it can hit, 'armed' while it waits, 'live' while it hits.
  *  - `flight`: true on a shot in flight; absent on anything else.
+ *  - `show` (T51; the lead's rulings of Dec 6, 2026, 2:10 and 2:34 AM MT on the scene builder's finding):
+ *    true on a shape that is a SHOW, the picture of a thing that happened on its ticks (a burst, a thread,
+ *    a beam's flash); absent on a thing that STANDS in the world (a zone, an aura, a tell, a shot in
+ *    flight), which the rules may list again with a later `until`. A show is never listed again with a
+ *    later `until`; it says the word on every tick it is listed; it is no `flight`. Why the word: while the
+ *    world stands (a hand, a pause, a chest) the scene runs a short show out on its own clock, and a show
+ *    of ONE step (`from` and `until` both the tick it was made) could not be told from a standing thing's
+ *    first step by its ticks alone, so it hung through the stand. Absent on every shape reads as before the
+ *    word: the scene tells a show by its ticks. The weapons fill it; no rule reads it. The guard is
+ *    shapeShowStrays of shapes.ts, which the bed asks of every state of every ride. The word is hashed
+ *    with its shape (hash.ts, rule 9: no word of the state is left out of the hash for a look's sake), so
+ *    the rev that fills it moves the end hash of every ride that lays such a shape.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
  * PICK (work/CONTRACT-3-ASKS.md, section 4, "One habit for a box and a capsule in Shape, SolidShape and
@@ -549,6 +561,7 @@ export interface WeaponShape {
   until: Tick;
   phase: 'tell' | 'armed' | 'live';
   flight?: true;
+  show?: true;
   shape: AnyShape;
 }
 

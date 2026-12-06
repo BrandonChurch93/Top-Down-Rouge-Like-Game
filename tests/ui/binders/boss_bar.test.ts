@@ -40,8 +40,8 @@ describe('the binder of the boss bar', () => {
           expect(shown(elements, 'gold')).toBe(count(state.gold.collected));
           expect(shown(elements, 'kills')).toBe(count(state.stats.kills));
           expect(shown(elements, 'clock')).toBe(clockText(state.clock.wave));
-          // No hit number of the painting is left on the field.
-          for (const el of each(elements)) if (el.name.startsWith('damage number')) expect(el.hidden).toBe(true);
+          // No hit number of the painting is left on the field: that is the composer's one rule for every screen
+          // now (src/ui/compose.ts `SAMPLE_HIT`), held over every carried layout by tests/ui/sample-hit.test.ts.
         }
       }
     });

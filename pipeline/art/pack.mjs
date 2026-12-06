@@ -41,7 +41,11 @@ export const MAX_SIDE = named('shipped_picture_side_max_px');
  * (the dark edge and the white shape of the baking scripts, a painted rim, the travelling head's pair of
  * src/world/bodies/regular.ts). The lay keeps a key and its layers on one sheet (setOf, together).
  */
-export const LAYERS = ['edge-', 'flash-', 'rim-', 'head-', 'nohead-'];
+/** The start of the name of a frame that is the dark edge of its key, a frame of its own. */
+export const EDGE = 'edge-';
+/** The word of a part whose edge is painted into its keys (part.json `edge`, pack.json `parts{}.edge`). */
+export const BAKED = 'baked';
+export const LAYERS = [EDGE, 'flash-', 'rim-', 'head-', 'nohead-'];
 /**
  * The set a frame is laid with: the name of the key it is a layer of, itself where it is no layer. A name is
  * taken for a layer only where what is left of it is a frame of the same part (`names`: every frame of the
@@ -168,6 +172,31 @@ export function passedOf(root = ROOT) {
   return rows;
 }
 
+/**
+ * The parts whose closer cut waits (pipeline/art/held.json, "closer_waits"; absent: none). A row is
+ * `{ "part", "why" }`: the part's manifest keeps its word `size.closer` as its painter wrote it, and the pack cuts
+ * the part at its own size as if the word were not there, and tells no `closer` of it, until the row leaves this
+ * file. Why: the room of the picture memory (the lead's line of Dec 6, 2026, 2:46 AM MT: nothing rides a landing
+ * that takes the ledger's peak over 297.0 MB on the built tree). A row that names a part with no word is a fault.
+ */
+export function closerWaitsOf(root = ROOT) {
+  const file = join(root, 'pipeline/art/held.json');
+  if (!existsSync(file)) return [];
+  const rows = JSON.parse(readFileSync(file, 'utf8')).closer_waits ?? [];
+  if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json: "closer_waits" must be a list of { part, why }');
+  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "closer_waits" needs "part" (a folder of assets-src) and "why"');
+  return rows;
+}
+
+/**
+ * The pixels for 1 L a part is cut at: the pack's (`target`), times the part's own `upTo`, times its `closer`
+ * (THE WORD OF THE CLOSER CUT, `size.closer` of part.json: 1 over the start of the view it names; 1 for a part
+ * that does not say it), and never more than its source holds.
+ */
+export function cutOf(part, target) {
+  return Math.min(part.px / part.sizeL, target * part.upTo * part.closer);
+}
+
 export function readPart(dir, root = ROOT) {
   const faults = [];
   const folder = posix(relative(root, dir));
@@ -256,6 +285,10 @@ export function readPart(dir, root = ROOT) {
     if (!Object.keys(sets).length) say(`the look ${l.look} names no set of frames`);
     looks.push({ kind: l.kind, look: l.look, form: l.form, part: name, sets, ...(l.ticksPerFrame > 0 ? { ticksPerFrame: l.ticksPerFrame } : {}), ...(l.faces === 'left' ? { faces: 'left' } : {}), ...(Number.isInteger(l.picture) && l.picture > 1 ? { picture: l.picture } : {}) });
   }
+  // THE WORD OF THE BAKED EDGE (the lead's ruling of Dec 6, 2026, 12:49 AM MT; PACK.md, The manifest): the dark
+  // edge of the part's bodies is painted into the key, and no frame of the part is an edge of its own.
+  if (m.edge !== undefined && m.edge !== BAKED) say(`"edge" is "${BAKED}", or is not said (it reads ${JSON.stringify(m.edge)})`);
+  if (m.edge === BAKED) for (const n of seen) if (n.startsWith(EDGE)) say(`the frame ${n}: a part whose "edge" is "${BAKED}" lists no frame named ${EDGE}... (its edge is in the key)`);
   // a picture drawn larger than its stated size (an elite of the same look) keeps the pixels for it
   let upTo = 1;
   if (m.size?.upTo !== undefined) {
@@ -264,6 +297,28 @@ export function readPart(dir, root = ROOT) {
     if (!row || row.unit !== 'L' || !unitL) say('"size.upTo" must be a length in L of src/data/settings.json, beside "size.setting"');
     else upTo = Math.max(1, row.value / unitL);
   }
+  // THE WORD OF THE CLOSER CUT (the lead's order of Dec 6, 2026, 1:56 AM MT, on the knight painter's proposal;
+  // PACK.md, The closer view): `"size": { ..., "closer": "field_zoom_start" }` names a start of the view, a plain
+  // number of src/data/settings.json above 0 and not over 1, read by name. The part is cut at the packer's size
+  // over that value, so the closest view draws it at its own pixels. A source that holds fewer pixels than
+  // that is refused by name: the packer never scales a picture up, and a part that asks must be able to give.
+  let closer = 1;
+  if (s?.closer !== undefined) {
+    const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
+    const row = typeof s.closer === 'string' ? settings[s.closer] : undefined;
+    if (!row || row.kind !== 'number' || row.unit !== undefined || typeof row.value !== 'number' || !(row.value > 0) || row.value > 1) say(`"size.closer" ${JSON.stringify(s.closer)} must name a start of the view: a plain number of src/data/settings.json above 0 and not over 1 (field_zoom_start)`);
+    else if (sizeL > 0 && s.px > 0) {
+      closer = 1 / row.value;
+      const asked = sharpest(root).pxPerL * upTo * closer, has = s.px / sizeL;
+      if (has < asked - 1e-9) say(`"size.closer" ${s.closer} (${row.raw ?? row.value}) asks a cut of ${round(asked)} px a L, and the source holds ${round(has)}: a picture is never scaled up; paint it larger or take the word out`);
+    }
+  }
+  // THE CLOSER CUT THAT WAITS (pipeline/art/held.json, "closer_waits"): the word is judged as above and then not
+  // taken; the part is cut at the pack's own size and the pack tells no `closer` of it.
+  let waits = false;
+  try { waits = closerWaitsOf(root).some((r) => r.part === name); } catch (e) { faults.push(e.message); }
+  if (waits && s?.closer === undefined) faults.push(`pipeline/art/held.json: "closer_waits" names ${name}, whose part.json carries no "size.closer" to wait`);
+  if (waits) closer = 1;
   // the frames held back (pipeline/art/held.json): out of the part, with every look that shows one of them
   const held = [];
   let rows = [];
@@ -282,7 +337,7 @@ export function readPart(dir, root = ROOT) {
     }
   }
   if (!frames.length && rows.length) faults.push(`pipeline/art/held.json holds back every frame of ${name}`);
-  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, alpha: m.alpha ?? 'clean', frames, looks, held, manifest: file }, faults };
+  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, closer, closerBy: !waits && typeof s?.closer === 'string' ? s.closer : null, alpha: m.alpha ?? 'clean', ...(m.edge === BAKED ? { edge: BAKED } : {}), frames, looks, held, manifest: file }, faults };
 }
 
 function anchorOf(rule, img, cell) {
@@ -299,7 +354,7 @@ export function buildPart(part, target, root = ROOT) {
   const sources = {};
   const warnings = [];
   const srcPxPerL = part.px / part.sizeL;
-  const want = Math.min(srcPxPerL, target * part.upTo);
+  const want = cutOf(part, target);
   const k = want / srcPxPerL;
   sources[posix(relative(root, part.manifest))] = sha256(readFileSync(part.manifest));
   const originals = {};
@@ -384,7 +439,7 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
       let built;
       try { built = buildPart(part, target.pxPerL, root); } catch (e) { faults.push(`${part.folder}: ${e.message}`); continue; }
       warnings.push(...built.warnings);
-      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL) };
+      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL), ...(part.closerBy ? { closer: part.closerBy } : {}), ...(part.edge ? { edge: part.edge } : {}) };
       json.looks.push(...part.looks);
       if (part.held.length) (json.held ??= []).push(...part.held);
       Object.assign(json.sources, built.sources);
