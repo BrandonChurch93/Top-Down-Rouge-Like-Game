@@ -145,8 +145,18 @@ export function squareBand(lay: Lay, card: Extract<Card, { kind: 'lane' }>, g: n
   end(far, 1, Math.max(a, far), b);
 }
 
-/** The shape grown by `g`, in pieces that do not lie over one another. */
-export function fill(lay: Lay, card: Card, g: number): void {
+/**
+ * How a cone's own pieces are laid where the sink cuts the cone (hole.ts, bandsOf): the parts of the circles
+ * about x, y between each radius of `radii` and the next, within `half` to each side of the way `rot`, cut
+ * as one. Gives false where nothing cuts them: the caller lays them as they came.
+ */
+export type Bands = (x: number, y: number, rot: number, half: number, radii: readonly number[]) => boolean;
+
+/**
+ * The shape grown by `g`, in pieces that do not lie over one another.
+ * `bands`: for a sink that cuts the cone (hole.ts, cutting), how the cone's own pieces are laid through it.
+ */
+export function fill(lay: Lay, card: Card, g: number, bands: Bands | null = null): void {
   if (card.kind === 'round') {
     const outer = card.r + g;
     if (outer <= 0) return;
@@ -178,9 +188,27 @@ export function fill(lay: Lay, card: Card, g: number): void {
     lay('annulus', card.x, card.y, outer, outer, 0, inner);
     return;
   }
-  lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
-  if (!(g > 0)) return;
+  if (!(g > 0)) {
+    lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
+    return;
+  }
   const from = build === 'band' ? card.hole : build === 'closing' ? closingFrom(card.half, g) : 0;
+  if (card.r > from) {
+    // PARTED where a side's strip begins and at the card's reach, so that the strip's box and its two round
+    // corners each share a whole side with one piece, end for end: no piece ends on the middle of another's
+    // side (tests/world/marks/fill-join.test.ts; the cause of single bare pixels along a side's join, as in
+    // sweep.ts, cure b). Every end is laid at its true share: a step of `share` would part the pieces from
+    // each other, and the innermost end from the round corner a side ends on the hole with.
+    const low = from > 0 ? Math.max(0, (card.hole - g) / from) : 1;
+    // Through a sink that cuts the cone the pieces are cut as one: a slice the cutter meets is laid straight
+    // from the innermost circle to the outermost, so no straight side lies on a circle two of them share
+    // (hole.ts, bands).
+    if (!(bands && bands(card.x, card.y, card.dir, card.half, low < 1 ? [low * from, from, card.r, outer] : [from, card.r, outer]))) {
+      if (low < 1) lay('sector', card.x, card.y, from, from, card.dir, card.half, low);
+      lay('sector', card.x, card.y, card.r, card.r, card.dir, card.half, from / card.r);
+      lay('sector', card.x, card.y, outer, outer, card.dir, card.half, card.r / outer);
+    }
+  } else lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
   for (const side of [-1, 1] as const) {
     const e = card.dir + side * card.half;
     const ux = Math.cos(e);

@@ -70,4 +70,7 @@ function tick(f: Fire): void {
   }
 }
 
-export const censer: WeaponDef = { id: 'censer', key: 'censer', prefix: 'w', tick };
+export const censer: WeaponDef = {
+  id: 'censer', key: 'censer', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};

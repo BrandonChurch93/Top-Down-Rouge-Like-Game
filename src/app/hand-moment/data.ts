@@ -4,6 +4,7 @@
 // any lengths it likes and the app hands them these. Each asking reads anew and gives a thing of its own.
 import { settingNumber, settingNumbers } from '../../data/index';
 import type { MomentData } from './index';
+import type { PartsData } from './parts';
 import type { StageData } from './stage';
 
 /** The lengths the player holds the rules by (rules 10, 12 and 13), and the rules' own guard of the hand. */
@@ -27,5 +28,32 @@ export function stageData(): StageData {
     reduceMotionFadeS: settingNumber('level_up_reduce_motion_fade_s'),
     choiceLiftFromS: settingNumber('level_up_choice_lift_from_s'),
     choiceLiftS: settingNumber('level_up_choice_lift_s'),
+  };
+}
+
+/** The lengths every other part of the moment moves by (rules 11 to 14), over the stage's own. */
+export function partsData(): PartsData {
+  return {
+    ...stageData(),
+    fieldLight: settingNumber('level_up_field_light'),
+    dimS: settingNumber('level_up_dim_s'),
+    ringS: settingNumber('level_up_ring_s'),
+    xpPulseS: settingNumber('level_up_xp_pulse_s'),
+    sparksFromS: settingNumber('level_up_sparks_from_s'),
+    sparksS: settingNumber('level_up_sparks_s'),
+    sparksMost: settingNumber('level_up_sparks_most'),
+    numberRollFromS: settingNumber('level_up_number_roll_from_s'),
+    numberRollS: settingNumber('level_up_number_roll_s'),
+    cardsFromS: settingNumber('level_up_cards_from_s'),
+    cardRiseS: settingNumber('level_up_card_rise_s'),
+    cardGapS: settingNumber('level_up_card_gap_s'),
+    toolsFromS: settingNumber('level_up_tools_from_s'),
+    toolsFadeS: settingNumber('level_up_tools_fade_s'),
+    choicePulseS: settingNumber('level_up_choice_pulse_s'),
+    choiceFallS: settingNumber('level_up_choice_fall_s'),
+    choiceFlyFromS: settingNumber('level_up_choice_fly_from_s'),
+    choiceFlyS: settingNumber('level_up_choice_fly_s'),
+    raysTurnS: settingNumber('level_up_rays_turn_s'),
+    pipBreathS: settingNumber('level_up_pip_breath_s'),
   };
 }

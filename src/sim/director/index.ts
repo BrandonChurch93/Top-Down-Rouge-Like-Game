@@ -969,7 +969,12 @@ function arriveElite(state: State, ctx: Ctx, slot: number): boolean {
   makeRoom(state, ctx);
   const e = request(state, ctx, def.body, def.form, place, slot);
   ownOf(state).elites.push({ id: e.id, slot });
-  ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot });
+  // The veteran's word (events.ts, Contract 3, V5: "`veteran` is true when the elites' data names this one
+  // the veteran; absent else"; ENEMIES-elites.md l.24, "Starting on Level 6 of each land, named elites
+  // appear in veteran trim"): a named body of the slots on a level of its land from the data's
+  // `elite_veteran_from_level` on, the level the elites' own hand reads its cards by. No key at all else.
+  const veteran = def.form === 'namedElite' && level.level >= ctx.data.number('elite_veteran_from_level');
+  ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot, ...(veteran ? { veteran } : {}) });
   return true;
 }
 

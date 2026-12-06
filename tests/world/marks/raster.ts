@@ -138,3 +138,47 @@ export function* grid(card: Card, reach: number, step: number): Generator<[numbe
 export function item(kind: WorldItem['kind'], more: Partial<WorldItem>): WorldItem {
   return { kind, id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, look: '', form: '', t: 0, flags: 0, value: 0, facing: 1, ...more } as WorldItem;
 }
+
+/** A straight side of a part, end to end; an arc of a made sector (its rim, and its inner rim where it has one). */
+export interface Side { ax: number; ay: number; bx: number; by: number }
+export interface Arc { x: number; y: number; r: number; from: number; to: number }
+/** How near two ends are one end (L). */
+export const SAME_END = 1e-7;
+
+/** The straight sides of a `box`, a `tri` or a `sector`, and a sector's arcs as the circle's own. */
+export function sidesOf(p: Part): { sides: Side[]; arcs: Arc[] } {
+  if (p.shape === 'sector') {
+    const sides: Side[] = [];
+    for (const e of [p.rot - p.p0, p.rot + p.p0]) sides.push({ ax: p.x + Math.cos(e) * p.sx * p.p1, ay: p.y + Math.sin(e) * p.sx * p.p1, bx: p.x + Math.cos(e) * p.sx, by: p.y + Math.sin(e) * p.sx });
+    const arcs: Arc[] = [{ x: p.x, y: p.y, r: p.sx, from: p.rot - p.p0, to: p.rot + p.p0 }];
+    if (p.p1 > 0) arcs.push({ x: p.x, y: p.y, r: p.sx * p.p1, from: p.rot - p.p0, to: p.rot + p.p0 });
+    return { sides, arcs };
+  }
+  const unit = p.shape === 'box' ? [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]] : p.shape === 'tri' ? [[0.5, 0], [-0.5, -0.5], [-0.5, 0.5]] : null;
+  if (unit === null) throw new Error(`the test reads no sides of "${p.shape}"`);
+  const c = Math.cos(p.rot);
+  const s = Math.sin(p.rot);
+  const at = unit.map(([u, v]) => ({ x: p.x + u! * p.sx * c - v! * p.sy * s, y: p.y + u! * p.sx * s + v! * p.sy * c }));
+  return { sides: at.map((q, i) => { const o = at[(i + 1) % at.length]!; return { ax: q.x, ay: q.y, bx: o.x, by: o.y }; }), arcs: [] };
+}
+
+/**
+ * The part of two sides that lies on both, where they lie on one line and are NOT one side end for end: its
+ * two ends, or null. Two sides that only meet at a point give null.
+ */
+export function lapOf(s: Side, o: Side): Side | null {
+  const vx = s.bx - s.ax;
+  const vy = s.by - s.ay;
+  const len = Math.hypot(vx, vy);
+  if (!(len > SAME_END)) return null;
+  const off = (x: number, y: number): number => Math.abs((x - s.ax) * vy - (y - s.ay) * vx) / len;
+  if (off(o.ax, o.ay) > SAME_END || off(o.bx, o.by) > SAME_END) return null;
+  const k = (x: number, y: number): number => ((x - s.ax) * vx + (y - s.ay) * vy) / len;
+  const first = Math.min(k(o.ax, o.ay), k(o.bx, o.by));
+  const last = Math.max(k(o.ax, o.ay), k(o.bx, o.by));
+  const lo = Math.max(0, first);
+  const hi = Math.min(len, last);
+  if (hi - lo <= SAME_END * 10) return null;
+  if (Math.abs(first) <= SAME_END && Math.abs(last - len) <= SAME_END) return null;
+  return { ax: s.ax + (vx / len) * lo, ay: s.ay + (vy / len) * lo, bx: s.ax + (vx / len) * hi, by: s.ay + (vy / len) * hi };
+}

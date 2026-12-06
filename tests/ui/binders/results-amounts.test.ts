@@ -44,13 +44,17 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 /** Less than this of a unit is the arithmetic's own. */
 const NEAR = 1e-6;
 
+/** The family whose lists the rule of the sum lays (src/ui/binders/results.ts, `sumOutside`). */
+const SIDEWAYS = 'sideways_phone';
 const isAmount = (el: LayoutElement): boolean => /^line .* amount$/.test(el.name);
 /** Each gold line's amount with the words of its line (the element before it, as the binder pairs them). */
-function pairs(elements: LayoutElement[]): { label: LayoutElement; amount: LayoutElement }[] {
-  const out: { label: LayoutElement; amount: LayoutElement }[] = [];
-  for (const holder of each(elements)) kids(holder).forEach((el, i, list) => { if (isAmount(el) && i > 0) out.push({ label: list[i - 1]!, amount: el }); });
+function pairs(elements: LayoutElement[]): { label: LayoutElement; amount: LayoutElement; lines: LayoutElement }[] {
+  const out: { label: LayoutElement; amount: LayoutElement; lines: LayoutElement }[] = [];
+  for (const holder of each(elements)) kids(holder).forEach((el, i, list) => { if (isAmount(el) && i > 0) out.push({ label: list[i - 1]!, amount: el, lines: holder }); });
   return out;
 }
+/** How far an amount's right edge stands from the right edge of the lines it is one of. */
+const fromRight = (lines: LayoutElement, amount: LayoutElement): number => lines.box![W]! - (amount.box![X]! + amount.box![W]!);
 
 /** Every line's figure set to `n`: the chests' share is inside `collected`, which is given twice `n`. */
 function giving(state: State, n: number): void {
@@ -84,16 +88,18 @@ describe('the results: the amounts of the gold lines', () => {
         const items = composedOf(file as LayoutFile, elements).items.filter((item) => item.kind === 'text' && item.text === count(n));
         // A list that scrolls shows the lines in its window alone: what is composed of them is counted over all the files.
         drawn += items.length;
-        laid.forEach(({ label, amount }, i) => {
+        laid.forEach(({ label, amount, lines }, i) => {
           const at = `${name}: ${amount.name} ${count(n)}`;
           expect(amount.text, at).toBe(count(n));
           const need = wordWidth(amount, file);
           expect(need, at).not.toBeNull();
           if (over(need!, amount.box![W]!)) narrow.push(`${at}: ${need!.toFixed(2)} units of words in a box of ${amount.box![W]}`);
           held += 1;
-          // The right edge is the file's own.
-          const was = sample[i]!.amount.box!;
-          expect(amount.box![X]! + amount.box![W]!, at).toBeCloseTo(was[X]! + was[W]!);
+          // The right edge is the file's own: as far from the right edge of its lines as the file has it. (On the
+          // sideways phone, where the sum stands beside the list, the lines are as wide as the list and the
+          // amounts go with their right edge: src/ui/binders/results.ts, `sumOutside`.)
+          expect(fromRight(lines, amount), at).toBeCloseTo(fromRight(sample[i]!.lines, sample[i]!.amount));
+          if (file.shape !== SIDEWAYS) { const was = sample[i]!.amount.box!; expect(amount.box![X]! + amount.box![W]!, at).toBeCloseTo(was[X]! + was[W]!); }
           // The words of the line: clear of the amount, and on no more lines than the file gave them.
           expect(label.box![X]! + label.box![W]!, at).toBeLessThanOrEqual(amount.box![X]! + NEAR);
           const [asks, asked] = [needOf(label, file)!, needOf(sample[i]!.label, file)!];

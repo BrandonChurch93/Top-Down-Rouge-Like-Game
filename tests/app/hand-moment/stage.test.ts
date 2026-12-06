@@ -67,11 +67,11 @@ const partsOf = (data: MomentData): Parts => ({
 
 const NO_CARDS: readonly Card[] = [];
 const steps = (count: number): number[] => Array.from({ length: count }, (_, at) => at);
-const entrance = (step: number, of: number): Moment<Card> => ({ name: 'entrance', step, steps: of });
-const choice = (step: number, of: number): Moment<Card> => ({ name: 'choice', step, steps: of, cards: NO_CARDS, by: 'pick', chosen: FIRST });
-const swap = (step: number, of: number): Moment<Card> => ({ name: 'swap', step, steps: of, cards: NO_CARDS, by: 'pick', chosen: FIRST });
-const settle = (step: number, of: number): Moment<Card> => ({ name: 'settle', step, steps: of });
-const REST: Moment<Card> = { name: 'rest' };
+const entrance = (step: number, of: number): Moment<Card> => ({ name: 'entrance', step, steps: of, since: step });
+const choice = (step: number, of: number): Moment<Card> => ({ name: 'choice', step, steps: of, cards: NO_CARDS, by: 'pick', chosen: FIRST, since: step });
+const swap = (step: number, of: number): Moment<Card> => ({ name: 'swap', step, steps: of, cards: NO_CARDS, by: 'pick', chosen: FIRST, since: step });
+const settle = (step: number, of: number): Moment<Card> => ({ name: 'settle', step, steps: of, since: step });
+const REST: Moment<Card> = { name: 'rest', since: NONE };
 
 /** Every frame the player can answer for lengths given, each with a word for the message. */
 function framesOf(parts: Parts, calm: boolean): { word: string; moment: Moment<Card> | null }[] {

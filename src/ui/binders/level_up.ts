@@ -1,5 +1,6 @@
 // The binder of the Level up hand and of its Banish prompt. See src/ui/bind.ts for a binder's shape.
 import { settingNumber } from '../../data/index';
+import { views } from '../../data/views';
 import { SKIP_FLOOR_XP } from '../../sim/cards/index';
 import { cardTold } from '../../sim/cards/told';
 import type { CardTold } from '../../sim/cards/told';
@@ -8,6 +9,7 @@ import type { HandCard, State } from '../../sim/contract/index';
 import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import type { RunUiFacts } from '../run-moments';
 import { needOf } from '../own-words';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
@@ -15,6 +17,7 @@ import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, shownItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
+import { handParts, laysNew } from './hand-parts';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -611,14 +614,20 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
   strip.children = [...kids(strip).filter((el) => !slots.includes(el)), ...made];
 }
 
-function bindHand(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
+function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
+  // THE MOMENT'S FRAME (kit/addenda/037 rule 9; RunFacts.handMoment): null or absent where the app counts none.
+  const moment = (ui as RunUiFacts).handMoment ?? null;
+  // The cards laid on this frame: in a choice and through a swap's first half the hand BEFORE it, as the app
+  // says it (in a chain the rules hold the next hand already); from the swap's half on, and on every other
+  // frame, the open hand's (src/ui/binders/hand-parts.ts `laysNew`, the second screens helper's PICK H4).
+  const laid = moment !== null && moment.before !== null && !laysNew(moment.parts) ? moment.before : overlay.cards;
   const cards = [...each(elements)].filter(isCard);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
-  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
+  cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
   if (state.xp.handQueue.length === 0) for (const el of byKey(elements, 'run.card.queue')) el.hidden = true;
@@ -629,6 +638,12 @@ function bindHand(elements: LayoutElement[], { state, file }: BindContext & { st
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
   bindBuildStrip(elements, state);
+  // THE HAND OF THIS FRAME: the cards' rise, the tools' fade, the choice's pulse and fall, drawn by the second
+  // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:
+  // "you call it in ONE line of level_up.ts when the wiring gives ui.handMoment"). Steady where Flashing is
+  // not the plan's first word (reduced or off: a steady highlight in the pulse's place, rule 14). No frame,
+  // the list as laid: a still's page and a test's core draw the hand at rest.
+  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0]));
 }
 
 function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }): void {
@@ -652,8 +667,25 @@ export function handFits(elements: LayoutElement[], ctx: BindContext, tell: (sta
   if (ctx.state !== null) bindHand(elements, { ...ctx, state: ctx.state }, tell, seen);
   return seen;
 }
+/** The dim layer over live play, by its word in a layout file (src/data/ui/styles.json `dim_layer_play`). */
+const PLAY_DIM = 'play';
+/**
+ * THE FIELD'S LIGHT UNDER THE HAND (kit/addenda/037 rule 11, "the field dims to 40%"; the ruling mailed by the
+ * cards and chests builder, Dec 6, 2026, 10:22 AM MT: "UNDER LEVEL UP THE FIELD KEEPS level_up_field_light ...
+ * OF ITS LIGHT ... styles.json dim_layer_play ... STAYS for every other overlay"). The hand's dim layer is told
+ * the light of this picture: the moment's own share where the app counts one (`RunFacts.handMoment`, its
+ * `parts.field`: whole on the hand's first step, coming down through the entrance, returning in the choice),
+ * and the setting itself where none is counted (a driven page, a still, a tool), so that the hand at rest is
+ * one picture on every page. No rule is worked out here: a share is laid, or a setting read by its name.
+ * The Banish prompt stands over the same hand and keeps the hand's layer as it is under the prompt's own.
+ */
+function dimHand(elements: LayoutElement[], ui: BindContext['ui']): void {
+  const light = (ui as RunUiFacts).handMoment?.parts.field ?? settingNumber('level_up_field_light');
+  for (const el of elements) if (el.dim === PLAY_DIM) el.light = light;
+}
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;
+  dimHand(elements, ctx.ui);
   if (state === null) return;
   if (ctx.screen === 'banish_confirm') bindBanish(elements, { ...ctx, state }); else bindHand(elements, { ...ctx, state });
 };

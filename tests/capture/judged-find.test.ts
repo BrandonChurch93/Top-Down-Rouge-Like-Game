@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { FINDERS, SEVERAL, SEVERAL_LEAST, SEVERAL_SAID, findMoment } from '../../tools/lib/judged-find.mjs';
 
 type Boss = { fight: number; last: boolean; stage: string };
-type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string; mutation?: string; mutationFinal?: string; pickupsInView?: number; statusInView?: number };
+type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string; mutation?: string; mutationFinal?: string; pickupsInView?: number; statusInView?: number; named?: string; namedWhole?: string; chests?: string; drops?: string; bare?: string };
 type Part = Partial<Omit<Step, 'step'>>;
 
 /** A trace from its parts in order: `[count, part]` is that many following steps alike. */
@@ -320,5 +320,96 @@ describe('a chest opening into an evolution', () => {
     expect(() => findMoment('chestIntoEvolution', trace)).toThrow(/asked with no length of the clip/);
     expect(() => findMoment('chestIntoEvolution', traceOf([4, {}]), { clipSteps: 3 })).toThrow(/never opens a chest/);
     expect(() => findMoment('chestIntoEvolution', traceOf([2, {}], [3, chest], [2, {}]), { clipSteps: 3 })).toThrow(/no chest of the ride opens into an evolution/);
+  });
+});
+
+// The land's two rows of T53 (kit/07-QUALITY-BAR.md l.102: "a named elite, a chest dropping"; "a stretch of a
+// committed replay of one of the land's middle levels"). The names and the counts are these traces' own.
+describe('a named elite, a chest dropping', () => {
+  const CAPTAIN = 'a_captain';
+  /** A drop's show of six steps: the first picture that may be taken is six steps after the drop. */
+  const ask = { dropSteps: 6 };
+  /** A named elite whose picture stands whole in the view. */
+  const stands: Part = { named: CAPTAIN, namedWhole: CAPTAIN };
+  /** The chest of that id lies in the view untaken with a named elite in it; `bare`: nothing lies over its picture. */
+  const lies = (id: string, bare = false): Part => ({ ...stands, chests: id, ...(bare ? { bare: id } : {}) });
+
+  it('is the first step after the show of the first chest that drops in the view at which the chest lies bare while a named elite stands in the view', () => {
+    // The lead's ruling of Dec 6, 2026, 12:16 PM MT: "a still named for a chest dropping must show the chest ...
+    // not under the star, not under a body ... the first after the show at which the chest lies bare".
+    // The drop at step 2, its show steps 2 to 7. No body is over the chest from step 3, but its star is, to
+    // step 7; bodies walk over it at steps 8 and 9; it lies bare again from step 10.
+    const trace = traceOf([2, stands], [1, { ...lies('4'), drops: '4' }], [5, lies('4', true)], [2, lies('4')], [3, lies('4', true)]);
+    expect(findMoment('namedEliteChestDrop', trace, ask)).toEqual({
+      step: 10,
+      words: `chest 4 drops in the view at step 2 (drop 1 of 1 of the ride); the picture is 8 steps after it, the first step after the 6 steps of the drop's show at which the chest lies bare in the view (no body's picture and no part of the interface over it) while the named elite ${CAPTAIN} stands whole in the view`,
+    });
+  });
+
+  it('takes the step right after the show when the chest lies bare there, and no step of the show', () => {
+    const trace = traceOf([1, { ...lies('4', true), drops: '4' }], [9, lies('4', true)]);
+    expect(findMoment('namedEliteChestDrop', trace, ask).step).toBe(6);
+    expect(findMoment('namedEliteChestDrop', trace, { dropSteps: 9 }).step).toBe(9);
+  });
+
+  it('passes over a step with no named elite in the view, one a hand closes the world on and one paused; passes over a chest taken before it lies bare; takes the next drop', () => {
+    // Drop 1 (step 0): bare after its show at steps 6 and 7 with no elite in the view, at step 8 under a hand, at
+    // step 9 paused; then it is taken. Drop 2 (step 12): under a body until it is taken. Drop 3 (step 22): bare
+    // with the elite from step 30.
+    const trace = traceOf(
+      [1, { ...lies('1', true), drops: '1' }], [5, lies('1', true)], [2, { chests: '1', bare: '1' }], [1, { ...lies('1', true), ...hand }], [1, { ...lies('1', true), paused: true }], [2, stands],
+      [1, { ...lies('2'), drops: '2' }], [8, lies('2')], [1, stands],
+      [1, { ...lies('7'), drops: '7' }], [7, lies('7')], [2, lies('7', true)],
+    );
+    const found = findMoment('namedEliteChestDrop', trace, ask);
+    expect(found.step).toBe(30);
+    expect(found.words).toContain('chest 7 drops in the view at step 22 (drop 3 of 3 of the ride); the picture is 8 steps after it');
+  });
+
+  it('passes over a step at which the named elite only touches the view: his picture stands whole in it', () => {
+    // Step 25085 of the ride of Dec 6, 2026: the elite's body touched the left edge and nothing of him was seen.
+    const edge = (bare: boolean): Part => ({ named: CAPTAIN, chests: '4', ...(bare ? { bare: '4' } : {}) });
+    const trace = traceOf([1, { ...edge(true), drops: '4' }], [8, edge(true)], [2, lies('4', true)]);
+    expect(findMoment('namedEliteChestDrop', trace, ask)).toMatchObject({ step: 9, words: expect.stringContaining(`while the named elite ${CAPTAIN} stands whole in the view`) });
+    expect(() => findMoment('namedEliteChestDrop', traceOf([1, { ...edge(true), drops: '4' }], [9, edge(true)]), ask)).toThrow(/no chest of the ride's 1 drop lies bare in the view after its show while a named elite stands whole in the view/);
+  });
+
+  it('takes the first drop of the ride that has such a step, though a later drop has one sooner', () => {
+    // Chest 1 drops at step 0 and lies bare at step 20; chest 2 drops at step 2 and lies bare at step 8.
+    const both = (bare: string): Part => ({ ...stands, chests: '1,2', bare });
+    const trace = traceOf([1, { ...stands, chests: '1', drops: '1' }], [1, { ...stands, chests: '1' }], [1, { ...both(''), drops: '2' }], [5, both('')], [12, both('2')], [2, both('1,2')]);
+    expect(findMoment('namedEliteChestDrop', trace, ask)).toMatchObject({ step: 20, words: expect.stringContaining('chest 1 drops in the view at step 0 (drop 1 of 2 of the ride); the picture is 20 steps after it') });
+  });
+
+  it('names every named elite that stands in the view at the picture, and takes the first chest where two drop at once', () => {
+    const two: Part = { named: `${CAPTAIN},a_warden,a_far`, namedWhole: `${CAPTAIN},a_warden` };
+    const trace = traceOf([1, { ...two, drops: '2,3', chests: '2,3' }], [5, { ...two, chests: '2,3' }], [2, { ...two, chests: '2,3', bare: '2,3' }]);
+    expect(findMoment('namedEliteChestDrop', trace, ask)).toMatchObject({ step: 6, words: expect.stringMatching(new RegExp(`^chest 2 drops in the view at step 0 \\(drop 1 of 2 of the ride\\).* while the named elites ${CAPTAIN}, a_warden stand whole in the view$`)) });
+  });
+
+  it('asks for the length of the drop\'s show, and says what the ride lacks', () => {
+    const trace = traceOf([1, { ...lies('4'), drops: '4' }], [8, lies('4', true)]);
+    for (const bad of [undefined, {}, { dropSteps: 0 }, { dropSteps: 2.5 }]) expect(() => findMoment('namedEliteChestDrop', trace, bad), JSON.stringify(bad)).toThrow(/length of a chest's drop/);
+    expect(() => findMoment('namedEliteChestDrop', traceOf([4, { drops: '1', chests: '1' }]), ask)).toThrow(/never has a named elite in its view/);
+    expect(() => findMoment('namedEliteChestDrop', traceOf([4, stands]), ask)).toThrow(/no chest drops in the view/);
+    // The chest lies bare only inside its show, under its star.
+    expect(() => findMoment('namedEliteChestDrop', traceOf([1, { ...lies('1', true), drops: '1' }], [5, lies('1', true)], [4, lies('1')]), ask)).toThrow(/no chest of the ride's 1 drop lies bare in the view after its show while a named elite stands whole in the view/);
+    expect(() => findMoment('namedEliteChestDrop', traceOf([1, { ...lies('1'), drops: '1' }], [1, { ...lies('1,2'), drops: '2' }], [9, lies('1,2')]), ask)).toThrow(/no chest of the ride's 2 drops lies bare/);
+  });
+});
+
+describe('the first boss\'s warning in the middle of a clip', () => {
+  const warning: Part = { boss: { ...firstBoss, stage: 'warning' } };
+
+  it('lays the warning of the first fight the ride meets in the middle of the clip', () => {
+    const trace = traceOf([10, { inView: 1 }], [4, warning], [6, { boss: firstBoss }], [3, {}], [2, { boss: { ...lastBoss, stage: 'warning' } }], [3, { boss: lastBoss }]);
+    expect(findMoment('firstBossWarning', trace, { clipSteps: 12 })).toEqual({ step: 6, words: 'the warning of the first boss (fight 1, steps 10 to 13) in the middle of the clip, the level before it and the fight after it' });
+  });
+
+  it('begins at the ride\'s start where the warning comes sooner than half the clip, asks for the clip\'s length and says so when the ride meets no boss', () => {
+    const trace = traceOf([2, {}], [4, warning], [20, { boss: firstBoss }]);
+    expect(findMoment('firstBossWarning', trace, { clipSteps: 12 }).step).toBe(0);
+    expect(() => findMoment('firstBossWarning', trace)).toThrow(/asked with no length of the clip/);
+    expect(() => findMoment('firstBossWarning', traceOf([9, { inView: 2 }]), { clipSteps: 12 })).toThrow(/never meets a boss/);
   });
 });

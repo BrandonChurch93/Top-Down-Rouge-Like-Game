@@ -86,6 +86,36 @@ const groundDense: WorldPainter = (item, sink) => {
   paintGround(item, through);
 };
 
+/**
+ * THE FIELD WITH ITS PAVING'S SLABS LEFT OUT, FOR A MEASURE ALONE (the proof of the paving's lots,
+ * assets-src/floor-la1/proof_lots.py: the px in which this picture and the game's own differ are the slabs' own, as
+ * drawn). The game's own ground painter, handed a sink that lets every picture through but a paving group's and a
+ * paving piece's; the worn earth under them stays. For one drawing; the run's state is read and not changed. `LEFT`
+ * keeps what the last such drawing left out, for FACTS. (Until the lots were built this door laid the paving two
+ * other ways for the sheet of proof_paving.py; way B is the game's lay now, way A is not built: the lead's ruling of
+ * Dec 6, 2026, 10:18 AM MT.)
+ */
+type Picture = Parameters<WorldSink['picture']>;
+const LEFT = { groups: 0, pieces: 0 };
+const groundNoSlabs: WorldPainter = (item, sink) => {
+  LEFT.groups = 0;
+  LEFT.pieces = 0;
+  const through = new Proxy(sink, {
+    get(target, prop) {
+      if (prop === 'picture') {
+        return (...args: Picture) => {
+          if (/\/paving_[a-z]$/.test(args[0])) { LEFT.groups++; return; }
+          if (/\/paving_[a-z]_p\d+$/.test(args[0])) { LEFT.pieces++; return; }
+          target.picture(...args);
+        };
+      }
+      const v: unknown = Reflect.get(target, prop);
+      return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
+    },
+  });
+  paintGround(item, through);
+};
+
 function need(): Sim {
   if (!run) throw new Error('No run is started: call courtyardDev.startRun first');
   return run;
@@ -175,6 +205,15 @@ const courtyardDev = {
   pngDense(alpha: number, part: string, id: number): string {
     if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
     return laidBy(groundDense, () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
+  },
+  /**
+   * The same picture with THE PAVING'S SLABS LEFT OUT (groundNoSlabs): `part` as pngBefore's. Through the door only.
+   * It gives the picture and how many whole groups and pieces were left out.
+   */
+  pngNoSlabs(alpha: number, part: string, id: number): { url: string; groups: number; pieces: number } {
+    if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
+    const url = laidBy(groundNoSlabs, () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
+    return { url, ...LEFT };
   },
   /** The side of the base tile in L as the game lays it, and as pngDense lays it. */
   tileL(): { today: number; dense: number } {
