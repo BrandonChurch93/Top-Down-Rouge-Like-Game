@@ -274,7 +274,6 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
     lance: (s) => lanceThrust(book, s, settingNumber(LANCE_PART_SETTING)),
-    lanceHeld: (s) => lanceThrust(book, s, settingNumber(LANCE_PART_SETTING), true),
     sunder: (s) => sunderBurst(book, s, settingNumber(SUNDER_PART_SETTING)),
     flail: (s) => flailBall(book, s, settingNumber(FLAIL_PART_SETTING)),
     arrow: () => arrowFlight(book, settingNumber(ARROW_PART_SETTING)),

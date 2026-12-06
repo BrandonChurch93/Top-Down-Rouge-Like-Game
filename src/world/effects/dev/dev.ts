@@ -77,8 +77,6 @@ import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
-import { REACH_TRIAL, greatswordReach } from '../reach';
-import { lightLeft } from '../weapons';
 import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
 import { pyreRing } from '../pyre';
 import { FIREBALL_PART_SETTING } from '../open';
@@ -532,31 +530,8 @@ function shownState(): State {
   return { ...st, enemies, hazards: [...st.hazards, ...q.hazards] } as unknown as State;
 }
 
-/**
- * TRIAL (../reach.ts; the sheet of where his weapons strike): THE WEDGE'S FILL UNDER THE BODIES. The scene lists the Greatsword's sector over the bodies, the knight
- * and the shots, so a fill its own painter lays lies over them. For the sheet the page lists A TWIN of each sector in a copy of the list, as a ring of the Pyre Nova's
- * look, which the scene lists on the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS), with the sector's own ticks; a painter of the page lays the
- * fill for it by the sector's own way and half angle, kept here by the twin's id. NOT OF THE GAME: the game needs the scene's row for it. No ride of the sheet
- * carries a Pyre Nova.
- */
-const reachTwins = new Map<number, { dir: number; half: number }>();
-const REACH_TWIN_BASE = Number.MAX_SAFE_INTEGER - 5000;
-const reachFill = greatswordReach(lightLeft);
-function withReachTwins(st: State): State {
-  if (!REACH_TRIAL.great || !REACH_TRIAL.twin) return st;
-  const twins: unknown[] = [];
-  for (const sh of st.shapes ?? []) {
-    if (sh.weapon !== 'greatsword' || sh.shape.kind !== 'sector') continue;
-    const sec = sh.shape as unknown as { x: number; y: number; rOuter: number; dir: number; halfAngle: number };
-    const id = REACH_TWIN_BASE - (sh.id % 1000);
-    reachTwins.set(id, { dir: sec.dir, half: sec.halfAngle });
-    twins.push({ ...sh, id, weapon: PYRE_LOOK, shape: { kind: 'ring', x: sec.x, y: sec.y, rInner: 0, rOuter: sec.rOuter } });
-  }
-  return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
-}
-
 function shownState0(): State {
-  const real = withReachTwins(need().state);
+  const real = need().state;
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   const st1 = marked && marked.on && marked.tick === real.clock.tick ? ({ ...st0, hazards: [...st0.hazards, marked.hazard] } as unknown as State) : st0;
   // the Banner's stand-in is laid FIRST of the two, as the rules would have laid an outline whose tell began before the mark's
@@ -974,7 +949,7 @@ const effectsDev = {
       const shown = spreads.length
         ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
         : sim.state;
-      scene.tick(withReachTwins(shown), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
+      scene.tick(shown, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, step: played, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
@@ -2415,20 +2390,6 @@ const effectsDev = {
         return { id: it.id, look: it.look, shape: String(it.shape), state: String(it.state ?? ''), t: it.t, ...place(it.x, it.y), p2x: q.px, p2y: q.py, sizePx: it.size * k, size2Px: (it.size2 ?? 0) * k, angle: it.angle + shake.roll, arc: it.arc, facing: it.facing, ...(it.stateSince !== undefined ? { stateSince: it.stateSince } : {}), ...(it.until !== undefined ? { until: it.until } : {}), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}) };
       }),
     };
-  },
-  /**
-   * TRIAL (../reach.ts): the switches of the sheet of where his weapons strike. `today` the build; `trial` the wedge's fill under the bodies (by the page's twin),
-   * the Lance's after-light held, the hatchet on the far end and its tongue alone; `thin` as `trial` with the hatchets' sparks kept, weaker and shorter lived;
-   * `over` as `trial` with the fill laid by the cut's own item, over the bodies, as the game would lay it with no row of the scene.
-   */
-  reach(mode: 'today' | 'trial' | 'thin' | 'over'): typeof REACH_TRIAL {
-    const on = mode !== 'today';
-    REACH_TRIAL.great = on;
-    REACH_TRIAL.twin = mode === 'trial' || mode === 'thin';
-    REACH_TRIAL.lance = on;
-    REACH_TRIAL.hatchets = mode === 'thin' ? 'thin' : on ? 'inside' : 'today';
-    if (REACH_TRIAL.twin) register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = reachTwins.get(item.id); if (w) reachFill({ ...item, shape: 'sector', angle: w.dir, arc: w.half } as WorldItem, sink); });
-    return { ...REACH_TRIAL };
   },
   /** For a sheet's bare twin: a painter that lays NOTHING is named for the shapes of that look (the scene's stand-in is not drawn either). The page is loaded anew to have the game's again. */
   blowHidden(look: string): void { register('shape', look, ANY, () => { /* nothing */ }); },
