@@ -117,8 +117,6 @@ export const bind: Binder = (elements, { state, ui }) => {
   if (phasesOf(state.boss, fight) <= 1) {
     for (const el of each(elements)) if (el.name.startsWith('phase notch')) el.hidden = true;
   }
-  // The sample's hit number on the field is the painting's, not the run's.
-  for (const top of elements) {
-    for (const el of top.children ?? []) if (el.name.startsWith('damage number')) el.hidden = true;
-  }
+  // The sample's hit number on the field is the painting's, not the run's: the composer draws it on no screen
+  // (src/ui/compose.ts `SAMPLE_HIT`).
 };

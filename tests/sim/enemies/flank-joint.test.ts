@@ -86,8 +86,11 @@ function ride(dx: number, steps: number, made?: (c: Case) => void): Case {
   const at = { x: gate.x + dx + gate.width / 2 + settingNumber('camera_wall_overscan_L') / 2 + AHEAD, y: gate.y + inward * probe.radius * 2 };
   enemies.remove(state, ctx, probe.id, 'silent');
   const hound = enemies.spawn(state, ctx, { body, form: 'regular', pos: at, hpMult: 1, hp: null, slot: -1 });
-  // Its side of the rider's line is the wall's: the rider faces so (goal(), the facing of a standing rider).
+  // Its side of the rider's line is the wall's: his way forward lies so (goal(), the line of a rider who
+  // stands is rider.dir, addendum 036, rule 6). A made case: no module of this bed rides him, so the test
+  // writes the contract's word as his step would have, along the wall. His picture shows that side too.
   rider.facing = Number(hound.ai['side']) * inward > 0 ? -1 : 1;
+  rider.dir = { x: rider.facing, y: 0 };
   const goal = { x: knight.x, y: knight.y - inward * proseNumber('flanker_side_offset_L') };
   const holds = solidsOf(state).filter((s) => (s.class === 'wall' || s.class === 'gate') && solidGap(s.shape, goal.x, goal.y, hound.radius) < 0);
   const track: Vec[] = [];

@@ -7,7 +7,7 @@ import { hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
-  addChill, aimable, animScale, byNearThenOld, cycle, facingDir, foes, freeze, hit, inCapsule, isBig, nameOf, nearestFirst, num,
+  addChill, aimable, animScale, byNearThenOld, cycle, wayForward, foes, freeze, hit, inCapsule, isBig, nameOf, nearestFirst, num,
   ownList, ownNumber, periodS, row, rowFlag, rowHas, shotStop, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -36,8 +36,8 @@ function loose(f: Fire, arrows: Arrow[]): void {
     const t = targets[i] ?? targets[0]!;
     const aim: Vec = { x: t.pos.x - at.x, y: t.pos.y - at.y };
     const len = hypot(aim.x, aim.y);
-    // A foe on the knight himself: the arrow leaves on the facing, the direction last ridden (frame.ts, facingDir).
-    const facing = facingDir(f.state);
+    // A foe on the knight himself: the arrow leaves on the facing, the direction last ridden (frame.ts, wayForward).
+    const facing = wayForward(f.state);
     const dx = len === 0 ? facing.x : aim.x / len;
     const dy = len === 0 ? facing.y : aim.y / len;
     arrows.push({

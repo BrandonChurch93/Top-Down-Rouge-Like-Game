@@ -459,8 +459,22 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           // Nothing of it hurts behind the bow's end of the line or beyond its far end (BUILD-36; the
           // STAND-IN of role.ts, flownPart).
           const line = lineOf(s);
+          const span = Math.max(1, s.endAt - s.liveAt);
+          // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): the bolt's mouth, the place it
+          // left the bow, is the first point of its line as it locked (`mouth`, or the point a signature's
+          // line begins at, MarksmanSeams.lines), written once, on the tick of the release, as a point of the
+          // hazard's own; and the way behind it, nought at the release and a tick's step more on each tick
+          // it is laid again. A bolt a hit has spent is laid no more and keeps both as they stood.
+          // PICK (src/sim/contract/types.ts l.1129 to 1131, "nought at the release, and its maker adds
+          // each tick's step on the tick it lays the shot again", does not say whether a tick's own step is
+          // behind the shot on that tick; game-plan/ENEMIES-bosses.md l.156, "a shot covers its whole line
+          // in the card's strike time"): `flown` is the way to the near end of this tick's piece, where the
+          // bolt stood as the tick began, as the Runner's knives say it (runner.ts, `act`). The contract's
+          // builder's word of Dec 6, 2026, 1:41 AM MT: it stands. To undo: the far end, `b` of the piece
+          // below.
+          hazard.mouth ??= { x: s.x0 + 0, y: s.y0 + 0 };
+          hazard.flown = (line.length * (tick - s.liveAt)) / span + 0;
           if (line.length > 0) {
-            const span = Math.max(1, s.endAt - s.liveAt);
             const a = (line.length * (tick - s.liveAt)) / span;
             const b = (line.length * Math.min(span, tick - s.liveAt + 1)) / span;
             hazard.shape = flownPart(line, s.wideL, a, b);

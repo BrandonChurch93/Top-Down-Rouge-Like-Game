@@ -115,7 +115,9 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
       // original, its status, its kind, a number in pt (slice_pt, band_pt), who asks it or what it stands for.
       const PX = ['size', 'frame', 'trimmed', ...(TRIM_PX as string[])];
       const rest = (r: Part): Record<string, unknown> => Object.fromEntries(Object.entries(r).filter(([k]) => !PX.includes(k)));
-      expect(rest(row), `${name}: but for its px, the row it was`).toEqual(rest(before));
+      // (and but for the words of its painted face, KIT 53: a face is measured on the picture as shipped, so the
+      // build without the trim lays none)
+      expect(rest(withoutRim(row) as Part), `${name}: but for its px, the row it was`).toEqual(rest(before));
       for (const k of TRIM_PX as string[]) {
         const was = (before as unknown as Record<string, unknown>)[k];
         // A word in a number's place (a middle the record calls its `own`) is no px: it stays as it is.
