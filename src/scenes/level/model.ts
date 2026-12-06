@@ -779,7 +779,7 @@ export class SceneModel {
    * decideGives lists them: the last picture's list and its items are not touched) and asked of
    * hidden-mark.ts with the rectangle the rules show (State.view: no jolt moves it) and the knight's place.
    */
-  decideHidden(state: State): void {
+  private decideHidden(state: State): void {
     this.letHiddenGo();
     const hazards = state.hazards;
     if (hazards.length === 0) return;
@@ -1437,6 +1437,7 @@ export class SceneModel {
     // rate and a replay draw the same.
     this.decideGives(state, false);
     // The danger marks whose marker shows on this step (kit/addenda/041): by ticks too, for the same reason.
+    this.decideHidden(state);
   }
 
   /**
