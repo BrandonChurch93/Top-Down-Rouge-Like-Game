@@ -5,7 +5,7 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
-## KIT 47, THE BUILD: `banner.danger.tall` AND THE WORDS OF BOTH WARNING PLATES (written 8:46 PM MT, Dec 5, 2026); HOLDS MAIN bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49); for T50; the hand-in is this commit, a child of the measured d4e04377 that adds this block alone
+## KIT 47, THE BUILD: `banner.danger.tall` AND THE WORDS OF BOTH WARNING PLATES (written 8:45 PM MT, Dec 5, 2026); HOLDS MAIN bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49); for T50; the hand-in is this commit, a child of the measured d4e04377 that adds this block alone
 
 FIRST: no test of `npm test` holds the base's table; `node pipeline/art/ui_kit.base_table.mjs --check` was run on d4e04377 after the remake (in the 19 checks): "base table: 120 files, 60587152 bytes loaded, whole".
 
