@@ -4,6 +4,78 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 75: THE SWEPT CONE OF A LORD (V1) IN THE GAME ITSELF, FROM A RIDE OF THE RULES: THREE SHEETS; V5 NOT REACHED; THE CAPSULE NAMED (Dec 6, 2026; written 3:13 PM MT, clock read)
+
+Branch `agent/world-marks-lord-beam`, over MARKS 74 0ca647732453d644be88b325a4a19b8d7a7a6ff1. SHEETS AND THIS
+REPORT ALONE: no code, no test; it rides in no round. The order, the lead's of 6:29 AM MT: "after the landing
+of T52 one sheet from a ride of the rules (not hand-set), the computer and the upright phone, the tell at three
+moments and the strike at three, at true size", owed for V1 and V5.
+
+- THE TREE THE GAME WAS BUILT FROM: trial/t53 1d69962390fcda9e4e4d4a4ccc46800800ee3726 (the first head of T53,
+  the lead's mail of 2:41 PM), checked out detached, NOTHING BUILT ON IT; `npm run build` 3:00:36 to 3:00:52 PM,
+  alone: exit 0. The two tools of MARKS 74 lay in the tree as untracked copies for the stills and were removed
+  after them. NOT RUN on that checkout: any test (my list ran green on the same head at 2:47 PM, before the
+  copies lay there).
+- THE STILLS (lord-beam-still.mjs --level LA1.10 --card V1), each run alone, niced, software drawing
+  (SwiftShader), the page's own faults 0: the computer hero standing and hero steered east, 3:00:59 to 3:03:54
+  PM; the upright phone hero standing, 3:04:32 PM on. STATED by the tool (no test holds them):
+  - the mark as the rules wrote it: `tell sweep`, then `live sweep`; a sector, no breadth;
+  - hero standing: the tell from the ride's tick 309, 87 ticks; the strike 21 ticks; a mark of the lord stood
+    at the first 8 of them, none from the 9th. Hero steered east (he comes to rest against the ring's wall,
+    the lord at him): the tell from tick 1030, 75 ticks; the strike 21; a mark stood at the first 8;
+  - 64 px per L on the computer, 96.4 on the upright phone (the page's own).
+- THE SHEETS (lord-beam-sheet.py as changed on the scratch, 3253405f79a591ec6f9d36b506b345519d50e3e2: a mark
+  with a word of the sweep and no breadth is taken, its cut widened by a share of the fan's own reach;
+  `--widen` narrows the cut, used on the phone (0.9) to keep the sheet under 3 MB). MEASURED by the script
+  before each sheet was written: every two pictures it holds differ (rows.py, refuse_equal). Committed under
+  assets-src/marks/proof/:
+  - `Dusk Knight - lord swept cone by the rules computer hero standing - 1234x1350.png` (1,602,549 B)
+  - `Dusk Knight - lord swept cone by the rules computer hero steered east - 895x1422.png` (1,114,657 B)
+  - `Dusk Knight - lord swept cone by the rules upright phone hero standing - 1627x1560.png` (2,613,326 B)
+- LOOKED AT by me: each sheet whole (the reader showed them smaller than they are: the computer's at about
+  five sixths, the east one near its size, the phone's at about two thirds), and four stills of the computer
+  hero standing cut at true size (the tell's middle, the strike's first, fourth and eighth tick).
+  WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+  1. ONE THING READS AS ANOTHER, against the bound of 10:16 AM ("THE PART THAT HURTS NOW is the strongest
+     thing in the mark"): in the strike the part swept so far is only a slightly deeper red wedge at the
+     entry side; the pale rim of the first tick and the dark outline are both stronger than it. At true
+     size on the computer I can find the wedge's edge only by looking for it.
+  2. FLICKER OR POP: the tell's last tick shows the whole fan in the deeper red; the strike's first tick
+     shows it pale again with the pale rim round it and a thin deeper wedge at the entry side: the fill
+     falls back at the very tick the danger begins.
+  3. FLICKER OR POP (a matter of the rules, as with F1): the mark is gone after the 8th of the strike's 21
+     ticks, in both rides, with the sweep under half across. In the east ride the hero's bar is shorter
+     from the strike's 4th tick. Whether the hit ends the mark: UNKNOWN.
+  4. PARTS PASS THROUGH EACH OTHER (small): in the east ride the fan is cut at the ring's wall and the
+     ring's band lies over the cut; the cut edge has no outline of its own under it. Not seen as a fault
+     at this size; named so it is not a surprise.
+  5. Not of the marks: Castellan Vane is a flat white shape at the strike's 4th tick (hero standing, both
+     windows). UNKNOWN whose (a hit flash of the hero's weapon is my guess).
+  Not faulted: the fan and its outline read at once on the painted floor of LA1; the tell's front line ends
+  on the pale rim inside the outline (MEASURED on the still: the line's last row 695, the rim 698, the
+  outline 701, column 955 to 960).
+- V5 BANNER REVERSAL: NOT DONE. `Error: never: the tell of V5` within 200,000 ticks, hero standing and
+  steered east, on the same build. The hero does not fight in this ride, so the lord may never reach the
+  phase that plays V5; which phase: UNKNOWN. It needs a ride that wounds the lord (a stored ride, or the
+  lords' builder's word how to come to V5).
+- THE CAPSULE of the lead's question of 3:04 PM (the first tell still of MARKS 74's sheet steered east): it
+  is A PROP OF THE FIELD THAT THE LORD'S RING CLEARED, shown leaving: the scene's stand-in `level.solid.long`
+  (src/scenes/level/STAND-INS.md: "a Long solid prop (a ruined wall, a fallen log): a stone capsule along its
+  spine") of the field's solid id 3, a capsule at (13.12, 2.63) L, which the state holds with
+  `clearedAt: 273`, the tick the ring locked and, in this jump, the tell's first tick
+  (src/scenes/level/model.ts l.2983: "A solid a lord's ring cleared (kit/addenda/009-a-lords-ring.md, rules 2
+  and 3) leaves in a short show"). Not a mark of the lord, not a thing of the hero's weapon (the Greatsword's
+  cut of ticks 273 to 281 is the white swish at his lance). STATED: a probe of my own on the scratch's
+  build (out/work/marks/probe-capsule.mjs, not of the repo), the state read at ticks 273, 283 and 323 and
+  the drawn place matched to the solid's (window 1041, 783 against 13.13, 2.63 L). It is under the mark's
+  wash and fades; it is not in the standing ride because the ring locks elsewhere. In a true ride the ring
+  locks at the warning, before any tell, so a player would not see it under a tell: STATED from the jump's
+  order, not measured on a true ride.
+- NOT RUN: the whole npm test; any test on this sha (it adds three PNGs and this section to MARKS 74's tree;
+  `git diff --stat 0ca64773..HEAD` names no file of code); tsc on it; a real GPU (UNKNOWN); a true ride to
+  the lord; V1 on the upright phone steered east; any ride of V5.
+- Takes: 0 made, 0 kept.
+
 ## MARKS 74: THE BEAM OF A LORD IN THE GAME ITSELF, FROM A RIDE OF THE RULES: THREE SHEETS (Dec 6, 2026; written 2:57 PM MT, clock read)
 
 Branch `agent/world-marks-lord-beam`, from MARKS 73 1630f1c01fddcaccb9109167b1236f28eebbc6ee. SHEETS AND THIS
