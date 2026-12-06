@@ -3,6 +3,39 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T50, THE CHILD FOR no-wait: THE GROUND LOOK BY A MADE RIDE (ceaa4843) (written Dec 6, 12:14 AM MT by my clock; a hand-in)
+
+Branch agent/scene-cap, sha ceaa484377da54097236d3059fa5702bf6ae3907: 816f2b91 and one commit, of
+tests/scenes/level/no-wait.test.ts alone. No src. MANIFEST not moved.
+
+- WHAT IT WAS: "the ground cap" played replays/la1-1-all-seed-0.json to its first ground look. On the union
+  of the trial (816f2b91 + weapons e31796fc + marks e2cf0d99 with DV70) the stored inputs play another ride:
+  it stops at tick 23,705 in a hand of cards no stored input answers and shows no ground look in its 39,365
+  steps (MEASURED, 12:07 AM, a line of the test's own printed and taken out again): l.286, `expected null
+  not to be null`.
+- WHAT IT IS: the ride is begun anew: the stored ride's start, seed and cap row, with the first weapon of
+  GROUND_SHAPE_LOOKS that is no mutation line (the Censer) carried from the start, stepped by the real rules
+  with no input. Its ground look stands at step 1. The ride is then held for the time of the data's
+  `arrival_grace_s` more, no box under a filter at any step. Everything else the test held, it holds.
+  The loop's bound is the stored ride's count of steps.
+- A FIRST TRY THAT FAILED, said because it is a fact of the picture: a circle of the look mutation_fire laid
+  by hand on the state after a first step is listed, and the ground looks' layer stays not shown (no part
+  laid in it; 12:02 AM). Not followed: STATED, the effects painter lays nothing for that look as a circle of
+  the form base where the knight holds no such line. The ride with the Censer needs no such guess.
+- MEASURED: `npx tsc --noEmit -p .` exit 0. The file on the union (0.75 by DV70): 1 file, 5 passed, 12:09
+  AM, 4 s (it was 1 failed, 4 passed there). The file on scene-cap as the data stands: 5 passed; with the
+  one line of 0.75 laid over src/data/settings.json, committed nowhere, put back: 5 passed.
+  `nice -n 15 npx vitest run tests/scenes` on ceaa4843, alone, 12:10:32 to 12:14:06 AM: 151 files, 810
+  passed, 0 failed, 0 skipped. Disk 3,329 MB free.
+- NOT RUN on ceaa4843: the quick list, the build, the whole npm test (a test file alone moved; their figures
+  stand as measured on af213ec0).
+- RED FIRST: the red is the test as it stood, on the union and on the lead's dry join d951385d; on scene-cap
+  alone it was green, so no red commit stands on the branch.
+- T51, RULED 12:04 AM: the pale line of a mark is cut at a map's wall by the scene: the map's walls as
+  capsules in WorldItem.paintCut.boxes of the LINE's item alone. The marks painter's word of 12:07 AM: his
+  line is cut by the boxes of its own item today; a box is the spine's TWO ENDS and size = the radius, the
+  spine half a depth outside the bound, and the depth must cover what the view shows past the wall.
+
 ## T50, ONE TEST FILE MORE (816f2b91), THE STILLS OF THE FORWARD WEAPONS, AND TWO FORECASTS OF THE TRIAL (written Dec 5, 11:59 PM MT by my clock; a hand-in)
 
 Branch agent/scene-cap, sha 816f2b9192d8b6a840a2d271cd32203188d330f5: af213ec0 and one commit, of
