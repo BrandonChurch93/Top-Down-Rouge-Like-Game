@@ -1381,3 +1381,5 @@ MEASURED, the printed figures before (`d4abf128`, the same join without the cure
 
 What the cure costs, said plainly: the one ride of the bed that ended by a Clear (the kiter on the wide window at the composed block, at the data's start 0.75) no longer does; he looks 2.53 L where he looked 4.5 L and dies in the field after the giant. No test asked for that Clear (all 167 files are green after), and the held window's ride now opens a chest and reaches the last fight where it did not. Faults of the bed: 0 in all six rides.
 
+A weapon's shape says when it is a show (2:53 AM MT, Dec 6; the lead's rulings of 2:10 and 2:34 AM MT): `WeaponShape.show?: true` in `src/sim/contract/types.ts`, the guard `shapeShowStrays(was, now)` in `src/sim/contract/shapes.ts`, a row of `stateFaults` in `tests/sim/integration/bed.ts` (the watch keeps a copy of the last tick's shapes), and the scene's one sentence in `src/contracts/world.ts` at the item's `shape`. Red first (`b1de1b84`, 5 of 7). No module fills the word yet, so no ride moves by this rev; the rev of the weapons that fills it moves every end hash of a ride that lays a show (the word is hashed with its shape, rule 9).
+

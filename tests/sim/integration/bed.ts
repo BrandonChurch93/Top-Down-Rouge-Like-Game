@@ -10,9 +10,9 @@ import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
-  partStandStrays, resumeSim, riderDirStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
+  partStandStrays, resumeSim, riderDirStrays, shapeShowStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
-import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
+import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts } from './fills';
 import { markFaults, markLine, newMarkFacts, newMarkWatch } from './marks';
@@ -247,10 +247,12 @@ interface Watch {
   /** The view's zoom after the last call, and whether a fight has stood in the ride. */
   zoom: number;
   fought: boolean;
+  /** The weapons' shapes as they stood after the last call, each a copy of its own. */
+  shapes: WeaponShape[];
 }
 
 function newWatch(state: State): Watch {
-  return { far: new Map(), nextId: { ...state.nextId }, kills: state.stats.kills, tick: state.clock.tick, wave: state.clock.wave, gateTick: state.run.gateTick, zoom: state.view.zoom, fought: state.boss !== null };
+  return { far: new Map(), nextId: { ...state.nextId }, kills: state.stats.kills, tick: state.clock.tick, wave: state.clock.wave, gateTick: state.run.gateTick, zoom: state.view.zoom, fought: state.boss !== null, shapes: state.shapes.map((shape) => ({ ...shape })) };
 }
 
 /** Every fault of the state after one call of step(). */
@@ -315,6 +317,9 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   if (faceToldStrays(state)) faults.push(`the rider's told direction strays: ${JSON.stringify(state.rider.faceToldDir)} beside the told side ${String(state.rider.faceTold)}`);
   // T51, Enemy.stand: a part alone says how it stands, by a word of the three, since a tick not ahead; a lying one alone says when it stands again, a tick ahead.
   if (partStandStrays(state)) faults.push(`a body's word of how it stands strays at the world tick ${state.clock.tick}: ${JSON.stringify(state.enemies.filter((body) => body.stand !== undefined).map((body) => ({ id: body.id, form: body.form, stand: body.stand })))}`);
+  // T51, WeaponShape.show: a show is never listed again with a later last tick, says the word on every tick it is listed, and is no flight.
+  if (shapeShowStrays(watch.shapes, state.shapes)) faults.push(`a weapon's shape strays in its word \`show\` at the world tick ${state.clock.tick}: ${JSON.stringify(state.shapes.filter((shape) => 'show' in shape).map((shape) => [shape.id, shape.weapon, shape.from, shape.until, shape.flight ?? false]))}`);
+  watch.shapes = state.shapes.map((shape) => ({ ...shape }));
   // The contract's revision 1: state.departed holds the last tick's leavings and this one's, in the order they left.
   let leftAt = state.clock.tick - 1;
   for (const d of state.departed) {
