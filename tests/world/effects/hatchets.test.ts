@@ -285,6 +285,23 @@ describe('the fan born at the saddle (the lead, 4:30 AM MT: "the fan born at the
 });
 
 describe('the tongue and the sparks (the plan\'s draft: "drags a short deep-orange tongue off its heel"; cues.tsv l.38: "a thin hiss of sparks")', () => {
+  // THE LEAD'S RULING of Dec 6, 2026, 5:22 AM MT on the built sheet: "two thirds as long and laid UNDER the hatchet,
+  // so the head's outline reads first ... the tongue as long as the head is what makes them a fireball at a glance".
+  // First built at 1.5 of the hit radius; two thirds of that is the hit radius itself.
+  it('the tongue is two thirds of the length it was first built at: as long as the hit radius, shorter than the hatchet is across, and under it', () => {
+    const FIRST_BUILT = 1.5;
+    expect(near(HATCHETS.tongue, FIRST_BUILT * 2 / 3)).toBe(true);
+    for (const way of [0, 0.7, Math.PI, -2]) {
+      const l = lay(ON_LANE, way);
+      const p = body(l);
+      const all = tongues(l);
+      const t = all[all.length - 1]!;
+      expect(near(t.sx, R)).toBe(true);
+      expect(t.sx).toBeLessThan(p.sx);
+      expect(l.order.indexOf(HATCHET_FRAME)).toBeGreaterThan(l.order.lastIndexOf(HATCHET_TONGUE));
+    }
+  });
+
   it('the tongue is the Fireball\'s ball, its bright head on the hatchet\'s heel, lying back along the way it flies, the pick\'s share of the hit radius long, under the hatchet', () => {
     for (const way of [0, 0.7, Math.PI, -2]) {
       const l = lay(ON_LANE, way);
