@@ -1,3 +1,101 @@
+## T55, SECOND REV: agent/scene-t55 at 1e5da35b873e31dfcba7a77bc51c4d9978073578 (Dec 6, 2026, 4:39 PM MT by my clock)
+
+Over rev 1 (790a5664, taken by the lead at 4:00 PM). Under it besides: the contract's ONE SHA 72f16450 (PartStand.fall
+and WorldItem.stand.fall, WorldItem.boltTold and boltOver, Hazard.figures), merged by its full sha (a7093b33); the
+contract's 3b210862 lies under it (MEASURED, git merge-base --is-ancestor, exit 0). NOT over the trial's second head
+bb603347 and not over a newer main: I merge main when the lead names it and measure again there.
+
+### What it holds, a line a thing
+
+1. THE MUSTER LINE'S ROW SEEN WHERE IT HURTS (the lead's 3:14 and 3:19 PM; card W4, game-plan/ENEMIES-bosses.md
+   l.519 to l.528; the mapper's row O1774). Red 1fbe5eea (4 of 6), cure f3e94198. New: src/scenes/level/muster-band.ts;
+   model.ts (musterBands, called right after the gust). Test: tests/scenes/level/muster-band.test.ts (6 tests).
+   - On every tick a side of the row is LIVE the scene lists ONE item more for it: kind `hazard`, THE HAZARD'S OWN ID
+     (so two items of one id stand in the list on those ticks: the printed mark and the band), the capsule's two ends
+     and its radius from Hazard.shape as the tick holds it, form 'live', t 1, the danger look of a capsule of the
+     hazard's class, the hazard's two ticks, NO `mark`. After every mark of the ground (and the gust) and before every
+     body. In the tell (the shape is the way-out lane) and spent: nothing more than before.
+   - No new word of the contract is read; nothing of the fight's bag is read: the hazard alone.
+   - PICKS (4, in the file's header): the row is known by its name (kitCard('W4').name, as the rules write
+     Hazard.attack); the band is the tick's shape as it stands, nothing laid between two ticks; from the capsule, not
+     from the mark's box cut to the row's depth; a side with no floor (a radius of nought or less) lists nothing.
+   - IT IS A STAND-IN and is never shown as art: the band's own picture is the effects' painter's (his round after
+     his bolt; my answers to his five asks went to him at 4:16 PM: ends and half depth from the capsule; the angle the
+     march's way from the printed mark; t the share of the march; the FIRST end is always the gap's, so no bit; under
+     the bodies and over the marks' fills; kind `burst`, look 'muster.band', listed only where his painter answers and
+     then IN PLACE OF the plain capsule).
+   - MY OWN LOOK (1e5da35b: dev.ts loadMuster and musterProof, dev/muster-still.mjs; out/work/scene/muster/, not
+     committed; main 7e5612b0 by name, wide 1920x1080, the land's packs entered). THE ROW IS LAID BY HAND on the demo
+     state, as the test's bed lays it: NO ride of the rules, no still of the game. MEASURED by the script, of the
+     drawn picture: with the row's hazards under another name 140,556 pixels differ at a third of the march (x 642 to
+     796, y 0 to 1079) and 143,161 at two thirds (x 1069 to 1222); in the tell no band is listed (the proof says -1).
+     SEEN at a third and at two thirds: over the Stampede's pale red wash, which lies from the row's back to the far
+     wall, a strip a shade darker and redder with a thin dark rim, one above the aisle and one below, round at both
+     ends; the floor behind the row is clear grass. It reads as "the row is here", plainly, and as nothing of a row
+     of guards. SEEN in the tell: the two way-out lanes' wash over the whole ring, darker in its left half, the
+     aisle a thin line; no band. FAULTS: the round end at the gap bites a notch into the aisle's corner (the rules'
+     stand-in shape); the strip runs off the top and bottom of the window past the ring's wall on a wide window (the
+     capsule's far end touches the wall, the wash is not cut to the ring there: my hand-laid bed, UNKNOWN in a ride);
+     bodies stand on the band unwashed; the script wrote an empty cut (0 wide) for the tell: its own fault, thrown away.
+2. THE SIDE A LYING PART FELL TO (the lead's 3:38 PM; contract 3cc9457d). Red 8ec5a962 (1 of 7), cure 8e0d9973
+   (bodies.ts: the kept stand of a part copies `until` and `fall` where written). A living part already carries it:
+   the item's `stand` is the state's own object, handed on (model.ts). Test: tests/scenes/level/part-stand.test.ts
+   (7 tests, 2 new). The rules do not write `fall` on my tree (the role's maker's ce3745f0 is his own): the tests lay it.
+3. THE BOLT'S TWO NUMBERS (R-BOLT-1, R-BOLT-2; the lead's yes of 2:25 PM; contract b1617a8f). Red eb2e1b78 (3 of 10),
+   cure 6dc13f7c. bolt-paths.ts (BoltPath.first, .over), kinds.ts (DrawItem.boltTold, boltOver), model.ts (toldShare,
+   boltNumbers). Test: tests/scenes/level/bolt-pieces.test.ts (10 tests, 4 new).
+   - boltTold: on every item that carries a boltPath, the FIRST piece's share of its tell, the same reckoning as a
+     told hazard's own `t`; written only while that piece is told.
+   - boltOver: how many of the list's leading pieces are over.
+   - PICK (bolt-paths.ts l.38): a piece that is SPENT and still stands in the state counts as over, as one that has
+     left the state does. To undo: count only those gone from the state.
+
+### For a play review (the lead's 4:02 PM)
+
+A CLEARED CROWD STANDS BEHIND THE LEVEL UP HAND AND CRUMPLES WHEN THE PLAYER HAS PICKED. The ash runs by the step of
+the world; every body stands still under a hand. STATED (a probe I wrote and threw away; no test holds it): on LA1.1,
+seed 1, the clearing's own step (tick 1260) also carries the Level Up (fieldCleared, xpGained, pickupCollected x3,
+levelEarned, handOpened), and the world's clock stood 21 pictures (card_input_delay_s, 0.35 s) under the hand before
+the dev rider picked. The play copy does it too, and longer: the guard is the rules' own (src/sim/contract/types.ts l.257: a pick is refused before it; src/app/core.ts l.1147), and the world stands under the hand until the player picks: at least 21 pictures, in play as long as he reads the cards (STATED, read; not ridden). The
+screens' builder of the Level Up moment was told at 4:02 PM. The other way (the ash runs under the hand) is not built.
+
+THE GEMS OVER THE ASH: the scene's own order (model.ts): the gems are listed BEFORE the dead and the ash, so a gem
+lies under an ash and is seen through it as the ash thins. STATED (read). Nothing built.
+
+### MEASURED on 1e5da35b (one run at a time, niced; beside the quick list I read files, wrote this report in /tmp and sent one mail: light work; nothing beside the build)
+
+- Quick list (tests/scenes tests/no-clock.test.ts tests/world/marks tests/world/effects tests/sim/contract tests/app),
+  `nice -n 15 npx vitest run <the list>`, AS THE DATA STANDS (view 0.75): 457 files passed, 0 failed; 5,735 tests
+  passed, 0 failed, 5 expected fail, 3 skipped, 1 todo; 4:15:22 to 4:27:00 PM.
+- The same WITH THE ONE LINE LAID over src/data/settings.json (field_zoom_start 1.00; committed nowhere, put back):
+  457 files passed, 0 failed; 5,734 passed, 0 failed, 5 expected fail, 3 skipped, 1 todo; 4:27:00 to 4:37:53 PM.
+- `npx tsc --noEmit -p .`: exit 0.
+- `npm run build`: exit 0; dist/ holds 942 files, 144,817,804 B; paths not relative 0; outside addresses that could
+  be loaded 0.
+- Own three files alone on 6dc13f7c (before the dev page's commit): 3 files, 23 passed, 0 failed.
+- `node src/scenes/level/dev/muster-still.mjs --main 7e5612b0`: exit 0, the figures of row 1 above.
+- THE WHOLE npm test: NOT RUN.
+- Free disk: 1742 MB at 4:39 PM.
+
+### PICKS
+
+MEASURED, `node tools/picks.mjs` (work/PICKS.md put back by git checkout, not committed): 2,661 picks in 572 files;
+rows whose file lies under src/scenes/level/ or tests/scenes/level/: 237 in 34 files. (Rev 1's "254 in 45" was
+counted another way that I cannot show again: take this count.) New in this rev: muster-band.ts (4, in one header the
+tool counts as 1), bolt-paths.ts l.38 (a spent piece is over).
+
+### NOT DONE
+
+- THE SIX GUARDS of the row (Hazard.figures; the lead's 3:19 PM (1)): not built: the rules write no figures yet (the
+  role's maker's side), and whether every land with a stronger Warlord holds a walk of all three bodies is NOT READ yet.
+- THE BAND'S OWN PICTURE: the effects' painter's round.
+- A STILL OF THE GAME with a Muster Line: none: the role's maker's 6964392f is not on my tree; my look is a hand-laid row.
+- THE LANCE's band's near end under the horse (the effects' painter's ask of 3:13 PM): not looked at: his ee9a5b38
+  is not on my tree.
+- The effects' painter's bolt tail 0e00abdb reads my one shot item's boltPath and flown: not on my tree, not looked at.
+- THE WHOLE npm test: NOT RUN (the standing order).
+- Rev 1's rows stand as they were (the Fox's trail, the ash).
+
 ## T55, FIRST REV: agent/scene-t55 at 790a56646d80c6a090bf0eee7b91702d678a70fe (Dec 6, 2026, 3:59 PM MT by my clock)
 
 Branch scene-t55, pushed as agent/scene-t55. Under it: the taken scene-t54 3751345a (which holds 2533cafe, the cure
