@@ -34,9 +34,10 @@ it, to the px a L of the walls' own part (part.json, `size`).
 HOW LARGE: the rules' own. The block's body (its masonry in the rows BODY_ROWS of its height, without the loose
 clods at its foot and the stones on its top) is as wide as the solid the rules raise for it: the kit card
 S2's `Strike.across_L` (src/data/views.json, kitNumbers; src/sim/boss/skylord.ts l.184, `blockR`, half of it),
-read here and typed nowhere. THE GROUND PIVOT, the place the rules hold: FOOT_FLAT of that radius above the
-body's lowest row, as the small solids' (assets-src/floor-la1/solids.py, FOOT_FLAT: a PICK of that script). The
-heaps lie with their middle on the place.
+read here and typed nowhere. THE GROUND PIVOT, the place the rules hold: FOOT_UNDER of that radius above the
+body's lowest row as the take painted it (a PICK below: the block stands on its solid's lower edge). The
+heaps lie with their middle on the place. THE CRACK of the cracked chunk is made to read at the game's size by
+script (a PICK below: crack()).
 """
 import json, os, shutil, sys
 sys.dont_write_bytecode = True
@@ -58,7 +59,22 @@ BIG = 20000                 # px of the take: a joined part this large is a bloc
 LEAST = 60                  # px of the take: a joined part smaller than this is haze, not a stone
 REACH = 30                  # px of the take: how far past a block's box a loose stone at its foot may lie
 BODY_ROWS = (0.35, 0.8)     # the rows of a block's height its body's width is read in (under the top stone, over the loose stones)
-FOOT_FLAT = 0.5             # solids.py, FOOT_FLAT: the pivot lies this share of the radius above the body's lowest row
+# PICK (a look value of a WORKING picture; the thirty-seventh sheet, fault 7 and "THE PIVOT", my pick; the lead's mail
+# of Dec 5, 2026, 3:31 PM MT: "build on your picks meanwhile, none is refused"): THE BLOCK STANDS ON ITS SOLID'S LOWER
+# EDGE. The pivot lies FOOT_UNDER of the solid's radius above the body's lowest row as the take painted it (its lip
+# with it: where the take set the ground), so the picture's foot, its loose stones with it, lies just inside the
+# lower edge of the round the rules hold and a body that comes from below is stopped at what is seen. Until then the
+# pivot lay half the radius above that row (the small solids' FOOT_FLAT, assets-src/floor-la1/solids.py) and, the lip
+# cut, the lower third of the solid was bare ground (measured on the thirty-seventh sheet).
+FOOT_UNDER = 0.9
+# PICK (look values of a WORKING picture; the thirty-seventh sheet, fault 6, my pick, the same mail): THE CRACK READS
+# AT THE GAME'S SIZE. The take painted the crack a few px wide, which is less than a px of the pack. The crack is
+# found by setting the cracked chunk on the whole one (the take painted the same chunk twice): a px of the cracked
+# chunk is of the crack where it is darker by CRACK_DARKER of 255 or more than the darkest px of the whole chunk
+# within CRACK_SLACK px of it (so a joint both chunks have is none), in a joined part of CRACK_LEAST px or more. The
+# crack is closed over gaps of CRACK_CLOSE px, widened CRACK_WIDE px each way and its px multiplied by CRACK_SHADE.
+CRACK_SLACK, CRACK_DARKER, CRACK_LEAST = 2, 25, 100
+CRACK_CLOSE, CRACK_WIDE, CRACK_SHADE = 3, 5, 0.35
 STONE_SAT, STONE_LIGHT = 0.26, 110   # stone(): a px this little saturated and this light (of 255) is stone, not moss or earth
 # PICK (a look value of a WORKING picture; the lead's ruling of Dec 5, 2026, 9:02 AM MT: "so that a chunk of small grey
 # bricks does not burst into large cream stones", and "no second take for the colour alone"): THE HEAPS' STONE IS CAST
@@ -148,6 +164,26 @@ def masonry(a, lab, b):
     return body, freed, int(own.sum() - body.sum() - freed.sum())
 
 
+def crack(a, lab, whole, cracked):
+    """The crack of the chunk `cracked` (the PICK above), found against the chunk `whole`: a mask of the take, widened,
+    and how many px the take's own crack holds."""
+    def light(b):
+        c = a[b[1]:b[3], b[0]:b[2], :3].max(axis=2).astype(float)
+        c[lab[b[1]:b[3], b[0]:b[2]] != b[5]] = 255
+        return c
+    was, now = light(whole), light(cracked)
+    if was.shape != now.shape: was = np.asarray(Image.fromarray(was.astype(np.float32), 'F').resize((now.shape[1], now.shape[0]), Image.BILINEAR)).astype(float)
+    own = lab[cracked[1]:cracked[3], cracked[0]:cracked[2]] == cracked[5]
+    darker = own & (now < ndimage.minimum_filter(was, size=2 * CRACK_SLACK + 1) - CRACK_DARKER)
+    parts_of, n = ndimage.label(darker, structure=np.ones((3, 3), bool))
+    sizes = ndimage.sum(darker, parts_of, range(1, n + 1))
+    core = np.isin(parts_of, [i + 1 for i in range(n) if sizes[i] >= CRACK_LEAST])
+    wide = ndimage.binary_dilation(ndimage.binary_closing(core, iterations=CRACK_CLOSE), iterations=CRACK_WIDE) & own
+    mask = np.zeros(lab.shape, bool)
+    mask[cracked[1]:cracked[3], cracked[0]:cracked[2]] = wide
+    return mask, int(core.sum())
+
+
 def is_stone(a, part):
     """Whether a loose part is a stone and not a clod of earth: STONE_PART of its px or more neither earth nor dark."""
     hue, sat, light = tones(a[part])
@@ -214,6 +250,10 @@ def cut(px_per_l, across, write, said):
     blocks = sorted((b for b in upper if b[4] >= BIG), key=lambda b: b[0])
     assert len(blocks) == len(BLOCKS), f'the take holds {len(blocks)} chunks, not {len(BLOCKS)}'
     said['lip'] = {}
+    # THE CRACK, found on the take as painted; it is shaded on the cut piece alone, after the lip is told (the lip is
+    # told by the take's own colours), in memory: the take's file is never written.
+    cracked, crack_px = crack(a, lab, blocks[0], blocks[1])
+    said['crack'] = {'takePx': crack_px, 'widenedPx': int(cracked.sum()), 'shade': CRACK_SHADE}
     for name, b in zip(BLOCKS, blocks):
         own, freed, lip_px = masonry(a, lab, b)
         # THE BODY, THE SCALE AND THE PIVOT ARE READ ON THE TAKE'S OWN PART, ITS LIP WITH IT, as before the cut: the
@@ -233,12 +273,16 @@ def cut(px_per_l, across, write, said):
                 stones += 1; own |= lab == q[5]; x0, y0, x1, y1 = min(x0, q[0]), min(y0, q[1]), max(x1, q[2]), max(y1, q[3])
         piece = a[y0:y1, x0:x1].copy()
         piece[~own[y0:y1, x0:x1]] = 0
+        if name == BLOCKS[1]:
+            shaded = piece[..., :3].astype(float)
+            shaded[cracked[y0:y1, x0:x1]] *= CRACK_SHADE
+            piece[..., :3] = np.clip(np.round(shaded), 0, 255).astype(np.uint8)
         k = across * px_per_l / wide
         # Its lowest row: the lowest row in which the body is at least half its width wide (under it, loose stones).
         widths = body.sum(axis=1)
         low = int(np.flatnonzero(widths >= wide / 2)[-1]) + 1
         ax = m[0] + (cols[0] + cols[-1] + 1) / 2 - x0
-        ay = m[1] + low - FOOT_FLAT * (wide / 2) - y0
+        ay = m[1] + low - FOOT_UNDER * (wide / 2) - y0
         assert 0 <= ay < y1 - y0, 'the pivot lies in the picture'
         said['lip'][name] = {'cutPx': int(lip_px), 'looseStones': stones + ndimage.label(freed)[1], 'clodsCut': clods, 'earthShareLeft': earth_share(piece)}
         write(name, piece, k, (ax, ay), {'bodyPx': int(wide), 'bodyL': across, 'bodyRows': [int(h * BODY_ROWS[0]) + m[1] - y0, int(h * BODY_ROWS[1]) + m[1] - y0], 'lowRow': m[1] + low - y0, **stone(piece)}, TAKE)
@@ -289,7 +333,7 @@ def build(mk, ppl):
     make.py writes those words on the frames."""
     files, frames = {}, []
     across = across_l()
-    said = {'acrossL': across, 'footFlat': FOOT_FLAT, 'pieces': {}, 'sha256': {t: mk.sha(os.path.join(HERE, t)) for t in (TAKE, HEAP_TAKE)}}
+    said = {'acrossL': across, 'footUnder': FOOT_UNDER, 'pieces': {}, 'sha256': {t: mk.sha(os.path.join(HERE, t)) for t in (TAKE, HEAP_TAKE)}}
 
     def write(name, piece, k, anchor, more, take):
         name = name if name in BLOCKS else f'{GAME}{name}'
@@ -311,7 +355,7 @@ def main():
     folder = os.path.join(ROOT, out, PART)
     shutil.rmtree(folder, ignore_errors=True)
     os.makedirs(os.path.join(folder, 'original'))
-    frames, said = [], {'pxPerL': px_per_l, 'acrossL': across, 'footFlat': FOOT_FLAT, 'pieces': {}}
+    frames, said = [], {'pxPerL': px_per_l, 'acrossL': across, 'footUnder': FOOT_UNDER, 'pieces': {}}
 
     def write(name, piece, k, anchor, more, take):
         im = scaled(piece, k)
