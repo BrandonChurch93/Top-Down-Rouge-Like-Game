@@ -1,5 +1,19 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 6, 2026, 6:46 AM MT (clock read 6:45:07 AM before this was written): T52: THE WORD OF THE CLOSER CUT IN THE CROSSBOWMAN'S AND THE HERALD'S part.json
+
+`agent/knight-t52`, one commit over b3c8984a. Asked by the sheets builder at 6:38 AM MT on the lead's ruling to him of 6:26 AM MT (the regulars cut for the closer view in the order they are met, each only where the tool's peak stays under 300 MB; giants, bosses, the lord never). No take, no key moved.
+
+- THE WORD: `assets-src/body-la1-brigand-crossbowman/part.json` and `assets-src/body-la1-warhorn-herald/part.json`, `size`: `"closer": "field_zoom_start"`; one line a file and nothing else moved. The two `-tougher` say no word (not in the ruling's list; the sheets builder's pick, mailed to the lead, is that they stay at the pack's cut until the lead says).
+- IT PACKS NOTHING BY ITSELF on the round's tree: the sheets builder holds each part back by a row of his `pipeline/art/held.json` (`closer_waits`) and takes it off on a sha of his where the peak reads the room. STATED by him (a dry build of 6:10 AM): loaded bytes more than today, Crossbowman 761,856, Herald 1,081,344.
+- THE TEST, red first (1 of 3): `tests/world/rider/closer-regulars.test.ts`: the word, the source holds the pixels the cut asks, the two tougher say none. It holds no clause on the built pack (the holding row is his).
+- MEASURED on this tree, alone, after `node pipeline/art/pack.mjs` (3 min 29 s; my tree holds no holding row): both parts cut at 131.379261 px a L (the pack 98.534446); la1 192,398,480 B of picture memory once loaded (190,645,392 B before the word on this branch: 1,753,088 B more by my lay, not the sheets builder's). tests/world/rider with sheets/items, sheets/close, bodies/big/prepared, bodies/lord, tools/marks and the three tests of tests/world/bodies that name the two folders (two-lines, keys, outline-judge): 40 files, 515 passed, 0 failed, 20 skipped (all 20 in tests/world/bodies/keys.test.ts, its own `skipIf` by the kind of body), 30.78 s; `npx tsc --noEmit` clean; `npm run build` exit 0. The whole npm test: NOT RUN. `public/assets/` and `packs.json` are not committed here.
+- ON THE HEADS OF T51 (the lead's orders): trial/t51 586bae19 (tree c0162015): the knight stands right, iPad 131.38 px a L = 1.00 of his cut, upright phone 128.59 = 0.98; tests/world/rider 31 files, 279 passed. The health bar under him: drawn at 0.61 of its cut on the iPad (the fill 86 by 10 px of 142 by 17), not enlarged; my earlier word that it is softer than he is was corrected to the lead (its thin gold rim alone, slight). trial/t51c ebe45feb (tree d01f2a86): tests/world/rider 31 files, 279 passed, 0 failed, 0 skipped; said at 6:39 AM, after the lead's 6:35 line.
+- NOT LOOKED AT: the two regulars in the game at the closer cut (no still made: the word alone was asked; the sheets builder's sha carries its sheet before beside after). NAMED AGAIN: the regular Herald under the outline judge's gate at the closer view (Phase 3 look list); the bake of my four folders NOT DONE.
+- PICKS: none. TAKES: none this session. Free disk 2.7G.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
 ## Dec 6, 2026, 5:00 AM MT (clock read 4:59:42 AM before this was written): T52: VANE, THE PIKES' TELL 2 CUT SMALLER BY CODE BY ITS BODY'S FACTOR
 
 `agent/knight-t52`, a child of the T51 hand-in d4409d1b (nothing merged into that sha). No take. The lead, 4:23 AM MT, on my pick of the T51 hand-in: `yes, cut by code by its body's factor in T52`. `public/assets/` and `packs.json` are not committed here.
