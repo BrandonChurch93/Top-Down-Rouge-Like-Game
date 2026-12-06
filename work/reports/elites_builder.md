@@ -2,6 +2,16 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## The Chime Caller's thread: where the two places are read, mailed to the effects painter (Dec 6, 2026, 5:08 AM MT); no code changed, no new field of the contract needed
+
+By the lead's ruling of 5:06 AM (ENEMIES-elites.md l.541 is the effects painter's row, Phase 3 look list; I change nothing). Mailed to /root/effects_painter, low, 5:08 AM:
+- the staff is a body of state.enemies with form 'part' (contract 3A3), owner 'enemies', body 'enemy_la8_chime_caller', `parent` the Caller's id, `pos` the staff's foot; made by src/sim/enemies/elites/play.ts plant() on the tell's first tick and never moved.
+- the Caller is the Enemy whose id is that `parent` (form 'namedElite'), her `pos` her place.
+- the staff leaves by Host.escape at the card's recovery or at her death; broken, the Caller sends enemyBeat 'staffBroken'.
+- READ on the trial's head 586bae19: the scene reads Enemy.parent already (src/scenes/level/model.ts l.3103, bodies.ts l.523).
+- MEASURED by a scratch probe on one kept ride (LA8.2, ipad, step 5699): part id 287, parent 283, the two 1.80 L apart, targetable true in the tell. She is the one card of mine with a `prop` (cards.ts, one line).
+NOT RUN: any test for this block.
+
 ## T51's first head, my folder's tests on it: green (Dec 6, 2026, 5:04 AM MT); no code of mine changed, no rev
 
 Asked by the lead at 4:58 AM. Head origin trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d, tree c01620155e5d6e0cff38b903f608abf34ac85bcb (MEASURED by git rev-parse), laid detached in my own clone (no new clone), then my branch laid back. My T51 hand-in 59e286af is an ancestor of it and my folder's files on it are those of 59e286af (git diff, 0 lines). Each run alone, 4:58 to 5:04 AM.
