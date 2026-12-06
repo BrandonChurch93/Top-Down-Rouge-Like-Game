@@ -3,6 +3,81 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AI: T51, THE STORED RIDES RECORDED ANEW ONCE ON THE FIRST HEAD OF THE TRIAL (586bae19); ONE TEST NAMED RED (Dec 6, 2026, 5:26 AM MT)
+
+Sha (a) of two (the lead's ruling of 5:07 AM): the recording. Sha (b), the table bots/out/LA1.1.md made anew,
+follows over it. The head: origin trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d, tree
+c01620155e5d6e0cff38b903f608abf34ac85bcb; it holds my T51 hand-in c0b41816 (git merge-base --is-ancestor).
+This commit holds the four files of replays/, replays/README.md and this report, and nothing else.
+src/data/MANIFEST.json does not move by this commit (the head moved it: 3a1bf365).
+
+### THE ONE RED, NAMED: tests/bots/table-data.test.ts, on the head itself
+
+`bots/out/LA1.1.md names the data set of the tree it is committed in`: the table names dda77d72, the tree's
+data set is 7cfd53ae (the data's hand-in 3a1bf365). It is red on 586bae19 before any change of mine and stays
+red in this commit; only the sixty rides cure it (row O1370). Told to the lead at 5:07 AM; he ruled two shas
+and took back his leave for the table to stay a round ("I land nothing with a red test"). Sha (b) turns it
+green.
+
+### What was run, in this order (MEASURED)
+
+- THE WATCH, alone, 5:02:31 to 5:04:35 AM: the four lines of replays/README.md, each in a scratch folder of its
+  own (out/work/t51/watch4/), four recorders abreast: all four exit 0, every line holds its end. Seed 3 of the
+  bare rider still dies before the first boss's warning (tick 18,000), now at tick 9,238. No seed was moved.
+- THE RECORD, ONCE: `node bots/run.mjs --record replays`, 5:04:43 to 5:08:26 AM (223 s), exit 0: "4 of 4
+  replays recorded into replays/", data 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57,
+  build 586bae192.
+- THE PROOF: `node tools/replay.mjs --twice --all-rates --json /tmp/t51/rp.json` on the four files, 5:08:26 to
+  5:17:09 AM (523 s), exit 0: "PASS 4 of 4 replays equal at every checkpoint and at the end, and at 30, 60, 120
+  pictures a second".
+- NOT ALONE, said: from 5:06:23 AM the sixty rides of the table (one process, `node bots/run.mjs --level LA1.1
+  --seeds 20 --out bots/out/LA1.1.md`) rode beside the last two minutes of the record and beside the whole
+  proof. None of the three reads a clock, and the machine has four cores. The table is not in this commit.
+- THE TESTS, ALONE: the sixty rides were held still (SIGSTOP, 5:17:09 AM) from the first moment of the vitest
+  call to the end of the build (continued 5:26:21 AM); nothing else ran.
+  `npx vitest run tests/bots tests/capture/players-ride.test.ts tests/ui/ride-list.test.ts
+  tests/ui/words-made.test.ts tests/sim/integration/stored-rides.test.ts tests/sim/director/walls-ride.test.ts`,
+  5:17:09 to 5:25:40 AM (511 s), exit 1: 31 files, 29 passed, 2 failed; 391 tests, 384 passed, 7 failed, 0 skipped.
+  THE SEVEN: (1) tests/bots/table-data.test.ts, the one named above. (2) SIX of tests/capture/players-ride.test.ts,
+  all "judged/la1-1-none-seed-2026120N-<window>.json passes the guard, played whole": each judged ride is
+  refused, "This replay was made on the data set dda77d72...; the data set here is 7cfd53ae... It is refused and
+  not played." They are the capture builder's files, not mine (the judged rides are his to record), red on the
+  head by the data set's move like the table; the other 16 tests of that file pass, my four rides among them.
+  tests/ui/ride-list.test.ts 20 of 20, tests/ui/words-made.test.ts 4 of 4,
+  tests/sim/integration/stored-rides.test.ts 2 of 2, tests/sim/director/walls-ride.test.ts 5 of 5; of tests/bots
+  every file but table-data passes (26 files, 338 tests, 337 passed).
+- `npx tsc --noEmit -p .`: 5:25:40 to 5:25:57 AM, exit 0.
+- `npm run build`: 5:25:57 to 5:26:21 AM, exit 0; 0 paths that are not relative, 0 outside addresses that could be loaded.
+- NOT RUN: the whole npm test (the lead's ruling of 3:36 AM, and the trial runs it); `node bots/run.mjs
+  --check` (it is the sixty rides themselves: sha (b)); `node tools/determinism.mjs --replays-only`;
+  `node tools/picks.mjs --check`.
+
+### The four rides, against those of main 06f459f6 (recorded on b3531f06, T50)
+
+| File | Rider, seed | Steps, was | Steps, now | End, was | End, now | First input that differs |
+| --- | --- | --- | --- | --- | --- | --- |
+| la1-1-none-seed-0.json | none, 0 | 41,833 | 41,859 | clear at tick 41,063 | clear at tick 41,109 | the 1,170th of 5,707 |
+| la1-1-all-seed-0.json | all, 0 | 39,190 | 39,137 | clear at tick 38,239 | clear at tick 38,206 | the 507th of 5,986 |
+| la1-1-death.json | none, 3 | 12,422 | 9,458 | death at tick 12,121 | death at tick 9,238 | the 415th of 1,861 |
+| la1-1-death-revive.json | none, 3, the Revive | 13,974 | 11,069 | death at tick 12,893, 1 rise | death at tick 10,028, 1 rise | the 417th of 1,867 |
+
+All four moved: the data set's hash, the build, the inputs, the steps, the checkpoints and the end (MEASURED:
+a comparison of each file with `git show 586bae19:replays/<file>`). No ride changed the way it ends, and no
+line of replays/README.md changed its seed or what it proves.
+
+BY WHOSE CHANGE (STATED, not parted by a run of mine): the enemies' rule 6 of addendum 036 (9a23aed0: the Pack
+Flanker's sides and the director's arc read the way forward) moves the rides by itself, by the enemies
+builder's own measure of 3:53 AM on his sha (la1-1-death: 13 of 43 checkpoints equal, the end not equal); the
+data set's move (3a1bf365: src/data/settings.json, text.json and their provenance) moves every file's
+dataHash by itself. The weapons' show (8e8d1d9c), the boss roles' row 4 (eb0af9a3) and the Rune Stones' box
+(024496d9) are in the head too: whether any of them moves a ride of LA1.1 is UNKNOWN. The riders' own code
+(bots/) is that of c0b41816 and moves nothing.
+
+### Disk
+
+707 MB free after the head's checkout (its blobs took 591 MB), said to the lead at 5:02 AM; his line for this
+run is 400 MB. 709 MB free at 5:26 AM (MEASURED, df).
+
 ## RIDERS-AH: T51 HAND-IN, THE ONE SHA: RIDERS-AG WITH lane-ride BACK TO ITS STRICT EXPECTS AND SEED 4 IN THE PLACE OF SEED 3 (Dec 6, 2026, 4:03 AM MT)
 
 This sha takes the place of 9535b475 (RIDERS-AG below), WITHDRAWN at 3:57 AM: that one held a weakened expect
