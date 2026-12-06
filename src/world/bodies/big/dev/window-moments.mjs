@@ -83,6 +83,7 @@ const BODIES = {
   draugr: { part: 'body-la5-giant-frost-draugr', elite: false, said: 'Giant Frost Draugr' },
   stalker: { part: 'body-la5-giant-snow-stalker', elite: false, said: 'Giant Snow Stalker' },
   glacialRam: { part: 'body-la5-giant-glacial-ram', elite: false, said: 'Giant Glacial Ram' },
+  warchief: { part: 'body-la1-skull-banner-warchief', elite: false, said: 'Skull-Banner Warchief' },
 };
 for (const b of Object.values(BODIES)) { b.look = KEYS[b.part].look; b.top = TOPS[b.part]; b.L = JSON.parse(readFileSync(at(`assets-src/${b.part}/part.json`), 'utf8')).size.L; }
 /**
@@ -126,6 +127,13 @@ const MOMENTS = [
     // a hit that lands while the fight rests or walks up: there alone the flinch's own keys show (big.ts, poseAt)
     { words: `${word} giant flinch`, body, hit: true, phases: ['rest', 'approach'] },
   ]),
+  // the Skull-Banner Warchief at play (LA1.6, 8, 9 and 10 hold his fight; --level): a tell of each attack of his loop
+  // as the rules name them (src/sim/boss/warlord.ts, WarlordAttack), the Reave's strike, and the standard's raising
+  { words: 'Warchief War Call tell', body: 'warchief', attack: 'call', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief Roar tell', body: 'warchief', attack: 'roar', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief Reave tell', body: 'warchief', attack: 'reave', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief Reave strike', body: 'warchief', attack: 'reave', phase: 'strike', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief raises the standard', body: 'warchief', attack: null, phase: 'raise', loop: (n) => true, loopWords: 'any loop' },
 ].filter((m) => (a.hits !== undefined || !m.hit) && (typeof a.moments !== 'string' || a.moments.split(',').some((w) => m.words.includes(w.trim()))));
 if (MOMENTS.length === 0) { console.error(`window moments: no moment holds one of "${a.moments}"${a.hits === undefined ? ' (the hits are made with --hits)' : ''}`); process.exit(1); }
 /** The words of the player's `flashing` a hit is drawn under, the setting's start first (tools/view.mjs draws under it where no word is given). */
@@ -250,7 +258,8 @@ try {
             if (bag && bag.st === (m.hand ?? 'tell') && cardName(m.body, bag.card) === m.card) tell = { until: bag.until, said: `${m.hand ?? 'tell'} of ${m.card} (card ${bag.card})` };
           } else if (own && st.boss.stage === 'fight') {
             loops[m.body] = Math.max(loops[m.body] ?? 0, own.loop ?? 0);
-            if (own.phase === 'tell' && (m.attack === null || own.attack === m.attack) && m.loop(own.loop ?? 0)) tell = { until: own.until, said: `tell of ${own.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
+            // a moment that names a phase of the fight is taken in that phase; a tell where none is named
+            if (own.phase === (m.phase ?? 'tell') && (m.attack === null || own.attack === m.attack) && m.loop(own.loop ?? 0)) tell = { until: own.until, said: `${m.phase ?? 'tell'} of ${own.attack === '' ? 'no attack' : own.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
           }
           const key = `${m.words}\n${e.id}`;
           if (tell === null) { tells.delete(key); continue; }
