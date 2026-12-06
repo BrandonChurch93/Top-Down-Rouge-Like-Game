@@ -45,6 +45,16 @@ const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
  */
 export const STAND_INS: readonly SceneStandIn[] = /* @__PURE__ */ (() => [...OF_EVERY_LEVEL, ...LAND_STAND_INS])();
 
+/** The word a fallback's line says in what ends it. */
+export const FALLBACK_WORD = 'FALLBACK';
+
+/**
+ * The stand-ins that are FALLBACKS, by id, a line an id for a reader of this file (the register's state
+ * `fallback`, pipeline/parts.mjs, STATES): empty until the test holds one.
+ */
+export const FALLBACKS: readonly string[] = [
+];
+
 /** The list as the text of STAND-INS.md, which the lead carries into parts/PARTS.json. */
 export function standInsMarkdown(): string {
   const lines = [
