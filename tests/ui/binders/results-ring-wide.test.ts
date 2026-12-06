@@ -37,6 +37,8 @@ const SCREEN = 'defeat';
 const RING = 'defeat_boss_ring';
 /** The moment of a defeat outside one: the form of the rows and of the two boxes (src/ui/flow.ts). */
 const ROWS_FORM = 'defeat_standard';
+/** The family whose lists the rule of the sum lays (src/ui/binders/results.ts, `sumOutside`). */
+const SIDEWAYS = 'sideways_phone';
 const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
@@ -217,7 +219,10 @@ describe('Defeat inside a ring: the two boxes at the widths of a defeat outside 
   });
 
   it('CONTROL: a file of the ring that composes a window about a part of its two boxes keeps the left edge and the width of every part of its two boxes', () => {
-    const closed = all.filter((l) => !composesNoWindow(l.file));
+    // The sideways phone's two boxes are laid anew by the rule of the sum (the lead's row of Dec 6, 2026, 8:51 AM MT:
+    // "on every window the sum plate stands outside what scrolls"; tests/ui/binders/results-sum-in-view.test.ts
+    // holds them): the control is the three other families.
+    const closed = all.filter((l) => !composesNoWindow(l.file) && l.file.shape !== SIDEWAYS);
     expect(closed.length).toBeGreaterThan(0);
     const faults: string[] = [];
     let held = 0;

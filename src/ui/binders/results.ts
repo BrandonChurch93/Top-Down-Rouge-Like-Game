@@ -682,7 +682,7 @@ function fadeAtFoot(home: LayoutElement[], pane: LayoutElement, file: Pick<Layou
  * them and do not scroll, as at the smaller sizes. NOT BUILT: a file where they leave no room for the sum (the
  * sideways phone, the largest Text size, a weapon revealed) stays as composed.
  */
-function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape'>): void {
+function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
   const pane = elements.find((el) => isWindow(el) && el.box !== undefined && kids(el).some((k) => SUM_BLOCK.test(k.name)));
   if (pane?.box === undefined) return;
   const list = kids(pane).filter((k) => k.box !== undefined);
@@ -739,15 +739,20 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape'>):
   strip.box = [toHalf((wide - strip.box![W]!) / HALF), strip.box![Y]!, strip.box![W]!, strip.box![H]!];
   lines.box = [lineInset, lines.box![Y]!, lines.box![W]! + more, lines.box![H]!];
   for (const k of kids(lines)) if (isAmount(k) && k.box !== undefined) k.box = [k.box[X]! + more, k.box[Y]!, k.box[W]!, k.box[H]!];
+  // A list narrower than the lines were: the words of a line give the amounts their way, as far as the list is narrower.
+  const gave = more < 0 ? kids(lines).filter((k) => isLine(k) && k.box !== undefined) : [];
+  for (const k of gave) k.box = [k.box![X]!, k.box![Y]!, k.box![W]! + more, k.box![H]!];
   const down = footOf(lines) + under + under - Math.min(...right.map((k) => k.box![Y]!));
   for (const k of right) k.box = [k.box![X]! - from, k.box![Y]! + down, k.box![W]!, k.box![H]!];
   pane.box = [px + from, top, pane.box[W]! - from, room];
   pane.children = [strip, lines, ...right];
   home.splice(home.indexOf(pane), 0, ...across, box, sum);
+  // Words that gave way and now ask another line: the row grows, what stands under it moves down.
+  if (gave.length > 0) growOwnWords(elements, file, (el) => gave.includes(el));
 }
 
 /** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest on the sideways phone (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
-function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape'>): void {
+function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
   sumOutside(elements, file);
   const homes = [elements, ...[...each(elements)].map(kids)];
   for (const pane of [...each(elements)].filter((el) => isWindow(el) && el.box !== undefined)) {
