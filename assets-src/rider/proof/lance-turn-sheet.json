@@ -1,0 +1,770 @@
+{
+ "zoomRow": 0.75,
+ "tree": "eac85bd2 (this branch's parent; it holds the T50 hand-in 25d46fd4) with the scene's 6161514b (agent/scene-cap: the blade's item) and the marks painter's e2cf0d99 (agent/world-marks-facing: the blade's painter) merged on this machine, never pushed; the cut of T50 itself (b309c989) was not on origin when the stills were made",
+ "lance": {
+  "lineDeg": -6.57,
+  "buttUnderLinePx": 5.9,
+  "lengthPx": 1114,
+  "gripFromButtPx": 296.8,
+  "filledPx": [
+   79,
+   537
+  ],
+  "fromPx": [
+   542,
+   744
+  ]
+ },
+ "knight": {
+  "takeToKey": 0.9972,
+  "keyHelmTopY": 147,
+  "keyFootY": 872,
+  "takeHelmTopY": 140,
+  "takeFootY": 867,
+  "fistOnKey": [
+   388.9,
+   461.1
+  ]
+ },
+ "pieces": {
+  "packPxPerL": 98.534446,
+  "today": {
+   "rider/edge-knight": [
+    130,
+    63
+   ],
+   "rider/knight": [
+    130,
+    95
+   ],
+   "rider/rim-knight": [
+    125,
+    88
+   ]
+  },
+  "pxToday": 31540,
+  "knightWithoutLancePx": [
+   49,
+   96
+  ],
+  "lancePx": [
+   119,
+   9
+  ],
+  "edgeRoomPx": 5,
+  "pxThen": 21570,
+  "bytesToday": 126160,
+  "bytesThen": 86280
+ },
+ "windows": {
+  "wide": {
+   "floors": [
+    {
+     "floor": "the palest floor",
+     "ways": {
+      "up": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14113,
+        "bFromA": 9060
+       },
+       "turnedTipL": [
+        0.022,
+        -1.739
+       ],
+       "aimAtTodayL": [
+        0.0,
+        -1.872
+       ],
+       "tipFromAimAtL": 0.134
+      },
+      "up-right": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14108,
+        "bFromA": 9358
+       },
+       "turnedTipL": [
+        0.647,
+        -1.48
+       ],
+       "aimAtTodayL": [
+        0.661,
+        -1.598
+       ],
+       "tipFromAimAtL": 0.119
+      },
+      "down-right": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14113,
+        "bFromA": 9217
+       },
+       "turnedTipL": [
+        0.647,
+        -0.23
+       ],
+       "aimAtTodayL": [
+        0.661,
+        -0.277
+       ],
+       "tipFromAimAtL": 0.048
+      },
+      "down": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14113,
+        "bFromA": 8917
+       },
+       "turnedTipL": [
+        0.022,
+        0.028
+       ],
+       "aimAtTodayL": [
+        0.0,
+        -0.003
+       ],
+       "tipFromAimAtL": 0.038
+      },
+      "down-left": {
+       "facing": -1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14091,
+        "bFromA": 10886
+       },
+       "turnedTipL": [
+        -0.647,
+        -0.23
+       ],
+       "aimAtTodayL": [
+        -0.661,
+        -0.277
+       ],
+       "tipFromAimAtL": 0.048
+      },
+      "up-left": {
+       "facing": -1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14086,
+        "bFromA": 11118
+       },
+       "turnedTipL": [
+        -0.647,
+        -1.48
+       ],
+       "aimAtTodayL": [
+        -0.661,
+        -1.598
+       ],
+       "tipFromAimAtL": 0.119
+      }
+     },
+     "thePaintedKnightByThisLay": {
+      "pixelsOfTheCut": 96466,
+      "pixelsThatDiffer": 7897,
+      "meanLevels": 1.88
+     },
+     "meanLuma": 130.1
+    },
+    {
+     "floor": "the darkest floor",
+     "ways": {
+      "up": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14035,
+        "bFromA": 9155
+       },
+       "turnedTipL": [
+        0.022,
+        -1.739
+       ],
+       "aimAtTodayL": [
+        0.0,
+        -1.872
+       ],
+       "tipFromAimAtL": 0.134
+      },
+      "up-right": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14031,
+        "bFromA": 9453
+       },
+       "turnedTipL": [
+        0.647,
+        -1.48
+       ],
+       "aimAtTodayL": [
+        0.661,
+        -1.598
+       ],
+       "tipFromAimAtL": 0.119
+      },
+      "down-right": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14035,
+        "bFromA": 9313
+       },
+       "turnedTipL": [
+        0.647,
+        -0.23
+       ],
+       "aimAtTodayL": [
+        0.661,
+        -0.277
+       ],
+       "tipFromAimAtL": 0.048
+      },
+      "down": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14035,
+        "bFromA": 9005
+       },
+       "turnedTipL": [
+        0.022,
+        0.028
+       ],
+       "aimAtTodayL": [
+        0.0,
+        -0.003
+       ],
+       "tipFromAimAtL": 0.038
+      },
+      "down-left": {
+       "facing": -1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14042,
+        "bFromA": 10885
+       },
+       "turnedTipL": [
+        -0.647,
+        -0.23
+       ],
+       "aimAtTodayL": [
+        -0.661,
+        -0.277
+       ],
+       "tipFromAimAtL": 0.048
+      },
+      "up-left": {
+       "facing": -1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 106.67,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 14039,
+        "bFromA": 11120
+       },
+       "turnedTipL": [
+        -0.647,
+        -1.48
+       ],
+       "aimAtTodayL": [
+        -0.661,
+        -1.598
+       ],
+       "tipFromAimAtL": 0.119
+      }
+     },
+     "thePaintedKnightByThisLay": {
+      "pixelsOfTheCut": 96119,
+      "pixelsThatDiffer": 8122,
+      "meanLevels": 1.95
+     },
+     "meanLuma": 120.4
+    }
+   ]
+  },
+  "phoneUpright": {
+   "floors": [
+    {
+     "floor": "the palest floor",
+     "ways": {
+      "up": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20473,
+        "bFromA": 13531
+       },
+       "turnedTipL": [
+        0.022,
+        -1.739
+       ],
+       "aimAtTodayL": [
+        0.0,
+        -1.872
+       ],
+       "tipFromAimAtL": 0.134
+      },
+      "up-right": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20464,
+        "bFromA": 13954
+       },
+       "turnedTipL": [
+        0.647,
+        -1.48
+       ],
+       "aimAtTodayL": [
+        0.661,
+        -1.598
+       ],
+       "tipFromAimAtL": 0.119
+      },
+      "down-right": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20473,
+        "bFromA": 13751
+       },
+       "turnedTipL": [
+        0.647,
+        -0.23
+       ],
+       "aimAtTodayL": [
+        0.661,
+        -0.277
+       ],
+       "tipFromAimAtL": 0.048
+      },
+      "down": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20473,
+        "bFromA": 13306
+       },
+       "turnedTipL": [
+        0.022,
+        0.028
+       ],
+       "aimAtTodayL": [
+        0.0,
+        -0.003
+       ],
+       "tipFromAimAtL": 0.038
+      },
+      "down-left": {
+       "facing": -1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20475,
+        "bFromA": 15743
+       },
+       "turnedTipL": [
+        -0.647,
+        -0.23
+       ],
+       "aimAtTodayL": [
+        -0.661,
+        -0.277
+       ],
+       "tipFromAimAtL": 0.048
+      },
+      "up-left": {
+       "facing": -1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20467,
+        "bFromA": 16064
+       },
+       "turnedTipL": [
+        -0.647,
+        -1.48
+       ],
+       "aimAtTodayL": [
+        -0.661,
+        -1.598
+       ],
+       "tipFromAimAtL": 0.119
+      }
+     },
+     "thePaintedKnightByThisLay": {
+      "pixelsOfTheCut": 139612,
+      "pixelsThatDiffer": 12005,
+      "meanLevels": 2.01
+     },
+     "meanLuma": 127.2
+    },
+    {
+     "floor": "the darkest floor",
+     "ways": {
+      "up": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20368,
+        "bFromA": 13120
+       },
+       "turnedTipL": [
+        0.022,
+        -1.739
+       ],
+       "aimAtTodayL": [
+        0.0,
+        -1.872
+       ],
+       "tipFromAimAtL": 0.134
+      },
+      "up-right": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20363,
+        "bFromA": 13559
+       },
+       "turnedTipL": [
+        0.647,
+        -1.48
+       ],
+       "aimAtTodayL": [
+        0.661,
+        -1.598
+       ],
+       "tipFromAimAtL": 0.119
+      },
+      "down-right": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20368,
+        "bFromA": 13328
+       },
+       "turnedTipL": [
+        0.647,
+        -0.23
+       ],
+       "aimAtTodayL": [
+        0.661,
+        -0.277
+       ],
+       "tipFromAimAtL": 0.048
+      },
+      "down": {
+       "facing": 1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20368,
+        "bFromA": 12921
+       },
+       "turnedTipL": [
+        0.022,
+        0.028
+       ],
+       "aimAtTodayL": [
+        0.0,
+        -0.003
+       ],
+       "tipFromAimAtL": 0.038
+      },
+      "down-left": {
+       "facing": -1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20385,
+        "bFromA": 15493
+       },
+       "turnedTipL": [
+        -0.647,
+        -0.23
+       ],
+       "aimAtTodayL": [
+        -0.661,
+        -0.277
+       ],
+       "tipFromAimAtL": 0.048
+      },
+      "up-left": {
+       "facing": -1,
+       "keys": {
+        "state": "gallop-1",
+        "mane": "mane-1",
+        "tail": "tail-2",
+        "cape": "cape-1",
+        "tailRot": 0,
+        "capeRot": 0
+       },
+       "pxPerL": 128.59,
+       "pixelsThatDiffer": {
+        "aFromBladeAlone": 20378,
+        "bFromA": 15821
+       },
+       "turnedTipL": [
+        -0.647,
+        -1.48
+       ],
+       "aimAtTodayL": [
+        -0.661,
+        -1.598
+       ],
+       "tipFromAimAtL": 0.119
+      }
+     },
+     "thePaintedKnightByThisLay": {
+      "pixelsOfTheCut": 139612,
+      "pixelsThatDiffer": 11523,
+      "meanLevels": 1.86
+     },
+     "meanLuma": 121.6
+    }
+   ]
+  }
+ },
+ "cost": {
+  "table": {
+   "gallop": 6,
+   "halt": 2,
+   "rear": 2,
+   "mane": 3,
+   "tail": 3,
+   "knight": 1,
+   "cape": 3,
+   "capeHang": 3,
+   "fall": 2
+  },
+  "painted": 25,
+  "made": {
+   "edge": 25,
+   "rim": 25,
+   "frost": 30,
+   "frostFlash": 30
+  },
+  "frames": 135,
+  "px": 443050,
+  "bytes": 1772200,
+  "packPxPerL": 98.534446,
+  "commonSheets": [
+   [
+    2048,
+    1608
+   ]
+  ],
+  "commonBytes": 13172736
+ },
+ "sheets": [
+  [
+   "Dusk Knight - The lance that turns, computer, 100 percent, the palest and the darkest floor - 1956x2073.jpg",
+   1493380
+  ],
+  [
+   "Dusk Knight - The lance that turns, computer, 300 percent, the palest floor - 3604x2331.jpg",
+   1999766
+  ],
+  [
+   "Dusk Knight - The lance that turns, computer, 300 percent, the darkest floor - 3592x2331.jpg",
+   1977229
+  ],
+  [
+   "Dusk Knight - The lance that turns, upright phone, 100 percent, the palest and the darkest floor - 2292x2319.jpg",
+   1783274
+  ],
+  [
+   "Dusk Knight - The lance that turns, upright phone, 300 percent, the palest floor - 4276x2738.jpg",
+   2533521
+  ],
+  [
+   "Dusk Knight - The lance that turns, upright phone, 300 percent, the darkest floor - 4276x2738.jpg",
+   2496237
+  ]
+ ]
+}
