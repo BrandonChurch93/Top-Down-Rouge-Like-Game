@@ -30,7 +30,7 @@ const RING = 'defeat_boss_ring';
 const REVEALED = /weapon_revealed$/;
 const ROWS_FORM = 'defeat_standard';
 const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
-const [, , UPRIGHT, SIDEWAYS] = FAMILIES;
+const [, , UPRIGHT] = FAMILIES;
 /** The time every weapon is held and the step between two totals, the test's own. */
 const TEN = '0123456789'.length;
 const HELD_S = TEN * TEN * TEN;
@@ -126,12 +126,17 @@ describe('the lists of Victory and of Defeat where they scroll', () => {
     expect(faults).toEqual(NOT_BUILT);
   }, G2_READS_FILES_MS);
 
-  it('NO ROW CUT THROUGH ITS WORDS at rest: on the sideways phone what scrolls rests on whole rows at its start and at its end', () => {
+  // In every window (the lead's word of Dec 6, 2026, 4:12 PM MT, on two rows of reader 6: "by my rule of 8:50 AM
+  // (what scrolls rests on whole rows) [...] on the upright phone the fold of the scrolling list cuts the gold
+  // total through its figures [...]; at Text 100 a damage row cut"), not on the sideways phone alone.
+  it('NO ROW CUT THROUGH ITS WORDS at rest: in every window what scrolls rests on whole rows at its start and at its end', () => {
     const faults: string[] = [];
     let [files, windows] = [0, 0];
+    const families = new Set<string>();
     for (const b of bound()) {
-      if (b.family !== SIDEWAYS || NOT_BUILT.includes(b.at)) continue;
+      if (NOT_BUILT.includes(b.at)) continue;
       files++;
+      if (b.composed.scrolls.length > 0) families.add(b.family);
       for (const s of b.composed.scrolls) {
         const pane = paneOf(b, s.name);
         windows++;
@@ -143,8 +148,10 @@ describe('the lists of Victory and of Defeat where they scroll', () => {
         }
       }
     }
-    console.log(`no row cut at rest: ${files} files of the sideways phone, ${windows} windows that scroll, ${faults.length} rows cut`);
+    console.log(`no row cut at rest: ${files} files, ${windows} windows that scroll in ${families.size} families, ${faults.length} rows cut`);
     expect(windows).toBeGreaterThan(0);
+    // A list scrolls in every window: the computer, the iPad and both phones.
+    expect([...families].sort()).toEqual([...FAMILIES].sort());
     expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 
