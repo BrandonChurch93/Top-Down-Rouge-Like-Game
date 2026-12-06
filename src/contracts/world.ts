@@ -712,6 +712,24 @@ export interface WorldItem {
    */
   readonly gates?: readonly { readonly dir: number; readonly open: boolean }[] | undefined;
   /**
+   * kind arenaWall alone (the lead's loan of Dec 6, 2026, 4:16 PM MT, asked by the floors' builder for the
+   * ring wall; his ruling of 12:49 AM MT, its row (c): "a solid that cannot break keeps its place"): the
+   * standing solids of the map that cannot break (a pillar, a stone, a wall of the map); never one a lord's
+   * ring cleared, never a raised barrier. With it the wall's painter leaves the wall's pieces off their
+   * feet. Each is the five numbers of the item of that solid in the same picture (kind solid): `x`, `y` its
+   * middle, `size` its radius, `x2`, `y2` its half spine (0, 0: round), in L on the state's ground.
+   * At least every one whose foot reaches the band of the wall: from BossRing.r to that and
+   * boss_arena_band_L, measured from the ring's centre, the item's own `x`, `y`. The scene may list more:
+   * a painter asks each whether it reaches. Written by the scene; a reader reads the list and never keeps
+   * or writes it. Absent or empty: the wall as before the word.
+   * PICK (the lead's word of 4:16 PM MT, "whose foot reaches the band"; game-plan/BALANCE-feel.md l.132
+   * names the band and no solid on it): a solid reaches the band where any part of its body on the ground,
+   * the capsule of its spine and its radius (src/sim/contract/solids.ts, solidCapsule), lies between the
+   * two reaches, as the field reads a prop's foot (src/sim/field/index.ts, THE BAND OF A RING IS CLEAR).
+   * To undo: the scene's fill alone, since it may list more.
+   */
+  readonly solids?: readonly { readonly x: number; readonly y: number; readonly size: number; readonly x2: number; readonly y2: number }[] | undefined;
+  /**
    * kind shot (the lead's yes of Dec 5, 2026, 11:11 AM MT; the effects' painter's ask by the mapper's row
    * O1398): the bow's mouth, the place the missile left its maker, in L. With it `angle` says the
    * missile's way (in radians as a sector's `dir`; the way of its last step where it stands for a tick) and
