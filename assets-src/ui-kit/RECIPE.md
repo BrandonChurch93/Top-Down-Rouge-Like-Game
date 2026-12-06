@@ -1605,6 +1605,14 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 56: LEVEL UP ON THE TWO PHONES, THE CLEAN SHEET FOR BRANDON AND ONE CELL FOR THE LEAD; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+- WHAT: `proof_levelup_clean.py` (new) and a `ruled` way of `proof_levelup_toolpop.py`. `make` writes out/work/levelup/clean_lay.json and clean_record.json from the hand of KIT 52 (Greatsword with War Barding, Knight's Lance, Whetstone) at Text 100; the stills are drawn by tests/world/kit/stills.mjs with `--trial out/work/levelup/trial.json --lay out/work/levelup/clean_lay.json` on the tree of main 06f459f6 merged; `sheet 06f459f6` proves the stills differ, then writes the two files under proof/.
+- THE CARD is E's of KIT 54 (`proof_levelup_mount_full.py`): the gold band alone, and the band with the mount's sentence under it. The pop-up is KIT 55's, changed by the lead's seven rulings of 3:38 AM MT: no pointer; the scrim is styles.json `dim_layer.color` (60 of 100); the cost line in the kit's soft ink; button words 14 pt; no key cap and no focus on a touch window; Banish's go-on button says CHOOSE A CARD.
+- EVERY STILL is drawn without the field's two numbers (the pieces named "damage number ..."), hidden in the script; the sheet's foot says so.
+- THE SHEET FOR BRANDON carries no builder's word, no rev name and no file name on its face; it says in its own words that nothing on it is built.
+- THE CELL FOR THE LEAD: the hand with the widest of the 30 descriptions (rank 1 rows of out/work/levelup/cards.json, the `.desc` rows of src/data/text.json), widest by this script's measure at the card's line size; the row is named in small print under the still.
+
 ## KIT 55: LEVEL UP, THE POP-UP OF THE FOUR ROUND TOOLS, A FIRST SHEET (upright phone and computer); nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
 
 No take, no call. A LOOK (the lead's order of Dec 6, 2026, 1:37 AM MT, on the planner's detail: the planning chat's file of 1:29 AM, section 1, and the lead's four rulings at its end; Brandon's words of 12:16 AM: "when you click on those we should get like a modal pop-up or something that explains what it actually does").

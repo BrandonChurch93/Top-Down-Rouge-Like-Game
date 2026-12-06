@@ -63,7 +63,16 @@ def without(elements, start):
     return out
 
 
+# THE LEAD'S RULINGS of Dec 6, 3:38 AM MT on the first sheet's faults (a Pop with `ruled` set draws by them):
+# 1 no pointer; 7 the kit's sizes win: the scrim is the kit's dim layer (styles.json `dim_layer`), the cost line in the
+# kit's soft ink, button words RULED_WORDS pt at least; a window of a finger shows no focus.
+RULED_WORDS = 14.0             # the lead: "button words 14 at least"
+KIT_DIM = json.loads((O.F.ROOT / 'src/data/ui/styles.json').read_text())['dim_layer']['color']
+
+
 class Pop(O.Opt):
+    ruled = False
+
     def pop(self, tool, dead):
         t = TOOLS[tool]
         counts = [2, 1, 1, None]
@@ -77,7 +86,7 @@ class Pop(O.Opt):
         T, _, gap = self.p['tools']
         tx = (self.W - 4 * T - 3 * gap) / 2 + t['at'] * (T + gap)
         ty = self.tools_top(caps)
-        out.append({'name': 'pop-up scrim', 'box': [0, 0, self.units_w, self.units_h], 'fill': SCRIM, 'bleed': True})
+        out.append({'name': 'pop-up scrim', 'box': [0, 0, self.units_w, self.units_h], 'fill': KIT_DIM if self.ruled else SCRIM, 'bleed': True})
         # the pressed tool again, above the scrim, in the kit's medallion ring
         name, icon, key, _ = self.TOOLS[t['at']]
         rw = T * RING
@@ -107,13 +116,14 @@ class Pop(O.Opt):
         else:
             kids.append(self.el('pop-up cost', PAD, cy, w - 2 * PAD, lh, style='ink_text', size=LINE, scales=True, line_height=O.LINE_H, treatment=COST_INK,
                                 text=COST.replace('{charges}', str(counts[t['at']]))))
-        kids.append(self.el('CANCEL', PAD, by, bw, bh, role='secondary', part='button.iron', style='button_on_iron', size=LINE, scales=False, text_key='run.card.cancel',
+        word = RULED_WORDS if self.ruled else LINE
+        kids.append(self.el('CANCEL', PAD, by, bw, bh, role='secondary', part='button.iron', style='button_on_iron', size=word, scales=False, text_key='run.card.cancel',
                             **({'state': 'focused'} if dead else {})))
-        go = {'role': 'primary', 'style': 'button_on_gold', 'size': LINE, 'scales': False, 'text': t['go']}
+        go = {'role': 'primary', 'style': 'button_on_gold', 'size': word, 'scales': False, 'text': t['go']}
         if dead:
             go.update(part='button.disabled', state='disabled')
         else:
-            go.update(part='button.gold', state='focused')
+            go.update(part='button.gold', **({} if self.ruled and self.touch else {'state': 'focused'}))
         kids.append(self.el('go on', w - PAD - bw, by, bw, bh, **go))
         if keys:
             ch = CAP[0] + CAP[1]
@@ -128,7 +138,8 @@ class Pop(O.Opt):
             med.update(icon=icon, icon_h=MEDALLION * F.ICON_SHARE)
         kids.append(self.el('pop-up medallion', (w - MEDALLION) / 2, -MEDALLION / 2, MEDALLION, MEDALLION, bleed=True, **med))
         pw, ph = POINTER
-        out.append(self.el('pop-up pointer', tx + T / 2 - pw / 2, y1 - 1.5, pw, ph, part='tooltip.pointer'))
+        if not self.ruled:
+            out.append(self.el('pop-up pointer', tx + T / 2 - pw / 2, y1 - 1.5, pw, ph, part='tooltip.pointer'))
         sheet = self.el('pop-up sheet', x0, y0, w, h, part='card.frame.default', effect='panel_shadow', children=kids)
         slice_pt = F.find(self.today['elements'], 'card Greatsword').get('slice_pt')
         if slice_pt is not None:
@@ -139,7 +150,7 @@ class Pop(O.Opt):
             'sheet': [round(x0, 1), round(y0, 1), round(w, 1), round(h, 1)], 'help_lines': help_n,
             'help_w': round(F.text_w(O.TEXT[t['help']], LINE), 1), 'room': round(w - 2 * PAD, 1),
             'over_badges': round(badge_top - y1, 1), 'button': [bw, bh], 'button_top': round(y0 + by, 1),
-            'go_w': round(F.text_w(t['go'], LINE), 1), 'side': [round(x0, 1), round(self.W - x1, 1)],
+            'go_w': round(F.text_w(t['go'], word), 1), 'word': word, 'side': [round(x0, 1), round(self.W - x1, 1)],
             'covers': round(y0 - MEDALLION / 2, 1), 'W': self.W, 'H': round(self.H, 1),
         }
         return out
