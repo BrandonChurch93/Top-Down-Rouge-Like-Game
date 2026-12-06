@@ -3579,7 +3579,8 @@ export class SceneModel {
    * the share of the tell run, `size` the radius of the body that stands on the foot (nought: the banner
    * stands alone), `liveAt` the tell's end. In its strike: `form` 'live', `size` how far the gust's front
    * is from the banner (RoarGust.frontAt), `x2`, `y2`, `size2` the ring's middle and its wall, `endAt` the
-   * strike's end. What of fight.own is read, by name: roar-gust.ts, roarOf.
+   * strike's end. What of fight.own is read, by name: roar-gust.ts, roarOf. AFTER the strike's last tick the
+   * row goes on, `form` 'live', its `size` carried on by the scene (RoarGust.restAt) up to the settle's reach.
    * WITH NO PAINTER OF THE LOOK NOTHING IS LISTED: the stand-in of a `warning` is a ring of its `size`, and
    * a ring that grows is what the gust must never be (LEAD-RULINGS.md l.415, LR328 (2): "never a line or
    * band that travels").
@@ -3589,7 +3590,24 @@ export class SceneModel {
    */
   private gust(state: State, fight: BossFight, now: number, alpha: number): void {
     const roar = roarOf(fight);
-    if (roar === null) return;
+    if (roar === null) {
+      // THE SETTLE (roar-gust.ts, the header): after the strike's last tick the same row, its front carried
+      // on by the scene up to the settle's reach; the banner and the ring as the strike's last tick had them.
+      const rest = this.roarGust.restAt(now, alpha);
+      if (rest === null || lookFor('warning', GUST_LOOK, GUST_LIVE) === null) return;
+      const it = this.item('warning', GUST_ID, rest.x, rest.y, rest.size);
+      it.look = GUST_LOOK;
+      it.form = GUST_LIVE;
+      it.t = 1;
+      it.liveAt = rest.from;
+      it.endAt = rest.until;
+      if (rest.size2 > 0) {
+        it.x2 = rest.x2;
+        it.y2 = rest.y2;
+        it.size2 = rest.size2;
+      }
+      return;
+    }
     const form = roar.strikes ? GUST_LIVE : GUST_TELL;
     if (lookFor('warning', GUST_LOOK, form) === null) return;
     if (roar.strikes) {
