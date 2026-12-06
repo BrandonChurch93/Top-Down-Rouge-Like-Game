@@ -741,6 +741,27 @@ export function beats(host: BeatHost) {
         if (!h) continue;
         if (tick >= g.endAt) h.phase = 'spent';
         else if (tick >= g.liveAt && h.phase === 'tell') h.phase = 'live';
+        if (g.travel?.shot === true && h.phase === 'live') {
+          // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): a mark sent along its lane as a
+          // shot (Ground.travels, `as: 'shot'`) is a travelling shot, and the beats are its maker: its mouth
+          // is its lane's first point, written once, on the first tick it is laid as a piece of its lane, as
+          // a point of the hazard's own; and the way behind it, a tick's step more on each tick it is laid
+          // again. A shot a hit has spent is laid no more and keeps both as they stood. A mark that rolls
+          // (no `as`, or 'roll') is no shot and says neither (the contract's builder's word of Dec 6, 2026,
+          // 1:41 AM MT: only a hazard laid each tick, live and once, as the capsule piece of its line owes
+          // them; a keg does not).
+          // PICK (src/sim/contract/types.ts l.1129 to 1131, "nought at the release, and its maker adds each
+          // tick's step on the tick it lays the shot again", does not say whether a tick's own step is
+          // behind the shot on that tick; game-plan/ENEMIES-bosses.md l.156): `flown` is the way to the near
+          // end of this tick's piece, `was` below, as the Runner's knives and the Marksman's bolts say it
+          // (runner.ts, `act`; marksman.ts, `clocks`); his word, the same mail: it stands. To undo: `is`.
+          // PICK (no line of the plan; no signature asks it today): ground laid live at once (`told`, or a
+          // tell of no length) is first laid as a piece on the tick after, a step along its lane: its mouth
+          // is written then, and its flown is that step, so that mouth and flown give the piece's near end.
+          // To undo: `layGround` writes the mouth and nought on the tick it lays such a shot.
+          h.mouth ??= { x: g.travel.x0 + 0, y: g.travel.y0 + 0 };
+          h.flown = (g.travel.length * (tick - g.liveAt)) / Math.max(1, g.endAt - g.liveAt) + 0;
+        }
         if (g.travel && g.travel.length > 0 && h.phase === 'live') {
           // It hurts where it is on this tick (l.155, l.156), nothing of it past either end of its lane.
           const t = g.travel;
