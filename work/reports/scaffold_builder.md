@@ -1,5 +1,17 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 2:35 PM MT, Dec 6: THE JOIN OF THE LURE BOLTS, ONE HEAD FOR T54: 52435b3d on agent/signs-b-b319 (J2's green 4047cadb + my agent/signs-b 94fb8c5e)
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
+
+- THE HEAD MEASURED: 52435b3d504ffa87515e05dde2a984b7b94ad3dc. Two merges and no line typed by me: cf9de74e = my 119aa86f + J2's 4047cadbd736603bd21c1a42092ef0e96e7e0e82 (fetched by its full sha; it holds his T54 head ab543e55, J2b's d40a3d1a, my 119aa86f, his cure b8ef3d3d and his test ca0de0f7); 52435b3d = that + agent/signs-b 94fb8c5e (the T53 hand-in 8b1c1cbe and the one report history). Against 4047cadb the tree differs in 3 files, all mine and all of 94fb8c5e: src/sim/boss/warlord-la6.ts (comment words), tests/sim/boss/warlord-la6.test.ts, this report.
+- THE JOIN ITSELF is two lines of mine in src/sim/boss/marksman-la7.ts (119aa86f: the import of lureLines and `lines: lureLines` in followHerThrough's seams), red first at 7e0136bf. J2's role files are untouched by me.
+- MAIN IN IT: 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52), read by ls-remote just before this entry.
+- ON 52435b3d, niced (nice -n 15), one at a time, nothing beside: `npx tsc --noEmit` exit 0; tests/sim/boss whole (2:25:23 to 2:32:34 PM): 277 files (273 passed, 4 skipped), 4,705 tests: 4,657 passed, 0 failed, 37 skipped, 11 todo, exit 0 (J2's count on ca0de0f7 was 4,656 passed, 12 todo: the one more passed and one less todo is my warlord-la6 test of 6620c329); the red of 1:1x PM (marksman-shot-mouth clause 3) is green by J2's cure of his reader; tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways: 66 files, 1,102 passed, 3 expected fail (hand-paint, another owner's), 0 failed, exit 0; `npm run build` exit 0; status 0 lines after.
+- NOT RUN: the whole npm test, the replays, the bots, the levels, the deep rides, the walk, the page checks. J2 runs the quick list, npm run replay and the build on 4047cadb (STATED, his mail of 2:25 PM).
+- NOT MINE AND STILL OPEN (STATED by J2): the scene's row (2533cafe), the contract builder's clause (1a9e8d12), the riders' ride of her fight. The join rides only with them, by the lead's word of 12:29 PM.
+- The head that is pushed is this entry's commit on top of 52435b3d: it differs from it by this file alone.
+
 ## 1:43 PM MT, Dec 6: THE NEW STORE: a blobless .git in the same tree, proven on 8b1c1cbe; the old store removed (the lead, 1:27 and 1:36 PM)
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN. No file of the repo was changed by this: status 0 lines before and after, the index's tree equals HEAD's tree (b9f87481e276bfc5416cbb5faf25fe0e9c86d57d, by `git write-tree --missing-ok`).
