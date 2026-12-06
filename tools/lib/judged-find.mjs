@@ -112,17 +112,13 @@ export function thrownCall(momentCalls, fly) {
 }
 
 /**
- * The step of a chest's drop, counted from the step it drops on, that a still of it is taken at: the middle
- * of the show. `dropSteps` is how long the scene shows the drop, in steps (tools/lib/judged-ride.mjs,
- * dropMeasures: the scene's own two lengths).
- * PICK (kit/07-QUALITY-BAR.md l.102, "a chest dropping", names no step of the drop; l.97 leaves the second to
- * the Builder): half the show, to the nearest step, as the knight thrown is half his flight. The length is
- * read, never typed.
+ * How long the scene shows a chest's drop, in steps, as the rule of the still is told it
+ * (tools/lib/judged-ride.mjs, dropMeasures: the scene's own two lengths). The length is read, never typed.
  * @param {number} dropSteps
  */
-export function dropCall(dropSteps) {
+function dropShow(dropSteps) {
   if (!Number.isInteger(dropSteps) || dropSteps <= 0) throw new Error(`the rule is not told the length of a chest's drop in steps (${dropSteps}): the scene shows no drop`);
-  return Math.round(dropSteps / 2);
+  return dropSteps;
 }
 
 /** The words of a comma list of a step, in order: '' gives none. */
@@ -377,10 +373,15 @@ export const FINDERS = {
     return { step: clip.first, words: `chest ${chests.indexOf(chest) + 1} of ${chests.length} (steps ${chest.first} to ${chest.last}) opens into the evolved form of ${made(chest).join(', ')}, in the middle of the clip; ${handWords}${into.length === 1 ? `: ${amongWords}` : `, ${amongWords}`}` };
   },
   /**
-   * "a named elite, a chest dropping" (kit/07-QUALITY-BAR.md l.102, the fourth still of a land): a named elite
-   * stands in the view while a chest drops in it. Of the chests that drop in the view, in the ride's order, the
-   * first whose picture holds both: the picture is the middle of the drop's show (dropCall), the world moves on
-   * every step from the drop to it, the chest still lies there untaken and a named elite stands in the view.
+   * "a named elite, a chest dropping" (kit/07-QUALITY-BAR.md l.102, the fourth still of a land): the chest
+   * that dropped lies bare in the picture and a named elite stands in the view.
+   * THE LEAD'S RULING (Dec 6, 2026, 12:16 PM MT, on the still of the middle of the drop's show, where the
+   * chest lay under its own star and then under the crowd): "a still named for a chest dropping must show the
+   * chest ... the body of the chest is seen in the picture (not under the star, not under a body) with the
+   * named elite in the view; take the step that holds both, the first after the show at which the chest lies
+   * bare if need be". So: of the chests that drop in the view, in the ride's order, the first that has such a
+   * step, and of its steps the first: past the drop's show (the star is gone), the chest still untaken and bare
+   * (`bare` of the trace: tools/lib/judged-ride.mjs, bareChests), a named elite in the view, the world moving.
    * PICK (the table names the two and not how they stand to each other): both in one picture. A named elite's
    * own chest drops on the step he is gone from the field, so a picture of it holds no named elite: the chest
    * is therefore any chest of the ride, an elite's, a boss's or a Runner's. To undo: ask of the drop that a
@@ -388,21 +389,17 @@ export const FINDERS = {
    * `ask.dropSteps` is how long the scene shows a drop, in steps (tools/lib/judged-ride.mjs, dropMeasures).
    */
   namedEliteChestDrop(trace, ask = {}) {
-    const half = dropCall(ask?.dropSteps);
+    const show = dropShow(ask?.dropSteps);
     if (!trace.some((t) => listOf(t.named).length > 0)) throw new Error('the ride never has a named elite in its view');
     const drops = trace.flatMap((t) => listOf(t.drops).map((id) => ({ id, at: t.step })));
     if (drops.length === 0) throw new Error('no chest drops in the view in this ride');
-    const byStep = new Map(trace.map((t) => [t.step, t]));
     for (const [n, drop] of drops.entries()) {
-      const picture = byStep.get(drop.at + half);
-      if (!picture || listOf(picture.named).length === 0 || !listOf(picture.chests).includes(drop.id)) continue;
-      let moves = true;
-      for (let step = drop.at; step <= picture.step && moves; step++) moves = byStep.has(step) && moving(byStep.get(step));
-      if (!moves) continue;
+      const picture = trace.find((t) => t.step >= drop.at + show && moving(t) && listOf(t.named).length > 0 && listOf(t.bare).includes(drop.id));
+      if (!picture) continue;
       const named = listOf(picture.named);
-      return { step: picture.step, words: `chest ${drop.id} drops in the view at step ${drop.at} (drop ${n + 1} of ${drops.length} of the ride) while the named elite${named.length === 1 ? '' : 's'} ${named.join(', ')} stand${named.length === 1 ? 's' : ''} in it; the picture is ${half} of the ${ask.dropSteps} steps of the drop's show after it` };
+      return { step: picture.step, words: `chest ${drop.id} drops in the view at step ${drop.at} (drop ${n + 1} of ${drops.length} of the ride); the picture is ${picture.step - drop.at} steps after it, the first step after the ${show} steps of the drop's show at which the chest lies bare in the view (no body's picture and no part of the interface over it) while the named elite${named.length === 1 ? '' : 's'} ${named.join(', ')} stand${named.length === 1 ? 's' : ''} in the view` };
     }
-    throw new Error(`no chest of the ride's ${drops.length} drop${drops.length === 1 ? '' : 's'} is in its show while a named elite stands in the view`);
+    throw new Error(`no chest of the ride's ${drops.length} drop${drops.length === 1 ? '' : 's'} lies bare in the view after its show while a named elite stands in the view`);
   },
   /**
    * "a stretch of a committed replay of one of the land's middle levels" (kit/07-QUALITY-BAR.md l.102, the

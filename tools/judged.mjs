@@ -45,7 +45,7 @@ import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { CONFIG, configWindows, kindOf, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { BOTS, dropMeasures, endScreen, fallMeasures, firstMomentOf, keptAlive, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
+import { BOTS, dropMeasures, endScreen, fallMeasures, firstMomentOf, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
@@ -132,7 +132,8 @@ export const MIDDLE_OF_LAND = 'middleOfFirstLand';
  * firstBossWarning, with its own PICK of the stretch). Still 4, "a named elite, a chest dropping", rides the
  * data's first level: the rider who has bought nothing dies on the level of the word before he fells an
  * elite, so no chest drops there (MEASURED Dec 6, 2026, 10:58 AM MT, on the four rides of seed 20261202), and
- * on the first level he clears it (namedEliteChestDrop, with its own PICK of the picture). Still 3, the lord
+ * on the first level he clears it (namedEliteChestDrop, with its own PICK of the picture and the lead's
+ * ruling of 12:16 PM that the chest's body is seen bare in it). Still 3, the lord
  * in a later phase, waits: the config says on what. To undo: take the three views out of the plan, write
  * their `waitsOn` back in the config and set `land-1` again.
  */
@@ -384,7 +385,7 @@ async function ride(units, cfg, rules, ask) {
   const land = landOf(rules.data, (await rules.load(BOTS)).everyLevel, level);
   const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), level, land);
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
-  const measures = await traceMeasures(rules);
+  const measures = { ...(await traceMeasures(rules)), picture: await pictureMeasures(rules) };
   // What the rule of the knight thrown is asked with: the death moment and the call of his flight, of the data and the rig.
   const fall = { ...fallMeasures(rules, io), ...(await dropMeasures(rules)) };
   // What each window must show, over the units: [{ unit, view, rule }].
@@ -716,7 +717,7 @@ async function check() {
   const hz = rules.data.stepHz;
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const traces = new Map();
-  const measures = await traceMeasures(rules);
+  const measures = { ...(await traceMeasures(rules)), picture: await pictureMeasures(rules) };
   const fall = { ...fallMeasures(rules, io), ...(await dropMeasures(rules)) };
   const faults = [];
   let held = 0;
