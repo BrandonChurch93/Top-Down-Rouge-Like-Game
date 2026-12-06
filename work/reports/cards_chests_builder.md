@@ -2,6 +2,15 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 6:19 AM MT: the third head of T51 (trial/t51c ebe45feb), my folders GREEN
+
+- The head: origin trial/t51c ebe45feb9a429af5d879d4f8982cd0c675acf792, tree d01f2a86cc81c353ff029bbb73a707a4fc19a144 (MEASURED, git rev-parse on my fetch). It holds my child a7e735a5 (MEASURED on the second head, merge-base --is-ancestor).
+- MEASURED on ebe45feb, alone on my machine, 6:11:43 to 6:18:59 AM MT, the same list as on the first head: tsc exit 0; files 294 passed, 0 failed, 1 skipped (295); tests 5396 passed, 0 failed, 22 skipped, 11 todo (5429); vitest exit 0. The one list passes with its row.
+- THROWN AWAY: the run on the second head f009e439 (tree fdac4e90e8b1ab469b68b13f68a6e339fa6c15d2, MEASURED), begun 6:06:38 AM, stopped 6:11:33 AM MT at the lead's 6:07 AM word that the head moved; no count of it is given.
+- NOT RUN on ebe45feb: npm run build, the whole npm test.
+- Mailed to the lead 6:19 AM MT. Disk 5.5 GB free (MEASURED).
+- OWED still (T52): the 1:12 AM rule of the words and the top strip over DV71's reader, red first.
+
 ## SIGNS A: the first head of T51, my folders on it: one red (the one list met bots/campaign-ride.ts with no row); the child for the second cut. Dec 6, 2026, 5:08 AM MT
 - THE LEAD (4:58 AM MT, STATED): the first head of T51 is origin trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d, tree c01620155e5d6e0cff38b903f608abf34ac85bcb; my a2efe4d8 is in, with J2b's 65f9c996 inside it; mine: my own folder's tests on this head, reds by name by 5:35 AM MT; a child for the second cut is ONE sha, red first, each run named with its count.
 - THE TREE said back (MEASURED by git rev-parse): c01620155e5d6e0cff38b903f608abf34ac85bcb; the head holds a2efe4d8 (MEASURED by git merge-base --is-ancestor).
