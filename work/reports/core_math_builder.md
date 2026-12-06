@@ -1,5 +1,85 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 43, for T53, on the merge of the landed main 7e5612b0: the two Warlords' signature names are listed as deaf by the sounds' own tool, and a test holds that their bodies' moments sound them (Dec 6, 2026; written 11:54 AM MT)
+
+The order. The lead, 8:16 AM MT, on my question of the T52 cut: "YOUR PICK: the two Warlords' signature names
+(Ember Rift, Platform Crew) are listed as deaf like the other four, on one condition: a test holds what you
+STATED, that the body's moments B236, B237, B263 and B264 each ask a cue, so that "no player meets a silence"
+is measured and not said; that test rides with SOUND 43 (T53)." The lead, 11:16 AM: T52 is on main
+7e5612b0fc7f53c9d56addfdd78797b7e3e184ee; "each builder hands in ONE sha: your T53 work with this main merged
+in ... measured again on the merged head".
+
+Commits over d455d9b8: d6b0d1dd (deaf.json, made by the tool), ceaab977 (RED), af858dfb (GREEN), e7d7e527
+(the merge of origin main 7e5612b0, no conflict, no file of the sounds moved by it), and this report.
+tests/sound/deaf.json and tests/sound/owed.test.ts only: no file of src, no file of another owner;
+src/data/MANIFEST.json is main's (moved by the merge, not by me); no line of the pairing moved; owed.json unmoved.
+
+WHAT IT HOLDS:
+- tests/sound/deaf.json, written anew by SOUND_DEAF_WRITE=1 with the old file removed first, never by hand.
+  Four lines join and none leaves (18 words become 22): attackBeat 2 Ember Rift, attackBeat 2 Platform Crew,
+  hazardEnded.owner 2 Ember Rift, hazardEnded.owner 2 Platform Crew. Its note now names the rides as they are
+  (every level of the data, each both ways by a knight who may fall and once by a knight kept alive).
+- tests/sound/owed.test.ts, three tests, in every npm test: "a signature listed as deaf by its name is sounded
+  by its body's moments". For Platform Crew (B236, B237) and Ember Rift (B263, B264), the names read from the
+  rules' own files (src/sim/boss/warlord-la5.ts, warlord-la6.ts): (1) a ride of a middle boss sends a beat of
+  that name, no line of the pairing names it, and deaf.json lists it; (2) each cue is a line of that boss at
+  the body's own moment (bossBeat) and is not among the lines no ride asks for; (3) a red control: with one
+  cue's moments struck out of the rides, that cue's line and no other falls silent.
+- The test tells the day the listing ends: when a line names the word, it says to take the row and the lines out.
+
+MEASURED (each run alone on this machine, niced, but where I say otherwise):
+- THE TOOL on d455d9b8 (main fe55e8f6 merged), 8:16:00 to 10:47:08 AM: 8 passed (8), 0 failed, 9,065.73 s;
+  240 rides of the 80 levels (160 by a knight who may fall, 80 by a knight kept alive, all 80 for the level's
+  whole length). NOT ALONE: the probe below and the list on the trial head rode beside it; its counts stand,
+  its time is no measure. git diff of the file: the four lines and the note, nothing else.
+- RED ceaab977, 10:56:14 to 10:57:23 AM: tsc 0; tests/sound/owed.test.ts 2 failed, 7 passed (9), 54.18 s:
+  "Platform Crew": no cue is named for it; the red control struck nothing (expected 0 to be greater than 0).
+- GREEN af858dfb (before the merge), one chain 10:57:49 to 11:23:56 AM: tsc 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 24 files passed, 242 passed, 0 failed, 0 skipped,
+  419.45 s; npm run build 0; the deep file (SOUND_DEEP=1) 12 passed, 64 rides, 1,103.92 s. One push of three
+  commits went out beside its first minute.
+- THE HANDED TREE e7d7e527 (main 7e5612b0 merged), one chain 11:26:10 to 11:51:58 AM: tsc 0; the quick list
+  24 files passed, 242 passed, 0 failed, 0 skipped, 412.68 s; npm run build 0; the deep file 12 passed, 0
+  failed, 64 rides, 1,090.58 s (1,204 kinds, 782 heard, 422 deaf; 22 listed); the ten rides of the ticks 886
+  of 886 said as ticks; free disk 5.0 GB; git status clean.
+- The moments, printed by the test on e7d7e527: B236 of LA5 Mammoth Bull 111 moments on 10 rides; B237 2
+  moments on 10 rides; B263 of LA6 Marshal of Ruin 12 moments on 8 rides; B264 106 moments on 8 rides.
+- ALSO MEASURED, the first head of T52 (trial/t52 797e7172, tree 810cb267; mailed 9:07 AM), 8:59:29 to 9:06:34
+  AM, in a second, narrow tree without assets-src, beside the tool: the quick list 24 files, 239 passed, 0
+  failed, 0 skipped, 421.75 s; 886 of 886 ticks said as ticks. tsc there was no measure (70 errors, all of
+  tests/world/effects for the assets-src that tree left out). The narrow tree is removed.
+
+NOT RUN:
+- The whole npm test (the lead's rule: no owner runs it before handing in).
+- On the merged head e7d7e527: SOUND_REST=1, SOUND_KEPT=1 and SOUND_REST_KEPT=1. The list was made by the tool
+  on the tree BEFORE main 7e5612b0 came in, and that merge moves 17 paths of src/sim and src/data. The two
+  kept switches are begun on this head after this hand-in; a red there is one line to the lead.
+- The second head of T52 (ccf2bd12): the lead's word, nothing to run.
+
+THROWN AWAY, both times named: the first merge of main, 11:24 AM, died on a 503 of the remote while git
+fetched a blob; the chain I began at 11:25:08 AM stood on the unmerged tree and was killed by 11:25:50 AM. It
+gave no number. The merge was made again whole at 11:26 AM (six files of assets-src the dead merge had taken
+out of the working tree were put back by git checkout first; git status clean before and after).
+
+STATED (read or probed, no test holds it):
+- A probe of the new tests beside the tool, 8:27:58 to 8:28:52 AM: the same four counts of moments.
+- B264 is the plan's "signature or counter moment: Empty the Banner" (game-plan/sound/cues.tsv), the snuff of
+  the rift; the ruling names it for Ember Rift and the test holds it as a moment of the Marshal's rides.
+UNKNOWN:
+- Which levels send the two names (the tool prints counts a ride, not the words a ride).
+- The tool's sum of kinds, heard and deaf: it prints no sum when it writes.
+- Whether a knight in a browser hears these four cues: the engine is constructed nowhere in src (the apps
+  builder's row), and no file is played (ElevenLabs is 0).
+
+PICKS: none new. 49 lines by grep on e7d7e527 (src/sound, tests/sound), as on d455d9b8.
+
+NOT DONE:
+- The four older signature names of the list (Cut Loose, Slab Shard, Buck the Downdraft, Cracked Step Plates)
+  have no test of their moments yet: the next row of the sounds, SOUND 44 (Cut Loose has no cue at all).
+- O362's last part: a second seed; the rider who keeps away, kept alive.
+- O361: B247 and B668 wait on the scene. The Level Up cue (R007) waits for Brandon's letter.
+- sound_skipped_fade_ms is read by nothing. The gate has no SOUND_DEEP step.
+
 ## SOUND 42, T52 CUT, on the merge of the landed main fe55e8f6: O362, every level of the data has a ride by a knight kept alive, under a switch of its own, and what those rides found; isTick reads the contract's key (Dec 6, 2026; written 8:15 AM MT)
 
 The order. The lead, 2:36 AM MT (the first OPEN row of the mapper's rev 142 that names a sound); my line in the
