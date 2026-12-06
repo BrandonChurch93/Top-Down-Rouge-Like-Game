@@ -140,7 +140,11 @@ const TODAY: Record<string, string> = {
 // that the level plate's room is read at the plate's edge over the capitals' rows; the row read it to the root of
 // the point until KIT 73 (lay_measure.mjs, `acrossCapitals`). On the stills of eb582fea (holds main 7e5612b0) every
 // cell holds by that reading. The red that said so: assets-src/ui-kit/red/, KIT 73.
-const CURED: string[] = ['c', 'e', 'h'];
+// (r), Dec 6, 2026, 11:10 AM MT (the builder of the composer's rule, G3, by the lead's word of 3:36 AM MT that the
+// letter is added in the curing commit): the strip "Escaping" stands 2 times its word's size high (the register's
+// `words_tall` on bar.escape.track, read by the composer: src/ui/strip-words.ts `tallPlates`, commit 446d9fc13), and
+// the row holds in every cell at Text 100 and 150. The red that said so: tests/ui/words-tall.test.ts.
+const CURED: string[] = ['c', 'e', 'h', 'r'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();

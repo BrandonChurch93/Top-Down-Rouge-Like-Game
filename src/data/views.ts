@@ -1025,6 +1025,10 @@ export function pickNumber(name: string): number {
   if (typeof e.number !== 'number') throw new Error('the pick ' + name + ' is a word and no number');
   return e.number;
 }
+/** The name of a kind of upgrade or of a starter as it stands inside a sentence: in mixed case, from the name the data holds (game-plan/GAME-PLAN-text.md line 79, the row `{upgrade}`: "It stands inside a sentence, so it is filled with the name in mixed case"). Word by word, the first letter a capital, the others small; an apostrophe is kept. It reads no data file. */
+export function nameInSentence(name: string): string {
+  return name.split(' ').map((word) => word.slice(0, 1).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
+}
 /** What opens an entry of the store or a mount, by its id (greatsword, armour_default, mount_aurochs). Throws for an id neither table holds. */
 export function unlockOf(id: string): Unlock {
   const e = (views.unlocks.locks as Record<string, Unlock | undefined>)[id];
