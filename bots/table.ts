@@ -104,7 +104,11 @@ export function show(value: number | null, unit = ''): string {
 export function showReading(r: Reading, measure: Measure, band: Band): string {
   if (r.value === null) return `- (0 of ${r.played} ${r.ofWhat === 'runs' ? 'runs' : r.ofWhat})`;
   const unit = measure === 'clearRate' || measure === 'lostPerMin' || measure === 'worstMinute' ? '%' : band.unit === '%' ? '' : band.unit || (measure === 'firstEvolutionMin' ? 'min' : measure.endsWith('S') ? 's' : '');
-  if (measure === 'fullBuild') return `${r.value} of ${r.played} runs`;
+  if (measure === 'fullBuild') {
+    // A count of rides worded against a line of the plan: the 95% interval of its seeds stands beside it as a share of the rides, as the clear rate's does.
+    const i = rateInterval(r.value, r.played);
+    return `${r.value} of ${r.played} runs (${i ? `95% ${show(i.lo * 100)} to ${show(i.hi * 100)}% of the runs` : 'no interval at this count'})`;
+  }
   const seeds = r.of === r.played ? `${r.played} seeds` : `${r.of} ${r.ofWhat} of ${r.played} seeds`;
   const interval = r.interval ? `, 95% ${show(r.interval.lo)} to ${show(r.interval.hi)}` : ', no interval at this count';
   const ends = r.least === undefined || r.most === undefined ? '' : `; least ${show(r.least)}, most ${show(r.most)}`;

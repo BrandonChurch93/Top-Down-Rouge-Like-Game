@@ -49,13 +49,8 @@ export const ROWS: readonly Row[] = [
     reason: 'A ride of the rules alone, the stick never touched, in which one Brigand Crossbowman walks, winds up, strikes and recovers whole in the window, kept as a replay and its facts for the sheet of his lifted keys (the game\'s own stills, tick by tick): beside-ride.mjs\'s ride, rule for rule, a stored ride\'s start with its level changed, firstRun false, the app\'s own view of the window (src/world/rider/dev/ride-view.mjs) and, with --kept, keptAlive. A replay it writes is not a player\'s ride. The row is carried by its file\'s owner by the lead\'s ruling of Dec 5, 2026, 3:31 PM MT.',
   },
   {
-    // PICK (the ruling of Dec 5, 2026, 1:24 AM MT, decision 283, speaks of a start that is not made through a
-    // door of the app's chain; this file's is made through one, in another function): the row stands for what
-    // the walk reads, a block at a time, and says in its reason that the view is the app's. To undo: the row
-    // goes out, by the last test of outside-rides.test.ts, the day the door stands in the block that makes
-    // the sim (the owner's line), or the walk reads a file's own function.
-    file: 'bots/campaign-ride.ts', owner: 'the riders\' builder, by its folder', sets: ['start'],
-    reason: 'The campaign of the expected rider (game-plan/BALANCE.md l.39): playAttempt makes the sim of a start that attemptStart, another function of the same file, makes through the app\'s door barViewOf (the wide window\'s view under the level\'s first bar), as bots/command.ts and bots/record.ts do in one block; the walk reads a block at a time and does not see the door. Beyond a first ride\'s start it holds the expected rider\'s own: the ranks the banked gold buys in the model\'s buy order, the Revive where it is bought, and firstRun false for a save that rode before (bots/riders.ts, riderStart). Listed 5:07 AM MT, Dec 6, 2026, on the first head of T51, where the walk met it with no row.',
+    file: 'pipeline/drawn-over-cut.mjs', owner: 'the screens\' helper (G2)', sets: ['bare'],
+    reason: 'The table of what is drawn above its cut at the closer start (the lead\'s row of Dec 6, 2026, 5:18 AM MT: a table by script, nothing built): directorPlan makes the rules\' own fixture for its reader of the data alone, to ask the director\'s plan of each level\'s seconds; the fixture\'s state is not kept, no step is ridden and no figure of the table is a ride\'s ("No ride", its own words).',
   },
   {
     file: 'src/scenes/level/dev/demo-state.ts', owner: 'the scene\'s builder (F)', sets: ['bare', 'wave', 'boss', 'health'],

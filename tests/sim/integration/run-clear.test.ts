@@ -1,0 +1,80 @@
+// THE BED'S ONE RIDE THAT ENDS BY A CLEAR (the lead's order of Dec 6, 2026, 3:04 AM MT: "the bed must not
+// lose its one ride that ends by a Clear without a test noticing ... ONE ride of the bed that ENDS BY A
+// CLEAR with both bosses killed at the look of 2.53 L, held by a test that names it (find it by seed or by
+// the rider's build ...; the rules and the data are not touched to get it)"; his ruling of 3:36 AM MT: "one
+// more rider of the bed, the kiter who turns to the nearest gem when no body stands within lookOf, used by
+// the ONE named ride alone, red first, twenty seeds read, rules and data untouched").
+// How it came: the bed's rider looked a quarter of the view's WIDTH; on the wide window at the data's
+// start that was 4.5 L, and the kiter of the bed's first seed rode there to a Clear, though no test asked
+// it of him. With the look a quarter of the NARROWER side (lookOf of bed.ts, 2.53 L on that window) none of
+// the kiter's twenty seeds clears: he seeks no gem, so he comes to the first giant with a hand or two, and
+// either dies or circles him to the bed's cap (work/INTEGRATION.md holds the two tables). So the Clear is
+// asked here by name, of a rider who gathers.
+// THE RIDE: the gatherer (the kiter, who rides to the nearest gem while no body stands within his look), on
+// the wide window of config/showcase.json under the boss's block as composed (the window of
+// run-wide-block.test.ts), at the data's own start of the field's zoom, by the seed below, found among
+// twenty. The rules and the data are as they stand; the seed is a count of the bed and no number of the game.
+// This test is about the view: the start is the data's own and the look is read from the state.
+import { expect, it } from 'vitest';
+import showcase from '../../../config/showcase.json';
+import { buildModules, createSim, viewOf } from '../../../src/sim/index';
+import { hudTopShareOf } from '../../../src/ui/hud-top';
+import { referenceWindow, textScales } from '../../../src/ui/window-rule';
+import { EveryTickRider, data, level, lookOf, start } from './bed';
+import { bedSuite } from './suite';
+import { rideLimit } from './limits';
+
+rideLimit();
+
+const PER_CENT = 100;
+/** The seed of the ride that ends by a Clear: the first of the twenty tried from the bed's first seed on that does. */
+const CLEAR_SEED = 20261204;
+/** The name of the wide window in config/showcase.json. */
+const NAME = 'wide';
+/** The rider of this ride gathers: the bed's other rides keep the kiter who seeks no gem. */
+const GATHERS = true;
+const spec = (showcase.windows as unknown as Record<string, { width: number; height: number }>)[NAME]!;
+const win = referenceWindow(NAME, spec);
+/** The Text size a new player has: the first of the window rule's scales. */
+const TEXT = textScales()[0]! * PER_CENT;
+const VIEW = viewOf(win.width / win.height, data, hudTopShareOf(win, TEXT));
+const START = { ...start, view: VIEW };
+/** The share of the narrower side the bed's rider looks: read back from the bed's own start, a square. */
+const first = createSim(start, CLEAR_SEED, 'computer', buildModules()).state;
+const LOOK_SHARE = lookOf(first) / first.view.h;
+
+bedSuite({
+  name: `the gatherer on the ${NAME} window with the boss's block as composed, the ride that ends by a Clear, seed ${CLEAR_SEED}`,
+  seed: CLEAR_SEED,
+  rider: () => new EveryTickRider(CLEAR_SEED, GATHERS),
+  start: START,
+  also: (run) => {
+    it('the window is wider than tall, so the rider looks a quarter of its HEIGHT as the view stands after the zoom: less far than a quarter of its width', () => {
+      const state = createSim(START, CLEAR_SEED, 'computer', buildModules()).state;
+      console.log(`  the view at the start: ${state.view.w} x ${state.view.h} L at the field's zoom ${state.view.zoom}; the rider looks ${lookOf(state)} L (a quarter of the width: ${state.view.w * LOOK_SHARE} L)`);
+      expect(state.view.w).toBeGreaterThan(state.view.h);
+      expect(lookOf(state)).toBe(state.view.h * LOOK_SHARE);
+      expect(lookOf(state)).toBeLessThan(state.view.w * LOOK_SHARE);
+    });
+
+    it('THE RIDE ENDS BY A CLEAR', () => {
+      expect(run().capped).toBe(false);
+      expect(run().file.end?.route).toBe('clear');
+    });
+
+    it('every boss of the level is killed, each in a fight of its own, the last kill after the last fight began', () => {
+      const boss = run().facts.boss;
+      expect(level.fights.length).toBeGreaterThan(1);
+      expect(boss.killed).toBe(level.fights.length);
+      expect(boss.startTicks.length).toBe(level.fights.length);
+      expect(boss.killTicks.length).toBe(level.fights.length);
+      expect(boss.killTicks.at(-1)!).toBeGreaterThan(boss.startTicks.at(-1)!);
+    });
+
+    it('the knight is alive at the Clear and no revive was spent on it', () => {
+      const rider = run().facts.rider;
+      expect(rider.lowestHp).toBeGreaterThan(0);
+      expect(rider.revived).toBe(0);
+    });
+  },
+});
