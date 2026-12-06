@@ -1489,6 +1489,37 @@ export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: An
   [PYRE_LOOK, 'ring'],
 ];
 
+/** The Greatsword: the look of its shapes, the weapon's id (src/sim/weapons/greatsword.ts), plain and evolved alike. */
+export const SWORD_LOOK = 'greatsword';
+
+/**
+ * The word of a weapon's shape listed ONCE MORE as its reach on the ground (the item's `state`; the first
+ * listing keeps the rules' phase). It is a shape of the knight's weapon and no mark: no reader of danger
+ * reads it (the lead's bound of Dec 6, 2026, 10:37 AM MT).
+ */
+export const SHAPE_REACH = 'reach';
+
+/**
+ * The knight's weapons' shapes that are listed A SECOND TIME, ON THE GROUND UNDER THE DANGER MARKS, each by
+ * its look and the kind of its shape (the effects' painter's ask of Dec 6, 2026, 10:38 AM MT, row 1, on the
+ * lead's ruling of the reach sheet: "Brandon could not tell where his weapons hit"; the lead's yes of 10:37
+ * AM MT): the Greatsword's sector, plain and evolved alike (one look), live and kept alike. The first
+ * listing stays where it is, over the bodies ("the cut's arc stays over the bodies"); the second lies where
+ * the Pyre Nova's ring does (SHAPES_UNDER_THE_MARKS) and carries the first's every word but `state`, which
+ * says SHAPE_REACH. It is listed on the pictures the first is listed on and on no other.
+ * PICK (no plan line names a reach on the ground for the sword: game-plan/BALANCE-weapons.md gives its
+ * rules alone): the ask as it is worded; the row is the look WITH its kind. To undo: drop the row.
+ */
+export const SHAPES_REACH_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [SWORD_LOOK, 'sector'],
+];
+
+/** True for a weapon's shape of that look and kind that is listed once more as its reach under the marks (SHAPES_REACH_UNDER_THE_MARKS). */
+export function isShapeReachUnderTheMarks(look: string, shape: string | undefined): boolean {
+  for (const [l, s] of SHAPES_REACH_UNDER_THE_MARKS) if (l === look && s === shape) return true;
+  return false;
+}
+
 /** True for a weapon's shape of that look and kind that is listed on the ground under the marks (SHAPES_UNDER_THE_MARKS). */
 export function isShapeUnderTheMarks(look: string, shape: string | undefined): boolean {
   for (const [l, s] of SHAPES_UNDER_THE_MARKS) if (l === look && s === shape) return true;
