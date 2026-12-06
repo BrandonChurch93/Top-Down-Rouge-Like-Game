@@ -33,6 +33,10 @@ import { ANY, KEY_JOIN, TRIGGERS, cuesOf, newMemory, pairing, signalsOf } from '
 import { readerOf } from '../../src/sound/match';
 import type { Pair, TriggerName } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
+import { crackedStepPlates } from '../../src/sim/boss/breaker-la6';
+import { CUT_LOOSE } from '../../src/sim/boss/runner-la5';
+import { BUCK_THE_DOWNDRAFT } from '../../src/sim/boss/skylord-la4';
+import { SLAB_SHARD } from '../../src/sim/boss/skylord-la6';
 import { PLATFORM_CREW } from '../../src/sim/boss/warlord-la5';
 import { EMBER_RIFT } from '../../src/sim/boss/warlord-la6';
 import { actedRides } from './acts';
@@ -127,10 +131,22 @@ const BEAT = 'attackBeat';
  * silence\" is measured and not said". The names are the rules' own; the cues are the ruling's and the plan's
  * rows (game-plan/sound/cues.tsv: B236 "release or travel of Platform Crew", B237 "signature or counter
  * moment: Platform Crew", B263 the rift flame, B264 "signature or counter moment: Empty the Banner").
+ *
+ * THE FOUR OLDER NAMES of the list (SOUND 44). No ruling names their cues.
+ * PICK (the lead's ruling of Dec 6, 2026, 8:16 AM MT names cues for the two Warlords only; game-plan/sound/cues.tsv
+ * l.496, l.551, l.563, l.564, l.572, l.573 and l.892 are the rows): the cues of a name are every moment its own
+ * file says by a cue's code, read there: src/sim/boss/skylord-la4.ts (B184, the stall of Buck the Downdraft),
+ * src/sim/boss/runner-la5.ts (B239, the trace-snap of Cut Loose), src/sim/boss/breaker-la6.ts (B251 the hot
+ * crack, B252 the shattered plate), src/sim/boss/skylord-la6.ts (B260 the shards fire, B590 the slab breaks,
+ * B261 the smoke reaches the Wyrm). To undo: a row's list.
  */
 const SIGNATURES: readonly { word: string; cues: readonly string[] }[] = [
   { word: PLATFORM_CREW, cues: ['B236', 'B237'] },
   { word: EMBER_RIFT, cues: ['B263', 'B264'] },
+  { word: BUCK_THE_DOWNDRAFT, cues: ['B184'] },
+  { word: CUT_LOOSE, cues: ['B239'] },
+  { word: crackedStepPlates().name, cues: ['B251', 'B252'] },
+  { word: SLAB_SHARD, cues: ['B260', 'B590', 'B261'] },
 ];
 /** The bosses whose rides send a beat of an attack of this name. */
 const sendersOf = (word: string): Boss[] => bosses.filter((boss) => boss.rides.some((ride) => ride.events.some((event) => event.type === BEAT && event.attack === word)));
