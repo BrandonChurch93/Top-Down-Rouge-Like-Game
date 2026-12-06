@@ -14,9 +14,30 @@ const files = [...new Set(laid.map((n) => prov[n]!.file))];
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file names its own time limit, and none
 // stands on vitest's 5,000 ms. These read the addenda and the where file from the disk.
 const READS_CARRIED_FILES_MS = 60_000;
+// A line of an addendum's list: one number with at most one unit, or (since addendum 032) a list by commas in the
+// form of the plan's own cards, each part a number. Neither a name nor a number is typed: both are the line's.
+type Line = { name: string; number?: string; unit?: string; parts?: number[]; written: string };
+const lineOf = (text: string): Line | null => {
+  const many = /^- `([^`]+)` = ([^,\s]+(?:, [^,\s]+)+)$/.exec(text);
+  if (many) return { name: many[1]!, parts: many[2]!.split(', ').map(Number), written: many[2]! };
+  const one = /^- `([^`]+)` = (\S+)(?: (\S+))?$/.exec(text);
+  return one ? { name: one[1]!, number: one[2]!, unit: one[3], written: one[3] ? `${one[2]!} ${one[3]}` : one[2]! } : null;
+};
+const holds = (l: Line): void => {
+  const s = settings[l.name as SettingName] as unknown as { kind: string; of?: string; value: unknown; raw: string };
+  if (l.parts) {
+    for (const v of l.parts) expect(Number.isFinite(v), `${l.name}: ${l.written}`).toBe(true);
+    expect(s.kind, l.name).toBe('list');
+    expect(s.of, l.name).toBe('number');
+    expect(s.value, l.name).toEqual(l.parts);
+    expect(s.raw, l.name).toBe(l.written);
+  } else {
+    expect(settingNumber(l.name as SettingName), l.name).toBe(Number(l.number));
+  }
+};
 
 describe('the settings of the kit\'s addenda', () => {
-  it('holds every line of the addendum\'s list as one number, by the addendum\'s own name, with its file and line', () => {
+  it('holds every line of the addendum\'s list as one number or one list of numbers by commas, by the addendum\'s own name, with its file and line', () => {
     expect(laid.length).toBeGreaterThan(0);
     let lines = 0;
     for (const file of files) {
@@ -26,14 +47,14 @@ describe('the settings of the kit\'s addenda', () => {
       expect(start, `${file}: ${heading}`).toBeGreaterThanOrEqual(0);
       for (let i = start + 1; i < text.length && !/^#{1,6} /.test(text[i]!); i++) {
         if (!text[i]!.startsWith('- `')) continue;
-        const m = /^- `([^`]+)` = (\S+)(?: (\S+))?$/.exec(text[i]!);
+        const m = lineOf(text[i]!);
         expect(m, text[i]).not.toBeNull();
-        const [, name, number, unit] = m!;
+        const { name, unit } = m!;
         lines++;
         expect(laid, name).toContain(name);
-        expect(settingNumber(name as SettingName), name).toBe(Number(number));
+        holds(m!);
         expect(settings[name as SettingName].unitInValue, name).toBe(unit);
-        expect(prov[name!]!.line, name).toBe(i + 1);
+        expect(prov[name]!.line, name).toBe(i + 1);
       }
     }
     expect(lines).toBe(laid.length);
@@ -53,12 +74,12 @@ describe('the settings of the kit\'s addenda', () => {
       expect(start, `${name!}: ${heading!}`).toBeGreaterThanOrEqual(0);
       let lines = 0;
       for (let i = start + 1; i < text.length && !/^#{1,6} /.test(text[i]!); i++) {
-        const m = /^- `([^`]+)` = (\S+)(?: (\S+))?$/.exec(text[i]!);
+        const m = lineOf(text[i]!);
         if (!m) continue;
         lines++;
-        expect(Object.keys(settings), `${m[1]!} of ${file!} line ${i + 1}`).toContain(m[1]);
-        expect(settingNumber(m[1] as SettingName), m[1]).toBe(Number(m[2]));
-        expect(prov[m[1]!]!.file, m[1]).toBe(file);
+        expect(Object.keys(settings), `${m.name} of ${file!} line ${i + 1}`).toContain(m.name);
+        holds(m);
+        expect(prov[m.name]!.file, m.name).toBe(file);
       }
       expect(lines, `${file!}: the lines under ${heading!}`).toBeGreaterThan(0);
     }

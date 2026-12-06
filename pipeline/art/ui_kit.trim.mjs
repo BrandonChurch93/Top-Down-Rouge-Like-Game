@@ -87,14 +87,14 @@ export const REDRAW = {
  */
 const MASKED = 'a track with a well\'s mask: its well was ruled pixel by pixel, the track and its mask stay as they are';
 /**
- * A PICTURE A TEST OF THE SCREENS MEASURES IN PX OF ITS CUT IS LEFT AS IT IS (MY PICK, Dec 5, 2026, said to the lead
- * with the rev): tests/ui/binders/codex_bestiary.test.ts holds the band of the page's frame as
- * tests/ui/binders/codex_band.json measured it, "in px of the picture" of 1439 by 917, against the row's top
- * slice. The frame is drawn at 0.952 of its cut at most: its trim would save 395,500 B loaded, and it turned
- * that test red (MEASURED, 4:12 AM MT). It stays until that test reads the row's own px (one line of this
- * table then goes; a request for kit/REQUESTS.md is with the lead).
+ * A PICTURE A TEST OF THE SCREENS MEASURES IN PX OF ITS CUT IS LEFT AS IT IS: the table stands, and NAMES NOTHING
+ * since KIT 40. KIT 32 left kit/panel.frame.webp as cut because tests/ui/binders/codex_bestiary.test.ts held the
+ * band of the page's frame "in px of the picture" of 1439 by 917 (tests/ui/binders/codex_band.json), and its trim
+ * turned that test red (MEASURED, Dec 5, 2026, 4:12 AM MT). Since the third screens helper's d669ea3e (on main
+ * 1fe21cdc) that test reads the row's own px and what the row says it was, and the line is gone (his mail of
+ * Dec 5, 2026, 6:20 AM MT). A picture named here is left out of the plan with the why written beside it.
  */
-export const MEASURED_AS_CUT = { 'kit/panel.frame.webp': 'a test of the screens holds its band in px of the picture as cut (tests/ui/binders/codex_band.json): it stays as it is until that test reads the row\'s own px' };
+export const MEASURED_AS_CUT = {};
 /**
  * A PICTURE OUTSIDE THE BASE THAT IS TRIMMED BY THE SAME PLAN (KIT 36): the square tick badge is a plate made of
  * its take as the tool drew it, 1151 by 1061 px (assets-src/ui-kit/pieces/make.py), held with the menus, and the

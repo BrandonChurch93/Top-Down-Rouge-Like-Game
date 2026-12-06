@@ -10,11 +10,11 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { visibleArea } from '../../../src/core/window';
 import { settingNumber } from '../../../src/data/index';
 import { FLAG } from '../../../src/world/index';
-import { attackAt } from '../../../src/world/bodies/clip';
+import { attackAt, poseAt } from '../../../src/world/bodies/clip';
 import { PAINTED } from '../../../src/world/bodies/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import type { FrameBook, FrameFacts } from '../../../src/world/bodies/regular';
-import { regularBody, regularPainter, SHADOW_FRAME, veteranBit } from '../../../src/world/bodies/regular';
+import { frozenOf, momentOf, regularBody, regularPainter, SHADOW_FRAME, veteranBit } from '../../../src/world/bodies/regular';
 import { bodyTopL, bodyTopOf, topAmong } from '../../../src/world/bodies/top';
 import { BODY_TEST_LIMIT_MS } from './limit';
 
@@ -62,13 +62,16 @@ function sweep(B: (typeof PAINTED)[number], form: string, flags = 0, more: Recor
   const paint = regularPainter(body, book);
   const dark = edgeAndShadow().darkOutsideL;
   const seen: Seen = { own: -Infinity, ownAt: '', all: -Infinity, lineFrom: -Infinity, ice: -Infinity };
+  let own0 = 0;
   const look = (now: number, moment: Record<string, unknown>, what: string): void => {
     for (const facing of [1, -1]) {
       const laid = (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax = 0.5, ay = 0.5) => {
         if (frame === SHADOW_FRAME) return;
         const r = rise(sx, sy, rot, ax, ay, y);
         seen.all = Math.max(seen.all, r);
-        const off = Math.hypot(x, y);
+        // a Flier's own place is its pose's lift over its ground point (regular.ts, `iy`): a line by code is
+        // measured from there, and the lift itself is in the body's top (the bar stands over it in flight)
+        const off = Math.hypot(x, y - own0);
         const own = off > 0 ? r - (off - dark) : r;
         if (off > 0) seen.lineFrom = Math.max(seen.lineFrom, own);
         if (own > seen.own) { seen.own = own; seen.ownAt = `${frame} ${what} tick ${now}`; }
@@ -87,7 +90,10 @@ function sweep(B: (typeof PAINTED)[number], form: string, flags = 0, more: Recor
         shapeOf: laid,
         ...more,
       } as unknown as WorldSink;
-      paint(item(B.id, form, { facing, flags, ...moment }), sink);
+      const it = item(B.id, form, { facing, flags, ...moment });
+      const pose = poseAt(body.clips, frozenOf(it) ? { ...momentOf(it), held: true } : momentOf(it), now);
+      own0 = pose.lift === undefined ? 0 : -pose.lift * body.drawnL;
+      paint(it, sink);
     }
   };
   const c = body.clips;
