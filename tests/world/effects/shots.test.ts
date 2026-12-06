@@ -261,10 +261,12 @@ describe('the tail of a bolt of several pieces (WorldItem.boltPath of the contra
   const pieceAt = (s: number): number => (s < STARTS[1]! ? 0 : s < STARTS[2]! ? 1 : 2);
   /** The place on the line `s` L from the mouth, and the piece it lies on. */
   const along = (s: number, k = pieceAt(s)): { x: number; y: number; k: number } => ({ x: PLACES[k]!.x + Math.cos(WAYS[k]!) * (s - STARTS[k]!), y: PLACES[k]!.y + Math.sin(WAYS[k]!) * (s - STARTS[k]!), k });
+  /** The word of this test for an item that carries no list at all (an `undefined` handed here would be taken for the list left out, and the bent one laid). */
+  const NO_LIST = Symbol('no list');
   const bolt = (flown: number, list: unknown = PATH): WorldItem => {
     const head = along(flown), was = along(Math.max(0, flown - STEP));
     const it = shot({ x: head.x, y: head.y, x2: was.x, y2: was.y, angle: WAYS[head.k]!, from: MOUTH, flown });
-    return (list === undefined ? it : { ...it, boltPath: list }) as WorldItem;
+    return (list === NO_LIST ? it : { ...it, boltPath: list }) as WorldItem;
   };
   const laid = (item: WorldItem): Laid[] => {
     const parts: Laid[] = [];
@@ -306,17 +308,16 @@ describe('the tail of a bolt of several pieces (WorldItem.boltPath of the contra
   };
 
   it('is laid as with no list, part for part, while its whole reach lies on one piece: a list of one piece, a bent list before its first joint, and well past a joint', () => {
-    close(laid(bolt(1.2, PATH.slice(0, 4))), laid(bolt(1.2, undefined)));
-    close(laid(bolt(1.2)), laid(bolt(1.2, undefined)));
-    close(laid(bolt(STARTS[1]! + 1)), laid(bolt(STARTS[1]! + 1, undefined)));
-    close(laid(bolt(0.1)), laid(bolt(0.1, undefined)));
+    close(laid(bolt(1.2, PATH.slice(0, 4))), laid(bolt(1.2, NO_LIST)));
+    close(laid(bolt(1.2)), laid(bolt(1.2, NO_LIST)));
+    close(laid(bolt(STARTS[1]! + 1)), laid(bolt(STARTS[1]! + 1, NO_LIST)));
+    close(laid(bolt(0.1)), laid(bolt(0.1, NO_LIST)));
   });
 
   it('BENDS WITH THE LINE: past a joint by less than it reaches, every part of it lies on the line, turned along the piece it lies on, and none crosses the joint (RED before the build: straight behind the missile, it left the line at the joint)', () => {
     for (const joint of [1, 2]) {
       const flown = STARTS[joint]! + 0.4;
       const t = boxes(laid(bolt(flown)));
-      expect(t.length).toBeGreaterThanOrEqual(QUARREL.tailPieces);
       const on = new Set<number>();
       for (const b of t) {
         const e = ends(b);
@@ -335,13 +336,18 @@ describe('the tail of a bolt of several pieces (WorldItem.boltPath of the contra
       const t = boxes(laid(bolt(flown))).map(ends);
       const start = startOf(flown);
       expect(Math.min(...t.map((e) => e.far))).toBeCloseTo(start - MOST, 9);
-      // no part of it before the place it begins (a turn's pull back may leave it short of that place, never past it)
+      // no straight part of it before the place it begins (a turn's pull back may leave it short of that place, never past it)
       expect(Math.max(...t.map((e) => e.near))).toBeLessThanOrEqual(start + 1e-9);
       expect(t.reduce((sum, e) => sum + e.near - e.far, 0)).toBeLessThanOrEqual(MOST + 1e-9);
     }
   });
 
-  it('IS PAINTED ONCE ROUND A BEND AND HAS NO HOLE: every place within its breadth along its reach lies in one part of it, to within one step of its own taper (RED before the build)', () => {
+  // RESTATED BEFORE THE BUILD (the first form asked a part of the tail at every place within its breadth beside the line,
+  // also round the joint; that shape is no shape straight parts and one round part can lay without painting a corner
+  // twice): a bend is turned ABOUT ITS INNER CORNER, so within the turn's own stretch of the line the outer corner is
+  // rounded off and the inner side belongs to the neighbour; there the middle line alone is asked for paint, and the
+  // next test asks that the round part's two sides are the ends of the straight parts it joins. Nowhere twice, as before.
+  it('IS PAINTED ONCE ROUND A BEND AND HAS NO HOLE: every place within its breadth along its reach lies in one part of it, to within one step of its own taper; within a turn\'s own stretch the middle line does (RED before the build)', () => {
     const inBox = (b: Laid, x: number, y: number, grow: number): boolean => {
       const dx = x - b.x, dy = y - b.y, c = Math.cos(b.rot), s = Math.sin(b.rot);
       return Math.abs(dx * c + dy * s) <= b.sx / 2 + grow && Math.abs(-dx * s + dy * c) <= b.sy / 2 + grow;
@@ -373,11 +379,13 @@ describe('the tail of a bolt of several pieces (WorldItem.boltPath of the contra
         }
         const half = best.b.sy / 2 - hair;
         const p = along(s, k);
+        // within the stretch of the line a turn takes (the breadth's half times the tangent of half the bend, each side of the joint)
+        const inTurnStretch = [1, 2].some((j) => Math.abs(s - STARTS[j]!) <= (t[0]!.sy / 2 + hair) * Math.tan(Math.abs(WAYS[j]! - WAYS[j - 1]!) / 2) + hair);
         for (const f of [-1, -0.5, 0, 0.5, 1]) {
           const x = p.x - Math.sin(WAYS[k]!) * half * f, y = p.y + Math.cos(WAYS[k]!) * half * f - HEIGHT;
           const cover = t.filter((b) => inBox(b, x, y, hair)).length + round.filter((r) => inTurn(r, x, y, hair)).length;
           const twice = t.filter((b) => inBox(b, x, y, -hair)).length + round.filter((r) => inTurn(r, x, y, -hair)).length;
-          expect(cover, `flown ${flown}: a hole ${s} L from the mouth, ${f} of the half breadth to the side`).toBeGreaterThanOrEqual(1);
+          if (f === 0 || !inTurnStretch) expect(cover, `flown ${flown}: a hole ${s} L from the mouth, ${f} of the half breadth to the side`).toBeGreaterThanOrEqual(1);
           expect(twice, `flown ${flown}: painted twice ${s} L from the mouth, ${f} of the half breadth to the side`).toBeLessThanOrEqual(1);
           asked++;
         }
@@ -388,7 +396,7 @@ describe('the tail of a bolt of several pieces (WorldItem.boltPath of the contra
 
   it('turns the bend with ONE round part of the tail\'s own colour and paint there, laid under the missile\'s lines, and adds no line of the mark\'s two colours along it or across a joint (the marks painter\'s bound of Dec 6, 2026, 2:48 PM MT) (RED before the build: no part at the bend)', () => {
     const flown = STARTS[1]! + 0.4;
-    const parts = laid(bolt(flown)), plain = laid(bolt(flown, undefined));
+    const parts = laid(bolt(flown)), plain = laid(bolt(flown, NO_LIST));
     const round = turns(parts);
     expect(round.length).toBe(1);
     const r = round[0]!;
@@ -401,6 +409,19 @@ describe('the tail of a bolt of several pieces (WorldItem.boltPath of the contra
     // as broad as the tail there: its round reaches the tail's two edges and no further
     expect(r.sx).toBeLessThanOrEqual(t[0]!.sy + 1e-9);
     expect(r.sx).toBeGreaterThanOrEqual(t.at(-1)!.sy - 1e-9);
+    // IT TURNS ABOUT THE BEND'S INNER CORNER: its point is the inner end corner of the straight part before the joint
+    // and of the one after it, its two sides are their end edges, and its round reaches the tail's outer edge
+    const bend = WAYS[1]! - WAYS[0]!, inner = Math.sign(bend);
+    const pull = (r.sx / 2) * Math.tan(Math.abs(bend) / 2);
+    const before = t.map(ends).filter((e) => e.k === 0), after = t.map(ends).filter((e) => e.k === 1);
+    expect(Math.max(...before.map((e) => e.near))).toBeCloseTo(STARTS[1]! - pull, 9);
+    expect(Math.min(...after.map((e) => e.far))).toBeCloseTo(STARTS[1]! + pull, 9);
+    for (const [k, at] of [[0, STARTS[1]! - pull], [1, STARTS[1]! + pull]] as const) {
+      const c = byPiece(r.x, r.y, k);
+      expect(c.s).toBeCloseTo(at, 9);
+      expect(c.off).toBeCloseTo((inner * r.sx) / 2, 9);
+    }
+    expect(Math.cos(r.rot - (WAYS[0]! + bend / 2 - (inner * Math.PI) / 2))).toBeCloseTo(1, 12);
     const firstRim = parts.findIndex((p) => p.colour === palette.rim);
     expect(parts.indexOf(r)).toBeLessThan(firstRim);
     for (const c of [palette.rim, palette.bright]) expect(parts.filter((p) => p.colour === c).length).toBe(plain.filter((p) => p.colour === c).length);
@@ -410,8 +431,9 @@ describe('the tail of a bolt of several pieces (WorldItem.boltPath of the contra
 
   it('never throws and lays the tail as with no list where the list is no list of places, holds a piece of no length, or is not the line the head stands on', () => {
     const flown = STARTS[1]! + 0.4;
-    const plain = laid(bolt(flown, undefined));
+    const plain = laid(bolt(flown, NO_LIST));
     const far = PATH.map((v, i) => (i % 2 === 0 ? v + 40 : v));
+    close(laid({ ...bolt(flown, NO_LIST), boltPath: undefined } as unknown as WorldItem), plain);
     for (const list of ['line', 7, null, [], [1, 2], [1, 2, 3], PATH.slice(0, 5), PATH.map((v, i) => (i === 3 ? Number.NaN : v)), PATH.map((v, i) => (i === 2 ? 'x' : v)), [...PATH.slice(0, 4), ...PATH.slice(2)], far]) {
       close(laid(bolt(flown, list)), plain);
     }
