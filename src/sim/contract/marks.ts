@@ -1,6 +1,7 @@
 // R71 (the scene's form of Dec 3, 2026, 11:38 AM MT; the lead's order of 12:03 PM MT): the families of a
 // hazard's printed footprint, and the one rule of the neutral ones. The words and the plan's lines stand at
 // NEUTRAL_MARK_KINDS of types.ts. Pure functions: they read a hazard and write nothing.
+import { TAU } from '../../core/math';
 import { DANGER_MARK_KINDS, NEUTRAL_MARK_KINDS } from './types';
 import type { DangerMarkKind, Hazard, HazardMarkKind, NeutralMarkKind } from './types';
 
@@ -45,4 +46,43 @@ export function sweepWordOf(turn: 1 | -1): 'sweep' | 'sweep.against' {
  */
 export function sweepTurnOf(kind: string): 1 | -1 | 0 {
   return kind === SWEEP_WITH ? 1 : kind === SWEEP_AGAINST ? -1 : 0;
+}
+
+/** The keys a part of a swept fan shares with the whole fan: its point and its two edges. */
+const FAN_KEYS = ['x', 'y', 'rInner', 'rOuter'] as const;
+/**
+ * The hair of an angle of a swept fan: a part's side may stand this far past the whole fan's side and is on
+ * it all the same (the sums of a maker's middle and half angle are not exact). Not a number of the game.
+ */
+const FAN_HAIR = 1024 * Number.EPSILON;
+
+/**
+ * T52, the rule of a swept fan as a function: what a hazard breaks of the sentences at DANGER_MARK_KINDS
+ * (types.ts) and at WorldItem.part (src/contracts/world.ts), one line for each; empty when it breaks none.
+ * Asked of a hazard whose mark says 'sweep' or 'sweep.against' alone; every other hazard breaks nothing.
+ *  - the mark's shape is the WHOLE fan: a sector, in the tell and in the strike;
+ *  - on a LIVE tick the shape that hurts is a sector too (the scene copies its `dir` and `halfAngle` into
+ *    WorldItem.part), from the whole fan's point between its two edges (`x`, `y`, `rInner`, `rOuter` as the
+ *    mark's), of a half angle over nought, and it lies inside the whole fan: neither of its sides stands
+ *    past a side of the fan, the angles read round the circle.
+ * In the tell the shape is not asked. Which side the part grows from is its maker's and is not ruled here:
+ * the word says the way the TELL's edge crosses. The bed asks this of every hazard of every ride.
+ */
+export function sweepStrays(hazard: Hazard): string[] {
+  const mark = hazard.mark;
+  if (mark === undefined || sweepTurnOf(mark.kind) === 0) return [];
+  const whole = mark.shape;
+  if (whole.kind !== 'sector') return [`the mark says ${mark.kind} and its shape is a ${whole.kind}, not the whole fan`];
+  if (hazard.phase !== 'live') return [];
+  const part = hazard.shape;
+  if (part.kind !== 'sector') return [`the mark says ${mark.kind} and the live shape is a ${part.kind}, not a part of the fan`];
+  const faults: string[] = [];
+  for (const key of FAN_KEYS) if (part[key] !== whole[key]) faults.push(`the live part's ${key} is ${part[key]}, the whole fan's ${whole[key]}`);
+  if (!(part.halfAngle > 0)) faults.push(`the live part's half angle is ${part.halfAngle}`);
+  else {
+    const off = part.dir - whole.dir;
+    const round = off - TAU * Math.round(off / TAU);
+    if (Math.abs(round) + part.halfAngle > whole.halfAngle + FAN_HAIR) faults.push(`the live part (middle ${part.dir}, half angle ${part.halfAngle}) reaches past the whole fan (middle ${whole.dir}, half angle ${whole.halfAngle})`);
+  }
+  return faults;
 }
