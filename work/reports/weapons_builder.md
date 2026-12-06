@@ -2,6 +2,72 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T53: MAIN OF T52 MERGED IN, AND THE GRID'S RED UNDER ADDENDUM 042 CURED (the lead's notice of 11:16 AM MT, Dec 6, 2026)
+
+Written at 12:23 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME (it moved with main's merge, 7e5612b0, and by nothing of mine). No PICK new. No number of the rules moved; no file of src changed by this section's work.
+
+### The commits
+
+- 46d95daa5e6dc002ab228d000b7bff75684371ad: the merge of origin/main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52 landed) into 0f4f16add479604f5b1e5ceba9c54c8e64807232. It merged by itself; no path of my folders in conflict. A merge, no rebase, no force; the trailer is on it.
+- aaeda445fdc0ebceee11b80238f4c4b61e3114fc: the cure. Two files, both tests of mine: tests/sim/weapons/made_loop.ts (`standOutStart`) and tests/sim/weapons/made_7e_grid.test.ts (rev f: one call in `ride`, a paragraph in the head). No assertion cut, none loosened; `expect(UNREACHED).toEqual([])` stands.
+- This report's commit on top holds the report alone.
+
+### The red (the rider and field builder's finding of 11:07 AM MT)
+
+Addendum 042, rule 1: a knight who has never steered takes no hurt in a level's first teach_ride_caption_s seconds. The grid lays the Steel line's pulse by a made hit on the rider (`m.modules.rider.hurt`); the pulse comes "on a hit that takes the rider's health". Under 042 that hit is turned away before a rider who never steered, no pulse comes, and a state a body shows only inside the window is beyond every bed.
+
+- MEASURED red, on his tree 2639947f8b938126bad39eb17cc688ca3722afd9 (042 on the main of T51), the grid alone, 11:08:19 to 11:12:52: 1 failed, 640 passed (641); 638 cells; NOT REACHED (2): push by the Steel pulse on the Splitter in 'recovery' and on the Burrower in 'recovery'.
+- NOT RUN: the same red on the merged head without the cure (the red is shown on his older tree only).
+
+### The cure, and why it is his second way and not the lead's default
+
+The lead's word: "yours to cure by your pick of his two ways; if you have no reason for the other, give the test one step of steer before the ride, so that it measures what it measured". I built the step of steer first and MEASURED it. It does not measure what the grid measured, so I took the other way.
+
+| the grid alone, on the merged head | tests | cells | not reached | cells on another bed | pushes on the push's own point | cells moved against the head without a cure |
+|---|---|---|---|---|---|---|
+| no cure (verbose, 11:25 to 11:34 beside the row below) | 643 passed | 640 | 0 | 109 | 8 | (the base) |
+| one step of steer, then the stick let go (way 1) | 643 passed | 640 | 0 | 101 | 0 | 18 |
+| the window stood out on the start's point (way 2, TAKEN), 11:37:15 to 11:42:47 | 643 passed | 640 | 0 | 109 | 8 | 0 |
+| way 2 with the rider builder's src/sim/rider/index.ts of 71575c19 (042 over this main) laid over uncommitted and put back, 11:43:37 to 11:49:04 | 643 passed | 640 | 0 | 109 | 8 | 0 |
+
+"Cells moved" is a compare of all 643 test names (each names its step, its bed and whether the push stood on its own point) between two verbose runs.
+
+WHY WAY 1 MOVES 18 CELLS (MEASURED by a probe outside the repo, /tmp/reads/own.test.ts; STATED until a test holds it). One step of steer leaves the knight 1/75 L (0.01333) off the round point (0, 0) of the start. A Flier that comes down on him, or a Burrower that comes up under him, then stands 1.7e-18 L off his point, the last bit of a float sum, and not on it. Before a knight at (0, 0) the same body stands on his very point, distance 0 exactly. So with way 1 the eight cells of "a push from the body's very point" (frame.ts, push, the PICK of BALANCE-build.md l.112; the helper's finding 8 of Dec 4) turn into whole pushes on the grid's own bed, ten more cells of the Flier's recovery and the Burrower's tell and recovery come home from the late beds, and the grid holds no cell of the own point at all. All 18 are the Flier's 'recovery' and the Burrower's 'tell' and 'recovery' under the six pushes.
+
+WAY 2 AS BUILT: `standOutStart(m)` steps the loop ctx.ticks(settingNumber('teach_ride_caption_s')) times with no input, on the bed that holds no body yet, and throws if the knight has left his point or a body has come. `ride` calls it before the body is put; the steps of a ride are counted from there. The test's hand reaches into no part of the rider's own. On a tree without 042 it is that many still steps (MEASURED by a probe: 300 steps, 15 to 39 ms; nothing of the state moves but the clock, run.gateTick and the events mutationStage and checkpoint).
+
+WHAT IT COSTS: the grid alone 259 s without the cure, 329 s with it (324 s under 042): about 70 s more. The folder: 884 s at 10:35 before the merge, 966 s now (the merge is in that difference too).
+
+A THIRD WAY, TRIED AND DROPPED before the lead's word: four beds more, appended last, of a rider who touches the stick once. Green on my tree, one cell moved to the new bed; never run under 042. Not in any commit.
+
+### A FINDING for the lead (the plan's or mine, his to rule; no fault of a first ten minutes)
+
+The PICK "a body on the source's very point is asked no push" (frame.ts l.1227, BALANCE-build.md l.112 names no way for it) guards in play only a knight who has not moved since the run began. Once he has ridden a step, the body that lands on him is one last bit of a float off his point, takes the whole push, and its way is the sign of that bit (along +x in the probe). MEASURED by the probe only; STATED until a test holds it. It is the same in every run of a seed. My pick: leave it (any way off the knight is a way, and the plan names none); to hold it, a test of the real loop with a ridden knight would be the first row. tests/sim/weapons/push_share.test.ts holds the PICK itself on the fixture; the grid holds it in the real loop on eight cells, which is why I kept them.
+
+### MEASURED on aaeda445 (each run alone on this machine; beside the two folder runs I read source and wrote drafts under /tmp, and ran nothing)
+
+- `npx tsc --noEmit`: exit 0.
+- My folder at 0.75, `npx vitest run tests/sim/weapons`, 11:49:43 to 12:05:52: 95 files, 3,002 passed, 0 failed, 1 skipped.
+- My folder with the ONE line 1.00 laid over src/data/settings.json (line 2740 now, it was 2728 before the merge; committed nowhere, put back, the tree clean after), 12:06:13 to 12:22:15: 95 files, 3,002 passed, 0 failed, 1 skipped.
+- `npm run build`: exit 0 (built in 11.75 s).
+- The grid under 042: the table's last row.
+
+### NOT RUN
+
+- The whole `npm test` on the merged head (the plan-values check, and vitest outside tests/sim/weapons). The lead's notice names 10 FAIL of the page check as known reds of main; I ran none of it.
+- The rider builder's own tests (tests/sim/rider/start-safe.test.ts, tests/sim/field/loop.test.ts) and my folder as a whole under 042: under 042 I ran the grid alone.
+- The cards and chests builder's tests against the reads rows.
+- No ride (npm run bots, the play proof): not in the order.
+
+### UNKNOWN
+
+- Whether another test of mine goes red under 042 beyond the one he named: he mailed one; I ran one.
+
+### NOT DONE, and next
+
+- The Comet Flail and the Quiver: ruled by the lead at 11:54 AM MT (the comet takes nothing; the circle's fireball takes the Quiver by the Fireball's rule before evolving). Not in this sha. It is the next row, red first, and is mailed as a sha of its own if it is green and measured.
+- "042" for the rise of a results screen: I read my report, my test names and my file names; none says it.
+
 ## T53: WHAT A WEAPON READS IS SAID ON ITS WeaponDef (the lead's row of 9:32 AM MT, Dec 6, 2026)
 
 Written at 11:07 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME.
