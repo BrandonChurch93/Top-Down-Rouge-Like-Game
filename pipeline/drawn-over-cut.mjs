@@ -28,7 +28,8 @@
 // (read by a person from a painter's line the script only pins) or UNKNOWN.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 
 export class CutError extends Error {}
@@ -245,6 +246,27 @@ export function standsIn({ firstS, closeS, ringS, clearS }) {
   return true;
 }
 
+/**
+ * The bodies a level meets before a second, each once at its first second, in the order of their coming: by
+ * a row of the minute plan (its start), by an event (the second of its first turn), by the gold runner (his
+ * times). A second equal to the bound is outside it.
+ */
+export function metIn({ rows, events, gold }, beforeS) {
+  if (!(beforeS > 0)) throw new CutError(`The bound of the first seconds is above 0, got ${beforeS}`);
+  const comes = [];
+  for (const r of rows) for (const body of r.bodies) comes.push({ body, atS: r.startS, by: 'wave' });
+  for (const e of events) for (const body of e.bodies) comes.push({ body, atS: e.firstS, by: e.kind });
+  if (gold) for (const atS of gold.timesS) comes.push({ body: gold.body, atS, by: 'gold' });
+  const out = [];
+  for (const c of comes.filter((x) => x.atS < beforeS).sort((a, b) => a.atS - b.atS)) if (!out.some((o) => o.body === c.body)) out.push(c);
+  return out;
+}
+
+/** The bytes more when only the named parts are cut: each named part's bytes times its factor less one. */
+export function moreOf(parts, named) {
+  return parts.reduce((s, p) => s + (named.has(p.part) ? p.bytes * (p.factor - 1) : 0), 0);
+}
+
 // ---------- the reads ----------
 
 function readText(root, file) {
@@ -396,6 +418,60 @@ function scheduleOf(root, r, landNumber, code, zoomOf) {
   return { levels, roster, furtherFrom: need(r, 'further_from'), clearS: need(r, 'clear_before') };
 }
 
+/** The director's modules this script asks (the tree's own code, loaded by the tree's own vite; nothing of them is copied here). */
+const DIRECTOR = '/src/sim/director/index.ts';
+const DIRECTOR_SWEEP = '/src/sim/director/sweep.ts';
+const CONTRACT = '/src/sim/contract/index.ts';
+
+/**
+ * What the director's own plan sends in each level of a land, asked of the tree's code and not copied: the
+ * bodies of each row of the minute plan (`rowsOfLevel`, `minutePlan`), of each event at its first second
+ * (`EVENT_KINDS`, `ev_<kind>_first_s`, `eventBody` by every outcome of its draw; the sweep's flock in the
+ * stampede's place where the level has met it, `sweepBody`), and the gold runner with his times (`goldRunner`,
+ * `goldTimesS`). No ride: these are the plan's seconds, not the seconds a run reached.
+ */
+export async function directorPlan(root, landNumber) {
+  const fault = (what) => new CutError(`FAULT, the director's plan cannot be asked: ${what}`);
+  let vite;
+  try {
+    vite = await import(pathToFileURL(createRequire(path.join(root, 'package.json')).resolve('vite')).href);
+  } catch (e) { throw fault(`no vite in ${root} (${e.message})`); }
+  const server = await vite.createServer({ root, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] } });
+  try {
+    const dir = await server.ssrLoadModule(DIRECTOR), sweep = await server.ssrLoadModule(DIRECTOR_SWEEP), contract = await server.ssrLoadModule(CONTRACT);
+    for (const [mod, file, names] of [[dir, DIRECTOR, ['rowsOfLevel', 'minutePlan', 'taughtBodies', 'eventBody', 'EVENT_KINDS', 'goldRunner', 'goldTimesS']], [sweep, DIRECTOR_SWEEP, ['sweepBody']], [contract, CONTRACT, ['makeFixture', 'levelId']]]) {
+      for (const n of names) if (mod[n] === undefined) throw fault(`${file} exports no ${n}`);
+    }
+    const { data } = contract.makeFixture();
+    const la = readJson(root, LEVELS_FILE).lands?.find((l) => l.number === landNumber);
+    if (!la) throw fault(`${LEVELS_FILE} holds no land ${landNumber}`);
+    const perMinute = 60; // seconds in a minute of the clock: no number of the game
+    return la.levels.map((l) => {
+      const level = data.level(contract.levelId({ land: landNumber, level: l.level }));
+      const rows = dir.rowsOfLevel(level).map((row) => ({ startS: row.startS, bodies: dir.minutePlan(data, level, row.startS / perMinute).slots.map((x) => String(x.body)) }));
+      const taught = dir.taughtBodies(data, level), flock = sweep.sweepBody(data, level);
+      const events = [];
+      if (taught.length > 0) {
+        for (const kind of dir.EVENT_KINDS) {
+          const firstS = data.number(`ev_${kind}_first_s`);
+          if (kind === 'stampede' && flock !== null) { events.push({ kind: 'sweep', firstS, bodies: [String(flock.id)] }); continue; }
+          const bodies = [];
+          let outcomes = 1;
+          for (let k = 0; k < outcomes; k++) {
+            const body = dir.eventBody(kind, taught, (n) => { if (n > outcomes) outcomes = n; return k < n ? k : n - 1; });
+            if (!bodies.includes(String(body.id))) bodies.push(String(body.id));
+          }
+          events.push({ kind, firstS, bodies });
+        }
+      }
+      const runner = dir.goldRunner(data, level);
+      return { level: l.level, rows, events, gold: runner ? { body: String(runner.id), timesS: dir.goldTimesS(level) } : null };
+    });
+  } finally {
+    await server.close();
+  }
+}
+
 // ---------- the table ----------
 
 /** Everything the table says, as data. `root`: the tree it is read from. `own`: the tree whose two tables of reads and kinds it goes by (the script's own). */
@@ -449,6 +525,14 @@ export function tableOf(root = ROOT, { land = 1, level = 1, own = ROOT } = {}) {
     { sheets: packs.land.json.sheets, frames: Object.fromEntries(Object.entries(packs.land.json.frames).filter(([n]) => loadedIn(l)(n.split('/')[0]))) },
     (n) => owner.get(`land:${n}`),
   );
+  const partOf = (n) => n.split('/')[0];
+  // the sheet bytes of each part, pack by pack; and of the land's pack level by level, as each level loads it
+  const partBytes = Object.fromEntries(Object.entries(packs).map(([name, pack]) => [name, sheetShares(pack.json, partOf)]));
+  const landLevels = sched.levels.map((L) => {
+    const l = loadsOf(root, L.code, lv.land).level;
+    const frames = Object.fromEntries(Object.entries(packs.land.json.frames).filter(([n]) => loadedIn(l)(partOf(n))));
+    return { number: L.number, code: L.code, loads: l, partBytes: sheetShares({ sheets: packs.land.json.sheets, frames }, partOf) };
+  });
   const loadedPart = loadedIn(loads), sharesLoaded = sharesIn(loads);
   const loadedHeavy = loadedIn(heaviest), sharesHeavy = sharesIn(heaviest);
 
@@ -523,7 +607,7 @@ export function tableOf(root = ROOT, { land = 1, level = 1, own = ROOT } = {}) {
       const over = windows.map((win) => drawnOverCut({ windowPxPerL: win.pxPerL, zoom: start, partPxPerL: pxOf(p), scale: most }) > 1 + AT_CUT);
       const can = windows.map((_, i) => stand.some((s) => s.per[i]));
       const factorCan = cutFactor(windows.filter((_, i) => can[i]).map((win) => drawnOverCut({ windowPxPerL: win.pxPerL, zoom: start, partPxPerL: pxOf(p), scale: most })));
-      return { part: p, pxPerL: pxOf(p), closer: pack.json.parts[p].closer, frames: names.length, bytes: frameBytes(pack.json, names), factor, factorCan, stand, can, over, loaded: w.pack !== 'land' || loadedPart(p), heavy: w.pack !== 'land' || loadedHeavy(p), group: groupOf.get(p) };
+      return { part: p, pxPerL: pxOf(p), closer: pack.json.parts[p].closer, frames: names.length, bytes: frameBytes(pack.json, names), factor, factorCan, stand, can, over, looks: looksOfPart.map((l) => l.look), loaded: w.pack !== 'land' || loadedPart(p), heavy: w.pack !== 'land' || loadedHeavy(p), group: groupOf.get(p) };
     });
     const framesBytes = byPart.reduce((s, p) => s + p.bytes, 0);
     const framesCut = byPart.reduce((s, p) => s + p.bytes * p.factor, 0);
@@ -557,7 +641,7 @@ export function tableOf(root = ROOT, { land = 1, level = 1, own = ROOT } = {}) {
   }
   others.push('The danger marks, the rings and the lines of the ground: drawn by code as shapes (src/world/marks/, `sink.add`), no picture and no cut: they are as sharp at every zoom (STATED, read in src/world/marks/paint.ts; not pinned).');
   others.push('The flash of a hit body made at the draw, and the words the page makes itself: textures no pack holds (pipeline/PICTURE-MEMORY.tsv counts them). Not in this table.');
-  return { others, ledger, reads: r.said, rule, windows, level: lv, zoom, crowd, rateHolds, steepest, ratePerS: need(r, 'rate_per_s'), packs, loads, heaviest, sched, pins: r.pins, rows: out, where: where.length };
+  return { others, ledger, reads: r.said, rule, windows, level: lv, zoom, crowd, rateHolds, steepest, ratePerS: need(r, 'rate_per_s'), packs, loads, heaviest, sched, pins: r.pins, partBytes, landLevels, rows: out, where: where.length };
 }
 
 // ---------- the words ----------
@@ -577,7 +661,7 @@ function gitHead(root) {
   return { head: run('rev-parse', 'HEAD'), tree: run('rev-parse', 'HEAD^{tree}') };
 }
 
-export function markdown(t, { root = ROOT, at = '' } = {}) {
+export function markdown(t, { root = ROOT, at = '', first = null, took = null } = {}) {
   const g = gitHead(root);
   const L = [];
   const win = (k) => t.windows.find((w) => w.key === k);
@@ -746,6 +830,53 @@ export function markdown(t, { root = ROOT, at = '' } = {}) {
     L.push(`- The rows of the ground and the walls stand in these sums as in (c): whether their sources hold the pixels is not read here.`);
     L.push('');
   }
+  if (first) {
+    const f = onlyFirst(t, first.plan, first.firstS, first.kinds);
+    const by = { wave: 'the waves', gold: 'the gold runner', sweep: 'the Crow Sweep', stampede: 'a stampede', ring: 'an event ring', ambush: 'an ambush' };
+    L.push(`## (e) Only the regulars met in the first ${f.firstS} s of each level, and ${f.kinds.map((k) => `"${k}"`).join(', ')}`);
+    L.push('');
+    L.push(`The lead's order of Dec 6, 2026, 6:06 AM MT: "the same sums if ONLY the regulars met in the first 300 s of each level and the common effects are cut at the closer view's size ... per level of land 1, with the megabytes the knight's own denser cut already took". The ${f.firstS} s are the order's (\`--first-s\`), the kinds beside the regulars are named at the call (\`--first-kinds\`).`);
+    L.push('');
+    L.push(`- WHO IS MET, AND WHEN: asked of the director's own code on this tree, loaded by the tree's vite and not copied (\`${DIRECTOR.slice(1)}\`: \`rowsOfLevel\`, \`minutePlan\`, \`taughtBodies\`, \`eventBody\`, \`EVENT_KINDS\`, \`goldRunner\`, \`goldTimesS\`; \`${DIRECTOR_SWEEP.slice(1)}\`: \`sweepBody\`; the settings \`ev_<kind>_first_s\`). A body is met at the start of the first row of the minute plan that holds it, at an event's first second (every outcome of the event's draw counted), or at a gold runner's time. These are the PLAN'S seconds: no ride; an event waits for its gap and its place, so it may come later than its first second, never sooner. MEASURED that the plan says so; STATED that a ride shows it then.`);
+    L.push('- NOT COUNTED: what a body bears (a Summoner\'s raise, a Splitter\'s children: bodies of the same land\'s regulars, met or not by this list), and an elite (section (d)).');
+    L.push(`- A pack is cut once for all its levels: THE PARTS CUT are those met in the first ${f.firstS} s of ANY level of the land (${f.cut.size} of the ${f.cut.size + f.uncut.length} regular parts${f.uncut.length ? `; not cut: ${f.uncut.map((p) => `\`${p}\``).join(', ')}` : ''}). Each level pays for the cut parts it loads. "Only its own" is what the level would pay were the parts of its own first ${f.firstS} s alone cut.`);
+    L.push(`- The ${f.firstS} s are taken as the order writes them. AFTER THE RING marks a body the plan first sends at or after the level's first ring fight, when the close view has ended (section (d)).`);
+    L.push(`- The factor is that of (c): each part cut for the worst window. THE DATA BUILDER'S SUMS: no lay.`);
+    L.push('');
+    L.push(`| level | the regulars met in its first ${f.firstS} s (the second, and what brings it) | the land's pack in the level today, B | more, the cut parts it loads | more, only its own | ${f.beside.map((b) => `more, ${b.kind}`).join(' | ')} | MORE IN ALL |`);
+    L.push(`|---|---|---|---|---|${f.beside.map(() => '---').join('|')}|---|`);
+    for (const l of f.levels) {
+      const all = l.moreCut + l.beside.reduce((a, b) => a + b, 0);
+      const ringS = t.sched.levels.find((x) => x.number === l.level)?.zoom.ringS;
+      L.push(`| ${l.code} | ${l.met.map((m) => `${m.name} ${m.atS} s (${by[m.by] ?? m.by}${ringS !== undefined && m.atS >= ringS ? ', AFTER THE RING' : ''})${m.parts.length ? '' : ' NO PART'}`).join('; ')} | ${l.L.loads ? whole(l.L.loads.bytes) : 'no row'} | ${mb(l.moreCut)} | ${mb(l.moreOwn)} | ${l.beside.map((b) => mb(b)).join(' | ')} | ${mb(all)} |`);
+    }
+    L.push('');
+    L.push('The parts cut, with the levels that meet each in their first seconds and the sheet bytes each holds where it is loaded:');
+    L.push('');
+    L.push('| part | px to one L | grows by | met in the first seconds of the levels | its share of the sheets, B (the most of any level) | more |');
+    L.push('|---|---|---|---|---|---|');
+    const spans = (ns) => { const out = []; for (const n of ns) { const last = out[out.length - 1]; if (last && last[1] === n - 1) last[1] = n; else out.push([n, n]); } return out.map(([a, b]) => (a === b ? `${a}` : `${a} to ${b}`)).join(', '); };
+    for (const part of [...f.cut].sort()) {
+      const p = t.rows.flatMap((r) => (r.stands === 'roster' ? r.byPart : [])).find((x) => x.part === part);
+      const most = Math.max(...f.levels.map((l) => l.L.partBytes.get(part) ?? 0));
+      L.push(`| \`${part}\` | ${p.pxPerL} | ${fx(p.factor, 3)} | ${spans(f.levels.filter((l) => l.parts.has(part)).map((l) => l.level))} | ${whole(most)} | ${mb(most * (p.factor - 1))} |`);
+    }
+    L.push('');
+    if (took) {
+      L.push(`### What the knight's own denser cut already took (this tree beside ${took.said})`);
+      L.push('');
+      L.push('Every part whose px to one L differs between the two trees\' packs; its bytes are its share of the sheets it lies on (THE DATA BUILDER\'S SUM), the pack\'s whole sheets are MEASURED from the two `pack.json`.');
+      L.push('');
+      L.push('| pack | part | px to one L before | now | its share of the sheets before, B | now, B | more |');
+      L.push('|---|---|---|---|---|---|---|');
+      for (const k of took.packs) {
+        if (k.missing) { L.push(`| \`${k.key}\` | ${k.file} is not in the other tree | | | | | |`); continue; }
+        for (const p of k.parts) L.push(`| \`${k.key}\` | \`${p.part}\` | ${p.pxWas} | ${p.pxNow} | ${whole(p.was)} | ${whole(p.now)} | ${mb(p.now - p.was)} |`);
+        L.push(`| \`${k.key}\` | THE PACK'S SHEETS WHOLE${k.parts.length ? '' : ' (no part\'s px to one L differs: what differs between the trees here is no denser cut)'} | | | ${whole(k.totalWas)} | ${whole(k.totalNow)} | ${mb(k.totalNow - k.totalWas)} |`);
+      }
+      L.push('');
+    }
+  }
   L.push('## Part by part (MEASURED)');
   L.push('');
   L.push(`| kind | part | px to one L | frames | frames, B | in ${t.level.code} | in ${t.heaviest ? t.heaviest.code : 'the heaviest'} | ${t.windows.map((w) => `${w.name}, start / 1.00`).join(' | ')} | grows by if cut |`);
@@ -785,13 +916,71 @@ function worstWindow(t) {
   return t.windows.reduce((a, b) => (b.pxPerL > a.pxPerL ? b : a)).key;
 }
 
+/**
+ * The sums if only the regulars a level meets before a second, and the named kinds beside them, are cut for
+ * the start (the lead's order of Dec 6, 2026, 6:06 AM MT): level by level of the land. A pack is cut once for
+ * all its levels, so the parts cut are those met in the first seconds of ANY level; each level then pays for
+ * the cut parts it loads.
+ */
+export function onlyFirst(t, plan, firstS, kinds) {
+  const roster = t.rows.filter((r) => r.stands === 'roster' && !r.sharedWith);
+  const beside = kinds.map((k) => {
+    const r = t.rows.find((x) => x.kind === k && !x.sharedWith);
+    if (!r) throw new CutError(`FAULT, ${WHERE_FILE} holds no kind "${k}" (--first-kinds)`);
+    return r;
+  });
+  const nameOf = (id) => t.sched.roster.get(id)?.name ?? id;
+  const levels = plan.map((pl) => {
+    const L = t.landLevels.find((x) => x.number === pl.level);
+    if (!L) throw new CutError(`FAULT, the director's plan names a level ${pl.level} the land does not hold`);
+    const met = metIn(pl, firstS).map((m) => {
+      const parts = roster.flatMap((r) => r.byPart).filter((p) => p.looks.includes(m.body) && p.stand.find((x) => x.level === pl.level)?.comes.length > 0).map((p) => p.part);
+      return { ...m, name: nameOf(m.body), parts };
+    });
+    return { level: pl.level, code: L.code, L, met, parts: new Set(met.flatMap((m) => m.parts)) };
+  });
+  const cut = new Set(levels.flatMap((l) => [...l.parts]));
+  const besideMore = beside.map((r) => ({ kind: r.kind, pack: r.pack, more: r.pack === 'land' ? null : moreOf(r.byPart.map((p) => ({ part: p.part, bytes: t.partBytes[r.pack].get(p.part) ?? 0, factor: p.factor })), new Set(r.byPart.map((p) => p.part))), row: r }));
+  for (const l of levels) {
+    const ofLevel = roster.flatMap((r) => r.byPart).map((p) => ({ part: p.part, bytes: l.L.partBytes.get(p.part) ?? 0, factor: p.factor }));
+    l.moreCut = moreOf(ofLevel, cut);
+    l.moreOwn = moreOf(ofLevel, l.parts);
+    l.beside = besideMore.map((b) => b.more ?? moreOf(b.row.byPart.map((p) => ({ part: p.part, bytes: l.L.partBytes.get(p.part) ?? 0, factor: p.factor })), new Set(b.row.byPart.map((p) => p.part))));
+  }
+  return { firstS, kinds, levels, cut, beside: besideMore, uncut: roster.flatMap((r) => r.byPart).filter((p) => !cut.has(p.part)).map((p) => p.part) };
+}
+
+/**
+ * What a denser cut already took: the parts whose px to one L in this tree's packs differ from another
+ * tree's (--before), each with its share of the sheets in both, and each pack's sheets whole in both.
+ */
+export function tookOf(beforeRoot, packs) {
+  const out = [];
+  for (const [key, pack] of Object.entries(packs)) {
+    const file = path.join(beforeRoot, pack.file);
+    if (!fs.existsSync(file)) { out.push({ key, file: pack.file, missing: true }); continue; }
+    const before = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const total = (j) => Object.values(j.sheets).reduce((s, x) => s + x.width * x.height * BYTES_A_PIXEL, 0);
+    const partOf = (n) => n.split('/')[0];
+    const now = sheetShares(pack.json, partOf), was = sheetShares(before, partOf);
+    const parts = Object.keys(pack.json.parts).filter((p) => before.parts?.[p] && Math.abs(before.parts[p].pxPerL - pack.json.parts[p].pxPerL) > AT_CUT)
+      .map((p) => ({ part: p, pxNow: pack.json.parts[p].pxPerL, pxWas: before.parts[p].pxPerL, now: now.get(p) ?? 0, was: was.get(p) ?? 0 }));
+    out.push({ key, file: pack.file, totalNow: total(pack.json), totalWas: total(before), parts });
+  }
+  return out;
+}
+
 // ---------- the call ----------
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const arg = (name) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : undefined; };
   try {
-    const t = tableOf(arg('--root') ? path.resolve(arg('--root')) : ROOT, { land: Number(arg('--land') ?? 1), level: Number(arg('--level') ?? 1) });
-    const text = markdown(t, { at: arg('--at') ?? '', root: arg('--root') ? path.resolve(arg('--root')) : ROOT });
+    const root = arg('--root') ? path.resolve(arg('--root')) : ROOT, land = Number(arg('--land') ?? 1);
+    const t = tableOf(root, { land, level: Number(arg('--level') ?? 1) });
+    // section (e) is made where the call names the bound of the first seconds; the number is the caller's
+    const first = arg('--first-s') ? { firstS: Number(arg('--first-s')), kinds: (arg('--first-kinds') ?? '').split(';').map((k) => k.trim()).filter(Boolean), plan: await directorPlan(root, land) } : null;
+    const took = arg('--before') ? { said: arg('--before-said') ?? arg('--before'), packs: tookOf(path.resolve(arg('--before')), t.packs) } : null;
+    const text = markdown(t, { at: arg('--at') ?? '', root, first, took });
     const to = arg('--write');
     if (to) { fs.writeFileSync(path.resolve(to), text); process.stdout.write(`${to}: ${t.rows.length} rows, ${text.length} characters\n`); }
     else process.stdout.write(text);

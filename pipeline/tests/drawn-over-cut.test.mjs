@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   AT_CUT, CutError, viewOf, smoothStep, shareAtStep, zoomAtOne, drawnOverCut, secondsCloser, crowdAt, frameBytes,
-  sheetShares, cutFactor, pinLine, kindOfPart, worstFrame, holdsLevel, slotsOf, regularShown, standsIn,
+  sheetShares, cutFactor, pinLine, kindOfPart, worstFrame, holdsLevel, slotsOf, regularShown, standsIn, metIn, moreOf,
 } from '../drawn-over-cut.mjs';
 
 const near = (a, b, why) => assert.ok(Math.abs(a - b) < 1e-9, `${why}: ${a} is not ${b}`);
@@ -134,4 +134,29 @@ test('drawn over cut: a thing stands in the close view when it comes before the 
   assert.equal(standsIn({ firstS: 125, closeS: 150, ringS: 150, clearS: 30 }), false);
   assert.equal(standsIn({ firstS: 120, closeS: 150, ringS: 150, clearS: 30 }), true, 'on the edge of the clear time it still comes');
   assert.equal(standsIn({ firstS: 125, closeS: 150, ringS: undefined, clearS: 30 }), true, 'a level with no fight has no clear time');
+});
+
+test('drawn over cut: the bodies a level meets before a second: by its rows, its events and its gold runner, each at its first second', () => {
+  const plan = {
+    rows: [{ startS: 0, bodies: ['a'] }, { startS: 60, bodies: ['a', 'b'] }, { startS: 300, bodies: ['c'] }, { startS: 240, bodies: ['d'] }],
+    events: [{ kind: 'stampede', firstS: 120, bodies: ['a', 'e'] }, { kind: 'ring', firstS: 300, bodies: ['f'] }],
+    gold: { body: 'g', timesS: [135, 480] },
+  };
+  assert.deepEqual(metIn(plan, 300), [
+    { body: 'a', atS: 0, by: 'wave' }, { body: 'b', atS: 60, by: 'wave' }, { body: 'e', atS: 120, by: 'stampede' },
+    { body: 'g', atS: 135, by: 'gold' }, { body: 'd', atS: 240, by: 'wave' },
+  ]);
+  // a second is before the bound or it is not: the bound itself is outside
+  assert.deepEqual(metIn({ rows: [{ startS: 60, bodies: ['b'] }], events: [], gold: { body: 'g', timesS: [60] } }, 60), []);
+  assert.deepEqual(metIn({ rows: [], events: [], gold: null }, 300), []);
+  assert.throws(() => metIn(plan, 0), /above 0/);
+});
+
+test('drawn over cut: the bytes more when only the named parts are cut, level by level', () => {
+  // two parts in a level, one named: its bytes grow by its factor, the other's stay
+  const parts = [{ part: 'x', bytes: 1000, factor: 1.75 }, { part: 'y', bytes: 4000, factor: 1.75 }];
+  assert.equal(moreOf(parts, new Set(['x'])), 750);
+  assert.equal(moreOf(parts, new Set(['x', 'y'])), 3750);
+  assert.equal(moreOf(parts, new Set()), 0);
+  assert.equal(moreOf([{ part: 'x', bytes: 1000, factor: 1 }], new Set(['x'])), 0);
 });

@@ -1,6 +1,6 @@
 # What is drawn above its cut at the closer start
 
-Made by `node pipeline/drawn-over-cut.mjs`; never by hand. Made Dec 6, 2026, 5:49 AM MT. Read from the tree of commit 586bae1928b5ce94bfe8985874ce72d3d81e9a9d (tree c01620155e5d6e0cff38b903f608abf34ac85bcb). The level: LA1.1.
+Made by `node pipeline/drawn-over-cut.mjs`; never by hand. Made Dec 6, 2026, 6:14 AM MT. Read from the tree of commit ebe45feb9a429af5d879d4f8982cd0c675acf792 (tree d01f2a86cc81c353ff029bbb73a707a4fc19a144). The level: LA1.1.
 
 The lead's row of Dec 6, 2026, 5:18 AM MT: one row a kind of picture drawn in a ride, by the four windows: (a) drawn pixels over cut pixels at the start value of the field's view and at 1.00; (b) for how many seconds of the level the view is closer than the zoom at which the kind is drawn at 1.00; (c) the bytes on the card today and if cut so that it is drawn at no more than 1.00 at the start value.
 
@@ -262,6 +262,56 @@ Each cell: can the kind stand in that window while the view is closer than its c
 - AT THE PEAK, LA1.10: 119.6 MB more if every part is cut for the start, 74.5 MB more if only the parts that can stand in the close view are; the 45.1 MB between them are the parts that cannot.
 - "Only the parts that can" leaves at today's cut every part that cannot stand in the close view in any window, and cuts the others for the worst of the windows in which they can.
 - The rows of the ground and the walls stand in these sums as in (c): whether their sources hold the pixels is not read here.
+
+## (e) Only the regulars met in the first 300 s of each level, and "effects"
+
+The lead's order of Dec 6, 2026, 6:06 AM MT: "the same sums if ONLY the regulars met in the first 300 s of each level and the common effects are cut at the closer view's size ... per level of land 1, with the megabytes the knight's own denser cut already took". The 300 s are the order's (`--first-s`), the kinds beside the regulars are named at the call (`--first-kinds`).
+
+- WHO IS MET, AND WHEN: asked of the director's own code on this tree, loaded by the tree's vite and not copied (`src/sim/director/index.ts`: `rowsOfLevel`, `minutePlan`, `taughtBodies`, `eventBody`, `EVENT_KINDS`, `goldRunner`, `goldTimesS`; `src/sim/director/sweep.ts`: `sweepBody`; the settings `ev_<kind>_first_s`). A body is met at the start of the first row of the minute plan that holds it, at an event's first second (every outcome of the event's draw counted), or at a gold runner's time. These are the PLAN'S seconds: no ride; an event waits for its gap and its place, so it may come later than its first second, never sooner. MEASURED that the plan says so; STATED that a ride shows it then.
+- NOT COUNTED: what a body bears (a Summoner's raise, a Splitter's children: bodies of the same land's regulars, met or not by this list), and an elite (section (d)).
+- A pack is cut once for all its levels: THE PARTS CUT are those met in the first 300 s of ANY level of the land (11 of the 12 regular parts; not cut: `body-la1-warhorn-herald-tougher`). Each level pays for the cut parts it loads. "Only its own" is what the level would pay were the parts of its own first 300 s alone cut.
+- The 300 s are taken as the order writes them. AFTER THE RING marks a body the plan first sends at or after the level's first ring fight, when the close view has ended (section (d)).
+- The factor is that of (c): each part cut for the worst window. THE DATA BUILDER'S SUMS: no lay.
+
+| level | the regulars met in its first 300 s (the second, and what brings it) | the land's pack in the level today, B | more, the cut parts it loads | more, only its own | more, effects | MORE IN ALL |
+|---|---|---|---|---|---|---|
+| LA1.1 | Boar Raider 0 s (the waves); Gargoyle Hound 60 s (the waves) | 73,747,600 | 1.0 MB | 1.0 MB | 7.3 MB | 8.3 MB |
+| LA1.2 | Boar Raider 0 s (the waves); Ogre-Knight 60 s (the waves); Gargoyle Hound 120 s (the waves); Brigand Crossbowman 180 s (the waves) | 88,370,320 | 4.1 MB | 4.1 MB | 7.3 MB | 11.5 MB |
+| LA1.3 | Boar Raider 0 s (the waves); Siege Sapper 60 s (the waves); Gargoyle Hound 120 s (the waves); Battering Rammer 180 s (the waves); Brigand Crossbowman 240 s (the waves, AFTER THE RING) | 108,887,184 | 6.4 MB | 4.0 MB | 7.3 MB | 13.7 MB |
+| LA1.4 | Boar Raider 0 s (the waves); Warhorn Herald 60 s (the waves); Gargoyle Hound 120 s (the waves); Rookery Gargoyle 180 s (the waves); Brigand Crossbowman 240 s (the waves, AFTER THE RING) | 103,922,832 | 8.2 MB | 3.7 MB | 7.3 MB | 15.6 MB |
+| LA1.5 | Boar Raider 0 s (the waves); Gargoyle Hound 60 s (the waves); Carrion Crow-Swarm 120 s (the Crow Sweep); Brigand Crossbowman 180 s (the waves); Siege Sapper 240 s (the waves, AFTER THE RING) | 109,839,504 | 8.6 MB | 2.6 MB | 7.3 MB | 15.9 MB |
+| LA1.6 | Boar Raider 0 s (the waves); Gargoyle Hound 60 s (the waves); Carrion Crow-Swarm 120 s (the Crow Sweep); Camp Looter 135 s (the gold runner); Brigand Crossbowman 180 s (the waves); Siege Sapper 240 s (the waves, AFTER THE RING) | 111,985,808 | 9.2 MB | 3.2 MB | 7.3 MB | 16.5 MB |
+| LA1.7 | Boar Raider 0 s (the waves); Gargoyle Hound 60 s (the waves); Carrion Crow-Swarm 120 s (the Crow Sweep); Camp Looter 135 s (the gold runner); Brigand Crossbowman 180 s (the waves); Siege Sapper 240 s (the waves, AFTER THE RING) | 115,639,440 | 9.2 MB | 3.2 MB | 7.3 MB | 16.5 MB |
+| LA1.8 | Boar Raider 0 s (the waves); Gargoyle Hound 60 s (the waves); Carrion Crow-Swarm 120 s (the Crow Sweep); Camp Looter 135 s (the gold runner); Brigand Crossbowman 180 s (the waves); Siege Sapper 240 s (the waves, AFTER THE RING) | 110,445,712 | 9.2 MB | 3.2 MB | 7.3 MB | 16.5 MB |
+| LA1.9 | Boar Raider 0 s (the waves); Gargoyle Hound 60 s (the waves); Carrion Crow-Swarm 120 s (the Crow Sweep); Camp Looter 135 s (the gold runner); Brigand Crossbowman 180 s (the waves); Siege Sapper 240 s (the waves, AFTER THE RING) | 116,016,272 | 9.2 MB | 3.2 MB | 7.3 MB | 16.5 MB |
+| LA1.10 | Boar Raider 0 s (the waves); Gargoyle Hound 60 s (the waves); Carrion Crow-Swarm 120 s (the Crow Sweep); Brigand Crossbowman 180 s (the waves); Camp Looter 180 s (the gold runner); Ogre-Knight 240 s (the waves) | 143,385,744 | 9.2 MB | 5.1 MB | 7.3 MB | 16.5 MB |
+
+The parts cut, with the levels that meet each in their first seconds and the sheet bytes each holds where it is loaded:
+
+| part | px to one L | grows by | met in the first seconds of the levels | its share of the sheets, B (the most of any level) | more |
+|---|---|---|---|---|---|
+| `body-la1-battering-rammer` | 98.534446 | 1.778 | 3 | 2,260,992 | 1.8 MB |
+| `body-la1-boar-raider` | 98.534446 | 1.778 | 1 to 10 | 565,248 | 0.4 MB |
+| `body-la1-brigand-crossbowman` | 98.534446 | 1.778 | 2 to 5 | 1,040,384 | 0.8 MB |
+| `body-la1-brigand-crossbowman-tougher` | 98.534446 | 1.778 | 6 to 10 | 966,656 | 0.8 MB |
+| `body-la1-camp-looter` | 98.534446 | 1.778 | 6 to 10 | 884,736 | 0.7 MB |
+| `body-la1-carrion-crow-swarm` | 98.534446 | 1.778 | 5 to 10 | 411,648 | 0.3 MB |
+| `body-la1-gargoyle-hound` | 98.534446 | 1.778 | 1 to 10 | 679,936 | 0.5 MB |
+| `body-la1-ogre-knight` | 98.534446 | 1.778 | 2, 10 | 3,031,040 | 2.4 MB |
+| `body-la1-rookery-gargoyle` | 98.534446 | 1.778 | 4 | 811,008 | 0.6 MB |
+| `body-la1-siege-sapper` | 98.534446 | 1.778 | 3, 5 to 9 | 610,304 | 0.5 MB |
+| `body-la1-warhorn-herald` | 98.534446 | 1.778 | 4 | 1,597,440 | 1.2 MB |
+
+### What the knight's own denser cut already took (this tree beside main 06f459f606e86668a4520d2e1f8d8023a53359e4)
+
+Every part whose px to one L differs between the two trees' packs; its bytes are its share of the sheets it lies on (THE DATA BUILDER'S SUM), the pack's whole sheets are MEASURED from the two `pack.json`.
+
+| pack | part | px to one L before | now | its share of the sheets before, B | now, B | more |
+|---|---|---|---|---|---|---|
+| `land` | THE PACK'S SHEETS WHOLE (no part's px to one L differs: what differs between the trees here is no denser cut) | | | 190,907,536 | 213,255,312 | 22.3 MB |
+| `common` | `mount-destrier` | 98.534446 | 131.379261 | 1,258,115 | 2,250,941 | 1.0 MB |
+| `common` | `rider` | 98.534446 | 131.379261 | 676,431 | 1,208,667 | 0.5 MB |
+| `common` | THE PACK'S SHEETS WHOLE | | | 13,172,736 | 14,843,904 | 1.7 MB |
 
 ## Part by part (MEASURED)
 

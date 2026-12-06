@@ -2,6 +2,36 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 6:19 AM MT: T52 ROW, THE SUMS FOR THE REGULARS OF THE FIRST 300 S AND THE COMMON EFFECTS: section (e) of pipeline/DRAWN-OVER-CUT.md; and T51's THIRD HEAD ebe45feb GREEN in my folders (src/data/MANIFEST.json does NOT move)
+
+By the lead's mails of 6:06 and 6:07 AM MT. One commit over fc121744 on agent/data-views. Not a hand-in. The data set stays 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57.
+
+T51's THIRD HEAD, origin trial/t51c ebe45feb9a429af5d879d4f8982cd0c675acf792, tree d01f2a86cc81c353ff029bbb73a707a4fc19a144 (read back equal). MEASURED 6:08 to 6:10 AM MT on a detached checkout, nothing else of mine beside: npm run data 0 (pipeline node tests 220 passed, 0 failed; 0 differing settings; the data set as above); npm run data:check 0 (99 files); tools/plan-values.mjs --check 0; src/app/doorways/touch-wordings.mjs --check 0; npx tsc --noEmit 0; npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts: 73 files passed, 0 failed, 0 skipped; 343 tests passed, 0 failed, 0 skipped. Mailed 6:13 AM. The run begun on the second head f009e439 was stopped at the lead's 6:07 word and thrown away. NOT RUN on that head: the whole npm test, the build.
+
+THE FILE: `pipeline/DRAWN-OVER-CUT.md`, made anew 6:14 AM MT from the tree of ebe45feb (sections (a) to (d) say what they said from 586bae19: the same figures), with a section (e), made by
+`node pipeline/drawn-over-cut.mjs --root <tree> --at "<clock>" --first-s 300 --first-kinds "effects" --before <a folder holding main's public/assets/*/pack.json> --before-said "main 06f459f6…"`.
+
+HOW (e) IS READ: who is met, and when, is ASKED OF THE DIRECTOR'S OWN CODE on that tree (loaded by the tree's vite, nothing copied): the rows of the minute plan (`rowsOfLevel`, `minutePlan`), the events at their first second (`EVENT_KINDS`, `ev_<kind>_first_s`, `eventBody` by every outcome of its draw; the Crow Sweep in the stampede's place, `sweepBody`), the gold runner (`goldRunner`, `goldTimesS`). The plan's seconds, no ride: an event may come later than its first second, never sooner. This also answers the two things my 5:52 block left NOT READ: the second a regular first comes, and the gold runner's body (the land's Plunderer by the roster: Camp Looter, from level 6, at 135 s; 180 s in LA1.10).
+
+WHAT IT SAYS (summed by the script; THE DATA BUILDER'S SUMS, no lay; no test holds a figure of the table):
+- THE REGULARS MET IN THE FIRST 300 S: LA1.1 Boar Raider 0 s, Gargoyle Hound 60 s. LA1.2 adds Ogre-Knight 60 s, Brigand Crossbowman 180 s. LA1.3 Siege Sapper 60 s, Battering Rammer 180 s. LA1.4 Warhorn Herald 60 s, Rookery Gargoyle 180 s. From LA1.5 the Crow Sweep's flock 120 s; from LA1.6 the gold runner Camp Looter 135 s and the Crossbowman's tougher picture. A body the plan first sends at 240 s in LA1.3 to 9 comes after the ring of 210 s (marked in the table); each of those is met inside the close view in another level, so the set of parts does not change.
+- THE PARTS CUT (a pack is cut once for all its levels): 11 of the 12 regular parts; the one left is `body-la1-warhorn-herald-tougher` (the Herald is in the first 300 s of level 4 alone).
+- MORE, LEVEL BY LEVEL (the cut regulars the level loads + the common effects 7.3 MB = in all): LA1.1 1.0 + 7.3 = 8.3 MB; LA1.2 4.1 + 7.3 = 11.5; LA1.3 6.4 + 7.3 = 13.7; LA1.4 8.2 + 7.3 = 15.6; LA1.5 8.6 + 7.3 = 15.9; LA1.6 to LA1.10 9.2 + 7.3 = 16.5 MB each.
+- Were only a level's OWN first-300-s regulars cut: LA1.1 1.0, LA1.2 4.1, LA1.3 4.0, LA1.4 3.7, LA1.5 2.6, LA1.6 to 9 3.2, LA1.10 5.1 MB.
+- PART BY PART, MB more: Ogre-Knight 2.4, Battering Rammer 1.8, Warhorn Herald 1.2, Brigand Crossbowman 0.8, its tougher 0.8, Camp Looter 0.7, Rookery Gargoyle 0.6, Gargoyle Hound 0.5, Siege Sapper 0.5, Boar Raider 0.4, the Crow-Swarm 0.3.
+- AGAINST THE LEDGER (quoted in the file from that tree, not summed by me): the peak 298.4 of 300 MB by LA1.10, so 1.6 MB free. LA1.10 with these sums: +16.5 MB. The common effects alone (+7.3) do not fit; the regulars alone (+9.2) do not. What does fit by my sums: the two regulars of level 1's first 300 s, Boar Raider + Gargoyle Hound, met by 120 s in every one of the ten levels: +1.0 MB (LA1.1's own sum; 0.44 + 0.53 by the part table).
+- WHAT THE KNIGHT'S OWN DENSER CUT ALREADY TOOK (that tree's packs beside main 06f459f6's): the common pack's sheets whole 13,172,736 B on main, 14,843,904 B now: +1,671,168 B (1.7 MB), MEASURED from the two pack.json. By shares of the sheets: `rider` 676,431 to 1,208,667 B (+0.5 MB), `mount-destrier` 1,258,115 to 2,250,941 B (+1.0 MB), both from 98.534446 to 131.379261 px to one L. (The land's pack is 22.3 MB larger than main's, but no part's px to one L differs there: that is not a denser cut.)
+
+UNKNOWN, and whose:
+- What a body bears is not in the list (a Summoner's raise, a Splitter's children): bodies of the same regulars.
+- The seconds are the plan's: when a ride's cap, its budget or an event's gap lets a body in was not ridden.
+- The sheets builder's lay would give other bytes than my shares (his 1.7788 against my 1.7778 on the bodies).
+- The effects' scale at the draw stays NOT READ painter by painter (as in the 5:37 block).
+
+MEASURED here (Dec 6, MT, on this commit's tree): red first 6:10:09 AM (pipeline/tests/drawn-over-cut.test.mjs: "does not provide an export named 'metIn'"), green 6:10:34 AM (13 passed, 0 failed); npm run data 0 (node tests 233 passed, 0 failed; 0 differing settings; the data set as before); npm run data:check 0; tools/plan-values.mjs --check 0; npx tsc --noEmit 0; tests/data + engine-math + no-clock, 6:18 to 6:19 AM: 73 files, 72 passed, 1 failed; 343 tests, 342 passed, 1 failed, 0 skipped (the one known red of my branch, tests/data/word-overrides.test.ts, green on T51's head as measured above); npm run build 0 (dist/ 3,734 files, 140,017,251 B). Beside the lead's order, on ebe45feb: tests/bots/table-data.test.ts and tests/capture/players-ride.test.ts, 2 files passed, 24 tests passed, 6:10 to 6:17 AM (451 s; the table was made beside that ride once, 3 s of one core: said, the ride passed). The whole npm test: NOT RUN.
+
+NOT DONE: no hand-in (my merge of main once T51 lands, with addendum 039's row red first; the scene builder then gets the two names and their reader, his mail of 6:00 AM).
+
 ## Dec 6, 2026, 5:52 AM MT: T52 ROW, ONE MORE COLUMN: CAN IT STAND IN THE WINDOW WHILE THE CLOSE VIEW HOLDS: section (d) of pipeline/DRAWN-OVER-CUT.md, by the same script, no ride (src/data/MANIFEST.json does NOT move)
 
 By the lead's mail of 5:41 AM MT ("ONE MORE COLUMN owed for that ruling, by the same script, no ride: for each kind, CAN IT STAND IN THE WINDOW WHILE THE CLOSE VIEW HOLDS ... say it by file and line ... and the MB at the peak for only the kinds that can. By 7:30 AM"). One commit over 8e1be62f on agent/data-views. Not a hand-in. Nothing of src/, src/data/ or public/ moves; the data set stays 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57.
