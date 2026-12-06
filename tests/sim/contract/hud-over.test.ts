@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, hashState, hudOverGround, makeFixture, setViewBase, viewOf } from '../../../src/sim/contract/index';
 import type { HudRect, ViewSize } from '../../../src/sim/contract/index';
+import { CLOSE, atViewOfOne, withFieldZoom } from './field-zoom-data';
 import { readLimit } from '../integration/limits';
 
 readLimit();
@@ -60,7 +61,8 @@ describe('ViewSize.hudOver: the HUD\'s parts that lie over the field', () => {
   });
 
   it('on the ground at 1.00x each part lies from the upper left corner of the rectangle shown', () => {
-    const { state } = makeFixture({ start: { view: viewWith(parts()) } });
+    // The bed is laid at a view of 1 by name: the data's start value may be closer.
+    const { state } = makeFixture({ data: atViewOfOne(), start: { view: viewWith(parts()) } });
     state.view.x = U * 5;
     state.view.y = -U * 2;
     const left = state.view.x - state.view.w / 2;
@@ -83,6 +85,22 @@ describe('ViewSize.hudOver: the HUD\'s parts that lie over the field', () => {
     // The share: a part's far side over the window's width is what it was at 1.00x.
     const first = parts()[0]!;
     expect((ground[0]!.x + ground[0]!.w - left) / state.view.w).toBeCloseTo((first.x + first.w) / state.view.base.w);
+  });
+
+  it('at a closer start value of the field, with no hand on the zoom, each part lies at its place and its sides times that value', () => {
+    // A closer row of the data's own list, laid by name: the same whatever the data's start value is.
+    const start = CLOSE;
+    expect(start).toBeLessThan(ZOOM_NONE);
+    const { state } = makeFixture({ data: withFieldZoom({ start }), start: { view: viewWith(parts()) } });
+    expect(state.view.zoom).toBe(start);
+    state.view.x = U * 5;
+    state.view.y = -U * 2;
+    const left = state.view.x - state.view.w / 2;
+    const top = state.view.y - state.view.h / 2;
+    const ground = hudOverGround(state);
+    expect(ground).toEqual(parts().map((p) => ({ part: p.part, x: left + p.x * start, y: top + p.y * start, w: p.w * start, h: p.h * start })));
+    // The share of the rectangle shown is the share of the window: no part grows or shrinks on the glass.
+    for (const [i, p] of parts().entries()) expect(ground[i]!.w / state.view.w).toBeCloseTo(p.w / state.view.base.w);
   });
 
   it('gives a list of its own on every asking, and moves nothing of the state', () => {

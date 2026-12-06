@@ -149,7 +149,9 @@ describe('R96 (a): at a top wall the hold is measured from the tray\'s foot', ()
         stand(bare, 0, -(half - BODY - BODY));
         steer(bare, 0, -1);
         tick(bare, REST);
-        expect(bare.state.view.y - f.state.view.y).toBeCloseTo(HANG, 9);
+        // The hang on the ground is the hang times the zoom shown: the same in both, the window itself or closer.
+        expect(f.state.view.zoom).toBe(bare.state.view.zoom);
+        expect(bare.state.view.y - f.state.view.y).toBeCloseTo(HANG * f.state.view.zoom, 9);
         expect(f.state.view.x).toBe(bare.state.view.x);
       });
 
@@ -164,9 +166,11 @@ describe('R96 (a): at a top wall the hold is measured from the tray\'s foot', ()
     const tallest = [...WINDOWS].sort((a, b) => a.aspect - b.aspect)[0]!;
     // The tallest of the plan's windows, made taller by its own shape until the rectangle under its tray is taller than the map.
     let aspect = tallest.aspect;
+    // The rectangle a run shows at its start is the window's times the start's zoom (the window itself, or closer).
+    const start = on(BRIDGE, tallest).state.view.zoom;
     const underOf = (a: number): number => {
       const view = viewIn({ ...tallest, aspect: a }, true);
-      return view.h - view.hudTray!;
+      return (view.h - view.hudTray!) * start;
     };
     while (underOf(aspect) <= (BRIDGE_HALF + OVER) * TWO) aspect *= tallest.aspect;
     for (const side of [1, -1]) {

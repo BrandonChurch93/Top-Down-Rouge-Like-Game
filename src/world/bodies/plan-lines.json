@@ -216,6 +216,24 @@
    "unit": "L",
    "file": "game-plan/BALANCE-feel.md",
    "line": 222
+  },
+  "crow_sweep_tell_keys": {
+   "value": 5,
+   "unit": "keys",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 119
+  },
+  "crow_sweep_strike_keys": {
+   "value": 3,
+   "unit": "keys",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 119
+  },
+  "crow_sweep_recovery_keys": {
+   "value": 3,
+   "unit": "keys",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 119
   }
  }
 }

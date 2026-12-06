@@ -13,6 +13,7 @@ import type { Build, Fixture, Recipe, SimEvent, SimEventBody } from '../../../sr
 import { weapons } from '../../../src/sim/weapons/index';
 import { applyRecipe, factsOf, mutationAfter, readyIn, readyRecipes, recipeAfter, updateMutation } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
+import { BED_VIEW } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
 // least 60,000 for a test that reads the data's files; none stands on vitest's own 5,000). No number of the game.
@@ -36,7 +37,7 @@ const STAGES = [proseNumber('mutation_carried_stage'), proseNumber('mutation_ran
  * of the stages have every stage of the case to reach.
  */
 function carrying(items: string[], rank: number, stages: boolean): Fixture {
-  const fx = makeFixture({ modules: { weapons } });
+  const fx = makeFixture({ start: { fieldZoomStart: BED_VIEW }, modules: { weapons } });
   fx.state.build.weapons = items.map((item) => ({ item, rank, form: 'base' as const, since: fx.state.clock.tick, own: {} }));
   if (stages) weapons.rebuild(fx.state, fx.ctx);
   else fx.state.build.mutation = {};

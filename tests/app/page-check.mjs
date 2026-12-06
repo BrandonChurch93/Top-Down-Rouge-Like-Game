@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -33,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' || only === 'taken' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -129,6 +129,33 @@ try {
     const arrowsTold = arrows.atBoot === arrows.first && arrows.seen.every(([asked, got]) => asked === got);
     const arrowsBare = arrows.atBoot === null && arrows.seen.every(([, got]) => got === null);
     say(arrowsTold || arrowsBare, `${name}: the scene is told each change of the Guide arrows${arrowsBare ? ' (OWED: this scene has no setGuideArrows yet, nothing told)' : ''}: ${JSON.stringify(arrows)}`);
+    // THE FIVE DISPLAY DOORS (src/app/display-doors.ts; the lead's order of Dec 5, 2026, 11:56 PM MT): Damage
+    // numbers, Screen shake, Effect brightness, Blood and the Health bar under the mount, each set as the Settings
+    // set it (the store's own way) to every value its row can take and to its first again: a scene that has the
+    // door has taken each at the next drawing; a door the scene does not have is told nothing (null) and said OWED.
+    const doors = await page.evaluate(async () => {
+      const g = window.game;
+      await g.draw();
+      const rows = [];
+      for (const door of g.displayDoors()) {
+        const first = g.core.store.setting(door.setting);
+        const seen = [];
+        for (const value of [...door.values.filter((v) => v !== first), first]) {
+          g.core.store.setSetting(door.setting, value);
+          await g.draw();
+          const now = g.displayDoors().find((d) => d.setting === door.setting);
+          seen.push([value, now.stored, now.told]);
+        }
+        rows.push({ setting: door.setting, member: door.member, atBoot: door.told, stored: door.stored, values: door.values.length, seen });
+      }
+      return rows;
+    });
+    say(doors.length > 0 && doors.every((d) => d.values > 1 && d.seen.length === d.values), `${name}: the five display doors, each with a row of more values than one: ${JSON.stringify(doors.map((d) => [d.setting, d.member, d.values]))}`);
+    for (const door of doors) {
+      const told = door.atBoot === door.stored && door.seen.every(([, stored, got]) => got === stored) && new Set(door.seen.map(([, , got]) => got)).size === door.seen.length;
+      const bare = door.atBoot === null && door.seen.every(([, , got]) => got === null);
+      say(told || bare, `${name}: the scene is told each change of ${door.setting} (${door.member})${bare ? ' (OWED: this scene has no such door yet, nothing told)' : ''}: ${JSON.stringify(door)}`);
+    }
     // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
     say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0 && (hand.world.painted || packs.length === 0), `${name}: the painted world in the run: ${JSON.stringify(hand.world)}; packs of the built site [${packs.join(', ')}]`);
     await still(page, `${name}--live--hand`);
@@ -565,6 +592,217 @@ try {
         `devices: Pause on focus loss off: a focus lost lets the held key go and the ride goes on; the key pressed again steers: ${JSON.stringify({ set, held, blurred, lateUp, again, faults })}`);
       await context.close();
     }
+  }
+  // THE STICK READS THE PLAYER'S FOUR ROWS OF CONTROLS ON THE BUILT PAGE (the lead's order of Dec 5, 2026, 5:03 PM MT;
+  // game-plan/GAME-PLAN-settings.md l.45 to 48; tests/app/touch-rows.test.ts holds the stick's half). In a window
+  // that has touch, each row is pressed in the Settings as its list presses it; then a finger rides and the stick
+  // is read (window.game.stick()): the placement fixed, the size's radius, the dead zone, the sensitivity.
+  if (only === null || only === 'stick') {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    // The first of the judged windows that has touch.
+    let name = null;
+    for (const [n] of windows) {
+      await page.goto(`${site.url}?mode=capture&window=${n}&scene=game`);
+      if ((await run(async () => { await window.showcase.ready; return window.game.core.window().touch; })) === true) { name = n; break; }
+    }
+    const ROWS = ['touch_stick_mode', 'touch_stick_size', 'touch_stick_deadzone', 'touch_stick_sensitivity'];
+    const [MODE, SIZE, DEAD, SENS] = ROWS;
+    const sizes = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickSize.sizes;
+    // A finger at a point of the canvas, in its px; `tap` is down and up at one point, as a thumb presses a control.
+    const finger = (type, at) => run(({ type, at }) => {
+      const canvas = document.getElementById('stage');
+      const r = canvas.getBoundingClientRect();
+      const target = type === 'pointerdown' ? canvas : window;
+      target.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', clientX: r.left + (at.x / canvas.width) * r.width, clientY: r.top + (at.y / canvas.height) * r.height, bubbles: true, cancelable: true }));
+      return window.game.stick();
+    }, { type, at });
+    const tap = async (at) => { await finger('pointerdown', at); await finger('pointerup', at); await run(async () => { await window.game.draw(); }); };
+    const opened = await run(async (rows) => {
+      const g = window.game;
+      const reach = g.stick().reachPx;
+      const was = Object.fromEntries(rows.map((r) => [r, g.core.store.setting(r)]));
+      g.openScreen('title', 'first_ride');
+      await g.draw();
+      g.pressControl('settings');
+      await g.draw();
+      g.pressControl('menu.settings.group_controls');
+      await g.draw();
+      return { was, reach, screen: g.screen() };
+    }, ROWS);
+    // Each row's own control of the list, tapped once by the finger: a stepper's next choice, a slider's groove
+    // three quarters along (GAME-PLAN-settings.md l.297, "tap its groove").
+    const laid = [];
+    for (const r of ROWS) {
+      const box = await run((r) => {
+        const all = window.game.controls();
+        const c = all.find((k) => k.id === `setting:${r}:more` && k.enabled) ?? all.find((k) => k.id === `setting:${r}` && k.enabled) ?? null;
+        return c === null ? null : { id: c.id, x: c.x, y: c.y, width: c.width, height: c.height };
+      }, r);
+      laid.push(box?.id ?? null);
+      if (box && !box.fault) await tap({ x: box.x + box.width * (box.id.endsWith(':more') ? 1 / 2 : 3 / 4), y: box.y + box.height / 2 });
+    }
+    const rode = await run(async (rows) => {
+      const g = window.game;
+      const now = Object.fromEntries(rows.map((r) => [r, g.core.store.setting(r)]));
+      g.pressControl('back');
+      await g.draw();
+      g.pressControl('menu.title.ride');
+      const limit = g.handLimitSteps();
+      for (let n = 0; g.screen().id !== 'level_up' && n < limit; n++) g.advance(1);
+      for (let n = 0; g.state().run.overlay !== null && g.state().run.gateTick < g.state().run.overlay.inputFrom && n < limit; n++) g.advance(1);
+      await g.draw();
+      g.pressControl('card:0');
+      g.advance(3);
+      await g.draw();
+      const c = document.getElementById('stage');
+      return { now, tilt: g.core.data.number('steer_full_tilt'), riding: g.screen().id, canvas: [c.width, c.height] };
+    }, ROWS);
+    const set = opened.fault || rode.fault ? { fault: opened.fault ?? rode.fault } : { ...opened, ...rode, laid };
+    let read = null;
+    if (!set.fault && set.riding === 'hud') {
+      // The finger lands in the stick's zone, a quarter across: not on the fixed stick's place.
+      const land = { x: set.canvas[0] / 4, y: (set.canvas[1] * 9) / 10 };
+      const down = await finger('pointerdown', land);
+      const mid = down.middle ?? land;
+      const lean = (share) => ({ x: mid.x + (share * down.reachPx) / Number(set.now[SENS]), y: mid.y });
+      // Between the dead zone of the data's start and the player's: nothing steers under the player's.
+      const inDead = await finger('pointermove', lean((Number(set.was[DEAD]) + Number(set.now[DEAD])) / 2));
+      // At the full tilt's share of the radius over the player's sensitivity: the full tilt.
+      const atTilt = await finger('pointermove', lean(set.tilt));
+      // Far to the right: the whole lean, and the fixed stick's middle where it stood.
+      const far = await finger('pointermove', { x: set.canvas[0], y: mid.y });
+      await finger('pointerup', { x: set.canvas[0], y: mid.y });
+      read = { land, down, inDead: inDead.steer, atTilt: atTilt.steer, far };
+    }
+    const rowsSet = !set.fault && ROWS.every((r) => set.now[r] !== set.was[r]) && set.laid.every((l) => l !== null);
+    say(name !== null && rowsSet && set.now[MODE] === 'fixed', `stick: in the Settings' Controls of ${name} each of the stick's four rows is laid and takes a finger's tap: ${JSON.stringify(set)}`);
+    say(read !== null && faults.length === 0
+      && read.down.middle !== null && read.down.middle.x !== read.land.x && read.far.middle.x === read.down.middle.x && read.far.middle.y === read.down.middle.y
+      && Math.abs(read.down.reachPx / set.reach - sizes[set.now[SIZE]].radius_pt / sizes[set.was[SIZE]].radius_pt) < 1e-9
+      && read.inDead.x === 0 && read.inDead.y === 0
+      && read.far.steer.x > 0 && read.far.steer.y === 0 && read.atTilt.x === Math.round(set.tilt * read.far.steer.x) && read.atTilt.y === 0,
+      `stick: under a finger the stick is the player's: fixed, its middle stands at its place (not where the finger landed) through a far drag; its radius is ${set.now?.[SIZE]}'s (${read?.down.reachPx} px, was ${set.reach}); inside the player's dead zone ${set.now?.[DEAD]} nothing steers; the full tilt at its share of the radius over ${set.now?.[SENS]}: ${JSON.stringify({ read, faults })}`);
+    // THE STICK IS DRAWN (the lead's order of Dec 5, 2026, 7:49 PM MT; game-plan/BALANCE-feel.md l.274 and l.275;
+    // LEAD-RULINGS.md LR338; tests/app/stick-look.test.ts holds the circles' numbers to the plan's lines). The
+    // page says what its last picture drew of the stick (window.game.stick().drawn): on the ride above, fixed, the
+    // ring at rest with no finger, the knob with a finger and no farther than the ring; under Pause nothing; then
+    // floating: nothing with no finger, the ring where the thumb lands, and after it in the chase.
+    let seen = null;
+    if (!set.fault && set.riding === 'hud') {
+      const drawn = () => run(async () => { const g = window.game; await g.draw(); return g.stick(); });
+      const of = (s, part) => (s.drawn ?? []).find((c) => c.part === part) ?? null;
+      const land = { x: set.canvas[0] / 4, y: (set.canvas[1] * 9) / 10 };
+      const rest = await drawn();
+      // Where the plan puts the fixed stick (LR338; src/data/views.json `touchStickPlace`), in this window's px.
+      const lay = await run(() => { const g = window.game; return { ...g.core.layout(), deviceScale: g.core.window().deviceScale }; });
+      const place = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickPlace;
+      const across = place.across[lay.family] ?? null;
+      const k = lay.scale * lay.deviceScale;
+      const planned = across === null ? null : { x: across.fromLeft_pt === undefined ? lay.block.x + lay.block.width / 2 : lay.block.x + across.fromLeft_pt * k, y: lay.block.y + lay.block.height - place.fromBottom_pt * k };
+      await finger('pointerdown', land);
+      const held = await drawn();
+      await finger('pointermove', { x: set.canvas[0], y: land.y });
+      const far = await drawn();
+      await finger('pointerup', { x: set.canvas[0], y: land.y });
+      const back = await drawn();
+      const paused = await run(async () => { const g = window.game; g.pressControl('pause'); g.advance(2); await g.draw(); const out = { screen: g.screen().id, drawn: g.stick().drawn }; g.pressControl('run.pause.resume'); g.advance(2); await g.draw(); return { ...out, after: g.screen().id }; });
+      const floats = await run(async (mode) => { const g = window.game; g.core.store.setSetting(mode.row, mode.other); await g.draw(); return { mode: g.core.store.setting(mode.row), ...g.stick() }; },
+        { row: MODE, other: JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[MODE].value });
+      await finger('pointerdown', land);
+      const landed = await drawn();
+      // Dragged far to the right by small moves, as a thumb goes: the chase.
+      const MOVES = 60;
+      for (let i = 1; i <= MOVES; i++) await finger('pointermove', { x: land.x + ((set.canvas[0] - land.x) * i) / MOVES, y: land.y });
+      const chased = await drawn();
+      await finger('pointerup', { x: set.canvas[0], y: land.y });
+      const lifted = await drawn();
+      seen = { land, rest, held, far, back, paused, floats, landed, chased, lifted, planned };
+      const near = (a, b) => Math.abs(a - b) < 1e-6;
+      const PARTS = ['inside', 'line', 'outer', 'disc', 'rim'];
+      const whole = (s) => PARTS.every((p) => of(s, p) !== null) && (s.drawn ?? []).length === PARTS.length;
+      const ringAt = (s, at) => whole(s) && ['inside', 'line', 'outer'].every((p) => near(of(s, p).x, at.x) && near(of(s, p).y, at.y));
+      const knobAt = (s, at) => whole(s) && ['disc', 'rim'].every((p) => near(of(s, p).x, at.x) && near(of(s, p).y, at.y));
+      seen.ok = {
+        'fixed, no finger: the ring at rest, the knob in its middle': whole(rest) && rest.middle === null && ringAt(rest, of(rest, 'inside')) && knobAt(rest, of(rest, 'inside')) && near(of(rest, 'inside').r, rest.reachPx),
+        'fixed, no finger: the ring stands where the plan puts it (LR338)': planned !== null && ringAt(rest, planned),
+        'fixed, a finger down: the ring where it rested, the stick\'s own middle': whole(held) && ringAt(held, of(rest, 'inside')) && near(held.middle.x, of(rest, 'inside').x) && near(held.middle.y, of(rest, 'inside').y),
+        'fixed, dragged far: the knob stands the reach from the ring\'s middle': whole(far) && ringAt(far, of(rest, 'inside')) && near(Math.hypot(of(far, 'disc').x - far.middle.x, of(far, 'disc').y - far.middle.y), far.reachPx),
+        'fixed, the finger lifted: at rest again': whole(back) && JSON.stringify(back.drawn) === JSON.stringify(rest.drawn),
+        'under Pause nothing is drawn': paused.screen === 'pause' && (paused.drawn ?? [0]).length === 0 && paused.after === 'hud',
+        'floating, no finger: nothing is drawn': floats.mode !== set.now[MODE] && (floats.drawn ?? [0]).length === 0,
+        'floating, a finger down: the ring and the knob where the thumb landed': whole(landed) && ringAt(landed, land) && knobAt(landed, land),
+        'floating, dragged far: the ring has come after the finger and the knob stands on its line': whole(chased) && of(chased, 'inside').x > land.x && ringAt(chased, chased.middle) && near(of(chased, 'disc').x - chased.middle.x, chased.reachPx),
+        'floating, the finger lifted: nothing is drawn': (lifted.drawn ?? [0]).length === 0,
+      };
+    }
+    say(seen !== null && faults.length === 0 && Object.values(seen.ok).every((v) => v === true),
+      `stick: the stick is drawn as the page's last picture says (the ring and the knob by code, LR338): ${JSON.stringify(seen === null ? { set } : { ok: seen.ok, planned: seen.planned, rest: seen.rest, chased: seen.chased, faults }).slice(0, 1700)}`);
+    // ONE PLACE (the lead's word of Dec 5, 2026, 8:48 PM MT: "the place the fixed stick steers from and the place
+    // it is drawn are read from the same row of the data, and a test holds them equal in the three touch
+    // windows"). In every judged window that has touch, on a fresh page: the mode fixed, a ride, the ring at rest
+    // read; then a finger lands elsewhere in the stick's zone and the stick's own middle is read. Both are the
+    // plan's place (LR338; src/data/views.json `touchStickPlace`) in that window's px.
+    const place = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickPlace;
+    for (const [n] of windows) {
+      await page.goto(`${site.url}?mode=capture&window=${n}&scene=game`);
+      if ((await run(async () => { await window.showcase.ready; return window.game.core.window().touch; })) !== true) continue;
+      const rode = await run(async ({ row, fixed }) => {
+        const g = window.game;
+        g.core.store.setSetting(row, fixed);
+        g.openScreen('title', 'first_ride');
+        await g.draw();
+        g.pressControl('menu.title.ride');
+        const limit = g.handLimitSteps();
+        for (let i = 0; g.screen().id !== 'level_up' && i < limit; i++) g.advance(1);
+        for (let i = 0; g.state().run.overlay !== null && g.state().run.gateTick < g.state().run.overlay.inputFrom && i < limit; i++) g.advance(1);
+        await g.draw();
+        g.pressControl('card:0');
+        g.advance(3);
+        await g.draw();
+        const c = document.getElementById('stage');
+        return { riding: g.screen().id, canvas: [c.width, c.height], lay: { ...g.core.layout(), deviceScale: g.core.window().deviceScale }, rest: g.stick() };
+      }, { row: MODE, fixed: place.mode });
+      let one = null;
+      let half = null;
+      if (!rode.fault && rode.riding === 'hud') {
+        const across = place.across[rode.lay.family] ?? null;
+        const k = rode.lay.scale * rode.lay.deviceScale;
+        const planned = across === null ? null : { x: across.fromLeft_pt === undefined ? rode.lay.block.x + rode.lay.block.width / 2 : rode.lay.block.x + across.fromLeft_pt * k, y: rode.lay.block.y + rode.lay.block.height - place.fromBottom_pt * k };
+        // The finger lands three quarters across the stick's zone: not on the stick's place in any family.
+        const land = { x: (rode.canvas[0] * 3) / 4, y: (rode.canvas[1] * 9) / 10 };
+        const down = await finger('pointerdown', land);
+        const held = await run(async () => { const g = window.game; await g.draw(); return g.stick(); });
+        await finger('pointerup', land);
+        const lifted = await run(async () => { const g = window.game; await g.draw(); return g.stick(); });
+        const ring = (rode.rest.drawn ?? []).find((c) => c.part === 'line') ?? null;
+        one = { family: rode.lay.family, planned, drawn: ring === null ? null : { x: ring.x, y: ring.y }, steersFrom: down.middle ?? null, land };
+        // HALF STRENGTH AT REST (the lead's ruling of Dec 5, 2026, 8:56 PM MT: "in the fixed mode, while NO
+        // finger is down, the whole stick ... is drawn at half the plans strength; from the step a finger lands
+        // it is drawn at the plans strength, and at half again from the step the finger lifts; no easing"). The
+        // plan's strengths are read from its two lines (BALANCE-feel.md l.274, l.275); the rim's is the disc's.
+        const strengths = (s) => Object.fromEntries((s.drawn ?? []).map((c) => [c.part, (c.fill ?? c.line).alpha]));
+        const plan = readFileSync(at('game-plan', 'BALANCE-feel.md'), 'utf8').split('\n');
+        const pct = (starts, re) => { const m = re.exec(plan.find((l) => l.startsWith(starts)) ?? ''); return m === null ? null : Number(m[1]) / 100; };
+        const RING = '- Look of the stick, ring', KNOB = '- Look of the stick, knob';
+        const disc = pct(KNOB, /disc at about (\d+)%/);
+        const planned5 = { inside: pct(RING, /inside black at (\d+)%/), line: pct(RING, /cream line \d+ pt wide at about (\d+)%/), outer: pct(RING, /dark line \d+ pt wide outside it at about (\d+)%/), disc, rim: disc };
+        half = { plan: planned5, rest: strengths(rode.rest), held: strengths(held), lifted: strengths(lifted) };
+        const close = (a, b) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) < 1e-9;
+        half.ok = Object.values(planned5).every((v) => v !== null && v > 0)
+          && Object.entries(planned5).every(([p, v]) => close(half.held[p], v) && close(half.rest[p] + half.rest[p], v) && close(half.lifted[p], half.rest[p]))
+          && Object.keys(half.rest).length === Object.keys(planned5).length;
+      }
+      const same = (a, b) => a !== null && b !== null && Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6;
+      say(one !== null && faults.length === 0 && same(one.drawn, one.planned) && same(one.steersFrom, one.planned) && !same(one.land, one.planned),
+        `${n}: stick: fixed, the ring is drawn at rest and the stick steers from one place, the plan's for the family (LR338): ${JSON.stringify(one === null ? { rode } : { ...one, faults }).slice(0, 600)}`);
+      say(half !== null && half.ok === true && faults.length === 0,
+        `${n}: stick: fixed, no finger: the whole stick at half the plan's strength; a finger down: the plan's; lifted: half again: ${JSON.stringify(half === null ? { rode } : { ...half, faults }).slice(0, 600)}`);
+    }
+    await context.close();
   }
   // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
   // holds the core's half): a key, a thumb and a controller's button held from the ride through the death moment
@@ -2094,6 +2332,10 @@ try {
     say(plainZoom.length === 0 && reviewZoom.length > 0, `review: the plain build holds neither the door's choice of the field's view nor its rows' control (no script of dist/ holds the caption's name or the control's: ${plainZoom.length}); the review copy holds both in ${reviewZoom.join(', ') || 'none'}`);
     // The rows of the list as the data holds them (src/data/settings.json `field_zoom_start_choices`): no value is typed here.
     const zoomRows = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8')).field_zoom_start_choices?.value ?? [];
+    // The row the review copy opens at (kit/addenda/034, rule 1: src/data/settings.json `field_zoom_review_start`), and
+    // the first row of the list that is not it: the one pressed below, so that a press chooses and does not let go.
+    const zoomPick = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8')).field_zoom_review_start?.value ?? null;
+    const zoomOther = zoomRows.findIndex((row) => row !== zoomPick);
     // The lands the door opens: the lands whose pack is on the list `npm run art` wrote (src/world/sheets/packs.json).
     const listed = JSON.parse(readFileSync(at('src', 'world', 'sheets', 'packs.json'), 'utf8')).packs;
     if (made.status === 0) {
@@ -2121,7 +2363,7 @@ try {
           g.pressControl('menu.title.ride');
           const TRIES = 600;
           for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
-          return { level: g.state() === null ? null : String(g.state().meta.start.level), screen: g.screen().id, carries: g.state() === null ? null : 'fieldZoomStart' in g.state().meta.start };
+          return { level: g.state() === null ? null : String(g.state().meta.start.level), screen: g.screen().id, carries: g.state() === null ? null : 'fieldZoomStart' in g.state().meta.start, start: g.state()?.meta.start.fieldZoomStart ?? null, zoom: g.state()?.view.zoom ?? null };
         });
         const plain = await open(site.url);
         const plainTitle = await titleOf(plain);
@@ -2140,19 +2382,38 @@ try {
           `${name}: review: the first press of RIDE rides the level the plain page's rides: ${JSON.stringify({ plain: plainRide, review: reviewRide, faults: first.faults })}`);
         await first.context.close();
 
-        // THE DOOR'S CHOICE, PLAYED (addendum 032, rules 4 and 8): the door opens with none chosen and the ride above
-        // carried none; here the closest row of the list is pressed on the fresh Title, the Title stays and says so,
-        // and RIDE's start carries that row, the field of the ride standing closer than the window itself.
+        // THE DOOR'S CHOICE, PLAYED (addendum 032, rules 4 and 8; addendum 034, rules 1 and 2). The copy opens with the
+        // row `field_zoom_review_start` chosen: the ride above carried it from the first press, with no press of a row.
+        // Here, on a copy opened anew, that row pressed is let go and RIDE's start carries none; then, on a third,
+        // another row of the list is pressed on the fresh Title, the Title stays, and RIDE's start carries that row.
+        const letGo = await open(reviewSite.url);
+        const gone = await letGo.run(async ({ prefix, at }) => {
+          const g = window.game;
+          await g.draw();
+          const pressed = at < 0 ? false : g.pressControl(`${prefix}${at}`);
+          await g.draw();
+          const screen = g.screen().id;
+          g.pressControl('menu.title.ride');
+          const TRIES = 600;
+          for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
+          const state = g.state();
+          return { pressed, screen, carries: state === null ? null : 'fieldZoomStart' in state.meta.start, zoom: state?.view.zoom ?? null, level: state === null ? null : String(state.meta.start.level) };
+        }, { prefix: zoomId, at: zoomRows.indexOf(zoomPick) });
+        say(zoomPick !== null && zoomRows.includes(zoomPick) && reviewRide.carries === true && reviewRide.start === zoomPick && reviewRide.zoom === zoomPick && plainRide.carries === false
+          && gone.pressed === true && gone.screen === 'title' && gone.carries === false && gone.zoom === plainRide.zoom && gone.level === plainRide.level && letGo.faults.length === 0,
+          `${name}: review: the copy opens with the row ${zoomPick} chosen (addendum 034): its first ride carries it and its field stands at it with no row pressed, the plain page's carries none; that row pressed on a copy opened anew is let go, the Title stays, and RIDE's start carries none, the field standing where the plain page's stands: ${JSON.stringify({ plain: plainRide, review: reviewRide, gone, faults: letGo.faults }).slice(0, 500)}`);
+        await letGo.context.close();
+
         const zoomed = await open(reviewSite.url);
-        const chose = await zoomed.run(async (prefix) => {
+        const chose = await zoomed.run(async ({ prefix, at }) => {
           const g = window.game;
           await g.draw();
           const rows = g.controls().filter((c) => c.id.startsWith(prefix));
-          const row = rows.find((c) => c.id === `${prefix}0`);
+          const row = rows.find((c) => c.id === `${prefix}${at}`);
           const pressed = row === undefined ? false : g.pressControl(row.id);
           await g.draw();
           return { rows: rows.map((c) => ({ id: c.id, enabled: c.enabled })), pressed, screen: g.screen().id };
-        }, zoomId);
+        }, { prefix: zoomId, at: zoomOther });
         await still(zoomed.page, `review--${name}--field-view`);
         const zoomRide = await zoomed.run(async () => {
           const g = window.game;
@@ -2163,9 +2424,32 @@ try {
           return state === null ? { start: null } : { start: state.meta.start.fieldZoomStart ?? null, zoom: state.view.zoom, tick: state.clock.tick, level: String(state.meta.start.level) };
         });
         say(zoomRows.length > 1 && (chose.rows ?? []).length === zoomRows.length && (chose.rows ?? []).every((c) => c.enabled) && chose.pressed === true && chose.screen === 'title'
-          && plainRide.carries === false && reviewRide.carries === false
-          && zoomRide.start === zoomRows[0] && zoomRide.zoom >= zoomRows[0] && zoomRide.zoom < zoomRows[zoomRows.length - 1] && zoomRide.level === plainRide.level && zoomed.faults.length === 0,
-          `${name}: review: the fresh Title shows the ${zoomRows.length} rows of the field's view, each taking a press; with none chosen the ride's start carries none (the plain page's too); the closest row pressed, the Title stays and RIDE's start carries ${zoomRows[0]}, the field standing closer than the window: ${JSON.stringify({ chose, ride: zoomRide, faults: zoomed.faults }).slice(0, 500)}`);
+          && zoomOther >= 0 && zoomRide.start === zoomRows[zoomOther] && zoomRide.zoom >= zoomRows[zoomOther] && zoomRide.zoom < zoomRows[zoomRows.length - 1] && zoomRide.level === plainRide.level && zoomed.faults.length === 0,
+          `${name}: review: the fresh Title shows the ${zoomRows.length} rows of the field's view, each taking a press; a row that is not the one the copy opened at pressed, the Title stays and RIDE's start carries it (${zoomRows[zoomOther]}), the field standing closer than the window: ${JSON.stringify({ chose, ride: zoomRide, faults: zoomed.faults }).slice(0, 500)}`);
+        // RESTART FROM PAUSE (the door's pick 5 (c); the lead's word of Dec 5, 2026, 3:54 PM MT: "play it in your
+        // whole page check"): the ride above is ridden on, paused and restarted by its own controls; the ride that
+        // begins is a new one from its first tick, and its start carries the row the door still says.
+        const again = await zoomed.run(async () => {
+          const g = window.game;
+          const SOME = 60;
+          g.advance(SOME);
+          await g.draw();
+          const before = g.state() === null ? null : { tick: g.state().clock.tick, seed: g.state().meta.seed ?? null };
+          const walk = [];
+          for (const id of ['pause', 'run.pause.restart', 'run.pause.restart_btn']) {
+            const took = g.pressControl(id);
+            g.advance(1);
+            await g.draw();
+            walk.push({ id, took, screen: g.screen().id });
+          }
+          const TRIES = 600;
+          for (let n = 0; n < TRIES && (g.state() === null || g.state().run.end !== null); n++) await g.draw();
+          const state = g.state();
+          return { before, walk, after: state === null ? null : { tick: state.clock.tick, seed: state.meta.seed ?? null, start: state.meta.start.fieldZoomStart ?? null, zoom: state.view.zoom, level: String(state.meta.start.level), ended: state.run.end !== null } };
+        });
+        say(again.before !== null && again.after !== null && (again.walk ?? []).every((w) => w.took === true) && again.after.ended === false
+          && again.after.tick < again.before.tick && again.after.level === zoomRide.level && again.after.start === zoomRows[zoomOther] && again.after.zoom >= zoomRows[zoomOther] && again.after.zoom < zoomRows[zoomRows.length - 1] && zoomed.faults.length === 0,
+          `${name}: review: Restart from Pause (Pause, Restart, its confirm, each taking its press) begins the level anew from its first ticks, and that start carries the row the door says (${zoomRows[zoomOther]}): ${JSON.stringify({ ...again, faults: zoomed.faults }).slice(0, 600)}`);
         await zoomed.context.close();
 
         // The walk of Level Select: every land of the World Map, by its plaque; ENTER where it takes a press.
@@ -2394,6 +2678,21 @@ try {
       const start = await p.begin();
       say(start.begun.riding === true && start.forms > 0 && start.table === 1,
         `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table (${start.table}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step (the files that are no layouts, [files, bytes] by kind: ${JSON.stringify(start.kinds)}): ${JSON.stringify(start.begun)}`);
+      // THE RIDE'S FIRST STEP IS TAKEN WITH THE NET THERE. At it the level after is fetched ahead (row (a), the
+      // lead's ruling of Dec 5, 2026, 9:10 PM MT: "ahead is called at the rides first step, not at the lands
+      // answer"), so those files are asked for after the press BY DESIGN; before the ruling they were asked for
+      // at the land's answer, before `begin` came back. The cut is made when they have come, and from it on the
+      // page asks nothing, as before. MEASURED red on 25ac052b, where the cut came before that step: "(1) from
+      // the cut on the page asks the site for nothing: 7 asks: assets/la1/la1-6.webp, [...]" in all four windows.
+      // NOT HELD HERE: a net that goes between the press and the first step.
+      p.phase('ahead');
+      await p.run(async () => { window.game.advance(1); await window.game.draw(); });
+      await p.page.waitForLoadState('networkidle');
+      const NOT_A_LAND = ['ui', 'common', 'items', 'pictures'];
+      const ofALand = (url) => packs.some((pack) => !NOT_A_LAND.includes(pack) && url.includes(`assets/${pack}/`));
+      const ahead = p.asks.filter((a) => a.phase === 'ahead');
+      say(ahead.every((a) => ofALand(a.url)) && p.faults.length === 0,
+        `${name}: net: at the ride's first step, the net there, the page asks for ${ahead.length} files, each of a land's pack (the level after, fetched ahead), and no other: ${JSON.stringify(ahead.filter((a) => !ofALand(a.url)).map((a) => a.url)).slice(0, 300)}`);
       p.phase('ride');
       const reached = await p.cut(true);
       say(reached === false, `${name}: net: the net is cut inside the ride (a file of the site asked by the page comes: ${JSON.stringify(reached)})`);
@@ -2491,6 +2790,217 @@ try {
       say(p.faults.length === 0, `${name}: net: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
       await p.context.close();
 
+    }
+  }
+  // THE RIDE'S OWN PICTURES ARE ASKED AT THE PRESS, BESIDE THE LAND (the lead's ruling of Dec 5, 2026, 9:10 PM
+  // MT, row (c), on the sheets builder's measure: the item pictures the first step waits for "are asked only
+  // after the land stands"; "RULED: [...] (c) the icons are asked at the press beside the land"). The page by
+  // the clock, a fresh profile: every file of a land's pack is held on its way after the press, and while not
+  // one of them has answered the page has asked for the ride's single pictures; when the land is let through
+  // the ride takes its first step and no single picture more was asked for after the land.
+  if (only === null || only === 'press') {
+    const name = 'live';
+    const RIDE = 'menu.title.ride';
+    /** The check's own patience, in ms: the Title, the asking, the first step. No number of the game. */
+    const [TITLE_MS, ASK_MS, STEP_MS] = [20000, 30000, 60000];
+    /** The folders of the built site that hold a pack.json and are no land's: the kit, the shared pack, the single pictures. */
+    const NOT_LANDS = ['ui', 'common', 'items', 'pictures'];
+    const lands = packs.filter((pack) => !NOT_LANDS.includes(pack));
+    if (lands.length === 0) {
+      console.log(`page-check: NOTE  ${name}: press: the built site holds no land's pack, so no land is waited for (OWED on this machine)`);
+    } else {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+      const landFile = new RegExp(`assets/(${lands.join('|')})/`);
+      /** The packs' files held on their way from the press on, and whether they are still held. */
+      const held = [];
+      let holding = false;
+      /** Every single picture the page asks for, and whether the land was still held then. */
+      const singles = [];
+      page.on('request', (r) => { const m = /assets\/items\/([^/?]+)/.exec(r.url()); if (m) singles.push({ file: m[1], beside: holding }); });
+      await page.route(landFile, (route) => { if (holding) held.push(route); else void route.continue(); });
+      // Every file the page fetches, with the page's own time of its asking (for row (a), below).
+      await page.addInitScript(() => {
+        window.__fetched = [];
+        new PerformanceObserver((list) => { for (const e of list.getEntries()) window.__fetched.push({ name: e.name, at: e.startTime }); }).observe({ type: 'resource', buffered: true });
+      });
+      await page.goto(`${site.url}?mode=live`);
+      await run(async () => { await window.showcase.ready; });
+      const titled = await until((id) => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === id && c.enabled), TITLE_MS, RIDE);
+      const atTitle = singles.length;
+      // The page's time of the ride's first step, written as the step is told and before anything it tells is done.
+      await run(() => {
+        const core = window.game.core;
+        const told = core.onStep;
+        core.onStep = (state, events) => { window.__firstStep ??= performance.now(); told?.(state, events); };
+      });
+      const middle = await run((id) => {
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const k = window.game.controls().find((b) => b.id === id && b.enabled);
+        return k ? { x: r.left + ((k.x + k.width / 2) / c.width) * r.width, y: r.top + ((k.y + k.height / 2) / c.height) * r.height } : null;
+      }, RIDE);
+      holding = true;
+      if (middle && !middle.fault) await page.mouse.click(middle.x, middle.y);
+      // The land is asked for and its first file is held; two pictures of the page later the asks of the press are out.
+      const askedLand = await until(() => window.game.core.asking() === true, ASK_MS);
+      for (const end = Date.now() + ASK_MS; held.length === 0 && Date.now() < end;) await page.waitForTimeout(50);
+      await run(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(true)))));
+      const beside = singles.length - atTitle;
+      const stood = await run(() => ({ asking: window.game.core.asking(), tick: window.game.state()?.clock.tick ?? null, runs: window.game.core.store.runsStarted() }));
+      say(titled && askedLand && held.length > 0 && stood.asking === true && stood.tick === null && beside > 0,
+        `${name}: press: while the land's files are held on their way (${held.length} held, none answered, no ride begun) the page has asked for the ride's single pictures: ${beside} asked beside the land ${JSON.stringify({ titled, askedLand, stood, atTitle })}`);
+      // The land is let through: the ride takes its first step, and no single picture was asked for after the land.
+      holding = false;
+      for (const route of held.splice(0)) await route.continue().catch(() => undefined);
+      const stepped = await until(() => (window.game.state()?.clock.tick ?? 0) > 0, STEP_MS);
+      const after = singles.filter((s) => !s.beside);
+      const late = await run(() => window.game.lateAsks());
+      say(stepped && after.length === 0 && Array.isArray(late) && late.length === 0,
+        `${name}: press: the land let through, the ride takes its first step, and no single picture is asked for after the land: ${JSON.stringify({ stepped, beside, after: after.map((s) => s.file).slice(0, 8), afterCount: after.length, late })}`);
+      // THE LEVEL AFTER IS FETCHED AHEAD AT THE RIDE'S FIRST STEP, NOT AT THE LAND'S ANSWER (the same ruling, row
+      // (a): "ahead is called at the rides first step, not at the lands answer"; the sheets builder's measure:
+      // "of 17 sheets fetched after RIDE on level 1, 7 [...] are LEVEL 2's, fired [...] when level 1's land
+      // answers"). Read from the page's own record of its fetches: files of the land's pack are asked for at or
+      // after the first step (the level after's), where before every one of them was asked for before it.
+      const QUIET_MS = 3000; // the check's own patience for the fetches ahead to be written down
+      await page.waitForTimeout(QUIET_MS);
+      const ahead = await run((land) => {
+        const first = window.__firstStep ?? null;
+        const mine = window.__fetched.filter((f) => new RegExp(land).test(f.name));
+        return { first, before: mine.filter((f) => first !== null && f.at < first).length, after: mine.filter((f) => first !== null && f.at >= first).length };
+      }, landFile.source);
+      say(!ahead.fault && ahead.first !== null && ahead.before > 0 && ahead.after > 0,
+        `${name}: press: files of the land's pack are asked for at or after the ride's first step (the level after, fetched ahead), and the land's own before it: ${JSON.stringify(ahead)}`);
+      say(faults.length === 0, `${name}: press: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
+    }
+  }
+  // THE PRESS WAS TAKEN (the lead's rulings of Dec 5, 2026, 8:37 and 8:39 PM MT, ROW A: "a mark that the press
+  // was taken, in the kits language, from the first frame after the press until the field stands (the pressed
+  // RIDE held down and a quiet line that fills as the files come, no new screen)"; "Add to its test: the mark
+  // stands on the first frame after the press and never goes backward"). The built page in the four windows,
+  // driven (it draws when asked), the press a mouse's own through the page's listeners: every file of a land's
+  // pack is held on its way from the press on, the picture is drawn as it stands, and the mark is read from
+  // the page (`window.game.taken()`) and from the picture's own pixels; then the files are let through one by
+  // one. And once by the clock in the page's own window: the mark is on the picture two pictures after the press.
+  if (only === null || only === 'taken') {
+    const RIDE = 'menu.title.ride';
+    /** The check's own patience, in ms: the Title, the asking, the ride. No number of the game. */
+    const [TITLE_MS, ASK_MS, RIDE_MS] = [20000, 30000, 60000];
+    /** The folders of the built site that hold a pack.json and are no land's: the kit, the shared pack, the single pictures. */
+    const NOT_LANDS = ['ui', 'common', 'items', 'pictures'];
+    const lands = packs.filter((pack) => !NOT_LANDS.includes(pack));
+    const landFile = new RegExp(`assets/(${lands.join('|')})/`);
+    /** How many px of a box differ between two pictures of one size. */
+    const differ = (a, b, box) => {
+      let n = 0;
+      const [x0, y0] = [Math.max(0, Math.floor(box.x)), Math.max(0, Math.floor(box.y))];
+      const [x1, y1] = [Math.min(a.width, Math.ceil(box.x + box.width)), Math.min(a.height, Math.ceil(box.y + box.height))];
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        const i = (y * a.width + x) * 4;
+        if (a.data[i] !== b.data[i] || a.data[i + 1] !== b.data[i + 1] || a.data[i + 2] !== b.data[i + 2]) n += 1;
+      }
+      return n;
+    };
+    const shot = async (page, file) => { const bytes = await page.screenshot(file === null ? {} : { path: file }); return decodePng(new Uint8Array(bytes)); };
+    const hits = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+    if (lands.length === 0) {
+      console.log('page-check: NOTE  taken: the built site holds no land\'s pack, so no press waits for a land (OWED on this machine)');
+    } else {
+      for (const [name, size] of [...windows, ['live', null]]) {
+        const driven = size !== null;
+        const view = driven ? { width: size.width, height: size.height } : { width: 1280, height: 720 };
+        const context = await browser.newContext({ viewport: view, deviceScaleFactor: 1 });
+        const page = await context.newPage();
+        const faults = [];
+        page.on('pageerror', (e) => faults.push(String(e.message)));
+        const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+        const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+        const held = [];
+        let holding = false;
+        await page.route(landFile, (route) => { if (holding) held.push(route); else void route.continue(); });
+        // By the clock: what the mark showed at every picture of the page, a change a line.
+        if (!driven) await page.addInitScript(() => {
+          window.__taken = [];
+          const look = () => {
+            const g = window.game;
+            if (g !== undefined && typeof g.taken === 'function') {
+              const t = g.taken();
+              const line = t === null ? null : t.share;
+              if (window.__taken.length === 0 || window.__taken.at(-1) !== line) window.__taken.push(line);
+            }
+            requestAnimationFrame(look);
+          };
+          requestAnimationFrame(look);
+        });
+        await page.goto(driven ? `${site.url}?mode=capture&scene=game&window=${name}` : `${site.url}?mode=live`);
+        await run(async () => { await window.showcase.ready; });
+        if (driven) await run(async () => { await window.game.draw(); });
+        const titled = await until((id) => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === id && c.enabled), TITLE_MS, RIDE);
+        // The Title as it stands before the press: its controls in the page's own px, and its picture.
+        const title = await run(() => {
+          const c = document.getElementById('stage');
+          const r = c.getBoundingClientRect();
+          const [kx, ky] = [r.width / c.width, r.height / c.height];
+          return { kx, ky, left: r.left, top: r.top, controls: window.game.controls().filter((k) => k.enabled).map((k) => ({ id: k.id, x: r.left + k.x * kx, y: r.top + k.y * ky, width: k.width * kx, height: k.height * ky })) };
+        });
+        const ride = title.fault ? undefined : title.controls.find((k) => k.id === RIDE);
+        if (!titled || ride === undefined) { say(false, `${name}: taken: the Title stands with RIDE: ${JSON.stringify({ titled, title }).slice(0, 300)}`); await context.close(); continue; }
+        const before = await shot(page, stills ? `${out}/taken--${name}--before.png` : null);
+        holding = true;
+        await page.mouse.click(ride.x + ride.width / 2, ride.y + ride.height / 2);
+        const asking = await until(() => window.game.core.asking() === true, ASK_MS);
+        // THE FIRST PICTURE AFTER THE PRESS: driven, it is drawn here and now; by the clock, the page's own second picture.
+        const first = driven
+          ? await run(() => { window.game.drawNow(); return { taken: window.game.taken(), screen: window.game.screen().id, live: window.game.controls().filter((k) => k.enabled).length, tick: window.game.state()?.clock.tick ?? null }; })
+          : await run(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done({ taken: window.game.taken(), screen: window.game.screen().id, live: window.game.controls().filter((k) => k.enabled).length, tick: window.game.state()?.clock.tick ?? null })))));
+        const after = await shot(page, stills ? `${out}/taken--${name}--first.png` : null);
+        const t = first.fault ? null : first.taken;
+        const bar = t === null || t.bar === null ? null : { x: title.left + t.bar.x * title.kx, y: title.top + t.bar.y * title.ky, width: t.bar.width * title.kx, height: t.bar.height * title.ky };
+        say(asking && t !== null && t.control === RIDE && t.pressed === true && bar !== null && first.screen === 'title' && first.live === 0 && first.tick === null,
+          `${name}: taken: on the first picture after the press the mark stands: RIDE in the kit's pressed state and the bar under it, the Title still the screen, nothing of it to be pressed, no ride begun: ${JSON.stringify({ asking, first }).slice(0, 420)}`);
+        if (bar !== null) {
+          const inside = bar.x >= 0 && bar.y >= 0 && bar.x + bar.width <= view.width && bar.y + bar.height <= view.height;
+          const under = bar.y >= ride.y + ride.height && bar.x >= ride.x && bar.x + bar.width <= ride.x + ride.width;
+          const on = title.controls.filter((k) => hits(bar, k)).map((k) => k.id);
+          say(inside && under && on.length === 0,
+            `${name}: taken: the bar stands whole in the window, under RIDE's foot inside RIDE's width, and on no control of the Title: ${JSON.stringify({ bar, ride, inside, under, on })}`);
+          const [inBar, inRide] = [differ(before, after, bar), differ(before, after, ride)];
+          say(inBar > 0 && inRide > 0,
+            `${name}: taken: the picture itself shows it: px that differ from the Title before the press, in the bar's box ${inBar}, in RIDE's box ${inRide}, on the whole picture ${differ(before, after, { x: 0, y: 0, width: before.width, height: before.height })}`);
+        }
+        // THE FILES COME, one let through at a time: the share the bar shows and the width of its fill never go backward.
+        const shares = t === null ? [] : [{ share: t.share, fill: t.fill }];
+        holding = false;
+        let ended = false;
+        for (const end = Date.now() + RIDE_MS; !ended && Date.now() < end;) {
+          const route = held.shift();
+          if (route !== undefined) await route.continue().catch(() => undefined);
+          await page.waitForTimeout(route === undefined ? 100 : 20);
+          const now = await run((driven) => { if (driven) window.game.drawNow(); const t = window.game.taken(); return t === null ? null : { share: t.share, fill: t.fill }; }, driven);
+          if (now === null) ended = true;
+          else if (!now.fault && (shares.length === 0 || shares.at(-1).share !== now.share)) shares.push(now);
+        }
+        if (stills && shares.length > 1) await page.screenshot({ path: `${out}/taken--${name}--come.png` }).catch(() => undefined);
+        const forward = shares.every((s, i) => i === 0 || (s.share >= shares[i - 1].share && s.fill >= shares[i - 1].fill));
+        const within = shares.every((s) => s.share >= 0 && s.share <= 1 && (bar === null || s.fill <= t.bar.width));
+        say(shares.length > 0 && forward && within,
+          `${name}: taken: as the land's files are let through the share shown never goes backward, nor the fill's width, and neither passes the whole: ${JSON.stringify(shares.map((s) => [Number(s.share.toFixed(4)), Number(s.fill.toFixed(2))]))}`);
+        // THE FIELD STANDS: the mark is gone and the ride has begun.
+        if (driven) await run(async () => { await window.game.draw(); });
+        const begun = await until(() => window.game.state() !== null && window.game.taken() === null, RIDE_MS);
+        const seen = driven ? null : await run(() => window.__taken);
+        const live = driven || (Array.isArray(seen) && seen.every((line, i) => i === 0 || line === null || seen[i - 1] === null || line >= seen[i - 1]) && seen.some((line) => line !== null) && seen.at(-1) === null);
+        say(ended && begun && live,
+          `${name}: taken: the mark is gone when the field stands${driven ? '' : `, and by the page's own pictures it went forward only and ended: ${JSON.stringify(seen).slice(0, 200)}`}: ${JSON.stringify({ ended, begun, screen: await run(() => window.game.screen().id) })}`);
+        say(faults.length === 0, `${name}: taken: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+      }
     }
   }
 } finally {

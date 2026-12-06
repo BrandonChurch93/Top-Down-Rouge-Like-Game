@@ -17,6 +17,12 @@ What it does, and nothing else:
      or the ground line's row where a pose lies below its neighbours (`ground`); the keys of a clip keys.json
      names `steady` (the walk) stand by their upper body where it stands over the boots on the mean of the clip's keys;
   5. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256).
+HIS STRONGER FORM (EN9, EN9-3: one great barrel on his back): the scale figure of its sheets (keys.json `byBody`) is the
+pose of EN9-3, taller than EN4-3 by its barrel and its fuses, so such a sheet is scaled by the height of his BODY, the
+cap's top to the ground: the top of the paint in the first column right of the greatest leap down of the figure's top
+(`body_top`: where the barrel ends and the cap shows). What a body's height is at the part's scale is measured, not
+typed: on the approved crop of EN4-3 (passed-in/, keys.json `reference.crop`) the top of the paint within the cap's own
+columns (`reference.cap`), over the crop's whole height, times `reference.heightPx`.
 No colour is changed and nothing is painted in; the only paint left out is a stray mark of the tool that is no part
 of a figure, named by its box in keys.json (`leaveOut`).
 """
@@ -28,6 +34,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ALPHA_MIN = 24      # a column or a row "holds paint" above this alpha
 GAP_MIN = 6         # empty columns that part two poses
 BODY_MIN = 5000     # an island of paint larger than this is a body
+SPAN = 0.03         # the share of a figure's width across which a leap of its top is read
+LEAP = 0.12         # the top of a figure leaps by more than this share of its height where the great barrel ends and the cap shows
 
 
 def runs(mask, gap):
@@ -59,6 +67,32 @@ def boots(pa):
     return (int(xs[0]) + int(xs[-1]) + 1) / 2
 
 
+def body_top(pa):
+    """The row of the cap's top on a figure with the great barrel on its back: right of the greatest leap down of its top."""
+    h = pa.shape[0]
+    tops = [int(np.argmax(pa[:, x] > ALPHA_MIN)) if (pa[:, x] > ALPHA_MIN).any() else None for x in range(pa.shape[1])]
+    # the leap is read across SPAN of the figure's width, so an edge that slants over a few columns is one leap; the
+    # first column that holds the greatest leap stands just right of it, on the cap
+    span = max(2, round(SPAN * len(tops)))
+    best, at = 0, None
+    for x in range(span, len(tops)):
+        if tops[x] is not None and tops[x - span] is not None and tops[x] - tops[x - span] > best:
+            best, at = tops[x] - tops[x - span], x
+    if at is None or best < LEAP * h:
+        raise SystemExit('the scale figure holds no great barrel: no leap of its top was found')
+    return tops[at]
+
+
+def body_px(spec):
+    """The height of his body (the cap's top to the ground) at the part's scale, measured on the approved crop of EN4-3."""
+    ref = spec['reference']
+    a = np.array(Image.open(os.path.join(HERE, ref['crop'])).convert('RGBA'))[:, :, 3]
+    rows = np.where((a > ALPHA_MIN).sum(axis=1) > 0)[0]
+    x0, x1 = ref['cap']
+    cap = np.where((a[:, x0:x1] > ALPHA_MIN).sum(axis=1) > 0)[0]
+    return ref['heightPx'] * (int(rows[-1]) + 1 - int(cap[0])) / (int(rows[-1]) + 1 - int(rows[0]))
+
+
 def upper(pa):
     """The middle column of the upper body: of the upper half of the paint's rows."""
     rows_b = np.where((pa > ALPHA_MIN).sum(axis=1) > 0)[0]
@@ -71,6 +105,7 @@ def main():
     spec = json.load(open(os.path.join(HERE, 'keys.json')))
     cv = spec['canvas']
     ref_h = spec['reference']['heightPx']
+    ref_body = body_px(spec) if spec.get('byBody') else None
     os.makedirs(os.path.join(HERE, 'keys'), exist_ok=True)
     index = {}
     bad = 0
@@ -129,7 +164,11 @@ def main():
                 parts.append((box, Image.fromarray(px, 'RGBA')))
         boxes = [p[0] for p in parts]
         cal = boxes[names.index('cal')]
-        factor = ref_h / (cal[3] - cal[1])
+        if sheet in spec.get('byBody', []):
+            cal_a = np.array(parts[names.index('cal')][1])[:, :, 3]
+            factor = ref_body / (cal_a.shape[0] - body_top(cal_a))
+        else:
+            factor = ref_h / (cal[3] - cal[1])
         for name, ((x0, y0, x1, y1), part) in zip(names, parts):
             if name == 'cal' or name == 'unused':
                 continue

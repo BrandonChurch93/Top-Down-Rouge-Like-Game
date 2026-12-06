@@ -13,7 +13,7 @@ import type { InputBody, Modules, Slot, State, WeaponsModule } from '../../../sr
 import { weapons } from '../../../src/sim/weapons/index';
 import { BED_SEEDS, EveryTickRider, data, level, start } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
-import { checkRows, fusionRow } from './helper';
+import { BED_VIEW, checkRows, fusionRow } from './helper';
 import type { CheckRow, Form } from './helper';
 
 /**
@@ -33,7 +33,7 @@ const CURSE = 'blight_curse';
  */
 export function enemiesNoteDepartures(): boolean {
   const modules = buildModules();
-  const fx = makeFixture({ modules: { enemies: modules.enemies } });
+  const fx = makeFixture({ start: { fieldZoomStart: BED_VIEW }, modules: { enemies: modules.enemies } });
   const body = taughtBodies(data, level)[0]!.id;
   const e = modules.enemies.spawn(fx.state, fx.ctx, { body, form: 'regular', pos: { ...fx.state.rider.pos }, hpMult: 1, hp: null, slot: -1 });
   modules.enemies.kill(fx.state, fx.ctx, e.id, null);
@@ -151,7 +151,7 @@ export interface Ride {
  */
 export function ride(item: string, rank: number, form: Form, split = false, whole = false): Ride {
   const modules: Modules = { ...buildModules(), weapons: carrying(item, rank, form, whole) };
-  const sim = createSim(start, SEED, 'computer', modules);
+  const sim = createSim({ ...start, fieldZoomStart: BED_VIEW }, SEED, 'computer', modules);
   const rider = new ToTheBoss(SEED);
   const state = sim.state;
   // A fusion has one row of the check (the fusions' own table); a weapon its ranks and its evolved row.

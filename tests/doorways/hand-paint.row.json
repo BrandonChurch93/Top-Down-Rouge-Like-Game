@@ -1,0 +1,242 @@
+{
+  "what": "the counted work of the first hand's first picture, a window a row: of the picture the hand opened in, of the ride's picture before it, and of the picture after it (tests/doorways/hand-paint-check.mjs --write)",
+  "tree": "2ced2aefbbbbfc0333c7d6b721ceb161fc83dceb",
+  "windows": {
+    "wide": {
+      "step": 603,
+      "screen": "level_up",
+      "moment": "hand_standard",
+      "opened": {
+        "textures": 45,
+        "laid": {
+          "script": 2,
+          "canvas": 55,
+          "picture": 0,
+          "empty": 4
+        },
+        "pixels": {
+          "script": 131072,
+          "canvas": 829440,
+          "picture": 0,
+          "empty": 66560
+        },
+        "draws": 24,
+        "measured": 269,
+        "written": 218
+      },
+      "before": {
+        "textures": 0,
+        "laid": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "pixels": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "draws": 15,
+        "measured": 0,
+        "written": 0
+      },
+      "after": {
+        "textures": 0,
+        "laid": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "pixels": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "draws": 24,
+        "measured": 0,
+        "written": 0
+      }
+    },
+    "ipad": {
+      "step": 674,
+      "screen": "level_up",
+      "moment": "hand_standard",
+      "opened": {
+        "textures": 45,
+        "laid": {
+          "script": 2,
+          "canvas": 47,
+          "picture": 0,
+          "empty": 4
+        },
+        "pixels": {
+          "script": 131072,
+          "canvas": 1720320,
+          "picture": 0,
+          "empty": 148480
+        },
+        "draws": 22,
+        "measured": 256,
+        "written": 203
+      },
+      "before": {
+        "textures": 0,
+        "laid": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "pixels": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "draws": 17,
+        "measured": 0,
+        "written": 0
+      },
+      "after": {
+        "textures": 0,
+        "laid": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "pixels": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "draws": 22,
+        "measured": 0,
+        "written": 0
+      }
+    },
+    "phoneUpright": {
+      "step": 473,
+      "screen": "level_up",
+      "moment": "hand_standard",
+      "opened": {
+        "textures": 44,
+        "laid": {
+          "script": 4,
+          "canvas": 43,
+          "picture": 0,
+          "empty": 4
+        },
+        "pixels": {
+          "script": 262144,
+          "canvas": 1712128,
+          "picture": 0,
+          "empty": 118784
+        },
+        "draws": 23,
+        "measured": 242,
+        "written": 187
+      },
+      "before": {
+        "textures": 0,
+        "laid": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "pixels": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "draws": 19,
+        "measured": 0,
+        "written": 0
+      },
+      "after": {
+        "textures": 0,
+        "laid": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "pixels": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "draws": 23,
+        "measured": 0,
+        "written": 0
+      }
+    },
+    "phoneSideways": {
+      "step": 603,
+      "screen": "level_up",
+      "moment": "hand_standard",
+      "opened": {
+        "textures": 39,
+        "laid": {
+          "script": 2,
+          "canvas": 42,
+          "picture": 0,
+          "empty": 4
+        },
+        "pixels": {
+          "script": 131072,
+          "canvas": 1548288,
+          "picture": 0,
+          "empty": 54272
+        },
+        "draws": 21,
+        "measured": 245,
+        "written": 186
+      },
+      "before": {
+        "textures": 0,
+        "laid": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "pixels": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "draws": 15,
+        "measured": 0,
+        "written": 0
+      },
+      "after": {
+        "textures": 0,
+        "laid": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "pixels": {
+          "script": 0,
+          "canvas": 0,
+          "picture": 0,
+          "empty": 0
+        },
+        "draws": 21,
+        "measured": 0,
+        "written": 0
+      }
+    }
+  }
+}
