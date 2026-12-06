@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { LEDGER, ledgerText, measure } from '../../src/app/doorways/picture-memory.mjs';
+import { LEDGER, TRIPWIRE, ledgerText, measure } from '../../src/app/doorways/picture-memory.mjs';
 import { FORECAST, KINDS, MEASURED, TOUGHER_LINE, UNKNOWN, forecastLines, forecastOfLand, lookOf, planOfLand } from '../../src/app/doorways/picture-forecast.mjs';
 
 // The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on
@@ -17,6 +17,10 @@ import { FORECAST, KINDS, MEASURED, TOUGHER_LINE, UNKNOWN, forecastLines, foreca
 const OWN_MS = 60_000;
 const root = resolve(__dirname, '..', '..');
 const json = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+// The plan's danger line of picture memory, read by its name from the carried data (the data builder's row of Dec
+// 6, 2026, 10:12 AM MT: "a typed figure of the plan is a row: read it by name"), and the tripwire the played row
+// is judged against, by its name in the ledger (src/app/doorways/picture-memory.mjs `TRIPWIRE`).
+const DANGER_MB = json('src/data/settings.json').picture_memory_danger_MB.value as number;
 
 // A made pack: 10 px a L, one sheet of 100 by 100 (40,000 bytes); the ground 20x20; a regular of 1 L in two
 // body frames 10x5 and one flash frame 10x5; its elite form of 2 L in one frame 20x10; a boss of 3 L in two
@@ -166,31 +170,31 @@ describe('the forecast of a land whole in the ledger of picture memory', () => {
   }, OWN_MS);
 
   it('every line of it is a comment of the ledger that names MEASURED, FORECAST or UNKNOWN, and says it judges nothing', () => {
-    const lines = forecastLines(f, { besideBytes: 1000, dangerMb: 300 });
+    const lines = forecastLines(f, { besideBytes: 1000, dangerMb: DANGER_MB });
     expect(lines.length).toBeGreaterThan(plan.bodies.length);
     for (const line of lines) expect(line.startsWith('# forecast\t'), line).toBe(true);
     expect(lines[0]).toContain('judges nothing');
     for (const b of plan.bodies) expect(lines.some((l) => l.includes(`\t${b.name}\t`) && l.includes(`\t${b.kind}\t`) && [MEASURED, FORECAST, UNKNOWN].some((w) => l.includes(`\t${w}\t`))), `${b.name} ${b.kind}`).toBe(true);
     expect(lines.some((l) => l.includes(`\t${UNKNOWN}\t`) && l.includes('Giant Ant'))).toBe(true);
     // Beside a land the ledger counts what its peak holds less the land: the heaviest level stands beside it.
-    expect(lines.some((l) => l.includes('beside') && l.includes('of 300 MB'))).toBe(true);
+    expect(lines.some((l) => l.includes('beside') && l.includes(`of ${DANGER_MB} MB`))).toBe(true);
   }, OWN_MS);
 
   // RULED (the lead's mail of Dec 4, 2026, 8:33 PM MT): the played check "writes what stands BESIDE THE LAND
   // at its highest count into the ledger as a measured row ... judged against 290 MB on the iPad". The forecast
   // says where the heaviest level would stand beside that measured number; it judges nothing, as every line of it.
   it('with the played row, one line more: the heaviest level beside what the played ride held beside its land, of the tripwire; without the row, the lines as they were', () => {
-    const bare = forecastLines(f, { besideBytes: 1000, dangerMb: 300 });
+    const bare = forecastLines(f, { besideBytes: 1000, dangerMb: DANGER_MB });
     const held = 2_000_000;
-    const lines = forecastLines(f, { besideBytes: 1000, dangerMb: 300, played: { bytes: held, window: 'slate', tripwireMb: 290 } });
+    const lines = forecastLines(f, { besideBytes: 1000, dangerMb: DANGER_MB, played: { bytes: held, window: 'slate', tripwireMb: TRIPWIRE.mb } });
     expect(lines.slice(0, bare.length)).toEqual(bare);
     expect(lines.length).toBe(bare.length + 1);
     const last = lines.at(-1)!;
     const tenths = (bytes: number) => (bytes / 1_000_000).toFixed(1);
     expect(last.startsWith(`# forecast\t${f.code}\t${FORECAST}\t`), last).toBe(true);
     expect(last).toContain(`the heaviest level, ${f.heaviest.level}, beside the ${tenths(held)} MB the played ride held beside its land (slate)`);
-    expect(last).toContain(`${tenths(f.heaviest.sheets.high + held)} MB of the tripwire of 290 MB\twith the flash made at the draw `);
-    expect(last.endsWith(`${tenths(f.heaviest.noFlash.high + held)} MB of the tripwire of 290 MB`), last).toBe(true);
+    expect(last).toContain(`${tenths(f.heaviest.sheets.high + held)} MB of the tripwire of ${TRIPWIRE.mb} MB\twith the flash made at the draw `);
+    expect(last.endsWith(`${tenths(f.heaviest.noFlash.high + held)} MB of the tripwire of ${TRIPWIRE.mb} MB`), last).toBe(true);
   }, OWN_MS);
 
   it('the plan\'s list of a land is read from the carried data: every body of its roster, an elite form of the regulars the plan\'s elite slots name and of no other, every giant and boss its levels name, and its lord', () => {
