@@ -200,13 +200,12 @@ const sharesOf = (c: Cone): number[] => { const s = slideOf(c); return [0, s / 2
  * apex while the edge slides beside it: those two are laid whole, and so not before the edge has all but
  * crossed them).
  */
-function owed(c: Cone, t: number, turn: 1 | -1, x: number, y: number): 0 | 1 | null {
+function owedAt(c: Cone, st: Stand, line: Side, turn: 1 | -1, x: number, y: number): 0 | 1 | null {
   const out = outside(cardOf(c), x, y);
   if (out > under + w.pale / 2 + AWAY) return 0;
   if (out > under - AWAY * 3) return null;
-  const st = standAt(c, t);
-  if (t >= 1) return 1;
-  if (toLine(lineAt(c, t, turn), x, y) <= bandHalf + AWAY) return null;
+  if (st.mu >= under) return 1;
+  if (toLine(line, x, y) <= bandHalf + AWAY) return null;
   const from = c.dir - turn * c.half;
   const dx = x - c.x;
   const dy = y - c.y;
@@ -237,6 +236,8 @@ function owed(c: Cone, t: number, turn: 1 | -1, x: number, y: number): 0 | 1 | n
   if (off2 > st.mu) return 0;
   return a2 >= 0 && a2 <= c.r ? 1 : null;
 }
+
+const owed = (c: Cone, t: number, turn: 1 | -1, x: number, y: number): 0 | 1 | null => owedAt(c, standAt(c, t), lineAt(c, t, turn), turn, x, y);
 
 /** The straight sides of a part and its arcs (a made sector's rim and inner rim, as the circle's own). */
 interface Side { ax: number; ay: number; bx: number; by: number }
@@ -520,6 +521,143 @@ describe("a swept cone's edge: where it may lie and what it is made of", () => {
   }
 });
 
+describe("a swept cone's strike (the lead's row of Dec 6, 2026, 3:15 AM MT)", () => {
+  // THE FAULT: "at the strike's first step the whole fan is gone and a sliver stands in its place. A player in
+  // the far half sees the mark vanish." THE LAW: "The strike of a swept cone keeps the painted fan's outline
+  // to its end and fills the part crossed so far in the strike's look." The rules hand the WHOLE fan as the
+  // item's shape through the strike and, beside it, the part the blade has crossed (`part`: the middle and
+  // the half angle of the live fan; asked of the contract as R-SWEEP-2, handed here by hand).
+  const OF = 21;
+  /** The strike's row at its tick `i` of `OF`: the whole fan, the word, and the part crossed (cards.ts, fanCard). */
+  function struck(c: Cone, word: string | undefined, turn: 1 | -1, i: number, more: Record<string, unknown> = {}): WorldItem {
+    const crossed = (2 * c.half * (i + 1)) / OF;
+    const part = { angle: c.dir + turn * (crossed / 2 - c.half), arc: crossed / 2 };
+    return { ...row(c, 1, word, { form: 'live' }), part, ...more } as WorldItem;
+  }
+  const headOf = (c: Cone, turn: 1 | -1, i: number): Side => {
+    const head = c.dir - turn * c.half + turn * ((2 * c.half * (i + 1)) / OF);
+    return { ax: c.x, ay: c.y, bx: c.x + Math.cos(head) * (c.r + under), by: c.y + Math.sin(head) * (c.r + under) };
+  };
+
+  for (const [name, c] of Object.entries(CONES)) {
+    const reach = c.r + n.outsetL + 0.05;
+    for (const [word, turn] of WAYS) {
+      it(`${name}, "${word}": the painted fan's outline stands whole at every tick of the strike`, () => {
+        for (let i = 0; i < OF; i++) {
+          const parts = laid(struck(c, word, turn, i));
+          const pale = parts.filter(isPale);
+          const dark = parts.filter(isDark);
+          const rim = (out: number): [number, number][] => {
+            const at: [number, number][] = [];
+            for (const side of [-1, 1] as const) {
+              const e = c.dir + side * c.half;
+              for (const k of [0.1, 0.5, 0.9]) at.push(frame(c, e, e + side * (Math.PI / 2))(k * c.r, out));
+            }
+            for (const k of [-0.9, -0.5, 0, 0.5, 0.9]) at.push([c.x + Math.cos(c.dir + k * c.half) * (c.r + out), c.y + Math.sin(c.dir + k * c.half) * (c.r + out)]);
+            return at;
+          };
+          for (const [x, y] of rim(under)) expect(on(pale, x, y), `tick ${i}, the pale edge`).toBeGreaterThan(0);
+          for (const [x, y] of rim(under + w.pale / 2 + w.dark / 2)) expect(on(dark, x, y), `tick ${i}, the dark edge`).toBeGreaterThan(0);
+        }
+      });
+
+      it(`${name}, "${word}": the core once on every place of the painted fan the blade has crossed, none ahead of it; at the last tick the whole painted fan`, () => {
+        for (let i = 0; i < OF; i++) {
+          const core = laid(struck(c, word, turn, i)).filter(isCore);
+          const st: Stand = { lam: 0, span: (2 * c.half * (i + 1)) / OF, mu: i === OF - 1 ? under : 0 };
+          let asked = 0;
+          for (let y = c.y - reach + 0.0137; y <= c.y + reach; y += 0.0531) {
+            for (let x = c.x - reach + 0.0071; x <= c.x + reach; x += 0.0531) {
+              const want = owedAt(c, st, headOf(c, turn, i), turn, x, y);
+              if (want === null) continue;
+              asked += want;
+              expect(on(core, x, y), `tick ${i}, at ${(x - c.x).toFixed(3)}, ${(y - c.y).toFixed(3)} of the apex`).toBe(want);
+            }
+          }
+          expect(asked, `tick ${i}`).toBeGreaterThan(0);
+        }
+      });
+
+      it(`${name}, "${word}": it wears the whole fan's wash and rim as the strike without the word, no crescent and no line of the tell`, () => {
+        for (let i = 0; i < OF; i += 5) {
+          const mine = laid(struck(c, word, turn, i));
+          const plain = laid(row(c, 1, undefined, { form: 'live' }));
+          // What it lays that the plain strike does not is the core alone, at the core's whole strength.
+          const left = new Map<string, number>();
+          for (const p of plain) left.set(key(p), (left.get(key(p)) ?? 0) + 1);
+          for (const p of mine) {
+            const have = left.get(key(p)) ?? 0;
+            if (have > 0) { left.set(key(p), have - 1); continue; }
+            expect(p.colour, `tick ${i}, a ${p.shape}`).toBe(n.palette.core);
+            expect(p.alpha).toBeCloseTo(n.coreStrength, 9);
+          }
+          // The crescent of the plain strike is not laid: a place on it, on the cone's middle line.
+          const stop = c.r + n.outsetL - n.coneInsetL;
+          expect(on(plain.filter(isPale), c.x + Math.cos(c.dir) * stop, c.y + Math.sin(c.dir) * stop)).toBeGreaterThan(0);
+          expect(on(mine.filter(isPale), c.x + Math.cos(c.dir) * stop, c.y + Math.sin(c.dir) * stop), `tick ${i}`).toBe(0);
+        }
+      });
+
+      it(`${name}, "${word}": no piece of the fill ends on the middle of another's side, and no made shape is the strike's own`, () => {
+        const card = cardOf(c);
+        const made = new Set<string>();
+        for (let i = 0; i < OF; i++) {
+          const core = laid(struck(c, word, turn, i)).filter(isCore);
+          for (const p of core) if (p.shape === 'sector' || p.shape === 'annulus') made.add(`${p.shape} ${p.p0} ${p.p1}`);
+          const all = core.map(sidesOf);
+          for (let a = 0; a < all.length; a++) {
+            for (let b = 0; b < all.length; b++) {
+              if (a === b) continue;
+              for (const s of all[a]!.sides) {
+                for (const o of all[b]!.sides) {
+                  const lap = lapOf(s, o);
+                  if (!lap) continue;
+                  for (const k of [0.02, 0.5, 0.98]) {
+                    const x = lap.ax + (lap.bx - lap.ax) * k;
+                    const y = lap.ay + (lap.by - lap.ay) * k;
+                    expect(outside(card, x, y) >= under - w.pale / 2 - NEAR, `tick ${i}: a ${core[a]!.shape} and a ${core[b]!.shape} lie on one line and do not share the side`).toBe(true);
+                  }
+                }
+              }
+            }
+          }
+        }
+        // The tell's own four and no other.
+        const tell = new Set<string>();
+        for (let i = 0; i <= 75; i++) for (const p of swept(c, i / 75, named(word, SWEEP.asFilled))) if (p.shape === 'sector' || p.shape === 'annulus') tell.add(`${p.shape} ${p.p0} ${p.p1}`);
+        for (const m of made) expect(tell.has(m), m).toBe(true);
+      });
+    }
+
+    it(`${name}: the wash is the whole fan's`, () => {
+      const washOf = (it: WorldItem): string[] => {
+        const rec = recorder(POINT_L, 0);
+        const got: string[] = [];
+        const sink = rec.sink as { -readonly [K in keyof WorldSink]: WorldSink[K] };
+        sink.wash = (...args: unknown[]) => { got.push(args.map((v) => (typeof v === 'number' ? v.toFixed(9) : String(v))).join(' ')); };
+        hazard(it, sink);
+        return got;
+      };
+      const plain = washOf(row(c, 1, undefined, { form: 'live' }));
+      expect(plain.length).toBeGreaterThan(0);
+      for (let i = 0; i < OF; i += 4) expect(washOf(struck(c, WITH, 1, i)), `tick ${i}`).toEqual(plain);
+    });
+
+    it(`${name}: a part that is none, or that does not begin at the side the blade enters at, is laid as the strike without the word; a number that is none never throws`, () => {
+      const plain = laid(row(c, 1, undefined, { form: 'live' })).map(key);
+      const from = c.dir - c.half;
+      for (const part of [undefined, null, 7, {}, { angle: Number.NaN, arc: 0.2 }, { angle: from + 0.2, arc: Number.NaN }, { angle: from + 0.2, arc: -1 }, { angle: c.dir + c.half - 0.2, arc: 0.2 }, { angle: 'a', arc: 'b' }]) {
+        let got: string[] = [];
+        expect(() => { got = laid(struck(c, WITH, 1, 3, { part })).map(key); }).not.toThrow();
+        expect(got, JSON.stringify(part ?? null)).toEqual(plain);
+      }
+      // A part wider than the fan is the whole fan.
+      const over = laid(struck(c, WITH, 1, OF - 1, { part: { angle: c.dir, arc: c.half * 3 } })).map(key);
+      expect(over).toEqual(laid(struck(c, WITH, 1, OF - 1)).map(key));
+    });
+  }
+});
+
 describe("a swept cone's edge: Reduce Motion, the strike, and the marks that are no such cone", () => {
   it('with the bit it stands at the last of the data\'s steps the tell has reached', () => {
     for (const c of Object.values(CONES)) {
@@ -534,7 +672,7 @@ describe("a swept cone's edge: Reduce Motion, the strike, and the marks that are
     }
   });
 
-  it('the strike is laid as without the word', () => {
+  it('the strike is laid as without the word where no part crossed is handed beside it', () => {
     for (const c of Object.values(CONES)) {
       for (const word of [WITH, AGAINST, named(WITH, SWEEP.asBare)]) {
         expect(laid(row(c, 1, word, { form: 'live' })).map(key)).toEqual(laid(row(c, 1, undefined, { form: 'live' })).map(key));
