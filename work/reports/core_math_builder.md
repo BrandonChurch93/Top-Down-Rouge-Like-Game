@@ -1,5 +1,54 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 40, on the trial head trial/t50 b3531f06: the ticks ridden on a part of a body and on a body that is no target (Dec 6, 2026; written 2:34 AM MT)
+
+The order. The lead, 1:37 AM MT (quoted in the section below); my line in the hand-in of SOUND 39, 2:04 AM MT:
+"NEXT, begun now: a part of a body and a body that is no target, ridden in tests/sound/ticks.ts (tests only)."
+It is SOUND 38's NOT DONE.
+
+Commits over the section below (4c6ac356): 56f259b9 (RED: 1 of 11 fails by two seams, tsc 0), 745564a7
+(GREEN), and this report. tests/sound/ticks.ts and tests/sound/ticks.test.ts only: no file of src, none of
+another owner; src/data/MANIFEST.json not moved; no list of the sounds moved.
+
+WHAT IT HOLDS:
+- A PART ('part'): the enemies' second place of sending (src/sim/enemies/index.ts, damage, isPart). The real
+  loop on the first level of the Chime Caller's own land, the knight carrying nothing and standing, the Caller
+  laid at the middle of the range of the card that plants its staff; a Bleed and a Burn are laid by the
+  weapons' own words on each staff it plants, once, when the staff is a target.
+- NO TARGET ('unseen'): a Burrower on the first level of its own land, in the middle of its dig band; a Bleed
+  and a Burn laid whenever it is a target and has none standing; only the ticks told in a step the body began
+  and ended as no target are counted. There a tick alone lands and a blow misses.
+- The land, the level and the body are found in the catalogue by the body's name; the distances are the
+  cards' own numbers, the length is run_checkpoint_s. The one judge of SOUND 38 now stands over ten rides.
+
+MEASURED (each run alone on this machine, niced; nothing beside it):
+- The rides on 745564a7 (the test's own lines): part, Bleed 1 took hold (1 heard), 5 ticks; part, Burn 1 (1),
+  5 ticks; unseen, Bleed 4 (4), 4 ticks; unseen, Burn 4 (4), 4 ticks; the six rides of SOUND 38 as they were
+  (412, 408, 12, 12, 12, 12). Of the 886 ticks 0 say they are ticks: the key is not on this trial head.
+- RED 56f259b9: `npx vitest run tests/sound/ticks.test.ts`: 1 failed, 10 passed (11); tsc 0.
+- GREEN 745564a7, begun 2:08:41 AM: tsc 0. The quick list, to 2:15:37 AM: 24 files passed, 237 tests passed, 0
+  failed; 402.26 s. npm run build: 0, to 2:15:58 AM. Free disk: 6.0 GB.
+- The deep file (SOUND_DEEP=1), 2:16:13 to 2:33:50 AM: 10 passed, 1,054.71 s; 64 rides; deaf.json not moved.
+
+NOT RUN: npm test whole (the lead's word of 1:37 AM). SOUND_KEPT=1 (no line and no list moved). The lists'
+tools. The contract's 07facf73 and the lords' 7fced692 (below): neither is on this branch.
+
+STATED:
+- The lords' builder, 2:20 AM: the lords' sender carries the key on LORD 52 7fced692 (agent/lords-held, over
+  the contract's 07facf73), 48 of 48 ticks on Vane with kind 'status'. I read the mail; I did not run it.
+- When the key is on some senders and not all, the judge names every ride of the ten whose ticks do not all
+  say so (held on made counts by SOUND 38's tests; not yet seen on real rides).
+
+PICKS: none new (47 lines stand).
+
+NOT RIDDEN: a part that is the boss's (a second body of a fight's one bar) and a body of the boss's that is no
+target (the unseen leap): both are told by the boss's one sender, which the boss's ride rides on its body.
+
+NOT DONE:
+- The cast in `isTick` (src/sound/signals.ts) goes when the contract's 07facf73 is on main: one line.
+- The cue of the Level Up hand (R007) waits on the thirty settings of DV71 on main and the lead's word.
+- Standing: O361, O362, the gate's SOUND_DEEP step, the engine constructed nowhere in src.
+
 ## SOUND 39, on the trial head trial/t50 b3531f06 (which holds main 054cb0ea): a flood of gems is one sound (Dec 6, 2026; written 2:04 AM MT)
 
 The order. The lead, 1:37 AM MT: "name your seat's next row from your own list and begin it at once on the
