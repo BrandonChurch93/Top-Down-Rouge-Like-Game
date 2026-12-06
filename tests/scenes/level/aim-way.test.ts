@@ -50,7 +50,7 @@ const UNDER_IT: readonly ItemKind[] = ['gem', 'coin', 'pickup', 'chest', 'enemy'
 type Told = 'word' | 'pair' | 'both';
 /** The state told a direction as the rules tell it: by State's word, by the rider's private pair, or by both. His picture's side follows as the rider's step sets it. */
 function ride(state: State, way: Vec, how: Told = 'both'): void {
-  const r = state.rider as State['rider'] & { dir?: Vec };
+  const r = state.rider as Omit<State['rider'], 'dir'> & { dir?: Vec };
   if (how !== 'pair') r.dir = { ...way }; else delete r.dir;
   if (how !== 'word') { r.own['dirX'] = way.x; r.own['dirY'] = way.y; } else { delete r.own['dirX']; delete r.own['dirY']; }
   if (way.x !== 0) r.facing = way.x > 0 ? 1 : -1;
