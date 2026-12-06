@@ -1,5 +1,38 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 2:46 AM MT: RUNE STONES, THE SHEET OF THE PLAN'S WORDS AND A DRAFT LAID BY SCRIPT (two sheets; NOT a hand-in; no file the game loads moved)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 2:37 AM MT: "RUNE STONES: YES, build the draft on the item's own icon picture cut for the stone and the bell's kept pieces for the flash; one bound, the ruling of tonight: a picture is never drawn larger than its file, so say in the sheet's first line the stone's drawn size in pixels in each of the four windows beside the cut's own size."
+
+WHAT IS MADE (all under `assets-src/fx-stone/`; its RECIPE.md says how): `cut.py` and `pieces/stone.png` (315x351 px, the weapon's own icon cut by the items' recipe's box, no pixel repainted or scaled); `sheet.py`; `faults/sheet.txt`; `proof/` two sheets and `stone-sheet-measures.json`; one row added at the end of ASSETS.md. NO TAKE. THE DRAFT IS LAID BY THE SCRIPT on bare stills of my dev page (level 1.5, the closer view 0.75, tick 900, seed 20261202; the branch holds main 054cb0ea), not by the game: no line of `src/world/effects/` draws a stone yet.
+
+THE SHEETS (proof/):
+- `Dusk Knight - Rune Stones the plan's words and the draft laid by script, computer at the closer view - main 054cb0ea - 3126x3108.png`, 1,137,196 B.
+- `Dusk Knight - Rune Stones the plan's words and the draft laid by script, upright phone at the closer view - main 054cb0ea - 2806x2369.png`, 755,448 B.
+
+MEASURED by `sheet.py` on the drawn pictures (proof/stone-sheet-measures.json):
+- The stone's drawn size beside the cut's 315x351: computer 1920x1080 57x63 px; iPad 2048x1536 70x78; upright phone 1179x2556 68x76; sideways phone 2556x1179 68x76 (asked 56.5x63.0, 69.6x77.5, 68.1x75.9, 68.1x75.9). The offset of the drawn stone from the place asked: -0.08, -0.18 px; -0.42, -0.33; +0.18, -0.17; -0.32, -0.30 (0 wanted; each under half a pixel).
+- The largest the game can ask (Area at its cap `area_mult_cap` 1.65 at the closest start view; STATED, by sum, not drawn): 104x116, 128x143, 126x140, 126x140 px: under the file in every window. The script dies if any picture (stone, bolt, strike) would be drawn larger than its file; it did not.
+- Every still shown differs from the bare still (computer 5,158 / 8,460 / 9,568 / 10,718 px; upright phone 7,413 / 11,985 / 12,936 / 13,326 px) and every two stills of a row differ pixel for pixel.
+- The lift, on the still: the lifted stone's upper edge stands 21 px above the grounded one's on the computer (20.3 asked), 24 px on the upright phone (24.4 asked).
+- px a L of the page at the closer view: 106.67, 131.38, 128.59, 128.59 (STATED by the page's own json, not measured by me on a picture).
+
+A FAULT OF THE SHEET ITSELF, said plainly: in the steps' row the third cell ("with the trace") is taken on the tick after the corner, where the new trace is one tick old: it differs from the second cell by a few pixels only and shows no trace to the eye. The trace is seen in the second cell of the four moments.
+
+A FIND THAT IS NOT THE DRAFT'S (the plan's numbers): on the upright phone at the closer view the window is 9.17 L wide and the stones' box is 10 L (`w_runestones_box_L`): both side edges lie outside the picture (the sheet's walk: corners at x = -63 px and at x = 1,240 to 1,250 px of 1,179), so a stone bounces off an edge never seen; in this walk the two stones are out of the window for 18 and 40 of their 180 ticks.
+
+MY OWN FAULTS AND MY PICK: `assets-src/fx-stone/faults/sheet.txt`, whole on both sheets (seven faults; the take asked for: one flat stone seen from straight above, gpt_image_2_6_flare; my pick: build red first, the trace short and broken and tinted toward violet so that it is not the bell's, the flash smaller than the stone and gone in six ticks, the stone rocking and not turning whole until the take is in).
+
+TWO ASKS FOR kit/REQUESTS.md (the scene's; a painter cannot draw the trace, the flash or the tick without them):
+- (A) On the rules' event `weaponFired` whose weapon is `rune_stones` and whose beat is `bounce`, the level's model lists one item `ring` of a new look (`stoneBounce`) at the event's place for the scene's spark life, with the stone's new way as `angle` if it is at hand.
+- (B) For a weapon's shape with `flight` whose shape is a circle, the item says the way of its last move (the scene keeps dx, dy of the shape seen): `angle` = atan2(dy, dx) and `size2` = the step's length in L (0 = not told).
+
+NOT RUN: no vitest, no tsc, no build (no file of src/ or tests/ moved). TAKES: none new; 35 made as last counted (STATED), kept UNKNOWN.
+
+NEXT: the painter red first (the stone and its shadow alone until the scene answers); the take for the stone seen from above; then Cinder Hatchets' sheet.
+
 ## Dec 6, 2026, 2:36 AM MT: PYRE NOVA, THE SECOND SHEET'S FAULT 3 CURED WITHOUT A TAKE (two sheets; NOT a hand-in)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
