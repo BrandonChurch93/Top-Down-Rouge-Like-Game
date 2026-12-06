@@ -17,8 +17,8 @@
 // dies with its boss"), which this painter reads from the day an item carries them (`standardMomentOf`,
 // `standardPoseAt`). THE WORD'S NAME is the contract's (the contract's builder's mail of Dec 6, 2026, 1:06 AM MT:
 // src/contracts/world.ts on agent/contract-t51, `stand` with `how`, `since` and `until`, on an item of the form
-// `part`; absent, paint as today). This tree's contract does not hold it yet: `Stand` below names the same
-// shape until it does, and an item's own `state` is not read for it.
+// `part`; absent, paint as today). The contract holds it now (src/contracts/world.ts, WorldItem.stand) and
+// this painter reads the item's own field; an item's own `state` is not read for it.
 //   - `stand.how` 'lie' with `since`, the tick it fell, and `until`, the tick it stands again, from the step
 //     the raising begins: it tips over, lies in the toppled key, and is heaved upright for his stamp;
 //   - `deadAt`, the tick its boss died, on a part listed as long as its boss: it falls with him and pales with
@@ -225,16 +225,14 @@ export interface StandardPose {
 export type StandardMoment = Pick<WorldItem, 'state' | 'stateSince' | 'until' | 'deadAt'>;
 
 /**
- * The word of how a boss's part stands, as the contract names it on an item of the form `part` (see the head of
- * this file): 'planted' it stands in the ground by itself; 'held' its boss carries it or holds it up; 'lie' it
- * is toppled and lies. `since`, the tick it came to stand so; `until`, on a lying part once the heave has
- * begun, the tick it stands again.
+ * What the pose reads of an item: its `stand` and its `deadAt`. `stand` is the contract's word of how a boss's
+ * part stands (WorldItem.stand, on an item of the form `part`; see the head of this file): 'planted' it stands in
+ * the ground by itself; 'held' its boss carries it or holds it up; 'lie' it is toppled and lies. `since`, the
+ * tick it came to stand so; `until`, on a lying part once the heave has begun, the tick it stands again. An
+ * item's own `state` is not the part's word and is not read.
  */
-export interface Stand { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined }
-
-/** What the pose reads of an item: its `stand` and its `deadAt`. An item's own `state` is not the part's word and is not read. */
 export function standardMomentOf(item: WorldItem): StandardMoment {
-  const stand = (item as WorldItem & { readonly stand?: Stand | undefined }).stand;
+  const stand = item.stand;
   return stand === undefined ? { deadAt: item.deadAt } : { state: stand.how, stateSince: stand.since, until: stand.until, deadAt: item.deadAt };
 }
 

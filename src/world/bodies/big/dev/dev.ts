@@ -51,7 +51,6 @@ import { levelLooks } from '../../../../scenes/level/level-looks';
 import { packsToEnter } from './packs';
 import { LINES as BODIES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
-import type { Stand } from '../standard';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';
 
@@ -274,14 +273,15 @@ const STANDARD_BAG = 'warlord';
 const LIES = 'lie' as const;
 const HELD = 'held' as const;
 /** The word the page last handed a part's item. */
-const standOf = (item: WorldItem): Stand | undefined => (item as WorldItem & { stand?: Stand }).stand;
+type Stand = NonNullable<WorldItem['stand']>;
+const standOf = (item: WorldItem): Stand | undefined => item.stand;
 /** The page's own memory of a boss's part under `rules`: the tick it first saw the standard lie, and the last item it handed the part's painter. */
 let LAY: number | null = null;
 let PART: { item: WorldItem; painter: WorldPainter } | null = null;
 
 /**
  * The words of a boss's part as the rules say them, in the word its item is to carry (the contract's `stand`:
- * ../standard.ts, Stand): `how` 'lie' from the tick the standard topples (the bag's `toppled`) with `since`, and
+ * src/contracts/world.ts, WorldItem.stand): `how` 'lie' from the tick the standard topples (the bag's `toppled`) with `since`, and
  * `until`, the tick it stands again, once the raising has begun (the bag's phase `raise` and the tick it ends);
  * `how` 'held' while he holds it up (the bag's `planted` false); else no word. The tick it fell is the page's
  * memory: the first tick the page drew it lying; of the tick he took it up the page keeps none and says this one.
@@ -290,7 +290,7 @@ function partFromRules(item: WorldItem): WorldItem {
   const state = calls.gameState();
   const bag = (state?.boss?.own as Record<string, unknown> | undefined)?.[STANDARD_BAG] as { toppled?: boolean; planted?: boolean; phase?: string; until?: number } | undefined;
   if (!state || !bag) return item;
-  const worded = (stand: Stand): WorldItem => ({ ...item, stand } as WorldItem);
+  const worded = (stand: Stand): WorldItem => ({ ...item, stand });
   if (bag.toppled !== true) { LAY = null; return bag.planted === false ? worded({ how: HELD, since: state.clock.tick }) : item; }
   LAY ??= state.clock.tick;
   return worded({ how: LIES, since: LAY, ...(bag.phase === 'raise' && typeof bag.until === 'number' ? { until: bag.until } : {}) });
