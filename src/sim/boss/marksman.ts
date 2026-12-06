@@ -113,6 +113,8 @@ export interface MarksmanSeams extends BeatSeams {
    * from the bow, each beginning where the one before ends. They are ONE bolt: one number (`nth`), one tell
    * and one strike (beats.ts, PIECE_OF), one hit (Hazard.group), the card's strike time for the whole of
    * its way, one `flown`; its `delayS` is its first piece's. Absent: each line is a bolt of its own.
+   * (This `pieceOf` is the seam's own, a bolt's number among the answered lines. The role writes the
+   * contract's word of the same name, `Hazard.pieceOf`, on the hazards it lays: the first piece's id.)
    */
   lines?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley, nth: number, lines: Bolt[]): { lines: Bolt[]; also?: BeatMark[]; delayS?: number[]; pieceOf?: number[] } | null;
   /** Told when lines have locked (they passed the check): as they stand, `nth` the number of the first. */
@@ -452,8 +454,8 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         own.shots.push({ id: hazard.id, attack, nth: nth + j, x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, liveAt: from, endAt: from + strike, wideL: card.wideL });
         return;
       }
-      // A bent bolt: its pieces are one group, spent by one hit (types.ts, H2), and one mark (beats.ts,
-      // PIECE_OF: every further piece names the first, which is laid first). "a shot covers its whole
+      // A bent bolt: its pieces are one group, spent by one hit (types.ts, H2), one mark (beats.ts,
+      // PIECE_OF: every further piece names the first, which is laid first) and one drawn thing (pieceOf). "a shot covers its whole
       // line in the card's strike time" (l.156): each piece is live on the ticks the bolt is on it.
       const lengths = bolt.map((k) => lineOf(lines[k]!).length);
       const whole = lengths.reduce((sum, length) => sum + length, 0);
@@ -470,7 +472,12 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           liveAt: from + on, endAt: from + off, once: true, raw, own: {},
         });
         if (i === 0) head = hazard.id;
-        else hazard.own[PIECE_OF] = head;
+        else {
+          hazard.own[PIECE_OF] = head;
+          // The contract's word for the picture (types.ts, Hazard.pieceOf: "a piece of the one drawn thing
+          // whose first piece has this id, laid first piece first"), beside the bag's word the look reads.
+          hazard.pieceOf = head;
+        }
         hazard.group = head;
         hazard.groupUntil = from + strike;
         own.shots.push({

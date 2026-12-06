@@ -1091,6 +1091,12 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     });
     own.hazard = hazard.id;
     own.preview = preview.id;
+    // Both lanes are laid and locked here, from the first moment (ENEMIES-bosses.md l.465); the SECOND lane's
+    // 'lock' is not said here but on the tick its own fill starts: the beat is the moment of the sound, not
+    // of the geometry (the lead's ruling of Dec 6, 2026, 12:49 PM MT, by game-plan/SOUND.md l.720, row B137,
+    // "the cut is the moment the loop stops, at the lock of the S1 tell (and of each lane of S4)", and the
+    // card S4, ENEMIES-bosses.md l.467 "Between the dives (the second tell, 1.2 s)" and l.469 "second tell
+    // from the end of the first dive").
     laneLocks(ctx, body, c, first);
     holdBlock(state, ctx, body, own, stop, hazard.endAt);
     holdBlock(state, ctx, body, own, secondStop, preview.endAt);
