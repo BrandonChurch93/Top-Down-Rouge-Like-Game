@@ -9,7 +9,7 @@ import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { linesTold } from './line-break';
+import { linesTold, toldMeet } from './line-break';
 import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -1203,11 +1203,15 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           : beside.side === 'top' ? 0 : (options.iconWidth(beside.piece, beside.h) + beside.gap) / scale;
         const broken = mark !== null ? null : linesTold(el, file, words, taken);
         // A word given fewer lines than its own (clearLines: a word under it starts inside its box) is not told the
-        // breaker's lines where they are more than stand clear: the breaker counts by the element's own `lines`,
-        // and the painter draws told lines as they are told, so the lines over lay on the word below (the lead's
-        // order of Dec 5, 2026, 6:56 PM MT: SIEGE-BREAKER / OGRE in the boss warning's banner, OGRE under the kind
-        // word). Untold, the painter sets the word on its clear lines, smaller (clearLines' own note).
-        const told = broken !== null && lines < (el.lines ?? 1) && broken.length > lines ? null : broken;
+        // breaker's lines where they are more than stand clear AND meet a word under it on its own ground
+        // (src/ui/line-break.ts `toldMeet`, by the boxes of their lines): the breaker counts by the element's own
+        // `lines`, and the painter draws told lines as they are told, so the lines over lay on the word below (the
+        // lead's order of Dec 5, 2026, 6:56 PM MT: SIEGE-BREAKER / OGRE in the boss warning's banner, OGRE under
+        // the kind word). Untold, the painter sets the word on its clear lines, smaller (clearLines' own note). A
+        // word whose told lines stand clear stays on them (the lead's rule of 7:04 PM MT: a name behind a prompt's dim layer).
+        const told = broken !== null && lines < (el.lines ?? 1) && broken.length > lines
+          && toldMeet(el, file.elements, file, broken, lines, (other) => (other.text !== undefined ? other.text : other.text_key !== undefined ? options.words(other.text_key, other.vars) : other.name_id !== undefined ? options.nameOf(other.name_id) : null))
+          ? null : broken;
         if (mark !== null) items.push(...mark);
         else items.push({
           kind: 'text', rect: room, text: words, color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
