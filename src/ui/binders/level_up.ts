@@ -642,8 +642,10 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: Bind
   // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:
   // "you call it in ONE line of level_up.ts when the wiring gives ui.handMoment"). Steady where Flashing is
   // not the plan's first word (reduced or off: a steady highlight in the pulse's place, rule 14). No frame,
-  // the list as laid: a still's page and a test's core draw the hand at rest.
-  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0]));
+  // the list as laid: a still's page and a test's core draw the hand at rest. The fourth is THE MOMENT ITSELF
+  // (his word of 12:53 PM MT: the words' drop and the strip's centre by its `stage`; the flight in a chain and
+  // Reduce Motion's lit slot by who was `chosen` of the cards `before`).
+  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment));
 }
 
 function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }): void {
