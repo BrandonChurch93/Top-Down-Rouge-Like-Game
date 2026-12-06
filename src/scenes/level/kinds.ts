@@ -270,6 +270,8 @@ export interface DrawItem {
    * length of the way behind its head in this picture, in L. Undefined, with `flown`, on a missile the
    * scene has seen at no tick yet (a state shown by hand) and on every other kind. A reader reads the
    * place and never writes it.
+   * kind burst, look keg_roll (kegs.ts, rollOf): `flown` alone, the L the keg has rolled along its lane in
+   * this picture, with `angle` the lane's heading; `from` stays undefined.
    */
   from: { readonly x: number; readonly y: number } | undefined;
   flown: number | undefined;

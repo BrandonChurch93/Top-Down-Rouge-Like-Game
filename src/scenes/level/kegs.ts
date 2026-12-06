@@ -58,6 +58,25 @@
 //    rules run no clock of it (bombardier.ts has no wind-up of the ring), so no tick says when a keg leaves
 //    the frame. It is laid among the bodies by its foot, as the Great Barrel is. To undo: kegStandsFrom.
 //    The end ring of a Fuse Roll (Bo2) holds no keg before the rolling one arrives: none is set there.
+//
+// THE ROLLING KEG (l.386 to l.388, Card Bo2: "the keg rolls along the lane at Run; it hurts what it touches
+// (Hit) and bursts at the end of the lane"; the effects' painter's words, kegPainter: "`keg_roll`: x, y the
+// front point of the rules' leading band, angle the lane's heading, `flown` the L it has rolled").
+// WHAT IS READ, and nothing of the fight's bag: the Fuse Roll's own hazard, which carries the card's rectangle
+// from the lane's start to its end in its printed mark (bombardier.ts, startRoll: `mark: { kind: 'lane',
+// shape: laneBox(lane, wide) }`) and, live, the leading band as its shape (role.ts, leadingBand).
+// PICKS, a STAND-IN for the contract's own words (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown
+// of T49, which the Bombardier does not write for its keg yet: a NEED, in the report):
+//  - THE LANE is the printed mark's box: its start the box's back end, its heading the box's long way. A Fuse
+//    Roll's hazard that prints no lane's box has no rolling keg here.
+//  - THE FRONT POINT is on the lane's middle line as far from its start as what hurts reaches along the
+//    heading (the farthest point of the live shape that way), never before the start nor past the end. No
+//    clock of the roll is counted here: the shape is the rules' word of where the keg is.
+//  - BEFORE IT ROLLS (the tell) no keg is listed: the picture of the keg in his paws is his body's.
+//  - BETWEEN TWO TICKS the front lies between the front of the tick before and this tick's (model.ts keeps
+//    the one before; before its first tick the keg is at the lane's start), never ahead of the rules' front.
+//  - ON THE GROUND AMONG THE BODIES by its front point, as the Great Barrel by its spot.
+//  To undo, the day the Bombardier writes the two words: rollOf alone (the start = `mouth`, the L = `flown`).
 import { ticksOf } from '../../sim/contract/index';
 import type { AttackBeat, Hazard } from '../../sim/contract/index';
 import { kitCard, kitCardDurationS, kitCardNumber } from '../../data/index';
@@ -72,10 +91,12 @@ export const GREAT_BURST = 'great_burst';
 /** The keg in the air and the keg set on the ground (the effects' painter's two other looks). */
 export const KEG_LOB = 'keg_lob';
 export const KEG_SET = 'keg_set';
+/** The rolling keg of the Fuse Roll (the effects' painter's fourth look). */
+export const KEG_ROLL = 'keg_roll';
 
 /** True for a look of this file's bursts: listed only where its painter answers (the PICK above). */
 export function isKegLook(look: string): boolean {
-  return look === KEG_BLAST || look === GREAT_BURST || look === GREAT_BARREL || look === KEG_LOB || look === KEG_SET;
+  return look === KEG_BLAST || look === GREAT_BURST || look === GREAT_BARREL || look === KEG_LOB || look === KEG_SET || look === KEG_ROLL;
 }
 
 /** The rules' beat a strike is said with (src/sim/contract/events.ts, ATTACK_BEATS). */
@@ -104,6 +125,52 @@ export function isKegRing(h: Hazard): boolean {
 /** True for a ring of the Keg Lob: a keg is in the air over it while it is told (the PICK above). */
 export function isLobRing(h: Hazard): boolean {
   return h.owner === 'boss' && h.shape.kind === 'circle' && h.attack === kitCard('Bo1').name;
+}
+
+/** The rolling keg as its hazard says it (rollOf): the lane's start, the unit of its heading and the heading, its length and half width, whether it rolls, and how far along the lane its front is. */
+export interface KegRoll { x0: number; y0: number; ux: number; uy: number; heading: number; length: number; half: number; rolls: boolean; flown: number }
+
+const rollNow: KegRoll = { x0: 0, y0: 0, ux: 1, uy: 0, heading: 0, length: 0, half: 0, rolls: false, flown: 0 };
+let rollName: string | null = null;
+
+/**
+ * The rolling keg of a Fuse Roll's own hazard (the PICKS above), or null: another hazard, or one that prints
+ * no lane's box. Told and not yet live it stands at the lane's start and does not roll. The answer is the
+ * reader's own and is used again at its next call.
+ */
+export function rollOf(h: Hazard): KegRoll | null {
+  if (h.owner !== 'boss' || h.phase === 'spent') return null;
+  rollName ??= kitCard('Bo2').name;
+  if (h.attack !== rollName) return null;
+  const m = h.mark;
+  if (m === undefined || m.kind !== 'lane' || m.shape.kind !== 'box') return null;
+  const box = m.shape;
+  const half = Math.hypot(box.hx, box.hy);
+  if (!(half > 0)) return null;
+  const ux = box.hx / half;
+  const uy = box.hy / half;
+  const x0 = box.x - box.hx;
+  const y0 = box.y - box.hy;
+  const s = h.shape;
+  // How far along the heading what hurts reaches: the farthest point of the shape that way.
+  let reach: number;
+  switch (s.kind) {
+    case 'capsule': reach = Math.max(s.x0 * ux + s.y0 * uy, s.x1 * ux + s.y1 * uy) + s.r; break;
+    case 'circle': reach = s.x * ux + s.y * uy + s.r; break;
+    case 'box': {
+      const long = Math.hypot(s.hx, s.hy);
+      reach = s.x * ux + s.y * uy + Math.abs(s.hx * ux + s.hy * uy) + (long > 0 ? (s.w * Math.abs(s.hx * uy - s.hy * ux)) / long : s.w);
+      break;
+    }
+    default: return null;
+  }
+  rollNow.x0 = x0; rollNow.y0 = y0; rollNow.ux = ux; rollNow.uy = uy;
+  rollNow.heading = Math.atan2(uy, ux);
+  rollNow.length = half + half;
+  rollNow.half = box.w;
+  rollNow.rolls = h.phase === 'live';
+  rollNow.flown = rollNow.rolls ? Math.min(half + half, Math.max(0, reach - (x0 * ux + y0 * uy))) : 0;
+  return rollNow;
 }
 
 /** The look of the keg that stands on a told ring's middle among the bodies, or null: the Great Barrel, a keg of the Powder Ring, none. */

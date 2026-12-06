@@ -30,7 +30,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
-import { BEAT_STRIKE, KEG_KIND, KEG_LOB, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, standingKegOf } from './kegs';
+import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
@@ -375,6 +375,10 @@ export class SceneModel {
   private readonly kegRings = new Map<number, { look: NonNullable<ReturnType<typeof burstOf>>; x: number; y: number; r: number; fromX: number; fromY: number }>();
   /** The Great Barrels that stand on their spots in the picture being listed (kegs.ts), by their feet. */
   private readonly barrels: Hazard[] = [];
+  /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
+  private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
+  /** The rolling kegs of the picture being listed, the highest first (the array's objects are used again; how many are in use is the picture's own count). */
+  private readonly rollsNow: { id: number; x: number; y: number; half: number; heading: number; flown: number; from: number; until: number }[] = [];
   /**
    * The walls' clip (src/sim/contract/clip.ts; wall-clip.ts): the walls a clipped mark is cut by, as the
    * contract's clipWalls gives them, and each clipped hazard's cut by its id. Both are worked once for a
@@ -711,6 +715,7 @@ export class SceneModel {
     this.cutAt = -1;
     this.zoomStood = true;
     this.hazardSeen.clear();
+    this.kegRolls.clear();
     this.clips.clear();
     this.clipTick = -1;
     this.clipSolids = undefined;
@@ -1001,6 +1006,21 @@ export class SceneModel {
         this.kegRings.set(h.id, { look, x: h.shape.x, y: h.shape.y, r: h.shape.r, fromX: owner ? owner.pos.x : h.shape.x, fromY: owner ? owner.pos.y : h.shape.y });
       }
     }
+    // The rolling kegs (kegs.ts, rollOf): how far each front is along its lane at this tick and was at the
+    // tick before, so that a picture between two ticks lies between the two. One not told the tick before
+    // (a state shown by hand) has no way behind it: its front stands. One that left is forgotten.
+    for (const h of state.hazards) {
+      const roll = rollOf(h);
+      if (roll === null) continue;
+      const kept = this.kegRolls.get(h.id);
+      if (!kept) this.kegRolls.set(h.id, { tick: now, flown: roll.flown, before: roll.flown });
+      else if (kept.tick !== now) {
+        kept.before = kept.tick === now - 1 ? kept.flown : roll.flown;
+        kept.flown = roll.flown;
+        kept.tick = now;
+      } else kept.flown = roll.flown;
+    }
+    for (const [id, kept] of this.kegRolls) if (kept.tick !== now) this.kegRolls.delete(id);
     this.followBodies(state);
     this.stackNumbers(state, flashTick);
     // A body that perished at its own live blast (Departure.blast, T48; O1608): kept for its card's strike
@@ -2859,6 +2879,45 @@ export class SceneModel {
       if (seen(h.shape.x, h.shape.y, h.shape.r)) barrels.push(h);
     }
     if (barrels.length > 1) barrels.sort((p, q) => (p.shape as { y: number }).y - (q.shape as { y: number }).y || p.id - q.id);
+    // THE ROLLING KEG (kegs.ts, rollOf): at its front point on the lane, between the front of the tick before
+    // and this tick's, on the ground among the bodies by that point. Only where a painter of the look answers.
+    const rolls = this.rollsNow;
+    let rollsCount = 0;
+    if (lookFor(KEG_KIND, KEG_ROLL, '') !== null) {
+      for (const h of state.hazards) {
+        const roll = rollOf(h);
+        if (roll === null || !roll.rolls) continue;
+        const kept = this.kegRolls.get(h.id);
+        const flown = kept && kept.tick === now ? kept.before + (roll.flown - kept.before) * a : roll.flown;
+        const x = roll.x0 + roll.ux * flown;
+        const y = roll.y0 + roll.uy * flown;
+        if (!seen(x, y, roll.half)) continue;
+        let at = rolls[rollsCount];
+        if (!at) {
+          at = { id: 0, x: 0, y: 0, half: 0, heading: 0, flown: 0, from: 0, until: 0 };
+          rolls.push(at);
+        }
+        at.id = h.id; at.x = x; at.y = y; at.half = roll.half; at.heading = roll.heading; at.flown = flown; at.from = h.liveAt; at.until = h.endAt;
+        rollsCount++;
+        // The highest first: the few of a picture, put in their place as they come.
+        for (let k = rollsCount - 1; k > 0 && (rolls[k - 1]!.y > rolls[k]!.y || (rolls[k - 1]!.y === rolls[k]!.y && rolls[k - 1]!.id > rolls[k]!.id)); k--) {
+          const up = rolls[k - 1]!;
+          rolls[k - 1] = rolls[k]!;
+          rolls[k] = up;
+        }
+      }
+    }
+    let rollsLaid = 0;
+    const layRoll = (r: { id: number; x: number; y: number; half: number; heading: number; flown: number; from: number; until: number }): void => {
+      const it = this.item(KEG_KIND, r.id, r.x, r.y, r.half);
+      it.look = KEG_ROLL;
+      it.angle = r.heading;
+      it.flown = r.flown;
+      it.t = r.until > r.from ? clamp01((now + a - r.from) / (r.until - r.from)) : 0;
+      it.stateSince = r.from;
+      it.until = r.until;
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+    };
     let barrelsLaid = 0;
     const layBarrel = (h: Hazard): void => {
       const look = standingKegOf(h);
@@ -2877,6 +2936,7 @@ export class SceneModel {
         stood++;
       }
       while (barrelsLaid < barrels.length && (windsUp || (barrels[barrelsLaid]!.shape as { y: number }).y <= y)) layBarrel(barrels[barrelsLaid++]!);
+      while (rollsLaid < rollsCount && (windsUp || rolls[rollsLaid]!.y <= y)) layRoll(rolls[rollsLaid++]!);
     };
     for (const e of bodies) {
       const x = lerp(e.prev.x, e.pos.x, a);
