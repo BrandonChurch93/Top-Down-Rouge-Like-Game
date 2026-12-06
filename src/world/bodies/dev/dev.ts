@@ -27,7 +27,7 @@
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { proseNumber, settingNumber } from '../../../data/index';
+import { settingNumber } from '../../../data/index';
 import { measuresTop } from '../../../scenes/level/measure';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, EnemyForm, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
@@ -50,10 +50,10 @@ import { PICKUP } from '../../../sim/field/index';
 import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt, poseAt } from '../clip';
 import type { Moment } from '../clip';
-import { PAINTED, bodyLines, furtherPictures, installBodies } from '../index';
+import { PAINTED, bodyLines, furtherPictures, installBodies, plainLines } from '../index';
 import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
-import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, FLASHING_REDUCED, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
+import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
@@ -1242,46 +1242,41 @@ function crowdNow(): { tick: number; pxPerL: number; bodies: { id: number; look:
 
 /**
  * THE WAYS THE PAGE CAN LAY A BOSS'S HIT, for the sheet of that row (nothing of the game is changed: a lever of this
- * page round the game's own painter of `look` and `form`):
- *  - 'built': the game's own, the whole white shape while the scene's flag stands.
- *  - 'capped': the same flag, and the look Flashing `reduced` has today in its place (plan.ts, hitLookOf,
- *    reducedHitTint: the white shape at the capped opacity, the body's picture read through it).
- *  - 'rest': the whole white shape, and of the scene's flashes only one that begins the rest of Flashing `reduced`
- *    or longer after the last one shown (the plan's `flash_vignette_pulse_max_per_s`, the count the scene rests
- *    by under `reduced`: src/scenes/level/kinds.ts, hitFlashMostPerS), each step judged once by the sink's tick.
- * `bossHitSaid`: what the lever let the painter see since it was set, a step a sign ('1' the flag, '0' none).
+ * page round the painter of `look` and `form`):
+ *  - 'built': the game's own. Since the lead's ruling of Dec 6, 2026, 3:36 PM MT that is the capped pulse on a
+ *    body of the form boss with Flashing on (plan.ts, HIT_CAPPED_FORM, hitLookOf; index.ts, bodyLines).
+ *  - 'white': the whole white shape while the scene's flag stands, as it stood before that ruling: the line's
+ *    painter asked by itself, not as a body of its form (index.ts, plainLines).
+ * `bossHitSaid`: what the lever saw of the scene's flag since it was set, a step a sign ('1' the flag, '0' none).
  */
-type BossHit = 'built' | 'capped' | 'rest';
+type BossHit = 'built' | 'white';
 let bossHitWas: { look: string; form: string; was: WorldPainter } | null = null;
 let bossHitNote = '';
-function bossHit(look: string, form: string, way: BossHit): { way: BossHit; restSteps: number } {
+function bossHit(look: string, form: string, way: BossHit): { way: BossHit } {
   if (bossHitWas !== null) { register('enemy', bossHitWas.look, bossHitWas.form, bossHitWas.was); bossHitWas = null; }
-  const rest = Math.ceil(settingNumber('sim_step_hz') / proseNumber('flash_vignette_pulse_max_per_s'));
   bossHitNote = '';
   const was = lookFor('enemy', look, form);
   if (was === null) throw new Error(`No painter is registered for the enemy "${look}" of form "${form}"`);
+  let lays = was;
+  if (way === 'white') {
+    const line = plainLines().find((l) => l.look === look && l.form === form);
+    if (!line) throw new Error(`The bodies name no line for the enemy "${look}" of form "${form}"`);
+    // the book the page's own painters read (load, above)
+    lays = line.painter(pageBook);
+  }
   bossHitWas = { look, form, was };
-  let at = -Infinity, flagged = false, through = false, began = -Infinity;
+  let at = -Infinity;
   register('enemy', look, form, (it, s) => {
-    const flag = (it.flags & FLAG.flash) !== 0;
-    // a step is judged once, by the tick of the sink that draws; the sink the scene measures a body's top into
-    // (src/scenes/level/measure.ts: asked outside the draw, at a moment that may not be the picture's) is answered
-    // as the step was judged, and is not noted
+    // a step is noted once, by the tick of the sink that draws; the sink the scene measures a body's top into
+    // (src/scenes/level/measure.ts: asked outside the draw, at a moment that may not be the picture's) is not noted
     const now = s.now;
     if (now !== undefined && now !== at && !measuresTop(s)) {
-      if (flag && !flagged) { through = way !== 'rest' || now - began >= rest; if (through) began = now; }
-      flagged = flag;
       at = now;
-      bossHitNote += flag && through ? '1' : '0';
+      bossHitNote += (it.flags & FLAG.flash) !== 0 ? '1' : '0';
     }
-    const item = flag && !through ? { ...it, flags: it.flags & ~FLAG.flash } : it;
-    if (way !== 'capped') { was(item, s); return; }
-    // the sink is the scene's own but for the word of Flashing (its methods stay its own: a made object, not a copy)
-    const capped = Object.create(s) as WorldSink;
-    (capped as { flashing: WorldSink['flashing'] }).flashing = FLASHING_REDUCED;
-    was(item, capped);
+    lays(it, s);
   });
-  return { way, restSteps: way === 'rest' ? rest : 0 };
+  return { way };
 }
 function bossHitSaid(): string { return bossHitNote; }
 

@@ -10,10 +10,13 @@
 // step rate, that holds the most hits).
 //  1. THE FLAG: after every step of the fight the scene is asked its list (dev.ts, flagsThrough) and the item it hands
 //     the boss's painter is read: whether it carries the flag of a hit (FLAG.flash). The flag is the scene's
-//     (src/scenes/level/model.ts, case enemyHit; kinds.ts hitFlashS, hitFlashMostPerS): every painter of a body lays
-//     the white shape while the item carries it and Flashing is on, and at no other time.
-//  2. THE PICTURE: every step of the thickest second is drawn and the box round the boss kept as a PNG, so that the
-//     flag is checked against pixels by the sheet's script (assets-src/body-common/boss-flash-proof.py).
+//     (src/scenes/level/model.ts, case enemyHit; kinds.ts hitFlashS, hitFlashMostPerS): a painter of a body lays
+//     the hit's look while the item carries it, and at no other time: with Flashing on the whole white shape on a
+//     regular and an elite, the capped pulse on a boss (plan.ts, HIT_CAPPED_FORM; the lead's ruling of Dec 6, 2026,
+//     3:36 PM MT).
+//  2. THE PICTURE: every step of the thickest second is drawn and the box round the boss kept as a PNG, the game's
+//     own way and the whole white as it stood before the cap (the page's lever: dev.ts, bossHit), so that the flag
+//     is checked against pixels by the sheet's script (assets-src/body-common/boss-flash-proof.py).
 // Facts to <out>/BOSS-FLASH.json. The page is served by Vite's dev server (not the built site).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -32,8 +35,8 @@ const WINDOW = typeof a.window === 'string' ? a.window : 'phoneUpright';
 const BOSS = 'boss';
 /** The box kept round the boss, in his body's radii each way. The page's own, no number of the game. */
 const BOX_RADII = 3;
-/** The ways drawn: the game's own and the page's two levers (dev.ts, bossHit). */
-const WAYS = ['built', 'capped', 'rest'];
+/** The ways drawn: the game's own (the capped pulse on a boss) and the page's lever (dev.ts, bossHit: the whole white as it stood before). */
+const WAYS = ['built', 'white'];
 const setting = (name) => JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'))[name].value;
 const HZ = setting('sim_step_hz');
 
@@ -127,14 +130,14 @@ try {
   };
   console.log(`bodies boss flash: THE FLAG, steps ${facts.flag.from} to ${facts.flag.to}: ${facts.flag.flagged} of ${facts.flag.flagged + facts.flag.plain} listed steps carry it (${(100 * facts.flag.share).toFixed(1)} percent; ${facts.flag.notListed} steps not listed); ${white.length} flashes of ${facts.flag.flashStepsLeast} to ${facts.flag.flashStepsMost} steps, start to start at least ${facts.flag.startToStartLeast} steps; the fullest second from step ${fullest.from}: ${fullest.flagged} of ${HZ}`);
 
-  // 2. THE PICTURE, every step of the thickest second, the game's own way and the page's two levers (dev.ts, bossHit)
+  // 2. THE PICTURE, every step of the thickest second, the game's own way and the page's lever (dev.ts, bossHit)
   facts.ways = {};
   let box = null;
   for (const way of WAYS) {
     await page.evaluate((f) => window.bodiesDev.startReplay(f), file);
     await page.evaluate((n) => window.bodiesDev.replayTo(n), fight.first - 1);
     const lever = await page.evaluate(([look, form, w]) => window.bodiesDev.bossHit(look, form, w), [fight.body, BOSS, way]);
-    // the lever sees every step of the fight before the second, so that its rest is the fight's and not the second's
+    // the lever sees every step of the fight before the second
     await page.evaluate(([n, look, form]) => window.bodiesDev.flagsThrough(n, look, form).to, [fight.thick.from - 1, fight.body, BOSS]);
     const stills = [];
     for (let s = fight.thick.from; s < fight.thick.from + HZ; s++) {
@@ -149,7 +152,7 @@ try {
       writeFileSync(at(name), bytes);
       stills.push({ step: s, tick: place.tick, file: name, sha256: createHash('sha256').update(bytes).digest('hex'), x, y, flag: said[s - flags.from - 1] ?? '?', hit: fight.hits.includes(s) });
     }
-    // and on to the fight's end with no picture rendered: what the lever let through, the whole fight
+    // and on to the fight's end with no picture rendered: the flag as the lever saw it, the whole fight
     await page.evaluate(([n, look, form]) => window.bodiesDev.flagsThrough(n, look, form).to, [fight.last, fight.body, BOSS]);
     const let_ = await page.evaluate(() => window.bodiesDev.bossHitSaid());
     const shown = [...let_].filter((c) => c === '1').length;
@@ -157,7 +160,7 @@ try {
     for (let i = 0; i + HZ <= let_.length; i++) full = Math.max(full, [...let_.slice(i, i + HZ)].filter((c) => c === '1').length);
     const inSecond = let_.slice(fight.thick.from - fight.first, fight.thick.from - fight.first + HZ);
     facts.ways[way] = { lever, steps: let_.length, shown, share: shown / let_.length, fullestSecond: full, theSecond: inSecond, stills };
-    console.log(`bodies boss flash: ${way}: the white is let through on ${shown} of ${let_.length} steps of the fight (${(100 * shown / let_.length).toFixed(1)} percent), at most ${full} of ${HZ} in a second; the thickest second: ${inSecond}`);
+    console.log(`bodies boss flash: ${way}: the flag of a hit stands on ${shown} of ${let_.length} steps of the fight (${(100 * shown / let_.length).toFixed(1)} percent), at most ${full} of ${HZ} in a second; the thickest second: ${inSecond}`);
     await page.evaluate(([look, form]) => window.bodiesDev.bossHit(look, form, 'built'), [fight.body, BOSS]);
   }
   facts.box = box;

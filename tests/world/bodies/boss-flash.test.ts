@@ -1,10 +1,12 @@
-// A BOSS WHEN HIT: HOW OFTEN HE STANDS WHITE, MEASURED IN THE REAL LEVEL (the lead's row of Dec 6, 2026, 2:14 PM MT:
-// "A BOSS WHEN HIT IS A FLAT WHITE CUTOUT in 3 of 4 sampled frames of a thick fight: measure the share of frames a
-// boss stands white through one fight with Flashing on, say what the plan gives for the flash (its length, and whether
-// a new hit starts it again), and offer a cap so that his picture is read between hits."). A SHEET AND NOTHING BUILT.
+// A BOSS WHEN HIT, MEASURED IN THE REAL LEVEL (the lead's row of Dec 6, 2026, 2:14 PM MT: "A BOSS WHEN HIT IS A FLAT
+// WHITE CUTOUT in 3 of 4 sampled frames of a thick fight: measure the share of frames a boss stands white through one
+// fight with Flashing on, say what the plan gives for the flash (its length, and whether a new hit starts it again),
+// and offer a cap so that his picture is read between hits."; the ruling of 3:36 PM MT: the capped pulse on a body of
+// the form boss, built in src/world/bodies/plan.ts and held by boss-hit-cap.test.ts).
 // The measure is a browser's (src/world/bodies/dev/boss-flash.mjs, assets-src/body-common/boss-flash-proof.py), kept in
-// assets-src/body-common/proof/boss-flash.json. This file holds its figures against the plan's own numbers, read by
-// name, and that the look it measured (src/world/bodies/plan.ts) has not changed since. The flag of a hit and its rest
+// assets-src/body-common/proof/boss-flash.json: the game's own way (`built`, the cap) and the whole white as it stood
+// before the ruling (`white`, the dev page's lever). This file holds its figures against the plan's own numbers, read
+// by name, and that the look it measured (plan.ts, index.ts) has not changed since. The flag of a hit and its rest
 // are the scene's (src/scenes/level/model.ts): what they are is read here from the measure, not from the scene.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -14,21 +16,21 @@ import { proseNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 
 type Way = {
-  lever: { way: string; restSteps: number }; fightSteps: number; fightStepsWhite: number; fightShare: number; fullestSecond: number;
-  secondLetThrough: number; secondFramesWhite: number; whiteShareMost: number; spreadInShapeLeast: number; spreadInShapeMost: number;
+  lever: { way: string }; fightSteps: number; fightStepsFlagged: number; fightShare: number; fullestSecond: number;
+  secondFlagged: number; secondFramesWhite: number; whiteShareMost: number; spreadInShapeLeast: number; spreadInShapeMost: number;
 };
 const M = JSON.parse(readFileSync(resolve('assets-src/body-common/proof/boss-flash.json'), 'utf8')) as {
   tree: string; sources: Record<string, string>; ride: string; window: string; stepHz: number;
   boss: { id: number; body: string; hits: number; first: number; last: number; thickFrom: number; thickHits: number };
   flag: { steps: number; flagged: number; plain: number; notListed: number; flashes: number; flashStepsLeast: number; flashStepsMost: number; startToStartLeast: number; share: number; fullestSecond: number };
-  plan: Record<string, number>; theSecond: Record<'built' | 'capped' | 'rest', string>; ways: Record<'built' | 'capped' | 'rest', Way>; sheet: string;
+  plan: Record<string, number>; theSecond: Record<'built' | 'white', string>; ways: Record<'built' | 'white', Way>; sheet: string;
 };
 const HZ = settingNumber('sim_step_hz');
 const count = (s: string): number => [...s].filter((c) => c === '1').length;
 
-describe('A BOSS WHEN HIT, THE WHITE MEASURED IN THE REAL LEVEL (assets-src/body-common/proof/boss-flash.json)', () => {
-  it('the measure is of this look: the bodies\' plan has not changed since (else: boss-flash.mjs and boss-flash-proof.py again), on a tree with no uncommitted file', () => {
-    expect(Object.keys(M.sources)).toEqual(['src/world/bodies/plan.ts']);
+describe('A BOSS WHEN HIT, THE CAPPED PULSE AND THE WHOLE WHITE MEASURED IN THE REAL LEVEL (assets-src/body-common/proof/boss-flash.json)', () => {
+  it('the measure is of this look: the bodies\' plan and their lines have not changed since (else: boss-flash.mjs and boss-flash-proof.py again), on a tree with no uncommitted file', () => {
+    expect(Object.keys(M.sources)).toEqual(['src/world/bodies/plan.ts', 'src/world/bodies/index.ts']);
     for (const [path, sum] of Object.entries(M.sources)) {
       expect(`${path} ${createHash('sha256').update(readFileSync(resolve(path))).digest('hex')}`).toBe(`${path} ${sum}`);
     }
@@ -47,7 +49,7 @@ describe('A BOSS WHEN HIT, THE WHITE MEASURED IN THE REAL LEVEL (assets-src/body
     expect(M.boss.thickHits).toBeGreaterThan(M.flag.fullestSecond / M.flag.flashStepsMost);
   });
 
-  it('AS BUILT the flash is the plan\'s HitFlash long and no hit holds it: every flash is that many steps, and the white stands on a small share of the fight, not on three frames of four', () => {
+  it('THE FLAG is the plan\'s HitFlash long and no hit holds it: every flash is that many steps, on a small share of the fight, not on three frames of four', () => {
     const flash = ticksOf(proseNumber('HitFlash_s'));
     expect(M.plan['HitFlash_s']).toBe(proseNumber('HitFlash_s'));
     expect(M.flag.flashStepsLeast).toBe(flash);
@@ -55,36 +57,31 @@ describe('A BOSS WHEN HIT, THE WHITE MEASURED IN THE REAL LEVEL (assets-src/body
     expect(M.flag.flagged).toBe(M.flag.flashes * flash);
     // a flash begins no sooner after the last than the flash itself is long, so the body is read between two
     expect(M.flag.startToStartLeast).toBeGreaterThan(flash);
-    // the white of any one second: no more than the flashes that fit it by the measured rest, each the plan's length
+    // the flag of any one second: no more than the flashes that fit it by the measured rest, each the plan's length
     expect(M.flag.fullestSecond).toBeLessThanOrEqual(Math.ceil(HZ / M.flag.startToStartLeast) * flash);
     expect(M.flag.share).toBeLessThan(flash / M.flag.startToStartLeast + 1e-9);
     const half = 0.5;
     expect(M.flag.share).toBeLessThan(half);
-    // the pixels say what the flag says: white in the flagged frames of the thickest second and in no other
-    expect(M.ways.built.secondFramesWhite).toBe(count(M.theSecond.built));
-    expect(M.ways.built.fightStepsWhite).toBe(M.flag.flagged);
-    expect(M.ways.built.fightSteps).toBe(M.flag.steps);
-    // and in them the boss is a flat cutout: nothing of his picture is left inside his shape
-    expect(M.ways.built.spreadInShapeMost).toBeLessThan(M.ways.capped.spreadInShapeLeast);
+    // both ways saw the scene's own flag, the whole fight
+    for (const way of ['built', 'white'] as const) {
+      expect(M.ways[way].lever.way).toBe(way);
+      expect(M.ways[way].fightStepsFlagged).toBe(M.flag.flagged);
+      expect(M.ways[way].fightSteps).toBe(M.flag.steps);
+      expect(M.ways[way].secondFlagged).toBe(count(M.theSecond[way]));
+    }
+    expect(M.theSecond.built).toBe(M.theSecond.white);
+    expect(count(M.theSecond.built)).toBeGreaterThan(0);
   });
 
-  it('OFFER A, the capped pulse on a boss: the same flag, no frame white, his picture left inside his shape in every flagged frame', () => {
-    expect(M.theSecond.capped).toBe(M.theSecond.built);
-    expect(M.ways.capped.secondFramesWhite).toBe(0);
-    expect(M.ways.capped.fightStepsWhite).toBe(M.flag.flagged);
-    expect(M.ways.capped.spreadInShapeLeast).toBeGreaterThan(0);
+  it('AS IT STOOD, the whole white: the pixels say what the flag says, white in the flagged frames of the thickest second and in no other, a flat cutout', () => {
+    expect(M.ways.white.secondFramesWhite).toBe(count(M.theSecond.white));
+    // nothing of his picture is left inside his shape
+    expect(M.ways.white.spreadInShapeMost).toBeLessThan(M.ways.built.spreadInShapeLeast);
   });
 
-  it('OFFER B, the longer rest on a boss: one flash a second by the plan\'s count for Flashing reduced, each still the plan\'s length', () => {
-    const rest = Math.ceil(HZ / proseNumber('flash_vignette_pulse_max_per_s')), flash = ticksOf(proseNumber('HitFlash_s'));
-    expect(M.plan['flash_vignette_pulse_max_per_s']).toBe(proseNumber('flash_vignette_pulse_max_per_s'));
-    expect(M.ways.rest.lever.restSteps).toBe(rest);
-    expect(M.ways.rest.fullestSecond).toBeLessThanOrEqual(Math.ceil(HZ / rest) * flash);
-    expect(M.ways.rest.fightStepsWhite).toBeLessThan(M.ways.built.fightStepsWhite);
-    expect(M.ways.rest.fightStepsWhite % flash).toBe(0);
-    expect(M.ways.rest.fightStepsWhite / flash).toBeLessThanOrEqual(Math.ceil(M.flag.steps / rest));
-    // of the flashes of the thickest second it shows no more than the game does
-    expect(count(M.theSecond.rest)).toBeLessThanOrEqual(count(M.theSecond.built));
-    expect(M.ways.rest.secondFramesWhite).toBe(count(M.theSecond.rest));
+  it('AS BUILT, the capped pulse on a boss: the same flag, no frame white, his picture left inside his shape in every flagged frame', () => {
+    expect(M.ways.built.secondFramesWhite).toBe(0);
+    expect(M.ways.built.whiteShareMost).toBeLessThan(M.ways.white.whiteShareMost);
+    expect(M.ways.built.spreadInShapeLeast).toBeGreaterThan(0);
   });
 });
