@@ -27,10 +27,10 @@ const WHITE = 0xffffff;
 const BOAR = PAINTED[0]!;
 const ELITE = PAINTED.find((b) => b.elite === true)!;
 const item = (look: string, form: string, over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: 0, ...over });
-type Laid = { frame: string; x: number; y: number; tint: number; alpha: number };
-function sink(now: number): { laid: Laid[]; sink: WorldSink } {
+type Laid = { frame: string; x: number; y: number; tint: number; alpha: number; add: boolean };
+function sink(now: number, more: Record<string, unknown> = {}): { laid: Laid[]; sink: WorldSink } {
   const laid: Laid[] = [];
-  return { laid, sink: withWord({ now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame, x, y, _sx, _sy, _rot, tint, alpha) => { laid.push({ frame, x, y, tint, alpha }); } } as WorldSink) };
+  return { laid, sink: withWord({ now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame, x, y, _sx, _sy, _rot, tint, alpha, _ax, _ay, add) => { laid.push({ frame, x, y, tint, alpha, add: add === true }); }, ...more } as WorldSink) };
 }
 /** The test's own frames (a picture's size and anchor, none of the game's): a book of a part with the edge a frame of its own, and one of a part with the word. */
 const FACTS: FrameFacts = { wL: 1, hL: 2, ax: 0.5, ay: 0.9 };
@@ -106,6 +106,25 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     // a held baked body at a hit: the hit's white shape over the key in the ice's colour, and still no wash
     const h = heldOf(baked, 'regular', { flags: FLAG.stunned | FLAG.flash });
     expect(h.map((l) => [l.frame.includes('/flash-'), l.tint])).toEqual([[false, ice], [true, WHITE]]);
+  });
+
+  it('OVER A DANGER MARK, where its cluster gives way, a held baked body is laid ONCE MORE, ADDED, in the ice\'s colour at the wash\'s strength over a mark: frost on it, the edge dark; clear of a mark, and a body with an edge of its own, nothing added', () => {
+    const ice = iceVeil().rgb;
+    const heldOn = (book: FrameBook, over: boolean): Laid[] => {
+      const s = sink(0, { markOver: () => over });
+      regularPainter(body, book)(item(BOAR.id, 'regular', { flags: FLAG.stunned }), s.sink);
+      return s.laid.filter((l) => l.frame.startsWith(`${BOAR.part}/`));
+    };
+    // RED CONTROL: clear of every mark one picture, nothing added
+    expect(heldOn(baked, false).map((l) => [l.tint, l.alpha, l.add])).toEqual([[ice, 1, false]]);
+    // over a mark: the key in the ice's colour, then the same key added at the same place
+    const on = heldOn(baked, true);
+    expect(on.map((l) => [l.frame, l.x, l.y, l.tint, l.alpha, l.add])).toEqual([[on[0]!.frame, 3, 4, ice, 1, false], [on[0]!.frame, 3, 4, ice, GLASS.washOnMark, true]]);
+    expect(on[0]!.frame.includes('/flash-')).toBe(false);
+    // a body whose edge is a frame of its own: the wash at its strength over a mark, as before, and nothing added
+    const two2 = heldOn(two, true);
+    expect(two2.some((l) => l.add)).toBe(false);
+    expect(two2.filter((l) => l.frame.includes('/flash-') && l.tint === ice).map((l) => l.alpha)).toEqual([ICE.fill * GLASS.washOnMark]);
   });
 
   it('THE LINES BY CODE ROUND A BAKED ELITE stand where they stood: each reaches the dark edge\'s outer strip less far from its key\'s shape, which holds that strip now', () => {
