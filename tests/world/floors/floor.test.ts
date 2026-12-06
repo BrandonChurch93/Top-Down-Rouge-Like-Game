@@ -12,7 +12,7 @@ import { settingNumber, settingWord } from '../../../src/data/settings';
 import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { LANDS, paintFloors, paintGround, registerFloors, unregisterFloors } from '../../../src/world/floors/index';
-import { LAYERS, PACK, PART, TILE_L, UNDER, decals, deckOf, floor, keepShare, tiles, type FloorPart } from '../../../src/world/floors/layout';
+import { LAYERS, PACK, PART, TILE_L, UNDER, decals, deckOf, floor, keepShare, lotsIn, tiles, type FloorPart } from '../../../src/world/floors/layout';
 import { BASE_LAY, DECALS, DECK, KEEP, QUIET_TWIN } from '../../../src/world/floors/look';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { READ_MS, SUMS_MS } from './limits';
@@ -154,6 +154,22 @@ describe('the base: one tile that repeats by itself, laid plainly in one layer, 
 describe('the decals: fixed to the ground, never on the tile\'s grid, thinned first', () => {
   const BIG = 40 * TILE_L;
   const all = decals(0, 0, BIG, BIG, 1);
+  // A KIND OF LOTS (look.ts, `lots`: the paving since the lead's ruling of Dec 6, 2026, 10:18 AM MT) lays, where a
+  // group lay, a lot of that group's pieces: its decal is the lot, at the lot's place and with the lot's box, and
+  // its pictures are the lot's pieces about that place (tests/world/floors/lots.test.ts holds the lots themselves).
+  const LAID = lotsIn(0, 0, BIG, BIG, 'high');
+  const AT_LOT = new Set(LAID.map((l) => `${l.x},${l.y}`));
+  const nameOf = (d: FloorPart): string => d.frame.slice(PART.length + 1);
+  const kindOf = (name: string): (typeof DECALS)[number] | undefined => DECALS.find((k) => k.frames.includes(name) || (k.lots === true && k.frames.some((f) => name.startsWith(`${f}_p`))));
+  /** A kind's decals: its lots, or its pictures. */
+  const laidOf = (kind: (typeof DECALS)[number]): { x: number; y: number; wide: number; high: number }[] =>
+    kind.lots ? LAID : all.filter((d) => kind.frames.includes(nameOf(d))).map((d) => ({ x: d.x, y: d.y, wide: Math.abs(d.sx), high: d.sy }));
+  /** The places of the decals a kind's pictures lie under (another kind's `under`): counted with that kind, not with this one. */
+  const overOf = (kind: (typeof DECALS)[number]): Set<string> => {
+    const over = new Set<string>();
+    for (const top of DECALS) if (top.under?.some((f) => kind.frames.includes(f))) for (const d of laidOf(top)) over.add(`${d.x},${d.y}`);
+    return over;
+  };
 
   it('lays each at the size it was made, turned as its kind allows: any angle, quarter turns or not at all', { timeout: SUMS_MS }, () => {
     expect(all.length).toBeGreaterThan(1000);
@@ -161,9 +177,21 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     for (const d of all) {
       const size = sizes[d.frame.slice(PART.length + 1)]!;
       expect(d.frame.startsWith(`${PART}/`)).toBe(true);
-      expect(Math.abs(d.sx)).toBe(size.wL);
-      expect(d.sy).toBe(size.hL);
-      const kind = DECALS.find((k) => k.frames.includes(d.frame.slice(PART.length + 1)))!;
+      const kind = kindOf(nameOf(d))!;
+      if (AT_LOT.has(`${d.x},${d.y}`) && DECALS.some((k) => k.lots && k.under?.includes(nameOf(d)))) {
+        // what lies under a lot: smaller as the lot is smaller than its group, never larger than it was made (lots.test.ts)
+        expect(Math.abs(d.sx)).toBeLessThanOrEqual(size.wL);
+        expect(d.sy).toBeLessThanOrEqual(size.hL);
+        expect(Math.abs(d.sx) / size.wL).toBeCloseTo(d.sy / size.hL, 9);
+      } else if (kind.lots && !kind.frames.includes(nameOf(d))) {
+        // a piece of a group: drawn by its group's own stretch (the group is drawn as wide as its file, a few px wider
+        // than its packed frame; the piece's file is its packed frame), so no smaller than its file: lots.test.ts holds the size
+        expect(Math.abs(d.sx)).toBeGreaterThanOrEqual(size.wL);
+        expect(d.sy).toBeGreaterThanOrEqual(size.hL);
+      } else {
+        expect(Math.abs(d.sx)).toBe(size.wL);
+        expect(d.sy).toBe(size.hL);
+      }
       if (kind.turns === 'quarter') expect(Math.abs((d.rot / (Math.PI / 2)) % 1)).toBe(0);
       if (kind.turns === 'none') expect(d.rot).toBe(0);
       expect(d.rot).toBeGreaterThanOrEqual(0);
@@ -241,15 +269,10 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
       const cells = (BIG / kind.cellL) ** 2;
       // What lies under another kind's decals is counted with that kind, not with its own frames' kind: it lies at
       // that decal's own place.
-      const over = new Set<string>();
-      for (const top of DECALS) {
-        if (!top.under?.some((f) => kind.frames.includes(f))) continue;
-        for (const d of all) if (top.frames.includes(d.frame.slice(PART.length + 1))) over.add(`${d.x},${d.y}`);
-      }
+      const over = overOf(kind);
       // Counted: the decals whose middle lies in the box (those that only reach into it lie in cells outside it).
-      const inside = all.filter((d) => Math.abs(d.x) <= BIG / 2 && Math.abs(d.y) <= BIG / 2);
-      const under = inside.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)) && over.has(`${d.x},${d.y}`)).length;
-      const mine = inside.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1))).length - under;
+      const inside = laidOf(kind).filter((d) => Math.abs(d.x) <= BIG / 2 && Math.abs(d.y) <= BIG / 2);
+      const mine = inside.filter((d) => !over.has(`${d.x},${d.y}`)).length;
       // A kind that lies in stretches: thick in a share of the larger squares, thin in the others.
       const share = kind.share * (kind.stretchL === undefined ? 1 : (kind.stretchShare ?? 1) + (1 - (kind.stretchShare ?? 1)) * (kind.thin ?? 1));
       expect(mine / cells, kind.name).toBeGreaterThan(share - 0.05);
@@ -261,7 +284,6 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
         const per = new Map<string, number>();
         const squares = Math.floor(BIG / 2 / kind.stretchL);
         for (const d of inside) {
-          if (!kind.frames.includes(d.frame.slice(PART.length + 1))) continue;
           const bx = Math.floor(d.x / kind.stretchL), by = Math.floor(d.y / kind.stretchL);
           if (Math.abs(bx) >= squares || Math.abs(by) >= squares) continue;
           per.set(`${bx},${by}`, (per.get(`${bx},${by}`) ?? 0) + 1);
@@ -275,8 +297,8 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
       }
       // A decal's under-picture lies at its own place.
       if (kind.under) {
-        const tops = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)));
-        const places = new Set(all.filter((d) => kind.under!.includes(d.frame.slice(PART.length + 1))).map((d) => `${d.x},${d.y}`));
+        const tops = laidOf(kind);
+        const places = new Set(all.filter((d) => kind.under!.includes(nameOf(d))).map((d) => `${d.x},${d.y}`));
         const with1 = tops.filter((d) => places.has(`${d.x},${d.y}`)).length;
         expect(with1 / tops.length, kind.name).toBeGreaterThan((kind.underShare ?? 1) - 0.06);
         expect(with1 / tops.length, kind.name).toBeLessThan((kind.underShare ?? 1) + 0.06);
@@ -290,16 +312,19 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     expect(apart.map((k) => k.name)).toContain('paving');
     for (const kind of apart) {
       // Its widest and its highest picture fit in one cell with `apartL`: then only a cell's eight neighbours can lie too near.
+      // A kind of lots may hold a lot wider than its cell: the lay looks as many cells each way as its widest lot reaches (layout.ts).
       expect(kind.turns, kind.name).toBe('none');
-      for (const f of kind.frames) {
-        expect(sizes[f]!.wL + kind.apartL!, f).toBeLessThanOrEqual(kind.cellL);
-        expect(sizes[f]!.hL + kind.apartL!, f).toBeLessThanOrEqual(kind.cellL);
+      if (!kind.lots) {
+        for (const f of kind.frames) {
+          expect(sizes[f]!.wL + kind.apartL!, f).toBeLessThanOrEqual(kind.cellL);
+          expect(sizes[f]!.hL + kind.apartL!, f).toBeLessThanOrEqual(kind.cellL);
+        }
       }
-      const mine = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)));
+      const mine = laidOf(kind);
       expect(mine.length).toBeGreaterThan(1000);
-      // By the cell of its middle: every pair within two cells (a middle on a cell's very side may be counted to
-      // either cell by the division's rounding).
-      const cells = new Map<string, FloorPart[]>();
+      // By the cell of its middle: every pair within three cells (a middle on a cell's very side may be counted to
+      // either cell by the division's rounding; the widest lot reaches into the second cell from its own).
+      const cells = new Map<string, typeof mine>();
       for (const d of mine) {
         const k = `${Math.floor(d.x / kind.cellL)},${Math.floor(d.y / kind.cellL)}`;
         cells.set(k, [...(cells.get(k) ?? []), d]);
@@ -308,14 +333,14 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
       let nearest = Infinity;
       for (const d of mine) {
         const ix = Math.floor(d.x / kind.cellL), iy = Math.floor(d.y / kind.cellL);
-        for (let dy = -2; dy <= 2; dy++) {
-          for (let dx = -2; dx <= 2; dx++) {
+        for (let dy = -3; dy <= 3; dy++) {
+          for (let dx = -3; dx <= 3; dx++) {
             for (const o of cells.get(`${ix + dx},${iy + dy}`) ?? []) {
               if (o === d) continue;
               pairs++;
               // The clear ground between the two boxes: along x or along y, the larger of the two.
-              const gx = Math.abs(o.x - d.x) - (Math.abs(o.sx) + Math.abs(d.sx)) / 2;
-              const gy = Math.abs(o.y - d.y) - (o.sy + d.sy) / 2;
+              const gx = Math.abs(o.x - d.x) - (o.wide + d.wide) / 2;
+              const gy = Math.abs(o.y - d.y) - (o.high + d.high) / 2;
               nearest = Math.min(nearest, Math.max(gx, gy));
             }
           }
@@ -331,12 +356,8 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     expect(roam.map((k) => k.name).sort()).toEqual(['paving', 'wear']);
     for (const kind of roam) {
       // What lies under another kind's decals lies at that decal's place, not in a cell of this kind.
-      const over = new Set<string>();
-      for (const top of DECALS) {
-        if (!top.under?.some((f) => kind.frames.includes(f))) continue;
-        for (const d of all) if (top.frames.includes(d.frame.slice(PART.length + 1))) over.add(`${d.x},${d.y}`);
-      }
-      const mine = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)) && !over.has(`${d.x},${d.y}`));
+      const over = overOf(kind);
+      const mine = laidOf(kind).filter((d) => !over.has(`${d.x},${d.y}`));
       expect(mine.length).toBeGreaterThan(1000);
       for (const axis of ['x', 'y'] as const) {
         const tenths = new Array<number>(10).fill(0);
@@ -366,7 +387,8 @@ describe('a Bridge\'s deck: the paving laid denser between the two walls, by scr
   const deck = { y0: -half, y1: half };
   const LONG = 40 * TILE_L;
   const paving = DECALS.find((k) => k.name === 'paving')!;
-  const isPaving = (d: FloorPart): boolean => paving.frames.includes(d.frame.slice(PART.length + 1)) || DECK['paving']!.frames.includes(d.frame.slice(PART.length + 1));
+  // the field's row lies as lots of the six groups' pieces (look.ts, `lots`): a piece is paving too
+  const isPaving = (d: FloorPart): boolean => { const f = d.frame.slice(PART.length + 1); return paving.frames.includes(f) || DECK['paving']!.frames.includes(f) || paving.frames.some((g) => f.startsWith(`${g}_p`)); };
   const size = (d: FloorPart): { w: number; h: number } => { const f = (meta.frames as Record<string, { wL: number; hL: number }>)[d.frame.slice(PART.length + 1)]!; return { w: f.wL, h: f.hL }; };
   const onDeck = decals(0, 0, LONG, 4 * half, 1, [], deck);
   const onField = decals(0, 0, LONG, 4 * half, 1);
@@ -428,11 +450,12 @@ describe('a Bridge\'s deck: the paving laid denser between the two walls, by scr
     for (const kind of Object.values(DECK)) for (const f of [...kind.frames, ...(kind.under ?? [])]) expect(known.has(f), f).toBe(true);
     expect(Object.keys(DECK).every((name) => DECALS.some((k) => k.name === name))).toBe(true);
     // the other kinds (the wear but for the paving's own patches, the stones, the flowers): the same on both
-    const other = (all: FloorPart[]): string[] => {
-      const groups = new Set(all.filter(isPaving).map((d) => `${d.x},${d.y}`));
+    // (what lies under a group lies at the group's place; under a lot of the field's row, at the lot's)
+    const other = (all: FloorPart[], lots: { x: number; y: number }[]): string[] => {
+      const groups = new Set([...all.filter(isPaving), ...lots].map((d) => `${d.x},${d.y}`));
       return all.filter((d) => !isPaving(d) && !groups.has(`${d.x},${d.y}`)).map(key).sort();
     };
-    expect(other(onDeck)).toEqual(other(onField));
+    expect(other(onDeck, lotsIn(0, 0, LONG, 4 * half, 'high', deck))).toEqual(other(onField, lotsIn(0, 0, LONG, 4 * half, 'high')));
   });
 
   it('lays its paving from the quiet twins alone, piece for piece in the field\'s order, and the field lays none of them', { timeout: SUMS_MS }, () => {

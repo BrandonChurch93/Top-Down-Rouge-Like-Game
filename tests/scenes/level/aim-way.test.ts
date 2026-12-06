@@ -26,7 +26,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { aimAt, muzzleAt } from '../../../src/world/rider/index';
 import type { WorldPainter } from '../../../src/contracts/world';
-import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, firsts } from './run';
 
 /** A made-up run that reads no file: the machine's time for it (the lead's rule of Dec 4, 2026, 1:22 AM MT). No number of the game. */
 const AIM_TEST_MS = 60_000;
@@ -248,12 +248,12 @@ describe('(a) and the Frost Horn\'s cone with it (the lead\'s ruling of Dec 5, 2
         laid(state, ID.ring, HORN_LOOK, { kind: 'circle', x, y, r: R * 2 });
         laid(state, ID.other, state.meta.start.loadout.starter === HORN_LOOK ? LANCE : state.meta.start.loadout.starter, cone);
         model.tick(state, events);
-        for (const alpha of ALPHAS) held(copy(model.list(state, alpha)), `${name}, riding ${wayName}, live, alpha ${alpha}`, false);
+        for (const alpha of ALPHAS) held(firsts(copy(model.list(state, alpha))), `${name}, riding ${wayName}, live, alpha ${alpha}`, false);
         state.shapes = [];
         state.clock.tick++;
         state.run.gateTick++;
         model.tick(state, []);
-        for (const alpha of ALPHAS) held(copy(model.list(state, alpha)), `${name}, riding ${wayName}, kept, alpha ${alpha}`, true);
+        for (const alpha of ALPHAS) held(firsts(copy(model.list(state, alpha))), `${name}, riding ${wayName}, kept, alpha ${alpha}`, true);
       }
     }
   }, AIM_TEST_MS);
@@ -271,13 +271,13 @@ describe('(b) the places of the model that knew two sides read a direction of an
     const { x, y } = state.rider.pos;
     laid(state, 1, 'greatsword', { kind: 'sector', x, y, rInner: 0, rOuter: R * 3, dir: angleOfWay(way) + turn, halfAngle: HALF });
     model.tick(state, events);
-    const live = copy(model.list(state, 0)).find((it) => it.kind === 'shape' && it.id === 1)!;
+    const live = firsts(copy(model.list(state, 0))).find((it) => it.kind === 'shape' && it.id === 1)!;
     // Kept on after it left the rules' list, the sense is the one it had.
     state.shapes = [];
     state.clock.tick++;
     state.run.gateTick++;
     model.tick(state, []);
-    const kept = copy(model.list(state, 0)).find((it) => it.kind === 'shape' && it.id === 1);
+    const kept = firsts(copy(model.list(state, 0))).find((it) => it.kind === 'shape' && it.id === 1);
     if (kept) expect(kept.facing).toBe(live.facing);
     return live.facing;
   }

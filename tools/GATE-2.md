@@ -130,6 +130,26 @@ builder's. The gate now says what it can read of each, in NOTES (`tools/lib/gate
 `tests/tools/gate-host.test.ts`). A note is no line: it changes no PASS and no FAIL, it is never read by
 `node tools/gate-record.mjs equal`, and whatever goes wrong in making one is said and costs the gate nothing.
 
+ONE BOUND (the lead, Dec 6, 2026, 3:48 AM MT: "an unfit host never turns a step green. A step the host cannot
+measure truthfully is printed NOT MEASURED ON THIS HOST and counts as not passed in a closing gate; nothing is
+skipped silently; the host notes stand in the record's last lines"):
+
+- THE STEP IT NAMES TODAY: M1, and DEEP by the same reading. A test that does not run where the clone does
+  not hold what it reads is `skipped` in the report, the run's exit code stays 0, and the line read PASS: both
+  gates of 06f459f6 passed M1 over two tests of `tests/ui/carry.test.ts`, "(skipped where research/ is not
+  checked out)". Now a PASS of M1 or DEEP over a skipped test whose own words say so ("skipped where ...",
+  "skipped without ...", "not checked out") reads `NOT MEASURED ON THIS HOST`, by name. It is red in every
+  phase's last line, named apart (`not measured on this host: M1`), and the exit code is 1.
+- NOTHING SILENT: M1's line says how many tests did not run (skipped, todo) whatever its state; the log names
+  each. The gate cannot read why a test was skipped where the test does not say: a test that skips for the
+  host and names no reason is counted and not found.
+- THE RECORD'S LAST LINES: `host` is the last key of `phase-N.json`, and its `words` are the three notes of
+  the first minutes, the kind of each red run, the disk at the end and the bound's own line (the lines that
+  read NOT MEASURED ON THIS HOST, or that none does). The same words are the last lines of `phase-N.log`.
+- The other notes (a disk under the rule, `gc.auto`, work beside the gate, the kind of a red) can only make a
+  step red, never green (STATED, read in the code: a full disk and a slow host fail a run or pass its time
+  limit; no reader takes a record that was not written for a pass). They stay notes.
+
 | Note | When | What it says |
 |---|---|---|
 | `gate: (first minutes, <clock>) the host: ...`, three of them | before the build, in every phase | the free disk at the repo's folder, loud (`UNDER`) below 3,072 MB; `gc.auto`, loud when it is not 0; the work that rides beside the gate (`NOT ALONE`, with pid, share of a core, age and words), and the load of the last minute |
@@ -148,7 +168,9 @@ file is red): it stands as "with no words in the report", and the print's count 
 
 The same is written into the gate's record, `out/work/gate/phase-N.json`, under `host` (`first`, `least`,
 `end`, `reds`). In a gate by records the kinds are read from the record's report and print as from a run; the
-host is the host of the gate, not of the record's maker.
+host is the host of the gate, not of the record's maker. The bound is read from the report all the same: a
+record of the tests made in a clone that skipped a test for want of a folder carries that skip, and M1 held by
+it reads NOT MEASURED ON THIS HOST as it would in the maker's clone.
 
 Not read: a file that was not written and says no more than that; the disk while a step runs (only after
 it); what rode beside the gate after its first minutes.
@@ -234,7 +256,7 @@ another seam says so by mail; the reader is a few lines.
 | LANDS | not named by a file; the tools agent's pick is the capture's play proof with the saves (V1) | reads `out/work/playproof/lands.json` | `node tools/playproof.mjs --lands` writing `{ dist, lands: [{ land, level, end, passed }] }`: one whole ride in each land of the data, from the save that opens everything |
 | JUDGED | the lead (the list), the builders of each unit (the views), the riders and the capture (the proofs) | `## Judged list` of `kit/PROGRESS.md`, and `units.<id>.views` and `units.<id>.builtInPhase` of `config/showcase.json` for every unit but `film`; for each view of a screen that is set, runs `node tools/views.mjs <unit> --only <view>` (the capture's) on the built page and reads `out/work/views/<unit>/views.json` | The lead's rule of Dec 4, 2026, 3:27 PM and 3:33 PM MT (Decision 266), for the gate of phase N. (a) WRITTEN: the section does not read `none` and a row begins with the name `unit.view` (in code marks or bare) of every view; a view not named is a fault, and so is a row's name that is no view of the config. (b) DUE: every view of a unit whose `builtInPhase` is N or less is set and proved (at N = 2 no unit is due). (c) SET EARLY IS HELD ALL THE SAME: a view that is set has its proof at every gate. A view of a ride is set by a whole `seed`, a `level` of the data, a `second` of zero or more and a `window` of the config; its proof is its replay (its own `replay`, else the committed replay of its seed and level) among the committed replays (`committedReplays` of `tools/lib/replay-run.mjs`: `replays/` and `judged/`) and passing M4. A view of a screen is set by no seed and a `window`, a `screen` and a `moment`; its proof is exit 0 of the views line, its record of this commit saying `pass` with the same screen and moment. A view that names a seed or a screen and lacks another word is set in part: a fault (the tools agent's pick). (d) NOT DUE YET: a view of a later phase that is not set is no fault; the line counts them by the phase that sets them and names the first of each, and the log holds every one with its `waitsOn`. The line prints: named of the views; views, set (of a ride, of a screen), with their proof; due at this gate, of them set, of them proved |
 | MARKS | the painter of the part a faulted file lies in; the packs' keeper (Q1) for a file that ships | runs `npm run marks` and reads its exit code, its last line and `out/work/marks/marks.json` | `tools/marks.mjs`: rules 1 to 4 of its head; a fault is named with its file |
-| FLOOR | the marks' painter (Q6) | while `src/world/marks/dev/screens.json` exists: runs `npm run mark-floor -- --check` and reads `out/work/mark-floor/check.json` | `tools/mark-floor.mjs`: the plan's contrast screen (`game-plan/GAME-PLAN-settings.md`, `Paint dimensions and checks`) on a pair of stills a land, `{ "screens": [ { "land", "marked", "bare", "palette"?, "edge"?, "made"? } ] }`. NOT BUILT: no list. NOT GREEN: a still is not there (the line names the words that make it). FAIL: a pair under the plan's numbers, a land twice, a pair that cannot be read. PASS: every pair of the list measured and passed, and every land the plan asks the screen on is in the list. While one is not, and nothing else is red, the line reads NOT BUILT for that land by name (the lead, Dec 3, 2026, 4:49 AM MT) |
+| FLOOR | the marks' painter (Q6) | while `src/world/marks/dev/screens.json` exists: runs `npm run mark-floor -- --check` and reads `out/work/mark-floor/check.json` | `tools/mark-floor.mjs`: the plan's contrast screen (`game-plan/GAME-PLAN-settings.md`, `Paint dimensions and checks`) on a pair of stills a land, `{ "screens": [ { "land", "marked", "bare", "over"?, "palette"?, "edge"?, "made"? } ] }`. A row that names `over` (a still of the same tick with the thing over the mark, or a list of such stills; the lead, Dec 6, 2026, 8:36 AM MT) is also counted, a still a count, by `readThroughOf` of the marks' painter's `src/world/marks/dev/read-through.mjs` (borrowed: on = the still of `over`, off = `marked`, offBare = `bare`; the floor and the run are the reader's own) and says a line more a still; a row with no `over` is judged as before. NOT BUILT: no list. NOT GREEN: a still is not there, a still of `over` among them (the line names the words that make it). FAIL: a pair under the plan's numbers, a land twice, a pair that cannot be read, a still of `over` with a fault of the count or one the reader cannot count, an `over` that names no still, a row that names `over` on a tree that does not hold the reader (the still was not counted). PASS: every pair of the list measured and passed, and every land the plan asks the screen on is in the list. While one is not, and nothing else is red, the line reads NOT BUILT for that land by name (the lead, Dec 3, 2026, 4:49 AM MT) |
 | PROGRAMS | the screens' third helper (the guard), with whoever makes a program inside a ride | while `tests/ui/programs-page-check.mjs` is in the tree: runs `node tests/ui/programs-page-check.mjs --window=all` on the built page (a browser; about 39 minutes) and reads its exit code and its last line alone | the guard ending `programs: PASS` with exit code 0. NOT BUILT: the file is not in the tree. FAIL: `programs: FAIL`, or an exit code and a last line that do not agree. Red closes no phase (the lead's mails of Dec 5, 2026, 1:36 and 1:43 AM MT) |
 
 ## Beside the gate

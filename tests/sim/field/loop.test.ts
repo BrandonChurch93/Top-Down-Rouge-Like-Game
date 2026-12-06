@@ -5,7 +5,7 @@ import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, addEnemy, checkReplay, createSim, firstRideStart, stubModules, ticksOf } from '../../../src/sim/index';
 import type { Modules, RunStart, Sim } from '../../../src/sim/index';
 import { field, receiptOf } from '../../../src/sim/field/index';
-import { classDamage, rider } from '../../../src/sim/rider/index';
+import { START_SAFE, classDamage, rider } from '../../../src/sim/rider/index';
 import { RIDE_LIMIT_MS } from '../rider/ride-limit';
 
 // A ride's time limit is the test's own and never the code's (tests/sim/rider/ride-limit.ts).
@@ -85,8 +85,12 @@ describe('the rider and the field in the loop', () => {
     const raw = classDamage(sim.state, sim.ctx, 'Heavy');
     const hits = Math.ceil(sim.state.rider.maxHp / raw);
     const period = Math.max(ticksOf(settingNumber('safety_after_hit_s')), ticksOf(settingNumber('contact_damage_interval_s')));
+    // Addendum 042 (kit/addenda/042-no-hurt-before-the-first-steer.md, rule 1): this knight never steers, so
+    // the first touch lands on the step at which teach_ride_caption_s is out; with the switch off, on the
+    // level's first step, as before the addendum. From that hit on the two timers are what they were.
+    const first = START_SAFE ? ticksOf(settingNumber('teach_ride_caption_s')) : 1;
     ride(sim);
-    expect(sim.state.run.end).toMatchObject({ route: 'death', tick: 1 + (hits - 1) * period });
+    expect(sim.state.run.end).toMatchObject({ route: 'death', tick: first + (hits - 1) * period });
     expect(sim.state.run.phase).toBe('defeat');
     expect(sim.state.stats.hitsTaken).toBe(hits);
     expect(sim.state.rider.hp).toBe(0);
