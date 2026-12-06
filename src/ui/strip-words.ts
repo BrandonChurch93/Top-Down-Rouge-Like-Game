@@ -1148,18 +1148,27 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   // other, their words' boxes of one height as far under the plate's top, the letters of one drawn size and weight. They take the highest line any of them stands on, and their rows with them.
   // A plate laid by its word's box has its own line and is left.
   const likeOf = (m: (typeof marks)[number]): string => [m.plate.kind !== 'text' ? m.plate.piece?.part : '', m.plate.rect.height, m.word.rect.y - m.plate.rect.y, m.word.rect.height, m.size, m.word.weight].join(' ');
-  /** How far under its plate's top a mark's baseline stands, lifted with its row. */
-  const underOf = (m: (typeof marks)[number]): number => m.base - m.row.lift - m.plate.rect.y;
-  for (let moved = true; moved;) {
+  // A ROW STANDS IN BY ITS HIGHEST LIKE PLATE, AND THE PASSES ARE COUNTED. Like plates of one row share the row's lift, and their lines can fall a pixel apart (a plate's own top on a
+  // part of a pixel): told mark by mark, the lower of the two chased the higher and raised it with itself without end (tests/app/hand-cards.test.ts, the Level Up hand, never came
+  // back). So of each row the like plate with the highest line is read, the others of the row ride with it; and no more passes are made than there are marks.
+  for (let pass = 0, moved = true; moved && pass < marks.length; pass += 1) {
     moved = false;
-    // The highest line of each kind of like plates ...
-    const highest = new Map<string, number>();
-    for (const m of marks) if (m.boxed !== true) highest.set(likeOf(m), Math.min(highest.get(likeOf(m)) ?? Infinity, underOf(m)));
-    // ... and every like plate's row raised to it, as near as whole pixels come and never over it (a plate on a half pixel stands half a pixel under).
+    /** By kind of like plates, by row: how far under its plate's top the highest baseline of the row's like plates stands, before any lift. */
+    const tops = new Map<string, Map<(typeof marks)[number]['row'], number>>();
     for (const m of marks) {
       if (m.boxed === true) continue;
-      const lift = Math.ceil(m.base - m.plate.rect.y - highest.get(likeOf(m))! - 1 / HALF - FILL_HAIR_PX);
-      if (lift > m.row.lift) { m.row.lift = lift; moved = true; }
+      const of = tops.get(likeOf(m)) ?? new Map<(typeof marks)[number]['row'], number>();
+      tops.set(likeOf(m), of);
+      of.set(m.row, Math.min(of.get(m.row) ?? Infinity, m.base - m.plate.rect.y));
+    }
+    for (const of of tops.values()) {
+      // The highest line of the kind ...
+      const highest = Math.min(...[...of].map(([row, own]) => own - row.lift));
+      // ... and every row of it raised to that, as near as whole pixels come and never over it (a plate on a half pixel stands half a pixel under).
+      for (const [row, own] of of) {
+        const lift = Math.ceil(own - highest - 1 / HALF - FILL_HAIR_PX);
+        if (lift > row.lift) { row.lift = lift; moved = true; }
+      }
     }
   }
   for (const { words, lift } of rows.values()) if (lift > 0) for (const word of words) word.lift = lift;
