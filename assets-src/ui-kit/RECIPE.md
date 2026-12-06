@@ -1605,6 +1605,15 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 71: the tall chest ribbon, the kept ribbon made higher of its own px, and its one sheet; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made. Every px of `assets-src/ui-kit/tall/section.strip.iron.tall.webp` is a px of the kit's `assets-src/ui-kit/trim/section.strip.iron.webp` moved whole rows and columns; none is mirrored, painted or blended.
+- The picture: `PYTHONDONTWRITEBYTECODE=1 python3 assets-src/ui-kit/tall/make.py` (it calls `tall/ribbon.py`; the measures are `tall/ribbon.json`'s; `--check` of it holds the file px for px). The steps of ribbon.py, each a join of two layers along the cut on which they differ least (a least cut of a graph of neighbour px; scipy's maximum_flow): the bare ribbon (the studs and their shade covered by the field of the same rows nearer the middle); its upper half and its lower half, the lower as many rows down as the ribbon grows; the middle rows from another stretch of the same ribbon (`shift` columns on), half the growth down, in two pieces that lap at the middle column; the studs with their shade, half the growth down. Needs Pillow, numpy and scipy.
+- Bound and packed: a row of `assets-src/ui-kit/binds.json`, `node pipeline/art/ui_kit.mjs --take`, `node pipeline/art/ui_kit.trim.mjs`, `python3 assets-src/ui-kit/trim/make.py`, `python3 assets-src/ui-kit/faces/make.py`, `python3 assets-src/ui-kit/faces/inset.py` (the part added by hand to `asked` of faces.json and insets.json), `node pipeline/art/ui_kit.mjs` (the pack, a commit of its own), `node pipeline/art/ui_kit.base_table.mjs`.
+- The sheet: `assets-src/ui-kit/proof_tall_ribbon.py` (its head says the steps): the four chest moments by `node tests/world/kit/stills.mjs --source --text 150` with their words and `--wordless`, as the carried layouts hold them and through the tool's trial `--lay` (every card's ribbon the tall part, grown about its own middle, nothing else moved); the script reads every ribbon's rows, PROVES the two cuts differ and that nothing differs outside the cards, and writes the sheet.
+
+NOT APPROVED: a working picture. NOT WIRED: no layout and nothing of src/ names the tall ribbon (the lead, Dec 6, 2026, 10:42 AM MT: "no wiring before I have looked").
+
 ## KIT 70: the matte of Defeat's two cuts, the tall name plate's face_inset, three red rows; nothing generated, no take, no model
 
 - No picture was generated; no call of a picture tool was made.
