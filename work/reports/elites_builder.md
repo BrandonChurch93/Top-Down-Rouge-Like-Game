@@ -2,6 +2,53 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## T53, THE FIRST HEAD trial/t53 1d699623: my list and, in D's place, the enemies and the director at both start values (Dec 6, 2026, 3:08 PM MT, clock read)
+
+The lead's order of 2:41 PM. The head: 1d69962390fcda9e4e4d4a4ccc46800800ee3726, fetched by its full sha,
+its tree read back as 6a9e82bf1178665a216b400b76bf7c0f443b0833 (the lead's), checked out detached in my
+clone, nothing written on it, my branch checked out again after. Disk 5.0 GB free before the fetch, 4.5 GB
+after it and after the run.
+
+MEASURED, alone on this machine, niced (nice -n 15), one after another, 2:41:44 PM to 3:07:52 PM by the
+machine's clock (26 minutes 8 seconds in all):
+- npx tsc --noEmit: exit 0 (2:41:44 to 2:42:09 PM).
+- MY LIST (tests/sim/enemies tests/sim/contract tests/sim/rider/walls-clip.test.ts
+  tests/sim/boss/elites-t0.test.ts tests/engine-math.test.ts tests/no-clock.test.ts): 258 files passed,
+  6,059 passed, 0 failed, 1 skipped (240.63 s; 2:42:09 to 2:46:14 PM).
+- IN D'S PLACE, tests/sim/enemies + tests/sim/director at field_zoom_start 0.75: 212 files passed, 5,965
+  passed, 0 failed, 1 skipped (612.80 s; 2:46:14 to 2:56:30 PM).
+- the same at 1.00 (the overlay on src/data/settings.json, the "field_zoom_start" block's raw and value,
+  laid by my run's script, committed nowhere, put back, tree clean after): 212 files passed, 5,963 passed,
+  0 failed, 1 skipped (677.65 s; 2:56:30 to 3:07:51 PM).
+NO RED at either value. The red I named on 94feaed4 and on b8b07608 at 1.00 (tests/sim/director/
+walls-ride.test.ts, replays/la1-1-death.json) is GREEN on this head at 1.00.
+NOT RUN on this head by me: npm run build, the whole npm test, tests/sim/integration, tests/sim/loop,
+tests/sim/boss beyond elites-t0, tests/world, tests/scene, tests/ui (the trial's).
+
+BRIAR 1 8520c454 is TAKEN for the round after T53 (the lead, 2:41 PM); its block is on agent/elites-briar.
+The anchor in a wall drawn back to the carrier's last clear place: YES as a working pick, a NAMED PICK
+until a ride of the real loop on a walled level of Land 2 holds it.
+
+WHAT THE PLAN SAYS OF A SNAG AT A WALL (read on this head, each line by its number):
+- game-plan/ENEMIES-behaviours.md l.540 (the regular's snag, Tell): "0.60 s broken amber root circle, 0.90 L
+  diameter, clipped to dry playable floor at lock". The one line that names the clip.
+- game-plan/ENEMIES-behaviours.md l.539 (When): "Anchor at Hook fan tip, bolt terminal ground point or Clamp
+  box far-face midpoint". NOTHING of an anchor that falls inside a wall.
+- game-plan/ENEMIES-behaviours.md l.519 (Shared placement): "Post-strike effects read the legal endpoint at
+  the end of the parent move, using actual clipped travel, not the nearest rider. For a stationary front
+  hit this is the centre of the far face or cone tip; for a disk it is the centre. Never slide a locked
+  mark. ... If a follow-up cannot meet the tests, use the plain parent result; never queue a stale
+  endpoint." "Legal endpoint" and "actual clipped travel" lean toward a legal place (my pick); "Never slide
+  a locked mark" could be read against it (my pick moves the anchor before the lock, never a locked mark);
+  "use the plain parent result" is the other reading (left out). No line settles an anchor in a wall.
+- game-plan/ENEMIES-elites.md l.111 (the ELITE's snag, the linked rush's last stop): "no overlap with walls
+  or other snags ... if unavailable, the lunge brakes cleanly with no snag". The elite's card says LEFT
+  OUT at a wall, where the lead's ruling of 12:05 PM lays the regular's and clips it; l.26 of the same file
+  says an elite uses the land's rule "with the exact mark, sizes, times, placement offsets". My hand
+  (src/sim/enemies/elites/play.ts, seedPatch) does as l.111 says and is untouched by BRIAR 1 (it does not
+  call leaveSnag). A DIFFERENCE BETWEEN THE TWO SNAGS stands in the plan's own lines; my pick: the elite's
+  stays as l.111 until the lead rules.
+
 ## After the measure for D, Dec 6, 2026, 1:30 PM MT: what "the overlay" is; his sha and mine merged in scratch
 
 THE OVERLAY (the lead's word of 1:29 PM, so that no reader takes it for a red of the tree): it is an edit of
