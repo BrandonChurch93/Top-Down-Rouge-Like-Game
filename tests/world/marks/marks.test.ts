@@ -558,7 +558,8 @@ describe('the rows', () => {
   it('registers its rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
     expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length);
-    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*']);
+    // The facing blade's row (facing.ts; the scene's item of kind warning with the look facing) comes last.
+    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*']);
     // The ring of a hit on the rider is no row of this part since MARKS 13 (index.ts, MARK_ROWS).
     expect(seen.join(' ')).not.toContain('riderHit');
     try {
@@ -824,7 +825,13 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
     // row's looks and has not that word yet (main from T32 to T33: SCENE 28 alone) lists no `coming`, and the
     // marks' row is then ahead of the scene's list and asked for its own look. Where the scene has the word,
     // its list must hold the look, and a look the list holds not is 0 cases and red.
-    const ahead = isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look);
+    // The facing blade is an item of the scene's own, as the roar's gust (facing.ts; the scene builder's mail
+    // of Dec 5, 2026, 10:32 PM MT: "the look is NOT in my WARNING_LOOKS / casesOf('warning') ...: an item of
+    // the scene's own ... So marks.test.ts should go on asking the row by its own look"; looks.test.ts holds
+    // the scene's list equal to the cases with a card, and this look has none). The row is asked for its own
+    // look wherever the scene's list holds it not, with the scene's switch FACING_MARK or without.
+    const aheadFacing = isList && look === 'facing' && !listed.some(([l]) => l === look);
+    const ahead = aheadFacing || (isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look));
     const cases: [string, string][] = isList && !ahead ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
     it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
       expect(cases.length).toBeGreaterThan(0);
@@ -838,7 +845,8 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
         expect(unknownLooks(), `${kind} look "${l}" has a case`).not.toContain(`${kind} ${l}`);
         // The row's painter is guarded: a throw caught there would hide here, so none may have been caught.
         expect(painterFaults().slice(caught), `${kind} look "${l}" form "${form}" threw nothing`).toEqual([]);
-        if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK) expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
+        // The facing blade is no danger mark and has no card (facing.ts).
+        if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK && l !== 'facing') expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
       }
     });
   }
