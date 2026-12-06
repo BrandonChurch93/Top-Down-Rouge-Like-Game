@@ -47,8 +47,11 @@
 //  P13. (rule 12 names no end of the chosen card and of the tools) on a choice the chosen card stays whole
 //       until the dim begins to lift and goes with it; the tools go with the cards that fall; a card that has
 //       fallen is gone.
-//  P14. (rule 11: "slow rays stand behind the heading"; rule 14: "the rays stand still") the rays stand from the
-//       sparks' first step for as long as the words stand; under Reduce Motion from the words' first step.
+//  P14. (rule 11: "slow rays stand behind the heading"; rule 14: "the rays stand still"; the plan's point 7:
+//       "80 to 780: sparks (40 at most) and slow rays behind the heading") the rays stand from the WORDS' first
+//       step, `level_up_heading_from_s`, for as long as the words stand, moving and under Reduce Motion.
+//       AMENDED Dec 6, 2026 (the lead's YES of 12:00 PM MT): kit/addenda/044 moves the sparks to the strike of
+//       the words and moves the sparks alone, so the rays no longer take the sparks' first step.
 //  P15. (rule 14: "the heading and the cards fade in over" the calm fade, and names no tools and no first
 //       step; "on a choice the cards fade") under Reduce Motion the cards AND the tools fade in with the words
 //       (./stage.ts, PICK P10) and all fade out together from the press; the dim comes and lifts as it does
@@ -67,6 +70,19 @@
 //       card rests on the step the gate opens, as the plan has it, and not a step later by two roundings. The
 //       lengths the stage counts too (the calm fade, the dim's lift) are counted as the stage counts them, so
 //       the cards fade with the words and the field's light returns with the strip's centre.
+//
+// THE PAINT KEEPS TIME (kit/addenda/044). Rule 1: "The rays behind the heading turn once in
+// `level_up_rays_turn_s`, for as long as the hand stands. The schedule gives the turn as a share that goes
+// round, from 0 to 1 and again; the painter draws against that share and reads no setting and no clock."
+// Rule 2: "The newest pip breathes. One breath takes `level_up_pip_breath_s`; a share that goes round".
+// Rule 3: the sparks' "share 0 is the strike, and they live `level_up_sparks_s`": the sparks' share is as it
+// was, by the two settings the addendum sets anew. Rule 4: under Reduce Motion "the rays stand still" and the
+// pip "does not breathe": neither share is given. Both go round by the moment's `since`, the page steps since
+// the hand's first step (./index.ts, PICK P19), so no part begins them again.
+//  P20. (rule 2 names "the newest pip" and not the frames it breathes on) the breath is given on every frame
+//       on which a card stands, a card with any light, and Reduce Motion is off.
+//  P21. (rule 4: "Flashing reduced or off: the pip stands steady, half way between low and high") that is the
+//       drawer's, as PICK P15 has it of a pulse: no share changes by Flashing and this file is told nothing of it.
 import { ticksOf } from '../../sim/contract/index';
 import { shareOf } from './index';
 import type { Moment } from './index';
@@ -110,6 +126,10 @@ export interface PartsData extends StageData {
   choiceFlyFromS: number;
   /** `level_up_choice_fly_s`: how long the icon flies to its slot. */
   choiceFlyS: number;
+  /** `level_up_rays_turn_s`: one whole turn of the rays behind the words (kit/addenda/044, rule 1). */
+  raysTurnS: number;
+  /** `level_up_pip_breath_s`: one breath of the newest pip, from low to high and back (kit/addenda/044, rule 2). */
+  pipBreathS: number;
 }
 
 /** A card of the hand on a frame, by its visible position. */
@@ -136,6 +156,16 @@ export interface Parts {
   sparks: { share: number; most: number } | null;
   /** The rays behind the words: turning, standing still (Reduce Motion), or null where none stand. */
   rays: 'turning' | 'still' | null;
+  /**
+   * The rays' turn, a share that GOES ROUND: 0 up to under 1 once in `level_up_rays_turn_s`, then 0 again, by
+   * the steps since the hand's first. On every frame where `rays` is 'turning'; null on every other.
+   */
+  raysTurn: number | null;
+  /**
+   * The newest pip's breath, a share that GOES ROUND once in `level_up_pip_breath_s`, counted as the rays'
+   * turn is. On every frame where a card stands and Reduce Motion is off (PICK P20); null on every other.
+   */
+  pipBreath: number | null;
   /** The roll of the level's figure: 0 the figure before, 1 the new level's. */
   roll: number;
   /** The cards, in their visible order: the hand's in an entrance and at rest, the cards before it in a choice and a swap. */
@@ -172,6 +202,8 @@ const LENGTHS = {
   choiceFallS: 'level_up_choice_fall_s',
   choiceFlyFromS: 'level_up_choice_fly_from_s',
   choiceFlyS: 'level_up_choice_fly_s',
+  raysTurnS: 'level_up_rays_turn_s',
+  pipBreathS: 'level_up_pip_breath_s',
   headingFromS: 'level_up_heading_from_s',
   reduceMotionFadeS: 'level_up_reduce_motion_fade_s',
   choiceLiftFromS: 'level_up_choice_lift_from_s',
@@ -201,6 +233,16 @@ const stays = (step: number, part: Span): number => shareOf(step, part.from, par
 /** A share that RUNS: null before its part and from its end, else how far it has gone. */
 const runs = (step: number, part: Span): number | null => (step < part.from || step >= part.from + part.steps ? null : shareOf(step, part.from, part.steps));
 
+/**
+ * A share that GOES ROUND: how far the count is into its period, 0 up to under 1, and 0 again on the period's
+ * last step's next. A period of no step goes nowhere: a fault that says the setting by its name.
+ */
+function round(since: number, key: 'raysTurnS' | 'pipBreathS', data: PartsData): number {
+  const period = ticksOf(data[key]);
+  if (!(period > NONE)) throw new Error(`The Level Up moment's period ${LENGTHS[key]} is no period: ${data[key]}`);
+  return (since % period) / period;
+}
+
 const RESTING: CardPart = { light: WHOLE, rise: WHOLE, pulse: null, fall: NONE };
 const UNSEEN: CardPart = { light: NONE, rise: NONE, pulse: null, fall: NONE };
 const cardsOf = (count: number, card: (position: number) => CardPart): CardPart[] => Array.from({ length: count }, (_, position) => card(position));
@@ -225,10 +267,23 @@ function chosenCards(count: number, chosen: number | null, step: number, calm: b
  */
 export function partsOf<C>(moment: Moment<C> | null, count: number, reduceMotion: boolean, data: PartsData): Parts {
   held(data);
+  const parts = framed(moment, count, reduceMotion, data);
+  if (moment === null) return parts;
+  // kit/addenda/044, rules 1, 2 and 4: the two shares that go round, on the frames their things stand on.
+  const stands = !reduceMotion && parts.cards.some((card) => card.light > NONE);
+  return {
+    ...parts,
+    raysTurn: parts.rays === 'turning' ? round(moment.since, 'raysTurnS', data) : null,
+    pipBreath: stands ? round(moment.since, 'pipBreathS', data) : null,
+  };
+}
+
+/** The frame's parts with nothing that goes round: every part that counts by its own part's step. */
+function framed<C>(moment: Moment<C> | null, count: number, reduceMotion: boolean, data: PartsData): Parts {
   // The whole share and none are given back as they are, so the field at rest is the setting itself.
   const dimmed = (share: number): number => (share >= WHOLE ? data.fieldLight : share <= NONE ? WHOLE : WHOLE - (WHOLE - data.fieldLight) * share);
   const standing = reduceMotion ? 'still' : 'turning';
-  const none: Parts = { field: WHOLE, ring: null, xpPulse: null, sparks: null, rays: null, roll: WHOLE, cards: [], tools: NONE, flight: null, slotLit: false, swap: null };
+  const none: Parts = { field: WHOLE, ring: null, xpPulse: null, sparks: null, rays: null, raysTurn: null, pipBreath: null, roll: WHOLE, cards: [], tools: NONE, flight: null, slotLit: false, swap: null };
   if (moment === null) return none;
   const rest: Parts = { ...none, field: data.fieldLight, rays: standing, cards: cardsOf(count, () => RESTING), tools: WHOLE };
   const flight = span(data.choiceFlyFromS, data.choiceFlyS);
@@ -237,9 +292,10 @@ export function partsOf<C>(moment: Moment<C> | null, count: number, reduceMotion
       const step = moment.step;
       const field = dimmed(stays(step, span(NONE, data.dimS)));
       const xpPulse = runs(step, span(NONE, data.xpPulseS));
+      // PICK P14: the rays stand from the words' first step, moving and calm.
+      const words = ticksOf(data.headingFromS);
       if (reduceMotion) {
-        // PICK P15: the cards and the tools fade in with the words; PICK P14: the rays stand from the words' step.
-        const words = ticksOf(data.headingFromS);
+        // PICK P15: the cards and the tools fade in with the words.
         const light = shareOf(step, words, ticksOf(data.reduceMotionFadeS));
         return { ...none, field, xpPulse, rays: step < words ? null : 'still', cards: cardsOf(count, () => ({ ...RESTING, light })), tools: light };
       }
@@ -251,7 +307,7 @@ export function partsOf<C>(moment: Moment<C> | null, count: number, reduceMotion
         ring: runs(step, span(NONE, data.ringS)),
         xpPulse,
         sparks: life === null ? null : { share: life, most: data.sparksMost },
-        rays: step < sparks.from ? null : 'turning',
+        rays: step < words ? null : 'turning',
         roll: stays(step, span(data.numberRollFromS, data.numberRollS)),
         // PICK P12: unseen before its step, whole in light from it.
         cards: cardsOf(count, (position) => {

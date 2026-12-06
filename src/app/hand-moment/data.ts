@@ -53,5 +53,7 @@ export function partsData(): PartsData {
     choiceFallS: settingNumber('level_up_choice_fall_s'),
     choiceFlyFromS: settingNumber('level_up_choice_fly_from_s'),
     choiceFlyS: settingNumber('level_up_choice_fly_s'),
+    raysTurnS: settingNumber('level_up_rays_turn_s'),
+    pipBreathS: settingNumber('level_up_pip_breath_s'),
   };
 }
