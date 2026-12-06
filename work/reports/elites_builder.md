@@ -2,6 +2,67 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 46, Dec 6, 2026, 12:06 PM MT: an elite's children keep their card's grace and pay nothing (code 3dc0187a, over the T53 hand-in e192410b)
+
+THE FAULT (found by my own probe on e192410b's code, mailed to the lead 11:48 AM; the lead's YES 11:54 AM; D's yes for his key 11:49 AM).
+On the real loop a child born of an elite's summoning card was a plain regular with a `parent`: its kill by
+the module's own word laid an experience gem, and it touched after the arrival's grace (arrival_grace_s) and
+not after its card's (childGrace_s). The plan: game-plan/ENEMIES-elites.md l.21 ("Fodder, Walk, 0.60 s
+`ChildGrace`, zero experience, zero gold, zero chest"), l.77 (the Houndmaster keeps both). The cap (LiveAdds)
+held before and holds now.
+
+WHAT THE SHA HOLDS OVER e192410b
+- 6780290c (red first): tests/sim/enemies/elites/children-loop.test.ts, new; tests/sim/enemies/elites/real-loop.ts,
+  new (the ride of sixteen-loop.test.ts cut out as it stood, so that two files ride the same rider);
+  sixteen-loop.test.ts imports it (65 tests, unchanged in what they hold).
+- 3dc0187a (the cure): src/sim/enemies/elites/play.ts, the births: each child gets `ai.summon = { by, graceUntil }`
+  as summoner.ts `bear` writes it, `contact = false`, its own cards' cooldowns raised to the grace's end; the grace is
+  the card's childGrace_s read by name. src/sim/enemies/elites/cards.ts: the text of the "waits" line (the grace and
+  the no pay are built; the child's class and gait still wait). children-loop.test.ts: the caster's death in two halves.
+
+MEASURED, alone, on 3dc0187a (nothing beside any run; free disk 5.0 GB):
+- npx tsc --noEmit: 0.
+- the folder tests/sim/enemies/elites at the view's start 0.75: 53 files, 2,668 passed, 0 failed, 1 skipped (34 s).
+- the same at 1.00 (overlay on src/data/settings.json, put back, committed nowhere): 53 files, 2,666 passed, 0 failed, 1 skipped (35 s).
+- the list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock): 248 files,
+  5,928 passed, 0 failed, 1 skipped (232 s). npm run build: 0.
+- tests/world/marks + tests/sim/integration/stored-rides.test.ts: 65 files, 1,799 passed, 0 failed (81 s): no stored
+  ride of those two turned by the cure.
+- children-loop.test.ts alone: 50 passed (12 s). THE BITE: with play.ts and cards.ts of e192410b (the cure stashed):
+  25 failed, 25 passed (the 24 rides of the grace and the pay, and the last case that reads them).
+- red first, on 6780290c: 24 failed, 1 passed (the test as first written, 25 cases).
+NOT RUN: the whole npm test (the lead's rule of Dec 6); tests/bots, tests/sim/loop, tests/app, tests/scenes, the film,
+the page check. A stored ride outside the two folders above that meets a summoning elite's child MAY turn (D: "a ride
+with a summoning elite moves by it"): UNKNOWN, not measured here.
+
+WHAT children-loop.test.ts HOLDS (each of the six summoners, plain and veteran, both seeds of the integration bed)
+- the grace: for childGrace_s from the tick a child is first seen: `contact` false, no riderHit from it, no attackBeat of it;
+  and a child of the ride touches later;
+- no pay: the kill of a child leaves gems, coins, pickups and chests as they were; a wave's regular lays a gem beside it;
+- the cap: never more living children of his than liveAdds;
+- his death, (a): killed a tick into the tell of his first call, no child is born for tell + strike + a second;
+- his death, (b): killed with children risen: no new child for that length, the risen stay unless the knight killed them,
+  an orphan's kill lays nothing; the last case holds that each of the six had one such ride at least.
+
+A CHANGE OF THE TEST BETWEEN RED AND GREEN, said plainly. The red test asked of every ride a SECOND call with children of
+the first alive, and killed the elite in that tell. With the cure 24 of 25 were green and one was red: Coven Mire-Witch,
+plain, LA3.2, seed 20261203, "he is on the field until he calls again (tick 3507)". MEASURED by probe (STATED until a
+test holds it): from about tick 300 the test's rider stands at (9.11, 0.19): his circle's steering points along
+(0.264, 0.964), square into the log of the level (solid 3, a capsule about (9.84, 0.88), radius 0.5; his centre is his
+body's radius off it). The Mire-Witch stands 0.07 L from him, her children are dead by tick 600, her Drowned Toll finds
+no site clear of the rider and only rallies, and his own weapons kill her on tick 3378. No rule is broken: a rider who
+steers square into a log stands. It is the test's rider (my PICK) who waits there, not a fault of the game. I did not
+change the rider (sixteen-loop rides him as handed in) and I tuned nothing: the death is now held in its two halves on
+rides that do not need a second call. NOT HELD: the two halves joined on one ride.
+
+PICKS: 1 new, src/sim/enemies/elites/play.ts (the births): the Summoner's key on an elite's child, its touch off for
+the birth's tick, its cards held to the grace's end (ENEMIES-elites.md l.21; ENEMIES-behaviours.md l.369; D's yes).
+Standing: 83 PICK lines of src/ before it and the test's rider (now in tests/sim/enemies/elites/real-loop.ts).
+KNOWN DIFFERENCE, left by the lead's word (11:54 AM): the Houndmaster's hounds are born of the roster's class (Light)
+where l.77 says Fodder; D's row after T53 (his agent/enemies-t54 94feaed4 gives the host a class word; mine to pass
+it in play.ts then, red first). MANIFEST not moved.
+
+
 ## The bite's second red: the plain Brimstone Warlock against a knight who stands (Dec 6, 2026, 11:44 AM MT)
 
 My own row, named to the lead at 11:43 AM. MEASURED in scratch on fdcecfda's tree (a probe file beside sixteen-loop.test.ts, removed, tree clean; LA6.2; both seeds of the bed, the knight standing and riding; no test holds it):
